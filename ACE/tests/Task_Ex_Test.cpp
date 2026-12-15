@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    Task_Ex_Test.cpp
+ *  @file Task_Ex_Test.cpp
  *
- *  This test program illustrates the ACE_Task_Ex class which has the ACE_Message_Queue_Ex
+ *  @brief This test program illustrates the ACE_Task_Ex class which has the ACE_Message_Queue_Ex
  *  that has the capability to hold user-defined messages instead of ACE_Message_Block
  *
  *  @author Kobi Cohen-Arazi <kobi-co@barak-online.net>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "Task_Ex_Test.h"
@@ -75,7 +73,6 @@ int Consumer::svc ()
 
   return 0;
 }
-
 
 /// producer function produces user defined messages.
 ACE_THR_FUNC_RETURN producer (void *arg)

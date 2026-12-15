@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    smart_proxy_cs.cpp
+ *  @file smart_proxy_cs.cpp
  *
- *  Visitor generating code for smart_proxy classes for an Interface in the
+ *  @brief Visitor generating code for smart_proxy classes for an Interface in the
  *  client proxy file.
  *
  *  @author Kirthika Parameswaran  <kirthika@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "interface.h"
 

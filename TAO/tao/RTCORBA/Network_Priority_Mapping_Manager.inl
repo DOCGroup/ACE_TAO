@@ -1,11 +1,9 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// *************************************************************
 // Inline operations for class TAO_Network_Priority_Mapping_Manager_var
-// *************************************************************
 
 ACE_INLINE
-TAO_Network_Priority_Mapping_Manager_var::TAO_Network_Priority_Mapping_Manager_var () // default constructor
+TAO_Network_Priority_Mapping_Manager_var::TAO_Network_Priority_Mapping_Manager_var ()
   : ptr_ (TAO_Network_Priority_Mapping_Manager::_nil ())
 {}
 

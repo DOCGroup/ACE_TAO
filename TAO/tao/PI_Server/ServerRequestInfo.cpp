@@ -268,7 +268,6 @@ TAO::ServerRequestInfo::get_service_context_i (
 
   if (service_context_list.get_context (id, service_context.out ()) != 0)
     {
-      // Found.
       return service_context._retn ();
     }
   else

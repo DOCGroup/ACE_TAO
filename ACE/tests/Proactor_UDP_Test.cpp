@@ -1,13 +1,11 @@
-// ============================================================================
 /**
  *  @file Proactor_UDP_Test.cpp
  *
- *  This program illustrates how the ACE_Proactor can be used to
+ *  @brief This program illustrates how the ACE_Proactor can be used to
  *  implement an application that uses UDP/IP communications.
  *
  *  @author Steve Huston <shuston@riverace.com>, based on Proactor_Test.cpp
  */
-// ============================================================================
 
 #include "test_config.h"
 
@@ -137,12 +135,10 @@ disable_signal (int sigmin, int sigmax)
   return 0;
 }
 
-// *************************************************************
 //  MyTask is ACE_Task resposible for :
 //  1. creation and deletion of
 //     Proactor and Proactor thread pool
 //  2. running Proactor event loop
-// *************************************************************
 
 /**
  * @class MyTask
@@ -412,9 +408,7 @@ private:
   int total_r_;              // Number of read operations
 };
 
-// *******************************************
 //   Client
-// *******************************************
 
 class Client : public ACE_Handler
 {
@@ -761,7 +755,6 @@ private:
   volatile bool recv_in_progress_;
 };
 
-// *************************************************************
 Master::Master (TestData *tester, ACE_INET_Addr const &recv_addr, int expected)
   : tester_ (tester),
     recv_addr_ (recv_addr),
@@ -914,7 +907,6 @@ Master::start_recv ()
     this->recv_in_progress_ = true;
 }
 
-// ***************************************************
 Server::Server ()
 {
   ACE_ERROR ((LM_ERROR, ACE_TEXT ("Shouldn't use this constructor!\n")));
@@ -1288,12 +1280,10 @@ Server::handle_write_dgram (ACE_Asynch_Write_Dgram::Result const &result)
   delete this;
 }
 
-// *******************************************
 //  Connector
 //
 //  Connector creates the proper number of Clients and initiates
 //  sessions on them.
-// *******************************************
 
 class Connector
 {
@@ -1305,8 +1295,6 @@ public:
 private:
   TestData *tester_;
 };
-
-// *************************************************************
 
 Connector::Connector (TestData *tester)
   : tester_ (tester)
@@ -1639,7 +1627,6 @@ Client::initiate_read ()
   mb4->cont (mb5);
   mb5->cont (mb6);
 
-
   // hide last byte in each message block, reserving it for later to set '\0'
   // for proper printouts
   mb1->size (mb1->size () - 1);
@@ -1963,9 +1950,7 @@ Client::handle_read_dgram (ACE_Asynch_Read_Dgram::Result const &result)
   delete this;
 }
 
-// *************************************************************
 //   Configuration helpers
-// *************************************************************
 int
 print_usage (int /* argc */, ACE_TCHAR *argv[])
 {

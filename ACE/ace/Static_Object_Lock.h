@@ -1,6 +1,5 @@
 /**
- *  @file    Static_Object_Lock.h
- *
+ *  @file Static_Object_Lock.h
  *  @author David L. Levine <levine@cs.wustl.edu>
  *  @author Matthias Kerkhoff
  *  @author Per Andersson

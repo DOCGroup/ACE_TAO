@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file    TAO_Singleton.h
+ *  @file TAO_Singleton.h
  *
- *   Header file for the TAO-specific Singleton implementation.
+ *   @brief Header file for the TAO-specific Singleton implementation.
  *   Based entirely on ace/Singleton.*.
  *
  *  @author  Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_SINGLETON_H
 #define TAO_SINGLETON_H
@@ -54,7 +51,6 @@ public:
   static void dump ();
 
 protected:
-  /// Default constructor.
   TAO_Singleton ();
 
   /// Contained instance.
@@ -93,7 +89,6 @@ public:
   static void dump ();
 
 protected:
-  /// Default constructor.
   TAO_TSS_Singleton ();
 
   TAO_TSS_Singleton (TAO_TSS_Singleton const &) = delete;

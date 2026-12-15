@@ -1,6 +1,5 @@
 #include "interop_wchar_i.h"
 
-// Implementation skeleton constructor
 interop_WChar_Passer_i::interop_WChar_Passer_i (CORBA::ORB_ptr o,
                                                 int verbose)
   : orb_(CORBA::ORB::_duplicate (o)),

@@ -7,7 +7,7 @@
 
 #include "Messenger_i.h"
 #include <iostream>
-// Implementation skeleton constructor
+
 Messenger_i::Messenger_i (CORBA::ORB_ptr orb,
                           CosEventChannelAdmin::ProxyPushSupplier_ptr supplier,
                           int event_limit)

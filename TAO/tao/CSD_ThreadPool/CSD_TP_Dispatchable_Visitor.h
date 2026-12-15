@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    CSD_TP_Dispatchable_Visitor.h
- *
+ *  @file CSD_TP_Dispatchable_Visitor.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
-
 #ifndef TAO_CSD_TP_DISPATCHABLE_VISITOR_H
 #define TAO_CSD_TP_DISPATCHABLE_VISITOR_H
 
@@ -46,7 +42,6 @@ namespace TAO
     class TAO_CSD_TP_Export TP_Dispatchable_Visitor : public TP_Queue_Visitor
     {
     public:
-      /// Default Constructor.
       TP_Dispatchable_Visitor() = default;
 
       /// Virtual Destructor.
@@ -54,7 +49,7 @@ namespace TAO
 
       /// Reset this visitor object in order to re-use it for another
       /// visitation of the request queue.  This sets the visitor's "result"
-      /// (the TP_Request* data member) to its default value (a nil handle).
+      /// (the TP_Request* data member) to its default value (a null handle).
       void reset();
 
       /// Returns true to continue visitation.  Returns false to stop

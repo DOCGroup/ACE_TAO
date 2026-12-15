@@ -4,9 +4,7 @@
 #include "orbsvcs/Notify/Notify_Extensions.h"
 #include "common.h"
 
-// ******************************************************************
 // Subroutine Section
-// ******************************************************************
 
 Notify_Structured_Push_Consumer::Notify_Structured_Push_Consumer (
                                             char const* name,

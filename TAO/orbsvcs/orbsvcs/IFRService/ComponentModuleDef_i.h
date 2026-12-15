@@ -1,8 +1,6 @@
 /**
- *  @file    ComponentModuleDef_i.h
- *
- *  ComponentModuleDef_i servant class.
- *
+ *  @file ComponentModuleDef_i.h
+ *  @brief ComponentModuleDef_i servant class.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

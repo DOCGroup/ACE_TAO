@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    cdr_op_ch.cpp
+ *  @file cdr_op_ch.cpp
  *
- *  Visitor generating code for CDR operators for exceptions. This uses
+ *  @brief Visitor generating code for CDR operators for exceptions. This uses
  *  compiled marshaling.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "exception.h"
 

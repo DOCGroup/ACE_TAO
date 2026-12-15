@@ -1,7 +1,6 @@
 /**
  * @file EndpointPolicyType.pidl
- *
- * This file contains idl definition for EndpointPolicy type.
+ * @brief This file contains idl definition for EndpointPolicy type.
  */
 
 #ifndef _TAO_ENDPOINT_POLICY_TYPE_IDL_

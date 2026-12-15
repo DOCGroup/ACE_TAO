@@ -1,16 +1,11 @@
-//=============================================================================
 /**
- *  @file    HTTP_Handler.h
- *
+ *  @file HTTP_Handler.h
  *  @author James Hu and Irfan Pyarali
  */
-//=============================================================================
-
 
 #ifndef HTTP_HANDLER_H
 #define HTTP_HANDLER_H
 
-// = Forward declarations
 class Message_Block;
 class HTTP_Handler_Factory;
 
@@ -183,8 +178,6 @@ public:
   void destroy_http_handler (HTTP_Handler &handler,
                              JAWS_IO &io);
 };
-
-//--------------
 
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO)
 /**

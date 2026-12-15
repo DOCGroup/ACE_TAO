@@ -127,7 +127,6 @@ TAO_Transport::messaging_object ()
   return this->messaging_object_;
 }
 
-//********************************************************************
 // codeset related methods
 
 

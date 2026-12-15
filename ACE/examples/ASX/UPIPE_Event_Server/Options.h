@@ -13,6 +13,7 @@
 
 #if defined (ACE_HAS_THREADS)
 
+/// Option manager for the event server.
 class Options
 {
 public:
@@ -62,7 +63,8 @@ public:
   void   print_results ();
 
 private:
-  ACE_Profile_Timer itimer_;            // Time the process.
+  /// Process timer.
+  ACE_Profile_Timer itimer_;
   size_t        thr_count_;             // Number of threads to spawn.
   long          t_flags_;               // Flags to thr_create().
   size_t        high_water_mark_;       // ACE_Task high water mark.

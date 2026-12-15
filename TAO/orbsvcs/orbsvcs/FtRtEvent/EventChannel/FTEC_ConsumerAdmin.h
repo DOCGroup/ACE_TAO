@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file   FTEC_ConsumerAdmin.h
- *
+ *  @file FTEC_ConsumerAdmin.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
-//=============================================================================
 #ifndef TAO_FTEC_CONSUMERADMIN_H
 #define TAO_FTEC_CONSUMERADMIN_H
 #include /**/ "ace/pre.h"
@@ -53,11 +50,13 @@ public:
   /// destructor...
   ~TAO_FTEC_ConsumerAdmin () override;
 
-  // = The RtecEventChannelAdmin::ConsumerAdmin methods...
+  /// @name RtecEventChannelAdmin::ConsumerAdmin methods
+  /// @{
   RtecEventChannelAdmin::ProxyPushSupplier_ptr
       obtain_push_supplier () override;
 
   void disconnect(RtecEventChannelAdmin::ProxyPushSupplier_ptr obj);
+  /// @}
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

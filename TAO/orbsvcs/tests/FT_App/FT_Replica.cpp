@@ -1,7 +1,7 @@
 /**
- *  @file    FT_Replica.cpp
+ *  @file FT_Replica.cpp
  *
- *  This file is part of Fault Tolerant CORBA.
+ *  @brief This file is part of Fault Tolerant CORBA.
  *  Implement the FT_TEST::Replica IDL interface.
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>

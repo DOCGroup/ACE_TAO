@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file Asynch_Reply_Dispatcher_Base.h
- *
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_ASYNCH_REPLY_DISPATCHER_BASE_H
 #define TAO_ASYNCH_REPLY_DISPATCHER_BASE_H
@@ -70,7 +67,6 @@ public:
   bool try_dispatch_reply ();
 
 protected:
-  /// Destructor.
   ~TAO_Asynch_Reply_Dispatcher_Base () override;
 
 private:

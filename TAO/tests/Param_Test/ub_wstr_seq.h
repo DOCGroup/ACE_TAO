@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    ub_wstr_seq.h
- *
- *   Tests sequences of wide strings
- *
+ *  @file ub_wstr_seq.h
+ *   @brief Tests sequences of wide strings
  *  @author   Jeff Parsons
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_UNBOUNDED_WSTRING_SEQUENCE_H
 #define PARAM_TEST_UNBOUNDED_WSTRING_SEQUENCE_H
@@ -20,7 +14,6 @@
 class Test_WString_Sequence
 {
 public:
-  /// ctor
   Test_WString_Sequence ();
 
   /// dtor

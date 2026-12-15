@@ -1,8 +1,6 @@
 /**
- *  @file    os_pwd.h
- *
- *  password structure
- *
+ *  @file os_pwd.h
+ *  @brief password structure
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

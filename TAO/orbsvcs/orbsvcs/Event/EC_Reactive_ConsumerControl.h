@@ -1,6 +1,5 @@
 /**
- *  @file   EC_Reactive_ConsumerControl.h
- *
+ *  @file EC_Reactive_ConsumerControl.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -124,8 +123,6 @@ private:
   long timer_id_;
 #endif /* TAO_HAS_CORBA_MESSAGING */
 };
-
-// ****************************************************************
 
 class TAO_EC_Ping_Consumer : public TAO_ESF_Worker<TAO_EC_ProxyPushSupplier>
 {

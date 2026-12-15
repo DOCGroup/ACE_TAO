@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    amh_rh_sh.cpp
+ *  @file amh_rh_sh.cpp
  *
- *  Visitor generating AMH-RH skeleton code for Operation node in the
+ *  @brief Visitor generating AMH-RH skeleton code for Operation node in the
  *  skeleton header.
  *
  *  @author Mayur Deshpande <mayur@ics.uci.edu>
  */
-//=============================================================================
 
 #include "operation.h"
 

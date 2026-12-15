@@ -10,8 +10,6 @@ TAO_ECG_CDR_Message_Receiver::Requests::Requests ()
 {
 }
 
-// ****************************************************************
-
 ACE_INLINE
 TAO_ECG_CDR_Message_Receiver::TAO_ECG_CDR_Message_Receiver (CORBA::Boolean crc)
   : ignore_from_ ()

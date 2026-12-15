@@ -1,12 +1,8 @@
-//=============================================================================
 /**
-*  @file   amh_sh.h
-*
-*  Creates code for AMH operations.
-*
+*  @file amh_sh.h
+*  @brief Creates code for AMH operations.
 *  @author Mayur Deshpande <mayur@ics.uci.edu>
 */
-//=============================================================================
 
 #ifndef AMH_OPERATION_SH_H
 #define AMH_OPERATION_SH_H
@@ -14,7 +10,7 @@
 #include <string>
 
 /**
-* @class be_visitor_operation_amh_sh
+* @class be_visitor_amh_operation_sh
 *
 * @brief This is a concrete visitor to generate the server header for
 *        AMH operations

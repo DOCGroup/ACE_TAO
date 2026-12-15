@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    CORBA_String.h
- *
- *  Header file for the CORBA string types.
- *
+ *  @file CORBA_String.h
+ *  @brief Header file for the CORBA string types.
  *  @author DOC Group at Wash U, UCI, and Vanderbilt U.
  */
-//=============================================================================
 
 #ifndef TAO_CORBA_STRING_H
 #define TAO_CORBA_STRING_H

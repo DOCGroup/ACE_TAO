@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file     Arg_Shifter.h
- *
+ *  @file Arg_Shifter.h
  *  @author Seth Widoff
  */
-//=============================================================================
 
 #ifndef ACE_ARG_SHIFTER_H
 #define ACE_ARG_SHIFTER_H
@@ -82,7 +79,6 @@ public:
                      CHAR_TYPE **argv,
                      CHAR_TYPE **temp = 0);
 
-  /// Destructor.
   ~ACE_Arg_Shifter_T ();
 
   /// Get the current head of the vector.

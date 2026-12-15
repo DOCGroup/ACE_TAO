@@ -1,6 +1,5 @@
 /**
  *  @file LF_Strategy_Null.h
- *
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
 

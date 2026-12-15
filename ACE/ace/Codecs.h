@@ -1,15 +1,12 @@
-//=============================================================================
 /**
- *  @file   Codecs.h
- *
+ *  @file Codecs.h
  *  @author Krishnakumar B <kitty@cs.wustl.edu>
  *
- *  Codecs is a generic wrapper for various encoding and decoding
+ *  @brief Codecs is a generic wrapper for various encoding and decoding
  *  mechanisms. Currently it includes Base64 content transfer-encoding as
  *  specified by RFC 2045, Multipurpose Internet Mail Extensions (MIME) Part
  *  One: Format of Internet Message Bodies.
  */
-//=============================================================================
 
 #ifndef ACE_CODECS_H
 #define ACE_CODECS_H
@@ -47,8 +44,8 @@ public:
    * @param input_len Length of the byte stream.
    * @param output_len Length of the encoded Base64 byte stream.
    * @param is_chunked If true, terminate 72 character blocks with newline
-   * @return Encoded Base64 data in byte stream or NULL if input data cannot
-   *         be encoded.
+   * @return Encoded Base64 data in byte stream or nullptr if input data cannot
+   *         be encoded. Release the result with free() or Buffer.
    */
   static ACE_Byte* encode (ACE_Byte const* input,
                            size_t const input_len,
@@ -59,8 +56,8 @@ public:
    *
    * @param input Encoded Base64 data in byte stream.
    * @param output_len Length of the binary byte stream.
-   * @return Binary data in byte stream or NULL if input data cannot
-   *         be encoded.
+   * @return Binary data in byte stream or nullptr if input data cannot
+   *         be decoded. Release the result with free() or Buffer.
    */
   static ACE_Byte* decode (ACE_Byte const* input,
                            size_t* output_len);

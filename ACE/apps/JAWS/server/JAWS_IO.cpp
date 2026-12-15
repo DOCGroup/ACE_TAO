@@ -348,7 +348,6 @@ JAWS_Asynch_IO::transmit_file (char const *filename,
     }
 }
 
-
 // This method will be called when an asynchronous transmit file completes.
 void
 JAWS_Asynch_IO::handle_transmit_file (ACE_Asynch_Transmit_File::Result const &result)

@@ -33,8 +33,6 @@ static DEBUGGING_RANGE debug = DEBUG_NONE;
 // Data block used by the message blocks
 ACE_Data_Block *data_block = 0;
 
-/*******************************************************************/
-// Constructor for Synchronisers
 Synchronisers::Synchronisers ()
   : mutex_ (),
     event_ ()
@@ -122,7 +120,6 @@ Synchronisers::end_synchronization ()
         return 0;
       }
 
-
     // If we are not the last thread, let go off the lock
   }
 
@@ -137,8 +134,6 @@ Synchronisers::end_synchronization ()
 
   return 0;
 }
-
-/*******************************************************************/
 
 Worker_Task::Worker_Task (Message_Queue *mq,
                           Synchronisers &synch)
@@ -251,8 +246,6 @@ Worker_Task::processed ()
   return this->messages_processed_;
 }
 
-/*******************************************************************/
-
 Input_Task::Input_Task (Message_Queue *mq,
                         Synchronisers &synch)
   : ACE_Task<ACE_MT_SYNCH> (0, mq),
@@ -302,7 +295,6 @@ Input_Task::svc ()
                   "(%t) Sending close messages\n"));
     }
 
-
   // Stop messages
   for (i = 0;
        i < number_of_workers;
@@ -332,8 +324,6 @@ Input_Task::svc ()
   (void) this->synch_.end_synchronization ();
   return 0;
 }
-
-/*******************************************************************/
 
 Output_Task::Output_Task (Message_Queue *mq,
                           Synchronisers &synch)
@@ -392,8 +382,6 @@ Output_Task::put (ACE_Message_Block *mb, ACE_Time_Value *)
   return this->putq (mb);
 }
 
-/*******************************************************************/
-
 static int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
@@ -433,8 +421,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
-/*******************************************************************/
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
@@ -517,7 +503,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
         }
     }
-
 
   // Activate the input and output threads
   result = input_task.activate (flags,

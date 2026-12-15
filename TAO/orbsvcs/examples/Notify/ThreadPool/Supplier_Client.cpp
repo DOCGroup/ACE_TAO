@@ -176,7 +176,7 @@ TAO_Notify_ThreadPool_Supplier_Client::svc ()
     {
       this->orb_objects_.current_->the_priority (0);
 
-      this->_init (); //Init the Client
+      this->_init ();
 
       this->run ();
     }
@@ -218,7 +218,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       flags |=
         orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
-      /* Both the tasks initialize themselves at Priority 0*/
+      // Both tasks initialize themselves at priority 0.
       if (orb_run_task.activate (flags) == -1 || client.activate (flags) == -1)
         {
           if (ACE_OS::last_error () == EPERM)

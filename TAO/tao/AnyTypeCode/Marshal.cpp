@@ -1,16 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    Marshal.cpp
+ *  @file Marshal.cpp
  *
- *  Implements the Marshal_Object class and the factory
+ *  @brief Implements the Marshal_Object class and the factory
  *  The original encoder and decoder code now appears in files encode.cpp and
  *  decode.cpp
  *
  *  @author Aniruddha S. Gokhale
  *  @author Copyright 1994-1995 by Sun Microsystems Inc.
  */
-//=============================================================================
 
 #include "tao/AnyTypeCode/Marshal.h"
 #include "tao/AnyTypeCode/TypeCode.h"

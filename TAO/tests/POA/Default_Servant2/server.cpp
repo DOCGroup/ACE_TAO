@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file      server.cpp
- *
- *    A server program for the File IDL module
- *
+ *  @file server.cpp
+ *    @brief A server program for the File IDL module
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "File_i.h"
 #include "tao/debug.h"

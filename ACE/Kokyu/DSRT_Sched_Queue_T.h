@@ -1,6 +1,5 @@
 /**
- *  @file  DSRT_Sched_Queue_T.h
- *
+ *  @file DSRT_Sched_Queue_T.h
  *  @author Venkita Subramonian (venkita@cs.wustl.edu)
  */
 
@@ -77,7 +76,6 @@ namespace Kokyu
     int find(Guid_t guid,
              DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits>&
              found_item);
-
 
     /**
      * Insert an item in the priority queue. If item with same guid is

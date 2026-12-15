@@ -67,6 +67,7 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 
 #include "ast_field.h"
 
+/// An operation argument is a field with a direction.
 class TAO_IDL_FE_Export AST_Argument : public virtual AST_Field
 {
 public:
@@ -91,13 +92,10 @@ public:
   // Data Accessors.
   Direction direction () const;
 
-  // AST Dumping.
   void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Visiting.
   int ast_accept (ast_visitor *visitor) override;
 
-  // Cleanup.
   void destroy () override;
 
   static AST_Decl::NodeType const NT;

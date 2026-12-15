@@ -73,13 +73,13 @@ public:
   // = The Task_Base methods
   virtual int svc ();
 
-  // Caught any exception ?
+  /// Return the kind of exception caught by the worker.
   int received_ex_kind () const;
 
-  // Return number of received exceptions.
+  /// Return the number of exceptions received.
   int num_received_ex () const;
 
-  // Is test done ?
+  /// Mark the test as done.
   void done ();
 
 private:
@@ -167,8 +167,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   return 0;
 }
-
-// ****************************************************************
 
 Worker::Worker (CORBA::ORB_ptr orb)
 :    orb_ (CORBA::ORB::_duplicate (orb)),

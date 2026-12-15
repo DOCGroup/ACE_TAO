@@ -1,6 +1,5 @@
 /**
  * @file RTServer_Setup.inl
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 

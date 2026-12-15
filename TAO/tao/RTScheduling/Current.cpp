@@ -466,7 +466,7 @@ TAO_RTScheduler_Current_i::spawn (RTScheduling::ThreadAction_ptr start,
   new_current->DT (dt.in ());
 
   ACE_NEW_RETURN (dttask,
-                  DTTask (//thread_manager_,
+                  DTTask (
                           this->orb_,
                           this->dt_hash_,
                           new_current,
@@ -520,12 +520,12 @@ DTTask::activate_task (RTCORBA::Priority base_priority,
   if (this->activate (flags,
                       1,
                       0,//force_active
-                      native_priority,//priority
-                      -1,//grp_id
+                      native_priority, // priority
+                      -1, // grp_id
                       0,//ACE_Task_Base
                       0,//thread_handles
                       0,//stack
-                      stack//stack_size
+                      stack // stack_size
                       ) == -1)
     {
       if (ACE_OS::last_error () == EPERM)

@@ -1,6 +1,5 @@
 /**
  *  @file Event_Map_T.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -34,10 +33,8 @@ class TAO_Notify_Event_Map_T
 public:
   using ENTRY = TAO_Notify_Event_Map_Entry_T<PROXY>;
 
-  /// Constructor
   TAO_Notify_Event_Map_T ();
 
-  /// Destructor
   ~TAO_Notify_Event_Map_T ();
 
   /// Init

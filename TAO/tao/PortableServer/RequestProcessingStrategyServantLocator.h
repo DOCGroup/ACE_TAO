@@ -1,6 +1,5 @@
 /**
  *  @file RequestProcessingStrategyServantLocator.h
- *
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 #ifndef TAO_REQUESTPROCESSINGSTRATEGYSERVANTLOCATOR_H

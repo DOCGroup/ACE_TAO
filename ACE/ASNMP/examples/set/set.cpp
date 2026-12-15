@@ -1,12 +1,9 @@
-
-//=============================================================================
 /**
- *  @file    set.cpp
+ *  @file set.cpp
  *
- *  Sample application demonstrating synchronous Snmp::set API
+ *  @brief Sample application demonstrating synchronous Snmp::set API
  *  to update an oid in an SNMP Version 1 agent.
  */
-//=============================================================================
 
 /*===================================================================
   Copyright (c) 1996
@@ -52,7 +49,6 @@ private:
   UdpTarget target_;
   int valid_;
 };
-
 
 // main entry point
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])

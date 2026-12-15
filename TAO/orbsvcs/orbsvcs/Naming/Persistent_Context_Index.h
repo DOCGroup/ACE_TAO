@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Persistent_Context_Index.h
- *
+ *  @file Persistent_Context_Index.h
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_PERSISTENT_CONTEXT_INDEX_H
 #define TAO_PERSISTENT_CONTEXT_INDEX_H
@@ -111,7 +108,9 @@ public:
   /// from @c index_ (i.e., this context has just been destroyed).
   int unbind (char const *poa_id);
 
-  // = Accessors.
+  /// @}
+  /// @name Accessors
+  /// @{
 
   /// Return allocator.
   ACE_Allocator *allocator ();

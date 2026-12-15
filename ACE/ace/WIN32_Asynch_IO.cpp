@@ -202,8 +202,6 @@ ACE_WIN32_Asynch_Operation::ACE_WIN32_Asynch_Operation (ACE_WIN32_Proactor *win3
 
 ACE_WIN32_Asynch_Operation::~ACE_WIN32_Asynch_Operation () = default;
 
-// ************************************************************
-
 size_t
 ACE_WIN32_Asynch_Read_Stream_Result::bytes_to_read () const
 {
@@ -1228,8 +1226,6 @@ ACE_WIN32_Asynch_Read_File_Result::post_completion (ACE_Proactor_Impl *proactor)
   return ACE_WIN32_Asynch_Result::post_completion (proactor);
 }
 
-// ************************************************************
-
 ACE_WIN32_Asynch_Read_File::ACE_WIN32_Asynch_Read_File (ACE_WIN32_Proactor *win32_proactor)
   : ACE_Asynch_Operation_Impl (),
     ACE_Asynch_Read_Stream_Impl (),
@@ -2212,8 +2208,6 @@ ACE_WIN32_Asynch_Accept::proactor () const
   return ACE_WIN32_Asynch_Operation::proactor ();
 }
 
-// *********************************************************************
-
 ACE_HANDLE
 ACE_WIN32_Asynch_Connect_Result::connect_handle () const
 {
@@ -2333,8 +2327,6 @@ ACE_WIN32_Asynch_Connect_Result::post_completion (ACE_Proactor_Impl *proactor)
 {
   return ACE_WIN32_Asynch_Result::post_completion (proactor);
 }
-
-// *********************************************************************
 
 ACE_WIN32_Asynch_Connect::ACE_WIN32_Asynch_Connect (ACE_WIN32_Proactor * win32_proactor)
   : ACE_Asynch_Operation_Impl (),
@@ -2606,7 +2598,6 @@ ACE_WIN32_Asynch_Connect::connect_i (ACE_WIN32_Asynch_Connect_Result *result,
     }
 }
 
-
 // cancel_uncompleted
 // It performs cancellation of all pending requests
 //
@@ -2776,8 +2767,6 @@ ACE_WIN32_Asynch_Connect::handle_close (ACE_HANDLE fd, ACE_Reactor_Mask)
 
   return 0;
 }
-
-// *********************************************************************
 
 ACE_HANDLE
 ACE_WIN32_Asynch_Transmit_File_Result::socket () const
@@ -3274,8 +3263,6 @@ ACE_WIN32_Asynch_Read_Dgram_Result::~ACE_WIN32_Asynch_Read_Dgram_Result ()
   delete this->remote_address_;
 }
 
-//***************************************************************************
-
 ACE_WIN32_Asynch_Read_Dgram::~ACE_WIN32_Asynch_Read_Dgram () = default;
 
 ssize_t
@@ -3445,8 +3432,6 @@ ACE_WIN32_Asynch_Read_Dgram::ACE_WIN32_Asynch_Read_Dgram (ACE_WIN32_Proactor *wi
 {
 }
 
-//***********************************************
-
 size_t
 ACE_WIN32_Asynch_Write_Dgram_Result::bytes_to_write () const
 {
@@ -3600,9 +3585,6 @@ ACE_WIN32_Asynch_Write_Dgram_Result::complete (size_t bytes_transferred,
 }
 
 ACE_WIN32_Asynch_Write_Dgram_Result::~ACE_WIN32_Asynch_Write_Dgram_Result () = default;
-
-
-//***********************************************
 
 ACE_WIN32_Asynch_Write_Dgram::~ACE_WIN32_Asynch_Write_Dgram () = default;
 

@@ -1,6 +1,5 @@
 /**
- *  @file   EC_ProxyConsumer.h
- *
+ *  @file EC_ProxyConsumer.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -60,7 +59,6 @@ public:
   /// constructor...
   TAO_EC_ProxyPushConsumer (TAO_EC_Event_Channel_Base* event_channel);
 
-  /// destructor...
   virtual ~TAO_EC_ProxyPushConsumer ();
 
   /// Activate in the POA
@@ -164,8 +162,6 @@ private:
 
   virtual PortableServer::ObjectId object_id () = 0;
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_EC_ProxyPushConsumer_Guard

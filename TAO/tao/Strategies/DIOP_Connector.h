@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    DIOP_Connector.h
- *
- *  DIOP specific connector processing
- *
+ *  @file DIOP_Connector.h
+ *  @brief DIOP specific connector processing
  *  @author  Michael Kircher
  */
-//=============================================================================
 
 #ifndef TAO_DIOP_CONNECTOR_H
 #define TAO_DIOP_CONNECTOR_H
@@ -28,8 +24,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_Endpoint;
 class TAO_DIOP_Endpoint;
-
-// ****************************************************************
 
 /**
  * @class TAO_DIOP_Connector

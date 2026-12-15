@@ -10,19 +10,14 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
+/// Simple consumer object that subscribes to one event type.
 class Consumer : public POA_RtecEventComm::PushConsumer
 {
-  // = TITLE
-  //   Simple consumer object
-  //
-  // = DESCRIPTION
-  //   This class is a consumer of events.
-  //   It simply subscribes to one event type.
-  //
 public:
   Consumer ();
   // Constructor
 
+  /// Connects to the Event Channel.
   void connect (RtecEventChannelAdmin::ConsumerAdmin_ptr consumer_admin);
 
   /// Disconnects from the Event Channel.
@@ -33,14 +28,13 @@ public:
 
   void push (RtecEventComm::EventSet const &events) override;
   void disconnect_push_consumer () override;
-  // The skeleton methods.
 
 private:
   CORBA::ULong event_count_;
   // Keep track of the number of events received.
 
+  /// Proxy used to communicate with the Event Channel.
   RtecEventChannelAdmin::ProxyPushSupplier_var proxy_;
-  // The proxy
 };
 
 #endif /* CONSUMER_H */

@@ -1,9 +1,6 @@
 /**
- *  @file    test.idl
- *
- *  Simple IDL file to test collocated portable interceptor support.
- *
- *
+ *  @file test.idl
+ *  @brief Simple IDL file to test collocated portable interceptor support.
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
 

@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   IIOP_Factory.h
- *
+ *  @file IIOP_Factory.h
  *  @author Fred Kuhns <fredk@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_IIOP_FACTORY_H
 #define TAO_IIOP_FACTORY_H

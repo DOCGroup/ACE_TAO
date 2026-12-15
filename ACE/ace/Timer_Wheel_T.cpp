@@ -270,7 +270,6 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::is_empty () const
   return timer_count_ == 0;
 }
 
-
 /**
 * @return First (earliest) node in the wheel_'s earliest_spoke_ list
 */
@@ -451,7 +450,6 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::schedule_i
   p->set_next (n);
 }
 
-
 /**
 * Find the timer node by using the id as a pointer.  Then use set_interval()
 * on the node to update the interval.
@@ -477,7 +475,6 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::reset_interval (long ti
     }
   return -1;
 }
-
 
 /**
 * Goes through every list in the wheel and whenever we find one with the
@@ -555,7 +552,6 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (TYPE const& typ
 
   return num_canceled;
 }
-
 
 /**
 * Cancels the single timer that is specified by the timer_id.  In this
@@ -762,7 +758,6 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::get_first_i () const
   return 0;
 }
 
-
 /**
 * @return The iterator
 */
@@ -854,13 +849,11 @@ ACE_Timer_Wheel_Iterator_T<TYPE,FUNCTOR,ACE_LOCK,TIME_POLICY>::ACE_Timer_Wheel_I
   this->first();
 }
 
-
 /**
 * Destructor, at this level does nothing.
 */
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY>
 ACE_Timer_Wheel_Iterator_T<TYPE,FUNCTOR,ACE_LOCK,TIME_POLICY>::~ACE_Timer_Wheel_Iterator_T () = default;
-
 
 /**
 * Positions the iterator at the first position in the timing wheel
@@ -868,14 +861,13 @@ ACE_Timer_Wheel_Iterator_T<TYPE,FUNCTOR,ACE_LOCK,TIME_POLICY>::~ACE_Timer_Wheel_
 * this entry and current_node_ will point to the first entry in that spoke.
 *
 * If the wheel is empty, spoke_ will be equal timer_wheel_.spoke_count_ and
-* current_node_ would be 0.
+* current_node_ would be nullptr.
 */
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY> void
 ACE_Timer_Wheel_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::first ()
 {
   this->goto_next(0);
 }
-
 
 /**
 * Positions the iterator at the next node.
@@ -916,19 +908,12 @@ ACE_Timer_Wheel_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::goto_next (u_i
   this->current_node_ = 0;
 }
 
-/**
-* @return True when we there aren't any more items (when current_node_ == 0)
-*/
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY> bool
 ACE_Timer_Wheel_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::isdone () const
 {
   return this->current_node_ == 0;
 }
 
-/**
-* @return The node at the current spokeition in the sequence or nullptr if the wheel
-*         is empty
-*/
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY> ACE_Timer_Node_T<TYPE> *
 ACE_Timer_Wheel_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::item ()
 {

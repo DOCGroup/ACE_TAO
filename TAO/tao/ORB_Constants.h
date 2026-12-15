@@ -1,13 +1,9 @@
-//=============================================================================
 /**
- *  @file  ORB_Constants.h
- *
- *  Constants needed by various files.
- *
+ *  @file ORB_Constants.h
+ *  @brief Constants needed by various files.
  *  @author  Jeff Parsons
  *  @author  Ossama Othman
  */
-//=============================================================================
 
 #ifndef TAO_ORB_CONSTANTS_H
 #define TAO_ORB_CONSTANTS_H

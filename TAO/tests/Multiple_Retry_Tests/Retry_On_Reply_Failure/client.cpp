@@ -66,7 +66,7 @@ public:
   /// Indicates whether the invocation completed.
   bool invocation_completed () const;
 
-  // Is test done ?
+  /// Marks the test as done.
   void done ();
 
 private:
@@ -159,8 +159,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   return 0;
 }
-
-// ****************************************************************
 
 Worker::Worker (CORBA::ORB_ptr orb)
      :    orb_ (CORBA::ORB::_duplicate (orb)),

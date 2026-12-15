@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    data.cpp
- *
- *  Implementation file for the class containing test constants.
- *
+ *  @file data.cpp
+ *  @brief Implementation file for the class containing test constants.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "data.h"
 #include "tao/AnyTypeCode/TypeCode.h"
@@ -79,7 +74,6 @@ Data::Data (CORBA::ORB_var orb)
       // Get the POA_var object from Object_var.
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (obj.in ());
-
 
       // Generate values for the member variables.
      this->m_objref1 =

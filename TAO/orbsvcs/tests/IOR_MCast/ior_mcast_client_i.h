@@ -4,15 +4,9 @@
 #include "MCastC.h"
 #include "ace/SString.h"
 
+/// Obtains the server reference through a multicast IOR.
 class ior_mcast_Client_i
 {
-  // = TITLE
-  //     ior_mcast_client_i.h
-  //
-  // = DESCRIPTION
-  //      Helper class for the client which uses the mcast ior type to
-  //      get reference to the server.
-
  public:
   // = COnstructor and destructor.
   ior_mcast_Client_i ();

@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    operation_is.cpp
- *
- *  Visitor generating code for Operation in the implementation skeleton
- *
+ *  @file operation_is.cpp
+ *  @brief Visitor generating code for Operation in the implementation skeleton
  *  @author Yamuna Krishnamurthy (yamuna@cs.wustl.edu)
  */
-//=============================================================================
 
 #include "operation.h"
 

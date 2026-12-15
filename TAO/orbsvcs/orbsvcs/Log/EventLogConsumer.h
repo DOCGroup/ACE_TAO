@@ -1,14 +1,12 @@
-// ============================================================================
 /**
- *  @file   EventLogConsumer.h
+ *  @file EventLogConsumer.h
  *
- *  The EventLogConsumer connects to the EventLog and logs the events
+ *  @brief The EventLogConsumer connects to the EventLog and logs the events
  *  that are pushed to the EventLog.
  *
  *  @author Rob Ruff <rruff@scires.com>
- *  @D A Hanvey <d.hanvey@qub.ac.uk>
+ *  @author D A Hanvey <d.hanvey@qub.ac.uk>
  */
-// ============================================================================
 
 #ifndef TAO_TLS_EVENTLOGCONSUMER_H
 #define TAO_TLS_EVENTLOGCONSUMER_H
@@ -54,7 +52,6 @@ public:
   /// Constructor.
   TAO_Event_LogConsumer (TAO_EventLog_i * log);
 
-  /// Destructor.
   ~TAO_Event_LogConsumer () override;
 
   /// Connect to EventLog.

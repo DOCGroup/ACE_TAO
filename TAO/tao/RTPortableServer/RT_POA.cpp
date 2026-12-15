@@ -473,7 +473,6 @@ TAO_RT_POA::client_exposed_policies (CORBA::Short object_priority)
   return safe_client_exposed_policies._retn ();
 }
 
-
 // Standard POA interfaces
 PortableServer::POA_ptr
 TAO_RT_POA::create_POA (char const *adapter_name,

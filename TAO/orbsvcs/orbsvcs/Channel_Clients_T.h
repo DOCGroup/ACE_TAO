@@ -1,16 +1,12 @@
-//=============================================================================
 /**
- *  @file    Channel_Clients_T.h
- *
+ *  @file Channel_Clients_T.h
  *  @author Tim Harrison (harrison@cs.wustl.edu) and Douglas Schmidt (d.schmidt@vanderbilt.edu)
  *
- *  These classes allow applications to be consumer, suppliers, and
+ *  @brief These classes allow applications to be consumer, suppliers, and
  *  consumer suppliers, as well as being active objects.  This is
  *  accomplished with adapters to prevent the use of multiple
  *  inheritance (which is this root of all evil.)
  */
-//=============================================================================
-
 
 #ifndef ACE_CHANNEL_CLIENTS_T_H
 #define ACE_CHANNEL_CLIENTS_T_H
@@ -43,8 +39,6 @@ public:
 private:
   TARGET *target_;
 };
-
-// ************************************************************
 
 /**
  * @class ACE_PushSupplier_Adapter

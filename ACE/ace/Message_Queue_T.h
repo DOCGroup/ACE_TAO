@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Message_Queue_T.h
- *
+ *  @file Message_Queue_T.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_MESSAGE_QUEUE_T_H
 #define ACE_MESSAGE_QUEUE_T_H
@@ -639,7 +636,6 @@ private:
 /// Default thread-safe message queue type.
 using ACE_DEFAULT_MESSAGE_QUEUE_TYPE = ACE_Message_Queue<ACE_MT_SYNCH>;
 
-
 /**
  * @class ACE_Message_Queue_Iterator
  *
@@ -813,7 +809,7 @@ public:
                                u_int status_flags);
 
   /**
-   * Dequeue and return the <ACE_Message_Block *> at the head of the
+   * Dequeue and return the @c ACE_Message_Block pointer at the head of the
    * queue.  Returns -1 on failure, else the number of items still on
    * the queue.
    */
@@ -847,7 +843,7 @@ public:
 
 protected:
   /**
-   * Enqueue an <ACE_Message_Block *> in accordance with its priority.
+   * Enqueue an @c ACE_Message_Block pointer in accordance with its priority.
    * priority may be *dynamic* or *static* or a combination or *both*
    * It calls the priority evaluation function passed into the Dynamic
    * Message Queue constructor to update the priorities of all
@@ -863,7 +859,7 @@ protected:
                                  ACE_Dynamic_Message_Strategy::Priority_Status status);
 
   /**
-   * Dequeue and return the <ACE_Message_Block *> at the head of the
+   * Dequeue and return the @c ACE_Message_Block pointer at the head of the
    * logical queue.  Attempts first to dequeue from the pending
    * portion of the queue, or if that is empty from the late portion,
    * or if that is empty from the beyond late portion, or if that is
@@ -954,10 +950,10 @@ public:
     create_deadline_message_queue (size_t hwm = ACE_Message_Queue_Base::DEFAULT_HWM,
                                    size_t lwm = ACE_Message_Queue_Base::DEFAULT_LWM,
                                    ACE_Notification_Strategy * = 0,
-                                   u_long static_bit_field_mask = 0x3FFUL,        // 2^(10) - 1
-                                   u_long static_bit_field_shift = 10,            // 10 low order bits
-                                   u_long dynamic_priority_max = 0x3FFFFFUL,      // 2^(22)-1
-                                   u_long dynamic_priority_offset =  0x200000UL); // 2^(22-1)
+                                   u_long static_bit_field_mask = 0x3FFUL,
+                                   u_long static_bit_field_shift = 10,
+                                   u_long dynamic_priority_max = 0x3FFFFFUL,
+                                   u_long dynamic_priority_offset =  0x200000UL);
 
   /// Factory method for a dynamically prioritized (by laxity) ACE_Dynamic_Message_Queue
   /// @param hwm The high water mark for queued messages.
@@ -971,10 +967,10 @@ public:
     create_laxity_message_queue (size_t hwm = ACE_Message_Queue_Base::DEFAULT_HWM,
                                  size_t lwm = ACE_Message_Queue_Base::DEFAULT_LWM,
                                  ACE_Notification_Strategy * = 0,
-                                 u_long static_bit_field_mask = 0x3FFUL,        // 2^(10) - 1
-                                 u_long static_bit_field_shift = 10,            // 10 low order bits
-                                 u_long dynamic_priority_max = 0x3FFFFFUL,      // 2^(22)-1
-                                 u_long dynamic_priority_offset =  0x200000UL); // 2^(22-1)
+                                 u_long static_bit_field_mask = 0x3FFUL,
+                                 u_long static_bit_field_shift = 10,
+                                 u_long dynamic_priority_max = 0x3FFFFFUL,
+                                 u_long dynamic_priority_offset =  0x200000UL);
 
 
 #if defined (ACE_VXWORKS)
@@ -1324,7 +1320,7 @@ public:
   /**
    * Set the low watermark, which determines how many bytes must be in
    * the queue before supplier threads are allowed to enqueue
-   * additional <ACE_MESSAGE_TYPE>s.
+   * additional @c ACE_MESSAGE_TYPEs.
    */
   virtual void low_water_mark (size_t lwm);
   /// @}

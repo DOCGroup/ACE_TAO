@@ -1,6 +1,5 @@
 /**
- *  @file   EC_Gateway_IIOP.h
- *
+ *  @file EC_Gateway_IIOP.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *  @author Johnny Willemsen  (jwillemsen@remedy.nl)
  *
@@ -90,7 +89,7 @@ public:
   virtual void update_consumer (RtecEventChannelAdmin::ConsumerQOS const& sub) override;
   virtual void update_supplier (RtecEventChannelAdmin::SupplierQOS const& pub) override;
 
-  // Let the gateway reconnect itself to the consumer ec given exisiting QoS
+  /// Reconnect the gateway to the consumer event channel using the existing QoS.
   void reconnect_consumer_ec();
 
   /// Check whether the consumer event channel is non existent or not

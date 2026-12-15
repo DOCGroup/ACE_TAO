@@ -1,12 +1,8 @@
-//=============================================================================
 /**
  *  @file nsgroup_svc.cpp
- *
- *  This file implements nsgroup utility operations
- *
+ *  @brief This file implements nsgroup utility operations
  *  @author Phillip LaBanca <labancap@ociweb.com>
  */
-//=============================================================================
 
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Naming/FaultTolerant/nsgroup_svc.h"

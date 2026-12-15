@@ -250,7 +250,6 @@ TAO_FTEC_Event_Channel::replica_crashed (
   ec_impl_->replica_crashed(location);
 }
 
-
   /// EventChannelFacade Interface
 
 ::FtRtecEventChannelAdmin::ObjectId *

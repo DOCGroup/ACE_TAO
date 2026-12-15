@@ -1,6 +1,5 @@
 /**
- *  @file    Any_SArg_Traits.h
- *
+ *  @file Any_SArg_Traits.h
  *  @author Jeff Parsons
  *  @author Ossama Othman
  */

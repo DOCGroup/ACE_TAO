@@ -74,8 +74,6 @@ namespace TAO
   }
 }
 
-// =======================================================================
-
 namespace CORBA
 {
 /// Inserts a copy of a CORBA::Exception into an Any.

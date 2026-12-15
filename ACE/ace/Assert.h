@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Assert.h
- *
+ *  @file Assert.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_ASSERT_H
 #define ACE_ASSERT_H

@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    CC_tests.cpp
+ *  @file CC_tests.cpp
  *
- *    This class implements a number of test objects to test the
+ *    @brief This class implements a number of test objects to test the
  *    concurrency service.
  *
  *  @author Torben Worm <tworm@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "CC_tests.h"
 #include "ace/Log_Msg.h"
@@ -143,8 +139,6 @@ Test_Single_Lock_With_Mode::run (int /* times_to_run */)
   return CC_SUCCESS;
 }
 
-// ================================
-
 Test_Setup_LockSet::Test_Setup_LockSet (CC_naming_service *naming_service,
                                         char *name)
   : CC_Test (naming_service),
@@ -182,8 +176,6 @@ Test_Setup_LockSet::run (int /* times_to_run */)
   return CC_SUCCESS;
 }
 
-// ================================
-
 Test_Use_Already_Created_LockSet::
 Test_Use_Already_Created_LockSet (CC_naming_service *naming_service,
                                   char *name)
@@ -219,8 +211,6 @@ Test_Use_Already_Created_LockSet::run (int /* times_to_run */)
   return CC_SUCCESS;
 }
 
-// ================================
-
 Test_Unlock_Already_Created_LockSet::
 Test_Unlock_Already_Created_LockSet (CC_naming_service *naming_service,
                                      char *name)
@@ -254,8 +244,6 @@ Test_Unlock_Already_Created_LockSet::run (int /* times_to_run */)
 
   return CC_SUCCESS;
 }
-
-// ================================
 
 Test_Release_Not_Held_Lock::Test_Release_Not_Held_Lock (CC_naming_service *naming_service,
                                                         CosConcurrencyControl::lock_mode mode)

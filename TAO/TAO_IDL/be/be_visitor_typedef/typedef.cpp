@@ -1,19 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    typedef.cpp
- *
- *  Generic visitor generating code for Typedefs
- *
+ *  @file typedef.cpp
+ *  @brief Generic visitor generating code for Typedefs
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "typedef.h"
 
-// ******************************************************
 // Generic typedef visitor.
-// ******************************************************
 
 be_visitor_typedef::be_visitor_typedef (be_visitor_context *ctx)
   : be_visitor_decl (ctx)

@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    CC_client.h
+ *  @file CC_client.h
  *
- *    This class implements a client used to test the CosConcurrency
+ *    @brief This class implements a client used to test the CosConcurrency
  *    service.
  *
  *  @author Torben Worm <tworm@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "ace/Get_Opt.h"
 
@@ -35,7 +31,6 @@ CC_CommandList *cmdlist;
 extern FILE *ace_cc_yyin;
 // end of parser stuff
 
-
 /**
  * @class CC_Client
  *
@@ -51,7 +46,6 @@ public:
   /// Default constructor.
   CC_Client ();
 
-  /// Destructor.
   ~CC_Client ();
 
   /// Run the test.

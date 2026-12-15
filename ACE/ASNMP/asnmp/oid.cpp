@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file     oid.cpp
+ *  @file oid.cpp
  *
- * This module contains the implementation of the oid class. This
+ * @brief This module contains the implementation of the oid class. This
  * includes all protected and public member functions. The oid class
  * may be compiled stand alone without the use of any other library.
  *
  *  @author Peter E MellquistMichael R MacFaden  mrm@cisco.com - rework & ACE port
  */
-//=============================================================================
 
 /*===================================================================
   Copyright (c) 1996
@@ -40,7 +37,6 @@ enum Defs {SNMPBUFFSIZE=300,
 
 #define NO_MEM_STR "ERROR: Oid::to_string: memory allocation failure"
 
-//=============[Oid::get_syntax()]====================================
 SmiUINT32 Oid::get_syntax()
 {
   return sNMP_SYNTAX_OID;
@@ -116,10 +112,7 @@ Oid::Oid(unsigned long const *raw_oid, size_t oid_len)
   }
 }
 
-//=============[Oid::~Oid]==============================================
-// destructor
-//
-// free up the descriptor space
+/// Release the descriptor storage.
 Oid::~Oid()
 {
   // free up the octet deep memory
@@ -152,12 +145,7 @@ void Oid::set_data( char const *dotted_oid_string)
     set_invalid();
 }
 
-
-//=============[Oid:: operator = const Oid &oid ]==========================
-// assignment to another oid object overloaded
-//
-// free the existing oid
-// create a new one from the object passed in
+/// Assign from another OID.
 // TODO: measure perf vs memory of no realloc in case where len >= oid.len
 Oid& Oid::operator=( Oid const &oid)
 {
@@ -321,8 +309,7 @@ bool operator>=( Oid const &x,Oid const &y)
     return false;
 }
 
-//===============[Oid::oidval ]=============================================
-// return the WinSnmp oid part
+/// Return the WinSNMP OID representation.
 SmiLPOID Oid::oidval()
 {
   return (SmiLPOID) &smival.value.oid;
@@ -359,8 +346,7 @@ void Oid::trim( size_t const n)
   }
 }
 
-//===============[Oid::set_invalid() ]====================
-// make this object invalid by resetting all values
+/// Invalidate this OID and release its storage.
 void Oid::set_invalid() {
   delete [] smival.value.oid.ptr;
   smival.value.oid.ptr = 0;
@@ -369,7 +355,6 @@ void Oid::set_invalid() {
   iv_str = 0;
 }
 
-//===============[Oid::set_null() ]====================
 void Oid::set_null() {
   smival.syntax = sNMP_SYNTAX_OID;
   smival.value.oid.ptr = 0;
@@ -564,7 +549,6 @@ int Oid::StrToOid( char const *string, SmiLPOID dstOid, size_t& how_many)
     index++;  // bump the counter
   }
 
-
   // get some space for the real oid
   ACE_NEW_RETURN(dstOid->ptr, SmiUINT32[ index], -1);
   // TODO: make tmp autoptr type delete [] temp to prevent leak
@@ -583,9 +567,7 @@ int Oid::StrToOid( char const *string, SmiLPOID dstOid, size_t& how_many)
   return 0;
 }
 
-
-//===============[Oid::OidCopy( source, destination) ]====================
-// Copy an oid, return bytes copied
+/// Copy an OID value and report the number of copied sub-identifiers.
 int Oid::OidCopy( SmiLPOID srcOid, SmiLPOID dstOid, size_t& how_many_bytes)
 {
   // check source len ! zero
@@ -729,8 +711,6 @@ int Oid::OidToStr( SmiLPOID srcOid, unsigned long size,
   return 0;
 }
 
-
-//================[ general Value = operator ]========================
 SnmpSyntax& Oid::operator=( SnmpSyntax &val)
 {
   // protect against assignment from self
@@ -760,7 +740,6 @@ unsigned long& Oid::operator[](size_t position)
   return smival.value.oid.ptr[position];
 }
 
-//================[ clone ]===========================================
 SnmpSyntax *Oid::clone() const
 {
   return (SnmpSyntax *) new Oid(*this);

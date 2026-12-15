@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   Counting_Consumer.h
- *
+ *  @file Counting_Consumer.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef CEC_COUNTING_CONSUMER_H
 #define CEC_COUNTING_CONSUMER_H
@@ -41,11 +37,13 @@ public:
   /// expected count.
   void dump_results (int expected_count, int tolerance);
 
-  // = The CosEventComm::PushConsumer methods
+  /// @name CosEventComm::PushConsumer operations
+  /// @{
 
   /// The skeleton methods.
   void push (CORBA::Any const &events) override;
   void disconnect_push_consumer () override;
+  /// @}
 
   /// Keep track of the number of events received.
   CORBA::ULong event_count;
@@ -60,8 +58,6 @@ protected:
   /// The name
   char const *name_;
 };
-
-// ****************************************************************
 
 /**
  * @class CEC_Pull_Counting_Consumer
@@ -87,9 +83,11 @@ public:
   CORBA::Any *pull ();
   CORBA::Any *try_pull (CORBA::Boolean_out has_event);
 
-  // = The CosEventComm::PullConsumer methods
+  /// @name CosEventComm::PullConsumer operations
+  /// @{
   /// The skeleton methods.
   void disconnect_pull_consumer () override;
+  /// @}
 
   /// Keep track of the number of events received.
   CORBA::ULong event_count;
@@ -105,8 +103,6 @@ protected:
   char const *name_;
 };
 
-// ****************************************************************
-
 class CEC_Test_Export CEC_Counting_Consumer_Task : public ACE_Task_Base
 {
 public:
@@ -114,7 +110,6 @@ public:
   CEC_Counting_Consumer_Task (CEC_Pull_Counting_Consumer *consumer,
                               int milliseconds = 0);
 
-  // = Check the ACE_Task_Base documentation.
   int svc () override;
 
   void stop ();
@@ -133,7 +128,7 @@ private:
   /// Count the number of pull() calls
   CORBA::ULong pull_count_;
 
-  /// If not zero then pause for <milliseconds> before sending each
+  /// If nonzero, pause for @c milliseconds_ before each
   /// event.
   int milliseconds_;
 

@@ -42,7 +42,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     CORBA::Object_var obj = orb->string_to_object (ior);
 
-    // force a scope to see the destruction of the server object
+      // Force a scope to observe destruction of the smart proxy.
     {
       Test_Smart_Factory *test_factory = 0;
       ACE_NEW_RETURN (test_factory,

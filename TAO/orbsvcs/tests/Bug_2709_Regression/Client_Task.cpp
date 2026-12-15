@@ -127,7 +127,7 @@ int Client_Task::svc ()
         Test::_narrow (collocated_server.in ());
 
       if (!collocated_server->_is_collocated())
-        { // Collocation is disabled, just skip the test - it has no sense.
+        {
           ACE_DEBUG ((LM_ERROR, "Test has no sense, because collocation is disabled.\n"));
         }
       else

@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    Codecs_Test.cpp
- *
- *  Checks the functionality of the ACE Codecs class.
- *
+ *  @file Codecs_Test.cpp
+ *  @brief Checks the functionality of the ACE Codecs class.
  *  @author Krishnakumar B <kitty@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/Codecs.h"

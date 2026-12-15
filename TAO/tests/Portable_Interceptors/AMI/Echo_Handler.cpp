@@ -1,6 +1,5 @@
 /**
  * @file Echo_Handler.cpp
- *
  * @author Carlos O'Ryan <coryan@atdesk.com>
  */
 #include "Echo_Handler.h"

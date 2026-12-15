@@ -1,16 +1,12 @@
-//=============================================================================
 /**
- *  @file    Singleton.h
- *
+ *  @file Singleton.h
  *  @brief
- *
  *  @author Tim Harrison <harrison@cs.wustl.edu>
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Chris Lahey
  *  @author Rich Christy
  *  @author David Levine <levine@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef ACE_SINGLETON_H
 #define ACE_SINGLETON_H
@@ -92,7 +88,6 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 protected:
-  /// Default constructor.
   ACE_Singleton ();
 
   /// Contained instance.
@@ -139,7 +134,6 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 protected:
-  /// Default constructor.
   ACE_Unmanaged_Singleton ();
 
   /// Pointer to the Singleton (ACE_Cleanup) instance.
@@ -185,7 +179,6 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 protected:
-  /// Default constructor.
   ACE_TSS_Singleton ();
 
   /// Contained instance.
@@ -231,7 +224,6 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 protected:
-  /// Default constructor.
   ACE_Unmanaged_TSS_Singleton ();
 
   /// Pointer to the Singleton (ACE_Cleanup) instance.
@@ -290,7 +282,6 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 protected:
-  /// Default constructor.
   ACE_DLL_Singleton_T ();
 
   /// Destructor.

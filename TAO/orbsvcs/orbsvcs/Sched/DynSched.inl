@@ -1,6 +1,5 @@
 /**
- *  @file    DynSched.inl
- *
+ *  @file DynSched.inl
  *  @author Chris Gill
  */
 

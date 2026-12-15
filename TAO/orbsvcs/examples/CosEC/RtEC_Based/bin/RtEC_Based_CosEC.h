@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file   RtEC_Based_CosEC.h
- *
+ *  @file RtEC_Based_CosEC.h
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
- *
- * The COS Event Channel service.
+ * @brief The COS Event Channel service.
  */
-//=============================================================================
-
 
 #ifndef RTEC_BASED_COSEC_H
 #define RTEC_BASED_COSEC_H
@@ -52,7 +47,8 @@ class RtEC_Based_CosEC : public CosEC_ServantBase
   void shutdown ();
 
 protected:
-  // = Methods from CosEC_ServantBase
+  /// @name CosEC_ServantBase hooks
+  /// @{
   /// Create a local rtec.
   virtual POA_RtecEventChannelAdmin::EventChannel_ptr
   create_rtec ();
@@ -62,6 +58,7 @@ protected:
 
   /// Deactivates the rtec.
   virtual void deactivate_rtec ();
+  /// @}
 
   /// initialize the ORB.
   void init_ORB (int& argc, ACE_TCHAR *argv []);
@@ -72,7 +69,6 @@ protected:
   /// Locate a rtec.
   void locate_rtec ();
 
-  // = Data members
   /// The name we use to register with the Naming Service.
   const ACE_TCHAR *service_name;
 

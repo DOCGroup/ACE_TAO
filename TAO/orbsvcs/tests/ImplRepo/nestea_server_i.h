@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file    nestea_server_i.h
+ *  @file nestea_server_i.h
  *
- *  Server that sets up the ORB and handles the registration and execution
+ *  @brief Server that sets up the ORB and handles the registration and execution
  *  of the Nestea Bookshelf Server.
  *
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #if !defined (NESTEA_SERVER_I_H)
 #define NESTEA_SERVER_I_H

@@ -1,16 +1,10 @@
-
-//=============================================================================
 /**
- *  @file    server.cpp
- *
+ *  @file server.cpp
  *  @author Source code used in TAO has been modified and adapted from thecode provided in the book
  *  @author "Advanced CORBA Programming with C++"by Michi Henning and Steve Vinoski. Copyright1999. Addison-Wesley
  *  @author Reading
  *  @author MA.  Used with permission ofAddison-Wesley.Modified for TAO by Mike Moran <mm4@cs.wustl.edu>
  */
-//=============================================================================
-
-
 #include "server.h"
 #include <ace/streams.h>
 #include <ace/OS_NS_time.h>

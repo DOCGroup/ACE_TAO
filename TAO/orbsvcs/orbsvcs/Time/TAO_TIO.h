@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    TAO_TIO.h
- *
- *  This class implements the CosTime::TIO IDL interface.
- *
+ *  @file TAO_TIO.h
+ *  @brief This class implements the CosTime::TIO IDL interface.
  *  @author Vishal Kachroo  <vishal@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_TIO_H
 #define TAO_TIO_H
@@ -32,7 +27,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Time_Serv_Export TAO_TIO : public POA_CosTime::TIO
 {
 public:
-  /// Constructor.
   TAO_TIO (TimeBase::TimeT lower,
            TimeBase::TimeT upper);
 

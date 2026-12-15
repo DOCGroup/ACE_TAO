@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    constant.h
- *
- *  Visitors for generation of code for Constant
- *
+ *  @file constant.h
+ *  @brief Visitors for generation of code for Constant
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "be_constant.h"
 #include "be_module.h"

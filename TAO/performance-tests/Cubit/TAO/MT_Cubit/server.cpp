@@ -1,15 +1,10 @@
-
-//=============================================================================
 /**
- *  @file    server.cpp
- *
+ *  @file server.cpp
  *  @author Andy Gokhale
  *  @author Sumedh Mungee
  *  @author Sergio Flores-Gaitan
  *  @author and Nagarajan Surendran
  */
-//=============================================================================
-
 
 #include "ace/config-all.h"
 

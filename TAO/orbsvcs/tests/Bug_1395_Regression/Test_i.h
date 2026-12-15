@@ -16,7 +16,6 @@ public:
    Test_i &operator= (Test_i const &) = delete;
    Test_i &operator= (Test_i &&) = delete;
 
-   /// Destructor
    ~Test_i () override;
 
    /// Try and create a persistant POA

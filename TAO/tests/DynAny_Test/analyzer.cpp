@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    analyzer.cpp
+ *  @file analyzer.cpp
  *
- *  This file contains a DynAny analyzer that dumps the contents of a DynAny
+ *  @brief This file contains a DynAny analyzer that dumps the contents of a DynAny
  *  to the logging.
  *
  *  @author  Johnny Willemsen  (jwillemsen@remedy.nl)
  */
-//=============================================================================
 
 #include "analyzer.h"
 

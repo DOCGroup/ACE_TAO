@@ -611,7 +611,6 @@ TAO_Default_Resource_Factory::add_to_ior_parser_names (char const *curarg)
   return 0;
 }
 
-
 // This is virtual and protected...
 int
 TAO_Default_Resource_Factory::load_default_protocols ()
@@ -1245,8 +1244,6 @@ int TAO_Default_Resource_Factory::transport_idle_scan_interval () const
 {
   return this->transport_idle_scan_interval_;
 }
-
-// ****************************************************************
 
 ACE_STATIC_SVC_DEFINE (TAO_Default_Resource_Factory,
                        ACE_TEXT ("Resource_Factory"),

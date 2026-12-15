@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file     UIPMC_Connector.h
- *
- *  MIOP specific connector processing.
- *
+ *  @file UIPMC_Connector.h
+ *  @brief MIOP specific connector processing.
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_UIPMC_CONNECTOR_H
 #define TAO_UIPMC_CONNECTOR_H
@@ -23,8 +19,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// ****************************************************************
-
 /**
  * @class TAO_UIPMC_Connector
  *
@@ -37,10 +31,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_PortableGroup_Export TAO_UIPMC_Connector : public TAO_Connector
 {
 public:
-  /// Constructor.
   TAO_UIPMC_Connector ();
 
-  /// Destructor.
   ~TAO_UIPMC_Connector () override = default;
 
   // = The TAO_Connector methods, please check the documentation on

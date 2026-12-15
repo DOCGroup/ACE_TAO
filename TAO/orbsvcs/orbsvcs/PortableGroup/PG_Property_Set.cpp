@@ -1,7 +1,7 @@
 /**
- *  @file    PG_Property_Set.cpp
+ *  @file PG_Property_Set.cpp
  *
- *  This file implements classes to help manage the Properties
+ *  @brief This file implements classes to help manage the Properties
  *  defined in the Portable Object Group.
  *
  *  @note This started as a simple helper class to make decoding sets of properties

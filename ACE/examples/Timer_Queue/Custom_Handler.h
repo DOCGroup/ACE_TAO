@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file    Custom_Handler.h
+ *  @file Custom_Handler.h
  *
- *  This is a custom event handler to be used with the thread timer queue
+ *  @brief This is a custom event handler to be used with the thread timer queue
  *  adapter, and its appropriate upcall.
  *
  *  @author Alon Diamant <diamant.alon@gmail.com>
  */
-//=============================================================================
-
 
 #ifndef _CUSTOM_HANDLER_H_
 #define _CUSTOM_HANDLER_H_
@@ -47,7 +44,6 @@ class Custom_Handler
         // messages.
         int id_;
 };
-
 
 /// CWorkItemAndParamTupleUpcall
 ///

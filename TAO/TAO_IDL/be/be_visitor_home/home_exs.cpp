@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    home_exs.cpp
- *
- *  Visitor generating code for homes in the exec impl source.
- *
+ *  @file home_exs.cpp
+ *  @brief Visitor generating code for homes in the exec impl source.
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "home.h"
 

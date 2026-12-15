@@ -1,13 +1,9 @@
-//=============================================================================
 /**
- *  @file    Value_TypeCode.h
- *
- *  Header file for a @c tk_value and @c tk_event
+ *  @file Value_TypeCode.h
+ *  @brief Header file for a @c tk_value and @c tk_event
  *  @c CORBA::TypeCodes.
- *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_VALUE_TYPECODE_H
 #define TAO_VALUE_TYPECODE_H

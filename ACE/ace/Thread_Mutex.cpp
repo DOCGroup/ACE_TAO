@@ -1,6 +1,5 @@
 /**
  * @file Thread_Mutex.cpp
- *
  * @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 
@@ -33,15 +32,12 @@ ACE_Thread_Mutex::dump () const
 
 ACE_Thread_Mutex::~ACE_Thread_Mutex ()
 {
-// ACE_TRACE ("ACE_Thread_Mutex::~ACE_Thread_Mutex");
   this->remove ();
 }
 
 ACE_Thread_Mutex::ACE_Thread_Mutex (ACE_TCHAR const *name, ACE_mutexattr_t *arg)
   : removed_ (false)
 {
-//  ACE_TRACE ("ACE_Thread_Mutex::ACE_Thread_Mutex");
-
   if (ACE_OS::thread_mutex_init (&this->lock_,
                                  0,
                                  name,

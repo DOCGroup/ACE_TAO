@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    NT_Naming_Service.h
- *
- *  Run the TAO Naming Service as a Windows NT Service.
- *
+ *  @file NT_Naming_Service.h
+ *  @brief Run the TAO Naming Service as a Windows NT Service.
  *  @author John Tucker <jtucker@infoglide.com> and Mike Vitalo <mvitalo@infoglide.com>
  */
-//=============================================================================
-
 
 #ifndef TAO_NT_NAMING_SERVICE_H
 #define TAO_NT_NAMING_SERVICE_H
@@ -33,7 +28,7 @@ public:
   TAO_NT_Naming_Service ();
   virtual ~TAO_NT_Naming_Service ();
 
-  /// We override <handle_control> because it handles stop requests
+  /// We override @c handle_control() because it handles stop requests
   /// privately.
   virtual void handle_control (DWORD control_code);
 

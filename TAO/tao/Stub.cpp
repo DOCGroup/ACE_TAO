@@ -391,7 +391,6 @@ TAO_Stub::forward_back_one ()
     }
 }
 
-
 // Note that if the repository ID (typeID) is NULL, it will make
 // narrowing rather expensive, though it does ensure that type-safe
 // narrowing code gets thoroughly exercised/debugged!  Without a
@@ -403,7 +402,6 @@ TAO_Stub::forward_back_one ()
 // routines need only ensure that the data being passed in is not
 // being modified by any other thread.
 //
-// ****************************************************************
 
 #if (TAO_HAS_CORBA_MESSAGING == 1)
 

@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    interface_fwd_ch.cpp
- *
- *  Visitor generating code for Interface_Fwd node in the client header.
- *
+ *  @file interface_fwd_ch.cpp
+ *  @brief Visitor generating code for Interface_Fwd node in the client header.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "interface_fwd.h"
 
@@ -19,7 +14,6 @@ be_visitor_interface_fwd_ch::be_visitor_interface_fwd_ch (
 
 be_visitor_interface_fwd_ch::~be_visitor_interface_fwd_ch () = default;
 
-// Visit the interface_fwd_ch node and its scope.
 int
 be_visitor_interface_fwd_ch::visit_interface_fwd (be_interface_fwd *node)
 {

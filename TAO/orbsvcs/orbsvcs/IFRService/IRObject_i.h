@@ -1,8 +1,6 @@
 /**
- *  @file    IRObject_i.h
- *
- *  IRObject servant class.
- *
+ *  @file IRObject_i.h
+ *  @brief IRObject servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Timer_Hash_T.h
- *
+ *  @file Timer_Hash_T.h
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef ACE_TIMER_HASH_T_H
 #define ACE_TIMER_HASH_T_H
@@ -117,7 +114,6 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, class BUCKET, typename TIME
 class ACE_Timer_Hash_Iterator_T : public ACE_Timer_Queue_Iterator_T <TYPE>
 {
 public:
-  /// Constructor.
   using Hash = ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>;
   ACE_Timer_Hash_Iterator_T (Hash &);
 
@@ -174,7 +170,7 @@ public:
   /**
    * Default constructor. @a table_size determines the size of the
    * hash table.  @a upcall_functor is the instance of the FUNCTOR
-   * to be used by the buckets. If @a upcall_functor is 0, a default
+   * to be used by the buckets. If @a upcall_functor is nullptr, a default
    * FUNCTOR will be created.
    */
   ACE_Timer_Hash_T (size_t table_size,
@@ -184,9 +180,9 @@ public:
 
   /**
    * Default constructor. @a upcall_functor is the instance of the
-   * FUNCTOR to be used by the queue. If @a upcall_functor is 0, Timer
+   * FUNCTOR to be used by the queue. If @a upcall_functor is nullptr, Timer
    * Hash will create a default FUNCTOR.  @a freelist the freelist of
-   * timer nodes.  If 0, then a default freelist will be created.  The default
+   * timer nodes.  If nullptr, then a default freelist will be created. The default
    * size will be ACE_DEFAULT_TIMERS and there will be no preallocation.
    */
   ACE_Timer_Hash_T (FUNCTOR *upcall_functor = nullptr,
@@ -225,7 +221,7 @@ public:
 
   /**
    * Cancel the single timer that matches the @a timer_id value (which
-   * was returned from the <schedule> method).  If act is non-NULL
+   * was returned from the @c schedule method).  If act is not nullptr
    * then it will be set to point to the ``magic cookie'' argument
    * passed in when the timer was registered.  This makes it possible
    * to free up the memory and avoid memory leaks.  If

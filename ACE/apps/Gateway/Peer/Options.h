@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Options.h
- *
+ *  @file Options.h
  *  @author Douglas C. Schmidt
  */
-//=============================================================================
-
 
 #ifndef OPTIONS_H
 #define OPTIONS_H
@@ -37,7 +33,8 @@ public:
   /// Parse the arguments and set the options.
   void parse_args (int argc, ACE_TCHAR *argv[]);
 
-  // = Accessor methods.
+  /// @name Option accessors
+  /// @{
   /// Determine if an option is enabled.
   int enabled (int option) const;
 
@@ -75,6 +72,7 @@ public:
 
   /// Returns a reference to the connection id.
   CONNECTION_ID &connection_id ();
+  /// @}
 
 private:
   enum

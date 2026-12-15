@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    Echo_Client_i.h
- *
- *  This class implements the  interface calls for RMI.
- *
+ *  @file Echo_Client_i.h
+ *  @brief This class implements the  interface calls for RMI.
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef ECHO_CLIENT_I_H
 #define ECHO_CLIENT_I_H

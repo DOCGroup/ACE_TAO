@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Service_Object.h
- *
+ *  @file Service_Object.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_SERVICE_OBJECT_H
 #define ACE_SERVICE_OBJECT_H
@@ -45,7 +42,6 @@ public:
   /// Constructor.
   ACE_Service_Object (ACE_Reactor * = 0);
 
-  /// Destructor.
   ~ACE_Service_Object () override;
 
   /// Temporarily disable a service without removing it completely.

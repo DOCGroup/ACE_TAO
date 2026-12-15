@@ -1,11 +1,10 @@
 /**
- *  @file    Local_Tokens.h
- *
+ *  @file Local_Tokens.h
  *  @author Karl-Heinz Dorn <kdorn@erlh.siemens.de>
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Tim Harrison <harrison@cs.wustl.edu>
  *
- * This file contains definitions for the following classes:
+ * @brief This file contains definitions for the following classes:
  *
  * public:
  *   7. ACE_Token_Proxy
@@ -208,7 +207,6 @@ public:
   ACE_TSS_TPQ_Entry (ACE_Token_Proxy const *proxy,
                      ACE_TCHAR const *client_id);
 
-  /// Destructor.
   virtual ~ACE_TSS_TPQ_Entry () = default;
 
   /// Allows us to pass args to the construction of the TSS object.
@@ -487,7 +485,6 @@ public:
   /// Constructor
   explicit ACE_Mutex_Token (ACE_TCHAR const* name);
 
-  /// Destructor
   virtual ~ACE_Mutex_Token ();
 
   // = Synchronization operations.
@@ -582,7 +579,6 @@ public:
   /// Constructor.
   explicit ACE_RW_Token (ACE_TCHAR const* name);
 
-  /// Destructor.
   virtual ~ACE_RW_Token ();
 
   // = Synchronization operations.
@@ -895,7 +891,6 @@ protected:
 class ACE_Export ACE_Null_Token : public ACE_Token_Proxy
 {
 public:
-  /// Construction.
   ACE_Null_Token () = default;
 
   /// Destructor.

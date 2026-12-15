@@ -1,14 +1,9 @@
-
-//=============================================================================
 /**
- *  @file    ami_cs.cpp
- *
- *  Visitor generating code for Operation in the stubs file.
- *
+ *  @file ami_cs.cpp
+ *  @brief Visitor generating code for Operation in the stubs file.
  *  @author Aniruddha Gokhale
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu> Michael Kircher
  */
-//=============================================================================
 
 #include "operation.h"
 

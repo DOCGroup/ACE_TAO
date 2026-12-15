@@ -93,7 +93,8 @@ public:
   int thr_wc_size;           // Max number of threads.
 
 private:
-  ACE_Profile_Timer _itimer;            // Keep track of time.
+  /// Keep track of time.
+  ACE_Profile_Timer _itimer;
   ACE_TCHAR     *_service_entry;        // Name of the shared object file and shared object.
   ACE_TCHAR     *_mapped_file;          // Name of the mapped file.
   ACE_TCHAR     *_pipe_addr;            // Name of the STREAM pipe.

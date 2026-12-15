@@ -1,6 +1,5 @@
 /**
  *  @file Subscription_Change_Worker.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 

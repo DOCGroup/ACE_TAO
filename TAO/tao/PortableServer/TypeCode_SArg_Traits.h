@@ -1,6 +1,5 @@
 /**
- *  @file    TypeCode_SArg_Traits.h
- *
+ *  @file TypeCode_SArg_Traits.h
  *  @author  Ossama Othman
  */
 #ifndef TAO_TYPECODE_SARG_TRAITS_H

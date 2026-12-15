@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    servant_svh.cpp
+ *  @file servant_svh.cpp
  *
- *  Visitor generating code for a servant class in the
+ *  @brief Visitor generating code for a servant class in the
  *  servant header.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "component.h"
 

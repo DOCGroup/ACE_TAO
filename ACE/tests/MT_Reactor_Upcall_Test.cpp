@@ -1,16 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    MT_Reactor_Upcall_Test.cpp
+ *  @file MT_Reactor_Upcall_Test.cpp
  *
- *  This is a test that shows how to handle upcalls from the
+ *  @brief This is a test that shows how to handle upcalls from the
  *  TP_Reactor and the WFMO_Reactor when the event loop is being run
  *  by multiple threads.
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/OS_NS_string.h"

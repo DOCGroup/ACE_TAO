@@ -23,7 +23,7 @@ Zlib_CompressorFactory::get_compressor (
 
     ::Compression::Compressor_ptr compressor = nullptr;
 
-    {   // Ensure scoped lock for compressor Map container
+    {
 
         ACE_GUARD_RETURN( TAO_SYNCH_MUTEX, ace_mon, this->mutex_, 0 );
 

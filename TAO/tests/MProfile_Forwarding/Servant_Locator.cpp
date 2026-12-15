@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file     Servant_Locator.cpp
+ *  @file Servant_Locator.cpp
  *
- *   Implementation of MyFooServantLocator class , used with a POA
+ *   @brief Implementation of MyFooServantLocator class , used with a POA
  *   having a NON_RETAIN policy.
  *
  *  @author  Irfan Pyarali  Michael Kircher
  */
-//=============================================================================
-
 
 #include "Servant_Locator.h"
 #include "ace/Log_Msg.h"

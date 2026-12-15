@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    Network_Adapters_Test.cpp
- *
- *  Tests the ICMP-echo support in ACE.
- *
+ *  @file Network_Adapters_Test.cpp
+ *  @brief Tests the ICMP-echo support in ACE.
  *  @author Robert S. Iakobashvili <coroberti@gmail.com> <coroberti@walla.co.il> Gonzalo A. Diethelm <gonzalo.diethelm@aditiva.com>
  */
-//=============================================================================
-
 
 // We need this to be able to check for ACE_HAS_ICMP_SUPPORT
 #include "ace/config-all.h"

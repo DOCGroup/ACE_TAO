@@ -1,15 +1,13 @@
-//=============================================================================
 /**
- *  @file   Policy_Set.h
+ *  @file Policy_Set.h
  *
- *  A Policy Container that provides O(1) time access for policy that
+ *  @brief A Policy Container that provides O(1) time access for policy that
  *  support caching (see orbconf.h).
  *
  *  @author Angelo Cosaro (corsaro@cs.wustl.edu)
  *  @author Frank Hunleth (fhunleth@cs.wustl.edu)
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
 
 #ifndef TAO_POLICY_SET_H
 #define TAO_POLICY_SET_H
@@ -44,7 +42,6 @@ public:
   /// Copy constructor.
   TAO_Policy_Set (TAO_Policy_Set const &rhs);
 
-  /// Destructor
   ~TAO_Policy_Set ();
 
   /// Copy the state from @a source, it uses the copy() operator to

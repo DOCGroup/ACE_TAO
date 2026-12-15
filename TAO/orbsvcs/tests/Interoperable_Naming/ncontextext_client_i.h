@@ -1,15 +1,12 @@
-//=============================================================================
 /**
- *  @file    ncontextext_client_i.h
+ *  @file ncontextext_client_i.h
  *
- *  This class implements a simple CORBA client which
+ *  @brief This class implements a simple CORBA client which
  *  converts a Name to a string and viceversa, forms a IIOPNAME
  *  url address and can resolve a stringified name.
  *
  *  @author Priyanka Gontla <pgontla@ece.uci.edu>
  */
-//=============================================================================
-
 
 #if !defined (NCONTEXTEXT_CLIENT_I_H)
 #define NCONTEXTEXT_CLIENT_I_H

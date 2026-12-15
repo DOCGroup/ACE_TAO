@@ -11,15 +11,13 @@
 #include "ace/Svc_Handler.h"
 #include "ace/Sig_Adapter.h"
 
+/**
+ * Communicates with a server using a state machine to track interaction
+ * with the user and server.
+ */
 template <typename PEER_STREAM>
 class Peer_Handler : public ACE_Svc_Handler<PEER_STREAM, ACE_SYNCH>
 {
-  // = TITLE
-  //   Handles communication with the server.
-  //
-  // = DESCRIPTION
-  //   This class uses a very clever state machine pattern to keep
-  //   track of how it interacts with the user and the server.
 public:
   Peer_Handler (ACE_Reactor *r = 0);
 
@@ -40,15 +38,19 @@ public:
   virtual int handle_timeout (ACE_Time_Value const &time,
                               void const *);
 protected:
-  // = These methods implement the State pattern.
+  /// @name State handlers
+  /// @{
   int uninitialized ();
   int connected ();
   int stdio ();
+  /// @}
 
+  /// Tracks the current state handler.
   int (Peer_Handler<PEER_STREAM>::*action_) ();
   // Keeps track of which state we are in.
 };
 
+/// Illustrates the ACE_Connector interface.
 template <typename SVC_HANDLER, typename PEER_CONNECTOR>
 class IPC_Client : public ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>
 {
@@ -69,14 +71,15 @@ public:
   // Destroy the IPC client.
 
   virtual int svc ();
-  // Run the svc.
 
 private:
   using inherited = ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>;
 
+  /// Options for the active connection factory.
   ACE_Synch_Options options_;
   // Options for the active connection factory.
 
+  /// Tracks shutdown after receipt of SIGINT.
   ACE_Sig_Adapter done_handler_;
   // Keeps track of when we shut down due to receipt of the SIGINT
   // signal.

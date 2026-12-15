@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    driver.cpp
- *
- *  Implementation file for the driver program.
- *
+ *  @file driver.cpp
+ *  @brief Implementation file for the driver program.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "driver.h"
 #include "test_dynany.h"
@@ -81,7 +75,6 @@ Driver::init (int argc, ACE_TCHAR *argv[])
     {
       // Retrieve the underlying ORB
       this->orb_ = CORBA::ORB_init (argc, argv, "local");
-
 
       // Parse command line and verify parameters.
       if (this->parse_args (argc, argv) == -1)

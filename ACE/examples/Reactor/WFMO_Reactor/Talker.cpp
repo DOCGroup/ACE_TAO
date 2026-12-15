@@ -1,7 +1,7 @@
 /**
- *  @file    Talker.cpp
+ *  @file Talker.cpp
  *
- *  This test application tests a wide range of events that can be
+ *  @brief This test application tests a wide range of events that can be
  *  demultiplexed using various ACE utilities.  Events used include
  *  ^C events, reading from STDIN, vanilla Win32 events, thread
  *  exits, Reactor notifications, proactive reads, and proactive
@@ -189,7 +189,7 @@ public:
   /**
    * Called when output events should start.  Note that this is
    * automatically invoked by the
-   * <ACE_Reactor_Notificiation_Strategy>.
+   * @c ACE_Reactor_Notification_Strategy.
    */
   virtual int handle_output (ACE_HANDLE fd);
 
@@ -475,12 +475,12 @@ STDIN_Handler::svc ()
     {
       ACE_Message_Block *mb = new ACE_Message_Block (BUFSIZ);
 
-      // Read from stdin into mb.
+      // Read from stdin into the new message block.
       int read_result = ACE_OS::read (ACE_STDIN,
                                       mb->rd_ptr (),
                                       mb->size ());
 
-      // If read succeeds, put mb to peer handler, else end the loop.
+      // On success, enqueue the message block; otherwise, end the loop.
       if (read_result > 0)
         {
           mb->wr_ptr (read_result);

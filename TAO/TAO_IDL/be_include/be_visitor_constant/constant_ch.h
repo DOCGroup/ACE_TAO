@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    constant_ch.h
- *
- *  Concrete visitor for the constant class generating code in the client header.
- *
+ *  @file constant_ch.h
+ *  @brief Concrete visitor for the constant class generating code in the client header.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_CONSTANT_CONSTANT_CH_H_
 #define _BE_VISITOR_CONSTANT_CONSTANT_CH_H_
@@ -14,9 +10,7 @@
 /**
  * @class be_visitor_constant_ch
  *
- * @brief be_visitor_constant_ch
- *
- * This is the visitor for constant for the header file
+ * @brief This is the visitor for constant for the header file
  */
 class be_visitor_constant_ch : public be_visitor_decl
 {

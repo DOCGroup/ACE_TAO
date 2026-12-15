@@ -13,8 +13,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return consumer.run (argc, argv);
 }
 
-// ****************************************************************
-
 Consumer::Consumer ()
   : event_count_ (0)
 {

@@ -1,14 +1,10 @@
-//=============================================================================
 /**
- *  @file   LogMgr_i.h
- *
- *  Implementation of the DsLogAdmin::LogMgr interface.
- *
+ *  @file LogMgr_i.h
+ *  @brief Implementation of the DsLogAdmin::LogMgr interface.
  *  @author Matthew Braun <mjb2@cs.wustl.edu>
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  *  @author David A. Hanvey <d.hanvey@qub.ac.uk>
  */
-//=============================================================================
 
 #ifndef TAO_TLS_LOGMGR_I_H
 #define TAO_TLS_LOGMGR_I_H

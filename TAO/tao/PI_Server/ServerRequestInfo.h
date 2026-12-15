@@ -1,9 +1,7 @@
 /**
  * @file ServerRequestInfo.h
- *
- * This is the implementation of the
+ * @brief This is the implementation of the
  * @c PortableInterceptor::ServerRequestInfo interface.
- *
  * @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  * @author Ossama Othman
  */

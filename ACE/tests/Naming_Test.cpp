@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    Naming_Test.cpp
+ *  @file Naming_Test.cpp
  *
- *    This is a test to illustrate the Naming Services. The test
+ *    @brief This is a test to illustrate the Naming Services. The test
  *    does binds, rebinds, finds, and unbinds on name bindings using
  *    the local naming context.
  *
  *  @author Prashant Jain <pjain@cs.wustl.edu> and Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "randomize.h"

@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    QoS_Session_Factory.h
- *
+ *  @file QoS_Session_Factory.h
  *  @author Vishal Kachroo <vishal@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef ACE_QOS_SESSION_FACTORY_H
 #define ACE_QOS_SESSION_FACTORY_H
@@ -37,10 +33,8 @@ class ACE_QoS_Session;
 class ACE_QoS_Export ACE_QoS_Session_Factory
 {
 public :
-  /// Default constructor.
   ACE_QoS_Session_Factory ();
 
-  /// Default destructor.
   ~ACE_QoS_Session_Factory ();
 
   /// Types of sessions for this factory to manage.

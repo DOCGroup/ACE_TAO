@@ -1,6 +1,5 @@
 /**
- *  @file    BiDir_Adapter.h
- *
+ *  @file BiDir_Adapter.h
  *  @author  Balachandran Natarajan <parsons@cs.wustl.edu>
  */
 #ifndef TAO_BIDIR_ADAPTER_H

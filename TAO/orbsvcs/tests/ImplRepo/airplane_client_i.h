@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file    airplane_client_i.h
+ *  @file airplane_client_i.h
  *
- *  This class implements a simple CORBA client which returns a random
+ *  @brief This class implements a simple CORBA client which returns a random
  *  paper airplane from the paper airplane server.
  *
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #if !defined (AIRPLANE_CLIENT_I_H)
 #define AIRPLANE_CLIENT_I_H

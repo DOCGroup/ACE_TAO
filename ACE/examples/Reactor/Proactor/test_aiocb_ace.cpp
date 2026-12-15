@@ -1,7 +1,7 @@
 /**
- *  @file    test_aiocb_ace.cpp
+ *  @file test_aiocb_ace.cpp
  *
- *  This program helps you to test the <aio_*> calls on a
+ *  @brief This program helps you to test the <aio_*> calls on a
  *  platform.
  *
  *  Before running this test, make sure the platform can
@@ -30,7 +30,6 @@
 class Test_Aio
 {
 public:
-  /// Default constructor.
   Test_Aio ();
 
   /// Initting the output file and the buffer.

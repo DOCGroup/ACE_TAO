@@ -1,14 +1,10 @@
 #ifndef ENTTRAPS_
 #define ENTTRAPS_
-//=============================================================================
 /**
- *  @file     enttraps.h
- *
- * constants for Enterprise Traps
- *
+ *  @file enttraps.h
+ * @brief constants for Enterprise Traps
  *  @author Peter E MellquistMichael R MacFaden  mrm@cisco.com - rework & ACE port
  */
-//=============================================================================
 
 /*===================================================================
   Copyright (c) 1996

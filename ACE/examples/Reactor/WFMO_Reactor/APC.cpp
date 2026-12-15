@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    APC.cpp
+ *  @file APC.cpp
  *
- *  Tests the WFMO_Reactor's ability to handle regular APC
+ *  @brief Tests the WFMO_Reactor's ability to handle regular APC
  *  notifications.
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "ace/OS_main.h"
 

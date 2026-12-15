@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    map_ch.cpp
- *
- *  Visitor generating code for Map in the client header
- *
+ *  @file map_ch.cpp
+ *  @brief Visitor generating code for Map in the client header
  *  @author Tyler Mayoff
  */
-//=============================================================================
 
 #include "map.h"
 

@@ -2,9 +2,7 @@
 #define guard_bounded_bd_string_sequence_hpp
 /**
  * @file
- *
  * @brief Implement bounded sequences for bounded strings and wide-strings.
- *
  * @author Vladimir Zykov
  */
 #include "tao/Bounded_Basic_String_Sequence_T.h"

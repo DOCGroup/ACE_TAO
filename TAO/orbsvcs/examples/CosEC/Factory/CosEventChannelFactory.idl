@@ -1,6 +1,5 @@
 /**
- *  @file    CosEventChannelFactory.idl
- *
+ *  @file CosEventChannelFactory.idl
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
 

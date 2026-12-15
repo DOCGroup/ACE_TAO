@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    be_util.cpp
- *
- *  Static helper methods used by multiple visitors.
- *
+ *  @file be_util.cpp
+ *  @brief Static helper methods used by multiple visitors.
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "orbsvcs/Log_Macros.h"
 #include "be_util.h"

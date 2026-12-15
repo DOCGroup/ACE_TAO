@@ -57,8 +57,6 @@ Sender_Callback::handle_destroy ()
 
   SENDER::instance ()->connection_manager ().receivers ().unbind (this->flowname_.c_str ());
 
-  //  SENDER::instance ()->remove_stream ();
-
   return 0;
 }
 

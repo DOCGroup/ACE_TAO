@@ -1,11 +1,7 @@
-//
-// ============================================================================
-//
-// = DESCRIPTION
-//   This is a helper class for the throughput tests of the Event
-//   Channel.
-//
-// ============================================================================
+/**
+ * @file ECT_Supplier_Driver.h
+ * @brief Driver for the remote Event Channel throughput supplier.
+ */
 
 #ifndef ECT_SUPPLIER_DRIVER_H
 #define ECT_SUPPLIER_DRIVER_H
@@ -21,13 +17,9 @@
 #include "ECT_Driver.h"
 #include "ECT_Supplier.h"
 
+/// Connects suppliers to a remote event channel and generates events.
 class ECT_Supplier_Driver : public ECT_Driver
 {
-  //
-  // = TITLE
-  //
-  // = DESCRIPTION
-  //
 public:
   ECT_Supplier_Driver ();
   ~ECT_Supplier_Driver () override;
@@ -41,9 +33,9 @@ public:
   };
 
   int run (int argc, ACE_TCHAR* argv[]);
-  // Execute the test.
 
 private:
+  /// Parse test-specific command-line options.
   int parse_args (int argc, ACE_TCHAR* argv[]);
 
   /// Connect and disconnect all configured suppliers.

@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Factory_Finder_i.cpp
+ *  @file Factory_Finder_i.cpp
  *
- *  A Factory Finder for the Quoter example. This example conforms
+ *  @brief A Factory Finder for the Quoter example. This example conforms
  *  to the CosLifeCycle Factory Finder notion.
  *
  *  @author Michael Kircher (mk1@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #include "Factory_Finder_i.h"
 #include "QuoterC.h"
@@ -27,7 +23,6 @@ Quoter_Factory_Finder_i::Quoter_Factory_Finder_i (int debug_level)
 // Destructor.
 Quoter_Factory_Finder_i::~Quoter_Factory_Finder_i ()
 {
-  // Nothing
 }
 
 

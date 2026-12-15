@@ -32,7 +32,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       IOP::Codec_var codec =
         codec_factory->create_codec (encoding);
 
-      // ----------------------------------------------------------
       {
         CORBA::OctetSeq_var encoded_data;
         CORBA::Any_var decoded_data;

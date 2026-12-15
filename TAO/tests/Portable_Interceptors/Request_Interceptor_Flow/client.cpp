@@ -10,7 +10,7 @@ const ACE_TCHAR *ior = 0;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  if (argc != 3)  // foo -k IOR
+  if (argc != 3)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Wrong number of arguments.\n"),
                       -1);

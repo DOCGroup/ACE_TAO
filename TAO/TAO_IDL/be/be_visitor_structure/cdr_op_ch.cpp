@@ -1,20 +1,15 @@
-
-//=============================================================================
 /**
- *  @file    cdr_op_ch.cpp
+ *  @file cdr_op_ch.cpp
  *
- *  Visitor generating code for CDR operators for structures. This uses
+ *  @brief Visitor generating code for CDR operators for structures. This uses
  *  compiled marshaling.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "structure.h"
 
-// ***************************************************************************
 // Structure visitor for generating CDR operator declarations in the client header
-// ***************************************************************************
 
 be_visitor_structure_cdr_op_ch::be_visitor_structure_cdr_op_ch (
     be_visitor_context *ctx)

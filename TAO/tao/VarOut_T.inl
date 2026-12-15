@@ -66,8 +66,6 @@ TAO_Var_Base_T<T>::operator T *& ()
   return this->ptr_;
 }
 
-// *************************************************************
-
 template<typename T>
 ACE_INLINE
 TAO_Fixed_Var_T<T>::TAO_Fixed_Var_T ()
@@ -158,8 +156,6 @@ TAO_Fixed_Var_T<T>::_retn ()
   return *this->ptr_;
 }
 
-// *************************************************************
-
 template<typename T>
 ACE_INLINE
 TAO_Var_Var_T<T>::TAO_Var_Var_T ()
@@ -228,8 +224,6 @@ TAO_Var_Var_T<T>::_retn ()
   this->ptr_ = nullptr;
   return tmp;
 }
-
-// *************************************************************
 
 template<typename T>
 ACE_INLINE

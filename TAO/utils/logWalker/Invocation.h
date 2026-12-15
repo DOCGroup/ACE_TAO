@@ -1,5 +1,3 @@
-//
-
 #ifndef LOG_WALKER_INVOCATION_H
 #define LOG_WALKER_INVOCATION_H
 
@@ -14,22 +12,18 @@ class GIOP_Buffer;
 
 using NotifyIncidents = ACE_Unbounded_Queue<ACE_CString>;
 
-// Invocation holds the buffer contents for a request/response pair.
-// This could be originating in this process, or in the peer process.
-//
-// The trigger for finding a new outgoing invocation is "Muxed_TMS[%d]"
-// following that the process/thread will perform a dump_msg.
-//
-// The trigger for finding a new incoming invocation is
-// "Transport[%d]::process_parsed_messages, entering (missing data == 0)"
-// which could indicate a new request or reply, depending on the context
-// in which the peer connection is made.
-//
-// It is possible that two or more threads may call dump_msg
-// concurrently and thus have the preamble and body printed out of
-// order. The HEXDUMP always reports a buffer size including the 12
-// byte GIOP header. Also, the first line of the text contains header
-// data which can be compared to the expected request ID.
+/// Holds the buffer contents for a request/response pair. It may originate
+/// in this process or in a peer process.
+///
+/// An outgoing invocation is detected when Muxed_TMS[%d] is followed by
+/// the process or thread performing dump_msg. An incoming invocation is
+/// detected when a Transport reports through @c process_parsed_messages that
+/// no data is missing. Depending on the connection context, this may indicate
+/// a request or a reply.
+///
+/// Concurrent dump_msg calls can print the preamble and body out of order.
+/// The hexdump size includes the 12-byte GIOP header. Its first line contains
+/// header data that can be compared with the expected request ID.
 
 class Invocation
 {

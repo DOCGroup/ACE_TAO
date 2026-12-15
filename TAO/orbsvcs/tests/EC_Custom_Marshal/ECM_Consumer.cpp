@@ -23,8 +23,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return driver.run (argc, argv);
 }
 
-// ****************************************************************
-
 Driver::Driver ()
   : n_consumers_ (1),
     event_count_ (100),
@@ -34,8 +32,6 @@ Driver::Driver ()
     recv_count_ (0)
 {
 }
-
-// ****************************************************************
 
 int
 Driver::run (int argc, ACE_TCHAR* argv[])
@@ -349,8 +345,6 @@ Driver::parse_args (int argc, ACE_TCHAR *argv [])
 
   return 0;
 }
-
-// ****************************************************************
 
 Test_Consumer::Test_Consumer (Driver *driver, void *cookie)
   : driver_ (driver),

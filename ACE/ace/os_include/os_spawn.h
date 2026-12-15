@@ -1,8 +1,6 @@
 /**
- *  @file    os_spawn.h
- *
- *  spawn (ADVANCED REALTIME)
- *
+ *  @file os_spawn.h
+ *  @brief spawn (ADVANCED REALTIME)
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    sender.h
+ *  @file sender.h
  *
- *  This application reads data from a file and sends it to s
+ *  @brief This application reads data from a file and sends it to s
  *  receiver.
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include "orbsvcs/Naming/Naming_Client.h"
@@ -16,9 +14,9 @@
 #include "orbsvcs/AV/Protocol_Factory.h"
 
 /**
- *  @file    sender.h
+ *  @file sender.h
  *
- *  This application reads data from a file and sends it to a
+ *  @brief This application reads data from a file and sends it to a
  *  receiver.
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
@@ -37,8 +35,7 @@ public:
   /// Constructor.
   Sender_Callback ();
 
-  // Method that is called when there is data to be received from a
-  // sender.
+  /// Receive a frame sent back by the receiver.
   int receive_frame (ACE_Message_Block *frame,
                      TAO_AV_frame_info *frame_info,
                      ACE_Addr const &peer_address) override;
@@ -109,6 +106,7 @@ public:
 
   int eof ();
 
+  /// Destroy the AVStreams flow and shut down the ORB.
   void shutdown ();
 
 private:

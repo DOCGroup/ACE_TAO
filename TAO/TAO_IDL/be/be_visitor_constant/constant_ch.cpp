@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    constant_ch.cpp
- *
- *  Visitor generating code for the Constant node in the client header.
- *
+ *  @file constant_ch.cpp
+ *  @brief Visitor generating code for the Constant node in the client header.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "constant.h"
 
@@ -18,7 +13,6 @@ be_visitor_constant_ch::be_visitor_constant_ch (be_visitor_context *ctx)
 
 be_visitor_constant_ch::~be_visitor_constant_ch () = default;
 
-// Visit the Constant node and its scope.
 int
 be_visitor_constant_ch::visit_constant (be_constant *node)
 {

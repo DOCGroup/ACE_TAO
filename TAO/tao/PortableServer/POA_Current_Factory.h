@@ -1,6 +1,5 @@
 /**
- *  @file    POA_Current_Factory.h
- *
+ *  @file POA_Current_Factory.h
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 #ifndef TAO_POA_CURRENT_FACTORY_H

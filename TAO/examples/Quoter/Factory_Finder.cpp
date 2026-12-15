@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Factory_Finder.cpp
+ *  @file Factory_Finder.cpp
  *
- *  A Factory Finder for the Quoter example. This example conforms
+ *  @brief A Factory Finder for the Quoter example. This example conforms
  *  to the CosLifeCycle Factory Finder notion.
  *
  *  @author Michael Kircher (mk1@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #include "Factory_Finder.h"
 
@@ -156,7 +152,6 @@ Quoter_Factory_Finder_Server::run ()
 
   return 0;
 }
-
 
 // Function get_options.
 

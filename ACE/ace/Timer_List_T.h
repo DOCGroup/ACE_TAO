@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Timer_List_T.h
- *
+ *  @file Timer_List_T.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_TIMER_LIST_T_H
 #define ACE_TIMER_LIST_T_H
@@ -131,7 +128,7 @@ public:
 
   /**
    * Cancel the single timer that matches the @a timer_id value (which
-   * was returned from the <schedule> method).  If act is non-NULL
+   * was returned from the @c schedule method).  If act is not nullptr
    * then it will be set to point to the ``magic cookie'' argument
    * passed in when the timer was registered.  This makes it possible
    * to free up the memory and avoid memory leaks.  If @c dont_call is

@@ -1,22 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    public_assign_cs.cpp
- *
- *  Visitor generating code for Union Branch for the assignment operator
- *
+ *  @file public_assign_cs.cpp
+ *  @brief Generates the client stub code that copies the active union branch.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "union_branch.h"
 
 #include <string>
-
-// **********************************************
-//  visitor for union_branch in the client stubs file generating the code for
-//  the copy ctor and assignment operator
-// **********************************************
 
 be_visitor_union_branch_public_assign_cs::
 be_visitor_union_branch_public_assign_cs (be_visitor_context *ctx)
@@ -27,7 +17,6 @@ be_visitor_union_branch_public_assign_cs (be_visitor_context *ctx)
 be_visitor_union_branch_public_assign_cs::
 ~be_visitor_union_branch_public_assign_cs () = default;
 
-// visit the union_branch node
 int
 be_visitor_union_branch_public_assign_cs::visit_union_branch (
     be_union_branch *node)

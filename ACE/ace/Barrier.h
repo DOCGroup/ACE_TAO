@@ -1,10 +1,7 @@
-//==========================================================================
 /**
- *  @file    Barrier.h
- *
+ *  @file Barrier.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//==========================================================================
 
 #ifndef ACE_BARRIER_H
 #define ACE_BARRIER_H
@@ -96,7 +93,6 @@ public:
                ACE_TCHAR const *name = nullptr,
                void *arg = nullptr);
 
-  /// Default destructor.
   ~ACE_Barrier () = default;
 
   /// Block the caller until all @c count threads have called @c wait and
@@ -164,7 +160,6 @@ public:
   /// Create a Thread_Barrier, passing in the optional @a name.
   ACE_Thread_Barrier (unsigned int count, ACE_TCHAR const *name = nullptr);
 
-  /// Default destructor.
   ~ACE_Thread_Barrier () = default;
 
   /// Dump the state of an object.

@@ -1,8 +1,6 @@
 /**
  * @file FT_Service_Activate.h
- *
- * A concrete implementation of a service callback
- *
+ * @brief A concrete implementation of a service callback
  * @author Bala Natarajan <bala@cs.wustl.edu>
  */
 

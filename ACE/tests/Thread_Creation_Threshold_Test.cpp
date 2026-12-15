@@ -1,17 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    Thread_Creation_Threshold_Test.cpp
+ *  @file Thread_Creation_Threshold_Test.cpp
  *
- *   This test program stresses how many threads can be
+ *   @brief This test program stresses how many threads can be
  *   consecutively (not simultaneously) created on a platform.
  *   Rather than testing exhaustively, it establishes a
  *   semi-arbitrary upper limit (MAX_THREAD)of threads.
  *
  *  @author Chris Cleeland <cleeland@ociweb.com>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/Task.h"

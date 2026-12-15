@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   IIOP_SSL_Connection_Handler.h
- *
+ *  @file IIOP_SSL_Connection_Handler.h
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_IIOP_SSL_CONNECTION_HANDLER_H
 #define TAO_IIOP_SSL_CONNECTION_HANDLER_H
@@ -51,8 +47,6 @@ namespace TAO
     /// Destructor.
     ~IIOP_SSL_Connection_Handler () override;
   };
-
-  // ****************************************************************
 
   /**
    * @class Null_SSL_State_Guard

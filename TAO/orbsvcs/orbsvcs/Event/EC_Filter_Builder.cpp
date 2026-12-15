@@ -11,8 +11,6 @@ TAO_EC_Filter_Builder::~TAO_EC_Filter_Builder ()
 {
 }
 
-// ****************************************************************
-
 TAO_EC_Null_Filter_Builder::~TAO_EC_Null_Filter_Builder ()
 {
 }

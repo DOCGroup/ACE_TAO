@@ -1,16 +1,14 @@
 #ifndef PDU_CLS_
 #define PDU_CLS_
-//=============================================================================
 /**
- *  @file     pdu.h
+ *  @file pdu.h
  *
- * Pdu class definition. Encapsulation of an SMI Protocol
+ * @brief Pdu class definition. Encapsulation of an SMI Protocol
  * Data Unit (PDU) aka Packet in C++.
  *
  *  @author Peter E Mellquist  original code Michael MacFaden  mrm@cisco.com  ACE port
  *  @author add iterator class for pdus
  */
-//=============================================================================
 
 /*===================================================================
   Copyright (c) 1996
@@ -43,7 +41,6 @@
 class ASNMP_Export Pdu
 {
 public:
-  /// constructor no args
   Pdu();
 
   /// constructor with vbs and count
@@ -52,7 +49,6 @@ public:
   /// constructor with another Pdu instance
   Pdu( Pdu const &pdu);
 
-  /// destructor
   ~Pdu();
 
   /// assignment to another Pdu object overloaded
@@ -183,7 +179,6 @@ private:
   /// buffer for to_string()
   char *output_;
 };
-
 
 /**
  * @class VbIter

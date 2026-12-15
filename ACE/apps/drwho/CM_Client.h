@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file    CM_Client.h
+ *  @file CM_Client.h
  *
- *  Provides a virtual communcations layer for the client in the
+ *  @brief Provides a virtual communcations layer for the client in the
  *  drwho program.
  *
  *  @author Douglas C. Schmidt
  */
-//=============================================================================
-
 
 #ifndef _CM_CLIENT_H
 #define _CM_CLIENT_H

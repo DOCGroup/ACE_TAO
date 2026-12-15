@@ -1,11 +1,8 @@
-//=============================================================================
 /**
- *  @file    DEV_IO.h
- *
+ *  @file DEV_IO.h
  *  @author Gerhard Lenzer
  *  @author Douglas C. Schmidt
  */
-//=============================================================================
 
 #ifndef ACE_DEV_IO_H
 #define ACE_DEV_IO_H

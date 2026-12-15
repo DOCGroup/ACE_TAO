@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   Transient_Naming_Context.h
- *
+ *  @file Transient_Naming_Context.h
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_TRANSIENT_NAMING_CONTEXT_H
 #define TAO_TRANSIENT_NAMING_CONTEXT_H
@@ -40,7 +36,6 @@ public:
   /// Constructor.
   TAO_Transient_Bindings_Map (size_t hash_table_size);
 
-  /// Destructor.
   ~TAO_Transient_Bindings_Map () override;
 
   /// @name Accessors

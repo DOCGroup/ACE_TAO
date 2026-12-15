@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    LifeCycle_Service.cpp
- *
- *  The server for the LifeCycleService of the quoter example.
- *
+ *  @file LifeCycle_Service.cpp
+ *  @brief The server for the LifeCycleService of the quoter example.
  *  @author Michael Kircher (mk1@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #include "orbsvcs/Log_Macros.h"
 #include "LifeCycle_Service.h"
@@ -138,9 +132,6 @@ Life_Cycle_Service_Server::run ()
   return 0;
 }
 
-
-// Function get_options.
-
 u_int
 Life_Cycle_Service_Server::parse_args (int argc,
                                        ACE_TCHAR * argv[])
@@ -173,8 +164,6 @@ Life_Cycle_Service_Server::parse_args (int argc,
       }
   return 0;
 }
-
-// function main
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR * argv [])

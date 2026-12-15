@@ -8,7 +8,7 @@ public:
   MCast_Server_i ();
 
   // Simple method just to see that the client contacted the
-  // server. If does contact, a '0' is returned.
+  // server. If it does, true is returned.
   CORBA::Boolean connect_server () override;
 };
 

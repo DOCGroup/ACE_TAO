@@ -1,8 +1,6 @@
 /**
- *  @file    os_time.h
- *
- *  time types
- *
+ *  @file os_time.h
+ *  @brief time types
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

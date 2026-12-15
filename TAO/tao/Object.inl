@@ -1,7 +1,5 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// ****************************************************************
-
 template<>
 ACE_INLINE
 CORBA::Boolean
@@ -14,8 +12,6 @@ CORBA::is_nil<> (CORBA::Object_ptr obj)
 
   return CORBA::Object::is_nil_i (obj);
 }
-
-// ****************************************************************
 
 ACE_INLINE
 CORBA::Object::Object (int)

@@ -20,14 +20,15 @@ public:
   HTTP_Request ();
   virtual ~HTTP_Request ();
 
+  /// Return the parsed request line.
   Parse_HTTP_Request *request_line ();
 
   /// Return the parsed request line.
   Parse_HTTP_Request const *request_line () const;
   // Returns the parsed request line.
 
+  /// Return the parsed URL.
   HTTP_Parse_URL *url ();
-  // Returns the parsed url.
 
   void dump ();
 

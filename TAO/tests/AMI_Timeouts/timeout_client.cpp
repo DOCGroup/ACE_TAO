@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    timeout_client.cpp
- *
- *  Tests for proper handling of timeouts with AMI
- *
+ *  @file timeout_client.cpp
+ *  @brief Tests for proper handling of timeouts with AMI
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
-//=============================================================================
 
 #include "timeout_client.h"
 #include "tao/Messaging/Messaging.h"
@@ -139,7 +135,6 @@ TimeoutClient::send (CORBA::Boolean async,
           policy_manager_->set_policy_overrides (policy_list,
                                                  CORBA::SET_OVERRIDE);
         }
-
 
       // Start time measurement at the reply handler
       timeoutHandler_i_->start ();

@@ -106,7 +106,6 @@ ACE_String_Base<ACE_CHAR_T>::operator > (ACE_String_Base const &s) const
   return compare (s) > 0;
 }
 
-
 // Comparison operator.
 
 template <class ACE_CHAR_T> ACE_INLINE bool
@@ -164,8 +163,6 @@ ACE_String_Base<ACE_CHAR_T>::end () const
   ACE_TRACE ("ACE_String_Base<ACE_CHAR_T>::end");
   return const_iterator (*this, 1);
 }
-
-// ----------------------------------------------
 
 template <class ACE_CHAR_T> ACE_INLINE
 ACE_String_Base_Iterator <ACE_CHAR_T>::
@@ -301,8 +298,6 @@ operator <= (const ACE_String_Base_Iterator <ACE_CHAR_T> & rhs) const
   return this->index_ <= rhs.index_;
 }
 
-// ----------------------------------------------
-
 template <class ACE_CHAR_T> ACE_INLINE
 ACE_String_Base_Const_Iterator <ACE_CHAR_T>::
 ACE_String_Base_Const_Iterator (const ACE_String_Base <ACE_CHAR_T> & str, int end)
@@ -436,8 +431,6 @@ operator <= (const ACE_String_Base_Const_Iterator <ACE_CHAR_T> & rhs) const
 {
   return this->index_ <= rhs.index_;
 }
-
-// ----------------------------------------------
 
 template <class ACE_CHAR_T> ACE_INLINE bool
 operator== (ACE_CHAR_T const *s, ACE_String_Base<ACE_CHAR_T> const &t)

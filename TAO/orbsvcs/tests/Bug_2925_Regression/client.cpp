@@ -171,7 +171,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (parse_args (argc, argv) != 0)
         return 2;
 
-      // create UIPMC reference
       CORBA::Object_var miop_ref =
         orb->string_to_object (ior_file);
 

@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file   OS_Errno.h
- *
+ *  @file OS_Errno.h
  *  @author Doug Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_OS_ERRNO_H
 #define ACE_OS_ERRNO_H

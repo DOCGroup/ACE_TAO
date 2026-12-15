@@ -1,5 +1,5 @@
 /**
- *  @file   Log_Compaction_Handler.h
+ *  @file Log_Compaction_Handler.h
  */
 
 #ifndef TAO_TLS_COMPACTION_HANDLER_H

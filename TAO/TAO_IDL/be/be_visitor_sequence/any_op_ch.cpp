@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    any_op_ch.cpp
- *
- *  Visitor generating code for Any operators for the Sequence
- *
+ *  @file any_op_ch.cpp
+ *  @brief Visitor generating code for Any operators for the Sequence
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "sequence.h"
 

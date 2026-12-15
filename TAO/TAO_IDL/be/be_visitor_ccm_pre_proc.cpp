@@ -1,9 +1,7 @@
 /**
- *  @file   be_visitor_ccm_pre_proc.cpp
- *
+ *  @file be_visitor_ccm_pre_proc.cpp
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "be_visitor_ccm_pre_proc.h"
 #include "be_visitor_context.h"
@@ -512,8 +510,6 @@ be_visitor_ccm_pre_proc::gen_implicit_ops (be_home *node,
 
   return 0;
 }
-
-// **************************************************************
 
 int
 be_visitor_ccm_pre_proc::gen_connect_single (be_uses *node)

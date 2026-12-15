@@ -638,8 +638,8 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_types_i (
 #if defined (ACE_HAS_REGEX)
     compiled_regexp = ACE_OS::compile (pattern_rep, 0, 0);
 #else
-  // If we don't have regular expressions just use the pattern
-  // directly.
+      // If we don't have regular expressions just use the pattern
+      // directly.
   compiled_regexp = pattern_rep;
 #endif /* ACE_HAS_REGEX */
 

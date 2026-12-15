@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Intrusive_Ref_Count_Handle_T.h
- *
+ *  @file Intrusive_Ref_Count_Handle_T.h
  *  @authors Tim Bradley  <bradley_t@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_INTRUSIVE_REF_COUNT_HANDLE_T_H
 #define TAO_INTRUSIVE_REF_COUNT_HANDLE_T_H
@@ -79,7 +76,6 @@ public:
   /// Copy Constructor - claims a "copy" of rhs object's reference to T.
   TAO_Intrusive_Ref_Count_Handle (TAO_Intrusive_Ref_Count_Handle const& b);
 
-  /// Destructor
   ~TAO_Intrusive_Ref_Count_Handle ();
 
   /// Assignment Operator with T* argument.

@@ -1,12 +1,9 @@
-//=============================================================================
 /**
- *  @file    System_Time.h
- *
+ *  @file System_Time.h
  *  @author Prashant Jain
  *  @author Tim H. Harrison
  *  @author Douglas C. Schmidt
  */
-//=============================================================================
 
 #ifndef ACE_SYSTEM_TIME_H
 #define ACE_SYSTEM_TIME_H
@@ -54,7 +51,6 @@ public:
   /// Default constructor.
   ACE_System_Time (ACE_TCHAR const *poolname = nullptr);
 
-  /// Default destructor.
   ~ACE_System_Time ();
 
   /// Get the local system time, i.e., the value returned by

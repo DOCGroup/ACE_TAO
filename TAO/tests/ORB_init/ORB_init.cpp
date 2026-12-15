@@ -33,11 +33,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         // assigned to this ORB.
       }
 
-      // -------------------------------------------------------------
       // Verify that the same ORB is returned from a second call to
       // CORBA::ORB_init() in a different scope when the same ORBid is
       // used in that scope.
-      // -------------------------------------------------------------
 
       orb = CORBA::ORB_init (argc, argv, orbid);
 
@@ -68,10 +66,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      // -------------------------------------------------------------
       // Now explicitly destroy the ORB with the given ORBid and
       // attempt to initialize a new ORB with the same ORBid.
-      // -------------------------------------------------------------
 
       orb->destroy ();
 
@@ -103,16 +99,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           throw CORBA::INTERNAL ();
         }
 
-      // -------------------------------------------------------------
       // Create an object (but don't narrow() it) so that we can test
       // that some of the TAO_Stub internals are functioning properly
       // (leaks, etc).
-      // -------------------------------------------------------------
 
       CORBA::Object_var object =
         orb->string_to_object (IOR);
 
-      // -------------------------------------------------------------
       // Initialize another two ORBs but don't explicitly destroy them
       // to allow testing of TAO's internal ORB table resource
       // clean-up.
@@ -123,12 +116,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb3 =
         CORBA::ORB_init (argc, argv, "ORB number 3");
 
-      // -------------------------------------------------------------
       // Now try to perform an operation using the destroyed ORB
       // pseudo object.  A CORBA::OBJECT_NOT_EXIST() exception should
       // be thrown.  This also tests whether or not exceptions or the
       // ORB itself break when the last ORB is released.
-      // -------------------------------------------------------------
 
       orb->destroy ();
 

@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Task.h
- *
+ *  @file Task.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_TASK_H
 #define ACE_TASK_H
@@ -65,7 +62,6 @@ public:
   /// Constructor.
   ACE_Task_Base (ACE_Thread_Manager * = 0);
 
-  /// Destructor.
   ~ACE_Task_Base () override;
 
   // These methods should be overridden by subclasses if you'd like to

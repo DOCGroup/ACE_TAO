@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file   RTEventLog_i.h
- *
- *  Implementation of the RTEventLogAdmin::NotifyLog interface.
- *
+ *  @file RTEventLog_i.h
+ *  @brief Implementation of the RTEventLogAdmin::NotifyLog interface.
  *  @author David A. Hanvey <d.hanvey@qub.ac.uk>
  */
-//=============================================================================
 
 #ifndef TAO_TLS_RTEVENTLOG_I_H
 #define TAO_TLS_RTEVENTLOG_I_H

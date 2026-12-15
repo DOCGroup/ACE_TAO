@@ -2,7 +2,7 @@
  * @file Server_Task.h
  * @author Will Otte <w.otte@dre.vanderbilt.edu>
  *
- * Defines the Server_Task class that acts as a process colocated ORB server
+ * @brief Defines the Server_Task class that acts as a process colocated ORB server
  * for Bug_1495_Regression.
  */
 

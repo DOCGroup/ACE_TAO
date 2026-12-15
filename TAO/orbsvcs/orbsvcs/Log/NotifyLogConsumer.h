@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file   NotifyLogConsumer.h
+ *  @file NotifyLogConsumer.h
  *
- *  The NotifyLogConsumer connects to the NotifyLog and logs the events
+ *  @brief The NotifyLogConsumer connects to the NotifyLog and logs the events
  *  that are pushed to the NotifyLog.
  *
  *  @author David A. Hanvey <d.hanvey@qub.ac.uk>
  */
-//=============================================================================
 
 #ifndef TAO_TLS_NOTIFYLOGCONSUMER_H
 #define TAO_TLS_NOTIFYLOGCONSUMER_H
@@ -59,7 +57,6 @@ public:
   virtual void disconnect ();
 
 protected:
-  /// Destructor.
   ~TAO_Notify_LogConsumer () override;
 
   /// @name NotifyPublish method

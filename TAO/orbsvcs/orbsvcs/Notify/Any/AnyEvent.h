@@ -1,6 +1,5 @@
 /**
  *  @file AnyEvent.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -66,7 +65,7 @@ public:
 
   /// unmarshal this event from a CDR buffer (for persistence)
   /// \param cdr a CDR stream containing the marshalled data for the event.
-  /// \return the new event, or NULL if this is the wrong type of event.
+  /// \return the new event, or nullptr if this is the wrong type of event.
   static TAO_Notify_AnyEvent * unmarshal (TAO_InputCDR & cdr);
 
 protected:
@@ -81,8 +80,6 @@ protected:
   /// Our event type.
   static TAO_Notify_EventType event_type_;
 };
-
-/****************************************************************************/
 
 /**
  * @class TAO_Notify_AnyEvent

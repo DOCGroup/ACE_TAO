@@ -1,10 +1,7 @@
-// ================================================================
 /**
- *  @file   Connection_Purging_Strategy.h
- *
+ *  @file Connection_Purging_Strategy.h
  *  @author Chad Elliott (elliott_c@ociweb.com)
  */
-// ================================================================
 
 #ifndef TAO_PURGING_STRATEGY_H
 #define TAO_PURGING_STRATEGY_H
@@ -23,8 +20,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_Transport;
 
-// ****************************************************************
-
 /**
  * @class TAO_Connection_Purging_Strategy
  *
@@ -39,7 +34,6 @@ public:
   /// The constructor
   TAO_Connection_Purging_Strategy (int cache_maximum);
 
-  /// The destructor
   virtual ~TAO_Connection_Purging_Strategy () = default;
 
   /// Return the maximum number of cache entries

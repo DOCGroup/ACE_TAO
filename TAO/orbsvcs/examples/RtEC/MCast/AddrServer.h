@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   AddrServer.h
- *
+ *  @file AddrServer.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef ADDRSERVER_H
 #define ADDRSERVER_H

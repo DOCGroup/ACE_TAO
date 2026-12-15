@@ -1,14 +1,9 @@
-//=============================================================================
 /**
- *  @file     SSLIOP_Connector.h
- *
- *  SSLIOP specific connector processing
- *
+ *  @file SSLIOP_Connector.h
+ *  @brief SSLIOP specific connector processing
  *  @author Carlos O'Ryan
  *  @author Ossama Othman
  */
-//=============================================================================
-
 
 #ifndef TAO_SSLIOP_CONNECTOR_H
 #define TAO_SSLIOP_CONNECTOR_H

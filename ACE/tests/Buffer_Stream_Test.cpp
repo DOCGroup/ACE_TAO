@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    Buffer_Stream_Test.cpp
+ *  @file Buffer_Stream_Test.cpp
  *
- *   This program illustrates an implementation of the classic
+ *   @brief This program illustrates an implementation of the classic
  *   "bounded buffer" program using an ASX STREAM containing two
  *   Modules.  Each ACE_Module contains two Tasks.  Each ACE_Task
  *   contains a ACE_Message_Queue and a pointer to a
@@ -12,8 +10,6 @@
  *
  *  @author Prashant Jain <pjain@cs.wustl.edu> and Doug Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/Stream.h"
@@ -42,10 +38,12 @@ public:
   Common_Task () {}
 
   //FUZZ: disable check_for_lack_ACE_OS
-  // = ACE_Task hooks.
+  /// @name ACE_Task hooks
+  /// @{
   ///FUZZ: enable check_for_lack_ACE_OS
   int open (void * = nullptr) override;
   int close (u_long = 0) override;
+  /// @}
 };
 
 /**

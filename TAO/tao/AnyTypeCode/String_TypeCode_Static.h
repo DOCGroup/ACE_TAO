@@ -1,9 +1,7 @@
 /**
- *  @file    String_TypeCode_Static.h
- *
- *  Header file for static @c CORBA::tk_string or @c CORBA::tk_wstring
+ *  @file String_TypeCode_Static.h
+ *  @brief Header file for static @c CORBA::tk_string or @c CORBA::tk_wstring
  *  @c CORBA::TypeCodes.
- *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

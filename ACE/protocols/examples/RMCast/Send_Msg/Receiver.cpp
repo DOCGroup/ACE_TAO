@@ -3,7 +3,7 @@
 #include "ace/Vector_T.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_string.h"
-#include "ace/Time_Value.h"     // ACE_Time_Value
+#include "ace/Time_Value.h"
 #include "ace/OS_NS_sys_time.h" // gettimeofday
 
 #include "ace/RMCast/Socket.h"
@@ -73,8 +73,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       {
         ACE_ERROR ((LM_ERROR, "unavailable message detected\n"));
 
-        // Receive it.
-        //
+          // Receive it.
         socket.recv (&msg, sizeof (msg));
 
         continue;

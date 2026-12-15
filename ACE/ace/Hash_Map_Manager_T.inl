@@ -465,8 +465,6 @@ ACE_Hash_Map_Manager_Ex<EXT_ID,
     pos = nc_this->end ();
 }
 
-// ---------------------------------------------------------------------
-
 template <class EXT_ID,
           class INT_ID,
           class HASH_KEY,

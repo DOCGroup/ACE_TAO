@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    bd_long_seq.h
- *
- *   Tests bounded long sequences
- *
+ *  @file bd_long_seq.h
+ *   @brief Tests bounded long sequences
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_BOUNDED_LONG_SEQUENCE_H
 #define PARAM_TEST_BOUNDED_LONG_SEQUENCE_H
@@ -20,7 +14,6 @@
 class Test_Bounded_Long_Sequence
 {
 public:
-  /// ctor
   Test_Bounded_Long_Sequence ();
 
   /// dtor

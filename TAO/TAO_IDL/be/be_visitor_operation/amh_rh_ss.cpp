@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file   amh_rh_ss.cpp
- *
- *  Creates code for AMH-RH operations.
- *
+ *  @file amh_rh_ss.cpp
+ *  @brief Creates code for AMH-RH operations.
  *  @author Mayur Deshpande <mayur@ics.uci.edu>
  */
-//=============================================================================
 
 #include "operation.h"
 

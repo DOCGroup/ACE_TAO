@@ -1,6 +1,5 @@
 /**
  *  @file Method_Request_Dispatch.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -120,8 +119,6 @@ private:
   TAO_Notify_ProxySupplier::Ptr proxy_guard_;
 };
 
-/*****************************************************************************/
-
 /**
  * @class TAO_Notify_Method_Request_Dispatch_No_Copy
  *
@@ -147,8 +144,6 @@ public:
   /// Create a copy of this method request
   TAO_Notify_Method_Request_Queueable* copy () override;
 };
-
-/*****************************************************************************/
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

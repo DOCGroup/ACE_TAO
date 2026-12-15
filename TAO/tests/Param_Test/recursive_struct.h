@@ -1,15 +1,9 @@
-
-//=============================================================================
 /**
- *  @file    recursive_struct.h
- *
- *  Tests a structure that contains a sequence of itself
- *
+ *  @file recursive_struct.h
+ *  @brief Tests a structure that contains a sequence of itself
  *  @author Aniruddha Gokhale
  *  @author Jeff Parsons
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_RECURSIVE_STRUCT_H
 #define PARAM_TEST_RECURSIVE_STRUCT_H
@@ -22,7 +16,6 @@
 class Test_Recursive_Struct
 {
 public:
-  /// ctor
   Test_Recursive_Struct ();
 
   /// dtor

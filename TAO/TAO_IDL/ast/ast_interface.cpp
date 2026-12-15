@@ -676,7 +676,6 @@ AST_Interface::redef_clash ()
   return false;
 }
 
-// Look through inherited interfaces.
 AST_Decl *
 AST_Interface::look_in_inherited (UTL_ScopedName *e,
                                   bool full_def_only)

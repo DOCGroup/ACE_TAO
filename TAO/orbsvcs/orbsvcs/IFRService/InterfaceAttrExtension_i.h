@@ -1,8 +1,6 @@
 /**
- *  @file    InterfaceAttrExtension_i.h
- *
- *  InterfaceAttrExtension_i servant class.
- *
+ *  @file InterfaceAttrExtension_i.h
+ *  @brief InterfaceAttrExtension_i servant class.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 
