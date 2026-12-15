@@ -70,7 +70,6 @@ static int do_sysconf ()
               "_SC_REALTIME_SIGNALS does not exist on this platform\n"));
 #endif /* _SC_REALTIME_SIGNALS */
 
-
 #if defined (_SC_RTSIG_MAX)
   errno = 0;
   ACE_DEBUG ((LM_DEBUG,

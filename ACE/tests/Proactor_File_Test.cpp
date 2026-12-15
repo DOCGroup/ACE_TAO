@@ -308,7 +308,6 @@ FileIOHandler::handle_time_out(ACE_Time_Value const & /*tv*/, void const * /*act
   }
 }
 
-
 int
 run_main(int /*argc*/, ACE_TCHAR * /*argv*/[])
 {

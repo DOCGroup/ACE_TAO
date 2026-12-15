@@ -78,7 +78,6 @@ get_event_channel(int argc, ACE_TCHAR** argv)
       return channel._retn ();
 }
 
-
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try{

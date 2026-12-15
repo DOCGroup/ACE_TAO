@@ -28,7 +28,6 @@
 #define FLUSH_TIMEOUT 120 /* 120 seconds == 2 minutes. */
 #endif /* FLUSH_TIMEOUT */
 
-
 class CLD_Connector;
 
 class CLD_Handler : public ACE_Event_Handler {
@@ -74,7 +73,6 @@ protected:
   ACE_SOCK_Stream peer_;
 };
 
-
 class CLD_Connector {
 public:
   //FUZZ: disable check_for_lack_ACE_OS
@@ -95,7 +93,6 @@ private:
   // for connections.
   ACE_INET_Addr remote_addr_;
 };
-
 
 class CLD_Acceptor : public ACE_Event_Handler {
 public:
@@ -141,11 +138,9 @@ int CLD_Handler::handle_input (ACE_HANDLE handle)
   return -1; // Error return.
 }
 
-
 int CLD_Handler::handle_close (ACE_HANDLE handle,
                                ACE_Reactor_Mask)
 { return ACE_OS::closesocket (handle); }
-
 
 int CLD_Handler::open (CLD_Connector *connector) {
   connector_ = connector;
@@ -157,12 +152,10 @@ int CLD_Handler::open (CLD_Connector *connector) {
                          this, THR_SCOPE_SYSTEM);
 }
 
-
 ACE_THR_FUNC_RETURN CLD_Handler::run_svc (void *arg) {
   CLD_Handler *handler = static_cast<CLD_Handler *> (arg);
   return handler->forward ();
 }
-
 
 ACE_THR_FUNC_RETURN CLD_Handler::forward () {
   ACE_Message_Block *chunk[ACE_IOV_MAX];
@@ -229,7 +222,6 @@ int CLD_Handler::send (ACE_Message_Block *chunk[], size_t &count) {
   return result;
 }
 
-
 int CLD_Handler::close () {
   ACE_Message_Block *shutdown_message = nullptr;
   ACE_NEW_RETURN
@@ -251,10 +243,8 @@ int CLD_Acceptor::open (CLD_Handler *handler,
   return 0;
 }
 
-
 ACE_HANDLE CLD_Acceptor::get_handle () const
 { return acceptor_.get_handle (); }
-
 
 int CLD_Acceptor::handle_input (ACE_HANDLE) {
   ACE_SOCK_Stream peer_stream;
@@ -266,7 +256,6 @@ int CLD_Acceptor::handle_input (ACE_HANDLE) {
     return -1;
   else return 0;
 }
-
 
 int CLD_Acceptor::handle_close (ACE_HANDLE, ACE_Reactor_Mask) {
   acceptor_.close ();
@@ -287,7 +276,6 @@ int CLD_Connector::connect
   remote_addr_ = remote_addr;
   return 0;
 }
-
 
 int CLD_Connector::reconnect () {
   // Maximum number of times to retry connect.
@@ -336,7 +324,6 @@ protected:
   CLD_Connector connector_;
 };
 
-
 int Client_Logging_Daemon::init (int argc, ACE_TCHAR *argv[]) {
   u_short cld_port = ACE_DEFAULT_SERVICE_PORT;
   u_short sld_port = ACE_DEFAULT_LOGGING_SERVER_PORT;
@@ -375,12 +362,10 @@ int Client_Logging_Daemon::init (int argc, ACE_TCHAR *argv[]) {
   return 0;
 }
 
-
 int Client_Logging_Daemon::fini () {
   acceptor_.handle_close ();
   handler_.close ();
   return 0;
 }
-
 
 ACE_FACTORY_DEFINE (CLD, Client_Logging_Daemon)

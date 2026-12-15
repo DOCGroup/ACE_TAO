@@ -9,7 +9,6 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-
 class ForwardTest_Request_Interceptor;
 
 // This is to remove "inherits via dominance" warnings from MSVC.

@@ -6,7 +6,6 @@
 #include "ace/Thread_Manager.h"
 #include "ace/Service_Config.h"
 
-
 #if defined (ACE_HAS_THREADS)
 
 /// Holds the arguments passed to each test thread.

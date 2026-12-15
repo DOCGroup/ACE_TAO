@@ -9,7 +9,6 @@
 #include "test_i.inl"
 #endif /* __ACE_INLINE__ */
 
-
 void
 Callback_i::shutdown ()
 {
@@ -80,7 +79,6 @@ Simple_Server_i::call_client ()
 
   return 0;
 }
-
 
 void
 Simple_Server_i::shutdown ()

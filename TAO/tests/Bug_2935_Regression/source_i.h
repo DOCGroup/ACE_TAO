@@ -38,5 +38,4 @@ private:
   unsigned long counter_;
 };
 
-
 #endif /* SOURCE_I_H */

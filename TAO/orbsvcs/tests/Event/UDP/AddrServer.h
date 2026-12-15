@@ -36,7 +36,6 @@ public:
   void get_address (RtecEventComm::EventHeader const& header,
                     RtecUDPAdmin::UDP_Address_out addr6) override;
 
-
 private:
   /// The address
   ACE_INET_Addr addr_;

@@ -671,7 +671,6 @@ TAO_Forward_FlowSpec_Entry::entry_to_string ()
       address_str = this->carrier_protocol_;
     }
 
-
   if ( (this->address_ != nullptr) &&
        (this->control_address_ == nullptr) &&
        (ACE_OS::strncasecmp (this->flow_protocol_.c_str(), "RTP", 3) == 0))
@@ -705,7 +704,6 @@ TAO_Forward_FlowSpec_Entry::entry_to_string ()
           break;
         }
     }
-
 
   if (this->peer_addr_ != nullptr)
     {
@@ -887,7 +885,6 @@ TAO_Reverse_FlowSpec_Entry::parse (char const *flowSpec_entry)
   return 0;
 }
 
-
 char const *
 TAO_Reverse_FlowSpec_Entry::entry_to_string ()
 {
@@ -940,7 +937,6 @@ TAO_Reverse_FlowSpec_Entry::entry_to_string ()
   if (this->control_address_ != nullptr)
     {
       u_short control_port = 0;
-
 
       switch (this->protocol_)
         {

@@ -78,7 +78,6 @@ Server<Servant>::init (char const *servant_name,
                        "init_child_poa"),
                       -1);
 
-
   this->argc_ = argc;
   this->argv_ = argv;
 
@@ -229,7 +228,6 @@ Client<InterfaceObj, Var>::init (char const *name,
   this->argc_ = argc;
   this->argv_ = argv;
 
-
   try
     {
       // Retrieve the ORB.
@@ -265,10 +263,8 @@ Client<InterfaceObj, Var>::init (char const *name,
       return -1;
     }
 
-
   return 0;
 }
-
 
 template <class InterfaceObj, class Var> int
 Client<InterfaceObj, Var>::obtain_initial_references ()

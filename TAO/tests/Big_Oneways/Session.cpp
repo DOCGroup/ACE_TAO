@@ -195,7 +195,6 @@ Session::receive_payload (Test::Payload const &the_payload)
   this->terminate (1);
 }
 
-
 void
 Session::destroy ()
 {

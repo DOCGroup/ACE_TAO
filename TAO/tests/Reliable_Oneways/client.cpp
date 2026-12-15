@@ -341,7 +341,6 @@ run_test_sync_none (Test::Oneway_Receiver_ptr oneway_receiver)
   run_test_unreliable (oneway_receiver);
 }
 
-
 void
 run_test_unreliable (Test::Oneway_Receiver_ptr oneway_receiver)
 {

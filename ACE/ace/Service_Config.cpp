@@ -127,7 +127,6 @@ ACE_Service_Config_Guard::~ACE_Service_Config_Guard ()
                 this->saved_->repo_));
 }
 
-
 ACE_ALLOC_HOOK_DEFINE (ACE_Service_Config)
 
 // Set the signal handler to point to the handle_signal() function.
@@ -208,7 +207,6 @@ ACE_Service_Config::parse_args_i (int argc, ACE_TCHAR *argv[])
 
   return 0;
 } /* parse_args_i () */
-
 
 int
 ACE_Service_Config::open_i (ACE_TCHAR const program_name[],
@@ -363,7 +361,6 @@ ACE_Service_Config::resume (ACE_TCHAR const svc_name[])
   return ACE_Service_Repository::instance ()->resume (svc_name);
 }
 
-
 ACE_Service_Config::ACE_Service_Config (bool ignore_static_svcs,
                                         size_t size,
                                         int signum)
@@ -443,7 +440,6 @@ ACE_Service_Config::current (ACE_Service_Gestalt* newcurrent)
 {
   ACE_Service_Config::singleton()->threadkey_.set (newcurrent);
 }
-
 
 #if (ACE_USES_CLASSIC_SVC_CONF == 0)
 ACE_Service_Type *
@@ -553,7 +549,6 @@ ACE_Service_Config::close ()
 
   return 0;
 }
-
 
 int
 ACE_Service_Config::fini_svcs ()

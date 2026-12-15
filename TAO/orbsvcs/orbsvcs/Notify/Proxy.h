@@ -86,7 +86,6 @@ public:
   virtual void admin_types_changed (CosNotification::EventTypeSeq const & added,
                                     CosNotification::EventTypeSeq const & removed) = 0;
 
-
   /// Override, TAO_Notify_Object::qos_changed
   void qos_changed (TAO_Notify_QoSProperties const& qos_properties) override;
 

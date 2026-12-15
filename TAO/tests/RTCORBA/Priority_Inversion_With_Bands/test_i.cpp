@@ -62,7 +62,6 @@ test_i::method (CORBA::ULong work,
       ACE_ASSERT (0);
     }
 
-
   ACE_DEBUG ((LM_DEBUG,
               "test_i::method - %s started at %T (%P|%t|%d|%d) for %d secs at priority %s\n",
               iteration,

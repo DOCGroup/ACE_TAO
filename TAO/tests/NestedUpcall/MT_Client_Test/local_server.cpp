@@ -70,7 +70,6 @@ MT_Server::read_ior (ACE_TCHAR *filename)
   return 0;
 }
 
-
 int
 MT_Server::parse_args ()
 {
@@ -234,7 +233,6 @@ MT_Server::~MT_Server ()
       ex._tao_print_exception ("MT_Client::~MT_Client");
     }
 }
-
 
 int
 MT_Server::run_ORB_briefly ()

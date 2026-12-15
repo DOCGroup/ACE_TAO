@@ -128,7 +128,6 @@ TAO_LB_run_load_monitor (void * orb_arg)
 }
 #endif  /* linux && ACE_HAS_THREADS */
 
-
 CosLoadBalancing::LoadMonitor_ptr
 get_load_monitor (CORBA::ORB_ptr orb,
                   PortableServer::POA_ptr root_poa)

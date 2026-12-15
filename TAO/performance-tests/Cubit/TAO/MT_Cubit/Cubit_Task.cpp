@@ -223,7 +223,6 @@ Cubit_Task::create_servants ()
           Cubit_var cubit =
             Cubit::_narrow (object_act.in ());
 
-
           CORBA::String_var str =
             this->orb_->object_to_string (cubit.in ());
 

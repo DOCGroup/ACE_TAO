@@ -195,7 +195,6 @@ ACE_Atomic_Op<ACE_Thread_Mutex, long>::value_i ()
   return this->value_;
 }
 
-
 ACE_INLINE
 ACE_Atomic_Op<ACE_Thread_Mutex, unsigned long>::ACE_Atomic_Op ()
   : value_ (0)
@@ -418,7 +417,6 @@ ACE_Atomic_Op<ACE_Thread_Mutex, int>::operator= (ACE_Atomic_Op<ACE_Thread_Mutex,
   ACE_Atomic_Op_GCC<int>::operator= (rhs);
   return *this;
 }
-
 
 ACE_INLINE
 ACE_Atomic_Op<ACE_Thread_Mutex, unsigned int>::ACE_Atomic_Op () :

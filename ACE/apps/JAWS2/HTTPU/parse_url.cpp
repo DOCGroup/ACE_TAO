@@ -31,7 +31,6 @@ HTTP_Parse_URL::~HTTP_Parse_URL ()
   this->url_path_ = 0;
 }
 
-
 void
 HTTP_Parse_URL::init( char const *url )
 {
@@ -61,7 +60,6 @@ HTTP_Parse_URL::init( char const *url )
       this->is_cgi (this->url_path_);
     }
 }
-
 
 void
 HTTP_Parse_URL::parse_url ()

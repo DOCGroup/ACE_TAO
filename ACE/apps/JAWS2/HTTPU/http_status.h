@@ -91,7 +91,6 @@ private:
   static char const *table_[SC_TABLE_SIZE];
 };
 
-
 using HTTP_SCode_Singleton = ACE_Singleton<HTTP_SCode, ACE_SYNCH_MUTEX>;
 
 #if defined (ACE_HAS_INLINED_OSCALLS)

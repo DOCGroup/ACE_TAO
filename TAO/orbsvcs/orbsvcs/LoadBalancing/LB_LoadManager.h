@@ -28,7 +28,6 @@
 #include "ace/Task.h"
 #include "tao/Condition.h"
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_LoadBalancing_Export TAO_LB_LoadManager
@@ -409,7 +408,6 @@ private:
   /// Long timeout for non_exist call. defaults to 5 seconds
   ACE_Time_Value ping_interval_;
 };
-
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

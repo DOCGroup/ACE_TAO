@@ -248,7 +248,6 @@ int StubFaultAnalyzer::fini ()
   return 0;
 }
 
-
 int StubFaultAnalyzer::idle(int & result)
 {
   ACE_UNUSED_ARG(result);

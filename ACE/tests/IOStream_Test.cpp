@@ -113,7 +113,6 @@ operator>> (ACE_SOCK_IOStream & stream, qchar *buf)
   return stream;
 }
 
-
 ACE_SOCK_IOStream &
 operator<< (ACE_SOCK_IOStream &stream, qchar *buf)
 {

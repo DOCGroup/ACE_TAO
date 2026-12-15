@@ -17,7 +17,6 @@ ACE_Dynamic_Service_Dependency::ACE_Dynamic_Service_Dependency (ACE_Service_Gest
   this->init (cfg, principal);
 }
 
-
 ACE_Dynamic_Service_Dependency::~ACE_Dynamic_Service_Dependency ()
 {
   if (ACE::debug ())
@@ -40,6 +39,5 @@ ACE_Dynamic_Service_Dependency::init (ACE_Service_Gestalt const *cfg,
     }
   this->tracker_ = st->dll ();
 }
-
 
 ACE_END_VERSIONED_NAMESPACE_DECL

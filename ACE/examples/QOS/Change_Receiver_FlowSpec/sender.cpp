@@ -293,8 +293,3 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
                 "Specify a -m option for multicast application\n"));
   return 0;
 }
-
-
-
-
-

@@ -115,7 +115,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
       ACE_ASSERT (now != 0);
 
-
       std::cout << std::endl;
 
       worker.done ();
@@ -244,7 +243,6 @@ Worker::svc ()
   return 0;
 }
 
-
 int
 Worker::received_ex_kind () const
 {
@@ -268,4 +266,3 @@ Worker::done ()
 {
   done_ = true;
 }
-

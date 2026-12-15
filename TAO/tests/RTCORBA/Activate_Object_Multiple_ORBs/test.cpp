@@ -16,7 +16,6 @@ public:
   TestMonitorable_i () {}
 };
 
-
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try

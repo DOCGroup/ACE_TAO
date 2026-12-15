@@ -1,6 +1,5 @@
 #include "Driver.h"
 
-
 #include "ace/Dynamic_Service.h"
 #include "ace/Thread_Manager.h"
 #include "ace/Arg_Shifter.h"
@@ -88,7 +87,6 @@ TAO_Notify_Tests_Worker::svc ()
   ACE_DEBUG ((LM_ERROR, "Activated Worker Thread for commands @ priority:%d\n", priority));
 #endif
 
-
   try
     {
       ACE_DEBUG ((LM_DEBUG, "Running Commands...\n"));
@@ -98,7 +96,6 @@ TAO_Notify_Tests_Worker::svc ()
     {
       ex._tao_print_exception ("Error: ORB run error\n");
     }
-
 
   ACE_DEBUG ((LM_DEBUG, "Finished executing commands\n"));
 
@@ -286,7 +283,6 @@ TAO_Notify_Tests_Driver::run ()
                     ACE_DEFAULT_THREAD_PRIORITY,
                     -1));
     }
-
 
   // Activate the ORB run worker.
   if (this->orb_run_worker_.activate (flags, 1, 0, priority) == -1)

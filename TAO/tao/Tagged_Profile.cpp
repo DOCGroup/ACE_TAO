@@ -83,7 +83,6 @@ TAO_Tagged_Profile::unmarshall_object_key (TAO_InputCDR &input)
   return this->unmarshall_object_key_i (input);
 }
 
-
 CORBA::Boolean
 TAO_Tagged_Profile::unmarshall_object_key_i (TAO_InputCDR &input)
 {
@@ -105,7 +104,6 @@ TAO_Tagged_Profile::unmarshall_object_key_i (TAO_InputCDR &input)
 
   return hdr_status;
 }
-
 
 CORBA::Boolean
 TAO_Tagged_Profile::unmarshall_iop_profile_i (TAO_InputCDR &input)

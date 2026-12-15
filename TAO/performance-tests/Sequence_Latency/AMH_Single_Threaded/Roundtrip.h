@@ -1,4 +1,3 @@
-
 #ifndef ROUNDTRIP_H
 #define ROUNDTRIP_H
 #include /**/ "ace/pre.h"
@@ -23,7 +22,6 @@ public:
                           Test::octet_load const& ol,
                           Test::Timestamp send_time) override;
 
-
   void test_long_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
                          Test::long_load const& ol,
                          Test::Timestamp send_time) override;
@@ -31,7 +29,6 @@ public:
   void test_short_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
                           Test::short_load const& ol,
                           Test::Timestamp send_time) override;
-
 
   void test_char_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
                          Test::char_load const& ol,
@@ -41,11 +38,9 @@ public:
                              Test::longlong_load const& ol,
                              Test::Timestamp send_time) override;
 
-
   void test_double_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
                            Test::double_load const& ol,
                            Test::Timestamp send_time) override;
-
 
   void shutdown (Test::AMH_RoundtripResponseHandler_ptr _tao_rh) override;
 

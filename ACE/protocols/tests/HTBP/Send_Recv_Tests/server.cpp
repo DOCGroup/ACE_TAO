@@ -265,7 +265,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   peer_acceptor.close ();
 
-
   if (len != 255)
     {
       ACE_ERROR ((LM_ERROR,

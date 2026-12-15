@@ -182,7 +182,6 @@ Client::Client ()
   endpoint_strategy_.init (TAO_AV_CORE::instance ()->orb (), TAO_AV_CORE::instance ()->poa ());
 }
 
-
 int
 Client::bind_to_server (char const *name)
 {

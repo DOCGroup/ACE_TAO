@@ -165,7 +165,6 @@ testFailedServiceInit (int, ACE_TCHAR *[])
                 ACE_TEXT ("Repo reports no Refuses_Svc; correct.\n")));
 }
 
-
 void
 testLoadingServiceConfFileAndProcessNo (int argc, ACE_TCHAR *argv[])
 {
@@ -269,7 +268,6 @@ testLoadingServiceConfFileAndProcessNo (int argc, ACE_TCHAR *argv[])
   else
     ACE_ERROR ((LM_ERROR, ACE_TEXT("testLoadingServiceConfFileAndProcessNo test failed\n")));
 }
-
 
 void
 testLoadingServiceConfFile (int argc, ACE_TCHAR *argv[])

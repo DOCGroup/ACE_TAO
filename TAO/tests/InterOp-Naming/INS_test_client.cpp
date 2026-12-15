@@ -1,4 +1,3 @@
-
 #include "INSC.h"
 
 #include "tao/ObjectIdListC.h"
@@ -95,7 +94,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       ex._tao_print_exception ("Exception:");
     }
-
 
   return 0;
 }

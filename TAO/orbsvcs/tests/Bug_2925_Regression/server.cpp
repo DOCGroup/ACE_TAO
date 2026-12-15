@@ -1,4 +1,3 @@
-
 #include "ace/Get_Opt.h"
 #include "orbsvcs/PortableGroup/GOA.h"
 #include "tao/Policy_Manager.h"

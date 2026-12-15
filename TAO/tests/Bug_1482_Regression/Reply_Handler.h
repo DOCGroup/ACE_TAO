@@ -16,7 +16,6 @@ public:
   Reply_Handler (Reply_Handler &&) = delete;
   Reply_Handler &operator= (Reply_Handler &&) = delete;
 
-
   void next_prime (CORBA::ULong ami_return_val) override;
 
   void next_prime_excep (::Messaging::ExceptionHolder *excep_holder) override;
@@ -24,7 +23,6 @@ public:
 private:
   CORBA::ORB_var orb_;
 };
-
 
 #include /**/ "ace/post.h"
 #endif /*REPLY_HANDLER_H*/

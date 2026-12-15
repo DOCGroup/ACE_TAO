@@ -257,7 +257,6 @@ PP_Test_Client::shutdown_server (int do_shutdown)
 
           this->objref_->shutdown ();
 
-
           ACE_DEBUG ((LM_DEBUG,
                       "server, please ACE_OS::exit"));
         }

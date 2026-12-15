@@ -209,7 +209,6 @@ ACE_SizeCDR::write_wchar_array_i (ACE_CDR::WChar const *,
   return true;
 }
 
-
 ACE_CDR::Boolean
 ACE_SizeCDR::write_array (void const *,
                           size_t size,

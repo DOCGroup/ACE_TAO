@@ -1,4 +1,3 @@
-
 #include "Stock_Factory_i.h"
 #include "ace/Get_Opt.h"
 #include "ace/streams.h"

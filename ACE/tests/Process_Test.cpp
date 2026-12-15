@@ -49,7 +49,6 @@ test_setenv ()
   return status;
 }
 
-
 int
 check_temp_file (ACE_TString const &tmpfilename)
 {

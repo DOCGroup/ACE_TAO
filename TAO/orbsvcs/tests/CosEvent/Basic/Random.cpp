@@ -22,7 +22,6 @@ deactivate_servant (PortableServer::Servant servant)
   poa->deactivate_object (oid.in ());
 }
 
-
 RND_Driver::RND_Driver ()
   :  nsuppliers_ (4),
      nconsumers_ (4),

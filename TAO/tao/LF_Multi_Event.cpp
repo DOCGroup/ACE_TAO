@@ -54,7 +54,6 @@ TAO_LF_Multi_Event::unbind (TAO_LF_Follower *follower)
   return 0;
 }
 
-
 void
 TAO_LF_Multi_Event::add_event (TAO_Connection_Handler *ev)
 {

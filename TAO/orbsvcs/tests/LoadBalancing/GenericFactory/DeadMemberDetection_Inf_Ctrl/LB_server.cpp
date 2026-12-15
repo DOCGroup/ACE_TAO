@@ -47,7 +47,6 @@ LB_server::run ()
   return 1;
 }
 
-
 int
 LB_server::destroy ()
 {

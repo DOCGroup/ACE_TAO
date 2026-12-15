@@ -77,7 +77,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             ACE_DEBUG ((LM_DEBUG, "test return value: %Q\n", retval));
         }
 
-
       ACE_DEBUG ((LM_DEBUG, "test finished\n"));
 
 

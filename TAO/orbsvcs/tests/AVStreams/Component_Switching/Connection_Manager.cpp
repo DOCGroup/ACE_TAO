@@ -397,7 +397,6 @@ Connection_Manager::add_streamctrl (ACE_CString const &flowname,
   }
 }
 
-
 void
 Connection_Manager::destroy (ACE_CString const &flowname)
 {

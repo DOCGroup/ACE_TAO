@@ -105,7 +105,6 @@ Method_Request_work::~Method_Request_work ()
   ACE_DEBUG ((LM_DEBUG, "(%t) Method_Request_work will be deleted.\n"));
 }
 
-
 int
 Method_Request_work::call ()
 {

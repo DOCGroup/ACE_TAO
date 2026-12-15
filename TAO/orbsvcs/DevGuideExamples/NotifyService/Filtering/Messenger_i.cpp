@@ -154,4 +154,3 @@ CORBA::Boolean Messenger_i::send_message (
    }
    return 0;
 }
-

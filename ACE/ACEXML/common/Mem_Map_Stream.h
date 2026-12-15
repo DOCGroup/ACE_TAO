@@ -172,8 +172,6 @@ private:
   char *end_of_mapping_plus1_;
 };
 
-
 #include /**/ "ace/post.h"
-
 
 #endif /* _ACEXML_MEM_MAP_STREAM_H */

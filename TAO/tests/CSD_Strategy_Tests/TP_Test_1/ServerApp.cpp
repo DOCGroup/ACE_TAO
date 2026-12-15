@@ -119,7 +119,6 @@ ServerApp::run_i(int argc, ACE_TCHAR* argv[])
   return 0;
 }
 
-
 int
 ServerApp::parse_args(int argc, ACE_TCHAR* argv[])
 {

@@ -69,5 +69,4 @@ private:
   Param_Test::ArraySeq_var ret_;
 };
 
-
 #endif /* PARAM_TEST_UNBOUNED_ARRAY_SEQUENCE_H */

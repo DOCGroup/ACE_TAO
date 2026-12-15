@@ -58,7 +58,6 @@ SCTP_Connector::connect (ACE_SOCK_SEQPACK_Association &new_association,
                                       result);
 }
 
-
 inline void SCTP_Connector::set_heart_beat(int hb)
 {
   heart_beat_ = hb;

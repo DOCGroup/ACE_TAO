@@ -150,7 +150,6 @@ TAO_Queued_Data::release (TAO_Queued_Data *qd)
     }
 }
 
-
 TAO_Queued_Data *
 TAO_Queued_Data::duplicate (TAO_Queued_Data &sqd)
 {

@@ -32,7 +32,6 @@ public:
             ACE_TCHAR* argv[]) override;
 };
 
-
 ACE_STATIC_SVC_DECLARE_EXPORT (TAO_CSD_FW, TAO_CSD_Object_Adapter_Factory)
 ACE_FACTORY_DECLARE (TAO_CSD_FW, TAO_CSD_Object_Adapter_Factory)
 

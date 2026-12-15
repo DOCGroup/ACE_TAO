@@ -114,13 +114,11 @@ protected:
   TAO_Notify_Atomic_Property_Long suppliers_;
 };
 
-
 TAO_END_VERSIONED_NAMESPACE_DECL
 
 #if defined (__ACE_INLINE__)
 #include "orbsvcs/Notify/AdminProperties.inl"
 #endif /* __ACE_INLINE__ */
-
 
 #include /**/ "ace/post.h"
 #endif /* TAO_Notify_ADMINPROPERTIES_H */

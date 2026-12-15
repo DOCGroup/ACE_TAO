@@ -105,7 +105,6 @@ public:
                    std::string const &rhs) const;
 };
 
-
 #if defined (ACE_USES_WCHAR)
 
 /**

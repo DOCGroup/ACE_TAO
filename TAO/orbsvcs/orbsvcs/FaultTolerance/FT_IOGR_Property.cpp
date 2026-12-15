@@ -66,7 +66,6 @@ TAO_FT_IOGR_Property::set_property (
   return 1;
 }
 
-
 CORBA::Boolean
 TAO_FT_IOGR_Property::is_primary_set (
     CORBA::Object_ptr ior)
@@ -76,7 +75,6 @@ TAO_FT_IOGR_Property::is_primary_set (
 
   return false;
 }
-
 
 CORBA::Object_ptr
 TAO_FT_IOGR_Property::get_primary (
@@ -137,7 +135,6 @@ TAO_FT_IOGR_Property::get_primary (
 
   return new_obj._retn ();
 }
-
 
 CORBA::Boolean
 TAO_FT_IOGR_Property::set_primary (
@@ -275,10 +272,8 @@ TAO_FT_IOGR_Property::encode_properties (
       buf += i->length ();
     }
 
-
   return status;
 }
-
 
 TAO_Profile *
 TAO_FT_IOGR_Property::get_primary_profile (
@@ -309,7 +304,6 @@ TAO_FT_IOGR_Property::get_primary_profile (
     }
   return 0;
 }
-
 
 CORBA::Boolean
 TAO_FT_IOGR_Property::get_tagged_component (

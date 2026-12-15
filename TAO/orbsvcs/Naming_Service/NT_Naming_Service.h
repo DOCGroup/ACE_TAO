@@ -80,7 +80,6 @@ private:
     TAO_NT_Naming_Service &service_;
 };
 
-
 using SERVICE = ACE_Singleton<TAO_NT_Naming_Service, TAO_NT_Naming_Service::MUTEX>;
 
 #endif /* ACE_WIN32 && !ACE_LACKS_WIN32_SERVICES */

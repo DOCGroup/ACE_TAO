@@ -39,7 +39,6 @@ Synchronisers::Synchronisers ()
 {
 }
 
-
 int
 Synchronisers::start_synchronization ()
 {
@@ -320,7 +319,6 @@ Input_Task::svc ()
         }
     }
 
-
   (void) this->synch_.end_synchronization ();
   return 0;
 }
@@ -337,7 +335,6 @@ Output_Task::svc ()
 {
   // Synchronise threads
   (void) this->synch_.start_synchronization ();
-
 
   for (size_t i = 0;
        i < number_of_messages;
@@ -471,7 +468,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int priority =
     ACE_Sched_Params::priority_max (ACE_SCHED_FIFO);
 
-
   long flags = THR_SCHED_FIFO | THR_SCOPE_PROCESS;
 
   // Create and activate the worker threads
@@ -567,6 +563,5 @@ ACE_TMAIN(int, ACE_TCHAR *[])
 
   return 0;
 }
-
 
 #endif /*ACE_HAS_THREADS*/

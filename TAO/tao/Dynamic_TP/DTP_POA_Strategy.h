@@ -197,7 +197,6 @@ class TAO_Dynamic_TP_Export TAO_DTP_POA_Strategy:
   void set_dtp_config(TAO_DTP_Definition &tp_config);
 };
 
-
 TAO_END_VERSIONED_NAMESPACE_DECL
 
 #if defined (__ACE_INLINE__)

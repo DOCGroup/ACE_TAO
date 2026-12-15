@@ -19,7 +19,6 @@ Gate::~Gate ()
   thread_mgr_.wait ();
 }
 
-
 Gate::
 Gate (ACE_INET_Addr const& group, EventChannel_ptr ch)
     : socket_ (group, false),

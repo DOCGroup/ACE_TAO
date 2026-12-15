@@ -15,7 +15,6 @@
 #include "test_config.h"
 #include "ace/Containers.h"
 
-
 int
 run_main (int, ACE_TCHAR *[])
 {

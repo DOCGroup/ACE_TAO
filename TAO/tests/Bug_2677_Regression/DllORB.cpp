@@ -97,7 +97,6 @@ DllORB::init (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 int
 DllORB::fini ()
 {
@@ -163,6 +162,5 @@ DllORB::fini ()
 
   return 0;
 }
-
 
 ACE_FACTORY_DEFINE (bug_2677_regression, DllORB)

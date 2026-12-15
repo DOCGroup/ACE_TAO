@@ -198,7 +198,6 @@ TAO_Property_Evaluator(CosTrading::PropertySeq const& props,
     }
 }
 
-
 TAO_Property_Evaluator::
 TAO_Property_Evaluator(CosTrading::Offer& offer,
                        CORBA::Boolean supports_dp)
@@ -670,7 +669,6 @@ TAO_Policies::boolean_prop (POLICY_TYPE pol) const
   return return_value;
 }
 
-
 CORBA::Boolean
 TAO_Policies::use_modifiable_properties () const
 {
@@ -694,7 +692,6 @@ TAO_Policies::exact_type_match () const
 {
   return this->boolean_prop (EXACT_TYPE_MATCH);
 }
-
 
 CosTrading::TraderName const*
 TAO_Policies::starting_trader () const

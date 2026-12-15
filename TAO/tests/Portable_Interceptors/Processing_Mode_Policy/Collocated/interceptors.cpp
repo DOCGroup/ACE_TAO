@@ -308,7 +308,6 @@ Echo_Server_Request_Interceptor::send_exception (
               "from \"%C\"\n",
               op.in ()));
 
-
   CORBA::Any_var any =
     ri->sending_exception ();
 

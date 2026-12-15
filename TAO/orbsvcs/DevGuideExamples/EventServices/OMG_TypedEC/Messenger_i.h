@@ -41,5 +41,4 @@ private:
   int event_limit_;
 };
 
-
 #endif /* MESSENGERI_H_  */

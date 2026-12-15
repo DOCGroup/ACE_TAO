@@ -25,7 +25,6 @@ int nthreads = 1;
 int niterations = 1;
 int use_dii = 1;
 
-
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {

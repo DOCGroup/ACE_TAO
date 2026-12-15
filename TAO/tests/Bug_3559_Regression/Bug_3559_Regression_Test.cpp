@@ -26,7 +26,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 1;
 }
 
-
 int
 check_logging ()
 {

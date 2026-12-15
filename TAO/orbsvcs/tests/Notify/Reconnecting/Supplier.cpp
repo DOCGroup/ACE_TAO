@@ -25,7 +25,6 @@ StructuredPushSupplier_i::subscription_change (
     ));
 }
 
-
 void
 StructuredPushSupplier_i::disconnect_structured_push_supplier ()
 {
@@ -71,7 +70,6 @@ AnyPushSupplier_i::subscription_change (
     ACE_TEXT ("(%P,%t) Supplier AnyPushSupplier received subscription change\n")
     ));
 }
-
 
 void
 AnyPushSupplier_i::disconnect_push_supplier ()
@@ -129,7 +127,6 @@ ReconnectionCallback_i::~ReconnectionCallback_i ()
   // to simulate a failure, we exit without cleaning up
   // if the fini method is not called.
 }
-
 
 void
 ReconnectionCallback_i::fini ()
@@ -498,7 +495,6 @@ Supplier_Main::reconnect (
     }
   }
 }
-
 
 int
 Supplier_Main::resolve_naming_service ()
@@ -1191,7 +1187,6 @@ int Supplier_Main::run ()
   }
   return result;
 }
-
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])

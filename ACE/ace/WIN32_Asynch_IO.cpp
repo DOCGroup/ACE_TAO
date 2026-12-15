@@ -1393,7 +1393,6 @@ ACE_WIN32_Asynch_Read_File::readv (ACE_Message_Block &message_block,
 #endif /* ACE_WIN32_OVERLAPPED_IO */
 }
 
-
 ACE_WIN32_Asynch_Read_File::~ACE_WIN32_Asynch_Read_File () = default;
 
 int
@@ -1834,7 +1833,6 @@ ACE_WIN32_Asynch_Write_File::writev (ACE_Message_Block &message_block,
 #endif /* ACE_HAS_WIN32_OVERLAPPED_IO */
 }
 
-
 ACE_WIN32_Asynch_Write_File::~ACE_WIN32_Asynch_Write_File () = default;
 
 int
@@ -2218,7 +2216,6 @@ void ACE_WIN32_Asynch_Connect_Result::connect_handle ( ACE_HANDLE handle )
 {
   this->connect_handle_ = handle;
 }
-
 
 ACE_WIN32_Asynch_Connect_Result::ACE_WIN32_Asynch_Connect_Result
             (ACE_Handler::Proxy_Ptr const &handler_proxy,
@@ -2743,7 +2740,6 @@ ACE_WIN32_Asynch_Connect::handle_output (ACE_HANDLE fd)
   return 0;
 }
 
-
 int
 ACE_WIN32_Asynch_Connect::handle_close (ACE_HANDLE fd, ACE_Reactor_Mask)
 {
@@ -3088,7 +3084,6 @@ ACE_WIN32_Asynch_Read_Dgram_Result::message_block () const
   return this->message_block_;
 }
 
-
 int
 ACE_WIN32_Asynch_Read_Dgram_Result::remote_address (ACE_Addr& addr) const
 {
@@ -3110,7 +3105,6 @@ ACE_WIN32_Asynch_Read_Dgram_Result::saddr () const
 {
   return (sockaddr *) this->remote_address_->get_addr ();
 }
-
 
 int
 ACE_WIN32_Asynch_Read_Dgram_Result::flags () const
@@ -3672,7 +3666,6 @@ ACE_WIN32_Asynch_Write_Dgram::send (ACE_Message_Block *message_block,
                                             addr.get_size(),
                                             result,
                                             0);
-
 
   if (initiate_result == SOCKET_ERROR)
   {

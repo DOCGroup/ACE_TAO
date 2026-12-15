@@ -29,7 +29,6 @@ public:
 
   virtual ~StubFaultConsumer ();
 
-
   ::PortableServer::POA_ptr _default_POA () override;
   ::PortableServer::ObjectId objectId()const;
 
@@ -59,7 +58,6 @@ public:
    * Clean house for process shut down.
    */
   int fini ();
-
 
   size_t notifications() const;
 

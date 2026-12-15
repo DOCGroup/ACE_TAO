@@ -150,7 +150,6 @@ ACE_ARGV_T<CHAR_TYPE>::ACE_ARGV_T (int argc,
                                         quote_arg);
 }
 
-
 template <typename CHAR_TYPE>
 ACE_ARGV_T<CHAR_TYPE>::ACE_ARGV_T (CHAR_TYPE *first_argv[],
                                    CHAR_TYPE *second_argv[],

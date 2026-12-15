@@ -86,7 +86,6 @@ public:
   */
   long default_priority () const;
 
-
   struct Supported_Flag
   {
     /// Flag name, e.g., THR_NEW_LWP.

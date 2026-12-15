@@ -49,7 +49,6 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
       this->naming_context_ =
         CosNaming::NamingContext::_narrow (naming_obj.in ());
 
-
       CosNaming::Name name (1);
       name.length (1);
       name[0].id = CORBA::string_dup (EVENT_TLS_LOG_FACTORY_NAME);

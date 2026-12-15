@@ -89,7 +89,6 @@ Event_Channel::compute_performance_statistics ()
                   "(%t) resuming all threads..."));
     }
 
-
   return 0;
 }
 

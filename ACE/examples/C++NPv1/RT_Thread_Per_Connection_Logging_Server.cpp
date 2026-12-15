@@ -18,7 +18,6 @@ namespace {
   extern "C" void sigterm_handler (int /* signum */) { /* No-op. */ }
 }
 
-
 int
 RT_Thread_Per_Connection_Logging_Server::open (u_short port)
 {
@@ -39,7 +38,6 @@ RT_Thread_Per_Connection_Logging_Server::open (u_short port)
   // Initialize the parent classes.
   return Thread_Per_Connection_Logging_Server::open (port);
 }
-
 
 int
 RT_Thread_Per_Connection_Logging_Server::handle_data (ACE_SOCK_Stream *client)
@@ -65,7 +63,6 @@ ACE_THR_FUNC_RETURN Thread_Per_Connection_Logging_Server::run_svc (void *arg)
   return 0;    // Return value is ignored
 }
 
-
 int
 Thread_Per_Connection_Logging_Server::handle_connections ()
 {
@@ -83,7 +80,6 @@ Thread_Per_Connection_Logging_Server::handle_connections ()
   thread_args.release ();   // Spawned thread now owns memory
   return 0;
 }
-
 
 int
 Thread_Per_Connection_Logging_Server::handle_data (ACE_SOCK_Stream *client)
@@ -109,7 +105,6 @@ Thread_Per_Connection_Logging_Server::handle_data (ACE_SOCK_Stream *client)
   log_file.close ();
   return 0;
 }
-
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
