@@ -11,14 +11,14 @@ class JAWS_Export JAWS_Referenced_Filecache_Factory
   : public JAWS_Referenced_Cache_Object_Factory
 {
 public:
-  virtual void destroy (JAWS_Cache_Object *);
+  void destroy (JAWS_Cache_Object *) override;
 };
 
 class JAWS_Export JAWS_Counted_Filecache_Factory
   : public JAWS_Counted_Cache_Object_Factory
 {
 public:
-  virtual void destroy (JAWS_Cache_Object *);
+  void destroy (JAWS_Cache_Object *) override;
 };
 
 using JAWS_Referenced_Filecache_Manager =

@@ -12,9 +12,9 @@ class CSD_TP_Foo_B_Export Callback_i
   public:
     Callback_i();
 
-    virtual ~Callback_i();
+    ~Callback_i() override;
 
-    virtual void test_method();
+    void test_method() override;
 
     void gather_stats(Foo_B_Statistics& stats);
 

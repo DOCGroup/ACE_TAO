@@ -24,7 +24,7 @@ ClientContext::set_attribute (char const *name, void *value)
 class HA_CommandHandler : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
-  virtual int svc ()
+  int svc () override
   {
     ACE_thread_t tid = this->thr_mgr ()->thr_self ();
     // Set our identifier in TSS.

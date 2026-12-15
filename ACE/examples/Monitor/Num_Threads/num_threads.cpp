@@ -9,7 +9,7 @@
 class Worker : public ACE_Task_Base
 {
 public:
-  int svc ()
+  int svc () override
   {
     ACE_OS::sleep (5);
     return 0;
@@ -22,7 +22,7 @@ public:
 class Monitor_Checker : public ACE_Task_Base
 {
 public:
-  int svc ()
+  int svc () override
   {
     /// Get an instance of the MC service singleton.
     MC_ADMINMANAGER* mgr =

@@ -28,22 +28,22 @@ public:
   Account_i (const char *, CORBA::Float);
 
   /// Destructor.
-  virtual ~Account_i ();
+  ~Account_i () override;
 
   /// Get the current balance in the account.
-  virtual CORBA::Float balance ();
+  CORBA::Float balance () override;
 
   /// Get the name of the <Account> holder.
-  virtual char *name ();
+  char *name () override;
 
   /// Set the name of the <Account> holder.
-  virtual void name (char const *name);
+  void name (char const *name) override;
 
   /// Deposit money in the account.
-  virtual void deposit (CORBA::Float);
+  void deposit (CORBA::Float) override;
 
   /// Withdraw money in the account.
-  virtual void withdraw (CORBA::Float);
+  void withdraw (CORBA::Float) override;
 
   /// Set the ORB pointer.
   void orb (CORBA::ORB_ptr o);

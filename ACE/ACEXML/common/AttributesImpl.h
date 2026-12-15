@@ -141,7 +141,7 @@ public:
    */
   ACEXML_AttributesImpl (int size = ACEXML_AttributesImpl_Default_Size);
   ACEXML_AttributesImpl (ACEXML_AttributesImpl const &attrs);
-  virtual ~ACEXML_AttributesImpl ();
+  ~ACEXML_AttributesImpl () override;
 
   /**
    * Add a new attribute using the argument(s) supplied.
@@ -171,75 +171,75 @@ public:
    * Look up the index of an attribute by XML 1.0 qualified name.
    * Return -1 if we fail to find a match.
    */
-  virtual int getIndex (ACEXML_Char const *qName);
+  int getIndex (ACEXML_Char const *qName) override;
 
   /**
    * Look up the index of an attribute by Namespace name.
    * Return -1 if we fail to find a match.
    */
-  virtual int getIndex (ACEXML_Char const *uri,
-                        ACEXML_Char const *localPart);
+  int getIndex (ACEXML_Char const *uri,
+                ACEXML_Char const *localPart) override;
 
   /**
    * Return the number of attributes in the list.
    */
-  virtual size_t getLength ();
+  size_t getLength () override;
 
   /**
    * Look up an attribute's local name by index.
    * Return 0 if index is out of range.
    */
-  virtual ACEXML_Char const *getLocalName (size_t index);
+  ACEXML_Char const *getLocalName (size_t index) override;
 
   /**
    * Look up an attribute's XML 1.0 qualified name by index.
    * Return 0 if index is out of range.
    */
-  virtual ACEXML_Char const *getQName (size_t index);
+  ACEXML_Char const *getQName (size_t index) override;
 
   /**
    * Look up an attribute's type by index.
    * Return 0 if index is out of range.
    */
-  virtual ACEXML_Char const *getType (size_t index);
+  ACEXML_Char const *getType (size_t index) override;
 
   /**
    * Look up an attribute's type by XML 1.0 qualified name.
    * Return 0 if we fail to find a match.
    */
-  virtual ACEXML_Char const *getType (ACEXML_Char const *qName);
+  ACEXML_Char const *getType (ACEXML_Char const *qName) override;
 
   /**
    * Look up an attribute's type by Namespace name.
    * Return 0 if we fail to find a match.
    */
-  virtual ACEXML_Char const *getType (ACEXML_Char const *uri,
-                                      ACEXML_Char const *localPart);
+  ACEXML_Char const *getType (ACEXML_Char const *uri,
+                              ACEXML_Char const *localPart) override;
 
   /**
    * Look up an attribute's Namespace URI by index.
    * Return 0 if index is out of range.
    */
-  virtual ACEXML_Char const *getURI (size_t index);
+  ACEXML_Char const *getURI (size_t index) override;
 
   /**
    * Look up an attribute's value by index.
    * Return 0 if index is out of range.
    */
-  virtual ACEXML_Char const *getValue (size_t index);
+  ACEXML_Char const *getValue (size_t index) override;
 
   /**
    * Look up an attribute's value by XML 1.0 qualified name.
    * Return 0 if we fail to find a match.
    */
-  virtual ACEXML_Char const *getValue (ACEXML_Char const *qName);
+  ACEXML_Char const *getValue (ACEXML_Char const *qName) override;
 
   /**
    * Look up an attribute's value by Namespace name.
    * Return 0 if we fail to find a match.
    */
-  virtual ACEXML_Char const *getValue (ACEXML_Char const *uri,
-                                       ACEXML_Char const *localPart);
+  ACEXML_Char const *getValue (ACEXML_Char const *uri,
+                               ACEXML_Char const *localPart) override;
 
   /**
    * Set an attribute at index.  Return -1 if index is out of

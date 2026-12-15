@@ -37,7 +37,7 @@ public:
   int run();                     //  issue transaction
   static void usage();           // operator help message
 
-  virtual void result(Snmp * r, int rc);
+  void result(Snmp * r, int rc) override;
 
 private:
   getapp(getapp const&);

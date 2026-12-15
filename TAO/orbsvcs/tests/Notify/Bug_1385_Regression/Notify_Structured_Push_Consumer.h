@@ -23,7 +23,7 @@ public:
   void _connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin);
 
 protected:
-  void push_structured_event (CosNotification::StructuredEvent const&);
+  void push_structured_event (CosNotification::StructuredEvent const&) override;
 
   ACE_CString name_;
   unsigned int expected_;

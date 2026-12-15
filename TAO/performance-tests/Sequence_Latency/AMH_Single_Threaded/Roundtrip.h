@@ -21,33 +21,33 @@ public:
   /// The skeleton methods
   void test_octet_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
                           Test::octet_load const& ol,
-                          Test::Timestamp send_time);
+                          Test::Timestamp send_time) override;
 
 
   void test_long_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
                          Test::long_load const& ol,
-                         Test::Timestamp send_time);
+                         Test::Timestamp send_time) override;
 
   void test_short_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
                           Test::short_load const& ol,
-                          Test::Timestamp send_time);
+                          Test::Timestamp send_time) override;
 
 
   void test_char_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
                          Test::char_load const& ol,
-                         Test::Timestamp send_time);
+                         Test::Timestamp send_time) override;
 
   void test_longlong_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
                              Test::longlong_load const& ol,
-                             Test::Timestamp send_time);
+                             Test::Timestamp send_time) override;
 
 
   void test_double_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
                            Test::double_load const& ol,
-                           Test::Timestamp send_time);
+                           Test::Timestamp send_time) override;
 
 
-  void shutdown (Test::AMH_RoundtripResponseHandler_ptr _tao_rh);
+  void shutdown (Test::AMH_RoundtripResponseHandler_ptr _tao_rh) override;
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

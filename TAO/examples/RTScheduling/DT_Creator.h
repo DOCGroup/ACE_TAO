@@ -26,9 +26,9 @@ class RTSCHEDTESTLIB_Export DT_Creator : public ACE_Service_Object
  public:
   DT_Creator ();
 
-  virtual ~DT_Creator ();
+  ~DT_Creator () override;
 
-  int init (int argc, ACE_TCHAR *argv []);
+  int init (int argc, ACE_TCHAR *argv []) override;
 
   int dt_task_init (ACE_Arg_Shifter& arg_shifter);
 

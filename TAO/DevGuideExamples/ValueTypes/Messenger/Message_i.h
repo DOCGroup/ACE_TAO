@@ -25,24 +25,24 @@ public:
     char const* txt
     );
 
-  virtual ::CORBA::ValueBase *_copy_value ();
+  ::CORBA::ValueBase *_copy_value () override;
 
-  virtual ::Message::AddrList* getAddresses();
+  ::Message::AddrList* getAddresses() override;
   virtual void addAddress(char const*);
 
-  virtual char* user();
+  char* user() override;
   virtual void user(char const*);
 
-  virtual char* subject();
+  char* subject() override;
   virtual void subject(char const*);
 
-  virtual char* text();
+  char* text() override;
   virtual void text(char const*);
 
-  virtual void print();
+  void print() override;
 
 protected:
-  virtual ~MessageImpl();
+  ~MessageImpl() override;
 };
 
 class MessageFactory
@@ -52,7 +52,7 @@ public:
   static void register_new_factory(CORBA::ORB& orb);
 
 private:
-  virtual CORBA::ValueBase* create_for_unmarshal();
+  CORBA::ValueBase* create_for_unmarshal() override;
 };
 
 #endif

@@ -10,7 +10,7 @@ class test_i
 {
 public:
   // = The skeleton methods
-  virtual void send_stuff (const char* string);
+  void send_stuff (const char* string) override;
 
 private:
 };

@@ -15,9 +15,9 @@ class TAO_Simple_Dynamic_Property : public TAO_Dynamic_Property
 public:
   TAO_Simple_Dynamic_Property (T const& dp);
 
-  virtual CORBA::Any* evalDP (char const* /* name */,
+  CORBA::Any* evalDP (char const* /* name */,
                               CORBA::TypeCode_ptr /* returned_type */,
-                              CORBA::Any const&); /* extra_info */
+                              CORBA::Any const&) override; /* extra_info */
 
 private:
   T dp_;

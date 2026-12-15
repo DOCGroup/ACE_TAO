@@ -6,7 +6,7 @@ public:
   client_i (int quiet,
             server_ptr s);
 
-  void ping (CORBA::UShort time_to_live);
+  void ping (CORBA::UShort time_to_live) override;
 
 private:
   int quiet_;

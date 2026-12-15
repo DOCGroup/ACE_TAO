@@ -35,7 +35,7 @@ public:
   // = The RtecEventComm::PushSupplier methods
 
   /// The skeleton methods.
-  virtual void disconnect_push_supplier ();
+  void disconnect_push_supplier () override;
 
   void timeout_occurred ();
 
@@ -62,8 +62,8 @@ public:
   // = The RtecEventComm::PushConsumer methods
 
   /// The skeleton methods.
-  virtual void push (RtecEventComm::EventSet const& events);
-  virtual void disconnect_push_consumer ();
+  void push (RtecEventComm::EventSet const& events) override;
+  void disconnect_push_consumer () override;
 
 private:
   Supplier *supplier_impl_;

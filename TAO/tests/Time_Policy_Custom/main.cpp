@@ -29,8 +29,8 @@ public:
       timeout_triggered_ (false)
   {}
 
-  virtual int handle_timeout (const ACE_Time_Value &tv,
-                              const void *arg);
+  int handle_timeout (const ACE_Time_Value &tv,
+                      const void *arg) override;
 
   bool trigger_in(ACE_Time_Value const &delay);
 

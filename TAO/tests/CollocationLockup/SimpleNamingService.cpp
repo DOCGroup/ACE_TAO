@@ -27,7 +27,7 @@ public:
 #endif
   }
 
-  ~TestShutdown ()
+  ~TestShutdown () override
   {
 #if !defined(ACE_LACKS_UNIX_SIGNALS)
     this->shutdown_.remove_handler (SIGTERM);
@@ -37,7 +37,7 @@ public:
 #endif
   }
 
-  virtual int handle_signal (int, siginfo_t*, ucontext_t*)
+  int handle_signal (int, siginfo_t*, ucontext_t*) override
   {
     this->orb_->shutdown ();
     return 0;
@@ -58,14 +58,14 @@ class SimpleNamingService_i : public virtual POA_SimpleNamingService
 {
 public:
   //FUZZ: disable check_for_lack_ACE_OS
-  virtual void bind (CORBA::Object_ptr obj)
+  void bind (CORBA::Object_ptr obj) override
   {
     obj_ = CORBA::Object::_duplicate (obj);
   }
   //FUZZ: enable check_for_lack_ACE_OS
 
 
-  virtual CORBA::Object_ptr resolve ()
+  CORBA::Object_ptr resolve () override
   {
     return CORBA::Object::_duplicate (obj_.in ());
   }

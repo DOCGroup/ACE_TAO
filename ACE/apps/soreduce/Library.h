@@ -47,8 +47,8 @@ public:
   MPC_ACE_Dep_Lib (ACE_CString const& libname);
 
 protected:
-  virtual void write_baseprojects();
-  virtual void write_projectinfo();
+  void write_baseprojects() override;
+  void write_projectinfo() override;
 };
 
 /// Generates MPC files for libTAO_subset.so.
@@ -58,8 +58,8 @@ public:
   MPC_TAO_Lib (ACE_CString const& libname);
 
 protected:
-  virtual void write_baseprojects();
-  virtual void write_projectinfo();
+  void write_baseprojects() override;
+  void write_projectinfo() override;
 };
 
 /**
@@ -74,8 +74,8 @@ public:
   MPC_TAO_Dep_Lib (ACE_CString const& );
 
 protected:
-  virtual void write_baseprojects();
-  virtual void write_projectinfo();
+  void write_baseprojects() override;
+  void write_projectinfo() override;
 };
 
 /**

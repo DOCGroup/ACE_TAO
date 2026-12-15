@@ -71,7 +71,7 @@ public:
   // Constructor
 
   // = The Task_Base methods
-  virtual int svc ();
+  int svc () override;
 
   /// Return the kind of exception caught by the worker.
   int received_ex_kind () const;

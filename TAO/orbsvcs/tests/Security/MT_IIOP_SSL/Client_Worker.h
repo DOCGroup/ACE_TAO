@@ -28,7 +28,7 @@ public:
   Client_Worker (Simple_Server_ptr server, int niterations);
 
   /// thread entry point
-  virtual int svc ();
+  int svc () override;
 
 private:
   /// Validate the connection

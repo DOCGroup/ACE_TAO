@@ -14,7 +14,7 @@
 class Time_impl : public virtual POA_Time
 {
 public:
-  virtual TimeOfDay get_gmt ();
+  TimeOfDay get_gmt () override;
 };
 
 #endif /* server_HH_ */

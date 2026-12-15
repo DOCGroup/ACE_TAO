@@ -8,7 +8,7 @@ class MessengerTask : public ACE_Task_Base
 {
 public:
   MessengerTask();
-  virtual int svc();
+  int svc() override;
 
   void end();
 private:

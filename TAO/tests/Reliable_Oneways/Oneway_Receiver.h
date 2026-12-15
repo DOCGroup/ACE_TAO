@@ -14,11 +14,11 @@ public:
   Oneway_Receiver (CORBA::ORB_ptr orb);
 
   // = The skeleton methods
-  virtual void raise_no_permission ();
+  void raise_no_permission () override;
 
-  virtual void destroy ();
+  void destroy () override;
 
-  virtual Test::Shutdown_Helper_ptr get_shutdown_helper ();
+  Test::Shutdown_Helper_ptr get_shutdown_helper () override;
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

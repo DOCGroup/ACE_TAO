@@ -28,7 +28,7 @@ class ACE_Svc_Export Event_Channel : public ACE_Event_Handler
 {
 public:
   Event_Channel ();
-  ~Event_Channel ();
+  ~Event_Channel () override;
 
   /// Open the channel.
   virtual int open (void * = 0);
@@ -96,8 +96,8 @@ private:
 
   /// Periodically callback to perform timer-based performance
   /// profiling.
-  virtual int handle_timeout (ACE_Time_Value const &,
-                              void const *arg);
+  int handle_timeout (ACE_Time_Value const &,
+                      void const *arg) override;
 
   /// Used to establish the connections actively.
   Connection_Handler_Connector connector_;

@@ -8,7 +8,7 @@ class JAWS_HTTP_10_Request : public HTTP_Request, public HTTP_HCodes
 {
 public:
   JAWS_HTTP_10_Request ();
-  ~JAWS_HTTP_10_Request ();
+  ~JAWS_HTTP_10_Request () override;
 
   int type () const;
   char const * method () const;
@@ -17,7 +17,7 @@ public:
 
   char const * path () const;
   void path (char const *);
-  void set_status (int);
+  void set_status (int) override;
 
 private:
   char *path_;

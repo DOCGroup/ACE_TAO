@@ -47,7 +47,7 @@ public:
   HA_CommandHandler (HA_Device_Repository &rep) : rep_(rep)
   { }
 
-  virtual int svc();
+  int svc() override;
 
 private:
   HA_Device_Repository &rep_;
@@ -67,10 +67,10 @@ public:
 
   ACE_Message_Block *shut_down_message ();
 
-  virtual int handle_input (ACE_HANDLE fd);
+  int handle_input (ACE_HANDLE fd) override;
 
-  virtual int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
-                            ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK)
+  int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
+                            ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK) override
   {
     this->peer ().close ();
     delete this;

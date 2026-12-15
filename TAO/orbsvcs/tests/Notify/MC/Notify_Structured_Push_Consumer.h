@@ -24,7 +24,7 @@ public:
   void set_delay_parameters (unsigned int delayCount_, unsigned long delayPeriod_);
 
 protected:
-  void push_structured_event (CosNotification::StructuredEvent const&);
+  void push_structured_event (CosNotification::StructuredEvent const&) override;
 
   ACE_CString name_;
   unsigned int expected_;

@@ -43,7 +43,7 @@ namespace ACE
           {
             protected:
               SessionHolder ();
-              virtual ~SessionHolder();
+              ~SessionHolder() override;
 
               virtual SessionBase& session () = 0;
 
@@ -63,7 +63,7 @@ namespace ACE
           {
             protected:
               SessionFactory () {}
-              virtual ~SessionFactory () {}
+              ~SessionFactory () override {}
           };
 
         /**
@@ -77,7 +77,7 @@ namespace ACE
           {
             private:
               SessionFactory_Impl ();
-              virtual ~SessionFactory_Impl ();
+              ~SessionFactory_Impl () override;
 
               friend class ACE_Singleton<SessionFactory_Impl, ACE_SYNCH::NULL_MUTEX>;
 
@@ -87,18 +87,18 @@ namespace ACE
                 {
                   public:
                     SessionHolder_Impl ();
-                    virtual ~SessionHolder_Impl();
+                    ~SessionHolder_Impl() override;
 
                   protected:
-                    virtual SessionBase& session ();
+                    SessionBase& session () override;
 
                   private:
                     Session_T<ACE_SYNCH> session_;
                 };
 
             public:
-              virtual ACE::INet::ConnectionHolder* create_connection (
-                  ACE::INet::ConnectionKey const& key) const;
+              ACE::INet::ConnectionHolder* create_connection (
+                  ACE::INet::ConnectionKey const& key) const override;
           };
 
         /**
@@ -143,23 +143,23 @@ namespace ACE
           {
             public:
               ClientRequestHandler ();
-              virtual ~ClientRequestHandler ();
+              ~ClientRequestHandler () override;
 
-              virtual Request& request ();
+              Request& request () override;
 
-              virtual Request const& request () const;
+              Request const& request () const override;
 
-              virtual Response& response ();
+              Response& response () override;
 
-              virtual Response const& response () const;
+              Response const& response () const override;
 
               std::ostream& request_stream ();
 
-              virtual std::istream& response_stream ();
+              std::istream& response_stream () override;
 
-              virtual bool is_response_ok () const;
+              bool is_response_ok () const override;
 
-              virtual std::istream& handle_open_request (ACE::INet::URL_Base const& url);
+              std::istream& handle_open_request (ACE::INet::URL_Base const& url) override;
 
               virtual std::istream& handle_get_request (URL const& url);
 /*
@@ -180,11 +180,11 @@ namespace ACE
                                        u_short proxy_port,
                                        ACE_CString const& target_host,
                                        u_short target_port);
-                    virtual ~HttpConnectionKey();
+                    ~HttpConnectionKey() override;
 
-                    virtual u_long hash () const;
+                    u_long hash () const override;
 
-                    virtual ACE::INet::ConnectionKey* duplicate () const;
+                    ACE::INet::ConnectionKey* duplicate () const override;
 
                     bool is_proxy_connection () const;
 
@@ -193,7 +193,7 @@ namespace ACE
                     u_short proxy_target_port () const;
 
                   protected:
-                    virtual bool equal (ACE::INet::ConnectionKey const& key) const;
+                    bool equal (ACE::INet::ConnectionKey const& key) const override;
 
                   private:
                     bool proxy_connection_;
@@ -202,7 +202,7 @@ namespace ACE
                 };
 
             protected:
-              virtual void on_eof ();
+              void on_eof () override;
 
               SessionHolder& session ();
 

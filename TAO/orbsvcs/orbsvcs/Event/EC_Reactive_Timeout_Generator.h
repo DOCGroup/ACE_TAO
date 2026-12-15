@@ -43,11 +43,11 @@ public:
   // = The TAO_EC_Timeout_Generator methods.
   virtual void activate () override;
   virtual void shutdown () override;
-  virtual int schedule_timer (TAO_EC_Timeout_Filter* filter,
-                              ACE_Time_Value const& delta,
-                              ACE_Time_Value const& interval);
-  virtual int cancel_timer (TAO_EC_QOS_Info const& info,
-                            int id);
+  int schedule_timer (TAO_EC_Timeout_Filter* filter,
+                      ACE_Time_Value const& delta,
+                      ACE_Time_Value const& interval) override;
+  int cancel_timer (TAO_EC_QOS_Info const& info,
+                    int id) override;
 
 private:
   /// The reactor

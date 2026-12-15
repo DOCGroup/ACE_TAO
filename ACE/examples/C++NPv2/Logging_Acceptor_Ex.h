@@ -20,7 +20,7 @@ public:
   Logging_Acceptor_Ex (ACE_Reactor *r = ACE_Reactor::instance ())
     : Logging_Acceptor (r) {}
 
-  int handle_input (ACE_HANDLE) {
+  int handle_input (ACE_HANDLE) override {
     Logging_Event_Handler_Ex *peer_handler = 0;
     ACE_NEW_RETURN (peer_handler,
                     Logging_Event_Handler_Ex (reactor ()),

@@ -24,10 +24,10 @@ public:
   /// ctor
   Test_impl (CORBA::ORB_ptr orb);
 
-  virtual TreeController * reflect (
-      TreeController * tc);
+  TreeController * reflect (
+      TreeController * tc) override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   /// The ORB

@@ -15,7 +15,7 @@ class Server_Task : public ACE_Task_Base
 {
 public:
   Server_Task (CORBA::ORB_ptr orb);
-  int svc ();
+  int svc () override;
 
 private:
   CORBA::ORB_var orb_;

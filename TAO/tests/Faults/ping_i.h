@@ -25,11 +25,11 @@ public:
                 PortableServer::POA_ptr the_poa);
 
   // = The PingObject interface methods
-  void ping (PingObject_ptr callback);
-  void pong ();
-  void shutdown ();
+  void ping (PingObject_ptr callback) override;
+  void pong () override;
+  void shutdown () override;
 
-  PortableServer::POA_ptr _default_POA ();
+  PortableServer::POA_ptr _default_POA () override;
 
 private:
   /// The orb

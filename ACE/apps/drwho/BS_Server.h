@@ -25,8 +25,8 @@ public:
    * @c host_name into the sorted list of userids kept on the client's
    * side.
    */
-  virtual Protocol_Record *insert (char const *key_name,
-                                   int max_len = MAXUSERIDNAMELEN);
+  Protocol_Record *insert (char const *key_name,
+                           int max_len = MAXUSERIDNAMELEN) override;
 
   /**
    * An iterator, similar to Binary_Search::get_next_friend, though in
@@ -35,7 +35,7 @@ public:
    * we skip over entries that don't have any hosts associated with
    * them.
    */
-  virtual Protocol_Record *get_next_entry ();
+  Protocol_Record *get_next_entry () override;
 };
 
 #endif /* _BS_SERVER_H */

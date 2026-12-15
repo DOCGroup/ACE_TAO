@@ -11,9 +11,9 @@ class StockFactory
 public:
   StockFactory (CORBA::ORB_ptr orb, int number);
 
-  Test::Stock_ptr get_stock (char const *symbol);
+  Test::Stock_ptr get_stock (char const *symbol) override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   CORBA::ORB_var orb_;

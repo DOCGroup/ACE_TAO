@@ -23,7 +23,7 @@ public:
   Adapter_Activator (PortableServer::POAManager_ptr poa_manager);
 
   CORBA::Boolean unknown_adapter (PortableServer::POA_ptr parent,
-                                  char const *name);
+                                  char const *name) override;
 
 protected:
   /// POA Manager
