@@ -99,7 +99,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       RTScheduling::Current_var current = RTScheduling::Current::_narrow (current_obj.in ());
 
-      test_impl* test_i;
+      test_impl* test_i {};
       ACE_NEW_RETURN (test_i,
                       test_impl (orb.in (),
                       current.in ()),
@@ -137,10 +137,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       manager->rtscheduler (&scheduler);
 
       // Print ior to the file.
-      if (filename != 0)
+      if (filename != nullptr)
         {
           FILE* output_file = ACE_OS::fopen (filename, "w");
-          if (output_file == 0)
+          if (output_file == nullptr)
             ACE_ERROR_RETURN ((LM_ERROR,
                                "Cannot open output file for writing IOR: %s",
                                filename),

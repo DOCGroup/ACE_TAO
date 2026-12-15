@@ -27,7 +27,7 @@ DllORB::init (int argc, ACE_TCHAR *argv[])
   try
     {
       ACE_Arg_Shifter as (argc, argv);
-      ACE_TCHAR const *currentArg = 0;
+      ACE_TCHAR const *currentArg {};
       while (as.is_anything_left ())
         {
           if ((currentArg = as.get_the_parameter (ACE_TEXT ("-NumThreads"))))

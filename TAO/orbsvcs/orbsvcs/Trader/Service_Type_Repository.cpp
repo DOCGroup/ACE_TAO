@@ -131,7 +131,7 @@ TAO_Service_Type_Repository::remove_type (char const *name)
   ACE_WRITE_GUARD_THROW_EX (ACE_Lock, ace_mon, *this->lock_, CORBA::INTERNAL ());
 
   // Check if the type exists.
-  Service_Type_Map::ENTRY* type_entry = nullptr;
+  Service_Type_Map::ENTRY* type_entry {};
   if (this->type_map_.find (name,
                             type_entry) == -1)
     throw CosTrading::UnknownServiceType (name);
@@ -158,7 +158,7 @@ list_types (CosTradingRepos::ServiceTypeRepository::SpecifiedServiceTypes const 
   CosTradingRepos::ServiceTypeRepository::ServiceTypeNameSeq_var types;
   ACE_NEW_RETURN (types,
                   CosTradingRepos::ServiceTypeRepository::ServiceTypeNameSeq(length),
-                  0);
+                  nullptr);
   types->length(length);
 
   bool const all = which_types._d () == CosTradingRepos::ServiceTypeRepository::all;
@@ -204,16 +204,16 @@ describe_type (char const * name)
 
   // Make sure the type exists.
   CORBA::String_var type_name (name);
-  Service_Type_Map::ENTRY* type_entry = nullptr;
+  Service_Type_Map::ENTRY* type_entry {};
   if (this->type_map_.find (type_name,
                             type_entry) == -1)
     throw CosTrading::UnknownServiceType (name);
 
   // Return appropriate information about the type.
-  CosTradingRepos::ServiceTypeRepository::TypeStruct* descr = nullptr;
+  CosTradingRepos::ServiceTypeRepository::TypeStruct* descr {};
   ACE_NEW_RETURN (descr,
                   CosTradingRepos::ServiceTypeRepository::TypeStruct,
-                  0);
+                  nullptr);
   CosTradingRepos::ServiceTypeRepository::TypeStruct &s =
     type_entry->int_id_->type_struct_;
 
@@ -242,16 +242,16 @@ fully_describe_type (char const *name)
 
   // Make sure the type exists.
   CORBA::String_var type_name (name);
-  Service_Type_Map::ENTRY* type_entry = nullptr;
+  Service_Type_Map::ENTRY* type_entry {};
   if (this->type_map_.find (type_name,
                             type_entry) == -1)
     throw CosTrading::UnknownServiceType (name);
 
   // Return appropriate information about the type.
-  CosTradingRepos::ServiceTypeRepository::TypeStruct* descr = nullptr;
+  CosTradingRepos::ServiceTypeRepository::TypeStruct* descr {};
   ACE_NEW_RETURN (descr,
                   CosTradingRepos::ServiceTypeRepository::TypeStruct,
-                  0);
+                  nullptr);
   CosTradingRepos::ServiceTypeRepository::TypeStruct &s =
     type_entry->int_id_->type_struct_;
 
@@ -281,7 +281,7 @@ mask_type (char const *name)
 
   // Make sure the type exists.
   CORBA::String_var type_name (name);
-  Service_Type_Map::ENTRY* type_entry = nullptr;
+  Service_Type_Map::ENTRY* type_entry {};
   if (this->type_map_.find (type_name,
                             type_entry) != -1)
     throw CosTrading::UnknownServiceType (name);
@@ -306,7 +306,7 @@ TAO_Service_Type_Repository::unmask_type (char const *name)
 
   // Make sure the type exists.
   CORBA::String_var type_name (name);
-  Service_Type_Map::ENTRY* type_entry = nullptr;
+  Service_Type_Map::ENTRY* type_entry {};
   if (this->type_map_.find (type_name,
                             type_entry) != -1)
     throw CosTrading::UnknownServiceType (name);
@@ -341,7 +341,7 @@ fully_describe_type_i (CosTradingRepos::ServiceTypeRepository::TypeStruct const 
        iterator.advance ())
     {
       char** next_type_name = nullptr;
-      Service_Type_Map::ENTRY* type_entry = nullptr;
+      Service_Type_Map::ENTRY* type_entry {};
 
       iterator.next (next_type_name);
       CORBA::String_var hash_key (const_cast<const char *> (*next_type_name));
@@ -372,7 +372,7 @@ fully_describe_type_i (CosTradingRepos::ServiceTypeRepository::TypeStruct const 
        iterator.advance ())
     {
       char** next_type_name = nullptr;
-      Service_Type_Map::ENTRY* type_entry = nullptr;
+      Service_Type_Map::ENTRY* type_entry {};
 
       iterator.next (next_type_name);
       CORBA::String_var hash_key (const_cast<const char *> (*next_type_name));
@@ -405,7 +405,7 @@ collect_inheritance_hierarchy (CosTradingRepos::ServiceTypeRepository::TypeStruc
        i >= 0;
        i--)
     {
-      Service_Type_Map::ENTRY* next_type_entry = nullptr;
+      Service_Type_Map::ENTRY* next_type_entry {};
       CORBA::String_var next_type_name (type_struct.super_types[i]);
 
       if (this->type_map_.find (next_type_name, next_type_entry) != -1)
@@ -465,7 +465,7 @@ validate_supertypes (Service_Type_Map &super_map,
       else
         {
           CORBA::String_var hash_type (type);
-          Service_Type_Map::ENTRY* type_entry = nullptr;
+          Service_Type_Map::ENTRY* type_entry {};
 
           if (this->type_map_.find (hash_type,
                                     type_entry) == -1)
@@ -492,7 +492,7 @@ validate_inheritance (Prop_Map &prop_map,
        i < num_super_types;
        i++)
     {
-      Service_Type_Map::ENTRY* super_type_entry = nullptr;
+      Service_Type_Map::ENTRY* super_type_entry {};
       CORBA::String_var super_type (super_types[i]);
       CosTradingRepos::ServiceTypeRepository::ServiceTypeNameSeq place_holder;
       CosTradingRepos::ServiceTypeRepository::PropStructSeq super_props;
@@ -513,7 +513,7 @@ validate_inheritance (Prop_Map &prop_map,
            j < num_props;
            j++)
         {
-          Prop_Map::ENTRY* existing_prop = nullptr;
+          Prop_Map::ENTRY* existing_prop {};
           CORBA::String_var prop_name (super_props[j].name);
 
           if (prop_map.bind (prop_name,
@@ -577,7 +577,7 @@ update_type_map (char const *name,
 
   // All parameters are valid, create an entry for this service type
   // in the this->type_map_.
-  Type_Info* type = nullptr;
+  Type_Info* type {};
   ACE_NEW (type,
            Type_Info);
 

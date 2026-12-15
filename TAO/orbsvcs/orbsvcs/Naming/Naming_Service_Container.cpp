@@ -96,7 +96,7 @@ ACE_Unbounded_List<T>::dump () const
   ORBSVCS_DEBUG ((LM_DEBUG,  ACE_TEXT ("\nhead_->next_ = %u"), this->head_->next_));
   ORBSVCS_DEBUG ((LM_DEBUG,  ACE_TEXT ("\ncur_size_ = %d\n"), this->cur_size_));
 
-  T *item = nullptr;
+  T *item {};
 #if !defined (ACE_NLOGGING)
   size_t count = 1;
 #endif /* ! ACE_NLOGGING */
@@ -152,18 +152,18 @@ ACE_Unbounded_List<T>::~ACE_Unbounded_List ()
                          this->allocator_->free,
                          ACE_NS_Node,
                          <T>);
-  this->head_ = 0;
+  this->head_ = nullptr;
 }
 
 template <class T>
 ACE_Unbounded_List<T>::ACE_Unbounded_List (ACE_Allocator *alloc)
-  : head_ (0),
+  : head_ (nullptr),
     cur_size_ (0),
     allocator_ (alloc)
 {
   // ACE_TRACE ("ACE_Unbounded_List<T>::ACE_Unbounded_List");
 
-  if (this->allocator_ == 0)
+  if (this->allocator_ == nullptr)
     this->allocator_ = ACE_Allocator::instance ();
 
   ACE_NEW_MALLOC (this->head_,
@@ -175,13 +175,13 @@ ACE_Unbounded_List<T>::ACE_Unbounded_List (ACE_Allocator *alloc)
 
 template <class T>
 ACE_Unbounded_List<T>::ACE_Unbounded_List (ACE_Unbounded_List<T> const &us)
-  : head_ (0),
+  : head_ (nullptr),
     cur_size_ (0),
     allocator_ (us.allocator_)
 {
   ACE_TRACE ("ACE_Unbounded_List<T>::ACE_Unbounded_List");
 
-  if (this->allocator_ == 0)
+  if (this->allocator_ == nullptr)
     this->allocator_ = ACE_Allocator::instance ();
 
   ACE_NEW_MALLOC (this->head_,
@@ -333,7 +333,7 @@ template <class T> T&
 ACE_Unbounded_List_Iterator<T>::operator* ()
 {
   //ACE_TRACE ("ACE_Unbounded_List_Iterator<T>::operator*");
-  T *retv = nullptr;
+  T *retv {};
 
   int result = this->next (retv);
   ACE_ASSERT (result != 0);

@@ -144,7 +144,7 @@ private:
 };
 
 inline ACE_Test_Output::ACE_Test_Output ()
-  : output_file_ (0)
+  : output_file_ {}
 {
 #if !defined (ACE_LACKS_IOSTREAM_TOTALLY)
   this->output_file_ = new OFSTREAM;
@@ -180,7 +180,7 @@ ACE_Test_Output::set_output (ACE_TCHAR const *filename, int append)
 
   test_dir = ACE_OS::getenv (ACE_TEXT ("ACE_TEST_DIR"));
 
-  if (test_dir == 0)
+  if (test_dir == nullptr)
     test_dir = ACE_TEXT ("");
 
   ACE_OS::sprintf (temp,
@@ -217,7 +217,7 @@ ACE_Test_Output::set_output (ACE_TCHAR const *filename, int append)
   if (this->output_file_->bad ())
     return -1;
 #else /* when ACE_LACKS_IOSTREAM_TOTALLY */
-  ACE_TCHAR *fmode = 0;
+  ACE_TCHAR *fmode {};
   if (append)
     fmode = ACE_TEXT ("a");
   else

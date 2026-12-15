@@ -111,7 +111,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                           1);
 
       ORB_Killer killer (orb.in());
-      test_i *servant;
+      test_i *servant {};
       ACE_NEW_RETURN (servant,
                       test_i (&killer),
                       1);

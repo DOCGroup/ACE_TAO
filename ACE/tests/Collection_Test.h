@@ -14,7 +14,7 @@ struct UglyThing
   void *alloc_;
   deletion_func dfunc_;
 
-  UglyThing (void* alloc = 0, deletion_func dfunc = 0);
+  UglyThing (void* alloc = nullptr, deletion_func dfunc = nullptr);
   bool operator== (UglyThing const& r) const;
 };
 

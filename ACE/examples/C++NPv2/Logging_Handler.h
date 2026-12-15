@@ -30,7 +30,7 @@ public:
                    ACE_SOCK_Stream const &logging_peer)
     : log_file_ (&log_file), logging_peer_ (logging_peer) {};
   Logging_Handler (ACE_SOCK_Stream const &logging_peer)
-    : log_file_ (0), logging_peer_ (logging_peer) {};
+    : log_file_ {}, logging_peer_ (logging_peer) {};
   int close () { return logging_peer_.close (); };
 
   // Receive one log record from a connected client.   Returns

@@ -125,7 +125,7 @@ TAO_LB_CPU_Utilization_Monitor::loads ()
   double load_double = calc_cpu_loading ();
   load = load_double;
 
-  CosLoadBalancing::LoadList * tmp = nullptr;
+  CosLoadBalancing::LoadList * tmp {};
   ACE_NEW_THROW_EX (tmp,
                     CosLoadBalancing::LoadList (1),
                     CORBA::NO_MEMORY (

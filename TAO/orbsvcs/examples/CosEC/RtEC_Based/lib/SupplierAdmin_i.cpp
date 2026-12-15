@@ -26,7 +26,7 @@ TAO_CosEC_SupplierAdmin_i::obtain_push_consumer ()
   RtecEventChannelAdmin::ProxyPushConsumer_var rtecproxypushconsumer =
     this->rtec_supplieradmin_->obtain_push_consumer ();
 
-  TAO_CosEC_ProxyPushConsumer_i *proxypushconsumer;
+  TAO_CosEC_ProxyPushConsumer_i *proxypushconsumer {};
 
   ACE_NEW_RETURN (proxypushconsumer,
                   TAO_CosEC_ProxyPushConsumer_i (this->qos_,

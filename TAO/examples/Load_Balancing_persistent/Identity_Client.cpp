@@ -95,7 +95,7 @@ Identity_Client::run ()
   CORBA::Object_var obj =
     orb->string_to_object (this->group_factory_ior_);
 
-  if (obj.in () == 0)
+  if (obj.in () == nullptr)
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("(%N|%l) <ERROR> [Identity_Client::run]\n")
                        ACE_TEXT ("factory_resolve\n")),

@@ -31,7 +31,7 @@ HTTP_Handler::HTTP_Handler (const char * path)
   // Find the filename.
   const char *last = ACE_OS::strrchr (path, '/');
 
-  if (last == 0)
+  if (last == nullptr)
     last = path;
   else if (last[1] == '\0')
     last = "index.html";
@@ -69,7 +69,7 @@ HTTP_Handler::svc ()
 
   // Read in characters until encounter \r\n\r\n
   int done = 0;
-  char *contentlength;
+  char *contentlength {};
 
   do
     {

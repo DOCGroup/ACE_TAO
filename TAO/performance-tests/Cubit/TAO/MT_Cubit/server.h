@@ -85,16 +85,16 @@ private:
   int argc_;
 
   /// Arguments for the ORB.
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 
   /// Array to hold pointers to the Cubit objects.
-  char * *cubits_;
+  char * *cubits_ {};
 
   /// Pointer to the high priority task
-  Cubit_Task *high_priority_task_;
+  Cubit_Task *high_priority_task_ {};
 
   /// Array to hold pointers to the low priority tasks.
-  Cubit_Task **low_priority_tasks_;
+  Cubit_Task **low_priority_tasks_ {};
 
   /// Priority used for the high priority servant.
   ACE_Sched_Priority high_priority_;
@@ -120,10 +120,10 @@ private:
   u_int counter_;
 
   /// argv passed to the high priority servant.
-  ACE_ARGV *high_argv_;
+  ACE_ARGV *high_argv_ {};
 
   /// argv passed to the low priority servants.
-  ACE_ARGV *low_argv_;
+  ACE_ARGV *low_argv_ {};
 
   /// Priority helper object.
   MT_Priority priority_;

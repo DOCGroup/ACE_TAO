@@ -99,7 +99,7 @@ HTTP_Request::parse_request (ACE_Message_Block &mb)
   mb.wr_ptr (ACE_OS::strlen(mb.rd_ptr ()) - mb.length ());
 
   if (this->headers_.end_of_headers ()
-      || (this->got_request_line () && this->version () == 0))
+      || (this->got_request_line () && this->version () == nullptr))
     return this->init (mb.rd_ptr (), mb.length ());
   else
     return 0;
@@ -128,21 +128,21 @@ HTTP_Request::parse_request_line (char *const request_line)
   *ptr = '\0';
   ptr += offset;
 
-  char *lasts = 0; // for strtok_r
+  char *lasts {}; // for strtok_r
 
   // Get the request type.
   this->got_request_line_ = 1;
 
   if (this->method (ACE_OS::strtok_r (buf, " \t", &lasts))
-      && this->uri (ACE_OS::strtok_r (0, " \t", &lasts)))
+      && this->uri (ACE_OS::strtok_r (nullptr, " \t", &lasts)))
     {
       this->type (this->method ());
 
-      if (this->version (ACE_OS::strtok_r (0, " \t", &lasts)) == 0
+      if (this->version (ACE_OS::strtok_r (nullptr, " \t", &lasts)) == nullptr
           && this->type () != HTTP_Request::GET)
         this->status_ = HTTP_Status_Code::STATUS_NOT_IMPLEMENTED;
 
-      if (this->path (this->uri ()) == 0)
+      if (this->path (this->uri ()) == nullptr)
         this->status_ = HTTP_Status_Code::STATUS_NOT_FOUND;
     }
 
@@ -166,7 +166,7 @@ HTTP_Request::init (char *const buffer,
   datalen_ = 0;
 
   // Set the datalen
-  if (data_ != 0)
+  if (data_ != nullptr)
     datalen_ = buflen;
   else
     datalen_ = 0;
@@ -263,7 +263,7 @@ char const *
 HTTP_Request::header_values (int index) const
 {
   char const *hs = 0;
-  char const *hv = 0;
+  char const *hv {};
 
   if (0 <= index && index < NUM_HEADER_STRINGS)
     {
@@ -334,10 +334,10 @@ HTTP_Request::method (char const *method_string)
   if (this->method_)
     ACE_OS::free (this->method_);
 
-  if (method_string == 0)
+  if (method_string == nullptr)
     {
       this->status_ = HTTP_Status_Code::STATUS_BAD_REQUEST;
-      this->method_ = 0;
+      this->method_ = nullptr;
     }
   else
     this->method_ = ACE_OS::strdup (method_string);
@@ -351,10 +351,10 @@ HTTP_Request::uri (char *uri_string)
   if (this->uri_)
     ACE_OS::free (this->uri_);
 
-  if (uri_string == 0)
+  if (uri_string == nullptr)
     {
       this->status_ = HTTP_Status_Code::STATUS_BAD_REQUEST;
-      this->uri_ = 0;
+      this->uri_ = nullptr;
     }
   else
     {
@@ -375,7 +375,7 @@ HTTP_Request::version (char const *version_string)
   if (version_string)
     this->version_ = ACE_OS::strdup (version_string);
   else
-    this->version_ = 0;
+    this->version_ = nullptr;
 
   return this->version_;
 }
@@ -385,7 +385,7 @@ HTTP_Request::type (char const *type_string)
 {
   this->type_ = HTTP_Request::NO_TYPE;
 
-  if (type_string == 0)
+  if (type_string == nullptr)
     return this->type_;
 
   for (size_t i = 0;
@@ -409,11 +409,11 @@ HTTP_Request::cgi (char *uri_string)
 {
   this->cgi_ = 0;
   this->cgi_env_ = 0;
-  this->cgi_args_ = 0;
+  this->cgi_args_ = nullptr;
 
   ACE_DEBUG ((LM_DEBUG, " (%t) HTTP_Request::cgi (%s)\n", uri_string));
 
-  if (uri_string == 0 || ACE_OS::strlen (uri_string) == 0)
+  if (uri_string == nullptr || ACE_OS::strlen (uri_string) == 0)
     return 0;
 
   // There are 2 cases where a file could be a CGI script
@@ -421,7 +421,7 @@ HTTP_Request::cgi (char *uri_string)
   // (1) the file has a CGI extension.
   // (2) the file resides in a CGI bin directory.
 
-  char *extra_path_info = 0;
+  char *extra_path_info {};
   if (this->cgi_in_path (uri_string, extra_path_info)
       || this->cgi_in_extension (uri_string, extra_path_info))
     {
@@ -452,10 +452,10 @@ HTTP_Request::cgi_in_path (char *uri_string, char *&extra_path_info)
     cgi_path = ACE_OS::strdup ("");
 
   // error checking considered helpful!
-  if (cgi_path == 0)
+  if (cgi_path == nullptr)
     return 0;
 
-  char *lasts = 0;
+  char *lasts {};
   char *cgi_path_next = ACE_OS::strtok_r (cgi_path, ":", &lasts);
 
   if (cgi_path_next)
@@ -477,7 +477,7 @@ HTTP_Request::cgi_in_path (char *uri_string, char *&extra_path_info)
           {
             // cgi path next points to a ``relative'' path
             extra_path_info = ACE_OS::strstr (uri_string, cgi_path_next);
-            in_cgi_path = (extra_path_info != 0);
+            in_cgi_path = (extra_path_info != nullptr);
           }
 
         if (in_cgi_path)
@@ -500,9 +500,9 @@ HTTP_Request::cgi_in_path (char *uri_string, char *&extra_path_info)
                 break;
               }
           }
-        extra_path_info = 0;
+        extra_path_info = nullptr;
 
-        cgi_path_next = ACE_OS::strtok_r (0, ":", &lasts);
+        cgi_path_next = ACE_OS::strtok_r (nullptr, ":", &lasts);
       }
     while (cgi_path_next);
 
@@ -519,7 +519,7 @@ HTTP_Request::cgi_in_extension (char *uri_string, char *&extra_path_info)
   ACE_DEBUG ((LM_DEBUG, " (%t) HTTP_Request::cgi_in_extension (%s)\n",
               uri_string));
 
-  while (extra_path_info != 0)
+  while (extra_path_info != nullptr)
     {
       extra_path_info += 4;
       // skip past ``.cgi''
@@ -527,7 +527,7 @@ HTTP_Request::cgi_in_extension (char *uri_string, char *&extra_path_info)
       switch (*extra_path_info)
         {
         case '\0':
-          extra_path_info = 0;
+          extra_path_info = nullptr;
           break;
         case '/':
         case '?':
@@ -546,13 +546,13 @@ HTTP_Request::cgi_in_extension (char *uri_string, char *&extra_path_info)
 void
 HTTP_Request::cgi_args_and_env (char *&extra_path_info)
 {
-  char *cgi_question = 0;
+  char *cgi_question {};
 
   if (extra_path_info)
     cgi_question = ACE_OS::strchr (extra_path_info, '?');
 
   if (extra_path_info == cgi_question)
-    extra_path_info = 0;
+    extra_path_info = nullptr;
 
   if (cgi_question)
     {
@@ -613,7 +613,7 @@ HTTP_Request::path (char const *uri_string)
   char buf[MAXPATHLEN + 1];
   buf[0] = '\0';
 
-  if (file_name == 0) return 0;
+  if (file_name == nullptr) return nullptr;
 
   if (*file_name == '/')
     {
@@ -634,7 +634,7 @@ HTTP_Request::path (char const *uri_string)
 #if !defined (ACE_WIN32) && !defined (VXWORKS)
               char pw_buf[BUFSIZ];
               struct passwd pw_struct;
-              struct passwd *pw_struct_ptr;
+              struct passwd *pw_struct_ptr {};
               if (ACE_OS::getpwnam_r (buf, &pw_struct, pw_buf,
                                       sizeof (pw_buf), &pw_struct_ptr) == 0)
                 return 0;

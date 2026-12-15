@@ -33,7 +33,7 @@ public:
   /**
    * @param s The client
    */
-  explicit Auto_Disconnect (Client *s = 0);
+  explicit Auto_Disconnect (Client *s = nullptr);
 
   Auto_Disconnect<Client>& operator= (Client *client);
 };

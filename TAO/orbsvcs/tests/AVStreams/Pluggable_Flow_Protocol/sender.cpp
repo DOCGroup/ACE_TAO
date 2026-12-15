@@ -162,7 +162,7 @@ Sender::init (int argc,
                                     "USER_DEFINED",
                                     "TS",
                                     this->protocol_.c_str (),
-                                    0);
+                                    nullptr);
 
   AVStreams::flowSpec flow_spec (1);
   flow_spec.length (1);

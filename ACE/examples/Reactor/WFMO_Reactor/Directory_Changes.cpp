@@ -25,7 +25,7 @@ class Event_Handler : public ACE_Event_Handler
 public:
   Event_Handler (ACE_Reactor &reactor);
   ~Event_Handler () override;
-  int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0) override;
+  int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override;
   int handle_close (ACE_HANDLE handle,
                     ACE_Reactor_Mask close_mask) override;
 
@@ -99,7 +99,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_Reactor reactor;
   Event_Handler handler (reactor);
 
-  int result = ACE_OS::thr_create ((ACE_THR_FUNC) worker, 0, 0, 0);
+  int result = ACE_OS::thr_create ((ACE_THR_FUNC) worker, nullptr, 0, 0);
   ACE_TEST_ASSERT (result == 0);
 
   for (result = 0; result != -1; result = reactor.handle_events ())

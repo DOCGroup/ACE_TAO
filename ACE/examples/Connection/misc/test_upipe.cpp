@@ -73,7 +73,7 @@ public:
 
     ACE_UPIPE_Addr remote_addr (r_addr);
 
-    Client_Service *cs;
+    Client_Service *cs {};
 
     ACE_NEW_RETURN (cs, Client_Service (this->thr_mgr_), -1);
 

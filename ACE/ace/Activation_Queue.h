@@ -132,17 +132,17 @@ public:
 
 protected:
   /// Stores the Method_Requests.
-  ACE_Message_Queue<ACE_SYNCH> *queue_;
+  ACE_Message_Queue<ACE_SYNCH> *queue_ {};
 
   /// Keeps track of whether we need to delete the queue.
   bool delete_queue_;
 
 private:
   /// Allocation strategy of the queue.
-  ACE_Allocator *allocator_;
+  ACE_Allocator *allocator_ {};
 
   /// Allocation strategy of the message blocks.
-  ACE_Allocator *data_block_allocator_;
+  ACE_Allocator *data_block_allocator_ {};
 
   void operator= (const ACE_Activation_Queue &) = delete;
   ACE_Activation_Queue (const ACE_Activation_Queue &) = delete;

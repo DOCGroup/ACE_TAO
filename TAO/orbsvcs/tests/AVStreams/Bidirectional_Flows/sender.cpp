@@ -6,7 +6,7 @@
 using SENDER = ACE_Unmanaged_Singleton<Sender, ACE_Null_Mutex>;
 // Create a singleton instance of the Sender.
 
-static FILE *output_file = nullptr;
+static FILE *output_file {};
 // File handle of the file into which received data is written.
 
 static ACE_TCHAR const *output_file_name = ACE_TEXT ("output");
@@ -231,7 +231,7 @@ Sender::init (int argc,
                                     "USER_DEFINED",
                                     "",
                                     this->protocol_.c_str (),
-                                    0);
+                                    nullptr);
 
   AVStreams::flowSpec flow_spec (1);
   flow_spec.length (2);
@@ -243,7 +243,7 @@ Sender::init (int argc,
                                     "USER_DEFINED",
                                     "",
                                     this->protocol_.c_str (),
-                                    0);
+                                    nullptr);
 
   flow_spec [1] = CORBA::string_dup (entry1.entry_to_string ());
 

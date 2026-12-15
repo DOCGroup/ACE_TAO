@@ -26,12 +26,12 @@ namespace ACE
 
     bool URLStream::operator ! ()
       {
-        return this->request_handler_ == 0 || !this->request_handler_->is_response_ok ();
+        return this->request_handler_ == nullptr || !this->request_handler_->is_response_ok ();
       }
 
     URLStream::operator bool ()
       {
-        return this->request_handler_ != 0 && this->request_handler_->is_response_ok ();
+        return this->request_handler_ != nullptr && this->request_handler_->is_response_ok ();
       }
 
     std::istream& URLStream::operator * ()
@@ -148,7 +148,7 @@ namespace ACE
             return URLStream (rh);
           }
         else
-          return URLStream (0);
+          return URLStream (nullptr);
       }
 
     URLStream URL_Base::open (ClientRequestHandler& rh) const
@@ -162,14 +162,14 @@ namespace ACE
         ACE_CString::size_type pos = url_string.find (':');
         if (pos >0 )
           {
-            Factory* url_factory = 0;
+            Factory* url_factory {};
             if (factories_->find (url_string.substr (0, pos), url_factory) == 0)
               {
                 return url_factory->create_from_string (url_string);
               }
           }
 
-        return 0;
+        return nullptr;
       }
 
 #if defined (ACE_HAS_WCHAR)
@@ -211,7 +211,7 @@ namespace ACE
 
     void URL_Base::register_factory (Factory* url_factory)
       {
-        if (factories_ == 0)
+        if (factories_ == nullptr)
           {
             factories_ = URL_Base::TURLFactorySingleton::instance ();
           }
@@ -410,7 +410,7 @@ namespace ACE
           {
             auth.release ();
           }
-        return 0;
+        return nullptr;
       }
 
     bool URL_INetAuthBase::authenticate (AuthenticationBase& authentication)

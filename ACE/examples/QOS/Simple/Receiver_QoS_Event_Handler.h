@@ -37,7 +37,7 @@ public:
 
 private:
   ACE_SOCK_Dgram_Mcast_QoS dgram_mcast_qos_;
-  ACE_QoS_Session *qos_session_;
+  ACE_QoS_Session *qos_session_ {};
   ACE_INET_Addr remote_addr_;
 };
 

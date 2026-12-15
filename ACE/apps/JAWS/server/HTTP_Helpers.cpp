@@ -109,19 +109,19 @@ HTTP_Helper::HTTP_mktime (char const *httpdate)
 char const *
 HTTP_Helper::HTTP_date ()
 {
-  if (HTTP_Helper::date_string_ == 0)
+  if (HTTP_Helper::date_string_ == nullptr)
     {
-      ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, m, HTTP_Helper::mutex_, 0));
+      ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, m, HTTP_Helper::mutex_, nullptr));
 
-      if (HTTP_Helper::date_string_ == 0)
+      if (HTTP_Helper::date_string_ == nullptr)
         {
           // 40 bytes is all I need.
-          ACE_NEW_RETURN (HTTP_Helper::date_string_, char[40], 0);
+          ACE_NEW_RETURN (HTTP_Helper::date_string_, char[40], nullptr);
 
           if (!HTTP_Helper::HTTP_date (HTTP_Helper::date_string_))
             {
               delete [] HTTP_Helper::date_string_;
-              HTTP_Helper::date_string_ = 0;
+              HTTP_Helper::date_string_ = nullptr;
             }
         }
     }
@@ -144,7 +144,7 @@ HTTP_Helper::HTTP_date (char *s)
   char * date_string = s;
 
   if (ACE_OS::time (&tloc) != (time_t) -1
-      && ACE_OS::gmtime_r (&tloc, &tms) != 0)
+      && ACE_OS::gmtime_r (&tloc, &tms) != nullptr)
   {
     ACE_OS::sprintf (date_string,
                      "%s, %2.2d %s %4.4d %2.2d:%2.2d:%2.2d GMT",
@@ -152,7 +152,7 @@ HTTP_Helper::HTTP_date (char *s)
                      tms.tm_year + 1900, tms.tm_hour, tms.tm_min, tms.tm_sec);
   }
   else
-    date_string = 0;
+    date_string = nullptr;
 
   return date_string;
 }
@@ -171,7 +171,7 @@ char const *
 HTTP_Helper::HTTP_month (int month)
 {
   if (month < 0 || month >= 12)
-    return 0;
+    return nullptr;
 
   return HTTP_Helper::months_[month];
 }
@@ -277,7 +277,7 @@ HTTP_Helper::HTTP_decode_base64 (char *data)
         }
     }
   *outdata = '\0';
-  return errors ? 0 : data;
+  return errors ? nullptr : data;
 }
 
 char *
@@ -340,7 +340,7 @@ HTTP_Helper::HTTP_encode_base64 (char *data)
       ACE_OS::strcpy (data, buf);
     }
 
-  return (error ? 0 : data);
+  return (error ? nullptr : data);
 }
 
 int
@@ -383,7 +383,7 @@ HTTP_Status_Code::instance ()
 {
   if (HTTP_Status_Code::instance_ == 0)
     {
-      ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, g, lock_, 0));
+      ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, g, lock_, nullptr));
 
       if (HTTP_Status_Code::instance_ == 0)
         {

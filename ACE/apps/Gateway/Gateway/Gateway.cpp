@@ -43,7 +43,7 @@ protected:
   int handle_input (ACE_HANDLE) override;
 
   // Shut down the Gateway when a signal arrives.
-  int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0) override;
+  int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override;
 
   // The Event Channel routes events from Supplier(s) to Consumer(s)
   // using <Supplier_Handler> and <Consumer_Handler> objects.
@@ -108,7 +108,7 @@ Gateway::init (int argc, ACE_TCHAR *argv[])
     {
       ACE_Time_Value const performance_time (Options::instance ()->performance_window ());
       if (ACE_Reactor::instance ()->schedule_timer
-          (&this->event_channel_, 0,
+          (&this->event_channel_, nullptr,
            performance_time) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%t) %p\n"),
@@ -306,7 +306,7 @@ Gateway::parse_consumer_config_file ()
       // Add the Consumers to the Dispatch_Set.
       for (int i = 0; i < cci_entry.total_consumers_; i++)
         {
-          Connection_Handler *connection_handler = 0;
+          Connection_Handler *connection_handler {};
 
           // Lookup destination and add to Consumer_Dispatch_Set set
           // if found.

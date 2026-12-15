@@ -176,7 +176,7 @@ FTEC_Gateway::activate(PortableServer::POA_ptr root_poa)
 
   if (impl_->local_orb) {
     int argc = 0;
-    char** argv = nullptr;
+    char** argv {};
     impl_->orb = CORBA::ORB_init(argc, argv, "FTEC_GatewayORB");
 
     Interceptor_Destoryer::execute(impl_->orb.in());
@@ -273,7 +273,7 @@ void FTEC_Gateway::push(RtecEventChannelAdmin::ProxyPushConsumer_ptr proxy_consu
 {
   PortableServer::ObjectId_var const object_id =
     impl_->poa->reference_to_id(proxy_consumer);
-  FtRtecEventComm::ObjectId** result;
+  FtRtecEventComm::ObjectId** result {};
   ACE_OS::memcpy(&result, &object_id[0], sizeof(FtRtecEventComm::ObjectId**));
 
   impl_->ftec->push(**result, data);
@@ -294,7 +294,7 @@ FTEC_Gateway_ConsumerAdmin::~FTEC_Gateway_ConsumerAdmin()
 RtecEventChannelAdmin::ProxyPushSupplier_ptr
 FTEC_Gateway_ConsumerAdmin::obtain_push_supplier ()
 {
-  FtRtecEventComm::ObjectId** remote_proxy_oid_ptr;
+  FtRtecEventComm::ObjectId** remote_proxy_oid_ptr {};
   ACE_NEW_THROW_EX(remote_proxy_oid_ptr, FtRtecEventComm::ObjectId*, CORBA::NO_MEMORY());
 
   FtRtecEventComm::ObjectId local_oid;
@@ -323,7 +323,7 @@ FTEC_Gateway_SupplierAdmin::~FTEC_Gateway_SupplierAdmin()
 RtecEventChannelAdmin::ProxyPushConsumer_ptr
 FTEC_Gateway_SupplierAdmin::obtain_push_consumer ()
 {
-  FtRtecEventComm::ObjectId** remote_proxy_oid_ptr;
+  FtRtecEventComm::ObjectId** remote_proxy_oid_ptr {};
   ACE_NEW_THROW_EX(remote_proxy_oid_ptr, FtRtecEventComm::ObjectId*, CORBA::NO_MEMORY());
 
   FtRtecEventComm::ObjectId local_oid;
@@ -347,7 +347,7 @@ get_remote_oid_ptr(CORBA::ORB_ptr orb)
   const PortableServer::ObjectId_var object_id =
     current->get_object_id();
 
-  FtRtecEventComm::ObjectId** result;
+  FtRtecEventComm::ObjectId** result {};
   ACE_OS::memcpy(&result, &object_id[0], sizeof(FtRtecEventComm::ObjectId**));
   return result;
 }

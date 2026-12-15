@@ -25,7 +25,7 @@ producer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
   for (int n; ; )
     {
       // Allocate a new message.
-      ACE_Message_Block *mb = 0;
+      ACE_Message_Block *mb {};
 
       ACE_NEW_RETURN (mb, ACE_Message_Block (BUFSIZ), 0);
 
@@ -70,9 +70,9 @@ static void *consumer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
 
   for (;;)
     {
-      ACE_Message_Block *mb = 0;
+      ACE_Message_Block *mb {};
 
-      ACE_Time_Value timeout (ACE_OS::time (0) + 4, 0); // Wait for upto 4 seconds
+      ACE_Time_Value timeout (ACE_OS::time (nullptr) + 4, 0); // Wait for upto 4 seconds
 
       result = msg_queue->dequeue_head (mb, &timeout);
 

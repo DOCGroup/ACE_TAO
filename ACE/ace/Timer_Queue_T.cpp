@@ -32,11 +32,11 @@ template <class TYPE, class FUNCTOR> ACE_INLINE
 ACE_Timer_Queue_Upcall_Base<TYPE, FUNCTOR>::ACE_Timer_Queue_Upcall_Base (FUNCTOR * upcall_functor)
   : ACE_Abstract_Timer_Queue<TYPE>()
   , upcall_functor_(upcall_functor)
-  , delete_upcall_functor_ (upcall_functor == 0)
+  , delete_upcall_functor_ (upcall_functor == nullptr)
 {
   ACE_TRACE ("ACE_Timer_Queue_Upcall_Base::ACE_Timer_Queue_Upcall_Base");
 
-  if (upcall_functor != 0)
+  if (upcall_functor != nullptr)
     {
       return;
     }
@@ -174,7 +174,7 @@ ACE_Timer_Queue_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Queue_T (FUNC
                                           TIME_POLICY const & time_policy)
   : ACE_Timer_Queue_Upcall_Base<TYPE,FUNCTOR>(upcall_functor),
     time_policy_ (time_policy),
-    delete_free_list_ (freelist == 0),
+    delete_free_list_ (freelist == nullptr),
     timer_skew_ (0, ACE_TIMER_SKEW)
 {
   ACE_TRACE ("ACE_Timer_Queue_T::ACE_Timer_Queue_T");
@@ -276,7 +276,7 @@ ACE_Timer_Queue_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::expire (ACE_Time_Value 
       ACE_MT (ACE_Reverse_Lock<ACE_LOCK> rev_lk(this->mutex_));
       ACE_MT (ACE_GUARD_RETURN (ACE_Reverse_Lock<ACE_LOCK>, rmon, rev_lk, -1));
 
-      void const *upcall_act = nullptr;
+      void const *upcall_act {};
 
       this->preinvoke (info, cur_time, upcall_act);
 
@@ -377,7 +377,7 @@ ACE_Timer_Queue_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::expire_single (
   }
   // We do not need the lock anymore, all these operations take place
   // with local variables.
-  void const *upcall_act = nullptr;
+  void const *upcall_act {};
 
   // Preinvoke (handles refcount if needed, etc.)
   this->preinvoke (info, cur_time, upcall_act);

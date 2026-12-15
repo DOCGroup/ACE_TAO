@@ -13,7 +13,7 @@
 #include "ace/OS_NS_stdio.h"
 
 
-ACE_TCHAR const *ior_output_file = 0;
+ACE_TCHAR const *ior_output_file {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

@@ -3,7 +3,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "orbsvcs/Shutdown_Utilities.h"
 
-ACE_TCHAR const * ior_output_file = nullptr;
+ACE_TCHAR const * ior_output_file {};
 
 class Service_Shutdown_Functor : public Shutdown_Functor
 {

@@ -47,7 +47,7 @@ Test_i::shutdown ()
   this->orb_->shutdown (false);
 }
 
-static ACE_TCHAR const *ior_output_file = 0;
+static ACE_TCHAR const *ior_output_file {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -109,12 +109,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->object_to_string (Test_object.in ());
 
       // If the ior_output_file exists, output the ior to it
-      if (ior_output_file != 0)
+      if (ior_output_file != nullptr)
         {
           FILE *output_file =
             ACE_OS::fopen (ior_output_file, "w");
 
-          if (output_file == 0)
+          if (output_file == nullptr)
             ACE_ERROR_RETURN ((LM_ERROR,
                                "Cannot open output file for writing IOR: %s",
                                ior_output_file),

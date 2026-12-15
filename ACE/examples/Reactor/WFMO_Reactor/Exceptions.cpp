@@ -34,7 +34,7 @@ public:
                 "Event_Handler destroyed\n"));
   }
 
-  int handle_signal (int, siginfo_t * = 0, ucontext_t * = 0)
+  int handle_signal (int, siginfo_t * = nullptr, ucontext_t * = nullptr)
   {
     ACE_DEBUG ((LM_DEBUG,
                 "Event_Handler::handle_signal called\n"));

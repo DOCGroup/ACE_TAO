@@ -197,7 +197,7 @@ Server_i::create_poa (char const *name,
   catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Server_i:create_poa ()");
-      return 0;
+      return nullptr;
     }
 
   return my_poa;

@@ -70,13 +70,13 @@ ACE_thread_key_t *log_msg_tss_key ()
 
 # endif /* ACE_HAS_THREAD_SPECIFIC_STORAGE || ACE_HAS_TSS_EMULATION */
 #else
-static ACE_Cleanup_Adapter<ACE_Log_Msg>* log_msg_cleanup = nullptr;
+static ACE_Cleanup_Adapter<ACE_Log_Msg>* log_msg_cleanup {};
 class ACE_Msg_Log_Cleanup: public ACE_Cleanup_Adapter<ACE_Log_Msg>
 {
 public:
   virtual ~ACE_Msg_Log_Cleanup () {
     if (this == log_msg_cleanup)
-      log_msg_cleanup = 0;
+      log_msg_cleanup = nullptr;
   }
 };
 #endif /* ACE_MT_SAFE */
@@ -261,7 +261,7 @@ ACE_Log_Msg::exists ()
 #if defined (ACE_MT_SAFE) && (ACE_MT_SAFE != 0)
 # if defined (ACE_HAS_THREAD_SPECIFIC_STORAGE) || \
      defined (ACE_HAS_TSS_EMULATION)
-  void *tss_log_msg = nullptr; // The actual type is ACE_Log_Msg*, but we need this
+  void *tss_log_msg {}; // The actual type is ACE_Log_Msg*, but we need this
                          // void to keep G++ from complaining.
 
   // Get the tss_log_msg from thread-specific storage.
@@ -329,8 +329,8 @@ ACE_Log_Msg::instance ()
         ACE_OS::thread_mutex_unlock (lock);
     }
 
-  ACE_Log_Msg *tss_log_msg = nullptr;
-  void *temp = nullptr;
+  ACE_Log_Msg *tss_log_msg {};
+  void *temp {};
 
   // Get the tss_log_msg from thread-specific storage.
   if (ACE_Thread::getspecific (*(log_msg_tss_key ()), &temp) == -1)
@@ -367,16 +367,16 @@ ACE_Log_Msg::instance ()
   // ACE_Log_Msg_Manager::get_lock () to initialize the logger
   // callback, so instead we do it here.
   if (ACE_Log_Msg_Manager::init_backend () == -1)
-    return 0;
+    return nullptr;
 
   // Singleton implementation.
 
-  if (log_msg_cleanup == 0)
+  if (log_msg_cleanup == nullptr)
     {
-      ACE_NEW_RETURN (log_msg_cleanup, ACE_Msg_Log_Cleanup, 0);
+      ACE_NEW_RETURN (log_msg_cleanup, ACE_Msg_Log_Cleanup, nullptr);
       // Register the instance for destruction at program termination.
       ACE_Object_Manager::at_exit (log_msg_cleanup,
-                                   0,
+                                   nullptr,
                                    typeid (*log_msg_cleanup).name ());
     }
 
@@ -481,7 +481,7 @@ ACE_Log_Msg::close ()
          // unload of libACE, by a program not linked with libACE,
          // ACE_TSS_cleanup will be invoked after libACE has been unloaded.
          // See Bugzilla 2980 for lots of details.
-         void *temp = nullptr;
+         void *temp {};
 
          // Get the tss_log_msg from thread-specific storage.
          if (ACE_Thread::getspecific (*(log_msg_tss_key ()), &temp) != -1
@@ -1069,7 +1069,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
   if (timestamp_ > 0)
     {
       ACE_TCHAR day_and_time[27];
-      ACE_TCHAR const *s = nullptr;
+      ACE_TCHAR const *s {};
       if (timestamp_ == 1)
         {
           // Print just the time
@@ -1127,7 +1127,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
           size_t fspace = 128;
           ACE_TCHAR format[128]; // Converted format string
           ACE_OS::memset (format, '\0', 128); // Set this string to known values.
-          ACE_TCHAR *fp = nullptr;         // Current format pointer
+          ACE_TCHAR *fp {};         // Current format pointer
           int       wp = 0;      // Width/precision extracted from args
           bool      done = false;
           bool      skip_nul_locate = false;
@@ -1314,7 +1314,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
                     else
                       {
                         errno = ACE::map_errno (this->errnum ());
-                        ACE_TCHAR *lpMsgBuf = nullptr;
+                        ACE_TCHAR *lpMsgBuf {};
                         ACE_TEXT_FormatMessage (FORMAT_MESSAGE_ALLOCATE_BUFFER
                                                   | FORMAT_MESSAGE_MAX_WIDTH_MASK
                                                   | FORMAT_MESSAGE_FROM_SYSTEM,
@@ -1517,7 +1517,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
                     else
                       {
                         errno = ACE::map_errno (this->errnum ());
-                        ACE_TCHAR *lpMsgBuf = nullptr;
+                        ACE_TCHAR *lpMsgBuf {};
                         ACE_TEXT_FormatMessage (FORMAT_MESSAGE_ALLOCATE_BUFFER
                                                   | FORMAT_MESSAGE_MAX_WIDTH_MASK
                                                   | FORMAT_MESSAGE_FROM_SYSTEM,
@@ -1889,7 +1889,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
                     if (wchar_str == nullptr)
                       break;
 
-                    wchar_t *wchar_t_str = nullptr;
+                    wchar_t *wchar_t_str {};
                     if (sizeof (ACE_OS::WChar) != sizeof (wchar_t))
                       {
                         size_t len = ACE_OS::wslen (wchar_str) + 1;

@@ -124,7 +124,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   result = reactor.register_handler (&simple_handler, simple_handler.event2_.handle ());
   ACE_TEST_ASSERT (result == 0);
 
-  result = ACE_OS::thr_create ((ACE_THR_FUNC) worker, 0, 0, 0);
+  result = ACE_OS::thr_create ((ACE_THR_FUNC) worker, nullptr, 0, 0);
   ACE_TEST_ASSERT (result == 0);
 
   result = 0;

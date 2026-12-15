@@ -48,17 +48,17 @@ TAO_COIOP_Endpoint::addr_to_string (char *buffer, size_t length)
 TAO_Endpoint *
 TAO_COIOP_Endpoint::next ()
 {
-  return 0;
+  return nullptr;
 }
 
 TAO_Endpoint *
 TAO_COIOP_Endpoint::duplicate ()
 {
-  TAO_COIOP_Endpoint *endpoint = nullptr;
+  TAO_COIOP_Endpoint *endpoint {};
 
   ACE_NEW_RETURN (endpoint,
                   TAO_COIOP_Endpoint (this->uuid_),
-                  0);
+                  nullptr);
 
   return endpoint;
 }

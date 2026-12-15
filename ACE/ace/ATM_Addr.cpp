@@ -255,7 +255,7 @@ ACE_ATM_Addr::string_to_addr (ACE_TCHAR const sap[])
   struct atmnsap_addr *nsap;
 
   // Yow, someone gave us a NULL ATM address!
-  if (sap == 0)
+  if (sap == nullptr)
     {
       errno = EINVAL;
       return -1;
@@ -330,7 +330,7 @@ ACE_ATM_Addr::string_to_addr (ACE_TCHAR const sap[])
       return -1;
    }
 #elif defined (ACE_HAS_LINUX_ATM)
-   if (sap == 0 || !ACE_OS::strcmp (sap,"")) {
+   if (sap == nullptr || !ACE_OS::strcmp (sap,"")) {
      errno = EINVAL;
      return -1;
    }
@@ -431,7 +431,7 @@ ACE_ATM_Addr::addr_to_string () const
   static ACE_TCHAR addr[MAXHOSTNAMELEN + 1];
   if (this->addr_to_string (addr,
                             MAXHOSTNAMELEN + 1) < 0)
-    return 0;
+    return nullptr;
 
   return addr;
 }

@@ -36,7 +36,7 @@ Test_Fixed_Struct::dii_req_invoke (CORBA::Request *req)
 
   req->invoke ();
 
-  Param_Test::Fixed_Struct const *tmp = 0;
+  Param_Test::Fixed_Struct const *tmp {};
   req->return_value () >>= tmp;
   this->ret_ = *tmp;
 

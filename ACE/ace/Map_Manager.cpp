@@ -490,7 +490,7 @@ template <class EXT_ID, class INT_ID, class ACE_LOCK> int
 ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::resize_i (ACE_UINT32 new_size)
 {
   ACE_UINT32 i;
-  ENTRY *temp = nullptr;
+  ENTRY *temp {};
 
   // Allocate new memory.
   ACE_ALLOCATOR_RETURN (temp,
@@ -570,7 +570,7 @@ template <class EXT_ID, class INT_ID, class ACE_LOCK> void
 ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::free_search_structure ()
 {
   // Free up the structure.
-  if (this->search_structure_ != 0)
+  if (this->search_structure_ != nullptr)
     {
       for (ACE_UINT32 i = 0; i < this->total_size_; i++)
         // Explicitly call the destructor.
@@ -584,7 +584,7 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::free_search_structure ()
 
       // Actually free the memory.
       this->allocator_->free (this->search_structure_);
-      this->search_structure_ = 0;
+      this->search_structure_ = nullptr;
     }
 }
 

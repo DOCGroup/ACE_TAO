@@ -53,7 +53,7 @@ struct ace_yy_buffer_state
      state_ (ACE_NO_STATE),
      string_start_ (0)
 #if defined (ACE_USES_WCHAR)
-     , converter_ (0)
+     , converter_ {}
 #endif /* ACE_USES_WCHAR */
   {
   }

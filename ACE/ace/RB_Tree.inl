@@ -118,7 +118,7 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::open (ACE_Allocator *alloc)
   // If we were passed an allocator use it,
   // otherwise use the default instance.
 
-  if (alloc == 0)
+  if (alloc == nullptr)
     alloc = ACE_Allocator::instance ();
 
   this->allocator_ = alloc;
@@ -389,7 +389,7 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::find (EXT_ID const &ext_id,
   ACE_TRACE ("ACE_RB_Tree::find (const EXT_ID &ext_id, INT_ID &int_id)");
   ACE_READ_GUARD_RETURN (ACE_LOCK, ace_mon, this->lock_, -1);
 
-  ACE_RB_Tree_Node<EXT_ID, INT_ID> *entry = nullptr;
+  ACE_RB_Tree_Node<EXT_ID, INT_ID> *entry {};
 
   int result = this->find_i (ext_id, entry);
   if (result == 0)
@@ -593,9 +593,9 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::find (EXT_ID const &k)
                          this->lock_,
                          reinterpret_cast<INT_ID*> (0L));
 
-  ACE_RB_Tree_Node<EXT_ID, INT_ID> *entry = nullptr;
+  ACE_RB_Tree_Node<EXT_ID, INT_ID> *entry {};
   int result = this->find_i (k, entry);
-  return (result == 0) ? &(entry->item ()) : 0;
+  return (result == 0) ? &(entry->item ()) : nullptr;
 }
 
 /// Inserts a *copy* of the key and the item into the tree:
@@ -889,7 +889,7 @@ ACE_INLINE EXT_ID *
 ACE_RB_Tree_Iterator<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::key ()
 {
   ACE_TRACE ("ACE_RB_Tree_Iterator<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::key");
-  return this->node_ ? (&(this->node_->key ())) : 0;
+  return this->node_ ? (&(this->node_->key ())) : nullptr;
 }
 
 /// Accessor for item of node under iterator (if any). DEPRECATED.
@@ -899,7 +899,7 @@ ACE_INLINE INT_ID *
 ACE_RB_Tree_Iterator<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::item ()
 {
   ACE_TRACE ("ACE_RB_Tree_Iterator<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::item");
-  return this->node_ ? (&(this->node_->item ())) : 0;
+  return this->node_ ? (&(this->node_->item ())) : nullptr;
 }
 
 /// Move to the first item in the tree. DEPRECATED.

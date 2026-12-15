@@ -41,7 +41,7 @@ public:
 
   /// Initialize and activate a single-threaded <Connection_Handler>
   /// (called by <ACE_Connector::handle_output>).
-  int open (void * = 0) override;
+  int open (void * = nullptr) override;
 
   /// Current state of the connection handler.
   enum State
@@ -126,7 +126,7 @@ protected:
 
   /// Reference to the @c Event_Channel that we use to forward all
   /// the events from Consumers and Suppliers.
-  Event_Channel *event_channel_;
+  Event_Channel *event_channel_ {};
 };
 
 /**

@@ -51,7 +51,7 @@ private:
 
   /// Reference to the Consumer_Handler which is used in accessing the
   /// servant methods.
-  Consumer_Handler *consumer_handler_;
+  Consumer_Handler *consumer_handler_ {};
 };
 
 #endif /* CONSUMER_SIGNAL_HANDLER_H */

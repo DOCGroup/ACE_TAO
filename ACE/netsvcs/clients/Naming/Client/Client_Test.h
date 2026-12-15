@@ -58,7 +58,7 @@ public:
   // Find all types that match pattern
 
 private:
-  ACE_Name_Options *name_options_;
+  ACE_Name_Options *name_options_ {};
   // Name Options associated with the Naming Context
 
   /// Displays the user menu.

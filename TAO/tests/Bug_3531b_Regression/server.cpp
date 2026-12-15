@@ -120,7 +120,7 @@ int Worker::put (ACE_Message_Block * mblk, ACE_Time_Value * tv)
 
 int Worker::process_cmd ()
 {
-  ACE_Message_Block *mb = nullptr;
+  ACE_Message_Block *mb {};
   if (this->getq (mb, nullptr) == -1)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Error calling getq: $!\n")));
@@ -202,7 +202,7 @@ public:
 
   ACE_Reactor_Impl *allocate_reactor_impl () const override
   {
-    ACE_Reactor_Impl *impl = nullptr;
+    ACE_Reactor_Impl *impl {};
     ACE_NEW_RETURN (impl,
                     Test_Reactor (ACE::max_handles (),
                                     1,
@@ -210,7 +210,7 @@ public:
                                     nullptr,
                                     this->reactor_mask_signals_,
                                     ACE_Select_Reactor_Token::LIFO),
-                    0);
+                    nullptr);
     return impl;
   }
 
@@ -311,13 +311,13 @@ public:
 
   ACE_Event_Handler *event_handler_i () override
   {
-    return 0;
+    return nullptr;
   }
 
 protected:
   TAO_Connection_Handler *connection_handler_i () override
   {
-    return 0;
+    return nullptr;
   }
 
   int send_request (TAO_Stub *,
@@ -387,7 +387,7 @@ public:
   {
     if (debug)
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Executing Wait_For_Event cmd\n")));
-    int retval = lf_.wait_for_event (&event_, &transport_, 0);
+    int retval = lf_.wait_for_event (&event_, &transport_, nullptr);
     // The worker has probably been shutdown in order for the client
     // leader event loop to exit - reactivate the worker so it from
     // process msgs once we return
@@ -453,7 +453,7 @@ public:
   {
     if (debug)
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Executing Event_Loop_Thread cmd\n")));
-    TAO_LF_Event_Loop_Thread_Helper elt (lf_, lf_strategy_, 0);
+    TAO_LF_Event_Loop_Thread_Helper elt (lf_, lf_strategy_, nullptr);
     while (!worker->shutdown())
       worker->process_cmd ();
     // The worker has been shutdown in order for this event loop
@@ -1065,7 +1065,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Make sure the reactor is initialised in the leader_follower
       ACE_Reactor* reactor = orb->orb_core ()->leader_follower ().reactor ();
-      TEST_ASSERT ((reactor != 0));
+      TEST_ASSERT ((reactor != nullptr));
 
       // Ready to go
       Test_1 (orb->orb_core ());

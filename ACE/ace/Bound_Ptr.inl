@@ -5,10 +5,10 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 template <class ACE_LOCK> inline ACE_Bound_Ptr_Counter<ACE_LOCK> *
 ACE_Bound_Ptr_Counter<ACE_LOCK>::internal_create (long init_obj_ref_count)
 {
-  ACE_Bound_Ptr_Counter<ACE_LOCK> *temp = nullptr;
+  ACE_Bound_Ptr_Counter<ACE_LOCK> *temp {};
   ACE_NEW_RETURN (temp,
                   ACE_Bound_Ptr_Counter<ACE_LOCK> (init_obj_ref_count),
-                  0);
+                  nullptr);
   return temp;
 }
 
@@ -40,7 +40,7 @@ ACE_Bound_Ptr_Counter<ACE_LOCK>::attach_strong (ACE_Bound_Ptr_Counter<ACE_LOCK>*
 template <class ACE_LOCK> inline long
 ACE_Bound_Ptr_Counter<ACE_LOCK>::detach_strong (ACE_Bound_Ptr_Counter<ACE_LOCK>* counter)
 {
-  ACE_Bound_Ptr_Counter<ACE_LOCK> *counter_del = nullptr;
+  ACE_Bound_Ptr_Counter<ACE_LOCK> *counter_del {};
   long new_obj_ref_count;
 
   {
@@ -88,7 +88,7 @@ ACE_Bound_Ptr_Counter<ACE_LOCK>::attach_weak (ACE_Bound_Ptr_Counter<ACE_LOCK>* c
 template <class ACE_LOCK> inline void
 ACE_Bound_Ptr_Counter<ACE_LOCK>::detach_weak (ACE_Bound_Ptr_Counter<ACE_LOCK>* counter)
 {
-  ACE_Bound_Ptr_Counter<ACE_LOCK> *counter_del = nullptr;
+  ACE_Bound_Ptr_Counter<ACE_LOCK> *counter_del {};
 
   {
     ACE_GUARD (ACE_LOCK, guard, counter->lock_);
@@ -193,7 +193,7 @@ ACE_Strong_Bound_Ptr<X, ACE_LOCK>::operator = (ACE_Weak_Bound_Ptr<X, ACE_LOCK> c
     {
       // Underlying object has already been deleted, so set this pointer to null.
       new_counter = COUNTER::create_strong ();
-      new_ptr = 0;
+      new_ptr = nullptr;
     }
 
   if (COUNTER::detach_strong (this->counter_) == 0)
@@ -261,7 +261,7 @@ ACE_Strong_Bound_Ptr<X, ACE_LOCK>::get () const
 template <class X, class ACE_LOCK> inline bool
 ACE_Strong_Bound_Ptr<X, ACE_LOCK>::null () const
 {
-  return this->ptr_ == 0;
+  return this->ptr_ == nullptr;
 }
 
 template<class X, class ACE_LOCK> inline void
@@ -332,7 +332,7 @@ ACE_Weak_Bound_Ptr<X, ACE_LOCK>::operator== (ACE_Weak_Bound_Ptr<X, ACE_LOCK> con
   // A weak pointer must behave as though it is automatically set to null
   // if the underlying object has been deleted.
   if (COUNTER::object_was_deleted (this->counter_))
-    return r.ptr_ == 0;
+    return r.ptr_ == nullptr;
 
   return this->ptr_ == r.ptr_;
 }
@@ -343,7 +343,7 @@ ACE_Weak_Bound_Ptr<X, ACE_LOCK>::operator== (ACE_Strong_Bound_Ptr<X, ACE_LOCK> c
   // A weak pointer must behave as though it is automatically set to null
   // if the underlying object has been deleted.
   if (COUNTER::object_was_deleted (this->counter_))
-    return r.ptr_ == 0;
+    return r.ptr_ == nullptr;
 
   return this->ptr_ == r.ptr_;
 }
@@ -354,7 +354,7 @@ ACE_Weak_Bound_Ptr<X, ACE_LOCK>::operator== (X *p) const
   // A weak pointer must behave as though it is automatically set to null
   // if the underlying object has been deleted.
   if (COUNTER::object_was_deleted (this->counter_))
-    return p == 0;
+    return p == nullptr;
 
   return this->ptr_ == p;
 }
@@ -365,7 +365,7 @@ ACE_Weak_Bound_Ptr<X, ACE_LOCK>::operator!= (ACE_Weak_Bound_Ptr<X, ACE_LOCK> con
   // A weak pointer must behave as though it is automatically set to null
   // if the underlying object has been deleted.
   if (COUNTER::object_was_deleted (this->counter_))
-    return r.ptr_ != 0;
+    return r.ptr_ != nullptr;
 
   return this->ptr_ != r.ptr_;
 }
@@ -376,7 +376,7 @@ ACE_Weak_Bound_Ptr<X, ACE_LOCK>::operator!= (ACE_Strong_Bound_Ptr<X, ACE_LOCK> c
   // A weak pointer must behave as though it is automatically set to null
   // if the underlying object has been deleted.
   if (COUNTER::object_was_deleted (this->counter_))
-    return r.ptr_ != 0;
+    return r.ptr_ != nullptr;
 
   return this->ptr_ != r.ptr_;
 }
@@ -387,7 +387,7 @@ ACE_Weak_Bound_Ptr<X, ACE_LOCK>::operator!= (X *p) const
   // A weak pointer must behave as though it is automatically set to null
   // if the underlying object has been deleted.
   if (COUNTER::object_was_deleted (this->counter_))
-    return p != 0;
+    return p != nullptr;
 
   return this->ptr_ != p;
 }
@@ -420,7 +420,7 @@ ACE_Weak_Bound_Ptr<X, ACE_LOCK>::null () const
   if (COUNTER::object_was_deleted (this->counter_))
     return true;
 
-  return this->ptr_ == 0;
+  return this->ptr_ == nullptr;
 }
 
 template<class X, class ACE_LOCK> inline void

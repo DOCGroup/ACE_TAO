@@ -14,7 +14,7 @@ Object_Factory_i::Object_Factory_i (CORBA::ORB_ptr orb, CORBA::ULong len)
 Two_Objects_Test::First_ptr
 Object_Factory_i::create_first ()
 {
-  First_i *first_impl;
+  First_i *first_impl {};
 
   ACE_NEW_THROW_EX (first_impl,
                     First_i (orb_.in(), two_way_done_ ),
@@ -43,7 +43,7 @@ Object_Factory_i::create_first ()
 Two_Objects_Test::Second_ptr
 Object_Factory_i::create_second ()
 {
-  Second_i *second_impl;
+  Second_i *second_impl {};
 
   ACE_NEW_THROW_EX (second_impl,
                     Second_i (orb_.in(),

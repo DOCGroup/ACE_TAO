@@ -9,7 +9,7 @@ ACEXML_Transcoder::utf162utf8 (ACEXML_UTF16 src,
 {
   // Check for valid argument first...
 
-  if (dst == 0)
+  if (dst == nullptr)
     return ACEXML_INVALID_ARGS;
 
   if (src < 0x80)
@@ -62,7 +62,7 @@ ACEXML_Transcoder::ucs42utf8 (ACEXML_UCS4 src,
       if (len < 4)
         return ACEXML_DESTINATION_TOO_SHORT;
 
-      if (dst == 0)
+      if (dst == nullptr)
         return ACEXML_INVALID_ARGS;
 
       *dst = static_cast<ACEXML_UTF8> (0xf0 | (src / 0x40000));
@@ -79,7 +79,7 @@ ACEXML_Transcoder::ucs42utf16 (ACEXML_UCS4 src,
                                ACEXML_UTF16 *dst,
                                size_t len)
 {
-  if (dst == 0)
+  if (dst == nullptr)
     return ACEXML_INVALID_ARGS;
 
   if (src < 0x10000)
@@ -116,7 +116,7 @@ ACEXML_Transcoder::surrogate2utf8 (ACEXML_UTF16 high,
   if (len < 3)
     return ACEXML_DESTINATION_TOO_SHORT;
 
-  if (dst == 0 ||
+  if (dst == nullptr ||
       (high >= 0xD800 && high < 0xDC00) ||
       (low >= 0xDC00 && low < 0xE000))
     return ACEXML_INVALID_ARGS;
@@ -145,7 +145,7 @@ ACEXML_Transcoder::utf82ucs4 (ACEXML_UTF8 const *the_src,
                               size_t len,
                               ACEXML_UCS4 &dst)
 {
-  if (the_src == 0)
+  if (the_src == nullptr)
     {
       return ACEXML_INVALID_ARGS;
     }
@@ -218,7 +218,7 @@ ACEXML_Transcoder::utf162ucs4 (ACEXML_UTF16 const *src,
                                size_t len,
                                ACEXML_UCS4 &dst)
 {
-  if (src == 0)
+  if (src == nullptr)
     {
       return ACEXML_INVALID_ARGS;
     }
@@ -253,7 +253,7 @@ ACEXML_Transcoder::utf8s2utf16s (ACEXML_UTF8 const *src,
                                  ACEXML_UTF16 *dst,
                                  size_t len)
 {
-  if (src == 0 || dst == 0)
+  if (src == nullptr || dst == nullptr)
     {
       return ACEXML_INVALID_ARGS;
     }
@@ -292,7 +292,7 @@ ACEXML_Transcoder::utf16s2utf8s (ACEXML_UTF16 const *src,
                                  ACEXML_UTF8 *dst,
                                  size_t len)
 {
-  if (src == 0 || dst == 0)
+  if (src == nullptr || dst == nullptr)
     return ACEXML_INVALID_ARGS;
 
   size_t src_len = 1;

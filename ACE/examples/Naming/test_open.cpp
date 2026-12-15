@@ -21,7 +21,7 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
     ACE_TEXT("-cNET_LOCAL"),
     host,
     port,
-    0
+    nullptr
   };
   int m_argc =
     sizeof (m_argv) / sizeof (ACE_TCHAR *) -1;

@@ -27,10 +27,10 @@ ACEXML_Base64::encode (ACEXML_Char const* input,
   if (!encodedBuf)
     return 0;
 
-  ACEXML_Char* result = 0;
+  ACEXML_Char* result {};
   ACE_NEW_RETURN (result,
                   ACEXML_Char[encode_len+1],
-                  0);
+                  nullptr);
 
   for (size_t j = 0; j < encode_len; ++j)
     result[j] = (ACEXML_Char)encodedBuf[j];
@@ -70,11 +70,11 @@ ACEXML_Base64::decode (ACEXML_Char const* input,
   if (!decodedBuf)
     return 0;
 
-  ACEXML_Char* result = 0;
+  ACEXML_Char* result {};
 
   ACE_NEW_RETURN (result,
                   ACEXML_Char[decode_len+1],
-                  0);
+                  nullptr);
 
   for (size_t j = 0; j < decode_len; ++j)
     result[j] = (ACEXML_Char)decodedBuf[j];

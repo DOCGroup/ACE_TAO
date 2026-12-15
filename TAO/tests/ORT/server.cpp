@@ -6,7 +6,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 
-ACE_TCHAR const *ior_output_file = 0;
+ACE_TCHAR const *ior_output_file {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -110,10 +110,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->object_to_string (obj.in ());
 
       // Dump it to a file.
-      if (ior_output_file != 0)
+      if (ior_output_file != nullptr)
         {
           FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
-          if (output_file == 0)
+          if (output_file == nullptr)
             ACE_ERROR_RETURN ((LM_ERROR,
                                "Cannot open output file %s for writing "
                                "IOR: %C",

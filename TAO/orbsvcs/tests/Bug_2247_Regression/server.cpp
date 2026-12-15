@@ -1,8 +1,8 @@
 #include "test_i.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
-ACE_TCHAR const *ior_output_file = 0;
-ACE_TCHAR const *key = 0;
+ACE_TCHAR const *ior_output_file {};
+ACE_TCHAR const *key {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

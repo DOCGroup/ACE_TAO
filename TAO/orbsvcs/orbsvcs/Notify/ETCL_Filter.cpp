@@ -41,7 +41,7 @@ TAO_Notify_Constraint_Expr::load_attrs(
   TAO_Notify::NVPList const& attrs)
 {
   TAO_Notify_Object::load_attrs (attrs);
-  char const* expr = nullptr;
+  char const* expr {};
   if (attrs.find ("Expression", expr))
   {
     this->constr_expr.constraint_expr = CORBA::string_dup (expr);
@@ -58,8 +58,8 @@ TAO_Notify_Constraint_Expr::load_child (
   TAO_Notify::Topology_Object* result = this;
   if (type == "EventType")
   {
-    char const* domain = nullptr;
-    char const* type = nullptr;
+    char const* domain {};
+    char const* type {};
     attrs.find ("Domain", domain);
     attrs.find ("Type", type);
 
@@ -133,7 +133,7 @@ TAO_Notify_ETCL_Filter::add_constraints_i (
 TAO_Notify_Constraint_Expr*
 TAO_Notify_ETCL_Filter::add_constraint_i (CosNotifyFilter::ConstraintID cnstr_id)
 {
-  TAO_Notify_Constraint_Expr* notify_constr_expr = nullptr;
+  TAO_Notify_Constraint_Expr* notify_constr_expr {};
 
   ACE_NEW_THROW_EX (notify_constr_expr,
     TAO_Notify_Constraint_Expr (),
@@ -157,7 +157,7 @@ TAO_Notify_ETCL_Filter::add_constraint_i
         (CosNotifyFilter::ConstraintInfo const& constraint,
          CosNotifyFilter::ConstraintID cnstr_id)
 {
-  TAO_Notify_Constraint_Expr* notify_constr_expr = nullptr;
+  TAO_Notify_Constraint_Expr* notify_constr_expr {};
 
   ACE_NEW_THROW_EX (notify_constr_expr,
     TAO_Notify_Constraint_Expr (),
@@ -267,7 +267,7 @@ TAO_Notify_ETCL_Filter::modify_constraints (
 
   // Remove previous entries and save them in case we need to reinstate them.
   ACE_Array<TAO_Notify_Constraint_Expr*> constr_saved (modify_list.length ());
-  TAO_Notify_Constraint_Expr* constr_expr = nullptr;
+  TAO_Notify_Constraint_Expr* constr_expr {};
 
   for (index = 0; index < modify_list.length (); ++index)
     {
@@ -334,7 +334,7 @@ TAO_Notify_ETCL_Filter::get_constraints (
 
   CosNotifyFilter::ConstraintInfoSeq_var infoseq (infoseq_ptr);
 
-  TAO_Notify_Constraint_Expr *notify_constr_expr = nullptr;
+  TAO_Notify_Constraint_Expr *notify_constr_expr {};
 
   for (CORBA::ULong index = 0; index < id_list.length (); ++index)
     {
@@ -412,7 +412,7 @@ TAO_Notify_ETCL_Filter::remove_all_constraints_i ()
       if (iter.next (entry) != 0)
         {
           delete entry->int_id_;
-          entry->int_id_ = 0;
+          entry->int_id_ = nullptr;
         }
     }
 
@@ -544,7 +544,7 @@ TAO_Notify_ETCL_Filter::release ()
 void
 TAO_Notify_ETCL_Filter::load_attrs(TAO_Notify::NVPList const& attrs)
 {
-  char const* value = nullptr;
+  char const* value {};
   TAO_Notify_Object::load_attrs (attrs);
   if (attrs.find ("FilterId", value))
   {
@@ -564,7 +564,7 @@ TAO_Notify_ETCL_Filter::load_child (ACE_CString const &type,
   TAO_Notify::Topology_Object* result = this;
   if (type == "constraint")
   {
-    char const* value = nullptr;
+    char const* value {};
     if (attrs.find ("ConstraintId", value))
     {
       TAO_Notify_Object::ID id = ACE_OS::atoi (value);

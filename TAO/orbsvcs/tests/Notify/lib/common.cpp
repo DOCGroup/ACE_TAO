@@ -15,7 +15,7 @@ Any_String (CORBA::Any const& any)
   CORBA::Long l;
   CORBA::ULong ul;
   CORBA::ULongLong ull;
-  char const* str;
+  char const* str {};
 
   if (any >>= s)
     {

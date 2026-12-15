@@ -41,7 +41,7 @@ private:
   int argc_;
 
   /// arguments from command line.
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 
   /// Key of the obj ref of the server.
   ACE_TCHAR *server_key_;

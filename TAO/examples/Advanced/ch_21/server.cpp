@@ -589,7 +589,7 @@ preinvoke (
 
     // Look at the object map to find out whether
     // we have a servant in memory.
-    Thermometer_impl * servant;
+    Thermometer_impl * servant {};
     ActiveObjectMap::iterator servant_pos = m_aom.find (anum);
     if (servant_pos  == m_aom.end ()) {
         // No servant in memory. If evictor queue is full,

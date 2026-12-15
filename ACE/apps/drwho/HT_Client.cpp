@@ -10,7 +10,7 @@
 Protocol_Record *
 HT_Client::insert (char const *key_name, int max_len)
 {
-  Protocol_Record **prpp = 0;
+  Protocol_Record **prpp {};
 
   // This is tricky...
 
@@ -21,12 +21,12 @@ HT_Client::insert (char const *key_name, int max_len)
        prpp = &(*prpp)->next_)
     continue;
 
-  if (*prpp == 0)
+  if (*prpp == nullptr)
     {
       ACE_NEW_RETURN (*prpp,
                       Protocol_Record (ACE::strnew (key_name),
                                        *prpp),
-                      0);
+                      nullptr);
       this->count_++;
     }
 

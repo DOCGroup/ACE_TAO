@@ -53,7 +53,7 @@ private:
   {
     if (ACE_Time_Value::zero < this->tv_)
       this->timer_id_ =
-        ACE_Reactor::instance ()->schedule_timer (this, 0, this->tv_);
+        ACE_Reactor::instance ()->schedule_timer (this, nullptr, this->tv_);
   }
 
 public:

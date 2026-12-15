@@ -38,7 +38,7 @@ Connection_Manager::load_ep_addr (char const* file_name)
                              addr_file);
       */
 
-      if ((ACE_OS::fgets (buf,BUFSIZ,addr_file)) == 0)
+      if ((ACE_OS::fgets (buf,BUFSIZ,addr_file)) == nullptr)
         {
           // At end of file break the loop and end the sender.
           if (TAO_debug_level > 0)
@@ -59,7 +59,7 @@ Connection_Manager::load_ep_addr (char const* file_name)
 
       ACE_CString flowname;
 
-      if (addr_tokenizer [0] == 0)
+      if (addr_tokenizer [0] == nullptr)
         {
           ACE_ERROR ((LM_ERROR,
                       "Corresponding flow name not specified for endpoint addresses\n"));
@@ -68,7 +68,7 @@ Connection_Manager::load_ep_addr (char const* file_name)
       else
         flowname += addr_tokenizer [0];
 
-      if (addr_tokenizer [1] != 0)
+      if (addr_tokenizer [1] != nullptr)
         {
           ACE_CString token (addr_tokenizer [1]);
 
@@ -87,7 +87,7 @@ Connection_Manager::load_ep_addr (char const* file_name)
             }
         }
 
-      if (addr_tokenizer [2] != 0)
+      if (addr_tokenizer [2] != nullptr)
         {
           ACE_CString token (addr_tokenizer [2]);
 
@@ -337,7 +337,7 @@ Connection_Manager::connect_to_receivers (AVStreams::MMDevice_ptr sender)
                     sender_entry.entry_to_string ()));
 
       // Create the stream control for this stream.
-      TAO_StreamCtrl *streamctrl = 0;
+      TAO_StreamCtrl *streamctrl {};
       ACE_NEW (streamctrl,
                TAO_StreamCtrl);
 
@@ -518,7 +518,7 @@ Connection_Manager::connect_to_sender ()
                 sender_entry.entry_to_string ()));
 
   // Create the stream control for this stream
-  TAO_StreamCtrl* streamctrl = 0;
+  TAO_StreamCtrl* streamctrl {};
   ACE_NEW (streamctrl,
            TAO_StreamCtrl);
 
@@ -564,7 +564,7 @@ Connection_Manager::add_streamctrl (ACE_CString const &flowname,
   CORBA::Any_var streamctrl_any =
     endpoint->get_property_value ("Related_StreamCtrl");
 
-  AVStreams::StreamCtrl_ptr streamctrl;
+  AVStreams::StreamCtrl_ptr streamctrl {};
 
   if( streamctrl_any.in() >>= streamctrl )
   {

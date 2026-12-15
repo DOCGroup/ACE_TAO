@@ -57,7 +57,7 @@ ACE_SOCK_Dgram_Mcast_QoS::open (ACE_INET_Addr const &addr,
                       reuse_addr) == -1)
     return -1;
 
-  return this->open_i (addr, 0, reuse_addr);
+  return this->open_i (addr, nullptr, reuse_addr);
 }
 
 int
@@ -90,7 +90,7 @@ ACE_SOCK_Dgram_Mcast_QoS::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
   // with MSVC.  The reliable way of getting the interface list is
   // available only with MSVC 5.
 
-  if (net_if == 0)
+  if (net_if == nullptr)
     {
       ACE_INET_Addr *if_addrs = nullptr;
       size_t if_cnt;
@@ -156,7 +156,7 @@ ACE_SOCK_Dgram_Mcast_QoS::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
   // Otherwise, do it like everyone else...
 
   // Create multicast request.
-  if (this->make_multicast_ifaddr (0,
+  if (this->make_multicast_ifaddr (nullptr,
                                    mcast_addr,
                                    net_if) == -1)
     return -1;
@@ -206,7 +206,7 @@ ACE_SOCK_Dgram_Mcast_QoS::subscribe (ACE_INET_Addr const &mcast_addr,
     {
       // Check if the mcast_addr passed into this method is the
       // same as the QoS session address.
-      if (qos_session != 0 && mcast_addr == qos_session->dest_addr ())
+      if (qos_session != nullptr && mcast_addr == qos_session->dest_addr ())
         {
           // Subscribe to the QoS session.
           if (this->qos_manager_.join_qos_session (qos_session) == -1)
@@ -238,7 +238,7 @@ ACE_SOCK_Dgram_Mcast_QoS::subscribe (ACE_INET_Addr const &mcast_addr,
         return -1;
 
       else
-        if (qos_params.socket_qos () != 0 && qos_session != 0)
+        if (qos_params.socket_qos () != nullptr && qos_session != nullptr)
           qos_session->qos (*(qos_params.socket_qos ()));
 
       return 0;

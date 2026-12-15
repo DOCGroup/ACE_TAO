@@ -87,10 +87,10 @@ public:
 
   /// The LogConsumer which logs the events the EventChannel above
   /// receives.
-  TAO_Rtec_LogConsumer * my_log_consumer_;
+  TAO_Rtec_LogConsumer * my_log_consumer_ {};
 
   /// The observer strategy
-  TAO_EC_ObserverStrategy * observer_strategy_;
+  TAO_EC_ObserverStrategy * observer_strategy_ {};
 
   PortableServer::POA_var poa_;
 

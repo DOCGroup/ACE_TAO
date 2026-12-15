@@ -54,7 +54,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (parse_args (argc, argv) != 0)
         return 1;
 
-      Ping_Service *ping_service_impl;
+      Ping_Service *ping_service_impl {};
       ACE_NEW_RETURN (ping_service_impl,
                       Ping_Service (orb.in ()),
                       1);

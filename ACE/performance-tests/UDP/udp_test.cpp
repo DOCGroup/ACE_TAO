@@ -30,7 +30,7 @@ static const int DEFINTERVAL = 1000; // 1000 usecs.
 static const int DEFWINDOWSZ = 10; // 10 microsecond.
 static char SendBuf[MAXPKTSZ];
 static char RxBuf[MAXPKTSZ];
-static ACE_TCHAR **cmd;
+static ACE_TCHAR **cmd {};
 static ACE_TCHAR datafile[MAXHOSTNAMELEN];
 
 static ACE_UINT32 nsamples = DEFITERATIONS;

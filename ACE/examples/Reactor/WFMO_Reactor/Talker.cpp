@@ -156,7 +156,7 @@ public:
    * hostname was specified from the command line.
    *FUZZ: enable check_for_lack_ACE_OS
    */
-  int open (void * =0);
+  int open (void * =nullptr);
 
   /**
    * This method will be called when an asynchronous read completes on a stream.
@@ -203,7 +203,7 @@ private:
 
   // = Remote peer info.
   /// Name of remote host.
-  ACE_TCHAR *host_;
+  ACE_TCHAR *host_ {};
 
   /// Port number for remote host.
   u_short port_;
@@ -232,7 +232,7 @@ public:
 
   //FUZZ: disable check_for_lack_ACE_OS
   /// Activate object.
-  virtual int open (void * = 0);
+  virtual int open (void * = nullptr);
 
   /// Shut down.
   ///FUZZ: enable check_for_lack_ACE_OS
@@ -267,7 +267,7 @@ Peer_Handler::Peer_Handler (int argc, ACE_TCHAR *argv[])
   : strategy_ (ACE_Reactor::instance (),
                this,
                ACE_Event_Handler::WRITE_MASK),
-    host_ (0),
+    host_ (nullptr),
     port_ (ACE_DEFAULT_SERVER_PORT),
     mb_ (BUFSIZ)
 {
@@ -304,7 +304,7 @@ Peer_Handler::~Peer_Handler ()
 int
 Peer_Handler::open (void *)
 {
-  if (host_ != 0) // Connector
+  if (host_ != nullptr) // Connector
     {
       ACE_INET_Addr addr (port_, host_);
       ACE_SOCK_Connector connector;
@@ -524,7 +524,7 @@ STDIN_Handler::register_thread_exit_hook ()
 int
 STDIN_Handler::handle_signal (int, siginfo_t *si, ucontext_t *)
 {
-  if (si != 0)
+  if (si != nullptr)
     {
       ACE_TEST_ASSERT (this->thr_handle_ == si->si_handle_);
       ACE_Reactor::end_event_loop ();

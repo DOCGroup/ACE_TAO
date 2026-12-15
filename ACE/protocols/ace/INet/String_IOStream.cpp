@@ -76,7 +76,7 @@ namespace ACE
     void String_StreamBufferBase<ACE_CHAR_T, TR>::close_string ()
       {
         this->sync ();
-        this->string_ref_ = 0;
+        this->string_ref_ = nullptr;
       }
 
     template <class ACE_CHAR_T, class TR>

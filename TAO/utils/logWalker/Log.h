@@ -22,7 +22,7 @@ public:
   size_t offset_;
   int thread_;
   ACE_CString annotation_;
-  Invocation *invocation_;
+  Invocation *invocation_ {};
 };
 
 using IncidentList = ACE_Unbounded_Queue<Incident>;
@@ -75,7 +75,7 @@ protected:
   Session &session_;
   HostProcesses procs_;
   GIOP_Buffer unknown_msg_;
-  GIOP_Buffer* dump_target_;
+  GIOP_Buffer* dump_target_ {};
   ThreadList giop_waiters_;
   ACE_DLList<PeerProcess> conn_waiters_;
   IncidentList history_;
@@ -83,11 +83,11 @@ protected:
   /// Parsed for every line.
   ACE_CString timestamp_;
   ACE_Time_Value time_;
-  char *line_;
-  char *info_;
+  char *line_ {};
+  char *info_ {};
   size_t offset_;
-  HostProcess *hostproc_;
-  Thread *thr_;
+  HostProcess *hostproc_ {};
+  Thread *thr_ {};
 };
 
 #endif // LOG_WALKER_LOG_H

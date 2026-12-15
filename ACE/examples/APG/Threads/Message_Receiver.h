@@ -82,7 +82,7 @@ private:
   int copy_payload (ACE_Message_Block *mb, int payload_length);
 
 private:
-  HA_CommandHandler *handler_;
+  HA_CommandHandler *handler_ {};
 };
 
 #endif /* __MESSAGE_RECEIVER_H */

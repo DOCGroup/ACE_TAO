@@ -48,7 +48,7 @@ TimeOfDay
 Time_impl::
 get_gmt ()
 {
-  time_t time_now = ACE_OS::time (0);
+  time_t time_now = ACE_OS::time (nullptr);
   struct tm *time_p = ACE_OS::gmtime (&time_now);
 
   TimeOfDay tod;

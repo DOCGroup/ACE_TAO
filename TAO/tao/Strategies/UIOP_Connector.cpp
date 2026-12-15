@@ -24,7 +24,7 @@ TAO_UIOP_Connector::~TAO_UIOP_Connector () = default;
 TAO_UIOP_Connector::TAO_UIOP_Connector ()
   : TAO_Connector (TAO_TAG_UIOP_PROFILE),
     connect_strategy_ (),
-    base_connector_ (0)
+    base_connector_ (nullptr)
 {
 }
 
@@ -38,7 +38,7 @@ TAO_UIOP_Connector::open (TAO_ORB_Core *orb_core)
     return -1;
 
   // Our connect creation strategy
-  TAO_UIOP_CONNECT_CREATION_STRATEGY *connect_creation_strategy = nullptr;
+  TAO_UIOP_CONNECT_CREATION_STRATEGY *connect_creation_strategy {};
 
   ACE_NEW_RETURN (connect_creation_strategy,
                   TAO_UIOP_CONNECT_CREATION_STRATEGY
@@ -47,7 +47,7 @@ TAO_UIOP_Connector::open (TAO_ORB_Core *orb_core)
                   -1);
 
   /// Our activation strategy
-  TAO_UIOP_CONNECT_CONCURRENCY_STRATEGY *concurrency_strategy = nullptr;
+  TAO_UIOP_CONNECT_CONCURRENCY_STRATEGY *concurrency_strategy {};
 
   ACE_NEW_RETURN (concurrency_strategy,
                   TAO_UIOP_CONNECT_CONCURRENCY_STRATEGY (orb_core),
@@ -73,7 +73,7 @@ TAO_Profile *
 TAO_UIOP_Connector::corbaloc_scan (char const *str, size_t &len)
 {
   if (this->check_prefix (str) != 0)
-    return 0;
+    return nullptr;
 
   char const *separator = std::strchr (str,'|');
   if (separator == nullptr)
@@ -83,7 +83,7 @@ TAO_UIOP_Connector::corbaloc_scan (char const *str, size_t &len)
                     "TAO (%P|%t) - TAO_UIOP_CONNECTOR::corbaloc_scan error: "
                     "explicit terminating charactor '|' is missing from <%C>",
                     str));
-      return 0;
+      return nullptr;
     }
   len = separator - str;
   return this->make_profile ();
@@ -134,7 +134,7 @@ TAO_UIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *r,
     this->remote_endpoint (desc.endpoint ());
 
   if (uiop_endpoint == nullptr)
-    return 0;
+    return nullptr;
 
   ACE_UNIX_Addr const &remote_address =
     uiop_endpoint->object_addr ();
@@ -154,7 +154,7 @@ TAO_UIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *r,
   // polling the reactor for connection completion. However, the side-effect
   // was to cause the connection to timeout immediately.
 
-  TAO_UIOP_Connection_Handler *svc_handler = nullptr;
+  TAO_UIOP_Connection_Handler *svc_handler {};
 
   // Connect.
   int result =
@@ -205,7 +205,7 @@ TAO_UIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *r,
                       uiop_endpoint->rendezvous_point (),
                       ACE_TEXT("errno")));
 
-      return 0;
+      return nullptr;
     }
 
   TAO_Leader_Follower &leader_follower = this->orb_core ()->leader_follower ();
@@ -247,14 +247,14 @@ TAO_UIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *r,
                       ACE_TEXT ("could not add the new connection to Cache\n")));
         }
 
-      return 0;
+      return nullptr;
     }
 
   if (svc_handler->error_detected (leader_follower))
     {
       svc_handler->cancel_pending_connection ();
       transport->purge_entry();
-      return 0;
+      return nullptr;
     }
 
   if (transport->is_connected () &&
@@ -276,7 +276,7 @@ TAO_UIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *r,
                     "in the reactor.\n",
                     transport->id ()));
 
-      return 0;
+      return nullptr;
     }
 
   svc_handler_auto_ptr.release ();
@@ -289,7 +289,7 @@ TAO_UIOP_Connector::create_profile (TAO_InputCDR& cdr)
   TAO_Profile *pfile;
   ACE_NEW_RETURN (pfile,
                   TAO_UIOP_Profile (this->orb_core ()),
-                  0);
+                  nullptr);
 
   int const r = pfile->decode (cdr);
   if (r == -1)
@@ -304,7 +304,7 @@ TAO_UIOP_Connector::create_profile (TAO_InputCDR& cdr)
 TAO_Profile *
 TAO_UIOP_Connector::make_profile ()
 {
-  TAO_Profile *profile = nullptr;
+  TAO_Profile *profile {};
   ACE_NEW_THROW_EX (profile,
                     TAO_UIOP_Profile (this->orb_core ()),
                     CORBA::NO_MEMORY (
@@ -357,13 +357,13 @@ TAO_UIOP_Endpoint *
 TAO_UIOP_Connector::remote_endpoint (TAO_Endpoint *endpoint)
 {
   if (endpoint->tag () != TAO_TAG_UIOP_PROFILE)
-    return 0;
+    return nullptr;
 
   TAO_UIOP_Endpoint *uiop_endpoint =
     dynamic_cast<TAO_UIOP_Endpoint *> (endpoint);
 
   if (uiop_endpoint == nullptr)
-    return 0;
+    return nullptr;
 
   return uiop_endpoint;
 }

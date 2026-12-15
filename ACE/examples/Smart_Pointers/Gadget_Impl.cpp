@@ -32,7 +32,7 @@ Gadget_Part_var Gadget_Impl::remove_part ()
 void Gadget_Impl::list_parts ()
 {
   ACE_Unbounded_Queue_Iterator<Gadget_Part_var> iter (parts_);
-  Gadget_Part_var *current_part;
+  Gadget_Part_var *current_part {};
   while (iter.next (current_part))
     {
       (*current_part)->print_info ();

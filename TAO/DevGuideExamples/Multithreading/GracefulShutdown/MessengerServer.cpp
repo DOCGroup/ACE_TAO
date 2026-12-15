@@ -76,7 +76,7 @@ void MessengerServer::schedule_shutdown_timer (int seconds)
   std::cout << "Scheduling shutdown timer" << std::endl;
   orb_->orb_core ()->reactor ()->schedule_timer (
     timer, // handler : ACE_Event_Handler *
-    0,     // args : void *
+    nullptr,     // args : void *
     tv     // relative timeout value : ACE_Time_Value &
     );
 }

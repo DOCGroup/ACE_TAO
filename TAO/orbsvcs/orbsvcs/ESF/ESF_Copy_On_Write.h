@@ -141,7 +141,7 @@ private:
   ACE_SYNCH_CONDITION_T cond_;
 
   /// The collection, with reference counting added
-  Collection *collection_;
+  Collection *collection_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

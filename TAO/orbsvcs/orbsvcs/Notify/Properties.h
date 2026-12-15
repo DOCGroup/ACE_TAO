@@ -117,10 +117,10 @@ public:
 
 protected:
   /// Object Factory
-  TAO_Notify_Factory* factory_;
+  TAO_Notify_Factory* factory_ {};
 
   /// Object Builder
-  TAO_Notify_Builder* builder_;
+  TAO_Notify_Builder* builder_ {};
 
   /// ORB
   CORBA::ORB_var orb_;

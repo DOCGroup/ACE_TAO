@@ -24,7 +24,7 @@ void MessengerHandler::send_message (
     time_ = time;
     time_t t = time_;
     ACE_TCHAR const * time_str = ACE_OS::ctime(&t);
-    if (time_str != 0) {
+    if (time_str != nullptr) {
       std::cout << std::endl << "Message sent at " <<
         ACE_TEXT_ALWAYS_CHAR (time_str) << std::endl;
     }

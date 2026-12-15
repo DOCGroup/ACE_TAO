@@ -24,7 +24,7 @@ public:
 #define ACE_DLL_SERVICE_IMPL(classname, symbol) \
   ACE_DLL_Service * symbol () \
   { \
-    classname * service = nullptr; \
+    classname * service {}; \
     ACE_NEW_RETURN (service, classname (), 0); \
     return service; \
   }

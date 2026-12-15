@@ -2,15 +2,15 @@
 #include <cstring>
 
 Parse_HTTP_Request::Parse_HTTP_Request (char const *request)
-  : method_ (0),
+  : method_ {},
     major_version_ (-1),
     minor_version_ (-1),
-    version_ (0),
-    url_ (0),
-    request_ (0),
+    version_ {},
+    url_ {},
+    request_ {},
     error_ (0)
 {
-  if (request != 0)
+  if (request != nullptr)
     this->init (request);
 }
 
@@ -36,7 +36,7 @@ Parse_HTTP_Request::init (char const *request)
   char *method;
 
   this->request_ = ACE_OS::strdup (request);
-  if (this->request_ == 0)
+  if (this->request_ == nullptr)
     {
       this->error_ = NO_MEMORY;
       return;

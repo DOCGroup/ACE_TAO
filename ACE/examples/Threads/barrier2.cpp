@@ -151,7 +151,7 @@ Worker_Task<BARRIER>::svc ()
 
   for (int iter = 1; ;iter++)
     {
-      ACE_Message_Block *mb = nullptr;
+      ACE_Message_Block *mb {};
 
       int result = this->getq (mb);
 
@@ -196,7 +196,7 @@ Worker_Task<BARRIER>::producer ()
   for (;;)
     {
       // Allocate a new message.
-      ACE_Message_Block *mb = nullptr;
+      ACE_Message_Block *mb {};
 
       ACE_NEW_RETURN (mb,
                       ACE_Message_Block (BUFSIZ),

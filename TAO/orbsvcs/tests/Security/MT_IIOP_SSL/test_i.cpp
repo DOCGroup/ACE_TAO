@@ -49,7 +49,7 @@ Simple_Server_i::validate_protocol ()
             dynamic_cast<TAO::SSLIOP::Transport *> (t);
 
           // There should be no SSL Transport
-          if (ssl_t != 0)
+          if (ssl_t != nullptr)
             {
               this->validated_ = VALIDATED_NOSUCCESS;
               break;

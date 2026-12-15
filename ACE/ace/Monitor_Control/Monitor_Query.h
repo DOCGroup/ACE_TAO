@@ -57,7 +57,7 @@ namespace ACE
       void query ();
 
     private:
-      Monitor_Base* monitor_;
+      Monitor_Base* monitor_ {};
     };
   }
 }

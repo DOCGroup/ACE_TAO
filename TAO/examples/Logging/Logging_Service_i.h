@@ -78,7 +78,7 @@ private:
   int argc_;
 
   /// commandline arguments.
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 
   /// The id to give the Logger_Factory instance (defaults to
   /// "LoggingService")

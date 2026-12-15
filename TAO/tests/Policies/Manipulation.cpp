@@ -246,7 +246,7 @@ Manipulation::perform_iteration (unsigned int *seed,
         }
       else if (operation == RESTORE_CURRENT_POLICIES)
         {
-          if (policies.ptr () != 0)
+          if (policies.ptr () != nullptr)
             {
               policy_current->set_policy_overrides (policies.in (),
                                                     CORBA::SET_OVERRIDE);
@@ -254,7 +254,7 @@ Manipulation::perform_iteration (unsigned int *seed,
         }
       else // operation == RESTORE_MANAGER_POLICIES)
         {
-          if (policies.ptr () != 0)
+          if (policies.ptr () != nullptr)
             {
               policy_manager->set_policy_overrides (policies.in (),
                                                     CORBA::SET_OVERRIDE);

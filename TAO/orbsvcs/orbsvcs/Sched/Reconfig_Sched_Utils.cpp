@@ -221,7 +221,7 @@ void
 TAO_Reconfig_Scheduler_Entry::
 remove_tuples (u_long tuple_flags)
 {
-  TAO_RT_Info_Tuple **tuple_ptr_ptr;
+  TAO_RT_Info_Tuple **tuple_ptr_ptr {};
 
   if (tuple_flags & ORIGINAL)
     {
@@ -230,7 +230,7 @@ remove_tuples (u_long tuple_flags)
       while (orig_tuple_iter.done () == 0)
         {
           if (orig_tuple_iter.next (tuple_ptr_ptr) == 0
-              || tuple_ptr_ptr == 0 || *tuple_ptr_ptr == 0)
+              || tuple_ptr_ptr == nullptr || *tuple_ptr_ptr == nullptr)
             {
               ORBSVCS_ERROR ((LM_ERROR,
                           "Failed to access tuple under iterator"));
@@ -271,7 +271,7 @@ insert_tuple (TAO_RT_Info_Tuple &tuple,
   // Recompute rate indices.
 
   tuple.rate_index = 0;
-  TAO_RT_Info_Tuple **tuple_ptr_ptr;
+  TAO_RT_Info_Tuple **tuple_ptr_ptr {};
 
   TUPLE_SET_ITERATOR tuple_iter (*set_ptr);
 
@@ -279,7 +279,7 @@ insert_tuple (TAO_RT_Info_Tuple &tuple,
     {
       // Get a pointer to the tuple under the iterator.
       if (tuple_iter.next (tuple_ptr_ptr) == 0
-          || tuple_ptr_ptr == 0 || *tuple_ptr_ptr == 0)
+          || tuple_ptr_ptr == nullptr || *tuple_ptr_ptr == nullptr)
         {
           ORBSVCS_ERROR_RETURN ((LM_ERROR, "Failed to access tuple under iterator"), -1);
         }
@@ -336,14 +336,14 @@ update_tuple (TAO_RT_Info_Ex &info,
 
   // Find and update the first matching tuple, if any.
 
-  TAO_RT_Info_Tuple **tuple_ptr_ptr;
+  TAO_RT_Info_Tuple **tuple_ptr_ptr {};
   TUPLE_SET_ITERATOR tuple_iter (*set_ptr);
 
   while (tuple_iter.done () == 0)
     {
       // Get a pointer to the tuple under the iterator.
       if (tuple_iter.next (tuple_ptr_ptr) == 0
-          || tuple_ptr_ptr == 0 || *tuple_ptr_ptr == 0)
+          || tuple_ptr_ptr == nullptr || *tuple_ptr_ptr == nullptr)
         {
           ORBSVCS_ERROR_RETURN ((LM_ERROR, "Failed to access tuple under iterator"), -1);
         }
@@ -376,14 +376,14 @@ register_tuples (TAO_RT_Info_Tuple ** tuple_ptr_array,
 {
   // Iterate over the tuples, adding them to the pointer array.
 
-  TAO_RT_Info_Tuple **tuple_ptr_ptr;
+  TAO_RT_Info_Tuple **tuple_ptr_ptr {};
   TUPLE_SET_ITERATOR tuple_iter (orig_tuple_subset_);
 
   while (tuple_iter.done () == 0)
     {
       // Get a pointer to the tuple under the iterator.
       if (tuple_iter.next (tuple_ptr_ptr) == 0
-          || tuple_ptr_ptr == 0 || *tuple_ptr_ptr == 0)
+          || tuple_ptr_ptr == nullptr || *tuple_ptr_ptr == nullptr)
         {
           ORBSVCS_ERROR_RETURN ((LM_ERROR, "Failed to access tuple under iterator"), -1);
         }
@@ -978,11 +978,11 @@ TAO_MUF_FAIR_Reconfig_Sched_Strategy::total_priority_comp (void const *s, void c
     reinterpret_cast<TAO_Reconfig_Scheduler_Entry **> (const_cast<void *> (t));
 
   // Check the converted pointers.
-  if (first == 0 || *first == 0)
+  if (first == nullptr || *first == nullptr)
     {
-      return (second == 0 || *second == 0) ? 0 : 1;
+      return (second == nullptr || *second == nullptr) ? 0 : 1;
     }
-  else if (second == 0 || *second == 0)
+  else if (second == nullptr || *second == nullptr)
     {
       return -1;
     }
@@ -1039,11 +1039,11 @@ TAO_MUF_FAIR_Reconfig_Sched_Strategy::total_admission_comp (void const *s,
                            (*second)->volatile_token);
 
   // Check the converted pointers.
-  if (first == 0 || *first == 0)
+  if (first == nullptr || *first == nullptr)
     {
-      return (second == 0 || *second == 0) ? 0 : 1;
+      return (second == nullptr || *second == nullptr) ? 0 : 1;
     }
-  else if (second == 0 || *second == 0)
+  else if (second == nullptr || *second == nullptr)
     {
       return -1;
     }
@@ -1168,11 +1168,11 @@ TAO_RMS_FAIR_Reconfig_Sched_Strategy::total_priority_comp (void const *s, void c
     reinterpret_cast<TAO_Reconfig_Scheduler_Entry **> (const_cast<void *> (t));
 
   // Check the converted pointers.
-  if (first == 0 || *first == 0)
+  if (first == nullptr || *first == nullptr)
     {
-      return (second == 0 || *second == 0) ? 0 : 1;
+      return (second == nullptr || *second == nullptr) ? 0 : 1;
     }
-  else if (second == 0 || *second == 0)
+  else if (second == nullptr || *second == nullptr)
     {
       return -1;
     }
@@ -1231,11 +1231,11 @@ TAO_RMS_FAIR_Reconfig_Sched_Strategy::total_admission_comp (void const *s,
                            (*second)->volatile_token);
 
   // Check the converted pointers.
-  if (first == 0 || *first == 0)
+  if (first == nullptr || *first == nullptr)
     {
-      return (second == 0 || *second == 0) ? 0 : 1;
+      return (second == nullptr || *second == nullptr) ? 0 : 1;
     }
-  else if (second == 0 || *second == 0)
+  else if (second == nullptr || *second == nullptr)
     {
       return -1;
     }
@@ -1382,11 +1382,11 @@ TAO_RMS_MLF_Reconfig_Sched_Strategy::total_priority_comp (void const *s, void co
     reinterpret_cast<TAO_Reconfig_Scheduler_Entry **> (const_cast<void *> (t));
 
   // Check the converted pointers.
-  if (first == 0 || *first == 0)
+  if (first == nullptr || *first == nullptr)
     {
-      return (second == 0 || *second == 0) ? 0 : 1;
+      return (second == nullptr || *second == nullptr) ? 0 : 1;
     }
-  else if (second == 0 || *second == 0)
+  else if (second == nullptr || *second == nullptr)
     {
       return -1;
     }
@@ -1445,11 +1445,11 @@ TAO_RMS_MLF_Reconfig_Sched_Strategy::total_admission_comp (void const *s,
                          (*second)->volatile_token);
 
   // Check the converted pointers.
-  if (first == 0 || *first == 0)
+  if (first == nullptr || *first == nullptr)
     {
-      return (second == 0 || *second == 0) ? 0 : 1;
+      return (second == nullptr || *second == nullptr) ? 0 : 1;
     }
-  else if (second == 0 || *second == 0)
+  else if (second == nullptr || *second == nullptr)
     {
       return -1;
     }

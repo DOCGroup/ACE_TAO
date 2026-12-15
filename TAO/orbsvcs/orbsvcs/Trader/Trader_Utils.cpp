@@ -246,7 +246,7 @@ TAO_Property_Evaluator::is_dynamic_property (int index)
 CORBA::Any*
 TAO_Property_Evaluator::property_value (int index)
 {
-  CORBA::Any* prop_val = nullptr;
+  CORBA::Any* prop_val {};
   CORBA::Boolean in_cache =
     this->dp_cache_ != nullptr && this->dp_cache_[index] != nullptr;
 
@@ -259,7 +259,7 @@ TAO_Property_Evaluator::property_value (int index)
   else if (this->supports_dp_)
     {
       // Property is defined at this point.
-      CosTradingDynamic::DynamicProp const* dp_struct = nullptr;
+      CosTradingDynamic::DynamicProp const* dp_struct {};
       CORBA::String_var const name = this->props_[index].name.in ();
       CORBA::Any const& value = this->props_[index].value;
 
@@ -310,7 +310,7 @@ TAO_Property_Evaluator::property_type (int index)
     {
       // Extract type information from the DP_Struct.
       CORBA::Any const& value = this->props_[index].value;
-      CosTradingDynamic::DynamicProp const* dp_struct = nullptr;
+      CosTradingDynamic::DynamicProp const* dp_struct {};
       value >>= dp_struct;
 
       // Grab a pointer to the returned_type description
@@ -378,7 +378,7 @@ CORBA::Any*
 TAO_Property_Evaluator_By_Name::property_value (char const* property_name)
 {
   int index = 0;
-  CORBA::Any* prop_value = nullptr;
+  CORBA::Any* prop_value {};
   CORBA::String_var prop_name (property_name);
 
   // If the property name is in the map, delegate evaluation to our
@@ -411,7 +411,7 @@ CosTrading::Property const*
 TAO_Property_Evaluator_By_Name::get_property (char const* property_name)
 {
   int index = 0;
-  CosTrading::Property* property = nullptr;
+  CosTrading::Property* property {};
   CORBA::String_var prop_name (property_name);
 
   if (this->table_.find (prop_name, index) == 0)
@@ -430,11 +430,11 @@ construct_dynamic_prop (char const* name,
 {
   ACE_UNUSED_ARG (name);
 
-  CosTradingDynamic::DynamicProp* dp_struct = nullptr;
+  CosTradingDynamic::DynamicProp* dp_struct {};
 
   ACE_NEW_RETURN (dp_struct,
                   CosTradingDynamic::DynamicProp,
-                  0);
+                  nullptr);
 
   if (this->prop_.in () == CosTradingDynamic::DynamicPropEval::_nil ())
     {
@@ -540,7 +540,7 @@ TAO_Policies::TAO_Policies (TAO_Trader_Base& trader,
       // vector.
       if (index == -1 || std::strcmp (POLICY_NAMES[index], pol_name) != 0)
         throw CosTrading::Lookup::IllegalPolicyName (pol_name);
-      else if (this->policies_[index] != 0)
+      else if (this->policies_[index] != nullptr)
         throw CosTrading::DuplicatePolicyName (pol_name);
       else
         this->policies_[index] = (CosTrading::Policy *) &(policies[j]);
@@ -696,7 +696,7 @@ TAO_Policies::exact_type_match () const
 CosTrading::TraderName const*
 TAO_Policies::starting_trader () const
 {
-  CosTrading::TraderName const* trader_name = nullptr;
+  CosTrading::TraderName const* trader_name {};
 
   if (this->policies_[STARTING_TRADER] != nullptr)
     {
@@ -781,7 +781,7 @@ TAO_Policies::hop_count () const
 CosTrading::Admin::OctetSeq const*
 TAO_Policies::request_id () const
 {
-  CosTrading::Admin::OctetSeq const* request_id = nullptr;
+  CosTrading::Admin::OctetSeq const* request_id {};
 
   if (this->policies_[REQUEST_ID] != nullptr)
     {
@@ -1130,7 +1130,7 @@ TAO_Offer_Modifier::affect_change (CosTrading::PropertySeq const& modifies)
 
   for (i = 0; i < merge_length; i++)
     {
-      Property_Table::ENTRY* entry = nullptr;
+      Property_Table::ENTRY* entry {};
       CORBA::String_var prop_name = modifies[i].name.in ();
 
       CosTrading::Property* prop =
@@ -1154,7 +1154,7 @@ TAO_Offer_Modifier::affect_change (CosTrading::PropertySeq const& modifies)
   // relative ordering.
   for (i = 0; i < original_length; i++)
     {
-      CosTrading::Property* prop_value = nullptr;
+      CosTrading::Property* prop_value {};
       char const* name = this->offer_->properties[i].name;
       CORBA::String_var prop_name (name);
       if (this->props_.unbind (prop_name, prop_value) == 0)
@@ -1163,7 +1163,7 @@ TAO_Offer_Modifier::affect_change (CosTrading::PropertySeq const& modifies)
 
   for (i = 0; i < merge_length; i++)
     {
-      CosTrading::Property* prop_value = nullptr;
+      CosTrading::Property* prop_value {};
       char const* name = modifies[i].name;
       CORBA::String_var prop_name (name);
       if (this->props_.unbind (prop_name, prop_value) == 0)

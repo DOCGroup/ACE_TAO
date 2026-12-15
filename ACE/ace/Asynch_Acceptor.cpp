@@ -73,7 +73,7 @@ ACE_Asynch_Acceptor<HANDLER>::open (ACE_INET_Addr const &address,
   // Initialize the ACE_Asynch_Accept
   if (this->asynch_accept_.open (*this,
                                  this->listen_handle_,
-                                 0,
+                                 nullptr,
                                  this->proactor ()) == -1)
     {
       ACE_Errno_Guard g (errno);
@@ -181,7 +181,7 @@ ACE_Asynch_Acceptor<HANDLER>::set_handle (ACE_HANDLE listen_handle)
   // Reinitialize the ACE_Asynch_Accept
   if (this->asynch_accept_.open (*this,
                                  this->listen_handle_,
-                                 0,
+                                 nullptr,
                                  this->proactor ()) == -1)
     ACELIB_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("%p\n"),
@@ -201,7 +201,7 @@ ACE_Asynch_Acceptor<HANDLER>::accept (size_t bytes_to_read, void const *act)
 {
   ACE_TRACE ("ACE_Asynch_Acceptor<>::accept");
 
-  ACE_Message_Block *message_block = nullptr;
+  ACE_Message_Block *message_block {};
   // The space_needed calculation is drive by needs of Windows. POSIX doesn't
   // need to extra 16 bytes, but it doesn't hurt.
   size_t space_needed = sizeof (sockaddr_in) + 16;
@@ -281,12 +281,12 @@ ACE_Asynch_Acceptor<HANDLER>::handle_accept (ACE_Asynch_Accept::Result const &re
       error = true;
     }
 
-  HANDLER *new_handler = nullptr;
+  HANDLER *new_handler {};
   if (!error)
     {
       // The Template method
       new_handler = this->make_handler ();
-      if (new_handler == 0)
+      if (new_handler == nullptr)
         {
           error = true;
         }
@@ -297,7 +297,7 @@ ACE_Asynch_Acceptor<HANDLER>::handle_accept (ACE_Asynch_Accept::Result const &re
     {
       // Update the Proactor unless make_handler() or constructed handler
       // set up its own.
-      if (new_handler->proactor () == 0)
+      if (new_handler->proactor () == nullptr)
         new_handler->proactor (this->proactor ());
 
       // Pass the addresses
@@ -385,8 +385,8 @@ ACE_Asynch_Acceptor<HANDLER>::parse_address (const
 
   ACE_Message_Block &message_block = result.message_block ();
 
-  sockaddr *local_addr = nullptr;
-  sockaddr *remote_addr = nullptr;
+  sockaddr *local_addr {};
+  sockaddr *remote_addr {};
   int local_size = 0;
   int remote_size = 0;
   // This matches setup in accept().
@@ -438,10 +438,10 @@ template <class HANDLER> HANDLER *
 ACE_Asynch_Acceptor<HANDLER>::make_handler ()
 {
   // Default behavior
-  HANDLER *handler = nullptr;
+  HANDLER *handler {};
   ACE_NEW_RETURN (handler,
                   HANDLER,
-                  0);
+                  nullptr);
   return handler;
 }
 

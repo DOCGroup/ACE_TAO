@@ -307,7 +307,7 @@ reference_counted_event_handler_test_2 (ACE_Reactor *reactor)
                     ACE_TEXT ("register pipe handler read")));
       else
       {
-        ACE_Event_Handler *result_handler = nullptr;
+        ACE_Event_Handler *result_handler {};
 
         result =
           reactor->handler (handler->pipe_.read_handle (),
@@ -327,7 +327,7 @@ reference_counted_event_handler_test_2 (ACE_Reactor *reactor)
       }
 
       {
-        ACE_Event_Handler *result_handler = nullptr;
+        ACE_Event_Handler *result_handler {};
 
         result =
           reactor->handler (handler->pipe_.read_handle (),
@@ -612,7 +612,7 @@ simple_event_handler (ACE_Reactor *reactor)
                     ACE_TEXT ("register pipe handler read")));
       else
       {
-        ACE_Event_Handler *result_handler = nullptr;
+        ACE_Event_Handler *result_handler {};
 
         result =
           reactor->handler (handler.pipe_.read_handle (),
@@ -631,7 +631,7 @@ simple_event_handler (ACE_Reactor *reactor)
       }
 
       {
-        ACE_Event_Handler *result_handler = nullptr;
+        ACE_Event_Handler *result_handler {};
 
         result =
           reactor->handler (handler.pipe_.read_handle (),
@@ -881,7 +881,7 @@ closed_in_upcall_event_handler (ACE_Reactor *reactor)
 
   if (test_io)
     {
-      Closed_In_Upcall_Event_Handler *handler = nullptr;
+      Closed_In_Upcall_Event_Handler *handler {};
       ACE_NEW (handler, Closed_In_Upcall_Event_Handler (events));
 
       ACE_Event_Handler_var safe_handler (handler);

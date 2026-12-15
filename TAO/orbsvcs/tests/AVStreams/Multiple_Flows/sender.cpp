@@ -173,7 +173,7 @@ Sender::init (int argc,
                                     "USER_DEFINED",
                                     "",
                                     this->protocol_.c_str (),
-                                    0);
+                                    nullptr);
   // &addr1_local, // ACE_INET_Addr addr1_local ("IP1:Port1");
 
   AVStreams::flowSpec flow_spec (1);
@@ -186,7 +186,7 @@ Sender::init (int argc,
                                      "USER_DEFINED",
                                      "",
                                      this->protocol_.c_str (),
-                                     0);
+                                     nullptr);
   // &addr2_local, // ACE_INET_Addr addr2_local ("IP2:Port2");
 
   flow_spec [1] = CORBA::string_dup (entry1.entry_to_string ());

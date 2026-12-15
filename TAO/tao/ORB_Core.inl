@@ -38,7 +38,7 @@ TAO_ORB_Core::locking_strategy ()
   if (this->resource_factory ()->use_locked_data_blocks ())
     return &this->data_block_lock_;
 
-  return 0;
+  return nullptr;
 }
 
 ACE_INLINE CORBA::Boolean
@@ -273,7 +273,7 @@ TAO_ORB_Core::get_tss_resource (size_t slot_id)
     this->get_tss_resources ();
 
   if (slot_id >= tss_resources->ts_objects_.size ())
-    return 0;
+    return nullptr;
 
   return tss_resources->ts_objects_[slot_id];
 }
@@ -307,7 +307,7 @@ TAO_ORB_Core::set_tss_resource (size_t slot_id, void *ts_object)
   // returned when accessing any of those elements at a later point in
   // time.
   for (size_t i = old_size; i < slot_id; ++i)
-    tss_resources->ts_objects_[i] = 0;
+    tss_resources->ts_objects_[i] = nullptr;
 
   tss_resources->ts_objects_[slot_id] = ts_object;
 
@@ -424,14 +424,14 @@ ACE_INLINE TAO_Codeset_Manager *
 TAO_ORB_Core::codeset_manager()
 {
   if (this->orb_params()->negotiate_codesets() == 0)
-    return 0;
-  if (this->codeset_manager_ == 0)
+    return nullptr;
+  if (this->codeset_manager_ == nullptr)
     {
       // This causes a factory to be loaded which will call
       // the codeset_manager setter in this thread.
       this->codeset_manager_ =
         this->resource_factory()->codeset_manager();
-      if (this->codeset_manager_ == 0)
+      if (this->codeset_manager_ == nullptr)
         this->orb_params()->negotiate_codesets(false);
     }
   return this->codeset_manager_;
@@ -471,8 +471,8 @@ ACE_INLINE TAO::PolicyFactory_Registry_Adapter *
 TAO_ORB_Core::policy_factory_registry ()
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, mon, this->lock_,
-                    0);
-  if (policy_factory_registry_ == 0)
+                    nullptr);
+  if (policy_factory_registry_ == nullptr)
     {
       return this->policy_factory_registry_i ();
     }

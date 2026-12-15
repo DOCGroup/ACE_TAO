@@ -510,7 +510,7 @@ JAWS_Cache_Proxy<KEY, DATA, CACHE_MANAGER>::~JAWS_Cache_Proxy ()
 template <class KEY, class DATA, class CACHE_MANAGER> DATA *
 JAWS_Cache_Proxy<KEY, DATA, CACHE_MANAGER>::data () const
 {
-  return this->object_ ? (DATA *) this->object_->data () : 0;
+  return this->object_ ? (DATA *) this->object_->data () : nullptr;
 }
 
 template <class KEY, class DATA, class CACHE_MANAGER>

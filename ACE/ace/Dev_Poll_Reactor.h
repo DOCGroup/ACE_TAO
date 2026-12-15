@@ -140,7 +140,7 @@ public:
    * purged. Returns -1 on error.
    */
   int purge_pending_notifications (
-    ACE_Event_Handler * = 0,
+    ACE_Event_Handler * = nullptr,
     ACE_Reactor_Mask    = ACE_Event_Handler::ALL_EVENTS_MASK) override;
 
   /// Dump the state of an object.
@@ -162,7 +162,7 @@ protected:
    * if NULL then the ACE_Dev_Poll_Reactor has been initialized with
    * disable_notify_pipe.
    */
-  ACE_Dev_Poll_Reactor *dp_reactor_;
+  ACE_Dev_Poll_Reactor *dp_reactor_ {};
 
   /**
    * Contains the ACE_HANDLE the ACE_Dev_Poll_Reactor is listening
@@ -378,7 +378,7 @@ class ACE_Export ACE_Dev_Poll_Reactor : public ACE_Reactor_Impl
      * The array of event handlers is directly indexed directly using
      * an @c ACE_HANDLE value.  This is Unix-specific.
      */
-    Event_Tuple *handlers_;
+    Event_Tuple *handlers_ {};
   };
 
 public:
@@ -387,8 +387,8 @@ public:
    * The default size for the @c ACE_Dev_Poll_Reactor is the maximum
    * number of open file descriptors for the process.
    */
-  ACE_Dev_Poll_Reactor (ACE_Sig_Handler * = 0,
-                        ACE_Timer_Queue * = 0,
+  ACE_Dev_Poll_Reactor (ACE_Sig_Handler * = nullptr,
+                        ACE_Timer_Queue * = nullptr,
                         int disable_notify_pipe = 0,
                         ACE_Reactor_Notify *notify = nullptr,
                         int mask_signals = 1,
@@ -408,8 +408,8 @@ public:
    */
   ACE_Dev_Poll_Reactor (size_t size,
                         bool restart = false,
-                        ACE_Sig_Handler * = 0,
-                        ACE_Timer_Queue * = 0,
+                        ACE_Sig_Handler * = nullptr,
+                        ACE_Timer_Queue * = nullptr,
                         int disable_notify_pipe = 0,
                         ACE_Reactor_Notify *notify = nullptr,
                         int mask_signals = 1,
@@ -421,10 +421,10 @@ public:
   /// Initialization.
   int open (size_t size,
                     bool restart = false,
-                    ACE_Sig_Handler * = 0,
-                    ACE_Timer_Queue * = 0,
+                    ACE_Sig_Handler * = nullptr,
+                    ACE_Timer_Queue * = nullptr,
                     int disable_notify_pipe = 0,
-                    ACE_Reactor_Notify * = 0) override;
+                    ACE_Reactor_Notify * = nullptr) override;
 
   /**
    * @param handle allows the reactor to check if the caller is
@@ -564,7 +564,7 @@ public:
   int register_handler (int signum,
                                 ACE_Event_Handler *new_sh,
                                 ACE_Sig_Action *new_disp = nullptr,
-                                ACE_Event_Handler **old_sh = 0,
+                                ACE_Event_Handler **old_sh = nullptr,
                                 ACE_Sig_Action *old_disp = nullptr) override;
 
   /// Registers @a new_sh to handle a set of signals @a sigset using the
@@ -707,7 +707,7 @@ public:
    * wasn't found.
    */
   int cancel_timer (long timer_id,
-                            void const **arg = 0,
+                            void const **arg = nullptr,
                             int dont_call_handle_close = 1) override;
 
   /// @}
@@ -746,7 +746,7 @@ public:
    */
   int notify (ACE_Event_Handler *event_handler = nullptr,
                       ACE_Reactor_Mask mask = ACE_Event_Handler::EXCEPT_MASK,
-                      ACE_Time_Value * = 0) override;
+                      ACE_Time_Value * = nullptr) override;
 
   /**
    * Set the maximum number of times that ACE_Reactor_Impl will
@@ -773,7 +773,7 @@ public:
    * ACE_Event_Handler object. Returns the number of notifications
    * purged. Returns -1 on error.
    */
-  int purge_pending_notifications (ACE_Event_Handler * = 0,
+  int purge_pending_notifications (ACE_Event_Handler * = nullptr,
                                            ACE_Reactor_Mask    = ACE_Event_Handler::ALL_EVENTS_MASK) override;
 
   /// @}
@@ -791,7 +791,7 @@ public:
    */
   int handler (ACE_HANDLE handle,
                        ACE_Reactor_Mask mask,
-                       ACE_Event_Handler **event_handler = 0) override;
+                       ACE_Event_Handler **event_handler = nullptr) override;
 
   /**
    * Check to see if @a signum is associated with a valid Event_Handler
@@ -799,7 +799,7 @@ public:
    * this @c handler if @a event_handler != nullptr.
    */
   int handler (int signum,
-                       ACE_Event_Handler ** = 0) override;
+                       ACE_Event_Handler ** = nullptr) override;
 
   /// Returns true if Reactor has been successfully initialized, else
   /// false.
@@ -1021,19 +1021,19 @@ protected:
 
 #else
   /// The pollfd array that `/dev/poll' will feed its results to.
-  struct pollfd *dp_fds_;
+  struct pollfd *dp_fds_ {};
 
 
   /// Pointer to the next pollfd array element that contains the next
   /// event to be dispatched.
-  struct pollfd *start_pfds_;
+  struct pollfd *start_pfds_ {};
 
   /// The last element in the pollfd array plus one.
   /**
    * The loop that dispatches IO events stops when this->start_pfds ==
    * this->end_pfds_.
    */
-  struct pollfd *end_pfds_;
+  struct pollfd *end_pfds_ {};
 #endif  /* ACE_HAS_EVENT_POLL */
 
   /// Token serializing event waiter threads.
@@ -1055,14 +1055,14 @@ protected:
   Handler_Repository handler_rep_;
 
   /// Defined as a pointer to allow overriding by derived classes...
-  ACE_Timer_Queue *timer_queue_;
+  ACE_Timer_Queue *timer_queue_ {};
 
   /// Keeps track of whether we should delete the timer queue (if we
   /// didn't create it, then we don't delete it).
   bool delete_timer_queue_;
 
   /// Handle signals without requiring global/static variables.
-  ACE_Sig_Handler *signal_handler_;
+  ACE_Sig_Handler *signal_handler_ {};
 
   /// Keeps track of whether we should delete the signal handler (if we
   /// didn't create it, then we don't delete it).
@@ -1070,7 +1070,7 @@ protected:
 
   /// Callback object that unblocks the @c ACE_Select_Reactor if it's
   /// sleeping.
-  ACE_Reactor_Notify *notify_handler_;
+  ACE_Reactor_Notify *notify_handler_ {};
 
   /// Keeps track of whether we need to delete the notify handler (if
   /// we didn't create it, then we don't delete it).

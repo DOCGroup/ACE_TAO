@@ -74,7 +74,7 @@ void
 Session::alternate_address (const char *addrspec)
 {
   const char *equal = ACE_OS::strchr(addrspec,'=');
-  if (equal == 0)
+  if (equal == nullptr)
    return;
   ACE_CString name (addrspec,(equal - addrspec));
   ACE_CString value (equal+1);
@@ -98,7 +98,7 @@ void
 Session::default_service (const char *addrspec)
 {
    const char *equal = ACE_OS::strchr(addrspec,'=');
-  if (equal == 0)
+  if (equal == nullptr)
     return;
   ACE_CString name (addrspec,(equal - addrspec));
   Endpoint ep (equal+1);
@@ -115,11 +115,11 @@ Session::default_service (const char *addrspec)
 HostProcess *
 Session::find_process (long pid)
 {
-  Processes::ENTRY *entry = 0;
+  Processes::ENTRY *entry {};
   if (this->processes_.find(pid,entry) == 0)
     return entry->item();
   else
-    return 0;
+    return nullptr;
 }
 
 HostProcess *
@@ -133,14 +133,14 @@ Session::find_host_i (const Endpoint &endpoint, bool server)
       if (entry->item()->has_endpoint(endpoint, server))
         return entry->item();
     }
-  return 0;
+  return nullptr;
 }
 
 HostProcess *
 Session::find_host (const Endpoint &endpoint, bool server)
 {
   HostProcess *result = find_host_i (endpoint, server);
-  if (result != 0)
+  if (result != nullptr)
     return result;
 
   Endpoint test (endpoint);
@@ -150,7 +150,7 @@ Session::find_host (const Endpoint &endpoint, bool server)
       test.host_ = alternate;
       return find_host_i (test, server);
     }
-  return 0;
+  return nullptr;
 }
 
 void
@@ -185,7 +185,7 @@ Session::stream_for ( ostream *oldstream, HostProcess *hp, const char *sub, cons
     {
       ACE_CString outname = this->base_dir_;
 
-      if (oldstream == 0 && hp == 0)
+      if (oldstream == 0 && hp == nullptr)
         {
           if (ACE_OS::mkdir(outname.c_str()) != 0 && errno != EEXIST)
             ACE_ERROR ((LM_ERROR,
@@ -194,7 +194,7 @@ Session::stream_for ( ostream *oldstream, HostProcess *hp, const char *sub, cons
         }
       delete oldstream;
       outname += ACE_DIRECTORY_SEPARATOR_CHAR;
-      if (hp != 0)
+      if (hp != nullptr)
         {
           outname += hp->proc_name();
           if (ACE_OS::mkdir(outname.c_str()) != 0 && errno != EEXIST)
@@ -204,8 +204,8 @@ Session::stream_for ( ostream *oldstream, HostProcess *hp, const char *sub, cons
 
           outname += ACE_DIRECTORY_SEPARATOR_CHAR;
         }
-      outname += (sub == 0) ? "summary.txt" : sub;
-      if (detail != 0)
+      outname += (sub == nullptr) ? "summary.txt" : sub;
+      if (detail != nullptr)
         {
           if (ACE_OS::mkdir(outname.c_str()) != 0 && errno != EEXIST)
             ACE_ERROR ((LM_ERROR,

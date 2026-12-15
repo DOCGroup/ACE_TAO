@@ -81,7 +81,7 @@ ACEXML_Svcconf_Handler::endElement (ACEXML_Char const *,
         reinterpret_cast<long> (svc_dll.symbol (active_info->init_func ()));
       func = reinterpret_cast<void *(*)(ACE_Service_Object_Exterminator *)> (temp_ptr);
 
-      if (func == 0)
+      if (func == nullptr)
         {
           // build the error message
           ACE_TString msg (ACE_TEXT ("Cannot locate init function: '"));
@@ -245,8 +245,8 @@ ACEXML_Svcconf_Handler::endElement (ACEXML_Char const *,
                                       this->stream_info_.init_params ());
 
       this->stream_info_.reset ();
-      this->stream_svc_type_ = 0;
-      this->stream_ = 0;
+      this->stream_svc_type_ = nullptr;
+      this->stream_ = nullptr;
     }
   else if (ACE_OS::strcmp (qName, ACE_TEXT ("stream")) == 0)
     {
@@ -327,8 +327,8 @@ ACEXML_Svcconf_Handler::startElement (ACEXML_Char const *,
 
           throw ACEXML_SAXException (msg.c_str ());
         }
-      this->stream_ =   this->stream_svc_type_ == 0
-        ? 0
+      this->stream_ =   this->stream_svc_type_ == nullptr
+        ? nullptr
         : dynamic_cast<ACE_Stream_Type *> (const_cast<ACE_Service_Type_Impl *> (this->stream_svc_type_->type ()));
 
 //       ACE_DEBUG ((LM_INFO, ACE_TEXT ("Retrieve stream %s from repository\n"),
@@ -352,11 +352,11 @@ ACEXML_Svcconf_Handler::startElement (ACEXML_Char const *,
 //           ACE_DEBUG ((LM_INFO, ACE_TEXT ("Resume %s in stream %s\n"),
 //                       this->parsed_info_.name (),
 //                       this->stream_info_.name ()));
-          ACE_Module_Type *mt = (this->stream_ == 0)
-            ? 0
+          ACE_Module_Type *mt = (this->stream_ == nullptr)
+            ? nullptr
             : this->stream_->find (this->parsed_info_.name ());
 
-          if (mt == 0)
+          if (mt == nullptr)
             {
               // build the error message
               ACE_TString msg (ACE_TEXT ("Can't locate module '"));
@@ -393,11 +393,11 @@ ACEXML_Svcconf_Handler::startElement (ACEXML_Char const *,
 //           ACE_DEBUG ((LM_INFO, ACE_TEXT ("Suspend %s in stream %s\n"),
 //                       this->parsed_info_.name (),
 //                       this->stream_info_.name ()));
-          ACE_Module_Type *mt = (this->stream_ == 0)
-            ? 0
+          ACE_Module_Type *mt = (this->stream_ == nullptr)
+            ? nullptr
             : this->stream_->find (this->parsed_info_.name ());
 
-          if (mt == 0)
+          if (mt == nullptr)
             {
               // build the error message
               ACE_TString msg (ACE_TEXT ("Can't locate module '"));
@@ -434,11 +434,11 @@ ACEXML_Svcconf_Handler::startElement (ACEXML_Char const *,
 //           ACE_DEBUG ((LM_INFO, ACE_TEXT ("Remove %s in stream %s\n"),
 //                       this->parsed_info_.name (),
 //                       this->stream_info_.name ()));
-          ACE_Module_Type *mt = (this->stream_ == 0)
-            ? 0
+          ACE_Module_Type *mt = (this->stream_ == nullptr)
+            ? nullptr
             : this->stream_->find (this->parsed_info_.name ());
 
-          if (mt == 0)
+          if (mt == nullptr)
             {
               // build the error message
               ACE_TString msg (ACE_TEXT ("Can't locate module '"));
@@ -513,7 +513,7 @@ ACEXML_Svcconf_Handler::resolveEntity (ACEXML_Char const *,
                                        ACEXML_Char const *)
 {
   // No-op.
-  return 0;
+  return nullptr;
 }
 
 // Methods inherit from ACEXML_ErrorHandler.
@@ -551,7 +551,7 @@ ACEXML_Svcconf_Handler::warning (ACEXML_SAXParseException& ex)
 int
 ACEXML_Svcconf_Handler::get_stream_id (ACEXML_Attributes *alist)
 {
-  if (alist != 0)
+  if (alist != nullptr)
     for (size_t i = 0; i < alist->getLength (); ++i)
       {
         if (ACE_OS::strcmp (alist->getQName (i), ACE_TEXT ("id")) == 0)
@@ -576,7 +576,7 @@ ACEXML_Svcconf_Handler::get_stream_id (ACEXML_Attributes *alist)
 int
 ACEXML_Svcconf_Handler::get_id (ACEXML_Attributes *alist)
 {
-  if (alist != 0)
+  if (alist != nullptr)
     for (size_t i = 0; i < alist->getLength (); ++i)
       {
         if (ACE_OS::strcmp (alist->getQName (i), ACE_TEXT ("id")) == 0)
@@ -602,7 +602,7 @@ ACEXML_Svcconf_Handler::get_id (ACEXML_Attributes *alist)
 int
 ACEXML_Svcconf_Handler::get_dynamic_attrs (ACEXML_Attributes *alist)
 {
-  if (alist != 0)
+  if (alist != nullptr)
     {
       ACE_Parsed_Info *info = (this->in_stream_def_ == 0 ?
                                &this->parsed_info_ :
@@ -681,7 +681,7 @@ ACEXML_Svcconf_Handler::get_dynamic_attrs (ACEXML_Attributes *alist)
 int
 ACEXML_Svcconf_Handler::get_initializer_attrs (ACEXML_Attributes *alist)
 {
-  if (alist != 0)
+  if (alist != nullptr)
     {
       ACE_Parsed_Info *info = (this->in_stream_def_ == 0 ?
                                &this->parsed_info_ :
@@ -719,7 +719,7 @@ ACEXML_Svcconf_Handler::get_initializer_attrs (ACEXML_Attributes *alist)
 int
 ACEXML_Svcconf_Handler::get_static_attrs (ACEXML_Attributes *alist)
 {
-  if (alist != 0)
+  if (alist != nullptr)
     {
       ACE_Parsed_Info *info = (this->in_stream_def_ == 0 ?
                                &this->parsed_info_ :

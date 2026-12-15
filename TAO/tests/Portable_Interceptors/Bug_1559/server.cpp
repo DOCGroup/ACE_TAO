@@ -36,7 +36,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      Server_ORBInitializer * temp_initializer = 0;
+      Server_ORBInitializer * temp_initializer {};
 
       ACE_NEW_RETURN (temp_initializer,
                       Server_ORBInitializer,
@@ -86,7 +86,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       Echo_Server_Request_Interceptor * server_interceptor =
         temp_initializer->server_interceptor ();
 
-      if (server_interceptor == 0)
+      if (server_interceptor == nullptr)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "(%P|%t) Could not obtain reference to "
                            "server request interceptor.\n"),

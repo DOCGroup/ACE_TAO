@@ -24,7 +24,7 @@ Log_Wrapper::~Log_Wrapper () = default;
 int
 Log_Wrapper::open (const int port, char const *mcast_addr)
 {
-  struct hostent *host_info;
+  struct hostent *host_info {};
   ACE_utsname host_data;
 
   if (ACE_OS::uname (&host_data) < 0)

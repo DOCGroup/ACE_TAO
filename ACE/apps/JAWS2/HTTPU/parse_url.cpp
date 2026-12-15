@@ -5,13 +5,13 @@
 #include "HTTPU/parse_url.h"
 
 HTTP_Parse_URL::HTTP_Parse_URL (char const *url)
-  : url_ (0),
-    scheme_ (0),
-    user_ (0),
-    passwd_ (0),
-    host_ (0),
+  : url_ {},
+    scheme_ {},
+    user_ {},
+    passwd_ {},
+    host_ {},
     port_ (-1),
-    url_path_ (0),
+    url_path_ {},
     error_ (URL_ERROR_NONE),
     is_cgi_ (0)
 {
@@ -36,14 +36,14 @@ HTTP_Parse_URL::init( char const *url )
 {
    // Should really reset completely and cleanly here before
    // doing anything else!
-   if ( url == 0 )
+   if ( url == nullptr )
       return;
 
    if ( url_ )
       ACE_OS::free( url_ );
 
    url_ = ACE_OS::strdup( url );
-   if ( url_ == 0 )
+   if ( url_ == nullptr )
    {
       error_ = URL_ERROR_STRDUP;
       return;
@@ -133,9 +133,9 @@ HTTP_Parse_URL::parse_host (char *&p)
       return;
     }
 
-  char *at = 0;
-  char *colon1 = 0;
-  char *colon2 = 0;
+  char *at {};
+  char *colon1 {};
+  char *colon2 {};
   char *q = p;
   while (*q != '\0')
     {
@@ -147,36 +147,36 @@ HTTP_Parse_URL::parse_host (char *&p)
         }
       if (*q == ':')
         {
-          if (colon1 == 0)
+          if (colon1 == nullptr)
             {
-              if (at != 0 && colon2 == 0)
+              if (at != nullptr && colon2 == nullptr)
                 colon2 = q;
               else
                 colon1 = q;
             }
           else
             {
-              if (at != 0 && colon2 == 0)
+              if (at != nullptr && colon2 == nullptr)
                 colon2 = q;
             }
         }
       if (*q == '@')
         {
-          if (at == 0)
+          if (at == nullptr)
             at = q;
         }
       q++;
     }
 
   // no user, no port
-  if (at == 0 && colon1 == 0)
+  if (at == nullptr && colon1 == nullptr)
     {
       if (*p != '\0' && *p != '/')
         this->host_ = p;
     }
 
   // no user, port
-  else if (at == 0 && colon1 != 0)
+  else if (at == nullptr && colon1 != nullptr)
     {
       if (p != colon1)
         this->host_ = p;
@@ -185,7 +185,7 @@ HTTP_Parse_URL::parse_host (char *&p)
     }
 
   // user, no passwd, no port
-  else if (at != 0 && colon1 == 0 && colon2 == 0)
+  else if (at != nullptr && colon1 == nullptr && colon2 == nullptr)
     {
       this->user_ = p;
       *at++ = '\0';
@@ -194,7 +194,7 @@ HTTP_Parse_URL::parse_host (char *&p)
     }
 
   // user, no passwd, port
-  else if (at != 0 && colon1 == 0 && colon2 != 0)
+  else if (at != nullptr && colon1 == nullptr && colon2 != nullptr)
     {
       this->user_ = p;
       *at++ = '\0';
@@ -205,7 +205,7 @@ HTTP_Parse_URL::parse_host (char *&p)
     }
 
   // user, passwd, no port
-  else if (at != 0 && colon1 != 0 && colon2 == 0)
+  else if (at != nullptr && colon1 != nullptr && colon2 == nullptr)
     {
       this->user_ = p;
       *colon1++ = '\0';
@@ -216,7 +216,7 @@ HTTP_Parse_URL::parse_host (char *&p)
     }
 
   // user, passwd, and port
-  else if (at != 0 && colon1 != 0 && colon2 != 0)
+  else if (at != nullptr && colon1 != nullptr && colon2 != nullptr)
     {
       this->user_ = p;
       *colon1++ = '\0';
@@ -247,7 +247,7 @@ HTTP_Parse_URL::set_port_from_scheme ()
     {
       if (this->port_ == -1)
         this->port_ = 21;
-      if (this->user_ == 0)
+      if (this->user_ == nullptr)
         {
           this->user_ = "anonymous";
 
@@ -303,11 +303,11 @@ HTTP_Parse_URL::is_cgi (char const *path)
 {
   int yes;
 
-  yes = (ACE_OS::strchr (path, '?') != 0);
+  yes = (ACE_OS::strchr (path, '?') != nullptr);
   if (!yes && (ACE_OS::strlen (path) >= 3))
-    yes = (ACE_OS::strstr (path, "cgi") != 0);
+    yes = (ACE_OS::strstr (path, "cgi") != nullptr);
   if (!yes)
-    yes = (ACE_OS::strstr (path, "asp") != 0);
+    yes = (ACE_OS::strstr (path, "asp") != nullptr);
 
   this->is_cgi_ = yes;
 }

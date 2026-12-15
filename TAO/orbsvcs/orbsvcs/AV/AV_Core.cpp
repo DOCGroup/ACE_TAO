@@ -558,7 +558,7 @@ TAO_AV_Core::get_flow_spec_entry (TAO_AV_FlowSpecSet &flow_spec_set,
       if (std::strcmp ((*begin)->flowname (),flowname) == 0)
         return (*begin);
     }
-  return 0;
+  return nullptr;
 }
 
 TAO_AV_Acceptor*
@@ -581,7 +581,7 @@ TAO_AV_Core::get_acceptor (char const *flowname)
     {
       ex._tao_print_exception ("TAO_AV_Core::get_acceptor");
     }
-  return 0;
+  return nullptr;
 }
 
 int
@@ -623,7 +623,7 @@ TAO_AV_Core::get_connector (char const *flowname)
       if (std::strcmp ((*connector)->flowname (),flowname) == 0)
         return *connector;
     }
-  return 0;
+  return nullptr;
 }
 
 int
@@ -1069,7 +1069,7 @@ TAO_AV_Core::init_flow_protocol_factories ()
 
           (*factory)->factory (
                                ACE_Dynamic_Service<TAO_AV_Flow_Protocol_Factory>::instance (name.c_str ()));
-          if ((*factory)->factory () == 0)
+          if ((*factory)->factory () == nullptr)
             {
               ORBSVCS_ERROR_RETURN ((LM_ERROR,
                                  ACE_TEXT ("TAO (%P|%t) Unable to load ")

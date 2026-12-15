@@ -107,7 +107,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       // Create task.
-      Task *task = nullptr;
+      Task *task {};
       ACE_NEW_RETURN (task,
                       Task (orb.in ()),
                       1);

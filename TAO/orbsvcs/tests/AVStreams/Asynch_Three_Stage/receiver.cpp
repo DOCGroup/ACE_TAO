@@ -2,7 +2,7 @@
 #include "ace/Get_Opt.h"
 
 // File handle of the file into which received data is written.
-static FILE *output_file = 0;
+static FILE *output_file {};
 
 // Flag to tell us if we are done or not.
 static int done=0;
@@ -35,7 +35,7 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
               "Receiver_Callback::receive_frame for frame %d\n",
               this->frame_count_++));
 
-  while (frame != 0)
+  while (frame != nullptr)
     {
       // Write the received data to the file.
       size_t result =

@@ -10,7 +10,7 @@
 Protocol_Record *
 HT_Server::insert (char const *key_name, int max_len)
 {
-  Protocol_Record **prpp = 0;
+  Protocol_Record **prpp {};
 
   // This is tricky...
 
@@ -19,7 +19,7 @@ HT_Server::insert (char const *key_name, int max_len)
        prpp = &(*prpp)->next_)
     continue;
 
-  if (*prpp == 0)
+  if (*prpp == nullptr)
     {
       // Remember, the server must be very careful about stuff it
       // receives from the rwho manager, since it may not be
@@ -29,7 +29,7 @@ HT_Server::insert (char const *key_name, int max_len)
                       Protocol_Record (ACE::strnnew (key_name,
                                                      max_len),
                                        *prpp),
-                      0);
+                      nullptr);
       this->count_++;
     }
 

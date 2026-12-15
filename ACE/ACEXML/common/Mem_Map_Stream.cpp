@@ -70,7 +70,7 @@ ACEXML_Mem_Map_Stream::recv (size_t &len)
   if (this->eof () && this->grow_file_and_remap () == -1)
     {
       len = 0;
-      return 0;
+      return nullptr;
     }
   char const *s = this->recv_pos_;
   this->seek (static_cast<ACE_OFF_T> (len), SEEK_CUR);
@@ -91,7 +91,7 @@ ACEXML_Mem_Map_Stream::peek_str (size_t offset,
   // We will iterate if the size of <offset> is large.
   while (this->get_pos_ + (offset + size) > this->end_of_mapping_plus1_)
     if (this->grow_file_and_remap () == -1)
-      return 0;
+      return nullptr;
 
   return &this->get_pos_[offset];
 }

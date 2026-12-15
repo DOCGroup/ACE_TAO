@@ -1,7 +1,7 @@
 #include "sink_i.h"
 #include "ace/OS_NS_unistd.h"
 
-ACE_TCHAR const *ior_output_file = nullptr;
+ACE_TCHAR const *ior_output_file {};
 
 void eat_args (int &argc, ACE_TCHAR *argv[], int argp, int how_many)
 {

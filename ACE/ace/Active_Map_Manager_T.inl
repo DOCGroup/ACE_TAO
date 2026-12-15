@@ -33,7 +33,7 @@ template <class T> ACE_INLINE int
 ACE_Active_Map_Manager<T>::bind (T const &value,
                                  ACE_Active_Map_Manager_Key &key)
 {
-  T *internal_value = nullptr;
+  T *internal_value {};
   int result = this->bind (key,
                            internal_value);
 
@@ -82,7 +82,7 @@ ACE_Active_Map_Manager<T>::find (ACE_Active_Map_Manager_Key const &key,
 template <class T> ACE_INLINE int
 ACE_Active_Map_Manager<T>::find (ACE_Active_Map_Manager_Key const &key) const
 {
-  T *internal_value = nullptr;
+  T *internal_value {};
   return this->find (key,
                      internal_value);
 }
@@ -91,7 +91,7 @@ template <class T> ACE_INLINE int
 ACE_Active_Map_Manager<T>::find (ACE_Active_Map_Manager_Key const &key,
                                  T &value) const
 {
-  T *internal_value = nullptr;
+  T *internal_value {};
   int result = this->find (key,
                            internal_value);
 

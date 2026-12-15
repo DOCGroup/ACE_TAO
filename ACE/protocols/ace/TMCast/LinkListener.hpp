@@ -78,7 +78,7 @@ namespace ACE_TMCast
         control_.push (MessagePtr (new Terminate));
       }
 
-      if (ACE_OS::thr_join (thread_, 0) != 0) ACE_OS::abort ();
+      if (ACE_OS::thr_join (thread_, nullptr) != 0) ACE_OS::abort ();
 
       // cerr << "Link listener is down." << endl;
     }

@@ -27,7 +27,7 @@ TAO_RTScheduler_Current::init (TAO_ORB_Core* orb)
   this->orb_ = orb;
 
   // Create the RT_Current.
-  RTCORBA::Current_ptr current;
+  RTCORBA::Current_ptr current {};
   ACE_NEW_THROW_EX (current,
                     TAO_RT_Current (orb),
                     CORBA::NO_MEMORY (CORBA::SystemException::_tao_minor_code (
@@ -353,7 +353,7 @@ TAO_RTScheduler_Current_i::begin_scheduling_segment(
       TAO_TSS_Resources *tss =
         TAO_TSS_Resources::instance ();
 
-      TAO_RTScheduler_Current_i *new_current = nullptr;
+      TAO_RTScheduler_Current_i *new_current {};
         ACE_NEW_THROW_EX (new_current,
                           TAO_RTScheduler_Current_i (this->orb_,
                                                      this->dt_hash_,
@@ -448,7 +448,7 @@ TAO_RTScheduler_Current_i::spawn (RTScheduling::ThreadAction_ptr start,
     }
 
   // Create new task for new DT.
-  DTTask *dttask = nullptr;
+  DTTask *dttask {};
 
   // If no scheduling parameter is specified then use the current
   // implicit scheduling parameter as the scheduling parameter
@@ -456,7 +456,7 @@ TAO_RTScheduler_Current_i::spawn (RTScheduling::ThreadAction_ptr start,
     sched_param = this->implicit_sched_param_.in ();
 
   RTScheduling::DistributableThread_var dt = TAO_DistributableThread_Factory::create_DT ();
-  TAO_RTScheduler_Current_i *new_current = nullptr;
+  TAO_RTScheduler_Current_i *new_current {};
 
   ACE_NEW_RETURN (new_current,
                   TAO_RTScheduler_Current_i (this->orb_,
@@ -522,9 +522,9 @@ DTTask::activate_task (RTCORBA::Priority base_priority,
                       0,//force_active
                       native_priority, // priority
                       -1, // grp_id
-                      0,//ACE_Task_Base
-                      0,//thread_handles
-                      0,//stack
+                      nullptr,//ACE_Task_Base
+                      nullptr,//thread_handles
+                      nullptr,//stack
                       stack // stack_size
                       ) == -1)
     {
@@ -610,7 +610,7 @@ TAO_RTScheduler_Current_i::implicit_scheduling_parameter ()
 RTScheduling::Current::NameList *
 TAO_RTScheduler_Current_i::current_scheduling_segment_names ()
 {
-  RTScheduling::Current::NameList* name_list;
+  RTScheduling::Current::NameList* name_list {};
   ACE_NEW_RETURN (name_list,
                   RTScheduling::Current::NameList,
                   nullptr);

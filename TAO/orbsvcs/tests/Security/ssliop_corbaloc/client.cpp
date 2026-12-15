@@ -128,7 +128,7 @@ CosNaming_Client::parse_args ()
             FILE * ior_output_file =
               ACE_OS::fopen (get_opts.opt_arg (), "w");
 
-            if (ior_output_file == 0)
+            if (ior_output_file == nullptr)
               ACE_ERROR_RETURN ((LM_ERROR,
                                  "Unable to open %s for writing: %p\n",
                                  get_opts.opt_arg ()), -1);

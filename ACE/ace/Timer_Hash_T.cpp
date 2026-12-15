@@ -45,15 +45,15 @@ public:
     this->pos_ = pos;
     this->orig_id_ = orig_id;
     this->type_ = type;
-    this->next_ = 0;
+    this->next_ = nullptr;
   }
 
-  void const *act_;
+  void const *act_ {};
   size_t pos_;
   long orig_id_;
   TYPE type_;
   /// Pointer to next token.
-  Hash_Token<TYPE> *next_;
+  Hash_Token<TYPE> *next_ {};
 };
 
 // Default constructor
@@ -207,7 +207,7 @@ ACE_Timer_Hash_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::first (
     }
 
   // Didn't find any
-  this->iter_ = 0;
+  this->iter_ = nullptr;
 }
 
 // Positions the iterator at the next node in the bucket or goes to the next
@@ -236,7 +236,7 @@ ACE_Timer_Hash_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::next ()
         }
 
       // Didn't find any.
-      this->iter_ = 0;
+      this->iter_ = nullptr;
     }
   else
     this->iter_->next ();
@@ -247,7 +247,7 @@ ACE_Timer_Hash_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::next ()
 template <class TYPE, class FUNCTOR, class ACE_LOCK, class BUCKET, typename TIME_POLICY> bool
 ACE_Timer_Hash_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::isdone () const
 {
-  return this->iter_ == 0;
+  return this->iter_ == nullptr;
 }
 
 // Returns the node at the current position in the sequence
@@ -257,7 +257,7 @@ ACE_Timer_Node_T<TYPE> *
 ACE_Timer_Hash_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::item ()
 {
   if (this->isdone ())
-    return 0;
+    return nullptr;
 
   return this->iter_->item ();
 }
@@ -586,7 +586,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::cancel (long tim
 #endif /* ACE_WIN64 */
 
   int const result = this->table_[h->pos_]->cancel (h->orig_id_,
-                                                    0,
+                                                    nullptr,
                                                     dont_call);
 
   if (result == 1)
@@ -666,7 +666,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::cancel (TYPE con
     {
       int const result =
         this->table_[timer_ids[i]->pos_]->cancel (timer_ids[i]->orig_id_,
-                                                  0,
+                                                  nullptr,
                                                   dont_call);
       ACE_ASSERT (result == 1);
       ACE_UNUSED_ARG (result);
@@ -711,7 +711,7 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, class BUCKET, typename TIME
 ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::remove_first ()
 {
   if (this->is_empty ())
-    return 0;
+    return nullptr;
 
   ACE_Timer_Node_T<TYPE> *temp =
     this->table_[this->earliest_position_]->remove_first ();
@@ -744,7 +744,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::get_first ()
   ACE_TRACE ("ACE_Timer_Hash_T::get_first");
 
   if (this->is_empty ())
-    return 0;
+    return nullptr;
 
   return this->table_[this->earliest_position_]->get_first ();
 }
@@ -794,7 +794,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::expire (ACE_Time
 
   int number_of_timers_expired = 0;
 
-  ACE_Timer_Node_T<TYPE> *expired = nullptr;
+  ACE_Timer_Node_T<TYPE> *expired {};
 
   ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, -1));
 
@@ -840,7 +840,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::expire (ACE_Time
 
           info.act_ = h->act_;
 
-          void const *upcall_act = nullptr;
+          void const *upcall_act {};
 
           this->preinvoke (info, cur_time, upcall_act);
 

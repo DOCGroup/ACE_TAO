@@ -65,7 +65,7 @@ static size_t max_aio_operations = 0;
 static int both = 0;
 
 // Host that we're connecting to.
-static ACE_TCHAR const *host = nullptr;
+static ACE_TCHAR const *host {};
 
 // number of Client instances
 static int clients = 1;
@@ -197,7 +197,7 @@ MyTask::create_proactor (ProactorType type_proactor, size_t max_op)
   ACE_UNUSED_ARG (type_proactor);
   ACE_UNUSED_ARG (max_op);
 
-  ACE_WIN32_Proactor *proactor_impl = 0;
+  ACE_WIN32_Proactor *proactor_impl {};
 
   ACE_NEW_RETURN (proactor_impl,
                   ACE_WIN32_Proactor,
@@ -208,7 +208,7 @@ MyTask::create_proactor (ProactorType type_proactor, size_t max_op)
 
 #elif defined (ACE_HAS_AIO_CALLS)
 
-  ACE_POSIX_Proactor * proactor_impl = nullptr;
+  ACE_POSIX_Proactor * proactor_impl {};
 
   switch (type_proactor)
     {
@@ -753,7 +753,7 @@ Server::initiate_read_stream ()
   if (this->flg_cancel_ != 0 || this->handle_ == ACE_INVALID_HANDLE)
     return -1;
 
-  ACE_Message_Block *mb = nullptr;
+  ACE_Message_Block *mb {};
   ACE_NEW_RETURN (mb,
                   ACE_Message_Block (1024), //BUFSIZ + 1),
                   -1);
@@ -1248,7 +1248,7 @@ Client::initiate_write_stream ()
 
   ACE_Message_Block *mb1 = 0,
                     *mb2 = 0,
-                    *mb3 = 0;
+                    *mb3 {};
 
   // No need to allocate +1 for proper printing - the memory includes it already
   ACE_NEW_RETURN (mb1,
@@ -1284,7 +1284,7 @@ Client::initiate_write_stream ()
     }
 #else /* ACE_WIN32 */
 
-  ACE_Message_Block *mb = nullptr;
+  ACE_Message_Block *mb {};
 
   // No need to allocate +1 for proper printing - the memory includes it already
   ACE_NEW_RETURN (mb,
@@ -1331,7 +1331,7 @@ Client::initiate_read_stream ()
                     *mb3 = 0,
                     *mb4 = 0,
                     *mb5 = 0,
-                    *mb6 = 0;
+                    *mb6 {};
 
   // We allocate +1 only for proper printing - we can just set the last byte
   // to '\0' before printing out
@@ -1379,7 +1379,7 @@ Client::initiate_read_stream ()
   size_t blksize = ( complete_message_length > BUFSIZ ) ?
                      complete_message_length : BUFSIZ;
 
-  ACE_Message_Block *mb = nullptr;
+  ACE_Message_Block *mb {};
 
   // We allocate +1 only for proper printing - we can just set the last byte
   // to '\0' before printing out

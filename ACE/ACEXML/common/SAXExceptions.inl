@@ -1,7 +1,7 @@
 ACEXML_INLINE ACEXML_Char const *
 ACEXML_SAXException::message () const
 {
-  return (this->message_ == 0 ?
+  return (this->message_ == nullptr ?
           ACEXML_Exception::null_ :
           this->message_);
 }

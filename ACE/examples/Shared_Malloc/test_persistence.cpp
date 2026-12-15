@@ -73,7 +73,7 @@ public:
   }
 
 private:
-  char *name_;
+  char *name_ {};
   // Employee name.
 
   u_long id_;
@@ -181,7 +181,7 @@ GUI_Handler::insert_employee (const char *name,
                        "Employee already exists\n"),
                       -1);
 
-  Employee *new_employee = nullptr;
+  Employee *new_employee {};
 
   ACE_NEW_RETURN (new_employee,
                   Employee (name, id),
@@ -198,7 +198,7 @@ GUI_Handler::insert_employee (const char *name,
 int
 GUI_Handler::find_employee (const char *name)
 {
-  void *temp = nullptr;
+  void *temp {};
 
   if (shmem_allocator->find (name,
                              temp) == 0)
@@ -262,7 +262,7 @@ GUI_Handler::list_employees ()
 int
 GUI_Handler::delete_employee (const char *name)
 {
-  void *temp = nullptr;
+  void *temp {};
 
   if (shmem_allocator->unbind (name,
                                temp) == 0)

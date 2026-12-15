@@ -138,7 +138,7 @@ TAO_UIPMC_Mcast_Transport::recv_packet (
 
   // There is nothing left in the socket buffer.
   if (n <= 0)
-    return 0;
+    return nullptr;
 
   // Make sure that we at least have a MIOP header.
   if (static_cast<size_t> (n) < MIOP_MIN_HEADER_SIZE)
@@ -153,7 +153,7 @@ TAO_UIPMC_Mcast_Transport::recv_packet (
                       n));
         }
 
-      return 0;
+      return nullptr;
     }
 
   // Use CDR for reading fields from MIOP packet header.
@@ -177,7 +177,7 @@ TAO_UIPMC_Mcast_Transport::recv_packet (
                       this->id ()));
         }
 
-      return 0;
+      return nullptr;
     }
 
   // Check MIOP version.
@@ -197,7 +197,7 @@ TAO_UIPMC_Mcast_Transport::recv_packet (
                       miop_version & 0xf));
         }
 
-      return 0;
+      return nullptr;
     }
 
   CORBA::Octet miop_flags;
@@ -234,7 +234,7 @@ TAO_UIPMC_Mcast_Transport::recv_packet (
                       this->id ()));
         }
 
-      return 0;
+      return nullptr;
     }
 
   ssize_t const miop_header_size =
@@ -250,7 +250,7 @@ TAO_UIPMC_Mcast_Transport::recv_packet (
                       this->id ()));
         }
 
-      return 0;
+      return nullptr;
     }
 
   id_hash = ACE::hash_pjw (&buf[MIOP_ID_CONTENT_OFFSET], id_length);
@@ -425,7 +425,7 @@ TAO_UIPMC_Mcast_Transport::recv_all (TAO_Resume_Handle &rh)
   // any completed packets queued up, return the first to the caller.
   if (this->complete_.is_empty ())
     return 0;
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, complete_guard, this->complete_lock_, 0);
+  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, complete_guard, this->complete_lock_, nullptr);
   if (this->complete_.is_empty ())
     return 0; // Another thread got here first, not a problem.
 
@@ -501,7 +501,7 @@ TAO_UIPMC_Mcast_Transport::handle_input (
         }
 
       // Create a data block from our dequeued completed message.
-      char *buffer = nullptr;
+      char *buffer {};
       ACE_NEW_THROW_EX (buffer,
                         char[complete->data_length () + ACE_CDR::MAX_ALIGNMENT],
                         CORBA::NO_MEMORY (

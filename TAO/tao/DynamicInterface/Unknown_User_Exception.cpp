@@ -68,7 +68,7 @@ CORBA::UnknownUserException::_raise () const
 CORBA::Exception *
 CORBA::UnknownUserException::_tao_duplicate () const
 {
-  CORBA::Exception *result = nullptr;
+  CORBA::Exception *result {};
   ACE_NEW_RETURN (
       result,
       CORBA::UnknownUserException (*this),

@@ -74,7 +74,7 @@ UIPMC_Object_Impl::process (Test::Octets const &payload)
       return;
     }
 
-  if (ACE_OS::strchr (Test::ClientIDs, c) == 0)
+  if (ACE_OS::strchr (Test::ClientIDs, c) == nullptr)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("ERROR: client id '%c' doesn't match any known value\n"),

@@ -6,7 +6,7 @@
 ACE_INLINE
 HTTP_Base::HTTP_Base ()
   : status_ (200),
-    line_ (0),
+    line_ (nullptr),
     deliver_state_ (0),
     no_headers_ (0),
     iter_ (*(this->info_.table ())),

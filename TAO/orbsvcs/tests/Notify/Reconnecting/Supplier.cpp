@@ -386,7 +386,7 @@ Supplier_Main::save_ids()
   FILE *idf =
     ACE_OS::fopen (this->id_file_.c_str (), "w");
 
-  if (idf != 0)
+  if (idf != nullptr)
   {
     int endflag = 12345;
     int imode = static_cast<int>(this->mode_);
@@ -410,7 +410,7 @@ Supplier_Main::load_ids()
   FILE *idf =
     ACE_OS::fopen (this->id_file_.c_str (), "r");
 
-  if (idf != 0)
+  if (idf != nullptr)
   {
     int field = 0;
 
@@ -422,7 +422,7 @@ Supplier_Main::load_ids()
     {
       char * eb = ACE_OS::strchr (pb, ',');
       char * nb = eb + 1;
-      if (eb == 0)
+      if (eb == nullptr)
       {
         eb = pb + ACE_OS::strlen (pb);
         nb = eb;
@@ -572,7 +572,7 @@ Supplier_Main::init_event_channel ()
   if (!ok && this->channel_file_.length () > 0)
   {
     FILE * chf = ACE_OS::fopen (this->channel_file_.c_str (), "r");
-    if (chf != 0)
+    if (chf != nullptr)
     {
       char buffer[100];
       ACE_OS::fgets (buffer, sizeof(buffer), chf);
@@ -653,7 +653,7 @@ Supplier_Main::init_event_channel ()
   if (ok && this->channel_file_.length() > 0)
   {
     FILE * chf = ACE_OS::fopen (this->channel_file_.c_str (), "w");
-    if (chf != 0)
+    if (chf != nullptr)
     {
       ACE_OS::fprintf (chf, "%d\n", static_cast<int> (this->ec_id_));
       ACE_OS::fclose (chf);
@@ -1138,7 +1138,7 @@ int Supplier_Main::run ()
       }
       reconnections = this->reconnection_callback_.reconnect_count ();
       FILE * pause_file = ACE_OS::fopen ("Supplier.paused", "w");
-      if (pause_file != 0)
+      if (pause_file != nullptr)
       {
         ACE_OS::fputs (ACE_TEXT ("paused\n"), pause_file);
         ACE_OS::fclose (pause_file);

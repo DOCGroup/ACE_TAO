@@ -4,7 +4,7 @@
 
 #include "tao/IORTable/IORTable.h"
 
-ACE_TCHAR const *object_key = nullptr;
+ACE_TCHAR const *object_key {};
 ACE_TCHAR const *ior_file = ACE_TEXT ("server.ior");
 
 int
@@ -61,7 +61,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (parse_args (argc, argv) != 0)
         return 1;
 
-      Test_i *server_impl = 0;
+      Test_i *server_impl {};
       ACE_NEW_RETURN (server_impl,
                       Test_i (orb.in ()),
                       1);

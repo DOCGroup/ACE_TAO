@@ -17,7 +17,7 @@ class Record
 {
 public:
   Record (int id1, int id2, char *name)
-    : id1_(id1), id2_(id2), name_(nullptr)
+    : id1_(id1), id2_(id2), name_ {}
   {
     size_t len = ACE_OS::strlen (name) + 1;
     this->name_ =

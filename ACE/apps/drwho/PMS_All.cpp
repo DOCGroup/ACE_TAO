@@ -85,11 +85,11 @@ PMS_All::insert_protocol_info (Protocol_Record &protocol_record)
   Protocol_Record *prp = PM_Server::insert_protocol_info (protocol_record);
   passwd *pwent = ACE_OS::getpwnam (prp->get_login ());
   char *cp = (char *) ACE_OS::strchr (prp->set_real
-                                      (pwent == 0
+                                      (pwent == nullptr
                                        ? prp->get_login () :
                                        ACE::strnew (pwent->pw_gecos)),
                                       ',');
-  if (cp != 0)
+  if (cp != nullptr)
     *cp = '\0';
 
   return prp;

@@ -134,7 +134,7 @@ protected:
   }
 
 private:
-  HA_CommandHandler *handler_;
+  HA_CommandHandler *handler_ {};
 };
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])

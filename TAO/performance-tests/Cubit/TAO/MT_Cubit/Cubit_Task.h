@@ -54,10 +54,10 @@ private:
   char const *key_;
 
   /// Name of the ORB.
-  char const *orbname_;
+  char const *orbname_ {};
 
   /// ORB arguments.
-  ACE_TCHAR const *orbargs_;
+  ACE_TCHAR const *orbargs_ {};
 
   /// Number of objects we're managing.
   u_int num_of_objs_;
@@ -66,10 +66,10 @@ private:
   CORBA::ORB_var orb_;
 
   /// Array to hold the servants.
-  Cubit_i **servants_;
+  Cubit_i **servants_ {};
 
   /// IOR strings of the servants.
-  char **servants_iors_;
+  char **servants_iors_ {};
 
   /// ID used for naming service object name.
   u_int task_id_;

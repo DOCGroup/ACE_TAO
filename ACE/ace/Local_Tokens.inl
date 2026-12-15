@@ -74,8 +74,8 @@ ACE_INLINE ACE_TPQ_Entry const *
 ACE_Token_Proxy_Queue::head ()
 {
   ACE_TRACE ("ACE_Token_Proxy_Queue::head");
-  if (this->head_ == 0)
-    return 0;
+  if (this->head_ == nullptr)
+    return nullptr;
   else
     return this->head_;
 }
@@ -152,7 +152,7 @@ ACE_TPQ_Entry::call_sleep_hook ()
   ACE_TRACE ("ACE_TPQ_Entry::call_sleep_hook");
 
   // if a function has been registered, call it.
-  if (this->sleep_hook () != 0)
+  if (this->sleep_hook () != nullptr)
     this->sleep_hook () ((void *) this->proxy ());
   else
     // otherwise, call back the sleep_hook method
@@ -180,7 +180,7 @@ ACE_Token_Name::name (ACE_TCHAR const *new_name)
 {
   ACE_TRACE ("ACE_Token_Name::name");
 
-  if (new_name == 0)
+  if (new_name == nullptr)
     new_name = ACE_TEXT ("no name");
 
   size_t n = ACE_OS::strlen (new_name) + 1;

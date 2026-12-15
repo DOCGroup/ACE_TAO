@@ -52,7 +52,7 @@ JAWS_TPR_Concurrency::putq (JAWS_Protocol_Handler *ph)
 int
 JAWS_TPR_Concurrency::getq (JAWS_Protocol_Handler *&ph)
 {
-  ph = 0;
+  ph = nullptr;
 
   JAWS_CONCURRENCY_TASK *task = this;
 
@@ -67,14 +67,14 @@ JAWS_TPR_Concurrency::getq (JAWS_Protocol_Handler *&ph)
       return -1;
     }
 
-  ACE_Message_Block *mb = 0;
+  ACE_Message_Block *mb {};
   int result = task->getq (mb);
 
   if (result != -1)
     {
       ph = (JAWS_Protocol_Handler *) mb->base ();
 
-      if (ph == 0)
+      if (ph == nullptr)
         {
           // Shutdown this task;
           this->shutdown_task_ = 1;

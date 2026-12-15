@@ -3,7 +3,7 @@
 #include "Foo_i.h"
 #include "ace/SString.h"
 
-ACE_TCHAR const *ior_output_file = 0;
+ACE_TCHAR const *ior_output_file {};
 const char *cert_file = "cacert.pem";
 
 int

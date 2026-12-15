@@ -154,7 +154,7 @@ IPC_Client::init (int argc, ACE_TCHAR *argv[])
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Opening %s\n"), rendezvous_));
 
-  Peer_Handler *ph;
+  Peer_Handler *ph {};
 
   ACE_NEW_RETURN (ph,
                   Peer_Handler (iterations_),

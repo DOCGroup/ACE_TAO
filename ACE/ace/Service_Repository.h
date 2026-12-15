@@ -101,7 +101,7 @@ public:
    *            @a ignore_suspended is true.
    */
   int find (ACE_TCHAR const name[],
-            ACE_Service_Type const **srp = 0,
+            ACE_Service_Type const **srp = nullptr,
             bool ignore_suspended = true) const;
 
   /// Remove an existing service record. If @a sr == 0, the service record
@@ -109,16 +109,16 @@ public:
   /// the service's record is removed from the repository, but not deleted;
   /// *sr receives the service record pointer and the caller is responsible
   /// for properly disposing of it.
-  int remove (ACE_TCHAR const name[], ACE_Service_Type **sr = 0);
+  int remove (ACE_TCHAR const name[], ACE_Service_Type **sr = nullptr);
   /// @}
 
   /// @name Service suspension and resumption
   /// @{
   /// Resume a service record.
-  int resume (ACE_TCHAR const name[], ACE_Service_Type const **srp = 0);
+  int resume (ACE_TCHAR const name[], ACE_Service_Type const **srp = nullptr);
 
   /// Suspend a service record.
-  int suspend (ACE_TCHAR const name[], ACE_Service_Type const **srp = 0);
+  int suspend (ACE_TCHAR const name[], ACE_Service_Type const **srp = nullptr);
   /// @}
 
   /// Return the current size of the repository.
@@ -163,7 +163,7 @@ protected:
    */
   int find_i (ACE_TCHAR const service_name[],
               size_t &slot,
-              ACE_Service_Type const **srp = 0,
+              ACE_Service_Type const **srp = nullptr,
               bool ignore_suspended = true) const;
 
   /// @brief Relocate (static) services to another DLL.

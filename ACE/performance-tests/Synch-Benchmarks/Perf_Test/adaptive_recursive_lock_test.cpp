@@ -15,7 +15,7 @@ public:
 int
 Adaptive_Recursive_Lock_Test::init (int, ACE_TCHAR *[])
 {
-  ACE_Lock *lock;
+  ACE_Lock *lock {};
   ACE_NEW_RETURN (lock,
                   ACE_Lock_Adapter<ACE_Recursive_Thread_Mutex> (),
                   -1);

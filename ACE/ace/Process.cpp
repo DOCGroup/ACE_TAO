@@ -81,7 +81,7 @@ ACE_Process::spawn (ACE_Process_Options &options)
   // Stash the passed/duped handle sets away in this object for later
   // closing if needed or requested. At the same time, figure out which
   // ones to include in command line options if that's needed below.
-  ACE_Handle_Set *set_p = nullptr;
+  ACE_Handle_Set *set_p {};
   if (options.dup_handles (this->dup_handles_))
     set_p = &this->dup_handles_;
   else if (options.passed_handles (this->handles_passed_))
@@ -195,7 +195,7 @@ ACE_Process::spawn (ACE_Process_Options &options)
                        ACE_Process_Options::NO_EXEC))
     ACE_NOTSUP_RETURN (ACE_INVALID_PID);
 
-  if (options.working_directory () != 0)
+  if (options.working_directory () != nullptr)
     ACE_NOTSUP_RETURN (ACE_INVALID_PID);
 
   int saved_stdin = ACE_STDIN;
@@ -229,11 +229,11 @@ ACE_Process::spawn (ACE_Process_Options &options)
   for (vcount = 0; wargv[vcount] != 0; ++vcount)
     ;
   char **procargv = new char *[vcount + 1];  // Need 0 at the end
-  procargv[vcount] = 0;
+  procargv[vcount] = nullptr;
   for (i = 0; i < vcount; ++i)
     procargv[i] = ACE_Wide_To_Ascii::convert (wargv[i]);
 
-  char **procenv = nullptr;
+  char **procenv {};
   if (options.inherit_environment ())
     {
       wargv = options.env_argv ();
@@ -423,7 +423,7 @@ ACE_Process::spawn (ACE_Process_Options &options)
         for (vcount = 0; wargv[vcount] != 0; ++vcount)
           ;
         char **procargv = new char *[vcount + 1];  // Need 0 at the end
-        procargv[vcount] = 0;
+        procargv[vcount] = nullptr;
         for (i = 0; i < vcount; ++i)
           procargv[i] = ACE_Wide_To_Ascii::convert (wargv[i]);
 
@@ -819,9 +819,9 @@ ACE_Process_Options::inherit_environment ()
   environment_inherited_ = 1;
 
   // Get the existing environment.
-  ACE_TCHAR *existing_environment = nullptr;
+  ACE_TCHAR *existing_environment {};
 #if defined (ACE_HAS_WCHAR) && !defined (ACE_USES_WCHAR)
-  WCHAR *existing_wide_env = nullptr;
+  WCHAR *existing_wide_env {};
   ACE_Vector<char> temp_narrow_env;
   if (this->use_unicode_environment_)
     {
@@ -934,7 +934,7 @@ ACE_Process_Options::setenv (ACE_TCHAR const *variable_name,
   // To address the potential buffer overflow,
   // we now allocate the buffer on heap with a variable size.
   size_t const buflen = ACE_OS::strlen (variable_name) + ACE_OS::strlen (format) + 2;
-  ACE_TCHAR *newformat = nullptr;
+  ACE_TCHAR *newformat {};
   ACE_NEW_RETURN (newformat, ACE_TCHAR[buflen], -1);
   std::unique_ptr<ACE_TCHAR[]> safe_newformat (newformat);
 
@@ -951,7 +951,7 @@ ACE_Process_Options::setenv (ACE_TCHAR const *variable_name,
     }
   int retval = 0;
 
-  ACE_TCHAR *stack_buf = nullptr;
+  ACE_TCHAR *stack_buf {};
   ACE_NEW_RETURN (stack_buf, ACE_TCHAR[tmp_buflen], -1);
   std::unique_ptr<ACE_TCHAR[]> safe_stack_buf (stack_buf);
 
@@ -1233,7 +1233,7 @@ ACE_Process_Options::command_line (ACE_TCHAR const *format, ...)
 int
 ACE_Process_Options::command_line (ACE_ANTI_TCHAR const *format, ...)
 {
-  ACE_ANTI_TCHAR *anti_clb = nullptr;
+  ACE_ANTI_TCHAR *anti_clb {};
   ACE_NEW_RETURN (anti_clb,
                   ACE_ANTI_TCHAR[this->command_line_buf_len_],
                   -1);

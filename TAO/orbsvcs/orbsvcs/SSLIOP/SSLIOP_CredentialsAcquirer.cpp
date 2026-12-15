@@ -148,7 +148,7 @@ TAO::SSLIOP::CredentialsAcquirer::get_credentials (CORBA::Boolean on_list)
       throw CORBA::BAD_PARAM ();
     }
 
-  TAO::SSLIOP::OwnCredentials * creds = nullptr;
+  TAO::SSLIOP::OwnCredentials * creds {};
   ACE_NEW_THROW_EX (creds,
                     TAO::SSLIOP::OwnCredentials (x509.in (), evp.in ()),
                     CORBA::NO_MEMORY ());
@@ -206,7 +206,7 @@ TAO::SSLIOP::CredentialsAcquirer::make_X509 (::SSLIOP::File const &certificate)
     return nullptr;
 
   FILE *fp = nullptr;
-  ::X509 *x = nullptr;
+  ::X509 *x {};
 
   if (certificate.type == ::SSLIOP::ASN1)
     {
@@ -277,7 +277,7 @@ TAO::SSLIOP::CredentialsAcquirer::make_EVP_PKEY (::SSLIOP::File const &key)
     return nullptr;
 
   FILE *fp = nullptr;
-  ::EVP_PKEY *evp = nullptr;
+  ::EVP_PKEY *evp {};
 
   if (key.type == ::SSLIOP::ASN1)
     {

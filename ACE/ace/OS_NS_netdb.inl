@@ -119,7 +119,7 @@ ACE_OS::gethostbyaddr_r (char const *addr,
     return result;
   //FUZZ: enable check_for_lack_ACE_OS
   else
-    return (struct hostent *) 0;
+    return (struct hostent *) nullptr;
 #   elif defined (ACE_VXWORKS_HAS_GETHOSTBYADDR_REENTRANT)
   ACE_UNUSED_ARG (h_errnop);
   // VxWorks 6.x has a threadsafe gethostbyaddr() which returns a heap-allocated
@@ -266,8 +266,8 @@ ACE_OS::gethostbyname_r (char const *name,
   ACE_NOTSUP_RETURN (0);
 # elif defined (ACE_HAS_REENTRANT_FUNCTIONS)
 
-  if (0 == name || '\0' == name[0])
-      return (struct hostent *)0;
+  if (nullptr == name || '\0' == name[0])
+      return (struct hostent *)nullptr;
 
 #   if defined (__GLIBC__)
   // GNU C library has a different signature
@@ -283,7 +283,7 @@ ACE_OS::gethostbyname_r (char const *name,
     return result;
   //FUZZ: enable check_for_lack_ACE_OS
   else
-    return (struct hostent *) 0;
+    return (struct hostent *) nullptr;
 #   elif defined (ACE_VXWORKS_HAS_GETHOSTBYNAME_REENTRANT)
   ACE_UNUSED_ARG (h_errnop);
   // VxWorks 6.x has a threadsafe gethostbyname() which returns a heap-allocated
@@ -365,7 +365,7 @@ ACE_OS::gethostbyname_r (char const *name,
   ACE_UNUSED_ARG (buffer);
 
   // FUZZ: disable check_for_lack_ACE_OS
-  struct hostent *result2 = nullptr;
+  struct hostent *result2 {};
   ACE_SOCKCALL (::gethostbyname (name),
                 struct hostent *,
                 0,
@@ -385,12 +385,12 @@ ACE_OS::getipnodebyaddr (void const *src, size_t len, int family)
   ACE_UNUSED_ARG (src);
   ACE_UNUSED_ARG (len);
   ACE_UNUSED_ARG (family);
-  ACE_NOTSUP_RETURN (0);
+  ACE_NOTSUP_RETURN (nullptr);
 #  else
-  struct hostent *hptr = nullptr;
+  struct hostent *hptr {};
   int errnum;
   //FUZZ: disable check_for_lack_ACE_OS
-  if ((hptr = ::getipnodebyaddr (src, len, family, &errnum)) == 0)
+  if ((hptr = ::getipnodebyaddr (src, len, family, &errnum)) == nullptr)
     {
       errno = errnum;
     }
@@ -424,10 +424,10 @@ ACE_OS::getipnodebyname (char const *name, int family, int flags)
                        struct hostent *, 0);
 #     endif /* ACE_HAS_NONCONST_GETBY */
 #   else
-  struct hostent *hptr = nullptr;
+  struct hostent *hptr {};
   int errnum;
   //FUZZ: disable check_for_lack_ACE_OS
-  if ((hptr = ::getipnodebyname (name, family, flags, &errnum)) == 0)
+  if ((hptr = ::getipnodebyname (name, family, flags, &errnum)) == nullptr)
     {
       errno = errnum;
     }
@@ -487,7 +487,7 @@ ACE_OS::getprotobyname_r (char const *name,
   //FUZZ: enable check_for_lack_ACE_OS
     return result;
   else
-    return 0;
+    return nullptr;
 # else
 #   if defined(ACE_LACKS_NETDB_REENTRANT_FUNCTIONS)
   ACE_UNUSED_ARG (result);
@@ -561,7 +561,7 @@ ACE_OS::getprotobynumber_r (int proto,
   //FUZZ: enable check_for_lack_ACE_OS
     return result;
   else
-    return 0;
+    return nullptr;
 # else
 #   if defined(ACE_LACKS_NETDB_REENTRANT_FUNCTIONS)
   ACE_UNUSED_ARG (result);
@@ -641,7 +641,7 @@ ACE_OS::getservbyname_r (char const *svc,
     return result;
   //FUZZ: enable check_for_lack_ACE_OS
   else
-    return (struct servent *) 0;
+    return (struct servent *) nullptr;
 # else
 #   if defined(ACE_LACKS_NETDB_REENTRANT_FUNCTIONS)
   ACE_UNUSED_ARG (result);

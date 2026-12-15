@@ -50,10 +50,10 @@ private:
   CORBA::ORB_var orb_;
 
   /// Name of the pool
-  ACE_TCHAR *pool_name_;
+  ACE_TCHAR *pool_name_ {};
 
   /// Hold the pool of name pool_name_
-  pool_t *pool_t_;
+  pool_t *pool_t_ {};
 
   void operator= (const Grid_Factory_i &);
 };
@@ -113,10 +113,10 @@ private:
   CORBA::Short height_;
 
   /// Pointer to the matrix.  This is organized as an "array of arrays."
-  CORBA::Long **array_;
+  CORBA::Long **array_ {};
 
   ///Pointer to the memory pool..
-  pool_t *pool_t_;
+  pool_t *pool_t_ {};
 };
 
 #endif /* GRID_I_H */

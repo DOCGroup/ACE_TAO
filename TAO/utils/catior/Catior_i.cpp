@@ -129,7 +129,7 @@ Catior_i::catiiop (char* string)
   CORBA::UShort port_number;
   char *cp = ACE_OS::strchr (string, ':');
 
-  if (cp == 0)
+  if (cp == nullptr)
     {
       throw CORBA::DATA_CONVERSION ();
     }
@@ -147,7 +147,7 @@ Catior_i::catiiop (char* string)
 
   cp = ACE_OS::strchr ((char *) string, '/');
 
-  if (cp == 0)
+  if (cp == nullptr)
     {
       throw CORBA::DATA_CONVERSION ();
     }
@@ -1021,7 +1021,7 @@ ACE_CString
 Catior_i::_find_info (CORBA::ULong id)
 {
   ACE_CString locale = "";
-  ACE_Codeset_Registry::registry_to_locale (id, locale, 0, 0);
+  ACE_Codeset_Registry::registry_to_locale (id, locale, nullptr, nullptr);
   return locale;
 }
 

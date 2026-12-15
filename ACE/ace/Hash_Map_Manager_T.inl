@@ -116,7 +116,7 @@ template <class EXT_ID, class INT_ID, class HASH_KEY, class COMPARE_KEYS, class 
 ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::trybind_i (EXT_ID const &ext_id,
                                                                                       INT_ID &int_id)
 {
-  ACE_Hash_Map_Entry<EXT_ID, INT_ID> *temp = nullptr;
+  ACE_Hash_Map_Entry<EXT_ID, INT_ID> *temp {};
 
   int result = this->trybind_i (ext_id, int_id, temp);
   if (result == 1)
@@ -200,7 +200,7 @@ template <class EXT_ID, class INT_ID, class HASH_KEY, class COMPARE_KEYS, class 
 ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::find_i (EXT_ID const &ext_id,
                                                                                    INT_ID &int_id)
 {
-  ACE_Hash_Map_Entry<EXT_ID, INT_ID> *entry = nullptr;
+  ACE_Hash_Map_Entry<EXT_ID, INT_ID> *entry {};
 
   size_t dummy;
   if (this->shared_find (ext_id, entry, dummy) == -1)
@@ -271,7 +271,7 @@ template <class EXT_ID, class INT_ID, class HASH_KEY, class COMPARE_KEYS, class 
 ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::rebind_i (EXT_ID const &ext_id,
                                                                                      INT_ID const &int_id)
 {
-  ACE_Hash_Map_Entry<EXT_ID, INT_ID> *node = nullptr;
+  ACE_Hash_Map_Entry<EXT_ID, INT_ID> *node {};
 
   return this->rebind_i (ext_id,
                          int_id,
@@ -283,7 +283,7 @@ ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::rebin
                                                                                      INT_ID const &int_id,
                                                                                      INT_ID &old_int_id)
 {
-  ACE_Hash_Map_Entry<EXT_ID, INT_ID> *node = nullptr;
+  ACE_Hash_Map_Entry<EXT_ID, INT_ID> *node {};
 
   return this->rebind_i (ext_id,
                          int_id,
@@ -297,7 +297,7 @@ ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::rebin
                                                                                      EXT_ID &old_ext_id,
                                                                                      INT_ID &old_int_id)
 {
-  ACE_Hash_Map_Entry<EXT_ID, INT_ID> *node = nullptr;
+  ACE_Hash_Map_Entry<EXT_ID, INT_ID> *node {};
 
   return this->rebind_i (ext_id,
                          int_id,
@@ -450,7 +450,7 @@ ACE_Hash_Map_Manager_Ex<EXT_ID,
                                    COMPARE_KEYS,
                                    ACE_LOCK>::iterator & pos) const
 {
-  ENTRY * entry = nullptr;
+  ENTRY * entry {};
   size_t index = 0;
 
   ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> *nc_this =
@@ -484,9 +484,9 @@ ACE_Hash_Map_Iterator_Base_Ex<EXT_ID,
   bool head)
   : map_man_ (&mm),
     index_ (head ? -1 : (ssize_t) mm.total_size_),
-    next_ (0)
+    next_ (nullptr)
 {
-  if (mm.table_ != 0)
+  if (mm.table_ != nullptr)
     this->next_ = &mm.table_[head ? 0 : mm.total_size_ - 1];
 }
 
@@ -520,7 +520,7 @@ ACE_Hash_Map_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>:
 {
   ACE_TRACE ("ACE_Hash_Map_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::next");
 
-  if (this->map_man_->table_ != 0
+  if (this->map_man_->table_ != nullptr
       && this->index_ < static_cast<ssize_t> (this->map_man_->total_size_)
       && this->index_ >= 0
       && this->next_ != &this->map_man_->table_[this->index_])
@@ -537,7 +537,7 @@ ACE_Hash_Map_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>:
 {
   ACE_TRACE ("ACE_Hash_Map_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::done");
 
-  return this->map_man_->table_ == 0
+  return this->map_man_->table_ == nullptr
     || this->index_ >= static_cast<ssize_t> (this->map_man_->total_size_)
     || this->index_ < 0;
 }
@@ -547,7 +547,7 @@ ACE_Hash_Map_Entry<EXT_ID, INT_ID> &
 ACE_Hash_Map_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::operator* () const
 {
   ACE_TRACE ("ACE_Hash_Map_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::operator*");
-  ACE_Hash_Map_Entry<EXT_ID, INT_ID> *retv = nullptr;
+  ACE_Hash_Map_Entry<EXT_ID, INT_ID> *retv {};
 
   int result = this->next (retv);
 
@@ -562,7 +562,7 @@ ACE_Hash_Map_Entry<EXT_ID, INT_ID> *
 ACE_Hash_Map_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::operator-> () const
 {
   ACE_TRACE ("ACE_Hash_Map_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::operator->");
-  ACE_Hash_Map_Entry<EXT_ID, INT_ID> *retv = nullptr;
+  ACE_Hash_Map_Entry<EXT_ID, INT_ID> *retv {};
 
   int result = this->next (retv);
 
@@ -605,11 +605,11 @@ ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_
                                                                                                                             bool head)
   : map_man_ (&mm),
     index_ (head ? -1 : (ssize_t) mm.total_size_),
-    next_ (0)
+    next_ (nullptr)
 {
   ACE_TRACE ("ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::ACE_Hash_Map_Const_Iterator_Base_Ex");
 
-  if (mm.table_ != 0)
+  if (mm.table_ != nullptr)
     this->next_ = &mm.table_[head ? 0 : mm.total_size_ - 1];
 }
 
@@ -618,7 +618,7 @@ ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_
 {
   ACE_TRACE ("ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::next");
 
-  if (this->map_man_->table_ != 0
+  if (this->map_man_->table_ != nullptr
       && this->index_ < (ssize_t) this->map_man_->total_size_
       && this->index_ >= 0
       && this->next_ != &this->map_man_->table_[this->index_])
@@ -645,7 +645,7 @@ ACE_Hash_Map_Entry<EXT_ID, INT_ID> &
 ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::operator* () const
 {
   ACE_TRACE ("ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::operator*");
-  ACE_Hash_Map_Entry<EXT_ID, INT_ID> *retv = nullptr;
+  ACE_Hash_Map_Entry<EXT_ID, INT_ID> *retv {};
 
   int result = this->next (retv);
 
@@ -660,7 +660,7 @@ ACE_Hash_Map_Entry<EXT_ID, INT_ID> *
 ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::operator-> () const
 {
   ACE_TRACE ("ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::operator->");
-  ACE_Hash_Map_Entry<EXT_ID, INT_ID> *retv = nullptr;
+  ACE_Hash_Map_Entry<EXT_ID, INT_ID> *retv {};
 
   int result = this->next (retv);
 

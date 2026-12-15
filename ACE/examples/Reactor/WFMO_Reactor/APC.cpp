@@ -18,15 +18,15 @@
 class Event_Handler : public ACE_Event_Handler
 {
 public:
-  int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0);
+  int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr);
 
-  int handle_timeout (ACE_Time_Value const &tv, void const *arg = 0);
+  int handle_timeout (ACE_Time_Value const &tv, void const *arg = nullptr);
 
   ACE_Auto_Event handle_;
   int iterations_;
 };
 
-static Event_Handler *global_event_handler;
+static Event_Handler *global_event_handler {};
 
 static void WINAPI
 apc_callback (DWORD)

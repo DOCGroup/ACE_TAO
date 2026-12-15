@@ -49,7 +49,7 @@ namespace ACE
         // status; we'll block in SSL_connect if the socket is blocking, and
         // block in ACE::select if not.
         int reset_blocking_mode = 0;
-        if (timeout != 0)
+        if (timeout != nullptr)
           {
             reset_blocking_mode = ACE_BIT_DISABLED (ACE::get_flags (handle),
                                                     ACE_NONBLOCK);
@@ -62,11 +62,11 @@ namespace ACE
           }
 
         ACE_Time_Value t;
-        if (timeout != 0)
+        if (timeout != nullptr)
           t = *timeout;   // Need a non-const copy.
 
         // Take into account the time between each select() call below.
-        ACE_Countdown_Time countdown ((timeout == 0 ? 0 : &t));
+        ACE_Countdown_Time countdown ((timeout == nullptr ? nullptr : &t));
 
         int status;
 

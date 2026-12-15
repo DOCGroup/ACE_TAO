@@ -68,7 +68,7 @@ private:
   TAO_LB_LoadAlert load_alert_;
 
   /// Interceptor that counts requests.
-  ServerRequestInterceptor * interceptor_;
+  ServerRequestInterceptor * interceptor_ {};
 };
 
 #if defined(_MSC_VER)

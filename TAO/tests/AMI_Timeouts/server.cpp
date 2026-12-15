@@ -8,7 +8,7 @@
 #include "tao/debug.h"
 #include "ace/Get_Opt.h"
 
-ACE_TCHAR const *ior_output_file = nullptr;
+ACE_TCHAR const *ior_output_file {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

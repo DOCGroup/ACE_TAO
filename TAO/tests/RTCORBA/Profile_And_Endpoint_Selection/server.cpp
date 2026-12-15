@@ -144,7 +144,7 @@ write_iors_to_file (CORBA::Object_ptr object,
 
   FILE *file =
     ACE_OS::fopen (filename, "w");
-  ACE_ASSERT (file != 0);
+  ACE_ASSERT (file != nullptr);
 
   CORBA::String_var ior =
     orb->object_to_string (object);
@@ -180,7 +180,7 @@ vanilla_poa (CORBA::ORB_ptr orb,
                           poa_manager,
                           policies);
 
-  test_i *servant = 0;
+  test_i *servant {};
   ACE_NEW_THROW_EX (servant,
                     test_i (orb,
                             poa.in ()),
@@ -264,7 +264,7 @@ rt_poa (CORBA::ORB_ptr orb,
                           poa_manager,
                           policies);
 
-  test_i *servant = 0;
+  test_i *servant {};
   ACE_NEW_THROW_EX (servant,
                     test_i (orb,
                             poa.in ()),

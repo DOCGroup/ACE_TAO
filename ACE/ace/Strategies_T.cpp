@@ -70,7 +70,7 @@ ACE_Singleton_Strategy<SVC_HANDLER>::open (SVC_HANDLER *sh,
     delete this->svc_handler_;
 
   // If <sh> is NULL then create a new <SVC_HANDLER>.
-  if (sh == 0)
+  if (sh == nullptr)
     {
       ACE_NEW_RETURN (this->svc_handler_,
                       SVC_HANDLER,
@@ -118,22 +118,22 @@ ACE_DLL_Strategy<SVC_HANDLER>::make_svc_handler (SVC_HANDLER *&sh)
 
   // Call the factory function to obtain the new SVC_Handler (should
   // use RTTI here when it becomes available...)
-  SVC_HANDLER *svc_handler = nullptr;
+  SVC_HANDLER *svc_handler {};
 
   ACE_ALLOCATOR_RETURN (svc_handler, (*factory)(), -1);
 
-  if (svc_handler != 0)
+  if (svc_handler != nullptr)
     {
       // Create an ACE_Service_Type containing the SVC_Handler and
       // insert into this->svc_rep_;
 
-      ACE_Service_Type_Impl *stp = nullptr;
+      ACE_Service_Type_Impl *stp {};
       ACE_NEW_RETURN (stp,
                       ACE_Service_Object_Type (svc_handler,
                                                this->svc_name_),
                       -1);
 
-      ACE_Service_Type *srp = nullptr;
+      ACE_Service_Type *srp {};
 
       ACE_NEW_RETURN (srp,
                       ACE_Service_Type (this->svc_name_,
@@ -202,7 +202,7 @@ ACE_Reactive_Strategy<SVC_HANDLER>::open (ACE_Reactor *reactor,
   this->flags_ = flags;
 
   // Must have a <Reactor>
-  if (this->reactor_ == 0)
+  if (this->reactor_ == nullptr)
     return -1;
   else
     return 0;
@@ -216,7 +216,7 @@ ACE_Reactive_Strategy<SVC_HANDLER>::activate_svc_handler (SVC_HANDLER *svc_handl
 
   int result = 0;
 
-  if (this->reactor_ == 0)
+  if (this->reactor_ == nullptr)
     result = -1;
 
   // Register with the Reactor with the appropriate <mask>.
@@ -261,7 +261,7 @@ ACE_Thread_Strategy<SVC_HANDLER>::open (ACE_Thread_Manager *thr_mgr,
   this->flags_ = flags;
 
   // Must have a thread manager!
-  if (this->thr_mgr_ == 0)
+  if (this->thr_mgr_ == nullptr)
     ACELIB_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("error: must have a non-NULL thread manager\n")),
                       -1);
@@ -335,8 +335,8 @@ ACE_Accept_Strategy<SVC_HANDLER, ACE_PEER_ACCEPTOR_2>::accept_svc_handler
   bool reset_new_handle = this->reactor_->uses_event_associations ();
 
   if (this->peer_acceptor_.accept (svc_handler->peer (), // stream
-                                   0, // remote address
-                                   0, // timeout
+                                   nullptr, // remote address
+                                   nullptr, // timeout
                                    1, // restart
                                    reset_new_handle  // reset new handler
                                    ) == -1)
@@ -438,7 +438,7 @@ ACE_Process_Strategy<SVC_HANDLER>::activate_svc_handler (SVC_HANDLER *svc_handle
 
       // Close down the SOCK_Acceptor's handle since we don't need to
       // keep it open.
-      if (this->acceptor_ != 0)
+      if (this->acceptor_ != nullptr)
         // Ignore the return value here...
         (void) this->reactor_->remove_handler (this->acceptor_,
                                                ACE_Event_Handler::ACCEPT_MASK);
@@ -464,16 +464,16 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::ACE_Cache
  bool delete_lock)
   : lock_ (lock),
     delete_lock_ (delete_lock),
-    reverse_lock_ (0),
-    creation_strategy_ (0),
+    reverse_lock_ {},
+    creation_strategy_ {},
     delete_creation_strategy_ (false),
-    concurrency_strategy_ (0),
+    concurrency_strategy_ {},
     delete_concurrency_strategy_ (false),
-    recycling_strategy_ (0),
+    recycling_strategy_ {},
     delete_recycling_strategy_ (false)
 {
   // Create a new lock if necessary.
-  if (this->lock_ == 0)
+  if (this->lock_ == nullptr)
     {
       ACE_NEW (this->lock_,
                MUTEX);
@@ -516,12 +516,12 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::~ACE_Cach
   this->recycling_strategy_ = 0;
 
   // Close down all cached service handlers.
-  CONNECTION_MAP_ENTRY *entry = nullptr;
+  CONNECTION_MAP_ENTRY *entry {};
   for (CONNECTION_MAP_ITERATOR iterator (connection_map_);
        iterator.next (entry);
        iterator.advance ())
     {
-      entry->int_id_->recycler (0, 0);
+      entry->int_id_->recycler (nullptr, nullptr);
       entry->int_id_->close ();
     }
 }
@@ -546,7 +546,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::open
 
   if (cre_s != 0)
     this->creation_strategy_ = cre_s;
-  else if (this->creation_strategy_ == 0)
+  else if (this->creation_strategy_ == nullptr)
     {
       ACE_NEW_RETURN (this->creation_strategy_,
                       CREATION_STRATEGY, -1);
@@ -566,7 +566,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::open
 
   if (con_s != 0)
     this->concurrency_strategy_ = con_s;
-  else if (this->concurrency_strategy_ == 0)
+  else if (this->concurrency_strategy_ == nullptr)
     {
       ACE_NEW_RETURN (this->concurrency_strategy_,
                       CONCURRENCY_STRATEGY, -1);
@@ -586,7 +586,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::open
 
   if (rec_s != 0)
     this->recycling_strategy_ = rec_s;
-  else if (this->recycling_strategy_ == 0)
+  else if (this->recycling_strategy_ == nullptr)
     {
       ACE_NEW_RETURN (this->recycling_strategy_,
                       RECYCLING_STRATEGY, -1);
@@ -659,7 +659,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::check_hin
       if (possible_entry->ext_id_.decrement () == 0)
         {
           // If refcount goes to zero, close down the svc_handler
-          possible_entry->int_id_->recycler (0, 0);
+          possible_entry->int_id_->recycler (nullptr, nullptr);
           possible_entry->int_id_->close ();
           this->purge_i (possible_entry);
         }
@@ -668,7 +668,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::check_hin
       found = 0;
 
       // Reset hint
-      sh = 0;
+      sh = nullptr;
     }
 
   // If hint is not closed, see if it is connected to the correct
@@ -694,7 +694,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::check_hin
 
       // If <sh> is not connected to the correct address or is busy,
       // we will not use it.
-      sh = 0;
+      sh = nullptr;
     }
 
   if (found)
@@ -732,7 +732,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::find_or_c
       // Note that making a new svc_handler, connecting remotely,
       // binding to the map, and assigning of the hint and recycler
       // should be atomic to the outside world.
-      SVC_HANDLER *potential_handler = nullptr;
+      SVC_HANDLER *potential_handler {};
 
       // Create a new svc_handler
       if (this->make_svc_handler (potential_handler) == -1)
@@ -876,7 +876,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::connect_s
           ACE_GUARD_RETURN (MUTEX, ace_mon, *this->lock_, -1);
 
           // Reset handler.
-          sh = 0;
+          sh = nullptr;
 
           return -1;
         }
@@ -942,8 +942,8 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::connect_s
           ACE_GUARD_RETURN (MUTEX, ace_mon, *this->lock_, -1);
 
           // Reset handler.
-          sh = 0;
-          sh_copy = 0;
+          sh = nullptr;
+          sh_copy = nullptr;
 
           return -1;
         }
@@ -963,10 +963,10 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::connect_s
  int perms,
  int& found)
 {
-  CONNECTION_MAP_ENTRY *entry = nullptr;
+  CONNECTION_MAP_ENTRY *entry {};
 
   // Check if the user passed a hint svc_handler
-  if (sh != 0)
+  if (sh != nullptr)
     {
       int result = this->check_hint_i (sh,
                                        remote_addr,
@@ -1157,7 +1157,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::cleanup_h
   if (entry->ext_id_.recycle_state () == ACE_RECYCLABLE_CLOSED &&
       refcount == 0)
     {
-      entry->int_id_->recycler (0, 0);
+      entry->int_id_->recycler (nullptr, nullptr);
       entry->int_id_->close ();
       this->purge_i (entry);
     }
@@ -1442,7 +1442,7 @@ ACE_Creation_Strategy<SVC_HANDLER>::make_svc_handler (SVC_HANDLER *&sh)
 {
   ACE_TRACE ("ACE_Creation_Strategy<SVC_HANDLER>::make_svc_handler");
 
-  if (sh == 0)
+  if (sh == nullptr)
     ACE_NEW_RETURN (sh, SVC_HANDLER (this->thr_mgr_), -1);
   sh->reactor (this->reactor_);
   return 0;

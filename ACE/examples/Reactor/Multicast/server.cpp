@@ -33,8 +33,8 @@ public:
   ACE_Time_Value *wait_time ();
 
 private:
-  char *message_;
-  Log_Wrapper::Log_Record *log_record_;
+  char *message_ {};
+  Log_Wrapper::Log_Record *log_record_ {};
   char buf_[4 * BUFSIZ];
   char hostname_[MAXHOSTNAMELEN];
 
@@ -43,7 +43,7 @@ private:
   long interval_;
   // time interval to log messages
 
-  ACE_Time_Value *how_long_;
+  ACE_Time_Value *how_long_ {};
   ACE_Reactor *reactor_;
   ACE_SOCK_Dgram_Mcast mcast_dgram_;
   ACE_INET_Addr remote_addr_;
@@ -171,7 +171,7 @@ Server_Events::handle_input (ACE_HANDLE)
         ACE_NTOHL (log_record_->sequence_number);
 
       for (char *message_end = this->message_ + ACE_OS::strlen (this->message_) - 1;
-           ACE_OS::strchr ("\r\n \t", *message_end) != 0;
+           ACE_OS::strchr ("\r\n \t", *message_end) != nullptr;
            )
         {
           *message_end-- = '\0';

@@ -44,7 +44,7 @@ supplier (void *)
   // Test asynchronicity (the "acausal principle" ;-)).
   s_stream.enable (ACE_SIGIO);
 
-  ACE_Message_Block *mb_p;
+  ACE_Message_Block *mb_p {};
 
   for (int j = 0; j < iterations; j++)
     {

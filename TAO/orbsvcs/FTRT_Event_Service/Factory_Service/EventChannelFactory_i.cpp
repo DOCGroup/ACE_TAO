@@ -112,7 +112,7 @@ CORBA::Object_ptr EventChannelFactory_i::create_process (
   {
     CosNaming::Name const& name = the_criteria[i].nam;
     if (name.length() > 0) {
-      char const* val;
+      char const* val {};
       char const* id_str = name[0].id.in();
       the_criteria[i].val >>= val;
       if (id_str[0] != '-') // environment variable
@@ -176,5 +176,5 @@ CORBA::Object_ptr EventChannelFactory_i::create_process (
   catch (...){
   }
 
-  return 0;
+  return nullptr;
 }

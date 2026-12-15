@@ -62,7 +62,7 @@ DatabaseImpl::Entry::invoke (CORBA::ServerRequest_ptr request)
 void
 DatabaseImpl::Entry::is_a (CORBA::ServerRequest_ptr request)
 {
-  CORBA::NVList_ptr list;
+  CORBA::NVList_ptr list {};
   this->orb_->create_list (0, list);
 
   CORBA::Any any_1;
@@ -77,7 +77,7 @@ DatabaseImpl::Entry::is_a (CORBA::ServerRequest_ptr request)
   CORBA::NamedValue_ptr nv = list->item (0);
 
   CORBA::Any_ptr ap = nv->value ();
-  char const *value;
+  char const *value {};
   *ap >>= value;
 
   char const *object_id =
@@ -135,7 +135,7 @@ DatabaseImpl::Agent::create_entry (char const *key,
       || initial_attributes.length () != 2)
     throw Database::Unknown_Type ();
 
-  char const *name = 0;
+  char const *name {};
   CORBA::Long id = 0;
 
   Database::NamedValue const &first =
@@ -150,7 +150,7 @@ DatabaseImpl::Agent::create_entry (char const *key,
   first.value >>= name;
   second.value >>= id;
 
-  Employee *new_employee;
+  Employee *new_employee {};
   // This attempts to create a new Employee and throws an exception
   // and returns a null value if it fails
   ACE_NEW_THROW_EX (new_employee,
@@ -191,7 +191,7 @@ DatabaseImpl::Agent::find_entry (char const *key,
   if (std::strcmp (entry_type, "Employee") != 0)
     throw Database::Unknown_Type ();
 
-  void *temp = 0;
+  void *temp {};
   Database::Entry_var entry;
   if (DATABASE::instance ()->find (key, temp) == 0)
     {
@@ -235,7 +235,7 @@ DatabaseImpl::Agent::destroy_entry (char const *key,
   if (std::strcmp (entry_type, "Employee") != 0)
     throw Database::Unknown_Type ();
 
-  void *temp = 0;
+  void *temp {};
   if (DATABASE::instance ()->unbind (key, temp) == 0)
     {
       Employee *employee =
@@ -297,7 +297,7 @@ DatabaseImpl::entry_type_to_repository_id (char const *entry_type)
 DatabaseImpl::Employee::Employee (char const* name,
                                   CORBA::Long id)
   : id_ (id),
-    name_ (0)
+    name_ {}
 {
   this->name (name);
 }

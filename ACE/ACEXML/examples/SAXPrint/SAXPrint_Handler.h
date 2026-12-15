@@ -148,7 +148,7 @@ public:
 private:
   size_t indent_;
   ACEXML_Char* fileName_;
-  ACEXML_Locator* locator_;
+  ACEXML_Locator* locator_ {};
 };
 
 #if defined (__ACEXML_INLINE__)

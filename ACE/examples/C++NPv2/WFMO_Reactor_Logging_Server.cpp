@@ -41,7 +41,7 @@ public:
   int handle_input (ACE_HANDLE h) override {
     CHAR user_input[BUFSIZ];
     DWORD count;
-    if (!ReadFile (h, user_input, BUFSIZ, &count, 0))
+    if (!ReadFile (h, user_input, BUFSIZ, &count, nullptr))
       return -1;
 
     user_input[count] = '\0';
@@ -85,7 +85,7 @@ public:
 
 protected:
   int handle_input (ACE_HANDLE) override {
-    Logging_Event_Handler_WFMO *peer_handler = 0;
+    Logging_Event_Handler_WFMO *peer_handler {};
     ACE_NEW_RETURN (peer_handler,
                     Logging_Event_Handler_WFMO (reactor ()),
                     -1);

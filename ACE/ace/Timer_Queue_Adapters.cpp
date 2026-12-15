@@ -175,13 +175,13 @@ ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::~ACE_Thread_Timer_Queue_Adapter ()
   if (this->delete_timer_queue_)
     {
       delete this->timer_queue_;
-      this->timer_queue_ = 0;
+      this->timer_queue_ = nullptr;
       this->delete_timer_queue_ = false;
     }
   else if (this->timer_queue_)
     {
       this->timer_queue_->close ();
-      this->timer_queue_ = 0;
+      this->timer_queue_ = nullptr;
     }
 }
 
@@ -313,7 +313,7 @@ ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::activate (long flags,
 
   // Make sure that we only allow a single thread to be spawned for
   // our adapter.  Otherwise, too many weird things can happen.
-  return ACE_Task_Base::activate (flags, 1, 0, priority, grp_id, task, 0,
+  return ACE_Task_Base::activate (flags, 1, 0, priority, grp_id, task, nullptr,
                                   stack, stack_size, thread_ids, thr_name);
 }
 
@@ -348,7 +348,7 @@ ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::dispatch_commands ()
   ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->command_mutex_, -1);
 
   // loop through the enqueued commands
-  ACE_Command_Base *cmd = nullptr;
+  ACE_Command_Base *cmd {};
   while (command_queue_.dequeue_head (cmd) == 0)
     if (cmd)
       {

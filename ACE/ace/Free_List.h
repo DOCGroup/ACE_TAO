@@ -107,7 +107,7 @@ protected:
   int mode_;
 
   /// Pointer to the first node in the freelist.
-  T *free_list_;
+  T *free_list_ {};
 
   /// Low water mark.
   size_t lwm_;

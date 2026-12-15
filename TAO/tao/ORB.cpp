@@ -76,7 +76,7 @@ CORBA::ORB::InvalidName::_downcast (CORBA::Exception *exc)
 
 CORBA::Exception *CORBA::ORB::InvalidName::_alloc ()
 {
-  CORBA::Exception *retval = nullptr;
+  CORBA::Exception *retval {};
   ACE_NEW_RETURN (retval, ::CORBA::ORB::InvalidName, nullptr);
   return retval;
 }
@@ -84,7 +84,7 @@ CORBA::Exception *CORBA::ORB::InvalidName::_alloc ()
 CORBA::Exception *
 CORBA::ORB::InvalidName::_tao_duplicate () const
 {
-  CORBA::Exception *result = nullptr;
+  CORBA::Exception *result {};
   ACE_NEW_RETURN (
       result,
       ::CORBA::ORB::InvalidName (*this),
@@ -1124,7 +1124,7 @@ namespace TAO
       // big as the default repository
       if  (ACE_OS::strcasecmp (arg, ACE_TEXT("LOCAL")) == 0)
         {
-          ACE_Service_Gestalt* gestalt = nullptr;
+          ACE_Service_Gestalt* gestalt {};
           ACE_NEW_THROW_EX (gestalt,
                             ACE_Service_Gestalt
                             (ACE_Service_Gestalt::MAX_SERVICES / 4, true),
@@ -1277,7 +1277,7 @@ CORBA::ORB_init (int &argc, ACE_TCHAR *argv[], char const *orbid)
 
   // An ORB corresponding to the desired ORBid doesn't exist so create
   // a new one.
-  TAO_ORB_Core * tmp = nullptr;
+  TAO_ORB_Core * tmp {};
   ACE_NEW_THROW_EX (tmp,
                     TAO_ORB_Core (ACE_TEXT_ALWAYS_CHAR(orbid_string.c_str ()),
                       gestalt),
@@ -1437,7 +1437,7 @@ CORBA::ORB::object_to_string (CORBA::Object_ptr obj)
       // return that string.
       size_t const total_len = cdr.total_length ();
 
-      char *cp = nullptr;
+      char *cp {};
       ACE_ALLOCATOR_RETURN (cp,
                             CORBA::string_alloc (
                               sizeof ior_prefix

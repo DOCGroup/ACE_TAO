@@ -38,7 +38,7 @@ ACE_Asynch_Connector<HANDLER>::open (bool pass_addresses,
   // Initialize the ACE_Asynch_Connect
   if (this->asynch_connect_.open (*this,
                                   ACE_INVALID_HANDLE,
-                                  0,
+                                  nullptr,
                                   this->proactor ()) == -1)
     ACELIB_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("%p\n"),
@@ -112,12 +112,12 @@ ACE_Asynch_Connector<HANDLER>::handle_connect (ACE_Asynch_Connect::Result const 
       error = true;
     }
 
-  HANDLER *new_handler = nullptr;
+  HANDLER *new_handler {};
   if (!error)
     {
       // The Template method
       new_handler = this->make_handler ();
-      if (new_handler == 0)
+      if (new_handler == nullptr)
         {
           error = true;
           ACELIB_ERROR ((LM_ERROR,
@@ -226,8 +226,8 @@ template <class HANDLER> HANDLER *
 ACE_Asynch_Connector<HANDLER>::make_handler ()
 {
   // Default behavior
-  HANDLER *handler = nullptr;
-  ACE_NEW_RETURN (handler, HANDLER, 0);
+  HANDLER *handler {};
+  ACE_NEW_RETURN (handler, HANDLER, nullptr);
   return handler;
 }
 

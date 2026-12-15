@@ -14,7 +14,7 @@
 #if defined (ACE_HAS_MSG) && !defined (ACE_LACKS_UNIX_DOMAIN_SOCKETS) && \
   !defined (ACE_DISABLE_TEMPNAM)
 // Name of the program.
-static ACE_TCHAR *program_name;
+static ACE_TCHAR *program_name {};
 
 // Name of rendezvous point.
 static ACE_TCHAR const *rendezvous_codgram = ACE_TEXT ("/tmp/foo_codgram");

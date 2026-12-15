@@ -93,7 +93,7 @@ namespace ACE_RMCast
 
     // Start IN stack from top to bottom.
     //
-    in_start (0);
+    in_start (nullptr);
     fragment_->in_start (this);
     reassemble_->in_start (fragment_.get ());
     acknowledge_->in_start (reassemble_.get ());
@@ -103,7 +103,7 @@ namespace ACE_RMCast
 
     // Start OUT stack from bottom up.
     //
-    link_->out_start (0);
+    link_->out_start (nullptr);
     flow_->out_start (link_.get ());
     retransmit_->out_start (flow_.get ());
     acknowledge_->out_start (retransmit_.get ());
@@ -207,7 +207,7 @@ namespace ACE_RMCast
       if (from)
         *from = static_cast<From const*> (m->find (From::id))->address ();
 
-      if (m->find (NoData::id) != 0)
+      if (m->find (NoData::id) != nullptr)
         {
           errno = ENOENT;
           return -1;
@@ -259,7 +259,7 @@ namespace ACE_RMCast
       if (queue_.enqueue_head (m) == -1)
         ACE_OS::abort ();
 
-      if (m->find (NoData::id) != 0)
+      if (m->find (NoData::id) != nullptr)
         {
           errno = ENOENT;
           return -1;
@@ -283,7 +283,7 @@ namespace ACE_RMCast
 
   void Socket_Impl::recv (Message_ptr m)
     {
-      if (m->find (Data::id) != 0 || m->find (NoData::id) != 0)
+      if (m->find (Data::id) != nullptr || m->find (NoData::id) != nullptr)
         {
           if (!loop_)
             {
@@ -345,17 +345,17 @@ namespace ACE_RMCast
 
   ssize_t Socket::recv (void* buf, size_t s)
     {
-      return impl_->recv_ (buf, s, 0, 0);
+      return impl_->recv_ (buf, s, nullptr, nullptr);
     }
 
   ssize_t Socket::recv (void* buf, size_t s, ACE_INET_Addr& from)
     {
-      return impl_->recv_ (buf, s, 0, &from);
+      return impl_->recv_ (buf, s, nullptr, &from);
     }
 
   ssize_t Socket::recv (void* buf, size_t s, ACE_Time_Value const& timeout)
     {
-      return impl_->recv_ (buf, s, &timeout, 0);
+      return impl_->recv_ (buf, s, &timeout, nullptr);
     }
 
   ssize_t Socket::recv (void* buf,
@@ -369,7 +369,7 @@ namespace ACE_RMCast
   ssize_t Socket::
     size ()
     {
-      return impl_->size_ (0);
+      return impl_->size_ (nullptr);
     }
 
   ssize_t Socket::

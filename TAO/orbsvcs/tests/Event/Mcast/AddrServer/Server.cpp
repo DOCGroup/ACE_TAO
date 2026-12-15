@@ -19,11 +19,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       char const *address6 = "FF01::ABCD";
       u_short port = 12345;
 
-      for (int i = 0; argv[i] != 0; i++)
+      for (int i = 0; argv[i] != nullptr; i++)
         {
           if (ACE_OS::strcasecmp (argv[i], ACE_TEXT ("-o")) == 0)
             {
-              if (argv[i+1] != 0)
+              if (argv[i+1] != nullptr)
                 ior_file_name = argv[++i];
             }
 

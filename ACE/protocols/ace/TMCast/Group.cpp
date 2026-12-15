@@ -93,7 +93,7 @@ namespace ACE_TMCast
         in_control_.push (MessagePtr (new Terminate));
       }
 
-      if (ACE_OS::thr_join (thread_, 0) != 0) ACE_OS::abort ();
+      if (ACE_OS::thr_join (thread_, nullptr) != 0) ACE_OS::abort ();
 
       // cerr << "Scheduler is down." << endl;
     }

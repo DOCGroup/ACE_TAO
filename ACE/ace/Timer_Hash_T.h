@@ -98,7 +98,7 @@ public:
 
 private:
   /// Timer Queue to do the calling up to
-  ACE_Timer_Queue_T<TYPE, FUNCTOR, ACE_LOCK> *timer_hash_;
+  ACE_Timer_Queue_T<TYPE, FUNCTOR, ACE_LOCK> *timer_hash_ {};
 };
 
 /**
@@ -139,7 +139,7 @@ protected:
   size_t position_;
 
   /// Current iterator used on <position>'s bucket
-  ACE_Timer_Queue_Iterator_T<TYPE> *iter_;
+  ACE_Timer_Queue_Iterator_T<TYPE> *iter_ {};
 };
 
 /**
@@ -300,7 +300,7 @@ private:
   size_t size_;
 
   /// Table of BUCKETS
-  BUCKET **table_;
+  BUCKET **table_ {};
 
   /// Keeps track of the size of table_
   size_t table_size_;
@@ -312,7 +312,7 @@ private:
   size_t earliest_position_;
 
   /// Iterator used to expire timers.
-  HASH_ITERATOR *iterator_;
+  HASH_ITERATOR *iterator_ {};
 
 #if defined (ACE_WIN64)
   /// Part of a hack... see comments in schedule().

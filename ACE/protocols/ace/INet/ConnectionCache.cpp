@@ -300,7 +300,7 @@ namespace ACE
               cacheval.state () == ConnectionCacheValue::CST_BUSY)
           {
             connection_type* conn = cacheval.connection ();
-            cacheval.connection (0);
+            cacheval.connection (nullptr);
             cacheval.state (ConnectionCacheValue::CST_CLOSED);
             if (this->set_connection (key, cacheval))
               {
@@ -350,7 +350,7 @@ namespace ACE
             if ((*iter).int_id_.state () != ConnectionCacheValue::CST_CLOSED)
               {
                 connection_type* conn = (*iter).int_id_.connection ();
-                (*iter).int_id_.connection (0);
+                (*iter).int_id_.connection (nullptr);
                 (*iter).int_id_.state (ConnectionCacheValue::CST_CLOSED);
                 delete conn;
               }

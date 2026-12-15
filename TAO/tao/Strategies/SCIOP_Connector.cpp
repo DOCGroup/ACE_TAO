@@ -27,7 +27,7 @@ TAO_SCIOP_Connector::~TAO_SCIOP_Connector () = default;
 TAO_SCIOP_Connector::TAO_SCIOP_Connector ()
   : TAO_Connector (TAO_TAG_SCIOP_PROFILE),
     connect_strategy_ (),
-    base_connector_ (0)
+    base_connector_ (nullptr)
 {
 }
 
@@ -46,7 +46,7 @@ TAO_SCIOP_Connector::open (TAO_ORB_Core *orb_core)
     return -1;
 
   /// Our connect creation strategy
-  TAO_SCIOP_CONNECT_CREATION_STRATEGY *connect_creation_strategy = nullptr;
+  TAO_SCIOP_CONNECT_CREATION_STRATEGY *connect_creation_strategy {};
 
   ACE_NEW_RETURN (connect_creation_strategy,
                   TAO_SCIOP_CONNECT_CREATION_STRATEGY
@@ -55,7 +55,7 @@ TAO_SCIOP_Connector::open (TAO_ORB_Core *orb_core)
                   -1);
 
   /// Our activation strategy
-  TAO_SCIOP_CONNECT_CONCURRENCY_STRATEGY *concurrency_strategy = nullptr;
+  TAO_SCIOP_CONNECT_CONCURRENCY_STRATEGY *concurrency_strategy {};
 
   ACE_NEW_RETURN (concurrency_strategy,
                   TAO_SCIOP_CONNECT_CONCURRENCY_STRATEGY (orb_core),
@@ -114,7 +114,7 @@ TAO_SCIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *r,
 {
   TAO_Endpoint *tao_endpoint = desc.endpoint ();
 
-  TAO_Transport *transport = nullptr;
+  TAO_Transport *transport {};
 
   // @@ ATL folks, is this while loop needed?
   // TAO_Default_Endpoint_Selector has this code already, i.e., the
@@ -164,13 +164,13 @@ TAO_SCIOP_Connector::make_connection_i (TAO::Profile_Transport_Resolver *r,
   // polling the reactor for connection completion. However, the side-effect
   // was to cause the connection to timeout immediately.
 
-  TAO_SCIOP_Connection_Handler *svc_handler = nullptr;
+  TAO_SCIOP_Connection_Handler *svc_handler {};
 
   // Connect.
   ACE_Multihomed_INET_Addr multihomed;
   if (multihomed.set(remote_address.get_port_number(),
                      remote_address.get_ip_address()))
-    return 0;
+    return nullptr;
 
   ACE_Multihomed_INET_Addr local_address;
 
@@ -231,7 +231,7 @@ TAO_SCIOP_Connector::make_connection_i (TAO::Profile_Transport_Resolver *r,
                       ACE_TEXT("errno")));
         }
 
-      return 0;
+      return nullptr;
     }
 
   TAO_Leader_Follower &leader_follower = this->orb_core ()->leader_follower ();
@@ -244,7 +244,7 @@ TAO_SCIOP_Connector::make_connection_i (TAO::Profile_Transport_Resolver *r,
   if (svc_handler->error_detected (leader_follower))
     {
       svc_handler->cancel_pending_connection ();
-      return 0;
+      return nullptr;
     }
 
   // At this point, the connection has be successfully connected.
@@ -275,14 +275,14 @@ TAO_SCIOP_Connector::make_connection_i (TAO::Profile_Transport_Resolver *r,
                       "could not add the new connection to cache\n"));
         }
 
-      return 0;
+      return nullptr;
     }
 
   if (svc_handler->error_detected (leader_follower))
     {
       svc_handler->cancel_pending_connection ();
       transport->purge_entry();
-      return 0;
+      return nullptr;
     }
 
   if (transport->is_connected () &&
@@ -314,10 +314,10 @@ TAO_SCIOP_Connector::make_connection_i (TAO::Profile_Transport_Resolver *r,
 TAO_Profile *
 TAO_SCIOP_Connector::create_profile (TAO_InputCDR& cdr)
 {
-  TAO_Profile *pfile = nullptr;
+  TAO_Profile *pfile {};
   ACE_NEW_RETURN (pfile,
                   TAO_SCIOP_Profile (this->orb_core ()),
-                  0);
+                  nullptr);
 
   int const r = pfile->decode (cdr);
   if (r == -1)
@@ -337,7 +337,7 @@ TAO_SCIOP_Connector::make_profile ()
   // or:
   //    host:port/object_key
 
-  TAO_Profile *profile = nullptr;
+  TAO_Profile *profile {};
   ACE_NEW_THROW_EX (profile,
                     TAO_SCIOP_Profile (this->orb_core ()),
                     CORBA::NO_MEMORY (
@@ -386,12 +386,12 @@ TAO_SCIOP_Endpoint *
 TAO_SCIOP_Connector::remote_endpoint (TAO_Endpoint *endpoint)
 {
   if (endpoint->tag () != TAO_TAG_SCIOP_PROFILE)
-    return 0;
+    return nullptr;
 
   TAO_SCIOP_Endpoint *sciop_endpoint =
     dynamic_cast<TAO_SCIOP_Endpoint *> (endpoint );
   if (sciop_endpoint == nullptr)
-    return 0;
+    return nullptr;
 
   return sciop_endpoint;
 }

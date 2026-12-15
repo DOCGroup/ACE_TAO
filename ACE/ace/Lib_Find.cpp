@@ -173,7 +173,7 @@ ACE::ldfind (ACE_TCHAR const* filename,
       else
         {
 #if defined (ACE_WIN32)
-          ACE_TCHAR *file_component = nullptr;
+          ACE_TCHAR *file_component {};
           DWORD pathlen =
             ACE_TEXT_SearchPath (0,
                                  searchfilename,
@@ -208,7 +208,7 @@ ACE::ldfind (ACE_TCHAR const* filename,
           else if (pathlen > 0)
             return 0;
 #else
-          ACE_TCHAR *ld_path = nullptr;
+          ACE_TCHAR *ld_path {};
 #  if defined ACE_DEFAULT_LD_SEARCH_PATH
           ld_path = const_cast<ACE_TCHAR*> (ACE_DEFAULT_LD_SEARCH_PATH);
 #  else
@@ -241,7 +241,7 @@ ACE::ldfind (ACE_TCHAR const* filename,
 
               // Look at each dynamic lib directory in the search path.
 
-              ACE_TCHAR *nextholder = nullptr;
+              ACE_TCHAR *nextholder {};
               ACE_TCHAR const *path_entry =
                 ACE::strsplit_r (ld_path,
                                  ACE_LD_SEARCH_PATH_SEPARATOR_STR,
@@ -352,7 +352,7 @@ ACE::ldname (ACE_TCHAR const *entry_point)
   ACE_TCHAR *new_name;
   ACE_NEW_RETURN (new_name,
                   ACE_TCHAR[size],
-                  0);
+                  nullptr);
 
   ACE_OS::strcpy (new_name, ACE_TEXT ("_"));
   ACE_OS::strcat (new_name, entry_point);
@@ -367,7 +367,7 @@ ACE::ldname (ACE_TCHAR const *entry_point)
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_ALLOCATOR_RETURN (new_name,
                         static_cast<ACE_TCHAR *>(ACE_Allocator::instance()->malloc(sizeof(ACE_TCHAR) * size)),
-                        0);
+                        nullptr);
 #else
   ACE_NEW_RETURN (new_name,
                   ACE_TCHAR[size],
@@ -488,7 +488,7 @@ ACE::strsplit_r (char *str,
                  char const *token,
                  char *&next_start)
 {
-  char *result = nullptr;
+  char *result {};
 
   if (str != nullptr)
     next_start = str;
@@ -522,7 +522,7 @@ ACE::strsplit_r (wchar_t *str,
                  const wchar_t *token,
                  wchar_t *&next_start)
 {
-  wchar_t *result = nullptr;
+  wchar_t *result {};
 
   if (str != nullptr)
     next_start = str;

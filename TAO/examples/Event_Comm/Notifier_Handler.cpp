@@ -4,12 +4,12 @@
 int
 Notifier_Handler::close ()
 {
-  if (this->notifier_ != 0)
+  if (this->notifier_ != nullptr)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "closing down Notifier_Handler\n"));
       CORBA::release (this->notifier_);
-      this->notifier_ = 0;
+      this->notifier_ = nullptr;
     }
 
   // shutdown the ORB.

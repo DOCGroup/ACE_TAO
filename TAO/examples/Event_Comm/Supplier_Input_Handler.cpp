@@ -90,7 +90,7 @@ Supplier_Input_Handler::handle_input (ACE_HANDLE)
   else
     {
       Event_Comm::Notifier *notifier = this->notifier_->notifier ();
-      ACE_ASSERT (notifier != 0);
+      ACE_ASSERT (notifier != nullptr);
 
       // Use the notifier to notify Consumers.
       try
