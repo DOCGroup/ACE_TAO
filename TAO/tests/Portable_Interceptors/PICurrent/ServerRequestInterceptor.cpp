@@ -1,4 +1,5 @@
 #include "ServerRequestInterceptor.h"
+#include <cstring>
 #include "tao/CORBA_String.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_string.h"
@@ -28,7 +29,7 @@ ServerRequestInterceptor::receive_request_service_contexts (
 {
   CORBA::String_var op = ri->operation ();
 
-  if (ACE_OS::strcmp (op.in (), "invoke_me") != 0)
+  if (std::strcmp (op.in (), "invoke_me") != 0)
     return; // Don't mess with PICurrent if not invoking test method.
 
   try
@@ -111,7 +112,7 @@ ServerRequestInterceptor::send_reply (
 {
   CORBA::String_var op = ri->operation ();
 
-  if (ACE_OS::strcmp (op.in (), "invoke_me") != 0)
+  if (std::strcmp (op.in (), "invoke_me") != 0)
     return; // Don't mess with PICurrent if not invoking test method.
 
   try
@@ -164,7 +165,7 @@ ServerRequestInterceptor::send_reply (
 
       char const *str2 = 0;
       if (!(data2.in () >>= str2)
-          || ACE_OS::strcmp (str, str2) != 0)
+          || std::strcmp (str, str2) != 0)
         {
           ACE_ERROR ((LM_ERROR,
                       "(%P|%t) ERROR: RSC was modified after "

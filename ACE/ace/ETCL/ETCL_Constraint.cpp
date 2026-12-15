@@ -1,4 +1,5 @@
 #include "ace/ACE.h"
+#include <cstring>
 
 #include "ace/ETCL/ETCL_Constraint.h"
 #include "ace/ETCL/ETCL_Constraint_Visitor.h"
@@ -170,7 +171,7 @@ ETCL_Literal_Constraint::operator== (ETCL_Literal_Constraint const & rhs)
   switch (widest_type)
     {
     case ACE_ETCL_STRING:
-      return_value = (ACE_OS::strcmp ((char const*) *this, (char const*) rhs) == 0);
+      return_value = (std::strcmp ((char const*) *this, (char const*) rhs) == 0);
       break;
     case ACE_ETCL_DOUBLE:
       return_value = ACE::is_equal ((ACE_CDR::Double) *this, (ACE_CDR::Double) rhs);
@@ -201,7 +202,7 @@ ETCL_Literal_Constraint::operator< (ETCL_Literal_Constraint const & rhs)
   switch (widest_type)
     {
     case ACE_ETCL_STRING:
-      return_value = (ACE_OS::strcmp ((char const*) *this, (char const*) rhs) < 0);
+      return_value = (std::strcmp ((char const*) *this, (char const*) rhs) < 0);
       break;
     case ACE_ETCL_DOUBLE:
       return_value = (ACE_CDR::Double) *this < (ACE_CDR::Double) rhs;
@@ -232,7 +233,7 @@ ETCL_Literal_Constraint::operator> (ETCL_Literal_Constraint const & rhs)
   switch (widest_type)
     {
     case ACE_ETCL_STRING:
-      return_value = (ACE_OS::strcmp ((char const*) *this, (char const*) rhs) > 0);
+      return_value = (std::strcmp ((char const*) *this, (char const*) rhs) > 0);
       break;
     case ACE_ETCL_DOUBLE:
       return_value = (ACE_CDR::Double) *this > (ACE_CDR::Double) rhs;

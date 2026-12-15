@@ -1,4 +1,5 @@
 #include "Database_i.h"
+#include <cstring>
 
 #include "tao/DynamicInterface/Server_Request.h"
 
@@ -50,8 +51,7 @@ DatabaseImpl::Entry::invoke (CORBA::ServerRequest_ptr request)
   char const *operation =
     request->operation ();
 
-  if (ACE_OS::strcmp (operation,
-                      "_is_a") == 0)
+  if (std::strcmp (operation, "_is_a") == 0)
     {
       this->is_a (request);
     }
@@ -84,9 +84,9 @@ DatabaseImpl::Entry::is_a (CORBA::ServerRequest_ptr request)
     CORBA::_tc_Object->id ();
 
   CORBA::Boolean result;
-  if (ACE_OS::strcmp (value, "IDL:Database/Employee:1.0") == 0
-      || ACE_OS::strcmp (value, "IDL:Database/Entry:1.0") == 0
-      || ACE_OS::strcmp (value, object_id) == 0)
+  if (std::strcmp (value, "IDL:Database/Employee:1.0") == 0
+      || std::strcmp (value, "IDL:Database/Entry:1.0") == 0
+      || std::strcmp (value, object_id) == 0)
     result = 1;
   else
     result = 0;
@@ -131,7 +131,7 @@ DatabaseImpl::Agent::create_entry (char const *key,
                                    Database::NVPairSequence const &initial_attributes)
 {
   // Create a new entry in the database:
-  if (ACE_OS::strcmp (entry_type, "Employee") != 0
+  if (std::strcmp (entry_type, "Employee") != 0
       || initial_attributes.length () != 2)
     throw Database::Unknown_Type ();
 
@@ -143,8 +143,8 @@ DatabaseImpl::Agent::create_entry (char const *key,
   Database::NamedValue const &second =
     initial_attributes[1];
 
-  if (ACE_OS::strcmp (first.name.in (), "name") != 0
-      || ACE_OS::strcmp (second.name.in (), "id") != 0)
+  if (std::strcmp (first.name.in (), "name") != 0
+      || std::strcmp (second.name.in (), "id") != 0)
     throw Database::Unknown_Type ();
 
   first.value >>= name;
@@ -188,8 +188,7 @@ Database::Entry_ptr
 DatabaseImpl::Agent::find_entry (char const *key,
                                  char const *entry_type)
 {
-  if (ACE_OS::strcmp (entry_type,
-                      "Employee") != 0)
+  if (std::strcmp (entry_type, "Employee") != 0)
     throw Database::Unknown_Type ();
 
   void *temp = 0;
@@ -233,7 +232,7 @@ void
 DatabaseImpl::Agent::destroy_entry (char const *key,
                                     char const *entry_type)
 {
-  if (ACE_OS::strcmp (entry_type, "Employee") != 0)
+  if (std::strcmp (entry_type, "Employee") != 0)
     throw Database::Unknown_Type ();
 
   void *temp = 0;

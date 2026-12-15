@@ -1,4 +1,5 @@
 #include "Server_Request_Interceptor.h"
+#include <cstring>
 
 CORBA::Boolean receive_request_service_contexts_called = 0;
 CORBA::Boolean receive_request_called = 0;
@@ -30,7 +31,7 @@ Server_Request_Interceptor::receive_request_service_contexts (
 {
   CORBA::String_var op = ri->operation ();
 
-  if (ACE_OS::strcmp (op.in (), "shutdown") != 0)
+  if (std::strcmp (op.in (), "shutdown") != 0)
     {
       if (::receive_request_service_contexts_called != 0)
         {
@@ -47,7 +48,7 @@ Server_Request_Interceptor::receive_request (
 {
   CORBA::String_var op = ri->operation ();
 
-  if (ACE_OS::strcmp (op.in (), "shutdown") != 0)
+  if (std::strcmp (op.in (), "shutdown") != 0)
     {
       if (::receive_request_called != 0)
         {
@@ -64,7 +65,7 @@ Server_Request_Interceptor::send_reply (
 {
   CORBA::String_var op = ri->operation ();
 
-  if (ACE_OS::strcmp (op.in (), "shutdown") != 0)
+  if (std::strcmp (op.in (), "shutdown") != 0)
     {
       if (::ending_interception_point_called != 0)
         {
@@ -81,7 +82,7 @@ Server_Request_Interceptor::send_exception (
 {
   CORBA::String_var op = ri->operation ();
 
-  if (ACE_OS::strcmp (op.in (), "shutdown") != 0)
+  if (std::strcmp (op.in (), "shutdown") != 0)
     {
       if (::ending_interception_point_called != 0)
         {
@@ -98,7 +99,7 @@ Server_Request_Interceptor::send_other (
 {
   CORBA::String_var op = ri->operation ();
 
-  if (ACE_OS::strcmp (op.in (), "shutdown") != 0)
+  if (std::strcmp (op.in (), "shutdown") != 0)
     {
       if (::ending_interception_point_called != 0)
         {

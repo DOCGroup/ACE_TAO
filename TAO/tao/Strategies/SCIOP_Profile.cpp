@@ -1,4 +1,5 @@
 #include "tao/Strategies/SCIOP_Profile.h"
+#include <cstring>
 
 #if TAO_HAS_SCIOP == 1
 
@@ -183,7 +184,7 @@ TAO_SCIOP_Profile::parse_string_i (char const *ior)
 
   this->endpoint_.host_ = tmp._retn ();
 
-  if (ACE_OS::strcmp (this->endpoint_.host_.in (), "") == 0)
+  if (std::strcmp (this->endpoint_.host_.in (), "") == 0)
     {
       ACE_INET_Addr host_addr;
 

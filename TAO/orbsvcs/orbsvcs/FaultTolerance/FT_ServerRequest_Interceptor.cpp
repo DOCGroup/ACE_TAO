@@ -1,4 +1,5 @@
 #include "orbsvcs/FaultTolerance/FT_ServerRequest_Interceptor.h"
+#include <cstring>
 #include "tao/IOPC.h"
 #include "tao/ORB_Constants.h"
 #include "tao/AnyTypeCode/DynamicC.h"
@@ -65,8 +66,7 @@ namespace TAO
     CORBA::String_var op =
       ri->operation ();
 
-    if (ACE_OS::strcmp (op.in (),
-                        "tao_update_object_group") == 0)
+    if (std::strcmp (op.in (), "tao_update_object_group") == 0)
     {
       this->update_iogr (ri);
     }

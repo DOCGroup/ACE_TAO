@@ -5,6 +5,7 @@
  */
 
 #include "helper.h"
+#include <cstring>
 #include "bd_string.h"
 
 //               Test_Bounded_String
@@ -127,8 +128,8 @@ Test_Bounded_String::check_validity ()
 {
   CORBA::ULong len = ACE_OS::strlen (this->in_);
 
-  if (!ACE_OS::strcmp (this->in_, this->out_) &&
-      !ACE_OS::strcmp (this->in_, this->ret_) &&
+  if (!std::strcmp (this->in_, this->out_) &&
+      !std::strcmp (this->in_, this->ret_) &&
       ACE_OS::strlen (this->inout_) == 2*len &&
       !ACE_OS::strncmp (this->in_, this->inout_, len) &&
       !ACE_OS::strncmp (this->in_, &this->inout_[len], len))

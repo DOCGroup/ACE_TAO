@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Notify/MonitorControlExt/MonitorEventChannel.h"
 
@@ -216,7 +217,7 @@ public:
 
   bool execute (char const* command) override
   {
-    if (ACE_OS::strcmp (command, TAO_NS_CONTROL_SHUTDOWN) == 0)
+    if (std::strcmp (command, TAO_NS_CONTROL_SHUTDOWN) == 0)
       {
         this->ec_->destroy ();
       }
@@ -252,7 +253,7 @@ public:
 
     if (this->is_supplier_)
       {
-        if (ACE_OS::strcmp (command, TAO_NS_CONTROL_REMOVE_SUPPLIER) == 0)
+        if (std::strcmp (command, TAO_NS_CONTROL_REMOVE_SUPPLIER) == 0)
           {
             status = this->ec_->destroy_supplier (this->id_);
           }
@@ -264,7 +265,7 @@ public:
       }
     else
       {
-        if (ACE_OS::strcmp (command, TAO_NS_CONTROL_REMOVE_CONSUMER) == 0)
+        if (std::strcmp (command, TAO_NS_CONTROL_REMOVE_CONSUMER) == 0)
           {
             status = this->ec_->destroy_consumer (this->id_);
           }

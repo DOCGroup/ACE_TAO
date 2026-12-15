@@ -1,4 +1,5 @@
 #include "tao/DynamicAny/DynValue_i.h"
+#include <cstring>
 #include "tao/DynamicAny/DynAnyFactory.h"
 #include "tao/DynamicAny/DynAnyUtils_T.h"
 
@@ -562,7 +563,7 @@ TAO_DynValue_i::insert_val (CORBA::ValueBase *value)
       // have only a static _downcast() method, which
       // can't be used here, so if the repo ids don't
       // match, we're hosed.
-      if (ACE_OS::strcmp (value_id, my_id))
+      if (std::strcmp (value_id, my_id))
         {
           throw DynamicAny::DynAny::TypeMismatch ();
         }
@@ -1079,7 +1080,7 @@ TAO_DynValue_i::from_inputCDR (TAO_InputCDR &strm)
   for (i= 0u; i < num_ids; ++i)
     {
       // Does the current id match our DynValue id?
-      if (!strcmp (our_id, ids[i].c_str ()))
+      if (!std::strcmp (our_id, ids[i].c_str ()))
         {
           break; // Found a match, we have our answer
         }

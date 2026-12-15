@@ -1,5 +1,6 @@
 
 #include "Stock_Factory_i.h"
+#include <cstring>
 
 #include <iostream>
 
@@ -29,9 +30,9 @@ Quoter::Stock_ptr
 Quoter_Stock_Factory_i::get_stock (char const *symbol)
 {
   try {
-    if (ACE_OS::strcmp (symbol, "RHAT") == 0) {
+    if (std::strcmp (symbol, "RHAT") == 0) {
       return Quoter::Stock::_duplicate (ref1_.in ());
-    } else if (ACE_OS::strcmp (symbol, "MSFT") == 0) {
+    } else if (std::strcmp (symbol, "MSFT") == 0) {
       return Quoter::Stock::_duplicate (ref2_.in ());
     }
   } catch (CORBA::Exception const & e) {

@@ -1,4 +1,5 @@
 #include "ace/OS_NS_arpa_inet.h"
+#include <cstring>
 
 #if !defined (ACE_HAS_INLINED_OSCALLS)
 # include "ace/OS_NS_arpa_inet.inl"
@@ -77,7 +78,7 @@ ACE_OS::inet_aton (char const *host_name, struct in_addr *addr)
 
   if (ip_addr == INADDR_NONE
       // Broadcast addresses are weird...
-      && ACE_OS::strcmp (host_name, "255.255.255.255") != 0)
+      && std::strcmp (host_name, "255.255.255.255") != 0)
     return 0;
   else if (addr == 0)
     return 0;
