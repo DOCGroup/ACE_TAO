@@ -107,7 +107,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_OS::fclose (output_file);
 
       poa_manager->activate ();
-
       Sleeper sleeper (orb.in ());
 
       ACE_Time_Value interval(0, 500000);
@@ -117,11 +116,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // ACE_Time_Value run_time(600, 0);
       // orb->run (run_time);
       orb->run ();
-
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - event loop finished\n"));
-
       root_poa->destroy (true, true);
-
       orb->destroy ();
     }
   catch (CORBA::Exception const& ex)

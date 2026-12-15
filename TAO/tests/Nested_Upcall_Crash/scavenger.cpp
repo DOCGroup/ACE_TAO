@@ -37,9 +37,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       policies[0] =
         orb->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE,
                             scope_as_any);
-
       policy_current->set_policy_overrides (policies, CORBA::ADD_OVERRIDE);
-
       policies[0]->destroy ();
 
       if (parse_args (argc, argv) != 0)

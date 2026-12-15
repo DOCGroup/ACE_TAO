@@ -37,7 +37,6 @@ public:
 
         cpu_monitor->remove_ref ();
       }
-
     return 0;
   }
 };
@@ -48,7 +47,6 @@ int
 ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
 {
 #if defined (ACE_HAS_MONITOR_FRAMEWORK) && (ACE_HAS_MONITOR_FRAMEWORK == 1)
-
   /// The Admin class will own the reactor and destroy it. We are
   /// passing a vanilla reactor to show how it works, but in real
   /// life it could be some specialized reactor.

@@ -22,7 +22,6 @@ Factory::create_object (
                     Simple (this->id_),
                     CORBA::NO_MEMORY ());
 
-
   PortableServer::ServantBase_var safe_servant = servant;
 
   CORBA::ULong tmp_fcid = 0;
@@ -94,5 +93,3 @@ Factory::get_object () const
 {
   return this->obj_.in ();
 }
-
-

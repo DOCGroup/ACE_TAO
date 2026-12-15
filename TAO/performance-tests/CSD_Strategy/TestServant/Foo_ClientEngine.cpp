@@ -65,7 +65,6 @@ Foo_ClientEngine::execute(unsigned num_loops)
   return success;
 }
 
-
 void
 Foo_ClientEngine::expected_results(Foo_Statistics& stats)
 {

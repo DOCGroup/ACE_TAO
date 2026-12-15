@@ -1,5 +1,3 @@
-
-
 #ifndef OCTET_CLS_
 #define OCTET_CLS_
 /**

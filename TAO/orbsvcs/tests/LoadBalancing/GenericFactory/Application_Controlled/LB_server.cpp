@@ -111,7 +111,6 @@ LB_server::start_orb_and_poa ()
 
       PortableServer::POAManager_var poa_manager =
         this->root_poa_->the_POAManager ();
-
       poa_manager->activate ();
 
       CORBA::Object_var obj =

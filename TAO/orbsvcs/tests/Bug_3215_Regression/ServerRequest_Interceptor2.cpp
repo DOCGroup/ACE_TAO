@@ -77,7 +77,6 @@ TAO249_ServerRequest_Interceptor2::receive_request (
   cdr.reset_byte_order (static_cast <int>(byte_order));
 
   FT::FTRequestServiceContext ftrsc;
-
   if ((cdr >> ftrsc) == 0)
     throw CORBA::BAD_PARAM (CORBA::OMGVMCID | 28,
                              CORBA::COMPLETED_NO);

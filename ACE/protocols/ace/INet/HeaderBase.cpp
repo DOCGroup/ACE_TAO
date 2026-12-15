@@ -7,7 +7,6 @@
 
 #include "ace/INet/INet_Log.h"
 
-
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace ACE
@@ -113,7 +112,6 @@ namespace ACE
           }
         return true;
       }
-
 
     void HeaderBase::set (ACE_CString const& name, ACE_CString const& value)
       {

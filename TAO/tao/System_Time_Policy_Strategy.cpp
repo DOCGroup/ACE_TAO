@@ -1,5 +1,4 @@
 #include "tao/System_Time_Policy_Strategy.h"
-
 #include "ace/Timer_Heap_T.h"
 #include "ace/Event_Handler_Handle_Timeout_Upcall.h"
 
@@ -36,7 +35,6 @@ ACE_Dynamic_Time_Policy_Base * TAO_System_Time_Policy_Strategy::get_time_policy 
 {
   return &time_policy_;
 }
-
 
 ACE_STATIC_SVC_DEFINE (TAO_System_Time_Policy_Strategy,
                        ACE_TEXT ("TAO_SYSTEM_TIME_POLICY"),

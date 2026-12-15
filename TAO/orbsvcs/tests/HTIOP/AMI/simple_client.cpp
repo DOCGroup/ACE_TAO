@@ -14,7 +14,6 @@
 #include "ami_testC.h"
 #include "ami_testS.h"
 
-
 ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 int niterations = 5;
 int shutdown_flag = 0;
@@ -98,7 +97,6 @@ public:
         }
     };
 
-
   void get_yadda (CORBA::Long result) override
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -129,7 +127,6 @@ int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
   ACE_START_TEST (ACE_TEXT ("HTIOP_AMI_simple_client"));
-
 
   try
     {
@@ -225,7 +222,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       //while (orb->work_pending())
       //  orb->perform_work ();
-
 
       CORBA::Long number = ami_test_var->foo (l,
                                               l,

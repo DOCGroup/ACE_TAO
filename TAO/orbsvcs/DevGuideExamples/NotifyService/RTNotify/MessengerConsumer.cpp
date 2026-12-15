@@ -3,7 +3,6 @@
 #include "orbsvcs/CosNamingC.h"
 #include "orbsvcs/NotifyExtC.h"
 #include "tao/RTCORBA/RTCORBA.h"
-
 #include "StructuredEventConsumer_i.h"
 #include "Priorities.h"
 #include <iostream>
@@ -116,7 +115,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_policy_list[1] = lanes_policy;
 
       PortableServer::POAManager_var poa_manager = poa->the_POAManager ();
-
       PortableServer::POA_var rt_poa = poa->create_POA ("RT POA",
               poa_manager.in (),
               poa_policy_list);
@@ -179,10 +177,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CosNotification::EventTypeSeq removed (1);
       added.length (1);
       removed.length (1);
-
       added[0].domain_name = CORBA::string_dup ("OCI_TAO");
       added[0].type_name = CORBA::string_dup ("examples");
-
       removed[0].domain_name = CORBA::string_dup ("*");
       removed[0].type_name = CORBA::string_dup ("*");
 

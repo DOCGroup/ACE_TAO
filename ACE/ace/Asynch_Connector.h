@@ -119,7 +119,6 @@ protected:
   /// This is called when an outstanding accept completes.
   void handle_connect (ACE_Asynch_Connect::Result const &result) override;
 
-
   /// This parses the address from read buffer.
   void parse_address (ACE_Asynch_Connect::Result const &result,
                       ACE_INET_Addr &remote_address,

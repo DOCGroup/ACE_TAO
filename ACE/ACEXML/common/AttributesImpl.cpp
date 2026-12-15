@@ -87,7 +87,6 @@ ACEXML_AttributesImpl::removeAttribute (size_t index)
   return 0;
 }
 
-
 int
 ACEXML_AttributesImpl::getIndex (ACEXML_Char const *qName)
 {
@@ -124,7 +123,6 @@ ACEXML_AttributesImpl::getLocalName (size_t index)
   return 0;
 }
 
-
 ACEXML_Char const *
 ACEXML_AttributesImpl::getQName (size_t index)
 {
@@ -140,7 +138,6 @@ ACEXML_AttributesImpl::getType (size_t index)
     return this->attrs_[index].type ();
   return 0;
 }
-
 
 ACEXML_Char const *
 ACEXML_AttributesImpl::getType (ACEXML_Char const *qName)
@@ -164,7 +161,6 @@ ACEXML_AttributesImpl::getType (ACEXML_Char const *uri,
   return 0;
 }
 
-
 ACEXML_Char const *
 ACEXML_AttributesImpl::getURI (size_t index)
 {
@@ -172,7 +168,6 @@ ACEXML_AttributesImpl::getURI (size_t index)
     return this->attrs_[index].uri ();
   return 0;
 }
-
 
 ACEXML_Char const *
 ACEXML_AttributesImpl::getValue (size_t index)
@@ -225,7 +220,6 @@ ACEXML_AttributesImpl::setAttribute (size_t index,
   return -1;
 }
 
-
 int
 ACEXML_AttributesImpl::setLocalName (size_t index,
                                      ACEXML_Char const *localName)
@@ -249,7 +243,6 @@ ACEXML_AttributesImpl::setQName (size_t index,
     }
   return -1;
 }
-
 
 int
 ACEXML_AttributesImpl::setURI (size_t index,

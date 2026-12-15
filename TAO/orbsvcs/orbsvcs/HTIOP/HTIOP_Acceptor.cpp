@@ -627,7 +627,6 @@ TAO::HTIOP::Acceptor::dotted_decimal_address (ACE_INET_Addr &addr,
   return 0;
 }
 
-
 int
 TAO::HTIOP::Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
 {
@@ -801,7 +800,6 @@ TAO::HTIOP::Acceptor::object_key (IOP::TaggedProfile &profile,
 
   return 1;
 }
-
 
 int
 TAO::HTIOP::Acceptor::parse_options (char const *str)

@@ -8,7 +8,6 @@ func ()
   DO_SOMETHING
 }
 
-
 void
 Foo::func ()
 {
@@ -27,19 +26,15 @@ Foo_v::func ()
   DO_SOMETHING
 }
 
-
 void
 Foo_v::v_func ()
 {
   DO_SOMETHING
 }
 
-
 void
 Foo_d_v::v_func ()
 {
   DO_SOMETHING
 }
-
-
 // EOF

@@ -13,8 +13,6 @@
 
 #include "test_config.h"
 
-
-
 #include "ace/FlReactor/FlReactor.h"
 #include "ace/Event_Handler.h"
 #include "ace/Acceptor.h"

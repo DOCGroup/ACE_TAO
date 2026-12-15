@@ -100,7 +100,6 @@ TAO_Offer_Importer::perform_directed_queries ()
     }
 }
 
-
 void
 TAO_Offer_Importer::perform_queries_with_policies (
     TAO_Policy_Creator const& policies

@@ -1853,7 +1853,6 @@ addr_type MacAddress::get_type() const
   return type_mac;
 }
 
-
 unsigned int MacAddress::hashFunction() const
 {
         return ((((address_buffer[0] << 8) + address_buffer[1]) * HASH0LEN)

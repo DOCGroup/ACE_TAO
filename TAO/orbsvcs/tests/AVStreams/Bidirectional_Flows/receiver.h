@@ -60,7 +60,6 @@ public:
   int set_protocol_object (char const *flowname,
                            TAO_AV_Protocol_Object *object) override;
 
-
 private:
   /// Receiver application callback.
   Receiver_Callback callback_;

@@ -233,7 +233,6 @@ Task::svc ()
       CORBA::Boolean allow_borrowing = false;
       RTCORBA::ThreadpoolLanes lanes (1);
       lanes.length (1);
-
       lanes[0].lane_priority = default_thread_priority;
       lanes[0].static_threads = static_threads;
       lanes[0].dynamic_threads = dynamic_threads;
@@ -270,7 +269,6 @@ Task::svc ()
         return result;
 
       this->orb_->run ();
-
       this->orb_->destroy ();
     }
   catch (CORBA::Exception const& ex)

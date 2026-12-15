@@ -9,7 +9,6 @@
 #include "orbsvcs/CosNotifyChannelAdminS.h"
 #include "orbsvcs/CosNotifyCommC.h"
 
-
 struct bug3688_Export TestListener
 :
   public POA_CosNotifyComm::StructuredPushConsumer
@@ -42,6 +41,5 @@ struct bug3688_Export TestListener
 
   std::vector<CORBA::Long> m_receivedData;
 };
-
 
 #endif /* testListener_h */

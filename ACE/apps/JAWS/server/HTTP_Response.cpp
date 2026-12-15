@@ -219,7 +219,6 @@ HTTP_Response::normal_response ()
     }
 }
 
-
 void
 HTTP_Response::cgi_response ()
 {

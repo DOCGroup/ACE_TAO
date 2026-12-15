@@ -127,7 +127,6 @@ static char const * pErrs[] = {
   "SNMP: Unknown error code",                                 // Always last
 };
 
-
 static char const * nErrs[] = {
   // General:
   // 0  SNMP_CLASS_SUCCESS

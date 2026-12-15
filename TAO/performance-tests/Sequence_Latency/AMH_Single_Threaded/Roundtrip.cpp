@@ -49,7 +49,6 @@ Roundtrip::test_char_method (
   //ACE_DEBUG ((LM_DEBUG, "RH completed\n"));
 }
 
-
 void
 Roundtrip::test_longlong_method (
                 Test::AMH_RoundtripResponseHandler_ptr _tao_rh,

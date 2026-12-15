@@ -528,7 +528,6 @@ TAO::Storable_FlatFileStream::operator >> (ACE_INT64 &i)
   return *this;
 }
 
-
 TAO::Storable_Base &
 TAO::Storable_FlatFileStream::operator << (TAO_OutputCDR const & cdr)
 {

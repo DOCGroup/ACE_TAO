@@ -94,7 +94,6 @@ public:
 
   void invoke_primary_interface(CORBA::ServerRequest_ptr request);
 
-
   void init(CORBA::ORB_ptr orb);
 
 private:
@@ -107,6 +106,5 @@ private:
   /// Variable to save the ORB reference passed to the constr.
   CORBA::ORB_ptr orb_;
 };
-
 
 #endif /* IMR_FORWARDER_H */

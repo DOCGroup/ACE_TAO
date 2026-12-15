@@ -39,7 +39,5 @@ public:
  private:
   RTCORBA::Priority corba_priority_;
 };
-
-
 #include /**/ "ace/post.h"
 #endif /* CUSTOM_NETWORK_PRIORITY_MAPPING_H */

@@ -20,13 +20,11 @@ FT_ProxyAdmin_Base::activate(FtRtecEventComm::ObjectId const& oid)
   object_id_ = oid;
 }
 
-
 FtRtecEventComm::ObjectId const&
 FT_ProxyAdmin_Base::object_id() const
 {
   return object_id_;
 }
-
 
 CORBA::Object_var
 FT_ProxyAdmin_Base::reference() const

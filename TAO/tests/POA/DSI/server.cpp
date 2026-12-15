@@ -150,7 +150,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // set the state of the poa_manager to active i.e ready to process requests
       poa_manager->activate ();
       orb->run ();
-
       orb->destroy ();
     }
   catch (CORBA::Exception const& ex)

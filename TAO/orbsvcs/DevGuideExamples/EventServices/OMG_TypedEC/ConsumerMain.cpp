@@ -1,7 +1,5 @@
 // ConsumerMain.cpp
 // Main program for a TypedPushConsumer of Messenger objects.
-
-
 #include "Messenger_i.h"
 #include "Consumer_i.h"
 

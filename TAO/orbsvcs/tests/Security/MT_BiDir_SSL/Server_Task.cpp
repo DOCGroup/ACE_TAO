@@ -1,4 +1,3 @@
-
 #include "Server_Task.h"
 #include "Sender_i.h"
 #include "tao/ORB_Core.h"
@@ -27,9 +26,7 @@ Server_Task::svc ()
   // Wait on the event to ensure that all clients have registered.
   this->event_.wait ();
 
-
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) Start doing some work....\n"));
-
 
   try
     {
@@ -57,7 +54,6 @@ Server_Task::svc ()
                           "(%P|%t) ERROR: We will crash now...\n"));
               ACE_OS::abort ();
             }
-
         }
     }
   catch (CORBA::Exception const& ex)

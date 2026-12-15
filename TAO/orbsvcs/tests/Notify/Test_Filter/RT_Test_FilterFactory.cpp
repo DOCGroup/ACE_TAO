@@ -1,6 +1,4 @@
 #include "RT_Test_FilterFactory.h"
-
-
 #include "RT_Test_Filter.h"
 #include "tao/debug.h"
 #include "ace/OS_NS_string.h"
@@ -42,7 +40,6 @@ TAO_Notify_Tests_RT_Test_FilterFactory::destroy ()
   catch (CORBA::Exception const&)
     {
     }
-
 }
 
 CosNotifyFilter::Filter_ptr

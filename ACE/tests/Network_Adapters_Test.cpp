@@ -527,7 +527,6 @@ Echo_Handler::does_echo_test_successful ()
   return 0;
 }
 
-
 Stop_Handler::Stop_Handler (ACE_Reactor * const reactor)
   : counter_ ((counter_sig) 1)
 {
@@ -730,7 +729,6 @@ Stop_Handler::unregister_handler (ACE_Event_Handler *handler)
 
   return 0;
 }
-
 
 Repeats_Handler::Repeats_Handler ()
   : check_handler_ (nullptr),

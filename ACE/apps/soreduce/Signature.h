@@ -2,7 +2,6 @@
 
 // Author: Phil Mesnier
 
-
 #ifndef _SIGNATURE_H_
 #define _SIGNATURE_H_
 

@@ -136,6 +136,5 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 #include "orbsvcs/FaultTolerance/FT_ClientPolicy_i.inl"
 #endif /* __ACE_INLINE__ */
 
-
 #include /**/ "ace/post.h"
 #endif /* TAO_FT_CLIENTPOLICY_I_H */

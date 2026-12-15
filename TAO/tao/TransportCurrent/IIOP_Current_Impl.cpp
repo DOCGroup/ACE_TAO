@@ -11,7 +11,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-
 namespace TAO
 {
   namespace Transport
@@ -69,7 +68,6 @@ namespace TAO
     {
         throw ::CORBA::NO_IMPLEMENT ();
     }
-
 
     CORBA::Long
     IIOP_Current_Impl::remote_port ()
@@ -138,8 +136,5 @@ namespace TAO
   }
 }
 
-
 TAO_END_VERSIONED_NAMESPACE_DECL
-
-
 #endif /* TAO_HAS_TRANSPORT_CURRENT == 1 */

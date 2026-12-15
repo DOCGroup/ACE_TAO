@@ -90,7 +90,6 @@ Task::Task (RtecEventChannelAdmin::EventChannel_ptr ec,
 {
 }
 
-
 int
 Task::svc ()
 {

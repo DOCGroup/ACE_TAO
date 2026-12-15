@@ -9,7 +9,6 @@
 #include "ace/Read_Buffer.h"
 #include "ace/OS_NS_stdio.h"
 
-
 // The file to save the persistent state to.
 const ACE_TCHAR NESTEA_DATA_FILENAME[] = ACE_TEXT("nestea.dat");
 
@@ -70,7 +69,6 @@ Nestea_Server_i::parse_args ()
   // Indicates successful parsing of command line.
   return 0;
 }
-
 
 // The init() method does quite a few things.
 //
@@ -186,7 +184,6 @@ Nestea_Server_i::init (int argc, ACE_TCHAR** argv)
       ex._tao_print_exception ("Nestea_i::init");
       throw;
     }
-
 
   return 0;
 }

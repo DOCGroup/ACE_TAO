@@ -131,7 +131,6 @@ ST_AMH_Server::~ST_AMH_Server ()
     {
       ex._tao_print_exception ("Exception caught:");
     }
-
 }
 
 int
@@ -228,7 +227,6 @@ ST_AMH_Server::write_ior_to_file (CORBA::String_var ior)
   ACE_OS::fclose (output_file);
   return 0;
 }
-
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])

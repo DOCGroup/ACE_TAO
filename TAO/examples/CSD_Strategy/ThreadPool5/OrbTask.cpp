@@ -13,7 +13,6 @@ OrbTask::OrbTask(CORBA::ORB_ptr orb, unsigned num_threads)
   this->orb_ = CORBA::ORB::_duplicate(orb);
 }
 
-
 int
 OrbTask::open(void*)
 {
@@ -57,7 +56,6 @@ OrbTask::open(void*)
   return 0;
 }
 
-
 int
 OrbTask::svc()
 {
@@ -74,7 +72,6 @@ OrbTask::svc()
 
   return 0;
 }
-
 
 int
 OrbTask::close(u_long)

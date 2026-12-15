@@ -65,9 +65,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       policies[0] =
         orb->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE,
                             scope_as_any);
-
       policy_current->set_policy_overrides (policies, CORBA::ADD_OVERRIDE);
-
       policies[0]->destroy ();
 
       if (parse_args (argc, argv) != 0)
@@ -111,11 +109,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_Time_Value run_time(120, 0);
       orb->run (run_time);
-
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) client - event loop finished\n"));
-
       root_poa->destroy (true, true);
-
       orb->destroy ();
     }
   catch (CORBA::Exception const& ex)

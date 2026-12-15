@@ -10,7 +10,6 @@
 
 /// Implements the Coffee interface.
 class Coffee_i : public POA_Coffee
-
 {
 public:
   /// constructor
@@ -240,7 +239,6 @@ public:
                       Param_Test::Multdim_Array_out) override;
 
   void shutdown () override;
-
 
 private:
   /// Remember out ORB.

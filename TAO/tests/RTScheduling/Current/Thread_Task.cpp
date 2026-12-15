@@ -82,7 +82,6 @@ Thread_Task::activate_task (int thr_count)
     }
   return 0;
 }
-
 int
 Thread_Task::svc ()
 {
@@ -115,7 +114,6 @@ Thread_Task::svc ()
       this->current_->begin_scheduling_segment ("The Return of the King",
                                                 sched_param,
                                                 implicit_sched_param);
-
 
       RTScheduling::Current::NameList_var segment_name_list =
         this->current_->current_scheduling_segment_names ();

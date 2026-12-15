@@ -349,7 +349,6 @@ Sender::handle_write_dgram (ACE_Asynch_Write_Dgram::Result const &result)
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "error", result.error ()));
   ACE_DEBUG ((LM_DEBUG, "********************\n"));
 
-
   ACE_DEBUG ((LM_DEBUG,
               "Sender completed\n"));
 

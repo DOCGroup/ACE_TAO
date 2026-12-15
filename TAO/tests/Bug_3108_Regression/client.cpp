@@ -40,7 +40,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 class Client : public ACE_Task_Base
 {
 public:

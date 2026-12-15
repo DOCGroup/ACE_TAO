@@ -32,5 +32,4 @@ private:
   CORBA::ORB_var orb_;
 };
 
-
 #endif /* TAO_AMI_TEST_I_H */

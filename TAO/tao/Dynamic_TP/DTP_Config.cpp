@@ -254,7 +254,6 @@ TAO_DTP_Config::parse_bool (int &curarg,
     return result;
 
   value = num != 0;
-
   return 1;
 }
 
@@ -276,7 +275,6 @@ TAO_DTP_Config::parse_string (int &curarg,
   value = argv[curarg];
   return 1;
 }
-
 
 void
 TAO_DTP_Config::report_option_value_error (ACE_TCHAR const* option_name,

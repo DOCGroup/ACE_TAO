@@ -16,7 +16,6 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/Timeprobe.h"
 
-
 #if defined (ACE_ENABLE_TIMEPROBES)
 
 static char const *events_descriptions_0[] =

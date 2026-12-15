@@ -439,7 +439,6 @@ TAO_SFP_Base::read_fragment (TAO_AV_Transport *transport,
       fragment_entry->num_fragments_ = fragment.frag_number + 1;
     }
 
-
   state.frame_block_ = check_all_fragments (fragment_entry);
   if (state.frame_block_ != nullptr)
     {
@@ -717,7 +716,6 @@ TAO_SFP_Base::read_start_message (TAO_AV_Transport *transport,
     }
   return 0;
 }
-
 
 int
 TAO_SFP_Base::read_start_reply_message (TAO_AV_Transport *transport,
@@ -1031,7 +1029,6 @@ TAO_SFP_Object::send_frame (char const* /*buf*/,
 {
   return 0;
 }
-
 
 ACE_Message_Block*
 TAO_SFP_Object::get_fragment (ACE_Message_Block *&mb,

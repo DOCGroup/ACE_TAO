@@ -75,7 +75,6 @@ UDP_Client_i::svc ()
       return -1;
     }
 
-
   return 0;
 }
 

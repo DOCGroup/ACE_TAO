@@ -13,7 +13,6 @@
 #include "ace/Atomic_Op.h"
 #include "ace/OS_NS_unistd.h"
 
-
 #if defined (ACE_HAS_THREADS)
 
 // Default number of threads.

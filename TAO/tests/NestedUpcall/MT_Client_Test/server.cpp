@@ -121,11 +121,8 @@ MT_Object_Server::init (int argc, ACE_TCHAR** argv)
                        str.in ());
       ACE_OS::fclose (this->ior_output_file_);
     }
-
-
   return 0;
 }
-
 
 int
 MT_Object_Server::run ()

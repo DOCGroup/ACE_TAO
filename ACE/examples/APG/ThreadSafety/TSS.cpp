@@ -5,7 +5,6 @@
 #include "ace/Task.h"
 #include "ClientContext.h"
 
-
 void*
 ClientContext::get_attribute (char const *name)
 {

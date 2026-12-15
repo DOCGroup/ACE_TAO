@@ -297,7 +297,6 @@ MyTask::start (int num_threads,
   return 0;
 }
 
-
 int
 MyTask::stop ()
 {
@@ -1360,7 +1359,6 @@ Connector::start (ACE_INET_Addr const& addr, int num)
     }
   return rc;
 }
-
 
 Client::Client ()
 {

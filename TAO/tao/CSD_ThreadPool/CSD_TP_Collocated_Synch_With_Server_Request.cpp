@@ -24,7 +24,6 @@ TAO::CSD::TP_Collocated_Synch_With_Server_Request::prepare_for_queue_i()
   this->do_clone();
 }
 
-
 void
 TAO::CSD::TP_Collocated_Synch_With_Server_Request::dispatch_i()
 {

@@ -24,7 +24,6 @@ Simple_Server_i::remote_call ()
   return freq;
 }
 
-
 void
 Simple_Server_i::shutdown ()
 {

@@ -126,7 +126,6 @@ Test_Single_Lock_With_Mode::run (int /* times_to_run */)
                       get_lock_mode_name (mode_)));
           return CC_FAIL;
         }
-
     }
   catch (CORBA::Exception const& ex)
     {

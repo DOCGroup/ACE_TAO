@@ -448,7 +448,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     return RC_ERROR;
   }
 
-
   return rc;
 }
 
@@ -1062,7 +1061,6 @@ do_failover_objectgroup_test (
       ACE_DEBUG (( LM_DEBUG,
                    ACE_TEXT ("INFO: Object Group Found In Repository\n")));
     }
-
 
   }
   catch (CORBA::Exception const& ex)
@@ -1701,7 +1699,6 @@ do_equivalence_name_test (
     int ns2_count =
       root_context_2->_stubobj ()->base_profiles ().profile_count ();
 
-
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("INFO: ns1ref profile count: %d\n"),
                 ns1_count));
@@ -2194,7 +2191,6 @@ do_equivalence_objectgroup_test (
   const int RC_ERROR   = -1;
   int error_count = 0;
 
-
   FT_Naming::NamingManager_var naming_manager_1;
   FT_Naming::NamingManager_var naming_manager_2;
 
@@ -2286,7 +2282,6 @@ do_equivalence_objectgroup_test (
 
     int nm2_count =
       naming_manager_2->_stubobj ()->base_profiles ().profile_count ();
-
 
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("INFO: nm1ref profile count: %d\n"),

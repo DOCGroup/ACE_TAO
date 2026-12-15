@@ -3,7 +3,6 @@
 #include "ace/SString.h"
 #include "tao/Exception.h"
 
-
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {

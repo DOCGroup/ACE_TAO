@@ -601,5 +601,4 @@ operator!= (ACE_CDR::Fixed const &lhs, ACE_CDR::Fixed const &rhs)
   return !(lhs == rhs);
 }
 
-
 ACE_END_VERSIONED_NAMESPACE_DECL

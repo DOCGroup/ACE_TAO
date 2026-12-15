@@ -42,7 +42,6 @@ insecure_invocation_test (CORBA::ORB_ptr orb,
                   "(%P|%t) ERROR: Object reference <%s> is "
                   "nil.\n",
                   ior));
-
       return 1;
     }
 
@@ -85,9 +84,7 @@ secure_invocation_test (CORBA::Object_ptr object)
 
   // This invocation should return successfully.
   server->baz ();
-
   server->shutdown ();
-
   return 0;
 }
 
@@ -96,7 +93,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("nk:"));
   int c;
-
   while ((c = get_opts ()) != -1)
     switch (c)
       {

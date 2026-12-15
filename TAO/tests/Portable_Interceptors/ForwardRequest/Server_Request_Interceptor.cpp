@@ -100,7 +100,6 @@ Server_Request_Interceptor::receive_request (
       // obj_[0] so re-forward it to obj_[1].  This will be the last
       // location forward.
 
-
       ACE_DEBUG ((LM_DEBUG,
                   "SERVER (%P|%t) Request %d will be forwarded "
                   "to object 2\n"  // "object 2" as in "obj_[1]"

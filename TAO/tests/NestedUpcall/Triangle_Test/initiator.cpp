@@ -61,7 +61,6 @@ Initiator_Server::read_ior (ACE_TCHAR *filename, unsigned int A_B)
   return 0;
 }
 
-
 int
 Initiator_Server::parse_args ()
 {
@@ -206,7 +205,6 @@ Initiator_Server::init (int argc,
 
   return 0;
 }
-
 
 int
 Initiator_Server::run ()

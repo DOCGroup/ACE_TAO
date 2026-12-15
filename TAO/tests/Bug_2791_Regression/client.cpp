@@ -1,4 +1,3 @@
-
 #include "MessageFactory.h"
 #include "MessageC.h"
 #include "tao/corba.h"

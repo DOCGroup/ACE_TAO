@@ -129,7 +129,6 @@ TAO::HTIOP::Transport::register_handler ()
                               ACE_Event_Handler::READ_MASK);
 }
 
-
 int
 TAO::HTIOP::Transport::send_request (TAO_Stub *stub,
                                      TAO_ORB_Core *orb_core,
@@ -348,7 +347,6 @@ TAO::HTIOP::Transport::get_listen_point (::HTIOP::ListenPointList &lp_list,
     }
   return 1;
 }
-
 
 TAO_Connection_Handler *
 TAO::HTIOP::Transport::invalidate_event_handler_i ()

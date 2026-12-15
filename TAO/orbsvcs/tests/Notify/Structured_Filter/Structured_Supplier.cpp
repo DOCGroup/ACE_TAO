@@ -146,7 +146,6 @@ static void create_supplier (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
     CORBA::NO_MEMORY ());
 
   supplier->init (poa);
-
   supplier->connect (admin);
 }
 

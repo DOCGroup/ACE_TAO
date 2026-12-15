@@ -14,8 +14,6 @@ TAO_IORManip_IIOP_Filter::~TAO_IORManip_IIOP_Filter () = default;
 
 TAO_IORManip_IIOP_Filter::TAO_IORManip_IIOP_Filter () = default;
 
-
-
 CORBA::Boolean
 TAO_IORManip_IIOP_Filter::compare_profile_info (
                         TAO_IORManip_IIOP_Filter::Profile_Info const& left,
@@ -27,14 +25,12 @@ TAO_IORManip_IIOP_Filter::compare_profile_info (
           left.host_name_     == right.host_name_);
 }
 
-
 CORBA::Boolean
 TAO_IORManip_IIOP_Filter::profile_info_matches (
                             TAO_IORManip_IIOP_Filter::Profile_Info const&)
 {
   return true;
 }
-
 
 void
 TAO_IORManip_IIOP_Filter::filter_and_add (TAO_Profile* profile,

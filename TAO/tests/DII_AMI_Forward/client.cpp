@@ -25,11 +25,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'x':
         do_shutdown = 1;
         break;
-
       case 'k':
         ior = get_opts.optarg;
         break;
-
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -90,7 +88,6 @@ int do_shutdown_test (CORBA::Object_var &server)
     }
   return 0;
 }
-
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])

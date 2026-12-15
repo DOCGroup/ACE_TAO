@@ -181,7 +181,6 @@ EC_Connect::connect_clients ()
           this->connect_supplier (supplier_admin.in (), i);
         }
     }
-
 }
 
 void

@@ -10,7 +10,6 @@ TAO_Tagged_Profile::TAO_Tagged_Profile (TAO_ORB_Core *orb_core)
     profile_index_ (0),
     type_id_ (0)
 {
-
 }
 
 ACE_INLINE TAO::ObjectKey &

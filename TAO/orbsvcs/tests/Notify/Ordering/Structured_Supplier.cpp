@@ -1,6 +1,5 @@
 #include "Notify_StructuredPushSupplier.h"
 #include "goS.h"
-
 #include "Notify_Test_Client.h"
 
 #include "orbsvcs/CosNotifyChannelAdminS.h"
@@ -129,7 +128,6 @@ Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 static CosNotifyChannelAdmin::SupplierAdmin_ptr
 create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 {
@@ -142,7 +140,6 @@ create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
   return CosNotifyChannelAdmin::SupplierAdmin::_duplicate (admin.in ());
 }
 
-
 static void
 SendEvent (int id)
 {
@@ -151,7 +148,6 @@ SendEvent (int id)
   event.header.fixed_header.event_type.domain_name = CORBA::string_dup ("a");
   event.header.fixed_header.event_type.type_name = CORBA::string_dup ("b");
   event.header.fixed_header.event_name = CORBA::string_dup ("test");
-
   event.header.variable_header.length (3);
   event.header.variable_header[0].name = CORBA::string_dup ("id");
   event.header.variable_header[0].value <<= (CORBA::Long) id;

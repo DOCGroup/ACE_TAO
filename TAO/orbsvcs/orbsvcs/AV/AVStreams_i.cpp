@@ -582,7 +582,6 @@ TAO_StreamCtrl::bind_devs (AVStreams::MMDevice_ptr a_party,
               this->vdev_a_->define_property ("Related_StreamEndpoint",
                                               streamendpoint_a_any);
 
-
               CORBA::Any mmdevice_a_any;
               mmdevice_a_any <<= a_party;
               this->vdev_a_->define_property ("Related_MMDevice",
@@ -650,7 +649,6 @@ TAO_StreamCtrl::bind_devs (AVStreams::MMDevice_ptr a_party,
               streamendpoint_b_any <<= this->sep_b_.in ();
               this->vdev_b_->define_property ("Related_StreamEndpoint",
                                               streamendpoint_b_any);
-
 
               CORBA::Any mmdevice_b_any;
               mmdevice_b_any <<= b_party;
@@ -1321,7 +1319,6 @@ TAO_MCastConfigIf::configure (CosPropertyService::Property const & a_configurati
     }
 }
 
-
 void
 TAO_MCastConfigIf::set_initial_configuration (CosPropertyService::Properties const &initial)
 {
@@ -1527,7 +1524,6 @@ TAO_StreamEndPoint::TAO_StreamEndPoint ()
   //  this->handle_open ();
 }
 
-
 CORBA::Boolean
 TAO_StreamEndPoint::connect (AVStreams::StreamEndPoint_ptr responder,
                              AVStreams::streamQoS &qos,
@@ -1611,7 +1607,6 @@ TAO_StreamEndPoint::connect (AVStreams::StreamEndPoint_ptr responder,
           this->qos ().set (network_qos);
         }
 
-
       AVStreams::flowSpec flow_spec (the_spec);
       this->handle_preconnect (flow_spec);
 
@@ -1640,7 +1635,6 @@ TAO_StreamEndPoint::connect (AVStreams::StreamEndPoint_ptr responder,
                                                                 this->forward_flow_spec_set,
                                                                 TAO_AV_Core::TAO_AV_ENDPOINT_A,
                                                                 flow_spec);
-
 
       if (result < 0)
         ORBSVCS_ERROR_RETURN ((LM_ERROR, "%N:%l TAO_AV_Core::init_forward_flows failed\n"), 0);
@@ -2148,7 +2142,6 @@ TAO_StreamEndPoint::set_protocol_restriction (AVStreams::protocolSpec const &pro
   return 1;
 }
 
-
 void
 TAO_StreamEndPoint::disconnect (AVStreams::flowSpec const &the_spec)
 {
@@ -2167,7 +2160,6 @@ TAO_StreamEndPoint::set_FPStatus (AVStreams::flowSpec const &/*the_spec*/,
   fp_settings >>= this->sfp_status_;
   // @@Naga: We should call set_FPStatus on all the protocol objects.
 }
-
 
 CORBA::Object_ptr
 TAO_StreamEndPoint::get_fep (char const *flow_name)
@@ -2263,7 +2255,6 @@ TAO_StreamEndPoint::add_fep (CORBA::Object_ptr fep_obj)
     }
   return flow_name._retn ();
 }
-
 
 void
 TAO_StreamEndPoint::remove_fep (char const *flow_name)
@@ -2735,7 +2726,6 @@ TAO_VDev::set_peer (AVStreams::StreamCtrl_ptr the_ctrl,
       this->define_property ("Related_VDev",
                              anyval);
 
-
       this->streamctrl_ = AVStreams::StreamCtrl::_duplicate (the_ctrl);
       this->peer_ = AVStreams::VDev::_duplicate (the_peer_dev);
 
@@ -3127,7 +3117,6 @@ TAO_MMDevice::create_A (AVStreams::StreamCtrl_ptr streamctrl,
   return sep_a;
 }
 
-
 AVStreams::StreamEndPoint_B_ptr
 TAO_MMDevice::create_B (AVStreams::StreamCtrl_ptr streamctrl,
                         AVStreams::VDev_out the_vdev,
@@ -3223,7 +3212,6 @@ TAO_MMDevice::add_fdev (CORBA::Object_ptr fdev_obj)
   // Add it to the sequence of flowNames supported.
   // put the flowname and the fdev in a hashtable.
   ACE_CString fdev_name_key ( flow_name.in () );
-
 
   if ( (this->fdev_map_.bind (fdev_name_key, fdev )) != 0)
     throw AVStreams::streamOpFailed ();
@@ -3569,7 +3557,6 @@ TAO_FlowConnection::connect (AVStreams::FlowProducer_ptr producer,
   return 1;
 }
 
-
 CORBA::Boolean
 TAO_FlowConnection::disconnect ()
 {
@@ -3819,7 +3806,6 @@ TAO_FlowEndPoint::open (char const *flowname,
   return 0;
 }
 
-
 int
 TAO_FlowEndPoint::set_flowname (char const *flowname)
 {
@@ -3846,7 +3832,6 @@ TAO_FlowEndPoint::unlock ()
 {
   this->lock_ = 0;
 }
-
 
 void
 TAO_FlowEndPoint::destroy ()
@@ -4162,7 +4147,6 @@ TAO_FlowEndPoint::go_to_listen_i (TAO_FlowSpec_Entry::Role role,
       }
   return 0;
 }
-
 
 CORBA::Boolean
 TAO_FlowEndPoint::connect_to_peer_i (TAO_FlowSpec_Entry::Role role,

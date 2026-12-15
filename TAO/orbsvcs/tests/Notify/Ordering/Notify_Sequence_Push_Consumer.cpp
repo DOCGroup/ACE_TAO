@@ -24,7 +24,6 @@ Notify_Sequence_Push_Consumer::Notify_Sequence_Push_Consumer (
   this->client_.consumer_start (this);
 }
 
-
 void
 Notify_Sequence_Push_Consumer::_connect (
   CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin)
@@ -63,7 +62,6 @@ Notify_Sequence_Push_Consumer::_connect (
   // give ownership to POA
   this->_remove_ref ();
 }
-
 
 void
 Notify_Sequence_Push_Consumer::push_structured_events (

@@ -32,7 +32,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'k':
         ior1 = get_opts.opt_arg ();
         break;
-
       case 'l':
         ior2 = get_opts.opt_arg ();
         break;
@@ -52,7 +51,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
   // Indicates successful parsing of the command line
   return 0;
 }
-
 
 ACE_THR_FUNC_RETURN
 test_server (void *arg)

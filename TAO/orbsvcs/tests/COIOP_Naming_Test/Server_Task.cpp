@@ -1,7 +1,6 @@
 #include "Server_Task.h"
 #include "TestS.h"
 #include "Hello.h"
-
 #include "ace/Manual_Event.h"
 
 Server_Task::Server_Task (CosNaming::NamingContext_ptr root_context,

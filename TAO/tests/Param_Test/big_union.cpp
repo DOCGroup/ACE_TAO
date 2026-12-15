@@ -235,7 +235,6 @@ Test_Big_Union::check_validity ()
       return 0;
     }
 
-
   switch (this->in_._d ())
     {
     case 0:

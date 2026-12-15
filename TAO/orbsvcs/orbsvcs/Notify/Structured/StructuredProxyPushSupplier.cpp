@@ -47,7 +47,6 @@ TAO_Notify_StructuredProxyPushSupplier::connect_structured_push_consumer (CosNot
 
 void
 TAO_Notify_StructuredProxyPushSupplier::disconnect_structured_push_supplier ()
-
 {
   TAO_Notify_StructuredProxyPushSupplier::Ptr guard( this );
   this->destroy ();

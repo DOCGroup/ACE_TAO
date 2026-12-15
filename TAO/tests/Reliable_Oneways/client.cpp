@@ -145,7 +145,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ex._tao_print_exception ("Exception caught:");
       return 1;
     }
-
   return 0;
 }
 
@@ -174,9 +173,7 @@ set_sync_scope_policy (Messaging::SyncScope sync_scope)
   policies[0] =
     orb->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE,
                         scope_as_any);
-
   policy_current->set_policy_overrides (policies, CORBA::ADD_OVERRIDE);
-
   policies[0]->destroy ();
 }
 
@@ -340,7 +337,6 @@ run_test_sync_none (Test::Oneway_Receiver_ptr oneway_receiver)
 
   run_test_unreliable (oneway_receiver);
 }
-
 
 void
 run_test_unreliable (Test::Oneway_Receiver_ptr oneway_receiver)

@@ -25,8 +25,6 @@ Simple_Server_i::remote_call ()
   ACE_DEBUG ((LM_DEBUG, "SERVER(%C)> returning '%C'\n", _key.in(), buf));
   return CORBA::string_dup (buf);
 }
-
-
 char *
 Simple_Server_i::shutdown (char const * key)
 {

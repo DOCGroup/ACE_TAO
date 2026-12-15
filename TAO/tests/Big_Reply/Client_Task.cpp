@@ -1,6 +1,4 @@
-
 #include "Client_Task.h"
-
 
 Client_Task::Client_Task (Test::Big_Reply_ptr reply_gen,
                           int event_count,
@@ -8,7 +6,6 @@ Client_Task::Client_Task (Test::Big_Reply_ptr reply_gen,
   : ACE_Task_Base (thr_mgr)
   , reply_gen_ (Test::Big_Reply::_duplicate (reply_gen))
   , event_count_ (event_count)
-
 {
 }
 

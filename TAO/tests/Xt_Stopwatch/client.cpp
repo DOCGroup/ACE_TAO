@@ -21,8 +21,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   TAO::XtResource_Loader xt_loader (app);
 
   Control control (toplevel);
-
-
   try
     {
       CORBA::ORB_var orb =

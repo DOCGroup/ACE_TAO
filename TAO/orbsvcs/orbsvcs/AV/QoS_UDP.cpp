@@ -1,4 +1,3 @@
-
 #include "orbsvcs/AV/QoS_UDP.h"
 
 #if defined (ACE_HAS_RAPI) || defined (ACE_HAS_WINSOCK2_GQOS)
@@ -489,7 +488,6 @@ TAO_AV_UDP_QoS_Flow_Handler::set_remote_address (ACE_Addr *address)
                   buf));
     }
 
-
   ACE_INET_Addr *inet_addr =
     dynamic_cast<ACE_INET_Addr*> (address);
 
@@ -529,7 +527,6 @@ TAO_AV_UDP_QoS_Flow_Handler::set_remote_address (ACE_Addr *address)
     }
   return transport->set_remote_address (*inet_addr);
 }
-
 
 ACE_HANDLE
 TAO_AV_UDP_QoS_Flow_Handler::get_handle () const
@@ -725,7 +722,6 @@ TAO_AV_UDP_QoS_Transport::send (iovec const *iov,
                    bytes_sent));
   }
 
-
   return bytes_sent;
 }
 
@@ -804,7 +800,6 @@ TAO_AV_UDP_QoS_Acceptor::open (TAO_Base_StreamEndPoint *endpoint,
   this->endpoint_ = endpoint;
   this->entry_ = entry;
 
-
   this->flow_protocol_factory_ = factory;
   this->flowname_ = entry->flowname ();
   ACE_INET_Addr *inet_addr = (ACE_INET_Addr *) entry->address ();
@@ -861,7 +856,6 @@ TAO_AV_UDP_QoS_Acceptor::open_default (TAO_Base_StreamEndPoint *endpoint,
   return 0;
 }
 
-
 int
 TAO_AV_UDP_QoS_Acceptor::open_i (ACE_INET_Addr *inet_addr)
 {
@@ -883,7 +877,6 @@ TAO_AV_UDP_QoS_Acceptor::open_i (ACE_INET_Addr *inet_addr)
   FillQoSParams (qos_params,
                  0,
                  ace_qos);
-
 
   TAO_AV_UDP_QoS_Flow_Handler* handler;
   ACE_NEW_RETURN (handler,

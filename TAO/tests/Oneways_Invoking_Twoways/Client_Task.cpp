@@ -1,4 +1,3 @@
-
 #include "Client_Task.h"
 #include "ace/OS_NS_unistd.h"
 
@@ -10,7 +9,6 @@ Client_Task::Client_Task (Test::Sender_ptr reply_gen,
   , sender_(Test::Sender::_duplicate (reply_gen))
   , us_ (Test::Receiver::_duplicate (us))
   , receiver_impl_ (receiver_impl)
-
 {
 }
 

@@ -19,7 +19,6 @@ TAO::CSD::TP_Collocated_Synch_Request::TP_Collocated_Synch_Request
 {
 }
 
-
 ACE_INLINE
 bool
 TAO::CSD::TP_Collocated_Synch_Request::wait()
@@ -44,7 +43,6 @@ TAO::CSD::TP_Collocated_Synch_Request::wait()
     }
 
   return dispatched;
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

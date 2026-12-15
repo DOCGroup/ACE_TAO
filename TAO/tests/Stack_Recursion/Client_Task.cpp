@@ -1,4 +1,3 @@
-
 #include "Client_Task.h"
 
 Client_Task::Client_Task (Test::Sender_ptr sender,
@@ -40,7 +39,6 @@ Client_Task::svc ()
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) Client task finished\n"));
   return 0;
 }
-
 
 void
 Client_Task::validate_connections ()

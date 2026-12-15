@@ -292,13 +292,11 @@ Event_Service::run (int argc, ACE_TCHAR *argv[])
         {
           naming_context->unbind (schedule_name);
         }
-
     }
   catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("EC");
     }
-
 
   return 0;
 }
@@ -390,7 +388,6 @@ Event_Service::parse_args (int argc, ACE_TCHAR *argv [])
 
   return 0;
 }
-
 
 RtecEventChannelAdmin::ConsumerAdmin_ptr
 Event_Service::for_consumers ()

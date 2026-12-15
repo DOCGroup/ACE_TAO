@@ -53,7 +53,6 @@ Pipe_Proc_Test::reader (ACE_HANDLE handle)
     performance_test_options.thr_work_count[ni]++;
 }
 
-
 int
 Pipe_Proc_Test::svc ()
 {

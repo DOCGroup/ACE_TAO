@@ -20,7 +20,6 @@
 
 using Server_Logging_Daemon = Reactor_Logging_Server<Logging_Acceptor_Ex>;
 
-
 class Quit_Handler : public ACE_Event_Handler {
 public:
   Quit_Handler (ACE_Reactor *r) : ACE_Event_Handler (r) {}
@@ -38,7 +37,6 @@ protected:
   ~Quit_Handler () override = default;
 };
 
-
 static ACE_THR_FUNC_RETURN event_loop (void *arg) {
   ACE_Reactor *reactor = static_cast<ACE_Reactor *> (arg);
 
@@ -46,7 +44,6 @@ static ACE_THR_FUNC_RETURN event_loop (void *arg) {
   reactor->run_reactor_event_loop ();
   return 0;
 }
-
 
 static ACE_THR_FUNC_RETURN controller (void *arg) {
   ACE_Reactor *reactor = static_cast<ACE_Reactor *> (arg);
@@ -76,7 +73,6 @@ static ACE_THR_FUNC_RETURN controller (void *arg) {
 
   return 0;
 }
-
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

@@ -21,7 +21,6 @@ Receiver_StreamEndPoint::get_callback (char const *,
   return 0;
 }
 
-
 int
 Receiver_StreamEndPoint::set_protocol_object (char const * flowname,
                                               TAO_AV_Protocol_Object *object)
@@ -124,7 +123,6 @@ Receiver_Callback::handle_destroy ()
             "Receiver_Callback::handle_destroy Failed\n");
       return -1;
         }
-
     }
 
   return 0;

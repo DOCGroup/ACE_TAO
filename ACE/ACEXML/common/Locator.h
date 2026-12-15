@@ -52,7 +52,6 @@ public:
   virtual ACEXML_Char const *getSystemId () const = 0;
 };
 
-
 #include /**/ "ace/post.h"
 
 #endif /* _ACEXML_LOCATOR_H_ */

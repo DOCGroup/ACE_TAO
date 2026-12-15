@@ -30,7 +30,6 @@ public:
   /// chosen.
   int set_protocol_object (char const *flowname,
                            TAO_AV_Protocol_Object *object) override;
-
   CORBA::Boolean modify_QoS (AVStreams::streamQoS &new_qos,
                              AVStreams::flowSpec const &/* the_flows */) override;
 protected:

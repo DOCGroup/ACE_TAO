@@ -64,7 +64,6 @@ private:
   Token_Strategy_Test &operator= (Token_Strategy_Test const &) = delete;
 };
 
-
 Token_Strategy_Test::Token_Strategy_Test (ACE_Token::QUEUEING_STRATEGY strategy, int threads, int invocations)
   : threads_ (threads < 5 ? 5 : threads), // need at least 5 threads to satisfy test conditions.
     barrier_ (threads_),
@@ -188,7 +187,6 @@ Token_Strategy_Test::svc ()
     }
   return 0;
 }
-
 
 int run_test (ACE_Token::QUEUEING_STRATEGY strategy, int threads = 5,
               int invocations = 10)

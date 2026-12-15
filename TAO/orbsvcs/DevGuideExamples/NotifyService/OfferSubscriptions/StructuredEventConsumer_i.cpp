@@ -18,7 +18,6 @@ StructuredEventConsumer_i::push_structured_event (
        event.filterable_data[i].value >>= value;
        std::cout << event.filterable_data[i].name << "\t" <<value<< std::endl;
     }
-
 }
 
 void

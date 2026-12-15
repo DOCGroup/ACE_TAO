@@ -1,4 +1,3 @@
-
 #include "HelloS.h"
 
 class MessageLog

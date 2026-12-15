@@ -1,4 +1,3 @@
-
 #include "TestS.h"
 #include "Client_Task.h"
 #include "ace/Get_Opt.h"
@@ -77,8 +76,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       // Let the client perform the test in a separate thread
-
-
       Client_Task client (hello.in (),
                           orb.in (),
                           ACE_Thread_Manager::instance ());

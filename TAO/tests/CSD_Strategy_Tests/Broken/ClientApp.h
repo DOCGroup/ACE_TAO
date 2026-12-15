@@ -10,7 +10,6 @@
 #include "tao/ORB.h"
 #include "ace/SString.h"
 
-
 class ClientApp : public TestAppBase
 {
   public:

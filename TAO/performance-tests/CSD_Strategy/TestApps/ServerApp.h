@@ -57,7 +57,6 @@ private:
   TAO::CSD::TP_Strategy_Handle tp_strategy_;
 
   ServantListType servants_;
-
   ClientTask collocated_client_task_;
 
   ACE_TString exe_name_;

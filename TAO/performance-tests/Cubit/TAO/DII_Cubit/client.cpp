@@ -415,7 +415,6 @@ DII_Cubit_Client::cube_long_dii ()
 
       req->invoke ();
 
-
       req->return_value () >>= ret_long;
 
       if (ret_long != arg_long * arg_long * arg_long)
@@ -456,7 +455,6 @@ DII_Cubit_Client::cube_octet_dii ()
       this->call_count_++;
 
       req->invoke ();
-
 
       CORBA::Any::to_octet to_ret_octet (ret_octet);
       req->return_value () >>= to_ret_octet;
@@ -654,7 +652,6 @@ DII_Cubit_Client::cube_long_seq_dii (int length)
 
       req->invoke ();
 
-
       req->return_value () >>= ret_long_seq_ptr;
 
       // Check for correct length.
@@ -761,7 +758,6 @@ DII_Cubit_Client::run ()
 
           // Cubit::shutdown () is a oneway operation.
           req->send_oneway ();
-
 
           ACE_DEBUG ((LM_DEBUG,
                       "\n\t Shutting down IDL_Cubit server \n\n"));

@@ -328,7 +328,6 @@ WUCS4_UTF16::read_wstring (ACE_InputCDR &cdr,
   x = 0;
   return 0;
 }
-
 ACE_CDR::Boolean
 WUCS4_UTF16::read_wchar_array_i (ACE_InputCDR & cdr,
                                  ACE_CDR::WChar *x,
@@ -366,7 +365,6 @@ WUCS4_UTF16::read_wchar_array_i (ACE_InputCDR & cdr,
     }
   return 0;
 }
-
 
 ACE_CDR::Boolean
 WUCS4_UTF16::read_wchar_array (ACE_InputCDR & cdr,

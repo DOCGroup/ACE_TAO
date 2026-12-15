@@ -112,7 +112,6 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 
 #endif /* TAO_HAS_SCIOP == 1 */
 
-
 #include /**/ "ace/post.h"
 
 #endif  /* TAO_SCIOP_CONNECTOR_H */

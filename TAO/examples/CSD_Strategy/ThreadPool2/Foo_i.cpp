@@ -27,7 +27,6 @@ Foo_i::op1()
   //ACE_OS::sleep(ACE_Time_Value(0,10000));
 }
 
-
 void
 Foo_i::op2(CORBA::Long value)
 {
@@ -35,14 +34,12 @@ Foo_i::op2(CORBA::Long value)
   this->value_ = value;
 }
 
-
 CORBA::Long
 Foo_i::op3()
 {
   ++this->count_op3_;
   return this->value_;
 }
-
 
 void
 Foo_i::op4(CORBA::Long value)
@@ -61,13 +58,11 @@ Foo_i::op4(CORBA::Long value)
   //ACE_OS::sleep(ACE_Time_Value(0,10000));
 }
 
-
 void
 Foo_i::op5()
 {
   ++this->count_op5_;
 }
-
 
 void
 Foo_i::done()

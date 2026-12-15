@@ -3,7 +3,6 @@
 #include "orbsvcs/Event/EC_Event_Channel.h"
 #include "orbsvcs/RtecEventCommC.h"
 
-
 Supplier::Supplier (RtecEventComm::EventSourceID id,
                     RtecEventChannelAdmin::ProxyPushConsumer_ptr const consumer_proxy)
 :id_ (id),

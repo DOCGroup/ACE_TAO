@@ -82,14 +82,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                               1);
         }
 
-
       object =
         orb->string_to_object (another_ior);
 
       // Cast to Appropriate Type
       Another_One_var another =
         Another_One::_narrow (object.in ());
-
 
       Client_Worker client (server.in (),
                             another.in (),
@@ -120,7 +118,5 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ex._tao_print_exception ("Exception caught:");
       return 1;
     }
-
-
   return 0;
 }

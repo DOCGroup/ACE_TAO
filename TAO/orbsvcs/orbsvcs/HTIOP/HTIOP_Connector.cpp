@@ -294,7 +294,6 @@ TAO::HTIOP::Connector::make_connection (TAO::Profile_Transport_Resolver *,
   return transport;
 }
 
-
 int
 TAO::HTIOP::Connector::cancel_svc_handler (
   TAO_Connection_Handler * svc_handler)

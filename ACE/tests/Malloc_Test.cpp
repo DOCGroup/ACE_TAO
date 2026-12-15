@@ -20,7 +20,6 @@
 #include "ace/Time_Value.h"
 #include "ace/OS_NS_unistd.h"
 
-
 #if defined (ACE_HAS_PROCESS_SPAWN)
 
 #if (ACE_HAS_POSITION_INDEPENDENT_POINTERS == 1)
@@ -144,7 +143,6 @@ initialize (MALLOC *allocator)
                         allocator->malloc (sizeof (256)),
                         nullptr);
   allocator->free (gap);
-
 
   ACE_ALLOCATOR_RETURN (ptr,
                         allocator->malloc (sizeof (Test_Data)),

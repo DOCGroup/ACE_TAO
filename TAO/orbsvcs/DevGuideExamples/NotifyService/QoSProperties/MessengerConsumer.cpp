@@ -1,7 +1,6 @@
 #include "orbsvcs/CosNotifyChannelAdminC.h"
 #include "orbsvcs/CosNotifyCommC.h"
 #include "orbsvcs/CosNamingC.h"
-
 #include "StructuredEventConsumer_i.h"
 #include <iostream>
 
@@ -65,7 +64,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       properties.length (1);
       properties[0].name = CORBA::string_dup (CosNotification::OrderPolicy);
       properties[0].value <<= CosNotification::FifoOrder;
-
       supplier_proxy->set_qos (properties);
       supplier_proxy->connect_structured_push_consumer(consumer.in());
 
@@ -73,10 +71,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CosNotification::EventTypeSeq removed (1);
       added.length (1);
       removed.length (1);
-
       added[0].domain_name = CORBA::string_dup ("OCI_TAO");
       added[0].type_name = CORBA::string_dup ("examples");
-
       removed[0].domain_name = CORBA::string_dup ("*");
       removed[0].type_name = CORBA::string_dup ("*");
 

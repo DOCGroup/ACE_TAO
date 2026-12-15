@@ -22,7 +22,6 @@
 
 #include <ace/Manual_Event.h>
 
-
 #include "orbsvcs/FT_NotifierC.h"
 #include "orbsvcs/FT_ReplicaC.h"
 #include "ace/Time_Value.h"

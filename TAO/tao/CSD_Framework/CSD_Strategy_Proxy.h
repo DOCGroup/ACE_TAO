@@ -19,7 +19,6 @@
 
 #include "tao/CSD_Framework/CSD_Strategy_Base.h"
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_ServerRequest;

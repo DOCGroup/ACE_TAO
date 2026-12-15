@@ -9,7 +9,6 @@
 
 #include "Event_TypesS.h"
 
-
 class Checkpoint_i : public POA_Checkpoint
 {
 public:

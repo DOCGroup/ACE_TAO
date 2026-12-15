@@ -18,7 +18,6 @@ RtecScheduler::Scheduler_ptr ACE_Scheduler_Factory::server_ = nullptr;
 ACE_Scheduler_Factory::Factory_Status ACE_Scheduler_Factory::status_ =
   ACE_Scheduler_Factory::UNINITIALIZED;
 
-
 RtecScheduler::Period_t ACE_Scheduler_Factory::period_default_ = 0;
 RtecScheduler::Threads_t ACE_Scheduler_Factory::threads_default_ = 0;
 RtecScheduler::Importance_t ACE_Scheduler_Factory::importance_default_ = RtecScheduler::MEDIUM_IMPORTANCE;
@@ -613,7 +612,6 @@ void ACE_Scheduler_Factory::log_tuple_subset(TUPLE_SET & tuple_subset,
    TUPLE_SET_ITERATOR
       tuple_iter (tuple_subset);
 
-
    while (tuple_iter.done () == 0)
    {
       // Get a pointer to the tuple COPY under the iterator.
@@ -665,7 +663,6 @@ ACE_Scheduler_Factory::log_scheduling_entries(TAO_Reconfig_Scheduler_Entry ** en
 
       log_scheduling_entry(entry, file);
    }
-
 
    ACE_OS::fclose (file);
    return 0;
@@ -747,6 +744,5 @@ ACE_Scheduler_Factory::set_preemption_priority
   ace_scheduler_factory_data->preemption_priority_->
     operator RtecScheduler::Preemption_Priority_t & () = preemption_priority;
 }
-
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -136,8 +136,6 @@ private:
   size_t messages_processed_;
 };
 
-
-
 #endif /*ACE_HAS_THREADS*/
 
 #include /**/ "ace/post.h"

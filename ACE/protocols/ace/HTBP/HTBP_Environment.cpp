@@ -125,7 +125,6 @@ ACE::HTBP::Environment::set_htid_url (ACE_TCHAR const *htid_generator_url)
                                           htid_generator_url);
 }
 
-
 int
 ACE::HTBP::Environment::get_htid_via_proxy (int &via_proxy) const
 {

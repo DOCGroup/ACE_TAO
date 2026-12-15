@@ -100,7 +100,6 @@ Load_Balancing_Service::init (int argc,
   return 0;
 }
 
-
 int
 Load_Balancing_Service::run ()
 {

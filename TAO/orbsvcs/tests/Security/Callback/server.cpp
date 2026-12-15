@@ -19,7 +19,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'o':
         ior_output_file = get_opts.opt_arg ();
         break;
-
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -102,13 +101,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       orb->run ();
 
       poa->destroy (true, true);
-
       orb->destroy ();
     }
   catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Caught exception\n"));
-
       return -1;
     }
 

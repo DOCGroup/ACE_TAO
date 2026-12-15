@@ -264,7 +264,6 @@ Task_Entry::conjunctive_merge (Dependency_Type dt,
   u_long frame_size = 1;
 
   ACE_Unbounded_Set_Iterator <Task_Entry_Link *> dep_iter (callers_);
-
   for (dep_iter.first ();
        dep_iter.done () == 0;
        dep_iter.advance ())

@@ -33,7 +33,6 @@ protected:
 private:
   Parse_HTTP_Response response_;
 };
-
 #if defined (ACE_HAS_INLINED_OSCALLS)
 #   if defined (ACE_INLINE)
 #     undef ACE_INLINE
@@ -41,6 +40,5 @@ private:
 #   define ACE_INLINE inline
 #   include "HTTPU/http_response.inl"
 # endif /* ACE_HAS_INLINED_OSCALLS */
-
 
 #endif /* !defined (HTTPU_HTTP_RESPONSE_HPP) */

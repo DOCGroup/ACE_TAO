@@ -135,7 +135,6 @@ ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::probe_id ()
   return id_;
 }
 
-
 template <class ACE_LOCK, class ALLOCATOR>
 void
 ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::probe_id (u_int id)

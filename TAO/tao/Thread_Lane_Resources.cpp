@@ -145,7 +145,6 @@ TAO_Thread_Lane_Resources::connector_registry ()
   return this->connector_registry_;
 }
 
-
 TAO_Leader_Follower &
 TAO_Thread_Lane_Resources::leader_follower ()
 {
@@ -170,7 +169,6 @@ TAO_Thread_Lane_Resources::leader_follower ()
   return *this->leader_follower_;
 }
 
-
 ACE_Allocator*
 TAO_Thread_Lane_Resources::input_cdr_dblock_allocator ()
 {
@@ -189,7 +187,6 @@ TAO_Thread_Lane_Resources::input_cdr_dblock_allocator ()
   return this->input_cdr_dblock_allocator_;
 }
 
-
 ACE_Allocator*
 TAO_Thread_Lane_Resources::input_cdr_buffer_allocator ()
 {
@@ -207,7 +204,6 @@ TAO_Thread_Lane_Resources::input_cdr_buffer_allocator ()
 
   return this->input_cdr_buffer_allocator_;
 }
-
 
 ACE_Allocator*
 TAO_Thread_Lane_Resources::input_cdr_msgblock_allocator ()
@@ -245,7 +241,6 @@ TAO_Thread_Lane_Resources::transport_message_buffer_allocator ()
   return this->transport_message_buffer_allocator_;
 }
 
-
 ACE_Allocator*
 TAO_Thread_Lane_Resources::output_cdr_dblock_allocator ()
 {
@@ -264,7 +259,6 @@ TAO_Thread_Lane_Resources::output_cdr_dblock_allocator ()
   return this->output_cdr_dblock_allocator_;
 }
 
-
 ACE_Allocator*
 TAO_Thread_Lane_Resources::output_cdr_buffer_allocator ()
 {
@@ -282,7 +276,6 @@ TAO_Thread_Lane_Resources::output_cdr_buffer_allocator ()
 
   return this->output_cdr_buffer_allocator_;
 }
-
 
 ACE_Allocator*
 TAO_Thread_Lane_Resources::output_cdr_msgblock_allocator ()

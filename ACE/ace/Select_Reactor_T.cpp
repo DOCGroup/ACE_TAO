@@ -97,7 +97,6 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::initialized ()
   return this->initialized_;
 }
 
-
 template <class ACE_SELECT_REACTOR_TOKEN> int
 ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::owner (ACE_thread_t tid,
                                                        ACE_thread_t *o_id)
@@ -1343,7 +1342,6 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::dispatch
       // Next dispatch the notification handlers (if there are any to
       // dispatch).  These are required to handle multi-threads that
       // are trying to update the <Reactor>.
-
       else if (this->dispatch_notification_handlers
                (dispatch_set,
                 active_handle_count,

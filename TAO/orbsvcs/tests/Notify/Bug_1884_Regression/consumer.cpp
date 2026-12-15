@@ -173,7 +173,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       throw;
     }
 
-
     ACE_Time_Value tv (runtime);
     orb->run (tv);
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Consumer done.\n")));
@@ -199,7 +198,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     std::cerr << "Consumer: Some exceptions was caught!" << std::endl;
     return 1;
   }
-
 
   return 0;
 }

@@ -1,4 +1,3 @@
-
 #include "Server_Task.h"
 #include "Sender_i.h"
 #include "tao/ORB_Core.h"
@@ -28,11 +27,7 @@ Server_Task::svc ()
   /// Yes, wait on event twice. One for making sure that we have got
   /// all the clients  come and register with us.
   this->event_.wait ();
-
-
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) Start doing some work....\n"));
-
-
   try
     {
       // Before start

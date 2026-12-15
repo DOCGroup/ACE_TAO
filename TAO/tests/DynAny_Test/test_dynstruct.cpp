@@ -246,7 +246,6 @@ Test_DynStruct::run_test ()
           ++this->error_count_;
         }
 
-
       ACE_DEBUG ((LM_DEBUG,
                   "testing: current_member_name/current_member_kind\n"));
 

@@ -29,7 +29,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 #define OBV_VERITY(Condition) \
 { \
     if ((Condition)==0) \
@@ -368,7 +367,6 @@ int test_basic_invocations (Test * test_object)
   return fail;
 }
 
-
 int test_boxed_string()
 {
   int fail = 0;
@@ -467,7 +465,6 @@ int test_boxed_string()
   vbstring2->_remove_ref ();
   return fail;
 }
-
 
 int test_boxed_string_invocations (Test * test_object)
 {
@@ -619,7 +616,6 @@ int test_boxed_sequence ()
     }
   return fail;
 }
-
 
 int test_boxed_sequence_invocations (Test * test_object)
 {
@@ -803,7 +799,6 @@ int test_boxed_struct ()
   return fail;
 }
 
-
 int test_boxed_struct_invocations (Test * test_object)
 {
   int fail = 0;
@@ -865,7 +860,6 @@ int test_boxed_struct_invocations (Test * test_object)
       OBV_VERITY (p3->l() == fs1.l);
       OBV_VERITY ((p3->abstruct()).s1 == fs1.abstruct.s1);
       OBV_VERITY ((p3->abstruct()).s2 == fs1.abstruct.s2);
-
 
       p1->_remove_ref ();
       p2->_remove_ref ();
@@ -1015,7 +1009,6 @@ int test_boxed_array()
 
   return fail;
 }
-
 
 int test_boxed_array_invocations (Test * test_object)
 {
@@ -1267,8 +1260,6 @@ int test_boxed_union()
   return fail;
 }
 
-
-
 int test_boxed_union_invocations (Test * test_object)
 {
   int fail = 0;
@@ -1473,11 +1464,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   fail += test_boxed_union_invocations (test_object.in ());
 
-
   try
     {
       test_object->shutdown ();
-
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) client - test finished\n"));
 
       orb->destroy ();

@@ -128,7 +128,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   PortableServer::POAManager_var bad_pm;
   CORBA::PolicyList policies;
   policies.length (1);
-
   EndpointPolicy::EndpointList list;
   list.length (1);
   list[0] = new IIOPEndpointValue_i("localhost", endpoint_port);
@@ -184,6 +183,5 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   root_poa->destroy (true, true);
 
   orb->destroy ();
-
   return 0;
 }

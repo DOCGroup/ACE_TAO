@@ -105,7 +105,6 @@ Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 static CosNotifyChannelAdmin::SupplierAdmin_ptr
 create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 {
@@ -127,7 +126,6 @@ send_event (int id)
     CORBA::string_dup ("TAO Test Suite");
   event.header.fixed_header.event_type.type_name =
     CORBA::string_dup ("Filtered Structured Event Notification Svc test");
-
   event.header.fixed_header.event_name = CORBA::string_dup ("test");
   event.header.variable_header.length (1);
 
@@ -180,7 +178,6 @@ void add_admin_filter (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
 
   CosNotifyFilter::ConstraintExpSeq constraint_list (1);
   constraint_list.length (1);
-
   constraint_list[0].event_types.length (0);
   constraint_list[0].constraint_expr = CORBA::string_dup ("type != 0");
 

@@ -192,7 +192,6 @@ visit_in (TAO_Constraint_Visitor* visitor,
   return visitor->visit_in (expr);
 }
 
-
 TAO_Constraint*
 TAO_Binary_Constraint::left_operand () const
 {
@@ -300,7 +299,6 @@ TAO_Literal_Constraint (TAO_Literal_Constraint const& lit)
 {
   this->copy (lit);
 }
-
 
 TAO_Literal_Constraint::
 TAO_Literal_Constraint (CORBA::Any* any)
@@ -604,7 +602,6 @@ operator== (TAO_Literal_Constraint const& left,
   return return_value;
 }
 
-
 bool
 operator< (TAO_Literal_Constraint const& left,
            TAO_Literal_Constraint const& right)
@@ -683,7 +680,6 @@ operator== (TAO::String_Manager const& left,
                              (char const*) right) == 0;
   return result;
 }
-
 
 TAO_Literal_Constraint
 operator+ (TAO_Literal_Constraint const& left,

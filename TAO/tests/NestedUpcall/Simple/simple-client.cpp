@@ -152,8 +152,6 @@ ACT_TMAIN (int argc, ACE_TCHAR **argv)
                                 server.in ());
 
       client_tasks.svc ();
-
-
       if (shutdown_server)
         {
           server->shutdown ();

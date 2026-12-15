@@ -36,9 +36,7 @@ TAO::CSD::TP_Queue::put(TP_Request* request)
       this->tail_->next_ = request;
       this->tail_ = request;
     }
-
 }
-
 
 void
 TAO::CSD::TP_Queue::accept_visitor(TP_Queue_Visitor& visitor)

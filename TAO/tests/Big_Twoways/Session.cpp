@@ -181,7 +181,6 @@ Session::echo_payload (Test::Payload const &the_payload)
   return retval._retn ();
 }
 
-
 void
 Session::destroy ()
 {
@@ -239,5 +238,4 @@ Session::terminate (CORBA::Boolean success)
     {
       ex._tao_print_exception ("Session::terminate, ignored");
     }
-
 }

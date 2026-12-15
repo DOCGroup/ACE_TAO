@@ -549,7 +549,6 @@ Tree_Test::execute (TAO_Naming_Client &root_context)
       return -1;
     }
 
-
   ACE_DEBUG ((LM_DEBUG,
               "All functions work properly\n"));
   return 0;

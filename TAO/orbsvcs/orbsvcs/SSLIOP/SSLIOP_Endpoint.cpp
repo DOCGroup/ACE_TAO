@@ -80,7 +80,6 @@ TAO_SSLIOP_Endpoint::TAO_SSLIOP_Endpoint (::SSLIOP::SSL const *ssl_component,
   this->trust_.trust_in_client = 1;
 }
 
-
 TAO_SSLIOP_Endpoint &
 TAO_SSLIOP_Endpoint::operator= (TAO_SSLIOP_Endpoint const &other)
 {
@@ -121,7 +120,6 @@ TAO_SSLIOP_Endpoint::addr_to_string (char *buffer, size_t length)
 
   return 0;
 }
-
 
 TAO_Endpoint *
 TAO_SSLIOP_Endpoint::next ()
@@ -228,7 +226,6 @@ TAO_SSLIOP_Endpoint::hash ()
   return this->hash_val_;
 }
 
-
 ACE_INET_Addr const &
 TAO_SSLIOP_Endpoint::object_addr () const
 {
@@ -302,13 +299,11 @@ TAO_SSLIOP_Synthetic_Endpoint::TAO_SSLIOP_Synthetic_Endpoint (::SSLIOP::SSL cons
 {
 }
 
-
 TAO_SSLIOP_Synthetic_Endpoint::TAO_SSLIOP_Synthetic_Endpoint (TAO_IIOP_Endpoint *iiop_endp)
   : TAO_SSLIOP_Endpoint ((const ::SSLIOP::SSL *)0, iiop_endp)
 {
    this->ssl_component_.port = iiop_endp->port ();
 }
-
 
 CORBA::Boolean
 TAO_SSLIOP_Synthetic_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)

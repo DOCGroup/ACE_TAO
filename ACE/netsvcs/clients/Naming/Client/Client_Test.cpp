@@ -48,7 +48,6 @@ Client_Test::open ()
   return 0;
 }
 
-
 int
 Client_Test::close ()
 {

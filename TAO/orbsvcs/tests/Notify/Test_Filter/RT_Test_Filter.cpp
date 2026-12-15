@@ -21,7 +21,6 @@ TAO_Notify_Tests_RT_Test_Filter::constraint_grammar ()
   return CORBA::string_dup ("ETCL");
 }
 
-
 CosNotifyFilter::ConstraintInfoSeq*
 TAO_Notify_Tests_RT_Test_Filter::add_constraints (CosNotifyFilter::ConstraintExpSeq const& constraint_list)
 {

@@ -25,7 +25,6 @@
 #include <orbsvcs/FT_ReplicationManagerC.h>
 #include <ace/Thread_Manager.h>
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /////////////////////
@@ -229,7 +228,6 @@ namespace TAO
     char const * ns_name_;
 
     ::CosNaming::NamingContext_var naming_context_;
-
     ::CosNaming::Name this_name_;
 
     /**

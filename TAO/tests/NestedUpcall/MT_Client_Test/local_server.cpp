@@ -70,7 +70,6 @@ MT_Server::read_ior (ACE_TCHAR *filename)
   return 0;
 }
 
-
 int
 MT_Server::parse_args ()
 {
@@ -235,7 +234,6 @@ MT_Server::~MT_Server ()
     }
 }
 
-
 int
 MT_Server::run_ORB_briefly ()
 {
@@ -256,7 +254,6 @@ MT_Server::run_ORB_briefly ()
                 root_poa->activate_object (&mT_Object_i_);
 
               CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
-
               MT_Object_var tmp =
                 MT_Object::_narrow (object_act.in ());
 

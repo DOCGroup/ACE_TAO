@@ -68,7 +68,6 @@ Servant_Activator::incarnate (PortableServer::ObjectId const &id,
     return new test_i_with_reference_counting;
 }
 
-
 void
 Servant_Activator::etherealize (PortableServer::ObjectId const &id,
                                 PortableServer::POA_ptr ,

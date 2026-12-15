@@ -136,8 +136,6 @@ Server::run ()
       ex._tao_print_exception ("server::init");
       return -1;
     }
-
-
   return 0;
 }
 

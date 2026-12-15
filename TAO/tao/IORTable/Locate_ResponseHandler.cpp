@@ -49,7 +49,6 @@ TAO_AMH_Locate_ResponseHandler::forward_ior (char const *ior,
   this->_tao_rh_send_location_forward (fwd.in(), is_perm);
 }
 
-
 void *
 TAO_AMH_Locate_ResponseHandler::_downcast (char const *)
 {
@@ -76,6 +75,4 @@ TAO_AMH_Locate_ResponseHandler::_interface_repository_id () const
 {
   return nullptr;
 }
-
-
 TAO_END_VERSIONED_NAMESPACE_DECL
