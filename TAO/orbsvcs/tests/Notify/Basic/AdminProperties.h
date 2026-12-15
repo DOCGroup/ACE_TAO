@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file   AdminProperties.h
- *
- * Test for EC Admin QoS properties.
- *
+ *  @file AdminProperties.h
+ * @brief Test for EC Admin QoS properties.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef ADMINPROPERTIES
 #define ADMINPROPERTIES
@@ -18,7 +13,6 @@
 #include "Notify_StructuredPushSupplier.h"
 
 class AdminProperties;
-/***************************************************************************/
 
 class AdminProperties_StructuredPushConsumer : public TAO_Notify_Tests_StructuredPushConsumer
 {
@@ -35,7 +29,6 @@ protected:
   ACE_Atomic_Op <TAO_SYNCH_MUTEX, CORBA::Long> events_received_;
 };
 
-
 /**
  * @class AdminProperties_Task
  *
@@ -46,7 +39,6 @@ protected:
 class AdminProperties_Task : public ACE_Task_Base
 {
 public:
-  /// Constructor.
   AdminProperties_Task ();
 
   /// Init this object.
@@ -64,8 +56,6 @@ private:
   /// Client Object.
   AdminProperties* client_;
 };
-
-/***************************************************************************/
 
 /**
  * @class AdminProperties

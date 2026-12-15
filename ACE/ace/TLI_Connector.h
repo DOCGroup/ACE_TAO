@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    TLI_Connector.h
- *
+ *  @file TLI_Connector.h
  *  @author Doug Schmidt
  */
-//=============================================================================
 
 #ifndef ACE_TLI_CONNECTOR_H
 #define ACE_TLI_CONNECTOR_H

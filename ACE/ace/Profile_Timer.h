@@ -1,6 +1,5 @@
 /**
- *  @file    Profile_Timer.h
- *
+ *  @file Profile_Timer.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

@@ -1,12 +1,8 @@
-//=============================================================================
 /**
-*  @file   be_visitor_template_export.cpp
-*
-*  This visitor generates template instantiations with export macro
-*
+*  @file be_visitor_template_export.cpp
+*  @brief This visitor generates template instantiations with export macro
 *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
 */
-//=============================================================================
 
 #include "be_visitor_template_export.h"
 #include "be_visitor_context.h"

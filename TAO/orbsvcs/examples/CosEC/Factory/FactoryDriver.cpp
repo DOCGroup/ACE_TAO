@@ -72,7 +72,6 @@ FactoryDriver::start (int argc, ACE_TCHAR *argv [])
 
       poa_manager->activate ();
 
-
       // Initialization of the naming service.
       if (naming_client_.init (orb_.in ()) != 0)
         ACE_ERROR_RETURN ((LM_ERROR,

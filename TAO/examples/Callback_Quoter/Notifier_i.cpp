@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Notifier_i.cpp
+ *  @file Notifier_i.cpp
  *
- * Implementation of the Notifier_i class. This class is the servant
+ * @brief Implementation of the Notifier_i class. This class is the servant
  * object for the callback quoter server.
  *
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "Notifier_i.h"
 
@@ -184,7 +181,6 @@ Notifier_i::shutdown ()
 
   ACE_DEBUG ((LM_DEBUG,
               "The Callback Quoter server is shutting down...\n"));
-
 
   // Instruct the ORB to shutdown.
   this->orb_->shutdown ();

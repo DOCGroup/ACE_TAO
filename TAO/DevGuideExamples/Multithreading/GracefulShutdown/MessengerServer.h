@@ -5,7 +5,6 @@
 #include "ace/Task.h"
 #include <iostream>
 
-//Class MessengerServer
 class MessengerServer
 {
 public:

@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    marshal_cs.cpp
+ *  @file marshal_cs.cpp
  *
- *  Concrete visitor for valuetypes.
+ *  @brief Concrete visitor for valuetypes.
  *  This one provides code generation for marshalling.
  *
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de>
  */
-//=============================================================================
 
 #include "valuetype.h"
 

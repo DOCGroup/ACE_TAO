@@ -2,22 +2,16 @@ eval '(exit $?0)' && eval 'exec perl -w -S $0 ${1+"$@"}'
     & eval 'exec perl -w -S $0 $argv:q'
     if 0;
 
-# ******************************************************************
 #      Author: Chad Elliott
 #        Date: 7/17/2007
 # Description: A script to generate the Notify Service Monitor modules
-# ******************************************************************
 
-# ******************************************************************
 # Pragma Section
-# ******************************************************************
 
 use strict;
 use File::Path;
 
-# ******************************************************************
 # Main Section
-# ******************************************************************
 
 if (!defined $ENV{OPALORB_ROOT}) {
   print STDERR "Please set the OPALORB_ROOT environment variable ",

@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    structure.h
+ *  @file structure.h
  *
- *  Concrete visitor for the STRUCTURE class
+ *  @brief Concrete visitor for the STRUCTURE class
  *  This one provides the generic visitor for the Structure node.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_STRUCTURE_STRUCTURE_H_
 #define _BE_VISITOR_STRUCTURE_STRUCTURE_H_
@@ -15,9 +13,7 @@
 /**
  * @class be_visitor_structure
  *
- * @brief be_visitor_structure
- *
- * This is the base visitor for structure
+ * @brief This is the base visitor for structure
  */
 class be_visitor_structure : public be_visitor_scope
 {

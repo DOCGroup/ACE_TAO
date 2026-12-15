@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    demux_stats.cpp
- *
+ *  @file demux_stats.cpp
  *  @author Vishal Kachroo
  */
-//=============================================================================
 
 
 // FUZZ: disable check_for_math_include
@@ -31,7 +28,6 @@ private :
 
   int iterations;
 };
-
 
 // parse command line arguments (if any).
 int

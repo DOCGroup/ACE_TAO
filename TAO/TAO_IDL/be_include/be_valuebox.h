@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    be_valuebox.h
+ *  @file be_valuebox.h
  *
- *  Extension of class AST_Valuebox that provides additional means for C++
+ *  @brief Extension of class AST_Valuebox that provides additional means for C++
  *  mapping.
  *
  *  @author Gary Maxey
  */
-//=============================================================================
 
 #ifndef TAO_BE_VALUEBOX_H
 #define TAO_BE_VALUEBOX_H

@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    cdr_op_cs.h
+ *  @file cdr_op_cs.h
  *
- *  Visitors for generation of code for Sequences in client stubs. This one
+ *  @brief Visitors for generation of code for Sequences in client stubs. This one
  *  generates the CDR operators.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_SEQUENCE_CDR_OP_CS_H_
 #define _BE_VISITOR_SEQUENCE_CDR_OP_CS_H_
@@ -16,9 +13,7 @@
 /**
  * @class be_visitor_sequence_cdr_op_cs
  *
- * @brief be_visitor_sequence_cdr_op_cs
- *
- * This is a concrete visitor for sequence that generates the CDR operator
+ * @brief This is a concrete visitor for sequence that generates the CDR operator
  * implementations
  */
 class be_visitor_sequence_cdr_op_cs : public be_visitor_decl

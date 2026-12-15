@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    Dump.h
+ *  @file Dump.h
  *
- * A prototype mechanism that allow all ACE objects to be registered
+ * @brief A prototype mechanism that allow all ACE objects to be registered
  * with a central in-memory "database" that can dump the state of all
  * live ACE objects (e.g., from within a debugger).
  *
@@ -27,8 +26,9 @@
  *  dumpable classes.  In such cases we typically want only one
  *  dump, corresponding to the most derived instance.  Thanks to
  *  Christian Millour (chris@etca.fr) for illustrating how to do
- *  this.  Note, however, that this scheme doesn't generalize to
- *  work with multiple-inheritance or virtual base classes.
+ *  this.
+ * @note This scheme doesn't generalize to work with multiple-inheritance
+ * or virtual base classes.
  *
  * Future work includes:
  *
@@ -39,8 +39,6 @@
  *
  *  @author Doug Schmidt
  */
-//=============================================================================
-
 
 #ifndef ACE_DUMP_H
 #define ACE_DUMP_H
@@ -127,7 +125,8 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 private:
-  ACE_ODB (); // Ensure we have a Singleton...
+  /// Ensures that instances are created through instance().
+  ACE_ODB ();
 
   struct Tuple
   {

@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    SchedEntry.h
- *
+ *  @file SchedEntry.h
  *  @author Chris Gill <cdgill@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef SCHEDENTRY_H
 #define SCHEDENTRY_H
@@ -24,7 +20,6 @@ class Task_Entry_Link;
 class Dispatch_Entry;
 class Dispatch_Entry_Link;
 class Dispatch_Proxy_Iterator;
-
 
 /**
  * @class Dispatch_Entry_Link
@@ -67,7 +62,6 @@ private:
   Dispatch_Entry &dispatch_entry_;
 };
 
-
 /**
  * @class Task_Entry
  *
@@ -102,7 +96,6 @@ public:
   // Constructor.
   Task_Entry ();
 
-  // Destructor.
   ~Task_Entry ();
 
   // Merges dispatches according to info type, update
@@ -315,7 +308,6 @@ private:
   /// the type of call dependency
   Dependency_Type dependency_type_;
 };
-
 
 /**
  * @class Dispatch_Entry

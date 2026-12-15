@@ -1,6 +1,5 @@
 /**
  *  @file Builder.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -69,7 +68,6 @@ public:
   build_event_channel (TAO_Notify_EventChannelFactory* ecf
                        , const CosNotifyChannelAdmin::ChannelID id
                        , char const *ec_name = nullptr);
-
 
   /// Build ConsumerAdmin
   virtual CosNotifyChannelAdmin::ConsumerAdmin_ptr

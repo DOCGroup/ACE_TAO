@@ -448,8 +448,6 @@ namespace TAO
         }
     }
 
-    // *********************************************************************
-
     // Initialization and registration of dynamic service object.
 
     int

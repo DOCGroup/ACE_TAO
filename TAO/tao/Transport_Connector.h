@@ -1,13 +1,11 @@
-//=============================================================================
 /**
  *  @file Transport_Connector.h
  *
- *  Define the interface for the Connector component in TAO's
+ *  @brief Define the interface for the Connector component in TAO's
  *  pluggable protocol framework.
  *
  *  @author  Fred Kuhns <fredk@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_CONNECTOR_H
 #define TAO_CONNECTOR_H
@@ -58,7 +56,6 @@ public:
   /// Default constructor.
   TAO_Connector (CORBA::ULong tag);
 
-  /// The destructor.
   virtual ~TAO_Connector ();
 
   /**

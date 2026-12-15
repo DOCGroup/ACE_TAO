@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Exception.h
- *
+ *  @file Exception.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef _ACEXML_EXCEPTION_H_
 #define _ACEXML_EXCEPTION_H_
@@ -53,7 +50,6 @@ public:
   virtual void print () const = 0;
 
 protected:
-  /// Default constructor.
   ACEXML_Exception ();
 
   /// All exceptions have names.  This name is used to identify the

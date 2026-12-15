@@ -1,13 +1,11 @@
-// ============================================================================
 /**
- *  @file   Notify_Logging_Service.h
+ *  @file Notify_Logging_Service.h
  *
- *  Front End of the Telecom Log Service
+ *  @brief Front End of the Telecom Log Service
  *  Notify_Logging_Service
  *
  *  @author D A Hanvey (d.hanvey@qub.ac.uk)
  */
-// ============================================================================
 
 #ifndef NOTIFY_LOGGING_SERVICE_H
 #define NOTIFY_LOGGING_SERVICE_H
@@ -22,14 +20,10 @@
 
 #define NOTIFY_KEY "NotifyLogFactory"
 
+/// Implements the Telecom Log Service using Notification Service.
 class Notify_Logging_Service
   : public ACE_Task_Base
 {
-  // = TITLE
-  //   Notify_Logging_Service
-  //
-  // = DESCRIPTION
-  //   Implementation of the Telecom Log Service
 
  public:
   Notify_Logging_Service ();
@@ -66,7 +60,6 @@ protected:
 
   /// Runs worker threads.
   int svc () override;
-  // Run worker threads.
 
   // = Data members
 

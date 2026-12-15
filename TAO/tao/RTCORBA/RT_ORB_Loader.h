@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    RT_ORB_Loader.h
- *
- *   Header file for Loading RT_ORB.
- *
+ *  @file RT_ORB_Loader.h
+ *   @brief Header file for Loading RT_ORB.
  *  @author  Priyanka Gontla <gontla_p@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_RT_ORB_LOADER_H
 #define TAO_RT_ORB_LOADER_H
@@ -33,7 +29,6 @@ class TAO_RTCORBA_Export TAO_RT_ORB_Loader : public ACE_Service_Object
 public:
   TAO_RT_ORB_Loader () = default;
 
-  /// Destructor.
   ~TAO_RT_ORB_Loader () override;
 
   /// Initialize the RT ORB loader hooks.

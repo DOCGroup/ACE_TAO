@@ -2,16 +2,12 @@
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// ************************************************************
-
 ACE_INLINE int
 ACE_Token_Proxy_Queue::size ()
 {
   ACE_TRACE ("ACE_Token_Proxy_Queue::size");
   return this->size_;
 }
-
-// ************************************************************
 
 ACE_INLINE int
 ACE_TPQ_Entry::waiting () const
@@ -84,8 +80,6 @@ ACE_Token_Proxy_Queue::head ()
     return this->head_;
 }
 
-// **************************************************
-
 ACE_INLINE void
 ACE_Tokens::visit (int v)
 {
@@ -123,8 +117,6 @@ ACE_Tokens::name ()
   ACE_TRACE ("ACE_Tokens::name");
   return this->token_name_;
 }
-
-// ************************************************************
 
 ACE_INLINE int
 ACE_TPQ_Entry::nesting_level () const
@@ -174,8 +166,6 @@ ACE_TPQ_Entry::equal_client_id (ACE_TCHAR const *id)
   return (ACE_OS::strcmp (this->client_id (), id) == 0);
 }
 
-// ************************************************************
-
 ACE_INLINE
 ACE_Local_Mutex::ACE_Local_Mutex (ACE_TCHAR const *token_name,
                                   int ignore_deadlock,
@@ -208,8 +198,6 @@ ACE_Token_Name::name () const
   return this->token_name_;
 }
 
-// ************************************************************
-
 ACE_INLINE
 ACE_Local_RLock::ACE_Local_RLock (ACE_TCHAR const *token_name,
                                   int ignore_deadlock,
@@ -219,8 +207,6 @@ ACE_Local_RLock::ACE_Local_RLock (ACE_TCHAR const *token_name,
   this->open (token_name, ignore_deadlock, debug);
 }
 
-// ************************************************************
-
 ACE_INLINE
 ACE_Local_WLock::ACE_Local_WLock (ACE_TCHAR const *token_name,
                                   int ignore_deadlock,
@@ -229,9 +215,6 @@ ACE_Local_WLock::ACE_Local_WLock (ACE_TCHAR const *token_name,
   ACE_TRACE ("ACE_Local_WLock::ACE_Local_WLock");
   this->open (token_name, ignore_deadlock, debug);
 }
-
-// ************************************************************
-
 
 ACE_INLINE void
 ACE_Token_Name::operator= (ACE_Token_Name const &rhs)

@@ -2,7 +2,6 @@
 #define ACE_MONOTONIC_TIME_POLICY_H
 /**
  *  @file Monotonic_Time_Policy.h
- *
  *  @author Martin Corino <mcorino@remedy.nl>
  */
 #include /**/ "ace/pre.h"

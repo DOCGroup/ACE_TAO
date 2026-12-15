@@ -489,7 +489,6 @@ TAO::PG_Object_Group::get_type_id () const
   return CORBA::string_dup (this->type_id_);
 }
 
-
 ///////////////////
 // Internal method
 
@@ -515,7 +514,6 @@ TAO::PG_Object_Group::increment_version ()
     }
   return result;
 }
-
 
 //////////////////
 // Internal method

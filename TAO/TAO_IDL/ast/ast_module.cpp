@@ -138,9 +138,6 @@ AST_Module::dump (ACE_OSTREAM_TYPE &o)
   this->dump_i (o, "}");
 }
 
-// We actually want to match the LAST module found in
-// the scope being searched not the FIRST one in the
-// list.
 AST_Decl *
 AST_Module::adjust_found (
   bool /*ignore_fwd*/,
@@ -318,8 +315,6 @@ AST_Module::special_lookup (UTL_ScopedName *e,
 {
   return this->look_in_prev_mods (e, full_def_only, final_parent_decl);
 }
-
-//================================================
 
 AST_PredefinedType *
 AST_Module::fe_add_predefined_type (AST_PredefinedType *t)

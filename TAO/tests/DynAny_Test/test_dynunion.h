@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    test_dynunion.h
- *
- *  Header file for class to test DynUnion.
- *
+ *  @file test_dynunion.h
+ *  @brief Header file for class to test DynUnion.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #if !defined (TEST_DYNUNION_H)
 #define TEST_DYNUNION_H

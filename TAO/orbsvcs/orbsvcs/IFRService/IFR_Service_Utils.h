@@ -1,8 +1,6 @@
 /**
- *  @file    IFR_Service_Utils.h
- *
- *    Implement wrappers useful to IFR Service clients and servers.
- *
+ *  @file IFR_Service_Utils.h
+ *    @brief Implement wrappers useful to IFR Service clients and servers.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu> Jaiganesh Balasubramanian <jai@doc.ece.uci.edu> Priyanka Gontla <pgontla@doc.ece.uci.edu>
  */
 

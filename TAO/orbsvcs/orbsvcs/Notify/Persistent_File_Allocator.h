@@ -1,14 +1,12 @@
-//=============================================================================
 /**
- *  @file    Persistent_File_Allocator.h
+ *  @file Persistent_File_Allocator.h
  *
- *  A Persistent_File_Allocator manages a free list and allocates and
+ *  @brief A Persistent_File_Allocator manages a free list and allocates and
  *  deallocates blocks from a Random_File.  There should be only one
  *  Persistent_File_Allocator for each Random_File.
  *
  *  @author Jonathan Pollack <pollack_j@ociweb.com>
  */
-//=============================================================================
 
 #ifndef PERSISTENT_FILE_ALLOCATOR_H
 #define PERSISTENT_FILE_ALLOCATOR_H
@@ -122,9 +120,7 @@ private:
 class TAO_Notify_Serv_Export Persistent_File_Allocator
 {
 public:
-  /// The constructor.
   Persistent_File_Allocator();
-  /// The destructor.
   ~Persistent_File_Allocator();
 
   bool open (ACE_TCHAR const* filename,

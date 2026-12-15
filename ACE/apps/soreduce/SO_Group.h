@@ -7,10 +7,9 @@
 
 #include "Library.h"
 
-// A shared object group is a wrapper around all of the information needed to
-// analize a collection of applications so that common shared libraries can
-// be reduced.
-
+/**
+ * @brief Holds information used to reduce libraries shared by applications.
+ */
 class SO_Group
 {
 public:

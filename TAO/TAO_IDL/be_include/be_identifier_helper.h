@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    be_identifier_helper.h
- *
- *  Utilities associated with UTL_Identifier.
- *
+ *  @file be_identifier_helper.h
+ *  @brief Utilities associated with UTL_Identifier.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef BE_IDENTIFIER_HELPER_H
 #define BE_IDENTIFIER_HELPER_H
@@ -43,12 +39,12 @@ struct TAO_IDL_BE_Export IdentifierHelper
   static std::string
   orig_sn (UTL_ScopedName * scoped_name, bool for_idl = true);
 
-  // Detects case-insensitive match with IDL keyword.
+  /// Detects case-insensitive match with IDL keyword.
   static bool
   is_idl_keyword (std::string const& local_name);
 
-  // Preserves the 'escape' (leading underscore) in a
-  // generated identifier if necessary.
+  /// Preserves the 'escape' (leading underscore) in a
+  /// generated identifier if necessary.
   static std::string
   try_escape (std::string const& local_name);
 };

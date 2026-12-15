@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    Method_Request.h
- *
+ *  @file Method_Request.h
  *  @author Andres Kruse <Andres.Kruse@cern.ch>
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef ACE_METHOD_REQUEST_H
 #define ACE_METHOD_REQUEST_H
@@ -41,10 +37,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Method_Request
 {
 public:
-  /// Constructor.
   ACE_Method_Request (unsigned long priority = 0);
 
-  /// Destructor.
   virtual ~ACE_Method_Request () = default;
 
   // = Accessors.
@@ -58,7 +52,7 @@ public:
    * method to order the method requests in the queue by priority.
    * 0 is the lowest priority.
    *
-   * @param prio   unsigned long, the new priority value for this object.
+   * The @a prio is the new priority value for this object.
    *
    * @sa ACE_Activation_Queue::enqueue
    */

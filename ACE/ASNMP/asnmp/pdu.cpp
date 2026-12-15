@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file     pdu.cpp
+ *  @file pdu.cpp
  *
- *  Pdu class implementation. Encapsulation of an SMI Protocol
+ *  @brief Pdu class implementation. Encapsulation of an SMI Protocol
  *  Data Unit (PDU) in C++.
  *
  *  @author Peter E MellquistMichael R MacFaden  mrm@cisco.com - rework & ACE port
  */
-//=============================================================================
 
 /*===================================================================
   Copyright (c) 1996
@@ -173,8 +170,6 @@ char const * Pdu::to_string()
   return output_;
 }
 
-
-//=====================[ extract Vbs from Pdu ]==========================
 // how do you know that the caler has enough memory???
 // should I self allocate this in here and require the
 // caller then to free it up at soem later time
@@ -312,7 +307,6 @@ char const *Pdu::agent_error_reason()
     return output_;
 }
 
-//=====================[ set the error status ]==========================
 // friend
 void set_error_status( Pdu *pdu, const int status)
 {
@@ -377,7 +371,6 @@ void Pdu::set_type( unsigned short type)
    pdu_type_ = type;
 }
 
-
 // trim off the last vb
 int Pdu::trim(const int p)
 {
@@ -396,7 +389,6 @@ int Pdu::trim(const int p)
    }
    return 1;
 }
-
 
 // delete a Vb anywhere within the Pdu
 int Pdu::delete_vb( const int p)
@@ -423,13 +415,11 @@ void Pdu::delete_all_vbs()
    vb_count_ = 0;
 }
 
-
 // set notify timestamp
 void Pdu::set_notify_timestamp( TimeTicks const & timestamp)
 {
    notify_timestamp_ = timestamp;
 }
-
 
 // get notify timestamp
 void Pdu::get_notify_timestamp( TimeTicks & timestamp) const

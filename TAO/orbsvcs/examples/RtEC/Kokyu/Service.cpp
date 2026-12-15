@@ -69,8 +69,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         poa->the_POAManager ();
       poa_manager->activate ();
 
-      // ****************************************************************
-
       // Create an scheduling service
       POA_RtecScheduler::Scheduler* sched_impl = 0;
 
@@ -92,7 +90,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       RtecScheduler::Scheduler_var scheduler =
         sched_impl->_this ();
 
-      // ****************************************************************
       TAO_EC_Event_Channel_Attributes attributes (poa.in (),
                                                   poa.in ());
       attributes.scheduler = scheduler.in (); // no need to dup
@@ -100,7 +97,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       TAO_EC_Event_Channel ec_impl (attributes);
       RtecEventChannelAdmin::EventChannel_var event_channel =
         ec_impl._this ();
-      // ****************************************************************
 
       // Create a consumer, intialize its RT_Info structures, and
       // connnect to the event channel....
@@ -190,8 +186,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "consumers connected\n"));
 
-      // ****************************************************************
-
       RtecScheduler::handle_t supplier1_rt_info =
         scheduler->create ("supplier1");
 
@@ -237,8 +231,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       consumer_proxy2->connect_push_supplier (supplier2.in (),
                                              supplier_qos2.get_SupplierQOS ());
       ACE_DEBUG ((LM_DEBUG, "suppliers connected\n"));
-
-      // ****************************************************************
 
       //Timer Registration part
 
@@ -309,7 +301,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "timeout consumers connected\n"));
 
-      // ****************************************************************
       //Registering dependency between timeout consumers and our suppliers
       //with the scheduler
 
@@ -322,8 +313,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                  supplier2_rt_info,
                                  1,
                                  RtecBase::TWO_WAY_CALL);
-
-      // ****************************************************************
 
       // At this point the consumer and supplier are connected to the
       // EC, they have provided their QoS info to the Scheduling
@@ -376,7 +365,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                             anomalies.in (),
                                             ACE_TEXT("schedule.out"));
 
-      // ****************************************************************
       ACE_DEBUG ((LM_DEBUG, "Pushing events\n"));
 
       ACE_hthread_t thr_handle;
@@ -419,8 +407,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->run ();
 
-      // ****************************************************************
-
       // We should do a lot of cleanup (disconnect from the EC,
       // deactivate all the objects with the POA, etc.) but this is
       // just a simple demo so we are going to be lazy.
@@ -433,8 +419,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     }
   return 0;
 }
-
-// ****************************************************************
 
 int parse_args (int argc, ACE_TCHAR *argv[])
 {

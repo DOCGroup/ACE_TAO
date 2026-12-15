@@ -1,15 +1,13 @@
-//=============================================================================
 /**
- *  @file    be_valuetype_fwd.h
+ *  @file be_valuetype_fwd.h
  *
- *  Extension of class AST_Interface_Fwd that provides additional
+ *  @brief Extension of class AST_Interface_Fwd that provides additional
  *  means for C++ mapping of a valuetype.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems Inc.
  *  @author Aniruddha Gokhale
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de>
  */
-//=============================================================================
 
 #ifndef BE_VALUETYPE_FWD_H
 #define BE_VALUETYPE_FWD_H

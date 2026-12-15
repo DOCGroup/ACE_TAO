@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Widget.h
- *
+ *  @file Widget.h
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  */
-//=============================================================================
 
 #ifndef WIDGET_H
 #define WIDGET_H

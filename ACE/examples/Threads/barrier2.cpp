@@ -29,27 +29,29 @@ public:
                int inp_serialize = 1);
 
   virtual int producer ();
-  // produce input for workers
 
   virtual int input (ACE_Message_Block *mb);
   // Fill one message block via a certain input strategy.
 
+  /// Forwards one message block via the selected output strategy.
   virtual int output (ACE_Message_Block *mb);
   // Forward one message block via a certain output strategy to the
   // next task if any.
 
+  /// Performs one message block-dependent service.
   virtual int service (ACE_Message_Block *mb, int iter);
   // Perform one message block dependant service.
 
 private:
   int put (ACE_Message_Block *mb, ACE_Time_Value *tv=nullptr) override;
 
+  /// Prints a message and waits for all other threads on each iteration.
   int svc () override;
   // Iterate <n_iterations> time printing off a message and "waiting"
   // for all other threads to complete this iteration.
 
   //FUZZ: disable check_for_lack_ACE_OS
-  // = Not needed for this test.
+  /// These lifecycle hooks are not needed for this test.
   int open (void *) override { return 0; }
   int close (u_long) override
   {

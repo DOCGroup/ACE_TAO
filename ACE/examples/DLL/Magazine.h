@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file    Magazine.h
+ *  @file Magazine.h
  *
- *  Abstract class whose methods are implemented by the derived
+ *  @brief Abstract class whose methods are implemented by the derived
  *  classes.
  *
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef MAGAZINE_H
 #define MAGAZINE_H

@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    client.cpp
- *
- *  C++ client side for testing interoperability with wchar data.
- *
+ *  @file client.cpp
+ *  @brief C++ client side for testing interoperability with wchar data.
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
-//=============================================================================
-
 
 #include "interop_wcharC.h"
 #include "wchar_reference.h"

@@ -1,20 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    valuetype_ss.cpp
- *
- *  Visitor generating code for Interfaces in the server skeletons file.
- *
+ *  @file valuetype_ss.cpp
+ *  @brief Generates server skeletons for valuetypes that support a concrete interface.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "valuetype.h"
 #include "nr_extern.h"
-
-// ************************************************************
-// Interface visitor for server skeletons.
-// ************************************************************
 
 be_visitor_valuetype_ss::be_visitor_valuetype_ss (be_visitor_context *ctx)
   : be_visitor_valuetype (ctx)

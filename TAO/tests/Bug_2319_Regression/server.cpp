@@ -15,9 +15,7 @@ int calls_received = 0;
 ACE_TCHAR const *ior      = ACE_TEXT("file://test.ior");
 ACE_TCHAR const *ior_file = ACE_TEXT("test.ior");
 
-/***************************/
 /*** Servant Declaration ***/
-/***************************/
 
 class ST_AMH_Servant : public virtual POA_Test::AMH_Roundtrip
 {
@@ -35,9 +33,7 @@ protected:
   CORBA::ORB_ptr orb_;
 };
 
-/****************************/
 /**** Server Declaration ****/
-/****************************/
 
 /**
  Class that performs all 'dirty' initialisation work that is common to
@@ -72,11 +68,6 @@ private:
   int write_ior_to_file (CORBA::String_var ior);
 };
 
-// ------------------------------------------------------------------------
-// ------------------------------------------------------------------------
-// ------------------------------------------------------------------------
-
-// ------------------------------------------------------------------------
 //
 int parse_args (int argc, ACE_TCHAR *argv[])
 {
@@ -101,9 +92,7 @@ int parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-/***************************/
 /*** Servant Definition ***/
-/***************************/
 
 // ------------------------------------------------------------------------
 //
@@ -128,7 +117,6 @@ ST_AMH_Servant::test_method (Test::AMH_RoundtripResponseHandler_ptr,
 
 /*** Server Declaration ***/
 
-// ------------------------------------------------------------------------
 //
 ST_AMH_Server::~ST_AMH_Server ()
 {
@@ -142,7 +130,6 @@ ST_AMH_Server::~ST_AMH_Server ()
     }
 }
 
-// ------------------------------------------------------------------------
 //
 int ST_AMH_Server::start_orb_and_poa (CORBA::ORB_var const &_orb)
 {
@@ -174,7 +161,6 @@ int ST_AMH_Server::start_orb_and_poa (CORBA::ORB_var const &_orb)
   return 0;
 }
 
-// ------------------------------------------------------------------------
 //
 void ST_AMH_Server::register_servant (ST_AMH_Servant *servant)
 {
@@ -203,7 +189,6 @@ void ST_AMH_Server::register_servant (ST_AMH_Servant *servant)
     }
 }
 
-// ------------------------------------------------------------------------
 //
 void ST_AMH_Server::run_event_loop ()
 {
@@ -224,7 +209,6 @@ void ST_AMH_Server::run_event_loop ()
     }
 }
 
-// ------------------------------------------------------------------------
 //
 int
 ST_AMH_Server::write_ior_to_file (CORBA::String_var iorstr)
@@ -244,8 +228,6 @@ ST_AMH_Server::write_ior_to_file (CORBA::String_var iorstr)
   return 0;
 }
 
-
-// ------------------------------------------------------------------------
 //
 static ACE_THR_FUNC_RETURN start_server(void* _arg)
 {
@@ -274,8 +256,6 @@ static ACE_THR_FUNC_RETURN start_client(void* _arg)
   return 0;
 }
 
-
-// ------------------------------------------------------------------------
 //
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

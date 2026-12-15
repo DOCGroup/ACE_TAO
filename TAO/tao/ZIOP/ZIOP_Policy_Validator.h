@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    ZIOP_Policy_Validator.h
+ *  @file ZIOP_Policy_Validator.h
  *
- *  This file contains the declaration for the ZIOP policy validator
+ *  @brief This file contains the declaration for the ZIOP policy validator
  *  interface.
  *
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
 
 #ifndef TAO_ZIOP_POLICY_VALIDATOR_H_
 #define TAO_ZIOP_POLICY_VALIDATOR_H_

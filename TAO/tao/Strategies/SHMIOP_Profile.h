@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file     SHMIOP_Profile.h
- *
- *   SHMIOP profile specific processing
- *
+ *  @file SHMIOP_Profile.h
+ *   @brief SHMIOP profile specific processing
  *  @author  Nanbor Wang <nanbor@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_SHMIOP_PROFILE_H
 #define TAO_SHMIOP_PROFILE_H
@@ -67,7 +62,6 @@ public:
 
   /// Destructor is to be called only through @c _decr_refcnt.
   ~TAO_SHMIOP_Profile ();
-
 
   /// Template methods, please see Profile.h for documentation.
   char *to_string () const override;

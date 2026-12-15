@@ -1,7 +1,7 @@
 /**
  * @file Bug_2912_Regression_Test.cpp
  *
- * Reproduces the problems reported in bug 2912:
+ * @brief Reproduces the problems reported in bug 2912:
  *   https://github.com/DOCGroup/bugzilla/issues/2912
  *
  * This test reproduces the following interactions:
@@ -228,7 +228,6 @@ init_ssl ()
     return false;
   }
 }
-
 
 /**
  * Server's ACE_Service_Handler
@@ -665,7 +664,6 @@ Acceptor::handle_accept (const ACE_Asynch_Accept::Result &result)
 
   --this->accept_cnt_;
 }
-
 
 /**
  * Client's ACE_Service_Handler

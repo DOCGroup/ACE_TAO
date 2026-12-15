@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file   receiver.h
- *
- *  receiver.h,v 1.1 2001/04/15 02:56:26 yamuna Exp
- *
+ *  @file receiver.h
+ *  @brief receiver.h,v 1.1 2001/04/15 02:56:26 yamuna Exp
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "orbsvcs/Naming/Naming_Client.h"
 #include "orbsvcs/AV/AVStreams_i.h"
@@ -50,6 +46,7 @@ public:
                     TAO_AV_Callback *&callback) override;
 
 private:
+  /// Receiver application callback.
   Receiver_Callback callback_;
 };
 
@@ -72,12 +69,12 @@ public:
             ACE_TCHAR *argv[]);
 
 protected:
+  /// The Naming Service Client.
   TAO_Naming_Client naming_client_;
 
   /// The endpoint reactive strategy.
   TAO_AV_Endpoint_Reactive_Strategy_B
   <Receiver_StreamEndPoint,TAO_VDev,AV_Null_MediaCtrl> reactive_strategy_;
-  /// The endpoint reactive strategy.
 
   TAO_MMDevice *mmdevice_;
   /// Receiver MMDevice.

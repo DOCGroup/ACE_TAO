@@ -1,5 +1,5 @@
 /// @file Bug_3505_Regression_Test.cpp
-/// Test bugzilla 3505
+/// @brief Test bugzilla 3505
 ///
 /// @author Johnny Willemsen <jwillemsen@remedy.nl>
 

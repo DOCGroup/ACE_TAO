@@ -11,8 +11,6 @@
 #include "tao/debug.h"
 #include "ace/Log_Msg.h"
 
-// ****************************************************************
-
 using ACE_UTF16_T = ACE_CDR::UShort;
 static constexpr size_t ACE_UTF16_CODEPOINT_SIZE = sizeof (ACE_UTF16_T);
 static constexpr ACE_CDR::ULong ACE_UL_UTF16_CODEPOINT_SIZE = static_cast<ACE_CDR::ULong>(ACE_UTF16_CODEPOINT_SIZE);

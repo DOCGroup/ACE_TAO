@@ -305,10 +305,7 @@ ACE_TMAIN (int argc,
 
       orb->run ();
 
-      // Hack for now....
       ACE_OS::sleep (1);
-
-      //orb->destroy ();
     }
   catch (CORBA::Exception const& ex)
     {

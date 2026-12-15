@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    be_home.h
+ *  @file be_home.h
  *
- *  Extension of class AST_Home that provides additional
+ *  @brief Extension of class AST_Home that provides additional
  *  means for C++ mapping of a component home.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef TAO_BE_HOME_H
 #define TAO_BE_HOME_H

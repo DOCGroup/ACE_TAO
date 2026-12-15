@@ -7,8 +7,6 @@
 #include "ace/Log_Msg.h"
 #endif /* GATEWAY_DEBUGGING */
 
-
-
 // This fixes a nasty bug with cfront-based compilers (like
 // Centerline).
 using FP_RETURN_TYPE = FPRT::Return_Type;

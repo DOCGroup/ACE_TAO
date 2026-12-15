@@ -1,8 +1,6 @@
 /**
  *  @file BiDirGIOP.h
- *
- *  Dynamic loader object for BiDir GIOP
- *
+ *  @brief Dynamic loader object for BiDir GIOP
  *  @author  Balachandran Natarajan <bala@cs.wustl.edu>
  */
 

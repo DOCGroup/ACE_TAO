@@ -17,7 +17,6 @@ public:
   Coordinator &operator= (Coordinator const &) = delete;
   Coordinator &operator= (Coordinator &&) = delete;
 
-
   /// Check if all the peers have registered already
   int has_all_peers () const;
 

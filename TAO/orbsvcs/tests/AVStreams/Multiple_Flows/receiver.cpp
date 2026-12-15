@@ -4,7 +4,7 @@
 
 int endstream = 0;
 
-// Create a singleton instance of the Sender.
+// Create a singleton instance of the Receiver.
 
 // An Unmanaged_Singleton is used to avoid static object destruction
 // order related problems since the underlying singleton object

@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    home_exs.h
+ *  @file home_exs.h
  *
- *  Concrete visitor for the Home node.
+ *  @brief Concrete visitor for the Home node.
  *  This provides for code generation in the exec impl source
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef _BE_HOME_HOME_EXS_H_
 #define _BE_HOME_HOME_EXS_H_
@@ -17,9 +15,7 @@
 /**
  * @class be_visitor_home_exs
  *
- * @brief be_visitor_home_exs
- *
- * This is a concrete visitor to generate the
+ * @brief This is a concrete visitor to generate the
  * exec impl source for home.
  */
 class be_visitor_home_exs : public be_visitor_scope

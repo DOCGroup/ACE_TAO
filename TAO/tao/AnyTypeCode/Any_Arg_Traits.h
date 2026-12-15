@@ -1,6 +1,5 @@
 /**
- *  @file    Any_Arg_Traits.h
- *
+ *  @file Any_Arg_Traits.h
  *  @author Jeff Parsons
  */
 

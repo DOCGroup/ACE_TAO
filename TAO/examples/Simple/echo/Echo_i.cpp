@@ -49,7 +49,7 @@ Echo_i::echo_string (char const *mesg)
 
   CORBA::String_var str = CORBA::string_dup (mesg);
 
-  // if <CORBA::string_dup> returns a 0 pointer, an exception is
+  // if <CORBA::string_dup> returns a null pointer, an exception is
   // raised.
 
   if (str.in () == 0)

@@ -30,8 +30,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         poa->the_POAManager ();
       poa_manager->activate ();
 
-      // ****************************************************************
-
       TAO_EC_Event_Channel_Attributes attributes (poa.in (),
                                                   poa.in ());
       attributes.consumer_reconnect = 1;
@@ -43,9 +41,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       RtecEventChannelAdmin::EventChannel_var event_channel =
         ec_impl._this ();
 
-
-      // ****************************************************************
-
       // Obtain the consumer admin..
       RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin =
         event_channel->for_consumers ();
@@ -53,8 +48,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Obtain the supplier admin..
       RtecEventChannelAdmin::SupplierAdmin_var supplier_admin =
         event_channel->for_suppliers ();
-
-      // ****************************************************************
 
       EC_Counting_Supplier supplier0;
       EC_Counting_Supplier supplier1;
@@ -70,8 +63,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                          event_type + 1,
                          event_source,
                          event_type + 1);
-
-      // ****************************************************************
 
       Consumer consumer01 ("Consumer/01", event_type);
       // Create a consumer, intialize its RT_Info structures, and
@@ -107,15 +98,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       consumer1.connect (consumer_admin.in (),
                          consumer_qos1.get_ConsumerQOS ());
 
-      // ****************************************************************
-
       EC_Counting_Supplier_Task task0 (&supplier0);
       EC_Counting_Supplier_Task task1 (&supplier1);
 
       task0.activate ();
       task1.activate ();
-
-      // ****************************************************************
 
       const int iterations = 1000;
 
@@ -145,29 +132,18 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_Thread_Manager::instance ()->wait ();
 
-
-      // ****************************************************************
-
       // Cleanup..
 
       consumer01.disconnect ();
       consumer1.disconnect ();
       consumer0.disconnect ();
 
-      // ****************************************************************
-
       supplier1.disconnect ();
       supplier0.disconnect ();
 
-      // ****************************************************************
-
       event_channel->destroy ();
 
-      // ****************************************************************
-
       poa->destroy (true, true);
-
-      // ****************************************************************
 
       ACE_DEBUG ((LM_DEBUG,
                   "Task 0 pushed %d events\n", task0.push_count ()));
@@ -190,8 +166,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     }
   return 0;
 }
-
-// ****************************************************************
 
 Consumer::Consumer (char const* name,
                     int base_type)

@@ -124,7 +124,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       for (int i = 0; i != niterations; ++i)
          {
-           // Invoke asynchronous operation....
            roundtrip->sendc_test_method (roundtrip_handler.in (),
                                          ACE_OS::gethrtime ());
            if (orb->work_pending ())

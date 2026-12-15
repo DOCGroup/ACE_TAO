@@ -12,8 +12,6 @@ TAO_RT_Transport_Descriptor_Private_Connection_Property::init (long object_id)
   this->object_id_ = object_id;
 }
 
-/*************************************************************************************************/
-
 ACE_INLINE
 TAO_RT_Transport_Descriptor_Banded_Connection_Property::TAO_RT_Transport_Descriptor_Banded_Connection_Property (CORBA::Short low_priority,
                                                                                                                 CORBA::Short high_priority)

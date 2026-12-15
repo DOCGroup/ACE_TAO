@@ -209,7 +209,6 @@ private:
 };
 #endif // ACE_HAS_THREADS
 
-// ****************************************************************
 /// @note The argument vector will be corrupted upon return
 int
 TAO::ORB::open_global_services (int argc, ACE_TCHAR **argv)
@@ -558,7 +557,6 @@ TAO::ORB::default_svc_conf_entries (char const * rf_args,
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 
-// -----------------------------------------------------
 namespace
 {
   /// Open services, belonging to the gestalt instance.

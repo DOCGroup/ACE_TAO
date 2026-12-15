@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    nested_struct.h
- *
- *   Tests nested structures
- *
+ *  @file nested_struct.h
+ *   @brief Tests nested structures
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_NESTED_STRUCT_H
 #define PARAM_TEST_NESTED_STRUCT_H
@@ -20,7 +14,6 @@
 class Test_Nested_Struct
 {
 public:
-  /// ctor
   Test_Nested_Struct ();
 
   /// dtor

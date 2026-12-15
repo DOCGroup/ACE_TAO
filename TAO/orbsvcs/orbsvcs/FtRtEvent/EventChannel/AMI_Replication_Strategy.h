@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file   AMI_Replication_Strategy.h
- *
+ *  @file AMI_Replication_Strategy.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
-//=============================================================================
 
 #ifndef AMI_REPLICATION_STRATEGY_H
 #define AMI_REPLICATION_STRATEGY_H

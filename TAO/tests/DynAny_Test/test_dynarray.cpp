@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    test_dynarray.cpp
- *
- *  Implementation of the DynArray test
- *
+ *  @file test_dynarray.cpp
+ *  @brief Implementation of the DynArray test
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "test_dynarray.h"
 #include "da_testsC.h"

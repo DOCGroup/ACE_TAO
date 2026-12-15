@@ -1,14 +1,12 @@
-//=============================================================================
 /**
 *  @file Shared_Backing_Store.h
 *
-*  This class defines an implementation of the backing store as multiple XML files
+*  @brief This class defines an implementation of the backing store as multiple XML files
 *  shared between multiple Locators.
 *
 *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
 *  @author Priyanka Gontla <gontla_p@ociweb.com>
 */
-//=============================================================================
 
 #ifndef SHARED_BACKING_STORE_H
 #define SHARED_BACKING_STORE_H
@@ -163,7 +161,6 @@ private:
   class LocatorListings_XMLHandler : public ACEXML_DefaultHandler
   {
   public:
-    /// constructor
     /// @param dir the directory path to add to the server or activator
     ///        filename
     LocatorListings_XMLHandler(ACE_TString const& dir);

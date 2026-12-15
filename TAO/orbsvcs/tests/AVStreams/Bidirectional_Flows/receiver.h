@@ -1,15 +1,3 @@
-//=============================================================================
-/**
- *  @file    receiver.h
- *
- *  This application receives data from a AV sender and writes it to
- *  a file.
- *
- *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
- */
-//=============================================================================
-
-
 #include "orbsvcs/Naming/Naming_Client.h"
 #include "orbsvcs/AV/AVStreams_i.h"
 #include "orbsvcs/AV/Endpoint_Strategy.h"
@@ -17,9 +5,9 @@
 #include "orbsvcs/AV/Protocol_Factory.h"
 
 /**
- *  @file    receiver.h
+ *  @file receiver.h
  *
- *  This application receives data from a AV sender and writes it to
+ *  @brief This application receives data from a AV sender and writes it to
  *  a file.
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
@@ -38,14 +26,12 @@ public:
   /// Constructor.
   Receiver_Callback ();
 
-  // Method that is called when there is data to be received from a
-  // sender.
+  /// Receive a frame from the sender and return the next frame.
   int receive_frame (ACE_Message_Block *frame,
                      TAO_AV_frame_info *frame_info,
                      ACE_Addr const &peer_address) override;
 
-  // Called when the sender is done sending data and wants to close
-  // down the connection.
+  /// Handle stream shutdown requested by the sender.
   int handle_destroy () override;
 
 private:

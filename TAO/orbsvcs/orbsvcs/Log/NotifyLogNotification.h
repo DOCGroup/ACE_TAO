@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file   NotifyLogNotification.h
- *
- *  Methods to enable log-generated events.
- *
+ *  @file NotifyLogNotification.h
+ *  @brief Methods to enable log-generated events.
  *  @author D A Hanvey <d.hanvey@qub.ac.uk>
  */
-//=============================================================================
 
 #ifndef TAO_TLS_NOTIFY_LOG_NOTIFICATION_H
 #define TAO_TLS_NOTIFY_LOG_NOTIFICATION_H
@@ -45,7 +41,6 @@ public:
   /// Constructor.
   TAO_NotifyLogNotification (CosNotifyChannelAdmin::EventChannel_ptr event_channel);
 
-  /// Destructor.
   ~TAO_NotifyLogNotification () override;
 
 protected:

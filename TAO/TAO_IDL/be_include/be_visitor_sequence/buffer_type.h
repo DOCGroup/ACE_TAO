@@ -1,14 +1,12 @@
-//=============================================================================
 /**
- *  @file    buffer_type.h
+ *  @file buffer_type.h
  *
- *  Concrete visitor for the Sequence class
+ *  @brief Concrete visitor for the Sequence class
  *  This one provides code generation for the buffer type of the Sequence
  *  node.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_SEQUENCE_BUFFER_TYPE_H_
 #define _BE_VISITOR_SEQUENCE_BUFFER_TYPE_H_
@@ -16,9 +14,7 @@
 /**
  * @class be_visitor_sequence_buffer_type
  *
- * @brief be_visitor_sequence_buffer_type
- *
- * This is a concrete visitor to generate the buffer type
+ * @brief This is a concrete visitor to generate the buffer type
  * for a TAO_*_Sequence instantiation.
  */
 class be_visitor_sequence_buffer_type : public be_visitor_decl

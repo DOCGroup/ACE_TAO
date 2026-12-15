@@ -1,23 +1,15 @@
-
-//=============================================================================
 /**
- *  @file    recursive_union.cpp
- *
- *  test union that contains a sequence of itself
- *
+ *  @file recursive_union.cpp
+ *  @brief test union that contains a sequence of itself
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "recursive_union.h"
 
 CORBA::ULong const MAX_DEPTH = 3;
 CORBA::ULong const MAX_SEQ_LENGTH = 2;
 
-// ************************************************************************
 //               Test_Recursive_Union
-// ************************************************************************
 
 Test_Recursive_Union::Test_Recursive_Union ()
   : opname_ (CORBA::string_dup ("test_recursive_union"))

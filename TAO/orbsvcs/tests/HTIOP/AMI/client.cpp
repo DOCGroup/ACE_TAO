@@ -1,15 +1,9 @@
-
-//=============================================================================
 /**
- *  @file    client.cpp
- *
- *  A client which uses the AMI callback model.
- *
+ *  @file client.cpp
+ *  @brief A client which uses the AMI callback model.
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
-//=============================================================================
-
 
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/Get_Opt.h"
@@ -255,8 +249,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   return 0;
 }
-
-// ****************************************************************
 
 Client::Client (A::AMI_Test_ptr server,
                 int niterations)

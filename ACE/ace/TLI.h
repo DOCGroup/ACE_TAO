@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    TLI.h
- *
+ *  @file TLI.h
  *  @author Doug Schmidt
  */
-//=============================================================================
-
 
 #ifndef ACE_TLI_H
 #define ACE_TLI_H
@@ -86,7 +82,6 @@ protected:
   /// Default constructor.
   ACE_TLI ();
 
-  /// Destructor.
   ~ACE_TLI ();
 
   /// Initialize a TLI endpoint.

@@ -11,18 +11,17 @@ class Manager_Handler
 public:
   Manager_Handler (Test::Manager_ptr manager,
                    Test::Controller_ptr controller);
-  // Constructor
 
   // = The skeleton methods
   virtual void start_workers ();
   virtual void start_workers_excep (::Messaging::ExceptionHolder *holder);
 
 private:
+  /// Manager used to reissue the request from the upcall context.
   Test::Manager_var manager_;
 
   /// Controller used to report worker progress.
   Test::Controller_var controller_;
-  // The controller
 };
 
 #endif /* LONGUPCALLS_MANAGER_HANDLER_H */

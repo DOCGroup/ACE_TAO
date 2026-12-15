@@ -1,12 +1,7 @@
-
-//=============================================================================
 /**
- *  @file   Peer_i.h
- *
+ *  @file Peer_i.h
  *  @author Carlos O'Ryan
  */
-//=============================================================================
-
 
 #ifndef PEER_I_H
 #define PEER_I_H
@@ -38,7 +33,6 @@ private:
 class Peer_i : public POA_Peer
 {
 public:
-  /// Constructor
   Peer_i ();
 
   /// Destructor

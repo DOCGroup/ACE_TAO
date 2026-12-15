@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    be_string.h
+ *  @file be_string.h
  *
- *  Extension of class AST_String that provides additional means for C++
+ *  @brief Extension of class AST_String that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
  *  @author Inc. and Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef BE_STRING_H
 #define BE_STRING_H

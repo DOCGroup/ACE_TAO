@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    Process_Mutex.h
+ *  @file Process_Mutex.h
  *
- *   A wrapper for mutexes that can be used across processes on the
+ *   @brief A wrapper for mutexes that can be used across processes on the
  *   same host machine, as well as within a process, of course.
  *
  * @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_PROCESS_MUTEX_H
 #define ACE_PROCESS_MUTEX_H

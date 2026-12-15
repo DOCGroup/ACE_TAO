@@ -1,12 +1,9 @@
-//=============================================================================
 /**
- *  @file   OS_NS_Thread.h
- *
+ *  @file OS_NS_Thread.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Jesper S. M|ller<stophph@diku.dk>
  *  @author and a cast of thousands...
  */
-//=============================================================================
 
 #ifndef ACE_OS_NS_THREAD_H
 # define ACE_OS_NS_THREAD_H
@@ -952,7 +949,6 @@ public:
   /// Constructor
   ACE_TSS_Ref (ACE_thread_t id);
 
-  /// Default constructor
   ACE_TSS_Ref ();
 
   /// Check for equality.
@@ -979,11 +975,9 @@ public:
   /// Declare pointer to function to destroy tss object.
   using Destructor = void (*)(void *);
 
-  /// Constructor
   ACE_TSS_Info (ACE_thread_key_t key,
                 Destructor dest = 0);
 
-  /// Default constructor
   ACE_TSS_Info ();
 
   /// Returns 1 if the key is in use, 0 if not.
@@ -1698,7 +1692,6 @@ namespace ACE_OS {
   int thr_get_affinity (ACE_hthread_t thr_id,
                         size_t cpu_set_size,
                         cpu_set_t * cpu_mask);
-
 
   /**
    * Set the thread affinity

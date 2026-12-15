@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    be_expression.cpp
+ *  @file be_expression.cpp
  *
- *  Extension of class AST_Expression that provides additional means for C++
+ *  @brief Extension of class AST_Expression that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
  *  @author Inc. and Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "be_expression.h"
 #include "be_visitor.h"

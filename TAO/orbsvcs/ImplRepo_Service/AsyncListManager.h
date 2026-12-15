@@ -1,6 +1,5 @@
 /*
  * @file AsyncListManager.h
- *
  * @author Phil Mesnier <mesnier_p@ociweb.com>
  */
 

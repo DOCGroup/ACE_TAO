@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    sequence_base.h
+ *  @file sequence_base.h
  *
- *  Concrete visitor for the Sequence class
- *  This one provides code generation for the base typ of the Sequence node.
+ *  @brief Concrete visitor for the Sequence class
+ *  This one provides code generation for the base type of the Sequence node.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_SEQUENCE_SEQUENCE_BASE_H_
 #define _BE_VISITOR_SEQUENCE_SEQUENCE_BASE_H_
@@ -15,9 +13,7 @@
 /**
  * @class be_visitor_sequence_base
  *
- * @brief be_visitor_sequence_base
- *
- * This is a concrete visitor to generate the template parameters
+ * @brief This is a concrete visitor to generate the template parameters
  * for a TAO_*_Sequence instantiation.
  * @par Known issues
  * The class name is misleading, eventually this class could be

@@ -11,11 +11,7 @@
 
 #include "ace/SString.h"
 
-/**
- * @class IOR_corbaloc_Client_i
- *
- * @brief NContextExt Client Implementation
- */
+/// Sends a corbaloc URL request and checks the server's response.
 class IOR_corbaloc_Client_i
 {
  public:

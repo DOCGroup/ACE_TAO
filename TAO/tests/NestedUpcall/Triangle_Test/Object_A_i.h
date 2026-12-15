@@ -1,16 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Object_A_i.h
+ *  @file Object_A_i.h
  *
- *  This class implements the Object A of the
+ *  @brief This class implements the Object A of the
  *  Nested Upcalls - Triangle test.
  *
  *  @author Michael Kircher
  */
-//=============================================================================
-
-
 #ifndef OBJECT_B_IMPL_H
 #  define OBJECT_B_IMPL_H
 

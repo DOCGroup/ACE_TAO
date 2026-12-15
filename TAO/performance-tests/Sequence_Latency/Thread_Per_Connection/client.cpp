@@ -115,8 +115,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      /// Begin the test
-
       ACE_DEBUG ((LM_DEBUG, "Starting threads\n"));
 
       Client_Task task0(data_type, sz, roundtrip.in (), niterations);

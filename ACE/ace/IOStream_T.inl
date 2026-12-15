@@ -76,8 +76,8 @@ ACE_SOCK_Dgram_SC<STREAM>::recv (char *buf,
 
       switch (ACE_OS::select (handle_set.select_width (),
                               handle_set, // read_fds.
-                              nullptr,    // write_fds.
-                              nullptr,    // exception_fds.
+                              nullptr,             // write_fds.
+                              nullptr,             // exception_fds.
                               tv))
         {
         case 0:

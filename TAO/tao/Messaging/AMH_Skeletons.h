@@ -1,6 +1,5 @@
 /**
- *  @file    AMH_Skeletons.h
- *
+ *  @file AMH_Skeletons.h
  *  @author  Marcel Smit <msmit@remedy.nl>
  *
  *  @brief Upcall command exection classes for static AMH skeleton methods

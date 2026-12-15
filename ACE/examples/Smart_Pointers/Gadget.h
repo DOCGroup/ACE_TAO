@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Gadget.h
- *
+ *  @file Gadget.h
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  */
-//=============================================================================
 
 #ifndef GADGET_H
 #define GADGET_H

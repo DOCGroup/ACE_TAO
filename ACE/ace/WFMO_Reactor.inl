@@ -8,8 +8,6 @@
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-/************************************************************/
-
 ACE_INLINE int
 ACE_Wakeup_All_Threads_Handler::handle_signal (int /* signum */, siginfo_t * /* siginfo */, ucontext_t *)
 {
@@ -18,8 +16,6 @@ ACE_Wakeup_All_Threads_Handler::handle_signal (int /* signum */, siginfo_t * /* 
   //  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("(%t) waking up to get updated handle set info\n")));
   return 0;
 }
-
-/************************************************************/
 
 ACE_INLINE void
 ACE_WFMO_Reactor_Handler_Repository::Common_Info::reset ()
@@ -97,8 +93,6 @@ ACE_WFMO_Reactor_Handler_Repository::Common_Info::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-/************************************************************/
-
 ACE_INLINE void
 ACE_WFMO_Reactor_Handler_Repository::Current_Info::set (bool io_entry,
                                                         ACE_Event_Handler *event_handler,
@@ -157,8 +151,6 @@ ACE_WFMO_Reactor_Handler_Repository::Current_Info::dump (ACE_HANDLE event_handle
   ACE_UNUSED_ARG (event_handle);
 #endif /* ACE_HAS_DUMP */
 }
-
-/************************************************************/
 
 ACE_INLINE void
 ACE_WFMO_Reactor_Handler_Repository::To_Be_Added_Info::set (ACE_HANDLE event_handle,
@@ -222,8 +214,6 @@ ACE_WFMO_Reactor_Handler_Repository::To_Be_Added_Info::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-/************************************************************/
-
 ACE_INLINE void
 ACE_WFMO_Reactor_Handler_Repository::Suspended_Info::reset ()
 {
@@ -285,8 +275,6 @@ ACE_WFMO_Reactor_Handler_Repository::Suspended_Info::dump () const
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
 }
-
-/************************************************************/
 
 ACE_INLINE int
 ACE_WFMO_Reactor_Handler_Repository::close ()

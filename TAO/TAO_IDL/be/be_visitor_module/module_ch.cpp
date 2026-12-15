@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    module_ch.cpp
- *
- *  Visitor generating code for Module in the client header
- *
+ *  @file module_ch.cpp
+ *  @brief Visitor generating code for Module in the client header
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "module.h"
 

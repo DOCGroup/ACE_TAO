@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    distributer.h
+ *  @file distributer.h
  *
- *  Process to receive data from the sender and send it to the
+ *  @brief Process to receive data from the sender and send it to the
  *  receiver.
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include "Connection_Manager.h"
@@ -28,14 +26,12 @@ public:
   /// Constructor.
   Distributer_Receiver_Callback ();
 
-  // Method that is called when there is data to be received from a
-  // sender.
+  /// Receive and forward a frame from the sender.
   int receive_frame (ACE_Message_Block *frame,
                      TAO_AV_frame_info *frame_info,
                      ACE_Addr const &peer_address) override;
 
-  // Called when the sender is done sending data and wants to close
-  // down the connection.
+  /// Shut down the receiver stream when the sender finishes.
   int handle_destroy () override;
 
 private:

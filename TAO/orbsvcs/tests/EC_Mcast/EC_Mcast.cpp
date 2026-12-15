@@ -294,9 +294,6 @@ ECM_Driver::dump_results ()
     }
 }
 
-
-// ****************************************************************
-
 int
 ECM_Driver::parse_args (int argc, ACE_TCHAR *argv [])
 {
@@ -532,7 +529,6 @@ ECM_Driver::skip_blanks (FILE* file,
   ACE_OS::ungetc (c, file);
   return 0;
 }
-// ****************************************************************
 
 ECM_Federation::ECM_Federation (char* name,
                                 CORBA::UShort mcast_port,
@@ -615,8 +611,6 @@ ECM_Federation::addr_server ()
 {
   return this->addr_server_._this ();
 }
-
-// ****************************************************************
 
 ECM_Supplier::ECM_Supplier (ECM_Local_Federation* federation)
   :  federation_ (federation),
@@ -711,15 +705,12 @@ ECM_Supplier::push (RtecEventComm::EventSet const& events)
 void
 ECM_Supplier::disconnect_push_supplier ()
 {
-  // this->supplier_proxy_->disconnect_push_supplier ();
 }
 
 void
 ECM_Supplier::disconnect_push_consumer ()
 {
 }
-
-// ****************************************************************
 
 ECM_Consumer::ECM_Consumer (ECM_Local_Federation *federation)
   : federation_ (federation),
@@ -825,8 +816,6 @@ void
 ECM_Consumer::disconnect_push_consumer ()
 {
 }
-
-// ****************************************************************
 
 ECM_Local_Federation::ECM_Local_Federation (ECM_Federation *federation,
                                             ECM_Driver *driver)

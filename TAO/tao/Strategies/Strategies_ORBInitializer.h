@@ -1,6 +1,5 @@
 /**
  *  @file Strategies_ORBInitializer.h
- *
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

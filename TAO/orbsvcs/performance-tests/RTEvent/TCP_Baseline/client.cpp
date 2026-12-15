@@ -115,8 +115,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-// ****************************************************************
-
 Scavenger_Task::Scavenger_Task(ACE_TCHAR const * endpoint,
                                ACE_Barrier * the_barrier,
                                int period_in_usecs)
@@ -186,8 +184,6 @@ Scavenger_Task::svc()
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) Finishing scavenger thread\n"));
   return 0;
 }
-
-// ****************************************************************
 
 Measuring_Task::Measuring_Task (ACE_TCHAR const * endpoint,
                                 ACE_Barrier * the_barrier,

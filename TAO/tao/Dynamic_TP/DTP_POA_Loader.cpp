@@ -36,7 +36,6 @@ TAO_DTP_POA_Loader::init (int argc, ACE_TCHAR* argv[])
     ACE_Dynamic_Service<TAO_CSD_Strategy_Repository>::instance
     ("TAO_CSD_Strategy_Repository");
 
-
   /* Now create a POA Configuration Map Registry to look up what
      thread pool settings are associated with each POA
   */
@@ -172,10 +171,6 @@ TAO_DTP_POA_Loader::report_option_value_error (ACE_TCHAR const* name,
                  value, name));
     }
 }
-
-
-/////////////////////////////////////////////////////////////////////
-
 
 ACE_FACTORY_DEFINE (TAO_Dynamic_TP, TAO_DTP_POA_Loader)
 ACE_STATIC_SVC_DEFINE (TAO_DTP_POA_Loader,

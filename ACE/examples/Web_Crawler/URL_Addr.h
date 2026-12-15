@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    URL_Addr.h
- *
+ *  @file URL_Addr.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef ACE_URL_ADDR_H
 #define ACE_URL_ADDR_H

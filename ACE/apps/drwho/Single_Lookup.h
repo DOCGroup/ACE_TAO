@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Single_Lookup.h
- *
+ *  @file Single_Lookup.h
  *  @author Douglas C. Schmidt
  */
-//=============================================================================
-
 
 #ifndef _SINGLE_LOOKUP_H
 #define _SINGLE_LOOKUP_H

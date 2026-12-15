@@ -1,6 +1,5 @@
 /**
  * @file HTTP_SessionBase.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 

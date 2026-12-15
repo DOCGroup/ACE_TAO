@@ -1,12 +1,8 @@
-//=============================================================================
 /**
-*  @file   amh_ss.h
-*
-*  Creates code for AMH operations.
-*
+*  @file amh_ss.h
+*  @brief Creates code for AMH operations.
 *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
 */
-//=============================================================================
 
 #ifndef AMH_OPERATION_SS_H
 #define AMH_OPERATION_SS_H
@@ -14,7 +10,7 @@
 #include <string>
 
 /**
- * @class be_visitor_operation_amh_ss
+ * @class be_visitor_amh_operation_ss
  *
  * @brief This is a concrete visitor to generate the server source for
  *        AMH operations

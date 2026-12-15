@@ -1,12 +1,9 @@
-//=============================================================================
 /**
- *  @file   Storable_Base.h
- *
+ *  @file Storable_Base.h
  *  @author Bruce Trask <trask_b@ociweb.com>
  *  @author Chanaka Liyanaarachchi <chanaka@ociweb.com>
  *  @author Byron Harris <harrisb@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_STORABLE_BASE_H
 #define TAO_STORABLE_BASE_H

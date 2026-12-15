@@ -1,15 +1,9 @@
-
-//=============================================================================
 /**
- *  @file    simple_client.cpp
- *
- *  A very simple client which uses the AMI callback model.
- *
+ *  @file simple_client.cpp
+ *  @brief A very simple client which uses the AMI callback model.
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
-//=============================================================================
-
 
 #include "../test_config.h"
 
@@ -183,7 +177,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ami_test_var->sendc_foo (A::AMI_AMI_TestHandler::_nil (),
                                0,
                                "");
-
 
       // Trigger the DidTheRightThing exception on the server side
       // by sending 0 to it.

@@ -120,6 +120,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       Three_Impl (orb.in ()),
                       1);
 
+      // ServantBase_var takes each allocated servant pointer and balances its reference count.
       PortableServer::ServantBase_var owner_transfer1 (one_impl);
       PortableServer::ServantBase_var owner_transfer2 (two_impl);
       PortableServer::ServantBase_var owner_transfer3 (three_impl);

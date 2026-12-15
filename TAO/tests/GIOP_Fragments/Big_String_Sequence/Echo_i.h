@@ -1,12 +1,7 @@
-//=============================================================================
 /**
- *  @file    Echo_i.h
- *
- *  This class implements the Echo IDL interface.
- *
+ *  @file Echo_i.h
+ *  @brief This class implements the Echo IDL interface.
  */
-//=============================================================================
-
 
 #ifndef ECHO_I_H
 #define ECHO_I_H
@@ -25,7 +20,6 @@ public:
   /// Constructor.
   Echo_i (CORBA::ORB_ptr o);
 
-  /// Destructor.
   ~Echo_i () override = default;
 
   /// Return the result sequences to the cllient.

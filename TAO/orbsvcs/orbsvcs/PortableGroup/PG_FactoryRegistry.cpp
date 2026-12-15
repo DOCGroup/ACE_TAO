@@ -205,7 +205,6 @@ int TAO::PG_FactoryRegistry::init (CORBA::ORB_ptr orb)
   this->this_obj_ =
     this->poa_->id_to_reference (object_id_.in ());
 
-
   // and create a ior string
   this->ior_ = this->orb_->object_to_string (this->this_obj_.in ());
 
@@ -249,7 +248,6 @@ int TAO::PG_FactoryRegistry::init (CORBA::ORB_ptr orb)
   // narrow and duplicate
   return ::PortableGroup::FactoryRegistry::_narrow(this->this_obj_.in ());
 }
-
 
 //////////////////////////////////////////
 // PG_FactoryRegistry CORBA methods

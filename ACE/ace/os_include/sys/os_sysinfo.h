@@ -1,6 +1,5 @@
 /**
- *  @file    os_sysinfo.h
- *
+ *  @file os_sysinfo.h
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

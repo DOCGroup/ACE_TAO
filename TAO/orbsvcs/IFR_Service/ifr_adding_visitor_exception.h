@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    ifr_adding_visitor_exception.h
- *
- *  Header file for class ifr_adding_visitor_exception.
- *
+ *  @file ifr_adding_visitor_exception.h
+ *  @brief Header file for class ifr_adding_visitor_exception.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_IFR_ADDING_VISITOR_EXCEPTION_H
 #define TAO_IFR_ADDING_VISITOR_EXCEPTION_H

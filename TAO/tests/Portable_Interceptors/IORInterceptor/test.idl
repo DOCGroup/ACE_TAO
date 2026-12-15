@@ -1,8 +1,6 @@
 /**
  * @file test.idl
- *
- * "test" IDL interface for the IORInterceptor test.
- *
+ * @brief "test" IDL interface for the IORInterceptor test.
  * @author Ossama Othman <ossama@uci.edu>
  */
 

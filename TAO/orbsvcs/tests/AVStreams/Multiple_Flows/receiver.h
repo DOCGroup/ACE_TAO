@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    receiver.h
+ *  @file receiver.h
  *
- *  This application receives data from a AV sender and writes it to
+ *  @brief This application receives data from a AV sender and writes it to
  *  a file.
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include "orbsvcs/Naming/Naming_Client.h"

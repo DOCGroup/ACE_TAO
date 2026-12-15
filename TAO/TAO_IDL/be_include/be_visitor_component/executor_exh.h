@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    executor_exh.h
- *
- *  This provides code generation in the exec impl header,
- *
+ *  @file executor_exh.h
+ *  @brief This provides code generation in the exec impl header,
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef _BE_COMPONENT_EXECUTOR_EXH_H_
 #define _BE_COMPONENT_EXECUTOR_EXH_H_
@@ -35,8 +31,6 @@ private:
   // const char *comment_start_border_;
   // const char *comment_end_border_;
 };
-
-// =============================================
 
 /// Worker class passed to traverse_inheritance_graph(),
 /// generates code to declare attribute members in

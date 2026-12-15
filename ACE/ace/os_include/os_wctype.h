@@ -1,8 +1,6 @@
 /**
- *  @file    os_wctype.h
- *
- *  wide-character classification and mapping utilities
- *
+ *  @file os_wctype.h
+ *  @brief wide-character classification and mapping utilities
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

@@ -1,13 +1,9 @@
-//=============================================================================
 /**
- *  @file    Indirected_Type_TypeCode.h
- *
- *  Header file for a indirected recursive type (@c struct, @c union or
+ *  @file Indirected_Type_TypeCode.h
+ *  @brief Header file for a indirected recursive type (@c struct, @c union or
  *  @c valuetype) CORBA::TypeCode.
- *
  *  @author Martin Corino
  */
-//=============================================================================
 
 #ifndef TAO_INDIRECTED_TYPE_TYPECODE_H
 #define TAO_INDIRECTED_TYPE_TYPECODE_H

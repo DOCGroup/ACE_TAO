@@ -910,8 +910,6 @@ TAO_Object_Adapter::get_collocated_servant (TAO_MProfile const &mp)
   return 0;
 }
 
-// ****************************************************************
-
 void
 TAO_Object_Adapter::Hint_Strategy::object_adapter (TAO_Object_Adapter *oa)
 {

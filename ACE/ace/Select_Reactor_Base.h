@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Select_Reactor_Base.h
- *
+ *  @file Select_Reactor_Base.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_SELECT_REACTOR_BASE_H
 #define ACE_SELECT_REACTOR_BASE_H
@@ -464,7 +461,6 @@ public:
   /// Default size of the Select_Reactor's handle table.
   static constexpr int DEFAULT_SIZE = ACE_DEFAULT_SELECT_REACTOR_SIZE;
 
-  /// Constructor.
   ACE_Select_Reactor_Impl (bool mask_signals = true);
 
   friend class ACE_Select_Reactor_Notify;
@@ -565,7 +561,7 @@ protected:
    * True if state has changed during dispatching of
    * ACE_Event_Handlers, else false.  This is used to determine
    * whether we need to make another trip through the
-   * <Select_Reactor>'s <wait_for_multiple_events> loop.
+   * @c ACE_Select_Reactor's @c wait_for_multiple_events() loop.
    */
   bool state_changed_;
 

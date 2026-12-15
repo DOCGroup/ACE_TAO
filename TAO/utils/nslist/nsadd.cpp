@@ -1,13 +1,9 @@
-//=============================================================================
 /**
- *  @file    nsadd.cpp
- *
- *  Naming Service add utility
- *
+ *  @file nsadd.cpp
+ *  @brief Naming Service add utility
  *  @author  Carlos O'Ryan  enhanced Nov 6
  *  @author 2002 Paul Caffrey <denginere@hotmail.com>  redone   Jun 21 2006 Simon Massey <sma@prismtech.com>
  */
-//=============================================================================
 
 #include "orbsvcs/CosNamingC.h"
 #include "ace/Log_Msg.h"

@@ -1,11 +1,8 @@
-//==========================================================================
 /**
- *  @file    Malloc_T.h
- *
+ *  @file Malloc_T.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu> and
  *          Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//==========================================================================
 
 #ifndef ACE_MALLOC_T_H
 #define ACE_MALLOC_T_H
@@ -234,13 +231,13 @@ public:
 
 #if defined (ACE_HAS_WCHAR)
   /**
-   * Note that @a pool_name should be located in
+   * @note @a pool_name should be located in
    * a directory with the appropriate visibility and protection so
    * that all processes that need to access it can do so. */
   ACE_Allocator_Adapter (wchar_t const *pool_name);
 
   /**
-   * Note that @a pool_name should be located in
+   * @note @a pool_name should be located in
    * a directory with the appropriate visibility and protection so
    * that all processes that need to access it can do so.
    */
@@ -676,8 +673,6 @@ private:
   int bad_flag_;
 };
 
-/*****************************************************************************/
-
 /**
  * @class ACE_Malloc_Lock_Adapter_T
  *
@@ -690,7 +685,6 @@ private:
  * signature.  See ACE_Process_Semaphore and ACE_Thread_Semaphore for
  * examples.
  */
-/*****************************************************************************/
 
 /**
  * @class ACE_Malloc_LIFO_Iterator_T

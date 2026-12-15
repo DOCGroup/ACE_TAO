@@ -1,14 +1,10 @@
-//=============================================================================
 /**
- *  @file    Naming_Server.h
- *
- *    Implement wrappers useful to Naming Service servers.
- *
+ *  @file Naming_Server.h
+ *    @brief Implement wrappers useful to Naming Service servers.
  *  @author Nagarajan Surendran (naga@cs.wustl.edu)
  *  @author Matt Braun <mjb2@cs.wustl.edu>
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>.
  */
-//=============================================================================
 
 #ifndef TAO_NAMING_SERVER_H
 #define TAO_NAMING_SERVER_H
@@ -124,7 +120,6 @@ public:
   /// Destroy the child POA created in @c init_with_orb
   virtual int fini ();
 
-  /// Destructor.
   virtual ~TAO_Naming_Server ();
 
   /// Returns the IOR of the naming service.
@@ -212,9 +207,9 @@ protected:
 
   /**
    * Size of the hash_table allocated upon the creation of the Naming
-   * Service context (if one is created).  Note: all the contexts
-   * created under the given context will use the same size for their
-   * initial hash table allocations.
+   * Service context (if one is created).
+   * @note All contexts created under the given context use the same size
+   * for their initial hash table allocations.
    */
   size_t context_size_;
 

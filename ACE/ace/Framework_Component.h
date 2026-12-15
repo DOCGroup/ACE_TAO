@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    Framework_Component.h
+ *  @file Framework_Component.h
  *
- * A prototype mechanism that allows framework components, singletons
+ * @brief A prototype mechanism that allows framework components, singletons
  * such as ACE_Reactor, ACE_Proactor, etc, to be registered with a
  * central repository managed by the ACE_Object_Manager or
  * ACE_Service_Config that will handle destruction.
@@ -27,7 +26,6 @@
  *
  *  @author Don Hinton <dhinton@ieee.org>.
  */
-//=============================================================================
 
 #ifndef ACE_FRAMEWORK_COMPONENT_H
 #define ACE_FRAMEWORK_COMPONENT_H
@@ -72,7 +70,6 @@ public:
   virtual void close_singleton () = 0;
 
 protected:
-  /// Destructor.
   virtual ~ACE_Framework_Component ();
 
 private:
@@ -126,7 +123,10 @@ public:
   /// Delete the dynamically allocated Singleton.
   static void close_singleton ();
 
-  // = Search structure operations (all acquire locks as necessary).
+  /** @name Search structure operations
+   * These operations acquire the repository lock when necessary.
+   */
+  /// @{
 
   /// Insert a new component.  Returns -1 when the repository is full
   /// and 0 on success.
@@ -144,6 +144,7 @@ public:
 
   /// Return the total size of the repository.
   int total_size () const;
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;
@@ -159,8 +160,7 @@ private:
   /// Actually removes the dll components, must be called with locks held.
   int remove_dll_components_i (ACE_TCHAR const *dll_name);
 
-  /// Compact component_vector_ after components have been removed__maintains
-  /// order.
+  /// Compact component_vector_ after components have been removed while maintaining order.
   void compact ();
 
 private:

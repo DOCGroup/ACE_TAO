@@ -1,6 +1,5 @@
 /**
  *  @file RT_Test_FilterFactory.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 

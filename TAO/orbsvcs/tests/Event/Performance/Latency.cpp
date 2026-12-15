@@ -231,8 +231,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-// ****************************************************************
-
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
@@ -267,8 +265,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
   // Indicates successful parsing of the command line
   return 0;
 }
-
-// ****************************************************************
 
 EC_Latency_Consumer::EC_Latency_Consumer (ACE_Sample_History *history,
                                           TAO_SYNCH_MUTEX *mutex,
@@ -310,8 +306,6 @@ EC_Latency_Consumer::disconnect_push_consumer ()
 {
 }
 
-// ****************************************************************
-
 EC_Latency_Supplier::EC_Latency_Supplier ()
 {
 }
@@ -320,8 +314,6 @@ void
 EC_Latency_Supplier::disconnect_push_supplier ()
 {
 }
-
-// ****************************************************************
 
 Task::Task (RtecEventChannelAdmin::ProxyPushConsumer_ptr consumer,
             int iterations)

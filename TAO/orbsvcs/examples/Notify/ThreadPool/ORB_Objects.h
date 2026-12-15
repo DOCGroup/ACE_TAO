@@ -1,6 +1,5 @@
 /**
  *  @file ORB_Objects.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 

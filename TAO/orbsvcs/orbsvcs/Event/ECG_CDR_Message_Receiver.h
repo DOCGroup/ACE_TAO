@@ -1,6 +1,5 @@
 /**
  *  @file ECG_CDR_Message_Receiver.h
- *
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *  @author Marina Spivak (marina@atdesk.com)
  */
@@ -40,7 +39,6 @@ public:
   virtual int decode (TAO_InputCDR &cdr) = 0;
 };
 
-// ****************************************************************
 /**
  * @class TAO_ECG_UDP_Request_Entry
  *
@@ -105,8 +103,6 @@ private:
   CORBA::ULong default_received_fragments_[ECG_DEFAULT_FRAGMENT_BUFSIZ];
 };
 
-// ****************************************************************
-
 /**
  * @class TAO_ECG_CDR_Message_Receiver
  *
@@ -123,7 +119,7 @@ private:
  * This class is used by various Gateway classes (Senders/Receivers)
  * responsible for federating Event Channels with UDP/Mcast.
  *
- * = REASSEMBLY
+ * @par Reassembly
  * Fragmentation is described in ECG_CDR_Message_Sender.h
  * Whenever an incomplete fragment is received (one with
  * fragment_count > 1) we allocate an entry for the message in an
@@ -227,8 +223,6 @@ private:
   CORBA::Boolean check_crc_;
 };
 
-// ****************************************************************
-
 /// Helper for decoding, validating and storing mcast header.
 struct TAO_ECG_CDR_Message_Receiver::Mcast_Header
 {
@@ -244,8 +238,6 @@ struct TAO_ECG_CDR_Message_Receiver::Mcast_Header
             size_t bytes_received,
             CORBA::Boolean checkcrc = 0);
 };
-
-// ****************************************************************
 
 /// Once init() has been called:
 /// Invariant: id_range_high_- id_range_low_ == size_ - 1
@@ -269,7 +261,7 @@ public:
 
 private:
   /// Delete any outstanding requests with ids in the range
-  /// [<purge_first>, <purge_last>] from <fragmented_requests> and
+  /// @c purge_first through @c purge_last from @c fragmented_requests
   /// and reset their slots.
   void purge_requests (CORBA::ULong purge_first,
                        CORBA::ULong purge_last);
@@ -287,7 +279,7 @@ private:
   size_t size_;
 
   /// The range of request ids, currently represented in
-  /// <fragmented_requests>.
+  /// @c fragmented_requests.
   /// @{
   CORBA::ULong id_range_low_;
   CORBA::ULong id_range_high_;

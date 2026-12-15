@@ -1,8 +1,6 @@
 /**
- *  @file    Standard_Event_Persistence.h
- *
- *  The standard implementation of Event_Persistence_Factory.
- *
+ *  @file Standard_Event_Persistence.h
+ *  @brief The standard implementation of Event_Persistence_Factory.
  *  @author Jonathan Pollack <pollack_j@ociweb.com>
  */
 
@@ -34,7 +32,6 @@ namespace TAO_Notify
     public Event_Persistence_Factory
   {
   public:
-    /// Constructor
     Standard_Event_Persistence_Factory ();
     /// Destructor
     virtual ~Standard_Event_Persistence_Factory();
@@ -96,7 +93,6 @@ namespace TAO_Notify
     public Event_Persistence_Strategy
   {
   public :
-    /// Constructor.
     Standard_Event_Persistence ();
     /// Destructor.
     virtual ~Standard_Event_Persistence ();
@@ -114,7 +110,8 @@ namespace TAO_Notify
     // release the current factory so a new one can be created
     virtual void reset ();
 
-    ACE_TString filename_;  // set via -file_path
+    /// File path specified by -file_path.
+    ACE_TString filename_;
     ACE_UINT32 block_size_; // set via -block_size
     Standard_Event_Persistence_Factory * factory_;
   };

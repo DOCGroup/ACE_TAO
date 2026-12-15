@@ -1,12 +1,9 @@
-//=============================================================================
 /**
  *  @file DTP_Thread_Pool.h
- *
  *  @author Irfan Pyarali
  *  @author Johnny Willemsen
  *  @author Phil Mesnier
  */
-// ===================================================================
 
 #ifndef TAO_DTP_THREAD_POOL_H
 #define TAO_DTP_THREAD_POOL_H
@@ -239,7 +236,6 @@ public:
   /// Constructor.
   TAO_DTP_Thread_Pool_Manager (TAO_ORB_Core &orb_core);
 
-  /// Destructor.
   ~TAO_DTP_Thread_Pool_Manager ();
 
   /// Wait for threads to exit.

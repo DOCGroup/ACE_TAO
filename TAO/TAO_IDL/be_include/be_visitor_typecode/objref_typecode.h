@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file  objref_typecode.h
- *
- *  Object reference TypeCode generation visitor.
- *
+ *  @file objref_typecode.h
+ *  @brief Object reference TypeCode generation visitor.
  *  @author  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_BE_VISITOR_OBJREF_TYPECODE_H
 #define TAO_BE_VISITOR_OBJREF_TYPECODE_H

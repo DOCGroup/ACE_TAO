@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    be_visitor_root.h
- *
- *  Concrete visitor for the Root class
- *
+ *  @file be_visitor_root.h
+ *  @brief Concrete visitor for the Root class
  *  @author Aniruddha Gokhale and Carlos O'Ryan
  */
-//=============================================================================
 
 #ifndef TAO_BE_VISITOR_ROOT_H
 #define TAO_BE_VISITOR_ROOT_H

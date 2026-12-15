@@ -1,15 +1,10 @@
-//=============================================================================
 /**
- *  @file   Log_i.h
- *
- *  Implementation of the DsLogAdmin::Log interface.
- *
+ *  @file Log_i.h
+ *  @brief Implementation of the DsLogAdmin::Log interface.
  *  @author Matthew Braun <mjb2@cs.wustl.edu>
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  *  @author David A. Hanvey <d.hanvey@qub.ac.uk>
  */
-//=============================================================================
-
 
 #ifndef TAO_TLS_LOG_I_H
 #define TAO_TLS_LOG_I_H
@@ -162,7 +157,6 @@ public:
 
   /// Delete records matching IDs in @a ids.
   CORBA::ULong delete_records_by_id (DsLogAdmin::RecordIdList const & ids) override;
-
 
   /// Write records to the log storage.
   void write_records (DsLogAdmin::Anys const & records) override;

@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    module_ih.cpp
- *
- *  Visitor generating code for Module in the implementation header
- *
+ *  @file module_ih.cpp
+ *  @brief Visitor generating code for Module in the implementation header
  *  @author Yamuna Krishnamurthy (yamuna@cs.wustl.edu)
  */
-//=============================================================================
 
 #include "module.h"
 

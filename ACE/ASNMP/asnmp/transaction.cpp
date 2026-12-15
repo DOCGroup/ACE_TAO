@@ -1,17 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    transaction.cpp
+ *  @file transaction.cpp
  *
- *  implements blocking SNMPv1 API using a simple state machine
+ *  @brief implements blocking SNMPv1 API using a simple state machine
  * transactions over UDP/IP networks
  *
  *  @author Michael R MacFaden  mrm@cisco.com - remove v2c
  *  @author async
  *  @author rework for ACE
  */
-//=============================================================================
-
 
 #include "ace/Reactor.h"
 #include "asnmp/transaction.h"
@@ -109,7 +105,7 @@ int transaction::run(transaction_result * r)
     return 0;
 }
 
-// got back response from SNMPv1 agent - process it
+/// Process a response received from an SNMPv1 agent.
 int transaction::handle_input (ACE_HANDLE)
 {
   // OS allocates iovec_.iov_base ptr and len

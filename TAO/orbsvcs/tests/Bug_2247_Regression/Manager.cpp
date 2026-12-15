@@ -90,7 +90,6 @@ ACE_TMAIN (int argc,
       if (parse_args (argc, argv) == -1)
         return -1;
 
-      // Merge the different IORS
       manager.make_merged_iors ();
 
       if (merged_test)
@@ -166,8 +165,6 @@ Manager::make_merged_iors ()
       iorm =
         TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in());
 
-
-      // Create the list
       TAO_IOP::TAO_IOR_Manipulation::IORList iors (2);
       iors.length(2);
       iors [0] = CORBA::Object::_duplicate (object_primary.in ());

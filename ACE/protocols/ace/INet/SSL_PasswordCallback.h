@@ -1,6 +1,5 @@
 /**
  * @file SSL_PasswordCallback.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 

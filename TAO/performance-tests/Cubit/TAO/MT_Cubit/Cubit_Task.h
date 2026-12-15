@@ -1,13 +1,9 @@
-//=============================================================================
 /**
- *  @file    Cubit_Task.h
- *
+ *  @file Cubit_Task.h
  *  @author Andy Gokhale
  *  @author Sumedh Mungee
  *  @author Sergio Flores-Gaitan and Nagarajan Surendran.
  */
-//=============================================================================
-
 
 #ifndef MT_CUBIT_TASK_H
 #define MT_CUBIT_TASK_H

@@ -1,10 +1,7 @@
-//==========================================================================
 /**
- *  @file    Null_Barrier.h
- *
+ *  @file Null_Barrier.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//==========================================================================
 
 #ifndef ACE_NULL_BARRIER_H
 #define ACE_NULL_BARRIER_H
@@ -25,7 +22,6 @@ public:
                     char const * = nullptr,
                     void * = nullptr) {}
 
-  /// Default dtor.
   ~ACE_Null_Barrier () = default;
 
   /// Block the caller until all @c count threads have called @c wait and

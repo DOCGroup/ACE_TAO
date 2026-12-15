@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    Notifier_Input_Handler.h
- *
- *  Definition of the Callback_Quoter Notifier_Input_Handler class.
- *
+ *  @file Notifier_Input_Handler.h
+ *  @brief Definition of the Callback_Quoter Notifier_Input_Handler class.
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef SUPPLIER_INPUT_HANDLER_H
 #define SUPPLIER_INPUT_HANDLER_H
@@ -35,7 +30,6 @@ public:
   /// Constructor.
   Notifier_Input_Handler ();
 
-  /// Destructor.
   ~Notifier_Input_Handler ();
 
   /// Initialize the Notifier who plays the role of the server here.

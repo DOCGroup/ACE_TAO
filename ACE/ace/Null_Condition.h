@@ -1,10 +1,7 @@
-//==========================================================================
 /**
- *  @file    Null_Condition.h
- *
+ *  @file Null_Condition.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//==========================================================================
 
 #ifndef ACE_NULL_CONDITION_H
 #define ACE_NULL_CONDITION_H
@@ -71,7 +68,7 @@ public:
   // Declare the dynamic allocation hooks.
 
 protected:
-  ACE_Null_Mutex &mutex_; // Reference to mutex lock.
+  ACE_Null_Mutex &mutex_;
 
 private:
   void operator= (const ACE_Condition<ACE_Null_Mutex> &) = delete;

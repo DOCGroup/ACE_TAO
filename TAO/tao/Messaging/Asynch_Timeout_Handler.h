@@ -1,8 +1,6 @@
 /**
- *  @file   Asynch_Timeout_Handler.h
- *
- *  Timeout Handler for AMI timeouts
- *
+ *  @file Asynch_Timeout_Handler.h
+ *  @brief Timeout Handler for AMI timeouts
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
 

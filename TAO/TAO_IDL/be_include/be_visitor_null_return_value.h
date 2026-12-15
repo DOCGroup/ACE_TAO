@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    be_visitor_null_return_value.h
- *
- *  Encapsulation of rules for generating null return values
- *
+ *  @file be_visitor_null_return_value.h
+ *  @brief Encapsulation of rules for generating null return values
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef BE_VISITOR_NULL_RETURN_VALUE_H
 #define BE_VISITOR_NULL_RETURN_VALUE_H
@@ -18,9 +14,7 @@ class TAO_OutStream;
 /**
  * @class be_visitor_null_return_value
  *
- * @brief be_visitor_null_return_value
- *
- * Contains overloaded methods that generate null return
+ * @brief Contains overloaded methods that generate null return
  * values, compliant with the CORBA IDL C++ mapping, and
  * portable to all platforms supported by ACE.
  */

@@ -1,12 +1,9 @@
-//---------------------------------------------------------------------------
 #include "pch.h"
 #pragma hdrstop
 #include "ChatClientWnd.h"
-//---------------------------------------------------------------------------
 #pragma package(smart_init)
 #pragma resource "*.dfm"
 TChatClientWindow *ChatClientWindow;
-//---------------------------------------------------------------------------
 __fastcall TChatClientWindow::TChatClientWindow (TComponent* Owner)
    : TForm (Owner),
      orb_thread_ (0)
@@ -62,14 +59,12 @@ __fastcall TChatClientWindow::TChatClientWindow (TComponent* Owner)
       throw;
     }
 }
-//---------------------------------------------------------------------------
 void __fastcall TChatClientWindow::ReadIOR (String filename)
 {
   std::unique_ptr<TStringList> ior (new TStringList);
   ior->LoadFromFile (filename);
   ior_ = ior->Text;
 }
-//---------------------------------------------------------------------------
 void __fastcall TChatClientWindow::WMMessageReceived (TMessage& Message)
 {
   String* str = (String*)Message.WParam;
@@ -79,7 +74,6 @@ void __fastcall TChatClientWindow::WMMessageReceived (TMessage& Message)
   OutputMemo->Lines->Append (str->Trim ());
   delete str;
 }
-//---------------------------------------------------------------------------
 void __fastcall TChatClientWindow::FormClose (TObject *,
       TCloseAction &)
 {
@@ -114,4 +108,3 @@ void __fastcall TChatClientWindow::InputMemoKeyPress (TObject *, char &Key)
       InputMemo->Lines->Clear ();
     }
 }
-//---------------------------------------------------------------------------

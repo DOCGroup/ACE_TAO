@@ -1,6 +1,5 @@
 /**
- *  @file   Kokyu_dsrt.h
- *
+ *  @file Kokyu_dsrt.h
  *  @author Venkita Subramonian (venkita@cs.wustl.edu)
  */
 
@@ -76,7 +75,6 @@ namespace Kokyu
     /// Owns the implementation created for this dispatcher.
     std::unique_ptr<DSRT_Dispatcher_Impl<DSRT_Scheduler_Traits> > dispatcher_impl_;
   };
-
 
   /**
    * @class DSRT_Dispatcher_Factory

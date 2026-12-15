@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file   DLL_Parser.h
- *
+ *  @file DLL_Parser.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
 
 #ifndef TAO_DLL_PARSER_H
 #define TAO_DLL_PARSER_H
@@ -51,6 +48,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
  *
  * Such an application could be written as follows:
  *
+ * @code{.cpp}
  * int main (int argc, char* argv)
  * {
  *   CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
@@ -59,6 +57,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
  *     orb->resolve_initial_references("EventService");
  *   // Use <object> here...
  * }
+ * @endcode
  *
  * if the application is invoked using:
  *

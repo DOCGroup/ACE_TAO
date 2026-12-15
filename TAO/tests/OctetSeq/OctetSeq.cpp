@@ -1,14 +1,12 @@
-//=============================================================================
 /**
- *  @file    OctetSeq.cpp
+ *  @file OctetSeq.cpp
  *
- * TAO optimizes octet sequences, this test verifies that the
+ * @brief TAO optimizes octet sequences, this test verifies that the
  * optimizations do not break any code and that they effectively
  * improve performance.
  *
  *  @author Carlos O'Ryan
  */
-//=============================================================================
 
 #include "ace/Get_Opt.h"
 #include "ace/High_Res_Timer.h"

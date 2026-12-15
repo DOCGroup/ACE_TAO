@@ -109,5 +109,4 @@ Delegated_Bottom_Impl::shutdown ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Delegating Shut-Down.\n")));
   this->delegate_->shutdown ();
-  //this->orb_->shutdown (false);
 }

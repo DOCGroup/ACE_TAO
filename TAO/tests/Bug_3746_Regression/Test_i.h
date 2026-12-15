@@ -17,12 +17,14 @@ public:
   BoundSequences &operator= (BoundSequences const &) = delete;
   BoundSequences &operator= (BoundSequences &&) = delete;
 
-  // = The skeleton methods
+  /// @name Skeleton methods
+  /// @{
   ::CORBA::ULong SendSequenceOf10Long (
     ::CORBA::ULong LengthSent,
     ::Test::BoundSequences::SequenceOf10Long const &inSeq) override;
 
   void shutdown () override;
+  /// @}
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

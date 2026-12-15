@@ -1,13 +1,10 @@
-//=============================================================================
 /**
- *  @file    icp.cpp
- *
+ *  @file icp.cpp
  *  @author Source code used in TAO has been modified and adapted from the codeprovided in the book
  *  @author "Advanced CORBA Programming with C++" by MichiHenning and Steve Vinoski. Copyright 1999. Addison-Wesley
  *  @author Reading
  *  @author MA.Modified for TAO by Mike Moran <mm4@cs.wustl.edu>
  */
-//=============================================================================
 
 
 
@@ -81,8 +78,6 @@ ICP_online(unsigned long id)
     return 0;
 }
 
-//----------------------------------------------------------------
-
 // ICP_offline() simulates removing a device from the network by
 // removing it from the dstate map. If the device isn't known, the
 // return value is -1. A zero return value indicates success.
@@ -98,8 +93,6 @@ ICP_offline(unsigned long id)
     dstate.erase(id);
     return 0;
 }
-
-//----------------------------------------------------------------
 
 // vary_temp() simulates the variation in actual temperature
 // around a thermostat. The function randomly varies the
@@ -132,8 +125,6 @@ vary_temp(long temp)
     return temp + delta;
 }
 
-//----------------------------------------------------------------
-
 // Function object. Locates a thermostat that is in the same room
 // as the device at position pos.
 
@@ -154,8 +145,6 @@ public:
 private:
     const StateMap::iterator & m_pos;
 };
-
-//----------------------------------------------------------------
 
 // actual_temp() is a helper function to determine the actual
 // temperature returned by a particular thermometer or thermostat.
@@ -190,8 +179,6 @@ actual_temp(const StateMap::iterator & pos)
     }
     return vary_temp(count == 0 ? DFLT_TEMP : sum / count);
 }
-
-//---------------------------------------------------------------
 
 // ICP_get() returns an attribute value of the device with the
 // given id. The attribute is named by the attr parameter. The
@@ -252,8 +239,6 @@ ICP_get(
     }
     return 0;                               // OK
 }
-
-//----------------------------------------------------------------
 
 // ICP_set() sets the attribute specified by attr to the
 // value specified by value for the device with ID id. Attempts to

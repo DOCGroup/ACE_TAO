@@ -1,8 +1,6 @@
 /**
- *  @file    Repository_i.h
- *
- *  Repository servant class.
- *
+ *  @file Repository_i.h
+ *  @brief Repository servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

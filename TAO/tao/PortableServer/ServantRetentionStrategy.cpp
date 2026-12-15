@@ -1,5 +1,5 @@
 /**
- *  @file    ServantRetentionStrategy.cpp
+ *  @file ServantRetentionStrategy.cpp
  */
 #include "tao/PortableServer/ServantRetentionStrategy.h"
 

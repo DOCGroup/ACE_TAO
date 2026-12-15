@@ -41,7 +41,6 @@ Nestea_i::drink (CORBA::Long cans)
   this->save_data ();
 }
 
-
 // Removes <cans> number of cans from the bookshelf.
 
 void
@@ -57,7 +56,6 @@ Nestea_i::crush (CORBA::Long cans)
 
   this->save_data ();
 }
-
 
 // Returns the number of cans in the bookshelf.
 
@@ -123,7 +121,6 @@ Nestea_i::save_data ()
 
   return file.send_n (str, ACE_OS::strlen (str) + 1);
 }
-
 
 // Loads bookshelf data from a file.
 

@@ -1,8 +1,6 @@
 /**
- *  @file    os_regex.h
- *
- *  regular expression matching types
- *
+ *  @file os_regex.h
+ *  @brief regular expression matching types
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

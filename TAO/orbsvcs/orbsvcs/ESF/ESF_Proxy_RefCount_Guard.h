@@ -1,6 +1,5 @@
 /**
- *  @file   ESF_Proxy_RefCount_Guard.h
- *
+ *  @file ESF_Proxy_RefCount_Guard.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  *  http://doc.ece.uci.edu/~coryan/EC/index.html
@@ -38,7 +37,6 @@ template<class EVENT_CHANNEL, class PROXY>
 class TAO_ESF_Proxy_RefCount_Guard
 {
 public:
-  /// Constructor
   TAO_ESF_Proxy_RefCount_Guard (CORBA::ULong &refcount,
                                 EVENT_CHANNEL *ec,
                                 PROXY *proxy);

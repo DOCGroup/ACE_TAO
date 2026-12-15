@@ -1,13 +1,10 @@
-//=============================================================================
 /**
- *  @file    cdr_op_cs.h
+ *  @file cdr_op_cs.h
  *
- *  Concrete visitor for the base "BE_Field" node
- *  This generates code for structure members in the client header.
+ *  @brief Generates client stub code for streaming structure fields with CDR.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_FIELD_CDR_OP_CS_H_
 #define _BE_VISITOR_FIELD_CDR_OP_CS_H_
@@ -15,9 +12,7 @@
 /**
  * @class be_visitor_field_cdr_op_cs
  *
- * @brief be_visitor_field_cdr_op_cs
- *
- * This is a concrete visitor for the be_field node for the client header.
+ * @brief Generates client stub code for streaming structure fields with CDR.
  */
 class be_visitor_field_cdr_op_cs : public be_visitor_decl
 {
@@ -67,9 +62,7 @@ public:
 /**
  * @class be_visitor_cdr_op_field_decl
  *
- * @brief be_visitor_cdr_op_ci_field_decl
- *
- * When generating CDR operators for fields of structures and/or
+ * @brief When generating CDR operators for fields of structures and/or
  * unions it may be necessary to define some local variables (for
  * instance to hold temporary T_forany objects); this visitor
  * generates that code.

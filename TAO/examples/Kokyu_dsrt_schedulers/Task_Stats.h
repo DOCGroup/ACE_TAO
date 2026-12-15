@@ -1,12 +1,8 @@
-//=============================================================================
 /**
  *  @file Task_Stats.h
- *
- *  Utility Stats class that maintains the readings.
- *
+ *  @brief Utility Stats class that maintains the readings.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
 #ifndef TASK_STATS_H
 #define TASK_STATS_H
 

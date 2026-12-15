@@ -21,6 +21,7 @@
 
 using MT_INT = ACE_Atomic_Op<ACE_Thread_Mutex, int>;
 
+/// Provides a thread-specific value to compensate for POSIX Pthreads.
 class Thr_ID
   // TITLE
   //   A simple class that provides a thread-specific value in order
@@ -77,6 +78,7 @@ protected:
 #   endif /* ACE_HAS_PTHREADS || VXWORKS */
 };
 
+/// Identifies and configures a benchmark method.
 class SYNCHLIB_Export Benchmark_Method_Base : public Benchmark_Base
 {
   // = TITLE

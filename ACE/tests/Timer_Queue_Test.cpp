@@ -1,7 +1,7 @@
 /**
- *  @file    Timer_Queue_Test.cpp
+ *  @file Timer_Queue_Test.cpp
  *
- *    This is a simple test of @c ACE_Timer_Queue and four of its
+ *    @brief This is a simple test of @c ACE_Timer_Queue and four of its
  *    subclasses (@c ACE_Timer_List, @c ACE_Timer_Heap,
  *    @c ACE_Timer_Wheel, and @c ACE_Timer_Hash).  The test sets up a
  *    bunch of timers and then adds them to a timer queue. The
@@ -576,7 +576,7 @@ test_unique_timer_heap_ids ()
 /**
  * @class Timer_Queue_Stack
  *
- * @brief Keeps track of the <Timer_Queue>s that we're going to test.
+ * @brief Keeps track of the @c Timer_Queues that we're going to test.
  *
  * This data structure is organized as a stack to make it easy to implement.
  */
@@ -687,7 +687,6 @@ run_main (int argc, ACE_TCHAR *argv[])
                                      ACE_TEXT ("ACE_Timer_Heap (high-res timer)"),
                                      tq_stack),
                   -1);
-
 
   // Create the Timer ID array
   ACE_NEW_RETURN (timer_ids,

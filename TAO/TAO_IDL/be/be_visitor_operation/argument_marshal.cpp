@@ -1,23 +1,18 @@
-
-//=============================================================================
 /**
- *  @file    argument_marshal.cpp
+ *  @file argument_marshal.cpp
  *
- *  Visitor to pass arguments to the CDR operators. This one helps in
+ *  @brief Visitor to pass arguments to the CDR operators. This one helps in
  *  generating the && and the , at the right place. This one is for the
  *  skeleton side.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "operation.h"
 
 #include <string>
 
-// ************************************************************
 // operation visitor to handle the passing of arguments to the CDR operators
-// ************************************************************
 
 be_visitor_operation_argument_marshal::be_visitor_operation_argument_marshal (
     be_visitor_context
@@ -163,8 +158,6 @@ be_visitor_operation_argument_marshal::post_process (be_decl *bd)
 
   return 0;
 }
-
-// ****************************************************************
 
 be_visitor_args_decl::be_visitor_args_decl (be_visitor_context *ctx)
   :  be_visitor_scope (ctx)

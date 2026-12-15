@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    CDR_Array_Test.cpp
+ *  @file CDR_Array_Test.cpp
  *
- *  Checks ACE_OutputCDR::write_XX_array.
+ *  @brief Checks ACE_OutputCDR::write_XX_array.
  *  Checks ACE_InputCDR::read_XX_array.
  *  Checks operator<< and operator>> for CDR Streams in
  *  each of the basic CDR types.
@@ -12,8 +10,6 @@
  *
  *  @author Cristian Ferretti <cristian_ferretti@yahoo.com>
  */
-//=============================================================================
-
 
 // For measuring time, choose your method:
 // Define:
@@ -46,7 +42,6 @@
 #if defined(USE_GETRUSAGE) && !defined(ACE_HAS_GETRUSAGE)
 #error "Can't define USE_GETRUSAGE on this platform."
 #endif
-
 
 // Default number of elements for check buffer, for each tested CDR type.
 // Be aware that time will be affected by the buffer fitting/not fitting

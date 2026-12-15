@@ -1,11 +1,8 @@
-//=============================================================================
 /**
- *  @file    Any.h
- *
+ *  @file Any.h
  *  @author Carlos O'Ryan
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef TAO_ANY_H
 #define TAO_ANY_H
@@ -168,6 +165,7 @@ namespace CORBA
     CORBA::Boolean operator>>= (unsigned char&) const;
 
   private:
+    /// Holds a reference-counted Any_Impl, managed by Any with _add_ref/_remove_ref.
     TAO::Any_Impl *impl_ {};
 
     friend class TAO_Marshal_Any;

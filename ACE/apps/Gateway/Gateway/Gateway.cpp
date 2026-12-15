@@ -17,7 +17,8 @@
 class ACE_Svc_Export Gateway : public ACE_Service_Object
 {
 protected:
-  // = Service configurator hooks.
+  /// @name Service Configurator hooks
+  /// @{
   // Perform initialization.
   virtual int init (int argc, ACE_TCHAR *argv[]);
 
@@ -26,13 +27,16 @@ protected:
 
   // Return info about this service.
   virtual int info (ACE_TCHAR **, size_t) const;
+  /// @}
 
-  // = Configuration methods.
+  /// @name Configuration methods
+  /// @{
   // Parse the proxy configuration file.
   int parse_connection_config_file ();
 
   // Parse the consumer configuration file.
   int parse_consumer_config_file ();
+  /// @}
 
   // Shut down the Gateway when input comes in from the controlling
   // console.

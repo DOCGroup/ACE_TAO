@@ -1,12 +1,8 @@
-//=============================================================================
 /**
  * @file PolicyFactory.h
- *
- * Implementation header for the test policy factory.
- *
+ * @brief Implementation header for the test policy factory.
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef POLICY_FACTORY_H
 #define POLICY_FACTORY_H

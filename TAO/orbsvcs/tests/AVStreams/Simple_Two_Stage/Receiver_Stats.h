@@ -1,12 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    Receiver_Stats.h
- *
+ *  @file Receiver_Stats.h
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef RECEIVER_STATS_H
 #define RECEIVER_STATS_H
@@ -28,7 +23,6 @@
 class Receiver_Stats
 {
 public:
-  /// Constructor
   /**
    * The number of samples is pre-allocated, and cannot changes once
    * the class is initialized.

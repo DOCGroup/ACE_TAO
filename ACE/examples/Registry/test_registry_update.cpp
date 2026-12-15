@@ -20,7 +20,6 @@
 // FUZZ: disable check_for_streams_include
 #include "ace/streams.h"
 
-
 // Name for application's naming context
 static ACE_Registry::Name application_context_name;
 

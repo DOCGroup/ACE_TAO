@@ -1,12 +1,10 @@
-// ===================================================================
 /**
- *  @file   ZlibCompressor.h
+ *  @file ZlibCompressor.h
  *
  *  See http://www.zlib.net/manual.html for the zlib interface itself
  *
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-// ===================================================================
 
 #ifndef TAO_ZLIBCOMPRESSOR_H
 #define TAO_ZLIBCOMPRESSOR_H

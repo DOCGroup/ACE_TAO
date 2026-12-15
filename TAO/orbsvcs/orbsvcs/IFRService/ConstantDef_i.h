@@ -1,8 +1,6 @@
 /**
- *  @file    ConstantDef_i.h
- *
- *  ConstantDef servant class.
- *
+ *  @file ConstantDef_i.h
+ *  @brief ConstantDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

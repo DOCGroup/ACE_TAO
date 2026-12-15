@@ -1,6 +1,5 @@
 /**
  * @file EC_Proxy_Disconnector.cpp
- *
  * @author Carlos O'Ryan <coryan@atdesk.com>
  */
 

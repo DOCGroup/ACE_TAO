@@ -1,11 +1,7 @@
-//=============================================================================
 /**
  *  @file LB_ORBInitializer.h
- *
  *  @author  Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_LB_ORB_INITIALIZER_H
 #define TAO_LB_ORB_INITIALIZER_H
@@ -51,7 +47,6 @@ class TAO_LB_ORBInitializer
     public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
   TAO_LB_ORBInitializer (CORBA::StringSeq const & object_groups,
                          CORBA::StringSeq const & repository_ids,
                          char const * location);

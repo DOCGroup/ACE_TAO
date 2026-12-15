@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    valuetype_ss.h
- *
- *  Concrete visitor for the valuetype node.
- *  This provides for code generation in the server skeleton
- *
+ *  @file valuetype_ss.h
+ *  @brief Generates server skeletons for valuetypes that support a concrete interface.
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef _BE_VALUETYPE_VALUETYPE_SS_H_
 #define _BE_VALUETYPE_VALUETYPE_SS_H_
@@ -17,10 +12,7 @@
 /**
  * @class be_visitor_valuetype_ss
  *
- * @brief be_visitor_valuetype_ss
- *
- * This is a concrete visitor to generate the server skeletons for
- * interface
+ * @brief Generates server skeleton code for valuetypes.
  */
 class be_visitor_valuetype_ss : public be_visitor_valuetype
 {

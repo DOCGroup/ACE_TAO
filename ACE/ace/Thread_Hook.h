@@ -1,6 +1,5 @@
 /**
- *  @file    Thread_Hook.h
- *
+ *  @file Thread_Hook.h
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
 

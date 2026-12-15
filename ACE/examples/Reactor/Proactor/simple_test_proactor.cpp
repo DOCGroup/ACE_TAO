@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    simple_test_proactor.cpp
- *
- *  Very simple version of test_proactor.cpp.
- *
+ *  @file simple_test_proactor.cpp
+ *  @brief Very simple version of test_proactor.cpp.
  *  @author Alexander Babu Arulanthu (alex@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #include "ace/Service_Config.h"
 #include "ace/Proactor.h"
@@ -119,7 +113,6 @@ Simple_Tester::open ()
 
   ACE_DEBUG ((LM_DEBUG,
               "Simple_Tester::open: Files and Asynch Operations opened successfully\n"));
-
 
   // Start an asynchronous read file
   if (this->initiate_read_file () == -1)

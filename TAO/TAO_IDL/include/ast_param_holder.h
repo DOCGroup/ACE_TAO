@@ -20,13 +20,10 @@ public:
 
   FE_Utils::T_Param_Info const *info () const;
 
-  // AST Dumping.
   void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Cleanup function.
   void destroy () override;
 
-  // Visiting.
   int ast_accept (ast_visitor *visitor) override;
 
   static AST_Decl::NodeType const NT;

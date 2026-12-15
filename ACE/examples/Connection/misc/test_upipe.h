@@ -8,10 +8,11 @@
 
 using SVC_HANDLER = ACE_Svc_Handler<ACE_UPIPE_STREAM, ACE_NULL_SYNCH>;
 
+/**
+ * Defines a service that receives data from its client and writes it to
+ * standard output.
+ */
 class Server_Service : public SVC_HANDLER
-  // = TITLE
-  //     Defines the interface for a service that recvs data from its
-  //     client and writes the data to its stdout.
 {
 public:
   Server_Service (ACE_Thread_Manager * = 0) {}
@@ -36,11 +37,11 @@ public:
     }
 };
 
-
+/**
+ * Defines a service that reads data from standard input and forwards it to
+ * its server.
+ */
 class Client_Service : public SVC_HANDLER
-  // = TITLE
-  //     Defines the interface for a service that recvs data from its
-  //     stdin and forward the data to its server.
 {
 public:
   Client_Service (ACE_Thread_Manager *thr_mgr = 0)

@@ -1,7 +1,7 @@
 /**
  *  @file DiffServPolicy.pidl
  *
- *  This file contains TAO-specific idl interfaces for adding
+ *  @brief This file contains TAO-specific idl interfaces for adding
  *  network priority or DiffServ support (not part of CORBA
  *  2.6).
  *

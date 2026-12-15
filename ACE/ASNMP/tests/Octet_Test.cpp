@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Octet_Test.cpp
+ *  @file Octet_Test.cpp
  *
- *  Test all the member functions of the OCTET class. An Object
+ *  @brief Test all the member functions of the OCTET class. An Object
  *  representing an ASN.1 Integer64 SMI OCTET STRING SYNTAX.
  *
  *  @author Michael R. MacFaden <mrm@cisco.com>
  */
-//=============================================================================
-
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 Copyright 1997 Cisco Systems, Inc.

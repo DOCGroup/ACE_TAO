@@ -87,9 +87,10 @@ TAO_Stub::next_forward_profile ()
 {
   TAO_Profile * pfile_next = nullptr;
 
+  // Do not remove the permanent forward at the bottom of the stack.
   while (this->forward_profiles_
          && (pfile_next = this->forward_profiles_->get_next ()) == nullptr
-         && this->forward_profiles_ != this->forward_profiles_perm_)  // do not remove permanent forward from bottom of stack
+         && this->forward_profiles_ != this->forward_profiles_perm_)
     // that was the last profile.  Now we clean up our forward profiles.
     // since we own the forward MProfiles, we must delete them when done.
     this->forward_back_one ();
@@ -224,7 +225,6 @@ TAO_Stub::base_profiles (TAO_MProfile const &mprofiles)
       TAOLIB_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("TAO (%P|%t) - Stub::base_profiles, acquired profile lock this = 0x%x\n"), this));
     }
-
 
   // first reset things so we start from scratch!
 

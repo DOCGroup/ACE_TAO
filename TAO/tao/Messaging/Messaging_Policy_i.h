@@ -1,6 +1,5 @@
 /**
- *  @file   Messaging_Policy_i.h
- *
+ *  @file Messaging_Policy_i.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 

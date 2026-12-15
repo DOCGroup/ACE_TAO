@@ -1,6 +1,5 @@
 /**
  * @file Echo_Handler.h
- *
  * @author Carlos O'Ryan <coryan@atdesk.com>
  */
 #ifndef Echo_Handler__h_

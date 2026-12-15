@@ -53,6 +53,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (temp_initializer,
                       Server_ORBInitializer2,
                       -1);  // No exceptions yet!
+      // The ORBInitializer_var adopts the ACE_NEW_RETURN allocation.
       PortableInterceptor::ORBInitializer_var orb_initializer =
         temp_initializer;
 
@@ -104,6 +105,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (hello_impl,
                       Hello (orb.in (), Test::Hello::_nil (), my_id_number),
                       -1);
+      // ServantBase_var adopts the initial reference returned by ACE_NEW_RETURN.
       PortableServer::ServantBase_var owner (hello_impl);
 
       PortableServer::ObjectId_var server_id =

@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file    ntsvc.h
+ *  @file ntsvc.h
  *
- *    This is the definition of the sample NT Service class.  This example
+ *    @brief This is the definition of the sample NT Service class.  This example
  *    only runs on Win32 platforms.
  *
  *  @author Gonzalo Diethelm and Steve Huston
  */
-//=============================================================================
-
 
 #ifndef NTSVC_H_
 #define NTSVC_H_

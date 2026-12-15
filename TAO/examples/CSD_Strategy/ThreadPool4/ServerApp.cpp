@@ -161,7 +161,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
   ACE_DEBUG((LM_DEBUG,
              "(%P|%t) ServerApp is ready.  Running the ORB event loop.\n"));
 
-  // Wait for the custom stretegy launch the dispatching threads.
+  // Wait for the custom strategy to launch the dispatching threads.
   ACE_OS::sleep (2);
 
   ClientTask client1 (foo1.in (), callback1.in ());

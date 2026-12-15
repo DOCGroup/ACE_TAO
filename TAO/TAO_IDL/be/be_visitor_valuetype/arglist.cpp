@@ -1,22 +1,17 @@
-
-//=============================================================================
 /**
- *  @file    arglist.cpp
+ *  @file arglist.cpp
  *
- *  Visitor generating the parameter list of operations
+ *  @brief Visitor generating the parameter list of operations
  *  in the Valuetype class.
  *
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de> based on code from Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "valuetype.h"
 
-// ************************************************************
 //   Operation visitor to generate the argument list.
 //   We have separated code generation for this from the 4 main
 //   visitors to avoid code duplication and tight coupling.
-// ************************************************************
 
 be_visitor_obv_operation_arglist::be_visitor_obv_operation_arglist (
     be_visitor_context *ctx

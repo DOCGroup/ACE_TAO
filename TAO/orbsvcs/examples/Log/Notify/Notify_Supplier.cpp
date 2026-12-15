@@ -20,8 +20,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return supplier.run (argc, argv);
 }
 
-// ****************************************************************
-
 Supplier::Supplier ()
 {
 }
@@ -148,7 +146,7 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
       // OptionalHeaderFields
       // PropertySeq
       // sequence<Property>: string name, any value
-      event.header.variable_header.length (1); // put nothing here
+      event.header.variable_header.length (1);
 
       // FilterableEventBody
       // PropertySeq

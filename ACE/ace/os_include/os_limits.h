@@ -1,7 +1,7 @@
 /**
- *  @file    os_limits.h
+ *  @file os_limits.h
  *
- *  implementation-defined constants
+ *  @brief implementation-defined constants
  *
  *  @note PATH_MAX is used instead of _POSIX_PATH_MAX because POSIX defines
  *  _POSIX_PATH_MAX as the minimum maximum value for PATH_MAX (256).

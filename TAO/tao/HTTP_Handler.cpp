@@ -140,7 +140,6 @@ TAO_HTTP_Reader::receive_reply ()
                          "TAO (%P|%t) - HTTP_Reader::receive_reply, error while reading header\n"), -1);
     }
 
-  // ***************************************************************
   // At this point, we have stripped off the header and are ready to
   // process data. buf_ptr points to the data
 

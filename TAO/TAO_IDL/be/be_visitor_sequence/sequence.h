@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    sequence.h
- *
- *  Visitors for generation of code for Sequence
- *
+ *  @file sequence.h
+ *  @brief Visitors for generation of code for Sequence
  *  @author Aniruddha Gokhale and Carlos O'Ryan
  */
-//=============================================================================
 
 #include "ace/Log_Msg.h"
 

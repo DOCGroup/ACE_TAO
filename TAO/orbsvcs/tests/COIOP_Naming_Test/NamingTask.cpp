@@ -42,8 +42,7 @@ int NamingTask::svc ()
     PortableServer::POAManager_var poaManager = poa->the_POAManager();
     poaManager->activate();
 
-    // Initialize the naming service
-    // We are not going to look for other naming servers
+      // Initialize the naming service without searching for other naming servers.
     TAO_Naming_Server naming;
     if (naming.init(orb_.in(),
                     poa.in(),

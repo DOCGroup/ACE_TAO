@@ -2,14 +2,9 @@
 #include "orbsvcs/CosNamingC.h"
 #include "ace/Log_Msg.h"
 
+/// Client for testing the CosEvent channel factory.
 class FactoryClient
 {
-  // = TITLE
-  //   A simple client to test the CosEC factory
-  //
-  // = DESCRIPTION
-  //   Test Client for the CosEC factory.
-
 public:
   // Initialization and termination methods
   FactoryClient ();
@@ -18,15 +13,18 @@ public:
   virtual ~FactoryClient ();
   // destructor.
 
+  /// Initializes the ORB.
   void init_ORB (int argc, ACE_TCHAR *argv []);
 
   /// Gets hold of a running naming service.
   void resolve_naming_service ();
   // Try to get hold of a running naming service.
 
+  /// Resolves the factory from the Naming service.
   void resolve_factory ();
   // Try to resolve the factory from the Naming service.
 
+  /// Creates a local factory and sets @c factory_.
   CosEventChannelFactory::ChannelFactory_ptr
   create_factory ();
   // Create a local Factory and also set the <factory_>.
@@ -35,6 +33,7 @@ public:
   // Runs a couple of tests to check if the factory behaves correctly.
 
 protected:
+  /// Creates a channel.
   CosEventChannelAdmin::EventChannel_ptr
       create_channel (char const *channel_id,
                      CosEventChannelFactory::ChannelFactory_ptr factory);
@@ -47,7 +46,6 @@ protected:
 
   /// Finds the ID of a channel.
   void find_channel_id (CosEventChannelAdmin::EventChannel_ptr channel);
-  // Find a channel.
 
   // = Protected Data members.
   char const* factory_name_;

@@ -1,6 +1,5 @@
 /**
  * @file server.cpp
- *
  * @author Carlos O'Ryan <coryan@atdesk.com>
  */
 #include "TestS.h"
@@ -35,8 +34,6 @@ protected:
   CORBA::ORB_var orb_;
 };
 
-
-/***************************/
 /*** Servant Definition ***/
 
 Simple_C::Simple_C (CORBA::ORB_ptr orb)
@@ -73,8 +70,6 @@ Simple_C::shutdown (Baz::AMH_CResponseHandler_ptr)
 {
   this->orb_->shutdown ();
 }
-
-// ****************************************************************
 
 ACE_TCHAR const *ior_output_file = ACE_TEXT("test.ior");
 

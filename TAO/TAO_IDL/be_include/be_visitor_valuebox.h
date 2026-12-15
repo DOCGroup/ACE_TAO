@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    be_visitor_valuebox.h
- *
- *  Concrete visitor for the Valuebox class
- *
+ *  @file be_visitor_valuebox.h
+ *  @brief Concrete visitor for the Valuebox class
  *  @author Gary Maxey
  */
-//=============================================================================
 
 #ifndef TAO_BE_VISITOR_VALUEBOX_H
 #define TAO_BE_VISITOR_VALUEBOX_H

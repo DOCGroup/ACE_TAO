@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    EntityResolver.h
- *
+ *  @file EntityResolver.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
-//=============================================================================
 #ifndef _ACEXML_ENTITYHANDLER_H_
 #define _ACEXML_ENTITYHANDLER_H_
 

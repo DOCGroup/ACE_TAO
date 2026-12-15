@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    component_fwd.h
- *
- *  Visitors for generation of code for forward declared Component
- *
+ *  @file component_fwd.h
+ *  @brief Visitors for generation of code for forward declared Component
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "be_component_fwd.h"
 #include "be_helper.h"

@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    ub_objref_seq.h
- *
- *   Tests unbounded sequences of object references
- *
+ *  @file ub_objref_seq.h
+ *   @brief Tests unbounded sequences of object references
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_UNBOUNDED_OBJREF_SEQUENCE_H
 #define PARAM_TEST_UNBOUNDED_OBJREF_SEQUENCE_H
@@ -20,7 +14,6 @@
 class Test_ObjRef_Sequence
 {
 public:
-  /// ctor
   Test_ObjRef_Sequence ();
 
   /// dtor

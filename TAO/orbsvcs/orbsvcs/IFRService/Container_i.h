@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    Container_i.h
- *
- *  Container servant class.
- *
+ *  @file Container_i.h
+ *  @brief Container servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_CONTAINER_I_H
 #define TAO_CONTAINER_I_H

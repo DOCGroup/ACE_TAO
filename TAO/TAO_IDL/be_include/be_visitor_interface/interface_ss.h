@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    interface_ss.h
+ *  @file interface_ss.h
  *
- *  Concrete visitor for the Interface node.
+ *  @brief Concrete visitor for the Interface node.
  *  This provides for code generation in the server skeleton
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_INTERFACE_INTERFACE_SS_H_
 #define _BE_INTERFACE_INTERFACE_SS_H_
@@ -17,9 +15,7 @@
 /**
  * @class be_visitor_interface_ss
  *
- * @brief be_visitor_interface_ss
- *
- * This is a concrete visitor to generate the server skeletons for
+ * @brief This is a concrete visitor to generate the server skeletons for
  * interface
  */
 class be_visitor_interface_ss : public be_visitor_interface

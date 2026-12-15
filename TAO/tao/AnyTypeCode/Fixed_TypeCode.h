@@ -1,8 +1,6 @@
 /**
- *  @file    Fixed_TypeCode.h
- *
- *  Header file for @c CORBA::tk_fixed @c CORBA::TypeCodes.
- *
+ *  @file Fixed_TypeCode.h
+ *  @brief Header file for @c CORBA::tk_fixed @c CORBA::TypeCodes.
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

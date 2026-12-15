@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    preempt.cpp
+ *  @file preempt.cpp
  *
- *    This is a simple test to illustrate OS thread preemption.  One
+ *    @brief This is a simple test to illustrate OS thread preemption.  One
  *    ore more high priority threads periodically (every half
  *    second, by default) reads the clock.  They use select () to
  *    block for that duration.  Meanwhile, a low priority thread
@@ -22,8 +20,6 @@
  *
  *  @author David L. Levine
  */
-//=============================================================================
-
 
 #include "ace/OS_main.h"
 #include "ace/ACE.h"
@@ -175,7 +171,6 @@ High_Priority_Task::print_times () const
     }
 }
 
-
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
 // class Low_Priority_Task
@@ -269,7 +264,6 @@ Low_Priority_Task::svc ()
   return 0;
 }
 
-
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
 // function get_options
@@ -339,7 +333,6 @@ get_options (int argc, ACE_TCHAR *argv[])
 }
 
 #endif /* ACE_HAS_THREADS || ! ACE_LACKS_FORK */
-
 
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////

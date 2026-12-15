@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    client.cpp
- *
- *  Test client for the Property Service.
- *
+ *  @file client.cpp
+ *  @brief Test client for the Property Service.
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "client.h"
 #include "tao/debug.h"

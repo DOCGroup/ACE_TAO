@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    Event_Con.cpp
+ *  @file Event_Con.cpp
  *
- * This demo just tests the basic functionality of the Event Service
+ * @brief This demo just tests the basic functionality of the Event Service
  * One Conumer which inherits from the Rtec Consumer.  One Supplier
  * with an internal Rtec Consumer and one internal Rtec Supplier.
  * The internal Supplier is just a demo supplier because the
@@ -12,8 +10,6 @@
  *
  *  @author originally David Levine (levine@cs.wustl.edu) and Tim Harrison (harrison@cs.wustl.edu) modified Michael Kircher (mk1@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #include "Event_Con.h"
 #include "NavWeapC.h"
@@ -41,8 +37,6 @@ static const char usage [] =
 "            [-t <timeout interval>, msec [250]]]";
 
 static int received = 0;
-
-// ************************************************************
 
 Demo_Consumer::Demo_Consumer ()
 {
@@ -72,7 +66,6 @@ Demo_Consumer::open_consumer (RtecEventChannelAdmin::EventChannel_ptr ec,
                    ORBSVCS_Time::zero (),
                    1,
                    RtecScheduler::OPERATION);
-
 
       // Create the event that we're registering for.
 

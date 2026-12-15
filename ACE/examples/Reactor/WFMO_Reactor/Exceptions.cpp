@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    Exceptions.cpp
+ *  @file Exceptions.cpp
  *
- *  This test application tests the state of WFMO_Reactor when
+ *  @brief This test application tests the state of WFMO_Reactor when
  *  exceptions occurs when executing user callbacks.
  *
  *  The thread count in WFMO_Reactor is used to ensure that state of
@@ -12,8 +11,6 @@
  *
  *  @author Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "ace/OS_main.h"
 

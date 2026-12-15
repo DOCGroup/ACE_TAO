@@ -1,9 +1,6 @@
-//=============================================================================
 /**
- *  @file    DII_Reply_Dispatcher.h
- *
+ *  @file DII_Reply_Dispatcher.h
  *  @brief Dispatch the reply appropriately.
- *
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
 
@@ -71,7 +68,6 @@ public:
   void abandon ();
 
 protected:
-  /// Destructor.
   ~TAO_DII_Deferred_Reply_Dispatcher () override;
 
 private:

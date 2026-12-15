@@ -1,13 +1,9 @@
-//=============================================================================
 /**
- *  @file    Trader_Interfaces.h
- *
+ *  @file Trader_Interfaces.h
  *  @author Marina Spivak <marina@cs.wustl.edu>
  *  @author Seth Widoff <sbw1@cs.wustl.edu>
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_TRADER_INTERFACES_H
 #define TAO_TRADER_INTERFACES_H
@@ -371,7 +367,6 @@ public:
   CORBA::ULong set_def_search_card (CORBA::ULong value) override;
   CORBA::ULong set_max_search_card (CORBA::ULong value) override;
 
-
   /// Match card is the cardinality of offers found compliant with the
   /// constraints.
   CORBA::ULong set_def_match_card (CORBA::ULong value) override;
@@ -443,7 +438,6 @@ private:
 
   TRADER_LOCK_TYPE lock_;
 };
-
 
 /**
  * @class TAO_Link
@@ -585,9 +579,7 @@ private:
   TAO_Trader<TRADER_LOCK_TYPE,MAP_LOCK_TYPE> &trader_;
 };
 
-// *************************************************************
 // TAO_Proxy
-// *************************************************************
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 class TAO_Proxy :
   public TAO_Trader_Components <POA_CosTrading::Proxy>,

@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    arglist.h
+ *  @file arglist.h
  *
- *  Visitors for generation of code for Arguments as parameter lists in the
+ *  @brief Visitors for generation of code for Arguments as parameter lists in the
  *  operation signature
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_ARGUMENT_ARGLIST_H_
 #define _BE_VISITOR_ARGUMENT_ARGLIST_H_

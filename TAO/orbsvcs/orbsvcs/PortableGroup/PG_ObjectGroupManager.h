@@ -1,11 +1,7 @@
-//=============================================================================
 /**
  * @file PG_ObjectGroupManager.h
- *
  * @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_PG_OBJECT_GROUP_MANAGER_H
 #define TAO_PG_OBJECT_GROUP_MANAGER_H
@@ -31,7 +27,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 /// Forward declarations
 class TAO_PG_GenericFactory;
 
-
 /**
  * @class TAO_PG_ObjectGroupManager
  *
@@ -44,7 +39,6 @@ class TAO_PortableGroup_Export TAO_PG_ObjectGroupManager
   : public virtual POA_PortableGroup::ObjectGroupManager
 {
 public:
-  /// Constructor.
   TAO_PG_ObjectGroupManager ();
 
   /// Destructor.
@@ -207,7 +201,6 @@ protected:
   /// ObjectGroup reference.
   TAO_PG_ObjectGroup_Map_Entry * get_group_entry (
       PortableGroup::ObjectGroup_ptr object_group);
-
 
   /// Check if a member resides at the location to which the group
   /// array belongs to.

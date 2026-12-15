@@ -64,8 +64,6 @@ ACE_Service_Type_Dynamic_Guard::ACE_Service_Type_Dynamic_Guard
   ACE_ASSERT (this->name_ != nullptr); // No name?
 }
 
-
-/// Destructor
 ACE_Service_Type_Dynamic_Guard::~ACE_Service_Type_Dynamic_Guard ()
 {
   ACE_Service_Type const *tmp = nullptr;
@@ -121,8 +119,6 @@ ACE_Service_Type_Dynamic_Guard::~ACE_Service_Type_Dynamic_Guard ()
     }
 }
 
-
-// ----------------------------------------
 
 ACE_Service_Gestalt::Processed_Static_Svc::
 Processed_Static_Svc (ACE_Static_Svc_Descriptor const *assd)
@@ -265,7 +261,6 @@ ACE_Service_Gestalt::init_i ()
   return 0;
 }
 
-
 /// Add the default statically-linked services to the Service
 /// Repository.
 int
@@ -288,7 +283,6 @@ ACE_Service_Gestalt::load_static_svcs ()
     }
   return 0;
 } /* load_static_svcs () */
-
 
 /// Find a static service descriptor by name
 int
@@ -334,7 +328,6 @@ ACE_Service_Gestalt::find_processed_static_svc (ACE_TCHAR const* name)
     }
   return nullptr;
 }
-
 
 /// @brief Captures a list of the direcives processed (explicitely) for this
 /// Gestalt so that services can be replicated in other repositories
@@ -387,7 +380,6 @@ ACE_Service_Gestalt::add_processed_static_svc
                 this->repo_,
                 assd->name_));
 }
-
 
 /// Queues a static service object descriptor which, during open()
 /// will be given to process_directive() to create the Service
@@ -564,7 +556,6 @@ ACE_Service_Gestalt::initialize (ACE_Service_Type_Factory const *stf,
   return -1;
 }
 #endif /* (ACE_USES_CLASSIC_SVC_CONF == 1) */
-
 
 /// Dynamically link the shared object file and retrieve a pointer to
 /// the designated shared object in this file.
@@ -1230,7 +1221,6 @@ ACE_Service_Gestalt::parse_args_i (int argc,
 
   return 0;
 } /* parse_args_i () */
-
 
 // Process service configuration directives from the files queued for
 // processing
