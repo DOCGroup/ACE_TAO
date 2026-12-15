@@ -1,4 +1,3 @@
-
 #include "MT_AMH_Server.h"
 #include "tao/Strategies/advanced_resource.h"
 
@@ -29,7 +28,6 @@ MT_AMH_Server::usage (char const *message)
   // Mayur: Seems cleaner to me this way.
   ACE_ERROR ((LM_ERROR, "%C : %C", message, usage));
 }
-
 
 int
 MT_AMH_Server::parse_args ()

@@ -46,7 +46,6 @@ LB_Factory_Server::run ()
   return 1;
 }
 
-
 int
 LB_Factory_Server::destroy ()
 {

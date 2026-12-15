@@ -125,7 +125,6 @@ TAO_EC_Priority_Dispatching::push_nocopy (TAO_EC_ProxyPushSupplier* proxy,
       i = 0;
     }
 
-
   this->tasks_[i]->push (proxy, consumer, event);
 }
 

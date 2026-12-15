@@ -21,5 +21,4 @@ public:
   set_state (CORBA::Any const& state) = 0;
 };
 
-
 #endif // STATE_UPDATE_H

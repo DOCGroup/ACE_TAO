@@ -8,4 +8,3 @@ private:
   int maximum_;
 };
 
-

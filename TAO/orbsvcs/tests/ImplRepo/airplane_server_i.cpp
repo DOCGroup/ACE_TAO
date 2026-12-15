@@ -209,7 +209,6 @@ Airplane_Server_i::run ()
       throw;
     }
 
-
   return 0;
 }
 

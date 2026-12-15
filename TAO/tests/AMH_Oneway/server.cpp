@@ -239,7 +239,6 @@ ST_AMH_Server::write_ior_to_file (CORBA::String_var ior)
   return 0;
 }
 
-
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {

@@ -18,7 +18,6 @@
       return 0; \
     } while (0)
 
-
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_TCHAR const ACE_Registry::STRING_SEPARATOR[] = ACE_TEXT ("\\");
@@ -61,7 +60,6 @@ ACE_Registry::Binding::Binding (ACE_TString const &name,
     type_ (type)
 {
 }
-
 
 bool
 ACE_Registry::Binding::operator== (const Binding &rhs) const
@@ -125,13 +123,11 @@ ACE_Registry::Object::data (void *data)
   this->data_ = data;
 }
 
-
 void *
 ACE_Registry::Object::data () const
 {
   return this->data_;
 }
-
 
 void
 ACE_Registry::Object::size (u_long size)
@@ -139,20 +135,17 @@ ACE_Registry::Object::size (u_long size)
   this->size_ = size;
 }
 
-
 u_long
 ACE_Registry::Object::size () const
 {
   return this->size_;
 }
 
-
 void
 ACE_Registry::Object::type (u_long type)
 {
   this->type_ = type;
 }
-
 
 u_long
 ACE_Registry::Object::type () const
@@ -176,7 +169,6 @@ ACE_Registry::Naming_Context::Naming_Context (HKEY const &key)
 {
 }
 
-
 ACE_Registry::Naming_Context::Naming_Context (const Naming_Context &rhs)
   : key_ (rhs.key_),
     parent_key_ (rhs.parent_key_),
@@ -186,7 +178,6 @@ ACE_Registry::Naming_Context::Naming_Context (const Naming_Context &rhs)
   // Rather than copying key, we should call ::DuplicateHandle()
   // But since this is private (and not used), I don't care much
 }
-
 
 const ACE_Registry::Naming_Context &
 ACE_Registry::Naming_Context::operator= (const Naming_Context &rhs)
@@ -763,7 +754,6 @@ ACE_Registry::Binding_Iterator::Binding_Iterator ()
   this->reset ();
 }
 
-
 void
 ACE_Registry::Binding_Iterator::reset ()
 {
@@ -773,20 +763,17 @@ ACE_Registry::Binding_Iterator::reset ()
   this->context_iteration_.reset ();
 }
 
-
 void
 ACE_Registry::Binding_Iterator::Iteration_State::reset ()
 {
   this->index_ = 0;
 }
 
-
 void
 ACE_Registry::Binding_Iterator::Iteration_State::iterator (Binding_Iterator *iter)
 {
   this->parent_ = iter;
 }
-
 
 ACE_Registry::Binding_Iterator::Iteration_State::Iteration_State ()
   : index_ (0)
@@ -838,7 +825,6 @@ ACE_Registry::Binding_Iterator::naming_context (Naming_Context &naming_context)
   this->naming_context_ = &naming_context;
 }
 
-
 ACE_Registry::Naming_Context &
 ACE_Registry::Binding_Iterator::naming_context ()
 {
@@ -852,13 +838,11 @@ ACE_Registry::Binding_Iterator::current_enumeration (Iteration_State &current_en
   this->current_enumeration_ = &current_enumeration;
 }
 
-
 ACE_Registry::Binding_Iterator::Iteration_State &
 ACE_Registry::Binding_Iterator::current_enumeration ()
 {
   return *this->current_enumeration_;
 }
-
 
 int
 ACE_Registry::Binding_Iterator::Object_Iteration::next_n (u_long how_many,
@@ -929,7 +913,6 @@ ACE_Registry::Binding_Iterator::Object_Iteration::next_n (u_long how_many,
   return 0;
 }
 
-
 int
 ACE_Registry::Binding_Iterator::Context_Iteration::next_n (u_long how_many,
                                                            Binding_List &list)
@@ -993,7 +976,6 @@ ACE_Registry::Binding_Iterator::Context_Iteration::next_n (u_long how_many,
   // current enumeration will remain CONTEXTS
   return 0;
 }
-
 
 int
 ACE_Registry::Binding_Iterator::Iteration_Complete::next_n (u_long how_many,

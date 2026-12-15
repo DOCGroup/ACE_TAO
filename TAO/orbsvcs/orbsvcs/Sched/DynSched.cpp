@@ -14,7 +14,6 @@
 #include "orbsvcs/Sched/DynSched.inl"
 #endif /* __ACE_INLINE__ */
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 //////////////////////
@@ -183,7 +182,6 @@ ACE_DynScheduler::create_anomaly (ACE_DynScheduler::status_t status)
   return anomaly;
 }
 
-
 ACE_DynScheduler::ACE_DynScheduler ()
   // Set the minimum and maximum priority to those for the current platform.
   // This shouldn't be necessary, but UPSingleProcessorOrb::initialize_reactors
@@ -223,7 +221,6 @@ ACE_DynScheduler::ACE_DynScheduler ()
   , max_dispatch_id_ (0)
 {
 }
-
 
 ACE_DynScheduler::~ACE_DynScheduler ()
 {
@@ -1107,7 +1104,6 @@ ACE_DynScheduler::schedule (
       break;
   }
 
-
   return status_;
 }
 
@@ -1261,7 +1257,6 @@ ACE_DynScheduler::calculate_utilization_params ()
     ? SUCCEEDED : ST_UTILIZATION_BOUND_EXCEEDED;
 }
 
-
 void
 ACE_DynScheduler::update_priority_level_params ()
 {
@@ -1327,7 +1322,6 @@ ACE_DynScheduler::setup_task_entries ()
   ACE_NEW_RETURN (config_info_entries_,
                   ACE_Unbounded_Set <Config_Info *>,
                   ST_VIRTUAL_MEMORY_EXHAUSTED);
-
 
   // set up links between rt_info_entries_, task_entries_,
   // and ordered_task_entries_ tables
@@ -1905,7 +1899,6 @@ ACE_DynScheduler::output_dispatch_priorities (char const *filename)
   return status;
 }
 
-
 ACE_DynScheduler::status_t
 ACE_DynScheduler::output_dispatch_priorities (FILE *file)
 {
@@ -1974,7 +1967,6 @@ ACE_DynScheduler::output_dispatch_priorities (FILE *file)
 
   return SUCCEEDED;
 }
-
 
 ACE_DynScheduler::status_t
 ACE_DynScheduler::output_dispatch_timeline (char const *filename)
@@ -2191,7 +2183,6 @@ ACE_DynScheduler::output_preemption_timeline (FILE *file)
 
   return SUCCEEDED;
 }
-
 
 ACE_DynScheduler::status_t
 ACE_DynScheduler::output_viewer_timeline (char const *filename)

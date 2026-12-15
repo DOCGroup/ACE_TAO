@@ -141,7 +141,6 @@ Task_Handler::~Task_Handler ()
   delete [] this->events_;
 }
 
-
 int
 Task_Handler::handle_signal (int, siginfo_t *siginfo, ucontext_t *)
 {

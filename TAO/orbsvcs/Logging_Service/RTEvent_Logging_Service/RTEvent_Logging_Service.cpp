@@ -35,7 +35,6 @@ RTEvent_Logging_Service::init_ORB (int & argc, ACE_TCHAR * argv[])
   poa_manager->activate ();
 }
 
-
 int
 RTEvent_Logging_Service::parse_args (int argc, ACE_TCHAR * argv[])
 {

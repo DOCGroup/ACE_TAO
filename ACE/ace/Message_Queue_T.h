@@ -837,7 +837,6 @@ public:
   int enqueue_head (ACE_Message_Block *new_item,
                     ACE_Time_Value *timeout = nullptr) override;
 
-
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 

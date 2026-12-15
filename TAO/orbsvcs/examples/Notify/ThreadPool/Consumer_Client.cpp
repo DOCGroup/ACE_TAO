@@ -8,7 +8,6 @@
 #include "ace/Sched_Params.h"
 #include "ace/OS_NS_errno.h"
 
-
 TAO_Notify_ThreadPool_Consumer_Client::TAO_Notify_ThreadPool_Consumer_Client (TAO_Notify_ORB_Objects& orb_objects)
   : orb_objects_ (orb_objects)
   , consumer_ (0)
@@ -215,7 +214,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       flags |=
         orb->orb_core ()->orb_params ()->thread_creation_flags ();
-
 
       if (orb_run_task.activate (flags) == -1 || client.activate (flags) == -1)
         {

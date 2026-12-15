@@ -47,7 +47,6 @@ Sender_Callback::flowname (ACE_CString const &flowname)
   this->flowname_ = flowname;
 }
 
-
 int
 Sender_Callback::handle_destroy ()
 {

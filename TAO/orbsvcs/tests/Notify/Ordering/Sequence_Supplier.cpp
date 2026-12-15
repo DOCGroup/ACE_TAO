@@ -140,7 +140,6 @@ create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
   return CosNotifyChannelAdmin::SupplierAdmin::_duplicate (admin.in ());
 }
 
-
 static void
 SendBatch (int batch_id)
 {

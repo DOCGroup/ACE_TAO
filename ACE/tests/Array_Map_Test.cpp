@@ -55,7 +55,6 @@ insertion_removal_test ()
                   ACE_TEXT ("------------- Populating map %u -------------\n"),
                   count));
 
-
       ACE_TString const * word = words;
       for (char const * i = letters;
            i != letters + letters_len;
@@ -394,7 +393,6 @@ reference_count_test ()
 
     ACE_TEST_ASSERT (counted.refcount () == 2);
 
-
     std::pair<Map::iterator, bool> result;
 
     {
@@ -412,7 +410,6 @@ reference_count_test ()
 
       ACE_TEST_ASSERT (result.second);
     }
-
 
     ACE_TEST_ASSERT (counted.refcount () == 4);
 

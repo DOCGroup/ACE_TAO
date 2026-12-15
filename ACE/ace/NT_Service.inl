@@ -20,7 +20,6 @@ ACE_NT_Service::ACE_NT_Service (DWORD start_timeout,
   svc_status_.dwWaitHint = 0;
 }
 
-
 ACE_INLINE
 ACE_NT_Service::ACE_NT_Service (ACE_TCHAR const *name,
                                 ACE_TCHAR const *desc,
@@ -42,13 +41,11 @@ ACE_NT_Service::ACE_NT_Service (ACE_TCHAR const *name,
   svc_status_.dwCheckPoint = 0;
 }
 
-
 ACE_INLINE int
 ACE_NT_Service::svc ()
 {
   return -1;
 }
-
 
 ACE_INLINE
 ACE_TCHAR const *

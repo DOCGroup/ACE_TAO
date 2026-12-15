@@ -292,7 +292,6 @@ TAO_Advanced_Resource_Factory::load_default_protocols ()
   return 0;
 }
 
-
 int
 TAO_Advanced_Resource_Factory::init_protocol_factories ()
 {
@@ -375,7 +374,6 @@ TAO_Advanced_Resource_Factory::init_protocol_factories ()
     }
   return 0;
 }
-
 
 TAO_ProtocolFactorySet *
 TAO_Advanced_Resource_Factory::get_protocol_factories ()

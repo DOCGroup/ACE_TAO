@@ -43,7 +43,6 @@ namespace TAO
 // constant TypeCodes.  TypeCodes are effectively read-only since
 // all non-static TypeCode operations are const.
 
-
 CORBA::TypeCode_ptr const CORBA::TypeCode::_tc_BadKind =
   &TAO::TypeCode::tc_BadKind;
 CORBA::TypeCode_ptr const CORBA::TypeCode::_tc_Bounds =

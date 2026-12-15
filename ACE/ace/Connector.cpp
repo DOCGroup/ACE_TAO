@@ -127,7 +127,6 @@ ACE_NonBlocking_Connect_Handler<SVC_HANDLER>::close (SVC_HANDLER *&sh)
   return true;
 }
 
-
 template <typename SVC_HANDLER> int
 ACE_NonBlocking_Connect_Handler<SVC_HANDLER>::handle_timeout
 (ACE_Time_Value const &tv,
@@ -149,7 +148,6 @@ ACE_NonBlocking_Connect_Handler<SVC_HANDLER>::handle_timeout
 
   return retval;
 }
-
 
 template <typename SVC_HANDLER> int
 ACE_NonBlocking_Connect_Handler<SVC_HANDLER>::handle_input (ACE_HANDLE)

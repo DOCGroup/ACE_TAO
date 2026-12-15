@@ -34,7 +34,6 @@ ClientApp::run_i(int argc, ACE_TCHAR* argv[])
   return result;
 }
 
-
 int
 ClientApp::init(int argc, ACE_TCHAR* argv[])
 {
@@ -47,7 +46,6 @@ ClientApp::init(int argc, ACE_TCHAR* argv[])
   return this->parse_args(argc, argv);
 }
 
-
 void
 ClientApp::client_setup()
 {
@@ -58,7 +56,6 @@ ClientApp::client_setup()
   // Create the ClientEngine object, and give it the Foo obj ref.
   this->engine_ = new Foo_ClientEngine(foo.in(), this->client_id_);
 }
-
 
 int
 ClientApp::run_engine()
@@ -139,7 +136,6 @@ ClientApp::usage_statement()
              this->exe_name_.c_str()));
 }
 
-
 int
 ClientApp::arg_dependency_checks()
 {
@@ -163,7 +159,6 @@ ClientApp::arg_dependency_checks()
   return 0;
 }
 
-
 int
 ClientApp::set_arg(unsigned&   value,
                    ACE_TCHAR const* arg,
@@ -185,5 +180,4 @@ ClientApp::set_arg(unsigned&   value,
   value = tmp;
   return 0;
 }
-
 

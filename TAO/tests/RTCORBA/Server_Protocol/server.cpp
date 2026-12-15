@@ -216,7 +216,6 @@ check_server_protocol_at_root_poa (CORBA::ORB_ptr /*orb*/,
   return 0;
 }
 
-
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {

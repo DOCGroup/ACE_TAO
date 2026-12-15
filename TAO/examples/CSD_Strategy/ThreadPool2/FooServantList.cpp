@@ -20,7 +20,6 @@ FooServantList::~FooServantList()
   delete [] this->servants_;
 }
 
-
 void
 FooServantList::create_and_activate(PortableServer::POA_ptr poa)
 {
@@ -66,7 +65,6 @@ FooServantList::create_and_activate(PortableServer::POA_ptr poa)
       ACE_OS::fclose(ior_file);
     }
 }
-
 
 void
 FooServantList::client_done()

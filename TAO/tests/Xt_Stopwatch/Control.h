@@ -6,13 +6,11 @@
 #define CONTROL_H
 #include "Client.h"
 
-
 #include <Xm/Xm.h>
 #include <Xm/PushB.h>
 #include <Xm/Label.h>
 #include <Xm/RowColumn.h>
 #include <Xm/Frame.h>
-
 
 class Control
 {
@@ -45,6 +43,5 @@ class Control
   /// Pushbutton widget that is used to stop the timer..
   Widget stopwidget_;
 };
-
 
 #endif /* CONTROL_H */

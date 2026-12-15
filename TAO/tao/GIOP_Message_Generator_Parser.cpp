@@ -46,7 +46,6 @@ TAO_GIOP_Message_Generator_Parser::parse_reply (
   return 0;
 }
 
-
 int
 TAO_GIOP_Message_Generator_Parser::parse_locate_reply (
     TAO_InputCDR &cdr,

@@ -13,7 +13,6 @@
 #pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-
 #include "tao/corbafwd.h"
 #include "tao/Wait_Strategy.h"
 #include "tao/Connection_Handler.h"
@@ -36,7 +35,6 @@ namespace TAO
      * The Connection handler which is common for the Acceptor and
      * the Connector
      */
-
 
     class HTIOP_Export Connection_Handler : public SVC_HANDLER,
                                             public TAO_Connection_Handler

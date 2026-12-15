@@ -97,4 +97,3 @@ ServerInterceptor::send_other (
   ACE_UNUSED_ARG(ri);
   std::cout << "Calling send_other()." << std::endl;
 }
-

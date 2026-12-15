@@ -88,7 +88,6 @@ MTD_Task::MTD_Task (CosEventChannelAdmin::EventChannel_ptr ec,
 {
 }
 
-
 int
 MTD_Task::svc ()
 {

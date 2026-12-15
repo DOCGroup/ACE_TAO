@@ -15,7 +15,6 @@
 #include "ace/Init_ACE.h"
 #include "ace/Thread.h"
 
-
 #if defined (ACE_HAS_TSS_EMULATION)
 
 class Some_Object
@@ -40,12 +39,10 @@ Some_Object::Some_Object ()
     }
 }
 
-
 Some_Object::~Some_Object ()
 {
   ACE::fini ();
 }
-
 
 static Some_Object sobject;
 

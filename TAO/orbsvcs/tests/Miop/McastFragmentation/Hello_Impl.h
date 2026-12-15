@@ -1,4 +1,3 @@
-
 #ifndef _HELLOS_IMPL_H_
 #define _HELLOS_IMPL_H_
 
@@ -32,7 +31,6 @@ private:
                                                  TAO_SYNCH_MUTEX>;
   Client_Count_Map received_;
 };
-
 
 class Hello_Impl : public virtual POA_Test::Hello
 {

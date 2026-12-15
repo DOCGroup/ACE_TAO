@@ -80,9 +80,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_DEBUG ((LM_DEBUG, "Client catches a TRANSIENT, as expected. No problem !\n"));
         }
 
-
       hello->shutdown ();
-
 
       orb->destroy ();
     }
@@ -92,7 +90,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                            "Test failed (Not regression) because unexpected exception caught:");
       return 1;
     }
-
 
   if (result)
     {

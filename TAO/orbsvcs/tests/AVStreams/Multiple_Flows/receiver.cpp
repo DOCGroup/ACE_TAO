@@ -12,7 +12,6 @@ int endstream = 0;
 // contains references to static TypeCodes.
 using RECEIVER = ACE_Unmanaged_Singleton<Receiver, ACE_Null_Mutex>;
 
-
 int
 Receiver_StreamEndPoint::get_callback (char const *flow_name,
                                        TAO_AV_Callback *&callback)
@@ -28,7 +27,6 @@ Receiver_StreamEndPoint::get_callback (char const *flow_name,
   callback_->flowname (flow_name);
   return 0;
 }
-
 
 int
 Receiver_StreamEndPoint::set_protocol_object (char const * flowname,

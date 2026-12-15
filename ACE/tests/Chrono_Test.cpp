@@ -205,7 +205,6 @@ test_streamers ()
     ++errors;
   }
 
-
   ACE_Time_Value const test_sec {12, 132};
   // Seconds
   s << test_sec;
@@ -334,7 +333,6 @@ test_chrono_operators ()
                 tv_hr.sec (), tv_hr.usec (), hr.count ()));
     ++errors;
   }
-
 
   std::chrono::minutes mn {1};
   ACE_Time_Value const tv_min {75, 0};

@@ -116,4 +116,3 @@ CORBA::Boolean Messenger_i::send_message (char const * user_name,
 
   return 1;
 }
-

@@ -99,7 +99,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Create a consumer, intialize its RT_Info structures, and
       // connnect to the event channel....
 
-
       {
         ACE_ConsumerQOS_Factory consumer_qos;
         consumer_qos.start_disjunction_group ();
@@ -112,7 +111,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       EC_Counting_Consumer any_type_consumer ("Consumer/any_type");
       // Create a consumer, intialize its RT_Info structures, and
       // connnect to the event channel....
-
 
       {
         ACE_ConsumerQOS_Factory consumer_qos;
@@ -127,7 +125,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Create a consumer, intialize its RT_Info structures, and
       // connnect to the event channel....
 
-
       {
         ACE_ConsumerQOS_Factory consumer_qos;
         consumer_qos.start_disjunction_group ();
@@ -140,7 +137,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       EC_Counting_Consumer wildcard_consumer ("Consumer/wildcard");
       // Create a consumer, intialize its RT_Info structures, and
       // connnect to the event channel....
-
 
       {
         ACE_ConsumerQOS_Factory consumer_qos;

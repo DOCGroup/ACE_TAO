@@ -110,7 +110,6 @@ setup_signal_handler (int signal_number)
   return 0;
 }
 
-
 static int
 issue_aio_calls ()
 {

@@ -195,7 +195,6 @@ JAWS_Cache_List<EXT_ID,FACT,H_FN,E_FN>::adjust (void *item)
   return 0;
 }
 
-
 template <class EXT_ID, class FACT, class H_FN, class E_FN>
 JAWS_Cache_List_Item<EXT_ID,FACT,H_FN,E_FN>::
 JAWS_Cache_List_Item (EXT_ID const &ext_id, JAWS_Cache_Object *const &int_id)
@@ -210,6 +209,5 @@ JAWS_Cache_List_Item<EXT_ID,FACT,H_FN,E_FN>::priority ()
 {
   return this->int_id_->priority ();
 }
-
 
 #endif /* JAWS_CACHE_LIST_T_CPP */

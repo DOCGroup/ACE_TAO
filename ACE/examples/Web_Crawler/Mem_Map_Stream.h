@@ -13,7 +13,6 @@
 #pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-
 #include "ace/Mem_Map.h"
 #include "ace/SOCK_Connector.h"
 #include "ace/Connector.h"

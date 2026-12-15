@@ -122,7 +122,6 @@ void test_colocal (ForwardRequestTest::test_ptr server)
 
       number += retval;
 
-
       ACE_DEBUG ((LM_INFO,
                   "CLIENT: Number %d .\n",
                   number));
@@ -135,7 +134,6 @@ void test_colocal (ForwardRequestTest::test_ptr server)
       ACE_OS::abort ();
     }
 }
-
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])

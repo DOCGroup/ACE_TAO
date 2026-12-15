@@ -1,4 +1,3 @@
-
 #include "Server_Task.h"
 #include "Sender_i.h"
 #include "tao/ORB_Core.h"
@@ -29,9 +28,7 @@ Server_Task::svc ()
   /// all the clients  come and register with us.
   this->event_.wait ();
 
-
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) Start doing some work....\n"));
-
 
   try
     {

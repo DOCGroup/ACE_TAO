@@ -264,7 +264,6 @@ ACE_FlReactor::fl_timeout_proc (void* reactor)
     Fl::add_idle (poll_after_timer, self);
 }
 
-
 int
 ACE_FlReactor::dispatch_timer_handlers (int &number_dispatched)
 {

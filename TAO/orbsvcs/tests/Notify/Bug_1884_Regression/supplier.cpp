@@ -12,7 +12,6 @@ namespace CosNotifyCommImpl{
   };
 }
 
-
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
@@ -140,7 +139,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     std::cerr << "Supplier: Some exceptions was caught!" << std::endl;
     return 1;
   }
-
 
   return 0;
 }

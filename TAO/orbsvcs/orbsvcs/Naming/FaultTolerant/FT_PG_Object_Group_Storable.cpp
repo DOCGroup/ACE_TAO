@@ -1,4 +1,3 @@
-
 #include "orbsvcs/Log_Macros.h"
 #include <cstring>
 #include "orbsvcs/Naming/FaultTolerant/FT_PG_Object_Group_Storable.h"

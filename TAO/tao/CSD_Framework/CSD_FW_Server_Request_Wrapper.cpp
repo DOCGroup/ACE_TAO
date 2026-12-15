@@ -148,7 +148,6 @@ TAO::CSD::FW_Server_Request_Wrapper::dispatch (
 
 }
 
-
 TAO_ServerRequest*
 TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_ServerRequest*& request)
 {
@@ -288,7 +287,6 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_ServerRequest*& request)
   return clone_obj;
 }
 
-
 TAO_InputCDR*
 TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_InputCDR*& from)
 {
@@ -298,7 +296,6 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_InputCDR*& from)
                   0);
   return clone_ptr;
 }
-
 
 bool
 TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details const *& from,
@@ -428,7 +425,6 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details const *& from,
   return true;
 }
 
-
 void
 TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Tagged_Profile& from,
                                             TAO_Tagged_Profile& to)
@@ -442,7 +438,6 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Tagged_Profile& from,
   to.type_id_              = from.type_id_ == nullptr ? nullptr :
                                CORBA::string_dup (from.type_id_);
 }
-
 
 void
 TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Service_Context& from,

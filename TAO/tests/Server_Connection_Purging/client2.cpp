@@ -1,4 +1,3 @@
-
 #include "ace/Get_Opt.h"
 #include "TestC.h"
 
@@ -34,7 +33,6 @@ parse_args (int argc, ACE_TCHAR **argv)
   // Indicates successful parsing of command line.
   return 0;
 }
-
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])

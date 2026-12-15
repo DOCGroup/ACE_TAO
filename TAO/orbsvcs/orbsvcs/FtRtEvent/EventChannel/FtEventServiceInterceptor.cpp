@@ -44,7 +44,6 @@ CachedRequestTable::get_result (ACE_CString const &client_id)
   return CORBA::Any();
 }
 
-
 void
 CachedRequestTable::get_state (FtRtecEventChannelAdmin::CachedOptionResults &state)
 {
@@ -158,7 +157,6 @@ get_sequence_number_context(
   return result;
 }
 
-
 namespace {
 FtEventServiceInterceptor *interceptor = nullptr;
 }
@@ -190,7 +188,6 @@ FtEventServiceInterceptor::receive_request_service_contexts (
   PortableInterceptor::ServerRequestInfo_ptr)
 {
 }
-
 
 void
 FtEventServiceInterceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr ri)
@@ -269,7 +266,6 @@ void
 FtEventServiceInterceptor::send_other (PortableInterceptor::ServerRequestInfo_ptr)
 {
 }
-
 
 void
 FtEventServiceInterceptor::get_state(FtRtecEventChannelAdmin::CachedOptionResults& state)

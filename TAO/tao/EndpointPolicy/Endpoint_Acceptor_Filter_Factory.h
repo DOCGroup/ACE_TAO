@@ -52,7 +52,6 @@ ACE_FACTORY_DECLARE (TAO_EndpointPolicy, TAO_Endpoint_Acceptor_Filter_Factory)
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 
-
 #include /**/ "ace/post.h"
 
 #endif /* TAO_ENDPOINT_ACCEPTOR_FILTER_FACTORY_H */

@@ -2,7 +2,6 @@
 #include "orbsvcs/CosTypedEventChannelAdminC.h"
 #include "CountryC.h"
 
-
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
@@ -64,5 +63,3 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     }
   return 0;
 }
-
-

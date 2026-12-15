@@ -276,7 +276,6 @@ TAO_Connector::make_parallel_connection (TAO::Profile_Transport_Resolver *,
   return nullptr;
 }
 
-
 TAO_Transport*
 TAO_Connector::parallel_connect (TAO::Profile_Transport_Resolver *r,
                                  TAO_Transport_Descriptor_Interface *desc,

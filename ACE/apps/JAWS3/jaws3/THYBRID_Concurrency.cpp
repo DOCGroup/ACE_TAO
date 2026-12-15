@@ -10,7 +10,6 @@
 #include "jaws3/Protocol_Handler.h"
 #include "jaws3/Options.h"
 
-
 JAWS_THYBRID_Concurrency::JAWS_THYBRID_Concurrency ()
   : getting_ (0)
   , min_number_of_threads_ (1)

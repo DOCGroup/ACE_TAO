@@ -20,7 +20,6 @@ Factory::create_object (
                     Simple,
                     CORBA::NO_MEMORY ());
 
-
   PortableServer::ServantBase_var safe_servant = servant;
 
   CORBA::ULong tmp_fcid = 0;

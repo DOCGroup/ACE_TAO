@@ -42,7 +42,6 @@ public:
   ACE_Server_Logging_Handler_T (ACE_Thread_Manager *,
                                 LOG_MESSAGE_RECEIVER const &receiver );
 
-
   /// Process remote logging records.
   int handle_input (ACE_HANDLE = ACE_INVALID_HANDLE) override;
 

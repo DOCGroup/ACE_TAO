@@ -1,4 +1,3 @@
-
 #include "Handler_i.h"
 #include "ace/streams.h"
 
@@ -29,7 +28,6 @@ Single_Query_Stock_Handler_i::
        << endl;
   (*this->response_count_)++;
 }
-
 
 void
 Single_Query_Stock_Handler_i::get_symbol (char const *)

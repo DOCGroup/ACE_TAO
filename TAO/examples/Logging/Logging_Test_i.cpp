@@ -286,7 +286,6 @@ Logger_Client::parse_args ()
   return 0;
 }
 
-
 void
 Logger_Client::init_record (Logger::Log_Record &newrec,
                             Logger::Log_Priority lp,

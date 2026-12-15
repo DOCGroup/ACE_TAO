@@ -469,7 +469,6 @@ DualEC_Supplier::create_schedulers ()
             this->sched_hi_->
               create (this->rt_info_dummy_hi_.entry_point);
 
-
           this->sched_hi_->
             set (this->sched_hi_rt_info_hi_,
                  static_cast<RtecScheduler::Criticality_t> (this->rt_info_dummy_hi_.criticality),
@@ -482,11 +481,9 @@ DualEC_Supplier::create_schedulers ()
                  this->rt_info_dummy_hi_.threads,
                  static_cast<RtecScheduler::Info_Type_t> (this->rt_info_dummy_hi_.info_type));
 
-
           this->sched_hi_rt_info_lo_ =
             this->sched_hi_->
               create (this->rt_info_dummy_lo_.entry_point);
-
 
           this->sched_hi_->
             set (this->sched_hi_rt_info_lo_,
@@ -500,11 +497,9 @@ DualEC_Supplier::create_schedulers ()
                  this->rt_info_dummy_lo_.threads,
                  static_cast<RtecScheduler::Info_Type_t> (this->rt_info_dummy_lo_.info_type));
 
-
           this->sched_hi_rt_info_hi_ =
             this->sched_lo_->
               create (this->rt_info_dummy_hi_.entry_point);
-
 
           this->sched_lo_->
             set (this->sched_hi_rt_info_hi_,
@@ -518,11 +513,9 @@ DualEC_Supplier::create_schedulers ()
                  this->rt_info_dummy_hi_.threads,
                  static_cast<RtecScheduler::Info_Type_t> (this->rt_info_dummy_hi_.info_type));
 
-
           this->sched_hi_rt_info_lo_ =
             this->sched_lo_->
               create (this->rt_info_dummy_lo_.entry_point);
-
 
           this->sched_lo_->
             set (this->sched_hi_rt_info_lo_,
@@ -932,7 +925,6 @@ DualEC_Supplier::get_options (int argc, ACE_TCHAR *argv [])
                                1);
           break;
 
-
         case 'w':
           temp = ACE_OS::atoi (get_opt.opt_arg ());
           if (temp >= 0)
@@ -1011,7 +1003,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ACE_ERROR ((LM_ERROR,
                       "%s: ACE_OS::sched_params failed\n", argv[0]));
     }
-
 
   try
     {

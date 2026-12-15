@@ -1,9 +1,7 @@
-
 #ifndef STACK_RECURSION_SERVER_TASK_H
 #define STACK_RECURSION_SERVER_TASK_H
 #include /**/ "ace/pre.h"
 #include "tao/ORB.h"
-
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once

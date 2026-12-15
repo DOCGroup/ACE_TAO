@@ -9,7 +9,6 @@ ACE_Hash<ACE_CString>::operator () (ACE_CString const &t) const
   return t.hash ();
 }
 
-
 ACE_INLINE int
 ACE_Equal_To<ACE_CString>::operator () (ACE_CString const &lhs,
                                         ACE_CString const &rhs) const
@@ -29,7 +28,6 @@ ACE_Hash<std::string>::operator () (std::string const &t) const
 {
   return ACE::hash_pjw (t.c_str (), t.length ());
 }
-
 
 ACE_INLINE int
 ACE_Equal_To<std::string>::operator () (std::string const &lhs,
@@ -51,7 +49,6 @@ ACE_Hash<ACE_WString>::operator () (ACE_WString const &t) const
 {
   return t.hash ();
 }
-
 
 ACE_INLINE int
 ACE_Equal_To<ACE_WString>::operator () (ACE_WString const &lhs,

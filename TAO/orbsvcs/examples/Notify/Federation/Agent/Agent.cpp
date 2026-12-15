@@ -24,7 +24,6 @@
 #include "orbsvcs/Notify/Service.h"
 #include "orbsvcs/Notify/CosNotify_Initializer.h" // NS static link helper.
 
-
 #include "Gate/Gate.h"
 
 using namespace CORBA;
@@ -129,7 +128,6 @@ private:
       e.filterable_data[0].name = string_dup ("counter");
       e.filterable_data[0].value <<= counter_;
 
-
       consumer_->push_structured_event (e);
 
       ACE_OS::sleep (ACE_Time_Value (3, 0));
@@ -170,7 +168,6 @@ private:
          << "(" << space_craft_name << ", " << agent_name << ")"
          << ": " << counter << endl;
   }
-
 
   void
   disconnect_structured_push_consumer () override
@@ -228,7 +225,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                   "Notification Service not found! check svc.conf\n"));
       return -1;
     }
-
 
     ns->init_service (orb.in ());
 

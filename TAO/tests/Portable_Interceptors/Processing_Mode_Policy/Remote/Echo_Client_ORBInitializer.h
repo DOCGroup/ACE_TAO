@@ -9,7 +9,6 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-
 #include "tao/PI/PI.h"
 #include "tao/PI/ProcessingModePolicyC.h"
 #include "tao/LocalObject.h"
@@ -41,7 +40,6 @@ private:
 #if defined (_MSC_VER)
 #pragma warning(pop)
 #endif /* _MSC_VER */
-
 
 #include /**/ "ace/post.h"
 

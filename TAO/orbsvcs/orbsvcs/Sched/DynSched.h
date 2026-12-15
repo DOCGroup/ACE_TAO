@@ -20,7 +20,6 @@
 #include "orbsvcs/Sched/sched_export.h"
 #include "ace/Recursive_Thread_Mutex.h"
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /**

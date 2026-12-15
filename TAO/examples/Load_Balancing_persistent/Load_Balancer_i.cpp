@@ -44,7 +44,6 @@ Object_Group_Factory_i::_default_POA ()
   return PortableServer::POA::_duplicate (this->poa_.in ());
 }
 
-
 Load_Balancer::Object_Group_ptr
 Object_Group_Factory_i::make_round_robin (char const * id)
 {
@@ -154,7 +153,6 @@ Object_Group_Factory_i::make_random (char const * id)
   return this->make_group (1,
                            id);
 }
-
 
 void
 Object_Group_Factory_i::unbind_random (char const * id)
@@ -297,7 +295,6 @@ Object_Group_Factory_i::make_group (int random,
   return group._retn ();
 }
 
-
 Load_Balancer::Object_Group_ptr
 Object_Group_Factory_i::resolve (char const * id)
 {
@@ -377,7 +374,6 @@ Object_Group_Factory_i::resolve (char const * id)
   Load_Balancer::Object_Group_ptr
     object_group = Load_Balancer::Object_Group::_narrow (objref.in ());
 
-
 #if defined (DOORS_MEASURE_STATS)
   // Grab timestamp again.
   ACE_hrtime_t now = ACE_OS::gethrtime ();
@@ -446,7 +442,6 @@ Object_Group_Factory_i::random_groups ()
 {
   return list_groups (1);
 }
-
 
 void
 Object_Group_Factory_i::update_flags (int random)
@@ -560,7 +555,6 @@ Object_Group_i::Object_Group_i (char const * id,
     }
 }
 
-
 Object_Group_i::~Object_Group_i ()
 {
   // Need to delete all the items from the member_id_list, to avoid
@@ -575,13 +569,11 @@ Object_Group_i::~Object_Group_i ()
   delete this->allocator_;
 }
 
-
 PortableServer::POA_ptr
 Object_Group_i::_default_POA ()
 {
   return PortableServer::POA::_duplicate (this->poa_.in ());
 }
-
 
 char *
 Object_Group_i::id ()
@@ -739,7 +731,6 @@ Object_Group_i::unbind (char const * id)
       this->member_id_list_ = reinterpret_cast <LIST *> (tmp_id_list);
     }
 
-
   Object_Group_i::ITERATOR iter (*(this->member_id_list_));
 
   while (std::strcmp (id,*(iter.next ())))
@@ -754,7 +745,6 @@ char *
 Object_Group_i::resolve_with_id (char const * id)
 {
   CORBA::String_var ior;
-
 
   if (this->members_->find (const_cast<char *> (id),
                       ior.out (), this->allocator_) == -1)
@@ -833,7 +823,6 @@ Object_Group_i::read_from_memory ()
         }
     }
 
-
   if (!this->member_id_list_)
     {
       id = dll_name_bind;
@@ -854,7 +843,6 @@ Object_Group_i::read_from_memory ()
     }
 
 }
-
 
 Random_Object_Group::Random_Object_Group (char const *id,
                                           PortableServer::POA_ptr poa)

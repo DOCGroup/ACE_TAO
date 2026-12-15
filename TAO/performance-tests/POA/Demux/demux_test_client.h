@@ -113,5 +113,4 @@ private:
   Operation_DB_Entry op_db_[TAO_DEMUX_TEST_MAX_OPS];
 };
 
-
 #endif /* TAO_DEMUX_TEST_CLIENT_H */
