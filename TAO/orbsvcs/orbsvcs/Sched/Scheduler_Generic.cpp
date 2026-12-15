@@ -168,7 +168,6 @@ Scheduler_Generic::register_task (RT_Info *rt_info [],
   return ret;
 }
 
-
 void
 Scheduler_Generic::init (const int minimum_priority,
                           const int maximum_priority,
@@ -183,7 +182,6 @@ Scheduler_Generic::init (const int minimum_priority,
   timeline_filename_ = timeline_filename;
   config_info_.thread_priority = minimum_priority_;
 }
-
 
 Scheduler::status_t
 Scheduler_Generic::schedule (ACE_Unbounded_Set<Scheduling_Anomaly *> &
@@ -208,7 +206,6 @@ Scheduler_Generic::schedule (ACE_Unbounded_Set<Scheduling_Anomaly *> &
   return status;
 }
 
-
 int
 Scheduler_Generic::priority (const handle_t /* handle */,
                              OS_Thread_Priority &priority,
@@ -229,7 +226,6 @@ Scheduler_Generic::priority (const handle_t /* handle */,
 
   return 0;
 }
-
 
 void
 Scheduler_Generic::print_schedule ()

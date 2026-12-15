@@ -55,7 +55,6 @@ TAO_RTEventLogFactory_i::init (CORBA::ORB_ptr orb,
 
   this->event_channel_ = RtecEventChannelAdmin::EventChannel::_narrow (objec.in ());
 
-
   this->consumer_admin_ = this->event_channel_->for_consumers();
 
   ACE_NEW_THROW_EX (this->notifier_,

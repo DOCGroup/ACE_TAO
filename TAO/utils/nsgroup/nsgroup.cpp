@@ -443,7 +443,6 @@ NSGROUP::parse_command_line ()
   return nsgroup_cmd_;
 }
 
-
 int
 NSGROUP::show_usage ()
 {

@@ -241,7 +241,6 @@ public:
 
   void shutdown () override;
 
-
 private:
   /// Remember out ORB.
   CORBA::ORB_var orb_;

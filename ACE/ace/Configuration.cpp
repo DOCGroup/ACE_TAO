@@ -448,7 +448,6 @@ ACE_Configuration_Win32Registry::ACE_Configuration_Win32Registry (HKEY hKey, u_l
   root_ = ACE_Configuration_Section_Key (temp);
 }
 
-
 int
 ACE_Configuration_Win32Registry::open_section (ACE_Configuration_Section_Key const& base,
                                                ACE_TCHAR const* sub_section,
@@ -940,7 +939,6 @@ ACE_Configuration_Win32Registry::remove_value (ACE_Configuration_Section_Key con
   return 0;
 }
 
-
 int
 ACE_Configuration_Win32Registry::load_key (ACE_Configuration_Section_Key const& key,
                                            HKEY& hKey)
@@ -1205,7 +1203,6 @@ ACE_Configuration_Heap::open (size_t default_map_size)
   return create_index ();
 }
 
-
 int
 ACE_Configuration_Heap::open (ACE_TCHAR const* file_name,
                               void* base_address,
@@ -1306,7 +1303,6 @@ ACE_Configuration_Heap::load_key (ACE_Configuration_Section_Key const& key,
   name.assign_nocopy (temp);
   return 0;
 }
-
 
 int
 ACE_Configuration_Heap::add_section (ACE_Configuration_Section_Key const& base,

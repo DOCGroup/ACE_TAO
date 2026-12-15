@@ -12,7 +12,6 @@
 #include "tao/ORBInitializer_Registry.h"
 #include "tao/ORB_Core.h"
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_DTP_POA_Loader::~TAO_DTP_POA_Loader () = default;
@@ -107,7 +106,6 @@ TAO_DTP_POA_Loader::init (int argc, ACE_TCHAR* argv[])
   return 0;
 }
 
-
 int
 TAO_DTP_POA_Loader::load_poa_map (ACE_TCHAR *map,
                                   TAO_CSD_Strategy_Repository *repo)
@@ -182,6 +180,5 @@ ACE_STATIC_SVC_DEFINE (TAO_DTP_POA_Loader,
                        0)
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
 
 #endif /* TAO_HAS_CORBA_MESSAGING && TAO_HAS_CORBA_MESSAGING != 0 */

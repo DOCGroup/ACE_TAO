@@ -41,7 +41,6 @@ Fill_ACE_QoS::fill_simplex_receiver_qos (ACE_QoS &ace_qos,
   return 0;
 }
 
-
 int
 Fill_ACE_QoS::fill_simplex_sender_qos (ACE_QoS &ace_qos,
                                        ACE_CString const &send_flow_name)
@@ -93,4 +92,3 @@ Fill_ACE_QoS::map ()
 {
   return this->flow_spec_map_;
 }
-

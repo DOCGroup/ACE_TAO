@@ -23,7 +23,6 @@
 #include "tao/PortableServer/PortableServer.h"
 #include "tao/PI_Server/PI_Server.h"
 
-
 #if defined(_MSC_VER)
 #pragma warning(push)
 #pragma warning(disable:4250)
@@ -89,7 +88,6 @@ private:
    */
   PortableServer::Current_var poa_current_;
 };
-
 
 #if defined(_MSC_VER)
 #pragma warning(pop)

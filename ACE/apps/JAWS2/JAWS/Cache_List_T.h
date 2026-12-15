@@ -68,7 +68,6 @@ private:
   Cache_List_Item *tail_;
 };
 
-
 template <class EXT_ID, class FACT, class H_FN, class E_FN>
 class JAWS_Cache_List_Item
 {

@@ -64,7 +64,6 @@ private:
   EndpointPolicy::EndpointList value_;
 };
 
-
 TAO_END_VERSIONED_NAMESPACE_DECL
 
 #if defined(_MSC_VER)

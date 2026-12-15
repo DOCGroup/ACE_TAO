@@ -49,7 +49,6 @@ Demux_Stats::parse_args (int argc_, char * argv_ [])
   return 0;
 }
 
-
 int
 Demux_Stats::calculate_avg_latency ()
 {

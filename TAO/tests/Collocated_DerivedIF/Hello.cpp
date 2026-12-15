@@ -73,4 +73,3 @@ HelloAgain::shutdown ()
   ACE_OS::sleep (1);
   this->orb_->shutdown (false);
 }
-

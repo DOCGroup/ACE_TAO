@@ -26,7 +26,6 @@
 #    define ACE_PROCESS_MUTEX ACE_SV_Semaphore_Simple
 #  endif /* ACE_HAS_THREADS */
 
-
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 using ACE_INT = ACE_Atomic_Op<ACE_PROCESS_MUTEX, int>;
@@ -89,7 +88,6 @@ using ACE_INT = ACE_Atomic_Op<ACE_PROCESS_MUTEX, int>;
    |   // Name Node linked list pointers.    |
    +-----------------------------------------+
 
-
 * Control_Block
 
   Only the first ACE_Malloc instance that uses
@@ -139,7 +137,6 @@ using ACE_INT = ACE_Atomic_Op<ACE_PROCESS_MUTEX, int>;
   That is, if the memory size returned by init_acquire() is greater
   than the sizeof Control_Block, the control block is initialized to
   the following diagram:
-
 
    +-------------------------------------
    |name_head_;                          |

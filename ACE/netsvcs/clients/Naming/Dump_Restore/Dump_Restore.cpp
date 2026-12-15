@@ -193,7 +193,6 @@ Dump_Restore::display_menu ()
               ACE_TEXT ("<Q> or ^C (exit)\n")));
 }
 
-
 int
 Dump_Restore::set_proc_local ()
 {

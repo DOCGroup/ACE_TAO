@@ -90,7 +90,6 @@ namespace TAO
   };
 }
 
-
 ACE_STATIC_SVC_DECLARE (ORBInitializer_Registry)
 ACE_FACTORY_DECLARE (TAO_PI, ORBInitializer_Registry)
 

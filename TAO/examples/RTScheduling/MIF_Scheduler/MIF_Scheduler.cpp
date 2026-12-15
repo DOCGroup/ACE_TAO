@@ -146,7 +146,6 @@ MIF_Scheduler::create_segment_scheduling_parameter (CORBA::Short importance)
   return segment_policy;
 }
 
-
 void
 MIF_Scheduler::begin_new_scheduling_segment (RTScheduling::Current::IdType const &/*guid*/,
                                              char const *,

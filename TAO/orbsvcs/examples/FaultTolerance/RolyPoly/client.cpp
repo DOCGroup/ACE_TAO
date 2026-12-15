@@ -125,7 +125,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         // Create a merged set 1;
         object = iorm->merge_iors (iors);
 
-
         FT::TagFTGroupTaggedComponent ft_tag_component;
 
         // Property values
@@ -196,7 +195,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       e.s.in ()));
           continue;
         }
-
 
         ACE_DEBUG ((LM_INFO,
                     "client: received %d\n",

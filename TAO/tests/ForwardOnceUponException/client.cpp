@@ -253,7 +253,6 @@ Worker::svc ()
   return 0;
 }
 
-
 int
 Worker::received_ex_kind () const
 {

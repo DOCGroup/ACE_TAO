@@ -58,7 +58,6 @@ public:
   PortableServer::POA_var poa_;
 };
 
-
 Object_Activator::Object_Activator (ACE_Thread_Manager &thread_manager,
                                     PortableServer::POA_ptr poa)
   : ACE_Task_Base (&thread_manager),

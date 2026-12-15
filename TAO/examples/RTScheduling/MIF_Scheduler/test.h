@@ -30,7 +30,6 @@ class DT_Test //:public ACE_Task <ACE_SYNCH>
 /*   /// task svc */
 /*   virtual int svc (); */
 
-
  private:
   /// @name Scheduling and ORB state
   /// @{

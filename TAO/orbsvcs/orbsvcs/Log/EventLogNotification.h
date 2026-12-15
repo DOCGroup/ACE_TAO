@@ -55,7 +55,6 @@ protected:
   /// Send the event on the event channel.
   void send_notification (CORBA::Any const & any) override;
 
-
 private:
   TAO_EventLogNotification (TAO_EventLogNotification const &) = delete;
   TAO_EventLogNotification (TAO_EventLogNotification &&) = delete;

@@ -58,11 +58,9 @@ Reactor_Logging_Server_Adapter<ACCEPTOR>::info
   return ACE_Utils::truncate_cast<int> (ACE_OS::strlen (*bufferp));
 }
 
-
 template <class ACCEPTOR> int
 Reactor_Logging_Server_Adapter<ACCEPTOR>::suspend ()
 { return server_->reactor ()->suspend_handler (server_); }
-
 
 template <class ACCEPTOR> int
 Reactor_Logging_Server_Adapter<ACCEPTOR>::resume ()

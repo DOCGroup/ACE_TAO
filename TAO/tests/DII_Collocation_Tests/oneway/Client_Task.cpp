@@ -1,4 +1,3 @@
-
 #include "tao/DynamicInterface/Request.h"  /* This must come first for
                                               G++ 3.4 or better */
 #include "Client_Task.h"
@@ -58,12 +57,10 @@ Client_Task::svc ()
       req->add_in_arg ("basic") <<= TEST_BASIC_VALUE;
       req->send_oneway ();
 
-
       req = obj->_request ("test_unbounded_string_arg");
 
       req->add_in_arg ("ub_string") <<= TEST_STR;
       req->send_oneway ();
-
 
       req = obj->_request ("test_bounded_string_arg");
 
@@ -73,7 +70,6 @@ Client_Task::svc ()
       req->add_in_arg ("bd_string")
         <<= CORBA::Any::from_string (bs.c_str (), ::Test::BOUNDED_STRING_SIZE);
       req->send_oneway ();
-
 
       req = obj->_request ("test_fixed_array_arg");
 
@@ -87,7 +83,6 @@ Client_Task::svc ()
       req->add_in_arg ("fixed_array") <<= ::Test::Fixed_Array_forany (fixed_array);
       req->send_oneway ();
 
-
       req = obj->_request ("test_var_array_arg");
 
       ::Test::Var_Array var_array;
@@ -99,7 +94,6 @@ Client_Task::svc ()
 
       req->add_in_arg ("var_array") <<= var_array;
       req->send_oneway ();
-
 
       req = obj->_request ("test_bounded_var_size_arg");
 
@@ -115,7 +109,6 @@ Client_Task::svc ()
       req->add_in_arg ("bd_var_size") <<= bd_var_size;
       req->send_oneway ();
 
-
       req = obj->_request ("test_unbounded_var_size_arg");
 
       ::Test::Unbounded_Var_Size_Arg* ub_var_size
@@ -127,7 +120,6 @@ Client_Task::svc ()
       req->add_in_arg ("ub_var_size") <<= ub_var_size;
       req->send_oneway ();
 
-
       req = obj->_request ("test_fixed_size_arg");
 
       ::Test::TimeOfDay t;
@@ -138,24 +130,20 @@ Client_Task::svc ()
       req->add_in_arg ("fixed_size") <<= t;
       req->send_oneway ();
 
-
       req = obj->_request ("test_special_basic_arg");
 
       req->add_in_arg ("special") <<= CORBA::Any::from_char (TEST_SPECIAL_VALUE);
       req->send_oneway ();
-
 
       req = obj->_request ("test_object_arg");
 
       req->add_in_arg ("object") <<= simple_test_obj.in ();
       req->send_oneway ();
 
-
       req = obj->_request ("test_objref_arg");
 
       req->add_in_arg ("objref") <<= simple_test.in ();
       req->send_oneway ();
-
 
       req = obj->_request ("test_args_1");
 
@@ -164,14 +152,12 @@ Client_Task::svc ()
       req->add_in_arg ("arg3") <<= simple_test.in ();
       req->send_oneway ();
 
-
       req = obj->_request ("test_args_2");
 
       req->add_in_arg ("arg1") <<= TEST_STR;
       req->add_in_arg ("arg2") <<= ::Test::Fixed_Array_forany (fixed_array);
       req->add_in_arg ("arg3") <<= t;
       req->send_oneway ();
-
 
       req = obj->_request ("test_args_3");
 
@@ -198,7 +184,6 @@ Client_Task::svc ()
       req->add_in_arg ("arg3") <<= ub_var_size;
       req->add_in_arg ("arg4") <<= var_array;
       req->send_oneway ();
-
 
       req = obj->_request ("shutdown");
 

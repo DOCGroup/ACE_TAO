@@ -932,7 +932,6 @@ TAO_Log_i::get_record_attribute (DsLogAdmin::RecordId id)
                            this->recordstore_->lock (),
                            CORBA::INTERNAL ());
 
-
   return this->recordstore_->get_record_attribute (id);
 }
 
@@ -1310,7 +1309,6 @@ TAO_Log_i::validate_week_mask (DsLogAdmin::WeekMask const& masks)
     }
 }
 
-
 bool
 operator==(DsLogAdmin::CapacityAlarmThresholdList const& rhs,
            DsLogAdmin::CapacityAlarmThresholdList const& lhs)
@@ -1339,7 +1337,6 @@ operator!=(DsLogAdmin::CapacityAlarmThresholdList const& rhs,
 {
   return !(lhs == rhs);
 }
-
 
 bool
 operator==(DsLogAdmin::IntervalsOfDay const& rhs,
@@ -1370,7 +1367,6 @@ operator!=(DsLogAdmin::IntervalsOfDay const& rhs,
   return !(lhs == rhs);
 }
 
-
 bool
 operator==(DsLogAdmin::QoSList const& rhs,
            DsLogAdmin::QoSList const& lhs)
@@ -1400,7 +1396,6 @@ operator!=(DsLogAdmin::QoSList const& rhs,
   return !(lhs == rhs);
 }
 
-
 bool
 operator==(DsLogAdmin::Time24 const& rhs,
            DsLogAdmin::Time24 const& lhs)
@@ -1415,7 +1410,6 @@ operator!=(DsLogAdmin::Time24 const& rhs,
 {
   return !(lhs == rhs);
 }
-
 
 bool
 operator==(DsLogAdmin::Time24Interval const& rhs,
@@ -1432,7 +1426,6 @@ operator!=(DsLogAdmin::Time24Interval const& rhs,
   return !(lhs == rhs);
 }
 
-
 bool
 operator==(DsLogAdmin::TimeInterval const& rhs,
            DsLogAdmin::TimeInterval const& lhs)
@@ -1448,7 +1441,6 @@ operator!=(DsLogAdmin::TimeInterval const& rhs,
   return !(lhs == rhs);
 }
 
-
 bool
 operator==(DsLogAdmin::WeekMaskItem const& rhs,
            DsLogAdmin::WeekMaskItem const& lhs)
@@ -1463,7 +1455,6 @@ operator!=(DsLogAdmin::WeekMaskItem const& rhs,
 {
   return !(lhs == rhs);
 }
-
 
 bool
 operator==(DsLogAdmin::WeekMask const& rhs,

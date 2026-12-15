@@ -54,7 +54,6 @@
 # define CLEAR_QUANTIFY
 #endif /* ! ACE_HAS_QUANTIFY */
 
-
 enum Cubit_Datatypes
 {
   /// @name Client/server exchange datatypes

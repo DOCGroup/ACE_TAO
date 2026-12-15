@@ -94,7 +94,6 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 
 #endif /* TAO_HAS_TRANSPORT_CURRENT == 1 */
 
-
 #include /**/ "ace/post.h"
 
 #endif /* CURRENT_IMPL_H */

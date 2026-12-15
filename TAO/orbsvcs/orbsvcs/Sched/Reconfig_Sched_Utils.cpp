@@ -10,7 +10,6 @@
 #include "orbsvcs/Sched/Reconfig_Sched_Utils_T.h"
 #include "orbsvcs/Sched/Reconfig_Sched_Utils.h"
 
-
 #include "orbsvcs/Time_Utilities.h"
 
 
@@ -791,13 +790,11 @@ TAO_Reconfig_Scheduler_Entry::prop_tuple_subset ()
   return prop_tuple_subset_;
 }
 
-
 TAO_RT_Info_Tuple *
 TAO_Reconfig_Scheduler_Entry::current_admitted_tuple ()
 {
   return current_admitted_tuple_;
 }
-
 
 void
 TAO_Reconfig_Scheduler_Entry::current_admitted_tuple (TAO_RT_Info_Tuple * t)
@@ -1636,7 +1633,6 @@ TAO_RMS_MLF_Reconfig_Sched_Strategy::assign_config (RtecScheduler::Config_Info &
 
   return 0;
 }
-
 
 #endif /* TAO_RECONFIG_SCHED_UTILS_C */
 

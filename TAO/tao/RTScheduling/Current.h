@@ -229,7 +229,6 @@ public:
 
   virtual RTScheduling::Current::IdType *id ();
 
-
   void id (RTScheduling::Current::IdType guid);
 
   virtual CORBA::Policy_ptr scheduling_parameter ();

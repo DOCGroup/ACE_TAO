@@ -1,4 +1,3 @@
-
 #include "Stock_i.h"
 
 Quoter_Stock_i::Quoter_Stock_i (char const *symbol,
@@ -37,5 +36,4 @@ Quoter_Stock_i::get_price_and_names (CORBA::String_out symbol,
 
   return this->price_;
 }
-
 

@@ -37,7 +37,6 @@ Timer_Handler::handle_timeout (ACE_Time_Value const &,
   return -1;
 }
 
-
 int
 Timer_Handler::handle_close (ACE_HANDLE,
                              ACE_Reactor_Mask)

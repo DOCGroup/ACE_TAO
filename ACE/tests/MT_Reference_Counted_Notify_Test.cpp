@@ -265,7 +265,6 @@ test<REACTOR_IMPLEMENTATION>::test (int extra_iterations_needed)
               extra_iterations_needed);
     }
 
-
   if (test_simple_notify)
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n\nTesting simple notifies...\n\n")));

@@ -166,7 +166,6 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
   return 0;
 }
 
-
 int
 ServerApp::parse_args(int argc, ACE_TCHAR* argv[])
 {
@@ -209,7 +208,6 @@ ServerApp::parse_args(int argc, ACE_TCHAR* argv[])
 
     return 0;
 }
-
 
 void
 ServerApp::usage_statement()

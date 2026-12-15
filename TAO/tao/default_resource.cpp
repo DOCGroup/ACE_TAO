@@ -34,7 +34,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-
 TAO_Codeset_Parameters::TAO_Codeset_Parameters ()
   : translators_ ()
   , native_ (nullptr)
@@ -141,7 +140,6 @@ TAO_Default_Resource_Factory::TAO_Default_Resource_Factory ()
     TAO_Resource_Factory::TAO_LAZY;
 #endif /*TAO_USE_LAZY_RESOURCE_USAGE_STRATEGY*/
 
-
 }
 
 TAO_Default_Resource_Factory::~TAO_Default_Resource_Factory ()
@@ -163,7 +161,6 @@ TAO_Default_Resource_Factory::~TAO_Default_Resource_Factory ()
 
   delete [] this->parser_names_;
 }
-
 
 int
 TAO_Default_Resource_Factory::init (int argc, ACE_TCHAR *argv[])
@@ -826,7 +823,6 @@ TAO_Default_Resource_Factory::reclaim_reactor (ACE_Reactor *reactor)
     }
 }
 
-
 using LOCKED_MALLOC = ACE_Malloc<ACE_LOCAL_MEMORY_POOL, TAO_SYNCH_MUTEX>;
 using LOCKED_ALLOCATOR_POOL = ACE_Allocator_Adapter<LOCKED_MALLOC>;
 using LOCKED_ALLOCATOR_NO_POOL = ACE_New_Allocator;
@@ -1039,7 +1035,6 @@ TAO_Default_Resource_Factory::max_muxed_connections () const
   return this->max_muxed_connections_;
 }
 
-
 ACE_Lock *
 TAO_Default_Resource_Factory::create_cached_connection_lock ()
 {
@@ -1208,7 +1203,6 @@ TAO_Default_Resource_Factory::codeset_manager()
                     ACE_TEXT (" - unable to create codeset manager.\n")));
       return nullptr;
     }
-
 
   std::unique_ptr<TAO_Codeset_Manager> safemgr (mgr);
 

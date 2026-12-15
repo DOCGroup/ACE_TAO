@@ -58,8 +58,6 @@ TAO_Notify_StructProperty_T<TYPE>::value () const
   return this->value_;
 }
 
-
-
 template <class TYPE> ACE_INLINE CORBA::Boolean
 TAO_Notify_StructProperty_T<TYPE>::is_valid () const
 {

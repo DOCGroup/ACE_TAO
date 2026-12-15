@@ -206,7 +206,6 @@ namespace TAO
     virtual void remove_member (
         PortableGroup::Location const & the_location);
 
-
     /**
      * @@TODO DOC
      */
@@ -225,7 +224,6 @@ namespace TAO
      */
     virtual CORBA::Object_ptr get_member_reference (
         PortableGroup::Location const & the_location);
-
 
     /**
      * @@TODO DOC

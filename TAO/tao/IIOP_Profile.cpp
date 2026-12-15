@@ -748,7 +748,6 @@ TAO_IIOP_Profile::encode_endpoints ()
   return  0;
 }
 
-
 int
 TAO_IIOP_Profile::decode_endpoints ()
 {

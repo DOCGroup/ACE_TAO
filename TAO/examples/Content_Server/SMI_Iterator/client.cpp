@@ -119,7 +119,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 int retrieve_data (char const *content_type,
                    Web_Server::Content_Iterator_ptr iterator)
 {

@@ -264,7 +264,6 @@ TAO_ServerRequest::collocated () const
   return this->transport_.get () == 0;
 }
 
-
 #if TAO_HAS_INTERCEPTORS == 1
 ACE_INLINE size_t &
 TAO_ServerRequest::interceptor_count ()

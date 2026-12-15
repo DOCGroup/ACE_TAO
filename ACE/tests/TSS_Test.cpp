@@ -18,7 +18,6 @@
 #include "ace/Signal.h"
 #include "TSS_Test_Errno.h"
 
-
 static u_int errors = 0;
 
 #if defined (ACE_HAS_THREADS)
@@ -259,7 +258,6 @@ run_main (int, ACE_TCHAR *[])
   delete tss_error;
 
   Errno::deallocate_lock ();
-
 
   if (Errno::created () != Errno::deleted ())
     {

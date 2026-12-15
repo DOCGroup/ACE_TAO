@@ -32,7 +32,6 @@ parse_args (int argc, ACE_TCHAR * argv[])
   return 0;
 }
 
-
 class IF_Test_impl : public POA_IF_EXE_M_R::IF_ExeCtrlData
 {
 public:

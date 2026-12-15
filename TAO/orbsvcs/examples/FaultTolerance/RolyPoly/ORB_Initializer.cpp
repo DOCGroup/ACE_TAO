@@ -39,7 +39,6 @@ ORB_Initializer::post_init (PortableInterceptor::ORBInitInfo_ptr info)
                           ENOMEM),
                       CORBA::COMPLETED_NO));
 
-
     interceptor = tmp_interceptor;
   }
 

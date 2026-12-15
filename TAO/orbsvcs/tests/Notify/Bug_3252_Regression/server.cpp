@@ -132,7 +132,6 @@ int loadOrb(ACE_Service_Config & service_config)
   return 0;
 }
 
-
 int
 ACE_TMAIN(int, ACE_TCHAR **argv)
 {

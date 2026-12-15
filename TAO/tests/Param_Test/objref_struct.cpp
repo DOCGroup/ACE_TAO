@@ -191,7 +191,6 @@ Test_Objref_Struct::print_values ()
               this->out_->x,
               this->ret_->x ));
 
-
   try
     {
       Coffee::Desc_var s_in =

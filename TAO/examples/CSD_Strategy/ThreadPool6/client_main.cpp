@@ -3,7 +3,6 @@
 #include "ace/SString.h"
 #include "tao/Exception.h"
 
-
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
@@ -17,7 +16,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                              LM_ALERT     |
                              LM_EMERGENCY,
                              ACE_Log_Msg::PROCESS);
-
 
   ClientApp app;
 

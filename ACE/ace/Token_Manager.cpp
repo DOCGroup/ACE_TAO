@@ -188,7 +188,6 @@ ACE_Token_Manager::check_deadlock (ACE_Tokens *token, ACE_Token_Proxy *proxy)
     }
 }
 
-
 ACE_Tokens *
 ACE_Token_Manager::token_waiting_for (ACE_TCHAR const *client_id)
 {

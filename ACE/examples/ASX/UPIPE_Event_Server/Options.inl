@@ -4,7 +4,6 @@
 // inline, not ACE_INLINE.
 // FUZZ: disable check_for_inline
 
-
 inline void
 Options::supplier_port (const ACE_TCHAR *port)
 {

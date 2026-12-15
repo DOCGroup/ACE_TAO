@@ -42,5 +42,4 @@ private:
 #   include "HTTPU/http_response.inl"
 # endif /* ACE_HAS_INLINED_OSCALLS */
 
-
 #endif /* !defined (HTTPU_HTTP_RESPONSE_HPP) */

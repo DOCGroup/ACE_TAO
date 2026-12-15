@@ -595,7 +595,6 @@ TAO_RTScheduler_Current_i::id ()
   return guid._retn ();
 }
 
-
 CORBA::Policy_ptr
 TAO_RTScheduler_Current_i::scheduling_parameter ()
 {

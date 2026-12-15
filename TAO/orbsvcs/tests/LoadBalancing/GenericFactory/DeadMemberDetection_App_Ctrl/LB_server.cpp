@@ -155,7 +155,6 @@ LB_server::create_object_group ()
   return 1;
 }
 
-
 int
 LB_server::get_object_group ()
 {
@@ -172,7 +171,6 @@ LB_server::get_object_group ()
 
   return 1;
 }
-
 
 int
 LB_server::register_servant (Basic *servant, const char *loc)

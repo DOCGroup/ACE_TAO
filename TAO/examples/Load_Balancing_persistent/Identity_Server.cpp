@@ -86,7 +86,6 @@ Identity_Server::init (int argc,
           policies[i]->destroy ();
         }
 
-
     }
   catch (CORBA::Exception const& ex)
     {
@@ -162,7 +161,6 @@ Identity_Server::register_groups ()
   // <Object_Group>s.
   this->create_objects (random_objects_,
                         random_group.in ());
-
 
   this->create_objects (rr_objects_,
                         rr_group.in ());

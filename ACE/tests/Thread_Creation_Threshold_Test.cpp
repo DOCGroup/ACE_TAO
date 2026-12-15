@@ -12,7 +12,6 @@
 #include "test_config.h"
 #include "ace/Task.h"
 
-
 #if defined (ACE_HAS_THREADS)
 #include "ace/Lock_Adapter_T.h"
 #include "ace/OS_NS_stdio.h"
@@ -168,7 +167,6 @@ Thread_Pool::open (void *)
 }
 
 #endif /* ACE_HAS_THREADS */
-
 
 int
 run_main (int, ACE_TCHAR *[])

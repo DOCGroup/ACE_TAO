@@ -45,7 +45,6 @@ Notify_Push_Consumer::_connect (
   this->_remove_ref ();
 }
 
-
 void
 Notify_Push_Consumer::push_structured_event (
   CosNotification::StructuredEvent const& event)

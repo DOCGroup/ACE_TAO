@@ -63,7 +63,6 @@ svr_worker (void *arg)
   return 0;
 }
 
-
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {

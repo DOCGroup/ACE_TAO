@@ -63,7 +63,6 @@ namespace ACE_RMCast
       ACE_OS::abort ();
     }
 
-
     ssock_.get_local_addr (self_);
 
     //cerr << 5 << "self: " << self_ << endl;
@@ -224,7 +223,6 @@ namespace ACE_RMCast
           break;
         }
       }
-
 
       if (size != 4 || addr == self_)
       {

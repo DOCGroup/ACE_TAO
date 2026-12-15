@@ -86,7 +86,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ACE_OS::fclose (output_file);
         }
 
-
       orb->run ();
 
       ACE_DEBUG ((LM_DEBUG, "event loop finished\n"));

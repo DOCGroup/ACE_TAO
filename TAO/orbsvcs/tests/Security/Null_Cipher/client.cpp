@@ -56,7 +56,6 @@ null_cipher_test (CORBA::ORB_ptr orb,
     }
 }
 
-
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {

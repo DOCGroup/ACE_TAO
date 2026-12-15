@@ -39,7 +39,6 @@ AppShutdown::wait ()
   this->orb_shutdown_task_.wait();
 }
 
-
 void
 AppShutdown::client_done()
 {

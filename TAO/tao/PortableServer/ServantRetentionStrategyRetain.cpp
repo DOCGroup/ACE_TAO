@@ -284,7 +284,6 @@ namespace TAO
                                                   servant,
                                                   active_object_map_entry);
 
-
       if (result == 0)
         {
           servant_upcall.active_object_map_entry (active_object_map_entry);

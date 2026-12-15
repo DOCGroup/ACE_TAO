@@ -243,7 +243,6 @@ TAO_Naming_Context::to_name (char const *sn)
   // Total length of the unstrigified name
   CORBA::ULong len=0;
 
-
   for (char const *j = sn; *j != '\0'; ++j)
     {
       // Make a pass through the Name and count each character

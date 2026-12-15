@@ -30,7 +30,6 @@ test_invalid_compression_factory (Compression::CompressionManager_ptr cm)
   return succeed;
 }
 
-
 bool
 test_duplicate_compression_factory (
   Compression::CompressionManager_ptr cm,
