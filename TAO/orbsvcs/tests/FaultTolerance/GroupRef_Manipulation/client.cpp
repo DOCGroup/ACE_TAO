@@ -1,4 +1,5 @@
 #include "ace/Get_Opt.h"
+#include <cstring>
 #include "testC.h"
 // Ensure that the PI library is linked in when building statically
 #include "tao/PI/PI.h"
@@ -95,7 +96,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::String_var marshaled_obj_snapshot2 =
           orb->object_to_string (server.in ());
 
-      if (ACE_OS::strcmp (marshaled_obj_snapshot1.in (), marshaled_obj_snapshot2.in ()) == 0)
+      if (std::strcmp (marshaled_obj_snapshot1.in (), marshaled_obj_snapshot2.in ()) == 0)
         {
           // Error, before and after the marhaled object references look equal
           ACE_ERROR ((LM_ERROR,

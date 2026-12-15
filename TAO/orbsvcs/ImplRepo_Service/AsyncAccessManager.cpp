@@ -1,4 +1,5 @@
 #include "AsyncAccessManager.h"
+#include <cstring>
 #include "ImR_Locator_i.h"
 #include "Locator_Repository.h"
 #include "UpdateableServerInfo.h"
@@ -72,7 +73,7 @@ AsyncAccessManager::is_running () const
 bool
 AsyncAccessManager::has_server (char const *s) const
 {
-  return ACE_OS::strcmp (this->info_->ping_id (), s) == 0;
+  return std::strcmp (this->info_->ping_id (), s) == 0;
 }
 
 void

@@ -1,4 +1,5 @@
 #include "LookupManager.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 
 
@@ -92,7 +93,7 @@ TAO_Notify_Tests_LookupManager::resolve (CosNaming::NamingContextExt_var& naming
 void
 TAO_Notify_Tests_LookupManager::resolve (PortableServer::POA_var& poa, char const *poa_name)
 {
-  if (ACE_OS::strcmp (poa_name, TAO_Notify_Tests_Name::root_poa) == 0)
+  if (std::strcmp (poa_name, TAO_Notify_Tests_Name::root_poa) == 0)
     {
       CORBA::Object_ptr poa_object  =
                 this->orb_->resolve_initial_references(TAO_Notify_Tests_Name::root_poa);

@@ -167,7 +167,7 @@ TAO_SHMIOP_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
 
   return
     this->port_ == endpoint->port_
-    && ACE_OS::strcmp (this->host_.in (), endpoint->host_.in ()) == 0;
+    && std::strcmp (this->host_.in (), endpoint->host_.in ()) == 0;
 }
 
 CORBA::ULong

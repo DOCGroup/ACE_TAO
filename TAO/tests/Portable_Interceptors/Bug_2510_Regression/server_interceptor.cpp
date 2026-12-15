@@ -1,4 +1,5 @@
 #include "server_interceptor.h"
+#include <cstring>
 #include "tao/OctetSeqC.h"
 #include "ace/Log_Msg.h"
 #include "tao/ORB_Constants.h"
@@ -41,7 +42,7 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
               operation.in ()));
 
   // Ignore the shutdown operation.
-  if (ACE_OS::strcmp ("shutdown", operation.in ()) == 0)
+  if (std::strcmp ("shutdown", operation.in ()) == 0)
     return;
 
   // retrieve the context

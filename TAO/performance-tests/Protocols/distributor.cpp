@@ -1,4 +1,5 @@
 #include "ace/Get_Opt.h"
+#include <cstring>
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
@@ -143,12 +144,12 @@ test_i::start_test (CORBA::Long session_id,
   protocols[0].orb_protocol_properties =
     RTCORBA::ProtocolProperties::_nil ();
 
-  if (ACE_OS::strcmp (protocol, "DIOP") == 0)
+  if (std::strcmp (protocol, "DIOP") == 0)
     {
       if (TAO_debug_level) ACE_DEBUG ((LM_DEBUG, "test protocol is DIOP\n"));
       protocols[0].protocol_type = TAO_TAG_DIOP_PROFILE;
     }
-  else if (ACE_OS::strcmp (protocol, "SCIOP") == 0)
+  else if (std::strcmp (protocol, "SCIOP") == 0)
     {
       if (TAO_debug_level) ACE_DEBUG ((LM_DEBUG, "test protocol is SCIOP\n"));
       protocols[0].protocol_type = TAO_TAG_SCIOP_PROFILE;

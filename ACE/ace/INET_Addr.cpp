@@ -1,5 +1,6 @@
 // Defines the Internet domain address family address format.
 #include "ace/INET_Addr.h"
+#include <cstring>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/INET_Addr.inl"
@@ -501,11 +502,11 @@ ACE_INET_Addr::set (char const port_name[],
     }
 
   int address_family = PF_UNSPEC;
-  if (ACE_OS::strcmp(protocol, "tcp") == 0)
+  if (std::strcmp(protocol, "tcp") == 0)
     address_family = AF_INET;
 
 #  if defined (ACE_HAS_IPV6)
-  if (ACE_OS::strcmp (protocol, "tcp6") == 0)
+  if (std::strcmp (protocol, "tcp6") == 0)
     address_family = AF_INET6;
 #  endif /* ACE_HAS_IPV6 */
 

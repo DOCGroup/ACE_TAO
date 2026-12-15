@@ -1,4 +1,5 @@
 #include "ace/Monitor_Control/Num_Threads_Monitor.h"
+#include <cstring>
 
 #if defined (ACE_HAS_MONITOR_FRAMEWORK) && (ACE_HAS_MONITOR_FRAMEWORK == 1)
 
@@ -60,7 +61,7 @@ namespace ACE
               continue;
             }
 
-          if (ACE_OS::strcmp (item, "Threads:") == 0)
+          if (std::strcmp (item, "Threads:") == 0)
             {
               sscanf (arg, "%lu", &this->nthreads_);
               break;

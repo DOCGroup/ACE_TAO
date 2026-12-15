@@ -1,4 +1,5 @@
 #include "ace/TLI_Connector.h"
+#include <cstring>
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_stdlib.h"
@@ -36,7 +37,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (client.recv (buf, MAXLINE) == -1 && t_errno != TLOOK && client.look () != T_DISCONNECT)
     ACE_OS::t_error ("client.recv error");
 
-  if (ACE_OS::strcmp (buf, "ERROR") == 0)
+  if (std::strcmp (buf, "ERROR") == 0)
     ACE_OS::printf ("Employee ID %s not in database\n", emp_num);
   else
     ACE_OS::printf ("Employee name requested is: %s\n", buf);

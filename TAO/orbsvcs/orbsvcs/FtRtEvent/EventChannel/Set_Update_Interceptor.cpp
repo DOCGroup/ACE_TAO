@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "tao/CDR.h"
 #include "tao/AnyTypeCode/IOPA.h"
 #include "orbsvcs/FtRtEvent/EventChannel/Set_Update_Interceptor.h"
@@ -36,8 +37,8 @@ TAO_Set_Update_Interceptor::send_request (
 {
   CORBA::String_var operation = ri->operation ();
 
-  if (ACE_OS::strcmp(operation.in(), "set_update")==0 ||
-      ACE_OS::strcmp(operation.in(), "oneway_set_update") ==0)
+  if (std::strcmp(operation.in(), "set_update")==0 ||
+      std::strcmp(operation.in(), "oneway_set_update") ==0)
     {
       CORBA::Any_var a = Request_Context_Repository().get_ft_request_service_context(ri);
 

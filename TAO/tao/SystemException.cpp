@@ -1,4 +1,5 @@
 #include "tao/SystemException.h"
+#include <cstring>
 #include "tao/ORB_Constants.h"
 #include "tao/CORBA_String.h"
 #include "tao/CDR.h"
@@ -950,7 +951,7 @@ TAO::create_system_exception (char const *id)
 {
   for (CORBA::ULong i = 0; i < array_sz; ++i)
     {
-      if (ACE_OS::strcmp (id, repo_id_array[i]) == 0)
+      if (std::strcmp (id, repo_id_array[i]) == 0)
         return (*(excp_array[i])) ();
     }
 

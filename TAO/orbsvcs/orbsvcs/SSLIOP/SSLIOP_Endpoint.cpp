@@ -1,4 +1,5 @@
 #include "orbsvcs/SSLIOP/SSLIOP_Endpoint.h"
+#include <cstring>
 
 #include "tao/IIOP_Endpoint.h"
 
@@ -162,8 +163,7 @@ TAO_SSLIOP_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
   if (this->iiop_endpoint () == nullptr || endpoint->iiop_endpoint () == nullptr)
     return false;
 
-  if (ACE_OS::strcmp (this->iiop_endpoint ()->host (),
-                      endpoint->iiop_endpoint ()->host ()) != 0)
+  if (std::strcmp (this->iiop_endpoint ()->host (), endpoint->iiop_endpoint ()->host ()) != 0)
     return false;
 
   return true;
@@ -336,8 +336,7 @@ TAO_SSLIOP_Synthetic_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint
   if (this->iiop_endpoint() == nullptr || endpoint->iiop_endpoint() == nullptr)
     return 0;
 
-  if ((ACE_OS::strcmp (this->iiop_endpoint()->host (),
-                       endpoint->iiop_endpoint()->host ()) != 0))
+  if ((std::strcmp (this->iiop_endpoint()->host (), endpoint->iiop_endpoint()->host ()) != 0))
     return 0;
 
   return 1;

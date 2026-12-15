@@ -5,6 +5,7 @@
  */
 
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "FT_ReplicationManagerFaultAnalyzer.h"
 #include "orbsvcs/CosNotifyCommC.h"
 #include "orbsvcs/FT_NotifierC.h"
@@ -1004,7 +1005,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::type_failure (
           object_groups_at_location[i]);
 
       // If the type id is the same as the failed type id...
-      if (ACE_OS::strcmp (type_id.in(), fault_event_desc.type_id.in()) == 0)
+      if (std::strcmp (type_id.in(), fault_event_desc.type_id.in()) == 0)
       {
         // Handle it as a single replica failure.
         result = this->single_replica_failure (fault_event_desc);

@@ -26,6 +26,7 @@
 
 
 #include "tao/PI_Server/ServerRequestInterceptorC.h"
+#include <cstring>
 #include "tao/CDR.h"
 #include "tao/ORB_Core.h"
 #include "ace/OS_NS_string.h"
@@ -129,22 +130,10 @@ PortableInterceptor::ServerRequestInterceptor::_is_a (
   )
 {
   if (
-      !ACE_OS::strcmp (
-          value,
-          "IDL:omg.org/PortableInterceptor/Interceptor:1.0"
-        ) ||
-      !ACE_OS::strcmp (
-          value,
-          "IDL:omg.org/PortableInterceptor/ServerRequestInterceptor:1.0"
-        ) ||
-      !ACE_OS::strcmp (
-          value,
-          "IDL:omg.org/CORBA/LocalObject:1.0"
-        ) ||
-      !ACE_OS::strcmp (
-          value,
-          "IDL:omg.org/CORBA/Object:1.0"
-        )
+      !std::strcmp (value, "IDL:omg.org/PortableInterceptor/Interceptor:1.0") ||
+      !std::strcmp (value, "IDL:omg.org/PortableInterceptor/ServerRequestInterceptor:1.0") ||
+      !std::strcmp (value, "IDL:omg.org/CORBA/LocalObject:1.0") ||
+      !std::strcmp (value, "IDL:omg.org/CORBA/Object:1.0")
     )
     {
       return true; // success using local knowledge

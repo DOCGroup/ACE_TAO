@@ -13,6 +13,7 @@
  */
 
 #include "ace/Get_Opt.h"
+#include <cstring>
 #include "test_i.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
@@ -68,7 +69,7 @@ CORBA::Boolean
 Adapter_Activator::unknown_adapter (PortableServer::POA_ptr parent,
                                     char const *name)
 {
-  if (ACE_OS::strcmp (name, "firstPOA") == 0)
+  if (std::strcmp (name, "firstPOA") == 0)
     {
       PortableServer::POA_var child = parent->create_POA (name,
                                                           this->poa_manager_.in (),
@@ -97,7 +98,7 @@ Adapter_Activator::unknown_adapter (PortableServer::POA_ptr parent,
       // Finally everything is fine
       return 1;
     }
-  else if (ACE_OS::strcmp (name, "secondPOA") == 0)
+  else if (std::strcmp (name, "secondPOA") == 0)
     {
       PortableServer::POA_var child = parent->create_POA (name,
                                                           this->poa_manager_.in (),

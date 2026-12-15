@@ -5,6 +5,7 @@
  */
 
 #include "test_dynsequence.h"
+#include <cstring>
 #include "da_testsC.h"
 #include "data.h"
 #include "analyzer.h"
@@ -132,7 +133,7 @@ Test_DynSequence::run_test ()
       CORBA::String_var out_str1 =
         fa1->get_string ();
 
-      if (!ACE_OS::strcmp (out_str1.in (), data.m_string1))
+      if (!std::strcmp (out_str1.in (), data.m_string1))
         {
           ACE_DEBUG ((LM_DEBUG,
                      "++ OK ++\n"));
@@ -213,7 +214,7 @@ Test_DynSequence::run_test ()
 
           // Compare the value of the replaced string.
           CORBA::String_var new_str = out_elems[io_index]->get_string();
-          if (0 != ACE_OS::strcmp(new_str.in(), replacement))
+          if (0 != std::strcmp(new_str.in(), replacement))
           {
               ACE_DEBUG((LM_DEBUG,
                          "  Mismatch after replacing through in/out.\n"
@@ -303,7 +304,7 @@ Test_DynSequence::run_test ()
       DynAnyTests::test_seq const *ts_out = 0;
       out_any1.in () >>= ts_out;
 
-      if (!ACE_OS::strcmp ((*ts_out)[0U], data.m_string1))
+      if (!std::strcmp ((*ts_out)[0U], data.m_string1))
         {
           ACE_DEBUG ((LM_DEBUG,
                      "++ OK ++\n"));
@@ -342,7 +343,7 @@ Test_DynSequence::run_test ()
       char* out_str2;
       out_any2 >>= CORBA::Any::to_string (out_str2, 8);
 
-      if (ACE_OS::strcmp (out_str2, data.m_string1))
+      if (std::strcmp (out_str2, data.m_string1))
         {
           ++this->error_count_;
         }

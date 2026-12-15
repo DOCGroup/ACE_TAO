@@ -1,5 +1,6 @@
 
 #include "Client_Task.h"
+#include <cstring>
 
 Client_Task::Client_Task (ACE_TCHAR const *ior,
                           CORBA::ORB_ptr corb,
@@ -199,7 +200,7 @@ Client_Task::is_equal_node (BaseNode * node1, BaseNode * node2)
       StringNode * sn1 = StringNode::_downcast (node1);
       StringNode * sn2 = StringNode::_downcast (node2);
       if (sn1 && sn2)
-        if (!ACE_OS::strcmp (sn1->name (), sn2->name ()))
+        if (!std::strcmp (sn1->name (), sn2->name ()))
           ret_val = 1;
       if (!(sn1 || sn2))
         ret_val = 1;
