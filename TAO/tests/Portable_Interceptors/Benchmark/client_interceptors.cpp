@@ -1,4 +1,5 @@
 #include "client_interceptors.h"
+#include <cstring>
 
 #include "tao/AnyTypeCode/DynamicC.h"
 #include "tao/AnyTypeCode/TypeCode.h"
@@ -41,7 +42,7 @@ Vault_Client_Request_Interceptor::send_request (
 {
   CORBA::String_var op = ri->operation ();
 
-  if (ACE_OS::strcmp (op.in (), "authenticate") == 0)
+  if (std::strcmp (op.in (), "authenticate") == 0)
     {
       // Make the context to send the context to the target.
       IOP::ServiceContext sc;
@@ -60,7 +61,7 @@ Vault_Client_Request_Interceptor::send_request (
       ri->add_request_service_context (sc, 0);
     }
 
-  if (ACE_OS::strcmp (op.in (), "update_records") == 0)
+  if (std::strcmp (op.in (), "update_records") == 0)
     {
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
@@ -80,7 +81,7 @@ Vault_Client_Request_Interceptor::receive_reply (
 {
   CORBA::String_var op = ri->operation ();
 
-  if (ACE_OS::strcmp (op.in (), "update_records") == 0)
+  if (std::strcmp (op.in (), "update_records") == 0)
     {
       CORBA::Long result;
       CORBA::Any_var result_any = ri->result ();
@@ -109,7 +110,7 @@ Vault_Client_Request_Interceptor::receive_exception (
   CORBA::String_var exception_id =
     ri->received_exception_id ();
 
-  if (ACE_OS::strcmp (id, exception_id.in ()) != 0)
+  if (std::strcmp (id, exception_id.in ()) != 0)
     ACE_ERROR ((LM_ERROR,
                 "Mismatched exception IDs: %s != %s\n",
                 id,
@@ -194,7 +195,7 @@ Vault_Client_Request_Context_Interceptor::receive_exception (
   CORBA::String_var exception_id =
     ri->received_exception_id ();
 
-  if (ACE_OS::strcmp (id, exception_id.in ()) != 0)
+  if (std::strcmp (id, exception_id.in ()) != 0)
     ACE_ERROR ((LM_ERROR,
                 "Mismatched exception IDs %s != %s\n",
                 id,
@@ -236,7 +237,7 @@ Vault_Client_Request_Dynamic_Interceptor::send_request (
 {
   CORBA::String_var op = ri->operation ();
 
- if (ACE_OS::strcmp (op.in (), "authenticate") == 0)
+ if (std::strcmp (op.in (), "authenticate") == 0)
     {
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
@@ -247,7 +248,7 @@ Vault_Client_Request_Dynamic_Interceptor::send_request (
       paramlist[i].argument >>= user;
     }
 
- if (ACE_OS::strcmp (op.in (), "update_records") == 0)
+ if (std::strcmp (op.in (), "update_records") == 0)
     {
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
@@ -267,7 +268,7 @@ Vault_Client_Request_Dynamic_Interceptor::receive_reply (
 {
   CORBA::String_var op = ri->operation ();
 
-  if (ACE_OS::strcmp (op.in (), "ready") == 0)
+  if (std::strcmp (op.in (), "ready") == 0)
     {
       CORBA::Short result;
 
@@ -276,7 +277,7 @@ Vault_Client_Request_Dynamic_Interceptor::receive_reply (
       (result_any.in ()) >>= result;
     }
 
-  if (ACE_OS::strcmp (op.in (), "update_records") == 0)
+  if (std::strcmp (op.in (), "update_records") == 0)
     {
       CORBA::Long result;
 
@@ -306,7 +307,7 @@ Vault_Client_Request_Dynamic_Interceptor::receive_exception (
   CORBA::String_var exception_id =
     ri->received_exception_id ();
 
-  if (ACE_OS::strcmp (id, exception_id.in ()) != 0)
+  if (std::strcmp (id, exception_id.in ()) != 0)
     ACE_ERROR ((LM_ERROR,
                 "Mismatched exception IDs %s != %s\n",
                 id,
@@ -374,7 +375,7 @@ Vault_Client_Request_NOOP_Interceptor::receive_exception (
   CORBA::String_var exception_id =
     ri->received_exception_id ();
 
-  if (ACE_OS::strcmp (id, exception_id.in ()) != 0)
+  if (std::strcmp (id, exception_id.in ()) != 0)
     ACE_ERROR ((LM_ERROR,
                 "Mismatched exception IDs %s != %s\n",
                 id,

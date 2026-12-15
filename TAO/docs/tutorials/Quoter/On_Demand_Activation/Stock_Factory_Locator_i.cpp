@@ -1,4 +1,5 @@
 #include "Stock_Factory_Locator_i.h"
+#include <cstring>
 #include "Stock_Factory_i.h"
 
 Quoter_Stock_Factory_Locator_i::
@@ -20,7 +21,7 @@ Quoter_Stock_Factory_Locator_i::preinvoke (PortableServer::ObjectId const &oid,
       PortableServer::ObjectId_to_string (oid);
 
     // Check if the ObjectId is valid
-    if (ACE_OS::strcmp (oid_str.in (), "Quoter/Stock_Factory") != 0) {
+    if (std::strcmp (oid_str.in (), "Quoter/Stock_Factory") != 0) {
       // Create the required servant
       PortableServer::Servant servant =
         new Quoter_Stock_Factory_i ();

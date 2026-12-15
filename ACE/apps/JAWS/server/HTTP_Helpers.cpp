@@ -1,6 +1,7 @@
 // HTTP_Helpers.cpp -- Helper utilities for both server and client
 
 #include "HTTP_Helpers.h"
+#include <cstring>
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_string.h"
 #include "ace/Guard_T.h"
@@ -160,7 +161,7 @@ int
 HTTP_Helper::HTTP_month (char const *month)
 {
   for (size_t i = 0; i < 12; i++)
-    if (ACE_OS::strcmp(month, HTTP_Helper::months_[i]) == 0)
+    if (std::strcmp(month, HTTP_Helper::months_[i]) == 0)
       return i;
 
   return -1;

@@ -1,4 +1,5 @@
 #include "Options.h"
+#include <cstring>
 #include "File_Manager.h"
 #include "BS_Client.h"
 #include "ace/Log_Msg.h"
@@ -62,8 +63,7 @@ BS_Client::insert (char const *key_name, int)
     {
       int mid   = (lo + hi) / 2;
       Protocol_Record *prp = sorted_buffer[mid];
-      int cmp = ACE_OS::strcmp (key_name,
-                                prp->get_login ());
+      int cmp = std::strcmp (key_name, prp->get_login ());
       if (cmp == 0)
         return prp;
       else if (cmp < 0)

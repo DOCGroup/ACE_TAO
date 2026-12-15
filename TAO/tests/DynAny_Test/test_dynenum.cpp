@@ -5,6 +5,7 @@
  */
 
 #include "test_dynenum.h"
+#include <cstring>
 #include "da_testsC.h"
 #include "data.h"
 #include "tao/DynamicAny/DynamicAny.h"
@@ -101,7 +102,7 @@ Test_DynEnum::run_test ()
         CORBA::String_var s =
           de1->get_as_string ();
 
-        if (ACE_OS::strcmp (s.in (), "TE_THIRD") == 0)
+        if (std::strcmp (s.in (), "TE_THIRD") == 0)
           {
             ACE_DEBUG ((LM_DEBUG,
                       "++ OK ++\n"));
@@ -218,7 +219,7 @@ Test_DynEnum::run_test ()
 
         CORBA::String_var s = member1->get_as_string ();
 
-        if (ACE_OS::strcmp (s.in (), "TE_THIRD") == 0)
+        if (std::strcmp (s.in (), "TE_THIRD") == 0)
           {
             ACE_DEBUG ((LM_DEBUG,
                       "++ OK ++\n"));

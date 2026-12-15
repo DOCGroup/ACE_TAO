@@ -1,4 +1,5 @@
 #include "tao/CodecFactory/CodecFactory.h"
+#include <cstring>
 #include "structC.h"
 
 int
@@ -72,7 +73,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Test::theStruct const *my_struct = nullptr;
       if (decodedData.in () >>= my_struct)
         {
-          if (!ACE_OS::strcmp (my_struct->theString, "Hello"))
+          if (!std::strcmp (my_struct->theString, "Hello"))
             {
               result = 0; // Success!
             }

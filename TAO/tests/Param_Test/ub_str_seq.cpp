@@ -5,6 +5,7 @@
  */
 
 #include "helper.h"
+#include <cstring>
 #include "ub_str_seq.h"
 
 //               Test_String_Sequence
@@ -123,9 +124,9 @@ Test_String_Sequence::check_validity ()
       // lengths are same. Now compare the contents
       for (CORBA::ULong i=0; i < this->in_->length () && flag; i++)
         {
-          if (ACE_OS::strcmp(this->in_[i], this->inout_[i]) ||
-              ACE_OS::strcmp(this->in_[i], this->out_[i]) ||
-              ACE_OS::strcmp(this->in_[i], this->ret_[i]))
+          if (std::strcmp(this->in_[i], this->inout_[i]) ||
+              std::strcmp(this->in_[i], this->out_[i]) ||
+              std::strcmp(this->in_[i], this->ret_[i]))
             // not equal
             flag = 0;
         }

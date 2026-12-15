@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/FaultTolerance/FT_ClientRequest_Interceptor.h"
 #include "orbsvcs/FaultTolerance/FT_Service_Callbacks.h"
 #include "orbsvcs/FT_CORBA_ORBC.h"
@@ -193,18 +194,14 @@ namespace TAO
 
     // If it is COMPLETED_MAYBE, then we will throw a COMPLETED_NO,
     // which the ORB should understand
-    if (ACE_OS::strcmp (rep_id.in (),
-                               "IDL:omg.org/CORBA/TRANSIENT:1.0") == 0)
+    if (std::strcmp (rep_id.in (), "IDL:omg.org/CORBA/TRANSIENT:1.0") == 0)
       throw CORBA::TRANSIENT (min, CORBA::COMPLETED_NO);
-    else if (ACE_OS::strcmp (rep_id.in (),
-                                  "IDL:omg.org/CORBA/COMM_FAILURE:1.0") == 0)
+    else if (std::strcmp (rep_id.in (), "IDL:omg.org/CORBA/COMM_FAILURE:1.0") == 0)
       throw CORBA::COMM_FAILURE (min, CORBA::COMPLETED_NO);
-    else if (ACE_OS::strcmp (rep_id.in (),
-                                    "IDL:omg.org/CORBA/NO_REPONSE:1.0") == 0)
+    else if (std::strcmp (rep_id.in (), "IDL:omg.org/CORBA/NO_REPONSE:1.0") == 0)
       throw CORBA::NO_RESPONSE (min, CORBA::COMPLETED_NO);
 
-    else if (ACE_OS::strcmp (rep_id.in (),
-                                    "IDL:omg.org/CORBA/OBJ_ADAPTER:1.0") == 0)
+    else if (std::strcmp (rep_id.in (), "IDL:omg.org/CORBA/OBJ_ADAPTER:1.0") == 0)
     throw CORBA::OBJ_ADAPTER (min, CORBA::COMPLETED_NO);
     cout << "Didnt throw exception " << endl;
 #endif /*if 0*/

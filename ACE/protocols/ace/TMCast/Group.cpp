@@ -1,6 +1,7 @@
 // author    : Boris Kolpackov <boris@dre.vanderbilt.edu>
 
 #include "Group.hpp"
+#include <cstring>
 
 #include <typeinfo>
 
@@ -183,7 +184,7 @@ namespace ACE_TMCast
 
                   // Filter out loopback.
                   //
-                  if (ACE_OS::strcmp (data->header().member_id.id, id_) != 0)
+                  if (std::strcmp (data->header().member_id.id, id_) != 0)
                   {
                     insync ();
                     transaction_list ();

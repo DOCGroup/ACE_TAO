@@ -5,6 +5,7 @@
  */
 
 #include "helper.h"
+#include <cstring>
 #include "objref.h"
 
 //               Test_ObjRef
@@ -180,9 +181,9 @@ Test_ObjRef::check_validity ()
       char const* ret = ret_desc->name.in ();
 
       // now compare them
-      if (!ACE_OS::strcmp (in, inout) &&
-          !ACE_OS::strcmp (in, out) &&
-          !ACE_OS::strcmp (in, ret))
+      if (!std::strcmp (in, inout) &&
+          !std::strcmp (in, out) &&
+          !std::strcmp (in, ret))
         return 1; // success
     }
   catch (CORBA::Exception const& ex)

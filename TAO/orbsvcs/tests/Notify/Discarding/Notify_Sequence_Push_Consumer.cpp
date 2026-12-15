@@ -1,4 +1,5 @@
 #include "ace/OS_NS_unistd.h"
+#include <cstring>
 #include "Notify_Sequence_Push_Consumer.h"
 #include "Notify_Test_Client.h"
 #include "orbsvcs/TimeBaseC.h"
@@ -90,7 +91,7 @@ Notify_Sequence_Push_Consumer::push_structured_events (
       BATCH_SIZE));
     this->client_.consumer_done (this);
   }
-  ACE_ASSERT(ACE_OS::strcmp(events[0].header.variable_header[0].name.in(), "Id") == 0);
+  ACE_ASSERT(std::strcmp(events[0].header.variable_header[0].name.in(), "Id") == 0);
 
   CORBA::Long id1 = 0;
   CORBA::Long id2 = 0;

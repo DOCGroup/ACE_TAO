@@ -11,6 +11,7 @@
  */
 
 #include "test_config.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/Reactor.h"
 #include "ace/TP_Reactor.h"
@@ -125,7 +126,7 @@ Handler::handle_input (ACE_HANDLE fd)
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Handler::handle_input: %C\n"), buffer));
 
-  if (ACE_OS::strcmp (buffer, message) != 0)
+  if (std::strcmp (buffer, message) != 0)
     ACE_ERROR ((LM_ERROR,
                 ACE_TEXT ("Handler text mismatch; received \"%C\"; ")
                 ACE_TEXT ("expected \"%C\"\n"),
