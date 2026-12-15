@@ -7,6 +7,7 @@
  */
 
 #include    <string>
+#include <cstring>
 #include    <map>
 #include    <algorithm>
 #include    <iostream>
@@ -206,31 +207,31 @@ ICP_get (unsigned long id,
 
   // Depending on the attribute, return the
   // corresponding piece of state.
-  if (ACE_OS::strcmp (attr, "model") == 0)
+  if (std::strcmp (attr, "model") == 0)
     {
       ACE_OS::strncpy ( (char *)value, pos->second.model, len);
     }
-  else if (ACE_OS::strcmp (attr, "location") == 0)
+  else if (std::strcmp (attr, "location") == 0)
     {
       ACE_OS::strncpy ( (char *)value, pos->second.location.c_str (), len);
     }
-  else if (ACE_OS::strcmp (attr, "nominal_temp") == 0)
+  else if (std::strcmp (attr, "nominal_temp") == 0)
     {
       if (pos->second.type != thermostat)
         return -1;                      // Must be thermostat
       ACE_OS::memcpy (value, &pos->second.nominal_temp,
                       (std::min) (len, sizeof (pos->second.nominal_temp)));
     }
-  else if (ACE_OS::strcmp (attr, "temperature") == 0)
+  else if (std::strcmp (attr, "temperature") == 0)
     {
       long temp = actual_temp (pos);
       ACE_OS::memcpy (value, &temp, (std::min) (len, sizeof (temp)));
     }
-  else if (ACE_OS::strcmp (attr, "MIN_TEMP") == 0)
+  else if (std::strcmp (attr, "MIN_TEMP") == 0)
     {
       ACE_OS::memcpy (value, &MIN_TEMP, (std::min) (len, sizeof (MIN_TEMP)));
     }
-  else if (ACE_OS::strcmp (attr, "MAX_TEMP") == 0)
+  else if (std::strcmp (attr, "MAX_TEMP") == 0)
     {
       ACE_OS::memcpy (value, &MAX_TEMP, (std::min) (len, sizeof (MAX_TEMP)));
     }
@@ -259,11 +260,11 @@ ICP_set (unsigned long id, char const * attr, void const * value)
     return -1;                          // No such device
 
   // Change either location or nominal temp, depending on attr.
-  if (ACE_OS::strcmp (attr, "location") == 0)
+  if (std::strcmp (attr, "location") == 0)
     {
       pos->second.location.assign ((char const *)value, MAXSTR - 1);
     }
-  else if (ACE_OS::strcmp (attr, "nominal_temp") == 0)
+  else if (std::strcmp (attr, "nominal_temp") == 0)
     {
       if (pos->second.type != thermostat)
         return -1;                      // Must be thermostat

@@ -1,4 +1,5 @@
 #include "client_interceptor.h"
+#include <cstring>
 #include "HelloC.h"
 #include "ace/Log_Msg.h"
 
@@ -37,7 +38,7 @@ Echo_Client_Request_Interceptor::send_request (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
   CORBA::String_var operation = ri->operation ();
-  if (ACE_OS::strcmp (operation.in (), "shutdown") == 0) {
+  if (std::strcmp (operation.in (), "shutdown") == 0) {
     return;
   }
 

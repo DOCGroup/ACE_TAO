@@ -1,4 +1,5 @@
 #include "Collocation_Tester.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 
 const char *Quote::top = "Ciao";
@@ -20,7 +21,7 @@ Collocation_Tester::match_answer (char const *actual_answer,
                                   char const *right_answer,
                                   char const *method_name)
 {
-  if (ACE_OS::strcmp (actual_answer, right_answer))
+  if (std::strcmp (actual_answer, right_answer))
     {
       ACE_ERROR ((LM_DEBUG,
                   ACE_TEXT ("Call to <%C> returned the wrong value!\n"), method_name));

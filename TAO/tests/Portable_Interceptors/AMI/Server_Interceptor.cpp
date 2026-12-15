@@ -4,6 +4,7 @@
  */
 
 #include "Server_Interceptor.h"
+#include <cstring>
 #include "Shared_Interceptor.h"
 #include "tao/OctetSeqC.h"
 #include "ace/OS_NS_string.h"
@@ -30,7 +31,7 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
   CORBA::String_var operation =
     ri->operation ();
 
-  if (ACE_OS::strcmp ("_is_a", operation.in ()) == 0)
+  if (std::strcmp ("_is_a", operation.in ()) == 0)
     return;
 
   IOP::ServiceId id = ::service_id;

@@ -4,6 +4,7 @@
  * @author Johnny Willemsen
  */
 #include "testing_string_traits.hpp"
+#include <cstring>
 #include "tao/CORBA_String.h"
 
 #include "ace/OS_NS_string.h"
@@ -36,7 +37,7 @@ struct helper<char>
     return string_traits<char,true>::duplicate(sample1());
   }
   static bool equal(char const * lhs, char const * rhs) {
-    return ACE_OS::strcmp(lhs, rhs) == 0;
+    return std::strcmp(lhs, rhs) == 0;
   }
 };
 

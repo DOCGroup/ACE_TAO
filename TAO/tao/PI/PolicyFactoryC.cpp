@@ -26,6 +26,7 @@
 
 
 #include "tao/PI/PolicyFactoryC.h"
+#include <cstring>
 #include "tao/CDR.h"
 #include "ace/OS_NS_string.h"
 
@@ -123,18 +124,9 @@ PortableInterceptor::PolicyFactory::_tao_release (PolicyFactory_ptr obj)
 PortableInterceptor::PolicyFactory::_is_a (char const *value)
 {
   if (
-      !ACE_OS::strcmp (
-          value,
-          "IDL:omg.org/PortableInterceptor/PolicyFactory:1.0"
-        ) ||
-      !ACE_OS::strcmp (
-          value,
-          "IDL:omg.org/CORBA/LocalObject:1.0"
-        ) ||
-      !ACE_OS::strcmp (
-          value,
-          "IDL:omg.org/CORBA/Object:1.0"
-        )
+      !std::strcmp (value, "IDL:omg.org/PortableInterceptor/PolicyFactory:1.0") ||
+      !std::strcmp (value, "IDL:omg.org/CORBA/LocalObject:1.0") ||
+      !std::strcmp (value, "IDL:omg.org/CORBA/Object:1.0")
     )
     {
       return true; // success using local knowledge

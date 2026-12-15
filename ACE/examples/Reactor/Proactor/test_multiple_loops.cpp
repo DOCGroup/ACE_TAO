@@ -9,6 +9,7 @@
  */
 
 #include "ace/Task.h"
+#include <cstring>
 #include "ace/Proactor.h"
 #include "ace/WIN32_Proactor.h"
 #include "ace/Atomic_Op.h"
@@ -42,7 +43,7 @@ public:
       // Since there is only one thread that can do the timeouts in
       // Reactor, lets keep the handle_timeout short for that
       // thread.
-      if (ACE_OS::strcmp ((char *) arg, "Proactor") == 0)
+      if (std::strcmp ((char *) arg, "Proactor") == 0)
       // Sleep for a while
       ACE_OS::sleep (1);
     }

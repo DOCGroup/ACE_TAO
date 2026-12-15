@@ -1,4 +1,5 @@
 #include "ace/Message_Block.h"
+#include <cstring>
 #include "HTTP_Request.h"
 #include "HTTP_Helpers.h"
 #include "HTTP_Config.h"
@@ -391,7 +392,7 @@ HTTP_Request::type (char const *type_string)
        i < HTTP_Request::NUM_METHOD_STRINGS;
        i++)
 
-    if (ACE_OS::strcmp (type_string, this->method_strings_[i]) == 0)
+    if (std::strcmp (type_string, this->method_strings_[i]) == 0)
       {
         this->type_ = i;
         break;

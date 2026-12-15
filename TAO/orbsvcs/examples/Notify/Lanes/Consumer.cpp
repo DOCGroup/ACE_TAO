@@ -1,4 +1,5 @@
 #include "Consumer.h"
+#include <cstring>
 
 TAO_Notify_Lanes_Consumer::TAO_Notify_Lanes_Consumer (TAO_Notify_ORB_Objects& orb_objects)
   : orb_objects_ (orb_objects)
@@ -91,7 +92,7 @@ TAO_Notify_Lanes_Consumer::push_structured_event (CosNotification::StructuredEve
 
       for (CORBA::ULong i = 0; i < prop_seq.length (); ++i)
         {
-          if (ACE_OS::strcmp (prop_seq[i].name.in (), CosNotification::Priority) == 0)
+          if (std::strcmp (prop_seq[i].name.in (), CosNotification::Priority) == 0)
             prop_seq[i].value >>= event_priority;
         }
 

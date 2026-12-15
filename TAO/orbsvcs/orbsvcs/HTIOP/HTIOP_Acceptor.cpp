@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/HTIOP/HTIOP_Acceptor.h"
 #include "orbsvcs/HTIOP/HTIOP_Profile.h"
@@ -231,12 +232,11 @@ TAO::HTIOP::Acceptor::is_collocated (TAO_Endpoint const *endpoint)
         {
           if (endp->port() == 0)
             {
-              return (ACE_OS::strcmp (endp->htid(),
-                                      this->addrs_[i].get_htid()) == 0);
+              return (std::strcmp (endp->htid(), this->addrs_[i].get_htid()) == 0);
             }
           else
             {
-              return (ACE_OS::strcmp(endp->host(), this->hosts_[i]) == 0);
+              return (std::strcmp(endp->host(), this->hosts_[i]) == 0);
             }
         }
     }
