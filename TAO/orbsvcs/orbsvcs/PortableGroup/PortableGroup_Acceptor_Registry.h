@@ -1,8 +1,6 @@
 /**
- *  @file     PortableGroup_Acceptor_Registry.h
- *
- *  Registry for dynamically created acceptors.
- *
+ *  @file PortableGroup_Acceptor_Registry.h
+ *  @brief Registry for dynamically created acceptors.
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
  */
 

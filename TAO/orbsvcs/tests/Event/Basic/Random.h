@@ -1,6 +1,5 @@
 /**
- *  @file   Random.h
- *
+ *  @file Random.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 
@@ -54,8 +53,6 @@ RND_Consumer::RND_Consumer (RND_Driver *driver)
 {
 }
 
-// ****************************************************************
-
 class RND_Timer : public RND_Consumer
 {
 public:
@@ -73,8 +70,6 @@ RND_Timer::RND_Timer (RND_Driver *driver)
   :  RND_Consumer (driver)
 {
 }
-
-// ****************************************************************
 
 /**
  * Simple supplier object
@@ -119,8 +114,6 @@ RND_Supplier::RND_Supplier (bool verbose)
   : verbose_ (verbose)
 {
 }
-
-// ****************************************************************
 
 class RND_Driver
 {

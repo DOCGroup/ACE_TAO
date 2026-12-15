@@ -1,7 +1,7 @@
 /**
- *  @file    context_svts.h
+ *  @file context_svts.h
  *
- *  Concrete visitor for the Component node.
+ *  @brief Concrete visitor for the Component node.
  *  This provides for code generation for the Context
  *  class definition
  *
@@ -16,9 +16,7 @@
 /**
  * @class be_visitor_context_svts
  *
- * @brief be_visitor_context_svts
- *
- * This is a concrete visitor to generate the context class defn
+ * @brief This is a concrete visitor to generate the context class defn
  * for a component.
  */
 class be_visitor_context_svts : public be_visitor_component_scope

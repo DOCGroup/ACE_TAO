@@ -1,6 +1,5 @@
 /**
  * @file TSS_Adapter.cpp
- *
  * @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

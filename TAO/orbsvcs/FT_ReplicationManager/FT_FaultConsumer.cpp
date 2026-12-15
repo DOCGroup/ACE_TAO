@@ -1,7 +1,7 @@
 /**
- *  @file    FT_FaultConsumer.cpp
+ *  @file FT_FaultConsumer.cpp
  *
- *  This file is part of TAO's implementation of Fault Tolerant CORBA.
+ *  @brief This file is part of TAO's implementation of Fault Tolerant CORBA.
  *  This file provides the implementation of the TAO::FT_FaultConsumer
  *  class.  The TAO::FT_FaultConsumer connects to the FaultNotifier to
  *  receive fault reports.  It interacts with the ReplicationManager

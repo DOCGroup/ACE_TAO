@@ -1,7 +1,7 @@
 /**
  * @file Bug_2497_Regression_Test.cpp
  *
- * Reproduces the problems reported in bug 2497
+ * @brief Reproduces the problems reported in bug 2497
  *   https://github.com/DOCGroup/bugzilla/issues/2497
  *
  * @author sergant128@mail.ru

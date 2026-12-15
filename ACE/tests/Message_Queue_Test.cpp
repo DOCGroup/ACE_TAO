@@ -1,7 +1,7 @@
 /**
- *  @file    Message_Queue_Test.cpp
+ *  @file Message_Queue_Test.cpp
  *
- *    This is:
+ *    @brief This is:
  *    0) a test that ensures key ACE_Message_Queue features are
  *       working properly, including timeouts and priorities
  *    1) a simple test of the ACE_Message_Queue that illustrates how to

@@ -1,8 +1,6 @@
 /**
- *  @file    COIOP_Acceptor.h
- *
- *  COIOP specific acceptor processing
- *
+ *  @file COIOP_Acceptor.h
+ *  @brief COIOP specific acceptor processing
  *  @author  Johnny Willemsen <jwillemsen@remedy.nl>
  */
 

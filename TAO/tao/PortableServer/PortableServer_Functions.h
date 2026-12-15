@@ -1,8 +1,6 @@
 /**
- *  @file    PortableServer_Functions.h
- *
- *  PortableServer helper functions
- *
+ *  @file PortableServer_Functions.h
+ *  @brief PortableServer helper functions
  *  @author  Irfan Pyarali <irfan@cs.wustl.edu>
  */
 #ifndef TAO_PORTABLESERVER_FUNCTIONS_H

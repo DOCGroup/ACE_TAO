@@ -1,7 +1,7 @@
 /**
- *  @file    Multicast_Interfaces_Test.cpp
+ *  @file Multicast_Interfaces_Test.cpp
  *
- *   This is a sanity-check test of ACE_SOCK_Dgram_Mcast::join by
+ *   @brief This is a sanity-check test of ACE_SOCK_Dgram_Mcast::join by
  *   interface name on platforms that support it.
  *   It retrieves the valid local interface names and attempts to
  *   perform a multicast join on all interfaces and then on each

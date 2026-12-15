@@ -1,7 +1,7 @@
 /**
- *  @file    Event_Con.cpp
+ *  @file Event_Con.cpp
  *
- * This demo just tests the basic functionality of the Event Service
+ * @brief This demo just tests the basic functionality of the Event Service
  * One Conumer which inherits from the Rtec Consumer.  One Supplier
  * with an internal Rtec Consumer and one internal Rtec Supplier.
  * The internal Supplier is just a demo supplier because the
@@ -39,7 +39,6 @@ constexpr char usage [] =
 
 static int received {};
 
-// ************************************************************
 
 int
 Demo_Consumer::open_consumer (RtecEventChannelAdmin::EventChannel_ptr ec,

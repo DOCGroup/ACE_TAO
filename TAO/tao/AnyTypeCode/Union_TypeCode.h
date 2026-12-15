@@ -1,8 +1,6 @@
 /**
- *  @file    Union_TypeCode.h
- *
- *  Header file for a @c tk_union CORBA::TypeCode.
- *
+ *  @file Union_TypeCode.h
+ *  @brief Header file for a @c tk_union CORBA::TypeCode.
  *  @author Ossama Othman
  */
 

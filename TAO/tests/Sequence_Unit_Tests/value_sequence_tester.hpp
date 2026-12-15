@@ -2,9 +2,7 @@
 #define guard_value_sequence_tester_hpp
 /**
  * @file
- *
  * @brief Helper class to implement tests for *_value_sequence
- *
  * @author Carlos O'Ryan
  */
 #include "tao/Basic_Types.h"

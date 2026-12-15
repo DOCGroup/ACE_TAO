@@ -1,6 +1,5 @@
 /**
- *  @file    XMLReader.h
- *
+ *  @file XMLReader.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
 #ifndef _ACEXML_XMLREADER_H_

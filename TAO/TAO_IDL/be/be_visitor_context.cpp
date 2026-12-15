@@ -1,8 +1,6 @@
 /**
- *  @file    be_visitor_context.cpp
- *
- *   Maintains the context information for visitors
- *
+ *  @file be_visitor_context.cpp
+ *   @brief Maintains the context information for visitors
  *  @author Aniruddha Gokhale
  */
 

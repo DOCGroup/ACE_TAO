@@ -1,6 +1,5 @@
 /**
- *  @file   ObjectGroupManagerHandler.h
- *
+ *  @file ObjectGroupManagerHandler.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
 #ifndef OBJECTGROUPMANAGERHANDLER_H

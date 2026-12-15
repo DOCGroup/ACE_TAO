@@ -1,5 +1,5 @@
 /// @file Multicast_Test.cpp
-/// This program tests ACE_SOCK_Dgram_Mcast class.
+/// @brief This program tests ACE_SOCK_Dgram_Mcast class.
 /// It specifically tests subscribing to multiple groups on the same socket
 /// on one or more physical interfaces (if available).
 ///

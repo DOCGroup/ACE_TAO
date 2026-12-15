@@ -1,8 +1,6 @@
 /**
- *  @file     client.cpp
- *
- *   This is a client implementation.
- *
+ *  @file client.cpp
+ *   @brief This is a client implementation.
  *  @author  Irfan Pyarali
  */
 #include "ace/Get_Opt.h"

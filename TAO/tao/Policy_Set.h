@@ -1,7 +1,7 @@
 /**
- *  @file   Policy_Set.h
+ *  @file Policy_Set.h
  *
- *  A Policy Container that provides O(1) time access for policy that
+ *  @brief A Policy Container that provides O(1) time access for policy that
  *  support caching (see orbconf.h).
  *
  *  @author Angelo Cosaro (corsaro@cs.wustl.edu)

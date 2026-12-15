@@ -3,8 +3,6 @@
 #include "tao/debug.h"
 #include "MultiTypes.h"
 
-//*****************************************************************************************************
-
 MultiTypes_PushConsumer::MultiTypes_PushConsumer (MultiTypes* client)
   :client_ (client)
 {
@@ -16,8 +14,6 @@ MultiTypes_PushConsumer::push (CORBA::Any const & /*data*/)
   client_->on_received_event (this);
 }
 
-/***************************************************************************/
-
 MultiTypes_StructuredPushConsumer::MultiTypes_StructuredPushConsumer (MultiTypes* client)
   :client_ (client)
 {
@@ -28,8 +24,6 @@ MultiTypes_StructuredPushConsumer::push_structured_event (CosNotification::Struc
 {
   client_->on_received_event (this);
 }
-
-/***************************************************************************/
 
 MultiTypes_SequencePushConsumer::MultiTypes_SequencePushConsumer (MultiTypes* client)
   :client_ (client)
@@ -43,8 +37,6 @@ MultiTypes_SequencePushConsumer::push_structured_events (CosNotification::EventB
 {
   client_->on_received_event (this);
 }
-
-/***************************************************************************/
 
 MultiTypes::MultiTypes ()
   :any_consumer_ (0),
@@ -223,8 +215,6 @@ MultiTypes::run_test ()
   }
   this->wait_for_all_consumers (1);
 
-  /*****************************************************************************/
-
   // Reset Count
   any_event_count_ = 0;
   struct_event_count_ = 0;
@@ -247,8 +237,6 @@ MultiTypes::run_test ()
     ACE_DEBUG ((LM_DEBUG, "Waiting for consumers to receive the 1 event..\n"));
   }
   this->wait_for_all_consumers (1);
-
-  /*****************************************************************************/
 
   // Reset Count
   any_event_count_ = 0;
@@ -279,7 +267,6 @@ MultiTypes::run_test ()
   }
   this->wait_for_all_consumers (2);
 
-  /*****************************************************************************/
   // Reset Count
   any_event_count_ = 0;
   struct_event_count_ = 0;
@@ -334,8 +321,6 @@ MultiTypes::check_results ()
 
   return 0;
 }
-
-/***************************************************************************/
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])

@@ -1,6 +1,5 @@
 /**
- *  @file     UIPMC_Connection_Handler.h
- *
+ *  @file UIPMC_Connection_Handler.h
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
  */
 
@@ -30,8 +29,6 @@ using TAO_UIPMC_SVC_HANDLER = ACE_Svc_Handler<ACE_SOCK_DGRAM, ACE_NULL_SYNCH>;
 #if defined ACE_HAS_EXPLICIT_TEMPLATE_INSTANTIATION_EXPORT
 template class TAO_PortableGroup_Export ACE_Svc_Handler<ACE_SOCK_DGRAM, ACE_NULL_SYNCH>;
 #endif /* ACE_HAS_EXPLICIT_TEMPLATE_INSTANTIATION_EXPORT */
-
-// ****************************************************************
 
 /**
  * @class TAO_UIPMC_Connection_Handler

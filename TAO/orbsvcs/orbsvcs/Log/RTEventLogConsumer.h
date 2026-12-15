@@ -1,7 +1,7 @@
 /**
- *  @file   RTEventLogConsumer.h
+ *  @file RTEventLogConsumer.h
  *
- *  The RTEventLogConsumer connects to the RTEventLog and logs the events
+ *  @brief The RTEventLogConsumer connects to the RTEventLog and logs the events
  *  that are pushed to the RTEventLog.
  *
  *  @author David A. Hanvey <d.hanvey@qub.ac.uk>

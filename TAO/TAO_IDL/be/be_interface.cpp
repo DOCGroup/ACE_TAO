@@ -1,7 +1,7 @@
 /**
- *  @file    be_interface.cpp
+ *  @file be_interface.cpp
  *
- *  Extension of class AST_Interface that provides additional means for C++
+ *  @brief Extension of class AST_Interface that provides additional means for C++
  *  mapping of an interface.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
@@ -561,8 +561,6 @@ be_interface::gen_var_out_seq_decls ()
   this->var_out_seq_decls_gen_ = true;
 }
 
-// ****************************************************************
-
 TAO_IDL_Inheritance_Hierarchy_Worker::~TAO_IDL_Inheritance_Hierarchy_Worker () = default;
 
 class TAO_IDL_Gen_OpTable_Worker
@@ -1071,8 +1069,6 @@ be_interface::convert_parent_ops (be_visitor *visitor)
   return 0;
 }
 
-// Output the header (type declaration and %%) to the gperf's input
-// file.
 void
 be_interface::gen_gperf_input_header (TAO_OutStream *os)
 {
@@ -1432,8 +1428,6 @@ be_interface::gen_member_ostream_operator (TAO_OutStream *os,
   *os << instance_name << (accessor ? " ()" : ".in ()");
 }
 
-// ****************************************************************
-
 be_code_emitter_wrapper::be_code_emitter_wrapper (
       be_interface::tao_code_emitter emitter)
   : emitter_ (emitter)
@@ -1449,8 +1443,6 @@ be_code_emitter_wrapper::emit (be_interface *derived_interface,
                          base_interface,
                          output_stream);
 }
-
-// ****************************************************************
 
 // Template method that traverses the inheritance graph in a breadth-first
 // style. The actual work on each element in the inheritance graph is carried
@@ -1633,8 +1625,6 @@ be_interface::gen_gperf_things (std::string const &flat_name)
   return 0;
 }
 
-// Outputs the class definition for the perfect hashing. This class
-// will inherit from the TAO_Perfect_Hash_OpTable.
 void
 be_interface::gen_perfect_hash_class_definition (std::string const &flat_name)
 {
@@ -1890,7 +1880,6 @@ be_interface::gen_gperf_lookup_methods (std::string const &flat_name)
   return result;
 }
 
-// Create an instance of this perfect hash table.
 void
 be_interface::gen_perfect_hash_instance (std::string const &flat_name)
 {
@@ -1903,7 +1892,6 @@ be_interface::gen_perfect_hash_instance (std::string const &flat_name)
       << "tao_" << flat_name << "_optable;";
 }
 
-// Create an instance of the binary search optable.
 void
 be_interface::gen_binary_search_instance (std::string const &flat_name)
 {

@@ -1,6 +1,5 @@
 /**
- *  @file   Counting_Supplier.h
- *
+ *  @file Counting_Supplier.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 
@@ -93,8 +92,6 @@ private:
 
   mutable TAO_SYNCH_MUTEX lock_;
 };
-
-// ****************************************************************
 
 /**
  * @class CEC_Pull_Counting_Supplier

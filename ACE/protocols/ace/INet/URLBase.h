@@ -1,6 +1,5 @@
 /**
  * @file URLBase.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 

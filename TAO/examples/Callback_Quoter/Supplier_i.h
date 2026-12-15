@@ -1,7 +1,7 @@
 /**
- *  @file    Supplier_i.h
+ *  @file Supplier_i.h
  *
- *  This class implements a simple CORBA server that keeps
+ *  @brief This class implements a simple CORBA server that keeps
  *   on sending stock values to the Notifier.
  *
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
@@ -77,7 +77,7 @@ private:
   int via_naming_service();
 
   /// Returns the TAO instance of the singleton Reactor.
-  ACE_Reactor *reactor_used () const;
+   ACE_Reactor *reactor_used () const;
 
   /// This method used for getting stock information from a file.
   int read_file (ACE_TCHAR const *filename);

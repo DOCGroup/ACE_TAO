@@ -1,17 +1,13 @@
 /**
- *  @file    bd_long_seq.cpp
- *
- *  tests bounded long sequences
- *
+ *  @file bd_long_seq.cpp
+ *  @brief tests bounded long sequences
  *  @author   Aniruddha Gokhale
  */
 
 #include "helper.h"
 #include "bd_long_seq.h"
 
-// ************************************************************************
 //               Test_Bounded_Long_Sequence
-// ************************************************************************
 
 Test_Bounded_Long_Sequence::Test_Bounded_Long_Sequence ()
   : opname_ ("test_bounded_long_sequence"),

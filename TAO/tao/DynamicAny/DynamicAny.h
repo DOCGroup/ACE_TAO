@@ -1,6 +1,5 @@
 /**
- *  @file    DynamicAny.h
- *
+ *  @file DynamicAny.h
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
 #ifndef TAO_DYNAMICANY_H

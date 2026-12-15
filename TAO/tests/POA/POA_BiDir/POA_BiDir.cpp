@@ -1,7 +1,7 @@
 /**
- *  @file    POA_BiDir.cpp
+ *  @file POA_BiDir.cpp
  *
- *  This program is an extension of $TAO_ROOT/example/POA/NewPOA. In
+ *  @brief This program is an extension of $TAO_ROOT/example/POA/NewPOA. In
  *  the many POA's created this example adds a BiDirGIOP policy to
  *  one of the POA's.
  *

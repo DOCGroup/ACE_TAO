@@ -1,7 +1,7 @@
 /**
- *  @file     address.cpp
+ *  @file address.cpp
  *
- * This module implements the Address class and its concrete network address
+ * @brief This module implements the Address class and its concrete network address
  * types used by ASNMP.
  *
  *  @author Peter E MellquistMichael R MacFaden  mrm@cisco.com - rework & ACE port
@@ -37,9 +37,10 @@
 #include <memory>
 #include <new>
 
-/// Allow destruction of derived classes.
-Address::~Address()
-= default;
+//======== Abstract Address Class Implementation ==================
+
+// allow destruction of derived classes
+Address::~Address() = default;
 
 /// Return whether the address object is valid.
 int Address::valid() const
@@ -623,6 +624,9 @@ void IpAddress::mask( IpAddress const& ipaddr)
 
 }
 
+//========== DNS Iterator Implementation ================================
+
+
 Address_Iter::Address_Iter (char const *hostname)
 {
   std::memset (&buffer_, 0, sizeof (ACE_HOSTENT_DATA));
@@ -705,6 +709,9 @@ int Address_Iter::query_dns (char const *hostname)
   return loc_errno;
 }
 
+//========== Udp Address Implementation =================================
+
+//-----------[ syntax type ]----------------------------------------------
 SmiUINT32 UdpAddress::get_syntax()
 {
   return sNMP_SYNTAX_OCTETS;
@@ -1998,6 +2005,9 @@ void MacAddress::to_octet(OctetStr& octet) const
    octet.set_data( smival.value.string.ptr, smival.value.string.len);
 }
 
+//========== Generic Address Implementation ==============================
+
+//-----------[ get the syntax]----------------------------------------------
 SmiUINT32 GenAddress::get_syntax()
 {
   if (address)
@@ -2462,7 +2472,6 @@ void GenAddress::to_octet(OctetStr& octet) const
 
   address->to_octet(octet);
 }
-
 
 DecNetAddress::DecNetAddress( char const *inaddr): Address()
 {

@@ -1,7 +1,7 @@
 /**
- *  @file    blobby.cpp
+ *  @file blobby.cpp
  *
- *   Simple client application to illustrate the use of the ACE_Blob class
+ *   @brief Simple client application to illustrate the use of the ACE_Blob class
  *
  *   It reads "length" number of bytes, after skipping offset "offset"
  *   from hostname, port and filename as specified. (if -r specified)

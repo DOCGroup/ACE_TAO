@@ -1,6 +1,5 @@
 /**
- *  @file    Timer_Hash_T.h
- *
+ *  @file Timer_Hash_T.h
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
 
@@ -231,7 +230,7 @@ public:
 
   /**
    * Cancel the single timer that matches the @a timer_id value (which
-   * was returned from the @c schedule method).  If act is nullptr
+   * was returned from the @c schedule method).  If act is not nullptr
    * then it will be set to point to the ``magic cookie'' argument
    * passed in when the timer was registered.  This makes it possible
    * to free up the memory and avoid memory leaks.  If

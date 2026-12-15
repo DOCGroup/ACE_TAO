@@ -84,7 +84,7 @@ public:
   UTL_ExprList &operator= (UTL_ExprList &&) = delete;
   ~UTL_ExprList () override;
 
-  // Get list item.
+  /// Get list item.
   AST_Expression *head ();
   AST_Expression const *head () const;
 

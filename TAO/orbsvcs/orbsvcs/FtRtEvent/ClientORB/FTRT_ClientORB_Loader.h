@@ -1,6 +1,5 @@
 /**
  *  @file FTRT_ClientORB_Loader.h
- *
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
 

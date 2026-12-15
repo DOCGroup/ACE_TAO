@@ -1,6 +1,5 @@
 /**
  *  @file StructuredPushConsumer.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 

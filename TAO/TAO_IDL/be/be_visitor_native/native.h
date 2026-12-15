@@ -1,8 +1,6 @@
 /**
- *  @file    native.h
- *
- *  Visitors for generation of code for native
- *
+ *  @file native.h
+ *  @brief Visitors for generation of code for native
  *  @author Johnny Willemsen
  */
 

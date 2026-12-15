@@ -482,8 +482,6 @@ ACE_DLL_Handle::open_i (ACE_TCHAR const *dll_name, int open_mode, ERROR_STACK* e
   return this->handle_ != ACE_SHLIB_INVALID_HANDLE;
 }
 
-/******************************************************************/
-
 // Pointer to the Singleton instance.
 ACE_DLL_Manager *ACE_DLL_Manager::instance_ {};
 

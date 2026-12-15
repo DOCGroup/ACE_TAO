@@ -83,7 +83,6 @@ ACE_Bounded_Stack<T>::~ACE_Bounded_Stack ()
   delete [] this->stack_;
 }
 
-
 ACE_ALLOC_HOOK_DEFINE_Tcs(ACE_Fixed_Stack)
 
 template <class T, size_t ACE_SIZE> void
@@ -134,7 +133,6 @@ ACE_Fixed_Stack<T, ACE_SIZE>::~ACE_Fixed_Stack ()
 {
   ACE_TRACE ("ACE_Fixed_Stack<T, ACE_SIZE>::~ACE_Fixed_Stack");
 }
-
 
 ACE_ALLOC_HOOK_DEFINE_Tc(ACE_Unbounded_Stack)
 
@@ -527,8 +525,6 @@ ACE_Double_Linked_List_Iterator<T>::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-// Prefix advance.
-
 template <class T>
 ACE_Double_Linked_List_Iterator<T> &
 ACE_Double_Linked_List_Iterator<T>::operator++ ()
@@ -536,8 +532,6 @@ ACE_Double_Linked_List_Iterator<T>::operator++ ()
   this->do_advance ();
   return *this;
 }
-
-// Postfix advance.
 
 template <class T>
 ACE_Double_Linked_List_Iterator<T>
@@ -548,8 +542,6 @@ ACE_Double_Linked_List_Iterator<T>::operator++ (int)
   return retv;
 }
 
-// Prefix reverse.
-
 template <class T>
 ACE_Double_Linked_List_Iterator<T> &
 ACE_Double_Linked_List_Iterator<T>::operator-- ()
@@ -557,8 +549,6 @@ ACE_Double_Linked_List_Iterator<T>::operator-- ()
   this->do_retreat ();
   return *this;
 }
-
-// Postfix reverse.
 
 template <class T>
 ACE_Double_Linked_List_Iterator<T>
@@ -629,8 +619,6 @@ ACE_Double_Linked_List_Reverse_Iterator<T>::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-// Prefix advance.
-
 template <class T>
 ACE_Double_Linked_List_Reverse_Iterator<T> &
 ACE_Double_Linked_List_Reverse_Iterator<T>::operator++ ()
@@ -638,8 +626,6 @@ ACE_Double_Linked_List_Reverse_Iterator<T>::operator++ ()
   this->do_retreat ();
   return *this;
 }
-
-// Postfix advance.
 
 template <class T>
 ACE_Double_Linked_List_Reverse_Iterator<T>
@@ -650,8 +636,6 @@ ACE_Double_Linked_List_Reverse_Iterator<T>::operator++ (int)
   return retv;
 }
 
-// Prefix reverse.
-
 template <class T>
 ACE_Double_Linked_List_Reverse_Iterator<T> &
 ACE_Double_Linked_List_Reverse_Iterator<T>::operator-- ()
@@ -659,8 +643,6 @@ ACE_Double_Linked_List_Reverse_Iterator<T>::operator-- ()
   this->do_advance ();
   return *this;
 }
-
-// Postfix reverse.
 
 template <class T>
 ACE_Double_Linked_List_Reverse_Iterator<T>
@@ -1484,8 +1466,6 @@ ACE_DNode<T>::ACE_DNode (T const &i, ACE_DNode<T> *n, ACE_DNode<T> *p)
 {
 }
 
-// ****************************************************************
-
 template <class T> void
 ACE_Unbounded_Stack_Iterator<T>::dump () const
 {
@@ -1828,16 +1808,6 @@ ACE_Ordered_MultiSet<T>::locate (T const &item, ACE_DNode<T> *start_position,
     }
 }
 
-// Looks for first occurrence of <item> in the ordered set, using the
-// passed starting position as a hint: if there is such an instance,
-// it updates the new_position pointer to point to one such node and
-// returns 0; if there is no such node, then if there is a node before
-// where the item would have been, it updates the new_position pointer
-// to point to this node and returns -1; if there is no such node,
-// then if there is a node after where the item would have been, it
-// updates the new_position pointer to point to this node (or 0 if
-// there is no such node) and returns 1;
-
 template <class T> void
 ACE_Ordered_MultiSet<T>::copy_nodes (ACE_Ordered_MultiSet<T> const &us)
 {
@@ -1955,10 +1925,6 @@ ACE_DLList<T>::delete_tail ()
   return temp2;
 }
 
-// ****************************************************************
-
-// Compare this array with <s> for equality.
-
 template <class T> bool
 ACE_Array<T>::operator== (ACE_Array<T> const &s) const
 {
@@ -1982,8 +1948,6 @@ ACE_Array<T>::operator== (ACE_Array<T> const &s) const
 
   return true;
 }
-
-// ****************************************************************
 
 ACE_END_VERSIONED_NAMESPACE_DECL
 

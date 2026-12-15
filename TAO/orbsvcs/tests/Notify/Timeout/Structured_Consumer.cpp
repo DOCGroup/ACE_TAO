@@ -1,6 +1,4 @@
-// ******************************************************************
 // Include Section
-// ******************************************************************
 
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
@@ -9,9 +7,7 @@
 #include "Notify_Structured_Push_Consumer.h"
 #include "Notify_Test_Client.h"
 
-// ******************************************************************
 // Data Section
-// ******************************************************************
 
 constexpr unsigned int expected_events { 2 };
 
@@ -77,9 +73,7 @@ create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
   consumer->_connect (admin);
 }
 
-// ******************************************************************
 // Main Section
-// ******************************************************************
 
 int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {

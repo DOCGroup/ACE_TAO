@@ -1,8 +1,6 @@
 /**
- *  @file    Root_POA.h
- *
- *  Header file for CORBA's ORB type.
- *
+ *  @file Root_POA.h
+ *  @brief Header file for CORBA's ORB type.
  *  @author  Irfan Pyarali <irfan@cs.wustl.edu>
  */
 
@@ -828,8 +826,6 @@ private:
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
-// ****************************************************************
 
 #if defined(_MSC_VER)
 #pragma warning(pop)

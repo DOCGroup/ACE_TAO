@@ -1,8 +1,6 @@
 /**
- *  @file     client.cpp
- *
- *    A client program for the Multiple Inheritance module
- *
+ *  @file client.cpp
+ *    @brief A client program for the Multiple Inheritance module
  *  @author  Irfan Pyarali
  */
 #include <memory>

@@ -1,6 +1,5 @@
 /**
  *  @file AnyEvent.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -80,8 +79,6 @@ protected:
   /// Our event type.
   static TAO_Notify_EventType event_type_;
 };
-
-/****************************************************************************/
 
 /**
  * @class TAO_Notify_AnyEvent

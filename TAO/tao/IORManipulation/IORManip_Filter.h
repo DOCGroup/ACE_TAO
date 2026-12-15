@@ -1,6 +1,5 @@
 /**
- *  @file    IORManip_Filter.h
- *
+ *  @file IORManip_Filter.h
  *  @author Chad Elliott <elliott_c@ociweb.com>
  */
 

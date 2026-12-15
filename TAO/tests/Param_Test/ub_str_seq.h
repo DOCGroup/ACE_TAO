@@ -1,8 +1,6 @@
 /**
- *  @file    ub_str_seq.h
- *
- *   Tests sequences of strings
- *
+ *  @file ub_str_seq.h
+ *   @brief Tests sequences of strings
  *  @author   Aniruddha Gokhale
  */
 

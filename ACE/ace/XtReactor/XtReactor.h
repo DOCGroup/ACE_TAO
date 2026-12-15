@@ -1,6 +1,5 @@
 /**
- *  @file    XtReactor.h
- *
+ *  @file XtReactor.h
  *  @author Eric C. Newton <ecn@clark.net>
  *  @author Kirill Rybaltchenko <Kirill.Rybaltchenko@cern.ch>
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>

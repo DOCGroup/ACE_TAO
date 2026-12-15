@@ -215,7 +215,7 @@ DRV_cpp_calc_total_argsize()
   return size;
 }
 
-// Get a line from stdin.
+/// Read a logical line from @a file into @c drv_line, joining backslash continuations.
 static bool
 DRV_get_line (FILE *file)
 {

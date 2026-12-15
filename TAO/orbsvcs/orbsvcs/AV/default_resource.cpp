@@ -111,8 +111,6 @@ TAO_AV_Default_Resource_Factory::init (int argc, ACE_TCHAR *argv[])
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 
-// ****************************************************************
-
 ACE_STATIC_SVC_DEFINE (TAO_AV_Default_Resource_Factory,
                        ACE_TEXT ("AV_Default_Resource_Factory"),
                        ACE_SVC_OBJ_T,
@@ -121,5 +119,3 @@ ACE_STATIC_SVC_DEFINE (TAO_AV_Default_Resource_Factory,
                        | ACE_Service_Type::DELETE_OBJ,
                        0)
 ACE_FACTORY_DEFINE (TAO_AV, TAO_AV_Default_Resource_Factory)
-
-// ****************************************************************

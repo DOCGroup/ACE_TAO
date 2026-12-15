@@ -2,9 +2,9 @@
 #define TAO_ORBSVCS_TESTS_TIME_CLIENT_I_H
 
 /**
- *  @file    Client_i.h
+ *  @file Client_i.h
  *
- *  This class implements a simple CORBA client that accesses a Time Service
+ *  @brief This class implements a simple CORBA client that accesses a Time Service
  *  server.
  *
  *  @author Vishal Kachroo <vishal@cs.wustl.edu>

@@ -2,8 +2,7 @@
 #define SNMP_AGENT_
 #include <memory>
 /**
- *  @file    snmp_agent.h
- *
+ *  @file snmp_agent.h
  *  @author Michael R. MacFaden (mrm@cisco.com)
  */
 

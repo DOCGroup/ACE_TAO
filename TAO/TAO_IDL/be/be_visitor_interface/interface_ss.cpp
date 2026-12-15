@@ -1,8 +1,6 @@
 /**
- *  @file    interface_ss.cpp
- *
- *  Visitor generating code for Interfaces in the server skeletons file.
- *
+ *  @file interface_ss.cpp
+ *  @brief Visitor generating code for Interfaces in the server skeletons file.
  *  @author Aniruddha Gokhale
  */
 

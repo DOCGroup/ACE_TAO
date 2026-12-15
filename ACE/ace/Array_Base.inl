@@ -96,8 +96,6 @@ ACE_Array_Base<T>::operator[] (size_type index) const
   return this->array_[index];
 }
 
-// ****************************************************************
-
 template <class T> ACE_INLINE void
 ACE_Array_Iterator<T>::dump () const
 {

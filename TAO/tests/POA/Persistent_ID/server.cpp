@@ -1,8 +1,6 @@
 /**
- *  @file    server.cpp
- *
- *  In this example of using Persistent IDs.
- *
+ *  @file server.cpp
+ *  @brief In this example of using Persistent IDs.
  *  @author Irfan Pyarali
  */
 

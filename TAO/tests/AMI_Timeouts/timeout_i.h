@@ -1,8 +1,6 @@
 /**
- *  @file    timeout_i.h
- *
- *  Implements the CORBA object.
- *
+ *  @file timeout_i.h
+ *  @brief Implements the CORBA object.
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
 

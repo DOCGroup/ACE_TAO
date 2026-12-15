@@ -1,8 +1,6 @@
 /**
- *  @file    server.h
- *
- *  Ftp server to receive data
- *
+ *  @file server.h
+ *  @brief Ftp server to receive data
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
 

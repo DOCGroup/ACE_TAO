@@ -1,7 +1,7 @@
 /**
  * @file Bug_3541_Regression_Test.cpp
  *
- * Reproduces the problems reported in bug 3541:
+ * @brief Reproduces the problems reported in bug 3541:
  *   https://github.com/DOCGroup/bugzilla/issues/3541
  *
  * @author Bill Rizzi <rizzi@softserv.com>

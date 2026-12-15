@@ -1,8 +1,6 @@
 /**
- *  @file    middle_i.h
- *
- *  This class implements the Time IDL interface.
- *
+ *  @file middle_i.h
+ *  @brief This class implements the Time IDL interface.
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
 

@@ -1,8 +1,6 @@
 /**
 *  @file Locator_Repository.h
-*
-*  This class implements the Repository for the Implementation Repository.
-*
+*  @brief This class implements the Repository for the Implementation Repository.
 *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
 *  @author Priyanka Gontla <gontla_p@ociweb.com>
 */

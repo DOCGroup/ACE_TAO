@@ -1,7 +1,7 @@
 /**
- *  @file    rettype_return_cs.h
+ *  @file rettype_return_cs.h
  *
- *  Visitor for generating code for IDL operations. This generates the return
+ *  @brief Visitor for generating code for IDL operations. This generates the return
  *  statement for returning the return type variable in the client stub.
  *
  *  @author Aniruddha Gokhale
@@ -10,16 +10,12 @@
 #ifndef _BE_VISITOR_OPERATION_RETTYPE_RETURN_CS_H_
 #define _BE_VISITOR_OPERATION_RETTYPE_RETURN_CS_H_
 
-// ************************************************************
 // Operation visitor for returning the return val
-// ************************************************************
 
 /**
  * @class be_visitor_operation_rettype_return_cs
  *
- * @brief be_visitor_operation_rettype_return_cs
- *
- * This is a visitor to generate a variable declaration ofr an operation
+ * @brief This is a visitor to generate a variable declaration ofr an operation
  * return type
  */
 class be_visitor_operation_rettype_return_cs :public be_visitor_decl

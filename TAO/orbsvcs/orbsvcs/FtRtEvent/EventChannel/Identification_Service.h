@@ -1,6 +1,5 @@
 /**
- *  @file   Identification_Service.h
- *
+ *  @file Identification_Service.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
 

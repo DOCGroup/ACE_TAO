@@ -1,6 +1,5 @@
 /**
- *  @file    Receiver_QoS_Event_Handler.h
- *
+ *  @file Receiver_QoS_Event_Handler.h
  *  @author Vishal Kachroo <vishal@cs.wustl.edu>
  */
 

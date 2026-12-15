@@ -1,6 +1,5 @@
 /**
- *  @file    RB_Tree.h
- *
+ *  @file RB_Tree.h
  *  @author  Chris Gill
  */
 
@@ -611,6 +610,7 @@ public:
 
   /// Comparison operator: returns 1 if the iterators point to different positions, otherwise 0.
   bool operator!= (ACE_RB_Tree_Iterator_Base<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK> const &) const;
+  /// @}
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
@@ -656,10 +656,10 @@ protected:
   /// Move back by one element in the tree.  Returns 0 when
   /// there are no more elements in the tree, otherwise 1.
   int reverse_i ();
+  /// @}
 
   /// Dump the state of an object.
   void dump_i () const;
-  /// @}
 
   /// Reference to the ACE_RB_Tree over which we're iterating.
   ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK> const *tree_ {};
@@ -714,6 +714,7 @@ public:
   /// Move forward by one element in the tree.  Returns
   /// 0 when all elements have been seen, else 1.
   int advance ();
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;
@@ -835,6 +836,7 @@ public:
   /// Move forward by one element in the tree.  Returns
   /// 0 when all elements have been seen, else 1.
   int advance ();
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;

@@ -2,7 +2,6 @@
 #define Echo_Caller__h_
 /**
  * @file Echo_Caller.h
- *
  * @author Carlos O'Ryan <coryan@atdesk.com>
  */
 #include "TestS.h"

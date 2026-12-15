@@ -1,7 +1,7 @@
 /**
- *  @file    RB_Tree_Test.cpp
+ *  @file RB_Tree_Test.cpp
  *
- *  This is a test to verify and illustrate the use of the
+ *  @brief This is a test to verify and illustrate the use of the
  *  @c ACE_RB_Tree @c ACE_RB_Tree_Iterator and
  *  @c ACE_RB_Tree_Reverse_Iterator classes.  Two different key and
  *  item types are used in order to demonstrate specialization of

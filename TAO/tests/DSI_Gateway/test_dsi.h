@@ -1,6 +1,5 @@
 /**
- *  @file   test_dsi.h
- *
+ *  @file test_dsi.h
  *  @author Carlos O'Ryan
  */
 

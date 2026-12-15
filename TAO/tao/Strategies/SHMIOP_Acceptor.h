@@ -1,8 +1,6 @@
 /**
- *  @file   SHMIOP_Acceptor.h
- *
+ *  @file SHMIOP_Acceptor.h
  *  @brief  SHMIOP specific acceptor processing
- *
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
 

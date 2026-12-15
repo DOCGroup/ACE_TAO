@@ -1,8 +1,6 @@
 /**
- *  @file    Consumer_Signal_Handler.h
- *
- *  Definition of the Consumer_Signal_Handler class.
- *
+ *  @file Consumer_Signal_Handler.h
+ *  @brief Definition of the Consumer_Signal_Handler class.
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
 

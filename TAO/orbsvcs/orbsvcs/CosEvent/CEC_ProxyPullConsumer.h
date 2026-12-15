@@ -1,6 +1,5 @@
 /**
- *  @file   CEC_ProxyPullConsumer.h
- *
+ *  @file CEC_ProxyPullConsumer.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 

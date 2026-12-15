@@ -11,9 +11,9 @@
 #include "orbsvcs/AV/Protocol_Factory.h"
 
 /**
- *  @file    sender.h
+ *  @file sender.h
  *
- *  This application reads data from a file and sends it to a
+ *  @brief This application reads data from a file and sends it to a
  *  receiver.
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>

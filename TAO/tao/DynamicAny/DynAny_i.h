@@ -1,6 +1,5 @@
 /**
- *  @file    DynAny_i.h
- *
+ *  @file DynAny_i.h
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 #ifndef TAO_DYNANY_I_H

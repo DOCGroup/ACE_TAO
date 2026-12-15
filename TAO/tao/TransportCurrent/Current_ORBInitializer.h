@@ -1,6 +1,5 @@
 /**
- *  @file    Current_ORBInitializer.h
- *
+ *  @file Current_ORBInitializer.h
  *  @author Iliyan Jeliazkov <iliyan@ociweb.com>
  */
 

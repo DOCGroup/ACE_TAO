@@ -60,7 +60,7 @@ ACE_QtReactor::reopen_notification_pipe ()
 
       // Patch for MS Windows: close and open doesn't clear the read
       // fd_set, so reset it manually
-      this->wait_set_.rd_mask_.reset ();
+        this->wait_set_.rd_mask_.reset ();
 
       this->notify_handler_->open (this, nullptr, false);
     }

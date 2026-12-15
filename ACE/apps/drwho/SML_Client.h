@@ -1,6 +1,5 @@
 /**
- *  @file    SML_Client.h
- *
+ *  @file SML_Client.h
  *  @author Douglas C. Schmidt
  */
 

@@ -1,8 +1,6 @@
 /**
- *  @file    LifeCycle_Service_i.h
- *
- *  A Life Cycle Service for the Quoter example.
- *
+ *  @file LifeCycle_Service_i.h
+ *  @brief A Life Cycle Service for the Quoter example.
  *  @author Michael Kircher (mk1@cs.wustl.edu)
  */
 

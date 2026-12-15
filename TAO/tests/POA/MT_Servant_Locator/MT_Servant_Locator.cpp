@@ -1,7 +1,7 @@
 /**
- *  @file     MT_Servant_Locator.cpp
+ *  @file MT_Servant_Locator.cpp
  *
- *   This program tests that multiple calls to the Servant Locator
+ *   @brief This program tests that multiple calls to the Servant Locator
  *   can take place simultaneously.
  *
  *  @author  Irfan Pyarali

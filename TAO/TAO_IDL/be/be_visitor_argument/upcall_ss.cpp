@@ -1,17 +1,13 @@
 /**
- *  @file    upcall_ss.cpp
+ *  @file upcall_ss.cpp
  *
- *  Visitor that generates code that passes argument variables to the
+ *  @brief Visitor that generates code that passes argument variables to the
  *  upcall.
  *
  *  @author Aniruddha Gokhale
  */
 
 #include "argument.h"
-
-// ************************************************************************
-// visitor for passing arguments to the upcall
-// ************************************************************************
 
 be_visitor_args_upcall_ss::be_visitor_args_upcall_ss (be_visitor_context *ctx)
   : be_visitor_args (ctx)

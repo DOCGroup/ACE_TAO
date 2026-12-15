@@ -1,5 +1,3 @@
-// ****************************************************************
-
 #include "ace/OS_NS_string.h"
 #include <memory>
 
@@ -39,8 +37,6 @@ ACE_URL_Addr::hash () const
 {
   return ACE::hash_pjw (this->url_.get ());
 }
-
-// ****************************************************************
 
 ACE_INLINE ACE_HTTP_Addr&
 ACE_HTTP_Addr::operator= (const ACE_HTTP_Addr& rhs)
@@ -84,8 +80,6 @@ ACE_HTTP_Addr::get_query () const
   return this->query_.get ();
 }
 
-// ****************************************************************
-
 ACE_INLINE ACE_FTP_Addr&
 ACE_FTP_Addr::operator= (const ACE_FTP_Addr& rhs)
 {
@@ -127,8 +121,6 @@ ACE_FTP_Addr::get_inet_address () const
 {
   return ACE_INET_Addr (ACE_TEXT ("ftp"), this->hostname_.get ());
 }
-
-// ****************************************************************
 
 ACE_INLINE ACE_Mailto_Addr&
 ACE_Mailto_Addr::operator= (const ACE_Mailto_Addr& rhs)

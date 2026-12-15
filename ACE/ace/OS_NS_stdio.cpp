@@ -85,8 +85,6 @@ ace_flock_t::dump () const
 
 } /* namespace ACE_OS */
 
-/*****************************************************************************/
-
 #if defined (ACE_WIN32)
 namespace
 {

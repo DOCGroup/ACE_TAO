@@ -1,6 +1,5 @@
 /**
  * @file Client_Interceptor.h
- *
  * @author Carlos O'Ryan <coryan@atdesk.com>
  */
 #ifndef Client_Interceptor__h_

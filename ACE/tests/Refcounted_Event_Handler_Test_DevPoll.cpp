@@ -1,7 +1,7 @@
 /**
- *  @file    Refcounted_Event_Handler_Test_DevPoll.cpp
+ *  @file Refcounted_Event_Handler_Test_DevPoll.cpp
  *
- *  This is a simple test that checks the order of dispatching of
+ *  @brief This is a simple test that checks the order of dispatching of
  *  ACE Reactors.  Order should be: timeout, output, and then input.
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>

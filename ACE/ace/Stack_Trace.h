@@ -1,6 +1,5 @@
 /**
- *  @file   Stack_Trace.h
- *
+ *  @file Stack_Trace.h
  *  @author Chris Cleeland (cleeland.ociweb.com)
  */
 

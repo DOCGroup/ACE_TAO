@@ -14,9 +14,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// ******************************************************************
 // Dynamic Statistic Classes
-// ******************************************************************
 
 class EventChannels
   : public TAO_Dynamic_Statistic<TAO_MonitorEventChannelFactory>
@@ -51,9 +49,7 @@ private:
   bool active_;
 };
 
-// ******************************************************************
 // TAO_MonitorEventChannelFactory Methods
-// ******************************************************************
 
 TAO_MonitorEventChannelFactory::TAO_MonitorEventChannelFactory (
   char const *name)
@@ -409,9 +405,7 @@ TAO_MonitorEventChannelFactory::get_ecs (
   return count;
 }
 
-// ******************************************************************
 // Unbinder Helper
-// ******************************************************************
 
 TAO_MonitorEventChannelFactory::Unbinder::Unbinder (
   TAO_MonitorEventChannelFactory::Map& map,

@@ -1,7 +1,7 @@
 /**
- *  @file   Default_Endpoint_Selector_Factory.h
+ *  @file Default_Endpoint_Selector_Factory.h
  *
- * Strategies for selecting profile/endpoint from an IOR for making an
+ * @brief Strategies for selecting profile/endpoint from an IOR for making an
  * invocation.
  *
  *  @author Marina Spivak <marina@cs.wustl.edu>
@@ -26,8 +26,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // Forward references
 class TAO_Default_Endpoint_Selector;
-
-// ****************************************************************
 
 /**
  * @class TAO_Default_Endpoint_Selector_Factory

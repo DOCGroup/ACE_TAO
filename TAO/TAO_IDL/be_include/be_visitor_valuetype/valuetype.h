@@ -1,7 +1,7 @@
 /**
- *  @file    valuetype.h
+ *  @file valuetype.h
  *
- *  Concrete visitor for the Valuetype node.
+ *  @brief Concrete visitor for the Valuetype node.
  *  This one provides the generic visitor for valuetypes from which others
  *  will inherit.
  *
@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_valuetype
  *
- * @brief be_visitor_valuetype
- *
- * This is a concrete visitor for valuetype that abstracts all common tasks
+ * @brief This is a concrete visitor for valuetype that abstracts all common tasks
  */
 class be_visitor_valuetype : public be_visitor_scope
 {

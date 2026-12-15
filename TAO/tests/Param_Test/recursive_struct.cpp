@@ -1,8 +1,6 @@
 /**
- *  @file    recursive_struct.cpp
- *
- *  test structure that contains a sequence of itself
- *
+ *  @file recursive_struct.cpp
+ *  @brief test structure that contains a sequence of itself
  *  @author Aniruddha Gokhale
  *  @author Jeff Parsons
  */
@@ -12,9 +10,7 @@
 CORBA::ULong const MAX_DEPTH = 5;
 CORBA::ULong const MAX_SEQ_LENGTH = 3;
 
-// ************************************************************************
 //               Test_Recursive_Struct
-// ************************************************************************
 
 Test_Recursive_Struct::Test_Recursive_Struct ()
   : opname_ ("test_recursive_struct")

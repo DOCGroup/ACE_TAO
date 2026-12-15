@@ -37,7 +37,6 @@ TAO::Less_Than_ObjectKey::operator () (TAO::ObjectKey const &lhs,
   return result;
 }
 
-/********************************************************/
 TAO::ObjectKey_Table::~ObjectKey_Table ()
 {
   this->table_.close ();

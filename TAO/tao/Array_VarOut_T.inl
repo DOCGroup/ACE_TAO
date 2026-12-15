@@ -93,8 +93,6 @@ TAO_Array_Var_Base_T<T,T_slice,TAG>::ptr () const
   return this->ptr_;
 }
 
-// *************************************************************
-
 template<typename T, typename T_slice, typename TAG>
 ACE_INLINE
 TAO_FixedArray_Var_T<T,T_slice,TAG>::TAO_FixedArray_Var_T ()
@@ -120,8 +118,6 @@ TAO_FixedArray_Var_T<T,T_slice,TAG>::out ()
 {
   return this->ptr_;
 }
-
-// *************************************************************
 
 template<typename T, typename T_slice, typename TAG>
 ACE_INLINE
@@ -157,8 +153,6 @@ TAO_VarArray_Var_T<T,T_slice,TAG>::out ()
   this->ptr_ = nullptr;
   return this->ptr_;
 }
-
-// *************************************************************
 
 template<typename T, typename T_var, typename T_slice, typename TAG>
 ACE_INLINE
@@ -225,8 +219,6 @@ TAO_Array_Out_T<T,T_var,T_slice,TAG>::ptr ()
 {
   return this->ptr_;
 }
-
-// *************************************************************
 
 template<typename T, typename T_slice, typename TAG>
 ACE_INLINE

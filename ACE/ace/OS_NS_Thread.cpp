@@ -44,8 +44,6 @@ ACE_MUTEX_LOCK_CLEANUP_ADAPTER_NAME (void *args)
       ::_beginthreadex (STACK, STACKSIZE, (ACE_WIN32THRFUNC_T) ENTRY_POINT, ARGS, FLAGS, (unsigned int *) THR_ID)
 #endif /* defined (__IBMCPP__) && (__IBMCPP__ >= 400) */
 
-/*****************************************************************************/
-
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 void
@@ -70,8 +68,6 @@ ACE_Thread_ID::to_string (char *thr_string, size_t thr_string_len) const
 
 #endif /* ACE_WIN32 */
 }
-
-/*****************************************************************************/
 
 #if defined (ACE_WIN32) || defined (ACE_HAS_TSS_EMULATION)
 
@@ -341,8 +337,6 @@ ACE_TSS_Emulation::tss_close ()
 
 #endif /* WIN32 || ACE_HAS_TSS_EMULATION */
 
-/*****************************************************************************/
-
 #if defined (ACE_WIN32) || defined (ACE_HAS_TSS_EMULATION)
 
 // Moved class ACE_TSS_Ref declaration to OS.h so it can be visible to
@@ -577,7 +571,6 @@ private:
 ACE_ALLOC_HOOK_DEFINE (ACE_TSS_Cleanup);
 ACE_ALLOC_HOOK_DEFINE (ACE_TSS_Keys);
 
-/*****************************************************************************/
 /**
  * @class TSS_Cleanup_Instance
  * @brief A class to manage an instance pointer to ACE_TSS_Cleanup.
@@ -1056,8 +1049,6 @@ ACE_TSS_Cleanup::tss_keys ()
 
 #endif /* ACE_WIN32 || ACE_HAS_TSS_EMULATION */
 
-/*****************************************************************************/
-
 // This is necessary to deal with POSIX pthreads insanity.  This
 // guarantees that we've got a "zero'd" thread id even when
 // ACE_thread_t, ACE_hthread_t, and ACE_thread_key_t are implemented
@@ -1071,8 +1062,6 @@ ACE_hthread_t ACE_OS::NULL_hthread;
 #else  /* ! ACE_HAS_TSS_EMULATION */
   ACE_thread_key_t ACE_OS::NULL_key;
 #endif /* ! ACE_HAS_TSS_EMULATION */
-
-/*****************************************************************************/
 
 void
 ACE_OS::cleanup_tss (const u_int main_thread)
@@ -1115,9 +1104,7 @@ ACE_OS::cleanup_tss (const u_int main_thread)
     }
 }
 
-/*****************************************************************************/
 // CONDITIONS BEGIN
-/*****************************************************************************/
 
 #if defined (ACE_LACKS_COND_T)
 int
@@ -1907,13 +1894,9 @@ ACE_OS::cond_wait (ACE_cond_t *cv,
 }
 # endif /* ACE_HAS_WTHREADS */
 
-/*****************************************************************************/
 // CONDITIONS END
-/*****************************************************************************/
 
-/*****************************************************************************/
 // MUTEXES BEGIN
-/*****************************************************************************/
 
 int
 ACE_OS::mutex_init (ACE_mutex_t *m,
@@ -2514,13 +2497,9 @@ ACE_OS::mutex_lock_cleanup (void *mutex)
 #endif /* ACE_HAS_THREADS */
 }
 
-/*****************************************************************************/
 // MUTEXES END
-/*****************************************************************************/
 
-/*****************************************************************************/
 // EVENTS BEGIN
-/*****************************************************************************/
 
 #ifndef ACE_WIN32
 
@@ -3227,9 +3206,7 @@ ACE_OS::event_timedwait (ACE_event_t *event,
 #endif /* ACE_WIN32 */
 }
 
-/*****************************************************************************/
 // EVENTS END
-/*****************************************************************************/
 
 int
 ACE_OS::lwp_getparams (ACE_Sched_Params &sched_params)

@@ -245,7 +245,6 @@ FE_InterfaceHeader::compile_one_inheritance (AST_Type *i)
     }
 }
 
-// Compute the list of top-level interfaces this one inherits from.
 void
 FE_InterfaceHeader::compile_inheritance (UTL_NameList *ifaces,
                                          bool for_valuetype)

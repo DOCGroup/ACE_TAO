@@ -1,6 +1,5 @@
 /**
- *  @file   Progress_i.h
- *
+ *  @file Progress_i.h
  *  @author Carlos O'Ryan
  */
 

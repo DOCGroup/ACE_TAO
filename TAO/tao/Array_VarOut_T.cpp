@@ -41,8 +41,6 @@ TAO_FixedArray_Var_T<T,T_slice,TAG>::operator= (
   return *this;
 }
 
-// *************************************************************
-
 template<typename T, typename T_slice, typename TAG>
 TAO_VarArray_Var_T<T,T_slice,TAG> &
 TAO_VarArray_Var_T<T,T_slice,TAG>::operator= (T_slice * p)
@@ -73,8 +71,6 @@ TAO_VarArray_Var_T<T,T_slice,TAG>::operator= (
 
   return *this;
 }
-
-// *************************************************************
 
 template<typename T, typename T_slice, typename TAG>
 void

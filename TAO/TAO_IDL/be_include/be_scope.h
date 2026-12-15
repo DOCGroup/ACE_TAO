@@ -1,8 +1,6 @@
 /**
- *  @file    be_scope.h
- *
- *  Extension of the UTL_Scope CFE class
- *
+ *  @file be_scope.h
+ *  @brief Extension of the UTL_Scope CFE class
  *  @author Copyright 1994-1995 by Sun Microsystems Int.
  *  @author and Aniruddha Gokhale
  */
@@ -20,9 +18,7 @@ class UTL_ExceptList;
 /**
  * @class be_scope
  *
- * @brief be_scope
- *
- * The back end extension of the UTL_Scope class
+ * @brief The back end extension of the UTL_Scope class
  */
 class be_scope : public virtual UTL_Scope
 {

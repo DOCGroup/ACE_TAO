@@ -1,10 +1,9 @@
 /**
  *  @file EC_Lifetime_Utils.h
- *
  *  @author Jody Hagins (jody@atdesk.com)
  *  @author Marina Spivak (marina@atdesk.com)
  *
- *  This file is a temporary place for general CORBA application
+ *  @brief This file is a temporary place for general CORBA application
  *  utility classes.  These classes will be moved out from the EC
  *  library and into TAO or will be replaced by other TAO classes with
  *  similar functionality.
@@ -97,8 +96,6 @@ private:
   bool deactivate_ {};
 };
 
-//***************************************************************************
-
 /**
  * @class TAO_EC_Deactivated_Object
  *
@@ -132,8 +129,6 @@ protected:
   TAO_EC_Object_Deactivator deactivator_;
 };
 
-//***************************************************************************
-
 /**
  * @class TAO_EC_ORB_Holder
  *
@@ -165,8 +160,6 @@ private:
   /// ORB to be destroyed.
   CORBA::ORB_var orb_;
 };
-
-//***************************************************************************
 
 /**
  * @class TAO_EC_Event_Channel_Holder

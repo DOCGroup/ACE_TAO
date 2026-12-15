@@ -1,6 +1,5 @@
 /**
  *  @file RT_StructuredProxyPushSupplier.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 

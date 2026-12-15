@@ -59,8 +59,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-// ****************************************************************
-
 class Svc_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_SYNCH>
 {
 public:
@@ -145,8 +143,6 @@ Svc_Handler::handle_close(ACE_HANDLE h, ACE_Reactor_Mask m)
   return r;
 }
 
-// ****************************************************************
-
 Task::Task(ACE_TCHAR const * endpoint)
   : endpoint_ (endpoint)
   , reactor_ (new ACE_TP_Reactor)
@@ -167,8 +163,6 @@ Task::svc()
   (void) reactor_.run_reactor_event_loop();
   return 0;
 }
-
-// ****************************************************************
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

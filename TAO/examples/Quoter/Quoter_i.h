@@ -1,6 +1,5 @@
 /**
- *  @file    Quoter_i.h
- *
+ *  @file Quoter_i.h
  *  @author Darrell Brunsch <brunsch@uci.edu>
  */
 

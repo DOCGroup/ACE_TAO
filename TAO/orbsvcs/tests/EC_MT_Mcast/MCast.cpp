@@ -360,8 +360,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-// ****************************************************************
-
 static int
 parse_args (int argc, ACE_TCHAR *argv[], ACE_TString& udp_mcast_address)
 {

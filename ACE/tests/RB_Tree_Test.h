@@ -1,7 +1,7 @@
 /**
- *  @file    RB_Tree_Test.h
+ *  @file RB_Tree_Test.h
  *
- *  Header file for a test to verify and illustrate the use of the
+ *  @brief Header file for a test to verify and illustrate the use of the
  *  ACE_RB_Tree ACE_RB_Tree_Iterator, and
  *  ACE_RB_Tree_Reverse_Iterator classes.
  *  iterator over each.

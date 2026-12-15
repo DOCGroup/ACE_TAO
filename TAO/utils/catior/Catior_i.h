@@ -2,10 +2,8 @@
 #define CATIOR_I_H
 
 /**
- *  @file    Catior_i.h
- *
- *  Reads stringified IORs and outputs the encoded information.
- *
+ *  @file Catior_i.h
+ *  @brief Reads stringified IORs and outputs the encoded information.
  *  @author   Jeff Hopper <jrhopper@cts.com>   SCIOP and Tagged component modifications by:   Jason Cohen
  *  @author Lockheed Martin ATL <jcohen@atl.lmco.com>   Split into a separate library by:   Chad Elliott <elliott_c@ociweb.com>
  */

@@ -116,12 +116,12 @@ CORBA::Boolean Messenger_i::send_message (char const *user_name,
     {
       CosNotification::StructuredEvent event {};
 
-      event.header.fixed_header.event_type.domain_name =
-        CORBA::string_dup ("OCI_TAO");
-      event.header.fixed_header.event_type.type_name =
-        CORBA::string_dup ("examples");
-      event.header.fixed_header.event_name =
-        CORBA::string_dup ("myevent");
+    event.header.fixed_header.event_type.domain_name =
+      CORBA::string_dup ("OCI_TAO");
+    event.header.fixed_header.event_type.type_name =
+      CORBA::string_dup ("examples");
+    event.header.fixed_header.event_name =
+      CORBA::string_dup ("myevent");
 
       event.filterable_data.length (3);
       event.filterable_data[0].name = CORBA::string_dup ("From");

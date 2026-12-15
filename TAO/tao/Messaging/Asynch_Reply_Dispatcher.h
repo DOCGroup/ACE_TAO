@@ -1,6 +1,5 @@
 /**
- *  @file    Asynch_Reply_Dispatcher.h
- *
+ *  @file Asynch_Reply_Dispatcher.h
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */

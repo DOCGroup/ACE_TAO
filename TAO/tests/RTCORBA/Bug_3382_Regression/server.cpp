@@ -80,8 +80,6 @@ Test_i::shutdown ()
   this->orb_->shutdown (false);
 }
 
-//*************************************************************************
-
 /// Parses command-line arguments.
 int
 parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)

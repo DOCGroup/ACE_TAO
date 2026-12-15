@@ -1,6 +1,5 @@
 /**
- *  @file   Connect.h
- *
+ *  @file Connect.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 
@@ -81,8 +80,6 @@ private:
   Order order_ {Order::consumers};
 };
 
-// ****************************************************************
-
 class ECC_Consumer : public EC_Consumer
 {
 public:
@@ -105,8 +102,6 @@ public:
 private:
   ACE_Throughput_Stats connect_time_;
 };
-
-// ****************************************************************
 
 class ECC_Supplier : public EC_Supplier
 {

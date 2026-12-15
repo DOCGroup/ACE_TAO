@@ -607,8 +607,6 @@ ACE_Service_Config::~ACE_Service_Config ()
   ACE_TRACE ("ACE_Service_Config::~ACE_Service_Config");
 }
 
-// ************************************************************
-
 /* static */
 int
 ACE_Service_Config::reconfig_occurred ()

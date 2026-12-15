@@ -1,8 +1,6 @@
 /**
- *  @file    global.h
- *
- *  Here are all the declarations that are needed throughout the program.
- *
+ *  @file global.h
+ *  @brief Here are all the declarations that are needed throughout the program.
  *  @author Douglas C. Schmidt
  */
 

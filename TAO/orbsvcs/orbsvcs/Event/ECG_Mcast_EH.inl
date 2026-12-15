@@ -55,6 +55,4 @@ Observer_Disconnect_Command::execute ()
   release_ec->remove_observer (this->handle_);
 }
 
-//***************************************************************************
-
 TAO_END_VERSIONED_NAMESPACE_DECL

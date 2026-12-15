@@ -23,8 +23,6 @@ ACE_TIMEPROBE_EVENT_DESCRIPTIONS (TAO_Operation_Table_Timeprobe_Description,
 
 #endif /* ACE_ENABLE_TIMEPROBES */
 
-/***************************************************************/
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 int

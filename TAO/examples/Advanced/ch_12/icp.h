@@ -1,6 +1,5 @@
 /**
- *  @file    icp.h
- *
+ *  @file icp.h
  *  @author Source code used in TAO has been modified and adapted from thecode provided in the book
  *  @author "Advanced CORBA Programming with C++"by Michi Henning and Steve Vinoski. Copyright1999. Addison-Wesley
  *  @author Reading

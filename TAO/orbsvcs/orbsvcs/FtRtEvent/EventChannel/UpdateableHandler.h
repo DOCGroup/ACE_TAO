@@ -1,6 +1,5 @@
 /**
- *  @file   UpdateableHandler.h
- *
+ *  @file UpdateableHandler.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
 

@@ -1,6 +1,5 @@
 /**
- *  @file    PMC_Usr.h
- *
+ *  @file PMC_Usr.h
  *  @author Douglas C. Schmidt
  */
 

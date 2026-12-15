@@ -1,6 +1,5 @@
 /**
- * @file  PG_Group_Factory.h
- *
+ * @file PG_Group_Factory.h
  * @author Dale Wilson <wilson_d@ociweb.com>
  * @author Byron Harris <harrisb@ociweb.com>
  */

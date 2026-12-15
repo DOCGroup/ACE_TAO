@@ -1,11 +1,10 @@
 /**
- *  @file   config-macros.h
- *
+ *  @file config-macros.h
  *  @author Doug Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Jesper S. M|ller<stophph@diku.dk>
  *  @author and a cast of thousands...
  *
- *  This file contains the contents of the old config-lite.h header
+ *  @brief This file contains the contents of the old config-lite.h header
  *  without C++ code (except for C++ code in macros).  Specifically,
  *  only macros or C language constructs are found in this header.
  *  Allows configuration values and macros to be used by some C

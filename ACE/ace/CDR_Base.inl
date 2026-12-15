@@ -614,5 +614,3 @@ operator!= (ACE_CDR::Fixed const &lhs, ACE_CDR::Fixed const &rhs)
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL
-
-// ****************************************************************

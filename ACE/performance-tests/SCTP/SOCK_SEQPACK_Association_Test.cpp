@@ -1,7 +1,7 @@
 /**
- *  @file    SOCK_SEQPACK_Association_Test.cpp
+ *  @file SOCK_SEQPACK_Association_Test.cpp
  *
- * Tests the methods get_local_addrs and get_remote_addrs of class
+ * @brief Tests the methods get_local_addrs and get_remote_addrs of class
  * ACE_SOCK_SEQPACK_Association.
  *
  * This is not an automated "one-button" test.  Rather, it prints

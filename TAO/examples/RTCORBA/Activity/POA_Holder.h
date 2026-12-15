@@ -1,8 +1,6 @@
 /**
  *  @file POA_Holder.h
- *
- *  A helper to hold options for creating a POA.
- *
+ *  @brief A helper to hold options for creating a POA.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
 #ifndef POA_HOLDER_H

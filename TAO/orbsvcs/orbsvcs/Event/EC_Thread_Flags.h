@@ -1,9 +1,7 @@
 /**
- *  @file   EC_Thread_Flags.h
- *
+ *  @file EC_Thread_Flags.h
  *  @author Chris Cleeland <cleeland@ociweb.com>
- *
- *  Encapsulate flags that can be used for creating threads.
+ *  @brief Encapsulate flags that can be used for creating threads.
  */
 
 #ifndef TAO_EC_THREAD_FLAGS_H

@@ -1,6 +1,5 @@
 /**
- *  @file   IIOP_Connection_Handler.h
- *
+ *  @file IIOP_Connection_Handler.h
  *  @author Originally by Chris Cleeland as IIOP_Connect.h
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
@@ -37,8 +36,6 @@ namespace IIOP
 {
   class ListenPointList;
 }
-
-// ****************************************************************
 
 /**
  * @class TAO_IIOP_Connection_Handler

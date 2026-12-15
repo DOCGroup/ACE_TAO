@@ -380,8 +380,6 @@ IdAssignment::run_test()
   ACE_NEW (supplier_admin_id,
            CosNotifyChannelAdmin::AdminID [this->supplier_admin_count_]);
 
-  // *******************************************************************
-
   int i;
 
   for (i = 0; i < this->iter_; ++i)
@@ -431,7 +429,6 @@ IdAssignment::run_test()
 
     } // for
 
-  //******************************************************************************
   // Repeat, but this time destroy the admins explicity.
   for (i = 0; i < this->iter_; ++i)
     {
@@ -490,7 +487,6 @@ IdAssignment::run_test()
 
     } // for
 
-  //********************************************************************************
 }
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])

@@ -1,7 +1,7 @@
 /**
- *  @file    client.cpp
+ *  @file client.cpp
  *
- *  This file contains the implementation of the client-side of the
+ *  @brief This file contains the implementation of the client-side of the
  *  Param_Test application.
  *
  *  @author   Aniruddha Gokhale

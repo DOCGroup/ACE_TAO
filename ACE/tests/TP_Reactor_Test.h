@@ -1,8 +1,6 @@
 /**
- *  @file    TP_Reactor_Test.h
- *
- *  Define class needed for generating templates.
- *
+ *  @file TP_Reactor_Test.h
+ *  @brief Define class needed for generating templates.
  *  @author Alexander Libman <alibman@ihug.com.au>
  *  @author <alexl@rumblgroup.com>
  */
@@ -22,9 +20,7 @@
 const  size_t MAX_SENDERS = 1000;
 const  size_t MAX_RECEIVERS = 1000;
 
-// *************************************************************
 //   Receiver and Acceptor
-// *************************************************************
 // forward declaration
 class Acceptor;
 
@@ -65,8 +61,6 @@ private:
   long total_r_;
 };
 
-// *************************************************************
-
 class Acceptor : public ACE_Acceptor<Receiver,ACE_SOCK_ACCEPTOR>
 {
  friend class Receiver;
@@ -99,9 +93,7 @@ private:
   void on_delete_receiver (Receiver & rcvr);
 };
 
-// *******************************************
 //   Sender
-// *******************************************
 
 class Connector;
 
@@ -145,8 +137,6 @@ private:
   long total_w_;
   long total_r_;
 };
-
-// *************************************************************
 
 class Connector: public ACE_Connector<Sender,ACE_SOCK_CONNECTOR>
 {

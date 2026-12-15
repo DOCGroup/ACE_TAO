@@ -1,8 +1,6 @@
 /**
  * @file Integer_Truncate_Test.cpp
- *
- * Test @c ACE_Utils::truncate_cast<> function template.
- *
+ * @brief Test @c ACE_Utils::truncate_cast<> function template.
  * @author Ossama Othman <ossama_othman at symantec dot com>
  */
 

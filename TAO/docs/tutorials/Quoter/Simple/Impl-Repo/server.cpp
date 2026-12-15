@@ -1,7 +1,7 @@
 /**
- *  @file     server.cpp
+ *  @file server.cpp
  *
- *   In this example,
+ *   @brief In this example,
  *      - Example showing the working of implementation repository.
  *
  *  @author  Priyanka Gontla

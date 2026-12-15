@@ -25,8 +25,6 @@ TAO_EC_RTCORBA_Factory::fini ()
   return this->body_->fini ();
 }
 
-// ****************************************************************
-
 TAO_EC_Dispatching*
 TAO_EC_RTCORBA_Factory::create_dispatching (TAO_EC_Event_Channel_Base *)
 {

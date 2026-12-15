@@ -1,6 +1,5 @@
 /**
  *  @file StructuredEvent.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 #ifndef TAO_Notify_STRUCTUREDEVENT_H
@@ -81,8 +80,6 @@ protected:
   /// Our type.
   TAO_Notify_EventType const type_;
 };
-
-/*****************************************************************************/
 
 /**
  * @class TAO_Notify_StructuredEvent

@@ -1,6 +1,5 @@
 /**
- *  @file   miop_resource.h
- *
+ *  @file miop_resource.h
  *  @author Vladimir Zykov <vz@prismtech.com>
  */
 

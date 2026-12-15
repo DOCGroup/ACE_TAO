@@ -190,8 +190,6 @@ EC_Supplier::accumulate (ACE_Throughput_Stats& stats) const
   stats.accumulate (this->throughput_);
 }
 
-// ****************************************************************
-
 EC_Supplier_Task::EC_Supplier_Task (EC_Supplier* supplier,
                                     EC_Driver* driver,
                                     void* cookie,

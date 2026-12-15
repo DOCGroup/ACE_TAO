@@ -1,6 +1,5 @@
 /**
- *  @file    Vector_Argument_T.h
- *
+ *  @file Vector_Argument_T.h
  *  @author Jeff Parsons
  */
 

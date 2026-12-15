@@ -1,6 +1,5 @@
 /**
- *  @file    Dump_T.h
- *
+ *  @file Dump_T.h
  *  @author Doug Schmidt
  */
 

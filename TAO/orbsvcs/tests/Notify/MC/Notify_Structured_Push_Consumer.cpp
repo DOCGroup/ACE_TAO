@@ -6,6 +6,8 @@
 
 #include <cstdio>
 
+// Subroutine Section
+
 Notify_Structured_Push_Consumer::Notify_Structured_Push_Consumer (
   char const* name,
   unsigned int expected,

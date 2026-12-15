@@ -1,7 +1,7 @@
 /**
- *  @file    component.h
+ *  @file component.h
  *
- *  Concrete visitor for components
+ *  @brief Concrete visitor for components
  *  This one provides the generic visitor for the be_component node.
  *
  *  @author Jeff Parsons
@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_component
  *
- * @brief be_visitor_component
- *
- * This is a concrete visitor for component
+ * @brief This is a concrete visitor for component
  * that abstracts all common tasks.
  */
 class be_visitor_component : public be_visitor_interface

@@ -1,6 +1,5 @@
 /**
- *  @file    Time_Value_T.h
- *
+ *  @file Time_Value_T.h
  *  @author Martin Corino <mcorino@remedy.nl>
  */
 

@@ -15,7 +15,7 @@ public:
   Test_i &operator= (Test_i const &) = delete;
   Test_i &operator= (Test_i &&) = delete;
 
-  ~Test_i () override;
+   ~Test_i () override;
 
   CORBA::Long try_and_create_POA () override;
 

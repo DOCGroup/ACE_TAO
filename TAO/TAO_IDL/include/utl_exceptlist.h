@@ -80,15 +80,15 @@ public:
   UTL_ExceptList (AST_Type *s,
                   UTL_ExceptList *cdr);
 
-  // Get list item.
+  /// Get list item.
   AST_Type *head ();
   AST_Type const *head () const;
 
   // Cleanup.
   void destroy () override;
 
-  // Copies the UTL_ExceptList pointers but not the
-  // contained AST_Exceptions.
+  /// Copies the UTL_ExceptList pointers but not the
+  /// contained AST_Exceptions.
   UTL_ExceptList *copy () override;
 
 private:

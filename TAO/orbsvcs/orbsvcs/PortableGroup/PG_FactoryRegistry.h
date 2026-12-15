@@ -1,7 +1,7 @@
 /**
- *  @file    PG_FactoryRegistry.h
+ *  @file PG_FactoryRegistry.h
  *
- *  This file declares the implementation of PortableGroup::FactoryRegistry.
+ *  @brief This file declares the implementation of PortableGroup::FactoryRegistry.
  *  Eventually this should be folded into the Fault Tolerance ReplicationManager
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>
@@ -121,8 +121,6 @@ namespace TAO
      * Duplicated by the call so it may (and probably should) be assigned to a _var..
      */
     ::PortableGroup::FactoryRegistry_ptr reference ();
-
-    /// @}
 
     /// Override the servant base reference-counting method.
     void _remove_ref () override;

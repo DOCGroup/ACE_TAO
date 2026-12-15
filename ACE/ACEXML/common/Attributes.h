@@ -1,6 +1,5 @@
 /**
- *  @file    Attributes.h
- *
+ *  @file Attributes.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
 

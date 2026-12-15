@@ -1,8 +1,6 @@
 /**
- *  @file    Factory_Finder_i.h
- *
- *  Factory Finder Implementation for the Quoter example
- *
+ *  @file Factory_Finder_i.h
+ *  @brief Factory Finder Implementation for the Quoter example
  *  @author Michael Kircher (mk1@cs.wustl.edu)
  */
 

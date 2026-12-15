@@ -1,7 +1,7 @@
 /**
- *  @file    main_thread.cpp
+ *  @file main_thread.cpp
  *
- *    Implements an threaded timer queue.
+ *    @brief Implements an threaded timer queue.
  *    This code exercises the Timer_Queue_Test_Driver class using
  *    threads.
  *

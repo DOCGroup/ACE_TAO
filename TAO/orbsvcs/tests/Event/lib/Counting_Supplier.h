@@ -1,6 +1,5 @@
 /**
- *  @file   Counting_Supplier.h
- *
+ *  @file Counting_Supplier.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 

@@ -1,6 +1,5 @@
 /**
- *  @file    MEM_Addr.h
- *
+ *  @file MEM_Addr.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
 

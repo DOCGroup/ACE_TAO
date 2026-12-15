@@ -288,8 +288,6 @@ TAO_ECG_Mcast_EH::add_new_subscriptions (Address_Set& multicast_addresses)
     }
 }
 
-// ****************************************************************
-
 TAO_ECG_Mcast_EH::Observer::Observer (TAO_ECG_Mcast_EH* eh)
   :  eh_ (eh)
 {

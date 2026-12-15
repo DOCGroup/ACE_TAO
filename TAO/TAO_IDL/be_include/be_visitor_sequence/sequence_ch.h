@@ -1,7 +1,7 @@
 /**
- *  @file    sequence_ch.h
+ *  @file sequence_ch.h
  *
- *  Concrete visitor for the Sequence class
+ *  @brief Concrete visitor for the Sequence class
  *  This one provides code generation for the Sequence node in the client
  *  header.
  *
@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_sequence_ch
  *
- * @brief be_visitor_sequence_ch
- *
- * This is a concrete visitor to generate the client header for
+ * @brief This is a concrete visitor to generate the client header for
  * sequences
  */
 class be_visitor_sequence_ch : public be_visitor_decl

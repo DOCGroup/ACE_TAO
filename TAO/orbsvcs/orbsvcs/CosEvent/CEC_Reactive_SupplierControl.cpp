@@ -356,8 +356,6 @@ TAO_CEC_Reactive_SupplierControl::system_exception (
     }
 }
 
-// ****************************************************************
-
 TAO_CEC_SupplierControl_Adapter::TAO_CEC_SupplierControl_Adapter (
       TAO_CEC_Reactive_SupplierControl *adaptee)
   :  adaptee_ (adaptee)
@@ -372,8 +370,6 @@ TAO_CEC_SupplierControl_Adapter::handle_timeout (
   this->adaptee_->handle_timeout (tv, arg);
   return 0;
 }
-
-// ****************************************************************
 
 void
 TAO_CEC_Ping_Push_Supplier::work (TAO_CEC_ProxyPushConsumer *consumer)
@@ -404,8 +400,6 @@ TAO_CEC_Ping_Push_Supplier::work (TAO_CEC_ProxyPushConsumer *consumer)
       // Ignore all exceptions
     }
 }
-
-// ****************************************************************
 
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
 void
@@ -438,8 +432,6 @@ TAO_CEC_Ping_Typed_Push_Supplier::work (TAO_CEC_TypedProxyPushConsumer *consumer
     }
 }
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
-
-// ****************************************************************
 
 void
 TAO_CEC_Ping_Pull_Supplier::work (TAO_CEC_ProxyPullConsumer *consumer)

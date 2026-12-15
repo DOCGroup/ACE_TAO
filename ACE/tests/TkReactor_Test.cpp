@@ -1,7 +1,7 @@
 /**
- *  @file    TkReactor_Test.cpp
+ *  @file TkReactor_Test.cpp
  *
- *    This is a simple test that illustrates the possibility to integrate
+ *    @brief This is a simple test that illustrates the possibility to integrate
  *    ACE to the Tk Main Loop. This program uses ACE_TkReactor class to
  *    schedule three additional event sources:
  *    1. Events from button "Stop Test" (registed with Tk_CreateEventHandler)

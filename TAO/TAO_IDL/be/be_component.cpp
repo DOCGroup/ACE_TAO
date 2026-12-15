@@ -1,7 +1,7 @@
 /**
- *  @file    be_component.cpp
+ *  @file be_component.cpp
  *
- *  Extension of class AST_Component that provides additional means for C++
+ *  @brief Extension of class AST_Component that provides additional means for C++
  *  mapping of an interface.
  *
  *  @author Jeff Parsons

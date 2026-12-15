@@ -1,8 +1,6 @@
 /**
- *  @file   except.h
- *
- * Tests system and user exceptions
- *
+ *  @file except.h
+ * @brief Tests system and user exceptions
  *  @author Carlos O'Ryan
  */
 

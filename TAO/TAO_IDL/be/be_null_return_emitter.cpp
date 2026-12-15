@@ -1,7 +1,7 @@
 /**
- *  @file    be_null_return_emitter.cpp
+ *  @file be_null_return_emitter.cpp
  *
- *  Emits 'return x;' for all CORBA types and ACE-supported
+ *  @brief Emits 'return x;' for all CORBA types and ACE-supported
  *  platforms.
  *
  *  @author Jeff Parsons

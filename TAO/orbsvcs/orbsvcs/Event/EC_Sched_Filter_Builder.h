@@ -1,6 +1,5 @@
 /**
- *  @file   EC_Sched_Filter_Builder.h
- *
+ *  @file EC_Sched_Filter_Builder.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and

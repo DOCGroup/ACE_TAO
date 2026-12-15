@@ -1,8 +1,6 @@
 /**
- *  @file    os_tgmath.h
- *
- *  type-generic macros
- *
+ *  @file os_tgmath.h
+ *  @brief type-generic macros
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

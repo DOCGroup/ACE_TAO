@@ -1,8 +1,6 @@
 /**
  * @file
- *
  * @brief Unit test for unbounded sequences of arrays.
- *
  * @author Carlos O'Ryan
  */
 

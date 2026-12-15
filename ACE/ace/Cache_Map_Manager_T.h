@@ -1,6 +1,5 @@
 /**
- *  @file    Cache_Map_Manager_T.h
- *
+ *  @file Cache_Map_Manager_T.h
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
 
@@ -253,6 +252,7 @@ public:
   /// @}
 
   using CACHE_VALUE = std::pair <VALUE, ATTRIBUTES>;
+  /// @}
 
   /// @name Initialization and termination methods
   /// @{
@@ -267,6 +267,9 @@ public:
                           CACHING_STRATEGY, ATTRIBUTES> &operator=
       (ACE_Cache_Map_Iterator<KEY, VALUE, IMPLEMENTATION,
                               CACHING_STRATEGY, ATTRIBUTES> const &rhs);
+
+  /// @name Iteration methods
+  /// @{
 
   /// @name Iteration methods
   /// @{
@@ -333,6 +336,7 @@ public:
   /// @}
 
   using CACHE_VALUE = std::pair <VALUE, ATTRIBUTES>;
+  /// @}
 
   /// @name Initialization and termination methods
   /// @{
@@ -347,6 +351,9 @@ public:
                                   CACHING_STRATEGY, ATTRIBUTES> &operator=
      (ACE_Cache_Map_Reverse_Iterator<KEY, VALUE, REVERSE_IMPLEMENTATION,
                                      CACHING_STRATEGY, ATTRIBUTES> const &rhs);
+
+  /// @name Iteration methods
+  /// @{
 
   /// @name Iteration methods
   /// @{

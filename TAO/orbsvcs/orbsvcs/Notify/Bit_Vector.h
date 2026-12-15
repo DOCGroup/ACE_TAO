@@ -1,8 +1,6 @@
 /**
- *  @file    Bit_Vector.h
- *
- *  This is a basic bit vector class.
- *
+ *  @file Bit_Vector.h
+ *  @brief This is a basic bit vector class.
  *  @author Jonathan Pollack <pollack_j@ociweb.com>
  */
 

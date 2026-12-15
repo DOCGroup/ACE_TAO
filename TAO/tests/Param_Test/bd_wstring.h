@@ -1,8 +1,6 @@
 /**
- *  @file    bd_wstring.h
- *
- *   Tests bounded wide string
- *
+ *  @file bd_wstring.h
+ *   @brief Tests bounded wide string
  *  @author   Jeff Parsons
  */
 

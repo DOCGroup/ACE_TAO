@@ -1,7 +1,7 @@
 /**
- *  @file    servant_svs.cpp
+ *  @file servant_svs.cpp
  *
- *  Visitor generating code for a servant class in the
+ *  @brief Visitor generating code for a servant class in the
  *  servant source file.
  *
  *  @author Jeff Parsons

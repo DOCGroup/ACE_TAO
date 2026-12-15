@@ -1,23 +1,18 @@
 /**
- *  @file    structure_ch.cpp
- *
- *  Visitor generating code for Structure in the client header.
- *
+ *  @file structure_ch.cpp
+ *  @brief Visitor generating code for Structure in the client header.
  *  @author Aniruddha Gokhale
  */
 
 #include "structure.h"
 
-// ******************************************************
 // for client header
-// ******************************************************
 
 be_visitor_structure_ch::be_visitor_structure_ch (be_visitor_context *ctx)
   : be_visitor_structure (ctx)
 {
 }
 
-// Visit the Structure node and its scope.
 int be_visitor_structure_ch::visit_structure (be_structure *node)
 {
   if (node->cli_hdr_gen () || node->imported ())

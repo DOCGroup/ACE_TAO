@@ -1,6 +1,5 @@
 /**
- *  @file   Observer.h
- *
+ *  @file Observer.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 

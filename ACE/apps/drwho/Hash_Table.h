@@ -1,6 +1,5 @@
 /**
- *  @file    Hash_Table.h
- *
+ *  @file Hash_Table.h
  *  @author Douglas C. Schmidt
  */
 

@@ -1,6 +1,5 @@
 /**
- *  @file   ESF_Copy_On_Write.h
- *
+ *  @file ESF_Copy_On_Write.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  *  http://doc.ece.uci.edu/~coryan/EC/index.html
@@ -44,8 +43,6 @@ private:
   CORBA::ULong refcount_;
 };
 
-// ****************************************************************
-
 /**
  * @class TAO_ESF_Copy_On_Write_Read_Guard
  *
@@ -75,8 +72,6 @@ public:
 private:
   ACE_LOCK &mutex;
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_ESF_Copy_On_Write_Write_Guard
@@ -114,8 +109,6 @@ private:
   bool &writing_flag;
   Collection *&collection;
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_ESF_Copy_On_Write

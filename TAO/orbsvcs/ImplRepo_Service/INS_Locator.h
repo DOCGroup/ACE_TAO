@@ -1,8 +1,6 @@
 /**
- *  @file   INS_Locator.h
- *
+ *  @file INS_Locator.h
  *  @brief  This class implements the ImR's INS Locator class
- *
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
 

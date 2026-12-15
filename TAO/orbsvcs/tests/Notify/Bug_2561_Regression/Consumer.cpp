@@ -1,6 +1,4 @@
-// ******************************************************************
 // Include Section
-// ******************************************************************
 
 #include "Notify_Push_Consumer.h"
 #include "goC.h"
@@ -9,9 +7,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/Argv_Type_Converter.h"
 
-// ******************************************************************
 // Data Section
-// ******************************************************************
 
 struct Consumer_Options
 {
@@ -19,9 +15,7 @@ struct Consumer_Options
   bool wait_for_supplier {};
 };
 
-// ******************************************************************
 // Subroutine Section
-// ******************************************************************
 
 class Consumer_Client : public Notify_Test_Client
 {
@@ -95,9 +89,7 @@ create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
   return consumer;
 }
 
-// ******************************************************************
 // Main Section
-// ******************************************************************
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR* argv[])

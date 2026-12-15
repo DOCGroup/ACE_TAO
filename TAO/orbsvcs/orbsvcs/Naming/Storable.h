@@ -1,6 +1,5 @@
 /**
- *  @file   Storable.h
- *
+ *  @file Storable.h
  *  @author Bruce Trask <trask_b@ociweb.com>
  *  @author Chanaka Liyanaarachchi <chanaka@ociweb.com>
  */

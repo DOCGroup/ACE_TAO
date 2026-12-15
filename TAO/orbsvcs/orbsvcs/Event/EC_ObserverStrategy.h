@@ -1,6 +1,5 @@
 /**
- *  @file   EC_ObserverStrategy.h
- *
+ *  @file EC_ObserverStrategy.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *  @author Johnny Willemsen (jwillemsen@remedy.nl)
  *  @author Kees van Marle (kvmarle@remedy.nl)
@@ -75,8 +74,6 @@ public:
   virtual void disconnected (TAO_EC_ProxyPushSupplier*) = 0;
 };
 
-// ****************************************************************
-
 /**
  * @class TAO_EC_Null_ObserverStrategy
  *
@@ -102,8 +99,6 @@ public:
   void disconnected (TAO_EC_ProxyPushSupplier*) override;
   /// @}
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_EC_Basic_ObserverStrategy
@@ -215,8 +210,6 @@ protected:
   Observer_Map observers_;
 };
 
-// ****************************************************************
-
 /**
  * @class TAO_EC_Reactive_ObserverStrategy
  *
@@ -263,8 +256,6 @@ protected:
   /// @}
 };
 
-// ****************************************************************
-
 class TAO_EC_Accumulate_Supplier_Headers :
   public TAO_ESF_Worker<TAO_EC_ProxyPushSupplier>
 {
@@ -277,8 +268,6 @@ public:
 private:
   TAO_EC_Basic_ObserverStrategy::Headers &headers_;
 };
-
-// ****************************************************************
 
 class TAO_EC_Accumulate_Consumer_Headers :
   public TAO_ESF_Worker<TAO_EC_ProxyPushConsumer>

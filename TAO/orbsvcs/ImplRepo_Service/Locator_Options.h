@@ -1,8 +1,6 @@
 /**
- *  @file   Locator_Options.h
- *
+ *  @file Locator_Options.h
  *  @brief  Definition of the Options class for the Implementation Repository.
- *
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
 

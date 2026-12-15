@@ -1,8 +1,6 @@
 /**
- *  @file    client.cpp
- *
- *  This is the client for the UDP performance test.
- *
+ *  @file client.cpp
+ *  @brief This is the client for the UDP performance test.
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
 

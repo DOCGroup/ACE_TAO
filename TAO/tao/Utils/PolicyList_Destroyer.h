@@ -1,6 +1,5 @@
 /**
  * @file PolicyList_Destroyer.h
- *
  * @author Carlos O'Ryan <coryan@atdesk.com>
  */
 

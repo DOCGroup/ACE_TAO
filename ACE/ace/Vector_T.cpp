@@ -80,7 +80,6 @@ ACE_Vector<T, DEFAULT_SIZE>::operator== (ACE_Vector<T, DEFAULT_SIZE> const &s) c
   return true;
 }
 
-// ****************************************************************
 ACE_ALLOC_HOOK_DEFINE_Tcs(ACE_Vector_Iterator)
 
 template <class T, size_t DEFAULT_SIZE> int

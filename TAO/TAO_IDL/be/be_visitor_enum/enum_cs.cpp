@@ -1,25 +1,20 @@
 /**
- *  @file    enum_cs.cpp
- *
- *  Visitor generating code for Enums in the client stubs
- *
+ *  @file enum_cs.cpp
+ *  @brief Visitor generating code for Enums in the client stubs
  *  @author Aniruddha Gokhale
  */
 
 #include "enum.h"
 #include "be_visitor_typecode/enum_typecode.h"
 
-// ********************************************************************
 // Visitor implementation for the Enum type
 // This one for the client stubs file
-// ********************************************************************
 
 be_visitor_enum_cs::be_visitor_enum_cs (be_visitor_context *ctx)
   : be_visitor_scope (ctx)
 {
 }
 
-// visit the Enum_cs node and its scope
 int
 be_visitor_enum_cs::visit_enum (be_enum *node)
 {

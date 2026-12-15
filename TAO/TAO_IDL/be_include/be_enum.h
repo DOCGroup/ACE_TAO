@@ -1,7 +1,7 @@
 /**
- *  @file    be_enum.h
+ *  @file be_enum.h
  *
- *  Extension of class AST_Enum that provides additional means for C++
+ *  @brief Extension of class AST_Enum that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems

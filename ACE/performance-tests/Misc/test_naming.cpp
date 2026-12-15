@@ -1,7 +1,7 @@
 /**
- *  @file    test_naming.cpp
+ *  @file test_naming.cpp
  *
- *    This is an example to do performance testing of the Naming Service
+ *    @brief This is an example to do performance testing of the Naming Service
  *    using both the normal Memory Pool as well as the light Memory Pool.
  *
  *  @author Prashant Jain

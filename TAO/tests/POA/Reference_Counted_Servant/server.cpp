@@ -1,7 +1,7 @@
 /**
- *  @file    server.cpp
+ *  @file server.cpp
  *
- *  This example shows how to use reference counted servants to
+ *  @brief This example shows how to use reference counted servants to
  *  automatically manage dynamic memory for servants.
  *  Stubs/Skeletons and client code is available in
  *  ../Generic_Servant.

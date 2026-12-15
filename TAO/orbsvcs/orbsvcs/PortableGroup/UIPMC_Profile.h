@@ -1,8 +1,6 @@
 /**
- *  @file     UIPMC_Profile.h
- *
- *  UIPMC profile specific processing
- *
+ *  @file UIPMC_Profile.h
+ *  @brief UIPMC profile specific processing
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
  */
 

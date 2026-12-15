@@ -1,8 +1,6 @@
 /**
- *  @file    ub_wstr_seq.h
- *
- *   Tests sequences of wide strings
- *
+ *  @file ub_wstr_seq.h
+ *   @brief Tests sequences of wide strings
  *  @author   Jeff Parsons
  */
 

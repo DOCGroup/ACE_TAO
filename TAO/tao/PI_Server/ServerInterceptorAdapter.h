@@ -1,7 +1,7 @@
 /**
- *  @file    ServerInterceptorAdapter.h
+ *  @file ServerInterceptorAdapter.h
  *
- *   This file contains a helper class to simplify the support of
+ *   @brief This file contains a helper class to simplify the support of
  *   interceptors in TAO_IDL generated skeletons.
  *
  *  @author  Nanbor Wang <nanbor@cs.wustl.edu>

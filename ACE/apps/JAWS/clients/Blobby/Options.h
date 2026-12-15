@@ -1,8 +1,6 @@
 /**
- *  @file    Options.h
- *
- *   Options is an Singleton for blobby
- *
+ *  @file Options.h
+ *   @brief Options is an Singleton for blobby
  *  @author Prashant Jain and Sumedh Mungee
  */
 

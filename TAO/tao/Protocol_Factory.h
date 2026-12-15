@@ -1,6 +1,5 @@
 /**
- *  @file   Protocol_Factory.h
- *
+ *  @file Protocol_Factory.h
  *  @author Fred Kuhns <fredk@cs.wustl.edu>
  */
 

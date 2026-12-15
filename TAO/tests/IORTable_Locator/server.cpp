@@ -7,7 +7,6 @@
 #include "tao/PortableServer/PortableServer.h"
 #include <string>
 
-//*************************************************************************
 class Task
   : public virtual IORTable::Locator,
     public virtual CORBA::LocalObject

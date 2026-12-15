@@ -1,7 +1,7 @@
 /**
- *  @file    field_cs.cpp
+ *  @file field_cs.cpp
  *
- *   Visitor for the Valuetype class.
+ *   @brief Visitor for the Valuetype class.
  *   This one generates code for accessor and modifier functions of
  *   valuetype state members (in the stub file).
  *
@@ -47,8 +47,6 @@ be_visitor_valuetype_field_cs::visit_field (be_field *node)
 
   return 0;
 }
-
-// Visit operations on all possible data types that a field can be
 
 int
 be_visitor_valuetype_field_cs::visit_array (be_array *node)

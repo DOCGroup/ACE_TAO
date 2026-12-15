@@ -33,8 +33,7 @@
  */
 
 /**
- *  @file   RTCP.h
- *
+ *  @file RTCP.h
  *  @author Nagarajan Surendran <naga@cs.wustl.edu>
  */
 

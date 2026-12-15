@@ -1,5 +1,5 @@
 /**
- *  @file   config-win32-msvc.h
+ *  @file config-win32-msvc.h
  *
  *  @brief  Microsoft Visual C++ configuration file.
  *

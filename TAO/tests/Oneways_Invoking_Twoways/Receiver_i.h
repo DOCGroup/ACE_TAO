@@ -1,6 +1,5 @@
 /**
- *  @file   Receiver_i.h
- *
+ *  @file Receiver_i.h
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  **/
 

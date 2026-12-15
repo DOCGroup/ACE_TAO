@@ -33,8 +33,6 @@ class TAO_ServerRequest;
 class TAO_Tagged_Components;
 class TAO_Codeset_Descriptor;
 
-// ****************************************************************
-
 /**
  * @class TAO_Codeset_Manager
  *

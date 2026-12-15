@@ -1,6 +1,5 @@
 /**
  *  @file Asynch_Queued_Message.h
- *
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
 
@@ -88,7 +87,7 @@ protected:
    *
    * @param oc The ORB Core
    *
-   * @param size The size of the buffer @c buffer that is being handed
+   * @param size The size of the buffer @a buf that is being handed
    *             over.
    *
    * @param abs_timeout The time after which this  message should be expired.

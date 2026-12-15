@@ -145,8 +145,6 @@ ACE_ConsumerQOS_Factory::operator RtecEventChannelAdmin::ConsumerQOS const& ()
   return qos_;
 }
 
-// ************************************************************
-
 ACE_INLINE RtecEventChannelAdmin::SupplierQOS const&
 ACE_SupplierQOS_Factory::get_SupplierQOS ()
 {

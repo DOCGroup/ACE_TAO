@@ -1,4 +1,3 @@
-// *******************************************************************
 //
 // This test links in RTCORBA and RTPortableServer and creates two
 // distinct RT ORB's.  It then activates an object using the RT POA
@@ -7,7 +6,6 @@
 // This was caused by the RT Policy Validator not being added correctly
 // to the ORB Core's policy validator list.
 //
-// *******************************************************************
 
 #include "tao/corba.h"
 #include "testS.h"

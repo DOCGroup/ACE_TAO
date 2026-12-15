@@ -1,8 +1,6 @@
 /**
- *  @file    server.cpp
- *
- *  A simple server to demonstrate the use of codeset translation
- *
+ *  @file server.cpp
+ *  @brief A simple server to demonstrate the use of codeset translation
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
 

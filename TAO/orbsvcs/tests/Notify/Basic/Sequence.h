@@ -1,8 +1,6 @@
 /**
- *  @file   Sequence.h
- *
- * Test Sequence support in Notification.
- *
+ *  @file Sequence.h
+ * @brief Test Sequence support in Notification.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
 
@@ -38,8 +36,6 @@ protected:
   Sequence* test_client_;
 };
 
-/***************************************************************************/
-
 class SequencePushSupplier : public TAO_Notify_Tests_SequencePushSupplier
 {
 public:
@@ -50,8 +46,6 @@ public:
 protected:
   Sequence* test_client_;
 };
-
-/***************************************************************************/
 
 class Sequence : public Notify_Test_Client
 {
@@ -122,8 +116,6 @@ private:
   friend class SequencePushSupplier;
   friend class SequencePushConsumer;
 };
-
-/***************************************************************************/
 
 #if defined(_MSC_VER)
 #pragma warning(pop)

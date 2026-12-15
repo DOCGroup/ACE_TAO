@@ -1,7 +1,7 @@
 /**
- *  @file    Char_IBM1047_ISO8859_Translator.h
+ *  @file Char_IBM1047_ISO8859_Translator.h
  *
- *  Declares the arrays required to convert between ISO8859 (aka
+ *  @brief Declares the arrays required to convert between ISO8859 (aka
  *  Latin/1) and IBM1047 (aka EBCDIC).
  *
  *  @author Jim Rogers (jrogers@viasoft.com)
@@ -22,8 +22,6 @@
 
 extern IBM1047_ISO8859_Export char to_IBM1047[257];
 extern IBM1047_ISO8859_Export char from_IBM1047[257];
-
-// ****************************************************************
 
 /**
  * @class IBM1047_ISO8859

@@ -1,8 +1,6 @@
 /**
- *  @file     HTIOP_Profile.h
- *
- *   HTIOP profile specific processing
- *
+ *  @file HTIOP_Profile.h
+ *   @brief HTIOP profile specific processing
  *  @author  Fred Kuhns <fredk@cs.wustl.edu>
  */
 

@@ -1,8 +1,6 @@
 /**
- *  @file    RT_Stub.h
- *
- *  This file contains the declaration for the RTCORBA Stub.
- *
+ *  @file RT_Stub.h
+ *  @brief This file contains the declaration for the RTCORBA Stub.
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>
  *  @author  Frank Hunleth <fhunleth@cs.wustl.edu>
  */

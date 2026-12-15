@@ -1,8 +1,6 @@
 /**
  *  @file Compression.h
- *
- *  Dynamic loader object for Compression
- *
+ *  @brief Dynamic loader object for Compression
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

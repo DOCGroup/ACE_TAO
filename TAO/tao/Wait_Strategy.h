@@ -1,6 +1,5 @@
 /**
- *  @file    Wait_Strategy.h
- *
+ *  @file Wait_Strategy.h
  *  @author  Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
 

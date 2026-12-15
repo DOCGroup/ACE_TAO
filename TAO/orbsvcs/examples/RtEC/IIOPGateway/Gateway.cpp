@@ -17,7 +17,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return gateway.run (argc, argv);
 }
 
-// ****************************************************************
 
 int
 Gateway::run (int argc, ACE_TCHAR* argv[])

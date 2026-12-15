@@ -1,7 +1,7 @@
 /**
- *  @file   Invocation_Endpoint_Selectors.h
+ *  @file Invocation_Endpoint_Selectors.h
  *
- * Strategies for selecting profile/endpoint from an IOR for making an
+ * @brief Strategies for selecting profile/endpoint from an IOR for making an
  * invocation.
  *
  *  @author Marina Spivak <marina@cs.wustl.edu>
@@ -60,8 +60,6 @@ public:
   virtual void select_endpoint (TAO::Profile_Transport_Resolver *r,
                                 ACE_Time_Value *val) = 0;
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_Default_Endpoint_Selector

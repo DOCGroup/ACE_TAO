@@ -1,7 +1,7 @@
 /**
- *  @file     Servant_Locator.cpp
+ *  @file Servant_Locator.cpp
  *
- *   Implementation of ServantLocator_i class, used with a POA
+ *   @brief Implementation of ServantLocator_i class, used with a POA
  *   having a NON_RETAIN policy.
  *
  *  @author  Kirthika Parameswaran <kirthika@cs.wustl.edu>

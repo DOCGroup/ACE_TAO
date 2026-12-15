@@ -580,8 +580,6 @@ TAO_Default_Client_Strategy_Factory::invocation_retry_params () const
   return this->invocation_retry_params_;
 }
 
-// ****************************************************************
-
 ACE_STATIC_SVC_DEFINE (TAO_Default_Client_Strategy_Factory,
                        ACE_TEXT ("Client_Strategy_Factory"),
                        ACE_SVC_OBJ_T,

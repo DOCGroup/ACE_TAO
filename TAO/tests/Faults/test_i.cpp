@@ -21,8 +21,6 @@ Callback_i::shutdown (CORBA::Boolean is_clean)
   ACE_DEBUG ((LM_DEBUG, "Shutdown: Performed clean shutdown\n"));
 }
 
-// ****************************************************************
-
 CORBA::Long
 Simple_Server_i::test_method (CORBA::Boolean do_callback,
                               CORBA::Boolean is_clean,
@@ -58,8 +56,6 @@ Simple_Server_i::shutdown ()
 {
   this->orb_->shutdown (false);
 }
-
-// ****************************************************************
 
 CORBA::Long
 Middle_i::test_method (CORBA::Boolean do_callback,

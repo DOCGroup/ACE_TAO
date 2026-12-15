@@ -1,7 +1,7 @@
 /**
- *  @file    POSIX_Asynch_IO.h
+ *  @file POSIX_Asynch_IO.h
  *
- *  The implementation classes for POSIX implementation of Asynch
+ *  @brief The implementation classes for POSIX implementation of Asynch
  *  Operations are defined here in this file.
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
@@ -1152,8 +1152,6 @@ protected:
   /// Do-nothing constructor.
   ACE_POSIX_Asynch_Write_Dgram ();
 };
-
-/*****************************************************/
 
 /**
  * @class ACE_POSIX_Asynch_Read_Dgram_Result

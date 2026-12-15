@@ -1,7 +1,7 @@
 /**
- *  @file    be_finder.h
+ *  @file be_finder.h
  *
- *  Extension of class AST_Finder that provides additional means for C++
+ *  @brief Extension of class AST_Finder that provides additional means for C++
  *  mapping.
  *
  *  @author Jeff Parsons

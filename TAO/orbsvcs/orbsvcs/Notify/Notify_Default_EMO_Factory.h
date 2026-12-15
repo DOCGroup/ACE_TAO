@@ -1,6 +1,5 @@
 /**
- *  @file   Notify_Default_EMO_Factory.h
- *
+ *  @file Notify_Default_EMO_Factory.h
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
 

@@ -1,6 +1,5 @@
 /**
  *  @file ETCL_Filter.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 

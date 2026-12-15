@@ -1,7 +1,7 @@
 /**
- *  @file    MT_Reactor_Timer_Test.h
+ *  @file MT_Reactor_Timer_Test.h
  *
- *    This file contains class definitions needed for template
+ *    @brief This file contains class definitions needed for template
  *    instantiation in the MT_Reactor_Timer_Test.cpp file.
  *
  *  @author Steve Huston <shuston@riverace.com>

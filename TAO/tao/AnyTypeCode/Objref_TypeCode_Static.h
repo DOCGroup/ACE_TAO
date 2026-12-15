@@ -1,7 +1,6 @@
 /**
- *  @file    Objref_TypeCode_Static.h
- *
- *  Header file for static
+ *  @file Objref_TypeCode_Static.h
+ *  @brief Header file for static
  *    @c tk_abstract_interface,
  *    @c tk_component,
  *    @c tk_home,
@@ -9,7 +8,6 @@
  *    @c tk_native and
  *    @c tk_objref
  *  @c CORBA::TypeCodes.
- *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

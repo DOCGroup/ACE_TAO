@@ -1,8 +1,6 @@
 /**
- *  @file    SStringfwd.h
- *
- *  Forward declarations and typedefs of ACE string types.
- *
+ *  @file SStringfwd.h
+ *  @brief Forward declarations and typedefs of ACE string types.
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  *  @author Ossama Othman <ossama@uci.edu>

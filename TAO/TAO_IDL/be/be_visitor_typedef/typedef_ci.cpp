@@ -1,16 +1,12 @@
 /**
- *  @file    typedef_ci.cpp
- *
- *  Visitor generating code for Typedefs in the client inline file.
- *
+ *  @file typedef_ci.cpp
+ *  @brief Visitor generating code for Typedefs in the client inline file.
  *  @author Aniruddha Gokhale
  */
 
 #include "typedef.h"
 
-// ******************************************************
 // Typedef visitor for client inline
-// ******************************************************
 
 be_visitor_typedef_ci::be_visitor_typedef_ci (be_visitor_context *ctx)
   : be_visitor_typedef (ctx)

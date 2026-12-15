@@ -1,6 +1,5 @@
 /**
- *  @file    TS_Server_Handler.h
- *
+ *  @file TS_Server_Handler.h
  *  @author Prashant Jain
  */
 

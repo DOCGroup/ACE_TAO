@@ -1,6 +1,5 @@
 /**
- *  @file   Compressor_Factory.h
- *
+ *  @file Compressor_Factory.h
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

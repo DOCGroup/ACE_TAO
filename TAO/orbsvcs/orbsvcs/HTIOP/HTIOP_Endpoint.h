@@ -1,8 +1,6 @@
 /**
- *  @file     HTIOP_Endpoint.h
- *
- *   HTIOP implementation of PP Framework Endpoint interface.
- *
+ *  @file HTIOP_Endpoint.h
+ *   @brief HTIOP implementation of PP Framework Endpoint interface.
  *  @author  Marina Spivak <marina@cs.wustl.edu>
  */
 

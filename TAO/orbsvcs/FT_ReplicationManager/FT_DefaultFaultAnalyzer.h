@@ -1,7 +1,7 @@
 /**
- *  @file    FT_DefaultFaultAnalyzer.h
+ *  @file FT_DefaultFaultAnalyzer.h
  *
- *  This file is part of TAO's implementation of Fault Tolerant CORBA.
+ *  @brief This file is part of TAO's implementation of Fault Tolerant CORBA.
  *  This is the default implementation of a fault analyzer that
  *  implements the interface of the abstract base class
  *  TAO::FT_FaultAnalyzer.

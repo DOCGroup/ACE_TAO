@@ -1,6 +1,5 @@
 /**
- *  @file    Manual_Event.h
- *
+ *  @file Manual_Event.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

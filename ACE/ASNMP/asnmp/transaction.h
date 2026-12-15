@@ -1,10 +1,8 @@
 #ifndef TRANSACTION_
 #define TRANSACTION_
 /**
- *  @file    transaction.h
- *
+ *  @file transaction.h
  *  @brief
- *
  *  @author Michael R. MacFaden port to ACE / use Reactor pattern
  */
 

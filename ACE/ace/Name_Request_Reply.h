@@ -1,7 +1,7 @@
 /**
- *  @file    Name_Request_Reply.h
+ *  @file Name_Request_Reply.h
  *
- *   Define the format used to exchange messages between the
+ *   @brief Define the format used to exchange messages between the
  *   ACE_Name Server and its clients.
  *
  *  @author Gerhard Lenzer

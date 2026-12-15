@@ -1,5 +1,5 @@
 /**
- *  @file   Stack_Trace.cpp
+ *  @file Stack_Trace.cpp
  *
  *  @brief  Encapsulate string representation of stack trace.
  *

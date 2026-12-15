@@ -1,8 +1,6 @@
 /**
- *  @file    any.cpp
- *
- *  tests Anys
- *
+ *  @file any.cpp
+ *  @brief tests Anys
  *  @author   Aniruddha Gokhale
  */
 
@@ -12,9 +10,7 @@
 #include "any.h"
 #include "tao/debug.h"
 
-// ************************************************************************
 //               Test_Any
-// ************************************************************************
 
 size_t Test_Any::counter = 0;
 

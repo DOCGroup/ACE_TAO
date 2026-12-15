@@ -55,8 +55,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
                                         poa_manager.in (),
                                         supplier_admin.in ());
 
-    // ****************************************************************
-
     for (int j = 0; j != 1000; ++j) {
       for (int i = 1; i != argc; ++i) {
         try {

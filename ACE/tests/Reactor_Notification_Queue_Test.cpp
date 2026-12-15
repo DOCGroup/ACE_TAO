@@ -1,7 +1,7 @@
 /**
  * @file Reactor_Notification_Queue_Test.cpp
  *
- * Verify that the notification queue can be used with large numbers
+ * @brief Verify that the notification queue can be used with large numbers
  * of events.
  *
  * Normally the ACE_Reactor uses a pipe to implement the notify()

@@ -1,6 +1,5 @@
 /**
- *  @file   PolicyFactory_Registry.h
- *
+ *  @file PolicyFactory_Registry.h
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  *  @author Johnny Willemsen <jwillemsen@remedy.nl>
  */

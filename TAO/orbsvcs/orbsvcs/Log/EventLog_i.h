@@ -1,7 +1,7 @@
 /**
- *  @file   EventLog_i.h
+ *  @file EventLog_i.h
  *
- *  Implementation of the DsLogAdmin::EventLog interface.
+ *  @brief Implementation of the DsLogAdmin::EventLog interface.
  *  File also conatins TAO_Event_LogConsumer which is used
  *  to write events to the Log.
  *

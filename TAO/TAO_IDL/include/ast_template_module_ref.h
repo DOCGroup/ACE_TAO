@@ -25,13 +25,10 @@ public:
 
   UTL_StrList const& param_refs () const;
 
-  // AST Dumping.
   void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Cleanup function.
   void destroy () override;
 
-  // Visiting.
   int ast_accept (ast_visitor *visitor) override;
 
   // If IDL module has been created in a scope corresponding

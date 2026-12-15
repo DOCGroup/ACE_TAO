@@ -1,7 +1,7 @@
 /**
- *  @file   Updates.h
+ *  @file Updates.h
  *
- * Test to check if @c offer_change() and @c subscription_change() messages are
+ * @brief Test to check if @c offer_change() and @c subscription_change() messages are
  * received correctly.
  *
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
@@ -34,8 +34,6 @@ protected:
   Updates * test_client_;
 };
 
-/***************************************************************************/
-
 class Updates_StructuredPushSupplier : public TAO_Notify_Tests_StructuredPushSupplier
 {
 public:
@@ -51,8 +49,6 @@ public:
 protected:
   Updates* test_client_;
 };
-
-/***************************************************************************/
 
 class Updates : public Notify_Test_Client
 {
@@ -123,8 +119,6 @@ private:
   friend class Updates_StructuredPushSupplier;
   friend class Updates_StructuredPushConsumer;
 };
-
-/***************************************************************************/
 
 #if defined(_MSC_VER)
 #pragma warning(pop)

@@ -1,6 +1,5 @@
 /**
- *  @file   Fragments_Cleanup_Strategy.h
- *
+ *  @file Fragments_Cleanup_Strategy.h
  *  @author Vladimir Zykov <vz@prismtech.com>
  */
 
@@ -20,8 +19,6 @@
 #include /**/ "tao/Versioned_Namespace.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
-// ****************************************************************
 
 namespace TAO_PG
 {

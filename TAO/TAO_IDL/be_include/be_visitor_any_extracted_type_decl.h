@@ -1,7 +1,7 @@
 /**
- *  @file    be_visitor_any_extracted_type_decl.h
+ *  @file be_visitor_any_extracted_type_decl.h
  *
- *  Encapsulation of rules for declaring variables
+ *  @brief Encapsulation of rules for declaring variables
  *  for Any extraction
  *
  *  @author Jeff Parsons
@@ -19,9 +19,7 @@ class TAO_OutStream;
 /**
  * @class be_visitor_any_extracted_type_decl
  *
- * @brief be_visitor_any_extracted_type_decl
- *
- * Contains overloaded methods that generate declarations of
+ * @brief Contains overloaded methods that generate declarations of
  * CORBA typenames for Any extraction
  */
 class be_visitor_any_extracted_type_decl : public be_visitor_decl

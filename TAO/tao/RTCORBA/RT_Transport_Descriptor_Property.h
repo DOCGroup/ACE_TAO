@@ -1,6 +1,5 @@
 /**
  *  @file RT_Transport_Descriptor_Property.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -93,8 +92,6 @@ private:
   long object_id_ {-1};
 };
 
-/*****************************************************************************/
-
 /**
  * @class TAO_RT_Transport_Descriptor_Banded_Connection_Property
  *
@@ -138,8 +135,6 @@ private:
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
-/*****************************************************************************/
 
 #if defined (__ACE_INLINE__)
 #include "tao/RTCORBA/RT_Transport_Descriptor_Property.inl"

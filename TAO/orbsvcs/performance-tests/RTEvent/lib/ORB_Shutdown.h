@@ -1,6 +1,5 @@
 /**
  * @file ORB_Shutdown.h
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 #ifndef TAO_PERF_RTEC_ORB_SHUTDOWN_H

@@ -186,8 +186,6 @@ TAO_EC_Reactive_ConsumerControl::system_exception (
     }
 }
 
-// ****************************************************************
-
 TAO_EC_ConsumerControl_Adapter::TAO_EC_ConsumerControl_Adapter (
       TAO_EC_Reactive_ConsumerControl *adaptee)
   :  adaptee_ (adaptee)
@@ -202,8 +200,6 @@ TAO_EC_ConsumerControl_Adapter::handle_timeout (
   this->adaptee_->handle_timeout (tv, arg);
   return 0;
 }
-
-// ****************************************************************
 
 void
 TAO_EC_Ping_Consumer::work (TAO_EC_ProxyPushSupplier *supplier)

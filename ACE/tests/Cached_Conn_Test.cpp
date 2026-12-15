@@ -1,7 +1,7 @@
 /**
- *  @file    Cached_Conn_Test.cpp
+ *  @file Cached_Conn_Test.cpp
  *
- *  The test illustrates how the @c ACE_Strategy_Connector works by
+ *  @brief The test illustrates how the @c ACE_Strategy_Connector works by
  *  showing how you can cache connections on the client using
  *  different caching strategies. Also how connections can be purged
  *  explicitly and implicitly if needed from the connection cache
@@ -127,7 +127,6 @@ static int iterations = 2000;
 #else
 static int iterations = 200;
 #endif /* ACE_WIN32 */
-
 
 static void
 out_of_sockets_handler ()

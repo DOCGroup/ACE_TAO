@@ -1,8 +1,6 @@
 /**
- *  @file    CosEventChannelFactory_i.h
- *
- *  This class implements the CosEventChannelFactory
- *
+ *  @file CosEventChannelFactory_i.h
+ *  @brief This class implements the CosEventChannelFactory
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
 

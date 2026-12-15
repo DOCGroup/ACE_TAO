@@ -1,6 +1,5 @@
 /**
- *  @file    Future_Set.h
- *
+ *  @file Future_Set.h
  *  @author John Tucker <jtucker@infoglide.com>
  */
 
@@ -50,8 +49,8 @@ public:
   ~ACE_Future_Set ();
 
   /**
-   * Return true if there are no ACE_Future objects left on its queue and
-   * false otherwise.
+   * Return 1 if there are no ACE_Future objects left on its queue and
+   * 0 otherwise.
    *
    * When an ACE_Future_Set has no ACE_Future>subjects to observe it is
    * empty. The ACE_Future_Set is in the empty state when either the caller(s)

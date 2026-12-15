@@ -1,8 +1,6 @@
 /**
- *  @file    var_struct.cpp
- *
- *  test variable sized structures
- *
+ *  @file var_struct.cpp
+ *  @brief test variable sized structures
  *  @author   Aniruddha Gokhale
  */
 
@@ -11,9 +9,7 @@
 #include <cstring>
 #include "var_struct.h"
 
-// ************************************************************************
 //               Test_Var_Struct
-// ************************************************************************
 
 Test_Var_Struct::Test_Var_Struct ()
   : opname_ ("test_var_struct"),

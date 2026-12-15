@@ -1,6 +1,5 @@
 /**
- *  @file    Time_Value.h
- *
+ *  @file Time_Value.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

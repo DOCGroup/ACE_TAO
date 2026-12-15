@@ -1,7 +1,7 @@
 /**
- *  @file    operation_exs.h
+ *  @file operation_exs.h
  *
- *  Visitor for generating code for IDL operations in
+ *  @brief Visitor for generating code for IDL operations in
  *  CIAO executor implementations
  *
  *  @author Jeff Parsons
@@ -12,16 +12,12 @@
 
 #include <string>
 
-// ************************************************************
 // Operation visitor for CIAO executor implementations
-// ************************************************************
 
 /**
  * @class be_visitor_operation_exs
  *
- * @brief be_visitor_operation_exs
- *
- * This is a concrete visitor to generate the CIAO executor
+ * @brief This is a concrete visitor to generate the CIAO executor
  * implementations for operation
  */
 class be_visitor_operation_exs : public be_visitor_scope

@@ -1,8 +1,6 @@
 /**
- *  @file    ub_short_seq.h
- *
- *   Tests unbounded short sequence
- *
+ *  @file ub_short_seq.h
+ *   @brief Tests unbounded short sequence
  *  @author   Aniruddha Gokhale
  */
 

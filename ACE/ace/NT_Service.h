@@ -1,6 +1,5 @@
 /**
- *  @file    NT_Service.h
- *
+ *  @file NT_Service.h
  *  @author Steve Huston <shuston@riverace.com>
  */
 

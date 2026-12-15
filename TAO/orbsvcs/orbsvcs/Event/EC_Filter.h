@@ -1,6 +1,5 @@
 /**
- *  @file   EC_Filter.h
- *
+ *  @file EC_Filter.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -148,8 +147,6 @@ private:
   TAO_EC_Filter* parent_ {};
 };
 
-// ****************************************************************
-
 /**
  * @class TAO_EC_Null_Filter
  *
@@ -186,16 +183,12 @@ public:
   /// @}
 };
 
-// ****************************************************************
-
 // @@ Add more types of filters like:
 // - Events in a sequence.
 // - Events in a sequence with timeouts.
 // - Conjunction with timeout [as opposed to disjunction of
 //     conjunction and a timeout]
 // - etc.
-
-// ****************************************************************
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

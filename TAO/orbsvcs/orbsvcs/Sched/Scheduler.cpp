@@ -1,6 +1,5 @@
 /**
- *  @file    Scheduler.cpp
- *
+ *  @file Scheduler.cpp
  *  @author David Levine
  */
 
@@ -75,7 +74,6 @@ ACE_Scheduler::output (FILE *file, status_t status)
   }
 }
 
-// ************************************************************
 
 ACE_Scheduler::status_t
 ACE_Scheduler::get_rt_info (Object_Name name,

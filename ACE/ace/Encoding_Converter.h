@@ -1,7 +1,7 @@
 /**
  * @file Encoding_Converter.h
  *
- * This class is the base class for all encoding converters that convert
+ * @brief This class is the base class for all encoding converters that convert
  * to and from UTF-8.
  *
  * @author Chad Elliott <elliott_c@ociweb.com>

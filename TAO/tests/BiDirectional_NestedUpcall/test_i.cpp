@@ -23,7 +23,7 @@ Callback_i::callback_method ()
     ACE_DEBUG ((LM_DEBUG, "Callback method called\n"));
   }
 }
-// ****************************************************************
+
 
 CORBA::Long
 Simple_Server_i::test_method (CORBA::Boolean do_callback)

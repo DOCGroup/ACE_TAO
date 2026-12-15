@@ -1,8 +1,6 @@
 /**
- *  @file    LifeCycle_Service_i.cpp
- *
- *  The implementation of a LifeCycle Service GenericFactory.
- *
+ *  @file LifeCycle_Service_i.cpp
+ *  @brief The implementation of a LifeCycle Service GenericFactory.
  *  @author Michael Kircher (mk1@cs.wustl.edu)
  */
 

@@ -1,8 +1,6 @@
 /**
- *  @file    FT_FaultDetectorFactory_i.cpp
- *
- *  This file is part of Fault Tolerant CORBA.
- *
+ *  @file FT_FaultDetectorFactory_i.cpp
+ *  @brief This file is part of Fault Tolerant CORBA.
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
 #include "orbsvcs/Log_Macros.h"

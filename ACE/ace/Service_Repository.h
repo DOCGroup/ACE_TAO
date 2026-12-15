@@ -1,6 +1,5 @@
 /**
- *  @file    Service_Repository.h
- *
+ *  @file Service_Repository.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 
@@ -248,6 +247,7 @@ public:
   /// Move forward by one element in the repository.  Returns 0 when all the
   /// items in the set have been seen, else 1.
   int advance ();
+  /// @}
 
   /// @}
 

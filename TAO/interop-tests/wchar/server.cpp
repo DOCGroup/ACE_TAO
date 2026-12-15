@@ -1,8 +1,6 @@
 /**
- *  @file    server.cpp
- *
- *  C++ server side for testing interoperability with wchar data.
- *
+ *  @file server.cpp
+ *  @brief C++ server side for testing interoperability with wchar data.
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
 

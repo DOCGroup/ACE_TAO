@@ -1,8 +1,6 @@
 /**
- *  @file    Dynamic_Test.cpp
- *
- *  This tests the ACE_Dynamic class
- *
+ *  @file Dynamic_Test.cpp
+ *  @brief This tests the ACE_Dynamic class
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

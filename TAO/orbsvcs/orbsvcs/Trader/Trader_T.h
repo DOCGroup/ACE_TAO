@@ -1,6 +1,5 @@
 /**
  * @file Trader_T.h
- *
  * @author Marina Spivak <marina@cs.wustl.edu>
  * @author Seth Widoff <sbw1@cs.wustl.edu>
  * @author Irfan Pyarali <irfan@cs.wustl.edu>
@@ -15,9 +14,7 @@
 #include "ace/Containers.h"
 #include "ace/Lock_Adapter_T.h"
 
-// *************************************************************
 // TAO_Trader
-// *************************************************************
 
 #if defined(_MSC_VER)
 #pragma warning(push)
@@ -89,9 +86,7 @@ protected:
 private:
 };
 
-  // *************************************************************
   // Template Attribute Classes
-  // *************************************************************
 
 template <class IF>
 class TAO_Trader_Components :
@@ -105,6 +100,8 @@ public:
 
   explicit TAO_Trader_Components (TAO_Trading_Components_i const& comps);
 
+  /// @name CosTrading::TraderComponents operations
+  /// @{
   /// Returns an object reference to the Lookup interface of the trader.
   /// Returns nil if the trader does not support Lookup interface.
   CosTrading::Lookup_ptr lookup_if () override;
@@ -124,6 +121,7 @@ public:
   /// Returns object reference for the Admin interface of the trader.
   /// Returns nil if the trader does not support Admin interface.
   CosTrading::Admin_ptr admin_if () override;
+  /// @}
 
 private:
   TAO_Trading_Components_i const& comps_;
@@ -212,9 +210,7 @@ private:
   TAO_Link_Attributes_i const& attrs_;
 };
 
-  // *************************************************************
   // TAO_Sequence_Extracter
-  // *************************************************************
 
 /**
  * @class TAO_Element_Equal

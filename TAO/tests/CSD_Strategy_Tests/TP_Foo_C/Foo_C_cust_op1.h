@@ -1,6 +1,5 @@
 /**
- *  @file    Foo_C_cust_op1.h
- *
+ *  @file Foo_C_cust_op1.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
 

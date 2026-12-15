@@ -1,6 +1,5 @@
 /**
- *  @file   CosPropertyService_i.cpp
- *
+ *  @file CosPropertyService_i.cpp
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
 
@@ -1584,7 +1583,6 @@ TAO_PropertyNamesIterator::destroy ()
 
   poa->deactivate_object (id.in ());
 }
-
 
 TAO_PropertiesIterator::TAO_PropertiesIterator (TAO_PropertySet &property_set)
   : iterator_ (property_set.hash_table_)

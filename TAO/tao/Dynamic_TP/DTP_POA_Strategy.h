@@ -1,6 +1,5 @@
 /**
- *  @file    DTP_POA_Strategy.h
- *
+ *  @file DTP_POA_Strategy.h
  *  @author  Marc Neeley <neeleym@ociweb.com>
  */
 

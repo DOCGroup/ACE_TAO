@@ -1,6 +1,5 @@
 /**
- *  @file    URL_Addr.h
- *
+ *  @file URL_Addr.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 
@@ -140,8 +139,6 @@ public:
   virtual int visit (ACE_Mailto_Addr*);
 };
 
-// ****************************************************************
-
 /**
  * @class ACE_HTTP_Addr
  *
@@ -242,8 +239,6 @@ private:
   URL_String query_;
 };
 
-// ****************************************************************
-
 /**
  * @class ACE_FTP_Addr
  *
@@ -326,8 +321,6 @@ private:
   /// The other components.
   URL_String path_;
 };
-
-// ****************************************************************
 
 /**
  * @class ACE_Mailto_Addr

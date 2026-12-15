@@ -1,6 +1,5 @@
 /**
- *  @file    Reactor_Impl.h
- *
+ *  @file Reactor_Impl.h
  *  @author Irfan Pyarali
  */
 

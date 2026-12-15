@@ -1,8 +1,6 @@
 /**
- *  @file    Timeprobe_Test.cpp
- *
- *    This is a simple test of ACE Timeprobes.
- *
+ *  @file Timeprobe_Test.cpp
+ *    @brief This is a simple test of ACE Timeprobes.
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
 

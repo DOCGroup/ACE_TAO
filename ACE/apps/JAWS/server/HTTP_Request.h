@@ -1,6 +1,5 @@
 /**
- *  @file    HTTP_Request.h
- *
+ *  @file HTTP_Request.h
  *  @author James Hu
  */
 

@@ -34,8 +34,6 @@ TAO_FT_Endpoint_Selector_Factory::get_selector ()
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 
-// ****************************************************************
-
 ACE_STATIC_SVC_DEFINE (TAO_FT_Endpoint_Selector_Factory,
                        ACE_TEXT ("FT_Endpoint_Selector_Factory"),
                        ACE_SVC_OBJ_T,

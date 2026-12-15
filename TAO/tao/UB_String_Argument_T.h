@@ -1,6 +1,5 @@
 /**
- *  @file    UB_String_Argument_T.h
- *
+ *  @file UB_String_Argument_T.h
  *  @author Jeff Parsons
  *  @author Carlos O'Ryan
  */

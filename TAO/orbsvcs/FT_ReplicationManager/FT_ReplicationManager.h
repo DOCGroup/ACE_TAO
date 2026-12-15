@@ -1,8 +1,6 @@
 /**
- *  @file    FT_ReplicationManager.h
- *
- *  This file is part of Fault Tolerant CORBA.
- *
+ *  @file FT_ReplicationManager.h
+ *  @brief This file is part of Fault Tolerant CORBA.
  *  @author Curt Hibbs <hibbs_c@ociweb.com>
  */
 

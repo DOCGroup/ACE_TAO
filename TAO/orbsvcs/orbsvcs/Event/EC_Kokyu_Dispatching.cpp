@@ -159,15 +159,12 @@ TAO_EC_Kokyu_Dispatching::push_nocopy (TAO_EC_ProxyPushSupplier* proxy,
   this->dispatcher_->dispatch(cmd,qosd);
 }
 
-// ****************************************************************
 
 int
 TAO_EC_Kokyu_Shutdown_Command::execute()
 {
   return -1;
 }
-
-// ****************************************************************
 
 TAO_EC_Kokyu_Push_Command::~TAO_EC_Kokyu_Push_Command()
 {

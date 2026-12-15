@@ -1,7 +1,7 @@
 /**
- *  @file    Handle_Close.cpp
+ *  @file Handle_Close.cpp
  *
- *  This application tests whether handle_close gets called and if
+ *  @brief This application tests whether handle_close gets called and if
  *  the correct masks are passed along.  The handler should get
  *  handle_close called for all three masks (READ, WRITE, and
  *  EXCEPT).

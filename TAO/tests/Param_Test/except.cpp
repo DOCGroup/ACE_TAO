@@ -1,8 +1,6 @@
 /**
- *  @file   except.cpp
- *
- * tests exception
- *
+ *  @file except.cpp
+ * @brief tests exception
  *  @author Carlos O'Ryan
  */
 
@@ -12,9 +10,7 @@
 
 #include "tao/DynamicInterface/Unknown_User_Exception.h"
 
-// ************************************************************************
 //               Test_Exception
-// ************************************************************************
 
 Test_Exception::Test_Exception ()
   : opname_ ("test_exception"),

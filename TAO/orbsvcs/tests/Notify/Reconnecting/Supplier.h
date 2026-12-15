@@ -1,8 +1,6 @@
 /**
- *  @file   Supplier.h
- *
- * Test Supplier reconnect to existing channel/admin/proxy Notification Service
- *
+ *  @file Supplier.h
+ * @brief Test Supplier reconnect to existing channel/admin/proxy Notification Service
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
 

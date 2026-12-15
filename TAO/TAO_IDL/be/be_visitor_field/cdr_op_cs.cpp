@@ -1,8 +1,6 @@
 /**
- *  @file    cdr_op_cs.cpp
- *
- *  Visitor generating code for Field in the client stubs file.
- *
+ *  @file cdr_op_cs.cpp
+ *  @brief Visitor generating code for Field in the client stubs file.
  *  @author Aniruddha Gokhale
  */
 
@@ -970,8 +968,6 @@ be_visitor_field_cdr_op_cs::visit_union_fwd (be_union_fwd *node)
 
   return this->visit_union (u);
 }
-
-// ****************************************************************
 
 be_visitor_cdr_op_field_decl::be_visitor_cdr_op_field_decl (
       be_visitor_context *ctx)

@@ -1,6 +1,5 @@
 /**
- *  @file    Message_Queue_Vx.h
- *
+ *  @file Message_Queue_Vx.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

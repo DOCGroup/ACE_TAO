@@ -1,8 +1,6 @@
 /**
- *  @file     Server_Manager.h
- *
- *   Helper class for the server application.
- *
+ *  @file Server_Manager.h
+ *   @brief Helper class for the server application.
  *  @author  Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
 

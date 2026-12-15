@@ -1,6 +1,4 @@
-// ******************************************************************
 // Include Section
-// ******************************************************************
 
 #include <memory>
 
@@ -17,9 +15,7 @@
 
 #include "Notify_Test_Client.h"
 
-// ******************************************************************
 // Data Section
-// ******************************************************************
 
 struct Supplier_Options
 {
@@ -28,9 +24,7 @@ struct Supplier_Options
   ACE_TCHAR const* notify2ior {ACE_TEXT ("notify2.ior")};
 };
 
-// ******************************************************************
 // Subroutine Section
-// ******************************************************************
 class sig_i : public POA_sig
 {
 public:
@@ -182,9 +176,7 @@ create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr const admin,
   return supplier;
 }
 
-// ******************************************************************
 // Main Section
-// ******************************************************************
 
 int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {

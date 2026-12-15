@@ -1,6 +1,5 @@
 /**
- *  @file    Thread_Manager.h
- *
+ *  @file Thread_Manager.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 
@@ -1058,11 +1057,9 @@ public:
 
   /**
    *
-   *****
    * @deprecated This function is deprecated.  Please use the previous two
    *    at_exit method.  Notice that you should avoid mixing this method
    *    with the previous two at_exit methods.
-   *****
    *
    * Register an object (or array) for cleanup at
    * thread termination.  "cleanup_hook" points to a (global, or

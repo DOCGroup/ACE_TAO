@@ -1,6 +1,5 @@
 /**
- *  @file    Special_Basic_Argument_T.h
- *
+ *  @file Special_Basic_Argument_T.h
  *  @authors Jeff Parsons and Carlos O'Ryan
  */
 

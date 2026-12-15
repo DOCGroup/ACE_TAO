@@ -1,6 +1,5 @@
 /**
- *  @file   Throughput.h
- *
+ *  @file Throughput.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 

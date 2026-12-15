@@ -946,6 +946,7 @@ int test_boxed_struct_invocations (Test * test_object)
       OBV_VERITY (result2->l() == vs1.l);
       OBV_VERITY (std::strcmp (result2->str(), vs1.str) == 0);
 
+
       // Variable struct
       // Test _boxed_in(), _boxed_inout(), and _boxed_out())
 

@@ -1,6 +1,5 @@
 /**
- *  @file    CSD_TP_Corba_Request.h
- *
+ *  @file CSD_TP_Corba_Request.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
 #ifndef TAO_CSD_TP_CORBA_REQUEST_H

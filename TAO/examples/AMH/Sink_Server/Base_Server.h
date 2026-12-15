@@ -1,8 +1,6 @@
 /**
- *  @file  Base_Server.h
- *
+ *  @file Base_Server.h
  *  @brief  Implements common CORBA server ORB and POA initialisations.
- *
  *  @author Mayur Deshpande <mayur@ics.uci.edu>
  */
 

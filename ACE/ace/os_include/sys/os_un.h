@@ -1,8 +1,6 @@
 /**
- *  @file    os_un.h
- *
- *  definitions for UNIX domain sockets
- *
+ *  @file os_un.h
+ *  @brief definitions for UNIX domain sockets
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

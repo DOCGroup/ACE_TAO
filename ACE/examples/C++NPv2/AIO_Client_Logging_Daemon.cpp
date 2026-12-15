@@ -67,8 +67,6 @@ public:
   int svc () override;
 };
 
-/******************************************************/
-
 AIO_Output_Handler::~AIO_Output_Handler () {
   reader_.cancel ();
   writer_.cancel ();
@@ -156,8 +154,6 @@ void AIO_Output_Handler::handle_write_stream
   }
 }
 
-/******************************************************/
-
 AIO_Input_Handler::~AIO_Input_Handler () {
   reader_.cancel ();
   ACE_OS::closesocket (handle ());
@@ -214,8 +210,6 @@ void AIO_Input_Handler::handle_read_stream
   }
 }
 
-/********************************************************/
-
 void AIO_CLD_Acceptor::close () {
   ACE_Unbounded_Set_Iterator<AIO_Input_Handler *>
     iter (clients_.begin ());
@@ -236,8 +230,6 @@ AIO_Input_Handler * AIO_CLD_Acceptor::make_handler () {
     }
   return ih;
 }
-
-/*******************************************************/
 
 #if !defined (CLD_CERTIFICATE_FILENAME)
 #  define CLD_CERTIFICATE_FILENAME "cld-cert.pem"
@@ -310,8 +302,6 @@ void AIO_CLD_Connector::handle_time_out
 (ACE_Time_Value const &, void const *) {
   this->connect (remote_addr_);
 }
-
-/******************************************************/
 
 int AIO_Client_Logging_Daemon::init
       (int argc, ACE_TCHAR *argv[]) {

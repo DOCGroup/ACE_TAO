@@ -127,7 +127,6 @@ TAO_Transport::messaging_object ()
   return this->messaging_object_.get ();
 }
 
-//********************************************************************
 // codeset related methods
 
 ACE_INLINE TAO_Codeset_Translator_Base *

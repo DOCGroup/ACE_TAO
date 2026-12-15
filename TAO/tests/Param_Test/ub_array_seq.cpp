@@ -1,17 +1,13 @@
 /**
- *  @file    ub_array_seq.cpp
- *
- *  tests unbounded array sequences
- *
+ *  @file ub_array_seq.cpp
+ *  @brief tests unbounded array sequences
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 
 #include "helper.h"
 #include "ub_array_seq.h"
 
-// ************************************************************************
 //               Test_Array_Sequence
-// ************************************************************************
 
 Test_Array_Sequence::Test_Array_Sequence ()
   : opname_ ("test_array_sequence"),

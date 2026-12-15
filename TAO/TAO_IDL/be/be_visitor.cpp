@@ -1,10 +1,7 @@
 /**
- *  @file    be_visitor.cpp
- *
- *  Abstract class for back end visitors.
- *
+ *  @file be_visitor.cpp
+ *  @brief Abstract class for back end visitors.
  * @note This visitor is not a pure abstract class.
- *
  *  @author Aniruddha Gokhale and Carlos O'Ryan
  */
 

@@ -1,8 +1,6 @@
 /**
- *  @file    be_visitor_decl.h
- *
- *  Concrete visitor for the base "BE_Decl" node
- *
+ *  @file be_visitor_decl.h
+ *  @brief Concrete visitor for the base "BE_Decl" node
  *  @author Aniruddha Gokhale and Carlos O'Ryan
  */
 
@@ -16,9 +14,7 @@
 /**
  * @class be_visitor_decl
  *
- * @brief be_visitor_decl
- *
- * This is a concrete visitor for the be_decl node. Its only purpose is to
+ * @brief This is a concrete visitor for the be_decl node. Its only purpose is to
  * maintain state information for the derived visitor
  */
 class be_visitor_decl : public be_visitor

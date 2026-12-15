@@ -59,8 +59,6 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
   return 0;
 }
 
-/*****************************************************/
-
 /**
  * Run a server thread
  *
@@ -82,8 +80,6 @@ private:
   /// The orb
   CORBA::ORB_var orb_ {};
 };
-
-/*****************************************************/
 
 /**
  * Run a client thread
@@ -114,7 +110,6 @@ private:
   TAO_SYNCH_MUTEX mutex_ {};
 };
 
-/***************************************************/
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

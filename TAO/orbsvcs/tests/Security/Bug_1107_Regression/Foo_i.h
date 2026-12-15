@@ -1,8 +1,6 @@
 /**
  * @file Foo_i.h
- *
- * Implementation header for the Bug_1107_Regression test.
- *
+ * @brief Implementation header for the Bug_1107_Regression test.
  * @author Ossama Othman <ossama@uci.edu>
  */
 

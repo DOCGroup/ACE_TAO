@@ -2,10 +2,8 @@
 #define TAO_DEMUX_TEST_CLIENT_H
 
 /**
- *  @file    demux_test_client.h
- *
- *  Definition of the client-side demux_test class
- *
+ *  @file demux_test_client.h
+ *  @brief Definition of the client-side demux_test class
  *  @author Aniruddha Gokhale
  */
 

@@ -1,6 +1,5 @@
 /**
  * @file ECG_UDP_Sender.h
- *
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *  @author Marina Spivak (marina@atdesk.com)
  *
@@ -9,7 +8,7 @@
  *
  * http://doc.ece.uci.edu/~coryan/EC/index.html
  *
- * Define helper classes to propagate events between ECs using
+ * @brief Define helper classes to propagate events between ECs using
  * either UDP or multicast.
  * The architecture is a bit complicated and deserves some
  * explanation: sending the events over UDP (or mcast) is easy, a

@@ -1,17 +1,13 @@
 /**
- *  @file    operation_ch.cpp
- *
- *  Visitor generating code for Operation node in the client header.
- *
+ *  @file operation_ch.cpp
+ *  @brief Visitor generating code for Operation node in the client header.
  *  @author Aniruddha Gokhale
  */
 
 #include "operation.h"
 #include "be_interface.h"
 
-// ******************************************************
 // Primary visitor for "operation" in client header.
-// ******************************************************
 
 be_visitor_operation_ch::be_visitor_operation_ch (be_visitor_context *ctx)
   : be_visitor_operation (ctx)

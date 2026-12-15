@@ -1,7 +1,7 @@
 /**
- *  @file    server.cpp
+ *  @file server.cpp
  *
- * Driver program for the server.  Note that it is easy to reuse the
+ * @brief Driver program for the server.  Note that it is easy to reuse the
  * server for other distributed programs.  Pretty much all that must
  * change are the functions registered with the communciations
  * manager.

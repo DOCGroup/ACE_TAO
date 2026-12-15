@@ -1,6 +1,5 @@
 /**
- *  @file    LSOCK.h
- *
+ *  @file LSOCK.h
  *  @author Doug Schmidt
  */
 

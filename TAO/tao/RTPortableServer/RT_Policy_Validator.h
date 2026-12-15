@@ -1,8 +1,6 @@
 /**
- *  @file    RT_Policy_Validator.h
- *
- *  This file contains the declaration for the RTCORBA policy validator.
- *
+ *  @file RT_Policy_Validator.h
+ *  @brief This file contains the declaration for the RTCORBA policy validator.
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>
  *  @author  Frank Hunleth  <fhuntleth@cs.wustl.edu>
  */

@@ -1,7 +1,7 @@
 /**
  *  @file Transport_Acceptor.h
  *
- *  Interface for the Acceptor component of the TAO pluggable protocol
+ *  @brief Interface for the Acceptor component of the TAO pluggable protocol
  *  framework.
  *
  *  @author  Fred Kuhns <fredk@cs.wustl.edu>
@@ -44,8 +44,6 @@ namespace TAO
   class ObjectKey;
 }
 
-// ****************************************************************
-
 /// The TAO-specific OMG assigned value for the TAG_ORB_TYPE tagged
 /// component.
 /**
@@ -54,8 +52,6 @@ namespace TAO
  * types later.
  */
 CORBA::ULong const TAO_ORB_TYPE = 0x54414f00U;
-
-// ****************************************************************
 
 /**
  * @class TAO_Acceptor

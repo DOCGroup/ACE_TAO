@@ -1,7 +1,7 @@
 /**
- *  @file    root_ex_idl.h
+ *  @file root_ex_idl.h
  *
- *  Concrete visitor for the Root class
+ *  @brief Concrete visitor for the Root class
  *  This one provides code generation for elements of the Root node in the
  *  CIAO executor IDL.
  *
@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_root_ex_idl
  *
- * @brief be_visitor_root_ex_idl
- *
- * This is a concrete visitor to generate the CIAO executor
+ * @brief This is a concrete visitor to generate the CIAO executor
  * IDL for root
  */
 class be_visitor_root_ex_idl : public be_visitor_root

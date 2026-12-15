@@ -1,6 +1,5 @@
 /**
- *  @file   EventChannelFactory_i.h
- *
+ *  @file EventChannelFactory_i.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
 

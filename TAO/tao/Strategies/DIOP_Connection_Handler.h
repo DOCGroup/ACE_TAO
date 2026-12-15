@@ -1,6 +1,5 @@
 /**
- *  @file   DIOP_Connection_Handler.h
- *
+ *  @file DIOP_Connection_Handler.h
  *  @author  Michael Kircher
  */
 

@@ -1,7 +1,7 @@
 /**
- *  @file    FT_Creator.cpp
+ *  @file FT_Creator.cpp
  *
- *  This file is part of Fault Tolerant CORBA.
+ *  @brief This file is part of Fault Tolerant CORBA.
  *  Main wrapped around TAO_Object_Group_Creator
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>

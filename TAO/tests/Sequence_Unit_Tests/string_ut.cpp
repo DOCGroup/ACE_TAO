@@ -1,8 +1,6 @@
 /**
  * @file
- *
  * @brief Unit test for CORBA string
- *
  * @author Johnny Willemsen
  */
 #include "testing_string_traits.hpp"

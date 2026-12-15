@@ -1,6 +1,5 @@
 /**
- *  @file    OrbShutdownTask.h
- *
+ *  @file OrbShutdownTask.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
 

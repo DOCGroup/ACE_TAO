@@ -1,7 +1,7 @@
 /**
- *  @file    marshal_ss.h
+ *  @file marshal_ss.h
  *
- *  Visitors for generation of code for Arguments. This generates the
+ *  @brief Visitors for generation of code for Arguments. This generates the
  *  code to pass the arguments to the call to the marshaler/demarshaler
  *
  *  @author Aniruddha Gokhale
@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_args_marshal_ss
  *
- * @brief be_visitor_args_marshal_ss
- *
- * Code to be generated when making the invocation
+ * @brief Code to be generated when making the invocation
  */
 class be_visitor_args_marshal_ss : public be_visitor_args
 {

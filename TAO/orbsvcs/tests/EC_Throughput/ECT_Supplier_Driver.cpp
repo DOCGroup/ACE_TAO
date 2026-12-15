@@ -21,7 +21,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return driver.run (argc, argv);
 }
 
-// ****************************************************************
 
 void
 ECT_Supplier_Driver::shutdown_consumer ()

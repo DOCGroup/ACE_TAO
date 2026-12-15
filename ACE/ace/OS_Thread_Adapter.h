@@ -1,6 +1,5 @@
 /**
  *  @file OS_Thread_Adapter.h
- *
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
 

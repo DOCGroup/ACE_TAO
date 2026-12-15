@@ -1,8 +1,6 @@
 /**
- *  @file    ub_string.h
- *
- *   Tests unbounded string
- *
+ *  @file ub_string.h
+ *   @brief Tests unbounded string
  *  @author   Aniruddha Gokhale
  */
 

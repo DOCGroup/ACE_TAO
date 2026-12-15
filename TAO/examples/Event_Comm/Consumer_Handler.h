@@ -1,7 +1,7 @@
 /**
- *  @file    Consumer_Handler.h
+ *  @file Consumer_Handler.h
  *
- *  Subclass of Corba_Handler that sets up the Consumer handler
+ *  @brief Subclass of Corba_Handler that sets up the Consumer handler
  *  for use with the ACE ACE_Reactor.
  *
  *  @author Douglas C. Schmidt (d.schmidt@vanderbilt.edu) and Pradeep Gore (pradeep@cs.wustl.edu)

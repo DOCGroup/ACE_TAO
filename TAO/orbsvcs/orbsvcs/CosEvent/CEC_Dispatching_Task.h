@@ -1,6 +1,5 @@
 /**
- *  @file   CEC_Dispatching_Task.h
- *
+ *  @file CEC_Dispatching_Task.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 
@@ -64,8 +63,6 @@ private:
   ACE_Locked_Data_Block<ACE_Lock_Adapter<TAO_SYNCH_MUTEX>> data_block_;
 };
 
-// ****************************************************************
-
 class TAO_Event_Serv_Export TAO_CEC_Dispatch_Command : public ACE_Message_Block
 {
 public:
@@ -87,8 +84,6 @@ public:
   virtual int execute () = 0;
 };
 
-// ****************************************************************
-
 class TAO_Event_Serv_Export TAO_CEC_Shutdown_Task_Command : public TAO_CEC_Dispatch_Command
 {
 public:
@@ -102,8 +97,6 @@ public:
   /// Command callback
   int execute () override;
 };
-
-// ****************************************************************
 
 class TAO_Event_Serv_Export TAO_CEC_Push_Command : public TAO_CEC_Dispatch_Command
 {
@@ -130,8 +123,6 @@ private:
   /// The event
   CORBA::Any event_;
 };
-
-// ****************************************************************
 
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
 class TAO_Event_Serv_Export TAO_CEC_Invoke_Command : public TAO_CEC_Dispatch_Command

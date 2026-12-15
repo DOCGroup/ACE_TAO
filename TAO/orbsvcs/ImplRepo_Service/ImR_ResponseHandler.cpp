@@ -1,7 +1,5 @@
 /**
-*  @file   ImR_ResponseHandler.cpp
-*
-*
+*  @file ImR_ResponseHandler.cpp
 */
 
 #include "ImR_ResponseHandler.h"

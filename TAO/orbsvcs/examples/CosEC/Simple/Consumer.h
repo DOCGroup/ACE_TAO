@@ -1,6 +1,5 @@
 /**
- *  @file   Consumer.h
- *
+ *  @file Consumer.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 #ifndef CONSUMER_H

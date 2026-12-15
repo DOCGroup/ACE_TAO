@@ -1,7 +1,7 @@
 /**
- *  @file    Thread_Bounded_Packet_Relay.h
+ *  @file Thread_Bounded_Packet_Relay.h
  *
- *  This code provides a thread based implementation
+ *  @brief This code provides a thread based implementation
  *  of the bounded packet relay example.
  *
  *  @author Chris Gill <cdgill@cs.wustl.edu> and Douglas C. Schmidt

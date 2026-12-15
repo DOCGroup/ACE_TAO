@@ -54,7 +54,6 @@ private:
   ACE_Barrier * const synchronizer_;
 };
 
-// ****************************************************************
 struct Client_Options
 {
   ACE_TCHAR const *ior { ACE_TEXT("file://test.ior") };
@@ -400,8 +399,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   return 0;
 }
-
-// ****************************************************************
 
 Worker_Thread::Worker_Thread (CORBA::ORB_ptr orb,
                               Test_ptr server,

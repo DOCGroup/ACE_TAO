@@ -1,6 +1,5 @@
 /**
  * @file PG_Object_Group_Manipulator.h
- *
  * @author Dale Wilson <wilson_d@ociweb.com>
  */
 

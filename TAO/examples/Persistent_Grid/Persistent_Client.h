@@ -1,8 +1,6 @@
 /**
- *  @file    Persistent_Client.h
- *
- *  This class implements the interface calls for RMI.
- *
+ *  @file Persistent_Client.h
+ *  @brief This class implements the interface calls for RMI.
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
 

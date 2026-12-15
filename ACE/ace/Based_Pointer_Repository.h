@@ -1,6 +1,5 @@
 /**
- *  @file    Based_Pointer_Repository.h
- *
+ *  @file Based_Pointer_Repository.h
  *  @author Dietrich Quehl <Dietrich.Quehl@med.siemens.de>
  *  @author Douglas C. Schmidt <schmidt@.cs.wustl.edu>
  */
@@ -71,7 +70,6 @@ private:
   /// order to avoid circular header inclusion dependencies.
   std::unique_ptr<ACE_Based_Pointer_Repository_Rep> rep_;
 };
-
 
 /// Declare a process wide singleton
 ACE_SINGLETON_DECLARE (ACE_Singleton, ACE_Based_Pointer_Repository, ACE_SYNCH_RW_MUTEX)

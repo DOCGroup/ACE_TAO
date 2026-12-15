@@ -1,8 +1,6 @@
 /**
  * @file FT_Service_Callbacks.h
- *
- * A concrete FT service callback implementation
- *
+ * @brief A concrete FT service callback implementation
  * @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
 

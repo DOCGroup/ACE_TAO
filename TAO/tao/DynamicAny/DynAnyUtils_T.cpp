@@ -1,8 +1,6 @@
 /**
- *  @file    DynAnyUtils_T.cpp
- *
- *  Implementation of templatized common code used in Dynamic Any
- *
+ *  @file DynAnyUtils_T.cpp
+ *  @brief Implementation of templatized common code used in Dynamic Any
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 #ifndef TAO_DYNANYUTILS_T_CPP

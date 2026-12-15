@@ -58,8 +58,6 @@ CEC_Counting_Supplier::disconnect_push_supplier ()
     CosEventChannelAdmin::ProxyPushConsumer::_nil ();
 }
 
-// ****************************************************************
-
 CEC_Counting_Supplier_Task::
     CEC_Counting_Supplier_Task (CEC_Counting_Supplier *s,
                                 int milliseconds)
@@ -127,7 +125,6 @@ CEC_Counting_Supplier_Task::run ()
   while (!stop_requested);
 }
 
-// ****************************************************************
 
 void
 CEC_Pull_Counting_Supplier::connect (

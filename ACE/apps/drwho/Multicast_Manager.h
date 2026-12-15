@@ -1,6 +1,5 @@
 /**
- *  @file    Multicast_Manager.h
- *
+ *  @file Multicast_Manager.h
  *  @author Douglas C. Schmidt
  */
 

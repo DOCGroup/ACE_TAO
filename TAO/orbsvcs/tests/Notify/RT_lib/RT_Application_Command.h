@@ -1,6 +1,5 @@
 /**
  *  @file RT_Application_Command.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 

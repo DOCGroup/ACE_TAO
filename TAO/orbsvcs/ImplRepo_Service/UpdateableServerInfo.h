@@ -1,6 +1,5 @@
 /**
 *  @file UpdateableServerInfo.h
-*
 */
 
 #ifndef UPDATEABLE_SERVER_INFO_H

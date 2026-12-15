@@ -1,17 +1,13 @@
 /**
- *  @file    short.cpp
- *
- *  tests shorts
- *
+ *  @file short.cpp
+ *  @brief tests shorts
  *  @author   Aniruddha Gokhale
  */
 
 #include "helper.h"
 #include "short.h"
 
-// ************************************************************************
 //               Test_Short
-// ************************************************************************
 
 Test_Short::Test_Short ()
   : opname_ ("test_short")

@@ -1,7 +1,7 @@
 /**
- *  @file    SOCK_Connector_Test.cpp
+ *  @file SOCK_Connector_Test.cpp
  *
- *   This is a test of ACE_SOCK_Connector, focusing on failure cases more
+ *   @brief This is a test of ACE_SOCK_Connector, focusing on failure cases more
  *   than on success cases.
  *
  *  @author Steve Huston <shuston@riverace.com>

@@ -1,7 +1,7 @@
 /**
- *  @file     post_completions.cpp
+ *  @file post_completions.cpp
  *
- *  This program demonstrates how to post fake completions to The
+ *  @brief This program demonstrates how to post fake completions to The
  *  Proactor. It also shows the how to specify the particular
  *  real-time signals to post completions. The Real-time signal
  *  based completion strategy is implemented with

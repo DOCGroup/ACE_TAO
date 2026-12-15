@@ -1,8 +1,6 @@
 /**
 *  @file XML_Backing_Store.h
-*
-*  This class defines an implementation of the backing store as a single XML file.
-*
+*  @brief This class defines an implementation of the backing store as a single XML file.
 *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
 *  @author Priyanka Gontla <gontla_p@ociweb.com>
 */

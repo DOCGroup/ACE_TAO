@@ -1,6 +1,5 @@
 /**
- *  @file   HTIOP_Completion_Handler.h
- *
+ *  @file HTIOP_Completion_Handler.h
  *  @author Priyanka Gontla <gontla_p@ociweb.com>
  */
 
@@ -26,7 +25,6 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_ORB_Core;
-// ****************************************************************
 
 namespace TAO
 {

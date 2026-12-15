@@ -1,5 +1,5 @@
 /*
- *  @file   SCIOP_Acceptor.h
+ *  @file SCIOP_Acceptor.h
  *
  *  SCIOP specific acceptor processing
  *

@@ -1,6 +1,5 @@
 /**
- *  @file    Timeprobe.h
- *
+ *  @file Timeprobe.h
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
 

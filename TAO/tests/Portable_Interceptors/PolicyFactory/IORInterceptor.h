@@ -1,8 +1,6 @@
 /**
  * @file IORInterceptor.h
- *
- * Implementation header for the IOR test interceptor.
- *
+ * @brief Implementation header for the IOR test interceptor.
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

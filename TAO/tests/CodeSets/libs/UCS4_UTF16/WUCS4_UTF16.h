@@ -1,6 +1,5 @@
 /**
- *  @file    WUCS4_UTF16.h
- *
+ *  @file WUCS4_UTF16.h
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
 
@@ -16,8 +15,6 @@
 
 #include "ace/CDR_Stream.h"
 #include "WUCS4_UTF16_export.h"
-
-// ****************************************************************
 
 /**
  * @class WUCS4_UTF16

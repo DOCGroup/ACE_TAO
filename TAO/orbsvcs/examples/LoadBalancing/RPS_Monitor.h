@@ -1,6 +1,5 @@
 /**
  *  @file RPS_Monitor.h
- *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

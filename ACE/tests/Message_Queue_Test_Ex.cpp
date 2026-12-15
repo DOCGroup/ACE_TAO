@@ -1,7 +1,7 @@
 /**
- *  @file    Message_Queue_Test_Ex.cpp
+ *  @file Message_Queue_Test_Ex.cpp
  *
- *    This is:
+ *    @brief This is:
  *    1. A simple test of the ACE_Message_Queue_Ex that executes
  *       a performance measurement test for both single-threaded
  *       (null synch) and thread-safe ACE_Message_Queue_Ex

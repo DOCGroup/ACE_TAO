@@ -1,8 +1,6 @@
 /**
- *  @file    client.h
- *
- *  Test client for the Property Service.
- *
+ *  @file client.h
+ *  @brief Test client for the Property Service.
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
 

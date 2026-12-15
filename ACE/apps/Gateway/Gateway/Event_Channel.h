@@ -1,6 +1,5 @@
 /**
- *  @file    Event_Channel.h
- *
+ *  @file Event_Channel.h
  *  @author Doug Schmidt <d.schmidt@vanderbilt.edu>
  */
 
@@ -43,6 +42,8 @@ public:
   /// Close down the Channel.
   virtual int close (u_long = 0);
 
+  /// @name Proxy management methods
+  /// @{
   /**
    * Initiate the connection of the @c Connection_Handler to its peer.
    * Second paratemer is used for thread connection-handler which will
@@ -66,6 +67,7 @@ public:
   /// Locate the @c Connection_Handler with @a connection_id.
   int find_proxy (ACE_INT32 connection_id,
                   Connection_Handler *&);
+  /// @}
 
   /// Subscribe the @c Consumer_Dispatch_Set to receive events that
   /// match @c Event_Key.

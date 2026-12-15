@@ -1,9 +1,7 @@
 /**
- *  @file     gauge.cpp
- *
- * Class implemtation for SMI Gauge32 class.
+ *  @file gauge.cpp
+ * @brief Class implemtation for SMI Gauge32 class.
  * @note This does not behave exactly as a Gauge described in RFC 1155
- *
  *  @author Peter E MellquistMichael R MacFaden  mrm@cisco.com - rework & ACE port
  */
 

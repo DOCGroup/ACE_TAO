@@ -1,6 +1,5 @@
 /**
- *  @file   Kokyu_dsrt.h
- *
+ *  @file Kokyu_dsrt.h
  *  @author Venkita Subramonian (venkita@cs.wustl.edu)
  */
 

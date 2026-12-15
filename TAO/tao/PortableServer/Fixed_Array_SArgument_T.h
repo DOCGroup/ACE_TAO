@@ -1,6 +1,5 @@
 /**
- *  @file    Fixed_Array_SArgument_T.h
- *
+ *  @file Fixed_Array_SArgument_T.h
  *  @authors Jeff Parsons, Carlos O'Ryan and Ossama Othman
  */
 #ifndef TAO_FIXED_ARRAY_SARGUMENT_T_H

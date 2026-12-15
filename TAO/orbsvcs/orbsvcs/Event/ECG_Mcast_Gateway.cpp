@@ -702,8 +702,6 @@ TAO_ECG_Mcast_Gateway::run (CORBA::ORB_ptr orb,
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 
-// ****************************************************************
-
 ACE_STATIC_SVC_DEFINE (TAO_ECG_Mcast_Gateway,
                        ACE_TEXT ("ECG_Mcast_Gateway"),
                        ACE_SVC_OBJ_T,

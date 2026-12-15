@@ -1,8 +1,6 @@
 /**
- *  @file     DIOP_Profile.h
- *
- *   DIOP profile specific processing
- *
+ *  @file DIOP_Profile.h
+ *   @brief DIOP profile specific processing
  *  @author  Michael Kircher
  */
 

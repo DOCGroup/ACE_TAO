@@ -1,7 +1,7 @@
 /**
- * @file   ServerORBInitializer.h
+ * @file ServerORBInitializer.h
  *
- * Implementation header for the PICurrentTest server-side ORB
+ * @brief Implementation header for the PICurrentTest server-side ORB
  * initializer.
  *
  * @author Ossama Othman <ossama@uci.edu>

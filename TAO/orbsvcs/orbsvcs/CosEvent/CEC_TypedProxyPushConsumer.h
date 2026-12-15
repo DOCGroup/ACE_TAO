@@ -1,6 +1,5 @@
 /**
- *  @file   CEC_TypedProxyPushConsumer.h
- *
+ *  @file CEC_TypedProxyPushConsumer.h
  *  @author Jon Astle (jon@astle45.fsnet.co.uk)
  *
  *  Based on the untyped version by Carlos O'Ryan (coryan@cs.wustl.edu)
@@ -137,8 +136,6 @@ private:
   /// Store the default POA.
   PortableServer::POA_var default_POA_;
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_CEC_TypedProxyPushConsumer_Guard

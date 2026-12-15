@@ -209,7 +209,6 @@ private:
 };
 #endif // ACE_HAS_THREADS
 
-// ****************************************************************
 /// @note The argument vector will be corrupted upon return
 int
 TAO::ORB::open_global_services (int argc, ACE_TCHAR **argv)

@@ -1,6 +1,5 @@
 /**
- *  @file   Fault_Detector_T.h
- *
+ *  @file Fault_Detector_T.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
 

@@ -1,8 +1,6 @@
 /**
- *  @file    Client_i.h
- *
- *  Definition of the Chat Client class, Client_i.
- *
+ *  @file Client_i.h
+ *  @brief Definition of the Chat Client class, Client_i.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
 

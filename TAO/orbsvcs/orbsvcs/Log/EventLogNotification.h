@@ -1,8 +1,6 @@
 /**
- *  @file   EventLogNotification.h
- *
- *  Methods to enable log-generated events.
- *
+ *  @file EventLogNotification.h
+ *  @brief Methods to enable log-generated events.
  *  @author D A Hanvey <d.hanvey@qub.ac.uk>
  */
 

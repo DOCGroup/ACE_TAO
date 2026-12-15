@@ -1,9 +1,8 @@
 /**
- *  @file    Token_Invariants.h
- *
+ *  @file Token_Invariants.h
  *  @author Tim Harrison (harrison@cs.wustl.edu)
  *
- *   Allows applications to test that invariants are always
+ *   @brief Allows applications to test that invariants are always
  *   satisfied.  Can test mutexes and readers/writer locks.  Does
  *   not test recursive acquisition.
  */

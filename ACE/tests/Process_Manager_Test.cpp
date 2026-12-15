@@ -1,7 +1,7 @@
 /**
- *  @file    Process_Manager_Test.cpp
+ *  @file Process_Manager_Test.cpp
  *
- *    This program tests the various methods provided by
+ *    @brief This program tests the various methods provided by
  *    @c ACE_Process_Manager.  It illustrates both the explicit @a wait
  *    functions and the Reactor-style auto-reaping.  There's an
  *    Exit_Handler class that can print out (in Debug mode) when a

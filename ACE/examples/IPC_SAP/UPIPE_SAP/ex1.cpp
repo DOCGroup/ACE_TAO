@@ -1,7 +1,7 @@
 /**
- *  @file   ex1.cpp
+ *  @file ex1.cpp
  *
- *  Example for using @c ACE_UPIPE_SAP and @c ACE_Thread for
+ *  @brief Example for using @c ACE_UPIPE_SAP and @c ACE_Thread for
  *  intra-process communication.
  *
  *  @author Gerhard Lenzer and Douglas C. Schmidt

@@ -47,8 +47,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return event_service.run (argc, argv);
 }
 
-// ****************************************************************
-
 Event_Service::~Event_Service () = default;
 
 int

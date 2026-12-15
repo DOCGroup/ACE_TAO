@@ -1,7 +1,7 @@
 /**
- *  @file    facet_svts.h
+ *  @file facet_svts.h
  *
- *  Concrete visitor for the Component node.
+ *  @brief Concrete visitor for the Component node.
  *  This provides for code generation for the facet servant
  *  class definition
  *
@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_facet_svts
  *
- * @brief be_visitor_facet_svts
- *
- * This is a concrete visitor to generate the facet servant defn
+ * @brief This is a concrete visitor to generate the facet servant defn
  * for a component.
  */
 class be_visitor_facet_svts : public be_visitor_interface

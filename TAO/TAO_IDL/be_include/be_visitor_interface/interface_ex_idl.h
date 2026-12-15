@@ -1,7 +1,7 @@
 /**
- *  @file    interface_ex_idl.h
+ *  @file interface_ex_idl.h
  *
- *  Concrete visitor for the Interface node.
+ *  @brief Concrete visitor for the Interface node.
  *  This provides for code generation in the CIAO
  *  executor IDL
  *
@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_interface_ex_idl
  *
- * @brief be_visitor_interface_ex_idl
- *
- * This is a concrete visitor to generate the
+ * @brief This is a concrete visitor to generate the
  * CIAO executor IDL for interface
  */
 class be_visitor_interface_ex_idl : public be_visitor_interface

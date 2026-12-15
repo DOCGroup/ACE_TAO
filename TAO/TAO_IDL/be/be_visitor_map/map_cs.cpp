@@ -1,16 +1,12 @@
 /**
- *  @file    map_cs.cpp
- *
- *  Visitor generating code for Maps in the client stubs file
- *
+ *  @file map_cs.cpp
+ *  @brief Visitor generating code for Maps in the client stubs file
  *  @author Tyler Mayoff
  */
 
 #include "map.h"
 
-// ************************************************************
 // Root visitor for client stub class
-// ************************************************************
 
 be_visitor_map_cs::be_visitor_map_cs (be_visitor_context *ctx)
   : be_visitor_decl (ctx)

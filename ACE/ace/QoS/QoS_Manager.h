@@ -1,6 +1,5 @@
 /**
- *  @file    QoS_Manager.h
- *
+ *  @file QoS_Manager.h
  *  @author Vishal Kachroo
  */
 

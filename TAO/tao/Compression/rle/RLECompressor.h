@@ -1,6 +1,5 @@
 /**
- *  @file   RLECompressor.h
- *
+ *  @file RLECompressor.h
  *  @author Derek Dominish  <derek.dominish@dsto.defence.gov.au>
  */
 

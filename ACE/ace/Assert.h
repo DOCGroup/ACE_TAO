@@ -1,6 +1,5 @@
 /**
- *  @file    Assert.h
- *
+ *  @file Assert.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

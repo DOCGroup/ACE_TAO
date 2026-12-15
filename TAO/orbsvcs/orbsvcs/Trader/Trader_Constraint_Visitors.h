@@ -1,6 +1,5 @@
 /**
- *  @file    Trader_Constraint_Visitors.h
- *
+ *  @file Trader_Constraint_Visitors.h
  *  @author Seth Widoff <sbw1@cs.wustl.edu>
  */
 

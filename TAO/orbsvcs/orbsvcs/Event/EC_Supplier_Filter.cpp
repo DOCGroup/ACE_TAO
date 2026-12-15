@@ -8,7 +8,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// ****************************************************************
 
 void
 TAO_EC_Filter_Worker::work (TAO_EC_ProxyPushSupplier *supplier)

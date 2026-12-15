@@ -1,6 +1,5 @@
 /**
  * @file Table_Adapter.cpp
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 
@@ -180,8 +179,6 @@ TAO_Table_Adapter::find_object (TAO::ObjectKey &key,
     }
   return true;
 }
-
-// ****************************************************************
 
 TAO_Adapter*
 TAO_Table_Adapter_Factory::create (TAO_ORB_Core *oc)

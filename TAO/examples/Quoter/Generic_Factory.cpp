@@ -1,8 +1,6 @@
 /**
- *  @file    Generic_Factory.cpp
- *
- *  The server for the GenericFactory for the quoter example.
- *
+ *  @file Generic_Factory.cpp
+ *  @brief The server for the GenericFactory for the quoter example.
  *  @author Michael Kircher (mk1@cs.wustl.edu)
  */
 

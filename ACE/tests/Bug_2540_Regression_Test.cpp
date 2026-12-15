@@ -1,7 +1,7 @@
 /**
  * @file Bug_2540_Regression_Test.cpp
  *
- * Reproduces the problems reported in bug 2540
+ * @brief Reproduces the problems reported in bug 2540
  *   https://github.com/DOCGroup/bugzilla/issues/2540
  *
  * @author Carlos O'Ryan <coryan@atdesk.com>

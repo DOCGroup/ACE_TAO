@@ -1,6 +1,5 @@
 /**
- *  @file    Thread_Pool.h
- *
+ *  @file Thread_Pool.h
  *  @author Irfan Pyarali
  *  @author Johnny Willemsen
  */

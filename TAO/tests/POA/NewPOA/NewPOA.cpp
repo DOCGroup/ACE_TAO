@@ -1,7 +1,7 @@
 /**
- *  @file    NewPOA.cpp
+ *  @file NewPOA.cpp
  *
- *  This program demonstrates creation of new POAs, as children of the root POA or the
+ *  @brief This program demonstrates creation of new POAs, as children of the root POA or the
  *  existing POA.
  *  There are three new POA created in this example.
  *  The hierarchy of POAs looks like this.

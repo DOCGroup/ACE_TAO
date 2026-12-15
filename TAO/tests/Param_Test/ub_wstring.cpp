@@ -1,8 +1,6 @@
 /**
- *  @file    ub_wstring.cpp
- *
- *  tests unbounded wide strings
- *
+ *  @file ub_wstring.cpp
+ *  @brief tests unbounded wide strings
  *  @author   Jeff Parsons <parsons@cs.wustl.edu>
  */
 
@@ -10,9 +8,7 @@
 #include "ub_wstring.h"
 #include "ace/OS_NS_wchar.h"
 
-// ************************************************************************
 //               Test_Unbounded_WString
-// ************************************************************************
 
 Test_Unbounded_WString::Test_Unbounded_WString ()
   : opname_ ("test_unbounded_wstring")

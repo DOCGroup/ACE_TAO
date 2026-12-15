@@ -1,8 +1,6 @@
 /**
  *  @file ZIOP.h
- *
- *  Dynamic loader object for the ZIOP library
- *
+ *  @brief Dynamic loader object for the ZIOP library
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

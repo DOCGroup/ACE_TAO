@@ -42,7 +42,6 @@ parse_args (int argc,
   return 0;
 }
 
-//*************************************************************************
 class Task
   : public virtual IORTable::Locator,
     public virtual CORBA::LocalObject

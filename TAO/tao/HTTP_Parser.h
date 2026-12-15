@@ -1,6 +1,5 @@
 /**
- *  @file   HTTP_Parser.h
- *
+ *  @file HTTP_Parser.h
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

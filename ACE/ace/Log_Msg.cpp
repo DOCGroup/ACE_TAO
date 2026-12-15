@@ -3513,8 +3513,6 @@ ACE_Log_Msg::log_priority_enabled (ACE_Log_Priority log_priority,
 
 #endif /* ACE_LACKS_VA_FUNCTIONS */
 
-// ****************************************************************
-
 void
 ACE_Log_Msg::init_hook (ACE_OS_Log_Msg_Attributes &attributes
 # if defined (ACE_HAS_WIN32_STRUCTURED_EXCEPTIONS)

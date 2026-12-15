@@ -1,6 +1,5 @@
 /**
- *  @file   Endpoint_Strategy.cpp
- *
+ *  @file Endpoint_Strategy.cpp
  *  @author Sumedh Mungee <sumedh@cs.wustl.edu>
  */
 

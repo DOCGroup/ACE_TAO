@@ -98,9 +98,12 @@ private:
   /// @name Peer map types
   /// @{
 
+  /// @name Peer map aliases
+  /// @{
   using PEER_MAP = ACE_Map_Manager<ROUTING_KEY, Peer_Handler *, ACE_SYNCH_RW_MUTEX>;
   using PEER_ITERATOR = ACE_Map_Iterator<ROUTING_KEY, Peer_Handler *, ACE_SYNCH_RW_MUTEX>;
   using PEER_ENTRY = ACE_Map_Entry<ROUTING_KEY, Peer_Handler *>;
+  /// @}
 
   /// @}
 

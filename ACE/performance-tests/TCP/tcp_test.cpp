@@ -1,8 +1,6 @@
 /**
- *  @file   tcp_test.cpp
- *
- * Measures TCP round-trip performance.
- *
+ *  @file tcp_test.cpp
+ * @brief Measures TCP round-trip performance.
  *  @author Based on udp_test by Fred Kuhns and David L. LevineModified by Carlos O'Ryan and Nanbor Wang.
  */
 
@@ -85,8 +83,6 @@ usage ()
               "  [-w to use the ACE WFMO reactor]\n"
               "  targethost\n"));
 }
-
-// ****************************************************************
 
 class Client : public ACE_Event_Handler
 {
@@ -299,8 +295,6 @@ Client::shutdown ()
 
   return n;
 }
-
-// ****************************************************************
 
 class Server : public ACE_Event_Handler
 {

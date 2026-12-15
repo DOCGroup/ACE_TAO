@@ -1,6 +1,5 @@
 /**
- *  @file     UIPMC_Mcast_Transport.h
- *
+ *  @file UIPMC_Mcast_Transport.h
  *  @author Vladimir Zykov <vz@prismtech.com>
  */
 

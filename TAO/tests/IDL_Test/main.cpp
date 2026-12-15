@@ -1,7 +1,7 @@
 /**
- *  @file    main.cpp
+ *  @file main.cpp
  *
- *  We test the pragma prefixes generated in pragma.idl, and
+ *  @brief We test the pragma prefixes generated in pragma.idl, and
  *  the values of some generated constants in constants.idl.
  *
  *  @author Jeff Parsons <parsons@cs.wustl.edu>

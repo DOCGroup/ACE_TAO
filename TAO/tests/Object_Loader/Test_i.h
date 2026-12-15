@@ -1,6 +1,5 @@
 /**
- *  @file   Test_i.h
- *
+ *  @file Test_i.h
  *  @author Carlos O'Ryan
  */
 

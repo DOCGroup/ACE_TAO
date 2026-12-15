@@ -1,6 +1,4 @@
-// ******************************************************************
 // Include Section
-// ******************************************************************
 
 #include "ace/Get_Opt.h"
 #include "ace/Argv_Type_Converter.h"
@@ -19,18 +17,14 @@
 
 #include <memory>
 
-// ******************************************************************
 // Data Section
-// ******************************************************************
 
 struct Supplier_Options
 {
   ACE_TCHAR const* ior_output_file { ACE_TEXT ("supplier.ior") };
 };
 
-// ******************************************************************
 // Subroutine Section
-// ******************************************************************
 
 // The supplier will not start sending events until the
 // go() operation is invoked.
@@ -151,9 +145,7 @@ create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
   return supplier;
 }
 
-// ******************************************************************
 // Main Section
-// ******************************************************************
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR* argv[])

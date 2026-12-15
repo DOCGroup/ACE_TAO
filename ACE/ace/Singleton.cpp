@@ -418,8 +418,6 @@ template <class TYPE, class ACE_LOCK>
 ACE_Unmanaged_TSS_Singleton<TYPE, ACE_LOCK> *
 ACE_Unmanaged_TSS_Singleton<TYPE, ACE_LOCK>::singleton_ = nullptr;
 
-/*************************************************************************/
-
 // Pointer to the Singleton instance.
 template <class TYPE, class ACE_LOCK> ACE_DLL_Singleton_T<TYPE, ACE_LOCK> *
 ACE_DLL_Singleton_T<TYPE, ACE_LOCK>::singleton_ = nullptr;
@@ -535,9 +533,7 @@ ACE_DLL_Singleton_T<TYPE, ACE_LOCK>::name ()
   return this->instance ()->name ();
 }
 
-/**********************************************************************/
-
-template <class TYPE> ACE_TCHAR const *
+template <class TYPE> ACE_TCHAR const*
 ACE_DLL_Singleton_Adapter_T<TYPE>::dll_name ()
 {
   // @todo make this a constant somewhere (or it there already is one

@@ -1,6 +1,5 @@
 /**
- *  @file    CSD_TP_Custom_Request.h
- *
+ *  @file CSD_TP_Custom_Request.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
 #ifndef TAO_CSD_TP_CUSTOM_REQUEST_H

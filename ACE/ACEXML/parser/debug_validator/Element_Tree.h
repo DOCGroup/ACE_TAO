@@ -1,6 +1,5 @@
 /**
- *  @file    Element_Tree.h
- *
+ *  @file Element_Tree.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
 #ifndef _ACEXML_ELEMENT_TREE_H_

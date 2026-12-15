@@ -1,8 +1,6 @@
 /**
- *  @file   Policy_Current.h
- *
- * An implementation for the CORBA::PolicyCurrent interface.
- *
+ *  @file Policy_Current.h
+ * @brief An implementation for the CORBA::PolicyCurrent interface.
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 

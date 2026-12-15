@@ -1,8 +1,6 @@
 /**
- *  @file    TAO_UTO.h
- *
- *  This class implements the CosTime::UTO IDL interface.
- *
+ *  @file TAO_UTO.h
+ *  @brief This class implements the CosTime::UTO IDL interface.
  *  @author Vishal Kachroo  <vishal@cs.wustl.edu>
  */
 

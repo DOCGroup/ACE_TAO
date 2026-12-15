@@ -1,6 +1,5 @@
 /**
  * @file Consumer.cpp
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 

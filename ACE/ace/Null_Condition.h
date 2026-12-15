@@ -1,6 +1,5 @@
 /**
- *  @file    Null_Condition.h
- *
+ *  @file Null_Condition.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 
@@ -67,7 +66,6 @@ public:
   void dump () const {}
 
 protected:
-  /// Reference to the mutex lock.
   ACE_Null_Mutex &mutex_;
 
 private:

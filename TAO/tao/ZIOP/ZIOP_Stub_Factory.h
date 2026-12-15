@@ -1,7 +1,7 @@
 /**
- *  @file    ZIOP_Stub_Factory.h
+ *  @file ZIOP_Stub_Factory.h
  *
- *   Defines the a factory interface for creating Stubs.
+ *   @brief Defines the a factory interface for creating Stubs.
  *   This class creates the ZIOP stub, that is used in
  *   the ZIOP library
  *

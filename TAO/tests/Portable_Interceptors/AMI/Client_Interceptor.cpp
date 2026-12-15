@@ -1,6 +1,5 @@
 /**
  * @file Client_Interceptor.cpp
- *
  * @author Carlos O'Ryan <coryan@atdesk.com>
  */
 

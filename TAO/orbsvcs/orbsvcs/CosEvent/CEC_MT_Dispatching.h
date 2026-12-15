@@ -1,6 +1,5 @@
 /**
- *  @file   CEC_MT_Dispatching.h
- *
+ *  @file CEC_MT_Dispatching.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 

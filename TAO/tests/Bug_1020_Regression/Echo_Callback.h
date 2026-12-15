@@ -2,7 +2,6 @@
 #define Echo_Callback__h_
 /**
  * @file Echo_Callback.h
- *
  * @author Carlos O'Ryan <coryan@atdesk.com>
  */
 #include "TestS.h"

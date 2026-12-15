@@ -22,10 +22,11 @@
 static std::atomic<int> amount_of_work {0};
 
 /**
- * Uses ACE manual-reset events to implement a one-shot pseudo-barrier.
+ * @brief One-shot barrier implemented with an ACE_Manual_Event.
  *
- * All waiters after the Nth waiter are allowed to proceed. The event is not
- * reset afterward. See ACE_Barrier for a reusable barrier.
+ * The Nth waiter signals the event and releases all waiting threads. The
+ * event stays signaled, so later waiters pass immediately. Use ACE_Barrier
+ * when the barrier must reset for another round.
  */
 class Pseudo_Barrier
 {

@@ -1,8 +1,6 @@
 /**
- *  @file     Push_Iterator_Factory_i.h
- *
- *   Header file for the push Web_Server::Iterator_Factory implementation.
- *
+ *  @file Push_Iterator_Factory_i.h
+ *   @brief Header file for the push Web_Server::Iterator_Factory implementation.
  *  @author  Ossama Othman <ossama@uci.edu>
  */
 

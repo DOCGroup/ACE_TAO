@@ -1,8 +1,6 @@
 /**
- *  @file    client.cpp
- *
- *  A client which uses the AMI callback model.
- *
+ *  @file client.cpp
+ *  @brief A client which uses the AMI callback model.
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
@@ -287,8 +285,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   return parameter_corruption;
 }
-
-// ****************************************************************
 
 Client::Client (A::AMI_Test_ptr server,
                 int niterations)

@@ -1,8 +1,6 @@
 /**
- *  @file    var_array.h
- *
- *   Tests arrays whose base types are of variable size
- *
+ *  @file var_array.h
+ *   @brief Tests arrays whose base types are of variable size
  *  @author   Aniruddha Gokhale
  */
 

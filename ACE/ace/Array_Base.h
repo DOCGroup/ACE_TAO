@@ -1,6 +1,5 @@
 /**
  *  @file Array_Base.h
- *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 
@@ -184,8 +183,6 @@ protected:
   friend class ACE_Array_Iterator<T>;
 };
 
-// ****************************************************************
-
 /**
  * @class ACE_Array_Iterator
  *
@@ -215,6 +212,7 @@ public:
 
   /// Returns 1 when all items have been seen, else 0.
   int done () const;
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;

@@ -1,17 +1,13 @@
 /**
- *  @file    bd_short_seq.cpp
- *
- *  tests bounded short sequences
- *
+ *  @file bd_short_seq.cpp
+ *  @brief tests bounded short sequences
  *  @author   Aniruddha Gokhale
  */
 
 #include "helper.h"
 #include "bd_short_seq.h"
 
-// ************************************************************************
 //               Test_Bounded_Short_Sequence
-// ************************************************************************
 
 Test_Bounded_Short_Sequence::Test_Bounded_Short_Sequence ()
   : opname_ ("test_bounded_short_sequence"),

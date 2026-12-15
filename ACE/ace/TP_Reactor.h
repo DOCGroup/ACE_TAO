@@ -1,7 +1,7 @@
 /**
- *  @file    TP_Reactor.h
+ *  @file TP_Reactor.h
  *
- *  The ACE_TP_Reactor (aka, Thread Pool Reactor) uses the
+ *  @brief The ACE_TP_Reactor (aka, Thread Pool Reactor) uses the
  *  Leader/Followers pattern to demultiplex events among a pool of
  *  threads.  When using a thread pool reactor, an application
  *  pre-spawns a fixed number of threads.  When these threads

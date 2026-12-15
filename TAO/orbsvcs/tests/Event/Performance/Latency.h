@@ -1,6 +1,5 @@
 /**
- *  @file   Latency.h
- *
+ *  @file Latency.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 
@@ -50,8 +49,6 @@ private:
   int remaining_messages_ {};
 };
 
-// ****************************************************************
-
 class EC_Latency_Supplier : public POA_RtecEventComm::PushSupplier
 {
 public:
@@ -63,8 +60,6 @@ public:
 
   void disconnect_push_supplier () override;
 };
-
-// ****************************************************************
 
 /// Send events in another thread
 class Task : public ACE_Task_Base

@@ -1,7 +1,7 @@
 /**
- *  @file    task_five.cpp
+ *  @file task_five.cpp
  *
- * Stress testing thread creation and thread cancellation using
+ * @brief Stress testing thread creation and thread cancellation using
  * ACE_Task.
  *
  *  @author Author: Detlef Becker <Detlef.Becker@med.siemens.de>

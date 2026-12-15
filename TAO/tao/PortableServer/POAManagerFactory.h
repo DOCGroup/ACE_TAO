@@ -1,8 +1,6 @@
 /**
- *  @file    POAManagerFactory.h
- *
- *   POAManagerFactory
- *
+ *  @file POAManagerFactory.h
+ *   @brief POAManagerFactory
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 #ifndef TAO_POAMANAGERFACTORY_H

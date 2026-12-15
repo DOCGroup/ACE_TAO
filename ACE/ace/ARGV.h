@@ -1,6 +1,5 @@
 /**
- *  @file    ARGV.h
- *
+ *  @file ARGV.h
  *  @author Doug Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Everett Anderson <eea1@cs.wustl.edu>
  */

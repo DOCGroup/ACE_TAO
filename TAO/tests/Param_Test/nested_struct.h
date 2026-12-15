@@ -1,8 +1,6 @@
 /**
- *  @file    nested_struct.h
- *
- *   Tests nested structures
- *
+ *  @file nested_struct.h
+ *   @brief Tests nested structures
  *  @author   Aniruddha Gokhale
  */
 

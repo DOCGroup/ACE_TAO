@@ -1,7 +1,7 @@
 /**
- *  @file    Recursive_Condition_Bug_Test.cpp
+ *  @file Recursive_Condition_Bug_Test.cpp
  *
- *    This test program validates the functionality of the
+ *    @brief This test program validates the functionality of the
  *    ACE_Condition<ACE_Recursive_Thread_Mutex> template
  *    specialization when combined with the
  *    ACE_Thread_Timer_Queue_Adapter on Win32 and Posix pthreads.

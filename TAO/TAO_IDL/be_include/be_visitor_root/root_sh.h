@@ -1,7 +1,7 @@
 /**
- *  @file    root_sh.h
+ *  @file root_sh.h
  *
- *  Concrete visitor for the Root class
+ *  @brief Concrete visitor for the Root class
  *  This one provides code generation for elements of the Root node in the
  *  server header.
  *
@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_root_sh
  *
- * @brief be_visitor_root_sh
- *
- * This is a concrete visitor to generate the server header for root
+ * @brief This is a concrete visitor to generate the server header for root
  */
 class be_visitor_root_sh : public be_visitor_root
 {

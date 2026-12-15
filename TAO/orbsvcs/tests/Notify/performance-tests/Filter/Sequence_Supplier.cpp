@@ -1,6 +1,4 @@
-// ******************************************************************
 // Include Section
-// ******************************************************************
 
 #include "ace/Get_Opt.h"
 
@@ -17,9 +15,7 @@
 #include "ace/OS_NS_unistd.h"
 #include <memory>
 
-// ******************************************************************
 // Data Section
-// ******************************************************************
 
 struct Supplier_Options
 {
@@ -29,9 +25,7 @@ struct Supplier_Options
 
 static constexpr CORBA::ULong amount {10};
 
-// ******************************************************************
 // Subroutine Section
-// ******************************************************************
 class sig_i : public POA_sig
 {
 public:
@@ -185,9 +179,7 @@ create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
   return supplier;
 }
 
-// ******************************************************************
 // Main Section
-// ******************************************************************
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

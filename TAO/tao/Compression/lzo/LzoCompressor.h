@@ -1,5 +1,5 @@
 /**
- *  @file   LzoCompressor.h
+ *  @file LzoCompressor.h
  *
  *  See http://www.oberhumer.com/ for the lzo interface itself
  *

@@ -137,8 +137,6 @@ EC_Counting_Supplier::disconnect_push_supplier ()
     RtecEventChannelAdmin::ProxyPushConsumer::_nil ();
 }
 
-// ****************************************************************
-
 EC_Counting_Supplier_Task::
     EC_Counting_Supplier_Task (EC_Counting_Supplier *s)
   :  supplier_ (s),

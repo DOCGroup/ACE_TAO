@@ -1,6 +1,5 @@
 /**
- *  @file    Mutex.h
- *
+ *  @file Mutex.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

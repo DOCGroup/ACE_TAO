@@ -14,8 +14,6 @@ TAO_RT_Transport_Descriptor_Private_Connection_Property::
 TAO_RT_Transport_Descriptor_Banded_Connection_Property::
   ~TAO_RT_Transport_Descriptor_Banded_Connection_Property () = default;
 
-/*************************************************************************************************/
-
 TAO_RT_Transport_Descriptor_Property*
 TAO_RT_Transport_Descriptor_Private_Connection_Property::duplicate ()
 {
@@ -38,8 +36,6 @@ TAO_RT_Transport_Descriptor_Private_Connection_Property::is_equivalent
   return (rhs != nullptr &&
           this->object_id_ == rhs->object_id_);
 }
-
-/*************************************************************************************************/
 
 TAO_RT_Transport_Descriptor_Property*
 TAO_RT_Transport_Descriptor_Banded_Connection_Property::duplicate ()

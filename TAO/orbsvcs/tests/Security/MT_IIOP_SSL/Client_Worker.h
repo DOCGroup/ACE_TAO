@@ -1,6 +1,5 @@
 /**
- *  @file   Client_Worker.h
- *
+ *  @file Client_Worker.h
  *  @author Anand Krishnan
  */
 

@@ -1,6 +1,5 @@
 /**
- *  @file   Inversion.h
- *
+ *  @file Inversion.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 

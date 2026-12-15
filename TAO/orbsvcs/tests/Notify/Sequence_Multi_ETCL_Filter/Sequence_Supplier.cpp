@@ -1,6 +1,4 @@
-// ******************************************************************
 // Include Section
-// ******************************************************************
 
 #include "ace/Get_Opt.h"
 
@@ -19,9 +17,7 @@
 
 #include <memory>
 
-// ******************************************************************
 // Data Section
-// ******************************************************************
 constexpr int events_per_batch { 16 };
 
 struct Supplier_Options
@@ -30,9 +26,7 @@ struct Supplier_Options
   ACE_TCHAR const* ior_output_file { ACE_TEXT ("supplier.ior") };
 };
 
-// ******************************************************************
 // Subroutine Section
-// ******************************************************************
 class sig_i : public POA_sig
 {
 public:
@@ -202,9 +196,7 @@ create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
   return supplier;
 }
 
-// ******************************************************************
 // Main Section
-// ******************************************************************
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

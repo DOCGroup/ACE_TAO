@@ -144,7 +144,6 @@ ACE_Blob_Reader::receive_reply ()
   size_t bytes_left = this->length_;
   size_t offset_left = this->offset_;
 
-  // ***************************************************************
   // At this point, we have stripped off the header and are ready to
   // process data. buf_ptr points to the data
 
@@ -218,7 +217,6 @@ ACE_Blob_Reader::receive_reply ()
       offset_left -= bytes_to_skip;
     }
 
-  // *****************************************************************
   // At this point we are all set to receive the actual data which the
   // user wants. We have made adjustments for offset and are ready to
   // receive the actual data. Receive the data directly into the

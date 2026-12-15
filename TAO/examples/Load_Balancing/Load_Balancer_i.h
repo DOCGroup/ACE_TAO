@@ -1,8 +1,6 @@
 /**
- *  @file   Load_Balancer_i.h
- *
- *  Defines classes that implement interfaces in Load_Balancer.idl
- *
+ *  @file Load_Balancer_i.h
+ *  @brief Defines classes that implement interfaces in Load_Balancer.idl
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
 

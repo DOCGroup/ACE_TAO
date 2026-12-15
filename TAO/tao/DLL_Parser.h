@@ -1,6 +1,5 @@
 /**
- *  @file   DLL_Parser.h
- *
+ *  @file DLL_Parser.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 

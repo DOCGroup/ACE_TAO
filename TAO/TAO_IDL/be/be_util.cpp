@@ -1,8 +1,6 @@
 /**
- *  @file    be_util.cpp
- *
- *  Static helper methods used by multiple visitors.
- *
+ *  @file be_util.cpp
+ *  @brief Static helper methods used by multiple visitors.
  *  @author Gary Maxey
  *  @author Jeff Parsons
  */

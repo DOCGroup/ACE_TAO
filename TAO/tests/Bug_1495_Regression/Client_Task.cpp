@@ -1,8 +1,7 @@
 /**
  * @file Client_Task.cpp
  * @author Will Otte <wotte@dre.vanderbilt.edu
- *
- * Implements the Client_Task class defined in Client_Task.h.
+ * @brief Implements the Client_Task class defined in Client_Task.h.
  */
 
 #include "Client_Task.h"

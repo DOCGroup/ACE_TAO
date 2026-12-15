@@ -1,8 +1,6 @@
 /**
- *  @file    any_op_ch.h
- *
- *  Concrete visitor for Enums generating code for the Any operators
- *
+ *  @file any_op_ch.h
+ *  @brief Concrete visitor for Enums generating code for the Any operators
  *  @author Aniruddha Gokhale
  */
 
@@ -12,9 +10,7 @@
 /**
  * @class be_visitor_enum_any_op_ch
  *
- * @brief be_visitor_enum_any_op_ch
- *
- * This is a concrete visitor for enum that generates the Any operator
+ * @brief This is a concrete visitor for enum that generates the Any operator
  * declarations
  */
 class be_visitor_enum_any_op_ch : public be_visitor_scope

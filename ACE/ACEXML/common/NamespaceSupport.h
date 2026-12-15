@@ -1,6 +1,5 @@
 /**
- *  @file    NamespaceSupport.h
- *
+ *  @file NamespaceSupport.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
 

@@ -1,6 +1,5 @@
 /**
- *  @file   EC_QOS_Info.h
- *
+ *  @file EC_QOS_Info.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and

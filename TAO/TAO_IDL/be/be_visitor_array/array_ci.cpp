@@ -1,8 +1,6 @@
 /**
- *  @file    array_ci.cpp
- *
- *  Visitor generating code for Arrays in the client inline.
- *
+ *  @file array_ci.cpp
+ *  @brief Visitor generating code for Arrays in the client inline.
  *  @author Aniruddha Gokhale
  */
 

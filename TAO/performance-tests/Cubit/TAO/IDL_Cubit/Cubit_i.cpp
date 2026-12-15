@@ -1,6 +1,5 @@
 /**
- *  @file    Cubit_i.cpp
- *
+ *  @file Cubit_i.cpp
  *  @author Andy Gokhale
  *  @author Sumedh Mungee and Sergio Flores-Gaitan
  */

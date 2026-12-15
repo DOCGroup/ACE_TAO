@@ -1,6 +1,5 @@
 /**
- *  @file   AMI_Primary_Replication_Strategy.h
- *
+ *  @file AMI_Primary_Replication_Strategy.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
 

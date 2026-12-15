@@ -11,7 +11,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return consumer.run (argc, argv);
 }
 
-// ****************************************************************
 
 int
 Consumer::run (int argc, ACE_TCHAR *argv[])

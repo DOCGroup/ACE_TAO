@@ -1,7 +1,7 @@
 /**
- *  @file    Directory_Changes.cpp
+ *  @file Directory_Changes.cpp
  *
- *  This application tests the working of WFMO_Reactor when users
+ *  @brief This application tests the working of WFMO_Reactor when users
  *  are interested in monitoring changes in the filesystem.
  *
  *  @author Irfan Pyarali

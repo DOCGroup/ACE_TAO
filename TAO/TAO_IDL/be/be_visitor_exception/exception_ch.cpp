@@ -1,8 +1,6 @@
 /**
- *  @file    exception_ch.cpp
- *
- *  Visitor generating code for Exception in the client header
- *
+ *  @file exception_ch.cpp
+ *  @brief Generates client header declarations for IDL exceptions.
  *  @author Aniruddha Gokhale
  */
 
@@ -11,9 +9,7 @@
 #include "global_extern.h"
 #include "utl_err.h"
 
-// ******************************************************
 // For client header.
-// ******************************************************
 
 be_visitor_exception_ch::be_visitor_exception_ch (be_visitor_context *ctx)
   : be_visitor_exception (ctx)
@@ -22,7 +18,6 @@ be_visitor_exception_ch::be_visitor_exception_ch (be_visitor_context *ctx)
 
 be_visitor_exception_ch::~be_visitor_exception_ch () = default;
 
-// Visit the Exception node and its scope.
 int be_visitor_exception_ch::visit_exception (be_exception *node)
 {
   if (node->cli_hdr_gen () || node->imported ())

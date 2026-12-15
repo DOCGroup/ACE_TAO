@@ -1,6 +1,5 @@
 /**
- *  @file    Select_Reactor_T.h
- *
+ *  @file Select_Reactor_T.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 
@@ -296,7 +295,6 @@ public:
 
   /// Calls @c remove_handler for every signal in @a sigset.
   int remove_handler (ACE_Sig_Set const &sigset) override;
-
   /// @}
 
   /// @name Suspend and resume handlers
@@ -518,8 +516,6 @@ public:
 
   /// Return the current owner of the thread.
   int owner (ACE_thread_t *) override;
-
-  /// @}
 
   /// @name Miscellaneous handler operations
   /// @{

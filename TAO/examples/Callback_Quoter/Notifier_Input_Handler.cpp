@@ -1,8 +1,6 @@
 /**
- *  @file    Notifier_Input_Handler.cpp
- *
- *  Implementation of the callback quoter Notifier_Input_Handler class.
- *
+ *  @file Notifier_Input_Handler.cpp
+ *  @brief Implementation of the callback quoter Notifier_Input_Handler class.
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
 

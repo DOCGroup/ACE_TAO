@@ -1,6 +1,4 @@
-// ******************************************************************
 // Include Section
-// ******************************************************************
 
 #include "ace/Get_Opt.h"
 
@@ -13,9 +11,7 @@
 
 #include <array>
 
-// ******************************************************************
 // Data Section
-// ******************************************************************
 
 constexpr unsigned int max_consumers { 1024 };
 
@@ -26,9 +22,7 @@ struct Consumer_Options
   unsigned int expected_events { 1 };
 };
 
-// ******************************************************************
 // Subroutine Section
-// ******************************************************************
 
 class Consumer_Client : public Notify_Test_Client
 {
@@ -120,9 +114,7 @@ disconnect_consumers (Consumers const& consumers, unsigned int consumer_count)
   }
 }
 
-// ******************************************************************
 // Main Section
-// ******************************************************************
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

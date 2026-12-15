@@ -1,7 +1,7 @@
 /**
  * @file Server_ORBInitializer.h
  *
- * Implementation header for the PortableInterceptor/ServantLocator
+ * @brief Implementation header for the PortableInterceptor/ServantLocator
  * test server side ORB initializer.
  *
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>

@@ -1,8 +1,6 @@
 /**
- *  @file    root_sh.cpp
- *
- *  Visitor generating code for Root in the server header
- *
+ *  @file root_sh.cpp
+ *  @brief Visitor generating code for Root in the server header
  *  @author Aniruddha Gokhale
  */
 

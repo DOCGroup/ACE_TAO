@@ -1,7 +1,7 @@
 /**
  * @file IIOP_Server_Request_Interceptor.h
  *
- * Implementation header for the server request interceptor for the
+ * @brief Implementation header for the server request interceptor for the
  * IIOP_Threading test.
  *
  * @author Iliyan Jeliazkov <iliyan@ociweb.com>

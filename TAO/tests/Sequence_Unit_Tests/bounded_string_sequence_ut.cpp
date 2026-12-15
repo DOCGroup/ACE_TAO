@@ -1,8 +1,6 @@
 /**
  * @file
- *
  * @brief Unit test for bounded string sequences.
- *
  * @author Carlos O'Ryan
  */
 #define TAO_USER_DEFINED_SEQUENCE_RANGE_CHECKING_INCLUDE \

@@ -1,7 +1,7 @@
 /**
- *  @file    component_ami_rh_ex_base.h
+ *  @file component_ami_rh_ex_base.h
  *
- *  Base class visitor for the AMI4CCM reply handler
+ *  @brief Base class visitor for the AMI4CCM reply handler
  *  implementation concrete visitors.
  *
  *  @author Jeff Parsons

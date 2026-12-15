@@ -1,7 +1,7 @@
 /**
- *  @file    main_reactor.cpp
+ *  @file main_reactor.cpp
  *
- *    Implements an reactive timer queue.
+ *    @brief Implements an reactive timer queue.
  *    This code exercises the Timer_Queue_Test_Driver class using
  *    a reactor.
  *

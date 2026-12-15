@@ -1,6 +1,5 @@
 /**
- *  @file    String_Manager_T.h
- *
+ *  @file String_Manager_T.h
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 
@@ -22,8 +21,6 @@
 #include <algorithm>
 #include <cstring>
 #include <functional>
-
-/****************************************************************/
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 

@@ -1,8 +1,6 @@
 /**
- *  @file    FT_FaultAnalyzer.h
- *
- *  This file is part of TAO's implementation of Fault Tolerant CORBA.
- *
+ *  @file FT_FaultAnalyzer.h
+ *  @brief This file is part of TAO's implementation of Fault Tolerant CORBA.
  *  @author Steve Totten <totten_s@ociweb.com>
  */
 

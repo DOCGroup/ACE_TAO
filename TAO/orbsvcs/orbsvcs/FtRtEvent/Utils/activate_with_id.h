@@ -1,6 +1,5 @@
 /**
- *  @file   activate_with_id.h
- *
+ *  @file activate_with_id.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
 #ifndef ACTIVATE_WITH_ID_H

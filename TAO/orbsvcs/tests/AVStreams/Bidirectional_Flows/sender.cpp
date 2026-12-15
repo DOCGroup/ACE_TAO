@@ -89,10 +89,10 @@ void
 Sender::shutdown ()
 {
   try
-    {
+  {
       // File reading is complete, destroy the stream.
-      AVStreams::flowSpec stop_spec;
-      this->streamctrl_->destroy (stop_spec);
+    AVStreams::flowSpec stop_spec;
+    this->streamctrl_->destroy (stop_spec);
 
       // Shut the orb down.
       TAO_AV_CORE::instance ()->orb ()->shutdown (false);

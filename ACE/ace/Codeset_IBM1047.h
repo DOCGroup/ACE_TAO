@@ -1,7 +1,7 @@
 /**
- *  @file    Codeset_IBM1047.h
+ *  @file Codeset_IBM1047.h
  *
- *  Declares the arrays required to convert between ISO8859 (aka
+ *  @brief Declares the arrays required to convert between ISO8859 (aka
  *  Latin/1) and IBM1047 (aka EBCDIC).
  *
  *  @author Jim Rogers (jrogers@viasoft.com)
@@ -22,8 +22,6 @@
 #include "ace/CDR_Stream.h"
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
-
-// ****************************************************************
 
 /**
  * @class ACE_IBM1047_ISO8859

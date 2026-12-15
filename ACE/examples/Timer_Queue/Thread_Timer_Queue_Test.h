@@ -1,7 +1,7 @@
 /**
- *  @file    Thread_Timer_Queue_Test.h
+ *  @file Thread_Timer_Queue_Test.h
  *
- *  This code exercises the @c ACE_Thread_Timer_Queue_Adapter using
+ *  @brief This code exercises the @c ACE_Thread_Timer_Queue_Adapter using
  *  an @c ACE_Timer_Heap_T.
  *
  *  @author Carlos O'Ryan <coryan@cs.wustl.edu> and Sergio Flores-Gaitan <sergio@cs.wustl.edu>

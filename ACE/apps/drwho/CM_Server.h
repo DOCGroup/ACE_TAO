@@ -1,6 +1,5 @@
 /**
- *  @file    CM_Server.h
- *
+ *  @file CM_Server.h
  *  @author Douglas C. Schmidt
  */
 

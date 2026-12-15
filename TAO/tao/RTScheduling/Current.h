@@ -1,5 +1,5 @@
 /**
- *  @file   Current.h
+ *  @file Current.h
  */
 
 #ifndef TAO_RTSCHEDULER_CURRENT_H

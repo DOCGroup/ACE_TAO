@@ -1,8 +1,6 @@
 /**
- *  @file    complex_any.cpp
- *
- *  tests complex Anys
- *
+ *  @file complex_any.cpp
+ *  @brief tests complex Anys
  *  @author Aniruddha Gokhale
  *  @author Jeff Parsons
  *  @author Frank Buschmann
@@ -19,9 +17,7 @@
 const int LEVEL_2_LENGTH = 5;
 const int LEVEL_3_LENGTH = 3;
 
-// ************************************************************************
 //               Test_Complex_Any
-// ************************************************************************
 
 size_t Test_Complex_Any::counter = 0;
 

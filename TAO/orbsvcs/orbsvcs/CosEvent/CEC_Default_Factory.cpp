@@ -462,8 +462,6 @@ TAO_CEC_Default_Factory::fini ()
   return 0;
 }
 
-// ****************************************************************
-
 TAO_CEC_Dispatching*
 TAO_CEC_Default_Factory::create_dispatching (TAO_CEC_EventChannel *)
 {
@@ -1631,8 +1629,6 @@ CORBA::Policy_ptr TAO_CEC_Default_Factory::create_roundtrip_timeout_policy
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
-// ****************************************************************
 
 ACE_STATIC_SVC_DEFINE (TAO_CEC_Default_Factory,
                        ACE_TEXT ("CEC_Factory"),

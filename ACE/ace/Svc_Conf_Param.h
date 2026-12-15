@@ -1,6 +1,5 @@
 /**
- *  @file    Svc_Conf_Param.h
- *
+ *  @file Svc_Conf_Param.h
  *  @author Iliyan Jeliazkov <iliyan@ociweb.com>
  *  @author Based on code originally found in Svc_Conf.h by Doug
             Schmidt and Ossama Othman.

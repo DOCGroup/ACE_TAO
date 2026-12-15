@@ -1,8 +1,6 @@
 /**
- *  @file    data.h
- *
- *  Header file for the class containing test constants.
- *
+ *  @file data.h
+ *  @brief Header file for the class containing test constants.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

@@ -1,6 +1,5 @@
 /**
  * @file Copy_Disabled.h
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 

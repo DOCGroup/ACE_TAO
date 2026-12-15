@@ -1,16 +1,12 @@
 /**
- *  @file    any_op_ch.cpp
- *
- *  Visitor generating code for Any operators for structures
- *
+ *  @file any_op_ch.cpp
+ *  @brief Visitor generating code for Any operators for structures
  *  @author Aniruddha Gokhale
  */
 
 #include "structure.h"
 
-// ***************************************************************************
 // Structure visitor for generating Any operator declarations in the client header
-// ***************************************************************************
 
 be_visitor_structure_any_op_ch::be_visitor_structure_any_op_ch (
                                                                 be_visitor_context *ctx

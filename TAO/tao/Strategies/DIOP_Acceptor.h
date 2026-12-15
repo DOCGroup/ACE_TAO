@@ -1,8 +1,6 @@
 /**
- *  @file    DIOP_Acceptor.h
- *
- *  DIOP specific acceptor processing
- *
+ *  @file DIOP_Acceptor.h
+ *  @brief DIOP specific acceptor processing
  *  @author  Michael Kircher
  */
 

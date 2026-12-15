@@ -1,8 +1,6 @@
 /**
- *  @file    Time_Client_i.h
- *
- *  This class implements the client calls to the Time example.
- *
+ *  @file Time_Client_i.h
+ *  @brief This class implements the client calls to the Time example.
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
 

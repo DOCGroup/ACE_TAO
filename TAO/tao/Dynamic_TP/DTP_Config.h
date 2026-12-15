@@ -1,8 +1,6 @@
 /**
  *  @file
- *
- *   Header file for Loading DynamicTP Configurations.
- *
+ *   @brief Header file for Loading DynamicTP Configurations.
  *  @author
  */
 

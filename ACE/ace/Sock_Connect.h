@@ -1,6 +1,5 @@
 /**
- *  @file   Sock_Connect.h
- *
+ *  @file Sock_Connect.h
  *  @author Priyanka Gontla <pgontla@ece.uci.edu>
  *  @author Based on code that existed formerly in ACE.h.
  */

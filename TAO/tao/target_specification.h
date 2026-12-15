@@ -1,8 +1,6 @@
 /**
- *  @file    target_specification.h
- *
- *  A class that encapsulates the target identification details.
- *
+ *  @file target_specification.h
+ *  @brief A class that encapsulates the target identification details.
  *  @author  Balachandran  Natarajan <bala@cs.wustl.edu>
  */
 

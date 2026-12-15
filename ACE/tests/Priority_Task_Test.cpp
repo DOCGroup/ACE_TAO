@@ -1,7 +1,7 @@
 /**
- *  @file    Priority_Task_Test.cpp
+ *  @file Priority_Task_Test.cpp
  *
- *    This is a simple test to illustrate the priority mechanism of
+ *    @brief This is a simple test to illustrate the priority mechanism of
  *    ACE Tasks.  The test requires no options, but the -d option
  *    enables LM_DEBUG output.
  *

@@ -20,13 +20,10 @@
 #include <cstdio>
 #include <memory>
 
-//***************************************************************//
 extern "C" void handler (int)
 {
   ACE_Service_Config::reconfig_occurred (1);
 }
-
-//***************************************************************//
 
 Activity::Activity ()
   :state_lock_ (std::make_unique<ACE_Lock_Adapter<TAO_SYNCH_MUTEX>> ())

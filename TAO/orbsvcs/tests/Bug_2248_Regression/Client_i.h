@@ -1,7 +1,6 @@
 /**
- *  @file    Client_i.h
- *
- *  A helper class for the client
+ *  @file Client_i.h
+ *  @brief A helper class for the client
  */
 
 #ifndef BUG_2248_REGRESSION_CLIENT_I_H

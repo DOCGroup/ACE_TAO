@@ -1,6 +1,5 @@
 /**
- *  @file   LB_Factory_Server.h
- *
+ *  @file LB_Factory_Server.h
  *  @author Jaiganesh Balasubramanian <jai@doc.ece.uci.edu>
  *  @author Ossama Othman <ossama@uci.edu>
  */

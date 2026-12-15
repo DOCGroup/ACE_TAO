@@ -1,8 +1,6 @@
 /**
- *  @file    union_fwd_ch.cpp
- *
- *  Visitor generating code for be_union_fwd node in the client header.
- *
+ *  @file union_fwd_ch.cpp
+ *  @brief Visitor generating code for be_union_fwd node in the client header.
  *  @author Jeff Parsons
  */
 
@@ -15,7 +13,6 @@ be_visitor_union_fwd_ch::be_visitor_union_fwd_ch (
 {
 }
 
-// Visit the interface_fwd_ch node and its scope.
 int
 be_visitor_union_fwd_ch::visit_union_fwd (be_union_fwd *node)
 {

@@ -1,7 +1,7 @@
 /**
- *  @file    exceptlist_cs.cpp
+ *  @file exceptlist_cs.cpp
  *
- *  Visitor generating code for the list of exceptions that an operation
+ *  @brief Visitor generating code for the list of exceptions that an operation
  *  raises.
  *
  *  @author Aniruddha Gokhale
@@ -9,9 +9,7 @@
 
 #include "operation.h"
 
-// ****************************************************************************
 // visitor to generate the exception list for operations
-// ****************************************************************************
 
 be_visitor_operation_exceptlist_cs::be_visitor_operation_exceptlist_cs (
     be_visitor_context *ctx

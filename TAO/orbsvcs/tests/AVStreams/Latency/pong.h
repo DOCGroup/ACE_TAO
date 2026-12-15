@@ -1,6 +1,5 @@
 /**
- *  @file   pong.h
- *
+ *  @file pong.h
  *  @author Carlos O'Ryan
  */
 #ifndef TAO_PONG_H

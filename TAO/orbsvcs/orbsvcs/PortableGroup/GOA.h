@@ -1,8 +1,6 @@
 /**
- *  @file    GOA.h
- *
- *  Header file for Group Object Adapter
- *
+ *  @file GOA.h
+ *  @brief Header file for Group Object Adapter
  *  @author  Several
  */
 
@@ -205,8 +203,6 @@ protected:
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
-// ****************************************************************
 
 #if defined(_MSC_VER)
 #pragma warning(pop)

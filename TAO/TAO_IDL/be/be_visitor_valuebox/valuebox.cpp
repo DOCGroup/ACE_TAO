@@ -1,8 +1,6 @@
 /**
- *  @file    valuebox.cpp
- *
- *  Visitor for generation of code for valuebox
- *
+ *  @file valuebox.cpp
+ *  @brief Visitor for generation of code for valuebox
  *  @author Gary Maxey
  */
 

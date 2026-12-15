@@ -1,7 +1,7 @@
 /**
- *  @file    PG_Property_Set.h
+ *  @file PG_Property_Set.h
  *
- *  This file declares classes to help manage the Properties
+ *  @brief This file declares classes to help manage the Properties
  *  defined in the Portable Object Group.
  *
  *  @note This started as a simple helper class to make decoding sets of properties
@@ -131,9 +131,7 @@ namespace TAO
      */
     void export_properties (PortableGroup::Properties & property_set) const;
 
-  private:
-    /// @name Implementation methods
-    /// @{
+ private:
     /**
      * populate a ValueMap with the properties known to this decoder
      * including but overriding default values

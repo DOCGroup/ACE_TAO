@@ -1,7 +1,7 @@
 /**
  * @file Object_Factory_i.h
  *
- * Implementation header for the "Gateway" IDL interface for the
+ * @brief Implementation header for the "Gateway" IDL interface for the
  * ORT example.
  *
  * @author Carlos O'Ryan <coryan@uci.edu>

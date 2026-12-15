@@ -1,6 +1,5 @@
 /**
- *  @file   OS_Errno.h
- *
+ *  @file OS_Errno.h
  *  @author Doug Schmidt <d.schmidt@vanderbilt.edu>
  */
 

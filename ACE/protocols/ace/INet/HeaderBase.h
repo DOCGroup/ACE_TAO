@@ -1,6 +1,5 @@
 /**
  * @file HeaderBase.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 

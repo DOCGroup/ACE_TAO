@@ -1,6 +1,5 @@
 /**
- *  @file   Endpoint_Strategy.h
- *
+ *  @file Endpoint_Strategy.h
  *  @author Sumedh Mungee <sumedh@cs.wustl.edu>
  */
 
@@ -137,7 +136,6 @@ protected:
   /// Gets the "A" type stream endpoint from the child process
   int get_stream_endpoint () override;
 };
-
 
 /**
  * @class TAO_AV_Endpoint_Process_Strategy_B

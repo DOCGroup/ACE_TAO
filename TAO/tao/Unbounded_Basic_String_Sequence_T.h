@@ -2,9 +2,7 @@
 #define guard_unbounded_basic_string_sequence_hpp
 /**
  * @file
- *
  * @brief Implement unbounded sequences for strings and wide-strings.
- *
  * @author Carlos O'Ryan
  */
 #include "tao/Unbounded_Reference_Allocation_Traits_T.h"

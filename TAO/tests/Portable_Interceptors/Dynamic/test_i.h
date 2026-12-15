@@ -1,6 +1,5 @@
 /**
- *  @file   test_i.h
- *
+ *  @file test_i.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */

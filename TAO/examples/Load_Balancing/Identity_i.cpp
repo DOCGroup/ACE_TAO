@@ -1,8 +1,6 @@
 /**
- *  @file   Identity_i.cpp
- *
- *  Implements the interface in Identity.idl.
- *
+ *  @file Identity_i.cpp
+ *  @brief Implements the interface in Identity.idl.
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
 

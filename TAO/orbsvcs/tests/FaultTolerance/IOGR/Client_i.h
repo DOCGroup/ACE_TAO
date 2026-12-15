@@ -1,8 +1,6 @@
 /**
- *  @file    Client_i.h
- *
- *  A helper class for the client
- *
+ *  @file Client_i.h
+ *  @brief A helper class for the client
  *  @author  Bala Natarajan <bala@cs.wustl.edu>
  */
 

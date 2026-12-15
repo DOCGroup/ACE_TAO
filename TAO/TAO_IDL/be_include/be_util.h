@@ -1,8 +1,6 @@
 /**
- *  @file    be_util.h
- *
- *  Static helper methods used by multiple visitors.
- *
+ *  @file be_util.h
+ *  @brief Static helper methods used by multiple visitors.
  *  @author Gary Maxey
  *  @author Jeff Parsons
  */
@@ -65,7 +63,7 @@ public:
   static bool
   overwrite_ciao_exec_files ();
 
-  // Called by each node upon construction.
+  /// Called by each node upon construction.
   static void set_arg_seen_bit (be_type *);
 };
 

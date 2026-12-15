@@ -1,8 +1,6 @@
 /**
- *  @file    nested_struct.cpp
- *
- *  tests nested structs
- *
+ *  @file nested_struct.cpp
+ *  @brief tests nested structs
  *  @author   Aniruddha Gokhale
  */
 
@@ -11,9 +9,7 @@
 #include <cstring>
 #include "nested_struct.h"
 
-// ************************************************************************
 //               Test_Nested_Struct
-// ************************************************************************
 
 Test_Nested_Struct::Test_Nested_Struct ()
   : opname_ ("test_nested_struct"),

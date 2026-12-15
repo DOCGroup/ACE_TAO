@@ -1,6 +1,5 @@
 /**
- *  @file   EC_Default_Factory.h
- *
+ *  @file EC_Default_Factory.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -171,8 +170,8 @@ protected:
   int dispatching_threads_force_active_;
   /// ACE_Service_Object invoked when the output queue becomes full.
   ACE_TString queue_full_service_object_name_;
-  TAO_EC_Queue_Full_Service_Object* find_service_object (ACE_TCHAR const *wanted,
-                                                         ACE_TCHAR const *fallback);
+  TAO_EC_Queue_Full_Service_Object* find_service_object (ACE_TCHAR const* wanted,
+                                                         ACE_TCHAR const* fallback);
 
   /// Use this ORB to locate global resources.
   ACE_CString orbid_;

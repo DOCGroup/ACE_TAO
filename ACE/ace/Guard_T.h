@@ -1,6 +1,5 @@
 /**
- *  @file    Guard_T.h
- *
+ *  @file Guard_T.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 
@@ -377,6 +376,8 @@ public:
   /// @name Lock operations
   /// @{
 
+  /// @name Lock accessors
+  /// @{
   /// Explicitly acquire the thread-specific read lock.
   int acquire_read ();
 
@@ -390,6 +391,7 @@ public:
   /// Conditionally acquire the thread-specific read lock (i.e., won't
   /// block).
   int tryacquire ();
+  /// @}
 
   /// @}
 

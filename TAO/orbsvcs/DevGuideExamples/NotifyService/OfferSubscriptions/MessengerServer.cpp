@@ -51,8 +51,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       manager->activate ();
 
-      PortableServer::Servant_var<Messenger_i> messenger_servant =
-        new Messenger_i (orb.in ());
+     PortableServer::Servant_var<Messenger_i> messenger_servant =
+       new Messenger_i(orb.in());
 
       Messenger_var messenger = messenger_servant->_this ();
 

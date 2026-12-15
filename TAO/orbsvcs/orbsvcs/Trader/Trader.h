@@ -1,6 +1,5 @@
 /**
  * @file Trader.h
- *
  * @author Marina Spivak <marina@cs.wustl.edu>
  * @author Seth Widoff <sbw1@cs.wustl.edu>
  * @author Irfan Pyarali <irfan@cs.wustl.edu>
@@ -37,9 +36,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 // Forward Declaration.
 class TAO_Trader_Base;
 
-  // *************************************************************
   // TAO_Trader_Factory
-  // *************************************************************
 
 /**
  * @class TAO_Trader_Factory
@@ -108,9 +105,7 @@ private:
   CosTrading::FollowOption max_follow_policy_ {CosTrading::always};
 };
 
-  // *************************************************************
   // Attribute Classes
-  // *************************************************************
 
 /**
  * @class TAO_Lockable
@@ -154,6 +149,8 @@ public:
   explicit TAO_Support_Attributes_i (TAO_Lockable &locker);
   ~TAO_Support_Attributes_i ();
 
+  /// @name Trading service property accessors
+  /// @{
   CORBA::Boolean supports_modifiable_properties () const;
   void supports_modifiable_properties (CORBA::Boolean);
 
@@ -167,6 +164,7 @@ public:
   void type_repos (CosTrading::TypeRepository_ptr);
 
   CosTradingRepos::ServiceTypeRepository_ptr service_type_repos () const;
+  /// @}
 
 private:
   /// A reference to the trader (needed for obtaining the lock.)
@@ -381,9 +379,7 @@ private:
   CosTrading::Admin_var admin_;
 };
 
-  // *************************************************************
   // TAO_Trader_Base
-  // *************************************************************
 
 /**
  * @class TAO_Trader_Base

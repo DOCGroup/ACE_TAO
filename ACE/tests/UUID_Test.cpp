@@ -1,8 +1,6 @@
 /**
- *  @file    UUID_Test.cpp
- *
- *  Test the ACE UUID class which generates unique id's
- *
+ *  @file UUID_Test.cpp
+ *  @brief Test the ACE UUID class which generates unique id's
  *  @author Andrew T. Finnel <andrew@activesol.net> and Yamuna Krishnmaurthy <yamuna@oomworks.com>
  */
 

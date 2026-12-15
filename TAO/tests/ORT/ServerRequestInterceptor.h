@@ -1,7 +1,7 @@
 /**
  * @file ServerRequestInterceptor.h
  *
- * Implementation header for the server request interceptor for the
+ * @brief Implementation header for the server request interceptor for the
  * ORT test.
  *
  * @author Ossama Othman <ossama@uci.edu>

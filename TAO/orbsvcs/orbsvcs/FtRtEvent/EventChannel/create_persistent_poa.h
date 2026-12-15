@@ -1,6 +1,5 @@
 /**
- *  @file   create_persistent_poa.h
- *
+ *  @file create_persistent_poa.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
 #ifndef CREATE_PERSISTENT_POA_H

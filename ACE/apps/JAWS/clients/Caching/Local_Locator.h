@@ -1,6 +1,5 @@
 /**
- *  @file    Local_Locator.h
- *
+ *  @file Local_Locator.h
  *  @author Nanbor Wang
  */
 

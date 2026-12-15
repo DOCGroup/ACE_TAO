@@ -1,6 +1,5 @@
 /**
- *  @file    PMS_Usr.h
- *
+ *  @file PMS_Usr.h
  *  @author Douglas C. Schmidt
  */
 

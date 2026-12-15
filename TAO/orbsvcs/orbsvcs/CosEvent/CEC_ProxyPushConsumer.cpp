@@ -319,8 +319,6 @@ TAO_CEC_ProxyPushConsumer::_remove_ref ()
   this->_decr_refcnt ();
 }
 
-// ****************************************************************
-
 TAO_CEC_ProxyPushConsumer_Guard::
     TAO_CEC_ProxyPushConsumer_Guard (ACE_Lock *lock,
                                      CORBA::ULong &refcount,

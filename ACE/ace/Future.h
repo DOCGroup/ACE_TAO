@@ -1,6 +1,5 @@
 /**
- *  @file    Future.h
- *
+ *  @file Future.h
  *  @author Andres Kruse <Andres.Kruse@cern.ch>
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Per Andersson <Per.Andersson@hfera.ericsson.se> and

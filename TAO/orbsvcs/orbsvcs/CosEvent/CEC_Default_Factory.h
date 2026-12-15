@@ -1,6 +1,5 @@
 /**
- *  @file   CEC_Default_Factory.h
- *
+ *  @file CEC_Default_Factory.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 

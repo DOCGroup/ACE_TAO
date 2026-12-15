@@ -1,6 +1,5 @@
 /**
- *  @file    ImR_Client.h
- *
+ *  @file ImR_Client.h
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

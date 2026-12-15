@@ -1,8 +1,6 @@
 /**
- *  @file    be_visitor_connector.h
- *
- *  Concrete visitors for the Connector
- *
+ *  @file be_visitor_connector.h
+ *  @brief Concrete visitors for the Connector
  *  @author Jeff Parsons
  */
 

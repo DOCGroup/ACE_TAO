@@ -1,8 +1,6 @@
 /**
- *  @file    IIOP_SSL_Connector.h
- *
- *  IIOP specific connector processing -- SSL aware version
- *
+ *  @file IIOP_SSL_Connector.h
+ *  @brief IIOP specific connector processing -- SSL aware version
  *  @author Ossama Othman <ossama@uci.edu>
  */
 

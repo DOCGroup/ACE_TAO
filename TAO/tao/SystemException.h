@@ -1,8 +1,6 @@
 /**
- *  @file    SystemException.h
- *
- *  CORBA::SystemException class header.
- *
+ *  @file SystemException.h
+ *  @brief CORBA::SystemException class header.
  *  @author DOC Group at Vanderbilt U, Wash U, and UCI
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */

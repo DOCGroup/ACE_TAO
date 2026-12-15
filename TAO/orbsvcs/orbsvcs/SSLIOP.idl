@@ -1,5 +1,5 @@
 /// @file SSLIOP.idl
-/// Part of the Security Service with additions from the Firewall
+/// @brief Part of the Security Service with additions from the Firewall
 /// specification.
 
 #ifndef _SSLIOP_IDL

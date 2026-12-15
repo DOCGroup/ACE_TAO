@@ -1,6 +1,5 @@
 /**
  * @file PI_include.pidl
- *
  * @brief Include file for use in applications that need PI.pidl.
  */
 

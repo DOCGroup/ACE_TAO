@@ -1,7 +1,7 @@
 /**
- *  @file    facet_svts.cpp
+ *  @file facet_svts.cpp
  *
- *  Visitor generating code for a facet servant class in the
+ *  @brief Visitor generating code for a facet servant class in the
  *  servant source.
  *
  *  @author Jeff Parsons
@@ -108,8 +108,6 @@ be_visitor_facet_svts::visit_interface (be_interface *node)
   return 0;
 }
 
-// ********************************************
-
 be_facet_op_attr_defn_helper::be_facet_op_attr_defn_helper (
       be_interface *op_scope)
   : op_scope_ (op_scope)
@@ -193,5 +191,3 @@ be_facet_op_attr_defn_helper::emit (be_interface * /* derived_interface */,
 
   return 0;
 }
-
-// ********************************************

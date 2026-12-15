@@ -1,6 +1,5 @@
 /**
  *  @file Method_Request_Event.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -58,8 +57,6 @@ protected:
   /// Pointer to the routing slip's delivery request (if any)
   TAO_Notify::Delivery_Request_Ptr delivery_request_;
 };
-
-/***************************************************************/
 
 /**
  * @class TAO_Notify_Method_Request_Event_Queueable

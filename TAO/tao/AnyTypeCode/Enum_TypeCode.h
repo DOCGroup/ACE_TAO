@@ -1,8 +1,6 @@
 /**
- *  @file    Enum_TypeCode.h
- *
- *  Header file for a @c tk_enum CORBA::TypeCode.
- *
+ *  @file Enum_TypeCode.h
+ *  @brief Header file for a @c tk_enum CORBA::TypeCode.
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

@@ -17,8 +17,6 @@
 
 #include <memory>
 
-// *********************************************************************
-
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /**
@@ -46,7 +44,6 @@ public:
                          u_long error = 0) override;
 };
 
-// *********************************************************************
 ACE_POSIX_Proactor::ACE_POSIX_Proactor ()
   :  os_id_ (ACE_OS_UNDEFINED)
 {
@@ -1584,8 +1581,6 @@ ACE_POSIX_AIOCB_Proactor::cancel_aiocb (ACE_POSIX_Asynch_Result * result)
     }
 }
 
-// *********************************************************************
-
 #if defined(ACE_HAS_POSIX_REALTIME_SIGNALS)
 
 ACE_POSIX_SIG_Proactor::ACE_POSIX_SIG_Proactor (size_t max_aio_operations)
@@ -1983,8 +1978,6 @@ ACE_POSIX_SIG_Proactor::handle_events_i (ACE_Time_Value const *timeout)
 
 #endif /* ACE_HAS_POSIX_REALTIME_SIGNALS */
 
-// *********************************************************************
-
 ACE_POSIX_Asynch_Timer::ACE_POSIX_Asynch_Timer
   (ACE_Handler::Proxy_Ptr const &handler_proxy,
    void const *act,
@@ -2010,8 +2003,6 @@ ACE_POSIX_Asynch_Timer::complete (size_t       /* bytes_transferred */,
       handler->handle_time_out (this->time_, this->act ());
     }
 }
-
-// *********************************************************************
 
 ACE_POSIX_Wakeup_Completion::ACE_POSIX_Wakeup_Completion
   (ACE_Handler::Proxy_Ptr const &handler_proxy,

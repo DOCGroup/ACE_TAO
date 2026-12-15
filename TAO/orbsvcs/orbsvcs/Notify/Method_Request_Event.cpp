@@ -55,8 +55,6 @@ TAO_Notify_Method_Request_Event::should_retry ()
   return false;
 }
 
-/**********************************************************/
-
 TAO_Notify_Method_Request_Event_Queueable::TAO_Notify_Method_Request_Event_Queueable (
       TAO_Notify_Method_Request_Event const & prev_request,
       TAO_Notify_Event::Ptr const& event)

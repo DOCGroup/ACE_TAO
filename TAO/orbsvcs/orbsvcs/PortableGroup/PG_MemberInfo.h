@@ -1,6 +1,5 @@
 /**
- *  @file    PG_MemberInfo.h
- *
+ *  @file PG_MemberInfo.h
  *  @author  Ossama Othman <ossama@uci.edu>
  */
 

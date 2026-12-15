@@ -1,8 +1,6 @@
 /**
- *  @file    be_visitor_interface_fwd.h
- *
- *  Concrete visitor for the interface_fwd class
- *
+ *  @file be_visitor_interface_fwd.h
+ *  @brief Concrete visitor for the interface_fwd class
  *  @author Aniruddha Gokhale
  */
 

@@ -89,22 +89,20 @@ public:
   // AST Dumping.
   void dump (ACE_OSTREAM_TYPE &) override;
 
-  // Look up an AST_EnumVal by value
+  /// Look up an AST_EnumVal by value
   AST_EnumVal *lookup_by_value (AST_Expression const *v);
 
-  // Get value to be assigned to next enumerator.
+  /// Get value to be assigned to next enumerator.
   unsigned long next_enum_val ();
 
-  // Return the count of members
+  /// Return the count of members
   virtual int member_count ();
 
-  // Convert a numeric value to the enum's string name for it.
+  /// Convert a numeric value to the enum's string name for it.
   UTL_ScopedName *value_to_name (unsigned long const v);
 
-  // Cleanup function.
   void destroy () override;
 
-  // Visiting.
   int ast_accept (ast_visitor *visitor) override;
 
   static AST_Decl::NodeType const NT;

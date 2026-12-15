@@ -1,7 +1,7 @@
 /**
  * @file ORT_test_i.h
  *
- * Implementation header for the "server" IDL interface for the
+ * @brief Implementation header for the "server" IDL interface for the
  * ORT example.
  *
  * @author Priyanka Gontla <gontla_p@ociweb.com>

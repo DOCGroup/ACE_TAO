@@ -1,7 +1,7 @@
 /**
- *  @file    Sigset_Ops_Test.cpp
+ *  @file Sigset_Ops_Test.cpp
  *
- *   This program tests the correctness of following functions.
+ *   @brief This program tests the correctness of following functions.
  *   sigfillset(), sigemptyset(), sigaddset(), sigdelset(),
  *   sigismember().
  *

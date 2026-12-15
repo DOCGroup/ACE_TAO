@@ -1,8 +1,6 @@
 /**
- *  @file    server.cpp
- *
- *  Test server for the CosPropertyService
- *
+ *  @file server.cpp
+ *  @brief Test server for the CosPropertyService
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
 

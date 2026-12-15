@@ -1,8 +1,6 @@
 /**
- *  @file    Acceptor_Filter_Factory.h
- *
- *  Provides default acceptor filters for use by the POA.
- *
+ *  @file Acceptor_Filter_Factory.h
+ *  @brief Provides default acceptor filters for use by the POA.
  *  @author  Yan Dai <dai_y@ociweb.com>
  *  @author  Phil Mesnier <mesnier_p@ociweb.com>
  */

@@ -1,6 +1,5 @@
 /**
  * @file Metrics_Cache_T.h
- *
  * @author Chris Gill <cdgill@cse.wustl.edu>
  */
 

@@ -1,6 +1,5 @@
 /**
- *  @file   TP_Task.h
- *
+ *  @file TP_Task.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
 #ifndef TP_TASK_H

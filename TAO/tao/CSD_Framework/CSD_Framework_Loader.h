@@ -1,8 +1,6 @@
 /**
- *  @file    CSD_Framework_Loader.h
- *
- *   Header file for loading CSD framework service objects.
- *
+ *  @file CSD_Framework_Loader.h
+ *   @brief Header file for loading CSD framework service objects.
  *  @author Yan Dai (dai_y@ociweb.com)
  */
 

@@ -1,8 +1,6 @@
 /**
- *  @file    be_visitor_structure.h
- *
- *  Concrete visitor for the Structure class
- *
+ *  @file be_visitor_structure.h
+ *  @brief Concrete visitor for the Structure class
  *  @author Aniruddha Gokhale
  */
 

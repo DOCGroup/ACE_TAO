@@ -1,8 +1,6 @@
 /**
- *  @file    Framework_Component_DLL.h
- *
- *  Define class needed for generating templates.
- *
+ *  @file Framework_Component_DLL.h
+ *  @brief Define class needed for generating templates.
  *  @author Don Hinton <dhinton@ieee.org>
  */
 

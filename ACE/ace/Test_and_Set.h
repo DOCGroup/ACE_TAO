@@ -1,5 +1,5 @@
 /**
- *  @file   Test_and_Set.h
+ *  @file Test_and_Set.h
  */
 
 #ifndef ACE_TEST_AND_SET_H

@@ -1,6 +1,5 @@
 /**
- *  @file   OS_NS_signal.h
- *
+ *  @file OS_NS_signal.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Jesper S. M|ller<stophph@diku.dk>
  *  @author and a cast of thousands...

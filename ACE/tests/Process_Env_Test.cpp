@@ -1,7 +1,7 @@
 /**
- *  @file    Process_Env_Test.cpp
+ *  @file Process_Env_Test.cpp
  *
- * This program tests the limits of the Windows CreateProcess
+ * @brief This program tests the limits of the Windows CreateProcess
  * environment buffer.
  *
  *  @author Chad Elliott <elliott_c@ociweb.com>

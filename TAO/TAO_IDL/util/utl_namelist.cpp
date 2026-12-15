@@ -80,7 +80,6 @@ UTL_NameList::UTL_NameList (UTL_ScopedName *s,
 {
 }
 
-// Get list item.
 UTL_ScopedName *
 UTL_NameList::head ()
 {

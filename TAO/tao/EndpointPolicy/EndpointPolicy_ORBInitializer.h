@@ -1,6 +1,5 @@
 /**
  *  @file EndpointPolicy_ORBInitializer.h
- *
  *  @author  Yan Dai <dai_y@ociweb.com>
  */
 

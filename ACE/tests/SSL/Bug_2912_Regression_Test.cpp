@@ -1,7 +1,7 @@
 /**
  * @file Bug_2912_Regression_Test.cpp
  *
- * Reproduces the problems reported in bug 2912:
+ * @brief Reproduces the problems reported in bug 2912:
  *   https://github.com/DOCGroup/bugzilla/issues/2912
  *
  * This test reproduces the following interactions:

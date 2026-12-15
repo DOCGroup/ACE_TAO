@@ -1,8 +1,6 @@
 /**
- *  @file    bd_array_seq.cpp
- *
- *  tests bounded array sequences
- *
+ *  @file bd_array_seq.cpp
+ *  @brief tests bounded array sequences
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 
@@ -11,9 +9,7 @@
 
 CORBA::ULong const MAX_ARRAYSEQ_LEN = 1;
 
-// ************************************************************************
 //               Test_Bounded_Array_Sequence
-// ************************************************************************
 
 Test_Bounded_Array_Sequence::Test_Bounded_Array_Sequence ()
   : opname_ ("test_bounded_array_sequence"),

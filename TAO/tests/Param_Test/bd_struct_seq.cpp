@@ -1,8 +1,6 @@
 /**
- *  @file    bd_struct_seq.cpp
- *
- *  tests bounded struct sequences
- *
+ *  @file bd_struct_seq.cpp
+ *  @brief tests bounded struct sequences
  *  @author   Aniruddha Gokhale
  */
 
@@ -11,9 +9,7 @@
 
 CORBA::ULong const MAX_STRUCTSEQ_LEN = 1;
 
-// ************************************************************************
 //               Test_Bounded_Struct_Sequence
-// ************************************************************************
 
 Test_Bounded_Struct_Sequence::Test_Bounded_Struct_Sequence ()
   : opname_ ("test_bounded_struct_sequence"),

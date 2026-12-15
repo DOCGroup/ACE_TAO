@@ -1,8 +1,6 @@
 /**
- *  @file    root_svs.cpp
- *
- *  Visitor generating code for Root in the CIAO servant source
- *
+ *  @file root_svs.cpp
+ *  @brief Visitor generating code for Root in the CIAO servant source
  *  @author Jeff Parsons
  */
 

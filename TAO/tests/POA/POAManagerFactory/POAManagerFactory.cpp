@@ -1,7 +1,7 @@
 /**
- *  @file     POAManagerFactory.cpp
+ *  @file POAManagerFactory.cpp
  *
- *   This program tests Root_POA::the_POAManagerFactory and
+ *   @brief This program tests Root_POA::the_POAManagerFactory and
  *   the POAManagerFactory interfaces such as create_POAManager(),
  *   list () and find ().
  *

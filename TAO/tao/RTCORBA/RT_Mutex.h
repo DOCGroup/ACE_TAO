@@ -1,6 +1,5 @@
 /**
- *  @file   RT_Mutex.h
- *
+ *  @file RT_Mutex.h
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
  */
 

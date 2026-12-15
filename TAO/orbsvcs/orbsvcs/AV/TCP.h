@@ -1,6 +1,5 @@
 /**
- *  @file   TCP.h
- *
+ *  @file TCP.h
  *  @author Nagarajan Surendran <naga@cs.wustl.edu>
  */
 

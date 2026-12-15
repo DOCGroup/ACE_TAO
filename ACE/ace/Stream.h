@@ -1,6 +1,5 @@
 /**
- *  @file    Stream.h
- *
+ *  @file Stream.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

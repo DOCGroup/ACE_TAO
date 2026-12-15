@@ -1,8 +1,6 @@
 /**
- *  @file   ConnectDisconnect.h
- *
- * Test connect-disconnect methods of Notify.
- *
+ *  @file ConnectDisconnect.h
+ * @brief Test connect-disconnect methods of Notify.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
 
@@ -54,8 +52,6 @@ CD_DECLARE_ENTITY(SequencePushConsumer)
 CD_DECLARE_ENTITY(PushSupplier)
 CD_DECLARE_ENTITY(StructuredPushSupplier)
 CD_DECLARE_ENTITY(SequencePushSupplier)
-
-/***************************************************************************/
 
 class ConnectDisconnect : public Notify_Test_Client
 {
@@ -127,8 +123,6 @@ protected:
   int suppliers_;
   /// @}
 };
-
-/***************************************************************************/
 
 #if defined(_MSC_VER)
 #pragma warning(pop)

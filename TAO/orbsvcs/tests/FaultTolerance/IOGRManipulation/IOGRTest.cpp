@@ -1,8 +1,6 @@
 /**
- *  @file     IOGRTest.cpp
- *
- * This program tests the basic functionality FT IOGR implementation
- *
+ *  @file IOGRTest.cpp
+ * @brief This program tests the basic functionality FT IOGR implementation
  *  @author  Bala Natarajan <bala@cs.wustl.edu>
  */
 
@@ -20,7 +18,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       // Retrieve the ORB.
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
-      // **********************************************************************
 
       // Get an object reference for the ORBs IORManipulation object!
       CORBA::Object_var const iorm_object =
@@ -28,7 +25,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       TAO_IOP::TAO_IOR_Manipulation_var const iorm =
         TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
-      // **********************************************************************
 
       // Create a few fictitious IORs
       CORBA::Object_var const name1 =
@@ -36,13 +32,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var const name2 =
         orb->string_to_object ("iiop://tango.cs.wustl.edu:7070/xyz");
 
-      // **********************************************************************
       // Create IOR list for use with merge_iors.
       TAO_IOP::TAO_IOR_Manipulation::IORList iors (2);
       iors.length (2);
       iors [0] = name1;
       iors [1] = name2;
-      // **********************************************************************
 
       CORBA::Object_var const merged = iorm->merge_iors (iors);
 
@@ -101,7 +95,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       ACE_TEXT ("\tSo exiting\n")));
           return -1;
         }
-      // **********************************************************************
       // Set properties
       // Property values
 

@@ -71,8 +71,6 @@ CORBA::string_free (char *str)
 #endif /* TAO_NO_SHARED_NULL_CORBA_STRING */
 }
 
-// ****************************************************************
-
 CORBA::WChar*
 CORBA::wstring_dup (WChar const *const str)
 {

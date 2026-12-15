@@ -1,7 +1,7 @@
 /**
- *  @file    field_ch.h
+ *  @file field_ch.h
  *
- *  Concrete visitor for the base "BE_Field" node
+ *  @brief Concrete visitor for the base "BE_Field" node
  *  This generates code for structure members in the client header.
  *
  *  @author Aniruddha Gokhale
@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_field_ch
  *
- * @brief be_visitor_field_ch
- *
- * This is a concrete visitor for the be_field node for the client header.
+ * @brief This is a concrete visitor for the be_field node for the client header.
  */
 class be_visitor_field_ch : public be_visitor_decl
 {

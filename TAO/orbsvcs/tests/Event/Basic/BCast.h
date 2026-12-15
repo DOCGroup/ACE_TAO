@@ -1,6 +1,5 @@
 /**
- *  @file   BCast.h
- *
+ *  @file BCast.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 

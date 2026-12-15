@@ -1,7 +1,7 @@
 /**
- *  @file    basic_perf.cpp
+ *  @file basic_perf.cpp
  *
- *  Times various simple operations.
+ *  @brief Times various simple operations.
  *
  *  With Sun C++, use -O2: make CFLAGS="-mt -O2" BIN=basic_perf
  *  -fast seems to produce slower times.

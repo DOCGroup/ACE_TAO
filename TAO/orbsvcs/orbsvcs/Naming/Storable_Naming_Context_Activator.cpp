@@ -1,6 +1,5 @@
 /**
- *  @file   Storable_Naming_Context_Activator.cpp
- *
+ *  @file Storable_Naming_Context_Activator.cpp
  *  @author Byron Harris <harris_b@ociweb.com>
  */
 

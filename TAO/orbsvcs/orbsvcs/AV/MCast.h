@@ -1,6 +1,5 @@
 /**
- *  @file   MCast.h
- *
+ *  @file MCast.h
  *  @author Nagarajan Surendran <naga@cs.wustl.edu>
  */
 

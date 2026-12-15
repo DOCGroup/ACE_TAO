@@ -1,6 +1,5 @@
 /**
- *  @file    Widget.h
- *
+ *  @file Widget.h
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  */
 

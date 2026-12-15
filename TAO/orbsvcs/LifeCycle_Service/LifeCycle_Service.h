@@ -1,8 +1,6 @@
 /**
- *  @file    LifeCycle_Service.h
- *
- *  A creation service for objects using the CosLifeCycle GenericFactory.
- *
+ *  @file LifeCycle_Service.h
+ *  @brief A creation service for objects using the CosLifeCycle GenericFactory.
  *  @author Michael Kircher (mk1@cs.wustl.edu)
  */
 

@@ -1,6 +1,5 @@
 /**
- *  @file    UPIPE_Acceptor.h
- *
+ *  @file UPIPE_Acceptor.h
  *  @author Gerhard Lenzer
  *  @author Douglas C. Schmidt
  */

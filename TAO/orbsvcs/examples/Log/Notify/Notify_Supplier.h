@@ -1,8 +1,6 @@
 /**
- *  @file   Notify_Supplier.h
- *
- *  An example of using the Notify_Logging_Service.
- *
+ *  @file Notify_Supplier.h
+ *  @brief An example of using the Notify_Logging_Service.
  *  @author D A Hanvey (d.hanvey@qub.ac.uk)
  */
 

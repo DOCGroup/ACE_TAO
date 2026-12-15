@@ -1,6 +1,5 @@
 /**
- *  @file    HTBP_Addr.h
- *
+ *  @file HTBP_Addr.h
  *  @author Phil Mesnier
  */
 

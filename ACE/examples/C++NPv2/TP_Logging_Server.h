@@ -31,8 +31,6 @@ public:
 
 using TP_LOGGING_TASK = ACE_Unmanaged_Singleton<TP_Logging_Task, ACE_Null_Mutex>;
 
-/*******************************************************/
-
 class TP_Logging_Acceptor;
 
 class TP_Logging_Handler : public Logging_Event_Handler {
@@ -70,8 +68,6 @@ public:
   int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
 };
 
-/*******************************************************/
-
 class TP_Logging_Acceptor : public Logging_Acceptor {
 public:
   TP_Logging_Acceptor (ACE_Reactor *r = ACE_Reactor::instance ())
@@ -91,8 +87,6 @@ public:
     return 0;
   }
 };
-
-/*******************************************************/
 
 class TP_Logging_Server : public ACE_Service_Object {
 protected:

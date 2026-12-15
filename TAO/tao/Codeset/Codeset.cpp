@@ -1,6 +1,5 @@
 /**
  * @file Codeset.cpp
- *
  * @author Phil Mesnier <mesnier_p@ociweb.com>
  */
 

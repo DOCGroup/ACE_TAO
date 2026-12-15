@@ -1,8 +1,6 @@
 /**
- *  @file    typecode.h
- *
- *  Visitors for generation of code for TypeCodes for various types
- *
+ *  @file typecode.h
+ *  @brief Visitors for generation of code for TypeCodes for various types
  *  @author Aniruddha Gokhale
  */
 

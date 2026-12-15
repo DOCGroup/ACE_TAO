@@ -1,7 +1,6 @@
 /**
- *  @file   Handle_Ops.h
- *
- *  Handle operations.
+ *  @file Handle_Ops.h
+ *  @brief Handle operations.
  */
 
 #ifndef ACE_HANDLE_OPS_H

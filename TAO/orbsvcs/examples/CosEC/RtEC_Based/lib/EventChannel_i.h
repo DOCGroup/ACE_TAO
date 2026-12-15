@@ -1,9 +1,8 @@
 /**
- *  @file   EventChannel_i.h
- *
+ *  @file EventChannel_i.h
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  *
- * This has the implementation of the
+ * @brief This has the implementation of the
  * CosEventChannelAdmin::EventChannel interface.
  */
 

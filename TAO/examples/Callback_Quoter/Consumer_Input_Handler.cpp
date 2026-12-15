@@ -1,8 +1,6 @@
 /**
- *  @file    Consumer_Input_Handler.cpp
- *
- *  Implementation of the Consumer_Input_Handler class.
- *
+ *  @file Consumer_Input_Handler.cpp
+ *  @brief Implementation of the Consumer_Input_Handler class.
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
 

@@ -146,8 +146,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-// ****************************************************************
-
 Worker::Worker (int argc, ACE_TCHAR *argv[], Test_Options const &options)
   : argc_ (argc)
   , argv_ (argv)

@@ -1,7 +1,7 @@
 /**
- *  @file    Time_Request_Reply.h
+ *  @file Time_Request_Reply.h
  *
- *  Define the format used to exchange messages between the
+ *  @brief Define the format used to exchange messages between the
  *  ACE time server and clerks.
  *
  *  @author  Prashant Jain

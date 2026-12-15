@@ -1,6 +1,5 @@
 /**
- *  @file    Service_Gestalt.h
- *
+ *  @file Service_Gestalt.h
  *  @author Iliyan Jeliazkov <iliyan@ociweb.com>
  */
 

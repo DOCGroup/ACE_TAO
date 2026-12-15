@@ -1,8 +1,6 @@
 /**
- *  @file     IIOP_Profile.h
- *
- *  IIOP profile specific processing.
- *
+ *  @file IIOP_Profile.h
+ *  @brief IIOP profile specific processing.
  *  @author  Fred Kuhns <fredk@cs.wustl.edu>
  */
 

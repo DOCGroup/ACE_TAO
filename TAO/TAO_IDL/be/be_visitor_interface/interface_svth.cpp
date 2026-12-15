@@ -1,7 +1,7 @@
 /**
- *  @file    interface_svth.cpp
+ *  @file interface_svth.cpp
  *
- *  Visitor generating code for Interfaces in the
+ *  @brief Visitor generating code for Interfaces in the
  *  CIAO template servant header file.
  *
  *  @author Marcel Smit

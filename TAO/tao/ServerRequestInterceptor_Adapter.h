@@ -1,7 +1,7 @@
 /**
- *  @file    ServerRequestInterceptor_Adapter.h
+ *  @file ServerRequestInterceptor_Adapter.h
  *
- *   This file an adapter class to simplify the support of
+ *   @brief This file an adapter class to simplify the support of
  *   interceptors.
  *
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>

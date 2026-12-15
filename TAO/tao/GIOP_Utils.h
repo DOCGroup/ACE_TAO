@@ -1,8 +1,6 @@
 /**
- *  @file     GIOP_Utils.h
- *
- *   GIOP utility definitions
- *
+ *  @file GIOP_Utils.h
+ *   @brief GIOP utility definitions
  *  @author  Chris Cleeland <cleeland@cs.wustl.edu>
  *  @author  Carlos O' Ryan <coryan@uci.edu>
  */

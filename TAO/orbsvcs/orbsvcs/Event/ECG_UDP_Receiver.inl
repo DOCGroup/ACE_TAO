@@ -53,8 +53,6 @@ execute ()
   release_proxy->disconnect_push_consumer ();
 }
 
-//***************************************************************************
-
 ACE_INLINE
 TAO_ECG_UDP_Receiver::TAO_ECG_UDP_Receiver (CORBA::Boolean perform_crc)
   : lcl_ec_ ()

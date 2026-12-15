@@ -1,8 +1,6 @@
 /**
- *  @file    ub_str_seq.cpp
- *
- *  tests unbounded string sequences
- *
+ *  @file ub_str_seq.cpp
+ *  @brief tests unbounded string sequences
  *  @author   Aniruddha Gokhale
  */
 
@@ -11,9 +9,7 @@
 #include <cstring>
 #include "ub_str_seq.h"
 
-// ************************************************************************
 //               Test_String_Sequence
-// ************************************************************************
 
 Test_String_Sequence::Test_String_Sequence ()
   : opname_ ("test_strseq"),

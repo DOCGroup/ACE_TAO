@@ -1,7 +1,7 @@
 /**
- *  @file    context_switch_time.cpp
+ *  @file context_switch_time.cpp
  *
- * Program that calculates context switch time between threads.
+ * @brief Program that calculates context switch time between threads.
  * The Suspend-Resume test is based on the Task Context Switching
  * measurement approach described in:
  * Darren Cathey<br>

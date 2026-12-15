@@ -1,7 +1,7 @@
 /**
- *  @file    CC_Lock.h
+ *  @file CC_Lock.h
  *
- *    This class implements a lock used by the lock set from the
+ *    @brief This class implements a lock used by the lock set from the
  *    concurrency control service
  *
  *  @author Torben Worm <tworm@cs.wustl.edu>

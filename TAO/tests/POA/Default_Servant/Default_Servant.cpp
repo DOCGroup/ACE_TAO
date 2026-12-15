@@ -1,7 +1,7 @@
 /**
- *  @file     Default_Servant.cpp
+ *  @file Default_Servant.cpp
  *
- *   This program tests the behavior of POA::id_to_servant() and
+ *   @brief This program tests the behavior of POA::id_to_servant() and
  *   POA::reference_to_servant() with the use of default servants.
  *
  *  @author  Irfan Pyarali

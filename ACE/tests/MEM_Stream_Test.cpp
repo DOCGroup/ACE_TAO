@@ -1,9 +1,7 @@
 /**
- *  @file    MEM_Stream_Test.cpp
- *
- *   This is a test of the @c ACE_MEM_Acceptor and
+ *  @file MEM_Stream_Test.cpp
+ *   @brief This is a test of the @c ACE_MEM_Acceptor and
  *   @c ACE_MEM_Connector classes.
- *
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
 

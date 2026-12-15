@@ -1,8 +1,6 @@
 /**
- *  @file    cdr_op_cs.cpp
- *
- *  Visitor generating code for CDR operators for unions
- *
+ *  @file cdr_op_cs.cpp
+ *  @brief Visitor generating code for CDR operators for unions
  *  @author Aniruddha Gokhale
  */
 

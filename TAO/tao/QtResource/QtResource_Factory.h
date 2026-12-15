@@ -1,6 +1,5 @@
 /**
- *  @file   QtResource_Factory.h
- *
+ *  @file QtResource_Factory.h
  *  @author Balachandran Natarajan <bala@dre.vanderbilt.edu>
  *  @author Marek Brudka <mbrudka@aster.pl>
  */

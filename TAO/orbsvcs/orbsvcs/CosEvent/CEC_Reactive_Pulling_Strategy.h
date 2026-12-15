@@ -1,6 +1,5 @@
 /**
- *  @file   CEC_Reactive_Pulling_Strategy.h
- *
+ *  @file CEC_Reactive_Pulling_Strategy.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 
@@ -57,8 +56,6 @@ private:
   /// The adapted object
   TAO_CEC_Reactive_Pulling_Strategy *adaptee_;
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_CEC_Reactive_Pulling_Strategy
@@ -124,8 +121,6 @@ private:
   long timer_id_;
 #endif /* TAO_HAS_CORBA_MESSAGING */
 };
-
-// ****************************************************************
 
 class TAO_CEC_Pull_Event : public TAO_ESF_Worker<TAO_CEC_ProxyPullConsumer>
 {

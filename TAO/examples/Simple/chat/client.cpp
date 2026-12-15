@@ -1,8 +1,6 @@
 /**
- *  @file    client.cpp
- *
- *  The Chat client program entry point.
- *
+ *  @file client.cpp
+ *  @brief The Chat client program entry point.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
 

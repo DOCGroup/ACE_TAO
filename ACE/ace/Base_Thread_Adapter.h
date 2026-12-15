@@ -1,6 +1,5 @@
 /**
- *  @file    Base_Thread_Adapter.h
- *
+ *  @file Base_Thread_Adapter.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
 

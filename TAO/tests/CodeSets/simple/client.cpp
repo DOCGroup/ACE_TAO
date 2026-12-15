@@ -1,8 +1,6 @@
 /**
- *  @file    client.cpp
- *
- * A simple client to demonstrate the use of codeset translation
- *
+ *  @file client.cpp
+ * @brief A simple client to demonstrate the use of codeset translation
  *  @author   Phil Mesnier <mesnier_p@ociweb.com>
  */
 

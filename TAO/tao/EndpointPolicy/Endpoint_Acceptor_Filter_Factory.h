@@ -1,8 +1,6 @@
 /**
- *  @file    Endpoint_Acceptor_Filter_Factory.h
- *
- *  The factory of the TAO_Endpoint_Acceptor_Filter objects.
- *
+ *  @file Endpoint_Acceptor_Filter_Factory.h
+ *  @brief The factory of the TAO_Endpoint_Acceptor_Filter objects.
  *  @author  Yan Dai <dai_y@ociweb.com>
  */
 

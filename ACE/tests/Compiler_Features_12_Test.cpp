@@ -1,7 +1,7 @@
 /**
  * @file
  *
- * This program checks if the compiler / platform supports template
+ * @brief This program checks if the compiler / platform supports template
  * template parameters.  The motivation for this test was a discussion
  * on the development mailing list, and the documentation was captured
  * in:

@@ -1,6 +1,5 @@
 /**
- *  @file   Adapter_Activator.cpp
- *
+ *  @file Adapter_Activator.cpp
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
 

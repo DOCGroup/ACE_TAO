@@ -1,8 +1,6 @@
 /**
- *  @file    PortableGroup_Request_Dispatcher.h
- *
- *  A class that strategizes the request dispatching procedure.
- *
+ *  @file PortableGroup_Request_Dispatcher.h
+ *  @brief A class that strategizes the request dispatching procedure.
  *  @author  Frank Hunleth <fhunleth@cs.wustl.edu>
  */
 

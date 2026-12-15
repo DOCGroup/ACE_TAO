@@ -33,7 +33,7 @@ public:
    */
   /// @{
   /// Return the name of this server request interceptor.
-  char * name () override;
+char * name () override;
 
   void destroy () override;
 

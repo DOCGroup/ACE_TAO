@@ -46,8 +46,6 @@ Manager::shutdown ()
   this->orb_->shutdown (false);
 }
 
-// ****************************************************************
-
 Worker::Worker (ACE_Thread_Manager *thr_mgr,
                 Test::Controller_ptr controller,
                 CORBA::Long milliseconds)

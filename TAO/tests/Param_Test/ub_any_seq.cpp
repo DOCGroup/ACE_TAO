@@ -1,8 +1,6 @@
 /**
- *  @file    ub_any_seq.cpp
- *
- *  tests unbounded Any sequences
- *
+ *  @file ub_any_seq.cpp
+ *  @brief tests unbounded Any sequences
  *  @author   Aniruddha Gokhale
  */
 
@@ -15,9 +13,7 @@
 CORBA::ULong const TEST_SEQ_LENGTH = 5;
 CORBA::ULong const NUM_TEST_TYPES = 4;
 
-// ************************************************************************
 //               Test_AnySeq
-// ************************************************************************
 
 Test_AnySeq::Test_AnySeq ()
   : opname_ ("test_anyseq"),

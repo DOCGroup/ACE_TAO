@@ -122,9 +122,10 @@ Server_Task::svc ()
         return write_result;
       }
 
-      poa_manager->activate ();
-      this->me_.signal ();
-      this->sorb_->run ();
+     // Set the poa_manager state to active, ready to process requests.
+     poa_manager->activate ();
+     this->me_.signal ();
+     this->sorb_->run ();
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - event loop finished\n"));
     }

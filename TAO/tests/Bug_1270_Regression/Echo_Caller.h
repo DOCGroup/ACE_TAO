@@ -1,6 +1,5 @@
 /**
  * @file Echo_Caller.h
- *
  * @author Carlos O'Ryan <coryan@atdesk.com>
  */
 #ifndef Echo_Caller__h_

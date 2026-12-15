@@ -191,8 +191,6 @@ ACE_InputCDR::Transfer_Contents::Transfer_Contents (ACE_InputCDR &rhs)
 {
 }
 
-// ****************************************************************
-
 ACE_INLINE
 ACE_OutputCDR::~ACE_OutputCDR ()
 {
@@ -740,8 +738,6 @@ ACE_OutputCDR::wchar_translator (ACE_WChar_Codeset_Translator * wctran)
 {
   this->wchar_translator_ = wctran;
 }
-
-// ****************************************************************
 
 ACE_INLINE
 ACE_InputCDR::~ACE_InputCDR ()
@@ -1300,8 +1296,6 @@ ACE_InputCDR::good_bit () const
   return this->good_bit_;
 }
 
-// ****************************************************************
-
 ACE_INLINE ACE_CDR::Boolean
 operator<< (ACE_OutputCDR &os, ACE_CDR::Char x)
 {
@@ -1509,8 +1503,6 @@ operator<< (ACE_OutputCDR &os, ACE_OutputCDR::from_int8 x)
   return os.good_bit ();
 }
 
-// ****************************************************************
-
 ACE_INLINE ACE_CDR::Boolean
 operator>> (ACE_InputCDR &is, ACE_CDR::Char &x)
 {
@@ -1686,10 +1678,8 @@ operator>> (ACE_InputCDR &is, ACE_InputCDR::to_int8 x)
   return is.read_int8 (x.ref_) && is.good_bit ();
 }
 
-// ***************************************************************************
 // We must define these methods here because they use the "read_*" inlined
 // methods of the ACE_InputCDR class
-// ***************************************************************************
 
 ACE_INLINE ACE_CDR::Boolean
 ACE_OutputCDR::append_boolean (ACE_InputCDR &stream)
@@ -1893,8 +1883,6 @@ ACE_InputCDR::wchar_translator (ACE_WChar_Codeset_Translator * wctran)
   this->wchar_translator_ = wctran;
 }
 
-// ****************************************************************
-
 ACE_INLINE ACE_CDR::Boolean
 ACE_Char_Codeset_Translator::read_1 (ACE_InputCDR& input,
                                      ACE_CDR::Octet *x)
@@ -1967,8 +1955,6 @@ ACE_Char_Codeset_Translator::minor_version (ACE_OutputCDR& output)
 {
   return output.minor_version_;
 }
-
-// ****************************************************************
 
 ACE_INLINE ACE_CDR::Boolean
 ACE_WChar_Codeset_Translator::read_1 (ACE_InputCDR& input,

@@ -1,16 +1,10 @@
 /**
- *  @file    field_cdr_ch.cpp
- *
- *  Visitor generating code for Field in the client header file.
- *
+ *  @file field_cdr_ch.cpp
+ *  @brief Visitor generating code for Field in the client header file.
  *  @author Jeff Parsons
  */
 
 #include "valuetype.h"
-
-// **********************************************
-//  Visitor for field in the client header file.
-// **********************************************
 
 be_visitor_valuetype_field_cdr_ch::be_visitor_valuetype_field_cdr_ch (
     be_visitor_context *ctx
@@ -50,8 +44,6 @@ be_visitor_valuetype_field_cdr_ch::visit_field (be_field *node)
 
   return 0;
 }
-
-// Visit operations on all possible data types that a field can be
 
 int
 be_visitor_valuetype_field_cdr_ch::visit_array (be_array *node)

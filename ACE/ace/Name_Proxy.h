@@ -1,7 +1,7 @@
 /**
- *  @file    Name_Proxy.h
+ *  @file Name_Proxy.h
  *
- *  Proxy for dealing with remote server process managing NET_LOCAL
+ *  @brief Proxy for dealing with remote server process managing NET_LOCAL
  *  Name_Bindings.
  *
  *  @author Gerhard Lenzer

@@ -17,7 +17,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return supplier.run (argc, argv);
 }
 
-// ****************************************************************
 
 int
 Supplier::run (int argc, ACE_TCHAR* argv[])

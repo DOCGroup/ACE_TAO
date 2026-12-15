@@ -1,6 +1,5 @@
 /**
- *  @file    alt_mapping_i.cpp
- *
+ *  @file alt_mapping_i.cpp
  *  @author Jeff Parsons
  */
 

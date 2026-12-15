@@ -1,16 +1,12 @@
 /**
- *  @file    cdr_op_ch.cpp
- *
- *  Visitor generating code for Cdr operators of a Typedef node
- *
+ *  @file cdr_op_ch.cpp
+ *  @brief Visitor generating code for Cdr operators of a Typedef node
  *  @author Aniruddha Gokhale
  */
 
 #include "typedef.h"
 
-// ***************************************************************************
 // Typedef visitor for generating Cdr operator declarations in the client header
-// ***************************************************************************
 
 be_visitor_typedef_cdr_op_ch::be_visitor_typedef_cdr_op_ch (
     be_visitor_context *ctx)

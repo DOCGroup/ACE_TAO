@@ -1,8 +1,6 @@
 /**
- *  @file    IIOP_SSL_Acceptor.h
- *
- *  SSL-aware IIOP specific acceptor processing
- *
+ *  @file IIOP_SSL_Acceptor.h
+ *  @brief SSL-aware IIOP specific acceptor processing
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

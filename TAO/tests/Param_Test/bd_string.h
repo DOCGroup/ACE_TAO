@@ -1,8 +1,6 @@
 /**
- *  @file    bd_string.h
- *
- *   Tests bounded string
- *
+ *  @file bd_string.h
+ *   @brief Tests bounded string
  *  @author   Carlos O'Ryan
  */
 

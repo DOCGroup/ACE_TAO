@@ -1,7 +1,7 @@
 /**
- *  @file    be_union_branch.h
+ *  @file be_union_branch.h
  *
- *  Extension of class AST_UnionBranch that provides additional means for C++
+ *  @brief Extension of class AST_UnionBranch that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems

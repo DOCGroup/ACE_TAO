@@ -1,10 +1,9 @@
 /**
  * @file Configuration_Import_Export.h
- *
  * @author Jerry D. Odenwelder Jr. <jerry.o@mindspring.com>
  *         Chris Hafey <chris@stentorsoft.com>
  *
- * Classes defined in this file provide the ability to import and export
+ * @brief Classes defined in this file provide the ability to import and export
  * ACE Configuration objects to/from disk files.  The base class
  * ACE_Config_ImpExp_Base provides the common functionality and the derived
  * classes implement the import/export functionality for the specific format.

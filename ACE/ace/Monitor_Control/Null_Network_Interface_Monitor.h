@@ -1,6 +1,5 @@
 /**
  * @file Null_Network_Interface_Monitor.h
- *
  * @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

@@ -1,9 +1,9 @@
 #ifndef OCTET_CLS_
 #define OCTET_CLS_
 /**
- *  @file    octet.h
+ *  @file octet.h
  *
- * This class is fully contained and does not rely on or any other
+ * @brief This class is fully contained and does not rely on or any other
  * SNMP libraries. This class is portable across any platform
  * which supports C++.
  *

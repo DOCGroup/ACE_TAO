@@ -1,6 +1,5 @@
 /**
- *  @file    DiffServ_Network_Priority_Hook.h
- *
+ *  @file DiffServ_Network_Priority_Hook.h
  *  @author  Jaiganesh Balasubramanian <jai@dre.vanderbilt.edu>
  *           Johnny Willemsen <jwillemsen@remedy.nl>
  */

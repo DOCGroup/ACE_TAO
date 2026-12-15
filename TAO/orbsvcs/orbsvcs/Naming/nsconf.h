@@ -1,8 +1,6 @@
 /**
- *  @file     nsconf.h
- *
- *  Name service configuration file.
- *
+ *  @file nsconf.h
+ *  @brief Name service configuration file.
  *  @author  Chris Cleeland
  *  @author  Douglas C. Schmidt
  */

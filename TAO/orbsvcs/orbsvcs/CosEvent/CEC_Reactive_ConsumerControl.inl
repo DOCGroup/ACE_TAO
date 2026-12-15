@@ -7,8 +7,6 @@ TAO_CEC_Ping_Push_Consumer::
 {
 }
 
-// ****************************************************************
-
 ACE_INLINE
 TAO_CEC_Ping_Pull_Consumer::
     TAO_CEC_Ping_Pull_Consumer (TAO_CEC_ConsumerControl *control)

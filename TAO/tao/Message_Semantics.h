@@ -1,6 +1,5 @@
 /**
  *  @file Message_Semantics.h
- *
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

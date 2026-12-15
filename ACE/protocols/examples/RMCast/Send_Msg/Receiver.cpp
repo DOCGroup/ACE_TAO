@@ -59,7 +59,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
           ACE_ERROR ((LM_ERROR, ACE_TEXT ("unavailable message detected\n")));
 
           // Receive it.
-          socket.recv (&msg, sizeof (msg));
+        socket.recv (&msg, sizeof (msg));
 
           continue;
         }

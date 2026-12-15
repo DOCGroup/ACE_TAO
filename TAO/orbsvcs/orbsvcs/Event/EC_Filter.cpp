@@ -40,8 +40,6 @@ TAO_EC_Filter::get_qos_info (TAO_EC_QOS_Info& qos_info)
   throw CORBA::NO_IMPLEMENT (TAO::VMCID, CORBA::COMPLETED_NO);
 }
 
-// ****************************************************************
-
 int
 TAO_EC_Null_Filter::filter (RtecEventComm::EventSet const &event,
                             TAO_EC_QOS_Info& qos_info)

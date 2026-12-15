@@ -1,6 +1,5 @@
 /**
- *  @file   CEC_ProxyPushConsumer.h
- *
+ *  @file CEC_ProxyPushConsumer.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 
@@ -142,8 +141,6 @@ private:
   /// Store the default POA.
   PortableServer::POA_var default_POA_;
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_CEC_ProxyPushConsumer_Guard

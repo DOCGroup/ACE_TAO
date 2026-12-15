@@ -1,8 +1,6 @@
 /**
- *  @file    Default_Acceptor_Filter.h
- *
- *  Default strategy for populating mprofile
- *
+ *  @file Default_Acceptor_Filter.h
+ *  @brief Default strategy for populating mprofile
  *  @author  Marina Spivak <marina@cs.wustl.edu>
  *  @author  Carlos O'Ryan <coryan@uci.edu>
  */

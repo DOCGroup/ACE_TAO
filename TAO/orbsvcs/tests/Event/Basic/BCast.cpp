@@ -13,8 +13,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return driver.run (argc, argv);
 }
 
-// ****************************************************************
-
 EC_BCast::EC_BCast ()
   : bcast_address_ (ACE_TEXT("255.255.255.255")),
     bcast_port_ (12345)

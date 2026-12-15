@@ -1,6 +1,5 @@
 /**
- *  @file    Service_Types.h
- *
+ *  @file Service_Types.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

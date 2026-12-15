@@ -1,6 +1,5 @@
 /**
  *  @file SequenceProxyPushConsumer.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 

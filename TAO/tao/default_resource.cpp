@@ -1325,8 +1325,6 @@ int TAO_Default_Resource_Factory::transport_idle_scan_interval () const
   return this->transport_idle_scan_interval_;
 }
 
-// ****************************************************************
-
 ACE_STATIC_SVC_DEFINE (TAO_Default_Resource_Factory,
                        ACE_TEXT ("Resource_Factory"),
                        ACE_SVC_OBJ_T,

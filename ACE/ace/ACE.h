@@ -1,7 +1,7 @@
 /**
- * @file    ACE.h
+ * @file ACE.h
  *
- * This file contains value added ACE functions that extend the
+ * @brief This file contains value added ACE functions that extend the
  * behavior of the UNIX and Win32 OS calls.
  *
  * All these ACE static functions are consolidated in a single place

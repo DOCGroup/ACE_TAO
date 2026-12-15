@@ -1,8 +1,6 @@
 /**
- *  @file    HTIOP_Connector.h
- *
- *  HTIOP specific connector processing
- *
+ *  @file HTIOP_Connector.h
+ *  @brief HTIOP specific connector processing
  *  @author Priyanka Gontla <gontla_p@ociweb.com>
  */
 
@@ -34,8 +32,6 @@ namespace ACE
   }
 }
 ACE_END_VERSIONED_NAMESPACE_DECL
-
-// ****************************************************************
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 

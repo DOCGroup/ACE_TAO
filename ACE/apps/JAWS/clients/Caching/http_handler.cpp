@@ -1,6 +1,5 @@
 /**
- *  @file    http_handler.cpp
- *
+ *  @file http_handler.cpp
  *  @author James Hu
  */
 

@@ -1,7 +1,7 @@
 /**
- *  @file    MT_Reference_Counted_Notify_Test.cpp
+ *  @file MT_Reference_Counted_Notify_Test.cpp
  *
- *  This test is used to check reference counting of the event
+ *  @brief This test is used to check reference counting of the event
  *  handlers when it interacts with the reactor notification
  *  mechanism.
  *

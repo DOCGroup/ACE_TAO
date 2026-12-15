@@ -1,8 +1,6 @@
 /**
- *  @file     client.cpp
- *
- *   This is a client that uses buffered oneways.
- *
+ *  @file client.cpp
+ *   @brief This is a client that uses buffered oneways.
  *  @author  Irfan Pyarali
  */
 

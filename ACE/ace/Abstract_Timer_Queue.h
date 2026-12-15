@@ -4,7 +4,6 @@
 #include /**/ "ace/pre.h"
 /**
  * @file Abstract_Timer_Queue.h
- *
  * @author Carlos O'Ryan <coryan@atdesk.com>
  *
  * Based on classes and files developed by Doug Schmidt, Darrell

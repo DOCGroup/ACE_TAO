@@ -1,8 +1,6 @@
 /**
- *  @file   Forwarder.h
- *
+ *  @file Forwarder.h
  *  @brief  This class implements ImR's forwarding ServantLocator
- *
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  *  @author Priyanka Gontla <pgontla@doc.ece.uci.edu>
  */

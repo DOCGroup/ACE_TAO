@@ -1,6 +1,5 @@
 /**
- *  @file    HTTP_URL.h
- *
+ *  @file HTTP_URL.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

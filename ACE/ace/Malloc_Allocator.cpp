@@ -90,8 +90,6 @@ ACE_Allocator::ACE_Allocator ()
   ACE_TRACE ("ACE_Allocator::ACE_Allocator");
 }
 
-/******************************************************************************/
-
 void *
 ACE_New_Allocator::malloc (size_t nbytes)
 {
@@ -210,8 +208,6 @@ ACE_New_Allocator::dump () const
 #if defined (ACE_HAS_DUMP)
 #endif /* ACE_HAS_DUMP */
 }
-
-/******************************************************************************/
 
 void *
 ACE_Static_Allocator_Base::malloc (size_t nbytes)

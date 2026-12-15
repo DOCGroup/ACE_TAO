@@ -83,8 +83,6 @@ TAO_EC_Object_Deactivator::set_values (TAO_EC_Object_Deactivator & deactivator)
   deactivator.deactivate_ = false;
 }
 
-// ****************************************************************
-
 ACE_INLINE
 TAO_EC_Deactivated_Object::TAO_EC_Deactivated_Object ()
   : deactivator_ ()
@@ -104,8 +102,6 @@ TAO_EC_Deactivated_Object::set_deactivator (
 {
   this->deactivator_.set_values (deactivator);
 }
-
-// ****************************************************************
 
 ACE_INLINE
 TAO_EC_ORB_Holder::TAO_EC_ORB_Holder ()
@@ -134,8 +130,6 @@ TAO_EC_ORB_Holder::init (CORBA::ORB_var orb_var)
 {
   this->orb_ = orb_var;
 }
-
-// ****************************************************************
 
 ACE_INLINE
 TAO_EC_Event_Channel_Holder::TAO_EC_Event_Channel_Holder ()

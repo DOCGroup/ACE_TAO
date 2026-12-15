@@ -1,6 +1,5 @@
 /**
- *  @file    NVList.h
- *
+ *  @file NVList.h
  *  @author  Copyright 1994-1995 by Sun Microsystems Inc.
  *  @author  Aniruddha Gokhale <gokhale@cs.wustl.edu>
  */
@@ -100,7 +99,6 @@ namespace CORBA
 
     ULong _incr_refcount ();
     ULong _decr_refcount ();
-
     /// @}
 
     /// Type aliases for template programming.
@@ -197,6 +195,7 @@ namespace CORBA
 
     ULong _incr_refcount ();
     ULong _decr_refcount ();
+    /// @}
 
     /// @}
 

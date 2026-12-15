@@ -1,8 +1,6 @@
 /**
- *  @file    component_svs.cpp
- *
- *  Visitor generating code for Components in the servant source.
- *
+ *  @file component_svs.cpp
+ *  @brief Visitor generating code for Components in the servant source.
  *  @author Jeff Parsons
  */
 

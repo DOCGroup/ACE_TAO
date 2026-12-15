@@ -1,8 +1,6 @@
 /**
- *  @file     client.cpp
- *
- *    A client program for the Database IDL module
- *
+ *  @file client.cpp
+ *    @brief A client program for the Database IDL module
  *  @author Irfan Pyarali
  */
 

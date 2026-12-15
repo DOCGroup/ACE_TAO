@@ -1,6 +1,5 @@
 /**
- *  @file    demux_test_client.cpp
- *
+ *  @file demux_test_client.cpp
  *  @author Aniruddha Gokhale
  */
 
@@ -312,7 +311,7 @@ Demux_Test_Client::run_linear_test ()
                 ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 // invoke the method
-                this->op_db_[l].op_ (this->demux_test_[j * k].in ());
+            this->op_db_[l].op_ (this->demux_test_[j * k].in ());
 
                 ACE_hrtime_t const end = ACE_OS::gethrtime ();
 

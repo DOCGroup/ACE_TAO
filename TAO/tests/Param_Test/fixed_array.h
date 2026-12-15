@@ -1,8 +1,6 @@
 /**
- *  @file    fixed_array.h
- *
- *   Tests fixed size array
- *
+ *  @file fixed_array.h
+ *   @brief Tests fixed size array
  *  @author   Aniruddha Gokhale
  */
 

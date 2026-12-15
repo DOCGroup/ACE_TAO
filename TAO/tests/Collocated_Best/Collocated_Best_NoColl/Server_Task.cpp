@@ -69,7 +69,7 @@ Server_Task::svc ()
       poa_manager->activate ();
 
       // Signal the main thread before we call orb->run ();
-      this->me_.signal ();
+     this->me_.signal ();
 
       this->sorb_->run ();
 

@@ -1,6 +1,5 @@
 /**
- *  @file   Notify_Constraint_Visitors.h
- *
+ *  @file Notify_Constraint_Visitors.h
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */

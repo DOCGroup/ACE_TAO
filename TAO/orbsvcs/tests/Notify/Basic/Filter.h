@@ -1,8 +1,6 @@
 /**
- *  @file   Filter.h
- *
- * Filter test any supplier to any consumer.
- *
+ *  @file Filter.h
+ * @brief Filter test any supplier to any consumer.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
 
@@ -78,8 +76,6 @@ protected:
   /// Supplier.
   TAO_Notify_Tests_PushSupplier* supplier_ {};
 };
-
-/***************************************************************************/
 
 #if defined(_MSC_VER)
 #pragma warning(pop)

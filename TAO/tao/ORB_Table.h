@@ -1,6 +1,5 @@
 /**
- *  @file     ORB_Table.h
- *
+ *  @file ORB_Table.h
  *  @author Ossama Othman
  *  @author Carlos O'Ryan
  */
@@ -135,7 +134,6 @@ namespace TAO
     /// The first ORB created by the user
     ::TAO_ORB_Core * first_orb_ {};
   };
-
 
   /**
    * @class ORB_Table_Ref_Counter

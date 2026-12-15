@@ -1,8 +1,6 @@
 /**
- *  @file    RT_POA.h
- *
- *  RT_POA
- *
+ *  @file RT_POA.h
+ *  @brief RT_POA
  *  @author  Irfan Pyarali
  */
 

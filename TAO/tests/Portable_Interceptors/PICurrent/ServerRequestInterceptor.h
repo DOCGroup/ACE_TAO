@@ -1,7 +1,7 @@
 /**
- * @file    ServerRequestInterceptor.h
+ * @file ServerRequestInterceptor.h
  *
- * Implementation header for the server request interceptor for the
+ * @brief Implementation header for the server request interceptor for the
  * PortableInterceptor::Current test.
  *
  * @author  Ossama Othman <ossama@uci.edu>

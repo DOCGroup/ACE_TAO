@@ -1,6 +1,5 @@
 /**
  *  @file ProxySupplier.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 

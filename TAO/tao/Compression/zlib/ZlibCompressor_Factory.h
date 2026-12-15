@@ -1,6 +1,5 @@
 /**
- *  @file   ZlibCompressor_Factory.h
- *
+ *  @file ZlibCompressor_Factory.h
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

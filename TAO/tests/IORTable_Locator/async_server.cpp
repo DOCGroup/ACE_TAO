@@ -15,7 +15,6 @@ struct Server_Options
   bool use_async_locator {};
 };
 
-//*************************************************************************
 class AsyncLocatorTask
   : public virtual IORTable::AsyncLocator,
     public virtual CORBA::LocalObject
@@ -63,7 +62,6 @@ AsyncLocatorTask::AsyncLocatorTask (CORBA::ORB_ptr orb, std::string const &test_
 {
 }
 
-//*************************************************************************
 class SyncLocatorTask
   : public virtual IORTable::Locator,
     public virtual CORBA::LocalObject

@@ -1,8 +1,6 @@
 /**
- *  @file    bd_wstr_seq.cpp
- *
- *  tests bounded wide string sequences
- *
+ *  @file bd_wstr_seq.cpp
+ *  @brief tests bounded wide string sequences
  *  @author   Jeff Parsons
  */
 
@@ -10,9 +8,7 @@
 #include "bd_wstr_seq.h"
 #include "ace/OS_NS_wchar.h"
 
-// ************************************************************************
 //               Test_Bounded_WString_Sequence
-// ************************************************************************
 
 Test_Bounded_WString_Sequence::Test_Bounded_WString_Sequence ()
   : opname_ ("test_bounded_wstrseq"),

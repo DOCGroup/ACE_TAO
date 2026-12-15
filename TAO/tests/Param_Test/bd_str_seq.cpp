@@ -1,8 +1,6 @@
 /**
- *  @file    bd_str_seq.cpp
- *
- *  tests bounded string sequences
- *
+ *  @file bd_str_seq.cpp
+ *  @brief tests bounded string sequences
  *  @author   Aniruddha Gokhale
  */
 
@@ -11,9 +9,7 @@
 #include <cstring>
 #include "bd_str_seq.h"
 
-// ************************************************************************
 //               Test_Bounded_String_Sequence
-// ************************************************************************
 
 Test_Bounded_String_Sequence::Test_Bounded_String_Sequence ()
   : opname_ ("test_bounded_strseq"),

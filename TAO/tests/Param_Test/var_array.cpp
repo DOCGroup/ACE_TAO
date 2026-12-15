@@ -1,8 +1,6 @@
 /**
- *  @file    var_array.cpp
- *
- *  tests fixed size arrays
- *
+ *  @file var_array.cpp
+ *  @brief tests fixed size arrays
  *  @author   Aniruddha Gokhale
  */
 
@@ -11,9 +9,7 @@
 #include <cstring>
 #include "var_array.h"
 
-// ************************************************************************
 //               Test_Var_Array
-// ************************************************************************
 
 Test_Var_Array::Test_Var_Array ()
   : opname_ ("test_var_array"),

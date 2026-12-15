@@ -1,7 +1,7 @@
 /**
- *  @file    MT_NonBlocking_Connect_Test.cpp
+ *  @file MT_NonBlocking_Connect_Test.cpp
  *
- *  This test makes non-blocking connects from multiple threads. Things are
+ *  @brief This test makes non-blocking connects from multiple threads. Things are
  *  complicated by the fact that after the connection is attempted reactor's
  *  handle_events() is called and this leads to possible connection
  *  completion in the other thread. This is similar to what TAO does for

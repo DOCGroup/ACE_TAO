@@ -1,8 +1,6 @@
 /**
- *  @file    Client_i.cpp
- *
- *  Implementation of the Client_i class.
- *
+ *  @file Client_i.cpp
+ *  @brief Implementation of the Client_i class.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
 

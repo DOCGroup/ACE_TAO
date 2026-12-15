@@ -1,5 +1,5 @@
 /**
- *  @file    ServantRetentionStrategyRetain.cpp
+ *  @file ServantRetentionStrategyRetain.cpp
  */
 #include "tao/ORB_Core.h"
 #include "tao/debug.h"

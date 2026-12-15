@@ -1,17 +1,13 @@
 /**
- *  @file    ub_string.cpp
- *
- *  tests unbounded strings
- *
+ *  @file ub_string.cpp
+ *  @brief tests unbounded strings
  *  @author   Aniruddha Gokhale
  */
 
 #include "helper.h"
 #include "ub_string.h"
 
-// ************************************************************************
 //               Test_Unbounded_String
-// ************************************************************************
 
 char const *
 Test_Unbounded_String::opname () const

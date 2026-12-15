@@ -1,6 +1,5 @@
 /**
- * @file  Storable_Factory.h
- *
+ * @file Storable_Factory.h
  * @author Byron Harris <harrisb@ociweb.com>
  */
 

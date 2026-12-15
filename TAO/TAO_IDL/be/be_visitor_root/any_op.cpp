@@ -1,7 +1,7 @@
 /**
- *  @file    any_op.cpp
+ *  @file any_op.cpp
  *
- *  Visitor generating code for the Any operators for types defined in Root's
+ *  @brief Visitor generating code for the Any operators for types defined in Root's
  *  scope.
  *
  *  @author Aniruddha Gokhale
@@ -9,10 +9,8 @@
 
 #include "root.h"
 
-// ***************************************************************************
 // Root visitor for generating Any operator declarations in the client header
 // and stub
-// ***************************************************************************
 
 be_visitor_root_any_op::be_visitor_root_any_op (be_visitor_context *ctx)
   : be_visitor_root (ctx)

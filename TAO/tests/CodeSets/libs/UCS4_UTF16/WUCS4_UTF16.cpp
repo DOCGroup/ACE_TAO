@@ -1,7 +1,7 @@
 /**
- *  @file    WUCS4_UTF16.cpp
+ *  @file WUCS4_UTF16.cpp
  *
- *  Defines the arrays required to convert between UCS-4 a 4 byte wide char
+ *  @brief Defines the arrays required to convert between UCS-4 a 4 byte wide char
  *  codeset, and UCS-16, aka unicode, a 2-byte codeset.
  *
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
@@ -11,8 +11,6 @@
 #include "ace/OS_Memory.h"
 
 #include <memory>
-
-// ****************************************************************
 
 // @@ TODO: Find a better home for these definition
 // Note: unlike the UNICODE standard we define these as

@@ -1,6 +1,5 @@
 /**
- *  @file    Dynamic.h
- *
+ *  @file Dynamic.h
  *  @author Doug Schmidt
  *  @author Irfan Pyarali.
  */

@@ -1,8 +1,6 @@
 /**
- *  @file     test_i.h
- *
- *   Defines implementation classes for the interfaces
- *
+ *  @file test_i.h
+ *   @brief Defines implementation classes for the interfaces
  *  @author  Irfan Pyarali
  */
 #include "testS.h"

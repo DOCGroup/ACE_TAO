@@ -1,6 +1,5 @@
 /**
  * @file Loopback_Pair.inl
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 

@@ -1,7 +1,7 @@
 /**
- *  @file    Thread_Pool_Reactor_Test.cpp
+ *  @file Thread_Pool_Reactor_Test.cpp
  *
- *    This program is a torture test of thread pool reactors.  It
+ *    @brief This program is a torture test of thread pool reactors.  It
  *    starts by spawning several server threads waiting to handle
  *    events.  Several other client threads are spawned right after
  *    to initiate connections to server threads.  Each connection

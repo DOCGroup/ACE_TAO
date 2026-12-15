@@ -1,8 +1,6 @@
 /**
  * @file UIOP_Endpoint.h
- *
- * UIOP implementation of PP Framework Endpoint interface.
- *
+ * @brief UIOP implementation of PP Framework Endpoint interface.
  * @author  Marina Spivak <marina@cs.wustl.edu>
  */
 

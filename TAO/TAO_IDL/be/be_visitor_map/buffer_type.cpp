@@ -1,16 +1,12 @@
 /**
- *  @file    buffer_type.cpp
- *
- *  Visitor generating code for the internal buffer type of the Map node
- *
+ *  @file buffer_type.cpp
+ *  @brief Visitor generating code for the internal buffer type of the Map node
  *  @author Tyler Mayoff
  */
 
 #include "map.h"
 
-// ****************************************************************
 // We have to generate the buffer type in the constructor
-// ****************************************************************
 
 be_visitor_map_buffer_type::be_visitor_map_buffer_type (be_visitor_context *ctx)
   : be_visitor_decl (ctx)

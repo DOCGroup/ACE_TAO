@@ -250,7 +250,7 @@ Subscribe::send_events ()
   supplier_1_->send_event (event3);
 }
 
-Subscribe_StructuredPushConsumer::Subscribe_StructuredPushConsumer (Subscribe *subscribe)
+Subscribe_StructuredPushConsumer::Subscribe_StructuredPushConsumer (Subscribe* subscribe)
   : expected_subscription_ (2),
     subscribe_ (subscribe)
 {
@@ -344,7 +344,6 @@ Subscribe_StructuredPushConsumer::get_proxy_supplier ()
   return proxy_supplier_.in ();
 }
 
-/*****************************************************************/
 
 void
 Subscribe_StructuredPushSupplier::connect (

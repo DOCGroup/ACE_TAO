@@ -1,6 +1,5 @@
 /**
- * @file  Storable_FlatFileStream.cpp
- *
+ * @file Storable_FlatFileStream.cpp
  * @author Marina Spivak <marina@cs.wustl.edu>
  * @author Byron Harris <harrisb@ociweb.com>
  */
@@ -279,6 +278,7 @@ TAO::Storable_FlatFileStream::close()
   ACE_OS::flock_destroy (std::addressof (filelock_), 0);
 #endif
   ACE_OS::fclose (fl_);
+                         // we still need to destroy the FILE*
 
   fl_ = nullptr;
   return 0;

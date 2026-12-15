@@ -1,8 +1,6 @@
 /**
- *  @file    Factory_Finder.h
- *
- *  Server for the Quoter Factory Finder
- *
+ *  @file Factory_Finder.h
+ *  @brief Server for the Quoter Factory Finder
  *  @author Michael Kircher (mk1@cs.wustl.edu)
  */
 

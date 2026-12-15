@@ -84,8 +84,6 @@ CEC_Counting_Consumer::disconnect_push_consumer ()
     CosEventChannelAdmin::ProxyPushSupplier::_nil ();
 }
 
-// ****************************************************************
-
 CEC_Pull_Counting_Consumer::CEC_Pull_Counting_Consumer (std::string const &name)
   : name_ (name)
 {
@@ -184,8 +182,6 @@ CEC_Pull_Counting_Consumer::disconnect_pull_consumer ()
   this->supplier_proxy_ =
     CosEventChannelAdmin::ProxyPullSupplier::_nil ();
 }
-
-// ****************************************************************
 
 CEC_Counting_Consumer_Task::
     CEC_Counting_Consumer_Task (CEC_Pull_Counting_Consumer *s,

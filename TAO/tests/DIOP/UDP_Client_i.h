@@ -1,8 +1,6 @@
 /**
- *  @file    UDP_Client_i.h
- *
- *  This class implements the client functionality of the UDP test.
- *
+ *  @file UDP_Client_i.h
+ *  @brief This class implements the client functionality of the UDP test.
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
 
@@ -15,9 +13,9 @@
 
 #include "UDPC.h"
 
-/// UDP client interface subclass.
-/// Wraps the client functionality in one class.
-class UDP_Client_i : public ACE_Task_Base
+/// Encapsulates the UDP client in an ACE task.
+class UDP_Client_i
+: public ACE_Task_Base
 {
 public:
   UDP_Client_i (CORBA::ORB_ptr orb,

@@ -1,6 +1,5 @@
 /**
  *  @file CSD_Object_Adapter.h
- *
  *  @author Yan Dai (dai_y@ociweb.com)
  */
 

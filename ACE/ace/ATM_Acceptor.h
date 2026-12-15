@@ -1,6 +1,5 @@
 /**
- *  @file    ATM_Acceptor.h
- *
+ *  @file ATM_Acceptor.h
  *  @author Joe Hoffert
  */
 

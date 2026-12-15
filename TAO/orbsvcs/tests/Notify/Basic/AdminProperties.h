@@ -1,8 +1,6 @@
 /**
- *  @file   AdminProperties.h
- *
- * Test for EC Admin QoS properties.
- *
+ *  @file AdminProperties.h
+ * @brief Test for EC Admin QoS properties.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
 
@@ -17,7 +15,6 @@
 #include <atomic>
 
 class AdminProperties;
-/***************************************************************************/
 
 class AdminProperties_StructuredPushConsumer : public TAO_Notify_Tests_StructuredPushConsumer
 {
@@ -63,8 +60,6 @@ private:
   /// Client Object.
   AdminProperties* client_;
 };
-
-/***************************************************************************/
 
 /**
  * @class AdminProperties

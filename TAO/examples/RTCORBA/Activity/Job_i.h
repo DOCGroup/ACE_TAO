@@ -1,8 +1,6 @@
 /**
  *  @file Job_i.h
- *
- *  This file defines the servant for the Job.idl interface
- *
+ *  @brief This file defines the servant for the Job.idl interface
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
 #ifndef JOB_I_H

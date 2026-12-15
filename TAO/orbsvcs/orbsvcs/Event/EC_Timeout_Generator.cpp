@@ -4,7 +4,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// ****************************************************************
 
 int
 TAO_EC_Timeout_Adapter::handle_timeout (ACE_Time_Value const & /* tv */,

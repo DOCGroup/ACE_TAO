@@ -1,6 +1,4 @@
-// ******************************************************************
 // Include Section
-// ******************************************************************
 
 #include "ace/Get_Opt.h"
 
@@ -19,9 +17,7 @@
 
 #include "ace/OS_NS_unistd.h"
 
-// ******************************************************************
 // Data Section
-// ******************************************************************
 
 constexpr unsigned int max_suppliers { 32 };
 
@@ -32,9 +28,7 @@ struct Supplier_Options
   ACE_TCHAR const* ior_output_file { ACE_TEXT ("supplier.ior") };
 };
 
-// ******************************************************************
 // Subroutine Section
-// ******************************************************************
 class sig_i : public POA_sig
 {
 public:
@@ -193,9 +187,7 @@ disconnect_suppliers (Suppliers const& suppliers, unsigned int supplier_count)
   }
 }
 
-// ******************************************************************
 // Main Section
-// ******************************************************************
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

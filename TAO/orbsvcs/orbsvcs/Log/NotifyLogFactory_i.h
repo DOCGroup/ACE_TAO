@@ -1,8 +1,6 @@
 /**
- *  @file   NotifyLogFactory_i.h
- *
- *  Implements the Factory for NotifyLog Objects.
- *
+ *  @file NotifyLogFactory_i.h
+ *  @brief Implements the Factory for NotifyLog Objects.
  *  @author David A. Hanvey <d.hanvey@qub.ac.uk>
  */
 

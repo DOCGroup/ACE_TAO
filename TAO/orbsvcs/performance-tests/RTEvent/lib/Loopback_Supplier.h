@@ -1,6 +1,5 @@
 /**
  * @file Loopback_Supplier.h
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 

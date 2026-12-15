@@ -1,6 +1,5 @@
 /**
- *  @file   AVStreams_i.h
- *
+ *  @file AVStreams_i.h
  *  @author Sumedh Mungee <sumedh@cs.wustl.edu>
  *  @author Nagarajan Surendran <naga@cs.wustl.edu>
  */

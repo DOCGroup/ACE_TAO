@@ -1,7 +1,7 @@
 /**
- *  @file    Multiple_Impl.h
+ *  @file Multiple_Impl.h
  *
- *   This file contains the servant implementation used to test the
+ *   @brief This file contains the servant implementation used to test the
  *   new collocation collocation scheme.
  *
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>

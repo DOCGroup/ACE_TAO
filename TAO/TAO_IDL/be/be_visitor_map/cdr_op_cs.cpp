@@ -1,7 +1,7 @@
 /**
- *  @file    cdr_op_cs.cpp
+ *  @file cdr_op_cs.cpp
  *
- *  Visitor for code generation of Maps for the CDR operators
+ *  @brief Visitor for code generation of Maps for the CDR operators
  *  in the client stubs.
  *
  *  @author Tyler Mayoff
@@ -9,10 +9,8 @@
 
 #include "map.h"
 
-// ***************************************************************************
 // Map visitor for generating CDR operator declarations in the client
 // stubs file.
-// ***************************************************************************
 
 be_visitor_map_cdr_op_cs::be_visitor_map_cdr_op_cs (be_visitor_context *ctx)
   : be_visitor_decl (ctx)

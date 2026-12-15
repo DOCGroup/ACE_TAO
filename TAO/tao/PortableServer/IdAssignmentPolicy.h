@@ -1,6 +1,5 @@
 /**
  *  @file IdAssignmentPolicy.h
- *
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 #ifndef TAO_PORTABLESERVER_IDASSIGNMENTPOLICY_H

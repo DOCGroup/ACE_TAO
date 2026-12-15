@@ -1,6 +1,5 @@
 /**
  *  @file CosNotify_Initializer.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 

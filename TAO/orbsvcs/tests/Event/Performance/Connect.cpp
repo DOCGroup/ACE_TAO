@@ -13,7 +13,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return driver.run (argc, argv);
 }
 
-// ****************************************************************
 
 void
 EC_Connect::execute_test ()
@@ -291,7 +290,7 @@ EC_Connect::disconnect_suppliers ()
     ACE_DEBUG ((LM_DEBUG, "EC_Connect (%P|%t) suppliers disconnected\n"));
   }
 }
-// ****************************************************************
+
 
 ECC_Consumer::ECC_Consumer (EC_Driver* driver, void* cookie)
   : EC_Consumer (driver, cookie)
@@ -328,8 +327,6 @@ ECC_Consumer::dump_results (ACE_TCHAR const* name,
   this->connect_time_.dump_results (name, gsf);
   this->EC_Consumer::dump_results (name, gsf);
 }
-
-// ****************************************************************
 
 ECC_Supplier::ECC_Supplier (EC_Driver* driver, void* cookie)
   : EC_Supplier (driver, cookie)

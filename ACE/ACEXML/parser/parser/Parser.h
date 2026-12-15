@@ -1,6 +1,5 @@
 /**
- *  @file    Parser.h
- *
+ *  @file Parser.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  *  @author Krishnakumar B <kitty@cs.wustl.edu>
  */
@@ -381,12 +380,15 @@ protected:
    *  Parse the version string in an XML Prolog section.
    *
    *  @param str String containing the version number if successful.
-   *  @return 0 if the string was read successfully, 0 otherwise.
+   *  @return 0 on success, -1 if the version string is invalid.
    */
   int parse_version (ACEXML_Char*& str);
 
   /**
    *  Parse the version number in a VersionInfo declaration.
+   *
+   *  @param str String containing the version number if successful.
+   *  @return 0 on success, -1 if the version number is invalid.
    */
   int parse_version_num (ACEXML_Char*& str);
 
@@ -394,15 +396,15 @@ protected:
    *  Parse the encoding name in an XML Prolog section.
    *
    *  @param str String containing the encoding name if successful.
-   *  @return 0 if the string was read successfully, 0 otherwise.
+   *  @return 0 on success, -1 if the literal is invalid.
    */
   int parse_encname (ACEXML_Char*& str);
 
   /**
    *  Parse a SDDecl string.
    *
-   *  @param str String containing the encoding name if successful.
-   *  @return 0 if the string was read successfully, -1 otherwise.
+   *  @param str String containing the standalone declaration value on success.
+   *  @return 0 on success, -1 if the declaration is invalid.
    */
   int parse_sddecl (ACEXML_Char*& str);
 
@@ -434,7 +436,7 @@ protected:
    *  Parse a SystemLiteral.
    *
    *  @param str String containing the SystemLiteral if successful.
-   *  @return 0 if the string was read successfully, 0 otherwise.
+   *  @return 0 on success, -1 if the literal is invalid.
    */
   int parse_system_literal (ACEXML_Char*& str);
 
@@ -442,7 +444,7 @@ protected:
    *  Parse a PubidLiteral.
    *
    *  @param str String containing the PubidLiteral if successful.
-   *  @return 0 if the string was read successfully, 0 otherwise.
+   *  @return 0 on success, -1 if the literal is invalid.
    */
   int parse_pubid_literal (ACEXML_Char*& str);
 

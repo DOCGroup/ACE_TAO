@@ -1,6 +1,4 @@
-// ******************************************************************
 // Include Section
-// ******************************************************************
 
 #include "ace/Get_Opt.h"
 #include "ace/SString.h"
@@ -14,9 +12,7 @@
 
 #include "Notify_Test_Client.h"
 
-// ******************************************************************
 // Data Section
-// ******************************************************************
 
 struct Consumer_Options
 {
@@ -29,9 +25,7 @@ struct Consumer_Options
 
 static constexpr char grammar[] = "TCL";
 
-// ******************************************************************
 // Subroutine Section
-// ******************************************************************
 
 class Consumer_Client : public Notify_Test_Client
 {
@@ -151,9 +145,7 @@ create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
     }
 }
 
-// ******************************************************************
 // Main Section
-// ******************************************************************
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

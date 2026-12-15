@@ -1,7 +1,7 @@
 /**
- *  @file    any_op_ch.cpp
+ *  @file any_op_ch.cpp
  *
- *  Visitor generating code for Any operators for a valuebox in the client
+ *  @brief Visitor generating code for Any operators for a valuebox in the client
  *  header.
  *
  *  @author Gary Maxey
@@ -9,9 +9,7 @@
 
 #include "valuebox.h"
 
-// ***************************************************************************
 // Valuebox visitor for generating Any operator declarations.
-// ***************************************************************************
 
 be_visitor_valuebox_any_op_ch::be_visitor_valuebox_any_op_ch (
     be_visitor_context *ctx

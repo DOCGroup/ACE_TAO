@@ -1,7 +1,7 @@
 /**
- *  @file    server.cpp
+ *  @file server.cpp
  *
- * receive methods, over HTBP.  The test forks two processes or spawns
+ * @brief receive methods, over HTBP.  The test forks two processes or spawns
  * two threads (depending upon the platform) and then executes client
  * and server allowing them to connect and exchange data in ways
  * designed to exercise the send and recv functions.

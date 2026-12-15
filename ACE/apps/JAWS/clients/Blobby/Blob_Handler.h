@@ -1,7 +1,7 @@
 /**
- *  @file    Blob_Handler.h
+ *  @file Blob_Handler.h
  *
- *   ACE_Blob_Handler is a base class for ACE_Blob_Reader and
+ *   @brief ACE_Blob_Handler is a base class for ACE_Blob_Reader and
  *   ACE_Blob_Writer which are created in response to calls to
  *   read/write, as appropriate
  *

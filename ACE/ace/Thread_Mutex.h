@@ -1,6 +1,5 @@
 /**
- *  @file    Thread_Mutex.h
- *
+ *  @file Thread_Mutex.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

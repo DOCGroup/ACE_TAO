@@ -2,9 +2,7 @@
 #define guard_unbounded_bd_string_sequence_hpp
 /**
  * @file
- *
  * @brief Implement unbounded sequences for bounded strings and wide-strings.
- *
  * @author Vladimir Zykov
  */
 #include "tao/Unbounded_Basic_String_Sequence_T.h"

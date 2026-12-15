@@ -1,6 +1,5 @@
 /**
  * @file ConnectionCache.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 

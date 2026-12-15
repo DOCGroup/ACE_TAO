@@ -20,8 +20,6 @@ TAO_Default_Endpoint_Selector_Factory::get_selector ()
   return this->default_endpoint_selector_.get ();
 }
 
-// ****************************************************************
-
 ACE_STATIC_SVC_DEFINE (TAO_Default_Endpoint_Selector_Factory,
                        ACE_TEXT ("Default_Endpoint_Selector_Factory"),
                        ACE_SVC_OBJ_T,

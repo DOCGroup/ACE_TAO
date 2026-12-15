@@ -1,7 +1,7 @@
 /**
- *  @file    distributer.h
+ *  @file distributer.h
  *
- *  Process to receive data from the sender and send it to the
+ *  @brief Process to receive data from the sender and send it to the
  *  receiver.
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>

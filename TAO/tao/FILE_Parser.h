@@ -1,6 +1,5 @@
 /**
- *  @file   FILE_Parser.h
- *
+ *  @file FILE_Parser.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 

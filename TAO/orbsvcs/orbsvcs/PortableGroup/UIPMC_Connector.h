@@ -1,8 +1,6 @@
 /**
- *  @file     UIPMC_Connector.h
- *
- *  MIOP specific connector processing.
- *
+ *  @file UIPMC_Connector.h
+ *  @brief MIOP specific connector processing.
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
  */
 
@@ -20,8 +18,6 @@
 #include "tao/Transport_Connector.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
-// ****************************************************************
 
 /**
  * @class TAO_UIPMC_Connector

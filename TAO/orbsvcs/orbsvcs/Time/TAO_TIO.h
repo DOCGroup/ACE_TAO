@@ -1,8 +1,6 @@
 /**
- *  @file    TAO_TIO.h
- *
- *  This class implements the CosTime::TIO IDL interface.
- *
+ *  @file TAO_TIO.h
+ *  @brief This class implements the CosTime::TIO IDL interface.
  *  @author Vishal Kachroo  <vishal@cs.wustl.edu>
  */
 

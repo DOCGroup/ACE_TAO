@@ -1,8 +1,6 @@
 /**
- *  @file    DOVE_Supplier.h
- *
- *  A wrapper around the event service initialization and marshalling.
- *
+ *  @file DOVE_Supplier.h
+ *  @brief A wrapper around the event service initialization and marshalling.
  *  @author Michael Kircher (mk1@cs.wustl.edu) Chris Gill (cdgill@cs.wustl.edu)
  */
 

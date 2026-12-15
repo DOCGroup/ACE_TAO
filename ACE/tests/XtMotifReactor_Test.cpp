@@ -1,7 +1,7 @@
 /**
- *  @file    XtMotifReactor_Test.cpp
+ *  @file XtMotifReactor_Test.cpp
  *
- *    This is a simple test that illustrates the possibility to integrate
+ *    @brief This is a simple test that illustrates the possibility to integrate
  *    ACE to the X Main Loop. This program uses ACE_XtReactor class to
  *    schedule three additional event sources:
  *    1. Events from button "Stop Test" (registed with XtAddCallback)

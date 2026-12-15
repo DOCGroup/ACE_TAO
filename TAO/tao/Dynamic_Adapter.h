@@ -1,6 +1,5 @@
 /**
- *  @file    Dynamic_Adapter.h
- *
+ *  @file Dynamic_Adapter.h
  *  @author  Jeff Parsons <parsons@cs.wustl.edu>
  */
 

@@ -1,7 +1,7 @@
 /**
- *  @file    ccm_init.h
+ *  @file ccm_init.h
  *
- *  Visitor generating a block of code to initialize
+ *  @brief Visitor generating a block of code to initialize
  *  each of a component or home's read/write attributes
  *
  *  @author Jeff Parsons

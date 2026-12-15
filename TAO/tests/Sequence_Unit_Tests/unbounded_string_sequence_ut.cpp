@@ -1,8 +1,6 @@
 /**
  * @file
- *
  * @brief Unit test for unbounded string sequences.
- *
  * @author Carlos O'Ryan
  */
 #include "testing_string_traits.hpp"

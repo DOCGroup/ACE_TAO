@@ -1,8 +1,6 @@
 /**
- *  @file    EnumDef_i.h
- *
- *  EnumDef servant class.
- *
+ *  @file EnumDef_i.h
+ *  @brief EnumDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

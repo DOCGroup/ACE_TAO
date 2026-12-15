@@ -1,8 +1,6 @@
 /**
- *  @file    be_visitor_module.h
- *
- *  Concrete visitor for the Module class
- *
+ *  @file be_visitor_module.h
+ *  @brief Concrete visitor for the Module class
  *  @author Aniruddha Gokhale
  */
 

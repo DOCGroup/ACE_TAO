@@ -1,7 +1,7 @@
 /**
- *  @file    Process_Strategy_Test.cpp
+ *  @file Process_Strategy_Test.cpp
  *
- *   This is a test of the @c ACE_Strategy_Acceptor and
+ *   @brief This is a test of the @c ACE_Strategy_Acceptor and
  *   @c ACE_File_Lock classes.  The @c ACE_Strategy_Acceptor uses
  *   either the @c ACE_Process_Strategy (which forks a
  *   process-per-connection and runs as a concurrent server

@@ -1,7 +1,7 @@
 /**
- *  @file    Buffer_Stream_Test.cpp
+ *  @file Buffer_Stream_Test.cpp
  *
- *   This program illustrates an implementation of the classic
+ *   @brief This program illustrates an implementation of the classic
  *   "bounded buffer" program using an ASX STREAM containing two
  *   Modules.  Each ACE_Module contains two Tasks.  Each ACE_Task
  *   contains a ACE_Message_Queue and a pointer to a

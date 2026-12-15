@@ -21,7 +21,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return driver.run (argc, argv);
 }
 
-// ****************************************************************
 
 int
 ECT_Consumer_Driver::run (int argc, ACE_TCHAR* argv[])

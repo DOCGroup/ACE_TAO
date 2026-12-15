@@ -1,8 +1,6 @@
 /**
- *  @file    valuetype_cs.cpp
- *
- *  Visitor generating code for Valuetypes in the client stubs file.
- *
+ *  @file valuetype_cs.cpp
+ *  @brief Visitor generating code for Valuetypes in the client stubs file.
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de> based on code from Aniruddha Gokhale
  */
 
@@ -10,9 +8,7 @@
 
 #include <string>
 
-// ************************************************************
 // Valuetype visitor for client stubs.
-// ************************************************************
 
 be_visitor_valuetype_cs::be_visitor_valuetype_cs (be_visitor_context *ctx)
   : be_visitor_valuetype (ctx)

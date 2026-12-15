@@ -86,9 +86,7 @@ ACE_Dev_Poll_Reactor::upcall (ACE_Event_Handler *event_handler,
   return status;
 }
 
-/************************************************************************/
 // Methods for ACE_Dev_Poll_Reactor::Token_Guard
-/************************************************************************/
 
 ACE_INLINE
 ACE_Dev_Poll_Reactor::Token_Guard::Token_Guard (ACE_Dev_Poll_Reactor_Token &token)

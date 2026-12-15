@@ -1,7 +1,7 @@
 /**
- *  @file   Smart_Proxies.h
+ *  @file Smart_Proxies.h
  *
- * This file contains a base class for the generated smart proxy classes
+ * @brief This file contains a base class for the generated smart proxy classes
  * It's purpose is to hold the pointer to the real proxy
  *
  *  @author Brian Wallis <brian.wallis@ot.com.au>

@@ -554,8 +554,6 @@ TAO_ORB_Core::resolve_monitor ()
   return CORBA::Object::_duplicate (this->monitor_);
 }
 
-// ****************************************************************
-
 #if (TAO_HAS_CORBA_MESSAGING == 1)
 
 ACE_INLINE TAO_Policy_Current &

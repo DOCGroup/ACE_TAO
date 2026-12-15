@@ -1,7 +1,7 @@
 /**
- *  @file    Thread_Pool_Test.cpp
+ *  @file Thread_Pool_Test.cpp
  *
- *   This test program illustrates how the @c ACE_Task
+ *   @brief This test program illustrates how the @c ACE_Task
  *   synchronization mechanisms work in conjunction with the
  *   @c ACE_Thread_Manager.  If the @a manual flag is set input comes
  *   from stdin until the user enters a return -- otherwise, the

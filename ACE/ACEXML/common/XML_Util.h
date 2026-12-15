@@ -1,8 +1,6 @@
 /**
- *  @file    XML_Util.h
- *
- * Initially contains a function to escape strings for use in XML files.
- *
+ *  @file XML_Util.h
+ * @brief Initially contains a function to escape strings for use in XML files.
  *  @author Justin Michel <michel_j@ociweb.com>
  */
 

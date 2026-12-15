@@ -1,6 +1,5 @@
 /**
- *  @file   Test_impl.h
- *
+ *  @file Test_impl.h
  *  @author Boris Kolpackov <bosk@ipmce.ru>
  */
 

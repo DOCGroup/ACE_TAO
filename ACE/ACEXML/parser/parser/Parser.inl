@@ -1,6 +1,5 @@
 /**
- *  @file    Parser.inl
- *
+ *  @file Parser.inl
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
 

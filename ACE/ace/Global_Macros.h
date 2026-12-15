@@ -1,11 +1,9 @@
 /**
- *  @file   Global_Macros.h
- *
+ *  @file Global_Macros.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Jesper S. M|ller<stophph@diku.dk>
  *  @author and a cast of thousands...
- *
- *  This one is split from the famous OS.h
+ *  @brief This one is split from the famous OS.h
  */
 
 #ifndef ACE_GLOBAL_MACROS_H
@@ -397,7 +395,6 @@
             } \
         } \
      while (0)
-/*******************************************************************/
 
 /// Service Objects, i.e., objects dynamically loaded via the service
 /// configurator, must provide a destructor function with the

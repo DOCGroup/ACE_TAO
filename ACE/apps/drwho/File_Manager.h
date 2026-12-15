@@ -1,6 +1,5 @@
 /**
- *  @file    File_Manager.h
- *
+ *  @file File_Manager.h
  *  @author Douglas C. Schmidt
  */
 

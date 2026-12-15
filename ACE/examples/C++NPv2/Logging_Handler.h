@@ -14,7 +14,6 @@
 class Logging_Handler
 {
 protected:
-  /// Non-owning pointer to the log file supplied by the caller.
   ACE_FILE_IO *log_file_;
 
   /// Connection to the client.

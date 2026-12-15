@@ -1,6 +1,5 @@
 /**
- *  @file    LSOCK_Dgram.h
- *
+ *  @file LSOCK_Dgram.h
  *  @author Doug Schmidt
  */
 

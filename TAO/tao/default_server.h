@@ -1,6 +1,5 @@
 /**
- *  @file     default_server.h
- *
+ *  @file default_server.h
  *  @author  Chris Cleeland
  */
 

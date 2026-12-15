@@ -1,8 +1,6 @@
 /**
-*  @file   amh_ss.cpp
-*
-*  Specialized interface visitor for AMH.
-*
+*  @file amh_ss.cpp
+*  @brief Specialized interface visitor for AMH.
 *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
 */
 
@@ -125,8 +123,6 @@ be_visitor_amh_interface_ss::generate_proxy_classes (be_interface *)
   return 0;
 }
 
-// ****************************************************************
-
 class TAO_IDL_Downcast_Implementation_Worker
   : public TAO_IDL_Inheritance_Hierarchy_Worker
 {
@@ -156,8 +152,6 @@ emit (be_interface * /* derived */,
 
   return 0;
 }
-
-// ****************************************************************
 
 class TAO_IDL_Copy_Ctor_Worker
   : public TAO_IDL_Inheritance_Hierarchy_Worker
@@ -204,8 +198,6 @@ TAO_IDL_Copy_Ctor_Worker::emit (be_interface *derived,
 
   return 0;
 }
-
-// ****************************************************************
 
 std::string
 be_visitor_amh_interface_ss::generate_flat_name (be_interface *node)

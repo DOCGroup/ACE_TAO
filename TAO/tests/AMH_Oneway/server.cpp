@@ -40,7 +40,6 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
   return 0;
 }
 
-/***************************/
 /*** Servant Declaration ***/
 
 class ST_AMH_Servant
@@ -60,7 +59,6 @@ protected:
   CORBA::ORB_var orb_;
 };
 
-/***************************/
 /*** Servant Definition ***/
 
 ST_AMH_Servant::ST_AMH_Servant (CORBA::ORB_ptr orb)

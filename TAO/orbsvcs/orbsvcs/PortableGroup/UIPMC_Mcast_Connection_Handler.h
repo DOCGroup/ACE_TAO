@@ -1,6 +1,5 @@
 /**
- *  @file     UIPMC_Mcast_Connection_Handler.h
- *
+ *  @file UIPMC_Mcast_Connection_Handler.h
  *  @author Vadym Ridosh <vridosh@prismtech.com>
  */
 
@@ -30,8 +29,6 @@ using TAO_UIPMC_MCAST_SVC_HANDLER = ACE_Svc_Handler<ACE_SOCK_DGRAM_MCAST, ACE_NU
 #if defined ACE_HAS_EXPLICIT_TEMPLATE_INSTANTIATION_EXPORT
 template class TAO_PortableGroup_Export ACE_Svc_Handler<ACE_SOCK_DGRAM_MCAST, ACE_NULL_SYNCH>;
 #endif /* ACE_HAS_EXPLICIT_TEMPLATE_INSTANTIATION_EXPORT */
-
-// ****************************************************************
 
 /**
  * @class TAO_UIPMC_Mcast_Connection_Handler

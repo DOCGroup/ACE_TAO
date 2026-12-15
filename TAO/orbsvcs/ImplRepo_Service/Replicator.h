@@ -1,7 +1,7 @@
 /**
 *  @file Replicator.h
 *
-*  This class manages the synchronizing of XML files and server status
+*  @brief This class manages the synchronizing of XML files and server status
 *  shared between multiple Locators.
 *
 */

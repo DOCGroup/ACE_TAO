@@ -1,6 +1,5 @@
 /**
  *  @file DiffServ_Service_Context_Handler.h
- *
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 #ifndef TAO_DIFFSERV_SERVICE_CONTEXT_HANDLER_H

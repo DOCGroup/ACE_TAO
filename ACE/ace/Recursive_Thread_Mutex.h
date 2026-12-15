@@ -1,6 +1,5 @@
 /**
- *  @file    Recursive_Thread_Mutex.h
- *
+ *  @file Recursive_Thread_Mutex.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu> and
  *          Abdullah Sowayan <abdullah.sowayan@lmco.com>
  */

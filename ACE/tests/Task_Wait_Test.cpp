@@ -1,7 +1,7 @@
 /**
- *  @file    Task_Wait_Test.cpp
+ *  @file Task_Wait_Test.cpp
  *
- *    This program tests the ACE_Thread_Manager::wait() from a called-back
+ *    @brief This program tests the ACE_Thread_Manager::wait() from a called-back
  *    ACE_Task::close() on thread exit.
  *
  *  @author Steve Huston <shuston@riverace.com>

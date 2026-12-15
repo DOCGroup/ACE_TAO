@@ -50,8 +50,6 @@ Test_i::shutdown ()
   this->orb_->shutdown (false);
 }
 
-//*************************************************************************
-
 struct Server_Options
 {
   ACE_TCHAR const *ior_output_file1 {ACE_TEXT("test1.ior")};

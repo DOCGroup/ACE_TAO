@@ -1,6 +1,5 @@
 /**
- *  @file    SOCK_Dgram_Bcast.h
- *
+ *  @file SOCK_Dgram_Bcast.h
  *  @author Doug Schmidt
  */
 

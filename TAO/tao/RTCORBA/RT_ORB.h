@@ -1,6 +1,5 @@
 /**
- *  @file   RT_ORB.h
- *
+ *  @file RT_ORB.h
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
 

@@ -1,7 +1,7 @@
 /**
- *  @file    test_ostream.cpp
+ *  @file test_ostream.cpp
  *
- *   This program tests the Log_Msg abstraction wrt writing to
+ *   @brief This program tests the Log_Msg abstraction wrt writing to
  *   stderr and to a file.
  *
  *  @author Irfan Pyarali <irfan@cse.wustl.edu>

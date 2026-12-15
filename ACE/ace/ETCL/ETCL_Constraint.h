@@ -1,6 +1,5 @@
 /**
- *  @file    ETCL_Constraint.h
- *
+ *  @file ETCL_Constraint.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *  @author Jeff Parsons (j.parsons@vanderbilt.edu)
  */
@@ -50,8 +49,6 @@ protected:
     ACE_ETCL_UNKNOWN
   };
 };
-
-// ****************************************************************
 
 class ACE_ETCL_Export ETCL_Literal_Constraint
   : public ETCL_Constraint
@@ -157,8 +154,6 @@ protected:
   Value op_ {};
 };
 
-// ****************************************************************
-
 class ACE_ETCL_Export ETCL_Identifier : public ETCL_Constraint
 {
 public:
@@ -177,9 +172,6 @@ private:
   ACE_CString string_;
 };
 
-// ****************************************************************
-
-/// Expression node constructors take ownership of child pointers of the expected node types.
 class ACE_ETCL_Export ETCL_Union_Value : public ETCL_Constraint
 {
 public:

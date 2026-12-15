@@ -1,17 +1,13 @@
 /**
- *  @file    fixed_array.cpp
- *
- *  tests fixed size arrays
- *
+ *  @file fixed_array.cpp
+ *  @brief tests fixed size arrays
  *  @author   Aniruddha Gokhale
  */
 
 #include "helper.h"
 #include "fixed_array.h"
 
-// ************************************************************************
 //               Test_Fixed_Array
-// ************************************************************************
 
 Test_Fixed_Array::Test_Fixed_Array ()
   : opname_ ("test_fixed_array"),

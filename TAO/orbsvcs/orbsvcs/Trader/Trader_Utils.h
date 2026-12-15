@@ -1,6 +1,5 @@
 /**
- *  @file    Trader_Utils.h
- *
+ *  @file Trader_Utils.h
  *  @author Seth Widoff <sbw1@cs.wustl.edu>
  */
 
@@ -456,9 +455,7 @@ public:
   void use_proxy_offers (CORBA::Boolean prox_offs);
 
   /// Designate a trader at which to begin the query.
-  /// Copies the trader name.
-  void starting_trader (CosTrading::TraderName const& name);
-  /// Takes ownership of the trader name.
+  void starting_trader (CosTrading::TraderName const& name); // Copy
   void starting_trader (CosTrading::TraderName* name);
 
   /// Specify under what conditions a federated query is appropriate.

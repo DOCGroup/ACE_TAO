@@ -1,6 +1,5 @@
 /**
- *  @file    DynCommon.h
- *
+ *  @file DynCommon.h
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 #ifndef TAO_DYNCOMMON_H

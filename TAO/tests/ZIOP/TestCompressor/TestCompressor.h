@@ -1,5 +1,5 @@
 /**
- *  @file   TestCompressor.h
+ *  @file TestCompressor.h
  *
  *  See http://www.zlib.net/manual.html for the zlib interface itself
  *

@@ -1,7 +1,7 @@
 /**
- *  @file    be_interface.h
+ *  @file be_interface.h
  *
- *  Extension of class AST_Interface that provides additional means for C++
+ *  @brief Extension of class AST_Interface that provides additional means for C++
  *  mapping of an interface.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
@@ -380,7 +380,7 @@ protected:
 };
 
 /**
- * @class TAO_IDL_Inheritance_Hierarcy_Worker
+ * @class TAO_IDL_Inheritance_Hierarchy_Worker
  *
  * @brief Implement the 'external form' of the iterator pattern for
  * the interface inheritance hierarchy.

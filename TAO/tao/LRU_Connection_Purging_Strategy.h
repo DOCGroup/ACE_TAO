@@ -1,6 +1,5 @@
 /**
- *  @file   LRU_Connection_Purging_Strategy.h
- *
+ *  @file LRU_Connection_Purging_Strategy.h
  *  @author Chad Elliott (elliott_c@ociweb.com)
  */
 
@@ -14,8 +13,6 @@
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
-
-// ****************************************************************
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 

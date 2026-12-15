@@ -1,6 +1,5 @@
 /**
- *  @file   Profile.h
- *
+ *  @file Profile.h
  *  @author Fred Kuhns <fredk@cs.wustl.edu>
  */
 

@@ -1,8 +1,6 @@
 /**
- *  @file    server.cpp
- *
- *  Entry point for the chat server.
- *
+ *  @file server.cpp
+ *  @brief Entry point for the chat server.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
 

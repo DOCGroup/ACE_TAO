@@ -1,8 +1,6 @@
 /**
- *  @file     Acceptor_Registry.h
- *
- *  Interface for the TAO pluggable protocol framework.
- *
+ *  @file Acceptor_Registry.h
+ *  @brief Interface for the TAO pluggable protocol framework.
  *  @author Fred Kuhns <fredk@cs.wustl.edu>
  *  @author Ossama Othman <ossama@uci.edu>
  */

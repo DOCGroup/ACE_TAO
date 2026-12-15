@@ -1,6 +1,5 @@
 /**
- *  @file    Options.h
- *
+ *  @file Options.h
  *  @author Douglas C. Schmidt
  */
 
@@ -39,6 +38,8 @@ public:
   /// Parse the arguments and set the options.
   void parse_args (int argc, ACE_TCHAR *argv[]);
 
+  /// @name Option accessors
+  /// @{
   /// Determine if an option is enabled.
   bool enabled (int option) const;
 

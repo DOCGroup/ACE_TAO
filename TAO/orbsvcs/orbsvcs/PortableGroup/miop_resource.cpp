@@ -433,8 +433,6 @@ TAO_MIOP_Resource_Factory::enable_eager_dequeue () const
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 
-// ****************************************************************
-
 ACE_STATIC_SVC_DEFINE (TAO_MIOP_Resource_Factory,
                        ACE_TEXT ("MIOP_Resource_Factory"),
                        ACE_SVC_OBJ_T,

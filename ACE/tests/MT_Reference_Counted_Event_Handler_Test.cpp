@@ -1,7 +1,7 @@
 /**
- *  @file    MT_Reference_Counted_Event_Handler_Test.cpp
+ *  @file MT_Reference_Counted_Event_Handler_Test.cpp
  *
- *  This test tries to represents what happens in the ORB wrt to
+ *  @brief This test tries to represents what happens in the ORB wrt to
  *  event handlers, reactors, timer queues, threads, and connection
  *  caches, minus the other complexities.  The following reactors
  *  are tested: Select, TP, WFMO, and Dev Poll (if enabled).

@@ -1,6 +1,5 @@
 /**
  * @file Server_ORBInitializer.cpp
- *
  * @author Carlos O'Ryan <coryan@atdesk.com>
  */
 

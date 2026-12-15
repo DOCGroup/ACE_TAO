@@ -1,6 +1,5 @@
 /**
  * @file FTP_IOStream.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 

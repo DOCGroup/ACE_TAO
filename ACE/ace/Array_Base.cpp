@@ -230,8 +230,6 @@ ACE_Array_Base<T>::swap (ACE_Array_Base<T> & rhs)
   std::swap (this->allocator_, rhs.allocator_);
 }
 
-// ****************************************************************
-
 template <class T> int
 ACE_Array_Iterator<T>::next (T *&item)
 {

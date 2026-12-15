@@ -1,6 +1,5 @@
 /**
- *  @file    Object_Manager_Base.h
- *
+ *  @file Object_Manager_Base.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Jesper S. M|ller<stophph@diku.dk>
  *  @author and a cast of thousands...

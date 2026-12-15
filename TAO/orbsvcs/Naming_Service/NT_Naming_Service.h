@@ -1,8 +1,6 @@
 /**
- *  @file    NT_Naming_Service.h
- *
- *  Run the TAO Naming Service as a Windows NT Service.
- *
+ *  @file NT_Naming_Service.h
+ *  @brief Run the TAO Naming Service as a Windows NT Service.
  *  @author John Tucker <jtucker@infoglide.com> and Mike Vitalo <mvitalo@infoglide.com>
  */
 

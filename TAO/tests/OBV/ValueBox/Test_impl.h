@@ -1,6 +1,5 @@
 /**
- *  @file   Test_impl.h
- *
+ *  @file Test_impl.h
  *  @author Gary Maxey
  */
 

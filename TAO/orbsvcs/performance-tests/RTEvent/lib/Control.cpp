@@ -1,6 +1,5 @@
 /**
  * @file Control.cpp
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 

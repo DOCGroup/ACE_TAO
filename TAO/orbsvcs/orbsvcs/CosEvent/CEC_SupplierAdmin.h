@@ -1,9 +1,8 @@
 /**
- *  @file   CEC_SupplierAdmin.h
- *
+ *  @file CEC_SupplierAdmin.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
- * More details can be found in:
+ * @brief More details can be found in:
  *
  * http://doc.ece.uci.edu/~coryan/EC/
  */

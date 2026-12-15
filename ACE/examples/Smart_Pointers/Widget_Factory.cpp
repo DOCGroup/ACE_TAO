@@ -1,6 +1,5 @@
 /**
- *  @file    Widget_Factory.cpp
- *
+ *  @file Widget_Factory.cpp
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  */
 

@@ -1,6 +1,5 @@
 /**
- *  @file    Acceptor.h
- *
+ *  @file Acceptor.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 
@@ -211,6 +210,8 @@ protected:
   /// @name Demultiplexing hooks
   /// @{
 
+  /// @name Demultiplexing hooks
+  /// @{
   /// Perform termination activities when {this} is removed from the
   /// {reactor}.
   int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
@@ -223,7 +224,6 @@ protected:
 
   /// @name Dynamic linking hooks
   /// @{
-
   /// Default version does no work and returns -1.  Must be overloaded
   /// by application developer to do anything meaningful.
   int init (int argc, ACE_TCHAR *argv[]) override;
@@ -238,7 +238,6 @@ protected:
 public:
   /// @name Service management hooks
   /// @{
-
   /// This method calls {Reactor::suspend}.
   int suspend () override;
 
@@ -401,7 +400,6 @@ public:
 
   /// @name Service management hooks
   /// @{
-
   /// This method delegates to the {Scheduling_Strategy}'s {suspend}
   /// method.
   int suspend () override;
@@ -459,6 +457,8 @@ protected:
   /// @name Demultiplexing hooks
   /// @{
 
+  /// @name Demultiplexing hooks
+  /// @{
   /// Perform termination activities when {this} is removed from the
   /// {Reactor}.
   int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
@@ -636,7 +636,6 @@ protected:
 
   /// @name Demultiplexing hooks
   /// @{
-
   /// Returns the listening acceptor's {ACE_HANDLE}.
   ACE_HANDLE get_handle () const override;
 
@@ -656,7 +655,6 @@ protected:
 
   /// @name Dynamic linking hooks
   /// @{
-
   /// Default version does no work and returns -1.  Must be overloaded
   /// by application developer to do anything meaningful.
   int init (int argc, ACE_TCHAR *argv[]) override;
@@ -671,7 +669,6 @@ protected:
 
   /// @name Service management hooks
   /// @{
-
   /// Default version does no work and returns -1.  Must be overloaded
   /// by application developer to do anything meaningful.
   int suspend () override;

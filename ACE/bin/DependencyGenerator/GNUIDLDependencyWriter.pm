@@ -1,14 +1,10 @@
 package GNUIDLDependencyWriter;
 
-# ************************************************************
 # Description   : Generates GNU IDL Makefile dependencies.
 # Author        : Chip Jones
 # Create Date   : 11/01/2011
-# ************************************************************
 
-# ************************************************************
 # Pragmas
-# ************************************************************
 
 use strict;
 use DependencyWriter;
@@ -16,9 +12,7 @@ use DependencyWriter;
 use vars qw(@ISA);
 @ISA = qw(DependencyWriter);
 
-# ************************************************************
 # Subroutine Section
-# ************************************************************
 
 sub process {
   my($objects) = $_[1];

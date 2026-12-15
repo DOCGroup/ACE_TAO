@@ -1,6 +1,5 @@
 /**
- *  @file    Filecache.h
- *
+ *  @file Filecache.h
  *  @author James Hu
  */
 

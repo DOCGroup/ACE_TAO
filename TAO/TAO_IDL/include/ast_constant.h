@@ -110,13 +110,10 @@ public:
   /// Generate the scoped name if the constant's type is an enum.
   UTL_ScopedName *enum_full_name ();
 
-  // AST Dumping.
   void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Visiting.
   int ast_accept (ast_visitor *visitor) override;
 
-  // Cleanup.
   void destroy () override;
 
   static AST_Decl::NodeType const NT;

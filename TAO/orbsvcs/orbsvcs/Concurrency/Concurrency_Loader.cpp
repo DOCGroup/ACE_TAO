@@ -1,8 +1,6 @@
 /**
  * @file Concurrency_Loader.cpp
- *
  * @brief Loads the Concurrency Service dynamically.
- *
  * @author Priyanka Gontla <pgontla@ece.uci.edu>
  * @author Jaiganesh Balasubramanian <jai@doc.ece.uci.edu>
  */

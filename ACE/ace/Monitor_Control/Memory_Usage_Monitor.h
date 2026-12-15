@@ -1,6 +1,5 @@
 /**
  * @file Memory_Usage_Monitor.h
- *
  * @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

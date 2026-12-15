@@ -1,7 +1,7 @@
 /**
- *  @file    Initiator_i.cpp
+ *  @file Initiator_i.cpp
  *
- *  This class implements the Object A  of the
+ *  @brief This class implements the Object A  of the
  *  Nested Upcalls - Triangle test.
  *
  *  @author Michael Kircher

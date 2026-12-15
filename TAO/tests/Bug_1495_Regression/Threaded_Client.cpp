@@ -2,7 +2,7 @@
  * @file Threaded_Client.cpp
  * @author Will Otte <wotte@dre.vanderbilt.edu>
  *
- * This program spawns two threads:
+ * @brief This program spawns two threads:
  *    1.)  A "server" thread using Server_Task that acts as a server meant to
  *         recieve forwarded requests.
  *    2.)  A "client" thread using Client_Task that acts as a client that sends

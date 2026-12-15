@@ -254,8 +254,6 @@ TAO_ECG_Reconnect_ConsumerEC_Control::system_exception (
     }
 }
 
-// ****************************************************************
-
 TAO_ECG_Reconnect_ConsumerEC_Control_Adapter::TAO_ECG_Reconnect_ConsumerEC_Control_Adapter (
       TAO_ECG_Reconnect_ConsumerEC_Control *adaptee)
   :  adaptee_ (adaptee)

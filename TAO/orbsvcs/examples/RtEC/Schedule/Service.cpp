@@ -44,8 +44,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         poa->the_POAManager ();
       poa_manager->activate ();
 
-      // ****************************************************************
-
 #if 0
       // Obtain a reference to the naming service...
       CORBA::Object_var naming_obj =
@@ -54,8 +52,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CosNaming::NamingContext_var naming_context =
         CosNaming::NamingContext::_narrow (naming_obj.in ());
 #endif /* 0 */
-
-      // ****************************************************************
 
       // Create an scheduling service
       POA_RtecScheduler::Scheduler *sched_impl {};
@@ -92,8 +88,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       naming_context->rebind (schedule_name, scheduler.in ());
 #endif /* 0 */
 
-      // ****************************************************************
-
       TAO_EC_Event_Channel_Attributes attributes (poa.in (),
                                                   poa.in ());
       attributes.scheduler = scheduler.in (); // no need to dup
@@ -105,8 +99,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       RtecEventChannelAdmin::EventChannel_var event_channel =
         ec_impl._this ();
-
-      // ****************************************************************
 
       // Create a consumer, intialize its RT_Info structures, and
       // connnect to the event channel....
@@ -169,8 +161,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       supplier_proxy->connect_push_consumer (consumer.in (),
                                              consumer_qos.get_ConsumerQOS ());
       ACE_DEBUG ((LM_DEBUG, "consumer connected\n"));
-
-      // ****************************************************************
 
       Supplier supplier_impl;
 
@@ -241,8 +231,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                              supplier_qos.get_SupplierQOS ());
       ACE_DEBUG ((LM_DEBUG, "supplier connected\n"));
 
-      // ****************************************************************
-
       // At this point the consumer and supplier are connected to the
       // EC, they have provided their QoS info to the Scheduling
       // Service and the EC has informed the Scheduler about the
@@ -285,8 +273,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                                 ACE_TEXT("schedule.out"));
         }
 
-      // ****************************************************************
-
       ACE_DEBUG ((LM_DEBUG, "Pushing events\n"));
 
       // Generate a few events....
@@ -318,8 +304,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_OS::sleep (push_interval);
         }
 
-      // ****************************************************************
-
       // We should do a lot of cleanup (disconnect from the EC,
       // deactivate all the objects with the POA, etc.) but this is
       // just a simple demo so we are going to be lazy.
@@ -332,8 +316,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
   return 0;
 }
-
-// ****************************************************************
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], bool &config_run)

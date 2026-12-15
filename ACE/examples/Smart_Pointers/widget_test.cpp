@@ -1,6 +1,5 @@
 /**
- *  @file    widget_test.cpp
- *
+ *  @file widget_test.cpp
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  */
 

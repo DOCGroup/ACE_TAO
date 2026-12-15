@@ -1,7 +1,6 @@
 /**
- *  @file    client.cpp
- *
- *  A client which uses the AMI callback model.
+ *  @file client.cpp
+ *  @brief A client which uses the AMI callback model.
  */
 
 #include "ace/Get_Opt.h"
@@ -330,8 +329,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   return state.parameter_corruption.load () ? 1 : 0;
 }
-
-// ****************************************************************
 
 Client::Client (A::AMI_Test_ptr server,
                 int iterations,

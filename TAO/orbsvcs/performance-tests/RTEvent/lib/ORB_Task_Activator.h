@@ -1,6 +1,5 @@
 /**
  * @file ORB_Task_Activator.h
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 

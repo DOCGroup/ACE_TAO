@@ -141,8 +141,6 @@ Synchronisers::end_synchronization ()
   return 0;
 }
 
-/*******************************************************************/
-
 Leader_Follower_Task::Leader_Follower_Task (Synchronisers &synch)
   : messages_consumed_ (0),
     synch_ (synch)
@@ -306,8 +304,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
   return 0;
 }
-
-/*******************************************************************/
 
 // Entry point
 

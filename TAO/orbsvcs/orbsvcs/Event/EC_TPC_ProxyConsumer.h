@@ -1,6 +1,5 @@
 /**
- *  @file   EC_TPC_ProxyConsumer.h
- *
+ *  @file EC_TPC_ProxyConsumer.h
  *  @author Chris Cleeland <cleeland at ociweb.com >
  */
 

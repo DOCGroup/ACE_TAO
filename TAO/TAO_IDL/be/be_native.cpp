@@ -1,8 +1,6 @@
 /**
- *  @file    be_native.cpp
- *
- *  The native IDL type
- *
+ *  @file be_native.cpp
+ *  @brief The native IDL type
  *  @author Aniruddha Gokhale
  */
 

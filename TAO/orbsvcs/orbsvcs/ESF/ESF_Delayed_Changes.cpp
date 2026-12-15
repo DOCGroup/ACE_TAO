@@ -36,8 +36,6 @@ namespace
   }
 }
 
-// ****************************************************************
-
 template<class PROXY, class COLLECTION, class ITERATOR, ACE_SYNCH_DECL>
 TAO_ESF_Delayed_Changes<PROXY,COLLECTION,ITERATOR,ACE_SYNCH_USE>::
     TAO_ESF_Delayed_Changes ()

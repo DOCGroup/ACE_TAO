@@ -1,5 +1,5 @@
 /**
- *  @file    test_proactor2.cpp
+ *  @file test_proactor2.cpp
  *
  *  Alexander Libman <Alibman@baltimore.com> modified
  *  @a test_proactor and made this test. Instead of writing received
@@ -601,7 +601,6 @@ Sender::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
     --nIOCount;
   }
 }
-
 
 static int
 parse_args (int argc, ACE_TCHAR *argv[])

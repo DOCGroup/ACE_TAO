@@ -1,7 +1,7 @@
 /**
- *  @file    Wchar_IBM1047_ISO8859_Translator.cpp
+ *  @file Wchar_IBM1047_ISO8859_Translator.cpp
  *
- *  Defines the arrays required to convert between ISO8859 (aka
+ *  @brief Defines the arrays required to convert between ISO8859 (aka
  *  Latin/1) and IBM1047 (aka EBCDIC).
  *
  *  @author Mahesh Vedantam (mahesh@ociweb.com)
@@ -9,7 +9,6 @@
 
 #include "Wchar_IBM1047_ISO8859_Translator.h"
 
-// ****************************************************************
 
 WIBM1047_ISO8859::~WIBM1047_ISO8859 () = default;
 

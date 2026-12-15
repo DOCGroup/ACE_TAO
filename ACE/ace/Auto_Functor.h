@@ -1,6 +1,5 @@
 /**
  * @file Auto_Functor.h
- *
  * @author Carlos O'Ryan <coryan@atdesk.com>
  */
 #ifndef ACE_AUTO_FUNCTOR_H

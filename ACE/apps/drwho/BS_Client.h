@@ -1,6 +1,5 @@
 /**
- *  @file    BS_Client.h
- *
+ *  @file BS_Client.h
  *  @author Douglas C. Schmidt
  */
 

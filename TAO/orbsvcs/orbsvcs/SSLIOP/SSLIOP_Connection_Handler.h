@@ -1,6 +1,5 @@
 /**
- *  @file    SSLIOP_Connection_Handler.h
- *
+ *  @file SSLIOP_Connection_Handler.h
  *  @author  Carlos O'Ryan <coryan@uci.edu>
  *  @author  Ossama Othman <ossama@uci.edu>
  */
@@ -113,8 +112,6 @@ namespace TAO
       /// access to the low-level management methods).
       TAO::SSLIOP::Current_var current_;
     };
-
-    // ****************************************************************
 
     /**
      * @class State_Guard

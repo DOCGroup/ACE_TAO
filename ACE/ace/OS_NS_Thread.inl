@@ -28,8 +28,6 @@
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-/*****************************************************************************/
-
 #if defined (ACE_LACKS_COND_T) && defined (ACE_HAS_THREADS)
 ACE_INLINE long
 ACE_cond_t::waiters () const
@@ -37,8 +35,6 @@ ACE_cond_t::waiters () const
   return this->waiters_;
 }
 #endif /* ACE_LACKS_COND_T && ACE_HAS_THREADS */
-
-/*****************************************************************************/
 
 #if defined (ACE_HAS_TSS_EMULATION)
 #  if !defined (ACE_HAS_THREAD_SPECIFIC_STORAGE)
@@ -107,8 +103,6 @@ ACE_TSS_Emulation::ts_object (ACE_thread_key_t const key)
 }
 
 #endif /* ACE_HAS_TSS_EMULATION */
-
-/*****************************************************************************/
 
 ACE_INLINE bool
 ACE_OS::thr_equal (ACE_thread_t t1, ACE_thread_t t2)
@@ -3623,8 +3617,6 @@ ACE_OS::thread_mutex_unlock (ACE_thread_mutex_t *m)
 #endif /* ACE_HAS_THREADS */
 }
 
-/*****************************************************************************/
-
 #if defined (ACE_MT_SAFE) && (ACE_MT_SAFE != 0)
 
 ACE_INLINE
@@ -3664,8 +3656,6 @@ ACE_OS_Thread_Mutex_Guard::~ACE_OS_Thread_Mutex_Guard ()
 {
   release ();
 }
-
-/*****************************************************************************/
 
 ACE_INLINE
 int
@@ -3708,8 +3698,6 @@ ACE_OS_Recursive_Thread_Mutex_Guard::~ACE_OS_Recursive_Thread_Mutex_Guard ()
 }
 
 #endif /* ACE_MT_SAFE && ACE_MT_SAFE != 0 */
-
-/*****************************************************************************/
 
 ACE_INLINE
 ACE_Thread_ID::ACE_Thread_ID (ACE_thread_t thread_id,

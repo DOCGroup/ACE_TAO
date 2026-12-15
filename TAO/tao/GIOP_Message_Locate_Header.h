@@ -1,8 +1,6 @@
 /**
- *  @file     GIOP_Message_Locate_Header.h
- *
- *   Some assorted GIOP structure mappings
- *
+ *  @file GIOP_Message_Locate_Header.h
+ *   @brief Some assorted GIOP structure mappings
  *  @author  Balachandran Natarajan <bala@cs.wustl.edu>
  */
 

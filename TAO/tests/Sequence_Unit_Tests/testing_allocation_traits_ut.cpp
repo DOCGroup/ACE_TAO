@@ -1,8 +1,6 @@
 /**
  * @file
- *
  * @brief Unit test for the testing_allocation_traits.
- *
  * @author Carlos O'Ryan
  */
 #include "testing_allocation_traits.hpp"

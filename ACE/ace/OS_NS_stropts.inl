@@ -32,8 +32,6 @@ ACE_Str_Buf::ACE_Str_Buf (strbuf &sb)
   this->buf = sb.buf;
 }
 
-/*****************************************************************************/
-
 ACE_INLINE int
 ACE_OS::getmsg (ACE_HANDLE handle,
                 struct strbuf *ctl,

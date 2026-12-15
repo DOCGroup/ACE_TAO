@@ -1,5 +1,5 @@
 /// @file Event_Types.idl
-/// Simple demonstration of typed events in a distributed system.
+/// @brief Simple demonstration of typed events in a distributed system.
 ///
 /// @author Torsten Kuepper
 ///

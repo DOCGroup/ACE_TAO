@@ -596,7 +596,7 @@ DT_Creator::check_ifexit ()
       if (log_file != 0)
         {
           // First dump what the caller has to say.
-          ACE_OS::fprintf (log_file, "Log File\n");
+    ACE_OS::fprintf (log_file, "Log File\n");
 
           {
             ACE_GUARD (ACE_Lock, ace_mon, *state_lock_);

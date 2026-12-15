@@ -1,6 +1,5 @@
 /**
- *  @file   test_i.h
- *
+ *  @file test_i.h
  *  @author Carlos O'Ryan
  */
 
@@ -44,6 +43,8 @@ public:
   Simple_Server_i &operator= (Simple_Server_i const &) = delete;
   Simple_Server_i &operator= (Simple_Server_i &&) = delete;
 
+  /// @name Simple_Server operations
+  /// @{
   CORBA::Long test_method (CORBA::Boolean do_callback,
                            CORBA::Boolean is_clean,
                            Callback_ptr callback) override;
@@ -74,6 +75,8 @@ public:
   Middle_i &operator= (Middle_i const &) = delete;
   Middle_i &operator= (Middle_i &&) = delete;
 
+  /// @name Simple_Server operations
+  /// @{
   CORBA::Long test_method (CORBA::Boolean do_callback,
                            CORBA::Boolean is_clean,
                            Callback_ptr callback) override;

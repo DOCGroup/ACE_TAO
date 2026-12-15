@@ -11,8 +11,6 @@
 #include <cstddef>
 #include <new>
 
-/***************************************************************************/
-
 Throughput_StructuredPushConsumer::Throughput_StructuredPushConsumer (
     Notify_Throughput& test_client
   )
@@ -86,8 +84,6 @@ Throughput_StructuredPushConsumer::push_structured_event (
       test_client_.peer_done ();
     }
 }
-
-/***************************************************************************/
 
 Throughput_StructuredPushSupplier::Throughput_StructuredPushSupplier (
     Notify_Throughput& test_client
@@ -174,7 +170,6 @@ Throughput_StructuredPushSupplier::svc ()
   return 0;
 }
 
-/***************************************************************************/
 Notify_Throughput::Notify_Throughput ()
   : condition_ (lock_)
 {
@@ -559,8 +554,6 @@ Notify_Throughput::dump_results ()
   suppliers.dump_results (ACE_TEXT ("Notify_Supplier/totals"), gsf);
 }
 
-/***************************************************************************/
-
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
@@ -594,7 +587,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-// ****************************************************************
 
 void
 Worker::orb (CORBA::ORB_ptr orb)

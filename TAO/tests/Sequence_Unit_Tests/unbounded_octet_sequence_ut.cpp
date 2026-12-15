@@ -1,8 +1,6 @@
 /**
  * @file
- *
  * @brief Unit test for unbounded sequences of octet types
- *
  * @author Johnny Willemsen
  */
 

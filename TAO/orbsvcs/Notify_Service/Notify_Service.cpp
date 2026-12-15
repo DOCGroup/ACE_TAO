@@ -681,7 +681,6 @@ TAO_Notify_Service_Driver::parse_args (int argc, ACE_TCHAR * argv[])
   return 0;
 }
 
-/*****************************************************************/
 LoggingWorker::LoggingWorker (TAO_Notify_Service_Driver * ns)
 : ns_ (ns),
   started_ (false),

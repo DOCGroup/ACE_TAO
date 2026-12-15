@@ -1,6 +1,5 @@
 /**
  *  @file EventChannel_Command.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 

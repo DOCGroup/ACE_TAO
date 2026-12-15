@@ -174,8 +174,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-// ****************************************************************
-
 Client::Client (Simple_Server_ptr server,
                 Client_Options const &options)
   : server_ (Simple_Server::_duplicate (server)),

@@ -9,7 +9,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       client.init (argc, argv);
+
       client.run_tests ();
+
     }
   catch (CORBA::UserException const &ue)
     {

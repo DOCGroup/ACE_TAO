@@ -82,7 +82,6 @@ public:
 
   ~AST_ConcreteType () override;
 
-  // Cleanup.
   void destroy () override;
 
   bool annotatable () const override { return true; }

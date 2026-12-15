@@ -1,7 +1,7 @@
 /**
  *  @file test_config.h
  *
- *   This file factors out common macros and other utilities used by the
+ *   @brief This file factors out common macros and other utilities used by the
  *   ACE automated regression tests.  It also shows how to redirect ACE_DEBUG/ACE_ERROR
  *   output to a file.
  *

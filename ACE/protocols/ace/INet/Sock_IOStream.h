@@ -1,6 +1,5 @@
 /**
  * @file Sock_IOStream.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 

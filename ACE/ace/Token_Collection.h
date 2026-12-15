@@ -1,7 +1,7 @@
 /**
- *  @file    Token_Collection.h
+ *  @file Token_Collection.h
  *
- *  The ACE_Token class offers methods for acquiring, renewing,
+ *  @brief The ACE_Token class offers methods for acquiring, renewing,
  *  and releasing a synchronization token on a per-token basis.  The
  *  ACE_Token_Collection offers an interface for performing
  *  operations on groups of tokens as a whole, or on a single token
@@ -97,7 +97,7 @@ public:
 
   /**
    * Is the specified token in the collection?
-   * Returns true when the specified token is in the collection.
+   * Returns 1 when the specified token is in the collection, 0 otherwise.
    */
   bool is_member (ACE_Token_Proxy const &token);
   /// @}

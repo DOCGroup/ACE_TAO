@@ -1,7 +1,7 @@
 /**
- *  @file    Map_Test.h
+ *  @file Map_Test.h
  *
- * This file has the class definitions needed for template generation in
+ * @brief This file has the class definitions needed for template generation in
  * Map_Test.cpp.
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>

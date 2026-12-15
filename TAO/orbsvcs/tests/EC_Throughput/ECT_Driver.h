@@ -18,6 +18,7 @@ namespace CORBA
 }
 TAO_END_VERSIONED_NAMESPACE_DECL
 
+/// Common driver interface for collocated and non-collocated Event Channel throughput tests.
 class ECT_Driver
 {
 public:

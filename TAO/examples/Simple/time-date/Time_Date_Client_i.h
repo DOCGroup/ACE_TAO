@@ -1,8 +1,6 @@
 /**
- *  @file    Time_Date_Client_i.h
- *
- *  This class implements the interface calls for RMI.
- *
+ *  @file Time_Date_Client_i.h
+ *  @brief This class implements the interface calls for RMI.
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

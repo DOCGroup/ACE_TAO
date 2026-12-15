@@ -101,8 +101,6 @@ TAO_Seq_Var_Base_T<T>::ptr () const
   return this->ptr_;
 }
 
-// ***************************************************************
-
 template<typename T>
 ACE_INLINE
 TAO_FixedSeq_Var_T<T>::TAO_FixedSeq_Var_T ()
@@ -154,8 +152,6 @@ TAO_FixedSeq_Var_T<T>::operator[] (CORBA::ULong index) const
 {
   return this->ptr_->operator[] (index);
 }
-
-// ***************************************************************
 
 template<typename T>
 ACE_INLINE

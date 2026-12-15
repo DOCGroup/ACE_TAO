@@ -1,8 +1,6 @@
 /**
- *  @file    XML_Loader.h
- *
- *  A topology saver class that outputs XML.
- *
+ *  @file XML_Loader.h
+ *  @brief A topology saver class that outputs XML.
  *  @author Jonathan Pollack <pollack_j@ociweb.com>
  */
 

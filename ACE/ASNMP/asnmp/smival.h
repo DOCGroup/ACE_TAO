@@ -1,9 +1,9 @@
 #ifndef SMIVALUE_
 #define SMIVALUE_
 /**
- *  @file    smival.h
+ *  @file smival.h
  *
- * SMIValue class definition. Superclass for the various types
+ * @brief SMIValue class definition. Superclass for the various types
  * of SNMP values (Address, Oid, Octet, etc.).  Provides
  * only a few functions, most info is in subclass.
  */

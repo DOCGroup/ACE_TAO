@@ -1,6 +1,5 @@
 /**
- *  @file   Peer_i.h
- *
+ *  @file Peer_i.h
  *  @author Carlos O'Ryan
  */
 

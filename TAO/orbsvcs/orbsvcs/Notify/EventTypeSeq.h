@@ -1,6 +1,5 @@
 /**
  *  @file EventTypeSeq.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 

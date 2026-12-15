@@ -1,7 +1,7 @@
 /**
  *  @file Proactor_Scatter_Gather_Test.cpp
  *
- *  The test runs on a single thread, and involves a single Sender,
+ *  @brief The test runs on a single thread, and involves a single Sender,
  *  two Receivers and a single Writer.  The Sender async-reads
  *  (scattered) from a file into chunks of @a page size.  It
  *  async-sends (gathered) the odd chunks to the first receiver over a
@@ -69,9 +69,7 @@ enum
   EVEN
 };
 
-// *************************************************************
 //  Some chunks chain helper routines
-// *************************************************************
 static int allocate_chunks_chain (ACE_Message_Block *&head_mb,
                                   size_t number_of_chunks)
 {
@@ -255,9 +253,7 @@ remove_empty_chunks (ACE_Message_Block *&chunks_chain)
     }
 }
 
-// *************************************************************
 //   Acceptor, Receiver and Writer
-// *************************************************************
 class Receiver;
 
 class Acceptor : public ACE_Asynch_Acceptor<Receiver>
@@ -370,9 +366,7 @@ private:
   char receiver_count_;
 };
 
-// *************************************************************
 //   Receiver Impl
-// *************************************************************
 
 Writer  *Receiver::writer_ = 0;
 
@@ -615,9 +609,7 @@ Receiver::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
   this->check_destroy ();
 }
 
-// *************************************************************
 //   Acceptor Impl
-// *************************************************************
 
 Acceptor::Acceptor ()
   : sessions_ (0)
@@ -689,9 +681,7 @@ Acceptor::make_handler ()
   return nullptr;
 }
 
-// *************************************************************
 //   Writer Impl
-// *************************************************************
 
 Writer::Writer ()
 : output_file_handle_ (ACE_INVALID_HANDLE),
@@ -945,9 +935,7 @@ Writer::handle_write_file (ACE_Asynch_Write_File::Result const &result)
     }
 }
 
-// *************************************************************
 //   Connector and Sender
-// *************************************************************
 class Sender;
 
 class Connector : public ACE_Asynch_Connector<Sender>
@@ -1021,9 +1009,7 @@ private:
   long io_count_;
 };
 
-// *************************************************************
 //   Connector Impl
-// *************************************************************
 
 Connector::Connector ()
   : sessions_ (0)
@@ -1109,9 +1095,7 @@ Connector::make_handler ()
   return nullptr;
 }
 
-// *************************************************************
 //   Sender Impl
-// *************************************************************
 
 Sender::Sender (Connector * connector, int index)
   : index_     (index),
@@ -1400,9 +1384,7 @@ Sender::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
   this->check_destroy ();
 }
 
-// *************************************************************
 //   Configuration helpers
-// *************************************************************
 int
 print_usage (int /* argc */, ACE_TCHAR *argv[])
 {

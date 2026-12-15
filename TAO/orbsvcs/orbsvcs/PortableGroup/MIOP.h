@@ -1,6 +1,5 @@
 /**
- *  @file     MIOP.h
- *
+ *  @file MIOP.h
  *  @author Bala Natarajan
  */
 #ifndef TAO_MIOP_H

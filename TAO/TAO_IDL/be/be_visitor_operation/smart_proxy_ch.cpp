@@ -1,16 +1,12 @@
 /**
- *  @file    smart_proxy_ch.cpp
- *
- *  Visitor generating code for Operation node in the client header.
- *
+ *  @file smart_proxy_ch.cpp
+ *  @brief Visitor generating code for Operation node in the client header.
  *  @author Kirthika Parameswaran  <kirthika@cs.wustl.edu>
  */
 
 #include "operation.h"
 
-// ******************************************************
 // Primary visitor for "operation" in client header.
-// ******************************************************
 
 be_visitor_operation_smart_proxy_ch::be_visitor_operation_smart_proxy_ch (
     be_visitor_context *ctx)

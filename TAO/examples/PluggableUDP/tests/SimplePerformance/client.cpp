@@ -1,8 +1,6 @@
 /**
- *  @file    client.cpp
- *
- *  This is the client for the UDP simple performance test.
- *
+ *  @file client.cpp
+ *  @brief This is the client for the UDP simple performance test.
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
 
@@ -129,8 +127,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   return 0;
 }
-
-// ****************************************************************
 
 Client::Client (Simple_Server_ptr server,
                 ACE_UINT32 niterations)

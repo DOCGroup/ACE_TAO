@@ -1,17 +1,13 @@
 /**
- *  @file    cdr_op_cs.cpp
- *
- *  Visitor generating code for Cdr operators in the client stubs
- *
+ *  @file cdr_op_cs.cpp
+ *  @brief Visitor generating code for Cdr operators in the client stubs
  *  @author Aniruddha Gokhale
  */
 
 #include "typedef.h"
 
-// ***************************************************************************
 // Typedef visitor for generating CDR operator declarations in the client
 // stubs file
-// ***************************************************************************
 
 be_visitor_typedef_cdr_op_cs::be_visitor_typedef_cdr_op_cs (
     be_visitor_context *ctx)

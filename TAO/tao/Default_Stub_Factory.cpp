@@ -22,8 +22,6 @@ TAO_Default_Stub_Factory::create_stub (char const *repository_id,
   return retval;
 }
 
-// ****************************************************************
-
 ACE_STATIC_SVC_DEFINE (
     TAO_Default_Stub_Factory,
     ACE_TEXT ("Default_Stub_Factory"),

@@ -1,6 +1,5 @@
 /**
- *  @file    client.h
- *
+ *  @file client.h
  *  @author Andy Gokhale
  *  @author Brian Mendel
  *  @author Sumedh Mungee

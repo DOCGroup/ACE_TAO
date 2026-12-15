@@ -1,6 +1,5 @@
 /**
- *  @file    SPIPE_Stream.h
- *
+ *  @file SPIPE_Stream.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

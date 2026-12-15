@@ -1,8 +1,6 @@
 /**
- *  @file    ub_struct_seq.cpp
- *
- *  tests unbounded struct sequences
- *
+ *  @file ub_struct_seq.cpp
+ *  @brief tests unbounded struct sequences
  *  @author   Aniruddha Gokhale
  */
 
@@ -11,9 +9,7 @@
 #include <cstring>
 #include "ub_struct_seq.h"
 
-// ************************************************************************
 //               Test_Struct_Sequence
-// ************************************************************************
 
 Test_Struct_Sequence::Test_Struct_Sequence ()
   : opname_ ("test_struct_sequence"),
@@ -206,9 +202,7 @@ Test_Struct_Sequence::print_sequence (const Param_Test::StructSeq &s)
     }
 }
 
-// ************************************************************************
 //               Test_Unbounded_Struct_Sequence
-// ************************************************************************
 
 Test_Unbounded_Struct_Sequence::Test_Unbounded_Struct_Sequence ()
   : opname_ ("test_unbounded_struct_sequence"),

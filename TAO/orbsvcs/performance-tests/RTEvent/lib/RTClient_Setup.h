@@ -1,6 +1,5 @@
 /**
  * @file RTClient_Setup.h
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 

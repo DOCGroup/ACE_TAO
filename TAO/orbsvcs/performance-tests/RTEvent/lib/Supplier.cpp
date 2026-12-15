@@ -1,6 +1,5 @@
 /**
  * @file Supplier.cpp
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 

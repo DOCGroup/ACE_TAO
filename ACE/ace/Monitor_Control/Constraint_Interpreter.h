@@ -1,6 +1,5 @@
 /**
- *  @file   Constraint_Interpreter.h
- *
+ *  @file Constraint_Interpreter.h
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

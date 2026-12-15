@@ -1,6 +1,5 @@
 /**
- *  @file    Name_Handler.h
- *
+ *  @file Name_Handler.h
  *  @author Prashant Jain
  *  @author Gerhard Lenzer
  *  @author and Douglas C. Schmidt

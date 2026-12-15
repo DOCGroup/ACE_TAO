@@ -1,7 +1,7 @@
 /**
- *  @file    cdr_op_ch.h
+ *  @file cdr_op_ch.h
  *
- *  Concrete visitor for the Typedef class
+ *  @brief Concrete visitor for the Typedef class
  *  This provides the code generation for the CDR operators of the Typedef
  *  class in the client header.
  *
@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_typedef_cdr_op_ch
  *
- * @brief be_visitor_typedef_cdr_op_ch
- *
- * This is a concrete visitor for typedef that generates the CDR operator
+ * @brief This is a concrete visitor for typedef that generates the CDR operator
  * declarations and implementations
  */
 class be_visitor_typedef_cdr_op_ch : public be_visitor_typedef

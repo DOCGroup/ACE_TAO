@@ -1,6 +1,5 @@
 /**
- *  @file    Parse_Node.h
- *
+ *  @file Parse_Node.h
  *  @author Doug Schmidt
  */
 

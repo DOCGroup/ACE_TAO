@@ -1,8 +1,6 @@
 /**
- *  @file     server.cpp
- *
- *   Server application to test the Servant Activator and Servant Locator.
- *
+ *  @file server.cpp
+ *   @brief Server application to test the Servant Activator and Servant Locator.
  *  @author  Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
 

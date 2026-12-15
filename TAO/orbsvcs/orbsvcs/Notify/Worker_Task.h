@@ -1,6 +1,5 @@
 /**
  *  @file Worker_Task.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 

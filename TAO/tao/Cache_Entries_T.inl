@@ -88,7 +88,6 @@ namespace TAO
 #undef TAO_CACHE_INTID_ENTRY
   }
 
-  /*******************************************************/
   template <typename TRANSPORT_DESCRIPTOR_TYPE> ACE_INLINE
   Cache_ExtId_T<TRANSPORT_DESCRIPTOR_TYPE>::Cache_ExtId_T () = default;
 

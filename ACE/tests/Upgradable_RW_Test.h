@@ -1,8 +1,6 @@
 /**
- *  @file    Upgradable_RW_Test.h
- *
- *  It is only used by Upgradable_RW_Test.cpp.
- *
+ *  @file Upgradable_RW_Test.h
+ *  @brief It is only used by Upgradable_RW_Test.cpp.
  *  @author Michael Kircher <mk1@cs.wustl.edu>
  */
 

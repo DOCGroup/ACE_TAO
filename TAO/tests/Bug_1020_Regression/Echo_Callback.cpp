@@ -1,6 +1,5 @@
 /**
  * @file Echo_Callback.cpp
- *
  * @author Carlos O'Ryan <coryan@atdesk.com>
  */
 

@@ -1,8 +1,6 @@
 /**
- *  @file    SCIOP_Connector.h
- *
- *  SCIOP specific connector processing
- *
+ *  @file SCIOP_Connector.h
+ *  @brief SCIOP specific connector processing
  *  @author  Jason Cohen, Lockheed Martin ATL  <jcohen@atl.lmco.com>
  *  @author  Keith O'Hara, Lockheed Martin ATL
  */

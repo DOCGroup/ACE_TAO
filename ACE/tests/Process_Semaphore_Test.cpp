@@ -1,8 +1,6 @@
 /**
- *  @file    Process_Semaphore_Test.cpp
- *
- *  Tests an ACE Semaphore shared between multiple child processes.
- *
+ *  @file Process_Semaphore_Test.cpp
+ *  @brief Tests an ACE Semaphore shared between multiple child processes.
  *  @author Martin Corino <mcorino@remedy.nl>
  */
 

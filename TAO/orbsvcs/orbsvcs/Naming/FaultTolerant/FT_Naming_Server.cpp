@@ -1,7 +1,5 @@
 /**
- * @file   FT_Naming_Server.cpp
- *
- *
+ * @file FT_Naming_Server.cpp
  * @author Kevin Stanley <stanleyk@ociweb.com>
  */
 

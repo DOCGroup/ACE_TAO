@@ -9,8 +9,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return driver.run (argc, argv);
 }
 
-// ****************************************************************
-
 EC_Shutdown::EC_Shutdown ()
   :  consumer_disconnects_ (0),
      supplier_disconnects_ (0)

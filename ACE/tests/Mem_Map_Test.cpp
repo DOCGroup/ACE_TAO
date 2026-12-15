@@ -1,7 +1,7 @@
 /**
- *  @file    Mem_Map_Test.cpp
+ *  @file Mem_Map_Test.cpp
  *
- *    This test illustrates the use of ACE_Mem_Map to reverse a
+ *    @brief This test illustrates the use of ACE_Mem_Map to reverse a
  *    file. The test first creates a dummy file for testing, then
  *    reverses the file and then reverses it again to get back the
  *    original file.

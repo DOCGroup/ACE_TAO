@@ -1,6 +1,5 @@
 /**
  *  @file FT_Round_Robin.h
- *
  *  @author Kevin Stanley <stanleyk@ociweb.com>
  */
 

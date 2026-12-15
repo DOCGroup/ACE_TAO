@@ -1,8 +1,6 @@
 /**
- *  @file    ub_string.cpp
- *
- *  tests unbounded strings
- *
+ *  @file ub_string.cpp
+ *  @brief tests unbounded strings
  *  @author   Aniruddha Gokhale
  */
 
@@ -11,9 +9,7 @@
 #include <cstring>
 #include "ub_string.h"
 
-// ************************************************************************
 //               Test_Unbounded_String
-// ************************************************************************
 
 Test_Unbounded_String::Test_Unbounded_String ()
   : opname_ ("test_unbounded_string")

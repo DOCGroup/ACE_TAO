@@ -1,8 +1,6 @@
 /**
- *  @file    ifr_adding_visitor_operation.h
- *
- *  Header file for class ifr_adding_visitor_operation.
- *
+ *  @file ifr_adding_visitor_operation.h
+ *  @brief Header file for class ifr_adding_visitor_operation.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

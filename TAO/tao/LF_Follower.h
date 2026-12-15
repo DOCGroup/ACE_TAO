@@ -1,6 +1,5 @@
 /**
  *  @file LF_Follower.h
- *
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
 

@@ -1,6 +1,5 @@
 /**
  *  @file FT_Random.h
- *
  *  @author Kevin Stanley <stanleyk@ociweb.com>
  */
 

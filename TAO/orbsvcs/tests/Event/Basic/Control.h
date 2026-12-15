@@ -1,6 +1,5 @@
 /**
- *  @file   Control.h
- *
+ *  @file Control.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 

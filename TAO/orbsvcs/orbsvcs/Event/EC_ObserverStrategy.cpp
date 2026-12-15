@@ -13,7 +13,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// ****************************************************************
 
 RtecEventChannelAdmin::Observer_Handle
 TAO_EC_Null_ObserverStrategy::append_observer (
@@ -48,8 +47,6 @@ void
 TAO_EC_Null_ObserverStrategy::disconnected (TAO_EC_ProxyPushSupplier*)
 {
 }
-
-// ****************************************************************
 
 TAO_EC_Basic_ObserverStrategy::~TAO_EC_Basic_ObserverStrategy () = default;
 
@@ -256,7 +253,6 @@ TAO_EC_Basic_ObserverStrategy::fill_qos (
     }
 }
 
-// ****************************************************************
 
 void
 TAO_EC_Reactive_ObserverStrategy::supplier_qos_update (
@@ -383,8 +379,6 @@ TAO_EC_Reactive_ObserverStrategy::observer_not_exists (Observer_Entry& observer)
     }
 }
 
-// ****************************************************************
-
 void
 TAO_EC_Accumulate_Supplier_Headers::work (TAO_EC_ProxyPushSupplier *supplier)
 {
@@ -407,8 +401,6 @@ TAO_EC_Accumulate_Supplier_Headers::work (TAO_EC_ProxyPushSupplier *supplier)
       this->headers_.insert (event.header, 1);
     }
 }
-
-// ****************************************************************
 
 void
 TAO_EC_Accumulate_Consumer_Headers::work (TAO_EC_ProxyPushConsumer *consumer)

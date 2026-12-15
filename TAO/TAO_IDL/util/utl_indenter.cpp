@@ -80,14 +80,12 @@ UTL_Indenter::reset ()
   this->pd_indent_level = 0;
 }
 
-// Increase indentation level.
 void
 UTL_Indenter::increase ()
 {
   ++this->pd_indent_level;
 }
 
-// Decrease indentation level.
 void
 UTL_Indenter::decrease ()
 {

@@ -1,8 +1,6 @@
 /**
- *  @file     ORB_destroy.cpp
- *
- *   Simple ORB destruction test.
- *
+ *  @file ORB_destroy.cpp
+ *   @brief Simple ORB destruction test.
  *  @author  Irfan Pyarali <irfan@cs.wustl.edu>
  */
 

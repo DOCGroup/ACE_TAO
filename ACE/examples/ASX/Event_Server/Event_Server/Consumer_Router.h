@@ -13,19 +13,15 @@
 #include "Peer_Router.h"
 
 /**
- * @class Consumer_Router
- * @brief Routes messages between Consumers and the Event Server ACE_Stream.
+ * @brief Routes messages between consumers and the event server's ACE_Stream.
  *
- * The Consumer_Router normally sits above the stream and routes messages from
- * downstream to Consumers. Messages normally flow up the stream from
- * Supplier_Routers. If Consumers transmit data to this router, it forwards
- * those messages to Suppliers through the Supplier_Routers.
+ * On the reader side, the router forwards messages upstream from supplier
+ * routers to the connected consumers. If a consumer sends data back, the
+ * writer side queues it for delivery downstream to the suppliers. A separate
+ * thread handles this uncommon path so it does not delay normal traffic.
  *
- * On the reader side, it forwards all messages up the stream. On the writer
- * side, it queues outgoing messages and sends them to Supplier_Routers on a
- * separate thread. This path is expected to be uncommon, so the separate
- * thread avoids taxing the main thread that processes normal messages.
- * ACE_Stream calls the task hooks through base-class pointers.
+ * ACE_Stream invokes the task methods through base-class pointers, so the
+ * router can keep those methods protected.
  */
 class Consumer_Router : public Peer_Router
 {

@@ -84,7 +84,7 @@ public:
   UTL_LabelList &operator= (UTL_LabelList &&) = delete;
   ~UTL_LabelList () override;
 
-  // Get list item.
+  /// Get list item.
   AST_UnionLabel *head ();
   AST_UnionLabel const *head () const;
 

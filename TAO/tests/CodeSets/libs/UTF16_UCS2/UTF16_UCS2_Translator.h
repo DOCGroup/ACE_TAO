@@ -1,6 +1,5 @@
 /**
- *  @file    UTF16_UCS2_Translator.h
- *
+ *  @file UTF16_UCS2_Translator.h
  *  @author Iliyan Jeliazkov <jeliazkov_i@ociweb.com>
  *  @author Byron Harris <harrisb@ociweb.com>
  */
@@ -19,8 +18,6 @@
 #include "ace/Codeset_Symbols.h"
 #include "tao/CONV_FRAMEC.h"
 #include "UTF16_UCS2_export.h"
-
-// ****************************************************************
 
 /**
  * @class UTF16_UCS2_Translator

@@ -1,6 +1,5 @@
 /**
  *  @file PortableGroup_ORBInitializer.h
- *
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
  */
 

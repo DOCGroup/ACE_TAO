@@ -1,6 +1,5 @@
 /**
- *  @file  DSRT_Dispatch_Item_T.h
- *
+ *  @file DSRT_Dispatch_Item_T.h
  *  @author Venkita Subramonian (venkita@cs.wustl.edu)
  */
 

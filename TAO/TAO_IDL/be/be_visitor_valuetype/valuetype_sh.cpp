@@ -1,8 +1,6 @@
 /**
- *  @file    valuetype_sh.cpp
- *
- *  Visitor generating code for value types in the server header
- *
+ *  @file valuetype_sh.cpp
+ *  @brief Visitor generating code for value types in the server header
  *  @author Jeff Parsons
  */
 
@@ -10,9 +8,7 @@
 
 #include <string>
 
-// ************************************************************
 // Valuetype visitor for server header.
-// ************************************************************
 
 be_visitor_valuetype_sh::be_visitor_valuetype_sh (be_visitor_context *ctx)
   : be_visitor_valuetype (ctx)

@@ -1,6 +1,5 @@
 /**
  * @file ClientRequestInterceptor.h
- *
  * @author Ossama Othman <ossama@uci.edu>
  */
 

@@ -1,6 +1,5 @@
 /**
  *  @file Refcountable.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 

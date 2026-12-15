@@ -7,9 +7,7 @@
 #include "TestS.h"
 #include "TestC.h"
 
-/***************************/
 /*** Servant Declaration ***/
-/***************************/
 
 class ST_AMH_Servant : public virtual POA_Test::AMH_Roundtrip
 {
@@ -29,9 +27,7 @@ private:
   int calls_received_ {};
 };
 
-/****************************/
 /**** Server Declaration ****/
-/****************************/
 
 /**
  Class that performs all 'dirty' initialisation work that is common to
@@ -71,7 +67,6 @@ private:
                          ACE_TCHAR const *ior_file);
 };
 
-
 //
 int parse_args (int argc,
                 ACE_TCHAR *argv[],
@@ -100,9 +95,7 @@ int parse_args (int argc,
   return 0;
 }
 
-/***************************/
 /*** Servant Definition ***/
-/***************************/
 
 //
 void

@@ -1,8 +1,6 @@
 /**
- *  @file    UDP_PerformanceClient.h
- *
- *  This class implements the client functionality of the UDP test.
- *
+ *  @file UDP_PerformanceClient.h
+ *  @brief This class implements the client functionality of the UDP test.
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
 

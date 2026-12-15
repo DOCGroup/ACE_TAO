@@ -1,8 +1,6 @@
 /**
- *  @file     orbconf.h
- *
- *  Build configuration file.
- *
+ *  @file orbconf.h
+ *  @brief Build configuration file.
  *  @author  Copyright 1995 by Sun Microsystems, Inc.
  *  @author  Chris Cleeland
  *  @author  Douglas C. Schmidt

@@ -1,5 +1,5 @@
 /**
- *  @file   ScopeGuard.h
+ *  @file ScopeGuard.h
  *
  *  @brief This is the code published at
  *         http://www.cuj.com/documents/s=8000/cujcexp1812alexandr/alexandr.htm
@@ -191,8 +191,6 @@ inline ScopeGuardImpl3<F, P1, P2, P3> MakeGuard (F fun, P1 p1, P2 p2, P3 p3)
 {
   return ScopeGuardImpl3<F, P1, P2, P3>::MakeGuard (fun, p1, p2, p3);
 }
-
-//************************************************************
 
 template <class Obj, typename MemFun>
 class ObjScopeGuardImpl0 : public ScopeGuardImplBase

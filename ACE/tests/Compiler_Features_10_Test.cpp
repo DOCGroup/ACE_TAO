@@ -1,7 +1,7 @@
 /**
  * @file
  *
- * This program checks if the compiler / platform supports exceptions,
+ * @brief This program checks if the compiler / platform supports exceptions,
  * in particular, if raising exceptions in constructors work.  The
  * motivation for this test was a discussion on the development
  * mailing list, and the documentation was captured in:

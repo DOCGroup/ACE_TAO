@@ -1,5 +1,5 @@
 /// @file Date_Time_Test.cpp
-/// This program verifies the ACE_Date_Time class.
+/// @brief This program verifies the ACE_Date_Time class.
 ///
 /// @author Steve Huston  <shuston@riverace.com>
 

@@ -1,9 +1,13 @@
 #ifndef SNMPERRS_H_
 #define SNMPERRS_H_
 /**
- *  @file    snmperrs.h
+ *  @file snmperrs.h
  *
- * Definition of error macros and error strings
+ * @brief Definition of error macros and error strings.
+ *
+ * @par Negative ASNMP result and error return codes
+ * The library uses negative values for errors and callback reasons.
+ * SNMP_CLASS_SUCCESS is zero.
  */
 
 /*===================================================================
@@ -22,9 +26,10 @@
   derivatives based upon this software code base.
 ============================================================================*/
 
-/// @name Positive ASNMP error return codes.
+/** @name SNMP protocol error status codes
+ * RFC 1905 status values returned by Pdu::get_error_status(), including zero for success.
+ */
 /// @{
-/// RFC 1905 error status values returned by Pdu::get_error_status().
 #define SNMP_ERROR_SUCCESS           0   // Success Status
 #define SNMP_ERROR_TOO_BIG           1   // Pdu encoding too big
 #define SNMP_ERROR_NO_SUCH_NAME      2   // No such VB name, see error index
@@ -45,9 +50,6 @@
 #define SNMP_ERROR_NOT_WRITEABLE    17   // Mib Object not writeable
 #define SNMP_ERROR_INCONSIS_NAME    18   // Inconsistent naming used
 /// @}
-
-/// @name Negative ASNMP result and error return codes.
-/// @{
 
 /// @name General errors.
 /// @{
@@ -91,7 +93,6 @@
 /// @{
 #define SNMP_CLASS_SHUTDOWN               -23 // used for back door shutdown
 #define SNMP_INVALID_ARGS                 -24 // invalid args passed
-/// @}
 /// @}
 
 #ifdef INCLUDE_SNMP_ERR_STRINGS_

@@ -1,17 +1,13 @@
 /**
- *  @file    valuebox_ch.cpp
- *
- *  Visitor generating code for valueboxes in the client header
- *
+ *  @file valuebox_ch.cpp
+ *  @brief Visitor generating code for valueboxes in the client header
  *  @author Gary Maxey
  */
 
 #include "valuebox.h"
 #include "valuebox_type_name.h"
 
-// ******************************************************
 // Valuebox visitor for client header
-// ******************************************************
 
 be_visitor_valuebox_ch::be_visitor_valuebox_ch (be_visitor_context *ctx)
   : be_visitor_valuebox (ctx)

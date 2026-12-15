@@ -1,10 +1,7 @@
 /**
  * @file randomize.h
- *
- * Randomize the contents of an array.
- *
+ * @brief Randomize the contents of an array.
  * @author Ossama Othman
- *
  * @note Based on code originally found in test_config.h and Test_Output.cpp
  */
 

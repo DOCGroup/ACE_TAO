@@ -1,9 +1,7 @@
 /**
- *  @file   RtEC_Based_CosEC.h
- *
+ *  @file RtEC_Based_CosEC.h
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
- *
- * The COS Event Channel service.
+ * @brief The COS Event Channel service.
  */
 
 #ifndef RTEC_BASED_COSEC_H
@@ -52,6 +50,8 @@ class RtEC_Based_CosEC : public CosEC_ServantBase
   void shutdown ();
 
 protected:
+  /// @name CosEC_ServantBase hooks
+  /// @{
   /// Create a local rtec.
   POA_RtecEventChannelAdmin::EventChannel_ptr create_rtec () override;
 

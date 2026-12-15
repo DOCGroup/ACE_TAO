@@ -1,6 +1,5 @@
 /**
- *  @file   XtResource_Loader.h
- *
+ *  @file XtResource_Loader.h
  *  @author Marek Brudka <mbrudka@aster.pl>
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */

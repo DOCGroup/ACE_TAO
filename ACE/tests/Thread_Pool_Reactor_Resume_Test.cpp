@@ -1,7 +1,7 @@
 /**
- *  @file    Thread_Pool_Reactor_Resume_Test.cpp
+ *  @file Thread_Pool_Reactor_Resume_Test.cpp
  *
- *    This program is an additional torture test of thread pool
+ *    @brief This program is an additional torture test of thread pool
  *    reactors.  This test  is based on Thread_Pool_Reactor_Test.cpp
  *    in $ACE_ROOT/tests. This test differs from the other one
  *    slightly. The TP reactor is instantiated with the

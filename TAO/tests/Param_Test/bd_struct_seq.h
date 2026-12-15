@@ -1,8 +1,6 @@
 /**
- *  @file    bd_struct_seq.h
- *
- *   Tests bounded struct sequence
- *
+ *  @file bd_struct_seq.h
+ *   @brief Tests bounded struct sequence
  *  @author   Aniruddha Gokhale
  */
 

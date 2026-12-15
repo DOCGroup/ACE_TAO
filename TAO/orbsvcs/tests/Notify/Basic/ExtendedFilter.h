@@ -1,8 +1,6 @@
 /**
- *  @file   ExtendedFilter.h
- *
- * Filter test any supplier to any consumer.
- *
+ *  @file ExtendedFilter.h
+ * @brief Filter test any supplier to any consumer.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
 
@@ -76,8 +74,6 @@ protected:
   /// The supplier admin used by suppliers.
   CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin_;
 };
-
-/***************************************************************************/
 
 #if defined(_MSC_VER)
 #pragma warning(pop)

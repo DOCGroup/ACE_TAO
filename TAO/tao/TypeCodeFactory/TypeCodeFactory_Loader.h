@@ -1,6 +1,5 @@
 /**
- *  @file    TypeCodeFactory_Loader.h
- *
+ *  @file TypeCodeFactory_Loader.h
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

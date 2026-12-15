@@ -1,6 +1,5 @@
 /**
- *  @file    JAWS_IO.h
- *
+ *  @file JAWS_IO.h
  *  @author James Hu
  */
 
@@ -285,7 +284,6 @@ protected:
 
   ACE_HANDLE handle_;
 };
-
 
 #endif /* JAWS_IO_H */
 

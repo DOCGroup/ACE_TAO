@@ -1,6 +1,5 @@
 /**
- *  @file   Connection_Purging_Strategy.h
- *
+ *  @file Connection_Purging_Strategy.h
  *  @author Chad Elliott (elliott_c@ociweb.com)
  */
 
@@ -20,8 +19,6 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_Transport;
-
-// ****************************************************************
 
 /**
  * @class TAO_Connection_Purging_Strategy

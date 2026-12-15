@@ -1,7 +1,7 @@
 /**
- *  @file    ami4ccm_rh_ex_idl.h
+ *  @file ami4ccm_rh_ex_idl.h
  *
- *  Concrete visitor for the AMI4CCM Interface node.
+ *  @brief Concrete visitor for the AMI4CCM Interface node.
  *  This one provides code generation for interfaces in the executor IDL.
  *
  *  @author Jeff Parsons
@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_ami4ccm_rh_ex_idl
  *
- * @brief be_visitor_ami4ccm_rh_ex_idl
- *
- * This is a concrete visitor to generate the reply handler
+ * @brief This is a concrete visitor to generate the reply handler
  * interface IDL in the local executor mapping IDL file.
  */
 class be_visitor_ami4ccm_rh_ex_idl : public be_visitor_scope

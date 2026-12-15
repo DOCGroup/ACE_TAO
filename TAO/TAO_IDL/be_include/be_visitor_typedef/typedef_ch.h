@@ -1,7 +1,7 @@
 /**
- *  @file    typedef_ch.h
+ *  @file typedef_ch.h
  *
- *  Concrete visitor for the Typedef class
+ *  @brief Concrete visitor for the Typedef class
  *  This provides the code generation for the Typedef class in the client
  *  header.
  *
@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_typedef_ch
  *
- * @brief be_visitor_typedef_ch
- *
- * This is a concrete visitor to generate the client header for typedef
+ * @brief This is a concrete visitor to generate the client header for typedef
  */
 class be_visitor_typedef_ch : public be_visitor_typedef
 {

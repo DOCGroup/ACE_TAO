@@ -1,7 +1,7 @@
 /**
  * @file Bug_2368_Regression_Test.cpp
  *
- * Reproduces the problems reported in bug 2368:
+ * @brief Reproduces the problems reported in bug 2368:
  *   https://github.com/DOCGroup/bugzilla/issues/2368
  *
  * @author Johnny Willemsen  <jwillemsen@remedy.nl>

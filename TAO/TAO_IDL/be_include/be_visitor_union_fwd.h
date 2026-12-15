@@ -1,8 +1,6 @@
 /**
- *  @file    be_visitor_union_fwd.h
- *
- *  Concrete visitor for the be_union_fwd class
- *
+ *  @file be_visitor_union_fwd.h
+ *  @brief Concrete visitor for the be_union_fwd class
  *  @author Jeff Parsons
  */
 

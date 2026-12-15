@@ -78,13 +78,10 @@ public:
 
   unsigned long nmembers () const override;
 
-  // AST Dumping.
   void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Visiting.
   int ast_accept (ast_visitor *visitor) override;
 
-  // Cleanup.
   void destroy () override;
 
   // Final cleanup.

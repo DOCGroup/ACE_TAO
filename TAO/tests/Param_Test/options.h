@@ -1,8 +1,6 @@
 /**
- *  @file    options.h
- *
- *  Options for the Param_Test application
- *
+ *  @file options.h
+ *  @brief Options for the Param_Test application
  *  @author Aniruddha Gokhale
  */
 

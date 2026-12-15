@@ -164,10 +164,10 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
                   ACE_TEXT ("Size of data in Log = %Q\n"), remaining_size));
 
       // Disconnect from the EC.
-      this->consumer_->disconnect_push_consumer ();
+     this->consumer_->disconnect_push_consumer ();
 
       // Destroy the event log.
-      event_log->destroy ();
+     event_log->destroy ();
 
       // Deactivate this object.
       PortableServer::ObjectId_var const id =

@@ -1,6 +1,5 @@
 /**
  * @file Test_Client_Module.h
- *
  * @author Ossama Othman <ossama@uci.edu>
  */
 

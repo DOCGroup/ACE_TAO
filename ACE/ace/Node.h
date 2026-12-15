@@ -1,6 +1,5 @@
 /**
  *  @file Node.h
- *
  *  @author Doug Schmidt
  */
 

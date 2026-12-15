@@ -1,7 +1,7 @@
 /**
- *  @file    cdr_op_ci.h
+ *  @file cdr_op_ci.h
  *
- *  Visitors for generation of code for Arrays in client stubs. This one
+ *  @brief Visitors for generation of code for Arrays in client stubs. This one
  *  generates the CDR operators.
  *
  *  @author Aniruddha Gokhale
@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_array_cdr_op_ci
  *
- * @brief be_visitor_array_cdr_op_ci
- *
- * This is a concrete visitor for array that generates the CDR operator
+ * @brief This is a concrete visitor for array that generates the CDR operator
  * implementations
  */
 class be_visitor_array_cdr_op_ci : public be_visitor_decl

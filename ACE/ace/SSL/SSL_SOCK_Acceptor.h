@@ -1,6 +1,5 @@
 /**
- *  @file    SSL_SOCK_Acceptor.h
- *
+ *  @file SSL_SOCK_Acceptor.h
  *  @author John Heitmann
  *  @author Chris Zimman
  *  @author Ossama Othman <ossama@uci.edu>

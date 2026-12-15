@@ -1,8 +1,6 @@
 /**
- *  @file   Min_Max.h
- *
- * Define an appropriate set of min()/max() functions using templates.
- *
+ *  @file Min_Max.h
+ * @brief Define an appropriate set of min()/max() functions using templates.
  *  @author Derek Dominish <Derek.Dominish@Australia.Boeing.com>
  */
 

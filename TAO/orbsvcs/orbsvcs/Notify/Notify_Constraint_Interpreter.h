@@ -1,6 +1,5 @@
 /**
- *  @file   Notify_Constraint_Interpreter.h
- *
+ *  @file Notify_Constraint_Interpreter.h
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
 

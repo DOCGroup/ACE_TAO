@@ -2,9 +2,7 @@
 #define guard_bounded_valuetype_sequence_hpp
 /**
  * @file
- *
  * @brief Implement bounded sequences for object references.
- *
  * @author Carlos O'Ryan
  */
 #include "Bounded_Valuetype_Allocation_Traits_T.h"

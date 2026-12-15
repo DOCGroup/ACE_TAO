@@ -1,8 +1,6 @@
 /**
  * @file Naming_Loader.cpp
- *
  * @brief Loads the Naming Service dynamically.
- *
  * @author Priyanka Gontla <pgontla@ece.uci.edu>
  * @author Carlos O'Ryan <coryan@uci.edu>
  */

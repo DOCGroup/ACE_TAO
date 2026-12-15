@@ -1,6 +1,5 @@
 /**
  *  @file PortableServer.h
- *
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
 #ifndef TAO_PORTABLESERVER_H

@@ -1,7 +1,7 @@
 /**
- *  @file    Factory_Finder_i.cpp
+ *  @file Factory_Finder_i.cpp
  *
- *  A Factory Finder for the Quoter example. This example conforms
+ *  @brief A Factory Finder for the Quoter example. This example conforms
  *  to the CosLifeCycle Factory Finder notion.
  *
  *  @author Michael Kircher (mk1@cs.wustl.edu)

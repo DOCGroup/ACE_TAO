@@ -1,7 +1,7 @@
 /**
- *  @file    any_op.h
+ *  @file any_op.h
  *
- *  Concrete visitor for the Root class
+ *  @brief Concrete visitor for the Root class
  *  This one provides code generation for the Any operators for elements of
  *  the Root scope.
  *
@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_root_any_op
  *
- * @brief be_visitor_root_any_op
- *
- * This is a concrete visitor for root that generates the Any operator
+ * @brief This is a concrete visitor for root that generates the Any operator
  * declarations and implementations
  */
 class be_visitor_root_any_op : public be_visitor_root

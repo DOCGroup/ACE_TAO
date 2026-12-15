@@ -22,15 +22,11 @@ ACE_Cleanup::cleanup (void *)
   delete this;
 }
 
-/*****************************************************************************/
-
 extern "C" void
 ACE_CLEANUP_DESTROYER_NAME (ACE_Cleanup *object, void *param)
 {
   object->cleanup (param);
 }
-
-/*****************************************************************************/
 
 ACE_Cleanup_Info_Node::ACE_Cleanup_Info_Node ()
 = default;
@@ -73,8 +69,6 @@ ACE_Cleanup_Info_Node::operator!= (ACE_Cleanup_Info_Node const &o) const
 {
   return !(*this == o);
 }
-
-/*****************************************************************************/
 
 int
 ACE_OS_Exit_Info::at_exit_i (void *object,

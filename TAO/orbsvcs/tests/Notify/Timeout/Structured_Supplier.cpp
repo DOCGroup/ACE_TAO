@@ -1,6 +1,4 @@
-// ******************************************************************
 // Include Section
-// ******************************************************************
 
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
@@ -13,15 +11,11 @@
 #include "Notify_StructuredPushSupplier.h"
 #include "Notify_Test_Client.h"
 
-// ******************************************************************
 // Data Section
-// ******************************************************************
 
 constexpr int max_events { 10 };
 
-// ******************************************************************
 // Subroutine Section
-// ******************************************************************
 
 class sig_i : public POA_sig
 {
@@ -157,9 +151,7 @@ create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
   return supplier;
 }
 
-// ******************************************************************
 // Main Section
-// ******************************************************************
 
 int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {

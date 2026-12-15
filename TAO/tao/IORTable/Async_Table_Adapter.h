@@ -1,6 +1,5 @@
 /**
  *  @file Async_Table_Adapter.h
- *
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
 #ifndef TAO_ASYNC_TABLE_ADAPTER_H

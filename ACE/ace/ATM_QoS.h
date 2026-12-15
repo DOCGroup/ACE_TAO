@@ -1,6 +1,5 @@
 /**
- *  @file    ATM_QoS.h
- *
+ *  @file ATM_QoS.h
  *  @author Joe Hoffert
  */
 

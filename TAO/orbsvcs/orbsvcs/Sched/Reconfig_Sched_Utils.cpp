@@ -1,6 +1,5 @@
 /**
- *  @file    Reconfig_Sched_Utils.cpp
- *
+ *  @file Reconfig_Sched_Utils.cpp
  *  @author  Chris Gill <cdgill@cs.wustl.edu>
  */
 
@@ -838,7 +837,7 @@ TAO_Reconfig_Sched_Strategy_Base::comp_entry_finish_times (void const *first, vo
 }
 
 /// Determines whether or not an entry is critical, based on operation characteristics.
-/// Returns true if critical, false otherwise.
+/// Returns 1 if critical, 0 otherwise.
 
 bool
 TAO_Reconfig_Sched_Strategy_Base::is_critical (TAO_Reconfig_Scheduler_Entry &rse)
@@ -849,7 +848,7 @@ TAO_Reconfig_Sched_Strategy_Base::is_critical (TAO_Reconfig_Scheduler_Entry &rse
 }
 
 /// Determines whether or not a tuple is critical, based on operation
-/// characteristics. Returns true if critical, false otherwise.
+/// characteristics. Returns 1 if critical, 0 otherwise.
 
 bool
 TAO_Reconfig_Sched_Strategy_Base::is_critical (TAO_RT_Info_Tuple &t)

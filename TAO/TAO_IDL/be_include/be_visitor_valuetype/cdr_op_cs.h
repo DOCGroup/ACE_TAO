@@ -1,7 +1,7 @@
 /**
- *  @file    cdr_op_cs.h
+ *  @file cdr_op_cs.h
  *
- *  Concrete visitor for valuetypes.
+ *  @brief Concrete visitor for valuetypes.
  *  This one provides code generation for the CDR operators.
  *
  *  @author Boris Kolpackov <bosk@ipmce.ru> based on code from Torsten Kuepper <kuepper2@lfa.uni-wuppertal.de>
@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_valuetype_cdr_op_cs
  *
- * @brief be_visitor_valuetype_cdr_op_cs
- *
- * This is a concrete visitor for valuetype that generates the CDR operator
+ * @brief This is a concrete visitor for valuetype that generates the CDR operator
  * implementations
  */
 class be_visitor_valuetype_cdr_op_cs : public be_visitor_valuetype

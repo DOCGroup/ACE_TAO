@@ -1,8 +1,6 @@
 /**
- *  @file    valuetype_fwd_ch.cpp
- *
- *  Visitor generating code for ValueTypeFwd node in the client header.
- *
+ *  @file valuetype_fwd_ch.cpp
+ *  @brief Visitor generating code for ValueTypeFwd node in the client header.
  *  @author Boris Kolpackov <bosk@ipmce.ru> based on code from  Torsten Kuepper based on code from Aniruddha Gokhale (interface_fwd_ch.cpp)
  */
 
@@ -15,7 +13,6 @@ be_visitor_valuetype_fwd_ch::be_visitor_valuetype_fwd_ch (
 {
 }
 
-// Visit the valuetype_fwd node and its scope.
 int
 be_visitor_valuetype_fwd_ch::visit_valuetype_fwd (be_valuetype_fwd *node)
 {

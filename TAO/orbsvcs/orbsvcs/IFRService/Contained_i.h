@@ -1,8 +1,6 @@
 /**
- *  @file    Contained_i.h
- *
- *  Contained servant class.
- *
+ *  @file Contained_i.h
+ *  @brief Contained servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

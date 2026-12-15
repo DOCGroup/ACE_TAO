@@ -1,6 +1,5 @@
 /**
- *  @file    Cached_Connect_Strategy_T.h
- *
+ *  @file Cached_Connect_Strategy_T.h
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
 
@@ -130,6 +129,8 @@ protected:
   /// @name Internal cache operations
   /// @{
 
+  /// @name Connection helpers
+  /// @{
   int check_hint_i (SVC_HANDLER *&sh,
                     ACE_PEER_CONNECTOR_ADDR const &remote_addr,
                     ACE_Time_Value *timeout,
@@ -175,6 +176,7 @@ protected:
                               bool reuse_addr,
                               int flags,
                               int perms);
+  /// @}
 
   /// @}
 

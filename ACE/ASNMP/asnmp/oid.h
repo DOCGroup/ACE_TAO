@@ -1,9 +1,9 @@
 #ifndef OID_CLS_
 #define OID_CLS_
 /**
- *  @file    oid.h
+ *  @file oid.h
  *
- * This class is fully contained and does not rely on or any other
+ * @brief This class is fully contained and does not rely on or any other
  * SNMP libraries. This class is portable across any platform
  * which supports C++. Ported to ACE by Mike MacFaden mrm@cisco.com
  * and modified for MT. Some API cleanup: collapse constructors,

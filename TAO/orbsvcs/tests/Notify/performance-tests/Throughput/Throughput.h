@@ -1,6 +1,5 @@
 /**
- *  @file   Throughput.h
- *
+ *  @file Throughput.h
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
 
@@ -53,8 +52,6 @@ private:
   CORBA::ORB_var orb_ {};
 };
 
-/***************************************************************************/
-
 class Notify_Throughput;
 
 class Throughput_StructuredPushConsumer
@@ -97,8 +94,6 @@ protected:
   int push_count_ {};
 };
 
-/***************************************************************************/
-
 class Throughput_StructuredPushSupplier
   : public TAO_Notify_Tests_StructuredPushSupplier,
     public ACE_Task_Base
@@ -138,8 +133,6 @@ protected:
   /// Measure the elapsed time spent while sending the events.
   ACE_Throughput_Stats throughput_;
 };
-
-/***************************************************************************/
 
 class Notify_Throughput : public Notify_Test_Client
 {
@@ -225,8 +218,6 @@ private:
   friend class Throughput_StructuredPushSupplier;
   friend class Throughput_StructuredPushConsumer;
 };
-
-/***************************************************************************/
 
 #if defined(_MSC_VER)
 #pragma warning(pop)

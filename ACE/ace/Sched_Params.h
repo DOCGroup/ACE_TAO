@@ -1,6 +1,5 @@
 /**
- *  @file    Sched_Params.h
- *
+ *  @file Sched_Params.h
  *  @author David Levine <levine@cs.wustl.edu>
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */

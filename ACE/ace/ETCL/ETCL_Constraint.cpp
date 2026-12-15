@@ -18,8 +18,6 @@ ETCL_Constraint::accept (ETCL_Constraint_Visitor * /* visitor */)
   return 0;
 }
 
-// ****************************************************************
-
 void
 ETCL_Literal_Constraint::String_Deleter::operator() (char *str) const noexcept
 {
@@ -485,15 +483,11 @@ ETCL_Literal_Constraint::copy_value (ETCL_Literal_Constraint::Value const &value
   return {};
 }
 
-// ****************************************************************
-
 int
 ETCL_Identifier::accept (ETCL_Constraint_Visitor *visitor)
 {
   return visitor->visit_identifier (this);
 }
-
-// ****************************************************************
 
 ETCL_Union_Value::~ETCL_Union_Value () = default;
 
@@ -503,8 +497,6 @@ ETCL_Union_Value::accept (ETCL_Constraint_Visitor *visitor)
   return visitor->visit_union_value (this);
 }
 
-// ****************************************************************
-
 ETCL_Union_Pos::~ETCL_Union_Pos () = default;
 
 int
@@ -512,8 +504,6 @@ ETCL_Union_Pos::accept (ETCL_Constraint_Visitor *visitor)
 {
   return visitor->visit_union_pos (this);
 }
-
-// ****************************************************************
 
 ETCL_Component_Pos::~ETCL_Component_Pos () = default;
 
@@ -523,8 +513,6 @@ ETCL_Component_Pos::accept (ETCL_Constraint_Visitor *visitor)
   return visitor->visit_component_pos (this);
 }
 
-// ****************************************************************
-
 ETCL_Component_Assoc::~ETCL_Component_Assoc () = default;
 
 int
@@ -532,8 +520,6 @@ ETCL_Component_Assoc::accept (ETCL_Constraint_Visitor *visitor)
 {
   return visitor->visit_component_assoc (this);
 }
-
-// ****************************************************************
 
 ETCL_Component_Array::~ETCL_Component_Array () = default;
 
@@ -543,15 +529,11 @@ ETCL_Component_Array::accept (ETCL_Constraint_Visitor *visitor)
   return visitor->visit_component_array (this);
 }
 
-// ****************************************************************
-
 int
 ETCL_Special::accept (ETCL_Constraint_Visitor *visitor)
 {
   return visitor->visit_special (this);
 }
-
-// ****************************************************************
 
 ETCL_Component::~ETCL_Component () = default;
 
@@ -561,8 +543,6 @@ ETCL_Component::accept (ETCL_Constraint_Visitor *visitor)
   return visitor->visit_component (this);
 }
 
-// ****************************************************************
-
 ETCL_Dot::~ETCL_Dot () = default;
 
 int
@@ -570,8 +550,6 @@ ETCL_Dot::accept (ETCL_Constraint_Visitor *visitor)
 {
   return visitor->visit_dot (this);
 }
-
-// ****************************************************************
 
 ETCL_Eval::~ETCL_Eval () = default;
 
@@ -581,8 +559,6 @@ ETCL_Eval::accept (ETCL_Constraint_Visitor *visitor)
   return visitor->visit_eval (this);
 }
 
-// ****************************************************************
-
 ETCL_Default::~ETCL_Default () = default;
 
 int
@@ -590,8 +566,6 @@ ETCL_Default::accept (ETCL_Constraint_Visitor *visitor)
 {
   return visitor->visit_default (this);
 }
-
-// ****************************************************************
 
 ETCL_Exist::~ETCL_Exist () = default;
 
@@ -601,8 +575,6 @@ ETCL_Exist::accept (ETCL_Constraint_Visitor *visitor)
   return visitor->visit_exist (this);
 }
 
-// ****************************************************************
-
 ETCL_Unary_Expr::~ETCL_Unary_Expr () = default;
 
 int
@@ -611,8 +583,6 @@ ETCL_Unary_Expr::accept (ETCL_Constraint_Visitor *visitor)
   return visitor->visit_unary_expr (this);
 }
 
-// ****************************************************************
-
 ETCL_Binary_Expr::~ETCL_Binary_Expr () = default;
 
 int
@@ -620,8 +590,6 @@ ETCL_Binary_Expr::accept (ETCL_Constraint_Visitor *visitor)
 {
   return visitor->visit_binary_expr (this);
 }
-
-// ****************************************************************
 
 ETCL_Preference::~ETCL_Preference () = default;
 

@@ -1,6 +1,5 @@
 /**
- *  @file    HTTP_Handler.h
- *
+ *  @file HTTP_Handler.h
  *  @author James Hu and Irfan Pyarali
  */
 
@@ -186,7 +185,6 @@ public:
   void destroy_http_handler (HTTP_Handler &handler,
                              JAWS_IO &io) override;
 };
-
 
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO)
 /**

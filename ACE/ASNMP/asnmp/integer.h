@@ -1,9 +1,8 @@
 #ifndef SNMPINTEGER_
 #define SNMPINTEGER_
 /**
- *  @file    integer.h
- *
- *  Class definition for Integer classes convertable to SMI.
+ *  @file integer.h
+ *  @brief Class definition for Integer classes convertable to SMI.
  */
 
 /*===================================================================

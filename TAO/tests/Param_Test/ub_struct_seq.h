@@ -1,8 +1,6 @@
 /**
- *  @file    ub_struct_seq.h
- *
- *   Tests unbounded struct sequence
- *
+ *  @file ub_struct_seq.h
+ *   @brief Tests unbounded struct sequence
  *  @author   Aniruddha Gokhale
  */
 

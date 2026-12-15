@@ -1,7 +1,7 @@
 /**
- *  @file    Process_Strategy_Test.h
+ *  @file Process_Strategy_Test.h
  *
- *  This file contains the definition of Counting_Service and
+ *  @brief This file contains the definition of Counting_Service and
  *  Options.
  *
  *  @author Doug Schmidt <d.schmidt@vanderbilt.edu> and Kevin Boyle <kboyle@sanwafp.com>

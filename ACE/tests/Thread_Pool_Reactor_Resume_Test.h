@@ -1,8 +1,6 @@
 /**
- *  @file    Thread_Pool_Reactor_Resume_Test.h
- *
- * It is only used by Thread_Pool_Reactor_Test.cpp.
- *
+ *  @file Thread_Pool_Reactor_Resume_Test.h
+ * @brief It is only used by Thread_Pool_Reactor_Test.cpp.
  *  @author   Irfan Pyarali <irfan@cs.wustl.edu>   Nanbor Wang <nanbor@cs.wustl.edu>
  */
 

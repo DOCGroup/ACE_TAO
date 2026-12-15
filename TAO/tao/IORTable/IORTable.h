@@ -1,6 +1,5 @@
 /**
- *  @file    IORTable.h
- *
+ *  @file IORTable.h
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
 #ifndef TAO_IORTABLE_H

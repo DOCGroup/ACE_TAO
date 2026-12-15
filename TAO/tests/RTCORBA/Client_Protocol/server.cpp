@@ -49,8 +49,6 @@ Test_i::shutdown ()
   this->orb_->shutdown (false);
 }
 
-//*************************************************************************
-
 struct Server_Options
 {
   ACE_TCHAR const *server_policy_ior {ACE_TEXT("test1.ior")};

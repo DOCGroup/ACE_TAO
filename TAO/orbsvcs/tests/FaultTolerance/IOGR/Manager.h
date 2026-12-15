@@ -1,8 +1,6 @@
 /**
- *  @file    Manager.h
- *
- *  A manager class that merger IORS and designates primary
- *
+ *  @file Manager.h
+ *  @brief A manager class that merger IORS and designates primary
  *  @author  Bala Natarajan <bala@cs.wustl.edu>
  */
 

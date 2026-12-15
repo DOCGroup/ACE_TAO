@@ -1,6 +1,5 @@
 /**
- *  @file    Sched_Params.inl
- *
+ *  @file Sched_Params.inl
  *  @author David Levine
  */
 

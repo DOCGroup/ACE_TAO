@@ -1,6 +1,5 @@
 /**
- *  @file   CEC_TypedEvent.h
- *
+ *  @file CEC_TypedEvent.h
  *  @author Jon Astle (jon@astle45.fsnet.co.uk)
  */
 
@@ -17,8 +16,6 @@
 #include "tao/AnyTypeCode/NVList.h"
 #include "tao/CORBA_String.h"
 #include "tao/CORBA_methods.h"
-
-// ****************************************************************
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 

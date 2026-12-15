@@ -1,7 +1,7 @@
 /**
- *  @file    DOVE_Supplier.cpp
+ *  @file DOVE_Supplier.cpp
  *
- *  A wrapper around the event service initialization and
+ *  @brief A wrapper around the event service initialization and
  *  marshalling
  *
  *  @author Michael Kircher (mk1@cs.wustl.edu)
@@ -261,7 +261,6 @@ DOVE_Supplier::Internal_DOVE_Supplier::Internal_DOVE_Supplier (DOVE_Supplier *im
   : impl_ptr_ (impl_ptr)
 {
 }
-
 
 int
 DOVE_Supplier::get_Scheduler ()

@@ -16,7 +16,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// ****************************************************************
 
 TAO_ECG_UDP_Request_Entry::~TAO_ECG_UDP_Request_Entry () = default;
 
@@ -129,7 +128,6 @@ TAO_ECG_UDP_Request_Entry::fragment_buffer (CORBA::ULong fragment_offset)
 {
   return this->payload_.rd_ptr () + fragment_offset;
 }
-// ****************************************************************
 
 int
 TAO_ECG_CDR_Message_Receiver::Requests::init (size_t size,
@@ -236,8 +234,6 @@ TAO_ECG_CDR_Message_Receiver::Requests::purge_requests (
       this->fragmented_requests_[index] = nullptr;
     }
 }
-
-// ****************************************************************
 
 TAO_ECG_UDP_Request_Entry
 TAO_ECG_CDR_Message_Receiver::Request_Completed_ (false, 0, 0, 0);
@@ -544,7 +540,6 @@ TAO_ECG_CDR_Message_Receiver::shutdown ()
   this->ignore_from_.reset ();
 }
 
-// ****************************************************************
 int
 TAO_ECG_CDR_Message_Receiver::Mcast_Header::read (char *header,
                                                   size_t bytes_received,

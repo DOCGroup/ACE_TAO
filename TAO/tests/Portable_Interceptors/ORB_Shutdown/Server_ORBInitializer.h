@@ -1,7 +1,7 @@
 /**
  * @file Server_ORBInitializer.h
  *
- * Implementation header for the PortableInterceptor ORB::shutdown()
+ * @brief Implementation header for the PortableInterceptor ORB::shutdown()
  * test server side ORB initializer.
  *
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>

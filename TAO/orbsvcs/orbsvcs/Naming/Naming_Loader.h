@@ -1,9 +1,7 @@
 /**
  * @file Naming_Loader.h
- *
  * @brief Loads the Naming Service dynamically from a @c svc.conf file or a
  * @c string_to_object call.
- *
  * @author Priyanka Gontla <pgontla@ece.uci.edu>
  */
 

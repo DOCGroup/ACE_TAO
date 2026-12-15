@@ -1,19 +1,15 @@
 /**
- *  @file    arglist.cpp
- *
- *  Visitor generating code for the parameter list of the Operation signature.
- *
+ *  @file arglist.cpp
+ *  @brief Visitor generating code for the parameter list of the Operation signature.
  *  @author Aniruddha Gokhale
  */
 
 #include "operation.h"
 #include "be_interface.h"
 
-// ************************************************************
 //   operation visitor  to generate the argument list.
 //   We have separated code generation for this from the 4 main
 //   visitors to avoid code duplication and tight coupling
-// ************************************************************
 
 be_visitor_operation_arglist::be_visitor_operation_arglist (
     be_visitor_context *ctx)

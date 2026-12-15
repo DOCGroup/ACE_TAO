@@ -1,7 +1,7 @@
 /**
- *  @file    UDP_i.h
+ *  @file UDP_i.h
  *
- *  This class implements the server functionality of the UDP test.
+ *  @brief This class implements the server functionality of the UDP test.
  *  We support only single threaded servers, as we have a null mutex
  *  for locking our state.
  *

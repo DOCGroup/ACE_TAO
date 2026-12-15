@@ -1,8 +1,6 @@
 /**
- *  @file    timeout_client.cpp
- *
- *  Tests for proper handling of timeouts with AMI
- *
+ *  @file timeout_client.cpp
+ *  @brief Tests for proper handling of timeouts with AMI
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
 

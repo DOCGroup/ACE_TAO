@@ -1,7 +1,7 @@
 /**
- *  @file    PG_Object_Group.h
+ *  @file PG_Object_Group.h
  *
- *  Manage all information related to an object group.
+ *  @brief Manage all information related to an object group.
  *  @note The above description is optimistic. The goal is to eventually
  *  consolidate all object group information into this object. Currently,
  *  GenericFactory, ObjectGroupManager, and FT_ReplicationManager have

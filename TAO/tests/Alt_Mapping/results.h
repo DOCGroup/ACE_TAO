@@ -1,8 +1,6 @@
 /**
- *  @file    results.h
- *
- *  Printing the results
- *
+ *  @file results.h
+ *  @brief Printing the results
  *  @author Aniruddha Gokhale
  */
 #ifndef RESULTS_H

@@ -1,8 +1,6 @@
 /**
- *  @file    Dev_Poll_Reactor.h
- *
- *  @c /dev/poll (or Linux @c sys_epoll) based Reactor implementation.
- *
+ *  @file Dev_Poll_Reactor.h
+ *  @brief @c /dev/poll (or Linux @c sys_epoll) based Reactor implementation.
  *  @author  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 
@@ -45,7 +43,6 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 // Forward declarations
 class ACE_Sig_Handler;
 class ACE_Dev_Poll_Reactor;
-
 
 /**
  * @class ACE_Dev_Poll_Reactor_Notify
@@ -198,7 +195,6 @@ protected:
   ACE_Notification_Queue notification_queue_;
 #endif /* ACE_HAS_REACTOR_NOTIFICATION_QUEUE */
 };
-
 
 /**
  * @class ACE_Dev_Poll_Reactor

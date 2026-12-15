@@ -1,6 +1,5 @@
 /**
- *  @file    Message_Queue_T.h
- *
+ *  @file Message_Queue_T.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 
@@ -972,6 +971,7 @@ public:
                                  u_long static_bit_field_shift = 10,
                                  u_long dynamic_priority_max = 0x3FFFFFUL,
                                  u_long dynamic_priority_offset =  0x200000UL);
+
 
 #if defined (ACE_VXWORKS)
 

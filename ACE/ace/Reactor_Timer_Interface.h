@@ -1,6 +1,5 @@
 /**
- *  @file    Reactor_Timer_Interface.h
- *
+ *  @file Reactor_Timer_Interface.h
  *  @author Irfan Pyarali <irfan@oomworks.com>
  */
 

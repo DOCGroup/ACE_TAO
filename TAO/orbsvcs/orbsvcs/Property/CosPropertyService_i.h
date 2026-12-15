@@ -1,6 +1,5 @@
 /**
- *  @file    CosPropertyService_i.h
- *
+ *  @file CosPropertyService_i.h
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
 

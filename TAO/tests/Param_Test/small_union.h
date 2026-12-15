@@ -1,8 +1,6 @@
 /**
- *  @file    small_union.h
- *
- *   Tests Anys
- *
+ *  @file small_union.h
+ *   @brief Tests Anys
  *  @author   Aniruddha Gokhale
  */
 

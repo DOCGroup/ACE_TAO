@@ -1,6 +1,5 @@
 /**
- *  @file    Containers.h
- *
+ *  @file Containers.h
  *  @author Douglas C.  Schmidt <d.schmidt@vanderbilt.edu>
  */
 

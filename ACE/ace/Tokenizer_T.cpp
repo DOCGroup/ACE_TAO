@@ -242,8 +242,6 @@ EXIT_LABEL:
   return next_token;
 }
 
-// *************************************************************
-
 ACE_END_VERSIONED_NAMESPACE_DECL
 
 #endif  /* ACE_TOKENIZER_T_CPP */

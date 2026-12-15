@@ -1,6 +1,5 @@
 /**
- *  @file   Shutdown.h
- *
+ *  @file Shutdown.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 

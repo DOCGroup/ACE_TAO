@@ -1,6 +1,5 @@
 /**
- *  @file    Connection_Handler.h
- *
+ *  @file Connection_Handler.h
  *  @author Doug Schmidt
  */
 

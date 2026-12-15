@@ -1,6 +1,5 @@
 /**
  * @file Monitor_Point_Registry.h
- *
  * @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

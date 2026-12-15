@@ -1,6 +1,5 @@
 /**
- *  @file    Exclusive_TMS.h
- *
+ *  @file Exclusive_TMS.h
  *  @author  Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
 

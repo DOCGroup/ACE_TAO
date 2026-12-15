@@ -1,7 +1,7 @@
 /**
  * @file Bug_3532_Regression_Test.cpp
  *
- * Reproduces the problems reported in bug 3532
+ * @brief Reproduces the problems reported in bug 3532
  *   https://github.com/DOCGroup/bugzilla/issues/3532
  *
  * @author Martin Gaus <Gaus at gmx dot de>

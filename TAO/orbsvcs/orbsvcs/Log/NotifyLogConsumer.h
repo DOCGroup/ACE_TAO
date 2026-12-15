@@ -1,7 +1,7 @@
 /**
- *  @file   NotifyLogConsumer.h
+ *  @file NotifyLogConsumer.h
  *
- *  The NotifyLogConsumer connects to the NotifyLog and logs the events
+ *  @brief The NotifyLogConsumer connects to the NotifyLog and logs the events
  *  that are pushed to the NotifyLog.
  *
  *  @author David A. Hanvey <d.hanvey@qub.ac.uk>

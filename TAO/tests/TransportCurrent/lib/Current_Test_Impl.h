@@ -1,7 +1,7 @@
 /**
- * @file    Current_Test_Impl.h
+ * @file Current_Test_Impl.h
  *
- * Implementation header for the "test" IDL interface for the
+ * @brief Implementation header for the "test" IDL interface for the
  * TAO::TransportCurrent test.
  *
  * @author  Iliyan Jeliazkov <iliyan@ociweb.com>

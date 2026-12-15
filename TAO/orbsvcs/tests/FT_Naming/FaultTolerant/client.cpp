@@ -1,8 +1,6 @@
 /**
  *  @file client.cpp
- *
- *  This class implements a CORBA test client for the Fault Tolerant Naming Service.
- *
+ *  @brief This class implements a CORBA test client for the Fault Tolerant Naming Service.
  *  @author Rich Seibel <seibel_r@ociweb.com>
  *  @author Phillip LaBanca <labancap@ociweb.com>
  */

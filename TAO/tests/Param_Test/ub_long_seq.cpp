@@ -1,17 +1,13 @@
 /**
- *  @file    ub_long_seq.cpp
- *
- *  tests unbounded long sequences
- *
+ *  @file ub_long_seq.cpp
+ *  @brief tests unbounded long sequences
  *  @author   Aniruddha Gokhale
  */
 
 #include "helper.h"
 #include "ub_long_seq.h"
 
-// ************************************************************************
 //               Test_Long_Sequence
-// ************************************************************************
 
 Test_Long_Sequence::Test_Long_Sequence ()
   : opname_ ("test_long_sequence"),

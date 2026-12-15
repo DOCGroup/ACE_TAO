@@ -1,8 +1,6 @@
 /**
- *  @file     IIOP_Endpoint.h
- *
- *  IIOP implementation of PP Framework Endpoint interface.
- *
+ *  @file IIOP_Endpoint.h
+ *  @brief IIOP implementation of PP Framework Endpoint interface.
  *  @author  Marina Spivak <marina@cs.wustl.edu>
  */
 

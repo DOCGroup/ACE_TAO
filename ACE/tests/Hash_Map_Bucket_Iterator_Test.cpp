@@ -1,8 +1,6 @@
 /**
- *  @file    Hash_Map_Bucket_Iterator_Test.cpp
- *
- *   This is a simple test of the @c Hash_Map_Bucket_Iterator.
- *
+ *  @file Hash_Map_Bucket_Iterator_Test.cpp
+ *   @brief This is a simple test of the @c Hash_Map_Bucket_Iterator.
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
 

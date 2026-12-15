@@ -1,8 +1,6 @@
 /**
- *  @file    Connector_Registry.h
- *
- *  Interface for the TAO Connector Registry
- *
+ *  @file Connector_Registry.h
+ *  @brief Interface for the TAO Connector Registry
  *  @author  Fred Kuhns <fredk@cs.wustl.edu>
  */
 

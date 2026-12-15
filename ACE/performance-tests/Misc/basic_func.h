@@ -1,8 +1,6 @@
 /**
- *  @file    basic_func.h
- *
- *  For use with basic_perf.cpp.
- *
+ *  @file basic_func.h
+ *  @brief For use with basic_perf.cpp.
  *  @author David Levine
  */
 

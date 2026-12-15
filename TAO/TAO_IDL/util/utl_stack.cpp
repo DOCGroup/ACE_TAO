@@ -144,7 +144,6 @@ UTL_ScopeStack::bottom () const
   return this->pd_stack_data.front ();
 }
 
-// Clear entire stack.
 void
 UTL_ScopeStack::clear ()
 {
@@ -170,7 +169,6 @@ UTL_ScopeStack::next_to_top () const
   return this->pd_stack_data[this->pd_stack_data.size () - 2];
 }
 
-// Return topmost non-NULL element.
 UTL_Scope *
 UTL_ScopeStack::top_non_null () const
 {
@@ -222,7 +220,6 @@ UTL_ScopeStackActiveIterator::next ()
     }
 }
 
-// Get current item.
 UTL_Scope *
 UTL_ScopeStackActiveIterator::item () const
 {

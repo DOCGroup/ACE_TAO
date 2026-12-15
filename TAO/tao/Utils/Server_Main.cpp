@@ -1,8 +1,6 @@
 /**
- *  @file    Server_Main.cpp
- *
- *  Implements a generic object that acts as "main" for a CORBA server.
- *
+ *  @file Server_Main.cpp
+ *  @brief Implements a generic object that acts as "main" for a CORBA server.
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
 

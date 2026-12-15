@@ -1,7 +1,6 @@
 /**
  *
- *  @file    SOCK_SEQPACK_Association.h
- *
+ *  @file SOCK_SEQPACK_Association.h
  *  @author  Patrick J. Lardieri <plardier@atl.lmco.com>
  *  @author  Gaurav Naik, Lockheed Martin ATL
  *  @author  based on SOCK_Stream

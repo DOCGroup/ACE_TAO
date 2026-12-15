@@ -1,6 +1,5 @@
 /**
- *  @file    Auto_Event.h
- *
+ *  @file Auto_Event.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

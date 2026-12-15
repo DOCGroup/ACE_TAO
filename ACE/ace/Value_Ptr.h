@@ -1,7 +1,7 @@
 /**
  *  @file Value_Ptr.h
  *
- *  Value_Ptr implementation based on code in Herb Sutter's book "More
+ *  @brief Value_Ptr implementation based on code in Herb Sutter's book "More
  *  Exceptional C++".
  *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>

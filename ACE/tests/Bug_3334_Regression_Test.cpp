@@ -1,5 +1,5 @@
 /// @file Bug_3334_Regression_Test.cpp
-/// This test exercises ACE_Service_Config SEGV during shutdown when
+/// @brief This test exercises ACE_Service_Config SEGV during shutdown when
 /// Modules get double deleted. Once by Stream parent,
 /// once by ACE_Service_Repository
 ///

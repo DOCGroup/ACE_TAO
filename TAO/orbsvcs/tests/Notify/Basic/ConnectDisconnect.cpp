@@ -34,8 +34,6 @@ CD_IMPLEMENT_ENTITY(PushSupplier)
 CD_IMPLEMENT_ENTITY(StructuredPushSupplier)
 CD_IMPLEMENT_ENTITY(SequencePushSupplier)
 
-//*****************************************************************************************************
-
 ConnectDisconnect::ConnectDisconnect ()
   :any_consumer_ (0),
    structured_consumer_ (0),
@@ -294,8 +292,6 @@ ConnectDisconnect::check_results ()
 
   return 0;
 }
-
-/***************************************************************************/
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])

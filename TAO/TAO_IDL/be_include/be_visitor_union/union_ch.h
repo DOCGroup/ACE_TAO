@@ -1,7 +1,7 @@
 /**
- *  @file    union_ch.h
+ *  @file union_ch.h
  *
- *   Visitor for the Union class.
+ *   @brief Visitor for the Union class.
  *   This one generates code in the client header.
  *
  *  @author Aniruddha Gokhale
@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_union_ch
  *
- * @brief be_visitor_union_ch
- *
- * This is a concrete visitor to generate the client header for union
+ * @brief This is a concrete visitor to generate the client header for union
  */
 class be_visitor_union_ch : public be_visitor_union
 {

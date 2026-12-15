@@ -1,6 +1,5 @@
 /**
- *  @file   ORB_Core.h
- *
+ *  @file ORB_Core.h
  *  @author DOC Center - Washington University at St. Louis
  *  @author DOC Laboratory - University of California at Irvine
  */
@@ -137,7 +136,6 @@ namespace PortableInterceptor
 #endif  /* TAO_HAS_INTERCEPTORS == 1  */
 }
 
-// ****************************************************************
 /**
  * @class TAO_ORB_Core
  *
@@ -1271,8 +1269,6 @@ protected:
   Timeout_Hook timeout_hook_ {};
 };
 
-// ****************************************************************
-
 /**
  * @class TAO_ORB_Core_Static_Resources
  *
@@ -1370,13 +1366,9 @@ private:
   static TAO_ORB_Core_Static_Resources* initialization_reference_;
 };
 
-// ****************************************************************
-
 /// Obtain an instance of the first ORB core registered in the ORB
 /// table.
 TAO_Export TAO_ORB_Core * TAO_ORB_Core_instance ();
-
-// ****************************************************************
 
 ACE_STATIC_SVC_DECLARE_EXPORT (TAO, TAO_ORB_Core_Static_Resources)
 ACE_FACTORY_DECLARE (TAO, TAO_ORB_Core_Static_Resources)

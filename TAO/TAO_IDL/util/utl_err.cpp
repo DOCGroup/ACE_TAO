@@ -829,7 +829,6 @@ UTL_Error::coercion_error (AST_Expression *v,
               AST_Expression::exprtype_to_string (t).c_str ()));
 }
 
-// Report a failed name lookup attempt.
 void
 UTL_Error::lookup_error (UTL_ScopedName *n)
 {
@@ -916,7 +915,6 @@ UTL_Error::inheritance_fwd_error (UTL_ScopedName *n,
               "\n"));
 }
 
-// Report an attempt to inherit from something other than an interface.
 void
 UTL_Error::inheritance_error (UTL_ScopedName *n,
                               AST_Decl *d)
@@ -947,7 +945,6 @@ UTL_Error::supports_fwd_error (UTL_ScopedName *n,
               "\n"));
 }
 
-// Report an attempt to support something other than an interface.
 void
 UTL_Error::supports_error (UTL_ScopedName *n,
                            AST_Decl *d)
@@ -1062,9 +1059,6 @@ UTL_Error::constant_expected (UTL_ScopedName *n,
               "\n"));
 }
 
-// Report a situation where an interface was expected but we got
-// something else instead. This most likely is a case in a supports
-// or inheritance list.
 void
 UTL_Error::interface_expected (AST_Decl *d)
 {
@@ -1095,10 +1089,6 @@ UTL_Error::valuetype_expected (AST_Decl *d)
               "\n"));
 }
 
-// Report a situation where an abstract type was expected but we got
-// something else instead. This is the case in an inheritance
-// list where a concrete type appears after an abstract type, or
-// where a valuetype inherits more than one concrete valuetype.
 void
 UTL_Error::abstract_expected (AST_Decl *d)
 {
@@ -1278,7 +1268,6 @@ UTL_Error::redefinition_in_scope (AST_Decl *d,
               "\n"));
 }
 
-// Report not a type error.
 void
 UTL_Error::not_a_type (AST_Decl *d)
 {

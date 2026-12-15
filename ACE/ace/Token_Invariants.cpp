@@ -245,10 +245,6 @@ ACE_Token_Invariant_Manager::~ACE_Token_Invariant_Manager ()
     delete temp2->int_id_;
 }
 
-// **************************************************
-// **************************************************
-// **************************************************
-
 int
 ACE_Mutex_Invariants::acquired ()
 {
@@ -282,8 +278,6 @@ ACE_Mutex_Invariants::dump () const
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
 }
-
-// **************************************************
 
 int
 ACE_RWLock_Invariants::writer_acquired ()

@@ -2,9 +2,7 @@
 #define guard_string_traits_hpp
 /**
  * @file
- *
  * @brief Implement the element manipulation traits for string types.
- *
  * @author Carlos O'Ryan
  */
 

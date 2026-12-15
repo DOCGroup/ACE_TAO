@@ -2,10 +2,8 @@
 #define TAO_DEMUX_TEST_MACROS_H
 
 /**
- *  @file    demux_test_macros.h
- *
- *  Constants used by both the server and client
- *
+ *  @file demux_test_macros.h
+ *  @brief Constants used by both the server and client
  *  @author Aniruddha Gokhale
  */
 

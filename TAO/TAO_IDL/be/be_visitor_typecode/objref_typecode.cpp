@@ -1,8 +1,6 @@
 /**
- *  @file  objref_typecode.cpp
- *
- *  Object reference TypeCode generation visitor.
- *
+ *  @file objref_typecode.cpp
+ *  @brief Object reference TypeCode generation visitor.
  *  @author  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

@@ -1,8 +1,6 @@
 /**
- *  @file    Message_Block_Large_Copy_Test.cpp
- *
- *  This test program tests large Message Block duplication and cloning.
- *
+ *  @file Message_Block_Large_Copy_Test.cpp
+ *  @brief This test program tests large Message Block duplication and cloning.
  *  @author Phillip LaBanca <labancap@ociweb.com>
  */
 

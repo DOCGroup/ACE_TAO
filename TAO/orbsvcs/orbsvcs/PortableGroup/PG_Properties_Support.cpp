@@ -1,8 +1,6 @@
 /**
- *  @file    PG_Properties_Support.cpp
- *
- *  This file implements classes to help manage PortableGroup::Properties
- *
+ *  @file PG_Properties_Support.cpp
+ *  @brief This file implements classes to help manage PortableGroup::Properties
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
 

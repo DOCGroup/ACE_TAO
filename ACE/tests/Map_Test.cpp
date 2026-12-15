@@ -1,7 +1,7 @@
 /**
- *  @file    Map_Test.cpp
+ *  @file Map_Test.cpp
  *
- *   This is a simple test of the @c ACE_Map and illustrates how to
+ *   @brief This is a simple test of the @c ACE_Map and illustrates how to
  *   use the forward and reverse iterators.
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>

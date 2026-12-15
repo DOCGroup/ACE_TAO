@@ -1,7 +1,7 @@
 /**
- *  @file    Char_IBM1047_ISO8859_Translator.cpp
+ *  @file Char_IBM1047_ISO8859_Translator.cpp
  *
- *  Defines the arrays required to convert between ISO8859 (aka
+ *  @brief Defines the arrays required to convert between ISO8859 (aka
  *  Latin/1) and IBM1047 (aka EBCDIC).
  *
  *  @author Jim Rogers (jrogers@viasoft.com)
@@ -13,7 +13,6 @@
 #include <cstring>
 #include <memory>
 
-// ****************************************************************
 
 IBM1047_ISO8859::~IBM1047_ISO8859 () = default;
 
@@ -127,8 +126,6 @@ IBM1047_ISO8859::write_char_array (ACE_OutputCDR &out,
   this->good_bit(out, false);
   return false;
 }
-
-// ****************************************************************
 
 char to_IBM1047[257] =
 {

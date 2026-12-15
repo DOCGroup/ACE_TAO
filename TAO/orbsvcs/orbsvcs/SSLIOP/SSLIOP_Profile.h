@@ -1,8 +1,6 @@
 /**
  *  @file SSLIOP_Profile.h
- *
- *  SSLIOP profile specific processing
- *
+ *  @brief SSLIOP profile specific processing
  *  @author Carlos O'Ryan <coryan@uci.edu>
  *  @author Ossama Othman <ossama@uci.edu>
  */
@@ -65,6 +63,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
       /// Profile constructor. When ssl_only is true, only secure
       /// connections are used.
       explicit TAO_SSLIOP_Profile (TAO_ORB_Core * orb_core, bool ssl_only = false);
+
 
       /// @name Profile.h overrides
       /// @{

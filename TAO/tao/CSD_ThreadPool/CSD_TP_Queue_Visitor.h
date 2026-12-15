@@ -1,6 +1,5 @@
 /**
- *  @file    CSD_TP_Queue_Visitor.h
- *
+ *  @file CSD_TP_Queue_Visitor.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
 #ifndef TAO_CSD_TP_QUEUE_VISITOR_H

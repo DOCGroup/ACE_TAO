@@ -99,14 +99,14 @@ public:
   // Copy the list starting at "this".
   virtual UTL_List *copy ();
 
-  // Get next list.
+  /// Get next list.
   UTL_List *tail ();
   UTL_List const *tail () const;
 
-  // Set next list
+  /// Set next list
   void set_tail (UTL_List *l);
 
-  // How long is this list?
+  /// How long is this list?
   size_t length () const;
 
   // Cleanup.

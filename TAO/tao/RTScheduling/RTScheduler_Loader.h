@@ -1,8 +1,6 @@
 /**
- *  @file    RTScheduler_Loader.h
- *
- *   Header file for Loading RTScheduler.
- *
+ *  @file RTScheduler_Loader.h
+ *   @brief Header file for Loading RTScheduler.
  *  @author  Yamuna Krishnamurthy <yamuna@oomworks.com>
  */
 

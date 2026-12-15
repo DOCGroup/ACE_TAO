@@ -1,8 +1,6 @@
 /**
- *  @file    Receiver_i.h
- *
- *  Defines the implementation header for the Receiver interface.
- *
+ *  @file Receiver_i.h
+ *  @brief Defines the implementation header for the Receiver interface.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
 

@@ -1,7 +1,7 @@
 /**
- *  @file    module.h
+ *  @file module.h
  *
- *  Concrete visitor for the Module class
+ *  @brief Concrete visitor for the Module class
  *  This one provides the generic visitor for the Module node.
  *
  *  @author Aniruddha Gokhale
@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_module
  *
- * @brief be_visitor_module
- *
- * This is a concrete visitor for module that abstracts all common tasks.
+ * @brief This is a concrete visitor for module that abstracts all common tasks.
  */
 class be_visitor_module : public be_visitor_scope
 {

@@ -1,6 +1,5 @@
 /**
- *  @file    DynFixed_i.cpp
- *
+ *  @file DynFixed_i.cpp
  *  @author Johnny Willemsen <jwillemsen@remedy.nl>
  */
 #include "tao/AnyTypeCode/TypeCode.h"

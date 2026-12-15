@@ -1,7 +1,7 @@
 /**
- *  @file    Multithreading.cpp
+ *  @file Multithreading.cpp
  *
- *  This application tests multiple threads simultaneously calling
+ *  @brief This application tests multiple threads simultaneously calling
  *  Reactor::handle_events(). It also shows how different threads
  *  can update the state of Reactor by registering and removing
  *  Event_Handlers.

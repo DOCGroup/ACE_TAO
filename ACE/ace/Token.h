@@ -1,6 +1,5 @@
 /**
- *  @file    Token.h
- *
+ *  @file Token.h
  *  @author Original author
  *  @author Karl-Heinz Dorn (kdorn@erlh.siemens.de)
  *  @author Ported to ACE by

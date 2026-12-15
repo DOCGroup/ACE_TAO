@@ -1,7 +1,7 @@
 /**
- *  @file    field_ci.cpp
+ *  @file field_ci.cpp
  *
- *   Visitor for the Valuebox class.
+ *   @brief Visitor for the Valuebox class.
  *   This one generates code for accessor and modifier functions of
  *  for valuebox struct members.
  *
@@ -51,8 +51,6 @@ be_visitor_valuebox_field_ci::visit_field (be_field *node)
 
   return 0;
 }
-
-// Visit operations on all possible data types that a field can be
 
 int
 be_visitor_valuebox_field_ci::visit_array (be_array *node)

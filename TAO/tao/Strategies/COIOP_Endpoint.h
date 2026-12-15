@@ -1,8 +1,6 @@
 /**
- *  @file     COIOP_Endpoint.h
- *
- *   COIOP implementation of PP Framework Endpoint interface.
- *
+ *  @file COIOP_Endpoint.h
+ *   @brief COIOP implementation of PP Framework Endpoint interface.
  *  @author  Johnny Willemsen <jwillemsen@remedy.nl>
  */
 

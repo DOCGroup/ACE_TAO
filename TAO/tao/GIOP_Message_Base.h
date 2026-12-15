@@ -1,6 +1,5 @@
 /**
  *  @file GIOP_Message_Base.h
- *
  *  @author Initially Copyrighted by Sun Microsystems Inc., 1994-1995,
  *  @author modified by Balachandran Natarajan <bala@cs.wustl.edu>
  */
@@ -275,6 +274,7 @@ protected:
 
   /// Buffer where the request is placed.
   TAO_OutputCDR out_stream_;
+  /// @}
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

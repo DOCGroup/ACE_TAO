@@ -1,9 +1,8 @@
 /**
- *  @file   Codecs.h
- *
+ *  @file Codecs.h
  *  @author Krishnakumar B <kitty@cs.wustl.edu>
  *
- *  Codecs is a generic wrapper for various encoding and decoding
+ *  @brief Codecs is a generic wrapper for various encoding and decoding
  *  mechanisms. Currently it includes Base64 content transfer-encoding as
  *  specified by RFC 2045, Multipurpose Internet Mail Extensions (MIME) Part
  *  One: Format of Internet Message Bodies.

@@ -1,9 +1,7 @@
 /**
- *  @file    Sequence_TypeCode_Static.h
- *
- *  Header file for static @c tk_sequence and @c tk_array
+ *  @file Sequence_TypeCode_Static.h
+ *  @brief Header file for static @c tk_sequence and @c tk_array
  *  @c CORBA::TypeCodes.
- *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

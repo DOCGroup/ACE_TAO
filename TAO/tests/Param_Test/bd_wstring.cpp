@@ -1,8 +1,6 @@
 /**
- *  @file    bd_wstring.cpp
- *
- *  tests bounded wide strings
- *
+ *  @file bd_wstring.cpp
+ *  @brief tests bounded wide strings
  *  @author   Jeff Parsons
  */
 
@@ -10,9 +8,7 @@
 #include "bd_wstring.h"
 #include "ace/OS_NS_wchar.h"
 
-// ************************************************************************
 //               Test_Bounded_WString
-// ************************************************************************
 
 Test_Bounded_WString::Test_Bounded_WString ()
   : opname_ ("test_bounded_wstring")

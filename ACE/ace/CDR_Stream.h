@@ -1,7 +1,7 @@
 /**
- *  @file   CDR_Stream.h
+ *  @file CDR_Stream.h
  *
- * ACE Common Data Representation (CDR) marshaling and demarshaling
+ * @brief ACE Common Data Representation (CDR) marshaling and demarshaling
  * classes.
  *
  * This implementation was inspired in the CDR class in SunSoft's
@@ -667,8 +667,6 @@ protected:
   static size_t wchar_maxbytes_;
 };
 
-// ****************************************************************
-
 /**
  * @class ACE_InputCDR
  *
@@ -1173,8 +1171,6 @@ private:
   char* end ();
 };
 
-// ****************************************************************
-
 /**
  * @class ACE_Char_Codeset_Translator
  *
@@ -1284,8 +1280,6 @@ protected:
   ACE_CDR::Octet major_version (ACE_OutputCDR& output);
   ACE_CDR::Octet minor_version (ACE_OutputCDR& output);
 };
-
-// ****************************************************************
 
 /**
  * @class ACE_WChar_Codeset_Translator

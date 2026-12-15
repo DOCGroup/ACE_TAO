@@ -1,6 +1,5 @@
 /**
- *  @file    Thread_Semaphore.h
- *
+ *  @file Thread_Semaphore.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 
@@ -47,8 +46,6 @@ public:
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 };
-
-/*****************************************************************************/
 
 template <class T> class ACE_Malloc_Lock_Adapter_T;
 

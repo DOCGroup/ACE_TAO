@@ -1,8 +1,6 @@
 /**
- *  @file     client.cpp
- *
- *   This is a client that uses buffered AMI calls.
- *
+ *  @file client.cpp
+ *   @brief This is a client that uses buffered AMI calls.
  *  @author  Irfan Pyarali
  */
 

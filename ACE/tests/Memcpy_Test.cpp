@@ -1,9 +1,8 @@
 /**
- *  @file    Memcpy_Test.cpp
- *
+ *  @file Memcpy_Test.cpp
  *  @author Mike Marinez <mmartinez@oci.com>
  *
- * This test compares the performance of ACE_OS::memcpy with
+ * @brief This test compares the performance of ACE_OS::memcpy with
  * that of smemcpy which unrolls the memcpy loop upto size = 16.
  */
 

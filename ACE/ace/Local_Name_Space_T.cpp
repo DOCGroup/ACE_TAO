@@ -661,7 +661,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_types_i (
 #else
       // If we don't have regular expressions just use the pattern
       // directly.
-      compiled_regexp = pattern_rep;
+  compiled_regexp = pattern_rep;
 #endif /* ACE_HAS_REGEX */
     }
 

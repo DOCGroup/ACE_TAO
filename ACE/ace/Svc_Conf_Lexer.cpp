@@ -81,9 +81,7 @@ struct ace_yy_buffer_state
 
 ACE_ALLOC_HOOK_DEFINE(ace_yy_buffer_state)
 
-// ******************************************************************
 // Global functions
-// ******************************************************************
 
 int
 ace_yylex (ACE_YYSTYPE *ace_yylval, void *ACE_YYLEX_PARAM)
@@ -102,9 +100,7 @@ ace_yy_delete_buffer (ace_yy_buffer_state *buffer)
   delete buffer;
 }
 
-// ******************************************************************
 // Inline methods
-// ******************************************************************
 
 inline size_t
 normalize (size_t length)
@@ -114,9 +110,7 @@ normalize (size_t length)
           length);
 }
 
-// ******************************************************************
 // Static class methods
-// ******************************************************************
 
 int
 ACE_Svc_Conf_Lexer::yylex (ACE_YYSTYPE* ace_yylval,

@@ -1,7 +1,7 @@
 /**
- *  @file    obv_module.cpp
+ *  @file obv_module.cpp
  *
- *  Concrete visitor for the Module class
+ *  @brief Concrete visitor for the Module class
  *  This provides code generation for the module in the header
  *  for the OBV_ namespace (see C++ mapping OMG 20.17)
  *
@@ -10,9 +10,7 @@
 
 #include "valuetype.h"
 
-// ************************************************************
 // OBV module visitor for server header.
-// ************************************************************
 
 be_visitor_obv_module::be_visitor_obv_module (be_visitor_context *ctx)
   : be_visitor_scope (ctx)

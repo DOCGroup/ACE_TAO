@@ -1,8 +1,6 @@
 /**
- *  @file    be_visitor_attr_return.h
- *
- *  Encapsulation of rules for component attribute accessor.
- *
+ *  @file be_visitor_attr_return.h
+ *  @brief Encapsulation of rules for component attribute accessor.
  *  @author Jeff Parsons
  */
 
@@ -18,9 +16,7 @@ class TAO_OutStream;
 /**
  * @class be_visitor_attr_return
  *
- * @brief be_visitor_attr_return
- *
- * Contains overloaded methods that generate return
+ * @brief Contains overloaded methods that generate return
  * statements in component attribute get operations.
  */
 class be_visitor_attr_return : public be_visitor_decl

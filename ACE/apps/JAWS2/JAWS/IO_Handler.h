@@ -1,6 +1,5 @@
 /**
- *  @file    IO_Handler.h
- *
+ *  @file IO_Handler.h
  *  @author James Hu
  */
 

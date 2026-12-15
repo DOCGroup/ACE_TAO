@@ -1,7 +1,7 @@
 /**
- *  @file   EventLogConsumer.h
+ *  @file EventLogConsumer.h
  *
- *  The EventLogConsumer connects to the EventLog and logs the events
+ *  @brief The EventLogConsumer connects to the EventLog and logs the events
  *  that are pushed to the EventLog.
  *
  *  @author Rob Ruff <rruff@scires.com>

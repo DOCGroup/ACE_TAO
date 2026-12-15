@@ -1,8 +1,6 @@
 /**
- *  @file    Criteria_Evaluator.cpp
- *
- *  An Evaluator for the CosLifeCycle Criteria
- *
+ *  @file Criteria_Evaluator.cpp
+ *  @brief An Evaluator for the CosLifeCycle Criteria
  *  @author Michael Kircher (mk1@cs.wustl.edu)
  */
 

@@ -1,6 +1,5 @@
 /**
- *  @file   MT_Disconnect.h
- *
+ *  @file MT_Disconnect.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 

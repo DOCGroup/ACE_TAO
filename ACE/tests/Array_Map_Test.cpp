@@ -1,8 +1,6 @@
 /**
- * @file    Array_Map_Test.cpp
- *
- * Regression test for ACE_Array_Map.
- *
+ * @file Array_Map_Test.cpp
+ * @brief Regression test for ACE_Array_Map.
  * @author Ossama Othman
  */
 
@@ -33,7 +31,6 @@ static ACE_TString const words[] =
 
 static size_t const letters_len = sizeof (letters) / sizeof (letters[0]);
 static size_t const words_len   = sizeof (words)   / sizeof (words[0]);
-
 
 bool
 insertion_removal_test ()
@@ -215,7 +212,6 @@ insertion_removal_test ()
   return true;
 }
 
-
 bool
 index_operator_test ()
 {
@@ -332,7 +328,6 @@ index_operator_test ()
   return true;
 }
 
-
 class RefCounted
 {
 public:
@@ -387,7 +382,6 @@ public:
 private:
   unsigned int * refcount_;
 };
-
 
 bool
 reference_count_test ()
@@ -447,7 +441,6 @@ reference_count_test ()
 
   return true;
 }
-
 
 int
 run_main (int, ACE_TCHAR *[])

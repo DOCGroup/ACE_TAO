@@ -1,8 +1,6 @@
 /**
- *  @file    Collection_Test.h
- *
- *  Define class needed for generating templates.
- *
+ *  @file Collection_Test.h
+ *  @brief Define class needed for generating templates.
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
 

@@ -1,7 +1,7 @@
 /**
  *  @file TAO.pidl
  *
- *  This file contains TAO-specific idl interfaces (not part of CORBA
+ *  @brief This file contains TAO-specific idl interfaces (not part of CORBA
  *  2.6).
  *
  *  The steps to regenerate the code are as follows:
