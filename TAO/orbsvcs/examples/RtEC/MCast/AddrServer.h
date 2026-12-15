@@ -29,11 +29,11 @@ public:
   AddrServer (RtecUDPAdmin::UDP_Addr const& addr);
 
   // = The RtecUDPAdmin::AddrServer methods
-  virtual void get_addr (RtecEventComm::EventHeader const& header,
-                         RtecUDPAdmin::UDP_Addr_out addr);
+  void get_addr (RtecEventComm::EventHeader const& header,
+                 RtecUDPAdmin::UDP_Addr_out addr) override;
 
-  virtual void get_address (RtecEventComm::EventHeader const& header,
-                            RtecUDPAdmin::UDP_Address_out addr);
+  void get_address (RtecEventComm::EventHeader const& header,
+                    RtecUDPAdmin::UDP_Address_out addr) override;
 
 private:
   /// The address

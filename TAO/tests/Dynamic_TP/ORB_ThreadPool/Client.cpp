@@ -7,7 +7,7 @@ class MT_Requestor : public virtual ACE_Task_Base
 public:
   MT_Requestor (Test::Middle_ptr m, CORBA::Short sec);
 
-  virtual int svc ();
+  int svc () override;
 private:
   Test::Middle_var middle_;
   CORBA::Short seconds_;

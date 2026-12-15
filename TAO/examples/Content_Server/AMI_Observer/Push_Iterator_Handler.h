@@ -51,15 +51,15 @@ public:
 private:
   /// Destructor  (private to ensure that Iterator_Handler is allocated
   /// on the heap).
-  ~Push_Iterator_Handler ();
+  ~Push_Iterator_Handler () override;
 
   /// AMI callback that is invoked when a response from the
   /// corresponding server method is received.
-  virtual void register_callback
-  (Web_Server::Metadata_Type const &metadata);
+  void register_callback
+  (Web_Server::Metadata_Type const &metadata) override;
 
-  virtual void register_callback_excep
-  (::Messaging::ExceptionHolder *)
+  void register_callback_excep
+  (::Messaging::ExceptionHolder *) override
     {}
 
   /// Deactivate this handler.

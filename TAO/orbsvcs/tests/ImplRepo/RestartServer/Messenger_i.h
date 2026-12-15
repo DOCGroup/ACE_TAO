@@ -17,14 +17,14 @@ public:
 
   virtual ~Messenger_i ();
 
-  virtual CORBA::Boolean send_message (
+  CORBA::Boolean send_message (
     char const * user_name,
     char const * subject,
-    char *& message);
+    char *& message) override;
 
-  virtual void abort (CORBA::Short delay_secs);
+  void abort (CORBA::Short delay_secs) override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   /// Use an ORB reference to shutdown the application.

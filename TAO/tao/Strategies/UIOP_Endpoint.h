@@ -41,7 +41,7 @@ public:
                      CORBA::Short priority = TAO_INVALID_PRIORITY);
 
   /// Destructor.
-  ~TAO_UIOP_Endpoint () = default;
+  ~TAO_UIOP_Endpoint () override = default;
 
   // See Endpoint.h for the base interface.
   TAO_Endpoint *next () override;

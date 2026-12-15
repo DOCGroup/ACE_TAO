@@ -24,8 +24,8 @@ public:
    * side.  Since we *know* we are going to find the name we use the
    * traditional binary search.
    */
-  virtual Protocol_Record *insert (char const *key_name,
-                                   int max_len = MAXUSERIDNAMELEN);
+  Protocol_Record *insert (char const *key_name,
+                           int max_len = MAXUSERIDNAMELEN) override;
 
   /**
    * An iterator, similar to Binary_Search::get_next_friend, though in
@@ -34,7 +34,7 @@ public:
    * we skip over entries that don't have any hosts associated with
    * them.
    */
-  virtual Protocol_Record *get_each_entry ();
+  Protocol_Record *get_each_entry () override;
 };
 
 #endif /* _BS_CLIENT_H */

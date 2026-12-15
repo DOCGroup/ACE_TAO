@@ -15,11 +15,11 @@ public:
           ACE_thread_t thr_id);
 
   /// A twoway operation.
-  void method ();
+  void method () override;
 
   /// A twoway operation.
   char *
-  get_string ();
+  get_string () override;
 
 protected:
   /// Our ORB.

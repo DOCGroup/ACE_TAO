@@ -49,7 +49,7 @@ protected:
   /// Handles event completion and transitions to the next protocol state.
   void event_complete (JAWS_Event_Result const &result, void *act);
 
-  void default_complete (JAWS_Event_Result const &result, void *act)
+  void default_complete (JAWS_Event_Result const &result, void *act) override
   {
     this->event_complete (result, act);
   }

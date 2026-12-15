@@ -25,10 +25,10 @@ public:
   void dump_results ();
 
   // = The skeleton methods
-  virtual void receive_data (Test::Payload const &payload);
-  virtual CORBA::Long get_event_count ();
+  void receive_data (Test::Payload const &payload) override;
+  CORBA::Long get_event_count () override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   TAO_SYNCH_MUTEX mutex_;

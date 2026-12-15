@@ -10,9 +10,9 @@ public:
   // Constructor
   MessengerShutdownTimer (CORBA::ORB_ptr orb);
 
-  virtual int handle_timeout (
+  int handle_timeout (
     const ACE_Time_Value & current_time,
-    const void * act);
+    const void * act) override;
 
 private:
   CORBA::ORB_var orb_;

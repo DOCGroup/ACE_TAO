@@ -18,11 +18,11 @@ public:
   long getID ();
 
   // Handle the timeout.
-  virtual int handle_timeout(ACE_Time_Value const &tv,
-                             void const *arg = 0);
+  int handle_timeout(ACE_Time_Value const &tv,
+                     void const *arg = 0) override;
 
-  virtual int handle_close (ACE_HANDLE handle,
-                            ACE_Reactor_Mask close_mask);
+  int handle_close (ACE_HANDLE handle,
+                    ACE_Reactor_Mask close_mask) override;
 
 private:
   long timerID_;

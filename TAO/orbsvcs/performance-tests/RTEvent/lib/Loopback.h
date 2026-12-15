@@ -30,7 +30,7 @@ public:
   /// @{
   /** @name The Federated_Test::Loopback methods
    */
-  virtual void disconnect ();
+  void disconnect () override;
   //@}
 
 private:

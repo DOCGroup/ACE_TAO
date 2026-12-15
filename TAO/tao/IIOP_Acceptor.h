@@ -40,7 +40,7 @@ class TAO_Export TAO_IIOP_Acceptor : public TAO_Acceptor
 public:
   TAO_IIOP_Acceptor ();
 
-  ~TAO_IIOP_Acceptor ();
+  ~TAO_IIOP_Acceptor () override;
 
   /// @@ Helper method for the implementation repository, should go
   ///    away

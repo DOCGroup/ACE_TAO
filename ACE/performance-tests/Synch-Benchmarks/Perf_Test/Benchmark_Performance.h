@@ -27,9 +27,9 @@ class ACE_Svc_Export Benchmark_Performance : public Benchmark_Performance_Test_B
 public:
   // = Hooks inherited from ACE_Service_Object.
   virtual int svc () = 0;
-  virtual int init (int, ACE_TCHAR *[]);
-  virtual int info (ACE_TCHAR **, size_t) const;
-  virtual int fini ();
+  int init (int, ACE_TCHAR *[]) override;
+  int info (ACE_TCHAR **, size_t) const override;
+  int fini () override;
   static void *svc_run (Benchmark_Performance *bp);
 
   /// Sets or gets the flag that controls graceful test shutdown.

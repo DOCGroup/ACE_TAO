@@ -30,18 +30,18 @@ public:
   Broadcaster_i () = default;
 
   /// Destructor.
-  virtual ~Broadcaster_i () = default;
+  ~Broadcaster_i () override = default;
 
   /// Saves receiver references in a list.
-  virtual void add (Receiver_ptr receiver,
-                    char const *nickname);
+  void add (Receiver_ptr receiver,
+            char const *nickname) override;
 
   /// Removes receiver references from the list.
-  virtual void remove (Receiver_ptr receiver);
+  void remove (Receiver_ptr receiver) override;
 
   /// Called by Broadcaster clients to send messages.
-  virtual void say (Receiver_ptr receiver,
-                    char const *text);
+  void say (Receiver_ptr receiver,
+            char const *text) override;
 
 public:
   /// The ORB manager.

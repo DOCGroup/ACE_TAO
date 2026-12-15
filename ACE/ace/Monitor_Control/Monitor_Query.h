@@ -38,8 +38,8 @@ namespace ACE
       Monitor_Point_Auto_Query ();
 
       /// Override of ACE base class method.
-      virtual int handle_timeout (ACE_Time_Value const& current,
-                                  void const* monitor_query);
+      int handle_timeout (ACE_Time_Value const& current,
+                          void const* monitor_query) override;
     };
 
     /**

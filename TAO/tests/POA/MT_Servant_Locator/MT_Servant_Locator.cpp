@@ -20,7 +20,7 @@ class test_i :
 public:
   test_i (PortableServer::POA_ptr poa);
 
-  void method ();
+  void method () override;
 
   PortableServer::POA_var poa_;
 };
@@ -40,7 +40,7 @@ class Task : public ACE_Task_Base
 public:
   void object (test_ptr test);
 
-  int svc ();
+  int svc () override;
 
   test_var test_;
 
@@ -76,13 +76,13 @@ public:
   ::PortableServer::Servant preinvoke (PortableServer::ObjectId const &,
                                        PortableServer::POA_ptr,
                                        char const *,
-                                       PortableServer::ServantLocator::Cookie &);
+                                       PortableServer::ServantLocator::Cookie &) override;
 
   void postinvoke (PortableServer::ObjectId const &,
                    PortableServer::POA_ptr,
                    char const *,
                    PortableServer::ServantLocator::Cookie,
-                   PortableServer::Servant);
+                   PortableServer::Servant) override;
 
   test_i servant_;
 };

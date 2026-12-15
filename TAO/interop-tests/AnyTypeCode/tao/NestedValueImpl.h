@@ -8,8 +8,8 @@ class Demo_NestedValueImpl : public virtual OBV_Demo::NestedValue,
 {
 public:
   Demo_NestedValueImpl ();
-  ~Demo_NestedValueImpl ();
-  virtual CORBA::ValueBase* _copy_value ();
+  ~Demo_NestedValueImpl () override;
+  CORBA::ValueBase* _copy_value () override;
 };
 
 #endif

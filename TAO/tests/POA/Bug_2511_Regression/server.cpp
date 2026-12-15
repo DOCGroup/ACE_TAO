@@ -20,11 +20,11 @@ class test_i :
 public:
   test_i (PortableServer::POA_ptr poa);
 
-  void normal ();
+  void normal () override;
 
-  void exceptional ();
+  void exceptional () override;
 
-  void notexisting ();
+  void notexisting () override;
 
   PortableServer::POA_var poa_;
 };
@@ -61,13 +61,13 @@ public:
   ::PortableServer::Servant preinvoke (PortableServer::ObjectId const &,
                                        PortableServer::POA_ptr,
                                        char const *,
-                                       PortableServer::ServantLocator::Cookie &);
+                                       PortableServer::ServantLocator::Cookie &) override;
 
   void postinvoke (PortableServer::ObjectId const &,
                    PortableServer::POA_ptr,
                    char const *,
                    PortableServer::ServantLocator::Cookie,
-                   PortableServer::Servant);
+                   PortableServer::Servant) override;
 
   test_i servant_;
 };

@@ -34,9 +34,9 @@ public:
 
   // = The CosEventComm::PushConsumer methods
 
-  virtual void push (CORBA::Any const &event);
+  void push (CORBA::Any const &event) override;
 
-  virtual void disconnect_push_consumer ();
+  void disconnect_push_consumer () override;
   // The skeleton methods.
 
 private:

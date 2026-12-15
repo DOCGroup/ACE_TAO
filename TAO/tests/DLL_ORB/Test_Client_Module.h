@@ -32,13 +32,13 @@ class Test_Client_Module_Export Test_Client_Module : public ACE_Task_Base
 {
 public:
   /// Initializes object when dynamic linking occurs.
-  virtual int init (int argc, ACE_TCHAR *argv[]);
+  int init (int argc, ACE_TCHAR *argv[]) override;
 
   /// Terminates object when dynamic unlinking occurs.
-  virtual int fini ();
+  int fini () override;
 
   /// Run by a daemon thread to handle deferred processing.
-  virtual int svc ();
+  int svc () override;
 
 private:
   /// Reference to the ORB.

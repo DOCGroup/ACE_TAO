@@ -28,22 +28,22 @@ class Controller_impl;
 class Thermometer_impl : public virtual POA_CCS::Thermometer {
 public:
     // CORBA attributes
-    virtual CCS::ModelType  model();
-    virtual CCS::AssetType  asset_num();
-    virtual CCS::TempType   temperature();
-    virtual CCS::LocType    location();
-    virtual void            location(char const *loc);
-    virtual void            remove();
+    CCS::ModelType  model() override;
+    CCS::AssetType  asset_num() override;
+    CCS::TempType   temperature() override;
+    CCS::LocType    location() override;
+    void            location(char const *loc) override;
+    void            remove() override;
 
     // Constructor & destructor
     Thermometer_impl(CCS::AssetType anum);
-    virtual ~Thermometer_impl();
+    ~Thermometer_impl() override;
 
     static Controller_impl *    m_ctrl; // My controller
     CCS::AssetType const        m_anum; // My asset number
 
-    void _add_ref();
-    void _remove_ref();
+    void _add_ref() override;
+    void _remove_ref() override;
 
 private:
     // Helper functions
@@ -66,12 +66,12 @@ class Thermostat_impl :
     public virtual Thermometer_impl {
 public:
     // CORBA operations
-    virtual CCS::TempType   get_nominal();
-    virtual CCS::TempType   set_nominal(CCS::TempType new_temp);
+    CCS::TempType   get_nominal() override;
+    CCS::TempType   set_nominal(CCS::TempType new_temp) override;
 
     // Constructor and destructor
     Thermostat_impl(CCS::AssetType anum);
-    virtual ~Thermostat_impl();
+    ~Thermostat_impl() override;
 
 private:
     // Helper functions
@@ -86,23 +86,23 @@ private:
 class Controller_impl : public virtual POA_CCS::Controller {
 public:
     // CORBA operations
-    virtual CCS::Controller::ThermometerSeq* list();
-    virtual void find(CCS::Controller::SearchSeq & slist);
-    virtual void change(CCS::Controller::ThermostatSeq const & tlist,
-                        CORBA::Short                           delta);
+    CCS::Controller::ThermometerSeq* list() override;
+    void find(CCS::Controller::SearchSeq & slist) override;
+    void change(CCS::Controller::ThermostatSeq const & tlist,
+                CORBA::Short                           delta) override;
 
-    virtual CCS::Thermometer_ptr create_thermometer(CCS::AssetType anum,
-                                                    char const*    loc);
+    CCS::Thermometer_ptr create_thermometer(CCS::AssetType anum,
+                                            char const*    loc) override;
 
-    virtual CCS::Thermostat_ptr create_thermostat(CCS::AssetType anum,
-                                                  char const*    loc,
-                                                  CCS::TempType  temp);
+    CCS::Thermostat_ptr create_thermostat(CCS::AssetType anum,
+                                          char const*    loc,
+                                          CCS::TempType  temp) override;
 
     // Constructor and destructor
     Controller_impl(PortableServer::POA_ptr poa,
                     char const *            asset_file);
 
-    virtual ~Controller_impl();
+    ~Controller_impl() override;
 
     // Helper functions to allow access to the object map
     void                add_impl(CCS::AssetType anum);
@@ -160,22 +160,22 @@ class DeviceLocator_impl :
 public:
     DeviceLocator_impl(Controller_impl * ctrl);
 
-    virtual PortableServer::Servant
+    PortableServer::Servant
                 preinvoke(
                     PortableServer::ObjectId const & oid,
                     PortableServer::POA_ptr          /* poa */ ,
                     char const *                     operation,
                     void * &                         /* cookie */
-                );
+                ) override;
 
-    virtual void
+    void
                 postinvoke(
                     PortableServer::ObjectId const & /* oid */ ,
                     PortableServer::POA_ptr          /* poa */ ,
                     char const *                     /* operation */ ,
                     void *                           /* cookie */ ,
                     PortableServer::Servant          /* servant */
-                ) {}
+                ) override {}
 private:
     Controller_impl *                   m_ctrl;
 

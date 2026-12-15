@@ -31,13 +31,13 @@ public:
   Supplier_Input_Handler ();
 
   /// Destructor.
-  ~Supplier_Input_Handler ();
+  ~Supplier_Input_Handler () override;
 
   /// Initialization.
   int initialize (Notifier_Handler *);
 
   /// Frame input events and notify <Consumers>.
-  virtual int handle_input (ACE_HANDLE);
+  int handle_input (ACE_HANDLE) override;
 
   /// Close down the handler.
   int close ();

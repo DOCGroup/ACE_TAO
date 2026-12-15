@@ -46,12 +46,12 @@ public:
       return nullptr;
     }
 
-  virtual char const* _interface_repository_id () const;
+  char const* _interface_repository_id () const override;
 
 protected:
   /// Protected destructor to enforce proper memory management of this
   /// reference counted object.
-  ~TAO_RTScheduler_Manager () = default;
+  ~TAO_RTScheduler_Manager () override = default;
 
 private:
   TAO_RTScheduler_Manager (TAO_RTScheduler_Manager const &) = delete;

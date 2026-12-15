@@ -23,17 +23,17 @@ public:
                               ACE_QoS_Session *qos_session);
 
   /// Destructor.
-  ~Receiver_QoS_Event_Handler ();
+  ~Receiver_QoS_Event_Handler () override;
 
   /// Override this to return the handle of the Dgram_Mcast
   /// that we are using.
-  virtual ACE_HANDLE get_handle () const;
+  ACE_HANDLE get_handle () const override;
 
   /// Handles a READ event.
-  virtual int handle_input (ACE_HANDLE fd);
+  int handle_input (ACE_HANDLE fd) override;
 
   /// Handles a QoS event.
-  virtual int handle_qos (ACE_HANDLE fd);
+  int handle_qos (ACE_HANDLE fd) override;
 
 private:
   ACE_SOCK_Dgram_Mcast_QoS dgram_mcast_qos_;

@@ -183,14 +183,14 @@ public:
   {
   }
 
-  virtual void invoke_me()
+  void invoke_me() override
   {
     ACE_DEBUG ((LM_DEBUG, "invoke_me\n"));
   }
 
   //FUZZ: disable check_for_lack_ACE_OS
-  virtual void
-  shutdown ()
+  void
+  shutdown () override
   {
     ACE_DEBUG ((LM_DEBUG, "\nServer is shutting down.\n"));
     this->orb_->shutdown (false);
@@ -212,27 +212,27 @@ public:
   {
   }
 
-  virtual char*
-  name ()
+  char*
+  name () override
   {
     return string_dup ("ReplicaController");
   }
 
-  virtual void
-  destroy ()
+  void
+  destroy () override
   {
   }
 
 #if TAO_HAS_EXTENDED_FT_INTERCEPTORS == 1
-  virtual void
-  tao_ft_interception_point (ServerRequestInfo_ptr ri, OctetSeq_out)
+  void
+  tao_ft_interception_point (ServerRequestInfo_ptr ri, OctetSeq_out) override
   {
     getAndSetMySlot( ri, this->pi_current_, "tao_ft_interception_point", 0, 0);
   }
 #endif /*TAO_HAS_EXTENDED_FT_INTERCEPTORS*/
 
-  virtual void
-  receive_request_service_contexts (ServerRequestInfo_ptr ri)
+  void
+  receive_request_service_contexts (ServerRequestInfo_ptr ri) override
   {
 #if TAO_HAS_EXTENDED_FT_INTERCEPTORS == 1
     getAndSetMySlot( ri, this->pi_current_, "receive_request_service_contexts", 0, 61);
@@ -241,26 +241,26 @@ public:
 #endif /* TAO_HAS_EXTENDED_FT_INTERCEPTORS == 1 */
   }
 
-  virtual void
-  receive_request (ServerRequestInfo_ptr ri)
+  void
+  receive_request (ServerRequestInfo_ptr ri) override
   {
     getAndSetMySlot( ri, this->pi_current_, "receive_request", 62, 62);
   }
 
-  virtual void
-  send_reply (ServerRequestInfo_ptr ri)
+  void
+  send_reply (ServerRequestInfo_ptr ri) override
   {
     getAndSetMySlot( ri, this->pi_current_, "send_reply", 62, 62);
   }
 
-  virtual void
-  send_exception (ServerRequestInfo_ptr ri)
+  void
+  send_exception (ServerRequestInfo_ptr ri) override
   {
     getAndSetMySlot( ri, this->pi_current_, "send_exception", 62, 62);
   }
 
-  virtual void
-  send_other (ServerRequestInfo_ptr ri)
+  void
+  send_other (ServerRequestInfo_ptr ri) override
   {
     getAndSetMySlot( ri, this->pi_current_, "send_other", 62, 62);
   }
@@ -270,13 +270,13 @@ class ORB_Initializer : public virtual ORBInitializer,
                         public virtual ::CORBA::LocalObject
 {
 public:
-  virtual void
-  pre_init (ORBInitInfo_ptr)
+  void
+  pre_init (ORBInitInfo_ptr) override
   {
   }
 
-  virtual void
-  post_init (ORBInitInfo_ptr info)
+  void
+  post_init (ORBInitInfo_ptr info) override
   {
     CORBA::Object_var obj =
       info->resolve_initial_references ("PICurrent");

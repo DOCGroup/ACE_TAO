@@ -29,7 +29,7 @@ class RtEC_Based_CosEC : public CosEC_ServantBase
   RtEC_Based_CosEC ();
 
   /// Destructor.
-  virtual ~RtEC_Based_CosEC ();
+  ~RtEC_Based_CosEC () override;
 
   /// Parses the command line arguments.
   int parse_args (int argc, ACE_TCHAR *argv []);
@@ -50,14 +50,14 @@ protected:
   /// @name CosEC_ServantBase hooks
   /// @{
   /// Create a local rtec.
-  virtual POA_RtecEventChannelAdmin::EventChannel_ptr
-  create_rtec ();
+  POA_RtecEventChannelAdmin::EventChannel_ptr
+  create_rtec () override;
 
   /// Activates the rtec.
-  virtual void activate_rtec ();
+  void activate_rtec () override;
 
   /// Deactivates the rtec.
-  virtual void deactivate_rtec ();
+  void deactivate_rtec () override;
   /// @}
 
   /// initialize the ORB.

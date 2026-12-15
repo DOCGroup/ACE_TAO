@@ -30,11 +30,11 @@ public:
   // sender.
   int receive_frame (ACE_Message_Block *frame,
                      TAO_AV_frame_info *frame_info,
-                     ACE_Addr const &peer_address);
+                     ACE_Addr const &peer_address) override;
 
   // Called when the sender is done sending data and wants to close
   // down the connection.
-  int handle_destroy ();
+  int handle_destroy () override;
 
 private:
   /// Keeping a count of the incoming frames.
@@ -47,7 +47,7 @@ class Receiver_StreamEndPoint : public TAO_Server_StreamEndPoint
 public:
   // Create a receiver application callback.
   int get_callback (char const *flowname,
-                    TAO_AV_Callback *&callback);
+                    TAO_AV_Callback *&callback) override;
 
 private:
   Receiver_Callback callback_;

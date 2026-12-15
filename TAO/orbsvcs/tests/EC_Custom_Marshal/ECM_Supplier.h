@@ -22,7 +22,7 @@ class Test_Supplier : public ACE_Task<ACE_SYNCH>
 public:
   Test_Supplier (ECMS_Driver *driver);
 
-  int svc ();
+  int svc () override;
 
   /// Connect the supplier servant to the event channel.
   void connect (char const* name,

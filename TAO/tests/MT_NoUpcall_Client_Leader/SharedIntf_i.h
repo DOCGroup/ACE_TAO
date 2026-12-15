@@ -11,10 +11,10 @@ class  Test_Idl_SharedIntf_i : public virtual POA_Test_Idl::SharedIntf
 {
    public:
       Test_Idl_SharedIntf_i (CORBA::ORB_ptr orb);
-      virtual ~Test_Idl_SharedIntf_i ();
+      ~Test_Idl_SharedIntf_i () override;
 
-      virtual void ping ();
-      virtual void farewell ();
+      void ping () override;
+      void farewell () override;
   private:
       CORBA::ORB_ptr orb_;
 };

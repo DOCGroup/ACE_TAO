@@ -21,7 +21,7 @@ public:
   int successful_calls () const;
 
   /// Thread entry point
-  int svc ();
+  int svc () override;
 
 private:
   /// Run one iteration of the test

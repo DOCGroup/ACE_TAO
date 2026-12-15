@@ -12,9 +12,9 @@ public:
   test_i (CORBA::ORB_ptr orb);
 
   // = The skeleton methods
-  virtual void send_stuff (const char* string);
+  void send_stuff (const char* string) override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   CORBA::ORB_var orb_;

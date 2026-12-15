@@ -34,8 +34,8 @@ public:
   // = The RtecEventComm::PushConsumer methods
 
   /// The skeleton methods.
-  virtual void push (RtecEventComm::EventSet const& events);
-  virtual void disconnect_push_consumer ();
+  void push (RtecEventComm::EventSet const& events) override;
+  void disconnect_push_consumer () override;
 };
 
 #endif /* CONSUMER_H */

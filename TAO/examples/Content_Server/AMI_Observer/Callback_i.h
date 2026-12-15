@@ -43,8 +43,8 @@ public:
 
   /// This operation returns the next <chunk> of the file starting at
   /// <offset>.  If there are no more bindings, false is returned.
-  virtual void next_chunk (Web_Server::Chunk_Type const &chunk,
-                           CORBA::Boolean last_chunk);
+  void next_chunk (Web_Server::Chunk_Type const &chunk,
+                   CORBA::Boolean last_chunk) override;
 
   /// Set metadata associated with received data.
   void metadata (Web_Server::Metadata_Type const &metadata);
@@ -52,7 +52,7 @@ public:
 private:
   /// Destructor must be private to ensure that this object is
   /// allocated on the heap.
-  ~Callback_i ();
+  ~Callback_i () override;
 
   /// Returns one if the metadata was received, and zero otherwise.
   int metadata_received ();

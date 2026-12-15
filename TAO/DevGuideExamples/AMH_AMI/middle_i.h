@@ -13,8 +13,8 @@ class  Asynch_Middle_i : public virtual POA_AMH_Middle
 public:
   Asynch_Middle_i (PortableServer::POA_ptr poa, Inner_ptr inner);
 
-  virtual void get_the_answer (AMH_MiddleResponseHandler_ptr _tao_rh,
-                               char const * question);
+  void get_the_answer (AMH_MiddleResponseHandler_ptr _tao_rh,
+                       char const * question) override;
 
 private:
   PortableServer::POA_var poa_;
@@ -30,7 +30,7 @@ public:
   //Constructor
   Middle_i (Inner_ptr inner);
 
-  virtual char * get_the_answer (const char * question);
+  char * get_the_answer (const char * question) override;
 
 private:
   PortableServer::POA_var poa_;

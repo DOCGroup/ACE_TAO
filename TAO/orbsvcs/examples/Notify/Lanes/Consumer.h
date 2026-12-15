@@ -56,10 +56,10 @@ protected:
 
   // = Methods
   /// Destructor
-  virtual ~TAO_Notify_Lanes_Consumer ();
+  ~TAO_Notify_Lanes_Consumer () override;
 
   // = ServantBase operations
-  virtual PortableServer::POA_ptr _default_POA ();
+  PortableServer::POA_ptr _default_POA () override;
 
   /// Connect the Consumer to the EventChannel.
   /// Creates a new proxy supplier and connects to it.
@@ -72,15 +72,15 @@ protected:
   void deactivate ();
 
   // = NotifyPublish method
-  virtual void offer_change (
+  void offer_change (
         CosNotification::EventTypeSeq const & added,
-        CosNotification::EventTypeSeq const & removed);
+        CosNotification::EventTypeSeq const & removed) override;
 
   // = StructuredPushSupplier methods
-  virtual void push_structured_event (
-        CosNotification::StructuredEvent const & notification);
+  void push_structured_event (
+        CosNotification::StructuredEvent const & notification) override;
 
-  virtual void disconnect_structured_push_consumer ();
+  void disconnect_structured_push_consumer () override;
 };
 
 #include /**/ "ace/post.h"

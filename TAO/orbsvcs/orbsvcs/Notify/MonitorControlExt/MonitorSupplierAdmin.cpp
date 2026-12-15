@@ -21,7 +21,7 @@ public:
     id_ (id) {
   }
 
-  virtual bool execute (char const* command) {
+  bool execute (char const* command) override {
     if (std::strcmp (command, TAO_NS_CONTROL_REMOVE_SUPPLIERADMIN) == 0)
       {
         CosNotifyChannelAdmin::SupplierAdmin_var admin =

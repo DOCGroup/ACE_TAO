@@ -37,7 +37,7 @@ public:
    */
   Web_Server::Metadata_Type *register_callback
     (char const *pathname,
-     Web_Server::Callback_ptr client_callback);
+     Web_Server::Callback_ptr client_callback) override;
 
   /// Set the file modification date in the metadata structure.
   int modification_date (ACE_stat *file_status,
