@@ -116,7 +116,6 @@ private:
   ACEXML_Char *systemId_;
 };
 
-
 #include /**/ "ace/post.h"
 
 #endif /* _ACEXML_INPUTSOURCE_H_ */

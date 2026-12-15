@@ -68,5 +68,4 @@ private:
   int stop_;
 };
 
-
 #endif /* TAO_PERF_RTEC_SEND_TASK_H */

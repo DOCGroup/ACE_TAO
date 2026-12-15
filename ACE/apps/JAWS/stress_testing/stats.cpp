@@ -75,4 +75,3 @@ void Stats::i_am_done(int id) {
   init_fini_[(2*id)+1].timestamp = ACE_OS::gettimeofday();
 }
 
-

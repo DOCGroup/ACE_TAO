@@ -123,7 +123,6 @@ public:
    */
   void setErrorHandler (ACEXML_ErrorHandler *handler) override;
 
-
 protected:
   /// Parse XML Prolog.
   void parse_xml_prolog ();

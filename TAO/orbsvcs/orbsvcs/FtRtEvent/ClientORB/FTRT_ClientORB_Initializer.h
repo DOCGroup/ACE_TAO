@@ -53,7 +53,6 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 #pragma warning(pop)
 #endif /* _MSC_VER */
 
-
 #include /**/ "ace/post.h"
 
 #endif /* FTRT_CLIENTORB_INITIALIZER_H */

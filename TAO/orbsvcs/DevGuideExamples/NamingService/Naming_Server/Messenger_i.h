@@ -31,5 +31,4 @@ CORBA::Boolean send_message (
   ) override;
 };
 
-
 #endif /* MESSENGERI_H_  */

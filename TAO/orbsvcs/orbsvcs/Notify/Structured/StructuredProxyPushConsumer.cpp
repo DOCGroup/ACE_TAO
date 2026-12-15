@@ -130,5 +130,4 @@ TAO_Notify_StructuredProxyPushConsumer::configure(
   // This virtual method was added to support Notification MC
 }
 
-
 TAO_END_VERSIONED_NAMESPACE_DECL

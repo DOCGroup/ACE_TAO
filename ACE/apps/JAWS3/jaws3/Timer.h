@@ -83,5 +83,4 @@ private:
   JAWS_Timer_Impl *impl_;
 };
 
-
 #endif /* JAWS_TIMER_H */

@@ -214,7 +214,6 @@ struct Stock_Publisher
   Stock::StockNames_var sn_;
 };
 
-
 void
 StockDistributor_i::operator () (std::vector <std::string> &stocks)
 {
@@ -368,7 +367,6 @@ StockDistributorHome_i::create ()
 
   return Stock::StockDistributor::_narrow (obj.in ());
 }
-
 
 int
 StockDistributorHome_i::handle_signal (int,

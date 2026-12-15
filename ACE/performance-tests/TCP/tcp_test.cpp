@@ -255,7 +255,6 @@ Client::run ()
                                          test_end - test_start,
                                          latency.samples_count ());
 
-
   return 0;
 }
 

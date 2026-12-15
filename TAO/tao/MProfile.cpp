@@ -358,5 +358,4 @@ TAO_MProfile::give_shared_profile (TAO_Profile *pfile)
   return this->give_profile(pfile, 0);
 }
 
-
 TAO_END_VERSIONED_NAMESPACE_DECL

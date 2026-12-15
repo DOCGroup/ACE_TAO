@@ -491,7 +491,6 @@ private:
   static ACE_Criticality_Scheduler_Strategy *instance_;
 };
 
-
 TAO_END_VERSIONED_NAMESPACE_DECL
 
 #include /**/ "ace/post.h"

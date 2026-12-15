@@ -1470,7 +1470,6 @@ ACE_WFMO_Reactor::mask_ops_i (ACE_HANDLE io_handle,
     return -1;
 }
 
-
 int
 ACE_WFMO_Reactor_Handler_Repository::modify_network_events_i (ACE_HANDLE io_handle,
                                                               ACE_Reactor_Mask new_masks,
@@ -2173,7 +2172,6 @@ ACE_WFMO_Reactor::upcall (ACE_Event_Handler *event_handler,
   events.lNetworkEvents = actual_events;
   return problems;
 }
-
 
 int
 ACE_WFMO_Reactor::update_state ()

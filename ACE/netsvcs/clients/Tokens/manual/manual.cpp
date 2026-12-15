@@ -153,7 +153,6 @@ STDIN_Token::open (int argc, char *argv[])
 
 #endif /* ACE_WIN32 */
 
-
   this->display_menu ();
 
 #if defined (ACE_WIN32)

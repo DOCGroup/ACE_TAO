@@ -65,7 +65,6 @@ private:
   Cache_Heap_Item **heap_;
 };
 
-
 template <class EXT_ID, class FACT, class H_FN, class E_FN>
 class JAWS_Cache_Heap_Item
 {

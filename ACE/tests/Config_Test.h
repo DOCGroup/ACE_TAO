@@ -34,7 +34,6 @@ public:
   //  8. Clean-up
   int testRegFormat ();
 
-
 private:
   // change a value for value change test
   int change_one (ACE_Configuration &l, u_int a = 101);

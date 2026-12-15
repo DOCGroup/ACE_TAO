@@ -39,5 +39,4 @@ public:
 
 ACE_SVC_FACTORY_DECLARE (JAWS_HTTP_Acceptor)
 
-
 #endif /* JAWS_HTTP_SERVICE_HANDLER_H */

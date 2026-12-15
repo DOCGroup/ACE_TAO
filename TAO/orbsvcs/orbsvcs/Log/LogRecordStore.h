@@ -208,7 +208,6 @@ public:
 protected:
   TAO_LogRecordStore ();
 
-
 private:
   TAO_LogRecordStore (TAO_LogRecordStore const &) = delete;
   TAO_LogRecordStore (TAO_LogRecordStore &&) = delete;

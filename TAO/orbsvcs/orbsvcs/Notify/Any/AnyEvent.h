@@ -19,7 +19,6 @@
 
 #include "orbsvcs/CosNotificationC.h"
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_Notify_Consumer;

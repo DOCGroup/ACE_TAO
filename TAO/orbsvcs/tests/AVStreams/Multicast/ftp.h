@@ -61,7 +61,6 @@ private:
   // pointer to command handler object
 };
 
-
 class Client
 {
 public:

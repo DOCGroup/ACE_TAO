@@ -51,7 +51,6 @@ private:
   bool initialized_ {};
 };
 
-
 ACE_STATIC_SVC_DECLARE_EXPORT (TAO_CSD_FW, TAO_CSD_Framework_Loader)
 ACE_FACTORY_DECLARE (TAO_CSD_FW, TAO_CSD_Framework_Loader)
 

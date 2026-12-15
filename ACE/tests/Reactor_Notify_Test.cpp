@@ -101,7 +101,6 @@ run_quiet_notify_test ()
   return t.result ();
 }
 
-
 class Supplier_Task : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
@@ -519,7 +518,6 @@ run_notify_purge_test ()
   status = r->handle_events (t);  // Should be nothing to do, and time out
   return status < 0 ? 1 : 0;     // Return 0 for all ok, else error
 }
-
 
 int
 run_main (int, ACE_TCHAR *[])

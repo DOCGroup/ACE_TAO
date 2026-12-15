@@ -100,7 +100,6 @@ FOO_IORInterceptor::components_established (
   component.tag = 0;
   component.component_data.length (1);
 
-
   try
     {
       // Add the tagged component to all profiles.

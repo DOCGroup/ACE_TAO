@@ -45,7 +45,6 @@ static int
 TAO_Requires_OC_Endpoint_Selector_Loader =
   TAO_OC_Endpoint_Selector_Loader::init ();
 
-
 TAO_END_VERSIONED_NAMESPACE_DECL
 
 #include /**/ "ace/post.h"

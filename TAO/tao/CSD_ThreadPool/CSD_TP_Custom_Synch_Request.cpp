@@ -16,7 +16,6 @@ TAO::CSD::TP_Custom_Synch_Request::dispatch_i()
   this->synch_helper_.dispatched();
 }
 
-
 void
 TAO::CSD::TP_Custom_Synch_Request::cancel_i()
 {

@@ -29,7 +29,6 @@ private:
   // The orb
 };
 
-
 static int
 parse_args (int argc, ACE_TCHAR **argv)
 {
@@ -59,7 +58,6 @@ parse_args (int argc, ACE_TCHAR **argv)
   // Indicates successful parsing of command line.
   return 0;
 }
-
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])

@@ -1,4 +1,3 @@
-
 #include "orbsvcs/CosNotificationC.h"
 #include "orbsvcs/NotifyExtC.h"
 #include "orbsvcs/Notify/Notify_EventChannelFactory_i.h"

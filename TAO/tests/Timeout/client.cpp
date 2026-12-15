@@ -80,7 +80,6 @@ send_echo (TO_TYPE ctype, CORBA::ORB_ptr orb,
     }
 }
 
-
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
@@ -180,10 +179,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           policy_list[0]->destroy ();
 
-
-
-
-
           ACE_DEBUG ((LM_DEBUG,
                       "client(%P) Set the thread policies\n"));
 
@@ -198,10 +193,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           send_echo (thread1, orb.in (), server.in (), t);
 
           policy_list[0]->destroy ();
-
-
-
-
 
           ACE_DEBUG ((LM_DEBUG,
                       "client(%P) Use the object policies\n"));

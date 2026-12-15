@@ -41,7 +41,6 @@ Test_Multdim_Array::dii_req_invoke (CORBA::Request *req)
 
   req->invoke ();
 
-
   Param_Test::Multdim_Array_forany forany;
   req->return_value () >>= forany;
   Param_Test::Multdim_Array_copy (this->ret_, forany.in ());

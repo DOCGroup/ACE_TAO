@@ -134,7 +134,6 @@ private:
   ACE_SYNCH_RW_MUTEX lock_;
 };
 
-
 template <class KEY, class DATA, class CACHE_MANAGER>
 class JAWS_Cache_Proxy
 {

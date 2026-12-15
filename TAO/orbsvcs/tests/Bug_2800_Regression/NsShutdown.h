@@ -1,4 +1,3 @@
-
 #ifndef SHUTDOWN_H
 #define SHUTDOWN_H
 #include /**/ "ace/pre.h"

@@ -495,7 +495,6 @@ TAO_ExtValueDef_i::describe_ext_value_i (
                                  attr_key,
                                  "get_excepts");
 
-
           this->fill_exceptions (fv_desc->attributes[i].put_exceptions,
                                  attr_key,
                                  "put_excepts");

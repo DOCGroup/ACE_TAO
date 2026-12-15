@@ -34,14 +34,12 @@ Foo_i::op2(CORBA::Long value)
   this->value_ = value;
 }
 
-
 CORBA::Long
 Foo_i::op3()
 {
   ++this->count_op3_;
   return this->value_;
 }
-
 
 void
 Foo_i::op4(CORBA::Long value)
@@ -60,7 +58,6 @@ Foo_i::op4(CORBA::Long value)
   // ACE_OS::sleep (ACE_Time_Value (0, 10000));
 }
 
-
 void
 Foo_i::op5()
 {
@@ -70,7 +67,6 @@ Foo_i::op5()
   ACE_DEBUG((LM_DEBUG, "(%P|%t) Foo_i::op5() - Counter is now %d.\n", newcount));
   ACE_DEBUG((LM_DEBUG, "(%P|%t) Foo_i::op5() - EXIT - Raise a FooException.\n"));
 }
-
 
 CORBA::Boolean
 Foo_i::op6 (
@@ -85,7 +81,6 @@ Foo_i::op6 (
   return 1;
 }
 
-
 void
 Foo_i::test_unbounded_string_arg (
   char const * message
@@ -96,7 +91,6 @@ Foo_i::test_unbounded_string_arg (
                        message));
 }
 
-
 void
 Foo_i::test_bounded_string_arg (
   char const * message
@@ -106,7 +100,6 @@ Foo_i::test_bounded_string_arg (
                        ACE_TEXT("got bounded string %s\n"),
                        message));
 }
-
 
 void
 Foo_i::test_fixed_array_arg (
@@ -121,7 +114,6 @@ Foo_i::test_fixed_array_arg (
     }
 }
 
-
 void
 Foo_i::test_bounded_var_size_arg (
   ::Bounded_Var_Size const & message
@@ -132,7 +124,6 @@ Foo_i::test_bounded_var_size_arg (
                        message.get_buffer ()));
 }
 
-
 void
 Foo_i::test_unbounded_var_size_arg (
   ::Unbounded_Var_Size const & message
@@ -142,7 +133,6 @@ Foo_i::test_unbounded_var_size_arg (
                        ACE_TEXT("got var array chars %s\n"),
                        message.get_buffer ()));
 }
-
 
 void
 Foo_i::test_fixed_size_arg (
@@ -177,7 +167,6 @@ Foo_i::test_var_array_arg (
                        ACE_TEXT(" %s\n"), messages[2].in ()));
 }
 
-
 void
 Foo_i::test_special_basic_arg (
   ::CORBA::Boolean value
@@ -186,7 +175,6 @@ Foo_i::test_special_basic_arg (
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_special_basic_arg ")
                        ACE_TEXT(" got special basic arg: %d\n"), value));
 }
-
 
 void
 Foo_i::test_objref_arg (
@@ -197,7 +185,6 @@ Foo_i::test_objref_arg (
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_objref_arg ")
                        ACE_TEXT(" got callback object.\n")));
 }
-
 
 void
 Foo_i::callback_object (

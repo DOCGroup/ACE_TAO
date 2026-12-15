@@ -79,7 +79,6 @@ create_test_i (CORBA::ORB_ptr orb,
   return servant;
 }
 
-
 extern "C" GENERIC_SERVANT_Export PortableServer::Servant supply_servant (const PortableServer::ObjectId &oid,
                                                                           PortableServer::POA_ptr poa,
                                                                           CORBA::ORB_ptr orb);

@@ -117,7 +117,6 @@ ACE_Token_Collection::acquire (ACE_TCHAR const *token_name,
   return temp->acquire (notify, sleep_hook, options);
 }
 
-
 int
 ACE_Token_Collection::tryacquire (ACE_TCHAR const *token_name,
                                   void (*sleep_hook)(void *))

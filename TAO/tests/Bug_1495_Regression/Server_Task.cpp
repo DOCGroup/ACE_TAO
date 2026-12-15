@@ -24,7 +24,6 @@ Server_Task::Server_Task (ACE_TCHAR const *output,
 {
 }
 
-
 int
 Server_Task::svc ()
 {
@@ -106,5 +105,4 @@ Server_Task::svc ()
 
   return 0;
 }
-
 

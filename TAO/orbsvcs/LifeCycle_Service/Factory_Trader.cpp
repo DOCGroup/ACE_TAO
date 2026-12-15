@@ -99,7 +99,6 @@ Factory_Trader::add_type ()
   // @@ ACE_CHECK
 }
 
-
 void
 Factory_Trader::_cxx_export (char const * name,
                              char const * location,
@@ -140,7 +139,6 @@ Factory_Trader::_cxx_export (char const * name,
     }
   // @@ ACE_CHECK*
 }
-
 
 CORBA::Object_ptr
 Factory_Trader::query (char const * constraint)

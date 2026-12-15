@@ -178,7 +178,6 @@ Sender::fill_qos (AVStreams::streamQoS &qos)
   qos [0].QoSParams [0].property_value <<= (CORBA::Long) 63;
 #endif
 
-
 }
 
 // Method to get the object reference of the receiver

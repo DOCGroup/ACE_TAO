@@ -19,7 +19,6 @@ AddrServer::get_addr (RtecEventComm::EventHeader const&,
   addr.port   = this->addr_.get_port_number ();
 }
 
-
 void
 AddrServer::get_address (RtecEventComm::EventHeader const& ,
                          RtecUDPAdmin::UDP_Address_out addr)

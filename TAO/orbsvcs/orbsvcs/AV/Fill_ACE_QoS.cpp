@@ -35,7 +35,6 @@ Fill_ACE_QoS::fill_simplex_receiver_qos (ACE_QoS &ace_qos,
   return 0;
 }
 
-
 int
 Fill_ACE_QoS::fill_simplex_sender_qos (ACE_QoS &ace_qos,
                                        ACE_Flow_Spec *sender_flow_spec)

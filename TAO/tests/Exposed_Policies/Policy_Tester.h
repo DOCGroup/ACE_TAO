@@ -47,5 +47,4 @@ private:
   RT_Properties *rt_poa_properties_ {};
 };
 
-
 #endif /* POLICY_TESTER_H_ */

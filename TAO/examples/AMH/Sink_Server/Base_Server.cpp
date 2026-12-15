@@ -163,7 +163,6 @@ Base_Server::register_servant (AMH_Servant *servant)
     }
 }
 
-
 void
 Base_Server::run_event_loop ()
 {

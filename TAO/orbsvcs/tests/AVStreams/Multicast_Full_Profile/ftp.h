@@ -42,7 +42,6 @@ protected:
   TAO_AV_Protocol_Object *protocol_object_;
 };
 
-
 using ENDPOINT_STRATEGY = TAO_AV_Endpoint_Reactive_Strategy_A<TAO_StreamEndPoint_A, TAO_VDev, AV_Null_MediaCtrl>;
 
 using FTP_Client_FDev = TAO_FDev<FTP_Client_Producer, TAO_FlowConsumer>;

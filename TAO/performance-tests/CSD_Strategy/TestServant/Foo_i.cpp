@@ -20,14 +20,12 @@ Foo_i::op1()
   this->op_count_[0]++;
 }
 
-
 void
 Foo_i::op2(CORBA::Long value)
 {
   ACE_UNUSED_ARG(value);
   this->op_count_[1]++;
 }
-
 
 CORBA::Long
 Foo_i::op3(CORBA::Long value)
@@ -36,14 +34,12 @@ Foo_i::op3(CORBA::Long value)
   return value;
 }
 
-
 void
 Foo_i::op4(CORBA::Long value)
 {
   ACE_UNUSED_ARG(value);
   this->op_count_[3]++;
 }
-
 
 void
 Foo_i::op5()
@@ -52,13 +48,11 @@ Foo_i::op5()
   throw FooException();
 }
 
-
 void
 Foo_i::done()
 {
   TheAppShutdown->client_done();
 }
-
 
 void
 Foo_i::gather_stats(Foo_Statistics& stats)

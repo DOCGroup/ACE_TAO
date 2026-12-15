@@ -1,4 +1,3 @@
-
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Naming/FaultTolerant/FT_Storable_Naming_Context.h"
 #include "orbsvcs/Naming/FaultTolerant/FT_Storable_Naming_Context_Factory.h"
@@ -112,7 +111,6 @@ TAO_FT_Storable_Naming_Context::stale (bool is_stale)
 {
   this->stale_ = is_stale;
 }
-
 
 bool
 TAO_FT_Storable_Naming_Context::stale ()

@@ -7,7 +7,6 @@
 #pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-
 class  Test_Dummy_i
   : public virtual POA_Test::Dummy
 {
@@ -31,7 +30,6 @@ public:
 
   void shutdown () override;
 };
-
 
 #endif /* IMR_RECONNECTSERVER_H  */
 

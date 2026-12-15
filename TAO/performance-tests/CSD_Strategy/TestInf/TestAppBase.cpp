@@ -15,7 +15,6 @@ TestAppBase::name() const
   return this->name_.c_str();
 }
 
-
 int
 TestAppBase::run(int argc, ACE_TCHAR* argv[])
 {

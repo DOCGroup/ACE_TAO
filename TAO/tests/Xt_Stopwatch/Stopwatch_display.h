@@ -34,6 +34,5 @@ private:
   Widget label_;
 };
 
-
 #include /**/ "ace/post.h"
 #endif /* STOPWATCH_H */

@@ -91,7 +91,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           result = 1;
         }
 
-
       tmp =
         orb2->string_to_object (ior);
 
@@ -115,7 +114,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ACE_DEBUG ((LM_ERROR, "Error - REGRESSION - extended format service context not transmitted\n"));
           result = 1;
         }
-
 
       hello->shutdown ();
 

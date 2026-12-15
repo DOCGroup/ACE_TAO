@@ -1,6 +1,5 @@
 #include "Supplier.h"
 
-
 #include "tao/ORB_Core.h"
 
 TAO_Notify_Lanes_Supplier::TAO_Notify_Lanes_Supplier  (TAO_Notify_ORB_Objects& orb_objects)

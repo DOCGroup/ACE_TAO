@@ -7,7 +7,6 @@
 
 #include "testC.h"
 
-
 #include "tao/XtResource/XtResource_Loader.h"
 class Control;
 

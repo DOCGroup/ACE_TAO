@@ -551,7 +551,6 @@ TAO_Stub::marshal (TAO_OutputCDR &cdr)
                   this));
     }
 
-
       ACE_ASSERT(this->forward_profiles_ !=nullptr);
 
       // paranoid - in case of FT the basic_profiles_ would do, too,

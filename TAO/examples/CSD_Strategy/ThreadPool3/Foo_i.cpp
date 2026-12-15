@@ -13,12 +13,10 @@ Foo_i::~Foo_i()
 {
 }
 
-
 void
 Foo_i::op1()
 {
 }
-
 
 void
 Foo_i::op2(CORBA::Long value)
@@ -26,13 +24,11 @@ Foo_i::op2(CORBA::Long value)
   this->value_ = value;
 }
 
-
 CORBA::Long
 Foo_i::op3()
 {
   return this->value_;
 }
-
 
 void
 Foo_i::op4(CORBA::Long value)
@@ -40,13 +36,11 @@ Foo_i::op4(CORBA::Long value)
   this->value_ = value;
 }
 
-
 void
 Foo_i::op5()
 {
   throw FooException();
 }
-
 
 void
 Foo_i::done()

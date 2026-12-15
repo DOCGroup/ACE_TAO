@@ -282,7 +282,6 @@ MonitorTestInterface_i::stat_dump (const char * statName)
     }
 }
 
-
 void
 MonitorTestInterface_i::finished (MonitorTestInterface::Which proc)
 {

@@ -103,7 +103,6 @@ namespace Kokyu
     int base_thread_creation_flags_;
   };
 
-
   struct Kokyu_Export QoSDescriptor
   {
     Priority_t preemption_priority_;

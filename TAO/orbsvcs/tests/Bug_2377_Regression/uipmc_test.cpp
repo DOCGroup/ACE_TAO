@@ -1,4 +1,3 @@
-
 #include "ace/Task.h"
 #include "ace/Mutex.h"
 #include "Hello_Impl.h"
@@ -62,7 +61,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 class ORBThread
   : public ACE_Task_Base
 {
@@ -95,7 +93,6 @@ private:
   CORBA::ORB_var orb_;
   ACE_Manual_Event& me_;
 };
-
 
 class ClientThread
   : public ACE_Task_Base
@@ -148,7 +145,6 @@ private:
   int call_count_;
   int count_;
 };
-
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])

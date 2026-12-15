@@ -87,5 +87,4 @@ private:
   ACE_Unbounded_Queue<Command *> url_queue_;
 };
 
-
 #endif /* _COMMAND_PROCESSOR_H */

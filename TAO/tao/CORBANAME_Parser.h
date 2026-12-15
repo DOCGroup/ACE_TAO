@@ -51,7 +51,6 @@ ACE_FACTORY_DECLARE (TAO, TAO_CORBANAME_Parser)
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 
-
 #endif /* TAO_HAS_CORBANAME_PARSER == 1 */
 
 #include /**/ "ace/post.h"

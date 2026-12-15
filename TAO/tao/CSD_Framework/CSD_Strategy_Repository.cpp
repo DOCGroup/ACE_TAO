@@ -35,7 +35,6 @@ TAO_CSD_Strategy_Repository::find (ACE_CString const &name)
   return CSD_Framework::Strategy::_nil();
 }
 
-
 int
 TAO_CSD_Strategy_Repository::add_strategy (ACE_CString const &name,
                                            CSD_Framework::Strategy_ptr strat)

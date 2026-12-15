@@ -8,7 +8,6 @@
 #include "orbsvcs/Naming/Bindings_Iterator_T.h"
 #include "ace/OS_NS_stdio.h"
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 int

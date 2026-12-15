@@ -53,4 +53,3 @@ CORBA::Boolean Messenger_i::send_message (
   return true;
 }
 
-

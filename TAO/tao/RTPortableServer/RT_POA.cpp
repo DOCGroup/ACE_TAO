@@ -495,7 +495,6 @@ TAO_RT_POA::destroy (CORBA::Boolean etherealize_objects,
   this->TAO_Regular_POA::destroy (etherealize_objects, wait_for_completion);
 }
 
-
 #if (TAO_HAS_MINIMUM_POA == 0) && !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO)
 
 PortableServer::ThreadPolicy_ptr
@@ -545,7 +544,6 @@ TAO_RT_POA::create_servant_retention_policy (
 {
   return this->TAO_Regular_POA::create_servant_retention_policy (value);
 }
-
 
 PortableServer::RequestProcessingPolicy_ptr
 TAO_RT_POA::create_request_processing_policy (

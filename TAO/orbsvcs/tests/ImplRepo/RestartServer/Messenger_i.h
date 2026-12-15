@@ -35,5 +35,4 @@ private:
   Terminator& terminator_;
 };
 
-
 #endif /* MESSENGERI_H_  */

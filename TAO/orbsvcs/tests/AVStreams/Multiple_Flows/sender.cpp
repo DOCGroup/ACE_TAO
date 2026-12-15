@@ -10,7 +10,6 @@
 // contains references to static TypeCodes.
 using SENDER = ACE_Unmanaged_Singleton<Sender, ACE_Null_Mutex>;
 
-
 int
 Sender_StreamEndPoint::get_callback (char const *,
                                      TAO_AV_Callback *&callback)
@@ -326,7 +325,6 @@ Sender::pace_data ()
                                    "Sender::pace_data send\n"),
                                   -1);
             }
-
 
           ACE_DEBUG ((LM_DEBUG,
                       "Sender::pace_data frame %d was sent successfully\n",

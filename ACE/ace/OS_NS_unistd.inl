@@ -49,7 +49,6 @@ ACE_OS::access (char const *path, int amode)
 #endif /* ACE_LACKS_ACCESS */
 }
 
-
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE int
 ACE_OS::access (const wchar_t *path, int amode)

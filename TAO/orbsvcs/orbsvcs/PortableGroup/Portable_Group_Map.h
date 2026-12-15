@@ -85,7 +85,6 @@ public:
   void add_groupid_objectkey_pair (PortableGroup::TagGroupTaggedComponent *group_id,
                                    TAO::ObjectKey const &key);
 
-
   /// Remove a GroupId->ObjectKey mapping from the map.
   void remove_groupid_objectkey_pair (PortableGroup::TagGroupTaggedComponent const* group_id,
                                       TAO::ObjectKey const &key);

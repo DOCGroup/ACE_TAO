@@ -136,7 +136,6 @@ Distributer::parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 int
 Distributer::init (int argc, ACE_TCHAR *argv[])
 {

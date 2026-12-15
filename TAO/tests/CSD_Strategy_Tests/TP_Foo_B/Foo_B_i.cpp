@@ -19,14 +19,12 @@ Foo_B_i::op1()
   this->op_count_[0] ++;
 }
 
-
 void
 Foo_B_i::op2(CORBA::Long value)
 {
   this->op_count_[1] ++;
   this->in_long_[1].push_back (value);
 }
-
 
 CORBA::Long
 Foo_B_i::op3(CORBA::Long value)
@@ -36,7 +34,6 @@ Foo_B_i::op3(CORBA::Long value)
   return value;
 }
 
-
 void
 Foo_B_i::op4(CORBA::Long value)
 {
@@ -44,14 +41,12 @@ Foo_B_i::op4(CORBA::Long value)
   this->in_long_[3].push_back (value);
 }
 
-
 void
 Foo_B_i::op5()
 {
   this->op_count_[4] ++;
   throw FooException();
 }
-
 
 CORBA::Boolean
 Foo_B_i::op6(TimeOfDay const& t,
@@ -65,7 +60,6 @@ Foo_B_i::op6(TimeOfDay const& t,
 
   return 1;
 }
-
 
 void
 Foo_B_i::op7(Callback_ptr cb)
@@ -85,7 +79,6 @@ Foo_B_i::op7(Callback_ptr cb)
     }
 }
 
-
 void
 Foo_B_i::test_unbounded_string_arg(char const* message)
 {
@@ -96,7 +89,6 @@ Foo_B_i::test_unbounded_string_arg(char const* message)
   this->in_string_[7].push_back (message);
 }
 
-
 void
 Foo_B_i::test_bounded_string_arg(char const* message)
 {
@@ -106,7 +98,6 @@ Foo_B_i::test_bounded_string_arg(char const* message)
   //                     message));
   this->in_string_[8].push_back (message);
 }
-
 
 void
 Foo_B_i::test_fixed_array_arg(const Fixed_Array message)
@@ -129,10 +120,8 @@ Foo_B_i::test_fixed_array_arg(const Fixed_Array message)
         }
     }
 
-
   this->in_long_[9].push_back (message[0]);
 }
-
 
 void
 Foo_B_i::test_bounded_var_size_arg(Bounded_Var_Size const& message)
@@ -144,7 +133,6 @@ Foo_B_i::test_bounded_var_size_arg(Bounded_Var_Size const& message)
   this->in_string_[10].push_back (message.get_buffer ());
 }
 
-
 void
 Foo_B_i::test_unbounded_var_size_arg(Unbounded_Var_Size const& message)
 {
@@ -154,7 +142,6 @@ Foo_B_i::test_unbounded_var_size_arg(Unbounded_Var_Size const& message)
   //                     message.get_buffer ()));
   this->in_string_[11].push_back (message.get_buffer ());
 }
-
 
 void
 Foo_B_i::test_fixed_size_arg(TimeOfDay const& t)
@@ -166,7 +153,6 @@ Foo_B_i::test_fixed_size_arg(TimeOfDay const& t)
   //                     ACE_TEXT("got timeofday %d:%d:%d\n"),
   //                     t.hour, t.minute, t.second));
 }
-
 
 void
 Foo_B_i::test_var_array_arg(const Var_Array messages)
@@ -209,7 +195,6 @@ Foo_B_i::test_var_array_arg(const Var_Array messages)
   this->in_string_[13].push_back (messages[0].in ());
 }
 
-
 void
 Foo_B_i::test_special_basic_arg(CORBA::Boolean value,
                                 CORBA::Long client_id)
@@ -228,7 +213,6 @@ Foo_B_i::test_special_basic_arg(CORBA::Boolean value,
     }
 }
 
-
 void
 Foo_B_i::test_objref_arg(Callback_ptr cb)
 {
@@ -238,13 +222,11 @@ Foo_B_i::test_objref_arg(Callback_ptr cb)
   //                     ACE_TEXT(" got callback object.\n")));
 }
 
-
 void
 Foo_B_i::done()
 {
   TheAppShutdown->client_done();
 }
-
 
 void
 Foo_B_i::gather_stats (Foo_B_Statistics& stats)

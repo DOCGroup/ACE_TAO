@@ -17,7 +17,6 @@
 #include "orbsvcs/CosNotificationC.h"
 #include "orbsvcs/Notify/Topology_Object.h"
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /**

@@ -86,7 +86,6 @@ ClientApp::run (int argc, ACE_TCHAR* argv[])
   return 0;
 }
 
-
 int
 ClientApp::parse_args(int argc, ACE_TCHAR* argv[])
 {
@@ -116,7 +115,6 @@ ClientApp::parse_args(int argc, ACE_TCHAR* argv[])
 
   return 0;
 }
-
 
 void
 ClientApp::usage_statement()

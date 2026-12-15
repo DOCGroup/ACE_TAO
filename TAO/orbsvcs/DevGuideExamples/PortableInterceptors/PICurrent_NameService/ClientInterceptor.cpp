@@ -43,7 +43,6 @@ ClientInterceptor::send_poll (
   std::cout << "Calling send_poll()." << std::endl;
 }
 
-
 void
 ClientInterceptor::send_request (
                                  PortableInterceptor::ClientRequestInfo_ptr ri)
@@ -108,5 +107,3 @@ ClientInterceptor::receive_exception (
   ACE_UNUSED_ARG(ri);
   std::cout << "Calling receive_exception()." << std::endl;
 }
-
-

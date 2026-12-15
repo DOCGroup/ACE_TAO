@@ -139,7 +139,6 @@ namespace TAO
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 
-
 #ifdef __ACE_INLINE__
 # include "tao/AnyTypeCode/Union_TypeCode.inl"
 #endif  /* __ACE_INLINE__ */

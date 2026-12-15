@@ -139,7 +139,6 @@ int TAO::FT_ReplicationManager::init (CORBA::ORB_ptr orb)
     ));
   }
 
-
   this->orb_ = CORBA::ORB::_duplicate (orb);
 
   // Get the RootPOA.
@@ -303,7 +302,6 @@ int TAO::FT_ReplicationManager::init (CORBA::ORB_ptr orb)
   value << interval;
   this->properties_support_.set_default_property (FT::FT_CHECKPOINT_INTERVAL, value);
 #endif
-
 
   return result;
 }

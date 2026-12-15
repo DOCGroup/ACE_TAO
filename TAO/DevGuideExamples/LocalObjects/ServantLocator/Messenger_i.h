@@ -39,5 +39,4 @@ public:
     char *& message) override;
 };
 
-
 #endif /* MESSENGERI_H_  */

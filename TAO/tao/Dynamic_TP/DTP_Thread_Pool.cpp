@@ -410,7 +410,6 @@ TAO_DTP_Thread_Pool::shutting_down ()
   this->shutdown_ = true;
 }
 
-
 void
 TAO_DTP_Thread_Pool::wait ()
 {
@@ -441,7 +440,6 @@ TAO_DTP_Thread_Pool_Manager::~TAO_DTP_Thread_Pool_Manager ()
        ++iterator)
     delete (*iterator).int_id_;
 }
-
 
 void
 TAO_DTP_Thread_Pool_Manager::wait ()

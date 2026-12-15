@@ -171,7 +171,6 @@ Builder::job_list (JOB_LIST& job_list)
   return job_count_;
 }
 
-
 ACE_STATIC_SVC_DEFINE(Builder,
                       ACE_TEXT ("Builder"),
                       ACE_SVC_OBJ_T,

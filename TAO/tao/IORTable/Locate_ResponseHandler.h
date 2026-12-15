@@ -125,7 +125,6 @@ private:
   CORBA::ORB_var orb_;
 };
 
-
 namespace IORTable
 {
   /// Satisfies the native type requirement for the async locate interface.

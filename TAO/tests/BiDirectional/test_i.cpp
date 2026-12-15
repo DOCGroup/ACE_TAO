@@ -73,7 +73,6 @@ Simple_Server_i::call_client ()
   return 0;
 }
 
-
 void
 Simple_Server_i::shutdown ()
 {

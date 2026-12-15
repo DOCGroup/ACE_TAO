@@ -383,7 +383,6 @@ TAO_PropertySet::~TAO_PropertySet () = default;
 // change this behavior based on the Initial set of allowed modes, if
 // there is anything like that set by the client.
 
-
 void
 TAO_PropertySet::define_property (char const *property_name,
                                   CORBA::Any const &property_value)
@@ -519,7 +518,6 @@ TAO_PropertySet::is_property_allowed (char const *property_name)
 // Check for overwriting, duplicate names, void names etc and raise
 // appropriate exceptions.
 
-
 void
 TAO_PropertySet::define_properties (CosPropertyService::Properties const &nproperties)
 {
@@ -596,7 +594,6 @@ TAO_PropertySet::define_properties (CosPropertyService::Properties const &nprope
 // Returns the current number of properties associated with this
 // PropertySet.
 
-
 CORBA::ULong
 TAO_PropertySet::get_number_of_properties ()
 {
@@ -607,7 +604,6 @@ TAO_PropertySet::get_number_of_properties ()
 //  PropertySet. If the PropertySet contains more than <how_many>
 //  property names, then the remaining property names are put into the
 //  PropertyNamesIterator.
-
 
 void
 TAO_PropertySet::get_all_property_names (CORBA::ULong how_many,
@@ -690,7 +686,6 @@ TAO_PropertySet::get_all_property_names (CORBA::ULong how_many,
 
 // Returns the value of a property in the PropertySet.
 
-
 CORBA::Any *
 TAO_PropertySet::get_property_value (char const *property_name)
 {
@@ -719,7 +714,6 @@ TAO_PropertySet::get_property_value (char const *property_name)
 // valid values for all requested property names. If false, then all
 // properties with a value of type tk_void may have failed due to
 // <PropertyNotFound> or <InvalidPropertyName>.
-
 
 CORBA::Boolean
 TAO_PropertySet::get_properties (CosPropertyService::PropertyNames const &property_names,
@@ -771,7 +765,6 @@ TAO_PropertySet::get_properties (CosPropertyService::PropertyNames const &proper
 
   return ret_val;
 }
-
 
 void
 TAO_PropertySet::get_all_properties (CORBA::ULong how_many,
@@ -864,7 +857,6 @@ TAO_PropertySet::get_all_properties (CORBA::ULong how_many,
 
 // Deletes the specified property if it exists from a PropertySet.
 
-
 void
 TAO_PropertySet::delete_property (char const *property_name)
 {
@@ -898,7 +890,6 @@ TAO_PropertySet::delete_property (char const *property_name)
 // Deletes the properties defined in the property_names
 // parameter. This is a batch operation that returns the
 // MultipleExceptions exception if any delete failed.
-
 
 void
 TAO_PropertySet::delete_properties (CosPropertyService::PropertyNames const &property_names)
@@ -961,7 +952,6 @@ TAO_PropertySet::delete_properties (CosPropertyService::PropertyNames const &pro
 // Delete all the properties in the current ProperySet : Delete the
 // properties one by one.
 
-
 CORBA::Boolean
 TAO_PropertySet::delete_all_properties ()
 {
@@ -992,7 +982,6 @@ TAO_PropertySet::delete_all_properties ()
 }
 
 // Returns TRUE if the property is defined in the PropertySet.
-
 
 CORBA::Boolean
 TAO_PropertySet::is_property_defined (char const *property_name)
