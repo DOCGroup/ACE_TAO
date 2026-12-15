@@ -41,18 +41,18 @@ public:
   AccountManager_i ();
 
   /// Destructor.
-  virtual ~AccountManager_i ();
+  ~AccountManager_i () override;
 
   /// Return the Account interface with the given name from the server.
   /// Put the initial balance specified in the new account.
-  virtual Bank::Account_ptr open (char const *name,
-                                  CORBA::Float initial_balance);
+  Bank::Account_ptr open (char const *name,
+                          CORBA::Float initial_balance) override;
 
   /// Close the given account.
-  virtual void close (Bank::Account_ptr);
+  void close (Bank::Account_ptr) override;
 
   /// Shutdown the server.
-  virtual void shutdown ();
+  void shutdown () override;
 
   /// Set the ORB pointer.
   void orb (CORBA::ORB_ptr o);

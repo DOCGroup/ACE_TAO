@@ -16,8 +16,8 @@
 class HT_Client : public Hash_Table
 {
 public:
-  virtual Protocol_Record *insert (char const *key_name,
-                                   int max_len = MAXUSERIDNAMELEN);
+  Protocol_Record *insert (char const *key_name,
+                           int max_len = MAXUSERIDNAMELEN) override;
 };
 
 #endif /* _HT_CLIENT_H */

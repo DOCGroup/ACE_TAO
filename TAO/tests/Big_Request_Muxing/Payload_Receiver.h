@@ -14,10 +14,10 @@ public:
   Payload_Receiver ();
 
   // = The skeleton methods
-  virtual void more_data (Test::Payload const &payload,
-                          CORBA::Boolean maybe_lost);
+  void more_data (Test::Payload const &payload,
+                  CORBA::Boolean maybe_lost) override;
 
-  virtual void ping ();
+  void ping () override;
 
   int count (bool maybe_lost = false) const;
 

@@ -33,7 +33,7 @@ public:
   void dump_stats (const ACE_TCHAR* msg, ACE_High_Res_Timer::global_scale_factor_type gsf);
 
   // = The ACE_Task_Base methods....
-  virtual int svc ();
+  int svc () override;
 
 private:
   CORBA::ORB_ptr orb_;

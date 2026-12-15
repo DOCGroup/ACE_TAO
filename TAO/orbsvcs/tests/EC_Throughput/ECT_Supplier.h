@@ -23,7 +23,7 @@ class Test_Supplier : public ACE_Task<ACE_SYNCH>
 public:
   Test_Supplier (ECT_Driver *driver);
 
-  int svc ();
+  int svc () override;
 
   /// Connect this supplier to the event channel and configure its QoS.
   void connect (RtecScheduler::Scheduler_ptr scheduler,

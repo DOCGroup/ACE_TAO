@@ -67,10 +67,10 @@ public:
    * servant. The cookie helps in marking the servant. This marking is
    * useful while destroying the servant.
    */
-  virtual PortableServer::Servant preinvoke (PortableServer::ObjectId const &oid,
-                                             PortableServer::POA_ptr adapter,
-                                             char const *operation,
-                                             PortableServer::ServantLocator::Cookie &the_cookie);
+  PortableServer::Servant preinvoke (PortableServer::ObjectId const &oid,
+                                     PortableServer::POA_ptr adapter,
+                                     char const *operation,
+                                     PortableServer::ServantLocator::Cookie &the_cookie) override;
 
   /**
    * This method is invoked whenever a test servant completes a
@@ -80,11 +80,11 @@ public:
    * appropriate servant is destroyed by verifying the cookie.Again
    * this method is invoked per client request.
    */
-  virtual void postinvoke (PortableServer::ObjectId const &oid,
-                           PortableServer::POA_ptr adapter,
-                           char const *operation,
-                           PortableServer::ServantLocator::Cookie the_cookie,
-                           PortableServer::Servant the_servant);
+  void postinvoke (PortableServer::ObjectId const &oid,
+                   PortableServer::POA_ptr adapter,
+                   char const *operation,
+                   PortableServer::ServantLocator::Cookie the_cookie,
+                   PortableServer::Servant the_servant) override;
 
 private:
   /// The name of the dll containing the servant.

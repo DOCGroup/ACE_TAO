@@ -29,9 +29,9 @@ public:
   Echo_Server_ORBInitializer
     (PortableInterceptor::ProcessingMode proc_mode);
 
-  virtual void pre_init (PortableInterceptor::ORBInitInfo_ptr info);
+  void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
-  virtual void post_init (PortableInterceptor::ORBInitInfo_ptr info);
+  void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
 private:
   PortableInterceptor::ProcessingMode processing_mode_;

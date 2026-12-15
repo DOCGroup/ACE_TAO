@@ -13,10 +13,10 @@ class ServerApp : public TestAppBase
 {
   public:
     ServerApp();
-    virtual ~ServerApp() = default;
+    ~ServerApp() override = default;
 
   protected:
-    virtual int run_i(int argc, ACE_TCHAR* argv[]);
+    int run_i(int argc, ACE_TCHAR* argv[]) override;
 
   private:
     /// These are all called, in order, by the run_i() method.

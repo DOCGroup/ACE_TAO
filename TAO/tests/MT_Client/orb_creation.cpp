@@ -48,7 +48,7 @@ public:
           const char* ior);
   // ctor
 
-  virtual int svc ();
+  int svc () override;
   // The thread entry point.
 
 private:

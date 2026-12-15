@@ -47,12 +47,11 @@ public:
    *  @a address it is assumed to be an IP address, with the port number
    *  @c ACE_DEFAULT_HTTP_PORT.
    */
-  virtual int string_to_addr (ACEXML_Char const* address,
-                              int address_family = AF_UNSPEC);
+  int string_to_addr (char const* address,
+                      int address_family = AF_UNSPEC) override;
 
-  //  Function to shut up Borland C++
 #if defined (ACE_USES_WCHAR)
-  virtual int string_to_addr (char const* addresss,
+  virtual int string_to_addr (ACEXML_Char const* address,
                               int address_family = AF_UNSPEC);
 #endif
 
@@ -65,9 +64,9 @@ public:
    *  "www.cs.wustl.edu:80/~schmidt/"). Returns -1 if @a size is too small
    *  for @a s, else 0.
    */
-  virtual int addr_to_string (ACEXML_Char *s,
-                              size_t size,
-                              int ipaddr_format = 1) const;
+  int addr_to_string (ACEXML_Char *s,
+                      size_t size,
+                      int ipaddr_format = 1) const override;
 
   /**
    *  Transform the current ACE_INET_Addr address into string format. If
@@ -85,7 +84,7 @@ public:
   void operator= (ACEXML_URL_Addr const &addr);
 
   /// Destructor.
-  ~ACEXML_URL_Addr ();
+  ~ACEXML_URL_Addr () override;
 
   /**
    *  Compare two addresses for equality.  The addresses are considered
@@ -97,7 +96,7 @@ public:
   bool operator != (ACEXML_URL_Addr const &SAP) const;
 
   /// Computes and returns hash value.
-  virtual u_long hash () const;
+  u_long hash () const override;
 
   /// Return the path name.
   ACEXML_Char const *get_path_name () const;

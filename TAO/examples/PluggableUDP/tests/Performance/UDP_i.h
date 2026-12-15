@@ -23,17 +23,17 @@ public:
   UDP_i ();
 
   /// Destructor
-  ~UDP_i ();
+  ~UDP_i () override;
 
-  virtual void setResponseHandler (UDP_ptr udpHandler);
+  void setResponseHandler (UDP_ptr udpHandler) override;
 
-  virtual void invoke (char const *client_name,
-                       CORBA::Long request_id);
+  void invoke (char const *client_name,
+               CORBA::Long request_id) override;
 
-  virtual void reset (char const * client_name);
+  void reset (char const * client_name) override;
 
   /// Shutdown the server.
-  virtual void shutdown ();
+  void shutdown () override;
 
   /// Set the ORB pointer.
   void orb (CORBA::ORB_ptr o);

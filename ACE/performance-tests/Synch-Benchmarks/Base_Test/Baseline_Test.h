@@ -21,7 +21,7 @@ public:
     TEST_WRITELOCK
   };
 
-  virtual int init (int argc, ACE_TCHAR *argv[]);
+  int init (int argc, ACE_TCHAR *argv[]) override;
   // Standard initializing method for Baseline Test.
 
   int parse_args (int argc, ACE_TCHAR *argv[]);
@@ -123,11 +123,11 @@ class ACE_Svc_Export Baseline_Test : public Benchmark_Method_Base
 {
 public:
   Baseline_Test ();
-  virtual int init (int argc, ACE_TCHAR *argv[]);
-  virtual int pre_run_test (Benchmark_Base *bp);
-  virtual int run_test ();
-  virtual int post_run_test ();
-  virtual int valid_test_object (Benchmark_Base *);
+  int init (int argc, ACE_TCHAR *argv[]) override;
+  int pre_run_test (Benchmark_Base *bp) override;
+  int run_test () override;
+  int post_run_test () override;
+  int valid_test_object (Benchmark_Base *) override;
 
   static void *hold_lock (void * arg);
   // This method runs in a separate thread, and is used to hold the lock while

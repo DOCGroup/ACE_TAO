@@ -4,10 +4,10 @@ namespace CosNotifyCommImpl{
   class StructuredPushSupplier: public virtual POA_CosNotifyComm:: StructuredPushSupplier
   {
   public:
-    void disconnect_structured_push_supplier()
+    void disconnect_structured_push_supplier() override
     {};
     void subscription_change( CosNotification::EventTypeSeq const&,
-      CosNotification::EventTypeSeq const&)
+      CosNotification::EventTypeSeq const&) override
     {};
   };
 }

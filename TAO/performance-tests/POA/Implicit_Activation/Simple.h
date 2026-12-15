@@ -20,7 +20,7 @@ public:
 
   /// The skeleton methods
 
-  virtual void destroy ();
+  void destroy () override;
 };
 
 #if defined(_MSC_VER)

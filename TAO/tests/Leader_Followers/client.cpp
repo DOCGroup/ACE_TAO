@@ -99,7 +99,7 @@ public:
     {
     }
 
-  int svc ()
+  int svc () override
     {
       try
         {
@@ -168,7 +168,7 @@ public:
     {
     }
 
-  int svc ()
+  int svc () override
     {
       try
         {

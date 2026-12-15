@@ -62,7 +62,7 @@ public:
   Handler () : reply_count_ (0) {};
 
   /// Destructor.
-  ~Handler () = default;
+  ~Handler () override = default;
 
   /// Get the reply count
   long reply_count () const
@@ -71,7 +71,7 @@ public:
   }
 
   void foo (CORBA::Long ami_return_val,
-            CORBA::Long out_l)
+            CORBA::Long out_l) override
     {
       ++reply_count_;
       if (debug)
@@ -83,7 +83,7 @@ public:
         }
     };
 
-  void foo_excep (::Messaging::ExceptionHolder * excep_holder)
+  void foo_excep (::Messaging::ExceptionHolder * excep_holder) override
     {
       ++reply_count_;
 

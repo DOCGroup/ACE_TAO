@@ -23,8 +23,7 @@
 class Gate_Export Gate : public POA_CosNotifyComm::StructuredPushConsumer
 {
 public:
-  virtual
-  ~Gate ();
+  ~Gate () override;
 
   Gate (ACE_INET_Addr const& group,
         CosNotifyChannelAdmin::EventChannel_ptr ch);
@@ -47,18 +46,18 @@ private:
 private:
   // NotifyPublish interface.
   //
-  virtual void
+  void
   offer_change (CosNotification::EventTypeSeq const&,
-                CosNotification::EventTypeSeq const&);
+                CosNotification::EventTypeSeq const&) override;
 
   // StructuredPushSupplier interface.
   //
-  virtual void
-  push_structured_event (CosNotification::StructuredEvent const& e);
+  void
+  push_structured_event (CosNotification::StructuredEvent const& e) override;
 
 
-  virtual void
-  disconnect_structured_push_consumer ();
+  void
+  disconnect_structured_push_consumer () override;
 
 private:
   ACE_thread_t thread_;

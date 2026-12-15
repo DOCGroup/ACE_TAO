@@ -62,7 +62,7 @@ private:
     friend class DOVE_Supplier;
 
   public:
-    virtual void disconnect_push_supplier ()
+    void disconnect_push_supplier () override
     {
     }
 

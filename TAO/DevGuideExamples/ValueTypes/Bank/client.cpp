@@ -48,7 +48,7 @@ public:
     balance(bal);
   }
 
-  ::CORBA::ValueBase *_copy_value ()
+  ::CORBA::ValueBase *_copy_value () override
   {
     ::CORBA::ValueBase *ret_val = 0;
     ACE_NEW_THROW_EX (
@@ -63,7 +63,7 @@ public:
   }
 
 private:
-  void debit(CORBA::Long)
+  void debit(CORBA::Long) override
   {
     throw std::runtime_error("Not supported.");
   }

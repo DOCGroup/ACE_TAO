@@ -41,7 +41,7 @@ public:
 
   /// Initialize and activate a single-threaded <Connection_Handler>
   /// (called by <ACE_Connector::handle_output>).
-  virtual int open (void * = 0);
+  int open (void * = 0) override;
 
   /// Current state of the connection handler.
   enum State
@@ -92,11 +92,11 @@ public:
   size_t total_bytes () const;
 
   /// Perform timer-based Connection_Handler reconnection.
-  virtual int handle_timeout (ACE_Time_Value const &, void const *arg);
+  int handle_timeout (ACE_Time_Value const &, void const *arg) override;
 
   /// Perform Connection_Handler termination.
-  virtual int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
-                            ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK);
+  int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
+                    ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK) override;
 
 protected:
   /// Address of peer.

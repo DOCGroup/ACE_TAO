@@ -14,9 +14,9 @@ class Hello
 public:
   Hello (CORBA::ORB_ptr orb, PortableServer::POA_ptr poa);
 
-  virtual Test::HelloWorld_ptr get_helloworld ();
+  Test::HelloWorld_ptr get_helloworld () override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   PortableServer::POA_var poa_;

@@ -66,12 +66,12 @@ public:
 
   // TAO_Notify::Topology_Object
 
-  virtual void save_persistent (TAO_Notify::Topology_Saver& saver);
-  virtual TAO_Notify::Topology_Object* load_child (ACE_CString const &type, CORBA::Long id,
-    TAO_Notify::NVPList const& attrs);
+  void save_persistent (TAO_Notify::Topology_Saver& saver) override;
+  TAO_Notify::Topology_Object* load_child (ACE_CString const &type, CORBA::Long id,
+    TAO_Notify::NVPList const& attrs) override;
 
 private:
-  virtual void release ();
+  void release () override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

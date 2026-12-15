@@ -42,7 +42,7 @@ class Person_i
   , public virtual CORBA::DefaultValueRefCountBase
 {
 public:
-  ::CORBA::ValueBase *_copy_value ()
+  ::CORBA::ValueBase *_copy_value () override
   {
     ::CORBA::ValueBase *ret_val = 0;
     ACE_NEW_THROW_EX (
@@ -53,7 +53,7 @@ public:
     return ret_val;
   }
 
-  void debit(CORBA::Long amt)
+  void debit(CORBA::Long amt) override
   {
     CORBA::Long tmp = balance();
     tmp -= amt;
@@ -64,14 +64,14 @@ public:
 class PersonFactory
   : public virtual Person_init
 {
-  Person* create(char const* name)
+  Person* create(char const* name) override
   {
     Person_i* p = new Person_i;
     p->name(name);
     return p;
   }
 
-  CORBA::ValueBase * create_for_unmarshal()
+  CORBA::ValueBase * create_for_unmarshal() override
   {
     // It doesn't matter what values we construct it with
     // because they will be overwritten with the demarshaled values.

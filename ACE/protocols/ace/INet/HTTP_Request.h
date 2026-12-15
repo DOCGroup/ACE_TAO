@@ -42,7 +42,7 @@ namespace ACE
               Request(ACE_CString const& method, ACE_CString const& uri, ACE_CString const& version);
 
               /// Destructor
-              virtual ~Request();
+              ~Request() override;
 
               /// Reset the request object
               void reset ();
@@ -93,11 +93,11 @@ namespace ACE
               void set_credentials(ACE_CString const& scheme, ACE_CString const& auth_info);
 
               /// Writes the HTTP request to the given stream
-              void write(std::ostream& str) const;
+              void write(std::ostream& str) const override;
 
               /// Reads the HTTP request from the
               /// given stream.
-              bool read(std::istream& str);
+              bool read(std::istream& str) override;
 
               static ACE_CString const HTTP_GET;
               static ACE_CString const HTTP_HEAD;

@@ -26,7 +26,7 @@ public:
 
   // = The RtecEventComm::PushConsumer methods
 
-  virtual void push (RtecEventComm::EventSet const& events);
+  void push (RtecEventComm::EventSet const& events) override;
 
 private:
   /// After this number of events the consumer disconnects from the

@@ -32,7 +32,7 @@ public:
   RTEvent_Logging_Service &operator= (RTEvent_Logging_Service &&) = delete;
 
   /// Initializes the Telecom Log Service.
-  int init (int argc, ACE_TCHAR * argv[]);
+  int init (int argc, ACE_TCHAR * argv[]) override;
 
   /// Runs the Telecom Log Service.
   /// @return 0 on success, -1 on error.

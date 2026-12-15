@@ -29,14 +29,14 @@ public:
   Peer_Handler (Peer_Router_Context * = 0);
   // Initialization method.
 
-  virtual int open (void * = 0);
+  int open (void * = 0) override;
   // Called by the ACE_Acceptor::handle_input() to activate this
   // object.
 
-  virtual int handle_input (ACE_HANDLE);
+  int handle_input (ACE_HANDLE) override;
   // Receive input from a peer.
 
-  virtual int put (ACE_Message_Block *, ACE_Time_Value *tv = 0);
+  int put (ACE_Message_Block *, ACE_Time_Value *tv = 0) override;
   // Send output to a peer.  Note that this implementation "blocks" if
   // flow control occurs.  This is undesirable for "real"
   // applications.  The best way around this is to make the
@@ -75,7 +75,7 @@ public:
   int send_peers (ACE_Message_Block *mb);
 
   /// Create a peer handler for a new connection.
-  int make_svc_handler (Peer_Handler *&sh);
+  int make_svc_handler (Peer_Handler *&sh) override;
 
   /// @name Router task access
   /// @{

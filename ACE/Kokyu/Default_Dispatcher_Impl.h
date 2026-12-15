@@ -38,11 +38,11 @@ namespace Kokyu
     Default_Dispatcher_Impl ();
 
   private:
-    int activate_i ();
-    int init_i (Dispatcher_Attributes const&);
+    int activate_i () override;
+    int init_i (Dispatcher_Attributes const&) override;
     int dispatch_i (Dispatch_Command const*,
-                  QoSDescriptor const&);
-    int shutdown_i ();
+                  QoSDescriptor const&) override;
+    int shutdown_i () override;
     Dispatcher_Task* find_task_with_preemption_prio (Priority_t);
 
   private:
@@ -60,7 +60,7 @@ namespace Kokyu
     Shutdown_Task_Command (ACE_Allocator *mb_allocator = 0);
 
     /// Command callback
-    int execute ();
+    int execute () override;
   };
 } //end of namespace
 

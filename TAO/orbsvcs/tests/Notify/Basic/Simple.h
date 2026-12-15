@@ -25,7 +25,7 @@ public:
   Event_AnyPushConsumer (Simple_Test *test_client);
 
   // = PushSupplier methods
-  virtual void push (CORBA::Any const & data);
+  void push (CORBA::Any const & data) override;
 
 protected:
   Simple_Test * test_client_;
@@ -38,7 +38,7 @@ public:
   Event_AnyPushSupplier (Simple_Test * test_client);
 
   /// Destructor.
-  virtual ~Event_AnyPushSupplier ();
+  ~Event_AnyPushSupplier () override;
 
 protected:
   Simple_Test* test_client_;
@@ -49,14 +49,14 @@ class Simple_Test : public Notify_Test_Client
 public:
   // Initialization and termination code
   Simple_Test ();
-  virtual ~Simple_Test ();
+  ~Simple_Test () override;
 
   int parse_args (int argc,
-                  ACE_TCHAR *argv[]) ;
+                  ACE_TCHAR *argv[]) override;
 
   /// initialization.
   int init (int argc,
-            ACE_TCHAR *argv []);
+            ACE_TCHAR *argv []) override;
 
   /// Called when an event is received.
   void on_event_received ();

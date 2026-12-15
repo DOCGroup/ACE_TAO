@@ -33,16 +33,16 @@ public:
                                  RtecEventChannelAdmin::ProxyPushConsumer_ptr proxypushconsumer);
 
   /// Destructor.
-  ~TAO_CosEC_ProxyPushConsumer_i ();
+  ~TAO_CosEC_ProxyPushConsumer_i () override;
 
   /// Suppliers call this method to pass data to connected consumers.
-  virtual void push (CORBA::Any const &data);
+  void push (CORBA::Any const &data) override;
 
   /// Disconnects the supplier from the event communication.
-  virtual void disconnect_push_consumer ();
+  void disconnect_push_consumer () override;
 
   /// Connects a push supplier.
-  virtual void connect_push_supplier(CosEventComm::PushSupplier_ptr push_supplier);
+  void connect_push_supplier(CosEventComm::PushSupplier_ptr push_supplier) override;
 
 private:
   /// Returns 0 if a push_supplier is already connected to this

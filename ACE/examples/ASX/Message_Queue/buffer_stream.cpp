@@ -35,8 +35,8 @@ public:
 
   //FUZZ: disable check_for_lack_ACE_OS
   // ACE_Task hooks
-  virtual int open (void * = 0);
-  virtual int close (u_long = 0);
+  int open (void * = 0) override;
+  int close (u_long = 0) override;
   //FUZZ: enable check_for_lack_ACE_OS
 };
 
@@ -47,7 +47,7 @@ public:
   Producer () {}
 
   // Read data from stdin and pass to consumer.
-  virtual int svc ();
+  int svc () override;
 };
 
 /**
@@ -59,12 +59,12 @@ class Consumer : public Common_Task
 public:
   Consumer () {}
 
-  virtual int put (ACE_Message_Block *mb,
-                   ACE_Time_Value *tv = 0);
+  int put (ACE_Message_Block *mb,
+           ACE_Time_Value *tv = 0) override;
   // Enqueue the message on the ACE_Message_Queue for subsequent
   // handling in the svc() method.
 
-  virtual int svc ();
+  int svc () override;
   // Receive message from producer and print to stdout.
 
 private:

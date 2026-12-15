@@ -62,7 +62,7 @@ public:
   void set (ACEXML_Char const *name,
             int release = 1);
 
-  virtual void dump ();
+  void dump () override;
 
   ACE_ALLOC_HOOK_DECLARE;
 protected:
@@ -93,7 +93,7 @@ public:
   ACEXML_Element_Tree_List_Node ();
 
   /// Destructor.
-  virtual ~ACEXML_Element_Tree_List_Node ();
+  ~ACEXML_Element_Tree_List_Node () override;
 
   /// Insert a new ACEXML_Element_Tree_Node into the list.
   int insert (ACEXML_Element_Tree_Node *node);
@@ -102,7 +102,7 @@ public:
   LIST_TYPE get ();
   int set (LIST_TYPE type);
 
-  virtual void dump ();
+  void dump () override;
 
   ACE_ALLOC_HOOK_DECLARE;
 protected:

@@ -109,43 +109,43 @@ class JAWS_Export JAWS_Synch_IO : public JAWS_IO
 public:
   JAWS_Synch_IO ();
 
-  virtual ~JAWS_Synch_IO ();
+  ~JAWS_Synch_IO () override;
 
-  virtual void accept (JAWS_IO_Handler *ioh,
-                       ACE_Message_Block *mb = 0,
-                       unsigned int size = 0);
+  void accept (JAWS_IO_Handler *ioh,
+               ACE_Message_Block *mb = 0,
+               unsigned int size = 0) override;
 
-  virtual void read (JAWS_IO_Handler *ioh,
-                     ACE_Message_Block *mb,
-                     unsigned int size);
+  void read (JAWS_IO_Handler *ioh,
+             ACE_Message_Block *mb,
+             unsigned int size) override;
 
-  virtual void transmit_file (JAWS_IO_Handler *ioh,
-                              ACE_HANDLE handle,
-                              char const *header,
-                              unsigned int header_size,
-                              char const *trailer,
-                              unsigned int trailer_size);
+  void transmit_file (JAWS_IO_Handler *ioh,
+                      ACE_HANDLE handle,
+                      char const *header,
+                      unsigned int header_size,
+                      char const *trailer,
+                      unsigned int trailer_size) override;
 
-  virtual void transmit_file (JAWS_IO_Handler *ioh,
-                              char const *filename,
-                              char const *header,
-                              unsigned int header_size,
-                              char const *trailer,
-                              unsigned int trailer_size);
+  void transmit_file (JAWS_IO_Handler *ioh,
+                      char const *filename,
+                      char const *header,
+                      unsigned int header_size,
+                      char const *trailer,
+                      unsigned int trailer_size) override;
 
-  virtual void receive_file (JAWS_IO_Handler *ioh,
-                             char const *filename,
-                             void *initial_data,
-                             unsigned int initial_data_length,
-                             unsigned int entire_length);
+  void receive_file (JAWS_IO_Handler *ioh,
+                     char const *filename,
+                     void *initial_data,
+                     unsigned int initial_data_length,
+                     unsigned int entire_length) override;
 
-  virtual void send_confirmation_message (JAWS_IO_Handler *ioh,
-                                          char const *buffer,
-                                          unsigned int length);
+  void send_confirmation_message (JAWS_IO_Handler *ioh,
+                                  char const *buffer,
+                                  unsigned int length) override;
 
-  virtual void send_error_message (JAWS_IO_Handler *ioh,
-                                   char const *buffer,
-                                   unsigned int length);
+  void send_error_message (JAWS_IO_Handler *ioh,
+                           char const *buffer,
+                           unsigned int length) override;
 
 protected:
   virtual void send_message (JAWS_IO_Handler *ioh,
@@ -168,43 +168,43 @@ class JAWS_Export JAWS_Asynch_IO : public JAWS_IO
 public:
   JAWS_Asynch_IO ();
 
-  virtual ~JAWS_Asynch_IO ();
+  ~JAWS_Asynch_IO () override;
 
-  virtual void accept (JAWS_IO_Handler *ioh,
-                       ACE_Message_Block *mb = 0,
-                       unsigned int size = 0);
+  void accept (JAWS_IO_Handler *ioh,
+               ACE_Message_Block *mb = 0,
+               unsigned int size = 0) override;
 
-  virtual void read (JAWS_IO_Handler *ioh,
-                     ACE_Message_Block *mb,
-                     unsigned int size);
+  void read (JAWS_IO_Handler *ioh,
+             ACE_Message_Block *mb,
+             unsigned int size) override;
 
-  virtual void transmit_file (JAWS_IO_Handler *ioh,
-                              ACE_HANDLE handle,
-                              char const *header,
-                              unsigned int header_size,
-                              char const *trailer,
-                              unsigned int trailer_size);
+  void transmit_file (JAWS_IO_Handler *ioh,
+                      ACE_HANDLE handle,
+                      char const *header,
+                      unsigned int header_size,
+                      char const *trailer,
+                      unsigned int trailer_size) override;
 
-  virtual void transmit_file (JAWS_IO_Handler *ioh,
-                              char const *filename,
-                              char const *header,
-                              unsigned int header_size,
-                              char const *trailer,
-                              unsigned int trailer_size);
+  void transmit_file (JAWS_IO_Handler *ioh,
+                      char const *filename,
+                      char const *header,
+                      unsigned int header_size,
+                      char const *trailer,
+                      unsigned int trailer_size) override;
 
-  virtual void receive_file (JAWS_IO_Handler *ioh,
-                             char const *filename,
-                             void *initial_data,
-                             unsigned int initial_data_length,
-                             unsigned int entire_length);
+  void receive_file (JAWS_IO_Handler *ioh,
+                     char const *filename,
+                     void *initial_data,
+                     unsigned int initial_data_length,
+                     unsigned int entire_length) override;
 
-  virtual void send_confirmation_message (JAWS_IO_Handler *ioh,
-                                          char const *buffer,
-                                          unsigned int length);
+  void send_confirmation_message (JAWS_IO_Handler *ioh,
+                                  char const *buffer,
+                                  unsigned int length) override;
 
-  virtual void send_error_message (JAWS_IO_Handler *ioh,
-                                   char const *buffer,
-                                   unsigned int length);
+  void send_error_message (JAWS_IO_Handler *ioh,
+                           char const *buffer,
+                           unsigned int length) override;
 
 #ifdef ACE_LYNXOS_MAJOR
 #ifdef ERROR_MESSAGE

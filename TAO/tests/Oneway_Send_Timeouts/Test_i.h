@@ -7,17 +7,17 @@ class Test_i : public virtual POA_Test
 {
 public:
   Test_i (CORBA::ORB_ptr orb);
-  virtual ~Test_i ();
+  ~Test_i () override;
 
-  virtual void sleep (CORBA::Long sec, CORBA::Long msec);
+  void sleep (CORBA::Long sec, CORBA::Long msec) override;
 
-  virtual void unsleep ();
+  void unsleep () override;
 
-  virtual void dummy_one_way (char const* msg);
+  void dummy_one_way (char const* msg) override;
 
-  virtual void dummy_two_way ();
+  void dummy_two_way () override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   volatile bool sleep_;

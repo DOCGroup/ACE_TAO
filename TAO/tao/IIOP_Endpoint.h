@@ -60,7 +60,7 @@ public:
                      CORBA::UShort port,
                      CORBA::Short priority);
 
-  ~TAO_IIOP_Endpoint () = default;
+  ~TAO_IIOP_Endpoint () override = default;
 
   TAO_Endpoint *next () override;
 

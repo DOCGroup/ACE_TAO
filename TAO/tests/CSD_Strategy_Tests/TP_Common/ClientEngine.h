@@ -20,7 +20,7 @@ class CSD_TP_Test_Export ClientEngine : public TAO_Intrusive_Ref_Count_Base<TAO_
 {
 public:
   ClientEngine();
-  virtual ~ClientEngine();
+  ~ClientEngine() override;
 
   virtual bool execute() = 0;
 };

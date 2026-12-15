@@ -34,7 +34,7 @@ public:
 
 protected:
   /// The service method
-  virtual int svc ();
+  int svc () override;
 
 private:
   /// Print Statistics

@@ -29,7 +29,7 @@ public:
   Acceptor_Factory (Peer_Router<PEER_HANDLER, KEY> *pr);
   Peer_Router<PEER_HANDLER, KEY> *router ();
 
-  int init (int argc, ACE_TCHAR *argv[]);
+  int init (int argc, ACE_TCHAR *argv[]) override;
   // Initialize the acceptor when it's linked dynamically.
 
 private:
@@ -43,13 +43,13 @@ class Peer_Handler : public ACE_Svc_Handler<ACE_UPIPE_STREAM, ACE_MT_SYNCH>
 public:
   Peer_Handler (ACE_Thread_Manager * = 0);
 
-  virtual int open (void * = 0);
+  int open (void * = 0) override;
   // Called by the ACE_Acceptor::handle_input() to activate this object.
 
-  virtual int handle_input (ACE_HANDLE);
+  int handle_input (ACE_HANDLE) override;
   // Receive input from the peer..
 
-  virtual int put (ACE_Message_Block *, ACE_Time_Value *tv = 0);
+  int put (ACE_Message_Block *, ACE_Time_Value *tv = 0) override;
   // Send output to a peer.
 
 protected:
@@ -58,7 +58,7 @@ protected:
 
 private:
   // Don't need this method here...
-  virtual int svc ();
+  int svc () override;
 };
 
 /**
@@ -95,8 +95,8 @@ protected:
   ACE_Map_Manager <PEER_KEY, PEER_HANDLER *, ACE_RW_Mutex> peer_map_;
 
   // Dynamic linking initialization hooks inherited from ACE_Task.
-  virtual int init (int argc, ACE_TCHAR *argv[]);
-  virtual int fini ();
+  int init (int argc, ACE_TCHAR *argv[]) override;
+  int fini () override;
 
   // Factory for accepting new PEER_HANDLERs.
   Acceptor_Factory<PEER_HANDLER, PEER_KEY> *acceptor_;

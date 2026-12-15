@@ -20,13 +20,13 @@ protected:
   /// @name Service Configurator hooks
   /// @{
   // Perform initialization.
-  virtual int init (int argc, ACE_TCHAR *argv[]);
+  int init (int argc, ACE_TCHAR *argv[]) override;
 
   // Perform termination when unlinked dynamically.
-  virtual int fini ();
+  int fini () override;
 
   // Return info about this service.
-  virtual int info (ACE_TCHAR **, size_t) const;
+  int info (ACE_TCHAR **, size_t) const override;
   /// @}
 
   /// @name Configuration methods
@@ -40,10 +40,10 @@ protected:
 
   // Shut down the Gateway when input comes in from the controlling
   // console.
-  int handle_input (ACE_HANDLE);
+  int handle_input (ACE_HANDLE) override;
 
   // Shut down the Gateway when a signal arrives.
-  int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0);
+  int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0) override;
 
   // The Event Channel routes events from Supplier(s) to Consumer(s)
   // using <Supplier_Handler> and <Consumer_Handler> objects.

@@ -34,7 +34,7 @@ namespace TAO_Notify
   public:
     Standard_Event_Persistence_Factory ();
     /// Destructor
-    virtual ~Standard_Event_Persistence_Factory();
+    ~Standard_Event_Persistence_Factory() override;
 
     /// Open persistence file and initialize.
     /// /param filename the fully qualified path/name of the file to contain
@@ -45,10 +45,10 @@ namespace TAO_Notify
 
     //////////////////////////////////////////////////////
     // Implement Event_Persistence_Factory virtual methods.
-    virtual Routing_Slip_Persistence_Manager*
-      create_routing_slip_persistence_manager(Persistent_Callback* callback);
+    Routing_Slip_Persistence_Manager*
+      create_routing_slip_persistence_manager(Persistent_Callback* callback) override;
 
-    virtual Routing_Slip_Persistence_Manager * first_reload_manager();
+    Routing_Slip_Persistence_Manager * first_reload_manager() override;
 
     /// reloading process complete.  Where should the chain continue?
     void done_reloading(
@@ -95,20 +95,20 @@ namespace TAO_Notify
   public :
     Standard_Event_Persistence ();
     /// Destructor.
-    virtual ~Standard_Event_Persistence ();
+    ~Standard_Event_Persistence () override;
     /////////////////////////////////////////////
     // Override Event_Persistent_Strategy methods
     // Parse arguments and initialize.
-    virtual int init(int argc, ACE_TCHAR *argv[]);
+    int init(int argc, ACE_TCHAR *argv[]) override;
     // Prepare for shutdown
-    virtual int fini ();
+    int fini () override;
 
     // get the current factory, creating it if necessary
-    virtual Event_Persistence_Factory * get_factory ();
+    Event_Persistence_Factory * get_factory () override;
 
   private:
     // release the current factory so a new one can be created
-    virtual void reset ();
+    void reset () override;
 
     /// File path specified by -file_path.
     ACE_TString filename_;

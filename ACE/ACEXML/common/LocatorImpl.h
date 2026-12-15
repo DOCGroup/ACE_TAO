@@ -79,27 +79,27 @@ public:
   /*
    * Destructor.
    */
-  virtual ~ACEXML_LocatorImpl ();
+  ~ACEXML_LocatorImpl () override;
 
   /*
    * Return the column number where the current document event ends.
    */
-  virtual int getColumnNumber () const;
+  int getColumnNumber () const override;
 
   /*
    * Return the line number where the current document event ends.
    */
-  virtual int getLineNumber () const;
+  int getLineNumber () const override;
 
   /*
    * Return the public identifier for the current document event.
    */
-  virtual ACEXML_Char const *getPublicId () const;
+  ACEXML_Char const *getPublicId () const override;
 
   /*
    * Return the system identifier for the current document event.
    */
-  virtual ACEXML_Char const *getSystemId () const;
+  ACEXML_Char const *getSystemId () const override;
 
   /// Set the column number of this locator.
   void setColumnNumber (int cn);

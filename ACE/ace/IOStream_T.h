@@ -114,7 +114,7 @@ public:
 
   /// We have to get rid of the <streambuf_> ourselves since we gave it
   /// to the <iostream> base class;
-  virtual ~ACE_IOStream ();
+  ~ACE_IOStream () override;
 
   /// The only ambiguity in the multiple inheritance is the @c close()
   /// function.

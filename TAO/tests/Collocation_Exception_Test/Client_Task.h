@@ -20,7 +20,7 @@ public:
                ACE_Thread_Manager *thr_mgr);
 
   /// Thread entry point
-  int svc ();
+  int svc () override;
 
 private:
   void test_system_exception (Test::Hello_ptr hello_ptr);

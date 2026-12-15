@@ -13,9 +13,9 @@ public:
   Test_i (short server_num, CORBA::Short reply_delay_secs);
 
   //Destructor
-  virtual ~Test_i ();
+  ~Test_i () override;
 
-  virtual CORBA::Short get_server_num ();
+  CORBA::Short get_server_num () override;
 
 private:
   CORBA::Short server_num_;

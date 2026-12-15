@@ -17,15 +17,15 @@ public:
                 ServantActivator &activator,
                 CORBA::Long value);
 
-  virtual CORBA::Long doit ();
+  CORBA::Long doit () override;
 
   // Setup forwarding
-  virtual void forward ();
+  void forward () override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
   /// Returns the default POA for this servant.
-  virtual PortableServer::POA_ptr _default_POA ();
+  PortableServer::POA_ptr _default_POA () override;
 
 protected:
   CORBA::ORB_var orb_;

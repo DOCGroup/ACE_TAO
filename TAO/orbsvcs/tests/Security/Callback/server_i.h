@@ -19,13 +19,13 @@ class server_i
 {
 public:
   server_i (CORBA::ORB_ptr orb);
-  virtual ~server_i ();
+  ~server_i () override;
 
-  virtual void set_client (client_ptr c);
+  void set_client (client_ptr c) override;
 
-  virtual void test_request (char const *msg);
+  void test_request (char const *msg) override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   CORBA::ORB_var orb_;

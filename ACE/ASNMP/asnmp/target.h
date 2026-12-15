@@ -186,7 +186,7 @@ public:
   UdpTarget( ACE_INET_Addr& ace_inet_addr);
 
   /// destructor
-  ~UdpTarget();
+  ~UdpTarget() override;
 
   /// @name Set methods.
   /// @{
@@ -236,7 +236,7 @@ public:
   char const *to_string();
 
   /// clone from existing UdpTarget
-  SnmpTarget *clone() const;
+  SnmpTarget *clone() const override;
 
 protected:
   static OctetStr default_rd_community_;

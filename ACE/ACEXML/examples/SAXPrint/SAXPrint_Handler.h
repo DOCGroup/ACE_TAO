@@ -27,119 +27,119 @@ public:
   /*
    * Default destructor.
    */
-  virtual ~ACEXML_SAXPrint_Handler ();
+  ~ACEXML_SAXPrint_Handler () override;
 
   // Methods inherit from ACEXML_ContentHandler.
 
   /*
    * Receive notification of character data.
    */
-  virtual void characters (ACEXML_Char const *ch,
+  void characters (ACEXML_Char const *ch,
                            size_t start,
-                           size_t length)
+                           size_t length) override
     ;
 
   /*
    * Receive notification of the end of a document.
    */
-  virtual void endDocument ()
+  void endDocument () override
     ;
 
   /*
    * Receive notification of the end of an element.
    */
-  virtual void endElement (ACEXML_Char const *namespaceURI,
-                           ACEXML_Char const *localName,
-                           ACEXML_Char const *qName);
+  void endElement (ACEXML_Char const *namespaceURI,
+                   ACEXML_Char const *localName,
+                   ACEXML_Char const *qName) override;
 
   /*
    * End the scope of a prefix-URI mapping.
    */
-  virtual void endPrefixMapping (ACEXML_Char const *prefix);
+  void endPrefixMapping (ACEXML_Char const *prefix) override;
 
   /*
    * Receive notification of ignorable whitespace in element content.
    */
-  virtual void ignorableWhitespace (ACEXML_Char const *ch,
-                                    int start,
-                                    int length);
+  void ignorableWhitespace (ACEXML_Char const *ch,
+                            int start,
+                            int length) override;
 
   /*
    * Receive notification of a processing instruction.
    */
-  virtual void processingInstruction (ACEXML_Char const *target,
-                                      ACEXML_Char const *data);
+  void processingInstruction (ACEXML_Char const *target,
+                              ACEXML_Char const *data) override;
 
   /*
    * Receive an object for locating the origin of SAX document events.
    */
-  virtual void setDocumentLocator (ACEXML_Locator *locator);
+  void setDocumentLocator (ACEXML_Locator *locator) override;
 
   /*
    * Receive notification of a skipped entity.
    */
-  virtual void skippedEntity (ACEXML_Char const *name);
+  void skippedEntity (ACEXML_Char const *name) override;
 
   /*
    * Receive notification of the beginning of a document.
    */
-  virtual void startDocument ();
+  void startDocument () override;
 
   /*
    * Receive notification of the beginning of an element.
    */
-  virtual void startElement (ACEXML_Char const *namespaceURI,
-                             ACEXML_Char const *localName,
-                             ACEXML_Char const *qName,
-                             ACEXML_Attributes *atts);
+  void startElement (ACEXML_Char const *namespaceURI,
+                     ACEXML_Char const *localName,
+                     ACEXML_Char const *qName,
+                     ACEXML_Attributes *atts) override;
 
   /*
    * Begin the scope of a prefix-URI Namespace mapping.
    */
-  virtual void startPrefixMapping (ACEXML_Char const *prefix,
-                                   ACEXML_Char const *uri);
+  void startPrefixMapping (ACEXML_Char const *prefix,
+                           ACEXML_Char const *uri) override;
 
   // *** Methods inherit from ACEXML_DTDHandler.
 
   /*
    * Receive notification of a notation declaration event.
    */
-  virtual void notationDecl (ACEXML_Char const *name,
-                             ACEXML_Char const *publicId,
-                             ACEXML_Char const *systemId);
+  void notationDecl (ACEXML_Char const *name,
+                     ACEXML_Char const *publicId,
+                     ACEXML_Char const *systemId) override;
 
   /*
    * Receive notification of an unparsed entity declaration event.
    */
-  virtual void unparsedEntityDecl (ACEXML_Char const *name,
-                                   ACEXML_Char const *publicId,
-                                   ACEXML_Char const *systemId,
-                                   ACEXML_Char const *notationName);
+  void unparsedEntityDecl (ACEXML_Char const *name,
+                           ACEXML_Char const *publicId,
+                           ACEXML_Char const *systemId,
+                           ACEXML_Char const *notationName) override;
 
   // Methods inherit from ACEXML_EnitityResolver.
 
   /*
    * Allow the application to resolve external entities.
    */
-  virtual ACEXML_InputSource *resolveEntity (ACEXML_Char const *publicId,
-                                             ACEXML_Char const *systemId);
+  ACEXML_InputSource *resolveEntity (ACEXML_Char const *publicId,
+                                     ACEXML_Char const *systemId) override;
 
   // Methods inherit from ACEXML_ErrorHandler.
 
   /*
    * Receive notification of a recoverable error.
    */
-  virtual void error (ACEXML_SAXParseException &exception);
+  void error (ACEXML_SAXParseException &exception) override;
 
   /*
    * Receive notification of a non-recoverable error.
    */
-  virtual void fatalError (ACEXML_SAXParseException &exception);
+  void fatalError (ACEXML_SAXParseException &exception) override;
 
   /*
    * Receive notification of a warning.
    */
-  virtual void warning (ACEXML_SAXParseException &exception);
+  void warning (ACEXML_SAXParseException &exception) override;
 
   void inc_indent ();
   void dec_indent ();

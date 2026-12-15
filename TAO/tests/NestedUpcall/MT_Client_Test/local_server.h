@@ -100,7 +100,7 @@ public:
                   ACE_TCHAR **argv,
                   TAO_ORB_Manager* orb_manager_ptr);
 
-  virtual int svc ();
+  int svc () override;
 
 private:
   MT_Server mT_Server_;
