@@ -402,7 +402,6 @@ void Cubit_i::shutdown ()
   this->orb_->shutdown ();
 }
 
-
 void
 Cubit_i::ping ()
 {

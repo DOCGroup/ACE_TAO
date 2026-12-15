@@ -203,7 +203,6 @@ MyTask::start (int num_threads)
   return 0;
 }
 
-
 int
 MyTask::stop ()
 {
@@ -370,7 +369,6 @@ Receiver::Receiver (Acceptor * acceptor, size_t index)
   if (acceptor_ != nullptr)
     acceptor_->on_new_receiver (*this);
 }
-
 
 Receiver::~Receiver ()
 {
@@ -743,7 +741,6 @@ Sender::Sender (Connector* connector, size_t index)
 
   ACE_OS::snprintf (send_buf_, 1024, "%s", data);
 }
-
 
 Sender::~Sender ()
 {

@@ -20,5 +20,4 @@ private:
   bool &got_reply_;
 };
 
-
 #endif // DII_REPLY_HANDLER_H

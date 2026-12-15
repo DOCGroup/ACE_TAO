@@ -989,7 +989,6 @@ protected:
   ACE_Allocator *allocator_;
 };
 
-
 template <class T> class ACE_DLList;
 template <class T> class ACE_DLList_Iterator;
 template <class T> class ACE_DLList_Reverse_Iterator;

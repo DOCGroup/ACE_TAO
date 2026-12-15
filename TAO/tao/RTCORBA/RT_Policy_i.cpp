@@ -776,7 +776,6 @@ TAO_SharedMemory_Protocol_Properties::TAO_SharedMemory_Protocol_Properties (CORB
 {
 }
 
-
 CORBA::Long
 TAO_SharedMemory_Protocol_Properties::send_buffer_size ()
 {

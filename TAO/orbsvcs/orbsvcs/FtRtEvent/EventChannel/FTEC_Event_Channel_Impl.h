@@ -105,7 +105,6 @@ public:
   TAO_FTEC_ProxyPushSupplier* find_proxy_push_supplier(FtRtecEventChannelAdmin::ObjectId const& id);
   TAO_FTEC_ProxyPushConsumer* find_proxy_push_consumer(FtRtecEventChannelAdmin::ObjectId const& id);
 
-
   CORBA::Object_var make_iogr(CORBA::Object_ptr obj);
 
 protected:

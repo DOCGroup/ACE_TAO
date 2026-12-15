@@ -281,7 +281,6 @@ TAO_Notify_SequencePushConsumer::enqueue_if_necessary (
   return true;
 }
 
-
 void
 TAO_Notify_SequencePushConsumer::push (CORBA::Any const& /*event*/)
 {
@@ -293,7 +292,6 @@ TAO_Notify_SequencePushConsumer::push (CosNotification::StructuredEvent const& /
 {
   //NOP
 }
-
 
 void
 TAO_Notify_SequencePushConsumer::push (CosNotification::EventBatch const& event_batch)

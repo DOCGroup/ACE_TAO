@@ -124,7 +124,6 @@ private:
   ACEXML_Char* encoding_;
 };
 
-
 #include /**/ "ace/post.h"
 
 #endif /* _ACEXML_HTTPCHARSTREAM_H_ */

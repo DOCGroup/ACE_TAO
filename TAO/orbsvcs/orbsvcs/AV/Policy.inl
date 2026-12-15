@@ -16,7 +16,6 @@ TAO_AV_SSRC_Policy::value ()
   return this->ssrc_;
 }
 
-
 ACE_INLINE void
 TAO_AV_SSRC_Policy::value (CORBA::ULong ssrc)
 {

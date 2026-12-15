@@ -148,7 +148,6 @@ interop_WChar_Passer_i::wunion_from_server (CORBA::Short key,
   return wu;
 }
 
-
 CORBA::Boolean
 interop_WChar_Passer_i::any_to_server (const CORBA::Any &test,
                                        CORBA::Short key)

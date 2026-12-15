@@ -207,7 +207,6 @@ ACE_Less_Than<char *>::operator () (char const *lhs, char const *rhs) const
   return (std::strcmp (lhs, rhs) < 0) ? 1 : 0;
 }
 
-
 #if defined (ACE_HAS_WCHAR)
 
 ACE_INLINE unsigned long

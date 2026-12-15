@@ -129,7 +129,6 @@ int TAO::PG_FactoryRegistry::idle (int & result)
   return quit;
 }
 
-
 int TAO::PG_FactoryRegistry::fini ()
 {
   if (this->ior_output_file_ != nullptr)
@@ -144,7 +143,6 @@ int TAO::PG_FactoryRegistry::fini ()
   }
   return 0;
 }
-
 
 void TAO::PG_FactoryRegistry::init (CORBA::ORB_ptr orb, PortableServer::POA_ptr poa)
 {
@@ -184,7 +182,6 @@ int TAO::PG_FactoryRegistry::init (CORBA::ORB_ptr orb)
   // Get the POA object.
   this->poa_ =
     PortableServer::POA::_narrow (poa_object.in ());
-
 
   if (CORBA::is_nil (this->poa_.in()))
   {
@@ -241,7 +238,6 @@ int TAO::PG_FactoryRegistry::init (CORBA::ORB_ptr orb)
 
   return result;
 }
-
 
 ::PortableGroup::FactoryRegistry_ptr TAO::PG_FactoryRegistry::reference()
 {

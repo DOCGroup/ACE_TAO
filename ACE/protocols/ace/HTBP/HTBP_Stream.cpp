@@ -328,7 +328,6 @@ ACE::HTBP::Stream::session (ACE::HTBP::Session *s)
   s->stream (this);
 }
 
-
 ACE_HANDLE
 ACE::HTBP::Stream::get_handle () const
 {

@@ -148,7 +148,6 @@ public:
   long get_total_w   () { return this->total_w_; }
   long get_total_r   () { return this->total_r_; }
 
-
   Connector ();
   virtual ~Connector ();
 
@@ -170,6 +169,5 @@ private:
   void on_new_sender (Sender & sndr);
   void on_delete_sender (Sender & sndr);
 };
-
 
 #endif /* ACE_TESTS_TP_REACTOR_TEST_H */

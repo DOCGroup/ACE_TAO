@@ -153,7 +153,6 @@ ACE_DLL_Handle::open (ACE_TCHAR const *dll_name,
   return 0;
 }
 
-
 int
 ACE_DLL_Handle::close (int unload)
 {

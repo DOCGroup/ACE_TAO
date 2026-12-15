@@ -52,7 +52,6 @@ static int int_str_index [] = {7, 6, 5, 4, 3, 2, 1, 0}; // RL inorder
 static int str_int_index [] = {4, 6, 2, 7, 5, 3, 1, 0}; // RL BFS
 static int str_str_index [] = {4, 2, 1, 0, 3, 6, 5, 7}; // LR preorder
 
-
 int
 run_main (int, ACE_TCHAR *[])
 {
@@ -784,5 +783,4 @@ ACE_RB_Tree_Test<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::test_post_deletion_ite
     ACE_ERROR ((LM_ERROR,
                 ACE_TEXT ("Deprecated rev iter not done but should be\n")));
 }
-
 

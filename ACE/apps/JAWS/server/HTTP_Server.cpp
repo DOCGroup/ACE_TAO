@@ -171,7 +171,6 @@ HTTP_Server::fini ()
   return 0;
 }
 
-
 int
 HTTP_Server::synch_thread_pool (HTTP_Handler_Factory &factory)
 {
@@ -266,7 +265,6 @@ HTTP_Server::thread_per_request (HTTP_Handler_Factory &factory)
                                                   grp_id,
                                                   factory),
                       -1);
-
 
       if (t->open () != 0)
         ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),

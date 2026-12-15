@@ -1,4 +1,3 @@
-
 #include "tao/IFR_Client/IFR_BasicC.h"
 #include <cstring>
 #include "tao/IFR_Client/IFR_Client_Adapter_Impl.h"

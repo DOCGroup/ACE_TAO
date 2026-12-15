@@ -165,7 +165,6 @@ ACE_Service_Gestalt::intrusive_remove_ref (ACE_Service_Gestalt* g)
     }
 }
 
-
 ACE_Service_Gestalt::~ACE_Service_Gestalt ()
 {
   if (this->svc_repo_is_owned_)
@@ -397,9 +396,7 @@ ACE_Service_Gestalt::insert (ACE_Static_Svc_Descriptor *stsd)
   return this->static_svcs_->insert (stsd);
 }
 
-
 ACE_ALLOC_HOOK_DEFINE (ACE_Service_Gestalt)
-
 
 void
 ACE_Service_Gestalt::dump () const
@@ -471,7 +468,6 @@ ACE_Service_Gestalt::initialize (ACE_TCHAR const *svc_name,
   const_cast<ACE_Service_Type *>(srp)->active (1);
   return 0;
 }
-
 
 #if (ACE_USES_CLASSIC_SVC_CONF == 1)
 int
@@ -684,7 +680,6 @@ ACE_Service_Gestalt::resume (ACE_TCHAR const svc_name[])
   return this->repo_->resume (svc_name);
 }
 
-
 int
 ACE_Service_Gestalt::process_directive (ACE_Static_Svc_Descriptor const &ssd,
                                         bool force_replace)
@@ -712,7 +707,6 @@ ACE_Service_Gestalt::process_directive_i (ACE_Static_Svc_Descriptor const &ssd,
           return 0;
         }
     }
-
 
   ACE_Service_Object_Exterminator gobbler;
   void *sym = (ssd.alloc_)(&gobbler);
@@ -939,7 +933,6 @@ ACE_Service_Gestalt::process_directive (ACE_TCHAR const directive[])
 
 } /* process_directive () */
 
-
 int
 ACE_Service_Gestalt::init_svc_conf_file_queue ()
 {
@@ -962,7 +955,6 @@ ACE_Service_Gestalt::init_svc_conf_file_queue ()
 
   return 0;
 } /* init_svc_conf_file_queue () */
-
 
 int
 ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
@@ -1113,7 +1105,6 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
   return result;
 } /* open_i () */
 
-
 int
 ACE_Service_Gestalt::is_opened ()
 {
@@ -1147,7 +1138,6 @@ ACE_Service_Gestalt::process_commandline_directives ()
 
   return result;
 } /* process_commandline_directives () */
-
 
 int
 ACE_Service_Gestalt::parse_args (int argc, ACE_TCHAR *argv[])
@@ -1292,7 +1282,6 @@ ACE_Service_Gestalt::close ()
 
   return 0;
 } /* close () */
-
 
 ACE_END_VERSIONED_NAMESPACE_DECL
 

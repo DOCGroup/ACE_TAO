@@ -431,7 +431,6 @@ run_main (int argc, ACE_TCHAR *argv[])
               ACE_TEXT ("Number of times, that find was called: %d\n"),
               find_called));
 
-
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT (" (%t) exiting main thread\n")));
 

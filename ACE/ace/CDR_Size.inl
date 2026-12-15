@@ -285,7 +285,6 @@ ACE_SizeCDR::write_float_array (ACE_CDR::Float const *x,
                             length);
 }
 
-
 ACE_INLINE ACE_CDR::Boolean
 ACE_SizeCDR::write_double_array (ACE_CDR::Double const *x,
                                    ACE_CDR::ULong length)
@@ -478,6 +477,5 @@ operator<< (ACE_SizeCDR &ss, ACE_OutputCDR::from_wstring x)
   ss.write_wstring (len, x.val_);
   return (ss.good_bit () && (!x.bound_ || len <= x.bound_));
 }
-
 
 ACE_END_VERSIONED_NAMESPACE_DECL

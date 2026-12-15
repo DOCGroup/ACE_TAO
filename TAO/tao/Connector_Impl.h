@@ -45,7 +45,6 @@ public:
   /// Makes TAO_*_Client_Connection_Handlers
   int make_svc_handler (SVC_HANDLER *&sh) override;
 
-
 private:
   /// Pointer to the ORB_Core on which we are activated
   TAO_ORB_Core * const orb_core_;

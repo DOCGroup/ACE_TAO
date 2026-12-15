@@ -1,7 +1,6 @@
 #ifndef SERVICE_CONFIGURATION_PER_ORB_H
 #  define SERVICE_CONFIGURATION_PER_ORB_H
 
-
 #include "ace/Trace.h"
 #include "ace/Service_Config.h"
 
@@ -63,6 +62,5 @@ class ACE_Service_Gestalt_Test : public ACE_Service_Gestalt
 private:
   bool teardown_;
 };
-
 
 #endif /* SERVICE_CONFIGURATION_PER_ORB_H */

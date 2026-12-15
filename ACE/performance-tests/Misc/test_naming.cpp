@@ -172,7 +172,6 @@ void do_testing (int argc, ACE_TCHAR *argv[], int light)
               et.real_time, et.user_time, et.system_time));
 }
 
-
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

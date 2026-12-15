@@ -345,7 +345,6 @@ ACEXML_Parser::parse_external_dtd ()
   return 0;
 }
 
-
 int
 ACEXML_Parser::parse_external_subset ()
 {
@@ -1000,7 +999,6 @@ ACEXML_Parser::parse_content (ACEXML_Char const* startname,
   ACE_NOTREACHED (return 0;)
 }
 
-
 int
 ACEXML_Parser::parse_cdata ()
 {
@@ -1037,7 +1035,6 @@ ACEXML_Parser::parse_cdata ()
     };
   ACE_NOTREACHED (return -1);
 }
-
 
 int
 ACEXML_Parser::parse_entity_decl ()
@@ -1660,7 +1657,6 @@ ACEXML_Parser::parse_element_decl ()
   return 0;
 }
 
-
 int
 ACEXML_Parser::parse_children_definition ()
 {
@@ -1841,7 +1837,6 @@ ACEXML_Parser::parse_child (int skip_open_paren)
       default:
         break;                    // not much to do.
     }
-
 
   return 0;
 }
@@ -2607,7 +2602,6 @@ ACEXML_Parser::getFeature (ACEXML_Char const *name)
     }
   throw ACEXML_SAXNotRecognizedException (name);
 }
-
 
 void
 ACEXML_Parser::setFeature (ACEXML_Char const *name, int boolean_value)

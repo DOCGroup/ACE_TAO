@@ -41,7 +41,6 @@ public:
   ACE_Countdown_Time_T &operator= (ACE_Countdown_Time_T const &) = delete;
   ACE_Countdown_Time_T &operator= (ACE_Countdown_Time_T &&) = delete;
 
-
   /// Destructor, makes sure the max_wait_time that got passed as pointer
   /// to the constructor is updated with the time elapsed.
   ~ACE_Countdown_Time_T ();

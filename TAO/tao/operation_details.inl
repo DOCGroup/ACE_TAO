@@ -254,5 +254,4 @@ TAO_Operation_Details::reply_dispatcher (TAO_Reply_Dispatcher *rd)
   this->reply_dispatcher_ = rd;
 }
 
-
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -11,7 +11,6 @@
 #include "ace/Hash_Multi_Map_Manager_T.h"
 #include "ace/Null_Mutex.h"
 
-
 using HASH_STRING_MAP = ACE_Hash_Multi_Map_Manager<ACE_TCHAR const *, ACE_TCHAR const *, ACE_Hash<ACE_TCHAR const *>, ACE_Equal_To<ACE_TCHAR const *>, ACE_Null_Mutex>;
 
 using HASH_STRING_ENTRY = HASH_STRING_MAP::ENTRY;

@@ -216,12 +216,10 @@ DOVE_Supplier::connected ()
     }
 }
 
-
 void
 DOVE_Supplier::disconnect ()
 {
 }
-
 
 void
 DOVE_Supplier::notify (CORBA::Any &message)
@@ -328,7 +326,6 @@ DOVE_Supplier::get_Scheduler ()
   return 0;
 }
 
-
 int
 DOVE_Supplier::get_EventChannel ()
 {
@@ -360,7 +357,6 @@ DOVE_Supplier::get_EventChannel ()
   return 0;
 }
 
-
 int
 DOVE_Supplier::connect_Supplier ()
 {
@@ -371,7 +367,6 @@ DOVE_Supplier::connect_Supplier ()
       this->current_connection_params_->
         scheduler_var_->
           create (this->current_connection_params_->pod_rt_info_.entry_point);
-
 
     this->current_connection_params_->scheduler_var_->
       set (this->current_connection_params_->rt_info_,

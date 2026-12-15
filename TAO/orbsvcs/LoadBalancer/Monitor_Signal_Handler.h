@@ -49,5 +49,4 @@ private:
   PortableGroup::Location const & location_;
 };
 
-
 #endif  /* TAO_LB_MONITOR_SIGNAL_HANDLER_H */

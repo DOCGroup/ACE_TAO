@@ -5,9 +5,7 @@
 #include "ace/Service_Types.h"
 #include "ace/Log_Category.h"
 
-
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
-
 
 void
 ACE_Dynamic_Service_Base::dump () const

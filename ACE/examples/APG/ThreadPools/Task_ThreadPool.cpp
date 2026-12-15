@@ -105,7 +105,6 @@ int Manager::done ()
   return (shutdown_ == 1);
 }
 
-
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
   Manager tp;

@@ -778,7 +778,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         send_list[i]->close ();
     }
 
-
   ACE_Thread_Manager *tm =
     ACE_Thread_Manager::instance();
 

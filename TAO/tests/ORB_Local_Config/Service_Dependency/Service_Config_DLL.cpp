@@ -171,4 +171,3 @@ ACE_STATIC_SVC_DEFINE (Final_Object,
 // Same factory is used for all service descriptors defined above.
 ACE_FACTORY_DEFINE (Service_Config_DLL, Service_Config_DLL)
 
-

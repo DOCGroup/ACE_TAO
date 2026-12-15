@@ -36,7 +36,6 @@ CORBA::SystemException::_downcast (CORBA::Exception const *exception)
   return dynamic_cast<CORBA::SystemException const *> (exception);
 }
 
-
 #define TAO_STANDARD_SYSTEM_EXCEPTION_LIST \
     TAO_SYSTEM_EXCEPTION (UNKNOWN) \
     TAO_SYSTEM_EXCEPTION (BAD_PARAM) \

@@ -259,7 +259,6 @@ public:
                 int flags,
                 ACE_Time_Value const *timeout);
 
-
   /// Dump the state of an object.
   void dump () const;
 

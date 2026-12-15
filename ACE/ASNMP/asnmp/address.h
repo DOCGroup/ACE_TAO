@@ -160,7 +160,6 @@ public:
   /// return a hash key
   virtual unsigned int hashFunction() const { return 0;};
 
-
 protected:
   /// state of constructed object (1/0)
   /// addr internal representation

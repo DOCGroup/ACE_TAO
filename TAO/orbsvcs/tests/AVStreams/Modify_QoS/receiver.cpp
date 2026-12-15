@@ -52,7 +52,6 @@ Receiver_Callback::streamctrl (AVStreams::StreamCtrl_ptr streamctrl)
   this->streamctrl_ = streamctrl;
 }
 
-
 int
 Receiver_Callback::receive_frame (ACE_Message_Block *frame,
                                   TAO_AV_frame_info *,
@@ -65,7 +64,6 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
   ACE_DEBUG ((LM_DEBUG,
               "Receiver_Callback::receive_frame for frame %d\n",
               ++this->frame_count_));
-
 
   if (this->streamctrl_ != nullptr)
     {

@@ -349,7 +349,6 @@ CDR_Test<T, H>::do_test (int total, int niter, int use_array,
              total,
              ((use_array) ? ACE_TEXT( "" ) : ACE_TEXT( "not " ))));
 
-
   if (!use_array && (total % 4) != 0)
     {
       int lasttotal = total;

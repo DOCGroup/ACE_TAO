@@ -72,7 +72,6 @@ File_Parser<ENTRY>::getint (ACE_INT32 &value)
     return read_result;
 }
 
-
 template <class ENTRY> FP_RETURN_TYPE
 File_Parser<ENTRY>::readword (char buf[])
 {

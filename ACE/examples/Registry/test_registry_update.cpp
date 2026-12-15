@@ -123,7 +123,6 @@ update_counter (HKEY predefined,
   return 0;
 }
 
-
 static void
 setup_names ()
 {

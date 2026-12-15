@@ -382,4 +382,3 @@ Vault_Client_Request_NOOP_Interceptor::receive_exception (
                 exception_id.in ()));
 }
 
-

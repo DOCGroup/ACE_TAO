@@ -184,7 +184,6 @@ Quoter_Generic_Factory_Server::init (int argc,
       return -1;
     }
 
-
   return 0;
 }
 

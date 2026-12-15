@@ -11,7 +11,6 @@
 #include "Consumer.h"
 #include "Supplier.h"
 
-
 #include "ace/Get_Opt.h"
 #include "ace/Sched_Params.h"
 #include <memory>
@@ -46,7 +45,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   //TAO_EC_Default_Factory::init_svcs ();
 
   TAO_EC_Kokyu_Factory::init_svcs ();
-
 
   try
     {

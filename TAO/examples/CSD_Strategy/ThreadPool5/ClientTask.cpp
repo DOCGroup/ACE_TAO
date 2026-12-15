@@ -38,7 +38,6 @@ ClientTask::open(void*)
   return 0;
 }
 
-
 int
 ClientTask::svc()
 {
@@ -189,7 +188,6 @@ ClientTask::svc()
   return 0;
 }
 
-
 int
 ClientTask::close(u_long)
 {
@@ -197,7 +195,6 @@ ClientTask::close(u_long)
              "(%P|%t) ClientTask::close() - enter/exit\n"));
   return 0;
 }
-
 
 bool
 ClientTask::validate_connection ()

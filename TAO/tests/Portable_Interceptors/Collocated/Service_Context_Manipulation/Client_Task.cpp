@@ -50,7 +50,6 @@ Client_Task::run_test (Test_Interceptors::Visual_ptr server)
 {
   server->normal (10);
 
-
   server->nothing ();
 
   try

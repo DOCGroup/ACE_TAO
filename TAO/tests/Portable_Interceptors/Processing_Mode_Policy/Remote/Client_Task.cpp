@@ -44,7 +44,6 @@ Client_Task::svc ()
   return 0;
 }
 
-
 void
 Client_Task::run_test (Test_Interceptors::Visual_ptr server)
 {

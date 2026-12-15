@@ -103,7 +103,6 @@ public:
 
   void reset_policies ();
 
-
 private:
   test_var test_;
   CORBA::ORB_var orb_;

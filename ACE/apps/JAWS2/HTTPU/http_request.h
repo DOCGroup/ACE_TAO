@@ -50,5 +50,4 @@ private:
 #   include "HTTPU/http_request.inl"
 # endif /* ACE_HAS_INLINED_OSCALLS */
 
-
 #endif /* !defined (HTTPU_HTTP_REQUEST_HPP) */

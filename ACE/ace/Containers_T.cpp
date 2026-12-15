@@ -349,7 +349,6 @@ ACE_Double_Linked_List_Iterator_Base<T>::ACE_Double_Linked_List_Iterator_Base (A
   // Do nothing
 }
 
-
 template <class T> T *
 ACE_Double_Linked_List_Iterator_Base<T>::next () const
 {
@@ -362,7 +361,6 @@ ACE_Double_Linked_List_Iterator_Base<T>::next (T *&ptr) const
   ptr = this->not_done ();
   return ptr ? 1 : 0;
 }
-
 
 template <class T> int
 ACE_Double_Linked_List_Iterator_Base<T>::done () const
@@ -625,7 +623,6 @@ ACE_Double_Linked_List_Reverse_Iterator<T>::operator-- (int)
   this->do_advance ();
   return retv;
 }
-
 
 ACE_ALLOC_HOOK_DEFINE_Tc(ACE_Double_Linked_List)
 
@@ -1439,7 +1436,6 @@ ACE_Unbounded_Stack_Iterator<T>::next (T *&item)
     }
 }
 
-
 ACE_ALLOC_HOOK_DEFINE_Tc(ACE_Ordered_MultiSet)
 
   template <class T>
@@ -1478,7 +1474,6 @@ ACE_Ordered_MultiSet<T>::~ACE_Ordered_MultiSet ()
   this->delete_nodes ();
 }
 
-
 template <class T> void
 ACE_Ordered_MultiSet<T>::operator= (ACE_Ordered_MultiSet<T> const &us)
 {
@@ -1490,7 +1485,6 @@ ACE_Ordered_MultiSet<T>::operator= (ACE_Ordered_MultiSet<T> const &us)
       this->copy_nodes (us);
     }
 }
-
 
 template <class T> int
 ACE_Ordered_MultiSet<T>::insert (T const &item)
@@ -1560,7 +1554,6 @@ ACE_Ordered_MultiSet<T>::find (T const &item,
 
   return -1;
 }
-
 
 template <class T> void
 ACE_Ordered_MultiSet<T>::reset ()

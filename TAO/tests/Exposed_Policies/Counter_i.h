@@ -11,7 +11,6 @@
 #include "CounterS.h"
 #include "Policy_Tester.h"
 
-
 class Counter_Servant : public POA_Counter
 {
 public:

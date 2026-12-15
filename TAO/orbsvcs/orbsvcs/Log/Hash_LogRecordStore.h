@@ -296,7 +296,6 @@ protected:
   /// The days of the week that the log should be operational
   DsLogAdmin::WeekMask      weekmask_;
 
-
   ACE_Reactor*                          reactor_;
 
   PortableServer::POA_var   iterator_poa_;

@@ -380,7 +380,6 @@ int hang_member_rand_test (CORBA::ORB_ptr orb,
   return status;
 }
 
-
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {

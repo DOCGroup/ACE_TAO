@@ -49,7 +49,6 @@ ClientTask::open(void*)
   return 0;
 }
 
-
 int
 ClientTask::svc()
 {
@@ -91,13 +90,11 @@ ClientTask::svc()
   return 0;
 }
 
-
 int
 ClientTask::close(u_long)
 {
   return 0;
 }
-
 
 unsigned
 ClientTask::failure_count() const

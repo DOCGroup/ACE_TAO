@@ -359,7 +359,6 @@ Peer_Handler::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result
 // out the message and reinitiate a read.  Otherwise, fail.  In both
 // cases, delete the message sent.
 
-
 void
 Peer_Handler::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
 {

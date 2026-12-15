@@ -106,7 +106,6 @@ TAO::PG_Properties_Support::remove_type_properties (
   }
 }
 
-
 TAO::PG_Property_Set_var
 TAO::PG_Properties_Support::find_typeid_properties (char const *type_id)
 {

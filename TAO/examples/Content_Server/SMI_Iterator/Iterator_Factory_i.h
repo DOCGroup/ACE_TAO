@@ -50,5 +50,4 @@ public:
                     Web_Server::Metadata_Type_out metadata);
 };
 
-
 #endif  /* ITERATOR_FACTORY_I_H */

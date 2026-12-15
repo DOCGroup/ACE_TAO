@@ -64,7 +64,6 @@ Data::Data (CORBA::ORB_var orb)
       CORBA::Object_var obj =
         this->orb_->resolve_initial_references ("RootPOA");
 
-
       if (CORBA::is_nil (obj.in ()))
         {
           ACE_ERROR ((LM_ERROR,
@@ -78,7 +77,6 @@ Data::Data (CORBA::ORB_var orb)
       // Generate values for the member variables.
      this->m_objref1 =
         root_poa->create_reference ("foo");
-
 
       this->m_objref2 =
         root_poa->create_reference ("foo");
