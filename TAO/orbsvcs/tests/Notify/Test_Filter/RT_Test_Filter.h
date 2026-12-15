@@ -41,7 +41,7 @@ protected:
   CosNotifyFilter::ConstraintInfoSeq * add_constraints (CosNotifyFilter::ConstraintExpSeq const & constraint_list) override;
 
   void modify_constraints (CosNotifyFilter::ConstraintIDSeq const & del_list,
-                                   CosNotifyFilter::ConstraintInfoSeq const & modify_list) override;
+                           CosNotifyFilter::ConstraintInfoSeq const & modify_list) override;
 
   CosNotifyFilter::ConstraintInfoSeq * get_constraints (CosNotifyFilter::ConstraintIDSeq const & id_list) override;
 

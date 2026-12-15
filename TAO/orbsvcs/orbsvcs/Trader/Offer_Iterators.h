@@ -71,7 +71,7 @@ public:
    * END SPEC
    */
   CORBA::Boolean next_n (CORBA::ULong n,
-                                 CosTrading::OfferSeq_out offers) override = 0;
+                         CosTrading::OfferSeq_out offers) override = 0;
  protected:
   TAO_Offer_Iterator (TAO_Offer_Iterator const&) = delete;
   TAO_Offer_Iterator& operator= (TAO_Offer_Iterator const&) = delete;

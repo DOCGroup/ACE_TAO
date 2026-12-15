@@ -130,7 +130,7 @@ public:
 
   /// Call back hook.
   int handle_timeout (ACE_Time_Value const &current_time,
-                              void const *arg) override;
+                      void const *arg) override;
 
 private:
   /// Store the expected time of expiration, it is used to print a nice

@@ -20,7 +20,7 @@ public:
   Single_Lookup (char const *usr_name);
   ~Single_Lookup () override;
   Protocol_Record *insert (char const *key_name,
-                                   int max_len = MAXUSERIDNAMELEN) override = 0;
+                           int max_len = MAXUSERIDNAMELEN) override = 0;
   Protocol_Record *get_next_entry () override;
   Protocol_Record *get_each_entry () override;
 

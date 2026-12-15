@@ -15,7 +15,7 @@ public:
 
   // = The skeleton methods
   void slow_operation (Test::Payload const &the_payload,
-                               CORBA::ULong sleep_microseconds) override;
+                       CORBA::ULong sleep_microseconds) override;
 
   void shutdown () override;
 

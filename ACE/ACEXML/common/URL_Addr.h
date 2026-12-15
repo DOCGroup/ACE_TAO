@@ -65,8 +65,8 @@ public:
    *  for @a s, else 0.
    */
   int addr_to_string (ACEXML_Char *s,
-                              size_t size,
-                              int ipaddr_format = 1) const override;
+                      size_t size,
+                      int ipaddr_format = 1) const override;
 
   /**
    *  Transform the current ACE_INET_Addr address into string format. If

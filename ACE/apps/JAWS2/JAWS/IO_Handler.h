@@ -145,17 +145,17 @@ public:
   /// This method will be called when an asynchronous read completes on
   /// a stream.
   void handle_read_stream (ACE_Asynch_Read_Stream::Result const
-                                   &result) override;
+                           &result) override;
 
   /// This method will be called when an asynchronous write completes
   /// on a stream.
   void handle_write_stream (ACE_Asynch_Write_Stream::Result const
-                                    &result) override;
+                            &result) override;
 
   /// This method will be called when an asynchronous transmit file
   /// completes.
   void handle_transmit_file (ACE_Asynch_Transmit_File::Result const
-                                     &result) override;
+                             &result) override;
 
   /// This method will be called when an asynchronous accept completes.
   void handle_accept (ACE_Asynch_Accept::Result const &result) override;

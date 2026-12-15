@@ -20,7 +20,7 @@ public:
                                         char *job_name);
 
   void yield (time_t suspend_time,
-                      Thread_Task* task) override;
+              Thread_Task* task) override;
 
   void wait () override;
   int total_load () override;

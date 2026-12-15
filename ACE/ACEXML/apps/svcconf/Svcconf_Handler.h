@@ -106,8 +106,8 @@ public:
    * Receive notification of the end of an element.
    */
   void endElement (const ACEXML_Char *namespaceURI,
-                           const ACEXML_Char *localName,
-                           const ACEXML_Char *qName) override;
+                   const ACEXML_Char *localName,
+                   const ACEXML_Char *qName) override;
 
   /*
    * End the scope of a prefix-URI mapping.
@@ -118,14 +118,14 @@ public:
    * Receive notification of ignorable whitespace in element content.
    */
   void ignorableWhitespace (const ACEXML_Char *ch,
-                                    int start,
-                                    int length) override;
+                            int start,
+                            int length) override;
 
   /*
    * Receive notification of a processing instruction.
    */
   void processingInstruction (ACEXML_Char const *target,
-                                      ACEXML_Char const *data) override;
+                              ACEXML_Char const *data) override;
 
   /*
    * Receive an object for locating the origin of SAX document events.
@@ -147,15 +147,15 @@ public:
    * Receive notification of the beginning of an element.
    */
   void startElement (const ACEXML_Char *namespaceURI,
-                             const ACEXML_Char *localName,
-                             const ACEXML_Char *qName,
-                             ACEXML_Attributes *atts) override;
+                     const ACEXML_Char *localName,
+                     const ACEXML_Char *qName,
+                     ACEXML_Attributes *atts) override;
 
   /*
    * Begin the scope of a prefix-URI Namespace mapping.
    */
   void startPrefixMapping (ACEXML_Char const *prefix,
-                                   ACEXML_Char const *uri) override;
+                           ACEXML_Char const *uri) override;
 
   // *** Methods inherit from ACEXML_DTDHandler.
 
@@ -163,16 +163,16 @@ public:
    * Receive notification of a notation declaration event.
    */
   void notationDecl (ACEXML_Char const *name,
-                             ACEXML_Char const *publicId,
-                             ACEXML_Char const *systemId) override;
+                     ACEXML_Char const *publicId,
+                     ACEXML_Char const *systemId) override;
 
   /*
    * Receive notification of an unparsed entity declaration event.
    */
   void unparsedEntityDecl (ACEXML_Char const *name,
-                                   ACEXML_Char const *publicId,
-                                   ACEXML_Char const *systemId,
-                                   ACEXML_Char const *notationName) override;
+                           ACEXML_Char const *publicId,
+                           ACEXML_Char const *systemId,
+                           ACEXML_Char const *notationName) override;
 
   // Methods inherit from ACEXML_EnitityResolver.
 
@@ -180,7 +180,7 @@ public:
    * Allow the application to resolve external entities.
    */
   ACEXML_InputSource *resolveEntity (ACEXML_Char const *publicId,
-                                             ACEXML_Char const *systemId) override;
+                                     ACEXML_Char const *systemId) override;
 
   // Methods inherit from ACEXML_ErrorHandler.
 

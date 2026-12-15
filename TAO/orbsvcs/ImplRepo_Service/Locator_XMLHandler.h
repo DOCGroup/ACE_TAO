@@ -63,14 +63,14 @@ public:
 
   /// provide implementation for handling a new XML element
   void startElement (const ACEXML_Char* namespaceURI,
-                             const ACEXML_Char* localName,
-                             const ACEXML_Char* qName,
-                             ACEXML_Attributes* atts) override;
+                     const ACEXML_Char* localName,
+                     const ACEXML_Char* qName,
+                     ACEXML_Attributes* atts) override;
 
   /// provide implementation for handling terminating an XML element
   void endElement (const ACEXML_Char* namespaceURI,
-                           const ACEXML_Char* localName,
-                           const ACEXML_Char* qName) override;
+                   const ACEXML_Char* localName,
+                   const ACEXML_Char* qName) override;
 
  private:
   /// the repository

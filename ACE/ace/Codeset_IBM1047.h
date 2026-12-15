@@ -43,22 +43,22 @@ public:
 
   // = Documented in $ACE_ROOT/ace/CDR_Stream.h
   ACE_CDR::Boolean read_char (ACE_InputCDR &,
-                                      ACE_CDR::Char &) override;
+                              ACE_CDR::Char &) override;
   ACE_CDR::Boolean read_string (ACE_InputCDR &,
-                                        ACE_CDR::Char *&) override;
+                                ACE_CDR::Char *&) override;
   ACE_CDR::Boolean read_string (ACE_InputCDR &,
-                                        std::string &) override;
+                                std::string &) override;
   ACE_CDR::Boolean read_char_array (ACE_InputCDR &,
-                                            ACE_CDR::Char *,
-                                            ACE_CDR::ULong) override;
+                                    ACE_CDR::Char *,
+                                    ACE_CDR::ULong) override;
   ACE_CDR::Boolean write_char (ACE_OutputCDR &,
-                                       ACE_CDR::Char) override;
+                               ACE_CDR::Char) override;
   ACE_CDR::Boolean write_string (ACE_OutputCDR &,
-                                         ACE_CDR::ULong,
-                                         ACE_CDR::Char const *) override;
+                                 ACE_CDR::ULong,
+                                 ACE_CDR::Char const *) override;
   ACE_CDR::Boolean write_char_array (ACE_OutputCDR &,
-                                             ACE_CDR::Char const *,
-                                             ACE_CDR::ULong) override;
+                                     ACE_CDR::Char const *,
+                                     ACE_CDR::ULong) override;
 
   /// Return the native codeset ID as defined in the OSF code and character
   /// set registry, 0x10020417
@@ -87,22 +87,22 @@ public:
 
   // = Documented in $ACE_ROOT/ace/CDR_Stream.h
   ACE_CDR::Boolean read_char (ACE_InputCDR &,
-                                      ACE_CDR::Char &) override;
+                              ACE_CDR::Char &) override;
   ACE_CDR::Boolean read_string (ACE_InputCDR &,
-                                        ACE_CDR::Char *&) override;
+                                ACE_CDR::Char *&) override;
   ACE_CDR::Boolean read_string (ACE_InputCDR &,
-                                        std::string &) override;
+                                std::string &) override;
   ACE_CDR::Boolean read_char_array (ACE_InputCDR &,
-                                            ACE_CDR::Char *,
-                                            ACE_CDR::ULong) override;
+                                    ACE_CDR::Char *,
+                                    ACE_CDR::ULong) override;
   ACE_CDR::Boolean write_char (ACE_OutputCDR &,
-                                       ACE_CDR::Char) override;
+                               ACE_CDR::Char) override;
   ACE_CDR::Boolean write_string (ACE_OutputCDR &,
-                                         ACE_CDR::ULong,
-                                         ACE_CDR::Char const *) override;
+                                 ACE_CDR::ULong,
+                                 ACE_CDR::Char const *) override;
   ACE_CDR::Boolean write_char_array (ACE_OutputCDR &,
-                                             ACE_CDR::Char const *,
-                                             ACE_CDR::ULong) override;
+                                     ACE_CDR::Char const *,
+                                     ACE_CDR::ULong) override;
 
   /// Return the native codeset ID as defined in the OSF code and character
   /// set registry, 0x00010001

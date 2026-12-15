@@ -13,8 +13,8 @@ public:
 
   // = The skeleton methods
   void start_workers (CORBA::Short worker_count,
-                              CORBA::Long milliseconds,
-                              Test::Controller_ptr controller) override;
+                      CORBA::Long milliseconds,
+                      Test::Controller_ptr controller) override;
   void shutdown () override;
 
 private:

@@ -34,7 +34,7 @@ public:
   int handle_timeout (ACE_Time_Value const &tv,
                       void const *arg = 0) override;
   int handle_close (ACE_HANDLE handle,
-                            ACE_Reactor_Mask close_mask) override;
+                    ACE_Reactor_Mask close_mask) override;
 private:
   char const *name_;
 };

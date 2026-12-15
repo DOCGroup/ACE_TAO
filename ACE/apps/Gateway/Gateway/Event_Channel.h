@@ -97,7 +97,7 @@ private:
   /// Periodically callback to perform timer-based performance
   /// profiling.
   int handle_timeout (ACE_Time_Value const &,
-                              void const *arg) override;
+                      void const *arg) override;
 
   /// Used to establish the connections actively.
   Connection_Handler_Connector connector_;

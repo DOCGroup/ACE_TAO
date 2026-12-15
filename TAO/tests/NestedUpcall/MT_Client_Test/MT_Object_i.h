@@ -28,7 +28,7 @@ public:
   ~MT_Object_i () override;
 
   CORBA::Long yadda (CORBA::Long hop_count,
-                             MT_Object_ptr partner) override;
+                     MT_Object_ptr partner) override;
 };
 
 #endif /* MT_OBJECT_IMPL_H */

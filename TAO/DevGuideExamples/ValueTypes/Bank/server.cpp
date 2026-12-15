@@ -53,7 +53,7 @@ public:
     return ret_val;
   }
 
-  void debit(CORBA::Long amt)
+  void debit(CORBA::Long amt) override
   {
     CORBA::Long tmp = balance();
     tmp -= amt;

@@ -45,7 +45,7 @@ class Purging_Handler : public ACE_Event_Handler
 public:
   int handle_input (ACE_HANDLE h) override;
   int handle_close (ACE_HANDLE h,
-                            ACE_Reactor_Mask m) override;
+                    ACE_Reactor_Mask m) override;
 };
 
 int

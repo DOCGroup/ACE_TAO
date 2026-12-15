@@ -44,7 +44,7 @@ public:
   /// This operation returns the next <chunk> of the file starting at
   /// <offset>.  If there are no more bindings, false is returned.
   void next_chunk (Web_Server::Chunk_Type const &chunk,
-                           CORBA::Boolean last_chunk) override;
+                   CORBA::Boolean last_chunk) override;
 
   /// Set metadata associated with received data.
   void metadata (Web_Server::Metadata_Type const &metadata);

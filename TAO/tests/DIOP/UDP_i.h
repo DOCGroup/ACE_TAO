@@ -35,8 +35,8 @@ public:
   ~UDP_i () override;
 
   void invoke (char const *client_name,
-                       UDP_ptr udpHandler,
-                       CORBA::Long request_id) override;
+               UDP_ptr udpHandler,
+               CORBA::Long request_id) override;
 
   /// Shutdown the server.
   void shutdown () override;

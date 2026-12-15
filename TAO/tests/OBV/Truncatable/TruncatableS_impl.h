@@ -50,9 +50,9 @@ public:
       char *& desc) override;
 
   void op5 (CORBA::Any const& val,
-                    char const * id,
-                    ::OBV_TruncatableTest::TValue1_out ov,
-                    char *& desc) override;
+            char const * id,
+            ::OBV_TruncatableTest::TValue1_out ov,
+            char *& desc) override;
 
   void shutdown () override;
 

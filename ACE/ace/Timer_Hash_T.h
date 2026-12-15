@@ -207,7 +207,7 @@ public:
    * timer.  Returns 0 if successful, -1 if not.
    */
   int reset_interval (long timer_id,
-                              ACE_Time_Value const &interval) override;
+                      ACE_Time_Value const &interval) override;
 
   /**
    * Cancel all timer associated with @a type.  If @c dont_call is 0
@@ -217,7 +217,7 @@ public:
    * leak.
    */
   int cancel (TYPE const &type,
-                      int dont_call_handle_close = 1) override;
+              int dont_call_handle_close = 1) override;
 
   /**
    * Cancel the single timer that matches the @a timer_id value (which
@@ -231,8 +231,8 @@ public:
    * this instance of ACE_Timer_Hash_T then user will get a memory leak.
    */
   int cancel (long timer_id,
-                      void const **act = nullptr,
-                      int dont_call_handle_close = 1) override;
+              void const **act = nullptr,
+              int dont_call_handle_close = 1) override;
 
   /**
    * Destroy timer queue. Cancels all timers.
@@ -282,13 +282,13 @@ private:
    * failure.
    */
   long schedule_i (TYPE const &type,
-                           void const *act,
-                           ACE_Time_Value const &future_time,
-                           ACE_Time_Value const &interval) override;
+                   void const *act,
+                   ACE_Time_Value const &future_time,
+                   ACE_Time_Value const &interval) override;
 
   /// Non-locking version of dispatch_info ()
   int dispatch_info_i (ACE_Time_Value const &current_time,
-                               ACE_Timer_Node_Dispatch_Info_T<TYPE> &info) override;
+                       ACE_Timer_Node_Dispatch_Info_T<TYPE> &info) override;
 
   /// Reschedule an "interval" ACE_Timer_Node.
   void reschedule (ACE_Timer_Node_T<TYPE> *) override;

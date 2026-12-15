@@ -104,7 +104,7 @@ public:
   /// This is called after the new connection has been accepted.
   ///FUZZ: enable check_for_lack_ACE_OS
   void open (ACE_HANDLE handle,
-                     ACE_Message_Block &message_block) override;
+             ACE_Message_Block &message_block) override;
 
 protected:
   // These methods are called by the framework
@@ -112,12 +112,12 @@ protected:
   /// This is called when asynchronous read operation from the socket
   /// complete.
   void handle_read_stream (ACE_Asynch_Read_Stream::Result const
-                                   &result) override;
+                           &result) override;
 
   /// This is called when an asynchronous write to the file
   /// completes.
   void handle_write_stream (ACE_Asynch_Write_Stream::Result const
-                                    &result) override;
+                            &result) override;
 
 private:
   int  initiate_read_stream  ();

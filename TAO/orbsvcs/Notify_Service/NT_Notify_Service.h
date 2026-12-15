@@ -43,7 +43,7 @@ public:
 
   /// Initialize the objects argc_ and argv_ attributes values.
   int init (int argc,
-                    ACE_TCHAR *argv[]) override;
+            ACE_TCHAR *argv[]) override;
 
   /// Helper function for setting or reporting command line args
   int set_args (ACE_TCHAR const *args);

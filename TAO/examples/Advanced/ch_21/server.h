@@ -88,14 +88,14 @@ public:
     CCS::Controller::ThermometerSeq* list() override;
     void find(CCS::Controller::SearchSeq & slist) override;
     void change(CCS::Controller::ThermostatSeq const & tlist,
-                        CORBA::Short                           delta) override;
+                CORBA::Short                           delta) override;
 
     CCS::Thermometer_ptr create_thermometer(CCS::AssetType anum,
-                                                    char const*    loc) override;
+                                            char const*    loc) override;
 
     CCS::Thermostat_ptr create_thermostat(CCS::AssetType anum,
-                                                  char const*    loc,
-                                                  CCS::TempType  temp) override;
+                                          char const*    loc,
+                                          CCS::TempType  temp) override;
 
     // Constructor and destructor
     Controller_impl(PortableServer::POA_ptr poa,

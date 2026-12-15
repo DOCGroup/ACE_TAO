@@ -60,7 +60,7 @@ public:
   void set_reply_handler (A::AMI_TestHandler_ptr rh);
 
   int handle_timeout (ACE_Time_Value const &tv,
-                              void const *arg) override;
+                      void const *arg) override;
 
   int handle_exception (ACE_HANDLE fc = ACE_INVALID_HANDLE) override;
 

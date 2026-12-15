@@ -49,7 +49,7 @@ public:
 
   // = Documented in ACE_Event_Handler.
   int handle_timeout (ACE_Time_Value const &tv,
-                              void const *arg = nullptr) override;
+                      void const *arg = nullptr) override;
 
 private:
   /// The adapted object
@@ -86,7 +86,7 @@ public:
   virtual int shutdown () override;
   virtual void consumer_not_exist (TAO_EC_ProxyPushSupplier *proxy) override;
   void system_exception (TAO_EC_ProxyPushSupplier *proxy,
-                                 CORBA::SystemException &) override;
+                         CORBA::SystemException &) override;
 
 private:
   /// Check if the consumers still exists.  It is a helper method for

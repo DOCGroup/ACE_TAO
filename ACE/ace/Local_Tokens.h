@@ -500,8 +500,8 @@ public:
    * == EDEADLK, then deadlock was detected via ace_token_manager.
    */
   int acquire (ACE_TPQ_Entry *caller,
-                       int ignore_deadlock,
-                       int notify) override;
+               int ignore_deadlock,
+               int notify) override;
 
   /// Same as acquire, but fails if would block
   int tryacquire (ACE_TPQ_Entry *caller) override;
@@ -527,7 +527,7 @@ public:
    * owner of the token.
    */
   int renew (ACE_TPQ_Entry *caller,
-                     int requeue_position) override;
+             int requeue_position) override;
 
   /**
    * Relinquish the token.  If there are any waiters then the next one
@@ -547,10 +547,10 @@ public:
   int owners (OWNER_STACK &o, ACE_TCHAR const *id) override;
 
   /// Returns 1 if @a id is waiting for this token.  0 otherwise.
-  virtual int is_waiting_for (ACE_TCHAR const *id);
+  int is_waiting_for (ACE_TCHAR const *id) override;
 
   /// Returns 1 if @a id is an owner of this token.  0 otherwise.
-  virtual int is_owner (ACE_TCHAR const *id);
+  int is_owner (ACE_TCHAR const *id) override;
 
 private:
   /// ACE_Mutex_Token used to lock internal data structures.
@@ -594,8 +594,8 @@ public:
    * == EDEADLK, then deadlock was detected via ACE_Token_Manager.
    */
   int acquire (ACE_TPQ_Entry *caller,
-                       int ignore_deadlock,
-                       int notify) override;
+               int ignore_deadlock,
+               int notify) override;
 
   /// Same as acquire except fails on would block
   int tryacquire (ACE_TPQ_Entry *caller) override;
@@ -621,7 +621,7 @@ public:
    * owner of the token.
    */
   int renew (ACE_TPQ_Entry *caller,
-                     int requeue_position) override;
+             int requeue_position) override;
 
   /**
    * Relinquish the token.  If there are any waiters then the next one
@@ -644,10 +644,10 @@ public:
   int owners (OWNER_STACK &o, ACE_TCHAR const *id) override;
 
   /// Returns 1 if @a id is waiting for this token.  0 otherwise.
-  virtual int is_waiting_for (ACE_TCHAR const *id);
+  int is_waiting_for (ACE_TCHAR const *id) override;
 
   /// Returns 1 if @a id is an owner of this token.  0 otherwise.
-  virtual int is_owner (ACE_TCHAR const *id);
+  int is_owner (ACE_TCHAR const *id) override;
 
 protected:
   /// The number of waiting writers.
@@ -897,10 +897,10 @@ public:
   ~ACE_Null_Token () override = default;
 
   /// Acquire.
-  virtual int acquire (int /* notify */ = 0,
-                       void (* /* sleep_hook */ )(void *) = 0,
-                       ACE_Synch_Options & /* options */ =
-                       ACE_Synch_Options::defaults) { return 0; }
+  int acquire (int /* notify */ = 0,
+               void (* /* sleep_hook */ )(void *) = 0,
+               ACE_Synch_Options & /* options */ =
+               ACE_Synch_Options::defaults) override { return 0; }
 
   /// Renew.
   int renew (int /* requeue_position */ = -1,
@@ -908,7 +908,7 @@ public:
                      ACE_Synch_Options::defaults) override { return 0; }
 
   /// Try acquire.
-  virtual int tryacquire (void (* /* sleep_hook */)(void *) = 0) { return 0; }
+  int tryacquire (void (* /* sleep_hook */)(void *) = 0) override { return 0; }
 
   /// Release.
   int release (ACE_Synch_Options & /* options */ =

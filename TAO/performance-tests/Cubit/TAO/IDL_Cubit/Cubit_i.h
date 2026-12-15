@@ -56,19 +56,19 @@ public:
 
   /// Cube a sequence.
   void cube_long_sequence (const Cubit::long_seq &input,
-                                   Cubit::long_seq_out output) override;
+                           Cubit::long_seq_out output) override;
 
   /// Cube an octet sequence.
   void cube_octet_sequence (const Cubit::octet_seq &input,
-                                    Cubit::octet_seq_out output) override;
+                            Cubit::octet_seq_out output) override;
 
   /// Cube an Many sequence.
   void cube_many_sequence (const Cubit::many_seq & input,
-                                   Cubit::many_seq_out output) override;
+                           Cubit::many_seq_out output) override;
 
   /// Cube a sequence.
   void cube_rti_data (const Cubit::RtiPacket &input,
-                              Cubit::RtiPacket_out output) override;
+                      Cubit::RtiPacket_out output) override;
 
   /// Cube a long in an any
   CORBA::Any * cube_any (const CORBA::Any & any) override;

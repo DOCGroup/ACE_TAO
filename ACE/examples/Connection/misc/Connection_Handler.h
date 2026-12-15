@@ -19,14 +19,14 @@ public:
 protected:
   // Signal the Active Object to stop when called.
   int handle_close (ACE_HANDLE,
-                            ACE_Reactor_Mask) override;
+                    ACE_Reactor_Mask) override;
 
   // Handle input from the client.
   int handle_input (ACE_HANDLE) override;
 
   // Handle timeouts.
   int handle_timeout (ACE_Time_Value const &tv,
-                              void const *arg) override;
+                      void const *arg) override;
 
   // Handle signal.
   int handle_signal (int signum, siginfo_t *, ucontext_t *) override;

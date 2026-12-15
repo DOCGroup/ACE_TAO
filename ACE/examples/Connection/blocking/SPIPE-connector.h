@@ -30,7 +30,7 @@ public:
   // = Demultiplexing hooks.
   int handle_input (ACE_HANDLE) override;
   int handle_close (ACE_HANDLE handle = ACE_INVALID_HANDLE,
-                            ACE_Reactor_Mask mask = ACE_Event_Handler::ALL_EVENTS_MASK) override;
+                    ACE_Reactor_Mask mask = ACE_Event_Handler::ALL_EVENTS_MASK) override;
 
   ACE_HANDLE get_handle () const override;
 

@@ -37,7 +37,7 @@ public:
   /// This operation returns the next <chunk> of the file starting at
   /// <offset>.  If there are no more bindings, false is returned.
   CORBA::Boolean next_chunk (CORBA::ULongLong offset,
-                                     Web_Server::Chunk_Type_out chunk) override;
+                             Web_Server::Chunk_Type_out chunk) override;
 
   /// Destroy the iterator.
   void destroy () override;

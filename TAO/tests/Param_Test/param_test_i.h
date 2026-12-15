@@ -51,33 +51,33 @@ public:
 
   /// test for shorts
   CORBA::Short test_short (CORBA::Short s1,
-                                   CORBA::Short &s2,
-                                   CORBA::Short_out s3) override;
+                           CORBA::Short &s2,
+                           CORBA::Short_out s3) override;
 
   /// test for unsigned long long
   CORBA::ULongLong test_ulonglong (CORBA::ULongLong s1,
-                                           CORBA::ULongLong &s2,
-                                           CORBA::ULongLong_out s3) override;
+                                   CORBA::ULongLong &s2,
+                                   CORBA::ULongLong_out s3) override;
 
   /// test for unbounded strings
   char *test_unbounded_string (char const *s1,
-                                       char *&s2,
-                                       CORBA::String_out s3) override;
+                               char *&s2,
+                               CORBA::String_out s3) override;
 
   /// test for bounded strings
   char *test_bounded_string (char const *s1,
-                                     char *&s2,
-                                     CORBA::String_out s3) override;
+                             char *&s2,
+                             CORBA::String_out s3) override;
 
   /// test for unbounded wstrings
   CORBA::WChar *test_unbounded_wstring (CORBA::WChar const *ws1,
-                                                CORBA::WChar *&ws2,
-                                                CORBA::WString_out ws3) override;
+                                        CORBA::WChar *&ws2,
+                                        CORBA::WString_out ws3) override;
 
   /// test for bounded wstrings
   CORBA::WChar *test_bounded_wstring (CORBA::WChar const *ws1,
-                                              CORBA::WChar *&ws2,
-                                              CORBA::WString_out ws3) override;
+                                      CORBA::WChar *&ws2,
+                                      CORBA::WString_out ws3) override;
 
   /// test for fixed structures
   Param_Test::Fixed_Struct
@@ -210,8 +210,8 @@ public:
                   Param_Test::Var_Array_out a3) override;
 
   CORBA::ULong test_exception (CORBA::ULong s1,
-                                       CORBA::ULong& s2,
-                                       CORBA::ULong_out s3) override;
+                               CORBA::ULong& s2,
+                               CORBA::ULong_out s3) override;
 
   Param_Test::Big_Union*
     test_big_union (const Param_Test::Big_Union& u1,

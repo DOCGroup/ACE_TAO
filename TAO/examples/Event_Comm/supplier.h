@@ -33,8 +33,8 @@ public:
 private:
   /// Handle shutdown signals.
   int handle_signal (int signum,
-                             siginfo_t *,
-                             ucontext_t *) override;
+                     siginfo_t *,
+                     ucontext_t *) override;
 
   /// Handler for keyboard input.
   Supplier_Input_Handler ih_;

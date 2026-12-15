@@ -28,13 +28,13 @@ public:
                     CORBA::Object_ptr forward_to);
 
   PortableServer::Servant incarnate (PortableServer::ObjectId const & oid,
-                                             PortableServer::POA_ptr adapter) override;
+                                     PortableServer::POA_ptr adapter) override;
 
   void etherealize (PortableServer::ObjectId const & oid,
-                            PortableServer::POA_ptr adapter,
-                            PortableServer::Servant serv,
-                            CORBA::Boolean cleanup_in_progress,
-                            CORBA::Boolean remaining_activations) override;
+                    PortableServer::POA_ptr adapter,
+                    PortableServer::Servant serv,
+                    CORBA::Boolean cleanup_in_progress,
+                    CORBA::Boolean remaining_activations) override;
 
   /// Object should be forwarded from now on.
   void forward_requests ();

@@ -81,7 +81,7 @@ public:
   ~TAO_Default_Endpoint_Selector () override;
 
   void select_endpoint (TAO::Profile_Transport_Resolver *r,
-                                ACE_Time_Value *val) override;
+                        ACE_Time_Value *val) override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

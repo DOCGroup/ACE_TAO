@@ -31,12 +31,12 @@ public:
   int handle_output (ACE_HANDLE) override;
   int handle_input (ACE_HANDLE) override;
   int handle_close (ACE_HANDLE,
-                            ACE_Reactor_Mask mask) override;
+                    ACE_Reactor_Mask mask) override;
   int handle_signal (int signum,
                      siginfo_t * = 0,
                      ucontext_t * = 0) override;
   int handle_timeout (ACE_Time_Value const &time,
-                              void const *) override;
+                      void const *) override;
 protected:
   /// @name State handlers
   /// @{

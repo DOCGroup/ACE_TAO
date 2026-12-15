@@ -97,12 +97,12 @@ public:
 
   /// Subscribe the @a consumer to receive events that match
   /// @a filtering_criteria applied by the @c Notifier.
-  virtual void subscribe (Event_Comm::Consumer_ptr Consumer,
-                          char const * filtering_criteria);
+  void subscribe (Event_Comm::Consumer_ptr Consumer,
+                  char const * filtering_criteria) override;
 
   /// Unsubscribe the @a Consumer.
- void unsubscribe (Event_Comm::Consumer *consumer,
-                   char const *filtering_criteria) override;
+  void unsubscribe (Event_Comm::Consumer *consumer,
+                    char const *filtering_criteria) override;
 
 private:
   using MAP_MANAGER = ACE_Map_Manager <Event_Comm::Consumer_ptr, Consumer_Entry *, ACE_Null_Mutex>;

@@ -116,7 +116,7 @@ public:
    * @return The StockBroker object created by the Constructor.
    */
   ::Stock::StockBroker_ptr create (Stock::StockDistributor_ptr dist,
-                                           char const *stock_name) override;
+                                   char const *stock_name) override;
 
   virtual int handle_signal (int signum,
                              siginfo_t * = 0,

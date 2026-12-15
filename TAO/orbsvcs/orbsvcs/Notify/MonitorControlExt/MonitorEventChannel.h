@@ -67,8 +67,8 @@ public:
 
   /// Remove the supplier/consumer proxy id/name mapping.
   void cleanup_proxy (CosNotifyChannelAdmin::ProxyID id,
-                              bool is_supplier,
-                              bool experienced_timeout) override;
+                      bool is_supplier,
+                      bool experienced_timeout) override;
 
   /// Remove the consumer admin id/name mapping.
   virtual void remove_consumeradmin (CosNotifyChannelAdmin::AdminID id);

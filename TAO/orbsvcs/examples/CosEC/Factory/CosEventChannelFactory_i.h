@@ -51,7 +51,7 @@ public:
 
   // = CosEventChannelFactory::ChannelFactory methods.
   CosEventChannelAdmin::EventChannel_ptr create (char const * channel_id,
-                                                         CORBA::Boolean store_in_naming_service) override;
+                                                 CORBA::Boolean store_in_naming_service) override;
 
   void destroy (char const * channel_id, CORBA::Boolean unbind_from_naming_service) override;
 

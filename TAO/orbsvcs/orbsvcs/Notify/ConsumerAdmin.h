@@ -111,10 +111,10 @@ protected:
   void set_qos (CosNotification::QoSProperties const & qos) override;
 
   void validate_qos (CosNotification::QoSProperties const & required_qos,
-                             CosNotification::NamedPropertyRangeSeq_out available_qos) override;
+                     CosNotification::NamedPropertyRangeSeq_out available_qos) override;
 
   void subscription_change (CosNotification::EventTypeSeq const & added,
-                                    CosNotification::EventTypeSeq const & removed) override;
+                            CosNotification::EventTypeSeq const & removed) override;
 
   CosNotifyFilter::FilterID add_filter (CosNotifyFilter::Filter_ptr new_filter) override;
 

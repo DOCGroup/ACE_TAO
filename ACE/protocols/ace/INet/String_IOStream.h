@@ -56,11 +56,11 @@ namespace ACE
               int write_to_stream (char_type const* buffer, std::streamsize length) override;
 
               pos_type seekoff (off_type off,
-                                        seekdir way,
-                                        openmode which) override;
+                                seekdir way,
+                                openmode which) override;
 
               pos_type seekpos (pos_type pos,
-                                        openmode which) override;
+                                openmode which) override;
 
             private:
               enum

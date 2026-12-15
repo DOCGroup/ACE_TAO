@@ -297,7 +297,7 @@ public:
   /// Activate the @a svc_handler by registering it with the <Reactor>
   /// and then calling it's <open> hook.
   int activate_svc_handler (SVC_HANDLER *svc_handler,
-                                    void *arg = nullptr) override;
+                            void *arg = nullptr) override;
 
   /// Dump the state of an object.
   void dump () const;
@@ -359,7 +359,7 @@ public:
    * it into an active object.
    */
   int activate_svc_handler (SVC_HANDLER *svc_handler,
-                                    void *arg = nullptr) override;
+                            void *arg = nullptr) override;
 
   /// Dump the state of an object.
   void dump () const;
@@ -422,7 +422,7 @@ public:
    * child.
    */
   int activate_svc_handler (SVC_HANDLER *svc_handler,
-                                    void *arg = nullptr) override;
+                            void *arg = nullptr) override;
 
   /// Dump the state of an object.
   void dump () const;
@@ -728,7 +728,7 @@ public:
 
   /// This is a no-op.
   int activate_svc_handler (SVC_HANDLER *svc_handler,
-                                    void *arg = nullptr) override;
+                            void *arg = nullptr) override;
 };
 
 template <class T>

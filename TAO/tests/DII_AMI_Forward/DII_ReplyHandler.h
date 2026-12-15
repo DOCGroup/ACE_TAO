@@ -13,9 +13,9 @@ public:
 
   void handle_response (TAO_InputCDR &incoming) override;
   void handle_excep (TAO_InputCDR &incoming,
-                             CORBA::ULong reply_status) override;
+                     CORBA::ULong reply_status) override;
   void handle_location_forward (TAO_InputCDR &incoming,
-                                        CORBA::ULong reply_status) override;
+                                CORBA::ULong reply_status) override;
 private:
   bool &got_reply_;
 };

@@ -47,7 +47,7 @@ public:
   CosNotifyFilter::Filter_ptr create_filter (char const * constraint_grammar) override;
 
   CosNotifyFilter::MappingFilter_ptr create_mapping_filter (char const * constraint_grammar,
-                                                                    CORBA::Any const & default_value) override;
+                                                            CORBA::Any const & default_value) override;
 
   TAO_Notify_Object::ID get_filter_id (CosNotifyFilter::Filter_ptr filter) override;
   CosNotifyFilter::Filter_ptr get_filter (TAO_Notify_Object::ID const& id) override;

@@ -58,7 +58,7 @@ public:
 
   /// Set the references to which requests will be forwarded.
   void forward_references (CORBA::Object_ptr obj1,
-                                   CORBA::Object_ptr obj2) override;
+                           CORBA::Object_ptr obj2) override;
 
   /**
    * @name Methods Required by the Server Request Interceptor

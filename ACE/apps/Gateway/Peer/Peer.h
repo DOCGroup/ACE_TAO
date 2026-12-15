@@ -88,11 +88,11 @@ public:
 
   /// Periodically send events via <ACE_Reactor> timer mechanism.
   int handle_timeout (ACE_Time_Value const &,
-                              void const *arg) override;
+                      void const *arg) override;
 
   /// Perform object termination.
   int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
-                            ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK) override;
+                    ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK) override;
 
 protected:
   using inherited = ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>;

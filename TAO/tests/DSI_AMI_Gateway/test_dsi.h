@@ -30,7 +30,7 @@ public:
    * Turns around and calls invoke, but using AMH style handler
    */
   void _dispatch (TAO_ServerRequest &request,
-                          TAO::Portable_Server::Servant_Upcall *context) override;
+                  TAO::Portable_Server::Servant_Upcall *context) override;
 
   // we need this because it is a pure virtual method in
   // its parent class

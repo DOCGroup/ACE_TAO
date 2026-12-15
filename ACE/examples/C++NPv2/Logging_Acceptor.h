@@ -38,7 +38,7 @@ public:
   // Called when this object is destroyed, e.g., when it's
   // removed from a reactor.
   int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
-                            ACE_Reactor_Mask = 0) override;
+                    ACE_Reactor_Mask = 0) override;
 
   // Return the passive-mode socket's I/O handle.
   ACE_HANDLE get_handle () const override

@@ -43,7 +43,7 @@ public:
    * number, with the port number ACE_DEFAULT_HTTP_PORT.
    */
   int string_to_addr (ACE_TCHAR const *address,
-                              int address_family = AF_UNSPEC) override;
+                      int address_family = AF_UNSPEC) override;
 
   /**
    * Transform the current ACE_INET_Addr address into string format.
@@ -55,8 +55,8 @@ public:
    * the @a buffer is too small, else 0.
    */
   int addr_to_string (ACE_TCHAR *s,
-                              size_t size,
-                              int ipaddr_format = 1) const override;
+                      size_t size,
+                      int ipaddr_format = 1) const override;
 
   /**
    * Transform the current @c ACE_INET_Addr address into string format.

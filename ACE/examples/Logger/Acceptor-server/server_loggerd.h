@@ -38,7 +38,7 @@ protected:
   // = Demultiplexing hooks.
   int handle_input (ACE_HANDLE) override;
   int handle_timeout (ACE_Time_Value const &tv,
-                              void const *arg) override;
+                      void const *arg) override;
 
 private:
   char peer_name_[MAXHOSTNAMELEN + 1];

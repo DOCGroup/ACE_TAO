@@ -55,7 +55,7 @@ public:
    * @return A Cookie object that records this subscription.
    */
   ::Stock::Cookie * subscribe_notifier (::Stock::StockNameConsumer_ptr c,
-                                                ::RTCORBA::Priority priority) override;
+                                        ::RTCORBA::Priority priority) override;
 
   /**
    * Erase the StockNameConsumer object from the StockDistributor object's subscribers' map.

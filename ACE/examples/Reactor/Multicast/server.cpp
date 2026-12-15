@@ -26,7 +26,7 @@ public:
 
   int handle_input (ACE_HANDLE fd) override;
   int handle_timeout (ACE_Time_Value const &tv,
-                              void const *arg) override;
+                      void const *arg) override;
 
   ACE_HANDLE get_handle () const override;
 

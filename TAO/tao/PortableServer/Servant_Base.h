@@ -172,13 +172,13 @@ public:
   //@}
 
   void _collocated_dispatch (::CORBA::Object_ptr obj,
-                                     ::CORBA::Object_out forward_obj,
-                                     bool &is_forwarded,
-                                     TAO::Argument ** args,
-                                     int num_args,
-                                     char const * op,
-                                     size_t op_len,
-                                     TAO::Collocation_Strategy strategy) override;
+                             ::CORBA::Object_out forward_obj,
+                             bool &is_forwarded,
+                             TAO::Argument ** args,
+                             int num_args,
+                             char const * op,
+                             size_t op_len,
+                             TAO::Collocation_Strategy strategy) override;
 
 protected:
   /// Only derived classes can create TAO_ServantBase instances.

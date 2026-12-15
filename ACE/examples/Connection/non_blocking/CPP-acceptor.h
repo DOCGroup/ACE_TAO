@@ -48,7 +48,7 @@ public:
 
   // = Demultiplexing hooks.
   int handle_close (ACE_HANDLE handle,
-                            ACE_Reactor_Mask mask) override;
+                    ACE_Reactor_Mask mask) override;
   // Make sure not to close down the <handle> if we're removed from
   // the <Reactor>.
 

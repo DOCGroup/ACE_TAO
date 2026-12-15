@@ -30,7 +30,7 @@ public:
 
   /// The server-side test operation.
   void server_test (Test::TestScenario scenario,
-                            CORBA::ULongSeq_out myseq) override;
+                    CORBA::ULongSeq_out myseq) override;
 
   /// Shutdown the ORB.
   void shutdown () override;

@@ -19,7 +19,7 @@ public:
 
   // = The skeleton methods
   Test::Timestamp test_method (Test::Timestamp send_time,
-                                       Test::number cl_number) override;
+                               Test::number cl_number) override;
 
   void shutdown () override;
 

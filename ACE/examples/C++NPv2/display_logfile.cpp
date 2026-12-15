@@ -313,7 +313,7 @@ private:
 
 public:
   int put (ACE_Message_Block *mblk,
-                   ACE_Time_Value *) override {
+           ACE_Time_Value *) override {
     if (mblk->msg_type () != ACE_Message_Block::MB_STOP) {
       ACE_Message_Block *separator;
       ACE_NEW_RETURN

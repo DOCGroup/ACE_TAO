@@ -84,10 +84,10 @@ public:
 
   /// Called when object is removed from the ACE_Reactor
   int handle_close (ACE_HANDLE handle,
-                            ACE_Reactor_Mask close_mask) override;
+                    ACE_Reactor_Mask close_mask) override;
 
   /// Handle events being signaled by the main thread.
-  int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0);
+  int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0) override;
 
   /// Called when timer expires.
   int handle_timeout (ACE_Time_Value const &tv,

@@ -39,7 +39,7 @@ namespace ACE
 
       /// Override of ACE base class method.
       int handle_timeout (ACE_Time_Value const& current,
-                                  void const* monitor_query) override;
+                          void const* monitor_query) override;
     };
 
     /**

@@ -92,9 +92,9 @@ public:
    * locking strategy.
    */
   long schedule (TYPE const &type,
-                         void const *act,
-                         ACE_Time_Value const &future_time,
-                         ACE_Time_Value const &interval = ACE_Time_Value::zero) override;
+                 void const *act,
+                 ACE_Time_Value const &future_time,
+                 ACE_Time_Value const &interval = ACE_Time_Value::zero) override;
 
   /// @{
   /**
@@ -149,7 +149,7 @@ public:
    */
   ACE_Time_Value *calculate_timeout (ACE_Time_Value *max) override;
   ACE_Time_Value *calculate_timeout (ACE_Time_Value *max,
-                                             ACE_Time_Value *the_timeout) override;
+                                     ACE_Time_Value *the_timeout) override;
   ACE_Time_Value current_time() override;
   //@}
 

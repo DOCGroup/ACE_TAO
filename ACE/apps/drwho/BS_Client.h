@@ -25,7 +25,7 @@ public:
    * traditional binary search.
    */
   Protocol_Record *insert (char const *key_name,
-                                   int max_len = MAXUSERIDNAMELEN) override;
+                           int max_len = MAXUSERIDNAMELEN) override;
 
   /**
    * An iterator, similar to Binary_Search::get_next_friend, though in

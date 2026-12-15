@@ -94,8 +94,8 @@ public:
   void save_persistent (TAO_Notify::Topology_Saver& saver) override;
   bool change_to_parent () override;
   TAO_Notify::Topology_Object* load_child (ACE_CString const &type,
-                                                   CORBA::Long id,
-                                                   TAO_Notify::NVPList const& attrs) override;
+                                           CORBA::Long id,
+                                           TAO_Notify::NVPList const& attrs) override;
   CosNotifyChannelAdmin::EventChannelFactory_ptr activate_self ();
   void reconnect () override;
   virtual void validate ();

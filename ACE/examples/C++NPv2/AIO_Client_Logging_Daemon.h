@@ -27,7 +27,7 @@ public:
 
   // Called by ACE_Asynch_Acceptor when a client connects.
   void open (ACE_HANDLE new_handle,
-                     ACE_Message_Block &message_block) override;
+             ACE_Message_Block &message_block) override;
 
 protected:
   /// Length of the CDR header.
@@ -57,7 +57,7 @@ public:
 
   // Hook method called when server connection is established.
   void open (ACE_HANDLE new_handle,
-                     ACE_Message_Block &message_block) override;
+             ACE_Message_Block &message_block) override;
 
   // A trivial implementation that is needed to suppress compile
   // warnings/errors.

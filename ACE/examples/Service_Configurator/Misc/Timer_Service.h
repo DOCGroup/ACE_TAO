@@ -21,7 +21,7 @@ public:
   // Initialization hook.
 
   int handle_timeout (ACE_Time_Value const &,
-                              void const *) override;
+                      void const *) override;
   // Timeout hook.
 
   int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;

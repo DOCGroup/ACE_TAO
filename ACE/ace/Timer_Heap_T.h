@@ -137,7 +137,7 @@ public:
    * timer.  Returns 0 if successful, -1 if not.
    */
   int reset_interval (long timer_id,
-                              ACE_Time_Value const &interval) override;
+                      ACE_Time_Value const &interval) override;
 
   /**
    * Cancel all timers associated with @a type.  If @a dont_call_handle_close
@@ -145,7 +145,7 @@ public:
    * cancelled.
    */
   int cancel (TYPE const &type,
-                      int dont_call_handle_close = 1) override;
+              int dont_call_handle_close = 1) override;
 
   /**
    * Cancel the single timer that matches the @a timer_id value (which
@@ -157,8 +157,8 @@ public:
    * succeeded and 0 if the @a timer_id wasn't found.
    */
   int cancel (long timer_id,
-                      void const **act = nullptr,
-                      int dont_call_handle_close = 1) override;
+              void const **act = nullptr,
+              int dont_call_handle_close = 1) override;
 
   /**
    * Destroy timer queue. Cancels all timers.
@@ -205,9 +205,9 @@ protected:
    * be a valid @c timer_id).
    */
   long schedule_i (TYPE const &type,
-                           void const *act,
-                           ACE_Time_Value const &future_time,
-                           ACE_Time_Value const &interval) override;
+                   void const *act,
+                   ACE_Time_Value const &future_time,
+                   ACE_Time_Value const &interval) override;
 
   /// Reschedule an "interval" ACE_Timer_Node.
   void reschedule (ACE_Timer_Node_T<TYPE> *) override;

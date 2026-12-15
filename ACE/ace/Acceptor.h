@@ -450,7 +450,7 @@ protected:
   /// Perform termination activities when {this} is removed from the
   /// {Reactor}.
   int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
-                            ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK) override;
+                    ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK) override;
 
   /// Handle SIGINT.
   int handle_signal (int signum, siginfo_t *, ucontext_t *) override;

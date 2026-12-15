@@ -22,8 +22,8 @@ public:
 
   /// Create a new instance
   CORBA::Object_ptr create_object (CORBA::ORB_ptr orb,
-                                           int argc,
-                                           ACE_TCHAR *argv[]) override;
+                                   int argc,
+                                   ACE_TCHAR *argv[]) override;
 };
 
 // ACE_STATIC_SVC_DECLARE (Loader)

@@ -97,12 +97,12 @@ protected:
 
   /// Get/Set recycle_state (non-locking version).
   int recycle_state_i (void const *recycling_act,
-                               ACE_Recyclable_State new_state) override;
+                       ACE_Recyclable_State new_state) override;
   ACE_Recyclable_State recycle_state_i (void const *recycling_act) const override;
 
   /// Cleanup hint and reset @c *act_holder to zero if @a act_holder != 0.
   int cleanup_hint_i (void const *recycling_act,
-                              void **act_holder) override;
+                      void **act_holder) override;
 
   /// @name Connection helpers
   /// @{
@@ -127,13 +127,13 @@ protected:
                                     int &found);
 
   int connect_svc_handler_i (SVC_HANDLER *&sh,
-                                     ACE_PEER_CONNECTOR_ADDR const &remote_addr,
-                                     ACE_Time_Value *timeout,
-                                     ACE_PEER_CONNECTOR_ADDR const &local_addr,
-                                     bool reuse_addr,
-                                     int flags,
-                                     int perms,
-                                     int &found) override;
+                             ACE_PEER_CONNECTOR_ADDR const &remote_addr,
+                             ACE_Time_Value *timeout,
+                             ACE_PEER_CONNECTOR_ADDR const &local_addr,
+                             bool reuse_addr,
+                             int flags,
+                             int perms,
+                             int &found) override;
 
   /**
    * Connection of the svc_handler with the remote host.  This method

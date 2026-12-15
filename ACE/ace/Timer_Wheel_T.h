@@ -119,20 +119,20 @@ public:
   /// Changes the interval of a timer (and can make it periodic or non
   /// periodic by setting it to ACE_Time_Value::zero or not).
   int reset_interval (long timer_id,
-                              ACE_Time_Value const& interval) override;
+                      ACE_Time_Value const& interval) override;
 
   /// Cancel all timer associated with @a type.  If @a dont_call_handle_close is
   /// 0 then the @c functor will be invoked.  Returns number of timers
   /// cancelled.
   int cancel (TYPE const& type,
-                      int dont_call_handle_close = 1) override;
+              int dont_call_handle_close = 1) override;
 
   // Cancel a timer, storing the magic cookie in act (if nonzero).
   // Calls the functor if dont_call_handle_close is 0 and returns 1
   // on success
   int cancel (long timer_id,
-                      void const** act = nullptr,
-                      int dont_call_handle_close = 1) override;
+              void const** act = nullptr,
+              int dont_call_handle_close = 1) override;
 
   /**
    * Destroy timer queue. Cancels all timers.
@@ -164,9 +164,9 @@ public:
 protected:
   /// Schedules a timer.
   long schedule_i (TYPE const& type,
-                           void const* act,
-                           ACE_Time_Value const& future_time,
-                           ACE_Time_Value const& interval) override;
+                   void const* act,
+                   ACE_Time_Value const& future_time,
+                   ACE_Time_Value const& interval) override;
 
 private:
   // The following are documented in the .cpp file.

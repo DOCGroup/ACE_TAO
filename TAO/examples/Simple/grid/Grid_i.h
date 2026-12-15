@@ -43,12 +43,12 @@ public:
 
   /// Sets the grid value.
   void set (CORBA::Short,
-                    CORBA::Short,
-                    CORBA::Long) override;
+            CORBA::Short,
+            CORBA::Long) override;
 
   /// Gets the grid value.
   CORBA::Long get (CORBA::Short,
-                           CORBA::Short) override;
+                   CORBA::Short) override;
 
   /// Destroy the grid.
   void destroy () override;
@@ -87,7 +87,7 @@ public:
 
   /// This function creates and returns a <Grid>.
   Grid_ptr make_grid (CORBA::Short,
-                              CORBA::Short) override;
+                      CORBA::Short) override;
 
   /// Shutdown the server.
   void shutdown () override;

@@ -43,7 +43,7 @@ public:
 
     /// seek to the offset in file from whence
     CORBA::ULong lseek (CORBA::ULong offset,
-                                CORBA::Long whence) override;
+                        CORBA::Long whence) override;
 
     /// closes the file corresponding to the requested ObjectID
     void destroy () override;

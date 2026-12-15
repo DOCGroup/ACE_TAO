@@ -31,7 +31,7 @@ public:
   /// The Svc_Handler callbacks.
   int handle_input (ACE_HANDLE h) override;
   int handle_close (ACE_HANDLE handle,
-                            ACE_Reactor_Mask close_mask) override;
+                    ACE_Reactor_Mask close_mask) override;
 
 private:
   unsigned int chunks_in;

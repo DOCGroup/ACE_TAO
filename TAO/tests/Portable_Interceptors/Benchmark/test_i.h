@@ -25,7 +25,7 @@ public:
   void authenticate (char const * user) override;
 
   CORBA::Long update_records (CORBA::Long id,
-                                      Test_Interceptors::Secure_Vault::Record const & val) override;
+                              Test_Interceptors::Secure_Vault::Record const & val) override;
 
   void shutdown () override;
 

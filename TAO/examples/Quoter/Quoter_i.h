@@ -42,11 +42,11 @@ public:
 
   /// Make a copy of this object
   CosLifeCycle::LifeCycleObject_ptr copy (CosLifeCycle::FactoryFinder_ptr there,
-                                                  CosLifeCycle::Criteria const &the_criteria) override;
+                                          CosLifeCycle::Criteria const &the_criteria) override;
 
   /// Move this object using <there>
   void move (CosLifeCycle::FactoryFinder_ptr there,
-                     CosLifeCycle::Criteria const &the_criteria) override;
+             CosLifeCycle::Criteria const &the_criteria) override;
 
   /// Removes the object.
   void remove () override;

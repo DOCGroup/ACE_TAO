@@ -18,7 +18,7 @@ class SL_Server : public Single_Lookup
 public:
   SL_Server (char const *packet);
   Protocol_Record *insert (char const *key_name,
-                                   int max_len = MAXUSERIDNAMELEN) override;
+                           int max_len = MAXUSERIDNAMELEN) override;
   Protocol_Record *get_each_entry () override;
 };
 

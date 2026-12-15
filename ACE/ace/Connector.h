@@ -447,7 +447,7 @@ public:
    * Default strategies would be created and used.
    */
   int open (ACE_Reactor *r,
-                    int flags) override;
+            int flags) override;
 
   /**
    * Initialize a connector.  @a flags indicates how SVC_HANDLER's

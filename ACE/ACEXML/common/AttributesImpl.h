@@ -178,7 +178,7 @@ public:
    * Return -1 if we fail to find a match.
    */
   int getIndex (ACEXML_Char const *uri,
-                        ACEXML_Char const *localPart) override;
+                ACEXML_Char const *localPart) override;
 
   /**
    * Return the number of attributes in the list.
@@ -214,7 +214,7 @@ public:
    * Return 0 if we fail to find a match.
    */
   ACEXML_Char const *getType (ACEXML_Char const *uri,
-                                      ACEXML_Char const *localPart) override;
+                              ACEXML_Char const *localPart) override;
 
   /**
    * Look up an attribute's Namespace URI by index.
@@ -239,7 +239,7 @@ public:
    * Return 0 if we fail to find a match.
    */
   ACEXML_Char const *getValue (ACEXML_Char const *uri,
-                                       ACEXML_Char const *localPart) override;
+                               ACEXML_Char const *localPart) override;
 
   /**
    * Set an attribute at index.  Return -1 if index is out of

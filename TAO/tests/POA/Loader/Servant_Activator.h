@@ -68,7 +68,7 @@ public:
    * respectively.
    */
   PortableServer::Servant incarnate (PortableServer::ObjectId const &oid,
-                                             PortableServer::POA_ptr poa) override;
+                                     PortableServer::POA_ptr poa) override;
 
   /**
    * This method is invoked whenever a test object is
@@ -79,10 +79,10 @@ public:
    * servant associated with the object.
    */
   void etherealize (PortableServer::ObjectId const &oid,
-                            PortableServer::POA_ptr adapter,
-                            PortableServer::Servant servant,
-                            CORBA::Boolean cleanup_in_progress,
-                            CORBA::Boolean remaining_activations) override;
+                    PortableServer::POA_ptr adapter,
+                    PortableServer::Servant servant,
+                    CORBA::Boolean cleanup_in_progress,
+                    CORBA::Boolean remaining_activations) override;
 
 private:
   /// The ACE_DLL object which performs the task of loading the dll

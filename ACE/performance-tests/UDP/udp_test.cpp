@@ -85,7 +85,7 @@ public:
   ACE_HANDLE get_handle () const override;
   int handle_input (ACE_HANDLE) override;
   int handle_close (ACE_HANDLE handle,
-                            ACE_Reactor_Mask close_mask) override;
+                    ACE_Reactor_Mask close_mask) override;
 
   //FUZZ: disable check_for_lack_ACE_OS
   /// Send the <buf> to the server.
@@ -468,7 +468,7 @@ public:
   ACE_HANDLE get_handle () const override;
   int handle_input (ACE_HANDLE) override;
   int handle_close (ACE_HANDLE handle,
-                            ACE_Reactor_Mask close_mask) override;
+                    ACE_Reactor_Mask close_mask) override;
 
 private:
   /// Receives datagrams.

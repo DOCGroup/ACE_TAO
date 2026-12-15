@@ -39,7 +39,7 @@ public:
   {}
 
   int handle_timeout (ACE_Time_Value const &tv,
-                              void const *arg) override;
+                      void const *arg) override;
 
   bool trigger_in(const ACE_Time_Value &delay);
 

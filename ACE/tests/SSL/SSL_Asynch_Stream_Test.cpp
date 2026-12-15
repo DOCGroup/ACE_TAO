@@ -96,7 +96,7 @@ public:
   int handle_input (ACE_HANDLE fd = ACE_INVALID_HANDLE) override;
 
   int handle_close (ACE_HANDLE handle,
-                            ACE_Reactor_Mask close_mask) override;
+                    ACE_Reactor_Mask close_mask) override;
 
 private:
   ACE_SSL_SOCK_Acceptor acceptor_;

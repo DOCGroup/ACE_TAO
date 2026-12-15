@@ -41,7 +41,7 @@ public:
     // processing necessary to execute the request.
 
     CORBA::RepositoryId _primary_interface (PortableServer::ObjectId const &oid,
-                                                    PortableServer::POA_ptr poa) override;
+                                            PortableServer::POA_ptr poa) override;
     // The _primary_interface() method receives an ObjectId value and
     // a POA_ptr as input parameters and returns a valid RepositoryId
     // representing the most-derived interface for that oid.
@@ -71,14 +71,14 @@ public:
     ~Agent () override;
 
     Database::Entry_ptr create_entry (char const *key,
-                                              char const *entry_type,
-                                              const Database::NVPairSequence &initial_attributes) override;
+                                      char const *entry_type,
+                                      const Database::NVPairSequence &initial_attributes) override;
 
     Database::Entry_ptr find_entry (char const *key,
-                                            char const *entry_type) override;
+                                    char const *entry_type) override;
 
     void destroy_entry (const char *key,
-                                const char *entry_type) override;
+                        const char *entry_type) override;
 
     void shutdown () override;
 

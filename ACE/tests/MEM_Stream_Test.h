@@ -35,7 +35,7 @@ public:
   static void reset_handler ();
   int handle_input (ACE_HANDLE h) override;
   int handle_close (ACE_HANDLE handle,
-                            ACE_Reactor_Mask close_mask) override;
+                    ACE_Reactor_Mask close_mask) override;
   int svc () override;
 
 private:

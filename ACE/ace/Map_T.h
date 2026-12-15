@@ -522,7 +522,7 @@ public:
 
   /// Initialize a <Map> with size @a length.
   int open (size_t length = ACE_DEFAULT_MAP_SIZE,
-                    ACE_Allocator *alloc = nullptr) override;
+            ACE_Allocator *alloc = nullptr) override;
 
   /// Close down a <Map> and release dynamically allocated resources.
   int close () override;
@@ -534,7 +534,7 @@ public:
    * allow user specified keys. @a key is an "in" parameter.
    */
   int bind (KEY const &key,
-                    VALUE const &value) override;
+            VALUE const &value) override;
 
   /**
    * Add @a key / @a value pair to the map.  @a key is an "inout" parameter
@@ -543,7 +543,7 @@ public:
    * method.
    */
   int bind_modify_key (VALUE const &value,
-                               KEY &key) override;
+                       KEY &key) override;
 
   /**
    * Produce a key and return it through @a key which is an "out"
@@ -565,7 +565,7 @@ public:
    * generator.
    */
   int bind_create_key (VALUE const &value,
-                               KEY &key) override;
+                       KEY &key) override;
 
   /**
    * Add @a value to the map.  The user does not care about the
@@ -581,7 +581,7 @@ public:
   /// Recovers the original key potentially modified by the map during
   /// <bind_modify_key>.
   int recover_key (KEY const &modified_key,
-                           KEY &original_key) override;
+                   KEY &original_key) override;
 
   /**
    * Reassociate @a key with @a value. The function fails if @a key is
@@ -590,7 +590,7 @@ public:
    * not in the map, a new @a key / @a value association is created.
    */
   int rebind (KEY const &key,
-                      VALUE const &value) override;
+              VALUE const &value) override;
 
   /**
    * Reassociate @a key with @a value, storing the old value into the
@@ -600,8 +600,8 @@ public:
    * not in the map, a new @a key / @a value association is created.
    */
   int rebind (KEY const &key,
-                      VALUE const &value,
-                      VALUE &old_value) override;
+              VALUE const &value,
+              VALUE &old_value) override;
 
   /**
    * Reassociate @a key with @a value, storing the old key and value
@@ -612,9 +612,9 @@ public:
    * association is created.
    */
   int rebind (KEY const &key,
-                      VALUE const &value,
-                      KEY &old_key,
-                      VALUE &old_value) override;
+              VALUE const &value,
+              KEY &old_key,
+              VALUE &old_value) override;
 
   /**
    * Associate @a key with @a value if and only if @a key is not in the
@@ -625,11 +625,11 @@ public:
    * for maps that do not allow user specified keys.
    */
   int trybind (KEY const &key,
-                       VALUE &value) override;
+               VALUE &value) override;
 
   /// Locate @a value associated with @a key.
   int find (KEY const &key,
-                    VALUE &value) override;
+            VALUE &value) override;
 
   /// Is @a key in the map?
   int find (KEY const &key) override;
@@ -640,7 +640,7 @@ public:
   /// Remove @a key from the map, and return the @a value associated with
   /// @a key.
   int unbind (KEY const &key,
-                      VALUE &value) override;
+              VALUE &value) override;
 
   /// Return the current size of the map.
   size_t current_size () const override;
@@ -790,7 +790,7 @@ public:
 
   /// Initialize a Map with size @a length.
   int open (size_t length = ACE_DEFAULT_MAP_SIZE,
-                    ACE_Allocator *alloc = nullptr) override;
+            ACE_Allocator *alloc = nullptr) override;
 
   /// Close down a Map and release dynamically allocated resources.
   int close () override;
@@ -802,7 +802,7 @@ public:
    * allow user specified keys. @a key is an "in" parameter.
    */
   int bind (KEY const &key,
-                    VALUE const &value) override;
+            VALUE const &value) override;
 
   /**
    * Add @a key / @a value pair to the map.  @a key is an "inout" parameter
@@ -832,7 +832,7 @@ public:
    * generator.
    */
   int bind_create_key (VALUE const &value,
-                               KEY &key) override;
+                       KEY &key) override;
 
   /**
    * Add @a value to the map.  The user does not care about the
@@ -848,7 +848,7 @@ public:
   /// Recovers the original key potentially modified by the map during
   /// bind_modify_key().
   int recover_key (KEY const &modified_key,
-                           KEY &original_key) override;
+                   KEY &original_key) override;
 
   /**
    * Reassociate @a key with @a value. The function fails if @a key is
@@ -857,7 +857,7 @@ public:
    * not in the map, a new @a key / @a value association is created.
    */
   int rebind (KEY const &key,
-                      VALUE const &value) override;
+              VALUE const &value) override;
 
   /**
    * Reassociate @a key with @a value, storing the old value into the
@@ -867,8 +867,8 @@ public:
    * not in the map, a new @a key / @a value association is created.
    */
   int rebind (KEY const &key,
-                      VALUE const &value,
-                      VALUE &old_value) override;
+              VALUE const &value,
+              VALUE &old_value) override;
 
   /**
    * Reassociate @a key with @a value, storing the old key and value
@@ -879,9 +879,9 @@ public:
    * association is created.
    */
   int rebind (KEY const &key,
-                      VALUE const &value,
-                      KEY &old_key,
-                      VALUE &old_value) override;
+              VALUE const &value,
+              KEY &old_key,
+              VALUE &old_value) override;
 
   /**
    * Associate @a key with @a value if and only if @a key is not in the
@@ -892,11 +892,11 @@ public:
    * for maps that do not allow user specified keys.
    */
   int trybind (KEY const &key,
-                       VALUE &value) override;
+               VALUE &value) override;
 
   /// Locate @a value associated with @a key.
   int find (KEY const &key,
-                    VALUE &value) override;
+            VALUE &value) override;
 
   /// Is @a key in the map?
   int find (KEY const &key) override;
@@ -907,7 +907,7 @@ public:
   /// Remove @a key from the map, and return the @a value associated with
   /// @a key.
   int unbind (KEY const &key,
-                      VALUE &value) override;
+              VALUE &value) override;
 
   /// Return the current size of the map.
   size_t current_size () const override;
@@ -1070,7 +1070,7 @@ public:
 
   /// Initialize a Map with size @a length.
   int open (size_t length = ACE_DEFAULT_MAP_SIZE,
-                    ACE_Allocator *alloc = nullptr) override;
+            ACE_Allocator *alloc = nullptr) override;
 
   /// Close down a Map and release dynamically allocated resources.
   int close () override;
@@ -1082,7 +1082,7 @@ public:
    * allow user specified keys. @a key is an "in" parameter.
    */
   int bind (KEY const &key,
-                    VALUE const &value) override;
+            VALUE const &value) override;
 
   /**
    * Add @a key / @a value pair to the map.  @a key is an "inout" parameter
@@ -1091,7 +1091,7 @@ public:
    * method.
    */
   int bind_modify_key (VALUE const &value,
-                               KEY &key) override;
+                       KEY &key) override;
 
   /**
    * Produce a key and return it through @a key which is an "out"
@@ -1113,7 +1113,7 @@ public:
    * generator.
    */
   int bind_create_key (VALUE const &value,
-                               KEY &key) override;
+                       KEY &key) override;
 
   /**
    * Add @a value to the map.  The user does not care about the
@@ -1129,7 +1129,7 @@ public:
   /// Recovers the original key potentially modified by the map during
   /// bind_modify_key().
   int recover_key (KEY const &modified_key,
-                           KEY &original_key) override;
+                   KEY &original_key) override;
 
   /**
    * Reassociate @a key with @a value. The function fails if @a key is
@@ -1138,7 +1138,7 @@ public:
    * not in the map, a new @a key / @a value association is created.
    */
   int rebind (KEY const &key,
-                      VALUE const &value) override;
+              VALUE const &value) override;
 
   /**
    * Reassociate @a key with @a value, storing the old value into the
@@ -1148,8 +1148,8 @@ public:
    * not in the map, a new @a key / @a value association is created.
    */
   int rebind (KEY const &key,
-                      VALUE const &value,
-                      VALUE &old_value) override;
+              VALUE const &value,
+              VALUE &old_value) override;
 
   /**
    * Reassociate @a key with @a value, storing the old key and value
@@ -1160,9 +1160,9 @@ public:
    * association is created.
    */
   int rebind (KEY const &key,
-                      VALUE const &value,
-                      KEY &old_key,
-                      VALUE &old_value) override;
+              VALUE const &value,
+              KEY &old_key,
+              VALUE &old_value) override;
 
   /**
    * Associate @a key with @a value if and only if @a key is not in the
@@ -1173,11 +1173,11 @@ public:
    * for maps that do not allow user specified keys.
    */
   int trybind (KEY const &key,
-                       VALUE &value) override;
+               VALUE &value) override;
 
   /// Locate @a value associated with @a key.
   int find (KEY const &key,
-                    VALUE &value) override;
+            VALUE &value) override;
 
   /// Is @a key in the map?
   int find (KEY const &key) override;
@@ -1188,7 +1188,7 @@ public:
   /// Remove @a key from the map, and return the @a value associated with
   /// @a key.
   int unbind (KEY const &key,
-                      VALUE &value) override;
+              VALUE &value) override;
 
   /// Return the current size of the map.
   size_t current_size () const override;
@@ -1343,7 +1343,7 @@ public:
 
   /// Initialize a <Map> with size @a length.
   int open (size_t length = ACE_DEFAULT_MAP_SIZE,
-                    ACE_Allocator *alloc = nullptr) override;
+            ACE_Allocator *alloc = nullptr) override;
 
   /// Close down a <Map> and release dynamically allocated resources.
   int close () override;
@@ -1355,7 +1355,7 @@ public:
    * allow user specified keys. @a key is an "in" parameter.
    */
   int bind (KEY const &key,
-                    VALUE const &value) override;
+            VALUE const &value) override;
 
   /**
    * Add @a key / @a value pair to the map.  @a key is an "inout" parameter
@@ -1364,7 +1364,7 @@ public:
    * method.
    */
   int bind_modify_key (VALUE const &value,
-                               KEY &key) override;
+                       KEY &key) override;
 
   /**
    * Produce a key and return it through @a key which is an "out"
@@ -1386,7 +1386,7 @@ public:
    * generator.
    */
   int bind_create_key (VALUE const &value,
-                               KEY &key) override;
+                       KEY &key) override;
 
   /**
    * Add @a value to the map.  The user does not care about the
@@ -1402,7 +1402,7 @@ public:
   /// Recovers the original key potentially modified by the map during
   /// <bind_modify_key>.
   int recover_key (KEY const &modified_key,
-                           KEY &original_key) override;
+                   KEY &original_key) override;
 
   /**
    * Reassociate @a key with @a value. The function fails if @a key is
@@ -1411,7 +1411,7 @@ public:
    * not in the map, a new @a key / @a value association is created.
    */
   int rebind (KEY const &key,
-                      VALUE const &value) override;
+              VALUE const &value) override;
 
   /**
    * Reassociate @a key with @a value, storing the old value into the
@@ -1421,8 +1421,8 @@ public:
    * not in the map, a new @a key / @a value association is created.
    */
   int rebind (KEY const &key,
-                      VALUE const &value,
-                      VALUE &old_value) override;
+              VALUE const &value,
+              VALUE &old_value) override;
 
   /**
    * Reassociate @a key with @a value, storing the old key and value
@@ -1433,9 +1433,9 @@ public:
    * association is created.
    */
   int rebind (KEY const &key,
-                      VALUE const &value,
-                      KEY &old_key,
-                      VALUE &old_value) override;
+              VALUE const &value,
+              KEY &old_key,
+              VALUE &old_value) override;
 
   /**
    * Associate @a key with @a value if and only if @a key is not in the
@@ -1446,11 +1446,11 @@ public:
    * for maps that do not allow user specified keys.
    */
   int trybind (KEY const &key,
-                       VALUE &value) override;
+               VALUE &value) override;
 
   /// Locate @a value associated with @a key.
   int find (KEY const &key,
-                    VALUE &value) override;
+            VALUE &value) override;
 
   /// Is @a key in the map?
   int find (KEY const &key) override;
@@ -1461,7 +1461,7 @@ public:
   /// Remove @a key from the map, and return the @a value associated with
   /// @a key.
   int unbind (KEY const &key,
-                      VALUE &value) override;
+              VALUE &value) override;
 
   /// Return the current size of the map.
   size_t current_size () const override;

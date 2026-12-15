@@ -59,8 +59,8 @@ public:
    *       we should use for the acquired validator.
    */
   ACEXML_Validator *getValidator (ACEXML_Char const *namespaceURI,
-                                          ACEXML_Char const *localName,
-                                          ACEXML_Char const *qName) override;
+                                  ACEXML_Char const *localName,
+                                  ACEXML_Char const *qName) override;
 };
 
 #include /**/ "ace/post.h"

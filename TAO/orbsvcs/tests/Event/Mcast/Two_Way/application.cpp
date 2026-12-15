@@ -88,7 +88,7 @@ private:
     Timeout_Handler (Heartbeat_Application *recv);
     /// Reactor callback.
     int handle_timeout (ACE_Time_Value const& tv,
-                                void const* act) override;
+                        void const* act) override;
   private:
     /// We callback to this object when a message arrives.
     Heartbeat_Application* receiver_;

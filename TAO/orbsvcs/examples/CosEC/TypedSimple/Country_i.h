@@ -18,7 +18,7 @@ public:
   virtual ~Country_i ();
 
   void update_population (const char * country,
-                                  CORBA::Long population) override;
+                          CORBA::Long population) override;
 
   CORBA::Object_ptr get_typed_consumer () override;
 

@@ -59,7 +59,7 @@ public:
    * Read the next batch of ACEXML_Char strings
    */
   int read (ACEXML_Char *str,
-                    size_t len) override;
+            size_t len) override;
 
   /**
    *  Determine the encoding of the file.

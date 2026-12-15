@@ -18,7 +18,7 @@ public:
   // Callback method for deferred synchronous requests.
   void handle_response (TAO_InputCDR &incoming) override;
   void handle_excep (TAO_InputCDR &incoming,
-                             CORBA::ULong reply_status) override;
+                     CORBA::ULong reply_status) override;
 
 private:
   TAO_AMH_DSI_Response_Handler_var response_handler_;

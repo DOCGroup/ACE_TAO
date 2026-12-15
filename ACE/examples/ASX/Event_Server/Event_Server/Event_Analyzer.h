@@ -31,7 +31,7 @@ public:
   int init (int argc, ACE_TCHAR *argv[]) override;
   int fini () override;
   int info (ACE_TCHAR **info_string,
-                    size_t length) const override;
+            size_t length) const override;
 private:
   /// Process watermark control messages.
   virtual int control (ACE_Message_Block *);

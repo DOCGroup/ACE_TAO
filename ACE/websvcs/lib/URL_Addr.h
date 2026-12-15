@@ -206,8 +206,8 @@ public:
   // = The ACE_URL methods, see the documentation above.
   int string_to_addr (const ACE_TCHAR *address) override;
   int addr_to_string (ACE_TCHAR *s,
-                              size_t size,
-                              int flags = 0) const override;
+                      size_t size,
+                      int flags = 0) const override;
   int accept (ACE_URL_Addr_Visitor* visitor) override;
 
 private:
@@ -288,8 +288,8 @@ public:
   // = The ACE_Addr methods, see the documentation above.
   int string_to_addr (const ACE_TCHAR *address) override;
   int addr_to_string (ACE_TCHAR *s,
-                              size_t size,
-                              int flags = 0) const override;
+                      size_t size,
+                      int flags = 0) const override;
   int accept (ACE_URL_Addr_Visitor* visitor) override;
 
 private:
@@ -360,8 +360,8 @@ public:
   // = The ACE_URL methods, see the documentation above.
   int string_to_addr (const ACE_TCHAR *address) override;
   int addr_to_string (ACE_TCHAR *s,
-                              size_t size,
-                              int flags = 0) const override;
+                      size_t size,
+                      int flags = 0) const override;
   int accept (ACE_URL_Addr_Visitor* visitor) override;
 
 private:

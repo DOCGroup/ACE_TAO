@@ -32,17 +32,17 @@ public:
   /// This method is invoked by a POA whenever it receives a request
   /// for MyFoo object that is not currently active.
   PortableServer::Servant preinvoke (const PortableServer::ObjectId &oid,
-                                             PortableServer::POA_ptr adapter,
-                                             char const *operation,
-                                             PortableServer::ServantLocator::Cookie &the_cookie) override;
+                                     PortableServer::POA_ptr adapter,
+                                     char const *operation,
+                                     PortableServer::ServantLocator::Cookie &the_cookie) override;
 
   /// This method is invoked whenever a MyFooServant completes a
   /// request.
   void postinvoke (const PortableServer::ObjectId &oid,
-                           PortableServer::POA_ptr adapter,
-                           char const *operation,
-                           PortableServer::ServantLocator::Cookie the_cookie,
-                           PortableServer::Servant the_servant) override;
+                   PortableServer::POA_ptr adapter,
+                   char const *operation,
+                   PortableServer::ServantLocator::Cookie the_cookie,
+                   PortableServer::Servant the_servant) override;
 
   /// To be removed..
   void set (CORBA::Object_var obj);

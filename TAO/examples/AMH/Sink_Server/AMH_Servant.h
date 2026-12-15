@@ -29,7 +29,7 @@ public:
   void end_test (Test::AMH_RoundtripResponseHandler_ptr _tao_rh) override;
 
   void test_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
-                            Test::Timestamp send_time) override;
+                    Test::Timestamp send_time) override;
 
 protected:
   ACE_Reactor *reactor_;

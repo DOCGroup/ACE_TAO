@@ -44,13 +44,13 @@ public:
   void activate () override;
   void shutdown () override;
   void push (TAO_EC_ProxyPushSupplier* proxy,
-                     RtecEventComm::PushConsumer_ptr consumer,
-                     RtecEventComm::EventSet const& event,
-                     TAO_EC_QOS_Info& qos_info) override;
+             RtecEventComm::PushConsumer_ptr consumer,
+             RtecEventComm::EventSet const& event,
+             TAO_EC_QOS_Info& qos_info) override;
   void push_nocopy (TAO_EC_ProxyPushSupplier* proxy,
-                            RtecEventComm::PushConsumer_ptr consumer,
-                            RtecEventComm::EventSet& event,
-                            TAO_EC_QOS_Info& qos_info) override;
+                    RtecEventComm::PushConsumer_ptr consumer,
+                    RtecEventComm::EventSet& event,
+                    TAO_EC_QOS_Info& qos_info) override;
 
   int add_consumer (RtecEventComm::PushConsumer_ptr consumer);
   int remove_consumer (RtecEventComm::PushConsumer_ptr consumer);

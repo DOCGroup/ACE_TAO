@@ -19,7 +19,7 @@ public:
   Hash_Table ();
   ~Hash_Table () override;
   Protocol_Record *insert (char const *key_name,
-                                   int max_len = MAXUSERIDNAMELEN) override = 0;
+                           int max_len = MAXUSERIDNAMELEN) override = 0;
   Protocol_Record *get_next_entry () override;
   Protocol_Record *get_each_entry () override;
 

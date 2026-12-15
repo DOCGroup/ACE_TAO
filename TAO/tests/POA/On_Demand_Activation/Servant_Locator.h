@@ -29,17 +29,17 @@ public:
   /// This method is invoked by a POA whenever it receives a request
   /// for test object that is not currently active.
   PortableServer::Servant preinvoke (PortableServer::ObjectId const &oid,
-                                             PortableServer::POA_ptr adapter,
-                                             char const *operation,
-                                             PortableServer::ServantLocator::Cookie &the_cookie) override;
+                                     PortableServer::POA_ptr adapter,
+                                     char const *operation,
+                                     PortableServer::ServantLocator::Cookie &the_cookie) override;
 
   /// This method is invoked whenever a test servant completes a
   /// request.
   void postinvoke (PortableServer::ObjectId const &oid,
-                           PortableServer::POA_ptr adapter,
-                           char const *operation,
-                           PortableServer::ServantLocator::Cookie the_cookie,
-                           PortableServer::Servant the_servant) override;
+                   PortableServer::POA_ptr adapter,
+                   char const *operation,
+                   PortableServer::ServantLocator::Cookie the_cookie,
+                   PortableServer::Servant the_servant) override;
 
 private:
   CORBA::ORB_var orb_;

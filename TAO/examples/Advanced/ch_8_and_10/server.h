@@ -80,7 +80,7 @@ public:
     CCS::Controller::ThermometerSeq* list() override;
     void find(CCS::Controller::SearchSeq & slist) override;
     void change(CCS::Controller::ThermostatSeq const & tlist,
-                        CORBA::Short                           delta) override;
+                CORBA::Short                           delta) override;
 
     // Constructor and destructor
     Controller_impl() {}

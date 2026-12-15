@@ -84,7 +84,7 @@ public:
       RtecEventChannelAdmin::ConsumerQOS const& qos,
       int shutdown_event_type) override;
   void dump_results (ACE_TCHAR const* name,
-                             ACE_High_Res_Timer::global_scale_factor_type global_scale_factor) override;
+                     ACE_High_Res_Timer::global_scale_factor_type global_scale_factor) override;
 
 private:
   ACE_Throughput_Stats connect_time_;
@@ -103,7 +103,7 @@ public:
       RtecEventChannelAdmin::SupplierQOS const& qos,
       int shutdown_event_type) override;
   void dump_results (ACE_TCHAR const* name,
-                             ACE_High_Res_Timer::global_scale_factor_type global_scale_factor) override;
+                     ACE_High_Res_Timer::global_scale_factor_type global_scale_factor) override;
 
 private:
   ACE_Throughput_Stats connect_time_;

@@ -15,7 +15,7 @@ public:
 
   // = The skeleton methods
   void more_data (Test::Payload const &payload,
-                          CORBA::Boolean maybe_lost) override;
+                  CORBA::Boolean maybe_lost) override;
 
   void ping () override;
 

@@ -17,10 +17,10 @@ public:
                  Test::Timestamp send_time);
 
   int handle_timeout (ACE_Time_Value const &,
-                              void const *) override;
+                      void const *) override;
 
   int handle_close (ACE_HANDLE handle,
-                            ACE_Reactor_Mask mask) override;
+                    ACE_Reactor_Mask mask) override;
 
 private:
   // Store the RH and the parameter that we send back to the client.

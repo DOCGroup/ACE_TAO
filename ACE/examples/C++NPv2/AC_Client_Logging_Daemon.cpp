@@ -46,7 +46,7 @@ protected:
 
   // <ACE_Reactor> close hook method.
   int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
-                            ACE_Reactor_Mask = 0) override;
+                    ACE_Reactor_Mask = 0) override;
 
   // Pointer to the output handler.
   AC_Output_Handler *output_handler_;

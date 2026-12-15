@@ -86,7 +86,7 @@ public:
   void
   find (CCS::Controller::SearchSeq & slist) override;
   void change (CCS::Controller::ThermostatSeq const & tlist,
-                       CORBA::Short                           delta) override;
+               CORBA::Short                           delta) override;
   CCS::Thermometer_ptr
   create_thermometer (CCS::AssetType      anum,
                       char const*     loc) override;

@@ -50,11 +50,11 @@ public:
 
   /// Create EventChannelDefault_Factory
   void create (TAO_Notify_EventChannelFactory*& channel_factory,
-                       char const* factory_name) override;
+               char const* factory_name) override;
 
   /// Create EventChannel
   void create (TAO_Notify_EventChannel*& channel,
-                       char const* ec_name) override;
+               char const* ec_name) override;
 
   /// Create SupplierAdmin
   void create (TAO_Notify_SupplierAdmin*& admin) override;

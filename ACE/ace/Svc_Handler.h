@@ -142,12 +142,12 @@ public:
    * don't want this behavior make sure you override this method...
    */
   int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
-                            ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK) override;
+                    ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK) override;
 
   /// Default behavior when timeouts occur is to close down the
   /// <Svc_Handler> by calling <handle_close>.
   int handle_timeout (ACE_Time_Value const &time,
-                              void const *) override;
+                      void const *) override;
 
   /// Get the underlying handle associated with the <peer_>.
   ACE_HANDLE get_handle () const override;
@@ -291,7 +291,7 @@ public:
    * has elapsed.
    */
   int put (ACE_Message_Block *message_block,
-                   ACE_Time_Value *timeout = nullptr) override;
+           ACE_Time_Value *timeout = nullptr) override;
 
   /// Flush the ACE_Message_Queue, which writes all the queued
   /// ACE_Message_Blocks to the @c PEER_STREAM.
@@ -300,7 +300,7 @@ public:
   /// This method is not currently implemented -- this is where the
   /// integration with the <Reactor> would occur.
   int handle_timeout (ACE_Time_Value const &time,
-                              void const *) override;
+                      void const *) override;
 
   /// Dump the state of an object.
   void dump () const;

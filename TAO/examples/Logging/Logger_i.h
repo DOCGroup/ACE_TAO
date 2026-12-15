@@ -33,7 +33,7 @@ public:
   /// Writes the @a log_rec to the standard output with the given
   /// verbosity level
   void logv (Logger::Log_Record const &log_rec,
-                     Logger::Verbosity_Level verbosity) override;
+             Logger::Verbosity_Level verbosity) override;
 
   /// Writes the <log_rec> to the standard output.
   void log_twoway (Logger::Log_Record const &log_rec) override;
@@ -41,7 +41,7 @@ public:
   /// Writes the @a log_rec to the standard output with the given
   /// verbosity level
   void logv_twoway (Logger::Log_Record const &log_rec,
-                            Logger::Verbosity_Level verbosity) override;
+                    Logger::Verbosity_Level verbosity) override;
 
   /// Sets the verbosity level. Valid values are {VERBOSE, VERBOSE_LITE
   ///  and SILENT}. Defaults to VERBOSE

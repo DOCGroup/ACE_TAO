@@ -42,7 +42,7 @@ public:
    * respectively.
    */
   PortableServer::Servant incarnate (PortableServer::ObjectId const &oid,
-                                             PortableServer::POA_ptr poa) override;
+                                     PortableServer::POA_ptr poa) override;
 
   /**
    * This method is invoked whenever a test servant is
@@ -53,10 +53,10 @@ public:
    * servant associated with the object.
    */
   void etherealize (PortableServer::ObjectId const &oid,
-                            PortableServer::POA_ptr adapter,
-                            PortableServer::Servant servant,
-                            CORBA::Boolean cleanup_in_progress,
-                            CORBA::Boolean remaining_activations) override;
+                    PortableServer::POA_ptr adapter,
+                    PortableServer::Servant servant,
+                    CORBA::Boolean cleanup_in_progress,
+                    CORBA::Boolean remaining_activations) override;
 
   /// Returns an ObjectId when given a DLL name and the factory
   /// function in the DLL that will create an appropriate Servant.

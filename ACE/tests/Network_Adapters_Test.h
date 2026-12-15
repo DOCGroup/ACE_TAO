@@ -102,7 +102,7 @@ public:
 
   /// Makes clean-up
   int handle_close (ACE_HANDLE handle,
-                            ACE_Reactor_Mask close_mask) override;
+                    ACE_Reactor_Mask close_mask) override;
 
   /// Calls send_echo_check() for all remote_addrs_
   int dispatch_echo_checks (int first_call = 0);
@@ -164,7 +164,7 @@ public:
 
   // De-registers this from the reactor and stops reactors event_loop.
   int handle_close (ACE_HANDLE handle,
-                            ACE_Reactor_Mask close_mask) override;
+                    ACE_Reactor_Mask close_mask) override;
 
   // Called by reactor from the notification queue.
   int handle_input (ACE_HANDLE) override;
@@ -212,7 +212,7 @@ public:
                     unsigned int seconds_timer = 60);
 
   int handle_close (ACE_HANDLE handle,
-                            ACE_Reactor_Mask close_mask) override;
+                    ACE_Reactor_Mask close_mask) override;
 
   // dispatches a new echo-checks series
   int handle_timeout (ACE_Time_Value const & current_time,

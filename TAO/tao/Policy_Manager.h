@@ -44,7 +44,7 @@ public:
         CORBA::PolicyTypeSeq const & ts) override;
 
   void set_policy_overrides (CORBA::PolicyList const & policies,
-                                     CORBA::SetOverrideType set_add) override;
+                             CORBA::SetOverrideType set_add) override;
 
 private:
   TAO_Policy_Manager (TAO_Policy_Manager const &) = delete;

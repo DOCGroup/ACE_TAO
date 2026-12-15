@@ -814,7 +814,7 @@ public:
    * the queue.
    */
   int dequeue_head (ACE_Message_Block *&first_item,
-                            ACE_Time_Value *timeout = nullptr) override;
+                    ACE_Time_Value *timeout = nullptr) override;
 
   /// Dump the state of the queue.
   void dump () const override;
@@ -826,7 +826,7 @@ public:
    * enqueue or dequeue operation.
    */
   int enqueue_tail (ACE_Message_Block *new_item,
-                            ACE_Time_Value *timeout = nullptr) override;
+                    ACE_Time_Value *timeout = nullptr) override;
 
   /**
    * Just call priority enqueue method: head enqueue semantics for dynamic
@@ -835,7 +835,7 @@ public:
    * enqueue or dequeue operation.
    */
   int enqueue_head (ACE_Message_Block *new_item,
-                            ACE_Time_Value *timeout = nullptr) override;
+                    ACE_Time_Value *timeout = nullptr) override;
 
 
   /// Declare the dynamic allocation hooks.
@@ -911,7 +911,7 @@ private:
 
   /// Private method to hide public base class method: just calls base class method
   int peek_dequeue_head (ACE_Message_Block *&first_item,
-                                 ACE_Time_Value *timeout = nullptr) override;
+                         ACE_Time_Value *timeout = nullptr) override;
 };
 
 /**

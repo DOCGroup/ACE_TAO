@@ -24,8 +24,8 @@ class Notifier : public ACE_Event_Handler
  private:
   /// Handle signals that shut us down.
   int handle_signal (int signum,
-                             siginfo_t *,
-                             ucontext_t *) override;
+                     siginfo_t *,
+                     ucontext_t *) override;
 
   /// The notifier server.
   Notifier_Server ns_;

@@ -42,7 +42,7 @@ public:
 
   /// Set the references to which requests will be forwarded.
   void forward_references (CORBA::Object_ptr obj1,
-                                   CORBA::Object_ptr obj2) override;
+                           CORBA::Object_ptr obj2) override;
 
   /// Reset to initial state, like counter etc, keeps the object-references
   void reset () override;

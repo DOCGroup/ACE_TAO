@@ -73,20 +73,20 @@ namespace CORBA
     CORBA::Object_ptr _get_component () override;
 
     void _create_request (CORBA::Context_ptr ctx,
-                                  char const * operation,
-                                  CORBA::NVList_ptr arg_list,
-                                  CORBA::NamedValue_ptr result,
-                                  CORBA::Request_ptr & request,
-                                  CORBA::Flags req_flags) override;
+                          char const * operation,
+                          CORBA::NVList_ptr arg_list,
+                          CORBA::NamedValue_ptr result,
+                          CORBA::Request_ptr & request,
+                          CORBA::Flags req_flags) override;
 
     void _create_request (CORBA::Context_ptr ctx,
-                                  char const * operation,
-                                  CORBA::NVList_ptr arg_list,
-                                  CORBA::NamedValue_ptr result,
-                                  CORBA::ExceptionList_ptr exclist,
-                                  CORBA::ContextList_ptr ctxtlist,
-                                  CORBA::Request_ptr & request,
-                                  CORBA::Flags req_flags) override;
+                          char const * operation,
+                          CORBA::NVList_ptr arg_list,
+                          CORBA::NamedValue_ptr result,
+                          CORBA::ExceptionList_ptr exclist,
+                          CORBA::ContextList_ptr ctxtlist,
+                          CORBA::Request_ptr & request,
+                          CORBA::Flags req_flags) override;
 
     /// Throws NO_IMPLEMENT.
     CORBA::Request_ptr _request (char const * operation) override;

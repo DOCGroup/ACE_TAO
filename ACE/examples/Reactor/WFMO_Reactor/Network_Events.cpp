@@ -36,7 +36,7 @@ public:
 
   int handle_input (ACE_HANDLE handle) override;
   int handle_close (ACE_HANDLE handle,
-                            ACE_Reactor_Mask close_mask) override;
+                    ACE_Reactor_Mask close_mask) override;
   ACE_HANDLE  get_handle () const override;
 
   ACE_SOCK_Stream stream_;
@@ -110,7 +110,7 @@ public:
 
   int handle_input (ACE_HANDLE handle) override;
   int handle_close (ACE_HANDLE handle,
-                            ACE_Reactor_Mask close_mask) override;
+                    ACE_Reactor_Mask close_mask) override;
   ACE_HANDLE get_handle () const override;
 
   ACE_INET_Addr local_address_;

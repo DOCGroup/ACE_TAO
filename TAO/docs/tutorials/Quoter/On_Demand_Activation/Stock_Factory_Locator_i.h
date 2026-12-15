@@ -13,16 +13,16 @@ class Quoter_Stock_Factory_Locator_i : public PortableServer::ServantLocator
 
   // Preinvoke function
   PortableServer::Servant preinvoke (PortableServer::ObjectId const &oid,
-                                             PortableServer::POA_ptr poa,
-                                             char const * operation,
-                                             void * & cookie) override;
+                                     PortableServer::POA_ptr poa,
+                                     char const * operation,
+                                     void * & cookie) override;
 
   // Postinvoke function
   void postinvoke (const PortableServer::ObjectId & oid,
-                           PortableServer::POA_ptr poa,
-                           const char * operation,
-                           void * cookie,
-                           PortableServer::Servant servant) override;
+                   PortableServer::POA_ptr poa,
+                   const char * operation,
+                   void * cookie,
+                   PortableServer::Servant servant) override;
 
  private:
   CORBA::ORB_var orb_;

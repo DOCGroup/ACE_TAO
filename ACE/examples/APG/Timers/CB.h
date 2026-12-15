@@ -22,7 +22,7 @@ public:
                      void const *arg = 0) override;
 
   int handle_close (ACE_HANDLE handle,
-                            ACE_Reactor_Mask close_mask) override;
+                    ACE_Reactor_Mask close_mask) override;
 
 private:
   long timerID_;

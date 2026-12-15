@@ -80,8 +80,8 @@ public:
   /// @param extra_params extra name value pairs that
   ///        were reported for the server
   void load_server (Server_Info *info,
-                            bool server_started,
-                            const NameValues& extra_params) override;
+                    bool server_started,
+                    const NameValues& extra_params) override;
 
   /// create the Activator_Info activator object
   /// @param activator_name the Activator_Info name
@@ -90,12 +90,12 @@ public:
   /// @param extra_params extra name value pairs that
   ///        were reported for the activator
   void load_activator (ACE_CString const& activator_name,
-                               long token,
-                               ACE_CString const& ior,
-                               const NameValues& extra_params) override;
+                       long token,
+                       ACE_CString const& ior,
+                       const NameValues& extra_params) override;
 
   void notify_remote_access (char const * id,
-                                     ImplementationRepository::AAM_Status s) override;
+                             ImplementationRepository::AAM_Status s) override;
 
   /// calls Locator_Repository::report_ior with the Fault Tolerant ImR
   /// Locator's IOR if available, otherwise reporting the ior is delayed
@@ -177,14 +177,14 @@ private:
 
     /// provide implementation for handling a new XML element
     void startElement (const ACEXML_Char* namespaceURI,
-                               const ACEXML_Char* localName,
-                               const ACEXML_Char* qName,
-                               ACEXML_Attributes* attrs) override;
+                       const ACEXML_Char* localName,
+                       const ACEXML_Char* qName,
+                       ACEXML_Attributes* attrs) override;
 
     /// provide implementation for handling terminating an XML element
     void endElement (const ACEXML_Char* namespaceURI,
-                             const ACEXML_Char* localName,
-                             const ACEXML_Char* qName) override;
+                     const ACEXML_Char* localName,
+                     const ACEXML_Char* qName) override;
 
     /// remove the servers and activators that were in the repo but not
     /// in the listings file (this does nothing if existing servers and

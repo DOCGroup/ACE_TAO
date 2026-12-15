@@ -31,7 +31,7 @@ public:
 
   // Called when this handler is removed from the ACE_Reactor.
   int handle_close (ACE_HANDLE handle,
-                            ACE_Reactor_Mask close_mask) override;
+                    ACE_Reactor_Mask close_mask) override;
 };
 // Listing 3
 

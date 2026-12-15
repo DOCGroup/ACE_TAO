@@ -38,7 +38,7 @@ public:
   int svc () override;
 
   int handle_timeout (ACE_Time_Value const &tv,
-                              void const *arg) override;
+                      void const *arg) override;
 
 private:
   enum
@@ -80,7 +80,7 @@ public:
 
   /// Keep track of the number of timeouts.
   int handle_timeout (ACE_Time_Value const &tv,
-                              void const *arg) override;
+                      void const *arg) override;
 
   /// Keep track of the number of I/O events.
   int handle_input (ACE_HANDLE) override;

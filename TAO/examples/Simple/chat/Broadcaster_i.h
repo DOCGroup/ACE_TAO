@@ -34,14 +34,14 @@ public:
 
   /// Saves receiver references in a list.
   void add (Receiver_ptr receiver,
-                    char const *nickname) override;
+            char const *nickname) override;
 
   /// Removes receiver references from the list.
   void remove (Receiver_ptr receiver) override;
 
   /// Called by Broadcaster clients to send messages.
   void say (Receiver_ptr receiver,
-                    char const *text) override;
+            char const *text) override;
 
 public:
   /// The ORB manager.

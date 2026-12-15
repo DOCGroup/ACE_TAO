@@ -31,11 +31,11 @@ public:
 
   // This is called to pass the new connection's addresses.
   void addresses (ACE_INET_Addr const& peer,
-                          ACE_INET_Addr const& local) override;
+                  ACE_INET_Addr const& local) override;
 
   /// This is called after the new connection has been accepted.
   void open (ACE_HANDLE handle,
-                     ACE_Message_Block &message_block) override;
+             ACE_Message_Block &message_block) override;
   void cancel ();
 
 protected:
@@ -84,7 +84,7 @@ class Client : public ACE_Service_Handler
 public:
   /// This is called after the new connection has been established.
   void open (ACE_HANDLE handle,
-                     ACE_Message_Block &message_block) override;
+             ACE_Message_Block &message_block) override;
 
   Client ();
   Client (TestData *tester, int id);
@@ -98,7 +98,7 @@ public:
 
   // This is called to pass the new connection's addresses.
   void addresses (ACE_INET_Addr const& peer,
-                          ACE_INET_Addr const& local) override;
+                  ACE_INET_Addr const& local) override;
 
   /// This is called when asynchronous reads from the socket complete
   void handle_read_stream (ACE_Asynch_Read_Stream::Result const &result) override;

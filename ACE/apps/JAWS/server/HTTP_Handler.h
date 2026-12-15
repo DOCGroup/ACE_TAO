@@ -205,7 +205,7 @@ public:
    * This will act as a creation point for new handlers.
    */
   void open (ACE_HANDLE handle,
-                     ACE_Message_Block &message_block) override;
+             ACE_Message_Block &message_block) override;
 
 private:
   /**

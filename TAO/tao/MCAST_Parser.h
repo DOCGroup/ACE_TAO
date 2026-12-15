@@ -43,7 +43,7 @@ public:
 
   /// Parse the ior-string that is passed.
   CORBA::Object_ptr parse_string (char const *ior,
-                                          CORBA::ORB_ptr orb) override;
+                                  CORBA::ORB_ptr orb) override;
 
 private:
   CORBA::Object_ptr multicast_to_service (char const *service_name,

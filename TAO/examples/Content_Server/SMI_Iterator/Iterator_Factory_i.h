@@ -38,8 +38,8 @@ public:
    * @a contents.
    */
   void get_iterator (char const *pathname,
-                             Web_Server::Content_Iterator_out contents,
-                             Web_Server::Metadata_Type_out metadata) override;
+                     Web_Server::Content_Iterator_out contents,
+                     Web_Server::Metadata_Type_out metadata) override;
 
   /// Set the file modification date in the metadata structure.
   int modification_date (ACE_stat *file_status,

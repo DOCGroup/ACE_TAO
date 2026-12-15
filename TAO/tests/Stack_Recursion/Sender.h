@@ -24,7 +24,7 @@ public:
 
   // = The skeleton methods
   CORBA::Boolean get_data (CORBA::ULong size,
-                                   Test::Payload_out payload) override;
+                           Test::Payload_out payload) override;
 
   CORBA::Long get_event_count () override;
 

@@ -13,7 +13,7 @@ public:
   Crasher ();
 
   int handle_timeout (ACE_Time_Value const & current_time,
-                              void const * arg) override;
+                      void const * arg) override;
 };
 
 Client_Peer::Client_Peer (CORBA::ORB_ptr orb)

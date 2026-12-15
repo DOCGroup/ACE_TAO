@@ -79,7 +79,7 @@ public:
    * Activating or deactivating a feature.
    */
   void setFeature (ACEXML_Char const *name,
-                           int boolean_value) override;
+                   int boolean_value) override;
 
   /*
    * Look up the value of a property.
@@ -90,7 +90,7 @@ public:
    * Set the value of a property.
    */
   void setProperty (ACEXML_Char const *name,
-                            void *value) override;
+                    void *value) override;
 
   /*
    * Parse an XML document.

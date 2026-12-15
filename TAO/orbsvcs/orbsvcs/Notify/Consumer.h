@@ -153,14 +153,14 @@ protected:
 
   // Dispatch updates
   void dispatch_updates_i (CosNotification::EventTypeSeq const& added,
-                                   CosNotification::EventTypeSeq const& removed) override;
+                           CosNotification::EventTypeSeq const& removed) override;
 
   /// Get the shared Proxy Lock
   TAO_SYNCH_MUTEX* proxy_lock ();
 
 protected:
   int handle_timeout (ACE_Time_Value const& current_time,
-                              void const* act = nullptr) override;
+                      void const* act = nullptr) override;
 
 
   /// Schedule timer

@@ -46,7 +46,7 @@ public:
   /// Return the Account interface with the given name from the server.
   /// Put the initial balance specified in the new account.
   Bank::Account_ptr open (char const *name,
-                                  CORBA::Float initial_balance) override;
+                          CORBA::Float initial_balance) override;
 
   /// Close the given account.
   void close (Bank::Account_ptr) override;

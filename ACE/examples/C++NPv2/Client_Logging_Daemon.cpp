@@ -47,7 +47,7 @@ public:
   // Reactor hook methods.
   int handle_input (ACE_HANDLE handle) override;
   int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
-                            ACE_Reactor_Mask = 0) override;
+                    ACE_Reactor_Mask = 0) override;
 
 protected:
   // Forward log records to the server logging daemon.
@@ -108,7 +108,7 @@ public:
   // Reactor hook methods.
   int handle_input (ACE_HANDLE handle) override;
   int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
-                            ACE_Reactor_Mask = 0) override;
+                    ACE_Reactor_Mask = 0) override;
   ACE_HANDLE get_handle () const override;
 
 protected:

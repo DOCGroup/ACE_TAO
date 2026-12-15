@@ -179,7 +179,7 @@ public:
   /// This is called after the new connection has been accepted.
   ///FUZZ: enable check_for_lack_ACE_OS
   void open (ACE_HANDLE handle,
-                     ACE_Message_Block &message_block) override;
+             ACE_Message_Block &message_block) override;
 
   static long get_number_sessions () { return sessions_; }
 

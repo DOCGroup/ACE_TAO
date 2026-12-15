@@ -50,8 +50,8 @@ public:
   /// Set QoS for this RAPI session. The socket parameter is used to confirm if
   /// this QoS session was subscribed to by the socket.
   int qos (ACE_SOCK *socket,
-                   ACE_QoS_Manager *qos_manager,
-                   ACE_QoS const &ace_qos) override;
+           ACE_QoS_Manager *qos_manager,
+           ACE_QoS const &ace_qos) override;
 
   /**
    * Sets the QoS for this session object to ace_qos. Does not interfere with the
@@ -172,8 +172,8 @@ public:
   /// Set QoS for this GQoS session. The socket parameter is used to confirm if
   /// this QoS session was subscribed to by the socket.
   int qos (ACE_SOCK *socket,
-                   ACE_QoS_Manager *qos_manager,
-                   ACE_QoS const &ace_qos) override;
+           ACE_QoS_Manager *qos_manager,
+           ACE_QoS const &ace_qos) override;
 
   /**
    * Sets the QoS for this session object to ace_qos. Does not interfere with the

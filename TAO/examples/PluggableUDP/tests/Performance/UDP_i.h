@@ -28,7 +28,7 @@ public:
   void setResponseHandler (UDP_ptr udpHandler) override;
 
   void invoke (char const *client_name,
-                       CORBA::Long request_id) override;
+               CORBA::Long request_id) override;
 
   void reset (char const * client_name) override;
 

@@ -36,7 +36,7 @@ public:
 
   /// Dummy method to prevent hidden TAO_Notify_Proxy::activate warning.
   CORBA::Object_ptr activate (PortableServer::Servant servant,
-                                      CORBA::Long id) override;
+                              CORBA::Long id) override;
 
   /// Dispatch Event to consumer
   void deliver (TAO_Notify_Method_Request_Dispatch_No_Copy & request) override;

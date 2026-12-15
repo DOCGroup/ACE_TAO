@@ -74,10 +74,10 @@ public:
    * token server.  Asynchronous operations are not supported.
    * Returns 0 on success, -1 on failure with @c errno == problem.
    */
-  virtual int acquire (int notify = 0,
-                       void (*sleep_hook)(void *) = 0,
-                       ACE_Synch_Options &options =
-                       ACE_Synch_Options::synch);
+  int acquire (int notify = 0,
+               void (*sleep_hook)(void *) = 0,
+               ACE_Synch_Options &options =
+               ACE_Synch_Options::synch) override;
 
   /**
    * Try to acquire the distributed token.  If the token is already
@@ -85,7 +85,7 @@ public:
    * Returns 0 on success (the token was acquired), and -1 with
    * EWOULDBLOCK if the token was already held.
    */
-  virtual int tryacquire (void (*sleep_hook)(void *) = 0);
+  int tryacquire (void (*sleep_hook)(void *) = 0) override;
 
   /**
    * Renew the token by offering to release it if there are any other
@@ -101,8 +101,8 @@ public:
    * waiter list.)
    */
   int renew (int requeue_position = 0,
-                     ACE_Synch_Options &options =
-                     ACE_Synch_Options::synch) override;
+             ACE_Synch_Options &options =
+             ACE_Synch_Options::synch) override;
 
   /**
    * Release the distributed token. Similar to ACE_Local_Mutex, if the
@@ -111,7 +111,7 @@ public:
    * problem.
    */
   int release (ACE_Synch_Options &options =
-                       ACE_Synch_Options::synch) override;
+               ACE_Synch_Options::synch) override;
 
   /// Become interface compliant for our guards.  This has no
   /// functionality.

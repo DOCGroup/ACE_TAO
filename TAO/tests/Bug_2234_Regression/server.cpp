@@ -425,7 +425,7 @@ public:
   Test::MyArray_slice *TestArray(
     Test::MyArray const a,
     Test::MyArray_out b,
-    Test::MyArray c)
+    Test::MyArray c) override
   {
     ACE_DEBUG( (LM_INFO, ". in TestArray\n") );
     if (a[0].length () != 1)

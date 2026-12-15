@@ -24,7 +24,7 @@ public:
   int handle_timeout (const ACE_Time_Value & tv,
                       const void *arg = 0) override;
   int handle_close (ACE_HANDLE handle,
-                            ACE_Reactor_Mask close_mask) override;
+                    ACE_Reactor_Mask close_mask) override;
 
   //FUZZ: disable check_for_lack_ACE_OS
   int send (const char *buf, size_t len, ACE_INET_Addr const &);
