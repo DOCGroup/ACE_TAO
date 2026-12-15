@@ -1,22 +1,14 @@
-
-//=============================================================================
 /**
- *  @file    ub_str_seq.cpp
- *
- *  tests unbounded string sequences
- *
+ *  @file ub_str_seq.cpp
+ *  @brief tests unbounded string sequences
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "helper.h"
 #include <cstring>
 #include "ub_str_seq.h"
 
-// ************************************************************************
 //               Test_String_Sequence
-// ************************************************************************
 
 Test_String_Sequence::Test_String_Sequence ()
   : opname_ (CORBA::string_dup ("test_strseq")),

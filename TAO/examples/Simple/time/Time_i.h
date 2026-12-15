@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    Time_i.h
- *
- *  This class implements the Time IDL interface.
- *
+ *  @file Time_i.h
+ *  @brief This class implements the Time IDL interface.
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TIME_I_H
 #define TIME_I_H

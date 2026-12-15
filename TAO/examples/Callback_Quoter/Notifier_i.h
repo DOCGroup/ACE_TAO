@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    Notifier_i.h
- *
- *  Defines the implementation header for the Supplier interface.
- *
+ *  @file Notifier_i.h
+ *  @brief Defines the implementation header for the Supplier interface.
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef NOTIFIER_I_H
 #define NOTIFIER_I_H
@@ -35,7 +30,6 @@
 class Notifier_i : public POA_Notifier
 {
 public:
-  /// Constructor.
   Notifier_i () = default;
 
   /// Destructor.
@@ -49,7 +43,6 @@ public:
 
   /// Remove the consumer object.
   void unregister_callback (Callback_Quoter::Consumer_ptr consumer_handler) override;
-
 
   /// Get the market status.
   void market_status (char const *stock_name, CORBA::Long stock_value) override;

@@ -1,5 +1,3 @@
-// ****************************************************************
-
 #include "tao/ORB_Core_TSS_Resources.h"
 #include "tao/ORB_Core.h"
 
@@ -222,8 +220,6 @@ TAO_Leader_Follower::set_new_leader_generator(TAO_New_Leader_Generator *new_lead
 {
   this->new_leader_generator_ = new_leader_generator;
 }
-
-// ****************************************************************
 
 ACE_INLINE
 TAO_LF_Client_Thread_Helper::TAO_LF_Client_Thread_Helper (TAO_Leader_Follower &leader_follower)

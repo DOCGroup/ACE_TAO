@@ -1,8 +1,6 @@
 /**
- *  @file    os_stdbool.h
- *
- *  boolean type and values
- *
+ *  @file os_stdbool.h
+ *  @brief boolean type and values
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

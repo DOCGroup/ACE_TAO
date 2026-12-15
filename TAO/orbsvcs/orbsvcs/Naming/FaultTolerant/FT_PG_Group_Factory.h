@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- * @file  FT_PG_Group_Factory.h
- *
- *
+ * @file FT_PG_Group_Factory.h
  * @author Byron Harris <harrisb@ociweb.com>
  */
-//=============================================================================
 
 #ifndef FT_TAO_PG_GROUP_FACTORY_H
 #define FT_TAO_PG_GROUP_FACTORY_H
@@ -37,10 +33,8 @@ namespace TAO
   class TAO_FtNaming_Export FT_PG_Group_Factory : public PG_Group_Factory
   {
   public:
-    /// Constructor.
     FT_PG_Group_Factory () = default;
 
-    /// Destructor.
     ~FT_PG_Group_Factory () override = default;
 
     /**

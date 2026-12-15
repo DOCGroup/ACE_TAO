@@ -1,8 +1,6 @@
 /**
  * @file SL3_PolicyFactory.h
- *
- * PolicyFactory implementation for the SecurityLevel3 policies.
- *
+ * @brief PolicyFactory implementation for the SecurityLevel3 policies.
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

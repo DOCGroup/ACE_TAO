@@ -10,7 +10,6 @@
 class  Test_i : public virtual POA_Test
 {
 public:
-  //Constructor
   Test_i (short server_num, CORBA::Short reply_delay_secs);
 
   //Destructor

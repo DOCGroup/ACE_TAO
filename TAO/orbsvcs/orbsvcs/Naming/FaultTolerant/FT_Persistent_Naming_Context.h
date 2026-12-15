@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file   FT_Persistent_Naming_Context.h
- *
+ *  @file FT_Persistent_Naming_Context.h
  *  @author Kevin Stanley <stanleyk@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_FT_PERSISTENT_NAMING_CONTEXT_H
 #define TAO_FT_PERSISTENT_NAMING_CONTEXT_H
@@ -43,7 +40,6 @@ public:
                                     HASH_MAP *map = nullptr,
                                     ACE_UINT32 *counter = nullptr);
 
-  /// Destructor.
   ~TAO_FT_Persistent_Naming_Context () override = default;
 
   /**

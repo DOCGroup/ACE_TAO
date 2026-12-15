@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file   Entries.h
- *
+ *  @file Entries.h
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_ENTRIES_H
 #define TAO_ENTRIES_H

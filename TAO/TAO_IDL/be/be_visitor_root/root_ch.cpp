@@ -1,19 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    root_ch.cpp
- *
- *  Visitor generating code for Root in the client header
- *
+ *  @file root_ch.cpp
+ *  @brief Visitor generating code for Root in the client header
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "root.h"
 
-// ********************************
 // Root visitor for client header
-// ********************************
 
 be_visitor_root_ch::be_visitor_root_ch (be_visitor_context *ctx)
   : be_visitor_root (ctx)

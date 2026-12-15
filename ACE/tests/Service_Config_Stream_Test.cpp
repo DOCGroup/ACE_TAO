@@ -1,5 +1,5 @@
 /// @file Service_Config_Stream_Test.cpp
-/// This test exercises ACE_Service_Config assembling a stream.
+/// @brief This test exercises ACE_Service_Config assembling a stream.
 ///
 /// @author Steve Huston <shuston@riverace.com>
 

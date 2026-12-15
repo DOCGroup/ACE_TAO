@@ -31,13 +31,10 @@ public:
   // Checks for errors in the template param refs of an alias.
   bool match_param_refs (UTL_StrList const& refs, UTL_Scope *decl_scope);
 
-  // AST Dumping.
   void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Cleanup function.
   void destroy () override;
 
-  // Visiting.
   int ast_accept (ast_visitor *visitor) override;
 
   // Scope Management Protocol
@@ -50,14 +47,14 @@ protected:
   std::unique_ptr<FE_Utils::T_PARAMLIST_INFO> template_params_;
 
 private:
-  // Match with a template arg.
+  /// Match with a template arg.
   bool match_one_param (FE_Utils::T_Param_Info *param,
                         AST_Decl *d);
 
-  // Find one of our params by name.
+  /// Find one of our params by name.
   FE_Utils::T_Param_Info *find_param (std::string const& name);
 
-  // Match a param with an aliased id by type.
+  /// Match a param with an aliased id by type.
   bool match_param_by_type (FE_Utils::T_Param_Info *param);
 };
 

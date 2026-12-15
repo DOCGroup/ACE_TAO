@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    tie_sh.cpp
+ *  @file tie_sh.cpp
  *
- *  Visitor generating code for TIE class for an Interface in the header
+ *  @brief Visitor generating code for TIE class for an Interface in the header
  *  file.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "interface.h"
 

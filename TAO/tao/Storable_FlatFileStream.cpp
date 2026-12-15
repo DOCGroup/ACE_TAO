@@ -1,11 +1,8 @@
-//=============================================================================
 /**
- * @file  Storable_FlatFileStream.cpp
- *
+ * @file Storable_FlatFileStream.cpp
  * @author Marina Spivak <marina@cs.wustl.edu>
  * @author Byron Harris <harrisb@ociweb.com>
  */
-//=============================================================================
 
 #include "tao/Storable_FlatFileStream.h"
 #include <cstring>
@@ -235,7 +232,7 @@ TAO::Storable_FlatFileStream::close()
 #ifndef ACE_WIN32
   ACE_OS::flock_destroy (&filelock_, 0);
 #endif
-  ACE_OS::fclose (fl_);  // even though flock_destroy closes the handle
+  ACE_OS::fclose (fl_);
                          // we still need to destroy the FILE*
 
   fl_ = nullptr;
@@ -671,8 +668,6 @@ TAO::Storable_FlatFileStream::throw_on_write_error (Storable_State state)
       throw Storable_Write_Exception (this->rdstate (), this->file_);
     }
 }
-
-//------------------------------------------------
 
 TAO::Storable_FlatFileFactory::Storable_FlatFileFactory(const ACE_CString & directory,
                                                         bool use_backup,

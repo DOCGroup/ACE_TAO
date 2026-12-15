@@ -1,12 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    PP_Test_i.cpp
- *
+ *  @file PP_Test_i.cpp
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "tao/Timeprobe.h"
 #include "tao/ORB_Constants.h"

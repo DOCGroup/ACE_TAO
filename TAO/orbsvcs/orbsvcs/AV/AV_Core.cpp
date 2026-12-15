@@ -29,7 +29,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 //------------------------------------------------------------
 // TAO_AV_Core
-//------------------------------------------------------------
 
 TAO_AV_Core::TAO_AV_Core ()
   : connector_registry_ (nullptr)

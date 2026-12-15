@@ -1,11 +1,8 @@
-//=============================================================================
 /**
- *  @file    NVList.h
- *
+ *  @file NVList.h
  *  @author  Copyright 1994-1995 by Sun Microsystems Inc.
  *  @author  Aniruddha Gokhale <gokhale@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_NVLIST_H
 #define TAO_NVLIST_H
@@ -90,11 +87,12 @@ namespace CORBA
     /// @{
     static NamedValue * _duplicate (NamedValue *);
     static NamedValue * _nil ();
+    /// @}
 
-    // = Reference counting.
+    /// @name Reference counting
+    /// @{
     ULong _incr_refcount ();
     ULong _decr_refcount ();
-
     /// @}
 
     /// Type aliases for template programming.
@@ -127,8 +125,6 @@ namespace CORBA
     /// optional IDL name of the parameter
     char *name_ {};
   };
-
-  // ****************************************************************
 
   using NVList_var = TAO_Pseudo_Var_T<NVList>;
   using NVList_out = TAO_Pseudo_Out_T<NVList>;
@@ -192,8 +188,10 @@ namespace CORBA
 
     ULong _incr_refcount ();
     ULong _decr_refcount ();
+    /// @}
 
-    // = TAO Extensions:
+    /// @name TAO extensions
+    /// @{
 
     /**
      * Set the incoming CDR stream, this is used by TAO to perform lazy

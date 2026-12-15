@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    client.cpp
- *
- * A simple client to demonstrate the use of codeset translation
- *
+ *  @file client.cpp
+ * @brief A simple client to demonstrate the use of codeset translation
  *  @author   Phil Mesnier <mesnier_p@ociweb.com>
  */
-//=============================================================================
 
 // IDL generated headers
 #include "simpleC.h"
@@ -71,7 +67,6 @@ make_wstring (const char *str)
 
 // ------------------------------------------------------------
 // Client
-// ------------------------------------------------------------
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int error_count = 0;

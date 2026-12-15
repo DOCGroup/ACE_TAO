@@ -1,20 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    exception_cs.cpp
- *
- *  Visitor generating code for Exception in the stubs file
- *
+ *  @file exception_cs.cpp
+ *  @brief Visitor generating code for Exception in the stubs file
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "exception.h"
 #include "be_visitor_typecode/typecode_defn.h"
 
-// ***************************************************************************
 // For client stubs.
-// ***************************************************************************
 
 be_visitor_exception_cs::be_visitor_exception_cs (be_visitor_context *ctx)
   : be_visitor_exception (ctx)
@@ -23,7 +16,6 @@ be_visitor_exception_cs::be_visitor_exception_cs (be_visitor_context *ctx)
 
 be_visitor_exception_cs::~be_visitor_exception_cs () = default;
 
-// Visit the Exception_Cs node and its scope.
 int be_visitor_exception_cs::visit_exception (be_exception *node)
 {
   if (node->cli_stub_gen () || node->imported ())

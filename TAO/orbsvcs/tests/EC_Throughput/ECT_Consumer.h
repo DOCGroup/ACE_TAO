@@ -1,12 +1,7 @@
-//
-// ============================================================================
-//
-// = DESCRIPTION
-//   This test to measure how many events per minute can the EC
-//   process, it also serves as an example how how to encode complex
-//   data types in a octet sequence.
-//
-// ============================================================================
+/**
+ * @file ECT_Consumer.h
+ * @brief Event Channel throughput test consumer.
+ */
 
 #ifndef ECT_CONSUMER_H
 #define ECT_CONSUMER_H
@@ -24,17 +19,9 @@
 #include "ace/OS_NS_time.h"
 #include "ace/Throughput_Stats.h"
 
+/// Receives a continuous range of event types and records throughput.
 class Test_Consumer : public POA_RtecEventComm::PushConsumer
 {
-  // = TITLE
-  //   Receive the events.
-  //
-  // = DESCRIPTION
-  //   This class is a consumer of events. It subscribes for a
-  //   continous ranges of event types, this permits studying the
-  //   effect of the number of subscriptions for each particular kind
-  //   of event on the EC.
-  //
 public:
   Test_Consumer (ECT_Driver* driver,
                  void* cookie,
@@ -59,7 +46,6 @@ public:
   /// Process a batch of received events.
   void push (RtecEventComm::EventSet const& events) override;
   void disconnect_push_consumer () override;
-  // The skeleton methods.
 
 private:
   ECT_Driver* driver_;
@@ -69,10 +55,12 @@ private:
   // A magic cookie passed by the driver that we pass back in our
   // callbacks.
 
+  /// Number of suppliers whose shutdown events are expected.
   int n_suppliers_;
   // The number of suppliers that are feeding this consumer, we
   // terminate once we receive a shutdown event from each supplier.
 
+  /// Proxy used to receive events from the event channel.
   RtecEventChannelAdmin::ProxyPushSupplier_var supplier_proxy_;
   // We talk to the EC using this proxy.
 
@@ -81,12 +69,13 @@ private:
   ACE_hrtime_t first_event_;
   // How many events we have received.
 
+  /// Accumulated throughput and latency measurements.
   ACE_Throughput_Stats throughput_;
-  // Used for reporting stats.
 
   int shutdown_count_;
   // How many shutdown events we have received.
 
+  /// Seconds to wait after receiving the first event.
   int stall_length_;
   // How long (in seconds) we wait to continue processing
   // after receiving the first push.

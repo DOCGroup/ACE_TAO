@@ -1,6 +1,5 @@
 /**
  * @file RTEC_Initializer.h
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 

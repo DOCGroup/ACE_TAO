@@ -1,13 +1,9 @@
-//=============================================================================
 /**
- *  @file    SystemException.h
- *
- *  CORBA::SystemException class header.
- *
+ *  @file SystemException.h
+ *  @brief CORBA::SystemException class header.
  *  @author DOC Group at Vanderbilt U, Wash U, and UCI
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_SYSTEM_EXCEPTION_H
 #define TAO_SYSTEM_EXCEPTION_H
@@ -137,7 +133,6 @@ namespace CORBA
     virtual CORBA::Exception *_tao_duplicate () const;
 
   protected:
-    /// Default constructor.
     SystemException ();
 
     /// Assignment operator.

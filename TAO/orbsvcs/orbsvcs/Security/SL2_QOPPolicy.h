@@ -1,11 +1,7 @@
-// ===================================================================
 /**
- *  @file   SL2_QOPPolicy.h
- *
+ *  @file SL2_QOPPolicy.h
  *  @author Ossama Othman <ossama@uci.edu>
  */
-// ===================================================================
-
 
 #ifndef TAO_SL2_QOP_POLICY_H
 #define TAO_SL2_QOP_POLICY_H
@@ -68,7 +64,6 @@ namespace TAO
       ::Security::QOP qop () override;
 
     protected:
-      /// Destructor
       /**
        * Protected destructor to enforce proper memory management
        * through the reference counting mechansim.

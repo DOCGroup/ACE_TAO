@@ -1,11 +1,8 @@
-//=============================================================================
 /**
- * @file  PG_Group_Factory.h
- *
+ * @file PG_Group_Factory.h
  * @author Dale Wilson <wilson_d@ociweb.com>
  * @author Byron Harris <harrisb@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_PG_GROUP_FACTORY_H
 #define TAO_PG_GROUP_FACTORY_H
@@ -71,10 +68,8 @@ namespace TAO
        TAO_SYNCH_MUTEX>;
 
   public:
-    /// Constructor.
     PG_Group_Factory ();
 
-    /// Destructor.
     virtual ~PG_Group_Factory ();
 
     void init (

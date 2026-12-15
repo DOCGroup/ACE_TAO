@@ -1,12 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    Quoter_i.cpp
- *
+ *  @file Quoter_i.cpp
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "Quoter_i.h"
 
@@ -21,7 +16,6 @@ Quoter_Factory_i::Quoter_Factory_i (size_t num, PortableServer::POA_ptr poa_ptr)
     quoter_num_ (num),
     next_quoter_ (0)
 {
-  // Nothing
 }
 
 
@@ -33,7 +27,6 @@ Quoter_Factory_i::~Quoter_Factory_i ()
     delete this->my_quoters_[i];
   delete [] this->my_quoters_;
 }
-
 
 // Initialize everything in the factory
 
@@ -75,7 +68,6 @@ int Quoter_Factory_i::init ()
   return 0;
 }
 
-
 // Return the quoter by the id <name>.
 
 Stock::Quoter_ptr
@@ -109,7 +101,6 @@ Quoter_i::~Quoter_i ()
   // Nothing
 }
 
-
 // Returns the current quote for the stock <stock_name>.
 // For now, just return 42.  It was a good day on Wall Street.
 
@@ -118,7 +109,6 @@ Quoter_i::get_quote (char const *)
 {
   return 42;
 }
-
 
 // Make a copy of this object
 
@@ -231,7 +221,6 @@ Quoter_i::copy (CosLifeCycle::FactoryFinder_ptr there,
   return lifeCycleObject_ptr;
 }
 
-
 // Move this object using <there> and <the_criteria>
 
 void
@@ -243,7 +232,6 @@ Quoter_i::move (CosLifeCycle::FactoryFinder_ptr /* there */,
 
   throw CosLifeCycle::NotMovable();
 }
-
 
 // Removes the object.  Once we shut down the ORB we can call it a day.
 

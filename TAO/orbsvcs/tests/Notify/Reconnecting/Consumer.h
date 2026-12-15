@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file   Consumer.h
- *
- * Test Consumer reconnect to existing channel/admin/proxy Notification Service
- *
+ *  @file Consumer.h
+ * @brief Test Consumer reconnect to existing channel/admin/proxy Notification Service
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 
 
 #ifndef RECONNECTNG_CONSUMER_H

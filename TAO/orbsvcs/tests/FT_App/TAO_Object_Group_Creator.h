@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    TAO_Object_Group_Creator.h
+ *  @file TAO_Object_Group_Creator.h
  *
- *  This file is part of Fault Tolerant CORBA.
+ *  @brief This file is part of Fault Tolerant CORBA.
  *  Utility to Create Object Group
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_OBJECT_GROUP_CREATOR_H
 #define TAO_OBJECT_GROUP_CREATOR_H
@@ -88,7 +86,6 @@ namespace TAO
 
     ::PortableGroup::FactoryInfos_var detector_infos_;
     CORBA::String_var detector_type_id_;
-
 
     /**
      * bool: true if we have a real replication manager

@@ -14,7 +14,6 @@ Collocation_Tester::Collocation_Tester (CORBA::Object_ptr object)
 
 Collocation_Tester::~Collocation_Tester ()
 {
-  // No-Op.
 }
 
 int

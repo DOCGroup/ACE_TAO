@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    HTBP_Stream.h
- *
+ *  @file HTBP_Stream.h
  *  @author Phil Mesnier, Priyanka Gontla
  */
-//=============================================================================
 
 #ifndef ACE_HTBP_STREAM_H
 #define ACE_HTBP_STREAM_H
@@ -88,7 +85,6 @@ namespace ACE
       /// Constructor.
       Stream (Session *s = 0);
 
-      /// Destructor.
       ~Stream ();
       /// @}
 
@@ -196,8 +192,8 @@ namespace ACE
                       ACE_Time_Value const *timeout = 0,
                       size_t *bytes_transferred = 0) const;
 
-      /// Send all the <message_block>s chained through their <next>
-      /// and <cont> pointers.  This call uses the underlying OS
+      /// Send all the @a message_blocks chained through their @c next
+      /// and @c cont pointers.  This call uses the underlying OS
       /// gather-write operation to reduce the domain-crossing
       /// penalty.
       ssize_t send_n (const ACE_Message_Block *message_block,

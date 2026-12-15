@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    results.cpp
- *
- *  Printing the results
- *
+ *  @file results.cpp
+ *  @brief Printing the results
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "results.h"
 #include "tao/debug.h"

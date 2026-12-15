@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    field_cdr_ch.h
- *
- *  Visitor generating code for Field in the client header file.
- *
+ *  @file field_cdr_ch.h
+ *  @brief Visitor generating code for Field in the client header file.
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_VALUETYPE_FIELD_CDR_CH_H_
 #define _BE_VISITOR_VALUETYPE_FIELD_CDR_CH_H_
@@ -18,9 +14,7 @@
 /**
  * @class be_visitor_valuetype_field_cdr_ch
  *
- * @brief be_visitor_valuetype_field_cdr_ch
- *
- * This is a concrete visitor for the be_field node for the client header.
+ * @brief This is a concrete visitor for the be_field node for the client header.
  */
 class be_visitor_valuetype_field_cdr_ch : public be_visitor_decl
 {

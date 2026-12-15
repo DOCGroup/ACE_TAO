@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Logging_Sup.cpp
+ *  @file Logging_Sup.cpp
  *
- * Event Supplier for visualizing scheduling behavior, using arrival
+ * @brief Event Supplier for visualizing scheduling behavior, using arrival
  * and dispatch data logged by an event channel dispatch command object
  *
  *  @author Chris Gill (cdgill@cs.wustl.edu) Adapted from the DOVE simulation event supplier originally David Levine (levine@cs.wustl.edu) and Tim Harrison (harrison@cs.wustl.edu) modified Michael Kircher (mk1@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #include "Logging_Sup.h"
 #include <cstring>
@@ -289,7 +285,6 @@ Logging_Supplier::insert_event_data (CORBA::Any &data,
         navigation_.computation_time =  ORBSVCS_Time::zero ();
         navigation_.update_data =       update_data_;
 
-
         // because the scheduler data does not supply these values
         navigation_.utilization = (double) (20.0 + ACE_OS::rand() % 10);
         navigation_.overhead = (double) (ACE_OS::rand() % 10);
@@ -477,7 +472,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb_Manager.init (argc,
                         argv);
-
 
       // Create the demo supplier.
       Logging_Supplier *event_Supplier_ptr;

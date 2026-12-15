@@ -304,6 +304,7 @@ A_i::vbx_method (::Test::A::FailOn where,
         ACE_NEW_THROW_EX (arg2_val,
                           ::Test::val_bd_str,
                           CORBA::NO_MEMORY ());
+        // The out wrapper adopts this newly allocated valuetype.
         arg2 = arg2_val;
         *arg2 = CORBA::string_dup (::Test::FailStr);
       }
@@ -315,6 +316,7 @@ A_i::vbx_method (::Test::A::FailOn where,
         ACE_NEW_THROW_EX (arg3_val,
                           ::Test::val_bd_str,
                           CORBA::NO_MEMORY ());
+        // Preserve the old value above while transferring the new one to arg3.
         arg3 = arg3_val;
         *arg3 = CORBA::string_dup (::Test::FailStr);
       }
@@ -351,6 +353,7 @@ A_i::vbx_method_s (::Test::A::FailOn where,
         ACE_NEW_THROW_EX (arg2_val,
                           ::Test::val_bds_str,
                           CORBA::NO_MEMORY ());
+        // The out wrapper adopts this newly allocated valuetype.
         arg2 = arg2_val;
         *arg2 = CORBA::string_dup (::Test::FailStr);
       }
@@ -362,6 +365,7 @@ A_i::vbx_method_s (::Test::A::FailOn where,
         ACE_NEW_THROW_EX (arg3_val,
                           ::Test::val_bds_str,
                           CORBA::NO_MEMORY ());
+        // Preserve the old value above while transferring the new one to arg3.
         arg3 = arg3_val;
         *arg3 = CORBA::string_dup (::Test::FailStr);
       }
@@ -396,6 +400,7 @@ A_i::vtp_method (::Test::A::FailOn where,
       {
         CORBA::ValueBase_var arg2_base =
           this->vtp_factory_->create_for_unmarshal ();
+        // Transfer the factory-created value to the out argument.
         arg2 = ::Test::vtp::_downcast (arg2_base.in ());
         arg2->b (CORBA::string_dup (::Test::FailStr));
         arg2->c (CORBA::string_dup (::Test::FailStr));

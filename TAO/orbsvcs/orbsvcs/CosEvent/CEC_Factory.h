@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   CEC_Factory.h
- *
+ *  @file CEC_Factory.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef TAO_CEC_FACTORY_H
 #define TAO_CEC_FACTORY_H

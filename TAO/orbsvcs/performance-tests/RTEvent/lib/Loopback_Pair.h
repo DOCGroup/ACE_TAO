@@ -1,6 +1,5 @@
 /**
  * @file Loopback_Pair.h
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 

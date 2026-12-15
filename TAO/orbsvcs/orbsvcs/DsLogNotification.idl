@@ -1,7 +1,7 @@
 /**
- *  @file    DsLogNotification.idl
+ *  @file DsLogNotification.idl
  *
- *  This module defines the Log Generated Events module
+ *  @brief This module defines the Log Generated Events module
  *  for the OMG's Telecom Event Log Service
  */
 

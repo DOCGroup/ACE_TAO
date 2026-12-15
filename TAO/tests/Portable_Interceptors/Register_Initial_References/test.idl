@@ -1,8 +1,6 @@
 /**
  * @file test.idl
- *
- * Simple IDL file
- *
+ * @brief Simple IDL file
  * @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

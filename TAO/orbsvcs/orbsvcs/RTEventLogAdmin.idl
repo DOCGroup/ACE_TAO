@@ -1,7 +1,7 @@
 /**
- *  @file    RTEventLogAdmin.idl
+ *  @file RTEventLogAdmin.idl
  *
- *  This module defines the EventLog and
+ *  @brief This module defines the EventLog and
  *  EventLogFactory interfaces.
  *
  *

@@ -1,8 +1,6 @@
 /**
  * @file CosNotifyFilterExt.idl
- *
  * @brief Additional interfaces for Notify filter factory.
- *
  * @author Trevor Fields <fields_t@ociweb.com>
  */
 

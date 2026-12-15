@@ -75,8 +75,6 @@ TAO_Profile::add_tagged_component (IOP::TaggedComponent const &component)
 
   this->verify_profile_version ();
 
-  // ----------------------------------------------------------------
-
   // Add the given tagged component to this profile.
   //
   // Note that multiple tagged profiles with the same tag value may be
@@ -744,8 +742,6 @@ TAO_Profile::remove_generic_endpoint (TAO_Endpoint *)
   // default for virtual methods, thus a no-op
 }
 
-// ****************************************************************
-
 TAO_Unknown_Profile::TAO_Unknown_Profile (CORBA::ULong tag,
                                           TAO_ORB_Core *orb_core)
   : TAO_Profile (tag,
@@ -867,10 +863,7 @@ TAO_Unknown_Profile::create_profile_body (TAO_OutputCDR &) const
   return;
 }
 
-
-// *************************************************************
 // Operators for TAO_opaque encoding and decoding
-// *************************************************************
 
 CORBA::Boolean
 operator<< (TAO_OutputCDR& cdr, TAO_opaque const& x)

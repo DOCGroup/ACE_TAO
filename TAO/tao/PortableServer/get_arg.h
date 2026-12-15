@@ -1,7 +1,7 @@
 /**
  *  @file get_arg.h
  *
- *  Thru-POA/skeleton argument selection function templates.
+ *  @brief Thru-POA/skeleton argument selection function templates.
  *  @par
  *  These function templates are used to choose between arguments
  *  supplied in thru-POA collocated invocations and arguments in

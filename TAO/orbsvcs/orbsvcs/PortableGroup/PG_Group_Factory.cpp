@@ -1,11 +1,8 @@
-//=============================================================================
 /**
- * @file  PG_Group_Factory.cpp
- *
+ * @file PG_Group_Factory.cpp
  * @author Dale Wilson <wilson_d@ociweb.com>
  * @author Byron Harris <harrisb@ociweb.com>
  */
-//=============================================================================
 
 #include "orbsvcs/Log_Macros.h"
 #include <cstring>

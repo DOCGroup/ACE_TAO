@@ -1,15 +1,13 @@
-//=============================================================================
 /**
- *  @file    FT_FaultDetectorFactory_i.h
+ *  @file FT_FaultDetectorFactory_i.h
  *
- *  This file is part of Fault Tolerant CORBA.
+ *  @brief This file is part of Fault Tolerant CORBA.
  *  It declares the implementation of FaultDetectorFactory which
  *  creates and manages FaultDetectors as an agent for
  *  the ReplicationManager as defined in the FT CORBA specification.
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 
 #ifndef FT_FAULTDETECTORFACTORY_I_H_
 #define FT_FAULTDETECTORFACTORY_I_H_
@@ -90,14 +88,8 @@ namespace TAO
     //////////////////////
     // non-CORBA interface
   public:
-    /**
-     * Default constructor.
-     */
     FT_FaultDetectorFactory_i ();
 
-    /**
-     * Virtual destructor.
-     */
     ~FT_FaultDetectorFactory_i () override;
 
     /**
@@ -128,7 +120,6 @@ namespace TAO
      * @return zero to continue; nonzero to exit
      */
     int idle(int & result);
-
 
     /**
      * Identify this fault detector factory.
@@ -170,9 +161,9 @@ namespace TAO
 
     CORBA::Boolean is_alive () override;
 
-    /////////////////////////
-    // Implementation methods
   private:
+    /// @name Implementation methods
+    /// @{
     FT_FaultDetectorFactory_i (FT_FaultDetectorFactory_i const &) = delete;
     FT_FaultDetectorFactory_i (FT_FaultDetectorFactory_i &&) = delete;
     FT_FaultDetectorFactory_i & operator= (FT_FaultDetectorFactory_i const &) = delete;
@@ -192,6 +183,7 @@ namespace TAO
      * Clean house for factory shut down.
      */
     void shutdown_i ();
+    /// @}
 
     ///////////////
     // Data Members
@@ -220,7 +212,6 @@ namespace TAO
      * The CORBA object id assigned to this object.
      */
     PortableServer::ObjectId_var objectId_;
-
 
     /**
      * IOR of this object as assigned by orb.

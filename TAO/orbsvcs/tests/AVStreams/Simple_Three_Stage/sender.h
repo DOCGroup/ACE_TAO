@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    sender.h
+ *  @file sender.h
  *
- *  This application reads data from a file and sends it to s
+ *  @brief This application reads data from a file and sends it to s
  *  receiver.
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include "orbsvcs/Naming/Naming_Client.h"
@@ -70,6 +68,7 @@ public:
   /// Set the protocol object corresponding to the transport protocol chosen.
   void protocol_object (TAO_AV_Protocol_Object *protocol_object);
 
+  /// Retain the stream controller reference returned during setup.
   void streamctrl (AVStreams::StreamCtrl_ptr streamctrl);
 
 private:

@@ -1,6 +1,5 @@
 /**
- *  @file   EC_Null_Factory.h
- *
+ *  @file EC_Null_Factory.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -35,7 +34,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTEvent_Serv_Export TAO_EC_Null_Factory : public TAO_EC_Factory
 {
 public:
-  /// Constructor
   TAO_EC_Null_Factory ();
 
   /// destructor...

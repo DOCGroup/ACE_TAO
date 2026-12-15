@@ -2,9 +2,7 @@
 #define guard_bounded_object_reference_sequence_hpp
 /**
  * @file
- *
  * @brief Implement bounded sequences for object references.
- *
  * @author Carlos O'Ryan
  */
 #include "Bounded_Reference_Allocation_Traits_T.h"

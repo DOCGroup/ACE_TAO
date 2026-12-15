@@ -1,22 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    multdim_array.cpp
- *
- *  tests multidimensional fixed size arrays
- *
+ *  @file multdim_array.cpp
+ *  @brief tests multidimensional fixed size arrays
  *  @author   Bala
  */
-//=============================================================================
-
 
 #include "helper.h"
 #include "multdim_array.h"
 
-
-// ************************************************************************
 //               Test_Multdim_Array
-// ************************************************************************
 
 Test_Multdim_Array::Test_Multdim_Array ()
   : opname_ (CORBA::string_dup ("test_multdim_array")),

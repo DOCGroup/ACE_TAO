@@ -176,7 +176,7 @@ Sender::fill_qos (AVStreams::streamQoS &qos)
   qos [0].QoSParams.length (1);
   qos [0].QoSParams [0].property_name = CORBA::string_dup ("Diffserv_Codepoint");
   qos [0].QoSParams [0].property_value <<= (CORBA::Long) 63;
-#endif //ACE_HAS_RAPI
+#endif
 
 
 }
@@ -517,7 +517,7 @@ ACE_TMAIN (int argc,
       return -1;
     }
 
-  SENDER::close (); // Explicitly finalize the Unmanaged_Singleton.
+  SENDER::close ();
 
   return 0;
 }

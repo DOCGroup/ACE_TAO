@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    FT_IOGR_Property.h
- *
- *  This class implements the IOGR properties for the FT service
- *
+ *  @file FT_IOGR_Property.h
+ *  @brief This class implements the IOGR properties for the FT service
  *  @author  Bala Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_FT_IOGR_PROPERTY_H
 #define TAO_FT_IOGR_PROPERTY_H

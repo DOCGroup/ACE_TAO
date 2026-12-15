@@ -1,16 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    client.cpp
+ *  @file client.cpp
  *
- * A client which uses the AMI callback model and tests whether exceptions
+ * @brief A client which uses the AMI callback model and tests whether exceptions
  * are redirected to the reply handler when client and servant are
  *
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
-
-
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
 #include "ace/Atomic_Op.h"
@@ -62,7 +57,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 /**
  * @class Client
  *
@@ -73,7 +67,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class Client : public ACE_Task_Base
 {
 public:
-  /// ctor
   Client (A::AMI_Test_ptr server, int niterations);
 
   /// The thread entry point.
@@ -263,8 +256,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   return invalid_exception;
 }
-
-// ****************************************************************
 
 Client::Client (A::AMI_Test_ptr server,
                 int niterations)

@@ -1,16 +1,11 @@
-
-//=============================================================================
 /**
- *  @file     Etherealization.cpp
+ *  @file Etherealization.cpp
  *
- *   This program tests for deactivation and etherealization of
+ *   @brief This program tests for deactivation and etherealization of
  *   reference counted and non reference counted servants.
  *
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
-
 #include "testS.h"
 #include <cstring>
 #include "ace/OS_NS_string.h"

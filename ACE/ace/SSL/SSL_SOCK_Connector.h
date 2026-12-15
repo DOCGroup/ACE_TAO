@@ -1,6 +1,5 @@
 /**
- *  @file    SSL_SOCK_Connector.h
- *
+ *  @file SSL_SOCK_Connector.h
  *  @author Ossama Othman <ossama@uci.edu>
  *  @author Carlos O'Ryan <coryan@uci.edu>
  *  @author John Heitmann

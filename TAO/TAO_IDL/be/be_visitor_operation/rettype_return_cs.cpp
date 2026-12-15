@@ -1,21 +1,14 @@
-
-//=============================================================================
 /**
- *  @file    rettype_return_cs.cpp
- *
- *  Visitor generating code for returning the return type variable.
- *
+ *  @file rettype_return_cs.cpp
+ *  @brief Visitor generating code for returning the return type variable.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "operation.h"
 
-// ************************************************************
 //    be_visitor_operation_rettype_return_cs
 //
 //    code to generate the return statement of the stub.
-// ************************************************************
 
 be_visitor_operation_rettype_return_cs::
 be_visitor_operation_rettype_return_cs (be_visitor_context *ctx)

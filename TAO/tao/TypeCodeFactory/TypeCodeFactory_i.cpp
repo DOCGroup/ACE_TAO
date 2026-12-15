@@ -831,8 +831,6 @@ TAO_TypeCodeFactory_i::create_event_tc (
                                       CORBA::tk_event);
 }
 
-// =====================================================================
-
 void
 TAO_TypeCodeFactory_i::compute_default_label (
   CORBA::TCKind kind,

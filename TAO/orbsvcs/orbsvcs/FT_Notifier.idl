@@ -1,7 +1,7 @@
 /**
- *  @file    FT_Notifier.idl
+ *  @file FT_Notifier.idl
  *
- *  This file is part of Fault Tolerant CORBA.
+ *  @brief This file is part of Fault Tolerant CORBA.
  *  This was original part of the OMG FT.idl file
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>

@@ -1,9 +1,6 @@
 /**
- *  @file    old_union2.idl
- *
- *  Further tests of union IDL constructs
- *
- *
+ *  @file old_union2.idl
+ *  @brief Further tests of union IDL constructs
  *  @author Andy Gokhale <gokhale@dre.vanderbilt.edu>
  */
 

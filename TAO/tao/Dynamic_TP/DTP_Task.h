@@ -1,8 +1,6 @@
-//=============================================================================
 /**
- *  @file    DTP_Task.h
+ *  @file DTP_Task.h
  */
-//=============================================================================
 
 #ifndef TAO_DYNAMIC_TP_TASK_H
 #define TAO_DYNAMIC_TP_TASK_H
@@ -60,7 +58,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Dynamic_TP_Export TAO_DTP_Task : public ACE_Task_Base
 {
 public:
-  /// Default Constructor.
   TAO_DTP_Task();
 
   /// Virtual Destructor.
@@ -69,7 +66,6 @@ public:
   struct Open_Args {
     TAO_DTP_Definition task_thread_config;
   };
-
 
   /// Put a request object on to the request queue.
   /// Returns true if successful, false otherwise (it has been "rejected").

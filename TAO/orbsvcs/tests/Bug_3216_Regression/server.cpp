@@ -60,17 +60,11 @@ make_iogr (char const *domain_id, CORBA::ULongLong group_id, CORBA::ULong group_
   // Domain id
   //const char *id = "iogr_testing";
   ft_tag_component.group_domain_id = domain_id;
-
-  // Object group id
   ft_tag_component.object_group_id = group_id;
-
-  // Version
   ft_tag_component.object_group_ref_version = group_version;
 
   // Construct the IOGR Property class
   TAO_FT_IOGR_Property iogr_prop (ft_tag_component);
-
-  // Set the property
   CORBA::Boolean retval = iorm->set_property (&iogr_prop, new_ref.in ());
 
   // Set the primary

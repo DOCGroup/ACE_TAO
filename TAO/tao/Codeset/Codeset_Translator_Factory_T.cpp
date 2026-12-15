@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    Codeset_Translator_Factory_T.cpp
- *
- *  The template for creating a particular instance of a codeset translator
- *
+ *  @file Codeset_Translator_Factory_T.cpp
+ *  @brief The template for creating a particular instance of a codeset translator
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_CODESET_TRANSLATOR_FACTORY_T_CPP
 #define TAO_CODESET_TRANSLATOR_FACTORY_T_CPP

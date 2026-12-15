@@ -1,6 +1,5 @@
 /**
  *  @file IdUniquenessStrategyMultiple.h
- *
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 #ifndef TAO_ID_UNIQUENESSSTRATEGY_MULITPLE_H

@@ -468,7 +468,7 @@ HTTP_Request::cgi_in_path (char *uri_string, char *&extra_path_info)
 
         if (*cgi_path_next == '/')
           {
-            // cgi path next points to an ``absolute'' path
+              // cgi path next points to an ``absolute'' path
             extra_path_info = uri_string;
             in_cgi_path =
               (ACE_OS::strncmp (extra_path_info, cgi_path_next, len) == 0);
@@ -487,7 +487,7 @@ HTTP_Request::cgi_in_path (char *uri_string, char *&extra_path_info)
                 this->cgi_ = 1;
                 extra_path_info += len;
 
-                // move past the executable name
+                  // move past the executable name
                 do
                   extra_path_info++;
                 while (*extra_path_info != '/'

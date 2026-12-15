@@ -1,11 +1,7 @@
-//=============================================================================
 /**
  * @file PG_Operators.h
- *
  * @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_PG_OPERATORS_H
 #define TAO_PG_OPERATORS_H

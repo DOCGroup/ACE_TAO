@@ -1,13 +1,9 @@
-//=============================================================================
 /**
- *  @file     SSLIOP_Endpoint.h
- *
- *  SSLIOP implementation of PP Framework Endpoint interface.
- *
+ *  @file SSLIOP_Endpoint.h
+ *  @brief SSLIOP implementation of PP Framework Endpoint interface.
  *  @author Marina Spivak <marina@cs.wustl.edu>
  *  @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 #ifndef TAO_SSLIOP_ENDPOINT_H
 #define TAO_SSLIOP_ENDPOINT_H

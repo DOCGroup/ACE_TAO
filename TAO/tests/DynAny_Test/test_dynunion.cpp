@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    test_dynunion.cpp
- *
- *  Implementation of the simple DynUnion test
- *
+ *  @file test_dynunion.cpp
+ *  @brief Implementation of the simple DynUnion test
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "da_testsC.h"
 #include <cstring>
@@ -512,7 +508,6 @@ Test_DynUnion::run_test ()
       {
         ++this->error_count_;
       }
-
 
       // if we get here the create_dyn_any worked.
     }

@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file     FindPOA.cpp
- *
- *   This Program tests the find_POA method of a POA.
- *
+ *  @file FindPOA.cpp
+ *   @brief This Program tests the find_POA method of a POA.
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "tao/PortableServer/PortableServer.h"
 #include "tao/ORB.h"

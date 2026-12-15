@@ -1,5 +1,3 @@
-// server.cpp
-
 #include "status_i.h"
 #include "tao/PortableServer/PortableServer.h"
 #include "orbsvcs/CosNamingC.h"

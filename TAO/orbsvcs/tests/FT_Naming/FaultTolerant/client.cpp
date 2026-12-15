@@ -1,13 +1,9 @@
-//=============================================================================
 /**
  *  @file client.cpp
- *
- *  This class implements a CORBA test client for the Fault Tolerant Naming Service.
- *
+ *  @brief This class implements a CORBA test client for the Fault Tolerant Naming Service.
  *  @author Rich Seibel <seibel_r@ociweb.com>
  *  @author Phillip LaBanca <labancap@ociweb.com>
  */
-//=============================================================================
 
 #include "TestC.h"
 #include <cstring>
@@ -28,9 +24,7 @@
 # pragma warning (disable : 4250)
 #endif /* _MSC_VER */
 
-//==============================================================================
 //
-//==============================================================================
 class My_Test_Object :
   public virtual POA_Test_Object
 {
@@ -68,9 +62,7 @@ My_Test_Object::id (CORBA::Short id)
   id_ = id;
 }
 
-//==============================================================================
 //
-//==============================================================================
 /// Failover Name Test
 int
 do_failover_name_test (
@@ -89,9 +81,7 @@ do_failover_objectgroup_test (
   int c_depth,
   int o_breadth);
 
-//==============================================================================
 //
-//==============================================================================
 /// Persistence Name Test
 int
 do_persistence_name_test (
@@ -112,9 +102,7 @@ do_persistence_objectgroup_test (
   int o_breadth,
   bool validate_only);
 
-//==============================================================================
 //
-//==============================================================================
 /// Equivalence Name Test
 int
 do_equivalence_name_test (
@@ -135,10 +123,7 @@ do_equivalence_objectgroup_test (
   int c_depth,
   int o_breadth);
 
-
-//==============================================================================
 //
-//==============================================================================
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
@@ -468,9 +453,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return rc;
 }
 
-//==============================================================================
 //
-//==============================================================================
 /// Failover Name Test
 int
 do_failover_name_test (
@@ -713,7 +696,7 @@ do_failover_name_test (
     catch (CosNaming::NamingContext::NotFound const&)
       {
         // Not on replica --- as it should be.
-        if (retried)  // Was found on the retry
+        if (retried)
           ACE_ERROR (( LM_ERROR,
                        ACE_TEXT ("INFO: Was removed after short wait.\n")));
       }
@@ -790,7 +773,7 @@ do_failover_name_test (
     catch (CosNaming::NamingContext::NotFound const&)
       {
         // Not on replica --- as it should be.
-        if (retried)  // Was found on the retry
+        if (retried)
           ACE_ERROR (( LM_ERROR,
                        ACE_TEXT ("INFO: Was removed after short wait.\n")));
       }
@@ -1093,10 +1076,7 @@ do_failover_objectgroup_test (
   return RC_SUCCESS;
 }
 
-
-//==============================================================================
 //
-//==============================================================================
 /// Persistence Name Test
 int
 do_persistence_name_test (
@@ -1185,7 +1165,6 @@ do_persistence_name_test (
         root_context_1->bind (level1, obj1.in ());
         ACE_OS::thr_yield ();
       }
-
 
       // See if the newly bound object is available in the repository
       try {
@@ -1312,7 +1291,6 @@ do_persistence_name_test (
 
   return RC_SUCCESS;
 }
-
 
 /// Persistence ObjectGroup Test
 int
@@ -1627,9 +1605,7 @@ do_persistence_objectgroup_test (
   return RC_SUCCESS;
 }
 
-//==============================================================================
 //
-//==============================================================================
 /// Equivalence Name Test
 int
 do_equivalence_name_test (
@@ -1926,7 +1902,7 @@ do_equivalence_name_test (
     catch (CosNaming::NamingContext::NotFound const&)
       {
         // Not on replica --- as it should be.
-        if (retried)  // Was found on the retry
+        if (retried)
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("INFO: Was removed after short wait.\n")));
       }
@@ -1999,7 +1975,7 @@ do_equivalence_name_test (
     catch (CosNaming::NamingContext::NotFound const&)
       {
         // Not on replica --- as it should be.
-        if (retried)  // Was found on the retry
+        if (retried)
           ACE_ERROR (( LM_ERROR,
                        ACE_TEXT ("INFO: Was removed after short wait.\n")));
       }
@@ -2201,7 +2177,6 @@ do_equivalence_name_test (
   return RC_SUCCESS;
 }
 
-
 /// Equivalence ObjectGroup Test
 int
 do_equivalence_objectgroup_test (
@@ -2321,7 +2296,6 @@ do_equivalence_objectgroup_test (
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("INFO: nm2ref profile count: %d\n"),
                 nm2_count));
-
 
     /// Setup 1st NS_group_svc with 1st Naming Manager
     NS_group_svc svc1;

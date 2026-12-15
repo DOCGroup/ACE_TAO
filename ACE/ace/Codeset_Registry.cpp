@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file   Codeset_Registry.cpp
- *
- *  emulated codset regstry functions
- *
+ *  @file Codeset_Registry.cpp
+ *  @brief emulated codset regstry functions
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
-//=============================================================================
 
 #include "ace/Codeset_Registry.h"
 #include <cstring>

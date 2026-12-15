@@ -1,14 +1,10 @@
-
-//=============================================================================
 /**
- *  @file    icp.cpp
- *
+ *  @file icp.cpp
  *  @author Source code used in TAO has been modified and adapted from thecode provided in the book
  *  @author "Advanced CORBA Programming with C++"by Michi Henning and Steve Vinoski. Copyright1999. Addison-Wesley
  *  @author Reading
  *  @author MA.  Used with permission ofAddison-Wesley.Modified for TAO by Mike Moran <mm4@cs.wustl.edu>
  */
-//=============================================================================
 
 #include    <string>
 #include <cstring>
@@ -177,8 +173,6 @@ actual_temp (const StateMap::iterator & pos)
 
   return vary_temp (count == 0 ? DFLT_TEMP : sum / count);
 }
-
-//---------------------------------------------------------------
 
 // ICP_get () returns an attribute value of the device with the given
 // id. The attribute is named by the attr parameter. The value is

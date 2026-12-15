@@ -1,6 +1,5 @@
 /**
- *  @file   ESF_Delayed_Command.h
- *
+ *  @file ESF_Delayed_Command.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  *  http://doc.ece.uci.edu/~coryan/EC/index.html
@@ -39,7 +38,6 @@ template<class Target, class Object>
 class TAO_ESF_Connected_Command : public ACE_Command_Base
 {
 public:
-  /// constructor...
   TAO_ESF_Connected_Command (Target *target,
                             Object *object);
 
@@ -54,8 +52,6 @@ private:
   /// The argument
   Object *object_;
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_ESF_Reconnected_Command
@@ -77,7 +73,6 @@ template<class Target, class Object>
 class TAO_ESF_Reconnected_Command : public ACE_Command_Base
 {
 public:
-  /// constructor...
   TAO_ESF_Reconnected_Command (Target *target,
                             Object *object);
 
@@ -92,8 +87,6 @@ private:
   /// The argument
   Object *object_;
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_ESF_Disconnected_Command
@@ -116,7 +109,6 @@ template<class Target, class Object>
 class TAO_ESF_Disconnected_Command : public ACE_Command_Base
 {
 public:
-  /// constructor...
   TAO_ESF_Disconnected_Command (Target *target,
                                Object *object);
 
@@ -131,8 +123,6 @@ private:
   /// The argument
   Object *object_;
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_ESF_Shutdown_Command

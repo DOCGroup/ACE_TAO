@@ -1,8 +1,6 @@
 /**
- *  @file    os_in.h
- *
- *  Internet address family
- *
+ *  @file os_in.h
+ *  @brief Internet address family
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

@@ -1,22 +1,14 @@
-
-//=============================================================================
 /**
- *  @file    var_array.cpp
- *
- *  tests fixed size arrays
- *
+ *  @file var_array.cpp
+ *  @brief tests fixed size arrays
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "helper.h"
 #include <cstring>
 #include "var_array.h"
 
-// ************************************************************************
 //               Test_Var_Array
-// ************************************************************************
 
 Test_Var_Array::Test_Var_Array ()
   : opname_ (CORBA::string_dup ("test_var_array")),
@@ -68,7 +60,6 @@ int
 Test_Var_Array::init_parameters (Param_Test_ptr)
 {
   Generator *gen = GENERATOR::instance (); // value generator
-
 
   // fill the in_ array
   for (CORBA::ULong i=0; i < Param_Test::DIM2; i++)

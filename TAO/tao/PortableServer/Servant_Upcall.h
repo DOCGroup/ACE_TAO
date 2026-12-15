@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Servant_Upcall.h
- *
+ *  @file Servant_Upcall.h
  *  @author Irfan Pyarali
  */
-//=============================================================================
-
 #ifndef TAO_SERVANT_UPCALL_H
 #define TAO_SERVANT_UPCALL_H
 

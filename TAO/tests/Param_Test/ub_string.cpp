@@ -1,22 +1,14 @@
-
-//=============================================================================
 /**
- *  @file    ub_string.cpp
- *
- *  tests unbounded strings
- *
+ *  @file ub_string.cpp
+ *  @brief tests unbounded strings
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "helper.h"
 #include <cstring>
 #include "ub_string.h"
 
-// ************************************************************************
 //               Test_Unbounded_String
-// ************************************************************************
 
 Test_Unbounded_String::Test_Unbounded_String ()
   : opname_ (CORBA::string_dup ("test_unbounded_string")),
@@ -80,7 +72,6 @@ int
 Test_Unbounded_String::init_parameters (Param_Test_ptr)
 {
   Generator *gen = GENERATOR::instance (); // value generator
-
 
   // release any previously occupied values
   CORBA::string_free (this->in_);

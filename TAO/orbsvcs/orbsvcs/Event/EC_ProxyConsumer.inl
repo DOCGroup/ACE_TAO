@@ -56,8 +56,6 @@ TAO_EC_ProxyPushConsumer::filter_i () const
   return this->filter_;
 }
 
-// ****************************************************************
-
 ACE_INLINE bool
 TAO_EC_ProxyPushConsumer_Guard::locked () const
 {

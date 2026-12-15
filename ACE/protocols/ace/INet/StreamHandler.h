@@ -1,6 +1,5 @@
 /**
  * @file StreamHandler.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 
@@ -50,7 +49,6 @@ namespace ACE
                              mq_type *mq = 0,
                              ACE_Reactor *reactor = ACE_Reactor::instance ());
 
-              /// Destructor
               virtual ~StreamHandler ();
 
               /// Activate the connection

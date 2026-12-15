@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    any_op_ch.cpp
- *
- *  Visitor generating code for Enums for the Any operators
- *
+ *  @file any_op_ch.cpp
+ *  @brief Visitor generating code for Enums for the Any operators
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "enum.h"
 

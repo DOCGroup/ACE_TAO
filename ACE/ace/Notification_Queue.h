@@ -1,6 +1,5 @@
 /**
  *  @file Notification_Queue.h
- *
  *  @author Carlos O'Ryan <coryan@atdesk.com>
  */
 

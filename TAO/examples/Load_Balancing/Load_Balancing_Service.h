@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    Load_Balancing_Service.h
- *
- *  Driver for Load Balancing service.
- *
+ *  @file Load_Balancing_Service.h
+ *  @brief Driver for Load Balancing service.
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef LOAD_BALANCING_SERVICE_H_
 #define LOAD_BALANCING_SERVICE_H_

@@ -49,8 +49,6 @@ operator+ (ACE_NS_WString const &s, ACE_NS_WString const &t)
   return temp;
 }
 
-// -------------------------------------------------------
-
 ACE_INLINE ACE_SString
 ACE_SString::substr (size_type offset,
                      size_type length) const

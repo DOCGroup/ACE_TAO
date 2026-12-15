@@ -1,6 +1,5 @@
 /**
- *  @file   EC_Timeout_Filter.h
- *
+ *  @file EC_Timeout_Filter.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -38,7 +37,6 @@ class TAO_EC_ProxyPushSupplier;
 class TAO_RTEvent_Serv_Export TAO_EC_Timeout_Filter : public TAO_EC_Filter
 {
 public:
-  /// Constructor.
   TAO_EC_Timeout_Filter (TAO_EC_Event_Channel_Base *event_channel,
                          TAO_EC_ProxyPushSupplier *supplier,
                          TAO_EC_QOS_Info const& qos_info,

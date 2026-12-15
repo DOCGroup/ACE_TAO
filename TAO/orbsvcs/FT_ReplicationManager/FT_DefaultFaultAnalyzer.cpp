@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    FT_DefaultFaultAnalyzer.cpp
- *
- *  This file is part of TAO's implementation of Fault Tolerant CORBA.
- *
+ *  @file FT_DefaultFaultAnalyzer.cpp
+ *  @brief This file is part of TAO's implementation of Fault Tolerant CORBA.
  *  @author Steve Totten <totten_s@ociweb.com>
  */
-//=============================================================================
 
 #include "orbsvcs/Log_Macros.h"
 #include <cstring>
@@ -24,7 +20,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 /// Default constructor.
 TAO::FT_DefaultFaultAnalyzer::FT_DefaultFaultAnalyzer () = default;
 
-/// Destructor.
 TAO::FT_DefaultFaultAnalyzer::~FT_DefaultFaultAnalyzer () = default;
 
 // Validate the event to make sure it is one we can handle.

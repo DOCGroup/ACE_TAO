@@ -122,7 +122,6 @@ typedef unsigned int flex_uint32_t;
 
 #endif /* ! FLEXINT_H */
 
-
 /* begin standard C++ headers. */
 
 /* TODO: this is always defined, so inline it */
@@ -137,33 +136,10 @@ typedef unsigned int flex_uint32_t;
 /* Returned upon end-of-file. */
 #define YY_NULL 0
 
-
 /* Promotes a possibly negative, possibly signed char to an
  *   integer in range [0..255] for use as an array index.
  */
 #define YY_SC_TO_UI(c) ((YY_CHAR) (c))
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* Enter a start condition.  This macro really ought to take a parameter,
  * but we do it the disgusting crufty way forced on us by the ()-less
@@ -182,7 +158,6 @@ typedef unsigned int flex_uint32_t;
 #define YY_NEW_FILE yyrestart( yyin  )
 #define YY_END_OF_BUFFER_CHAR 0
 
-
 /* Size of default input buffer. */
 #ifndef YY_BUF_SIZE
 #ifdef __ia64__
@@ -195,7 +170,6 @@ typedef unsigned int flex_uint32_t;
 #define YY_BUF_SIZE 16384
 #endif /* __ia64__ */
 #endif
-
 
 /* The state buf must be large enough to hold one state per character in the main buffer.
  */
@@ -282,7 +256,6 @@ struct yy_buffer_state
     int yy_bs_lineno; /**< The line count. */
     int yy_bs_column; /**< The column count. */
 
-
   /* Whether to try to fill the input buffer when we reach the
    * end of it.
    */
@@ -307,12 +280,10 @@ struct yy_buffer_state
   };
 #endif /* !YY_STRUCT_YY_BUFFER_STATE */
 
-
 /* Stack of input buffers. */
 static size_t yy_buffer_stack_top = 0; /**< index of top of stack. */
 static size_t yy_buffer_stack_max = 0; /**< capacity of stack. */
 static YY_BUFFER_STATE * yy_buffer_stack = 0; /**< Stack as an array. */
-
 
 /* We provide macros for accessing buffer states in case in the
  * future we want to put the buffer states in a more general
@@ -327,7 +298,6 @@ static YY_BUFFER_STATE * yy_buffer_stack = 0; /**< Stack as an array. */
  * 0 or when we need an lvalue. For internal use only.
  */
 #define YY_CURRENT_BUFFER_LVALUE (yy_buffer_stack)[(yy_buffer_stack_top)]
-
 
 /* yy_hold_char holds the character lost when yytext is formed. */
 static char yy_hold_char;
@@ -391,7 +361,6 @@ void yyfree ( void *  );
   }
 #define YY_AT_BOL() (YY_CURRENT_BUFFER_LVALUE->yy_at_bol)
 
-
 /* Begin user sect3 */
 typedef flex_uint8_t YY_CHAR;
 
@@ -416,8 +385,6 @@ static yy_state_type yy_get_previous_state ( );
 static yy_state_type yy_try_NUL_trans ( yy_state_type current_state  );
 static int yy_get_next_buffer ( );
 static void yynoreturn yy_fatal_error ( const char* msg  );
-
-
 
 /* Done after the current pattern has been matched and before the
  * corresponding action - sets up yytext.
@@ -616,7 +583,6 @@ static CORBA::ULongLong trader_strtoull(const char* str, unsigned int base);
 
 static int yy_init_globals ( );
 
-
 /* Accessor methods to globals.
    These are made visible to non-reentrant scanners for convenience. */
 
@@ -659,10 +625,6 @@ int yyget_lineno ( );
 
 void yyset_lineno ( int _line_number  );
 
-
-
-
-
 /* Macros after this point can all be overridden by user definitions in
  * section 1.
  */
@@ -699,11 +661,6 @@ static int input ();
 
 #endif
 
-
-
-
-
-
 /* Amount of stuff to slurp up with each read. */
 #ifndef YY_READ_BUF_SIZE
 #ifdef __ia64__
@@ -714,7 +671,6 @@ static int input ();
 #endif /* __ia64__ */
 #endif
 
-
 /* Copy whatever the last rule matched to the standard output. */
 #ifndef TAO_TRADER_ECHO
 /* This used to be an fputs(), but since the string might contain NUL's,
@@ -722,7 +678,6 @@ static int input ();
  */
 #define TAO_TRADER_ECHO do { if (fwrite( yytext, (size_t) yyleng, 1, yyout )) {} } while (0)
 #endif
-
 
 /* Gets input and stuffs it into "buf".  number of characters read, or YY_NULL,
  * is returned in "result".
@@ -760,7 +715,6 @@ static int input ();
 
 #endif
 
-
 /* No semi-colon after return; correct usage is to write "yyterminate();" -
  * we don't want an extra ';' after the "return" because that will cause
  * some compilers to complain about unreachable statements.
@@ -769,21 +723,17 @@ static int input ();
 #define yyterminate() return YY_NULL
 #endif
 
-
 /* Number of entries by which start-condition stack grows. */
 #ifndef YY_START_STACK_INCR
 #define YY_START_STACK_INCR 25
 #endif
-
 
 /* Report a fatal error. */
 #ifndef YY_FATAL_ERROR
 #define YY_FATAL_ERROR(msg) yy_fatal_error( msg )
 #endif
 
-
 /* end tables serialization structures and prototypes */
-
 
 /* Default declaration of generated scanner - a define so the user can
  * easily add parameters.
@@ -802,14 +752,12 @@ extern int yylex ();
 #define YY_DECL int yylex ()
 #endif /* !YY_DECL */
 
-
 /* Code executed at the beginning of each rule, after yytext and yyleng
  * have been set up.
  */
 #ifndef YY_USER_ACTION
 #define YY_USER_ACTION
 #endif
-
 
 /* Code executed at the end of each rule. */
 #ifndef YY_BREAK
@@ -819,7 +767,6 @@ extern int yylex ();
 
 #define YY_RULE_SETUP \
   YY_USER_ACTION
-
 
 /** The main scanner function which does all the work.
  */
@@ -1219,9 +1166,6 @@ case YY_STATE_EOF(INITIAL):
   } /* end of user's declarations */
 } /* end of yylex */
 
-
-
-
 /* yy_get_next_buffer - try to read in a new buffer
  *
  * Returns a code representing an action:
@@ -1364,7 +1308,6 @@ static int yy_get_next_buffer ()
   return ret_val;
 }
 
-
 /* yy_get_previous_state - get the state just before the EOB char was reached */
 
     static yy_state_type yy_get_previous_state ()
@@ -1393,7 +1336,6 @@ static int yy_get_next_buffer ()
 
   return yy_current_state;
 }
-
 
 /* yy_try_NUL_trans - try to make a transition on the NUL character
  *
@@ -1558,7 +1500,6 @@ static int yy_get_next_buffer ()
   yy_load_buffer_state(  );
 }
 
-
 /** Switch to a different input buffer.
  * @param new_buffer The new input buffer.
  *
@@ -1632,7 +1573,6 @@ static void yy_load_buffer_state  ()
   return b;
 }
 
-
 /** Destroy the buffer.
  * @param b a buffer created with yy_create_buffer()
  *
@@ -1650,7 +1590,6 @@ static void yy_load_buffer_state  ()
 
   yyfree( (void *) b  );
 }
-
 
 /* Initializes or reinitializes a buffer.
  * This function is sometimes called more than once on the same buffer,
@@ -1741,7 +1680,6 @@ void yypush_buffer_state (YY_BUFFER_STATE new_buffer )
   (yy_did_buffer_switch_on_eof) = 1;
 }
 
-
 /** Removes and deletes the top of the stack, if present.
  *  The next element becomes the new top.
  *
@@ -1761,7 +1699,6 @@ void yypop_buffer_state ()
     (yy_did_buffer_switch_on_eof) = 1;
   }
 }
-
 
 /* Allocates the stack if it does not exist.
  *  Guarantees space for at least one push.
@@ -1808,9 +1745,6 @@ static void yyensure_buffer_stack ()
   }
 }
 
-
-
-
 /** Setup the input buffer state to scan directly from a user-specified character buffer.
  * @param base the character buffer
  * @param size the size in bytes of the character buffer
@@ -1846,8 +1780,6 @@ YY_BUFFER_STATE yy_scan_buffer  (char * base, yy_size_t  size )
   return b;
 }
 
-
-
 /** Setup the input buffer state to scan a string. The next call to yylex() will
  * scan from a @e copy of @a str.
  * @param yystr a NUL-terminated string to scan
@@ -1860,8 +1792,6 @@ YY_BUFFER_STATE yy_scan_string (const char * yystr )
 {
   return yy_scan_bytes( yystr, (int) strlen(yystr) );
 }
-
-
 
 /** Setup the input buffer state to scan the given bytes. The next call to yylex() will
  * scan from a @e copy of @a bytes.
@@ -1934,9 +1864,7 @@ static void yynoreturn yy_fatal_error (const char* msg )
     } \
   while ( 0 )
 
-
 /* Accessor  methods (get/set functions) to struct members. */
-
 
 /** Get the current line number.
  *
@@ -1946,9 +1874,6 @@ int yyget_lineno  ()
     return yylineno;
 }
 
-
-
-
 /** Get the input stream.
  *
  */
@@ -1956,7 +1881,6 @@ FILE *yyget_in  ()
 {
         return yyin;
 }
-
 
 /** Get the output stream.
  *
@@ -1966,7 +1890,6 @@ FILE *yyget_out  ()
         return yyout;
 }
 
-
 /** Get the length of the current token.
  *
  */
@@ -1974,7 +1897,6 @@ int yyget_leng  ()
 {
         return yyleng;
 }
-
 
 /** Get the current token.
  *
@@ -1985,8 +1907,6 @@ char *yyget_text  ()
         return yytext;
 }
 
-
-
 /** Set the current line number.
  * @param _line_number line number
  *
@@ -1995,10 +1915,6 @@ void yyset_lineno (int  _line_number )
 {
     yylineno = _line_number;
 }
-
-
-
-
 
 /** Set the input stream. This does not discard the current
  * input buffer.
@@ -2045,10 +1961,6 @@ static int yy_init_globals ()
     (yy_init) = 0;
     (yy_start) = 0;
 
-
-
-
-
 /* Defined in main.c */
 #ifdef YY_STDINIT
     yyin = stdin;
@@ -2064,7 +1976,6 @@ static int yy_init_globals ()
     return 0;
 }
 
-
 /* yylex_destroy is for both reentrant and non-reentrant scanners. */
 int yylex_destroy  ()
 {
@@ -2079,16 +1990,12 @@ int yylex_destroy  ()
   yyfree((yy_buffer_stack) );
   (yy_buffer_stack) = 0;
 
-
-
-
     /* Reset the globals. This is important in a non-reentrant scanner so the next time
      * yylex() is called, initialization will occur. */
     yy_init_globals( );
 
     return 0;
 }
-
 
 /*
  * Internal utility routines.

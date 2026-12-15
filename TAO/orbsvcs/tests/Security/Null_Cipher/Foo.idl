@@ -1,8 +1,6 @@
 /**
  * @file Foo.idl
- *
- * IDL for the Null_Cipher test.
- *
+ * @brief IDL for the Null_Cipher test.
  * @author Ossama Othman <ossama@uci.edu>
  */
 

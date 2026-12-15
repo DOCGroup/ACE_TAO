@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    ifr_adding_visitor_union.h
- *
- *  Header file for class ifr_adding_visitor_union.
- *
+ *  @file ifr_adding_visitor_union.h
+ *  @brief Header file for class ifr_adding_visitor_union.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_IFR_ADDING_VISITOR_UNION_H
 #define TAO_IFR_ADDING_VISITOR_UNION_H

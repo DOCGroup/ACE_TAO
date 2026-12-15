@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    be_map.cpp
+ *  @file be_map.cpp
  *
- *  Extension of class AST_Sequence that provides additional means for C++
+ *  @brief Extension of class AST_Sequence that provides additional means for C++
  *  mapping.
  *
  *  @author Tyler Mayoff
  */
-//=============================================================================
 
 #include "be_map.h"
 #include "ast_decl.h"

@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    be_field.h
+ *  @file be_field.h
  *
- *  Extension of class AST_Field that provides additional means for C++
+ *  @brief Extension of class AST_Field that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
  *  @author Inc. and Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef BE_FIELD_H
 #define BE_FIELD_H
@@ -33,7 +30,7 @@ public:
   // Non-virtual override of frontend method.
   be_type *field_type () const;
 
-  // Generate debugging ostream operator for members.
+  /// Generate debugging ostream operator for members.
   void gen_member_ostream_operator (TAO_OutStream *os,
                                     std::string const& instance_name,
                                     bool use_underscore,

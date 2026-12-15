@@ -1,25 +1,15 @@
-//=============================================================================
 /**
- *  @file    public_cs.h
- *
- *   Visitor for the Union class.
- *   This one generates code for public part of the union class for the union
- *   members in the client stubs.
- *
+ *  @file public_cs.h
+ *  @brief Generates client stub definitions for types declared within a union branch.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_UNION_BRANCS_PUBLIC_CS_H_
 #define _BE_VISITOR_UNION_BRANCS_PUBLIC_CS_H_
 
 /**
  * @class be_visitor_union_branch_public_cs
- *
- * @brief be_visitor_union_branch_public_cs
- *
- * This visitor is used to generate implementation such as typecodes for
- * constructed types
+ * @brief Generates client stub definitions for types declared within a union branch.
  */
 class be_visitor_union_branch_public_cs : public be_visitor_decl
 {
@@ -32,6 +22,7 @@ public:
   be_visitor_union_branch_public_cs &operator= (be_visitor_union_branch_public_cs const &) = delete;
   be_visitor_union_branch_public_cs &operator= (be_visitor_union_branch_public_cs &&) = delete;
 
+  /// Generate client stub definitions needed by @a node.
   int visit_union_branch (be_union_branch *node) override;
 
   int visit_array (be_array *node) override;

@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    FT_FaultAnalyzer.cpp
- *
- *  This file is part of TAO's implementation of Fault Tolerant CORBA.
- *
+ *  @file FT_FaultAnalyzer.cpp
+ *  @brief This file is part of TAO's implementation of Fault Tolerant CORBA.
  *  @author Steve Totten <totten_s@ociweb.com>
  */
-//=============================================================================
 
 #include "FT_FaultAnalyzer.h"
 

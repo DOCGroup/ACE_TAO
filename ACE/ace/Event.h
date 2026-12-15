@@ -1,10 +1,7 @@
-//==========================================================================
 /**
- *  @file    Event.h
- *
+ *  @file Event.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//==========================================================================
 
 #ifndef ACE_EVENT_H
 #define ACE_EVENT_H

@@ -37,8 +37,6 @@ ACE_High_Res_Timer test_timer;
 
 
 
-/*******************************************************************/
-// Constructor for Synchronisers
 Synchronisers::Synchronisers ()
   : mutex_ (),
     condition_ (mutex_),
@@ -128,9 +126,6 @@ Synchronisers::end_synchronization ()
 
   return 0;
 }
-
-
-/*******************************************************************/
 
 Leader_Follower_Task::Leader_Follower_Task (Synchronisers &synch)
   : messages_consumed_ (0),
@@ -275,8 +270,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
   return 0;
 }
-
-/*******************************************************************/
 
 // Entry point
 

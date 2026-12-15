@@ -1,17 +1,14 @@
-//=============================================================================
 /**
- *  @file    PG_Object_Group.h
+ *  @file PG_Object_Group.h
  *
- *  Manage all information related to an object group.
- *  @@ Note: the above description is optimistic.  The hope is to eventually
- *  @@ consolidate all information related to an object group into this object.
- *  @@ however at the moment GenericFactory, ObjectGroupManager, and
- *  FT_ReplicationManager have parallel collections of object group
- *  information.
+ *  @brief Manage all information related to an object group.
+ *  @note The above description is optimistic. The goal is to eventually
+ *  consolidate all object group information into this object. Currently,
+ *  GenericFactory, ObjectGroupManager, and FT_ReplicationManager have
+ *  parallel collections of object group information.
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_PG_OBJECT_GROUP_H_
 #define TAO_PG_OBJECT_GROUP_H_
@@ -22,7 +19,6 @@
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 #pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
-
 
 /////////////////////////////////
 // Includes needed by this header
@@ -86,7 +82,6 @@ namespace TAO
         PortableGroup::GenericFactory_ptr factory,
         PortableGroup::GenericFactory::FactoryCreationId factory_id);
 
-      /// Destructor
       ~MemberInfo();
     };
 
@@ -105,8 +100,6 @@ namespace TAO
       TAO_PG_Location_Equal_To,
       MemberMapMutex>;
 
-    /////////////////////
-    // Construct/Destruct
   public:
     /**
      * @@TODO DOC
@@ -129,7 +122,6 @@ namespace TAO
       PortableGroup::FactoryRegistry_ptr factory_registry,
       TAO::PG_Object_Group_Manipulator & manipulator);
 
-    /// Destructor
     virtual ~PG_Object_Group ();
 
     /////////////////
@@ -140,7 +132,7 @@ namespace TAO
     PortableGroup::ObjectGroup_ptr reference() const;
 
     /**
-     * Note the caller receives a copy of the factoryinfos in the result argument.
+     * @note The caller receives a copy of the factoryinfos in the result argument.
      * inefficient, but thread safe.
      */
     void get_group_specific_factories (PortableGroup::FactoryInfos & result) const;
@@ -172,7 +164,6 @@ namespace TAO
      */
     PortableGroup::InitialNumberMembersValue get_initial_number_members () const;
 
-
     /**
      * @@TODO DOC
      */
@@ -200,7 +191,7 @@ namespace TAO
 
     /**
      * set the replica at the given location to be primary.
-     * Note: This should return void and throw FT::PrimaryNotSet
+     * @note This should return void and throw FT::PrimaryNotSet
      * but to avoid dependancies between PortableGroup and FaultTolerance
      * it returns a boolean result.  A false return means caller should
      * throw FT::PrimaryNot_Set.
@@ -246,7 +237,6 @@ namespace TAO
      */
     virtual void minimum_populate ();
 
-
     /**
      * @@TODO DOC
      */
@@ -263,8 +253,6 @@ namespace TAO
 
     virtual char const* get_name ();
 
-    /////////////////////////
-    // Implementation methods
   private:
     int increment_version ();
 
@@ -277,8 +265,6 @@ namespace TAO
 
     void clear_members_map ();
 
-    /////////////////////////
-    // Forbidden methods
   private:
     PG_Object_Group ();
     PG_Object_Group (const PG_Object_Group & rhs);

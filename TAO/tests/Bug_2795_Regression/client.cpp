@@ -13,6 +13,7 @@ StringOutTest (CORBA::String_out so)
 void
 StringInoutTest (char *&so)
 {
+  // The inout string pointer belongs to the caller; free it before replacing it.
   CORBA::string_free (so);
   so = CORBA::string_dup ("StringInoutTest");
 }

@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    CDR_File_Test.cpp
+ *  @file CDR_File_Test.cpp
  *
- *  Checks the functionality of the ACE CDR streams used for file
+ *  @brief Checks the functionality of the ACE CDR streams used for file
  *  I/O.
  *
  *  @author Giga Giguashvili <gregoryg@ParadigmGeo.com> and Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "ace/OS_Memory.h"

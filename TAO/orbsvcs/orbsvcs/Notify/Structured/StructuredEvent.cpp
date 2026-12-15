@@ -122,8 +122,6 @@ TAO_Notify_StructuredEvent_No_Copy::push_no_filtering (Event_Forwarder::ProxyPus
   forwarder->forward_any_no_filtering (any);
 }
 
-/*****************************************************************************************************/
-
 TAO_Notify_StructuredEvent::TAO_Notify_StructuredEvent (CosNotification::StructuredEvent const& notification)
   : TAO_Notify_StructuredEvent_No_Copy (notification)
     , notification_copy (notification)

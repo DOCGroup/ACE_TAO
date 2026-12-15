@@ -1,16 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    Thread_Mutex_Test.cpp
+ *  @file Thread_Mutex_Test.cpp
  *
- *   This test illustrates the functionality of the
+ *   @brief This test illustrates the functionality of the
  *   ACE_Thread_Mutex. The test acquires and releases mutexes. No
  *   command line arguments are needed to run the test.
  *
  *  @author Prashant Jain <pjain@cs.wustl.edu> and Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/Thread_Manager.h"

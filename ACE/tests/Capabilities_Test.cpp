@@ -1,7 +1,7 @@
 /**
- *  @file    Capabilities_Test.cpp
+ *  @file Capabilities_Test.cpp
  *
- *    This is a test that makes sure the @c ACE_Capabililties class
+ *    @brief This is a test that makes sure the @c ACE_Capabililties class
  *    works correctly.
  *
  *  @author Arturo Montes <mitosys@colomsat.net.co>
@@ -51,10 +51,7 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Capabilities_Test"));
 
-
-  // --------------------------------------------------------
   // Create config file
-  // --------------------------------------------------------
 
   // A config file is created within the test so that the test is
   // completely self contained.
@@ -95,8 +92,6 @@ run_main (int, ACE_TCHAR *[])
                          ACE_TEXT ("ACE_OS::close")),
                         -1);
     }
-  // --------------------------------------------------------
-
 
   int const result = load_config ();
 

@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    interface_ih.h
+ *  @file interface_ih.h
  *
- *  Concrete visitor for the Interface node.
+ *  @brief Concrete visitor for the Interface node.
  *  This provides for code generation in the implementation header
  *
  *  @author Yamuna Krishnamurthy (yamuna@cs.wustl.edu)
  */
-//=============================================================================
 
 #ifndef _BE_INTERFACE_INTERFACE_IH_H_
 #define _BE_INTERFACE_INTERFACE_IH_H_
@@ -15,9 +13,7 @@
 /**
  * @class be_visitor_interface_ih
  *
- * @brief be_visitor_interface_ih
- *
- * This is a concrete visitor to generate the implementation header for interface
+ * @brief This is a concrete visitor to generate the implementation header for interface
  */
 class be_visitor_interface_ih : public be_visitor_interface
 {

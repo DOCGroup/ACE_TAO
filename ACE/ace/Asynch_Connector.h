@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Asynch_Connector.h
- *
+ *  @file Asynch_Connector.h
  *  @author Alexander Libman <alibman@ihug.com.au>
  */
-//=============================================================================
 
 #ifndef ACE_ASYNCH_CONNECTOR_H
 #define ACE_ASYNCH_CONNECTOR_H
@@ -72,7 +69,6 @@ public:
    * @note On POSIX, delegates cancelation to ACE_POSIX_Asynch_Connect.
    */
   virtual int cancel ();
-
 
   /**
    * Template method to validate peer before service is opened.

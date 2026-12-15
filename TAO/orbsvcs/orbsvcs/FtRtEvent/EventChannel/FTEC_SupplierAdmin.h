@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file   FTEC_SupplierAdmin.h
- *
+ *  @file FTEC_SupplierAdmin.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_FTEC_SUPPLIERADMIN_H
 #define TAO_FTEC_SUPPLIERADMIN_H
@@ -57,11 +54,13 @@ public:
   ~TAO_FTEC_SupplierAdmin () override;
 
 
-  // = The RtecEventChannelAdmin::SupplierAdmin methods...
+  /// @name RtecEventChannelAdmin::SupplierAdmin methods
+  /// @{
   RtecEventChannelAdmin::ProxyPushConsumer_ptr
       obtain_push_consumer () override;
 
   void disconnect(RtecEventChannelAdmin::ProxyPushConsumer_ptr obj);
+  /// @}
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

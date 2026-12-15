@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    structure.cpp
- *
- *  Visitor generating code for Structures. This is a generic visitor.
- *
+ *  @file structure.cpp
+ *  @brief Visitor generating code for Structures. This is a generic visitor.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "structure.h"
 

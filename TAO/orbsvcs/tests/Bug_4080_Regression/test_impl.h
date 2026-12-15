@@ -17,7 +17,6 @@ public:
 
   ~UIPMC_Object_Impl () override;
 
-  // The skeleton methods
   void process () override;
 
 private:

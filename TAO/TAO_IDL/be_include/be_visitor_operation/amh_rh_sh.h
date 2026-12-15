@@ -1,12 +1,8 @@
-//=============================================================================
 /**
-*  @file   amh_rh_sh.h
-*
-*  Creates operation code for AMH-RH operations.
-*
+*  @file amh_rh_sh.h
+*  @brief Creates operation code for AMH-RH operations.
 *  @author Mayur Deshpande <mayur@ics.uci.edu>
 */
-//=============================================================================
 
 #ifndef AMH_RH_OPERATION_SH_H
 #define AMH_RH_OPERATION_SH_H

@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    demux_test_server.h
- *
- *  Server-side demux_test class
- *
+ *  @file demux_test_server.h
+ *  @brief Server-side demux_test class
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef DOORS_DEMUX_TEST_SERVER_H
 #define DOORS_DEMUX_TEST_SERVER_H
@@ -27,7 +22,6 @@
 class Demux_Test_Server
 {
 public:
-  /// ctor
   Demux_Test_Server ();
 
   /// dtor

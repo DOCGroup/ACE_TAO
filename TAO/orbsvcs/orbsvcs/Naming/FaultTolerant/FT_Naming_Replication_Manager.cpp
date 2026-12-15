@@ -1,11 +1,8 @@
-//=============================================================================
 /**
- * @file   FT_Naming_Replication_Manager.cpp
- *
+ * @file FT_Naming_Replication_Manager.cpp
  * @author Kevin Stanley <stanleyk@ociweb.com>
  * @author Phil Mesnier
  */
-//=============================================================================
 
 #include "orbsvcs/Log_Macros.h"
 #include <cstring>
@@ -64,8 +61,6 @@ FT_Update_Replicant_i::register_peer (FT_Naming::UpdatePushNotifier_ptr peer,
   this->owner_.replica_seq_num_ = seq_num;
   this->owner_.server_.update_iors (iors);
 }
-
-//---------------------------------------------------------------------------
 
 TAO_FT_Naming_Replication_Manager::TAO_FT_Naming_Replication_Manager (TAO_FT_Naming_Server &owner)
   : me_ (),

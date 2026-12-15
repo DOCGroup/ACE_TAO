@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file  union_typecode.h
- *
- *  Union TypeCode generation visitor.
- *
+ *  @file union_typecode.h
+ *  @brief Union TypeCode generation visitor.
  *  @author  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_BE_VISITOR_UNION_TYPECODE_H
 #define TAO_BE_VISITOR_UNION_TYPECODE_H

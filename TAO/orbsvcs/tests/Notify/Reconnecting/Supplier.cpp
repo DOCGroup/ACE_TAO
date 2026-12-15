@@ -166,7 +166,6 @@ ReconnectionCallback_i::init (
   this->id_is_valid_ = true;
 }
 
-
 /////////////////
 // Supplier_Main
 

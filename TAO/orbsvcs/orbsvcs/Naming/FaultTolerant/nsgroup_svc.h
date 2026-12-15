@@ -1,10 +1,7 @@
-//==========================================================================
 /**
  *  @file nsgroup_svc.h
- *
  *  @author Phillip LaBanca <labancap@ociweb.com>
  */
-//==========================================================================
 
 #ifndef i_nsgroup_svc_h
 #define i_nsgroup_svc_h
@@ -13,7 +10,6 @@
 #include /**/ "orbsvcs/Naming/FaultTolerant/ftnaming_intf_export.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
 
 /**
  * @class NS_group_svc
@@ -25,16 +21,13 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class  TAO_FtNaming_Intf_Export NS_group_svc
 {
 public:
-  /**
-   *  Constructor
-   */
   NS_group_svc (bool quiet = false);
 
   /**
    * The naming service shall provide a command line utility for creating
    * object groups.
    *
-   * @param group    group name
+   * @param group_name group name
    * @param policy   round
    *
    * @return 0 on success, -1 on failure, -2 on bad argument.
@@ -45,7 +38,7 @@ public:
    *  The naming service shall provide a command line utility for binding an
    *  object group to a path in the naming service.
    *
-   *  @param group    group name
+   *  @param group_name group name
    *  @param path     stringified name in the naming service
    *
    *  @return 0 on success, -1 on failure, -2 on bad argument.
@@ -53,7 +46,6 @@ public:
   int group_bind (ACE_TCHAR const* group, ACE_TCHAR const* path);
 
   /**
-   *  @param group    group name
    *  @param path     stringified name in the naming service
    *
    *  @return 0 on success, -1 on failure, -2 on bad argument.
@@ -72,7 +64,7 @@ public:
    *  The naming service shall provide a command line utility to modify the load
    *  balancing strategy for a specified object group.
    *
-   *  @param group    group name
+   *  @param group_name group name
    *  @param policy   round
    *
    *  @return 0 on success, -1 on failure, -2 on bad argument.
@@ -83,7 +75,7 @@ public:
    *  The naming service shall provide a command line utility to remove a
    *  specified object group from the naming service.
    *
-   *  @param group    group name
+   *  @param group_name group name
    *
    *  @return 0 on success, -1 on failure, -2 on bad argument.
    */
@@ -93,7 +85,7 @@ public:
    *  The naming service shall provide a command line utility for adding object
    *  references to an object group.
    *
-   *  @param group    group name
+   *  @param group_name group name
    *  @param location member location string
    *  @param ior      member stringified ior
    *
@@ -107,7 +99,7 @@ public:
    *  The naming service shall provide a command line utility for displaying all
    *  members (object references) for a specified object group.
    *
-   *  @param group    group name
+   *  @param group_name group name
    *
    *  @return 0 on success, -1 on failure, -2 on bad argument.
    */
@@ -117,7 +109,7 @@ public:
    *  The naming service shall provide a command line utility for removing
    *  object references from an object group.
    *
-   *  @param group    group name
+   *  @param group_name group name
    *  @param location member location string
    *
    *  @return 0 on success, -1 on failure, -2 on bad argument.
@@ -128,7 +120,7 @@ public:
    *  The naming service shall provide a command line utility to display an
    *  object reference from a specified object group.
    *
-   *  @param group    group name
+   *  @param group_name group name
    *  @param location member location string
    *
    *  @return zero for success; nonzero for failure.
@@ -136,7 +128,7 @@ public:
   int member_show (ACE_TCHAR const* group, ACE_TCHAR const* location);
 
   /**
-   *  @param group    group name
+   *  @param group_name group name
    *
    *  @return true if the specified object group name is found
    */
@@ -161,8 +153,8 @@ private:
   /**
    *  determine strategy based on policy string
    *
-   *  @param const ACE_TCHAR *policy ["round"]
-   *  @param FT_Naming::LoadBalancingStrategyValue& value
+   *  @param policy ["round"]
+   *  @param value The resulting load balancing strategy.
    *  @return true on success, false on failure.
    */
   bool determine_policy_string (

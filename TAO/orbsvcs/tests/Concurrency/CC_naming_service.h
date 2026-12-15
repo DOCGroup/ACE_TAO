@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    CC_naming_service.h
+ *  @file CC_naming_service.h
  *
- *    This class implements the naming services necessary to test the
+ *    @brief This class implements the naming services necessary to test the
  *    concurrency service.
  *
  *  @author Torben Worm <tworm@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "orbsvcs/CosConcurrencyControlC.h"
 #include "orbsvcs/CosNamingC.h"
@@ -36,7 +32,6 @@ public:
   /// Constructor
   CC_naming_service (CORBA::ORB_var orb_);
 
-  /// Default destructor.
   ~CC_naming_service ();
 
   /// Initialization method must be called after first call of Instance()

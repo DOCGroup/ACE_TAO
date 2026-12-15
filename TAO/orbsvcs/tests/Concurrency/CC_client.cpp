@@ -1,16 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    CC_client.cpp
+ *  @file CC_client.cpp
  *
- *    This is the test class for the concurrency service. The class
+ *    @brief This is the test class for the concurrency service. The class
  *    implements a client to the concurrency service.
  *    This file contains the main function for the test.
  *
  *  @author   Torben Worm <tworm@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "CC_client.h"
 #include <cstring>

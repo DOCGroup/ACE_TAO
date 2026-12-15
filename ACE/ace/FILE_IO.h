@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    FILE_IO.h
- *
+ *  @file FILE_IO.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_FILE_IO_H
 #define ACE_FILE_IO_H

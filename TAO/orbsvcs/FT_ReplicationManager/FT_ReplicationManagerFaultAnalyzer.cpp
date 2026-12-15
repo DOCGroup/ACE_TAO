@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    FT_ReplicationManagerFaultAnalyzer.cpp
- *
- *  This file is part of TAO's implementation of Fault Tolerant CORBA.
- *
+ *  @file FT_ReplicationManagerFaultAnalyzer.cpp
+ *  @brief This file is part of TAO's implementation of Fault Tolerant CORBA.
  *  @author Steve Totten <totten_s@ociweb.com>
  */
-//=============================================================================
 
 #include "orbsvcs/Log_Macros.h"
 #include <cstring>
@@ -23,7 +19,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-/// Constructor.
 TAO::FT_ReplicationManagerFaultAnalyzer::FT_ReplicationManagerFaultAnalyzer (
   TAO::FT_ReplicationManager const * replication_manager)
   : replication_manager_ (
@@ -752,7 +747,6 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::remove_failed_member (
   return result;
 }
 
-
 // Choose a new primary member for the ObjectGroup.
 // Sets <new_iogr> and returns 0 on success.
 // Returns -1 on failure.
@@ -831,7 +825,6 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::add_members (
       PortableGroup::FactoryRegistry_var factory_registry =
         this->replication_manager_->get_factory_registry (
           fake_criteria);
-
 
       // @@ DLW SAYS: we need to find out the role played by this object
       // group so we can use the correct set of factories.

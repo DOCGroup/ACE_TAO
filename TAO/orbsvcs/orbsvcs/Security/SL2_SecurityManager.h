@@ -1,11 +1,7 @@
-//=============================================================================
 /**
  * @file SL2_SecurityManager.h
- *
  * @author Chris Cleeland <cleeland@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef TAO_SL2_SECURITY_MANAGER_H
 #define TAO_SL2_SECURITY_MANAGER_H
@@ -173,7 +169,6 @@ namespace TAO
       /// @}
 
     protected:
-      /// Destructor
       /**
        * Protected destructor to enforce proper memory management
        * through the reference counting mechanism.

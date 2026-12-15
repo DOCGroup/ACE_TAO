@@ -46,7 +46,6 @@ using namespace PortableInterceptor;
 //
 PortableInterceptor::SlotId slot_id;
 
-
 //
 class StateTransferImpl: public virtual POA_StateTransfer
 {
@@ -86,7 +85,6 @@ public:
 private:
   ORB_var orb_;
 };
-
 
 //
 class ReplicaController: public virtual ServerRequestInterceptor,
@@ -175,7 +173,6 @@ public:
   PortableInterceptor::Current_var pi_current_;
 };
 
-
 //
 class ORB_Initializer : public virtual ORBInitializer,
                         public virtual ::CORBA::LocalObject
@@ -242,7 +239,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
 
-
       // Dump the ior.
       //
       FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
@@ -260,7 +256,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_OS::fclose (output_file);
 
       ACE_DEBUG ((LM_DEBUG, "Server is ready, IOR is in '%s'\n", ior_output_file));
-
 
       // Run the ORB event loop.
       //

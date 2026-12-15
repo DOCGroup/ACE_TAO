@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    DTD_Manager.h
- *
+ *  @file DTD_Manager.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
-//=============================================================================
 #ifndef _ACEXML_DTD_Manager_H_
 #define _ACEXML_DTD_Manager_H_
 

@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    be_factory.cpp
+ *  @file be_factory.cpp
  *
- *  Extension of class AST_Factory that provides additional means for C++
+ *  @brief Extension of class AST_Factory that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
  *  @author Inc. and Boris Kolpackov <bosk@ipmce.ru>
  */
-//=============================================================================
 
 #include "be_factory.h"
 #include "be_visitor.h"

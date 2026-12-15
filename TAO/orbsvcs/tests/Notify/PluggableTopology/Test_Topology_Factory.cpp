@@ -13,7 +13,6 @@ Test_Topology_Factory::create_saver ()
   return saver;
 }
 
-//virtual
 TAO_Notify::Topology_Loader*
 Test_Topology_Factory::create_loader ()
 {

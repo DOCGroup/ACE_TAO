@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Driver.cpp
+ *  @file Driver.cpp
  *
- *  This code builds an abstraction to factor out common code for
+ *  @brief This code builds an abstraction to factor out common code for
  *  the different implementations of the Timer_Queue.
  *
  *  @author Douglas Schmidt      <d.schmidt@vanderbilt.edu> && Sergio Flores-Gaitan <sergio@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #if !defined (_DRIVER_CPP_)
 #define _DRIVER_CPP_
@@ -20,7 +16,6 @@
 #include "Driver.h"
 #include <memory>
 
-// constructor
 template <class RECEIVER, class ACTION>
 Command<RECEIVER, ACTION>::Command (RECEIVER &recvr,
                                     ACTION action)

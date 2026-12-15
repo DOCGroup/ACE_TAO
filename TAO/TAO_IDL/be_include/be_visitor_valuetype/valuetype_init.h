@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    valuetype_init.h
+ *  @file valuetype_init.h
  *
- *  Coomon visitor for the Valuetype node.
+ *  @brief Coomon visitor for the Valuetype node.
  *  This one provides code generation for valuetype factory construct.
  *
  *  @author Boris Kolpackov <bosk@ipmce.ru>
  */
-//=============================================================================
 
 #ifndef _BE_VALUETYPE_VALUETYPE_INIT_H_
 #define _BE_VALUETYPE_VALUETYPE_INIT_H_
@@ -15,9 +13,7 @@
 /**
  * @class be_visitor_valuetype_init
  *
- * @brief be_visitor_valuetype_init
- *
- * This is a common visitor to generate valuetype factory constructs.
+ * @brief This is a common visitor to generate valuetype factory constructs.
  */
 class be_visitor_valuetype_init : public be_visitor_valuetype
 {

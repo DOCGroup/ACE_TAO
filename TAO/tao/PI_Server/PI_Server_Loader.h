@@ -1,5 +1,5 @@
 /**
- *  @file    PI_Server_Loader.h
+ *  @file PI_Server_Loader.h
  */
 
 #ifndef TAO_PI_SERVER_LOADER_H

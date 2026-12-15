@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    Options.h
- *
- *   Options is an Singleton for blobby
- *
+ *  @file Options.h
+ *   @brief Options is an Singleton for blobby
  *  @author Prashant Jain and Sumedh Mungee
  */
-//=============================================================================
-
 
 #ifndef ACE_BLOBBY_OPTIONS_H
 #define ACE_BLOBBY_OPTIONS_H

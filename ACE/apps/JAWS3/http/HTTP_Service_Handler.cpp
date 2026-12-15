@@ -27,6 +27,7 @@ JAWS_HTTP_Service_Handler::open (void *)
 int
 JAWS_HTTP_Service_Handler::close (unsigned long)
 {
+  // ACE calls this hook to dispose of the dynamically allocated service handler.
   delete this;
   return 0;
 }

@@ -1,16 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    Multihomed_INET_Addr_Test.cpp
+ *  @file Multihomed_INET_Addr_Test.cpp
  *
- *   Performs several tests on the Multihomed_ACE_INET_Addr class.
+ *   @brief Performs several tests on the Multihomed_ACE_INET_Addr class.
  *   It creates several IPv4 addresses and checks that the
  *   address formed by the class is valid.
  *
  *  @author Edward Mulholland (emulholl@atl.lmco.com)
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include <cstring>
@@ -94,7 +90,6 @@ int run_main (int, ACE_TCHAR *[])
   // Run the test with a varying number of secondary addresses
   for (i = 0; i <= num_secondaries; ++i)  {
     /****** Clear the in_out array and test subject ******/
-
 
     // Clear the in_out array by setting every port to 0 and every
     // address to 1
@@ -184,7 +179,6 @@ int run_main (int, ACE_TCHAR *[])
                     num_secondaries));
         status = 1;
     }
-
 
     /**** Test set (u_short, const char[], int, int, const char *([]), size_t) ****/
 
@@ -285,9 +279,7 @@ int run_main (int, ACE_TCHAR *[])
       status = 1;
     }
 
-
     /****** Clear the in_out array and test subject AGAIN ******/
-
 
     // Clear the in_out array by setting every port to 0 and every
     // address to 1
@@ -358,7 +350,6 @@ int run_main (int, ACE_TCHAR *[])
                     num_secondaries));
         status = 1;
     }
-
 
     /**** Test set (u_short, ACE_UINT32, int, const ACE_UINT32 *, size_t) ****/
 

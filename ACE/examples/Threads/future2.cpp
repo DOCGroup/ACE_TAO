@@ -1,14 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    future2.cpp
+ *  @file future2.cpp
  *
- *  This example tests the ACE Future.
+ *  @brief This example tests the ACE Future.
  *
- *  @author Andres Kruse <Andres.Kruse@cern.ch> and Douglas C. Schmidt <d.schmidt@vanderbilt.edu>                   and "Method_Request_work".                 - make the methods "work_i" and "name_i" private                  the tests so they are more modular.
+ *  @author Andres Kruse <Andres.Kruse@cern.ch> and Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
+ *          and "Method_Request_work".
+ *          - make the methods "work_i" and "name_i" private
+ *          - make the tests more modular.
  */
-//=============================================================================
-
 
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_sys_time.h"
@@ -55,11 +54,12 @@ public:
   ///FUZZ: enable check_for_lack_ACE_OS
   int open (void *args = nullptr) override;
 
-  // = Here are the methods exported by the class. They return an
-  // <ACE_Future>.
+  /// @name Future-returning methods
+  /// @{
   ACE_Future<u_long> work (u_long param, int count = 1);
   ACE_Future<char*> name ();
   void end ();
+  /// @}
 
 private:
   //FUZZ: disable check_for_lack_ACE_OS
@@ -182,7 +182,6 @@ Scheduler::Scheduler (const char *newname, Scheduler *new_Scheduler)
   ACE_DEBUG ((LM_DEBUG, " (%t) Scheduler %s created\n", this->name_));
 }
 
-// Destructor
 Scheduler::~Scheduler ()
 {
   ACE_DEBUG ((LM_DEBUG, " (%t) Scheduler %s will be destroyed\n", this->name_));

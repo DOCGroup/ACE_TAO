@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    executor_private_exh.h
+ *  @file executor_private_exh.h
  *
- *  This provides code generation for private members
+ *  @brief This provides code generation for private members
  *  in the exec impl header,
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef _BE_COMPONENT_EXECUTOR_PRIVATE_EXH_H_
 #define _BE_COMPONENT_EXECUTOR_PRIVATE_EXH_H_

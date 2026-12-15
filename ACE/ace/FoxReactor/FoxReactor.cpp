@@ -93,7 +93,7 @@ ACE_FoxReactor::FoxWaitForMultipleEvents (int width,
                       &ACE_Time_Value::zero ) == -1)
     return -1; // Bad file arguments...
 
-  // Qt processing.
+  // Fox processing.
   this->fxapp->runOneEvent () ;
 
   // Reset the width, in case it changed during the upcalls.

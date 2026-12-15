@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Auto_IncDec_T.h
- *
+ *  @file Auto_IncDec_T.h
  *  @author Edan Ayal <EdanA@cti2.com>
  */
-//=============================================================================
 
 #ifndef ACE_AUTO_INCDEC_T_H
 #define ACE_AUTO_INCDEC_T_H

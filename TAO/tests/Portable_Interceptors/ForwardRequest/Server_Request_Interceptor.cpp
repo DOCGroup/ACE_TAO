@@ -53,7 +53,7 @@ Server_Request_Interceptor::receive_request_service_contexts (
   CORBA::Boolean response_expected =
     ri->response_expected ();
 
-  if (!response_expected)   // A one-way request.
+  if (!response_expected)
     return;
 
   // Request 1 -- non-forwarded
@@ -84,7 +84,7 @@ Server_Request_Interceptor::receive_request (
   CORBA::Boolean response_expected =
     ri->response_expected ();
 
-  if (!response_expected)   // A one-way request.
+  if (!response_expected)
     return;
 
   // Request 1 -- non-forwarded
@@ -165,7 +165,7 @@ Server_Request_Interceptor::send_other (
   CORBA::Boolean response_expected =
     ri->response_expected ();
 
-  if (!response_expected)   // A one-way request.
+  if (!response_expected)
     return;
 
   // If we get this far then we should have received a

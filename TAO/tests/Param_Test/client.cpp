@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    client.cpp
+ *  @file client.cpp
  *
- *  This file contains the implementation of the client-side of the
+ *  @brief This file contains the implementation of the client-side of the
  *  Param_Test application.
  *
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef CLIENT_CPP
 #define CLIENT_CPP
@@ -18,7 +14,6 @@
 #include "results.h"
 #include "client.h"
 
-// Constructor.
 template <class T>
 Param_Test_Client<T>::Param_Test_Client (CORBA::ORB_ptr orb,
                                          Param_Test_ptr objref,
@@ -66,7 +61,6 @@ Param_Test_Client<T>::run_sii_test ()
                          opname),
                         -1);
     }
-
 
   // Make the calls in a loop.
   for (i = 0; i < opt->loop_count (); i++)

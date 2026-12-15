@@ -1,14 +1,12 @@
-//=============================================================================
 /**
- *  @file    field_ci.h
+ *  @file field_ci.h
  *
- *   Visitor for the Valuebox class.
+ *   @brief Visitor for the Valuebox class.
  *   This one generates code for accessor and modifier functions of
  *   struct field members.
  *
  *  @author Gary Maxey
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_VALUEBOX_FIELD_CI_H_
 #define _BE_VISITOR_VALUEBOX_FIELD_CI_H_
@@ -18,9 +16,7 @@
 /**
  * @class be_visitor_valuebox_field_ci
  *
- * @brief be_visitor_valuebox_field_ci
- *
- * This visitor is used to generate the accessors and modifiers
+ * @brief This visitor is used to generate the accessors and modifiers
  * for valuebox struct members.
  */
 class be_visitor_valuebox_field_ci : public be_visitor_decl

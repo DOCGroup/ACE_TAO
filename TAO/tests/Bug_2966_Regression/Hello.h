@@ -13,10 +13,12 @@ public:
   /// Constructor
   Hello (CORBA::ORB_ptr orb);
 
-  // = The skeleton methods
+  /// @name Skeleton methods
+  /// @{
   char *get_string () override;
 
   void shutdown () override;
+  /// @}
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

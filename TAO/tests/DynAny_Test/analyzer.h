@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    analyzer.h
+ *  @file analyzer.h
  *
- *  This file contains a DynAny analyzer that dumps the contents of a DynAny
+ *  @brief This file contains a DynAny analyzer that dumps the contents of a DynAny
  *  to the ace logging using ACE_DEBUG.
  *
  *  @author  Johnny Willemsen  (jwillemsen@remedy.nl)
  */
-//=============================================================================
 
 #ifndef ANALYZER_H
 #define ANALYZER_H

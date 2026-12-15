@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    bd_wstr_seq.h
- *
- *   Tests bounded sequences of wide strings
- *
+ *  @file bd_wstr_seq.h
+ *   @brief Tests bounded sequences of wide strings
  *  @author   Jeff Parsons
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_BOUNDED_WSTRING_SEQUENCE_H
 #define PARAM_TEST_BOUNDED_WSTRING_SEQUENCE_H
@@ -20,7 +14,6 @@
 class Test_Bounded_WString_Sequence
 {
 public:
-  /// ctor
   Test_Bounded_WString_Sequence ();
 
   /// dtor

@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file   SSLIOP_SSL.h
- *
- *  OpenSSL @c SSL data structure specializations and typedefs.
- *
+ *  @file SSLIOP_SSL.h
+ *  @brief OpenSSL @c SSL data structure specializations and typedefs.
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_SSLIOP_SSL_H
 #define TAO_SSLIOP_SSL_H

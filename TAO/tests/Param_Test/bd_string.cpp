@@ -1,22 +1,14 @@
-
-//=============================================================================
 /**
- *  @file    bd_string.cpp
- *
- *  tests bounded strings
- *
+ *  @file bd_string.cpp
+ *  @brief tests bounded strings
  *  @author   Carlos O'Ryan
  */
-//=============================================================================
-
 
 #include "helper.h"
 #include <cstring>
 #include "bd_string.h"
 
-// ************************************************************************
 //               Test_Bounded_String
-// ************************************************************************
 
 Test_Bounded_String::Test_Bounded_String ()
   : opname_ (CORBA::string_dup ("test_bounded_string")),

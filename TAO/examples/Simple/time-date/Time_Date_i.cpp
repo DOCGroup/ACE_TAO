@@ -18,7 +18,6 @@ Time_Date_i::str_date (CORBA::String_out time_date)
   time_date = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(ACE_OS::ctime (&time)));
 }
 
-// Shutdown.
 void
 Time_Date_i::shutdown ()
 {

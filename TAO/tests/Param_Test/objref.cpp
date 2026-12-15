@@ -1,22 +1,14 @@
-
-//=============================================================================
 /**
- *  @file    objref.cpp
- *
- *  tests object references
- *
+ *  @file objref.cpp
+ *  @brief tests object references
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "helper.h"
 #include <cstring>
 #include "objref.h"
 
-// ************************************************************************
 //               Test_ObjRef
-// ************************************************************************
 
 Test_ObjRef::Test_ObjRef ()
   : opname_ (CORBA::string_dup ("test_objref"))

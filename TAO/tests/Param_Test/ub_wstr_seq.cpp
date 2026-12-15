@@ -1,22 +1,14 @@
-
-//=============================================================================
 /**
- *  @file    ub_wstr_seq.cpp
- *
- *  tests unbounded wide string sequences
- *
+ *  @file ub_wstr_seq.cpp
+ *  @brief tests unbounded wide string sequences
  *  @author   Jeff Parsons
  */
-//=============================================================================
-
 
 #include "helper.h"
 #include "ub_wstr_seq.h"
 #include "ace/OS_NS_wchar.h"
 
-// ************************************************************************
 //               Test_WString_Sequence
-// ************************************************************************
 
 Test_WString_Sequence::Test_WString_Sequence ()
   : opname_ (CORBA::string_dup ("test_wstrseq")),

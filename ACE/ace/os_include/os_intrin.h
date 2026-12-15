@@ -1,8 +1,6 @@
 /**
- *  @file    os_intrin.h
- *
- *  Intrinsic methods
- *
+ *  @file os_intrin.h
+ *  @brief Intrinsic methods
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

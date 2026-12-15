@@ -21,8 +21,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return driver.run (argc, argv);
 }
 
-// ****************************************************************
-
 ECT_Supplier_Driver::ECT_Supplier_Driver ()
   : n_suppliers_ (1),
     burst_count_ (10),

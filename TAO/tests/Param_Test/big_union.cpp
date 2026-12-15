@@ -1,22 +1,14 @@
-
-//=============================================================================
 /**
- *  @file    big_union.cpp
- *
- *  tests Big_Unions
- *
+ *  @file big_union.cpp
+ *  @brief tests Big_Unions
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "helper.h"
 #include <cstring>
 #include "big_union.h"
 
-// ************************************************************************
 //               Test_Big_Union
-// ************************************************************************
 
 size_t Test_Big_Union::counter = 0;
 

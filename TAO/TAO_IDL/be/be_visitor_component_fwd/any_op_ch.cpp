@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    any_op_ch.cpp
+ *  @file any_op_ch.cpp
  *
- *  Visitor generating code for Any operators for a forward declared
+ *  @brief Visitor generating code for Any operators for a forward declared
  *  component in the client header.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "component_fwd.h"
 

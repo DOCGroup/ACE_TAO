@@ -1,6 +1,5 @@
 /**
  *  @file RT_ORBInitializer.h
- *
  *  @author Ossama Othman <ossama@uci.edu>
  */
 

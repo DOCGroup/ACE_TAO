@@ -1,15 +1,11 @@
-//=============================================================================
 /**
- *  @file   CEC_SupplierControl.h
- *
+ *  @file CEC_SupplierControl.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
- * More details can be found in:
+ * @brief More details can be found in:
  *
  * http://doc.ece.uci.edu/~coryan/EC/
  */
-//=============================================================================
-
 
 #ifndef TAO_CEC_SUPPLIERCONTROL_H
 #define TAO_CEC_SUPPLIERCONTROL_H
@@ -51,7 +47,6 @@ namespace CORBA
 class TAO_Event_Serv_Export TAO_CEC_SupplierControl
 {
 public:
-  /// Constructor
   TAO_CEC_SupplierControl () = default;
 
   /// destructor...

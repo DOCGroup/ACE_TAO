@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Rwho_DB_Manager.h
- *
+ *  @file Rwho_DB_Manager.h
  *  @author Douglas C. Schmidt
  */
-//=============================================================================
-
 
 #ifndef _RWHO_DB_MANAGER_H
 #define _RWHO_DB_MANAGER_H

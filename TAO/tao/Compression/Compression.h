@@ -1,12 +1,8 @@
-//=============================================================================
 /**
  *  @file Compression.h
- *
- *  Dynamic loader object for Compression
- *
+ *  @brief Dynamic loader object for Compression
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
 
 #ifndef TAO_COMPRESSION_GIOP_H
 #define TAO_COMPRESSION_GIOP_H

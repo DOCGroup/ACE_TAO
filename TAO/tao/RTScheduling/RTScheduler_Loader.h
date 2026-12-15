@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    RTScheduler_Loader.h
- *
- *   Header file for Loading RTScheduler.
- *
+ *  @file RTScheduler_Loader.h
+ *   @brief Header file for Loading RTScheduler.
  *  @author  Yamuna Krishnamurthy <yamuna@oomworks.com>
  */
-//=============================================================================
 
 #ifndef TAO_RTSCHEDULER_LOADER_H
 #define TAO_RTSCHEDULER_LOADER_H
@@ -31,7 +27,6 @@ public:
   /// Constructor.
   TAO_RTScheduler_Loader ();
 
-  /// Destructor.
   ~TAO_RTScheduler_Loader () override;
 
   /// Initialize the RTScheduler loader hooks.

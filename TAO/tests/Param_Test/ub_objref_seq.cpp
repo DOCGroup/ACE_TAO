@@ -1,22 +1,14 @@
-
-//=============================================================================
 /**
- *  @file    ub_objref_seq.cpp
- *
- *  tests unbounded objref sequences
- *
+ *  @file ub_objref_seq.cpp
+ *  @brief tests unbounded objref sequences
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "helper.h"
 #include <cstring>
 #include "ub_objref_seq.h"
 
-// ************************************************************************
 //               Test_ObjRef_Sequence
-// ************************************************************************
 
 static char const *Coffee_Flavor [] = {
   "Italian Roast",

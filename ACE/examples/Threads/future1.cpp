@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    future1.cpp
- *
- *  This example tests the ACE Future.
- *
+ *  @file future1.cpp
+ *  @brief This example tests the ACE Future.
  *  @author Andres Kruse <Andres.Kruse@cern.ch> and Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
@@ -183,7 +177,6 @@ Scheduler::Scheduler (const char *newname,
   ACE_DEBUG ((LM_DEBUG, "(%t) Scheduler %s created\n", this->name_));
 }
 
-// Destructor
 Scheduler::~Scheduler ()
 {
   ACE_DEBUG ((LM_DEBUG, "(%t) Scheduler %s will be destroyed\n", this->name_));
@@ -234,7 +227,6 @@ Scheduler::end ()
 {
   this->activation_queue_.enqueue (new Method_Request_end (this));
 }
-
 
 // Here's where the Work takes place.
 u_long

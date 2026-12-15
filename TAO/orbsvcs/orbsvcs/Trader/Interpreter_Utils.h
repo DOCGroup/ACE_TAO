@@ -1,8 +1,6 @@
-//=============================================================================
 /**
- * @file   Interpreter_Utils.h
+ * @file Interpreter_Utils.h
  */
-//=============================================================================
 
 #ifndef TAO_INTERPRETER_UTILS_H
 #define TAO_INTERPRETER_UTILS_H
@@ -71,14 +69,10 @@ using TAO_Typecode_Table = ACE_Hash_Map_Manager_Ex<CORBA::String_var,
 ACE_END_VERSIONED_NAMESPACE_DECL
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// *************************************************************
 // TAO_Sequence_Extracter_Base
-// *************************************************************
 
 /// Static methods used by the TAO_Sequence_Extracter class.
 class TAO_Sequence_Extracter_Base
-// = TITLE
-//   Static methods used by the TAO_Sequence_Extracter class.
 {
 public:
   static CORBA::TCKind sequence_type (CORBA::TypeCode* code);

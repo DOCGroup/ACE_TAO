@@ -201,7 +201,6 @@ private:
   ORB_var orb_;
 };
 
-
 //
 class ReplicaController: public virtual ServerRequestInterceptor,
                          public virtual ::CORBA::LocalObject

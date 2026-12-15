@@ -1,6 +1,5 @@
 /**
- *  @file    Timer_Heap.h
- *
+ *  @file Timer_Heap.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

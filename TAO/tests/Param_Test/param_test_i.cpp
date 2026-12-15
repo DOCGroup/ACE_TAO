@@ -1,12 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    param_test_i.cpp
- *
+ *  @file param_test_i.cpp
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "param_test_i.h"
 
@@ -21,8 +16,6 @@ Coffee_i::Coffee_i (char const *name)
   : name_ (name)
 {
 }
-
-// Destructor
 
 Coffee_i::~Coffee_i () = default;
 
@@ -51,8 +44,6 @@ Param_Test_i::Param_Test_i (char const *coffee_name,
     obj_ (coffee_name)
 {
 }
-
-// Destructor
 
 Param_Test_i::~Param_Test_i () = default;
 
@@ -395,7 +386,6 @@ Param_Test_i::test_unbounded_struct_sequence (const Param_Test::PathSpec & s1,
 
   return ret;
 }
-
 
 // test for array sequences
 Param_Test::ArraySeq *

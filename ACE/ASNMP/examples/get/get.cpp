@@ -1,13 +1,9 @@
-
-//=============================================================================
 /**
- *  @file    get.cpp
+ *  @file get.cpp
  *
- *  Sample application demonstrating synchronous Snmp::get API
+ *  @brief Sample application demonstrating synchronous Snmp::get API
  *  to access an SNMP Version 1 agent.
  */
-//=============================================================================
-
 
 /*===================================================================
   Copyright (c) 1996
@@ -53,7 +49,6 @@ private:
   UdpTarget target_;
   int valid_;
 };
-
 
 // main entry point
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])

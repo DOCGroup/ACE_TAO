@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    facet_exs.cpp
- *
- *  Visitor generating code for facets in the exec impl source.
- *
+ *  @file facet_exs.cpp
+ *  @brief Visitor generating code for facets in the exec impl source.
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "component.h"
 

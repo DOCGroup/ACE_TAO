@@ -1,8 +1,6 @@
 /**
- *  @file    ExtValueDef_i.h
- *
- *  ExtValueDef_i servant class.
- *
+ *  @file ExtValueDef_i.h
+ *  @brief ExtValueDef_i servant class.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

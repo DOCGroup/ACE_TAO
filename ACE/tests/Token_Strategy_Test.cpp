@@ -1,5 +1,5 @@
 /// @file Token_Strategy_Test.cpp
-/// This program tests the behavior of ACE_Token under a variety of scenarios
+/// @brief This program tests the behavior of ACE_Token under a variety of scenarios
 /// in order verify whether or not tokens are returned, and threads run, in
 /// a LIFO or FIFO manner.
 ///
@@ -115,7 +115,6 @@ Token_Strategy_Test::svc ()
   int current = this->active_.value ();
   ACE_Auto_IncDec<ACE_Atomic_Op<ACE_Thread_Mutex, int> > active_counter (this->active_);
   this->barrier_.wait ();
-
 
   //ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" (tid = %t) starting loop\n")));
   for (int i = 0; i < this->invocations_; i++)

@@ -13,7 +13,6 @@ Checkpoint_i::orb (CORBA::ORB_ptr o)
   TAO_OBV_REGISTER_FACTORY (Event_factory, Event);
 }
 
-
 // Sidebar on assignment from pointer to _var type.
 //
 //   Event_var e_var (event);

@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    HTIOP_Acceptor.h
- *
- *  HTIOP specific acceptor processing
- *
+ *  @file HTIOP_Acceptor.h
+ *  @brief HTIOP specific acceptor processing
  *  @author Priyanka Gontla <gontla_p@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef HTIOP_ACCEPTOR_H
 #define HTIOP_ACCEPTOR_H
@@ -59,11 +54,9 @@ namespace TAO
     class HTIOP_Export Acceptor : public TAO_Acceptor
     {
     public:
-      /// Constructor.
       Acceptor (ACE::HTBP::Environment *ht_env,
                 int is_inside);
 
-      /// Destructor.
       ~Acceptor () override;
 
       /// @@ Helper method for the implementation repository, should go

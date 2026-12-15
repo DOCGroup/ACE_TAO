@@ -1,6 +1,5 @@
 /**
- *  @file     Messaging_ORBInitializer.h
- *
+ *  @file Messaging_ORBInitializer.h
  *  @author  Ossama Othman <ossama@uci.edu>
  */
 

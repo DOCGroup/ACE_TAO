@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    array.cpp
- *
- *  Generic visitor for code generation for Arrays
- *
+ *  @file array.cpp
+ *  @brief Generic visitor for code generation for Arrays
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "array.h"
 

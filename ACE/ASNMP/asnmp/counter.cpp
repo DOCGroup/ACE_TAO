@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file     counter.cpp
- *
- *  Class implementation for SMI Counter32 class.
- *
+ *  @file counter.cpp
+ *  @brief Class implementation for SMI Counter32 class.
  *  @author Peter E MellquistMichael R MacFaden  mrm@cisco.com - rework & ACE port
  */
-//=============================================================================
 
 /*===================================================================
   Copyright (c) 1996

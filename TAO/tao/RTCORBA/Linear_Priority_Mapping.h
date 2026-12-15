@@ -1,7 +1,7 @@
 /**
- *  @file   Linear_Priority_Mapping.h
+ *  @file Linear_Priority_Mapping.h
  *
- * Declares the Linear_Priority_Mapping interface, as defined in the
+ * @brief Declares the Linear_Priority_Mapping interface, as defined in the
  * RT-CORBA spec.
  *
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)

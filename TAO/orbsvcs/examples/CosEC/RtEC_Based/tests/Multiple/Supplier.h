@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file   Supplier.h
- *
+ *  @file Supplier.h
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
- *
- * Defines a simple Push Supplier.
+ * @brief Defines a simple Push Supplier.
  */
-//=============================================================================
-
 
 #ifndef COSECSUPPLIER_H_
 #define COSECSUPPLIER_H_
@@ -22,12 +17,6 @@
 class Supplier : public POA_CosEventComm::PushSupplier,
                       public Multiple
 {
-  // = TITLE
-  //   Supplier
-  //
-  // = DESCRIPTION
-  //   The Supplier is a simple Push Supplier that connects to
-  //   the CosEC and sends events to it.
 public:
   // = Initializatiopn and termination methods.
   /// Constructor.
@@ -53,7 +42,6 @@ public:
   /// Sends the events to the EC.
   void run ();
 
-  // = Multiple methods.
   /// Parses the command line arguments.
   virtual int parse_args (int argc, ACE_TCHAR *argv []);
 private:

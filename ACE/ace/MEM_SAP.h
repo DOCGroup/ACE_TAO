@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    MEM_SAP.h
- *
+ *  @file MEM_SAP.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef ACE_MEM_SAP_H
 #define ACE_MEM_SAP_H
@@ -73,7 +70,6 @@ public:
   using MALLOC_TYPE = ACE_Malloc_T<ACE_MMAP_Memory_Pool, ACE_Process_Mutex, ACE_PI_Control_Block>;
   using MALLOC_OPTIONS = ACE_MMAP_Memory_Pool_Options;
 
-  /// Destructor.
   virtual ~ACE_MEM_SAP ();
 
   /**

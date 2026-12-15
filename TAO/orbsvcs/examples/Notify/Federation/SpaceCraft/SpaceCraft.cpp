@@ -8,7 +8,6 @@
 #include "orbsvcs/CosNotifyCommS.h"
 
 // For in-process Notification Service.
-//
 #include "orbsvcs/Notify/Service.h"
 #include "orbsvcs/Notify/CosNotify_Initializer.h" // NS static link helper.
 
@@ -100,7 +99,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     constraints[0].constraint_expr = string_dup (
       "$domain_name == 'Aerospace' and "
       "$type_name == 'AgentDiscovery' and "
-      "($.counter - 3 * ($.counter / 3)) == 0");// ETCL (or TAO) doesn't have %?
+      "($.counter - 3 * ($.counter / 3)) == 0"); // ETCL (or TAO) lacks %.
 
     filter->add_constraints (constraints);
 
@@ -147,7 +146,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     Gate space_craft_gate (space_craft_addr,
                            consumer_admin.in (),
                            channel->default_supplier_admin ());
-
 
     // Create the Channel <=> Constellation gate.
     //

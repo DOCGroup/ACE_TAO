@@ -1,14 +1,12 @@
-//=============================================================================
 /**
- *  @file    ZIOP_Stub_Factory.h
+ *  @file ZIOP_Stub_Factory.h
  *
- *   Defines the a factory interface for creating Stubs.
+ *   @brief Defines the a factory interface for creating Stubs.
  *   This class creates the ZIOP stub, that is used in
  *   the ZIOP library
  *
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
 
 #ifndef TAO_ZIOP_STUB_FACTORY_H_
 #define TAO_ZIOP_STUB_FACTORY_H_
@@ -42,7 +40,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_ZIOP_Export TAO_ZIOP_Stub_Factory : public TAO_Stub_Factory
 {
 public:
-  // -- Ctor/Dtor --
   TAO_ZIOP_Stub_Factory () = default;
   ~TAO_ZIOP_Stub_Factory () override;
 

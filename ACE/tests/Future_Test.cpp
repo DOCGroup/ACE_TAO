@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    Future_Test.cpp
+ *  @file Future_Test.cpp
  *
- *  This example tests the ACE Future and illustrates an
+ *  @brief This example tests the ACE Future and illustrates an
  *  implementation of the Active Object pattern, which is described in
  *  the POSA2 book <www.dre.vanderbilt.edu/~schmidt/POSA/> and in a
  *  paper at <www.dre.vanderbilt.edu/~schmidt/PDF/Act-Obj.pdf>.  The
@@ -14,7 +12,6 @@
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author and Per Andersson <pera@ipso.se>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "ace/OS_NS_string.h"

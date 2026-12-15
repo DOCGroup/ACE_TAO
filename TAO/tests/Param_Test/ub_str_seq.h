@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    ub_str_seq.h
- *
- *   Tests sequences of strings
- *
+ *  @file ub_str_seq.h
+ *   @brief Tests sequences of strings
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_UNBOUNDED_STRING_SEQUENCE_H
 #define PARAM_TEST_UNBOUNDED_STRING_SEQUENCE_H
@@ -20,7 +14,6 @@
 class Test_String_Sequence
 {
 public:
-  /// ctor
   Test_String_Sequence ();
 
   /// dtor

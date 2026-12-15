@@ -1,8 +1,6 @@
 /**
- *  @file    SequenceDef_i.h
- *
- *  SequenceDef servant class.
- *
+ *  @file SequenceDef_i.h
+ *  @brief SequenceDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

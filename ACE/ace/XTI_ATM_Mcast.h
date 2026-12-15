@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    XTI_ATM_Mcast.h
- *
+ *  @file XTI_ATM_Mcast.h
  *  @author Joe Hoffert
  */
-//=============================================================================
-
 
 #ifndef ACE_XTI_ATM_MCAST_H
 #define ACE_XTI_ATM_MCAST_H

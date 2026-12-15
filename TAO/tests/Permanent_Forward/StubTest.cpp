@@ -1,14 +1,11 @@
-//========================================================================
 /**
- * @file  StubTest.cpp
+ * @file StubTest.cpp
  *
- * This program tests the basic functionality of the TAO_Stub in case
+ * @brief This program tests the basic functionality of the TAO_Stub in case
  * of permanent_forward
  *
  * @author Frank Rehberger
  */
-//=========================================================================
-
 
 #include "ace/Log_Msg.h"
 #include <cstring>
@@ -125,7 +122,6 @@ test_forward_permanent (CORBA::ORB_ptr orb)
   profile = stub1->next_profile ();
 
   FRANKS_ASSERT (is_endpoint (profile, "192.168.1.3", 4444));
-
 
   // ----- reached end, next_profile() must yield NULL
 

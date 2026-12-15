@@ -1,11 +1,8 @@
-//=============================================================================
 /**
- *  @file    Activation_Queue.h
- *
+ *  @file Activation_Queue.h
  *  @author Andres Kruse <Andres.Kruse@cern.ch>
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_ACTIVATION_QUEUE_H
 #define ACE_ACTIVATION_QUEUE_H
@@ -72,14 +69,13 @@ public:
                         ACE_Allocator *alloc = nullptr,
                         ACE_Allocator *db_alloc = nullptr);
 
-  /// Destructor.
   virtual ~ACE_Activation_Queue ();
 
   // = Activate Queue operations.
 
   /// Dequeue the next available ACE_Method_Request.
   /**
-   * @param tv  If 0, the method will block until a method request is
+   * @param tv  If nullptr, the method will block until a method request is
    *            available, else will wait until the absolute time specified
    *            in the referenced ACE_Time_Value.  This method will return,
    *            earlier, however, if queue is closed, deactivated, or when
@@ -100,7 +96,7 @@ public:
    * @param new_method_request  Pointer to the ACE_Method_Request object to
    *            queue. This object's @c priority() method is called to obtain
    *            the priority.
-   * @param tv  If 0, the method will block until the method request can
+   * @param tv  If nullptr, the method will block until the method request can
    *            be queued, else will wait until the absolute time specified
    *            in the referenced ACE_Time_Value.  This method will return,
    *            earlier, however, if queue is closed, deactivated, or when

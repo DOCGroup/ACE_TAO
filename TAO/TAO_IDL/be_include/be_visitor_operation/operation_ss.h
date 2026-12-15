@@ -1,26 +1,18 @@
-//=============================================================================
 /**
- *  @file    operation_ss.h
- *
- *  Visitor for generating code for IDL operations in server skeletons
- *
+ *  @file operation_ss.h
+ *  @brief Visitor for generating code for IDL operations in server skeletons
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_OPERATION_OPERATION_SS_H_
 #define _BE_VISITOR_OPERATION_OPERATION_SS_H_
 
-// ************************************************************
 // Operation visitor for server skeletons
-// ************************************************************
 
 /**
  * @class be_visitor_operation_ss
  *
- * @brief be_visitor_operation_ss
- *
- * This is a concrete visitor to generate the server skeletons for operation
+ * @brief This is a concrete visitor to generate the server skeletons for operation
  */
 class be_visitor_operation_ss : public be_visitor_operation
 {

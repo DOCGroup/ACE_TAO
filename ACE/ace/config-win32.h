@@ -1,5 +1,5 @@
 /**
- *  @file   config-win32.h
+ *  @file config-win32.h
  *
  *  @brief  Microsoft Windows configuration file.
  *

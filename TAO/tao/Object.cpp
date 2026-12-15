@@ -517,8 +517,6 @@ CORBA::Object::_repository_id ()
 
 #endif /* TAO_HAS_MINIMUM_CORBA */
 
-// ****************************************************************
-
 // @@ Does it make sense to support policy stuff for locality constrained
 //    objects?  Also, does it make sense to bind policies with stub object?
 //    - nw.
@@ -993,7 +991,6 @@ operator<< (std::ostream &strm, CORBA::Object_ptr _tao_objref)
 
 #endif /* GEN_OSTREAM_OPS */
 
-// =========================================================
 // Traits specializations for CORBA::Object.
 namespace TAO
 {

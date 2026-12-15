@@ -1,8 +1,6 @@
 /**
- *  @file    Principal.h
- *
- *  The CORBA::Principal pseudo-object implementation.
- *
+ *  @file Principal.h
+ *  @brief The CORBA::Principal pseudo-object implementation.
  *  @author  Copyright 1994-1995 by Sun Microsystems Inc.
  *  @author  DOC group at Wash U and UCI.
  */

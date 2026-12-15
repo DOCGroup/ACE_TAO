@@ -825,9 +825,6 @@ AsyncAccessManager::_remove_ref ()
     }
 }
 
-//---------------------------------------------------------------------------
-//---------------------------------------------------------------------------
-
 ActivatorReceiver::ActivatorReceiver (AsyncAccessManager *aam,
                                       PortableServer::POA_ptr poa)
   :aam_ (aam->_add_ref ()),

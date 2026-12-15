@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    public_reset_cs.cpp
- *
- *  Visitor generating code for Union Branch in the client inline file.
- *
+ *  @file public_reset_cs.cpp
+ *  @brief Emits a case in the client stub that releases the active union branch during @c _reset().
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "union_branch.h"
 
@@ -59,11 +54,6 @@ be_visitor_union_branch_public_reset_cs::requires_reset (be_type *node)
       || dynamic_cast<be_union_fwd*> (node) != nullptr;
 }
 
-// *****************************************************
-//  visitor for union_branch in the client
-//  stubs file for the reset method
-// *****************************************************
-
 be_visitor_union_branch_public_reset_cs::
 be_visitor_union_branch_public_reset_cs (be_visitor_context *ctx)
   : be_visitor_decl (ctx)
@@ -73,7 +63,6 @@ be_visitor_union_branch_public_reset_cs (be_visitor_context *ctx)
 be_visitor_union_branch_public_reset_cs::
 ~be_visitor_union_branch_public_reset_cs () = default;
 
-// visit the union_branch node
 int
 be_visitor_union_branch_public_reset_cs::visit_union_branch (
     be_union_branch *node)

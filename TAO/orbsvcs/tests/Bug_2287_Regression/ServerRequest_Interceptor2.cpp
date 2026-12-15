@@ -91,7 +91,7 @@ TAO249_ServerRequest_Interceptor2::receive_request (
         }
       else
         {
-          // A request has been recioved after the expiration time.
+          // A request has been received after the expiration time.
           // This could legitimately happen - it is only definitely a problem if
           // the client keeps on retrying after now. We set a flag so we can check for this.
           expired_ = 1;

@@ -1,14 +1,10 @@
-
-//=============================================================================
 /**
- *  @file    server.cpp
- *
+ *  @file server.cpp
  *  @author Source code used in TAO has been modified and adapted from thecode provided in the book
  *  @author "Advanced CORBA Programming with C++"by Michi Henning and Steve Vinoski. Copyright1999. Addison-Wesley
  *  @author Reading
  *  @author MA.  Used with permission ofAddison-Wesley.Modified for TAO by Mike Moran <mm4@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include <ace/streams.h>
@@ -63,8 +59,6 @@ resolve_init (CORBA::ORB_ptr orb, char const * id)
   return ref._retn ();
 }
 
-//----------------------------------------------------------------
-
 // Generic ostream inserter for exceptions. Inserts the exception
 // name, if available, and the repository ID otherwise.
 
@@ -86,8 +80,6 @@ operator<< (ostream & os, CORBA::Exception const & e)
 }
 
 #endif
-
-//----------------------------------------------------------------
 
 // Helper function to create object references.
 
@@ -225,8 +217,6 @@ Thermometer_impl::location (char const *loc)
   set_loc (loc);
 }
 
-//----------------------------------------------------------------
-
 // Helper function to get a thermostat's nominal temperature.
 
 CCS::TempType
@@ -306,8 +296,6 @@ Thermostat_impl::set_nominal (CCS::TempType new_temp)
   return set_nominal_temp (new_temp);
 }
 
-//----------------------------------------------------------------
-
 // Helper function to add an entry to the asset map.
 
 void
@@ -356,8 +344,6 @@ Controller_impl (
     //    throw 0;
     //}
 }
-
-// Destructor
 
 Controller_impl::
 ~Controller_impl ()
@@ -563,8 +549,6 @@ Controller_impl::find (CCS::Controller::SearchSeq & slist)
     }
 }
 
-//----------------------------------------------------------------
-
 DeviceLocator_impl::
 DeviceLocator_impl (Controller_impl * ctrl) : m_ctrl (ctrl)
 {
@@ -642,8 +626,6 @@ preinvoke (
 
     return servant;
 }
-
-//----------------------------------------------------------------
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])

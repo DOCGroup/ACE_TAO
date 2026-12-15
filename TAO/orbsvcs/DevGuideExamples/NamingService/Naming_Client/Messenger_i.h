@@ -17,7 +17,6 @@
 class  Messenger_i : public virtual POA_Messenger
 {
 public:
-  //Constructor
   Messenger_i ();
 
   //Destructor

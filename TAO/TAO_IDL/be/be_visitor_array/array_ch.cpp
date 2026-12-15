@@ -1,14 +1,9 @@
-//=============================================================================
 /**
- *  @file    array_ch.cpp
- *
+ *  @file array_ch.cpp
 
- *
- *  Visitor for Array code generation in client header
- *
+ *  @brief Visitor for Array code generation in client header
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "array.h"
 

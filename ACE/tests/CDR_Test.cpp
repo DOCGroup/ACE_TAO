@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    CDR_Test.cpp
- *
- *  Checks the functionality of the ACE CDR streams.
- *
+ *  @file CDR_Test.cpp
+ *  @brief Checks the functionality of the ACE CDR streams.
  *  @author Istvan Buki <istvan.buki@euronet.be> and Jeff Parsons <parsons@cs.wustl.edu> and Carlos O'Ryan <coryan@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include <cstring>

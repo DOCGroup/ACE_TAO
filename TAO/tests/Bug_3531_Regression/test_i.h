@@ -33,6 +33,7 @@ public:
                       void const *act = nullptr) override;
 
 private:
+  /// The ORB.
   CORBA::ORB_var orb_;
   // The ORB
   TAO_SYNCH_MUTEX     lock_;

@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    component.h
- *
- *  Visitors for generation of code for Component.
- *
+ *  @file component.h
+ *  @brief Visitors for generation of code for Component.
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "ace/Log_Msg.h"
 

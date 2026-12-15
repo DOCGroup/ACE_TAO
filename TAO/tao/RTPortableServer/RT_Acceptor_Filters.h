@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    RT_Acceptor_Filters.h
- *
- *  RTCORBA strategies for populating mprofile.
- *
+ *  @file RT_Acceptor_Filters.h
+ *  @brief RTCORBA strategies for populating mprofile.
  *  @author  Marina Spivak <marina@cs.wustl.edu>
  */
-// ===================================================================
 
 #ifndef TAO_RT_ACCEPTOR_FILTER_H
 #define TAO_RT_ACCEPTOR_FILTER_H

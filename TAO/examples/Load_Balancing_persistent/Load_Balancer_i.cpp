@@ -227,7 +227,6 @@ Object_Group_Factory_i::make_group (int random,
         throw Load_Balancer::duplicate_group ();
     }
 
-
   // As we are sure that it is not in the list go ahead and insert it
   if (random)
     ACE_NEW_THROW_EX (group_servant,
@@ -247,7 +246,6 @@ Object_Group_Factory_i::make_group (int random,
 
   CORBA::String_var ior =
     this->orb_->object_to_string (group.in ());
-
 
   // Calculate and allocate the memory we need to store this name to
   // object binding.
@@ -281,7 +279,6 @@ Object_Group_Factory_i::make_group (int random,
                                        ior_ptr,
                                        this->mem_pool_);
     }
-
 
   // Update the value of flags_
   this->update_flags (random);
@@ -921,7 +918,6 @@ RR_Object_Group::resolve ()
 
   // Adjust <next_> for the next invocation.
   next_ = (next_ + 1) % group_size;
-
 
   // Return the object reference corresponding to the found id to the client.
   if (this->members_->find (*id,

@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    CSD_TP_Custom_Request.h
- *
+ *  @file CSD_TP_Custom_Request.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
-
 #ifndef TAO_CSD_TP_CUSTOM_REQUEST_H
 #define TAO_CSD_TP_CUSTOM_REQUEST_H
 
@@ -45,7 +41,6 @@ namespace TAO
       ~TP_Custom_Request() override;
 
     protected:
-      /// Constructor.
       TP_Custom_Request(TP_Custom_Request_Operation* op,
                         TP_Servant_State*            servant_state);
 

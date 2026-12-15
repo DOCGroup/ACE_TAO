@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Svcconf.h
- *
+ *  @file Svcconf.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef ACEXML_SVCCONF_H
 #define ACEXML_SVCCONF_H

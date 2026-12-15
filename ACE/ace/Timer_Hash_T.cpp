@@ -242,7 +242,7 @@ ACE_Timer_Hash_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::next ()
     this->iter_->next ();
 }
 
-// Returns true when we are at the end (when bucket_item_ == 0)
+// Returns true when we are at the end (when bucket_item_ == nullptr)
 
 template <class TYPE, class FUNCTOR, class ACE_LOCK, class BUCKET, typename TIME_POLICY> bool
 ACE_Timer_Hash_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::isdone () const

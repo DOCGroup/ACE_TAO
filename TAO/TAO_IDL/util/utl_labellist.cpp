@@ -98,7 +98,6 @@ UTL_LabelList::Union_Label_Deleter::operator() (AST_UnionLabel *label) const
     }
 }
 
-// Get list item.
 AST_UnionLabel *
 UTL_LabelList::head ()
 {

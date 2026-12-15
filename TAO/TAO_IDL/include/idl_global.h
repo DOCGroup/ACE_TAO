@@ -1014,6 +1014,8 @@ private:
   std::string tao_root_;
   // Needed if orb.idl is included.
 
+  /// Path to the perfect hash generator. By default this is
+  /// $ACE_ROOT/bin/ace_gperf unless ACE_GPERF specifies another name.
   std::string gperf_path_;
 
   /// Temporary directory selected from TEMP or defaulting to /tmp/.

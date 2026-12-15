@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file   Cache_Entries_T.h
- *
+ *  @file Cache_Entries_T.h
  *  @author Bala Natarajan  <bala@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_CACHE_ENTRIES_T_H
 #define TAO_CACHE_ENTRIES_T_H
@@ -62,7 +59,6 @@ namespace TAO
   public:
     using transport_type = TRANSPORT_TYPE;
 
-    /// Constructor.
     Cache_IntId_T ();
 
     /// Constructor.
@@ -71,7 +67,6 @@ namespace TAO
     /// Copy constructor.
     Cache_IntId_T (Cache_IntId_T const & rhs);
 
-    /// Destructor.
     ~Cache_IntId_T ();
 
     /// Assignment operator (does copy memory).
@@ -125,7 +120,6 @@ namespace TAO
     /// guarded by a mutex.
     bool is_connected_;
   };
-
 
   /**
    * @class Cache_ExtId_T

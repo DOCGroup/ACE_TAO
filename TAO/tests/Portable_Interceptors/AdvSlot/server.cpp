@@ -42,7 +42,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 //
 PortableInterceptor::SlotId slot_id;
 
@@ -86,7 +85,6 @@ public:
 private:
   ORB_var orb_;
 };
-
 
 //
 class ReplicaController: public virtual ServerRequestInterceptor,

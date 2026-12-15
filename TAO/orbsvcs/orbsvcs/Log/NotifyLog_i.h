@@ -1,14 +1,12 @@
-//=============================================================================
 /**
- *  @file   NotifyLog_i.h
+ *  @file NotifyLog_i.h
  *
- *  Implementation of the DsNotifyLogAdmin::NotifyLog interface.
+ *  @brief Implementation of the DsNotifyLogAdmin::NotifyLog interface.
  *  File also conatins TAO_Notify_LogConsumer which is used
  *  to write events to the Log.
  *
  *  @author David A. Hanvey <d.hanvey@qub.ac.uk>
  */
-//=============================================================================
 
 #ifndef TAO_TLS_NOTIFYLOG_I_H
 #define TAO_TLS_NOTIFYLOG_I_H

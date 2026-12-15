@@ -1,15 +1,10 @@
-
-//=============================================================================
 /**
- *  @file    server.cpp
- *
+ *  @file server.cpp
  *  @author Source code used in TAO has been modified and adapted from thecode provided in the book
  *  @author "Advanced CORBA Programming with C++"by Michi Henning and Steve Vinoski. Copyright1999. Addison-Wesley
  *  @author Reading
  *  @author MA.  Used with permission ofAddison-Wesley.Modified for TAO by Mike Moran <mm4@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include <ace/streams.h>
 #include <cstring>
@@ -118,8 +113,6 @@ set_loc (char const * loc)
   assert (ICP_set (m_anum, "location", loc) == 0);
 }
 
-// Constructor.
-
 Thermometer_impl::
 Thermometer_impl (CCS::AssetType anum) : m_anum (anum)
 {
@@ -182,8 +175,6 @@ Thermometer_impl::location (char const *loc)
 {
   set_loc (loc);
 }
-
-//----------------------------------------------------------------
 
 // Helper function to get a thermostat's nominal temperature.
 
@@ -307,8 +298,6 @@ Controller_impl (PortableServer::POA_ptr poa,
   //    throw 0;
   //}
 }
-
-// Destructor
 
 Controller_impl::
 ~Controller_impl ()
@@ -651,7 +640,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         = PortableServer::string_to_ObjectId (Controller_oid);
       obj = ccs_poa->create_reference_with_id (oid.in (), "IDL:acme.com/CCS/Controller:1.0");
 
-      // Write a reference for the controller to stdout.
+      // Write a reference for the controller to the output file.
       CORBA::String_var str = orb->object_to_string (obj.in ());
       cout << str.in () << std::endl << std::endl;
 

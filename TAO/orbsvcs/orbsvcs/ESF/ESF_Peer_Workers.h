@@ -1,6 +1,5 @@
 /**
- *  @file   ESF_Peer_Workers.h
- *
+ *  @file ESF_Peer_Workers.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  *  http://doc.ece.uci.edu/~coryan/ESF/index.html
@@ -37,8 +36,6 @@ private:
   PEER* peer_;
 };
 
-// ****************************************************************
-
 /**
  * @class TAO_ESF_Peer_Reconnected
  *
@@ -58,8 +55,6 @@ public:
 private:
   PEER* peer_;
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_ESF_Peer_Disconnected

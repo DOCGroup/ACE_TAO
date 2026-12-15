@@ -28,6 +28,7 @@ TAO_IORInterceptor_Adapter_Impl::destroy_interceptors ()
 {
   this->ior_interceptor_list_.destroy_interceptors ();
 
+  // TAO_ORB_Core calls this hook as the adapter's destruction operation.
   delete this;
 }
 

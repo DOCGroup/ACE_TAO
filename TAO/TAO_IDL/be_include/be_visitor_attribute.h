@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    be_visitor_attribute.h
- *
- *  Concrete visitor for the Attribute class
- *
+ *  @file be_visitor_attribute.h
+ *  @brief Concrete visitor for the Attribute class
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef TAO_BE_VISITOR_ATTRIBUTE_H
 #define TAO_BE_VISITOR_ATTRIBUTE_H

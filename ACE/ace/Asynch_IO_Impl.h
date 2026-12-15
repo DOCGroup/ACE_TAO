@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    Asynch_IO_Impl.h
+ *  @file Asynch_IO_Impl.h
  *
- *  This class contains asbtract base classes for all the concrete
+ *  @brief This class contains asbtract base classes for all the concrete
  *  implementation classes for the various asynchronous operations
  *  that are used with the Praoctor.
  *
@@ -12,7 +11,6 @@
  *  @author Roger Tragin <r.tragin@computer.org>
  *  @author Alexander Libman <alibman@ihug.com.au>
  */
-//=============================================================================
 
 #ifndef ACE_ASYNCH_IO_IMPL_H
 #define ACE_ASYNCH_IO_IMPL_H
@@ -487,7 +485,6 @@ protected:
   ACE_Asynch_Accept_Result_Impl () = default;
 };
 
-
 /**
  * @class ACE_Asynch_Connect_Impl
  *
@@ -533,7 +530,6 @@ public:
 protected:
   ACE_Asynch_Connect_Result_Impl () = default;
 };
-
 
 /**
  * @class ACE_Asynch_Transmit_File_Impl
@@ -598,7 +594,6 @@ public:
 protected:
   ACE_Asynch_Transmit_File_Result_Impl () = default;
 };
-
 
 /**
  * @class ACE_Asynch_Read_Dgram_Impl

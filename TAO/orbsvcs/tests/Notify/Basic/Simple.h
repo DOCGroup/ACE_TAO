@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file   Simple.h
- *
- * Simple test any supplier to any consumer.
- *
+ *  @file Simple.h
+ * @brief Simple test any supplier to any consumer.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef NOTIFY_TESTS_SIMPLE_H
 #define NOTIFY_TESTS_SIMPLE_H
@@ -23,8 +18,6 @@
 
 class Simple_Test;
 
-/***************************************************************************/
-
 class Event_AnyPushConsumer : public TAO_Notify_Tests_PushConsumer
 {
 public:
@@ -38,8 +31,6 @@ protected:
   Simple_Test * test_client_;
 };
 
-/***************************************************************************/
-
 class Event_AnyPushSupplier : public TAO_Notify_Tests_PushSupplier
 {
 public:
@@ -52,8 +43,6 @@ public:
 protected:
   Simple_Test* test_client_;
 };
-
-/***************************************************************************/
 
 class Simple_Test : public Notify_Test_Client
 {
@@ -110,8 +99,6 @@ private:
   friend class Event_AnyPushSupplier;
   friend class Event_AnyPushConsumer;
 };
-
-/***************************************************************************/
 
 #if defined(_MSC_VER)
 #pragma warning(pop)

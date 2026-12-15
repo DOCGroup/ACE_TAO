@@ -1,6 +1,5 @@
 /**
- *  @file   EC_Kokyu_Factory.h
- *
+ *  @file EC_Kokyu_Factory.h
  *  @author Bryan Thrall (thrall@cs.wustl.edu)
  *
  * Based on previous work by Carlos O'Ryan (coryan@cs.wustl.edu), Tim
@@ -32,7 +31,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTKokyuEvent_Export TAO_EC_Kokyu_Factory : public TAO_EC_Default_Factory
 {
 public:
-  /// Constructor
   TAO_EC_Kokyu_Factory ();
 
   /// Helper function to register the Kokyu factory into the service

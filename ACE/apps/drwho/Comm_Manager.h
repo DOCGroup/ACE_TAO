@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Comm_Manager.h
- *
+ *  @file Comm_Manager.h
  *  @author Douglas C. Schmidt
  */
-//=============================================================================
-
 
 #ifndef _COMM_MANAGER_H
 #define _COMM_MANAGER_H
@@ -20,9 +16,6 @@ class Comm_Manager
 {
 public:
   virtual ~Comm_Manager ();
-
-  // = TITLE
-  //   Provides a virtual communcations layer for the drwho program.
 protected:
   char recv_packet_[UDP_PACKET_SIZE];
   char send_packet_[UDP_PACKET_SIZE];

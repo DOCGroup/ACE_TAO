@@ -1,6 +1,5 @@
 /**
  * @file HTTP_Header.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 
@@ -34,13 +33,11 @@ namespace ACE
           : public ACE::INet::HeaderBase
           {
             public:
-              /// Constructor
               Header();
 
               /// Constructor
               Header(ACE_CString const& version);
 
-              /// Destructor
               virtual ~Header();
 
               /// Sets the HTTP version to use.

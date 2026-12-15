@@ -1,12 +1,8 @@
-//=============================================================================
 /**
  * @file ORT_Adapter_Impl.h
- *
- * This is the implementation of the TAO::ORT_Adapter
- *
+ * @brief This is the implementation of the TAO::ORT_Adapter
  * @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
 
 #ifndef TAO_ORT_ADAPTER_IMPL_H
 #define TAO_ORT_ADAPTER_IMPL_H

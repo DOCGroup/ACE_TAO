@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    ifr_adding_visitor_structure.h
- *
- *  Header file for class ifr_adding_visitor_structure.
- *
+ *  @file ifr_adding_visitor_structure.h
+ *  @brief Header file for class ifr_adding_visitor_structure.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_IFR_ADDING_VISITOR_STRUCTURE_H
 #define TAO_IFR_ADDING_VISITOR_STRUCTURE_H

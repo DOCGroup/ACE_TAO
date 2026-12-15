@@ -1,8 +1,6 @@
 /**
- *  @file    os_syslog.h
- *
- *  definitions for system error logging
- *
+ *  @file os_syslog.h
+ *  @brief definitions for system error logging
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

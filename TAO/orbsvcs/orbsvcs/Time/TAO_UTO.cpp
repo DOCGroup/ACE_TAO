@@ -3,6 +3,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
+// Split inaccuracy into the lower 32 bits and the upper 16 bits stored by UtcT.
 TAO_UTO::TAO_UTO (TimeBase::TimeT time,
                   TimeBase::InaccuracyT inaccuracy,
                   TimeBase::TdfT tdf)

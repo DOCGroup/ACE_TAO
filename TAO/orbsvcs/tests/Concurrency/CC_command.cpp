@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    CC_command.cpp
- *
- *    This is the command classes for the test of the concurrency service.
- *
+ *  @file CC_command.cpp
+ *    @brief This is the command classes for the test of the concurrency service.
  *  @author   Torben Worm <tworm@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "CC_command.h"
 #include <cstring>
@@ -606,12 +601,12 @@ CC_CommandList::execute()
         {
           if(current->GetCommand()->execute()==0) // == CC_FAIL
             {
-              return 0; // CC_FAIL
+              return 0;
             }
           current = current->GetNext();
         }
     }
-  return 1; // CC_SUCCESS
+  return 1;
 }
 
 void

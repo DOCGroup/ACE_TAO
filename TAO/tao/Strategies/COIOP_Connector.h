@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    COIOP_Connector.h
- *
- *  COIOP specific connector processing
- *
+ *  @file COIOP_Connector.h
+ *  @brief COIOP specific connector processing
  *  @author  Johnny Willemsen <jwillemsen@remedy.nl>
  */
-//=============================================================================
 
 #ifndef TAO_COIOP_CONNECTOR_H
 #define TAO_COIOP_CONNECTOR_H
@@ -28,8 +24,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_Endpoint;
 class TAO_COIOP_Endpoint;
-
-// ****************************************************************
 
 /**
  * @class TAO_COIOP_Connector
