@@ -76,7 +76,6 @@ Fixed_Priority_Scheduler::create_segment_scheduling_parameter (RTCORBA::Priority
   return segment_policy;
 }
 
-
 void
 Fixed_Priority_Scheduler::begin_new_scheduling_segment (RTScheduling::Current::IdType const &,
                                                         char const *,
@@ -122,7 +121,6 @@ Fixed_Priority_Scheduler::end_nested_scheduling_segment (RTScheduling::Current::
 {
 }
 
-
 void
 Fixed_Priority_Scheduler::send_request (PortableInterceptor::ClientRequestInfo_ptr request_info)
 {
@@ -136,7 +134,6 @@ Fixed_Priority_Scheduler::send_request (PortableInterceptor::ClientRequestInfo_p
               "Request thread priority is %d %d\n",
               priority,
               ACE_DEFAULT_THREAD_PRIORITY));
-
 
   RTScheduling::Current::IdType_var guid = this->current_->id ();
   IOP::ServiceContext* srv_con = new IOP::ServiceContext;

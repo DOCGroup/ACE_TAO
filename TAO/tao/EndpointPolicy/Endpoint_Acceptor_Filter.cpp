@@ -149,5 +149,4 @@ TAO_Endpoint_Acceptor_Filter::fill_profile (TAO::ObjectKey const& object_key,
   return 0;
 }
 
-
 TAO_END_VERSIONED_NAMESPACE_DECL

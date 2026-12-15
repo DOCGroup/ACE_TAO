@@ -267,7 +267,6 @@ TAO_GIOP_Message_Generator_Parser_10::write_reply_header (
   return true;
 }
 
-
 bool
 TAO_GIOP_Message_Generator_Parser_10::write_locate_reply_mesg (
     TAO_OutputCDR &output,
@@ -307,7 +306,6 @@ TAO_GIOP_Message_Generator_Parser_10::write_fragment_header (
   // GIOP fragments are not supported in GIOP 1.0.
   return false;
 }
-
 
 int
 TAO_GIOP_Message_Generator_Parser_10::parse_request_header (
@@ -438,7 +436,6 @@ TAO_GIOP_Message_Generator_Parser_10::parse_reply (
 
   return 0;
 }
-
 
 int
 TAO_GIOP_Message_Generator_Parser_10::parse_locate_reply (

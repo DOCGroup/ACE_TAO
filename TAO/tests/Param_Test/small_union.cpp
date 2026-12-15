@@ -135,7 +135,6 @@ Test_Small_Union::check_validity ()
       return 0;
     }
 
-
   switch (this->in_._d ())
     {
     case Param_Test::A_LONG:

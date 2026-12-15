@@ -88,5 +88,4 @@ private:
 #pragma warning(pop)
 #endif /* _MSC_VER */
 
-
 #endif  /* TAO_SERVER_REQUEST_INTERCEPTOR_H */

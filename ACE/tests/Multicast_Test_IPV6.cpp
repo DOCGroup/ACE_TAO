@@ -540,7 +540,6 @@ MCT_Event_Handler::find (char const *buf)
   return -1;
 }
 
-
 int
 MCT_Event_Handler::join (ACE_INET_Addr const &mcast_addr,
                          int reuse_addr,

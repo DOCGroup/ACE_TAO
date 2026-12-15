@@ -37,7 +37,6 @@ public:
   JAWS_Hash_Bucket_Item<EXT_ID, INT_ID> *prev_;
 };
 
-
 template <class EXT_ID, class INT_ID> class JAWS_Hash_Bucket_DLCStack_Iterator;
 
 template <class EXT_ID, class INT_ID, class EQ_FUNC>
@@ -79,7 +78,6 @@ private:
   JAWS_Hash_Bucket_Item<EXT_ID, INT_ID> *tail_;
 };
 
-
 template <class EXT_ID, class INT_ID>
 class JAWS_Hash_Bucket_DLCStack_Iterator
 {
@@ -119,7 +117,6 @@ private:
   JAWS_HASH_BUCKET_ITEM *prev_;
   int done_;
 };
-
 
 template <class EXT_ID, class INT_ID, class EQ_FUNC>
 class JAWS_Hash_Bucket_Manager

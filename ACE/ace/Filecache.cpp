@@ -303,7 +303,6 @@ ACE_Filecache::find (ACE_TCHAR const *filename)
   return this->hash_.find (filename);
 }
 
-
 ACE_Filecache_Object *
 ACE_Filecache::remove (ACE_TCHAR const *filename)
 {
@@ -325,7 +324,6 @@ ACE_Filecache::remove (ACE_TCHAR const *filename)
 
   return nullptr;
 }
-
 
 ACE_Filecache_Object *
 ACE_Filecache::fetch (ACE_TCHAR const *filename, int mapit)

@@ -148,7 +148,6 @@ Task::svc ()
               result = -1;
             }
 
-
           server->test_method (priority);
 
           native_priority++;

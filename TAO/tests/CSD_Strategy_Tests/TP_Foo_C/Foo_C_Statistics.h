@@ -4,7 +4,6 @@
 #include "CSD_TP_Foo_C_Export.h"
 #include "StatisticsHelper.h"
 
-
 class CSD_TP_Foo_C_Export Foo_C_Statistics
 {
   public:

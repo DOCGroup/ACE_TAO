@@ -192,7 +192,6 @@ init_callback (Worker &w)
   return 0;
 }
 
-
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {

@@ -143,7 +143,6 @@ Task_Entry::dispatches ()
   return dispatches_;
 }
 
-
 ACE_INLINE Task_Entry::Info_Type
 Task_Entry::info_type () const
 {
@@ -244,7 +243,6 @@ Dispatch_Entry::static_subpriority (Dispatch_Entry::Sub_Priority p)
 {
   static_subpriority_ = p;
 }
-
 
 ACE_INLINE Dispatch_Entry::Time
 Dispatch_Entry::arrival () const

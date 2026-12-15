@@ -74,7 +74,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       policies [1] =
         root_poa->create_request_processing_policy (PortableServer::USE_DEFAULT_SERVANT);
 
-
       policies [2] =
         root_poa->create_id_uniqueness_policy (PortableServer::MULTIPLE_ID);
 

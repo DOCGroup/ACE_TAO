@@ -70,7 +70,6 @@ private:
   ServerRequestInterceptor * interceptor_;
 };
 
-
 #if defined(_MSC_VER)
 #pragma warning(pop)
 #endif /* _MSC_VER */

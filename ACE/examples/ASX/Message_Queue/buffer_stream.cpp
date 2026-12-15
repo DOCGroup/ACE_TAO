@@ -18,7 +18,6 @@
 #include "ace/Task.h"
 #include "ace/Truncate.h"
 
-
 #if defined (ACE_HAS_THREADS)
 
 using MT_Stream = ACE_Stream<ACE_MT_SYNCH>;

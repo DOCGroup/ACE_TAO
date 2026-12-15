@@ -52,7 +52,6 @@ TAO_IIOP_Connection_Handler::remove_reference ()
 }
 #endif /*TAO_LOG_CH_REF_COUNTS*/
 
-
 TAO_IIOP_Connection_Handler::TAO_IIOP_Connection_Handler (ACE_Thread_Manager *t)
   : TAO_IIOP_SVC_HANDLER (t, nullptr , nullptr),
     TAO_Connection_Handler (nullptr),
@@ -65,7 +64,6 @@ TAO_IIOP_Connection_Handler::TAO_IIOP_Connection_Handler (ACE_Thread_Manager *t)
   // instantiate it anyway.
   ACE_ASSERT (0);
 }
-
 
 TAO_IIOP_Connection_Handler::TAO_IIOP_Connection_Handler (
   TAO_ORB_Core *orb_core)
@@ -413,7 +411,6 @@ TAO_IIOP_Connection_Handler::handle_output (ACE_HANDLE handle)
 
   return result;
 }
-
 
 int
 TAO_IIOP_Connection_Handler::handle_timeout (ACE_Time_Value const &,

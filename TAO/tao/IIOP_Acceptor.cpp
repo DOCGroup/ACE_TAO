@@ -642,7 +642,6 @@ TAO_IIOP_Acceptor::hostname (TAO_ORB_Core *orb_core,
   return 0;
 }
 
-
 int
 TAO_IIOP_Acceptor::parse_address (char const *address,
                                   ACE_INET_Addr &addr,
@@ -779,7 +778,6 @@ TAO_IIOP_Acceptor::parse_address (char const *address,
 
   return 1;
 }
-
 
 int
 TAO_IIOP_Acceptor::dotted_decimal_address (ACE_INET_Addr const &addr,

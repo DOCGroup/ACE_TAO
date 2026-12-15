@@ -21,7 +21,6 @@
 
 #include "ace/Event_Handler.h"
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_CEC_ProxyPullConsumer;

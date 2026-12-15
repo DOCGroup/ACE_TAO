@@ -58,6 +58,5 @@ private:
   CORBA::ORB_var orb_;
 };
 
-
 #endif /* TESTI_H_  */
 

@@ -22,7 +22,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   Control control (toplevel);
 
-
   try
     {
       CORBA::ORB_var orb =

@@ -84,7 +84,6 @@ write_ior_to_file (CORBA::ORB_ptr orb,
   return 0;
 }
 
-
 int
 create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
                                  char const *poa_name,

@@ -33,7 +33,6 @@ static const char usage [] =
 "                 [-d name of scheduler header dump file]\n"
 "                 [-s to suppress data updates by EC]]\n";
 
-
 Logging_Supplier::Logging_Supplier (int argc, ACE_TCHAR** argv)
 : argc_(argc),
   argv_(argv),
@@ -316,7 +315,6 @@ Logging_Supplier::insert_event_data (CORBA::Any &data,
             weapons_.deadline_time = FIVE_HZ_PERIOD;
           }
 
-
         weapons_.number_of_weapons = 2;
         weapons_.weapon1_identifier = CORBA::string_alloc (30);
         ACE_OS::strcpy (weapons_.weapon1_identifier.inout (),"Photon Torpedoes");
@@ -340,7 +338,6 @@ Logging_Supplier::insert_event_data (CORBA::Any &data,
         weapons_.computation_time =  ORBSVCS_Time::zero ();
         weapons_.update_data =       update_data_;
 
-
         data <<= weapons_;
       }
       else {
@@ -349,7 +346,6 @@ Logging_Supplier::insert_event_data (CORBA::Any &data,
                     "unrecognized operation name [%s]",
                     (*sched_data)->operation_name));
       }
-
 
             if (last_completion > (*sched_data)->completion_time)
               last_completion = 0;

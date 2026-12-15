@@ -25,7 +25,6 @@ TAO_Transport_Descriptor_Interface::endpoint ()
   return this->endpoint_;
 }
 
-
 ACE_INLINE void
 TAO_Transport_Descriptor_Interface::set_bidir_flag (CORBA::Boolean flag)
 {

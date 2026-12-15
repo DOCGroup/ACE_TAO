@@ -11,7 +11,6 @@
 #include "orbsvcs/FtRtEvent/EventChannel/FT_ProxyAdmin_T.h"
 #include "orbsvcs/FtRtEvent/EventChannel/ProxyConsumerStateWorker.h"
 
-
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */

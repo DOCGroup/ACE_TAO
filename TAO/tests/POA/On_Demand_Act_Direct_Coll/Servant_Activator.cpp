@@ -40,7 +40,6 @@ ServantActivator::incarnate (PortableServer::ObjectId const &oid,
     }
 }
 
-
 void
 ServantActivator::etherealize (PortableServer::ObjectId const &,
                                PortableServer::POA_ptr ,

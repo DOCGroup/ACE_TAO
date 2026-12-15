@@ -120,9 +120,7 @@ TAO_DTP_ORBInitializer::post_init (PortableInterceptor::ORBInitInfo_ptr info)
       tao_info->orb_core ()->leader_follower ().set_avoid_client_leader ();
     }
 
-
 }
-
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

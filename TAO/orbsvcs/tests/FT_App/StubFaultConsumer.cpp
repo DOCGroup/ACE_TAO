@@ -9,7 +9,6 @@ StubFaultConsumer::StubFaultConsumer ()
 {
 }
 
-
 StubFaultConsumer::~StubFaultConsumer () = default;
 
 ::PortableServer::POA_ptr StubFaultConsumer::_default_POA ()
@@ -26,7 +25,6 @@ size_t StubFaultConsumer::notifications () const
 {
   return this->notifications_;
 }
-
 
 int StubFaultConsumer::parse_args (int argc, ACE_TCHAR * argv[])
 {
@@ -217,7 +215,6 @@ int StubFaultConsumer::fini ()
   this->notifier_->disconnect_consumer(this->consumer_id_);
   return 0;
 }
-
 
 int StubFaultConsumer::idle(int & result)
 {

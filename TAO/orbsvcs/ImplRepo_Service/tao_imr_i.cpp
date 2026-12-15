@@ -87,7 +87,6 @@ TAO_IMR_i::init (int argc, ACE_TCHAR **argv)
   return 0;
 }
 
-
 // Go through and figure out which operation we should do.
 
 int
@@ -116,7 +115,6 @@ TAO_IMR_i::parse_args ()
   return this->op_->parse (this->argc_ - 1, this->argv_ + 1);
 }
 
-
 // Print out information about all operations.
 
 void
@@ -136,7 +134,6 @@ TAO_IMR_i::print_usage ()
     "    update        Update an entry in the ImR\n"
     "  where [command-arguments] depend on the command\n"));
 }
-
 
 // Factory for operations
 
@@ -173,7 +170,6 @@ TAO_IMR_Op::make_op (ACE_TCHAR const *op_name)
 
   return nullptr;
 }
-
 
 TAO_IMR_Op::~TAO_IMR_Op ()
 {
@@ -1139,7 +1135,6 @@ TAO_IMR_Op_Link::run ()
 
   return TAO_IMR_Op::NORMAL;
 }
-
 
 int
 TAO_IMR_Op_List::run ()

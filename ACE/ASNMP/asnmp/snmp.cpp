@@ -24,7 +24,6 @@
   derivatives based upon this software code base.
 =====================================================================*/
 
-
 #define INCLUDE_SNMP_ERR_STRINGS_
 
 #include "asnmp/snmp.h"    // class def for this module

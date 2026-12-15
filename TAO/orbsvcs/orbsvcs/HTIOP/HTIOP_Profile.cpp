@@ -315,7 +315,6 @@ TAO::HTIOP::Profile::to_string () const
   return buf;
 }
 
-
 char const *
 TAO::HTIOP::Profile::prefix ()
 {

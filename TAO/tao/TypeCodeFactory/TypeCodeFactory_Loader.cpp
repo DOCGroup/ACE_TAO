@@ -29,7 +29,6 @@ TAO_TypeCodeFactory_Loader::Initializer ()
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 
-
 ACE_STATIC_SVC_DEFINE (
     TAO_TypeCodeFactory_Loader,
     ACE_TEXT ("TypeCodeFactory_Loader"),

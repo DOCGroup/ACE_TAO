@@ -134,7 +134,6 @@ private:
   ACE_Future<char*> future_result_;
 };
 
-
 Method_Request_name::Method_Request_name (Scheduler *new_scheduler,
                                         ACE_Future<char*> &new_result)
   : scheduler_ (new_scheduler),

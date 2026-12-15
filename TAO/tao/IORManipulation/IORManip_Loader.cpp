@@ -23,7 +23,6 @@ TAO_IORManip_Loader::Initializer ()
   return ACE_Service_Config::process_directive (ace_svc_desc_TAO_IORManip_Loader);
 }
 
-
 ACE_STATIC_SVC_DEFINE (TAO_IORManip_Loader,
                        ACE_TEXT ("IORManip_Loader"),
                        ACE_SVC_OBJ_T,

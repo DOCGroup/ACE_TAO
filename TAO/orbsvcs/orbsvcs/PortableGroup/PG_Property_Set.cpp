@@ -37,7 +37,6 @@ TAO::PG_Property_Set::PG_Property_Set (PortableGroup::Properties const & ps,
   this->decode (ps);
 }
 
-
 TAO::PG_Property_Set::PG_Property_Set (PG_Property_Set_var const & defaults)
   : defaults_ (defaults)
 {
@@ -208,7 +207,6 @@ void TAO::PG_Property_Set::merge_properties (ValueMap & merged_values) const
   }
 }
 
-
 int TAO::PG_Property_Set::find (
   ACE_CString const & key,
   PortableGroup::Value const *& pValue) const
@@ -307,7 +305,6 @@ int TAO_PG::test_encode_decode ()
       ));
     result = 0;
   }
-
 
   CORBA::Double doubleResult = 0.0;
   if (find (decoder, testDoubleKey, doubleResult))

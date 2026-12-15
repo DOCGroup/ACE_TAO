@@ -30,7 +30,6 @@ TAO_FT_Service_Activate::activate_services (TAO_ORB_Core *orb_core)
   return ft_service_callback;
 }
 
-
 int
 TAO_FT_Service_Activate::Initializer ()
 {

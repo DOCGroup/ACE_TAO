@@ -41,9 +41,6 @@ char *URL::get_filename() {
   return filename_;
 }
 
-
-
-
 void cleanup() {
   ACE_OS::unlink(TEMPORARY_FILE_NAME);
   ACE_OS::unlink(INCOMING_FILE_NAME);

@@ -13,7 +13,6 @@
 #include /**/ "ace/pre.h"
 #include "ace/Task.h"
 
-
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */

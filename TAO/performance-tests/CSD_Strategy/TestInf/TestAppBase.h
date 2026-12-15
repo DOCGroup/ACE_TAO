@@ -6,7 +6,6 @@
 #include "tao/Environment.h"
 #include "ace/CORBA_macros.h"
 
-
 class CSD_PT_TestInf_Export TestAppBase
 {
   public:

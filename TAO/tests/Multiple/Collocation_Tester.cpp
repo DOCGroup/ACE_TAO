@@ -107,7 +107,6 @@ Collocation_Tester::test_right ()
   return failure;
 }
 
-
 int
 Collocation_Tester::test_left ()
 {
@@ -146,7 +145,6 @@ Collocation_Tester::test_left ()
 
   return failure;
 }
-
 
 int
 Collocation_Tester::test_bottom ()

@@ -78,7 +78,6 @@ namespace TAO
 
       int register_handler () override;
 
-
     public:
       /// @@TODO: These methods IMHO should have more meaningful
       /// names. The names seem to indicate nothing.

@@ -277,7 +277,6 @@ TAO_DTP_Config::parse_string (int &curarg,
   return 1;
 }
 
-
 void
 TAO_DTP_Config::report_option_value_error (ACE_TCHAR const* option_name,
                                            ACE_TCHAR const* option_value)

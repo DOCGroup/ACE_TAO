@@ -206,7 +206,6 @@ Client::Client ()
                            TAO_AV_CORE::instance ()->poa ());
 }
 
-
 int
 Client::init (int argc, ACE_TCHAR *argv[])
 {

@@ -196,7 +196,6 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::rebind (EXT_ID const &ext_id,
   return result;
 }
 
-
 template <class EXT_ID, class HASH_FUNC, class EQ_FUNC> int
 JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::unbind (EXT_ID const &ext_id)
 {
@@ -220,13 +219,10 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::unbind (EXT_ID const &ext_id,
   return this->hashtable_[hash_idx]->unbind (ext_id, int_id);
 }
 
-
 template <class EXT_ID, class HASH_FUNC, class EQ_FUNC> size_t
 JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::size () const
 {
   return this->size_;
 }
-
-
 
 #endif /* JAWS_CACHEHASH_T_CPP */

@@ -515,7 +515,6 @@ char const *OctetStr::to_string_hex()
   int  local_len = (int) smival.value.string.len;
   SmiBYTE *bytes = smival.value.string.ptr;
 
-
   storageNeeded = (int) ((smival.value.string.len/16)+1) * 72 + 1;
 
   if ( output_buffer != 0)

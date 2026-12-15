@@ -1047,7 +1047,6 @@ void Test_10 (TAO_ORB_Core* orb_core )
   wrk1.wait ();
 }
 
-
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {

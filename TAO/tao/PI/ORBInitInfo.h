@@ -193,9 +193,7 @@ public:
 
   static TAO_ORBInitInfo_ptr _narrow (CORBA::Object_ptr obj);
 
-
   static TAO_ORBInitInfo_ptr _unchecked_narrow (CORBA::Object_ptr obj);
-
 
   static TAO_ORBInitInfo_ptr _nil ()
     {

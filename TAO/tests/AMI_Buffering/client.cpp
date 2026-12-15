@@ -725,7 +725,6 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
     test_failed = 1;
 #endif /* 0 */
 
-
   return test_failed;
 }
 

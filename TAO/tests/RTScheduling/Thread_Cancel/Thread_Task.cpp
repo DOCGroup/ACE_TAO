@@ -77,7 +77,6 @@ Thread_Task::svc ()
                                                 sched_param,
                                                 implicit_sched_param);
 
-
       {
         ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mutex_, -1);
         RTScheduling::Current::NameList_var name_list = this->current_->current_scheduling_segment_names ();
@@ -98,7 +97,6 @@ Thread_Task::svc ()
 
       this->current_->end_scheduling_segment (name);
       //  End - Nested Scheduling Segment
-
 
       this->current_->end_scheduling_segment (name);
       //  End - Nested Scheduling Segment

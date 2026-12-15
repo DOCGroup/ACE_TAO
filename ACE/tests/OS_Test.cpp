@@ -538,7 +538,6 @@ string_emulation_test ()
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strtok (nullptr, ACE_TEXT_WIDE (" ")) == nullptr);
 #  endif /* ACE_LACKS_WCSTOK */
 
-
   }
 #endif /* ACE_HAS_WCHAR */
 
@@ -755,7 +754,6 @@ ctime_r_test ()
 
   return result;
 }
-
 
 int
 string_strsncpy_test ()

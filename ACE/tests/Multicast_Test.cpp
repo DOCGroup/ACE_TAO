@@ -489,7 +489,6 @@ MCT_Event_Handler::~MCT_Event_Handler ()
   mcast_.close ();
 }
 
-
 ACE_SOCK_Dgram_Mcast *
 MCT_Event_Handler::mcast ()
 {
@@ -521,7 +520,6 @@ MCT_Event_Handler::find (char const *buf)
 
   return -1;
 }
-
 
 int
 MCT_Event_Handler::join (ACE_INET_Addr const &mcast_addr,

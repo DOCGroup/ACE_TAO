@@ -69,7 +69,6 @@ namespace TAO
     /// Canonical name of the interceptor.
     char * name () override;
 
-
     void destroy () override;
 
     void send_poll (PortableInterceptor::ClientRequestInfo_ptr) override;

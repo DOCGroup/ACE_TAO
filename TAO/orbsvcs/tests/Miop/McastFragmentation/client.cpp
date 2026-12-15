@@ -1,4 +1,3 @@
-
 #include "ace/Task.h"
 #include <cstring>
 #include "ace/Atomic_Op_T.h"

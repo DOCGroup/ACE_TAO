@@ -83,7 +83,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       persistent_poa->activate_object_with_id (oid.in (),
                                                &server_impl);
 
-
       CORBA::Object_var server =
         persistent_poa->create_reference_with_id (oid.in (),
                                                   "IDL:Simple_Server:1.0");
@@ -114,7 +113,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       "SERVER (%P): Activated as <%s>\n",
                       ior.in ()));
         }
-
 
       poa_manager->activate ();
 

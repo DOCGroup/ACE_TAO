@@ -54,7 +54,6 @@ static int done = 0;
 // Size of each initial asynchronous <read> operation.
 static int initial_read_size = BUFSIZ;
 
-
 Receiver::Receiver ()
   : dump_file_ (ACE_INVALID_HANDLE),
     handle_ (ACE_INVALID_HANDLE)

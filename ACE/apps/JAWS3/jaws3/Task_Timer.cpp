@@ -13,7 +13,6 @@ JAWS_Task_Timer::JAWS_Task_Timer ()
   this->timer_queue_.activate ();
 }
 
-
 void
 JAWS_Task_Timer::schedule_timer ( long *timer_id
                                 , ACE_Time_Value const &delta
@@ -41,7 +40,6 @@ JAWS_Task_Timer::schedule_timer ( long *timer_id
     }
 }
 
-
 void
 JAWS_Task_Timer::schedule_absolute_timer ( long *timer_id
                                          , ACE_Time_Value const &tv
@@ -64,7 +62,6 @@ JAWS_Task_Timer::schedule_absolute_timer ( long *timer_id
       delete eh;
     }
 }
-
 
 void
 JAWS_Task_Timer::schedule_interval_timer ( long *timer_id
@@ -94,7 +91,6 @@ JAWS_Task_Timer::schedule_interval_timer ( long *timer_id
       delete eh;
     }
 }
-
 
 void
 JAWS_Task_Timer::cancel_timer (long timer_id)

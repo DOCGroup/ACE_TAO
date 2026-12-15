@@ -2,7 +2,6 @@
 
 // Author: Phil Mesnier
 
-
 #ifndef _SIG_LIST_H_
 #define _SIG_LIST_H_
 
@@ -41,6 +40,5 @@ private:
   int modified_;
   Signature ** array_;
 };
-
 
 #endif /* _SIG_LIST_H_ */

@@ -76,7 +76,6 @@ public:
   int close_count_;
 };
 
-
 struct Interval_Handler : public ACE_Event_Handler
 {
   Interval_Handler () : trip_count_ (0) { }

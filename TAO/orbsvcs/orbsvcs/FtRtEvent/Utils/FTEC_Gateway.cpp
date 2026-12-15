@@ -337,7 +337,6 @@ FTEC_Gateway_SupplierAdmin::obtain_push_consumer ()
   return result;
 }
 
-
 FtRtecEventComm::ObjectId**
 get_remote_oid_ptr(CORBA::ORB_ptr orb)
 {

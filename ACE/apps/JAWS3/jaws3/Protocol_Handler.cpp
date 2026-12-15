@@ -18,12 +18,10 @@ JAWS_Protocol_Handler::JAWS_Protocol_Handler ( JAWS_Protocol_State *state
   this->db_.base ((char *) this, 0 /* an infinite queue */);
 }
 
-
 JAWS_Protocol_Handler::~JAWS_Protocol_Handler ()
 {
   this->mb_.replace_data_block (0);
 }
-
 
 int
 JAWS_Protocol_Handler::service ()
@@ -33,7 +31,6 @@ JAWS_Protocol_Handler::service ()
 
   return this->state_->service (this, this->data_);
 }
-
 
 void
 JAWS_Protocol_Handler::event_complete ( JAWS_Event_Result const &result

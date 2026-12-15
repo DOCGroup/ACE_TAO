@@ -233,7 +233,6 @@ TAO_AV_RTCP::alloc_srcid (ACE_UINT32 addr)
 */
 }
 
-
 double
 TAO_AV_RTCP::rtcp_interval (int members,
                             int senders,

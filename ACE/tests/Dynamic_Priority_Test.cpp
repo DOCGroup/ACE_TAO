@@ -48,7 +48,6 @@
 # include "ace/OS_NS_string.h"
 #endif
 
-
 #if defined (ACE_HAS_TIMED_MESSAGE_BLOCKS)
 enum Test_Type {BEST, WORST, RANDOM};
 

@@ -444,7 +444,6 @@ test_acelib_category()
     ++failed;
   }
 
-
   if (failed == 0) {
     ACE_DEBUG((LM_DEBUG, "All ace lib category log passed\n"));
   }
@@ -545,7 +544,6 @@ test_ostream ()
     }
   // Make sure to NUL-terminate this turkey!
   buffer[size] = '\0';
-
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("%C"),

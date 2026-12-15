@@ -242,5 +242,4 @@ Param_Test_Client<T>::run_dii_test ()
   return this->results_.error_count () ? -1 : 0;
 }
 
-
 #endif /* CLIENT_CPP */

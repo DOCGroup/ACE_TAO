@@ -60,7 +60,6 @@ TAO::Fault_Detector_i::~Fault_Detector_i () = default;
 ////////////////////////////////////
 // Fault_Detector_i public interface
 
-
 void TAO::Fault_Detector_i::request_quit()
 {
   this->quit_requested_ = 1;

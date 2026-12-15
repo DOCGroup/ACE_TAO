@@ -391,7 +391,6 @@ TAO_Thread_Lane::current_threads () const
                                     this->dynamic_threads_.thr_count ());
 }
 
-
 int
 TAO_Thread_Lane::create_static_threads ()
 {
@@ -609,7 +608,6 @@ TAO_Thread_Pool::shutting_down ()
        ++i)
     this->lanes_[i]->shutting_down ();
 }
-
 
 void
 TAO_Thread_Pool::wait ()

@@ -28,7 +28,6 @@ static const char usage [] =
 "                 [-m <count> of messages to send [100]\n"
 "                 [-f name of schedler input data file]]\n";
 
-
 Event_Supplier::Event_Supplier (int argc, ACE_TCHAR** argv)
 : argc_(argc),
   argv_(argv),
@@ -321,7 +320,6 @@ Event_Supplier::insert_event_data (CORBA::Any &data,
                     "unrecognized operation name [%s]",
                     (*sched_data)->operation_name));
       }
-
 
             if (last_completion > (*sched_data)->completion_time)
               last_completion = 0;

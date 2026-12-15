@@ -130,7 +130,6 @@ DllORB::init (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 int
 DllORB::fini ()
 {
@@ -209,7 +208,6 @@ DllORB::fini ()
   return 0;
 }
 
-
 int DllORB::svc ()
 {
   mp_barrier_->wait ();
@@ -233,6 +231,5 @@ int DllORB::svc ()
 
   return result;
 }
-
 
 ACE_FACTORY_DEFINE (bug2926, DllORB)

@@ -47,7 +47,6 @@ public:
   /// Unequal, complement of equal.
   bool operator!= (ACE_URL_Record const &rhs) const;
 
-
 private:
   /// Default ctor.  This is put here to prevent users from
   /// pushing in an invalid record.

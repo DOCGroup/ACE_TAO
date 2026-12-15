@@ -8,7 +8,6 @@
 
 #include /**/ "ace/pre.h"
 
-
 #include "tao/PI/PI.h"
 #include "tao/PortableInterceptorC.h"
 

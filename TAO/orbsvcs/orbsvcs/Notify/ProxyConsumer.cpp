@@ -181,19 +181,16 @@ TAO_Notify_ProxyConsumer::destroy ()
   // It is not safe to delete the non-refcounted supplier here.
 }
 
-
 ACE_Time_Value
 TAO_Notify_ProxyConsumer::last_ping() const
 {
   return this->last_ping_.value ();
 }
 
-
 void
 TAO_Notify_ProxyConsumer::last_ping(ACE_Time_Value const& tv)
 {
   this->last_ping_ = tv;
 }
-
 
 TAO_END_VERSIONED_NAMESPACE_DECL

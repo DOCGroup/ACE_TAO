@@ -1,4 +1,3 @@
-
 #include "ace/Task.h"
 #include "ace/Mutex.h"
 #include "ace/Get_Opt.h"
@@ -106,7 +105,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 class ClientThread
   : public ACE_Task_Base
 {
@@ -158,7 +156,6 @@ private:
   CORBA::Short call_count_;
   CORBA::Short count_;
 };
-
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])

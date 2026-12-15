@@ -513,7 +513,6 @@ ACE_OutputCDR::write_float_array (ACE_CDR::Float const *x,
                             length);
 }
 
-
 ACE_INLINE ACE_CDR::Boolean
 ACE_OutputCDR::write_double_array (ACE_CDR::Double const *x,
                                    ACE_CDR::ULong length)
@@ -768,7 +767,6 @@ ACE_InputCDR::read_char (ACE_CDR::Char &x)
   return this->char_translator_->read_char (*this, x);
 }
 
-
 ACE_INLINE ACE_CDR::Boolean
 ACE_InputCDR::read_short (ACE_CDR::Short &x)
 {
@@ -782,7 +780,6 @@ ACE_InputCDR::read_ushort (ACE_CDR::UShort &x)
   return this->read_2 (&x);
 }
 
-
 ACE_INLINE ACE_CDR::Boolean
 ACE_InputCDR::read_long (ACE_CDR::Long &x)
 {
@@ -790,13 +787,11 @@ ACE_InputCDR::read_long (ACE_CDR::Long &x)
   return this->read_4 (reinterpret_cast<ACE_CDR::ULong*> (temp));
 }
 
-
 ACE_INLINE ACE_CDR::Boolean
 ACE_InputCDR::read_ulong (ACE_CDR::ULong &x)
 {
   return this->read_4 (&x);
 }
-
 
 ACE_INLINE ACE_CDR::Boolean
 ACE_InputCDR::read_longlong (ACE_CDR::LongLong &x)
@@ -1056,7 +1051,6 @@ ACE_InputCDR::read_float_array (ACE_CDR::Float *x,
                            ACE_CDR::LONG_ALIGN,
                            length);
 }
-
 
 ACE_INLINE ACE_CDR::Boolean
 ACE_InputCDR::read_double_array (ACE_CDR::Double *x,
@@ -1851,7 +1845,6 @@ ACE_InputCDR::wchar_translator () const
 {
   return this->wchar_translator_;
 }
-
 
 ACE_INLINE void
 ACE_InputCDR::char_translator (ACE_Char_Codeset_Translator * ctran)

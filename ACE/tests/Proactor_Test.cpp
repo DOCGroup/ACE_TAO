@@ -300,7 +300,6 @@ MyTask::start (int num_threads,
   return 0;
 }
 
-
 int
 MyTask::stop ()
 {
@@ -595,7 +594,6 @@ TestData::report ()
                 ACE_TEXT ("really do anything. Something is very wrong.\n")));
 }
 
-
 class Acceptor : public ACE_Asynch_Acceptor<Server>
 {
 public:
@@ -701,7 +699,6 @@ Server::cancel ()
   return;
 }
 
-
 void
 Server::addresses (ACE_INET_Addr const& peer, ACE_INET_Addr const&)
 {
@@ -717,7 +714,6 @@ Server::addresses (ACE_INET_Addr const& peer, ACE_INET_Addr const&)
                 ACE_TEXT ("addr_to_string")));
   return;
 }
-
 
 void
 Server::open (ACE_HANDLE handle, ACE_Message_Block &)
@@ -1057,7 +1053,6 @@ Connector::make_handler ()
   return this->tester_->client_up ();
 }
 
-
 int
 Connector::start (ACE_INET_Addr const& addr, int num)
 {
@@ -1093,7 +1088,6 @@ Connector::start (ACE_INET_Addr const& addr, int num)
     }
   return rc;
 }
-
 
 Client::Client ()
 {
@@ -1185,7 +1179,6 @@ Client::close ()
   return;
 }
 
-
 void
 Client::addresses (ACE_INET_Addr const& /* peer */, ACE_INET_Addr const& local)
 {
@@ -1201,7 +1194,6 @@ Client::addresses (ACE_INET_Addr const& /* peer */, ACE_INET_Addr const& local)
                 ACE_TEXT ("addr_to_string")));
   return;
 }
-
 
 void
 Client::open (ACE_HANDLE handle, ACE_Message_Block &)

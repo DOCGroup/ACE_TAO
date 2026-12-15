@@ -89,7 +89,6 @@ CServerApp::CServerApp()
   // Place all significant initialization in InitInstance
 }
 
-
 CServerApp::~CServerApp()
 {
   try
@@ -114,7 +113,6 @@ CServerApp::~CServerApp()
     {
       ex._tao_print_exception ("Caught exception:");
     }
-
 
   ACE::fini ();
 }

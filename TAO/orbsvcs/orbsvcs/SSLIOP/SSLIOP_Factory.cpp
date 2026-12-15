@@ -281,7 +281,6 @@ TAO::SSLIOP::Protocol_Factory::make_acceptor ()
   return acceptor;
 }
 
-
 // Parses a X509 path. Beware: This function modifies
 // the buffer pointed to by arg!
 int
@@ -849,7 +848,6 @@ TAO::SSLIOP::Protocol_Factory::register_orb_initializer ()
 
   return 0;
 }
-
 
 TAO_Connector *
 TAO::SSLIOP::Protocol_Factory::make_connector ()

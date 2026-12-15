@@ -5,7 +5,6 @@
 #include "ace/Mem_Map.h"
 #include "ace/Default_Constants.h"
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace

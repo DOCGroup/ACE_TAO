@@ -26,7 +26,6 @@ get_event_channel(CORBA::ORB_ptr orb)
     exit(1);
   }
 
-
   CosNotifyChannelAdmin::EventChannelFactory_var factory =
     CosNotifyChannelAdmin::EventChannelFactory::_narrow(obj.in ());
   if (CORBA::is_nil(factory.in()))
@@ -85,7 +84,6 @@ get_event_channel(CORBA::ORB_ptr orb)
   return ec._retn();
 }
 
-
 void match_structure_test (CosNotifyFilter::Filter_var const& filter,
                            CosNotification::StructuredEvent const& event,
                            bool & expected_result)
@@ -114,7 +112,6 @@ void match_structure_test (CosNotifyFilter::Filter_var const& filter,
     exit(1);
   }
 }
-
 
 void update_constraints (CosNotifyFilter::Filter_var const& filter,
                          char const* domain1, char const* type1,
@@ -156,7 +153,6 @@ void update_constraints (CosNotifyFilter::Filter_var const& filter,
       << constraints[0].constraint_expr.in ()
       << std::endl;
 }
-
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
@@ -238,7 +234,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     std::cerr << "Filter: Some exceptions was caught!" << std::endl;
     exit(1);
   }
-
 
   return 0;
 }

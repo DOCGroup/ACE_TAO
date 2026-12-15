@@ -62,7 +62,6 @@ private:
   bool started_;
 };
 
-
 class Supplier_Client : public Notify_Test_Client
 {
 public:
@@ -100,7 +99,6 @@ Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 static CosNotifyChannelAdmin::SupplierAdmin_ptr
 create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 {
@@ -109,10 +107,8 @@ create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
     ec->new_for_suppliers (CosNotifyChannelAdmin::AND_OP,
     adminid);
 
-
   return CosNotifyChannelAdmin::SupplierAdmin::_duplicate (admin.in ());
 }
-
 
 static void
 SendEvent (int id)
@@ -126,7 +122,6 @@ SendEvent (int id)
     CORBA::string_dup("Sequence Notification Push Demo Event");
 
   event.header.fixed_header.event_name = CORBA::string_dup("test event");
-
 
   event.filterable_data.length (1);
   event.filterable_data[0].name = CORBA::string_dup("type");

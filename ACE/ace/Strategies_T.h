@@ -787,7 +787,6 @@ public:
 
   using CONNECT_STRATEGY = ACE_Connect_Strategy<SVC_HANDLER, _ACE_PEER_CONNECTOR>;
 
-
   using SELF = ACE_Cached_Connect_Strategy<SVC_HANDLER, _ACE_PEER_CONNECTOR, MUTEX>;
 
   ACE_Cached_Connect_Strategy (ACE_Creation_Strategy<SVC_HANDLER> *cre_s = nullptr,

@@ -180,7 +180,6 @@ lookup_offer (const CosTrading::OfferId offer_id,
   return offer;
 }
 
-
 template <class LOCK_TYPE> CosTrading::Offer*
 TAO_Offer_Database<LOCK_TYPE>::
 lookup_offer (const CosTrading::OfferId offer_id)
@@ -299,7 +298,6 @@ generate_offer_id (char const *service_type_name, CORBA::ULong id)
   return return_value;
 }
 
-
 template <class LOCK_TYPE>
 TAO_Service_Offer_Iterator<LOCK_TYPE>::
 TAO_Service_Offer_Iterator (char const* type,
@@ -353,7 +351,6 @@ TAO_Service_Offer_Iterator<LOCK_TYPE>::has_more_offers ()
 {
   return (this->offer_iter_ != nullptr) ? ! this->offer_iter_->done () : 0;
 }
-
 
 template <class LOCK_TYPE> CosTrading::Offer*
 TAO_Service_Offer_Iterator<LOCK_TYPE>::get_offer ()
