@@ -1,14 +1,12 @@
-//=============================================================================
 /**
- *  @file    be_module.h
+ *  @file be_module.h
  *
- *  Extension of class AST_Module that provides additional means for C++
+ *  @brief Extension of class AST_Module that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
  *  @author Inc. and Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_MODULE_H
 #define _BE_MODULE_H

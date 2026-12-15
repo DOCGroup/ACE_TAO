@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    local_server.cpp
+ *  @file local_server.cpp
  *
- *  This server will run the ORB briefly and then make
+ *  @brief This server will run the ORB briefly and then make
  *  several calls on the distant MT Object.
  *
  *  @author Michael Kircher
  */
-//=============================================================================
-
 
 #include "local_server.h"
 #include "tao/debug.h"

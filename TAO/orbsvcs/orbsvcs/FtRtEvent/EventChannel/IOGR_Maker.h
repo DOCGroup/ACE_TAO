@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file   IOGR_Maker.h
- *
+ *  @file IOGR_Maker.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
-//=============================================================================
 
 #ifndef IOGR_MAKER_H
 #define IOGR_MAKER_H

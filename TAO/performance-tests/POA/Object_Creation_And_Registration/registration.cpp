@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    registration.cpp
+ *  @file registration.cpp
  *
- *  This test is used to measure the time it takes to register and
+ *  @brief This test is used to measure the time it takes to register and
  *  activate an object in the POA.
  *
  *  @author Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "testS.h"
 #include "tao/Server_Strategy_Factory.h"
@@ -140,7 +136,6 @@ print_stats (ACE_Profile_Timer::ACE_Elapsed_Time &elapsed_time)
     ACE_ERROR ((LM_ERROR,
                 "\tNo time stats printed.  Zero iterations or error occurred.\n"));
 }
-
 
 //
 // Measures how well the reverse hash map works.

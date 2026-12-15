@@ -1,6 +1,5 @@
 /**
  *  @file RT_POA_Helper.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 

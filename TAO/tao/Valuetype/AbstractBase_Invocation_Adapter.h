@@ -1,6 +1,5 @@
 /**
- *  @file    AbstractBase_Invocation_Adapter.h
- *
+ *  @file AbstractBase_Invocation_Adapter.h
  *  @author Balachandran Natarajan <bala@dre.vanderbilt.edu>
  */
 

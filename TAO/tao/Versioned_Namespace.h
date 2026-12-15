@@ -1,7 +1,7 @@
 /**
- * @file    Versioned_Namespace.h
+ * @file Versioned_Namespace.h
  *
- * Versioned namespace support.
+ * @brief Versioned namespace support.
  *
  * Useful for preventing conflicts when using a third party library.
  *

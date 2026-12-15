@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    tss1.cpp
+ *  @file tss1.cpp
  *
- *   This program tests thread specific storage of data. The ACE_TSS
+ *   @brief This program tests thread specific storage of data. The ACE_TSS
  *   wrapper transparently ensures that the objects of this class
  *   will be placed in thread-specific storage. All calls on
  *   ACE_TSS::operator->() are delegated to the appropriate method
@@ -12,8 +10,6 @@
  *
  *  @author Detlef Becker <Detlef.Becker@med.siemens.de>
  */
-//=============================================================================
-
 
 #include "ace/OS_main.h"
 #include "ace/Service_Config.h"

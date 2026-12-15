@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    CSD_TP_Cancel_Visitor.h
- *
+ *  @file CSD_TP_Cancel_Visitor.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
-
 #ifndef TAO_CSD_TP_CANCEL_VISITOR_H
 #define TAO_CSD_TP_CANCEL_VISITOR_H
 

@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    context_svth.cpp
+ *  @file context_svth.cpp
  *
- *  Visitor generating code for a context class in the
+ *  @brief Visitor generating code for a context class in the
  *  servant header.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "component.h"
 

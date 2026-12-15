@@ -11,10 +11,8 @@ class bug3688_Export TestBroadcaster
 {
   // public types and methods
   public:
-    /// Default constructor.
     TestBroadcaster ();
 
-    /// Destructor.
     ~TestBroadcaster () noexcept;
 
     bool connect(

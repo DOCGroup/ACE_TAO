@@ -1,14 +1,10 @@
 #ifndef COUNTER_
 #define COUNTER_
-//=============================================================================
 /**
- *  @file    counter.h
- *
- *  Class definition for SMI Counter32 class.
- *
+ *  @file counter.h
+ *  @brief Class definition for SMI Counter32 class.
  *  @author Peter E Mellquist
  */
-//=============================================================================
 
 /*===================================================================
   Copyright (c) 1996

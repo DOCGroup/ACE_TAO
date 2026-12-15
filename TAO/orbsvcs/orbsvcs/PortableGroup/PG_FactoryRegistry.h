@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    PG_FactoryRegistry.h
+ *  @file PG_FactoryRegistry.h
  *
- *  This file declares the implementation of PortableGroup::FactoryRegistry.
+ *  @brief This file declares the implementation of PortableGroup::FactoryRegistry.
  *  Eventually this should be folded into the Fault Tolerance ReplicationManager
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_PG_FACTORYREGISTRY_H_
 #define TAO_PG_FACTORYREGISTRY_H_
@@ -44,7 +42,7 @@ namespace TAO
 {
   /**
    * Implement the PortableGroup::FactoryRegistry interface
-   * Note FactoryRegistry is not part of the OMG standard.  It was added
+   * @note FactoryRegistry is not part of the OMG standard.  It was added
    * as part of the TAO implementation of Fault Tolerant CORBA
    */
   class TAO_PortableGroup_Export PG_FactoryRegistry
@@ -62,13 +60,10 @@ namespace TAO
     using RegistryType_Entry = ACE_Hash_Map_Entry<ACE_CString, RoleInfo *>;
     using RegistryType_Iterator = ACE_Hash_Map_Iterator<ACE_CString, RoleInfo *, MapMutex>;
 
-    //////////////////////
-    // non-CORBA interface
   public:
     /// Constructor
     PG_FactoryRegistry (char const * name = "FactoryRegistry");
 
-    /// virtual Destructor
     ~PG_FactoryRegistry () override;
 
     /**
@@ -116,8 +111,7 @@ namespace TAO
      */
     ::PortableGroup::FactoryRegistry_ptr reference();
 
-    ////////////////////////////////
-    // override servant base methods
+    /// Override the servant base reference-counting method.
     void _remove_ref () override;
 
     //////////////////
@@ -146,8 +140,6 @@ namespace TAO
     ::PortableGroup::FactoryInfos * list_factories_by_location (
       PortableGroup::Location const & location) override;
 
-    /////////////////////////
-    // Implementation methods
   private:
     /**
      * Write this factory's IOR to a file

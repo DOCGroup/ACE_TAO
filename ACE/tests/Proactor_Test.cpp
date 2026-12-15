@@ -1,14 +1,12 @@
-// ============================================================================
 /**
  *  @file Proactor_Test.cpp
  *
- *  This program illustrates how the ACE_Proactor can be used to
+ *  @brief This program illustrates how the ACE_Proactor can be used to
  *  implement an application that does various asynchronous
  *  operations.
  *
  *  @author Alexander Libman <alibman@baltimore.com>
  */
-// ============================================================================
 
 #include "test_config.h"
 
@@ -54,7 +52,6 @@
 #endif /* ACE_WIN32 */
 
 #include "Proactor_Test.h"
-
 
 // Proactor Type (UNIX only, Win32 ignored)
 using ProactorType = enum { DEFAULT = 0, AIOCB, SIG, CB };
@@ -106,7 +103,6 @@ public:
   virtual ~LogLocker () { ACE_LOG_MSG->release (); }
 };
 
-
 // Function to remove signals from the signal mask.
 static int
 disable_signal (int sigmin, int sigmax)
@@ -141,13 +137,10 @@ disable_signal (int sigmin, int sigmax)
   return 0;
 }
 
-
-// *************************************************************
 //  MyTask is ACE_Task resposible for :
 //  1. creation and deletion of
 //     Proactor and Proactor thread pool
 //  2. running Proactor event loop
-// *************************************************************
 
 /**
  * @class MyTask
@@ -342,7 +335,6 @@ MyTask::svc ()
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) MyTask finished\n")));
   return 0;
 }
-
 
 // TestData collects and reports on test-related transfer and connection
 // statistics.
@@ -616,7 +608,6 @@ private:
   TestData *tester_;
 };
 
-// *************************************************************
 Acceptor::Acceptor (TestData *tester)
   : tester_ (tester)
 {
@@ -633,7 +624,6 @@ Acceptor::make_handler ()
   return this->tester_->server_up ();
 }
 
-// ***************************************************
 Server::Server ()
 {
   ACE_ERROR ((LM_ERROR, ACE_TEXT ("Shouldn't use this constructor!\n")));
@@ -1033,9 +1023,7 @@ Server::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
   delete this;
 }
 
-// *******************************************
 //  Connector
-// *******************************************
 
 class Connector : public ACE_Asynch_Connector<Client>
 {
@@ -1051,8 +1039,6 @@ public:
 private:
   TestData *tester_;
 };
-
-// *************************************************************
 
 Connector::Connector (TestData *tester)
   : tester_ (tester)
@@ -1376,7 +1362,6 @@ Client::initiate_read_stream ()
   mb4->cont (mb5);
   mb5->cont (mb6);
 
-
   // hide last byte in each message block, reserving it for later to set '\0'
   // for proper printouts
   mb1->size (mb1->size () - 1);
@@ -1697,9 +1682,7 @@ Client::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
   delete this;
 }
 
-// *************************************************************
 //   Configuration helpers
-// *************************************************************
 int
 print_usage (int /* argc */, ACE_TCHAR *argv[])
 {

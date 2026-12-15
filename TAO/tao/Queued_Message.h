@@ -1,10 +1,7 @@
-//=============================================================================
 /**
  *  @file Queued_Message.h
- *
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
-//=============================================================================
 
 #ifndef TAO_QUEUED_MESSAGE_H
 #define TAO_QUEUED_MESSAGE_H
@@ -75,7 +72,6 @@ public:
                       ACE_Allocator *alloc = nullptr,
                       bool is_heap_allocated = false);
 
-  /// Destructor
   ~TAO_Queued_Message () override;
 
   /** @name Intrusive list manipulation

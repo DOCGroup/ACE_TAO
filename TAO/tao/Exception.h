@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    Exception.h
- *
- *   This file defines way in which CORBA exceptions are reported.
- *
+ *  @file Exception.h
+ *   @brief This file defines way in which CORBA exceptions are reported.
  *  @author DOC Group at Vanderbilt U., Wash U, and UCI
  */
-//=============================================================================
 
 #ifndef TAO_EXCEPTION_H
 #define TAO_EXCEPTION_H

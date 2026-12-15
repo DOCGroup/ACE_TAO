@@ -1,10 +1,7 @@
-//
-// ============================================================================
-//
-// = DESCRIPTION
-//   An example on custom marshaling in TAO.
-//
-// ============================================================================
+/**
+ * @file ECM_Supplier.h
+ * @brief Supplier driver for the custom marshaling event-channel test.
+ */
 
 #ifndef ECM_SUPPLIER_H
 #define ECM_SUPPLIER_H
@@ -19,15 +16,9 @@
 
 class ECMS_Driver;
 
+/// Sends custom-marshaled event payloads through the event channel.
 class Test_Supplier : public ACE_Task<ACE_SYNCH>
 {
-  //
-  // = TITLE
-  //   Simplifies the supplier task startup.
-  //
-  // = DESCRIPTION
-  //   Runs the ECMS_Driver::supplier_task() method in another thread.
-  //
 public:
   Test_Supplier (ECMS_Driver *driver);
 
@@ -70,13 +61,9 @@ private:
   // timeout events.
 };
 
+/// Coordinates supplier tasks and custom event payload construction.
 class ECMS_Driver
 {
-  //
-  // = TITLE
-  //
-  // = DESCRIPTION
-  //
 public:
   ECMS_Driver ();
 
@@ -85,6 +72,7 @@ public:
     // Maximum number of suppliers.
   };
 
+  /// Parse options and run the supplier test.
   int run (int argc, ACE_TCHAR* argv[]);
   // Execute the test.
 
@@ -101,9 +89,9 @@ public:
   // testing the short-circuit case.
 
 private:
+  /// Parse supplier-specific command-line options.
   int parse_args (int argc, ACE_TCHAR* argv[]);
-  // parse the command line args
-
+  /// Connect and disconnect all configured suppliers.
   void connect_suppliers (RtecEventChannelAdmin::EventChannel_ptr local_ec);
   void disconnect_suppliers ();
   /// Start event generation for all suppliers.

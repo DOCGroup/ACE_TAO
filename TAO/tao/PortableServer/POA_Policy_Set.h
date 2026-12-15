@@ -1,8 +1,6 @@
 /**
  *  @file POA_Policy_Set.h
- *
- *  POA
- *
+ *  @brief POA
  *  @author  Irfan Pyarali
  */
 #ifndef TAO_POA_POLICY_SET_H

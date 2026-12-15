@@ -1,6 +1,5 @@
 /**
  *  @file ThreadStrategy.h
- *
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 #ifndef TAO_THREAD_STRATEGY_H

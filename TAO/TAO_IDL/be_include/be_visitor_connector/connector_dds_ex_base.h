@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    connector_dds_ex_base.h
- *
- *  Base class visitor for the DDS Connector node.
- *
+ *  @file connector_dds_ex_base.h
+ *  @brief Base class visitor for the DDS Connector node.
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef _BE_CONNECTOR_CONNECTOR_DDS_EX_BASE_H_
 #define _BE_CONNECTOR_CONNECTOR_DDS_EX_BASE_H_

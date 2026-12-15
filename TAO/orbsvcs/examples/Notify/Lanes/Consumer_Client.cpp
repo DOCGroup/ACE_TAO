@@ -121,7 +121,6 @@ TAO_Notify_Lanes_Consumer_Client::create_rt_poa ()
   lanes[0].static_threads = 1;
   lanes[0].dynamic_threads = 0;
 
-
   // Create a thread-pool.
   CORBA::ULong stacksize = 0;
   CORBA::Boolean allow_request_buffering = 0;
@@ -173,7 +172,7 @@ TAO_Notify_Lanes_Consumer_Client::svc ()
       // Initialize this threads priority.
       this->orb_objects_.current_->the_priority (0);
 
-      this->initialize (); //Init the Client
+      this->initialize ();
 
       this->run ();
     }

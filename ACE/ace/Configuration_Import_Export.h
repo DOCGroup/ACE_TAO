@@ -1,11 +1,9 @@
-//=============================================================================
 /**
  * @file Configuration_Import_Export.h
- *
  * @author Jerry D. Odenwelder Jr. <jerry.o@mindspring.com>
  *         Chris Hafey <chris@stentorsoft.com>
  *
- * Classes defined in this file provide the ability to import and export
+ * @brief Classes defined in this file provide the ability to import and export
  * ACE Configuration objects to/from disk files.  The base class
  * ACE_Config_ImpExp_Base provides the common functionality and the derived
  * classes implement the import/export functionality for the specific format.
@@ -15,7 +13,6 @@
  *  - Provide ability to read file in one format and write in another.
  *  - See todo's in each class
  */
-//=============================================================================
 
 #ifndef ACE_CONFIGURATION_IMPORT_EXPORT_H
 #define ACE_CONFIGURATION_IMPORT_EXPORT_H
@@ -45,9 +42,6 @@ public:
   /// Constructor taking the ACE_Configuration to import/export to
   ACE_Config_ImpExp_Base (ACE_Configuration& config);
 
-  /**
-   * Destructor
-   */
   virtual ~ACE_Config_ImpExp_Base () = default;
 
    /**
@@ -91,7 +85,6 @@ public:
   /// Construction
   ACE_Registry_ImpExp (ACE_Configuration&);
 
-  /// Destruction.
   ~ACE_Registry_ImpExp () override = default;
 
   /**
@@ -146,12 +139,9 @@ private:
  *        get_string_value() function and convert the string to the
  *        desired data type.
  *
- * @todo
- *  - Strings with embedded newlines cause the import to fail
- *  - Strings with embedded quotes " cause the import to fail
- *  - Importing/exporting for values in the root section does not work
- *  - Add dynamic buffer when importing.  currently it will not allow
- *    importing of values greater than a fixed amount (4096 bytes)
+ * @todo Strings with embedded newlines or quotes cause import failures, and
+ * values in the root section cannot be imported or exported. Add a dynamic
+ * buffer so values larger than 4096 bytes can be imported.
 */
 class ACE_Export ACE_Ini_ImpExp  : public ACE_Config_ImpExp_Base
 {
@@ -161,9 +151,6 @@ public:
    */
   ACE_Ini_ImpExp (ACE_Configuration&);
 
-  /**
-   * Destructor
-   */
   ~ACE_Ini_ImpExp () override = default;
 
   /**

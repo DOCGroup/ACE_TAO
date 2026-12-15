@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    sagent.cpp
+ *  @file sagent.cpp
  *
- * SNMP agent class definition. The sagent class provides an object oriented
+ * @brief SNMP agent class definition. The sagent class provides an object oriented
  * approach for creating SNMP Agents. The sagent class is an encapsulation
  * of SNMP sessions, gets, sets, etc.
  *
  *  @author Michael R. MacFaden
  */
-//=============================================================================
 
 #include "ace/Reactor.h"
 #include "ace/SOCK_Dgram.h"
@@ -49,7 +46,6 @@ int sagent::handle_input(ACE_HANDLE fd)
   ta.addr_to_string (buf_tmp, MAXHOSTNAMELEN);
   UdpAddress ra (ACE_TEXT_ALWAYS_CHAR (buf_tmp));
   tgt_.set_address(ra);
-
 
   // process msg here by calling subclass's implementation
   switch (pdu_.get_type()){

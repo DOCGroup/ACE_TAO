@@ -13,10 +13,12 @@ public:
   /// Constructor
   Service (CORBA::ORB_ptr orb);
 
-  // = The skeleton methods
+  /// @name Skeleton methods
+  /// @{
   void run_test (Test::Callback_ptr callback) override;
 
   void shutdown () override;
+  /// @}
 
 private:
   /// Use an ORB reference to shutdown the application.

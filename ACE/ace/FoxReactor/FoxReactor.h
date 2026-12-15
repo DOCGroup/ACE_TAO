@@ -1,15 +1,11 @@
-//=============================================================================
 /**
- *  @file   FoxReactor.h
- *
+ *  @file FoxReactor.h
  *  @author Dmitriy Nikitinskiy <nick@bel.ru>
  *  @author Based in part in the ACE_XtReactor implementation by
  *  @author Eric C. Newton's <ecn@clark.net>
  *  @author Kirill Rybaltchenko <Kirill.Rybaltchenko@cern.ch>
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef ACE_FOXREACTOR_H
 #define ACE_FOXREACTOR_H

@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    Connection_Manager.h
+ *  @file Connection_Manager.h
  *
- *  This is a helper class that allows the senders bind to multiple
+ *  @brief This is a helper class that allows the senders bind to multiple
  *  receivers and receivers to bind to senders. It also lets the
  *  senders and receivers disconnect streams.
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include "orbsvcs/Naming/Naming_Client.h"
@@ -94,6 +91,7 @@ public:
   /// Access the retained receiver devices.
   Receivers &receivers ();
   Protocol_Objects &protocol_objects ();
+  /// Access retained stream controllers.
   StreamCtrls &streamctrls ();
 
   /// Load sender and receiver endpoint addresses from a file.

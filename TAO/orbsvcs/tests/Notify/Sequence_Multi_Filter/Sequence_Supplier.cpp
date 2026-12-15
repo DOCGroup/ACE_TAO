@@ -1,6 +1,4 @@
-// ******************************************************************
 // Include Section
-// ******************************************************************
 
 #include "ace/Get_Opt.h"
 
@@ -20,17 +18,13 @@
 #include "ace/OS_NS_unistd.h"
 #include <memory>
 
-// ******************************************************************
 // Data Section
-// ******************************************************************
 const int PER_BATCH = 4;
 static TAO_Notify_Tests_SequencePushSupplier* supplier_1 = 0;
 static int num_batches = 10;
 static ACE_TCHAR const *ior_output_file = ACE_TEXT ("supplier.ior");
 
-// ******************************************************************
 // Subroutine Section
-// ******************************************************************
 class sig_i : public POA_sig
 {
 public:
@@ -188,10 +182,7 @@ create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
   supplier_1->connect (admin);
 }
 
-
-// ******************************************************************
 // Main Section
-// ******************************************************************
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

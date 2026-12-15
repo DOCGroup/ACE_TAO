@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Server_Logging_Handler_T.h
- *
+ *  @file Server_Logging_Handler_T.h
  *  @author Doug Schmidt and Per Andersson
  */
-//=============================================================================
-
 
 #ifndef ACE_SERVER_LOGGING_HANDLER_T_H
 #define ACE_SERVER_LOGGING_HANDLER_T_H
@@ -43,7 +39,6 @@ template <ACE_PEER_STREAM_1, class COUNTER, ACE_SYNCH_DECL, class LOG_MESSAGE_RE
 class ACE_Server_Logging_Handler_T : public ACE_Svc_Handler<ACE_PEER_STREAM_2, ACE_SYNCH_USE>
 {
 public:
-  /// Constructor.
   ACE_Server_Logging_Handler_T (ACE_Thread_Manager *,
                                 LOG_MESSAGE_RECEIVER const &receiver );
 

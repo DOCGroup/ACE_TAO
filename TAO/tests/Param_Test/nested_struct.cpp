@@ -1,21 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    nested_struct.cpp
- *
- *  tests nested structs
- *
+ *  @file nested_struct.cpp
+ *  @brief tests nested structs
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "helper.h"
 #include "nested_struct.h"
 
-// ************************************************************************
 //               Test_Nested_Struct
-// ************************************************************************
 
 Test_Nested_Struct::Test_Nested_Struct ()
   : opname_ (CORBA::string_dup ("test_nested_struct")),

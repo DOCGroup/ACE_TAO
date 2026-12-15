@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    operation.h
- *
- *  Visitors for generation of code for Operation
- *
+ *  @file operation.h
+ *  @brief Visitors for generation of code for Operation
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "be_argument.h"
 #include "be_array.h"

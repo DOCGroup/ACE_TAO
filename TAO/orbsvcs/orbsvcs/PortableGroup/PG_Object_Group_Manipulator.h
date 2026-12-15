@@ -1,11 +1,7 @@
-//=============================================================================
 /**
  * @file PG_Object_Group_Manipulator.h
- *
  * @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef TAO_PG_OBJECT_GROUP_MANIPULATOR_H
 #define TAO_PG_OBJECT_GROUP_MANIPULATOR_H
@@ -37,10 +33,8 @@ namespace TAO
   class TAO_PortableGroup_Export PG_Object_Group_Manipulator
   {
   public:
-    /// Constructor.
     PG_Object_Group_Manipulator ();
 
-    /// Destructor.
     ~PG_Object_Group_Manipulator () = default;
 
     /**

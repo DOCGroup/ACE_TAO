@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Iterators.h
- *
+ *  @file Iterators.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef _ITERATORS_H
 #define _ITERATORS_H
@@ -55,7 +51,6 @@ public:
   /// Constructor.
   HTML_Body_Iterator (URL &url);
 
-  // = Iterator methods.
   /**
    * Pass back the next @a url that hasn't been seen in the
    * memory-mapped file.  Returns 0 when all items have been seen,
@@ -79,7 +74,6 @@ public:
   /// Constructor.
   HTTP_Header_Iterator (URL &url);
 
-  // = Iterator methods.
   /**
    * Pass back the next @a line that hasn't been seen in the
    * memory-mapped file header.  Returns 0 when we've reached the end
@@ -100,8 +94,8 @@ private:
  * @class URL_Download_Iterator
  *
  * @brief An iterator that iterates over the contents of an entire URL,
- * i.e., both header and body, and returns it in <BUFSIZ>
- * <buffer>s.
+ * i.e., both header and body, and returns it in @c BUFSIZ
+ * @a buffers.
  */
 class URL_Download_Iterator : public URL_Iterator
 {
@@ -109,7 +103,6 @@ public:
   /// Constructor.
   URL_Download_Iterator (URL &url);
 
-  // = Iterator methods.
   /**
    * Pass back the next @a buffer data from the stream, where
    * <buffer.size> <= @c BUFSIZ .  Returns 0 when we've reached the end

@@ -1,8 +1,6 @@
 /**
- *  @file    Marshal.h
- *
- *   Classes that marshal various IDL data types.
- *
+ *  @file Marshal.h
+ *   @brief Classes that marshal various IDL data types.
  *  @author  Aniruddha S. Gokhale
  */
 

@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Trace.h
- *
+ *  @file Trace.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_TRACE_H
 #define ACE_TRACE_H

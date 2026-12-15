@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    POSIX_Asynch_IO.h
+ *  @file POSIX_Asynch_IO.h
  *
- *  The implementation classes for POSIX implementation of Asynch
+ *  @brief The implementation classes for POSIX implementation of Asynch
  *  Operations are defined here in this file.
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
@@ -11,7 +10,6 @@
  *  @author Roger Tragin <r.tragin@computer.org>
  *  @author Alexander Libman <alibman@baltimore.com>
  */
-//=============================================================================
 
 #ifndef ACE_POSIX_ASYNCH_IO_H
 #define ACE_POSIX_ASYNCH_IO_H
@@ -615,7 +613,6 @@ protected:
   ACE_HANDLE listen_handle_;
 };
 
-
 /**
  * @class ACE_POSIX_Asynch_Accept
  *
@@ -631,7 +628,6 @@ public:
   /// Constructor.
   ACE_POSIX_Asynch_Accept (ACE_POSIX_Proactor * posix_proactor);
 
-  /// Destructor.
   ~ACE_POSIX_Asynch_Accept () override;
 
  /**
@@ -759,7 +755,6 @@ protected:
   void connect_handle (ACE_HANDLE handle);
 };
 
-
 /**
  * @class ACE_POSIX_Asynch_Connect
  */
@@ -772,7 +767,6 @@ public:
   /// Constructor.
   ACE_POSIX_Asynch_Connect (ACE_POSIX_Proactor * posix_proactor);
 
-  /// Destructor.
   ~ACE_POSIX_Asynch_Connect () override;
 
  /**
@@ -1159,9 +1153,6 @@ protected:
   ACE_POSIX_Asynch_Write_Dgram ();
 };
 
-
-/*****************************************************/
-
 /**
  * @class ACE_POSIX_Asynch_Read_Dgram_Result
  *
@@ -1216,7 +1207,6 @@ protected:
                          void const *completion_key,
                          u_long error) override;
 
-  /// Destructor.
   ~ACE_POSIX_Asynch_Read_Dgram_Result () override;
 
   /// Bytes requested when the asynchronous read was initiated.

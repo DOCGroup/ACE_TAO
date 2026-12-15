@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    NonBlocking_Conn_Test.cpp
+ *  @file NonBlocking_Conn_Test.cpp
  *
- *  This test checks for the proper working of the following:
+ *  @brief This test checks for the proper working of the following:
  *  - blocking connections
  *  - blocking connections with timeouts
  *  - non-blocking connections
@@ -12,8 +10,6 @@
  *
  *  @author Irfan Pyarali <irfan@oomworks.com>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "NonBlocking_Conn_Test.h"

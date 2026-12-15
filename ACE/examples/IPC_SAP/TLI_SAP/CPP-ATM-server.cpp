@@ -57,7 +57,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               "starting server at address %s\n",
               addr.addr_to_string ()));
 
-
   // Performs the iterative server activities
 
   for (;;)

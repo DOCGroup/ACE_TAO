@@ -1,6 +1,5 @@
 /**
- *  @file   EC_Default_ProxyConsumer.h
- *
+ *  @file EC_Default_ProxyConsumer.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *  @author Marina Spivak (marina@atdesk.com)
  *  @author Jason Smith (jason@atdesk.com)
@@ -38,7 +37,6 @@ public:
   /// Constructor...
   TAO_EC_Default_ProxyPushConsumer (TAO_EC_Event_Channel_Base* event_channel);
 
-  /// Destructor...
   virtual ~TAO_EC_Default_ProxyPushConsumer () = default;
 
  virtual void activate (

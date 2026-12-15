@@ -1,6 +1,5 @@
 /**
- *  @file    Shared_Memory.h
- *
+ *  @file Shared_Memory.h
  *  @author Doug Schmidt
  */
 

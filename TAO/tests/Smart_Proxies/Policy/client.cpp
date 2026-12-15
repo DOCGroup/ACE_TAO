@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file     client.cpp
- *
- *   This is the client program that tests TAO's Smart Proxy extension.
- *
+ *  @file client.cpp
+ *   @brief This is the client program that tests TAO's Smart Proxy extension.
  *  @author  Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_string.h"

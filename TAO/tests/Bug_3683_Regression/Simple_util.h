@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    Simple_util.h
- *
- *  The classe define the templates for the client and server.
- *
+ *  @file Simple_util.h
+ *  @brief The classe define the templates for the client and server.
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_UTIL_H
 #define TAO_UTIL_H
@@ -33,7 +27,6 @@ template <class Servant>
 class Server
 {
 public:
-  /// Constructor.
   Server ();
 
   /// Destructor.
@@ -100,7 +93,6 @@ public:
   /// Constructor.
   Client ();
 
-  /// Destructor.
   ~Client ();
 
   /// Initialize the client communication endpoint with server.

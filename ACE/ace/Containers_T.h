@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Containers_T.h
- *
+ *  @file Containers_T.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_CONTAINERS_T_H
 #define ACE_CONTAINERS_T_H
@@ -35,7 +32,6 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class ACE_Allocator;
-
 
 /**
  * @class ACE_Bounded_Stack
@@ -73,7 +69,8 @@ template <class T>
 class ACE_Bounded_Stack
 {
 public:
-  // = Initialization, assignment, and termination methods.
+  /// @name Initialization, assignment, and termination methods
+  /// @{
 
   /// Initialize a new empty stack with the provided size..
   /**
@@ -89,7 +86,6 @@ public:
    */
   ACE_Bounded_Stack (ACE_Bounded_Stack<T> const &s);
 
-  /// Assignment operator
   /**
    * Perform a deep copy operation using the Bounded_Stack parameter.  If the
    * capacity of the lhs isn't sufficient for the rhs, then the underlying data
@@ -102,8 +98,9 @@ public:
    * Deallocate the memory used by the Bounded_Stack.
    */
   ~ACE_Bounded_Stack ();
-
-  // = Classic Stack operations.
+  /// @}
+  /// @name Classic Stack operations
+  /// @{
 
   ///Add an element to the top of the stack.
   /**
@@ -128,16 +125,17 @@ public:
    * -1 if failure occurs.
    */
   int top (T &item) const;
+  /// @}
+  /// @name Check boundary conditions
+  /// @{
 
-  // = Check boundary conditions.
-
-  /// Returns 1 if the container is empty, otherwise returns 0.
+  /// Returns 1 if the container is empty, 0 otherwise.
   /**
    * Performs constant time check to determine if the stack is empty.
    */
   int is_empty () const;
 
-  /// Returns 1 if the container is full, otherwise returns 0.
+  /// Returns 1 if the container is full, 0 otherwise.
   /**
    * Performs constant time check to determine if the stack is at capacity.
    */
@@ -148,6 +146,7 @@ public:
    * Return the number of items currently in the stack.
    */
   size_t size () const;
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;
@@ -165,8 +164,6 @@ private:
   /// Holds the stack's contents.
   T *stack_;
 };
-
-//----------------------------------------
 
 
 /**
@@ -203,7 +200,9 @@ template <class T, size_t ACE_SIZE>
 class ACE_Fixed_Stack
 {
 public:
-  // = Initialization, assignment, and termination methods.
+  /// @name Initialization, assignment, and termination methods
+  /// @{
+
   /// Initialize a new stack so that it is empty.
   /**
    * Initialize an empty stack.
@@ -227,8 +226,9 @@ public:
    * Destroy the stack.
    */
   ~ACE_Fixed_Stack ();
-
-  // = Classic Stack operations.
+  /// @}
+  /// @name Classic Stack operations
+  /// @{
 
   ///Constant time placement of element on top of stack.
   /**
@@ -253,16 +253,17 @@ public:
    * -1 if failure occurs.
    */
   int top (T &item) const;
+  /// @}
+  /// @name Check boundary conditions
+  /// @{
 
-  // = Check boundary conditions.
-
-  /// Returns 1 if the container is empty, otherwise returns 0.
+  /// Returns 1 if the container is empty, 0 otherwise.
   /**
    * Performs constant time check to see if stack is empty.
    */
   int is_empty () const;
 
-  /// Returns 1 if the container is full, otherwise returns 0.
+  /// Returns 1 if the container is full, 0 otherwise.
   /**
    * Performs constant time check to see if stack is full.
    */
@@ -273,6 +274,7 @@ public:
    * Constant time access to the current size of the stack.
    */
   size_t size () const;
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;
@@ -290,8 +292,6 @@ private:
   /// Holds the stack's contents.
   T stack_[ACE_SIZE];
 };
-
-//----------------------------------------
 
 template<class T> class ACE_Ordered_MultiSet;
 template<class T> class ACE_Ordered_MultiSet_Iterator;
@@ -326,7 +326,6 @@ private:
   /// Current value of the item in this node.
   T item_;
 };
-
 
 /**
  * @class ACE_Unbounded_Stack
@@ -371,7 +370,9 @@ public:
   // Trait definition.
   using ITERATOR = ACE_Unbounded_Stack_Iterator<T>;
 
-  // = Initialization, assignment, and termination methods.
+  /// @name Initialization, assignment, and termination methods
+  /// @{
+
   /// Initialize a new stack so that it is empty.  Use user defined
   /// allocation strategy if specified.
   /**
@@ -397,9 +398,9 @@ public:
    * Destroy the underlying list for the stack.
    */
   ~ACE_Unbounded_Stack ();
-
-  // = Classic Stack operations.
-
+  /// @}
+  /// @name Classic Stack operations
+  /// @{
 
   ///Push an element onto the top of stack.
   /**
@@ -424,22 +425,24 @@ public:
    * -1 if failure occurs.
    */
   int top (T &item) const;
+  /// @}
+  /// @name Check boundary conditions
+  /// @{
 
-  // = Check boundary conditions.
-
-  /// Returns 1 if the container is empty, otherwise returns 0.
+  /// Returns 1 if the container is empty, 0 otherwise.
   /**
    * Constant time check to see if the stack is empty.
    */
   int is_empty () const;
 
-  /// Returns 1 if the container is full, otherwise returns 0.
+  /// Returns 1 if the container is full, 0 otherwise.
   /**
    * Always resturns 0 since the stack is unbounded.
    */
   int is_full () const;
-
-  // = Auxiliary methods (not strictly part of the Stack ADT).
+  /// @}
+  /// @name Auxiliary methods (not strictly part of the Stack ADT)
+  /// @{
 
   ///Linear Insert of an item.
   /**
@@ -467,6 +470,7 @@ public:
    * Constant time access to the current stack size.
    */
   size_t size () const;
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;
@@ -503,7 +507,8 @@ public:
   /// Move to the first element in the {stack}.
   ACE_Unbounded_Stack_Iterator (ACE_Unbounded_Stack<T> &stack);
 
-  // = Iteration methods.
+  /// @name Iteration methods
+  /// @{
 
   /// Pass back the @a next_item that hasn't been seen in the Stack.
   /// Returns 0 when all items have been seen, else 1.
@@ -519,6 +524,7 @@ public:
 
   /// Returns 1 when all items have been seen, else 0.
   int done () const;
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;
@@ -547,7 +553,8 @@ template <class T>
 class ACE_Double_Linked_List_Iterator_Base
 {
 public:
-  // = Iteration methods.
+  /// @name Iteration methods
+  /// @{
 
   /// Passes back the {entry} under the iterator. Returns 0 if the
   /// iteration has completed, otherwise 1
@@ -575,6 +582,7 @@ public:
    * iterator changes.  @@ Here be dragons. Comments?
    */
   void reset (ACE_Double_Linked_List<T> &);
+  /// @}
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
@@ -583,12 +591,12 @@ protected:
   /// Constructor
   ACE_Double_Linked_List_Iterator_Base (ACE_Double_Linked_List<T> const &);
 
-  /// Copy constructor.
   ACE_Double_Linked_List_Iterator_Base (const
                                         ACE_Double_Linked_List_Iterator_Base<T>
                                         &iter);
 
-  // = Iteration methods.
+  /// @name Iteration methods
+  /// @{
   /**
    * Move to the first element of the list. Returns 0 if the list is
    * empty, else 1.
@@ -616,6 +624,7 @@ protected:
   /// Retreat to the previous element in the list.  Return the address
   /// of the previous element if there are more, 0 otherwise.
   T *do_retreat ();
+  /// @}
 
   /// Dump the state of an object.
   void dump_i () const;
@@ -672,7 +681,8 @@ public:
    */
   T* advance_and_remove (bool dont_remove);
 
-  // = STL-style iteration methods
+  /// @name STL-style iteration methods
+  /// @{
 
   /// Prefix advance.
   ACE_Double_Linked_List_Iterator<T> & operator++ ();
@@ -685,6 +695,7 @@ public:
 
   /// Postfix reverse.
   ACE_Double_Linked_List_Iterator<T> operator-- (int);
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;
@@ -740,7 +751,8 @@ public:
    */
   T* advance_and_remove (bool dont_remove);
 
-  // = STL-style iteration methods
+  /// @name STL-style iteration methods
+  /// @{
 
   /// Prefix advance.
   ACE_Double_Linked_List_Reverse_Iterator<T> & operator++ ();
@@ -753,6 +765,7 @@ public:
 
   /// Postfix reverse.
   ACE_Double_Linked_List_Reverse_Iterator<T> operator-- (int);
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;
@@ -760,7 +773,6 @@ public:
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 };
-
 
 /**
  * @class ACE_Double_Linked_List
@@ -825,27 +837,25 @@ public:
    */
   ACE_Double_Linked_List (ACE_Allocator *the_allocator = nullptr);
 
-  /// Copy constructor.
   /**
    * Create a double linked list that is a copy of the provided
    * parameter.
    */
   ACE_Double_Linked_List (ACE_Double_Linked_List<T> const &);
 
-  /// Assignment operator.
   /**
    * Perform a deep copy of the provided list by first deleting the nodes of the
    * lhs and then copying the nodes of the rhs.
    */
   void operator= (ACE_Double_Linked_List<T> const &);
 
-  /// Destructor.
   /**
    * Clean up the memory allocated for the nodes of the list.
    */
   ~ACE_Double_Linked_List ();
 
-  // = Check boundary conditions.
+  /// @name Check boundary conditions
+  /// @{
 
   /// Returns 1 if the container is empty, 0 otherwise.
   /**
@@ -858,8 +868,9 @@ public:
    * Since the list is unbounded, the method simply returns 0.
    */
   int is_full () const;
-
-  // = Classic queue operations.
+  /// @}
+  /// @name Classic queue operations
+  /// @{
 
   /// Adds @a new_item to the tail of the list. Returns the new item
   /// that was inserted.
@@ -890,8 +901,9 @@ public:
    * empty. This method will *not* free the internal node.
    */
   T *delete_tail ();
-
-  // = Additional utility methods.
+  /// @}
+  /// @name Additional utility methods
+  /// @{
 
   ///Empty the list.
   /**
@@ -923,10 +935,10 @@ public:
    * Constant time removal of an item from the list using it's address.
    */
   int remove (T *n);
+  /// @}
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
-
 protected:
   /// Delete all the nodes in the list.
   /**
@@ -1086,9 +1098,11 @@ public:
    * @code
         ACE_DLList<Item> list;
         ...   // insert dynamically allocated Items...
-        Item *p = nullptr;
+        Item *p {};
         while ((p = list.delete_head()) != nullptr)
+        {
           delete p;
+        }
       @endcode
    */
   ~ACE_DLList ();
@@ -1123,7 +1137,9 @@ public:
    */
   void reset (ACE_DLList<T> &l);
 
-  // = Iteration methods.
+  /// @name Iteration methods
+  /// @{
+
   /// Move forward by one element in the list.  Returns 0 when all the
   /// items in the list have been seen, else 1.
   int advance ();
@@ -1141,7 +1157,7 @@ public:
 
   /**
    * Removes the current item (i.e., {next}) from the list.
-   * Note that DLList iterators do not support {advance_and_remove}
+   * @note DLList iterators do not support {advance_and_remove}
    * directly (defined in its base class) and you will need to
    * release the element returned by it.
    */
@@ -1149,7 +1165,7 @@ public:
 
   /// Delegates to ACE_Double_Linked_List_Iterator.
   void dump () const;
-
+  /// @}
 private:
   ACE_DLList<T> *list_;
 };
@@ -1183,7 +1199,9 @@ public:
    */
   void reset (ACE_DLList<T> &l);
 
-  // = Iteration methods.
+  /// @name Iteration methods
+  /// @{
+
   /// Move forward by one element in the list.  Returns 0 when all the
   /// items in the list have been seen, else 1.
   int advance ();
@@ -1196,14 +1214,14 @@ public:
   T *next () const;
 
   /// Removes the current item (i.e., {next}) from the list.
-  /// Note that DLList iterators do not support {advance_and_remove}
+  /// @note DLList iterators do not support {advance_and_remove}
   /// directly (defined in its base class) and you will need to
   /// release the element returned by it.
   int remove ();
 
   /// Delegates to ACE_Double_Linked_List_Iterator.
   void dump () const;
-
+  /// @}
 private:
   ACE_DLList<T> *list_;
 };
@@ -1221,7 +1239,8 @@ template <class T, size_t ACE_SIZE>
 class ACE_Fixed_Set_Iterator_Base
 {
 public:
-  // = Iteration methods.
+  /// @name Iteration methods
+  /// @{
 
   /// Pass back the {next_item} that hasn't been seen in the Set.
   /// Returns 0 when all items have been seen, else 1.
@@ -1237,6 +1256,7 @@ public:
 
   /// Returns 1 when all items have been seen, else 0.
   int done () const;
+  /// @}
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
@@ -1275,7 +1295,8 @@ class ACE_Fixed_Set_Iterator : public ACE_Fixed_Set_Iterator_Base <T, ACE_SIZE>
 public:
   ACE_Fixed_Set_Iterator (ACE_Fixed_Set<T, ACE_SIZE> &s);
 
-  // = Iteration methods.
+  /// @name Iteration methods
+  /// @{
 
   /// Pass back the {next_item} that hasn't been seen in the Set.
   /// Returns 0 when all items have been seen, else 1.
@@ -1292,6 +1313,7 @@ public:
   /// STL-like iterator dereference operator: returns a reference
   /// to the node underneath the iterator.
   T & operator* ();
+  /// @}
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
@@ -1310,7 +1332,8 @@ class ACE_Fixed_Set_Const_Iterator : public ACE_Fixed_Set_Iterator_Base <T, ACE_
 public:
   ACE_Fixed_Set_Const_Iterator (ACE_Fixed_Set<T, ACE_SIZE> const &s);
 
-  // = Iteration methods.
+  /// @name Iteration methods
+  /// @{
 
   /// Pass back the {next_item} that hasn't been seen in the Set.
   /// Returns 0 when all items have been seen, else 1.
@@ -1322,6 +1345,7 @@ public:
   /// STL-like iterator dereference operator: returns a reference
   /// to the node underneath the iterator.
   T const & operator* () const ;
+  /// @}
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
@@ -1371,45 +1395,43 @@ public:
   using ITERATOR = ACE_Fixed_Set_Iterator<T, ACE_SIZE>;
   using CONST_ITERATOR = ACE_Fixed_Set_Const_Iterator<T, ACE_SIZE>;
 
-  /// Default Constructor.
   /**
    * Creates an empy set
    */
   ACE_Fixed_Set ();
 
-  /// Copy constructor.
   /**
    * Initializes a set to be a copy of the set parameter.
    */
   ACE_Fixed_Set (ACE_Fixed_Set<T, ACE_SIZE> const &);
 
-  /// Assignment operator.
   /**
    * Deep copy of one set to another.
    */
   void operator= (ACE_Fixed_Set<T, ACE_SIZE> const &);
 
-  /// Destructor.
   /**
    * Destroys a set.
    */
   ~ACE_Fixed_Set ();
 
-  // = Check boundary conditions.
+  /// @name Check boundary conditions
+  /// @{
 
-  /// Returns 1 if the container is empty, otherwise returns 0.
+  /// Returns 1 if the container is empty, 0 otherwise.
   /**
    * Performs constant time check to determine if a set is empty.
    */
   int is_empty () const;
 
-  /// Returns 1 if the container is full, otherwise returns 0.
+  /// Returns 1 if the container is full, 0 otherwise.
   /**
    * Performs a constant time check to see if the set is full.
    */
   int is_full () const;
-
-  // = Classic unordered set operations.
+  /// @}
+  /// @name Classic unordered set operations
+  /// @{
 
   ///Linear time insertion of an item unique to the set.
   /**
@@ -1438,6 +1460,7 @@ public:
    * Returns the current size of the set.
    */
   size_t size () const;
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;
@@ -1481,7 +1504,8 @@ class ACE_Bounded_Set_Iterator
 public:
   ACE_Bounded_Set_Iterator (ACE_Bounded_Set<T> &s);
 
-  // = Iteration methods.
+  /// @name Iteration methods
+  /// @{
 
   /// Pass back the {next_item} that hasn't been seen in the Set.
   /// Returns 0 when all items have been seen, else 1.
@@ -1497,6 +1521,7 @@ public:
 
   /// Returns 1 when all items have been seen, else 0.
   int done () const;
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;
@@ -1511,7 +1536,6 @@ private:
   /// How far we've advanced over the set.
   ssize_t next_;
 };
-
 
 /**
  * @class ACE_Bounded_Set
@@ -1580,7 +1604,6 @@ public:
    */
   ACE_Bounded_Set (ACE_Bounded_Set<T> const &);
 
-  /// Assignment operator.
   /**
    * The assignment will make a deep copy of the Bounded_Set provided.  If the
    * rhs has more elements than the capacity of the lhs, then the lhs will be
@@ -1588,30 +1611,31 @@ public:
    */
   void operator= (ACE_Bounded_Set<T> const &);
 
-  /// Destructor
   /**
    * Clean up the underlying dynamically allocated memory that is used by
    * the Bounded_Set.
    */
   ~ACE_Bounded_Set ();
 
-  // = Check boundary conditions.
+  /// @name Check boundary conditions
+  /// @{
 
-  /// Returns 1 if the container is empty, otherwise returns 0.
+  /// Returns 1 if the container is empty, 0 otherwise.
   /**
    * A constant time check is performed to determine if the Bounded_Set is
    * empty.
    */
   int is_empty () const;
 
-  /// Returns 1 if the container is full, otherwise returns 0.
+  /// Returns 1 if the container is full, 0 otherwise.
   /**
    * Performs a constant time check to determine if the Bounded_Set is at
    * capacity.
    */
   int is_full () const;
-
-  // = Classic unordered set operations.
+  /// @}
+  /// @name Classic unordered set operations
+  /// @{
 
   ///Inserts a new element unique to the set.
   /**
@@ -1643,6 +1667,7 @@ public:
    * Returns a size_t representing the current size of the set.
    */
   size_t size () const;
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;
@@ -1686,7 +1711,8 @@ public:
 
   ACE_Ordered_MultiSet_Iterator (ACE_Ordered_MultiSet<T> &s);
 
-  // = Iteration methods.
+  /// @name Iteration methods
+  /// @{
 
   /// Pass back the {next_item} that hasn't been seen in the ordered multiset.
   /// Returns 0 when all items have been seen, else 1.
@@ -1716,6 +1742,7 @@ public:
 
   /// Returns a reference to the internal element {this} is pointing to.
   T& operator* ();
+  /// @}
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
@@ -1727,7 +1754,6 @@ private:
   /// Pointer to the set we're iterating over.
   ACE_Ordered_MultiSet<T> &set_;
 };
-
 
 /**
  * @class ACE_Ordered_MultiSet
@@ -1779,27 +1805,25 @@ public:
    */
   ACE_Ordered_MultiSet (ACE_Allocator *the_allocator = nullptr);
 
-  /// Copy constructor.
   /**
    * Initialize the set to be a copy of the provided set.
    */
   ACE_Ordered_MultiSet (ACE_Ordered_MultiSet<T> const &);
 
-  /// Destructor.
   /**
    * Delete the nodes of the set.
    */
   ~ACE_Ordered_MultiSet ();
 
-  /// Assignment operator.
   /**
    * Delete the nodes in lhs, and copy the nodes from the rhs.
    */
   void operator= (ACE_Ordered_MultiSet<T> const &);
 
-  // = Check boundary conditions.
+  /// @name Check boundary conditions
+  /// @{
 
-  /// Returns 1 if the container is empty, otherwise returns 0.
+  /// Returns 1 if the container is empty, 0 otherwise.
   /**
    * Constant time check to determine if the set is empty.
    */
@@ -1810,8 +1834,9 @@ public:
    * Constant time check to determine the size of the set.
    */
   size_t size () const;
-
-  // = Classic unordered set operations.
+  /// @}
+  /// @name Ordered multiset operations
+  /// @{
 
   /// Insert @a new_item into the ordered multiset.
   /// Returns -1 if failures occur, else 0.
@@ -1850,6 +1875,7 @@ public:
    * Delete the nodes inside the set.
    */
   void reset ();
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;
@@ -1867,15 +1893,13 @@ private:
                    ACE_DNode<T> **new_position);
 
   /**
-   * Looks for first occurrence of @a item in the ordered set, using the
-   * passed starting position as a hint: if there is such an instance, it
-   * updates the new_position pointer to point to this node and returns 0;
-   * if there is no such node, then if there is a node before where the
-   * item would have been, it updates the new_position pointer to point
-   * to this node and returns -1; if there is no such node, then if there
-   * is a node after where the item would have been, it updates the
-   * new_position pointer to point to this node (or 0 if there is no such
-   * node) and returns 1;
+   * Locate @a item using @a start_position as a hint.
+   * @param item Value to search for.
+   * @param start_position Node at which to start, or nullptr to start at the head.
+   * @param[out] new_position Node where the search stopped, or nullptr for an empty set.
+   * @retval 0 The node compares equal to @a item.
+   * @retval -1 The node precedes @a item.
+   * @retval 1 The node follows @a item, or the set is empty.
    */
   int locate (T const &item, ACE_DNode<T> *start_position,
               ACE_DNode<T> *&new_position) const;
@@ -1898,8 +1922,6 @@ private:
   /// Allocation strategy of the set.
   ACE_Allocator *allocator_;
 };
-
-// ****************************************************************
 
 /**
  * @class ACE_Array
@@ -1958,7 +1980,6 @@ public:
              T const &default_value,
              ACE_Allocator* alloc = nullptr);
 
-  ///Copy constructor.
   /**
    * The copy constructor performs initialization by making an exact
    * copy of the contents of parameter {s}, i.e., *this == s will
@@ -1966,34 +1987,26 @@ public:
    */
   ACE_Array (ACE_Array<T> const &s);
 
-  ///Assignment operator
   /**
    * Assignment operator performs an assignment by making an exact
-   * copy of the contents of parameter {s}, i.e., *this == s will
-   * return true.  Note that if the {max_size_} of {array_} is >= than
-   * {s.max_size_} we can copy it without reallocating.  However, if
-   * {max_size_} is < {s.max_size_} we must delete the {array_},
-   * reallocate a new {array_}, and then copy the contents of {s}.
+   * copy of the contents of parameter @a s, i.e., *this == s will
+   * return true.
+   *
+   * @note If @c max_size_ is at least @c s.max_size_, the contents can
+   * be copied without reallocating. Otherwise, @c array_ must be deleted
+   * and reallocated before copying the contents of @a s.
    */
   void operator= (ACE_Array<T> const &s);
 
-  // = Compare operators
+  /// @name Compare operators
+  /// @{
 
-  ///Equality comparison operator.
-  /**
-   * Compare this array with {s} for equality.  Two arrays are equal
-   * if their {size}'s are equal and all the elements from 0 .. {size}
-   * are equal.
-   */
+  /// @return true if this array and @a s have the same size and equal elements in order.
   bool operator== (ACE_Array<T> const &s) const;
 
-  ///Inequality comparison operator.
-  /**
-   * Compare this array with {s} for inequality such that {*this} !=
-   * {s} is always the complement of the boolean return value of
-   * {*this} == {s}.
-   */
+  /// @return true if this array and @a s differ in size or in any corresponding element.
   bool operator!= (ACE_Array<T> const &s) const;
+  /// @}
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

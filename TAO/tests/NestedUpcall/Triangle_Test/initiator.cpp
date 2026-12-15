@@ -1,16 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    initiator.cpp
+ *  @file initiator.cpp
  *
- *  This class implements a simple server for the
+ *  @brief This class implements a simple server for the
  *  Nested Upcalls - Triangle test.
  *
  *  @author Michael Kircher
  */
-//=============================================================================
-
-
 #include "initiator.h"
 #include "tao/debug.h"
 #include "ace/Read_Buffer.h"

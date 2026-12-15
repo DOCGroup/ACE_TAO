@@ -1,8 +1,6 @@
 /**
- *  @file    InterfaceDef_i.h
- *
- *  InterfaceDef servant class.
- *
+ *  @file InterfaceDef_i.h
+ *  @brief InterfaceDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

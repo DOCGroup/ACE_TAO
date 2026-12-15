@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Wait_Strategy.h
- *
+ *  @file Wait_Strategy.h
  *  @author  Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_WAIT_STRATEGY_H
 #define TAO_WAIT_STRATEGY_H
@@ -42,7 +39,6 @@ public:
   /// Constructor.
   explicit TAO_Wait_Strategy (TAO_Transport *transport);
 
-  /// Destructor.
   virtual ~TAO_Wait_Strategy () = default;
 
   /**

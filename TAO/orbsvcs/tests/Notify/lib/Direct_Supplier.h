@@ -1,6 +1,5 @@
 /**
  *  @file Direct_Supplier.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -27,7 +26,6 @@ public:
   /// Constructor
   TAO_Notify_Tests_Direct_Supplier (ACE_CString& target);
 
-  /// Destructor
   ~TAO_Notify_Tests_Direct_Supplier ();
 
   /// Connect using options parsed and set initial QoS.

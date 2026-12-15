@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    ast_visitor.h
- *
- *  The abstract AST visitor base class.
- *
+ *  @file ast_visitor.h
+ *  @brief The abstract AST visitor base class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_IDL_FE_DLL_AST_VISITOR_H
 #define TAO_IDL_FE_DLL_AST_VISITOR_H

@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    Functor.inl
+ *  @file Functor.inl
  *
- *  Inlinable method definitions for non-templatized classes
+ *  @brief Inlinable method definitions for non-templatized classes
  *  and template specializations implementing the GOF Command Pattern,
  *  and STL-style functors.
  *
@@ -17,8 +16,6 @@
  * and on STL-style functor implementations originally done by
  * Irfan Pyarali  <irfan@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "ace/ACE.h"
 #include "ace/OS_NS_string.h"
@@ -28,8 +25,6 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 //////////////////////////////////////////////////////////////
 // GOF Command Pattern Classes and Template Specializations //
 //////////////////////////////////////////////////////////////
-
-// Default constructor.
 
 ACE_INLINE
 ACE_Command_Base::ACE_Command_Base ()
@@ -157,7 +152,6 @@ ACE_Hash<void *>::operator () (void const *t) const
   return static_cast<unsigned long> (reinterpret_cast<uintptr_t> (t));
 }
 
-/***********************************************************************/
 ACE_INLINE int
 ACE_Equal_To<char const *>::operator () (char const *lhs, char const *rhs) const
 {
@@ -200,7 +194,6 @@ ACE_Equal_To<ACE_UINT64>::operator () (ACE_UINT64 const lhs, ACE_UINT64 const rh
   return (lhs == rhs);
 }
 
-/****************************************************************************/
 ACE_INLINE int
 ACE_Less_Than<char const *>::operator () (char const *lhs, char const *rhs) const
 {

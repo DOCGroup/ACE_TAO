@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    FT_TestReplica_i.cpp
- *
- *  Implements CORBA interface TestReplica.
- *
+ *  @file FT_TestReplica_i.cpp
+ *  @brief Implements CORBA interface TestReplica.
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 //
 
 #include "FT_TestReplica_i.h"
@@ -108,7 +104,6 @@ namespace
      CORBA::COMPLETED_NO);                                         \
     }
 
-
 //////////////////////////////////////////////////
 // class FT_TestReplica_i construction/destruction
 
@@ -143,7 +138,6 @@ void FT_TestReplica_i::suicide(char const * note)
 
 /////////////////////////////////////////////////////
 // class FT_TestReplica_i public, non-CORBA interface
-
 
 //static
 char const * FT_TestReplica_i::repository_id()
@@ -184,7 +178,6 @@ PortableServer::ObjectId FT_TestReplica_i::object_id()const
   return this->object_id_.in();
 }
 
-
 /**
  * Initialize this object.
  * @param orbManager our ORB -- we keep var to it.
@@ -222,7 +215,6 @@ int FT_TestReplica_i::init (CORBA::ORB_var & orb, ACE_TCHAR const* file_persiste
 
   poa_manager->activate ();
 
-
   // Register with the POA.
 
   this->object_id_ = this->poa_->activate_object (this);
@@ -241,7 +233,6 @@ int FT_TestReplica_i::fini ()
 {
   return 0;
 }
-
 
 /////////////////////////////////////////////////////
 // class FT_TestReplica_i:  PullMonitorable interface

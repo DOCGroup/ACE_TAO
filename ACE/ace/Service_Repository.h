@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Service_Repository.h
- *
+ *  @file Service_Repository.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_SERVICE_REPOSITORY_H
 #define ACE_SERVICE_REPOSITORY_H
@@ -80,7 +77,8 @@ public:
   /// Delete the dynamically allocated Singleton.
   static void close_singleton ();
 
-  // = Search structure operations (all acquire locks as necessary).
+  /// @name Service table operations
+  /// @{
 
   /// Insert a new service record.  Returns -1 when the service repository
   /// is full and 0 on success.
@@ -91,7 +89,7 @@ public:
    * suspended entries.
    *
    * @param name The name of the service to search for.
-   * @param srp  Optional; if not 0, it is a pointer to a location
+   * @param srp  Optional; if not nullptr, it is a pointer to a location
    *             to receive the ACE_Service_Type pointer for the
    *             located service. Meaningless if this method
    *             returns -1.
@@ -112,13 +110,16 @@ public:
   /// *sr receives the service record pointer and the caller is responsible
   /// for properly disposing of it.
   int remove (ACE_TCHAR const name[], ACE_Service_Type **sr = 0);
+  /// @}
 
-  // = Liveness control
+  /// @name Service suspension and resumption
+  /// @{
   /// Resume a service record.
   int resume (ACE_TCHAR const name[], ACE_Service_Type const **srp = 0);
 
   /// Suspend a service record.
   int suspend (ACE_TCHAR const name[], ACE_Service_Type const **srp = 0);
+  /// @}
 
   /// Return the current size of the repository.
   size_t current_size () const;
@@ -148,7 +149,7 @@ protected:
    * @param slot         Receives the position index of the service if it
    *                     is found. Contents are meaningless if this method
    *                     returns -1.
-   * @param srp          Optional; if not 0, it is a pointer to a location
+   * @param srp          Optional; if not nullptr, it is a pointer to a location
    *                     to receive the ACE_Service_Type pointer for the
    *                     located service. Meaningless if this method
    *                     returns -1.
@@ -225,8 +226,8 @@ public:
 
 
 public:
-  // = Iteration methods.
-
+  /// @name Iteration methods
+  /// @{
   /// Pass back the @a next_item that hasn't been seen in the repository.
   /// Returns 0 when all items have been seen, else 1.
   int next (ACE_Service_Type const *&next_item);
@@ -237,6 +238,7 @@ public:
   /// Move forward by one element in the repository.  Returns 0 when all the
   /// items in the set have been seen, else 1.
   int advance ();
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;

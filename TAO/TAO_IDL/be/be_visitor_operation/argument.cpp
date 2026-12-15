@@ -1,20 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    argument.cpp
- *
- *  Visitor that calls the visitor for arguments.
- *
+ *  @file argument.cpp
+ *  @brief Visitor that calls the visitor for arguments.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "operation.h"
 
-// ************************************************************
 // Generic operation visitor to handle the pre/post
 // do_static_call/upcall stuff with arguments.
-// ************************************************************
 
 be_visitor_operation_argument::be_visitor_operation_argument (
     be_visitor_context *ctx

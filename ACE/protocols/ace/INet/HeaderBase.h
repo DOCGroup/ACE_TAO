@@ -1,6 +1,5 @@
 /**
  * @file HeaderBase.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 
@@ -60,7 +59,6 @@ namespace ACE
           };
 
         using TNVMap = ACE_Ordered_MultiSet<NVPair>;
-
 
         /**
         * @class ACE_INet_HeaderBase

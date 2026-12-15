@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   IIOP_SSL_Transport.h
- *
+ *  @file IIOP_SSL_Transport.h
  *  @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_IIOP_SSL_TRANSPORT_H
 #define TAO_IIOP_SSL_TRANSPORT_H
@@ -53,7 +49,6 @@ namespace TAO
   class IIOP_SSL_Transport : public TAO_IIOP_Transport
   {
   public:
-    /// Constructor.
     IIOP_SSL_Transport (IIOP_SSL_Connection_Handler *handler,
                         TAO_ORB_Core *orb_core);
 

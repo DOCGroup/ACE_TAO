@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    server.cpp
+ *  @file server.cpp
  *
- *  Server that receives requests.  The server can be asked to
+ *  @brief Server that receives requests.  The server can be asked to
  *  forward new requests to another server.
  *
  *  @author Irfan Pyarali Michael Kircher
  */
-//=============================================================================
-
 
 #include "ace/Get_Opt.h"
 #include "test_i.h"

@@ -309,7 +309,6 @@ RTP_Packet::get_packet_data (char **packet, ACE_UINT16 &length)
   length = this->packet_size_;
 }
 
-
 // TAO_AV_RTP_Object
 
 int

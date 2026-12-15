@@ -1,11 +1,7 @@
-//=============================================================================
 /**
  *  @file Constraint_Visitors.h
- *
  *  @author Seth Widoff <sbw1@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_CONSTRAINT_VISITOR_H
 #define TAO_CONSTRAINT_VISITOR_H
@@ -114,7 +110,6 @@ public:
   /// Constructor.
   TAO_Constraint_Validator ();
 
-  /// Destructor.
   ~TAO_Constraint_Validator () override;
 
   /**
@@ -124,8 +119,8 @@ public:
    */
   int validate (TAO_Constraint* root);
 
-  // = Visitor Methods
-
+  /// @name Visitor methods
+  /// @{
   int visit_constraint (TAO_Unary_Constraint* constraint) override;
 
   int visit_with (TAO_Unary_Constraint* unary_with) override;
@@ -172,6 +167,7 @@ public:
   /// The property must be defined in the service type description.
   int visit_literal (TAO_Literal_Constraint* literal) override;
   int visit_property (TAO_Property_Constraint* literal) override;
+  /// @}
 
 protected:
   /// A map gleaned from the ServiceTypeStruct, which correlates
@@ -211,8 +207,8 @@ private:
  * each node of the expression tree call back to it with the
  * method designated for its type. In that method, the visitor
  * will evaluate its operands and perform the operation
- * designated by that node's type, and return the result. Note:
- * the TAO_Constraint_Evaluator assumes the tree is semantically
+ * designated by that node's type, and return the result.
+ * @note The TAO_Constraint_Evaluator assumes the tree is semantically
  * correct, that is, the validate method on
  * TAO_Constraint_Validator return true. The only possible
  * evaluation time errors are a divide by a property whose value

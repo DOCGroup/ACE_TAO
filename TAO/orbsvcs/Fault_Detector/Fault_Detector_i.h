@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    Fault_Detector_i.h
+ *  @file Fault_Detector_i.h
  *
- *  This file is part of Fault Tolerant CORBA.
+ *  @brief This file is part of Fault Tolerant CORBA.
  *  This file declares the Fault_Detector_i class.
  *  The class implements the FaultDetectors as defined
  *  in the specification.
@@ -12,8 +11,6 @@
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef FAULT_DETECTOR_I_H_
 #define FAULT_DETECTOR_I_H_
@@ -113,8 +110,6 @@ namespace TAO
      */
     static ACE_THR_FUNC_RETURN thr_func (void * arg);
 
-    ////////////////////
-    // Forbidden methods
   private:
     Fault_Detector_i () = delete;
     Fault_Detector_i (Fault_Detector_i const &) = delete;
@@ -169,7 +164,7 @@ namespace TAO
     ACE_Manual_Event sleep_;
 
     /**
-     * A boolean flag.  If true, this fault detector should leave.
+     * An atomic flag.  If true, this fault detector should leave.
      */
     int quit_requested_;
   };

@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    growth.cpp
+ *  @file growth.cpp
  *
- * Helps in measuring how the growth strategy affects the
+ * @brief Helps in measuring how the growth strategy affects the
  * performance of CDR streams.
  *
  *  @author Carlos O'Ryan
  */
-//=============================================================================
-
 
 #include "ace/Get_Opt.h"
 #include "ace/High_Res_Timer.h"

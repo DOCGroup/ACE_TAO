@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    ulonglong.h
- *
- *   Tests 64bit unsigned longs.
- *
+ *  @file ulonglong.h
+ *   @brief Tests 64bit unsigned longs.
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_ULONGLONG_H
 #define PARAM_TEST_ULONGLONG_H
@@ -18,7 +12,6 @@
 class Test_ULongLong
 {
 public:
-  /// ctor
   Test_ULongLong ();
 
   /// dtor

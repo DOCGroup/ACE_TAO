@@ -28,13 +28,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         poa->the_POAManager ();
       poa_manager->activate ();
 
-      // ****************************************************************
-
       run_test (poa.in (), 0);
 
       run_test (poa.in (), 1);
-
-      // ****************************************************************
 
       poa->destroy (true, true);
 
@@ -47,8 +43,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     }
   return 0;
 }
-
-// ****************************************************************
 
 void
 deactivate_servant (PortableServer::Servant servant)
@@ -73,8 +67,6 @@ run_test (PortableServer::POA_ptr poa,
   RtecEventChannelAdmin::EventChannel_var event_channel =
     ec_impl._this ();
 
-  // ****************************************************************
-
   // Obtain the consumer admin..
   RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin =
     event_channel->for_consumers ();
@@ -82,8 +74,6 @@ run_test (PortableServer::POA_ptr poa,
   // and the supplier admin..
   RtecEventChannelAdmin::SupplierAdmin_var supplier_admin =
     event_channel->for_suppliers ();
-
-  // ****************************************************************
 
   int iterations = 100;
 

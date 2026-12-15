@@ -1,6 +1,5 @@
 /**
- *  @file   EC_Kokyu_Dispatching.h
- *
+ *  @file EC_Kokyu_Dispatching.h
  *  @author Bryan Thrall (thrall@cs.wustl.edu)
  *
  * Based on previous work by Carlos O'Ryan (coryan@cs.wustl.edu) and
@@ -85,8 +84,6 @@ private:
   int disp_sched_scope_;
 };
 
-// ****************************************************************
-
 class TAO_RTKokyuEvent_Export TAO_EC_Kokyu_Shutdown_Command : public Kokyu::Dispatch_Command
 {
 public:
@@ -101,12 +98,9 @@ protected:
   virtual ~TAO_EC_Kokyu_Shutdown_Command () override;
 };
 
-// ****************************************************************
-
 class TAO_RTKokyuEvent_Export TAO_EC_Kokyu_Push_Command : public Kokyu::Dispatch_Command
 {
 public:
-  /// Constructor
   TAO_EC_Kokyu_Push_Command (TAO_EC_ProxyPushSupplier* proxy,
                              RtecEventComm::PushConsumer_ptr consumer,
                              RtecEventComm::EventSet& event,

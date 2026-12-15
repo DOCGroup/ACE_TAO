@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    field_ch.cpp
+ *  @file field_ch.cpp
  *
- *   Visitor for the structure fields in valuebox class.
+ *   @brief Visitor for the structure fields in valuebox class.
  *   This one generates code for access to structure members
  *   in the client header.
  *
@@ -14,7 +12,6 @@
  *
  *  @author Gary Maxey
  */
-//=============================================================================
 
 #include "valuebox.h"
 #include "valuebox_type_name.h"
@@ -57,8 +54,6 @@ be_visitor_valuebox_field_ch::visit_field (be_field *node)
 
   return 0;
 }
-
-// Visit operations on all possible data types  that a union_branch can be.
 
 int
 be_visitor_valuebox_field_ch::visit_array (be_array *node)

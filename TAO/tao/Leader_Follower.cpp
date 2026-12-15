@@ -310,6 +310,7 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
         // get a signal when the event terminates
         TAO_LF_Event_Binder event_binder (event, follower.get ());
 
+        // Scope #4: this loop handles spurious wake-ups.
         while (event->keep_waiting_i () &&
                this->leader_available ())
         { // Scope #4: this loop handles spurious wake-ups
@@ -405,7 +406,7 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
 
               return -1;
             }
-          }
+          } // End Scope #4: loop to handle spurious wakeups
         } // End Scope #4: loop to handle spurious wakeups
 
         countdown.update ();

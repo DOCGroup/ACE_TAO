@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    executor_ex_idl.h
- *
- *  Provides code generation for components in the CIAO executor IDL.
- *
+ *  @file executor_ex_idl.h
+ *  @brief Provides code generation for components in the CIAO executor IDL.
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef _BE_COMPONENT_EXECUTOR_EX_IDL_H_
 #define _BE_COMPONENT_EXECUTOR_EX_IDL_H_

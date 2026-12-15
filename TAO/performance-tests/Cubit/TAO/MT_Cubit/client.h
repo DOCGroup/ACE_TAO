@@ -1,14 +1,10 @@
-//=============================================================================
 /**
- *  @file    client.h
- *
+ *  @file client.h
  *  @author Andy Gokhale
  *  @author Brian Mendel
  *  @author Sumedh Mungee
  *  @author Sergio Flores-Gaitan and Nagarajan Surendran.
  */
-//=============================================================================
-
 
 #include "ace/Task.h"
 

@@ -1,7 +1,7 @@
 /**
- *  @file    PortableGroup_Simple_DS.idl
+ *  @file PortableGroup_Simple_DS.idl
  *
- *  The aim of this file is to provide a seperation between the actual
+ *  @brief The aim of this file is to provide a seperation between the actual
  *  PortableGroup interface and some of the data structures defined in
  *  this module. This would be apparent if you look at
  *  FT_CORBA_ORB.idl. FT_CORBA_ORB.idl can get away by just including

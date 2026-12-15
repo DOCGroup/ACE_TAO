@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    Consumer_Handler.cpp
- *
- *  Implementation of the Consumer_Handler class.
- *
+ *  @file Consumer_Handler.cpp
+ *  @brief Implementation of the Consumer_Handler class.
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "Consumer_Handler.h"
 

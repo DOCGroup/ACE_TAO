@@ -1,6 +1,5 @@
 /**
  *  @file Intrusive_List_Node.h
- *
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
 

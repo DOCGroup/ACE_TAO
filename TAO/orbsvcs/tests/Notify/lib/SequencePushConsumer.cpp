@@ -10,8 +10,6 @@ TAO_Notify_Tests_SequencePushConsumer_Traits::TAO_Notify_Tests_SequencePushConsu
 {
 }
 
-/*******************************************************************/
-
 TAO_Notify_Tests_SequencePushConsumer::TAO_Notify_Tests_SequencePushConsumer ()
 {
 }

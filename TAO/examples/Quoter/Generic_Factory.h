@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    Generic_Factory.h
- *
- *  A generic factory, customized for the use with the Quoter example.
- *
+ *  @file Generic_Factory.h
+ *  @brief A generic factory, customized for the use with the Quoter example.
  *  @author Michael Kircher (mk1@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #include "ace/Get_Opt.h"
 
@@ -33,7 +27,6 @@ public:
   /// Default constructor
   Quoter_Generic_Factory_Server ();
 
-  /// Destructor
   ~Quoter_Generic_Factory_Server ();
 
   /// Initialize the Quoter_Server state - parsing arguments and ...

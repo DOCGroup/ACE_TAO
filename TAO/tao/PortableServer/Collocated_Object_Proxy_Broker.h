@@ -1,7 +1,7 @@
 /**
- *  @file    Collocated_Object_Proxy_Broker.h
+ *  @file Collocated_Object_Proxy_Broker.h
  *
- *  This files contains the Collocated Proxy Broker implementation
+ *  @brief This files contains the Collocated Proxy Broker implementation
  *  for the CORBA Object.
  *
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>

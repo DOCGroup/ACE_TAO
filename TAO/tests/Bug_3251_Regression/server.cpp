@@ -35,7 +35,7 @@ ACE_TMAIN (int, ACE_TCHAR **argv)
     // ACE_OS::sleep (100000);
     return 0;
     }
-  else if (pid > 0)  // parent
+  else if (pid > 0)
     {
     ACE_DEBUG ((LM_INFO, ACE_TEXT ("(%P|%t) parent using ACE_Service_Config, pid=%d\n"), pid));
     ACE_Service_Config serviceConfig;

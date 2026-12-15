@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    Root_POA.h
- *
- *  Header file for CORBA's ORB type.
- *
+ *  @file Root_POA.h
+ *  @brief Header file for CORBA's ORB type.
  *  @author  Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_ROOT_POA_H
 #define TAO_ROOT_POA_H
@@ -692,7 +688,7 @@ protected:
 
   CORBA::OctetSeq id_;
 
-  /// Pointer to the object reference template adapter.
+  /// Adapter created and released through ort_adapter_factory_.
   TAO::ORT_Adapter *ort_adapter_ {};
 
   /// Pointer to the object reference template adapter factory.
@@ -711,6 +707,8 @@ protected:
   PortableServer::AdapterActivator_var adapter_activator_;
 #endif /* TAO_HAS_MINIMUM_POA == 0 !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO) */
 
+  /// The child map holds a reference on each bound POA, released as the
+  /// child is destroyed.
   using CHILDREN = ACE_Hash_Map_Manager_Ex<
         ACE_CString, TAO_Root_POA *,
         ACE_Hash<ACE_CString>,
@@ -812,7 +810,6 @@ public:
    */
   ACE_CString imr_client_adapter_name_;
 private:
-  /// Constructor.
   TAO_POA_Static_Resources ();
 
 private:
@@ -826,8 +823,6 @@ private:
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
-// ****************************************************************
 
 #if defined(_MSC_VER)
 #pragma warning(pop)

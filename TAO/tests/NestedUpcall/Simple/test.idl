@@ -1,9 +1,6 @@
 /**
- *  @file    test.idl
- *
- *  A simple test of nested upcalls.
- *
- *
+ *  @file test.idl
+ *  @brief A simple test of nested upcalls.
  *  @author Irfan Pyarali
  */
 

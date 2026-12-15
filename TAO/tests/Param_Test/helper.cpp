@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    helper.cpp
+ *  @file helper.cpp
  *
- *  Defines a helper class that can generate values for the parameters used
+ *  @brief Defines a helper class that can generate values for the parameters used
  *  for the Param_Test example
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "helper.h"
 #include "ace/OS_NS_ctype.h"

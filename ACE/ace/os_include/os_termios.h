@@ -1,8 +1,6 @@
 /**
- *  @file    os_termios.h
- *
- *  define values for termios
- *
+ *  @file os_termios.h
+ *  @brief define values for termios
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

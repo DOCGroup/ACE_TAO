@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Load_Balancing_Service.cpp
- *
+ *  @file Load_Balancing_Service.cpp
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "Load_Balancing_Service.h"
 #include "Load_Balancer_i.h"
@@ -86,7 +82,6 @@ Load_Balancing_Service::init (int argc, ACE_TCHAR* argv[])
         this->orb_manager_.root_poa()->create_POA ("persistent",
                                                    this->orb_manager_.poa_manager (),
                                                    policies);
-
 
       // Destroy policy objects
       for (CORBA::ULong i = 0;

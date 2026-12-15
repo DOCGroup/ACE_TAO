@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- * @file    Numeric_Limits.h
+ * @file Numeric_Limits.h
  *
- * Traits containing basic integer limits.  Useful for template-based
+ * @brief Traits containing basic integer limits.  Useful for template-based
  * code on platforms that lack @c std::numeric_limits<>.
  *
  * @note These traits are not meant to be a replacement for
@@ -16,7 +15,6 @@
  *
  * @author  Ossama Othman <ossama_othman at symantec dot com>
  */
-//=============================================================================
 
 #ifndef ACE_NUMERIC_LIMITS_H
 #define ACE_NUMERIC_LIMITS_H

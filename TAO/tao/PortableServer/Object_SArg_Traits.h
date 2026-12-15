@@ -1,6 +1,5 @@
 /**
- *  @file    Object_SArg_Traits.h
- *
+ *  @file Object_SArg_Traits.h
  *  @author  Ossama Othman
  */
 #ifndef TAO_OBJECT_SARG_TRAITS_H

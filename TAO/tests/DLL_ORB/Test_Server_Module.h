@@ -1,10 +1,7 @@
-//=============================================================================
 /**
  * @file Test_Server_Module.h
- *
  * @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 #ifndef TEST_SERVER_MODULE_H
 #define TEST_SERVER_MODULE_H
@@ -19,7 +16,6 @@
 
 #include "ace/Task.h"
 #include "Test_i.h"
-
 
 /**
  * @class Test_Server_Module

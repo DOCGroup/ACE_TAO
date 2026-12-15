@@ -4,9 +4,6 @@
 #include "tao/debug.h"
 #include "Sequence.h"
 
-
-/***************************************************************************/
-
 SequencePushConsumer::SequencePushConsumer (Sequence *test_client)
   : test_client_ (test_client)
 {
@@ -28,8 +25,6 @@ SequencePushConsumer::push_structured_events (
   ACE_OS::sleep (this->test_client_->consumer_delay_);
 }
 
-/***************************************************************************/
-
 SequencePushSupplier::SequencePushSupplier (
     Sequence* test_client)
   : test_client_ (test_client)
@@ -38,7 +33,6 @@ SequencePushSupplier::SequencePushSupplier (
 
 SequencePushSupplier::~SequencePushSupplier () = default;
 
-/***************************************************************************/
 Sequence::Sequence ()
   : event_count_ (15), supplier_batch_size_ (5), consumer_batch_size_ (3),
     pacing_ (2), order_policy_ (CosNotification::PriorityOrder), events_received_ (0),
@@ -312,8 +306,6 @@ Sequence::check_results ()
       return 1;
     }
 }
-
-/***************************************************************************/
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])

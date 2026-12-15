@@ -1,7 +1,7 @@
 /**
  * @file Bug_2609_Regression_Test.cpp
  *
- * Reproduces the problems reported in bug 2609:
+ * @brief Reproduces the problems reported in bug 2609:
  *   https://github.com/DOCGroup/bugzilla/issues/2609
  *
  * @author Milan Cvetkovic <milan.cvetkovic@mpathix.com>

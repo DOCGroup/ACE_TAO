@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file     UIPMC_Mcast_Transport.h
- *
+ *  @file UIPMC_Mcast_Transport.h
  *  @author Vladimir Zykov <vz@prismtech.com>
  */
-//=============================================================================
 
 #ifndef TAO_UIPMC_MCAST_TRANSPORT_H
 #define TAO_UIPMC_MCAST_TRANSPORT_H
@@ -49,11 +46,9 @@ public:
                                TAO_PG::UIPMC_Recv_Packet *,
                                ACE_SYNCH_NULL_MUTEX>;
 
-  /// Constructor.
   TAO_UIPMC_Mcast_Transport (TAO_UIPMC_Mcast_Connection_Handler *handler,
                              TAO_ORB_Core *orb_core);
 
-  /// Default destructor.
   ~TAO_UIPMC_Mcast_Transport () override;
 
   /// Look for the documentation in Transport.h.

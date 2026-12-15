@@ -1,9 +1,6 @@
 /**
- *  @file     File.idl
- *
- *   A simple File Descriptor and File System IDL interface.
- *
- *
+ *  @file File.idl
+ *   @brief A simple File Descriptor and File System IDL interface.
  *  @author  Irfan Pyarali
  */
 

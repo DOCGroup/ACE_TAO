@@ -9,14 +9,17 @@
 
 #include "ace/Profile_Timer.h"
 
+/**
+ * @class Options
+ * @brief Singleton storing Event Server configuration and run statistics.
+ */
 class Options
 {
-  // = TITLE
-  //     Option Singleton for Event Server.
 public:
   static Options *instance ();
   // Singleton access point.
 
+  /// Parse command-line arguments and set the options.
   void parse_args (int argc, ACE_TCHAR *argv[]);
   // Parse the command-line arguments and set the options.
 
@@ -48,7 +51,6 @@ public:
   void iterations (size_t n);
   size_t iterations ();
 
-  // Set/get threading flags.
   void t_flags (long flag);
   long t_flags ();
 
@@ -75,7 +77,6 @@ private:
   ~Options ();
 
   ACE_Profile_Timer itimer_;
-  // Time the process.
 
   size_t thr_count_;
   // Number of threads to spawn.

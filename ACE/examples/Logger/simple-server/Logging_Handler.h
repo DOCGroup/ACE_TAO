@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Logging_Handler.h
- *
+ *  @file Logging_Handler.h
  *  @author Doug Schmidt
  */
-//=============================================================================
 
 #ifndef _CLIENT_HANDLER_H
 #define _CLIENT_HANDLER_H
@@ -34,11 +31,11 @@ class Logging_Handler : public ACE_Event_Handler
 public:
   Logging_Handler () = default;
 
-  // = Hooks for opening and closing handlers.
+  /// Initialize the handler.
   virtual int open ();
   virtual int close ();
 
-  /// Conversion operators.
+  /// Access the connected stream.
   ACE_SOCK_Stream &peer ();
 
 protected:

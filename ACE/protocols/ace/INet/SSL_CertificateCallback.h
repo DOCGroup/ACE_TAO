@@ -1,6 +1,5 @@
 /**
  * @file SSL_CertificateCallback.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 

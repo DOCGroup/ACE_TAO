@@ -1,12 +1,8 @@
-//=========================================================================
 /**
  * @file Encoding_Converter_Factory.h
- *
- * This class can be used to create encoding converters of various types.
- *
+ * @brief This class can be used to create encoding converters of various types.
  * @author Chad Elliott <elliott_c@ociweb.com>
  */
-//=========================================================================
 
 #ifndef ACE_ENCODING_CONVERTER_FACTORY_H
 #define ACE_ENCODING_CONVERTER_FACTORY_H

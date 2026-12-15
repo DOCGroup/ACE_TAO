@@ -1,6 +1,5 @@
 /**
  *  @file IdAssignmentStrategyUser.h
- *
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 #ifndef TAO_IDASSIGNMENTSTRATEGYUSER_H

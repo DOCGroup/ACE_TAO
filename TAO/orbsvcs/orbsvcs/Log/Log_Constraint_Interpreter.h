@@ -1,11 +1,8 @@
-//=============================================================================
 /**
- *  @file   Log_Constraint_Interpreter.h
- *
+ *  @file Log_Constraint_Interpreter.h
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  *  @author D A Hanvey <d.hanvey@qub.ac.uk>
  */
-//=============================================================================
 
 #ifndef TAO_LOG_CONSTRAINT_INTERPRETER_H
 #define TAO_LOG_CONSTRAINT_INTERPRETER_H
@@ -43,7 +40,6 @@ public:
    */
   TAO_Log_Constraint_Interpreter (char const * constraints);
 
-  /// Destructor.
   ~TAO_Log_Constraint_Interpreter () override;
 
   /// Returns true if the constraint is evaluated successfully by

@@ -1,6 +1,5 @@
 /**
  * @file HTTP_Status.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 

@@ -1,5 +1,5 @@
 /// @file Bug_3332_Regression_Test.cpp
-/// This is a test to verify the node unbind/remove stability.
+/// @brief This is a test to verify the node unbind/remove stability.
 /// Originally the deletion of a node from the rb_tree would cause some nodes
 /// to be "swapped" and the node being deleted to be reused to hold data still
 /// in the rb_tree, whilst the original "still in the tree" data node would be

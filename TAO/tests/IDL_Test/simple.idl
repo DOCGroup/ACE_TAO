@@ -1,9 +1,6 @@
 /**
- *  @file    simple.idl
- *
- *  Tests of simple IDL
- *
- *
+ *  @file simple.idl
+ *  @brief Tests of simple IDL
  *  @author Andy Gokhale <gokhale@dre.vanderbilt.edu>
  */
 

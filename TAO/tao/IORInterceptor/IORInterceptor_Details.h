@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    IORInterceptor_Details.h
+ *  @file IORInterceptor_Details.h
  *
- *   This file declares a class that manages the details
+ *   @brief This file declares a class that manages the details
  *   about a registered client request interceptor.  Policies can be
  *   used when interceptors are registered, and the policy values
  *   will be processed and used to modify the values of the
@@ -11,7 +10,6 @@
  *
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_IOR_INTERCEPTOR_DETAILS_H
 #define TAO_IOR_INTERCEPTOR_DETAILS_H

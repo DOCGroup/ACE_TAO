@@ -1,12 +1,8 @@
-//=============================================================================
 /**
  * @file FT_ServerRequest_Interceptor.h
- *
- * ServerRequest_Interceptor for the FTORB
- *
+ * @brief ServerRequest_Interceptor for the FTORB
  * @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 #ifndef TAO_FT_SERVER_REQUEST_INTERCEPTOR_H
 #define TAO_FT_SERVER_REQUEST_INTERCEPTOR_H

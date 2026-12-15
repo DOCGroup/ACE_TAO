@@ -11,9 +11,8 @@ ACE_QoS_Manager::ACE_QoS_Manager ()
 
 ACE_QoS_Manager::~ACE_QoS_Manager () = default;
 
-// Adds the given session to the list of session objects joined by
-// this socket.
-
+/// Adds the given session to the list of session objects joined by
+/// this socket.
 int
 ACE_QoS_Manager::join_qos_session (ACE_QoS_Session *qos_session)
 {

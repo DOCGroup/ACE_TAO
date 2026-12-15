@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file   RT_Endpoint_Selector_Factory.h
+ *  @file RT_Endpoint_Selector_Factory.h
  *
- * Strategies for selecting profile/endpoint from an IOR for making an
+ * @brief Strategies for selecting profile/endpoint from an IOR for making an
  * invocation.
  *
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef RT_ENDPOINT_SELECTOR_FACTORY_H
 #define RT_ENDPOINT_SELECTOR_FACTORY_H
@@ -48,10 +45,8 @@ class TAO_RTCORBA_Export RT_Endpoint_Selector_Factory
   : public TAO_Endpoint_Selector_Factory
 {
 public:
-  /// Constructor.
   RT_Endpoint_Selector_Factory ();
 
-  /// Destructor.
   ~RT_Endpoint_Selector_Factory () override;
 
   TAO_Invocation_Endpoint_Selector *get_selector () override;

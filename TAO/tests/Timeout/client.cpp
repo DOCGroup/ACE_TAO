@@ -70,8 +70,8 @@ send_echo (TO_TYPE ctype, CORBA::ORB_ptr orb,
                   "==> Trapped a TIMEOUT exception (expected)\n"));
 
       // Sleep so the server can send the reply...
-      ACE_Time_Value tv (max_timeout / 1000, // max_timeout is in msec, so get seconds
-                         (max_timeout % 1000) * 1000); // and usec
+      ACE_Time_Value tv (max_timeout / 1000,
+                         (max_timeout % 1000) * 1000);
 
       // This is a non-standard TAO call that's used to give the
       // client ORB a chance to cleanup the reply that's come back

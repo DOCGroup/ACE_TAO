@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file    IOStream_Test.cpp
+ *  @file IOStream_Test.cpp
  *
- *  This is a simple test of the IOStream class that illustrates
+ *  @brief This is a simple test of the IOStream class that illustrates
  *  how to use iostream operations on almost arbitrary I/O classes.
  *
  *  @author James CE Johnson <jcej@lads.com>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/Thread.h"
@@ -260,7 +257,6 @@ client (void *arg = 0)
 
   return 0;
 }
-
 
 // Test the server's ability to receive data from the client and then
 // begin a two-way conversation.

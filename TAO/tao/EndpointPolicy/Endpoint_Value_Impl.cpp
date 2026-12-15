@@ -1,6 +1,5 @@
 /**
- *  @file     Endpoint_Value_Impl.cpp
- *
+ *  @file Endpoint_Value_Impl.cpp
  *  @author  Phil Mesnier <mesnier_p@ociweb.com>
  */
 

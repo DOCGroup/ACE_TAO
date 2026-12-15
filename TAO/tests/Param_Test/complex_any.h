@@ -1,16 +1,10 @@
-
-//=============================================================================
 /**
- *  @file     complex_any.h
- *
- *   Tests complex Anys
- *
+ *  @file complex_any.h
+ *   @brief Tests complex Anys
  *  @author  Aniruddha Gokhale
  *  @author Jeff Parsons
  *  @author Frank Buschmann
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_COMPLEX_ANY_H
 #define PARAM_TEST_COMPLEX_ANY_H
@@ -21,7 +15,6 @@
 class Test_Complex_Any
 {
 public:
-  /// ctor
   Test_Complex_Any ();
 
   /// dtor

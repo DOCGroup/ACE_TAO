@@ -1,8 +1,6 @@
 /**
- *  @file    BasicTypeTraits.cpp
- *
- *  Assign values to specialization members in BasicTypeTraits.h.
- *
+ *  @file BasicTypeTraits.cpp
+ *  @brief Assign values to specialization members in BasicTypeTraits.h.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

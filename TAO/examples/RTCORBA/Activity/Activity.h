@@ -1,15 +1,13 @@
-//=============================================================================
 /**
  *  @file Activity.h
  *
- *  An activity is a process that contains Tasks.
+ *  @brief An activity is a process that contains Tasks.
  *  Each Task is composed of certain units of Jobs.
  *  A Job can perform work that is local/remote.
  *  Each Job is identified with a name.
  *
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
 #ifndef ACTIVITY_H
 #define ACTIVITY_H
 
@@ -46,7 +44,6 @@ public:
   /// initialize the ORB et. al.
   int init (int& argc, ACE_TCHAR *argv []);
 
-
   /// Activate the tasks, jobs, poas.
   void run (int argc, ACE_TCHAR *argv[]);
 
@@ -81,7 +78,7 @@ protected:
   /// Check if we should process exit
   void check_ifexit ();
 
-  /// Create a file whose name is specified in the -Started_Flag <file_name> argument at startup.
+  /// Create a file whose name is specified in the @c -Started_Flag option argument at startup.
   /// This file flags that the Activity has finished its bootstrapping step.
   void create_started_flag_file (int argc, ACE_TCHAR *argv[]);
 

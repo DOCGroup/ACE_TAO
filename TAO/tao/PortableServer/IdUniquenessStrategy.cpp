@@ -1,5 +1,5 @@
 /**
- *  @file    IdUniquenessStrategy.cpp
+ *  @file IdUniquenessStrategy.cpp
  */
 #include "tao/PortableServer/IdUniquenessStrategy.h"
 

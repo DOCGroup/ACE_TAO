@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file   RTEventLogFactory_i.h
- *
- *  Implements the Factory for NotifyLog Objects.
- *
+ *  @file RTEventLogFactory_i.h
+ *  @brief Implements the Factory for NotifyLog Objects.
  *  @author David A. Hanvey <d.hanvey@qub.ac.uk>
  */
-//=============================================================================
 
 #ifndef TLS_RTEVENTLOGFACTORY_I_H
 #define TLS_RTEVENTLOGFACTORY_I_H
@@ -87,7 +83,7 @@ protected:
 
   PortableServer::ServantBase * create_log_servant (DsLogAdmin::LogId id) override;
 
-  /// Our object ref. after <active>ation.
+  /// Our object reference after activation.
   DsLogAdmin::LogMgr_var log_mgr_;
 
   /// The event channel used for log generated events.

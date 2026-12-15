@@ -1,8 +1,6 @@
 /**
  * @file test.idl
- *
- * "test" IDL interface for the PolicyFactory test.
- *
+ * @brief "test" IDL interface for the PolicyFactory test.
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

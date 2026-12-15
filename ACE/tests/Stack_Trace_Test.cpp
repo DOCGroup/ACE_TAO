@@ -1,5 +1,5 @@
 /// @file Stack_Trace_Test.cpp
-/// This program exercises the ACE_Stack_Trace class.
+/// @brief This program exercises the ACE_Stack_Trace class.
 ///
 /// @author Chris Cleeland <cleeland @ ociweb . com>
 

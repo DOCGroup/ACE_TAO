@@ -1,6 +1,5 @@
 /**
  * @file FTP_URL.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 

@@ -7,8 +7,6 @@ TAO_ESF_Copy_On_Write_Collection<COLLECTION,ITERATOR>::
 {
 }
 
-// ****************************************************************
-
 template<class COLLECTION, class ITERATOR, class ACE_LOCK> ACE_INLINE
 TAO_ESF_Copy_On_Write_Read_Guard<COLLECTION,ITERATOR,ACE_LOCK>::
     TAO_ESF_Copy_On_Write_Read_Guard (ACE_LOCK &m,
@@ -31,7 +29,5 @@ TAO_ESF_Copy_On_Write_Read_Guard<COLLECTION,ITERATOR,ACE_LOCK>::
       this->collection->_decr_refcnt ();
     }
 }
-
-// ****************************************************************
 
 TAO_END_VERSIONED_NAMESPACE_DECL

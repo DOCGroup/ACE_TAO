@@ -1,9 +1,7 @@
 /**
  * @file Naming_Loader.h
- *
  * @brief Loads the Naming Service dynamically from a @c svc.conf file or a
  * @c string_to_object call.
- *
  * @author Priyanka Gontla <pgontla@ece.uci.edu>
  */
 
@@ -28,7 +26,6 @@ public:
   /// Naming Server.
   TAO_Naming_Loader (TAO_Naming_Server *server = nullptr);
 
-  /// Destructor
   ~TAO_Naming_Loader () override;
 
   /// Called by the Service Configurator framework to initialize the
@@ -46,7 +43,7 @@ public:
                                    ACE_TCHAR *argv[]) override;
 
 protected:
-  /// TODO: Need to set up service configurator to initialize the naming server
+  /// @todo Set up the Service Configurator to initialize the Naming Service.
   /// Instance of the TAO_Naming_Server
   TAO_Naming_Server *naming_server_;
 

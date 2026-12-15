@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file   Naming_Context_Interface.cpp
- *
+ *  @file Naming_Context_Interface.cpp
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "orbsvcs/Naming/Naming_Context_Interface.h"
 #include "ace/ACE.h"
@@ -269,7 +266,6 @@ TAO_Naming_Context::to_name (char const *sn)
       ++len;
     }
 
-
   // Check for InvalidName i.e. Invalid stringified name
   //
   if (len == 0)
@@ -384,7 +380,6 @@ TAO_Naming_Context::to_url (char const * addr,
   /// Compute how many characters will be required for the URL
   size_t no_char =
     TAO_Naming_Context::to_url_validate_and_compute_size (addr, sn);
-
 
   // The 'corbaname:' tag is to be prepended at the starting of the
   // return parameter.

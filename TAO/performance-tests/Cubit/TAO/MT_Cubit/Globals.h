@@ -2,9 +2,9 @@
 #define GLOBALS_H
 
 /**
- *  @file    Globals.h
+ *  @file Globals.h
  *
- *  All the globally defined classes, functions, types, and macros
+ *  @brief All the globally defined classes, functions, types, and macros
  *  are centralized here.
  *
  *  @author Nagarajan Surendran <naga@cs.wustl.edu>
@@ -96,7 +96,6 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 class Globals
 {
 public:
-  /// default constructor.
   Globals ();
 
   /// parse the arguments.

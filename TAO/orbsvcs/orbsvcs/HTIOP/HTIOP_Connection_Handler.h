@@ -1,10 +1,7 @@
-// ===================================================================
 /**
- *  @file   HTIOP_Connection_Handler.h
- *
+ *  @file HTIOP_Connection_Handler.h
  *  @author Priyanka Gontla <gontla_p@ociweb.com>
  */
-// ===================================================================
 
 #ifndef HTIOP_CONNECTION_HANDLER_H
 #define HTIOP_CONNECTION_HANDLER_H
@@ -50,7 +47,6 @@ namespace TAO
       /// Constructor.
       Connection_Handler (TAO_ORB_Core *orb_core);
 
-      /// Destructor.
       ~Connection_Handler () override;
 
       /// Called by @c Strategy_Acceptor when the handler is completely

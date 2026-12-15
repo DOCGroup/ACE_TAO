@@ -1,28 +1,20 @@
-//=============================================================================
 /**
- *  @file    attribute.h
- *
- *  Visitor for the Attribute class.
- *
+ *  @file attribute.h
+ *  @brief Visitor for the Attribute class.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_ATTRIBUTE_ATTRIBUTE_H
 #define _BE_VISITOR_ATTRIBUTE_ATTRIBUTE_H
 
 #include <string>
 
-// ************************************************************
 // Attribute visitor
-// ************************************************************
 
 /**
  * @class be_visitor_attribute
  *
- * @brief be_visitor_attribute
- *
- * This is a concrete visitor to generate code for attributes. We have one
+ * @brief This is a concrete visitor to generate code for attributes. We have one
  * class for mapping into the client and server.
  */
 class be_visitor_attribute : public be_visitor_decl

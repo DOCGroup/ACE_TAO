@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file   CEC_SupplierAdmin.h
- *
+ *  @file CEC_SupplierAdmin.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
- * More details can be found in:
+ * @brief More details can be found in:
  *
  * http://doc.ece.uci.edu/~coryan/EC/
  */
-//=============================================================================
 
 #ifndef TAO_CEC_SUPPLIERADMIN_H
 #define TAO_CEC_SUPPLIERADMIN_H
@@ -53,7 +50,6 @@ public:
   /// constructor...
   TAO_CEC_SupplierAdmin (TAO_CEC_EventChannel* event_channel);
 
-  /// destructor...
   ~TAO_CEC_SupplierAdmin () override = default;
 
   TAO_CEC_SupplierAdmin (TAO_CEC_SupplierAdmin const &) = delete;

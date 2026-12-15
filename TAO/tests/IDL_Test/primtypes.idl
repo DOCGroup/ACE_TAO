@@ -1,9 +1,6 @@
 /**
- *  @file    primtypes.idl
- *
- *  Tests of primitive types in IDL
- *
- *
+ *  @file primtypes.idl
+ *  @brief Tests of primitive types in IDL
  *  @author Andy Gokhale <gokhale@dre.vanderbilt.edu>
  */
 

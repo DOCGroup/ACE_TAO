@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    attribute.h
- *
- *  Visitors for generation of code for Attribute
- *
+ *  @file attribute.h
+ *  @brief Visitors for generation of code for Attribute
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "be_array.h"
 #include "be_component.h"

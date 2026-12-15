@@ -1,28 +1,21 @@
-
-//=============================================================================
 /**
- *  @file    ami_handler_reply_stub_operation_cs.h
+ *  @file ami_handler_reply_stub_operation_cs.h
  *
- *  Visitor for generating code skelton code for IDL operations
+ *  @brief Visitor for generating code skelton code for IDL operations
  *  of AMI Reply Handlers.
  *
  *  @author Michael Kircher
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_OPERATION_OPERATION_AMI_HANDLER_REPLY_STUB_OPERATION_CS_H_
 #define _BE_VISITOR_OPERATION_OPERATION_AMI_HANDLER_REPLY_STUB_OPERATION_CS_H_
 
-// ************************************************************
 // Operation visitor for client stubs
-// ************************************************************
 
 /**
  * @class be_visitor_operation_ami_handler_reply_stub_operation_cs
  *
- * @brief be_visitor_operation_ami_handler_operation_cs
- *
- * Visitor for generating code skelton code for IDL operations
+ * @brief Visitor for generating code skelton code for IDL operations
  * of AMI Reply Handlers.
  */
 class be_visitor_operation_ami_handler_reply_stub_operation_cs : public be_visitor_operation

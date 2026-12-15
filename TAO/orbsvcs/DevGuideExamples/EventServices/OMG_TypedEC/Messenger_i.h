@@ -19,7 +19,6 @@
 class  Messenger_i : public virtual POA_Messenger
 {
 public:
-  //Constructor
   Messenger_i (CORBA::ORB_ptr orb,
                CosEventChannelAdmin::ProxyPushSupplier_ptr supplier,
                int event_limit);

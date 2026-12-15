@@ -1,21 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    objref_struct.cpp
- *
- *  test structures containing object references.
- *
+ *  @file objref_struct.cpp
+ *  @brief test structures containing object references.
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "helper.h"
 #include "objref_struct.h"
 
-// ************************************************************************
 //               Test_Objref_Struct
-// ************************************************************************
 
 Test_Objref_Struct::Test_Objref_Struct ()
   : opname_ (CORBA::string_dup ("test_objref_struct")),

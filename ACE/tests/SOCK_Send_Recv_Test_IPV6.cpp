@@ -1,5 +1,5 @@
 /**
- * @file  SOCK_Send_Recv_Test_IPV6.cpp
+ * @file SOCK_Send_Recv_Test_IPV6.cpp
  *
  * @brief This is a test of the @c ACE_SOCK's various send and receive
  * methods.

@@ -1,15 +1,12 @@
-//=============================================================================
 /**
- *  @file    ior_corbaname_client_i.h
+ *  @file ior_corbaname_client_i.h
  *
- *  This class implements a simple client which sends a corbaname:
+ *  @brief This class implements a simple client which sends a corbaname:
  *  style url to the server and gets a response from the
  *  server to indicate that the server has received the request.
  *
  *  @author Priyanka Gontla <pgontla@ece.uci.edu>
  */
-//=============================================================================
-
 
 #if !defined (IOR_CORBANAME_CLIENT_I_H)
 #define IOR_CORBANAME_CLIENT_I_H

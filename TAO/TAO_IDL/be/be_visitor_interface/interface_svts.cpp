@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    interface_svts.cpp
+ *  @file interface_svts.cpp
  *
- *  Visitor generating code for Interfaces in the
+ *  @brief Visitor generating code for Interfaces in the
  *  CIAO template servant source file.
  *
  *  @author Marcel Smit
  */
-//=============================================================================
 
 #include "interface.h"
 

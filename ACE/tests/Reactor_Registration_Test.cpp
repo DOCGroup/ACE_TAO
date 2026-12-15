@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    Reactor_Registration_Test.cpp
- *
- *  This is a test of registering handlers with the Reactor.
- *
+ *  @file Reactor_Registration_Test.cpp
+ *  @brief This is a test of registering handlers with the Reactor.
  *  @author Irfan Pyarali <irfan@oomworks.com>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "ace/Pipe.h"

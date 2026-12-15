@@ -25,12 +25,14 @@ public:
   ///Destructor
   ~Big_Reply_i () override;
 
-  // = The skeleton methods
+  /// @name Skeleton methods
+  /// @{
   Test::Octet_Seq *get_big_reply () override;
 
   void ping () override;
 
   void shutdown () override;
+  /// @}
 
 private:
   /// Our local ORB ptr

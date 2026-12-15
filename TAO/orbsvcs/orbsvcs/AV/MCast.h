@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   MCast.h
- *
+ *  @file MCast.h
  *  @author Nagarajan Surendran <naga@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_AV_MCAST_H
 #define TAO_AV_MCAST_H

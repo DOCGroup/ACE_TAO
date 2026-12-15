@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    XMLFilterImpl.h
- *
+ *  @file XMLFilterImpl.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
-//=============================================================================
 #ifndef ACEXML_XMLFILTERIMPL_H
 #define ACEXML_XMLFILTERIMPL_H
 #include /**/ "ace/pre.h"
@@ -237,6 +234,7 @@ public:
    */
   virtual void warning (ACEXML_SAXParseException &exception);
 protected:
+  /// Configure the parent reader to send events through this filter.
   int setupParser ();
   // Set up the event handlers of parent parser to this.
   // Returns -1 if no valid parent is set.

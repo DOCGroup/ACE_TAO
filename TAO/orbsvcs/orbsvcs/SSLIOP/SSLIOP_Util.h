@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    SSLIOP_Util.h
- *
- *  Utility class used by the SSLIOP pluggable protocol.
- *
+ *  @file SSLIOP_Util.h
+ *  @brief Utility class used by the SSLIOP pluggable protocol.
  *  @author  Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_SSLIOP_UTIL_H
 #define TAO_SSLIOP_UTIL_H

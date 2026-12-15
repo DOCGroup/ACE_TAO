@@ -112,9 +112,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       server_obj->test_request ("first secure callback to client");
 
-      //
-      // Repeat the callback test.
-      //
       server_obj->set_client (client_ref.in ());
       server_obj->test_request ("second secure callback to client");
 

@@ -1,12 +1,9 @@
-
-//=============================================================================
 /**
- *  @file    trap.cpp
+ *  @file trap.cpp
  *
- *  Sample application demonstrating synchronous Snmp::trap API
+ *  @brief Sample application demonstrating synchronous Snmp::trap API
  *  to send to an SNMP Version 1 trap listener app.
  */
-//=============================================================================
 
 /*===================================================================
   Copyright (c) 1996
@@ -54,7 +51,6 @@ private:
   UdpTarget target_;
   int valid_;
 };
-
 
 // main entry point
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])

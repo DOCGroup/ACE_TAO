@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    UTF16_BOM_Factory.h
- *
- *  Loader for an instance of the UTF16_BOM_Translator.
- *
+ *  @file UTF16_BOM_Factory.h
+ *  @brief Loader for an instance of the UTF16_BOM_Translator.
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef UTF16_BOM_FACTORY_H
 #define UTF16_BOM_FACTORY_H

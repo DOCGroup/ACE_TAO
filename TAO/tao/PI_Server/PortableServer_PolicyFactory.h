@@ -1,6 +1,5 @@
 /**
  * @file PortableServer_PolicyFactory.h
- *
  * @author Irfan Pyarali <irfan@oomworks.com>
  */
 

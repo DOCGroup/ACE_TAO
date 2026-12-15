@@ -1,12 +1,7 @@
-//=============================================================================
 /**
- *  @file    DynAnyFactory.h
- *
+ *  @file DynAnyFactory.h
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
-//=============================================================================
-
-
 #ifndef TAO_DYNANYFACTORY_H
 #define TAO_DYNANYFACTORY_H
 #include /**/ "ace/pre.h"
@@ -37,7 +32,6 @@ class TAO_DynamicAny_Export TAO_DynAnyFactory
     public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
   TAO_DynAnyFactory () = default;
 
   // = The DynamicAnyFactory methods.

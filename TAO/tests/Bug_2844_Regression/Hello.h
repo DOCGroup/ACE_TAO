@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    Hello.h
- *
- *  Header file for recursive type Any insertion and extraction test.
- *
+ *  @file Hello.h
+ *  @brief Header file for recursive type Any insertion and extraction test.
  *  @author Ossama Othman
  */
-//=============================================================================
-
 
 #ifndef HELLO_H
 #define HELLO_H

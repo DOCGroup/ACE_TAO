@@ -1,16 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    test_udp_proactor.cpp
+ *  @file test_udp_proactor.cpp
  *
- *  This program illustrates how the @c ACE_Proactor can be used to
+ *  @brief This program illustrates how the @c ACE_Proactor can be used to
  *  implement an application that does asynchronous operations using
  *  datagrams.
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu> and Roger Tragin <r.tragin@computer.org>
  */
-//=============================================================================
-
 
 #include "ace/OS_NS_string.h"
 #include "ace/OS_main.h"

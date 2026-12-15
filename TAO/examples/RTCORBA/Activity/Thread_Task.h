@@ -1,12 +1,8 @@
-//=============================================================================
 /**
  *  @file Thread_Task.h
- *
- *  A periodic task implementation that uses sleep.
- *
+ *  @brief A periodic task implementation that uses sleep.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
 #ifndef THREAD_TASK_H
 #define THREAD_TASK_H
 

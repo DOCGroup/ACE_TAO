@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    Random_File.h
+ *  @file Random_File.h
  *
- *  This class implements a a random-access file containing
+ *  @brief This class implements a a random-access file containing
  *  fixed-size blocks.
  *
  *  @author Jonathan Pollack <pollack_j@ociweb.com>
  */
-//=============================================================================
 
 #ifndef RANDOM_FILE_H
 #define RANDOM_FILE_H

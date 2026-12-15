@@ -1,19 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    structure_cs.cpp
- *
- *  Visitor generating code for Structures in the client stubs file.
- *
+ *  @file structure_cs.cpp
+ *  @brief Visitor generating code for Structures in the client stubs file.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "structure.h"
 
-// ***************************************************************************
 // For client stubs.
-// ***************************************************************************
 
 be_visitor_structure_cs::be_visitor_structure_cs (be_visitor_context *ctx)
   : be_visitor_structure (ctx)

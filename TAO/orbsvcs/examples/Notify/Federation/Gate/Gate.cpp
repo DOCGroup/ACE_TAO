@@ -67,9 +67,7 @@ init (ConsumerAdmin_ptr consumer_admin,
   consumer_->connect_structured_push_supplier (
     StructuredPushSupplier::_nil ());
 
-
   // Register as consumer.
-  //
   StructuredPushConsumer_var ref (_this ()); // Activate on default POA.
 
   ProxySupplier_var ps (
@@ -80,9 +78,7 @@ init (ConsumerAdmin_ptr consumer_admin,
 
   supplier_->connect_structured_push_consumer (ref.in ());
 
-
   // Create tracker thread.
-  //
   thread_mgr_.spawn (tracker_thunk, this);
 }
 
@@ -183,8 +179,6 @@ push_structured_event (StructuredEvent const& e)
 
       if (ttl <= 1)
       {
-        //ACE_DEBUG ((LM_DEBUG,
-        //            "DROPPED\n"));
         return;
       }
 

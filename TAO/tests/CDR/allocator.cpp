@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    allocator.cpp
+ *  @file allocator.cpp
  *
- * Compares the performance of a TSS allocator, with no locks, to
+ * @brief Compares the performance of a TSS allocator, with no locks, to
  * the global allocator (with locks) even in the abscence of
  * contention.
  * The idea behind this test is to measure the predictability of
@@ -12,8 +10,6 @@
  *
  *  @author Carlos O'Ryan
  */
-//=============================================================================
-
 
 #include "tao/ORB_Core.h"
 #include "tao/ORB.h"

@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    component_ami_rh_exh.cpp
- *
- *  Visitor generating code for AMI4CCM reply handler impl headers.
- *
+ *  @file component_ami_rh_exh.cpp
+ *  @brief Visitor generating code for AMI4CCM reply handler impl headers.
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "component.h"
 

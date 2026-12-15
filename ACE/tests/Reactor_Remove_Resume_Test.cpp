@@ -1,7 +1,7 @@
 /**
- * @file  Reactor_Remove_Resume_Test.cpp
+ * @file Reactor_Remove_Resume_Test.cpp
  *
- * This test verifies that ACE reactors only remove or resume the event
+ * @brief This test verifies that ACE reactors only remove or resume the event
  * handler used during an upcall, not another with same handle value.
  * There is are least one case where the event handler can change
  * during an upcall.  The event handler could be removed by another
@@ -23,8 +23,6 @@
 #include <functional>
 
 int overall_result = 0;
-
-// ------------------------------------------------------------
 
 class Bogus_Handler : public ACE_Event_Handler
 {
@@ -101,8 +99,6 @@ Bogus_Handler::resume_handler ()
   // We don't want the reactor to resume this event handler.
   return ACE_APPLICATION_RESUMES_HANDLER;
 }
-
-// ------------------------------------------------------------
 
 class Bad_Handler : public ACE_Event_Handler
 {
@@ -243,7 +239,6 @@ Bad_Handler::handle_input_result () const
      : -1);
 }
 
-// ------------------------------------------------------------
 int
 register_handler (ACE_Reactor * reactor,
                   ACE_HANDLE read_handle,
@@ -267,8 +262,6 @@ register_handler (ACE_Reactor * reactor,
 
   return 0;
 }
-
-// ------------------------------------------------------------
 
 int
 send_data (ACE_HANDLE write_handle)
@@ -301,8 +294,6 @@ send_data (ACE_HANDLE write_handle)
 
   return 0;
 }
-
-// ------------------------------------------------------------
 
 int
 handle_events (ACE_Reactor & reactor,
@@ -346,8 +337,6 @@ handle_events (ACE_Reactor & reactor,
   return -1;
 }
 
-// ------------------------------------------------------------
-
 using reactor_factory_type = std::unique_ptr<ACE_Reactor_Impl> (*)();
 
 std::unique_ptr<ACE_Reactor_Impl>
@@ -359,7 +348,6 @@ tp_reactor_factory ()
   return std::unique_ptr<ACE_Reactor_Impl> (new ACE_TP_Reactor);
 }
 
-// ------------------------------------------------------------
 /**
  * @struct Caller
  *
@@ -426,8 +414,6 @@ struct Run_Test
       }
   }
 };
-
-// ------------------------------------------------------------
 
 int
 run_main (int, ACE_TCHAR *[])

@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file   CEC_Reactive_SupplierControl.h
- *
+ *  @file CEC_Reactive_SupplierControl.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
- * More details can be found in:
+ * @brief More details can be found in:
  *
  * http://doc.ece.uci.edu/~coryan/EC/
  */
-//=============================================================================
 
 #ifndef TAO_CEC_REACTIVE_SUPPLIERCONTROL_H
 #define TAO_CEC_REACTIVE_SUPPLIERCONTROL_H
@@ -171,8 +168,6 @@ private:
 #endif /* TAO_HAS_CORBA_MESSAGING */
 };
 
-// ****************************************************************
-
 class TAO_CEC_Ping_Push_Supplier : public TAO_ESF_Worker<TAO_CEC_ProxyPushConsumer>
 {
 public:
@@ -188,8 +183,6 @@ public:
 private:
   TAO_CEC_SupplierControl *control_;
 };
-
-// ****************************************************************
 
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
 class TAO_CEC_Ping_Typed_Push_Supplier : public TAO_ESF_Worker<TAO_CEC_TypedProxyPushConsumer>
@@ -209,8 +202,6 @@ private:
   TAO_CEC_SupplierControl *control_;
 };
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
-
-// ****************************************************************
 
 class TAO_CEC_Ping_Pull_Supplier : public TAO_ESF_Worker<TAO_CEC_ProxyPullConsumer>
 {

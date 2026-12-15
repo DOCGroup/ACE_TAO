@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Scheduler.cpp
- *
+ *  @file Scheduler.cpp
  *  @author David Levine
  */
-//=============================================================================
-
 
 #include "orbsvcs/Log_Macros.h"
 #include "ace/Sched_Params.h"
@@ -120,8 +116,6 @@ ACE_Scheduler::~ACE_Scheduler ()
 }
 
 
-// ************************************************************
-
 ACE_Scheduler::status_t
 ACE_Scheduler::get_rt_info (Object_Name name,
                         RT_Info* &rtinfo)
@@ -234,6 +228,7 @@ void ACE_Scheduler::export_to_file (RT_Info& info, FILE* file)
 
 }
 
+/// Provides the thread priority and queue type for the given priority level.
 int
 ACE_Scheduler::dispatch_configuration (Preemption_Priority const & p_priority,
                                        OS_Thread_Priority & priority,

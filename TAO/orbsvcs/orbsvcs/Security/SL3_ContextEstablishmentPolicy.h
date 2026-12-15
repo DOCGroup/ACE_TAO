@@ -1,11 +1,7 @@
-//=============================================================================
 /**
  * @file SL3_ContextEstablishmentPolicy.h
- *
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_SL3_CONTEXT_ESTABLISHMENT_POLICY_H
 #define TAO_SL3_CONTEXT_ESTABLISHMENT_POLICY_H
@@ -72,7 +68,6 @@ namespace TAO
       /// @}
 
     protected:
-      /// Destructor
       /**
        * Protected destructor to enforce proper memory management
        * through the reference counting mechanism.

@@ -1,10 +1,7 @@
-//==========================================================================
 /**
- *  @file    Condition_Attributes.h
- *
+ *  @file Condition_Attributes.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//==========================================================================
 
 #ifndef ACE_CONDITION_ATTRIBUTES_H
 #define ACE_CONDITION_ATTRIBUTES_H
@@ -26,7 +23,6 @@ public:
   /// Constructor
   ACE_Condition_Attributes (int type = ACE_DEFAULT_SYNCH_TYPE);
 
-  /// Destructor
   ~ACE_Condition_Attributes ();
 
   /// Accessor for retrieving the current attributes
@@ -50,7 +46,6 @@ public:
     : ACE_Condition_Attributes (type)
   {}
 
-  /// Destructor
   ~ACE_Condition_Attributes_T () = default;
 
 private:
@@ -68,7 +63,6 @@ public:
   /// Constructor
   ACE_Condition_Attributes_T (int type = ACE_DEFAULT_SYNCH_TYPE);
 
-  /// Destructor
   ~ACE_Condition_Attributes_T () = default;
 
 private:

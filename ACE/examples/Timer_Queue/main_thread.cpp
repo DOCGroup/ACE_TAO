@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    main_thread.cpp
+ *  @file main_thread.cpp
  *
- *    Implements an threaded timer queue.
+ *    @brief Implements an threaded timer queue.
  *    This code exercises the Timer_Queue_Test_Driver class using
  *    threads.
  *
  *  @author Douglas Schmidt      <d.schmidt@vanderbilt.edu> && Sergio Flores-Gaitan <sergio@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "ace/OS_main.h"
 #include "Driver.h"

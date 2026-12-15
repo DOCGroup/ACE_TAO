@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    Consumer_Handler.h
- *
- *  Definition of the Callback_Qouter Consumer Client class, Consumer_Handler.
- *
+ *  @file Consumer_Handler.h
+ *  @brief Definition of the Callback_Qouter Consumer Client class, Consumer_Handler.
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef CONSUMER_HANDLER_H
 #define CONSUMER_HANDLER_H
@@ -41,7 +37,6 @@ class Consumer_Signal_Handler;
 class Consumer_Handler
 {
 public:
-  /// Constructor.
   Consumer_Handler ();
 
   /// Destructor.

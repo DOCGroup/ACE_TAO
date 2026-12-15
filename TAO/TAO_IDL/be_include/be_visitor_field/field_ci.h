@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    field_ci.h
+ *  @file field_ci.h
  *
- *  Concrete visitor for the base "BE_Field" node
+ *  @brief Concrete visitor for the base "BE_Field" node
  *  This generates code for structure members in the client inline.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_FIELD_CI_H_
 #define _BE_VISITOR_FIELD_CI_H_
@@ -15,9 +13,7 @@
 /**
  * @class be_visitor_field_ci
  *
- * @brief be_visitor_field_ci
- *
- * This is a concrete visitor for the be_field node for the client inline
+ * @brief This is a concrete visitor for the be_field node for the client inline
  * file
  */
 class be_visitor_field_ci : public be_visitor_decl

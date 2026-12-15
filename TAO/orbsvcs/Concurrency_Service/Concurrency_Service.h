@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Concurrency_Service.h
+ *  @file Concurrency_Service.h
  *
- *    This class implements a subset of the functionality of the
+ *    @brief This class implements a subset of the functionality of the
  *    CORBA Concurrency Service.
  *
  *  @author Torben Worm <tworm@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef _CONCURRENCY_SERVICE_H
 #define _CONCURRENCY_SERVICE_H

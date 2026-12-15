@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    client.cpp
+ *  @file client.cpp
  *
- *   This implements a simple CORBA client for the
+ *   @brief This implements a simple CORBA client for the
  *   CosNaming::NamingContextExt example
  *
  *  @author  Priyanka Gontla <pgontla@ece.uci.edu>
  */
-//=============================================================================
-
 
 #include "ncontextext_client_i.h"
 

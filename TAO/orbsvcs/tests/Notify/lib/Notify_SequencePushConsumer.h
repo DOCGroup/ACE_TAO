@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file   Notify_SequencePushConsumer.h
+ *  @file Notify_SequencePushConsumer.h
  *
- * This is a utility class is to be used by clients of the Notification
+ * @brief This is a utility class is to be used by clients of the Notification
  * Service to implement the servant for CosNotifyComm::SequencePushConsumer
  *
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef NOTIFY_SEQUENCEPUSHCONSUMER_H
 #define NOTIFY_SEQUENCEPUSHCONSUMER_H

@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    union_member_ci.cpp
+ *  @file union_member_ci.cpp
  *
- *   Visitor for the Valuebox class.
+ *   @brief Visitor for the Valuebox class.
  *   This one generates code for accessor and modifier functions of
  *   for valuebox union members.
  *
  *  @author Gary Maxey
  */
-//=============================================================================
 
 #include "valuebox.h"
 #include "valuebox_type_name.h"
@@ -53,8 +50,6 @@ be_visitor_valuebox_union_member_ci::visit_union_member (be_union_branch *node)
 
   return 0;
 }
-
-// Visit operations on all possible data types that a union member can be
 
 int
 be_visitor_valuebox_union_member_ci::visit_array (be_array *node)

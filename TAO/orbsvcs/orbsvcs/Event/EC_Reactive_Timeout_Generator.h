@@ -1,6 +1,5 @@
 /**
- *  @file   EC_Reactive_Timeout_Generator.h
- *
+ *  @file EC_Reactive_Timeout_Generator.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -35,8 +34,7 @@ class TAO_RTEvent_Serv_Export TAO_EC_Reactive_Timeout_Generator
   : public TAO_EC_Timeout_Generator
 {
 public:
-  /// Constructor.
-  /// If <reactor> is 0 then we use the reactor in the ORB singleton.
+  /// If @a reactor is 0 then we use the reactor in the ORB singleton.
   TAO_EC_Reactive_Timeout_Generator (ACE_Reactor *reactor = nullptr);
 
   /// destructor
