@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/AV/AV_Core.h"
 #include "orbsvcs/AV/FlowSpec_Entry.h"
@@ -554,7 +555,7 @@ TAO_AV_Core::get_flow_spec_entry (TAO_AV_FlowSpecSet &flow_spec_set,
        begin != end;
        ++begin)
     {
-      if (ACE_OS::strcmp ((*begin)->flowname (),flowname) == 0)
+      if (std::strcmp ((*begin)->flowname (),flowname) == 0)
         return (*begin);
     }
   return 0;
@@ -572,7 +573,7 @@ TAO_AV_Core::get_acceptor (char const *flowname)
 
       for (;acceptor != end; ++acceptor)
         {
-          if (ACE_OS::strcmp ((*acceptor)->flowname (),flowname) == 0)
+          if (std::strcmp ((*acceptor)->flowname (),flowname) == 0)
             return *acceptor;
         }
     }
@@ -595,7 +596,7 @@ TAO_AV_Core::remove_acceptor (char const *flowname)
 
       for (;acceptor != end; ++acceptor)
         {
-          if (ACE_OS::strcmp ((*acceptor)->flowname (),flowname) == 0)
+          if (std::strcmp ((*acceptor)->flowname (),flowname) == 0)
             {
               this->acceptor_registry_->close (*acceptor);
               return 0;
@@ -619,7 +620,7 @@ TAO_AV_Core::get_connector (char const *flowname)
 
   for (;connector != end; ++connector)
     {
-      if (ACE_OS::strcmp ((*connector)->flowname (),flowname) == 0)
+      if (std::strcmp ((*connector)->flowname (),flowname) == 0)
         return *connector;
     }
   return 0;
@@ -635,7 +636,7 @@ TAO_AV_Core::remove_connector (char const *flowname)
 
   for (;connector != end; ++connector)
     {
-      if (ACE_OS::strcmp ((*connector)->flowname (),flowname) == 0)
+      if (std::strcmp ((*connector)->flowname (),flowname) == 0)
         {
           this->connector_registry_->close (*connector);
           return 0;

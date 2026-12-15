@@ -1,4 +1,5 @@
 #include "tao/CodecFactory/CodecFactory.h"
+#include <cstring>
 #include "tao/Codeset/Codeset.h"
 #include "testC.h"
 #include "ace/OS_NS_string.h"
@@ -58,7 +59,7 @@ verify_data (Foo::Bar *original, Foo::Bar const *extracted)
   if (original->A != extracted->A
       || original->B != extracted->B
       || original->C != extracted->C
-      || (ACE_OS::strcmp (original->D, extracted->D) != 0)
+      || (std::strcmp (original->D, extracted->D) != 0)
       || (ACE_OS::strcmp (original->E, extracted->E) != 0))
     return -1;
 

@@ -1,4 +1,5 @@
 #include "ace/OS_NS_stdio.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_ctype.h"
 #include "ace/Process.h"
@@ -124,7 +125,7 @@ HTTP_Response::error_response (int status_code, char const *log_message)
                      log_message);
 
   if (this->request_.version () == 0
-      || ACE_OS::strcmp ("HTTP/0.9", this->request_.version ()) == 0)
+      || std::strcmp ("HTTP/0.9", this->request_.version ()) == 0)
     buf = buf2;
   else
     {
@@ -321,7 +322,7 @@ HTTP_Response::build_headers ()
   // then do not include content-* headers.
 
   if (this->request_.version () == 0
-      || ACE_OS::strcmp ("HTTP/0.9", this->request_.version ()) == 0)
+      || std::strcmp ("HTTP/0.9", this->request_.version ()) == 0)
     {
       HTTP_HEADER = EMPTY_HEADER;
       HTTP_HEADER_LENGTH = 0;

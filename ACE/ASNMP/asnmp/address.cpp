@@ -24,6 +24,7 @@
   =====================================================================*/
 
 #include "asnmp/address.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_arpa_inet.h"
 #include "ace/OS_NS_netdb.h"
@@ -72,7 +73,7 @@ unsigned char& Address::operator[]( const int position)
 // overloaded equivlence operator, are two addresses equal?
 bool operator==( Address const &lhs, Address const &rhs)
 {
-  if ( ACE_OS::strcmp( (char const*) lhs, (char const*)rhs)==0)
+  if ( std::strcmp( (char const*) lhs, (char const*)rhs)==0)
     return true;
   else
     return false;
@@ -90,7 +91,7 @@ bool operator!=( Address const &lhs, Address const &rhs)
 // overloaded > operator, is a1 > a2
 bool operator>( Address const &lhs, Address const &rhs)
 {
-  if (ACE_OS::strcmp( (char const*) lhs, (char const*)rhs)>0)
+  if (std::strcmp( (char const*) lhs, (char const*)rhs)>0)
     return true;
   else
     return false;
@@ -119,7 +120,7 @@ bool operator<=( Address const &lhs,Address const &rhs)
 // overloaded < operator, is a1 < a2
 bool operator<( Address const &lhs, Address const &rhs)
 {
-  if (ACE_OS::strcmp( (char const*) lhs, (char const*)rhs)<0)
+  if (std::strcmp( (char const*) lhs, (char const*)rhs)<0)
     return true;
   else
     return false;
@@ -131,7 +132,7 @@ bool operator==( Address const &lhs,char const *rhs)
 {
   if (!rhs && !lhs.valid())
     return true;
-  if (ACE_OS::strcmp( (char const *) lhs, rhs)== 0)
+  if (std::strcmp( (char const *) lhs, rhs)== 0)
     return true;
   else
     return false;
@@ -150,7 +151,7 @@ bool operator>( Address const &lhs,char const *rhs)
 {
   if (!rhs)
     return lhs.valid();  // if lhs valid then > 0, else invalid !> 0
-  if (ACE_OS::strcmp( (char const *) lhs, rhs)> 0)
+  if (std::strcmp( (char const *) lhs, rhs)> 0)
     return true;
   else
     return false;
@@ -162,7 +163,7 @@ bool operator>=( Address const &lhs,char const *rhs)
 {
   if (!rhs)
     return true; // always >= 0
-  if (ACE_OS::strcmp( (char const *) lhs, rhs)>= 0)
+  if (std::strcmp( (char const *) lhs, rhs)>= 0)
     return true;
   else
     return false;
@@ -174,7 +175,7 @@ bool operator<( Address const &lhs,char const *rhs)
 {
   if (!rhs)
     return false; // always >= 0
-  if (ACE_OS::strcmp( (char const *) lhs, rhs)< 0)
+  if (std::strcmp( (char const *) lhs, rhs)< 0)
     return true;
   else
     return false;
@@ -186,7 +187,7 @@ bool operator<=( Address const &lhs,char const *rhs)
 {
   if (!rhs)
     return !lhs.valid(); // invalid == 0, else valid > 0
-  if (ACE_OS::strcmp( (char const *) lhs, rhs) <= 0)
+  if (std::strcmp( (char const *) lhs, rhs) <= 0)
     return true;
   else
     return false;

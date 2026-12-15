@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/LoadBalancing/LB_LoadManager.h"
 #include "orbsvcs/LoadBalancing/LB_MemberLocator.h"
 #include "orbsvcs/LoadBalancing/LB_LoadAlert_Handler.h"
@@ -959,7 +960,7 @@ TAO_LB_LoadManager::make_strategy (CosLoadBalancing::StrategyInfo const * info)
    * @todo We need a strategy factory.  This is just too messy.
    */
 
-  if (ACE_OS::strcmp (info->name.in (), "RoundRobin") == 0)
+  if (std::strcmp (info->name.in (), "RoundRobin") == 0)
     {
       {
         ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
@@ -984,7 +985,7 @@ TAO_LB_LoadManager::make_strategy (CosLoadBalancing::StrategyInfo const * info)
       return CosLoadBalancing::Strategy::_duplicate (this->round_robin_.in ());
     }
 
-  else if (ACE_OS::strcmp (info->name.in (), "Random") == 0)
+  else if (std::strcmp (info->name.in (), "Random") == 0)
     {
       {
         ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
@@ -1009,7 +1010,7 @@ TAO_LB_LoadManager::make_strategy (CosLoadBalancing::StrategyInfo const * info)
       return CosLoadBalancing::Strategy::_duplicate (this->random_.in ());
     }
 
-  else if (ACE_OS::strcmp (info->name.in (), "LeastLoaded") == 0)
+  else if (std::strcmp (info->name.in (), "LeastLoaded") == 0)
     {
       // If no LeastLoaded properties have been set, just use the
       // default/cached LeastLoaded instance.  Otherwise create and
@@ -1055,7 +1056,7 @@ TAO_LB_LoadManager::make_strategy (CosLoadBalancing::StrategyInfo const * info)
           return ll_servant->_this ();
         }
     }
-  else if (ACE_OS::strcmp (info->name.in (), "LoadMinimum") == 0)
+  else if (std::strcmp (info->name.in (), "LoadMinimum") == 0)
     {
       if (info->props.length () == 0)
         {
@@ -1096,7 +1097,7 @@ TAO_LB_LoadManager::make_strategy (CosLoadBalancing::StrategyInfo const * info)
           return lm_servant->_this ();
         }
     }
-  else if (ACE_OS::strcmp (info->name.in (), "LoadAverage") == 0)
+  else if (std::strcmp (info->name.in (), "LoadAverage") == 0)
     {
       if (info->props.length () == 0)
         {

@@ -1,5 +1,6 @@
 // We need this to get the status of ACE_NTRACE...
 #include "ace/config-all.h"
+#include <cstring>
 
 // Turn off tracing for the duration of this file.
 #if defined (ACE_NTRACE)
@@ -650,11 +651,11 @@ ACE_Log_Msg::ACE_Log_Msg ()
   if (timestamp != nullptr)
     {
       // If variable is set or is set to date tag so we print date and time.
-      if (ACE_OS::strcmp (timestamp, "TIME") == 0)
+      if (std::strcmp (timestamp, "TIME") == 0)
         {
           this->timestamp_ = 1;
         }
-      else if (ACE_OS::strcmp (timestamp, "DATE") == 0)
+      else if (std::strcmp (timestamp, "DATE") == 0)
         {
           this->timestamp_ = 2;
         }

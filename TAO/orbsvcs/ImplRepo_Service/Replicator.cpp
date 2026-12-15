@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "Replicator.h"
 #include "Shared_Backing_Store.h"
 #include "tao/ORB_Core.h"
@@ -226,7 +227,7 @@ Replicator::send_access_state (char const *name, ImplementationRepository::AAM_S
   for (CORBA::Long i = 0; !found && i < len; i++)
     {
       if (this->to_send_[i].action._d () == ImplementationRepository::access &&
-          ACE_OS::strcmp (this->to_send_[i].name, name) == 0)
+          std::strcmp (this->to_send_[i].name, name) == 0)
         {
           found = true;
           this->to_send_[i].action.state
@@ -257,7 +258,7 @@ Replicator::send_entity (ImplementationRepository::UpdateInfo &info)
   bool found = false;
   for (CORBA::Long i = 0; !found && i < len; i++)
     {
-      if (ACE_OS::strcmp (this->to_send_[i].name, info.name) == 0)
+      if (std::strcmp (this->to_send_[i].name, info.name) == 0)
         {
           if (this->to_send_[i].action._d () == info.action._d ())
             {

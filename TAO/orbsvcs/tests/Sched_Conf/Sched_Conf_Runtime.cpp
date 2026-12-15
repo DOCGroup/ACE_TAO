@@ -2,6 +2,7 @@
 // using the config run generated C++ header file.
 
 #include "ace/Sched_Params.h"
+#include <cstring>
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_string.h"
 #include "tao/corba.h"
@@ -66,8 +67,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           rt_info = runtime_scheduler->get (infos [i].handle);
 
           ACE_ASSERT (rt_info != nullptr);
-          ACE_ASSERT (ACE_OS::strcmp (rt_info->entry_point,
-                                      infos [i].entry_point) == 0);
+          ACE_ASSERT (std::strcmp (rt_info->entry_point, infos [i].entry_point) == 0);
           ACE_ASSERT (rt_info->handle ==
             infos [i].handle);
           ACE_ASSERT (rt_info->worst_case_execution_time ==

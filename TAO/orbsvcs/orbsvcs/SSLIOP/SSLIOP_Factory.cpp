@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/SSLIOP/SSLIOP_Factory.h"
 #include "orbsvcs/SSLIOP/SSLIOP_Acceptor.h"
 #include "orbsvcs/SSLIOP/SSLIOP_Connector.h"
@@ -651,7 +652,7 @@ TAO::SSLIOP::Protocol_Factory::init (int argc, ACE_TCHAR* argv[])
       if (ssl_ctx->dh_params (dhparams_path.in(),
                               dhparams_type) != 0)
         {
-          if (ACE_OS::strcmp (dhparams_path.in(), certificate_path.in()))
+          if (std::strcmp (dhparams_path.in(), certificate_path.in()))
             {
               // We only want to fail catastrophically if the user specified
               // a dh parameter file and we were unable to actually find it

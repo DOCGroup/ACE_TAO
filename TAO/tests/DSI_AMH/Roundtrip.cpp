@@ -1,4 +1,5 @@
 #include "tao/DynamicInterface/Server_Request.h"
+#include <cstring>
 #include "tao/AnyTypeCode/TypeCode_Constants.h"
 #include "tao/AnyTypeCode/NVList.h"
 #include "tao/AnyTypeCode/SystemExceptionA.h"
@@ -17,13 +18,13 @@ void
 Roundtrip::invoke (CORBA::ServerRequest_ptr request,
                    TAO_AMH_DSI_Response_Handler_ptr rh)
 {
-  if (ACE_OS::strcmp ("shutdown", request->operation ()) == 0)
+  if (std::strcmp ("shutdown", request->operation ()) == 0)
     {
       this->orb_->shutdown (false);
       return;
     }
 
-  else if (ACE_OS::strcmp ("_is_a", request->operation ()) == 0)
+  else if (std::strcmp ("_is_a", request->operation ()) == 0)
     {
       CORBA::NVList_ptr list;
       this->orb_->create_list (0, list);
@@ -41,9 +42,9 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request,
       *(nv->value ()) >>= arg;
 
       CORBA::Boolean type_matches = false;
-      if (ACE_OS::strcmp (arg, "IDL:Test/Roundtrip:1.0") == 0
-          || ACE_OS::strcmp (arg, "IDL:omg.org/CORBA/Object:1.0") == 0
-          || ACE_OS::strcmp (arg, "") == 0)
+      if (std::strcmp (arg, "IDL:Test/Roundtrip:1.0") == 0
+          || std::strcmp (arg, "IDL:omg.org/CORBA/Object:1.0") == 0
+          || std::strcmp (arg, "") == 0)
         type_matches = true;
 
       CORBA::Any result_any;
@@ -58,7 +59,7 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request,
       return;
     }
 
-  else if (ACE_OS::strcmp ("test_method", request->operation ()) == 0)
+  else if (std::strcmp ("test_method", request->operation ()) == 0)
     {
       CORBA::NVList_ptr list; // will become property of the arguments list
       this->orb_->create_list (0, list);

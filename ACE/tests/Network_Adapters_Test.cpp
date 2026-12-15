@@ -6,6 +6,7 @@
 
 // We need this to be able to check for ACE_HAS_ICMP_SUPPORT
 #include "ace/config-all.h"
+#include <cstring>
 #include "test_config.h"
 
 #if defined (ACE_HAS_ICMP_SUPPORT) && (ACE_HAS_ICMP_SUPPORT == 1) && \
@@ -890,7 +891,7 @@ is_ip_address_local (char const * const ip_to_bind)
 
   for (size_t j = 0; j < how_many; ++j)
     {
-      if (!ACE_OS::strcmp (the_addr_array[j].get_host_addr (), ip_to_bind))
+      if (!std::strcmp (the_addr_array[j].get_host_addr (), ip_to_bind))
         {
           return 0;
         }

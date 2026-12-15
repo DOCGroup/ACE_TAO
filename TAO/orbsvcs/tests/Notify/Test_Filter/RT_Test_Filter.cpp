@@ -1,4 +1,5 @@
 #include "RT_Test_Filter.h"
+#include <cstring>
 
 #include "tao/debug.h"
 #include "tao/ORB_Core.h"
@@ -145,7 +146,7 @@ TAO_Notify_Tests_RT_Test_Filter::match_structured (CosNotification::StructuredEv
 
   for (CORBA::ULong i = 0; i < prop_seq.length (); ++i)
     {
-      if (ACE_OS::strcmp (prop_seq[i].name.in (), CosNotification::Priority) == 0)
+      if (std::strcmp (prop_seq[i].name.in (), CosNotification::Priority) == 0)
         {
           CORBA::Short event_priority = 0;
           prop_seq[i].value >>= event_priority;

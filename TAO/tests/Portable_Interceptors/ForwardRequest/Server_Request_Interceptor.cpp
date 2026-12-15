@@ -1,4 +1,5 @@
 #include "tao/AnyTypeCode/TypeCode.h"
+#include <cstring>
 #include "Server_Request_Interceptor.h"
 #include "tao/ORB_Constants.h"
 #include "ace/Log_Msg.h"
@@ -143,7 +144,7 @@ Server_Request_Interceptor::send_exception (
 
   CORBA::OBJECT_NOT_EXIST nonexist_exception;
 
-  if (ACE_OS::strcmp (id, nonexist_exception._rep_id ()) == 0)
+  if (std::strcmp (id, nonexist_exception._rep_id ()) == 0)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "SERVER (%P|%t) OBJ_NOT_EXIST exception caught for request %d\n"

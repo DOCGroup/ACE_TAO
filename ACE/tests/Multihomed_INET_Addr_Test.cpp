@@ -9,6 +9,7 @@
  */
 
 #include "test_config.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/Multihomed_INET_Addr.h"
 #include "ace/Log_Msg.h"
@@ -199,7 +200,7 @@ int run_main (int, ACE_TCHAR *[])
     }
 
     // Check the primary address
-    if (0 != ACE_OS::strcmp (addr.get_host_addr(), primary_dotted_decimal))
+    if (0 != std::strcmp (addr.get_host_addr(), primary_dotted_decimal))
       {
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("%C failed get_host_addr() check\n")
@@ -368,7 +369,7 @@ int run_main (int, ACE_TCHAR *[])
     }
 
     // Check the primary address
-    if (0 != ACE_OS::strcmp (addr.get_host_addr(), primary_dotted_decimal))
+    if (0 != std::strcmp (addr.get_host_addr(), primary_dotted_decimal))
       {
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("%C failed second get_ip_address() check\n")

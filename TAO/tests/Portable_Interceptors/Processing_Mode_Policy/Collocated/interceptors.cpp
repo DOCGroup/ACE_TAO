@@ -1,4 +1,5 @@
 #include "interceptors.h"
+#include <cstring>
 #include "tao/PI/ClientRequestInfoC.h"
 #include "tao/PI_Server/ServerRequestInfoC.h"
 #include "tao/AnyTypeCode/AnyTypeCode_Adapter_Impl.h"
@@ -48,7 +49,7 @@ Echo_Client_Request_Interceptor::send_request (
     ri->operation ();
 
   // Do not count the _is_a calls
-  if (ACE_OS::strcmp (op.in (), "_is_a") != 0)
+  if (std::strcmp (op.in (), "_is_a") != 0)
     {
       client_interceptor_check_++;
     }
@@ -61,7 +62,7 @@ Echo_Client_Request_Interceptor::send_request (
               "\"%C\"\n",
               op.in ()));
 
-  if (ACE_OS::strcmp (op.in (), "normal") == 0)
+  if (std::strcmp (op.in (), "normal") == 0)
     {
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
@@ -84,7 +85,7 @@ Echo_Client_Request_Interceptor::receive_other (
   CORBA::String_var op = ri->operation ();
 
   // Do not count the _is_a calls
-  if (ACE_OS::strcmp (op.in (), "_is_a") != 0)
+  if (std::strcmp (op.in (), "_is_a") != 0)
     {
       client_interceptor_check_++;
     }
@@ -101,7 +102,7 @@ Echo_Client_Request_Interceptor::receive_reply (
   CORBA::String_var op = ri->operation ();
 
   // Do not count the _is_a calls
-  if (ACE_OS::strcmp (op.in (), "_is_a") != 0)
+  if (std::strcmp (op.in (), "_is_a") != 0)
     {
       client_interceptor_check_++;
     }
@@ -111,7 +112,7 @@ Echo_Client_Request_Interceptor::receive_reply (
               "from \"%C\"\n",
               op.in ()));
 
-  if (ACE_OS::strcmp (op.in (), "normal") == 0)
+  if (std::strcmp (op.in (), "normal") == 0)
     {
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
@@ -121,7 +122,7 @@ Echo_Client_Request_Interceptor::receive_reply (
                            // overloaded operator ambiguity.
       paramlist[i].argument >>= param;
     }
-  else if (ACE_OS::strcmp (op.in (), "calculate") == 0)
+  else if (std::strcmp (op.in (), "calculate") == 0)
     {
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
@@ -151,7 +152,7 @@ Echo_Client_Request_Interceptor::receive_exception (
   CORBA::String_var op = ri->operation ();
 
   // Do not count the _is_a calls
-  if (ACE_OS::strcmp (op.in (), "_is_a") != 0)
+  if (std::strcmp (op.in (), "_is_a") != 0)
     {
       client_interceptor_check_++;
     }
@@ -202,7 +203,7 @@ Echo_Server_Request_Interceptor::receive_request (
   CORBA::String_var op = ri->operation ();
 
   // Do not count the _is_a calls
-  if (ACE_OS::strcmp (op.in (), "_is_a") != 0)
+  if (std::strcmp (op.in (), "_is_a") != 0)
     {
       ++server_interceptor_check_;
     }
@@ -214,7 +215,7 @@ Echo_Server_Request_Interceptor::receive_request (
               "Echo_Server_Request_Interceptor::receive_request from \"%C\"\n",
               op.in ()));
 
-  if (ACE_OS::strcmp (op.in (), "normal") == 0)
+  if (std::strcmp (op.in (), "normal") == 0)
     {
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
@@ -244,7 +245,7 @@ Echo_Server_Request_Interceptor::send_reply (
   CORBA::String_var op = ri->operation ();
 
   // Do not count the _is_a calls
-  if (ACE_OS::strcmp (op.in (), "_is_a") != 0)
+  if (std::strcmp (op.in (), "_is_a") != 0)
     {
       ++server_interceptor_check_;
     }
@@ -253,7 +254,7 @@ Echo_Server_Request_Interceptor::send_reply (
               "Echo_Server_Request_Interceptor::send_reply from \"%C\"\n",
               op.in ()));
 
-  if (ACE_OS::strcmp (op.in (), "normal") == 0)
+  if (std::strcmp (op.in (), "normal") == 0)
     {
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
@@ -267,7 +268,7 @@ Echo_Server_Request_Interceptor::send_reply (
                   param));
     }
 
-  if (ACE_OS::strcmp (op.in (), "calculate") == 0)
+  if (std::strcmp (op.in (), "calculate") == 0)
     {
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
@@ -297,7 +298,7 @@ Echo_Server_Request_Interceptor::send_exception (
   CORBA::String_var op = ri->operation ();
 
   // Do not count the _is_a calls
-  if (ACE_OS::strcmp (op.in (), "_is_a") != 0)
+  if (std::strcmp (op.in (), "_is_a") != 0)
     {
       ++server_interceptor_check_;
     }

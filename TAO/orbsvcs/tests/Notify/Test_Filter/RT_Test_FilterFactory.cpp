@@ -1,4 +1,5 @@
 #include "RT_Test_FilterFactory.h"
+#include <cstring>
 #include "RT_Test_Filter.h"
 #include "tao/debug.h"
 #include "ace/OS_NS_string.h"
@@ -49,9 +50,9 @@ TAO_Notify_Tests_RT_Test_FilterFactory::create_filter (char const *constraint_gr
     ACE_DEBUG ((LM_DEBUG, "(%P, %t)In TAO_Notify_Tests_RT_Test_FilterFactory::create_filter\n"));
 
   // @@: change to "ExTCL" later.
-  if (ACE_OS::strcmp (constraint_grammar, "TCL") != 0 &&
-      ACE_OS::strcmp (constraint_grammar, "ETCL") != 0 &&
-      ACE_OS::strcmp (constraint_grammar, "EXTENDED_TCL") != 0)
+  if (std::strcmp (constraint_grammar, "TCL") != 0 &&
+      std::strcmp (constraint_grammar, "ETCL") != 0 &&
+      std::strcmp (constraint_grammar, "EXTENDED_TCL") != 0)
     throw CosNotifyFilter::InvalidGrammar ();
 
   // Create the RefCounted servant.

@@ -5,6 +5,7 @@
  */
 
 #include "CC_command.h"
+#include <cstring>
 #include "CC_test_utils.h"
 #include "CC_naming_service.h"
 #include "ace/ACE.h"
@@ -33,7 +34,7 @@ CC_Command::GetLockSet (char const *lock_set_name)
 
   try
     {
-      if(ACE_OS::strcmp(lock_set_name, "")!=0)
+      if(std::strcmp(lock_set_name, "")!=0)
         {
           CORBA::Object_var ccls_obj =
             CC_naming_service::Instance()->get_obj_from_name ("",
@@ -440,7 +441,7 @@ CC_Excep_Cmd::execute()
     return 0; // CC_FAIL
 
   // If there is an exception check that it's the expected one
-  if(ACE_OS::strcmp(excep_->_rep_id (), ex_)==0)
+  if(std::strcmp(excep_->_rep_id (), ex_)==0)
     {
       delete excep_;
       excep_ = 0;

@@ -1,4 +1,5 @@
 #include "orbsvcs/Log/Log_Constraint_Visitors.h"
+#include <cstring>
 
 #include "ace/ETCL/ETCL_Constraint.h"
 #include "ace/ETCL/ETCL_y.h"
@@ -223,7 +224,7 @@ TAO_Log_Constraint_Visitor::visit_union_pos (
                   {
                     member_name = tc->member_name (i);
 
-                    if (ACE_OS::strcmp (name, member_name) == 0)
+                    if (std::strcmp (name, member_name) == 0)
                       {
                         break;
                       }

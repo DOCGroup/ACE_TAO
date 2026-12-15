@@ -1,4 +1,5 @@
 #include "test_dsi.h"
+#include <cstring>
 #include "tao/DynamicInterface/Request.h"
 #include "tao/DynamicInterface/Unknown_User_Exception.h"
 #include "tao/TAO_Server_Request.h"
@@ -116,7 +117,7 @@ DSI_Simple_Server::invoke (CORBA::ServerRequest_ptr request,
   // The DII AMI reply handler must propagate the incoming reply
   // byte order to the DSI AMH reply handler
 
-  if (ACE_OS::strcmp ("shutdown", request->operation ()) == 0)
+  if (std::strcmp ("shutdown", request->operation ()) == 0)
     {
       this->orb_->shutdown (false);
     }

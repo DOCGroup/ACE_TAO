@@ -1,4 +1,5 @@
 #include "EC_Multiple.h"
+#include <cstring>
 
 #include "Scheduler_Runtime1.h"
 #include "Scheduler_Runtime2.h"
@@ -264,7 +265,7 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
           break;
 
         case Test_ECG::ss_runtime:
-          if (ACE_OS::strcmp (this->lcl_name_.c_str (), "ECM1") == 0)
+          if (std::strcmp (this->lcl_name_.c_str (), "ECM1") == 0)
             {
               // This setups Scheduler_Factory to use the runtime version
               ACE_Scheduler_Factory::use_runtime (
@@ -284,7 +285,7 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
                 return -1;
               scheduler = scheduler_impl->_this ();
             }
-          else if (ACE_OS::strcmp (this->lcl_name_.c_str (), "ECM2") == 0)
+          else if (std::strcmp (this->lcl_name_.c_str (), "ECM2") == 0)
             {
               // This setups Scheduler_Factory to use the runtime version
               ACE_Scheduler_Factory::use_runtime (
@@ -304,7 +305,7 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
                 return -1;
               scheduler = scheduler_impl->_this ();
             }
-          else if (ACE_OS::strcmp (this->lcl_name_.c_str (), "ECM3") == 0)
+          else if (std::strcmp (this->lcl_name_.c_str (), "ECM3") == 0)
             {
               // This setups Scheduler_Factory to use the runtime version
               ACE_Scheduler_Factory::use_runtime (

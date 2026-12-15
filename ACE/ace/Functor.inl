@@ -18,6 +18,7 @@
  */
 
 #include "ace/ACE.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -155,13 +156,13 @@ ACE_Hash<void *>::operator () (void const *t) const
 ACE_INLINE int
 ACE_Equal_To<char const *>::operator () (char const *lhs, char const *rhs) const
 {
-  return !ACE_OS::strcmp (lhs, rhs);
+  return !std::strcmp (lhs, rhs);
 }
 
 ACE_INLINE int
 ACE_Equal_To<char *>::operator () (char const *lhs, char const *rhs) const
 {
-  return !ACE_OS::strcmp (lhs, rhs);
+  return !std::strcmp (lhs, rhs);
 }
 
 ACE_INLINE int
@@ -197,13 +198,13 @@ ACE_Equal_To<ACE_UINT64>::operator () (ACE_UINT64 const lhs, ACE_UINT64 const rh
 ACE_INLINE int
 ACE_Less_Than<char const *>::operator () (char const *lhs, char const *rhs) const
 {
-  return (ACE_OS::strcmp (lhs, rhs) < 0) ? 1 : 0;
+  return (std::strcmp (lhs, rhs) < 0) ? 1 : 0;
 }
 
 ACE_INLINE int
 ACE_Less_Than<char *>::operator () (char const *lhs, char const *rhs) const
 {
-  return (ACE_OS::strcmp (lhs, rhs) < 0) ? 1 : 0;
+  return (std::strcmp (lhs, rhs) < 0) ? 1 : 0;
 }
 
 #if defined (ACE_HAS_WCHAR)

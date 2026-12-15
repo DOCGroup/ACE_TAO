@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/Naming/Storable_Naming_Context.h"
 #include "orbsvcs/Naming/Storable_Naming_Context_Factory.h"
 #include "orbsvcs/Naming/Storable_Naming_Context_ReaderWriter.h"
@@ -85,15 +86,15 @@ TAO_Storable_ExtId::operator= (TAO_Storable_ExtId const &rhs)
 bool
 TAO_Storable_ExtId::operator== (TAO_Storable_ExtId const &rhs) const
 {
-  return (ACE_OS::strcmp (id_.in(), rhs.id_.in()) == 0)
-    && (ACE_OS::strcmp (kind_.in(), rhs.kind_.in()) == 0);
+  return (std::strcmp (id_.in(), rhs.id_.in()) == 0)
+    && (std::strcmp (kind_.in(), rhs.kind_.in()) == 0);
 }
 
 bool
 TAO_Storable_ExtId::operator!= (TAO_Storable_ExtId const &rhs) const
 {
-  return (ACE_OS::strcmp (id_.in(), rhs.id_.in()) != 0)
-    || (ACE_OS::strcmp (kind_.in(), rhs.kind_.in()) != 0);
+  return (std::strcmp (id_.in(), rhs.id_.in()) != 0)
+    || (std::strcmp (kind_.in(), rhs.kind_.in()) != 0);
 }
 
 u_long

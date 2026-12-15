@@ -1,4 +1,5 @@
 #include "ace/ACE.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 
 #include "JAWS/Cache_Manager.h"
@@ -19,7 +20,7 @@ JAWS_String_Equal_Functor::JAWS_String_Equal_Functor (char const *s1,
                                                     char const *s2)
   : i_ (0)
 {
-  this->i_ = ACE_OS::strcmp (s1, s2);
+  this->i_ = std::strcmp (s1, s2);
 }
 
 JAWS_String_Equal_Functor::operator int () const

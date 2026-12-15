@@ -1,4 +1,5 @@
 #include "server_interceptor.h"
+#include <cstring>
 #include "tao/AnyTypeCode/AnyTypeCode_Adapter_Impl.h"
 #include "tao/AnyTypeCode/DynamicC.h"
 #include "tao/AnyTypeCode/TypeCode.h"
@@ -50,7 +51,7 @@ Echo_Server_Request_Interceptor::receive_request (
               "Echo_Server_Request_Interceptor::receive_request from \"%C\"\n",
               op.in ()));
 
-  if (ACE_OS::strcmp (op.in (), "normal") == 0)
+  if (std::strcmp (op.in (), "normal") == 0)
     {
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
@@ -85,7 +86,7 @@ Echo_Server_Request_Interceptor::send_reply (
               "Echo_Server_Request_Interceptor::send_reply from \"%C\"\n",
               op.in ()));
 
-  if (ACE_OS::strcmp (op.in (), "normal") == 0)
+  if (std::strcmp (op.in (), "normal") == 0)
     {
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
@@ -99,7 +100,7 @@ Echo_Server_Request_Interceptor::send_reply (
                   param));
     }
 
-  if (ACE_OS::strcmp (op.in (), "calculate") == 0)
+  if (std::strcmp (op.in (), "calculate") == 0)
     {
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();

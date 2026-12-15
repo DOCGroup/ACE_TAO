@@ -1,4 +1,5 @@
 #include "orbsvcs/LoadBalancing/LB_RoundRobin.h"
+#include <cstring>
 
 #include "orbsvcs/PortableGroup/PG_conf.h"
 
@@ -106,8 +107,7 @@ TAO_LB_RoundRobin::next_member (
       {
         for (CORBA::ULong j = 0; j < len && !found; ++j)
         {
-          if (ACE_OS::strcmp (this->last_locations_[k][0].id.in (),
-                              locations[j][0].id.in ()) == 0)
+          if (std::strcmp (this->last_locations_[k][0].id.in (), locations[j][0].id.in ()) == 0)
           {
             if (k == i)
             {

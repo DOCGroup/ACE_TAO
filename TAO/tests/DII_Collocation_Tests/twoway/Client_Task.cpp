@@ -1,5 +1,6 @@
 #include "tao/DynamicInterface/Request.h"  /* This must come first for
                                               G++ 3.4 or better */
+#include <cstring>
 #include "Client_Task.h"
 #include "TestC.h"
 #include "tao/Object.h"
@@ -63,7 +64,7 @@ Client_Task::svc ()
         for (CORBA::ULong count=0; count<req->arguments ()->count (); ++count)
         {
             CORBA::NamedValue_ptr arg = req->arguments ()->item (count);
-            if (ACE_OS::strcmp (arg->name (), "x") == 0)
+            if (std::strcmp (arg->name (), "x") == 0)
             {
               CORBA::Long y = 0;
               if (*(arg->value()) >>= y)
@@ -111,12 +112,12 @@ Client_Task::svc ()
         for (CORBA::ULong count=0; count<req->arguments ()->count (); ++count)
         {
             CORBA::NamedValue_ptr arg = req->arguments ()->item (count);
-            if (ACE_OS::strcmp (arg->name (), "x") == 0)
+            if (std::strcmp (arg->name (), "x") == 0)
             {
               char const * ystring = 0;
               if (*(arg->value()) >>= ystring)
                 {
-                  if (ACE_OS::strcmp(ystring, TEST_STR) != 0)
+                  if (std::strcmp(ystring, TEST_STR) != 0)
                   {
                     ++error_count_;
                     ACE_ERROR_RETURN ((LM_ERROR, "Invalid out value, received %s\n", ystring), 1);

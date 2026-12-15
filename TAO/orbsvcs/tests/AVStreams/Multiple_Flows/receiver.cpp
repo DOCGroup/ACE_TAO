@@ -1,4 +1,5 @@
 #include "receiver.h"
+#include <cstring>
 #include "ace/Get_Opt.h"
 #include "ace/High_Res_Timer.h"
 
@@ -33,7 +34,7 @@ Receiver_StreamEndPoint::set_protocol_object (char const * flowname,
 {
   // Set the sender protocol object corresponding to the transport
   // protocol selected.
-  if (ACE_OS::strcmp (flowname, "Data_Receiver1") == 0)
+  if (std::strcmp (flowname, "Data_Receiver1") == 0)
     RECEIVER::instance ()->protocol_object (object);
   return 0;
 }
