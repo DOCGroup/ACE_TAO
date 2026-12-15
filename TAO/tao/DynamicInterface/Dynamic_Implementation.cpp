@@ -1,4 +1,5 @@
 #include "tao/DynamicInterface/Dynamic_Implementation.h"
+#include <cstring>
 #include "tao/DynamicInterface/Server_Request.h"
 #include "tao/ORB_Core.h"
 #include "tao/TSS_Resources.h"
@@ -18,7 +19,7 @@ TAO_DynamicImplementation::_is_a (char const *logical_type_id)
 {
   CORBA::RepositoryId_var id = this->get_id_from_primary_interface ();
 
-  return ACE_OS::strcmp (logical_type_id, id.in ()) == 0;
+  return std::strcmp (logical_type_id, id.in ()) == 0;
 }
 
 CORBA::Object_ptr

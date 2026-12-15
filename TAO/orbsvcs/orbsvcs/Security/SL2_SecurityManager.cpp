@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Security/SL2_SecurityManager.h"
 
@@ -104,7 +105,7 @@ TAO::Security::AccessDecision::ReferenceKeyType::operator==
                             other.oid_->get_buffer(),olen) == 0 &&
             ACE_OS::memcmp (this->adapter_id_->get_buffer(),
                             other.adapter_id_->get_buffer(),alen) == 0 &&
-            ACE_OS::strcmp (this->orbid_.in(), other.orbid_.in()) == 0);
+            std::strcmp (this->orbid_.in(), other.orbid_.in()) == 0);
   return false;
 }
 

@@ -1,4 +1,5 @@
 #include "Echo_Collocated_ORBInitializer.h"
+#include <cstring>
 #include "interceptors.h"
 
 #include "ace/OS_NS_string.h"
@@ -16,7 +17,7 @@ Echo_Collocated_ORBInitializer::post_init (
   CORBA::String_var orb_id =
     info->orb_id ();
 
-  if (!ACE_OS::strcmp (orb_id.in (), "client_orb"))
+  if (!std::strcmp (orb_id.in (), "client_orb"))
     {
       PortableInterceptor::ClientRequestInterceptor_ptr interceptor =
         PortableInterceptor::ClientRequestInterceptor::_nil ();
@@ -31,7 +32,7 @@ Echo_Collocated_ORBInitializer::post_init (
 
       info->add_client_request_interceptor (client_interceptor.in ());
     }
-  else if (!ACE_OS::strcmp (orb_id.in (), "server_orb"))
+  else if (!std::strcmp (orb_id.in (), "server_orb"))
     {
       PortableInterceptor::ServerRequestInterceptor_ptr interceptor =
         PortableInterceptor::ServerRequestInterceptor::_nil ();

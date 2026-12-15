@@ -1,4 +1,5 @@
 #include "ace/OS_NS_netdb.h"
+#include <cstring>
 
 #if !defined (ACE_HAS_INLINED_OSCALLS)
 # include "ace/OS_NS_netdb.inl"
@@ -251,7 +252,7 @@ ACE_OS::getmacaddress (struct macaddr_node_t *node)
 
       if (ifr->ifr_addr.sa_family == AF_LINK)
         {
-          if(ACE_OS::strcmp (ifr->ifr_name, "en0") == 0)
+          if(std::strcmp (ifr->ifr_name, "en0") == 0)
             {
               struct sockaddr_dl* sdl =
                 (struct sockaddr_dl *) &ifr->ifr_addr;

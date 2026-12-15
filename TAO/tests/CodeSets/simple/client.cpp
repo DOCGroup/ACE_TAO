@@ -6,6 +6,7 @@
 
 // IDL generated headers
 #include "simpleC.h"
+#include <cstring>
 #include "ace/ace_wchar.h"
 
 // FUZZ: disable check_for_streams_include
@@ -105,7 +106,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                  "Client sent %C, got %C\n", bare_string, reply.in ()));
 
-      if (ACE_OS::strcmp (bare_string, reply.in ()) != 0)
+      if (std::strcmp (bare_string, reply.in ()) != 0)
         {
           ++error_count;
         }
@@ -113,7 +114,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                  "Client sent %C, got %C\n", any_string, any_reply));
 
-      if (ACE_OS::strcmp (any_string, any_reply) != 0)
+      if (std::strcmp (any_string, any_reply) != 0)
         {
           ++error_count;
         }

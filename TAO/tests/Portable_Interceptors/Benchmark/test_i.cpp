@@ -1,4 +1,5 @@
 #include "test_i.h"
+#include <cstring>
 #include "marker.h"
 #include "ace/OS_NS_string.h"
 
@@ -16,7 +17,7 @@ Secure_Vault_i::ready ()
 void
 Secure_Vault_i::authenticate (char const * user)
 {
-  if (ACE_OS::strcmp (user, "root") != 0)
+  if (std::strcmp (user, "root") != 0)
     throw Test_Interceptors::Invalid ();
 }
 

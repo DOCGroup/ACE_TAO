@@ -8,6 +8,7 @@
  */
 
 #include "testS.h"
+#include <cstring>
 #include "ace/Task.h"
 #include "ace/Auto_Event.h"
 #include "tao/PortableServer/ServantLocatorC.h"
@@ -104,7 +105,7 @@ Servant_Locator::preinvoke (PortableServer::ObjectId const &oid,
               "(%t) Starting Servant_Locator::preinvoke for %C servant\n",
               name.in ()));
 
-  if (ACE_OS::strcmp (name.in (), "first") == 0)
+  if (std::strcmp (name.in (), "first") == 0)
     {
       second_task.pre_invoke_event_.signal ();
       first_task.pre_invoke_event_.wait ();
@@ -136,7 +137,7 @@ Servant_Locator::postinvoke (PortableServer::ObjectId const &oid,
               "(%t) Starting Servant_Locator::postinvoke for %C servant\n",
               name.in ()));
 
-  if (ACE_OS::strcmp (name.in (), "first") == 0)
+  if (std::strcmp (name.in (), "first") == 0)
     {
       second_task.post_invoke_event_.signal ();
       first_task.post_invoke_event_.wait ();

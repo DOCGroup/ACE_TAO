@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Log/LogMgr_i.h"
 #include "orbsvcs/Log/Hash_LogRecordStore.h"
@@ -589,9 +590,9 @@ void
 TAO_Hash_LogRecordStore::check_grammar (char const* grammar)
 {
   // Verify grammar
-  if (ACE_OS::strcmp (grammar, "TCL") != 0 &&
-      ACE_OS::strcmp (grammar, "ETCL") != 0 &&
-      ACE_OS::strcmp (grammar, "EXTENDED_TCL") != 0)
+  if (std::strcmp (grammar, "TCL") != 0 &&
+      std::strcmp (grammar, "ETCL") != 0 &&
+      std::strcmp (grammar, "EXTENDED_TCL") != 0)
     throw DsLogAdmin::InvalidGrammar ();
 }
 

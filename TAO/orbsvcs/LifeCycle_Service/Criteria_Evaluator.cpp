@@ -5,6 +5,7 @@
  */
 
 #include "Criteria_Evaluator.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 
 
@@ -58,8 +59,7 @@ Criteria_Evaluator::getCriteriaMember (char const * member_name)
   for (u_int i = 0;
        i < criteria_.length();
        i++)
-    if (ACE_OS::strcmp (member_name,
-                        criteria_[i].name) == 0)
+    if (std::strcmp (member_name, criteria_[i].name) == 0)
       {
         CORBA::Any_ptr value_ptr;
 

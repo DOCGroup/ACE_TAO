@@ -1,5 +1,6 @@
 // author    : Boris Kolpackov <boris@dre.vanderbilt.edu>
 #include "Gate.h"
+#include <cstring>
 #include "ace/Truncate.h"
 
 using namespace CORBA;
@@ -149,7 +150,7 @@ tracker ()
 
     for (; i < e.header.variable_header.length (); ++i)
     {
-      if (ACE_OS::strcmp (e.header.variable_header[i].name.in (), id_.in ()) == 0)
+      if (std::strcmp (e.header.variable_header[i].name.in (), id_.in ()) == 0)
         break;
     }
 
@@ -171,7 +172,7 @@ push_structured_event (StructuredEvent const& e)
 {
   for (ULong i (0); i < e.header.variable_header.length (); ++i)
   {
-    if (ACE_OS::strcmp (e.header.variable_header[i].name.in (), id_.in ()) == 0)
+    if (std::strcmp (e.header.variable_header[i].name.in (), id_.in ()) == 0)
     {
       ULong ttl;
 

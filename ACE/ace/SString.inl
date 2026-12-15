@@ -2,6 +2,7 @@
 #ifndef ACE_ACE_H
 #  include "ace/ACE.h"
 #endif /* !ACE_ACE_H */
+#include <cstring>
 
 #include "ace/OS_NS_stdlib.h"
 
@@ -107,7 +108,7 @@ ACE_SString::operator== (ACE_SString const &s) const
 {
   ACE_TRACE ("ACE_SString::operator==");
   return this->len_ == s.len_
-    && ACE_OS::strcmp (this->rep_, s.rep_) == 0;
+    && std::strcmp (this->rep_, s.rep_) == 0;
 }
 
 // Less than comparison operator.
@@ -117,7 +118,7 @@ ACE_SString::operator < (ACE_SString const &s) const
   ACE_TRACE ("ACE_SString::operator <");
 
   return (this->rep_ && s.rep_)
-    ? ACE_OS::strcmp (this->rep_, s.rep_) < 0
+    ? std::strcmp (this->rep_, s.rep_) < 0
     : ((s.rep_) ? true : false);
 }
 
@@ -129,7 +130,7 @@ ACE_SString::operator > (ACE_SString const &s) const
   ACE_TRACE ("ACE_SString::operator >");
 
   return (this->rep_ && s.rep_)
-    ? ACE_OS::strcmp (this->rep_, s.rep_) > 0
+    ? std::strcmp (this->rep_, s.rep_) > 0
     : ((this->rep_) ? true : false );
 }
 
@@ -146,7 +147,7 @@ ACE_INLINE int
 ACE_SString::compare (ACE_SString const &s) const
 {
   ACE_TRACE ("ACE_SString::compare");
-  return ACE_OS::strcmp (this->rep_, s.rep_);
+  return std::strcmp (this->rep_, s.rep_);
 }
 
 ACE_INLINE ACE_SString::size_type

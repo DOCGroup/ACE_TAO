@@ -5,6 +5,7 @@
  */
 
 #include "test_config.h"
+#include <cstring>
 #include "ace/Get_Opt.h"
 #include <memory>
 #include "ace/CDR_Stream.h"
@@ -504,7 +505,7 @@ CDR_Test_Types::test_get (ACE_InputCDR &cdr) const
                            i),
                           1);
       std::unique_ptr<ACE_CDR::Char[]> auto_xstr (xstr);
-      if (ACE_OS::strcmp (auto_xstr.get (), this->str) != 0)
+      if (std::strcmp (auto_xstr.get (), this->str) != 0)
         ACE_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("string[%d] differs\n"),
                            i),

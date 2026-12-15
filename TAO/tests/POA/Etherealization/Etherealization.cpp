@@ -7,6 +7,7 @@
  *  @author  Irfan Pyarali
  */
 #include "testS.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 #include "tao/PortableServer/ServantActivatorC.h"
 
@@ -61,8 +62,7 @@ Servant_Activator::incarnate (PortableServer::ObjectId const &id,
               "\nIncarnate called with id = \"%C\"\n",
               object_name.in ()));
 
-  if (ACE_OS::strcmp (object_name.in (),
-                      "without reference counting") == 0)
+  if (std::strcmp (object_name.in (), "without reference counting") == 0)
     return new test_i;
   else
     return new test_i_with_reference_counting;
@@ -83,8 +83,7 @@ Servant_Activator::etherealize (PortableServer::ObjectId const &id,
               "Etherealize called with id = \"%C\"\n",
               object_name.in ()));
 
-  if (ACE_OS::strcmp (object_name.in (),
-                      "without reference counting") == 0)
+  if (std::strcmp (object_name.in (), "without reference counting") == 0)
     delete servant;
   else
     {

@@ -5,6 +5,7 @@
  */
 
 #include "test_dynstruct.h"
+#include <cstring>
 #include "da_testsC.h"
 #include "data.h"
 #include "tao/DynamicAny/DynamicAny.h"
@@ -255,7 +256,7 @@ Test_DynStruct::run_test ()
       DynamicAny::FieldName_var fn =
         ftc1->current_member_name ();
 
-      if (ACE_OS::strcmp (fn.in (), "es"))
+      if (std::strcmp (fn.in (), "es"))
         {
           ++this->error_count_;
         }
@@ -282,7 +283,7 @@ Test_DynStruct::run_test ()
       DynamicAny::FieldName_var fn2 =
         ftc2->current_member_name ();
 
-      if (ACE_OS::strcmp (fn2.in (), "es"))
+      if (std::strcmp (fn2.in (), "es"))
         {
           ++this->error_count_;
         }
@@ -328,7 +329,7 @@ Test_DynStruct::run_test ()
 
       CORBA::ULong index = 2;
 
-      if (ACE_OS::strcmp (gm[index].id, "es"))
+      if (std::strcmp (gm[index].id, "es"))
         {
           ++this->error_count_;
         }

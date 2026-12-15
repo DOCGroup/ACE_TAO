@@ -1,4 +1,5 @@
 #include "server_interceptor.h"
+#include <cstring>
 #include "tao/OctetSeqC.h"
 #include "ace/Log_Msg.h"
 #include "tao/ORB_Constants.h"
@@ -62,8 +63,8 @@ ForwardTest_Request_Interceptor::receive_request_service_contexts (
   // locally on the server side as a side effect of another call,
   // meaning that the client hasn't added the service context yet.
   // Same goes for the shutdown call
-  if (ACE_OS::strcmp ("_is_a", operation.in ()) == 0 ||
-      ACE_OS::strcmp ("shutdown", operation.in ()) == 0)
+  if (std::strcmp ("_is_a", operation.in ()) == 0 ||
+      std::strcmp ("shutdown", operation.in ()) == 0)
     return;
 
   if (!forward_location_done_)
