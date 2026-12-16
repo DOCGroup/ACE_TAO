@@ -1,5 +1,6 @@
 #include "ACEXML/common/NamespaceSupport.h"
 #include "ace/OS_main.h"
+#include "ace/OS_NS_string.h"
 
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
@@ -27,7 +28,8 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   ACEXML_Char const * const n1 = ACE_TEXT ("p");
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("*** Checking processName:\n")));
-  if (xmlns.processName (n1, uri, lName, false) != 0)
+  if (xmlns.processName (n1, uri, lName, false) != 0 || lName != n1 ||
+      ACE_OS::strcmp (uri, ACE_TEXT ("http://www.w3.org/1999/xhtml")) != 0)
     {
       ACE_DEBUG ((LM_ERROR,
                   ACE_TEXT ("Fail to resolve namespace name %s\n"),
@@ -41,11 +43,19 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
                   uri, lName, n1));
     }
 
+  if (xmlns.processName (n1, uri, lName, true) != 0 || lName != n1 || *uri != 0)
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("Unprefixed attribute resolved to the wrong name or namespace\n")));
+      status = 1;
+    }
+
   ACEXML_Char const * const n2 = ACE_TEXT ("dc:title");
-  if (xmlns.processName (n2, uri, lName, false) != 0)
+  if (xmlns.processName (n2, uri, lName, false) != 0 ||
+      ACE_OS::strcmp (lName, ACE_TEXT ("title")) != 0 ||
+      ACE_OS::strcmp (uri, ACE_TEXT ("http://www.purl.org/dc#")) != 0)
     {
       ACE_DEBUG ((LM_ERROR,
-                  ACE_TEXT ("Fail to resolve namespace name %S\n"),
+                  ACE_TEXT ("Fail to resolve namespace name %s\n"),
                   n2));
       status = 1;
     }
@@ -60,7 +70,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   if (xmlns.processName (n3, uri, lName, false) != 0)
     {
       ACE_DEBUG ((LM_ERROR,
-                  ACE_TEXT ("Fail to resolve namespace name %S\n"),
+                  ACE_TEXT ("Fail to resolve namespace name %s\n"),
                   n3));
       status = 1;
     }

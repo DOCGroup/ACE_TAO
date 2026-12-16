@@ -240,32 +240,21 @@ ACEXML_NamespaceSupport::processName (ACEXML_Char const *qName,
                                       ACEXML_Char const *&name,
                                       bool is_attribute) const
 {
-  int const qlen = static_cast<int> (ACE_OS::strlen (qName));
-  int len = -1;
-  for (int i = 0; i < qlen; ++i)
-      {
-        if (qName [i] == ':')
-          {
-            len = i;
-            break;
-          }
-      }
-
+  ACEXML_Char const * const separator = ACE_OS::strchr (qName, ACE_TEXT (':'));
   ACEXML_String prefix (ACE_TEXT (""), nullptr, false);
-  if (len == -1)
+  if (separator == nullptr)
     {
       name = qName;
+      if (is_attribute)
+        {
+          uri = ACEXML_DEFAULT_NS_PREFIX;
+          return 0;
+        }
     }
   else
     {
-      prefix.set (qName, len, true);
-      name = qName + len + 1;
-    }
-
-  if (is_attribute && len == -1)
-    {
-      uri = ACEXML_DEFAULT_NS_PREFIX;
-      return 0;
+      prefix.set (qName, static_cast<size_t> (separator - qName), true);
+      name = separator + 1;
     }
 
   ACEXML_NS_CONTEXT_ENTRY *entry {};
