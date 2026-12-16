@@ -20,6 +20,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_QoS.h"
+#include "ace/OS_NS_sys_socket.h"
 #include "ace/OS_NS_ctype.h"
 #include "ace/OS_NS_netdb.h"
 
@@ -1696,6 +1697,18 @@ qos_test ()
     }
 
 #if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
+  // Omitted QoS must reach Winsock so it can report the invalid socket.
+  ACE_QoS_Params params;
+  params.flags (JL_BOTH);
+  sockaddr_in address {};
+  address.sin_family = AF_INET;
+  ACE_HANDLE const joined = ACE_OS::join_leaf (ACE_INVALID_HANDLE, reinterpret_cast<sockaddr *> (&address),
+                                               sizeof (address), params);
+  if (joined != ACE_INVALID_HANDLE || errno != WSAENOTSOCK)
+    {
+      return false;
+    }
+
   iovec const empty = qos.provider_specific ();
   if (empty.iov_base != nullptr || empty.iov_len != 0 ||
       qos.SendingFlowspec.TokenRate != 0 || qos.ReceivingFlowspec.TokenRate != 0)
