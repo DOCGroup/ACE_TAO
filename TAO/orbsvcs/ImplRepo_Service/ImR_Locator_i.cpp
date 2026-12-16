@@ -162,12 +162,9 @@ ImR_Locator_i::init_with_orb (CORBA::ORB_ptr orb)
       return result;
     }
 
-  Locator_Repository::SIMap::ENTRY* entry {};
-  Locator_Repository::SIMap::ITERATOR it (this->repository_->servers ());
-
-  for (;it.next (entry) != 0; it.advance ())
+  for (Locator_Repository::SIMap::ENTRY const &entry : this->repository_->servers ())
     {
-      UpdateableServerInfo info (this->repository_, entry->int_id_);
+      UpdateableServerInfo info (this->repository_, entry.int_id_);
       bool const is_alive = this->server_is_alive (info);
       Server_Info *active = info.edit()->active_info ();
       if (this->debug_ > 0)
@@ -1567,20 +1564,12 @@ ImR_Locator_i::connect_activator (Activator_Info& info)
 void
 ImR_Locator_i::auto_start_servers ()
 {
-  if (this->repository_->servers ().current_size () == 0)
-  {
-    return;
-  }
-
-  Locator_Repository::SIMap::ENTRY* server_entry;
-  Locator_Repository::SIMap::ITERATOR server_iter (this->repository_->servers ());
-
   // For each of the entries in the Locator_Repository, get the startup
   // information and activate the servers, if they are not already
   // running.
-  for (;server_iter.next (server_entry) != 0; server_iter.advance ())
+  for (Locator_Repository::SIMap::ENTRY const &entry : this->repository_->servers ())
     {
-      UpdateableServerInfo info(this->repository_, server_entry->int_id_);
+      UpdateableServerInfo info (this->repository_, entry.int_id_);
       ACE_ASSERT (! info.null ());
 
       try
@@ -1598,7 +1587,7 @@ ImR_Locator_i::auto_start_servers ()
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
                               ACE_TEXT ("(%P|%t) ImR: AUTO_START Could not activate <%C>\n"),
-                              server_entry->ext_id_.c_str ()));
+                              entry.ext_id_.c_str ()));
               ex._tao_print_exception ("AUTO_START");
             }
           // Ignore exceptions
