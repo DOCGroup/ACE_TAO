@@ -26,6 +26,42 @@ namespace
     bool const can_copy_;
   };
 
+  class Noncacheable_Policy : public Policy
+  {
+  public:
+    Noncacheable_Policy () : Policy (0) {}
+
+    TAO_Cached_Policy_Type _tao_cached_type () const override
+    {
+      return TAO_CACHED_POLICY_MAX_CACHED;
+    }
+
+    CORBA::Policy_ptr copy () override
+    {
+      return new Noncacheable_Policy;
+    }
+  };
+
+  void check_policy_cache_range ()
+  {
+    TAO_Policy_Set policies (TAO_POLICY_POA_SCOPE);
+    CORBA::Policy_var policy = new Noncacheable_Policy;
+    policies.set_policy (policy.in ());
+    TAO_Policy_Set copy (policies);
+    TAO_Policy_Set replacement (TAO_POLICY_POA_SCOPE);
+    replacement.copy_from (&copy);
+    CORBA::Policy_var found = replacement.get_policy (policy->policy_type ());
+    ACE_TEST_ASSERT (!CORBA::is_nil (found.in ()));
+
+    for (TAO_Cached_Policy_Type type : {TAO_CACHED_POLICY_UNCACHED, TAO_CACHED_POLICY_MAX_CACHED,
+                                        static_cast<TAO_Cached_Policy_Type> (-2)})
+      {
+        ACE_TEST_ASSERT (policies.get_cached_const_policy (type) == nullptr);
+        CORBA::Policy_var const cached = policies.get_cached_policy (type);
+        ACE_TEST_ASSERT (CORBA::is_nil (cached.in ()));
+      }
+  }
+
   void check_policy_index (CORBA::Policy_ptr policy)
   {
     TAO_Policy_Set policies (TAO_POLICY_POA_SCOPE);
@@ -134,6 +170,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             -1);
         }
 
+      check_policy_cache_range ();
       check_policy_index (policy.in ());
       check_failed_policy_set_copy (root_poa.in ());
 

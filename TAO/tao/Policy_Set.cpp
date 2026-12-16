@@ -9,6 +9,14 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
+namespace
+{
+  constexpr bool is_cacheable (TAO_Cached_Policy_Type type)
+  {
+    return type >= 0 && type < TAO_CACHED_POLICY_MAX_CACHED;
+  }
+}
+
 TAO_Policy_Set::TAO_Policy_Set (TAO_Policy_Scope scope)
   : scope_ (scope)
 {
@@ -48,7 +56,7 @@ TAO_Policy_Set::TAO_Policy_Set (TAO_Policy_Set const &rhs)
           TAO_Cached_Policy_Type const cached_type = copy->_tao_cached_type ();
 
           // Add the "cacheable" policies into the cache.
-          if (cached_type != TAO_CACHED_POLICY_UNCACHED && cached_type >= 0)
+          if (is_cacheable (cached_type))
             {
               this->cached_policies_[cached_type] = copy.ptr ();
             }
@@ -102,8 +110,7 @@ TAO_Policy_Set::copy_from (TAO_Policy_Set const *source)
       replacement.policy_list_.length (length + 1);
 
       // Add the "cacheable" policies into the cache.
-      if (cached_type != TAO_CACHED_POLICY_UNCACHED
-          && cached_type >= 0)
+      if (is_cacheable (cached_type))
         {
           replacement.cached_policies_[cached_type] = copy.ptr ();
         }
@@ -227,8 +234,7 @@ TAO_Policy_Set::set_policy (CORBA::Policy_ptr const policy)
   TAO_Cached_Policy_Type const cached_policy_type =
     policy->_tao_cached_type ();
 
-  if (cached_policy_type != TAO_CACHED_POLICY_UNCACHED
-      && cached_policy_type >= 0)
+  if (is_cacheable (cached_policy_type))
     {
       this->cached_policies_[cached_policy_type] = copy.ptr ();
     }
@@ -308,7 +314,7 @@ TAO_Policy_Set::get_policy (CORBA::PolicyType type)
 CORBA::Policy_ptr
 TAO_Policy_Set::get_cached_const_policy (TAO_Cached_Policy_Type type) const
 {
-  if (type != TAO_CACHED_POLICY_UNCACHED && type < TAO_CACHED_POLICY_MAX_CACHED)
+  if (is_cacheable (type))
     {
       return this->cached_policies_[type];
     }
@@ -319,12 +325,7 @@ TAO_Policy_Set::get_cached_const_policy (TAO_Cached_Policy_Type type) const
 CORBA::Policy_ptr
 TAO_Policy_Set::get_cached_policy (TAO_Cached_Policy_Type type)
 {
-  if (type != TAO_CACHED_POLICY_UNCACHED && type < TAO_CACHED_POLICY_MAX_CACHED)
-    {
-      return CORBA::Policy::_duplicate (this->cached_policies_[type]);
-    }
-
-  return CORBA::Policy::_nil ();
+  return CORBA::Policy::_duplicate (this->get_cached_const_policy (type));
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL
