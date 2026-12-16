@@ -11,6 +11,7 @@
 #include "tao/Buffer_Allocator_T.h"
 #include "tao/SystemException.h"
 #include "tao/PortableServer/ForwardRequestC.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 

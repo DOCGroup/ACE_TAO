@@ -11,10 +11,10 @@
 
 #include "ace/Log_Msg.h"
 #include <cstdio>
+#include <memory>
 #if !defined (ACE_LACKS_IOSTREAM_TOTALLY)
 #include <fstream>
 #include <iostream>
-#include <memory>
 #endif
 
 int

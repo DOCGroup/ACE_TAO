@@ -1,6 +1,7 @@
 #include "TestEventConsumer_i.h"
 
 #include "ace/Log_Msg.h"
+#include <cstring>
 
 TestEventConsumer_i::TestEventConsumer_i (CORBA::ORB_ptr orb, bool hang)
   : orb_ (CORBA::ORB::_duplicate (orb)),
