@@ -106,6 +106,10 @@ public:
   virtual CORBA::ULong hash ()  = 0;
 
 protected:
+  /// Format a host and port, leaving the buffer untouched if the address does not fit.
+  static int format_host_port (char *buffer, size_t length, char const *host, CORBA::UShort port,
+                               bool bracket_host = false);
+
   /// Lock for the address lookup.
   /**
    * @todo This lock should be strategized so that we dont lock in

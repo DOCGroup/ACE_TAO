@@ -6,7 +6,6 @@
 #include "tao/debug.h"
 #include "tao/ORB_Constants.h"
 
-#include <cstdio>
 
 #if !defined (__ACE_INLINE__)
 # include "tao/Strategies/DIOP_Endpoint.inl"
@@ -103,38 +102,11 @@ TAO_DIOP_Endpoint::set (ACE_INET_Addr const &addr,
 int
 TAO_DIOP_Endpoint::addr_to_string (char *buffer, size_t length)
 {
-  size_t actual_len =
-    std::strlen (this->host_.in ()) // chars in host name
-    + sizeof (':')                     // delimiter
-    + std::strlen ("65536")         // max port
-    + sizeof ('\0');
-
 #if defined (ACE_HAS_IPV6)
-  if (this->is_ipv6_decimal_)
-    {
-      actual_len += 2; // '[' + ']'
-    }
-#endif /* ACE_HAS_IPV6 */
-
-  if (length < actual_len)
-  {
-    return -1;
-  }
-
-#if defined (ACE_HAS_IPV6)
-  if (this->is_ipv6_decimal_)
-    {
-      std::sprintf (buffer, "[%s]:%d",
-                     this->host_.in (), this->port_);
-    }
-  else
-#endif /* ACE_HAS_IPV6 */
-    {
-      std::sprintf (buffer, "%s:%d",
-                   this->host_.in (), this->port_);
-    }
-
-  return 0;
+  return format_host_port (buffer, length, this->host_.in (), this->port_, this->is_ipv6_decimal_);
+#else
+  return format_host_port (buffer, length, this->host_.in (), this->port_);
+#endif
 }
 
 char const *

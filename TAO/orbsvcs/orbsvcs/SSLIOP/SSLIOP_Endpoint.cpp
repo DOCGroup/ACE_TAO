@@ -106,23 +106,7 @@ TAO_SSLIOP_Endpoint::~TAO_SSLIOP_Endpoint ()
 int
 TAO_SSLIOP_Endpoint::addr_to_string (char *buffer, size_t length)
 {
-  size_t actual_len =
-    std::strlen (this->iiop_endpoint_->host ()) // chars in host name
-    + sizeof (':')                                 // delimiter
-    + std::strlen ("65536")                        // max port
-    + sizeof ('\0');
-
-  if (length < actual_len)
-  {
-    return -1;
-  }
-
-  ACE_OS::sprintf (buffer,
-                   "%s:%d",
-                   this->iiop_endpoint_->host (),
-                   this->ssl_component_.port);
-
-  return 0;
+  return format_host_port (buffer, length, this->iiop_endpoint_->host (), this->ssl_component_.port);
 }
 
 TAO_Endpoint *

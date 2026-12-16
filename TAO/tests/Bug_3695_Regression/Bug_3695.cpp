@@ -27,6 +27,17 @@ struct IIOP_Profile_Deleter
 };
 
 static bool
+test_address_buffer (char const *host, CORBA::UShort port, char const *expected)
+{
+  TAO_IIOP_Endpoint endpoint (host, port, TAO_INVALID_PRIORITY);
+  size_t const required = std::strlen (expected) + 1;
+  char buffer[64] = "untouched";
+  return required <= sizeof (buffer) && endpoint.addr_to_string (buffer, required - 1) == -1 &&
+         std::strcmp (buffer, "untouched") == 0 && endpoint.addr_to_string (buffer, required) == 0 &&
+         std::strcmp (buffer, expected) == 0;
+}
+
+static bool
 round_trip (TAO_IIOP_Profile const &source, TAO_IIOP_Profile &destination)
 {
   TAO_OutputCDR stream;
@@ -124,8 +135,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   CORBA::ORB_var const orb {CORBA::ORB_init (argc, argv)};
   TAO_ORB_Core *const orb_core = orb->orb_core ();
 
+  if (!test_address_buffer ("localhost", 0, "localhost:0") ||
+      !test_address_buffer ("192.0.2.1", 65535, "192.0.2.1:65535"))
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "Incorrect IIOP address buffer size\n"), 1);
+    }
 #if defined (ACE_HAS_IPV6)
-  if (!test_replaced_host ())
+  if (!test_address_buffer ("fe80::1%test", 42, "[fe80::1%test]:42") || !test_replaced_host ())
     {
       ACE_ERROR_RETURN ((LM_ERROR, "Incorrect address after replacing an IPv6 endpoint host\n"), 1);
     }
