@@ -678,33 +678,22 @@ TAO_IIOP_Profile::encode_alternate_endpoints ()
       // it is encoded as host first, then port.
       TAO_OutputCDR out_cdr;
 
+      char const *host = endpoint->host ();
 #if defined (ACE_HAS_IPV6)
-      // For IPv6 decimal addresses make sure the possibly included scopeid
-      // is not published as this has only local meaning.
-      char const *host {};
-      char const *pos {};
-      if (endpoint->is_ipv6_decimal_ &&
-          (pos = std::strchr (host = endpoint->host (), '%')) != nullptr)
+      ACE_CString unscoped_host;
+      char const *const scope = endpoint->is_ipv6_decimal_ ? std::strchr (host, '%') : nullptr;
+      if (scope != nullptr)
         {
-          ACE_CString tmp;
-          size_t const len = pos - host;
-          tmp.set (endpoint->host (), len, true);
-          if (!(out_cdr << ACE_OutputCDR::from_boolean (TAO_ENCAP_BYTE_ORDER))
-              || !(out_cdr << tmp.c_str ())
-              || !(out_cdr << endpoint->port ()))
-            {
-              return -1;
-            }
-          out_cdr.write_string (len, endpoint->host ());
+          unscoped_host.set (host, scope - host, true);
+          host = unscoped_host.c_str ();
         }
-      else
-#endif /* ACE_HAS_IPV6 */
+#endif
       if (!(out_cdr << ACE_OutputCDR::from_boolean (TAO_ENCAP_BYTE_ORDER))
-          || !(out_cdr << endpoint->host ())
+          || !(out_cdr << host)
           || !(out_cdr << endpoint->port ()))
-      {
-        return -1;
-      }
+        {
+          return -1;
+        }
 
       IOP::TaggedComponent tagged_component;
       tagged_component.tag = IOP::TAG_ALTERNATE_IIOP_ADDRESS;

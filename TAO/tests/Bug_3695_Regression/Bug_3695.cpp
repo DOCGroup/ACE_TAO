@@ -11,6 +11,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 
 #include "tao/IIOP_Profile.h"
 
+#include <cstring>
 #include <memory>
 
 struct IIOP_Profile_Deleter
@@ -24,10 +25,45 @@ struct IIOP_Profile_Deleter
   }
 };
 
+#if defined (ACE_HAS_IPV6)
+static bool
+test_scoped_alternate (TAO_ORB_Core *orb_core)
+{
+  std::unique_ptr<TAO_IIOP_Profile, IIOP_Profile_Deleter> const profile {new TAO_IIOP_Profile (orb_core)};
+  profile->add_endpoint (new TAO_IIOP_Endpoint ("fe80::1%test", 9241, TAO_INVALID_PRIORITY));
+  IOP::TaggedComponent component;
+  component.tag = IOP::TAG_ALTERNATE_IIOP_ADDRESS;
+  if (profile->encode_alternate_endpoints () != 0 || !profile->tagged_components ().get_component (component))
+    {
+      return false;
+    }
+
+  TAO_InputCDR input (reinterpret_cast<char const *> (component.component_data.get_buffer ()),
+                      component.component_data.length ());
+  CORBA::Boolean byte_order {};
+  if (!input.read_boolean (byte_order))
+    {
+      return false;
+    }
+  input.reset_byte_order (byte_order);
+  CORBA::String_var host;
+  CORBA::UShort port {};
+  return (input >> host.out ()) && (input >> port) && std::strcmp (host.in (), "fe80::1") == 0 &&
+         port == 9241 && input.length () == 0;
+}
+#endif
+
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   CORBA::ORB_var const orb {CORBA::ORB_init (argc, argv)};
   TAO_ORB_Core *const orb_core = orb->orb_core ();
+
+#if defined (ACE_HAS_IPV6)
+  if (!test_scoped_alternate (orb_core))
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "Incorrect scoped IPv6 alternate endpoint encoding\n"), 1);
+    }
+#endif
 
   // 1. Construct a profile with at least 2 *alternate* endpoints
 
