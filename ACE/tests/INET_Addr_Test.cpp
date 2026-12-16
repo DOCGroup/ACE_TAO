@@ -479,6 +479,15 @@ int run_main (int, ACE_TCHAR *[])
 #if defined (ACE_HAS_IPV6)
   if (ACE::ipv6_enabled ())
     {
+      ACE_INET_Addr const endpoint (80, "2001:db8:0:1:0:2:0:3");
+      ACE_INET_Addr const other_port (81, "2001:db8:0:1:0:2:0:3");
+      ACE_INET_Addr const other_host (80, "2001:db8:0:1:0:2:0:4");
+      ACE_TEST_ASSERT (endpoint.is_ip_equal (other_port));
+      ACE_TEST_ASSERT (!endpoint.is_ip_equal (other_host));
+      ACE_UINT32 const expected_hash = ACE_HTONL (0x20010db8u) + ACE_HTONL (1u) + ACE_HTONL (2u) + ACE_HTONL (3u) + 80u;
+      ACE_TEST_ASSERT (endpoint.hash () == expected_hash);
+      ACE_TEST_ASSERT (other_port.hash () == expected_hash + 1u);
+
       ACE_INET_Addr switched (80, static_cast<ACE_UINT32> (INADDR_LOOPBACK));
       sockaddr_in6 native {};
       native.sin6_family = AF_INET6;

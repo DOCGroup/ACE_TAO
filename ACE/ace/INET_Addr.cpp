@@ -121,8 +121,7 @@ ACE_INET_Addr::operator == (ACE_INET_Addr const &sap) const
 bool
 ACE_INET_Addr::is_ip_equal (ACE_INET_Addr const &sap) const
 {
-    if (this->get_type () != sap.get_type ()
-      || this->get_size () != sap.get_size ())
+  if (this->get_type () != sap.get_type () || this->get_size () != sap.get_size ())
     {
       return false;
     }
@@ -130,20 +129,11 @@ ACE_INET_Addr::is_ip_equal (ACE_INET_Addr const &sap) const
 #if defined (ACE_HAS_IPV6)
   if (this->get_type () == PF_INET6)
     {
-      unsigned int const *addr =
-        reinterpret_cast<unsigned int const *>(this->ip_addr_pointer());
-      unsigned int const *saddr =
-        reinterpret_cast<unsigned int const *>(sap.ip_addr_pointer());
-      return (addr[0] == saddr[0] &&
-              addr[1] == saddr[1] &&
-              addr[2] == saddr[2] &&
-              addr[3] == saddr[3]);
+      return std::memcmp (this->inet_addr_.in6_.sin6_addr.s6_addr,
+                          sap.inet_addr_.in6_.sin6_addr.s6_addr, sizeof (in6_addr::s6_addr)) == 0;
     }
-  else
-#endif /* ACE_HAS_IPV6 */
-    {
-      return this->get_ip_address () == sap.get_ip_address();
-    }
+#endif
+  return this->get_ip_address () == sap.get_ip_address ();
 }
 
 u_long
@@ -152,15 +142,12 @@ ACE_INET_Addr::hash () const
 #if defined (ACE_HAS_IPV6)
   if (this->get_type () == PF_INET6)
     {
-      unsigned int const *addr
-        = static_cast<unsigned int const *> (this->ip_addr_pointer ());
-      return addr[0] + addr[1] + addr[2] + addr[3] + this->get_port_number();
+      ACE_UINT32 words[4];
+      std::memcpy (words, this->inet_addr_.in6_.sin6_addr.s6_addr, sizeof (words));
+      return words[0] + words[1] + words[2] + words[3] + this->get_port_number ();
     }
-  else
-#endif /* ACE_HAS_IPV6 */
-    {
-      return this->get_ip_address () + this->get_port_number ();
-    }
+#endif
+  return this->get_ip_address () + this->get_port_number ();
 }
 
 bool
