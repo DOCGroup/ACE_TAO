@@ -365,12 +365,10 @@ Shared_Backing_Store::verify_unique_id (ACE_CString const& key,
     size_t const size = extra_params.size();
     if ((size != 2) && (this->opts_.debug() > 4))
       {
-        ORBSVCS_ERROR((
-                   LM_ERROR,
-                   ACE_TEXT("(%P|%t) Persisted server id=%C name=%C doesn't have all ")
-                   ACE_TEXT("unique id params. (%d of 2)\n"),
-                   size));
-      };
+        ORBSVCS_ERROR ((LM_ERROR,
+                        ACE_TEXT ("(%P|%t) Persisted entry %C has %B unique ID parameters (expected 2)\n"),
+                        key.c_str (), size));
+      }
 
     unsigned int repo_id = 0;
     // default to this repo
@@ -757,7 +755,7 @@ Shared_Backing_Store::persistent_load (bool only_changes)
   size_t const sz = filenames.size ();
   if (this->opts_.debug() > 9)
     {
-      ORBSVCS_DEBUG((LM_INFO, ACE_TEXT ("(%P|%t) persistent_load %d files\n"), sz));
+      ORBSVCS_DEBUG((LM_INFO, ACE_TEXT ("(%P|%t) persistent_load %B files\n"), sz));
     }
   for (CORBA::ULong i {}; i < sz; ++i)
     {
