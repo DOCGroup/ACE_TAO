@@ -47,8 +47,7 @@ ACE_ATM_Connector::connect (ACE_ATM_Stream &new_stream,
                             params.get_user_data(),
                             &options.get_qos());
 #elif defined (ACE_HAS_FORE_ATM_WS2)
-  ACELIB_DEBUG(LM_DEBUG,
-            ACE_TEXT ("ATM_Connector(connect): set QoS parameters\n" ));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("ATM_Connector(connect): set QoS parameters\n")));
 
   ACE_HANDLE s = new_stream.get_handle();
   struct sockaddr_atm *saddr =
@@ -61,8 +60,7 @@ ACE_ATM_Connector::connect (ACE_ATM_Stream &new_stream,
                                              0,
                                              0);
 
-  ACELIB_DEBUG(LM_DEBUG,
-            ACE_TEXT ("ATM_Connector(connect): connecting...\n"));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("ATM_Connector(connect): connecting...\n")));
 
   int result = ACE_OS::connect( s,
                                 reinterpret_cast<struct sockaddr *> (saddr),

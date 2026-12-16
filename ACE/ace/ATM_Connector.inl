@@ -1,3 +1,5 @@
+#include "ace/Log_Category.h"
+
 // Open versioned namespace, if enabled by the user.
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -21,18 +23,11 @@ ACE_ATM_Connector::ACE_ATM_Connector (ACE_ATM_Stream &new_stream,
                                       int perms)
 {
   ACE_TRACE ("ACE_ATM_Connector::ACE_ATM_Connector");
-  if ((ACE_HANDLE)this->connect (new_stream,
-                                 remote_sap,
-                                 params,
-                                 options,
-                                 timeout,
-                                 local_sap,
-                                 reuse_addr,
-                                 flags,
-                                 perms) == ACE_INVALID_HANDLE
-      && timeout != 0 && !(errno == EWOULDBLOCK || errno == ETIME))
-    ACELIB_ERROR ((LM_ERROR,  ACE_TEXT ("%p\n"),
-                ACE_TEXT ("ACE_ATM_Stream::ACE_ATM_Stream")));
+  if (this->connect (new_stream, remote_sap, params, options, timeout, local_sap, reuse_addr, flags, perms) == -1 &&
+      timeout != nullptr && errno != EWOULDBLOCK && errno != ETIME)
+    {
+      ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("ACE_ATM_Connector::connect")));
+    }
 }
 
 /// Try to complete a non-blocking connection.

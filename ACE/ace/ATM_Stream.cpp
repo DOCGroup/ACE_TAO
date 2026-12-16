@@ -233,23 +233,17 @@ ACE_ATM_Stream::get_vpi_vci (ACE_UINT16 &vpi,
   return 0;
 #elif defined (ACE_HAS_FORE_ATM_WS2)
   ATM_CONNECTION_ID connID;
-  DWORD bytes = 0;
+  DWORD bytes {};
 
-  if (::WSAIoctl ((int) this -> get_handle (),
-                  SIO_GET_ATM_CONNECTION_ID,
-                  0,
-                  0,
- (LPVOID) &connID,
-                  sizeof (ATM_CONNECTION_ID),
-                  &bytes,
-                  0,
-                  0)
-       == SOCKET_ERROR) {
-    ACE_OS::printf ("Error: WSAIoctl %d\n", WSAGetLastError ());
-  }
+  if (::WSAIoctl (reinterpret_cast<ACE_SOCKET> (this->get_handle ()), SIO_GET_ATM_CONNECTION_ID,
+                  nullptr, 0, &connID, sizeof (connID), &bytes, nullptr, nullptr) == SOCKET_ERROR)
+    {
+      ACE_OS::printf ("Error: WSAIoctl %d\n", ::WSAGetLastError ());
+      return -1;
+    }
 
-  vpi = (ACE_UINT16) connID.VPI;
-  vci = (ACE_UINT16) connID.VCI;
+  vpi = static_cast<ACE_UINT16> (connID.VPI);
+  vci = static_cast<ACE_UINT16> (connID.VCI);
 
   return 0;
 #elif defined (ACE_HAS_LINUX_ATM)

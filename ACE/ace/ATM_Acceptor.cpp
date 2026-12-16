@@ -41,7 +41,7 @@ ACE_ATM_Acceptor::get_local_addr (ACE_ATM_Addr &local_addr)
   ATM_ADDRESS addr;
   struct sockaddr_atm *laddr;
 
-  if (::WSAIoctl (acceptor_.get_handle (),
+  if (::WSAIoctl (reinterpret_cast<ACE_SOCKET> (acceptor_.get_handle ()),
                 SIO_GET_ATM_ADDRESS,
                 static_cast<LPVOID> (&deviceID),
                 sizeof (DWORD),
