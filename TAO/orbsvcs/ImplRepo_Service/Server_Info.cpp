@@ -1,45 +1,16 @@
 #include "Server_Info.h"
 
 #include <cstring>
-#include <memory>
 
 Server_Info::Server_Info ()
 {
   this->clear ();
 }
 
-Server_Info::Server_Info (Server_Info const &other)
-{
-  *this = other;
-}
+Server_Info::Server_Info (Server_Info const &) = default;
 
-Server_Info&
-Server_Info::operator= (Server_Info const &other)
-{
-  if (this != std::addressof (other))
-  {
-    server_id = other.server_id;
-    poa_name = other.poa_name;
-    is_jacorb = other.is_jacorb;
-    key_name_ = other.key_name_;
-    activator = other.activator;
-    cmdline = other.cmdline;
-    dir = other.dir;
-    activation_mode_ = other.activation_mode_;
-    start_limit_ = other.start_limit_;
-    start_count_ = other.start_count_;
-    partial_ior = other.partial_ior;
-    ior = other.ior;
-    last_ping = other.last_ping;
-    server = other.server;
-    alt_info_ = other.alt_info_;
-    pid = other.pid;
-    death_notify = other.death_notify;
-    peers = other.peers;
-    env_vars = other.env_vars;
-  }
-  return *this;
-}
+Server_Info &
+Server_Info::operator= (Server_Info const &) = default;
 
 Server_Info::Server_Info (ACE_CString const& fqname,
                           ACE_CString const& aname,
