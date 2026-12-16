@@ -1,10 +1,3 @@
-
-
-#include "orbsvcs/Naming/Naming_Client.h"
-#include "orbsvcs/AV/AVStreams_i.h"
-#include "orbsvcs/AV/Endpoint_Strategy.h"
-#include "orbsvcs/AV/Protocol_Factory.h"
-
 /**
  *  @file sender.h
  *
@@ -13,6 +6,15 @@
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
+
+#ifndef TAO_AV_BIDIRECTIONAL_FLOWS_SENDER_H
+#define TAO_AV_BIDIRECTIONAL_FLOWS_SENDER_H
+
+
+#include "orbsvcs/Naming/Naming_Client.h"
+#include "orbsvcs/AV/AVStreams_i.h"
+#include "orbsvcs/AV/Endpoint_Strategy.h"
+#include "orbsvcs/AV/Protocol_Factory.h"
 
 /**
  * @class Sender_Callback

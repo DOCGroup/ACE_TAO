@@ -119,7 +119,7 @@ public:
 
   /// @}
 
-  /// @name Liveness control
+  /// @name Service suspension and resumption
   /// @{
 
   /// Resume a service record.

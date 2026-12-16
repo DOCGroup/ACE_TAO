@@ -59,7 +59,7 @@ protected:
   /// Current position in the timing wheel
   u_int spoke_;
 
-  /// Pointer to the position in the the @c pos_th list
+  /// Pointer to the current node in the list indexed by @c pos_.
   ACE_Timer_Node_T<TYPE> *current_node_ {};
 private:
   void goto_next(u_int start_spoke);

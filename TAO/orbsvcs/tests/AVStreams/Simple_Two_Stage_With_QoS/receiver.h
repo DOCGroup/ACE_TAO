@@ -1,3 +1,14 @@
+/**
+ *  @file receiver.h
+ *
+ *  @brief This application receives data from an AV sender and writes it to
+ *  a file.
+ *
+ *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
+ */
+
+#ifndef TAO_AV_QOS_RECEIVER_H
+#define TAO_AV_QOS_RECEIVER_H
 
 
 #include "orbsvcs/Naming/Naming_Client.h"
