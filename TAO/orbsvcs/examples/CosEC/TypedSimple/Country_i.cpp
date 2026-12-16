@@ -31,7 +31,7 @@ Country_i::get_typed_consumer ()
 
   ACE_DEBUG ((LM_DEBUG, "...returning CORBA::Object_ptr for Country_i\n"));
 
-  return Country::_duplicate(ret.in ());
+  return Country::_duplicate (ret.in ());
 }
 
 void

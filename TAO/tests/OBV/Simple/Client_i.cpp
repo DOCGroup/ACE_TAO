@@ -10,7 +10,7 @@ Checkpoint_Client_i::run (char const *name,
                           ACE_TCHAR *argv[])
 {
   // Initialize the client (read ior...).
-  if (checkpoint.init (name,argc, argv) == -1)
+  if (checkpoint.init (name, argc, argv) == -1)
     return -1;
 
   // Set random seed

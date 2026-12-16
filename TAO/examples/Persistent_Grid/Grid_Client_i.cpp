@@ -98,12 +98,12 @@ Grid_Client_i::run (char const *name,
       }
 
     }
-  catch (CORBA::UserException const& range_ex)
+  catch (CORBA::UserException const &range_ex)
     {
       range_ex._tao_print_exception ("\tFrom get and set grid");
       return -1;
     }
-  catch (CORBA::SystemException const& memex)
+  catch (CORBA::SystemException const &memex)
     {
       memex._tao_print_exception ("Cannot make grid as Memory exhausted");
       return -1;

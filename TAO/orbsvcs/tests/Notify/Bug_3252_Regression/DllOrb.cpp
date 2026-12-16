@@ -81,7 +81,7 @@ DllOrb::init (int argc, ACE_TCHAR *argv[])
     THR_NEW_LWP|THR_JOINABLE|THR_INHERIT_SCHED,
     threadCnt);
   ACE_DEBUG ((LM_INFO, ACE_TEXT ("init mp_barrier->wait() ...\n")));
-  ma_barrier_->wait();
+  ma_barrier_->wait ();
   ACE_DEBUG ((LM_INFO, ACE_TEXT ("init mp_barrier->wait() done\n")));
 
   return 0;
@@ -138,7 +138,7 @@ DllOrb::fini ()
 int DllOrb::svc ()
 {
   ACE_DEBUG ((LM_INFO, ACE_TEXT ("svc mp_barrier->wait() ...\n")));
-  ma_barrier_->wait();
+  ma_barrier_->wait ();
   ACE_DEBUG ((LM_INFO, ACE_TEXT ("svc mp_barrier->wait() done\n")));
 
   try
@@ -149,7 +149,7 @@ int DllOrb::svc ()
       mv_orb_->run();
       ACE_DEBUG ((LM_INFO, ACE_TEXT ("mv_orb->run returned\n")));
     }
-    catch(CORBA::BAD_INV_ORDER const & rc_ex)
+    catch (CORBA::BAD_INV_ORDER const& rc_ex)
     {
       CORBA::ULong const VMCID = rc_ex.minor() & 0xFFFFF000U;
       CORBA::ULong const minorCode = rc_ex.minor() & 0xFFFU;

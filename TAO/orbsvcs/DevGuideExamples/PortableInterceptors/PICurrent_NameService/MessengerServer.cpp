@@ -8,8 +8,7 @@
 #include "orbsvcs/CosNamingC.h"
 #include <iostream>
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -48,11 +47,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Bind Messenger
       CosNaming::Name name;
-      name.length( 1 );
-      name[0].id = CORBA::string_dup( "Messenger" );
+      name.length (1);
+      name[0].id = CORBA::string_dup ("Messenger");
 
       PortableServer::ObjectId_var oid =
-        poa->activate_object( messenger_servant.in() );
+        poa->activate_object (messenger_servant.in ());
       CORBA::Object_var messenger_obj = poa->id_to_reference( oid.in() );
 
       root->rebind(name, messenger_obj.in());
@@ -60,11 +59,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       std::cout << "Messenger bound in Naming Service" << std::endl;
 
       // Accept requests
-      orb->run();
-      orb->destroy();
+      orb->run ();
+      orb->destroy ();
     }
-
-  catch (CORBA::Exception const & ex)
+  catch (CORBA::Exception const &ex)
     {
       std::cerr << "Caught CORBA exception: " << ex << std::endl;
       return 1;

@@ -4,7 +4,7 @@
 // This function runs the Time Service client test.
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   Client_i client;
 

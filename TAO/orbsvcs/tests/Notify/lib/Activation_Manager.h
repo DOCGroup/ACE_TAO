@@ -54,15 +54,15 @@ public:
   void start () override;
 
   /// Register Supplier
-  void _register (TAO_Notify_Tests_Periodic_Supplier* supplier, char const* obj_name);
+  void _register (TAO_Notify_Tests_Periodic_Supplier *supplier, char const *obj_name);
   /// Registers a consumer.
-  void _register (TAO_Notify_Tests_Periodic_Consumer* consumer, char const* obj_name);
+  void _register (TAO_Notify_Tests_Periodic_Consumer *consumer, char const *obj_name);
 
   /// Resolves a supplier by object name.
-  void resolve (TAO_Notify_Tests_Periodic_Supplier*& supplier, char const* obj_name);
+  void resolve (TAO_Notify_Tests_Periodic_Supplier *&supplier, char const *obj_name);
 
   /// Resolves a consumer by object name.
-  void resolve (TAO_Notify_Tests_Periodic_Consumer*& consumer, char const* obj_name);
+  void resolve (TAO_Notify_Tests_Periodic_Consumer *&consumer, char const *obj_name);
 
   /// Activates all supplier tasks.
   int activate_suppliers ();

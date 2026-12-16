@@ -118,7 +118,7 @@ run_main (int, ACE_TCHAR *[])
 
   Consumer c;
   if(c.open (nullptr)==-1)
-    ACE_ERROR_RETURN((LM_ERROR,
+    ACE_ERROR_RETURN ((LM_ERROR,
                       ACE_TEXT ("main Error opening consumer\n")),-1);
 
 

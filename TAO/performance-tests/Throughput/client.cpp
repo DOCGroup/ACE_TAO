@@ -4,9 +4,9 @@
 #include "tao/Strategies/advanced_resource.h"
 
 ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
-int message_size  = 2048;
+int message_size = 2048;
 int message_count = 10 * 1024;
-int test_runs   = 6;
+int test_runs = 6;
 int do_shutdown = 0;
 
 int
@@ -131,7 +131,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

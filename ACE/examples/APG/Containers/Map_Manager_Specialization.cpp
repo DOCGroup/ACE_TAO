@@ -28,7 +28,7 @@ private:
 template<>
 int
 ACE_Map_Manager<KeyType, DataElement, ACE_Null_Mutex>::equal
-(KeyType const& r1, KeyType const &r2)
+(KeyType const &r1, KeyType const &r2)
 {
   return (r1 == r2);
 }
@@ -38,7 +38,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 template<>
 int
 ACE_Map_Manager<KeyType, DataElement, ACE_Null_Mutex>::equal
-(KeyType const& r1, KeyType const &r2)
+(KeyType const &r1, KeyType const &r2)
 {
   return (r1 == r2);
 }

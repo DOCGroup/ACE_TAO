@@ -11,11 +11,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       return 0;
     }
-  catch (CORBA::SystemException const&)
+  catch (CORBA::SystemException const &)
     {
       // Ignore
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("client");
     }

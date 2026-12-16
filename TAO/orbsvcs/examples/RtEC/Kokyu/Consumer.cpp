@@ -6,7 +6,7 @@ Consumer::Consumer ()
 }
 
 void
-Consumer::push (RtecEventComm::EventSet const& events)
+Consumer::push (RtecEventComm::EventSet const &events)
 {
   if (events.length () == 0)
     {

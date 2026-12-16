@@ -13,7 +13,7 @@ Stock_StockBroker_i::Stock_StockBroker_i (CORBA::ORB_ptr orb,
                                           Stock::StockDistributor_ptr dist,
                                           char const *stock_name)
   : orb_ (CORBA::ORB::_duplicate (orb)),
-    quoter_ (Stock::StockQuoter::_nil()),
+    quoter_ (Stock::StockQuoter::_nil ()),
     consumer_ (0),
     distributor_ (Stock::StockDistributor::_duplicate (dist))
 {
@@ -26,7 +26,7 @@ Stock_StockBroker_i::Stock_StockBroker_i (CORBA::ORB_ptr orb,
   consumer_policies.length (1);
 
   // Create a <CLIENT_PROPAGATED> priority model policy.
-    consumer_policies[0] =
+  consumer_policies[0] =
       rt_orb->create_priority_model_policy (RTCORBA::CLIENT_PROPAGATED,
                                             Stock::Priority_Mapping::MEDIUM);
 
@@ -38,7 +38,7 @@ Stock_StockBroker_i::Stock_StockBroker_i (CORBA::ORB_ptr orb,
   // Stock_StockNameConsumer_i will be activated under this POA.
   PortableServer::POA_var child_poa =
     poa->create_POA ("StockNameConsumer_POA",
-                     poa_mgr. in(),
+                     poa_mgr.in (),
                      consumer_policies);
 
   // Narrow the POA to a <RTPortableServer::POA>.
@@ -58,7 +58,7 @@ Stock_StockBroker_i::~Stock_StockBroker_i () = default;
 ::Stock::StockNameConsumer_ptr Stock_StockBroker_i::get_consumer_notifier ()
 {
   Stock::StockNameConsumer_var consumer = this->consumer_->_this ();
-  return consumer._retn();
+  return consumer._retn ();
 }
 
 void Stock_StockBroker_i::connect_quoter_info (::Stock::StockQuoter_ptr c)

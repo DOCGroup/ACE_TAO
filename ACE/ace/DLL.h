@@ -49,8 +49,7 @@ public:
   explicit ACE_DLL (bool close_handle_on_destruction = true);
 
   /// Allow assignment
-  ACE_DLL& operator= (ACE_DLL const &rhs);
-
+  ACE_DLL &operator= (ACE_DLL const &rhs);
 
   /**
    * This constructor performs the actions of open() during construction.

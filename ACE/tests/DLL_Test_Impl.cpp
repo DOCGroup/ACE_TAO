@@ -57,7 +57,7 @@ Hello_Impl::operator new (size_t bytes, std::nothrow_t const &nt)
 }
 
 void
-Hello_Impl::operator delete (void *ptr, std::nothrow_t const&) noexcept
+Hello_Impl::operator delete (void *ptr, std::nothrow_t const &) noexcept
 {
   ACE_DEBUG ((LM_INFO, "Hello_Impl::delete\n"));
   ::delete [] static_cast<char *> (ptr);
@@ -114,7 +114,7 @@ Child::test ()
   Data f(d);
   Data g;
   g = d;
-  g = std::move(d);
+  g = std::move (d);
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("testing base exception\n")));
 
@@ -124,7 +124,7 @@ Child::test ()
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("throwing base exception\n")));
     base_excep->_raise();
   }
-  catch (Base const&)
+  catch (Base const &)
   {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("caught base\n")));
   }
@@ -135,7 +135,7 @@ Child::test ()
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("throwing derived exception\n")));
     derived_excep->_raise();
   }
-  catch (Derived const&)
+  catch (Derived const &)
   {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("caught derived\n")));
   }
@@ -146,7 +146,7 @@ Child::test ()
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("throwing derived exception\n")));
     derived_excep_base->_raise();
   }
-  catch (Base const&)
+  catch (Base const &)
   {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("caught derived as base\n")));
   }
@@ -157,7 +157,7 @@ Child::test ()
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("throwing derived exception allocated with _alloc\n")));
     derived_excep_base->_raise();
   }
-  catch (Derived const&)
+  catch (Derived const &)
   {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("caught derived exception\n")));
   }

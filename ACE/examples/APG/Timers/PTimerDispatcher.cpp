@@ -19,7 +19,7 @@ void PTimer_Dispatcher::wait_for_event ()
           ACE_Time_Value next_timeout =
             timer_queue_->gettimeofday ();
           next_timeout += *this_timeout;
-          if (this->timer_.wait (&next_timeout) == -1 )
+          if (this->timer_.wait (&next_timeout) == -1)
             this->timer_queue_->expire ();
         }
     }

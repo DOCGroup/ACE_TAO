@@ -33,7 +33,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -100,13 +100,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // BUG 2656 testing - _get_policy_overrides() should return an empty
       // sequence rather than nill.
       CORBA::PolicyTypeSeq types;
-      CORBA::PolicyList_var policies = server->_get_policy_overrides(types);
+      CORBA::PolicyList_var policies = server->_get_policy_overrides (types);
 
       if (policies.ptr () == nullptr)
         {
-            ACE_ERROR ((LM_ERROR,
-                        "(%P|%t) _get_policy_overrides returned nill pointer\n"));
-            throw CORBA::INTERNAL ();
+          ACE_ERROR ((LM_ERROR,
+                      "(%P|%t) _get_policy_overrides returned nill pointer\n"));
+          throw CORBA::INTERNAL ();
         }
       else
         {
@@ -148,10 +148,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       server->shutdown ();
 
-      ACE_OS::sleep(1);
+      ACE_OS::sleep (1);
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("PICurrent test (client-side):");
       return -1;

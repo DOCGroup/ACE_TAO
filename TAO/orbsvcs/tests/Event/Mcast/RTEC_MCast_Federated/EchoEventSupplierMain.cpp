@@ -49,35 +49,35 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     for (int i = 0; argv[i] != nullptr; i++)
       {
-        if (ACE_OS::strcasecmp(argv[i], ACE_TEXT ("-ecname")) == 0)
+        if (ACE_OS::strcasecmp (argv[i], ACE_TEXT ("-ecname")) == 0)
           {
             if (argv[i+1] != nullptr)
                 ecname = argv[++i];
             else
               ACE_ERROR_RETURN ((LM_ERROR,  "Missing Event channel name\n"),0);
           }
-        else if (ACE_OS::strcasecmp(argv[i], ACE_TEXT ("-address")) == 0)
+        else if (ACE_OS::strcasecmp (argv[i], ACE_TEXT ("-address")) == 0)
           {
             if (argv[i+1] != nullptr)
               address = argv[++i];
             else
               ACE_ERROR_RETURN ((LM_ERROR, "Missing address\n"),0);
           }
-        else if (ACE_OS::strcasecmp(argv[i], ACE_TEXT ("-port")) == 0)
+        else if (ACE_OS::strcasecmp (argv[i], ACE_TEXT ("-port")) == 0)
           {
             if (argv[i+1] != nullptr)
-              port = ACE_OS::atoi(argv[++i]);
+              port = ACE_OS::atoi (argv[++i]);
             else
               ACE_ERROR_RETURN ((LM_ERROR, "Missing port\n"),0);
           }
-        else if (ACE_OS::strcasecmp(argv[i], ACE_TEXT ("-listenport")) == 0)
+        else if (ACE_OS::strcasecmp (argv[i], ACE_TEXT ("-listenport")) == 0)
           {
             if (argv[i+1] != nullptr)
-              listenport = ACE_OS::atoi(argv[++i]);
+              listenport = ACE_OS::atoi (argv[++i]);
             else
               ACE_ERROR_RETURN ((LM_ERROR, "Missing port\n"), 0);
           }
-        else if (ACE_OS::strcasecmp(argv[i], ACE_TEXT ("-iorfile")) == 0)
+        else if (ACE_OS::strcasecmp (argv[i], ACE_TEXT ("-iorfile")) == 0)
           {
             if (argv[i+1] != nullptr)
               iorfile = argv[++i];
@@ -98,34 +98,34 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     TAO_EC_Event_Channel_Attributes attributes (poa.in (), poa.in ());
     TAO_EC_Event_Channel ec_impl (attributes);
     ec_impl.activate ();
-    PortableServer::ObjectId_var oid = poa->activate_object(std::addressof (ec_impl));
-    tmpobj = poa->id_to_reference(oid.in());
+    PortableServer::ObjectId_var oid = poa->activate_object (std::addressof (ec_impl));
+    tmpobj = poa->id_to_reference (oid.in ());
     RtecEventChannelAdmin::EventChannel_var ec =
-      RtecEventChannelAdmin::EventChannel::_narrow(tmpobj.in());
+      RtecEventChannelAdmin::EventChannel::_narrow (tmpobj.in ());
 
     // Find the Naming Service.
-    tmpobj = orb->resolve_initial_references("NameService");
+    tmpobj = orb->resolve_initial_references ("NameService");
     CosNaming::NamingContextExt_var root_context =
-      CosNaming::NamingContextExt::_narrow(tmpobj.in());
+      CosNaming::NamingContextExt::_narrow (tmpobj.in ());
 
     // Bind the Event Channel using Naming Services
     CosNaming::Name_var name =
       root_context->to_name (ACE_TEXT_ALWAYS_CHAR (ecname));
-    root_context->rebind(name.in(), ec.in());
+    root_context->rebind (name.in (), ec.in ());
 
     // Get a proxy push consumer from the EventChannel.
-    RtecEventChannelAdmin::SupplierAdmin_var admin = ec->for_suppliers();
+    RtecEventChannelAdmin::SupplierAdmin_var admin = ec->for_suppliers ();
     RtecEventChannelAdmin::ProxyPushConsumer_var consumer =
-      admin->obtain_push_consumer();
+      admin->obtain_push_consumer ();
 
     // Instantiate an EchoEventSupplier_i servant.
-    EchoEventSupplier_i servant(orb.in());
+    EchoEventSupplier_i servant (orb.in ());
 
     // Register it with the RootPOA.
-    oid = poa->activate_object(std::addressof (servant));
-    tmpobj = poa->id_to_reference(oid.in());
+    oid = poa->activate_object (std::addressof (servant));
+    tmpobj = poa->id_to_reference (oid.in ());
     RtecEventComm::PushSupplier_var supplier =
-      RtecEventComm::PushSupplier::_narrow(tmpobj.in());
+      RtecEventComm::PushSupplier::_narrow (tmpobj.in ());
 
     // Connect to the EC.
     ACE_SupplierQOS_Factory qos;
@@ -141,23 +141,22 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Create an instance of the addr server for local use
 
     PortableServer::ObjectId_var addr_srv_oid =
-      poa->activate_object(std::addressof (addr_srv_impl));
-    tmpobj =
-      poa->id_to_reference(addr_srv_oid.in());
+      poa->activate_object (std::addressof (addr_srv_impl));
+    tmpobj = poa->id_to_reference (addr_srv_oid.in ());
 
     RtecUDPAdmin::AddrServer_var addr_srv =
-      RtecUDPAdmin::AddrServer::_narrow(tmpobj.in());
+      RtecUDPAdmin::AddrServer::_narrow (tmpobj.in ());
 
     // Create and initialize the sender object
     PortableServer::Servant_var<TAO_ECG_UDP_Sender> sender =
-                                TAO_ECG_UDP_Sender::create();
+      TAO_ECG_UDP_Sender::create ();
     TAO_ECG_UDP_Out_Endpoint endpoint;
     // need to be explicit about the address type when built with
     // IPv6 support, otherwise SOCK_DGram::open defaults to ipv6 when
     // given a sap_any address. This causes trouble on at least windows,
     // or at most on not-linux.
     if (endpoint.dgram ().open (ACE_Addr::sap_any,
-                                send_addr.get_type()) == -1)
+                                send_addr.get_type ()) == -1)
       {
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot open send endpoint\n"),
@@ -179,7 +178,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Create and initialize the receiver
     PortableServer::Servant_var<TAO_ECG_UDP_Receiver> receiver =
-                                      TAO_ECG_UDP_Receiver::create();
+      TAO_ECG_UDP_Receiver::create ();
 
     // TAO_ECG_UDP_Receiver::init() takes a TAO_ECG_Refcounted_Endpoint.
     // If we don't clone our endpoint and pass &endpoint, the receiver will
@@ -198,7 +197,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     if (mcast) {
       std::unique_ptr<TAO_ECG_Mcast_EH> mcast_eh(new TAO_ECG_Mcast_EH (receiver.in()));
       mcast_eh->reactor (orb->orb_core ()->reactor ());
-      mcast_eh->open (ec.in());
+      mcast_eh->open (ec.in ());
       eh.reset (mcast_eh.release());
     } else {
       std::unique_ptr<TAO_ECG_UDP_EH> udp_eh (new TAO_ECG_UDP_EH (receiver.in()));
@@ -238,7 +237,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 #endif  /* !TAO_LACKS_EVENT_CHANNEL_ANY */
 
     if (iorfile != nullptr) {
-      CORBA::String_var str = orb->object_to_string( ec.in());
+      CORBA::String_var str = orb->object_to_string (ec.in ());
       std::ofstream iorFile( ACE_TEXT_ALWAYS_CHAR(iorfile));
       iorFile << str.in() << std::endl;
       iorFile.close();
@@ -251,14 +250,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     while (1) {
       consumer->push (event);
 
-      ACE_Time_Value tv(0, 1000 * EVENT_DELAY_MS);
-      orb->run(tv);
+      ACE_Time_Value tv (0, 1000 * EVENT_DELAY_MS);
+      orb->run (tv);
     }
 
-    orb->destroy();
+    orb->destroy ();
     return 0;
   }
-  catch (CORBA::Exception const& exc)
+  catch (CORBA::Exception const &exc)
   {
     ACE_ERROR ((LM_ERROR,
     "Caught CORBA::Exception\n%C (%C)\n",

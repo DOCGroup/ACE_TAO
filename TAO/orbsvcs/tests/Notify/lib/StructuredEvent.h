@@ -24,16 +24,16 @@ class TAO_NOTIFY_TEST_Export TAO_Notify_Tests_StructuredEvent
 {
 public:
   TAO_Notify_Tests_StructuredEvent ();
-  TAO_Notify_Tests_StructuredEvent (char const* name);
-  TAO_Notify_Tests_StructuredEvent (char const* domain, char const* type);
-  TAO_Notify_Tests_StructuredEvent (char const* name, char const* domain, char const* type);
+  TAO_Notify_Tests_StructuredEvent (char const *name);
+  TAO_Notify_Tests_StructuredEvent (char const *domain, char const *type);
+  TAO_Notify_Tests_StructuredEvent (char const *name, char const *domain, char const *type);
 
   ~TAO_Notify_Tests_StructuredEvent ();
 
-  void name (char const* name);
-  void type (char const* domain, char const* type);
+  void name (char const *name);
+  void type (char const *domain, char const *type);
 
-  char const* type ();
+  char const *type ();
 
   /// add <name,value> to optional header sequence.
   void opt_header (char const* name, CORBA::Any& value);

@@ -12,7 +12,7 @@ ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c {};
 
   while ((c = get_opts ()) != -1)
@@ -58,14 +58,12 @@ perform_invocation (Test::Hello_ptr hello,
       CORBA::TypeCode_var the_tc = the_any.type ();
       CORBA::TypeCode_var my_tc  = my_any->type ();
 
-      CORBA::Boolean const equal_tc =
-        the_tc->equal (my_tc.in ());
+      CORBA::Boolean const equal_tc = the_tc->equal (my_tc.in ());
 
       if (!equal_tc)
         throw Test::Recursive_Type_In_Any_Test_Failed ();
 
-      CORBA::Boolean const equiv_tc =
-        the_tc->equivalent (my_tc.in ());
+      CORBA::Boolean const equiv_tc = the_tc->equivalent (my_tc.in ());
 
       if (!equiv_tc)
         throw Test::Recursive_Type_In_Any_Test_Failed ();
@@ -73,8 +71,7 @@ perform_invocation (Test::Hello_ptr hello,
 }
 
 void
-recursive_typecode_test (CORBA::ORB_ptr /* orb */,
-                              Test::Hello_ptr hello)
+recursive_typecode_test (CORBA::ORB_ptr /* orb */, Test::Hello_ptr hello)
 {
   ACE_DEBUG ((LM_INFO,
               "Executing recursive typecode test\n"));
@@ -84,18 +81,18 @@ recursive_typecode_test (CORBA::ORB_ptr /* orb */,
   Test::MyAttRefSequence test;
 
   Test::MyAttRef attr;
-  attr.attRefName="attr";
-  attr.attRefValue.attrValue("value");
-  attr.attRefQualifier="atrQ1";
+  attr.attRefName = "attr";
+  attr.attRefValue.attrValue ("value");
+  attr.attRefQualifier = "atrQ1";
 
   Test::MyAttRef attr2;
-  attr2.attRefName="attr2";
-  attr2.attRefValue.attrValue("value2");
-  attr2.attRefQualifier="atrQ2";
+  attr2.attRefName = "attr2";
+  attr2.attRefValue.attrValue ("value2");
+  attr2.attRefQualifier = "atrQ2";
 
   Test::MyAttRef comp;
-  comp.attRefName="comp1";
-  comp.attRefQualifier="compQ";
+  comp.attRefName = "comp1";
+  comp.attRefQualifier = "compQ";
 
   Test::MyAttRef::MyAttRefValue::_compValue_seq compSeq(1);
   compSeq.length(1);
@@ -103,10 +100,10 @@ recursive_typecode_test (CORBA::ORB_ptr /* orb */,
   comp.attRefValue.compValue(compSeq);
 
   Test::MyAttRef inti;
-  inti.attRefName="intval";
-  inti.attRefValue.intValue(0xAFFEAFFE);
+  inti.attRefName = "intval";
+  inti.attRefValue.intValue (0xAFFEAFFE);
 
-  test.length(3);
+  test.length (3);
   test[0] = comp;
   test[1] = inti;
   test[2] = attr;
@@ -117,8 +114,7 @@ recursive_typecode_test (CORBA::ORB_ptr /* orb */,
 }
 
 void
-nested_recursive_typecode_test (CORBA::ORB_ptr /* orb */,
-                              Test::Hello_ptr hello)
+nested_recursive_typecode_test (CORBA::ORB_ptr /* orb */, Test::Hello_ptr hello)
 {
   ACE_DEBUG ((LM_INFO,
               "Executing nested recursive typecode test\n"));
@@ -128,18 +124,18 @@ nested_recursive_typecode_test (CORBA::ORB_ptr /* orb */,
   Test2::MyAttRefSeqStruct test;
 
   Test::MyAttRef attr;
-  attr.attRefName="attr";
-  attr.attRefValue.attrValue("value");
-  attr.attRefQualifier="atrQ1";
+  attr.attRefName = "attr";
+  attr.attRefValue.attrValue ("value");
+  attr.attRefQualifier = "atrQ1";
 
   Test::MyAttRef attr2;
-  attr2.attRefName="attr2";
-  attr2.attRefValue.attrValue("value2");
-  attr2.attRefQualifier="atrQ2";
+  attr2.attRefName = "attr2";
+  attr2.attRefValue.attrValue ("value2");
+  attr2.attRefQualifier = "atrQ2";
 
   Test::MyAttRef comp;
-  comp.attRefName="comp1";
-  comp.attRefQualifier="compQ";
+  comp.attRefName = "comp1";
+  comp.attRefQualifier = "compQ";
 
   Test::MyAttRef::MyAttRefValue::_compValue_seq compSeq(1);
   compSeq.length(1);
@@ -147,10 +143,10 @@ nested_recursive_typecode_test (CORBA::ORB_ptr /* orb */,
   comp.attRefValue.compValue(compSeq);
 
   Test::MyAttRef inti;
-  inti.attRefName="intval";
-  inti.attRefValue.intValue(0xAFFEAFFE);
+  inti.attRefName = "intval";
+  inti.attRefValue.intValue (0xAFFEAFFE);
 
-  test.attRefSeq.length(3);
+  test.attRefSeq.length (3);
   test.attRefSeq[0] = comp;
   test.attRefSeq[1] = inti;
   test.attRefSeq[2] = attr;
@@ -186,7 +182,7 @@ struct Caller : public std::function<void(T)>
         f (orb.in (),
            hello.in ());
       }
-    catch (CORBA::Exception const& ex)
+    catch (CORBA::Exception const &ex)
       {
         ex._tao_print_exception ("Exception thrown:");
 
@@ -200,7 +196,7 @@ struct Caller : public std::function<void(T)>
 };
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {

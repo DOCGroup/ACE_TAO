@@ -18,7 +18,7 @@ class Server_Timer : public ACE_Event_Handler
 {
 public:
   /// Constructor
-  Server_Timer (Test::Echo_ptr echo, ACE_Reactor * reactor);
+  Server_Timer (Test::Echo_ptr echo, ACE_Reactor *reactor);
 
   void activate ();
 

@@ -44,7 +44,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+        orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -88,7 +88,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // The API calls it a lane but DTP Thread Pools
       // are always a single lane.
       TAO_DTP_Thread_Pool *pool =
-        static_cast <TAO_DTP_Thread_Pool *> (tss.lane_);
+        static_cast<TAO_DTP_Thread_Pool *> (tss.lane_);
 
       if (pool == nullptr)
         {
@@ -99,13 +99,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_OS::sleep (1);
           ACE_DEBUG ((LM_DEBUG,"Server calling pool->wait()\n"));
-          pool->wait();
+          pool->wait ();
         }
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) Server - event loop finished\n"));
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Server Exception caught:");
       return 1;

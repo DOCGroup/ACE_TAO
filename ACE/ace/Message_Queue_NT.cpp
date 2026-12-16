@@ -100,7 +100,7 @@ ACE_Message_Queue_NT::dequeue (ACE_Message_Block *&first_item,
         return -1;
       }
     else
-      ++this->cur_thrs_;        // Increase the waiting thread count.
+      ++this->cur_thrs_;      // Increase the waiting thread count.
   }
 
   ULONG_PTR queue_state;

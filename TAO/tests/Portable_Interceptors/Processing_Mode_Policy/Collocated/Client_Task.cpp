@@ -6,9 +6,8 @@ Client_Task::Client_Task (ACE_TCHAR const *ior,
                           CORBA::ORB_ptr corb,
                           ACE_Thread_Manager *thr_mgr)
   : ACE_Task_Base (thr_mgr)
-    , input_ (ior)
-    , corb_ (CORBA::ORB::_duplicate (corb))
-
+  , input_ (ior)
+  , corb_ (CORBA::ORB::_duplicate (corb))
 {
 }
 
@@ -35,7 +34,7 @@ Client_Task::svc ()
 
       server->shutdown ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught in client task:");
       return 1;
@@ -57,7 +56,7 @@ Client_Task::run_test (Test_Interceptors::Visual_ptr server)
     {
       (void) server->user ();
     }
-  catch (Test_Interceptors::Silly const&)
+  catch (Test_Interceptors::Silly const &)
     {
       ACE_DEBUG ((LM_DEBUG, "As expected, Caught Silly\n"));
     }
@@ -66,7 +65,7 @@ Client_Task::run_test (Test_Interceptors::Visual_ptr server)
     {
       server->system ();
     }
-  catch (CORBA::INV_OBJREF const&)
+  catch (CORBA::INV_OBJREF const &)
     {
       ACE_DEBUG ((LM_DEBUG, "As expected, Caught CORBA::INV_OBJREF\n"));
     }

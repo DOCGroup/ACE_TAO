@@ -5,9 +5,9 @@
 
 class CSD_PT_TestServant_Export Foo_Statistics
 {
-  public:
-    Foo_Statistics();
-    virtual ~Foo_Statistics();
+public:
+  Foo_Statistics ();
+  virtual ~Foo_Statistics ();
 
     void init(unsigned num_clients, unsigned num_loops);
 

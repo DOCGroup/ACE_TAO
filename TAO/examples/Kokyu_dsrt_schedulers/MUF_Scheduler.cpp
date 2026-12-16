@@ -28,7 +28,7 @@ MUF_Sched_Param_Policy::value ()
 }
 
 void
-MUF_Sched_Param_Policy::value (MUF_Scheduling::SchedulingParameter const& value)
+MUF_Sched_Param_Policy::value (MUF_Scheduling::SchedulingParameter const & value)
 {
   this->value_ = value;
 }
@@ -74,7 +74,7 @@ MUF_Scheduler::MUF_Scheduler (CORBA::ORB_ptr orb,
   Kokyu::DSRT_Dispatcher_Factory<MUF_Scheduler_Traits>::DSRT_Dispatcher_Auto_Ptr
     tmp( Kokyu::DSRT_Dispatcher_Factory<MUF_Scheduler_Traits>::
          create_DSRT_dispatcher (config) );
-  kokyu_dispatcher_ = std::move(tmp);
+  kokyu_dispatcher_ = std::move (tmp);
 
   CORBA::Object_var object =
     orb->resolve_initial_references ("RTScheduler_Current");
@@ -179,8 +179,8 @@ MUF_Scheduler::begin_nested_scheduling_segment (RTScheduling::Current::IdType co
 }
 
 void
-MUF_Scheduler::update_scheduling_segment (RTScheduling::Current::IdType const& guid,
-                                          char const* name,
+MUF_Scheduler::update_scheduling_segment (RTScheduling::Current::IdType const & guid,
+                                          char const *name,
                                           CORBA::Policy_ptr sched_policy,
                                           CORBA::Policy_ptr implicit_sched_param)
 {

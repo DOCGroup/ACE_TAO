@@ -918,7 +918,6 @@ int test_boxed_struct_invocations (Test * test_object)
       OBV_VERITY (p6->l() == vs1.l);
       OBV_VERITY (std::strcmp(p6->str(), vs1.str) == 0);
 
-
       p4->_remove_ref ();
       p5->_remove_ref ();
       p6->_remove_ref ();
@@ -1401,7 +1400,7 @@ int test_boxed_union_invocations (Test * test_object)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   Test_var test_object;
   CORBA::ORB_var orb;

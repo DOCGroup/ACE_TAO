@@ -119,7 +119,7 @@ TAO_DynCommon::insert_double (CORBA::Double value)
 }
 
 void
-TAO_DynCommon::insert_string (char const * value)
+TAO_DynCommon::insert_string (char const *value)
 {
   if (this->destroyed_)
     {
@@ -266,7 +266,7 @@ TAO_DynCommon::insert_wchar (CORBA::WChar value)
 }
 
 void
-TAO_DynCommon::insert_wstring (CORBA::WChar const * value)
+TAO_DynCommon::insert_wstring (CORBA::WChar const *value)
 {
   if (this->destroyed_)
     {
@@ -659,7 +659,7 @@ TAO_DynCommon::get_dyn_any ()
   CORBA::Any_var any = this->get_any ();
 
   return
-    TAO::MakeDynAnyUtils::make_dyn_any_t<CORBA::Any const&> (
+    TAO::MakeDynAnyUtils::make_dyn_any_t<CORBA::Any const &> (
       any.in ()._tao_get_typecode (),
       any.in (),
       this->allow_truncation_ );
@@ -788,7 +788,7 @@ TAO_DynCommon::copy ()
   CORBA::Any_var any = this->to_any ();
 
   DynamicAny::DynAny_ptr retval =
-    TAO::MakeDynAnyUtils::make_dyn_any_t<CORBA::Any const&> (
+    TAO::MakeDynAnyUtils::make_dyn_any_t<CORBA::Any const &> (
       any.in ()._tao_get_typecode (),
       any.in (),
       this->allow_truncation_ );

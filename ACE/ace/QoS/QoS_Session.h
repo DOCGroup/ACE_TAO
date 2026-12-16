@@ -107,7 +107,7 @@ public:
   virtual ACE_HANDLE rsvp_events_handle () = 0;
 
   /// Set the last QoS event.
-  virtual void  rsvp_event_type (RSVP_Event_Type event_type) = 0;
+  virtual void rsvp_event_type (RSVP_Event_Type event_type) = 0;
 
   /// Get the last QoS event.
   virtual RSVP_Event_Type rsvp_event_type () = 0;

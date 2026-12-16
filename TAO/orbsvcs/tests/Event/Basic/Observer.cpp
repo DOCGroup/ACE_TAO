@@ -7,7 +7,7 @@
 #include "ace/High_Res_Timer.h"
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   TAO_EC_Default_Factory::init_svcs ();
   EC_Master master;
@@ -129,7 +129,7 @@ EC_Master::run (int argc, ACE_TCHAR* argv[])
 
       this->orb_->destroy ();
    }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("EC_Driver::run");
     }
@@ -340,8 +340,7 @@ EC_Observer::connect_consumer (
 }
 
 void
-EC_Observer::consumer_push (void*,
-                            RtecEventComm::EventSet const&)
+EC_Observer::consumer_push (void*, RtecEventComm::EventSet const &)
 {
   unsigned int x = ACE_OS::rand_r (&this->seed_);
   if (x < (RAND_MAX / 64))

@@ -2,7 +2,7 @@
 #include "worker.h"
 #include "chatter.h"
 
-Chatter::Chatter (CORBA::ORB_ptr orb, ACE_TCHAR const *ior, ACE_Condition<ACE_Mutex>& cond)
+Chatter::Chatter (CORBA::ORB_ptr orb, ACE_TCHAR const* ior, ACE_Condition<ACE_Mutex>& cond)
  : Worker (orb),
    nrequests_ (0),
    nreplies_ (0),

@@ -2,8 +2,9 @@
 #include "tao/IORTable/IORTable.h"
 #include <memory>
 
-class  AdderServant :
-  public POA_AMI_test::adder {
+class AdderServant
+  : public POA_AMI_test::adder
+{
 public:
   AdderServant () = default;
   AdderServant (AdderServant const &) = delete;
@@ -14,9 +15,9 @@ public:
   ~AdderServant () override = default;
 
   CORBA::Long add (CORBA::Long a, CORBA::Long b) override
-    {
-      return a + b;
-    }
+  {
+    return a + b;
+  }
 };
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[]) {
@@ -59,7 +60,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[]) {
 
     // Create an id
     PortableServer::ObjectId_var oid =
-      PortableServer::string_to_ObjectId("Adder");
+      PortableServer::string_to_ObjectId ("Adder");
 
     // Activate the object (with id)
     persistentPOA->activate_object_with_id(oid.in(), std::addressof (servant));
@@ -71,11 +72,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[]) {
     IORTable::Table_var table = IORTable::Table::_narrow(tobj.in());
     table->bind("Adder", iors.in ());
 
-    orb->run();
-  } catch (...) {
-     ACE_ERROR ((LM_ERROR, "ERROR: Caught exception in server"));
-     return 1;
-  }
+      orb->run ();
+    }
+  catch (...)
+    {
+      ACE_ERROR ((LM_ERROR, "ERROR: Caught exception in server"));
+      return 1;
+    }
   return 0;
 }
 

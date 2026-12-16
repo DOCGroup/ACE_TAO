@@ -104,18 +104,18 @@ TAO_PG_ObjectGroupManager::_tao_add_member (
                                       member,
                                       check_type_id);
     }
-  catch (PortableGroup::ObjectGroupNotFound const&)
+  catch (PortableGroup::ObjectGroupNotFound const &)
     {
       throw CORBA::INTERNAL ();
     }
-  catch (PortableGroup::MemberAlreadyPresent const&)
+  catch (PortableGroup::MemberAlreadyPresent const &)
     {
       if (propagate_member_already_present)
         throw;
       else
         throw CORBA::INTERNAL ();
     }
-  catch (PortableGroup::ObjectNotAdded const&)
+  catch (PortableGroup::ObjectNotAdded const &)
     {
       throw PortableGroup::NoFactory (the_location, type_id);
     }
@@ -428,9 +428,7 @@ TAO_PG_ObjectGroupManager::get_member_ref (
 }
 
 PortableGroup::ObjectGroup_ptr
-TAO_PG_ObjectGroupManager::get_object_group_ref_from_id (
-        PortableGroup::ObjectGroupId group_id
-      )
+TAO_PG_ObjectGroupManager::get_object_group_ref_from_id (PortableGroup::ObjectGroupId group_id)
 {
   //@@ If we change the PG's concept of ObjectGroupId from
   // PortableServer::ObjectId to PortableGroup::ObjectGroupId, can
@@ -471,7 +469,7 @@ TAO_PG_ObjectGroupManager::get_object_group_ref_from_id (
 PortableGroup::ObjectGroup_ptr
 TAO_PG_ObjectGroupManager::create_object_group (
   CORBA::ULong group_id,
-  PortableServer::ObjectId const &oid,
+  PortableServer::ObjectId const & oid,
   char const * type_id,
   PortableGroup::Criteria const & the_criteria)
 {
@@ -635,14 +633,14 @@ TAO_PG_ObjectGroupManager::get_group_entry (
     {
       oid = this->poa_->reference_to_id (object_group);
     }
-  catch (PortableServer::POA::WrongAdapter const& ex)
+  catch (PortableServer::POA::WrongAdapter const & ex)
     {
       if (TAO_debug_level > 0)
         ex._tao_print_exception ("TAO_PG (%P|%t) Unexpected exception\n");
 
       throw CORBA::INTERNAL ();
     }
-  catch (PortableServer::POA::WrongPolicy const& ex)
+  catch (PortableServer::POA::WrongPolicy const & ex)
     {
       if (TAO_debug_level > 0)
         ex._tao_print_exception ("TAO_PG (%P|%t) Unexpected exception\n");
@@ -659,7 +657,7 @@ TAO_PG_ObjectGroupManager::get_group_entry (
 
 CORBA::Boolean
 TAO_PG_ObjectGroupManager::member_already_present (
-  TAO_PG_ObjectGroup_Array const &groups,
+  TAO_PG_ObjectGroup_Array const & groups,
   TAO_PG_ObjectGroup_Map_Entry * group_entry)
 {
   // Multiple members from different object groups may reside at the
@@ -685,7 +683,7 @@ TAO_PG_ObjectGroupManager::member_already_present (
 
 int
 TAO_PG_ObjectGroupManager::get_object_group_position (
-  TAO_PG_ObjectGroup_Array const &groups,
+  TAO_PG_ObjectGroup_Array const & groups,
   TAO_PG_ObjectGroup_Map_Entry * group_entry)
 {
   // Multiple members from different object groups may reside at the
@@ -931,7 +929,7 @@ TAO_PG_ObjectGroupManager::get_members (bool is_alive)
       {
         if ((*i).is_alive == is_alive)
         {
-          if (members.insert_tail (*i) !=0)
+          if (members.insert_tail (*i) != 0)
           {
             throw CORBA::INTERNAL ();
           }
@@ -944,8 +942,7 @@ TAO_PG_ObjectGroupManager::get_members (bool is_alive)
 }
 
 void
-TAO_PG_ObjectGroupManager::validate_members (CORBA::ORB_ptr orb,
-                                             TimeBase::TimeT const& timeout)
+TAO_PG_ObjectGroupManager::validate_members (CORBA::ORB_ptr orb, TimeBase::TimeT const & timeout)
 {
   if (TAO_debug_level > 0)
     ORBSVCS_DEBUG ((LM_DEBUG,
@@ -963,7 +960,7 @@ TAO_PG_ObjectGroupManager::validate_members (CORBA::ORB_ptr orb,
   {
     if (! this->ping (orb, (*j).member, timeout))
     {
-      if (inactive_members.insert_tail (*j) !=0)
+      if (inactive_members.insert_tail (*j) != 0)
       {
         throw CORBA::INTERNAL ();
       }
@@ -999,9 +996,7 @@ TAO_PG_ObjectGroupManager::validate_members (CORBA::ORB_ptr orb,
 }
 
 bool
-TAO_PG_ObjectGroupManager::ping (CORBA::ORB_ptr orb,
-                                 CORBA::Object_var& obj,
-                                 TimeBase::TimeT const& tt)
+TAO_PG_ObjectGroupManager::ping (CORBA::ORB_ptr orb, CORBA::Object_var& obj, TimeBase::TimeT const & tt)
 {
   bool status = true;
   if (CORBA::is_nil (obj.in ()))
@@ -1035,14 +1030,14 @@ TAO_PG_ObjectGroupManager::ping (CORBA::ORB_ptr orb,
   try {
     status = ! rtt_obj->_non_existent ();
   }
-  catch (CORBA::TIMEOUT const& ex)
+  catch (CORBA::TIMEOUT const & ex)
   {
     if (TAO_debug_level > 8)
     {
       ex._tao_print_exception ("TAO_PG_ObjectGroupManager::ping");
     }
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
   {
     if (TAO_debug_level > 8)
     {

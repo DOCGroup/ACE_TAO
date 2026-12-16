@@ -39,8 +39,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   int priority =
     (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO)
      + ACE_Sched_Params::priority_max (ACE_SCHED_FIFO)) / 2;
-  priority = ACE_Sched_Params::next_priority (ACE_SCHED_FIFO,
-                                                  priority);
+  priority = ACE_Sched_Params::next_priority (ACE_SCHED_FIFO, priority);
   // Enable FIFO scheduling
 
   if (ACE_OS::sched_params (ACE_Sched_Params (ACE_SCHED_FIFO,
@@ -64,7 +63,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+        orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -84,7 +83,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (roundtrip_impl,
                       Roundtrip (orb.in ()),
                       1);
-      PortableServer::ServantBase_var owner_transfer(roundtrip_impl);
+      PortableServer::ServantBase_var owner_transfer (roundtrip_impl);
 
       Test::Roundtrip_var roundtrip =
         roundtrip_impl->_this ();

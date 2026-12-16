@@ -30,7 +30,7 @@ int ACE_TMAIN (int, ACE_TCHAR **)
   mb->wr_ptr (ACE_OS::strlen (commandSeq) +1);
 // Listing 2
 // Listing 3 code/ch12
-  ACE_DEBUG((LM_DEBUG,
+  ACE_DEBUG ((LM_DEBUG,
              ACE_TEXT ("Command Sequence --> %C\n"),
              mb->rd_ptr ()));
   mb->rd_ptr (ACE_OS::strlen (mb->rd_ptr ())+1);

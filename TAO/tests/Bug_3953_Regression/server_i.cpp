@@ -39,7 +39,7 @@ server_i::ping (CORBA::UShort time_to_live)
           this->client_->ping (time_to_live);
         }
     }
-  catch (CORBA::TIMEOUT const&)
+  catch (CORBA::TIMEOUT const &)
     {
       this->exception_ = true;
       ACE_DEBUG ((LM_DEBUG,

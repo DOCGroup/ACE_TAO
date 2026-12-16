@@ -43,8 +43,7 @@ public:
    */
   /// @{
   /// Construct a Test::Policy object as a test.
-  CORBA::Policy_ptr create_policy (CORBA::PolicyType type,
-                                   CORBA::Any const & value) override;
+  CORBA::Policy_ptr create_policy (CORBA::PolicyType type, CORBA::Any const &value) override;
 
   /// @}
 };

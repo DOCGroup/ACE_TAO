@@ -76,8 +76,7 @@ TAO_Notify_Tests_Supplier_T<Supplier_Traits>::offer_change (CosNotification::Eve
 template <class Supplier_Traits> void
 TAO_Notify_Tests_Supplier_T<Supplier_Traits>::subscription_change (
                                                          CosNotification::EventTypeSeq const & /*added*/,
-                                                         CosNotification::EventTypeSeq const & /*removed*/
-        )
+                                                         CosNotification::EventTypeSeq const & /*removed*/)
 {
   // No op.
 }

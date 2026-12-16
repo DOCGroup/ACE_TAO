@@ -9,11 +9,11 @@ int ACE_TMAIN (int, ACE_TCHAR **)
     Messenger_var messenger(new Messenger_i);
 
       // Send a message to the Messenger object.
-    CORBA::String_var message = CORBA::string_dup ("Hello!");
-    messenger->send_message("TAO User", "TAO Test", message.inout());
+      CORBA::String_var message = CORBA::string_dup ("Hello!");
+      messenger->send_message ("TAO User", "TAO Test", message.inout ());
 
     // Print the Messenger's reply.
-    std::cout << "Reply: " << message.in() << std::endl;
+    std::cout << "Reply: " << message.in () << std::endl;
   }
   catch(CORBA::Exception const& ex) {
     std::cerr << "Caught CORBA::Exception : " << ex << std::endl;

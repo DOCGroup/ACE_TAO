@@ -17,7 +17,7 @@ TAO_Interpreter::~TAO_Interpreter ()
 }
 
 int
-TAO_Interpreter::build_tree (char const* constraints)
+TAO_Interpreter::build_tree (char const *constraints)
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
                     guard,
@@ -43,7 +43,7 @@ TAO_Interpreter::build_tree (char const* constraints)
 }
 
 int
-TAO_Interpreter::is_empty_string (char const* str)
+TAO_Interpreter::is_empty_string (char const *str)
 {
   int return_value = 0;
 

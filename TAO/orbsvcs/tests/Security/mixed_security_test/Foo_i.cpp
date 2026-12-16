@@ -39,7 +39,7 @@ Foo_i::baz ()
       // we go into this method, not whether the method itself operates
       // properly.
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_DEBUG ((LM_ERROR, "FOO (%P|%t) Caught exception, trying to obtain ClientCredentials"));
       ex._tao_print_exception ("Exception");

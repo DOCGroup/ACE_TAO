@@ -16,11 +16,8 @@ class Smart_Messenger_Proxy_Factory : public TAO_Messenger_Default_Proxy_Factory
 class Smart_Messenger_Proxy : public TAO_Messenger_Smart_Proxy_Base
 {
   public:
-    Smart_Messenger_Proxy(Messenger_ptr proxy, Logger_ptr logger);
-    CORBA::Boolean send_message(
-      char const * user_name,
-      char const * subject,
-      char *& message) override;
+    Smart_Messenger_Proxy (Messenger_ptr proxy, Logger_ptr logger);
+    CORBA::Boolean send_message (char const *user_name, char const *subject, char *&message) override;
   private:
     Logger_var logger_;
 };

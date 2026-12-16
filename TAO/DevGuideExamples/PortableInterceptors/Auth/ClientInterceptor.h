@@ -9,12 +9,12 @@ class ClientInterceptor
 : public virtual PortableInterceptor::ClientRequestInterceptor,
   public virtual ::CORBA::LocalObject
 {
- public:
+public:
   ClientInterceptor ();
 
   ~ClientInterceptor () override;
 
-  char * name () override;
+  char *name () override;
 
   void destroy () override;
 

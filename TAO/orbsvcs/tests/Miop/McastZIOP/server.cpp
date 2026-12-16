@@ -126,7 +126,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             {
               orb->run ();
             }
-          catch (CORBA::Exception const& ex)
+          catch (CORBA::Exception const & ex)
             {
               ex._tao_print_exception ("(%P|%t) server - Orb->run Exception caught:");
               exit_status = 1;
@@ -154,7 +154,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       else
         ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - Success!\n"));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("(%P|%t) server - Exception caught:");
       exit_status = 1;

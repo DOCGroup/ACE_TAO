@@ -135,8 +135,8 @@ void
 Stock_Database<CALLBACK_TYPE>::stop ()
 {
   ACE_WRITE_GUARD (ACE_RW_Thread_Mutex,
-                          guard,
-                          this->lock_);
+                   guard,
+                   this->lock_);
 
   this->active_ = false;
 }

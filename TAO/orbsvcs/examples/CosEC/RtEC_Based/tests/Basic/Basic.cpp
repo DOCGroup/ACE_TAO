@@ -2,7 +2,7 @@
 #include "CosEvent_Utilities.h"
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   Basic basic;
 
@@ -14,12 +14,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       basic.shutdown ();
     }
-  catch (CORBA::UserException const& ue)
+  catch (CORBA::UserException const &ue)
     {
       ue._tao_print_exception ("CosEC_Basic user exception: ");
       return 1;
     }
-  catch (CORBA::SystemException const& se)
+  catch (CORBA::SystemException const &se)
     {
       se._tao_print_exception ("CosEC_Basic system exception: ");
       return 1;
@@ -47,12 +47,12 @@ Basic::init (int argc, ACE_TCHAR *argv[])
 }
 
 void
-Basic::init_ORB  (int argc, ACE_TCHAR *argv [])
+Basic::init_ORB (int argc, ACE_TCHAR *argv[])
 {
   this->orb_ = CORBA::ORB_init (argc, argv);
 
   CORBA::Object_var poa_object  =
-    this->orb_->resolve_initial_references("RootPOA");
+    this->orb_->resolve_initial_references ("RootPOA");
 
   if (CORBA::is_nil (poa_object.in ()))
     ACE_ERROR ((LM_ERROR,

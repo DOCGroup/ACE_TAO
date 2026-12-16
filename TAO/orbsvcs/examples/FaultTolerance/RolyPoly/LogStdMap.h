@@ -20,7 +20,7 @@ public:
   class NotFound {};
 
   void
-  insert (RecordIdType const& ri, RecordValueType const& rv)
+  insert (RecordIdType const &ri, RecordValueType const &rv)
   {
     if (!map_.insert (std::make_pair (ri, rv)).second)
     {
@@ -29,14 +29,13 @@ public:
   }
 
   bool
-  contains (RecordIdType const& ri) const
+  contains (RecordIdType const &ri) const
   {
     return map_.count (ri) != 0;
   }
 
-
-  RecordValueType const&
-  lookup (RecordIdType const& ri) const
+  RecordValueType const &
+  lookup (RecordIdType const &ri) const
   {
     typename Map_::const_iterator i = map_.find (ri);
 

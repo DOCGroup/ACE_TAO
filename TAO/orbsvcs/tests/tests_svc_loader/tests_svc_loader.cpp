@@ -61,7 +61,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
         }
 
     }
-  catch (CORBA::SystemException const&)
+  catch (CORBA::SystemException const &)
     {
       ACE_DEBUG ((LM_ERROR,
                   "CORBA System Exception Raised!\n"));

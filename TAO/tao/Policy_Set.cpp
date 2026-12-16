@@ -22,7 +22,7 @@ TAO_Policy_Set::~TAO_Policy_Set ()
     {
       this->cleanup_i ();
     }
-  catch (::CORBA::Exception const&)
+  catch (::CORBA::Exception const &)
     {
       // Ignore exceptions...
     }
@@ -64,7 +64,7 @@ TAO_Policy_Set::TAO_Policy_Set (TAO_Policy_Set const &rhs)
           this->policy_list_[i] = copy._retn ();
         }
     }
-  catch (::CORBA::Exception const& ex)
+  catch (::CORBA::Exception const &ex)
     {
       if (TAO_debug_level > 4)
         ex._tao_print_exception ("TAO_Policy_Set::TAO_Policy_Set");

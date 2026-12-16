@@ -11,11 +11,11 @@ namespace TAO_Mixed_Security_Test
 {
   char const *cert_file = "cacert.pem";
 
-  ACE_TCHAR const *permitted_ior_file = ACE_TEXT("permitted.ior");
-  ACE_TCHAR const *permitted_ior = ACE_TEXT("file://permitted.ior");
+  ACE_TCHAR const *permitted_ior_file = ACE_TEXT ("permitted.ior");
+  ACE_TCHAR const *permitted_ior = ACE_TEXT ("file://permitted.ior");
 
-  ACE_TCHAR const *restricted_ior_file = ACE_TEXT("restricted.ior");
-  ACE_TCHAR const *restricted_ior = ACE_TEXT("file://restricted.ior");
+  ACE_TCHAR const *restricted_ior_file = ACE_TEXT ("restricted.ior");
+  ACE_TCHAR const *restricted_ior = ACE_TEXT ("file://restricted.ior");
 }
 
 #endif

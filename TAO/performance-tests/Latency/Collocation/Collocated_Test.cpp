@@ -31,7 +31,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 void
-set_priority()
+set_priority ()
 {
   int priority =
     (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO)
@@ -59,7 +59,7 @@ int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
   //Use Real-time Scheduling class if possible
-  set_priority();
+  set_priority ();
 
   try
     {
@@ -101,7 +101,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_Thread_Manager::instance ()->wait ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // Ignore exceptions..
     }

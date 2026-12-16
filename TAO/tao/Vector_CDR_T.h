@@ -71,7 +71,7 @@ namespace TAO
         tmp[i] = tmp_elem;
       }
 
-    tmp.swap(target);
+    tmp.swap (target);
     return true;
   }
 

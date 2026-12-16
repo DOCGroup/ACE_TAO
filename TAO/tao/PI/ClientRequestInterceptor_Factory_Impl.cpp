@@ -14,7 +14,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO::ClientRequestInterceptor_Adapter*
+TAO::ClientRequestInterceptor_Adapter *
 TAO_ClientRequestInterceptor_Adapter_Factory_Impl::create ()
 {
   TAO::ClientRequestInterceptor_Adapter_Impl* obj {};

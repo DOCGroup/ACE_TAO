@@ -73,7 +73,7 @@ run_main (int, ACE_TCHAR *[])
                       -1);
 
 
-  if (ACE_OS::write (fd, file_contents, sizeof(file_contents)) !=
+  if (ACE_OS::write (fd, file_contents, sizeof (file_contents)) !=
       (ssize_t) sizeof(file_contents))
     {
       ACE_OS::unlink (config);

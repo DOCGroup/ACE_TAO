@@ -198,20 +198,20 @@ ACE_TkReactor::register_handler_i (ACE_HANDLE handle,
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::CONNECT_MASK)){
       ACE_SET_BITS (condition, TK_READABLE); // connected, you may write
       ACE_SET_BITS (condition, TK_WRITABLE);  // connected, you have data/err
-  }
+    }
 #else
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::READ_MASK))
     ACE_SET_BITS (condition, TK_READABLE);
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::WRITE_MASK))
     ACE_SET_BITS (condition, TK_WRITABLE);
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::EXCEPT_MASK))
-    ACE_NOTSUP_RETURN(-1);
+    ACE_NOTSUP_RETURN (-1);
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::ACCEPT_MASK))
     ACE_SET_BITS (condition, TK_READABLE);
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::CONNECT_MASK)){
       ACE_SET_BITS (condition, TK_READABLE); // connected, you may write
       ACE_SET_BITS (condition, TK_WRITABLE);  // connected, you have data/err
-  }
+    }
 #endif /* !ACE_WIN32 */
 
   if (condition != 0)
@@ -377,7 +377,7 @@ ACE_TkReactor::reset_timer_interval
 long
 ACE_TkReactor::schedule_timer (ACE_Event_Handler *event_handler,
                                void const *arg,
-                ACE_Time_Value const &delay,
+                               ACE_Time_Value const &delay,
                                ACE_Time_Value const &interval)
 {
   ACE_TRACE ("ACE_TkReactor::schedule_timer");

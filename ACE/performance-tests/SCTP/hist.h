@@ -64,5 +64,5 @@ namespace ACE_SCTP
 
   void add_histogram(HIST dest, HIST source);
 
-  double histfloor(double x);
+  double histfloor (double x);
 }

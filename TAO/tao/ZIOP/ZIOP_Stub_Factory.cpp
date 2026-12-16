@@ -14,9 +14,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 TAO_ZIOP_Stub_Factory::~TAO_ZIOP_Stub_Factory () = default;
 
 TAO_Stub *
-TAO_ZIOP_Stub_Factory::create_stub (char const *repository_id,
-                                  TAO_MProfile const &profiles,
-                                  TAO_ORB_Core *orb_core)
+TAO_ZIOP_Stub_Factory::create_stub (char const *repository_id, TAO_MProfile const &profiles, TAO_ORB_Core *orb_core)
 {
   TAO_Stub *retval {};
 

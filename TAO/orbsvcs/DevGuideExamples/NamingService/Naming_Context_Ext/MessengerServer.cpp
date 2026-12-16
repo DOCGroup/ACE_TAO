@@ -11,7 +11,7 @@ ACE_TCHAR const * port = ACE_TEXT ("2809");
 int
 parse_args (int argc, ACE_TCHAR * argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:h:p:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:h:p:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -83,9 +83,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       CosNaming::NamingContext_var dummy = root->bind_new_context(name);
     }
 
-    name.length( 2 );
-    name[1].id = CORBA::string_dup( "leaf/esc-slash" );
-    name[1].kind = CORBA::string_dup( "kind2" );
+    name.length (2);
+    name[1].id = CORBA::string_dup ("leaf/esc-slash");
+    name[1].kind = CORBA::string_dup ("kind2");
 
     // Create an object
     PortableServer::Servant_var<Messenger_i> servant = new Messenger_i;

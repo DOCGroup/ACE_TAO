@@ -2,17 +2,17 @@
 #include "StateTransferC.h"
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       if (argc != 2)
-      {
-        ACE_DEBUG ((LM_ERROR, "Usage: %s <ior>\n", argv[0]));
-        return -1;
-      }
+        {
+          ACE_DEBUG ((LM_ERROR, "Usage: %s <ior>\n", argv[0]));
+          return -1;
+        }
 
       CORBA::Object_var obj = orb->string_to_object (argv[1]);
       StateTransfer_var server = StateTransfer::_narrow (obj.in ());

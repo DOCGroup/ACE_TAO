@@ -21,7 +21,7 @@ Timer_Handler::handle_timeout (ACE_Time_Value const &,
     {
       this->rh_->test_method (this->send_time_);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Exception in Timer_Handler::handle_timeout\n");

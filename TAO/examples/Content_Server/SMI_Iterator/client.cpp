@@ -21,7 +21,7 @@ int spawn_viewer (char const *content_type,
                   char const *filename);
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -74,7 +74,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Get a Content_Iterator
       Web_Server::Content_Iterator_var contents;
       Web_Server::Metadata_Type_var metadata;
-      factory->get_iterator (ACE_TEXT_ALWAYS_CHAR(argv[1]),
+      factory->get_iterator (ACE_TEXT_ALWAYS_CHAR (argv[1]),
                              contents,
                              metadata);
 
@@ -176,7 +176,7 @@ int retrieve_data (char const *content_type,
 
   // Now spawn a view to display the retrieved data.
   if (::spawn_viewer (content_type,
-                      ACE_TEXT_ALWAYS_CHAR(file_addr.get_path_name ())) != 0)
+                      ACE_TEXT_ALWAYS_CHAR (file_addr.get_path_name ())) != 0)
     return -1;
 
   return 0;

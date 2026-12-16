@@ -62,7 +62,7 @@ TAO_Thread_Lane_Resources::has_acceptor_registry_been_created () const
 }
 
 int
-TAO_Thread_Lane_Resources::is_collocated (TAO_MProfile const& mprofile)
+TAO_Thread_Lane_Resources::is_collocated (TAO_MProfile const & mprofile)
 {
   if (!this->has_acceptor_registry_been_created ())
     {

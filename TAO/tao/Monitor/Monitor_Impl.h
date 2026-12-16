@@ -16,7 +16,7 @@ namespace TAO_Monitor
 {
   TAO_Monitor_Export void get_monitor_data (
    ::ACE::Monitor_Control::Monitor_Base *monitor,
-   Monitor::Data& data,
+   Monitor::Data &data,
    bool clear);
 }
 
@@ -27,24 +27,20 @@ public:
   /// Constructor
   Monitor_Impl (CORBA::ORB_ptr orb);
 
-  ::Monitor::NameList * get_statistic_names (char const * filter) override;
+  ::Monitor::NameList * get_statistic_names (char const *filter) override;
 
-  ::Monitor::DataList * get_statistics (
-      ::Monitor::NameList const & names) override;
+  ::Monitor::DataList * get_statistics (::Monitor::NameList const &names) override;
 
-  ::Monitor::DataList * get_and_clear_statistics (
-      ::Monitor::NameList const & names) override;
+  ::Monitor::DataList * get_and_clear_statistics (::Monitor::NameList const &names) override;
 
-  ::Monitor::NameList * clear_statistics (
-    ::Monitor::NameList const & names) override;
+  ::Monitor::NameList * clear_statistics (::Monitor::NameList const &names) override;
 
   ::Monitor::ConstraintStructList * register_constraint (
-      ::Monitor::NameList const & names,
-      char const * cs,
+      ::Monitor::NameList const &names,
+      char const *cs,
       ::Monitor::Subscriber_ptr sub) override;
 
-  void unregister_constraints (
-      ::Monitor::ConstraintStructList const & constraint) override;
+  void unregister_constraints (::Monitor::ConstraintStructList const &constraint) override;
 
 private:
   Monitor_Impl (Monitor_Impl const &) = delete;

@@ -31,15 +31,15 @@ public:
     std::string               class_name;
   };
 
-  static TAO_Notify_Tracker& get_instance();
+  static TAO_Notify_Tracker &get_instance ();
 
-  void add( TAO_Notify_Refcountable* p);
+  void add (TAO_Notify_Refcountable *p);
 
-  void remove( TAO_Notify_Refcountable const* p);
+  void remove (TAO_Notify_Refcountable const *p);
 
-  Entry find( TAO_Notify_Refcountable const* p) const;
+  Entry find (TAO_Notify_Refcountable const *p) const;
 
-  void dump( char const* title = nullptr );
+  void dump (char const *title = nullptr);
 
 private:
   TAO_Notify_Tracker();
@@ -55,9 +55,9 @@ private:
 };
 
 void
-TAO_Notify_Refcountable::diagnostic_dump( char const* title )
+TAO_Notify_Refcountable::diagnostic_dump (char const *title)
 {
-  TAO_Notify_Tracker::get_instance().dump( title );
+  TAO_Notify_Tracker::get_instance ().dump (title);
 }
 
 #endif /* TAO_NOTIFY_REFCOUNT_DIAGNOSTICS */
@@ -146,7 +146,7 @@ TAO_Notify_Tracker::~TAO_Notify_Tracker()
 }
 
 void
-TAO_Notify_Tracker::dump( char const* title )
+TAO_Notify_Tracker::dump (char const *title)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
 
@@ -166,9 +166,8 @@ TAO_Notify_Tracker::dump( char const* title )
   last_dump_count_ = current_count;
 }
 
-
-TAO_Notify_Tracker&
-TAO_Notify_Tracker::get_instance()
+TAO_Notify_Tracker &
+TAO_Notify_Tracker::get_instance ()
 {
   if ( s_instance.get() == 0 )
   {
@@ -178,7 +177,7 @@ TAO_Notify_Tracker::get_instance()
 }
 
 void
-TAO_Notify_Tracker::add( TAO_Notify_Refcountable* p )
+TAO_Notify_Tracker::add (TAO_Notify_Refcountable *p)
 {
   if ( p == nullptr ) return;
 
@@ -201,7 +200,7 @@ TAO_Notify_Tracker::add( TAO_Notify_Refcountable* p )
 }
 
 void
-TAO_Notify_Tracker::remove( TAO_Notify_Refcountable const* p )
+TAO_Notify_Tracker::remove (TAO_Notify_Refcountable const *p)
 {
   if ( p == nullptr ) return;
 
@@ -221,7 +220,7 @@ TAO_Notify_Tracker::remove( TAO_Notify_Refcountable const* p )
 }
 
 TAO_Notify_Tracker::Entry
-TAO_Notify_Tracker::find( TAO_Notify_Refcountable const* p) const
+TAO_Notify_Tracker::find (TAO_Notify_Refcountable const *p) const
 {
   Entry e = { nullptr, "" };
   if ( p == nullptr ) return e;

@@ -224,8 +224,7 @@ TAO_AV_TCP_Object::send_frame (iovec const *iov,
 }
 
 int
-TAO_AV_TCP_Object::send_frame (char const*buf,
-                               size_t len)
+TAO_AV_TCP_Object::send_frame (char const *buf, size_t len)
 {
   int result = this->transport_->send (buf, len, nullptr);
   return result;
@@ -544,7 +543,7 @@ TAO_AV_TCP_Acceptor::open_default (TAO_Base_StreamEndPoint *endpoint,
   this->endpoint_ = endpoint;
   this->entry_ = entry;
   if (flow_comp == TAO_AV_Core::TAO_AV_CONTROL)
-    this->flowname_ = TAO_AV_Core::get_control_flowname (entry->flowname());
+    this->flowname_ = TAO_AV_Core::get_control_flowname (entry->flowname ());
   else
   this->flowname_ = entry->flowname ();
 

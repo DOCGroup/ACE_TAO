@@ -74,8 +74,7 @@ public:
                                             CORBA::Boolean_out is_met) override;
 
   /// destroys this FDev.
-  void destroy (AVStreams::FlowEndPoint_ptr the_ep,
-                char const * fdev_name) override;
+  void destroy (AVStreams::FlowEndPoint_ptr the_ep, char const *fdev_name) override;
 
 protected:
   ACE_DLList <TAO_FlowProducer> producer_list_;

@@ -15,7 +15,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Listing 2
 
   // Listing 3 code/ch21
-  ACE_TCHAR *naming_options_argv[] = { argv[0] };
+  ACE_TCHAR *naming_options_argv[] = {argv[0]};
   name_options->parse_args
     (sizeof(naming_options_argv) / sizeof(ACE_TCHAR*),
      naming_options_argv);

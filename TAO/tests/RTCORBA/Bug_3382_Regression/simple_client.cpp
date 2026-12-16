@@ -8,7 +8,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int result = 0;
 
-   ACE_DEBUG ((LM_DEBUG, "Testing : "));
+  ACE_DEBUG ((LM_DEBUG, "Testing : "));
 
   for (int arg_i = 0; arg_i < argc; ++arg_i)
     {
@@ -50,11 +50,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                     pm->to_native (corba1, native2) &&
                     pm->to_CORBA (native2, corba2)))
                 {
-                  ACE_DEBUG ((LM_DEBUG, "ERROR : Mapping reported false during CORBA %d -> Native %d -> CORBA %d -> Native %d\n",
-                                                    i,
-                                                    native1,
-                                                    corba1,
-                                                    native2
+                  ACE_DEBUG ((LM_DEBUG,
+                              "ERROR : Mapping reported false during CORBA %d -> Native %d -> CORBA %d -> Native %d\n",
+                              i,
+                              native1,
+                              corba1,
+                              native2
                                                     ));
                 }
               else if (! (corba2 == corba1 && native1 == native2))
@@ -80,16 +81,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       try
         {
           i = current->the_priority ();
-          ACE_DEBUG ((LM_DEBUG, "ERROR: Unexpectedly was able to access thread CORBA priority of %d when it hadn't been set\n", i));
+          ACE_DEBUG ((LM_DEBUG,
+                      "ERROR: Unexpectedly was able to access thread CORBA priority of %d when it hadn't been set\n",
+                      i));
           result = -1;
         }
       catch (CORBA::INITIALIZE const &)
         {
           // This is what should happen
         }
-      catch (CORBA::Exception const & ex)
+      catch (CORBA::Exception const &ex)
         {
-          ex._tao_print_exception ("ERROR: Unexpected exception type accessing thread CORBA priority when it hadn't been set: ");
+          ex._tao_print_exception (
+            "ERROR: Unexpected exception type accessing thread CORBA priority when it hadn't been set: ");
           result = -1;
         }
       catch (...)
@@ -111,7 +115,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           // This is what should happen
         }
-      catch (CORBA::Exception const & ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("ERROR: Unexpected exception type setting an invalid CORBA priority");
           result = -1;
@@ -122,7 +126,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           result = -1;
         }
     }
-  catch (CORBA::Exception const & ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("ERROR: Unexpected exception ");
       result = -1;

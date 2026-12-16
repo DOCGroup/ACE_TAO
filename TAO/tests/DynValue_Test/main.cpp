@@ -11,7 +11,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // DynValue_Test::BoxedLong
       ////////////////////////////////////////////
 
-      CORBA::Long const l1= -157;
+      CORBA::Long const l1 = -157;
 
       ACE_DEBUG ((LM_DEBUG,
                   "%N:%l Creating DynValue_Test::BoxedLong\n"));
@@ -257,8 +257,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // DynValue_Test::NestedValue
       ////////////////////////////////////////////
 
-      CORBA::Short const s1= -17;
-      CORBA::Short const s2= -23;
+      CORBA::Short const s1 = -17;
+      CORBA::Short const s2 = -23;
 
       ACE_DEBUG ((LM_DEBUG,
                   "\n%N:%l Creating DynValue_Test::NestedValue\n"));
@@ -760,8 +760,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // DynValue_Test::Trunc
       ////////////////////////////////////////////
 
-      CORBA::Short const us1= 12345;
-      CORBA::Short const us2= 321;
+      CORBA::Short const us1 = 12345;
+      CORBA::Short const us2 = 321;
 
       DynValue_Test::NullValue *p_myNullValue2 =0;
       ACE_NEW_THROW_EX (p_myNullValue2, NullValue_impl, CORBA::NO_MEMORY ());
@@ -1214,7 +1214,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       ACE_DEBUG ((LM_INFO, "COMM_FAILURE\n"));
     }
-  catch (CORBA::Exception const & ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Tests failed with CORBA exception:");
       return 1;

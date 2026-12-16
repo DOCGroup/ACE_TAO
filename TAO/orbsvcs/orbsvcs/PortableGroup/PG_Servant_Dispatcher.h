@@ -39,7 +39,8 @@ public:
   /// Pre_invoke collocated request.
   void pre_invoke_collocated_request (TAO_Root_POA &poa,
                                       CORBA::Short servant_priority,
-                                      TAO::Portable_Server::Servant_Upcall::Pre_Invoke_State &pre_invoke_state) override;
+                                      TAO::Portable_Server::Servant_Upcall::Pre_Invoke_State
+                                        &pre_invoke_state) override;
 
   /// Post_invoke request.
   void post_invoke (TAO_Root_POA &poa,

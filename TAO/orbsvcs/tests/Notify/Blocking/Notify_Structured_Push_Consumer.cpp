@@ -72,16 +72,16 @@ void
 Notify_Structured_Push_Consumer::push_structured_event (
   CosNotification::StructuredEvent const& event)
 {
-  ACE_DEBUG((LM_DEBUG, "-"));
-  ACE_UNUSED_ARG(event);
+  ACE_DEBUG ((LM_DEBUG, "-"));
+  ACE_UNUSED_ARG (event);
 
   this->count_++;
   if (this->count_ > this->expected_)
-  {
-    ACE_ERROR ((LM_ERROR,
-      ACE_TEXT ("Structured Consumer (%P|%t): ERROR: too ")
-      ACE_TEXT ("many events received.\n")));
-  }
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("Structured Consumer (%P|%t): ERROR: too ")
+                  ACE_TEXT ("many events received.\n")));
+    }
 
   if (this->count_ >= this->expected_)
   {

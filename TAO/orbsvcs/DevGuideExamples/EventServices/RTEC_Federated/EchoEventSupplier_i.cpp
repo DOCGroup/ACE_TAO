@@ -4,8 +4,8 @@
 #include "EchoEventSupplier_i.h"
 #include "tao/PortableServer/PS_CurrentC.h"
 
-EchoEventSupplier_i::EchoEventSupplier_i(CORBA::ORB_ptr orb)
-  : orb_(CORBA::ORB::_duplicate(orb))
+EchoEventSupplier_i::EchoEventSupplier_i (CORBA::ORB_ptr orb)
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 

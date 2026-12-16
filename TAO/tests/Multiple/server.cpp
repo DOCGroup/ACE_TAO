@@ -8,7 +8,7 @@ const ACE_TCHAR *ior_output_file = ACE_TEXT("test.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -32,7 +32,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -57,7 +57,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // with the "real" servant.
       PortableServer::ObjectId_var id = poa->activate_object (std::addressof (servant));
       CORBA::Object_var object_act = poa->id_to_reference (id.in ());
-      Delegated_Bottom_Impl delegated_servant(
+      Delegated_Bottom_Impl delegated_servant (
                               Multiple::Bottom::_narrow (object_act.in ()),
                               orb.in ());
 
@@ -88,11 +88,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_OS::fclose (output_file);
 
       // Activate the POAManager
-      poa_manager->activate();
+      poa_manager->activate ();
 
-      orb->run();
+      orb->run ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Multiple Execution Interrupted Exception!\n");

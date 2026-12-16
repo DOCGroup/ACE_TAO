@@ -57,7 +57,7 @@ public:
    */
   /// @{
   /// Return the name of this ServerRequestinterceptor.
-  char * name () override;
+  char *name () override;
 
   void destroy () override;
 

@@ -66,7 +66,7 @@ Server_Task::svc ()
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   CORBA::ORB_var s_orb;
   try
@@ -75,7 +75,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var o = s_orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var rootpoa = PortableServer::POA::_narrow (o.in());
-      if (CORBA::is_nil (rootpoa.in()))
+      if (CORBA::is_nil (rootpoa.in ()))
         ACE_ERROR_RETURN ((LM_ERROR, "(%P|%t): failed to get root poa\n"), 1);
 
       PortableServer::POAManager_var poamgr = rootpoa->the_POAManager();
@@ -84,7 +84,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (foo, Foo_Impl, 1);
       PortableServer::ServantBase_var owner_transfer (foo);
       PortableServer::ObjectId_var id = rootpoa->activate_object (foo);
-      o = rootpoa->id_to_reference (id.in());
+      o = rootpoa->id_to_reference (id.in ());
 
       Foo_Impl* foo2 {};
       ACE_NEW_RETURN (foo2, Foo_Impl, 1);
@@ -93,11 +93,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       poamgr->activate ();
 
-      foo->ior_from_main_ = s_orb->object_to_string (o.in());
+      foo->ior_from_main_ = s_orb->object_to_string (o.in ());
       foo2->ior_from_main_ = foo->ior_from_main_;
 
-      Server_Task server(s_orb.in());
-      server.activate(1); // activate one thread running the task
+      Server_Task server (s_orb.in ());
+      server.activate (1); // activate one thread running the task
 
       foo_var f = foo::_narrow (o.in());  // ignore the possibility that
                                           // it's not a 'foo' since we

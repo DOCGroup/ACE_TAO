@@ -201,7 +201,6 @@ DllORB::fini ()
   return 0;
 }
 
-
 int DllORB::svc ()
 {
   mp_barrier_->wait ();

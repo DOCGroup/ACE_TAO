@@ -176,10 +176,10 @@ ACE_SCTP::HIST runUnmarshalledOctetTest(ACE_CDR::Octet *buf, size_t seqLen, ACE_
                       0);
 
   // prime the client and server before starting the test
-  for(cnt=0;cnt<primerIterations;++cnt){
+  for (cnt = 0; cnt < primerIterations; ++cnt){
     // send message size
     // TODO : The message length should be CDR encoded
-    ACE_CDR::ULong msgLenExpressed = ACE_HTONL(msgLen);
+    ACE_CDR::ULong msgLenExpressed = ACE_HTONL (msgLen);
     if (-1 == stream.send_n (&msgLenExpressed, ACE_CDR::LONG_SIZE, nullptr, &bt))
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),
@@ -222,7 +222,7 @@ ACE_SCTP::HIST runUnmarshalledOctetTest(ACE_CDR::Octet *buf, size_t seqLen, ACE_
                         ACE_TEXT ("ACE_OS::gethrtime()")),
                        0);
 
-    ACE_CDR::ULong msgLenExpressed = ACE_HTONL(msgLen);
+    ACE_CDR::ULong msgLenExpressed = ACE_HTONL (msgLen);
     iov[0].iov_base = reinterpret_cast<char *> (&msgLenExpressed);
     iov[0].iov_len = ACE_CDR::LONG_SIZE;
     iov[1].iov_base = reinterpret_cast<char *> (buf);

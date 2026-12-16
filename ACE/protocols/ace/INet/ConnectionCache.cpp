@@ -46,7 +46,7 @@ namespace ACE
           }
       }
 
-    ConnectionCacheKey& ConnectionCacheKey::operator =(ConnectionCacheKey const& cachekey)
+    ConnectionCacheKey& ConnectionCacheKey::operator = (ConnectionCacheKey const& cachekey)
       {
         if (this != std::addressof (cachekey))
           {
@@ -108,7 +108,7 @@ namespace ACE
         return *this;
       }
 
-    ConnectionCache::ConnectionCache(size_t size)
+    ConnectionCache::ConnectionCache (size_t size)
       : condition_ (lock_),
         cache_map_ (size)
       {
@@ -137,7 +137,7 @@ namespace ACE
                                         cacheval) != -1;
       }
 
-    bool ConnectionCache::claim_existing_connection(ConnectionKey const& key,
+    bool ConnectionCache::claim_existing_connection (ConnectionKey const& key,
                                                     connection_type*& connection,
                                                     ConnectionCacheValue::State& state)
       {
@@ -165,7 +165,7 @@ namespace ACE
         return false;
       }
 
-    bool ConnectionCache::claim_connection(ConnectionKey const& key,
+    bool ConnectionCache::claim_connection (ConnectionKey const& key,
                                            connection_type*& connection,
                                            factory_type const& connection_factory,
                                            bool wait)
@@ -246,8 +246,7 @@ namespace ACE
           }
       }
 
-    bool ConnectionCache::release_connection(ConnectionKey const& key,
-                                             connection_type* connection)
+    bool ConnectionCache::release_connection (ConnectionKey const& key, connection_type* connection)
       {
         INET_TRACE ("ConnectionCache::release_connection");
 
@@ -282,8 +281,7 @@ namespace ACE
           return false;
       }
 
-    bool ConnectionCache::close_connection(ConnectionKey const& key,
-                                           connection_type* connection)
+    bool ConnectionCache::close_connection (ConnectionKey const& key, connection_type* connection)
       {
         INET_TRACE ("ConnectionCache::close_connection");
 
@@ -321,7 +319,7 @@ namespace ACE
           return false;
       }
 
-    bool ConnectionCache::has_connection(ConnectionKey const& key)
+    bool ConnectionCache::has_connection (ConnectionKey const& key)
       {
         INET_TRACE ("ConnectionCache::has_connection");
 
@@ -335,7 +333,7 @@ namespace ACE
                   cacheval.state () != ConnectionCacheValue::CST_CLOSED);
       }
 
-    void ConnectionCache::close_all_connections()
+    void ConnectionCache::close_all_connections ()
       {
         INET_TRACE ("ConnectionCache::close_all_connections");
 
