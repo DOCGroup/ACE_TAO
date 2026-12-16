@@ -35,7 +35,6 @@ public:
 
   /// Destructor
   ~TAO_Notify_AnyEvent_No_Copy () override;
-
   TAO_Notify_AnyEvent_No_Copy (TAO_Notify_AnyEvent_No_Copy const &) = delete;
   TAO_Notify_AnyEvent_No_Copy (TAO_Notify_AnyEvent_No_Copy &&) = delete;
   TAO_Notify_AnyEvent_No_Copy &operator= (TAO_Notify_AnyEvent_No_Copy const &) = delete;
@@ -98,7 +97,6 @@ public:
 
   /// Destructor
   ~TAO_Notify_AnyEvent () override;
-
   TAO_Notify_AnyEvent (TAO_Notify_AnyEvent const &) = delete;
   TAO_Notify_AnyEvent (TAO_Notify_AnyEvent &&) = delete;
   TAO_Notify_AnyEvent &operator= (TAO_Notify_AnyEvent const &) = delete;

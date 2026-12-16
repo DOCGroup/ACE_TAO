@@ -25,7 +25,6 @@ public:
 
   /// Destructor.
   ~Consumer_i () = default;
-
   Consumer_i (Consumer_i const &) = delete;
   Consumer_i &operator= (Consumer_i const &) = delete;
   Consumer_i (Consumer_i &&) = delete;

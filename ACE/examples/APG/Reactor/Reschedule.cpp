@@ -31,7 +31,6 @@ public:
       currentInterval_(currentInterval)
   {
   }
-
   SigintHandler (SigintHandler const &) = delete;
   SigintHandler (SigintHandler &&) = delete;
   SigintHandler &operator= (SigintHandler const &) = delete;

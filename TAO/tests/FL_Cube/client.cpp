@@ -20,7 +20,6 @@ public:
   // ctor
 
   ~Client ();
-
   Client (Client const &) = delete;
   Client (Client &&) = delete;
   Client &operator= (Client const &) = delete;

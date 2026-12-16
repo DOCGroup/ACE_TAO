@@ -47,7 +47,6 @@ namespace TAO
       /// Constructor
       ObjectCredentialsPolicy (
         SecurityLevel3::OwnCredentialsList const & creds);
-
       ObjectCredentialsPolicy (ObjectCredentialsPolicy const &) = delete;
       ObjectCredentialsPolicy (ObjectCredentialsPolicy &&) = delete;
       ObjectCredentialsPolicy &operator= (ObjectCredentialsPolicy const &) = delete;

@@ -14,7 +14,6 @@ class Sender
 public:
   /// Constructor
   Sender (CORBA::ORB_ptr orb);
-
   Sender (Sender const &) = delete;
   Sender (Sender &&) = delete;
   Sender &operator= (Sender const &) = delete;

@@ -66,7 +66,6 @@ public:
 
   /// Destructor.
   ~Text_Input_Device_Wrapper () override;
-
   Text_Input_Device_Wrapper (Text_Input_Device_Wrapper const &) = delete;
   Text_Input_Device_Wrapper (Text_Input_Device_Wrapper &&) = delete;
   Text_Input_Device_Wrapper &operator= (Text_Input_Device_Wrapper const &) = delete;
@@ -119,7 +118,6 @@ public:
 
   /// Default constructor.
   Text_Output_Device_Wrapper (int logging = 0);
-
   Text_Output_Device_Wrapper (Text_Output_Device_Wrapper const &) = delete;
   Text_Output_Device_Wrapper (Text_Output_Device_Wrapper &&) = delete;
   Text_Output_Device_Wrapper &operator= (Text_Output_Device_Wrapper const &) = delete;
@@ -167,7 +165,6 @@ public:
 
   /// Destructor.
   ~User_Input_Task () override;
-
   User_Input_Task (User_Input_Task const &) = delete;
   User_Input_Task (User_Input_Task &&) = delete;
   User_Input_Task &operator= (User_Input_Task const &) = delete;
@@ -247,7 +244,6 @@ public:
 
   /// Destructor.
   ~BPR_Handler_Base () override;
-
   BPR_Handler_Base (BPR_Handler_Base const &) = delete;
   BPR_Handler_Base (BPR_Handler_Base &&) = delete;
   BPR_Handler_Base &operator= (BPR_Handler_Base const &) = delete;
@@ -297,7 +293,6 @@ public:
 
   /// Destructor.
   ~Send_Handler () override;
-
   Send_Handler (Send_Handler const &) = delete;
   Send_Handler (Send_Handler &&) = delete;
   Send_Handler &operator= (Send_Handler const &) = delete;
@@ -344,7 +339,6 @@ public:
 
   /// Destructor.
   ~Termination_Handler () override;
-
   Termination_Handler (Termination_Handler const &) = delete;
   Termination_Handler (Termination_Handler &&) = delete;
   Termination_Handler &operator= (Termination_Handler const &) = delete;
@@ -384,7 +378,6 @@ public:
 
   /// Destructor.
   ~Thread_Bounded_Packet_Relay_Driver () override;
-
   Thread_Bounded_Packet_Relay_Driver (Thread_Bounded_Packet_Relay_Driver const &) = delete;
   Thread_Bounded_Packet_Relay_Driver (Thread_Bounded_Packet_Relay_Driver &&) = delete;
   Thread_Bounded_Packet_Relay_Driver &operator= (Thread_Bounded_Packet_Relay_Driver const &) = delete;

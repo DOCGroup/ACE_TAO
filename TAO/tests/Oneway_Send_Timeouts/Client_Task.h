@@ -12,7 +12,6 @@ public:
   Client_Task (std::string const& args)
     : args_ (args)
   {}
-
   Client_Task (Client_Task const &) = delete;
   Client_Task &operator= (Client_Task const &) = delete;
   Client_Task (Client_Task &&) = delete;

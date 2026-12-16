@@ -30,7 +30,6 @@ class RtEC_Based_CosEC : public CosEC_ServantBase
 
   /// Destructor.
   ~RtEC_Based_CosEC () override;
-
   RtEC_Based_CosEC (RtEC_Based_CosEC const &) = delete;
   RtEC_Based_CosEC (RtEC_Based_CosEC &&) = delete;
   RtEC_Based_CosEC &operator= (RtEC_Based_CosEC const &) = delete;

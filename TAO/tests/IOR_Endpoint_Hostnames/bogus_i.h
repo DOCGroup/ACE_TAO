@@ -10,7 +10,6 @@ class bogus
 public:
   bogus ();
   ~bogus () override;
-
   bogus (bogus const &) = delete;
   bogus (bogus &&) = delete;
   bogus &operator= (bogus const &) = delete;

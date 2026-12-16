@@ -19,7 +19,6 @@ struct bug3688_Export TestListener
     std::string const & rc_filterExpression = "");
 
   ~TestListener() override;
-
   TestListener (TestListener const&) = delete;
   TestListener (TestListener&&) = delete;
   TestListener& operator= (TestListener const&) = delete;

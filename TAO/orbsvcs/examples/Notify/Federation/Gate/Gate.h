@@ -31,7 +31,6 @@ public:
   Gate (ACE_INET_Addr const& group,
         CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin,
         CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin);
-
   Gate (Gate const&) = delete;
   Gate& operator= (Gate const&) = delete;
   Gate (Gate&&) = delete;

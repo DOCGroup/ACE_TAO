@@ -15,7 +15,6 @@ class Callback_i
 public:
   /// ctor
   Callback_i (CORBA::ORB_ptr orb);
-
   Callback_i (Callback_i const &) = delete;
   Callback_i (Callback_i &&) = delete;
   Callback_i &operator= (Callback_i const &) = delete;
@@ -41,7 +40,6 @@ class Simple_Server_i : public POA_Simple_Server
 public:
   /// ctor
   Simple_Server_i (CORBA::ORB_ptr orb);
-
   Simple_Server_i (Simple_Server_i const &) = delete;
   Simple_Server_i (Simple_Server_i &&) = delete;
   Simple_Server_i &operator= (Simple_Server_i const &) = delete;
@@ -75,7 +73,6 @@ class Middle_i : public virtual POA_Simple_Server
 public:
   Middle_i (CORBA::ORB_ptr orb,
             Simple_Server_ptr server);
-
   Middle_i (Middle_i const &) = delete;
   Middle_i (Middle_i &&) = delete;
   Middle_i &operator= (Middle_i const &) = delete;

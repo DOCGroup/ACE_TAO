@@ -21,7 +21,6 @@ class JAWS_Concurrency_Base : public ACE_Task<ACE_SYNCH>
 {
 public:
   JAWS_Concurrency_Base ();
-
   JAWS_Concurrency_Base (JAWS_Concurrency_Base const &) = delete;
   JAWS_Concurrency_Base (JAWS_Concurrency_Base &&) = delete;
   JAWS_Concurrency_Base &operator= (JAWS_Concurrency_Base const &) = delete;
@@ -40,7 +39,6 @@ class JAWS_Dispatch_Policy
 public:
   JAWS_Dispatch_Policy ();
   virtual ~JAWS_Dispatch_Policy ();
-
   JAWS_Dispatch_Policy (JAWS_Dispatch_Policy const &) = delete;
   JAWS_Dispatch_Policy (JAWS_Dispatch_Policy &&) = delete;
   JAWS_Dispatch_Policy &operator= (JAWS_Dispatch_Policy const &) = delete;
@@ -58,7 +56,6 @@ class JAWS_Dispatcher
 {
 public:
   JAWS_Dispatcher (JAWS_Dispatch_Policy *policy);
-
   JAWS_Dispatcher (JAWS_Dispatcher const &) = delete;
   JAWS_Dispatcher (JAWS_Dispatcher &&) = delete;
   JAWS_Dispatcher &operator= (JAWS_Dispatcher const &) = delete;

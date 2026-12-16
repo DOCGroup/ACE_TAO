@@ -46,7 +46,6 @@ namespace TAO_Notify
   public:
     XML_Topology_Factory ();
     ~XML_Topology_Factory () override;
-
     XML_Topology_Factory (XML_Topology_Factory const &) = delete;
     XML_Topology_Factory (XML_Topology_Factory &&) = delete;
     XML_Topology_Factory &operator= (XML_Topology_Factory const &) = delete;

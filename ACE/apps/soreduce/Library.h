@@ -26,7 +26,6 @@ class MPC_Generator
 public:
   MPC_Generator (ACE_CString const& libname);
   virtual ~MPC_Generator();
-
   MPC_Generator (MPC_Generator const &) = delete;
   MPC_Generator (MPC_Generator &&) = delete;
   MPC_Generator &operator= (MPC_Generator const &) = delete;
@@ -50,7 +49,6 @@ class MPC_ACE_Dep_Lib : public MPC_Generator
 {
 public:
   MPC_ACE_Dep_Lib (ACE_CString const& libname);
-
   MPC_ACE_Dep_Lib (MPC_ACE_Dep_Lib const &) = delete;
   MPC_ACE_Dep_Lib (MPC_ACE_Dep_Lib &&) = delete;
   MPC_ACE_Dep_Lib &operator= (MPC_ACE_Dep_Lib const &) = delete;
@@ -66,7 +64,6 @@ class MPC_TAO_Lib : public MPC_ACE_Dep_Lib
 {
 public:
   MPC_TAO_Lib (ACE_CString const& libname);
-
   MPC_TAO_Lib (MPC_TAO_Lib const &) = delete;
   MPC_TAO_Lib (MPC_TAO_Lib &&) = delete;
   MPC_TAO_Lib &operator= (MPC_TAO_Lib const &) = delete;
@@ -87,7 +84,6 @@ class MPC_TAO_Dep_Lib : public MPC_TAO_Lib
 {
 public:
   MPC_TAO_Dep_Lib (ACE_CString const& );
-
   MPC_TAO_Dep_Lib (MPC_TAO_Dep_Lib const &) = delete;
   MPC_TAO_Dep_Lib (MPC_TAO_Dep_Lib &&) = delete;
   MPC_TAO_Dep_Lib &operator= (MPC_TAO_Dep_Lib const &) = delete;
@@ -111,7 +107,6 @@ public:
   /// Constructor is responsible for loading all of the modules related to the
   /// library
   ~Library ();
-
   Library (Library const &) = delete;
   Library (Library &&) = delete;
   Library &operator= (Library const &) = delete;

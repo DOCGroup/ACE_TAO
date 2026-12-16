@@ -86,7 +86,6 @@ public:
   /// Destructor - make virtual for proper destruction of inherited
   /// classes.
   ~ACE_Timer_Queue_T () override;
-
   ACE_Timer_Queue_T (ACE_Timer_Queue_T const &) = delete;
   ACE_Timer_Queue_T (ACE_Timer_Queue_T &&) = delete;
   ACE_Timer_Queue_T &operator= (ACE_Timer_Queue_T const &) = delete;

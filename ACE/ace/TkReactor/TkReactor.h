@@ -58,7 +58,6 @@ public:
                  ACE_Sig_Handler * = nullptr);
 
   ~ACE_TkReactor () override;
-
   ACE_TkReactor (ACE_TkReactor &&) = delete;
   ACE_TkReactor &operator = (ACE_TkReactor &&) = delete;
 

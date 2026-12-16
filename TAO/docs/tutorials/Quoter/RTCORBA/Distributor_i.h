@@ -44,7 +44,6 @@ public:
 
   /// Destructor
   ~StockDistributor_i () override;
-
   StockDistributor_i (StockDistributor_i const &) = delete;
   StockDistributor_i (StockDistributor_i &&) = delete;
   StockDistributor_i &operator= (StockDistributor_i const &) = delete;
@@ -144,7 +143,6 @@ public:
 
   /// Destructor.
   ~StockQuoter_i () override;
-
   StockQuoter_i (StockQuoter_i const &) = delete;
   StockQuoter_i (StockQuoter_i &&) = delete;
   StockQuoter_i &operator= (StockQuoter_i const &) = delete;
@@ -179,7 +177,6 @@ public:
 
   /// Destructor
   ~StockDistributorHome_i () override;
-
   StockDistributorHome_i (StockDistributorHome_i const &) = delete;
   StockDistributorHome_i (StockDistributorHome_i &&) = delete;
   StockDistributorHome_i &operator= (StockDistributorHome_i const &) = delete;

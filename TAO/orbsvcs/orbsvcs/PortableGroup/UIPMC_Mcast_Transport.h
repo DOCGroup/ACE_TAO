@@ -50,7 +50,6 @@ public:
                              TAO_ORB_Core *orb_core);
 
   ~TAO_UIPMC_Mcast_Transport () override;
-
   TAO_UIPMC_Mcast_Transport (TAO_UIPMC_Mcast_Transport const &) = delete;
   TAO_UIPMC_Mcast_Transport (TAO_UIPMC_Mcast_Transport &&) = delete;
   TAO_UIPMC_Mcast_Transport & operator= (TAO_UIPMC_Mcast_Transport const &) = delete;

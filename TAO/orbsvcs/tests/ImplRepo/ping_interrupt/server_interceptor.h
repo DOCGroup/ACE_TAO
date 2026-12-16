@@ -27,7 +27,6 @@ public:
 
   // dotr.
   ~Ping_Death_Request_Interceptor () override;
-
   Ping_Death_Request_Interceptor (Ping_Death_Request_Interceptor const &) = delete;
   Ping_Death_Request_Interceptor (Ping_Death_Request_Interceptor &&) = delete;
   Ping_Death_Request_Interceptor &operator= (Ping_Death_Request_Interceptor const &) = delete;

@@ -25,7 +25,6 @@ class RND_Consumer
 public:
   /// Constructor
   RND_Consumer (RND_Driver *driver);
-
   RND_Consumer (RND_Consumer const &) = delete;
   RND_Consumer &operator= (RND_Consumer const &) = delete;
   RND_Consumer (RND_Consumer &&) = delete;
@@ -59,7 +58,6 @@ class RND_Timer : public RND_Consumer
 {
 public:
   RND_Timer (RND_Driver *driver);
-
   RND_Timer (RND_Timer const &) = delete;
   RND_Timer &operator= (RND_Timer const &) = delete;
   RND_Timer (RND_Timer &&) = delete;
@@ -84,7 +82,6 @@ class RND_Supplier
 public:
   /// Constructor
   RND_Supplier (int verbose);
-
   RND_Supplier (RND_Supplier const &) = delete;
   RND_Supplier &operator= (RND_Supplier const &) = delete;
   RND_Supplier (RND_Supplier &&) = delete;
@@ -124,7 +121,6 @@ class RND_Driver
 {
 public:
   RND_Driver ();
-
   RND_Driver (RND_Driver &&) = delete;
   RND_Driver &operator= (RND_Driver &&) = delete;
 

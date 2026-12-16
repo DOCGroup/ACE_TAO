@@ -18,7 +18,6 @@ public:
 
   ///Dtor..
   ~Client ();
-
   Client (Client const &) = delete;
   Client &operator= (Client const &) = delete;
   Client (Client &&) = delete;

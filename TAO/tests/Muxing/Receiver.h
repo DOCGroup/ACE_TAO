@@ -19,7 +19,6 @@ class Receiver
 public:
   /// Constructor
   Receiver (CORBA::ORB_ptr orb);
-
   Receiver (Receiver const &) = delete;
   Receiver (Receiver &&) = delete;
   Receiver &operator= (Receiver const &) = delete;

@@ -38,7 +38,6 @@ class TAO_NOTIFY_TEST_Export Task_Stats
   Task_Stats ();
 
   ~Task_Stats ();
-
   Task_Stats (Task_Stats const &) = delete;
   Task_Stats &operator= (Task_Stats const &) = delete;
   Task_Stats (Task_Stats &&) = delete;

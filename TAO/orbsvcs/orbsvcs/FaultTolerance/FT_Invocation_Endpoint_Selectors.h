@@ -43,7 +43,6 @@ public:
   TAO_FT_Invocation_Endpoint_Selector ();
 
   ~TAO_FT_Invocation_Endpoint_Selector () override;
-
   TAO_FT_Invocation_Endpoint_Selector (TAO_FT_Invocation_Endpoint_Selector const&) = delete;
   TAO_FT_Invocation_Endpoint_Selector& operator= (TAO_FT_Invocation_Endpoint_Selector const&) = delete;
   TAO_FT_Invocation_Endpoint_Selector (TAO_FT_Invocation_Endpoint_Selector&&) = delete;

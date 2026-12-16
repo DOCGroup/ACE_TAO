@@ -43,7 +43,6 @@ public:
 
   /// Destructor
   ~TAO_Notify_ConsumerAdmin () override;
-
   TAO_Notify_ConsumerAdmin (TAO_Notify_ConsumerAdmin const &) = delete;
   TAO_Notify_ConsumerAdmin (TAO_Notify_ConsumerAdmin &&) = delete;
   TAO_Notify_ConsumerAdmin &operator= (TAO_Notify_ConsumerAdmin const &) = delete;

@@ -20,7 +20,6 @@ class Quoter_Generic_Factory_i : public POA_Stock::Quoter_Generic_Factory
 public:
   Quoter_Generic_Factory_i (int debug_level = 1);
   ~Quoter_Generic_Factory_i () override;
-
   Quoter_Generic_Factory_i (Quoter_Generic_Factory_i const &) = delete;
   Quoter_Generic_Factory_i &operator= (Quoter_Generic_Factory_i const &) = delete;
   Quoter_Generic_Factory_i (Quoter_Generic_Factory_i &&) = delete;

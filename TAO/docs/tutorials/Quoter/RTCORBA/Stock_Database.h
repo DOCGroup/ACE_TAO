@@ -38,7 +38,6 @@ public:
   /// @param stockmap  A map containing stocks and initial values.  An initial value
   /// of 0 will be assigned a random start value.
   Stock_Database (Init_Map const &stockmap, u_int rate = 0);
-
   Stock_Database (Stock_Database const &) = delete;
   Stock_Database (Stock_Database &&) = delete;
   Stock_Database &operator= (Stock_Database const &) = delete;

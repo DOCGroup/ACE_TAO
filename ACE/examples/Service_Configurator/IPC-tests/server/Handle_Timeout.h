@@ -18,7 +18,6 @@ class ACE_Svc_Export Handle_Timeout : public ACE_Service_Object
 {
 public:
   Handle_Timeout ();
-
   Handle_Timeout (Handle_Timeout const &) = delete;
   Handle_Timeout (Handle_Timeout &&) = delete;
   Handle_Timeout &operator= (Handle_Timeout const &) = delete;

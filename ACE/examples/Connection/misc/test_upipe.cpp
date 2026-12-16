@@ -25,7 +25,6 @@ public:
     {
       ACE_TRACE ("Server::Server");
     }
-
   Server (Server const &) = delete;
   Server (Server &&) = delete;
   Server &operator= (Server const &) = delete;
@@ -70,7 +69,6 @@ public:
     {
       ACE_TRACE ("Client::Client");
     }
-
   Client (Client const &) = delete;
   Client (Client &&) = delete;
   Client &operator= (Client const &) = delete;

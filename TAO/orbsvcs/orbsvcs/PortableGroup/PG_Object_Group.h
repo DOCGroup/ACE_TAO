@@ -123,7 +123,6 @@ namespace TAO
       TAO::PG_Object_Group_Manipulator & manipulator);
 
     virtual ~PG_Object_Group ();
-
     PG_Object_Group (PG_Object_Group &&) = delete;
     PG_Object_Group &operator= (PG_Object_Group &&) = delete;
 

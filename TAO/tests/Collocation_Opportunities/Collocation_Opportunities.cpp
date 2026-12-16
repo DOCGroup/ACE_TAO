@@ -10,7 +10,6 @@ class test_i :
 public:
   test_i (CORBA::ORB_ptr orb,
           PortableServer::POA_ptr poa);
-
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;
   test_i &operator= (test_i const &) = delete;
@@ -96,7 +95,6 @@ class Task : public ACE_Task_Base
 {
 public:
   Task (CORBA::ORB_ptr orb);
-
   Task (Task const&) = delete;
   Task (Task&&) = delete;
   Task& operator= (Task const&) = delete;

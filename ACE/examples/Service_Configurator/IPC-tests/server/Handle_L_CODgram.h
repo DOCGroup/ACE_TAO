@@ -21,7 +21,6 @@ class ACE_Svc_Export Handle_L_CODgram : public ACE_Service_Object, public ACE_LS
 {
 public:
   Handle_L_CODgram ();
-
   Handle_L_CODgram (Handle_L_CODgram const &) = delete;
   Handle_L_CODgram (Handle_L_CODgram &&) = delete;
   Handle_L_CODgram &operator= (Handle_L_CODgram const &) = delete;

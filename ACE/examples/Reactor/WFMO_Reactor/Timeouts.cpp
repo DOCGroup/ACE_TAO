@@ -28,7 +28,6 @@ class Timeout_Handler : public ACE_Event_Handler
 public:
   Timeout_Handler ()
     : count_ (0) {}
-
   Timeout_Handler (Timeout_Handler const &) = delete;
   Timeout_Handler (Timeout_Handler &&) = delete;
   Timeout_Handler &operator= (Timeout_Handler const &) = delete;

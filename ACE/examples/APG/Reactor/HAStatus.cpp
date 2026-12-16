@@ -240,7 +240,6 @@ class LoopStopper : public ACE_Event_Handler
 {
 public:
   LoopStopper (int signum = SIGINT);
-
   LoopStopper (LoopStopper const &) = delete;
   LoopStopper (LoopStopper &&) = delete;
   LoopStopper &operator= (LoopStopper const &) = delete;
@@ -270,7 +269,6 @@ class LogSwitcher : public ACE_Event_Handler
 {
 public:
   LogSwitcher (int on_sig, int off_sig);
-
   LogSwitcher (LogSwitcher const &) = delete;
   LogSwitcher (LogSwitcher &&) = delete;
   LogSwitcher &operator= (LogSwitcher const &) = delete;

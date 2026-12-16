@@ -52,7 +52,6 @@ namespace TAO_Notify
 
     /// Destructor.
     ~Routing_Slip_Queue ();
-
     Routing_Slip_Queue (Routing_Slip_Queue &&) = delete;
     Routing_Slip_Queue &operator= (Routing_Slip_Queue &&) = delete;
 

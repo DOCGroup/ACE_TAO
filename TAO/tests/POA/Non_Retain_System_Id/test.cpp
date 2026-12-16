@@ -17,7 +17,6 @@ class ID_Check_i : public POA_ID_Check
 public:
   ID_Check_i (int num);
   ~ID_Check_i () override;
-
   ID_Check_i (ID_Check_i const &) = delete;
   ID_Check_i &operator= (ID_Check_i const &) = delete;
   ID_Check_i (ID_Check_i &&) = delete;

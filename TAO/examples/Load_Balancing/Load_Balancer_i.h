@@ -34,7 +34,6 @@ public:
 
   /// Destructor.
   ~Object_Group_Factory_i () override;
-
   Object_Group_Factory_i (Object_Group_Factory_i const &) = delete;
   Object_Group_Factory_i (Object_Group_Factory_i &&) = delete;
   Object_Group_Factory_i &operator= (Object_Group_Factory_i const &) = delete;
@@ -144,7 +143,6 @@ public:
 
   /// Destructor.
   ~Object_Group_i () override;
-
   Object_Group_i (Object_Group_i const &) = delete;
   Object_Group_i (Object_Group_i &&) = delete;
   Object_Group_i &operator= (Object_Group_i const &) = delete;
@@ -243,7 +241,6 @@ public:
 
   /// Destructor.
   ~Random_Object_Group () override;
-
   Random_Object_Group (Random_Object_Group const &) = delete;
   Random_Object_Group (Random_Object_Group &&) = delete;
   Random_Object_Group &operator= (Random_Object_Group const &) = delete;
@@ -277,7 +274,6 @@ public:
 
   /// Destructor.
   ~RR_Object_Group () override;
-
   RR_Object_Group (RR_Object_Group const &) = delete;
   RR_Object_Group (RR_Object_Group &&) = delete;
   RR_Object_Group &operator= (RR_Object_Group const &) = delete;

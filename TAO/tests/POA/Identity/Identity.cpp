@@ -18,7 +18,6 @@ public:
     : poa_ (PortableServer::POA::_duplicate (poa))
     {
     }
-
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;
   test_i &operator= (test_i const &) = delete;

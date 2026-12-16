@@ -12,7 +12,6 @@ class CB : public ACE_Event_Handler
 {
 public:
   CB (int id) : id_(id) { }
-
   CB (CB const &) = delete;
   CB (CB &&) = delete;
   CB &operator= (CB const &) = delete;

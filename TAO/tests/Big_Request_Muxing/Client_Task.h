@@ -24,7 +24,6 @@ public:
                CORBA::ORB_ptr orb,
                Messaging::SyncScope sync_scope,
                ACE_CString const& ident);
-
   Client_Task (Client_Task const &) = delete;
   Client_Task &operator= (Client_Task const &) = delete;
   Client_Task (Client_Task &&) = delete;

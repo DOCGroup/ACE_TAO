@@ -19,7 +19,6 @@ class OLT_Export Test_i : public POA_Test
 public:
   /// ctor
   Test_i (PortableServer::POA_ptr poa);
-
   Test_i (Test_i const &) = delete;
   Test_i (Test_i &&) = delete;
   Test_i & operator= (Test_i const &) = delete;

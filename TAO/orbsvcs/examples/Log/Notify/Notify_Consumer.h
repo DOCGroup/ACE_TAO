@@ -28,7 +28,6 @@ class Consumer
 {
 public:
   Consumer ();
-
   Consumer (Consumer const &) = delete;
   Consumer (Consumer &&) = delete;
   Consumer &operator= (Consumer const &) = delete;

@@ -9,7 +9,6 @@ class Callback_i : public POA_Test::Callback
 {
 public:
   Callback_i (int expected_samples);
-
   Callback_i (Callback_i const &) = delete;
   Callback_i (Callback_i &&) = delete;
   Callback_i &operator= (Callback_i const &) = delete;

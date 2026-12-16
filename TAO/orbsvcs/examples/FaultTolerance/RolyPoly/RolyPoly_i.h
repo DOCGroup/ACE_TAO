@@ -13,7 +13,6 @@ public:
   RolyPoly_i (CORBA::ORB_ptr orb);
 
   ~RolyPoly_i () override = default;
-
   RolyPoly_i (RolyPoly_i const &) = delete;
   RolyPoly_i (RolyPoly_i &&) = delete;
   RolyPoly_i &operator= (RolyPoly_i const &) = delete;

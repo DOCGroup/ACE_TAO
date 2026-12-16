@@ -21,7 +21,6 @@ class POA_Holder
  public:
   /// Constructor
   POA_Holder ();
-
   POA_Holder (POA_Holder const &) = delete;
   POA_Holder (POA_Holder &&) = delete;
   POA_Holder &operator= (POA_Holder const &) = delete;

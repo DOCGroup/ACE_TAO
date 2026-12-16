@@ -36,7 +36,6 @@ public:
 
   /// Virtual destruction
   ~UTF16_UCS2_Translator () override;
-
   UTF16_UCS2_Translator (UTF16_UCS2_Translator const &) = delete;
   UTF16_UCS2_Translator (UTF16_UCS2_Translator &&) = delete;
   UTF16_UCS2_Translator &operator= (UTF16_UCS2_Translator const &) = delete;

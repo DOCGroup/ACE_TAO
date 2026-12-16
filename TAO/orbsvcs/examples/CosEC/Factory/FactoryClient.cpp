@@ -11,7 +11,6 @@ public:
   // constructor.
 
   virtual ~FactoryClient ();
-
   FactoryClient (FactoryClient const &) = delete;
   FactoryClient (FactoryClient &&) = delete;
   FactoryClient &operator= (FactoryClient const &) = delete;

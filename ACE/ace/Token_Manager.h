@@ -45,7 +45,6 @@ class ACE_Export ACE_Token_Manager : public ACE_Cleanup
 public:
   ACE_Token_Manager ();
   virtual ~ACE_Token_Manager ();
-
   ACE_Token_Manager (ACE_Token_Manager const &) = delete;
   ACE_Token_Manager (ACE_Token_Manager &&) = delete;
   ACE_Token_Manager &operator= (ACE_Token_Manager const &) = delete;

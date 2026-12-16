@@ -29,7 +29,6 @@ public:
 
   TAO_NT_Notify_Service ();
   ~TAO_NT_Notify_Service () override;
-
   TAO_NT_Notify_Service (TAO_NT_Notify_Service const &) = delete;
   TAO_NT_Notify_Service (TAO_NT_Notify_Service &&) = delete;
   TAO_NT_Notify_Service &operator= (TAO_NT_Notify_Service const &) = delete;

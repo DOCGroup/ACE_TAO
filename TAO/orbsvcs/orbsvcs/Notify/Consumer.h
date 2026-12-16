@@ -56,7 +56,6 @@ using Ptr = TAO_Notify_Refcountable_Guard_T< TAO_Notify_Consumer >;
 
   /// Destructor
   ~TAO_Notify_Consumer () override;
-
   TAO_Notify_Consumer (TAO_Notify_Consumer const &) = delete;
   TAO_Notify_Consumer (TAO_Notify_Consumer &&) = delete;
   TAO_Notify_Consumer &operator= (TAO_Notify_Consumer const &) = delete;

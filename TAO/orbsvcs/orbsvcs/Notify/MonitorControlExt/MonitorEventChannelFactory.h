@@ -71,7 +71,6 @@ private:
     Unbinder (Map& map,
               ACE_CString const& name);
     ~Unbinder ();
-
     Unbinder (Unbinder const&) = delete;
     Unbinder (Unbinder&&) = delete;
     Unbinder& operator= (Unbinder const&) = delete;

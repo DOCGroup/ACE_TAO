@@ -17,7 +17,6 @@ class ACE_Svc_Export Benchmark_Performance_Test_Base : public Benchmark_Base
 {
 protected:
   Benchmark_Performance_Test_Base ();
-
   Benchmark_Performance_Test_Base (Benchmark_Performance_Test_Base const &) = delete;
   Benchmark_Performance_Test_Base (Benchmark_Performance_Test_Base &&) = delete;
   Benchmark_Performance_Test_Base &operator= (Benchmark_Performance_Test_Base const &) = delete;

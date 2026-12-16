@@ -19,7 +19,6 @@ class HTTPU_Export HTTP_Request : public HTTP_Base
 public:
   HTTP_Request ();
   ~HTTP_Request () override;
-
   HTTP_Request (HTTP_Request const &) = delete;
   HTTP_Request (HTTP_Request &&) = delete;
   HTTP_Request &operator= (HTTP_Request const &) = delete;

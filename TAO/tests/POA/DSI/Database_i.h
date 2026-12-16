@@ -34,7 +34,6 @@ public:
     Entry (CORBA::ORB_ptr orb,
            PortableServer::POA_ptr poa);
     ~Entry () override;
-
     Entry (Entry const &) = delete;
     Entry &operator= (Entry const &) = delete;
     Entry (Entry &&) = delete;
@@ -74,7 +73,6 @@ public:
     Agent (CORBA::ORB_ptr orb,
            PortableServer::POA_ptr poa);
     ~Agent () override;
-
     Agent (Agent const &) = delete;
     Agent &operator= (Agent const &) = delete;
     Agent (Agent &&) = delete;
@@ -113,7 +111,6 @@ public:
     Employee (char const* name, CORBA::Long id);
 
     ~Employee ();
-
     Employee (Employee const &) = delete;
     Employee &operator= (Employee const &) = delete;
     Employee (Employee &&) = delete;

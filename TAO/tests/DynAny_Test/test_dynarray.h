@@ -14,7 +14,6 @@ class Test_DynArray
 public:
   Test_DynArray (CORBA::ORB_var orb, int debug);
   ~Test_DynArray ();
-
   Test_DynArray (Test_DynArray const&) = delete;
   Test_DynArray (Test_DynArray&&) = delete;
   Test_DynArray& operator= (Test_DynArray const&) = delete;

@@ -30,7 +30,6 @@ class FilterClient
   FilterClient ();
 
   ~FilterClient ();
-
   FilterClient (FilterClient const &) = delete;
   FilterClient &operator= (FilterClient const &) = delete;
   FilterClient (FilterClient &&) = delete;
@@ -128,7 +127,6 @@ class Filter_StructuredPushConsumer
  public:
   /// Constructor.
   Filter_StructuredPushConsumer (FilterClient* filter, char const *my_name);
-
   Filter_StructuredPushConsumer (Filter_StructuredPushConsumer const &) = delete;
   Filter_StructuredPushConsumer &operator= (Filter_StructuredPushConsumer const &) = delete;
   Filter_StructuredPushConsumer (Filter_StructuredPushConsumer &&) = delete;
@@ -181,7 +179,6 @@ class Filter_StructuredPushSupplier
  public:
   /// Constructor.
   Filter_StructuredPushSupplier (char const* my_name);
-
   Filter_StructuredPushSupplier (Filter_StructuredPushSupplier const &) = delete;
   Filter_StructuredPushSupplier &operator= (Filter_StructuredPushSupplier const &) = delete;
   Filter_StructuredPushSupplier (Filter_StructuredPushSupplier &&) = delete;

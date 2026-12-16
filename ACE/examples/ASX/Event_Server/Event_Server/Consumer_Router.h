@@ -27,7 +27,6 @@ class Consumer_Router : public Peer_Router
 {
 public:
   Consumer_Router (Peer_Router_Context *prc);
-
   Consumer_Router (Consumer_Router const &) = delete;
   Consumer_Router (Consumer_Router &&) = delete;
   Consumer_Router &operator= (Consumer_Router const &) = delete;

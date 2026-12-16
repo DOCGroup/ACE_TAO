@@ -11,7 +11,6 @@ class Oneway_Buffering
 public:
   Oneway_Buffering (CORBA::ORB_ptr orb,
                     Test::Oneway_Buffering_Admin_ptr admin);
-
   Oneway_Buffering (Oneway_Buffering const &) = delete;
   Oneway_Buffering &operator= (Oneway_Buffering const &) = delete;
   Oneway_Buffering (Oneway_Buffering &&) = delete;

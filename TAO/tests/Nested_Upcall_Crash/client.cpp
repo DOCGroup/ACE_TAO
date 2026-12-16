@@ -17,7 +17,6 @@ class Timer : public ACE_Event_Handler
 public:
   Timer(Test::Peer_ptr local_peer,
         Test::Peer_ptr remote_peer);
-
   Timer (Timer const &) = delete;
   Timer (Timer &&) = delete;
   Timer &operator= (Timer const &) = delete;

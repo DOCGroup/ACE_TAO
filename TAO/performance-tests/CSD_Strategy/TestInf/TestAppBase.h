@@ -10,7 +10,6 @@ class CSD_PT_TestInf_Export TestAppBase
 {
   public:
     virtual ~TestAppBase();
-
     TestAppBase (TestAppBase const &) = delete;
     TestAppBase (TestAppBase &&) = delete;
     TestAppBase &operator= (TestAppBase const &) = delete;

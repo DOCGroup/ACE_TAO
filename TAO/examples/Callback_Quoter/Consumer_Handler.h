@@ -41,7 +41,6 @@ public:
 
   /// Destructor.
   ~Consumer_Handler ();
-
   Consumer_Handler (Consumer_Handler const &) = delete;
   Consumer_Handler &operator= (Consumer_Handler const &) = delete;
   Consumer_Handler (Consumer_Handler &&) = delete;

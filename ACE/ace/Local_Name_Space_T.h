@@ -118,7 +118,6 @@ public:
   /// Destructor, do some cleanup :TBD: last dtor should "compress"
   /// file
   ~ACE_Local_Name_Space () override;
-
   ACE_Local_Name_Space (ACE_Local_Name_Space const &) = delete;
   ACE_Local_Name_Space &operator= (ACE_Local_Name_Space const &) = delete;
   ACE_Local_Name_Space (ACE_Local_Name_Space &&) = delete;

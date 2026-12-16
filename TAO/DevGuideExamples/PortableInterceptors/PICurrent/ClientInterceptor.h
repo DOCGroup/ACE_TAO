@@ -17,7 +17,6 @@ class ClientInterceptor:
                      PortableInterceptor::SlotId theSlot);
 
   ~ClientInterceptor () override;
-
   ClientInterceptor (ClientInterceptor const &) = delete;
   ClientInterceptor (ClientInterceptor &&) = delete;
   ClientInterceptor &operator= (ClientInterceptor const &) = delete;

@@ -28,7 +28,6 @@ public:
   Worker_Task (ACE_Thread_Manager *thr_mgr,
                int n_threads,
                int inp_serialize = 1);
-
   Worker_Task (Worker_Task const &) = delete;
   Worker_Task (Worker_Task &&) = delete;
   Worker_Task &operator= (Worker_Task const &) = delete;

@@ -11,7 +11,6 @@ class Receiver_Factory
 public:
   /// Constructor
   Receiver_Factory (CORBA::ORB_ptr orb);
-
   Receiver_Factory (Receiver_Factory const &) = delete;
   Receiver_Factory (Receiver_Factory &&) = delete;
   Receiver_Factory &operator= (Receiver_Factory const &) = delete;

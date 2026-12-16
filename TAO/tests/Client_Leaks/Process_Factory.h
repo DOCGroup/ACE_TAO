@@ -11,7 +11,6 @@ class Process_Factory
 public:
   /// Constructor
   Process_Factory (CORBA::ORB_ptr orb);
-
   Process_Factory (Process_Factory const &) = delete;
   Process_Factory (Process_Factory &&) = delete;
   Process_Factory &operator= (Process_Factory const &) = delete;

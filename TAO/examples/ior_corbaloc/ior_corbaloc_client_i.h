@@ -18,7 +18,6 @@ class IOR_corbaloc_Client_i
   // = Constructor and destructor.
   IOR_corbaloc_Client_i ();
   ~IOR_corbaloc_Client_i ();
-
   IOR_corbaloc_Client_i (IOR_corbaloc_Client_i const &) = delete;
   IOR_corbaloc_Client_i &operator= (IOR_corbaloc_Client_i const &) = delete;
   IOR_corbaloc_Client_i (IOR_corbaloc_Client_i &&) = delete;

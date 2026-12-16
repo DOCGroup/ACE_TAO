@@ -85,7 +85,6 @@ public:
 
   /// Destruction
   ~ACE_Stream_Tail () override;
-
   ACE_Stream_Tail (ACE_Stream_Tail const &) = delete;
   ACE_Stream_Tail (ACE_Stream_Tail &&) = delete;
   ACE_Stream_Tail &operator= (ACE_Stream_Tail const &) = delete;
@@ -128,7 +127,6 @@ public:
 
   /// Destruction
   ~ACE_Thru_Task () override;
-
   ACE_Thru_Task (ACE_Thru_Task const &) = delete;
   ACE_Thru_Task (ACE_Thru_Task &&) = delete;
   ACE_Thru_Task &operator= (ACE_Thru_Task const &) = delete;

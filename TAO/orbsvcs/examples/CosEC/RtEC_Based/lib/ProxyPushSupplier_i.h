@@ -30,7 +30,6 @@ public:
 
   /// Destructor.
   ~TAO_CosEC_ProxyPushSupplier_i () override = default;
-
   TAO_CosEC_ProxyPushSupplier_i (TAO_CosEC_ProxyPushSupplier_i const &) = delete;
   TAO_CosEC_ProxyPushSupplier_i (TAO_CosEC_ProxyPushSupplier_i &&) = delete;
   TAO_CosEC_ProxyPushSupplier_i &operator= (TAO_CosEC_ProxyPushSupplier_i const &) = delete;

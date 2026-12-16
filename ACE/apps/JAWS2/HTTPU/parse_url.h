@@ -22,7 +22,6 @@ class HTTPU_Export HTTP_Parse_URL
 public:
   HTTP_Parse_URL (char const *url = nullptr);
   ~HTTP_Parse_URL ();
-
   HTTP_Parse_URL (HTTP_Parse_URL const &) = delete;
   HTTP_Parse_URL (HTTP_Parse_URL &&) = delete;
   HTTP_Parse_URL &operator= (HTTP_Parse_URL const &) = delete;

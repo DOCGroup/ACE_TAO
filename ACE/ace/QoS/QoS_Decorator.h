@@ -122,7 +122,6 @@ public:
 
   /// Destructor.
   ~ACE_QoS_Decorator () override;
-
   ACE_QoS_Decorator (ACE_QoS_Decorator const &) = delete;
   ACE_QoS_Decorator &operator= (ACE_QoS_Decorator const &) = delete;
   ACE_QoS_Decorator (ACE_QoS_Decorator &&) = delete;

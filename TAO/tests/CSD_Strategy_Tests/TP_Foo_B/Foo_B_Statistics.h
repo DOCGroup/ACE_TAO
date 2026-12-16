@@ -18,7 +18,6 @@ class CSD_TP_Foo_B_Export Foo_B_Statistics
                      unsigned num_collcated_clients);
 
     virtual ~Foo_B_Statistics() = default;
-
     Foo_B_Statistics (Foo_B_Statistics const &) = delete;
     Foo_B_Statistics (Foo_B_Statistics &&) = delete;
     Foo_B_Statistics & operator= (Foo_B_Statistics const &) = delete;

@@ -24,7 +24,6 @@ public:
 
   /// Destructor.
   ~Receiver_QoS_Event_Handler () override;
-
   Receiver_QoS_Event_Handler (Receiver_QoS_Event_Handler const &) = delete;
   Receiver_QoS_Event_Handler (Receiver_QoS_Event_Handler &&) = delete;
   Receiver_QoS_Event_Handler &operator= (Receiver_QoS_Event_Handler const &) = delete;

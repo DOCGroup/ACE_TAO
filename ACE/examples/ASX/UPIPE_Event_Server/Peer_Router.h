@@ -27,7 +27,6 @@ class Acceptor_Factory : public ACE_Acceptor<PEER_HANDLER, ACE_UPIPE_ACCEPTOR>
 {
 public:
   Acceptor_Factory (Peer_Router<PEER_HANDLER, KEY> *pr);
-
   Acceptor_Factory (Acceptor_Factory const &) = delete;
   Acceptor_Factory (Acceptor_Factory &&) = delete;
   Acceptor_Factory &operator= (Acceptor_Factory const &) = delete;
@@ -47,7 +46,6 @@ class Peer_Handler : public ACE_Svc_Handler<ACE_UPIPE_STREAM, ACE_MT_SYNCH>
 {
 public:
   Peer_Handler (ACE_Thread_Manager * = nullptr);
-
   Peer_Handler (Peer_Handler const &) = delete;
   Peer_Handler (Peer_Handler &&) = delete;
   Peer_Handler &operator= (Peer_Handler const &) = delete;
@@ -85,7 +83,6 @@ class Peer_Router : public ACE_Task<ACE_MT_SYNCH>
 public:
   Peer_Router (ACE_Thread_Manager * = nullptr);
   ~Peer_Router ();
-
   Peer_Router (Peer_Router &&) = delete;
   Peer_Router &operator= (Peer_Router &&) = delete;
 

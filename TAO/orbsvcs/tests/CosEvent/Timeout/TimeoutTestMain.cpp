@@ -25,7 +25,6 @@ struct SupplierTask : ACE_Task_Base
       orb_ (CORBA::ORB::_duplicate (orb))
   {
   }
-
   SupplierTask (SupplierTask const &) = delete;
   SupplierTask (SupplierTask &&) = delete;
   SupplierTask &operator= (SupplierTask const &) = delete;

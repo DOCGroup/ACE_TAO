@@ -26,7 +26,6 @@ public:
   Vault_Client_Request_Interceptor ();
   // ctor.
   ~Vault_Client_Request_Interceptor () override;
-
   Vault_Client_Request_Interceptor (Vault_Client_Request_Interceptor const &) = delete;
   Vault_Client_Request_Interceptor (Vault_Client_Request_Interceptor &&) = delete;
   Vault_Client_Request_Interceptor &operator= (Vault_Client_Request_Interceptor const &) = delete;
@@ -62,7 +61,6 @@ public:
   Vault_Client_Request_Context_Interceptor ();
   // ctor.
   ~Vault_Client_Request_Context_Interceptor () override;
-
   Vault_Client_Request_Context_Interceptor (Vault_Client_Request_Context_Interceptor const &) = delete;
   Vault_Client_Request_Context_Interceptor (Vault_Client_Request_Context_Interceptor &&) = delete;
   Vault_Client_Request_Context_Interceptor &operator= (Vault_Client_Request_Context_Interceptor const &) = delete;
@@ -98,7 +96,6 @@ public:
   Vault_Client_Request_Dynamic_Interceptor ();
   // ctor.
   ~Vault_Client_Request_Dynamic_Interceptor () override;
-
   Vault_Client_Request_Dynamic_Interceptor (Vault_Client_Request_Dynamic_Interceptor const &) = delete;
   Vault_Client_Request_Dynamic_Interceptor (Vault_Client_Request_Dynamic_Interceptor &&) = delete;
   Vault_Client_Request_Dynamic_Interceptor &operator= (Vault_Client_Request_Dynamic_Interceptor const &) = delete;
@@ -134,7 +131,6 @@ public:
   Vault_Client_Request_NOOP_Interceptor ();
   // ctor.
   ~Vault_Client_Request_NOOP_Interceptor () override;
-
   Vault_Client_Request_NOOP_Interceptor (Vault_Client_Request_NOOP_Interceptor const &) = delete;
   Vault_Client_Request_NOOP_Interceptor (Vault_Client_Request_NOOP_Interceptor &&) = delete;
   Vault_Client_Request_NOOP_Interceptor &operator= (Vault_Client_Request_NOOP_Interceptor const &) = delete;

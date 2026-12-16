@@ -83,7 +83,6 @@ namespace ACE
       Session& operator= (Session const &other);
 
       ~Session ();
-
       Session (Session&& other) = delete;
       Session& operator= (Session&& other) = delete;
       /// @}

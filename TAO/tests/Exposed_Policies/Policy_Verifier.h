@@ -28,7 +28,6 @@ public:
   // -- Ctor/Dtor --
   Policy_Verifier ();
   ~Policy_Verifier ();
-
   Policy_Verifier (Policy_Verifier const &) = delete;
   Policy_Verifier (Policy_Verifier &&) = delete;
   Policy_Verifier &operator= (Policy_Verifier const &) = delete;

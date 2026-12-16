@@ -50,7 +50,6 @@ public:
   {
   }
   virtual ~Server_Task ();
-
   Server_Task (Server_Task const &) = delete;
   Server_Task (Server_Task &&) = delete;
   Server_Task & operator= (Server_Task const &) = delete;

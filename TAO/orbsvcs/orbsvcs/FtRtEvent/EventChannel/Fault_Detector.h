@@ -47,7 +47,6 @@ protected:
   {
   public:
     ReactorTask();
-
     ReactorTask(ReactorTask const&) = delete;
     ReactorTask(ReactorTask&&) = delete;
     ReactorTask& operator=(ReactorTask const&) = delete;

@@ -13,7 +13,6 @@ class LogManager
 public:
   LogManager ();
   ~LogManager ();
-
   LogManager (LogManager const &) = delete;
   LogManager (LogManager &&) = delete;
   LogManager &operator= (LogManager const &) = delete;

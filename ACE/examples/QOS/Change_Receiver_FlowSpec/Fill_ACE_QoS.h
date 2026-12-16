@@ -30,7 +30,6 @@ public:
 
   /// destructor.
   ~Fill_ACE_QoS ();
-
   Fill_ACE_QoS (Fill_ACE_QoS const &) = delete;
   Fill_ACE_QoS (Fill_ACE_QoS &&) = delete;
   Fill_ACE_QoS &operator= (Fill_ACE_QoS const &) = delete;

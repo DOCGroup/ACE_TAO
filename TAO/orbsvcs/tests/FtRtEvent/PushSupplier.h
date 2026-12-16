@@ -20,7 +20,6 @@ class PushSupplier_impl :
 public:
   PushSupplier_impl(CORBA::ORB_ptr orb);
   ~PushSupplier_impl() override;
-
   PushSupplier_impl (PushSupplier_impl &&) = delete;
   PushSupplier_impl &operator= (PushSupplier_impl const &) = delete;
   PushSupplier_impl &operator= (PushSupplier_impl &&) = delete;
@@ -34,7 +33,6 @@ private:
   public:
     // ctor
     ReactorTask(ACE_Event_Handler* handler) : reactor_(0), handler_(handler){}
-
     ReactorTask (ReactorTask const &) = delete;
     ReactorTask (ReactorTask &&) = delete;
     ReactorTask &operator= (ReactorTask const &) = delete;

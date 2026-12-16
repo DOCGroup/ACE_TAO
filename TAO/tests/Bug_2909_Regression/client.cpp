@@ -68,7 +68,6 @@ class Client : public ACE_Task_Base
 {
 public:
   Client (A::AMI_Test_ptr server, int niterations);
-
   Client (Client const &) = delete;
   Client &operator= (Client const &) = delete;
   Client (Client &&) = delete;
@@ -149,7 +148,6 @@ public:
     }
 
   ~Handler () override = default;
-
   Handler (Handler const &) = delete;
   Handler &operator= (Handler const &) = delete;
   Handler (Handler &&) = delete;

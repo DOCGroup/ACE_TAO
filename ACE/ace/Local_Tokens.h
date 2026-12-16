@@ -208,7 +208,6 @@ public:
                      ACE_TCHAR const *client_id);
 
   virtual ~ACE_TSS_TPQ_Entry () = default;
-
   ACE_TSS_TPQ_Entry (ACE_TSS_TPQ_Entry &&) = delete;
   ACE_TSS_TPQ_Entry &operator= (ACE_TSS_TPQ_Entry &&) = delete;
 

@@ -34,7 +34,6 @@ public:
                int iterations,
                CORBA::ULong sleep_time,
                CORBA::ULong timeout);
-
   Client_Task (Client_Task const&) = delete;
   Client_Task (Client_Task&&) = delete;
   Client_Task& operator= (Client_Task const&) = delete;

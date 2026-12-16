@@ -50,7 +50,6 @@ public:
 
   Input_Task (Thread_Timer_Queue *queue,
               Thread_Timer_Queue_Test_Driver &timer_queue_driver);
-
   Input_Task (Input_Task const &) = delete;
   Input_Task (Input_Task &&) = delete;
   Input_Task &operator= (Input_Task const &) = delete;
@@ -128,7 +127,6 @@ class Handler : public ACE_Event_Handler
 public:
   Handler (ACE_Time_Value const &expiration_time);
   ~Handler () override;
-
   Handler (Handler const &) = delete;
   Handler (Handler &&) = delete;
   Handler &operator= (Handler const &) = delete;

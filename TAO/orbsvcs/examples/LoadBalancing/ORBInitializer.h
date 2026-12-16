@@ -40,7 +40,6 @@ class ORBInitializer
 public:
   /// Constructor.
   ORBInitializer ();
-
   ORBInitializer (ORBInitializer const &) = delete;
   ORBInitializer (ORBInitializer &&) = delete;
   ORBInitializer &operator= (ORBInitializer const &) = delete;

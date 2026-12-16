@@ -26,7 +26,6 @@ public:
     , barrier_ (the_barrier)
   {
   }
-
   Roundtrip_Task (Roundtrip_Task const &) = delete;
   Roundtrip_Task (Roundtrip_Task &&) = delete;
   Roundtrip_Task &operator= (Roundtrip_Task const &) = delete;

@@ -17,7 +17,6 @@ private:
 public:
   DynAnyAnalyzer (int argc, ACE_TCHAR *argv[]);
   ~DynAnyAnalyzer () {orb_->destroy ();}
-
   DynAnyAnalyzer (DynAnyAnalyzer const &) = delete;
   DynAnyAnalyzer (DynAnyAnalyzer &&) = delete;
   DynAnyAnalyzer &operator= (DynAnyAnalyzer const &) = delete;

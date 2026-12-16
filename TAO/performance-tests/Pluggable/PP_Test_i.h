@@ -25,7 +25,6 @@ public:
 
   /// Destructor
   ~PP_Test_i ();
-
   PP_Test_i (PP_Test_i const &) = delete;
   PP_Test_i (PP_Test_i &&) = delete;
   PP_Test_i &operator= (PP_Test_i const &) = delete;
@@ -60,7 +59,6 @@ public:
 
   /// Destructor.
   ~Pluggable_Test_Factory_i ();
-
   Pluggable_Test_Factory_i (Pluggable_Test_Factory_i const &) = delete;
   Pluggable_Test_Factory_i (Pluggable_Test_Factory_i &&) = delete;
   Pluggable_Test_Factory_i &operator= (Pluggable_Test_Factory_i const &) = delete;

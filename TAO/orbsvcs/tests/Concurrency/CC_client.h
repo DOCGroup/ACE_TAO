@@ -47,7 +47,6 @@ public:
   CC_Client ();
 
   ~CC_Client ();
-
   CC_Client (CC_Client const &) = delete;
   CC_Client (CC_Client &&) = delete;
   CC_Client &operator= (CC_Client const &) = delete;

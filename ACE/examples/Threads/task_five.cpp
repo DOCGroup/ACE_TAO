@@ -30,7 +30,6 @@ class Test_Task : public ACE_Task<ACE_SYNCH>
 public:
   Test_Task (ACE_Thread_Manager * = ACE_Thread_Manager::instance ());
   ~Test_Task () override = default;
-
   Test_Task (Test_Task const &) = delete;
   Test_Task (Test_Task &&) = delete;
   Test_Task &operator= (Test_Task const &) = delete;

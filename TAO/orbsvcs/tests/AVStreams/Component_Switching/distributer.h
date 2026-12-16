@@ -21,7 +21,6 @@ class Signal_Handler : public ACE_Event_Handler
 {
 public:
   Signal_Handler ();
-
   Signal_Handler (Signal_Handler const &) = delete;
   Signal_Handler &operator= (Signal_Handler const &) = delete;
   Signal_Handler (Signal_Handler &&) = delete;
@@ -43,7 +42,6 @@ class Distributer_Receiver_Callback : public TAO_AV_Callback
 public:
   //// Constructor.
   Distributer_Receiver_Callback ();
-
   Distributer_Receiver_Callback (Distributer_Receiver_Callback const &) = delete;
   Distributer_Receiver_Callback &operator= (Distributer_Receiver_Callback const &) = delete;
   Distributer_Receiver_Callback (Distributer_Receiver_Callback &&) = delete;

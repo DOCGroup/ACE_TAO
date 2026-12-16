@@ -29,7 +29,6 @@ public:
   ACEXML_Debug_Element_Builder ();
 
   ~ACEXML_Debug_Element_Builder () override;
-
   ACEXML_Debug_Element_Builder (ACEXML_Debug_Element_Builder const &) = delete;
   ACEXML_Debug_Element_Builder (ACEXML_Debug_Element_Builder &&) = delete;
   ACEXML_Debug_Element_Builder &operator= (ACEXML_Debug_Element_Builder const &) = delete;

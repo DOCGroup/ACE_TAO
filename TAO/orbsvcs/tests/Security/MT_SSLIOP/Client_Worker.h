@@ -28,7 +28,6 @@ public:
   Client_Worker (Simple_Server_ptr server,
                  Another_One_ptr another,
                  int niterations);
-
   Client_Worker (Client_Worker const &) = delete;
   Client_Worker (Client_Worker &&) = delete;
   Client_Worker &operator= (Client_Worker const &) = delete;

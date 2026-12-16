@@ -20,7 +20,6 @@ class QoS_Signal_Handler : public ACE_Event_Handler
 public:
   /// constructor.
   QoS_Signal_Handler (ACE_QoS_Session *qos_session);
-
   QoS_Signal_Handler (QoS_Signal_Handler const &) = delete;
   QoS_Signal_Handler (QoS_Signal_Handler &&) = delete;
   QoS_Signal_Handler &operator= (QoS_Signal_Handler const &) = delete;

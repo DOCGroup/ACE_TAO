@@ -9,7 +9,6 @@
 class SimpleAddressServer : public POA_RtecUDPAdmin::AddrServer {
 public:
   SimpleAddressServer (ACE_INET_Addr const& address);
-
   SimpleAddressServer (SimpleAddressServer const &) = delete;
   SimpleAddressServer (SimpleAddressServer &&) = delete;
   SimpleAddressServer &operator= (SimpleAddressServer const &) = delete;

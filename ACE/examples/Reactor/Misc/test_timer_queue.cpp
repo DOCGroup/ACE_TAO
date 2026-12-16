@@ -13,7 +13,6 @@ public:
   Example_Handler ()
     : count_ (1)
   {}
-
   Example_Handler (Example_Handler const &) = delete;
   Example_Handler (Example_Handler &&) = delete;
   Example_Handler &operator= (Example_Handler const &) = delete;

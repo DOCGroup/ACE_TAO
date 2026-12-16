@@ -25,7 +25,6 @@ class NContextExt_Client_i
   // = COnstructor and destructor.
   NContextExt_Client_i ();
   ~NContextExt_Client_i ();
-
   NContextExt_Client_i (NContextExt_Client_i const &) = delete;
   NContextExt_Client_i (NContextExt_Client_i &&) = delete;
   NContextExt_Client_i &operator= (NContextExt_Client_i const &) = delete;

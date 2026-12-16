@@ -27,7 +27,6 @@ public:
   ForwardTest_Request_Interceptor (CORBA::Object_ptr forward_location);
 
   ~ForwardTest_Request_Interceptor () override;
-
   ForwardTest_Request_Interceptor (ForwardTest_Request_Interceptor const &) = delete;
   ForwardTest_Request_Interceptor (ForwardTest_Request_Interceptor &&) = delete;
   ForwardTest_Request_Interceptor &operator= (ForwardTest_Request_Interceptor const &) = delete;

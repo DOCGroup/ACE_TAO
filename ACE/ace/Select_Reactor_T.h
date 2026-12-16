@@ -122,7 +122,6 @@ public:
 
   /// Close down the select_reactor and release all of its resources.
   ~ACE_Select_Reactor_T () override;
-
   ACE_Select_Reactor_T (ACE_Select_Reactor_T &&) = delete;
   ACE_Select_Reactor_T &operator= (ACE_Select_Reactor_T &&) = delete;
 

@@ -15,7 +15,6 @@ public:
 class Stats {
 public:
   Stats(int);
-
   Stats (Stats const &) = delete;
   Stats (Stats &&) = delete;
   Stats &operator= (Stats const &) = delete;

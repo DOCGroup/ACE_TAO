@@ -8,7 +8,6 @@ class NamingTask : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
   NamingTask (int argc, ACE_TCHAR** argv);
-
   NamingTask (NamingTask const &) = delete;
   NamingTask (NamingTask &&) = delete;
   NamingTask &operator= (NamingTask const &) = delete;

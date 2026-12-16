@@ -32,7 +32,6 @@ class JAWS_Export JAWS_IO_Acceptor
 public:
   JAWS_IO_Acceptor ();
   virtual ~JAWS_IO_Acceptor ();
-
   JAWS_IO_Acceptor (JAWS_IO_Acceptor const &) = delete;
   JAWS_IO_Acceptor (JAWS_IO_Acceptor &&) = delete;
   JAWS_IO_Acceptor &operator= (JAWS_IO_Acceptor const &) = delete;
@@ -94,7 +93,6 @@ class JAWS_Export JAWS_IO_Asynch_Acceptor : public JAWS_IO_Acceptor
 public:
   JAWS_IO_Asynch_Acceptor ();
   ~JAWS_IO_Asynch_Acceptor () override;
-
   JAWS_IO_Asynch_Acceptor (JAWS_IO_Asynch_Acceptor const &) = delete;
   JAWS_IO_Asynch_Acceptor (JAWS_IO_Asynch_Acceptor &&) = delete;
   JAWS_IO_Asynch_Acceptor &operator= (JAWS_IO_Asynch_Acceptor const &) = delete;

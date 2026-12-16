@@ -111,7 +111,6 @@ public:
 
   /// Releases all resources from the message queue and marks it deactivated.
   ~ACE_Message_Queue () override;
-
   ACE_Message_Queue (ACE_Message_Queue &&) = delete;
   ACE_Message_Queue &operator= (ACE_Message_Queue &&) = delete;
 
@@ -797,7 +796,6 @@ public:
 
   /// Close down the message queue and release all resources.
   ~ACE_Dynamic_Message_Queue () override;
-
   ACE_Dynamic_Message_Queue (ACE_Dynamic_Message_Queue &&) = delete;
   ACE_Dynamic_Message_Queue &operator= (ACE_Dynamic_Message_Queue &&) = delete;
 

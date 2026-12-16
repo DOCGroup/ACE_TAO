@@ -28,7 +28,6 @@ class AddrServer : public POA_RtecUDPAdmin::AddrServer
 public:
   /// Constructor
   AddrServer (ACE_INET_Addr const& addr);
-
   AddrServer (AddrServer const &) = delete;
   AddrServer (AddrServer&&) = delete;
   AddrServer& operator= (AddrServer const &) = delete;

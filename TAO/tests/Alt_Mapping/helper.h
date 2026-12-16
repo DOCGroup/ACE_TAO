@@ -18,7 +18,6 @@ public:
   Generator ();
 
   ~Generator ();
-
   Generator (Generator const &) = delete;
   Generator (Generator &&) = delete;
   Generator &operator= (Generator const &) = delete;

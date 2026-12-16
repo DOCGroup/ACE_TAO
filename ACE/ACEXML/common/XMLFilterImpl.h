@@ -45,7 +45,6 @@ public:
    * Destructor.
    */
   ~ACEXML_XMLFilterImpl () override;
-
   ACEXML_XMLFilterImpl (ACEXML_XMLFilterImpl const &) = delete;
   ACEXML_XMLFilterImpl (ACEXML_XMLFilterImpl &&) = delete;
   ACEXML_XMLFilterImpl &operator= (ACEXML_XMLFilterImpl const &) = delete;

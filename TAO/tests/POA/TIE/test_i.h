@@ -13,7 +13,6 @@ public:
 
   /// Destructor.
   virtual ~Tie_i ();
-
   Tie_i (Tie_i const &) = delete;
   Tie_i (Tie_i &&) = delete;
   Tie_i &operator= (Tie_i const &) = delete;
@@ -31,7 +30,6 @@ public:
   // constructor - takes a POA and a value parameter
   A_i (CORBA::Long value,
        PortableServer::POA_ptr poa);
-
   A_i (A_i const &) = delete;
   A_i (A_i &&) = delete;
   A_i &operator= (A_i const &) = delete;
@@ -59,7 +57,6 @@ public:
     // constructor - takes a POA and a value parameter
     B_i (CORBA::Long value,
          PortableServer::POA_ptr poa);
-
     B_i (B_i const &) = delete;
     B_i (B_i &&) = delete;
     B_i &operator= (B_i const &) = delete;
@@ -87,7 +84,6 @@ public:
       // constructor - takes a POA and a value parameter
       C_i (CORBA::Long value,
            PortableServer::POA_ptr poa);
-
       C_i (C_i const &) = delete;
       C_i (C_i &&) = delete;
       C_i &operator= (C_i const &) = delete;

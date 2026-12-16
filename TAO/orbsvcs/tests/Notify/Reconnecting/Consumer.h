@@ -19,7 +19,6 @@ class StructuredPushConsumer_i : public virtual POA_CosNotifyComm::StructuredPus
 {
 public:
   StructuredPushConsumer_i ();
-
   StructuredPushConsumer_i (StructuredPushConsumer_i const&) = delete;
   StructuredPushConsumer_i (StructuredPushConsumer_i&&) = delete;
   StructuredPushConsumer_i& operator= (StructuredPushConsumer_i const&) = delete;
@@ -58,7 +57,6 @@ class SequencePushConsumer_i : public virtual POA_CosNotifyComm::SequencePushCon
 {
 public:
   SequencePushConsumer_i ();
-
   SequencePushConsumer_i (SequencePushConsumer_i const&) = delete;
   SequencePushConsumer_i (SequencePushConsumer_i&&) = delete;
   SequencePushConsumer_i& operator= (SequencePushConsumer_i const&) = delete;
@@ -97,7 +95,6 @@ class AnyPushConsumer_i : public virtual POA_CosNotifyComm::PushConsumer
 {
 public:
   AnyPushConsumer_i ();
-
   AnyPushConsumer_i (AnyPushConsumer_i const&) = delete;
   AnyPushConsumer_i (AnyPushConsumer_i&&) = delete;
   AnyPushConsumer_i& operator= (AnyPushConsumer_i const&) = delete;
@@ -138,7 +135,6 @@ public:
   ReconnectionCallback_i (Consumer_Main & consumer_main);
 
   ~ReconnectionCallback_i () override;
-
   ReconnectionCallback_i (ReconnectionCallback_i const&) = delete;
   ReconnectionCallback_i (ReconnectionCallback_i&&) = delete;
   ReconnectionCallback_i& operator= (ReconnectionCallback_i const&) = delete;
@@ -169,7 +165,6 @@ class Consumer_Main
  public:
   Consumer_Main ();
   ~Consumer_Main ();
-
   Consumer_Main (Consumer_Main&&) = delete;
   Consumer_Main& operator= (Consumer_Main&&) = delete;
 

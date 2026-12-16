@@ -16,7 +16,6 @@ class FTP_Client_Producer
 {
 public:
   FTP_Client_Producer ();
-
   FTP_Client_Producer (FTP_Client_Producer const &) = delete;
   FTP_Client_Producer &operator= (FTP_Client_Producer const &) = delete;
   FTP_Client_Producer (FTP_Client_Producer &&) = delete;
@@ -34,7 +33,6 @@ class FTP_Client_Callback
 {
 public:
   FTP_Client_Callback ();
-
   FTP_Client_Callback (FTP_Client_Callback const &) = delete;
   FTP_Client_Callback &operator= (FTP_Client_Callback const &) = delete;
   FTP_Client_Callback (FTP_Client_Callback &&) = delete;

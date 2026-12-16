@@ -26,7 +26,6 @@ public:
 
   /// Destructor.
   ~Echo_i () override = default;
-
   Echo_i (Echo_i const &) = delete;
   Echo_i (Echo_i &&) = delete;
   Echo_i &operator= (Echo_i &&) = delete;

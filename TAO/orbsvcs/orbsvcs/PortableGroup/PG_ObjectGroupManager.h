@@ -42,7 +42,6 @@ public:
 
   /// Destructor.
   ~TAO_PG_ObjectGroupManager () override;
-
   TAO_PG_ObjectGroupManager (TAO_PG_ObjectGroupManager const &) = delete;
   TAO_PG_ObjectGroupManager (TAO_PG_ObjectGroupManager &&) = delete;
   TAO_PG_ObjectGroupManager & operator= (TAO_PG_ObjectGroupManager const &) = delete;

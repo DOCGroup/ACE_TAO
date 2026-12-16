@@ -25,7 +25,6 @@ class Receiver_Callback : public TAO_AV_Callback
 public:
   /// Constructor.
   Receiver_Callback ();
-
   Receiver_Callback (Receiver_Callback const &) = delete;
   Receiver_Callback &operator= (Receiver_Callback const &) = delete;
   Receiver_Callback (Receiver_Callback &&) = delete;
@@ -74,7 +73,6 @@ public:
 
   /// Destructor.
   ~Receiver ();
-
   Receiver (Receiver const &) = delete;
   Receiver &operator= (Receiver const &) = delete;
   Receiver (Receiver &&) = delete;

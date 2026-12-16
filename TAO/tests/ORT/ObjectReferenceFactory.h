@@ -36,7 +36,6 @@ class ObjectReferenceFactory
   /// Constructor
   ObjectReferenceFactory (
     PortableInterceptor::ObjectReferenceFactory * old_orf);
-
   ObjectReferenceFactory (ObjectReferenceFactory const &) = delete;
   ObjectReferenceFactory &operator= (ObjectReferenceFactory const &) = delete;
   ObjectReferenceFactory (ObjectReferenceFactory &&) = delete;

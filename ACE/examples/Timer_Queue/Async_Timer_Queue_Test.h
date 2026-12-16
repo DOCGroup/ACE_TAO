@@ -80,7 +80,6 @@ public:
 private:
   /// Private constructor enforces the Singleton.
   Async_Timer_Queue (ACE_Sig_Set *);
-
   Async_Timer_Queue (Async_Timer_Queue const &) = delete;
   Async_Timer_Queue (Async_Timer_Queue &&) = delete;
   Async_Timer_Queue &operator= (Async_Timer_Queue const &) = delete;

@@ -28,7 +28,6 @@ public:
 
   /// Destructor
   ~Content_Iterator_i () override;
-
   Content_Iterator_i (Content_Iterator_i const&) = delete;
   Content_Iterator_i (Content_Iterator_i&&) = delete;
   Content_Iterator_i& operator= (Content_Iterator_i const&) = delete;

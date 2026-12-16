@@ -19,7 +19,6 @@ public:
   ACEXML_Svcconf_Parser ();
 
   ~ACEXML_Svcconf_Parser () override;
-
   ACEXML_Svcconf_Parser (ACEXML_Svcconf_Parser const &) = delete;
   ACEXML_Svcconf_Parser (ACEXML_Svcconf_Parser &&) = delete;
   ACEXML_Svcconf_Parser &operator= (ACEXML_Svcconf_Parser const &) = delete;

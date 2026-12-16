@@ -34,7 +34,6 @@ public:
 
   /// Destructor.
   ~TAO_CosEC_ProxyPushConsumer_i () override;
-
   TAO_CosEC_ProxyPushConsumer_i (TAO_CosEC_ProxyPushConsumer_i const &) = delete;
   TAO_CosEC_ProxyPushConsumer_i (TAO_CosEC_ProxyPushConsumer_i &&) = delete;
   TAO_CosEC_ProxyPushConsumer_i &operator= (TAO_CosEC_ProxyPushConsumer_i const &) = delete;

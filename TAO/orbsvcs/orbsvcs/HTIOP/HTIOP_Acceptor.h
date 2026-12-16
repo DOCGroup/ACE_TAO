@@ -58,7 +58,6 @@ namespace TAO
                 int is_inside);
 
       ~Acceptor () override;
-
       Acceptor (Acceptor const&) = delete;
       Acceptor (Acceptor&&) = delete;
       Acceptor& operator= (Acceptor const&) = delete;

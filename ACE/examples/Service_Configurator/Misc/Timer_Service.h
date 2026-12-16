@@ -15,7 +15,6 @@ class ACE_Svc_Export Timer_Service_1 : public ACE_Service_Object
   /// Demonstrates a simple timer service that can be configured statically.
 public:
   Timer_Service_1 ();
-
   Timer_Service_1 (Timer_Service_1 const &) = delete;
   Timer_Service_1 (Timer_Service_1 &&) = delete;
   Timer_Service_1 &operator= (Timer_Service_1 const &) = delete;
@@ -54,7 +53,6 @@ class ACE_Svc_Export Timer_Service_2 : public Timer_Service_1
 {
 public:
   Timer_Service_2 ();
-
   Timer_Service_2 (Timer_Service_2 const &) = delete;
   Timer_Service_2 (Timer_Service_2 &&) = delete;
   Timer_Service_2 &operator= (Timer_Service_2 const &) = delete;
@@ -66,7 +64,6 @@ class ACE_Svc_Export Timer_Service_3 : public Timer_Service_1
 {
 public:
   Timer_Service_3 ();
-
   Timer_Service_3 (Timer_Service_3 const &) = delete;
   Timer_Service_3 (Timer_Service_3 &&) = delete;
   Timer_Service_3 &operator= (Timer_Service_3 const &) = delete;

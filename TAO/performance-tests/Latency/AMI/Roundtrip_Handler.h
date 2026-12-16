@@ -13,7 +13,6 @@ class Roundtrip_Handler
 public:
   /// Constructor
   Roundtrip_Handler (int expected_callbacks);
-
   Roundtrip_Handler (Roundtrip_Handler const &) = delete;
   Roundtrip_Handler (Roundtrip_Handler &&) = delete;
   Roundtrip_Handler &operator= (Roundtrip_Handler const &) = delete;

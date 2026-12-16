@@ -10,7 +10,6 @@ class CB : public ACE_Event_Handler
 {
 public:
   CB ();
-
   CB (CB const &) = delete;
   CB (CB &&) = delete;
   CB &operator= (CB const &) = delete;

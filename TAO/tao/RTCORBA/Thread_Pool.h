@@ -282,7 +282,6 @@ public:
                    ACE_Time_Value const &dynamic_thread_time);
 
   ~TAO_Thread_Pool ();
-
   TAO_Thread_Pool (TAO_Thread_Pool const &) = delete;
   TAO_Thread_Pool &operator= (TAO_Thread_Pool const &) = delete;
   TAO_Thread_Pool (TAO_Thread_Pool &&) = delete;

@@ -23,7 +23,6 @@ public:
   /// ctor
   PingObject_i (CORBA::ORB_ptr orb,
                 PortableServer::POA_ptr the_poa);
-
   PingObject_i (PingObject_i const &) = delete;
   PingObject_i (PingObject_i &&) = delete;
   PingObject_i &operator= (PingObject_i const &) = delete;

@@ -27,7 +27,6 @@ class Peer_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_SYNCH>
 {
 public:
   Peer_Handler (Peer_Router_Context * = nullptr);
-
   Peer_Handler (Peer_Handler const &) = delete;
   Peer_Handler (Peer_Handler &&) = delete;
   Peer_Handler &operator= (Peer_Handler const &) = delete;
@@ -115,7 +114,6 @@ private:
 
   /// Private to ensure dynamic allocation.
   ~Peer_Router_Context ();
-
   Peer_Router_Context (Peer_Router_Context const &) = delete;
   Peer_Router_Context (Peer_Router_Context &&) = delete;
   Peer_Router_Context &operator= (Peer_Router_Context const &) = delete;
@@ -158,7 +156,6 @@ private:
 
   // = Prevent copies and pass-by-value.
   Peer_Router (Peer_Router const &);
-
   Peer_Router (Peer_Router &&) = delete;
   Peer_Router &operator= (Peer_Router &&) = delete;
   void operator= (Peer_Router const &);

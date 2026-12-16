@@ -34,7 +34,6 @@ public:
 
   /// Destructor.
   ~Identity_Server ();
-
   Identity_Server (Identity_Server const &) = delete;
   Identity_Server (Identity_Server &&) = delete;
   Identity_Server &operator= (Identity_Server const &) = delete;

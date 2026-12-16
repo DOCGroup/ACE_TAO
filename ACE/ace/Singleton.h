@@ -135,7 +135,6 @@ public:
 
 protected:
   ACE_Unmanaged_Singleton ();
-
   ACE_Unmanaged_Singleton (ACE_Unmanaged_Singleton const &) = delete;
   ACE_Unmanaged_Singleton (ACE_Unmanaged_Singleton &&) = delete;
   ACE_Unmanaged_Singleton &operator= (ACE_Unmanaged_Singleton const &) = delete;
@@ -232,7 +231,6 @@ public:
 
 protected:
   ACE_Unmanaged_TSS_Singleton ();
-
   ACE_Unmanaged_TSS_Singleton (ACE_Unmanaged_TSS_Singleton const &) = delete;
   ACE_Unmanaged_TSS_Singleton (ACE_Unmanaged_TSS_Singleton &&) = delete;
   ACE_Unmanaged_TSS_Singleton &operator= (ACE_Unmanaged_TSS_Singleton const &) = delete;
@@ -298,7 +296,6 @@ protected:
 
   /// Destructor.
   ~ACE_DLL_Singleton_T ();
-
   ACE_DLL_Singleton_T (ACE_DLL_Singleton_T const &) = delete;
   ACE_DLL_Singleton_T (ACE_DLL_Singleton_T &&) = delete;
   ACE_DLL_Singleton_T &operator= (ACE_DLL_Singleton_T const &) = delete;

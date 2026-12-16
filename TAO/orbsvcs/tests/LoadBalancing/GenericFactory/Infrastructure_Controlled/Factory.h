@@ -15,7 +15,6 @@ class Factory
 {
 public:
   Factory ();
-
   Factory (Factory const &) = delete;
   Factory &operator= (Factory const &) = delete;
   Factory (Factory &&) = delete;

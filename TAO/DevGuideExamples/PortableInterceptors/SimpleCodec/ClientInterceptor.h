@@ -14,7 +14,6 @@ class ClientInterceptor:
   ClientInterceptor (IOP::CodecFactory_var) ;
 
   ~ClientInterceptor () override;
-
   ClientInterceptor (ClientInterceptor const &) = delete;
   ClientInterceptor (ClientInterceptor &&) = delete;
   ClientInterceptor &operator= (ClientInterceptor const &) = delete;

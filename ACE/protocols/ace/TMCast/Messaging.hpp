@@ -39,7 +39,6 @@ namespace ACE_TMCast
     {
     q_.unlock ();
     }
-
     MessageQueueAutoLock (MessageQueueAutoLock const&) = delete;
     MessageQueueAutoLock (MessageQueueAutoLock&&) = delete;
     MessageQueueAutoLock& operator= (MessageQueueAutoLock const&) = delete;

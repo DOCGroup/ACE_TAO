@@ -18,7 +18,6 @@ public:
                             TAO::CSD::TP_Strategy* strategy,
                             unsigned               client_id);
   ~Foo_C_Custom_ClientEngine() override;
-
   Foo_C_Custom_ClientEngine (Foo_C_Custom_ClientEngine const &) = delete;
   Foo_C_Custom_ClientEngine (Foo_C_Custom_ClientEngine &&) = delete;
   Foo_C_Custom_ClientEngine & operator= (Foo_C_Custom_ClientEngine const &) = delete;

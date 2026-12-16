@@ -86,7 +86,6 @@ public:
   ACE_Registry_ImpExp (ACE_Configuration&);
 
   ~ACE_Registry_ImpExp () override = default;
-
   ACE_Registry_ImpExp (ACE_Registry_ImpExp &&) = delete;
   ACE_Registry_ImpExp &operator= (ACE_Registry_ImpExp &&) = delete;
 
@@ -155,7 +154,6 @@ public:
   ACE_Ini_ImpExp (ACE_Configuration&);
 
   ~ACE_Ini_ImpExp () override = default;
-
   ACE_Ini_ImpExp (ACE_Ini_ImpExp &&) = delete;
   ACE_Ini_ImpExp &operator= (ACE_Ini_ImpExp &&) = delete;
 

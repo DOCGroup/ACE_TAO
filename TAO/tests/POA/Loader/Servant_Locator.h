@@ -55,7 +55,6 @@ public:
                   ACE_TCHAR const *dllname,
                   ACE_TCHAR const *factory_function,
                   ACE_TCHAR const *garbage_collection_function);
-
   ServantLocator (ServantLocator const &) = delete;
   ServantLocator &operator= (ServantLocator const &) = delete;
   ServantLocator (ServantLocator &&) = delete;

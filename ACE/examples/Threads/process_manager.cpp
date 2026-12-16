@@ -30,7 +30,6 @@ public:
 
   /// Called when object is removed from the <ACE_Reactor>.
   ~ExitHandler () override;
-
   ExitHandler (ExitHandler const &) = delete;
   ExitHandler (ExitHandler &&) = delete;
   ExitHandler &operator= (ExitHandler const &) = delete;

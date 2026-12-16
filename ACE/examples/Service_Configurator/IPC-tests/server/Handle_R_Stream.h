@@ -21,7 +21,6 @@ class ACE_Svc_Export Handle_R_Stream : public ACE_Service_Object, public ACE_SOC
 {
 public:
   Handle_R_Stream ();
-
   Handle_R_Stream (Handle_R_Stream const &) = delete;
   Handle_R_Stream (Handle_R_Stream &&) = delete;
   Handle_R_Stream &operator= (Handle_R_Stream const &) = delete;

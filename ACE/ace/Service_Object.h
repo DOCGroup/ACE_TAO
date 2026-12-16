@@ -43,7 +43,6 @@ public:
   ACE_Service_Object (ACE_Reactor * = nullptr);
 
   ~ACE_Service_Object () override;
-
   ACE_Service_Object (ACE_Service_Object const &) = delete;
   ACE_Service_Object (ACE_Service_Object &&) = delete;
   ACE_Service_Object &operator= (ACE_Service_Object const &) = delete;
@@ -99,7 +98,6 @@ public:
                     ACE_SHLIB_HANDLE handle,
                     bool active);
   ~ACE_Service_Type ();
-
   ACE_Service_Type (ACE_Service_Type const &) = delete;
   ACE_Service_Type (ACE_Service_Type &&) = delete;
   ACE_Service_Type &operator= (ACE_Service_Type const &) = delete;
@@ -175,7 +173,6 @@ public:
 
   /// Release the held ACE_Service_Object by calling its fini() hook.
   ~ACE_Service_Object_Ptr ();
-
   ACE_Service_Object_Ptr (ACE_Service_Object_Ptr const &) = delete;
   ACE_Service_Object_Ptr &operator= (ACE_Service_Object_Ptr const &) = delete;
   ACE_Service_Object_Ptr (ACE_Service_Object_Ptr &&) = delete;

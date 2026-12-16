@@ -37,7 +37,6 @@ public:
         ACE_ERROR ((LM_ERROR, "%p\tevent handler %d cannot be added to Reactor\n", "", event_number_));
       this->event_.signal ();
     }
-
   Event_Handler (Event_Handler const &) = delete;
   Event_Handler (Event_Handler &&) = delete;
   Event_Handler &operator= (Event_Handler const &) = delete;

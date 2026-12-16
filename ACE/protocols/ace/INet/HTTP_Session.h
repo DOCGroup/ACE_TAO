@@ -38,7 +38,6 @@ namespace ACE
                          ACE_Time_Value const* alive_timeout = nullptr);
 
               ~Session_T () override;
-
               Session_T (Session_T const&) = delete;
               Session_T& operator= (Session_T const&) = delete;
               Session_T (Session_T&&) = delete;

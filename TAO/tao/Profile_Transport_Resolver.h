@@ -149,7 +149,6 @@ namespace TAO
 
     void operator= (Profile_Transport_Resolver const &);
     Profile_Transport_Resolver (Profile_Transport_Resolver const &);
-
     Profile_Transport_Resolver (Profile_Transport_Resolver &&) = delete;
     Profile_Transport_Resolver &operator= (Profile_Transport_Resolver &&) = delete;
 

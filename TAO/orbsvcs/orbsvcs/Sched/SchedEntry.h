@@ -97,7 +97,6 @@ public:
   Task_Entry ();
 
   ~Task_Entry ();
-
   Task_Entry (Task_Entry const &) = delete;
   Task_Entry (Task_Entry &&) = delete;
   Task_Entry &operator= (Task_Entry const &) = delete;

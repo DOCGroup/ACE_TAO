@@ -16,7 +16,6 @@ public:
                 PortableServer::POA_ptr poa,
                 ServantActivator &activator,
                 CORBA::Long value);
-
   test_i (test_i const &) = delete;
   test_i &operator= (test_i const &) = delete;
   test_i (test_i &&) = delete;

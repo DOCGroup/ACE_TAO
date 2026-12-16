@@ -19,7 +19,6 @@ class AsyncLocatorTask
 {
 public:
   AsyncLocatorTask (CORBA::ORB_ptr orb);
-
   AsyncLocatorTask (AsyncLocatorTask const &) = delete;
   AsyncLocatorTask (AsyncLocatorTask &&) = delete;
   AsyncLocatorTask &operator= (AsyncLocatorTask const &) = delete;
@@ -67,7 +66,6 @@ class SyncLocatorTask
 {
 public:
   SyncLocatorTask (CORBA::ORB_ptr orb);
-
   SyncLocatorTask (SyncLocatorTask const &) = delete;
   SyncLocatorTask (SyncLocatorTask &&) = delete;
   SyncLocatorTask &operator= (SyncLocatorTask const &) = delete;

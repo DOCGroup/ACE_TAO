@@ -16,7 +16,6 @@ class Factory
 public:
   /// Constructor
   Factory (int id);
-
   Factory (Factory const &) = delete;
   Factory &operator= (Factory const &) = delete;
   Factory (Factory &&) = delete;

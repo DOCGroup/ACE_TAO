@@ -36,7 +36,6 @@ public:
   TAO_Notify_Peer ();
 
   virtual ~TAO_Notify_Peer ();
-
   TAO_Notify_Peer (TAO_Notify_Peer const &) = delete;
   TAO_Notify_Peer (TAO_Notify_Peer &&) = delete;
   TAO_Notify_Peer &operator= (TAO_Notify_Peer const &) = delete;

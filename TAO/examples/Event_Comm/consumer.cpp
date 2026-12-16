@@ -14,7 +14,6 @@ public:
   Consumer () = default;
 
   ~Consumer () override = default;
-
   Consumer (Consumer const &) = delete;
   Consumer &operator= (Consumer const &) = delete;
   Consumer (Consumer &&) = delete;

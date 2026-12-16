@@ -27,7 +27,6 @@ public:
 
   /// Destructor.
   ~test_i () override;
-
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;
   test_i &operator= (test_i const &) = delete;

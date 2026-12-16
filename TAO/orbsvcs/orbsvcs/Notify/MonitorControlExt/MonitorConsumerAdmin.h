@@ -44,7 +44,6 @@ public:
 
   /// Remove the statistics for this event channel.
   ~TAO_MonitorConsumerAdmin () override;
-
   TAO_MonitorConsumerAdmin (TAO_MonitorConsumerAdmin const&) = delete;
   TAO_MonitorConsumerAdmin (TAO_MonitorConsumerAdmin&&) = delete;
   TAO_MonitorConsumerAdmin& operator= (TAO_MonitorConsumerAdmin const&) = delete;

@@ -56,7 +56,6 @@ namespace Test
     Client_Task (Hang_ptr h)
       : h_ (Hang::_duplicate (h))
     {}
-
     Client_Task (Client_Task const &) = delete;
     Client_Task (Client_Task &&) = delete;
     Client_Task &operator= (Client_Task const &) = delete;
@@ -118,7 +117,6 @@ namespace Test
     Shutdown_Task (CORBA::ORB_ptr o)
       : o_ (CORBA::ORB::_duplicate (o))
     {}
-
     Shutdown_Task (Shutdown_Task const &) = delete;
     Shutdown_Task (Shutdown_Task &&) = delete;
     Shutdown_Task &operator= (Shutdown_Task const &) = delete;

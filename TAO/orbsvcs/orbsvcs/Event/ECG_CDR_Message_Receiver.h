@@ -61,7 +61,6 @@ public:
                              CORBA::ULong fragment_count);
 
   ~TAO_ECG_UDP_Request_Entry ();
-
   TAO_ECG_UDP_Request_Entry (TAO_ECG_UDP_Request_Entry&&) = delete;
   TAO_ECG_UDP_Request_Entry& operator= (TAO_ECG_UDP_Request_Entry&&) = delete;
 

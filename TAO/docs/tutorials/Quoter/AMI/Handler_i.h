@@ -7,7 +7,6 @@ class Single_Query_Stock_Handler_i : public POA_Quoter::AMI_Single_Query_StockHa
 {
 public:
   Single_Query_Stock_Handler_i (int *response_count);
-
   Single_Query_Stock_Handler_i (Single_Query_Stock_Handler_i const &) = delete;
   Single_Query_Stock_Handler_i (Single_Query_Stock_Handler_i &&) = delete;
   Single_Query_Stock_Handler_i &operator= (Single_Query_Stock_Handler_i const &) = delete;

@@ -8,7 +8,6 @@ class CSD_PT_TestServant_Export Foo_Statistics
   public:
     Foo_Statistics();
     virtual ~Foo_Statistics();
-
   Foo_Statistics (Foo_Statistics const &) = delete;
   Foo_Statistics (Foo_Statistics &&) = delete;
   Foo_Statistics &operator= (Foo_Statistics const &) = delete;

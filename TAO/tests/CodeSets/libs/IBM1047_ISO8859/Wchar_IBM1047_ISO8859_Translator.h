@@ -40,7 +40,6 @@ public:
 
   /// Virtual destruction
   ~WIBM1047_ISO8859 () override;
-
   WIBM1047_ISO8859 (WIBM1047_ISO8859 const &) = delete;
   WIBM1047_ISO8859 (WIBM1047_ISO8859 &&) = delete;
   WIBM1047_ISO8859 &operator= (WIBM1047_ISO8859 const &) = delete;

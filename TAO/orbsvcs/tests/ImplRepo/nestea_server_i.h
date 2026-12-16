@@ -28,7 +28,6 @@ public:
 
   /// Destructor
   ~Nestea_Server_i ();
-
   Nestea_Server_i (Nestea_Server_i const &) = delete;
   Nestea_Server_i &operator= (Nestea_Server_i const &) = delete;
   Nestea_Server_i (Nestea_Server_i &&) = delete;

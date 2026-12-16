@@ -213,7 +213,6 @@ public:
 
   /// Cleanup the Hash_Multi_Map_Manager.
   ~ACE_Hash_Multi_Map_Manager ();
-
   ACE_Hash_Multi_Map_Manager (ACE_Hash_Multi_Map_Manager &&) = delete;
   ACE_Hash_Multi_Map_Manager &operator= (ACE_Hash_Multi_Map_Manager &&) = delete;
 

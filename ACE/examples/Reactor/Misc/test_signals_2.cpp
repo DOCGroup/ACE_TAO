@@ -121,7 +121,6 @@ public:
                   "%p\n",
                   "register_handler"));
   }
-
   Sig_Handler_1 (Sig_Handler_1 const &) = delete;
   Sig_Handler_1 (Sig_Handler_1 &&) = delete;
   Sig_Handler_1 &operator= (Sig_Handler_1 const &) = delete;

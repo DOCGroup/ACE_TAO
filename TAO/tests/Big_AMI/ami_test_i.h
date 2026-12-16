@@ -19,7 +19,6 @@ class AMI_Test_i : public POA_A::AMI_Test
 public:
   /// ctor
   AMI_Test_i (CORBA::ORB_ptr orb);
-
   AMI_Test_i (AMI_Test_i const &) = delete;
   AMI_Test_i &operator= (AMI_Test_i const &) = delete;
   AMI_Test_i (AMI_Test_i &&) = delete;

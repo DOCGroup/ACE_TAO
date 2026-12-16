@@ -26,7 +26,6 @@ public:
 
   /// Destructor.
   ~TAO_CosEC_SupplierAdmin_i () override = default;
-
   TAO_CosEC_SupplierAdmin_i (TAO_CosEC_SupplierAdmin_i const &) = delete;
   TAO_CosEC_SupplierAdmin_i (TAO_CosEC_SupplierAdmin_i &&) = delete;
   TAO_CosEC_SupplierAdmin_i &operator= (TAO_CosEC_SupplierAdmin_i const &) = delete;

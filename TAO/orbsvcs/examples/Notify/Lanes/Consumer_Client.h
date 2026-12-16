@@ -30,7 +30,6 @@ public:
 
   /// Destructor
   ~TAO_Notify_Lanes_Consumer_Client () override;
-
   TAO_Notify_Lanes_Consumer_Client (TAO_Notify_Lanes_Consumer_Client const&) = delete;
   TAO_Notify_Lanes_Consumer_Client& operator= (TAO_Notify_Lanes_Consumer_Client const&) = delete;
   TAO_Notify_Lanes_Consumer_Client (TAO_Notify_Lanes_Consumer_Client&&) = delete;

@@ -29,7 +29,6 @@ public:
   EC_Master ();
 
   virtual ~EC_Master ();
-
   EC_Master (EC_Master const &) = delete;
   EC_Master &operator= (EC_Master const &) = delete;
   EC_Master (EC_Master &&) = delete;
@@ -79,7 +78,6 @@ public:
 
   /// Destructor
   ~EC_Observer () override;
-
   EC_Observer (EC_Observer const &) = delete;
   EC_Observer &operator= (EC_Observer const &) = delete;
   EC_Observer (EC_Observer &&) = delete;

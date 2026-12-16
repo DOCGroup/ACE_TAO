@@ -38,7 +38,6 @@ namespace TAO
        * Constructor.
       */
       Creation_Strategy (TAO_ORB_Core *orb_core);
-
       Creation_Strategy (Creation_Strategy const&) = delete;
       Creation_Strategy (Creation_Strategy&&) = delete;
       Creation_Strategy& operator= (Creation_Strategy const&) = delete;
@@ -58,7 +57,6 @@ namespace TAO
     public:
       /// Constructor.
       Accept_Strategy (TAO_ORB_Core *orb_core);
-
       Accept_Strategy (Accept_Strategy const&) = delete;
       Accept_Strategy (Accept_Strategy&&) = delete;
       Accept_Strategy& operator= (Accept_Strategy const&) = delete;
@@ -92,7 +90,6 @@ namespace TAO
     public:
       /// Constructor.
       Concurrency_Strategy (TAO_ORB_Core *orb_core);
-
       Concurrency_Strategy (Concurrency_Strategy const&) = delete;
       Concurrency_Strategy (Concurrency_Strategy&&) = delete;
       Concurrency_Strategy& operator= (Concurrency_Strategy const&) = delete;

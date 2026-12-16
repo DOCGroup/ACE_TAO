@@ -36,7 +36,6 @@ public:
 
   /// Implicitly destroy the semaphore.
   ~ACE_Semaphore ();
-
   ACE_Semaphore (ACE_Semaphore &&) = delete;
   ACE_Semaphore &operator= (ACE_Semaphore &&) = delete;
 

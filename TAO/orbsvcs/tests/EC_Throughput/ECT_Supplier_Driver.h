@@ -23,7 +23,6 @@ class ECT_Supplier_Driver : public ECT_Driver
 public:
   ECT_Supplier_Driver ();
   ~ECT_Supplier_Driver () override;
-
   ECT_Supplier_Driver (ECT_Supplier_Driver const&) = delete;
   ECT_Supplier_Driver (ECT_Supplier_Driver&&) = delete;
   ECT_Supplier_Driver& operator= (ECT_Supplier_Driver const&) = delete;

@@ -21,7 +21,6 @@ class ACE_Svc_Export Handle_L_Dgram : public ACE_Service_Object, public ACE_LSOC
 {
 public:
   Handle_L_Dgram ();
-
   Handle_L_Dgram (Handle_L_Dgram const &) = delete;
   Handle_L_Dgram (Handle_L_Dgram &&) = delete;
   Handle_L_Dgram &operator= (Handle_L_Dgram const &) = delete;

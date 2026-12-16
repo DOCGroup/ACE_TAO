@@ -25,7 +25,6 @@ class DllOrb_Export DllOrb
 
     /// Destructor.
     ~DllOrb () noexcept override;
-
   DllOrb (DllOrb const &) = delete;
   DllOrb (DllOrb &&) = delete;
   DllOrb &operator= (DllOrb const &) = delete;

@@ -115,7 +115,6 @@ public:
     , count_ (0)
   {
   }
-
   ClientThread (ClientThread const &) = delete;
   ClientThread (ClientThread &&) = delete;
   ClientThread &operator= (ClientThread const &) = delete;

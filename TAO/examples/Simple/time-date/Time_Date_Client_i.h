@@ -26,7 +26,6 @@ public:
 
   /// Destructor
   virtual ~Time_Date_Client_i ();
-
   Time_Date_Client_i (Time_Date_Client_i const &) = delete;
   Time_Date_Client_i &operator= (Time_Date_Client_i const &) = delete;
   Time_Date_Client_i (Time_Date_Client_i &&) = delete;

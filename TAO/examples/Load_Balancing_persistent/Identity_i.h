@@ -20,7 +20,6 @@ public:
 
   /// Destructor.
   ~Identity_i () override;
-
   Identity_i (Identity_i const &) = delete;
   Identity_i (Identity_i &&) = delete;
   Identity_i &operator= (Identity_i const &) = delete;

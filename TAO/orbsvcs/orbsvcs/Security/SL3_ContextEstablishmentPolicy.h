@@ -40,7 +40,6 @@ namespace TAO
         SecurityLevel3::FeatureDirective           use_target_auth,
         SecurityLevel3::FeatureDirective           use_confidentiality,
         SecurityLevel3::FeatureDirective           use_integrity);
-
       ContextEstablishmentPolicy (ContextEstablishmentPolicy const &) = delete;
       ContextEstablishmentPolicy (ContextEstablishmentPolicy &&) = delete;
       ContextEstablishmentPolicy &operator= (ContextEstablishmentPolicy const &) = delete;

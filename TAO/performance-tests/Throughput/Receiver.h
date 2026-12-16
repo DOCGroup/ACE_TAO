@@ -17,7 +17,6 @@ class Receiver
 public:
   /// Constructor
   Receiver ();
-
   Receiver (Receiver const &) = delete;
   Receiver (Receiver &&) = delete;
   Receiver &operator= (Receiver const &) = delete;

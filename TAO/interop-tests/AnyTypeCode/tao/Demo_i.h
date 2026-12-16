@@ -40,7 +40,6 @@ public:
   ATC_Test_i ();
 
   ~ATC_Test_i () override;
-
   ATC_Test_i (ATC_Test_i const &) = delete;
   ATC_Test_i (ATC_Test_i &&) = delete;
   ATC_Test_i &operator= (ATC_Test_i const &) = delete;

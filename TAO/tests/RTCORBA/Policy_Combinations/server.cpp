@@ -15,7 +15,6 @@ public:
           PortableServer::POA_ptr poa,
           CORBA::Short server_priority,
           CORBA::Short client_priority);
-
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;
   test_i &operator= (test_i const &) = delete;
@@ -167,7 +166,6 @@ public:
           RTCORBA::RTORB_ptr rt_orb,
           PortableServer::POA_ptr root_poa,
           PortableServer::POAManager_ptr poa_manager);
-
   server (server const &) = delete;
   server (server &&) = delete;
   server &operator= (server const &) = delete;
@@ -658,7 +656,6 @@ class Task : public ACE_Task_Base
 public:
   Task (ACE_Thread_Manager &thread_manager,
         CORBA::ORB_ptr orb);
-
   Task (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;

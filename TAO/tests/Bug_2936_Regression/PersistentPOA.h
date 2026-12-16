@@ -14,7 +14,6 @@ public:
   PersistentPoa () = default;
 
   ~PersistentPoa () noexcept override;
-
   PersistentPoa (PersistentPoa const &) = delete;
   PersistentPoa &operator= (PersistentPoa const &) = delete;
   PersistentPoa (PersistentPoa &&) = delete;

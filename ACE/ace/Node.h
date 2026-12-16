@@ -44,7 +44,6 @@ public:
   friend class ACE_Unbounded_Stack_Iterator<T>;
 
   ~ACE_Node () = default;
-
   ACE_Node (ACE_Node &&) = delete;
   ACE_Node &operator= (ACE_Node &&) = delete;
 

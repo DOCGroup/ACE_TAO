@@ -15,7 +15,6 @@ class Foo_i : public virtual POA_Foo::Bar
 public:
   Foo_i (CORBA::ORB_ptr,
          SecurityLevel3::SecurityCurrent_ptr);
-
   Foo_i (Foo_i const &) = delete;
   Foo_i (Foo_i &&) = delete;
   Foo_i &operator= (Foo_i const &) = delete;

@@ -33,7 +33,6 @@ public:
       currentInterval_(currentInterval)
   {
   }
-
   SignalHandler (SignalHandler const &) = delete;
   SignalHandler (SignalHandler &&) = delete;
   SignalHandler &operator= (SignalHandler const &) = delete;

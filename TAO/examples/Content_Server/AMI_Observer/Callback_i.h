@@ -40,7 +40,6 @@ class Callback_i :
 public:
   /// Constructor
   Callback_i (int *request_count);
-
   Callback_i (Callback_i const&) = delete;
   Callback_i (Callback_i&&) = delete;
   Callback_i& operator= (Callback_i const&) = delete;

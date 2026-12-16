@@ -51,7 +51,6 @@ public:
 
   /// Destructor.
   ~ACE_Task () override;
-
   ACE_Task (ACE_Task &&) = delete;
   ACE_Task &operator= (ACE_Task &&) = delete;
   /// @}

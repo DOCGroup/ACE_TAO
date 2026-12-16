@@ -7,7 +7,6 @@
 class Stock_Consumer : public POA_RtecEventComm::PushConsumer {
 public:
   Stock_Consumer ();
-
   Stock_Consumer (Stock_Consumer const &) = delete;
   Stock_Consumer (Stock_Consumer &&) = delete;
   Stock_Consumer &operator= (Stock_Consumer const &) = delete;

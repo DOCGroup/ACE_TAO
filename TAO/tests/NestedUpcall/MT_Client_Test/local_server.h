@@ -99,7 +99,6 @@ public:
                   int argc,
                   ACE_TCHAR **argv,
                   TAO_ORB_Manager* orb_manager_ptr);
-
   MT_Server_Task (MT_Server_Task const &) = delete;
   MT_Server_Task (MT_Server_Task &&) = delete;
   MT_Server_Task &operator= (MT_Server_Task const &) = delete;

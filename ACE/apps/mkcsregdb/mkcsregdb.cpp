@@ -25,7 +25,6 @@ class csdb_generator : public ACE_Codeset_Registry
 {
 public:
   csdb_generator ();
-
   csdb_generator (csdb_generator const &) = delete;
   csdb_generator (csdb_generator &&) = delete;
   csdb_generator &operator= (csdb_generator const &) = delete;

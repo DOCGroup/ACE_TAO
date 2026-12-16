@@ -18,7 +18,6 @@ class test_i : public POA_test
 public:
   /// ctor.
   test_i (CORBA::ORB_ptr orb, const ACE_TCHAR *file_name);
-
   test_i (test_i const&) = delete;
   test_i (test_i&&) = delete;
   test_i& operator= (test_i const&) = delete;

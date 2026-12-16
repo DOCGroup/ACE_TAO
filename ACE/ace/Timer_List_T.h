@@ -100,7 +100,6 @@ public:
 
   /// Destructor
   ~ACE_Timer_List_T () override;
-
   ACE_Timer_List_T (ACE_Timer_List_T &&) = delete;
   ACE_Timer_List_T &operator= (ACE_Timer_List_T &&) = delete;
 

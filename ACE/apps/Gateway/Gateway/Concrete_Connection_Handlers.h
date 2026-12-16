@@ -25,7 +25,6 @@ class Supplier_Handler : public Connection_Handler
 {
 public:
   Supplier_Handler (Connection_Config_Info const &);
-
   Supplier_Handler (Supplier_Handler const &) = delete;
   Supplier_Handler (Supplier_Handler &&) = delete;
   Supplier_Handler &operator= (Supplier_Handler const &) = delete;
@@ -66,7 +65,6 @@ class Consumer_Handler : public Connection_Handler
 {
 public:
   Consumer_Handler (Connection_Config_Info const &);
-
   Consumer_Handler (Consumer_Handler const &) = delete;
   Consumer_Handler (Consumer_Handler &&) = delete;
   Consumer_Handler &operator= (Consumer_Handler const &) = delete;
@@ -99,7 +97,6 @@ class Thr_Consumer_Handler : public Consumer_Handler
 {
 public:
   Thr_Consumer_Handler (Connection_Config_Info const &);
-
   Thr_Consumer_Handler (Thr_Consumer_Handler const &) = delete;
   Thr_Consumer_Handler (Thr_Consumer_Handler &&) = delete;
   Thr_Consumer_Handler &operator= (Thr_Consumer_Handler const &) = delete;
@@ -143,7 +140,6 @@ class Thr_Supplier_Handler : public Supplier_Handler
 {
 public:
   Thr_Supplier_Handler (Connection_Config_Info const &pci);
-
   Thr_Supplier_Handler (Thr_Supplier_Handler const &) = delete;
   Thr_Supplier_Handler (Thr_Supplier_Handler &&) = delete;
   Thr_Supplier_Handler &operator= (Thr_Supplier_Handler const &) = delete;

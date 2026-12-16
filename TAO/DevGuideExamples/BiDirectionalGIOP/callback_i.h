@@ -9,7 +9,6 @@ public:
   Callback_i (CORBA::ORB_ptr orb);
 
   ~Callback_i () override = default;
-
   Callback_i (Callback_i const &) = delete;
   Callback_i (Callback_i &&) = delete;
   Callback_i &operator= (Callback_i const &) = delete;

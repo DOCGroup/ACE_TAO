@@ -9,7 +9,6 @@ class ServerServant :
 public:
   ServerServant (PortableServer::POA_ptr poa,
                  CORBA::ORB_ptr orb);
-
   ServerServant (ServerServant const &) = delete;
   ServerServant (ServerServant &&) = delete;
   ServerServant &operator= (ServerServant const &) = delete;

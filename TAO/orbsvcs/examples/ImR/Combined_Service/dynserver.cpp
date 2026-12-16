@@ -37,7 +37,6 @@ public:
     : orb_(ORB::_duplicate(orb))
   {
   }
-
   DynServer_ORB_Runner (DynServer_ORB_Runner const &) = delete;
   DynServer_ORB_Runner &operator= (DynServer_ORB_Runner const &) = delete;
   DynServer_ORB_Runner (DynServer_ORB_Runner &&) = delete;

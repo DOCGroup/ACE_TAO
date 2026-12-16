@@ -12,7 +12,6 @@ class Receiver_i
 {
 public:
   Receiver_i ();
-
   Receiver_i (Receiver_i const &) = delete;
   Receiver_i (Receiver_i &&) = delete;
   Receiver_i &operator= (Receiver_i const &) = delete;

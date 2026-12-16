@@ -29,7 +29,6 @@ public:
           TimeBase::TimeT estimated_initial_execution_time,
           long criticality,
           CORBA::Long server_load);
-
   Worker (Worker const &) = delete;
   Worker &operator= (Worker const &) = delete;
   Worker (Worker &&) = delete;

@@ -11,7 +11,6 @@ class Callback
 public:
   /// Constructor
   Callback (CORBA::ORB_ptr orb);
-
   Callback (Callback const &) = delete;
   Callback (Callback &&) = delete;
   Callback &operator= (Callback const &) = delete;

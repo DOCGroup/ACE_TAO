@@ -290,7 +290,6 @@ public:
 
   /// Cleanup the resources.
   URL_Validation_Visitor ();
-
   URL_Validation_Visitor (URL_Validation_Visitor const &) = delete;
   URL_Validation_Visitor &operator= (URL_Validation_Visitor const &) = delete;
   URL_Validation_Visitor (URL_Validation_Visitor &&) = delete;

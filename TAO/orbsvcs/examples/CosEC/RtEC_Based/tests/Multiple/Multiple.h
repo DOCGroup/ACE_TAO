@@ -30,7 +30,6 @@ class Multiple
 
   /// Destructor.
   virtual ~Multiple ();
-
   Multiple (Multiple const &) = delete;
   Multiple (Multiple &&) = delete;
   Multiple &operator= (Multiple const &) = delete;

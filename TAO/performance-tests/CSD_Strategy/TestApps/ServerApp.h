@@ -18,7 +18,6 @@ class ServerApp : public TestAppBase
 public:
   ServerApp();
   ~ServerApp() override;
-
   ServerApp (ServerApp const &) = delete;
   ServerApp (ServerApp &&) = delete;
   ServerApp &operator= (ServerApp const &) = delete;

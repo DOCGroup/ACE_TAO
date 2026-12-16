@@ -14,7 +14,6 @@ class Notify_Push_Consumer: public TAO_Notify_Tests_StructuredPushConsumer
 {
 public:
   Notify_Push_Consumer (Notify_Test_Client& client);
-
   Notify_Push_Consumer (Notify_Push_Consumer const&) = delete;
   Notify_Push_Consumer (Notify_Push_Consumer&&) = delete;
   Notify_Push_Consumer& operator= (Notify_Push_Consumer const&) = delete;

@@ -23,7 +23,6 @@ public:
   /// Constructor
   Consumer (char const* name,
             int event_base_type);
-
   Consumer (Consumer const &) = delete;
   Consumer &operator= (Consumer const &) = delete;
   Consumer (Consumer &&) = delete;

@@ -462,7 +462,6 @@ public:
   static constexpr int DEFAULT_SIZE = ACE_DEFAULT_SELECT_REACTOR_SIZE;
 
   ACE_Select_Reactor_Impl (bool mask_signals = true);
-
   ACE_Select_Reactor_Impl (ACE_Select_Reactor_Impl &&) = delete;
   ACE_Select_Reactor_Impl &operator= (ACE_Select_Reactor_Impl &&) = delete;
 

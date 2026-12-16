@@ -83,7 +83,6 @@ namespace ACE_TMCast
 
       // cerr << "Link listener is down." << endl;
     }
-
     LinkListener (LinkListener const&) = delete;
     LinkListener (LinkListener&&) = delete;
     LinkListener& operator= (LinkListener const&) = delete;

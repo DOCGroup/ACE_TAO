@@ -18,7 +18,6 @@ class Hash_Table : public Search_Struct
 public:
   Hash_Table ();
   ~Hash_Table () override;
-
   Hash_Table (Hash_Table const &) = delete;
   Hash_Table &operator= (Hash_Table const &) = delete;
   Hash_Table (Hash_Table &&) = delete;

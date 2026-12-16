@@ -9,7 +9,6 @@ public:
 
   /// Destructor.
   ~TReceiverImplementation () override;
-
   TReceiverImplementation (TReceiverImplementation const&) = delete;
   TReceiverImplementation (TReceiverImplementation&&) = delete;
   TReceiverImplementation& operator= (TReceiverImplementation const&) = delete;

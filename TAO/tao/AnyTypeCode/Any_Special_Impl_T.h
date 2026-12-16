@@ -32,7 +32,6 @@ namespace TAO
                         T * const,
                         CORBA::ULong bound);
     ~Any_Special_Impl_T () override = default;
-
     Any_Special_Impl_T (Any_Special_Impl_T const &) = delete;
     Any_Special_Impl_T (Any_Special_Impl_T &&) = delete;
     Any_Special_Impl_T &operator= (Any_Special_Impl_T const &) = delete;

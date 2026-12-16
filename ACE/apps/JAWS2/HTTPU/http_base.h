@@ -17,7 +17,6 @@ class HTTPU_Export HTTP_Base : public HTTP_SCode_Base
 public:
   HTTP_Base ();
   virtual ~HTTP_Base ();
-
   HTTP_Base (HTTP_Base const &) = delete;
   HTTP_Base (HTTP_Base &&) = delete;
   HTTP_Base &operator= (HTTP_Base const &) = delete;

@@ -29,7 +29,6 @@ class Supplier_Handler
 {
 public:
   Supplier_Handler (ACE_Thread_Manager *tm = nullptr);
-
   Supplier_Handler (Supplier_Handler const &) = delete;
   Supplier_Handler (Supplier_Handler &&) = delete;
   Supplier_Handler &operator= (Supplier_Handler const &) = delete;
@@ -42,7 +41,6 @@ class Supplier_Router : public SUPPLIER_ROUTER
 {
 public:
   Supplier_Router (ACE_Thread_Manager *);
-
   Supplier_Router (Supplier_Router const &) = delete;
   Supplier_Router (Supplier_Router &&) = delete;
   Supplier_Router &operator= (Supplier_Router const &) = delete;

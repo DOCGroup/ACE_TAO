@@ -55,7 +55,6 @@ public:
   {
   public:
     ACE_Malloc_Header ();
-
     ACE_Malloc_Header (ACE_Malloc_Header &&) = delete;
     ACE_Malloc_Header &operator= (ACE_Malloc_Header &&) = delete;
 
@@ -108,7 +107,6 @@ public:
     ACE_Name_Node ();
 
     ~ACE_Name_Node ();
-
     ACE_Name_Node (ACE_Name_Node &&) = delete;
     ACE_Name_Node &operator= (ACE_Name_Node &&) = delete;
 

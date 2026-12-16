@@ -33,7 +33,6 @@ public:
 
   /// destructor
   ~MFC_Log() override;
-
   MFC_Log (MFC_Log const &) = delete;
   MFC_Log (MFC_Log &&) = delete;
   MFC_Log &operator= (MFC_Log const &) = delete;

@@ -11,7 +11,6 @@ class Oneway_Buffering_Admin
 public:
   /// Constructor
   Oneway_Buffering_Admin (CORBA::ORB_ptr orb);
-
   Oneway_Buffering_Admin (Oneway_Buffering_Admin const &) = delete;
   Oneway_Buffering_Admin &operator= (Oneway_Buffering_Admin const &) = delete;
   Oneway_Buffering_Admin (Oneway_Buffering_Admin &&) = delete;

@@ -20,7 +20,6 @@ public:
          CORBA::ORB_ptr orb,
          CORBA::Short num,
          char const* loc);
-
   Basic (Basic const &) = delete;
   Basic (Basic &&) = delete;
   Basic &operator= (Basic const &) = delete;

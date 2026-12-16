@@ -21,7 +21,6 @@ public:
   Protocol_Record (char const *key_name1,
                    Protocol_Record *next = nullptr);
   ~Protocol_Record ();
-
   Protocol_Record (Protocol_Record const &) = delete;
   Protocol_Record (Protocol_Record &&) = delete;
   Protocol_Record &operator= (Protocol_Record const &) = delete;

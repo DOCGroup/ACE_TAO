@@ -9,7 +9,6 @@ class Quoter_Stock_Factory_Locator_i : public PortableServer::ServantLocator
 {
  public:
   Quoter_Stock_Factory_Locator_i (CORBA::ORB_ptr orb);
-
   Quoter_Stock_Factory_Locator_i (Quoter_Stock_Factory_Locator_i const &) = delete;
   Quoter_Stock_Factory_Locator_i (Quoter_Stock_Factory_Locator_i &&) = delete;
   Quoter_Stock_Factory_Locator_i &operator= (Quoter_Stock_Factory_Locator_i const &) = delete;

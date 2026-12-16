@@ -46,7 +46,6 @@ namespace ACE
                        ACE::INet::SSL_CallbackManager* ssl_cbmngr = nullptr);
 
               ~Context ();
-
               Context (Context &&) = delete;
               Context &operator= (Context const &) = delete;
               Context &operator= (Context &&) = delete;

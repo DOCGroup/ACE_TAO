@@ -77,7 +77,6 @@ public:
   };
 
   Baseline_Test_Options ();
-
   Baseline_Test_Options (Baseline_Test_Options const &) = delete;
   Baseline_Test_Options (Baseline_Test_Options &&) = delete;
   Baseline_Test_Options &operator= (Baseline_Test_Options const &) = delete;
@@ -133,7 +132,6 @@ class ACE_Svc_Export Baseline_Test : public Benchmark_Method_Base
 {
 public:
   Baseline_Test ();
-
   Baseline_Test (Baseline_Test const &) = delete;
   Baseline_Test (Baseline_Test &&) = delete;
   Baseline_Test &operator= (Baseline_Test const &) = delete;

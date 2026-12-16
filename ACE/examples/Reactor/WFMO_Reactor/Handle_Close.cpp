@@ -57,7 +57,6 @@ public:
   {
     this->reactor (nullptr);
   }
-
   Handler (Handler const &) = delete;
   Handler (Handler &&) = delete;
   Handler &operator= (Handler const &) = delete;
@@ -122,7 +121,6 @@ public:
   {
     this->reactor (nullptr);
   }
-
   Different_Handler (Different_Handler const &) = delete;
   Different_Handler (Different_Handler &&) = delete;
   Different_Handler &operator= (Different_Handler const &) = delete;

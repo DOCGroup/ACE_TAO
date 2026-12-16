@@ -64,7 +64,6 @@ namespace TAO
       };
 
       virtual ~Strategy_Base ();
-
       Strategy_Base (Strategy_Base const &) = delete;
       Strategy_Base &operator= (Strategy_Base const &) = delete;
       Strategy_Base (Strategy_Base &&) = delete;

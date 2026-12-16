@@ -26,7 +26,6 @@ class Subscribe
 public:
   Subscribe ();
   ~Subscribe ();
-
   Subscribe (Subscribe const &) = delete;
   Subscribe &operator= (Subscribe const &) = delete;
   Subscribe (Subscribe &&) = delete;
@@ -118,7 +117,6 @@ class Subscribe_StructuredPushConsumer
 public:
   /// Constructor.
   Subscribe_StructuredPushConsumer (Subscribe* subscribe);
-
   Subscribe_StructuredPushConsumer (Subscribe_StructuredPushConsumer const &) = delete;
   Subscribe_StructuredPushConsumer &operator= (Subscribe_StructuredPushConsumer const &) = delete;
   Subscribe_StructuredPushConsumer (Subscribe_StructuredPushConsumer &&) = delete;
@@ -171,7 +169,6 @@ class Subscribe_StructuredPushSupplier
 public:
   /// Constructor.
   Subscribe_StructuredPushSupplier ();
-
   Subscribe_StructuredPushSupplier (Subscribe_StructuredPushSupplier const &) = delete;
   Subscribe_StructuredPushSupplier &operator= (Subscribe_StructuredPushSupplier const &) = delete;
   Subscribe_StructuredPushSupplier (Subscribe_StructuredPushSupplier &&) = delete;

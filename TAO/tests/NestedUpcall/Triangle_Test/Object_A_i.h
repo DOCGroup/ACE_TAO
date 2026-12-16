@@ -24,7 +24,6 @@ public:
 
   /// Destructor.
   ~Object_A_i () override;
-
   Object_A_i (Object_A_i const &) = delete;
   Object_A_i (Object_A_i &&) = delete;
   Object_A_i &operator= (Object_A_i const &) = delete;

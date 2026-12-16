@@ -82,7 +82,6 @@ public:
 
   /// Destructor.
   ~Task_Handler () override;
-
   Task_Handler (Task_Handler const &) = delete;
   Task_Handler (Task_Handler &&) = delete;
   Task_Handler &operator= (Task_Handler const &) = delete;

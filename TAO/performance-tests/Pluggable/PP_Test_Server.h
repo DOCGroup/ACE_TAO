@@ -36,7 +36,6 @@ public:
   PP_Test_Server ();
 
   ~PP_Test_Server ();
-
   PP_Test_Server (PP_Test_Server const &) = delete;
   PP_Test_Server (PP_Test_Server &&) = delete;
   PP_Test_Server &operator= (PP_Test_Server const &) = delete;

@@ -32,7 +32,6 @@ public:
 
   /// Virtual destruction
   ~WUCS4_UTF16 () override;
-
   WUCS4_UTF16 (WUCS4_UTF16 const &) = delete;
   WUCS4_UTF16 (WUCS4_UTF16 &&) = delete;
   WUCS4_UTF16 &operator= (WUCS4_UTF16 const &) = delete;

@@ -11,7 +11,6 @@ public virtual CORBA::LocalObject
 {
  public:
   ServerInitializer ();
-
   ServerInitializer (ServerInitializer const &) = delete;
   ServerInitializer (ServerInitializer &&) = delete;
   ServerInitializer &operator= (ServerInitializer const &) = delete;

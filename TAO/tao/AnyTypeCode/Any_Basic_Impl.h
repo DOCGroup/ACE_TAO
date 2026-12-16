@@ -36,7 +36,6 @@ namespace TAO
                     void *value);
 
     ~Any_Basic_Impl () override;
-
     Any_Basic_Impl (Any_Basic_Impl const &) = delete;
     Any_Basic_Impl (Any_Basic_Impl &&) = delete;
     Any_Basic_Impl &operator= (Any_Basic_Impl const &) = delete;

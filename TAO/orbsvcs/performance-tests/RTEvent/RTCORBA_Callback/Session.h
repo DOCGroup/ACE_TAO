@@ -11,7 +11,6 @@ class Session
 public:
   Session (Test::Callback_ptr cb,
            PortableServer::POA_ptr poa);
-
   Session (Session const &) = delete;
   Session (Session &&) = delete;
   Session &operator= (Session const &) = delete;

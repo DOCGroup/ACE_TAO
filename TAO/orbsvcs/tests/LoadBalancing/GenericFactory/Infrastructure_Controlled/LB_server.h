@@ -26,7 +26,6 @@ class LB_server
 {
 public:
   LB_server (int argc, ACE_TCHAR **argv);
-
   LB_server (LB_server const &) = delete;
   LB_server &operator= (LB_server const &) = delete;
   LB_server (LB_server &&) = delete;

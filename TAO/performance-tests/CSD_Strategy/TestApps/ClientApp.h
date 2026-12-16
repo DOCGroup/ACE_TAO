@@ -15,7 +15,6 @@ class ClientApp : public TestAppBase
 public:
   ClientApp();
   ~ClientApp() override;
-
   ClientApp (ClientApp const &) = delete;
   ClientApp (ClientApp &&) = delete;
   ClientApp &operator= (ClientApp const &) = delete;

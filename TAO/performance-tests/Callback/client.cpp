@@ -26,7 +26,6 @@ class Task : public ACE_Task_Base
 {
 public:
   Task (Test::Server_ptr server, int iterations);
-
   Task (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;

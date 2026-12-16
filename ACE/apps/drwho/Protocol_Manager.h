@@ -27,7 +27,6 @@ class Protocol_Manager
 public:
   Protocol_Manager ();
   virtual ~Protocol_Manager ();
-
   Protocol_Manager (Protocol_Manager const &) = delete;
   Protocol_Manager (Protocol_Manager &&) = delete;
   Protocol_Manager &operator= (Protocol_Manager const &) = delete;

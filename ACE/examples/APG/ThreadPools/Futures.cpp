@@ -93,7 +93,6 @@ public:
   Worker (IManager *manager)
     : manager_(manager), queue_ (msg_queue ())
   { }
-
   Worker (Worker const &) = delete;
   Worker (Worker &&) = delete;
   Worker &operator= (Worker const &) = delete;
@@ -151,7 +150,6 @@ public:
   {
     ACE_TRACE ("Manager");
   }
-
   Manager (Manager const &) = delete;
   Manager (Manager &&) = delete;
   Manager &operator= (Manager const &) = delete;

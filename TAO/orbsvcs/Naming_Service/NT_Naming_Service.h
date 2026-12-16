@@ -27,7 +27,6 @@ public:
 
   TAO_NT_Naming_Service ();
   ~TAO_NT_Naming_Service () override;
-
   TAO_NT_Naming_Service (TAO_NT_Naming_Service const &) = delete;
   TAO_NT_Naming_Service (TAO_NT_Naming_Service &&) = delete;
   TAO_NT_Naming_Service &operator= (TAO_NT_Naming_Service const &) = delete;

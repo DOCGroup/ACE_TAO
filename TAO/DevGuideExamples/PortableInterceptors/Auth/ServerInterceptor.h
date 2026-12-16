@@ -11,7 +11,6 @@ class ServerInterceptor
   ServerInterceptor ();
 
   ~ServerInterceptor () override;
-
   ServerInterceptor (ServerInterceptor const &) = delete;
   ServerInterceptor (ServerInterceptor &&) = delete;
   ServerInterceptor &operator= (ServerInterceptor const &) = delete;

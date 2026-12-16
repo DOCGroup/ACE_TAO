@@ -20,7 +20,6 @@ public:
   Test_i (CORBA::ORB_ptr orb,
           A::AMI_TestHandler_ptr rh,
           A::RunMode mode = A::RM_SLAVE);
-
   Test_i (Test_i const &) = delete;
   Test_i (Test_i &&) = delete;
   Test_i &operator= (Test_i const &) = delete;
@@ -57,7 +56,6 @@ public:
   TestHandler (CORBA::ORB_ptr orb,
                CORBA::ULong max_count,
                A::RunMode mode);
-
   TestHandler (TestHandler const &) = delete;
   TestHandler (TestHandler &&) = delete;
   TestHandler &operator= (TestHandler const &) = delete;
@@ -99,7 +97,6 @@ public:
   Test_Reply_i (CORBA::ORB_ptr orb,
       CORBA::ULong max_count,
       A::RunMode mode);
-
   Test_Reply_i (Test_Reply_i const &) = delete;
   Test_Reply_i (Test_Reply_i &&) = delete;
   Test_Reply_i &operator= (Test_Reply_i const &) = delete;

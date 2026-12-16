@@ -30,7 +30,6 @@ public:
   // Constructor
 
   ~Supplier ();
-
   Supplier (Supplier const &) = delete;
   Supplier (Supplier &&) = delete;
   Supplier &operator= (Supplier const &) = delete;
@@ -67,7 +66,6 @@ class Filter_StructuredPushSupplier
 {
  public:
   Filter_StructuredPushSupplier ();
-
   Filter_StructuredPushSupplier (Filter_StructuredPushSupplier const &) = delete;
   Filter_StructuredPushSupplier (Filter_StructuredPushSupplier &&) = delete;
   Filter_StructuredPushSupplier &operator= (Filter_StructuredPushSupplier const &) = delete;

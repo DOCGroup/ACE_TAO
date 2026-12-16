@@ -239,7 +239,6 @@ public:
    * chain; the destructor is not. See release() for details.
    */
   virtual ~ACE_Message_Block ();
-
   ACE_Message_Block (ACE_Message_Block &&) = delete;
   ACE_Message_Block &operator= (ACE_Message_Block &&) = delete;
 
@@ -706,7 +705,6 @@ public:
 
   /// Delete all the resources held in the message.
   virtual ~ACE_Data_Block ();
-
   ACE_Data_Block (ACE_Data_Block &&) = delete;
   ACE_Data_Block &operator= (ACE_Data_Block &&) = delete;
 

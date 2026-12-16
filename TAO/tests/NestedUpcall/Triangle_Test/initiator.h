@@ -33,7 +33,6 @@ public:
   Initiator_Server ();
 
   ~Initiator_Server ();
-
   Initiator_Server (Initiator_Server const &) = delete;
   Initiator_Server (Initiator_Server &&) = delete;
   Initiator_Server &operator= (Initiator_Server const &) = delete;

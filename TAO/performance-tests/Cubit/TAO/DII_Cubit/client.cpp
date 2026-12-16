@@ -50,7 +50,6 @@ public:
 
   /// Destructor.
   ~DII_Cubit_Client ();
-
   DII_Cubit_Client (DII_Cubit_Client const &) = delete;
   DII_Cubit_Client (DII_Cubit_Client &&) = delete;
   DII_Cubit_Client &operator= (DII_Cubit_Client const &) = delete;

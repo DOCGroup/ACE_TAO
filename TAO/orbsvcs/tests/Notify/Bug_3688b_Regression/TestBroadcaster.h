@@ -14,7 +14,6 @@ class bug3688_Export TestBroadcaster
     TestBroadcaster ();
 
     ~TestBroadcaster () noexcept;
-
     TestBroadcaster (TestBroadcaster const&) = delete;
     TestBroadcaster (TestBroadcaster&&) = delete;
     TestBroadcaster& operator= (TestBroadcaster const&) = delete;

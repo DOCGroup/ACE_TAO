@@ -21,7 +21,6 @@ public:
          FT_Naming::NamingManager_ptr lm,
          CORBA::ORB_ptr orb,
          char const* loc);
-
   Basic (Basic const &) = delete;
   Basic &operator= (Basic const &) = delete;
   Basic (Basic &&) = delete;

@@ -197,7 +197,6 @@ namespace ACE_Utils
     UUID_Generator();
 
     ~UUID_Generator();
-
     UUID_Generator (UUID_Generator const&) = delete;
     UUID_Generator& operator = (UUID_Generator const&) = delete;
     UUID_Generator (UUID_Generator&&) = delete;

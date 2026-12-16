@@ -22,7 +22,6 @@ ServerRequest_Interceptor2 ();
 
 /// Destructor.
 ~ServerRequest_Interceptor2 () override;
-
   ServerRequest_Interceptor2 (ServerRequest_Interceptor2 const &) = delete;
   ServerRequest_Interceptor2 (ServerRequest_Interceptor2 &&) = delete;
   ServerRequest_Interceptor2 &operator= (ServerRequest_Interceptor2 const &) = delete;

@@ -36,7 +36,6 @@ class AcceptHandler : public ACE_Event_Handler {
          * The destructor exists for tracing purposes.
          */
         ~AcceptHandler() override;
-
         AcceptHandler(AcceptHandler const &) = delete;
         AcceptHandler(AcceptHandler &&) = delete;
         AcceptHandler &operator= (AcceptHandler const &) = delete;

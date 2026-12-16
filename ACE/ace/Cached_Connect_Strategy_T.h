@@ -203,7 +203,6 @@ public:
 
   /// Destructor
   ~ACE_Bounded_Cached_Connect_Strategy () override = default;
-
   ACE_Bounded_Cached_Connect_Strategy (ACE_Bounded_Cached_Connect_Strategy const &) = delete;
   ACE_Bounded_Cached_Connect_Strategy &operator= (ACE_Bounded_Cached_Connect_Strategy const &) = delete;
   ACE_Bounded_Cached_Connect_Strategy (ACE_Bounded_Cached_Connect_Strategy &&) = delete;

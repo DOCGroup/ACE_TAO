@@ -98,7 +98,6 @@ namespace
 
     // Outlaw copying
     NestedNamingContexts (NestedNamingContexts const &);
-
     NestedNamingContexts (NestedNamingContexts &&) = delete;
     NestedNamingContexts &operator= (NestedNamingContexts &&) = delete;
     NestedNamingContexts &operator= (NestedNamingContexts const &);

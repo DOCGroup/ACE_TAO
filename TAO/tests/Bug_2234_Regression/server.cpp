@@ -64,7 +64,6 @@ class FooImpl : public POA_Test::Foo
 public:
   FooImpl() = default;
   ~FooImpl() override = default;
-
   FooImpl (FooImpl const &) = delete;
   FooImpl (FooImpl &&) = delete;
   FooImpl & operator= (FooImpl const &) = delete;
@@ -743,7 +742,6 @@ public:
   {
     this->interceptor_= interceptor;
   }
-
   Initialiser (Initialiser const &) = delete;
   Initialiser (Initialiser &&) = delete;
   Initialiser & operator= (Initialiser const &) = delete;

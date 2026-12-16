@@ -83,7 +83,6 @@ public:
                           OPTIONS const *options = nullptr);
 
   ~ACE_Shared_Memory_Pool () override = default;
-
   ACE_Shared_Memory_Pool (ACE_Shared_Memory_Pool const &) = delete;
   ACE_Shared_Memory_Pool &operator= (ACE_Shared_Memory_Pool const &) = delete;
   ACE_Shared_Memory_Pool (ACE_Shared_Memory_Pool &&) = delete;

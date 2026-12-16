@@ -21,7 +21,6 @@ public:
   // Initialize name options and naming context
 
   ~Dump_Restore ();
-
   Dump_Restore (Dump_Restore const &) = delete;
   Dump_Restore (Dump_Restore &&) = delete;
   Dump_Restore &operator= (Dump_Restore const &) = delete;

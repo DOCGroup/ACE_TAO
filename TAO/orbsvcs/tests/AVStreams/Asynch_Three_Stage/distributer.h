@@ -25,7 +25,6 @@ class Distributer_Receiver_Callback : public TAO_AV_Callback
 public:
   /// Constructor.
   Distributer_Receiver_Callback ();
-
   Distributer_Receiver_Callback (Distributer_Receiver_Callback const &) = delete;
   Distributer_Receiver_Callback &operator= (Distributer_Receiver_Callback const &) = delete;
   Distributer_Receiver_Callback (Distributer_Receiver_Callback &&) = delete;

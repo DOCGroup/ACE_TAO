@@ -2072,7 +2072,6 @@ public:
 
   /// Implicitly release the lock.
   ~ACE_OS_Recursive_Thread_Mutex_Guard ();
-
   ACE_OS_Recursive_Thread_Mutex_Guard (ACE_OS_Recursive_Thread_Mutex_Guard &&) = delete;
   ACE_OS_Recursive_Thread_Mutex_Guard &operator= (ACE_OS_Recursive_Thread_Mutex_Guard &&) = delete;
 

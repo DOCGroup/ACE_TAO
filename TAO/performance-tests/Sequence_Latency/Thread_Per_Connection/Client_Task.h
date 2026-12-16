@@ -15,7 +15,6 @@ public:
                int size,
                Test::Roundtrip_ptr roundtrip,
                int niterations);
-
   Client_Task (Client_Task const &) = delete;
   Client_Task (Client_Task &&) = delete;
   Client_Task &operator= (Client_Task const &) = delete;

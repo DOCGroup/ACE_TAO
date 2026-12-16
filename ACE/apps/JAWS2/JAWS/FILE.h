@@ -15,7 +15,6 @@ public:
   JAWS_FILE ();
 
   ~JAWS_FILE ();
-
   JAWS_FILE (JAWS_FILE const &) = delete;
   JAWS_FILE (JAWS_FILE &&) = delete;
   JAWS_FILE &operator= (JAWS_FILE const &) = delete;

@@ -40,7 +40,6 @@ public:
   Quoter_Server ();
 
   ~Quoter_Server ();
-
   Quoter_Server (Quoter_Server const &) = delete;
   Quoter_Server &operator= (Quoter_Server const &) = delete;
   Quoter_Server (Quoter_Server &&) = delete;

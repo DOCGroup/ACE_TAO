@@ -32,7 +32,6 @@ public:
 
   /// Destructor.
   ~Server ();
-
   Server (Server const&) = delete;
   Server (Server&&) = delete;
   Server& operator= (Server const&) = delete;
@@ -96,7 +95,6 @@ public:
 
   /// Destructor.
   ~Client ();
-
   Client (Client const&) = delete;
   Client (Client&&) = delete;
   Client& operator= (Client const&) = delete;

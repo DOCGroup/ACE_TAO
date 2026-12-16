@@ -42,7 +42,6 @@ public:
 
   /// Destructor.
   ~Logger_Server ();
-
   Logger_Server (Logger_Server const&) = delete;
   Logger_Server (Logger_Server&&) = delete;
   Logger_Server& operator= (Logger_Server const&) = delete;

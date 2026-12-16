@@ -9,7 +9,6 @@ public:
   Simple_i (CORBA::ORB_ptr orb, int iterations);
 
   ~Simple_i () override = default;
-
   Simple_i (Simple_i const &) = delete;
   Simple_i (Simple_i &&) = delete;
   Simple_i &operator= (Simple_i const &) = delete;

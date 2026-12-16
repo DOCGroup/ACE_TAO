@@ -29,7 +29,6 @@ public:
   ORB_Runner (CORBA::ORB_ptr orb)
     : orb_ (orb)
   {}
-
   ORB_Runner (ORB_Runner const &) = delete;
   ORB_Runner (ORB_Runner &&) = delete;
   ORB_Runner &operator= (ORB_Runner const &) = delete;

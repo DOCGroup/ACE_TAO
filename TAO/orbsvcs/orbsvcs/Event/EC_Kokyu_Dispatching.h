@@ -55,7 +55,6 @@ public:
   TAO_EC_Kokyu_Dispatching (TAO_EC_Event_Channel_Base* ec,
                             int sched_policy,
                             int sched_scope);
-
   TAO_EC_Kokyu_Dispatching (TAO_EC_Kokyu_Dispatching const &) = delete;
   TAO_EC_Kokyu_Dispatching (TAO_EC_Kokyu_Dispatching &&) = delete;
   TAO_EC_Kokyu_Dispatching &operator= (TAO_EC_Kokyu_Dispatching const &) = delete;

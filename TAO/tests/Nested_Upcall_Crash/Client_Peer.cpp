@@ -11,7 +11,6 @@ class Crasher : public ACE_Event_Handler
 {
 public:
   Crasher ();
-
   Crasher (Crasher const &) = delete;
   Crasher (Crasher &&) = delete;
   Crasher &operator= (Crasher const &) = delete;

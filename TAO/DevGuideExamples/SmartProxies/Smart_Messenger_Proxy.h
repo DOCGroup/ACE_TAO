@@ -7,7 +7,6 @@ class Smart_Messenger_Proxy_Factory : public TAO_Messenger_Default_Proxy_Factory
 {
   public:
     Smart_Messenger_Proxy_Factory(CORBA::ORB_ptr orb);
-
     Smart_Messenger_Proxy_Factory (Smart_Messenger_Proxy_Factory const &) = delete;
     Smart_Messenger_Proxy_Factory (Smart_Messenger_Proxy_Factory &&) = delete;
     Smart_Messenger_Proxy_Factory &operator= (Smart_Messenger_Proxy_Factory const &) = delete;
@@ -22,7 +21,6 @@ class Smart_Messenger_Proxy : public TAO_Messenger_Smart_Proxy_Base
 {
   public:
     Smart_Messenger_Proxy(Messenger_ptr proxy, Logger_ptr logger);
-
     Smart_Messenger_Proxy (Smart_Messenger_Proxy const &) = delete;
     Smart_Messenger_Proxy (Smart_Messenger_Proxy &&) = delete;
     Smart_Messenger_Proxy &operator= (Smart_Messenger_Proxy const &) = delete;

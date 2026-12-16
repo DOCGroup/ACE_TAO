@@ -39,7 +39,6 @@ public:
 
   /// Destructor
   ~TAO_Notify_ProxySupplier () override;
-
   TAO_Notify_ProxySupplier (TAO_Notify_ProxySupplier const &) = delete;
   TAO_Notify_ProxySupplier (TAO_Notify_ProxySupplier &&) = delete;
   TAO_Notify_ProxySupplier &operator= (TAO_Notify_ProxySupplier const &) = delete;

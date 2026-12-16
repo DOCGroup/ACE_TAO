@@ -10,7 +10,6 @@ class CSD_TP_Foo_C_Export Foo_C_i : public virtual POA_Foo_C
   public:
     Foo_C_i();
     ~Foo_C_i() override;
-
     Foo_C_i (Foo_C_i const &) = delete;
     Foo_C_i (Foo_C_i &&) = delete;
     Foo_C_i & operator= (Foo_C_i const &) = delete;

@@ -28,7 +28,6 @@ public:
    * Default destructor.
    */
   ~ACEXML_SAXPrint_Handler () override;
-
   ACEXML_SAXPrint_Handler (ACEXML_SAXPrint_Handler const &) = delete;
   ACEXML_SAXPrint_Handler (ACEXML_SAXPrint_Handler &&) = delete;
   ACEXML_SAXPrint_Handler &operator= (ACEXML_SAXPrint_Handler const &) = delete;

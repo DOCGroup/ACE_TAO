@@ -33,7 +33,6 @@ public:
   CC_naming_service (CORBA::ORB_var orb_);
 
   ~CC_naming_service ();
-
   CC_naming_service (CC_naming_service const &) = delete;
   CC_naming_service (CC_naming_service &&) = delete;
   CC_naming_service &operator= (CC_naming_service const &) = delete;

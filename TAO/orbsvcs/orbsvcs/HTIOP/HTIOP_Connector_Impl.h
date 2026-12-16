@@ -51,7 +51,6 @@ namespace TAO
                                  TAO_ORB_Core* orb_core = nullptr,
                                  void *arg = nullptr,
                                  CORBA::Boolean flag = false);
-
       Connect_Creation_Strategy (Connect_Creation_Strategy const&) = delete;
       Connect_Creation_Strategy (Connect_Creation_Strategy&&) = delete;
       Connect_Creation_Strategy& operator= (Connect_Creation_Strategy const&) = delete;
@@ -85,7 +84,6 @@ namespace TAO
     public:
       /// Constructor.
       Connect_Concurrency_Strategy (TAO_ORB_Core *orb_core);
-
       Connect_Concurrency_Strategy (Connect_Concurrency_Strategy const&) = delete;
       Connect_Concurrency_Strategy (Connect_Concurrency_Strategy&&) = delete;
       Connect_Concurrency_Strategy& operator= (Connect_Concurrency_Strategy const&) = delete;

@@ -23,7 +23,6 @@ class Test_Consumer : public POA_RtecEventComm::PushConsumer
 {
 public:
   Test_Consumer (Driver* driver, void* cookie);
-
   Test_Consumer (Test_Consumer const&) = delete;
   Test_Consumer (Test_Consumer&&) = delete;
   Test_Consumer& operator= (Test_Consumer const&) = delete;
@@ -57,7 +56,6 @@ class Driver
 {
 public:
   Driver ();
-
   Driver (Driver const&) = delete;
   Driver (Driver&&) = delete;
   Driver& operator= (Driver const&) = delete;

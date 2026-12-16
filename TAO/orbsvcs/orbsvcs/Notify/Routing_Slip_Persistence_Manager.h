@@ -56,7 +56,6 @@ public:
   Routing_Slip_Persistence_Manager(Standard_Event_Persistence_Factory* factory);
 
   ~Routing_Slip_Persistence_Manager();
-
   Routing_Slip_Persistence_Manager (Routing_Slip_Persistence_Manager const &) = delete;
   Routing_Slip_Persistence_Manager (Routing_Slip_Persistence_Manager &&) = delete;
   Routing_Slip_Persistence_Manager &operator= (Routing_Slip_Persistence_Manager const &) = delete;

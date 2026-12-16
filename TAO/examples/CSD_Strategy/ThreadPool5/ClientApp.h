@@ -12,7 +12,6 @@ class ClientApp
   public:
     ClientApp();
     ~ClientApp();
-
     ClientApp (ClientApp const &) = delete;
     ClientApp (ClientApp &&) = delete;
     ClientApp &operator= (ClientApp const &) = delete;

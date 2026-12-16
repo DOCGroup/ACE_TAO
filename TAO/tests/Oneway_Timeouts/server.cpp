@@ -35,7 +35,6 @@ public:
   }
 
   ~Tester_i () override = default;
-
   Tester_i (Tester_i const &) = delete;
   Tester_i &operator= (Tester_i const &) = delete;
   Tester_i (Tester_i &&) = delete;

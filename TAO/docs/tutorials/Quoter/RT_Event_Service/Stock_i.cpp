@@ -12,7 +12,6 @@ protected:
               CORBA::Boolean release)
     : POA_RtecEventComm::PushSupplier_tie<Quoter_Stock_i> (tp,release),
       ref_count_(0) {}
-
   MyTieStock (MyTieStock const &) = delete;
   MyTieStock (MyTieStock &&) = delete;
   MyTieStock &operator= (MyTieStock const &) = delete;

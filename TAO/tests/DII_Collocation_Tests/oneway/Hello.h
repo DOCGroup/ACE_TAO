@@ -13,7 +13,6 @@ public:
 
   //Destructor
   ~Test_Simple_Test_i () override;
-
   Test_Simple_Test_i (Test_Simple_Test_i const &) = delete;
   Test_Simple_Test_i (Test_Simple_Test_i &&) = delete;
   Test_Simple_Test_i &operator= (Test_Simple_Test_i const &) = delete;
@@ -29,7 +28,6 @@ class Hello
 public:
   Hello (CORBA::ORB_ptr orb,
          ACE_thread_t thr_id);
-
   Hello (Hello const &) = delete;
   Hello (Hello &&) = delete;
   Hello &operator= (Hello const &) = delete;

@@ -35,7 +35,6 @@ namespace ACE
                    ACE_TCHAR const *persistent_file = nullptr);
 
       ~Environment ();
-
       Environment (Environment const&) = delete;
       Environment& operator= (Environment const&) = delete;
       Environment (Environment&&) = delete;

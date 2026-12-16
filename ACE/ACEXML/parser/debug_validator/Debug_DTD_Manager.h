@@ -20,7 +20,6 @@ public:
   ACEXML_Debug_DTD_Manager ();
 
   ~ACEXML_Debug_DTD_Manager () override;
-
   ACEXML_Debug_DTD_Manager (ACEXML_Debug_DTD_Manager const &) = delete;
   ACEXML_Debug_DTD_Manager (ACEXML_Debug_DTD_Manager &&) = delete;
   ACEXML_Debug_DTD_Manager &operator= (ACEXML_Debug_DTD_Manager const &) = delete;

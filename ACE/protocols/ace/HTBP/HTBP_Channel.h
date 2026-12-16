@@ -81,7 +81,6 @@ namespace ACE
       Channel (ACE_HANDLE h);
 
       ~Channel ();
-
       Channel (Channel const&) = delete;
       Channel& operator= (Channel const&) = delete;
       Channel (Channel&&) = delete;

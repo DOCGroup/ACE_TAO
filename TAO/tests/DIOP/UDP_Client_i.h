@@ -25,7 +25,6 @@ public:
 
   /// Destructor
   ~UDP_Client_i () override;
-
   UDP_Client_i (UDP_Client_i const &) = delete;
   UDP_Client_i (UDP_Client_i &&) = delete;
   UDP_Client_i &operator= (UDP_Client_i const &) = delete;

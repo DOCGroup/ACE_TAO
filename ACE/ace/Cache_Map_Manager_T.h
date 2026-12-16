@@ -96,7 +96,6 @@ public:
   /// Close down a @c Cache_Map_Manager and release dynamically allocated
   /// resources.
   virtual ~ACE_Cache_Map_Manager ();
-
   ACE_Cache_Map_Manager (ACE_Cache_Map_Manager &&) = delete;
   ACE_Cache_Map_Manager &operator= (ACE_Cache_Map_Manager &&) = delete;
 

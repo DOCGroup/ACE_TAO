@@ -37,7 +37,6 @@ namespace TAO
     * @param transport The adaptee
     */
     explicit Transport_Timer (TAO_Transport *transport);
-
     Transport_Timer (Transport_Timer const &) = delete;
     Transport_Timer &operator= (Transport_Timer const &) = delete;
     Transport_Timer (Transport_Timer &&) = delete;

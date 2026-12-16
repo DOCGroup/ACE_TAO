@@ -51,7 +51,6 @@ public:
 
   /// Implicitly destroy the mutex.
   ~ACE_Mutex ();
-
   ACE_Mutex (ACE_Mutex &&) = delete;
   ACE_Mutex &operator= (ACE_Mutex &&) = delete;
 

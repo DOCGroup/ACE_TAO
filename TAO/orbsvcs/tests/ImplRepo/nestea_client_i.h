@@ -26,7 +26,6 @@ public:
   // = Constructor and destructor.
   Nestea_Client_i ();
   ~Nestea_Client_i ();
-
   Nestea_Client_i (Nestea_Client_i const &) = delete;
   Nestea_Client_i &operator= (Nestea_Client_i const &) = delete;
   Nestea_Client_i (Nestea_Client_i &&) = delete;

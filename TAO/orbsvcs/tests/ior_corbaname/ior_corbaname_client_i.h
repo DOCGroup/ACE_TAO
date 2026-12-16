@@ -25,7 +25,6 @@ class IOR_corbaname_Client_i
   // = Constructor and destructor.
   IOR_corbaname_Client_i ();
   ~IOR_corbaname_Client_i ();
-
   IOR_corbaname_Client_i (IOR_corbaname_Client_i const &) = delete;
   IOR_corbaname_Client_i (IOR_corbaname_Client_i &&) = delete;
   IOR_corbaname_Client_i &operator= (IOR_corbaname_Client_i const &) = delete;

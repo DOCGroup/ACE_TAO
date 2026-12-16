@@ -22,7 +22,6 @@ public:
 
   //Destructor
   ~AMH_Messenger_i () override;
-
   AMH_Messenger_i (AMH_Messenger_i const &) = delete;
   AMH_Messenger_i (AMH_Messenger_i &&) = delete;
   AMH_Messenger_i &operator= (AMH_Messenger_i const &) = delete;

@@ -9,7 +9,6 @@ class Messenger_i : public virtual POA_demo::value::idl::ValueServer
 {
 public:
   Messenger_i();
-
   Messenger_i (Messenger_i const&) = delete;
   Messenger_i (Messenger_i&&) = delete;
   Messenger_i& operator= (Messenger_i const&) = delete;

@@ -10,7 +10,6 @@ class Manager_Handler
 public:
   Manager_Handler (Test::Manager_ptr manager,
                    Test::Controller_ptr controller);
-
   Manager_Handler (Manager_Handler const &) = delete;
   Manager_Handler (Manager_Handler &&) = delete;
   Manager_Handler &operator= (Manager_Handler const &) = delete;

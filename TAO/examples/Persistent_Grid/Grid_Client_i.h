@@ -26,7 +26,6 @@ public:
 
   /// Destructor
   virtual ~Grid_Client_i ();
-
   Grid_Client_i (Grid_Client_i const&) = delete;
   Grid_Client_i (Grid_Client_i&&) = delete;
   Grid_Client_i& operator= (Grid_Client_i const&) = delete;

@@ -24,7 +24,6 @@ public:
   // willing to manage
 
   ~JAWS_Cache_Heap ();
-
   JAWS_Cache_Heap (JAWS_Cache_Heap const &) = delete;
   JAWS_Cache_Heap (JAWS_Cache_Heap &&) = delete;
   JAWS_Cache_Heap &operator= (JAWS_Cache_Heap const &) = delete;

@@ -111,7 +111,6 @@ public:
   TAO_Reconfig_Scheduler_Entry (TAO_RT_Info_Ex &rt_info);
 
   ~TAO_Reconfig_Scheduler_Entry ();
-
   TAO_Reconfig_Scheduler_Entry (TAO_Reconfig_Scheduler_Entry const &) = delete;
   TAO_Reconfig_Scheduler_Entry (TAO_Reconfig_Scheduler_Entry &&) = delete;
   TAO_Reconfig_Scheduler_Entry &operator= (TAO_Reconfig_Scheduler_Entry const &) = delete;

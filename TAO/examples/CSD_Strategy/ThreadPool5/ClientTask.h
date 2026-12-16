@@ -19,7 +19,6 @@ public:
               bool         collocated = false);
 
   ~ClientTask() override;
-
   ClientTask (ClientTask const &) = delete;
   ClientTask (ClientTask &&) = delete;
   ClientTask &operator= (ClientTask const &) = delete;

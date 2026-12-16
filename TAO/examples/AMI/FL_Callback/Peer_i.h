@@ -16,7 +16,6 @@ class Peer_Handler_i : public POA_AMI_PeerHandler
 public:
   /// The peer
   Peer_Handler_i (Peer_i *peer);
-
   Peer_Handler_i (Peer_Handler_i const &) = delete;
   Peer_Handler_i &operator= (Peer_Handler_i const &) = delete;
   Peer_Handler_i (Peer_Handler_i &&) = delete;
@@ -42,7 +41,6 @@ public:
 
   /// Destructor
   ~Peer_i () override;
-
   Peer_i (Peer_i const &) = delete;
   Peer_i &operator= (Peer_i const &) = delete;
   Peer_i (Peer_i &&) = delete;
@@ -97,7 +95,6 @@ public:
              Progress_ptr progress,
              AMI_PeerHandler_ptr handler,
              CORBA::Long id);
-
   Peer_Task (Peer_Task const &) = delete;
   Peer_Task &operator= (Peer_Task const &) = delete;
   Peer_Task (Peer_Task &&) = delete;

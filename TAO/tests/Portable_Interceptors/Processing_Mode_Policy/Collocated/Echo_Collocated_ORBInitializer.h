@@ -29,7 +29,6 @@ public:
   Echo_Collocated_ORBInitializer
     (PortableInterceptor::ProcessingMode server_proc_mode,
      PortableInterceptor::ProcessingMode client_proc_mode);
-
   Echo_Collocated_ORBInitializer (Echo_Collocated_ORBInitializer const &) = delete;
   Echo_Collocated_ORBInitializer (Echo_Collocated_ORBInitializer &&) = delete;
   Echo_Collocated_ORBInitializer &operator= (Echo_Collocated_ORBInitializer const &) = delete;

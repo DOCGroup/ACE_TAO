@@ -19,7 +19,6 @@ class Single_Lookup : public Search_Struct
 public:
   Single_Lookup (char const *usr_name);
   ~Single_Lookup () override;
-
   Single_Lookup (Single_Lookup const &) = delete;
   Single_Lookup (Single_Lookup &&) = delete;
   Single_Lookup &operator= (Single_Lookup const &) = delete;

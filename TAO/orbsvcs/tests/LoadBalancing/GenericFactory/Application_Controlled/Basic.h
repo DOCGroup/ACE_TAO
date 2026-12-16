@@ -21,7 +21,6 @@ public:
          CosLoadBalancing::LoadManager_ptr lm,
          CORBA::ORB_ptr orb,
          char const* loc);
-
   Basic (Basic const &) = delete;
   Basic (Basic &&) = delete;
   Basic &operator= (Basic const &) = delete;

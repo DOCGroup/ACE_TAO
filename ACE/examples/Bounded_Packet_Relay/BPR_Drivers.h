@@ -70,7 +70,6 @@ public:
 
   /// Destructor.
   virtual ~Bounded_Packet_Relay ();
-
   Bounded_Packet_Relay (Bounded_Packet_Relay const &) = delete;
   Bounded_Packet_Relay (Bounded_Packet_Relay &&) = delete;
   Bounded_Packet_Relay &operator= (Bounded_Packet_Relay const &) = delete;
@@ -187,7 +186,6 @@ public:
 
   /// Destructor.
   ~Input_Device_Wrapper_Base () override;
-
   Input_Device_Wrapper_Base (Input_Device_Wrapper_Base const &) = delete;
   Input_Device_Wrapper_Base (Input_Device_Wrapper_Base &&) = delete;
   Input_Device_Wrapper_Base &operator= (Input_Device_Wrapper_Base const &) = delete;

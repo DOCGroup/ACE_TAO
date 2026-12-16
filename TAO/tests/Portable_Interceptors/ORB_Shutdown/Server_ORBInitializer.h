@@ -38,7 +38,6 @@ class Server_ORBInitializer
 public:
   /// Constructor.
   Server_ORBInitializer (bool & destroy_called);
-
   Server_ORBInitializer (Server_ORBInitializer const &) = delete;
   Server_ORBInitializer (Server_ORBInitializer &&) = delete;
   Server_ORBInitializer &operator= (Server_ORBInitializer const &) = delete;

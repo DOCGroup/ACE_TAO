@@ -27,7 +27,6 @@ public:
                  void* cookie,
                  int n_suppliers,
                  int stall_length = 0);
-
   Test_Consumer (Test_Consumer const&) = delete;
   Test_Consumer (Test_Consumer&&) = delete;
   Test_Consumer& operator= (Test_Consumer const&) = delete;

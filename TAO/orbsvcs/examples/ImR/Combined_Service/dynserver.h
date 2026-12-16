@@ -15,7 +15,6 @@ class DynServer_Export DynServer : public POA_test
 public:
   DynServer () = default;
   ~DynServer() override = default;
-
   DynServer (DynServer const &) = delete;
   DynServer &operator= (DynServer const &) = delete;
   DynServer (DynServer &&) = delete;
@@ -33,7 +32,6 @@ class DynServer_Export DynServer_Loader : public TAO_Object_Loader
 public:
   DynServer_Loader() = default;
   ~DynServer_Loader () override;
-
   DynServer_Loader (DynServer_Loader &&) = delete;
   DynServer_Loader &operator= (DynServer_Loader &&) = delete;
 

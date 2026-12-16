@@ -11,7 +11,6 @@ class Crashed_Callback
 public:
   /// Constructor
   Crashed_Callback ();
-
   Crashed_Callback (Crashed_Callback const&) = delete;
   Crashed_Callback (Crashed_Callback&&) = delete;
   Crashed_Callback& operator= (Crashed_Callback const&) = delete;

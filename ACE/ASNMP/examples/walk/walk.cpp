@@ -39,7 +39,6 @@ public:
 
 private:
   walkapp(walkapp const&);
-
   walkapp (walkapp &&) = delete;
   walkapp &operator= (walkapp const &) = delete;
   walkapp &operator= (walkapp &&) = delete;

@@ -28,7 +28,6 @@ namespace ACE_RMCast
     Socket (ACE_INET_Addr const& a,
             bool loop = true,
             Parameters const& params = Parameters ());
-
     Socket (Socket const&) = delete;
     Socket& operator= (Socket const&) = delete;
     Socket (Socket&&) = delete;

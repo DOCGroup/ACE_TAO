@@ -39,7 +39,6 @@ class Activity
 private:
   Activity ();
   ~Activity ();
-
   Activity (Activity const &) = delete;
   Activity (Activity &&) = delete;
   Activity &operator= (Activity const &) = delete;

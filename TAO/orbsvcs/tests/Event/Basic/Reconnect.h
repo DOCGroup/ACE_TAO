@@ -32,7 +32,6 @@ class EC_Reconnect : public EC_Driver
 {
 public:
   EC_Reconnect ();
-
   EC_Reconnect (EC_Reconnect const &) = delete;
   EC_Reconnect &operator= (EC_Reconnect const &) = delete;
   EC_Reconnect (EC_Reconnect &&) = delete;

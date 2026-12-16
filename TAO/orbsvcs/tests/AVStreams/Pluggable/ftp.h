@@ -21,7 +21,6 @@ class FTP_Client_Callback : public TAO_AV_Callback
 public:
   ///Constructor
   FTP_Client_Callback ();
-
   FTP_Client_Callback (FTP_Client_Callback const &) = delete;
   FTP_Client_Callback &operator= (FTP_Client_Callback const &) = delete;
   FTP_Client_Callback (FTP_Client_Callback &&) = delete;
@@ -33,7 +32,6 @@ class FTP_Client_StreamEndPoint  : public TAO_Client_StreamEndPoint
 {
 public:
   FTP_Client_StreamEndPoint ();
-
   FTP_Client_StreamEndPoint (FTP_Client_StreamEndPoint const &) = delete;
   FTP_Client_StreamEndPoint &operator= (FTP_Client_StreamEndPoint const &) = delete;
   FTP_Client_StreamEndPoint (FTP_Client_StreamEndPoint &&) = delete;

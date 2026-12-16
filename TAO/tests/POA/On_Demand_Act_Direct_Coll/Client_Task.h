@@ -16,7 +16,6 @@ public:
                CORBA::ORB_ptr corb,
                ACE_Thread_Manager *thr_mgr,
                CORBA::Boolean exception);
-
   Client_Task (Client_Task const &) = delete;
   Client_Task (Client_Task &&) = delete;
   Client_Task &operator= (Client_Task const &) = delete;

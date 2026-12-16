@@ -40,7 +40,6 @@ class Simple_Handler : public ACE_Event_Handler
 {
 public:
   Simple_Handler () = default;
-
   Simple_Handler (Simple_Handler const &) = delete;
   Simple_Handler (Simple_Handler &&) = delete;
   Simple_Handler &operator= (Simple_Handler const &) = delete;

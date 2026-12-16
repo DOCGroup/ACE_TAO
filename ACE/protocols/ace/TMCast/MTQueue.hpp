@@ -40,7 +40,6 @@ namespace ACE_TMCast
           signal_ (false)
     {
     }
-
     MTQueue (MTQueue const&) = delete;
     MTQueue (MTQueue&&) = delete;
     MTQueue& operator= (MTQueue const&) = delete;

@@ -11,7 +11,6 @@ class ClientInitializer :
 {
 public:
   ClientInitializer ();
-
   ClientInitializer (ClientInitializer const &) = delete;
   ClientInitializer (ClientInitializer &&) = delete;
   ClientInitializer &operator= (ClientInitializer const &) = delete;

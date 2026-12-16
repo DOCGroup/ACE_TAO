@@ -33,7 +33,6 @@ namespace TAO
                       CORBA::TypeCode_ptr,
                       T_slice * const);
     ~Any_Array_Impl_T () override = default;
-
     Any_Array_Impl_T (Any_Array_Impl_T const &) = delete;
     Any_Array_Impl_T (Any_Array_Impl_T &&) = delete;
     Any_Array_Impl_T &operator= (Any_Array_Impl_T const &) = delete;

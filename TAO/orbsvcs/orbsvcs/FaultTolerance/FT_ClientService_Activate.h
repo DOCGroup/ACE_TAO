@@ -37,7 +37,6 @@ public:
   TAO_FT_ClientService_Activate ();
 
   ~TAO_FT_ClientService_Activate () override;
-
   TAO_FT_ClientService_Activate (TAO_FT_ClientService_Activate const&) = delete;
   TAO_FT_ClientService_Activate& operator= (TAO_FT_ClientService_Activate const&) = delete;
   TAO_FT_ClientService_Activate (TAO_FT_ClientService_Activate&&) = delete;

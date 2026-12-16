@@ -30,7 +30,6 @@ namespace TAO
         int init (int argc, ACE_TCHAR *argv[]) override;
         ~Current_Loader () override;
         Current_Loader () = default;
-
         Current_Loader (Current_Loader const &) = delete;
         Current_Loader &operator= (Current_Loader const &) = delete;
         Current_Loader (Current_Loader &&) = delete;

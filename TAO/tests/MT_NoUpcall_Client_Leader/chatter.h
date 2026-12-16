@@ -10,7 +10,6 @@ class Chatter : public Worker
 {
 public:
   Chatter (CORBA::ORB_ptr orb, ACE_TCHAR const *ior, ACE_Condition<ACE_Mutex>& cond);
-
   Chatter (Chatter const&) = delete;
   Chatter (Chatter&&) = delete;
   Chatter& operator= (Chatter const&) = delete;

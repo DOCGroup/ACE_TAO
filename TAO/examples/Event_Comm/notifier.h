@@ -17,7 +17,6 @@ class Notifier : public ACE_Event_Handler
 
   /// Destructor.
   ~Notifier () override;
-
   Notifier (Notifier const &) = delete;
   Notifier &operator= (Notifier const &) = delete;
   Notifier (Notifier &&) = delete;

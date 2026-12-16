@@ -13,7 +13,6 @@ public:
   {
     ACE_TRACE ("DeathHandler::DeathHandler");
   }
-
   DeathHandler (DeathHandler const &) = delete;
   DeathHandler (DeathHandler &&) = delete;
   DeathHandler &operator= (DeathHandler const &) = delete;

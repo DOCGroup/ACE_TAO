@@ -28,7 +28,6 @@ public:
 
   /// Destructor.
   ~DOVE_Supplier ();
-
   DOVE_Supplier (DOVE_Supplier const &) = delete;
   DOVE_Supplier (DOVE_Supplier &&) = delete;
   DOVE_Supplier &operator= (DOVE_Supplier const &) = delete;

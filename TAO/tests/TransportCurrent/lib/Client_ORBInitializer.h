@@ -27,7 +27,6 @@ namespace Test
   public:
     Client_ORBInitializer (PortableInterceptor::ClientRequestInterceptor_ptr interceptor);
     ~Client_ORBInitializer () override;
-
     Client_ORBInitializer (Client_ORBInitializer const &) = delete;
     Client_ORBInitializer (Client_ORBInitializer &&) = delete;
     Client_ORBInitializer &operator= (Client_ORBInitializer const &) = delete;

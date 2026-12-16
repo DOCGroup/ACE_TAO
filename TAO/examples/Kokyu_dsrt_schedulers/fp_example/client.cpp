@@ -26,7 +26,6 @@ public:
           Fixed_Priority_Scheduler* scheduler,
           CORBA::Short importance,
           CORBA::Long server_load);
-
   Worker (Worker const &) = delete;
   Worker &operator= (Worker const &) = delete;
   Worker (Worker &&) = delete;

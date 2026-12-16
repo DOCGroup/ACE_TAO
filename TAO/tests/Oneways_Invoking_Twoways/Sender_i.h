@@ -24,7 +24,6 @@ public:
 
   ///Destructor
   ~Sender_i () override;
-
   Sender_i (Sender_i const &) = delete;
   Sender_i (Sender_i &&) = delete;
   Sender_i &operator= (Sender_i const &) = delete;

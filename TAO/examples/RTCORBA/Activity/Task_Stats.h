@@ -39,7 +39,6 @@ class Task_Stats
 
   /// Destructor
   ~Task_Stats ();
-
   Task_Stats (Task_Stats const &) = delete;
   Task_Stats (Task_Stats &&) = delete;
   Task_Stats &operator= (Task_Stats const &) = delete;

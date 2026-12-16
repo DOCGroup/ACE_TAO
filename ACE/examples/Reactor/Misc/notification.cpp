@@ -30,7 +30,6 @@ public:
                   size_t max_iterations);
 
   ~Thread_Handler () override;
-
   Thread_Handler (Thread_Handler const &) = delete;
   Thread_Handler (Thread_Handler &&) = delete;
   Thread_Handler &operator= (Thread_Handler const &) = delete;

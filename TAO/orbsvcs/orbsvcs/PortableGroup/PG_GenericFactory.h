@@ -48,7 +48,6 @@ public:
 
   /// Destructor.
   ~TAO_PG_GenericFactory () override;
-
   TAO_PG_GenericFactory (TAO_PG_GenericFactory const &) = delete;
   TAO_PG_GenericFactory (TAO_PG_GenericFactory &&) = delete;
   TAO_PG_GenericFactory & operator= (TAO_PG_GenericFactory const &) = delete;

@@ -75,7 +75,6 @@ private:
   // = Ensure we're a Singleton.
   Options ();
   ~Options ();
-
   Options (Options const &) = delete;
   Options (Options &&) = delete;
   Options &operator= (Options const &) = delete;

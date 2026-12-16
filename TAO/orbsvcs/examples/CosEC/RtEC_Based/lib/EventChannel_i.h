@@ -29,7 +29,6 @@ public:
 
   /// Destructor.
   ~TAO_CosEC_EventChannel_i () override = default;
-
   TAO_CosEC_EventChannel_i (TAO_CosEC_EventChannel_i const &) = delete;
   TAO_CosEC_EventChannel_i (TAO_CosEC_EventChannel_i &&) = delete;
   TAO_CosEC_EventChannel_i &operator= (TAO_CosEC_EventChannel_i const &) = delete;

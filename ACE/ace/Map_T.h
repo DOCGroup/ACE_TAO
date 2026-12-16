@@ -247,7 +247,6 @@ public:
 
   /// Close down and release dynamically allocated resources.
   virtual ~ACE_Map () = default;
-
   ACE_Map (ACE_Map &&) = delete;
   ACE_Map &operator= (ACE_Map &&) = delete;
 
@@ -522,7 +521,6 @@ public:
 
   /// Close down and release dynamically allocated resources.
   virtual ~ACE_Map_Impl ();
-
   ACE_Map_Impl (ACE_Map_Impl &&) = delete;
   ACE_Map_Impl &operator= (ACE_Map_Impl &&) = delete;
 
@@ -793,7 +791,6 @@ public:
 
   /// Close down and release dynamically allocated resources.
   ~ACE_Active_Map_Manager_Adapter () override;
-
   ACE_Active_Map_Manager_Adapter (ACE_Active_Map_Manager_Adapter &&) = delete;
   ACE_Active_Map_Manager_Adapter &operator= (ACE_Active_Map_Manager_Adapter &&) = delete;
 
@@ -1076,7 +1073,6 @@ public:
 
   /// Close down and release dynamically allocated resources.
   virtual ~ACE_Hash_Map_Manager_Ex_Adapter ();
-
   ACE_Hash_Map_Manager_Ex_Adapter (ACE_Hash_Map_Manager_Ex_Adapter &&) = delete;
   ACE_Hash_Map_Manager_Ex_Adapter &operator= (ACE_Hash_Map_Manager_Ex_Adapter &&) = delete;
 
@@ -1352,7 +1348,6 @@ public:
 
   /// Close down and release dynamically allocated resources.
   virtual ~ACE_Map_Manager_Adapter ();
-
   ACE_Map_Manager_Adapter (ACE_Map_Manager_Adapter &&) = delete;
   ACE_Map_Manager_Adapter &operator= (ACE_Map_Manager_Adapter &&) = delete;
 

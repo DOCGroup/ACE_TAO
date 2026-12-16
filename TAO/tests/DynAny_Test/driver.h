@@ -15,7 +15,6 @@ public:
   // = Constructor and destructor.
   Driver ();
   ~Driver ();
-
   Driver (Driver const&) = delete;
   Driver (Driver&&) = delete;
   Driver& operator= (Driver const&) = delete;

@@ -94,7 +94,6 @@ public:
                void *arg = nullptr);
 
   ~ACE_Barrier () = default;
-
   ACE_Barrier (ACE_Barrier &&) = delete;
   ACE_Barrier &operator= (ACE_Barrier &&) = delete;
 

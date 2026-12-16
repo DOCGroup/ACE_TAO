@@ -126,7 +126,6 @@ class Acceptor : public ACE_Acceptor<Message_Receiver, ACE_SOCK_ACCEPTOR>
 public:
   Acceptor(HA_CommandHandler *handler) : handler_(handler)
   { }
-
   Acceptor (Acceptor const &) = delete;
   Acceptor (Acceptor &&) = delete;
   Acceptor &operator= (Acceptor const &) = delete;

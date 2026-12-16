@@ -36,7 +36,6 @@ public:
         }
       delete this->logger_;
     }
-
   Callback (Callback const &) = delete;
   Callback (Callback &&) = delete;
   Callback &operator= (Callback const &) = delete;

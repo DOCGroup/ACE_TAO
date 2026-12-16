@@ -39,7 +39,6 @@ class IORInterceptor
 public:
   /// Constructor
   IORInterceptor ();
-
   IORInterceptor (IORInterceptor const &) = delete;
   IORInterceptor (IORInterceptor &&) = delete;
   IORInterceptor &operator= (IORInterceptor const &) = delete;

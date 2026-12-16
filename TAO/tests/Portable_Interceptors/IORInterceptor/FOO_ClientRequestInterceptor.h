@@ -42,7 +42,6 @@ class FOO_ClientRequestInterceptor
 public:
   /// Constructor
   FOO_ClientRequestInterceptor (IOP::Codec_ptr codec);
-
   FOO_ClientRequestInterceptor (FOO_ClientRequestInterceptor const &) = delete;
   FOO_ClientRequestInterceptor (FOO_ClientRequestInterceptor &&) = delete;
   FOO_ClientRequestInterceptor &operator= (FOO_ClientRequestInterceptor const &) = delete;

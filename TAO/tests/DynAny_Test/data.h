@@ -15,7 +15,6 @@ class Data
 public:
   Data (CORBA::ORB_var orb);
   ~Data ();
-
   Data (Data const&) = delete;
   Data (Data&&) = delete;
   Data& operator= (Data const&) = delete;

@@ -66,7 +66,6 @@ class ACE_Svc_Export Time_Date_Servant : public ACE_Service_Object
 public:
   /// Constructor.
   Time_Date_Servant ();
-
   Time_Date_Servant (Time_Date_Servant const &) = delete;
   Time_Date_Servant &operator= (Time_Date_Servant const &) = delete;
   Time_Date_Servant (Time_Date_Servant &&) = delete;

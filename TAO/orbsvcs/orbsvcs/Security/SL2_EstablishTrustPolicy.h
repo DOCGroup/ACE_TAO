@@ -49,7 +49,6 @@ namespace TAO
     public:
       /// Constructor
       EstablishTrustPolicy (::Security::EstablishTrust const &trust);
-
       EstablishTrustPolicy (EstablishTrustPolicy const &) = delete;
       EstablishTrustPolicy (EstablishTrustPolicy &&) = delete;
       EstablishTrustPolicy &operator= (EstablishTrustPolicy const &) = delete;

@@ -11,7 +11,6 @@ friend class JAWS_Assoc_Array_Iterator<KEY, DATA>;
 public:
   JAWS_Assoc_Array (int maxsize = 1024);
   ~JAWS_Assoc_Array ();
-
   JAWS_Assoc_Array (JAWS_Assoc_Array const &) = delete;
   JAWS_Assoc_Array (JAWS_Assoc_Array &&) = delete;
   JAWS_Assoc_Array &operator= (JAWS_Assoc_Array const &) = delete;
@@ -56,7 +55,6 @@ class JAWS_Assoc_Array_Iterator
 public:
   JAWS_Assoc_Array_Iterator (const JAWS_Assoc_Array<KEY, DATA> &aa);
   ~JAWS_Assoc_Array_Iterator ();
-
   JAWS_Assoc_Array_Iterator (JAWS_Assoc_Array_Iterator &&) = delete;
   JAWS_Assoc_Array_Iterator &operator= (JAWS_Assoc_Array_Iterator &&) = delete;
 

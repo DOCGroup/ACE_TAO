@@ -15,7 +15,6 @@ class FTP_Server_Callback
 {
 public:
   FTP_Server_Callback ();
-
   FTP_Server_Callback (FTP_Server_Callback const &) = delete;
   FTP_Server_Callback &operator= (FTP_Server_Callback const &) = delete;
   FTP_Server_Callback (FTP_Server_Callback &&) = delete;
@@ -32,7 +31,6 @@ class FTP_Server_FlowEndPoint
 {
 public:
   FTP_Server_FlowEndPoint ();
-
   FTP_Server_FlowEndPoint (FTP_Server_FlowEndPoint const &) = delete;
   FTP_Server_FlowEndPoint &operator= (FTP_Server_FlowEndPoint const &) = delete;
   FTP_Server_FlowEndPoint (FTP_Server_FlowEndPoint &&) = delete;

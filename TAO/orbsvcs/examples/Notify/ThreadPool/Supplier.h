@@ -26,7 +26,6 @@ class TAO_Notify_ThreadPool_Supplier
 public:
   /// Constructor.
   TAO_Notify_ThreadPool_Supplier (TAO_Notify_ORB_Objects& orb_objects);
-
   TAO_Notify_ThreadPool_Supplier (TAO_Notify_ThreadPool_Supplier const&) = delete;
   TAO_Notify_ThreadPool_Supplier (TAO_Notify_ThreadPool_Supplier&&) = delete;
   TAO_Notify_ThreadPool_Supplier& operator= (TAO_Notify_ThreadPool_Supplier const&) = delete;

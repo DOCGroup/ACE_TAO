@@ -9,7 +9,6 @@ public virtual PortableInterceptor::ORBInitializer
 {
  public:
   ServerInitializer ();
-
   ServerInitializer (ServerInitializer const &) = delete;
   ServerInitializer (ServerInitializer &&) = delete;
   ServerInitializer &operator= (ServerInitializer const &) = delete;

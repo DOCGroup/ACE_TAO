@@ -108,7 +108,6 @@ public:
 
   /// Destructor
   ~ACE_Timer_Wheel_T () override;
-
   ACE_Timer_Wheel_T (ACE_Timer_Wheel_T const &) = delete;
   ACE_Timer_Wheel_T (ACE_Timer_Wheel_T &&) = delete;
   ACE_Timer_Wheel_T &operator= (ACE_Timer_Wheel_T const &) = delete;

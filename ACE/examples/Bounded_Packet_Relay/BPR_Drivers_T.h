@@ -46,7 +46,6 @@ public:
 
   /// Destructor.
   virtual ~Bounded_Packet_Relay_Driver ();
-
   Bounded_Packet_Relay_Driver (Bounded_Packet_Relay_Driver const &) = delete;
   Bounded_Packet_Relay_Driver (Bounded_Packet_Relay_Driver &&) = delete;
   Bounded_Packet_Relay_Driver &operator= (Bounded_Packet_Relay_Driver const &) = delete;

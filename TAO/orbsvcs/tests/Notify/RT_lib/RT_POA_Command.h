@@ -31,7 +31,6 @@ public:
 
   /// Destructor
   ~TAO_Notify_Tests_RT_POA_Command () override;
-
   TAO_Notify_Tests_RT_POA_Command (TAO_Notify_Tests_RT_POA_Command const&) = delete;
   TAO_Notify_Tests_RT_POA_Command (TAO_Notify_Tests_RT_POA_Command&&) = delete;
   TAO_Notify_Tests_RT_POA_Command& operator= (TAO_Notify_Tests_RT_POA_Command const&) = delete;

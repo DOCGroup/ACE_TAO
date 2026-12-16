@@ -71,7 +71,6 @@ public:
     , me_ (me)
   {
   }
-
   ORBThread (ORBThread const &) = delete;
   ORBThread (ORBThread &&) = delete;
   ORBThread &operator= (ORBThread const &) = delete;
@@ -110,7 +109,6 @@ public:
     , count_ (0)
   {
   }
-
   ClientThread (ClientThread const &) = delete;
   ClientThread (ClientThread &&) = delete;
   ClientThread &operator= (ClientThread const &) = delete;

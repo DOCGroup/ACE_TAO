@@ -28,7 +28,6 @@ public:
   // Simple constructor.
   Logging_Acceptor (ACE_Reactor *r = ACE_Reactor::instance ())
     : ACE_Event_Handler (r) {};
-
   Logging_Acceptor (Logging_Acceptor const &) = delete;
   Logging_Acceptor (Logging_Acceptor &&) = delete;
   Logging_Acceptor &operator= (Logging_Acceptor const &) = delete;

@@ -14,7 +14,6 @@ class TAO_TS_Export TimeStamp_Protocol_Object : public TAO_AV_Protocol_Object
  public:
   TimeStamp_Protocol_Object (TAO_AV_Callback *callback,
                              TAO_AV_Transport *transport);
-
   TimeStamp_Protocol_Object (TimeStamp_Protocol_Object const &) = delete;
   TimeStamp_Protocol_Object &operator= (TimeStamp_Protocol_Object const &) = delete;
   TimeStamp_Protocol_Object (TimeStamp_Protocol_Object &&) = delete;
@@ -47,7 +46,6 @@ class TAO_TS_Export TimeStamp_Protocol_Factory : public TAO_AV_Flow_Protocol_Fac
   /// Initialization hook.
   TimeStamp_Protocol_Factory ();
   ~TimeStamp_Protocol_Factory () override;
-
   TimeStamp_Protocol_Factory (TimeStamp_Protocol_Factory const &) = delete;
   TimeStamp_Protocol_Factory &operator= (TimeStamp_Protocol_Factory const &) = delete;
   TimeStamp_Protocol_Factory (TimeStamp_Protocol_Factory &&) = delete;

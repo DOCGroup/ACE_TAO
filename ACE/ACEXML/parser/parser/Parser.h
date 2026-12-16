@@ -40,7 +40,6 @@ public:
 
   /// Destructor.
   ~ACEXML_Parser () override;
-
   ACEXML_Parser (ACEXML_Parser const &) = delete;
   ACEXML_Parser (ACEXML_Parser &&) = delete;
   ACEXML_Parser &operator= (ACEXML_Parser const &) = delete;

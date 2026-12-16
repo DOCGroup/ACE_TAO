@@ -60,7 +60,6 @@ namespace TAO
 
       /// Virtual Destructor.
       ~TP_Remote_Request() override;
-
       TP_Remote_Request (TP_Remote_Request const &) = delete;
       TP_Remote_Request &operator= (TP_Remote_Request const &) = delete;
       TP_Remote_Request (TP_Remote_Request &&) = delete;

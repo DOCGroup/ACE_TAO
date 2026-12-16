@@ -23,7 +23,6 @@ public:
     : asc_(asc)
   {
   }
-
   SvcConf (SvcConf const &) = delete;
   SvcConf &operator= (SvcConf const &) = delete;
   SvcConf (SvcConf &&) = delete;

@@ -25,7 +25,6 @@ public:
   Service ();
 
   ~Service () override;
-
   Service (Service const &) = delete;
   Service (Service &&) = delete;
   Service &operator= (Service const &) = delete;

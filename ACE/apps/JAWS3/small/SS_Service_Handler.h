@@ -23,7 +23,6 @@ class TeraSS_Service_Handler
 {
 public:
   TeraSS_Service_Handler ();
-
   TeraSS_Service_Handler (TeraSS_Service_Handler const &) = delete;
   TeraSS_Service_Handler (TeraSS_Service_Handler &&) = delete;
   TeraSS_Service_Handler &operator= (TeraSS_Service_Handler const &) = delete;

@@ -15,7 +15,6 @@ class CSD_TP_Test_Export OrbShutdownTask : public ACE_Task_Base
 public:
   OrbShutdownTask();
   ~OrbShutdownTask() override = default;
-
   OrbShutdownTask (OrbShutdownTask const &) = delete;
   OrbShutdownTask (OrbShutdownTask &&) = delete;
   OrbShutdownTask & operator= (OrbShutdownTask const &) = delete;

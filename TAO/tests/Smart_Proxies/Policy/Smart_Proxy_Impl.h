@@ -4,7 +4,6 @@ class Smart_Test_Factory : public virtual TAO_Test_Default_Proxy_Factory
 {
 public:
   Smart_Test_Factory (int one_shot_factory = 1);
-
   Smart_Test_Factory (Smart_Test_Factory const &) = delete;
   Smart_Test_Factory (Smart_Test_Factory &&) = delete;
   Smart_Test_Factory &operator= (Smart_Test_Factory const &) = delete;
@@ -18,7 +17,6 @@ class Smart_Test_Proxy : public virtual TAO_Test_Smart_Proxy_Base
 {
 public:
   Smart_Test_Proxy (Test_ptr proxy);
-
   Smart_Test_Proxy (Smart_Test_Proxy const &) = delete;
   Smart_Test_Proxy (Smart_Test_Proxy &&) = delete;
   Smart_Test_Proxy &operator= (Smart_Test_Proxy const &) = delete;

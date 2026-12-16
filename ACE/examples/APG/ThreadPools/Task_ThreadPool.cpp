@@ -13,7 +13,6 @@ class Workers : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
   Workers () = default;
-
   Workers (Workers const &) = delete;
   Workers (Workers &&) = delete;
   Workers &operator= (Workers const &) = delete;
@@ -67,7 +66,6 @@ public:
   {
     ACE_TRACE ("Manager::Manager");
   }
-
   Manager (Manager const &) = delete;
   Manager (Manager &&) = delete;
   Manager &operator= (Manager const &) = delete;

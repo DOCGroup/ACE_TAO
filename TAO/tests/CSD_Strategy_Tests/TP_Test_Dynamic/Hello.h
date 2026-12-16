@@ -11,7 +11,6 @@ class Hello
 public:
   /// Constructor
   Hello (CORBA::ORB_ptr orb);
-
   Hello (Hello const &) = delete;
   Hello (Hello &&) = delete;
   Hello & operator= (Hello const &) = delete;

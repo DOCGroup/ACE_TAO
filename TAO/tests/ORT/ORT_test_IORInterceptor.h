@@ -28,7 +28,6 @@ class ORT_test_IORInterceptor
 {
 public:
   ORT_test_IORInterceptor ();
-
   ORT_test_IORInterceptor (ORT_test_IORInterceptor const &) = delete;
   ORT_test_IORInterceptor &operator= (ORT_test_IORInterceptor const &) = delete;
   ORT_test_IORInterceptor (ORT_test_IORInterceptor &&) = delete;

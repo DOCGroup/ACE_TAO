@@ -27,7 +27,6 @@ public:
   /// Execute the test code. @c root_context is the context to assume
   /// as the root for all tests operations.
   virtual ~Naming_Test ();
-
   Naming_Test (Naming_Test const &) = delete;
   Naming_Test &operator= (Naming_Test const &) = delete;
   Naming_Test (Naming_Test &&) = delete;
@@ -334,7 +333,6 @@ public:
 
   /// Destructor.
   ~CosNaming_Client ();
-
   CosNaming_Client (CosNaming_Client const &) = delete;
   CosNaming_Client &operator= (CosNaming_Client const &) = delete;
   CosNaming_Client (CosNaming_Client &&) = delete;

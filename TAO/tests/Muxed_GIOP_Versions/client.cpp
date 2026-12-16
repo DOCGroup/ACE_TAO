@@ -53,7 +53,6 @@ class Client : public ACE_Task_Base
 {
 public:
   Client (Simple_Server_ptr server, int niterations);
-
   Client (Client const &) = delete;
   Client (Client &&) = delete;
   Client &operator= (Client const &) = delete;

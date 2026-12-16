@@ -27,7 +27,6 @@ class Custom_Network_Priority_Mapping : public TAO_Network_Priority_Mapping
 {
 public:
   Custom_Network_Priority_Mapping ();
-
   Custom_Network_Priority_Mapping (Custom_Network_Priority_Mapping const &) = delete;
   Custom_Network_Priority_Mapping (Custom_Network_Priority_Mapping &&) = delete;
   Custom_Network_Priority_Mapping &operator= (Custom_Network_Priority_Mapping const &) = delete;

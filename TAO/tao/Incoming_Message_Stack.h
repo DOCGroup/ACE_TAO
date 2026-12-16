@@ -40,7 +40,6 @@ public:
 
   /// destructor, releases all elements on stack
   ~Incoming_Message_Stack() ;
-
   Incoming_Message_Stack (Incoming_Message_Stack &&) = delete;
   Incoming_Message_Stack &operator= (Incoming_Message_Stack &&) = delete;
 

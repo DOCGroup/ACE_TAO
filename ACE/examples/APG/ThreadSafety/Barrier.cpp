@@ -17,7 +17,6 @@ public:
     : startup_barrier_(startup_barrier),
       shutdown_barrier_(shutdown_barrier)
     { }
-
   HA_CommandHandler (HA_CommandHandler const &) = delete;
   HA_CommandHandler (HA_CommandHandler &&) = delete;
   HA_CommandHandler &operator= (HA_CommandHandler const &) = delete;

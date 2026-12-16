@@ -35,7 +35,6 @@ namespace Kokyu
   {
   public:
     Default_Dispatcher_Impl ();
-
     Default_Dispatcher_Impl (Default_Dispatcher_Impl const &) = delete;
     Default_Dispatcher_Impl (Default_Dispatcher_Impl &&) = delete;
     Default_Dispatcher_Impl &operator= (Default_Dispatcher_Impl const &) = delete;

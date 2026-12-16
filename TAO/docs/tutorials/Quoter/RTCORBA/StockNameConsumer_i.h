@@ -47,7 +47,6 @@ public:
 
   /// Destructor.
   ~Stock_StockNameConsumer_i () override;
-
   Stock_StockNameConsumer_i (Stock_StockNameConsumer_i const &) = delete;
   Stock_StockNameConsumer_i (Stock_StockNameConsumer_i &&) = delete;
   Stock_StockNameConsumer_i &operator= (Stock_StockNameConsumer_i const &) = delete;

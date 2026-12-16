@@ -34,7 +34,6 @@ namespace Test
 
     /// Destructor.
     ~IIOP_Server_Request_Interceptor () override = default;
-
     IIOP_Server_Request_Interceptor (IIOP_Server_Request_Interceptor const &) = delete;
     IIOP_Server_Request_Interceptor (IIOP_Server_Request_Interceptor &&) = delete;
     IIOP_Server_Request_Interceptor &operator= (IIOP_Server_Request_Interceptor const &) = delete;

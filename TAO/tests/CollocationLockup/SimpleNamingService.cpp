@@ -36,7 +36,6 @@ public:
     this->shutdown_.remove_handler (SIGINT);
 #endif
   }
-
   TestShutdown (TestShutdown const &) = delete;
   TestShutdown (TestShutdown &&) = delete;
   TestShutdown &operator= (TestShutdown const &) = delete;

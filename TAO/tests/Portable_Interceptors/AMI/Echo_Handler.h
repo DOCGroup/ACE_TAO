@@ -13,7 +13,6 @@ class Echo_Handler
 {
 public:
   Echo_Handler();
-
   Echo_Handler (Echo_Handler const &) = delete;
   Echo_Handler (Echo_Handler &&) = delete;
   Echo_Handler &operator= (Echo_Handler const &) = delete;

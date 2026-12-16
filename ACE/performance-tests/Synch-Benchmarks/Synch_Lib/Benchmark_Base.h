@@ -34,7 +34,6 @@ class Thr_ID
 {
 public:
   Thr_ID ();
-
   Thr_ID (Thr_ID const &) = delete;
   Thr_ID (Thr_ID &&) = delete;
   Thr_ID &operator= (Thr_ID const &) = delete;

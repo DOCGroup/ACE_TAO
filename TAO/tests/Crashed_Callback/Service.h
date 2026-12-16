@@ -11,7 +11,6 @@ class Service
 public:
   /// Constructor
   Service ();
-
   Service (Service const&) = delete;
   Service (Service&&) = delete;
   Service& operator= (Service const&) = delete;

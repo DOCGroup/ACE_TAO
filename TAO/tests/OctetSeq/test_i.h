@@ -21,7 +21,6 @@ public:
 
   /// dtor
   ~Database_i () override;
-
   Database_i (Database_i const &) = delete;
   Database_i &operator= (Database_i const &) = delete;
   Database_i (Database_i &&) = delete;

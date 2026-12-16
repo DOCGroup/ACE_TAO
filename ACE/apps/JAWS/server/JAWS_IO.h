@@ -35,7 +35,6 @@ class JAWS_IO
 public:
   JAWS_IO ();
   virtual ~JAWS_IO ();
-
   JAWS_IO (JAWS_IO const &) = delete;
   JAWS_IO (JAWS_IO &&) = delete;
   JAWS_IO &operator= (JAWS_IO const &) = delete;
@@ -133,7 +132,6 @@ public:
   JAWS_Synch_IO ();
 
   ~JAWS_Synch_IO () override;
-
   JAWS_Synch_IO (JAWS_Synch_IO const &) = delete;
   JAWS_Synch_IO (JAWS_Synch_IO &&) = delete;
   JAWS_Synch_IO &operator= (JAWS_Synch_IO const &) = delete;
@@ -182,7 +180,6 @@ public:
   JAWS_Asynch_IO ();
 
   ~JAWS_Asynch_IO () override;
-
   JAWS_Asynch_IO (JAWS_Asynch_IO const &) = delete;
   JAWS_Asynch_IO (JAWS_Asynch_IO &&) = delete;
   JAWS_Asynch_IO &operator= (JAWS_Asynch_IO const &) = delete;
@@ -256,7 +253,6 @@ public:
   JAWS_Synch_IO_No_Cache ();
 
   ~JAWS_Synch_IO_No_Cache () override;
-
   JAWS_Synch_IO_No_Cache (JAWS_Synch_IO_No_Cache const &) = delete;
   JAWS_Synch_IO_No_Cache (JAWS_Synch_IO_No_Cache &&) = delete;
   JAWS_Synch_IO_No_Cache &operator= (JAWS_Synch_IO_No_Cache const &) = delete;

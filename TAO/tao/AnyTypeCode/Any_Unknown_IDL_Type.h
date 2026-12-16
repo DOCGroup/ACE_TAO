@@ -39,7 +39,6 @@ namespace TAO
     explicit Unknown_IDL_Type (CORBA::TypeCode_ptr);
 
     ~Unknown_IDL_Type () override;
-
     Unknown_IDL_Type (Unknown_IDL_Type const &) = delete;
     Unknown_IDL_Type (Unknown_IDL_Type &&) = delete;
     Unknown_IDL_Type &operator= (Unknown_IDL_Type const &) = delete;

@@ -14,7 +14,6 @@ class bug_3252_Export DllOrb: public ACE_Task_Base
 public:
   DllOrb ();
   ~DllOrb () override;
-
   DllOrb (DllOrb const&) = delete;
   DllOrb (DllOrb&&) = delete;
   DllOrb& operator= (DllOrb const&) = delete;

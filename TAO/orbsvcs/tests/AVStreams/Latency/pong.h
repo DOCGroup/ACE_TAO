@@ -23,7 +23,6 @@ class Pong_Recv : public TAO_FlowConsumer
 {
 public:
   Pong_Recv ();
-
   Pong_Recv (Pong_Recv const &) = delete;
   Pong_Recv &operator= (Pong_Recv const &) = delete;
   Pong_Recv (Pong_Recv &&) = delete;
@@ -41,7 +40,6 @@ class Ping_Send_Callback : public TAO_AV_Callback
 {
 public:
   Ping_Send_Callback ();
-
   Ping_Send_Callback (Ping_Send_Callback const &) = delete;
   Ping_Send_Callback &operator= (Ping_Send_Callback const &) = delete;
   Ping_Send_Callback (Ping_Send_Callback &&) = delete;
@@ -65,7 +63,6 @@ class Ping_Send : public TAO_FlowProducer
 {
 public:
   Ping_Send ();
-
   Ping_Send (Ping_Send const &) = delete;
   Ping_Send &operator= (Ping_Send const &) = delete;
   Ping_Send (Ping_Send &&) = delete;

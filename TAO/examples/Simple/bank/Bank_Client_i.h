@@ -26,7 +26,6 @@ public:
 
   /// Destructor
   ~Bank_Client_i ();
-
   Bank_Client_i (Bank_Client_i const &) = delete;
   Bank_Client_i &operator= (Bank_Client_i const &) = delete;
   Bank_Client_i (Bank_Client_i &&) = delete;

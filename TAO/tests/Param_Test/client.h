@@ -35,7 +35,6 @@ public:
                      T *);
 
   ~Param_Test_Client ();
-
   Param_Test_Client (Param_Test_Client const &) = delete;
   Param_Test_Client (Param_Test_Client &&) = delete;
   Param_Test_Client &operator= (Param_Test_Client const &) = delete;

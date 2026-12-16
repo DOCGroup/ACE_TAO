@@ -11,7 +11,6 @@ class Process
 public:
   /// Constructor
   Process (CORBA::ORB_ptr orb);
-
   Process (Process const &) = delete;
   Process (Process &&) = delete;
   Process &operator= (Process const &) = delete;

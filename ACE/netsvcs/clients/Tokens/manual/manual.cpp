@@ -30,7 +30,6 @@ class STDIN_Token : public ACE_Event_Handler
 public:
   /// Construction.
   STDIN_Token ();
-
   STDIN_Token (STDIN_Token const &) = delete;
   STDIN_Token (STDIN_Token &&) = delete;
   STDIN_Token &operator= (STDIN_Token const &) = delete;

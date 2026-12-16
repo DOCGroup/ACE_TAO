@@ -13,7 +13,6 @@ class ClientInterceptor
   ClientInterceptor ();
 
   ~ClientInterceptor () override;
-
   ClientInterceptor (ClientInterceptor const &) = delete;
   ClientInterceptor (ClientInterceptor &&) = delete;
   ClientInterceptor &operator= (ClientInterceptor const &) = delete;

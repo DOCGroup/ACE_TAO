@@ -18,7 +18,6 @@ public:
   {
     owner_ = ACE_Thread::self ();
   }
-
   Follower (Follower const &) = delete;
   Follower (Follower &&) = delete;
   Follower &operator= (Follower const &) = delete;
@@ -54,7 +53,6 @@ public:
   {
     ACE_TRACE ("LF_ThreadPool::TP");
   }
-
   LF_ThreadPool (LF_ThreadPool const &) = delete;
   LF_ThreadPool (LF_ThreadPool &&) = delete;
   LF_ThreadPool &operator= (LF_ThreadPool const &) = delete;

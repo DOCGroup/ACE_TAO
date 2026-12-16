@@ -41,7 +41,6 @@ public:
   Command (RECEIVER &recvr, ACTION action);
 
   virtual ~Command ();
-
   Command (Command const &) = delete;
   Command (Command &&) = delete;
   Command &operator= (Command const &) = delete;

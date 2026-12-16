@@ -19,7 +19,6 @@ class HTTPU_Export HTTP_Response : public HTTP_Base
 public:
   HTTP_Response ();
   ~HTTP_Response () override;
-
   HTTP_Response (HTTP_Response const &) = delete;
   HTTP_Response (HTTP_Response &&) = delete;
   HTTP_Response &operator= (HTTP_Response const &) = delete;

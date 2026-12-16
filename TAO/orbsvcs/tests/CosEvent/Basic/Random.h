@@ -28,7 +28,6 @@ class RND_Consumer
 public:
   /// Constructor
   RND_Consumer (RND_Driver *driver);
-
   RND_Consumer (RND_Consumer const &) = delete;
   RND_Consumer (RND_Consumer &&) = delete;
   RND_Consumer &operator= (RND_Consumer const &) = delete;
@@ -65,7 +64,6 @@ class RND_Supplier
 public:
   /// Constructor
   RND_Supplier ();
-
   RND_Supplier (RND_Supplier const &) = delete;
   RND_Supplier (RND_Supplier &&) = delete;
   RND_Supplier &operator= (RND_Supplier const &) = delete;
@@ -100,7 +98,6 @@ class RND_Driver
 {
 public:
   RND_Driver ();
-
   RND_Driver (RND_Driver &&) = delete;
   RND_Driver &operator= (RND_Driver &&) = delete;
 

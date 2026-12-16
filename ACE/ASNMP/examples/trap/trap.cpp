@@ -42,7 +42,6 @@ public:
 
 private:
   trapapp(trapapp const&);
-
   trapapp (trapapp &&) = delete;
   trapapp &operator= (trapapp const &) = delete;
   trapapp &operator= (trapapp &&) = delete;

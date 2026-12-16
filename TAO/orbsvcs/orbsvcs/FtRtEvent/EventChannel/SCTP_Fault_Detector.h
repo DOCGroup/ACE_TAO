@@ -47,7 +47,6 @@ class SCTP_Connector : public ACE_SOCK_SEQPACK_Connector
 {
 public:
   SCTP_Connector();
-
   SCTP_Connector(SCTP_Connector const&) = delete;
   SCTP_Connector(SCTP_Connector&&) = delete;
   SCTP_Connector& operator=(SCTP_Connector const&) = delete;

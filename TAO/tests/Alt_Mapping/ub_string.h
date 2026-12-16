@@ -18,7 +18,6 @@ public:
 
   /// dtor
   ~Test_Unbounded_String ();
-
   Test_Unbounded_String (Test_Unbounded_String const &) = delete;
   Test_Unbounded_String (Test_Unbounded_String &&) = delete;
   Test_Unbounded_String &operator= (Test_Unbounded_String const &) = delete;

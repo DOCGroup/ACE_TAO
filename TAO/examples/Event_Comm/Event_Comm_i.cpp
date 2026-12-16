@@ -13,7 +13,6 @@ public:
   // Constructor.
 
   ~Consumer_Entry ();
-
   Consumer_Entry (Consumer_Entry const &) = delete;
   Consumer_Entry &operator= (Consumer_Entry const &) = delete;
   Consumer_Entry (Consumer_Entry &&) = delete;

@@ -26,7 +26,6 @@ public:
 
   /// Destructor.
   ~Basic ();
-
   Basic (Basic const &) = delete;
   Basic (Basic &&) = delete;
   Basic &operator= (Basic const &) = delete;

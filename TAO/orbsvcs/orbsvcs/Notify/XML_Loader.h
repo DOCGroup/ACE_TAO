@@ -32,7 +32,6 @@ public:
   XML_Loader ();
 
   ~XML_Loader () override;
-
   XML_Loader (XML_Loader const &) = delete;
   XML_Loader (XML_Loader &&) = delete;
   XML_Loader &operator= (XML_Loader const &) = delete;

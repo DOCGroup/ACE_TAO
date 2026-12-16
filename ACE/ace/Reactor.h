@@ -229,7 +229,6 @@ public:
    * lost.
    */
   ~ACE_Reactor () override;
-
   ACE_Reactor (ACE_Reactor &&) = delete;
   ACE_Reactor &operator= (ACE_Reactor &&) = delete;
 

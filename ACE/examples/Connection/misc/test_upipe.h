@@ -16,7 +16,6 @@ class Server_Service : public SVC_HANDLER
 {
 public:
   Server_Service (ACE_Thread_Manager * = 0) {}
-
   Server_Service (Server_Service const &) = delete;
   Server_Service (Server_Service &&) = delete;
   Server_Service &operator= (Server_Service const &) = delete;
@@ -54,7 +53,6 @@ public:
     {
       ACE_TRACE ("Client_Service::Client_Service");
     }
-
   Client_Service (Client_Service const &) = delete;
   Client_Service (Client_Service &&) = delete;
   Client_Service &operator= (Client_Service const &) = delete;

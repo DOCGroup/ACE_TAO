@@ -46,7 +46,6 @@ class Sender
 public:
   /// Constructor
   Sender ();
-
   Sender (Sender const &) = delete;
   Sender &operator= (Sender const &) = delete;
   Sender (Sender &&) = delete;

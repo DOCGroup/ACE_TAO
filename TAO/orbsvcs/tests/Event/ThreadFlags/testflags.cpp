@@ -43,7 +43,6 @@ struct ThreadFlagsTest
   };
 
   ThreadFlagsTest (char const* sym, How assign, ExpectedValues ev, ExpectedValues which_check);
-
   ThreadFlagsTest (ThreadFlagsTest const &) = delete;
   ThreadFlagsTest &operator= (ThreadFlagsTest const &) = delete;
   ThreadFlagsTest (ThreadFlagsTest &&) = delete;

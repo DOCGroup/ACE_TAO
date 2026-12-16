@@ -11,7 +11,6 @@ class Callback
 public:
   /// Constructor
   Callback ();
-
   Callback (Callback const &) = delete;
   Callback &operator= (Callback const &) = delete;
   Callback (Callback &&) = delete;

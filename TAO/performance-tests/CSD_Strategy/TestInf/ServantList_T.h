@@ -16,7 +16,6 @@ class ServantList
 
     ServantList();
     ~ServantList();
-
     ServantList (ServantList const &) = delete;
     ServantList (ServantList &&) = delete;
     ServantList &operator= (ServantList const &) = delete;

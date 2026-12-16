@@ -34,7 +34,6 @@ public:
   bool operator!= (ACEXML_Parser_Context const& src);
 
   virtual ~ACEXML_Parser_Context();
-
   ACEXML_Parser_Context (ACEXML_Parser_Context&&) = delete;
   ACEXML_Parser_Context& operator= (ACEXML_Parser_Context&&) = delete;
 

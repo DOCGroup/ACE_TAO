@@ -121,7 +121,6 @@ public:
   virtual int fini ();
 
   virtual ~TAO_Naming_Server ();
-
   TAO_Naming_Server (TAO_Naming_Server const &) = delete;
   TAO_Naming_Server (TAO_Naming_Server &&) = delete;
   TAO_Naming_Server &operator= (TAO_Naming_Server const &) = delete;

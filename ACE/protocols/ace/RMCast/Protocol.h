@@ -244,7 +244,6 @@ namespace ACE_RMCast
         : profiles_ (4)
     {
     }
-
     Message (Message&&) = delete;
     Message& operator= (Message&&) = delete;
 
@@ -567,7 +566,6 @@ namespace ACE_RMCast
 
       Profile::size (calculate_size ());
     }
-
     Data& operator= (Data const&) = delete;
     Data (Data&&) = delete;
     Data& operator= (Data&&) = delete;

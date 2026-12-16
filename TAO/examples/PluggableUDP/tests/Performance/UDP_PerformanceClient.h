@@ -25,7 +25,6 @@ public:
 
   /// Destructor
   ~UDP_PerformanceClient () override;
-
   UDP_PerformanceClient (UDP_PerformanceClient const &) = delete;
   UDP_PerformanceClient &operator= (UDP_PerformanceClient const &) = delete;
   UDP_PerformanceClient (UDP_PerformanceClient &&) = delete;

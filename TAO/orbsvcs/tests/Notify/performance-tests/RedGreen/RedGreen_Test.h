@@ -38,7 +38,6 @@ class Worker : public ACE_Task_Base
 public:
   /// Constructor.
   Worker ();
-
   Worker (Worker const&) = delete;
   Worker (Worker&&) = delete;
   Worker& operator= (Worker const&) = delete;
@@ -69,7 +68,6 @@ class RedGreen_Test
  public:
   // = Initialization
   RedGreen_Test ();
-
   RedGreen_Test (RedGreen_Test const&) = delete;
   RedGreen_Test (RedGreen_Test&&) = delete;
   RedGreen_Test& operator= (RedGreen_Test const&) = delete;
@@ -170,7 +168,6 @@ class RedGreen_Test_StructuredPushConsumer
 public:
   /// Constructor.
   RedGreen_Test_StructuredPushConsumer (RedGreen_Test* RedGreen_Test);
-
   RedGreen_Test_StructuredPushConsumer (RedGreen_Test_StructuredPushConsumer const&) = delete;
   RedGreen_Test_StructuredPushConsumer (RedGreen_Test_StructuredPushConsumer&&) = delete;
   RedGreen_Test_StructuredPushConsumer& operator= (RedGreen_Test_StructuredPushConsumer const&) = delete;
@@ -232,7 +229,6 @@ class SlowConsumer : public RedGreen_Test_StructuredPushConsumer
 {
 public:
   SlowConsumer (RedGreen_Test* RedGreen_Test);
-
   SlowConsumer (SlowConsumer const&) = delete;
   SlowConsumer (SlowConsumer&&) = delete;
   SlowConsumer& operator= (SlowConsumer const&) = delete;
@@ -249,7 +245,6 @@ class RedGreen_Test_StructuredPushSupplier
 public:
   /// Constructor.
   RedGreen_Test_StructuredPushSupplier ();
-
   RedGreen_Test_StructuredPushSupplier (RedGreen_Test_StructuredPushSupplier const&) = delete;
   RedGreen_Test_StructuredPushSupplier (RedGreen_Test_StructuredPushSupplier&&) = delete;
   RedGreen_Test_StructuredPushSupplier& operator= (RedGreen_Test_StructuredPushSupplier const&) = delete;

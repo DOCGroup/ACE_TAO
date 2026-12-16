@@ -18,7 +18,6 @@ public:
   Barrier_Task (ACE_Thread_Manager *thr_mgr,
                 int n_threads,
                 int n_iterations);
-
   Barrier_Task (Barrier_Task const &) = delete;
   Barrier_Task (Barrier_Task &&) = delete;
   Barrier_Task &operator= (Barrier_Task const &) = delete;

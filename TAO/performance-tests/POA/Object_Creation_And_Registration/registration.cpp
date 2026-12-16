@@ -225,7 +225,6 @@ public:
                 this->test_name_));
     print_stats (elapsed_time);
   }
-
   stats (stats const&) = delete;
   stats& operator= (stats const&) = delete;
   stats (stats&&) = delete;

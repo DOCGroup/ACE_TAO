@@ -37,7 +37,6 @@ public:
 
   //Destructor
   ~interop_WChar_Passer_i () override;
-
   interop_WChar_Passer_i (interop_WChar_Passer_i const &) = delete;
   interop_WChar_Passer_i (interop_WChar_Passer_i &&) = delete;
   interop_WChar_Passer_i &operator= (interop_WChar_Passer_i const &) = delete;

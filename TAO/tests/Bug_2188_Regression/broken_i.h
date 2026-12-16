@@ -38,7 +38,6 @@ class ServerAdmin_i : public virtual POA_ServerAdmin
 public:
   ServerAdmin_i (ArrayTest_ptr target);
   ~ServerAdmin_i () override;
-
   ServerAdmin_i (ServerAdmin_i const &) = delete;
   ServerAdmin_i &operator= (ServerAdmin_i const &) = delete;
   ServerAdmin_i (ServerAdmin_i &&) = delete;
@@ -75,7 +74,6 @@ public:
 
   //Destructor
   ~ArrayTest_i () override;
-
   ArrayTest_i (ArrayTest_i const &) = delete;
   ArrayTest_i &operator= (ArrayTest_i const &) = delete;
   ArrayTest_i (ArrayTest_i &&) = delete;

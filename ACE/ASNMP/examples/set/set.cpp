@@ -40,7 +40,6 @@ public:
 
 private:
   set(set const&);
-
   set (set &&) = delete;
   set &operator= (set const &) = delete;
   set &operator= (set &&) = delete;

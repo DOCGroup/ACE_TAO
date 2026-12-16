@@ -9,7 +9,6 @@ class CSD_TP_Test_Export OrbRunner
 public:
   OrbRunner(CORBA::ORB_ptr orb, unsigned num_orb_threads = 1);
   virtual ~OrbRunner();
-
   OrbRunner (OrbRunner const &) = delete;
   OrbRunner (OrbRunner &&) = delete;
   OrbRunner & operator= (OrbRunner const &) = delete;

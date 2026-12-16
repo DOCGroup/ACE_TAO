@@ -45,7 +45,6 @@ public:
 
   /// Destructor.
   ~Heartbeat_Application () override;
-
   Heartbeat_Application (Heartbeat_Application const &) = delete;
   Heartbeat_Application (Heartbeat_Application &&) = delete;
   Heartbeat_Application &operator= (Heartbeat_Application const &) = delete;
@@ -93,7 +92,6 @@ private:
   public:
     /// Constructor.
     Timeout_Handler (Heartbeat_Application *recv);
-
     Timeout_Handler (Timeout_Handler const &) = delete;
     Timeout_Handler (Timeout_Handler &&) = delete;
     Timeout_Handler &operator= (Timeout_Handler const &) = delete;

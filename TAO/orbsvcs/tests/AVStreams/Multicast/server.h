@@ -14,7 +14,6 @@ class FTP_Server_StreamEndPoint
 {
 public:
   FTP_Server_StreamEndPoint ();
-
   FTP_Server_StreamEndPoint (FTP_Server_StreamEndPoint const &) = delete;
   FTP_Server_StreamEndPoint &operator= (FTP_Server_StreamEndPoint const &) = delete;
   FTP_Server_StreamEndPoint (FTP_Server_StreamEndPoint &&) = delete;

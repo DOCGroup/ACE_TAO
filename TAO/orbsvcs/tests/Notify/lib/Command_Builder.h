@@ -36,7 +36,6 @@ public:
 
   /// Destructor
   ~TAO_Notify_Tests_Command_Builder ();
-
   TAO_Notify_Tests_Command_Builder (TAO_Notify_Tests_Command_Builder const &) = delete;
   TAO_Notify_Tests_Command_Builder &operator=(TAO_Notify_Tests_Command_Builder const &) = delete;
   TAO_Notify_Tests_Command_Builder (TAO_Notify_Tests_Command_Builder &&) = delete;

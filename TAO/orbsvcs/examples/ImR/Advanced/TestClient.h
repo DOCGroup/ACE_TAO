@@ -12,7 +12,6 @@ public:
   TestClient (CORBA::ORB_ptr orb, int argc, ACE_TCHAR *argv[]);
 
   ~TestClient() override;
-
   TestClient (TestClient const &) = delete;
   TestClient (TestClient &&) = delete;
   TestClient &operator= (TestClient const &) = delete;

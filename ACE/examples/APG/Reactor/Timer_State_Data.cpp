@@ -55,7 +55,6 @@ public:
     // ...
   {
   }
-
   TemperatureQueryHandler (TemperatureQueryHandler const &) = delete;
   TemperatureQueryHandler (TemperatureQueryHandler &&) = delete;
   TemperatureQueryHandler &operator= (TemperatureQueryHandler const &) = delete;

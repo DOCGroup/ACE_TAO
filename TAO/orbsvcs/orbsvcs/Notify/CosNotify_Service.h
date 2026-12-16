@@ -34,7 +34,6 @@ public:
 
   /// Destructor
   ~TAO_CosNotify_Service () override;
-
   TAO_CosNotify_Service (TAO_CosNotify_Service const &) = delete;
   TAO_CosNotify_Service (TAO_CosNotify_Service &&) = delete;
   TAO_CosNotify_Service &operator= (TAO_CosNotify_Service const &) = delete;

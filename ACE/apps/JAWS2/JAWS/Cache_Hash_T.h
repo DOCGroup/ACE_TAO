@@ -19,7 +19,6 @@ public:
   // mod on the hashed value.  This might be bogus though.
 
   virtual ~JAWS_Cache_Hash ();
-
   JAWS_Cache_Hash (JAWS_Cache_Hash const &) = delete;
   JAWS_Cache_Hash (JAWS_Cache_Hash &&) = delete;
   JAWS_Cache_Hash &operator= (JAWS_Cache_Hash const &) = delete;

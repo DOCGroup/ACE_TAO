@@ -55,7 +55,6 @@ public:
      guid_ (++guid),
      exec_duration_ (exec_duration)
   {}
-
   MyTask (MyTask const &) = delete;
   MyTask (MyTask &&) = delete;
   MyTask &operator= (MyTask const &) = delete;

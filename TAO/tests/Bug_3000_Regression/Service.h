@@ -11,7 +11,6 @@ class Service
 public:
   /// Constructor
   Service (CORBA::ORB_ptr orb);
-
   Service (Service const &) = delete;
   Service &operator= (Service const &) = delete;
   Service (Service &&) = delete;

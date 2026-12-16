@@ -78,7 +78,6 @@ public:
 
   /// Destructor.
   ~CC_LockSet () override;
-
   CC_LockSet (CC_LockSet const &) = delete;
   CC_LockSet &operator = (CC_LockSet const &) = delete;
   CC_LockSet (CC_LockSet &&) = delete;

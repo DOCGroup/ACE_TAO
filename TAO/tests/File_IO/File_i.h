@@ -32,7 +32,6 @@ public:
 
     /// Destructor
     ~Descriptor () override;
-
     Descriptor (Descriptor const &) = delete;
     Descriptor (Descriptor &&) = delete;
     Descriptor &operator= (Descriptor const &) = delete;
@@ -74,7 +73,6 @@ public:
 
     ///Destructor
     ~System () override;
-
     System (System const &) = delete;
     System (System &&) = delete;
     System &operator= (System const &) = delete;

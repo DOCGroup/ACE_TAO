@@ -71,7 +71,6 @@ public:
   using MALLOC_OPTIONS = ACE_MMAP_Memory_Pool_Options;
 
   virtual ~ACE_MEM_SAP ();
-
   ACE_MEM_SAP (ACE_MEM_SAP const &) = delete;
   ACE_MEM_SAP (ACE_MEM_SAP &&) = delete;
   ACE_MEM_SAP &operator= (ACE_MEM_SAP const &) = delete;

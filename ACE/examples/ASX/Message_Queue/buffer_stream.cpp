@@ -33,7 +33,6 @@ class Common_Task : public MT_Task
 {
 public:
   Common_Task () {}
-
   Common_Task (Common_Task const &) = delete;
   Common_Task (Common_Task &&) = delete;
   Common_Task &operator= (Common_Task const &) = delete;
@@ -51,7 +50,6 @@ class Producer : public Common_Task
 {
 public:
   Producer () {}
-
   Producer (Producer const &) = delete;
   Producer (Producer &&) = delete;
   Producer &operator= (Producer const &) = delete;
@@ -69,7 +67,6 @@ class Consumer : public Common_Task
 {
 public:
   Consumer () {}
-
   Consumer (Consumer const &) = delete;
   Consumer (Consumer &&) = delete;
   Consumer &operator= (Consumer const &) = delete;
@@ -98,7 +95,6 @@ class Filter : public MT_Task
 {
 public:
   Filter (): count_ (1) {}
-
   Filter (Filter const &) = delete;
   Filter (Filter &&) = delete;
   Filter &operator= (Filter const &) = delete;

@@ -22,7 +22,6 @@ class BasicLog_Test
   // constructor
 
   ~BasicLog_Test();
-
   BasicLog_Test (BasicLog_Test &&) = delete;
   BasicLog_Test &operator= (BasicLog_Test &&) = delete;
   // destructor

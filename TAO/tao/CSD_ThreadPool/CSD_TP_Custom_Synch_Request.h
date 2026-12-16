@@ -43,7 +43,6 @@ namespace TAO
 
       /// Virtual Destructor.
       ~TP_Custom_Synch_Request() override;
-
       TP_Custom_Synch_Request (TP_Custom_Synch_Request const &) = delete;
       TP_Custom_Synch_Request &operator= (TP_Custom_Synch_Request const &) = delete;
       TP_Custom_Synch_Request (TP_Custom_Synch_Request &&) = delete;

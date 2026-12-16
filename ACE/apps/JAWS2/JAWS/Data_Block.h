@@ -22,7 +22,6 @@ public:
   JAWS_Data_Block ();
   JAWS_Data_Block (JAWS_Data_Block &db);
   ~JAWS_Data_Block ();
-
   JAWS_Data_Block (JAWS_Data_Block &&) = delete;
   JAWS_Data_Block &operator= (JAWS_Data_Block const &) = delete;
   JAWS_Data_Block &operator= (JAWS_Data_Block &&) = delete;

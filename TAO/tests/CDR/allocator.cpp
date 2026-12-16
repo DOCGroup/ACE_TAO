@@ -37,7 +37,6 @@ public:
 
   /// Destructor, releases any memory left behind.
   ~Application_Simulator ();
-
   Application_Simulator (Application_Simulator const&) = delete;
   Application_Simulator (Application_Simulator&&) = delete;
   Application_Simulator& operator= (Application_Simulator const&) = delete;

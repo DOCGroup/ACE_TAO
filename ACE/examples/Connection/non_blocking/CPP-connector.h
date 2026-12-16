@@ -20,7 +20,6 @@ class Peer_Handler : public ACE_Svc_Handler<PEER_STREAM, ACE_SYNCH>
 {
 public:
   Peer_Handler (ACE_Reactor *r = nullptr);
-
   Peer_Handler (Peer_Handler const &) = delete;
   Peer_Handler (Peer_Handler &&) = delete;
   Peer_Handler &operator= (Peer_Handler const &) = delete;
@@ -66,7 +65,6 @@ public:
   // Constructor.
 
   ~IPC_Client () override;
-
   IPC_Client (IPC_Client const &) = delete;
   IPC_Client (IPC_Client &&) = delete;
   IPC_Client &operator= (IPC_Client const &) = delete;

@@ -47,7 +47,6 @@ class Scheduler : public ACE_Task_Base
 public:
   Scheduler (const char *, Scheduler * = nullptr);
   ~Scheduler () override;
-
   Scheduler (Scheduler const &) = delete;
   Scheduler (Scheduler &&) = delete;
   Scheduler &operator= (Scheduler const &) = delete;
@@ -83,7 +82,6 @@ class Method_Request_work : public ACE_Method_Request
 public:
   Method_Request_work (Scheduler *, u_long, int, ACE_Future<u_long> &);
   ~Method_Request_work () override;
-
   Method_Request_work (Method_Request_work const &) = delete;
   Method_Request_work (Method_Request_work &&) = delete;
   Method_Request_work &operator= (Method_Request_work const &) = delete;
@@ -131,7 +129,6 @@ class Method_Request_name : public ACE_Method_Request
 public:
   Method_Request_name (Scheduler *, ACE_Future<const char*> &);
   ~Method_Request_name () override;
-
   Method_Request_name (Method_Request_name const &) = delete;
   Method_Request_name (Method_Request_name &&) = delete;
   Method_Request_name &operator= (Method_Request_name const &) = delete;
@@ -174,7 +171,6 @@ class Method_Request_end : public ACE_Method_Request
 public:
   Method_Request_end (Scheduler *new_scheduler): scheduler_ (new_scheduler) {}
   ~Method_Request_end () override = default;
-
   Method_Request_end (Method_Request_end const &) = delete;
   Method_Request_end (Method_Request_end &&) = delete;
   Method_Request_end &operator= (Method_Request_end const &) = delete;

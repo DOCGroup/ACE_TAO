@@ -54,7 +54,6 @@ class ReadHandler : public ACE_Event_Handler {
          * Clean up data.
          */
         ~ReadHandler() override;
-
         ReadHandler(ReadHandler const &) = delete;
         ReadHandler(ReadHandler &&) = delete;
         ReadHandler &operator= (ReadHandler const &) = delete;

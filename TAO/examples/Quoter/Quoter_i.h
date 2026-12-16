@@ -34,7 +34,6 @@ public:
 
   /// Destructor
   ~Quoter_i () override;
-
   Quoter_i (Quoter_i const &) = delete;
   Quoter_i &operator= (Quoter_i const &) = delete;
   Quoter_i (Quoter_i &&) = delete;
@@ -85,7 +84,6 @@ public:
 
   /// Destructor.
   ~Quoter_Factory_i () override;
-
   Quoter_Factory_i (Quoter_Factory_i const &) = delete;
   Quoter_Factory_i &operator= (Quoter_Factory_i const &) = delete;
   Quoter_Factory_i (Quoter_Factory_i &&) = delete;

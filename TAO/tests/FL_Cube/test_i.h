@@ -16,7 +16,6 @@ class Simple_Window : public Fl_Gl_Window
 public:
   Simple_Window (int x, int y, int w, int h,
                  char const * l = 0);
-
   Simple_Window (Simple_Window const &) = delete;
   Simple_Window (Simple_Window &&) = delete;
   Simple_Window &operator= (Simple_Window const &) = delete;
@@ -55,7 +54,6 @@ public:
   /// ctor
   Simple_Server_i (CORBA::ORB_ptr orb,
                    Simple_Window* window);
-
   Simple_Server_i (Simple_Server_i const &) = delete;
   Simple_Server_i (Simple_Server_i &&) = delete;
   Simple_Server_i &operator= (Simple_Server_i const &) = delete;

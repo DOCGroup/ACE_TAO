@@ -40,7 +40,6 @@ public:
   wpdu(); // same as using iovec?
 
   ~wpdu();
-
   wpdu (wpdu const &) = delete;
   wpdu &operator= (wpdu const &) = delete;
   wpdu (wpdu &&) = delete;

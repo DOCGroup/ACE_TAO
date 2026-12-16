@@ -36,7 +36,6 @@ namespace ACE
     public:
       /// Default constructor
       Monitor_Point_Auto_Query ();
-
       Monitor_Point_Auto_Query (Monitor_Point_Auto_Query const &) = delete;
       Monitor_Point_Auto_Query (Monitor_Point_Auto_Query &&) = delete;
       Monitor_Point_Auto_Query &operator= (Monitor_Point_Auto_Query const &) = delete;

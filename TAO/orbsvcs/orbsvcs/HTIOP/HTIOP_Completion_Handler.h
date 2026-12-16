@@ -52,7 +52,6 @@ namespace TAO
                           CORBA::Boolean = false);
 
       ~Completion_Handler () override;
-
       Completion_Handler (Completion_Handler const&) = delete;
       Completion_Handler (Completion_Handler&&) = delete;
       Completion_Handler& operator= (Completion_Handler const&) = delete;

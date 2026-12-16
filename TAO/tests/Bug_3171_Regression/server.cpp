@@ -56,7 +56,6 @@ class Worker : public ACE_Task_Base
 {
 public:
   Worker ();
-
   Worker (Worker const &) = delete;
   Worker &operator= (Worker const &) = delete;
   Worker (Worker &&) = delete;
@@ -76,7 +75,6 @@ public:
     : orbID_ (orbID)
   {
   }
-
   MyORBinitializer (MyORBinitializer const &) = delete;
   MyORBinitializer &operator= (MyORBinitializer const &) = delete;
   MyORBinitializer (MyORBinitializer &&) = delete;

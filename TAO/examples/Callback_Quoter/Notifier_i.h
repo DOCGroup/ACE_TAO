@@ -34,7 +34,6 @@ public:
 
   /// Destructor.
   ~Notifier_i () override = default;
-
   Notifier_i (Notifier_i const &) = delete;
   Notifier_i &operator= (Notifier_i const &) = delete;
   Notifier_i (Notifier_i &&) = delete;

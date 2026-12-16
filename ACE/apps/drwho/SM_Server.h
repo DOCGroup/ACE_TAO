@@ -15,7 +15,6 @@ class SM_Server : public Select_Manager, public CM_Server
 public:
   SM_Server ();
   ~SM_Server () override;
-
   SM_Server (SM_Server const &) = delete;
   SM_Server (SM_Server &&) = delete;
   SM_Server &operator= (SM_Server const &) = delete;

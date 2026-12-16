@@ -14,7 +14,6 @@ class Crash_Task : public ACE_Task_Base
 public:
   Crash_Task (ACE_Thread_Manager *thr_mgr,
               ACE_Time_Value const &running_time);
-
   Crash_Task (Crash_Task const &) = delete;
   Crash_Task (Crash_Task &&) = delete;
   Crash_Task & operator= (Crash_Task const &) = delete;

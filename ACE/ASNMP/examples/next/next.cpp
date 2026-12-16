@@ -41,7 +41,6 @@ public:
 
 private:
   nextapp(nextapp const&);
-
   nextapp (nextapp &&) = delete;
   nextapp &operator= (nextapp const &) = delete;
   nextapp &operator= (nextapp &&) = delete;

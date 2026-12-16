@@ -24,7 +24,6 @@ class Callback
 public:
   Callback (int iterations,
             PortableServer::POA_ptr poa);
-
   Callback (Callback const &) = delete;
   Callback (Callback &&) = delete;
   Callback &operator= (Callback const &) = delete;

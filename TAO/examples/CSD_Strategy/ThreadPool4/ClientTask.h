@@ -17,7 +17,6 @@ public:
               Callback_ptr callback);
 
   ~ClientTask() override;
-
   ClientTask (ClientTask const &) = delete;
   ClientTask (ClientTask &&) = delete;
   ClientTask & operator= (ClientTask const &) = delete;

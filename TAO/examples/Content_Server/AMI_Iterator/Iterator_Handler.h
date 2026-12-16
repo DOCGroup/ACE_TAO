@@ -33,7 +33,6 @@ public:
   /// Constructor that creates a content iterator corresponding to the
   /// name of the file being retrieved from the web server.
   Iterator_Handler ();
-
   Iterator_Handler (Iterator_Handler const&) = delete;
   Iterator_Handler (Iterator_Handler&&) = delete;
   Iterator_Handler& operator= (Iterator_Handler const&) = delete;

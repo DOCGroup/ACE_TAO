@@ -215,7 +215,6 @@ public:
     : pi_current_( pi_current )
   {
   }
-
   ReplicaController (ReplicaController const &) = delete;
   ReplicaController (ReplicaController &&) = delete;
   ReplicaController & operator = (ReplicaController const &) = delete;

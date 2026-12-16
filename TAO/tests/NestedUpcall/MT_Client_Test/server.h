@@ -35,7 +35,6 @@ public:
 
   /// Destructor
   ~MT_Object_Server ();
-
   MT_Object_Server (MT_Object_Server const &) = delete;
   MT_Object_Server (MT_Object_Server &&) = delete;
   MT_Object_Server &operator= (MT_Object_Server const &) = delete;

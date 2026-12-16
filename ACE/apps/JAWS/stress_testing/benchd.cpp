@@ -37,7 +37,6 @@ public:
                  char const *interface_,
                  ACE_Reactor &reactor);
   ~Handle_Events () override;
-
   Handle_Events (Handle_Events const &) = delete;
   Handle_Events (Handle_Events &&) = delete;
   Handle_Events &operator= (Handle_Events const &) = delete;

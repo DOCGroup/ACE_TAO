@@ -28,7 +28,6 @@ public:
   // constructor
 
   ~Servant_Locator () override;
-
   Servant_Locator (Servant_Locator const &) = delete;
   Servant_Locator (Servant_Locator &&) = delete;
   Servant_Locator &operator= (Servant_Locator const &) = delete;

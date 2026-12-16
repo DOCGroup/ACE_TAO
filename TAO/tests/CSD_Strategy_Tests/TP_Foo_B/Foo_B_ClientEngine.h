@@ -21,7 +21,6 @@ public:
                       unsigned client_id = 0);
 
   ~Foo_B_ClientEngine() override = default;
-
   Foo_B_ClientEngine (Foo_B_ClientEngine const &) = delete;
   Foo_B_ClientEngine (Foo_B_ClientEngine &&) = delete;
   Foo_B_ClientEngine & operator= (Foo_B_ClientEngine const &) = delete;

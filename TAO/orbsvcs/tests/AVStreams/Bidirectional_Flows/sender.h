@@ -34,7 +34,6 @@ class Sender_Callback : public TAO_AV_Callback
 public:
   /// Constructor.
   Sender_Callback ();
-
   Sender_Callback (Sender_Callback const &) = delete;
   Sender_Callback &operator= (Sender_Callback const &) = delete;
   Sender_Callback (Sender_Callback &&) = delete;

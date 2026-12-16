@@ -32,7 +32,6 @@ public:
 
   /// Destructor.
   ~Supplier_Input_Handler () override;
-
   Supplier_Input_Handler (Supplier_Input_Handler const &) = delete;
   Supplier_Input_Handler &operator= (Supplier_Input_Handler const &) = delete;
   Supplier_Input_Handler (Supplier_Input_Handler &&) = delete;

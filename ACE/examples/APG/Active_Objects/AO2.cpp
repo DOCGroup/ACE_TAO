@@ -17,7 +17,6 @@ public:
     ACE_TRACE("HA_ControllerAgent::HA_ControllerAgent");
     status_result_ = 1;
   }
-
   HA_ControllerAgent (HA_ControllerAgent const &) = delete;
   HA_ControllerAgent (HA_ControllerAgent &&) = delete;
   HA_ControllerAgent &operator= (HA_ControllerAgent const &) = delete;
@@ -54,7 +53,6 @@ public:
   {
     ACE_TRACE ("StatusUpdate::StatusUpdate");
   }
-
   StatusUpdate (StatusUpdate const &) = delete;
   StatusUpdate (StatusUpdate &&) = delete;
   StatusUpdate &operator= (StatusUpdate const &) = delete;
@@ -92,7 +90,6 @@ public:
     ACE_TRACE ("Scheduler::Scheduler");
     this->activate ();
   }
-
   Scheduler (Scheduler const &) = delete;
   Scheduler &operator= (Scheduler const &) = delete;
   Scheduler (Scheduler &&) = delete;
@@ -163,7 +160,6 @@ public:
   CompletionCallBack (HA_ControllerAgentProxy& proxy)
     : proxy_(proxy)
   { }
-
   CompletionCallBack (CompletionCallBack const &) = delete;
   CompletionCallBack &operator = (CompletionCallBack const &) = delete;
   CompletionCallBack (CompletionCallBack &&) = delete;

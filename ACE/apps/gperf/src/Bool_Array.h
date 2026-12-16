@@ -48,7 +48,6 @@ public:
   int open (u_long);
 
   ~Bool_Array ();
-
   Bool_Array (Bool_Array const &) = delete;
   Bool_Array &operator= (Bool_Array const &) = delete;
   Bool_Array (Bool_Array &&) = delete;

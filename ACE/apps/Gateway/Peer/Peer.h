@@ -71,7 +71,6 @@ public:
 
   /// Shutdown the Peer.
   ~Peer_Handler () override;
-
   Peer_Handler (Peer_Handler const &) = delete;
   Peer_Handler (Peer_Handler &&) = delete;
   Peer_Handler &operator= (Peer_Handler const &) = delete;
@@ -165,7 +164,6 @@ class ACE_Svc_Export Peer_Acceptor : public ACE_Acceptor<Peer_Handler, ACE_SOCK_
 public:
   /// Default initialization.
   Peer_Acceptor ();
-
   Peer_Acceptor (Peer_Acceptor const &) = delete;
   Peer_Acceptor (Peer_Acceptor &&) = delete;
   Peer_Acceptor &operator= (Peer_Acceptor const &) = delete;

@@ -21,7 +21,6 @@ class CSD_TP_Test_Export ClientEngine : public TAO_Intrusive_Ref_Count_Base<TAO_
 public:
   ClientEngine();
   ~ClientEngine() override;
-
   ClientEngine (ClientEngine const &) = delete;
   ClientEngine (ClientEngine &&) = delete;
   ClientEngine & operator= (ClientEngine const &) = delete;

@@ -15,7 +15,6 @@ class SO_Group
 public:
   SO_Group ();
   ~SO_Group ();
-
   SO_Group (SO_Group const &) = delete;
   SO_Group (SO_Group &&) = delete;
   SO_Group &operator= (SO_Group const &) = delete;

@@ -23,7 +23,6 @@ class ACE_Svc_Export Handle_L_Pipe : public ACE_Service_Object, public ACE_LSOCK
 public:
   Handle_L_Pipe ();
   ~Handle_L_Pipe ();
-
   Handle_L_Pipe (Handle_L_Pipe const &) = delete;
   Handle_L_Pipe (Handle_L_Pipe &&) = delete;
   Handle_L_Pipe &operator= (Handle_L_Pipe const &) = delete;

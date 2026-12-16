@@ -51,7 +51,6 @@ public:
 
   /// destructor...
   virtual ~TAO_CEC_SupplierControl () = default;
-
   TAO_CEC_SupplierControl (TAO_CEC_SupplierControl const &) = delete;
   TAO_CEC_SupplierControl (TAO_CEC_SupplierControl &&) = delete;
   TAO_CEC_SupplierControl &operator= (TAO_CEC_SupplierControl const &) = delete;

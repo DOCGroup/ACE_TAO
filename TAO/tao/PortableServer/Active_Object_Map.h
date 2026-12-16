@@ -48,7 +48,6 @@ public:
     TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters const &creation_parameters);
 
   ~TAO_Active_Object_Map ();
-
   TAO_Active_Object_Map (TAO_Active_Object_Map const &) = delete;
   TAO_Active_Object_Map &operator= (TAO_Active_Object_Map const &) = delete;
   TAO_Active_Object_Map (TAO_Active_Object_Map &&) = delete;

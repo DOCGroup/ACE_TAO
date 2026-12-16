@@ -24,7 +24,6 @@ public:
   DSI_Simple_Server (CORBA::ORB_ptr orb,
                      CORBA::Object_ptr target,
                      PortableServer::POA_ptr poa);
-
   DSI_Simple_Server (DSI_Simple_Server const &) = delete;
   DSI_Simple_Server (DSI_Simple_Server &&) = delete;
   DSI_Simple_Server &operator= (DSI_Simple_Server const &) = delete;

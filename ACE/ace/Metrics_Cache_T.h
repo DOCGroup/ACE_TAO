@@ -119,7 +119,6 @@ public:
                      ALLOCATOR * allocatorPtr = (ALLOCATOR*)ALLOCATOR::instance());
 
   ~ACE_Metrics_Cache () = default;
-
   ACE_Metrics_Cache (ACE_Metrics_Cache &&) = delete;
   ACE_Metrics_Cache &operator= (ACE_Metrics_Cache &&) = delete;
 

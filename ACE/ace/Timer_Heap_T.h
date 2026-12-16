@@ -121,7 +121,6 @@ public:
 
   /// Destructor.
   ~ACE_Timer_Heap_T () override;
-
   ACE_Timer_Heap_T (ACE_Timer_Heap_T const &) = delete;
   ACE_Timer_Heap_T (ACE_Timer_Heap_T &&) = delete;
   ACE_Timer_Heap_T &operator= (ACE_Timer_Heap_T const &) = delete;

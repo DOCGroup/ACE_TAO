@@ -43,7 +43,6 @@ namespace TAO
 
       /// Destructor
       ~Current_Impl () override;
-
       Current_Impl (Current_Impl &&) = delete;
       Current_Impl &operator= (Current_Impl &&) = delete;
 

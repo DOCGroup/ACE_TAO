@@ -35,7 +35,6 @@ public:
     // Constructor & destructor
     Thermometer_impl(CCS::AssetType anum);
     ~Thermometer_impl() override;
-
     Thermometer_impl (Thermometer_impl&&) = delete;
     Thermometer_impl& operator= (Thermometer_impl&&) = delete;
 
@@ -65,7 +64,6 @@ public:
     // Constructor and destructor
     Thermostat_impl(CCS::AssetType anum);
     ~Thermostat_impl() override;
-
     Thermostat_impl (Thermostat_impl&&) = delete;
     Thermostat_impl& operator= (Thermostat_impl&&) = delete;
 
@@ -104,7 +102,6 @@ public:
         char const *            asset_file
     );
     ~Controller_impl() override;
-
     Controller_impl (Controller_impl&&) = delete;
     Controller_impl& operator= (Controller_impl&&) = delete;
 
@@ -166,7 +163,6 @@ class DeviceLocator_impl :
     public virtual PortableServer::ServantLocator {
 public:
     DeviceLocator_impl(Controller_impl * ctrl);
-
     DeviceLocator_impl (DeviceLocator_impl&&) = delete;
     DeviceLocator_impl& operator= (DeviceLocator_impl&&) = delete;
 

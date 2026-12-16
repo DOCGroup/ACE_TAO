@@ -35,7 +35,6 @@ public:
   TAO_FT_ServerService_Activate ();
 
   ~TAO_FT_ServerService_Activate () override;
-
   TAO_FT_ServerService_Activate (TAO_FT_ServerService_Activate const&) = delete;
   TAO_FT_ServerService_Activate& operator= (TAO_FT_ServerService_Activate const&) = delete;
   TAO_FT_ServerService_Activate (TAO_FT_ServerService_Activate&&) = delete;

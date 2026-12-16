@@ -13,7 +13,6 @@ public:
 
   //Destructor
   virtual ~MessengerServer ();
-
   MessengerServer (MessengerServer const &) = delete;
   MessengerServer (MessengerServer &&) = delete;
   MessengerServer &operator= (MessengerServer const &) = delete;
@@ -54,7 +53,6 @@ public:
       : orb_(CORBA::ORB::_duplicate(orb))
       {
       }
-
     ConsoleMonitor (ConsoleMonitor const &) = delete;
     ConsoleMonitor (ConsoleMonitor &&) = delete;
     ConsoleMonitor &operator= (ConsoleMonitor const &) = delete;

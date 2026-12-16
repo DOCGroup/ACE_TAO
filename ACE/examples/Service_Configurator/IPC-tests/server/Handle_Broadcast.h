@@ -21,7 +21,6 @@ class ACE_Svc_Export Handle_Broadcast : public ACE_Service_Object, public ACE_SO
 public:
   Handle_Broadcast ();
   ~Handle_Broadcast ();
-
   Handle_Broadcast (Handle_Broadcast const &) = delete;
   Handle_Broadcast (Handle_Broadcast &&) = delete;
   Handle_Broadcast &operator= (Handle_Broadcast const &) = delete;

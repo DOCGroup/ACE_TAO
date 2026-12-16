@@ -31,7 +31,6 @@ public:
   Server ();
 
   ~Server () = default;
-
   Server (Server const &) = delete;
   Server &operator= (Server const &) = delete;
   Server (Server &&) = delete;
@@ -102,7 +101,6 @@ public:
   Client ();
 
   ~Client ();
-
   Client (Client const &) = delete;
   Client &operator= (Client const &) = delete;
   Client (Client &&) = delete;

@@ -16,7 +16,6 @@ public:
 
   //Destructor
   virtual ~Country_i ();
-
   Country_i (Country_i const &) = delete;
   Country_i (Country_i &&) = delete;
   Country_i &operator= (Country_i const &) = delete;

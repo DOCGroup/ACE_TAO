@@ -39,7 +39,6 @@ namespace ACE
     {
     public:
       Auto_Update_Starter ();
-
       Auto_Update_Starter (Auto_Update_Starter const &) = delete;
       Auto_Update_Starter (Auto_Update_Starter &&) = delete;
       Auto_Update_Starter &operator= (Auto_Update_Starter const &) = delete;

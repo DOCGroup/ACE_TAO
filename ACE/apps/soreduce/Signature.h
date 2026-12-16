@@ -31,7 +31,6 @@ public:
   };
 
   Signature (ACE_CString const &);
-
   Signature (Signature const &) = delete;
   Signature (Signature &&) = delete;
   Signature &operator= (Signature const &) = delete;

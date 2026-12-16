@@ -59,7 +59,6 @@ public:
 
   /// Destructor
   ~TAO_Notify_EventChannelFactory () override;
-
   TAO_Notify_EventChannelFactory (TAO_Notify_EventChannelFactory const &) = delete;
   TAO_Notify_EventChannelFactory (TAO_Notify_EventChannelFactory &&) = delete;
   TAO_Notify_EventChannelFactory &operator= (TAO_Notify_EventChannelFactory const &) = delete;

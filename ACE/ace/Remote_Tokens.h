@@ -271,7 +271,6 @@ public:
   // Necessary to make some compilers work...
   ACE_TSS_Connection ();
   ~ACE_TSS_Connection ();
-
   ACE_TSS_Connection (ACE_TSS_Connection &&) = delete;
   ACE_TSS_Connection &operator= (ACE_TSS_Connection &&) = delete;
 

@@ -44,7 +44,6 @@ private:
   {
   public:
     ORBTask ();
-
     ORBTask (ORBTask const&) = delete;
     ORBTask (ORBTask&&) = delete;
     ORBTask& operator= (ORBTask const&) = delete;

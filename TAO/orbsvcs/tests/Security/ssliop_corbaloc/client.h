@@ -61,7 +61,6 @@ public:
   /// Constructor.  Takes in an orb pointer and number of threads to spawn.
   MT_Test (CORBA::ORB_ptr orb,
            int size = 10);
-
   MT_Test (MT_Test const &) = delete;
   MT_Test (MT_Test &&) = delete;
   MT_Test &operator= (MT_Test const &) = delete;
@@ -294,7 +293,6 @@ public:
 
   /// Destructor.
   ~CosNaming_Client ();
-
   CosNaming_Client (CosNaming_Client const &) = delete;
   CosNaming_Client (CosNaming_Client &&) = delete;
   CosNaming_Client &operator= (CosNaming_Client const &) = delete;

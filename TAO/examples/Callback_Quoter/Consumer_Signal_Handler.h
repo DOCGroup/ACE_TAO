@@ -27,7 +27,6 @@ public:
   /// The consumer_handler reference will be used to access the servant
   /// methods.
   Consumer_Signal_Handler (Consumer_Handler *consumer_handler);
-
   Consumer_Signal_Handler (Consumer_Signal_Handler const &) = delete;
   Consumer_Signal_Handler &operator= (Consumer_Signal_Handler const &) = delete;
   Consumer_Signal_Handler (Consumer_Signal_Handler &&) = delete;

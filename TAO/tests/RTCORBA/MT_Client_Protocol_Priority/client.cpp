@@ -19,7 +19,6 @@ public:
                  Test_ptr server,
                  CORBA::ULong protocol_type,
                  ACE_Barrier *barrier);
-
   Worker_Thread (Worker_Thread const &) = delete;
   Worker_Thread (Worker_Thread &&) = delete;
   Worker_Thread &operator= (Worker_Thread const &) = delete;
@@ -142,7 +141,6 @@ class Task : public ACE_Task_Base
 public:
   Task (ACE_Thread_Manager &thread_manager,
         CORBA::ORB_ptr orb);
-
   Task (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;

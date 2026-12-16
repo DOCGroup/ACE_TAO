@@ -79,7 +79,6 @@ public:
 #endif /* ACE_HAS_WCHAR */
 
   ~ACE_Auto_Event () override = default;
-
   ACE_Auto_Event (ACE_Auto_Event const &) = delete;
   ACE_Auto_Event (ACE_Auto_Event &&) = delete;
   ACE_Auto_Event &operator= (ACE_Auto_Event const &) = delete;

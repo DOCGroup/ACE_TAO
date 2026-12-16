@@ -37,7 +37,6 @@ public:
   TAO_ORB_Core_TSS_Resources ();
 
   ~TAO_ORB_Core_TSS_Resources ();
-
   TAO_ORB_Core_TSS_Resources (TAO_ORB_Core_TSS_Resources &&) = delete;
   TAO_ORB_Core_TSS_Resources &operator= (TAO_ORB_Core_TSS_Resources &&) = delete;
 

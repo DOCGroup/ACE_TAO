@@ -16,7 +16,6 @@ class ServantActivator :
 {
 public:
   ServantActivator (CORBA::ORB_ptr orb);
-
   ServantActivator (ServantActivator const &) = delete;
   ServantActivator &operator= (ServantActivator const &) = delete;
   ServantActivator (ServantActivator &&) = delete;

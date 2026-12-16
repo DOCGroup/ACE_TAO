@@ -55,7 +55,6 @@ namespace ACE
                          );
 
               ~Session_T () override;
-
               Session_T (Session_T const&) = delete;
               Session_T& operator= (Session_T const&) = delete;
               Session_T (Session_T&&) = delete;

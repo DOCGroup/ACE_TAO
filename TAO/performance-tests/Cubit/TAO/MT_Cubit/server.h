@@ -55,7 +55,6 @@ class Server
 public:
   /// Default constructor.
   Server ();
-
   Server (Server const &) = delete;
   Server (Server &&) = delete;
   Server &operator= (Server const &) = delete;

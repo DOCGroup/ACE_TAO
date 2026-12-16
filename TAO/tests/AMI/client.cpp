@@ -164,7 +164,6 @@ public:
   ~Handler () override
   {
   };
-
   Handler (Handler const &) = delete;
   Handler &operator= (Handler const &) = delete;
   Handler (Handler &&) = delete;

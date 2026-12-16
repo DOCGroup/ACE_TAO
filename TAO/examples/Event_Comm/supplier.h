@@ -20,7 +20,6 @@ public:
 
   /// Destructor.
   ~Supplier () override = default;
-
   Supplier (Supplier const &) = delete;
   Supplier &operator= (Supplier const &) = delete;
   Supplier (Supplier &&) = delete;

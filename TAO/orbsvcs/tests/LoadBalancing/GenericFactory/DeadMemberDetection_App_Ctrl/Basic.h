@@ -24,7 +24,6 @@ public:
          CORBA::ORB_ptr orb,
          char const* loc,
          int server_id);
-
   Basic (Basic const &) = delete;
   Basic &operator= (Basic const &) = delete;
   Basic (Basic &&) = delete;

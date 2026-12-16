@@ -19,7 +19,6 @@ class JAWS_Export JAWS_Options
 {
 public:
   JAWS_Options ();
-
   JAWS_Options (JAWS_Options const &) = delete;
   JAWS_Options (JAWS_Options &&) = delete;
   JAWS_Options &operator= (JAWS_Options const &) = delete;

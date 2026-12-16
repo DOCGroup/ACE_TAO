@@ -19,7 +19,6 @@ class Timer_imp
 
   /// Destructor
   virtual ~Timer_imp ();
-
   Timer_imp (Timer_imp const &) = delete;
   Timer_imp &operator= (Timer_imp const &) = delete;
   Timer_imp (Timer_imp &&) = delete;

@@ -19,7 +19,6 @@ class Sleeper : public ACE_Event_Handler
 {
 public:
   Sleeper(CORBA::ORB_ptr orb);
-
   Sleeper (Sleeper const &) = delete;
   Sleeper (Sleeper &&) = delete;
   Sleeper &operator= (Sleeper const &) = delete;

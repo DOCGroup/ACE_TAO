@@ -108,7 +108,6 @@ class My_HTTP_RequestHandler
   public:
     My_HTTP_RequestHandler () : in_length_ (0), read_length_ (0) {}
     ~My_HTTP_RequestHandler () override {}
-
     My_HTTP_RequestHandler (My_HTTP_RequestHandler const &) = delete;
     My_HTTP_RequestHandler (My_HTTP_RequestHandler &&) = delete;
     My_HTTP_RequestHandler &operator= (My_HTTP_RequestHandler const &) = delete;

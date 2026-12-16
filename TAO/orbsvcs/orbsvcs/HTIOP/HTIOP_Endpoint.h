@@ -58,7 +58,6 @@ namespace TAO
                 char const *htid);
 
       ~Endpoint () override;
-
       Endpoint (Endpoint const&) = delete;
       Endpoint (Endpoint&&) = delete;
       Endpoint& operator= (Endpoint const&) = delete;

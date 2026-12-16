@@ -22,7 +22,6 @@ public:
 
   // destructor.
   ~QoS_Util ();
-
   QoS_Util (QoS_Util const &) = delete;
   QoS_Util (QoS_Util &&) = delete;
   QoS_Util &operator= (QoS_Util const &) = delete;

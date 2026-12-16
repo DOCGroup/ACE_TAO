@@ -41,7 +41,6 @@ namespace ACE
               BasicAuthentication(Request const& request);
 
               virtual ~BasicAuthentication();
-
               BasicAuthentication (BasicAuthentication &&) = delete;
               BasicAuthentication &operator= (BasicAuthentication &&) = delete;
 

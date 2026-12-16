@@ -26,7 +26,6 @@ public:
 
   /// Destructor.
   ~Widget_Impl () override;
-
   Widget_Impl (Widget_Impl const &) = delete;
   Widget_Impl (Widget_Impl &&) = delete;
   Widget_Impl &operator= (Widget_Impl const &) = delete;

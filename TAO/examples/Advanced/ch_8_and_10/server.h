@@ -31,7 +31,6 @@ public:
     // Constructor and destructor
     Thermometer_impl(CCS::AssetType anum, char const * location);
     ~Thermometer_impl() override;
-
     Thermometer_impl (Thermometer_impl&&) = delete;
     Thermometer_impl& operator= (Thermometer_impl&&) = delete;
 
@@ -75,7 +74,6 @@ private:
 
     // Copy and assignment not supported
     Thermostat_impl(Thermostat_impl const &);
-
     Thermostat_impl (Thermostat_impl&&) = delete;
     Thermostat_impl& operator= (Thermostat_impl&&) = delete;
     void operator=(Thermostat_impl const &);
@@ -92,7 +90,6 @@ public:
     // Constructor and destructor
     Controller_impl() {}
     ~Controller_impl() override {}
-
     Controller_impl (Controller_impl&&) = delete;
     Controller_impl& operator= (Controller_impl&&) = delete;
 

@@ -137,7 +137,6 @@ namespace Kokyu
     int shutdown ();
 
     virtual ~DSRT_Dispatcher_Impl ();
-
     DSRT_Dispatcher_Impl (DSRT_Dispatcher_Impl const &) = delete;
     DSRT_Dispatcher_Impl (DSRT_Dispatcher_Impl &&) = delete;
     DSRT_Dispatcher_Impl &operator= (DSRT_Dispatcher_Impl const &) = delete;

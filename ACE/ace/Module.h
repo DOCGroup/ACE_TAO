@@ -86,7 +86,6 @@ public:
               ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *reader = nullptr,
               void *args = nullptr,
               int flags = M_DELETE);
-
   ACE_Module (ACE_Module const &) = delete;
   ACE_Module (ACE_Module &&) = delete;
   ACE_Module &operator= (ACE_Module const &) = delete;

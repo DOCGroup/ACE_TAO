@@ -65,7 +65,6 @@ namespace CORBA
   public:
     Context () = default;
     ~Context () = default;
-
     Context (Context const &) = delete;
     Context &operator= (Context const &) = delete;
     Context (Context &&) = delete;

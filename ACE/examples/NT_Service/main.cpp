@@ -25,7 +25,6 @@ class Process
 public:
   Process ();
   ~Process ();
-
   Process (Process const &) = delete;
   Process (Process &&) = delete;
   Process &operator= (Process const &) = delete;

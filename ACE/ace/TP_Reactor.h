@@ -184,7 +184,6 @@ public:
                   ACE_Timer_Queue *tq = nullptr,
                   bool mask_signals = true,
                   int s_queue = ACE_Select_Reactor_Token::FIFO);
-
   ACE_TP_Reactor (ACE_TP_Reactor &&) = delete;
   ACE_TP_Reactor &operator= (ACE_TP_Reactor &&) = delete;
 

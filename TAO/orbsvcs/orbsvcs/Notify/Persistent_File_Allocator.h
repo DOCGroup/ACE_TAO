@@ -122,7 +122,6 @@ class TAO_Notify_Serv_Export Persistent_File_Allocator
 public:
   Persistent_File_Allocator();
   ~Persistent_File_Allocator();
-
   Persistent_File_Allocator (Persistent_File_Allocator const&) = delete;
   Persistent_File_Allocator (Persistent_File_Allocator&&) = delete;
   Persistent_File_Allocator& operator= (Persistent_File_Allocator const&) = delete;

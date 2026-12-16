@@ -48,7 +48,6 @@ public:
 private:
   void operator= (TAO_Fault_Tolerance_Service const &);
   TAO_Fault_Tolerance_Service (TAO_Fault_Tolerance_Service const &);
-
   TAO_Fault_Tolerance_Service (TAO_Fault_Tolerance_Service &&) = delete;
   TAO_Fault_Tolerance_Service &operator= (TAO_Fault_Tolerance_Service &&) = delete;
 

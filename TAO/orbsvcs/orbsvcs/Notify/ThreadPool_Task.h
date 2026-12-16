@@ -44,7 +44,6 @@ public:
 
   /// Destructor
   ~TAO_Notify_ThreadPool_Task () override;
-
   TAO_Notify_ThreadPool_Task (TAO_Notify_ThreadPool_Task const &) = delete;
   TAO_Notify_ThreadPool_Task (TAO_Notify_ThreadPool_Task &&) = delete;
   TAO_Notify_ThreadPool_Task &operator= (TAO_Notify_ThreadPool_Task const &) = delete;

@@ -98,7 +98,6 @@ namespace ACE_TMCast
 
       // cerr << "Scheduler is down." << endl;
     }
-
     Scheduler (Scheduler const&) = delete;
     Scheduler (Scheduler&&) = delete;
     Scheduler& operator= (Scheduler const&) = delete;

@@ -99,7 +99,6 @@ public:
   virtual void reset_stats();
 
   virtual ~ACE_Compressor () = default;
-
   ACE_Compressor (ACE_Compressor &&) = delete;
   ACE_Compressor &operator= (ACE_Compressor &&) = delete;
 

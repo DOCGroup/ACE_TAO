@@ -24,7 +24,6 @@ public:
     char const* subject,
     char const* txt
     );
-
   MessageImpl (MessageImpl const &) = delete;
   MessageImpl (MessageImpl &&) = delete;
   MessageImpl &operator= (MessageImpl const &) = delete;

@@ -29,7 +29,6 @@ class ServantActivator_i :
 public:
   /// Initialization.
   ServantActivator_i (CORBA::ORB_ptr orb);
-
   ServantActivator_i (ServantActivator_i const &) = delete;
   ServantActivator_i &operator= (ServantActivator_i const &) = delete;
   ServantActivator_i (ServantActivator_i &&) = delete;

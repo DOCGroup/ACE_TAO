@@ -17,7 +17,6 @@ class CSD_PT_TestInf_Export ClientTask : public ACE_Task_Base
 public:
   ClientTask();
   virtual ~ClientTask();
-
   ClientTask (ClientTask const &) = delete;
   ClientTask (ClientTask &&) = delete;
   ClientTask &operator= (ClientTask const &) = delete;

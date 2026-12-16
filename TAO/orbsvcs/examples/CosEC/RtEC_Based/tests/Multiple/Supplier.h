@@ -21,7 +21,6 @@ public:
   // = Initializatiopn and termination methods.
   /// Constructor.
   Supplier ();
-
   Supplier (Supplier const &) = delete;
   Supplier (Supplier &&) = delete;
   Supplier &operator= (Supplier const &) = delete;

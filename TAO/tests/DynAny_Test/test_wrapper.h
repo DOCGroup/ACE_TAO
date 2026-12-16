@@ -17,7 +17,6 @@ public:
   Test_Wrapper (T *);
 
   ~Test_Wrapper ();
-
   Test_Wrapper (Test_Wrapper const&) = delete;
   Test_Wrapper (Test_Wrapper&&) = delete;
   Test_Wrapper& operator= (Test_Wrapper const&) = delete;

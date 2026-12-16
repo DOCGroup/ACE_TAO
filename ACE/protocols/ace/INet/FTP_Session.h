@@ -46,7 +46,6 @@ namespace ACE
               Session_T (ACE_Time_Value const& timeout);
 
               virtual ~Session_T ();
-
               Session_T (Session_T const&) = delete;
               Session_T& operator= (Session_T const&) = delete;
               Session_T (Session_T&&) = delete;

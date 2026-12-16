@@ -19,7 +19,6 @@ class OLT_Export Loader : public TAO_Object_Loader
 public:
   /// ctor
   Loader ();
-
   Loader (Loader const &) = delete;
   Loader (Loader &&) = delete;
   Loader & operator= (Loader const &) = delete;

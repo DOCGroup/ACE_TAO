@@ -32,7 +32,6 @@ class Worker : public ACE_Task_Base
 public:
   /// ctor
   Worker ();
-
   Worker (Worker const&) = delete;
   Worker (Worker&&) = delete;
   Worker& operator= (Worker const&) = delete;
@@ -58,7 +57,6 @@ class Throughput_StructuredPushConsumer
 public:
   /// Constructor.
   Throughput_StructuredPushConsumer (Notify_Throughput *test_client);
-
   Throughput_StructuredPushConsumer (Throughput_StructuredPushConsumer const&) = delete;
   Throughput_StructuredPushConsumer (Throughput_StructuredPushConsumer&&) = delete;
   Throughput_StructuredPushConsumer& operator= (Throughput_StructuredPushConsumer const&) = delete;
@@ -101,7 +99,6 @@ public:
 
   /// Destructor.
   ~Throughput_StructuredPushSupplier () override;
-
   Throughput_StructuredPushSupplier (Throughput_StructuredPushSupplier const&) = delete;
   Throughput_StructuredPushSupplier (Throughput_StructuredPushSupplier&&) = delete;
   Throughput_StructuredPushSupplier& operator= (Throughput_StructuredPushSupplier const&) = delete;
@@ -137,7 +134,6 @@ public:
   /// @{
   Notify_Throughput ();
   ~Notify_Throughput () override;
-
   Notify_Throughput (Notify_Throughput const&) = delete;
   Notify_Throughput (Notify_Throughput&&) = delete;
   Notify_Throughput& operator= (Notify_Throughput const&) = delete;

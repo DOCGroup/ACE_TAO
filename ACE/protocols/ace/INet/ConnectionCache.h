@@ -184,7 +184,6 @@ namespace ACE
               ConnectionCache(size_t size = ACE_DEFAULT_MAP_SIZE);
 
               ~ConnectionCache ();
-
               ConnectionCache (ConnectionCache const&) = delete;
               ConnectionCache& operator = (ConnectionCache const&) = delete;
               ConnectionCache (ConnectionCache&&) = delete;

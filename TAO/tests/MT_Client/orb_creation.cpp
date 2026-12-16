@@ -46,7 +46,6 @@ class Client : public ACE_Task_Base
 public:
   Client (int niterations,
           const char* ior);
-
   Client (Client const &) = delete;
   Client (Client &&) = delete;
   Client &operator= (Client const &) = delete;

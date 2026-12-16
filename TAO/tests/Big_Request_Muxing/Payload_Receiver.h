@@ -11,7 +11,6 @@ class Payload_Receiver
 {
 public:
   Payload_Receiver ();
-
   Payload_Receiver (Payload_Receiver const &) = delete;
   Payload_Receiver &operator= (Payload_Receiver const &) = delete;
   Payload_Receiver (Payload_Receiver &&) = delete;

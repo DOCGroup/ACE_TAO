@@ -33,7 +33,6 @@ public:
 
   /// Destructor
   ~UDP_i () override;
-
   UDP_i (UDP_i const &) = delete;
   UDP_i (UDP_i &&) = delete;
   UDP_i &operator= (UDP_i const &) = delete;

@@ -26,7 +26,6 @@ public:
                  HTTP_Request &request);
   HTTP_Response (HTTP_Request &request, JAWS_IO &io);
   ~HTTP_Response ();
-
   HTTP_Response (HTTP_Response const &) = delete;
   HTTP_Response (HTTP_Response &&) = delete;
   HTTP_Response &operator= (HTTP_Response const &) = delete;

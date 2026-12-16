@@ -11,7 +11,6 @@ public:
 
   //Destructor
   ~MessengerHandler () override;
-
   MessengerHandler (MessengerHandler const &) = delete;
   MessengerHandler (MessengerHandler &&) = delete;
   MessengerHandler &operator= (MessengerHandler const &) = delete;

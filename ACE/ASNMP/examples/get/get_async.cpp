@@ -41,7 +41,6 @@ public:
 
 private:
   getapp(getapp const&);
-
   getapp (getapp &&) = delete;
   getapp &operator= (getapp const &) = delete;
   getapp &operator= (getapp &&) = delete;

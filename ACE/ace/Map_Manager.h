@@ -159,7 +159,6 @@ public:
   /// Close down a ACE_Map_Manager and release dynamically allocated
   /// resources.
   ~ACE_Map_Manager ();
-
   ACE_Map_Manager (ACE_Map_Manager &&) = delete;
   ACE_Map_Manager &operator= (ACE_Map_Manager &&) = delete;
 

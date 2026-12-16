@@ -135,7 +135,6 @@ public:
   int open (SVC_HANDLER *,
             ACE_Thread_Manager * = nullptr);
   ~ACE_Singleton_Strategy () override;
-
   ACE_Singleton_Strategy (ACE_Singleton_Strategy const &) = delete;
   ACE_Singleton_Strategy &operator= (ACE_Singleton_Strategy const &) = delete;
   ACE_Singleton_Strategy (ACE_Singleton_Strategy &&) = delete;
@@ -801,7 +800,6 @@ public:
                                bool delete_lock = false);
 
   ~ACE_Cached_Connect_Strategy () override;
-
   ACE_Cached_Connect_Strategy (ACE_Cached_Connect_Strategy const &) = delete;
   ACE_Cached_Connect_Strategy &operator= (ACE_Cached_Connect_Strategy const &) = delete;
   ACE_Cached_Connect_Strategy (ACE_Cached_Connect_Strategy &&) = delete;

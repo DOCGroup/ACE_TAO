@@ -33,7 +33,6 @@ public:
 
   /// Destructor
   ~TAO_Notify_SequencePushSupplier () override;
-
   TAO_Notify_SequencePushSupplier (TAO_Notify_SequencePushSupplier const &) = delete;
   TAO_Notify_SequencePushSupplier (TAO_Notify_SequencePushSupplier &&) = delete;
   TAO_Notify_SequencePushSupplier &operator= (TAO_Notify_SequencePushSupplier const &) = delete;

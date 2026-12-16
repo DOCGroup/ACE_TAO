@@ -18,7 +18,6 @@ public:
 
   // No-op constructor (required by the <ACE_Connector>).
   Event_Transceiver ();
-
   Event_Transceiver (Event_Transceiver const &) = delete;
   Event_Transceiver (Event_Transceiver &&) = delete;
   Event_Transceiver &operator= (Event_Transceiver const &) = delete;

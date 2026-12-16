@@ -13,7 +13,6 @@ namespace
       ACE_DEBUG ((LM_DEBUG, "\n"));
       server_->shutdown ();
     }
-
     always (always const &) = delete;
     always (always &&) = delete;
     always & operator = (always const &) = delete;

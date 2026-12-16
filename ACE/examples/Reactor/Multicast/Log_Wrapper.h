@@ -18,7 +18,6 @@ class Log_Wrapper
 public:
   Log_Wrapper ();
   ~Log_Wrapper ();
-
   Log_Wrapper (Log_Wrapper const &) = delete;
   Log_Wrapper (Log_Wrapper &&) = delete;
   Log_Wrapper &operator= (Log_Wrapper const &) = delete;

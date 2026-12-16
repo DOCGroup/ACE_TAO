@@ -26,7 +26,6 @@ public:
 
   /// dtor
   ~Demux_Test_Server ();
-
   Demux_Test_Server (Demux_Test_Server const &) = delete;
   Demux_Test_Server &operator= (Demux_Test_Server const &) = delete;
   Demux_Test_Server (Demux_Test_Server &&) = delete;

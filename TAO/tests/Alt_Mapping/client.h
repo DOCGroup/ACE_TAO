@@ -34,7 +34,6 @@ public:
                      T *);
 
   ~Alt_Mapping_Client ();
-
   Alt_Mapping_Client (Alt_Mapping_Client const &) = delete;
   Alt_Mapping_Client (Alt_Mapping_Client &&) = delete;
   Alt_Mapping_Client &operator= (Alt_Mapping_Client const &) = delete;

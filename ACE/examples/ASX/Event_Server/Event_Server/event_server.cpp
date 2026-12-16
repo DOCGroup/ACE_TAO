@@ -33,7 +33,6 @@ class Event_Server : public ACE_Sig_Adapter
 {
 public:
   Event_Server ();
-
   Event_Server (Event_Server const &) = delete;
   Event_Server (Event_Server &&) = delete;
   Event_Server &operator= (Event_Server const &) = delete;

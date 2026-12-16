@@ -40,7 +40,6 @@ public:
 
   /// Virtual destruction
   ~IBM1047_ISO8859 () override;
-
   IBM1047_ISO8859 (IBM1047_ISO8859 const &) = delete;
   IBM1047_ISO8859 (IBM1047_ISO8859 &&) = delete;
   IBM1047_ISO8859 &operator= (IBM1047_ISO8859 const &) = delete;

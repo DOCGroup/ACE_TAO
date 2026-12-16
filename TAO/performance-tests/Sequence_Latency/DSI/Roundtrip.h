@@ -18,7 +18,6 @@ class Roundtrip
 public:
   /// Constructor
   Roundtrip (CORBA::ORB_ptr orb);
-
   Roundtrip (Roundtrip const &) = delete;
   Roundtrip (Roundtrip &&) = delete;
   Roundtrip &operator= (Roundtrip const &) = delete;

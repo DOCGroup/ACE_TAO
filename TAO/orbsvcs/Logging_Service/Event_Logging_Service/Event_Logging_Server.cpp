@@ -10,7 +10,6 @@ class Logging_Svc_Shutdown
 {
 public:
   Logging_Svc_Shutdown (Event_Logging_Service& svc);
-
   Logging_Svc_Shutdown (Logging_Svc_Shutdown const &) = delete;
   Logging_Svc_Shutdown (Logging_Svc_Shutdown &&) = delete;
   Logging_Svc_Shutdown &operator= (Logging_Svc_Shutdown const &) = delete;

@@ -19,7 +19,6 @@ class mock_transport
 {
 public:
   mock_transport () : id_(0), is_connected_(false), cache_map_entry_(0), purging_order_ (0), purged_count_ (0) {}
-
   mock_transport (mock_transport const &) = delete;
   mock_transport (mock_transport &&) = delete;
   mock_transport &operator= (mock_transport const &) = delete;

@@ -49,7 +49,6 @@ namespace Test
     /// Constructor.
     Client_Request_Interceptor (char const *orb_id,
                                 TEST test);
-
     Client_Request_Interceptor (Client_Request_Interceptor const &) = delete;
     Client_Request_Interceptor (Client_Request_Interceptor &&) = delete;
     Client_Request_Interceptor &operator= (Client_Request_Interceptor const &) = delete;

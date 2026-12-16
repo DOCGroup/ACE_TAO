@@ -16,7 +16,6 @@ class ORT_test_i : public virtual POA_ObjectReferenceTemplate::ORT_test
 {
 public:
   ORT_test_i (CORBA::ORB_ptr orb);
-
   ORT_test_i (ORT_test_i const &) = delete;
   ORT_test_i &operator= (ORT_test_i const &) = delete;
   ORT_test_i (ORT_test_i &&) = delete;

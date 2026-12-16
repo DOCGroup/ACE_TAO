@@ -17,7 +17,6 @@ public:
   Server_Task (CORBA::ORB_ptr orb,
                Sender const *ptr,
                ACE_Thread_Manager *thr_mgr);
-
   Server_Task (Server_Task const &) = delete;
   Server_Task (Server_Task &&) = delete;
   Server_Task &operator= (Server_Task const &) = delete;

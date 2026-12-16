@@ -17,7 +17,6 @@ class BS_Client : public Binary_Search
 {
 public:
   BS_Client ();
-
   BS_Client (BS_Client const &) = delete;
   BS_Client &operator= (BS_Client const &) = delete;
   BS_Client (BS_Client &&) = delete;

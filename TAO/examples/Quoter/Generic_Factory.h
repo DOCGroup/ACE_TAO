@@ -28,7 +28,6 @@ public:
   Quoter_Generic_Factory_Server ();
 
   ~Quoter_Generic_Factory_Server ();
-
   Quoter_Generic_Factory_Server (Quoter_Generic_Factory_Server const &) = delete;
   Quoter_Generic_Factory_Server &operator= (Quoter_Generic_Factory_Server const &) = delete;
   Quoter_Generic_Factory_Server (Quoter_Generic_Factory_Server &&) = delete;

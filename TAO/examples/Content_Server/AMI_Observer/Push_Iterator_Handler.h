@@ -37,7 +37,6 @@ public:
   /// Constructor that creates a content iterator corresponding to the
   /// name of the file being retrieved from the web server.
   Push_Iterator_Handler ();
-
   Push_Iterator_Handler (Push_Iterator_Handler const&) = delete;
   Push_Iterator_Handler (Push_Iterator_Handler&&) = delete;
   Push_Iterator_Handler& operator= (Push_Iterator_Handler const&) = delete;

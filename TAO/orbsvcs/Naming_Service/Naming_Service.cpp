@@ -113,7 +113,6 @@ public:
     : orb_(CORBA::ORB::_duplicate (o)),
       time_(t)
   {}
-
   ORB_Runner (ORB_Runner const &) = delete;
   ORB_Runner (ORB_Runner &&) = delete;
   ORB_Runner &operator= (ORB_Runner const &) = delete;

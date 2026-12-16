@@ -39,7 +39,6 @@ public:
   Event_Supplier (int argc, ACE_TCHAR** argv);
 
   ~Event_Supplier ();
-
   Event_Supplier (Event_Supplier const &) = delete;
   Event_Supplier (Event_Supplier &&) = delete;
   Event_Supplier &operator= (Event_Supplier const &) = delete;

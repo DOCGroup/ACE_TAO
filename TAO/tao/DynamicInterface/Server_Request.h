@@ -54,7 +54,6 @@ namespace CORBA
     ServerRequest (TAO_ServerRequest &orb_server_request);
 
     ~ServerRequest ();
-
     ServerRequest (ServerRequest const &) = delete;
     ServerRequest &operator= (ServerRequest const &) = delete;
     ServerRequest (ServerRequest &&) = delete;

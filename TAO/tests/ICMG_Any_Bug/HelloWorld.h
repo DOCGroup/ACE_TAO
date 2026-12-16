@@ -11,7 +11,6 @@ class HelloWorld
 {
 public:
   HelloWorld ();
-
   HelloWorld (HelloWorld const &) = delete;
   HelloWorld (HelloWorld &&) = delete;
   HelloWorld &operator= (HelloWorld const &) = delete;

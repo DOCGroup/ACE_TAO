@@ -12,7 +12,6 @@ public:
                       CORBA::Boolean verbose);
 
   ~TAO_Offer_Exporter ();
-
   TAO_Offer_Exporter (TAO_Offer_Exporter const &) = delete;
   TAO_Offer_Exporter &operator= (TAO_Offer_Exporter const &) = delete;
   TAO_Offer_Exporter (TAO_Offer_Exporter &&) = delete;

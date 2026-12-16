@@ -16,7 +16,6 @@ class Svc_Handler : public ACE_Svc_Handler <PEER_STREAM, ACE_NULL_SYNCH>
 {
 public:
   Svc_Handler (ACE_Reactor *r);
-
   Svc_Handler (Svc_Handler const &) = delete;
   Svc_Handler (Svc_Handler &&) = delete;
   Svc_Handler &operator= (Svc_Handler const &) = delete;
@@ -49,7 +48,6 @@ public:
   // Constructor.
 
   ~IPC_Server () override;
-
   IPC_Server (IPC_Server const &) = delete;
   IPC_Server (IPC_Server &&) = delete;
   IPC_Server &operator= (IPC_Server const &) = delete;

@@ -9,7 +9,6 @@ class AMI_Manager
 {
 public:
   AMI_Manager (CORBA::ORB_ptr orb);
-
   AMI_Manager (AMI_Manager const &) = delete;
   AMI_Manager (AMI_Manager &&) = delete;
   AMI_Manager &operator= (AMI_Manager const &) = delete;
@@ -34,7 +33,6 @@ public:
           Test::Controller_ptr controller,
           CORBA::Long milliseconds,
           CORBA::ORB_ptr orb);
-
   Worker (Worker const &) = delete;
   Worker (Worker &&) = delete;
   Worker &operator= (Worker const &) = delete;
@@ -60,7 +58,6 @@ class Controller_Handler
 public:
   Controller_Handler (TAO_SYNCH_MUTEX *mutex,
                       int *pending_replies);
-
   Controller_Handler (Controller_Handler const &) = delete;
   Controller_Handler (Controller_Handler &&) = delete;
   Controller_Handler &operator= (Controller_Handler const &) = delete;

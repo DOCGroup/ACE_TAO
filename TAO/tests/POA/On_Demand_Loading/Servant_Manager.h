@@ -43,7 +43,6 @@ public:
 
   /// Destruction.
    ~ServantManager_i ();
-
   ServantManager_i (ServantManager_i const &) = delete;
   ServantManager_i &operator= (ServantManager_i const &) = delete;
   ServantManager_i (ServantManager_i &&) = delete;

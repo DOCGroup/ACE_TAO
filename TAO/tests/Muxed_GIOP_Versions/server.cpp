@@ -65,7 +65,6 @@ class Worker : public ACE_Task_Base
 public:
   /// ctor
   Worker (CORBA::ORB_ptr orb);
-
   Worker (Worker const &) = delete;
   Worker (Worker &&) = delete;
   Worker &operator= (Worker const &) = delete;
@@ -88,7 +87,6 @@ class SelfClient : public ACE_Task_Base
 {
 public:
   SelfClient (CORBA::ORB_ptr orb, Simple_Server_ptr server, int niterations);
-
   SelfClient (SelfClient const &) = delete;
   SelfClient (SelfClient &&) = delete;
   SelfClient &operator= (SelfClient const &) = delete;
