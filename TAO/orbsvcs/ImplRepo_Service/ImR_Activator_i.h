@@ -21,6 +21,7 @@
 #include <unordered_set>
 #if defined (ACE_WIN32)
 # include "ace/Task.h"
+# include <atomic>
 #endif /* ACE_WIN32 */
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -64,7 +65,7 @@ public:
   bool start ();
   void stop ();
 private:
-  bool stop_;
+  std::atomic<bool> stop_ {false};
   ACE_Process_Manager &procman_;
 };
 #endif /* ACE_WIN32 */

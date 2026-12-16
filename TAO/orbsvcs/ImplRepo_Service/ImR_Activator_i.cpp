@@ -28,16 +28,15 @@ Active_Pid_Setter::~Active_Pid_Setter()
   owner_.active_check_pid_ = ACE_INVALID_PID;
 }
 
-Watchdog::Watchdog(ACE_Process_Manager& procman) :
-  stop_(false),
-  procman_(procman)
+Watchdog::Watchdog (ACE_Process_Manager &procman)
+  : procman_ (procman)
 {
 }
 
 int
 Watchdog::svc()
 {
-  while (!this->stop_)
+  while (!this->stop_.load (std::memory_order_relaxed))
   {
     if (this->procman_.managed() > 0)
     {
@@ -59,7 +58,7 @@ Watchdog::start()
 void
 Watchdog::stop()
 {
-  this->stop_ = true;
+  this->stop_.store (true, std::memory_order_relaxed);
   this->wait();
 }
 #endif /* ACE_WIN32 */
