@@ -887,10 +887,21 @@ ACE_INET_Addr::set_port_number (u_short port_number,
     {
       return;
     }
+  // Resolver entries share a port. Advancing to the next entry reuses it.
+  ip46 const &first = this->inet_addrs_.front ();
+#if defined (ACE_HAS_IPV6)
+  u_short const cached_port = first.in4_.sin_family == AF_INET6 ? first.in6_.sin6_port : first.in4_.sin_port;
+#else
+  u_short const cached_port = first.in4_.sin_port;
+#endif
+  if (cached_port == port_number)
+    {
+      return;
+    }
   for (union ip46 &inet_addr : this->inet_addrs_)
     {
 #if defined (ACE_HAS_IPV6)
-      if (this->get_type () == AF_INET6)
+      if (inet_addr.in4_.sin_family == AF_INET6)
         {
           inet_addr.in6_.sin6_port = port_number;
         }

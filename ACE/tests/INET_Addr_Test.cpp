@@ -118,7 +118,7 @@ static bool test_multiple ()
   // Check the behavior when there are multiple addresses assigned to a name.
   // The NTP pool should always return multiples, though always different.
   ACE_INET_Addr ntp;
-  if (ntp.set (123, ACE_TEXT ("pool.ntp.org")) == -1)
+  if (ntp.set (123, ACE_TEXT ("pool.ntp.org"), 1, AF_INET) == -1)
     {
       // This is just a warning to prevent fails on lookups on hosts with no
       // DNS service. The real value of this test is to accurately get
@@ -126,11 +126,13 @@ static bool test_multiple ()
       ACE_ERROR ((LM_WARNING, ACE_TEXT ("%p\n"), ACE_TEXT ("pool.ntp.org")));
       return true;
     }
+  ntp.set_port_number (456);
   size_t count = 0;
   ACE_TCHAR addr_string[256];
   for (;;)
     {
       ++count;
+      ACE_TEST_ASSERT (ntp.get_port_number () == 456);
       ntp.addr_to_string (addr_string, std::size (addr_string));
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("IPv4 %B: %s\n"), count, addr_string));
 
@@ -160,10 +162,12 @@ static bool test_multiple ()
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("2.pool.ntp.org")));
       return false;
     }
+  ntp6.set_port_number (ACE_HTONS (789), 0);
   count = 0;
   do
     {
       ++count;      // If lookup succeeded, there's at least one
+      ACE_TEST_ASSERT (ntp6.get_port_number () == 789);
       ntp6.addr_to_string (addr_string, std::size (addr_string));
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("IPv6 %B: %s\n"), count, addr_string));
     }
