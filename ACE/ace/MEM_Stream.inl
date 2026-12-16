@@ -4,10 +4,7 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
-ACE_MEM_Stream::ACE_MEM_Stream ()
-{
-  // ACE_TRACE ("ACE_MEM_Stream::ACE_MEM_Stream");
-}
+ACE_MEM_Stream::ACE_MEM_Stream () = default;
 
 ACE_INLINE
 ACE_MEM_Stream::ACE_MEM_Stream (ACE_HANDLE h)
@@ -17,10 +14,7 @@ ACE_MEM_Stream::ACE_MEM_Stream (ACE_HANDLE h)
 }
 
 ACE_INLINE
-ACE_MEM_Stream::~ACE_MEM_Stream ()
-{
-  // ACE_TRACE ("ACE_MEM_Stream::~ACE_MEM_Stream");
-}
+ACE_MEM_Stream::~ACE_MEM_Stream () = default;
 
 ACE_INLINE int
 ACE_MEM_Stream::close_reader ()

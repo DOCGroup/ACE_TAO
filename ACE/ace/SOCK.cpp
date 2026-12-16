@@ -20,10 +20,7 @@ ACE_SOCK::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-ACE_SOCK::ACE_SOCK ()
-{
-  // ACE_TRACE ("ACE_SOCK::ACE_SOCK");
-}
+ACE_SOCK::ACE_SOCK () = default;
 
 // Returns information about the remote peer endpoint (if there is
 // one).
