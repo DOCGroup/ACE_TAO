@@ -30,9 +30,11 @@ public:
   /// Run the test
   int run (int argc, ACE_TCHAR* argv[]);
 
-  /// The skeleton methods.
+  /// @name CosEventComm::PushConsumer operations
+  /// @{
   void push (CORBA::Any const &event) override;
   void disconnect_push_consumer () override;
+  /// @}
 
 private:
   /// Keep track of the number of events received.

@@ -120,11 +120,11 @@ protected:
   <Receiver_StreamEndPoint,TAO_VDev,AV_Null_MediaCtrl> reactive_strategy_;
 
   /// Receiver MMDevice.
-  // Non-owning; ServantBase_var and the POA manage the servant reference.
+  /// Non-owning; ServantBase_var and the POA manage the servant reference.
   TAO_MMDevice *mmdevice_ {};
 
   /// Protocol object corresponding to the transport protocol selected.
-  // Non-owning pointer managed by the AVStreams framework.
+  /// Non-owning pointer managed by the AVStreams framework.
   TAO_AV_Protocol_Object *protocol_object_ {};
 
   /// Method to parse the command line arguments.

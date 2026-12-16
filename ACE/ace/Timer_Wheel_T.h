@@ -52,10 +52,10 @@ public:
   /// Positions the iterator at the next node in the Timer Queue
   void next () override;
 
-  /// Returns true when there are no more nodes in the sequence
+  /// @return true when the iterator has reached the end of the sequence.
   bool isdone () const override;
 
-  /// Returns the node at the current position in the sequence
+  /// @return The current timer node, or nullptr at the end of the sequence.
   ACE_Timer_Node_T<TYPE> *item () override;
 
 protected:
@@ -65,7 +65,7 @@ protected:
   /// Current position in the timing wheel
   u_int spoke_;
 
-  /// Pointer to the position in the the @c pos_th list
+  /// Pointer to the current node in the list indexed by @c pos_.
   ACE_Timer_Node_T<TYPE> *current_node_ {};
 private:
   void goto_next(u_int start_spoke);

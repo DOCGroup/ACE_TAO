@@ -21,12 +21,11 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 /**
- * Implements the Load_Balancer::Object_Group_Factory interface.
+ * @brief Implements the Load_Balancer::Object_Group_Factory IDL interface.
  *
- * This implementation uses two ACE_Hash_Map_Manager objects to store
- * Group_ID to Object_Group associations for all load balancing groups
- * created by this factory. One map tracks random groups, and the other
- * tracks round-robin groups.
+ * The factory uses two hash maps to associate group IDs with the object
+ * groups it creates. One holds random-selection groups and the other holds
+ * round-robin groups.
  */
 class Object_Group_Factory_i :
   public virtual POA_Load_Balancer::Object_Group_Factory

@@ -1,3 +1,12 @@
+/**
+ *  @file sender.h
+ *
+ *  @brief This application reads data from a file and sends it to a
+ *  receiver through an RSVP enabled stream.
+ *
+ *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
+ */
+
 #ifndef TAO_AV_QOS_SENDER_H
 #define TAO_AV_QOS_SENDER_H
 

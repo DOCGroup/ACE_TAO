@@ -29,11 +29,11 @@ using ALLOCATOR = ACE_Allocator_Adapter <ACE_Malloc<ACE_MMAP_MEMORY_POOL, TAO_SY
 using HASH_MAP = ACE_Hash_Map_With_Allocator<char *, char *>;
 
 /**
- * Implements the Load_Balancer::Object_Group_Factory interface.
+ * @brief Implements the Load_Balancer::Object_Group_Factory IDL interface.
  *
- * This implementation uses two maps to store Group_ID to Object_Group
- * associations for all load-balancing groups created by the factory. One
- * map tracks random groups, and the other tracks round-robin groups.
+ * The factory uses two hash maps to associate group IDs with the object
+ * groups it creates. One holds random-selection groups and the other holds
+ * round-robin groups.
  */
 class Object_Group_Factory_i :
   public virtual POA_Load_Balancer::Object_Group_Factory

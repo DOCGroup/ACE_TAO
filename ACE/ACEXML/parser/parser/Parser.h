@@ -448,81 +448,37 @@ protected:
    */
   int parse_pubid_literal (ACEXML_Char*& str);
 
-  /**
-   * Check if a character @a c is a whitespace.
-   *
-   * @retval true if @a c is a valid white space character, false otherwise.
-   */
+  /// @return true if @a c is XML whitespace, otherwise false.
   bool is_whitespace (ACEXML_Char const c) const;
 
-  /**
-   * Check if a character @a c is a valid Char.
-   *
-   * @retval true if @a c is a valid character, false otherwise.
-   */
+  /// @return true if @a c is an XML character, otherwise false.
   bool isChar (ACEXML_UCS4 c) const;
 
-  /**
-   * Check if a character @a c is a valid CharRef character.
-   *
-   * @retval true if @a c is a valid character reference character, false otherwise.
-   */
+  /// @return true if @a c is a hexadecimal letter (A-F or a-f), otherwise false.
   bool isCharRef (ACEXML_Char const c) const;
 
-  /**
-   * Check if a character @a c is a BaseChar.
-   *
-   * @retval true if @a c is a valid BaseChar character, false otherwise.
-   */
+  /// @return true if @a c matches the XML BaseChar production, otherwise false.
   bool isBasechar (ACEXML_Char const c) const;
 
-  /**
-   * Check if a character @a c is a Ideographic.
-   *
-   * @retval true if @a c is a valid Ideographic character, false otherwise.
-   */
+  /// @return true if @a c matches the XML Ideographic production, otherwise false.
   bool isIdeographic (ACEXML_Char const c) const;
 
-  /**
-   * Check if a character @a c is a CombiningChar.
-   *
-   * @retval true if @a c is a valid CombiningChar character, false otherwise.
-   */
+  /// @return true if @a c matches the XML CombiningChar production, otherwise false.
   bool isCombiningchar (ACEXML_Char const c) const;
 
-  /**
-   * Check if a character @a c is a Digit.
-   *
-   * @retval true if @a c is a valid Digit character, false otherwise.
-   */
+  /// @return true if @a c matches the XML Digit production, otherwise false.
   bool isDigit (ACEXML_Char const c) const;
 
-  /**
-   * Check if a character @a c is an Extender.
-   *
-   * @retval true if @a c is a valid Extender character, false otherwise.
-   */
+  /// @return true if @a c matches the XML Extender production, otherwise false.
   bool isExtender (ACEXML_Char const c) const;
 
-  /**
-   * Check if a character @a c is a Letter.
-   *
-   * @retval true if @a c is a valid Letter character, false otherwise.
-   */
+  /// @return true if @a c matches the XML Letter production, otherwise false.
   bool isLetter (ACEXML_Char const c) const;
 
-  /**
-   * Check if a character is an acceptable NameChar.
-   *
-   * @retval true if @a c is a valid NameChar character, false otherwise.
-   */
+  /// @return true if @a c matches the XML NameChar production, otherwise false.
   bool isNameChar (ACEXML_Char const c) const;
 
-  /**
-   * Check if a character is a PubidChar.
-   *
-   * @retval true if @a c is a valid PubidChar character, false otherwise.
-   */
+  /// @return true if @a c matches the XML PubidChar production, otherwise false.
   bool isPubidChar (ACEXML_Char const c) const;
 
   /// Get a character.
@@ -580,11 +536,7 @@ private:
    */
   int get_quoted_string (ACEXML_Char *&str);
 
-  /**
-   * Check if a character @a c is a Digit.
-   *
-   * @retval true if @a c is a valid Digit character, false otherwise.
-   */
+  /// @return true if @a c is an ASCII decimal digit, otherwise false.
   bool isNormalDigit (ACEXML_Char const c) const;
 
   /**

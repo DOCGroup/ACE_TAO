@@ -98,11 +98,11 @@ private:
   AVStreams::MMDevice_var receiver_mmdevice_;
 
   /// The sender MMDevice.
-  // Non-owning; ServantBase_var and the POA manage the servant reference.
+  /// Non-owning; ServantBase_var and the POA manage the servant reference.
   TAO_MMDevice *sender_mmdevice_ {};
 
   /// Stream controller
-  // Non-owning; ServantBase_var and the stream controller manage the servant reference.
+  /// Non-owning; ServantBase_var and the stream controller manage the servant reference.
   TAO_StreamCtrl *streamctrl_ {};
 
   /// Number of frames sent.
