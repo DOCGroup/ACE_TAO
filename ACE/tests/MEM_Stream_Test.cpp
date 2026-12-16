@@ -19,6 +19,7 @@
 #include "ace/Svc_Handler.h"
 #include "ace/Singleton.h"
 #include "ace/Atomic_Op.h"
+#include <memory>
 
 #if (defined (ACE_HAS_THREADS) || defined (ACE_HAS_PROCESS_SPAWN)) && \
     (ACE_HAS_POSITION_INDEPENDENT_POINTERS == 1)
@@ -44,18 +45,6 @@
 
 #define NUMBER_OF_ITERATIONS 100
 
-// If we don't have winsock2 we can't use WFMO_Reactor.
-#if defined (ACE_WIN32) \
-    && defined (ACE_HAS_WINSOCK2) \
-    && ACE_HAS_WINSOCK2 != 0
-# define TEST_CAN_USE_WFMO_REACTOR
-#endif
-
-#if defined (TEST_CAN_USE_WFMO_REACTOR)
-static constexpr int opt_wfmo_reactor = 1;
-#endif /* TEST_CAN_USE_WFMO_REACTOR */
-
-static int opt_select_reactor = 1;
 static ACE_MEM_IO::Signal_Strategy client_strategy = ACE_MEM_IO::Reactive;
 
 using WaitingCounter = ACE_Atomic_Op<ACE_MT_SYNCH::MUTEX, u_short>;
@@ -232,24 +221,14 @@ connect_client (void *arg)
 void
 create_reactor ()
 {
-  ACE_Reactor_Impl *impl {};
-
-#if defined (TEST_CAN_USE_WFMO_REACTOR)
-  if (opt_wfmo_reactor)
-    ACE_NEW (impl,
-             ACE_WFMO_Reactor);
-#endif /* TEST_CAN_USE_WFMO_REACTOR */
-
-  if (impl == nullptr && opt_select_reactor)
-    {
-      ACE_NEW (impl,
-               ACE_Select_Reactor);
-    }
-
-  ACE_Reactor *reactor {};
-  ACE_NEW (reactor,
-           ACE_Reactor (impl));
-  ACE_Reactor::instance (reactor);
+#if defined (ACE_WIN32) && defined (ACE_HAS_WINSOCK2) && ACE_HAS_WINSOCK2 != 0
+  std::unique_ptr<ACE_Reactor_Impl> impl = std::make_unique<ACE_WFMO_Reactor> ();
+#else
+  std::unique_ptr<ACE_Reactor_Impl> impl = std::make_unique<ACE_Select_Reactor> ();
+#endif
+  std::unique_ptr<ACE_Reactor> reactor = std::make_unique<ACE_Reactor> (impl.get (), true);
+  impl.release ();
+  ACE_Reactor::instance (reactor.release (), true);
 }
 
 int
