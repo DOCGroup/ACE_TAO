@@ -405,11 +405,7 @@ namespace ACE_RMCast
       return p;
     }
 
-    From (From const& from)
-        : Profile (from),
-          address_ (from.address_)
-    {
-    }
+    From (From const&) = default;
 
   public:
     Address const&
@@ -477,11 +473,7 @@ namespace ACE_RMCast
       return p;
     }
 
-    To (To const& to)
-        : Profile (to),
-          address_ (to.address_)
-    {
-    }
+    To (To const&) = default;
 
   public:
     Address const&
@@ -691,11 +683,7 @@ namespace ACE_RMCast
       return p;
     }
 
-    SN (SN const& sn)
-        : Profile (sn),
-          n_ (sn.n_)
-    {
-    }
+    SN (SN const&) = default;
 
   public:
     u64
@@ -787,12 +775,7 @@ namespace ACE_RMCast
       return p;
     }
 
-    NAK (NAK const& nak)
-        : Profile (nak),
-          address_ (nak.address_),
-          sns_ (nak.sns_)
-    {
-    }
+    NAK (NAK const&) = default;
 
   public:
     void
@@ -1117,10 +1100,7 @@ namespace ACE_RMCast
       return p;
     }
 
-    NoData (NoData const& no_data)
-        : Profile (no_data)
-    {
-    }
+    NoData (NoData const&) = default;
 
   public:
     void serialize_body (ostream&) const override
@@ -1174,13 +1154,7 @@ namespace ACE_RMCast
       return p;
     }
 
-    Part (Part const& part)
-        : Profile (part),
-          num_ (part.num_),
-          of_ (part.of_),
-          total_size_ (part.total_size_)
-    {
-    }
+    Part (Part const&) = default;
 
   public:
     u32

@@ -21,10 +21,7 @@ namespace
     }
 
   private:
-    Derived_From (Derived_From const &rhs)
-      : ACE_RMCast::From (rhs)
-    {
-    }
+    Derived_From (Derived_From const &) = default;
 
     ACE_RMCast::Profile_ptr clone_ () override
     {
@@ -39,6 +36,17 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 {
   ACE_UINT32 const loopback {0x7f000001};
   ACE_RMCast::Address const address (1234, loopback);
+  ACE_RMCast::NAK nak (address);
+  nak.add (42);
+  ACE_RMCast::NAK_ptr const nak_copy = nak.clone ();
+  nak.add (43);
+  ACE_RMCast::u64 *serial {};
+  if (nak_copy.null () || nak_copy->address () != address || nak_copy->count () != 1 ||
+      !nak_copy->begin ().next (serial) || *serial != 42)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("NAK clone lost its address or serial numbers\n")), 1);
+    }
+
   Derived_From source (address);
   {
     ACE_RMCast::From_ptr copy = source.clone ();
