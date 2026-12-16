@@ -49,8 +49,7 @@ struct Server_Info
   void clear ();
 
   /// Convert to the corba type
-  void setImRInfo (ImplementationRepository::ServerInformation* info) const;
-  ImplementationRepository::ServerInformation* createImRServerInfo() const;
+  void setImRInfo (ImplementationRepository::ServerInformation &info) const;
 
   void reset_runtime ();
 

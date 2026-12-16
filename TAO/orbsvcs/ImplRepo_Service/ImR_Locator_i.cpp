@@ -1451,12 +1451,12 @@ ImR_Locator_i::find
  char const *id)
 {
   Server_Info_Ptr si = this->repository_->get_active_server (id);
-  ImplementationRepository::ServerInformation_var imr_info;
+  ImplementationRepository::ServerInformation imr_info {};
   try
     {
       if (! si.null ())
         {
-          imr_info = si->createImRServerInfo ();
+          si->setImRInfo (imr_info);
 
           if (debug_ > 1)
           {
@@ -1465,10 +1465,7 @@ ImR_Locator_i::find
         }
       else
         {
-          ACE_NEW_THROW_EX (imr_info,
-                            ImplementationRepository::ServerInformation,
-                            CORBA::NO_MEMORY ());
-          imr_info->startup.activation= ImplementationRepository::NORMAL;
+          imr_info.startup.activation = ImplementationRepository::NORMAL;
           if (debug_ > 1)
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
@@ -1483,7 +1480,7 @@ ImR_Locator_i::find
       _tao_rh->find_excep (&h);
       return;
     }
-  _tao_rh->find (imr_info.in());
+  _tao_rh->find (imr_info);
 }
 
 void

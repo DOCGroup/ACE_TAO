@@ -223,33 +223,21 @@ Server_Info::fqname_to_key (char const *fqname, ACE_CString& key)
 }
 
 void
-Server_Info::setImRInfo (ImplementationRepository::ServerInformation* info) const
+Server_Info::setImRInfo (ImplementationRepository::ServerInformation &info) const
 {
   ACE_CString id;
   Server_Info::gen_id (this, id);
-  info->server = id.c_str();
+  info.server = id.c_str();
   Server_Info const *startup = this->active_info ();
-  info->startup.command_line = startup->cmdline.c_str ();
-  info->startup.environment = startup->env_vars;
-  info->startup.working_directory = startup->dir.c_str ();
-  info->startup.activation = startup->activation_mode_;
-  info->startup.activator = startup->activator.c_str ();
-  info->startup.start_limit =
+  info.startup.command_line = startup->cmdline.c_str ();
+  info.startup.environment = startup->env_vars;
+  info.startup.working_directory = startup->dir.c_str ();
+  info.startup.activation = startup->activation_mode_;
+  info.startup.activator = startup->activator.c_str ();
+  info.startup.start_limit =
     startup->start_count_ >= startup->start_limit_ ? -startup->start_limit_ : startup->start_limit_;
-  info->partial_ior = partial_ior.c_str();
-  info->activeStatus = ImplementationRepository::ACTIVE_MAYBE;
-}
-
-ImplementationRepository::ServerInformation*
-Server_Info::createImRServerInfo () const
-{
-  ImplementationRepository::ServerInformation* info;
-  ACE_NEW_THROW_EX (info,
-                    ImplementationRepository::ServerInformation,
-                    CORBA::NO_MEMORY ());
-  this->setImRInfo (info);
-
-  return info;
+  info.partial_ior = partial_ior.c_str();
+  info.activeStatus = ImplementationRepository::ACTIVE_MAYBE;
 }
 
 void

@@ -54,7 +54,7 @@ AsyncListManager::init_list ()
       it.advance ();
 
       Server_Info_Ptr info = entry->int_id_;
-      info->setImRInfo (&this->server_list_[i]);
+      info->setImRInfo (this->server_list_[i]);
       if (this->pinger_ != nullptr)
         {
           ListLiveListener *l {};
