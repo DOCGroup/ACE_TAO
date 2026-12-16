@@ -37,6 +37,23 @@ namespace
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
+  ACE_RMCast::Data data (nullptr, 0, 4);
+  ACE_RMCast::Data_ptr const empty_copy = data.clone ();
+  if (data.buf () == nullptr || empty_copy.null () || empty_copy->buf () == nullptr ||
+      empty_copy->buf () == data.buf () || empty_copy->size () != 0 || empty_copy->capacity () != 4)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Empty data profile lost its reserved storage\n")), 1);
+    }
+
+  data.buf ()[0] = 'a';
+  data.size (1);
+  ACE_RMCast::Data_ptr const data_copy = data.clone ();
+  if (data_copy.null () || data_copy->size () != 1 || data_copy->capacity () != 4 ||
+      data_copy->buf () == nullptr || data_copy->buf () == data.buf () || data_copy->buf ()[0] != 'a')
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Data profile clone lost its payload or capacity\n")), 1);
+    }
+
   ACE_UINT32 const loopback {0x7f000001};
   ACE_RMCast::Address const address (1234, loopback);
   Derived_From source (address);

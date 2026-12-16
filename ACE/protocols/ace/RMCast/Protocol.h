@@ -539,28 +539,26 @@ namespace ACE_RMCast
 
     Data (Header const& h, istream& is)
         : Profile (h),
-          buf_ {},
           size_ (h.size ()),
-          capacity_ (size_)
+          capacity_ (size_),
+          buf_ (allocate_buffer (capacity_))
     {
-      if (size_)
-      {
-        buf_.reset (static_cast<char*> (::operator new (capacity_)));
-        is.read_char_array (buf_.get (), size_);
-      }
+      if (size_ != 0)
+        {
+          is.read_char_array (buf_.get (), size_);
+        }
     }
 
     Data (void const* buf, size_t s, size_t capacity = 0)
         : Profile (id),
-          buf_ {},
           size_ (s),
-          capacity_ (capacity < size_ ? size_ : capacity)
+          capacity_ (capacity < s ? s : capacity),
+          buf_ (allocate_buffer (capacity_))
     {
-      if (size_)
-      {
-        buf_.reset (static_cast<char*> (::operator new (capacity_)));
-        std::memcpy (buf_.get (), buf, size_);
-      }
+      if (size_ != 0)
+        {
+          std::memcpy (buf_.get (), buf, size_);
+        }
 
       Profile::size (calculate_size ());
     }
@@ -579,15 +577,14 @@ namespace ACE_RMCast
 
     Data (Data const& d)
         : Profile (d),
-          buf_ {},
           size_ (d.size_),
-          capacity_ (d.capacity_)
+          capacity_ (d.capacity_),
+          buf_ (allocate_buffer (capacity_))
     {
-      if (size_)
-      {
-        buf_.reset (static_cast<char*> (::operator new (capacity_)));
-        std::memcpy (buf_.get (), d.buf_.get (), size_);
-      }
+      if (size_ != 0)
+        {
+          std::memcpy (buf_.get (), d.buf_.get (), size_);
+        }
 
       Profile::size (calculate_size ());
     }
@@ -642,9 +639,14 @@ namespace ACE_RMCast
     }
 
   private:
-    Buffer_Ptr buf_;
+    static Buffer_Ptr allocate_buffer (size_t capacity)
+    {
+      return Buffer_Ptr (capacity == 0 ? nullptr : static_cast<char *> (::operator new (capacity)));
+    }
+
     size_t size_;
     size_t capacity_;
+    Buffer_Ptr buf_;
   };
 
   //
