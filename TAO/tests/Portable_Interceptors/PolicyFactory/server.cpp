@@ -32,7 +32,26 @@ namespace
     CORBA::Policy_var first = poa->create_id_assignment_policy (PortableServer::SYSTEM_ID);
     CORBA::Policy_var second = new Copy_Once_Policy (true);
     source.set_policy (first.in ());
+    TAO_Policy_Set destination (TAO_POLICY_POA_SCOPE);
+    destination.copy_from (&source);
+    CORBA::Policy_var const original = destination.get_cached_policy (TAO_CACHED_POLICY_ID_ASSIGNMENT);
+    ACE_TEST_ASSERT (original.in () != nullptr
+                     && original.in () != source.get_cached_const_policy (TAO_CACHED_POLICY_ID_ASSIGNMENT));
+    destination.copy_from (&destination);
+    ACE_TEST_ASSERT (destination.num_policies () == 1);
+    ACE_TEST_ASSERT (destination.get_cached_const_policy (TAO_CACHED_POLICY_ID_ASSIGNMENT) == original.in ());
+
     source.set_policy (second.in ());
+    try
+      {
+        destination.copy_from (&source);
+        ACE_TEST_ASSERT (false);
+      }
+    catch (CORBA::NO_MEMORY const &)
+      {
+        ACE_TEST_ASSERT (destination.num_policies () == 1);
+        ACE_TEST_ASSERT (destination.get_cached_const_policy (TAO_CACHED_POLICY_ID_ASSIGNMENT) == original.in ());
+      }
 
     TAO_Policy_Set copy (source);
     ACE_TEST_ASSERT (source.num_policies () == 2);
