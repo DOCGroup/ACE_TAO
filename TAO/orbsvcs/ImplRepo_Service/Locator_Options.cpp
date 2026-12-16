@@ -19,31 +19,7 @@ static ACE_TCHAR const *SERVICE_REG_PATH =
   ACE_TEXT ("SYSTEM\\CurrentControlSet\\Services\\TAOImR\\Parameters");
 #endif /* ACE_WIN32 */
 
-static constexpr int DEFAULT_PING_INTERVAL = 10; // seconds
-static constexpr int DEFAULT_PING_TIMEOUT = 1; // seconds
-static constexpr int DEFAULT_START_TIMEOUT = 60; // seconds
-static constexpr long DEFAULT_FT_UPDATE_DELAY = 0; //250000; // useconds
-Options::Options ()
-: repo_mode_ (REPO_NONE)
-, erase_repo_ (false)
-, debug_ (0)
-, multicast_ (false)
-, service_ (false)
-, ping_external_ (false)
-, ping_interval_ (DEFAULT_PING_INTERVAL)
-, ping_timeout_ (DEFAULT_PING_TIMEOUT)
-, startup_timeout_ (DEFAULT_START_TIMEOUT)
-, readonly_ (false)
-, service_command_ (SC_NONE)
-, unregister_if_address_reused_ (false)
-, lockout_ (false)
-, imr_type_ (STANDALONE_IMR)
-, throw_shutdown_exceptions_ (false)
-, pinger_ (nullptr)
-, ft_endpoint_ ()
-, ft_update_delay_ (0, DEFAULT_FT_UPDATE_DELAY)
-{
-}
+Options::Options () = default;
 
 int
 Options::parse_args (int &argc, ACE_TCHAR *argv[])
