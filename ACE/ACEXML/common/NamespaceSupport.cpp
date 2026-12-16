@@ -18,7 +18,14 @@ ACEXML_Char const *ACEXML_NamespaceSupport::XMLNS = ACEXML_XMLNS_URI_name;
 ACEXML_Namespace_Context_Stack::ACEXML_Namespace_Context_Stack ()
 = default;
 
-ACEXML_Namespace_Context_Stack::~ACEXML_Namespace_Context_Stack () = default;
+ACEXML_Namespace_Context_Stack::~ACEXML_Namespace_Context_Stack ()
+{
+  ACEXML_NS_CONTEXT *context {};
+  while (this->stack_.pop (context) == 0)
+    {
+      delete context;
+    }
+}
 
 int
 ACEXML_Namespace_Context_Stack::push (ACEXML_NS_CONTEXT *nsc)
@@ -29,29 +36,20 @@ ACEXML_Namespace_Context_Stack::push (ACEXML_NS_CONTEXT *nsc)
 ACEXML_NS_CONTEXT *
 ACEXML_Namespace_Context_Stack::pop ()
 {
-  if (this->stack_.size() <= 0)
-    {
-      return nullptr;
-    }
-
   ACEXML_NS_CONTEXT *temp {};
-  int const retval = this->stack_.pop (temp);
-  if (retval != 0)
-    {
-      ACE_ERROR ((LM_ERROR, "Unable to pop Namespace context from stack\n"));
-      return nullptr;
-    }
+  this->stack_.pop (temp);
   return temp;
 }
 
 int
 ACEXML_NamespaceSupport::popContext ()
 {
-  this->effective_context_.reset (this->ns_stack_.pop ());
-  if (this->effective_context_ == nullptr)
+  ACEXML_NS_CONTEXT * const previous = this->ns_stack_.pop ();
+  if (previous == nullptr)
     {
       return -1;
     }
+  this->effective_context_.reset (previous);
   return 0;
 }
 
@@ -72,7 +70,10 @@ ACEXML_NamespaceSupport::pushContext ()
        iter.next (entry) != 0;
        iter.advance ())
     {
-      new_context->bind (entry->ext_id_, entry->int_id_);
+      if (new_context->bind (entry->ext_id_, entry->int_id_) != 0)
+        {
+          return -1;
+        }
     }
 
   if (this->ns_stack_.push (this->effective_context_.get ()) != 0)
@@ -101,13 +102,7 @@ ACEXML_NamespaceSupport::init ()
   return this->effective_context_->bind (prefix, uri);
 }
 
-ACEXML_NamespaceSupport::~ACEXML_NamespaceSupport ()
-{
-  while (this->popContext () == 0)
-    {
-      ;
-    }
-}
+ACEXML_NamespaceSupport::~ACEXML_NamespaceSupport () = default;
 
 int
 ACEXML_NamespaceSupport::declarePrefix (ACEXML_Char const *prefix,
@@ -278,6 +273,7 @@ ACEXML_NamespaceSupport::reset ()
     {
       ;
     }
+  this->effective_context_.reset ();
   return 0;
 }
 

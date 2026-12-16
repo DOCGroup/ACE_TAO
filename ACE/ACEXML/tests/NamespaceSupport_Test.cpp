@@ -228,7 +228,24 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("URI for default namespace is %s\n"), URI));
   }
 
-  xmlns.popContext ();
+  if (xmlns.popContext () != 0 || xmlns.getURI (ACE_TEXT ("dc")) != nullptr ||
+      xmlns.popContext () != -1 || xmlns.getURI (ACE_TEXT ("xml")) == nullptr)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Failed to restore the root namespace context\n")), 1);
+    }
+
+  if (xmlns.pushContext () != 0 || xmlns.pushContext () != 0 ||
+      xmlns.reset () != 0 || xmlns.init () != 0 ||
+      xmlns.popContext () != -1 || xmlns.getURI (ACE_TEXT ("xml")) == nullptr)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Failed to reset and reuse namespace support\n")), 1);
+    }
+
+  // Leave saved contexts for the destructor to release.
+  if (xmlns.pushContext () != 0 || xmlns.pushContext () != 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Failed to save namespace contexts\n")), 1);
+    }
 
   return status;
 }
