@@ -111,33 +111,22 @@ ACE_OS::dlopen (ACE_TCHAR const *fname,
   ACE_WIN32CALL_RETURN (ACE_TEXT_LoadLibrary (fname), ACE_SHLIB_HANDLE, nullptr);
 # elif defined (ACE_VXWORKS) && !defined (__RTP__)
   ACE_UNUSED_ARG (mode);
-  MODULE* handle {};
-  // Open readonly
-  ACE_HANDLE filehandle = ACE_OS::open (fname,
-                                        O_RDONLY,
-                                        ACE_DEFAULT_FILE_PERMS);
-
-  if (filehandle != ACE_INVALID_HANDLE)
+  ACE_HANDLE const filehandle = ACE_OS::open (fname, O_RDONLY, ACE_DEFAULT_FILE_PERMS);
+  if (filehandle == ACE_INVALID_HANDLE)
     {
-      ACE_OS::last_error(0);
-      ACE_OSCALL ( ::loadModule (filehandle, LOAD_GLOBAL_SYMBOLS|LOAD_COMMON_MATCH_ALL ), MODULE *, handle);
-      int loaderror = ACE_OS::last_error();
-      ACE_OS::close (filehandle);
-
-      if ( (loaderror != 0) && (handle != nullptr) )
-        {
-          // ouch something went wrong most likely unresolved externals
-          if (handle)
-            {
-              ::unldByModuleId ( handle, 0 );
-            }
-          handle = nullptr;
-        }
+      return nullptr;
     }
-  else
+
+  ACE_OS::last_error (0);
+  MODULE *const handle = ::loadModule (filehandle, LOAD_GLOBAL_SYMBOLS | LOAD_COMMON_MATCH_ALL);
+  int const loaderror = ACE_OS::last_error ();
+  ACE_OS::close (filehandle);
+
+  if (loaderror != 0 && handle != nullptr)
     {
-      // couldn't open file
-      handle = nullptr;
+      // A partially loaded module can have unresolved externals.
+      ::unldByModuleId (handle, 0);
+      return nullptr;
     }
   return handle;
 # else
@@ -193,21 +182,17 @@ ACE_OS::dlsym (ACE_SHLIB_HANDLE handle,
 #if (ACE_VXWORKS < 0x690)
   SYM_TYPE symtype;
   char *value {};
-  STATUS status;
-  ACE_OSCALL (::symFindByName(sysSymTbl, symbolname, &value, &symtype), int, status);
+  STATUS const status = ::symFindByName (sysSymTbl, symbolname, &value, &symtype);
 
-  return status == OK ? reinterpret_cast <void*>(value) : nullptr;
+  return status == OK ? value : nullptr;
 #else
-  STATUS status;
-
-  SYMBOL_DESC symbolDesc;     /* symFind() descriptor */
-  std::memset (&symbolDesc, 0, sizeof (SYMBOL_DESC));
+  SYMBOL_DESC symbolDesc {};
   symbolDesc.mask = SYM_FIND_BY_NAME;
   symbolDesc.name = symbolname;
 
-  ACE_OSCALL (::symFind(sysSymTbl, &symbolDesc), int, status);
+  STATUS const status = ::symFind (sysSymTbl, &symbolDesc);
 
-  return status == OK ? reinterpret_cast <void*>(symbolDesc.value) : nullptr;
+  return status == OK ? reinterpret_cast<void *> (symbolDesc.value) : nullptr;
 #endif /* (ACE_VXWORKS < 0x690) */
 
 # else
