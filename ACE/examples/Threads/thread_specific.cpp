@@ -33,7 +33,7 @@ cleanup (void *ptr)
 
 // This worker function is the entry point for each thread.
 
-static void *
+static ACE_THR_FUNC_RETURN
 worker (void *c)
 {
   intptr_t count = reinterpret_cast<intptr_t> (c);
@@ -51,7 +51,7 @@ worker (void *c)
 
   ACE_NEW_RETURN (ip,
                   int,
-                  0);
+                  ACE_THR_FUNC_RETURN_NULL);
 
   if (ACE_Thread::setspecific (key, (void *) ip) == -1)
     ACE_ERROR ((LM_ERROR,
@@ -67,7 +67,7 @@ worker (void *c)
 
       ACE_NEW_RETURN (ip,
                       int,
-                      0);
+                      ACE_THR_FUNC_RETURN_NULL);
 
       ACE_DEBUG ((LM_DEBUG,
                   "(%t) in worker 1, key = %d, ip = %x\n",
@@ -114,7 +114,7 @@ worker (void *c)
 
       {
         // Use the guard to serialize access to printf...
-        ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, printf_lock, 0);
+        ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, printf_lock, ACE_THR_FUNC_RETURN_NULL);
 
         // Print the thread id portably.
         ACE_DEBUG ((LM_DEBUG,
@@ -132,7 +132,7 @@ worker (void *c)
 
       ACE_NEW_RETURN (ip,
                       int,
-                      0);
+                      ACE_THR_FUNC_RETURN_NULL);
 
       ACE_DEBUG ((LM_DEBUG,
                   "(%t) in worker 2, key = %d, ip = %x\n",
@@ -169,7 +169,7 @@ worker (void *c)
 
   ACE_DEBUG ((LM_DEBUG,
               "(%t) exiting\n"));
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 extern "C" void
@@ -177,7 +177,7 @@ handler (int signum)
 {
   ACE_DEBUG ((LM_DEBUG,
               "signal = %S\n", signum));
-  ACE_Thread_Manager::instance ()->exit (0);
+  ACE_Thread_Manager::instance ()->exit (ACE_THR_FUNC_RETURN_NULL);
 }
 
 int

@@ -116,7 +116,7 @@ namespace ACE_TMCast
     {
       Scheduler* obj = reinterpret_cast<Scheduler*> (arg);
       obj->execute ();
-      return 0;
+      return ACE_THR_FUNC_RETURN_NULL;
     }
 
     void

@@ -51,7 +51,7 @@ static int server_port = ACE_DEFAULT_SERVER_PORT;
 static int iterations = 100;
 static int rwlocks = 0;
 
-static void *
+static ACE_THR_FUNC_RETURN
 two_token_thread (void *vp)
 {
   Two_Tokens* tm = (Two_Tokens *) vp;
@@ -92,10 +92,10 @@ two_token_thread (void *vp)
     }
 
   ACE_DEBUG ((LM_DEBUG, "thread %t exiting\n"));
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 run_writer (void *vp)
 {
   Four_Tokens *ft = (Four_Tokens *) vp;
@@ -157,7 +157,7 @@ run_writer (void *vp)
     }
 
   ACE_DEBUG ((LM_DEBUG, "thread %t exiting\n"));
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 static int

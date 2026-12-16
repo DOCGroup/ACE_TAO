@@ -66,7 +66,7 @@ static ACE_TCHAR *shm_key;
 // Synchronize the start of the parent and the child.
 static SYNCHRONIZER *synchronizer {};
 
-static void *
+static ACE_THR_FUNC_RETURN
 child (void * = nullptr)
 {
   int result;
@@ -94,10 +94,10 @@ child (void * = nullptr)
   // Indicate to the parent that we're done.
   *shm = '*';
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 parent (void * = nullptr)
 {
   int result;
@@ -130,7 +130,7 @@ parent (void * = nullptr)
   ACE_TEST_ASSERT (result != -1);
 
   ACE_OS::unlink (shm_key);
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 static int

@@ -145,7 +145,7 @@ Test_Task::handle_input (ACE_HANDLE)
   return -1;
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 dispatch (void *arg)
 {
   // every thread must register the same stream to write to file
@@ -171,7 +171,7 @@ dispatch (void *arg)
                     result));
     }
 
-  ACE_NOTREACHED (return 0);
+  ACE_NOTREACHED (return ACE_THR_FUNC_RETURN_NULL);
 }
 
 extern "C" void
