@@ -20,10 +20,10 @@
 #include "XML_Backing_Store.h"
 #include "Replicator.h"
 #include "ace/Bound_Ptr.h"
-#include "ace/Vector_T.h"
 #include "ACEXML/common/DefaultHandler.h"
 
 #include <set>
+#include <vector>
 
 namespace {
   class Lockable_File;
@@ -155,6 +155,8 @@ private:
                          UniqueIdMap& unique_ids);
 
 private:
+  using Filenames = std::vector<ACE_TString>;
+
   /**
    * Callback SAX XML Handler for parsing the imr_listings.xml file.
    */
@@ -193,13 +195,13 @@ private:
 
     /// the filenames identified in the listings file, if tracking changes
     /// only then only the filenames of the new servers and activators
-    ACE_Vector<ACE_TString> const& filenames() const;
+    Filenames const &filenames () const;
 
   private:
     /// the directory to add to the listings file relative filenames
     ACE_TString const& dir_;
     /// the filenames identified in the listings file (or the new filenames)
-    ACE_Vector<ACE_TString> filenames_;
+    Filenames filenames_;
     /// the existing servers in the repo that were not present in the
     /// listings file
     Locator_Repository::SIMap unmatched_servers_;

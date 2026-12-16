@@ -702,16 +702,14 @@ Shared_Backing_Store::init_repo(PortableServer::POA_ptr)
         }
       else
         {
-          ACE_Vector<ACE_TString> const& filenames = listings->filenames();
-          size_t const sz = filenames.size ();
-          for (CORBA::ULong i {}; i < sz; ++i)
+          for (ACE_TString const &filename : listings->filenames ())
             {
               if (this->opts_.debug() > 9)
                 {
                   ORBSVCS_DEBUG((LM_INFO, ACE_TEXT ("(%P|%t) Removing %s\n"),
-                    filenames[i].c_str()));
+                    filename.c_str ()));
                 }
-              ACE_OS::unlink ( filenames[i].c_str () );
+              ACE_OS::unlink (filename.c_str ());
             }
 
           if (this->opts_.debug() > 9)
@@ -751,15 +749,13 @@ Shared_Backing_Store::persistent_load (bool only_changes)
       listings->remove_unmatched (*this);
     }
 
-  ACE_Vector<ACE_TString> const& filenames = listings->filenames ();
-  size_t const sz = filenames.size ();
+  Filenames const &filenames = listings->filenames ();
   if (this->opts_.debug() > 9)
     {
-      ORBSVCS_DEBUG((LM_INFO, ACE_TEXT ("(%P|%t) persistent_load %B files\n"), sz));
+      ORBSVCS_DEBUG((LM_INFO, ACE_TEXT ("(%P|%t) persistent_load %B files\n"), filenames.size ()));
     }
-  for (CORBA::ULong i {}; i < sz; ++i)
+  for (ACE_TString const &fname : filenames)
     {
-      ACE_TString const& fname = filenames[i];
       Lockable_File file(fname, O_RDONLY);
 
       if (this->load_file (fname, file.get_file()) != 0)
@@ -1408,8 +1404,8 @@ Shared_Backing_Store::LocatorListings_XMLHandler::remove_unmatched(
     }
 }
 
-ACE_Vector<ACE_TString> const&
-Shared_Backing_Store::LocatorListings_XMLHandler::filenames() const
+Shared_Backing_Store::Filenames const &
+Shared_Backing_Store::LocatorListings_XMLHandler::filenames () const
 {
   return this->filenames_;
 }
