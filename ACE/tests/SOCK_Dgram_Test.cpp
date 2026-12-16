@@ -363,11 +363,204 @@ spawn (int proto)
   return 0;
 }
 
+#if defined (ACE_LINUX) && defined (ACE_HAS_IPV6) && defined (IP_MULTICAST_IF)
+int
+test_dual_stack_multicast_interface ()
+{
+  unsigned int const loopback_index = ACE_OS::if_nametoindex ("lo");
+  if (loopback_index == 0)
+    {
+      return 0;
+    }
+
+  ACE_SOCK_Dgram socket;
+  if (socket.open (ACE_Addr::sap_any, PF_INET6) == -1)
+    {
+      return 0;
+    }
+
+  in_addr multicast_interface {};
+  int option_length = sizeof (multicast_interface);
+  ACE_TCHAR const * const interfaces[] = {ACE_TEXT ("lo"), ACE_TEXT ("127.0.0.1")};
+  for (ACE_TCHAR const * const interface_name : interfaces)
+    {
+      int const set_result = socket.set_nic (interface_name);
+      int const get_result = socket.get_option (IPPROTO_IP, IP_MULTICAST_IF,
+                                                &multicast_interface, &option_length);
+      if (set_result == -1 || get_result == -1
+          || multicast_interface.s_addr != ACE_HTONL (INADDR_LOOPBACK))
+        {
+          socket.close ();
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Failed to set IPv4 multicast interface %s on a dual-stack socket\n"),
+                             interface_name),
+                            1);
+        }
+    }
+
+  unsigned int ipv6_interface {};
+  option_length = sizeof (ipv6_interface);
+  if (socket.set_nic (ACE_TEXT ("lo"), AF_INET6) == -1
+      || socket.get_option (IPPROTO_IPV6, IPV6_MULTICAST_IF,
+                            &ipv6_interface, &option_length) == -1
+      || ipv6_interface != loopback_index)
+    {
+      socket.close ();
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Failed to set IPv6 multicast interface\n")),
+                        1);
+    }
+
+  if (socket.set_nic (ACE_TEXT ("127.0.0.1"), AF_INET6) != -1)
+    {
+      socket.close ();
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Accepted an IPv4 address as an IPv6 interface\n")),
+                        1);
+    }
+  socket.close ();
+
+  ACE_SOCK_Dgram ipv4_socket;
+  if (ipv4_socket.open (ACE_Addr::sap_any, PF_INET) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Unable to open IPv4 datagram socket\n")), 1);
+    }
+  int const ipv4_result = ipv4_socket.set_nic (ACE_TEXT ("lo"));
+  option_length = sizeof (multicast_interface);
+  int const get_ipv4_result = ipv4_socket.get_option (IPPROTO_IP, IP_MULTICAST_IF,
+                                                       &multicast_interface, &option_length);
+  ipv4_socket.close ();
+  if (ipv4_result == -1 || get_ipv4_result == -1
+      || multicast_interface.s_addr != ACE_HTONL (INADDR_LOOPBACK))
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Failed to set multicast interface on an IPv4 socket\n")),
+                        1);
+    }
+  return 0;
+}
+#endif /* ACE_LINUX && ACE_HAS_IPV6 && IP_MULTICAST_IF */
+
+static int
+test_vectored_datagram ()
+{
+  ACE_INET_Addr address (static_cast<u_short> (0), static_cast<ACE_UINT32> (INADDR_LOOPBACK));
+  ACE_SOCK_Dgram socket;
+  if (socket.open (address) == -1 || socket.get_local_addr (address) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Opening UDP loopback socket failed\n")), 1);
+    }
+
+  char first[] = "ab";
+  char last[] = "cde";
+  iovec parts[3] {};
+  parts[0].iov_base = first;
+  parts[0].iov_len = 2;
+  parts[1].iov_base = first;
+  parts[2].iov_base = last;
+  parts[2].iov_len = 3;
+  size_t sent {};
+  ssize_t const status = socket.send (parts, 3, sent, 0, address, nullptr, nullptr);
+  char received[6] {};
+  ACE_INET_Addr peer;
+  ACE_Time_Value const timeout (2);
+  bool const ok = status == 0 && sent == 5 &&
+                  socket.recv (received, sizeof (received), peer, 0, &timeout) == 5 &&
+                  ACE_OS::strcmp (received, "abcde") == 0;
+  char head[2] {};
+  char tail[] = "....";
+  parts[0].iov_base = head;
+  parts[1].iov_base = nullptr;
+  parts[2].iov_base = tail;
+  parts[2].iov_len = 4;
+  bool const scattered = socket.send ("abc", 3, address) == 3 &&
+                         socket.recv (parts, 3, peer) == 3 &&
+                         head[0] == 'a' && head[1] == 'b' && ACE_OS::strcmp (tail, "c...") == 0;
+  bool const empty = socket.send ("", 0, address) == 0 && socket.recv (parts, 3, peer) == 0 &&
+                     head[0] == 'a' && head[1] == 'b' && ACE_OS::strcmp (tail, "c...") == 0;
+  socket.close ();
+  if (!ok)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Expected one five-byte UDP datagram\n")), 1);
+    }
+  if (!scattered || !empty)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Incorrect scatter for a short or empty UDP datagram\n")), 1);
+    }
+  return 0;
+}
+
+#if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
+static int
+test_failed_vectored_receive ()
+{
+  char data {};
+  iovec part {};
+  part.iov_base = &data;
+  part.iov_len = 1;
+  int flags {};
+  size_t received = 1;
+  ssize_t const result = ACE_OS::recvfrom (ACE_INVALID_HANDLE, &part, 1, received, flags,
+                                           nullptr, nullptr, nullptr, nullptr);
+  if (result != -1 || errno != WSAENOTSOCK || received != 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Incorrect result for an invalid UDP socket\n")), 1);
+    }
+  return 0;
+}
+#endif
+
+#if defined (FIONREAD)
+static int
+test_empty_allocating_receive ()
+{
+  ACE_INET_Addr address (static_cast<u_short> (0), static_cast<ACE_UINT32> (INADDR_LOOPBACK));
+  ACE_SOCK_Dgram socket;
+  if (socket.open (address) == -1 || socket.get_local_addr (address) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Opening UDP loopback socket failed\n")), 1);
+    }
+
+  ACE_INET_Addr peer;
+  ACE_Time_Value const timeout (2);
+  iovec packet {};
+  char next {};
+  bool const ok = socket.send ("", 0, address) == 0 &&
+                  socket.recv (&packet, peer, 0, &timeout) == 0 &&
+                  packet.iov_len == 0 && packet.iov_base == nullptr &&
+                  peer == address &&
+                  socket.send ("x", 1, address) == 1 &&
+                  socket.recv (&next, 1, peer, 0, &timeout) == 1 && next == 'x';
+  socket.close ();
+  if (!ok)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Failed to consume an empty UDP datagram\n")), 1);
+    }
+  return 0;
+}
+#endif
+
 int run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("SOCK_Dgram_Test"));
 
-  int retval = spawn (AF_INET);
+  int retval = test_vectored_datagram ();
+#if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
+  if (retval == 0)
+    {
+      retval = test_failed_vectored_receive ();
+    }
+#endif
+#if defined (FIONREAD)
+  if (retval == 0)
+    {
+      retval = test_empty_allocating_receive ();
+    }
+#endif
+  if (retval == 0)
+    {
+      retval = spawn (AF_INET);
+    }
 
 #if defined (ACE_HAS_IPV6)
 
