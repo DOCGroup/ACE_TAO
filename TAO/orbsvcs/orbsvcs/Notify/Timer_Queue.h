@@ -29,7 +29,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Notify_Serv_Export TAO_Notify_Timer_Queue : public TAO_Notify_Timer
 {
 public:
-  using Ptr = TAO_Notify_Refcountable_Guard_T< TAO_Notify_Timer_Queue >;
+  using Ptr = TAO_Notify_Refcountable_Guard_T<TAO_Notify_Timer_Queue>;
 
   TAO_Notify_Timer_Queue ();
 
@@ -38,8 +38,8 @@ public:
 
   /// Schedule a timer
   long schedule_timer (ACE_Event_Handler *handler,
-                       ACE_Time_Value const &delay_time,
-                       ACE_Time_Value const &interval) override;
+                               ACE_Time_Value const &delay_time,
+                               ACE_Time_Value const &interval) override;
 
   /// Cancel Timer
   int cancel_timer (long timer_id) override;

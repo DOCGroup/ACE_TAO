@@ -18,7 +18,7 @@ public:
 
   /// @name Skeleton methods
   /// @{
-  char * get_string () override;
+  char *get_string () override;
 
   void shutdown () override;
   /// @}

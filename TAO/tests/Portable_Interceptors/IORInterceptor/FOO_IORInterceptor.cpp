@@ -43,7 +43,7 @@ FOO_IORInterceptor::establish_components (
   component.tag = FOO::COMPONENT_ID;
 
   CORBA::ULong const maximum   = encoded_data->maximum ();
-  CORBA::ULong const length    = encoded_data->length ();
+  CORBA::ULong const length = encoded_data->length ();
   CORBA::Octet * buffer  = encoded_data->get_buffer ();
   const CORBA::Boolean release = 0;  // OctetSeq retains ownership.
 
@@ -83,7 +83,7 @@ FOO_IORInterceptor::establish_components (
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t) Successfully retrieved effective policy.\n"));
     }
-  catch (CORBA::INV_POLICY const& ex)
+  catch (CORBA::INV_POLICY const &ex)
     {
       if (ex.minor () != (CORBA::OMGVMCID | 3))
         throw;
@@ -112,7 +112,7 @@ FOO_IORInterceptor::components_established (
       // The above call should NOT have succeeded.
       throw CORBA::INTERNAL ();
     }
-  catch (CORBA::BAD_INV_ORDER const& ex)
+  catch (CORBA::BAD_INV_ORDER const &ex)
     {
       if (ex.minor () != (CORBA::OMGVMCID | 14))
         {
@@ -135,7 +135,7 @@ FOO_IORInterceptor::components_established (
       // The above call should NOT have succeeded.
       throw CORBA::INTERNAL ();
     }
-  catch (CORBA::BAD_INV_ORDER const& ex)
+  catch (CORBA::BAD_INV_ORDER const &ex)
     {
       if (ex.minor () != (CORBA::OMGVMCID | 14))
         {
@@ -154,7 +154,7 @@ FOO_IORInterceptor::adapter_manager_state_changed (
 }
 
 void
-FOO_IORInterceptor:: adapter_state_changed (
+FOO_IORInterceptor::adapter_state_changed (
     PortableInterceptor::ObjectReferenceTemplateSeq const &,
     PortableInterceptor::AdapterState)
 {

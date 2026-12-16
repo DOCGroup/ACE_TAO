@@ -17,9 +17,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_CEC_TypedEventChannel::
-TAO_CEC_TypedEventChannel (TAO_CEC_TypedEventChannel_Attributes const& attr,
-                           TAO_CEC_Factory* factory,
-                           int own_factory)
+TAO_CEC_TypedEventChannel (TAO_CEC_TypedEventChannel_Attributes const &attr, TAO_CEC_Factory *factory, int own_factory)
   : typed_supplier_poa_ (PortableServer::POA::_duplicate (attr.typed_supplier_poa)),
     typed_consumer_poa_ (PortableServer::POA::_duplicate (attr.typed_consumer_poa)),
     orb_ (CORBA::ORB::_duplicate (attr.orb)),
@@ -85,7 +83,7 @@ namespace
       : orb_ (CORBA::ORB::_duplicate (orb)) {}
     CORBA::ORB_var orb_;
 
-    int handle_timeout (ACE_Time_Value const&, void const*) override
+    int handle_timeout (ACE_Time_Value const &, void const *) override
     {
       orb_->shutdown (true);
       return 0;
@@ -343,7 +341,7 @@ TAO_CEC_TypedEventChannel::cache_interface_description (char const *interface_)
             }
         }
     }
-  catch (CORBA::SystemException const& sysex)
+  catch (CORBA::SystemException const &sysex)
     {
       if (TAO_debug_level >= 4)
         {
@@ -352,7 +350,7 @@ TAO_CEC_TypedEventChannel::cache_interface_description (char const *interface_)
         }
       return -1;
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       if (TAO_debug_level >= 4)
         {

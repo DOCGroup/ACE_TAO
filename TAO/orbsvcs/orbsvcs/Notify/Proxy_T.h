@@ -44,39 +44,26 @@ public:
   /// SERVANT_TYPE may be a CosEvent servant without these Notify operations.
   /// Retain virtual here so both servant families can instantiate this template.
   virtual void validate_event_qos (
-    CosNotification::QoSProperties const & required_qos,
-    CosNotification::NamedPropertyRangeSeq_out available_qos
-  );
+    CosNotification::QoSProperties const &required_qos,
+    CosNotification::NamedPropertyRangeSeq_out available_qos);
 
- virtual CosNotification::QoSProperties * get_qos (
-  );
+  virtual CosNotification::QoSProperties *get_qos ();
 
-  virtual void set_qos (
-    CosNotification::QoSProperties const & qos
-  );
+  virtual void set_qos (CosNotification::QoSProperties const &qos);
 
   virtual void validate_qos (
-    CosNotification::QoSProperties const & required_qos,
-    CosNotification::NamedPropertyRangeSeq_out available_qos
-  );
+    CosNotification::QoSProperties const &required_qos,
+    CosNotification::NamedPropertyRangeSeq_out available_qos);
 
-  virtual CosNotifyFilter::FilterID add_filter (
-    CosNotifyFilter::Filter_ptr new_filter
-  );
+  virtual CosNotifyFilter::FilterID add_filter (CosNotifyFilter::Filter_ptr new_filter);
 
-  virtual void remove_filter (
-    CosNotifyFilter::FilterID filter
-  );
+  virtual void remove_filter (CosNotifyFilter::FilterID filter);
 
-  virtual CosNotifyFilter::Filter_ptr get_filter (
-    CosNotifyFilter::FilterID filter
-  );
+  virtual CosNotifyFilter::Filter_ptr get_filter (CosNotifyFilter::FilterID filter);
 
-  virtual CosNotifyFilter::FilterIDSeq * get_all_filters (
-  );
+  virtual CosNotifyFilter::FilterIDSeq *get_all_filters ();
 
-  virtual void remove_all_filters (
-  );
+  virtual void remove_all_filters ();
 };
 
 #if defined ACE_HAS_EXPLICIT_TEMPLATE_INSTANTIATION_EXPORT

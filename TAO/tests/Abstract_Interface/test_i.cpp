@@ -3,7 +3,7 @@
 #include "ace/OS_NS_string.h"
 
 char *
-foo_i::foo_op (char const * inarg)
+foo_i::foo_op (char const *inarg)
 {
   CORBA::String_var retval = CORBA::string_dup ("bad");
 
@@ -20,7 +20,7 @@ foo_i::foo_op (char const * inarg)
 }
 
 char *
-foo_i::base_op (char const * inarg)
+foo_i::base_op (char const *inarg)
 {
   CORBA::String_var retval = CORBA::string_dup ("bad");
 
@@ -68,8 +68,7 @@ void
 passer_i::pass_state (base_out outarg)
 {
   TreeController_var tc;
-  ACE_NEW (tc.inout (),
-           OBV_TreeController);
+  ACE_NEW (tc.inout (), OBV_TreeController);
 
   // Create the root node.
   StringNode_var sn;

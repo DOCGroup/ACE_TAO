@@ -45,7 +45,7 @@ private:
 };
 
 class Controller_Handler
-  :  public virtual POA_Test::AMI_ControllerHandler
+  : public virtual POA_Test::AMI_ControllerHandler
 {
 public:
   Controller_Handler (TAO_SYNCH_MUTEX *mutex,

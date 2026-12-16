@@ -45,7 +45,7 @@ make_iogr (char const* domain_id, CORBA::ULongLong group_id, CORBA::ULong group_
   FT::TagFTGroupTaggedComponent ft_tag_component;
   // Create the list
   TAO_IOP::TAO_IOR_Manipulation::IORList iors (number_of_servers);
-  iors.length(number_of_servers);
+  iors.length (number_of_servers);
   for (CORBA::ULong i = 0; i < number_of_servers; ++i)
     {
       iors [i] = CORBA::Object::_duplicate (refs[i].in ());
@@ -89,7 +89,7 @@ make_iogr (char const* domain_id, CORBA::ULongLong group_id, CORBA::ULong group_
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   CORBA::Boolean result = 0;
   try
@@ -126,7 +126,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             orb->string_to_object(ior);
 
           servers[i] =
-            Test::Hello::_narrow(tmp.in ());
+            Test::Hello::_narrow (tmp.in ());
 
           if (CORBA::is_nil (servers[i].in ()))
             {
@@ -150,7 +150,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           result = 1;
           ACE_DEBUG ((LM_ERROR, "Error: REGRESSION identified by server %u. Test Failed !!\n", last_server));
         }
-      catch (CORBA::COMM_FAILURE const&)
+      catch (CORBA::COMM_FAILURE const &)
         {
           // We can't use the word exception for fear of upsetting the build log parser
           ACE_DEBUG ((LM_DEBUG, "Client caught one of those things that is normally used to indicate a problem ("
@@ -172,7 +172,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Test failed (Not regression) because unexpected exception caught:");

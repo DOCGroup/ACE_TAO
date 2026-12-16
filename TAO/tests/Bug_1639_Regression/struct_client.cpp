@@ -39,15 +39,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::Any any_union_alias;
 
       // Write the structs and unions to anys so we can get the TypeCode info.
-    any_struct <<= my_struct;
-    any_struct_alias <<= my_struct_alias;
-    any_union <<= my_union;
-    any_union_alias <<= my_union_alias;
+      any_struct <<= my_struct;
+      any_struct_alias <<= my_struct_alias;
+      any_union <<= my_union;
+      any_union_alias <<= my_union_alias;
 
       // Explicitly set the TypeCode for the aliased types because the any
       // doesn't take care of aliases.
-    any_struct_alias.type(_tc_MyStructAlias);
-    any_union_alias.type(_tc_MyUnionAlias);
+    any_struct_alias.type (_tc_MyStructAlias);
+    any_union_alias.type (_tc_MyUnionAlias);
 
     CORBA::TypeCode_var tc_struct = any_struct.type();
     CORBA::TypeCode_var tc_struct_alias = any_struct_alias.type();

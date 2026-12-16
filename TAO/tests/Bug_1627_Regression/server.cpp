@@ -38,7 +38,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -92,8 +92,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_OS::fclose (output_file);
 
       ACE_DEBUG ((LM_DEBUG,
-                      "SERVER (%P): Activated as file://%s\n",
-                      ior_output_file));
+                  "SERVER (%P): Activated as file://%s\n",
+                  ior_output_file));
 
       poa_manager->activate ();
 
@@ -101,7 +101,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       root_poa->destroy (true, true);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("SERVER (%P): Caught exception:");
       return 1;

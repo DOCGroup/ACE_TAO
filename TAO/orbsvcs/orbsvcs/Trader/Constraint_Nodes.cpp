@@ -282,7 +282,7 @@ TAO_Property_Constraint::expr_type () const
   return TAO_IDENT;
 }
 
-char const*
+char const *
 TAO_Property_Constraint::name () const
 {
   return name_;
@@ -374,7 +374,7 @@ TAO_Literal_Constraint (CORBA::Any* any)
     break;
     case TAO_STRING:
       {
-        char const* s;
+        char const *s;
         any_ref >>= s;
         this->op_.str_ = CORBA::string_dup (s);
       }
@@ -494,7 +494,7 @@ TAO_Literal_Constraint::operator CORBA::Double () const
   return return_value;
 }
 
-TAO_Literal_Constraint::operator char const* () const
+TAO_Literal_Constraint::operator char const *() const
 {
   return (this->type_ == TAO_STRING) ? this->op_.str_ : nullptr;
 }

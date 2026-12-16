@@ -8,7 +8,7 @@
 #include "orbsvcs/AV/Policy.h"
 
 class FTP_Server_Callback
-  :public TAO_AV_Callback
+  : public TAO_AV_Callback
 {
 public:
   int handle_stop () override;
@@ -19,7 +19,7 @@ public:
 };
 
 class FTP_Server_FlowEndPoint
-  :public TAO_FlowConsumer
+  : public TAO_FlowConsumer
 {
 public:
   FTP_Server_FlowEndPoint ();

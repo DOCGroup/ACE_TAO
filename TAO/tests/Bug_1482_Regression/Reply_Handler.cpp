@@ -18,7 +18,7 @@ Reply_Handler::next_prime_excep (
     {
       ex->raise_exception ();
     }
-  catch (CORBA::COMM_FAILURE const& )
+  catch (CORBA::COMM_FAILURE const &)
     {
       /*ACE_DEBUG ((LM_DEBUG,
                   "Callback method <next_prime_excep> called:\n"));

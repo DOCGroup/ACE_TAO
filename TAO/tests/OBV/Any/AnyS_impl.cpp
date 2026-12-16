@@ -1,11 +1,11 @@
 #include "AnyS_impl.h"
 
 Test_impl::Test_impl (CORBA::ORB_ptr orb)
-    : orb_ (CORBA::ORB::_duplicate (orb))
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
-CORBA::Any*
+CORBA::Any *
 Test_impl::get_something (
     CORBA::Boolean need_vb)
 {
@@ -35,11 +35,11 @@ Test_impl::get_something (
       ret_val.inout () <<= &va_ptr;
     }
 
-  return ret_val._retn();
+  return ret_val._retn ();
 }
 
 OBV_AnyTest::VB *
-Test_impl::get_vb()
+Test_impl::get_vb ()
 {
   CORBA::ULong const magic = 3145;
 
@@ -47,7 +47,7 @@ Test_impl::get_vb()
   ACE_NEW_RETURN (vb.inout (), OBV_OBV_AnyTest::VB, nullptr);
 
   vb->id (magic);
-  return vb._retn();
+  return vb._retn ();
 }
 
 void

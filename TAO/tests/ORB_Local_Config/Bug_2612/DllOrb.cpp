@@ -53,7 +53,7 @@ int DllOrb::init (int argc, ACE_TCHAR *argv[])
 
     if (m_failPrePostInit < 3)
       {
-        ACE_DEBUG((LM_DEBUG, "TEST (%P|%t) Pre-ORB initialization ...\n"));
+        ACE_DEBUG ((LM_DEBUG, "TEST (%P|%t) Pre-ORB initialization ...\n"));
 
         // -----------------------------------------------------------------
         // Pre-ORB initialization steps necessary for proper DLL ORB
@@ -97,11 +97,11 @@ int DllOrb::init (int argc, ACE_TCHAR *argv[])
     return -1;
   }
   catch (...)
-  {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) init failed\n")),
-                      -1);
-  }
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%P|%t) init failed\n")),
+                        -1);
+    }
 
 #if defined (ACE_HAS_THREADS)
   mp_barrier = new ACE_Thread_Barrier (threadCnt + 1);
@@ -127,7 +127,7 @@ int DllOrb::fini ()
       mv_poaManager = PortableServer::POAManager::_nil();
 
       // attempt to protect against sporadic BAD_INV_ORDER exceptions
-      ACE_OS::sleep(ACE_Time_Value(0, 500));
+      ACE_OS::sleep (ACE_Time_Value (0, 500));
 
       mv_orb->shutdown(true);
     }
@@ -136,7 +136,7 @@ int DllOrb::fini ()
     ex._tao_print_exception (ACE_TEXT ("(%P|%t) fini failed:"));
     return -1;
   }
-  catch(...)
+  catch (...)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("(%P|%t) fini failed to deactivate/shutdown\n")),
@@ -144,7 +144,7 @@ int DllOrb::fini ()
     }
 
   // Wait for our threads to finish.
-  this->wait();
+  this->wait ();
 
 #if defined (ACE_HAS_THREADS)
   delete mp_barrier;
@@ -166,7 +166,7 @@ int DllOrb::fini ()
 
   if (m_failPrePostInit < 3)
     {
-      ACE_DEBUG((LM_DEBUG, "TEST (%P|%t) Post-ORB finalization ...\n"));
+      ACE_DEBUG ((LM_DEBUG, "TEST (%P|%t) Post-ORB finalization ...\n"));
 
       // -----------------------------------------------------------------
       // Post-ORB finalization steps necessary for proper DLL ORB
@@ -209,7 +209,7 @@ int DllOrb::svc ()
     ex._tao_print_exception (ACE_TEXT ("(%P|%t) svc - orb->run() failed:"));
     return -1;
   }
-  catch(...)
+  catch (...)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("(%P|%t) svc got some exception\n")),

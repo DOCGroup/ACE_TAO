@@ -20,10 +20,7 @@ TAO_POAManager_Factory::~TAO_POAManager_Factory ()
 }
 
 ::PortableServer::POAManager_ptr
-TAO_POAManager_Factory::create_POAManager (
-  char const * id,
-  const ::CORBA::PolicyList & policies
-  )
+TAO_POAManager_Factory::create_POAManager (char const *id, const ::CORBA::PolicyList & policies)
 {
   // Validate the policy.
   TAO_POA_Policy_Set tao_policies (TAO_POA_Policy_Set (this->object_adapter_.default_poa_policies ()));
@@ -88,8 +85,8 @@ TAO_POAManager_Factory::list ()
 
   CORBA::ULong index = 0;
   for (POAMANAGERSET::iterator iterator = this->poamanager_set_.begin ();
-        iterator != this->poamanager_set_.end ();
-        ++iterator, ++index)
+       iterator != this->poamanager_set_.end ();
+       ++iterator, ++index)
     {
       ::PortableServer::POAManager_ptr poamanager = (*iterator);
       poamanagers[index] =
@@ -100,14 +97,14 @@ TAO_POAManager_Factory::list ()
 }
 
 ::PortableServer::POAManager_ptr
-TAO_POAManager_Factory::find (char const * id)
+TAO_POAManager_Factory::find (char const *id)
 {
   ::PortableServer::POAManager_ptr poamanager =
     ::PortableServer::POAManager::_nil();
 
   for (POAMANAGERSET::iterator iterator = this->poamanager_set_.begin ();
-        iterator != this->poamanager_set_.end ();
-        ++iterator)
+       iterator != this->poamanager_set_.end ();
+       ++iterator)
     {
       CORBA::String_var poamanagerid = (*iterator)->get_id ();
 
@@ -125,8 +122,8 @@ void
 TAO_POAManager_Factory::remove_all_poamanagers ()
 {
   for (POAMANAGERSET::iterator iterator = this->poamanager_set_.begin ();
-        iterator != this->poamanager_set_.end ();
-        ++iterator)
+       iterator != this->poamanager_set_.end ();
+       ++iterator)
     {
       ::PortableServer::POAManager_ptr poamanager = (*iterator);
       CORBA::release (poamanager);

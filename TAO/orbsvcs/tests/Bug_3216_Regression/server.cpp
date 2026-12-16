@@ -15,7 +15,7 @@ TAO_IOP::TAO_IOR_Manipulation_var iorm = nullptr;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -45,7 +45,7 @@ make_iogr (char const *domain_id, CORBA::ULongLong group_id, CORBA::ULong group_
   FT::TagFTGroupTaggedComponent ft_tag_component;
   // Create the list
   TAO_IOP::TAO_IOR_Manipulation::IORList iors (1);
-  iors.length(1);
+  iors.length (1);
   iors [0] = CORBA::Object::_duplicate (ref);
 
   CORBA::Object_var new_ref =
@@ -95,7 +95,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+        orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -139,7 +139,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ObjectId_var server_id =
         PortableServer::string_to_ObjectId ("server_id");
 
-      my_poa->activate_object_with_id (server_id.in (),hello_impl);
+      my_poa->activate_object_with_id (server_id.in (), hello_impl);
 
       CORBA::Object_var hello = my_poa->id_to_reference (server_id.in ());
 

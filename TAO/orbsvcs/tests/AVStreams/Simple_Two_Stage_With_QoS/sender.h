@@ -38,10 +38,8 @@ protected:
   TAO_AV_Callback callback_;
 };
 
-using SENDER_ENDPOINT_STRATEGY = TAO_AV_Endpoint_Reactive_Strategy_A
-          <Sender_StreamEndPoint,
-           TAO_VDev,
-           AV_Null_MediaCtrl>;
+using SENDER_ENDPOINT_STRATEGY = TAO_AV_Endpoint_Reactive_Strategy_A<
+  Sender_StreamEndPoint, TAO_VDev, AV_Null_MediaCtrl>;
 
 /// Configures and runs the AVStreams sender.
 class Sender

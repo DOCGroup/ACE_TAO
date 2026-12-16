@@ -67,15 +67,15 @@ public:
 };
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
       bool endpoint_found = false;
       for (int i = 0; i < argc; i++)
         {
-          if ((ACE_OS::strcasecmp (argv[i],ACE_TEXT("-ORBEndpoint")) == 0) ||
-              (ACE_OS::strcasecmp (argv[i],ACE_TEXT("-ORBListenEndpoints")) == 0))
+          if ((ACE_OS::strcasecmp (argv [i], ACE_TEXT ("-ORBEndpoint")) == 0) ||
+              (ACE_OS::strcasecmp (argv [i], ACE_TEXT ("-ORBListenEndpoints")) == 0))
             endpoint_found = 1;
         }
 
@@ -111,7 +111,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                            " (%P|%t) Panic: nil IORTable\n"),
                           1);
 
-      ORB_Killer killer (orb.in());
+      ORB_Killer killer (orb.in ());
       test_i *servant {};
       ACE_NEW_RETURN (servant,
                       test_i (std::addressof (killer)),
@@ -141,7 +141,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ORB_Run_Task ort (orb.in ());
       ort.activate (THR_NEW_LWP | THR_JOINABLE, 3);
       ACE_DEBUG ((LM_DEBUG,"(%P|%t) server - ORB running\n"));
-
 
       // Output the IOR to the <ior_output_file> - to signal readiness.
       FILE *output_file = ACE_OS::fopen (ior_output_file, "w");

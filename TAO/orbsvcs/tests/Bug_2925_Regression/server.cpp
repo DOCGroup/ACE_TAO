@@ -11,7 +11,7 @@ const ACE_TCHAR *ior_output_file = 0;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("u:o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("u:o:"));
   const unsigned char full_success = 0x03;
   unsigned char success = 0;
 
@@ -51,7 +51,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  MessageLog logger(HELLO_CALL_NUMBER);
+  MessageLog logger (HELLO_CALL_NUMBER);
 
   try
     {
@@ -59,7 +59,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+        orb->resolve_initial_references ("RootPOA");
 
       PortableGroup::GOA_var root_poa =
         PortableGroup::GOA::_narrow (poa_object.in ());
@@ -131,7 +131,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                            "\n (%P|%t) ERROR: No single call got through to the server\n"),
                            3);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught in server main ():");
       return 4;

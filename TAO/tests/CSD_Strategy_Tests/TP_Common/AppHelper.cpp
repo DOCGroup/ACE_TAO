@@ -1,9 +1,7 @@
 #include "AppHelper.h"
 
 void
-AppHelper::ref_to_file(CORBA::ORB_ptr    orb,
-                       CORBA::Object_ptr obj,
-                       ACE_TCHAR const*  filename)
+AppHelper::ref_to_file(CORBA::ORB_ptr    orb, CORBA::Object_ptr obj, ACE_TCHAR const *filename)
 {
   CORBA::String_var ior = orb->object_to_string(obj);
 
@@ -22,7 +20,7 @@ AppHelper::ref_to_file(CORBA::ORB_ptr    orb,
 }
 
 PortableServer::POA_ptr
-AppHelper::create_poa(char const*                    name,
+AppHelper::create_poa(char const *name,
                       PortableServer::POA_ptr        root_poa,
                       PortableServer::POAManager_ptr mgr,
                       CORBA::PolicyList&             policies)
@@ -77,7 +75,7 @@ AppHelper::validate_connection (CORBA::Object_ptr obj)
 #endif /* TAO_HAS_MESSAGING == 1 */
           return true;
         }
-      catch (CORBA::Exception const&)
+      catch (CORBA::Exception const &)
         {
         }
     }

@@ -38,13 +38,13 @@ class ASNMP_Export OctetStr : public  SnmpSyntax
 {
 public:
   /// construct octet from byte buffer, assume c style string if size == -1
-  OctetStr( char const *string = "", long size = -1);
+  OctetStr (char const *string = "", long size = -1);
 
   /// constructor using another octet object
-  OctetStr ( OctetStr const &octet);
+  OctetStr (OctetStr const &octet);
 
   /// destructor
-  ~OctetStr();
+  ~OctetStr ();
 
   /// syntax type
   SmiUINT32 get_syntax() override;
@@ -53,55 +53,55 @@ public:
   void set_data( SmiBYTE const* string, long int size = -1);
 
   /// assignment to a string operator overloaded
-  OctetStr& operator=( char const *string);
+  OctetStr &operator= (char const *string);
 
   /// assignment to another oid object overloaded
-  OctetStr& operator=( OctetStr const &octet);
+  OctetStr &operator= (OctetStr const &octet);
 
   /// equivlence operator overloaded
-  friend ASNMP_Export bool operator==( OctetStr const &lhs, OctetStr const &rhs);
+  friend ASNMP_Export bool operator== (OctetStr const &lhs, OctetStr const &rhs);
 
   /// not equivlence operator overloaded
-  friend ASNMP_Export bool operator!=( OctetStr const &lhs, OctetStr const &rhs);
+  friend ASNMP_Export bool operator!= (OctetStr const &lhs, OctetStr const &rhs);
 
   /// less than < overloaded
-  friend ASNMP_Export bool operator<( OctetStr const &lhs, OctetStr const &rhs);
+  friend ASNMP_Export bool operator< (OctetStr const &lhs, OctetStr const &rhs);
 
   /// less than <= overloaded
-  friend ASNMP_Export bool operator<=( OctetStr const &lhs,OctetStr const &rhs);
+  friend ASNMP_Export bool operator<= (OctetStr const &lhs, OctetStr const &rhs);
 
   /// greater than > overloaded
-  friend ASNMP_Export bool operator>( OctetStr const &lhs, OctetStr const &rhs);
+  friend ASNMP_Export bool operator> (OctetStr const &lhs, OctetStr const &rhs);
 
   /// greater than >= overloaded
-  friend ASNMP_Export bool operator>=( OctetStr const &lhs, OctetStr const &rhs);
+  friend ASNMP_Export bool operator>= (OctetStr const &lhs, OctetStr const &rhs);
 
   /// equivlence operator overloaded
-  friend ASNMP_Export bool operator==( OctetStr const &lhs,char const *rhs);
+  friend ASNMP_Export bool operator== (OctetStr const &lhs, char const *rhs);
 
   /// not equivlence operator overloaded
-  friend ASNMP_Export bool operator!=( OctetStr const &lhs,char const  *rhs);
+  friend ASNMP_Export bool operator!= (OctetStr const &lhs, char const *rhs);
 
   /// less than < operator overloaded
-  friend ASNMP_Export bool operator<( OctetStr const &lhs,char const  *rhs);
+  friend ASNMP_Export bool operator< (OctetStr const &lhs, char const *rhs);
 
   /// less than <= operator overloaded
-  friend ASNMP_Export bool operator<=( OctetStr const &lhs,char  *rhs);
+  friend ASNMP_Export bool operator<= (OctetStr const &lhs, char *rhs);
 
   /// greater than > operator overloaded
-  friend ASNMP_Export bool operator>( OctetStr const &lhs,char const  *rhs);
+  friend ASNMP_Export bool operator> (OctetStr const &lhs, char const *rhs);
 
   /// greater than >= operator overloaded
-  friend ASNMP_Export bool operator>=( OctetStr const &lhs,char const  *rhs);
+  friend ASNMP_Export bool operator>= (OctetStr const &lhs, char const *rhs);
 
   /// append operator, appends a string
-  OctetStr& operator+=( char const  *a);
+  OctetStr &operator+= (char const *a);
 
   /// appends an int
   OctetStr& operator+=( const char c);
 
   /// append one octetStr to another
-  OctetStr& operator+=( OctetStr const& octetstr);
+  OctetStr &operator+= (OctetStr const &octetstr);
 
   /// for non const [], allows reading and writing
   SmiBYTE& operator[]( int position);
@@ -115,25 +115,25 @@ public:
   int left_comparison( const long n, OctetStr const &o) const;
 
   /// return the len of the oid
-  size_t length() const ;
+  size_t length () const;
 
   /// returns validity
   int valid() const override;
 
   /// returns pointer to internal data
-  SmiBYTE *data() const;
+  SmiBYTE *data () const;
 
   /// get a printable ASCII value
-  char const *to_string() override;
+  char const *to_string () override;
 
   /// get an ASCII formattted hex dump of the contents
-  char const *to_string_hex();
+  char const *to_string_hex ();
 
   /// create a new instance of this Value
-  SnmpSyntax  *clone() const override;
+  SnmpSyntax *clone () const override;
 
   /// copy an instance of this Value
-  SnmpSyntax& operator=( SnmpSyntax &val) override;
+  SnmpSyntax &operator= (SnmpSyntax &val) override;
 
 protected:
   //----[ instance variables ]

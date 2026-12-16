@@ -51,7 +51,7 @@ void Stats::output() {
   for(i = 0; i < 2*thread_count_; i++) {
     //    cerr << " " << ((init_fini_[i].type == THREAD_START) ? "START": "END") << " " << init_fini_[i].timestamp.sec() << "." << init_fini_[i].timestamp.usec() << endl;
     if(init_fini_[i].type == THREAD_START) {
-      if(++thread_peak > max)
+      if (++thread_peak > max)
         max = thread_peak;
     }
     else thread_peak--;

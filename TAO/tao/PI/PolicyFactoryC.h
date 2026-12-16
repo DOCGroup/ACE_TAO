@@ -86,15 +86,9 @@ namespace PortableInterceptor
 
     static void _tao_release (PolicyFactory_ptr obj);
 
-    static PolicyFactory_ptr _narrow (
-        ::CORBA::Object_ptr obj
+    static PolicyFactory_ptr _narrow (::CORBA::Object_ptr obj);
 
-      );
-
-    static PolicyFactory_ptr _unchecked_narrow (
-        ::CORBA::Object_ptr obj
-
-      );
+    static PolicyFactory_ptr _unchecked_narrow (::CORBA::Object_ptr obj);
 
     static PolicyFactory_ptr _nil ()
     {
@@ -105,24 +99,15 @@ namespace PortableInterceptor
     // TAO_IDL - Generated from
     // be\be_visitor_operation/operation_ch.cpp:46
 
-    virtual ::CORBA::Policy_ptr create_policy (
-        ::CORBA::PolicyType type,
-        const ::CORBA::Any & value
-      ) = 0;
+    virtual ::CORBA::Policy_ptr create_policy (::CORBA::PolicyType type, const ::CORBA::Any & value) = 0;
 
     // Hand-crafted addition.
-    virtual ::CORBA::Policy_ptr _create_policy (
-        CORBA::PolicyType type
-
-      );
+    virtual ::CORBA::Policy_ptr _create_policy (CORBA::PolicyType type);
 
     // TAO_IDL - Generated from
     // be\be_visitor_interface/interface_ch.cpp:210
 
-    ::CORBA::Boolean _is_a (
-        char const *type_id
-
-      ) override;
+    ::CORBA::Boolean _is_a (char const* type_id) override;
 
     char const* _interface_repository_id () const override;
     ::CORBA::Boolean marshal (TAO_OutputCDR &cdr) override;
@@ -159,17 +144,10 @@ namespace TAO
   template<>
   struct TAO_PI_Export Objref_Traits< ::PortableInterceptor::PolicyFactory>
   {
-    static ::PortableInterceptor::PolicyFactory_ptr duplicate (
-        ::PortableInterceptor::PolicyFactory_ptr
-      );
-    static void release (
-        ::PortableInterceptor::PolicyFactory_ptr
-      );
+    static ::PortableInterceptor::PolicyFactory_ptr duplicate (::PortableInterceptor::PolicyFactory_ptr);
+    static void release (::PortableInterceptor::PolicyFactory_ptr);
     static ::PortableInterceptor::PolicyFactory_ptr nil ();
-    static ::CORBA::Boolean marshal (
-        ::PortableInterceptor::PolicyFactory_ptr p,
-        TAO_OutputCDR & cdr
-      );
+    static ::CORBA::Boolean marshal (::PortableInterceptor::PolicyFactory_ptr p, TAO_OutputCDR & cdr);
   };
 
 #endif /* end #if !defined */

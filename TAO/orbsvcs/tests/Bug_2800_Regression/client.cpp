@@ -31,7 +31,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -41,10 +41,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         return 1;
 
       CORBA::Object_var tmp =
-        orb->string_to_object("corbaloc:iiop:1.2@localhost:9931/NameService");
+        orb->string_to_object ("corbaloc:iiop:1.2@localhost:9931/NameService");
 
       CosNaming::NamingContext_var root =
-        CosNaming::NamingContext::_narrow(tmp.in());
+        CosNaming::NamingContext::_narrow (tmp.in ());
 
       if (CORBA::is_nil (root.in ()))
         {
@@ -56,9 +56,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_INFO, "**** Narrowed root NamingContext\n"));
 
       CosNaming::Name name;
-      name.length(2);
-      name[0].id = CORBA::string_dup("example");
-      name[1].id = CORBA::string_dup("Hello");
+      name.length (2);
+      name[0].id = CORBA::string_dup ("example");
+      name[1].id = CORBA::string_dup ("Hello");
 
       try
         {
@@ -82,7 +82,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
           hello->shutdown ();
         }
-      catch (CosNaming::NamingContext::CannotProceed const&)
+      catch (CosNaming::NamingContext::CannotProceed const &)
         {
           ACE_DEBUG ((LM_DEBUG, "Caught correct exception\n"));
         }
@@ -101,7 +101,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       orb->shutdown ();
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

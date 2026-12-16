@@ -119,7 +119,7 @@ TAO::FT_PG_Object_Group_Storable::add_member_to_iogr (CORBA::Object_ptr member)
       return CORBA::Object::_nil ();
     }
 
-  char const* member_type_id = member->_stubobj ()->type_id.in ();
+  char const *member_type_id = member->_stubobj ()->type_id.in ();
 
   if ((this->members_.current_size () == 0) &&
       (std::strcmp (this->type_id_, member_type_id) != 0) )
@@ -131,7 +131,7 @@ TAO::FT_PG_Object_Group_Storable::add_member_to_iogr (CORBA::Object_ptr member)
            this->tagged_component_.group_domain_id,
            this->tagged_component_.object_group_id);
       }
-      catch (CORBA::Exception const&)
+      catch (CORBA::Exception const &)
         {
           ORBSVCS_ERROR ((LM_ERROR,
                       ACE_TEXT ("(%P|%t) ERROR: Unable to add member ")

@@ -10,7 +10,7 @@ const ACE_TCHAR *ior_file = ACE_TEXT ("Messenger.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -34,7 +34,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR * argv[])
+ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 {
   try
     {
@@ -46,7 +46,7 @@ ACE_TMAIN(int argc, ACE_TCHAR * argv[])
       CORBA::Object_var obj = orb->resolve_initial_references("RootPOA");
       PortableServer::POA_var poa = PortableServer::POA::_narrow(obj.in());
       PortableServer::POAManager_var mgr = poa->the_POAManager();
-      mgr->activate();
+      mgr->activate ();
 
       Messenger_i messenger_servant (orb.in ());
       PortableServer::ObjectId_var oid = poa->activate_object (std::addressof (messenger_servant));
@@ -61,12 +61,11 @@ ACE_TMAIN(int argc, ACE_TCHAR * argv[])
       orb->run ();
       orb->destroy ();
     }
-
-  catch(CORBA::Exception const& ex)
-  {
+  catch (CORBA::Exception const &ex)
+    {
       std::cerr << "Caught exception: " << ex << std::endl;
       return 1;
-  }
+    }
 
   return 0;
 }

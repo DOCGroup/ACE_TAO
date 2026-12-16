@@ -30,14 +30,14 @@ TAO_Notify_Tests_RT_Test_FilterFactory::create (PortableServer::POA_ptr filter_p
 void
 TAO_Notify_Tests_RT_Test_FilterFactory::destroy ()
 {
-  if (CORBA::is_nil(this->filter_poa_.in ()))
+  if (CORBA::is_nil (this->filter_poa_.in ()))
     return;
-  PortableServer::ServantBase_var guard(this);
+  PortableServer::ServantBase_var guard (this);
   try
     {
       PortableServer::ObjectId_var id =
         this->filter_poa_->servant_to_id (this);
-      this->filter_poa_->deactivate_object (id.in());
+      this->filter_poa_->deactivate_object (id.in ());
     }
   catch (CORBA::Exception const&)
     {
@@ -46,7 +46,7 @@ TAO_Notify_Tests_RT_Test_FilterFactory::destroy ()
 }
 
 CosNotifyFilter::Filter_ptr
-TAO_Notify_Tests_RT_Test_FilterFactory::create_filter (char const *constraint_grammar)
+TAO_Notify_Tests_RT_Test_FilterFactory::create_filter (char const* constraint_grammar)
 {
   if (TAO_debug_level)
     ACE_DEBUG ((LM_DEBUG, "(%P, %t)In TAO_Notify_Tests_RT_Test_FilterFactory::create_filter\n"));
@@ -76,9 +76,8 @@ TAO_Notify_Tests_RT_Test_FilterFactory::create_filter (char const *constraint_gr
 }
 
 CosNotifyFilter::MappingFilter_ptr
-TAO_Notify_Tests_RT_Test_FilterFactory::create_mapping_filter (char const * /*constraint_grammar*/,
-                                                  CORBA::Any const & /*default_value*/
-                                                  )
+TAO_Notify_Tests_RT_Test_FilterFactory::create_mapping_filter (
+  char const* /*constraint_grammar*/, CORBA::Any const& /*default_value*/)
 {
   throw CORBA::NO_IMPLEMENT ();
 }

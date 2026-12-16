@@ -128,7 +128,7 @@ ACEXML_Attribute::setAttribute (ACEXML_Char const *uri,
 ACEXML_INLINE ACEXML_Attribute &
 ACEXML_Attribute::operator= (ACEXML_Attribute const &rhs)
 {
-  if (this != std::addressof (rhs))             // Check for self assignment
+  if (this != std::addressof (rhs)) // Check for self assignment
     {
       this->uri (rhs.uri ());
       this->qName (rhs.qName ());

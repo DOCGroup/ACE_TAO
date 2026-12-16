@@ -78,7 +78,7 @@ Server_i::add_IOR_to_table (CORBA::String_var ior)
 
       adapter->bind (this->ins_, ior.in ());
     }
-  catch (CORBA::SystemException const& ex)
+  catch (CORBA::SystemException const &ex)
     {
       ex._tao_print_exception ("Exception caugh in add_IOR_to_table");
     }
@@ -88,8 +88,7 @@ Server_i::add_IOR_to_table (CORBA::String_var ior)
 
 // Initialize the server.
 int
-Server_i::init (int argc,
-                ACE_TCHAR *argv[])
+Server_i::init (int argc, ACE_TCHAR *argv[])
 {
   // Call the init of <TAO_ORB_Manager> to initialize the ORB and
   // create a child POA under the root POA.
@@ -141,7 +140,7 @@ Server_i::init (int argc,
         }
 
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "\tException in activation of POA");

@@ -33,13 +33,12 @@ namespace Kokyu
   {
   public:
     /// Configure the dispatcher.
-    int init (Dispatcher_Attributes const&);
+    int init (Dispatcher_Attributes const &);
 
     int activate ();
 
     /// dispatch a command (eg. event) based on the QoS supplied.
-    int dispatch (Dispatch_Command const*,
-                  QoSDescriptor const&);
+    int dispatch (Dispatch_Command const *, QoSDescriptor const &);
 
     /// shutdown the dispatcher.
     int shutdown ();
@@ -51,11 +50,10 @@ namespace Kokyu
     /// Instead make them private and use the template method
     /// pattern - "Virtually Yours" article in CUJ Experts Forum.
 
-    virtual int init_i (Dispatcher_Attributes const&) =0;
-    virtual int dispatch_i (Dispatch_Command const*,
-                            QoSDescriptor const&) =0;
-    virtual int shutdown_i () =0;
-    virtual int activate_i () =0;
+    virtual int init_i (Dispatcher_Attributes const &) = 0;
+    virtual int dispatch_i (Dispatch_Command const *, QoSDescriptor const &) = 0;
+    virtual int shutdown_i () = 0;
+    virtual int activate_i () = 0;
 
   protected:
     int thr_creation_flags_;

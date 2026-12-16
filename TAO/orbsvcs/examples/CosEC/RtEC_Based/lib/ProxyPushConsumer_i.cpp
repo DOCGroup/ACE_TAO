@@ -69,7 +69,7 @@ TAO_CosEC_PushSupplierWrapper::disconnect_push_supplier ()
 }
 
 TAO_CosEC_ProxyPushConsumer_i::TAO_CosEC_ProxyPushConsumer_i (RtecEventChannelAdmin::SupplierQOS const &qos,
-                                                              RtecEventChannelAdmin::ProxyPushConsumer_ptr proxypushconsumer)
+   RtecEventChannelAdmin::ProxyPushConsumer_ptr proxypushconsumer)
   : qos_ (qos),
     proxypushconsumer_ (RtecEventChannelAdmin::ProxyPushConsumer::_duplicate (proxypushconsumer)),
     wrapper_ (0)
@@ -143,7 +143,7 @@ TAO_CosEC_ProxyPushConsumer_i::connect_push_supplier (CosEventComm::PushSupplier
                     TAO_CosEC_PushSupplierWrapper (push_supplier),
                     CORBA::NO_MEMORY ());
 
-  std::unique_ptr <TAO_CosEC_PushSupplierWrapper> auto_wrapper (wrapper);
+  std::unique_ptr<TAO_CosEC_PushSupplierWrapper> auto_wrapper (wrapper);
 
   RtecEventComm::PushSupplier_ptr rtecpushsupplier
     = auto_wrapper.get ()->_this ();

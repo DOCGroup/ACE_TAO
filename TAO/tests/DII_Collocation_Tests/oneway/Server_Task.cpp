@@ -24,7 +24,7 @@ Server_Task::svc ()
  try
    {
      CORBA::Object_var poa_object =
-       this->sorb_->resolve_initial_references("RootPOA");
+       this->sorb_->resolve_initial_references ("RootPOA");
 
      PortableServer::POA_var root_poa =
        PortableServer::POA::_narrow (poa_object.in ());
@@ -112,7 +112,7 @@ Server_Task::svc ()
 
      error_count_ += errors;
    }
- catch (CORBA::Exception const& ex)
+ catch (CORBA::Exception const &ex)
    {
      error_count_ ++;
      ex._tao_print_exception ("Exception caught:");

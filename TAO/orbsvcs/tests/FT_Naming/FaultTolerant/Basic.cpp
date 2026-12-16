@@ -34,19 +34,19 @@ Basic::remove_member ()
                   ACE_TEXT ("(%P|%t) - Removed Member at Location <%s>\n"),
                   this->location_.in ()));
     }
-  catch (PortableGroup::ObjectNotFound const& ex)
+  catch (PortableGroup::ObjectNotFound const & ex)
     {
       ex._tao_print_exception (
         ACE_TEXT ("Caught exception in remove_member"));
       throw CORBA::INTERNAL ();
     }
-  catch (PortableGroup::MemberNotFound const& ex)
+  catch (PortableGroup::MemberNotFound const & ex)
     {
       ex._tao_print_exception (
         ACE_TEXT ("Caught exception in remove_member"));
       throw CORBA::INTERNAL ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception (
         ACE_TEXT ("Exception caught while destroying member\n"));

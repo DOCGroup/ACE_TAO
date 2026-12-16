@@ -16,6 +16,6 @@ char * Forward_Test_i::do_forward (char const *text)
 void
 Forward_Test_i::shutdown ()
 {
-  ACE_OS::sleep(2);
+  ACE_OS::sleep (2);
   this->orb_->shutdown (false);
 }

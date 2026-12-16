@@ -23,25 +23,23 @@ namespace Kokyu
 class Dispatch_Queue_Item : public ACE_Message_Block
 {
 public:
-  Dispatch_Queue_Item (
-        Dispatch_Command const* cmd,
-        QoSDescriptor const& qos_info,
-        ACE_Allocator* mb_allocator =nullptr);
+  Dispatch_Queue_Item (Dispatch_Command const *cmd, QoSDescriptor const &qos_info,
+                       ACE_Allocator* mb_allocator = nullptr);
 
   Dispatch_Queue_Item (
-        Dispatch_Command const* cmd,
-        QoSDescriptor const& qos_info,
-        ACE_Data_Block* data_block,
+        Dispatch_Command const *cmd,
+        QoSDescriptor const &qos_info,
+        ACE_Data_Block *data_block,
         int flags,
-        ACE_Allocator* mb_allocator =nullptr);
+        ACE_Allocator* mb_allocator = nullptr);
 
-  Dispatch_Command* command ();
-
-private:
-  void init_i(QoSDescriptor const&);
+  Dispatch_Command *command ();
 
 private:
-  Dispatch_Command const* command_;
+  void init_i (QoSDescriptor const &);
+
+private:
+  Dispatch_Command const *command_;
   QoSDescriptor qos_info_;
 };
 
@@ -60,16 +58,15 @@ public:
 
 
   ~Dispatcher_Task () override;
-  int initialize();
+  int initialize ();
 
-  int enqueue (Dispatch_Command const* cmd,
-           QoSDescriptor const& qos_info);
+  int enqueue (Dispatch_Command const *cmd, QoSDescriptor const &qos_info);
 
   /// Process the events in the queue.
   int svc () override;
 
-  ConfigInfo const& get_curr_config_info() const;
-  Priority_t preemption_priority() const;
+  ConfigInfo const &get_curr_config_info () const;
+  Priority_t preemption_priority () const;
 
 private:
   static int get_native_prio();

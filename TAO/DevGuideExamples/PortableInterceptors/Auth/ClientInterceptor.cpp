@@ -64,7 +64,7 @@ void
 ClientInterceptor::receive_reply (
                                   PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  ACE_UNUSED_ARG(ri);
+  ACE_UNUSED_ARG (ri);
   std::cout << "Calling receive_reply()." << std::endl;
 }
 
@@ -79,6 +79,6 @@ void
 ClientInterceptor::receive_exception (
                                       PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  ACE_UNUSED_ARG(ri);
+  ACE_UNUSED_ARG (ri);
   std::cout << "Calling receive_exception()." << std::endl;
 }

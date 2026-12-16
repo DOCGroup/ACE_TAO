@@ -211,10 +211,10 @@ protected:
     DsLogAdmin::CapacityAlarmThresholdList const & threshs);
 
   /// Reset Log QoS
-  void reset_log_qos (DsLogAdmin::QoSList const& qos);
+  void reset_log_qos (DsLogAdmin::QoSList const & qos);
 
   /// Validate log QoS
-  void validate_log_qos (DsLogAdmin::QoSList const& qos);
+  void validate_log_qos (DsLogAdmin::QoSList const & qos);
 
   /// Reset Week Mask
   ///
@@ -222,14 +222,14 @@ protected:
   /// week mask list when the log service starts, and to reinitialize
   /// them when they are changed.
   ///
-  void reset_week_mask (DsLogAdmin::WeekMask const& masks);
+  void reset_week_mask (DsLogAdmin::WeekMask const & masks);
 
   /// Validate Week Mask
   ///
   /// Used to check whether week mask is valid.  If not, throws an
   /// InvalidTime, InvalidTimeInterval, or InvalidMask exception.
   ///
-  void validate_week_mask (DsLogAdmin::WeekMask const& masks);
+  void validate_week_mask (DsLogAdmin::WeekMask const & masks);
 
 protected:
   /// Reference to the LogMgr servant
@@ -292,68 +292,68 @@ private:
 };
 
 bool TAO_Log_Serv_Export
-operator==(DsLogAdmin::CapacityAlarmThresholdList const& rhs,
-           DsLogAdmin::CapacityAlarmThresholdList const& lhs);
+operator==(DsLogAdmin::CapacityAlarmThresholdList const & rhs,
+           DsLogAdmin::CapacityAlarmThresholdList const & lhs);
 
 bool TAO_Log_Serv_Export
-operator!=(DsLogAdmin::CapacityAlarmThresholdList const& rhs,
-           DsLogAdmin::CapacityAlarmThresholdList const& lhs);
+operator!=(DsLogAdmin::CapacityAlarmThresholdList const & rhs,
+           DsLogAdmin::CapacityAlarmThresholdList const & lhs);
 
 bool TAO_Log_Serv_Export
-operator==(DsLogAdmin::IntervalsOfDay const& rhs,
-           DsLogAdmin::IntervalsOfDay const& lhs);
+operator==(DsLogAdmin::IntervalsOfDay const & rhs,
+           DsLogAdmin::IntervalsOfDay const & lhs);
 
 bool TAO_Log_Serv_Export
-operator!=(DsLogAdmin::IntervalsOfDay const& rhs,
-           DsLogAdmin::IntervalsOfDay const& lhs);
+operator!=(DsLogAdmin::IntervalsOfDay const & rhs,
+           DsLogAdmin::IntervalsOfDay const & lhs);
 
 bool TAO_Log_Serv_Export
-operator==(DsLogAdmin::QoSList const& rhs,
-           DsLogAdmin::QoSList const& lhs);
+operator==(DsLogAdmin::QoSList const & rhs,
+           DsLogAdmin::QoSList const & lhs);
 
 bool TAO_Log_Serv_Export
-operator!=(DsLogAdmin::QoSList const& rhs,
-           DsLogAdmin::QoSList const& lhs);
+operator!=(DsLogAdmin::QoSList const & rhs,
+           DsLogAdmin::QoSList const & lhs);
 
 bool TAO_Log_Serv_Export
-operator==(DsLogAdmin::Time24 const& rhs,
-           DsLogAdmin::Time24 const& lhs);
+operator==(DsLogAdmin::Time24 const & rhs,
+           DsLogAdmin::Time24 const & lhs);
 
 bool TAO_Log_Serv_Export
-operator!=(DsLogAdmin::Time24 const& rhs,
-           DsLogAdmin::Time24 const& lhs);
+operator!=(DsLogAdmin::Time24 const & rhs,
+           DsLogAdmin::Time24 const & lhs);
 
 bool TAO_Log_Serv_Export
-operator==(DsLogAdmin::Time24Interval const& rhs,
-           DsLogAdmin::Time24Interval const& lhs);
+operator==(DsLogAdmin::Time24Interval const & rhs,
+           DsLogAdmin::Time24Interval const & lhs);
 
 bool TAO_Log_Serv_Export
-operator!=(DsLogAdmin::Time24Interval const& rhs,
-           DsLogAdmin::Time24Interval const& lhs);
+operator!=(DsLogAdmin::Time24Interval const & rhs,
+           DsLogAdmin::Time24Interval const & lhs);
 
 bool TAO_Log_Serv_Export
-operator==(DsLogAdmin::TimeInterval const& rhs,
-           DsLogAdmin::TimeInterval const& lhs);
+operator==(DsLogAdmin::TimeInterval const & rhs,
+           DsLogAdmin::TimeInterval const & lhs);
 
 bool TAO_Log_Serv_Export
-operator!=(DsLogAdmin::TimeInterval const& rhs,
-           DsLogAdmin::TimeInterval const& lhs);
+operator!=(DsLogAdmin::TimeInterval const & rhs,
+           DsLogAdmin::TimeInterval const & lhs);
 
 bool TAO_Log_Serv_Export
-operator==(DsLogAdmin::WeekMaskItem const& rhs,
-           DsLogAdmin::WeekMaskItem const& lhs);
+operator==(DsLogAdmin::WeekMaskItem const & rhs,
+           DsLogAdmin::WeekMaskItem const & lhs);
 
 bool TAO_Log_Serv_Export
-operator!=(DsLogAdmin::WeekMaskItem const& rhs,
-           DsLogAdmin::WeekMaskItem const& lhs);
+operator!=(DsLogAdmin::WeekMaskItem const & rhs,
+           DsLogAdmin::WeekMaskItem const & lhs);
 
 bool TAO_Log_Serv_Export
-operator==(DsLogAdmin::WeekMask const& rhs,
-           DsLogAdmin::WeekMask const& lhs);
+operator==(DsLogAdmin::WeekMask const & rhs,
+           DsLogAdmin::WeekMask const & lhs);
 
 bool TAO_Log_Serv_Export
-operator!=(DsLogAdmin::WeekMask const& rhs,
-           DsLogAdmin::WeekMask const& lhs);
+operator!=(DsLogAdmin::WeekMask const & rhs,
+           DsLogAdmin::WeekMask const & lhs);
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

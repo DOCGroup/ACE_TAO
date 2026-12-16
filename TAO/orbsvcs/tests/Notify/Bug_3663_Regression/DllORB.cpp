@@ -20,7 +20,7 @@ DllORB::~DllORB ()
 }
 
 int
-DllORB::init (int argc, ACE_TCHAR *argv[])
+DllORB::init (int argc, ACE_TCHAR* argv[])
 {
   int threadCnt = 1;
 
@@ -64,8 +64,7 @@ DllORB::init (int argc, ACE_TCHAR *argv[])
             {
               if (failPrePostInit_ == 0)
                 {
-                  ACE_DEBUG ((LM_ERROR,
-                              ACE_TEXT ("Pre-ORB initialization failed.\n")));
+                  ACE_DEBUG ((LM_ERROR, ACE_TEXT ("Pre-ORB initialization failed.\n")));
                   return -1;
                 }
               else if (failPrePostInit_ < 2)
@@ -80,10 +79,9 @@ DllORB::init (int argc, ACE_TCHAR *argv[])
                 }
             }
           else
-            {
-              ACE_DEBUG ((LM_INFO,
-                          ACE_TEXT ("Pre-ORB initialization done.\n")));
-            }
+          {
+            ACE_DEBUG ((LM_INFO, ACE_TEXT ("Pre-ORB initialization done.\n")));
+          }
         }
 
       // Initialize the ORB
@@ -187,8 +185,7 @@ DllORB::fini ()
         {
           if (failPrePostInit_ == 0)
             {
-              ACE_DEBUG ((LM_ERROR,
-                          ACE_TEXT ("Post-ORB finalization failed.\n")));
+              ACE_DEBUG ((LM_ERROR, ACE_TEXT ("Post-ORB finalization failed.\n")));
               return -1;
             }
           else if (failPrePostInit_ < 2)
@@ -203,15 +200,13 @@ DllORB::fini ()
             }
         }
       else
-        {
-          ACE_DEBUG ((LM_INFO,
-                      ACE_TEXT ("Post-ORB finalization done.\n")));
-        }
+      {
+        ACE_DEBUG ((LM_INFO, ACE_TEXT ("Post-ORB finalization done.\n")));
+      }
     }
 
   return 0;
 }
-
 
 int DllORB::svc ()
 {

@@ -7,28 +7,27 @@
 const char *ior = "file://ecf.ior";
 
 CosNotifyChannelAdmin::EventChannel_var
-get_event_channel(CORBA::ORB_ptr orb)
-
+get_event_channel (CORBA::ORB_ptr orb)
 {
   CosNotifyChannelAdmin::EventChannel_var ec;
   CosNotifyChannelAdmin::ChannelID id;
-  CosNotification::QoSProperties init_qos(0);
-  CosNotification::AdminProperties init_admin(0);
+  CosNotification::QoSProperties init_qos (0);
+  CosNotification::AdminProperties init_admin (0);
 
 
   std::cout << "Get CosNotifyChannelAdmin::EventChannelFactory"  << std::endl;
   std::cout << "IorEventChannelFactory=" << ior << std::endl;
-  CORBA::Object_var obj = orb->string_to_object(ior);
+  CORBA::Object_var obj = orb->string_to_object (ior);
 
-  if (CORBA::is_nil(obj.in ()))
+  if (CORBA::is_nil (obj.in ()))
   {
     std::cerr << "Bad ec_fact.ior " << std::endl;
     exit(1);
   }
 
   CosNotifyChannelAdmin::EventChannelFactory_var factory =
-    CosNotifyChannelAdmin::EventChannelFactory::_narrow(obj.in ());
-  if (CORBA::is_nil(factory.in()))
+    CosNotifyChannelAdmin::EventChannelFactory::_narrow (obj.in ());
+  if (CORBA::is_nil (factory.in ()))
   {
     std::cerr << "Could not _narrow object to type CosNotifyChannelAdmin::EventChannelFactory" << std::endl;
     exit(1);
@@ -38,41 +37,42 @@ get_event_channel(CORBA::ORB_ptr orb)
   CosNotifyChannelAdmin::ChannelIDSeq_var channelIdSeq;
   try
   {
-    channelIdSeq = factory->get_all_channels();
+    channelIdSeq = factory->get_all_channels ();
   }
-  catch (CORBA::SystemException const& se )
+  catch (CORBA::SystemException const& se)
   {
     std::cerr << "System exception occurred during get_all_channels: "
       << se << std::endl;
     exit(1);
   }
 
-  if( channelIdSeq->length() == 0 )
+  if (channelIdSeq->length () == 0)
   {
     try
     {
-      ec = factory->create_channel( init_qos, init_admin, id);
+      ec = factory->create_channel (init_qos, init_admin, id);
     }
-    catch (CORBA::SystemException const& se )
+    catch (CORBA::SystemException const& se)
     {
       std::cerr << "System exception occurred during find_channel: "
         << se << std::endl;
       exit(1);
     }
   }
-  else {
+  else
+    {
     try
     {
-      ec = factory->get_event_channel(channelIdSeq.in()[0]);
+      ec = factory->get_event_channel (channelIdSeq.in ()[0]);
     }
     catch (CosNotifyChannelAdmin::ChannelNotFound&)
     {
       std::cerr << "ChannelNotFound: "
-        << channelIdSeq.in()[0] << std::endl;
+        << channelIdSeq.in ()[0] << std::endl;
       exit(1);
     }
 
-    catch (CORBA::SystemException const& se )
+    catch (CORBA::SystemException const& se)
     {
       std::cerr << "System exception occurred during get_event_channel: "
         << se << std::endl;
@@ -96,7 +96,7 @@ void match_structure_test (CosNotifyFilter::Filter_var const& filter,
   {
     std::cerr << "UnsupportedFilterableData!" << std::endl;
   }
-  catch (CORBA::SystemException const& se )
+  catch (CORBA::SystemException const& se)
   {
     std::cerr << "System exception occurred during match_structured: "
       << se << std::endl;
@@ -224,7 +224,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     orb->shutdown();
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
   {
     ex._tao_print_exception ("Filter: ");
     return 1;

@@ -11,11 +11,11 @@ public:
                     AMH_MiddleResponseHandler_ptr rh);
 
   //Destructor
-  ~Inner_callback_i() override;
+  ~Inner_callback_i () override;
 
-  void answer (char const * ami_return_val) override;
+  void answer (char const *ami_return_val) override;
 
-  void answer_excep (Messaging::ExceptionHolder * excep_holder) override;
+  void answer_excep (Messaging::ExceptionHolder *excep_holder) override;
 
 private:
   PortableServer::POA_var poa_;

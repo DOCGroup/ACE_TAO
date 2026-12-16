@@ -95,12 +95,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           test_object->destroy_poa ();
         }
-      catch (CORBA::BAD_INV_ORDER const& )
+      catch (CORBA::BAD_INV_ORDER const &)
         {
           // This is the correct exception! Ignore
           expected_exception_raised = 1;
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception (
             "Exception caught of incorrect type");
@@ -123,7 +123,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       orb1->destroy ();
       orb2->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Unexpected exception caught");
       return -1;

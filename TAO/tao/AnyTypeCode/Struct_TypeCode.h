@@ -69,7 +69,7 @@ namespace TAO
       /// @}
 
       /// Accessor for fields_
-      FieldArrayType const& fields() const;
+      FieldArrayType const & fields() const;
 
     protected:
       /**

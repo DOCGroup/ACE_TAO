@@ -20,7 +20,7 @@ Consumer::Consumer ()
 }
 
 int
-Consumer::run (int argc, ACE_TCHAR* argv[])
+Consumer::run (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -90,12 +90,12 @@ Consumer::run (int argc, ACE_TCHAR* argv[])
       // $TAO_ROOT/orbsvcs/Event_Utils.h are a better way to do this.
       RtecEventChannelAdmin::ConsumerQOS qos;
       qos.dependencies.length (2);
-      RtecEventComm::EventHeader& h0 =
+      RtecEventComm::EventHeader &h0 =
         qos.dependencies[0].event.header;
       h0.type   = ACE_ES_DISJUNCTION_DESIGNATOR;
       h0.source = ACE_ES_EVENT_SOURCE_ANY;
 
-      RtecEventComm::EventHeader& h1 =
+      RtecEventComm::EventHeader &h1 =
         qos.dependencies[1].event.header;
       h1.type   = ACE_ES_EVENT_UNDEFINED; // first free event type
       h1.source = ACE_ES_EVENT_SOURCE_ANY;
@@ -113,7 +113,7 @@ Consumer::run (int argc, ACE_TCHAR* argv[])
       // work_pending()/perform_work() to do more interesting stuff.
       // Check the supplier for the proper way to do cleanup.
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Consumer::run");
       return 1;

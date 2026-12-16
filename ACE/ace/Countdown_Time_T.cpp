@@ -10,8 +10,7 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template <typename TIME_POLICY> ACE_INLINE
-ACE_Countdown_Time_T<TIME_POLICY>::ACE_Countdown_Time_T (ACE_Time_Value *max_wait_time,
-                                                         TIME_POLICY const & time_policy)
+ACE_Countdown_Time_T<TIME_POLICY>::ACE_Countdown_Time_T (ACE_Time_Value *max_wait_time, TIME_POLICY const & time_policy)
   : time_policy_ (time_policy),
     max_wait_time_ (max_wait_time),
     max_wait_value_ (ACE_Time_Value::zero),
@@ -42,8 +41,7 @@ ACE_Countdown_Time_T<TIME_POLICY>::stop ()
 {
   if (this->max_wait_time_ != nullptr && !this->stopped_)
     {
-      ACE_Time_Value const elapsed_time =
-          this->time_policy_ () - this->start_time_;
+      ACE_Time_Value const elapsed_time = this->time_policy_ () - this->start_time_;
 
       if (elapsed_time >= ACE_Time_Value::zero &&
           this->max_wait_value_ > elapsed_time)

@@ -236,7 +236,7 @@ TAO::HTIOP::Acceptor::is_collocated (TAO_Endpoint const *endpoint)
             }
           else
             {
-              return (std::strcmp(endp->host(), this->hosts_[i]) == 0);
+              return (std::strcmp (endp->host(), this->hosts_[i]) == 0);
             }
         }
     }

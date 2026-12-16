@@ -29,7 +29,7 @@ public:
   ACE_Date_Time ();
 
   /// Constructor initializes with the given ACE_Time_Value
-  explicit ACE_Date_Time (ACE_Time_Value const& timevalue);
+  explicit ACE_Date_Time (ACE_Time_Value const &timevalue);
 
   /// Constructor with init values, no check for validity
   /// Set/get portions of ACE_Date_Time, no check for validity.
@@ -46,7 +46,7 @@ public:
   void update ();
 
   /// Update to the given ACE_Time_Value
-  void update (ACE_Time_Value const& timevalue);
+  void update (ACE_Time_Value const &timevalue);
 
   /// Get day.
   long day () const;

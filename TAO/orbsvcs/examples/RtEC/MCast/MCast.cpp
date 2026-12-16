@@ -19,7 +19,7 @@ const ACE_TCHAR *udp_mcast_address =
 int parse_args (int argc, ACE_TCHAR *argv[]);
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   // Register the default factory in the Service Configurator.
   // If your platform supports static constructors then you can
@@ -132,7 +132,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // We need a local socket to send the data, open it and check
       // that everything is OK:
-      TAO_ECG_Refcounted_Endpoint endpoint(new TAO_ECG_UDP_Out_Endpoint);
+      TAO_ECG_Refcounted_Endpoint endpoint (new TAO_ECG_UDP_Out_Endpoint);
       if (endpoint->dgram ().open (ACE_Addr::sap_any) == -1)
         {
           ACE_ERROR_RETURN ((LM_ERROR, "Cannot open send endpoint\n"),
@@ -141,7 +141,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Now we setup the sender:
       PortableServer::Servant_var<TAO_ECG_UDP_Sender> sender =
-        TAO_ECG_UDP_Sender::create();
+        TAO_ECG_UDP_Sender::create ();
       sender->init (event_channel.in (),
                     address_server.in (),
                     endpoint);
@@ -162,7 +162,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // To receive events we need to setup an event handler:
       PortableServer::Servant_var<TAO_ECG_UDP_Receiver> receiver =
-        TAO_ECG_UDP_Receiver::create();
+        TAO_ECG_UDP_Receiver::create ();
       TAO_ECG_Mcast_EH mcast_eh (std::addressof (*receiver));
 
       // The event handler uses the ORB reactor to wait for multicast
@@ -301,7 +301,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   "MCast example terminated\n"));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Service");
       return 1;
@@ -311,7 +311,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
 int parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("m:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("m:"));
   int c;
 
   while ((c = get_opts ()) != -1)

@@ -314,9 +314,7 @@ ACE_Service_Repository::find_i (ACE_TCHAR const name[],
 /// forcefully relocate any DLLs in the given range, not only the
 /// static ones - but that will cause Very Bad Things (tm) to happen.
 int
-ACE_Service_Repository::relocate_i (size_t begin,
-                                    size_t end,
-                                    ACE_DLL const& adll)
+ACE_Service_Repository::relocate_i (size_t begin, size_t end, ACE_DLL const &adll)
 {
   ACE_SHLIB_HANDLE new_handle = adll.get_handle (0);
 

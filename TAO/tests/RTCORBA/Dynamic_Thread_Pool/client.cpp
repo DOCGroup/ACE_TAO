@@ -15,7 +15,7 @@ bool decreased = false;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("xk:i:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("xk:i:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -139,7 +139,7 @@ Task::svc ()
           ACE_ERROR ((LM_ERROR, "Dynamic thread count should be 0, not %d\n", end));
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;
@@ -149,7 +149,7 @@ Task::svc ()
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -214,9 +214,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           {
             ACE_ERROR_RETURN ((LM_ERROR, "ERROR: Number of threads didn't decrease\n"), -1);
           }
-      }
+        }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

@@ -39,11 +39,11 @@ public:
   TAO_Persistent_IntId (char * obj_ref,
                         CosNaming::BindingType type /* = CosNaming::nobject */);
 
-  TAO_Persistent_IntId (TAO_Persistent_IntId const & rhs);
+  TAO_Persistent_IntId (TAO_Persistent_IntId const &rhs);
 
   ~TAO_Persistent_IntId ();
 
-  void operator= (TAO_Persistent_IntId const & rhs);
+  void operator= (TAO_Persistent_IntId const &rhs);
 
   /// Stringified IOR to be stored in a Persistent Naming Context.
   char const *ref_;
@@ -74,7 +74,7 @@ public:
   TAO_Persistent_ExtId (char const *id,
                         char const *kind);
 
-  TAO_Persistent_ExtId (TAO_Persistent_ExtId const & rhs);
+  TAO_Persistent_ExtId (TAO_Persistent_ExtId const &rhs);
 
   ~TAO_Persistent_ExtId ();
 
@@ -82,7 +82,7 @@ public:
   /// @{
 
   /// Assignment operator (does copy memory).
-  void operator= (TAO_Persistent_ExtId const & rhs);
+  void operator= (TAO_Persistent_ExtId const &rhs);
 
   /// Equality comparison operator (must match both id_ and kind_).
   bool operator== (TAO_Persistent_ExtId const &rhs) const;
@@ -98,11 +98,11 @@ public:
 
   /// id portion of the name to be associated with some object
   /// reference in a Persistent Naming Context.
-  char const * id_;
+  char const *id_;
 
   /// kind portion of the name to be associated with some object
   /// reference in a Persistent Naming Context.
-  char const * kind_;
+  char const *kind_;
 
   /// @name Accessors
   /// @{
@@ -133,12 +133,12 @@ public:
                               ACE_Hash_Map_With_Allocator<TAO_Persistent_ExtId,
                               TAO_Persistent_IntId> * hash_map);
 
-  TAO_Persistent_Index_IntId (TAO_Persistent_Index_IntId const & rhs);
+  TAO_Persistent_Index_IntId (TAO_Persistent_Index_IntId const &rhs);
 
   ~TAO_Persistent_Index_IntId ();
 
   /// Assignment operator (does copy memory).
-  void operator= (TAO_Persistent_Index_IntId const & rhs);
+  void operator= (TAO_Persistent_Index_IntId const &rhs);
 
   /// Pointer to a Persistent Naming Context's counter.
   ACE_UINT32 *counter_;
@@ -170,7 +170,7 @@ public:
   TAO_Persistent_Index_ExtId (char const *poa_id);
 
   /// Copy constructor.
-  TAO_Persistent_Index_ExtId (TAO_Persistent_Index_ExtId const & rhs);
+  TAO_Persistent_Index_ExtId (TAO_Persistent_Index_ExtId const &rhs);
 
   ~TAO_Persistent_Index_ExtId ();
 
@@ -178,7 +178,7 @@ public:
   /// @{
 
   /// Assignment operator (does copy memory).
-  void operator= (TAO_Persistent_Index_ExtId const & rhs);
+  void operator= (TAO_Persistent_Index_ExtId const &rhs);
 
   /// Equality comparison operator (must match both id_ and kind_).
   bool operator== (TAO_Persistent_Index_ExtId const &rhs) const;
@@ -194,7 +194,7 @@ public:
 
   /// POA id to be associated with the rest of the info for some
   /// Persistent Naming Context in the Persistent Context Index.
-  char const * poa_id_;
+  char const *poa_id_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

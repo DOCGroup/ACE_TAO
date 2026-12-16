@@ -97,9 +97,9 @@ public:
    * @retval  0   Service opening will proceeed.
    * @return  Return value is ignored if the connection attempt failed.
    */
-  virtual int validate_connection (ACE_Asynch_Connect::Result const& result,
+  virtual int validate_connection (ACE_Asynch_Connect::Result const & result,
                                    ACE_INET_Addr const &remote,
-                                   ACE_INET_Addr const& local);
+                                   ACE_INET_Addr const & local);
 
   /// @name Low-level connection options
   /// @{

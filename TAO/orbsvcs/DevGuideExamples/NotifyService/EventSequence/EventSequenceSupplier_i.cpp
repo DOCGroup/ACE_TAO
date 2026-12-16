@@ -1,8 +1,8 @@
 #include "EventSequenceSupplier_i.h"
 #include "tao/PortableServer/PS_CurrentC.h"
 
-EventSequenceSupplier_i::EventSequenceSupplier_i(CORBA::ORB_ptr orb)
-  : orb_(CORBA::ORB::_duplicate(orb))
+EventSequenceSupplier_i::EventSequenceSupplier_i (CORBA::ORB_ptr orb)
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
@@ -18,10 +18,8 @@ EventSequenceSupplier_i::disconnect_sequence_push_supplier ()
 }
 
 void
-EventSequenceSupplier_i::subscription_change (
-        CosNotification::EventTypeSeq const &,
-        CosNotification::EventTypeSeq const &
-      )
+EventSequenceSupplier_i::subscription_change (CosNotification::EventTypeSeq const &,
+                                               CosNotification::EventTypeSeq const &)
 {
 }
 

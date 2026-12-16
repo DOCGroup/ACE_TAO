@@ -6,7 +6,7 @@ const ACE_TCHAR *ior = ACE_TEXT("file://server.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -30,12 +30,12 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
   {
     // Initialize orb
-    CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv) != 0)
       return 1;
@@ -44,24 +44,25 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       orb->string_to_object (ior);
 
     // Narrow the Messenger object reference
-    Messenger_var messenger = Messenger::_narrow(obj.in());
-    if (CORBA::is_nil(messenger.in())) {
-      ACE_ERROR((LM_ERROR, " ERROR: Client cannot get a Messenger reference\n"));
+    Messenger_var messenger = Messenger::_narrow (obj.in ());
+    if (CORBA::is_nil (messenger.in ()))
+    {
+      ACE_ERROR ((LM_ERROR, " ERROR: Client cannot get a Messenger reference\n"));
       return 1;
     }
 
-    CORBA::String_var message = CORBA::string_dup("Hello!");
+    CORBA::String_var message = CORBA::string_dup ("Hello!");
 
-    ACE_DEBUG((LM_DEBUG, "CLIENT: Start sending message\n"));
+    ACE_DEBUG ((LM_DEBUG, "CLIENT: Start sending message\n"));
 
     // Send a message
-    messenger->send_message("user", "TAO Test", message.inout());
+    messenger->send_message ("user", "TAO Test", message.inout ());
 
-    ACE_DEBUG((LM_DEBUG, "CLIENT: Message was sent\n"));
+    ACE_DEBUG ((LM_DEBUG, "CLIENT: Message was sent\n"));
 
     messenger->shutdown ();
 
-    orb->destroy();
+    orb->destroy ();
   }
   catch (const CORBA::Exception& ex)
     {

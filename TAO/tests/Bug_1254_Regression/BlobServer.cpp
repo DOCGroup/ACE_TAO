@@ -7,18 +7,15 @@ BlobServerImpl::BlobServerImpl (CORBA::ORB_ptr orb)
 
 /// Implement the BlobServer interface
 void
-BlobServerImpl::test(
-            BlobType1& blob1,
-            BlobType2& blob2
-      )
+BlobServerImpl::test (BlobType1 &blob1, BlobType2 &blob2)
 {
-    blob1.length(10);
+    blob1.length (10);
     for(int i = 0; i < 10; i++)
     {
         blob1[i] = 'A' + i;
     }
 
-    blob2.length(10);
+    blob2.length (10);
     for(int i = 0; i < 10; i++)
     {
         blob2[i] = 'A' + i;

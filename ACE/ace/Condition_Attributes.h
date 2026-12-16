@@ -26,7 +26,7 @@ public:
   ~ACE_Condition_Attributes ();
 
   /// Accessor for retrieving the current attributes
-  ACE_condattr_t const& attributes () const;
+  ACE_condattr_t const &attributes () const;
 
 protected:
   /// The attributes

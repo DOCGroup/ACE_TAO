@@ -29,7 +29,7 @@ public:
   static int static_init ();
 
   /// Register the DiffServ ORB initializer.
-  int init (int argc, ACE_TCHAR* []) override;
+  int init (int argc, ACE_TCHAR *[]) override;
 
 private:
   TAO_DiffServPolicy_Initializer (TAO_DiffServPolicy_Initializer const &) = delete;

@@ -85,7 +85,7 @@ Periodic_Task::init_task (ACE_Arg_Shifter& arg_shifter)
   return 0;
 }
 
-char const*
+char const *
 Periodic_Task::job ()
 {
   return name_.c_str ();

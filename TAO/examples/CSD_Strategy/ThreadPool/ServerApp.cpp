@@ -21,7 +21,7 @@ ServerApp::~ServerApp()
 
 
 int
-ServerApp::run (int argc, ACE_TCHAR* argv[])
+ServerApp::run (int argc, ACE_TCHAR *argv[])
 {
   CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
@@ -35,45 +35,43 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
       return result;
     }
 
-  TheOrbShutdownTask::instance()->orb (orb.in ());
+  TheOrbShutdownTask::instance ()->orb (orb.in ());
 
-  CORBA::Object_var obj
-    = orb->resolve_initial_references("RootPOA");
+  CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
 
-  if (CORBA::is_nil(obj.in()))
+  if (CORBA::is_nil (obj.in ()))
     {
-      ACE_ERROR((LM_ERROR,
+      ACE_ERROR ((LM_ERROR,
                  "(%P|%t) Failed to resolve initial ref for 'RootPOA'.\n"));
-      throw TestException();
+      throw TestException ();
     }
 
   PortableServer::POA_var root_poa
-    = PortableServer::POA::_narrow(obj.in());
+    = PortableServer::POA::_narrow (obj.in ());
 
-  if (CORBA::is_nil(root_poa.in()))
+  if (CORBA::is_nil (root_poa.in ()))
     {
-      ACE_ERROR((LM_ERROR,
+      ACE_ERROR ((LM_ERROR,
                  "(%P|%t) Failed to narrow obj ref to POA interface.\n"));
-      throw TestException();
+      throw TestException ();
     }
 
-  PortableServer::POAManager_var poa_manager
-    = root_poa->the_POAManager();
+  PortableServer::POAManager_var poa_manager = root_poa->the_POAManager ();
 
   // Create the child POA.
   CORBA::PolicyList policies(0);
   policies.length(0);
 
   PortableServer::POA_var child_poa
-    = root_poa->create_POA("ChildPoa",
-                           poa_manager.in(),
-                           policies);
+    = root_poa->create_POA ("ChildPoa",
+                            poa_manager.in (),
+                            policies);
 
-  if (CORBA::is_nil(child_poa.in()))
+  if (CORBA::is_nil (child_poa.in ()))
     {
-      ACE_ERROR((LM_ERROR, "(%P|%t) ERROR [ServerApp::run()]: "
+      ACE_ERROR ((LM_ERROR, "(%P|%t) ERROR [ServerApp::run()]: "
                  "Failed to create the child POA.\n"));
-      throw TestException();
+      throw TestException ();
     }
 
   // Create the thread pool servant dispatching strategy object, and
@@ -84,9 +82,9 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
   // Tell the strategy to apply itself to the child poa.
   if (csd_tp_strategy->apply_to(child_poa.in()) == false)
     {
-      ACE_ERROR((LM_ERROR, "(%P|%t) ERROR [ServerApp::run()]: "
+      ACE_ERROR ((LM_ERROR, "(%P|%t) ERROR [ServerApp::run()]: "
                  "Failed to apply custom dispatching strategy to child poa.\n"));
-      throw TestException();
+      throw TestException ();
     }
 
   // Create the servant object.
@@ -94,58 +92,58 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
 
   // local smart pointer variable to deal with releasing the reference
   // to the servant object when the smart pointer object falls out of scope.
-  PortableServer::ServantBase_var owner_transfer(servant);
+  PortableServer::ServantBase_var owner_transfer (servant);
 
   // Activate the servant using the Child POA.
   PortableServer::ObjectId_var oid
-    = child_poa->activate_object(servant);
+    = child_poa->activate_object (servant);
 
   // Obtain the object reference.
-  obj = child_poa->servant_to_reference(servant);
+  obj = child_poa->servant_to_reference (servant);
 
-  if (CORBA::is_nil(obj.in()))
+  if (CORBA::is_nil (obj.in ()))
     {
-      ACE_ERROR((LM_ERROR,
+      ACE_ERROR ((LM_ERROR,
                  "(%P|%t) Failed to activate servant (Foo_i).\n"));
-      throw TestException();
+      throw TestException ();
     }
 
   // Stringify the object reference
   CORBA::String_var ior
-    = orb->object_to_string(obj.in());
+    = orb->object_to_string (obj.in ());
 
   // Write the stringified object reference to the ior file.
   FILE* ior_file = ACE_OS::fopen(this->ior_filename_.c_str(), "w");
 
   if (ior_file == 0)
     {
-      ACE_ERROR((LM_ERROR,
+      ACE_ERROR ((LM_ERROR,
                  "(%P|%t) Cannot open output file for writing IOR: %s",
                  this->ior_filename_.c_str()));
-      throw TestException();
+      throw TestException ();
     }
 
   ACE_OS::fprintf(ior_file, "%s", ior.in ());
   ACE_OS::fclose(ior_file);
 
   // Activate the POA Manager
-  poa_manager->activate();
+  poa_manager->activate ();
 
-  ACE_DEBUG((LM_DEBUG,
+  ACE_DEBUG ((LM_DEBUG,
              "(%P|%t) ServerApp is ready.  Running the ORB event loop.\n"));
 
   // Run the ORB event loop.
-  orb->run();
+  orb->run ();
 
-  ACE_DEBUG((LM_DEBUG,
+  ACE_DEBUG ((LM_DEBUG,
              "(%P|%t) ServerApp ORB has stopped running. "
              "Stop the CSD strategy.\n"));
 
-  ACE_DEBUG((LM_DEBUG,
+  ACE_DEBUG ((LM_DEBUG,
              "(%P|%t) ServerApp is waiting for OrbShutdownTask.\n"));
-  TheOrbShutdownTask::instance()->wait ();
+  TheOrbShutdownTask::instance ()->wait ();
 
-  ACE_DEBUG((LM_DEBUG,
+  ACE_DEBUG ((LM_DEBUG,
              "(%P|%t) ServerApp is destroying the Root POA.\n"));
 
   // Sleep for 2 second to let the done() two-way call complete
@@ -155,32 +153,32 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
   // Tear-down the root poa and orb.
   root_poa->destroy(1, 1);
 
-  ACE_DEBUG((LM_DEBUG,
+  ACE_DEBUG ((LM_DEBUG,
              "(%P|%t) ServerApp is destroying the ORB.\n"));
 
-  orb->destroy();
+  orb->destroy ();
 
-  ACE_DEBUG((LM_DEBUG,
+  ACE_DEBUG ((LM_DEBUG,
              "(%P|%t) ServerApp has completed running successfully.\n"));
 
   return 0;
 }
 
 int
-ServerApp::parse_args(int argc, ACE_TCHAR* argv[])
+ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
 {
   this->exe_name_ = argv[0];
 
-  ACE_Get_Opt get_opts(argc, argv, ACE_TEXT("o:n:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:n:"));
 
   int c;
 
-  while ((c = get_opts()) != -1)
+  while ((c = get_opts ()) != -1)
     {
       switch (c)
       {
         case 'o':
-          this->ior_filename_ = get_opts.opt_arg();
+          this->ior_filename_ = get_opts.opt_arg ();
           break;
 
         case 'n':
@@ -188,7 +186,7 @@ ServerApp::parse_args(int argc, ACE_TCHAR* argv[])
             int tmp = ACE_OS::atoi(get_opts.opt_arg());
             if (tmp < 1)
               {
-                this->usage_statement();
+                this->usage_statement ();
                 return -1;
               }
 
@@ -197,11 +195,11 @@ ServerApp::parse_args(int argc, ACE_TCHAR* argv[])
           break;
 
         case '?':
-          this->usage_statement();
+          this->usage_statement ();
           return 1;
 
         default:
-          this->usage_statement();
+          this->usage_statement ();
           return -1;
       }
     }
@@ -212,7 +210,7 @@ ServerApp::parse_args(int argc, ACE_TCHAR* argv[])
 void
 ServerApp::usage_statement()
 {
-  ACE_ERROR((LM_ERROR,
+  ACE_ERROR ((LM_ERROR,
              "Usage:  %s [options]\n\n"
              "OPTIONS:\n\n"
              "\t[-o <ior_filename>]\n"

@@ -17,10 +17,7 @@ public:
 
   virtual ~Messenger_i ();
 
-  CORBA::Boolean send_message (
-    char const * user_name,
-    char const * subject,
-    char *& message) override;
+  CORBA::Boolean send_message (char const *user_name, char const *subject, char *& message) override;
 
   void abort (CORBA::Short delay_secs) override;
 

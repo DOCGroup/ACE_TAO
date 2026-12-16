@@ -72,7 +72,7 @@ Session::svc ()
       }
       this->terminate (1);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_ERROR ((LM_ERROR,
                           "(%P|%t) ERROR: Session::svc, "
@@ -98,7 +98,7 @@ Session::validate_connections ()
             {
               this->other_sessions_[j]->ping ();
             }
-          catch (CORBA::Exception const&)
+          catch (CORBA::Exception const &)
             {
             }
         }
@@ -128,7 +128,7 @@ Session::start (Test::Session_List const &other_sessions)
                 this->active_thread_count_++;
               }
           }
-        catch (CORBA::Exception const& ex)
+        catch (CORBA::Exception const &ex)
           {
             ex._tao_print_exception ("Session::start, ignored");
           }
@@ -226,7 +226,7 @@ Session::terminate (CORBA::Boolean success)
     {
       this->control_->session_finished (success);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Session::terminate, ignored");
     }

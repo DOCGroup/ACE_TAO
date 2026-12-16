@@ -21,24 +21,23 @@ class CSD_TP_Foo_B_Export Foo_B_i : public virtual POA_Foo_B
 
     void op5() override;
 
-    CORBA::Boolean op6(TimeOfDay const& t,
-                       char*& message) override;
+    CORBA::Boolean op6(TimeOfDay const & t, char*& message) override;
 
     void op7(Callback_ptr cb) override;
 
-    void test_unbounded_string_arg(char const* message) override;
+    void test_unbounded_string_arg(char const *message) override;
 
-    void test_bounded_string_arg(char const* message) override;
+    void test_bounded_string_arg(char const *message) override;
 
     void test_fixed_array_arg(const Fixed_Array message) override;
 
     void test_var_array_arg(const Var_Array messages) override;
 
-    void test_bounded_var_size_arg(Bounded_Var_Size const& message) override;
+    void test_bounded_var_size_arg(Bounded_Var_Size const & message) override;
 
-    void test_unbounded_var_size_arg(Unbounded_Var_Size const& message) override;
+    void test_unbounded_var_size_arg(Unbounded_Var_Size const & message) override;
 
-    void test_fixed_size_arg(TimeOfDay const& t) override;
+    void test_fixed_size_arg(TimeOfDay const & t) override;
 
     void test_special_basic_arg(CORBA::Boolean value,
                                 CORBA::Long client_id) override;

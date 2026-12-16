@@ -36,16 +36,14 @@ ClientInterceptor::destroy ()
 }
 
 void
-ClientInterceptor::send_poll (
-                              PortableInterceptor::ClientRequestInfo_ptr ri)
+ClientInterceptor::send_poll (PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  ACE_UNUSED_ARG(ri);
+  ACE_UNUSED_ARG (ri);
   std::cout << "Calling send_poll()." << std::endl;
 }
 
 void
-ClientInterceptor::send_request (
-                                 PortableInterceptor::ClientRequestInfo_ptr ri)
+ClientInterceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
 {
   std::cout << "Calling send_request()." << std::endl;
 
@@ -85,25 +83,22 @@ ClientInterceptor::send_request (
 }
 
 void
-ClientInterceptor::receive_reply (
-                                  PortableInterceptor::ClientRequestInfo_ptr ri)
+ClientInterceptor::receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  ACE_UNUSED_ARG(ri);
+  ACE_UNUSED_ARG (ri);
   std::cout << "Calling receive_reply()." << std::endl;
 }
 
 void
-ClientInterceptor::receive_other (
-                                  PortableInterceptor::ClientRequestInfo_ptr ri)
+ClientInterceptor::receive_other (PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  ACE_UNUSED_ARG(ri);
+  ACE_UNUSED_ARG (ri);
   std::cout << "Calling receive_other()." << std::endl;
 }
 
 void
-ClientInterceptor::receive_exception (
-                                      PortableInterceptor::ClientRequestInfo_ptr ri)
+ClientInterceptor::receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  ACE_UNUSED_ARG(ri);
+  ACE_UNUSED_ARG (ri);
   std::cout << "Calling receive_exception()." << std::endl;
 }

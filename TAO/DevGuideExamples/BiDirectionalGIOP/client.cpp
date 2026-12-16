@@ -32,8 +32,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
     CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
@@ -47,8 +46,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     PortableServer::POA_var root_poa = PortableServer::POA::_narrow(obj.in());
     PortableServer::POAManager_var poa_manager = root_poa->the_POAManager();
     // Policies for the childPOA to be created.
-    CORBA::PolicyList policies(1);
-    policies.length(1);
+    CORBA::PolicyList policies (1);
+    policies.length (1);
     CORBA::Any pol;
     pol <<= BiDirPolicy::BOTH;
     policies[0] =

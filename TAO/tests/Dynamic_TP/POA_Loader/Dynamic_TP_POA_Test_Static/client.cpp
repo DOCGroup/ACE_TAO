@@ -15,7 +15,7 @@ int goal = 0;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("c:e:g:k:n:st:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("c:e:g:k:n:st:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -93,11 +93,11 @@ int ClientTask::svc ()
     {
       try
         {
-          ACE_DEBUG((LM_DEBUG,
+          ACE_DEBUG ((LM_DEBUG,
                      ACE_TEXT("Client %d calling server\n"),
                      ndx));
           CORBA::String_var the_string = target_->get_string (ndx);
-          ACE_DEBUG((LM_DEBUG,
+          ACE_DEBUG ((LM_DEBUG,
                      ACE_TEXT("Client %d received return text of: [%s %d].\n"),
                      ndx, the_string.in(), ndx));
           {
@@ -105,7 +105,7 @@ int ClientTask::svc ()
             this->replies_++;
           }
         }
-      catch (CORBA::NO_IMPLEMENT const& )
+      catch (CORBA::NO_IMPLEMENT const &)
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT("Client %d caught full queue exception.\n"),
@@ -115,14 +115,14 @@ int ClientTask::svc ()
             this->nis_++;
           }
         }
-      catch (CORBA::TRANSIENT const& )
+      catch (CORBA::TRANSIENT const &)
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT("Client %d caught transent, retrying.\n"),
                       ndx));
           continue;
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const &ex)
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT("Client %d caught other exception. %s\n"),
@@ -140,7 +140,7 @@ int ClientTask::svc ()
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int result = 0;
   try
@@ -155,7 +155,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->string_to_object(ior);
 
       Test::Hello_var hello =
-        Test::Hello::_narrow(tmp.in ());
+        Test::Hello::_narrow (tmp.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {
@@ -169,7 +169,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         {
           try
             {
-              if (hello->_non_existent())
+              if (hello->_non_existent ())
                 {
                   ACE_ERROR_RETURN ((LM_ERROR,
                                      ACE_TEXT("Client: non_existent returns true\n")),
@@ -189,7 +189,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       if (is_shutdown)
       {
-        hello->shutdown();
+        hello->shutdown ();
       }
       else
       {
@@ -214,14 +214,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
               {
                 result = -1;
               }
-          }
-      }
+            }
+        }
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       if (report_exception)
-        ex._tao_print_exception (ACE_TEXT("Exception caught:"));
+        ex._tao_print_exception (ACE_TEXT ("Exception caught:"));
       return -1;
     }
 

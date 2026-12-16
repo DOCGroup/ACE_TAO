@@ -33,14 +33,14 @@ class TAO_Naming_Serv_Export TAO_Storable_IntId
 public:
   TAO_Storable_IntId ();
 
-  TAO_Storable_IntId (/* in */ char const * ior,
+  TAO_Storable_IntId (/* in */ char const *ior,
                         CosNaming::BindingType type /* = CosNaming::nobject */);
 
-  TAO_Storable_IntId (TAO_Storable_IntId const & rhs);
+  TAO_Storable_IntId (TAO_Storable_IntId const &rhs);
 
   ~TAO_Storable_IntId ();
 
-  void operator= (TAO_Storable_IntId const & rhs);
+  void operator= (TAO_Storable_IntId const &rhs);
 
   /// Stringified IOR to be stored in a Persistent Naming Context.
   CORBA::String_var  ref_;
@@ -55,9 +55,9 @@ public:
   TAO_Storable_ExtId ();
 
   TAO_Storable_ExtId (/* in */ char const *id,
-                        /* in */ char const *kind);
+                      /* in */ char const *kind);
 
-  TAO_Storable_ExtId (TAO_Storable_ExtId const & rhs);
+  TAO_Storable_ExtId (TAO_Storable_ExtId const &rhs);
 
   ~TAO_Storable_ExtId ();
 
@@ -65,7 +65,7 @@ public:
   /// @{
 
   /// Assignment operator (does copy memory).
-  void operator= (TAO_Storable_ExtId const & rhs);
+  void operator= (TAO_Storable_ExtId const &rhs);
 
   /// Equality comparison operator (must match both id_ and kind_).
   bool operator== (TAO_Storable_ExtId const &rhs) const;
@@ -89,8 +89,8 @@ public:
 
   /// @name Accessors
   /// @{
-  char const * id ();
-  char const * kind ();
+  char const *id ();
+  char const *kind ();
   /// @}
 };
 
@@ -157,7 +157,7 @@ public:
    * Remove a binding containing @c id and @c kind from the table.
    * Return 0 on success and -1 on failure.
    */
-  int unbind (char const * id, char const * kind) override;
+  int unbind (char const *id, char const *kind) override;
 
   /**
    * Find the binding containing @c id and @c kind in the table, and
@@ -166,10 +166,7 @@ public:
    * @note A duplicated object reference is assigned to @a obj, so the caller
    * is responsible for its deallocation.
    */
-  int find (char const * id,
-                    char const * kind,
-                    CORBA::Object_ptr & obj,
-                    CosNaming::BindingType &type) override;
+  int find (char const *id, char const *kind, CORBA::Object_ptr & obj, CosNaming::BindingType &type) override;
 
   /// @}
 private:
@@ -262,9 +259,7 @@ public:
              CosNaming::BindingList_out &bl,
              CosNaming::BindingIterator_out &bi) override;
 
-
-  void rebind (CosNaming::Name const& n,
-               CORBA::Object_ptr obj) override;
+  void rebind (CosNaming::Name const &n, CORBA::Object_ptr obj) override;
 
   /**
    * Create a binding for name @c n and object @c obj in the naming
@@ -401,7 +396,7 @@ protected:
   /// Flag to tell us whether we are redundant or not
   static int redundant_;
 
-  static char const * root_name_;
+  static char const *root_name_;
 
   /// The pointer to the global file used to allocate new contexts
   static std::unique_ptr<TAO::Storable_Base> gfl_;
@@ -432,7 +427,7 @@ protected:
   void mark_object_current () override;
 
   /// Mark the time at which the object was modified and
-  void set_object_last_changed (time_t const & time) override;
+  void set_object_last_changed (time_t const &time) override;
 
   /// Get the time which the object was last written to the
   /// file.
@@ -442,7 +437,7 @@ protected:
 
   bool is_loaded_from_stream () override;
 
-  TAO::Storable_Base * create_stream (char const * mode) override;
+  TAO::Storable_Base * create_stream (char const *mode) override;
 
 private:
   File_Open_Lock_and_Check();

@@ -148,11 +148,9 @@ TimeStamp_Protocol_Object::send_frame (ACE_Message_Block *frame,
 }
 
 int
-TimeStamp_Protocol_Object::send_frame (iovec const* iov,
-                                       int iovcnt,
-                                       TAO_AV_frame_info *)
+TimeStamp_Protocol_Object::send_frame (iovec const *iov, int iovcnt, TAO_AV_frame_info *)
 {
-  return this->transport_->send (iov,iovcnt);
+  return this->transport_->send (iov, iovcnt);
 }
 
 int
@@ -197,7 +195,7 @@ TimeStamp_Protocol_Factory::match_protocol (char const *flow_string)
   return 0;
 }
 
-TAO_AV_Protocol_Object*
+TAO_AV_Protocol_Object *
 TimeStamp_Protocol_Factory::make_protocol_object (TAO_FlowSpec_Entry *entry,
                                                   TAO_Base_StreamEndPoint *endpoint,
                                                   TAO_AV_Flow_Handler *handler,

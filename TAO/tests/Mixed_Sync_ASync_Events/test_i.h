@@ -28,8 +28,7 @@ public:
     ::CORBA::ULong & counter,
     ::A::FollowUp_out follow_up) override;
 
-  void report (
-    char const * msg) override;
+  void report (char const *msg) override;
 
   void shutdown () override;
 
@@ -94,16 +93,14 @@ public:
     ::CORBA::ULong counter,
     ::A::FollowUp follow_up) override;
 
-  void request_excep (
-    ::Messaging::ExceptionHolder * excep_holder) override;
+  void request_excep (::Messaging::ExceptionHolder *excep_holder) override;
 
   virtual void report (
     void);
 
-  void report_excep (
-    ::Messaging::ExceptionHolder * excep_holder) override;
+  void report_excep (::Messaging::ExceptionHolder *excep_holder) override;
 
-  TestHandler& test_handler () { return this->evh_; }
+  TestHandler &test_handler () { return this->evh_; }
 
 private:
   TestHandler evh_;

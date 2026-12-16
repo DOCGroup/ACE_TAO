@@ -26,7 +26,7 @@ Life_Cycle_Service_Server::~Life_Cycle_Service_Server ()
       generic_Factory_Name[0].id = CORBA::string_dup ("LifeCycle_Service");
       this->namingContext_var_->unbind (generic_Factory_Name);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("User Exception");
     }
@@ -41,8 +41,8 @@ Life_Cycle_Service_Server::init (int argc,
   // Copy command line parameter.
   ACE_Argv_Type_Converter command(argc, argv);
 
-  retval = this->orb_manager_.init (command.get_argc(),
-                                    command.get_TCHAR_argv());
+  retval = this->orb_manager_.init (command.get_argc (),
+                                    command.get_TCHAR_argv ());
 
   if (retval == -1)
     ORBSVCS_ERROR_RETURN ((LM_ERROR,
@@ -110,7 +110,7 @@ Life_Cycle_Service_Server::init (int argc,
         ORBSVCS_DEBUG ((LM_DEBUG,
                     ACE_TEXT("LifeCycle_Service: Bound the LifeCycle Service to the Naming Context.\n")));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Life_Cycle_Service_Server::init");
@@ -181,7 +181,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv [])
           life_Cycle_Service_Server.run ();
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("LifeCycleService::main");
       return -1;

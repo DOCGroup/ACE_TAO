@@ -24,26 +24,26 @@ namespace ACE
         start_ (0UL),
         lookup_str_ (lookup_str)
     {
-      this->init();
+      this->init ();
     }
 
     void
     FreeBSD_Network_Interface_Monitor::update_i ()
     {
-      this->fetch(this->value_);
+      this->fetch (this->value_);
       this->value_ -= this->start_;
     }
 
     void
     FreeBSD_Network_Interface_Monitor::clear_impl ()
     {
-      this->init();
+      this->init ();
     }
 
     void
     FreeBSD_Network_Interface_Monitor::init ()
     {
-      this->fetch(this->start_);
+      this->fetch (this->start_);
       this->value_ = 0UL;
     }
 
@@ -54,7 +54,7 @@ namespace ACE
 
       int req_name[5];
       int ifcount;
-      size_t ifcount_len = sizeof(ifcount);
+      size_t ifcount_len = sizeof (ifcount);
 
       req_name[0] = CTL_NET;
       req_name[1] = PF_LINK;
@@ -85,8 +85,8 @@ namespace ACE
 
         if(::sysctl(name, 6, &ifmd, &len, (void *)0, 0) == -1)
         {
-          ACELIB_ERROR((LM_ERROR, ACE_TEXT("(%P|%t) %p\n"),
-               ACE_TEXT("sysctl failed")));
+          ACELIB_ERROR ((LM_ERROR, ACE_TEXT("(%P|%t) %p\n"),
+                         ACE_TEXT("sysctl failed")));
 
           break;
         }
@@ -101,11 +101,11 @@ namespace ACE
         {
           count += ifi->ifi_ipackets;
         }
-        else if(this->lookup_str_ == "obytes")
+        else if (this->lookup_str_ == "obytes")
         {
           count += ifi->ifi_obytes;
         }
-        else if(this->lookup_str_ == "opackets")
+        else if (this->lookup_str_ == "opackets")
         {
           count += ifi->ifi_opackets;
         }

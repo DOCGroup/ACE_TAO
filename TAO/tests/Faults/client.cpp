@@ -65,7 +65,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -73,7 +73,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+        orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -134,7 +134,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             {
               server->shutdown_now (0);
             }
-          catch (CORBA::COMM_FAILURE const&)
+          catch (CORBA::COMM_FAILURE const &)
             {
               // Expected exception, continue....
             }
@@ -145,7 +145,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             {
               server->shutdown_now (1);
             }
-          catch (CORBA::COMM_FAILURE const&)
+          catch (CORBA::COMM_FAILURE const &)
             {
               // Expected exception, continue....
             }
@@ -170,7 +170,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       root_poa->destroy (true, true);
     }
-  catch (CORBA::COMM_FAILURE const& x)
+  catch (CORBA::COMM_FAILURE const &x)
     {
       // For other case this is expected.
       if (do_self_shutdown == 0)
@@ -178,7 +178,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           x._tao_print_exception ("ERROR: Unexpected exception\n");
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught in client:");
       return -1;

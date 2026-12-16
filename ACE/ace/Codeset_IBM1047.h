@@ -36,7 +36,7 @@ class ACE_Export ACE_IBM1047_ISO8859 : public ACE_Char_Codeset_Translator
 {
 public:
   /// A do nothing constructor.
-  ACE_IBM1047_ISO8859 ()= default;
+  ACE_IBM1047_ISO8859 () = default;
 
   /// Virtual destruction
   ~ACE_IBM1047_ISO8859 () override = default;

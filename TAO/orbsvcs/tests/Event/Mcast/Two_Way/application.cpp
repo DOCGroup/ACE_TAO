@@ -65,8 +65,7 @@ public:
 
   /// Send another heartbeat or, if we already sent/attempted the required
   /// number of heartbeats, perform shutdown().
-  int handle_timeout (ACE_Time_Value const& tv,
-                      void const* act);
+  int handle_timeout (ACE_Time_Value const &tv, void const *act);
 
   /// PushConsumer methods.
   //@{
@@ -89,8 +88,7 @@ private:
     /// Constructor.
     Timeout_Handler (Heartbeat_Application *recv);
     /// Reactor callback.
-    int handle_timeout (ACE_Time_Value const& tv,
-                        void const* act) override;
+    int handle_timeout (ACE_Time_Value const &tv, void const *act) override;
   private:
     /// We callback to this object when a message arrives.
     Heartbeat_Application* receiver_ {};
@@ -154,15 +152,14 @@ private:
 };
 
 Heartbeat_Application::Timeout_Handler::
-Timeout_Handler (Heartbeat_Application* r)
-  :  receiver_ (r)
+Timeout_Handler (Heartbeat_Application *r)
+  : receiver_ (r)
 {
 }
 
 int
 Heartbeat_Application::Timeout_Handler::
-handle_timeout (ACE_Time_Value const& tv,
-                void const* act)
+handle_timeout (ACE_Time_Value const &tv, void const *act)
 {
   return this->receiver_->handle_timeout (tv, act);
 }
@@ -243,7 +240,7 @@ Heartbeat_Application::init (CORBA::ORB_var orb,
     {
       this->connect_as_consumer ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       this->consumer_proxy_disconnect_.execute ();
       throw;
@@ -352,8 +349,7 @@ Heartbeat_Application::connect_as_consumer ()
 }
 
 int
-Heartbeat_Application::handle_timeout (ACE_Time_Value const&,
-                                       void const*)
+Heartbeat_Application::handle_timeout (ACE_Time_Value const &, void const *)
 {
   try
     {
@@ -369,8 +365,8 @@ Heartbeat_Application::handle_timeout (ACE_Time_Value const&,
 
           // Store our hostname and process id in the data portion of
           // the event.
-          events[0].data.payload.replace (MAXHOSTNAMELEN+11,
-                                          MAXHOSTNAMELEN+11,
+          events[0].data.payload.replace (MAXHOSTNAMELEN + 11,
+                                          MAXHOSTNAMELEN + 11,
                                           (u_char *)this->hostname_and_pid_,
                                           0);
 
@@ -383,7 +379,7 @@ Heartbeat_Application::handle_timeout (ACE_Time_Value const&,
           this->shutdown ();
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Suppressed the following exception in ""Heartbeat_Application::handle_timeout:\n");
@@ -451,7 +447,7 @@ Heartbeat_Application::destroy_ec ()
         {
           this->ec_->destroy ();
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception (
             "Suppressed the following exception in ""Application_Heartbeat::destroy_ec\n");
@@ -511,7 +507,7 @@ Heartbeat_Application::shutdown ()
     {
       this->orb_->shutdown (false);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "The following exception occurred in ""Heartbeat_Application::shutdown:\n");
@@ -560,7 +556,7 @@ parse_args (int argc, ACE_TCHAR ** argv)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   // We may want this to be alive beyond the next block.
   PortableServer::Servant_var<Heartbeat_Application> app;
@@ -604,7 +600,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Receive events from EC.
       orb->run ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception in Heartbeat Application:");
       // Since there was an exception, application might not have had

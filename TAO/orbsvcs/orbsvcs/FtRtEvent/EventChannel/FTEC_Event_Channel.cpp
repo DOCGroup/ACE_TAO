@@ -49,10 +49,10 @@ void setup_object_group(TAO_FTEC_Event_Channel* es,
           resolve<FtRtecEventChannelAdmin::EventChannel>(naming_context,
             FTRTEC::Identification_Service::instance()->name());
 
-        ORBSVCS_DEBUG((LM_DEBUG, "Got Primary address from Naming Service\n"));
+          ORBSVCS_DEBUG((LM_DEBUG, "Got Primary address from Naming Service\n"));
 
-        primary->join_group(member_list[0]);
-      }
+          primary->join_group(member_list[0]);
+        }
     }
 }
 
@@ -129,16 +129,12 @@ void TAO_FTEC_Event_Channel::set_listener(TAO_FTEC_Become_Primary_Listener* list
   GroupInfoPublisher::instance()->subscribe(listener);
 }
 
-void TAO_FTEC_Event_Channel::set_update (
-        FTRT::State const & s
-      )
+void TAO_FTEC_Event_Channel::set_update (FTRT::State const & s)
 {
     ec_impl_->set_update(s);
 }
 
-void TAO_FTEC_Event_Channel::oneway_set_update (
-        FTRT::State const & s
-      )
+void TAO_FTEC_Event_Channel::oneway_set_update (FTRT::State const & s)
 {
     ec_impl_->set_update(s);
 }
@@ -193,36 +189,25 @@ TAO_FTEC_Event_Channel::remove_observer (RtecEventChannelAdmin::Observer_Handle)
 }
 
 CORBA::Boolean
-TAO_FTEC_Event_Channel::start (
-        FTRT::FaultListener_ptr listener,
-        FTRT::Location_out location
-      )
+TAO_FTEC_Event_Channel::start (FTRT::FaultListener_ptr listener, FTRT::Location_out location)
 {
   return ec_impl_->start(listener, location);
 }
 
 void
-TAO_FTEC_Event_Channel::create_group (
-        FTRT::ManagerInfoList const & info_list,
-        CORBA::ULong object_group_ref_version
-      )
+TAO_FTEC_Event_Channel::create_group (FTRT::ManagerInfoList const & info_list, CORBA::ULong object_group_ref_version)
 {
   ec_impl_->create_group(info_list, object_group_ref_version);
 }
 
 void
-TAO_FTEC_Event_Channel::join_group (
-        FTRT::ManagerInfo const & info
-      )
+TAO_FTEC_Event_Channel::join_group (FTRT::ManagerInfo const & info)
 {
   ec_impl_->join_group(info);
 }
 
 void
-TAO_FTEC_Event_Channel::add_member (
-        FTRT::ManagerInfo const & info,
-        CORBA::ULong object_group_ref_version
-      )
+TAO_FTEC_Event_Channel::add_member (FTRT::ManagerInfo const & info, CORBA::ULong object_group_ref_version)
 {
   ec_impl_->add_member(info, object_group_ref_version);
 }
@@ -237,9 +222,7 @@ TAO_FTEC_Event_Channel::remove_member (
 }
 
 void
-TAO_FTEC_Event_Channel::replica_crashed (
-        FTRT::Location const & location
-      )
+TAO_FTEC_Event_Channel::replica_crashed (FTRT::Location const & location)
 {
   ec_impl_->replica_crashed(location);
 }
@@ -249,8 +232,7 @@ TAO_FTEC_Event_Channel::replica_crashed (
 ::FtRtecEventChannelAdmin::ObjectId *
 TAO_FTEC_Event_Channel::connect_push_consumer (
         RtecEventComm::PushConsumer_ptr push_consumer,
-        RtecEventChannelAdmin::ConsumerQOS const & qos
-      )
+        RtecEventChannelAdmin::ConsumerQOS const & qos)
 {
   return ec_impl_->connect_push_consumer(push_consumer, qos);
 }
@@ -258,49 +240,37 @@ TAO_FTEC_Event_Channel::connect_push_consumer (
 ::FtRtecEventChannelAdmin::ObjectId *
 TAO_FTEC_Event_Channel::connect_push_supplier (
         RtecEventComm::PushSupplier_ptr push_supplier,
-        RtecEventChannelAdmin::SupplierQOS const & qos
-      )
+        RtecEventChannelAdmin::SupplierQOS const & qos)
 {
   return ec_impl_->connect_push_supplier(push_supplier, qos);
 }
 
 void
-TAO_FTEC_Event_Channel::disconnect_push_supplier (
-        FtRtecEventChannelAdmin::ObjectId const & oid
-      )
+TAO_FTEC_Event_Channel::disconnect_push_supplier (FtRtecEventChannelAdmin::ObjectId const & oid)
 {
   ec_impl_->disconnect_push_supplier(oid);
 }
 
 void
-TAO_FTEC_Event_Channel::disconnect_push_consumer (
-        FtRtecEventChannelAdmin::ObjectId const & oid
-      )
+TAO_FTEC_Event_Channel::disconnect_push_consumer (FtRtecEventChannelAdmin::ObjectId const & oid)
 {
   ec_impl_->disconnect_push_consumer(oid);
 }
 
 void
-TAO_FTEC_Event_Channel::suspend_push_supplier (
-        FtRtecEventChannelAdmin::ObjectId const & oid
-      )
+TAO_FTEC_Event_Channel::suspend_push_supplier (FtRtecEventChannelAdmin::ObjectId const & oid)
 {
   ec_impl_->suspend_push_supplier(oid);
 }
 
 void
-TAO_FTEC_Event_Channel::resume_push_supplier (
-        FtRtecEventChannelAdmin::ObjectId const & oid
-      )
+TAO_FTEC_Event_Channel::resume_push_supplier (FtRtecEventChannelAdmin::ObjectId const & oid)
 {
   ec_impl_->resume_push_supplier(oid);
 }
 
 void
-TAO_FTEC_Event_Channel::push (
-        FtRtecEventChannelAdmin::ObjectId const & oid,
-        RtecEventComm::EventSet const & data
-      )
+TAO_FTEC_Event_Channel::push (FtRtecEventChannelAdmin::ObjectId const & oid, RtecEventComm::EventSet const & data)
 {
   ec_impl_->push(oid,
                  data);

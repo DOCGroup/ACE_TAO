@@ -13,7 +13,7 @@ const ACE_TCHAR *upstream_ior = ACE_TEXT ("file://server.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -48,7 +48,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var obj =
-        orb->resolve_initial_references("RootPOA");
+        orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (obj.in ());
@@ -102,7 +102,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // The API calls it a lane but DTP Thread Pools
       // are always a single lane.
       TAO_DTP_Thread_Pool *pool =
-        static_cast <TAO_DTP_Thread_Pool *> (tss.lane_);
+        static_cast<TAO_DTP_Thread_Pool *> (tss.lane_);
 
       if (pool == nullptr)
         {
@@ -112,13 +112,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       else
         {
           ACE_DEBUG ((LM_DEBUG,"Middle calling pool->wait()\n"));
-          pool->wait();
+          pool->wait ();
         }
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) Middle - event loop finished\n"));
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Middle Exception caught:");
       return 1;

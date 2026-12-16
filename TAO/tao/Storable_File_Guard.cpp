@@ -27,7 +27,7 @@ TAO::Storable_File_Guard::
 }
 
 void
-TAO::Storable_File_Guard::init_no_load(Method_Type method_type)
+TAO::Storable_File_Guard::init_no_load (Method_Type method_type)
 {
   ACE_CString mode;
   this->rwflags_ = 0;
@@ -126,7 +126,7 @@ TAO::Storable_File_Guard::reload ()
       // unlocked/closed before we leave this class
       closed_ = 0;
 
-      if (file_has_data && ! this->is_loaded_from_stream ())
+      if (file_has_data && !this->is_loaded_from_stream ())
         {
           this->load ();
         }
@@ -134,7 +134,7 @@ TAO::Storable_File_Guard::reload ()
 }
 
 void
-TAO::Storable_File_Guard::init(Method_Type method_type)
+TAO::Storable_File_Guard::init (Method_Type method_type)
 {
   this->init_no_load (method_type);
   this->reload ();
@@ -234,7 +234,7 @@ TAO::Storable_File_Guard::load ()
             { // Load the data from the newly restored primary.
               result = this->load_from_stream ();
             }
-          catch (Storable_Read_Exception const&)
+          catch (Storable_Read_Exception const &)
             { // Still having trouble reading from the file. Time to bail.
               TAOLIB_ERROR ((LM_ERROR,
                              ACE_TEXT ("TAO: (%P|%t) ERROR: Unable to restore ")

@@ -5,7 +5,7 @@
 extern int pong_delay;
 
 Basic::Basic (int server_id)
-: server_id_ (server_id)
+  : server_id_ (server_id)
 {
 }
 
@@ -59,17 +59,17 @@ Basic::remove_member ()
       ACE_DEBUG ((LM_DEBUG, "(%P|%t)%T - Removed Member at Location <%s>\n",
                       this->location_.in ()));
     }
-  catch (PortableGroup::ObjectNotFound const& ex)
+  catch (PortableGroup::ObjectNotFound const &ex)
     {
       ex._tao_print_exception ("Caught exception in remove_member");
       throw CORBA::INTERNAL ();
     }
-  catch (PortableGroup::MemberNotFound const& ex)
+  catch (PortableGroup::MemberNotFound const &ex)
     {
       ex._tao_print_exception ("Caught exception in remove_member");
       throw CORBA::INTERNAL ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught while destroying member\n");
     }

@@ -61,9 +61,7 @@ public:
   CosNotifyChannelAdmin::EventChannelFactory_ptr notify_factory ();
 
   /// Create an Event Channel.  Ownership is passed to the caller.
-  CosNotifyChannelAdmin::EventChannel_ptr create_event_channel (
-                                              char const* name,
-                                              bool resolve);
+  CosNotifyChannelAdmin::EventChannel_ptr create_event_channel (char const *name, bool resolve);
 
 protected:
   /// Initializes the ORB.

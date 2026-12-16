@@ -203,7 +203,7 @@ namespace TAO
     }
 
     /// Assignment from a constant char*.
-    inline String_out& operator= (character_type const* p)
+    inline String_out& operator= (character_type const *p)
     {
       this->ptr_ = s_traits::duplicate (p);
       return *this;

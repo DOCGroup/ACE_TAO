@@ -55,7 +55,7 @@ int num_threads = 1;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:n:s:x"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:n:s:x"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -89,7 +89,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -103,7 +103,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->string_to_object(ior);
 
       Test::Middle_var middle =
-        Test::Middle::_narrow(tmp.in ());
+        Test::Middle::_narrow (tmp.in ());
 
       if (CORBA::is_nil (middle.in ()))
         {
@@ -119,12 +119,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       if (do_shutdown)
       {
-        middle->shutdown();
+        middle->shutdown ();
       }
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client main exception caught:");
       return 1;
