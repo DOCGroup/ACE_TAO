@@ -49,7 +49,7 @@ int
 ACE_FoxReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_set,
                                          ACE_Time_Value *max_wait_time)
 {
-  ACE_TRACE ( "ACE_FoxReactor::wait_for_multiple_events" );
+  ACE_TRACE ("ACE_FoxReactor::wait_for_multiple_events");
 
   int nfound = 0;
   do

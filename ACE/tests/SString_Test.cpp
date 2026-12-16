@@ -718,17 +718,17 @@ run_main (int, ACE_TCHAR *[])
     ACE_CString s5 ("dogbert",3);
     ACE_CString s6 ("dogbert",5);
 
-    if(s5 == s6)
+    if (s5 == s6)
       {
         ACE_ERROR((LM_ERROR,"Set #4:\n"));
         return 1;
       }
-    if(!(s5 < s6))
+    if (!(s5 < s6))
       {
         ACE_ERROR((LM_ERROR,"Set #4:\n"));
         return 1;
       }
-    if(s5 > s6)
+    if (s5 > s6)
       {
         ACE_ERROR((LM_ERROR,"Set #4:\n"));
         return 1;
@@ -737,17 +737,17 @@ run_main (int, ACE_TCHAR *[])
     ACE_CString s7 ("dogbert",4);
     ACE_CString s8 ("dogbert",2);
 
-    if(s7 == s8)
+    if (s7 == s8)
       {
         ACE_ERROR((LM_ERROR,"Set #4:\n"));
         return 1;
       }
-    if(!(s7 > s8))
+    if (!(s7 > s8))
       {
         ACE_ERROR((LM_ERROR,"Set #4:\n"));
         return 1;
       }
-    if(s7 < s8)
+    if (s7 < s8)
       {
         ACE_ERROR((LM_ERROR,"Set #4:\n"));
         return 1;
@@ -756,17 +756,17 @@ run_main (int, ACE_TCHAR *[])
     ACE_CString s9 ("dogbert",3);
     ACE_CString s10 ("dogbert");
 
-    if(s9 == s10)
+    if (s9 == s10)
       {
         ACE_ERROR((LM_ERROR,"Set #4:\n"));
         return 1;
       }
-    if(!(s9 < s10))
+    if (!(s9 < s10))
       {
         ACE_ERROR((LM_ERROR,"Set #4:\n"));
         return 1;
       }
-    if(s9 > s10)
+    if (s9 > s10)
       {
         ACE_ERROR((LM_ERROR,"Set #4:\n"));
         return 1;
@@ -775,17 +775,17 @@ run_main (int, ACE_TCHAR *[])
     ACE_CString s11 ("dogbert",5);
     ACE_CString s12 ("dog");
 
-    if(s11 == s12)
+    if (s11 == s12)
       {
         ACE_ERROR((LM_ERROR,"Set #4:\n"));
         return 1;
       }
-    if(!(s11 > s12))
+    if (!(s11 > s12))
       {
         ACE_ERROR((LM_ERROR,"Set #4:\n"));
         return 1;
       }
-    if(s11 < s12)
+    if (s11 < s12)
       {
         ACE_ERROR((LM_ERROR,"Set #4:\n"));
         return 1;

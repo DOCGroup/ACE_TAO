@@ -61,7 +61,7 @@ send_echo (TO_TYPE ctype, CORBA::ORB_ptr orb,
 
       ++in_time_count[ctype];
     }
-  catch (CORBA::TIMEOUT const & )
+  catch (CORBA::TIMEOUT const &)
     {
       ++timeout_count[ctype];
 

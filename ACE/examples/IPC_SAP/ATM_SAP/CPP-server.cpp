@@ -66,7 +66,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       // Create a new ACE_ATM_Stream endpoint (note automatic restart
       // if errno == EINTR).
-      ACE_OS::printf( "ATM_Server: expecting clients\n" );
+      ACE_OS::printf ("ATM_Server: expecting clients\n");
 
       if (peer_acceptor.accept (new_stream,
                                 &addr,
@@ -78,7 +78,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           continue;
         }
 
-      ACE_OS::printf( "ATM_Server: got a connection\n" );
+      ACE_OS::printf ("ATM_Server: got a connection\n");
 
       ACE_UINT16 vpi, vci;
       vpi = vci = 0;
@@ -88,7 +88,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   "connected to VPI %d VCI %d\n",
                   vpi, vci));
 
-      ACE_OS::printf( "ATM_Server: connection accepted\n" );
+      ACE_OS::printf ("ATM_Server: connection accepted\n");
 
       ACE_DEBUG ((LM_DEBUG,
                   "client %s connected\n",

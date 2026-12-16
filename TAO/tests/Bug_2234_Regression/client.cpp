@@ -102,7 +102,7 @@ ACE_TMAIN (
     cFS->val= 3;
     ACE_DEBUG( (LM_INFO, ". MyNonVarStruct()  "));
     rFS= foo->TestNonVarStruct( aFS.in(), bFS.out(), cFS.inout());
-    ACE_DEBUG ( (LM_INFO, "a is %d, b is %d, c is %d, r is %d:  ",
+    ACE_DEBUG ((LM_INFO, "a is %d, b is %d, c is %d, r is %d:  ",
                 aFS.in().val, bFS.in().val, cFS.in().val, rFS.in().val));
     if (static_cast<CORBA::Long>(1) != aFS->val) {
        ACE_DEBUG( (LM_ERROR, "a is wrong\n")); testFailed= 1;}
@@ -124,7 +124,7 @@ ACE_TMAIN (
     cVS->val= CORBA::string_dup("3");
     ACE_DEBUG( (LM_INFO, ". MyVarStruct()     "));
     rVS= foo->TestVarStruct( aVS.in(), bVS.out(), cVS.inout());
-    ACE_DEBUG ( (LM_INFO, "a is %C, b is %C, c is %C, r is %C:  ",
+    ACE_DEBUG ((LM_INFO, "a is %C, b is %C, c is %C, r is %C:  ",
                 aVS->val.in(), bVS->val.in (), cVS->val.in (), rVS->val.in ()));
     if ((0 != *aVS->val) && (0 != std::strcmp(aVS->val, "1"))) {
        ACE_DEBUG( (LM_ERROR, "a is wrong\n")); testFailed= 1;}

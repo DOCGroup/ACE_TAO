@@ -488,7 +488,7 @@ TAO_AV_Child_Process  <T_StreamEndpoint, T_VDev, T_MediaCtrl>::register_vdev ()
           this->naming_context_->bind (this->vdev_name_,
                                        vdev_obj_.in());
         }
-      catch (CosNaming::NamingContext::AlreadyBound const & )
+      catch (CosNaming::NamingContext::AlreadyBound const &)
         {
           // If the object was already there, replace the older reference
           // with this one
@@ -577,7 +577,7 @@ TAO_AV_Child_Process  <T_StreamEndpoint, T_VDev, T_MediaCtrl>::register_stream_e
       this->naming_context_->bind (this->stream_endpoint_name_,
                                    stream_endpoint_obj);
     }
-  catch (CosNaming::NamingContext::AlreadyBound const & )
+  catch (CosNaming::NamingContext::AlreadyBound const &)
     {
       // if the name was already there, replace the reference with the new one
       this->naming_context_->rebind (this->stream_endpoint_name_,

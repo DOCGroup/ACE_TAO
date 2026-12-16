@@ -366,7 +366,7 @@ Test_DynUnion::run_test ()
 
           s_out3 = ftc2->get_typecode ();
         }
-      catch (CORBA::TypeCode::BadKind const & )
+      catch (CORBA::TypeCode::BadKind const &)
         {
           // Failed to create
         }

@@ -36,7 +36,7 @@ TAO_AV_QoS::get_flow_qos (char const *flowname,
 
   if (result < 0)
     {
-      if (TAO_debug_level > 0 )
+      if (TAO_debug_level > 0)
         {
           ORBSVCS_DEBUG((LM_DEBUG, "(%N,%l) qos_map contains the flows:\n"));
 

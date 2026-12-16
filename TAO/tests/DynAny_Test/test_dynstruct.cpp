@@ -233,7 +233,7 @@ Test_DynStruct::run_test ()
               ts_out2 = 0;
             }
         }
-      catch (CORBA::TypeCode::BadKind const & )
+      catch (CORBA::TypeCode::BadKind const &)
         {
         }
 

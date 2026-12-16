@@ -101,7 +101,7 @@ void loadunloadcycle()
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) loadunloadcycle - loading\n")));
 
   int result = ACE_Service_Config::process_directive(scpc_loadOrb);
-  ACE_DEBUG (( LM_DEBUG,
+  ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) loadunloadcycle - loading ORB done. Result: <%d>\n"),
               result));
 

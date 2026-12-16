@@ -109,7 +109,7 @@ TAO_Reconfig_Scheduler (int config_count,
                   dependency_count, dependency_infos,
                   stability_flags);
     }
-  catch (CORBA::SystemException const & )
+  catch (CORBA::SystemException const &)
     {
        ORBSVCS_ERROR ((LM_ERROR, "TAO_Reconfig_Scheduler<RECONFIG_SCHED_STRATEGY, "
                              "ACE_LOCK>::TAO_Reconfig_Scheduler "
@@ -130,7 +130,7 @@ TAO_Reconfig_Scheduler<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::
     {
       this->close ();
     }
-  catch (CORBA::SystemException const & )
+  catch (CORBA::SystemException const &)
     {
       ORBSVCS_ERROR ((LM_ERROR, "TAO_Reconfig_Scheduler<RECONFIG_SCHED_STRATEGY, "
                             "ACE_LOCK>::~TAO_Reconfig_Scheduler "

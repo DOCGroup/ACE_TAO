@@ -226,7 +226,7 @@ LB_server::register_servant (Basic *servant, char const *loc)
                                            location,
                                            basic.in ());
     }
-  catch (PortableGroup::ObjectNotAdded const & )
+  catch (PortableGroup::ObjectNotAdded const &)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t) Member was already added previously.\n"));

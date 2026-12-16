@@ -168,7 +168,7 @@ void big_time_test (CORBA::ULong num_list_loops,
                   num_string_loops,
                   num_seq_loops,
                   use_long_str ? ACE_TEXT("long"): ACE_TEXT("short"),
-                  time ));
+                  time));
     }
   else
     {

@@ -572,7 +572,7 @@ public:
         break;
 
         case 2:
-          ACE_DEBUG( (LM_INFO, "Short %d", fU->valShort()) );
+          ACE_DEBUG ((LM_INFO, "Short %d", fU->valShort ()));
           break;
 
       default:
@@ -591,7 +591,7 @@ public:
         break;
 
         case 2:
-          ACE_DEBUG( (LM_INFO, "String %C", vU->valString()));
+          ACE_DEBUG ((LM_INFO, "String %C", vU->valString ()));
           break;
 
       default:

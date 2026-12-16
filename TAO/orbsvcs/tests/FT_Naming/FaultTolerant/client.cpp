@@ -1744,7 +1744,7 @@ do_equivalence_name_test (
       try {
         CORBA::Object_var obj1_on_replica = root_context_2->resolve (level1);
       }
-      catch (CosNaming::NamingContext::NotFound const & )
+      catch (CosNaming::NamingContext::NotFound const &)
         {
           ACE_DEBUG ((LM_INFO,
                       "INFO: Unable to resolve object from replica. "

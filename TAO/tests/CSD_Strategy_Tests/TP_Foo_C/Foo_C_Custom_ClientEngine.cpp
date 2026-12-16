@@ -49,7 +49,7 @@ Foo_C_Custom_ClientEngine::execute()
     {
       this->proxy_.op5();
     }
-  catch (FooException const & )
+  catch (FooException const &)
     {
       // Expected
       caught_exception = true;

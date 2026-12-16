@@ -41,11 +41,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CosNaming::NamingContext_var inc;
       if (!CORBA::is_nil (obj.in ()))
         {
-          ACE_DEBUG (( LM_INFO, "Attempting to contact %C\n", obj_ref ));
+          ACE_DEBUG ((LM_INFO, "Attempting to contact %C\n", obj_ref));
           try
             {
               inc = CosNaming::NamingContext::_narrow (obj.in ());
-              ACE_DEBUG (( LM_INFO, "OK\n" ));
+              ACE_DEBUG ((LM_INFO, "OK\n"));
             }
           catch (CORBA::TRANSIENT const &)
             {

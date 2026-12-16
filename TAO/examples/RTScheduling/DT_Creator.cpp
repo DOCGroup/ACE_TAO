@@ -189,7 +189,7 @@ DT_Creator::register_synch_obj ()
       //
 
     }
-  catch (CosNaming::NamingContext::AlreadyBound const & )
+  catch (CosNaming::NamingContext::AlreadyBound const &)
     {
       //
       // The synch context already exists, probably created by the

@@ -52,7 +52,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Destringify ior
       CORBA::Object_var obj = orb->string_to_object( ior );
-      if( CORBA::is_nil( obj.in() ) )
+      if (CORBA::is_nil (obj.in ()))
         {
           std::cerr << "Nil Messenger reference" << std::endl;
           return 1;
@@ -60,7 +60,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Narrow
       Messenger_var messenger = Messenger::_narrow( obj.in() );
-      if( CORBA::is_nil( messenger.in() ) )
+      if (CORBA::is_nil (messenger.in ()))
         {
           std::cerr << "Argument is not a Messenger reference" << std::endl;
           return 1;
