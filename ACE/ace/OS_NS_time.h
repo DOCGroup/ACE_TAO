@@ -47,8 +47,11 @@ inline long ace_timezone ()
 {
 #if defined (ACE_WIN32)
   TIME_ZONE_INFORMATION tz;
-  GetTimeZoneInformation (&tz);
-  return tz.Bias * 60;
+  if (::GetTimeZoneInformation (&tz) == TIME_ZONE_ID_INVALID)
+    {
+      return 0;
+    }
+  return tz.Bias * 60L;
 #elif defined (ACE_HAS_TIMEZONE)
   // The XPG/POSIX specification requires that tzset() be called to
   // set the global variable <timezone>.
