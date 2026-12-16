@@ -151,31 +151,36 @@ Default_Dispatcher_Impl::dispatch_i (Dispatch_Command const *cmd,
 int
 Default_Dispatcher_Impl::shutdown_i ()
 {
-  //This needs to be revisited based on mode transition and
-  //consistent cut through the queues
-
-  //post shutdown command to all tasks
-  for (Dispatcher_Task_Auto_Ptr const &task : this->tasks_)
-    {
-      QoSDescriptor const qos_info {};
-      Shutdown_Task_Command *raw_shutdown_cmd {};
-      ACE_NEW_RETURN (raw_shutdown_cmd, Shutdown_Task_Command, -1);
-      std::unique_ptr<Shutdown_Task_Command> shutdown_cmd (raw_shutdown_cmd);
-      if (task->enqueue (shutdown_cmd.get (), qos_info) == 0)
-        {
-          shutdown_cmd.release ();
-        }
-    }
-
-  //wait for all tasks to exit
-  for (Dispatcher_Task_Auto_Ptr const &task : this->tasks_)
-    {
-      task->wait ();
-    }
-
   int status {};
   for (Dispatcher_Task_Auto_Ptr const &task : this->tasks_)
     {
+      QoSDescriptor const qos_info {};
+      std::unique_ptr<Shutdown_Task_Command> shutdown_cmd (new (std::nothrow) Shutdown_Task_Command);
+      if (shutdown_cmd && task->enqueue (shutdown_cmd.get (), qos_info) == 0)
+        {
+          shutdown_cmd.release ();
+        }
+      else
+        {
+          // Wake the worker even if its queue could not allocate a shutdown message.
+          task->msg_queue ()->deactivate ();
+          status = -1;
+        }
+    }
+
+  for (Dispatcher_Task_Auto_Ptr const &task : this->tasks_)
+    {
+      if (task->wait () == -1)
+        {
+          status = -1;
+          continue;
+        }
+
+      // A deactivated queue refuses dequeues, including cleanup of owned commands.
+      if (task->msg_queue ()->deactivated ())
+        {
+          task->msg_queue ()->activate ();
+        }
       if (task->discard_pending_commands () == -1)
         {
           status = -1;

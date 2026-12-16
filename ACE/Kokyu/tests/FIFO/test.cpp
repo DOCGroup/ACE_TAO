@@ -50,6 +50,68 @@ int MyCommand::execute ()
   return 0;
 }
 
+namespace
+{
+  class Shutdown_Test_Allocator : public ACE_New_Allocator
+  {
+  public:
+    void *malloc (size_t bytes) override
+    {
+      if (this->exhausted_)
+        {
+          return nullptr;
+        }
+      return ACE_New_Allocator::malloc (bytes);
+    }
+
+    bool exhausted_ {};
+  };
+
+  class Pending_Command : public Kokyu::Dispatch_Command
+  {
+  public:
+    explicit Pending_Command (bool &destroyed) : destroyed_ (destroyed) {}
+    ~Pending_Command () override { this->destroyed_ = true; }
+    int execute () override { return 0; }
+
+  private:
+    bool &destroyed_;
+  };
+
+  bool test_shutdown_allocation_failure (bool start_worker)
+  {
+    bool destroyed {};
+    Shutdown_Test_Allocator allocator;
+    Kokyu::Dispatcher_Attributes attrs;
+    attrs.sched_policy (ACE_SCHED_OTHER);
+    attrs.config_info_set_.size (1);
+    attrs.config_info_set_[0].allocator_ = &allocator;
+    std::unique_ptr<Kokyu::Dispatcher> dispatcher (Kokyu::Dispatcher_Factory::create_dispatcher (attrs));
+    if (!dispatcher)
+      {
+        return false;
+      }
+
+    if (start_worker && dispatcher->activate () == -1)
+      {
+        return false;
+      }
+
+    if (!start_worker)
+      {
+        std::unique_ptr<Pending_Command> pending = std::make_unique<Pending_Command> (destroyed);
+        if (dispatcher->dispatch (pending.get (), Kokyu::QoSDescriptor {}) == -1)
+          {
+            return false;
+          }
+        pending.release ();
+      }
+
+    allocator.exhausted_ = true;
+    return dispatcher->shutdown () == -1 && (start_worker || destroyed);
+  }
+}
+
 int ACE_TMAIN (int argc, ACE_TCHAR **argv)
 {
   Kokyu::ConfigInfoSet config_info (3);
@@ -61,6 +123,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv)
   if (parse_args (argc, argv, sched_policy) == -1)
     {
       return 1;
+    }
+
+  if (!test_shutdown_allocation_failure (false) || !test_shutdown_allocation_failure (true))
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Shutdown did not report queue allocation failure\n")), 1);
     }
 
   attrs.sched_policy (sched_policy);
