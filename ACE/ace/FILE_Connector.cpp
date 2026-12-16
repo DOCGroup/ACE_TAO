@@ -1,6 +1,8 @@
 #include "ace/FILE_Connector.h"
 #include "ace/Handle_Ops.h"
 #include "ace/OS_NS_stdlib.h"
+#include "ace/OS_NS_unistd.h"
+#include "ace/OS_Errno.h"
 #if defined (ACE_HAS_ALLOC_HOOKS)
 # include "ace/Malloc_Base.h"
 #endif /* ACE_HAS_ALLOC_HOOKS */
@@ -42,43 +44,28 @@ ACE_FILE_Connector::connect (ACE_FILE_IO &new_io,
   ACE_TRACE ("ACE_FILE_Connector::connect");
   ACE_ASSERT (new_io.get_handle () == ACE_INVALID_HANDLE);
 
-  ACE_HANDLE handle = ACE_INVALID_HANDLE;
-
-  // Check to see if caller has requested that we create the filename.
   if (static_cast<ACE_Addr const &> (remote_sap) == ACE_Addr::sap_any)
     {
-      // Create a new temporary file.
-      // Use ACE_OS::mkstemp() if it is available since it avoids a
-      // race condition, and subsequently a security hole due to that
-      // race condition (specifically, a denial-of-service attack).
-      //
-      // However, using mkstemp() prevents us from doing a timed open
-      // since it opens the file for us.  Better to avoid the race
-      // condition.
-      char filename[] = "ace-file-XXXXXX";
-
-      handle = ACE_OS::mkstemp (filename); // mkstemp() replaces "XXXXXX"
-
-      if (handle == ACE_INVALID_HANDLE
-          || new_io.addr_.set (ACE_TEXT_CHAR_TO_TCHAR (filename)) != 0)
-      {
-        return -1;
-      }
-
+      // mkstemp creates and opens the file in one operation.
+      ACE_TCHAR filename[] = ACE_TEXT ("ace-file-XXXXXX");
+      ACE_HANDLE const handle = ACE_OS::mkstemp (filename);
+      if (handle == ACE_INVALID_HANDLE)
+        {
+          return -1;
+        }
+      if (new_io.addr_.set (filename) != 0)
+        {
+          ACE_Errno_Guard const guard (errno);
+          ACE_OS::close (handle);
+          ACE_OS::unlink (filename);
+          return -1;
+        }
       new_io.set_handle (handle);
-
       return 0;
     }
-  else
-  {
-    new_io.addr_ = remote_sap; // class copy.
-  }
 
-  handle = ACE::handle_timed_open (timeout,
-                                   new_io.addr_.get_path_name (),
-                                   flags,
-                                   perms);
-
+  new_io.addr_ = remote_sap;
+  ACE_HANDLE const handle = ACE::handle_timed_open (timeout, new_io.addr_.get_path_name (), flags, perms);
   new_io.set_handle (handle);
   return handle == ACE_INVALID_HANDLE ? -1 : 0;
 }

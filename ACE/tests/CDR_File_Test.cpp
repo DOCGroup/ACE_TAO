@@ -372,12 +372,11 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_TEST_ASSERT (path.set (nullptr) == 0);
   ACE_TEST_ASSERT (*path.get_path_name () == 0 && path.get_size () == 1);
 
-  // Create a temporary filename.
-  ACE_FILE_Addr filename (ACE_sap_any_cast (ACE_FILE_Addr &));
-  if (fn != nullptr)
-  {
-    filename.set (fn);
-  }
+  ACE_FILE_Addr filename (fn);
+  if (fn == nullptr)
+    {
+      filename.base_set (ACE_Addr::sap_any.get_type (), ACE_Addr::sap_any.get_size ());
+    }
 
   ACE_FILE_Connector connector;
   ACE_FILE_IO file;
@@ -396,6 +395,9 @@ run_main (int argc, ACE_TCHAR *argv[])
                          filename.get_path_name ()),
                         1);
     }
+
+  ACE_TEST_ASSERT (file.get_local_addr (filename) == 0);
+  ACE_TEST_ASSERT (*filename.get_path_name () != 0);
 
   CDR_Test cdr_test ('a',
                      0x00ff,
