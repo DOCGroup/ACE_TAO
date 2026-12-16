@@ -27,9 +27,7 @@ ACE_OS::dlclose (ACE_SHLIB_HANDLE handle)
 
 # if !defined (ACE_HAS_AUTOMATIC_INIT_FINI)
   // SunOS4 does not automatically call _fini()!
-  void *ptr;
-
-  ACE_OSCALL (::dlsym (handle, ACE_TEXT ("_fini")), void *, ptr);
+  void *const ptr = ::dlsym (handle, "_fini");
 
   if (ptr != nullptr)
     {
@@ -50,8 +48,7 @@ ACE_OS::dlerror ()
 {
   ACE_OS_TRACE ("ACE_OS::dlerror");
 # if defined (ACE_HAS_SVR4_DYNAMIC_LINKING)
-  char const *err {};
-  ACE_OSCALL (::dlerror (), char const *, err);
+  char const *const err = ::dlerror ();
   if (err == nullptr)
     {
       return nullptr;
@@ -90,16 +87,14 @@ ACE_OS::dlopen (ACE_TCHAR const *fname,
   ACE_OS_TRACE ("ACE_OS::dlopen");
 
 # if defined (ACE_HAS_SVR4_DYNAMIC_LINKING)
-  void *handle;
-  ACE_OSCALL (::dlopen (ACE_TEXT_ALWAYS_CHAR (fname), mode), void *, handle);
+  void *const handle = ::dlopen (ACE_TEXT_ALWAYS_CHAR (fname), mode);
 #   if !defined (ACE_HAS_AUTOMATIC_INIT_FINI)
   if (handle != nullptr)
     {
-      void *ptr;
       // Some systems (e.g., SunOS4) do not automatically call _init(), so
       // we'll have to call it manually.
 
-      ACE_OSCALL (::dlsym (handle, ACE_TEXT ("_init")), void *, ptr);
+      void *const ptr = ::dlsym (handle, "_init");
 
       if (ptr != nullptr && (*((int (*)(void)) ptr)) () == -1) // Call _init hook explicitly.
         {
@@ -177,13 +172,12 @@ ACE_OS::dlsym (ACE_SHLIB_HANDLE handle,
 # if defined (ACE_HAS_SVR4_DYNAMIC_LINKING)
 
 #   if defined (ACE_USES_ASM_SYMBOL_IN_DLSYM)
-  int const l = std::strlen (symbolname) + 2;
+  size_t const length = std::strlen (symbolname) + 2;
   char *asm_symbolname {};
-  ACE_NEW_RETURN (asm_symbolname, char[l], nullptr);
+  ACE_NEW_RETURN (asm_symbolname, char[length], nullptr);
   std::strcpy (asm_symbolname, "_");
   std::strcpy (asm_symbolname + 1, symbolname);
-  void *ace_result;
-  ACE_OSCALL (::dlsym (handle, asm_symbolname), void *, ace_result);
+  void *const ace_result = ::dlsym (handle, asm_symbolname);
   delete [] asm_symbolname;
   return ace_result;
 #   else
