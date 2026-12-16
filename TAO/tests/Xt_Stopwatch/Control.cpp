@@ -6,22 +6,22 @@ Control::Control (Widget &parent)
   // Instantiate the  sub-components of the Control
   this->frame_ = XmCreateFrame (parent,
                                 (char *) "frame",
-                                0,
+                                nullptr,
                                 0);
 
   this->rowcolumn_ = XmCreateRowColumn (this->frame_,
                                          (char *)"rwc",
-                                        0,
+                                        nullptr,
                                         0);
 
   this->startwidget_ = XmCreatePushButton (this->rowcolumn_,
                                            (char *) "Start",
-                                           0,
+                                           nullptr,
                                            0);
 
   this->stopwidget_ = XmCreatePushButton (this->rowcolumn_,
                                           (char *) "Stop",
-                                          0,
+                                          nullptr,
                                           0);
 }
 

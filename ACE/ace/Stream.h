@@ -165,13 +165,13 @@ public:
 
 protected:
   /// Pointer to the head of the stream.
-  ACE_Module<ACE_SYNCH_USE, TIME_POLICY> *stream_head_;
+  ACE_Module<ACE_SYNCH_USE, TIME_POLICY> *stream_head_ {};
 
   /// Pointer to the tail of the stream.
-  ACE_Module<ACE_SYNCH_USE, TIME_POLICY> *stream_tail_;
+  ACE_Module<ACE_SYNCH_USE, TIME_POLICY> *stream_tail_ {};
 
   /// Pointer to an adjoining linked stream.
-  ACE_Stream<ACE_SYNCH_USE, TIME_POLICY> *linked_us_;
+  ACE_Stream<ACE_SYNCH_USE, TIME_POLICY> *linked_us_ {};
 
   /// @name Synchronization objects for thread-safe streams
   /// @{
@@ -233,7 +233,7 @@ public:
 
 private:
   /// Next ACE_Module that we haven't yet seen.
-  ACE_Module<ACE_SYNCH_USE, TIME_POLICY> *next_;
+  ACE_Module<ACE_SYNCH_USE, TIME_POLICY> *next_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

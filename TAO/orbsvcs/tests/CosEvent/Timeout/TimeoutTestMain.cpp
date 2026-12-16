@@ -132,7 +132,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           CORBA::String_var ec_str = orb->object_to_string (ec.in ());
 
           int no_args = 0;
-          ACE_TCHAR **no_argv = 0;
+          ACE_TCHAR **no_argv {};
           s_orb = CORBA::ORB_init (no_args, no_argv,
                                    "Supplier_pure_client_ORB");
 

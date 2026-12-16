@@ -84,10 +84,10 @@ private:
   int recurse_;
 
   /// Initial Web server name.
-  ACE_TCHAR const *hostname_;
+  ACE_TCHAR const *hostname_ {};
 
   /// Initial URI name.
-  ACE_TCHAR const *uri_;
+  ACE_TCHAR const *uri_ {};
 
   /// Are we debugging?
   int debug_;
@@ -96,19 +96,19 @@ private:
   int verbose_;
 
   /// Whether the URLs are traversed in FIFO or LIFO order.
-  ACE_TCHAR const *order_;
+  ACE_TCHAR const *order_ {};
 
   /// Timeout on @c recv and @c connect to broken Web servers.
   ACE_Time_Value timeout_;
 
   /// String used to filter out which URLs to validate.
-  ACE_TCHAR const *url_filter_;
+  ACE_TCHAR const *url_filter_ {};
 
   /// Pointer to the Command_Processor.
-  Command_Processor *command_processor_;
+  Command_Processor *command_processor_ {};
 
   /// Pointer to the <URL_Visitor>.
-  URL_Visitor *visitor_;
+  URL_Visitor *visitor_ {};
 
   /// Port no.
   int port_no_;

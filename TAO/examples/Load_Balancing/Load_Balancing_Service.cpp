@@ -70,14 +70,14 @@ Load_Balancing_Service::init (int argc,
         return result;
 
       // Create, ref. count, and activate the servant.
-      Object_Group_Factory_i * factory_servant;
+      Object_Group_Factory_i * factory_servant {};
       ACE_NEW_RETURN (factory_servant,
                       Object_Group_Factory_i (),
                       -1);
       PortableServer::ServantBase_var s = factory_servant;
       ior = orb_manager_.activate (factory_servant);
 
-      if (ior.in () == 0)
+      if (ior.in () == nullptr)
         return -1;
       else if (TAO_debug_level > 1)
         ACE_DEBUG ((LM_DEBUG,

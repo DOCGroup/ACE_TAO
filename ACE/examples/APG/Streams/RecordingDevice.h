@@ -57,7 +57,7 @@ public:
   /// wait for data to arrive.
   virtual ACE_Event_Handler *get_handler () const
   {
-    return 0;
+    return nullptr;
   }
 
   virtual RecordingDevice *wait_for_activity ()

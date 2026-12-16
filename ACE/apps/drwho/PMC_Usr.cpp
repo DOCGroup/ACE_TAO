@@ -76,14 +76,14 @@ PMC_Usr::process ()
   Protocol_Record *prp = this->get_each_friend ();
   Drwho_Node *np  = prp->get_drwho_list ();
 
-  if (np == 0)
+  if (np == nullptr)
     ACE_DEBUG ((LM_DEBUG,
                 "<unknown>"));
   else
     {
       // First try to get a login session that is active...
 
-      for (; np != 0; np = np->next_)
+      for (; np != nullptr; np = np->next_)
         if (np->active_count_ > 0)
           {
             ACE_DEBUG ((LM_DEBUG,
@@ -95,7 +95,7 @@ PMC_Usr::process ()
           }
 
       for (np = prp->get_drwho_list ();
-           np != 0;
+           np != nullptr;
            np = np->next_)
         if (np->active_count_ == 0)
           {

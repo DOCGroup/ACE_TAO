@@ -174,7 +174,7 @@ private:
   sig_atomic_t refcount_;
 
   /// Name of the shared library.
-  ACE_TCHAR *dll_name_;
+  ACE_TCHAR *dll_name_ {};
 
   /// Handle to the actual library loaded by the OS.
   ACE_SHLIB_HANDLE handle_;
@@ -284,7 +284,7 @@ private:
 
 private:
   /// Vector containing all loaded handle objects.
-  ACE_DLL_Handle **handle_vector_;
+  ACE_DLL_Handle **handle_vector_ {};
 
   /// Current number of handles.
   int current_size_;

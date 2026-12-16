@@ -114,7 +114,7 @@ Life_Cycle_Service_i::create_object (CosLifeCycle::Key const & factory_key,
     }
   else
     {
-      return 0;
+      return nullptr;
     }
 }
 

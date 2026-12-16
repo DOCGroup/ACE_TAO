@@ -55,7 +55,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     //
     TAO_Notify_Service* ns = TAO_Notify_Service::load_default ();
 
-    if (ns == 0)
+    if (ns == nullptr)
     {
       ACE_ERROR ((LM_ERROR,
                   "Notification Service not found! check svc.conf\n"));

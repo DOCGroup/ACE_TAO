@@ -20,11 +20,11 @@
 class Event_Analyzer : public ACE_Task<ACE_SYNCH>
 {
 public:
-  int open (void *a = 0) override;
+  int open (void *a = nullptr) override;
   int close (u_long flags = 0) override;
 
   int put (ACE_Message_Block *msg,
-           ACE_Time_Value * = 0) override;
+           ACE_Time_Value * = nullptr) override;
   // Entry point into this task.
 
   // Dynamic linking hooks (not used).

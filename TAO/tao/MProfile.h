@@ -207,7 +207,7 @@ private:
    * message. The actual profile that was forwarded will be
    * forward_from_->get_current_profile ().
    */
-  TAO_MProfile  *forward_from_;
+  TAO_MProfile  *forward_from_ {};
 
   /// Actual list of profiles.
   TAO_Profile **pfiles_;

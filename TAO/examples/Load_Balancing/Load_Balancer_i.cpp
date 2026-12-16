@@ -57,7 +57,7 @@ Object_Group_Factory_i::make_group (int random,
       Load_Balancer::Object_Group_var group;
 
       // Create an appropriate servant.
-      Object_Group_i * group_servant;
+      Object_Group_i * group_servant {};
       if (random)
         ACE_NEW_THROW_EX (group_servant,
                           Random_Object_Group (id, this),
@@ -115,7 +115,7 @@ Object_Group_Factory_i::resolve (char const * id)
 Load_Balancer::Group_List *
 Object_Group_Factory_i::list_groups (int random)
 {
-  Load_Balancer::Group_List * list;
+  Load_Balancer::Group_List * list {};
 
   // Figure out the length of the list.
   CORBA::ULong len;
@@ -140,7 +140,7 @@ Object_Group_Factory_i::list_groups (int random)
     group_iter = &rr_iter;
 
   // Iterate over groups and populate the list.
-  Object_Group_Factory_i::HASH_MAP::ENTRY *hash_entry = 0;
+  Object_Group_Factory_i::HASH_MAP::ENTRY *hash_entry {};
   for (CORBA::ULong i = 0; i < len; i++)
     {
       group_iter->next (hash_entry);
@@ -207,7 +207,7 @@ Object_Group_i::bind (Load_Balancer::Member const & member)
   ACE_NEW_THROW_EX (new_id,
                     ACE_CString (member.id),
                     CORBA::NO_MEMORY ());
-  if (member_id_list_.insert_tail (new_id) == 0)
+  if (member_id_list_.insert_tail (new_id) == nullptr)
     throw CORBA::NO_MEMORY ();
 
   // Theoretically, we should deal with memory failures more
@@ -262,7 +262,7 @@ Object_Group_i::resolve_with_id (char const * id)
 Load_Balancer::Member_ID_List *
 Object_Group_i::members ()
 {
-  Load_Balancer::Member_ID_List * list;
+  Load_Balancer::Member_ID_List * list {};
 
   // Figure out the length of the list.
   CORBA::ULong len = members_.current_size ();

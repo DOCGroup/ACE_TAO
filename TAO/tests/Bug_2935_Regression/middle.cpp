@@ -1,9 +1,9 @@
 #include "middle_i.h"
 #include <memory>
 
-ACE_TCHAR const *ior_output_file = nullptr;
+ACE_TCHAR const *ior_output_file {};
 
-ACE_TCHAR const *ior_input_file = nullptr;
+ACE_TCHAR const *ior_input_file {};
 char input_ior[5000];
 
 

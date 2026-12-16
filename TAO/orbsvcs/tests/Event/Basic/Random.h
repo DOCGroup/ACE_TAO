@@ -134,13 +134,13 @@ private:
   int nsuppliers_;
 
   /// The suppliers
-  RND_Supplier **suppliers_;
+  RND_Supplier **suppliers_ {};
 
   /// Number of consumers
   int nconsumers_;
 
   /// The consumers
-  RND_Consumer **consumers_;
+  RND_Consumer **consumers_ {};
 
   /// Maximum recursion
   int max_recursion_;

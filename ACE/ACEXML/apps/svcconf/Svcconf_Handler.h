@@ -233,8 +233,8 @@ private:
   int in_module_;
 
   /// @a stream_ holds the actually Stream_Type object managed by @a stream_svc_type_.
-  ACE_Service_Type *stream_svc_type_;
-  ACE_Stream_Type *stream_;
+  ACE_Service_Type *stream_svc_type_ {};
+  ACE_Stream_Type *stream_ {};
 
   //ACE_SHLIB_HANDLE dll_handle_;
 
@@ -242,7 +242,7 @@ private:
 
   ACE_Parsed_Info stream_info_;
 
-  ACEXML_Locator* locator_;
+  ACEXML_Locator* locator_ {};
 };
 
 #if defined (__ACEXML_INLINE__)

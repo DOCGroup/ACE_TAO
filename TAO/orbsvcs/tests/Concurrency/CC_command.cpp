@@ -46,7 +46,7 @@ CC_Command::GetLockSet (char const *lock_set_name)
       else
         {
           // No lock set name was given. Use the global lock set.
-          if(cc_lockset_.in()==0)
+          if(cc_lockset_.in()==nullptr)
             {
               throw CORBA::UNKNOWN ();
             }
@@ -64,7 +64,7 @@ CC_Command::GetLockSet (char const *lock_set_name)
 
 CORBA::Exception *CC_Command::excep_ = 0;
 
-CosConcurrencyControl::LockSet_var CC_Command::cc_lockset_(0);
+CosConcurrencyControl::LockSet_var CC_Command::cc_lockset_(nullptr);
 
 CC_Start_Cmd::CC_Start_Cmd (char const *config_file_name)
   : cfg_name_ (ACE_OS::strdup (config_file_name))
@@ -88,7 +88,7 @@ int CC_Start_Cmd::execute()
     {
       ACE_OS::printf ("Exception: %s\n", excep_->_rep_id ());
       delete excep_;
-      excep_ = 0;
+      excep_ = nullptr;
       return 0; // CC_FAIL
     }
 
@@ -131,7 +131,7 @@ int CC_CreateLockSet_Cmd::execute()
     {
       ACE_OS::printf("Exception: %s\n", excep_->_rep_id ());
       delete excep_;
-      excep_ = 0;
+      excep_ = nullptr;
       return 0; // CC_FAIL
     }
 
@@ -180,7 +180,7 @@ int CC_Lock_Cmd::execute()
     {
       ACE_OS::printf("Exception: %s\n", excep_->_rep_id ());
       delete excep_;
-      excep_ = 0;
+      excep_ = nullptr;
       return 0; // CC_FAIL
     }
 
@@ -221,7 +221,7 @@ int CC_UnLock_Cmd::execute()
     {
       ACE_OS::printf("Exception: %s\n", excep_->_rep_id ());
       delete excep_;
-      excep_ = 0;
+      excep_ = nullptr;
       return 0; // CC_FAIL
     }
 
@@ -262,7 +262,7 @@ int CC_TryLock_Cmd::execute()
     {
       ACE_OS::printf("Exception: %s\n", excep_->_rep_id ());
       delete excep_;
-      excep_ = 0;
+      excep_ = nullptr;
       return 0; // CC_FAIL
     }
 
@@ -322,7 +322,7 @@ int CC_ChangeMode_Cmd::execute()
     {
       ACE_OS::printf("Exception: %s\n", excep_->_rep_id ());
       delete excep_;
-      excep_ = 0;
+      excep_ = nullptr;
       return 0; // CC_FAIL
     }
 
@@ -358,7 +358,7 @@ int CC_Sleep_Cmd::execute()
     {
       ACE_OS::printf("Exception: %s\n", excep_->_rep_id ());
       delete excep_;
-      excep_ = 0;
+      excep_ = nullptr;
       return 0; // CC_FAIL
     }
 
@@ -383,7 +383,7 @@ int CC_Repeat_Cmd::execute()
     {
       ACE_OS::printf("Exception: %s\n", excep_->_rep_id ());
       delete excep_;
-      excep_ = 0;
+      excep_ = nullptr;
       return 0; // CC_FAIL
     }
 
@@ -408,7 +408,7 @@ int CC_Wait_Cmd::execute()
     {
       ACE_OS::printf ("Exception: %s\n", excep_->_rep_id ());
       delete excep_;
-      excep_ = 0;
+      excep_ = nullptr;
       return 0; // CC_FAIL
     }
 
@@ -437,21 +437,21 @@ CC_Excep_Cmd::execute()
   ACE_OS::printf ("Executing excep command (expected: %s)\n", ex_);
   // First we check to see if an exception has occurred. If not we fail
   // because we expected to see one
-  if(excep_==0)
+  if(excep_==nullptr)
     return 0; // CC_FAIL
 
   // If there is an exception check that it's the expected one
   if(std::strcmp(excep_->_rep_id (), ex_)==0)
     {
       delete excep_;
-      excep_ = 0;
+      excep_ = nullptr;
       return 1; // CC_SUCCESS
     }
   else
     {
       ACE_OS::printf ("Exception: %s\n", excep_->_rep_id ());
       delete excep_;
-      excep_ = 0;
+      excep_ = nullptr;
       return 0; // CC_FAIL
     }
 }
@@ -508,14 +508,14 @@ CC_Lookup_Cmd::execute()
     {
       ACE_OS::printf ("Exception: %s\n", excep_->_rep_id ());
       delete excep_;
-      excep_ = 0;
+      excep_ = nullptr;
       return 0; // CC_FAIL
     }
 
   ACE_OS::printf ("Executing lookup command (lock set: %s)\n", name_);
 
   // Do the lookup if we haven't done it before
-  if(cc_lockset_.in() == 0)
+  if(cc_lockset_.in() == nullptr)
     {
       try
         {

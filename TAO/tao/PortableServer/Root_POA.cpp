@@ -75,7 +75,7 @@ TAO_Root_POA::objectkey_prefix [TAO_Root_POA::TAO_OBJECTKEY_PREFIX_SIZE] = {
 PortableServer::ThreadPolicy_ptr
 TAO_Root_POA::create_thread_policy (PortableServer::ThreadPolicyValue value)
 {
-  TAO::Portable_Server::ThreadPolicy *policy = nullptr;
+  TAO::Portable_Server::ThreadPolicy *policy {};
   ACE_NEW_THROW_EX (policy,
                     TAO::Portable_Server::ThreadPolicy (value),
                     CORBA::NO_MEMORY ());
@@ -90,7 +90,7 @@ TAO_Root_POA::create_thread_policy (PortableServer::ThreadPolicyValue value)
 PortableServer::LifespanPolicy_ptr
 TAO_Root_POA::create_lifespan_policy (PortableServer::LifespanPolicyValue value)
 {
-  TAO::Portable_Server::LifespanPolicy *policy = nullptr;
+  TAO::Portable_Server::LifespanPolicy *policy {};
   ACE_NEW_THROW_EX (policy,
                     TAO::Portable_Server::LifespanPolicy (value),
                     CORBA::NO_MEMORY ());
@@ -104,7 +104,7 @@ TAO_Root_POA::create_lifespan_policy (PortableServer::LifespanPolicyValue value)
 PortableServer::IdUniquenessPolicy_ptr
 TAO_Root_POA::create_id_uniqueness_policy (PortableServer::IdUniquenessPolicyValue value)
 {
-  TAO::Portable_Server::IdUniquenessPolicy *policy = nullptr;
+  TAO::Portable_Server::IdUniquenessPolicy *policy {};
   ACE_NEW_THROW_EX (policy,
                     TAO::Portable_Server::IdUniquenessPolicy (value),
                     CORBA::NO_MEMORY ());
@@ -117,7 +117,7 @@ TAO_Root_POA::create_id_uniqueness_policy (PortableServer::IdUniquenessPolicyVal
 PortableServer::IdAssignmentPolicy_ptr
 TAO_Root_POA::create_id_assignment_policy (PortableServer::IdAssignmentPolicyValue value)
 {
-  TAO::Portable_Server::IdAssignmentPolicy *policy = nullptr;
+  TAO::Portable_Server::IdAssignmentPolicy *policy {};
   ACE_NEW_THROW_EX (policy,
                     TAO::Portable_Server::IdAssignmentPolicy (value),
                     CORBA::NO_MEMORY ());
@@ -131,7 +131,7 @@ TAO_Root_POA::create_id_assignment_policy (PortableServer::IdAssignmentPolicyVal
 PortableServer::ImplicitActivationPolicy_ptr
 TAO_Root_POA::create_implicit_activation_policy (PortableServer::ImplicitActivationPolicyValue value)
 {
-  TAO::Portable_Server::ImplicitActivationPolicy *policy = nullptr;
+  TAO::Portable_Server::ImplicitActivationPolicy *policy {};
   ACE_NEW_THROW_EX (policy,
                     TAO::Portable_Server::ImplicitActivationPolicy (value),
                     CORBA::NO_MEMORY ());
@@ -142,7 +142,7 @@ TAO_Root_POA::create_implicit_activation_policy (PortableServer::ImplicitActivat
 PortableServer::ServantRetentionPolicy_ptr
 TAO_Root_POA::create_servant_retention_policy (PortableServer::ServantRetentionPolicyValue value)
 {
-  TAO::Portable_Server::ServantRetentionPolicy *policy = nullptr;
+  TAO::Portable_Server::ServantRetentionPolicy *policy {};
   ACE_NEW_THROW_EX (policy,
                     TAO::Portable_Server::ServantRetentionPolicy (value),
                     CORBA::NO_MEMORY ());
@@ -153,7 +153,7 @@ TAO_Root_POA::create_servant_retention_policy (PortableServer::ServantRetentionP
 PortableServer::RequestProcessingPolicy_ptr
 TAO_Root_POA::create_request_processing_policy (PortableServer::RequestProcessingPolicyValue value)
 {
-  TAO::Portable_Server::RequestProcessingPolicy *policy = nullptr;
+  TAO::Portable_Server::RequestProcessingPolicy *policy {};
   ACE_NEW_THROW_EX (policy,
                     TAO::Portable_Server::RequestProcessingPolicy (value),
                     CORBA::NO_MEMORY ());
@@ -319,7 +319,7 @@ TAO_Root_POA::complete_destruction_i ()
 
   PortableServer::POA_var poa;
   TAO::ORT_Array my_array_obj_ref_template;
-  TAO::ORT_Adapter *ort_adapter = nullptr;
+  TAO::ORT_Adapter *ort_adapter {};
   if (doing_complete_destruction)
     {
       ort_adapter = this->ORT_adapter_i ();
@@ -456,12 +456,12 @@ TAO_Root_POA::create_POA_i (char const *adapter_name,
       // The POAManager name will be generated when the POAManager instance
       // is created.
       the_poa_manager
-        = tao_poa_manager_factory->create_POAManager (0, empty_policies);
+        = tao_poa_manager_factory->create_POAManager (nullptr, empty_policies);
 #else
 
       PortableServer::POAManager_ptr the_poa_manager_ptr;
       ACE_NEW_THROW_EX (the_poa_manager_ptr,
-                        TAO_POA_Manager (this->object_adapter (), 0),
+                        TAO_POA_Manager (this->object_adapter (), nullptr),
                         CORBA::NO_MEMORY ());
       the_poa_manager = the_poa_manager_ptr;
 #endif /* TAO_HAS_MINIMUM_POA == 0 && ! CORBA_E_COMPACT) */
@@ -491,7 +491,7 @@ TAO_Root_POA::new_POA (String const &name,
                        TAO_ORB_Core &orb_core,
                        TAO_Object_Adapter *object_adapter)
 {
-  TAO_Regular_POA *poa = nullptr;
+  TAO_Regular_POA *poa {};
 
   ACE_NEW_THROW_EX (poa,
                     TAO_Regular_POA (name,
@@ -601,7 +601,7 @@ TAO_Root_POA *
 TAO_Root_POA::find_POA_i (ACE_CString const &child_name,
                           CORBA::Boolean activate_it)
 {
-  TAO_Root_POA *child = nullptr;
+  TAO_Root_POA *child {};
   int result = this->children_.find (child_name, child);
 
 #if (TAO_HAS_MINIMUM_POA == 0) && !defined (CORBA_E_COMPACT)
@@ -877,7 +877,7 @@ TAO_Root_POA::destroy_i (CORBA::Boolean etherealize_objects,
   TAO::Portable_Server::Non_Servant_Upcall *non_servant_upcall_in_progress =
     this->object_adapter ().non_servant_upcall_in_progress ();
   if (this->outstanding_requests_ == 0 &&
-      (non_servant_upcall_in_progress == 0 ||
+      (non_servant_upcall_in_progress == nullptr ||
        std::addressof (non_servant_upcall_in_progress->poa ()) != this))
     {
       TAO::ORT_Array my_array_obj_ref_template;
@@ -994,7 +994,7 @@ TAO_Root_POA::adapter_name_i ()
     }
 
   // Empty adapter name sequence.
-  PortableInterceptor::AdapterName *names = nullptr;
+  PortableInterceptor::AdapterName *names {};
   ACE_NEW_THROW_EX (names,
                     PortableInterceptor::AdapterName (len),
                     CORBA::NO_MEMORY (
@@ -1514,7 +1514,7 @@ TAO_Root_POA::id_to_reference_i (PortableServer::ObjectId const &id,
 CORBA::OctetSeq *
 TAO_Root_POA::id ()
 {
-  CORBA::OctetSeq *id = nullptr;
+  CORBA::OctetSeq *id {};
   ACE_NEW_THROW_EX (id,
                     CORBA::OctetSeq (this->id_),
                     CORBA::NO_MEMORY ());
@@ -1695,13 +1695,13 @@ TAO_Root_POA::create_object_key (PortableServer::ObjectId const &id)
 
   // Create the key, giving the ownership of the buffer to the
   // sequence.
-  TAO::ObjectKey *key = nullptr;
+  TAO::ObjectKey *key {};
   ACE_NEW_RETURN (key,
                   TAO::ObjectKey (buffer_size,
                                   buffer_size,
                                   buffer,
                                   1),
-                  0);
+                  nullptr);
 
   return key;
 }
@@ -1983,7 +1983,7 @@ TAO_Root_POA::key_to_stub_i (TAO::ObjectKey const &key,
   CORBA::PolicyList_var client_exposed_policies =
     this->client_exposed_policies (priority);
 
-  TAO_Acceptor_Filter *filter = nullptr;
+  TAO_Acceptor_Filter *filter {};
 
 #if (TAO_HAS_MINIMUM_POA == 0) && !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO)
   if (this->filter_factory_)
@@ -1995,7 +1995,7 @@ TAO_Root_POA::key_to_stub_i (TAO::ObjectKey const &key,
     {
       ACE_NEW_RETURN (filter,
                       TAO_Default_Acceptor_Filter (),
-                      0);
+                      nullptr);
     }
 
   // Give ownership to the unique pointer.
@@ -2149,7 +2149,7 @@ TAO_Root_POA::create_stub_object (TAO::ObjectKey const &object_key,
 CORBA::PolicyList *
 TAO_Root_POA::client_exposed_policies (CORBA::Short /* object_priority */)
 {
-  CORBA::PolicyList *client_exposed_policies = nullptr;
+  CORBA::PolicyList *client_exposed_policies {};
   ACE_NEW_THROW_EX (client_exposed_policies,
                     CORBA::PolicyList (),
                     CORBA::NO_MEMORY (TAO::VMCID,
@@ -2590,7 +2590,7 @@ TAO_POA_Static_Resources::instance ()
       // harmless memory leak would be to use reference counting.
       ACE_NEW_RETURN (TAO_POA_Static_Resources::instance_,
                       TAO_POA_Static_Resources (),
-                      0);
+                      nullptr);
     }
 
   return TAO_POA_Static_Resources::instance_;

@@ -381,7 +381,7 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::RB_rebalance (ACE_RB_Tree_N
 {
   ACE_TRACE ("ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::RB_rebalance");
 
-  ACE_RB_Tree_Node<EXT_ID, INT_ID> *y = nullptr;
+  ACE_RB_Tree_Node<EXT_ID, INT_ID> *y {};
 
   while (x &&
          x->parent ()
@@ -459,8 +459,8 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::RB_tree_successor (ACE_RB_T
 {
   ACE_TRACE ("ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::RB_tree_successor");
 
-  if (x == 0)
-    return 0;
+  if (x == nullptr)
+    return nullptr;
 
   if (x->right ())
     return RB_tree_minimum (x->right ());
@@ -481,8 +481,8 @@ template <class EXT_ID, class INT_ID, class COMPARE_KEYS, class ACE_LOCK> ACE_RB
 ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::RB_tree_predecessor (ACE_RB_Tree_Node<EXT_ID, INT_ID> *x) const
 {
   ACE_TRACE ("ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::RB_tree_predecessor");
-  if (x == 0)
-    return 0;
+  if (x == nullptr)
+    return nullptr;
 
   if (x->left ())
     return RB_tree_maximum (x->left ());
@@ -544,8 +544,8 @@ void ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::delete_children_i
          this->allocator_->free,
          ACE_RB_Tree_Node,
          EXT_ID, INT_ID);
-      parent->left (0);
-      parent->right (0);
+      parent->left (nullptr);
+      parent->right (nullptr);
     }
   return;
 }
@@ -564,7 +564,7 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::close_i ()
                           ACE_RB_Tree_Node,
                           EXT_ID, INT_ID);
   this->current_size_ = 0;
-  this->root_ = 0;
+  this->root_ = nullptr;
   return 0;
 }
 
@@ -633,14 +633,14 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::insert_i (EXT_ID const &k, 
           else
             {
               // The right subtree is empty: insert new node there.
-              ACE_RB_Tree_Node<EXT_ID, INT_ID> *tmp = nullptr;
+              ACE_RB_Tree_Node<EXT_ID, INT_ID> *tmp {};
 
               ACE_NEW_MALLOC_RETURN
                 (tmp,
                  (reinterpret_cast<ACE_RB_Tree_Node<EXT_ID, INT_ID>*>
                    (this->allocator_->malloc (sizeof (*tmp)))),
                  (ACE_RB_Tree_Node<EXT_ID, INT_ID>) (k, t),
-                 0);
+                 nullptr);
               current->right (tmp);
 
               // If the node was successfully inserted, set its
@@ -668,13 +668,13 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::insert_i (EXT_ID const &k, 
           else
             {
               // The left subtree is empty: insert new node there.
-              ACE_RB_Tree_Node<EXT_ID, INT_ID> *tmp = nullptr;
+              ACE_RB_Tree_Node<EXT_ID, INT_ID> *tmp {};
               ACE_NEW_MALLOC_RETURN
                 (tmp,
                  (reinterpret_cast<ACE_RB_Tree_Node<EXT_ID, INT_ID>*>
                    (this->allocator_->malloc (sizeof (*tmp)))),
                  (ACE_RB_Tree_Node<EXT_ID, INT_ID>) (k, t),
-                 0);
+                 nullptr);
               current->left (tmp);
 
               // If the node was successfully inserted, set its
@@ -698,7 +698,7 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::insert_i (EXT_ID const &k, 
          (reinterpret_cast<ACE_RB_Tree_Node<EXT_ID, INT_ID>*>
            (this->allocator_->malloc (sizeof (ACE_RB_Tree_Node<EXT_ID, INT_ID>)))),
          (ACE_RB_Tree_Node<EXT_ID, INT_ID>) (k, t),
-         0);
+         nullptr);
       this->root_->color (ACE_RB_Tree_Node_Base::BLACK);
       ++current_size_;
       return std::addressof (this->root_->item ());
@@ -749,7 +749,7 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::insert_i (EXT_ID const &k,
           else
             {
               // The right subtree is empty: insert new node there.
-              ACE_RB_Tree_Node<EXT_ID, INT_ID> *tmp = nullptr;
+              ACE_RB_Tree_Node<EXT_ID, INT_ID> *tmp {};
               ACE_NEW_MALLOC_RETURN
                 (tmp,
                  (reinterpret_cast<ACE_RB_Tree_Node<EXT_ID, INT_ID>*>
@@ -783,7 +783,7 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::insert_i (EXT_ID const &k,
           else
             {
               // The left subtree is empty: insert new node there.
-              ACE_RB_Tree_Node<EXT_ID, INT_ID> *tmp = nullptr;
+              ACE_RB_Tree_Node<EXT_ID, INT_ID> *tmp {};
               ACE_NEW_MALLOC_RETURN
                 (tmp,
                  (reinterpret_cast<ACE_RB_Tree_Node<EXT_ID, INT_ID>*>
@@ -1076,9 +1076,9 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::remove_i (ACE_RB_Tree_Node<
   if (!y || y->color () == ACE_RB_Tree_Node_Base::BLACK)
     RB_delete_fixup (x, parent);
 
-  y->parent (0);
-  y->right (0);
-  y->left (0);
+  y->parent (nullptr);
+  y->right (nullptr);
+  y->left (nullptr);
   ACE_DES_FREE_TEMPLATE2 (y,
                           this->allocator_->free,
                           ACE_RB_Tree_Node,
@@ -1114,7 +1114,7 @@ ACE_RB_Tree_Iterator_Base<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::ACE_RB_Tree_I
    : tree_ (std::addressof (tree)), node_ (0)
 {
   ACE_TRACE("ACE_RB_Tree_Iterator_Base (ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK> &tree, const EXT_ID& key)");
-  ACE_RB_Tree_Node<EXT_ID, INT_ID>* entry = nullptr;
+  ACE_RB_Tree_Node<EXT_ID, INT_ID>* entry {};
   tree.find_i(key, entry);
   node_ = entry;
 }

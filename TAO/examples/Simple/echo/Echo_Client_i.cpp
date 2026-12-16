@@ -24,7 +24,7 @@ Echo_Client_i::run (char const *name,
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("ECHO? ")));
 
-          if (ACE_OS::fgets (buf, sizeof buf, stdin) == 0)
+          if (ACE_OS::fgets (buf, sizeof buf, stdin) == nullptr)
             break;
 
           CORBA::String_var s = client_->echo_string (buf);

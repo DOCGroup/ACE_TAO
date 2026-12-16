@@ -7,13 +7,13 @@ Stopwatch_display::Stopwatch_display (Widget &parent)
   this->frame_ = XtCreateWidget ("frame",
                                  xmFrameWidgetClass,
                                  parent,
-                                 0,
+                                 nullptr,
                                  0);
 
   this->label_ = XtCreateWidget ("label",
                                  xmLabelWidgetClass,
                                  this->frame_,
-                                 0,
+                                 nullptr,
                                  0);
 }
 
@@ -41,7 +41,7 @@ Stopwatch_display::set_time (CORBA::Float time)
   XmString xmstr = XmStringCreateSimple (buf);
 
   // Display the string in the Label widget
-  XtVaSetValues (this->label_, XmNlabelString, xmstr, static_cast<void *>(0));
+  XtVaSetValues (this->label_, XmNlabelString, xmstr, static_cast<void *>(nullptr));
   //??Can use XtSetValues with ac and al values..
 
   // The compound string can be freed once passed to the widget

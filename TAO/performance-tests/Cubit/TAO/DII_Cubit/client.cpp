@@ -105,7 +105,7 @@ private:
   int argc_;
 
   /// arguments from command line.
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 
   /// # of calls in test loop.
   CORBA::ULong loop_count_;
@@ -503,7 +503,7 @@ DII_Cubit_Client::cube_union_dii ()
       req->invoke ();
 
       // Extract the result and check validity.
-      Cubit::oneof const* ret_ptr = 0;
+      Cubit::oneof const* ret_ptr {};
       req->return_value () >>= ret_ptr;
 
       if (ret_ptr->cm ().l != arg_union.cm ().l * arg_union.cm ().l * arg_union.cm ().l
@@ -533,7 +533,7 @@ DII_Cubit_Client::cube_struct_dii ()
       CORBA::Request_var req (this->obj_var_->_request ("cube_struct"));
 
       Cubit::Many arg_struct;
-      Cubit::Many const*ret_struct_ptr;
+      Cubit::Many const*ret_struct_ptr {};
 
       arg_struct.l = 5;
       arg_struct.s = -7;
@@ -581,7 +581,7 @@ DII_Cubit_Client::cube_octet_seq_dii (int length)
       // Same length as in IDL_Cubit tests so timings can be compared.
       // Return value holder is set to a different length to test resizing.
       Cubit::octet_seq arg_octet_seq (length);
-      Cubit::octet_seq const *ret_octet_seq_ptr = 0;
+      Cubit::octet_seq const *ret_octet_seq_ptr {};
       arg_octet_seq.length (length);
       arg_octet_seq[0] = 4;
 
@@ -636,7 +636,7 @@ DII_Cubit_Client::cube_long_seq_dii (int length)
       // Same length as in IDL_Cubit tests so timings can be compared.
       // Return value holder is set to a different length to test
       // resizing.
-      Cubit::long_seq const *ret_long_seq_ptr = 0;
+      Cubit::long_seq const *ret_long_seq_ptr {};
       Cubit::long_seq arg_long_seq (length);
       arg_long_seq.length (length);
       arg_long_seq[0] = 4;

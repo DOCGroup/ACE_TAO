@@ -2,7 +2,7 @@
 
 // A ThreeTier client that calls tick and/or tock
 
-ACE_TCHAR const *ior_input_file = nullptr;
+ACE_TCHAR const *ior_input_file {};
 
 char input_ior[5000];
 

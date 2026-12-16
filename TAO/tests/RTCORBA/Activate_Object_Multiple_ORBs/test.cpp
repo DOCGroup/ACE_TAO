@@ -42,7 +42,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poaManager2->activate ();
       poaManager->activate ();
 
-      TestMonitorable_i* monitorable_i = 0;
+      TestMonitorable_i* monitorable_i {};
       ACE_NEW_RETURN (monitorable_i, TestMonitorable_i, 1);
       PortableServer::ServantBase_var monitorable_var = monitorable_i;
 

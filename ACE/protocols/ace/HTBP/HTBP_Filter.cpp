@@ -19,7 +19,7 @@ ACE::HTBP::Filter::header_complete (ACE::HTBP::Channel *ch)
 {
   if (ch->leftovers().length() == 0)
     {
-      return 0;
+      return nullptr;
     }
   if (ch->leftovers().space() > 0)
     *ch->leftovers().wr_ptr() = '\0';
@@ -31,7 +31,7 @@ ACE::HTBP::Filter::header_complete (ACE::HTBP::Channel *ch)
       if (code && code < nl)
         {
           code += 9; // skip past "HTTP/1.1 "
-          this->http_code_ = ACE_OS::strtol(code,0,10);
+          this->http_code_ = ACE_OS::strtol(code,nullptr,10);
         }
     }
 
@@ -43,7 +43,7 @@ ACE::HTBP::Filter::header_complete (ACE::HTBP::Channel *ch)
       start = nl + 1;
       nl = ACE_OS::strchr (start,'\n');
     }
-  return 0;
+  return nullptr;
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

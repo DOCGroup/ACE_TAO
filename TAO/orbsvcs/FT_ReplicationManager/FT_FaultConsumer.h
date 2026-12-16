@@ -118,7 +118,7 @@ namespace TAO
     FT::FaultNotifier_var fault_notifier_;
 
     /// Application-specific Fault Analyzer.
-    TAO::FT_FaultAnalyzer * fault_analyzer_;
+    TAO::FT_FaultAnalyzer * fault_analyzer_ {};
 
     /// ConsumerId assigned by the notifier.
     FT::FaultNotifier::ConsumerId consumer_id_;

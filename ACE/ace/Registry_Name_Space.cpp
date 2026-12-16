@@ -227,7 +227,7 @@ ACE_Registry_Name_Space::list_name_entries (ACE_BINDING_SET &set,
 
           // Value
           ACE_NS_WString value;
-          char *type = nullptr;
+          char *type {};
           result = this->resolve (key,
                                   value,
                                   type);

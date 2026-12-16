@@ -443,7 +443,7 @@ Server::Server (CORBA::ORB_ptr orb)
 void
 Server::create_servant_in_root_poa ()
 {
-  test_i *servant = 0;
+  test_i *servant {};
   ACE_NEW_THROW_EX (servant,
                     test_i (this->orb_.in (),
                             this->root_poa_.in (),
@@ -505,7 +505,7 @@ Server::create_poa_and_servant_with_tp_policy (char const *poa_name,
   RTPortableServer::POA_var rt_poa =
     RTPortableServer::POA::_narrow (poa.in ());
 
-  test_i *servant1 = 0;
+  test_i *servant1 {};
   ACE_NEW_THROW_EX (servant1,
                     test_i (this->orb_.in (),
                             poa.in (),
@@ -528,7 +528,7 @@ Server::create_poa_and_servant_with_tp_policy (char const *poa_name,
         }
       else
         {
-          test_i *servant2 = 0;
+          test_i *servant2 {};
 
           ACE_NEW_THROW_EX (servant2,
                             test_i (this->orb_.in (),
@@ -635,7 +635,7 @@ Server::create_poa_and_servant_with_tp_with_lanes_policy (char const *poa_name,
   RTPortableServer::POA_var rt_poa =
     RTPortableServer::POA::_narrow (poa.in ());
 
-  test_i *servant1 = 0;
+  test_i *servant1 {};
   ACE_NEW_THROW_EX (servant1,
                     test_i (this->orb_.in (),
                             poa.in (),
@@ -658,7 +658,7 @@ Server::create_poa_and_servant_with_tp_with_lanes_policy (char const *poa_name,
     }
   else
     {
-      test_i *servant2 = 0;
+      test_i *servant2 {};
 
       ACE_NEW_THROW_EX (servant2,
                         test_i (this->orb_.in (),

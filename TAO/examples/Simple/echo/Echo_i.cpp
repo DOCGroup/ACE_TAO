@@ -14,10 +14,10 @@ Echo_i::echo_list (char const *)
   Echo::List_var list;
 
   {
-    Echo::List *tmp = 0;
+    Echo::List *tmp {};
     ACE_NEW_RETURN (tmp,
                     Echo::List (3),
-                    0);
+                    nullptr);
     // Pass ownership to the _var, pitty that ACE_NEW_RETURN cannot
     // assign to T_vars directly.
     list = tmp;
@@ -44,15 +44,15 @@ char *
 Echo_i::echo_string (char const *mesg)
 {
   // The pointer mesg was null, return.
-  if (mesg == 0)
-    return 0;
+  if (mesg == nullptr)
+    return nullptr;
 
   CORBA::String_var str = CORBA::string_dup (mesg);
 
   // if <CORBA::string_dup> returns a null pointer, an exception is
   // raised.
 
-  if (str.in () == 0)
+  if (str.in () == nullptr)
     throw CORBA::NO_MEMORY ();
 
   // Got thru! now, make a deep copy of the mesg string and send it

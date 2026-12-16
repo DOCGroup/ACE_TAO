@@ -38,7 +38,7 @@ class TAO_SFP_Fragment_Node
 public:
   TAO_SFP_Fragment_Node () : data_ (nullptr) {}
   flowProtocol::fragment fragment_info_;
-  ACE_Message_Block *data_;
+  ACE_Message_Block *data_ {};
   friend bool operator< (TAO_SFP_Fragment_Node const& left,
                          TAO_SFP_Fragment_Node const& right);
 };
@@ -89,7 +89,7 @@ public:
   flowProtocol::fragment fragment_;
   flowProtocol::frame frame_;
   CORBA::Boolean more_fragments_;
-  ACE_Message_Block *frame_block_;
+  ACE_Message_Block *frame_block_ {};
   // boolean flags indicating that there are more fragments.
   ACE_Message_Block static_frame_;
   TAO_SFP_Fragment_Table_Map fragment_table_map_;

@@ -49,15 +49,15 @@ DualEC_Supplier::DualEC_Supplier (int argc, ACE_TCHAR** argv)
   channel_lo_name_ (1),
   sched_hi_name_ (1),
   sched_lo_name_ (1),
-  sched_hi_impl_ (0),
-  sched_lo_impl_ (0),
-  ec_hi_impl_ (0),
-  ec_lo_impl_ (0),
+  sched_hi_impl_ (nullptr),
+  sched_lo_impl_ (nullptr),
+  ec_hi_impl_ (nullptr),
+  ec_lo_impl_ (nullptr),
   argc_(argc),
   argv_(argv),
   total_messages_ (2000),
   break_count_(-1),
-  input_file_name_(0),
+  input_file_name_(nullptr),
   update_data_ (1),
   dump_schedule_headers_ (0),
   use_runtime_schedulers_ (0),
@@ -613,7 +613,7 @@ DualEC_Supplier::compute_schedules ()
          this->configs_lo_.out (),
          this->anomalies_lo_.out ());
 
-      if (dump_schedule_headers_ && (this->hi_schedule_file_name_ != 0))
+      if (dump_schedule_headers_ && (this->hi_schedule_file_name_ != nullptr))
         {
           ACE_Scheduler_Factory::dump_schedule (infos_hi_.in (),
                                                 deps_hi_.in (),
@@ -622,7 +622,7 @@ DualEC_Supplier::compute_schedules ()
                                                 this->hi_schedule_file_name_);
         }
 
-      if (dump_schedule_headers_ && (this->lo_schedule_file_name_ != 0))
+      if (dump_schedule_headers_ && (this->lo_schedule_file_name_ != nullptr))
         {
           ACE_Scheduler_Factory::dump_schedule (infos_lo_.in (),
                                                 deps_lo_.in (),
@@ -708,8 +708,8 @@ DualEC_Supplier::start_generating_events ()
 void
 DualEC_Supplier::load_schedule_data ()
 {
-  Navigation * nav = 0;
-  Weapons * weap = 0;
+  Navigation * nav {};
+  Weapons * weap {};
 
   Schedule_Viewer_Data data;
 
@@ -765,7 +765,7 @@ DualEC_Supplier::load_schedule_data ()
                       (std::strcmp(data.operation_name, "low_20") == 0))
                     {
                       ACE_NEW (weap, Weapons);
-                      if (weap == 0)
+                      if (weap == nullptr)
                         {
                           ACE_ERROR ((LM_ERROR,
                                       "DOVE_Supplier::load_schedule_data: "
@@ -804,7 +804,7 @@ DualEC_Supplier::load_schedule_data ()
                   else
                     {
                       ACE_NEW (nav, Navigation);
-                      if (nav == 0)
+                      if (nav == nullptr)
                         {
                           ACE_ERROR ((LM_ERROR,
                                       "DOVE_Supplier::load_schedule_data: "
@@ -868,7 +868,7 @@ DualEC_Supplier::get_options (int argc, ACE_TCHAR *argv [])
             ACE_DEBUG ((LM_DEBUG,"Reading file!\n"));
           else
             {
-              this->input_file_name_ = 0;
+              this->input_file_name_ = nullptr;
               ACE_ERROR_RETURN ((LM_ERROR,
                                  "%s: file name must be specified with -f option",
                                  argv[0]),

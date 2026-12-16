@@ -24,7 +24,7 @@ JAWS_Task_Timer::schedule_timer ( long *timer_id
   if (eh == 0
       || (*timer_id =
             this->timer_queue_.schedule ( eh
-                                        , 0
+                                        , nullptr
                                         , delta + ACE_OS::gettimeofday ()))
          == -1)
     {
@@ -74,7 +74,7 @@ JAWS_Task_Timer::schedule_interval_timer ( long *timer_id
   if (eh == 0
       || (*timer_id =
             this->timer_queue_.schedule ( eh
-                                        , 0
+                                        , nullptr
                                         , interval + ACE_OS::gettimeofday ()
                                         , interval
                                         ))

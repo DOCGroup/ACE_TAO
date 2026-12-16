@@ -359,7 +359,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       FILE *output_file =
         ACE_OS::fopen (ior_file, "w");
-      ACE_ASSERT (output_file != 0);
+      ACE_ASSERT (output_file != nullptr);
 
       u_int result =
         ACE_OS::fprintf (output_file,

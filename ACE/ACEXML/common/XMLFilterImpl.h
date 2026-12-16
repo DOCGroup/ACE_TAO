@@ -240,12 +240,12 @@ protected:
   // Returns -1 if no valid parent is set.
 
 private:
-  ACEXML_XMLReader *parent_;
+  ACEXML_XMLReader *parent_ {};
   // ACEXML_Locator *locator_;
-  ACEXML_EntityResolver *entityResolver_;
-  ACEXML_DTDHandler *dtdHandler_;
-  ACEXML_ContentHandler *contentHandler_;
-  ACEXML_ErrorHandler *errorHandler_;
+  ACEXML_EntityResolver *entityResolver_ {};
+  ACEXML_DTDHandler *dtdHandler_ {};
+  ACEXML_ContentHandler *contentHandler_ {};
+  ACEXML_ErrorHandler *errorHandler_ {};
 };
 
 #if defined (__ACEXML_INLINE__)

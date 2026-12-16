@@ -77,9 +77,9 @@ public:
   TAO_Naming_Server (CORBA::ORB_ptr orb,
                      PortableServer::POA_ptr poa,
                      size_t context_size = ACE_DEFAULT_MAP_SIZE,
-                     ACE_Time_Value *timeout = 0,
+                     ACE_Time_Value *timeout = nullptr,
                      bool resolve_for_existing_naming_service = true,
-                     ACE_TCHAR const *persistence_location = 0,
+                     ACE_TCHAR const *persistence_location = nullptr,
                      void *base_addr = TAO_NAMING_BASE_ADDR,
                      int enable_multicast = 1,
                      int use_storable_context = 0,
@@ -104,9 +104,9 @@ public:
   int init (CORBA::ORB_ptr orb,
             PortableServer::POA_ptr poa,
             size_t context_size = ACE_DEFAULT_MAP_SIZE,
-            ACE_Time_Value *timeout = 0,
+            ACE_Time_Value *timeout = nullptr,
             bool resolve_for_existing_naming_service = true,
-            ACE_TCHAR const *persistence_location = 0,
+            ACE_TCHAR const *persistence_location = nullptr,
             void *base_addr = TAO_NAMING_BASE_ADDR,
             int enable_multicast = 1,
             int use_storable_context = 0,
@@ -183,7 +183,7 @@ protected:
     persistent_naming_context_factory ();
 
   /// The ior_multicast event handler.
-  TAO_IOR_Multicast *ior_multicast_;
+  TAO_IOR_Multicast *ior_multicast_ {};
 
   /// The ORB
   CORBA::ORB_var orb_;
@@ -195,7 +195,7 @@ protected:
   PortableServer::POA_var ns_poa_;
 
   /// File to output the process id.
-  ACE_TCHAR const *pid_file_name_;
+  ACE_TCHAR const *pid_file_name_ {};
 
   /// Although this class only manages the root context info
   /// the FT class adds primary/backup IORs for the root context
@@ -226,7 +226,7 @@ protected:
 
   /// Path to the file to be used to store/read in Naming Service
   /// persistent state.
-  ACE_TCHAR const *persistence_dir_;
+  ACE_TCHAR const *persistence_dir_ {};
 
   /// Address to be used for memory mapping Naming Service state file,
   /// identified by the <persistence_file_name_>.
@@ -244,7 +244,7 @@ protected:
    * Need to retain the servant activator between calls to
    * init_with_orb() and init_new_naming().
    */
-  TAO_Storable_Naming_Context_Activator *servant_activator_;
+  TAO_Storable_Naming_Context_Activator *servant_activator_ {};
 #endif /* !CORBA_E_MICRO */
 
   /**

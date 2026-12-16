@@ -50,7 +50,7 @@ Send_Task::stop ()
 int
 Send_Task::svc ()
 {
-  if (this->barrier_ == 0)
+  if (this->barrier_ == nullptr)
     return -1;
 
   this->barrier_->wait ();

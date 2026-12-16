@@ -7,7 +7,7 @@
 #include <memory>
 
 
-ACE_TCHAR const *ior_file = 0;
+ACE_TCHAR const *ior_file {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -40,7 +40,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 #if TAO_HAS_INTERCEPTORS == 1
       bool destroy_called = false;
 
-      Server_ORBInitializer *temp_initializer = 0;
+      Server_ORBInitializer *temp_initializer {};
       ACE_NEW_RETURN (temp_initializer,
                       Server_ORBInitializer (destroy_called),
                       -1);  // No exceptions yet!

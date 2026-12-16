@@ -197,7 +197,7 @@ Bounded_Packet_Relay::~Bounded_Packet_Relay ()
   queue_.activate ();
   while (! queue_.is_empty ())
     {
-      ACE_Message_Block *msg;
+      ACE_Message_Block *msg {};
       queue_.dequeue_head (msg);
       delete msg;
     }
@@ -210,7 +210,7 @@ int
 Bounded_Packet_Relay::send_input ()
 {
   // Don't block, return immediately if queue is empty.
-  ACE_Message_Block *item;
+  ACE_Message_Block *item {};
 
   // Using a separate (non-const) time value
   // is necessary on some platforms
@@ -265,7 +265,7 @@ Bounded_Packet_Relay::start_transmission (u_long packet_count,
   queue_.activate ();
   while (! queue_.is_empty ())
     {
-      ACE_Message_Block *msg;
+      ACE_Message_Block *msg {};
       queue_.dequeue_head (msg);
       delete msg;
     }
@@ -362,7 +362,7 @@ Bounded_Packet_Relay::end_transmission (Transmission_Status status)
   queue_.activate ();
   while (! queue_.is_empty ())
     {
-      ACE_Message_Block *msg;
+      ACE_Message_Block *msg {};
       queue_.dequeue_head (msg);
       delete msg;
     }
@@ -477,7 +477,7 @@ Bounded_Packet_Relay::queue_lwm (ACE_UINT32 lwm)
 char const *
 Bounded_Packet_Relay::status_msg ()
 {
-  char const *status_msg;
+  char const *status_msg {};
   switch (status_)
     {
       case UN_INITIALIZED:

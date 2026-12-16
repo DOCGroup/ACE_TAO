@@ -52,7 +52,7 @@ namespace TAO_Notify
     CORBA::Long /* id */,
     NVPList const& /* attrs */)
   {
-    return 0;
+    return nullptr;
   }
 
   bool
@@ -63,7 +63,7 @@ namespace TAO_Notify
     {
       result = CosNotification::Persistent == this->qos_properties_.event_reliability().value ();
     }
-    else if (this->topology_parent () != 0)
+    else if (this->topology_parent () != nullptr)
     {
       result = this->topology_parent ()->is_persistent ();
     }
@@ -129,7 +129,7 @@ namespace TAO_Notify
   void
   Topology_Object::get_id_path (TAO_Notify::IdVec & id_path) const
   {
-    if (this->topology_parent() != 0)
+    if (this->topology_parent() != nullptr)
     {
       this->topology_parent()->get_id_path (id_path);
     }

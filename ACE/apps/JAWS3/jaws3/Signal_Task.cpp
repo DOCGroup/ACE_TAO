@@ -63,11 +63,11 @@ JAWS_Signal_Task::JAWS_Signal_Task ()
   this->sigset_.fill_set ();
 #endif
 
-  ACE_OS::sigprocmask (SIG_BLOCK, this->sigset_, 0);
+  ACE_OS::sigprocmask (SIG_BLOCK, this->sigset_, nullptr);
 
   int result;
   result = ACE_Thread::spawn ( JAWS_Signal_Task_function
-                             , 0
+                             , nullptr
                              , THR_BOUND
                              );
   if (result < 0)

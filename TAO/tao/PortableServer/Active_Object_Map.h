@@ -310,7 +310,7 @@ public:
 
 protected:
   /// Pointer to the active map.
-  TAO_Active_Object_Map *active_object_map_;
+  TAO_Active_Object_Map *active_object_map_ {};
 };
 
 /**
@@ -436,7 +436,7 @@ public:
 
 protected:
   /// Pointer to the active map.
-  TAO_Active_Object_Map *active_object_map_;
+  TAO_Active_Object_Map *active_object_map_ {};
 };
 
 /**
@@ -504,7 +504,7 @@ public:
 
 protected:
   /// Pointer to the active map.
-  TAO_Active_Object_Map *active_object_map_;
+  TAO_Active_Object_Map *active_object_map_ {};
 };
 
 #if !defined (CORBA_E_MICRO)

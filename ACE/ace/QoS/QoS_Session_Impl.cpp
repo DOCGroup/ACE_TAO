@@ -42,13 +42,13 @@ rsvp_callback (rapi_sid_t /* sid */,
                void *args
                )
 {
-  if (args == 0)
+  if (args == nullptr)
     ACELIB_DEBUG ((LM_DEBUG,
                 "Argument in the call back function is null\n\n"));
 
   ACE_QoS_Session *qos_session = (ACE_QoS_Session *) args;
 
-  qos_flowspecx_t *csxp = nullptr;
+  qos_flowspecx_t *csxp {};
 
   if (!flow_spec_list)
     {
@@ -78,7 +78,7 @@ rsvp_callback (rapi_sid_t /* sid */,
                     "No. of TSpecs received : %d %d\n",
                     flow_spec_no, &flow_spec_list->len));
 
-        ACE_Flow_Spec *receiving_fs = nullptr;
+        ACE_Flow_Spec *receiving_fs {};
 
         if (flow_spec_no != 0)
           {
@@ -131,7 +131,7 @@ rsvp_callback (rapi_sid_t /* sid */,
                     "No. of FlowSpecs received : %d\n",
                     flow_spec_no));
 
-        ACE_Flow_Spec *sending_flow = nullptr;
+        ACE_Flow_Spec *sending_flow {};
 
         if (flow_spec_no != 0)
           {
@@ -322,7 +322,7 @@ ACE_RAPI_Session::sending_qos (ACE_QoS const &ace_qos)
 {
   ACE_Flow_Spec *sending_flowspec = ace_qos.sending_flowspec ();
 
-  if (sending_flowspec == 0)
+  if (sending_flowspec == nullptr)
     {
       int result = rapi_sender (this->session_id_,
                                 0,
@@ -345,7 +345,7 @@ ACE_RAPI_Session::sending_qos (ACE_QoS const &ace_qos)
     }
 
   rapi_tspec_t *t_spec = this->init_tspec_simplified (*sending_flowspec);
-  if (t_spec == 0)
+  if (t_spec == nullptr)
     ACELIB_ERROR_RETURN ((LM_ERROR,
                        "(%N|%l) Error in translating from ACE Flow Spec to"
                        " RAPI TSpec\n"),
@@ -422,7 +422,7 @@ int
 ACE_RAPI_Session::receiving_qos (ACE_QoS const &ace_qos)
 {
   ACE_Flow_Spec *receiving_flowspec = ace_qos.receiving_flowspec ();
-  if (receiving_flowspec == 0)
+  if (receiving_flowspec == nullptr)
     {
       if (rapi_reserve(this->session_id_,
                        0,
@@ -454,7 +454,7 @@ ACE_RAPI_Session::receiving_qos (ACE_QoS const &ace_qos)
 
   rapi_flowspec_t *flow_spec = init_flowspec_simplified (*receiving_flowspec);
 
-  if (flow_spec == 0)
+  if (flow_spec == nullptr)
     ACELIB_ERROR_RETURN ((LM_ERROR,
                        "(%N|%l) Error in translating from ACE Flow Spec to"
                        " RAPI FlowSpec\n"),
@@ -541,7 +541,7 @@ ACE_RAPI_Session::init_tspec_simplified (ACE_Flow_Spec const &flow_spec)
 
   ACE_NEW_RETURN (t_spec,
                   rapi_tspec_t,
-                  0);
+                  nullptr);
 
   qos_tspecx_t *ctxp = &(t_spec->tspecbody_qosx);
 
@@ -569,7 +569,7 @@ ACE_RAPI_Session::init_flowspec_simplified(ACE_Flow_Spec const &flow_spec)
   rapi_flowspec_t *flowsp;
   ACE_NEW_RETURN (flowsp,
                   rapi_flowspec_t,
-                  0);
+                  nullptr);
 
   // Extended Legacy format.
   qos_flowspecx_t *csxp = &flowsp->specbody_qosx;

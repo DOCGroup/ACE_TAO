@@ -72,7 +72,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
 
-      test_i *servant1 = new test_i (0);
+      test_i *servant1 = new test_i (nullptr);
       test_i *servant2 = new test_i (servant1);
 
       PortableServer::ObjectId_var id1 =

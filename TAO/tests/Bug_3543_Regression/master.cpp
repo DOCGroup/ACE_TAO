@@ -204,7 +204,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var poa_manager = root_poa->the_POAManager ();
 
-      MasterImpl *hello_impl = nullptr;
+      MasterImpl *hello_impl {};
       ACE_NEW_RETURN (hello_impl,
                       MasterImpl,
                       1);

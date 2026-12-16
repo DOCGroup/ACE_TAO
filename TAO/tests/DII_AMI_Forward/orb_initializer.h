@@ -38,7 +38,7 @@ public:
 private:
   /// Pointer to the server request interceptor.  ORB is responsible
   /// for storage.
-  ForwardTest_Request_Interceptor * server_interceptor_;
+  ForwardTest_Request_Interceptor * server_interceptor_ {};
 };
 
 #if defined(_MSC_VER)

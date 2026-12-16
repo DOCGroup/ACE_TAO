@@ -565,7 +565,7 @@ ACE_OS::hostname (wchar_t name[], size_t maxnamelen)
                                           ace_result_), int, -1);
 #else /* ACE_WIN32 */
   // Emulate using the char version
-  char *char_name = nullptr;
+  char *char_name {};
 
   ACE_NEW_RETURN (char_name, char[maxnamelen], -1);
 
@@ -919,7 +919,7 @@ ACE_OS::sleep (u_int seconds)
   rqtp.tv_sec = seconds;
   rqtp.tv_nsec = 0L;
   //FUZZ: disable check_for_lack_ACE_OS
-  return ::nanosleep (&rqtp, 0);
+  return ::nanosleep (&rqtp, nullptr);
   //FUZZ: enable check_for_lack_ACE_OS
 #elif defined (ACE_LACKS_SLEEP)
   ACE_UNUSED_ARG (seconds);
@@ -948,7 +948,7 @@ ACE_OS::sleep (ACE_Time_Value const &tv)
 #elif defined (ACE_HAS_CLOCK_GETTIME)
   timespec_t rqtp = tv;
   //FUZZ: disable check_for_lack_ACE_OS
-  return ::nanosleep (&rqtp, 0);
+  return ::nanosleep (&rqtp, nullptr);
   //FUZZ: enable check_for_lack_ACE_OS
 #else
 # if !defined (ACE_LACKS_SELECT)

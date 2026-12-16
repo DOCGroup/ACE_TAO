@@ -36,7 +36,7 @@ Supplier_Router::svc ()
 {
   ACE_ASSERT (this->is_writer ());
 
-  ACE_Message_Block *message_block = nullptr;
+  ACE_Message_Block *message_block {};
 
   if (options.debug ())
     ACE_DEBUG ((LM_DEBUG, "(%t) starting svc in %s\n", this->name ()));

@@ -151,7 +151,7 @@ namespace TAO
     /**
      * A name to be used to register the notifier with the name service.
      */
-    char const * ns_name_;
+    char const * ns_name_ {};
 
     CosNaming::NamingContext_var naming_context_;
 

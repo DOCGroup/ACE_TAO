@@ -140,7 +140,7 @@ public:
   void warning (ACEXML_SAXParseException &exception) override;
 private:
   ACEXML_Char* fileName_;
-  ACEXML_Locator* locator_;
+  ACEXML_Locator* locator_ {};
 };
 
 #endif /* ACEXML_PRINT_HANDLER_H */

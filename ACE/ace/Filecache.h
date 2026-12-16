@@ -137,7 +137,7 @@ public:
 
 private:
   /// A reference to the low level instance.
-  ACE_Filecache_Object *file_;
+  ACE_Filecache_Object *file_ {};
 
   /// A dup'd version of the one from file_.
   ACE_HANDLE handle_;
@@ -314,7 +314,7 @@ public:
 private:
   /// The temporary file name and the real file name.  The real file is
   /// copied into the temporary file for safety reasons.
-  ACE_TCHAR *tempname_;
+  ACE_TCHAR *tempname_ {};
   ACE_TCHAR filename_[MAXPATHLEN + 1];
 
   /// Holds the memory mapped version of the temporary file.

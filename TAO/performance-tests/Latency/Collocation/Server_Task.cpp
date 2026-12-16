@@ -35,7 +35,7 @@ Server_Task::svc ()
      PortableServer::POAManager_var poa_manager =
        root_poa->the_POAManager ();
 
-     Roundtrip *rt_impl;
+     Roundtrip *rt_impl {};
 
      ACE_NEW_RETURN (rt_impl,
                      Roundtrip (this->sorb_.in ()),

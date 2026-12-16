@@ -154,7 +154,7 @@ Persistent_File_Allocator::shutdown()
 Persistent_Storage_Block*
 Persistent_File_Allocator::allocate()
 {
-  Persistent_Storage_Block* result = nullptr;
+  Persistent_Storage_Block* result {};
   size_t block_number = 0;
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, 0);
   if (!this->allocate_block(block_number))
@@ -174,7 +174,7 @@ Persistent_File_Allocator::allocate()
 Persistent_Storage_Block*
 Persistent_File_Allocator::allocate_at(size_t block_number)
 {
-  Persistent_Storage_Block* result = nullptr;
+  Persistent_Storage_Block* result {};
   this->used(block_number);
   if (DEBUG_LEVEL > 0) ORBSVCS_DEBUG ((LM_DEBUG,
     ACE_TEXT ("(%P|%t) Persistent_File_Allocator::allocate at : %B\n"),
@@ -183,17 +183,17 @@ Persistent_File_Allocator::allocate_at(size_t block_number)
   ACE_NEW_RETURN(result, Persistent_Storage_Block(
     block_number,
     this->block_size()),
-    0);
+    nullptr);
   return result;
 }
 
 Persistent_Storage_Block*
 Persistent_File_Allocator::allocate_nowrite()
 {
-  Persistent_Storage_Block* result = nullptr;
+  Persistent_Storage_Block* result {};
   ACE_NEW_RETURN (result,
                   Persistent_Storage_Block (static_cast<size_t> (~0), 0),
-                  0);
+                  nullptr);
   result->set_no_write();
 
   return result;
@@ -345,7 +345,7 @@ Persistent_File_Allocator::run()
   while (do_more_work)
   {
     do_more_work = false;
-    Persistent_Storage_Block * blk = nullptr;
+    Persistent_Storage_Block * blk {};
     {
       ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->queue_lock_);
       while (this->block_queue_.is_empty() && !terminate_thread_)
@@ -368,7 +368,7 @@ Persistent_File_Allocator::run()
         pstore_.write(blk->block_number(), blk->data(), blk->get_sync());
       }
       {
-        Persistent_Storage_Block * blk2 = nullptr;
+        Persistent_Storage_Block * blk2 {};
         ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->queue_lock_);
         this->block_queue_.dequeue_head (blk2);
         // if this triggers, someone pushed onto the head of the queue

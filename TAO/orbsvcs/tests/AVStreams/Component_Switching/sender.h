@@ -126,7 +126,7 @@ private:
   SENDER_ENDPOINT_STRATEGY endpoint_strategy_;
 
   //// The sender MMDevice.
-  TAO_MMDevice *sender_mmdevice_;
+  TAO_MMDevice *sender_mmdevice_ {};
 
   //// Number of frames sent.
   int frame_count_;

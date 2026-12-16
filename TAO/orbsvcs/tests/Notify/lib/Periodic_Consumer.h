@@ -74,7 +74,7 @@ protected:
   Task_Stats stats_;
 
   /// Client
-  TAO_Notify_Tests_Task_Callback* client_;
+  TAO_Notify_Tests_Task_Callback* client_ {};
 
   /// Flag to indicate if we want to check the expected priority.
   int check_priority_;

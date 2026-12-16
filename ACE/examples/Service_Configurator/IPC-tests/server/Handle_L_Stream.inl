@@ -12,7 +12,7 @@ Handle_L_Stream::~Handle_L_Stream ()
 ACE_INLINE
 Handle_L_Stream::Handle_L_Stream ()
 {
-  if (Handle_L_Stream::login_name == 0) {
+  if (Handle_L_Stream::login_name == nullptr) {
 #if !defined(ACE_LACKS_CUSERID)
     Handle_L_Stream::login_name = ACE_OS::cuserid (Handle_L_Stream::login);
 #else

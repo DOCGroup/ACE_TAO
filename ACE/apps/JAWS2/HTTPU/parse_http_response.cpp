@@ -4,14 +4,14 @@
 
 Parse_HTTP_Response::Parse_HTTP_Response (char const *response)
   : code_ (200),
-    code_str_ (0),
+    code_str_ {},
     major_version_ (0),
     minor_version_ (9),
-    version_ (0),
-    response_ (0),
+    version_ {},
+    response_ {},
     error_ (0)
 {
-  if (response != 0)
+  if (response != nullptr)
     this->init (response);
 }
 
@@ -28,7 +28,7 @@ void
 Parse_HTTP_Response::init (char const *response)
 {
   this->response_ = ACE_OS::strdup (response);
-  if (this->response_ == 0)
+  if (this->response_ == nullptr)
     {
       this->error_ = NO_MEMORY;
       return;

@@ -85,7 +85,7 @@ protected:
   /// = Data members
 
   /// The Builder object.
-  Builder* builder_;
+  Builder* builder_ {};
 
   /// ACE_Barrier to synch. tasks.
   ACE_Barrier* barrier_;
@@ -109,7 +109,7 @@ protected:
   CosNaming::NamingContextExt_ptr naming_;
 
   /// The Priority Mapping helper.
-  RTCORBA::PriorityMapping *priority_mapping_;
+  RTCORBA::PriorityMapping *priority_mapping_ {};
 
   /// Count the number of periodic tasks active.
   int active_task_count_;

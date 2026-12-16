@@ -13,7 +13,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv [])
     {
       ACE_DLL module;
 
-      ACE_Service_Gestalt * gestalt = nullptr;
+      ACE_Service_Gestalt * gestalt {};
       ACE_NEW_NORETURN (gestalt, ACE_Service_Gestalt ());
       if (gestalt == nullptr)
         {

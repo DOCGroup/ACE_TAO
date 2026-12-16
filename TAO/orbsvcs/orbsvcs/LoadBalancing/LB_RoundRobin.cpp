@@ -29,7 +29,7 @@ TAO_LB_RoundRobin::get_properties ()
   // There are no RoundRobin properties.  Return an empty property
   // list.
 
-  CosLoadBalancing::Properties * props = nullptr;
+  CosLoadBalancing::Properties * props {};
   ACE_NEW_THROW_EX (props,
                     CosLoadBalancing::Properties,
                     CORBA::NO_MEMORY (

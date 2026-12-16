@@ -70,7 +70,7 @@ private:
   int argc_;
 
   /// commandline arguments.
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 
   /// IOR of my servant.
   CORBA::String_var str_;

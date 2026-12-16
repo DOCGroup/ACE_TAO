@@ -546,7 +546,7 @@ TAO_Forward_FlowSpec_Entry::parse (char const *flowSpec_entry)
 
   if (tokenizer [TAO_AV_PEER_ADDR] != nullptr)
     {
-      ACE_INET_Addr *addr = nullptr;
+      ACE_INET_Addr *addr {};
 
 
       if (this->protocol_ == TAO_AV_Core::TAO_AV_SCTP_SEQ)

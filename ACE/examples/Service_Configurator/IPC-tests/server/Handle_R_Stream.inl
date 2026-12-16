@@ -9,7 +9,7 @@
 ACE_INLINE
 Handle_R_Stream::Handle_R_Stream ()
 {
-  if (Handle_R_Stream::login_name == 0) {
+  if (Handle_R_Stream::login_name == nullptr) {
 #if !defined(ACE_LACKS_CUSERID)
     Handle_R_Stream::login_name = ACE_OS::cuserid (Handle_R_Stream::login);
 #else
@@ -49,7 +49,7 @@ Handle_R_Stream::info (ACE_TCHAR **strp, size_t length) const
                    ACE_TEXT("tcp"),
                    ACE_TEXT("# tests remote stream\n"));
 
-  if (*strp == 0 && (*strp = ACE_OS::strdup (buf)) == 0)
+  if (*strp == 0 && (*strp = ACE_OS::strdup (buf)) == nullptr)
     {
       return -1;
     }
@@ -116,8 +116,8 @@ Handle_R_Stream::handle_input (ACE_HANDLE)
     ACE_Reactor::instance ()->uses_event_associations ();
 
   if (this->accept (this->new_remote_stream, // stream
-                    0, // remote address
-                    0, // timeout
+                    nullptr, // remote address
+                    nullptr, // timeout
                     1, // restart
                     reset_new_handle  // reset new handler
                     ) == -1)

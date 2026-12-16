@@ -15,7 +15,7 @@ TAO_Notify_ProxyConsumer::supplier ()
 ACE_INLINE TAO_Notify_SupplierAdmin&
 TAO_Notify_ProxyConsumer::supplier_admin ()
 {
-  ACE_ASSERT( this->supplier_admin_.get() != 0 );
+  ACE_ASSERT( this->supplier_admin_.get() != nullptr );
   return *this->supplier_admin_;
 }
 
