@@ -26,27 +26,37 @@ namespace
     bool const can_copy_;
   };
 
-  class Noncacheable_Policy : public Policy
+  class Cache_Slot_Policy : public Policy
   {
   public:
-    Noncacheable_Policy () : Policy (0) {}
+    explicit Cache_Slot_Policy (TAO_Cached_Policy_Type slot) : Policy (0), slot_ (slot) {}
 
     TAO_Cached_Policy_Type _tao_cached_type () const override
     {
-      return TAO_CACHED_POLICY_MAX_CACHED;
+      return this->slot_;
     }
 
     CORBA::Policy_ptr copy () override
     {
-      return new Noncacheable_Policy;
+      return new Cache_Slot_Policy (this->slot_);
     }
+
+  private:
+    TAO_Cached_Policy_Type const slot_;
   };
 
   void check_policy_cache_range ()
   {
     TAO_Policy_Set policies (TAO_POLICY_POA_SCOPE);
-    CORBA::Policy_var policy = new Noncacheable_Policy;
+    CORBA::Policy_var first = new Cache_Slot_Policy (TAO_CACHED_POLICY_LIFESPAN);
+    policies.set_policy (first.in ());
+    CORBA::Policy_var const previous = policies.get_cached_policy (TAO_CACHED_POLICY_LIFESPAN);
+    ACE_TEST_ASSERT (!CORBA::is_nil (previous.in ()));
+
+    CORBA::Policy_var policy = new Cache_Slot_Policy (TAO_CACHED_POLICY_MAX_CACHED);
     policies.set_policy (policy.in ());
+    ACE_TEST_ASSERT (policies.num_policies () == 1);
+    ACE_TEST_ASSERT (policies.get_cached_const_policy (TAO_CACHED_POLICY_LIFESPAN) == nullptr);
     TAO_Policy_Set copy (policies);
     TAO_Policy_Set replacement (TAO_POLICY_POA_SCOPE);
     replacement.copy_from (&copy);

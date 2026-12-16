@@ -204,43 +204,33 @@ TAO_Policy_Set::set_policy (CORBA::Policy_ptr const policy)
 
   CORBA::Policy_var copy = policy->copy ();
 
-  CORBA::ULong j {};
+  TAO_Cached_Policy_Type const cached_type = copy->_tao_cached_type ();
   CORBA::ULong const length = this->policy_list_.length ();
-
-  while (j != length)
+  CORBA::ULong index {};
+  for (; index < length; ++index)
     {
-      CORBA::ULong const current =
-        this->policy_list_[j]->policy_type ();
-
-      if (current == policy_type)
+      CORBA::Policy_ptr const previous = this->policy_list_[index];
+      if (previous->policy_type () == policy_type)
         {
-          this->policy_list_[j]->destroy ();
-
-          this->policy_list_[j] = copy.ptr ();
+          TAO_Cached_Policy_Type const previous_type = previous->_tao_cached_type ();
+          previous->destroy ();
+          if (is_cacheable (previous_type) && this->cached_policies_[previous_type] == previous)
+            {
+              this->cached_policies_[previous_type] = nullptr;
+            }
           break;
         }
-
-      ++j;
     }
 
-  if (j == length)
+  if (index == length)
     {
       this->policy_list_.length (length + 1);
-      this->policy_list_[j] = copy.ptr ();
     }
-
-  // If this is a policy that gets accessed on the critical path,
-  // save a pointer to it in the cache.
-  TAO_Cached_Policy_Type const cached_policy_type =
-    policy->_tao_cached_type ();
-
-  if (is_cacheable (cached_policy_type))
+  if (is_cacheable (cached_type))
     {
-      this->cached_policies_[cached_policy_type] = copy.ptr ();
+      this->cached_policies_[cached_type] = copy.in ();
     }
-
-  // Transfer ownership to the policy list.
-  (void) copy._retn ();
+  this->policy_list_[index] = copy._retn ();
 }
 
 CORBA::PolicyList *
