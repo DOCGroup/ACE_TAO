@@ -1,9 +1,9 @@
-#include "ace/OS_Memory.h"
 #include "ace/Log_Msg.h"
 
 // Listing 1 code/ch05
 #include "ace/Containers.h"
 #include "DataElement.h"
+#include <array>
 #include <memory>
 
 // Create a new type of list that can store only DataElements.
@@ -15,8 +15,8 @@ class ListTest
 {
 public:
   int run ();
-  void displayList (MyList & list); // Display all elements.
-  void destroyList (MyList& list);  // Destroy all elements.
+  void displayList (MyList &list); // Display all elements.
+  void clearList (MyList &list);    // Remove all list entries.
 };
 // Listing 2
 // Listing 3 code/ch05
@@ -26,14 +26,16 @@ ListTest::run ()
   ACE_TRACE ("ListTest::run");
 
   // Create a list and insert 100 elements.
+  std::array<DataElement, 100> elements;
   MyList list1;
-
-  for (int i = 0; i < 100; ++i)
+  int value {};
+  for (DataElement &element : elements)
     {
-      DataElement *element {};
-      ACE_NEW_RETURN (element, DataElement (i), -1);
-      // MyList stores raw pointers; this example owns and deletes each element.
-      list1.insert_tail (element);
+      element.setData (value++);
+      if (list1.insert_tail (std::addressof (element)) == nullptr)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot insert list entry\n")), -1);
+        }
     }
 
   // Iterate through and display to output.
@@ -42,66 +44,54 @@ ListTest::run ()
   // Create a copy of list1.
   MyList list2;
   list2 = list1;
+  if (list2.size () != list1.size ())
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot copy all list entries\n")), -1);
+    }
 
   // Iterate over the copy and display it to output.
-  this->displayList(list2);
+  this->displayList (list2);
 
-  // Get rid of the copy list and all its elements.
-  // Since both lists had the *same* elements
-  // this will cause list1 to contain pointers that
-  // point to data elements that have already been destroyed!
-  this->destroyList (list2);
-
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("# of live objects: %d\n"),
-              DataElement::numOfActiveObjects ()));
-
-  // The lists themselves are destroyed here. Note that the
-  // list destructor will destroy copies of whatever data the
-  // list contained. Since in this case the list contained
-  // copies of pointers to the data elements these are the
-  // only thing that gets destroyed here.
+  // The lists share the elements, but each has its own list nodes.
+  this->clearList (list2);
+  ACE_TEST_ASSERT (list1.size () == elements.size ());
+  ACE_TEST_ASSERT (list2.is_empty ());
   return 0;
 }
 // Listing 3
 // Listing 4 code/ch05
 void
-ListTest::destroyList (MyList& list)
+ListTest::clearList (MyList &list)
 {
-  ACE_TRACE ("ListTest::destroyList");
+  ACE_TRACE ("ListTest::clearList");
 
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Destroying data elements\n")));
-
-  // Iterate through and delete all the data elements on the list.
-  for (ACE_DLList_Iterator<DataElement> iter (list);
-       !iter.done ();
-       iter.advance ())
+  while (!list.is_empty ())
     {
-      std::unique_ptr<DataElement> const element_owner {iter.next ()};
+      list.delete_head ();
     }
 }
 // Listing 4
 // Listing 5 code/ch05
 void
-ListTest::displayList (MyList& list)
+ListTest::displayList (MyList &list)
 {
   ACE_TRACE ("ListTest::displayList");
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Forward iteration\n")));
   ACE_DLList_Iterator<DataElement> iter (list);
-  while (!iter.done ())
+  DataElement *element {};
+  while (iter.next (element))
     {
-      ACE_DEBUG
-        ((LM_DEBUG, ACE_TEXT ("%d:"), iter.next()->getData()));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"), element->getData ()));
       iter.advance ();
     }
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Reverse Iteration\n")));
   ACE_DLList_Reverse_Iterator<DataElement> riter (list);
-  while (!riter.done ())
+  while (riter.next (element))
     {
-      ACE_DEBUG
-        ((LM_DEBUG, ACE_TEXT ("%d:"), riter.next()->getData()));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"), element->getData ()));
       riter.advance ();
     }
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));
@@ -110,6 +100,8 @@ ListTest::displayList (MyList& list)
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
   ListTest test;
-  return test.run ();
+  int const result = test.run ();
+  ACE_TEST_ASSERT (DataElement::numOfActiveObjects () == 0);
+  return result;
 }
 
