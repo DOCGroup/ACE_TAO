@@ -390,8 +390,7 @@ ACE_INET_Addr::set (u_short port_number,
       return 0;
     }
 
-  addrinfo hints;
-  std::memset (&hints, 0, sizeof hints);
+  addrinfo hints {};
   hints.ai_family = address_family;
   // The ai_flags used to contain AI_ADDRCONFIG as well but that prevented
   // lookups from completing if there is no, or only a loopback, IPv6
@@ -421,26 +420,33 @@ ACE_INET_Addr::set (u_short port_number,
       return -1;
     }
 
-  this->set_type (res->ai_family);
-
-  for (addrinfo *curr = res; curr; curr = curr->ai_next)
+  std::unique_ptr<addrinfo, decltype (&ACE_OS::freeaddrinfo)> const addresses (res, &ACE_OS::freeaddrinfo);
+  size_t count {};
+  for (addrinfo const *entry = addresses.get (); entry; entry = entry->ai_next)
     {
-      ip46 addr;
-      std::memcpy (&addr, curr->ai_addr, curr->ai_addrlen);
+      ++count;
+    }
+  this->inet_addrs_.reserve (count);
+
+  u_short const network_port = encode ? ACE_HTONS (port_number) : port_number;
+  for (addrinfo const *entry = addresses.get (); entry; entry = entry->ai_next)
+    {
+      ip46 addr {};
+      std::memcpy (&addr, entry->ai_addr, entry->ai_addrlen);
 #ifdef ACE_HAS_IPV6
-      if (curr->ai_family == AF_INET6)
+      if (entry->ai_family == AF_INET6)
         {
-          addr.in6_.sin6_port = encode ? ACE_NTOHS (port_number) : port_number;
+          addr.in6_.sin6_port = network_port;
         }
       else
 #endif
         {
-          addr.in4_.sin_port = encode ? ACE_NTOHS (port_number) : port_number;
+          addr.in4_.sin_port = network_port;
         }
       this->inet_addrs_.push_back (addr);
     }
 
-  ACE_OS::freeaddrinfo (res);
+  this->set_type (addresses->ai_family);
   this->reset ();
   return 0;
 }
