@@ -507,13 +507,11 @@ ImR_Activator_i::still_running_i (char const *name, pid_t &pid)
   if (is_running)
     {
       pid = ACE_INVALID_PID;
-      for (ProcessMap::ITERATOR iter = this->process_map_.begin ();
-           iter != process_map_.end ();
-           ++iter)
+      for (ProcessMap::ENTRY const &entry : this->process_map_)
         {
-          if (std::strcmp (name, iter->item ().c_str ()) == 0)
+          if (entry.item () == name)
             {
-              pid = iter->key ();
+              pid = entry.key ();
               break;
             }
         }
