@@ -7,6 +7,7 @@
 #include "ace/PI_Malloc.h"
 #include "ace/Process_Mutex.h"
 #include "ace/Process.h"
+#include <memory>
 
 #define BACKING_STORE "map.store"
 #define MAP_NAME "records.db"
@@ -62,7 +63,7 @@ int processRecords (HASH_MAP *map, ALLOCATOR *shmem_allocator)
       int key = (*iter).ext_id_;
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) [%d] Preprocessing %d:%@\n"),
-                  i+1, key, &(*iter).ext_id_));
+                  i+1, key, std::addressof ((*iter).ext_id_)));
 
       todelete[i++] = key;    // Mark message for deletion.
 

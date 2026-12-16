@@ -14,6 +14,7 @@
 
 #include "ace/os_include/netinet/os_tcp.h"
 #include "ace/os_include/os_netdb.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -175,7 +176,7 @@ TAO_IIOP_Connection_Handler::open (void*)
 #if !defined (ACE_LACKS_TCP_NODELAY)
   if (this->peer ().set_option (ACE_IPPROTO_TCP,
                                 TCP_NODELAY,
-                                (void *) &protocol_properties.no_delay_,
+                                (void *) std::addressof (protocol_properties.no_delay_),
                                 sizeof (protocol_properties.no_delay_)) == -1)
     return -1;
 #endif /* ! ACE_LACKS_TCP_NODELAY */
@@ -185,7 +186,7 @@ TAO_IIOP_Connection_Handler::open (void*)
       if (this->peer ().
           set_option (SOL_SOCKET,
                       SO_KEEPALIVE,
-                      (void *) &protocol_properties.keep_alive_,
+                      (void *) std::addressof (protocol_properties.keep_alive_),
                       sizeof (protocol_properties.keep_alive_)) == -1
           && errno != ENOTSUP)
         {
@@ -199,7 +200,7 @@ TAO_IIOP_Connection_Handler::open (void*)
       if (this->peer ().
           set_option (SOL_SOCKET,
                       SO_DONTROUTE,
-                      (void *) &protocol_properties.dont_route_,
+                      (void *) std::addressof (protocol_properties.dont_route_),
                       sizeof (protocol_properties.dont_route_)) == -1
           && errno != ENOTSUP)
         {
@@ -229,7 +230,7 @@ TAO_IIOP_Connection_Handler::open (void*)
           result = this->peer ().set_option (
             IPPROTO_IPV6,
             IPV6_UNICAST_HOPS,
-            (void *) &hop_limit,
+            (void *) std::addressof (hop_limit),
             sizeof (hop_limit));
         }
       else
@@ -245,7 +246,7 @@ TAO_IIOP_Connection_Handler::open (void*)
           result = this->peer ().set_option (
             IPPROTO_IP,
             IP_TTL,
-            (void *) &hop_limit,
+            (void *) std::addressof (hop_limit),
             sizeof (hop_limit));
         }
 
@@ -376,7 +377,7 @@ TAO_IIOP_Connection_Handler::close_connection ()
 #endif
       if (this->peer ().set_option(SOL_SOCKET,
                                    SO_LINGER,
-                                   (void*) &lval,
+                                   (void*) std::addressof (lval),
                                    sizeof (lval)) == -1)
         {
           if (TAO_debug_level)
@@ -475,13 +476,13 @@ TAO_IIOP_Connection_Handler::add_transport_to_cache ()
       this->orb_core()->orb_params()->cache_incoming_by_dotted_decimal_address ());
 
   // Construct a property object
-  TAO_Base_Transport_Property prop (&endpoint);
+  TAO_Base_Transport_Property prop (std::addressof (endpoint));
 
   TAO::Transport_Cache_Manager &cache =
     this->orb_core ()->lane_resources ().transport_cache ();
 
   // Idle the transport..
-  return cache.cache_transport (&prop, this->transport ());
+  return cache.cache_transport (std::addressof (prop), this->transport ());
 }
 
 int
@@ -546,14 +547,14 @@ TAO_IIOP_Connection_Handler::process_listen_point_list (
                                   listen_point.port, addr);
 
       // Construct a property object
-      TAO_Base_Transport_Property prop (&endpoint);
+      TAO_Base_Transport_Property prop (std::addressof (endpoint));
 
       // Mark the connection as bidirectional
       prop.set_bidir_flag (1);
 
       // The property for this handler has changed. Recache the
       // handler with this property
-      if (this->transport ()->recache_transport (&prop) == -1)
+      if (this->transport ()->recache_transport (std::addressof (prop)) == -1)
         return -1;
 
       // Make the handler idle and ready for use
@@ -659,7 +660,7 @@ TAO_IIOP_Connection_Handler::abort ()
 
   if (this->peer ().set_option(SOL_SOCKET,
                                SO_LINGER,
-                               (void*) &lval,
+                               (void*) std::addressof (lval),
                                sizeof (lval)) == -1)
     {
       if (TAO_debug_level)

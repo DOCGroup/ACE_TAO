@@ -12,6 +12,7 @@
 #include "test_i.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 
 // This is to remove "inherits via dominance" warnings from MSVC.
 // MSVC is being a little too paranoid.
@@ -81,7 +82,7 @@ write_iors_to_file (char const *ior)
                             ior);
   ACE_OS::fclose (output_file);
 
-  if (result != ACE_OS::strlen (ior))
+  if (result != std::strlen (ior))
     ACE_ERROR_RETURN ((LM_ERROR,
                        "ACE_OS::fprintf failed while writing %C to %s\n",
                        ior,

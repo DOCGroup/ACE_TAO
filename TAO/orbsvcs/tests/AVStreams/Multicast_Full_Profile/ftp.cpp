@@ -1,5 +1,6 @@
 #include "ftp.h"
 #include "tao/debug.h"
+#include <memory>
 
 FTP_Client_Callback::FTP_Client_Callback ()
   :count_ (0)
@@ -65,7 +66,7 @@ FTP_Client_Callback::handle_timeout (void *)
         ACE_ERROR_RETURN ((LM_ERROR,"FTP_Client_Flow_Handler::fread error\n"),-1);
     }
   mb.wr_ptr (n);
-  int result = this->protocol_object_->send_frame (&mb);
+  int result = this->protocol_object_->send_frame (std::addressof (mb));
   if (result < 0)
     ACE_ERROR_RETURN ((LM_ERROR,"send failed:%p","FTP_Client_Flow_Handler::send\n"),-1);
   ACE_DEBUG ((LM_DEBUG,"handle_timeout::buffer sent successfully\n"));
@@ -169,11 +170,11 @@ Client::address ()
 TAO_StreamCtrl*
 Client::streamctrl ()
 {
-  return &this->streamctrl_;
+  return std::addressof (this->streamctrl_);
 }
 
 Client::Client ()
-  : client_mmdevice_ (&endpoint_strategy_),
+  : client_mmdevice_ (std::addressof (endpoint_strategy_)),
     fdev_ (0),
     address_ (ACE_OS::strdup ("224.9.9.2:10002")),
     fp_ (0),

@@ -18,6 +18,7 @@
 #include "ace/Codeset_Registry.h"
 #include "ace/OS_NS_string.h"
 #include "ace/Service_Config.h"
+#include <memory>
 
 // These numbers are assigned by the OpenGroup, a database is
 // available at
@@ -69,13 +70,13 @@ TAO_Codeset_Manager_i::TAO_Codeset_Manager_i ()
 TAO_Codeset_Descriptor_Base *
 TAO_Codeset_Manager_i::char_codeset_descriptor ()
 {
-  return &this->char_descriptor_;
+  return std::addressof (this->char_descriptor_);
 }
 
 TAO_Codeset_Descriptor_Base *
 TAO_Codeset_Manager_i::wchar_codeset_descriptor ()
 {
-  return &this->wchar_descriptor_;
+  return std::addressof (this->wchar_descriptor_);
 }
 
 void

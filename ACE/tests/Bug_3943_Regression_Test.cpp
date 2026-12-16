@@ -20,6 +20,7 @@
 #include "ace/OS_NS_sys_wait.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/os_include/os_netdb.h"
+#include <memory>
 
 // The following works around bugs with some operating systems, which
 // don't allow multiple threads/process to call accept() on the same
@@ -1060,7 +1061,7 @@ spawn_threads (ACCEPTOR *acceptor,
   // But, wait for a limited time because sometimes the test hangs on Irix.
   ACE_Time_Value const max_wait (400 /* seconds */);
   ACE_Time_Value const wait_time (ACE_OS::gettimeofday () + max_wait);
-  if (ACE_Thread_Manager::instance ()->wait (&wait_time) == -1)
+  if (ACE_Thread_Manager::instance ()->wait (std::addressof (wait_time)) == -1)
     {
       if (errno == ETIME)
         ACE_ERROR ((LM_ERROR,
@@ -1105,7 +1106,7 @@ run_main (int , ACE_TCHAR *[])
                   ACE_TEXT ("(%P|%t) starting server at port %d\n"),
                   server_addr.get_port_number ()));
 
-      if (spawn_threads (&acceptor, &server_addr) == -1)
+      if (spawn_threads (std::addressof (acceptor), std::addressof (server_addr)) == -1)
         ACE_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("(%P|%t) %p\n"),
                            ACE_TEXT ("spawn_threads")),

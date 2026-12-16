@@ -8,7 +8,9 @@
 
 #include "ace/OS_main.h"
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Service_Config.h"
@@ -201,7 +203,7 @@ Consumer::svc ()
       // Wait for upto 4 seconds.
       this->timeout_.sec (ACE_OS::time (0) + 4);
 
-      result = this->getq (mb, &this->timeout_);
+      result = this->getq (mb, std::addressof (this->timeout_));
 
       if (result == -1)
         break;
@@ -211,7 +213,7 @@ Consumer::svc ()
       if (length > 0)
         ACE_OS::write (ACE_STDOUT,
                        mb->rd_ptr (),
-                       ACE_OS::strlen (mb->rd_ptr ()));
+                       std::strlen (mb->rd_ptr ()));
 
       mb->release ();
 

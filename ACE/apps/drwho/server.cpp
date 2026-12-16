@@ -17,6 +17,7 @@
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_sys_socket.h"
+#include <memory>
 
 static char *
 time_stamp ()
@@ -25,7 +26,7 @@ time_stamp ()
   char *temp;
 
   time_now = ACE_OS::time (0);
-  temp = ACE_OS::asctime (ACE_OS::localtime (&time_now));
+  temp = ACE_OS::asctime (ACE_OS::localtime (std::addressof (time_now)));
   temp[12] = 0;
   return temp;
 }
@@ -51,8 +52,8 @@ started_by_inetd ()
   int size = sizeof sin;
 
   return ACE_OS::getsockname (0,
-                              reinterpret_cast<sockaddr *> (&sin),
-                              &size) == 0;
+                              reinterpret_cast<sockaddr *> (std::addressof (sin)),
+                              std::addressof (size)) == 0;
 }
 
 // Does the drwho service.

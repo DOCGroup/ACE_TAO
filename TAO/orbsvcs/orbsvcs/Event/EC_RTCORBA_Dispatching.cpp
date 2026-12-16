@@ -1,5 +1,6 @@
 #include "orbsvcs/Event/EC_RTCORBA_Dispatching.h"
 #include "tao/RTCORBA/Priority_Mapping.h"
+#include <memory>
 
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -15,7 +16,7 @@ TAO_EC_RTCORBA_Dispatching::
   CORBA::ULong number_lanes = this->lanes_.length ();
   ACE_NEW (this->tasks_, TAO_EC_Dispatching_Task[number_lanes]);
   for (CORBA::ULong i = 0; i != this->lanes_.length (); ++i)
-    this->tasks_[i].thr_mgr (&this->thread_manager_);
+    this->tasks_[i].thr_mgr (std::addressof (this->thread_manager_));
 }
 
 TAO_EC_RTCORBA_Dispatching::~TAO_EC_RTCORBA_Dispatching ()
@@ -52,7 +53,7 @@ TAO_EC_RTCORBA_Dispatching::shutdown ()
   for (CORBA::ULong i = 0; i != this->lanes_.length (); ++i)
     {
       int nthreads =
-        this->thread_manager_.num_threads_in_task (&this->tasks_[i]);
+        this->thread_manager_.num_threads_in_task (std::addressof (this->tasks_[i]));
       if (nthreads <= 0)
         continue;
       for (int j = 0; j != nthreads; ++j)

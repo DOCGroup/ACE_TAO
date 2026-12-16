@@ -2,6 +2,7 @@
 // author    : Boris Kolpackov <boris@kolpackov.net>
 #include "ace/Vector_T.h"
 #include "ace/Log_Msg.h"
+#include <memory>
 #include "ace/OS_NS_string.h"
 
 #include "ace/RMCast/Socket.h"
@@ -68,7 +69,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
         // Receive it.
         //
-        socket.recv (&msg, sizeof (msg));
+        socket.recv (std::addressof (msg), sizeof (msg));
 
         continue;
       }
@@ -80,7 +81,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
         continue;
       }
 
-      if (socket.recv (&msg, sizeof (msg)) != s)
+      if (socket.recv (std::addressof (msg), sizeof (msg)) != s)
       {
         ACE_ERROR ((LM_ERROR,
                     "recv() reported different size than size()\n"));

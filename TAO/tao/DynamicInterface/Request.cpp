@@ -27,6 +27,7 @@
 #include <cstring>
 #include <new>
 #include <utility>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -125,8 +126,8 @@ CORBA::Request::invoke ()
                                      this->lazy_evaluation_);
 
   TAO::Argument *_tao_arg_list [] = {
-    &_tao_retval,
-    &_tao_in_list
+    std::addressof (_tao_retval),
+    std::addressof (_tao_in_list)
   };
 
   TAO::DII_Invocation_Adapter _tao_call (
@@ -174,8 +175,8 @@ CORBA::Request::send_oneway ()
                                      this->lazy_evaluation_);
 
   TAO::Argument *_tao_arg_list [] = {
-    &_tao_retval,
-    &_tao_in_list
+    std::addressof (_tao_retval),
+    std::addressof (_tao_in_list)
   };
 
   TAO::DII_Oneway_Invocation_Adapter _tao_call (
@@ -205,8 +206,8 @@ CORBA::Request::send_deferred ()
                                      this->lazy_evaluation_);
 
   TAO::Argument *_tao_arg_list [] = {
-    &_tao_retval,
-    &_tao_in_list
+    std::addressof (_tao_retval),
+    std::addressof (_tao_in_list)
   };
 
   size_t number_args = 0;
@@ -242,8 +243,8 @@ CORBA::Request::sendc (CORBA::Object_ptr handler)
                                      this->lazy_evaluation_);
 
   TAO::Argument *_tao_arg_list [] = {
-    &_tao_retval,
-    &_tao_in_list
+    std::addressof (_tao_retval),
+    std::addressof (_tao_in_list)
   };
 
   TAO::Asynch_Invocation_Adapter _tao_call (
@@ -356,7 +357,7 @@ CORBA::Request::poll_response ()
       // and the response never gets received, so let the ORB do an
       // atom of work, if necessary, each time we poll.
       ACE_Time_Value tv (0, 0);
-      (void) this->orb_->perform_work (&tv);
+      (void) this->orb_->perform_work (std::addressof (tv));
 
       {
         ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,

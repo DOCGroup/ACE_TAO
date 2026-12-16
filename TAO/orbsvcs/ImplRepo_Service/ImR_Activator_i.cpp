@@ -500,7 +500,7 @@ ImR_Activator_i::start_server(char const* name,
                               const ImplementationRepository::EnvironmentList & env)
 {
   bool unique = false;
-  if (ACE_OS::strlen (name) > unique_prefix_len &&
+  if (std::strlen (name) > unique_prefix_len &&
       ACE_OS::strncmp (name, unique_prefix, unique_prefix_len) == 0)
     {
       unique = true;
@@ -528,7 +528,7 @@ ImR_Activator_i::start_server(char const* name,
       throw ImplementationRepository::CannotActivate(CORBA::string_dup (reason));
     }
 
-  size_t const cmdline_buf_len = ACE_OS::strlen(cmdline);
+  size_t const cmdline_buf_len = std::strlen(cmdline);
   if (debug_ > 0)
     ORBSVCS_DEBUG((LM_DEBUG,
                    "(%P|%t) ImR Activator: command line len <%d> <%C> directory <%C>\n",

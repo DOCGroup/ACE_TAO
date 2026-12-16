@@ -1,4 +1,5 @@
 #include "tao/Transport.h"
+#include <memory>
 
 #include "tao/LF_Follower.h"
 #include "tao/Leader_Follower.h"
@@ -953,7 +954,7 @@ TAO_Transport::handle_timeout (ACE_Time_Value const & /* current_time */,
     }
 
   /// This is the only legal ACT in the current configuration....
-  if (act != &this->current_deadline_)
+  if (act != std::addressof (this->current_deadline_))
     {
       return -1;
     }
@@ -1409,8 +1410,8 @@ TAO_Transport::check_buffering_constraints_i (TAO_Stub *stub, bool &must_flush)
         }
 
       this->flush_timer_id_ =
-        reactor->schedule_timer (&this->transport_timer_,
-                                 &this->current_deadline_,
+        reactor->schedule_timer (std::addressof (this->transport_timer_),
+                                 std::addressof (this->current_deadline_),
                                  delay);
     }
 
@@ -2130,12 +2131,12 @@ TAO_Transport::handle_input_parse_data  (TAO_Resume_Handle &rh,
                      this->orb_core_->input_cdr_dblock_allocator ());
 
   // Create a message block
-  ACE_Message_Block message_block (&db,
+  ACE_Message_Block message_block (std::addressof (db),
                                    ACE_Message_Block::DONT_DELETE,
                                    this->orb_core_->input_cdr_msgblock_allocator ());
 
   // Align the message block
-  ACE_CDR::mb_align (&message_block);
+  ACE_CDR::mb_align (std::addressof (message_block));
 
   size_t recv_size = 0; // Note: unsigned integer
 
@@ -2340,7 +2341,7 @@ TAO_Transport::handle_input_parse_data  (TAO_Resume_Handle &rh,
       // (PRE: first message resides in aligned memory) Make a node of
       // the message-block..
 
-      TAO_Queued_Data qd (&message_block,
+      TAO_Queued_Data qd (std::addressof (message_block),
                           this->orb_core_->transport_message_buffer_allocator ());
 
       size_t mesg_length  = 0;
@@ -2500,7 +2501,7 @@ TAO_Transport::handle_input_parse_data  (TAO_Resume_Handle &rh,
             }
 
           // PRE: incoming_message_queue is empty
-          if (this->process_parsed_messages (&qd, rh) == -1)
+          if (this->process_parsed_messages (std::addressof (qd), rh) == -1)
             {
               return -1;
             }

@@ -17,6 +17,7 @@
 #include "ace/Connector.h"
 #include "ace/Trace.h"
 #include "ace/Thread_Semaphore.h"
+#include <memory>
 
 #if defined (ACE_HAS_THREADS)
 
@@ -133,7 +134,7 @@ run_main (int, ACE_TCHAR *[])
   My_Acceptor acceptor;
   Timer_Handler timer_handler;
   ACE_Reactor::instance()->schedule_timer(
-    &timer_handler, nullptr, ACE_Time_Value(0));
+    std::addressof (timer_handler), nullptr, ACE_Time_Value(0));
 
   My_Task task;
   int activated = task.activate();

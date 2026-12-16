@@ -1,6 +1,7 @@
 // FUZZ: disable check_for_ACE_Guard
 
 #include "ace/RW_Thread_Mutex.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -30,7 +31,7 @@ ACE_Guard<ACE_LOCK>::release ()
 
 template <class ACE_LOCK> ACE_INLINE
 ACE_Guard<ACE_LOCK>::ACE_Guard (ACE_LOCK &l)
-  : lock_ (&l),
+  : lock_ (std::addressof (l)),
     owner_ (0)
 {
   this->acquire ();
@@ -38,7 +39,7 @@ ACE_Guard<ACE_LOCK>::ACE_Guard (ACE_LOCK &l)
 
 template <class ACE_LOCK> ACE_INLINE
 ACE_Guard<ACE_LOCK>::ACE_Guard (ACE_LOCK &l, bool block)
-  : lock_ (&l),
+  : lock_ (std::addressof (l)),
     owner_ (0)
 {
   if (block)
@@ -49,7 +50,7 @@ ACE_Guard<ACE_LOCK>::ACE_Guard (ACE_LOCK &l, bool block)
 
 template <class ACE_LOCK> ACE_INLINE
 ACE_Guard<ACE_LOCK>::ACE_Guard (ACE_LOCK &l, bool /* block */, int become_owner)
-  : lock_ (&l),
+  : lock_ (std::addressof (l)),
     owner_ (become_owner == 0 ? -1 : 0)
 {
 }
@@ -83,7 +84,7 @@ ACE_Guard<ACE_LOCK>::disown ()
 
 template <class ACE_LOCK> ACE_INLINE
 ACE_Write_Guard<ACE_LOCK>::ACE_Write_Guard (ACE_LOCK &m)
-  : ACE_Guard<ACE_LOCK> (&m)
+  : ACE_Guard<ACE_LOCK> (std::addressof (m))
 {
   this->acquire_write ();
 }
@@ -115,7 +116,7 @@ ACE_Write_Guard<ACE_LOCK>::tryacquire ()
 template <class ACE_LOCK> ACE_INLINE
 ACE_Write_Guard<ACE_LOCK>::ACE_Write_Guard (ACE_LOCK &m,
                                             bool block)
-  : ACE_Guard<ACE_LOCK> (&m)
+  : ACE_Guard<ACE_LOCK> (std::addressof (m))
 {
   if (block)
     this->acquire_write ();
@@ -149,7 +150,7 @@ ACE_Read_Guard<ACE_LOCK>::tryacquire ()
 
 template <class ACE_LOCK> ACE_INLINE
 ACE_Read_Guard<ACE_LOCK>::ACE_Read_Guard (ACE_LOCK &m)
-  : ACE_Guard<ACE_LOCK> (&m)
+  : ACE_Guard<ACE_LOCK> (std::addressof (m))
 {
   this->acquire_read ();
 }
@@ -157,7 +158,7 @@ ACE_Read_Guard<ACE_LOCK>::ACE_Read_Guard (ACE_LOCK &m)
 template <class ACE_LOCK> ACE_INLINE
 ACE_Read_Guard<ACE_LOCK>::ACE_Read_Guard (ACE_LOCK &m,
                                           bool block)
-  : ACE_Guard<ACE_LOCK> (&m)
+  : ACE_Guard<ACE_LOCK> (std::addressof (m))
 {
   if (block)
     this->acquire_read ();

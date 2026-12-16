@@ -1,5 +1,6 @@
 #include "tao/DynamicInterface/Dynamic_Implementation.h"
 #include <cstring>
+#include <memory>
 #include "tao/DynamicInterface/Server_Request.h"
 #include "tao/ORB_Core.h"
 #include "tao/TSS_Resources.h"
@@ -161,7 +162,7 @@ TAO_DynamicImplementation::_dispatch (
               // If we have a cac it will handle the exception and no
               // need to do any further processing
               request.operation_details ()->cac ()->handle_corba_exception (
-                request, &ex);
+                request, std::addressof (ex));
               return;
             }
           else

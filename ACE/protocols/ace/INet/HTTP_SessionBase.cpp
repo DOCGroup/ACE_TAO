@@ -12,6 +12,7 @@
 #include "ace/INET_Addr.h"
 #include "ace/String_Base.h"
 #include <istream>
+#include <memory>
 #include <ostream>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -28,7 +29,7 @@ namespace ACE
         http_timeout_ (DEFAULT_TIMEOUT),
         keep_alive_timeout_ (DEFAULT_KEEP_ALIVE_TIMEOUT),
         reconnect_timer_ (DEFAULT_KEEP_ALIVE_TIMEOUT),
-        reconnect_countdown_ (&reconnect_timer_),
+        reconnect_countdown_ (std::addressof (reconnect_timer_)),
         keep_alive_ (keep_alive),
         needs_reconnect_ (false),
         cannot_reconnect_ (false),
@@ -48,7 +49,7 @@ namespace ACE
         http_timeout_ (timeout),
         keep_alive_timeout_ (DEFAULT_KEEP_ALIVE_TIMEOUT),
         reconnect_timer_ (DEFAULT_KEEP_ALIVE_TIMEOUT),
-        reconnect_countdown_ (&reconnect_timer_),
+        reconnect_countdown_ (std::addressof (reconnect_timer_)),
         keep_alive_ (keep_alive),
         needs_reconnect_ (false),
         cannot_reconnect_ (false),

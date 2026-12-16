@@ -7,6 +7,7 @@
 #include "timeout_client.h"
 #include "tao/debug.h"
 #include "ace/Get_Opt.h"
+#include <memory>
 
 ACE_TCHAR const *ior_output_file = nullptr;
 
@@ -66,7 +67,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       Timeout_i timeout_i (orb.in ());
 
       PortableServer::ObjectId_var id =
-        root_poa->activate_object (&timeout_i);
+        root_poa->activate_object (std::addressof (timeout_i));
 
       CORBA::Object_var object = root_poa->id_to_reference (id.in ());
 

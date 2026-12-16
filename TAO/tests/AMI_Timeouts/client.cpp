@@ -9,6 +9,7 @@
 #include "tao/debug.h"
 
 #include "ace/Get_Opt.h"
+#include <memory>
 
 ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 unsigned int msec = 50;
@@ -93,7 +94,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       TimeoutHandler_i timeoutHandler_i;
 
       PortableServer::ObjectId_var id =
-        root_poa->activate_object (&timeoutHandler_i);
+        root_poa->activate_object (std::addressof (timeoutHandler_i));
 
       CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
 

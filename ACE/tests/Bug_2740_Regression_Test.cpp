@@ -22,6 +22,7 @@
 #include "ace/Signal.h"
 #include "ace/Time_Value.h"
 #include "ace/OS_NS_string.h"
+#include <memory>
 
 ACE_Time_Value const MAX_CLIENT_TIMEOUT(30);  // 30 secs
 
@@ -330,13 +331,13 @@ int run_main(int, ACE_TCHAR *[])
 
   ACE_Dev_Poll_Reactor dp_reactor;
   dp_reactor.restart (true);          // Restart on EINTR
-  ACE_Reactor reactor (&dp_reactor);
+  ACE_Reactor reactor (std::addressof (dp_reactor));
 
   // Bind acceptor to any port and then find out what the port was.
-  ACE_Acceptor<ServerSvcHandler, ACE_SOCK_Acceptor> acceptor (&reactor,
+  ACE_Acceptor<ServerSvcHandler, ACE_SOCK_Acceptor> acceptor (std::addressof (reactor),
                                                               ACE_NONBLOCK);
   ACE_SOCK_Acceptor::PEER_ADDR server_addr;
-  if (acceptor.open (ACE_sap_any_cast (ACE_INET_Addr const &), &reactor) == -1
+  if (acceptor.open (ACE_sap_any_cast (ACE_INET_Addr const &), std::addressof (reactor)) == -1
       || acceptor.acceptor ().get_local_addr (server_addr) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -351,9 +352,9 @@ int run_main(int, ACE_TCHAR *[])
 
   ACE_Thread_Manager::instance ()->spawn_n (ACE_MAX_THREADS,
                                             event_loop,
-                                            &reactor);
+                                            std::addressof (reactor));
 
-  ACE_Connector<ClientSvcHandler, ACE_SOCK_CONNECTOR> connector (&reactor,
+  ACE_Connector<ClientSvcHandler, ACE_SOCK_CONNECTOR> connector (std::addressof (reactor),
                                                                  ACE_NONBLOCK);
   // Spin up clients to connect and iterate
   long i;

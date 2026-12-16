@@ -6,6 +6,7 @@
 #include "ace/SString.h"
 
 #include "HelloS.h"
+#include <memory>
 
 namespace Test
 {
@@ -41,7 +42,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POA_var rootPOA = PortableServer::POA::_narrow (obj_root.in ());
 
       PortableServer::ObjectId_var id =
-        rootPOA->activate_object (&hello_i);
+        rootPOA->activate_object (std::addressof (hello_i));
 
       CORBA::Object_var object = rootPOA->id_to_reference (id.in ());
 

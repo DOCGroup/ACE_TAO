@@ -1,4 +1,5 @@
 #include "ACEXML/common/SAXExceptions.h"
+#include <memory>
 #include "ace/Log_Msg.h"
 #include "ace/ACE.h"
 #include "ace/OS_Memory.h"
@@ -36,7 +37,7 @@ ACEXML_SAXException::ACEXML_SAXException (ACEXML_SAXException const &ex)
 ACEXML_SAXException&
 ACEXML_SAXException::operator= (ACEXML_SAXException const& src)
 {
-  if (this != &src)
+  if (this != std::addressof (src))
     {
       ACE::strdelete (this->message_);
       this->message_ = ACE::strnew (src.message_);

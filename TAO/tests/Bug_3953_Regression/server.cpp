@@ -1,8 +1,10 @@
 #include "server_i.h"
+#include <cstring>
 
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
 #include "tao/Messaging/Messaging.h"
+#include <memory>
 
 static int quiet = 0;
 // The test is quiet...
@@ -80,7 +82,7 @@ write_ior_to_file (char const *ior)
                             "%s",
                             ior);
   if (result < 0 ||
-      static_cast<size_t> (result) != ACE_OS::strlen (ior))
+      static_cast<size_t> (result) != std::strlen (ior))
     ACE_ERROR_RETURN ((LM_ERROR,
                        "ACE_OS::fprintf failed while writing %C to %s\n",
                        ior,
@@ -156,7 +158,7 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
                                orb.in ());
 
       PortableServer::ObjectId_var id =
-        root_poa->activate_object (&server_servant);
+        root_poa->activate_object (std::addressof (server_servant));
 
       CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
 

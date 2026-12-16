@@ -9,6 +9,7 @@
 
 #include "Stock_Factory_i.h"
 #include "tao/IORTable/IORTable.h"
+#include <memory>
 #include "ace/streams.h"
 
 int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
@@ -60,7 +61,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
     // Activate the Stock_Factory object.
     child_poa->activate_object_with_id (oid.in (),
-                                        &stock_factory_i);
+                                        std::addressof (stock_factory_i));
 
     // Get the object reference.
     CORBA::Object_var stock_factory =

@@ -5,6 +5,7 @@
 
 #include <FL/Fl.H>
 #include <FL/Fl_Window.H>
+#include <memory>
 
 ACE_TCHAR const *ior_output_file = ACE_TEXT("progress.ior");
 int n_iterations = 1000;
@@ -67,7 +68,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                           10,
                           window.w () - 20,
                           window.h () - 20);
-      window.resizable (&sw);
+      window.resizable (std::addressof (sw));
 
       window.end ();
 
@@ -92,7 +93,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
 
-      Progress_i server_impl (&sw);
+      Progress_i server_impl (std::addressof (sw));
 
       Progress_var server =
         server_impl._this ();

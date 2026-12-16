@@ -8,6 +8,7 @@
 #include "tao/Transport.h"
 #include "tao/Transport_Mux_Strategy.h"
 #include "tao/Messaging/Asynch_Timeout_Handler.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -300,7 +301,7 @@ TAO_DII_Asynch_Reply_Dispatcher::TAO_DII_Asynch_Reply_Dispatcher (
          orb_core->locking_strategy (),
          ACE_Message_Block::DONT_DELETE,
          orb_core->input_cdr_dblock_allocator ()),
-    reply_cdr_ (&db_,
+    reply_cdr_ (std::addressof (db_),
                 ACE_Message_Block::DONT_DELETE,
                 TAO_ENCAP_BYTE_ORDER,
                 TAO_DEF_GIOP_MAJOR,
