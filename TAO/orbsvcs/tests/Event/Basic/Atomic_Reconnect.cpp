@@ -12,7 +12,7 @@ const int event_type = 20;
 const int event_source = 10;
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   TAO_EC_Default_Factory::init_svcs ();
 
@@ -159,7 +159,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                task1.push_count (),
                                1);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Service");
       return 1;
@@ -226,7 +226,7 @@ Consumer::dump_results (int base_count,
 }
 
 void
-Consumer::push (RtecEventComm::EventSet const& events)
+Consumer::push (RtecEventComm::EventSet const & events)
 {
   if (events.length () == 0)
     {

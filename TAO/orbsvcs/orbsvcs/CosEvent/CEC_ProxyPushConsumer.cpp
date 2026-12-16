@@ -44,7 +44,7 @@ TAO_CEC_ProxyPushConsumer::activate (
     {
       result = this->_this ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       result  =  CosEventChannelAdmin::ProxyPushConsumer::_nil ();
     }
@@ -62,7 +62,7 @@ TAO_CEC_ProxyPushConsumer::deactivate ()
         poa->servant_to_id (this);
       poa->deactivate_object (id.in ());
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // Exceptions here should not be propagated.  They usually
       // indicate that an object is being disconnected twice, or some
@@ -125,7 +125,7 @@ TAO_CEC_ProxyPushConsumer::shutdown ()
     {
       supplier->disconnect_push_supplier ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // Ignore exceptions, we must isolate other clients from
       // failures on this one.
@@ -235,7 +235,7 @@ TAO_CEC_ProxyPushConsumer::apply_policy (CosEventComm::PushSupplier_ptr pre)
 }
 
 void
-TAO_CEC_ProxyPushConsumer::push (CORBA::Any const& event)
+TAO_CEC_ProxyPushConsumer::push (CORBA::Any const &event)
 {
   TAO_CEC_ProxyPushConsumer_Guard ace_mon (this->lock_,
                                            this->refcount_,
@@ -278,7 +278,7 @@ TAO_CEC_ProxyPushConsumer::disconnect_push_consumer ()
         {
           supplier->disconnect_push_supplier ();
         }
-      catch (CORBA::Exception const&)
+      catch (CORBA::Exception const &)
         {
           // Ignore exceptions, we must isolate other clients from
           // failures on this one.

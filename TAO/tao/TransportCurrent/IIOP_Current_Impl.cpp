@@ -15,7 +15,7 @@ namespace TAO
 {
   namespace Transport
   {
-    TAO_IIOP_Connection_Handler*
+    TAO_IIOP_Connection_Handler *
     IIOP_Current_Impl::handler ()
     {
 #if defined (TAO_HAS_IIOP) && (TAO_HAS_IIOP != 0)
@@ -66,7 +66,7 @@ namespace TAO
     ::SSLIOP::Current_ptr
     IIOP_Current_Impl::ssliop_current ()
     {
-        throw ::CORBA::NO_IMPLEMENT ();
+      throw ::CORBA::NO_IMPLEMENT ();
     }
 
     CORBA::Long
@@ -85,7 +85,7 @@ namespace TAO
 #endif
     }
 
-    char*
+    char *
     IIOP_Current_Impl::remote_host ()
     {
 #if defined (TAO_HAS_IIOP) && (TAO_HAS_IIOP != 0)
@@ -117,7 +117,7 @@ namespace TAO
 #endif
     }
 
-    char*
+    char *
     IIOP_Current_Impl::local_host ()
     {
 #if defined (TAO_HAS_IIOP) && (TAO_HAS_IIOP != 0)

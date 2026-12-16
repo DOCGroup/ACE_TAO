@@ -13,13 +13,13 @@ class OrbShutdownTask : public ACE_Task_Base
 {
 public:
   OrbShutdownTask();
-  ~OrbShutdownTask() override = default;
+  ~OrbShutdownTask () override = default;
 
   void orb(CORBA::ORB_ptr orb);
 
-  int open(void*) override;
-  int svc() override;
-  int close(u_long) override;
+  int open (void *) override;
+  int svc () override;
+  int close (u_long) override;
 
 private:
   CORBA::ORB_var orb_;

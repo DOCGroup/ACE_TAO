@@ -4,13 +4,12 @@
 test_i::test_i (CORBA::ORB_ptr orb, const ACE_TCHAR *file_name)
   : orb_ (CORBA::ORB::_duplicate (orb)),
     client_done_ (false),
-    client_done_file_(file_name)
+    client_done_file_ (file_name)
 {
 }
 
 void
-test_i::method (CORBA::ULong request_number,
-                test::data const &)
+test_i::method (CORBA::ULong request_number, test::data const&)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("server: Iteration %d @ %T\n"),

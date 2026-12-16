@@ -9,9 +9,9 @@ Server_Task::Server_Task (CosNaming::NamingContext_ptr root_context,
                           ACE_Manual_Event &me,
                           ACE_Thread_Manager *thr_mgr)
   : ACE_Task_Base (thr_mgr)
-    , root_context_ (CosNaming::NamingContext::_duplicate (root_context))
-    , me_ (me)
-    , sorb_ (CORBA::ORB::_duplicate (sorb))
+  , root_context_ (CosNaming::NamingContext::_duplicate (root_context))
+  , me_ (me)
+  , sorb_ (CORBA::ORB::_duplicate (sorb))
 {
 }
 
@@ -51,21 +51,21 @@ Server_Task::svc ()
      name[0].id = CORBA::string_dup ("Hello");
      root_context_->rebind (name, hello.in ());
 
-     poa_manager->activate ();
+      poa_manager->activate ();
 
      // Signal the main thread before we call orb->run ();
      this->me_.signal ();
 
-     ACE_Time_Value runtime (10);
-     this->sorb_->run (runtime);
+      ACE_Time_Value runtime (10);
+      this->sorb_->run (runtime);
 
      ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - event loop finished\n"));
    }
- catch (CORBA::Exception const & ex)
+ catch (CORBA::Exception const &ex)
    {
      ex._tao_print_exception ("Exception caught:");
      return 1;
    }
 
- return 0;
+  return 0;
 }

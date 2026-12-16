@@ -9,8 +9,10 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-namespace TAO {
-  namespace details {
+namespace TAO
+{
+  namespace details
+  {
     template <typename stream, typename sequence>
     bool extract_bounded_sequence(stream & strm, sequence & target) {
       ::CORBA::ULong new_length;
@@ -36,7 +38,8 @@ namespace TAO {
     }
 
     template <typename stream, typename sequence>
-    bool insert_bounded_sequence(stream & strm, sequence const & source) {
+    bool insert_bounded_sequence (stream &strm, sequence const &source)
+    {
       ::CORBA::ULong const length = source.length ();
       if (!(strm << length)) {
         return false;

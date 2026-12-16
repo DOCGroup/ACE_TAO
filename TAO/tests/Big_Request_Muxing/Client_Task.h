@@ -23,12 +23,12 @@ public:
                CORBA::ULong event_size,
                CORBA::ORB_ptr orb,
                Messaging::SyncScope sync_scope,
-               ACE_CString const& ident);
+               ACE_CString const &ident);
 
   /// Thread entry point
   int svc () override;
 
-  bool done() const;
+  bool done () const;
   char const *ID () const;
 
 private:

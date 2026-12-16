@@ -17,13 +17,12 @@ public:
 
   bool can_convert_to_ior () const override;
 
-  char* convert_to_ior (bool use_omg_ior_format,
-                        char const* ior_prefix) const override;
+  char *convert_to_ior (bool use_omg_ior_format, char const *ior_prefix) const override;
 
   CORBA::Short method (CORBA::Short boo) override;
   // "Smartify" the method call!
 
-  static ACE_CString const& fake_ior ();
+  static ACE_CString const & fake_ior ();
 
   // Don't need to add any extra functionality into <shutdown>, hence
   // we don't define it.

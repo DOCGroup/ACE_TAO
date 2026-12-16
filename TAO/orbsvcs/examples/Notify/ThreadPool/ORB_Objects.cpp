@@ -10,7 +10,7 @@ TAO_Notify_ORB_Objects::init (CORBA::ORB_var& orb)
 {
   this->orb_ = orb;
 
-  CORBA::Object_var object =  this->orb_->resolve_initial_references("RootPOA");
+  CORBA::Object_var object = this->orb_->resolve_initial_references ("RootPOA");
 
   this->root_poa_ = PortableServer::POA::_narrow (object.in ());
 
@@ -46,7 +46,7 @@ TAO_Notify_ORB_Objects::notify_factory ()
 
   CORBA::Object_var object = this->naming_->resolve (name);
 
-  ecf = CosNotifyChannelAdmin::EventChannelFactory::_narrow (object.in());
+  ecf = CosNotifyChannelAdmin::EventChannelFactory::_narrow (object.in ());
 
   return ecf._retn ();
 }

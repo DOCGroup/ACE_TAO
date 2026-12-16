@@ -42,8 +42,7 @@ public:
    */
   /// @{
   /// The pre-initialization hook.
-  void pre_init (
-      PortableInterceptor::ORBInitInfo_ptr info) override;
+  void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
   /// The post-initialization hook.
   void post_init (

@@ -25,7 +25,7 @@ find_non_existant_POA (PortableServer::POA_ptr parent,
         parent->find_POA (child_poa_name,
                           activate);
     }
-  catch (PortableServer::POA::AdapterNonExistent const& )
+  catch (PortableServer::POA::AdapterNonExistent const &)
     {
       expected_exception_raised = true;
     }
@@ -37,7 +37,7 @@ find_non_existant_POA (PortableServer::POA_ptr parent,
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   // Initialize the ORB
   try
@@ -50,7 +50,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Narrow Object reference to RootPOA to a POA reference.
       PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (obj.in());
+        PortableServer::POA::_narrow (obj.in ());
 
       // Get the POAManager of the RootPOA.
       PortableServer::POAManager_var poa_manager =
@@ -107,7 +107,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

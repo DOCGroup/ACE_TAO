@@ -103,7 +103,7 @@ ACEXML_SAXNotSupportedException::_downcast (ACEXML_Exception* ex)
   return dynamic_cast<ACEXML_SAXNotSupportedException*> (ex);
 }
 
-ACEXML_SAXNotSupportedException::ACEXML_SAXNotSupportedException (ACEXML_Char const* msg)
+ACEXML_SAXNotSupportedException::ACEXML_SAXNotSupportedException (ACEXML_Char const * msg)
   : ACEXML_SAXException (msg)
 {
 }

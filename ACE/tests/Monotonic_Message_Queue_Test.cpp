@@ -212,7 +212,7 @@ bool TestHandler::trigger_in(ACE_Time_Value const &delay)
   return -1 != reactor_->schedule_timer (this, nullptr, delay, ACE_Time_Value (0));
 }
 
-void set_system_time(ACE_Time_Value const& tv)
+void set_system_time(ACE_Time_Value const & tv)
 {
 #    if defined (ACE_WIN32)
   ACE_Date_Time curdt (tv);

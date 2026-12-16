@@ -34,10 +34,10 @@ extern "C" {
 #if defined (ACE_SCANDIR_CMP_USES_VOIDPTR)
   using ACE_SCANDIR_OS_COMPARATOR = int (*) (void *f1, void *f2);
 #elif defined (ACE_SCANDIR_CMP_USES_CONST_VOIDPTR)
-  using ACE_SCANDIR_OS_COMPARATOR = int (*)(void const *f1, void const *f2);
+  using ACE_SCANDIR_OS_COMPARATOR = int (*) (void const *f1, void const *f2);
 #endif /* ACE_SCANDIR_CMP_USES_VOIDPTR */
-  using ACE_SCANDIR_COMPARATOR = int (*)(ACE_DIRENT const **f1, ACE_DIRENT const **f2);
-  using ACE_SCANDIR_SELECTOR = int (*)(ACE_DIRENT const *filename);
+  using ACE_SCANDIR_COMPARATOR = int (*) (ACE_DIRENT const **f1, ACE_DIRENT const **f2);
+  using ACE_SCANDIR_SELECTOR = int (*) (ACE_DIRENT const *filename);
 }
 
 /*

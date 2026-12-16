@@ -46,7 +46,7 @@ PersistentPoa::init (int argc, ACE_TCHAR *argv[])
 
       // Policies for the new POA
       CORBA::PolicyList policies (3);
-    policies.length (3);
+      policies.length (3);
 
       // Threading policy
       policies[0] = mv_rootPOA->create_thread_policy (PortableServer::ORB_CTRL_MODEL);
@@ -84,9 +84,9 @@ PersistentPoa::init (int argc, ACE_TCHAR *argv[])
       return -1;
     }
 
-  ACE_DEBUG((
+  ACE_DEBUG ((
     LM_DEBUG,
-    ACE_TEXT ("(%P|%t) init - POA activated\n")
+              ACE_TEXT ("(%P|%t) init - POA activated\n")
   ));
 
   return result;
@@ -110,9 +110,9 @@ PersistentPoa::fini ()
                   ACE_TEXT ("(%P|%t) init - exception\n")));
       return -1;
     }
-  ACE_DEBUG((
+  ACE_DEBUG ((
     LM_DEBUG,
-    ACE_TEXT ("(%P|%t) fini - POA deactivated\n")
+              ACE_TEXT ("(%P|%t) fini - POA deactivated\n")
   ));
 
   return result;

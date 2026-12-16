@@ -28,8 +28,8 @@ namespace ACE
     {
     public:
       Notifier (Channel *ch);
-      int handle_input(ACE_HANDLE ) override;
-      int handle_output(ACE_HANDLE ) override;
+      int handle_input (ACE_HANDLE) override;
+      int handle_output (ACE_HANDLE) override;
 
       void unregister ();
 

@@ -266,7 +266,7 @@ TAO_Log_Constraint_Visitor::visit_union_pos (
           return -1;
         }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       return -1;
     }
@@ -344,7 +344,7 @@ TAO_Log_Constraint_Visitor::visit_component_pos (ETCL_Component_Pos *pos)
           return comp->accept (this);
         }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       return -1;
     }
@@ -464,7 +464,7 @@ TAO_Log_Constraint_Visitor::visit_component_array (
           return comp->accept (this);
         }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       return -1;
     }
@@ -527,7 +527,7 @@ TAO_Log_Constraint_Visitor::visit_special (ETCL_Special *special)
           return -1;
       }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       return -1;
     }
@@ -622,7 +622,7 @@ TAO_Log_Constraint_Visitor::visit_default (ETCL_Default *def)
       TAO_ETCL_Literal_Constraint default_index_value (default_index);
       return (disc_value == default_index_value);
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       return -1;
     }
@@ -945,7 +945,7 @@ TAO_Log_Constraint_Visitor::visit_in (
                   CORBA::TypeCode_var tc = component->type ();
                   kind = TAO_DynAnyFactory::unalias (tc.in ());
                 }
-              catch (CORBA::Exception const&)
+              catch (CORBA::Exception const &)
                 {
                   return return_value;
                 }
@@ -1035,7 +1035,7 @@ TAO_Log_Constraint_Visitor::sequence_does_contain (
             }
         }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       return false;
     }
@@ -1080,7 +1080,7 @@ TAO_Log_Constraint_Visitor::array_does_contain (
             }
         }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       return false;
     }
@@ -1128,7 +1128,7 @@ TAO_Log_Constraint_Visitor::struct_does_contain (
             }
         }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       return false;
     }
@@ -1168,7 +1168,7 @@ TAO_Log_Constraint_Visitor::union_does_contain (
 
       return (item == element);
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       return false;
     }

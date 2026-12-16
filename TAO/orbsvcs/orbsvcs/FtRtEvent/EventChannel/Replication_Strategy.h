@@ -55,8 +55,7 @@ public:
    * Inform the backup replicas that a new replica has joined the object
    * group.
    */
-  virtual void add_member(FTRT::ManagerInfo const & info,
-                          CORBA::ULong object_group_ref_version)=0;
+  virtual void add_member(FTRT::ManagerInfo const &info, CORBA::ULong object_group_ref_version)=0;
 
   virtual Replication_Strategy* make_primary_strategy();
 

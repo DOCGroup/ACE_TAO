@@ -37,12 +37,12 @@ OctetStr UdpTarget::default_wr_community_(WRITE_COMM_STR);
 //----------------------------------------------------------------------
 SnmpTarget::SnmpTarget():
   validity_(0), timeout_(default_timeout_), retries_(default_retries_),
-  max_pdu_size_(default_max_pdu_size_), version_(default_version_)
+  max_pdu_size_ (default_max_pdu_size_), version_ (default_version_)
 {
 }
 
 /// Return the target's validity.
-int SnmpTarget::valid() const
+int SnmpTarget::valid () const
 {
   return validity_;
 }
@@ -95,40 +95,40 @@ void SnmpTarget::set_default_version( const snmp_version v)
   default_version_ = v;
 }
 
-snmp_version SnmpTarget::get_version() const
+snmp_version SnmpTarget::get_version () const
 {
   return version_;
 }
 
-snmp_version SnmpTarget::get_default_version() const
+snmp_version SnmpTarget::get_default_version () const
 {
   return default_version_;
 }
 
-u_long SnmpTarget::get_max_pdu_size() const
+u_long SnmpTarget::get_max_pdu_size () const
 {
   return max_pdu_size_;
 }
 
 /// Return the retry value.
-int SnmpTarget::get_retry() const
+int SnmpTarget::get_retry () const
 {
   return retries_;
 }
 
 /// Return the class-wide default retry count.
-int SnmpTarget::get_default_retry() const
+int SnmpTarget::get_default_retry () const
 {
   return default_retries_;
 }
 
 /// Return the timeout.
-u_long SnmpTarget::get_timeout() const
+u_long SnmpTarget::get_timeout () const
 {
   return timeout_;
 }
 
-SnmpTarget& SnmpTarget::operator=(SnmpTarget const& lhs)
+SnmpTarget &SnmpTarget::operator= (SnmpTarget const &lhs)
 {
   if (this == std::addressof (lhs))
     return *this;
@@ -136,12 +136,12 @@ SnmpTarget& SnmpTarget::operator=(SnmpTarget const& lhs)
   validity_ = lhs.validity_;
   timeout_ = lhs.timeout_;
   retries_ = lhs.retries_;
-  max_pdu_size_ =lhs.max_pdu_size_;
+  max_pdu_size_ = lhs.max_pdu_size_;
   version_ = lhs.version_;
   return *this;
 }
 
-bool operator==(SnmpTarget const& lhs, SnmpTarget const& rhs)
+bool operator== (SnmpTarget const &lhs, SnmpTarget const &rhs)
 {
   if (lhs.timeout_ != rhs.timeout_)
      return false;
@@ -166,7 +166,7 @@ bool operator==(SnmpTarget const& lhs, SnmpTarget const& rhs)
 
 //---------[ UdpTarget::UdpTarget() ]----------------------------------
 
-UdpTarget::UdpTarget()
+UdpTarget::UdpTarget ()
 {
   validity_ = 0;
   read_community_ = default_rd_community_; // assign by init fails
@@ -186,47 +186,46 @@ UdpTarget::UdpTarget(UdpAddress const& udp) : udp_address_(udp)
 UdpTarget::~UdpTarget() = default;
 
 //-----------[ UdpTarget::clone() ]--------------------------------
-SnmpTarget * UdpTarget::clone() const
+SnmpTarget *UdpTarget::clone () const
 {
   return (SnmpTarget *) new UdpTarget(*this);
 }
 
-
-void UdpTarget::set_default_read_community(OctetStr const& rd_community)
+void UdpTarget::set_default_read_community (OctetStr const &rd_community)
 {
    default_rd_community_ = rd_community;
 }
 
-void UdpTarget::set_default_write_community(OctetStr const& wr_community)
+void UdpTarget::set_default_write_community (OctetStr const &wr_community)
 {
    default_wr_community_ = wr_community;
 }
 /// Return the read community string and its length.
-void UdpTarget::get_read_community( OctetStr& read_community_oct) const
+void UdpTarget::get_read_community (OctetStr &read_community_oct) const
 {
   read_community_oct = read_community_;
 }
 
 /// Set the read community string.
-void UdpTarget::set_read_community( OctetStr const& new_read_community)
+void UdpTarget::set_read_community (OctetStr const &new_read_community)
 {
   read_community_ = new_read_community;
 }
 
 /// Return the write community string.
-void UdpTarget::get_write_community( OctetStr &write_community_oct) const
+void UdpTarget::get_write_community (OctetStr &write_community_oct) const
 {
   write_community_oct = write_community_;
 }
 
 /// Set the write community string.
-void UdpTarget::set_write_community( OctetStr const& write_community_oct)
+void UdpTarget::set_write_community (OctetStr const &write_community_oct)
 {
   write_community_ = write_community_oct;
 }
 
 /// Return the address.
-void UdpTarget::get_address( UdpAddress &address) const
+void UdpTarget::get_address (UdpAddress &address) const
 {
   address = udp_address_;
   return;
@@ -234,7 +233,7 @@ void UdpTarget::get_address( UdpAddress &address) const
 
 //-------------[ UdpTarget::set_address ]--------------------------------
 // set the address
-int UdpTarget::set_address( UdpAddress &udp_address)
+int UdpTarget::set_address (UdpAddress &udp_address)
 {
   udp_address_ = udp_address;
   if ( udp_address_.valid())
@@ -246,7 +245,7 @@ int UdpTarget::set_address( UdpAddress &udp_address)
 }
 
 // overloaded assignment
-UdpTarget& UdpTarget::operator=( UdpTarget const& lhs)
+UdpTarget &UdpTarget::operator= (UdpTarget const &lhs)
 {
   if (this == std::addressof (lhs))
      return *this;
@@ -262,7 +261,7 @@ UdpTarget& UdpTarget::operator=( UdpTarget const& lhs)
   return *this;
 }
 
-char const *UdpTarget::to_string()
+char const *UdpTarget::to_string ()
 {
   ACE_OS::sprintf(output_buffer_,"UdpTarget: [ valid: %d addr: %s rd: %s wr: %s \
                   ver: %d, timeout: %d, retries: %d max_pdu_size: %d]",
@@ -275,7 +274,7 @@ char const *UdpTarget::to_string()
 
 //=============[ int operator == UdpTarget, UdpTarget ]===============
 // equivlence operator overloaded
-bool operator==( UdpTarget const &lhs,UdpTarget const &rhs)
+bool operator== (UdpTarget const &lhs, UdpTarget const &rhs)
 {
   // need to compare all the members of a UdpTarget
   if ( lhs.read_community_ != rhs.read_community_)

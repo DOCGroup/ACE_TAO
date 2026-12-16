@@ -15,7 +15,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Naming_Loader::TAO_Naming_Loader (TAO_Naming_Server *server)
-: naming_server_(server)
+  : naming_server_ (server)
 {
 
   // If no server was provided, then we will construct one of the
@@ -49,7 +49,7 @@ TAO_Naming_Loader::init (int argc, ACE_TCHAR *argv[])
                              command_line.get_argc(),
                              command_line.get_TCHAR_argv ());
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // @@ Should we log this???
       return -1;

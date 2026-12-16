@@ -12,7 +12,7 @@ ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -98,10 +98,9 @@ dump<Test::RecursiveUnion> (Test::RecursiveUnion * data)
     }
 }
 
-template<typename T>
+template <typename T>
 void
-perform_invocation (Test::Hello_ptr hello,
-                    CORBA::Any const & the_any)
+perform_invocation (Test::Hello_ptr hello, CORBA::Any const& the_any)
 {
   // Execute more than once to help verify that mutable recursive
   // TypeCode state is managed correctly.
@@ -151,13 +150,12 @@ recursive_struct_test (CORBA::ORB_ptr /* orb */,
   CORBA::Any the_any;
   the_any <<= foo;
 
-  ::perform_invocation<Test::RecursiveStruct> (hello,
-                                               the_any);
+  ::perform_invocation<Test::RecursiveStruct> (hello, the_any);
 }
 
 void
 nested_recursive_struct_test (CORBA::ORB_ptr /* orb */,
-                       Test::Hello_ptr hello)
+                             Test::Hello_ptr hello)
 {
   ACE_DEBUG ((LM_INFO,
               "Executing nested recursive struct test\n"));
@@ -233,8 +231,7 @@ recursive_union_test (CORBA::ORB_ptr /* orb */,
 
   the_any <<= foo;
 
-  ::perform_invocation<Test::RecursiveUnion> (hello,
-                                              the_any);
+  ::perform_invocation<Test::RecursiveUnion> (hello, the_any);
 
   // Recursive member case with no default member
   Test::RecursiveUnionSeqNoDefault seqnodefault;
@@ -247,8 +244,7 @@ recursive_union_test (CORBA::ORB_ptr /* orb */,
 
   the_any <<= foonodefault;
 
-  ::perform_invocation<Test::RecursiveUnionNoDefault> (hello,
-                                                       the_any);
+  ::perform_invocation<Test::RecursiveUnionNoDefault> (hello, the_any);
 
   // Recursive member case with enum .
   Test::VSortRecursiveUnionSeq vsortseq;
@@ -261,15 +257,13 @@ recursive_union_test (CORBA::ORB_ptr /* orb */,
 
   the_any <<= vsort_foo;
 
-  ::perform_invocation<Test::VSortRecursiveUnion> (hello,
-                                                   the_any);
+  ::perform_invocation<Test::VSortRecursiveUnion> (hello, the_any);
 
   // Non-recursive member case with enum .
   Test::NonRecursiveUnionWithEnum val;
   the_any <<= val;
 
-  ::perform_invocation<Test::NonRecursiveUnionWithEnum> (hello,
-                                                         the_any);
+  ::perform_invocation<Test::NonRecursiveUnionWithEnum> (hello, the_any);
 
   // Non-recursive member case with recursive struct .
 
@@ -429,7 +423,7 @@ struct Caller : public std::function<void(T)>
 };
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -443,7 +437,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->string_to_object(ior);
 
       Test::Hello_var hello =
-        Test::Hello::_narrow(tmp.in ());
+        Test::Hello::_narrow (tmp.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {
@@ -487,7 +481,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

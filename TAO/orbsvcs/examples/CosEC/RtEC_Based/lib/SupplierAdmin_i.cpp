@@ -32,7 +32,7 @@ TAO_CosEC_SupplierAdmin_i::obtain_push_consumer ()
                   TAO_CosEC_ProxyPushConsumer_i (this->qos_,
                                                  rtecproxypushconsumer.in ()),
                   proxyconsumer_nil);
-  std::unique_ptr <TAO_CosEC_ProxyPushConsumer_i>
+  std::unique_ptr<TAO_CosEC_ProxyPushConsumer_i>
     auto_proxyconsumer (proxypushconsumer);
 
   CosEventChannelAdmin::ProxyPushConsumer_ptr proxy_obj =

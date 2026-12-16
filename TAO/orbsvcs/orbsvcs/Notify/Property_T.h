@@ -32,7 +32,7 @@ class TAO_Notify_PropertyBase_T
 {
 public:
   /// Constructor
-  TAO_Notify_PropertyBase_T (char const* name, TYPE const& initial);
+  TAO_Notify_PropertyBase_T (char const *name, TYPE const& initial);
 
   /// Constructor
   TAO_Notify_PropertyBase_T (char const* name);
@@ -59,7 +59,7 @@ public:
   TYPE const& value () const;
 
   /// Return the name
-  char const * name () const;
+  char const *name () const;
 
   /// Is the current value valid
   CORBA::Boolean is_valid () const;
@@ -69,7 +69,7 @@ public:
 
 protected:
   /// The Property name.
-  char const* name_;
+  char const *name_;
 
   /// The value
   TYPE value_;
@@ -88,7 +88,7 @@ class TAO_Notify_Property_T : public TAO_Notify_PropertyBase_T<TYPE>
 {
 public:
   /// Constructor
-  TAO_Notify_Property_T (char const* name, TYPE const& initial);
+  TAO_Notify_Property_T (char const *name, TYPE const& initial);
 
   /// Constructor
   TAO_Notify_Property_T (char const* name);
@@ -112,7 +112,7 @@ class TAO_Notify_StructProperty_T
 {
 public:
   /// Constructor
-  TAO_Notify_StructProperty_T (char const* name, TYPE const& initial);
+  TAO_Notify_StructProperty_T (char const *name, TYPE const& initial);
 
   /// Constructor
   TAO_Notify_StructProperty_T (char const* name);
@@ -122,7 +122,7 @@ public:
   int set (TAO_Notify_PropertySeq const& property_seq);
 
   /// Return the name
-  char const * name () const;
+  char const *name () const;
 
   /// Return the value.
   TYPE const& value () const;
@@ -132,7 +132,7 @@ public:
 
 protected:
   /// The Property name.
-  char const* name_;
+  char const *name_;
 
   /// The value
   TYPE value_;

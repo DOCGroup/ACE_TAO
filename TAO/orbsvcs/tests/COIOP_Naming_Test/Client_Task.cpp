@@ -19,8 +19,8 @@ Client_Task::svc ()
   try
     {
       CosNaming::Name name;
-      name.length(1);
-      name[0].id = CORBA::string_dup("Hello");
+      name.length (1);
+      name[0].id = CORBA::string_dup ("Hello");
 
       CORBA::Object_var tmp = root_context_->resolve (name);
 

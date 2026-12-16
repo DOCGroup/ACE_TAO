@@ -53,11 +53,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
       return 1;
     }
 
-    // Create a message and send it to the Messenger
-    CORBA::String_var message = CORBA::string_dup("Hello!");
-    messenger->send_message ("TAO User", "TAO Test", message.inout());
+      // Create a message and send it to the Messenger
+      CORBA::String_var message = CORBA::string_dup ("Hello!");
+      messenger->send_message ("TAO User", "TAO Test", message.inout ());
 
-    orb->destroy();
+    orb->destroy ();
     std::cout << "Message was sent" << std::endl;
   }
   catch(CORBA::Exception const& ex) {

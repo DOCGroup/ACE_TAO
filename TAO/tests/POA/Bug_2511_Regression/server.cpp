@@ -99,7 +99,7 @@ Servant_Locator::preinvoke (PortableServer::ObjectId const &oid,
   else if (std::strcmp (op, "exceptional") == 0)
     {
       ACE_DEBUG ((LM_DEBUG, "throwing exception\n"));
-        throw CORBA::INTERNAL();
+      throw CORBA::INTERNAL ();
     }
   else
     {
@@ -131,7 +131,7 @@ Servant_Locator::postinvoke (PortableServer::ObjectId const &oid,
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -189,7 +189,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         {
           testObject->exceptional();
         }
-      catch (CORBA::Exception const&)
+      catch (CORBA::Exception const &)
         {
           ACE_DEBUG ((LM_DEBUG, "exceptional() yielded exception\n"));
           caught = true;
@@ -201,7 +201,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         {
           testObject->notexisting();
         }
-      catch (CORBA::Exception const&)
+      catch (CORBA::Exception const &)
         {
           ACE_DEBUG ((LM_DEBUG, "notexisting() yielded exception\n"));
           caught = true;
@@ -210,7 +210,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught");
       ++errorCount;

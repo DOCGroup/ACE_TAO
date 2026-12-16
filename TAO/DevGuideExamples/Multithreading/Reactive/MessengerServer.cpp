@@ -54,7 +54,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Register the servant with the RootPOA, obtain its object
     // reference, stringify it, and write it to a file.
     PortableServer::ObjectId_var oid =
-      poa->activate_object( messenger_servant.in() );
+      poa->activate_object (messenger_servant.in ());
     CORBA::Object_var messenger_obj = poa->id_to_reference( oid.in() );
     CORBA::String_var str = orb->object_to_string( messenger_obj.in() );
     std::ofstream iorFile( ACE_TEXT_ALWAYS_CHAR(ior_output_file) );
@@ -66,7 +66,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     orb->run();
     orb->destroy();
   }
-  catch(CORBA::Exception const& ex) {
+  catch (CORBA::Exception const &ex) {
     std::cerr << "CORBA exception: " << ex << std::endl;
     return 1;
   }

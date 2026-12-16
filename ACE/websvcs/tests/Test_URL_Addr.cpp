@@ -61,7 +61,7 @@ void test_http_addr ()
         }
 
       ACE_TCHAR buffer[BUFSIZ];
-      if (addr.addr_to_string (buffer, BUFSIZ, i%2) == 0)
+      if (addr.addr_to_string (buffer, BUFSIZ, i % 2) == 0)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "HTTP[%d]\n"
@@ -101,7 +101,7 @@ void test_ftp_addr ()
         }
 
       ACE_TCHAR buffer[BUFSIZ];
-      if (addr.addr_to_string (buffer, BUFSIZ, i%2) == 0)
+      if (addr.addr_to_string (buffer, BUFSIZ, i % 2) == 0)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "FTP[%d]\n"
@@ -141,7 +141,7 @@ void test_mailto_addr ()
         }
 
       ACE_TCHAR buffer[BUFSIZ];
-      if (addr.addr_to_string (buffer, BUFSIZ, i%2) == 0)
+      if (addr.addr_to_string (buffer, BUFSIZ, i % 2) == 0)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Mailto[%d]\n"
@@ -185,7 +185,7 @@ void test_url_addr ()
         }
 
       ACE_TCHAR buffer[BUFSIZ];
-      if (addr->addr_to_string (buffer, BUFSIZ, i%2) == 0)
+      if (addr->addr_to_string (buffer, BUFSIZ, i % 2) == 0)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "URL[%d]\n"

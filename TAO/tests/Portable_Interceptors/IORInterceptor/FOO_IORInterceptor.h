@@ -56,18 +56,14 @@ public:
   void destroy () override;
 
   /// Add the tagged components to the IOR.
-  void establish_components (
-      PortableInterceptor::IORInfo_ptr info) override;
+  void establish_components (PortableInterceptor::IORInfo_ptr info) override;
 
-  void components_established (
-      PortableInterceptor::IORInfo_ptr info) override;
+  void components_established (PortableInterceptor::IORInfo_ptr info) override;
 
-  void adapter_manager_state_changed (
-      char const * id,
-      PortableInterceptor::AdapterState state) override;
+  void adapter_manager_state_changed (char const *id, PortableInterceptor::AdapterState state) override;
 
   void adapter_state_changed (
-      PortableInterceptor::ObjectReferenceTemplateSeq const & templates,
+      PortableInterceptor::ObjectReferenceTemplateSeq const &templates,
       PortableInterceptor::AdapterState state) override;
 
   /// @}

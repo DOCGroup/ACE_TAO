@@ -127,7 +127,7 @@ namespace ACE
                     using session_type = Session_T<ACE_SYNCH>;
 
                     SessionHolder ();
-                    ~SessionHolder() override;
+                    ~SessionHolder () override;
 
                     session_type& operator *();
                     session_type* operator ->();

@@ -12,14 +12,14 @@
 class SignalableTask : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
-  int handle_signal (int signum, siginfo_t *  = nullptr, ucontext_t * = nullptr) override
+  int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override
   {
     if (signum == SIGUSR1)
       {
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("(%t) received a %S signal\n"),
                     signum));
-        handle_alert();
+        handle_alert ();
       }
 
     return 0;

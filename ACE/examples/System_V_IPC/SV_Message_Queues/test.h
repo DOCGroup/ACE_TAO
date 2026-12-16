@@ -31,9 +31,9 @@ public:
   int length () { return sizeof *this - sizeof this->mtext_ + std::strlen (this->mtext_) + 1; }
 
 protected:
-  long  pid_;
-  char  username_[9];
-  char  mtext_[MSGSZ];
+  long pid_;
+  char username_[9];
+  char mtext_[MSGSZ];
 };
 
 /**

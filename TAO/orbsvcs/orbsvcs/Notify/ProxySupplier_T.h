@@ -34,22 +34,22 @@ public:
   virtual ~TAO_Notify_ProxySupplier_T ();
 
   /// Notification of subscriptions set at the admin.
-  virtual void admin_types_changed (CosNotification::EventTypeSeq const & added,
-                                    CosNotification::EventTypeSeq const & removed);
+  virtual void admin_types_changed (CosNotification::EventTypeSeq const &added,
+                            CosNotification::EventTypeSeq const &removed);
 
   /// @name POA_Notify_Internal event-forwarding methods
   /// @{
   /// POA_Notify_Internal::Event_Forwarder method
-  virtual void forward_structured (CosNotification::StructuredEvent const & event);
+  virtual void forward_structured (CosNotification::StructuredEvent const &event);
 
   /// POA_Notify_Internal::Event_Forwarder method
-  virtual void forward_structured_no_filtering (CosNotification::StructuredEvent const & event);
+  virtual void forward_structured_no_filtering (CosNotification::StructuredEvent const &event);
 
   /// POA_Notify_Internal::Event_Forwarder method
-  virtual void forward_any (CORBA::Any const & event);
+  virtual void forward_any (CORBA::Any const &event);
 
   /// POA_Notify_Internal::Event_Forwarder method
-  virtual void forward_any_no_filtering (CORBA::Any const & event);
+  virtual void forward_any_no_filtering (CORBA::Any const &event);
   /// @}
 
 protected:
@@ -60,29 +60,19 @@ protected:
   virtual CosNotifyChannelAdmin::ConsumerAdmin_ptr MyAdmin (
   );
 
-  virtual void suspend_connection (
-  );
+  virtual void suspend_connection ();
 
-  virtual void resume_connection (
-  );
+  virtual void resume_connection ();
 
-  virtual CosNotifyFilter::MappingFilter_ptr priority_filter (
-  );
+  virtual CosNotifyFilter::MappingFilter_ptr priority_filter ();
 
-  virtual void priority_filter (
-    CosNotifyFilter::MappingFilter_ptr priority_filter
-  );
+  virtual void priority_filter (CosNotifyFilter::MappingFilter_ptr priority_filter);
 
-  virtual CosNotifyFilter::MappingFilter_ptr lifetime_filter (
-  );
+  virtual CosNotifyFilter::MappingFilter_ptr lifetime_filter ();
 
-  virtual void lifetime_filter (
-    CosNotifyFilter::MappingFilter_ptr lifetime_filter
-  );
+  virtual void lifetime_filter (CosNotifyFilter::MappingFilter_ptr lifetime_filter);
 
-  virtual CosNotification::EventTypeSeq * obtain_offered_types (
-    CosNotifyChannelAdmin::ObtainInfoMode mode
-  );
+  virtual CosNotification::EventTypeSeq *obtain_offered_types (CosNotifyChannelAdmin::ObtainInfoMode mode);
 
   virtual void subscription_change (
     CosNotification::EventTypeSeq const & added,

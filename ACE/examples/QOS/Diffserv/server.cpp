@@ -120,7 +120,7 @@ run_test (u_short localport)
 
   int ret;
   while(1){
-    ACE_Time_Value tv(10, 0);
+    ACE_Time_Value tv (10, 0);
     ret = ACE_Reactor::instance ()->handle_events (std::addressof (tv));
     /* Error occurred while handling event */
     if (ret < 0)

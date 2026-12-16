@@ -18,14 +18,14 @@ public:
   ClientTask();
   virtual ~ClientTask();
 
-  void add_engine(ClientEngine* engine);
-  void num_loops(unsigned num_loops);
+  void add_engine (ClientEngine *engine);
+  void num_loops (unsigned num_loops);
 
   int open(void* arg = nullptr) override;
-  int svc() override;
-  int close(u_long) override;
+  int svc () override;
+  int close (u_long) override;
 
-  unsigned failure_count() const;
+  unsigned failure_count () const;
 
 private:
     using EngineVector = ACE_Vector<ClientEngine_Handle>;

@@ -13,7 +13,7 @@ int purged_handles = 0;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("h:p:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("h:p:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -45,8 +45,7 @@ class Purging_Handler : public ACE_Event_Handler
 {
 public:
   int handle_input (ACE_HANDLE h) override;
-  int handle_close (ACE_HANDLE h,
-                    ACE_Reactor_Mask m) override;
+  int handle_close (ACE_HANDLE h, ACE_Reactor_Mask m) override;
 };
 
 int
@@ -70,7 +69,7 @@ Purging_Handler::handle_close (ACE_HANDLE h,
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (parse_args (argc, argv) == -1)
     return -1;

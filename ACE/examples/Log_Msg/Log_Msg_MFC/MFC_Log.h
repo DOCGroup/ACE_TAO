@@ -29,7 +29,7 @@ public:
   MFC_Log();
 
   /// method called by ACE_Log_Msg to log an event
-  void log(ACE_Log_Record& log_record) override;
+  void log (ACE_Log_Record &log_record) override;
 
   /// destructor
   ~MFC_Log() override;

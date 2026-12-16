@@ -46,7 +46,7 @@ QoS_Util::parse_args ()
         this->dest_addr_->set (get_opts.opt_arg ());
         break;
       case 'p': // protocol.
-        if (ACE_OS::strcasecmp (get_opts.opt_arg (), ACE_TEXT("tcp")) == 0)
+        if (ACE_OS::strcasecmp (get_opts.opt_arg (), ACE_TEXT ("tcp")) == 0)
           this->protocol_ = IPPROTO_TCP;
         else
           if (ACE_OS::strcasecmp (get_opts.opt_arg (), ACE_TEXT("udp")) == 0)

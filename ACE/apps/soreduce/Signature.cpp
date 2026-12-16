@@ -14,7 +14,7 @@ Signature::used ()
 }
 
 int
-Signature::used_count() const
+Signature::used_count () const
 {
   return used_;
 }

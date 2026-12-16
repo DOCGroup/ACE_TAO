@@ -70,7 +70,7 @@ EC_Driver::run (int argc, ACE_TCHAR* argv[])
 
       this->run_cleanup ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("EC_Driver::run");
       ++retval;
@@ -940,8 +940,7 @@ EC_Driver::decode_supplier_cookie (void* cookie) const
 }
 
 void
-EC_Driver::consumer_push (void*,
-                          RtecEventComm::EventSet const&)
+EC_Driver::consumer_push (void*, RtecEventComm::EventSet const &)
 {
 }
 

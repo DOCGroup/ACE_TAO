@@ -28,7 +28,7 @@ TAO_Operation_Details::TAO_Operation_Details (char const *name,
 {
 }
 
-ACE_INLINE char const*
+ACE_INLINE char const *
 TAO_Operation_Details::opname () const
 {
   return this->opname_;

@@ -8,8 +8,7 @@ ior_mcast_Client_i::ior_mcast_Client_i ()
 }
 
 int
-ior_mcast_Client_i::init (int& argc,
-                          ACE_TCHAR* argv[])
+ior_mcast_Client_i::init (int &argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -49,12 +48,12 @@ ior_mcast_Client_i::init (int& argc,
                       "The server has been successfully contacted!\n"));
         }
     }
-  catch (CORBA::SystemException const& ex)
+  catch (CORBA::SystemException const &ex)
     {
       ex._tao_print_exception ("client");
       return -1;
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("client");
     }

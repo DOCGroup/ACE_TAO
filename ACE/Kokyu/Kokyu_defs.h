@@ -168,7 +168,7 @@ namespace Kokyu
 }
 
 //to satisfy ACE_Array<ConfigInfo>
-ACE_INLINE bool operator != (Kokyu::ConfigInfo const& lhs, Kokyu::ConfigInfo const& rhs);
+ACE_INLINE bool operator != (Kokyu::ConfigInfo const &lhs, Kokyu::ConfigInfo const &rhs);
 
 #if defined (__ACE_INLINE__)
 #include "Kokyu_defs.inl"

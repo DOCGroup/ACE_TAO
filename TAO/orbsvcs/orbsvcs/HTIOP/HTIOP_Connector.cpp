@@ -92,7 +92,7 @@ TAO::HTIOP::Connector::set_validate_endpoint (TAO_Endpoint *endpoint)
    // remote ACE::HTBP::Addr.
    if (remote_address.get_type () != AF_INET &&
        (remote_address.get_htid() == 0 ||
-        std::strlen(remote_address.get_htid()) == 0))
+        std::strlen (remote_address.get_htid ()) == 0))
      {
        if (TAO_debug_level > 0)
          {

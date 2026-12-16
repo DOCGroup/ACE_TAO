@@ -28,7 +28,7 @@ public:
 
   /// Execute the control object.  Only return false if the command
   /// specified is not supported.
-  virtual bool execute (char const* command) = 0;
+  virtual bool execute (char const *command) = 0;
 
 protected:
   /// Construct a control object.

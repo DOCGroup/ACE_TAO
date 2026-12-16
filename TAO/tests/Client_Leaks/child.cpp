@@ -2,7 +2,7 @@
 #include "ace/Get_Opt.h"
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -49,7 +49,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (process_impl,
                       Process (orb.in ()),
                       1);
-      PortableServer::ServantBase_var owner_transfer(process_impl);
+      PortableServer::ServantBase_var owner_transfer (process_impl);
 
       PortableServer::ObjectId_var id =
         root_poa->activate_object (process_impl);
@@ -70,7 +70,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // Do not print error messages, they only make the test output
       // confusing.

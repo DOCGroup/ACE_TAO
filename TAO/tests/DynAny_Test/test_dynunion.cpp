@@ -366,7 +366,7 @@ Test_DynUnion::run_test ()
 
           s_out3 = ftc2->get_typecode ();
         }
-      catch (CORBA::TypeCode::BadKind const& )
+      catch (CORBA::TypeCode::BadKind const &)
         {
           // Failed to create
         }
@@ -511,7 +511,7 @@ Test_DynUnion::run_test ()
 
       // if we get here the create_dyn_any worked.
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("test_dynunion::run_test");
       ++this->error_count_;

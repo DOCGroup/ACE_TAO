@@ -16,7 +16,7 @@ public:
   void disconnect ();
   // Disconnect from the event channel.
 
-  void push (RtecEventComm::EventSet const& data) override;
+  void push (RtecEventComm::EventSet const &data) override;
   void disconnect_push_consumer () override;
 
 private:

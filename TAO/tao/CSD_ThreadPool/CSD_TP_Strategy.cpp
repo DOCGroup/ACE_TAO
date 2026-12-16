@@ -55,7 +55,7 @@ TAO::CSD::TP_Strategy::poa_activated_event_i(TAO_ORB_Core& orb_core)
 {
   this->task_.thr_mgr(orb_core.thr_mgr());
   // Activates the worker threads, and waits until all have been started.
-  return (this->task_.open(std::addressof (this->num_threads_)) == 0);
+  return (this->task_.open (std::addressof (this->num_threads_)) == 0);
 }
 
 void
@@ -70,12 +70,11 @@ TAO::CSD::TP_Strategy::poa_deactivated_event_i()
 }
 
 TAO::CSD::Strategy_Base::DispatchResult
-TAO::CSD::TP_Strategy::dispatch_remote_request_i
-                             (TAO_ServerRequest&              server_request,
-                              PortableServer::ObjectId const& object_id,
-                              PortableServer::POA_ptr         poa,
-                              char const*                     operation,
-                              PortableServer::Servant         servant)
+TAO::CSD::TP_Strategy::dispatch_remote_request_i (TAO_ServerRequest &server_request,
+  PortableServer::ObjectId const &object_id,
+  PortableServer::POA_ptr poa,
+  char const *operation,
+  PortableServer::Servant servant)
 {
   TP_Servant_State::HandleType servant_state =
                         this->get_servant_state(servant);
@@ -115,12 +114,11 @@ TAO::CSD::TP_Strategy::dispatch_remote_request_i
 }
 
 TAO::CSD::Strategy_Base::DispatchResult
-TAO::CSD::TP_Strategy::dispatch_collocated_request_i
-                             (TAO_ServerRequest&              server_request,
-                              PortableServer::ObjectId const& object_id,
-                              PortableServer::POA_ptr         poa,
-                              char const*                     operation,
-                              PortableServer::Servant         servant)
+TAO::CSD::TP_Strategy::dispatch_collocated_request_i (TAO_ServerRequest &server_request,
+  PortableServer::ObjectId const &object_id,
+  PortableServer::POA_ptr poa,
+  char const *operation,
+  PortableServer::Servant servant)
 {
   TP_Servant_State::HandleType servant_state =
                         this->get_servant_state(servant);
@@ -207,9 +205,7 @@ TAO::CSD::TP_Strategy::dispatch_collocated_request_i
 }
 
 void
-TAO::CSD::TP_Strategy::servant_activated_event_i
-                                (PortableServer::Servant servant,
-                                 PortableServer::ObjectId const&)
+TAO::CSD::TP_Strategy::servant_activated_event_i (PortableServer::Servant servant, PortableServer::ObjectId const &)
 {
   if (this->serialize_servants_)
     {
@@ -219,9 +215,7 @@ TAO::CSD::TP_Strategy::servant_activated_event_i
 }
 
 void
-TAO::CSD::TP_Strategy::servant_deactivated_event_i
-                                (PortableServer::Servant servant,
-                                 PortableServer::ObjectId const&)
+TAO::CSD::TP_Strategy::servant_deactivated_event_i (PortableServer::Servant servant, PortableServer::ObjectId const &)
 {
   // Cancel all requests stuck in the queue for the specified servant.
   this->task_.cancel_servant(servant);

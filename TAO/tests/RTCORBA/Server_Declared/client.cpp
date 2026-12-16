@@ -8,7 +8,7 @@ ACE_TCHAR const *ior2 = ACE_TEXT("file://test2.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("p:o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("p:o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -70,7 +70,7 @@ check_policy (Test_ptr server)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -125,10 +125,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       server1->shutdown ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
-      ex._tao_print_exception (
-        "Unexpected exception in Server_Declared test client:");
+      ex._tao_print_exception ("Unexpected exception in Server_Declared test client:");
       return -1;
     }
 

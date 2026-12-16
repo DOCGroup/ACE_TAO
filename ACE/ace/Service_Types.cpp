@@ -34,7 +34,7 @@ ACE_Service_Type_Impl::ACE_Service_Type_Impl (void *so,
     obj_ (so),
     gobbler_ (gobbler),
     flags_ (f),
-  service_type_ (stype)
+    service_type_ (stype)
 {
   ACE_TRACE ("ACE_Service_Type_Impl::ACE_Service_Type_Impl");
   this->name (s_name);

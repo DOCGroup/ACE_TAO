@@ -30,7 +30,7 @@ LB_server::run ()
           this->orb_->perform_work (std::addressof (period));
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Exception caught while running LB_server\n");
       return -1;
@@ -49,7 +49,7 @@ LB_server::destroy ()
 
       this->orb_->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception (
         "Exception caught while destroying LB_server\n");
@@ -110,7 +110,7 @@ LB_server::start_orb_and_poa ()
       this->orb_ = CORBA::ORB_init (this->argc_, this->argv_);
 
       CORBA::Object_var poa_object =
-        this->orb_->resolve_initial_references("RootPOA");
+        this->orb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -135,7 +135,7 @@ LB_server::start_orb_and_poa ()
                            " (%P|%t) Unable to get Load Manager Reference\n"),
                           1);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Exception raised initialising ORB or POA");
       return -1;
@@ -163,13 +163,13 @@ LB_server::create_object_group (char const *loc_1, char const *loc_2)
       PortableGroup::GenericFactory_var factory_obj2 =
         factory_object2._this ();
 
-      PortableGroup::FactoriesValue  factory_infos;
+      PortableGroup::FactoriesValue factory_infos;
       factory_infos.length (2);
 
-      PortableGroup::Criteria criteria ;
+      PortableGroup::Criteria criteria;
       criteria.length (4);
 
-      PortableGroup::Criteria factory_criteria ;
+      PortableGroup::Criteria factory_criteria;
       factory_criteria.length (1);
 
       PortableGroup::Property &property_one = criteria[0];
@@ -197,9 +197,9 @@ LB_server::create_object_group (char const *loc_1, char const *loc_2)
       factory_infos[1].the_factory = factory_obj2._retn ();
       factory_infos[1].the_criteria = factory_criteria;
 
-      PortableGroup::Location & location1 = factory_infos[0].the_location;
+      PortableGroup::Location &location1 = factory_infos[0].the_location;
       location1.length (1);
-      PortableGroup::Location & location2 = factory_infos[1].the_location;
+      PortableGroup::Location &location2 = factory_infos[1].the_location;
       location2.length (1);
 
       location1[0].id = CORBA::string_dup (loc_1);
@@ -228,7 +228,7 @@ LB_server::create_object_group (char const *loc_1, char const *loc_2)
 
       this->write_ior_to_file (ior.in ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception (
         "Exception raised while creating object group");

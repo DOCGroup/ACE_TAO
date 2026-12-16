@@ -318,26 +318,26 @@ TAO_Default_Server_Strategy_Factory::parse_args (int argc, ACE_TCHAR* argv[])
       {
           // Can we assume there is an argument after the option?
           // ++curarg;
-        TAOLIB_ERROR ((LM_ERROR,
-                    ACE_TEXT("Server_Strategy_Factory - ")
-                    ACE_TEXT("unknown option <%s>\n"),
-                    argv[curarg]));
-      }
-    else
-      {
-        TAOLIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT("Server_Strategy_Factory - ")
-                    ACE_TEXT("ignoring option <%s>\n"),
-                    argv[curarg]));
-      }
+          TAOLIB_ERROR ((LM_ERROR,
+                      ACE_TEXT("Server_Strategy_Factory - ")
+                      ACE_TEXT("unknown option <%s>\n"),
+                      argv[curarg]));
+        }
+      else
+        {
+          TAOLIB_DEBUG ((LM_DEBUG,
+                      ACE_TEXT("Server_Strategy_Factory - ")
+                      ACE_TEXT("ignoring option <%s>\n"),
+                      argv[curarg]));
+        }
 
   return 0;
 }
 
 void
 TAO_Default_Server_Strategy_Factory::report_option_value_error (
-                                 ACE_TCHAR const* option_name,
-                                 ACE_TCHAR const* option_value)
+                                 ACE_TCHAR const *option_name,
+                                 ACE_TCHAR const *option_value)
 {
   TAOLIB_DEBUG((LM_DEBUG,
              ACE_TEXT ("Server_Strategy_Factory - unknown argument")

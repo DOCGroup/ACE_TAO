@@ -29,7 +29,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_TCHAR peerAddress[64];
 
   // Listing 2 code/ch06
-  addr.set (ACE_TEXT("HAStatus"), ACE_LOCALHOST);
+  addr.set (ACE_TEXT ("HAStatus"), ACE_LOCALHOST);
   if (addr.addr_to_string (peerAddress,
                            sizeof(peerAddress), 0) == 0)
     {
@@ -41,15 +41,15 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 
   // Listing 3 code/ch06
   ACE_SOCK_Stream status;
-  ACE_OS::last_error(0);
+  ACE_OS::last_error (0);
   ACE_SOCK_Connector statusConnector (status, addr);
-  if (ACE_OS::last_error())
+  if (ACE_OS::last_error ())
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("%p\n"),
                        ACE_TEXT ("status")), 100);
   // Listing 3
 
-  addr.set (ACE_TEXT("HALog"), ACE_LOCALHOST);
+  addr.set (ACE_TEXT ("HALog"), ACE_LOCALHOST);
   if (addr.addr_to_string (peerAddress,
                            sizeof(peerAddress), 0) == 0)
     {
@@ -64,7 +64,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_SOCK_Stream log;
   if (logConnector.connect (log, addr, std::addressof (timeout)) == -1)
     {
-      if (ACE_OS::last_error() == ETIME)
+      if (ACE_OS::last_error () == ETIME)
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%P|%t) Timeout while ")
@@ -99,7 +99,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_Time_Value sendTimeout (0, 5);
   if (status.send_n ("uptime\n", 7, &sendTimeout) == -1)
     {
-      if (ACE_OS::last_error() == ETIME)
+      if (ACE_OS::last_error () == ETIME)
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%P|%t) Timeout while sending ")

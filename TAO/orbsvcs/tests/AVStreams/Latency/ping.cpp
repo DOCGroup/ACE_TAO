@@ -170,9 +170,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_High_Res_Timer::global_scale_factor ();
       ACE_DEBUG ((LM_DEBUG, "done %d\n", gsf));
 
-      recv_latency.dump_results (ACE_TEXT("Receive"), gsf);
+      recv_latency.dump_results (ACE_TEXT ("Receive"), gsf);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;
@@ -182,7 +182,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 }
 
 Ping_Recv::Ping_Recv ()
-  :  TAO_FlowConsumer ("Ping",
+  : TAO_FlowConsumer ("Ping",
                        ping_protocols,
                        "UNS:ping")
 {
@@ -228,7 +228,7 @@ Ping_Recv_Callback::receive_frame (ACE_Message_Block *frame,
         {
           ACE_hrtime_t stamp;
 
-          if (i->length () < sizeof(stamp))
+          if (i->length () < sizeof (stamp))
             return 0;
 
           ACE_OS::memcpy (std::addressof (stamp), i->rd_ptr (), sizeof(stamp));
@@ -240,8 +240,8 @@ Ping_Recv_Callback::receive_frame (ACE_Message_Block *frame,
             }
           else
             {
-          recv_latency.sample (now - recv_base,
-                               now - stamp);
+              recv_latency.sample (now - recv_base,
+                                   now - stamp);
             }
 
           if (respond)
@@ -261,7 +261,7 @@ Ping_Recv_Callback::handle_destroy ()
 }
 
 Pong_Send::Pong_Send ()
-  :  TAO_FlowProducer ("Pong",
+  : TAO_FlowProducer ("Pong",
                        pong_protocols,
                        "UNS:pong")
 {

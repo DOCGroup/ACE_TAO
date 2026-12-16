@@ -33,10 +33,7 @@ class ACE_FoxReactor_Export ACE_FoxReactor : public FXObject, public ACE_Select_
 {
   FXDECLARE(ACE_FoxReactor)
 public:
-  ACE_FoxReactor (FXApp* a=nullptr,
-                 size_t size = DEFAULT_SIZE,
-                 bool restart = false,
-                 ACE_Sig_Handler * = nullptr);
+  ACE_FoxReactor (FXApp *a = nullptr, size_t size = DEFAULT_SIZE, bool restart = false, ACE_Sig_Handler * = nullptr);
   ~ACE_FoxReactor () override;
 
   void fxapplication(FXApp* a);
@@ -55,8 +52,8 @@ public:
                     int dont_call_handle_close = 1) override;
 
   // = Integrate with the Fox callback function mechanism.
-  long onFileEvents (FXObject*, FXSelector, void*);
-  long onTimerEvents (FXObject*, FXSelector, void*);
+  long onFileEvents (FXObject *, FXSelector, void *);
+  long onTimerEvents (FXObject *, FXSelector, void *);
 
 
 protected:

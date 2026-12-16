@@ -19,7 +19,7 @@ Object_B_Server::Object_B_Server ()
 int
 Object_B_Server::parse_args ()
 {
-  ACE_Get_Opt get_opts (argc_, argv_, ACE_TEXT("do:"));
+  ACE_Get_Opt get_opts (argc_, argv_, ACE_TEXT ("do:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -99,7 +99,7 @@ Object_B_Server::~Object_B_Server ()
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   Object_B_Server object_B_Server;
 
@@ -117,12 +117,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           object_B_Server.run ();
         }
     }
-  catch (CORBA::SystemException const& sysex)
+  catch (CORBA::SystemException const &sysex)
     {
       sysex._tao_print_exception ("System Exception");
       return -1;
     }
-  catch (CORBA::UserException const& userex)
+  catch (CORBA::UserException const &userex)
     {
       userex._tao_print_exception ("User Exception");
       return -1;

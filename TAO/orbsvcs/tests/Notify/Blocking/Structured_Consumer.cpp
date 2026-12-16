@@ -30,7 +30,7 @@ public:
 int
 Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:e:t:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:e:t:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -127,11 +127,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     sig->go ();
 
-    ACE_DEBUG((LM_DEBUG, "\nConsumer waiting for events...\n"));
+    ACE_DEBUG ((LM_DEBUG, "\nConsumer waiting for events...\n"));
 
     client.ORB_run ();
 
-    ACE_DEBUG((LM_DEBUG, "Consumer done.\n"));
+    ACE_DEBUG ((LM_DEBUG, "Consumer done.\n"));
     consumer_1->disconnect();
 
     sig->done ();

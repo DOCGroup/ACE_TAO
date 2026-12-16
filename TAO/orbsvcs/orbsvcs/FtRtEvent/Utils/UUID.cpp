@@ -23,7 +23,7 @@ static union
 } node;
 
 int
-hex_to_byte (char  h)
+hex_to_byte (char h)
 {
   if (h >= '0' && h <= '9') return h - '0';
   if (h >= 'A' && h <= 'F') return h - 'A' + 10;
@@ -32,7 +32,7 @@ hex_to_byte (char  h)
 }
 
 int
-hexbyte_to_byte (char const  *hexbyte)
+hexbyte_to_byte (char const *hexbyte)
 {
   int hi = hex_to_byte(*hexbyte);
   if (hi == -1) return -1;
@@ -86,9 +86,7 @@ UUID::from_string (char const *string_rep)
 static char const *table = "0123456789abcdef";
 
 inline char *
-bytes_to_hex (unsigned char const *bytes,
-              char  *dest,
-              int   len)
+bytes_to_hex (unsigned char const *bytes, char *dest, int len)
 {
   for (int i = 0; i < len; ++i)
   {
@@ -103,7 +101,7 @@ bytes_to_hex (unsigned char const *bytes,
  * convert to a string representation
  */
 void
-UUID::to_string (char  *string_rep) const
+UUID::to_string (char *string_rep) const
 {
   for (int i = 0; i < 5; ++i)
   {
@@ -125,7 +123,7 @@ UUID::create (unsigned char *buffer)
   if (node.rand_node.rand1 == 0)
   {
     // initialize the node
-    if (ACE_OS::getmacaddress(std::addressof (node.mac_address)) == -1)
+    if (ACE_OS::getmacaddress (std::addressof (node.mac_address)) == -1)
     {
       node.rand_node.rand1 = ACE_OS::rand_r(&seed);
       node.rand_node.rand2 = (unsigned short) ACE_OS::rand_r(&seed);

@@ -24,7 +24,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-      static CORBA::TypeCode_ptr const tcs[]=
+      static CORBA::TypeCode_ptr const tcs[] =
       {
         CORBA::_tc_null,
         CORBA::_tc_void,
@@ -135,7 +135,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("TC");
       return 1;

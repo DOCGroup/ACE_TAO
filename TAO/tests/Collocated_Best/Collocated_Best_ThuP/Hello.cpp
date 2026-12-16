@@ -20,7 +20,7 @@ Hello::get_string ()
   // Use portable thread IDs
   ACE_Thread_ID self_ID;
   ACE_Thread_ID this_ID;
-  this_ID.id(this->thr_id_);
+  this_ID.id (this->thr_id_);
 
   if (self_ID == this_ID)
     {

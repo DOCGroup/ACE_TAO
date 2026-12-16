@@ -76,7 +76,7 @@ public:
       {
         this->orb_->run ();
       }
-    catch (CORBA::Exception const& ex)
+    catch (CORBA::Exception const & ex)
       {
         ex._tao_print_exception ("Exception caught in OrbThread:");
         return -1;
@@ -185,7 +185,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Exception caught in server main ():");
       return -1;

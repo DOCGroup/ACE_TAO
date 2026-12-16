@@ -22,7 +22,7 @@ TAO_ECG_Simple_Address_Server::init (char const *mcast_addr)
 
 void
 TAO_ECG_Simple_Address_Server::get_addr (
-    RtecEventComm::EventHeader const& /*header*/,
+    RtecEventComm::EventHeader const &/*header*/,
     RtecUDPAdmin::UDP_Addr_out addr)
 {
 #if defined (ACE_HAS_IPV6)
@@ -36,8 +36,7 @@ TAO_ECG_Simple_Address_Server::get_addr (
 }
 
 void
-TAO_ECG_Simple_Address_Server::get_address (RtecEventComm::EventHeader const& ,
-                                            RtecUDPAdmin::UDP_Address_out addr)
+TAO_ECG_Simple_Address_Server::get_address (RtecEventComm::EventHeader const &, RtecUDPAdmin::UDP_Address_out addr)
 {
 #if defined (ACE_HAS_IPV6)
   if (this->addr_.get_type() == PF_INET6)

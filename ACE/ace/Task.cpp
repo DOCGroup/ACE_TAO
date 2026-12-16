@@ -114,7 +114,7 @@ ACE_Task_Base::activate (long flags,
                          void *stack[],
                          size_t stack_size[],
                          ACE_thread_t thread_ids[],
-                         char const* thr_name[])
+                         char const *thr_name[])
 {
   ACE_TRACE ("ACE_Task_Base::activate");
 
@@ -145,9 +145,9 @@ ACE_Task_Base::activate (long flags,
   // Thread_Manager.
   if (this->thr_mgr_ == nullptr)
 # if defined (ACE_THREAD_MANAGER_LACKS_STATICS)
-    this->thr_mgr_ = ACE_THREAD_MANAGER_SINGLETON::instance ();
+      this->thr_mgr_ = ACE_THREAD_MANAGER_SINGLETON::instance ();
 # else /* ! ACE_THREAD_MANAGER_LACKS_STATICS */
-    this->thr_mgr_ = ACE_Thread_Manager::instance ();
+      this->thr_mgr_ = ACE_Thread_Manager::instance ();
 # endif /* ACE_THREAD_MANAGER_LACKS_STATICS */
 
   int grp_spawned = -1;

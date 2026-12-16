@@ -10,7 +10,7 @@ Supplier::Supplier ()
 int
 Supplier::parse_args (int argc, ACE_TCHAR *argv [])
 {
-  ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("n:c:"));
+  ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("n:c:"));
   int opt;
 
   while ((opt = get_opt ()) != EOF)
@@ -83,7 +83,7 @@ Supplier::disconnect ()
 }
 
 void
-Supplier::send_event (CORBA::Any const & data)
+Supplier::send_event (CORBA::Any const &data)
 {
   this->consumer_proxy_->push (data);
 }
@@ -131,14 +131,14 @@ Supplier::run ()
 
       this->close ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception in CosEC_Multiple::run\n");
     }
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   Supplier supp;
 

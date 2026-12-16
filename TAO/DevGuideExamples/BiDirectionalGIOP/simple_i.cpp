@@ -36,7 +36,7 @@ void Simple_i::shutdown ()
 }
 
 int
-Simple_i::call_client()
+Simple_i::call_client ()
 {
   if (ready_for_callback_) {
     ready_for_callback_ = 0;

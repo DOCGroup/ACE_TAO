@@ -37,7 +37,7 @@ TAO_EC_Thread_Flags::~TAO_EC_Thread_Flags ()
 }
 
 void
-TAO_EC_Thread_Flags::parse_symbols (char const* syms)
+TAO_EC_Thread_Flags::parse_symbols (char const *syms)
 {
   // PRE: we assume nothing other than that syms is valid
   // POST:

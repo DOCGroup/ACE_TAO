@@ -20,7 +20,7 @@ Hello::get_string ()
   ACE_Thread_ID self_ID;
   // Thread ID from Server
   ACE_Thread_ID this_ID;
-  this_ID.id(this->thr_id_);
+  this_ID.id (this->thr_id_);
 
   // Servant Thread ID same as Thread ID server, so a remote call,
   // in case of a collocation the servant runs in calling thread (Client)
@@ -53,10 +53,10 @@ Hello::get_string ()
   else
     {
       if (this->orb_->orb_core ()->optimize_collocation_objects () &&
-            this->orb_->orb_core ()->use_global_collocation ())
+          this->orb_->orb_core ()->use_global_collocation ())
         {
           ACE_ERROR ((LM_ERROR,
-               "(%P|%t) ERROR: An unexpected collocated call has been made \n"));
+                      "(%P|%t) ERROR: An unexpected collocated call has been made \n"));
         }
     }
   return CORBA::string_dup ("Hello there!");

@@ -42,7 +42,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -56,7 +56,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->string_to_object(ior);
 
       Test::Sleep_Service_var sleep_service =
-        Test::Sleep_Service::_narrow(tmp.in ());
+        Test::Sleep_Service::_narrow (tmp.in ());
 
       if (CORBA::is_nil (sleep_service.in ()))
         {
@@ -106,8 +106,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // No more than 5 % of the calls are allowed to have a too big
       // difference
-      if (task0.too_big_difference_calls () > iterations/20
-          || task1.too_big_difference_calls () > iterations/20)
+      if (task0.too_big_difference_calls () > iterations / 20
+          || task1.too_big_difference_calls () > iterations / 20)
         {
           //FUZZ: disable check_for_lack_ACE_OS
           ACE_DEBUG ((LM_DEBUG,
@@ -117,8 +117,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       task1.too_big_difference_calls ()));
           //FUZZ: enable check_for_lack_ACE_OS
         }
-      else  if (task0.too_big_difference_calls () != 0
-                || task1.too_big_difference_calls () != 0)
+      else if (task0.too_big_difference_calls () != 0
+               || task1.too_big_difference_calls () != 0)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Warning: some calls (task0: %d, task1: %d) "

@@ -6,7 +6,7 @@
 #include "ace/SString.h"
 #include "ace/Get_Opt.h"
 
-ACE_TCHAR const *ior_output_file = ACE_TEXT ("server.ior");
+ACE_TCHAR const* ior_output_file = ACE_TEXT ("server.ior");
 int nr_threads = 1;
 
 int
