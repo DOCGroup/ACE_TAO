@@ -54,7 +54,7 @@ public:
   CORBA::Policy_ptr get_policy (CORBA::PolicyType policy);
 
 protected:
-  TAO_Policy_Set impl_;
+  TAO_Policy_Set impl_ {TAO_POLICY_POA_SCOPE};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

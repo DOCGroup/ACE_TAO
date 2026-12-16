@@ -23,7 +23,7 @@ TAO_POAManager_Factory::~TAO_POAManager_Factory ()
 TAO_POAManager_Factory::create_POAManager (char const *id, const ::CORBA::PolicyList & policies)
 {
   // Validate the policy.
-  TAO_POA_Policy_Set tao_policies (TAO_POA_Policy_Set (this->object_adapter_.default_poa_policies ()));
+  TAO_POA_Policy_Set tao_policies (this->object_adapter_.default_poa_policies ());
 
   // Merge policies from the ORB level.
   this->object_adapter_.validator ().merge_policies (tao_policies.policies ());

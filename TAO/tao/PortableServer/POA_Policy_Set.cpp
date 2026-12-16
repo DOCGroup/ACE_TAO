@@ -11,15 +11,9 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_POA_Policy_Set::TAO_POA_Policy_Set ()
-  : impl_ (TAO_POLICY_POA_SCOPE)
-{
-}
+TAO_POA_Policy_Set::TAO_POA_Policy_Set () = default;
 
-TAO_POA_Policy_Set::TAO_POA_Policy_Set (TAO_POA_Policy_Set const &rhs)
-  : impl_ (rhs.impl_)
-{
-}
+TAO_POA_Policy_Set::TAO_POA_Policy_Set (TAO_POA_Policy_Set const &) = default;
 
 void
 TAO_POA_Policy_Set::add_client_exposed_fixed_policies (
