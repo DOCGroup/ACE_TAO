@@ -791,25 +791,16 @@ TAO_IIOP_Profile::decode_endpoints ()
       // Extract endpoints sequence.
       TAO::IIOPEndpointSequence endpoints;
 
-      if (!(in_cdr >> endpoints))
+      if (!(in_cdr >> endpoints) || endpoints.length () == 0)
         {
           return -1;
         }
 
-      // Get the priority of the first endpoint (head of the list.
-      // It's other data is extracted as part of the standard profile
-      // decoding.
+      // The profile body supplies the primary address. Its priority is in the first entry.
       this->endpoint_.priority (endpoints[0].priority);
 
-      // Use information extracted from the tagged component to
-      // populate the profile.  Skip the first endpoint, since it is
-      // always extracted through standard profile body.  Also, begin
-      // from the end of the sequence to preserve endpoint order,
-      // since <add_endpoint> method reverses the order of endpoints
-      // in the list.
-      for (CORBA::ULong i = endpoints.length () - 1;
-           i > 0;
-           --i)
+      // add_endpoint appends, so visit the remaining entries in wire order.
+      for (CORBA::ULong i = 1; i < endpoints.length (); ++i)
         {
           std::unique_ptr<TAO_IIOP_Endpoint> endpoint {
             new (std::nothrow) TAO_IIOP_Endpoint (endpoints[i].host,

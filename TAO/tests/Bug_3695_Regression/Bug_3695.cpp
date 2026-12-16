@@ -27,6 +27,21 @@ struct IIOP_Profile_Deleter
 };
 
 static bool
+round_trip (TAO_IIOP_Profile const &source, TAO_IIOP_Profile &destination)
+{
+  TAO_OutputCDR stream;
+  source.encode (stream);
+  TAO_InputCDR input (stream);
+  CORBA::Boolean byte_order {};
+  if (!input.skip_ulong () || !input.skip_ulong () || !input.read_boolean (byte_order))
+    {
+      return false;
+    }
+  input.reset_byte_order (byte_order);
+  return destination.decode (input) == 1;
+}
+
+static bool
 test_rt_endpoints (TAO_IIOP_Profile &profile)
 {
 #if defined (ACE_HAS_IPV6)
@@ -121,25 +136,23 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // 2. Marshal and demarshal it
 
-  TAO_OutputCDR stream {};
-  test_profile->encode (stream);
-  TAO_InputCDR in_stream {stream};
-  in_stream.skip_ulong (); // tag
-  in_stream.skip_ulong (); // length
-  in_stream.skip_octet (); // byte order
   std::unique_ptr<TAO_IIOP_Profile, IIOP_Profile_Deleter> const test_profile2 {
     new TAO_IIOP_Profile (orb_core)};
-  test_profile2->decode (in_stream);
-
-  // 3. The result of demarshalling should be equivalent to the original
-
-  if (!test_profile->is_equivalent (test_profile2.get ()))
+  if (!round_trip (*test_profile, *test_profile2) || !test_profile->is_equivalent (test_profile2.get ()))
     {
       return 1;
     }
+
+  test_profile->tagged_components ().remove_component (IOP::TAG_ALTERNATE_IIOP_ADDRESS);
   if (!test_rt_endpoints (*test_profile))
     {
       ACE_ERROR_RETURN ((LM_ERROR, "Incorrect RT IIOP endpoint sequence\n"), 1);
+    }
+  std::unique_ptr<TAO_IIOP_Profile, IIOP_Profile_Deleter> const decoded {new TAO_IIOP_Profile (orb_core)};
+  if (!round_trip (*test_profile, *decoded) || decoded->endpoint_count () != 3 ||
+      decoded->endpoint ()->next ()->priority () != 1 || decoded->endpoint ()->next ()->next ()->priority () != 2)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "RT IIOP endpoint order changed during decoding\n"), 1);
     }
   return 0;
 }
