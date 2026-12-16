@@ -293,11 +293,11 @@ ACE_String_Base<ACE_CHAR_T>::clear (bool release)
     if (this->buf_len_ != 0 && this->release_)
       this->allocator_->free (this->rep_);
 
-      this->rep_ = &ACE_String_Base<ACE_CHAR_T>::NULL_String_;
-      this->len_ = 0;
-      this->buf_len_ = 0;
-      this->release_ = false;
-    }
+    this->rep_ = &ACE_String_Base<ACE_CHAR_T>::NULL_String_;
+    this->len_ = 0;
+    this->buf_len_ = 0;
+    this->release_ = false;
+  }
   else
     {
       this->fast_clear ();

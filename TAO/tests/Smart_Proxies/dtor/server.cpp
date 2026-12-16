@@ -112,19 +112,19 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     else
       ACE_ERROR_RETURN ((LM_ERROR,"ior file name is null\n"),1);
 
-      orb->run ();
+    orb->run ();
 
-      ACE_DEBUG ((LM_DEBUG, "event loop finished\n"));
+    ACE_DEBUG ((LM_DEBUG, "event loop finished\n"));
 
-      root_poa->destroy (true, true);
+    root_poa->destroy (true, true);
 
-      orb->destroy ();
-    }
+    orb->destroy ();
+  }
   catch (CORBA::Exception const &ex)
-    {
-      ex._tao_print_exception ("Exception in setting up server");
-      return 1;
-    }
+  {
+    ex._tao_print_exception ("Exception in setting up server");
+    return 1;
+  }
 
   return 0;
 }

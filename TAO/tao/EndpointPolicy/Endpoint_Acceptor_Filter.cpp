@@ -137,8 +137,8 @@ TAO_Endpoint_Acceptor_Filter::fill_profile (TAO::ObjectKey const& object_key,
                   ACE_TEXT("(%P|%t) EndpointPolicy filter ")
                   ACE_TEXT("eliminated all profiles\n")));
 
-      return -1;
-    }
+    return -1;
+  }
 
   if (TAO_debug_level > 2)
     TAOLIB_DEBUG ((LM_DEBUG,

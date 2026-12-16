@@ -127,8 +127,8 @@ ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::insert (ACE_TCHAR const *prev_name,
         if (next_mod == nullptr)
           return -1;
 
-          mod->link (next_mod);
-          prev_mod->link (mod);
+        mod->link (next_mod);
+        prev_mod->link (mod);
 
         if (mod->reader ()->open (mod->arg ()) == -1)
           return -1;
