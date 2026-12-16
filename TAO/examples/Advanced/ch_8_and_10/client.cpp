@@ -84,9 +84,13 @@ operator<<(std::ostream & os, CORBA::Exception const & e)
     CORBA::TypeCode_var tc = tmp.type();
     char const * p = tc->name();
     if (*p != '\0')
+      {
         os << p;
+      }
     else
+      {
         os << tc->id();
+      }
     return os;
 }
 #endif
@@ -169,7 +173,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ULong len = list->length();
         std::cout << "Controller has " << len << " device";
         if (len != 1)
+        {
           std::cout << "s";
+        }
         std::cout << "." << std::endl;
 
         // If there are no devices at all, we are finished.

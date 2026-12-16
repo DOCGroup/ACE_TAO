@@ -46,7 +46,9 @@ RTCP_Channel_In::updateStatistics(RTP_Packet* dataPkt)
 
   // determine if the source has been declared valid
   if (update_seq(dataPkt->sn ()) == 0)
+  {
     return;
+  }
 
   // Set initial values if this is the first data packet.
   if (this->first_data_packet_)
@@ -98,7 +100,9 @@ RTCP_Channel_In::updateStatistics(RTP_Packet* dataPkt)
   d = transit - this->transit_;
   this->transit_ = transit;
   if (d < 0)
+  {
     d = -d;
+  }
 
   // Calculate the inter-arrival jitter.
   this->jitter_ += (1./16.)*((double)d - this->jitter_);
@@ -227,7 +231,9 @@ RTCP_Channel_In::recv_rtp_packet(ACE_Message_Block *mb,
 
   // make sure the packet is valid
   if (data_packet.is_valid ())
-    this->updateStatistics(std::addressof (data_packet));
+    {
+      this->updateStatistics(std::addressof (data_packet));
+    }
   else
     ORBSVCS_DEBUG ((LM_DEBUG,
                 "RTCP_Channel_In::recvDataPacket - invalid RTP packet\n"));
@@ -280,9 +286,13 @@ RTCP_Channel_In::getRRBlock()
   lost_interval = expected_interval - received_interval;
 
   if ((expected_interval == 0) || (lost_interval <= 0))
-    local_block_ptr->fraction_ = 0;
+    {
+      local_block_ptr->fraction_ = 0;
+    }
   else
-    local_block_ptr->fraction_ = (lost_interval << 8) / expected_interval;
+    {
+      local_block_ptr->fraction_ = (lost_interval << 8) / expected_interval;
+    }
 
 
   local_block_ptr->last_seq_ = extended_max;

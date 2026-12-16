@@ -29,7 +29,9 @@ SimpleAddressServer::get_addr (RtecEventComm::EventHeader const &,
                                RtecUDPAdmin::UDP_Addr & address)
 {
   if (this->address_._d() == RtecUDPAdmin::Rtec_inet6)
-    throw CORBA::DATA_CONVERSION(0, CORBA::COMPLETED_YES);
+    {
+      throw CORBA::DATA_CONVERSION(0, CORBA::COMPLETED_YES);
+    }
   address = this->address_.v4_addr();
 }
 

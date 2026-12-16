@@ -18,7 +18,9 @@ ACE_Future_Set<T>::ACE_Future_Set (ACE_Message_Queue<ACE_SYNCH> *new_queue)
   : delete_queue_ (false)
 {
   if (new_queue)
-    this->future_notification_queue_ = new_queue;
+    {
+      this->future_notification_queue_ = new_queue;
+    }
   else
     {
       ACE_NEW (this->future_notification_queue_,
@@ -97,7 +99,9 @@ ACE_Future_Set<T>::next_readable (ACE_Future<T> &future,
                                   ACE_Time_Value *tv)
 {
   if (this->is_empty ())
-    return 0;
+    {
+      return 0;
+    }
 
   ACE_Message_Block *mb {};
   FUTURE_REP *future_rep {};
@@ -112,7 +116,9 @@ ACE_Future_Set<T>::next_readable (ACE_Future<T> &future,
       mb->release ();
     }
   else
-    return 0;
+    {
+      return 0;
+    }
 
   // Remove the hash map entry with the specified future rep from our map.
   FUTURE_HOLDER *future_holder {};

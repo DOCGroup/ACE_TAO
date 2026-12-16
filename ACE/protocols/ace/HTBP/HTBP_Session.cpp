@@ -38,7 +38,9 @@ int
 ACE::HTBP::Session::remove_session (ACE::HTBP::Session *s)
 {
   if (session_map_.current_size() > 0)
+  {
     return session_map_.unbind(s->session_id());
+  }
   return 0;
 }
 
@@ -135,7 +137,9 @@ ACE::HTBP::Session::operator= (const ACE::HTBP::Session &)
 ACE::HTBP::Session::~Session ()
 {
   if (destroy_proxy_addr_)
+  {
     delete proxy_addr_;
+  }
 
   delete this->inbound_;
   delete this->outbound_;
@@ -145,9 +149,13 @@ int
 ACE::HTBP::Session::close ()
 {
   if (this->inbound_)
+  {
     this->inbound_->close();
+  }
   if (this->outbound_)
+  {
     this->outbound_->close();
+  }
   this->closed_ = true;
   return ACE::HTBP::Session::remove_session (this);
 }
@@ -156,7 +164,9 @@ ACE::HTBP::Channel *
 ACE::HTBP::Session::outbound () const
 {
   if (!this->closed_ && this->proxy_addr_)
+  {
     this->reconnect();
+  }
   if ( this->outbound_ == nullptr)
     return 0;
   ACE::HTBP::Channel::State s =this->outbound_->state();
@@ -192,7 +202,9 @@ ACE::HTBP::Session::reconnect_i (ACE::HTBP::Channel *s) const
     }
   s->register_notifier(this->reactor_);
   if (s == this->inbound_)
+  {
     s->send_ack();
+  }
 }
 
 ACE_Event_Handler *
@@ -211,9 +223,13 @@ void
 ACE::HTBP::Session::detach (ACE::HTBP::Channel *ch)
 {
   if (this->inbound_ == ch)
-    this->inbound_ = nullptr;
+    {
+      this->inbound_ = nullptr;
+    }
   else if (this->outbound_ == ch)
-    this->outbound_ = nullptr;
+    {
+      this->outbound_ = nullptr;
+    }
   else
     ACE_ERROR ((LM_ERROR,
                 ACE_TEXT("ACE::HTBP::Session::detach ")
@@ -255,7 +271,9 @@ ACE::HTBP::Session::flush_outbound_queue ()
           msg = msg->next();
         }
       if (this->outbound_->state() ==  ACE::HTBP::Channel::Wait_For_Ack)
+      {
         this->outbound_->recv_ack();
+      }
       result = this->outbound_->sendv (iov,this->outbound_queue_.message_count(),nullptr);
       while (this->outbound_queue_.message_count ())
         {

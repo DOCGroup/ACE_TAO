@@ -86,7 +86,9 @@ TAO_AV_SCTP_SEQ_Transport::send (ACE_Message_Block const *mblk, ACE_Time_Value *
                                                    iovcnt);
                                                    //&timeout);
               if (n < 1)
-                return n;
+                {
+                  return n;
+                }
 
               nbytes += n;
               iovcnt = 0;
@@ -100,7 +102,9 @@ TAO_AV_SCTP_SEQ_Transport::send (ACE_Message_Block const *mblk, ACE_Time_Value *
       n = this->handler_->peer ().sendv_n ((iovec const *) iov,
                                            iovcnt);
       if (n < 1)
-        return n;
+        {
+          return n;
+        }
 
       nbytes += n;
     }
@@ -205,7 +209,9 @@ TAO_AV_SCTP_SEQ_Base_Acceptor::make_svc_handler (TAO_AV_SCTP_SEQ_Flow_Handler *&
 {
   int const result = this->acceptor_->make_svc_handler (handler);
   if (result < 0)
-    return result;
+    {
+      return result;
+    }
   handler->reactor (this->reactor_);
   this->entry_->handler (handler);
 
@@ -261,9 +267,13 @@ TAO_AV_SCTP_SEQ_Acceptor::open (TAO_Base_StreamEndPoint *endpoint,
   this->entry_ = entry;
 
   if (flow_comp == TAO_AV_Core::TAO_AV_CONTROL)
-    this->flowname_ = TAO_AV_Core::get_control_flowname (entry->flowname ());
+    {
+      this->flowname_ = TAO_AV_Core::get_control_flowname (entry->flowname ());
+    }
   else
-  this->flowname_ = entry->flowname ();
+    {
+      this->flowname_ = entry->flowname ();
+    }
 
   ACE_Addr *address = entry->address ();
 
@@ -305,9 +315,13 @@ TAO_AV_SCTP_SEQ_Acceptor::open_default (TAO_Base_StreamEndPoint *endpoint,
   this->endpoint_ = endpoint;
   this->entry_ = entry;
   if (flow_comp == TAO_AV_Core::TAO_AV_CONTROL)
-    this->flowname_ = TAO_AV_Core::get_control_flowname (entry->flowname());
+    {
+      this->flowname_ = TAO_AV_Core::get_control_flowname (entry->flowname());
+    }
   else
-  this->flowname_ = entry->flowname ();
+    {
+      this->flowname_ = entry->flowname ();
+    }
 
   ACE_INET_Addr *address;
   ACE_NEW_RETURN (address,
@@ -368,7 +382,9 @@ TAO_AV_SCTP_SEQ_Base_Connector::make_svc_handler (TAO_AV_SCTP_SEQ_Flow_Handler *
   int result =
     this->connector_->make_svc_handler (sctp_handler);
   if (result < 0)
-    return result;
+    {
+      return result;
+    }
   sctp_handler->reactor (this->reactor_);
   return 0;
 }
@@ -448,9 +464,13 @@ TAO_AV_SCTP_SEQ_Connector::connect (TAO_FlowSpec_Entry *entry,
 {
   this->entry_ = entry;
   if (flow_comp == TAO_AV_Core::TAO_AV_CONTROL)
-    this->flowname_ = TAO_AV_Core::get_control_flowname (entry->flowname ());
+    {
+      this->flowname_ = TAO_AV_Core::get_control_flowname (entry->flowname ());
+    }
   else
-    this->flowname_ = entry->flowname ();
+    {
+      this->flowname_ = entry->flowname ();
+    }
   ACE_Addr *remote_addr = entry->address ();
   ACE_INET_Addr *inet_addr = dynamic_cast<ACE_INET_Addr *> (remote_addr);
   TAO_AV_SCTP_SEQ_Flow_Handler *handler {};
@@ -566,7 +586,9 @@ int
 TAO_AV_SCTP_SEQ_Factory::match_protocol (char const *protocol_string)
 {
   if (ACE_OS::strcasecmp (protocol_string,"SCTP_SEQ") == 0)
-    return 1;
+    {
+      return 1;
+    }
   return 0;
 }
 
@@ -775,7 +797,9 @@ TAO_AV_SCTP_SEQ_Flow_Handler::open (void * /*arg*/)
   ACE_INET_Addr addr;
 
   if (this->peer ().get_remote_addr (addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   char server[MAXHOSTNAMELEN + 16];
 
@@ -833,7 +857,9 @@ int
 TAO_AV_SCTP_SEQ_Flow_Factory::match_protocol (char const *flow_string)
 {
   if (ACE_OS::strcasecmp (flow_string,"SCTP_SEQ") == 0)
-    return 1;
+    {
+      return 1;
+    }
   return 0;
 }
 

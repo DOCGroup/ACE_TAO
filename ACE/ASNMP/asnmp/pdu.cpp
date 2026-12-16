@@ -90,7 +90,9 @@ Pdu::~Pdu()
 Pdu& Pdu::operator=( Pdu const &pdu)
 {
    if (this == std::addressof (pdu))
+   {
      return *this;
+   }
 
    int z;   // looping variable
 
@@ -130,7 +132,9 @@ Pdu& Pdu::operator+=( Vb &vb)
 {
   // do we have room?
   if ( vb_count_ + 1 > MAX_VBS)
+  {
     return *this;
+  }
 
   // add the new one
   validity_ = 0;
@@ -235,7 +239,9 @@ int Pdu::get_vb( Vb &vb, const int index) const
 {
    // can't have an index less than 0
    if ( index < 0)
+   {
      return 0;
+   }
 
    // can't ask for something not there
    if ( index > (vb_count_ - 1))
@@ -252,7 +258,9 @@ int Pdu::set_vb( Vb &vb, const int index)
 {
    // can't set a vb at index less than 0
    if ( index < 0)
+   {
      return 0;
+   }
 
    // can't ask for something not there
    if ( index > (vb_count_ - 1))
@@ -380,7 +388,9 @@ int Pdu::trim(const int p)
 
    // verify that lp is legal
    if ( lp < 0 || lp > vb_count_)
+   {
      return 0;
+   }
 
    while ( lp != 0)   {
      if ( vb_count_ > 0) {

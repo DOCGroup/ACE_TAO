@@ -70,7 +70,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                          "POAManagerFactoryTest");
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       // Obtain the RootPOA.
       CORBA::Object_var obj =
@@ -94,7 +96,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("%s\n"),
                     (pretest == fail) ? ACE_TEXT ("passed") : ACE_TEXT ("failed")));
       if (CORBA::is_nil(poa_manager_factory.in()))
+      {
         return 1;
+      }
 
       CORBA::PolicyList policies (0);
       policies.length (0);
@@ -114,7 +118,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("%s\n"),
                     (pretest == fail) ? ACE_TEXT ("passed") : ACE_TEXT ("failed")));
       if (CORBA::is_nil(poa_manager_1.in()))
+      {
         return 1;
+      }
 
       // Creating a POAManager with an exiting POAManager name raises exception.
       if (verbose)
@@ -139,7 +145,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                     (pretest == fail) ? ACE_TEXT ("passed") : ACE_TEXT ("failed")));
 
       if (! got_expected_exception)
+      {
         return 1;
+      }
 
       {
         if (verbose)
@@ -162,7 +170,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       (pretest == fail) ? ACE_TEXT ("passed") : ACE_TEXT ("failed")));
 
         if (CORBA::is_nil(poa_manager_2.in()))
+        {
           return 1;
+        }
 
         CORBA::String_var poa_manager_2_name
           = poa_manager_2->get_id ();
@@ -172,7 +182,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       poa_manager_2_name.in()));
 
         if (std::strlen(poa_manager_2_name.in()) == 0)
+        {
           return 1;
+        }
 
         if (verbose)
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT("List POAManagers: ")));

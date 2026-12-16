@@ -445,13 +445,17 @@ int Sender::open (ACE_TCHAR const *host, u_short port)
 
   // Start an asynchronous transmit file
   if ( this->initiate_write_stream () == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   if ( duplex != 0 )
     {
       // Start an asynchronous read file
       if (this->initiate_read_stream () == -1)
-        return -1;
+        {
+          return -1;
+        }
     }
 
   return 0;
@@ -645,7 +649,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_UNUSED_ARG (initial_read_size);
 
   if (parse_args (argc, argv) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO)
 

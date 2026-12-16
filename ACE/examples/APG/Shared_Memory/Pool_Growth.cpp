@@ -66,7 +66,9 @@ QUEUE* squeue(ALLOCATOR* shmem_allocator)
 
   // If allocation failed ...
   if (queue == nullptr)
-    return nullptr;
+    {
+      return nullptr;
+    }
 
   new (queue) QUEUE (shmem_allocator);
 
@@ -100,7 +102,9 @@ int processRecord (ALLOCATOR *shmem_allocator)
     }
 
   if (queue->is_empty ())  // Check for anything to process.
-    return 0;
+    {
+      return 0;
+    }
 
   Record record;
   if (queue->dequeue_head (record, shmem_allocator) == -1)
@@ -115,7 +119,9 @@ int processRecord (ALLOCATOR *shmem_allocator)
               ACE_TEXT ("|Record id1:%d|Record id2:%d\n"),
               record.name (), record.id1 (), record.id2 ()));
   if (record.id1 () == -1)
-    queue->enqueue_tail (record, shmem_allocator);
+    {
+      queue->enqueue_tail (record, shmem_allocator);
+    }
   return record.id1 ();
 }
 // Listing 4
@@ -128,12 +134,16 @@ int handle_remap (EXCEPTION_POINTERS *ep)
 
   DWORD ecode = ep->ExceptionRecord->ExceptionCode;
   if (ecode != EXCEPTION_ACCESS_VIOLATION)
-    return EXCEPTION_CONTINUE_SEARCH;
+    {
+      return EXCEPTION_CONTINUE_SEARCH;
+    }
 
   void *addr =
     (void *) ep->ExceptionRecord->ExceptionInformation[1];
   if (g_shmem_allocator->alloc().memory_pool().remap (addr) == -1)
-    return EXCEPTION_CONTINUE_SEARCH;
+    {
+      return EXCEPTION_CONTINUE_SEARCH;
+    }
 #if __X86__
   // This is 80x86-specific.
   ep->ContextRecord->Edi = (DWORD) addr;

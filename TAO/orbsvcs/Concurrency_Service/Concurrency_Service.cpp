@@ -149,7 +149,9 @@ Concurrency_Service::init_naming_service ()
   int result = this->naming_client_.init (orb.in ());
 
   if (result == -1)
+  {
     return result;
+  }
   lockset_factory_ =
     this->my_concurrency_server_.GetLockSetFactory ()->_this ();
 
@@ -203,7 +205,9 @@ ACE_TMAIN (int argc, ACE_TCHAR ** argv)
       int const r = concurrency_service.init (argc, argv);
 
       if (r == -1)
+      {
         return 1;
+      }
 
       concurrency_service.run ();
     }

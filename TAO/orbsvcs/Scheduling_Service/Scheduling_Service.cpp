@@ -46,7 +46,9 @@ TAO_Scheduling_Service::init (int argc, ACE_TCHAR * argv[])
 
       result = this->parse_args (command_line.get_argc (), command_line.get_TCHAR_argv ());
       if (result < 0)
+      {
         return result;
+      }
 
       // Construct a scheduler implementation of the specified type.
       switch (this->scheduler_type_)

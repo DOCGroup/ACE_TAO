@@ -404,10 +404,12 @@ ACE_OutputCDR::write_char_array (ACE_CDR::Char const *x,
                                  ACE_CDR::ULong length)
 {
   if (this->char_translator_ == nullptr)
-    return this->write_array (x,
-                              ACE_CDR::OCTET_SIZE,
-                              ACE_CDR::OCTET_ALIGN,
-                              length);
+    {
+      return this->write_array (x,
+                                ACE_CDR::OCTET_SIZE,
+                                ACE_CDR::OCTET_ALIGN,
+                                length);
+    }
   return this->char_translator_->write_char_array (*this, x, length);
 }
 
@@ -416,7 +418,9 @@ ACE_OutputCDR::write_wchar_array (ACE_CDR::WChar const* x,
                                   ACE_CDR::ULong length)
 {
   if (this->wchar_translator_)
-    return this->wchar_translator_->write_wchar_array (*this, x, length);
+    {
+      return this->wchar_translator_->write_wchar_array (*this, x, length);
+    }
 
   if (ACE_OutputCDR::wchar_maxbytes_ == 0)
     {
@@ -425,12 +429,14 @@ ACE_OutputCDR::write_wchar_array (ACE_CDR::WChar const* x,
     }
 
   if (ACE_OutputCDR::wchar_maxbytes_ == sizeof (ACE_CDR::WChar))
-    return this->write_array (x,
-                              sizeof (ACE_CDR::WChar),
-                              sizeof (ACE_CDR::WChar) == 2
-                              ? ACE_CDR::SHORT_ALIGN
-                              : ACE_CDR::LONG_ALIGN,
-                              length);
+    {
+      return this->write_array (x,
+                                sizeof (ACE_CDR::WChar),
+                                sizeof (ACE_CDR::WChar) == 2
+                                ? ACE_CDR::SHORT_ALIGN
+                                : ACE_CDR::LONG_ALIGN,
+                                length);
+    }
   return this->write_wchar_array_i (x,length);
 }
 
@@ -558,7 +564,9 @@ ACE_OutputCDR::adjust (size_t size,
                        char*& buf)
 {
   if (!this->current_is_writable_)
-    return this->grow_and_adjust (size, align, buf);
+    {
+      return this->grow_and_adjust (size, align, buf);
+    }
 
 #if !defined (ACE_LACKS_CDR_ALIGNMENT)
   size_t const offset =
@@ -657,9 +665,13 @@ ACE_INLINE int
 ACE_OutputCDR::byte_order () const
 {
   if (this->do_byte_swap ())
-    return !ACE_CDR_BYTE_ORDER;
+    {
+      return !ACE_CDR_BYTE_ORDER;
+    }
   else
-    return ACE_CDR_BYTE_ORDER;
+    {
+      return ACE_CDR_BYTE_ORDER;
+    }
 }
 
 ACE_INLINE void
@@ -834,7 +846,9 @@ ACE_InputCDR::read_fixed (ACE_CDR::Fixed &x)
   for (int i = 0; i < 16; ++i)
     {
       if (!this->read_1 (a + i))
-        return false;
+        {
+          return false;
+        }
       const unsigned low = a[i] & 0xf;
       if (low == ACE_CDR::Fixed::POSITIVE ||
           low == ACE_CDR::Fixed::NEGATIVE)
@@ -878,10 +892,12 @@ ACE_InputCDR::read_char_array (ACE_CDR::Char* x,
     }
 
   if (this->char_translator_ == nullptr)
-    return this->read_array (x,
-                             ACE_CDR::OCTET_SIZE,
-                             ACE_CDR::OCTET_ALIGN,
-                             length);
+    {
+      return this->read_array (x,
+                               ACE_CDR::OCTET_SIZE,
+                               ACE_CDR::OCTET_ALIGN,
+                               length);
+    }
   return this->char_translator_->read_char_array (*this, x, length);
 }
 
@@ -898,9 +914,13 @@ ACE_InputCDR::read_wchar_array (ACE_CDR::WChar* x,
     }
 
   if (this->wchar_translator_ != nullptr)
-    return this->wchar_translator_->read_wchar_array (*this, x, length);
+    {
+      return this->wchar_translator_->read_wchar_array (*this, x, length);
+    }
   if (ACE_OutputCDR::wchar_maxbytes_ != sizeof (ACE_CDR::WChar))
-    return this->read_wchar_array_i (x, length);
+    {
+      return this->read_wchar_array_i (x, length);
+    }
   return this->read_array (x,
                            sizeof (ACE_CDR::WChar),
                            sizeof (ACE_CDR::WChar) == 2
@@ -1196,10 +1216,14 @@ ACE_InputCDR::skip_fixed ()
     {
       ACE_CDR::Octet x;
       if (!this->read_1 (&x))
-        return false;
+        {
+          return false;
+        }
       const unsigned low = x & 0xf;
       if (low == 0xc || low == 0xd)
-        return true;
+        {
+          return true;
+        }
     }
   return false;
 }

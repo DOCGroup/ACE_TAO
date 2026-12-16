@@ -161,7 +161,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           for (CORBA::ULong k = 0; k != peer_count; ++k)
             {
               if (k == j)
+              {
                 continue;
+              }
               other_sessions[count++] =
                 Test::Session::_duplicate (session_list[k]);
             }

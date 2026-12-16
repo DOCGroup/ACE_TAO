@@ -549,9 +549,13 @@ ACE_ATM_QoS::construct_options (ACE_HANDLE fd,
       bearer->clipping_susceptibility = T_ATM_NULL;
 
       if (ACE_BIT_ENABLED (flags, OPT_FLAGS_PMP))
-        bearer->connection_configuration = T_ATM_1_TO_MANY;
+        {
+          bearer->connection_configuration = T_ATM_1_TO_MANY;
+        }
       else
-        bearer->connection_configuration = T_ATM_1_TO_1;
+        {
+          bearer->connection_configuration = T_ATM_1_TO_1;
+        }
 
       popt = T_OPT_NEXTHDR (buf, info.options, popt);
 

@@ -32,7 +32,9 @@ int
 verify_data (Foo::Bar *original, Foo::Bar const *extracted)
 {
   if (!original || !extracted)
+  {
     return -1;
+  }
 
   ACE_DEBUG ((LM_DEBUG,
               "Original\n"

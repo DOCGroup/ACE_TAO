@@ -57,7 +57,9 @@ void
 TAO_Notify_EventChannelFactory::destroy ()
 {
   if (this->shutdown () == 1)
+  {
     return;
+  }
 
   TAO_Notify_Properties* properties = TAO_Notify_PROPERTIES::instance();
 
@@ -155,7 +157,9 @@ TAO_Notify_EventChannelFactory::shutdown ()
   this->stop_validator();
 
   if (TAO_Notify_Object::shutdown () == 1)
+  {
     return 1;
+  }
 
   this->ec_container().shutdown ();
 

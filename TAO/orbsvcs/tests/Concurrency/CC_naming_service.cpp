@@ -36,7 +36,9 @@ CC_naming_service::Init(CORBA::ORB_var orb)
 
   int success = init_naming_service ();
   if (success < 0)
+  {
     throw CORBA::INTERNAL ();
+  }
 }
 
 CC_naming_service::~CC_naming_service ()

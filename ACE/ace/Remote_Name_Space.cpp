@@ -14,11 +14,15 @@ ACE_Remote_Name_Space::open (ACE_TCHAR const *servername, u_short port)
 
   // Initialize Addr
   if (servaddr.set (port, servername) == -1)
+  {
     return -1;
+  }
 
   // Connect to Name Server process.
   if (this->ns_proxy_.open (servaddr) == -1)
+  {
     return -1;
+  }
 
   return 0;
 }

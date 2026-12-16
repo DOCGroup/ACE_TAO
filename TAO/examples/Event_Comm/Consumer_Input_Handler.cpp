@@ -44,8 +44,10 @@ Consumer_Input_Handler::close ()
           // Notifier's internal map.
 
           if (notifier != nullptr)
-            notifier->unsubscribe (receiver,
-                                   "");
+            {
+              notifier->unsubscribe (receiver,
+                                     "");
+            }
         }
       catch (CORBA::Exception const& ex)
         {
@@ -91,9 +93,13 @@ Consumer_Input_Handler::handle_input (ACE_HANDLE h)
     {
       // Null terminate the buffer, replacing the '\n' with '\0'.
       if (buf[n - 1] == '\n')
-        buf[n - 1] = '\0';
+        {
+          buf[n - 1] = '\0';
+        }
       else
-        buf[n] = '\0';
+        {
+          buf[n] = '\0';
+        }
       ACE_DEBUG ((LM_DEBUG,
                   "notifying for event %s\n",
                   buf));

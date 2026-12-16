@@ -30,7 +30,9 @@ Event_Handler::handle_input (ACE_HANDLE handle)
   ssize_t n = ACE_OS::read (handle, buf, sizeof buf);
 
   if (n == -1)
-    return -1;
+    {
+      return -1;
+    }
   else if (n == 0)
     ACE_ERROR_RETURN ((LM_DEBUG,
                        ACE_TEXT ("shutting down on EOF\n")),
@@ -40,7 +42,9 @@ Event_Handler::handle_input (ACE_HANDLE handle)
                        ACE_TEXT ("%p\n"), ACE_TEXT ("write failed")),
                        -1);
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 int

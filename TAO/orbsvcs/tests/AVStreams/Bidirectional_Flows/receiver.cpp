@@ -190,14 +190,18 @@ Receiver::init (int argc,
     this->reactive_strategy_.init (TAO_AV_CORE::instance ()->orb (),
                                    TAO_AV_CORE::instance ()->poa ());
   if (result != 0)
+  {
     return result;
+  }
 
   // Parse the command line arguments
   result =
     this->parse_args (argc,
                       argv);
   if (result != 0)
+  {
     return result;
+  }
 
   // Open file to read.
   this->input_file_ =
@@ -302,7 +306,9 @@ ACE_TMAIN (int argc,
       //        result = SENDER::instance ()->pace_data ();
 
       if (result != 0)
+      {
         return result;
+      }
 
       orb->run ();
 

@@ -74,7 +74,9 @@ Handler::Handler (ACE_Reactor &reactor)
                   ACE_Event_Handler::READ_MASK | ACE_Event_Handler::WRITE_MASK))
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("register")));
       else
+      {
         this->ok_ = true;
+      }
     }
 }
 
@@ -243,7 +245,9 @@ run_main (int, ACE_TCHAR *[])
   ACE_Reactor dev_poll_reactor (std::addressof (dev_poll_reactor_impl));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing Dev Poll Reactor\n")));
   if (!test_reactor_dispatch_order (dev_poll_reactor))
+  {
     ++result;
+  }
 
   ACE_END_TEST;
   return result;

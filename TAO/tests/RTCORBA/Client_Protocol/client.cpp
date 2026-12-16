@@ -59,7 +59,9 @@ check_for_nil (CORBA::Object_ptr obj, char const *msg)
                        msg),
                       -1);
   else
+  {
     return 0;
+  }
 }
 
 void
@@ -102,7 +104,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->resolve_initial_references ("RTORB");
       RTCORBA::RTORB_var rt_orb = RTCORBA::RTORB::_narrow (object.in ());
       if (check_for_nil (rt_orb.in (), "RTORB") == -1)
+      {
         return -1;
+      }
 
       // PolicyManager.
       object = orb->resolve_initial_references ("ORBPolicyManager");
@@ -110,7 +114,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::PolicyManager::_narrow (object.in ());
       if (check_for_nil (policy_manager.in (), "PolicyManager")
           == -1)
+      {
         return -1;
+      }
 
       // PolicyCurrent.
       object = orb->resolve_initial_references ("PolicyCurrent");
@@ -118,19 +124,25 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::PolicyCurrent::_narrow (object.in ());
       if (check_for_nil (policy_current.in (), "PolicyCurrent")
           == -1)
+      {
         return -1;
+      }
 
       // Test object 1 (ClientProtocolPolicy set on server).
       object = orb->string_to_object (ior1);
       Test_var server1 = Test::_narrow (object.in ());
       if (check_for_nil (server1.in (), "server1") == -1)
+      {
         return -1;
+      }
 
       // Test object 2 (no client-exposed ClientProtocolPolicy).
       object = orb->string_to_object (ior2);
       Test_var server2 = Test::_narrow (object.in ());
       if (check_for_nil (server2.in (), "server2") == -1)
+      {
         return -1;
+      }
 
       // Do testing.
 

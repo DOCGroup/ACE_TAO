@@ -273,7 +273,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         initiator_Server.init (argc, argv);
 
       if (retval == -1)
+      {
         return 1;
+      }
       else
         {
           initiator_Server.run ();

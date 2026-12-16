@@ -182,7 +182,9 @@ TAO_Codeset_Manager_i::process_service_context (TAO_ServerRequest &request)
   else
     {
       if (request.transport()->is_tcs_set())
+      {
         return;
+      }
       if (TAO_debug_level > 0)
         TAOLIB_DEBUG ((LM_DEBUG,
                     ACE_TEXT("TAO (%P|%t) - ")
@@ -341,12 +343,14 @@ TAO_Codeset_Manager_i::open(TAO_ORB_Core& core)
     ACE_Dynamic_Service<TAO_Codeset_Translator_Factory>::
     instance ("UTF8_Latin1_Factory");
   if (fact == nullptr)
-    ACE_Service_Config::process_directive
-      (ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE ("UTF8_Latin1_Factory",
-                                      "TAO_Codeset",
-                                      TAO_VERSION,
-                                      "_make_TAO_UTF8_Latin1_Factory",
-                                      ""));
+    {
+      ACE_Service_Config::process_directive
+        (ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE ("UTF8_Latin1_Factory",
+                                        "TAO_Codeset",
+                                        TAO_VERSION,
+                                        "_make_TAO_UTF8_Latin1_Factory",
+                                        ""));
+    }
   else
     {
       if (TAO_debug_level > 2)
@@ -359,12 +363,14 @@ TAO_Codeset_Manager_i::open(TAO_ORB_Core& core)
   fact = ACE_Dynamic_Service<TAO_Codeset_Translator_Factory>::
     instance ("UTF16_BOM_Factory");
   if (fact == nullptr)
-    ACE_Service_Config::process_directive
-      (ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE ("UTF16_BOM_Factory",
-                                      "TAO_Codeset",
-                                      TAO_VERSION,
-                                      "_make_TAO_UTF16_BOM_Factory",
-                                      ""));
+    {
+      ACE_Service_Config::process_directive
+        (ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE ("UTF16_BOM_Factory",
+                                        "TAO_Codeset",
+                                        TAO_VERSION,
+                                        "_make_TAO_UTF16_BOM_Factory",
+                                        ""));
+    }
   else
     {
       if (TAO_debug_level > 2)
@@ -476,7 +482,9 @@ TAO_Codeset_Translator_Base *
 TAO_Codeset_Manager_i::get_char_trans (CONV_FRAME::CodeSetId tcs)
 {
   if (this->codeset_info_.ForCharData.native_code_set == tcs)
+  {
     return nullptr;
+  }
   return this->get_translator_i (this->char_descriptor_,tcs);
 }
 
@@ -485,7 +493,9 @@ TAO_Codeset_Manager_i::get_wchar_trans (CONV_FRAME::CodeSetId tcs)
 {
   if (tcs == this->codeset_info_.ForWcharData.native_code_set &&
       tcs != ACE_CODESET_ID_ISO_UTF_16)
+  {
     return nullptr;
+  }
   return this->get_translator_i (this->wchar_descriptor_,tcs);
 }
 

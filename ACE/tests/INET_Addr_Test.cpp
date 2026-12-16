@@ -149,7 +149,9 @@ static bool test_multiple ()
     }
   while (ntp6.next ());
   if (count <= 1)
-    success = false;
+    {
+      success = false;
+    }
 #endif /* ACE_HAS_IPV6 */
 
   return success;
@@ -578,13 +580,19 @@ int run_main (int, ACE_TCHAR *[])
     }
 
   if (!test_tao_use ())
+  {
     status = 1;
+  }
 
   if (!test_multiple ())
+  {
     status = 1;
+  }
 
   if (!test_port_assignment ())
+  {
     status = 1;
+  }
 
   ACE_INET_Addr a1 (80, "127.0.0.1");
   ACE_INET_Addr a2 = a1;
@@ -596,7 +604,9 @@ int run_main (int, ACE_TCHAR *[])
     }
 
   if (!test_port_names ())
+  {
     status = 1;
+  }
 
   ACE_END_TEST;
 

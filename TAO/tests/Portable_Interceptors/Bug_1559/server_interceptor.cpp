@@ -31,11 +31,13 @@ void
 Echo_Server_Request_Interceptor::forward_reference (CORBA::Object_ptr forward_location)
 {
   if (CORBA::is_nil (forward_location))
-    throw CORBA::INV_OBJREF (
-      CORBA::SystemException::_tao_minor_code (
-        TAO::VMCID,
-        EINVAL),
-      CORBA::COMPLETED_NO);
+    {
+      throw CORBA::INV_OBJREF (
+        CORBA::SystemException::_tao_minor_code (
+          TAO::VMCID,
+          EINVAL),
+        CORBA::COMPLETED_NO);
+    }
   this->forward_location_ = CORBA::Object::_duplicate (forward_location);
 }
 
@@ -67,7 +69,9 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
   // meaning that the client hasn't added the service context yet.
   // Same goes for the shutdown call
   if (std::strcmp ("shutdown", operation.in ()) == 0)
+  {
     return;
+  }
 
   IOP::ServiceId id = ::service_id;
   IOP::ServiceContext_var sc =
@@ -243,5 +247,7 @@ Echo_Server_Request_Interceptor::send_other (
   CORBA::Object_var forward = ri->forward_reference ();
 
   if (CORBA::is_nil (forward.in ()))
+  {
     throw CORBA::INTERNAL ();
+  }
 }

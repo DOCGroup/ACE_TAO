@@ -159,7 +159,9 @@ int
 TAO_Notify_ProxyConsumer::shutdown ()
 {
   if (this->TAO_Notify_Object::shutdown () == 1)
+  {
     return 1;
+  }
 
 
   this->disconnect ();

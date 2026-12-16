@@ -40,7 +40,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
     for (int i = 1; i != argc; ++i) {
       if (ACE_OS::strlen (argv[i]) < 4)
+      {
         continue;
+      }
 
       CORBA::ULong type =
         ((int(argv[i][0]) << 24)

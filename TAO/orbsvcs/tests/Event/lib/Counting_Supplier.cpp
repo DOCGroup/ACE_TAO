@@ -109,7 +109,9 @@ void
 EC_Counting_Supplier::push (RtecEventComm::EventSet const&)
 {
   if (CORBA::is_nil (this->consumer_proxy_.in ()))
+  {
     return;
+  }
 
   RtecEventComm::EventSet event (1);
   event.length (1);

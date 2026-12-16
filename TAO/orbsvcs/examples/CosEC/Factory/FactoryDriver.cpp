@@ -48,7 +48,9 @@ FactoryDriver::start (int argc, ACE_TCHAR *argv [])
       orb_ = CORBA::ORB_init (argc, argv);
 
       if (this->parse_args (argc, argv) == -1)
+      {
         return -1;
+      }
 
       // Ref counted servants are on the heap..
       ACE_NEW_RETURN (factory_servant_,

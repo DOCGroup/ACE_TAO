@@ -11,7 +11,9 @@ int ConnectionAcceptHandler<ACE_PEER_STREAM_2>::open (void * acceptor)
   ACE_INET_Addr addr;
 
   if (this->peer ().get_remote_addr (addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   reactor_ = static_cast<ACE_Service_Object*> (acceptor)->reactor();
 
@@ -60,7 +62,9 @@ int ConnectionAcceptHandler<ACE_PEER_STREAM_2>::handle_input (ACE_HANDLE)
 {
   char buf[8];
   if (this->peer().recv(buf, sizeof(buf)))
-    return -1;
+    {
+      return -1;
+    }
   return 0;
 }
 
@@ -87,7 +91,9 @@ template <ACE_PEER_STREAM_1>
 int ConnectionDetectHandler<ACE_PEER_STREAM_2>::close (u_long )
 {
   if (listener_)
-    listener_->connection_closed();
+    {
+      listener_->connection_closed();
+    }
   delete this;
   return 0;
 }

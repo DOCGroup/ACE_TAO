@@ -209,7 +209,9 @@ Server_i::init (int argc,
       int const result = this->parse_args (command.get_argc (), command.get_TCHAR_argv ());
 
       if (result != 0)
+      {
         return result;
+      }
 
       // Get the orb.
       this->orb_ = this->orb_manager_.orb ();

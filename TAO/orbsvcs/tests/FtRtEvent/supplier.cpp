@@ -100,7 +100,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     PushSupplier_impl push_supplier(orb.in ());
     if (push_supplier.init(channel.in ()) == -1)
+    {
       return -1;
+    }
 
     RtecEventComm::PushSupplier_var
       supplier = push_supplier._this();

@@ -37,7 +37,9 @@ TAO_FT_Storable_Naming_Context::is_object_group (CORBA::Object_ptr obj) const
 {
   // Ensure the object is not nil first. If so, it cannot be an ObjectGroup.
   if (CORBA::is_nil (obj))
+  {
     return false;
+  }
 
   // If there is a tagged component with tag = IOP::TAG_FT_GROUP in the
   // object reference then it is an object group
@@ -57,7 +59,9 @@ TAO_FT_Storable_Naming_Context::resolve (CosNaming::Name const& n)
     // We will return the object reference as is all the way back
     // out to the client if not
     if (!this->is_object_group (resolved_ref.in ()))
+    {
       return resolved_ref._retn ();
+    }
 
     // If there is no naming manager, we will fail and report an error.
     if ( this->naming_manager_ == nullptr)
@@ -95,8 +99,10 @@ TAO_FT_Storable_Naming_Context::propagate_update_notification (
                    FT_Naming::ChangeType change_type)
 {
   if (this->replicator_)
+  {
     this->replicator_->send_context_update (this->context_name_,
                                             change_type);
+  }
 }
 
 void
@@ -124,9 +130,13 @@ TAO_FT_Storable_Naming_Context::context_written ()
   FT_Naming::ChangeType change_type;
 
   if (this->destroyed_)
+  {
     change_type = FT_Naming::DELETED;
+  }
   else
+  {
     change_type = FT_Naming::UPDATED;
+  }
 
   propagate_update_notification (change_type);
 }

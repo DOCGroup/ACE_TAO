@@ -49,7 +49,9 @@ void Gadget_Part_Impl::remove_from_owner ()
       if (part == 0)
         break;
       if (part != this)
+      {
         parts.enqueue_tail (part);
+      }
     }
 
   // Add the remaining parts back to the gadget.

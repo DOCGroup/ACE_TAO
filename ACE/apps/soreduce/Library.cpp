@@ -333,7 +333,9 @@ Library::write_export_list (int show_ref_counts)
         for (Signature const *n_sig = modules_[i]->imports().first();
              modules_[i]->imports().hasmore();
              n_sig = modules_[i]->imports().next())
-          countfile << n_sig->name() << endl;
+          {
+            countfile << n_sig->name() << endl;
+          }
       }
       mpcfile_->write_file(modules_[i]->name().substring(0,modules_[i]->name().length()-2));
     } else {

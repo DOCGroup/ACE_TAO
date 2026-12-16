@@ -90,7 +90,9 @@ CosNaming_Client::parse_args ()
           {
             int size = ACE_OS::atoi (get_opts.opt_arg ());
             if (size <= 0)
+            {
               size = 10;
+            }
 
             ACE_NEW_RETURN (this->test_,
                             MT_Test (this->orbmgr_.orb (), size),
@@ -202,7 +204,9 @@ CosNaming_Client::init (int argc, ACE_TCHAR **argv)
 
       // Parse command line and verify parameters.
       if (this->parse_args () == -1)
+      {
         return -1;
+      }
 
       CORBA::ORB_var orb = this->orbmgr_.orb ();
 
@@ -340,7 +344,9 @@ int
 MT_Test::execute (TAO_Naming_Client &root_context)
 {
   if (CORBA::is_nil (this->orb_.in ()))
+  {
     return -1;
+  }
 
   // Create data which will be used by all threads.
 
@@ -383,7 +389,9 @@ MT_Test::execute (TAO_Naming_Client &root_context)
                                size_);
 
   if (status == -1)
+  {
     return -1;
+  }
 
   status = this->wait ();
   return status;
@@ -1075,7 +1083,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   CosNaming_Client cosnaming_client;
 
   if (cosnaming_client.init (argc, argv) == -1)
+  {
     return 1;
+  }
 
   return cosnaming_client.run ();
 }

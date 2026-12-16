@@ -69,7 +69,9 @@ TAO_ECG_Complex_Address_Server::init (char const *arg)
       // Add new entry to the mapping.
       if (this->add_entry (key_string.c_str (),
                            mcast_string.c_str ()) == -1)
+      {
         return -1;
+      }
     }
   return 0;
 }
@@ -127,9 +129,13 @@ TAO_ECG_Complex_Address_Server::get_addr (
 {
   CORBA::Long key;
   if (this->is_source_mapping_)
-    key = header.source;
+    {
+      key = header.source;
+    }
   else
+  {
     key = header.type;
+  }
 
   MAP::ENTRY * mapping_entry {};
   if (this->mcast_mapping_.find (key, mapping_entry) == -1)
@@ -137,7 +143,9 @@ TAO_ECG_Complex_Address_Server::get_addr (
       // Key was not found in the mapping.  Use default.
 #if defined (ACE_HAS_IPV6)
       if (this->default_addr_.get_type() == PF_INET6)
-        throw CORBA::DATA_CONVERSION(0, CORBA::COMPLETED_YES);
+        {
+          throw CORBA::DATA_CONVERSION(0, CORBA::COMPLETED_YES);
+        }
 #endif /* ACE_HAS_IPV6 */
       addr.ipaddr = this->default_addr_.get_ip_address ();
       addr.port = this->default_addr_.get_port_number ();
@@ -146,7 +154,9 @@ TAO_ECG_Complex_Address_Server::get_addr (
     {
 #if defined (ACE_HAS_IPV6)
       if (mapping_entry->int_id_.get_type() == PF_INET6)
-        throw CORBA::DATA_CONVERSION(0, CORBA::COMPLETED_YES);
+        {
+          throw CORBA::DATA_CONVERSION(0, CORBA::COMPLETED_YES);
+        }
 #endif /* ACE_HAS_IPV6 */
       addr.ipaddr = mapping_entry->int_id_.get_ip_address ();
       addr.port = mapping_entry->int_id_.get_port_number ();
@@ -160,9 +170,13 @@ TAO_ECG_Complex_Address_Server::get_address (
 {
   CORBA::Long key;
   if (this->is_source_mapping_)
-    key = header.source;
+    {
+      key = header.source;
+    }
   else
+  {
     key = header.type;
+  }
 
   MAP::ENTRY * mapping_entry {};
   ACE_INET_Addr &src_addr =

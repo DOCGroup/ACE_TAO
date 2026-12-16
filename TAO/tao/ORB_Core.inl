@@ -27,7 +27,9 @@ TAO_ORB_Core::_decr_refcnt ()
 {
   unsigned long const count = --this->refcount_;
   if (count != 0)
-    return count;
+    {
+      return count;
+    }
 
   this->fini ();
   return 0;
@@ -37,7 +39,9 @@ ACE_INLINE ACE_Lock *
 TAO_ORB_Core::locking_strategy ()
 {
   if (this->resource_factory ()->use_locked_data_blocks ())
-    return std::addressof (this->data_block_lock_);
+    {
+      return std::addressof (this->data_block_lock_);
+    }
 
   return nullptr;
 }
@@ -274,7 +278,9 @@ TAO_ORB_Core::get_tss_resource (size_t slot_id)
     this->get_tss_resources ();
 
   if (slot_id >= tss_resources->ts_objects_.size ())
-    return nullptr;
+    {
+      return nullptr;
+    }
 
   return tss_resources->ts_objects_[slot_id];
 }
@@ -301,7 +307,9 @@ TAO_ORB_Core::set_tss_resource (size_t slot_id, void *ts_object)
   size_t const new_size = slot_id + 1;
   if (slot_id >= old_size
       && tss_resources->ts_objects_.size (new_size) != 0)
-    return -1;
+    {
+      return -1;
+    }
 
   // Initialize intermediate array elements to nullptr, since they
   // haven't been initialized yet.  This ensures that garbage is not
@@ -425,7 +433,9 @@ ACE_INLINE TAO_Codeset_Manager *
 TAO_ORB_Core::codeset_manager()
 {
   if (this->orb_params()->negotiate_codesets() == 0)
-    return nullptr;
+    {
+      return nullptr;
+    }
   if (this->codeset_manager_ == nullptr)
     {
       // This causes a factory to be loaded which will call
@@ -433,7 +443,9 @@ TAO_ORB_Core::codeset_manager()
       this->codeset_manager_ =
         this->resource_factory()->codeset_manager();
       if (this->codeset_manager_ == nullptr)
-        this->orb_params()->negotiate_codesets(false);
+        {
+          this->orb_params()->negotiate_codesets(false);
+        }
     }
   return this->codeset_manager_;
 }

@@ -84,7 +84,9 @@ struct Worker : ACE_Task_Base
           {
             CORBA::String_var ret = srv_->test_method (str.in ());
             if (std::strcmp (str.in (), ret.in ()) != 0)
+            {
               return 1;
+            }
           }
         catch (CORBA::Exception const& ex)
           {

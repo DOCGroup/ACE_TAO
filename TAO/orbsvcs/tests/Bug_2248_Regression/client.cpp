@@ -151,12 +151,16 @@ Manager::make_merged_iors ()
     TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in());
 
   if (CORBA::is_nil (iorm.in()))
+  {
     return -1;
+  }
 
   CORBA::Object_var first = orb_->string_to_object (first_ior);
 
   if (CORBA::is_nil (first.in()))
+  {
     return -1;
+  }
 
   // Create the list
   TAO_IOP::TAO_IOR_Manipulation::IORList iors (1);

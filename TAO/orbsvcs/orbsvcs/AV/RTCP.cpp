@@ -89,7 +89,9 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
             c->updateStatistics (std::addressof (sr));
 
             if (TAO_debug_level > 0)
+            {
               sr.dump ();
+            }
             break;
           }
         case RTCP_PT_RR:
@@ -114,7 +116,9 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
             c->updateStatistics (std::addressof (rr));
 
             if (TAO_debug_level > 0)
+            {
               rr.dump ();
+            }
             break;
           }
         case RTCP_PT_SDES:
@@ -128,7 +132,9 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
                           "warning invalid rtcp packet\n"));
 
             if (TAO_debug_level > 0)
+            {
               sdes.dump ();
+            }
             break;
           }
         case RTCP_PT_BYE:
@@ -159,7 +165,9 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
               }
 
             if (TAO_debug_level > 0)
+            {
               bye.dump ();
+            }
 
             break;
           }
@@ -316,7 +324,9 @@ TAO_AV_RTCP::rtcp_interval (int members,
   // average time between reports.
   t = (*avg_rtcp_size) * n / rtcp_bw;
   if (t < rtcp_min_time)
+  {
     t = rtcp_min_time;
+  }
 
   // To avoid traffic bursts from unintended synchronization with
   // other sites, we then pick our actual next report interval as a
@@ -692,7 +702,9 @@ TAO_AV_RTCP_Callback::send_report (int bye)
   cp->get_packet_data (std::addressof (cp_ptr), cp_length);
   sdes.get_packet_data (std::addressof (sdes_ptr), sdes_length);
   if (bye_packet)
+  {
     bye_packet->get_packet_data(std::addressof (bye_ptr), bye_length);
+  }
 
   ACE_Message_Block mb (cp_length + sdes_length + bye_length);
 

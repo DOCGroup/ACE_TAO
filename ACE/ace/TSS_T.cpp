@@ -222,7 +222,9 @@ ACE_TSS<TYPE>::ts_get () const
       ts_obj = this->make_TSS_TYPE ();
 
       if (ts_obj == nullptr)
-        return nullptr;
+        {
+          return nullptr;
+        }
 
 #if defined (ACE_HAS_THR_C_DEST)
       // Encapsulate a ts_obj and it's destructor in an
@@ -267,7 +269,9 @@ template <class TYPE> TYPE *
 ACE_TSS<TYPE>::ts_object () const
 {
   if (!this->once_) // Return 0 if we've never been initialized.
-    return nullptr;
+    {
+      return nullptr;
+    }
 
   TYPE *ts_obj {};
 
@@ -296,7 +300,9 @@ ACE_TSS<TYPE>::ts_object (TYPE *new_ts_obj)
     {
       // Create and initialize thread-specific ts_obj.
       if (this->ts_init () == -1)
-        return nullptr;
+        {
+          return nullptr;
+        }
     }
 
   TYPE *ts_obj {};

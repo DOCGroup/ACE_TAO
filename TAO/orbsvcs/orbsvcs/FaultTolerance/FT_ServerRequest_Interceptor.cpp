@@ -168,7 +168,9 @@ namespace TAO
     // which accepts three parameters, i.e.,an iogr as a string,
     // a version object and a boolean.
     if (param->length () != 3 )
+    {
       throw CORBA::TRANSIENT ();
+    }
 
     char const* str {};
 
@@ -185,7 +187,9 @@ namespace TAO
     // received and updated the IOGR. We will add a special minor code
     // soon.
     if (this->iogr_.in ())
+    {
       throw CORBA::TRANSACTION_ROLLEDBACK ();
+    }
   }
 }
 

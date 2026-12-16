@@ -22,7 +22,9 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       CORBA::ORB_ObjectIdList_var listsrv = orb->list_initial_services ();
       for (CORBA::ULong index = 0; index < listsrv->length (); ++index)
         if (std::strcmp (listsrv[index], "MyObjectId") == 0)
+        {
           retcode = 0;
+        }
 
       orb->destroy ();
     }

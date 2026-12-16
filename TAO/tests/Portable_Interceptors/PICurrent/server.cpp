@@ -26,7 +26,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
               case 'o':
               i++;
               if (i < argc)
-                ior_output_file = argv[i];
+                {
+                  ior_output_file = argv[i];
+                }
               else
                 error = true;
               break;
@@ -87,7 +89,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                             "test_orb");
 
       if (parse_args (argc, argv) != 0)
+      {
         return -1;
+      }
 
       CORBA::Object_var obj =
         orb->resolve_initial_references ("RootPOA");

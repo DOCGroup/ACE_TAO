@@ -47,7 +47,9 @@ TAO_CEC_Event_Loader::init (int argc, ACE_TCHAR *argv[])
         this->create_object (this->orb_.in (), argc, argv);
 
       if (CORBA::is_nil (obj.in() ))
+      {
         return -1;
+      }
     }
   catch (CORBA::Exception const& ex)
     {

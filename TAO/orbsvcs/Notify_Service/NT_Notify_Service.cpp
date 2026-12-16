@@ -44,7 +44,9 @@ TAO_NT_Notify_Service::handle_control (DWORD control_code)
       report_status (SERVICE_STOPPED);
     }
   else
-    ACE_NT_Service::handle_control (control_code);
+    {
+      ACE_NT_Service::handle_control (control_code);
+    }
 }
 
 int
@@ -244,7 +246,9 @@ TAO_NT_Notify_Service::svc ()
   try
     {
       if (notify_service.init (argc_, argv_) == -1)
-        return -1;
+        {
+          return -1;
+        }
 
       report_status (SERVICE_RUNNING);
       notify_service.run ();

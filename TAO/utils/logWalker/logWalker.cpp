@@ -165,7 +165,9 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
       if (ACE_OS::strcasecmp (argv[i], ACE_TEXT("-t")) == 0)
         {
           if (Session::set_tao_version (argv[++i]))
+          {
             continue;
+          }
           else
             ACE_ERROR_RETURN ((LM_ERROR,
                                ACE_TEXT("TAO version must be 1.5, 1.6, 1.7, 1.8, or 2.0 \n")), 0);

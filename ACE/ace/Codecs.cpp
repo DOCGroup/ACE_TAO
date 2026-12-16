@@ -76,7 +76,9 @@ ACE_Base64::encode (ACE_Byte const* input,
           cols += 4;
           if (cols == max_columns) {
             if (is_chunked)
+            {
               result[pos++] = '\n';
+            }
             cols = 0;
           }
           bits = 0;
@@ -109,7 +111,9 @@ ACE_Base64::encode (ACE_Byte const* input,
     }
 
   if (cols > 0 && is_chunked)
+  {
     result[pos++] = '\n';
+  }
 
   result[pos] = 0;
   *output_len = pos;
@@ -165,9 +169,13 @@ ACE_Base64::decode (ACE_Byte const* input, size_t* output_len)
   for (; i < input_len; ++i)
     {
       if (input[i] == pad)
+      {
         break;
+      }
       if (!ACE_Base64::member_[input[i]])
+      {
         continue;
+      }
       bits += decoder_[input[i]];
       ++char_count;
 

@@ -48,7 +48,9 @@ client_thread(void *data)
       first_time = 0;
     }
     if(num_read <= 0)
-      break;
+      {
+        break;
+      }
     total_read += num_read;
   }
   cp->stats->i_am_done(cp->id);

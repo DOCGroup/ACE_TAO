@@ -25,7 +25,9 @@ Quoter_Factory_Finder_Server::~Quoter_Factory_Finder_Server ()
       factory_Finder_Name[0].id = CORBA::string_dup ("IDL_Quoter");
       factory_Finder_Name[1].id = CORBA::string_dup ("Quoter_Factory_Finder");
       if (!CORBA::is_nil (this->quoterNamingContext_var_.in ()))
+      {
         this->quoterNamingContext_var_->unbind (factory_Finder_Name);
+      }
     }
   catch (CORBA::Exception const& ex)
     {

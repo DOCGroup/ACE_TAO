@@ -82,9 +82,13 @@ BS_Server::insert (char const *key_name, int max_len)
                                  buffer[mid]->get_login (),
                                  max_len);
           if (cmp < 0)
-            hi = mid - 1;
+            {
+              hi = mid - 1;
+            }
           else
-            lo = mid;
+            {
+              lo = mid;
+            }
         }
 
       // This line is very subtle... ;-)
@@ -113,7 +117,9 @@ BS_Server::get_next_entry ()
        prp != nullptr;
        prp = Binary_Search::get_next_entry ())
     if (prp->get_drwho_list () != nullptr)
+    {
       return prp;
+    }
 
   return nullptr;
 }

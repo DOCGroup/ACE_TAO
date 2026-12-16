@@ -99,7 +99,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       int result = parse_args (argc, argv);
       if (result != 0)
+      {
         return result;
+      }
 
       // Obtain the RootPOA.
       CORBA::Object_var obj =
@@ -239,7 +241,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       int write_result = write_iors_to_file (first_test_ior.in (),
                                              second_test_ior.in ());
       if (write_result != 0)
+      {
         return write_result;
+      }
 
       // Set the poa_manager state to active, ready to process requests.
       poa_manager->activate ();

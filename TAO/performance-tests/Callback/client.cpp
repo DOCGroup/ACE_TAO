@@ -251,7 +251,9 @@ Task::svc ()
 
           this->remaining_messages_--;
           if (this->remaining_messages_ == 0)
+          {
             return 0;
+          }
         }
     }
   catch (CORBA::SystemException const& ex)

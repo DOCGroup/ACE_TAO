@@ -144,7 +144,9 @@ Updates::wait_for_updates (int expected_added, int expected_removed)
     {
       if (added_count_ == expected_added &&
           removed_count_ == expected_removed)
+      {
         break;
+      }
 
       ACE_Time_Value tv(0, 100 * 1000);
       orb_->run(tv);

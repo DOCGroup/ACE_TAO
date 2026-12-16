@@ -44,7 +44,9 @@ Iterator_Handler::next_chunk (CORBA::Boolean pending_data,
           return;
         }
       else
+      {
         this->offset_ += chunk->length ();
+      }
 
       this->contents_->sendc_next_chunk (this->ami_handler_.in (),
                                          this->offset_);

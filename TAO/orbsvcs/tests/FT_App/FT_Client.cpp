@@ -234,7 +234,9 @@ int FTClientMain::pass (
       {
         str_ = ACE_OS::strrchr (str_, '\n');
         if ( str_ )
+        {
           *str_ = '\0';
+        }
       }
       command = buffer;
     }

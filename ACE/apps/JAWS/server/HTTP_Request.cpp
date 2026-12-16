@@ -88,11 +88,15 @@ HTTP_Request::parse_request (ACE_Message_Block &mb)
         {
           this->parse_request_line (mb.rd_ptr ());
           while (this->headers_.complete_header_line (mb.rd_ptr ()) > 0)
-            this->headers_.parse_header_line (mb.rd_ptr ());
+            {
+              this->headers_.parse_header_line (mb.rd_ptr ());
+            }
         }
       else if (result > 0)
         do
-          this->headers_.parse_header_line (mb.rd_ptr ());
+          {
+            this->headers_.parse_header_line (mb.rd_ptr ());
+          }
         while (this->headers_.complete_header_line (mb.rd_ptr ()) > 0);
     }
 
@@ -100,9 +104,13 @@ HTTP_Request::parse_request (ACE_Message_Block &mb)
 
   if (this->headers_.end_of_headers ()
       || (this->got_request_line () && this->version () == nullptr))
-    return this->init (mb.rd_ptr (), mb.length ());
+    {
+      return this->init (mb.rd_ptr (), mb.length ());
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 void
@@ -140,10 +148,14 @@ HTTP_Request::parse_request_line (char *const request_line)
 
       if (this->version (ACE_OS::strtok_r (nullptr, " \t", &lasts)) == nullptr
           && this->type () != HTTP_Request::GET)
-        this->status_ = HTTP_Status_Code::STATUS_NOT_IMPLEMENTED;
+        {
+          this->status_ = HTTP_Status_Code::STATUS_NOT_IMPLEMENTED;
+        }
 
       if (this->path (this->uri ()) == nullptr)
-        this->status_ = HTTP_Status_Code::STATUS_NOT_FOUND;
+        {
+          this->status_ = HTTP_Status_Code::STATUS_NOT_FOUND;
+        }
     }
 
   ACE_DEBUG ((LM_DEBUG, " (%t) request %s %s %s parsed\n",
@@ -167,9 +179,13 @@ HTTP_Request::init (char *const buffer,
 
   // Set the datalen
   if (data_ != nullptr)
-    datalen_ = buflen;
+    {
+      datalen_ = buflen;
+    }
   else
-    datalen_ = 0;
+    {
+      datalen_ = 0;
+    }
 
   ACE_DEBUG ((LM_DEBUG, " (%t) init has initialized\n"));
 
@@ -340,7 +356,9 @@ HTTP_Request::method (char const *method_string)
       this->method_ = nullptr;
     }
   else
+  {
     this->method_ = ACE_OS::strdup (method_string);
+  }
 
   return this->method_;
 }
@@ -373,9 +391,13 @@ HTTP_Request::version (char const *version_string)
     ACE_OS::free (this->version_);
 
   if (version_string)
-    this->version_ = ACE_OS::strdup (version_string);
+    {
+      this->version_ = ACE_OS::strdup (version_string);
+    }
   else
-    this->version_ = nullptr;
+    {
+      this->version_ = nullptr;
+    }
 
   return this->version_;
 }
@@ -386,7 +408,9 @@ HTTP_Request::type (char const *type_string)
   this->type_ = HTTP_Request::NO_TYPE;
 
   if (type_string == nullptr)
-    return this->type_;
+    {
+      return this->type_;
+    }
 
   for (size_t i = 0;
        i < HTTP_Request::NUM_METHOD_STRINGS;
@@ -399,7 +423,9 @@ HTTP_Request::type (char const *type_string)
       }
 
   if (this->type_ == HTTP_Request::NO_TYPE)
-    this->status_ = HTTP_Status_Code::STATUS_NOT_IMPLEMENTED;
+    {
+      this->status_ = HTTP_Status_Code::STATUS_NOT_IMPLEMENTED;
+    }
 
   return this->type_;
 }
@@ -414,7 +440,9 @@ HTTP_Request::cgi (char *uri_string)
   ACE_DEBUG ((LM_DEBUG, " (%t) HTTP_Request::cgi (%s)\n", uri_string));
 
   if (uri_string == nullptr || std::strlen (uri_string) == 0)
+  {
     return 0;
+  }
 
   // There are 2 cases where a file could be a CGI script
   //
@@ -447,13 +475,19 @@ HTTP_Request::cgi_in_path (char *uri_string, char *&extra_path_info)
               uri_string));
 
   if (HTTP_Config::instance ()->cgi_path ())
-    cgi_path = ACE_OS::strdup (HTTP_Config::instance ()->cgi_path ());
+    {
+      cgi_path = ACE_OS::strdup (HTTP_Config::instance ()->cgi_path ());
+    }
   else
-    cgi_path = ACE_OS::strdup ("");
+    {
+      cgi_path = ACE_OS::strdup ("");
+    }
 
   // error checking considered helpful!
   if (cgi_path == nullptr)
-    return 0;
+    {
+      return 0;
+    }
 
   char *lasts {};
   char *cgi_path_next = ACE_OS::strtok_r (cgi_path, ":", &lasts);
@@ -552,7 +586,9 @@ HTTP_Request::cgi_args_and_env (char *&extra_path_info)
     cgi_question = ACE_OS::strchr (extra_path_info, '?');
 
   if (extra_path_info == cgi_question)
-    extra_path_info = nullptr;
+    {
+      extra_path_info = nullptr;
+    }
 
   if (cgi_question)
     {
@@ -570,7 +606,9 @@ HTTP_Request::cgi_args_and_env (char *&extra_path_info)
           int count = 0;
           do
             if (*ptr == '+')
-              *ptr = ' ';
+              {
+                *ptr = ' ';
+              }
             else if (*ptr == '&' || *ptr == '=')
               count++;
           while (*++ptr);
@@ -589,7 +627,9 @@ HTTP_Request::cgi_args_and_env (char *&extra_path_info)
 
                   while (*ptr++)
                       if (*ptr == '&' || *ptr == '=')
-                        *ptr = '\0';
+                        {
+                          *ptr = '\0';
+                        }
 
                   HTTP_Helper::HTTP_decode_string (this->cgi_env_[i-1]);
                 }

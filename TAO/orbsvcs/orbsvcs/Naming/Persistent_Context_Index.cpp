@@ -41,7 +41,9 @@ TAO_Persistent_Context_Index::bind (char const *poa_id,
   char *ptr = (char *) this->allocator_->malloc (poa_id_len + counter_len);
 
   if (ptr == nullptr)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       // Populate memory with data.
@@ -126,7 +128,9 @@ TAO_Persistent_Context_Index::open (ACE_TCHAR const *file_name,
 
   index_file_ = ACE_OS::strdup (file_name);
   if (index_file_ == nullptr)
+  {
     return -1;
+  }
 
   return create_index ();
 }
@@ -154,7 +158,9 @@ TAO_Persistent_Context_Index::init (size_t context_size)
 
   else
     // CASE 2:Recreate all Naming Contexts.
-    status = recreate_all ();
+    {
+      status = recreate_all ();
+    }
 
   return status;
 }

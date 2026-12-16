@@ -70,7 +70,9 @@ Builder::init (int argc, ACE_TCHAR *argv[])
               ACE_NEW_RETURN (task, Thread_Task (), -1);
 
               if (task->init_task (arg_shifter) == -1)
+              {
                 return -1;
+              }
 
               task_list_[task_count++] = task;
             }
@@ -88,7 +90,9 @@ Builder::init (int argc, ACE_TCHAR *argv[])
               ACE_NEW_RETURN (job, Job_i (), -1);
 
               if (job->init (arg_shifter) == -1)
+              {
                 return -1;
+              }
 
               this->job_list_[job_count++] = job;
             }
@@ -131,7 +135,9 @@ Builder::fini ()
   // It's only a hack for proper cleanup of this badly designed test.
   static bool already_cleaned = false;
   if (already_cleaned)
+  {
     return 0;
+  }
 
   int count;
 

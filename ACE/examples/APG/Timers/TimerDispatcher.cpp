@@ -12,7 +12,9 @@ void Timer_Dispatcher::wait_for_event ()
         this->timer_queue_->calculate_timeout (&max_tv);
 
       if (*this_timeout == ACE_Time_Value::zero)
-        this->timer_queue_->expire ();
+        {
+          this->timer_queue_->expire ();
+        }
       else
         {
           // Convert to absolute time.
@@ -20,7 +22,9 @@ void Timer_Dispatcher::wait_for_event ()
             timer_queue_->gettimeofday ();
           next_timeout += *this_timeout;
           if (this->timer_.wait (&next_timeout) == -1 )
+          {
             this->timer_queue_->expire ();
+          }
         }
     }
 }

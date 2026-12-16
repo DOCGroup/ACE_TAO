@@ -216,13 +216,21 @@ int
 Event_Server::svc ()
 {
   if (this->configure_stream () == -1)
-    return -1;
+    {
+      return -1;
+    }
   else if (this->set_watermarks () == -1)
-    return -1;
+    {
+      return -1;
+    }
   else if (this->run_event_loop () == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 int

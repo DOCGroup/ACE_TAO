@@ -40,7 +40,9 @@ TAO_Notify_Tests_Periodic_Supplier::init_state (ACE_Arg_Shifter& arg_shifter)
 {
   // First, let the base class look for options.
   if (TAO_Notify_Tests_StructuredPushSupplier::init_state (arg_shifter) == -1)
+  {
     return -1;
+  }
 
   ACE_TCHAR const *current_arg {};
 
@@ -99,7 +101,9 @@ TAO_Notify_Tests_Periodic_Supplier::init_state (ACE_Arg_Shifter& arg_shifter)
           arg_shifter.consume_arg ();
 
           if (stats_.init (iter_) == -1)
+          {
             return -1;
+          }
         }
       else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Load"))))
         {
@@ -259,7 +263,9 @@ TAO_Notify_Tests_Periodic_Supplier::handle_svc ()
 
           /* Start -- "Immediate run if last call missed deadline" */
           if (missed > 0)
-            continue;
+            {
+              continue;
+            }
 
           long sleep_time = period_ - elapsed_microseconds;
           /* End -- "Immediate run if last call missed deadline" */
@@ -284,7 +290,9 @@ TAO_Notify_Tests_Periodic_Supplier::handle_svc ()
   stats_.end_time (ACE_OS::gethrtime ());
 
   if (this->client_)
+  {
     this->client_->done (this);
+  }
 }
 
 int

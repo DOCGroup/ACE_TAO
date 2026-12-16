@@ -47,10 +47,14 @@ QoS_Util::parse_args ()
         break;
       case 'p': // protocol.
         if (ACE_OS::strcasecmp (get_opts.opt_arg (), ACE_TEXT("tcp")) == 0)
-          this->protocol_ = IPPROTO_TCP;
+          {
+            this->protocol_ = IPPROTO_TCP;
+          }
         else
           if (ACE_OS::strcasecmp (get_opts.opt_arg (), ACE_TEXT("udp")) == 0)
-            this->protocol_ = IPPROTO_UDP;
+            {
+              this->protocol_ = IPPROTO_UDP;
+            }
           else
             ACE_DEBUG ((LM_DEBUG,
                         "Unknown protocol specified\n"

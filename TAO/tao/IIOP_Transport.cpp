@@ -51,7 +51,9 @@ TAO_IIOP_Transport::send (iovec *iov, int iovcnt,
                                               iovcnt,
                                               max_wait_time);
   if (retval > 0)
-    bytes_transferred = retval;
+    {
+      bytes_transferred = retval;
+    }
   else
     {
       if (TAO_debug_level > 4)
@@ -81,7 +83,9 @@ TAO_IIOP_Transport::sendfile (TAO_MMAP_Allocator * allocator,
   // If we don't have an allocator, fallback to the regular way of sending
   // data
   if (allocator == nullptr)
-    return this->send (iov, iovcnt, bytes_transferred, this->io_timeout(dc));
+    {
+      return this->send (iov, iovcnt, bytes_transferred, this->io_timeout(dc));
+    }
 
   // We can only use sendfile when all data is coming from the mmap allocator,
   // if not, we just fallback to to the regular way of sending data
@@ -90,8 +94,10 @@ TAO_IIOP_Transport::sendfile (TAO_MMAP_Allocator * allocator,
   for (iovec * index = off_check_begin; index != off_check_end; ++index)
     {
       if (-1 == allocator->offset (index->iov_base))
-        return this->send (iov, iovcnt, bytes_transferred,
-                           this->io_timeout(dc));
+        {
+          return this->send (iov, iovcnt, bytes_transferred,
+                             this->io_timeout(dc));
+        }
     }
 
   ssize_t retval = -1;
@@ -99,7 +105,9 @@ TAO_IIOP_Transport::sendfile (TAO_MMAP_Allocator * allocator,
   ACE_HANDLE const in_fd = allocator->handle ();
 
   if (in_fd == ACE_INVALID_HANDLE)
-    return retval;
+    {
+      return retval;
+    }
 
   ACE_HANDLE const out_fd =
     this->connection_handler_->peer ().get_handle ();
@@ -115,7 +123,9 @@ TAO_IIOP_Transport::sendfile (TAO_MMAP_Allocator * allocator,
           int val = 0;
           if (ACE::enter_send_timedwait (out_fd,
                                          this->io_timeout(dc), val) == -1)
-            return retval;
+            {
+              return retval;
+            }
           else
             {
               retval =
@@ -129,7 +139,9 @@ TAO_IIOP_Transport::sendfile (TAO_MMAP_Allocator * allocator,
         }
 
       if (retval <= 0)  // Report errors below.
-        break;
+        {
+          break;
+        }
 
       bytes_transferred += static_cast<size_t> (retval);
     }
@@ -173,7 +185,9 @@ TAO_IIOP_Transport::recv (char *buf,
   if (n == -1)
     {
       if (errno == EWOULDBLOCK)
+      {
         return 0;
+      }
 
       return -1;
     }
@@ -260,13 +274,17 @@ TAO_IIOP_Transport::tear_listen_point_list (TAO_InputCDR &cdr)
 {
   CORBA::Boolean byte_order;
   if (!(cdr >> ACE_InputCDR::to_boolean (byte_order)))
+  {
     return -1;
+  }
 
   cdr.reset_byte_order (static_cast<int> (byte_order));
 
   IIOP::ListenPointList listen_list;
   if (!(cdr >> listen_list))
+  {
     return -1;
+  }
 
   // As we have received a bidirectional information, set the flag to
   // 0 (i.e., non-originating side)
@@ -323,7 +341,9 @@ TAO_IIOP_Transport::set_bidir_context_info (TAO_Operation_Details &opdetails)
   // Marshal the information into the stream
   if (!(cdr << ACE_OutputCDR::from_boolean (TAO_ENCAP_BYTE_ORDER))
       || (!(cdr << listen_point_list)))
+  {
     return;
+  }
 
   // Add this info in to the svc_list
   opdetails.request_service_context ().set_context (IOP::BI_DIR_IIOP, cdr);
@@ -340,7 +360,9 @@ TAO_IIOP_Transport::get_listen_point (
     dynamic_cast<TAO_IIOP_Acceptor *> (acceptor);
 
   if (iiop_acceptor == nullptr)
+  {
     return -1;
+  }
 
   // Get the array of endpoints serviced by TAO_IIOP_Acceptor
   ACE_INET_Addr const *endpoint_addr =
@@ -371,7 +393,9 @@ TAO_IIOP_Transport::get_listen_point (
       local_addr.set_port_number (endpoint_addr[index].get_port_number ());
 
       if (local_addr != endpoint_addr[index])
-        continue;
+        {
+          continue;
+        }
 #endif /* TAO_USE_BROKEN_BIDIR */
 
       // Get the local address of the connection

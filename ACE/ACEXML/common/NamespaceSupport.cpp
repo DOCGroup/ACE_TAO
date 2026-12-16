@@ -31,7 +31,9 @@ ACEXML_NS_CONTEXT *
 ACEXML_Namespace_Context_Stack::pop ()
 {
   if (this->stack_.size() <= 0)
-    return nullptr;
+    {
+      return nullptr;
+    }
 
   ACEXML_NS_CONTEXT* temp {};
   int retval = this->stack_.pop (temp);
@@ -92,7 +94,9 @@ ACEXML_NamespaceSupport::init ()
 ACEXML_NamespaceSupport::~ACEXML_NamespaceSupport ()
 {
   while (this->popContext () == 0)
-    ;
+    {
+      ;
+    }
 }
 
 int
@@ -105,7 +109,9 @@ ACEXML_NamespaceSupport::declarePrefix (ACEXML_Char const *prefix,
   // Unless predefined by w3.org(?) NS prefix can never start with
   // "xml".
   if (ACE_OS::strcmp (ACEXML_TABOO_NS_PREFIX, prefix) == 0)
-    return -1;
+    {
+      return -1;
+    }
 
   ACEXML_String ns_prefix (prefix, nullptr, false);
   ACEXML_String ns_uri (uri, nullptr, false);
@@ -123,7 +129,9 @@ ACEXML_NamespaceSupport::getDeclaredPrefixes (ACEXML_STR_LIST &prefixes) const
   for (ACEXML_NS_CONTEXT_ITER iter (*this->effective_context_);
        iter.next (entry) != 0;
        iter.advance ())
-    prefixes.enqueue_tail (entry->ext_id_.c_str ());
+    {
+      prefixes.enqueue_tail (entry->ext_id_.c_str ());
+    }
 
   return 0;
 }
@@ -140,7 +148,9 @@ ACEXML_NamespaceSupport::getPrefix (ACEXML_Char const *uri) const
        iter.next (entry) != 0;
        iter.advance ())
     if (entry->int_id_ == ACEXML_String (uri, nullptr, false))
-      return entry->ext_id_.c_str ();
+      {
+        return entry->ext_id_.c_str ();
+      }
 
   return nullptr;                     // Nothing found.
 }
@@ -155,7 +165,9 @@ ACEXML_NamespaceSupport::getPrefixes (ACEXML_STR_LIST &prefixes) const
   for (ACEXML_NS_CONTEXT_ITER iter (*this->effective_context_);
        iter.next (entry) != 0;
        iter.advance ())
-    prefixes.enqueue_tail (entry->ext_id_.c_str ());
+    {
+      prefixes.enqueue_tail (entry->ext_id_.c_str ());
+    }
   return 0;
 }
 
@@ -173,9 +185,13 @@ ACEXML_NamespaceSupport::getPrefixes (ACEXML_Char const *uri,
        iter.advance ())
     if (entry->int_id_ == ACEXML_String (uri, nullptr, false) &&
         entry->ext_id_ != ACEXML_String (ACEXML_DEFAULT_NS_PREFIX, nullptr, false))
-      prefixes.enqueue_tail (entry->ext_id_.c_str ());
+      {
+        prefixes.enqueue_tail (entry->ext_id_.c_str ());
+      }
     else
-      continue;
+      {
+        continue;
+      }
 
   return 0;                     // Nothing found.
 }
@@ -190,7 +206,9 @@ ACEXML_NamespaceSupport::getURI (ACEXML_Char const *prefix) const
 
   if (this->effective_context_->find (ACEXML_String (prefix, nullptr, false),
                                       entry) == 0)
-    return entry->int_id_.c_str ();
+    {
+      return entry->int_id_.c_str ();
+    }
   return nullptr;
 }
 
@@ -211,7 +229,9 @@ ACEXML_NamespaceSupport::processName (ACEXML_Char const *qName,
 
   ACEXML_String prefix (ACE_TEXT (""), nullptr, false);
   if (len == -1)
+    {
       name = qName;
+    }
   else
     {
       prefix.set (qName, len, 1);
@@ -226,7 +246,9 @@ ACEXML_NamespaceSupport::processName (ACEXML_Char const *qName,
   ACEXML_NS_CONTEXT_ENTRY *entry {};
 
   if (this->effective_context_->find (prefix, entry) == 0)
-    uri = entry->int_id_.c_str ();
+    {
+      uri = entry->int_id_.c_str ();
+    }
   else
     {
       uri = ACEXML_DEFAULT_NS_PREFIX;
@@ -239,7 +261,9 @@ int
 ACEXML_NamespaceSupport::reset ()
 {
   while (this->popContext() != -1)
-    ;
+    {
+      ;
+    }
   return 0;
 }
 

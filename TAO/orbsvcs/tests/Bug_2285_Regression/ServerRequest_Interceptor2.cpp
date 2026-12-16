@@ -74,7 +74,9 @@ TAO249_ServerRequest_Interceptor2::receive_request (
     FT::FTRequestServiceContext ftrsc;
 
     if ((cdr >> ftrsc) == 0)
+    {
       throw CORBA::BAD_PARAM (CORBA::OMGVMCID | 28, CORBA::COMPLETED_NO);
+    }
 
     FILE* last_exp_time_file = ACE_OS::fopen ("last_expiration_time", "r+");
     TimeBase::TimeT last_exp_time = 0;

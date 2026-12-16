@@ -35,9 +35,13 @@ ACE_Client_Logging_Handler::handle_signal (int signum,
                                            ucontext_t *)
 {
   if (signum == SIGPIPE)
-    return 0;
+    {
+      return 0;
+    }
   else
+  {
     return -1;
+  }
 }
 
 // This function is called every time a client connects to us.
@@ -173,7 +177,9 @@ ACE_Client_Logging_Handler::handle_input (ACE_HANDLE handle)
                            ACE_TEXT ("remove_handler")),
                           0);
       if (handle == this->peer ().get_handle ())
-        this->peer ().close ();
+        {
+          this->peer ().close ();
+        }
       else
         ACE_OS::closesocket (handle);
       // Release the memory to prevent a leak.
@@ -334,9 +340,11 @@ ACE_Client_Logging_Handler::send (ACE_Log_Record &log_record)
   // network byte order.
 
   if (orig_ostream)
-    log_record.print (ACE_TEXT ("<localhost>"),
-                      ACE_Log_Msg::instance ()->flags (),
-                      *orig_ostream);
+    {
+      log_record.print (ACE_TEXT ("<localhost>"),
+                        ACE_Log_Msg::instance ()->flags (),
+                        *orig_ostream);
+    }
 
   if (this->logging_output_ == ACE_STDERR)
     {
@@ -478,7 +486,9 @@ ACE_Client_Logging_Acceptor::fini ()
   this->close ();
 
   if (this->handler_ != nullptr)
+  {
     this->handler_->close (0);
+  }
 
   // Try to unlink the logger key so weird things don't happen if
   // we're using STREAM pipes.
@@ -661,7 +671,9 @@ ACE_Client_Logging_Acceptor::parse_args (int argc, ACE_TCHAR *argv[])
   if (local_addr_str.length () > 0)
     {
       if (local_addr_str.rfind (ACE_TCHAR(':')) == ACE_TString::npos)
+      {
         local_addr_str += ACE_TEXT (":0");
+      }
       ACE_TCHAR *local_addr_cstr = local_addr_str.rep ();
       if (-1 == local_addr_.string_to_addr (ACE_TEXT_ALWAYS_CHAR (local_addr_cstr)))
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), local_addr_cstr));

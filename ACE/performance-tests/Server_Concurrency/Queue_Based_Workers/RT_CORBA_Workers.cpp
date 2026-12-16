@@ -507,7 +507,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                 priority);
 
   if (result != 0)
+  {
     return result;
+  }
 
 
   // Activate the workers.
@@ -517,7 +519,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                  priority);
 
   if (result != 0)
+  {
     return result;
+  }
 
 
   // Wait for all threads to terminate.

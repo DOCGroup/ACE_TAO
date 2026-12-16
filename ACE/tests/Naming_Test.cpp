@@ -29,7 +29,9 @@ static void
 initialize_array (int * array, int size)
 {
   for (int n = 0; n < size; ++n)
-    array[n] = n;
+    {
+      array[n] = n;
+    }
 }
 
 static void

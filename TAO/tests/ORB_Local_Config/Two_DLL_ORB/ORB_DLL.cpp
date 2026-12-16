@@ -41,7 +41,9 @@ Service_Config_ORB_DLL::init (int argc, ACE_TCHAR *argv[])
           arg_shifter.consume_arg();
         }
       else
+      {
         arg_shifter.ignore_arg();
+      }
     }
 
   if (this->is_server_ < 0)

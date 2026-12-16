@@ -51,7 +51,9 @@ CORBA::Environment::~Environment ()
   // with the ORB, it shouldn't try to pop because the ORB is being
   // destroyed also.
   if (this->previous_ != nullptr)
+  {
     TAO_ORB_Core_instance ()->default_environment (this->previous_);
+  }
 }
 
 void
@@ -79,7 +81,9 @@ CORBA::Environment::exception (CORBA::Exception *ex)
   this->exception_ = ex;
 
   if (this->exception_ != nullptr)
+  {
     this->exception_->_raise ();
+  }
 }
 
 void
@@ -153,7 +157,9 @@ char const*
 CORBA::Environment::exception_id () const
 {
   if (this->exception_ == nullptr)
+  {
     return nullptr;
+  }
 
   return this->exception_->_rep_id ();
 }
@@ -177,7 +183,9 @@ CORBA::Environment::print_exception (char const *info,
         CORBA::SystemException::_downcast (this->exception_);
 
       if (x2 != nullptr)
-        x2->_tao_print_system_exception ();
+        {
+          x2->_tao_print_system_exception ();
+        }
       else
         // @@ we can use the exception's typecode to dump all the data
         // held within it ...

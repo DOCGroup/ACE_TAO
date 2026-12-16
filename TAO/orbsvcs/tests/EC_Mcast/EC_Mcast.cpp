@@ -54,10 +54,14 @@ ECM_Driver::run (int argc, ACE_TCHAR* argv[])
         root_poa->the_POAManager ();
 
       if (this->parse_args (argc, argv))
+      {
         return 1;
+      }
 
      if (this->parse_config_file ())
+     {
        return 1;
+     }
 
       ACE_DEBUG ((LM_DEBUG,
                   "Execution parameters:\n"
@@ -392,7 +396,9 @@ ECM_Driver::parse_config_file ()
   for (int i = 0; i < this->all_federations_count_; ++i)
     {
       if (this->skip_blanks (cfg, "reading federation name"))
+      {
         return -1;
+      }
       ACE_Read_Buffer reader(cfg);
       char* buf = reader.read (' ', ' ', '\0');
       char* name = CORBA::string_dup (buf);
@@ -401,7 +407,9 @@ ECM_Driver::parse_config_file ()
 
       int port;
       if (this->skip_blanks (cfg, "reading federation port number"))
+      {
         return -1;
+      }
       s = fscanf (cfg, "%d", &port);
       if (s == 0 || s == EOF)
         {
@@ -413,7 +421,9 @@ ECM_Driver::parse_config_file ()
 
       int ns, nc;
       if (this->skip_blanks (cfg, "reading supplier count"))
+      {
         return -1;
+      }
       s = fscanf (cfg, "%d", &ns);
       if (s == 0 || s == EOF)
         {
@@ -422,7 +432,9 @@ ECM_Driver::parse_config_file ()
                              i), -1);
         }
       if (this->skip_blanks (cfg, "reading constumer count"))
+      {
         return -1;
+      }
       s = fscanf (cfg, "%d", &nc);
       if (s == 0 || s == EOF)
         {
@@ -653,7 +665,9 @@ void
 ECM_Supplier::close ()
 {
   if (CORBA::is_nil (this->consumer_proxy_.in ()))
+  {
     return;
+  }
 
   this->consumer_proxy_->disconnect_push_consumer ();
 
@@ -696,7 +710,9 @@ ECM_Supplier::push (RtecEventComm::EventSet const& events)
     {
       RtecEventComm::Event const& e = events[i];
       if (e.header.type != ACE_ES_EVENT_INTERVAL_TIMEOUT)
+      {
         continue;
+      }
 
       this->federation_->supplier_timeout (this->consumer_proxy_.in ());
     }
@@ -740,7 +756,9 @@ void
 ECM_Consumer::connect (unsigned int *seed)
 {
   if (CORBA::is_nil (this->consumer_admin_.in ()))
+  {
     return;
+  }
 
   this->supplier_proxy_ =
     this->consumer_admin_->obtain_push_supplier ();
@@ -780,7 +798,9 @@ ECM_Consumer::disconnect ()
 {
   if (CORBA::is_nil (this->supplier_proxy_.in ())
       || CORBA::is_nil (this->consumer_admin_.in ()))
+  {
     return;
+  }
 
 
   RtecEventChannelAdmin::ProxyPushSupplier_var tmp =
@@ -1013,10 +1033,14 @@ ECM_Local_Federation::dump_results () const
 {
   double unfiltered_ratio = 0;
   if (this->recv_count_ != 0)
+  {
     unfiltered_ratio = double(this->unfiltered_count_)/this->recv_count_;
+  }
   double invalid_ratio = 0;
   if (this->recv_count_ != 0)
+  {
     invalid_ratio = double(this->invalid_count_)/this->recv_count_;
+  }
 
   ACE_DEBUG ((LM_DEBUG,
               "Federation: %s\n"

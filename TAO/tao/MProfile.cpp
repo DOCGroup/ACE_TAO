@@ -132,7 +132,9 @@ TAO_MProfile::set (TAO_MProfile const &mprofile)
     {
       this->pfiles_[h] = mprofile.pfiles_[h];
       if (this->pfiles_[h] != nullptr)
-        this->pfiles_[h]->_incr_refcnt ();
+        {
+          this->pfiles_[h]->_incr_refcnt ();
+        }
     }
 
   return 1;
@@ -200,14 +202,18 @@ TAO_MProfile::add_profiles (TAO_MProfile *pfiles)
     {
       // we need to grow!
      if (this->grow (this->last_ + pfiles->last_) < 0)
-       return -1;
+       {
+         return -1;
+       }
     }
 
   // copy over profiles
   for (TAO_PHandle h = 0; h < pfiles->last_; ++h)
     {
       if (this->add_profile (pfiles->pfiles_[h]) < 0)
-        return -1;
+        {
+          return -1;
+        }
     }
   return 0;
 }
@@ -258,7 +264,9 @@ TAO_MProfile::remove_profiles (TAO_MProfile const *pfiles)
   for (TAO_PHandle h = 0; h < pfiles->last_; ++h)
     {
       if (this->remove_profile (pfiles->pfiles_[h]) < 0)
-        return -1;
+        {
+          return -1;
+        }
     }
   return 0;
 }
@@ -283,7 +291,9 @@ TAO_MProfile::hash (CORBA::ULong max)
   CORBA::ULong hashval = 0;
 
   if (this->last_ == 0)
-    return 0;
+    {
+      return 0;
+    }
 
   for (TAO_PHandle h = 0; h < this->last_ ; ++h)
     {

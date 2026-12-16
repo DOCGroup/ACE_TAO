@@ -212,7 +212,9 @@ int
 ACE_Scheduler_Factory::server (RtecScheduler::Scheduler_ptr sptr)
 {
   if (server_ != nullptr || TAO_SF_entry_count != -1)
+  {
     return -1;
+  }
 
   server_ = RtecScheduler::Scheduler::_duplicate (sptr);
   return 0;
@@ -222,7 +224,9 @@ RtecScheduler::Scheduler_ptr
 ACE_Scheduler_Factory::server ()
 {
   if (server_ == nullptr && TAO_SF_entry_count != -1)
+  {
     server_ = static_server ();
+  }
 
   if (server_ == nullptr)
     ORBSVCS_ERROR_RETURN ((LM_ERROR,
@@ -322,14 +326,18 @@ int ACE_Scheduler_Factory::dump_schedule
 
   // Default format for printing dependency output.
   if (dependency_format == nullptr)
+    {
       dependency_format = "  { (RtecScheduler::Dependency_Type_t) %d, %10d, "
                           "%10d, %10d,"
                           "(RtecScheduler::Dependency_Enabled_Type_t) %d }";
+    }
 
   // Default format for printing Config_Info output.
   if (config_info_format == nullptr)
-    config_info_format = "  { %10d, %10d, "
-                         "(RtecScheduler::Dispatching_Type_t) %d }";
+    {
+      config_info_format = "  { %10d, %10d, "
+                           "(RtecScheduler::Dispatching_Type_t) %d }";
+    }
 
   FILE* file = stdout;
   if (file_name != nullptr)
@@ -652,7 +660,9 @@ ACE_Scheduler_Factory::log_scheduling_entries(TAO_Reconfig_Scheduler_Entry ** en
    {
       file = ACE_OS::fopen (file_name, ACE_TEXT ("w"));
       if (file == nullptr)
+      {
         return -1;
+      }
     }
 
    // Iterate through the array.  The index is the (handle - 1) of the rt_info in the array
@@ -680,7 +690,9 @@ ACE_Scheduler_Factory::log_scheduling_tuples(
    {
       file = ACE_OS::fopen (file_name, ACE_TEXT ("w"));
       if (file == nullptr)
+      {
         return;
+      }
     }
 
    static char const subset_tuple_format[] =
@@ -725,7 +737,9 @@ ACE_Scheduler_Factory::preemption_priority ()
       return preemption_priority;
     }
   else
+  {
     return static_cast<RtecScheduler::Preemption_Priority_t> (-1);
+  }
 }
 
 void

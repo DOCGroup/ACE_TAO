@@ -92,7 +92,9 @@ Event_Logging_Service::init (int argc, ACE_TCHAR * argv[])
   this->init_ORB (argc, argv);
 
   if (this->parse_args (argc, argv) == -1)
+  {
     return -1;
+  }
 
   // Activate the event log factory
   ACE_NEW_THROW_EX (this->event_log_factory_,
@@ -168,7 +170,9 @@ Event_Logging_Service::resolve_naming_service ()
 
   // Need to check return value for errors.
   if (CORBA::is_nil (naming_obj.in ()))
+  {
     throw CORBA::UNKNOWN ();
+  }
 
   this->naming_ =
     CosNaming::NamingContext::_narrow (naming_obj.in ());
@@ -180,7 +184,9 @@ Event_Logging_Service::run ()
   if (this->nthreads_ > 0)
     {
       if (this->activate ((THR_NEW_LWP | THR_JOINABLE), this->nthreads_) != 0)
+      {
         return -1;
+      }
 
       this->thr_mgr ()->wait ();
       return 0;
@@ -220,5 +226,7 @@ Event_Logging_Service::shutdown ()
 
   // shutdown the ORB.
   if (!CORBA::is_nil (this->orb_.in ()))
+  {
     this->orb_->shutdown ();
+  }
 }

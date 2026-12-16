@@ -21,7 +21,9 @@ ACE_OSTREAM_TYPE &
 operator<< (ACE_OSTREAM_TYPE &os, ACE_CString const &cs)
 {
   if (cs.fast_rep ())
-    os << cs.fast_rep ();
+    {
+      os << cs.fast_rep ();
+    }
   return os;
 }
 
@@ -55,7 +57,9 @@ ACE_NS_WString::char_rep () const
 {
   ACE_TRACE ("ACE_NS_WString::char_rep");
   if (this->len_ == 0)
-    return nullptr;
+    {
+      return nullptr;
+    }
   else
     {
       char *t {};
@@ -85,7 +89,9 @@ ACE_NS_WString::ushort_rep () const
 {
   ACE_TRACE ("ACE_NS_WString::ushort_rep");
   if (this->len_ <= 0)
-    return nullptr;
+    {
+      return nullptr;
+    }
   else
     {
       ACE_UINT16 *t {};
@@ -115,12 +121,16 @@ ACE_NS_WString::ACE_NS_WString (char const *s,
   : ACE_WString (alloc)
 {
   if (s == nullptr)
-    return;
+    {
+      return;
+    }
 
   this->len_ = this->buf_len_ = std::strlen (s);
 
   if (this->buf_len_ == 0)
-    return;
+    {
+      return;
+    }
 
   ACE_ALLOCATOR (this->rep_,
                  (ACE_WSTRING_TYPE *)
@@ -128,7 +138,9 @@ ACE_NS_WString::ACE_NS_WString (char const *s,
                                            sizeof (ACE_WSTRING_TYPE)));
   this->release_ = 1;
   for (size_type i = 0; i <= this->buf_len_; ++i)
-    this->rep_[i] = s[i];
+    {
+      this->rep_[i] = s[i];
+    }
 }
 
 #if defined (ACE_WSTRING_HAS_USHORT_SUPPORT)
@@ -138,12 +150,16 @@ ACE_NS_WString::ACE_NS_WString (ACE_UINT16 const *s,
   : ACE_WString (alloc)
 {
   if (s == nullptr)
-    return;
+    {
+      return;
+    }
 
   this->buf_len_ = len;
 
   if (this->buf_len_ == 0)
-    return;
+    {
+      return;
+    }
 
   ACE_ALLOCATOR (this->rep_,
                  (ACE_WSTRING_TYPE *)
@@ -151,7 +167,9 @@ ACE_NS_WString::ACE_NS_WString (ACE_UINT16 const *s,
                                            sizeof (ACE_WSTRING_TYPE)));
   this->release_ = 1;
   for (size_type i = 0; i < this->buf_len_; ++i)
-    this->rep_[i] = s[i];
+    {
+      this->rep_[i] = s[i];
+    }
 }
 #endif /* ACE_WSTRING_HAS_USHORT_SUPPORT */
 
@@ -175,7 +193,9 @@ ACE_SString::ACE_SString (ACE_SString const &s)
   ACE_TRACE ("ACE_SString::ACE_SString");
 
   if (this->allocator_ == nullptr)
-    this->allocator_ = ACE_Allocator::instance ();
+    {
+      this->allocator_ = ACE_Allocator::instance ();
+    }
 
   this->rep_ = (char *) this->allocator_->malloc (s.len_ + 1);
   ACE_OS::memcpy ((void *) this->rep_,
@@ -193,7 +213,9 @@ ACE_SString::ACE_SString (ACE_Allocator *alloc)
   ACE_TRACE ("ACE_SString::ACE_SString");
 
   if (this->allocator_ == nullptr)
-    this->allocator_ = ACE_Allocator::instance ();
+    {
+      this->allocator_ = ACE_Allocator::instance ();
+    }
 
   this->len_ = 0;
   this->rep_ = (char *) this->allocator_->malloc (this->len_ + 1);
@@ -209,9 +231,13 @@ ACE_SString::rep (char *s)
   this->rep_ = s;
 
   if (s == nullptr)
-    this->len_ = 0;
+    {
+      this->len_ = 0;
+    }
   else
-    this->len_ = std::strlen (s);
+    {
+      this->len_ = std::strlen (s);
+    }
 }
 
 /// Constructor that actually copies memory.
@@ -223,7 +249,9 @@ ACE_SString::ACE_SString (char const *s,
   ACE_TRACE ("ACE_SString::ACE_SString");
 
   if (this->allocator_ == nullptr)
-    this->allocator_ = ACE_Allocator::instance ();
+    {
+      this->allocator_ = ACE_Allocator::instance ();
+    }
 
   if (s == nullptr)
     {
@@ -246,7 +274,9 @@ ACE_SString::ACE_SString (char c,
   ACE_TRACE ("ACE_SString::ACE_SString");
 
   if (this->allocator_ == nullptr)
-    this->allocator_ = ACE_Allocator::instance ();
+    {
+      this->allocator_ = ACE_Allocator::instance ();
+    }
 
   this->len_ = 1;
   this->rep_ = (char *) this->allocator_->malloc (this->len_ + 1);
@@ -264,7 +294,9 @@ ACE_SString::ACE_SString (char const *s,
   ACE_TRACE ("ACE_SString::ACE_SString");
 
   if (this->allocator_ == nullptr)
-    this->allocator_ = ACE_Allocator::instance ();
+    {
+      this->allocator_ = ACE_Allocator::instance ();
+    }
 
   if (s == nullptr)
     {
@@ -313,15 +345,21 @@ ACE_SString::substring (size_type offset,
 
   // case 1. empty string
   if (len_ == 0)
-    return ACE_SString ();
+    {
+      return ACE_SString ();
+    }
 
   // case 2. start pos l
   if (offset >= len_)
-    return ACE_SString ();
+    {
+      return ACE_SString ();
+    }
 
   // get all remaining bytes
   if (length == npos || count > (this->len_ - offset))
-    count = len_ - offset;
+    {
+      count = len_ - offset;
+    }
 
   return ACE_SString (&rep_[offset], count, this->allocator_);
 }

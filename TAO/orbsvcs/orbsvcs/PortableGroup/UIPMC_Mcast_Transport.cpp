@@ -139,7 +139,9 @@ TAO_UIPMC_Mcast_Transport::recv_packet (
 
   // There is nothing left in the socket buffer.
   if (n <= 0)
+  {
     return nullptr;
+  }
 
   // Make sure that we at least have a MIOP header.
   if (static_cast<size_t> (n) < MIOP_MIN_HEADER_SIZE)
@@ -416,7 +418,9 @@ TAO_UIPMC_Mcast_Transport::recv_all (TAO_Resume_Handle &rh)
 
               // Stop attempting to queue more messages if we are not in eager mode.
               if (!eager_dequeue)
+              {
                 break;
+              }
             }
         }
       recv_guard.release ();
@@ -574,7 +578,9 @@ TAO_UIPMC_Mcast_Transport::handle_input (
             }
         }
       else // Process the message.
-        (void) this->process_parsed_messages (&qd, rh);
+        {
+          (void) this->process_parsed_messages (&qd, rh);
+        }
     }
 
   return 0;

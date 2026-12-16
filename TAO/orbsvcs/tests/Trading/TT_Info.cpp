@@ -172,7 +172,9 @@ TT_Info::dump_properties (CosTrading::PropertySeq const& prop_seq,
         }
 
       if (tc == nullptr)
+      {
         continue;
+      }
       int check = tc->equal (TAO_Trader_Test::_tc_StringSeq);
 
       if (check)

@@ -70,16 +70,22 @@ ACE_DLL_Handle::open (ACE_TCHAR const *dll_name,
         }
     }
   else
+  {
     this->dll_name_ = ACE::strnew (dll_name);
+  }
 
   if (!this->open_called_)
+  {
     this->open_called_ = 1;
+  }
 
   // If it hasn't been loaded yet, go ahead and do that now.
   if (this->handle_ == ACE_SHLIB_INVALID_HANDLE)
     {
       if (handle)
-        this->handle_ = handle;
+        {
+          this->handle_ = handle;
+        }
       else
         {
           /*
@@ -122,7 +128,9 @@ ACE_DLL_Handle::open (ACE_TCHAR const *dll_name,
                name_iter.next (name); name_iter.advance ())
             {
               if (this->open_i (name->c_str (), open_mode, errors))
-                break;
+                {
+                  break;
+                }
             }
 
           if (this->handle_ == ACE_SHLIB_INVALID_HANDLE)
@@ -171,9 +179,13 @@ ACE_DLL_Handle::close (int unload)
     // reaches zero, we need to make sure we don't decrement it below
     // zero.
     if (this->refcount_ > 0)
-      --this->refcount_;
+      {
+        --this->refcount_;
+      }
     else
-      this->refcount_ = 0;
+      {
+        this->refcount_ = 0;
+      }
 
     if (ACE::debug ())
       ACELIB_DEBUG ((LM_DEBUG,
@@ -292,7 +304,9 @@ ACE_DLL_Handle::get_handle (bool become_owner)
   if (become_owner)
     {
       if (--this->refcount_ == 0)
-        this->handle_ = ACE_SHLIB_INVALID_HANDLE;
+        {
+          this->handle_ = ACE_SHLIB_INVALID_HANDLE;
+        }
     }
 
   if (ACE::debug ())
@@ -337,7 +351,9 @@ ACE_DLL_Handle::get_dll_names (ACE_TCHAR const *dll_name,
       base_file = base.substr (pos + 1);
     }
   else
+  {
     base_file = base;
+  }
 
   // 2. Locate the file suffix, if there is one. Move the '.' and the
   // suffix to base_suffix.
@@ -364,7 +380,9 @@ ACE_DLL_Handle::get_dll_names (ACE_TCHAR const *dll_name,
   // So we need room for 5 entries in try_names.
   try_names.size (0);
   if ((try_names.max_size () - try_names.size ()) < 5)
+  {
     try_names.max_size (try_names.max_size () + 5);
+  }
 #if defined (ACE_LD_DECORATOR_STR) && !defined (ACE_DISABLE_DEBUG_DLL_CHECK)
   ACE_TString decorator (ACE_LD_DECORATOR_STR);
 #endif
@@ -390,10 +408,14 @@ ACE_DLL_Handle::get_dll_names (ACE_TCHAR const *dll_name,
             break;
           try_this = base_dir;
           if (i < 2)
-            try_this += prefix;
+            {
+              try_this += prefix;
+            }
           try_this += base_file;
           if (base_suffix.length () > 0)
-            try_this += base_suffix;
+            {
+              try_this += base_suffix;
+            }
           else
             {
 #if defined (ACE_LD_DECORATOR_STR) && !defined (ACE_DISABLE_DEBUG_DLL_CHECK)

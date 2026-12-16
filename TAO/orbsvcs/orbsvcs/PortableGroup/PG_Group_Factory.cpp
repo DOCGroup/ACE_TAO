@@ -268,7 +268,9 @@ int TAO::PG_Group_Factory::destroy_group (PortableGroup::ObjectGroupId group_id)
 
       }
     if (result)
+    {
       delete group;
+    }
   }
   return result;
 }
@@ -411,7 +413,9 @@ TAO::PG_Group_Factory::get_group_map ()
                   delete group;
                 }
               else
+              {
                 throw PortableGroup::ObjectGroupNotFound ();
+              }
             }
 
           this->groups_read_ = true;

@@ -167,7 +167,9 @@ MyTask::svc ()
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" (%P|%t) MyTask started\n")));
 
   while (this->my_reactor_->reactor_event_loop_done () == 0)
-    this->my_reactor_->run_reactor_event_loop ();
+    {
+      this->my_reactor_->run_reactor_event_loop ();
+    }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" (%t) MyTask finished\n")));
   return 0;

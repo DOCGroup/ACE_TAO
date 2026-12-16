@@ -128,7 +128,9 @@ inc_count (ClientData client_data, Tcl_Interp *interp,int, char **)
   // eval (command);
   const char *varValue = Tcl_SetVar (interp,(char *)client_data,new_string,TCL_LEAVE_ERR_MSG);
   if (varValue == nullptr)
-    return TCL_ERROR;
+    {
+      return TCL_ERROR;
+    }
   return TCL_OK;
 }
 
@@ -211,9 +213,13 @@ int
 init (Tcl_Interp *interp)
 {
   if (Tcl_Init (interp) == TCL_ERROR)
-    return TCL_ERROR;
+    {
+      return TCL_ERROR;
+    }
   if (Tk_Init (interp) == TCL_ERROR)
-    return TCL_ERROR;
+    {
+      return TCL_ERROR;
+    }
   return TCL_OK;
 }
 

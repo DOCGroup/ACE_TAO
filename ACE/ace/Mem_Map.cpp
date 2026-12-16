@@ -72,7 +72,9 @@ ACE_Mem_Map::map_it (ACE_HANDLE handle,
   // unmap() before (potentially) mapping to the same location.
   int const unmap_result = this->unmap ();
   if (unmap_result != 0)
-    return unmap_result;
+    {
+      return unmap_result;
+    }
 #endif /* ACE_LACKS_AUTO_MMAP_REPLACEMENT */
 
   this->base_addr_ = addr;
@@ -159,12 +161,16 @@ ACE_Mem_Map::map_it (ACE_HANDLE handle,
                               "",
                               1,
                               null_byte_position) == -1)
-            return -1;
+            {
+              return -1;
+            }
         }
       }
     else
       // Unmappable file type.
-      return -1;
+      {
+        return -1;
+      }
 
   this->base_addr_ = ACE_OS::mmap (this->base_addr_,
                                      this->length_,
@@ -193,7 +199,9 @@ ACE_Mem_Map::open (ACE_TCHAR const *file_name,
 #endif /* ACE_INTEGRITY */
 
   if (this->handle_ == ACE_INVALID_HANDLE)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       ACE_OS::strsncpy (this->filename_,
@@ -223,7 +231,9 @@ ACE_Mem_Map::map (ACE_TCHAR const *file_name,
                   flags,
                   mode,
                   sa) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     return this->map_it (this->handle (),
                          len,

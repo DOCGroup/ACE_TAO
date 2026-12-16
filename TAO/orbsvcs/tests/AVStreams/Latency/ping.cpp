@@ -229,7 +229,9 @@ Ping_Recv_Callback::receive_frame (ACE_Message_Block *frame,
           ACE_hrtime_t stamp;
 
           if (i->length () < sizeof(stamp))
-            return 0;
+            {
+              return 0;
+            }
 
           ACE_OS::memcpy (std::addressof (stamp), i->rd_ptr (), sizeof(stamp));
 
@@ -245,7 +247,9 @@ Ping_Recv_Callback::receive_frame (ACE_Message_Block *frame,
             }
 
           if (respond)
-            pong_callback.send_response (stamp);
+            {
+              pong_callback.send_response (stamp);
+            }
         }
     }
   else

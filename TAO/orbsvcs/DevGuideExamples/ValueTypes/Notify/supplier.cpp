@@ -174,7 +174,9 @@ public:
 
   void disconnect_self() {
     if (! connected_)
+    {
       return;
+    }
     connected_ = false;
     reactor_->cancel_timer(this);
     poa_->deactivate_object(id_.in());

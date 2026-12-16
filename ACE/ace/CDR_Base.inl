@@ -183,7 +183,9 @@ ACE_INLINE size_t
 ACE_CDR::first_size (size_t minsize)
 {
   if (minsize == 0)
-    return ACE_CDR::DEFAULT_BUFSIZE;
+    {
+      return ACE_CDR::DEFAULT_BUFSIZE;
+    }
 
   size_t newsize = ACE_CDR::DEFAULT_BUFSIZE;
   while (newsize < minsize)
@@ -528,9 +530,13 @@ ACE_CDR::Fixed::ltrim ()
 {
   for (int i = this->digits_ - 1; i >= this->scale_ && i > 0; --i)
     if (this->digit (i) == 0)
-      --this->digits_;
+      {
+        --this->digits_;
+      }
     else
-      break;
+      {
+        break;
+      }
 }
 
 ACE_INLINE ACE_CDR::Fixed

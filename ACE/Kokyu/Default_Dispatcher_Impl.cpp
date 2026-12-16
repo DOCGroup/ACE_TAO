@@ -117,7 +117,9 @@ Default_Dispatcher_Impl::dispatch_i (Dispatch_Command const* cmd,
 {
   //delegate to the appropriate task
   if (qos_info.preemption_priority_ < 0)
-    return -1;
+    {
+      return -1;
+    }
 
   Dispatcher_Task* task =
     find_task_with_preemption_prio (qos_info.preemption_priority_);

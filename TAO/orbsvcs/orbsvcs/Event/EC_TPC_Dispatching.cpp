@@ -71,9 +71,13 @@ TAO_EC_TPC_Dispatching::add_consumer (RtecEventComm::PushConsumer_ptr consumer)
                                    dtask);
   char const* explanation {};
   if (bindresult == -1)
-    explanation = "general failure";
+    {
+      explanation = "general failure";
+    }
   else if (bindresult == 1)
-    explanation = "entry already exists";
+    {
+      explanation = "entry already exists";
+    }
 
   if (explanation != nullptr)
     {
@@ -136,7 +140,9 @@ TAO_EC_TPC_Dispatching::shutdown ()
     {
       MAPTYPE::ENTRY* entry {};
       if (! iter.next(entry))
+      {
         continue;
+      }
 
       entry->int_id_->putq (new TAO_EC_Shutdown_Task_Command);
       iter.advance ();
@@ -151,7 +157,9 @@ TAO_EC_TPC_Dispatching::shutdown ()
     {
       MAPTYPE::ENTRY* entry {};
       if (! iter.next(entry))
+      {
         continue;
+      }
 
       CORBA::release (entry->ext_id_);
       iter.advance ();

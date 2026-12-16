@@ -59,7 +59,9 @@ TAO::TypeCode::Value<StringType,
     && (enc << this->nfields_);
 
   if (!success)
-    return false;
+    {
+      return false;
+    }
 
   Value_Field<StringType, TypeCodeType> const * const begin =
     &this->fields_[0];
@@ -76,7 +78,9 @@ TAO::TypeCode::Value<StringType,
                        ACE_Utils::truncate_cast<CORBA::ULong> (
                            offset + enc.total_length ()))
           || !(enc << field.visibility))
-        return false;
+        {
+          return false;
+        }
     }
 
   return
@@ -155,7 +159,9 @@ TAO::TypeCode::Value<StringType,
     tc->type_modifier ();
 
   if (tc_type_modifier != this->type_modifier_)
-    return false;
+    {
+      return false;
+    }
 
   CORBA::TypeCode_var rhs_concrete_base_type =
     tc->concrete_base_type ();
@@ -164,13 +170,17 @@ TAO::TypeCode::Value<StringType,
     this->equal (rhs_concrete_base_type.in ());
 
   if (!equal_concrete_base_types)
-    return false;
+    {
+      return false;
+    }
 
   CORBA::ULong const tc_nfields =
     tc->member_count ();
 
   if (tc_nfields != this->nfields_)
-    return false;
+    {
+      return false;
+    }
 
   for (CORBA::ULong i = 0; i < this->nfields_; ++i)
     {
@@ -181,14 +191,18 @@ TAO::TypeCode::Value<StringType,
       CORBA::Visibility const rhs_visibility = tc->member_visibility (i);
 
       if (lhs_visibility != rhs_visibility)
-        return false;
+        {
+          return false;
+        }
 
       char const * const lhs_name =
         Traits<StringType>::get_string (lhs_field.name);
       char const * const rhs_name = tc->member_name (i);
 
       if (std::strcmp (lhs_name, rhs_name) != 0)
-        return false;
+        {
+          return false;
+        }
 
       CORBA::TypeCode_ptr const lhs_tc =
         Traits<StringType>::get_typecode (lhs_field.type);
@@ -199,7 +213,9 @@ TAO::TypeCode::Value<StringType,
         lhs_tc->equal (rhs_tc.in ());
 
       if (!equal_members)
-        return false;
+        {
+          return false;
+        }
     }
 
   return true;
@@ -219,7 +235,9 @@ TAO::TypeCode::Value<StringType,
     tc->type_modifier ();
 
   if (tc_type_modifier != this->type_modifier_)
-    return false;
+    {
+      return false;
+    }
 
   CORBA::TypeCode_var rhs_concrete_base_type =
     tc->concrete_base_type ();
@@ -228,7 +246,9 @@ TAO::TypeCode::Value<StringType,
     this->equivalent (rhs_concrete_base_type.in ());
 
   if (!equivalent_concrete_base_types)
-    return false;
+    {
+      return false;
+    }
 
   // Perform a structural comparison, excluding the name() and
   // member_name() operations.
@@ -237,7 +257,9 @@ TAO::TypeCode::Value<StringType,
     tc->member_count ();
 
   if (tc_nfields != this->nfields_)
-    return false;
+    {
+      return false;
+    }
 
   for (CORBA::ULong i = 0; i < this->nfields_; ++i)
     {
@@ -250,7 +272,9 @@ TAO::TypeCode::Value<StringType,
         tc->member_visibility (i);
 
       if (lhs_visibility != rhs_visibility)
-        return false;
+        {
+          return false;
+        }
 
       CORBA::TypeCode_ptr const lhs_tc =
         Traits<StringType>::get_typecode (lhs_field.type);
@@ -261,7 +285,9 @@ TAO::TypeCode::Value<StringType,
         lhs_tc->equivalent (rhs_tc.in ());
 
       if (!equiv_types)
-        return false;
+        {
+          return false;
+        }
     }
 
   return true;
@@ -376,7 +402,9 @@ TAO::TypeCode::Value<StringType,
   // Ownership is retained by the TypeCode, as required by the C++
   // mapping.
   if (index >= this->nfields_)
-    throw ::CORBA::TypeCode::Bounds ();
+    {
+      throw ::CORBA::TypeCode::Bounds ();
+    }
 
   return Traits<StringType>::get_string (this->fields_[index].name);
 }
@@ -392,7 +420,9 @@ TAO::TypeCode::Value<StringType,
                      RefCountPolicy>::member_type_i (CORBA::ULong index) const
 {
   if (index >= this->nfields_)
-    throw ::CORBA::TypeCode::Bounds ();
+    {
+      throw ::CORBA::TypeCode::Bounds ();
+    }
 
   return
     CORBA::TypeCode::_duplicate (
@@ -410,7 +440,9 @@ TAO::TypeCode::Value<StringType,
                      RefCountPolicy>::member_visibility_i (CORBA::ULong index) const
 {
   if (index >= this->nfields_)
-    throw ::CORBA::TypeCode::Bounds ();
+    {
+      throw ::CORBA::TypeCode::Bounds ();
+    }
 
   return this->fields_[index].visibility;
 }

@@ -26,11 +26,15 @@ test (ACE_Configuration *config,
   if (config->set_string_value (testsection,
                                 ACE_TEXT ("stvalue"),
                                 ACE_TEXT ("stvaluetest")))
+  {
     return -3;
+  }
 
   else if (config->remove_value (testsection,
                                  ACE_TEXT ("stvalue")))
+  {
     return -4;
+  }
   // Make sure it's really gone
   else if (0 == config->get_string_value (testsection,
                                           ACE_TEXT ("stvalue"),
@@ -42,7 +46,9 @@ test (ACE_Configuration *config,
   else if (config->set_string_value (testsection,
                                      ACE_TEXT ("stvalue"),
                                      ACE_TEXT ("stvaluetest")))
+  {
     return -3;
+  }
   else if (config->set_string_value (testsection,
                                      ACE_TEXT ("stvalue"),
                                      ACE_TEXT ("second stvaluetest")))
@@ -53,41 +59,57 @@ test (ACE_Configuration *config,
   else if (config->set_integer_value (testsection,
                                       ACE_TEXT ("intvalue"),
                                       77))
+  {
     return -4;
+  }
   // Reset to the value we test for below
   else if (config->set_integer_value (testsection,
                                       ACE_TEXT ("intvalue"),
                                       42))
+  {
     return -4;
+  }
 
   static size_t const data_len = 80;
   u_char data[data_len];
 
   for (size_t i = 0; i < data_len ; ++i)
+  {
     data[i] = static_cast<u_char> (i + 128);
+  }
 
   if (config->set_binary_value (testsection,
                                 ACE_TEXT ("binvalue"),
                                 data,
                                 data_len))
+  {
     return -5;
+  }
 
   // Get the values and compare
   if (config->get_string_value (testsection,
                                 ACE_TEXT ("stvalue"),
                                 stvalue))
+  {
     return -6;
+  }
   else if (stvalue != ACE_TEXT ("second stvaluetest"))
+  {
     return -7;
+  }
 
   u_int intvalue;
 
   if (config->get_integer_value (testsection,
                                  ACE_TEXT ("intvalue"),
                                  intvalue))
+  {
     return -8;
+  }
   else if (intvalue != 42)
+  {
     return -9;
+  }
 
   u_char* data_out {};
 
@@ -99,7 +121,9 @@ test (ACE_Configuration *config,
                                   ACE_TEXT ("binvalue"),
                                   data_tmp,
                                   length))
+    {
       return -10;
+    }
 
     data_out = reinterpret_cast <u_char *> (data_tmp);
   }
@@ -109,7 +133,9 @@ test (ACE_Configuration *config,
   // compare em
   for (size_t j = 0; j < data_len; ++j)
     if (the_data[j] != data[j])
+    {
       return -11;
+    }
 
   delete [] the_data;
 
@@ -127,25 +153,37 @@ test (ACE_Configuration *config,
       if (name == ACE_TEXT ("stvalue"))
         {
           if (type != ACE_Configuration::STRING)
+          {
             return -12;
+          }
           if (found[0] != 0)
+          {
             return -12;
+          }
           found[0] = 1;
         }
       else if (name == ACE_TEXT ("intvalue"))
         {
           if (type != ACE_Configuration::INTEGER)
+          {
             return -13;
+          }
           if (found[1] != 0)
+          {
             return -13;
+          }
           found[1] = 1;
         }
       else if (name == ACE_TEXT ("binvalue"))
         {
           if (type != ACE_Configuration::BINARY)
+          {
             return -14;
+          }
           if (found[2] != 0)
+          {
             return -14;
+          }
           found[2] = 1;
         }
       index++;
@@ -153,7 +191,9 @@ test (ACE_Configuration *config,
 
   // Make sure we got three values.
   if (index != 3 || !found[0] || !found[1] || !found[2])
+  {
     return -15;
+  }
 
   {
     // Add some subsections. This part is a separate scope to be sure
@@ -167,17 +207,23 @@ test (ACE_Configuration *config,
                               ACE_TEXT ("test2"),
                               true,
                               test2))
+    {
       return -16;
+    }
     else if (config->open_section (testsection,
                                    ACE_TEXT ("test3"),
                                    true,
                                    test3))
+    {
       return -17;
+    }
     else if (config->open_section (testsection,
                                    ACE_TEXT ("test4"),
                                    true,
                                    test4))
+    {
       return -18;
+    }
   }
 
   // Test enumerate sections.
@@ -215,7 +261,9 @@ test (ACE_Configuration *config,
     }
 
   if (index != 3 || !found[0] || !found[1] || !found[2])
+  {
     return -19;
+  }
 
   // Remove a subsection
   if (config->remove_section (testsection,
@@ -230,7 +278,9 @@ test (ACE_Configuration *config,
   if (!config->remove_section (testsection,
                                ACE_TEXT ("test2"),
                                false))
+  {
     return -21;
+  }
 
   return 0;
 }
@@ -249,11 +299,15 @@ test (ACE_Configuration *config)
                               ACE_TEXT ("test"),
                               true,
                               testsection))
+    {
       return -2;
+    }
 
     int const ret_val = test (config, testsection);
     if (ret_val)
+    {
       return ret_val;
+    }
   }
 
   // Try to remove the testsection root, it should fail since it still
@@ -261,7 +315,9 @@ test (ACE_Configuration *config)
   if (!config->remove_section (root,
                                ACE_TEXT ("test"),
                                false))
+  {
     return -22;
+  }
 
   {
     // Test find section, and be sure the key is closed before testing the
@@ -272,14 +328,18 @@ test (ACE_Configuration *config)
                               ACE_TEXT ("test"),
                               false,
                               result))
+    {
       return -23;
+    }
   }
 
   // Now test the recursive remove.
   if (config->remove_section (root,
                               ACE_TEXT ("test"),
                               true))
+  {
     return -24;
+  }
 
   // Make sure its not there
   ACE_Configuration_Section_Key testsectiongone;
@@ -287,7 +347,9 @@ test (ACE_Configuration *config)
                              ACE_TEXT ("test"),
                              false,
                              testsectiongone))
+  {
     return -25;
+  }
 
   return 0;
 }
@@ -303,22 +365,30 @@ test_subkey_path (ACE_Configuration* config)
                             ACE_TEXT ("Software\\ACETEST\\test"),
                             true,
                             testsection))
+  {
     return -26;
+  }
 
   int const ret_val = test (config, testsection);
   if (ret_val)
+  {
     return ret_val;
+  }
 
   if (config->open_section (root,
                             ACE_TEXT ("Software"),
                             false,
                             testsection))
+  {
     return -27;
+  }
 
   if (config->remove_section (testsection,
                               ACE_TEXT ("ACETEST"),
                               true))
+  {
     return -28;
+  }
 
   return 0;
 }
@@ -657,65 +727,93 @@ build_config_object (ACE_Configuration& cfg)
                         ACE_TEXT ("network"),
                         true,
                         NetworkSection))
+  {
     return -1;
+  }
 
   if (cfg.set_integer_value (NetworkSection,
                              ACE_TEXT ("TimeToLive"),
                              100))
+  {
     return -2;
+  }
   else if (cfg.set_string_value (NetworkSection,
                                  ACE_TEXT ("Delay"),
                                  ACE_TString (ACE_TEXT ("FALSE"))))
+  {
     return -3;
+  }
   else if (cfg.set_string_value (NetworkSection,
                                  ACE_TEXT ("DestIPAddress"),
                                  ACE_TString (ACE_TEXT ("localhost"))))
+  {
     return -4;
+  }
   else if (cfg.set_integer_value (NetworkSection,
                                   ACE_TEXT ("DestPort"),
                                   12670))
+  {
     return -5;
+  }
   else if (cfg.set_integer_value (NetworkSection,
                                   ACE_TEXT ("ReconnectInterval"),
                                   3))
+  {
     return -6;
+  }
 
   if (cfg.open_section (root,
                         ACE_TEXT ("logger"),
                         true,
                         LoggerSection))
+  {
     return -7;
+  }
 
   if (cfg.set_string_value (LoggerSection,
                             ACE_TEXT ("Heading"),
                             ACE_TString (ACE_TEXT ("ACE - Adaptive Communication Environment"))))
+  {
     return -8;
+  }
   else if (cfg.set_integer_value (LoggerSection,
                                   ACE_TEXT ("SeekIndex"),
                                   14))
+  {
     return -9;
+  }
   else if (cfg.set_integer_value (LoggerSection,
                                   ACE_TEXT ("TraceLevel"),
                                   6))
+  {
     return -10;
+  }
   else if (cfg.set_string_value (LoggerSection,
                                  ACE_TEXT ("Justification"),
                                  ACE_TString (ACE_TEXT ("left_justified"))))
+  {
     return -11;
+  }
   else if (cfg.set_string_value (LoggerSection,
                                  ACE_TEXT ("LogFilePath"),
                                  ACE_TString (ACE_TEXT ("log/"))))
+  {
     return -12;
+  }
   else if (cfg.set_string_value (LoggerSection,
                                  ACE_TEXT ("TransactionFilePath"),
                                  ACE_TString (ACE_TEXT ("data/"))))
+  {
     return -13;
+  }
 
   if (cfg.open_section (root,
                         ACE_TEXT ("binary"),
                         true,
                         BinarySection))
+  {
     return -14;
+  }
 
   u_char data[80];
 
@@ -726,7 +824,9 @@ build_config_object (ACE_Configuration& cfg)
                             ACE_TEXT ("data"),
                             data,
                             80))
+  {
     return -15;
+  }
 
   ACE_TString string((ACE_TCHAR*) nullptr);// = '0';
   // Try to set the unnamed, default value.
@@ -1050,7 +1150,9 @@ iniCompare (ACE_Configuration_Heap& fromFile, ACE_Configuration_Heap& original)
                               while (binary_length)
                                 {
                                   if (ptr != binary_data)
+                                  {
                                     originalString += ACE_TEXT (",");
+                                  }
 
                                   ACE_OS::snprintf (bin_value, 3,
                                                     ACE_TEXT ("%02x"),
@@ -1064,7 +1166,9 @@ iniCompare (ACE_Configuration_Heap& fromFile, ACE_Configuration_Heap& original)
                         }// end if originalType was binary
                       else
                         // if the type is invalid, then go ahead and fail it.
+                      {
                         rc = false;
+                      }
                     }// end if the original type was not a string.
                   else
                     {
@@ -1118,7 +1222,9 @@ iniCompare (ACE_Configuration_Heap& fromFile, ACE_Configuration_Heap& original)
          (!original.enumerate_sections (originalRoot,
                                         sectionIndex,
                                         sectionName)))
+  {
     ++sectionIndex;
+  }
 
   rc = sectionIndex == 0;
 
@@ -1137,12 +1243,16 @@ int Config_Test::change_one (ACE_Configuration &cfg, u_int a)
                         ACE_TEXT ("network"),
                         true,
                         NetworkSection))
+  {
     return -1;
+  }
 
   if (cfg.set_integer_value (NetworkSection,
                              ACE_TEXT ("TimeToLive"),
                              a))
+  {
     return -2;
+  }
 
   return 0;
 }
@@ -1517,7 +1627,9 @@ Config_Test::get_section_boolean (ACE_Configuration&             config,
            pSrc++)
         // Convert to uppercase
         if (ACE_OS::ace_islower (*pSrc))
+        {
           *pSrc = ACE_OS::ace_tolower (*pSrc);
+        }
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("%s = %s\n"),
@@ -1526,10 +1638,14 @@ Config_Test::get_section_boolean (ACE_Configuration&             config,
 
       if (ACE_OS::strcmp (pszString,
                           ACE_TEXT ("TRUE")) == 0)
+      {
         *pVariable = 1;
+      }
       else if (ACE_OS::strcmp (pszString,
                                ACE_TEXT ("FALSE")) == 0)
+      {
         *pVariable = 0;
+      }
     }
 }
 

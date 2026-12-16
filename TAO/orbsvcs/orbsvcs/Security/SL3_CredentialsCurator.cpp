@@ -49,7 +49,9 @@ TAO::SL3::CredentialsCurator_ptr
 TAO::SL3::CredentialsCurator::_duplicate (TAO::SL3::CredentialsCurator_ptr obj)
 {
   if (!CORBA::is_nil (obj))
+  {
     obj->_add_ref ();
+  }
 
   return obj;
 }
@@ -216,7 +218,9 @@ TAO::SL3::CredentialsCurator:: register_acquirer_factory (
   TAO::SL3::CredentialsAcquirerFactory * factory)
 {
   if (acquisition_method == nullptr || factory == nullptr)
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   CORBA::String_var method = CORBA::string_dup (acquisition_method);
 
@@ -226,9 +230,13 @@ TAO::SL3::CredentialsCurator:: register_acquirer_factory (
     this->acquirer_factories_.bind (method.in (), factory);
 
   if (result == 1)  // Entry already exists in table.
-    throw CORBA::BAD_INV_ORDER ();
+    {
+      throw CORBA::BAD_INV_ORDER ();
+    }
   else if (result == -1)  // Failure.
-    throw CORBA::INTERNAL ();
+    {
+      throw CORBA::INTERNAL ();
+    }
 
 
   // CredentialsCurator now owns the acquisition method id.

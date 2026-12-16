@@ -424,7 +424,9 @@ namespace ACE_TMCast
             Recv* data = dynamic_cast<Recv*> (m.get ());
 
             if (size < data->size ())
+            {
               throw Group::InsufficienSpace ();
+            }
 
             ACE_OS::memcpy (msg, data->payload (), data->size ());
 

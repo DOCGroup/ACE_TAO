@@ -156,7 +156,9 @@ namespace TAO
         // LOCATION_FORWARD).
         if (status == PortableInterceptor::SYSTEM_EXCEPTION
             || status == PortableInterceptor::USER_EXCEPTION)
-          throw;
+          {
+            throw;
+          }
       }
   }
 
@@ -225,7 +227,9 @@ namespace TAO
         // LOCATION_FORWARD).
         if (status == PortableInterceptor::SYSTEM_EXCEPTION
             || status == PortableInterceptor::USER_EXCEPTION)
-          throw;
+          {
+            throw;
+          }
       }
   }
 
@@ -275,9 +279,13 @@ namespace TAO
       case TAO::TAO_INVOKE_RESTART:
         if (invocation_base.reply_status () == GIOP::LOCATION_FORWARD ||
             invocation_base.reply_status () == GIOP::LOCATION_FORWARD_PERM)
-          reply_status = PortableInterceptor::LOCATION_FORWARD;
+          {
+            reply_status = PortableInterceptor::LOCATION_FORWARD;
+          }
         else
-          reply_status = PortableInterceptor::TRANSPORT_RETRY;
+          {
+            reply_status = PortableInterceptor::TRANSPORT_RETRY;
+          }
         break;
       case TAO::TAO_INVOKE_USER_EXCEPTION:
         reply_status = PortableInterceptor::USER_EXCEPTION;

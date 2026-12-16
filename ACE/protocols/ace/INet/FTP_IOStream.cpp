@@ -50,7 +50,9 @@ namespace ACE
       {
         if (this->stream_ == nullptr) return -1;
         if (ACE::IOS::BufferedStreamBuffer::sync () == -1)
+        {
           return -1;
+        }
         return this->stream_->sync ();
       }
 

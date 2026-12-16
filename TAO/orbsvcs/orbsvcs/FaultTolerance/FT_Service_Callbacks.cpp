@@ -63,7 +63,9 @@ TAO_FT_Service_Callbacks::object_is_nil (CORBA::Object_ptr obj)
 
   // If the profile count is zero then return true
   if (count == 0)
+  {
     return true;
+  }
   else
     {
       // else if each of the profile is nil
@@ -160,7 +162,9 @@ TAO_FT_Service_Callbacks::hash_ft (TAO_Profile *p, CORBA::ULong max)
   tc.tag = IOP::TAG_FT_GROUP;
 
   if (this_comp.get_component (tc) == 0)
+  {
     return 0;
+  }
 
   // extract the group component
   TAO_InputCDR cdr (reinterpret_cast<char const*> (tc.component_data.get_buffer ()),
@@ -252,7 +256,9 @@ TAO_FT_Service_Callbacks::raise_comm_failure (
 {
   if (this->restart_policy_check (context_list,
                                   profile))
+  {
     return TAO::TAO_INVOKE_RESTART;
+  }
 
   // As the right tags are not found close the connection and throw an
   // exception
@@ -270,7 +276,9 @@ TAO_FT_Service_Callbacks::raise_transient_failure (
 {
   if (this->restart_policy_check (service,
                                   profile))
+  {
     return TAO::TAO_INVOKE_RESTART;
+  }
 
   // Unlike COMM_FAILURE do not raise an exception since the
   // completion status is not known and no assumption can be made.

@@ -73,7 +73,9 @@ connector (void *)
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("(%t) buffer recv from connector failed\n")));
       else
-        conbuf[i] = c;
+        {
+          conbuf[i] = c;
+        }
     }
 
   conbuf[i] = '\0';

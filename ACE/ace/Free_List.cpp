@@ -80,7 +80,9 @@ ACE_Locked_Free_List<T, ACE_LOCK>::remove ()
 
   // If we are at the low water mark, add some nodes
   if (this->mode_ != ACE_PURE_FREE_LIST && this->size_ <= this->lwm_)
-    this->alloc (this->inc_);
+    {
+      this->alloc (this->inc_);
+    }
 
   // Remove a node
   T *temp = this->free_list_;

@@ -197,7 +197,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         parse_args (argc, argv);
 
       if (parse_args_result != 0)
+      {
         return parse_args_result;
+      }
 
       // Obtain the RootPOA.
       CORBA::Object_var obj =
@@ -260,12 +262,16 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           activator2.activate () != 0 ||
           deactivator1.activate () != 0 ||
           deactivator2.activate () != 0)
+      {
         return -1;
+      }
 
       int result = ACE_Thread_Manager::instance ()->wait ();
 
       if (result != 0)
+      {
         return result;
+      }
 
       root_poa->destroy (true, true);
 

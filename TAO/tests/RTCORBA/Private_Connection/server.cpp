@@ -84,7 +84,9 @@ check_for_nil (CORBA::Object_ptr obj, char const *msg)
                        msg),
                       -1);
   else
+  {
     return 0;
+  }
 }
 
 int
@@ -142,7 +144,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (object.in ());
       if (check_for_nil (root_poa.in (), "RootPOA") == -1)
+      {
         return -1;
+      }
 
       // POAManager.
       PortableServer::POAManager_var poa_manager =
@@ -159,14 +163,18 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                               &server_impl1,
                               ior_output_file1);
       if (result == -1)
+      {
         return -1;
+      }
 
       result = create_object (root_poa.in (),
                               orb.in (),
                               &server_impl2,
                               ior_output_file2);
       if (result == -1)
+      {
         return -1;
+      }
 
       // Run ORB Event loop.
       poa_manager->activate ();

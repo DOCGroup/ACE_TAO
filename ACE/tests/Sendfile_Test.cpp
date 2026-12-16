@@ -75,7 +75,9 @@ client (void *arg)
   // The server will verify that this data pattern gets there intact.
 
   for (i = 0; i < sizeof buffer; ++i)
-    buffer[i] = static_cast<u_char> (i);
+    {
+      buffer[i] = static_cast<u_char> (i);
+    }
 
   ACE_TCHAR const file[] = ACE_TEXT ("Sendfile_Test_File");
   static size_t const file_sz = sizeof (file) / sizeof (file[0]);
@@ -154,7 +156,9 @@ client (void *arg)
 cleanup:
   cli_stream.close ();
   if (in_fd != ACE_INVALID_HANDLE)
+  {
     (void) ACE_OS::close (in_fd);
+  }
 
   return nullptr;
 }

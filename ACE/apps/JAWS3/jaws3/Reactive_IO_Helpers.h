@@ -62,7 +62,9 @@ public:
   ~JAWS_IO_Reactive_Handler () override
   {
     if (this->timer_id_ != -1)
-      ACE_Reactor::instance ()->cancel_timer (this->timer_id_);
+      {
+        ACE_Reactor::instance ()->cancel_timer (this->timer_id_);
+      }
   }
 
 private:

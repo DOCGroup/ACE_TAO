@@ -105,7 +105,9 @@ TAO_AV_Endpoint_Reactive_Strategy <T_StreamEndpoint, T_VDev, T_MediaCtrl>::activ
       // Bridge pattern. Allow subclasses to override this behavior
       T_VDev *vdev {};
       if (this->make_vdev (vdev) == -1)
-        return -1;
+        {
+          return -1;
+        }
 
       // Activate the object under the root poa.
 //      CORBA::String_var vdev_ior = this->activate_with_poa (vdev,
@@ -134,7 +136,9 @@ TAO_AV_Endpoint_Reactive_Strategy <T_StreamEndpoint, T_VDev, T_MediaCtrl>::activ
     {
       // Bridge pattern. Subclasses can override this
       if (this->make_mediactrl ( media_ctrl_servant_ ) == -1)
-        return -1;
+        {
+          return -1;
+        }
 
       // Associate the media controller object reference with the vdev, as per the OMG spec
       CORBA::Any anyval;
@@ -235,7 +239,9 @@ TAO_AV_Endpoint_Reactive_Strategy_A <T_StreamEndpoint, T_VDev, T_MediaCtrl>::act
     {
       // Use the bridge method
       if (this->make_stream_endpoint (this->stream_endpoint_a_servant_) == -1)
-        return -1;
+        {
+          return -1;
+        }
 
       // Save the object references, so that create_a can return them
       this->stream_endpoint_a_ = this->stream_endpoint_a_servant_->_this ();
@@ -277,7 +283,9 @@ TAO_AV_Endpoint_Reactive_Strategy_B <T_StreamEndpoint, T_VDev, T_MediaCtrl>::act
   try
     {
       if (this->make_stream_endpoint ( this->stream_endpoint_b_servant_ ) == -1)
-        return -1;
+        {
+          return -1;
+        }
 
       this->stream_endpoint_b_ = this->stream_endpoint_b_servant_->_this ();
     }
@@ -392,15 +400,21 @@ TAO_AV_Child_Process  <T_StreamEndpoint, T_VDev, T_MediaCtrl>::activate_objects 
     {
       // bridge method to make a new stream endpoint
       if (this->make_stream_endpoint (this->stream_endpoint_) == -1)
-        return -1;
+        {
+          return -1;
+        }
 
       // bridge method to make a new vdev
       if (this->make_vdev (this->vdev_) == -1)
-        return -1;
+        {
+          return -1;
+        }
 
       // bridge method to make a new media controller
       if (this->make_mediactrl (this->media_ctrl_) == -1)
-        return -1;
+        {
+          return -1;
+        }
 
       // activate the stream_endpoint
       CORBA::String_var stream_endpoint_ior = this->activate_with_poa (this->stream_endpoint_);
@@ -634,7 +648,9 @@ TAO_AV_Child_Process<T_StreamEndpoint, T_VDev, T_MediaCtrl>::unbind_names ()
   try
     {
       if (CORBA::is_nil (this->naming_context_.in ()) == 0)
-        return 0;
+        {
+          return 0;
+        }
       this->naming_context_->unbind (this->stream_endpoint_name_);
 
       this->naming_context_->unbind (this->vdev_name_);

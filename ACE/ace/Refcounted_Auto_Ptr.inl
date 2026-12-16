@@ -37,7 +37,9 @@ ACE_Refcounted_Auto_Ptr_Rep<X, ACE_LOCK>::create (X *p)
   // Yes set ref count to zero.
   ACE_Refcounted_Auto_Ptr_Rep<X, ACE_LOCK> *temp = internal_create (p);
   if (!temp)
-    throw std::bad_alloc ();
+    {
+      throw std::bad_alloc ();
+    }
    return temp;
 }
 
@@ -45,7 +47,9 @@ template <class X, class ACE_LOCK> inline ACE_Refcounted_Auto_Ptr_Rep<X, ACE_LOC
 ACE_Refcounted_Auto_Ptr_Rep<X, ACE_LOCK>::attach (ACE_Refcounted_Auto_Ptr_Rep<X, ACE_LOCK>*& rep)
 {
   if (rep == nullptr)
-    return nullptr;
+    {
+      return nullptr;
+    }
 
   ++rep->ref_count_;
 
@@ -56,10 +60,14 @@ template <class X, class ACE_LOCK> inline void
 ACE_Refcounted_Auto_Ptr_Rep<X, ACE_LOCK>::detach (ACE_Refcounted_Auto_Ptr_Rep<X, ACE_LOCK>*& rep)
 {
   if (rep == nullptr)
-    return;
+    {
+      return;
+    }
 
   if (rep->ref_count_-- == 0)
-    delete rep;
+    {
+      delete rep;
+    }
 }
 
 template <class X, class ACE_LOCK> inline
@@ -150,7 +158,9 @@ ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::reset (X *p)
   // Avoid deleting the underlying auto_ptr if assigning the same actual
   // pointer value.
   if (this->get () == p)
-    return;
+    {
+      return;
+    }
 
   AUTO_REFCOUNTED_PTR_REP *old_rep = this->rep_;
   if ((this->rep_ = AUTO_REFCOUNTED_PTR_REP::create (p)) != 0)

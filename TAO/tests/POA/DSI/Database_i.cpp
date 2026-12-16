@@ -57,7 +57,9 @@ DatabaseImpl::Entry::invoke (CORBA::ServerRequest_ptr request)
       this->is_a (request);
     }
   else
+  {
     throw CORBA::NO_IMPLEMENT ();
+  }
 }
 
 void
@@ -134,7 +136,9 @@ DatabaseImpl::Agent::create_entry (char const *key,
   // Create a new entry in the database:
   if (std::strcmp (entry_type, "Employee") != 0
       || initial_attributes.length () != 2)
+  {
     throw Database::Unknown_Type ();
+  }
 
   char const *name {};
   CORBA::Long id = 0;
@@ -146,7 +150,9 @@ DatabaseImpl::Agent::create_entry (char const *key,
 
   if (std::strcmp (first.name.in (), "name") != 0
       || std::strcmp (second.name.in (), "id") != 0)
+  {
     throw Database::Unknown_Type ();
+  }
 
   first.value >>= name;
   second.value >>= id;
@@ -190,7 +196,9 @@ DatabaseImpl::Agent::find_entry (char const *key,
                                  char const *entry_type)
 {
   if (std::strcmp (entry_type, "Employee") != 0)
+  {
     throw Database::Unknown_Type ();
+  }
 
   void *temp {};
   Database::Entry_var entry;
@@ -234,7 +242,9 @@ DatabaseImpl::Agent::destroy_entry (char const *key,
                                     char const *entry_type)
 {
   if (std::strcmp (entry_type, "Employee") != 0)
+  {
     throw Database::Unknown_Type ();
+  }
 
   void *temp {};
   if (DATABASE::instance ()->unbind (key, temp) == 0)

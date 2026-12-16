@@ -76,7 +76,9 @@ TAO_Trader_Base::is_valid_property_name (char const* ident)
   bool return_value = false;
 
   if (ident == nullptr)
+  {
     return return_value;
+  }
 
   size_t length = std::strlen (ident);
   if (length >= 1 && ACE_OS::ace_isalpha (ident[0]))
@@ -101,7 +103,9 @@ TAO_Trader_Base::is_valid_identifier_name (char const* ident)
   static char const * const double_colon = "::";
 
   if (ident == nullptr)
+  {
     return false;
+  }
 
   int return_value = 1;
 
@@ -137,7 +141,9 @@ TAO_Trader_Base::is_valid_identifier_name (char const* ident)
           }
       }
     else
+    {
       return_value = false;
+    }
 
     if (pos)
       {
@@ -280,9 +286,13 @@ TAO_Import_Attributes_i::def_search_card (CORBA::ULong new_value)
   ACE_WRITE_GUARD (ACE_Lock, ace_mon, this->locker_.lock ());
 
   if (new_value > this->max_search_card_)
-    this->def_search_card_ = this->max_search_card_;
+    {
+      this->def_search_card_ = this->max_search_card_;
+    }
   else
-    this->def_search_card_ = new_value;
+    {
+      this->def_search_card_ = new_value;
+    }
 }
 
 CORBA::ULong
@@ -300,7 +310,9 @@ TAO_Import_Attributes_i::max_search_card (CORBA::ULong new_value)
   this->max_search_card_ = new_value;
 
   if (this->def_search_card_ > this->max_search_card_)
+  {
     this->def_search_card_ = this->max_search_card_;
+  }
 }
 
 CORBA::ULong
@@ -316,9 +328,13 @@ TAO_Import_Attributes_i::def_match_card (CORBA::ULong new_value)
   ACE_WRITE_GUARD (ACE_Lock, ace_mon, this->locker_.lock ());
 
   if (new_value > this->max_match_card_)
-    this->def_match_card_ = this->max_match_card_;
+    {
+      this->def_match_card_ = this->max_match_card_;
+    }
   else
-    this->def_match_card_ = new_value;
+    {
+      this->def_match_card_ = new_value;
+    }
 }
 
 CORBA::ULong
@@ -335,7 +351,9 @@ TAO_Import_Attributes_i::max_match_card (CORBA::ULong new_value)
   this->max_match_card_ = new_value;
 
   if (this->def_match_card_ > this->max_match_card_)
+  {
     this->def_match_card_ = this->max_match_card_;
+  }
 }
 
 CORBA::ULong
@@ -351,9 +369,13 @@ TAO_Import_Attributes_i::def_return_card (CORBA::ULong new_value)
   ACE_WRITE_GUARD (ACE_Lock, ace_mon, this->locker_.lock ());
 
   if (new_value > this->max_return_card_)
-    this->def_return_card_ = this->max_return_card_;
+    {
+      this->def_return_card_ = this->max_return_card_;
+    }
   else
-    this->def_return_card_ = new_value;
+    {
+      this->def_return_card_ = new_value;
+    }
 }
 
 CORBA::ULong
@@ -370,7 +392,9 @@ TAO_Import_Attributes_i::max_return_card (CORBA::ULong new_value)
   this->max_return_card_ = new_value;
 
   if (this->def_return_card_ > this->max_return_card_)
+  {
     this->def_return_card_ = this->max_return_card_;
+  }
 }
 
 CORBA::ULong
@@ -400,9 +424,13 @@ TAO_Import_Attributes_i::def_hop_count (CORBA::ULong new_value)
   ACE_WRITE_GUARD (ACE_Lock, ace_mon, this->locker_.lock ());
 
   if (new_value > this->max_hop_count_)
-    this->def_hop_count_ = this->max_hop_count_;
+    {
+      this->def_hop_count_ = this->max_hop_count_;
+    }
   else
-    this->def_hop_count_ = new_value;
+    {
+      this->def_hop_count_ = new_value;
+    }
 }
 
 CORBA::ULong
@@ -419,7 +447,9 @@ TAO_Import_Attributes_i::max_hop_count (CORBA::ULong new_value)
   this->max_hop_count_ = new_value;
 
   if (this->def_hop_count_ > this->max_hop_count_)
+  {
     this->def_hop_count_ = this->max_hop_count_;
+  }
 }
 
 CosTrading::FollowOption
@@ -435,9 +465,13 @@ TAO_Import_Attributes_i::def_follow_policy (CosTrading::FollowOption new_value)
   ACE_WRITE_GUARD (ACE_Lock, ace_mon, this->locker_.lock ());
 
   if (new_value > this->max_follow_policy_)
-    this->def_follow_policy_ = this->max_follow_policy_;
+    {
+      this->def_follow_policy_ = this->max_follow_policy_;
+    }
   else
-    this->def_follow_policy_ = new_value;
+    {
+      this->def_follow_policy_ = new_value;
+    }
 }
 
 CosTrading::FollowOption
@@ -454,7 +488,9 @@ TAO_Import_Attributes_i::max_follow_policy (CosTrading::FollowOption new_value)
   this->max_follow_policy_ = new_value;
 
   if (this->def_follow_policy_ > this->max_follow_policy_)
+  {
     this->def_follow_policy_ = this->max_follow_policy_;
+  }
 }
 
 TAO_Trading_Components_i::TAO_Trading_Components_i (TAO_Lockable &locker)
@@ -572,11 +608,17 @@ operator< (CosTradingRepos::ServiceTypeRepository::IncarnationNumber const &l,
            CosTradingRepos::ServiceTypeRepository::IncarnationNumber const &r)
 {
   if (l.high < r.high)
-    return true;
+    {
+      return true;
+    }
   else if (l.high == r.high)
-    return (l.low < r.low);
+    {
+      return (l.low < r.low);
+    }
   else
-    return false;
+    {
+      return false;
+    }
 }
 
 bool
@@ -660,13 +702,19 @@ TAO_Trader_Factory::manufacture_trader ()
   int components = static_cast<int> (TAO_Trader_Base::LOOKUP);
 
   if (this->conformance_ >= TAO_TRADER_SIMPLE)
+  {
     components |= static_cast<int> (TAO_Trader_Base::REGISTER);
+  }
 
   if (this->conformance_ >= TAO_TRADER_STANDALONE)
+  {
     components |= static_cast<int> (TAO_Trader_Base::ADMIN);
+  }
 
   if (this->conformance_ >= TAO_TRADER_LINKED)
+  {
     components |= static_cast<int> (TAO_Trader_Base::LINK);
+  }
 
   if (this->threadsafe_)
     ACE_NEW_RETURN (return_value,
@@ -720,13 +768,21 @@ TAO_Trader_Factory::parse_args (int& argc, ACE_TCHAR** argv)
               ACE_TCHAR const* conformance_str = arg_shifter.get_current ();
 
               if (ACE_OS::strcasecmp (conformance_str, ACE_TEXT("Linked")) == 0)
-                this->conformance_ = TAO_TRADER_LINKED;
+                {
+                  this->conformance_ = TAO_TRADER_LINKED;
+                }
               else if (ACE_OS::strcasecmp (conformance_str, ACE_TEXT("Query")) == 0)
-                this->conformance_ = TAO_TRADER_QUERY;
+                {
+                  this->conformance_ = TAO_TRADER_QUERY;
+                }
               else if (ACE_OS::strcasecmp (conformance_str, ACE_TEXT("Simple")) == 0)
-                this->conformance_ = TAO_TRADER_SIMPLE;
+                {
+                  this->conformance_ = TAO_TRADER_SIMPLE;
+                }
               else if (ACE_OS::strcasecmp (conformance_str, ACE_TEXT("Standalone")) == 0)
-                this->conformance_ = TAO_TRADER_STANDALONE;
+                {
+                  this->conformance_ = TAO_TRADER_STANDALONE;
+                }
 
               arg_shifter.consume_arg ();
             }
@@ -739,9 +795,13 @@ TAO_Trader_Factory::parse_args (int& argc, ACE_TCHAR** argv)
               ACE_TCHAR const* arg_str = arg_shifter.get_current ();
 
               if (ACE_OS::strcasecmp (arg_str, ACE_TEXT("true")) == 0)
-                this->supports_dynamic_properties_ = true;
+                {
+                  this->supports_dynamic_properties_ = true;
+                }
               else if (ACE_OS::strcasecmp (arg_str, ACE_TEXT("false")) == 0)
-                this->supports_dynamic_properties_ = false;
+                {
+                  this->supports_dynamic_properties_ = false;
+                }
 
               arg_shifter.consume_arg ();
             }
@@ -755,9 +815,13 @@ TAO_Trader_Factory::parse_args (int& argc, ACE_TCHAR** argv)
               ACE_TCHAR const* arg_str = arg_shifter.get_current ();
 
               if (ACE_OS::strcasecmp (arg_str, ACE_TEXT("true")) == 0)
-                this->supports_modifiable_properties_ = true;
+                {
+                  this->supports_modifiable_properties_ = true;
+                }
               else if (ACE_OS::strcasecmp (arg_str, ACE_TEXT("false")) == 0)
-                this->supports_modifiable_properties_ = false;
+                {
+                  this->supports_modifiable_properties_ = false;
+                }
 
               arg_shifter.consume_arg ();
             }
@@ -783,28 +847,44 @@ TAO_Trader_Factory::parse_args (int& argc, ACE_TCHAR** argv)
                   if (ACE_OS::strstr (current_arg, ACE_TEXT("max")))
                     {
                       if (ACE_OS::strstr (current_arg, ACE_TEXT("search")))
-                        this->max_search_card_ = value;
+                        {
+                          this->max_search_card_ = value;
+                        }
                       else if (ACE_OS::strstr (current_arg, ACE_TEXT("match")))
-                        this->max_match_card_ = value;
+                        {
+                          this->max_match_card_ = value;
+                        }
                       else
+                      {
                         this->max_return_card_ = value;
+                      }
                     }
                   else
                     {
                       if (ACE_OS::strstr (current_arg, ACE_TEXT("search")))
-                        this->def_search_card_ = value;
+                        {
+                          this->def_search_card_ = value;
+                        }
                       else if (ACE_OS::strstr (current_arg, ACE_TEXT("match")))
-                        this->def_match_card_ = value;
+                        {
+                          this->def_match_card_ = value;
+                        }
                       else
+                      {
                         this->def_return_card_ = value;
+                      }
                     }
                 }
               else
                 {
                   if (ACE_OS::strstr (current_arg, ACE_TEXT("max")))
-                    this->max_hop_count_ = value;
+                    {
+                      this->max_hop_count_ = value;
+                    }
                   else
+                  {
                     this->def_hop_count_ = value;
+                  }
                 }
             }
         }
@@ -818,26 +898,42 @@ TAO_Trader_Factory::parse_args (int& argc, ACE_TCHAR** argv)
               CosTrading::FollowOption follow_option;
 
               if (ACE_OS::strcasecmp (arg_str, ACE_TEXT("always")) == 0)
-                follow_option = CosTrading::always;
+                {
+                  follow_option = CosTrading::always;
+                }
               else if (ACE_OS::strcasecmp (arg_str, ACE_TEXT("if_no_local")) == 0)
-                follow_option = CosTrading::if_no_local;
+                {
+                  follow_option = CosTrading::if_no_local;
+                }
               else if (ACE_OS::strcasecmp (arg_str, ACE_TEXT("local_only")) == 0)
-                follow_option = CosTrading::local_only;
+                {
+                  follow_option = CosTrading::local_only;
+                }
               else if (ACE_OS::strstr (current_arg, ACE_TEXT("def")))
-                follow_option = this->def_follow_policy_;
+                {
+                  follow_option = this->def_follow_policy_;
+                }
               else
+              {
                 follow_option = this->max_follow_policy_;
+              }
 
               if (ACE_OS::strstr (current_arg, ACE_TEXT("def")))
-                this->def_follow_policy_ = follow_option;
+                {
+                  this->def_follow_policy_ = follow_option;
+                }
               else
+              {
                 this->max_follow_policy_ = follow_option;
+              }
 
               arg_shifter.consume_arg ();
             }
         }
       else
+      {
         arg_shifter.ignore_arg ();
+      }
     }
 }
 

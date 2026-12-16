@@ -101,9 +101,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   long flags;
 
   if (sched_policy == ACE_SCHED_RR)
-    flags = THR_NEW_LWP | THR_BOUND | THR_JOINABLE | THR_SCHED_RR;
+    {
+      flags = THR_NEW_LWP | THR_BOUND | THR_JOINABLE | THR_SCHED_RR;
+    }
   else
-    flags = THR_NEW_LWP | THR_BOUND | THR_JOINABLE | THR_SCHED_FIFO;
+    {
+      flags = THR_NEW_LWP | THR_BOUND | THR_JOINABLE | THR_SCHED_FIFO;
+    }
 
   ACE_hthread_t main_thr_handle;
   ACE_Thread::self (main_thr_handle);

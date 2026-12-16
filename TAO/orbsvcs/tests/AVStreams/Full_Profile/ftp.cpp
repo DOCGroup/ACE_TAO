@@ -54,7 +54,9 @@ FTP_Client_Callback::handle_timeout (void *)
                   return 0;
                 }
               else
+              {
                 return 0;
+              }
             }
           else
             ACE_ERROR_RETURN ((LM_ERROR,"FTP_Client_Flow_Handler::fread error\n"),-1);

@@ -176,7 +176,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ORB_var orb (ORB_init (argc, argv));
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       Object_var obj (orb->resolve_initial_references ("RootPOA"));
 

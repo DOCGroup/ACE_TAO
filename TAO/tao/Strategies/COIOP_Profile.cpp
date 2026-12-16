@@ -140,9 +140,13 @@ TAO_COIOP_Profile::do_is_equivalent (TAO_Profile const *other_profile)
        endp = endp->next_)
     {
       if (endp->is_equivalent (other_endp))
-        other_endp = other_endp->next_;
+        {
+          other_endp = other_endp->next_;
+        }
       else
-        return false;
+        {
+          return false;
+        }
     }
 
   return true;
@@ -257,7 +261,9 @@ TAO_COIOP_Profile::create_profile_body (TAO_OutputCDR &encap) const
 
   // OCTET SEQUENCE for object key
   if (this->ref_object_key_)
-    encap << this->ref_object_key_->object_key ();
+    {
+      encap << this->ref_object_key_->object_key ();
+    }
   else
     {
       TAOLIB_ERROR ((LM_ERROR,
@@ -267,7 +273,9 @@ TAO_COIOP_Profile::create_profile_body (TAO_OutputCDR &encap) const
 
   if (this->version_.major > 1
       || this->version_.minor > 0)
-    this->tagged_components ().encode (encap);
+    {
+      this->tagged_components ().encode (encap);
+    }
 }
 
 int
@@ -344,14 +352,18 @@ TAO_COIOP_Profile::decode_endpoints ()
       // Extract the Byte Order.
       CORBA::Boolean byte_order;
       if ((in_cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
-        return -1;
+        {
+          return -1;
+        }
       in_cdr.reset_byte_order (static_cast<int> (byte_order));
 
       // Extract endpoints sequence.
       TAO::COIOPEndpointSequence endpoints;
 
       if (! (in_cdr >> endpoints))
-        return -1;
+        {
+          return -1;
+        }
 
       // Get the priority of the first endpoint (head of the list.
       // It's other data is extracted as part of the standard profile

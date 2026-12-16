@@ -124,7 +124,9 @@ Peer_Handler<PEER_STREAM>::stdio ()
       return 0;
     }
   else
-    return -1;
+    {
+      return -1;
+    }
 }
 
 template <typename PEER_STREAM> int
@@ -206,7 +208,9 @@ template <typename SVC_HANDLER, typename PEER_CONNECTOR> int
 IPC_Client<SVC_HANDLER, PEER_CONNECTOR>::svc ()
 {
   if (this->reactor ())
-    this->reactor ()->run_reactor_event_loop ();
+    {
+      this->reactor ()->run_reactor_event_loop ();
+    }
 
   return 0;
 }
@@ -264,7 +268,9 @@ IPC_Client<SVC_HANDLER, PEER_CONNECTOR>::init (int argc, ACE_TCHAR *argv[])
                        ACE_TEXT ("connect")),
                       -1);
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 template <typename SVC_HANDLER, typename PEER_CONNECTOR>

@@ -90,7 +90,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Parse our own specific arguments
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       // Create the servant on the group ior
       CORBA::Object_var group1 =

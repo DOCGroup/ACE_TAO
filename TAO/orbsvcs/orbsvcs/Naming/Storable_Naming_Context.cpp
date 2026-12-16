@@ -46,7 +46,9 @@ TAO_Storable_IntId::operator= (TAO_Storable_IntId const &rhs)
 {
   // check for self assignment.
   if (std::addressof (rhs) == this)
+  {
     return;
+  }
 
   type_ = rhs.type_;
   ref_ = rhs.ref_;
@@ -77,7 +79,9 @@ TAO_Storable_ExtId::operator= (TAO_Storable_ExtId const &rhs)
 {
   // Check for self assignment.
   if (std::addressof (rhs) == this)
+  {
     return;
+  }
 
   id_ = rhs.id_;
   kind_ = rhs.kind_;
@@ -232,10 +236,14 @@ TAO_Storable_Bindings_Map::shared_bind (char const * id,
       if (this->map_.find (new_name,
                            old_entry) == 0
           && type != old_entry.type_)
+      {
         return -2;
+      }
 
       else
+      {
         return this->map_.rebind (new_name, new_entry);
+      }
     }
 }
 
@@ -267,7 +275,9 @@ File_Open_Lock_and_Check::File_Open_Lock_and_Check
     {
       this->init_no_load (method_type);
       if (force_load)
+      {
         this->reload ();
+      }
       else
         {
           if (this->object_obsolete ())
@@ -445,7 +455,9 @@ TAO_Storable_Naming_Context::verify_not_destroyed ()
 {
   File_Open_Lock_and_Check flck (this, SFG::ACCESSOR, false);
   if (this->destroyed_)
+  {
     throw CORBA::OBJECT_NOT_EXIST ();
+  }
 }
 
 bool
@@ -455,7 +467,9 @@ TAO_Storable_Naming_Context::nested_context (CosNaming::Name const &n,
   CORBA::ULong name_len = n.length ();
 
   if (name_len == 0)
+  {
     throw CosNaming::NamingContext::InvalidName();
+  }
 
   if (name_len > 1)
     {
@@ -488,7 +502,9 @@ TAO_Storable_Naming_Context::make_new_context (
                                              pers_factory);
 
   if (context_impl == nullptr)
+  {
     throw CORBA::NO_MEMORY ();
+  }
 
   // Put <context_impl> into the unique pointer temporarily, in case next
   // allocation fails.
@@ -546,7 +562,9 @@ TAO_Storable_Naming_Context::new_context ()
 
     File_Open_Lock_and_Check flck (this, SFG::MUTATOR);
     if (this->destroyed_)
+    {
       throw CORBA::OBJECT_NOT_EXIST ();
+    }
 
     TAO_NS_Persistence_Global global;
     TAO_Storable_Naming_Context_ReaderWriter rw (*gfl_.get ());
@@ -581,7 +599,9 @@ TAO_Storable_Naming_Context::new_context ()
       {
         // and release our lock
         if (gfl_->funlock(0, 0, 0) != 0)
+        {
           throw CORBA::INTERNAL();
+        }
         gfl_->close();
       }
   }
@@ -628,7 +648,9 @@ TAO_Storable_Naming_Context::rebind (CosNaming::Name const& n,
                                 CORBA::INTERNAL ());
       File_Open_Lock_and_Check flck (this, SFG::MUTATOR);
       if (this->destroyed_)
+      {
         throw CORBA::OBJECT_NOT_EXIST ();
+      }
 
       int result = this->context_->rebind (n[0].id,
                                            n[0].kind,
@@ -636,12 +658,16 @@ TAO_Storable_Naming_Context::rebind (CosNaming::Name const& n,
                                            CosNaming::nobject);
 
       if (result == -1)
+      {
         throw CORBA::INTERNAL ();
+      }
 
       else if (result == -2)
+      {
         throw CosNaming::NamingContext::NotFound (
           CosNaming::NamingContext::not_object,
           n);
+      }
 
       this->Write (flck.peer());
     }
@@ -654,7 +680,9 @@ TAO_Storable_Naming_Context::bind_context (CosNaming::Name const &n,
   ACE_TRACE("TAO_Storable_Naming_Context::bind_context");
 
   if (CORBA::is_nil (nc))
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   CosNaming::NamingContext_var context;
   if (this->nested_context (n, context.out ()))
@@ -671,18 +699,24 @@ TAO_Storable_Naming_Context::bind_context (CosNaming::Name const &n,
                                 CORBA::INTERNAL ());
       File_Open_Lock_and_Check flck (this, SFG::MUTATOR);
       if (this->destroyed_)
+      {
         throw CORBA::OBJECT_NOT_EXIST ();
+      }
 
       int result = this->context_->bind (n[0].id,
                                          n[0].kind,
                                          nc,
                                          CosNaming::ncontext);
       if (result == 1)
+      {
         throw CosNaming::NamingContext::AlreadyBound();
+      }
 
       // Something went wrong with the internal structure
       else if (result == -1)
+      {
         throw CORBA::INTERNAL ();
+      }
 
       this->Write(flck.peer());
     }
@@ -694,7 +728,9 @@ TAO_Storable_Naming_Context::rebind_context (CosNaming::Name const &n,
 {
   ACE_TRACE("TAO_Storable_Naming_Context::rebind_context");
   if (CORBA::is_nil (nc))
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   CosNaming::NamingContext_var context;
   if (this->nested_context (n, context.out ()))
@@ -712,18 +748,24 @@ TAO_Storable_Naming_Context::rebind_context (CosNaming::Name const &n,
 
       File_Open_Lock_and_Check flck (this, SFG::MUTATOR);
       if (this->destroyed_)
+      {
         throw CORBA::OBJECT_NOT_EXIST ();
+      }
 
       int result = this->context_->rebind (n[0].id,
                                            n[0].kind,
                                            nc,
                                            CosNaming::ncontext);
       if (result == -1)
+      {
         throw CORBA::INTERNAL ();
+      }
       else if (result == -2)
+      {
         throw CosNaming::NamingContext::NotFound(
           CosNaming::NamingContext::not_context,
           n);
+      }
 
       this->Write(flck.peer());
     }
@@ -783,13 +825,17 @@ TAO_Storable_Naming_Context::unbind (CosNaming::Name const& n)
 
       File_Open_Lock_and_Check flck (this, SFG::MUTATOR);
       if (this->destroyed_)
+      {
         throw CORBA::OBJECT_NOT_EXIST ();
+      }
 
       if (this->context_->unbind (n[0].id,
                                   n[0].kind) == -1)
+      {
         throw CosNaming::NamingContext::NotFound(
           CosNaming::NamingContext::missing_node,
           n);
+      }
 
       this->Write(flck.peer());
     }
@@ -815,16 +861,22 @@ TAO_Storable_Naming_Context::bind (CosNaming::Name const& n,
                                 CORBA::INTERNAL ());
       File_Open_Lock_and_Check flck(this, SFG::MUTATOR);
       if (this->destroyed_)
+      {
         throw CORBA::OBJECT_NOT_EXIST ();
+      }
 
       int result = this->context_->bind (n[0].id,
                                          n[0].kind,
                                          obj,
                                          CosNaming::nobject);
       if (result == 1)
+      {
         throw CosNaming::NamingContext::AlreadyBound();
+      }
       else if (result == -1)
+      {
         throw CORBA::INTERNAL ();
+      }
 
       this->Write (flck.peer());
     }
@@ -840,10 +892,14 @@ TAO_Storable_Naming_Context::destroy ()
                             CORBA::INTERNAL ());
   File_Open_Lock_and_Check flck(this, SFG::MUTATOR);
   if (this->destroyed_)
+  {
     throw CORBA::OBJECT_NOT_EXIST ();
+  }
 
   if (this->context_->current_size () != 0)
+  {
     throw CosNaming::NamingContext::NotEmpty ();
+  }
 
   if (!root ())
     {
@@ -867,7 +923,9 @@ TAO_Storable_Naming_Context::resolve (CosNaming::Name const& n)
 
   CORBA::ULong name_len = n.length ();
   if (name_len == 0)
+  {
     throw CosNaming::NamingContext::InvalidName();
+  }
 
   CosNaming::BindingType type;
   CORBA::Object_var result;
@@ -896,14 +954,18 @@ TAO_Storable_Naming_Context::resolve (CosNaming::Name const& n)
           context = CosNaming::NamingContext::_narrow (result.in ());
         }
       else
+      {
         throw CosNaming::NamingContext::NotFound(
           CosNaming::NamingContext::not_context,
           n);
+      }
 
       if (CORBA::is_nil (context.in ()))
+      {
         throw CosNaming::NamingContext::NotFound(
           CosNaming::NamingContext::not_context,
           n);
+      }
       else
         {
           CosNaming::Name rest_of_name
@@ -968,9 +1030,13 @@ TAO_Storable_Naming_Context::list (CORBA::ULong how_many,
 
   // Calculate number of bindings that will go into <bl>.
   if (this->context_->current_size () > how_many)
+  {
     n = how_many;
+  }
   else
+  {
     n = static_cast<CORBA::ULong> (this->context_->current_size ());
+  }
 
   // Use the hash map iterator to populate <bl> with bindings.
   bl->length (n);
@@ -991,7 +1057,9 @@ TAO_Storable_Naming_Context::list (CORBA::ULong how_many,
 
   // If we do not need to pass back BindingIterator.
   if (this->context_->current_size () <= how_many)
+  {
     return;
+  }
   else if (redundant_)
     {
       ACE_UNUSED_ARG (bind_iter);

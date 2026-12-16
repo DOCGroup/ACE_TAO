@@ -375,7 +375,9 @@ Client_i::init (int argc, ACE_TCHAR **argv)
                      "[CLIENT] Process/Thread Id : (%P/%t) Using the Naming Service\n"));
 
           if (this->obtain_initial_references () == -1)
+          {
             return -1;
+          }
         }
     }
   catch (CORBA::Exception const& ex)

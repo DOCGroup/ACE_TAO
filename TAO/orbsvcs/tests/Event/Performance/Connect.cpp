@@ -28,7 +28,9 @@ int
 EC_Connect::parse_args (int& argc, ACE_TCHAR* argv[])
 {
   if (this->EC_Driver::parse_args (argc, argv) != 0)
+  {
     return -1;
+  }
 
   ACE_Arg_Shifter arg_shifter (argc, argv);
 

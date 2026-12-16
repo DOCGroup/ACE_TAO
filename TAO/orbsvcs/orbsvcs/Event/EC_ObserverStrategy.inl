@@ -26,7 +26,9 @@ TAO_EC_Basic_ObserverStrategy::Header_Compare::
                  RtecEventComm::EventHeader const& rhs) const
 {
   if (lhs.source == rhs.source)
-    return lhs.type < rhs.type;
+    {
+      return lhs.type < rhs.type;
+    }
   return lhs.source < rhs.source;
 }
 

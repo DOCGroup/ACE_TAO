@@ -12,11 +12,17 @@ ACE_INLINE int
 Handle_R_Dgram::open (ACE_INET_Addr const &r, int async)
 {
   if (this->ACE_SOCK_Dgram::open (r) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else if (async && this->ACE_SOCK_Dgram::enable (ACE_SIGIO) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 ACE_INLINE int
@@ -26,7 +32,9 @@ Handle_R_Dgram::info (ACE_TCHAR **strp, size_t length) const
   ACE_INET_Addr sa;
 
   if (this->get_local_addr (sa) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   ACE_OS::sprintf (buf, ACE_TEXT ("%d/"), sa.get_port_number ());
   ACE_OS::strcat (buf, ACE_TEXT ("udp # tests remote dgram\n"));
@@ -83,7 +91,9 @@ Handle_R_Dgram::handle_input (ACE_HANDLE)
   ssize_t n = this->recv (buf, sizeof buf, sa);
 
   if (n == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     ACE_DEBUG ((LM_INFO,
                 ACE_TEXT ("received datagram from host %C on port %d\n"),

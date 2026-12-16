@@ -28,7 +28,9 @@ TAO_UIPMC_Connector::open (TAO_ORB_Core *orb_core)
 
   // For the sake of uniformity do
   if (this->create_connect_strategy () == -1)
+  {
     return -1;
+  }
 
   return 0;
 }

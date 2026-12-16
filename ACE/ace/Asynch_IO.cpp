@@ -132,7 +132,9 @@ ACE_Asynch_Operation::get_proactor (ACE_Proactor *user_proactor,
       // Grab the singleton proactor if <handler->proactor> is zero
       user_proactor = handler.proactor ();
       if (user_proactor == nullptr)
-        user_proactor = ACE_Proactor::instance ();
+        {
+          user_proactor = ACE_Proactor::instance ();
+        }
     }
 
   return user_proactor;
@@ -1023,7 +1025,9 @@ ACE_Handler::~ACE_Handler ()
 {
   ACE_Handler::Proxy *p = this->proxy_.get ();
   if (p)
-    p->reset ();
+    {
+      p->reset ();
+    }
 }
 
 void

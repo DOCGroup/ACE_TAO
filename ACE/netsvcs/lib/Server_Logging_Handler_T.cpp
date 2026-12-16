@@ -151,7 +151,9 @@ ACE_Server_Logging_Handler_T<ACE_PEER_STREAM_2, COUNTER, ACE_SYNCH_USE, LMR>::ha
 
   // Send the log record to the log message receiver for processing.
   if (ACE_BIT_ENABLED (ACE_Log_Msg::instance ()->flags (), ACE_Log_Msg::STDERR))
-    receiver ().log_record (this->host_name (), log_record);
+    {
+      receiver ().log_record (this->host_name (), log_record);
+    }
 
   ostream *orig_ostream = ACE_Log_Msg::instance ()->msg_ostream ();
   receiver ().log_output (this->host_name (),
@@ -402,13 +404,17 @@ ACE_Server_Logging_Handler<LOG_MESSAGE_RECEIVER>::open (void *)
 {
   // call base class open_common
   if (this->open_common () != 0)
-    return -1;
+    {
+      return -1;
+    }
 
   // Register ourselves with the Reactor to enable subsequent
   // dispatching.
   if (ACE_Reactor::instance ()->register_handler
       (this, ACE_Event_Handler::READ_MASK) == -1)
-    return -1;
+    {
+      return -1;
+    }
   return 0;
 }
 
@@ -429,7 +435,9 @@ ACE_Thr_Server_Logging_Handler<LOG_MESSAGE_RECEIVER>::open (void *)
 {
   // call base class open_common
   if (this->open_common () != 0)
-    return -1;
+    {
+      return -1;
+    }
 
   // Spawn a new thread of control to handle logging records with the
   // client using a thread-per-connection concurrency model.  Note

@@ -48,7 +48,9 @@ TAO_Thread_Pool_Threads::svc ()
     this->lane ().pool ().manager ().orb_core ();
 
   if (orb_core.has_shutdown ())
-    return 0;
+    {
+      return 0;
+    }
 
   // Set TSS resources for this thread.
   TAO_Thread_Pool_Threads::set_tss_resources (orb_core, this->lane_);
@@ -181,7 +183,9 @@ TAO_Thread_Lane::new_dynamic_thread ()
   // Note that we are checking this condition below without the lock
   // held.
   if (this->dynamic_threads_.thr_count () >= this->dynamic_threads_number_)
-    return false;
+    {
+      return false;
+    }
 
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
                     mon,
@@ -239,7 +243,9 @@ TAO_Thread_Lane::validate_and_map_priority ()
 {
   // Make sure that static_threads_number_ is not zero.
   if (this->static_threads_number_ == 0)
-    throw ::CORBA::BAD_PARAM ();
+    {
+      throw ::CORBA::BAD_PARAM ();
+    }
 
   // Check that the priority is in bounds.
   if (this->lane_priority_ < RTCORBA::minPriority
@@ -268,7 +274,9 @@ TAO_Thread_Lane::validate_and_map_priority ()
     pm->to_native (this->lane_priority_, this->native_priority_);
 
   if (!result)
-    throw ::CORBA::DATA_CONVERSION (CORBA::OMGVMCID | 2, CORBA::COMPLETED_NO);
+    {
+      throw ::CORBA::DATA_CONVERSION (CORBA::OMGVMCID | 2, CORBA::COMPLETED_NO);
+    }
 
   if (TAO_debug_level > 3)
     {
@@ -346,11 +354,13 @@ TAO_Thread_Lane::open ()
     this->resources_.open_acceptor_registry (endpoint_set, ignore_address);
 
   if (result == -1)
-    throw ::CORBA::INTERNAL (
-                 CORBA::SystemException::_tao_minor_code (
-                   TAO_ACCEPTOR_REGISTRY_OPEN_LOCATION_CODE,
-                   0),
-                 CORBA::COMPLETED_NO);
+    {
+      throw ::CORBA::INTERNAL (
+                   CORBA::SystemException::_tao_minor_code (
+                     TAO_ACCEPTOR_REGISTRY_OPEN_LOCATION_CODE,
+                     0),
+                   CORBA::COMPLETED_NO);
+    }
 }
 
 void

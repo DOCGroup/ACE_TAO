@@ -121,7 +121,9 @@ Event_Supplier::load_schedule_data
               // Run through leading whitespace.
               char *temp = input_buf;
               while (*temp && ACE_OS::ace_isspace (*temp))
-                ++temp;
+                {
+                  ++temp;
+                }
 
               // If there is anything besides whitespace in the line
               // read, scan its fields into the scheduling data
@@ -322,7 +324,9 @@ Event_Supplier::insert_event_data (CORBA::Any &data,
       }
 
             if (last_completion > (*sched_data)->completion_time)
+            {
               last_completion = 0;
+            }
 
       if ((*sched_data)->completion_time >= last_completion)
       {

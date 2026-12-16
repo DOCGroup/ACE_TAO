@@ -246,7 +246,9 @@ ACE_Naming_Context::resolve (char const *name_in,
   if (this->resolve (ACE_NS_WString (name_in),
                      val_str,
                      type_out) == -1)
+  {
     return -1;
+  }
 
   // Note that <char_rep> *allocates* the memory!  Thus, caller is
   // responsible for deleting it!
@@ -579,7 +581,9 @@ ACE_Name_Options::parse_args (int argc, ACE_TCHAR *argv[])
 
   // Argc can be 0 on some platforms like VxWorks.
   if (argc > 0)
+  {
     program_name = argv[0];
+  }
 
   ACE_LOG_MSG->open (program_name);
   this->process_name (program_name);
@@ -600,11 +604,17 @@ ACE_Name_Options::parse_args (int argc, ACE_TCHAR *argv[])
       case 'c':
         {
           if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("PROC_LOCAL")) == 0)
-            this->context (ACE_Naming_Context::PROC_LOCAL);
+            {
+              this->context (ACE_Naming_Context::PROC_LOCAL);
+            }
           else if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("NODE_LOCAL")) == 0)
-            this->context (ACE_Naming_Context::NODE_LOCAL);
+            {
+              this->context (ACE_Naming_Context::NODE_LOCAL);
+            }
           else if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("NET_LOCAL")) == 0)
-            this->context (ACE_Naming_Context::NET_LOCAL);
+            {
+              this->context (ACE_Naming_Context::NET_LOCAL);
+            }
         }
         break;
       case 'd':
@@ -635,9 +645,13 @@ ACE_Name_Options::parse_args (int argc, ACE_TCHAR *argv[])
       case 'T':
 #if defined (ACE_HAS_TRACE)
         if (ACE_OS::strcasecmp (get_opt.opt_arg (), ACE_TEXT ("ON")) == 0)
-          ACE_Trace::start_tracing ();
+          {
+            ACE_Trace::start_tracing ();
+          }
         else if (ACE_OS::strcasecmp (get_opt.opt_arg (), ACE_TEXT ("OFF")) == 0)
-          ACE_Trace::stop_tracing ();
+          {
+            ACE_Trace::stop_tracing ();
+          }
 #endif /* ACE_HAS_TRACE */
         break;
       case 'v':

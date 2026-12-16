@@ -84,7 +84,9 @@ ACE_Capabilities::parse (ACE_TCHAR const *buf, int &cap)
   int n = 0;
 
   while (*buf && ACE_OS::ace_isdigit (*buf))
-    n = n * 10 + (*buf++ - ACE_TEXT ('0'));
+    {
+      n = n * 10 + (*buf++ - ACE_TEXT ('0'));
+    }
 
   cap = n;
 
@@ -123,7 +125,9 @@ ACE_Capabilities::fillent (ACE_TCHAR const *buf)
       // If we get end of line return
 
       if (*buf == ACE_TEXT ('\0'))
-        break;
+        {
+          break;
+        }
 
       if (*buf == ACE_TEXT ('#'))
         {
@@ -136,7 +140,9 @@ ACE_Capabilities::fillent (ACE_TCHAR const *buf)
       while(*buf && *buf != ACE_TEXT ('=')
             && *buf!= ACE_TEXT ('#')
             && *buf != ACE_TEXT (','))
-        name += *buf++;
+        {
+          name += *buf++;
+        }
 
       // If name is null.
       switch (*buf)
@@ -181,7 +187,9 @@ ACE_Capabilities::fillent (ACE_TCHAR const *buf)
         }
 
       if (*buf++ != ACE_TEXT (','))
+      {
         return -1;
+      }
     }
 
   return 0;
@@ -194,16 +202,22 @@ ACE_Capabilities::is_entry (ACE_TCHAR const *name, ACE_TCHAR const *line)
     {
       // Skip blanks or irrelevant characters
       while (*line && ACE_OS::ace_isspace(*line))
-        ++line;
+        {
+          ++line;
+        }
 
       // End of line reached
       if (*line == ACE_TEXT ('\0'))
-        break;
+        {
+          break;
+        }
 
       // Build the entry name
       ACE_TString nextname;
       while (*line && *line != ACE_TEXT ('|') && *line != ACE_TEXT (','))
-        nextname += *line++;
+        {
+          nextname += *line++;
+        }
 
       // We have found the required entry?
       if (ACE_OS::strcmp (nextname.c_str (), name) == 0)
@@ -211,7 +225,9 @@ ACE_Capabilities::is_entry (ACE_TCHAR const *name, ACE_TCHAR const *line)
 
       // Skip puntuaction char if neccesary.
       if (*line == ACE_TEXT ('|') || *line == ACE_TEXT (','))
-        ++line;
+        {
+          ++line;
+        }
       else
         {
           ACELIB_DEBUG ((LM_DEBUG,
@@ -233,9 +249,13 @@ ACE_Capabilities::getline (FILE *fp, ACE_TString &line)
     line += (ACE_TCHAR) ch;
 
   if (ch == EOF && line.length () == 0)
-    return -1;
+    {
+      return -1;
+    }
   else
+  {
     return 0;
+  }
 }
 
 int
@@ -243,12 +263,16 @@ ACE_Capabilities::getval (ACE_TCHAR const *keyname, ACE_TString &val)
 {
   ACE_CapEntry* cap {};
   if (this->caps_.find (keyname, cap) == -1)
+  {
     return -1;
+  }
 
   ACE_StringCapEntry *scap =
     dynamic_cast<ACE_StringCapEntry *> (cap);
   if (scap == nullptr)
+  {
     return -1;
+  }
 
   val = scap->getval ();
   return 0;
@@ -259,7 +283,9 @@ ACE_Capabilities::getval (ACE_TCHAR const *keyname, int &val)
 {
   ACE_CapEntry *cap {};
   if (this->caps_.find (keyname, cap) == -1)
+  {
     return -1;
+  }
 
   ACE_IntCapEntry *icap =
     dynamic_cast<ACE_IntCapEntry *> (cap);
@@ -273,7 +299,9 @@ ACE_Capabilities::getval (ACE_TCHAR const *keyname, int &val)
     dynamic_cast<ACE_BoolCapEntry *> (cap);
 
   if (bcap == nullptr)
+  {
     return -1;
+  }
 
   val = bcap->getval ();
   return 0;
@@ -283,7 +311,9 @@ static int
 is_empty (ACE_TCHAR const *line)
 {
   while (*line && ACE_OS::ace_isspace (*line))
-    ++line;
+    {
+      ++line;
+    }
 
   return *line == ACE_TEXT ('\0') || *line == ACE_TEXT ('#');
 }
@@ -292,7 +322,9 @@ static int
 is_line (ACE_TCHAR const *line)
 {
   while (*line && ACE_OS::ace_isspace (*line))
-    ++line;
+    {
+      ++line;
+    }
 
   return *line != ACE_TEXT ('\0');
 }
@@ -322,9 +354,13 @@ ACE_Capabilities::getent (ACE_TCHAR const *fname, ACE_TCHAR const *name)
 
       while (0 == (done = (this->getline (fp, newline) == -1)))
         if (is_line (newline.c_str ()))
-          description += newline;
+          {
+            description += newline;
+          }
         else
-          break;
+          {
+            break;
+          }
 
       if (this->is_entry (name, line.c_str()))
         {

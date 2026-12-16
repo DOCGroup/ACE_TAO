@@ -158,7 +158,9 @@ DT_Test::run (int argc, ACE_TCHAR* argv [])
   TestShutdown killer (this->orb_.in ());
 
   if (this->dt_creator_->resolve_naming_service () == -1)
-    return;
+    {
+      return;
+    }
 
 
   //TASK_STATS::instance ()->init (this->dt_creator_->dt_count () * 100);

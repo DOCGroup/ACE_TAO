@@ -38,7 +38,9 @@ namespace FTRTEC
 
     // Only allow initialization once.
     if (initialized)
+    {
       return 0;
+    }
 
     initialized = 1;
     bool ami = false;
@@ -46,7 +48,9 @@ namespace FTRTEC
     // Parse any service configurator parameters.
     while (argc > 0) {
       if (ACE_OS::strcasecmp (argv[0], ACE_TEXT("AMI")) ==0 )
+      {
         ami = true;
+      }
       if (ACE_OS::strcasecmp (argv[0], ACE_TEXT("-threads")) ==0  && argc > 1) {
         FTRTEC::threads = ACE_OS::atoi(argv[1]);
         if (FTRTEC::threads ==0 )

@@ -69,7 +69,9 @@ ACE_Service_Type_Impl::fini () const
                        ACE_Service_Type::DELETE_OBJ))
     {
       if (gobbler_ != nullptr)
-        gobbler_ (this->object ());
+        {
+          gobbler_ (this->object ());
+        }
       else
         // Cast to remove const-ness.
         operator delete ((void *) this->object ());
@@ -77,7 +79,9 @@ ACE_Service_Type_Impl::fini () const
 
   if (ACE_BIT_ENABLED (this->flags_,
                        ACE_Service_Type::DELETE_THIS))
+  {
     delete const_cast <ACE_Service_Type_Impl *> (this);
+  }
 
   return 0;
 }
@@ -104,7 +108,9 @@ ACE_Service_Object_Type::init (int argc, ACE_TCHAR *argv[]) const
     static_cast<ACE_Service_Object *> (obj);
 
   if (so == nullptr)
+  {
     return -1;
+  }
 
   this->initialized_ = so->init (argc, argv);
 
@@ -201,9 +207,13 @@ ACE_Module_Type::init (int argc, ACE_TCHAR *argv[]) const
 
   if (reader->init (argc, argv) == -1
       || writer->init (argc, argv) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 int
@@ -217,9 +227,13 @@ ACE_Module_Type::suspend () const
 
   if (reader->suspend () == -1
       || writer->suspend () == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 int
@@ -233,9 +247,13 @@ ACE_Module_Type::resume () const
 
   if (reader->resume () == -1
       || writer->resume () == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 // Note, these operations are somewhat too familiar with the
@@ -251,10 +269,14 @@ ACE_Module_Type::fini () const
   MT_Task *writer = mod->writer ();
 
   if (reader != nullptr)
+  {
     reader->fini ();
+  }
 
   if (writer != nullptr)
+  {
     writer->fini ();
+  }
 
   // Close the module and delete the memory.
   mod->close (MT_Module::M_DELETE);
@@ -318,7 +340,9 @@ ACE_Stream_Type::suspend () const
   for (ACE_Module_Type *m = this->head_;
        m != nullptr;
        m = m->link ())
-    m->suspend ();
+    {
+      m->suspend ();
+    }
 
   return 0;
 }
@@ -331,7 +355,9 @@ ACE_Stream_Type::resume () const
   for (ACE_Module_Type *m = this->head_;
        m != nullptr;
        m = m->link ())
-    m->resume ();
+    {
+      m->resume ();
+    }
 
   return 0;
 }
@@ -410,20 +436,28 @@ ACE_Stream_Type::remove (ACE_Module_Type *mod)
       if (m == mod)
         {
           if (prev == nullptr)
-            this->head_ = link;
+            {
+              this->head_ = link;
+            }
           else
-            prev->link (link);
+            {
+              prev->link (link);
+            }
 
           // Final arg is an indication to *not* delete the Module.
           if (str->remove (m->name (),
                            MT_Module::M_DELETE_NONE) == -1)
+          {
             result = -1;
+          }
 
           // Do not call m->fini (); as this will result in a double delete
           // of the ACE_Module_type when ACE_Service_Repository::fini is called
         }
       else
+      {
         prev = m;
+      }
 
       m = link;
     }
@@ -453,7 +487,9 @@ ACE_Stream_Type::find (ACE_TCHAR const *module_name) const
        m != nullptr;
        m = m->link ())
     if (ACE_OS::strcmp (m->name (), module_name) == 0)
-      return m;
+      {
+        return m;
+      }
 
   return nullptr;
 }

@@ -16,9 +16,13 @@ ACE_Dirent::open (ACE_TCHAR const *dirname)
   this->dirp_ = ACE_OS::opendir (dirname);
 
   if (!this->dirp_)
-    return -1;
+    {
+      return -1;
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 ACE_INLINE

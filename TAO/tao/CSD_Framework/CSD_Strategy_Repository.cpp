@@ -29,7 +29,9 @@ TAO_CSD_Strategy_Repository::find (ACE_CString const &name)
     {
       Strategy_Node *node = this->strategy_list_head_->find(name);
       if (node != nullptr)
+      {
         return CSD_Framework::Strategy::_duplicate (node->strategy_.in());
+      }
     }
 
   return CSD_Framework::Strategy::_nil();

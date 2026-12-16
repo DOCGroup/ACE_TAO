@@ -76,7 +76,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       // ep1 is equivalent to no other IORs - it is not an IOGR, and ep2 is a different endpoint.
       // The next nine should all be false.

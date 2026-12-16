@@ -130,7 +130,9 @@ TAO_AV_UDP_MCast_Transport::send (ACE_Message_Block const *mblk, ACE_Time_Value 
                                                              iovcnt);
 
               if (n < 1)
+              {
                 return n;
+              }
 
               nbytes += n;
               iovcnt = 0;
@@ -144,7 +146,9 @@ TAO_AV_UDP_MCast_Transport::send (ACE_Message_Block const *mblk, ACE_Time_Value 
       n = this->handler_->get_mcast_socket ()->send ((iovec const *) iov,
                                                      iovcnt);
       if (n < 1)
+      {
         return n;
+      }
 
       nbytes += n;
     }

@@ -17,7 +17,9 @@ char * Messenger_i::receive_boxedvalue (::demo::value::idl::boxedValue * b)
 {
   std::ostringstream os;
   if (b == nullptr)
-    os << "null boxed values";
+    {
+      os << "null boxed values";
+    }
   else
     os << "boxed values: " << b->b1 ()->_value() << ", " << b->b2 ()->_value();
 
@@ -30,11 +32,17 @@ char * Messenger_i::receive_long (
 {
   std::ostringstream os;
   if (p1 == nullptr || p2 == nullptr)
-    os << "one or two null values";
+    {
+      os << "one or two null values";
+    }
   else if (p1 == p2)
-    os << "shared long: " << p1->_value ();
+    {
+      os << "shared long: " << p1->_value ();
+    }
   else
-    os << "two longs: " << p1->_value () << ", " << p2->_value ();
+    {
+      os << "two longs: " << p1->_value () << ", " << p2->_value ();
+    }
 
   return CORBA::string_dup (os.str().c_str());
 }
@@ -45,11 +53,17 @@ char * Messenger_i::receive_string (
 {
   std::ostringstream os;
   if (s1 == nullptr || s2 == nullptr)
-    os << "one or two null values";
+    {
+      os << "one or two null values";
+    }
   else if (s1 == s2)
-    os << "shared string: " << s1->_value ();
+    {
+      os << "shared string: " << s1->_value ();
+    }
   else
-    os << "two strings: " << s1->_value () << ", " << s2->_value ();
+    {
+      os << "two strings: " << s1->_value () << ", " << s2->_value ();
+    }
 
   return CORBA::string_dup (os.str().c_str());
 }

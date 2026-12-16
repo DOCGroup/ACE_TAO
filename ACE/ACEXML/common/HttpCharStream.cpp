@@ -244,7 +244,9 @@ ACEXML_HttpCharStream::get_url (size_t& len)
   // Get all of the data. Since this is backed by file store, we won't lose
   // any of the data.
   while ((buf = this->stream_->recv (buflen)) != nullptr)
-    ;
+    {
+      ;
+    }
 
   // Length of data in the URL.
   len = this->stream_->recv() - data_beg;
@@ -302,7 +304,9 @@ int
 ACEXML_HttpCharStream::available ()
 {
   if (this->stream_ == nullptr)
+  {
     return -1;
+  }
   return static_cast<int> (this->stream_->available());
 }
 
@@ -334,17 +338,23 @@ int
 ACEXML_HttpCharStream::determine_encoding ()
 {
   if (this->stream_ == nullptr)
+  {
     return -1;
+  }
 
   char input[] = {0, 0, 0, 0};
   size_t const len = sizeof (input) / sizeof (input[0]);
 
   size_t i = 0;
   for (; i < len && input[i] != static_cast<char> (EOF); ++i)
-    input[i] = static_cast<char> (this->stream_->peek_char (i));
+    {
+      input[i] = static_cast<char> (this->stream_->peek_char (i));
+    }
 
   if (i < len)
+  {
     return -1;
+  }
 
   ACEXML_Char const * const temp = ACEXML_Encoding::get_encoding (input);
 
@@ -378,7 +388,9 @@ void
 ACEXML_HttpCharStream::rewind ()
 {
   if (this->stream_ == nullptr)
+  {
     return;
+  }
   this->stream_->rewind();
 
   // Forward to the beginning of data.
@@ -404,7 +416,9 @@ ACEXML_HttpCharStream::read (ACEXML_Char *str,
                              size_t len)
 {
   if (this->stream_ == nullptr)
+  {
     return -1;
+  }
   len = len * sizeof (ACEXML_Char);
   char const* temp = this->stream_->recv (len);
   if (temp == nullptr)
@@ -417,7 +431,9 @@ int
 ACEXML_HttpCharStream::get (ACEXML_Char& ch)
 {
   if (this->stream_ == nullptr)
+  {
     return -1;
+  }
 #if defined (ACE_USES_WCHAR)
   return this->get_i (ch);
 #else
@@ -430,7 +446,9 @@ int
 ACEXML_HttpCharStream::peek ()
 {
   if (this->stream_ == nullptr)
+  {
     return -1;
+  }
 
 #if defined (ACE_USES_WCHAR)
   return this->peek_i();
@@ -481,7 +499,9 @@ ACEXML_HttpCharStream::peek_i ()
   for (; i < 2 && (input[i] = this->stream_->peek_char (i)) > 0; ++i)
     ;
   if (i < 2)
-    return -1;
+    {
+      return -1;
+    }
   return (BE ? input[0] << 8 | input[1] : input[1] << 8 | input[0]);
 }
 #endif /* ACE_USES_WCHAR */

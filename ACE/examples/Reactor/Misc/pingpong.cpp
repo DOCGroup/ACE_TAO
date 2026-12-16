@@ -154,7 +154,9 @@ Ping_Pong::handle_output (ACE_HANDLE)
   if (ACE::send (this->handle_,
                  this->buf_,
                  this->buflen_) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -167,7 +169,9 @@ Ping_Pong::handle_output (ACE_HANDLE)
   if (ACE::send (this->handle_,
                  this->buf_,
                  this->buflen_) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       ACE_DEBUG ((LM_DEBUG,

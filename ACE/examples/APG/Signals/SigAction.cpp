@@ -24,7 +24,9 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   while (ACE_OS::sleep (100) == -1)
     {
       if (errno == EINTR)
-        continue;
+        {
+          continue;
+        }
       else
         ACE_OS::exit (1);
     }

@@ -88,7 +88,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             {
               // If this happens second time then we are done.
               if (i != 0)
+              {
                 throw;
+              }
 
               // Waiting for server to come back
               ACE_DEBUG ((LM_DEBUG,
@@ -102,7 +104,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             {
               // If this happens second time then we are done.
               if (i != 0)
+              {
                 throw;
+              }
 
               // Waiting for server to come back
               ACE_DEBUG ((LM_DEBUG,

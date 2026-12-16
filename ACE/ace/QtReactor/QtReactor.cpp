@@ -252,7 +252,9 @@ ACE_QtReactor::set_enable_flag_by_mask (int flag_value,
       // Find the current notifier
       qs_not = nullptr;
       if ((this->read_notifier_.find (handle, qs_not) == -1))
-        return -1;
+        {
+          return -1;
+        }
 
       qs_not->setEnabled (flag_value);
     }
@@ -263,7 +265,9 @@ ACE_QtReactor::set_enable_flag_by_mask (int flag_value,
     {
       qs_not = nullptr;
       if ((this->write_notifier_.find (handle, qs_not) == -1))
-        return -1;
+        {
+          return -1;
+        }
 
       qs_not->setEnabled (flag_value);
     }
@@ -273,7 +277,9 @@ ACE_QtReactor::set_enable_flag_by_mask (int flag_value,
     {
       qs_not = nullptr;
       if ((this->exception_notifier_.find (handle, qs_not) == -1))
-        return -1;
+        {
+          return -1;
+        }
 
       qs_not->setEnabled (flag_value);
     }
@@ -467,7 +473,9 @@ ACE_QtReactor::register_handler_i (ACE_HANDLE handle ,
     {
         // destroy notifiers only when there is no handler for handle
         if ( !ACE_Select_Reactor::find_handler( handle ) )
+          {
             this->destroy_notifiers_for_handle (handle);
+          }
       return -1;
     }
 
@@ -492,7 +500,9 @@ int ACE_QtReactor::remove_handler_i (ACE_HANDLE handle ,
   int result = ACE_Select_Reactor::remove_handler_i (handle, mask);
   // Destroy notifiers only when there is no handler for the handle.
   if ( !ACE_Select_Reactor::find_handler( handle ) )
+    {
       this->destroy_notifiers_for_handle (handle);
+    }
   return result;
 }
 
@@ -572,7 +582,9 @@ ACE_QtReactor::cancel_timer (ACE_Event_Handler *handler,
 
   if (ACE_Select_Reactor::cancel_timer (handler,
                                         dont_call_handle_close ) == -1 )
-    return -1 ;
+    {
+      return -1 ;
+    }
   else
   {
     this->reset_timeout( ) ;
@@ -589,7 +601,9 @@ int ACE_QtReactor::cancel_timer (long  timer_id,
   if (ACE_Select_Reactor::cancel_timer (timer_id,
                                         arg,
                                         dont_call_handle_close ) == -1 )
-    return -1 ;
+    {
+      return -1 ;
+    }
   else
   {
     this->reset_timeout( ) ;

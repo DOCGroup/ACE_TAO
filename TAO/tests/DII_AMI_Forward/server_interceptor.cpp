@@ -28,11 +28,13 @@ void
 ForwardTest_Request_Interceptor::forward_reference (CORBA::Object_ptr forward_location)
 {
   if (CORBA::is_nil (forward_location))
-    throw CORBA::INV_OBJREF (
-      CORBA::SystemException::_tao_minor_code (
-        TAO::VMCID,
-        EINVAL),
-      CORBA::COMPLETED_NO);
+    {
+      throw CORBA::INV_OBJREF (
+        CORBA::SystemException::_tao_minor_code (
+          TAO::VMCID,
+          EINVAL),
+        CORBA::COMPLETED_NO);
+    }
   this->forward_location_ = CORBA::Object::_duplicate (forward_location);
 }
 
@@ -65,7 +67,9 @@ ForwardTest_Request_Interceptor::receive_request_service_contexts (
   // Same goes for the shutdown call
   if (std::strcmp ("_is_a", operation.in ()) == 0 ||
       std::strcmp ("shutdown", operation.in ()) == 0)
+  {
     return;
+  }
 
   if (!forward_location_done_)
     {
@@ -109,7 +113,9 @@ ForwardTest_Request_Interceptor::send_other (
   CORBA::Object_var forward = ri->forward_reference ();
 
   if (CORBA::is_nil (forward.in ()))
+  {
     throw CORBA::INTERNAL ();
+  }
 }
 
 bool

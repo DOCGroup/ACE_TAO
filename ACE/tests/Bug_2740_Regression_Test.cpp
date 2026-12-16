@@ -141,7 +141,9 @@ ClientSvcHandler::handle_input (ACE_HANDLE handle)
         // more data and await more echo.
         size_t ubc = (size_t)bc;
         if (ubc <= this->echo_cnt_)
+        {
           this->echo_cnt_ -= ubc;
+        }
         if (this->echo_cnt_ == 0)
           {
             ACE_DEBUG ((LM_DEBUG,
@@ -202,8 +204,10 @@ ClientSvcHandler::handle_close (ACE_HANDLE handle, ACE_Reactor_Mask mask)
   // If not done iterating, just close the socket and reopen the connection.
   // Else shut down and delete.
   if (this->iter_ >= ACE_MAX_ITERATIONS)
-    return ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>::handle_close(handle,
-                                                                          mask);
+    {
+      return ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>::handle_close(handle,
+                                                                            mask);
+    }
   this->shutdown ();
   ClientSvcHandler *p = const_cast<ClientSvcHandler *>(this);
   ACE_Connector<ClientSvcHandler, ACE_SOCK_CONNECTOR>

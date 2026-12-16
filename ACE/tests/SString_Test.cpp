@@ -61,7 +61,9 @@ int testIterator()
   // Use the advance () method to count number of characters.
   size_t count = 0;
   for (ACE_CString::ITERATOR iter (s1); !iter.done (); iter.advance ())
-    ++ count;
+    {
+      ++ count;
+    }
 
   if (count != s1.length ())
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -71,7 +73,9 @@ int testIterator()
   // Use the prefix operator to count number of characters.
   count = 0;
   for (ACE_CString::ITERATOR iter (s1); !iter.done (); ++ iter)
-    ++ count;
+    {
+      ++ count;
+    }
 
   if (count != s1.length ())
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -108,7 +112,9 @@ int testConstIterator()
   // Use the advance () method to count number of characters.
   size_t count = 0;
   for (ACE_CString::CONST_ITERATOR iter (s1); !iter.done (); iter.advance ())
-    ++count;
+    {
+      ++count;
+    }
 
   if (count != s1.length ())
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -118,7 +124,9 @@ int testConstIterator()
   // Use the prefix operator to count number of characters.
   count = 0;
   for (ACE_CString::CONST_ITERATOR iter (s1); !iter.done (); ++ iter)
-    ++ count;
+    {
+      ++ count;
+    }
 
   if (count != s1.length ())
     ACE_ERROR_RETURN ((LM_ERROR,

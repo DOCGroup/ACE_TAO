@@ -326,7 +326,9 @@ ACE_Object_Manager::init ()
 
           // Open the main thread's ACE_Log_Msg.
           if (nullptr == ACE_LOG_MSG)
+          {
             return -1;
+          }
         }
 
       // Finally, indicate that the ACE_Object_Manager instance has
@@ -400,7 +402,9 @@ ACE_Object_Manager::ACE_Object_Manager ()
 
   // Be sure that no further instances are created via instance ().
   if (instance_ == nullptr)
+  {
     instance_ = this;
+  }
 
   init ();
 }
@@ -434,7 +438,9 @@ ACE_Object_Manager::instance ()
       return instance_pointer;
     }
   else
+  {
     return instance_;
+  }
 }
 
 int
@@ -503,13 +509,17 @@ ACE_Object_Manager::get_singleton_lock (ACE_Null_Mutex *&lock)
         }
 
       if (ACE_Object_Manager::instance ()->singleton_null_lock_ != nullptr)
-        lock = &ACE_Object_Manager::instance ()->singleton_null_lock_->
-          object ();
+        {
+          lock = &ACE_Object_Manager::instance ()->singleton_null_lock_->
+            object ();
+        }
     }
   else
     // Use the Object_Manager's preallocated lock.
-    lock = ACE_Managed_Object<ACE_Null_Mutex>::get_preallocated_object
-      (ACE_Object_Manager::ACE_SINGLETON_NULL_LOCK);
+    {
+      lock = ACE_Managed_Object<ACE_Null_Mutex>::get_preallocated_object
+        (ACE_Object_Manager::ACE_SINGLETON_NULL_LOCK);
+    }
 
   return 0;
 }
@@ -633,8 +643,10 @@ ACE_Object_Manager::get_singleton_lock (ACE_Recursive_Thread_Mutex *&lock)
       // so it will clean it up as a special case.
 
       if (ACE_Object_Manager::instance ()->singleton_recursive_lock_ != nullptr)
-        lock = &ACE_Object_Manager::instance ()->singleton_recursive_lock_->
-          object ();
+        {
+          lock = &ACE_Object_Manager::instance ()->singleton_recursive_lock_->
+            object ();
+        }
     }
   else
     {
@@ -824,7 +836,9 @@ ACE_Object_Manager::fini ()
 
   // Then, ensure that the ACE_OS_Object_Manager gets shut down.
   if (this == instance_ && ACE_OS_Object_Manager::instance_)
+  {
     ACE_OS_Object_Manager::instance_->fini ();
+  }
 
   if (dynamically_allocated_)
     {
@@ -832,7 +846,9 @@ ACE_Object_Manager::fini ()
     }
 
   if (this == instance_)
+  {
     instance_ = nullptr;
+  }
 
   return 0;
 }
@@ -939,9 +955,11 @@ ACE_Static_Object_Lock::instance ()
     }
   else
     // Return the preallocated ACE_STATIC_OBJECT_LOCK.
-    return
-      ACE_Managed_Object<ACE_Recursive_Thread_Mutex>::get_preallocated_object
-        (ACE_Object_Manager::ACE_STATIC_OBJECT_LOCK);
+    {
+      return
+        ACE_Managed_Object<ACE_Recursive_Thread_Mutex>::get_preallocated_object
+          (ACE_Object_Manager::ACE_STATIC_OBJECT_LOCK);
+    }
 }
 
 void

@@ -74,9 +74,13 @@ ACE_Task_Base::wait ()
   // If we don't have a thread manager, we probably were never
   // activated.
   if (this->thr_mgr () != nullptr)
-    return this->thr_mgr ()->wait_task (this);
+    {
+      return this->thr_mgr ()->wait_task (this);
+    }
   else
+  {
     return 0;
+  }
 }
 
 /// Suspend a task.
@@ -86,7 +90,9 @@ ACE_Task_Base::suspend ()
   ACE_TRACE ("ACE_Task_Base::suspend");
   ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
   if (this->thr_count_ > 0)
+  {
     return this->thr_mgr_->suspend_task (this);
+  }
 
   return 0;
 }
@@ -98,7 +104,9 @@ ACE_Task_Base::resume ()
   ACE_TRACE ("ACE_Task_Base::resume");
   ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
   if (this->thr_count_ > 0)
+  {
     return this->thr_mgr_->resume_task (this);
+  }
 
   return 0;
 }
@@ -123,10 +131,14 @@ ACE_Task_Base::activate (long flags,
 
   // If the task passed in is zero, we will use <this>
   if (task == nullptr)
+  {
     task = this;
+  }
 
   if (this->thr_count_ > 0 && force_active == 0)
-    return 1; // Already active.
+    {
+      return 1; // Already active.
+    }
   else
     {
       if ((this->thr_count_ > 0 || grp_id == -1) &&
@@ -188,7 +200,9 @@ ACE_Task_Base::activate (long flags,
     }
 
   if (this->grp_id_ == -1)
+  {
     this->grp_id_ = grp_spawned;
+  }
 
 #if defined (ACE_THREAD_T_IS_A_STRUCT)
   ACE_OS::memcpy( &this->last_thread_id_, '\0', sizeof(this->last_thread_id_));
@@ -228,7 +242,9 @@ ACE_Task_Base::cleanup (void *object, void *)
     ACE_MT (ACE_GUARD (ACE_Thread_Mutex, ace_mon, t->lock_));
     t->thr_count_--;
     if (0 == t->thr_count_)
+    {
       t->last_thread_id_ = ACE_Thread::self ();
+    }
   }
 
   // @@ Is it possible to pass in the exit status somehow?

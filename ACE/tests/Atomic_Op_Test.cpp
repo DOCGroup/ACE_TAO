@@ -65,7 +65,9 @@ Exchange_Tester<T>::svc ()
               ACE_TEXT ("Thread %t %s claim.\n"),
               claimed ? ACE_TEXT ("DID") : ACE_TEXT ("DID NOT")));
   if (claimed)
+  {
     ++this->claimed_;
+  }
   return 0;
 }
 

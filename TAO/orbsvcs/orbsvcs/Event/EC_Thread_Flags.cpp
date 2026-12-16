@@ -53,7 +53,9 @@ TAO_EC_Thread_Flags::parse_symbols (char const* syms)
 
   // short-circuit on the trivial case
   if (syms == nullptr || *syms == '\0')
-    return;
+    {
+      return;
+    }
 
   static size_t num_flags = sizeof(supported_flags_)/sizeof(Supported_Flag);
   char* s = ACE_OS::strdup (syms); // need a mutable string
@@ -126,7 +128,9 @@ TAO_EC_Thread_Flags::default_priority () const
 
   // use the implementation
   if (this->sched() == 0)
+  {
     return priority;
+  }
 
   priority =
     ACE_Sched_Params::priority_min (this->sched()) +

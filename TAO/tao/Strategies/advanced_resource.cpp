@@ -85,7 +85,9 @@ TAO_Advanced_Resource_Factory::~TAO_Advanced_Resource_Factory ()
          this->protocol_factories_.begin ();
        iterator != end;
        ++iterator)
-    delete *iterator;
+    {
+      delete *iterator;
+    }
 
   this->protocol_factories_.reset ();
 }
@@ -138,18 +140,26 @@ TAO_Advanced_Resource_Factory::init (int argc, ACE_TCHAR **argv)
                          ACE_TEXT ("option, please use -ORBReactorType\n")));
 
           if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("null")) == 0)
-            this->reactor_type_ = TAO_REACTOR_SELECT_ST;
+            {
+              this->reactor_type_ = TAO_REACTOR_SELECT_ST;
+            }
           else if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("token")) == 0)
-            this->reactor_type_= TAO_REACTOR_SELECT_MT;
+            {
+              this->reactor_type_= TAO_REACTOR_SELECT_MT;
+            }
 
           arg_shifter.consume_arg ();
         }
       else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBReactorType"))))
         {
           if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("select_mt")) == 0)
-            this->reactor_type_ = TAO_REACTOR_SELECT_MT;
+            {
+              this->reactor_type_ = TAO_REACTOR_SELECT_MT;
+            }
           else if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("select_st")) == 0)
-            this->reactor_type_ = TAO_REACTOR_SELECT_ST;
+            {
+              this->reactor_type_ = TAO_REACTOR_SELECT_ST;
+            }
           else if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("wfmo")) == 0)
 #if defined(ACE_WIN32)
             this->reactor_type_ = TAO_REACTOR_WFMO;
@@ -244,11 +254,17 @@ TAO_Advanced_Resource_Factory::init (int argc, ACE_TCHAR **argv)
       else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBReactorThreadQueue"))))
         {
           if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("LIFO")) == 0)
-            this->threadqueue_type_ = TAO_THREAD_QUEUE_LIFO;
+            {
+              this->threadqueue_type_ = TAO_THREAD_QUEUE_LIFO;
+            }
           else if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("FIFO")) == 0)
-            this->threadqueue_type_ = TAO_THREAD_QUEUE_FIFO;
+            {
+              this->threadqueue_type_ = TAO_THREAD_QUEUE_FIFO;
+            }
           else
+          {
             this->report_option_value_error (ACE_TEXT ("-ORBReactorThreadQueue"), current_arg);
+          }
 
           arg_shifter.consume_arg ();
         }
@@ -269,7 +285,9 @@ TAO_Advanced_Resource_Factory::init (int argc, ACE_TCHAR **argv)
                    ACE_TEXT ("tp.\n")));
   // Explicitely set the default only if not set.
   else if (this->threadqueue_type_ == TAO_THREAD_QUEUE_NOT_SET)
-    this->threadqueue_type_ = TAO_THREAD_QUEUE_LIFO;
+    {
+      this->threadqueue_type_ = TAO_THREAD_QUEUE_LIFO;
+    }
 
   return this->TAO_Default_Resource_Factory::init (argc, argv);
 }
@@ -286,7 +304,9 @@ TAO_Advanced_Resource_Factory::load_default_protocols ()
   this->TAO_Default_Resource_Factory::protocol_factories_.reset ();
 
   if (r == -1)
+  {
     return -1;
+  }
   // Load the UIOP and SHMIOP protocols...
 
   return 0;
@@ -315,36 +335,48 @@ TAO_Advanced_Resource_Factory::init_protocol_factories ()
       int const r = this->load_default_protocols ();
 
       if (r == -1)
+      {
         return -1;
+      }
 
 #if TAO_HAS_UIOP == 1
       if (TAO::details::load_protocol_factory <TAO_UIOP_Protocol_Factory> (
           this->protocol_factories_, "UIOP_Factory") == -1)
+      {
         return -1;
+      }
 #endif /* TAO_HAS_UIOP == 1 */
 
 #if defined (TAO_HAS_SHMIOP) && (TAO_HAS_SHMIOP != 0)
       if (TAO::details::load_protocol_factory <TAO_SHMIOP_Protocol_Factory> (
           this->protocol_factories_, "SHMIOP_Factory") == -1)
+      {
         return -1;
+      }
 #endif /* TAO_HAS_SHMIOP && TAO_HAS_SHMIOP != 0 */
 
 #if defined (TAO_HAS_DIOP) && (TAO_HAS_DIOP != 0)
       if (TAO::details::load_protocol_factory <TAO_DIOP_Protocol_Factory> (
           this->protocol_factories_, "DIOP_Factory") == -1)
+      {
         return -1;
+      }
 #endif /* TAO_HAS_DIOP && TAO_HAS_DIOP != 0 */
 
 #if defined (TAO_HAS_SCIOP) && (TAO_HAS_SCIOP != 0)
       if (TAO::details::load_protocol_factory <TAO_SCIOP_Protocol_Factory> (
           this->protocol_factories_, "SCIOP_Factory") == -1)
-        return -1;
+        {
+          return -1;
+        }
 #endif /* TAO_HAS_SCIOP && TAO_HAS_SCIOP != 0 */
 
 #if defined (TAO_HAS_COIOP) && (TAO_HAS_COIOP != 0)
       if (TAO::details::load_protocol_factory <TAO_COIOP_Protocol_Factory> (
           this->protocol_factories_, "COIOP_Factory") == -1)
-        return -1;
+        {
+          return -1;
+        }
 #endif /* TAO_HAS_COIOP && TAO_HAS_COIOP != 0 */
 
       return 0;

@@ -14,7 +14,9 @@ int Client::open (void *p)
 {
   ACE_Time_Value iter_delay (2);   // Two seconds
   if (super::open (p) == -1)
+  {
     return -1;
+  }
   this->notifier_.reactor (this->reactor ());
   this->msg_queue ()->notification_strategy (std::addressof (this->notifier_));
   this->iterations_ = 0;
@@ -88,11 +90,15 @@ int Client::handle_output (ACE_HANDLE)
       mb->release ();
     }
   if (this->msg_queue ()->is_empty ())
-    this->reactor ()->cancel_wakeup
-      (this, ACE_Event_Handler::WRITE_MASK);
+    {
+      this->reactor ()->cancel_wakeup
+        (this, ACE_Event_Handler::WRITE_MASK);
+    }
   else
-    this->reactor ()->schedule_wakeup
-      (this, ACE_Event_Handler::WRITE_MASK);
+    {
+      this->reactor ()->schedule_wakeup
+        (this, ACE_Event_Handler::WRITE_MASK);
+    }
   return 0;
 }
 // Listing 5

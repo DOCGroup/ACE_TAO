@@ -80,7 +80,9 @@ Test_Client_Module::init (int argc, ACE_TCHAR *argv[])
                                     "CLIENT");
 
       if (CORBA::is_nil (this->orb_.in ()))
+      {
         return -1;
+      }
 
       ACE_Argv_Type_Converter converter (new_argc, new_argv.get_buffer ());
 

@@ -156,7 +156,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
            price = server->box_prices ();
 
            if (price < 300)
+           {
              cost = server->tickets (5);
+           }
 
            // Grab timestamp again.
            ACE_hrtime_t now = ACE_OS::gethrtime ();

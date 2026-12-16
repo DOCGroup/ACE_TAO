@@ -78,7 +78,9 @@ Load_Balancing_Service::init (int argc,
       ior = orb_manager_.activate (factory_servant);
 
       if (ior.in () == nullptr)
+      {
         return -1;
+      }
       else if (TAO_debug_level > 1)
         ACE_DEBUG ((LM_DEBUG,
                     "Load_Balancer: Object Group Factory ior is %C\n",
@@ -124,7 +126,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   Load_Balancing_Service factory;
 
   if (factory.init (argc, argv) == -1)
+  {
     return 1;
+  }
 
   try
     {
@@ -137,7 +141,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     }
 
   if (result == -1)
+  {
     return 1;
+  }
   else
     return 0;
 }

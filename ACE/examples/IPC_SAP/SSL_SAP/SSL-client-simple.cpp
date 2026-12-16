@@ -45,7 +45,9 @@ Options::init ()
 {
   // Check for default case.
   if (this->message_len_ == 0)
+  {
     this->message_len_ = std::strlen ("TAO");
+  }
 
   this->message_len_ += sizeof (ACE_UINT32);
 
@@ -84,9 +86,13 @@ ssize_t
 Options::read (void *buf, size_t len, size_t &iteration)
 {
   if (this->io_source_ == ACE_STDIN)
-    return ACE_OS::read (ACE_STDIN, buf, len);
+    {
+      return ACE_OS::read (ACE_STDIN, buf, len);
+    }
   else if (iteration >= this->iterations_)
-    return 0;
+    {
+      return 0;
+    }
   else
     {
       ACE_OS::memcpy (buf,
@@ -210,7 +216,9 @@ Options::oneway_client_test ()
   char *request = this->shared_client_test (this->port () + 1,
                                             cli_stream);
   if (request == nullptr)
+  {
     return;
+  }
 
   // This variable is allocated off the stack to obviate the need for
   // locking.
@@ -257,7 +265,9 @@ Options::twoway_client_test ()
   char *request = this->shared_client_test (this->port (),
                                             cli_stream);
   if (request == nullptr)
-    return;
+    {
+      return;
+    }
 
   // This variable is allocated off the stack to obviate the need for
   // locking.
@@ -335,9 +345,13 @@ void
 Options::run ()
 {
   if (this->oneway_ == 0)
-    this->twoway_client_test ();
+    {
+      this->twoway_client_test ();
+    }
   else
-    this->oneway_client_test ();
+    {
+      this->oneway_client_test ();
+    }
 }
 
 static int
@@ -358,7 +372,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_LOG_MSG->open (argv[0]);
 
   if (OPTIONS::instance ()->parse_args (argc, argv) == -1)
+  {
     return -1;
+  }
 
   // Run the client
   run_client ();

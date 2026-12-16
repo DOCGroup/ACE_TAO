@@ -69,7 +69,9 @@ Thread_Per_Connection_Logging_Server::handle_connections ()
   std::unique_ptr<Thread_Args> thread_args (new Thread_Args (this));
 
   if (acceptor ().accept (thread_args->logging_peer_) == -1)
+  {
     return -1;
+  }
   if (ACE_Thread_Manager::instance ()->spawn (
                    // Pointer to function entry point.
                   Thread_Per_Connection_Logging_Server::run_svc,
@@ -100,7 +102,9 @@ Thread_Per_Connection_Logging_Server::handle_data (ACE_SOCK_Stream *client)
   ACE_thread_t me = ACE_Thread::self ();
   while (!mgr->testcancel (me) &&
          logging_handler.log_record () != -1)
+  {
     continue;
+  }
 
   log_file.close ();
   return 0;

@@ -112,7 +112,9 @@ int
 ACEXML_StrCharStream::peek ()
 {
   if (this->start_ != nullptr && this->ptr_ != this->end_)
+  {
     return *this->ptr_;
+  }
   return -1;
 }
 

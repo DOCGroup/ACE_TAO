@@ -40,7 +40,9 @@ Notifier_Input_Handler::init_naming_service ()
   CORBA::ORB_var orb = this->orb_manager_.orb ();
 
   if (this->naming_server_.init (orb.in ()) == -1)
+  {
     return -1;
+  }
 
   // create the name for the naming service
   CosNaming::Name notifier_obj_name (1);

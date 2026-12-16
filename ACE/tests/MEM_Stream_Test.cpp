@@ -129,12 +129,16 @@ Echo_Handler::handle_close (ACE_HANDLE,
   (*Waiting::instance ())--;
 
   if (client_strategy != ACE_MEM_IO::Reactive)
-    this->reactor ()->remove_handler (this,
-                                      mask | ACE_Event_Handler::DONT_CALL);
+    {
+      this->reactor ()->remove_handler (this,
+                                        mask | ACE_Event_Handler::DONT_CALL);
+    }
 
   // If no connections are open.
   if (*Waiting::instance () == 0)
+  {
     ACE_Reactor::instance ()->end_reactor_event_loop ();
+  }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Echo_Handler %d::handle_close closing down\n"),
@@ -149,7 +153,9 @@ int
 Echo_Handler::svc ()
 {
   while (this->handle_input (this->get_handle ()) >= 0)
-    continue;
+    {
+      continue;
+    }
   return 0;
 }
 

@@ -148,9 +148,13 @@ void TestClient::buildIORList()
   while (getline(iorFile, ior) != EOF )
   {
     if (ior.length() > 0)
-      iors_.push_back(ior);
+      {
+        iors_.push_back(ior);
+      }
     else
+    {
       break;
+    }
   }
 }
 

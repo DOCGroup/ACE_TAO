@@ -22,7 +22,9 @@ TAO_AV_Default_Resource_Factory::~TAO_AV_Default_Resource_Factory ()
          TAO_AV_CORE::instance ()->transport_factories ()->begin ();
        tfiterator != t_end;
        ++tfiterator)
-    delete *tfiterator;
+    {
+      delete *tfiterator;
+    }
 
   TAO_AV_CORE::instance ()->transport_factories ()->reset ();
 
@@ -31,7 +33,9 @@ TAO_AV_Default_Resource_Factory::~TAO_AV_Default_Resource_Factory ()
          TAO_AV_CORE::instance ()->flow_protocol_factories ()->begin ();
        pfiterator != fp_end;
        ++pfiterator)
-    delete *pfiterator;
+    {
+      delete *pfiterator;
+    }
 
   TAO_AV_CORE::instance ()->flow_protocol_factories ()->reset ();
 

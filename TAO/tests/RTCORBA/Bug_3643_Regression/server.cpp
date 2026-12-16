@@ -211,7 +211,9 @@ Task::svc ()
                            test.in ());
 
       if (result != 0)
+      {
         return result;
+      }
 
       poa_manager->activate ();
 
@@ -259,7 +261,9 @@ Task::svc ()
                                          this->orb_.in (),
                                          rt_orb.in ());
       if (result != 0)
+      {
         return result;
+      }
 
       result =
         create_POA_and_register_servant (threadpool_policy_2.in (),
@@ -269,7 +273,9 @@ Task::svc ()
                                          this->orb_.in (),
                                          rt_orb.in ());
       if (result != 0)
+      {
         return result;
+      }
 
       this->orb_->run ();
 
@@ -295,12 +301,16 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       int result =
         parse_args (argc, argv);
       if (result != 0)
+      {
         return result;
+      }
 
       // Make sure we can support multiple priorities that are required
       // for this test.
       if (!check_supported_priorities (orb.in ()))
+      {
         return 2;
+      }
 
       // Thread Manager for managing task.
       ACE_Thread_Manager thread_manager;

@@ -192,7 +192,9 @@ namespace ACE
 
                 if ((state == ConnectionCacheValue::CST_BUSY ||
                         state == ConnectionCacheValue::CST_INIT) && !wait)
+                {
                   return false;
+                }
 
                 if (state == ConnectionCacheValue::CST_CLOSED ||
                         state == ConnectionCacheValue::CST_NONE)
@@ -279,7 +281,9 @@ namespace ACE
               }
           }
         else
+        {
           return false;
+        }
       }
 
     bool ConnectionCache::close_connection(ConnectionKey const& key,
@@ -318,7 +322,9 @@ namespace ACE
               }
           }
         else
+        {
           return false;
+        }
       }
 
     bool ConnectionCache::has_connection(ConnectionKey const& key)

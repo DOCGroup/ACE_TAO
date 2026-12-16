@@ -322,7 +322,9 @@ ACE_Blob_Writer::receive_reply ()
   // Check if the transaction succeeded. The only success codes are in
   // the range of 200-299 (HTTP specification).
   if (return_code >= 200 && return_code < 300)
-    return 0;
+    {
+      return 0;
+    }
   else
     {
       // Something went wrong!

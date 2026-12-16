@@ -174,7 +174,9 @@ producer (Thread_Pool &thread_pool)
           n = ACE_Utils::truncate_cast<int> (std::strlen (mb->rd_ptr ()));
 
           if (count == n_iterations)
-            n = 1; // Indicate that we need to shut down.
+            {
+              n = 1; // Indicate that we need to shut down.
+            }
           else
             count++;
 

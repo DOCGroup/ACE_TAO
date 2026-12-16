@@ -134,7 +134,9 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
       poa_manager->activate ();
 
       if (this->parse_args (argc, argv))
+      {
         return 1;
+      }
 
       ACE_DEBUG ((LM_DEBUG,
                   "Execution parameters:\n"
@@ -579,7 +581,9 @@ Test_ECG::get_ec (CosNaming::NamingContext_ptr naming_context,
   CORBA::Object_var ec_ptr =
     naming_context->resolve (channel_name);
   if (CORBA::is_nil (ec_ptr.in ()))
+  {
     return RtecEventChannelAdmin::EventChannel::_nil ();
+  }
 
   return RtecEventChannelAdmin::EventChannel::_narrow (ec_ptr.in ());
 }
@@ -602,7 +606,9 @@ Test_ECG::connect_suppliers (RtecEventChannelAdmin::EventChannel_ptr local_ec)
       // Limit the number of messages sent by each supplier
       int mc = this->hp_message_count_ / this->hp_suppliers_;
       if (mc == 0)
+      {
         mc = 1;
+      }
 
       char buf[BUFSIZ];
       ACE_OS::sprintf (buf, "hp_supplier_%02d@%s", i, this->lcl_name_.c_str ());
@@ -623,7 +629,9 @@ Test_ECG::connect_suppliers (RtecEventChannelAdmin::EventChannel_ptr local_ec)
       // Limit the number of messages sent by each supplier
       int mc = this->lp_message_count_ / this->lp_suppliers_;
       if (mc == 0)
+      {
         mc = 1;
+      }
 
       char buf[BUFSIZ];
       ACE_OS::sprintf (buf, "lp_supplier_%02d@%s",
@@ -661,7 +669,9 @@ Test_ECG::activate_suppliers (RtecEventChannelAdmin::EventChannel_ptr local_ec)
           // Limit the number of messages sent by each supplier
           int mc = this->hp_message_count_ / this->hp_suppliers_;
           if (mc == 0)
+          {
             mc = 1;
+          }
 
           char buf[BUFSIZ];
           ACE_OS::sprintf (buf, "hp_supplier_%02d@%s", i, this->lcl_name_.c_str ());
@@ -676,7 +686,9 @@ Test_ECG::activate_suppliers (RtecEventChannelAdmin::EventChannel_ptr local_ec)
           // Limit the number of messages sent by each supplier
           int mc = this->lp_message_count_ / this->lp_suppliers_;
           if (mc == 0)
+          {
             mc = 1;
+          }
 
           char buf[BUFSIZ];
           ACE_OS::sprintf (buf, "lp_supplier_%02d@%s",
@@ -892,7 +904,9 @@ Test_ECG::shutdown_supplier (void* /* supplier_cookie */,
 {
   this->running_suppliers_--;
   if (this->running_suppliers_ != 0)
+  {
     return;
+  }
 
   // We propagate a shutdown event through the system...
   //FUZZ: disable check_for_lack_ACE_OS
@@ -998,7 +1012,9 @@ Test_ECG::local_source (RtecEventComm::EventSourceID id) const
   for (int i = 0; i < this->hp_suppliers_ + this->lp_suppliers_; ++i)
     {
       if (this->suppliers_[i]->supplier_id () == id)
+      {
         return 1;
+      }
     }
   return 0;
 }
@@ -1249,7 +1265,9 @@ void
 Test_Supplier::close ()
 {
   if (CORBA::is_nil (this->consumer_proxy_.in ()))
+  {
     return;
+  }
 
   RtecEventChannelAdmin::ProxyPushConsumer_var proxy =
     this->consumer_proxy_._retn ();
@@ -1339,7 +1357,9 @@ Test_Supplier::push (RtecEventComm::EventSet const& events)
     {
       RtecEventComm::Event const& e = events[i];
       if (e.header.type != ACE_ES_EVENT_INTERVAL_TIMEOUT)
+      {
         continue;
+      }
 
       // ACE_DEBUG ((LM_DEBUG, "Test_Supplier - timeout (%t)\n"));
 
@@ -1376,7 +1396,9 @@ void
 Test_Supplier::disconnect_push_supplier ()
 {
   if (CORBA::is_nil (this->supplier_proxy_.in ()))
+  {
     return;
+  }
 
   this->supplier_proxy_->disconnect_push_supplier ();
 }
@@ -1446,7 +1468,9 @@ void
 Test_Consumer::close ()
 {
   if (CORBA::is_nil (this->supplier_proxy_.in ()))
+  {
     return;
+  }
 
   RtecEventChannelAdmin::ProxyPushSupplier_var proxy =
     this->supplier_proxy_._retn ();

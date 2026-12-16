@@ -86,7 +86,9 @@ int dead_member_rr_test (CORBA::ORB_ptr orb,
         simple->exit ();
       }
       else
+      {
         direct_simple->exit ();
+      }
 
       if (iter == 3)
       {

@@ -24,7 +24,9 @@ namespace {
     for (int i = 1; i < argc; ++i) {
       ACE_TString s (argv[i]);
       if (s == ACE_TEXT ("-h") || s == ACE_TEXT ("-help") || s == ACE_TEXT ("--help") || s == ACE_TEXT ("-?"))
+      {
         return false;
+      }
       if (s == ACE_TEXT ("-r")) {
         return true;
       }

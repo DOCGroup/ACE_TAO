@@ -15,7 +15,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'k':
 
         if (ior == nullptr)
+        {
           ior = get_opts.opt_arg ();
+        }
 
         break;
       default:
@@ -39,7 +41,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                             "Client ORB");
 
       if (::parse_args (argc, argv) != 0)
+      {
         return -1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior);

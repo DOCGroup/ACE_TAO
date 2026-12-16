@@ -92,7 +92,9 @@ Read_Handler::handle_input (ACE_HANDLE handle)
       else if (result < 0)
         {
           if (errno == EWOULDBLOCK)
-            return 0;
+            {
+              return 0;
+            }
           else
             {
               ACE_ERROR ((LM_ERROR, ACE_TEXT ("handle_input: %p (errno: %d)\n"),
@@ -126,7 +128,9 @@ Read_Handler::handle_close (ACE_HANDLE handle,
 
   // If no connections are open.
   if (waiting_ == 0)
+  {
     ACE_Reactor::instance ()->end_reactor_event_loop ();
+  }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Read_Handler::handle_close closing down\n")));
@@ -271,11 +275,17 @@ print_results (ACE_Profile_Timer::ACE_Elapsed_Time &et)
   ACE_TCHAR const *reactor_type {};
 
   if (opt_wfmo_reactor)
-    reactor_type = ACE_TEXT ("WFMO_Reactor");
+    {
+      reactor_type = ACE_TEXT ("WFMO_Reactor");
+    }
   else if (opt_select_reactor)
-    reactor_type = ACE_TEXT ("Select_Reactor");
+    {
+      reactor_type = ACE_TEXT ("Select_Reactor");
+    }
   else
+  {
     reactor_type = ACE_TEXT ("Platform's default Reactor");
+  }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("\n\tReactor_Performance Test statistics:\n\n")));

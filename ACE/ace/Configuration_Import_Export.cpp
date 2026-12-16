@@ -29,7 +29,9 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const* filename)
     }
   FILE* in = ACE_OS::fopen (filename, ACE_TEXT ("r"));
   if (!in)
+  {
     return -1;
+  }
 
   u_int buffer_size = 4096;
   u_int read_pos = 0;
@@ -90,7 +92,9 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const* filename)
 
       // Check for a comment
       if (buffer[0] == ACE_TEXT (';') || buffer[0] == ACE_TEXT ('#'))
+      {
         continue;
+      }
 
       if (buffer[0] == ACE_TEXT ('['))
         {
@@ -126,7 +130,9 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const* filename)
           // we have a value
           end = ACE_OS::strchr (buffer+1, '"');
           if (!end)  // no closing quote, not a value so just skip it
-            continue;
+            {
+              continue;
+            }
 
           // null terminate the name
           *end = 0;
@@ -140,7 +146,9 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const* filename)
               ++end;
               ACE_TCHAR* trailing = ACE_OS::strrchr (end, '"');
               if (trailing)
+              {
                 *trailing = 0;
+              }
               if (config_.set_string_value (section, name, end))
                 {
                   ACE_OS::fclose (in);
@@ -321,7 +329,9 @@ ACE_Registry_ImpExp::export_section (ACE_Configuration_Section_Key const& sectio
       header += ACE_TEXT ("]");
       header += ACE_TEXT ("\n");
       if (ACE_WRITE_STRING (header.fast_rep (), out) < 0)
+      {
         return -1;
+      }
       // Write out each value
       int index = 0;
       ACE_TString name;
@@ -341,7 +351,9 @@ ACE_Registry_ImpExp::export_section (ACE_Configuration_Section_Key const& sectio
               {
                 u_int value;
                 if (config_.get_integer_value (section, name.fast_rep (), value))
+                {
                   return -2;
+                }
                 ACE_OS::snprintf (int_value, 32, ACE_TEXT ("%08x"), value);
                 line += ACE_TEXT ("dword:");
                 line += int_value;
@@ -352,7 +364,9 @@ ACE_Registry_ImpExp::export_section (ACE_Configuration_Section_Key const& sectio
                 if (config_.get_string_value (section,
                                               name.fast_rep (),
                                               string_value))
+                {
                   return -2;
+                }
                 line += ACE_TEXT ("\"");
                 line += string_value + ACE_TEXT ("\"");
                 break;
@@ -368,7 +382,9 @@ ACE_Registry_ImpExp::export_section (ACE_Configuration_Section_Key const& sectio
                                               name.fast_rep (),
                                               binary_data,
                                               binary_length))
+                {
                   return -2;
+                }
                 line += ACE_TEXT ("hex:");
                 unsigned char* ptr = (unsigned char*)binary_data;
                 while (binary_length)
@@ -394,7 +410,9 @@ ACE_Registry_ImpExp::export_section (ACE_Configuration_Section_Key const& sectio
             }
           line += ACE_TEXT ("\n");
           if (ACE_WRITE_STRING (line.fast_rep (), out) < 0)
+          {
             return -4;
+          }
           ++index;
         }
     }
@@ -406,12 +424,16 @@ ACE_Registry_ImpExp::export_section (ACE_Configuration_Section_Key const& sectio
     {
       ACE_TString sub_section (path);
       if (path.length ())
+      {
         sub_section += ACE_TEXT ("\\");
+      }
       sub_section += name;
       if (config_.open_section (section, name.fast_rep (), 0, sub_key))
         return -5;
       if (export_section (sub_key, sub_section.fast_rep (), out))
+      {
         return -6;
+      }
       ++index;
     }
   return 0;
@@ -427,7 +449,9 @@ ACE_Registry_ImpExp::process_previous_line_format (ACE_TCHAR* buffer,
   // Chop any cr/lf at the end of the line.
   ACE_TCHAR *endp = ACE_OS::strpbrk (buffer, ACE_TEXT ("\r\n"));
   if (endp != nullptr)
+  {
     *endp = '\0';
+  }
 
   // assume this is a value, read in the value name
   ACE_TCHAR* end = ACE_OS::strchr (buffer, '=');
@@ -441,14 +465,18 @@ ACE_Registry_ImpExp::process_previous_line_format (ACE_TCHAR* buffer,
         {
           // string type
           if(config_.set_string_value (section, buffer, end + 1))
+          {
             return -4;
+          }
         }
       else if (*end == '#')
         {
           // number type
           u_int value = ACE_OS::atoi (end + 1);
           if (config_.set_integer_value (section, buffer, value))
+          {
             return -4;
+          }
         }
     }
   return 0;
@@ -470,7 +498,9 @@ ACE_Ini_ImpExp::import_config (ACE_TCHAR const* filename)
     }
   FILE* in = ACE_OS::fopen (filename, ACE_TEXT ("r"));
   if (!in)
+  {
     return -1;
+  }
 
   // @@ Make this a dynamic size!
   ACE_TCHAR buffer[4096];
@@ -482,7 +512,9 @@ ACE_Ini_ImpExp::import_config (ACE_TCHAR const* filename)
       if (line[0] == ACE_TEXT (';')  ||
           line[0] == ACE_TEXT ('#')  ||
           line[0] == '\0')
-        continue;
+        {
+          continue;
+        }
 
       if (line[0] == ACE_TEXT ('['))
         {
@@ -601,7 +633,9 @@ ACE_Ini_ImpExp::export_section (ACE_Configuration_Section_Key const& section,
       header += path;
       header += ACE_TEXT ("]\n");
       if (ACE_WRITE_STRING (header.fast_rep (), out) < 0)
+      {
         return -1;
+      }
       // Write out each value
       int index = 0;
       ACE_TString name;
@@ -621,7 +655,9 @@ ACE_Ini_ImpExp::export_section (ACE_Configuration_Section_Key const& section,
               {
                 u_int value;
                 if (config_.get_integer_value (section, name.fast_rep (), value))
+                {
                   return -2;
+                }
                 ACE_OS::snprintf (int_value, 32, ACE_TEXT ("%08x"), value);
                 line += int_value;
                 break;
@@ -631,7 +667,9 @@ ACE_Ini_ImpExp::export_section (ACE_Configuration_Section_Key const& section,
                 if (config_.get_string_value (section,
                                               name.fast_rep (),
                                               string_value))
+                {
                   return -2;
+                }
                 line += string_value;
                 break;
               }
@@ -648,7 +686,9 @@ ACE_Ini_ImpExp::export_section (ACE_Configuration_Section_Key const& section,
                                               name.fast_rep (),
                                               binary_data,
                                               binary_length))
+                {
                   return -2;
+                }
                 line += ACE_TEXT ("\"");
                 unsigned char* ptr = (unsigned char*)binary_data;
                 while (binary_length)
@@ -676,7 +716,9 @@ ACE_Ini_ImpExp::export_section (ACE_Configuration_Section_Key const& section,
 
           line += ACE_TEXT ("\n");
           if (ACE_WRITE_STRING (line.fast_rep (), out) < 0)
+          {
             return -4;
+          }
           ++index;
         }// end while enumerating values
     }
@@ -688,12 +730,16 @@ ACE_Ini_ImpExp::export_section (ACE_Configuration_Section_Key const& section,
     {
       ACE_TString sub_section (path);
       if (path.length ())
+      {
         sub_section += ACE_TEXT ("\\");
+      }
       sub_section += name;
       if (config_.open_section (section, name.fast_rep (), 0, sub_key))
         return -5;
       if (export_section (sub_key, sub_section.fast_rep (), out))
+      {
         return -6;
+      }
       ++index;
     }
   return 0;
@@ -712,7 +758,9 @@ ACE_Ini_ImpExp::squish (ACE_TCHAR *src)
   ACE_TCHAR *cp = nullptr;
 
   if (src == nullptr)
-    return nullptr;
+    {
+      return nullptr;
+    }
 
   // Start at the end and work backwards over all whitespace.
   for (cp = src + ACE_OS::strlen (src) - 1;

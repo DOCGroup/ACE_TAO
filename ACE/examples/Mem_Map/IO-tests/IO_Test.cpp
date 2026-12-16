@@ -213,7 +213,9 @@ Mmap2_Test::run_test (int iterations,
   void *dst = map_output.addr ();
 
   if (src == MAP_FAILED || dst == MAP_FAILED)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       this->tm_.start ();
@@ -226,7 +228,9 @@ Mmap2_Test::run_test (int iterations,
 
   if (map_input.unmap () == -1
       || map_output.unmap () == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     return 0;
 }

@@ -123,7 +123,9 @@ Dispatcher_Task::svc ()
       int result = command->execute ();
 
       if (command->can_be_deleted ())
+      {
         command->destroy ();
+      }
 
       ACE_Message_Block::release (mb);
 
@@ -140,7 +142,9 @@ Dispatcher_Task::enqueue (Dispatch_Command const* cmd,
   void* buf = this->allocator_->malloc (sizeof (Dispatch_Queue_Item));
 
   if (buf == nullptr)
+  {
     return -1;
+  }
 
   ACE_Message_Block *mb =
     new (buf) Dispatch_Queue_Item (cmd,

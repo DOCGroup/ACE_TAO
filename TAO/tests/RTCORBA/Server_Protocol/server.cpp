@@ -249,7 +249,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       int result = check_server_protocol_at_root_poa (orb.in (),
                                                       root_poa.in ());
       if (result != 0)
+      {
         return -1;
+      }
 
       // If a protocol type was indicated using command line option,
       // create a child POA with ServerProtocolPolicy containing

@@ -111,10 +111,14 @@ TAO_AV_Endpoint_Process_Strategy::activate ()
                               -1);
           // if we were not interrupted due to a EINTR, break
           if (errno != EINTR)
+          {
             break;
+          }
         }
       else
+      {
         break;
+      }
     }
 
   // The job of the semaphore is done, remove it.
@@ -151,7 +155,9 @@ TAO_AV_Endpoint_Process_Strategy::bind_to_naming_service ()
   try
     {
       if (CORBA::is_nil (this->naming_context_.in ()) == 0)
+      {
         return 0;
+      }
 
       CORBA::Object_var naming_obj =
         TAO_ORB_Core_instance ()->orb ()->resolve_initial_references ("NameService");

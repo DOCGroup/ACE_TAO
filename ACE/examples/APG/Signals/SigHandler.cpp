@@ -43,7 +43,9 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   while ((time = ACE_OS::sleep (time)) == -1)
     {
       if (errno == EINTR)
-        continue;
+        {
+          continue;
+        }
       else
         {
           ACE_ERROR_RETURN ((LM_ERROR,

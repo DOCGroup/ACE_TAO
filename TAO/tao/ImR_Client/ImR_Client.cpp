@@ -375,7 +375,9 @@ namespace TAO
       // Check to see if there was an imr returned.
       // If none, return ourselves.
       if (CORBA::is_nil (imr.in ()))
+      {
         return;
+      }
 
       try
         {

@@ -58,7 +58,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       int result =
         parse_args (argc, argv);
       if (result != 0)
+      {
         return result;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior);

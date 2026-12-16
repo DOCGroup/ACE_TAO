@@ -78,7 +78,9 @@ Accept_Handler::Accept_Handler(ACE_SOCK_Acceptor &a)
 {
   this->channels_[0] = this->channels_[1] = 0;
   if (this->reactor() == nullptr)
+  {
     this->reactor(ACE_Reactor::instance());
+  }
   this->reactor()->register_handler (acceptor_.get_handle(),
                                      this,
                                      ACE_Event_Handler::ACCEPT_MASK);
@@ -183,7 +185,9 @@ Stream_Handler::handle_input (ACE_HANDLE h)
 
   char const *tok_loc = ACE_OS::strstr (buffer, "goodbye");
   if (tok_loc != nullptr)
-    this->reactor()->end_event_loop();
+    {
+      this->reactor()->end_event_loop();
+    }
   else
     {
       ACE::HTBP::Channel *ch = stream_.session()->outbound();
@@ -210,7 +214,9 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
   ACE_OS::socket_init (ACE_WSOCK_VERSION);
 
   if (parse_args (argc, argv) != 0)
+  {
     return 1;
+  }
 
   ACE_TCHAR host[MAXHOSTNAMELEN+1];
   if (ACE_OS::hostname (host, MAXHOSTNAMELEN) != 0)

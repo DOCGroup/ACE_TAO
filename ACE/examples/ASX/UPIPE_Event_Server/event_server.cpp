@@ -74,14 +74,18 @@ consumer (void *)
   time_t currsec;
 
   if (verb)
+  {
     cout << "consumer starting connect" << endl;
+  }
 
   ACE_UPIPE_Connector con;
 
   if (con.connect (c_stream, c_addr) == -1)
     ACE_DEBUG ((LM_INFO, " (%t) connect failed\n"));
   else
+  {
     cout << "consumer :we're connected" << endl;
+  }
 
   ACE_Message_Block *mb_p;
 
@@ -120,7 +124,9 @@ consumer (void *)
     secs = par2 - par1;
 
     if (secs <= 0)
+    {
       secs=1;
+    }
 
     ACE_DEBUG ((LM_INFO,
                 ACE_TEXT ("consumer got %d messages of size %d ")
@@ -158,7 +164,9 @@ supplier (void *dummy)
       ACE_OS::strcpy (mb_p->rd_ptr (), (char *) dummy);
       mb_p->length (msiz);
       if (verb)
+      {
         cout << "supplier sending 1 message_block" << endl;
+      }
       if (s_stream.send (mb_p) == -1)
         {
           cout << "supplier send failed" << endl;
@@ -182,7 +190,9 @@ supplier (void *dummy)
   mb_p->length (0);
 
   if (verb)
+  {
     cout << "supplier sending very last message_block" << endl;
+  }
 
   if (s_stream.send (mb_p) == -1)
     {

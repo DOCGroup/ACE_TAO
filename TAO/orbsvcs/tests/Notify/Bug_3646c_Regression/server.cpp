@@ -167,7 +167,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
              ACE_TEXT ("(%P|%t) main - entered\n")));
 
   if (parse_args (argc, argv) != 0)
+  {
     return 1;
+  }
 
   for (int cnt = 0, max = 2; cnt < max; ++cnt)
     {

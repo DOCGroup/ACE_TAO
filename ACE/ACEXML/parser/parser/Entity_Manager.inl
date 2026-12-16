@@ -19,7 +19,9 @@ ACEXML_Entity_Manager::resolve_entity (ACEXML_Char const *ref)
 
   if (this->entities_->find (ACEXML_String (ref, nullptr, false),
                             entry) == 0)
-    return entry->int_id_.c_str();
+    {
+      return entry->int_id_.c_str();
+    }
   return nullptr;
 }
 
