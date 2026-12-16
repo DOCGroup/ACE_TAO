@@ -162,7 +162,7 @@ Test_Task::handle_input (ACE_HANDLE)
   return -1;
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 worker (void *args)
 {
   ACE_Reactor *reactor = reinterpret_cast<ACE_Reactor *> (args);
@@ -184,10 +184,10 @@ worker (void *args)
         /* NOTREACHED */
       case 0:
         ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Reactor shutdown\n")));
-        return nullptr;
+        return ACE_THR_FUNC_RETURN_NULL;
       }
 
-  ACE_NOTREACHED (return nullptr);
+  ACE_NOTREACHED (return ACE_THR_FUNC_RETURN_NULL);
 }
 
 #endif /* ACE_HAS_THREADS */
