@@ -10,6 +10,15 @@
 
 namespace ACE_RMCast
 {
+  namespace
+  {
+    void set_buffer_size (ACE_SOCK const &socket, int option)
+    {
+      int bytes = 131070;
+      socket.set_option (SOL_SOCKET, option, std::addressof (bytes), sizeof (bytes));
+    }
+  }
+
   Link::
   ~Link ()
   {
@@ -31,27 +40,7 @@ namespace ACE_RMCast
   {
     ACE_OS::srand (static_cast<unsigned int> (ACE_OS::time (nullptr)));
 
-    rsock_.set_option (IP_MULTICAST_LOOP, 0);
-    // rsock_.set_option (IP_MULTICAST_TTL, 0);
-
-    // Set recv/send buffers.
-    //
-    {
-      int r (131070);
-      int s (sizeof (r));
-
-      static_cast<ACE_SOCK&> (rsock_).set_option (
-        SOL_SOCKET, SO_RCVBUF, std::addressof (r), s);
-
-      static_cast<ACE_SOCK&> (ssock_).set_option (
-        SOL_SOCKET, SO_RCVBUF, std::addressof (r), s);
-
-      rsock_.get_option (SOL_SOCKET, SO_RCVBUF, std::addressof (r), std::addressof (s));
-      //cerr << 5 << "recv buffer size: " << r << endl;
-
-      ssock_.get_option (SOL_SOCKET, SO_RCVBUF, std::addressof (r), std::addressof (s));
-      //cerr << 5 << "send buffer size: " << r << endl;
-    }
+    set_buffer_size (ssock_, SO_SNDBUF);
 
     // Bind address and port.
     //
@@ -73,7 +62,10 @@ namespace ACE_RMCast
   {
     Element::in_start (in);
 
-    rsock_.join (addr_);
+    if (rsock_.join (addr_) == 0)
+      {
+        set_buffer_size (rsock_, SO_RCVBUF);
+      }
 
     // Start receiving thread.
     //
