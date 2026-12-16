@@ -60,7 +60,7 @@ namespace TAO
         char const *type_id) const override;
 
     private:
-      bool use_imr_ {};
+      bool use_imr_ {true};
     };
   } /* namespace Portable_Server */
 } /* namespace TAO */

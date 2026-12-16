@@ -14,8 +14,7 @@ namespace TAO
   {
     Non_Servant_Upcall::Non_Servant_Upcall (::TAO_Root_POA &poa)
       : object_adapter_ (poa.object_adapter ()),
-        poa_ (poa),
-        previous_ (nullptr)
+        poa_ (poa)
     {
       // Check if this is a nested non_servant_upcall.
       if (this->object_adapter_.non_servant_upcall_nesting_level_ != 0)
