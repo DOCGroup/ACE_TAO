@@ -92,7 +92,7 @@ struct Server_Info
   /// the name of the poa
   ACE_CString poa_name;
   /// true if the server is JacORB
-  bool is_jacorb;
+  bool is_jacorb {};
 
   /// The fully qualified name of this info, combines the serverID and POA name
   ACE_CString key_name_;
@@ -106,11 +106,11 @@ struct Server_Info
   /// The working directory.
   ACE_CString dir;
   /// The type of activation this supports.
-  ImplementationRepository::ActivationMode activation_mode_;
+  ImplementationRepository::ActivationMode activation_mode_ {ImplementationRepository::NORMAL};
   /// Limit of retries to start the server
-  int start_limit_;
+  int start_limit_ {1};
   /// Current number of start attempts
-  int start_count_;
+  int start_count_ {};
   /// Current endpoint used by the server.
   ACE_CString partial_ior;
   /// IOR of the server object in the server.
@@ -125,9 +125,9 @@ struct Server_Info
   Server_Info_Ptr alt_info_;
 
   /// Last known process ID reported by the activator
-  int pid;
+  int pid {};
   /// The locator should expect a notification on server death from activator
-  bool death_notify;
+  bool death_notify {};
 };
 
 #endif /* SERVER_INFO_H */
