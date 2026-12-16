@@ -85,12 +85,12 @@ namespace Kokyu
       * (eg. events). The caller is responsible for freeing the
       * returned dynamically allocated memory.
       *
-      * @param config Configuration information for the dispatcher.
+      * @param attrs Configuration information for the dispatcher.
       *
       * @return pointer to the dispatcher.
       */
     static Dispatcher*
-    create_dispatcher (Dispatcher_Attributes const &attr);
+    create_dispatcher (Dispatcher_Attributes const &attrs);
   };
 } //end of namespace
 
