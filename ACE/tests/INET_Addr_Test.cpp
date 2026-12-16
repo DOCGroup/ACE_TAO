@@ -128,13 +128,29 @@ static bool test_multiple ()
     }
   size_t count = 0;
   ACE_TCHAR addr_string[256];
-  do
+  for (;;)
     {
-      ++count;      // If lookup succeeded, there's at least one
+      ++count;
       ntp.addr_to_string (addr_string, std::size (addr_string));
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("IPv4 %B: %s\n"), count, addr_string));
+
+      ACE_INET_Addr copy (ntp);
+      ACE_INET_Addr assigned;
+      assigned = ntp;
+      ACE_TEST_ASSERT (copy == ntp && assigned == ntp);
+      bool const more = ntp.next ();
+      ACE_TEST_ASSERT (copy.next () == more && copy == ntp);
+      ACE_TEST_ASSERT (assigned.next () == more && assigned == ntp);
+      if (!more)
+        {
+          break;
+        }
     }
-  while (ntp.next ());
+  ACE_INET_Addr exhausted (ntp);
+  ACE_TEST_ASSERT (!exhausted.next ());
+  exhausted.reset ();
+  ACE_TEST_ASSERT (exhausted.next () || count == 1);
+  ACE_TEST_ASSERT (!ntp.next ());
   success = count > 1;
 
 #if defined (ACE_HAS_IPV6)

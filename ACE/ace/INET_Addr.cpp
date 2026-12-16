@@ -194,6 +194,11 @@ ACE_INET_Addr::set (ACE_INET_Addr const &sa)
 {
   ACE_TRACE ("ACE_INET_Addr::set");
 
+  if (this == std::addressof (sa))
+    {
+      return 0;
+    }
+
   if (sa.get_type () == AF_ANY)
     {
       // Ugh, this is really a base class, so don't copy it.
@@ -201,13 +206,14 @@ ACE_INET_Addr::set (ACE_INET_Addr const &sa)
     }
   else
     {
-      // It's ok to make the copy.
-      std::memcpy (std::addressof (this->inet_addr_), &sa.inet_addr_, sa.get_size ());
-
-      this->set_type (sa.get_type());
-      this->set_size (sa.get_size());
       this->inet_addrs_ = sa.inet_addrs_;
-      this->reset ();
+      this->inet_addrs_iter_ = this->inet_addrs_.end ();
+      if (!this->inet_addrs_.empty ())
+        {
+          this->inet_addrs_iter_ = this->inet_addrs_.begin () + (sa.inet_addrs_iter_ - sa.inet_addrs_.begin ());
+        }
+      std::memcpy (std::addressof (this->inet_addr_), std::addressof (sa.inet_addr_), sa.get_size ());
+      this->base_set (sa.get_type (), sa.get_size ());
     }
 
   return 0;
