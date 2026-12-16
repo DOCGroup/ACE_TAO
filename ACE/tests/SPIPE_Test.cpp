@@ -31,7 +31,7 @@ static const char ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
 // pipe name to use
 static ACE_TCHAR const *PIPE_NAME = ACE_TEXT ("ace_pipe_name");
 
-static void *
+static ACE_THR_FUNC_RETURN
 client (void *)
 {
   ACE_TCHAR const *rendezvous = PIPE_NAME;
@@ -84,10 +84,10 @@ client (void *)
 #if !defined (ACE_WIN32)
   ACE_OS::exit (0);
 #endif
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 server (void *)
 {
   ACE_SPIPE_Acceptor acceptor;
@@ -164,7 +164,7 @@ server (void *)
   acceptor.close ();
 #endif /* defined (ACE_HAS_WIN32NAMED_PIPES) */
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 #endif /* TEST_HAS_STREAM_PIPES */
 

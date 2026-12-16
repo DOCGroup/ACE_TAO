@@ -31,7 +31,7 @@ static const char ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
 // This length is used for the "big buffer" send/receive.
 static constexpr size_t big_size = (BUFSIZ * 4);
 
-static void *
+static ACE_THR_FUNC_RETURN
 client (void *arg)
 {
   ACE_TCHAR *fifo_path = reinterpret_cast <ACE_TCHAR *> (arg);
@@ -85,7 +85,7 @@ client (void *arg)
   if (fifo.close () != 0)
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("fifo close")));
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 static void *
