@@ -283,11 +283,12 @@ TAO_RT_POA::key_to_stub_i (TAO::ObjectKey const &object_key,
 
       if (lane != lanes.end ())
         {
+          TAO_Acceptor_Registry &registry = (*lane)->resources ().acceptor_registry ();
           return this->TAO_Regular_POA::create_stub_object (object_key,
                                                             type_id,
                                                             client_exposed_policies._retn (),
                                                             &filter,
-                                                            (*lane)->resources ().acceptor_registry ());
+                                                            registry);
         }
 
       ACE_ASSERT (false);
@@ -320,6 +321,8 @@ TAO_RT_POA::create_stub_object (TAO::ObjectKey const &object_key,
                                 TAO_Acceptor_Filter *filter,
                                 TAO_PriorityBandedConnectionPolicy *priority_bands)
 {
+  CORBA::PolicyList_var policies (policy_list);
+
   bool error {};
 
   // Count the number of endpoints.
@@ -396,7 +399,7 @@ TAO_RT_POA::create_stub_object (TAO::ObjectKey const &object_key,
     }
 
   return
-    this->orb_core_.create_stub_object (mprofile, type_id, policy_list);
+    this->orb_core_.create_stub_object (mprofile, type_id, policies._retn ());
 }
 
 size_t

@@ -2088,6 +2088,8 @@ TAO_ORB_Core::create_stub_object (TAO_MProfile &mprofile,
                                   char const *type_id,
                                   CORBA::PolicyList *policy_list)
 {
+  CORBA::PolicyList_var policies (policy_list);
+
   // Add the Polices contained in "policy_list" to each profile so
   // that those policies will be exposed to the client in the IOR.  In
   // particular each CORBA::Policy has to be converted in to
@@ -2112,7 +2114,7 @@ TAO_ORB_Core::create_stub_object (TAO_MProfile &mprofile,
   /// Initialize a TAO_Stub object with the mprofile thats passed.
   TAO_Stub *stub = this->create_stub (type_id, mprofile);
 
-  stub->base_profiles ().policy_list (policy_list);
+  stub->base_profiles ().policy_list (policies._retn ());
 
   return stub;
 }

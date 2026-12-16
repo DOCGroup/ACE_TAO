@@ -2001,15 +2001,13 @@ TAO_Root_POA::key_to_stub_i (TAO::ObjectKey const &key,
   // Give ownership to the unique pointer.
   std::unique_ptr<TAO_Acceptor_Filter> const new_filter (filter);
 
-  TAO_Stub *data =
-    this->create_stub_object (
+  TAO_Acceptor_Registry &registry = this->orb_core_.lane_resources ().acceptor_registry ();
+  return this->create_stub_object (
       key,
       type_id,
       client_exposed_policies._retn (),
       filter,
-      this->orb_core_.lane_resources ().acceptor_registry ());
-
-  return data;
+      registry);
 }
 
 void
@@ -2060,6 +2058,8 @@ TAO_Root_POA::create_stub_object (TAO::ObjectKey const &object_key,
                                   TAO_Acceptor_Filter *filter,
                                   TAO_Acceptor_Registry &acceptor_registry)
 {
+  CORBA::PolicyList_var policies (policy_list);
+
   bool error {};
 
   // Count the number of endpoints.
@@ -2121,7 +2121,7 @@ TAO_Root_POA::create_stub_object (TAO::ObjectKey const &object_key,
         CORBA::COMPLETED_NO);
     }
 
-  TAO_Stub_Auto_Ptr stub (this->orb_core_.create_stub_object (mprofile, type_id, policy_list));
+  TAO_Stub_Auto_Ptr stub (this->orb_core_.create_stub_object (mprofile, type_id, policies._retn ()));
 
   // Add the saved tagged components methods to the profiles.
   CORBA::ULong const len = this->tagged_component_.length ();
