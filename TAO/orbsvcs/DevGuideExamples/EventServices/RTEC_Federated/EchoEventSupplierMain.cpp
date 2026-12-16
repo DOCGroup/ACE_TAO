@@ -23,7 +23,7 @@ constexpr int EVENT_DELAY_MS = 10;
 
 ACE_THR_FUNC_RETURN orb_thread(void *orb_ptr)
 {
-  CORBA::ORB_var orb = CORBA::ORB::_duplicate((CORBA::ORB_ptr) orb_ptr);
+  CORBA::ORB_var orb = CORBA::ORB::_duplicate(static_cast<CORBA::ORB_ptr> (orb_ptr));
   orb->run();
   return ACE_THR_FUNC_RETURN_NULL;
 }

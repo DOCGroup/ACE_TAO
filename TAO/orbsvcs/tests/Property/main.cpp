@@ -406,7 +406,7 @@ TAO_PropertyNamesIterator_Tester::test_next_n (size_t n)
   for (size_t i = 0; i < pnames_var.in ().length (); i++)
     ACE_DEBUG ((LM_DEBUG,
                 "str %s\n",
-                (char const *) pnames_var[i]));
+                static_cast<char const*> (pnames_var[i])));
   return 0;
 }
 

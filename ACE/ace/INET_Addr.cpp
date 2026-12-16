@@ -611,7 +611,7 @@ void *
 ACE_INET_Addr::get_addr () const
 {
   ACE_TRACE ("ACE_INET_Addr::get_addr");
-  return (void*)&this->inet_addr_;
+  return const_cast<void *> (static_cast<void const *> (&this->inet_addr_));
 }
 
 void
@@ -863,7 +863,7 @@ ACE_INET_Addr::get_host_name_i (char hostname[], size_t len) const
 #endif
     sizeof (sockaddr_in);
 
-  int const res = ACE_OS::getnameinfo ((sockaddr const *) this->get_addr (),
+  int const res = ACE_OS::getnameinfo (static_cast<sockaddr const *> (this->get_addr ()),
                                        addr_size, hostname,
                                        static_cast<ACE_SOCKET_LEN> (len),
                                        nullptr, 0, 0);
@@ -1042,7 +1042,7 @@ ACE_INET_Addr::get_host_addr (char *dst, int size) const
           char scope_buf[32];
           ACE_OS::snprintf (scope_buf, 32, "%%%u",
                             this->inet_addr_.in6_.sin6_scope_id);
-          if ((std::strlen (ch)+std::strlen (scope_buf)) < (size_t)size)
+          if ((std::strlen (ch)+std::strlen (scope_buf)) < static_cast<size_t> (size))
             {
               ACE_OS::strcat (dst, scope_buf);
             }
@@ -1086,7 +1086,7 @@ ACE_INET_Addr::get_ip_address () const
         {
           ACE_UINT32 addr;
           // Return the last 32 bits of the address
-          char *thisaddrptr = (char*)this->ip_addr_pointer ();
+          char *thisaddrptr = static_cast<char *> (this->ip_addr_pointer ());
           thisaddrptr += 128/8 - 32/8;
           ACE_OS::memcpy (&addr, thisaddrptr, sizeof (addr));
           return ACE_NTOHL (addr);

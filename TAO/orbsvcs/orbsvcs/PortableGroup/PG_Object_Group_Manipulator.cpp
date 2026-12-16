@@ -68,8 +68,8 @@ TAO::PG_Object_Group_Manipulator::create_object_group_using_id(
 
   PortableGroup::TagGroupTaggedComponent tag_component;
 
-  tag_component.component_version.major = (CORBA::Octet) 1;
-  tag_component.component_version.minor = (CORBA::Octet) 0;
+  tag_component.component_version.major = static_cast<CORBA::Octet> (1);
+  tag_component.component_version.minor = static_cast<CORBA::Octet> (0);
   tag_component.group_domain_id = domain_id;
   tag_component.object_group_id = group_id;
   tag_component.object_group_ref_version = 0;

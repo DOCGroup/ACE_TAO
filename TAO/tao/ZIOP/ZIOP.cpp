@@ -143,7 +143,7 @@ TAO_ZIOP_Loader::dump_msg (char const *type,  u_char const *ptr,
               static_cast <int> (compression_level)));
 
   TAOLIB_HEX_DUMP ((LM_DEBUG,
-                 (char const *) ptr,
+                 reinterpret_cast<char const *> (ptr),
                  len,
                  ACE_TEXT ("ZIOP message")));
 }
@@ -217,7 +217,7 @@ TAO_ZIOP_Loader::decompress (ACE_Data_Block **db, TAO_Queued_Data& qd,
 
           if (decompress (compressor.in (), data.data, myout))
             {
-              size_t new_data_length = (size_t)(data.original_length +
+              size_t new_data_length = static_cast<size_t> (data.original_length +
                                        TAO_GIOP_MESSAGE_HEADER_LEN);
 
               ACE_Message_Block mb (new_data_length);
@@ -603,7 +603,7 @@ TAO_ZIOP_Loader::compress_data (TAO_OutputCDR &cdr,
 
   current = const_cast <ACE_Message_Block*> (cdr.current());
   CORBA::ULong const original_data_length =
-    (CORBA::ULong)(current->wr_ptr() - current->rd_ptr());
+    static_cast<CORBA::ULong> (current->wr_ptr() - current->rd_ptr());
 
   if (original_data_length > 0)
     {

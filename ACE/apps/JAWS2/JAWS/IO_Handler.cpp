@@ -340,7 +340,7 @@ JAWS_Asynch_Handler::act (void const *act_ref)
   JAWS_TRACE ("JAWS_Asynch_Handler::act");
 
   // Set the ioh from the act
-  this->ioh_ = (JAWS_Asynch_IO_Handler *) act_ref;
+  this->ioh_ = static_cast<JAWS_Asynch_IO_Handler *> (const_cast<void *> (act_ref));
 }
 
 #if 0
@@ -411,7 +411,7 @@ JAWS_Asynch_Handler::handle_read_stream (const ACE_Asynch_Read_Stream::Result
         this->handler ()->receive_file_error (code);
 
       result.message_block ().release ();
-      delete (ACE_Filecache_Handle *) result.act ();
+      delete static_cast<ACE_Filecache_Handle *> (const_cast<void *> (result.act ()));
     }
   else
     {
@@ -455,7 +455,7 @@ JAWS_Asynch_Handler::handle_transmit_file (const
   result.header_and_trailer ()->header ()->release ();
   result.header_and_trailer ()->trailer ()->release ();
   delete result.header_and_trailer ();
-  delete (JAWS_Cached_FILE *) result.act ();
+  delete static_cast<JAWS_Cached_FILE *> (const_cast<void *> (result.act ()));
 }
 
 void

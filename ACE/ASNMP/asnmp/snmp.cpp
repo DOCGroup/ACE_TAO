@@ -60,7 +60,7 @@ Snmp::Snmp(unsigned short port): result_(0), construct_status_(SNMP_CLASS_ERROR)
   }
 
   // initial request id randomly generated then monotonically incremented
-  req_id_ = (unsigned) ACE_OS::time(0);
+  req_id_ = static_cast<unsigned> (ACE_OS::time(0));
 
   construct_status_ = SNMP_CLASS_SUCCESS;
   return;

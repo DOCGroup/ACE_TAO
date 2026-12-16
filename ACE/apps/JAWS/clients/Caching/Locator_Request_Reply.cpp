@@ -141,7 +141,7 @@ ACE_URL_Locator_Request::decode (void *buffer)
     return 0;
   // Check if we have a valid buffer available.
 
-  char *cbuffer = (char *) buffer;
+  char *cbuffer = static_cast<char *> (buffer);
 
   size_t buf_size;
   size_t total_length = 0;
@@ -358,7 +358,7 @@ ACE_URL_Locator_Reply::decode (void *buffer)
     return 0;
   // Check if we have a buffer available.
 
-  char *cbuffer = (char *) buffer;
+  char *cbuffer = static_cast<char *> (buffer);
 
   size_t buf_size;
   size_t total_length = 0;

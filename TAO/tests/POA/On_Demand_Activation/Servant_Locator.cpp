@@ -54,7 +54,7 @@ ServantLocator::postinvoke (PortableServer::ObjectId const & /* oid */,
 {
   // Check the passed servant with the cookie.
 
-  PortableServer::Servant my_servant = (PortableServer::Servant) cookie;
+  PortableServer::Servant my_servant = static_cast<PortableServer::Servant> (cookie);
   ACE_ASSERT (servant == my_servant);
   delete servant;
 

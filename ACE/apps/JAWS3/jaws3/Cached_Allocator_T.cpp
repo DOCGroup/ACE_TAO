@@ -87,7 +87,7 @@ JAWS_Cached_Allocator<T, ACE_LOCK>::malloc (size_t nbytes)
 template <class T, class ACE_LOCK> void
 JAWS_Cached_Allocator<T, ACE_LOCK>::free (void *ptr)
 {
-  this->free_list_.add ((ACE_Cached_Mem_Pool_Node<T> *) ptr);
+  this->free_list_.add (static_cast<ACE_Cached_Mem_Pool_Node<T> *> (ptr));
 }
 
 template <class T> JAWS_Cached_Allocator<T, ACE_SYNCH_NULL_MUTEX> *

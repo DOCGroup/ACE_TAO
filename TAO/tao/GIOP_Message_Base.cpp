@@ -1589,7 +1589,7 @@ TAO_GIOP_Message_Base::dump_msg (char const *label,
                 message_name,
                 *id));
     TAOLIB_HEX_DUMP ((LM_DEBUG,
-                   (char const *) ptr,
+                   reinterpret_cast<char const *> (ptr),
                    len,
                    ACE_TEXT ("GIOP message")));
 }

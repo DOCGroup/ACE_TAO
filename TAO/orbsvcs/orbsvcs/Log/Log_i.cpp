@@ -973,7 +973,7 @@ TAO_Log_i::scheduled ()
       tv.usec (0);
 
       TimeBase::TimeT nano_sunday =
-        (CORBA::ULongLong) tv.sec () * 10000000;
+        static_cast<CORBA::ULongLong> (tv.sec ()) * 10000000;
 
       for (CORBA::ULong i = 0; i < weekly_intervals_.length (); ++i)
         {

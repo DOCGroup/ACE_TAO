@@ -1029,7 +1029,7 @@ ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::register_handler
     {
       this->svc_handler_ = svc_handler;
       this->restart_ = restart;
-      ACE_Time_Value *tv = (ACE_Time_Value *) synch_options.time_value ();
+      ACE_Time_Value *tv = const_cast<ACE_Time_Value *> (synch_options.time_value ());
 
       if (tv != nullptr
           && this->reactor ()->schedule_timer (this,
@@ -1121,9 +1121,9 @@ ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::accept
   int const use_reactor = synch_options[ACE_Synch_Options::USE_REACTOR];
 
   if (use_reactor)
-    timeout = (ACE_Time_Value *) &ACE_Time_Value::zero;
+    timeout = const_cast<ACE_Time_Value *> (&ACE_Time_Value::zero);
   else
-    timeout = (ACE_Time_Value *) synch_options.time_value ();
+    timeout = const_cast<ACE_Time_Value *> (synch_options.time_value ());
 
   if (this->shared_accept (svc_handler, // stream
                            remote_addr, // remote address
@@ -1256,14 +1256,14 @@ template <typename SVC_HANDLER, typename PEER_ACCEPTOR> PEER_ACCEPTOR &
 ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::acceptor () const
 {
   ACE_TRACE ("ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::acceptor");
-  return (PEER_ACCEPTOR &) this->peer_acceptor_;
+  return const_cast<PEER_ACCEPTOR &> (this->peer_acceptor_);
 }
 
 template <typename SVC_HANDLER, typename PEER_ACCEPTOR>
 ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::operator PEER_ACCEPTOR & () const
 {
   ACE_TRACE ("ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::operator PEER_ACCEPTOR &");
-  return (PEER_ACCEPTOR &) this->peer_acceptor_;
+  return const_cast<PEER_ACCEPTOR &> (this->peer_acceptor_);
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

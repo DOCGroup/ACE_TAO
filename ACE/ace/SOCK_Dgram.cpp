@@ -87,7 +87,7 @@ ACE_SOCK_Dgram::recv (iovec *io_vec,
 #if defined (ACE_HAS_ALLOC_HOOKS)
           ACE_Allocator::instance()->free(io_vec->iov_base);
 #else
-          delete [] (char *)io_vec->iov_base;
+          delete [] static_cast<char *> (io_vec->iov_base);
 #endif /* ACE_HAS_ALLOC_HOOKS */
           io_vec->iov_base = nullptr;
         }
@@ -324,9 +324,9 @@ ACE_SOCK_Dgram::recv (iovec iov[],
   recv_msg.msg_iov = (iovec *) iov;
   recv_msg.msg_iovlen = n;
 #if defined (ACE_HAS_SOCKADDR_MSG_NAME)
-  recv_msg.msg_name = (struct sockaddr *) addr.get_addr ();
+  recv_msg.msg_name = static_cast<struct sockaddr *> (addr.get_addr ());
 #else
-  recv_msg.msg_name = (char *) addr.get_addr ();
+  recv_msg.msg_name = static_cast<char *> (addr.get_addr ());
 #endif /* ACE_HAS_SOCKADDR_MSG_NAME */
   recv_msg.msg_namelen = addr.get_size ();
 
@@ -499,7 +499,7 @@ ACE_SOCK_Dgram::recv (iovec iov[],
           ACE_OS::memcpy (iov[i].iov_base, ptr,
                           // iov_len is int on some platforms, size_t on others
                           copyn > (int) iov[i].iov_len
-                            ? (size_t) iov[i].iov_len
+                            ? static_cast<size_t> (iov[i].iov_len)
                             : (size_t) copyn);
           ptr += iov[i].iov_len;
           copyn -= iov[i].iov_len;

@@ -28,20 +28,20 @@ run_test (void *)
       if (mutex->acquire () == -1)
         {
           ACE_ERROR ((LM_ERROR, "(%t) %p acquire failed\n","test_mutex"));
-          return (void *) -1;
+          return reinterpret_cast<void *> (-1);
         }
 
 //      mutex->acquire ();
       if (mutex->renew () == -1)
         {
           ACE_ERROR ((LM_ERROR, "(%t) %p renew failed\n","test_mutex"));
-          return (void *) -1;
+          return reinterpret_cast<void *> (-1);
         }
 
       if (mutex->release () == -1)
         {
           ACE_ERROR ((LM_ERROR, "(%t) %p release failed\n","test_mutex"));
-          return (void *) -1;
+          return reinterpret_cast<void *> (-1);
         }
     }
 

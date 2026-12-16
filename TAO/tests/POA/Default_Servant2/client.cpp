@@ -102,7 +102,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       int message_length = ACE_OS::strlen (message) + 1;
       CORBA::Octet *buffer = File::Descriptor::DataBuffer::allocbuf (message_length);
-      ACE_OS::strcpy ((char *) buffer, ACE_TEXT_ALWAYS_CHAR (message));
+      ACE_OS::strcpy (reinterpret_cast<char *> (buffer), ACE_TEXT_ALWAYS_CHAR (message));
       File::Descriptor::DataBuffer data_sent (message_length, message_length, buffer, 1);
 
       // write the message to the file

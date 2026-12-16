@@ -155,7 +155,7 @@ client (void *arg = 0)
   // the end of this function.
   ACE_SOCK_IOStream server;
 
-  ACE_INET_Addr *remote_addr = (ACE_INET_Addr *) arg;
+  ACE_INET_Addr *remote_addr = static_cast<ACE_INET_Addr *> (arg);
   ACE_INET_Addr addr (remote_addr->get_port_number (),
                       ACE_DEFAULT_SERVER_HOST);
   ACE_SOCK_Connector connector;
@@ -303,7 +303,7 @@ server (void *arg = 0)
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT (" (%P|%t) Server Received: (\"%C\")\n"),
-              (char *) qbuf));
+              reinterpret_cast<char *> (qbuf)));
 
   // Give the client time to announce the next test to the user.
   ACE_OS::sleep (2);

@@ -54,7 +54,7 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::open (size_t size,
 
   // Resize from 0 to <size>.  Note that this will also set up the
   // circular free list.
-  return this->resize_i ((ACE_UINT32) size);
+  return this->resize_i (static_cast<ACE_UINT32> (size));
 }
 
 template <class EXT_ID, class INT_ID, class ACE_LOCK> int
@@ -495,7 +495,7 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::resize_i (ACE_UINT32 new_size)
 
   // Allocate new memory.
   ACE_ALLOCATOR_RETURN (temp,
-                        (ENTRY *) this->allocator_->malloc (new_size * sizeof (ENTRY)),
+                        static_cast<ENTRY *> (this->allocator_->malloc (new_size * sizeof (ENTRY))),
                         -1);
 
   // Copy over the occupied entires.

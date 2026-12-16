@@ -76,7 +76,7 @@ public:
     while (!done ())
       {
         ACE_Message_Block *mb = nullptr;
-        ACE_Time_Value tv ((long)MAX_TIMEOUT);
+        ACE_Time_Value tv (static_cast<long> (MAX_TIMEOUT));
         tv += ACE_OS::time (nullptr);
 
         // Get a message request.

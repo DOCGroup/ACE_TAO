@@ -154,22 +154,22 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
       event.filterable_data[0].name = CORBA::string_dup("threshold");
 
       event.filterable_data[1].name = CORBA::string_dup("temperature");
-      event.filterable_data[1].value <<= (CORBA::Long)70;
+      event.filterable_data[1].value <<= static_cast<CORBA::Long> (70);
 
       event.filterable_data[2].name = CORBA::string_dup("pressure");
-      event.filterable_data[2].value <<= (CORBA::Long)80;
+      event.filterable_data[2].value <<= static_cast<CORBA::Long> (80);
 
-      event.filterable_data[0].value <<= (CORBA::Long)4;
+      event.filterable_data[0].value <<= static_cast<CORBA::Long> (4);
 
       // any
-      event.remainder_of_body <<= (CORBA::Long)4;
+      event.remainder_of_body <<= static_cast<CORBA::Long> (4);
 
       for (int k = 0; k < EVENTS_TO_SEND; k++)
       {
-        event.filterable_data[0].value <<= (CORBA::Long)k;
+        event.filterable_data[0].value <<= static_cast<CORBA::Long> (k);
 
         // any
-        event.remainder_of_body <<= (CORBA::Long)k;
+        event.remainder_of_body <<= static_cast<CORBA::Long> (k);
 
         supplier_1->send_event (event);
       }

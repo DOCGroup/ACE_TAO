@@ -26,7 +26,7 @@ void
 Event_impl::do_print ()
 {
   ACE_DEBUG((LM_DEBUG, "(value %d) \n",
-             (CORBA::ULong) this->value_()));
+             static_cast<CORBA::ULong> (this->value_())));
 }
 
 Event_factory::~Event_factory ()

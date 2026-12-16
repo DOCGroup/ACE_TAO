@@ -341,7 +341,7 @@ ACE_MMAP_Memory_Pool::acquire (size_t nbytes,
   // rounded_bytes = %B, map_size = %B\n", nbytes, rounded_bytes,
   // map_size));
 
-  return (void *) ((char *) this->mmap_.addr () + (this->mmap_.size () - rounded_bytes));
+  return (void *) (static_cast<char *> (this->mmap_.addr ()) + (this->mmap_.size () - rounded_bytes));
 }
 
 // Ask system for initial chunk of shared memory.
@@ -440,7 +440,7 @@ ACE_MMAP_Memory_Pool::remap (void *addr)
     ACE_Utils::truncate_cast<size_t> (ACE_OS::filesize (this->mmap_.handle ()));
   // ACE_OS::lseek (this->mmap_.handle (), 0, SEEK_END);
 
-  if (!(addr < (void *) ((char *) this->mmap_.addr () + current_map_size)
+  if (!(addr < static_cast<void *> (static_cast<char *> (this->mmap_.addr ()) + current_map_size)
         && addr >= this->mmap_.addr ()))
     return -1;
 

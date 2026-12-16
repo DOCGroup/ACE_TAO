@@ -371,7 +371,7 @@ Heartbeat_Application::handle_timeout (ACE_Time_Value const&,
           // the event.
           events[0].data.payload.replace (MAXHOSTNAMELEN+11,
                                           MAXHOSTNAMELEN+11,
-                                          (u_char *)this->hostname_and_pid_,
+                                          reinterpret_cast<u_char *> (this->hostname_and_pid_),
                                           0);
 
           this->consumer_->push (events);

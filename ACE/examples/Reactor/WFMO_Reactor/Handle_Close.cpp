@@ -41,7 +41,7 @@ write_to_pipe (ACE_Pipe &pipe)
   ssize_t result = ACE::send (pipe.write_handle (),
                               data,
                               len);
-  ACE_TEST_ASSERT ((size_t)result == len);
+  ACE_TEST_ASSERT (static_cast<size_t> (result) == len);
 }
 
 // Simple handler class

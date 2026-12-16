@@ -31,7 +31,7 @@ Performance_Test::pre_run_test (Benchmark_Base *bb)
 {
   this->orig_n_lwps_ = ACE_Thread::getconcurrency ();
   this->n_lwps_ = performance_test_options.n_lwps ();
-  Benchmark_Performance *bp = (Benchmark_Performance *) bb;
+  Benchmark_Performance *bp = static_cast<Benchmark_Performance *> (bb);
 
   if (this->n_lwps_ > 0)
     ACE_Thread::setconcurrency (this->n_lwps_);
@@ -41,7 +41,7 @@ Performance_Test::pre_run_test (Benchmark_Base *bb)
       // create suspended threads...
   if (ACE_Thread_Manager::instance ()->spawn_n
       (performance_test_options.thr_count (), ACE_THR_FUNC (bp->svc_run),
-       (void *) bp, performance_test_options.t_flags () | THR_SUSPENDED) == -1)
+       static_cast<void *> (bp), performance_test_options.t_flags () | THR_SUSPENDED) == -1)
     ACE_ERROR ((LM_ERROR, "%p\n%a", "couldn't spawn threads", 1));
   return 0;
 }

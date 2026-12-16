@@ -44,7 +44,7 @@ wpdu::wpdu(Pdu const& pdu, UdpTarget const& target):
    community_name[0] = 0;
 
    snmp_pdu *raw_pdu;   // create a raw pdu
-   raw_pdu = cmu_snmp::pdu_create( (int) pdu.get_type());
+   raw_pdu = cmu_snmp::pdu_create( static_cast<int> (pdu.get_type()));
    if (!raw_pdu) {
      valid_flag_ = SNMP_CLASS_RESOURCE_UNAVAIL;
      return;
@@ -92,7 +92,7 @@ wpdu::wpdu(Pdu const& pdu, UdpTarget const& target):
    // dereferencing.
    int out_length = iovec_.iov_len;
    status = cmu_snmp::build( raw_pdu,
-                            (unsigned char *)iovec_.iov_base,
+                            reinterpret_cast<unsigned char *> (iovec_.iov_base),
                             &out_length,
                             target.get_version(),
                             comm_str.data(),

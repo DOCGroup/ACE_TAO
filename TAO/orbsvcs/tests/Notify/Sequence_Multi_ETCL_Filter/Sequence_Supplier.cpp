@@ -141,14 +141,12 @@ SendEvents (int id)
 
   for (int z = 0; z < PER_BATCH; ++z)
   {
-    event.header.variable_header[0].value <<= (CORBA::Short)
-      (id > num_batches / 2 ?
+    event.header.variable_header[0].value <<= static_cast<CORBA::Short> (id > num_batches / 2 ?
       -id : id);
 
-    event.filterable_data[0].value <<= (CORBA::Long)z;
+    event.filterable_data[0].value <<= static_cast<CORBA::Long> (z);
     event.filterable_data[1].value <<= types[2 - (id % 3)];
-    event.filterable_data[2].value <<= (CORBA::Long)
-      (id > num_batches / 2 ?
+    event.filterable_data[2].value <<= static_cast<CORBA::Long> (id > num_batches / 2 ?
       -id : id);
 
     events[z] = event;

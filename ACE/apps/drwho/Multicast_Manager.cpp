@@ -41,7 +41,7 @@ Multicast_Manager::insert_hosts_from_file (char const *filename)
   ACE_Mem_Map mmap (filename);
   //FUZZ: enable check_for_lack_ACE_OS
 
-  char *host_ptr = (char *) mmap.addr ();
+  char *host_ptr = static_cast<char *> (mmap.addr ());
 
   if (host_ptr == nullptr)
     return -1;
@@ -125,7 +125,7 @@ Multicast_Manager::get_host_entry (char const *host)
     hp = ACE_OS::gethostbyname (host);
 
 
-  return hp == 0 ? 0 : (hostent *) ACE_OS::memcpy (std::addressof (host_entry), hp, sizeof *hp);
+  return hp == 0 ? 0 : static_cast<hostent *> (ACE_OS::memcpy (std::addressof (host_entry), hp, sizeof *hp));
 }
 
 // Adds an additional new host to the list of host machines.

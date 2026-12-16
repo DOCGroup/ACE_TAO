@@ -111,7 +111,7 @@ ACE_TMAIN (int argc , ACE_TCHAR *argv[])
   for(i=0; i < 21; i++)
     {
       opt = dscp[i] << 2;
-      ret = sock.set_option(IPPROTO_IP, IP_TOS, (int *)&opt, (int)sizeof(opt) );
+      ret = sock.set_option(IPPROTO_IP, IP_TOS, (int *)&opt, static_cast<int> (sizeof(opt)) );
       if(ret == -1){
         ACE_DEBUG((LM_DEBUG, "setsockopt error: %m\n"));
       }

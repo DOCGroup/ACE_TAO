@@ -177,7 +177,7 @@ ACE_SString::ACE_SString (ACE_SString const &s)
   if (this->allocator_ == nullptr)
     this->allocator_ = ACE_Allocator::instance ();
 
-  this->rep_ = (char *) this->allocator_->malloc (s.len_ + 1);
+  this->rep_ = static_cast<char *> (this->allocator_->malloc (s.len_ + 1));
   ACE_OS::memcpy ((void *) this->rep_,
                   (const void *) s.rep_,
                   this->len_);
@@ -196,7 +196,7 @@ ACE_SString::ACE_SString (ACE_Allocator *alloc)
     this->allocator_ = ACE_Allocator::instance ();
 
   this->len_ = 0;
-  this->rep_ = (char *) this->allocator_->malloc (this->len_ + 1);
+  this->rep_ = static_cast<char *> (this->allocator_->malloc (this->len_ + 1));
   this->rep_[this->len_] = '\0';
 }
 
@@ -228,13 +228,13 @@ ACE_SString::ACE_SString (char const *s,
   if (s == nullptr)
     {
       this->len_ = 0;
-      this->rep_ = (char *) this->allocator_->malloc (this->len_ + 1);
+      this->rep_ = static_cast<char *> (this->allocator_->malloc (this->len_ + 1));
       this->rep_[this->len_] = '\0';
     }
   else
     {
       this->len_ = std::strlen (s);
-      this->rep_ = (char *) this->allocator_->malloc (this->len_ + 1);
+      this->rep_ = static_cast<char *> (this->allocator_->malloc (this->len_ + 1));
       ACE_OS::strcpy (this->rep_, s);
     }
 }
@@ -249,7 +249,7 @@ ACE_SString::ACE_SString (char c,
     this->allocator_ = ACE_Allocator::instance ();
 
   this->len_ = 1;
-  this->rep_ = (char *) this->allocator_->malloc (this->len_ + 1);
+  this->rep_ = static_cast<char *> (this->allocator_->malloc (this->len_ + 1));
   this->rep_[0] = c;
   this->rep_[this->len_] = '\0';
 }
@@ -269,13 +269,13 @@ ACE_SString::ACE_SString (char const *s,
   if (s == nullptr)
     {
       this->len_ = 0;
-      this->rep_ = (char *) this->allocator_->malloc (this->len_ + 1);
+      this->rep_ = static_cast<char *> (this->allocator_->malloc (this->len_ + 1));
       this->rep_[this->len_] = '\0';
     }
   else
     {
       this->len_ = len;
-      this->rep_ = (char *) this->allocator_->malloc (this->len_ + 1);
+      this->rep_ = static_cast<char *> (this->allocator_->malloc (this->len_ + 1));
       ACE_OS::memcpy (this->rep_, s, len);
       this->rep_[len] = '\0'; // Make sure to NUL terminate this!
     }
@@ -295,7 +295,7 @@ ACE_SString::operator= (ACE_SString const &s)
       if (this->len_ < s.len_)
         {
           this->allocator_->free (this->rep_);
-          this->rep_ = (char *) this->allocator_->malloc (s.len_ + 1);
+          this->rep_ = static_cast<char *> (this->allocator_->malloc (s.len_ + 1));
         }
       this->len_ = s.len_;
       ACE_OS::strcpy (this->rep_, s.rep_);

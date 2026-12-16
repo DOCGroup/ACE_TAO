@@ -654,7 +654,7 @@ Secondary_Ipaddr_Handler::fill_inet_prefix (
       if (num < 0 || num > 255)
         return -1;
       else
-        ((u_char *) &inet_prefix.data)[i] = (u_char)num;
+        (reinterpret_cast<u_char *> (&inet_prefix.data))[i] = static_cast<u_char> (num);
 
       if (i < 3)
         to_search = dot + 1;

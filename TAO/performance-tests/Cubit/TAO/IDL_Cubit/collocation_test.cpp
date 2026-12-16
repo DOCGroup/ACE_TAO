@@ -28,7 +28,7 @@ void *
 svr_worker (void *arg)
 {
   Cubit_Server cubit_server;
-  Barriers *thread_barrier = (Barriers *) arg;
+  Barriers *thread_barrier = static_cast<Barriers *> (arg);
 
   ACE_TCHAR cmd_line[BUFSIZ];
   ACE_OS::strcpy (cmd_line, ACE_TEXT("server "));

@@ -65,7 +65,7 @@ TAO_Hash_LogRecordStore::TAO_Hash_LogRecordStore (
     log_poa->create_id_assignment_policy (PortableServer::SYSTEM_ID);
 
   char buf[32];
-  ACE_OS::snprintf (buf, sizeof (buf), "Log%d", (int) id_);
+  ACE_OS::snprintf (buf, sizeof (buf), "Log%d", static_cast<int> (id_));
 
   PortableServer::POAManager_var poa_manager =
     log_poa->the_POAManager ();

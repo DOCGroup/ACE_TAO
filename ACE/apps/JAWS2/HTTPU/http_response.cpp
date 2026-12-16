@@ -14,7 +14,7 @@ HTTP_Response::espouse_line ()
   int count;
   int status;
 
-  if (this->status_ != (int)STATUS_OK)
+  if (this->status_ != static_cast<int> (STATUS_OK))
     status = this->status_;
   else
     status = this->response_line ()->code ();

@@ -72,7 +72,7 @@ JAWS_TPR_Concurrency::getq (JAWS_Protocol_Handler *&ph)
 
   if (result != -1)
     {
-      ph = (JAWS_Protocol_Handler *) mb->base ();
+      ph = reinterpret_cast<JAWS_Protocol_Handler *> (mb->base ());
 
       if (ph == nullptr)
         {

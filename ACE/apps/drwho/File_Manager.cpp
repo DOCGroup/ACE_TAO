@@ -103,7 +103,7 @@ File_Manager::open_passwd_file ()
   if (this->mmap_.map (filename) == -1)
     return -1;
 
-  this->buffer_ptr = (char *) this->mmap_.addr ();
+  this->buffer_ptr = static_cast<char *> (this->mmap_.addr ());
 
   this->buffer_size = this->mmap_.size ();
   this->current_ptr = this->buffer_ptr;
@@ -142,7 +142,7 @@ File_Manager::open_friends_file (char const *filename)
   if (this->mmap_.map (pathname) == -1)
     return -1;
 
-  this->buffer_ptr = (char *) this->mmap_.addr ();
+  this->buffer_ptr = static_cast<char *> (this->mmap_.addr ());
 
   this->buffer_size = this->mmap_.size ();
   this->current_ptr = this->buffer_ptr;

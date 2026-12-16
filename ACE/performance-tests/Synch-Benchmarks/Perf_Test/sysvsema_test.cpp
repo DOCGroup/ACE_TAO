@@ -23,7 +23,7 @@ int
 SYSVSema_Test::init (int, ACE_TCHAR *[])
 {
 #if defined (ACE_HAS_SYSV_IPC)
-  ACE_NEW_RETURN (SYSVSema_Test::sema, ACE_SV_Semaphore_Simple ((key_t) 1234), -1);
+  ACE_NEW_RETURN (SYSVSema_Test::sema, ACE_SV_Semaphore_Simple (static_cast<key_t> (1234)), -1);
   return 0;
 #else
   ACE_ERROR_RETURN ((LM_ERROR, "SysV Semaphore not supported on this platform.\n"), -1);

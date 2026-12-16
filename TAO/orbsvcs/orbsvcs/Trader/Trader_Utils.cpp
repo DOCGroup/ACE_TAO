@@ -354,7 +354,7 @@ TAO_Property_Evaluator_By_Name(CosTrading::Offer& offer,
 
   for (int i = 0; i < length; i++)
     {
-      CORBA::String_var prop_name = (char const*) this->props_[i].name;
+      CORBA::String_var prop_name = static_cast<char const*> (this->props_[i].name);
       this->table_.bind (prop_name, i);
     }
 }
@@ -495,7 +495,7 @@ TAO_Policies::TAO_Policies (TAO_Trader_Base& trader,
 
   for (CORBA::ULong j = 0; j < policies.length (); j++)
     {
-      char const* pol_name = (char const*) policies[j].name;
+      char const* pol_name = static_cast<char const*> (policies[j].name);
       size_t const length = (pol_name == nullptr) ? 0 : std::strlen (pol_name);
       int index = -1;
 
@@ -1216,7 +1216,7 @@ configure_type (CosTradingRepos::ServiceTypeRepository::TypeStruct* type_struct)
       if (mode == CosTradingRepos::ServiceTypeRepository::PROP_MANDATORY_READONLY ||
           mode == CosTradingRepos::ServiceTypeRepository::PROP_READONLY)
         {
-          CORBA::String_var prop_name ((char const*) prop_seq[i].name);
+          CORBA::String_var prop_name (static_cast<char const*> (prop_seq[i].name));
           this->not_mod_props_.insert (prop_name);
         }
     }
@@ -1246,7 +1246,7 @@ TAO_Offer_Filter::ok_to_consider (CosTrading::Offer* offer)
             {
               // Determine if this property name is found in the set
               // of modifiable properties for the type being considered.
-              CORBA::String_var prop_name ((char const*) offer->properties[i].name);
+              CORBA::String_var prop_name (static_cast<char const*> (offer->properties[i].name));
               if (this->not_mod_props_.find (prop_name) == -1)
                 {
                   this->limits_.insert (use_mods);

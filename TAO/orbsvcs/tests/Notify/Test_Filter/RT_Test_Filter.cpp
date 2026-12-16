@@ -139,7 +139,7 @@ TAO_Notify_Tests_RT_Test_Filter::match_structured (CosNotification::StructuredEv
 
   // Get the lane attribute in TSS.
   TAO_Thread_Lane *lane =
-    (TAO_Thread_Lane *) tss->lane_;
+    static_cast<TAO_Thread_Lane*> (tss->lane_);
 
   // Check if the event carries a Priority.
   CosNotification::PropertySeq const& prop_seq = notification.header.variable_header;

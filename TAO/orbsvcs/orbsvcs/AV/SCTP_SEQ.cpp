@@ -732,12 +732,12 @@ TAO_AV_SCTP_SEQ_Flow_Handler::change_qos (AVStreams::QoS qos)
   if(dscp_flag || ecn)
     {
       int tos;
-      tos = (int)(dscp << 2);
+      tos = static_cast<int> (dscp << 2);
       if(ecn)
         {
           tos |= ecn;
         }
-      ret = this->peer ().set_option(IPPROTO_IP, IP_TOS, (int *)std::addressof (tos) , (int)sizeof(tos));
+      ret = this->peer ().set_option(IPPROTO_IP, IP_TOS, (int *)std::addressof (tos) , static_cast<int> (sizeof(tos)));
 
       if(TAO_debug_level > 0)
         {

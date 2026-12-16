@@ -235,7 +235,13 @@ TAO_UIPMC_Mcast_Connection_Handler::open (void *)
     }
 
   // Pass the connection over to the transport.
-  this->transport ()->id ((size_t) this->peer ().get_handle ());
+  ACE_HANDLE const handle = this->peer ().get_handle ();
+#if defined (ACE_WIN32)
+  this->transport ()->id (
+    static_cast<size_t> (reinterpret_cast<uintptr_t> (handle)));
+#else
+  this->transport ()->id (static_cast<size_t> (handle));
+#endif
   return 0;
 }
 

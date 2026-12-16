@@ -43,7 +43,7 @@ int ACE_SEH_Default_Exception_Handler (void *)
       preallocated_object[ID] = (void *) obj_p;\
     }
 # define ACE_OS_DELETE_PREALLOCATED_OBJECT(TYPE, ID)\
-    delete (TYPE *) preallocated_object[ID];\
+    delete static_cast<TYPE *> (preallocated_object[ID]);\
     preallocated_object[ID] = nullptr;
 #endif /* ACE_HAS_ALLOC_HOOKS */
 

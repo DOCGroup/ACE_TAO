@@ -15,7 +15,7 @@ client ()
   if (shm_client.open_and_attach (SHM_KEY, SHMSZ) == -1)
     ACE_OS::perror ("open"), ACE_OS::exit (1);
 
-  for (char *s = (char *) shm_client.get_segment_ptr (); *s != '\0'; s++)
+  for (char *s = static_cast<char *> (shm_client.get_segment_ptr ()); *s != '\0'; s++)
     putchar (*s);
 
   putchar ('\n');
@@ -31,7 +31,7 @@ server ()
   if (shm_server.open_and_attach (SHM_KEY, SHMSZ, ACE_SV_Shared_Memory::ACE_CREATE) == -1)
     ACE_OS::perror ("open"), ACE_OS::exit (1);
 
-  char *s = (char *) shm_server.get_segment_ptr ();
+  char *s = static_cast<char *> (shm_server.get_segment_ptr ());
 
   for (char c = 'a'; c <= 'z'; c++)
     *s++ = c;

@@ -56,7 +56,7 @@ QUEUE* squeue(ALLOCATOR* shmem_allocator)
   // This is the easy case since if we find hash table in the
   // memory-mapped file we know it's already initialized.
   if (shmem_allocator->find (QUEUE_NAME, queue) == 0)
-    return (QUEUE *) queue;
+    return static_cast<QUEUE *> (queue);
 
   // Create a new map (because we've just created a new
   // memory-mapped file).
@@ -80,7 +80,7 @@ QUEUE* squeue(ALLOCATOR* shmem_allocator)
       return nullptr;
     }
 
-  return (QUEUE*)queue;
+  return static_cast<QUEUE *> (queue);
 }
 
 static ALLOCATOR * g_shmem_allocator {};

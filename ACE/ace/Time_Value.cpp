@@ -103,9 +103,9 @@ void ACE_Time_Value::set (FILETIME const &file_time)
   _100ns.QuadPart -= ACE_Time_Value::FILETIME_to_timval_skew;
 
   // Convert 100ns units to seconds;
-  this->tv_.tv_sec = (time_t) (_100ns.QuadPart / (10000 * 1000));
+  this->tv_.tv_sec = static_cast<time_t> (_100ns.QuadPart / (10000 * 1000));
   // Convert remainder to microseconds;
-  this->tv_.tv_usec = (suseconds_t) ((_100ns.QuadPart % (10000 * 1000)) / 10);
+  this->tv_.tv_usec = static_cast<suseconds_t> ((_100ns.QuadPart % (10000 * 1000)) / 10);
 
   this->normalize ();
 }
@@ -117,7 +117,7 @@ ACE_Time_Value::operator FILETIME () const
   // ACE_OS_TRACE ("ACE_Time_Value::operator FILETIME");
 
   ULARGE_INTEGER _100ns;
-  _100ns.QuadPart = (((DWORDLONG) this->tv_.tv_sec * (10000 * 1000) +
+  _100ns.QuadPart = ((static_cast<DWORDLONG> (this->tv_.tv_sec) * (10000 * 1000) +
                      this->tv_.tv_usec * 10) +
                      ACE_Time_Value::FILETIME_to_timval_skew);
 

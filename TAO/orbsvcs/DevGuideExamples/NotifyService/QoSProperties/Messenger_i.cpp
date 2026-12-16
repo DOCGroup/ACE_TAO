@@ -31,13 +31,13 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   initial_admin.length (4);
 
   initial_admin[0].name = CORBA::string_dup (CosNotification::MaxQueueLength);
-  initial_admin[0].value <<= (CORBA::Long)7;
+  initial_admin[0].value <<= static_cast<CORBA::Long> (7);
 
   initial_admin[1].name = CORBA::string_dup (CosNotification::MaxSuppliers);
-  initial_admin[1].value <<= (CORBA::Long)1;
+  initial_admin[1].value <<= static_cast<CORBA::Long> (1);
 
   initial_admin[2].name = CORBA::string_dup (CosNotification::MaxConsumers);
-  initial_admin[2].value <<= (CORBA::Long)1;
+  initial_admin[2].value <<= static_cast<CORBA::Long> (1);
 
   initial_admin[3].name = CORBA::string_dup (CosNotification::RejectNewEvents);
   initial_admin[3].value <<= CORBA::Any::from_boolean((CORBA::Boolean)1);

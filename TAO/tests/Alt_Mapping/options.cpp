@@ -48,7 +48,7 @@ Options::parse_args (int argc, ACE_TCHAR **argv)
         break;
 
       case 'n':                 // loop count
-        this->loop_count_ = (CORBA::ULong) ACE_OS::atoi (get_opts.opt_arg ());
+        this->loop_count_ = static_cast<CORBA::ULong> (ACE_OS::atoi (get_opts.opt_arg ()));
         break;
 
       case 'f':

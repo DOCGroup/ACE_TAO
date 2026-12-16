@@ -86,7 +86,7 @@ ACE_Future_Set<T>::update (ACE_Future<T> const &future)
   FUTURE &local_future = const_cast<ACE_Future<T> &> (future);
 
   ACE_NEW (mb,
-           ACE_Message_Block ((char *) local_future.get_rep (), 0));
+           ACE_Message_Block (reinterpret_cast<char *> (local_future.get_rep ()), 0));
 
   // Enqueue in priority order.
   this->future_notification_queue_->enqueue (mb, 0);

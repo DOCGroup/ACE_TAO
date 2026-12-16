@@ -107,7 +107,7 @@ test_compression (CORBA::ULong nelements,
     ::Compression::COMPRESSORID_LZO, 6);
 
   CORBA::OctetSeq myout;
-  myout.length ((CORBA::ULong)(mytest.length() * 1.1));
+  myout.length (static_cast<CORBA::ULong> (mytest.length() * 1.1));
 
   compressor->compress (mytest, myout);
 

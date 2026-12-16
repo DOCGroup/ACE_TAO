@@ -109,7 +109,7 @@ int transaction::run(transaction_result * r)
 int transaction::handle_input (ACE_HANDLE)
 {
   // OS allocates iovec_.iov_base ptr and len
-  delete [] (char*) receive_iovec_.iov_base;
+  delete [] static_cast<char *> (receive_iovec_.iov_base);
   reset_receive_buffer(receive_iovec_);
   int rc = session_.recv(&receive_iovec_, receive_addr_, 0);
   if (rc == -1)

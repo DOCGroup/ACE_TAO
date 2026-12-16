@@ -107,7 +107,7 @@ consumer (void *)
           if (verb)
             {
               cout << "consumer got last mb"
-                  << (char) * (mb_p->rd_ptr ()) << endl;
+                  << static_cast<char> (* (mb_p->rd_ptr ())) << endl;
             }
           c_stream.close ();
           done = 1;

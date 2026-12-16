@@ -46,7 +46,7 @@ rsvp_callback (rapi_sid_t /* sid */,
     ACELIB_DEBUG ((LM_DEBUG,
                 "Argument in the call back function is null\n\n"));
 
-  ACE_QoS_Session *qos_session = (ACE_QoS_Session *) args;
+  ACE_QoS_Session *qos_session = static_cast<ACE_QoS_Session *> (args);
 
   qos_flowspecx_t *csxp {};
 
@@ -183,7 +183,7 @@ rsvp_callback (rapi_sid_t /* sid */,
                     "Code=%d  Val=%d  Node= %s\n",
                     errcode,
                     errvalue,
-                    ACE_OS::inet_ntoa(((sockaddr_in *)errnode)->sin_addr)));
+                    ACE_OS::inet_ntoa((reinterpret_cast<sockaddr_in *> (errnode))->sin_addr)));
         qos_session->rsvp_event_type (ACE_QoS_Session::RSVP_PATH_ERROR);
       }
       break;
@@ -195,7 +195,7 @@ rsvp_callback (rapi_sid_t /* sid */,
                     "Code=%d  Val=%d  Node= %s\n",
                     errcode,
                     errvalue,
-                    ACE_OS::inet_ntoa(((sockaddr_in *)errnode)->sin_addr)));
+                    ACE_OS::inet_ntoa((reinterpret_cast<sockaddr_in *> (errnode))->sin_addr)));
         qos_session->rsvp_event_type (ACE_QoS_Session::RSVP_RESV_ERROR);
       }
       break;
@@ -389,7 +389,7 @@ ACE_RAPI_Session::sending_qos (ACE_QoS const &ace_qos)
 
   int result = rapi_sender(this->session_id_,
                            0,
-                           (sockaddr *) this->src_addr_->get_addr (),
+                           static_cast<sockaddr *> (this->src_addr_->get_addr ()),
                            0,
                            t_spec,
                            0,
@@ -497,7 +497,7 @@ ACE_RAPI_Session::receiving_qos (ACE_QoS const &ace_qos)
                    // of the resevation, by means of a confirmation upcall of
                    // type RAPI_RESV_CONFIRM.
                    //                   (sockaddr *)receiver_addr.get_addr (),
-                   (sockaddr *)&Receiver_host,
+                   reinterpret_cast<sockaddr *> (&Receiver_host),
                    RAPI_RSTYLE_WILDCARD,
                    // This applies the flowspec to all the senders. Given this,
                    // @@I am passing the filter_spec to be null, hoping this will work.

@@ -24,7 +24,7 @@ void Graph::graph (char *filename, Graphable_Element_List &data)
     {
       l[k] = (*i).when ();
 
-      int temp = (int)((*i).temp () - 80.0);
+      int temp = static_cast<int> ((*i).temp () - 80.0);
 
       for (int j = 0; j <= temp; ++j)
         {

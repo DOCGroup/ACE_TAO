@@ -542,7 +542,7 @@ Options::load_registry_options ()
   DWORD tmp = 0;
   sz = sizeof(tmp);
   err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("PingExternal"), 0, &type,
-    (LPBYTE) &tmp, &sz);
+    reinterpret_cast<LPBYTE> (&tmp), &sz);
   if (err == ERROR_SUCCESS)
     {
       ACE_ASSERT (type == REG_DWORD);

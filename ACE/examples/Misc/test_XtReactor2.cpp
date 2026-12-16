@@ -22,7 +22,7 @@ public:
     if (ACE_OS::read (ACE_STDIN, &c, 1)==1)
       ACE_DEBUG ((LM_DEBUG,
                   "Got input '%d'\n",
-                  (int) c));
+                  static_cast<int> (c)));
     return 0;
   }
 
@@ -31,7 +31,7 @@ public:
   {
     ACE_DEBUG ((LM_DEBUG,
                 "Timeout! %f\n",
-                (double) (tv.msec ()/1000.)));
+                static_cast<double> (tv.msec ()/1000.)));
     return 0;
   }
 };

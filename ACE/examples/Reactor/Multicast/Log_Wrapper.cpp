@@ -59,7 +59,7 @@ Log_Wrapper::log_message (Log_Priority type, char *message)
   this->log_msg_.type = type;
   // Casting time() to long will start causing bad results sometime in 2038
   // but the receiver isn't looking at the time, so who cares?
-  this->log_msg_.time = (long) ACE_OS::time (0);
+  this->log_msg_.time = static_cast<long> (ACE_OS::time (0));
   this->log_msg_.msg_length =
     ACE_Utils::truncate_cast<ACE_INT32> (std::strlen (message) + 1);
   this->log_msg_.sequence_number = ACE_HTONL(sequence_number_);

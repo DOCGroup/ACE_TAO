@@ -40,7 +40,7 @@ public:
       {
         ACE_DEBUG ((LM_DEBUG,
                     "wrote output '%d'\n",
-                    (int) *s));
+                    static_cast<int> (*s)));
         msg_.rd_ptr (1);
       }
 
@@ -97,7 +97,7 @@ public:
   {
     ACE_DEBUG ((LM_DEBUG,
                 "Timeout! %f\n",
-                (double) (tv.msec () / 1000.)));
+                static_cast<double> (tv.msec () / 1000.)));
     return 0;
   }
 

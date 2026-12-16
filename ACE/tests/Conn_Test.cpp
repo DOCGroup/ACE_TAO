@@ -330,7 +330,7 @@ cached_connect (STRAT_CONNECTOR &con,
 ACE_THR_FUNC_RETURN
 client_connections (void *arg)
 {
-  Client_Info *info = (Client_Info *) arg;
+  Client_Info *info = static_cast<Client_Info *> (arg);
 
   // Run the timed-blocking test.
   ACE_DEBUG ((LM_DEBUG,
@@ -424,7 +424,7 @@ server (void *arg)
               ACE_OS::thr_min_stack ()));
 #endif /* VXWORKS */
 
-  ACCEPTOR *acceptor = (ACCEPTOR *) arg;
+  ACCEPTOR *acceptor = static_cast<ACCEPTOR *> (arg);
   ACE_INET_Addr cli_addr;
   ACE_TCHAR peer_host[MAXHOSTNAMELEN];
   ACE_Time_Value const tv (ACE_DEFAULT_TIMEOUT);
@@ -528,7 +528,7 @@ spawn_processes (ACCEPTOR *acceptor,
             ACE_Sig_Action sa ((ACE_SignalHandler) handler, SIGTERM);
             ACE_UNUSED_ARG (sa);
 
-            server ((void *) acceptor);
+            server (static_cast<void *> (acceptor));
             return 0;
             /* NOTREACHED */
           }
@@ -538,7 +538,7 @@ spawn_processes (ACCEPTOR *acceptor,
         }
     }
 
-  client ((void *) server_addr);
+  client (static_cast<void *> (server_addr));
 
   for (i = 0; i < n_servers; i++)
     // Shutdown the servers.

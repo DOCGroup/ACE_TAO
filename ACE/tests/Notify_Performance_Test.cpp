@@ -72,7 +72,7 @@ client (void *arg)
   if (!opt_pass_notify_data)
     handler = nullptr;
   else
-    handler = (Handler *) arg;
+    handler = static_cast<Handler *> (arg);
 
   for (int i = 0; i < opt_nloops; i++)
     ACE_Reactor::instance ()->notify (handler);

@@ -166,7 +166,7 @@ Baseline_Test::init (int argc, ACE_TCHAR **argv)
 int
 Baseline_Test::pre_run_test (Benchmark_Base *bb)
 {
-  this->current_test_ = (Baseline_Test_Base *) bb;
+  this->current_test_ = static_cast<Baseline_Test_Base *> (bb);
   baseline_options.reset_params (this->current_test_->iteration (),
                                  this->current_test_->yield_method ());
   if (baseline_options.test_try_lock ())
@@ -216,7 +216,7 @@ Baseline_Test::valid_test_object (Benchmark_Base *bb)
 void *
 Baseline_Test::hold_lock (void *arg)
 {
-  Baseline_Test *this_test = (Baseline_Test *) arg;
+  Baseline_Test *this_test = static_cast<Baseline_Test *> (arg);
   this_test->current_test_->acquire ();
   this_test->get_lock_.wait ();
 

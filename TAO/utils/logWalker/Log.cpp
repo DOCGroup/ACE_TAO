@@ -980,7 +980,7 @@ void
 Log::get_timestamp ()
 {
   const char *time_tok = ACE_OS::strchr (this->line_,'@');
-  size_t len = (size_t)(time_tok - this->line_);
+  size_t len = static_cast<size_t> (time_tok - this->line_);
 
   if (time_tok != 0 && len < 28 )
     {

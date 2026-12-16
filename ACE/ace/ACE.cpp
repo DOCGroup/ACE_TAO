@@ -437,7 +437,7 @@ ACE::recv (ACE_HANDLE handle,
            ACE_Time_Value const *timeout)
 {
   if (timeout == nullptr)
-    return ACE_OS::recv (handle, (char *) buf, len, flags);
+    return ACE_OS::recv (handle, static_cast<char *> (buf), len, flags);
   else
     {
       int val = 0;
@@ -446,7 +446,7 @@ ACE::recv (ACE_HANDLE handle,
       else
         {
           ssize_t bytes_transferred =
-            ACE_OS::recv (handle, (char *) buf, len, flags);
+            ACE_OS::recv (handle, static_cast<char *> (buf), len, flags);
           ACE::restore_non_blocking_mode (handle, val);
           return bytes_transferred;
         }
@@ -463,7 +463,7 @@ ACE::t_rcv (ACE_HANDLE handle,
             ACE_Time_Value const *timeout)
 {
   if (timeout == nullptr)
-    return ACE_OS::t_rcv (handle, (char *) buf, len, flags);
+    return ACE_OS::t_rcv (handle, static_cast<char *> (buf), len, flags);
   else
     {
       int val = 0;
@@ -472,7 +472,7 @@ ACE::t_rcv (ACE_HANDLE handle,
       else
         {
           ssize_t bytes_transferred =
-            ACE_OS::t_rcv (handle, (char *) buf, len, flags);
+            ACE_OS::t_rcv (handle, static_cast<char *> (buf), len, flags);
           ACE::restore_non_blocking_mode (handle, val);
           return bytes_transferred;
         }
@@ -686,7 +686,7 @@ ACE::t_rcv_n_i (ACE_HANDLE handle,
     {
       // Try to transfer as much of the remaining data as possible.
       n = ACE_OS::t_rcv (handle,
-                         (char *) buf + bytes_transferred,
+                         static_cast<char *> (buf) + bytes_transferred,
                          len - bytes_transferred,
                          flags);
       // Check EOF.
@@ -744,7 +744,7 @@ ACE::t_rcv_n_i (ACE_HANDLE handle,
       // Since the socket is in non-blocking mode, this call will not
       // block.
       n = ACE_OS::t_rcv (handle,
-                         (char *) buf + bytes_transferred,
+                         static_cast<char *> (buf) + bytes_transferred,
                          len - bytes_transferred,
                          flags);
 
@@ -913,12 +913,11 @@ ACE::recv (ACE_HANDLE handle, size_t n, ...)
   int const total_tuples = static_cast<int> (n / 2);
   iovec *iovp {};
 #if defined (ACE_HAS_ALLOCA)
-  iovp = (iovec *) alloca (total_tuples * sizeof (iovec));
+  iovp = static_cast<iovec *> (alloca (total_tuples * sizeof (iovec)));
 #else
 # ifdef ACE_HAS_ALLOC_HOOKS
-  ACE_ALLOCATOR_RETURN (iovp, (iovec *)
-                        ACE_Allocator::instance ()->malloc (total_tuples *
-                                                            sizeof (iovec)),
+  ACE_ALLOCATOR_RETURN (iovp, static_cast<iovec *> (ACE_Allocator::instance ()->malloc (total_tuples *
+                                                            sizeof (iovec))),
                         -1);
 # else
   ACE_NEW_RETURN (iovp,
@@ -1210,7 +1209,7 @@ ACE::send (ACE_HANDLE handle,
            ACE_Time_Value const *timeout)
 {
   if (timeout == nullptr)
-    return ACE_OS::send (handle, (char const *) buf, n, flags);
+    return ACE_OS::send (handle, static_cast<char const *> (buf), n, flags);
   else
     {
       int val = 0;
@@ -1219,7 +1218,7 @@ ACE::send (ACE_HANDLE handle,
       else
         {
           ssize_t const bytes_transferred =
-            ACE_OS::send (handle, (char const *) buf, n, flags);
+            ACE_OS::send (handle, static_cast<char const *> (buf), n, flags);
           ACE::restore_non_blocking_mode (handle, val);
           return bytes_transferred;
         }
@@ -1236,7 +1235,7 @@ ACE::t_snd (ACE_HANDLE handle,
             ACE_Time_Value const *timeout)
 {
   if (timeout == nullptr)
-    return ACE_OS::t_snd (handle, (char const *) buf, n, flags);
+    return ACE_OS::t_snd (handle, static_cast<char const *> (buf), n, flags);
   else
     {
       int val = 0;
@@ -1245,7 +1244,7 @@ ACE::t_snd (ACE_HANDLE handle,
       else
         {
           ssize_t const bytes_transferred =
-            ACE_OS::t_snd (handle, (char const *) buf, n, flags);
+            ACE_OS::t_snd (handle, static_cast<char const *> (buf), n, flags);
           ACE::restore_non_blocking_mode (handle, val);
           return bytes_transferred;
         }
@@ -1698,12 +1697,11 @@ ACE::send (ACE_HANDLE handle, size_t n, ...)
   int total_tuples = static_cast<int> (n / 2);
   iovec *iovp;
 #if defined (ACE_HAS_ALLOCA)
-  iovp = (iovec *) alloca (total_tuples * sizeof (iovec));
+  iovp = static_cast<iovec *> (alloca (total_tuples * sizeof (iovec)));
 #else
 # ifdef ACE_HAS_ALLOC_HOOKS
-  ACE_ALLOCATOR_RETURN (iovp, (iovec *)
-                        ACE_Allocator::instance ()->malloc (total_tuples *
-                                                            sizeof (iovec)),
+  ACE_ALLOCATOR_RETURN (iovp, static_cast<iovec *> (ACE_Allocator::instance ()->malloc (total_tuples *
+                                                            sizeof (iovec))),
                         -1);
 # else
   ACE_NEW_RETURN (iovp,
@@ -2572,7 +2570,7 @@ ACE::handle_timed_complete (ACE_HANDLE h,
       int sock_err = 0;
       int sock_err_len = sizeof (sock_err);
       int sockopt_ret = ACE_OS::getsockopt (h, SOL_SOCKET, SO_ERROR,
-                                            (char *)&sock_err, &sock_err_len);
+                                            reinterpret_cast<char *> (&sock_err), &sock_err_len);
       if (sockopt_ret < 0)
         {
           h = ACE_INVALID_HANDLE;
@@ -3187,11 +3185,11 @@ ACE::strndup (char const *str, size_t n)
   char *s;
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_ALLOCATOR_RETURN (s,
-                        (char *) ACE_Allocator::instance()->malloc (len + 1),
+                        static_cast<char *> (ACE_Allocator::instance()->malloc (len + 1)),
                         nullptr);
 #else
   ACE_ALLOCATOR_RETURN (s,
-                        (char *) ACE_OS::malloc (len + 1),
+                        static_cast<char *> (ACE_OS::malloc (len + 1)),
                         nullptr);
 #endif /* ACE_HAS_ALLOC_HOOKS */
   return ACE_OS::strsncpy (s, str, len + 1);

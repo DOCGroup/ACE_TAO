@@ -2512,14 +2512,14 @@ namespace {
       {
         const int result = attributes ?
           ACE_OS::cond_init (&evtdata->condition_, *attributes, name, arg) :
-          ACE_OS::cond_init (&evtdata->condition_, (short) type, name, arg);
+          ACE_OS::cond_init (&evtdata->condition_, static_cast<short> (type), name, arg);
 
         if (result != 0)
           return result;
       }
 
     return init_mutex ? ACE_OS::mutex_init (&evtdata->lock_, type, name,
-                                            (ACE_mutexattr_t *) arg) : 0;
+                                            static_cast<ACE_mutexattr_t *> (arg)) : 0;
   }
 
   template <size_t N, size_t M>
@@ -3093,7 +3093,7 @@ ACE_OS::rwlock_init (ACE_rwlock_t *rw,
   RWLockCleaner cleanup (attributes, rw);
 
   if (ACE_OS::mutex_init (&rw->lock_, type, UniqueName (type, &rw->lock_),
-                          (ACE_mutexattr_t *) arg) != 0)
+                          static_cast<ACE_mutexattr_t *> (arg)) != 0)
     return -1;
 
   cleanup.state_ = RWLC_Lock;

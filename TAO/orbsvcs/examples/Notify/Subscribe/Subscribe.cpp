@@ -220,7 +220,7 @@ Subscribe::send_events ()
   event1.header.fixed_header.event_name = CORBA::string_dup("");
   event1.header.variable_header.length (0); // put nothing here
   event1.filterable_data.length (0);
-  event1.remainder_of_body <<= (CORBA::Long)10;
+  event1.remainder_of_body <<= static_cast<CORBA::Long> (10);
 
   // Event 2
   CosNotification::StructuredEvent event2;
@@ -231,7 +231,7 @@ Subscribe::send_events ()
   event2.header.fixed_header.event_name = CORBA::string_dup("");
   event2.header.variable_header.length (0); // put nothing here
   event2.filterable_data.length (0);
-  event2.remainder_of_body <<= (CORBA::Long)10;
+  event2.remainder_of_body <<= static_cast<CORBA::Long> (10);
 
   // event 3
   CosNotification::StructuredEvent event3;
@@ -242,7 +242,7 @@ Subscribe::send_events ()
   event3.header.fixed_header.event_name = CORBA::string_dup("");
   event3.header.variable_header.length (0); // put nothing here
   event3.filterable_data.length (0);
-  event3.remainder_of_body <<= (CORBA::Long)10;
+  event3.remainder_of_body <<= static_cast<CORBA::Long> (10);
 
  // let supplier 1 send all these events
   for (int i = 0; i < 1; ++i)

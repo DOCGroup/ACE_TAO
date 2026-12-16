@@ -154,15 +154,15 @@ SendBatch (int batch_id)
     event.header.variable_header.length (3);
     event.header.variable_header[0].name =
       CORBA::string_dup ("Id");
-    event.header.variable_header[0].value <<= (CORBA::Long)id;
+    event.header.variable_header[0].value <<= static_cast<CORBA::Long> (id);
 
     event.header.variable_header[1].name =
       CORBA::string_dup (CosNotification::Priority);
-    event.header.variable_header[1].value <<= (CORBA::Short)(id);
+    event.header.variable_header[1].value <<= static_cast<CORBA::Short> (id);
 
     event.header.variable_header[2].name =
       CORBA::string_dup (CosNotification::Timeout);
-    event.header.variable_header[2].value <<= (TimeBase::TimeT) (id * 10000);
+    event.header.variable_header[2].value <<= static_cast<TimeBase::TimeT> (id * 10000);
 
     events[i] = event;
   }
@@ -205,7 +205,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CosNotification::QoSProperties qos (1);
         qos.length (1);
         qos[0].name = CORBA::string_dup (CosNotification::OrderPolicy);
-        qos[0].value <<= (CORBA::Short)CosNotification::DeadlineOrder;
+        qos[0].value <<= static_cast<CORBA::Short> (CosNotification::DeadlineOrder);
         ec->set_qos (qos);
       }
 

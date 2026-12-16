@@ -1,6 +1,7 @@
 // Simple file transfer example
 
 #include "ace/OS_NS_stdio.h"
+#include <cstdint>
 #include "ace/Thread_Manager.h"
 #include "ace/TLI_Acceptor.h"
 
@@ -62,7 +63,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_OS::t_error ("server.accept error");
 
       else if (thr_mgr.spawn (ACE_THR_FUNC (read_file),
-                              (void *) new_stream.get_handle (),
+                              reinterpret_cast<void *> (static_cast<std::intptr_t> (new_stream.get_handle ())),
                               THR_DETACHED | THR_BOUND) == -1)
         ACE_OS::perror ("can't create worker thread\n");
     }

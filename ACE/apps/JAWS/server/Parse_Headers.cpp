@@ -245,7 +245,7 @@ Headers_Map_Item const &
 Headers_Map::operator[] (char const * const header) const
 {
   Headers_Map_Item *item_ptr;
-  Headers_Map *mutable_this = (Headers_Map *)this;
+  Headers_Map *mutable_this = const_cast<Headers_Map *> (this);
 
   item_ptr = this->find (header);
 
@@ -266,16 +266,15 @@ Headers_Map::mapped (char const * const header) const
 Headers_Map_Item *
 Headers_Map::find (char const * const header) const
 {
-  Headers_Map *const mutable_this = (Headers_Map *) this;
+  Headers_Map *const mutable_this = const_cast<Headers_Map *> (this);
 
   mutable_this->garbage_.header_ = header;
 #if 0
-  Headers_Map_Item *mi_ptr = (Headers_Map_Item *)
-    ACE_OS::bsearch (std::addressof (this->garbage_),
+  Headers_Map_Item *mi_ptr = static_cast<Headers_Map_Item *> (ACE_OS::bsearch (std::addressof (this->garbage_),
                      this->map_,
                      this->num_headers_,
                      sizeof (Headers_Map_Item),
-                     Headers_Map::compare);
+                     Headers_Map::compare));
 #else
   int i = 0;
   int j = this->num_headers_;

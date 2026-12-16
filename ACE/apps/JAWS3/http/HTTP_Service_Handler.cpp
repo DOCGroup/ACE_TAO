@@ -45,7 +45,7 @@ JAWS_HTTP_Acceptor::init (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'p':
-        p = (unsigned short) ACE_OS::atoi (opt.optarg);
+        p = static_cast<unsigned short> (ACE_OS::atoi (opt.optarg));
         break;
       default:
         break;

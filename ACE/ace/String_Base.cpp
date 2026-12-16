@@ -129,7 +129,7 @@ ACE_String_Base<ACE_CHAR_T>::set (ACE_CHAR_T const *s,
     {
       ACE_CHAR_T *temp {};
       ACE_ALLOCATOR (temp,
-                     (ACE_CHAR_T *) this->allocator_->malloc (new_buf_len * sizeof (ACE_CHAR_T)));
+                     static_cast<ACE_CHAR_T *> (this->allocator_->malloc (new_buf_len * sizeof (ACE_CHAR_T))));
 
       if (this->buf_len_ != 0 && this->release_)
         this->allocator_->free (this->rep_);
@@ -223,7 +223,7 @@ ACE_String_Base<ACE_CHAR_T>::append (ACE_CHAR_T const* s,
       ACE_CHAR_T *t {};
 
       ACE_ALLOCATOR_RETURN (t,
-        (ACE_CHAR_T *) this->allocator_->malloc (new_buf_len * sizeof (ACE_CHAR_T)), *this);
+        static_cast<ACE_CHAR_T *> (this->allocator_->malloc (new_buf_len * sizeof (ACE_CHAR_T))), *this);
 
       // Copy memory from old string into new string.
       ACE_OS::memcpy (t, this->rep_, this->len_ * sizeof (ACE_CHAR_T));

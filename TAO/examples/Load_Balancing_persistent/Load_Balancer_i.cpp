@@ -65,7 +65,7 @@ Object_Group_Factory_i::make_round_robin (char const * id)
 
       // Bind it in the mem pool with a name
       if (this->mem_pool_->bind (rr_name_bind,
-                                 (void *)this->rr_groups_) != 0)
+                                 static_cast<void *> (this->rr_groups_)) != 0)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Unable to bind\n"),
@@ -142,7 +142,7 @@ Object_Group_Factory_i::make_random (char const * id)
 
       // Bind it in the mem pool with a name
       if (this->mem_pool_->bind (random_name_bind,
-                                 (void *)this->random_groups_) != 0)
+                                 static_cast<void *> (this->random_groups_)) != 0)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Unable to bind\n"),
@@ -250,7 +250,7 @@ Object_Group_Factory_i::make_group (int random,
   size_t id_len = std::strlen (id) + 1;
   size_t kind_len = std::strlen (ior.in ()) + 1;
 
-  char *ptr = (char *) this->mem_pool_->malloc (id_len + kind_len);
+  char *ptr = static_cast<char *> (this->mem_pool_->malloc (id_len + kind_len));
 
   if (ptr == nullptr)
     throw CORBA::NO_MEMORY ();
@@ -285,7 +285,7 @@ Object_Group_Factory_i::make_group (int random,
     {
       // For some reason the  bind failed. Free our
       // dynamically allocated  memory.
-      this->mem_pool_->free ((void *) ptr);
+      this->mem_pool_->free (static_cast<void *> (ptr));
       throw Load_Balancer::duplicate_group ();
     }
 
@@ -468,7 +468,7 @@ Object_Group_Factory_i::update_flags (int random)
 
           // Initialize the variable
           this->mem_pool_->bind (flags_name_bind,
-                                 (void *)this->flags_);
+                                 static_cast<void *> (this->flags_));
         }
     }
 
@@ -607,7 +607,7 @@ Object_Group_i::bind (Load_Balancer::Member const & member)
 
           // Bind it in the mem pool with a name
           if (this->allocator_->bind (id.c_str (),
-                                      (void *)this->members_) != 0)
+                                      static_cast<void *> (this->members_)) != 0)
             {
               ACE_ERROR ((LM_ERROR,
                           "Unable to bind\n"));
@@ -616,14 +616,14 @@ Object_Group_i::bind (Load_Balancer::Member const & member)
     }
 
   // Check whether the element already exists..
-  if (this->members_->find (const_cast<char *> ((char const *) member.id),
+  if (this->members_->find (const_cast<char *> (static_cast<char const *> (member.id)),
                             this->allocator_) == 0)
     throw Load_Balancer::duplicate_member ();
 
   size_t id_len = std::strlen (member.id) + 1;
   size_t ref_len = std::strlen (member.obj) + 1;
 
-  char *mem_alloc = (char *)this->allocator_->malloc (id_len + ref_len);
+  char *mem_alloc = static_cast<char *> (this->allocator_->malloc (id_len + ref_len));
 
   if (mem_alloc == nullptr)
      throw CORBA::NO_MEMORY ();
@@ -671,7 +671,7 @@ Object_Group_i::bind (Load_Balancer::Member const & member)
 
       // Bind it in the mem pool with a name
       if (this->allocator_->bind (id.c_str (),
-                                 (void *)this->member_id_list_) != 0)
+                                 static_cast<void *> (this->member_id_list_)) != 0)
         {
           ACE_ERROR ((LM_ERROR,
                       "Unable to bind\n"));
@@ -736,7 +736,7 @@ Object_Group_i::unbind (char const * id)
   while (std::strcmp (id,*(iter.next ())))
     iter.advance ();
 
-  this->allocator_->free ((void *) iter.next ());
+  this->allocator_->free (static_cast<void *> (iter.next ()));
 
   iter.remove ();
 }

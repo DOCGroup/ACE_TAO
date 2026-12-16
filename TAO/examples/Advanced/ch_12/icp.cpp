@@ -209,11 +209,11 @@ ICP_get (unsigned long id,
   // corresponding piece of state.
   if (std::strcmp (attr, "model") == 0)
     {
-      ACE_OS::strncpy ( (char *)value, pos->second.model, len);
+      ACE_OS::strncpy ( static_cast<char *> (value), pos->second.model, len);
     }
   else if (std::strcmp (attr, "location") == 0)
     {
-      ACE_OS::strncpy ( (char *)value, pos->second.location.c_str (), len);
+      ACE_OS::strncpy ( static_cast<char *> (value), pos->second.location.c_str (), len);
     }
   else if (std::strcmp (attr, "nominal_temp") == 0)
     {
@@ -262,7 +262,7 @@ ICP_set (unsigned long id, char const * attr, void const * value)
   // Change either location or nominal temp, depending on attr.
   if (std::strcmp (attr, "location") == 0)
     {
-      pos->second.location.assign ((char const *)value, MAXSTR - 1);
+      pos->second.location.assign (static_cast<char const *> (value), MAXSTR - 1);
     }
   else if (std::strcmp (attr, "nominal_temp") == 0)
     {
@@ -353,7 +353,7 @@ ICP_Persist::
   for  (i = dstate.begin (); i != dstate.end (); i++)
     {
       db << i->first << std::endl;
-      db <<  (unsigned long) (i->second.type) << std::endl;
+      db <<  static_cast<unsigned long> (i->second.type) << std::endl;
       db << i->second.location << std::endl;
       if  (i->second.type == thermostat)
         db << i->second.nominal_temp << std::endl;

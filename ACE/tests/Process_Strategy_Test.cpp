@@ -207,7 +207,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
   // Store the initial value of the count in the file.
   if (ACE_OS::write (this->file_lock_.get_handle (),
                      (const void *) &count,
-                     sizeof count) != (ssize_t) sizeof count)
+                     sizeof count) != static_cast<ssize_t> (sizeof count))
     ACE_ERROR ((LM_ERROR,
                 ACE_TEXT ("(%P|%t) %p\n"),
                 ACE_TEXT ("write")));
@@ -285,7 +285,7 @@ Counting_Service::read ()
   if (ACE_OS::pread (OPTIONS::instance ()->file_lock ().get_handle (),
                      (void *) &count,
                      sizeof count,
-                     0) != (ssize_t) sizeof count)
+                     0) != static_cast<ssize_t> (sizeof count))
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("(%P|%t) %p\n"),
                        ACE_TEXT ("read")),
@@ -321,7 +321,7 @@ Counting_Service::inc ()
   if (ACE_OS::pread (OPTIONS::instance ()->file_lock ().get_handle (),
                      (void *) &count,
                      sizeof count,
-                     0) != (ssize_t) sizeof count)
+                     0) != static_cast<ssize_t> (sizeof count))
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("(%P|%t) %p\n"),
                        ACE_TEXT ("read")),
@@ -336,7 +336,7 @@ Counting_Service::inc ()
   if (ACE_OS::pwrite (OPTIONS::instance ()->file_lock ().get_handle (),
                       (const void *) &count,
                       sizeof count,
-                      0) != (ssize_t) sizeof count)
+                      0) != static_cast<ssize_t> (sizeof count))
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("(%P|%t) %p\n"),
                        ACE_TEXT ("write")),
@@ -364,7 +364,7 @@ Counting_Service::handle_input (ACE_HANDLE)
 
   bytes = this->peer ().recv (buf, len);
 
-  if (bytes <= 0 || buf[0] == (char) EOF)
+  if (bytes <= 0 || buf[0] == static_cast<char> (EOF))
     return -1;
   else
     {

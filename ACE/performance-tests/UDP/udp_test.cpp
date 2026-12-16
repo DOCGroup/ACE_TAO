@@ -254,7 +254,7 @@ Client::run ()
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Ignoring first sample of %u usecs\n",
-                       (ACE_UINT32) (sample)));
+                       static_cast<ACE_UINT32> (sample)));
           continue;
         }
       else if (max_allow > 0  &&  sample > max_allow)
@@ -316,7 +316,7 @@ Client::run ()
         }
     }
 
-  sample_mean = ((double) ACE_U64_TO_U32 (sum)) / (double) nsamples;
+  sample_mean = ((double) ACE_U64_TO_U32 (sum)) / static_cast<double> (nsamples);
 
   if (logfile)
     {
@@ -391,7 +391,7 @@ Client::run ()
     }
 
   std_dev = (double) sqrt (std_dev / (double) (nsamples - 1.0));
-  std_err = (double) std_dev / sqrt ((double) nsamples);
+  std_err = (double) std_dev / sqrt (static_cast<double> (nsamples));
 
   ACE_DEBUG ((LM_DEBUG,
               "\nResults for %i samples (usec):\n"
@@ -572,7 +572,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   while ((c = getopt ()) != -1)
     {
   //FUZZ: enable check_for_lack_ACE_OS
-      switch ((char) c)
+      switch (static_cast<char> (c))
         {
         case 'x':
           max_allow = ACE_OS::atoi (getopt.opt_arg ());

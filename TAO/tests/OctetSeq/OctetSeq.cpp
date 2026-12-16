@@ -210,7 +210,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Create a "big" buffer and fill it up.
       char* buf = new char[hi];
       CORBA::Long l = 0xdeadbeef;
-      for (int i = 0; i < hi / (int) sizeof (l); ++i)
+      for (int i = 0; i < hi / static_cast<int> (sizeof (l)); ++i)
         {
           ACE_OS::memcpy (buf + sizeof (l) * i, &l, sizeof (l));
         }

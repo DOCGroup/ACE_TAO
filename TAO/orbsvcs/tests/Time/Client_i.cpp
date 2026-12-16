@@ -218,7 +218,7 @@ Client_i::parse_args ()
          TAO_debug_level++;
          break;
        case 'n':  // loop count
-         this->loop_count_ = (u_int) ACE_OS::atoi (get_opts.opt_arg ());
+         this->loop_count_ = static_cast<u_int> (ACE_OS::atoi (get_opts.opt_arg ()));
          break;
        case 'k':  // ior provide on command line
          this->ior_ = ACE_OS::strdup (ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg ()));

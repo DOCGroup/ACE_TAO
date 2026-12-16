@@ -45,8 +45,8 @@ ACEXML_URL_Addr::addr_to_string (int ipaddr_format)
   if (size > this->addr_string_len_)
     {
       ACE_ALLOCATOR_RETURN (this->addr_string_,
-                            (ACEXML_Char *) ACE_OS::realloc(this->addr_string_,
-                                                            size), 0);
+                            static_cast<ACEXML_Char *> (ACE_OS::realloc(this->addr_string_,
+                                                            size)), 0);
       this->addr_string_len_ = size;
     }
   ACE_OS::sprintf (this->addr_string_,

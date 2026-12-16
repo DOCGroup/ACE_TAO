@@ -222,7 +222,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ObjectId_var third_oid =
         PortableServer::string_to_ObjectId ("third test");
 
-      third_oid[5] = (CORBA::Octet) '\0';
+      third_oid[5] = static_cast<CORBA::Octet> ('\0');
 
       CORBA::Object_var third_test =
         second_poa->create_reference_with_id (third_oid.in (),

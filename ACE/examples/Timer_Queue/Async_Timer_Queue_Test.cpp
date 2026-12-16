@@ -115,7 +115,7 @@ Async_Timer_Queue::cancel (long timer_id)
 
   // In this case, the act will be 0, but it could be a real pointer
   // in other cases.
-  delete (ACE_Event_Handler *) act;
+  delete static_cast<ACE_Event_Handler *> (const_cast<void *> (act));
 }
 
 // Schedule timer hook method.  This method is called from the driver.

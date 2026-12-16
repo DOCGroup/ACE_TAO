@@ -337,7 +337,7 @@ Shared_Backing_Store::verify_unique_id (ACE_CString const& key,
          this->repo_values_[Shared_Backing_Store::REPO_TYPE].first))
       {
         repo_type =
-          (Options::ImrType)ACE_OS::atoi(extra_params[Shared_Backing_Store::REPO_TYPE].second.c_str());
+          static_cast<Options::ImrType> (ACE_OS::atoi(extra_params[Shared_Backing_Store::REPO_TYPE].second.c_str()));
       }
     if ((size > Shared_Backing_Store::REPO_ID) &&
         (extra_params[Shared_Backing_Store::REPO_ID].first ==

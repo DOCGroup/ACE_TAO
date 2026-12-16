@@ -91,7 +91,7 @@ update_counter (HKEY predefined,
   // Counter
   u_long counter = 0;
   // Represent counter as an ACE_Registry::Object
-  ACE_Registry::Object object ((void *) &counter,
+  ACE_Registry::Object object (static_cast<void *> (&counter),
                                sizeof counter,
                                REG_DWORD);
   // Find counter

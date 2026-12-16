@@ -26,7 +26,7 @@ hexstring (ACE_CString& hexstr, char const* s, size_t l)
   hexstr.append ("0x", 2);
   while (--l)
     {
-      ACE_OS::sprintf (buf, "%02x", (unsigned int)(unsigned char)*s);
+      ACE_OS::sprintf (buf, "%02x", (unsigned int)static_cast<unsigned char> (*s));
       hexstr.append (buf, 2);
       ++s;
     }

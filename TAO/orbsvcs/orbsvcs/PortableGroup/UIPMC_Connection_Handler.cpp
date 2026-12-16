@@ -159,7 +159,7 @@ TAO_UIPMC_Connection_Handler::open (void*)
           result = this->peer ().set_option (
             IPPROTO_IPV6,
             IPV6_MULTICAST_HOPS,
-            (void *) &hop_limit,
+            static_cast<void *> (&hop_limit),
             sizeof (hop_limit));
         }
       else
@@ -178,7 +178,7 @@ TAO_UIPMC_Connection_Handler::open (void*)
           result = this->peer ().set_option (
             IPPROTO_IP,
             IP_MULTICAST_TTL,
-            (void *) &hop_limit,
+            static_cast<void *> (&hop_limit),
             sizeof (hop_limit));
         }
 
@@ -211,7 +211,7 @@ TAO_UIPMC_Connection_Handler::open (void*)
       result = this->peer ().set_option (
         IPPROTO_IPV6,
         IPV6_MULTICAST_LOOP,
-        (void *) &enable_loop,
+        static_cast<void *> (&enable_loop),
         sizeof (enable_loop));
     }
   else
@@ -230,7 +230,7 @@ TAO_UIPMC_Connection_Handler::open (void*)
       result = this->peer ().set_option (
         IPPROTO_IP,
         IP_MULTICAST_LOOP,
-        (void *) &enable_loop,
+        static_cast<void *> (&enable_loop),
         sizeof (enable_loop));
     }
 

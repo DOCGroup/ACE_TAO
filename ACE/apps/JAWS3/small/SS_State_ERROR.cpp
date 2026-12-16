@@ -9,7 +9,7 @@ int
 TeraSS_State_ERROR::service (JAWS_Event_Completer *ec, void *data)
 {
   // Send an error message.
-  TeraSS_Data *tdata = (TeraSS_Data *) data;
+  TeraSS_Data *tdata = static_cast<TeraSS_Data *> (data);
 
   tdata->mb ().reset ();
   tdata->mb ().copy ("FAIL\r\n", 6);

@@ -256,13 +256,13 @@ FilterClient::send_events ()
   // sequence<Property>: string name, any value
   event.filterable_data.length (4);
   event.filterable_data[0].name = CORBA::string_dup("threshold");
-  event.filterable_data[0].value <<= (CORBA::Long)4;
+  event.filterable_data[0].value <<= static_cast<CORBA::Long> (4);
 
   event.filterable_data[1].name = CORBA::string_dup("temperature");
-  event.filterable_data[1].value <<= (CORBA::Long)70;
+  event.filterable_data[1].value <<= static_cast<CORBA::Long> (70);
 
   event.filterable_data[2].name = CORBA::string_dup("pressure");
-  event.filterable_data[2].value <<= (CORBA::Long)80;
+  event.filterable_data[2].value <<= static_cast<CORBA::Long> (80);
 
   event.filterable_data[3].name = CORBA::string_dup("targetlist");
   char const* ids[] = { "pc1", "pc2", "pc3" };
@@ -270,14 +270,14 @@ FilterClient::send_events ()
   event.filterable_data[3].value <<= idseq;
 
   // any
-  event.remainder_of_body <<= (CORBA::Long)4;
+  event.remainder_of_body <<= static_cast<CORBA::Long> (4);
 
    for (int i = 0; i < EVENTS_TO_SEND; i++)
     {
-      event.filterable_data[0].value <<= (CORBA::Long)i;
+      event.filterable_data[0].value <<= static_cast<CORBA::Long> (i);
 
       // any
-      event.remainder_of_body <<= (CORBA::Long)i;
+      event.remainder_of_body <<= static_cast<CORBA::Long> (i);
 
       supplier_1->send_event (event);
 
