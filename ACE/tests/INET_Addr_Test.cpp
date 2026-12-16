@@ -13,6 +13,7 @@
 #include "ace/INET_Addr.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_arpa_inet.h"
+#include "ace/os_include/os_netdb.h"
 #include "ace/SString.h"
 #include "ace/OS_NS_unistd.h"
 
@@ -514,40 +515,31 @@ int run_main (int, ACE_TCHAR *[])
             }
         }
 
-      char const *ipv6_names[] = {
-        "naboo.dre.vanderbilt.edu",
-        "v6.ipv6-test.com",
-        nullptr
-      };
-      for (int i=0; ipv6_names[i] != nullptr; ++i)
-        {
-          ACE_INET_Addr const addr (80, ipv6_names[i]);
-          status |= check_type_consistency (addr);
+      ACE_INET_Addr loopback;
+      ACE_TEST_ASSERT (loopback.set (80, "::1", 1, AF_INET6) == 0);
+      status |= check_type_consistency (loopback);
 
-          if (0 != std::strcmp (addr.get_host_name (), ipv6_names[i]))
+      char hostname[MAXHOSTNAMELEN + 1];
+      if (loopback.get_host_name (hostname, std::size (hostname)) == 0)
+        {
+          ACE_INET_Addr resolved;
+          bool found = false;
+          if (resolved.set (80, hostname, 1, AF_INET6) == 0)
             {
-              // Alias? Check lookup on the reverse.
-              ACE_INET_Addr alias_check;
-              if (alias_check.set (80, addr.get_host_name ()) == 0)
+              do
                 {
-                  if (addr != alias_check)
-                        {
-                          ACE_ERROR ((LM_WARNING,
-                                      ACE_TEXT ("IPv6 name mismatch: %C (%C) != %C\n"),
-                                      addr.get_host_name (),
-                                      addr.get_host_addr (),
-                                      ipv6_names[i]));
-                        }
+                  found = loopback.is_ip_equal (resolved);
                 }
-              else
-                {
-                  ACE_ERROR ((LM_WARNING,
-                              ACE_TEXT ("IPv6 reverse lookup mismatch: %C (%C) != %C\n"),
-                              addr.get_host_name (),
-                              addr.get_host_addr (),
-                              ipv6_names[i]));
-                }
+              while (!found && resolved.next ());
             }
+          if (!found)
+            {
+              ACE_DEBUG ((LM_WARNING, ACE_TEXT ("IPv6 loopback is missing from the addresses for %C\n"), hostname));
+            }
+        }
+      else
+        {
+          ACE_DEBUG ((LM_WARNING, ACE_TEXT ("No reverse name for the IPv6 loopback address\n")));
         }
     }
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("IPv6 tests done\n")));
