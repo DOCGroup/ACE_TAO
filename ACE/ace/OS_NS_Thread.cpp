@@ -4052,12 +4052,7 @@ ACE_OS::thr_create (ACE_THR_FUNC func,
         }
     }
 
-  ACE_OSCALL (ACE_ADAPT_RETVAL (::pthread_create (thr_id,
-                                                  &attr,
-                                                  thread_args->entry_point (),
-                                                  thread_args),
-                                result),
-              int, result);
+  result = ACE_ADAPT_RETVAL (::pthread_create (thr_id, &attr, thread_args->entry_point (), thread_args), result);
   ::pthread_attr_destroy (&attr);
 
   // This is a SunOS or POSIX implementation of pthreads, where we
@@ -4075,10 +4070,7 @@ ACE_OS::thr_create (ACE_THR_FUNC func,
 #     if defined (ACE_HAS_PTHREAD_SETNAME_NP)
   if (thr_name && *thr_name)
     {
-      ACE_OSCALL (ACE_ADAPT_RETVAL(::pthread_setname_np (*thr_id, *thr_name),
-                                   result),
-                  int,
-                  result);
+      result = ACE_ADAPT_RETVAL (::pthread_setname_np (*thr_id, *thr_name), result);
     }
 #     else
   ACE_UNUSED_ARG (thr_name);

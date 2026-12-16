@@ -2666,9 +2666,7 @@ ACE_OS::thr_getprio (ACE_hthread_t ht_id, int &priority, int &policy)
   struct sched_param param;
   int result;
 
-  ACE_OSCALL (ACE_ADAPT_RETVAL (pthread_getschedparam (ht_id, &policy, &param),
-                                result), int,
-              result);
+  result = ACE_ADAPT_RETVAL (pthread_getschedparam (ht_id, &policy, &param), result);
   priority = param.sched_priority;
   return result;
 # elif defined (ACE_HAS_WTHREADS)
@@ -3057,10 +3055,7 @@ ACE_OS::thr_setcancelstate (int new_state, int *old_state)
       errno = EINVAL;
       return -1;
     }
-  ACE_OSCALL (ACE_ADAPT_RETVAL (pthread_setcancelstate (local_new,
-                                                        &local_old),
-                                result),
-              int, result);
+  result = ACE_ADAPT_RETVAL (pthread_setcancelstate (local_new, &local_old), result);
   if (result == -1)
     {
       return -1;
@@ -3111,10 +3106,7 @@ ACE_OS::thr_setcanceltype (int new_type, int *old_type)
       errno = EINVAL;
       return -1;
     }
-  ACE_OSCALL (ACE_ADAPT_RETVAL (pthread_setcanceltype (local_new,
-                                                       &local_old),
-                                result),
-              int, result);
+  result = ACE_ADAPT_RETVAL (pthread_setcanceltype (local_new, &local_old), result);
   if (result == -1)
     {
       return -1;
@@ -3177,7 +3169,7 @@ ACE_OS::thr_setprio (ACE_hthread_t ht_id, int priority, int policy)
   // pthread_getschedparam().
   if (policy == -1)
     {
-      ACE_OSCALL (ACE_ADAPT_RETVAL (pthread_getschedparam (ht_id, &policy, &param), result), int, result);
+      result = ACE_ADAPT_RETVAL (pthread_getschedparam (ht_id, &policy, &param), result);
       if (result == -1)
         {
           return result;
