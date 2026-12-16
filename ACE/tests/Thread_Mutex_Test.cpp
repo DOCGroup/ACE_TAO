@@ -33,7 +33,7 @@
 static int reported_notsup = 0;
 #endif /* ACE_HAS_MUTEX_TIMEOUTS */
 
-static void *
+static ACE_THR_FUNC_RETURN
 test (void *args)
 {
   ACE_TEST_MUTEX *mutex = (ACE_TEST_MUTEX *) args;
@@ -83,7 +83,7 @@ test (void *args)
               ACE_ERROR ((LM_ERROR,
                           ACE_TEXT ("(%P|%t) %p\n%a"),
                           ACE_TEXT ("mutex timeout failed\n")));
-              return nullptr;
+              return ACE_THR_FUNC_RETURN_NULL;
             }
         }
       else
@@ -225,7 +225,7 @@ test (void *args)
       // FUZZ: enable check_for_ACE_Guard
     }
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 #endif /* ACE_HAS_THREADS */
 
