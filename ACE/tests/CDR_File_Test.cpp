@@ -9,6 +9,7 @@
 
 #include "test_config.h"
 #include "ace/OS_NS_stdlib.h"
+#include "ace/OS_NS_sys_uio.h"
 #include "ace/OS_NS_string.h"
 #include "ace/CDR_Stream.h"
 #include "ace/FILE_Connector.h"
@@ -281,6 +282,24 @@ run_test (int write_file,
 }
 
 static void
+test_short_readv (ACE_FILE_IO &file)
+{
+  ACE_TEST_ASSERT (file.seek (-1, SEEK_END) != -1);
+  char tail[2] {'x', 'y'};
+  iovec buffers[2] {};
+  buffers[1].iov_base = tail;
+  buffers[1].iov_len = sizeof tail;
+  ACE_TEST_ASSERT (ACE_OS::readv (file.get_handle (), buffers, 2) == 1);
+  ACE_TEST_ASSERT (tail[1] == 'y');
+#if defined (ACE_LACKS_READV)
+  ACE_TEST_ASSERT (ACE_OS::readv (file.get_handle (), buffers, -1) == -1 && errno == EINVAL);
+#endif
+#if defined (ACE_LACKS_WRITEV)
+  ACE_TEST_ASSERT (ACE_OS::writev (file.get_handle (), buffers, -1) == -1 && errno == EINVAL);
+#endif
+}
+
+static void
 usage (ACE_TCHAR const *cmd)
 {
   ACE_ERROR ((LM_ERROR,
@@ -387,6 +406,10 @@ run_main (int argc, ACE_TCHAR *argv[])
   if (status == 0 && reading)
     {
       status = run_test (0, file, filename.get_path_name (), cdr_test);
+    }
+  if (status == 0 && reading)
+    {
+      test_short_readv (file);
     }
   if (file.close () == -1)
     {
