@@ -327,7 +327,10 @@ iovec
 ACE_QoS::provider_specific () const
 {
 #if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
-  return (iovec&) this->ProviderSpecific;
+  iovec buffer {};
+  buffer.iov_len = this->ProviderSpecific.len;
+  buffer.iov_base = this->ProviderSpecific.buf;
+  return buffer;
 #else
   ACE_NOTSUP_RETURN (iovec ());
 #endif /* ACE_HAS_WINSOCK2 */
@@ -337,7 +340,8 @@ void
 ACE_QoS::provider_specific (const iovec &ps)
 {
 #if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
-  this->ProviderSpecific = (WSABUF) (const_cast <iovec &> (ps));
+  this->ProviderSpecific.len = ps.iov_len;
+  this->ProviderSpecific.buf = ps.iov_base;
 #else
   ACE_UNUSED_ARG (ps);
 #endif /* ACE_HAS_WINSOCK2 */

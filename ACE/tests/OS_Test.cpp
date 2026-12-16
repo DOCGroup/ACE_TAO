@@ -1684,10 +1684,10 @@ flock_detached_handle_test ()
 }
 
 static bool
-qos_defaults_test ()
+qos_test ()
 {
   ACE_Flow_Spec const flow;
-  ACE_QoS const qos;
+  ACE_QoS qos;
   if (flow.token_rate () != 0 || flow.token_bucket_size () != 0 ||
       flow.peak_bandwidth () != 0 || flow.latency () != 0 || flow.delay_variation () != 0 ||
       flow.service_type () != 0 || flow.max_sdu_size () != 0 || flow.minimum_policed_size () != 0)
@@ -1696,8 +1696,19 @@ qos_defaults_test ()
     }
 
 #if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
-  return qos.ProviderSpecific.buf == nullptr && qos.ProviderSpecific.len == 0 &&
-         qos.SendingFlowspec.TokenRate == 0 && qos.ReceivingFlowspec.TokenRate == 0;
+  iovec const empty = qos.provider_specific ();
+  if (empty.iov_base != nullptr || empty.iov_len != 0 ||
+      qos.SendingFlowspec.TokenRate != 0 || qos.ReceivingFlowspec.TokenRate != 0)
+    {
+      return false;
+    }
+
+  char data[] = "QoS";
+  iovec const input {sizeof (data), data};
+  qos.provider_specific (input);
+  iovec const output = qos.provider_specific ();
+  return output.iov_base == data && output.iov_len == sizeof (data) &&
+         qos.ProviderSpecific.buf == data && qos.ProviderSpecific.len == sizeof (data);
 #else
   return qos.sending_flowspec () == nullptr && qos.receiving_flowspec () == nullptr &&
          flow.ttl () == 0 && flow.priority () == 0;
@@ -1708,7 +1719,7 @@ int
 run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("OS_Test"));
-  ACE_TEST_ASSERT (qos_defaults_test ());
+  ACE_TEST_ASSERT (qos_test ());
 
   // Enable a locale that has digit grouping so that snprintf's %'d is
   // different than %d.  If the locale is not available the test won't

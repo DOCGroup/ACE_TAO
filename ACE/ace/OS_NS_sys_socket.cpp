@@ -66,19 +66,12 @@ ACE_OS::join_leaf (ACE_HANDLE socket,
 {
 # if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
 
-  QOS qos;
-  // Construct the WinSock2 QOS structure.
-
-  qos.SendingFlowspec = *(qos_params.socket_qos ()->sending_flowspec ());
-  qos.ReceivingFlowspec = *(qos_params.socket_qos ()->receiving_flowspec ());
-  qos.ProviderSpecific = (WSABUF) qos_params.socket_qos ()->provider_specific ();
-
   ACE_SOCKCALL_RETURN (::WSAJoinLeaf (reinterpret_cast<ACE_SOCKET> (socket),
                                       name,
                                       namelen,
                                       reinterpret_cast<WSABUF *> (qos_params.caller_data ()),
                                       reinterpret_cast<WSABUF *> (qos_params.callee_data ()),
-                                      &qos,
+                                      qos_params.socket_qos (),
                                       qos_params.group_socket_qos (),
                                       qos_params.flags ()),
                        ACE_HANDLE,
