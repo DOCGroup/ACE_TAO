@@ -65,10 +65,8 @@ class TAO_FT_Naming_Replication_Manager : public ACE_Task_Base
 public:
   TAO_FT_Naming_Replication_Manager (TAO_FT_Naming_Replication_Manager const &) = delete;
   TAO_FT_Naming_Replication_Manager (TAO_FT_Naming_Replication_Manager &&) = delete;
-  TAO_FT_Naming_Replication_Manager &operator= (
-    TAO_FT_Naming_Replication_Manager const &) = delete;
-  TAO_FT_Naming_Replication_Manager &operator= (
-    TAO_FT_Naming_Replication_Manager &&) = delete;
+  TAO_FT_Naming_Replication_Manager &operator= (TAO_FT_Naming_Replication_Manager const &) = delete;
+  TAO_FT_Naming_Replication_Manager &operator= (TAO_FT_Naming_Replication_Manager &&) = delete;
   friend class FT_Update_Replicant_i;
 
   using Replica_var = FT_Naming::UpdatePushNotifier_var;

@@ -30,8 +30,7 @@ public:
   TAO_PortableServer_PolicyFactory &operator= (TAO_PortableServer_PolicyFactory &&) = delete;
   TAO_PortableServer_PolicyFactory () = default;
 
-  CORBA::Policy_ptr create_policy (CORBA::PolicyType type,
-                                   CORBA::Any const &value) override;
+  CORBA::Policy_ptr create_policy (CORBA::PolicyType type, CORBA::Any const &value) override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

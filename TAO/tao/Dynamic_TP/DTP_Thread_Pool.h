@@ -45,8 +45,7 @@ class TAO_Dynamic_TP_Export TAO_DTP_New_Leader_Generator
 public:
   TAO_DTP_New_Leader_Generator () = delete;
   TAO_DTP_New_Leader_Generator (TAO_DTP_New_Leader_Generator const &) = delete;
-  TAO_DTP_New_Leader_Generator &operator= (
-    TAO_DTP_New_Leader_Generator const &) = delete;
+  TAO_DTP_New_Leader_Generator &operator= (TAO_DTP_New_Leader_Generator const &) = delete;
   TAO_DTP_New_Leader_Generator (TAO_DTP_New_Leader_Generator &&) = delete;
   TAO_DTP_New_Leader_Generator &operator= (TAO_DTP_New_Leader_Generator &&) = delete;
   TAO_DTP_New_Leader_Generator (TAO_DTP_Thread_Pool &lane);
@@ -73,8 +72,7 @@ class TAO_DTP_Thread_Pool_Threads : public ACE_Task_Base
 public:
   TAO_DTP_Thread_Pool_Threads () = delete;
   TAO_DTP_Thread_Pool_Threads (TAO_DTP_Thread_Pool_Threads const &) = delete;
-  TAO_DTP_Thread_Pool_Threads &operator= (
-    TAO_DTP_Thread_Pool_Threads const &) = delete;
+  TAO_DTP_Thread_Pool_Threads &operator= (TAO_DTP_Thread_Pool_Threads const &) = delete;
   TAO_DTP_Thread_Pool_Threads (TAO_DTP_Thread_Pool_Threads &&) = delete;
   TAO_DTP_Thread_Pool_Threads &operator= (TAO_DTP_Thread_Pool_Threads &&) = delete;
   TAO_DTP_Thread_Pool_Threads (TAO_DTP_Thread_Pool &pool);
@@ -105,8 +103,7 @@ class TAO_DTP_Termination_Waiter : public ACE_Task_Base
 public:
   TAO_DTP_Termination_Waiter () = delete;
   TAO_DTP_Termination_Waiter (TAO_DTP_Termination_Waiter const &) = delete;
-  TAO_DTP_Termination_Waiter &operator= (
-    TAO_DTP_Termination_Waiter const &) = delete;
+  TAO_DTP_Termination_Waiter &operator= (TAO_DTP_Termination_Waiter const &) = delete;
   TAO_DTP_Termination_Waiter (TAO_DTP_Termination_Waiter &&) = delete;
   TAO_DTP_Termination_Waiter &operator= (TAO_DTP_Termination_Waiter &&) = delete;
   TAO_DTP_Termination_Waiter (TAO_DTP_Thread_Pool &pool);
@@ -228,8 +225,7 @@ class TAO_Dynamic_TP_Export TAO_DTP_Thread_Pool_Manager
 public:
   TAO_DTP_Thread_Pool_Manager () = delete;
   TAO_DTP_Thread_Pool_Manager (TAO_DTP_Thread_Pool_Manager const &) = delete;
-  TAO_DTP_Thread_Pool_Manager &operator= (
-    TAO_DTP_Thread_Pool_Manager const &) = delete;
+  TAO_DTP_Thread_Pool_Manager &operator= (TAO_DTP_Thread_Pool_Manager const &) = delete;
   TAO_DTP_Thread_Pool_Manager (TAO_DTP_Thread_Pool_Manager &&) = delete;
   TAO_DTP_Thread_Pool_Manager &operator= (TAO_DTP_Thread_Pool_Manager &&) = delete;
   TAO_DTP_Thread_Pool_Manager (TAO_ORB_Core &orb_core);

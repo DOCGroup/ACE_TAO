@@ -33,8 +33,7 @@ class TAO_Codeset_Translator_Factory_T
 {
 public:
   TAO_Codeset_Translator_Factory_T (TAO_Codeset_Translator_Factory_T const &) = delete;
-  TAO_Codeset_Translator_Factory_T &operator= (
-    TAO_Codeset_Translator_Factory_T const &) = delete;
+  TAO_Codeset_Translator_Factory_T &operator= (TAO_Codeset_Translator_Factory_T const &) = delete;
   TAO_Codeset_Translator_Factory_T (TAO_Codeset_Translator_Factory_T &&) = delete;
   TAO_Codeset_Translator_Factory_T &operator= (TAO_Codeset_Translator_Factory_T &&) = delete;
   TAO_Codeset_Translator_Factory_T () = default;

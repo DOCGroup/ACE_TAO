@@ -23,11 +23,9 @@ class TAO_Codeset_Service_Context_Handler :
 {
 public:
   TAO_Codeset_Service_Context_Handler (TAO_Codeset_Service_Context_Handler const &) = delete;
-  TAO_Codeset_Service_Context_Handler &operator= (
-    TAO_Codeset_Service_Context_Handler const &) = delete;
+  TAO_Codeset_Service_Context_Handler &operator= (TAO_Codeset_Service_Context_Handler const &) = delete;
   TAO_Codeset_Service_Context_Handler (TAO_Codeset_Service_Context_Handler &&) = delete;
-  TAO_Codeset_Service_Context_Handler &operator= (
-    TAO_Codeset_Service_Context_Handler &&) = delete;
+  TAO_Codeset_Service_Context_Handler &operator= (TAO_Codeset_Service_Context_Handler &&) = delete;
   TAO_Codeset_Service_Context_Handler () = default;
 
   int process_service_context (TAO_Transport& transport,

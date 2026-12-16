@@ -64,11 +64,9 @@ namespace TAO
   {
   public:
     ServerRequestInterceptor_Adapter_Impl (ServerRequestInterceptor_Adapter_Impl const &) = delete;
-    ServerRequestInterceptor_Adapter_Impl &operator= (
-      ServerRequestInterceptor_Adapter_Impl const &) = delete;
+    ServerRequestInterceptor_Adapter_Impl &operator= (ServerRequestInterceptor_Adapter_Impl const &) = delete;
     ServerRequestInterceptor_Adapter_Impl (ServerRequestInterceptor_Adapter_Impl &&) = delete;
-    ServerRequestInterceptor_Adapter_Impl &operator= (
-      ServerRequestInterceptor_Adapter_Impl &&) = delete;
+    ServerRequestInterceptor_Adapter_Impl &operator= (ServerRequestInterceptor_Adapter_Impl &&) = delete;
     ServerRequestInterceptor_Adapter_Impl () = default;
 
     /**

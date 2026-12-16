@@ -43,7 +43,8 @@ class ACE_Select_Reactor_T : public ACE_Select_Reactor_Impl
 {
 public:
   ACE_Select_Reactor_T (const ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN> &) = delete;
-  ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN> &operator=  (const ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN> &) = delete;
+  ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN> &operator= (
+    const ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN> &) = delete;
   /// If @a disable_notify_pipe is non-0 then the reactor will
   /// not create a notification pipe, which will save two I/O handles
   /// but will elide the notify() feature.  If @a mask_signals is

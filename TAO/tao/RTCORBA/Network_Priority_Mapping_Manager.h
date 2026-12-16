@@ -41,11 +41,9 @@ class TAO_RTCORBA_Export TAO_Network_Priority_Mapping_Manager :
 public:
   TAO_Network_Priority_Mapping_Manager () = delete;
   TAO_Network_Priority_Mapping_Manager (TAO_Network_Priority_Mapping_Manager const &) = delete;
-  TAO_Network_Priority_Mapping_Manager &operator= (
-    TAO_Network_Priority_Mapping_Manager const &) = delete;
+  TAO_Network_Priority_Mapping_Manager &operator= (TAO_Network_Priority_Mapping_Manager const &) = delete;
   TAO_Network_Priority_Mapping_Manager (TAO_Network_Priority_Mapping_Manager &&) = delete;
-  TAO_Network_Priority_Mapping_Manager &operator= (
-    TAO_Network_Priority_Mapping_Manager &&) = delete;
+  TAO_Network_Priority_Mapping_Manager &operator= (TAO_Network_Priority_Mapping_Manager &&) = delete;
   explicit TAO_Network_Priority_Mapping_Manager (RTCORBA::NetworkPriorityMapping * mapping);
 
   ///

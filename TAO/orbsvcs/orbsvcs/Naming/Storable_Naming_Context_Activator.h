@@ -36,10 +36,8 @@ class TAO_Naming_Serv_Export TAO_Storable_Naming_Context_Activator :
 public:
   TAO_Storable_Naming_Context_Activator (TAO_Storable_Naming_Context_Activator const &) = delete;
   TAO_Storable_Naming_Context_Activator (TAO_Storable_Naming_Context_Activator &&) = delete;
-  TAO_Storable_Naming_Context_Activator &operator= (
-    TAO_Storable_Naming_Context_Activator const &) = delete;
-  TAO_Storable_Naming_Context_Activator &operator= (
-    TAO_Storable_Naming_Context_Activator &&) = delete;
+  TAO_Storable_Naming_Context_Activator &operator= (TAO_Storable_Naming_Context_Activator const &) = delete;
+  TAO_Storable_Naming_Context_Activator &operator= (TAO_Storable_Naming_Context_Activator &&) = delete;
   /**
    * The constructor takes arguments needed to create a
    * TAO_Storable_Naming_Context and TAO_Naming_Context on demand.

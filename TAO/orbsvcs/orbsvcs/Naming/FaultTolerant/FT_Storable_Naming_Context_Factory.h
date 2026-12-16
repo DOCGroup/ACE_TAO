@@ -27,10 +27,8 @@ class TAO_FtNaming_Export TAO_FT_Storable_Naming_Context_Factory :
 public:
   TAO_FT_Storable_Naming_Context_Factory (TAO_FT_Storable_Naming_Context_Factory const &) = delete;
   TAO_FT_Storable_Naming_Context_Factory (TAO_FT_Storable_Naming_Context_Factory &&) = delete;
-  TAO_FT_Storable_Naming_Context_Factory &operator= (
-    TAO_FT_Storable_Naming_Context_Factory const &) = delete;
-  TAO_FT_Storable_Naming_Context_Factory &operator= (
-    TAO_FT_Storable_Naming_Context_Factory &&) = delete;
+  TAO_FT_Storable_Naming_Context_Factory &operator= (TAO_FT_Storable_Naming_Context_Factory const &) = delete;
+  TAO_FT_Storable_Naming_Context_Factory &operator= (TAO_FT_Storable_Naming_Context_Factory &&) = delete;
   /// Data structure used by TAO_Persistent_Context_Index.
   using HASH_MAP = TAO_Storable_Naming_Context_Factory::HASH_MAP;
 

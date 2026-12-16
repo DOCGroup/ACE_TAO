@@ -24,8 +24,7 @@ class TAO_DiffServPolicy_Export TAO_DiffServ_Network_Priority_Hook
 {
 public:
   TAO_DiffServ_Network_Priority_Hook (TAO_DiffServ_Network_Priority_Hook const &) = delete;
-  TAO_DiffServ_Network_Priority_Hook &operator= (
-    TAO_DiffServ_Network_Priority_Hook const &) = delete;
+  TAO_DiffServ_Network_Priority_Hook &operator= (TAO_DiffServ_Network_Priority_Hook const &) = delete;
   TAO_DiffServ_Network_Priority_Hook (TAO_DiffServ_Network_Priority_Hook &&) = delete;
   TAO_DiffServ_Network_Priority_Hook &operator= (TAO_DiffServ_Network_Priority_Hook &&) = delete;
   TAO_DiffServ_Network_Priority_Hook () = default;

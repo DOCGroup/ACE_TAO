@@ -21,22 +21,21 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO
 {
-    class TAO_LZOCOMPRESSOR_Export Lzo_CompressorFactory :
-      public ::TAO::CompressorFactory
-    {
-      public:
-         Lzo_CompressorFactory (Lzo_CompressorFactory const &) = delete;
-         Lzo_CompressorFactory &operator= (Lzo_CompressorFactory const &) = delete;
-         Lzo_CompressorFactory (Lzo_CompressorFactory &&) = delete;
-         Lzo_CompressorFactory &operator= (Lzo_CompressorFactory &&) = delete;
-        Lzo_CompressorFactory ();
+  class TAO_LZOCOMPRESSOR_Export Lzo_CompressorFactory :
+    public ::TAO::CompressorFactory
+  {
+  public:
+    Lzo_CompressorFactory (Lzo_CompressorFactory const &) = delete;
+    Lzo_CompressorFactory &operator= (Lzo_CompressorFactory const &) = delete;
+    Lzo_CompressorFactory (Lzo_CompressorFactory &&) = delete;
+    Lzo_CompressorFactory &operator= (Lzo_CompressorFactory &&) = delete;
+    Lzo_CompressorFactory ();
 
-        ::Compression::Compressor_ptr get_compressor (
-            ::Compression::CompressionLevel compression_level) override;
+    ::Compression::Compressor_ptr get_compressor (::Compression::CompressionLevel compression_level) override;
 
-       private:
-         ::Compression::Compressor_var compressor_;
-    };
+  private:
+    ::Compression::Compressor_var compressor_;
+  };
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -33,8 +33,7 @@ class TAO_DiffServPolicy_Export TAO_DiffServPolicy_ORBInitializer
 {
 public:
   TAO_DiffServPolicy_ORBInitializer (TAO_DiffServPolicy_ORBInitializer const &) = delete;
-  TAO_DiffServPolicy_ORBInitializer &operator= (
-    TAO_DiffServPolicy_ORBInitializer const &) = delete;
+  TAO_DiffServPolicy_ORBInitializer &operator= (TAO_DiffServPolicy_ORBInitializer const &) = delete;
   TAO_DiffServPolicy_ORBInitializer (TAO_DiffServPolicy_ORBInitializer &&) = delete;
   TAO_DiffServPolicy_ORBInitializer &operator= (TAO_DiffServPolicy_ORBInitializer &&) = delete;
   TAO_DiffServPolicy_ORBInitializer () = default;

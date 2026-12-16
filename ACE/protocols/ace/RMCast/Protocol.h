@@ -68,8 +68,7 @@ namespace ACE_RMCast
   struct Profile
   {
   public:
-    Profile&
-    operator= (Profile const&) = delete;
+    Profile& operator= (Profile const&) = delete;
     class Header
     {
     public:

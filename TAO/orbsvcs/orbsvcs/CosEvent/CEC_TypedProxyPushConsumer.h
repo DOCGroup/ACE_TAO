@@ -30,8 +30,7 @@ class TAO_Event_Serv_Export TAO_CEC_TypedProxyPushConsumer
 public:
   TAO_CEC_TypedProxyPushConsumer (TAO_CEC_TypedProxyPushConsumer const &) = delete;
   TAO_CEC_TypedProxyPushConsumer (TAO_CEC_TypedProxyPushConsumer &&) = delete;
-  TAO_CEC_TypedProxyPushConsumer &operator= (
-      TAO_CEC_TypedProxyPushConsumer const &) = delete;
+  TAO_CEC_TypedProxyPushConsumer &operator= (TAO_CEC_TypedProxyPushConsumer const &) = delete;
   TAO_CEC_TypedProxyPushConsumer &operator= (TAO_CEC_TypedProxyPushConsumer &&) = delete;
   using _ptr_type = CosTypedEventChannelAdmin::TypedProxyPushConsumer_ptr;
   using _var_type = CosTypedEventChannelAdmin::TypedProxyPushConsumer_var;
