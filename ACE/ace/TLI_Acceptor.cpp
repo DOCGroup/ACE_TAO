@@ -46,9 +46,9 @@ private:
   ACE_HANDLE handle_;
   int size_;
   int current_count_;
-  ACE_TLI_Request *base_;
-  ACE_TLI_Request *tail_;
-  ACE_TLI_Request *free_list_;
+  ACE_TLI_Request *base_ {};
+  ACE_TLI_Request *tail_ {};
+  ACE_TLI_Request *free_list_ {};
 };
 
 ACE_ALLOC_HOOK_DEFINE(ACE_TLI_Request_Queue)
@@ -136,7 +136,7 @@ open_new_endpoint (ACE_HANDLE listen_handle,
                                   O_RDWR,
                                   0);
 
-   struct t_bind req, *req_p = nullptr;
+   struct t_bind req, *req_p {};
    if (remote_sap != 0)
      {
        req.qlen = 0;
@@ -461,7 +461,7 @@ ACE_TLI_Acceptor::accept (ACE_TLI_Stream &new_tli_sap,
   ACE_TRACE ("ACE_TLI_Acceptor::accept");
   ACE_UNUSED_ARG (reset_new_handle);
 
-  ACE_TLI_Request *req = nullptr;
+  ACE_TLI_Request *req {};
   int res = 0;
   if (timeout != 0
       && ACE::handle_timed_accept (this->get_handle (),

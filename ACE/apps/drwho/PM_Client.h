@@ -28,7 +28,7 @@ protected:
 
   virtual char *handle_protocol_entries (char const *cp,
                                          char const *key_name1,
-                                         char const *key_name2 = 0);
+                                         char const *key_name2 = nullptr);
 
   Protocol_Record *insert_protocol_info (Protocol_Record &protocol_record) override;
 };

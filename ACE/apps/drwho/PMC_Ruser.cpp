@@ -128,7 +128,7 @@ PMC_Ruser::process ()
     get_name = &Drwho_Node::get_real_name;
 
   for (Protocol_Record *prp;
-       (prp = this->Protocol_Manager::get_each_friend ()) != 0;
+       (prp = this->Protocol_Manager::get_each_friend ()) != nullptr;
        )
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -158,7 +158,7 @@ PMC_Ruser::process ()
                         "*"));
 
           np = np->next_;
-          if (np == 0)
+          if (np == nullptr)
             break;
           else if (Options::get_opt (Options::PRINT_LOGIN_NAME))
             ACE_DEBUG ((LM_DEBUG,

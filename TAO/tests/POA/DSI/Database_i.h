@@ -121,6 +121,6 @@ public:
     CORBA::Long id_;
 
     // Employee name.
-    char *name_;
+    char *name_ {};
   };
 };

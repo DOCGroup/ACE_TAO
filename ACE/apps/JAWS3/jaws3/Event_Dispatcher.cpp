@@ -30,7 +30,7 @@ JAWS_Event_Dispatcher::run_event_loop ()
 
   int result;
   result = ACE_Thread::spawn ( JAWS_Event_Dispatcher_Proactor_Event_Loop
-                             , 0
+                             , nullptr
                              , THR_BOUND
                              );
   if (result < 0)

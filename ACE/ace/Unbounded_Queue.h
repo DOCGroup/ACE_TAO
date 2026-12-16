@@ -60,7 +60,7 @@ public:
 
 private:
   /// Pointer to the current node in the iteration.
-  ACE_Node<T> *current_;
+  ACE_Node<T> *current_ {};
 
   /// Pointer to the queue we're iterating over.
   ACE_Unbounded_Queue<T> &queue_;
@@ -104,7 +104,7 @@ public:
 
 private:
   /// Pointer to the current node in the iteration.
-  ACE_Node<T> *current_;
+  ACE_Node<T> *current_ {};
 
   /// Pointer to the queue we're iterating over.
   ACE_Unbounded_Queue<T> const &queue_;
@@ -270,13 +270,13 @@ protected:
   void copy_nodes (ACE_Unbounded_Queue<T> const &);
 
   /// Pointer to the dummy node in the circular linked Queue.
-  ACE_Node<T> *head_;
+  ACE_Node<T> *head_ {};
 
   /// Current size of the queue.
   size_t cur_size_;
 
   /// Allocation Strategy of the queue.
-  ACE_Allocator *allocator_;
+  ACE_Allocator *allocator_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

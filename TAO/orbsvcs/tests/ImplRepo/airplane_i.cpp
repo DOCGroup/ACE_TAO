@@ -78,5 +78,5 @@ Airplane_i::get_plane ()
       return CORBA::string_dup ("Tumbler, page 138");
     }
 
-  return 0;
+  return nullptr;
 }

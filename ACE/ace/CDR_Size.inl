@@ -121,25 +121,25 @@ ACE_SizeCDR::write_fixed (ACE_CDR::Fixed const &x)
 ACE_INLINE ACE_CDR::Boolean
 ACE_SizeCDR::write_string (ACE_CDR::Char const *x)
 {
-  if (x != 0)
+  if (x != nullptr)
     {
       ACE_CDR::ULong const len =
         static_cast<ACE_CDR::ULong> (std::strlen (x));
       return this->write_string (len, x);
     }
-  return this->write_string (0, 0);
+  return this->write_string (0, nullptr);
 }
 
 ACE_INLINE ACE_CDR::Boolean
 ACE_SizeCDR::write_wstring (ACE_CDR::WChar const *x)
 {
-  if (x != 0)
+  if (x != nullptr)
     {
       ACE_CDR::ULong len =
         static_cast<ACE_CDR::ULong> (ACE_OS::strlen (x));
       return this->write_wstring (len, x);
     }
-  return this->write_wstring (0, 0);
+  return this->write_wstring (0, nullptr);
 }
 
 ACE_INLINE ACE_CDR::Boolean
@@ -148,7 +148,7 @@ ACE_SizeCDR::write_string (std::string const &x)
   ACE_CDR::ULong len =
     static_cast<ACE_CDR::ULong> (x.size ());
   return this->write_string (len,
-                             x.empty () ? 0 : x.c_str ());
+                             x.empty () ? nullptr : x.c_str ());
 }
 
 #if !defined (ACE_LACKS_STD_STRING_VIEW)
@@ -158,7 +158,7 @@ ACE_SizeCDR::write_string_view (std::string_view const &x)
   ACE_CDR::ULong len =
     static_cast<ACE_CDR::ULong> (x.size ());
   return this->write_string (len,
-                             x.empty () ? 0 : x.data ());
+                             x.empty () ? nullptr : x.data ());
 }
 #endif
 
@@ -169,7 +169,7 @@ ACE_SizeCDR::write_wstring (std::wstring const &x)
   ACE_CDR::ULong len =
     static_cast<ACE_CDR::ULong> (x.size ());
   return this->write_wstring (len,
-                              x.empty () ? 0 : x.c_str ());
+                              x.empty () ? nullptr : x.c_str ());
 }
 #endif
 
@@ -456,7 +456,7 @@ operator<< (ACE_SizeCDR &ss, ACE_OutputCDR::from_string x)
 {
   ACE_CDR::ULong len = 0;
 
-  if (x.val_ != 0)
+  if (x.val_ != nullptr)
     {
       len = static_cast<ACE_CDR::ULong> (std::strlen (x.val_));
     }
@@ -470,7 +470,7 @@ operator<< (ACE_SizeCDR &ss, ACE_OutputCDR::from_wstring x)
 {
   ACE_CDR::ULong len = 0;
 
-  if (x.val_ != 0)
+  if (x.val_ != nullptr)
     {
         len = static_cast<ACE_CDR::ULong> (ACE_OS::strlen (x.val_));
     }

@@ -150,7 +150,7 @@ ACE_QtReactor::read_event (ACE_QT_HANDLE_TYPE p_handle)
 
 #ifdef ACE_QTREACTOR_CLEAR_PENDING_EVENTS
   // disable socket notifier to clear pending events
-  QSocketNotifier *qsock_notifier = nullptr;
+  QSocketNotifier *qsock_notifier {};
   if ( ( this->read_notifier_.find( handle,
              qsock_notifier) != -1) )
     qsock_notifier->setEnabled( false );
@@ -185,7 +185,7 @@ ACE_QtReactor::write_event (ACE_QT_HANDLE_TYPE p_handle)
 
 #ifdef ACE_QTREACTOR_CLEAR_PENDING_EVENTS
   // disable socket notifier to clear pending events
-  QSocketNotifier *qsock_notifier = nullptr;
+  QSocketNotifier *qsock_notifier {};
   if ( ( this->write_notifier_.find( handle, qsock_notifier) != -1) )
     qsock_notifier->setEnabled( false );
 #endif /* ACE_QTREACTOR_CLEAR_PENDING_EVENTS  */
@@ -219,7 +219,7 @@ ACE_QtReactor::exception_event (ACE_QT_HANDLE_TYPE p_handle)
 
 #ifdef ACE_QTREACTOR_CLEAR_PENDING_EVENTS
   // disable socket notifier to clear pending events
-  QSocketNotifier *qsock_notifier = nullptr;
+  QSocketNotifier *qsock_notifier {};
   if ( ( this->exception_notifier_.find( handle, qsock_notifier) != -1) )
     qsock_notifier->setEnabled( false );
 #endif /* ACE_QTREACTOR_CLEAR_PENDING_EVENTS  */
@@ -244,13 +244,13 @@ ACE_QtReactor::set_enable_flag_by_mask (int flag_value,
                                         ACE_HANDLE handle,
                                         ACE_Reactor_Mask mask)
 {
-  QSocketNotifier *qs_not;
+  QSocketNotifier *qs_not {};
 
   if (ACE_BIT_ENABLED(mask, ACE_Event_Handler::READ_MASK) ||
       ACE_BIT_ENABLED( mask, ACE_Event_Handler::ACCEPT_MASK))
     {
       // Find the current notifier
-      qs_not = 0;
+      qs_not = nullptr;
       if ((this->read_notifier_.find (handle, qs_not) == -1))
         return -1;
 
@@ -261,7 +261,7 @@ ACE_QtReactor::set_enable_flag_by_mask (int flag_value,
       ACE_BIT_ENABLED( mask, ACE_Event_Handler::ACCEPT_MASK) ||
       ACE_BIT_ENABLED( mask, ACE_Event_Handler::CONNECT_MASK))
     {
-      qs_not = 0;
+      qs_not = nullptr;
       if ((this->write_notifier_.find (handle, qs_not) == -1))
         return -1;
 
@@ -271,7 +271,7 @@ ACE_QtReactor::set_enable_flag_by_mask (int flag_value,
   if (ACE_BIT_ENABLED( mask,
                        ACE_Event_Handler::EXCEPT_MASK))
     {
-      qs_not = 0;
+      qs_not = nullptr;
       if ((this->exception_notifier_.find (handle, qs_not) == -1))
         return -1;
 
@@ -337,7 +337,7 @@ ACE_QtReactor::bit_ops (ACE_HANDLE handle,
 void
 ACE_QtReactor::create_notifiers_for_handle (ACE_HANDLE handle)
 {
-    QSocketNotifier *qsock_notifier = nullptr;
+    QSocketNotifier *qsock_notifier {};
 
     // if there is already a read socket notifier for this handle, do nothing
     // otherwise create read notifier
@@ -362,7 +362,7 @@ ACE_QtReactor::create_notifiers_for_handle (ACE_HANDLE handle)
         qsock_notifier->setEnabled (0);
     }
 
-    qsock_notifier = 0;
+    qsock_notifier = nullptr;
 
 
     // if there is already a write socket notifier for this handle, do nothing
@@ -420,7 +420,7 @@ ACE_QtReactor::create_notifiers_for_handle (ACE_HANDLE handle)
 void
 ACE_QtReactor::destroy_notifiers_for_handle (ACE_HANDLE handle)
 {
-  QSocketNotifier *qsock_notifier = nullptr;
+  QSocketNotifier *qsock_notifier {};
 
   // Looks for the handle in the maps and removes them.
 
@@ -510,14 +510,14 @@ ACE_QtReactor::remove_handler_i (ACE_Handle_Set const &handles,
 void
 ACE_QtReactor::reset_timeout ()
 {
-  if (this->qtime_ != 0)
+  if (this->qtime_ != nullptr)
     {
       delete this->qtime_;
-      this->qtime_ = 0;
+      this->qtime_ = nullptr;
     }
 
   ACE_Time_Value *max_wait_time =
-    this->timer_queue_->calculate_timeout (0) ;
+    this->timer_queue_->calculate_timeout (nullptr) ;
 
   if (max_wait_time)
   {

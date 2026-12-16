@@ -202,10 +202,10 @@ private:
   const int usecs_;
 
   /// The bounded packet relay.
-  Bounded_Packet_Relay *relay_;
+  Bounded_Packet_Relay *relay_ {};
 
   /// The timer queue implementation.
-  Thread_Timer_Queue *queue_;
+  Thread_Timer_Queue *queue_ {};
 
   /// The thread timer queue test driver.
   Thread_Bounded_Packet_Relay_Driver &driver_;

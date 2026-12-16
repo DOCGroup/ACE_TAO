@@ -7,7 +7,7 @@ int
 TAO_FlowSpec_Entry::set_direction (char const *direction)
 {
   this->direction_str_ = direction;
-  if (direction == 0)
+  if (direction == nullptr)
     {
       this->direction_ = TAO_AV_INVALID;
       return -1;

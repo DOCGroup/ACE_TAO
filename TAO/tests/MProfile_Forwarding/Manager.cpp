@@ -205,11 +205,11 @@ Manager::make_iors_register ()
   CORBA::Object_var merged_set1 =
     iorm->merge_iors (iors);
 
-  if (object_secondary.in () == 0)
+  if (object_secondary.in () == nullptr)
     ACE_DEBUG ((LM_DEBUG,
                 " There is a problem 1 "));
 
-  if (object_tertiary.in () == 0)
+  if (object_tertiary.in () == nullptr)
     ACE_DEBUG ((LM_DEBUG,
                 " There is a problem\n"));
 

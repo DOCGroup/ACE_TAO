@@ -75,7 +75,7 @@ static void TestInteger32()
    SnmpInt32 i7(ui);
    ACE_ASSERT(i7 == static_cast<long> (ui));
    SnmpInt32 *i8 = new SnmpInt32(i5);
-   ACE_ASSERT(i8 != 0);
+   ACE_ASSERT(i8 != nullptr);
    delete i8;
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) i1(\"\") [%u]\n",
@@ -139,7 +139,7 @@ static void TestUnsignedInteger32()
    SnmpUInt32 u7(ui);
    ACE_ASSERT(u7 == ui);
    SnmpUInt32 *u8 = new SnmpUInt32(u5);
-   ACE_ASSERT(u8 != 0);
+   ACE_ASSERT(u8 != nullptr);
    delete u8;
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) u1(\"\") [%u]\n",

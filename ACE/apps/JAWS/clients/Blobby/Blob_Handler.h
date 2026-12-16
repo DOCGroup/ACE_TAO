@@ -48,7 +48,7 @@ public:
   int byte_count ();
 
   /// Activate this instance of the <ACE_Blob_Handler>
-  int open (void * = 0) override;
+  int open (void * = nullptr) override;
 
   /// Close down the Blob
   int close (u_long flags = 0) override;
@@ -59,7 +59,7 @@ protected:
   virtual int send_request ();
   virtual int receive_reply ();
 
-  ACE_Message_Block *mb_;
+  ACE_Message_Block *mb_ {};
   size_t length_;
   size_t offset_;
   ACE_TCHAR *filename_;

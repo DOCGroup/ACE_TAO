@@ -115,7 +115,7 @@ DynAnyAnalyzer::get_correct_base_type (
       ACE_DEBUG ((LM_DEBUG,
         ACE_TEXT ("TAO_DynValue_i::get_correct_base_type () ")
         ACE_TEXT ("BaseTypesList_t is not initialised\n")));
-      return 0;
+      return nullptr;
     }
 
   while (base_types[--currentBase]->member_count () <= index)
@@ -126,7 +126,7 @@ DynAnyAnalyzer::get_correct_base_type (
           ACE_DEBUG ((LM_DEBUG,
             ACE_TEXT ("TAO_DynValue_i::get_correct_base_type () ")
             ACE_TEXT ("BaseTypesList_t is not large enough\n")));
-          return 0;
+          return nullptr;
         }
     }
 

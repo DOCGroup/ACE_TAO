@@ -39,7 +39,7 @@ public:
 protected:
   //  FTP_Client_Flow_Handler *handler_;
   int count_;
-  TAO_AV_Protocol_Object *protocol_object_;
+  TAO_AV_Protocol_Object *protocol_object_ {};
 };
 
 using ENDPOINT_STRATEGY = TAO_AV_Endpoint_Reactive_Strategy_A<TAO_StreamEndPoint_A, TAO_VDev, AV_Null_MediaCtrl>;

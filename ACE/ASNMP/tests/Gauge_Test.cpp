@@ -76,7 +76,7 @@ TestGuage ()
    Gauge32 g7(ui);
    ACE_ASSERT(g7 == ui);
    Gauge32 *g8 = new Gauge32(g5);
-   ACE_ASSERT(g8 != 0);
+   ACE_ASSERT(g8 != nullptr);
    delete g8;
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) g1(\"\") [%u]\n",

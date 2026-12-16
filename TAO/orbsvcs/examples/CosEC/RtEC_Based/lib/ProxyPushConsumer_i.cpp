@@ -137,7 +137,7 @@ TAO_CosEC_ProxyPushConsumer_i::connect_push_supplier (CosEventComm::PushSupplier
   if (this->connected ())
     throw CosEventChannelAdmin::AlreadyConnected ();
 
-  TAO_CosEC_PushSupplierWrapper *wrapper;
+  TAO_CosEC_PushSupplierWrapper *wrapper {};
 
   ACE_NEW_THROW_EX (wrapper,
                     TAO_CosEC_PushSupplierWrapper (push_supplier),

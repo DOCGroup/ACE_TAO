@@ -124,7 +124,7 @@ public:
    * hands.
    */
   int acquire (int notify = 0,
-               void (*sleep_hook)(void *) = 0,
+               void (*sleep_hook)(void *) = nullptr,
                ACE_Synch_Options &options =
                ACE_Synch_Options::defaults) override;
 
@@ -132,16 +132,16 @@ public:
   /// parameters are passed to <token>::acquire.
   virtual int acquire (ACE_TCHAR const *token_name,
                        int notify = 0,
-                       void (*sleep_hook)(void *) = 0,
+                       void (*sleep_hook)(void *) = nullptr,
                        ACE_Synch_Options &options =
                        ACE_Synch_Options::defaults);
 
   /// Try to acquire all tokens in collection.
-  int tryacquire (void (*sleep_hook)(void *) = 0) override;
+  int tryacquire (void (*sleep_hook)(void *) = nullptr) override;
 
   /// Try to acquire @a token_name.
   virtual int tryacquire (ACE_TCHAR const *token_name,
-                          void (*sleep_hook)(void *) = 0);
+                          void (*sleep_hook)(void *) = nullptr);
 
   /**
    * Renews "atomically" all resources in the collection.  This is

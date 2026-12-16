@@ -43,7 +43,7 @@ private:
 
   /// Pointer to the Task state. Stores the state
   /// common to the multiple client threads
-  Task_State *ts_;
+  Task_State *ts_ {};
 };
 
 #endif /* !defined (UTIL_THREAD_H) */

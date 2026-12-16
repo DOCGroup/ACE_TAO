@@ -24,7 +24,7 @@ public:
 
   ~Peer_Handler () override;
 
-  int open (void * = 0) override;
+  int open (void * = nullptr) override;
   // Activate the handler when connection is established.
 
   // = Demultiplexing hooks.

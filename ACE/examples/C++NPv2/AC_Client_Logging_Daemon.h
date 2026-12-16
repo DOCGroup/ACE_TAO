@@ -21,10 +21,10 @@ public:
   int open (void *) override; // Initialization hook method.
 
   // Entry point into the <AC_Output_Handler>.
-  int put (ACE_Message_Block *, ACE_Time_Value * = 0) override;
+  int put (ACE_Message_Block *, ACE_Time_Value * = nullptr) override;
 
 protected:
-  AC_CLD_Connector *connector_;
+  AC_CLD_Connector *connector_ {};
 
   // Handle disconnects from the logging server.
   int handle_input (ACE_HANDLE handle) override;
@@ -39,7 +39,7 @@ protected:
 class AC_Input_Handler
   : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH> {
 public:
-  AC_Input_Handler (AC_Output_Handler *handler = 0)
+  AC_Input_Handler (AC_Output_Handler *handler = nullptr)
     : output_handler_ (handler) {}
   int open (void *) override; // Initialization hook method.
   int close (u_long = 0) override; // Shutdown hook method.

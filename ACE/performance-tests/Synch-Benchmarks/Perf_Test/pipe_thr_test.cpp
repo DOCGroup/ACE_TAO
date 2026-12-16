@@ -31,7 +31,7 @@ Pipe_Thr_Test::reader (Pipe_Thr_Test *t)
   while (ACE_OS::read (handle, to, length) > 0)
     performance_test_options.thr_work_count[ni]++;
 
-  return 0;
+  return nullptr;
 }
 
 int

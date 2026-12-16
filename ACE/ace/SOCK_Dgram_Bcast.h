@@ -113,7 +113,7 @@ private:
   int mk_broadcast (ACE_TCHAR const *host_name);
 
   /// Points to the head of the list of broadcast interfaces.
-  ACE_Bcast_Node *if_list_;
+  ACE_Bcast_Node *if_list_ {};
 
   /// Do not allow this function to percolate up to this interface...
   int get_remote_addr (ACE_Addr &) const;

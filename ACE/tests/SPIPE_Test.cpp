@@ -181,9 +181,9 @@ run_main (int, ACE_TCHAR *[])
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n%a"), ACE_TEXT ("fork failed")));
       ACE_OS::exit (-1);
     case 0:
-      client (0);
+      client (nullptr);
     default:
-      server (0);
+      server (nullptr);
     }
 #elif defined (ACE_HAS_THREADS)
   if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (client),

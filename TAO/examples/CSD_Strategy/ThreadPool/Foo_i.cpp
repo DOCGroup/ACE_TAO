@@ -89,7 +89,7 @@ Foo_i::done()
                  this->count_op4_,
                  this->count_op5_));
 
-      if (TheOrbShutdownTask::instance()->open(0) != 0)
+      if (TheOrbShutdownTask::instance()->open(nullptr) != 0)
         {
           ACE_ERROR((LM_ERROR, "(%P|%t)Foo_i::done: failed to create orb "\
             "shutdown thread.\n"));

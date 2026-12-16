@@ -46,7 +46,7 @@ int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
   PortableServer::POA_var oa_ptr;
-  Alt_Mapping_i *svnt = 0;
+  Alt_Mapping_i *svnt {};
 
   try
     {

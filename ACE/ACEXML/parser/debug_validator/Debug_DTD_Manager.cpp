@@ -20,7 +20,7 @@ ACEXML_Debug_DTD_Manager::insertElement_Definition (ACEXML_Element_Def_Builder *
 {
   ACEXML_Element_Def_Builder::VAR ptr (def);
 
-  if (def != 0)
+  if (def != nullptr)
     {
       ptr->dump ();
       return 0;
@@ -35,7 +35,7 @@ ACEXML_Debug_DTD_Manager::getAttribute_Def_Builder ()
   ACEXML_Attributes_Def_Builder *tmp;
   ACE_NEW_RETURN (tmp,
                   ACEXML_Debug_Attributes_Builder (),
-                  0);
+                  nullptr);
   return tmp;
 }
 
@@ -43,7 +43,7 @@ int
 ACEXML_Debug_DTD_Manager::insertAttributes_Definition (ACEXML_Attributes_Def_Builder *def)
 {
   ACEXML_Attributes_Def_Builder::VAR ptr (def);
-  if (def != 0)
+  if (def != nullptr)
     {
       ptr->dump ();
       return 0;

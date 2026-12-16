@@ -8,7 +8,7 @@ TAO::ObjectKey_Table::bind (TAO::ObjectKey const &key,
                             TAO::Refcounted_ObjectKey *&key_new)
 
 {
-  key_new = 0;
+  key_new = nullptr;
 
   int retval = 0;
 

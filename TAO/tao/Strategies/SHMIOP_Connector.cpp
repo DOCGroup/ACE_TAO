@@ -21,7 +21,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 TAO_SHMIOP_Connector::TAO_SHMIOP_Connector ()
   : TAO_Connector (TAO_TAG_SHMEM_PROFILE),
     connect_strategy_ (),
-    base_connector_ (0)
+    base_connector_ (nullptr)
 {
 }
 
@@ -38,7 +38,7 @@ TAO_SHMIOP_Connector::open (TAO_ORB_Core *orb_core)
                   -1);
 
   // Our connect creation strategy
-  TAO_SHMIOP_CONNECT_CREATION_STRATEGY *connect_creation_strategy = nullptr;
+  TAO_SHMIOP_CONNECT_CREATION_STRATEGY *connect_creation_strategy {};
 
   ACE_NEW_RETURN (connect_creation_strategy,
                   TAO_SHMIOP_CONNECT_CREATION_STRATEGY
@@ -47,7 +47,7 @@ TAO_SHMIOP_Connector::open (TAO_ORB_Core *orb_core)
                   -1);
 
   /// Our activation strategy
-  TAO_SHMIOP_CONNECT_CONCURRENCY_STRATEGY *concurrency_strategy = nullptr;
+  TAO_SHMIOP_CONNECT_CONCURRENCY_STRATEGY *concurrency_strategy {};
 
   ACE_NEW_RETURN (concurrency_strategy,
                   TAO_SHMIOP_CONNECT_CONCURRENCY_STRATEGY (orb_core),
@@ -131,7 +131,7 @@ TAO_SHMIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *,
     this->remote_endpoint (desc.endpoint ());
 
   if (shmiop_endpoint == nullptr)
-    return 0;
+    return nullptr;
 
   ACE_INET_Addr const &remote_address =
     shmiop_endpoint->object_addr ();
@@ -149,7 +149,7 @@ TAO_SHMIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *,
   this->active_connect_strategy_->synch_options (timeout,
                                                  synch_options);
 
-  TAO_SHMIOP_Connection_Handler *svc_handler = nullptr;
+  TAO_SHMIOP_Connection_Handler *svc_handler {};
 
   // Connect.
   int result = this->base_connector_.connect (svc_handler,
@@ -173,7 +173,7 @@ TAO_SHMIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *,
                       ACE_TEXT ("errno")));
         }
 
-      return 0;
+      return nullptr;
     }
 
   TAO_Leader_Follower &leader_follower = this->orb_core ()->leader_follower ();
@@ -219,14 +219,14 @@ TAO_SHMIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *,
                       ACE_TEXT("could not add the new connection to cache\n")));
         }
 
-      return 0;
+      return nullptr;
     }
 
   if (svc_handler->error_detected (leader_follower))
     {
       svc_handler->cancel_pending_connection ();
       transport->purge_entry();
-      return 0;
+      return nullptr;
     }
 
   if (transport->is_connected () &&
@@ -247,7 +247,7 @@ TAO_SHMIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *,
                     "could not register the transport in the reactor.\n",
                     transport->id ()));
 
-      return 0;
+      return nullptr;
     }
 
   svc_handler_auto_ptr.release ();
@@ -257,10 +257,10 @@ TAO_SHMIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *,
 TAO_Profile *
 TAO_SHMIOP_Connector::create_profile (TAO_InputCDR& cdr)
 {
-  TAO_Profile *pfile = nullptr;
+  TAO_Profile *pfile {};
   ACE_NEW_RETURN (pfile,
                   TAO_SHMIOP_Profile (this->orb_core ()),
-                  0);
+                  nullptr);
 
   int r = pfile->decode (cdr);
   if (r == -1)
@@ -280,7 +280,7 @@ TAO_SHMIOP_Connector::make_profile ()
   // or:
   //    port/object_key
 
-  TAO_Profile *profile = nullptr;
+  TAO_Profile *profile {};
   ACE_NEW_THROW_EX (profile,
                     TAO_SHMIOP_Profile (this->orb_core ()),
                     CORBA::NO_MEMORY (
@@ -330,12 +330,12 @@ TAO_SHMIOP_Endpoint *
 TAO_SHMIOP_Connector::remote_endpoint (TAO_Endpoint *endpoint)
 {
   if (endpoint->tag () != TAO_TAG_SHMEM_PROFILE)
-    return 0;
+    return nullptr;
 
   TAO_SHMIOP_Endpoint *shmiop_endpoint =
     dynamic_cast <TAO_SHMIOP_Endpoint *>(endpoint);
   if (shmiop_endpoint == nullptr)
-    return 0;
+    return nullptr;
 
   return shmiop_endpoint;
 }

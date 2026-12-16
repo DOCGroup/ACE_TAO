@@ -50,7 +50,7 @@ ACEXML_HttpCharStream::open (ACEXML_Char const *url)
   }
 
   ACE_NEW_RETURN (this->connector_,
-                  Connector (0, ACE_NONBLOCK),
+                  Connector (nullptr, ACE_NONBLOCK),
                   -1);
 
   if (this->stream_->open (this->connector_, *this->url_addr_) == -1) {
@@ -110,7 +110,7 @@ ACEXML_HttpCharStream::open (ACEXML_Char const *url)
 int
 ACEXML_HttpCharStream::get_url (size_t& len)
 {
-  if (this->stream_ == 0)
+  if (this->stream_ == nullptr)
     {
       return -1;
     }
@@ -118,14 +118,14 @@ ACEXML_HttpCharStream::get_url (size_t& len)
   int header_state = HDST_LINE1_PROTOCOL;
   int status = 0;
   size_t b = 0;
-  char const * buf = 0;
+  char const * buf {};
   size_t buflen = BUFSIZ;
 
   for (;;)
     {
       buf = this->stream_->recv (buflen);
 
-      if (buf == 0)
+      if (buf == nullptr)
         {
           if (buflen == 0)
             {
@@ -243,7 +243,7 @@ ACEXML_HttpCharStream::get_url (size_t& len)
 
   // Get all of the data. Since this is backed by file store, we won't lose
   // any of the data.
-  while ((buf = this->stream_->recv (buflen)) != 0)
+  while ((buf = this->stream_->recv (buflen)) != nullptr)
     ;
 
   // Length of data in the URL.
@@ -301,7 +301,7 @@ ACEXML_HttpCharStream::send_request ()
 int
 ACEXML_HttpCharStream::available ()
 {
-  if (this->stream_ == 0)
+  if (this->stream_ == nullptr)
     return -1;
   return static_cast<int> (this->stream_->available());
 }
@@ -333,7 +333,7 @@ ACEXML_HttpCharStream::close ()
 int
 ACEXML_HttpCharStream::determine_encoding ()
 {
-  if (this->stream_ == 0)
+  if (this->stream_ == nullptr)
     return -1;
 
   char input[] = {0, 0, 0, 0};
@@ -377,7 +377,7 @@ ACEXML_HttpCharStream::determine_encoding ()
 void
 ACEXML_HttpCharStream::rewind ()
 {
-  if (this->stream_ == 0)
+  if (this->stream_ == nullptr)
     return;
   this->stream_->rewind();
 
@@ -403,11 +403,11 @@ int
 ACEXML_HttpCharStream::read (ACEXML_Char *str,
                              size_t len)
 {
-  if (this->stream_ == 0)
+  if (this->stream_ == nullptr)
     return -1;
   len = len * sizeof (ACEXML_Char);
   char const* temp = this->stream_->recv (len);
-  if (temp == 0)
+  if (temp == nullptr)
     return -1;
   ACE_OS::strncpy (str, ACE_TEXT_CHAR_TO_TCHAR (temp), len);
   return static_cast<int> (len);
@@ -416,7 +416,7 @@ ACEXML_HttpCharStream::read (ACEXML_Char *str,
 int
 ACEXML_HttpCharStream::get (ACEXML_Char& ch)
 {
-  if (this->stream_ == 0)
+  if (this->stream_ == nullptr)
     return -1;
 #if defined (ACE_USES_WCHAR)
   return this->get_i (ch);
@@ -429,7 +429,7 @@ ACEXML_HttpCharStream::get (ACEXML_Char& ch)
 int
 ACEXML_HttpCharStream::peek ()
 {
-  if (this->stream_ == 0)
+  if (this->stream_ == nullptr)
     return -1;
 
 #if defined (ACE_USES_WCHAR)

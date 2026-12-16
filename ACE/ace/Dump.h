@@ -131,7 +131,7 @@ private:
   struct Tuple
   {
     /// Pointer to the object that is registered.
-    void const *this_;
+    void const *this_ {};
 
     /// Smart pointer to the ACE_Dumpable object associated with this_.
     /// This uses an ACE_Dumpable_Ptr, instead of a bare pointer, to

@@ -148,13 +148,13 @@ private:
 
   /// Hash map where we keep entries for all Persistent Naming
   /// Contexts.
-  CONTEXT_INDEX *index_;
+  CONTEXT_INDEX *index_ {};
 
   /// Name of the memory-mapped file used by <allocator_>.
-  ACE_TCHAR const *index_file_;
+  ACE_TCHAR const *index_file_ {};
 
   /// Base address for the memory-mapped file.
-  void *base_address_;
+  void *base_address_ {};
 
   /// ORB. We use it for several object_to_string conversions, and
   /// keep it around for Persistent Naming Contexts' use.

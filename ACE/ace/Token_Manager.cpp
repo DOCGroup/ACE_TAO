@@ -43,22 +43,22 @@ ACE_Token_Manager::instance ()
 
   // This first check is to avoid acquiring the mutex in the common
   // case.  Double-Check pattern rules.
-  if (token_manager_ == 0)
+  if (token_manager_ == nullptr)
     {
 #if defined (ACE_MT_SAFE) && (ACE_MT_SAFE != 0)
       ACE_TOKEN_CONST::MUTEX *lock =
         ACE_Managed_Object<ACE_TOKEN_CONST::MUTEX>::get_preallocated_object
           (ACE_Object_Manager::ACE_TOKEN_MANAGER_CREATION_LOCK);
-      ACE_GUARD_RETURN (ACE_TOKEN_CONST::MUTEX, ace_mon, *lock, 0);
+      ACE_GUARD_RETURN (ACE_TOKEN_CONST::MUTEX, ace_mon, *lock, nullptr);
 #endif /* ACE_MT_SAFE */
 
-      if (token_manager_ == 0)
+      if (token_manager_ == nullptr)
         {
           ACE_NEW_RETURN (token_manager_,
                           ACE_Token_Manager,
-                          0);
+                          nullptr);
           // Register for destruction with ACE_Object_Manager.
-          ACE_Object_Manager::at_exit (token_manager_, 0, typeid (token_manager_).name ());
+          ACE_Object_Manager::at_exit (token_manager_, nullptr, typeid (token_manager_).name ());
         }
     }
 
@@ -88,11 +88,11 @@ ACE_Token_Manager::get_token (ACE_Token_Proxy *proxy,
       if (collection_.bind (name, proxy->token_) == -1)
         {
           delete proxy->token_;
-          proxy->token_ = 0;
+          proxy->token_ = nullptr;
         }
     }
 
-  if (proxy->token_ != 0)
+  if (proxy->token_ != nullptr)
     proxy->token_->inc_reference ();
 
   // The caller must check proxy->token_ because creation or insertion may fail.
@@ -163,11 +163,11 @@ ACE_Token_Manager::check_deadlock (ACE_Tokens *token, ACE_Token_Proxy *proxy)
       // Recurse on each owner.
       while (!owners.is_empty ())
         {
-          ACE_TPQ_Entry *e;
+          ACE_TPQ_Entry *e {};
           owners.pop (e);
           // If the owner is waiting on another token, recurse.
           ACE_Tokens *twf = this->token_waiting_for (e->client_id ());
-          if ((twf != 0) &&
+          if ((twf != nullptr) &&
               (this->check_deadlock (twf, proxy) == 1))
             {
               if (debug_)
@@ -201,7 +201,7 @@ ACE_Token_Manager::token_waiting_for (ACE_TCHAR const *client_id)
     }
 
   // nothing was found, return NULL.
-  return 0;
+  return nullptr;
 }
 
 // Notify the token manager that a token is has been released.  If
@@ -221,7 +221,7 @@ ACE_Token_Manager::release_token (ACE_Tokens *&token)
       // our collection.  First, let's get it from the collection.
       TOKEN_NAME token_name (token->name ());
 
-      ACE_Tokens *temp;
+      ACE_Tokens *temp {};
 
       if (collection_.unbind (token_name, temp) == -1)
         // we did not find one in the collection
@@ -241,7 +241,7 @@ ACE_Token_Manager::release_token (ACE_Tokens *&token)
           // we set their token to zero.  if the calling proxy is
           // still going to be used, it had better check it's token
           // value before calling a method on it!
-          token = 0;
+          token = nullptr;
         }
     }
   // else

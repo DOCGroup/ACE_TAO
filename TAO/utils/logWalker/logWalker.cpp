@@ -26,7 +26,7 @@ void
 parse_filename (Session &session, char * buffer)
 {
   Log log(session);
-  if (ACE_OS::strchr(buffer,'=') == 0)
+  if (ACE_OS::strchr(buffer,'=') == nullptr)
     {
       log.process_file (ACE_TEXT_CHAR_TO_TCHAR(buffer));
     }

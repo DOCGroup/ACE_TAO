@@ -155,7 +155,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
           CORBA::ORB_ptr orb = client.orb ();
 
-          sig_i* sig_impl;
+          sig_i* sig_impl {};
           ACE_NEW_RETURN (sig_impl, sig_i (orb), 1);
           PortableServer::ServantBase_var owner_transfer(sig_impl);
 

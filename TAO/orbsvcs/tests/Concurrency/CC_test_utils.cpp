@@ -50,7 +50,7 @@ CC_TestUtils::create_lock_set ()
   catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("CC_Client::create_lock_set");
-      return 0;
+      return nullptr;
     }
   return lock_set;
 }

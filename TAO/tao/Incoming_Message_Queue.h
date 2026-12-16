@@ -69,7 +69,7 @@ private:
     the list.  The earliest addition can be easily accessed via
     \a last_message_added_->next_.
    */
-  TAO_Queued_Data *last_added_;
+  TAO_Queued_Data *last_added_ {};
 
   /// The size of the queue
   CORBA::ULong size_;

@@ -5,8 +5,8 @@
 
 #include "tao/ORBInitializer_Registry.h"
 
-ACE_TCHAR const *ior1 = 0;
-ACE_TCHAR const *ior2 = 0;
+ACE_TCHAR const *ior1 {};
+ACE_TCHAR const *ior2 {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -24,9 +24,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
       {
       case 'k':
 
-        if (ior1 == 0)
+        if (ior1 == nullptr)
           ior1 = get_opts.opt_arg ();
-        else if (ior2 == 0)
+        else if (ior2 == nullptr)
           ior2 = get_opts.opt_arg ();
 
         break;

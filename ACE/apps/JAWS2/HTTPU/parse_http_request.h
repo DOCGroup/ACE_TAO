@@ -12,7 +12,7 @@
 class HTTPU_Export Parse_HTTP_Request : public HTTP_HCodes
 {
 public:
-  Parse_HTTP_Request (char const *request = 0);
+  Parse_HTTP_Request (char const *request = nullptr);
   ~Parse_HTTP_Request ();
 
   void init (char const *request);

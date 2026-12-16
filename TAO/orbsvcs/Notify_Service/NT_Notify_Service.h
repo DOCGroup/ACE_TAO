@@ -60,8 +60,8 @@ private:
   int argc_save_;
 
   /// Argument list.
-  ACE_TCHAR **argv_;
-  ACE_TCHAR **argv_save_;
+  ACE_TCHAR **argv_ {};
+  ACE_TCHAR **argv_save_ {};
 
   friend class ACE_Singleton<TAO_NT_Notify_Service, MUTEX>;
 };

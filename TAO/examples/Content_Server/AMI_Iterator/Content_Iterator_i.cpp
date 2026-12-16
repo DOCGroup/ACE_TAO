@@ -62,7 +62,7 @@ Content_Iterator_i::next_chunk (CORBA::ULongLong offset,
   CORBA::Octet *buf =
     Web_Server::Chunk_Type::allocbuf (BUFSIZ);
 
-  if (buf == 0)
+  if (buf == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("Could not allocate chunk buffer\n")),
@@ -127,7 +127,7 @@ Content_Iterator_i::init ()
 
   if (connector.connect (this->file_io_,
                          this->file_,
-                         0,
+                         nullptr,
                          ACE_Addr::sap_any,
                          0,
                          O_RDONLY) == -1)

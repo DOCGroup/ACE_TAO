@@ -105,7 +105,7 @@ template <class EXT_ID, class INT_ID, class HASH_KEY, class COMPARE_KEYS, class 
 ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::create_buckets (size_t size)
 {
   size_t bytes = size * sizeof (ACE_Hash_Map_Entry<EXT_ID, INT_ID>);
-  void *ptr = nullptr;
+  void *ptr {};
 
   ACE_ALLOCATOR_RETURN (ptr,
                         this->table_allocator_->malloc (bytes),
@@ -160,7 +160,7 @@ ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::close
 {
   // Protect against "double-deletion" in case the destructor also
   // gets called.
-  if (this->table_ != 0)
+  if (this->table_ != nullptr)
     {
       // Remove all the entries.
       this->unbind_all_i ();
@@ -227,7 +227,7 @@ ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::bind_
   size_t loc = 0;
   if (this->shared_find (ext_id, entry, loc) == -1)
     {
-      void *ptr = nullptr;
+      void *ptr {};
       // Not found.
       ACE_ALLOCATOR_RETURN (ptr,
                             this->entry_allocator_->malloc (sizeof (ACE_Hash_Map_Entry<EXT_ID, INT_ID>)),
@@ -255,7 +255,7 @@ ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::trybi
   if (this->shared_find (ext_id, entry, loc) == -1)
     {
       // Not found.
-      void *ptr = nullptr;
+      void *ptr {};
       ACE_ALLOCATOR_RETURN (ptr,
                             this->entry_allocator_->malloc (sizeof (ACE_Hash_Map_Entry<EXT_ID, INT_ID>)),
                             -1);
@@ -277,7 +277,7 @@ template <class EXT_ID, class INT_ID, class HASH_KEY, class COMPARE_KEYS, class 
 ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::unbind_i (EXT_ID const &ext_id,
                                                                                      INT_ID &int_id)
 {
-  ACE_Hash_Map_Entry<EXT_ID, INT_ID> *temp = nullptr;
+  ACE_Hash_Map_Entry<EXT_ID, INT_ID> *temp {};
 
   size_t loc = 0;
   if (this->shared_find (ext_id, temp, loc) == -1)
@@ -405,7 +405,7 @@ ACE_Hash_Map_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>:
 {
   ACE_TRACE ("ACE_Hash_Map_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::forward_i");
 
-  if (this->map_man_->table_ == 0)
+  if (this->map_man_->table_ == nullptr)
     return -1;
   // Handle initial case specially.
   else if (this->index_ == -1)
@@ -435,7 +435,7 @@ ACE_Hash_Map_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>:
 {
   ACE_TRACE ("ACE_Hash_Map_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::reverse_i");
 
-  if (this->map_man_->table_ == 0)
+  if (this->map_man_->table_ == nullptr)
     return -1;
   else if (this->index_ == static_cast<ssize_t> (this->map_man_->total_size_))
     {
@@ -475,7 +475,7 @@ ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_
 {
   ACE_TRACE ("ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::forward_i");
 
-  if (this->map_man_->table_ == 0)
+  if (this->map_man_->table_ == nullptr)
     return -1;
   // Handle initial case specially.
   else if (this->index_ == -1)
@@ -505,7 +505,7 @@ ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_
 {
   ACE_TRACE ("ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::reverse_i");
 
-  if (this->map_man_->table_ == 0)
+  if (this->map_man_->table_ == nullptr)
     return -1;
   else if (this->index_ == (ssize_t) this->map_man_->total_size_)
     {

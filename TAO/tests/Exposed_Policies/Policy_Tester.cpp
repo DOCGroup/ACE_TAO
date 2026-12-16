@@ -48,7 +48,7 @@ Policy_Tester::init (int argc,
 
   while (arg_shifter.is_anything_left ())
     {
-      ACE_TCHAR const *arg = 0;
+      ACE_TCHAR const *arg {};
       // IOR File Name Option.
       if (0 != (arg = arg_shifter.get_the_parameter (ACE_TEXT("-POAConfigFile"))))
         {

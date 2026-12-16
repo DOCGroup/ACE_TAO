@@ -99,7 +99,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           break;
       }
 
-      Basic *basic_servant;
+      Basic *basic_servant {};
 
       ACE_NEW_RETURN (basic_servant,
                       Basic (lb_server.object_group (),
@@ -118,7 +118,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       if (server_id == 2)
         {
-          Basic *direct_basic_servant = 0;
+          Basic *direct_basic_servant {};
 
           ACE_NEW_RETURN (direct_basic_servant,
                           Basic (server_id),

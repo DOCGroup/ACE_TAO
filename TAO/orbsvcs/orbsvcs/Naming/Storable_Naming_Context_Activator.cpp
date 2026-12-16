@@ -38,10 +38,10 @@ TAO_Storable_Naming_Context_Activator::incarnate (
     PortableServer::POA_ptr poa)
 {
   // Make sure complete initialization has been done
-  ACE_ASSERT (persistence_factory_ != 0);
+  ACE_ASSERT (persistence_factory_ != nullptr);
 
   // Make sure complete initialization has been done
-  ACE_ASSERT (context_impl_factory_ != 0);
+  ACE_ASSERT (context_impl_factory_ != nullptr);
 
   CORBA::String_var poa_id = PortableServer::ObjectId_to_string (oid);
 
@@ -75,7 +75,7 @@ TAO_Storable_Naming_Context_Activator::incarnate (
   // allocation fails.
   std::unique_ptr<TAO_Storable_Naming_Context> temp (context_impl);
 
-  TAO_Naming_Context *context = nullptr;
+  TAO_Naming_Context *context {};
   ACE_NEW_THROW_EX (context,
                     TAO_Naming_Context (context_impl),
                     CORBA::NO_MEMORY ());

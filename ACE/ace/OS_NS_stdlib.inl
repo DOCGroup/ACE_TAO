@@ -407,7 +407,7 @@ ACE_OS::realpath (const wchar_t *file_name,
       ACE_OS::strcpy (resolved_name, w_resolved.wchar_rep ());
       return resolved_name;
     }
-  return 0;
+  return nullptr;
 #    endif /* ! ACE_WIN32 */
 }
 #  endif /* ACE_HAS_WCHAR */

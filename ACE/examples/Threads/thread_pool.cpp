@@ -98,7 +98,7 @@ Thread_Pool::svc ()
 
   for (;; count++)
     {
-      ACE_Message_Block *mb = nullptr;
+      ACE_Message_Block *mb {};
 
       ACE_DEBUG ((LM_DEBUG,
                   "(%t) in iteration %d before getq ()\n",
@@ -152,7 +152,7 @@ producer (Thread_Pool &thread_pool)
   for (int n; ;)
     {
       // Allocate a new message.
-      ACE_Message_Block *mb = nullptr;
+      ACE_Message_Block *mb {};
       ACE_NEW (mb,
                ACE_Message_Block (BUFSIZ));
 
@@ -211,7 +211,7 @@ producer (Thread_Pool &thread_pool)
 
               // Enqueue a NULL message to flag each consumer to
               // shutdown.
-              ACE_Message_Block *mb = nullptr;
+              ACE_Message_Block *mb {};
               ACE_NEW (mb,
                        ACE_Message_Block);
               if (thread_pool.put (mb) == -1)

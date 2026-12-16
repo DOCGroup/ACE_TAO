@@ -63,7 +63,7 @@ CORBA::Request::Request (CORBA::Object_ptr obj,
 {
   if (this->exceptions_.in () == nullptr)
     {
-      CORBA::ExceptionList *tmp = nullptr;
+      CORBA::ExceptionList *tmp {};
       ACE_NEW (tmp,
                CORBA::ExceptionList);
 
@@ -80,7 +80,7 @@ CORBA::Request::Request (CORBA::Object_ptr obj,
     flags_ (0)
     // env_ (env)
 {
-  CORBA::ExceptionList *tmp = nullptr;
+  CORBA::ExceptionList *tmp {};
   ACE_NEW (tmp,
            CORBA::ExceptionList);
 
@@ -136,7 +136,7 @@ CORBA::Request::invoke ()
   // forward requested byte order
   _tao_call._tao_byte_order (this->_tao_byte_order ());
 
-  _tao_call.invoke (0, 0);
+  _tao_call.invoke (nullptr, 0);
 
   // If we returned without an exception being thrown the response
   // (if any) is assumed to be received.
@@ -173,7 +173,7 @@ CORBA::Request::send_oneway ()
   // forward requested byte order
   _tao_call._tao_byte_order (this->_tao_byte_order ());
 
-  _tao_call.invoke (0, 0);
+  _tao_call.invoke (nullptr, 0);
 }
 
 void
@@ -218,7 +218,7 @@ CORBA::Request::send_deferred ()
   // forward requested byte order
   _tao_call._tao_byte_order (this->_tao_byte_order ());
 
-  _tao_call.invoke (0, 0);
+  _tao_call.invoke (nullptr, 0);
 }
 
 #if defined (TAO_HAS_AMI)

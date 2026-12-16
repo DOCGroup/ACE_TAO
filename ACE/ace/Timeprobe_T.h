@@ -136,7 +136,7 @@ protected:
   EVENT_DESCRIPTIONS sorted_event_descriptions_;
 
   /// Time probe slots
-  ACE_timeprobe_t *timeprobes_;
+  ACE_timeprobe_t *timeprobes_ {};
 
   /// Synchronization variable.
   ACE_LOCK lock_;
@@ -154,7 +154,7 @@ protected:
   u_short report_buffer_full_;
 
 private:
-   ALLOCATOR *   allocator_;
+   ALLOCATOR *   allocator_ {};
 };
 
 // template <class ACE_LOCK>

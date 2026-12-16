@@ -114,7 +114,7 @@ Client_Task::svc ()
             CORBA::NamedValue_ptr arg = req->arguments ()->item (count);
             if (std::strcmp (arg->name (), "x") == 0)
             {
-              char const * ystring = 0;
+              char const * ystring {};
               if (*(arg->value()) >>= ystring)
                 {
                   if (std::strcmp(ystring, TEST_STR) != 0)

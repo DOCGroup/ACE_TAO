@@ -50,11 +50,11 @@ create_os_monitor (char const* name = nullptr,
         "MC_ADMINMANAGER");
 
   char const* working_name =
-    (name == 0 ? OS_MP_TYPE::default_name () : name);
+    (name == nullptr ? OS_MP_TYPE::default_name () : name);
 
   retval = mgr->admin ().monitor_point (working_name);
 
-  if (retval == 0)
+  if (retval == nullptr)
     {
       ACE_NEW_RETURN (retval, OS_MP_TYPE (working_name), 0);
       (void) mgr->admin ().monitor_point (retval, period);

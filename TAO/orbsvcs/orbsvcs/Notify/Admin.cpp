@@ -55,7 +55,7 @@ TAO_Notify_Admin::init (TAO_Notify::Topology_Parent* parent)
   // this-> on the following line confuses VC6
   initialize (parent);
 
-  TAO_Notify_Proxy_Container* proxy_container = nullptr;
+  TAO_Notify_Proxy_Container* proxy_container {};
   ACE_NEW_THROW_EX (proxy_container,
                     TAO_Notify_Proxy_Container (),
                     CORBA::INTERNAL ());
@@ -164,7 +164,7 @@ void
 TAO_Notify_Admin::load_attrs(TAO_Notify::NVPList const& attrs)
 {
   TAO_Notify_Object::load_attrs (attrs);
-  char const* value = nullptr;
+  char const* value {};
   if (attrs.find ("InterFilterGroupOperator", value))
     {
       this->filter_operator_ = static_cast <CosNotifyChannelAdmin::InterFilterGroupOperator> (ACE_OS::atoi (value));

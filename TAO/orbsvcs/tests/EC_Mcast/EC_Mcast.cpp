@@ -242,7 +242,7 @@ ECM_Driver::open_senders (RtecEventChannelAdmin::EventChannel_ptr ec)
               ACE_TEXT_ALWAYS_CHAR (buffer)));
   for (int i = 0; i < this->all_federations_count_; ++i)
     {
-      TAO_ECG_UDP_Out_Endpoint* clone;
+      TAO_ECG_UDP_Out_Endpoint* clone {};
       ACE_NEW (clone,
                TAO_ECG_UDP_Out_Endpoint (this->endpoint_));
 
@@ -266,7 +266,7 @@ ECM_Driver::open_receivers (RtecEventChannelAdmin::EventChannel_ptr ec)
   for (int i = 0; i < this->local_federations_count_; ++i)
     {
       TAO_ECG_Refcounted_Endpoint endpoint;
-      TAO_ECG_UDP_Out_Endpoint* clone = 0;
+      TAO_ECG_UDP_Out_Endpoint* clone {};
       ACE_NEW (clone,
                TAO_ECG_UDP_Out_Endpoint (this->endpoint_));
       endpoint.reset (clone);
@@ -374,7 +374,7 @@ ECM_Driver::parse_config_file ()
   else
     cfg = stdin;
 
-  if (cfg == 0)
+  if (cfg == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "cannot open config file <%s>\n",
                          this->config_filename_), -1);
@@ -830,7 +830,7 @@ ECM_Local_Federation::ECM_Local_Federation (ECM_Federation *federation,
      event_count_ (0),
      last_publication_change_ (0),
      last_subscription_change_ (0),
-     mcast_eh_ (0),
+     mcast_eh_ {},
      seed_ (0),
      subscription_change_period_ (10000),
      publication_change_period_ (10000)

@@ -86,7 +86,7 @@ ACE_Pagefile_Memory_Pool::acquire (size_t nbytes,
                                    size_t &rounded_bytes)
 {
   rounded_bytes = round_to_page_size (nbytes);
-  void *result = nullptr;
+  void *result {};
   int first_time = 0;
 
   // Check local_cb_ for consistency.  Remap, if extra space is too
@@ -125,7 +125,7 @@ ACE_Pagefile_Memory_Pool::init_acquire (size_t nbytes,
   // Map the shared memory and get information, if we created the
   // shared memory.
   if (this->map (first_time) < 0)
-    return 0;
+    return nullptr;
 
   if (first_time != 0)
     // We created the shared memory. So we have to allocate the

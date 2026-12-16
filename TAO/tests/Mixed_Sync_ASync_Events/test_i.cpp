@@ -40,7 +40,7 @@ Test_i::request (
               (this->mode_ == A::RM_MASTER ? "master" : "slave"),
               counter));
 
-  char const* follow_up_str;
+  char const* follow_up_str {};
   switch (ACE_OS::rand_r (&this->seed_) % 2)
   {
   case 0:
@@ -255,7 +255,7 @@ TestHandler::handle_followup (A::FollowUp fup, CORBA::ULong counter)
     this->set_counter (counter);
     if (fup == A::FU_TIMER)
     {
-      this->orb_->orb_core ()->reactor ()->schedule_timer (this, 0,
+      this->orb_->orb_core ()->reactor ()->schedule_timer (this, nullptr,
                                                            ACE_Time_Value (0, 100),
                                                            ACE_Time_Value (0, 100));
     }

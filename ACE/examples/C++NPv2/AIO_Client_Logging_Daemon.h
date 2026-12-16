@@ -20,7 +20,7 @@ class AIO_CLD_Acceptor;
 
 class AIO_Input_Handler : public ACE_Service_Handler {
 public:
-  AIO_Input_Handler (AIO_CLD_Acceptor *acc = 0)
+  AIO_Input_Handler (AIO_CLD_Acceptor *acc = nullptr)
     : acceptor_ (acc), mblk_ (0) {}
 
   ~AIO_Input_Handler () override;
@@ -52,7 +52,7 @@ public:
   ~AIO_Output_Handler () override;
 
   // Entry point into the <AIO_Output_Handler>.
-  int put (ACE_Message_Block *, ACE_Time_Value * = 0) override;
+  int put (ACE_Message_Block *, ACE_Time_Value * = nullptr) override;
 
   // Hook method called when server connection is established.
   void open (ACE_HANDLE new_handle,
@@ -73,7 +73,7 @@ protected:
   int can_write_;    // Safe to begin send a log record?
 
   // Initiate the send of a log record
-  void start_write (ACE_Message_Block *mblk = 0);
+  void start_write (ACE_Message_Block *mblk = nullptr);
 
   // Handle disconnects from the logging server.
   void handle_read_stream
@@ -92,7 +92,7 @@ public:
   enum { INITIAL_RETRY_DELAY = 3, MAX_RETRY_DELAY = 60 };
 
   AIO_CLD_Connector ()
-    : retry_delay_ (INITIAL_RETRY_DELAY), ssl_ctx_ (0), ssl_ (0)
+    : retry_delay_ (INITIAL_RETRY_DELAY), ssl_ctx_ (nullptr), ssl_ (nullptr)
   { open (); }
 
   // Destructor frees the SSL resources.

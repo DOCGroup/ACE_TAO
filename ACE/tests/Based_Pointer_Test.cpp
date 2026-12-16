@@ -136,13 +136,13 @@ int singleton_test ()
 int
 mmap_map_test()
 {
-    MMAP_Allocator* alloc = nullptr;
+    MMAP_Allocator* alloc {};
 
     ACE_OS::unlink("foo");
       {
         // The 'options' are only here to quiet MSVC 6. It can be removed
         // when MSVC 6 support is removed.
-        MMAP_Allocator::MEMORY_POOL_OPTIONS *options = nullptr;
+        MMAP_Allocator::MEMORY_POOL_OPTIONS *options {};
         ACE_NEW_RETURN
           (alloc,
            MMAP_Allocator (ACE_TEXT ("foo"), ACE_TEXT ("foo"), options),
@@ -160,7 +160,7 @@ mmap_map_test()
 
        // Check a base address mapping was added to the Repository
        // when the pool was created
-       void* ba = nullptr;
+       void* ba {};
        if(ACE_BASED_POINTER_REPOSITORY::instance()->find(addr, ba) == -1)
         {
            ACE_ERROR((LM_ERROR, ACE_TEXT ("Unable to access repository\n")));
@@ -204,11 +204,11 @@ mmap_map_test()
 int
 mmap_persistent_map_test()
 {
-    MMAP_Allocator* alloc = nullptr;
+    MMAP_Allocator* alloc {};
 
     // The 'options' are only here to quiet MSVC 6. It can be removed
     // when MSVC 6 support is removed.
-    MMAP_Allocator::MEMORY_POOL_OPTIONS *options = nullptr;
+    MMAP_Allocator::MEMORY_POOL_OPTIONS *options {};
     ACE_OS::unlink("foo");
       {
         ACE_NEW_RETURN
@@ -239,7 +239,7 @@ mmap_persistent_map_test()
         delete alloc;
         return -1;
       }
-    void* ba = nullptr;
+    void* ba {};
     if(ACE_BASED_POINTER_REPOSITORY::instance()->find(addr, ba) == -1)
       {
         ACE_ERROR ((LM_ERROR,
@@ -339,7 +339,7 @@ mmap_remap_test()
         return -1;
       }
 
-    void *ba= nullptr;
+    void *ba {};
     if (ACE_BASED_POINTER_REPOSITORY::instance()->find(nba, ba) == -1)
       {
         ACE_ERROR ((LM_ERROR,

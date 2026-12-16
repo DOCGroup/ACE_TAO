@@ -66,9 +66,9 @@ public:
   virtual int destroy () = 0;
   TAO_AV_Transport *transport ();
 protected:
-  TAO_AV_Transport *transport_;
+  TAO_AV_Transport *transport_ {};
   TAO_AV_PolicyList policy_list_;
-  TAO_AV_Callback *callback_;
+  TAO_AV_Callback *callback_ {};
 };
 
 /**

@@ -134,7 +134,7 @@ public:
   // we test the performance of try lock.
 
 private:
-  Baseline_Test_Base *current_test_;
+  Baseline_Test_Base *current_test_ {};
   ACE_Barrier get_lock_;
   ACE_Barrier let_go_lock_;
 };

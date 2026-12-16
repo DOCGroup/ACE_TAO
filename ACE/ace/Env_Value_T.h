@@ -65,7 +65,7 @@ public:
 private:
   void fetch_value ();
 
-  ACE_TCHAR const *varname_;
+  ACE_TCHAR const *varname_ {};
   T value_;
 };
 
@@ -97,43 +97,43 @@ ACE_Convert (ACE_TCHAR const *s, ACE_TCHAR const *&v)
 template <> inline void
 ACE_Convert (ACE_TCHAR const *s, short &si)
 {
-  si = static_cast<short> (ACE_OS::strtol (s, 0, 10));
+  si = static_cast<short> (ACE_OS::strtol (s, nullptr, 10));
 }
 
 template <> inline void
 ACE_Convert (ACE_TCHAR const *s, u_short &us)
 {
-  us = static_cast <u_short> (ACE_OS::strtol (s, 0, 10));
+  us = static_cast <u_short> (ACE_OS::strtol (s, nullptr, 10));
 }
 
 template <> inline void
 ACE_Convert (ACE_TCHAR const *s, u_int &i)
 {
-  i = static_cast<u_int> (ACE_OS::strtol (s, 0, 10));
+  i = static_cast<u_int> (ACE_OS::strtol (s, nullptr, 10));
 }
 
 template <> inline void
 ACE_Convert (ACE_TCHAR const *s, long &l)
 {
-  l = ACE_OS::strtol (s, 0, 10);
+  l = ACE_OS::strtol (s, nullptr, 10);
 }
 
 template <> inline void
 ACE_Convert (ACE_TCHAR const *s, int &i)
 {
-  i = static_cast<int> (ACE_OS::strtol (s, 0, 10));
+  i = static_cast<int> (ACE_OS::strtol (s, nullptr, 10));
 }
 
 template <> inline void
 ACE_Convert (ACE_TCHAR const *s, u_long &ul)
 {
-  ul = ACE_OS::strtoul (s, 0, 10);
+  ul = ACE_OS::strtoul (s, nullptr, 10);
 }
 
 template <> inline void
 ACE_Convert (ACE_TCHAR const *s, double &d)
 {
-  d = ACE_OS::strtod (s, 0);
+  d = ACE_OS::strtod (s, nullptr);
 }
 
 /// Default calls a CTOR on type T of the form 'T::T(const char*)', but

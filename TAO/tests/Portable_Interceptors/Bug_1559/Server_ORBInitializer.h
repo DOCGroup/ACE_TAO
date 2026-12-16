@@ -38,7 +38,7 @@ public:
 private:
   /// Pointer to the server request interceptor.  ORB is responsible
   /// for storage.
-  Echo_Server_Request_Interceptor * server_interceptor_;
+  Echo_Server_Request_Interceptor * server_interceptor_ {};
 };
 
 #if defined(_MSC_VER)

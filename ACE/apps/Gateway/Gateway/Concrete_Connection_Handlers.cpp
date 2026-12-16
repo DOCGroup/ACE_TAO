@@ -143,7 +143,7 @@ Consumer_Handler::send (ACE_Message_Block *event)
 int
 Consumer_Handler::handle_output (ACE_HANDLE)
 {
-  ACE_Message_Block *event = 0;
+  ACE_Message_Block *event {};
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("(%t) Receiver signalled 'resume transmission' %H\n"),
@@ -322,14 +322,14 @@ Supplier_Handler::Supplier_Handler (Connection_Config_Info const &pci)
 int
 Supplier_Handler::recv (ACE_Message_Block *&forward_addr)
 {
-  if (this->msg_frag_ == 0)
+  if (this->msg_frag_ == nullptr)
     // No existing fragment...
     ACE_NEW_RETURN (this->msg_frag_,
                     ACE_Message_Block (sizeof (Event),
                                        ACE_Message_Block::MB_DATA,
-                                       0,
-                                       0,
-                                       0,
+                                       nullptr,
+                                       nullptr,
+                                       nullptr,
                                        Options::instance ()->locking_strategy ()),
                     -1);
 
@@ -440,10 +440,10 @@ Supplier_Handler::recv (ACE_Message_Block *&forward_addr)
           forward_addr = new ACE_Message_Block (sizeof (Event_Key),
                                                 ACE_Message_Block::MB_PROTO,
                                                 this->msg_frag_,
-                                                0,
-                                                0,
+                                                nullptr,
+                                                nullptr,
                                                 Options::instance ()->locking_strategy ());
-          if (forward_addr == 0)
+          if (forward_addr == nullptr)
             {
               this->msg_frag_ = this->msg_frag_->release ();
               errno = ENOMEM;
@@ -457,7 +457,7 @@ Supplier_Handler::recv (ACE_Message_Block *&forward_addr)
           forward_addr->copy ((char *) &event_addr, sizeof (Event_Key));
 
           // Reset the pointer to indicate we've got an entire event.
-          this->msg_frag_ = 0;
+          this->msg_frag_ = nullptr;
         }
 
       this->total_bytes (data_received + header_received);
@@ -485,7 +485,7 @@ Supplier_Handler::recv (ACE_Message_Block *&forward_addr)
 int
 Supplier_Handler::handle_input (ACE_HANDLE)
 {
-  ACE_Message_Block *event_key = 0;
+  ACE_Message_Block *event_key {};
 
   switch (this->recv (event_key))
     {

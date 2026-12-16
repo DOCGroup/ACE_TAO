@@ -104,7 +104,7 @@ private:
   CORBA::PolicyList policy_list_;
 
   /// List of caches.
-  CORBA::Policy *cached_policies_[TAO_CACHED_POLICY_MAX_CACHED];
+  CORBA::Policy *cached_policies_[TAO_CACHED_POLICY_MAX_CACHED] {};
 
   /// Scope associated to the Policy Manager Impl
   TAO_Policy_Scope scope_;

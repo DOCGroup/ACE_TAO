@@ -39,7 +39,7 @@ private:
   int iov_index_;
 
   // Point internal to a message block, if we have to split one up.
-  char *iov_ptr_;
+  char *iov_ptr_ {};
 
   // Length used in a split message block.
   size_t iov_len_left_;

@@ -72,7 +72,7 @@ int MyTask::svc ()
   ACE_Thread::self (thr_handle);
 
   ACE_DEBUG ((LM_DEBUG, "(%t|%T): task activated\n"));
-  ACE_ASSERT (dispatcher_ != 0);
+  ACE_ASSERT (dispatcher_ != nullptr);
 
   (void) dispatcher_->schedule (guid_, qos_);
 
@@ -137,7 +137,7 @@ int ACE_TMAIN (int,ACE_TCHAR**)
 
   ACE_DEBUG ((LM_DEBUG, "after create_dispatcher\n" ));
 
-  ACE_ASSERT (disp.get () != 0);
+  ACE_ASSERT (disp.get () != nullptr);
 
   mif_scheduler_traits::QoSDescriptor_t qos1, qos2, qos3;
 
