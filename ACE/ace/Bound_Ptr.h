@@ -106,8 +106,8 @@ template <class X, class ACE_LOCK>
 class ACE_Strong_Bound_Ptr
 {
 public:
-  /// Constructor that initializes an ACE_Strong_Bound_Ptr to point to the
-  /// object \<p\> immediately.
+  /// Take ownership of @a p. If creating the reference counter throws,
+  /// delete @a p before propagating the exception.
   explicit ACE_Strong_Bound_Ptr (X *p = nullptr);
 
   /// Copy constructor binds @c this and @a r to the same object.
@@ -214,8 +214,9 @@ public:
   /// Get the pointer value.
   X *get () const;
 
-  /// Resets the ACE_Strong_Bound_Ptr to refer to a different
-  /// underlying object.
+  /// Replace the managed object with @a p. Passing the current non-null
+  /// pointer has no effect. If creating the new reference counter throws,
+  /// delete the incoming object and retain the current one.
   void reset (X *p = nullptr);
 
   /// Allows us to check for NULL on all ACE_Strong_Bound_Ptr
