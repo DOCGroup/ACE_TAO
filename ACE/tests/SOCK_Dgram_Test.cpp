@@ -496,11 +496,47 @@ test_vectored_datagram ()
   return 0;
 }
 
+#if defined (FIONREAD)
+static int
+test_empty_allocating_receive ()
+{
+  ACE_INET_Addr address (static_cast<u_short> (0), static_cast<ACE_UINT32> (INADDR_LOOPBACK));
+  ACE_SOCK_Dgram socket;
+  if (socket.open (address) == -1 || socket.get_local_addr (address) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Opening UDP loopback socket failed\n")), 1);
+    }
+
+  ACE_INET_Addr peer;
+  ACE_Time_Value const timeout (2);
+  iovec packet {};
+  char next {};
+  bool const ok = socket.send ("", 0, address) == 0 &&
+                  socket.recv (&packet, peer, 0, &timeout) == 0 &&
+                  packet.iov_len == 0 && packet.iov_base == nullptr &&
+                  peer == address &&
+                  socket.send ("x", 1, address) == 1 &&
+                  socket.recv (&next, 1, peer, 0, &timeout) == 1 && next == 'x';
+  socket.close ();
+  if (!ok)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Failed to consume an empty UDP datagram\n")), 1);
+    }
+  return 0;
+}
+#endif
+
 int run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("SOCK_Dgram_Test"));
 
   int retval = test_vectored_datagram ();
+#if defined (FIONREAD)
+  if (retval == 0)
+    {
+      retval = test_empty_allocating_receive ();
+    }
+#endif
   if (retval == 0)
     {
       retval = spawn (AF_INET);

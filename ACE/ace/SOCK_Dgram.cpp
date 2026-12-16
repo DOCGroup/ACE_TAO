@@ -56,13 +56,11 @@ ACE_SOCK_Dgram::recv (iovec *io_vec,
 {
   ACE_TRACE ("ACE_SOCK_Dgram::recv");
 #if defined (FIONREAD)
-  if( ACE::handle_read_ready (this->get_handle (), timeout) != 1 )
+  if (ACE::handle_read_ready (this->get_handle (), timeout) != 1)
     {
       return -1;
     }
 
-  sockaddr *saddr = static_cast<sockaddr *> (addr.get_addr ());
-  int addr_len = addr.get_size ();
   int inlen;
 
   if (ACE_OS::ioctl (this->get_handle (),
@@ -83,12 +81,7 @@ ACE_SOCK_Dgram::recv (iovec *io_vec,
                       -1);
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
-      ssize_t const rcv_len = ACE_OS::recvfrom (this->get_handle (),
-                                          static_cast<char *> (io_vec->iov_base),
-                                          inlen,
-                                          flags,
-                                          saddr,
-                                          &addr_len);
+      ssize_t const rcv_len = this->recv (io_vec->iov_base, inlen, addr, flags);
       if (rcv_len < 0)
         {
 #if defined (ACE_HAS_ALLOC_HOOKS)
@@ -101,14 +94,18 @@ ACE_SOCK_Dgram::recv (iovec *io_vec,
       else
         {
           io_vec->iov_len = ACE_Utils::truncate_cast<u_long> (rcv_len);
-          addr.set_size (addr_len);
         }
       return rcv_len;
     }
-  else
-  {
-    return 0;
-  }
+
+  // A readable datagram socket may have a zero-length packet at its head.
+  char unused {};
+  ssize_t const received = this->recv (&unused, 0, addr, flags);
+  if (received >= 0)
+    {
+      *io_vec = {};
+    }
+  return received;
 #else
   ACE_UNUSED_ARG (flags);
   ACE_UNUSED_ARG (addr);
