@@ -48,12 +48,6 @@ struct ACE_Equal_To_pid_t
   }
 };
 
-#if (ACE_SIZEOF_VOID_P == 8)
-using Act_token_type = ACE_INT64;
-#else
-using Act_token_type = ACE_INT32;
-#endif
-
 #if defined (ACE_WIN32)
 class Active_Pid_Setter;
 

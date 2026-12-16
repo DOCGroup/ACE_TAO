@@ -14,7 +14,16 @@
 
 #include "ace/os_include/os_netdb.h"
 
+#include <cstdint>
 #include <cstring>
+
+namespace
+{
+  void const *pid_token (pid_t pid)
+  {
+    return reinterpret_cast<void const *> (static_cast<std::intptr_t> (pid));
+  }
+}
 
 #if defined (ACE_WIN32)
 Active_Pid_Setter::Active_Pid_Setter(ImR_Activator_i &owner, pid_t pid)
@@ -474,8 +483,7 @@ ImR_Activator_i::kill_server (char const *name, CORBA::Long lastpid, CORBA::Shor
         {
           this->process_map_.bind (pid, name);
           ACE_Reactor *r = this->orb_->orb_core()->reactor();
-          Act_token_type token = static_cast<Act_token_type>(pid);
-          r->schedule_timer (this, reinterpret_cast<void *>(token), ACE_Time_Value ());
+          r->schedule_timer (this, pid_token (pid), ACE_Time_Value ());
         }
     }
   return result == 0;
@@ -726,8 +734,7 @@ ImR_Activator_i::handle_exit (ACE_Process * process)
       ACE_Reactor *r = this->orb_->orb_core()->reactor();
       ACE_Time_Value dtv (0, this->induce_delay_ * 1000);
       pid_t const pid = process->getpid();
-      Act_token_type token = static_cast<Act_token_type>(pid);
-      r->schedule_timer (this, reinterpret_cast<void *>(token), dtv);
+      r->schedule_timer (this, pid_token (pid), dtv);
     }
   else
     {
@@ -737,8 +744,7 @@ ImR_Activator_i::handle_exit (ACE_Process * process)
     // handle_exit_i is called from the reactor thread
     ACE_Reactor *r = this->orb_->orb_core ()->reactor ();
     pid_t const pid = process->getpid ();
-    Act_token_type token = static_cast<Act_token_type>(pid);
-    r->schedule_timer (this, reinterpret_cast<void *>(token), ACE_Time_Value ());
+    r->schedule_timer (this, pid_token (pid), ACE_Time_Value ());
 #else
       this->handle_exit_i (process->getpid());
 #endif /* ACE_WIN32 */
@@ -749,7 +755,7 @@ ImR_Activator_i::handle_exit (ACE_Process * process)
 int
 ImR_Activator_i::handle_timeout (ACE_Time_Value const &, void const * tok)
 {
-  Act_token_type token = reinterpret_cast<Act_token_type>(tok);
+  std::intptr_t const token = reinterpret_cast<std::intptr_t> (tok);
   this->handle_exit_i (static_cast<pid_t>(token));
   return 0;
 }
