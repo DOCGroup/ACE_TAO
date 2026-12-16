@@ -9,6 +9,7 @@
 #include "orbsvcs/Log_Macros.h"
 
 #if defined (ACE_WIN32)
+static constexpr ACE_TCHAR max_env_vars_key[] = ACE_TEXT ("MaxEnvVars");
 static const HKEY SERVICE_REG_ROOT = HKEY_LOCAL_MACHINE;
 // This string must agree with the one used in Activator_NT_Service.h
 static ACE_TCHAR const *SERVICE_REG_PATH =
@@ -281,7 +282,7 @@ Activator_Options::save_registry_options()
   ACE_ASSERT(err == ERROR_SUCCESS);
 
   tmpint = this->max_env_vars_;
-  err = ACE_TEXT_RegSetValueEx(key, ACE_TEXT("MaxEnvVars"), 0, REG_DWORD,
+  err = ACE_TEXT_RegSetValueEx(key, max_env_vars_key, 0, REG_DWORD,
     (LPBYTE) &tmpint , sizeof(tmpint));
    ACE_ASSERT(err == ERROR_SUCCESS);
 
@@ -348,29 +349,36 @@ Activator_Options::load_registry_options ()
       this->name_ = ACE_TEXT_ALWAYS_CHAR(tmpstr);
     }
 
-  DWORD tmpint = 0;
-  sz = sizeof(tmpint);
-  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT("NotifyImR"), 0, &type,
-    (LPBYTE) &tmpint , &sz);
-  if (err == ERROR_SUCCESS)
+  DWORD tmpint {};
+  sz = sizeof (tmpint);
+  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("NotifyImR"), 0, &type,
+                                  reinterpret_cast<LPBYTE> (&tmpint), &sz);
+  if (err == ERROR_SUCCESS && type == REG_DWORD && sz == sizeof (tmpint))
     {
-      ACE_ASSERT (type == REG_DWORD);
+      this->notify_imr_ = tmpint != 0;
     }
-  this->notify_imr_ = tmpint != 0;
 
-  err = ACE_TEXT_RegQueryValueEx(key, ACE_TEXT("EnvBufLen"), 0, &type,
-    (LPBYTE) &tmpint , &sz);
-  if (err == ERROR_SUCCESS) {
-    ACE_ASSERT(type == REG_DWORD);
-  }
-  this->env_buf_len_ = tmpint;
+  sz = sizeof (tmpint);
+  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("EnvBufLen"), 0, &type,
+                                  reinterpret_cast<LPBYTE> (&tmpint), &sz);
+  if (err == ERROR_SUCCESS && type == REG_DWORD && sz == sizeof (tmpint))
+    {
+      this->env_buf_len_ = tmpint;
+    }
 
-  err = ACE_TEXT_RegQueryValueEx(key, ACE_TEXT("MaxEnvArgs"), 0, &type,
-    (LPBYTE) &tmpint , &sz);
-  if (err == ERROR_SUCCESS) {
-    ACE_ASSERT(type == REG_DWORD);
-  }
-  this->max_env_vars_ = tmpint;
+  sz = sizeof (tmpint);
+  err = ACE_TEXT_RegQueryValueEx (key, max_env_vars_key, 0, &type,
+                                  reinterpret_cast<LPBYTE> (&tmpint), &sz);
+  if (err == ERROR_FILE_NOT_FOUND)
+    {
+      sz = sizeof (tmpint);
+      err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("MaxEnvArgs"), 0, &type,
+                                      reinterpret_cast<LPBYTE> (&tmpint), &sz);
+    }
+  if (err == ERROR_SUCCESS && type == REG_DWORD && sz == sizeof (tmpint))
+    {
+      this->max_env_vars_ = tmpint;
+    }
 
   err = ::RegCloseKey (key);
   ACE_ASSERT(err == ERROR_SUCCESS);

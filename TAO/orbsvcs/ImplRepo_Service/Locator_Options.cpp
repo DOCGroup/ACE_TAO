@@ -10,6 +10,7 @@
 #include "ace/OS_NS_time.h"
 
 #if defined (ACE_WIN32)
+static constexpr ACE_TCHAR ping_externals_key[] = ACE_TEXT ("PingExternals");
 static const HKEY SERVICE_REG_ROOT = HKEY_LOCAL_MACHINE;
 // This string must agree with the one used in Locator_NT_Service.h
 static ACE_TCHAR const *SERVICE_REG_PATH =
@@ -434,7 +435,7 @@ Options::save_registry_options ()
   ACE_ASSERT (err == ERROR_SUCCESS);
 
   DWORD tmp = this->ping_external_ ? 1 : 0;
-  err = ACE_TEXT_RegSetValueEx (key, ACE_TEXT ("PingExternals"), 0, REG_DWORD,
+  err = ACE_TEXT_RegSetValueEx (key, ping_externals_key, 0, REG_DWORD,
     (LPBYTE) &tmp, sizeof (DWORD));
   ACE_ASSERT (err == ERROR_SUCCESS);
 
@@ -541,11 +542,16 @@ Options::load_registry_options ()
 
   DWORD tmp = 0;
   sz = sizeof(tmp);
-  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("PingExternal"), 0, &type,
-    (LPBYTE) &tmp, &sz);
-  if (err == ERROR_SUCCESS)
+  err = ACE_TEXT_RegQueryValueEx (key, ping_externals_key, 0, &type,
+                                  reinterpret_cast<LPBYTE> (&tmp), &sz);
+  if (err == ERROR_FILE_NOT_FOUND)
     {
-      ACE_ASSERT (type == REG_DWORD);
+      sz = sizeof (tmp);
+      err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("PingExternal"), 0, &type,
+                                      reinterpret_cast<LPBYTE> (&tmp), &sz);
+    }
+  if (err == ERROR_SUCCESS && type == REG_DWORD && sz == sizeof (tmp))
+    {
       ping_external_ = tmp != 0;
     }
 
