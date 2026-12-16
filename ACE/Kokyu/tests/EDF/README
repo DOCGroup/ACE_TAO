@@ -14,7 +14,10 @@ To run this example,
 
 ./test -p<fifo|rr|other>
 
-The following is the expected output
+Build ACE and Kokyu with ACE_HAS_TIMED_MESSAGE_BLOCKS to enable deadline
+ordering. Without it, message blocks do not store the deadlines.
+
+The following is the expected output with deadline ordering enabled
 
 Deadline of command1 is 1065966081
 Deadline of command2 is 1065966131

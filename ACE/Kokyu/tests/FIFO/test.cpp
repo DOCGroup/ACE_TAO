@@ -3,9 +3,8 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_strings.h"
 #include <memory>
-#include <string>
 
-int parse_args (int argc, ACE_TCHAR *argv[], std::string &sched_policy);
+int parse_args (int argc, ACE_TCHAR *argv[], int &sched_policy);
 
 class MyCommand : public Kokyu::Dispatch_Command
 {
@@ -56,26 +55,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv)
   Kokyu::ConfigInfoSet config_info (3);
 
   int sched_policy {ACE_SCHED_FIFO};
-  std::string sched_policy_str {"fifo"};
 
   Kokyu::Dispatcher_Attributes attrs;
 
-  if (parse_args (argc, argv, sched_policy_str) == -1)
+  if (parse_args (argc, argv, sched_policy) == -1)
     {
       return 1;
-    }
-
-  if (ACE_OS::strcasecmp (sched_policy_str.c_str (), "fifo") == 0)
-    {
-      sched_policy = ACE_SCHED_FIFO;
-    }
-  else if (ACE_OS::strcasecmp (sched_policy_str.c_str (), "other") == 0)
-    {
-      sched_policy = ACE_SCHED_OTHER;
-    }
-  else if (ACE_OS::strcasecmp (sched_policy_str.c_str (), "rr") == 0)
-    {
-      sched_policy = ACE_SCHED_RR;
     }
 
   attrs.sched_policy (sched_policy);
@@ -148,7 +133,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv)
   return 0;
 }
 
-int parse_args (int argc, ACE_TCHAR *argv[], std::string &sched_policy)
+int parse_args (int argc, ACE_TCHAR *argv[], int &sched_policy)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("p:"));
 
@@ -157,16 +142,28 @@ int parse_args (int argc, ACE_TCHAR *argv[], std::string &sched_policy)
       switch (c)
         {
         case 'p':
-          sched_policy = ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ());
+          if (ACE_OS::strcasecmp (get_opts.opt_arg (), ACE_TEXT ("fifo")) == 0)
+            {
+              sched_policy = ACE_SCHED_FIFO;
+            }
+          else if (ACE_OS::strcasecmp (get_opts.opt_arg (), ACE_TEXT ("rr")) == 0)
+            {
+              sched_policy = ACE_SCHED_RR;
+            }
+          else if (ACE_OS::strcasecmp (get_opts.opt_arg (), ACE_TEXT ("other")) == 0)
+            {
+              sched_policy = ACE_SCHED_OTHER;
+            }
+          else
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Unknown scheduling policy: %s\n"), get_opts.opt_arg ()), -1);
+            }
           break;
 
         case '?':
         default:
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "usage:  %s %s"
-                             "\n",
-                             argv [0],
-                             "-p <fifo|rr|other>"),
+                             ACE_TEXT ("usage: %s -p <fifo|rr|other>\n"), argv[0]),
                             -1);
         }
     }
