@@ -42,32 +42,24 @@ TAO_POAManager_Factory::create_POAManager (
   tao_policies.validate_policies (this->object_adapter_.validator (),
                                   this->object_adapter_.orb_core ());
 
-  PortableServer::POAManager_var poamanager;
-
   if (id != nullptr)
-  {
-    poamanager = this->find (id);
+    {
+      PortableServer::POAManager_var const existing = this->find (id);
+      if (!CORBA::is_nil (existing.in ()))
+        {
+          throw PortableServer::POAManagerFactory::ManagerAlreadyExists ();
+        }
+    }
 
-    // If we already have a manager with the same name throw an exception
-    if (!CORBA::is_nil (poamanager.in()))
-      {
-        throw ::PortableServer::POAManagerFactory::ManagerAlreadyExists ();
-      }
-  }
-
-  // this indirection brought to you by borland's compiler and its refusal
-  // to directly assign the newly created TAO_POA_Manager to a POAManager_var.
-  {
-    PortableServer::POAManager_ptr pm {};
-    ACE_NEW_THROW_EX (pm,
-                      TAO_POA_Manager (object_adapter_, id, policies, this),
-                      CORBA::NO_MEMORY
-                      (CORBA::SystemException::_tao_minor_code (0, ENOMEM),
-                       CORBA::COMPLETED_NO));
-    poamanager = pm;
-  }
-
-  this->register_poamanager (poamanager.in ());
+  PortableServer::POAManager_var poamanager;
+  ACE_NEW_THROW_EX (poamanager,
+                    TAO_POA_Manager (this->object_adapter_, id, policies, this),
+                    CORBA::NO_MEMORY (CORBA::SystemException::_tao_minor_code (0, ENOMEM),
+                                      CORBA::COMPLETED_NO));
+  if (this->register_poamanager (poamanager.in ()) == -1)
+    {
+      throw CORBA::NO_MEMORY (CORBA::SystemException::_tao_minor_code (0, ENOMEM), CORBA::COMPLETED_NO);
+    }
 
   return poamanager._retn ();
 }
@@ -86,13 +78,9 @@ TAO_POAManager_Factory::list ()
   poamanagers->length (number_of_poamanagers);
 
   CORBA::ULong index {};
-  for (POAMANAGERSET::iterator iterator = this->poamanager_set_.begin ();
-       iterator != this->poamanager_set_.end ();
-       ++iterator, ++index)
+  for (PortableServer::POAManager_ptr manager : this->poamanager_set_)
     {
-      ::PortableServer::POAManager_ptr poamanager = *iterator;
-      poamanagers[index] =
-        PortableServer::POAManager::_duplicate (poamanager);
+      poamanagers[index++] = PortableServer::POAManager::_duplicate (manager);
     }
 
   return poamanagers._retn ();
@@ -101,35 +89,24 @@ TAO_POAManager_Factory::list ()
 ::PortableServer::POAManager_ptr
 TAO_POAManager_Factory::find (char const *id)
 {
-  ::PortableServer::POAManager_ptr poamanager =
-    ::PortableServer::POAManager::_nil();
-
-  for (POAMANAGERSET::iterator iterator = this->poamanager_set_.begin ();
-       iterator != this->poamanager_set_.end ();
-       ++iterator)
+  for (PortableServer::POAManager_ptr manager : this->poamanager_set_)
     {
-      ::PortableServer::POAManager_ptr manager = *iterator;
-      CORBA::String_var const poamanagerid = manager->get_id ();
-
-      if (std::strcmp (id, poamanagerid.in()) == 0)
+      CORBA::String_var const manager_id = manager->get_id ();
+      if (std::strcmp (id, manager_id.in ()) == 0)
         {
-          poamanager = PortableServer::POAManager::_duplicate (manager);
-          break;
+          return PortableServer::POAManager::_duplicate (manager);
         }
     }
 
-  return poamanager;
+  return PortableServer::POAManager::_nil ();
 }
 
 void
 TAO_POAManager_Factory::remove_all_poamanagers ()
 {
-  for (POAMANAGERSET::iterator iterator = this->poamanager_set_.begin ();
-       iterator != this->poamanager_set_.end ();
-       ++iterator)
+  for (PortableServer::POAManager_ptr manager : this->poamanager_set_)
     {
-      ::PortableServer::POAManager_ptr poamanager = *iterator;
-      CORBA::release (poamanager);
+      CORBA::release (manager);
     }
   this->poamanager_set_.reset ();
 }
@@ -152,8 +129,13 @@ int
 TAO_POAManager_Factory::register_poamanager (
   ::PortableServer::POAManager_ptr poamanager)
 {
-  return this->poamanager_set_.insert (
-    PortableServer::POAManager::_duplicate (poamanager));
+  PortableServer::POAManager_var owner = PortableServer::POAManager::_duplicate (poamanager);
+  int const result = this->poamanager_set_.insert (owner.in ());
+  if (result == 0)
+    {
+      owner._retn ();
+    }
+  return result;
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL
