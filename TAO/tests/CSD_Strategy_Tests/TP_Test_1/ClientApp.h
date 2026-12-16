@@ -17,7 +17,6 @@ class ClientApp : public TestAppBase
   protected:
     int run_i(int argc, ACE_TCHAR* argv[]) override;
 
-
   private:
     int parse_args(int argc, ACE_TCHAR* argv[]);
 

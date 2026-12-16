@@ -76,7 +76,6 @@ public:
 
 protected:
   TAO_LogStore() = default;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -42,7 +42,6 @@ public:
   virtual void schedule_event (RtecEventComm::EventSet const &event,
                                TAO_EC_ProxyPushConsumer *consumer,
                                TAO_EC_Supplier_Filter *filter) override;
-
 };
 
 #if defined (__ACE_INLINE__)

@@ -74,7 +74,6 @@ public:
 protected:
   /// Destructor
   ~TAO_IOR_Manipulation_impl () override = default;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

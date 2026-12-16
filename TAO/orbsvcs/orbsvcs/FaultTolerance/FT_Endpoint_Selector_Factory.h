@@ -55,7 +55,6 @@ private:
 
   /// Mutex to prevent multiple initializations
   TAO_SYNCH_MUTEX mutex_;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

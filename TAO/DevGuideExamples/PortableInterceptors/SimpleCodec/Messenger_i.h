@@ -20,7 +20,6 @@ class  Messenger_i : public virtual POA_Messenger
   Messenger_i &operator= (Messenger_i const &) = delete;
   Messenger_i &operator= (Messenger_i &&) = delete;
 
-
   void send_message (CORBA::OctetSeq const & user_name) override;
 };
 

@@ -42,7 +42,6 @@ public:
     TAO_ServerRequestInterceptor_Adapter_Factory_Impl &&) = delete;
   TAO_ServerRequestInterceptor_Adapter_Factory_Impl () = default;
   TAO::ServerRequestInterceptor_Adapter *create () override;
-
 };
 
 ACE_STATIC_SVC_DECLARE (TAO_ServerRequestInterceptor_Adapter_Factory_Impl)

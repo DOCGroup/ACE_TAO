@@ -40,7 +40,6 @@ public:
 
   /// @brief Log Store Factory
   TAO_LogStore * create_log_store (TAO_LogMgr_i * mgr) override;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

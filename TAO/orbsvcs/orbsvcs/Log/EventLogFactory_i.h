@@ -104,7 +104,6 @@ protected:
 
   /// The ConsumerAdmin that the EventLogFactory supports.
   CosEventChannelAdmin::ConsumerAdmin_var consumer_admin_;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

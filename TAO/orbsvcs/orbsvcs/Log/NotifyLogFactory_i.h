@@ -156,7 +156,6 @@ protected:
 
   /// The EventChannelFactory used to create an EventChannel.
   CosNotifyChannelAdmin::EventChannelFactory_var notify_factory_;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

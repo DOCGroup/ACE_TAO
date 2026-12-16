@@ -36,7 +36,6 @@ public:
 private:
   /// ORB pointer.
   CORBA::ORB_var orb_;
-
 };
 
 #endif /* ECHO_I_H */

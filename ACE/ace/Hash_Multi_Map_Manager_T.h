@@ -583,7 +583,6 @@ private:
   /// @note That this can be larger than total_size_ due to the
   /// bucket chaining).
   size_t cur_size_;
-
 };
 
 /**

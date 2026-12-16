@@ -56,7 +56,6 @@ public:
     TAO::Storable_Factory *factory) override;
 
   TAO_FT_Naming_Replication_Manager *replicator_;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -61,7 +61,6 @@ public:
   static TYPE* instance (ACE_Service_Gestalt const* repo,
                          ACE_ANTI_TCHAR const *name, bool no_global);
 #endif  // ACE_USES_WCHAR
-
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

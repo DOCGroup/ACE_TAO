@@ -163,7 +163,6 @@ namespace TAO
     /// Method used by the adapter to kickstart an oneway invocation
     /// to the remote object.
     Invocation_Status remote_oneway (ACE_Time_Value *max_wait_time);
-
   };
 
   /**

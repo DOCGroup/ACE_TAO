@@ -49,7 +49,6 @@ namespace TAO
 
     /// Used to force the initialization of the code.
     static int Initializer ();
-
   };
 }
 

@@ -37,7 +37,6 @@ public:
   static
   CORBA::Policy_ptr policy (TAO_Cached_Policy_Type type,
                             TAO::Profile_Transport_Resolver &r);
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

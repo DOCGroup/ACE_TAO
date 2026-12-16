@@ -45,7 +45,6 @@ namespace TAO
     TkResource_Loader ();
 
     virtual ~TkResource_Loader ();
-
   };
 }
 

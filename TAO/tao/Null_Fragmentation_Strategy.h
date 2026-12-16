@@ -40,7 +40,6 @@ public:
   TAO_Null_Fragmentation_Strategy () = default;
   ~TAO_Null_Fragmentation_Strategy () override;
   int fragment (TAO_OutputCDR &, ACE_CDR::ULong, ACE_CDR::ULong) override;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

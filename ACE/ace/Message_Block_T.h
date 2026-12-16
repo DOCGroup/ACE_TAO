@@ -59,7 +59,6 @@ public:
 private:
   /// The lock
   ACE_LOCK lock_;
-
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

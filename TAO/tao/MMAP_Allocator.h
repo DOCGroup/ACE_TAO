@@ -53,7 +53,6 @@ public:
   /// Return offset in backing store file for memory address @a p. If @a p
   /// is not coming from this allocator -1 is returned.
   off_t offset (void * p);
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

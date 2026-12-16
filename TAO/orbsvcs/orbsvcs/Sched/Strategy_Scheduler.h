@@ -61,7 +61,6 @@ private:
 
   /// Strategy for comparing and sorting dispatch entries.
   ACE_Scheduler_Strategy &strategy_;
-
 };
 
 /**

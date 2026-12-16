@@ -69,7 +69,6 @@ namespace TAO
       TAO::Storable_Factory & storable_factory) override;
 
     TAO_FT_Naming_Replication_Manager *replicator_ {};
-
   };
 } // namespace TAO
 

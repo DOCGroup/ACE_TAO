@@ -48,7 +48,6 @@ protected:
 
 private:
   std::atomic<uint32_t> refcount_ {};
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

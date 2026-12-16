@@ -80,7 +80,6 @@ private:
   CORBA::Policy_var compression_id_list_policy_;
 
   CORBA::Boolean are_policies_parsed_ {};
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

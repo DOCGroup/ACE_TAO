@@ -296,7 +296,6 @@ protected:
   /// The address of the Token Server used by all instances of
   /// Token_Proxy.
   static ACE_INET_Addr server_address_;
-
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

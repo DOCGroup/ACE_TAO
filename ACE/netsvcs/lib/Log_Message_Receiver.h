@@ -137,7 +137,6 @@ protected:
 
 private:
   static ACE_SYNCH_MUTEX_T copy_lock_;
-
 };
 
 #include "Log_Message_Receiver.cpp"

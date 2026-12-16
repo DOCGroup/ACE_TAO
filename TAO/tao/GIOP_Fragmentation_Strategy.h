@@ -64,7 +64,6 @@ public:
   virtual int fragment (TAO_OutputCDR & cdr,
                         ACE_CDR::ULong pending_alignment,
                         ACE_CDR::ULong pending_length) = 0;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -66,7 +66,6 @@ protected:
   ACE_SEH_EXCEPT_HANDLER seh_except_selector_;
   ACE_SEH_EXCEPT_HANDLER seh_except_handler_;
 #endif /* ACE_HAS_WIN32_STRUCTURED_EXCEPTIONS */
-
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

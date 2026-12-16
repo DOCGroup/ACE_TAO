@@ -62,7 +62,6 @@ public:
   /// Same as above, but returns type code instead of TCKind. Caller
   /// must release the return value.
   static CORBA::TypeCode_ptr strip_alias (CORBA::TypeCode_ptr tc);
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

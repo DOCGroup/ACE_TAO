@@ -117,7 +117,6 @@ protected:
 
   /// Reference to mutex lock.
   MUTEX &mutex_;
-
 };
 
 /**

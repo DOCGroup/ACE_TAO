@@ -33,7 +33,6 @@ public:
 protected:
   /// The attributes
   ACE_condattr_t attributes_;
-
 };
 
 template <class TIME_POLICY>
@@ -65,7 +64,6 @@ public:
   ACE_Condition_Attributes_T (int type = ACE_DEFAULT_SYNCH_TYPE);
 
   ~ACE_Condition_Attributes_T () = default;
-
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

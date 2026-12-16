@@ -41,7 +41,6 @@ public:
 
   /// Used to force the initialization of the ORB code.
   static int Initializer ();
-
 };
 
 static int

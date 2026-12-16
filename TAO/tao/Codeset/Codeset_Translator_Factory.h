@@ -75,7 +75,6 @@ protected:
   /// translator, so the compiler will select the appropriate call from
   /// assign().
   void assign_i (TAO_OutputCDR *, ACE_WChar_Codeset_Translator*) const;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -63,7 +63,6 @@ public:
                                  TAO_SYNCH_MUTEX &thread_lock,
                                  TAO_ORB_Core &orb_core,
                                  TAO_Object_Adapter *object_adapter) override;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

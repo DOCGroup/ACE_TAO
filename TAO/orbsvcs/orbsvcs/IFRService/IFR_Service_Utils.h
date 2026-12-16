@@ -89,7 +89,6 @@ protected:
 
   /// Interface Repository's IOR.
   CORBA::String_var ifr_ior_;
-
 };
 
 class TAO_IFR_Service_Utils

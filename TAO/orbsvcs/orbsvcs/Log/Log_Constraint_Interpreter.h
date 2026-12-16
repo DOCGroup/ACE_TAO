@@ -49,7 +49,6 @@ public:
   /// Returns true if the constraint is evaluated successfully by
   /// the evaluator.
   CORBA::Boolean evaluate (TAO_Log_Constraint_Visitor &evaluator);
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -53,7 +53,6 @@ public:
   TAO_Acceptor  *make_acceptor () override;
   TAO_Connector *make_connector () override;
   int requires_explicit_endpoint () const override;
-
 };
 
 ACE_STATIC_SVC_DECLARE_EXPORT (TAO_Strategies, TAO_SCIOP_Protocol_Factory)

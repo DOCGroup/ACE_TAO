@@ -44,7 +44,6 @@ namespace TAO
     FlResource_Loader ();
 
     virtual ~FlResource_Loader ();
-
   };
 }
 

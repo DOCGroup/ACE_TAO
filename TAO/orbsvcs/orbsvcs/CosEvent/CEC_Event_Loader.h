@@ -91,7 +91,6 @@ protected:
 
   /// The name used when binding to the NamingService.
   CosNaming::Name channel_name_;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

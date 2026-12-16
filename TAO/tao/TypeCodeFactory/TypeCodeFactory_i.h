@@ -227,7 +227,6 @@ private:
   /// Make a recursive TypeCode with the given kind and repository ID.
   CORBA::TypeCode_ptr make_recursive_tc (CORBA::TCKind kind,
                                          char const * id);
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

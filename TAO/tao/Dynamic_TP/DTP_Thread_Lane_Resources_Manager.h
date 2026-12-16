@@ -106,7 +106,6 @@ public:
   /// Factory method.
   TAO_Thread_Lane_Resources_Manager *create_thread_lane_resources_manager (
     TAO_ORB_Core &core) override;
-
 };
 
 ACE_STATIC_SVC_DECLARE_EXPORT (TAO_Dynamic_TP,

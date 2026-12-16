@@ -47,7 +47,6 @@ public:
   Object_Group_Factory_i &operator= (Object_Group_Factory_i const &) = delete;
   Object_Group_Factory_i &operator= (Object_Group_Factory_i &&) = delete;
 
-
   /// Method for the POA that will return the persistent POA_ptr stored
   /// in here..
   PortableServer::POA_ptr _default_POA () override;

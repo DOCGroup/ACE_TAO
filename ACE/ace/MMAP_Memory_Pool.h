@@ -114,7 +114,6 @@ public:
 
   /// Should we install a signal handler
   bool install_signal_handler_;
-
 };
 
 /**

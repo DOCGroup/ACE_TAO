@@ -48,7 +48,6 @@ public:
   /// @brief Log Store Factory
   virtual TAO_LogStore *
     create_log_store (TAO_LogMgr_i * logmgr_i) = 0;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

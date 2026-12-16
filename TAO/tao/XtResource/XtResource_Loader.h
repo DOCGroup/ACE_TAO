@@ -45,7 +45,6 @@ namespace TAO
     XtResource_Loader  (XtAppContext context);
 
     virtual ~XtResource_Loader ();
-
   };
 }
 

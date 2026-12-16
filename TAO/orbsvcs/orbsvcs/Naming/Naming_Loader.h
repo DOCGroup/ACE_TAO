@@ -50,7 +50,6 @@ protected:
   /// @todo Set up the Service Configurator to initialize the Naming Service.
   /// Instance of the TAO_Naming_Server
   TAO_Naming_Server *naming_server_;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -139,7 +139,6 @@ public:
 
   static void ttoh (T const& t, char* s);
   static T checkval(int i);
-
 };
 
 static ACE_UINT32 seal = 0xdeadbeef;

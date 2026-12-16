@@ -38,7 +38,6 @@ public:
   ~TAO_Codeset_Manager_Factory () override;
   TAO_Codeset_Manager *create () override;
   bool is_default () const override;
-
 };
 
 ACE_STATIC_SVC_DECLARE (TAO_Codeset_Manager_Factory)

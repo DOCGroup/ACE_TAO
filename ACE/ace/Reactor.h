@@ -893,7 +893,6 @@ protected:
 
   /// Must delete the reactor_ singleton if true.
   static bool delete_reactor_;
-
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

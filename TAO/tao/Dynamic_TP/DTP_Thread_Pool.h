@@ -93,7 +93,6 @@ protected:
 
   /// Pool to which this thread belongs to.
   TAO_DTP_Thread_Pool &pool_;
-
 };
 
 /**
@@ -121,7 +120,6 @@ public:
 protected:
   /// Pool to which this thread belongs to.
   TAO_DTP_Thread_Pool &pool_;
-
 };
 
 /**

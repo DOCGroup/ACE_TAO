@@ -32,7 +32,6 @@ public:
 
   CORBA::Policy_ptr create_policy (CORBA::PolicyType type,
                                    CORBA::Any const &value) override;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

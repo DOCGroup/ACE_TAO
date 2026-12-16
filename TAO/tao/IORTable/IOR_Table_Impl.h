@@ -81,7 +81,6 @@ protected:
 
   /// Synchronization
   TAO_SYNCH_MUTEX lock_;
-
 };
 
 // Traits specializations.

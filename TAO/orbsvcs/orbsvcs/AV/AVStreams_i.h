@@ -1017,7 +1017,6 @@ protected:
   CosPropertyService::Properties dev_params_;
   TAO_AV_FlowSpecSet flow_spec_set_;
   CORBA::String_var reverse_channel_;
-
 };
 
 class TAO_AV_Export TAO_FlowProducer:

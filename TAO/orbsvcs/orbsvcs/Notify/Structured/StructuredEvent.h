@@ -98,7 +98,6 @@ public:
   TAO_Notify_StructuredEvent &operator= (TAO_Notify_StructuredEvent const &) = delete;
   TAO_Notify_StructuredEvent &operator= (TAO_Notify_StructuredEvent &&) = delete;
 
-
 protected:
   /// Copy of the Event.
   CosNotification::StructuredEvent notification_copy;

@@ -184,7 +184,6 @@ public:
 
   /// Dump the state of the object.
   void dump () const;
-
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

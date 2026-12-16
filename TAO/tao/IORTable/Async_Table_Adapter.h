@@ -44,7 +44,6 @@ protected:
   /// Helper method to find an object bound in the table.
   void find_object (::IORTable::Locate_ResponseHandler rh,
                     TAO::ObjectKey &key);
-
 };
 
 class TAO_Async_IORTable_Export TAO_Async_Table_Adapter_Factory :
@@ -60,7 +59,6 @@ public:
   /// The TAO_Adapter_Factory methods, please read tao/Adapter.h for
   /// details.
   TAO_Adapter *create (TAO_ORB_Core *orb_core) override;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

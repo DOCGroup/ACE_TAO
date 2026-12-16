@@ -586,7 +586,6 @@ private:
   /// Determine whether we should renew Select_Reactor's token after handling
   /// the notification message.
   bool supress_renew_;
-
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

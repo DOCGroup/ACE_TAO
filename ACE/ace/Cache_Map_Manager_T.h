@@ -227,7 +227,6 @@ protected:
 
   /// The strategy to be followed for caching entries in the map.
   CACHING_STRATEGY &caching_strategy_;
-
 };
 
 /**

@@ -85,7 +85,6 @@ protected:
   enum { LOOKUP_IF, REGISTER_IF, ADMIN_IF, PROXY_IF, LINK_IF };
 
   PortableServer::ServantBase* ifs_[5];
-
 };
 
   // Template Attribute Classes
@@ -126,7 +125,6 @@ public:
 
 private:
   TAO_Trading_Components_i const& comps_;
-
 };
 
 template <class IF>
@@ -151,7 +149,6 @@ public:
 
 private:
   TAO_Support_Attributes_i const& attrs_;
-
 };
 
 template <class IF>
@@ -196,7 +193,6 @@ public:
 
 private:
   TAO_Import_Attributes_i const& attrs_;
-
 };
 
 template <class IF>
@@ -214,7 +210,6 @@ public:
 
 private:
   const TAO_Link_Attributes_i& attrs_;
-
 };
 
   // TAO_Sequence_Extracter

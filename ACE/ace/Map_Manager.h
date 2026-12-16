@@ -430,7 +430,6 @@ protected:
 
   /// Afterwards grow in chunks of 32K
   static constexpr int LINEAR_INCREASE = 32 * 1024;
-
 };
 
 /**

@@ -42,9 +42,7 @@ public:
 
   /// Create a new TAO_Endpoint_Acceptor_Filter object.
   TAO_Acceptor_Filter* create_object (TAO_POA_Manager& poamanager) override;
-
 };
-
 
 ACE_STATIC_SVC_DECLARE_EXPORT (TAO_EndpointPolicy, TAO_Endpoint_Acceptor_Filter_Factory)
 ACE_FACTORY_DECLARE (TAO_EndpointPolicy, TAO_Endpoint_Acceptor_Filter_Factory)

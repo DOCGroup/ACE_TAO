@@ -62,7 +62,6 @@ namespace TAO
     ::Compression::CompressorFactory *compressor_factory_;
     ::CORBA::ULongLong compressed_bytes_;
     ::CORBA::ULongLong uncompressed_bytes_;
-
   };
 }
 

@@ -68,7 +68,6 @@ protected:
   TAO_Optimized_Connection_Endpoint_Selector *oc_endpoint_selector_ {};
 
   int register_orb_initializer ();
-
 };
 
 ACE_STATIC_SVC_DECLARE_EXPORT (TAO_Strategies, TAO_OC_Endpoint_Selector_Factory)

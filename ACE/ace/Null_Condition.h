@@ -72,7 +72,6 @@ public:
 
 protected:
   ACE_Null_Mutex &mutex_;
-
 };
 
 using ACE_Null_Condition = ACE_Condition<ACE_Null_Mutex>;

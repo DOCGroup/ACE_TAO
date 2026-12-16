@@ -320,7 +320,6 @@ public:
 
   /// Sets multiple property modes. Raises `MultipleExceptions` for failures.
   void set_property_modes (CosPropertyService::PropertyModes const &property_modes) override;
-
 };
 
 /// Provides iteration over property names returned by `get_all_property_names`.

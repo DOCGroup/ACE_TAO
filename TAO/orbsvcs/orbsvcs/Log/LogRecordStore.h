@@ -211,7 +211,6 @@ public:
 
 protected:
   TAO_LogRecordStore ();
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -95,7 +95,6 @@ namespace TAO
     CORBA::Object_var iogr_;
 
     CORBA::ORB_var orb_;
-
   };
 }
 

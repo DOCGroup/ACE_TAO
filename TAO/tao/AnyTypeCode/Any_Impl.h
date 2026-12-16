@@ -50,7 +50,6 @@ namespace TAO
   {
   public:
     Any_Impl () = delete;
-
     Any_Impl (Any_Impl const &) = delete;
     Any_Impl (Any_Impl &&) = delete;
     Any_Impl &operator= (Any_Impl const &) = delete;

@@ -120,7 +120,6 @@ private:
 
   ACE_UINT64          compressed_bytes_;
   ACE_UINT64          uncompressed_bytes_;
-
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

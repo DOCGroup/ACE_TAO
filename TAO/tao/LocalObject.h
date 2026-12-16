@@ -154,7 +154,6 @@ namespace CORBA
      * Make it protected to prevent instantiation of this class.
      */
     LocalObject ();
-
   };
 }   // End CORBA namespace
 

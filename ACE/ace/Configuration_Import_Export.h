@@ -62,7 +62,6 @@ public:
 
 protected:
   ACE_Configuration &config_;
-
 };
 
 /**
@@ -112,7 +111,6 @@ private:
 
   int process_previous_line_format (ACE_TCHAR* buffer,
                                     ACE_Configuration_Section_Key& section);
-
 };
 
 /**
@@ -193,7 +191,6 @@ private:
    * first character past the last non-whitespace.
    */
   ACE_TCHAR *squish (ACE_TCHAR *src);
-
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

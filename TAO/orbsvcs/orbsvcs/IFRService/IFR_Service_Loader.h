@@ -47,7 +47,6 @@ public:
 protected:
   /// Instance of the TAO_IFR_Server.
   TAO_IFR_Server ifr_server_;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -51,7 +51,6 @@ class TAO_Dynamic_TP_Export TAO_DTP_Config_Registry_Installer
   TAO_DTP_Config_Registry_Installer &operator= (
     TAO_DTP_Config_Registry_Installer &&) = delete;
   TAO_DTP_Config_Registry_Installer ();
-
 };
 
 class TAO_Dynamic_TP_Export TAO_DTP_Config_Registry : public ACE_Service_Object

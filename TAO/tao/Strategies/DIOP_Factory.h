@@ -60,7 +60,6 @@ public:
   TAO_Connector *make_connector () override;
   int requires_explicit_endpoint () const override;
   /// @}
-
 };
 
 ACE_STATIC_SVC_DECLARE (TAO_DIOP_Protocol_Factory)

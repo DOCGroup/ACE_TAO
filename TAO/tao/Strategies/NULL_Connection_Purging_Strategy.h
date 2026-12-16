@@ -42,7 +42,6 @@ public:
 
   /// Returns -1 to signify no maximum
   int cache_maximum () const override;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

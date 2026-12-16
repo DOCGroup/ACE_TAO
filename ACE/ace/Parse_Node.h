@@ -66,7 +66,6 @@ public:
 private:
   ACE_TCHAR const *name_ {};
   ACE_Parse_Node *next_ {};
-
 };
 
 /**
@@ -95,7 +94,6 @@ public:
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
-
 };
 
 /**
@@ -124,7 +122,6 @@ public:
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
-
 };
 
 /**
@@ -153,7 +150,6 @@ public:
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
-
 };
 
 /**
@@ -189,7 +185,6 @@ public:
 private:
   /// "Command-line" parameters.
   ACE_TCHAR *parameters_;
-
 };
 
 class ACE_Service_Type_Factory;
@@ -226,7 +221,6 @@ public:
 private:
   /// Pointer to a descriptor that describes this node.
   std::unique_ptr<ACE_Service_Type_Factory const> factory_;
-
 };
 
 /**
@@ -260,7 +254,6 @@ private:
   /// Linked list of modules that are part of the stream.
   ACE_Static_Node const *node_;
   ACE_Parse_Node const *mods_;
-
 };
 
 /**
@@ -293,7 +286,6 @@ private:
   /// Linked list of modules that we're dealing with.
   ACE_Static_Node const *node_;
   ACE_Parse_Node const *mods_;
-
 };
 
 /**
@@ -351,7 +343,6 @@ protected:
 
   /// Symbol that we've obtained from the shared library.
   void *symbol_ {};
-
 };
 
 /**
@@ -385,7 +376,6 @@ public:
 private:
   /// Name of the object that we're parsing.
   ACE_TCHAR const *object_name_;
-
 };
 
 /**
@@ -439,7 +429,6 @@ private:
 private:
   /// Name of the function that we're parsing.
   ACE_TCHAR const *function_name_;
-
 };
 
 /**
@@ -475,7 +464,6 @@ public:
 private:
   /// Name of the function that we're parsing.
   ACE_TCHAR const *function_name_;
-
 };
 
 /// A helper class used to safely register dynamic services, which may contains

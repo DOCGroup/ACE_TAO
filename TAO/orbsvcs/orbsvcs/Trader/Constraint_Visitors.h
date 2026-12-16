@@ -193,7 +193,6 @@ private:
   /// expr_returns_boolean returns 1 if @c expr_type, when evaluated, will
   /// return a string.
   int expr_returns_string (TAO_Expression_Type expr_type);
-
 };
 
 /**

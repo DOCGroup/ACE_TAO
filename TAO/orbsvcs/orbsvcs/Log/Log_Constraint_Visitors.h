@@ -125,7 +125,6 @@ private:
   /// Holder for a value found in property_lookup_ or for a
   /// nested type within that value.
   CORBA::Any_var current_member_;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -203,7 +203,6 @@ namespace TAO
         TAO_Operation_Details &details,
         CORBA::Object_var &effective_target,
         Collocation_Strategy strat) override;
-
   };
 } // End namespace TAO
 

@@ -75,7 +75,6 @@ private:
   bool read_value (TAO_InputCDR &cdr, ACE_CDR::Fixed &value) const;
 
   ACE_CDR::Fixed value_;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -54,7 +54,6 @@ private:
   PortableServer::POA_var root_poa_;
   DynServer service_;
   std::unique_ptr<DynServer_ORB_Runner> runner_;
-
 };
 
 ACE_FACTORY_DECLARE (DynServer, DynServer_Loader)

@@ -83,7 +83,6 @@ protected:
   int release_os_resources () override;
   int handle_write_ready (ACE_Time_Value const *timeout) override;
   /// @}
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

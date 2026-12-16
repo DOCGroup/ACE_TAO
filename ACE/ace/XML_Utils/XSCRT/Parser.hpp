@@ -66,7 +66,6 @@ namespace XSCRT
 
     xercesc::DOMNamedNodeMap const *a_;
     XMLSize_t ai_{};
-
   };
 }
 

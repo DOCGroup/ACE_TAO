@@ -115,7 +115,6 @@ private:
 
   /// The address to send messages to.
   ACE_INET_Addr remote_addr_;
-
 };
 
 Client::Client (ACE_INET_Addr const &addr,
@@ -481,7 +480,6 @@ public:
 private:
   /// Receives datagrams.
   ACE_SOCK_Dgram endpoint_;
-
 };
 
 Server::Server (ACE_INET_Addr const &addr)

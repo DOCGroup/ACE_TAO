@@ -181,7 +181,6 @@ public:
 protected:
   /// Private base class
   using ACE_AMM_BASE = ACE_Map_Manager<ACE_Active_Map_Manager_Key, T, ACE_Null_Mutex>;
-
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

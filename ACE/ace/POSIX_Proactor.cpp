@@ -573,7 +573,6 @@ private:
 
   /// To do asynch_read on the pipe.
   ACE_POSIX_Asynch_Read_Stream read_stream_;
-
 };
 
 ACE_AIOCB_Notify_Pipe_Manager::ACE_AIOCB_Notify_Pipe_Manager (ACE_POSIX_AIOCB_Proactor *posix_aiocb_proactor)

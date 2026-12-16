@@ -40,7 +40,6 @@ namespace TAO
 
   private:
     ::Compression::CompressorId const compressor_id_;
-
   };
 }
 

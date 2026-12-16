@@ -39,7 +39,6 @@ public:
   void send_exception (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
   void send_other (PortableInterceptor::ServerRequestInfo_ptr) override;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

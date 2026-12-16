@@ -328,7 +328,6 @@ private:
   /// Hash_Token is usually allocated in schedule but its
   /// deallocation is problematic and token_list_ helps with this.
   ACE_Locked_Free_List<Hash_Token<TYPE>, ACE_Null_Mutex> token_list_;
-
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

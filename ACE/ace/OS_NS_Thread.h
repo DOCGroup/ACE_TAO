@@ -2043,7 +2043,6 @@ protected:
 
   /// Keeps track of whether we acquired the lock or failed.
   int owner_;
-
 };
 
 /**
@@ -2089,7 +2088,6 @@ protected:
 
   /// Keeps track of whether we acquired the lock or failed.
   int owner_;
-
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

@@ -99,7 +99,6 @@ public:
   PortableServer::POA_var poa_;
 
   PortableServer::POA_var log_poa_;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

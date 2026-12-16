@@ -58,7 +58,6 @@ public:
   ACE_Copy_Disabled &operator= (ACE_Copy_Disabled const &) = delete;
   ACE_Copy_Disabled &operator= (ACE_Copy_Disabled &&) = delete;
   ACE_Copy_Disabled () = default;
-
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

@@ -77,7 +77,6 @@ namespace TAO
      *
      */
     Invocation_Status invoke (Collocation_Strategy strat);
-
   };
 }
 

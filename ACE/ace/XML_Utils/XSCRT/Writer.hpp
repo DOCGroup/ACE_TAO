@@ -63,7 +63,6 @@ namespace XSCRT
 
     /// The active attribute is borrowed from the caller.
     XML::Attribute<C> *attr__{};
-
   };
 }
 

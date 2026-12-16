@@ -452,7 +452,6 @@ private:
 #if !defined (ACE_HAS_NONSTATIC_OBJECT_MANAGER)
   friend class ACE_Object_Manager_Manager;
 #endif /* ACE_HAS_NONSTATIC_OBJECT_MANAGER */
-
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

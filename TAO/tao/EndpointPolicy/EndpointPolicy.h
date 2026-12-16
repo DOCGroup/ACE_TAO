@@ -34,7 +34,6 @@ public:
 
   /// Initialize the Endpoint Policy loader hooks.
   int init (int argc, ACE_TCHAR* []) override;
-
 };
 
 static int

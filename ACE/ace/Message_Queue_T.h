@@ -631,7 +631,6 @@ protected:
 #if defined (ACE_HAS_MONITOR_POINTS) && (ACE_HAS_MONITOR_POINTS == 1)
   ACE::Monitor_Control::Size_Monitor *monitor_;
 #endif
-
 };
 
 /// Default thread-safe message queue type.

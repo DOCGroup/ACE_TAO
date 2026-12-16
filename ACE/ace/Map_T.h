@@ -406,7 +406,6 @@ protected:
   /// Return reverse iterator.
   virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rbegin_impl () = 0;
   virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rend_impl () = 0;
-
 };
 
 /**
@@ -675,7 +674,6 @@ protected:
   virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rbegin_impl ();
   virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rend_impl ();
   /// @}
-
 };
 
 /**
@@ -957,7 +955,6 @@ protected:
   ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rbegin_impl () override;
   ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rend_impl () override;
   /// @}
-
 };
 
 /**
@@ -1231,7 +1228,6 @@ protected:
   ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rbegin_impl () override;
   ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rend_impl () override;
   /// @}
-
 };
 
 /**
@@ -1505,7 +1501,6 @@ protected:
   ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rbegin_impl () override;
   ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rend_impl () override;
   /// @}
-
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

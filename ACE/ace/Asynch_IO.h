@@ -1652,7 +1652,6 @@ protected:
 
   /// Refers to proxy for this handler.
   ACE_Refcounted_Auto_Ptr<Proxy, ACE_SYNCH_MUTEX> proxy_;
-
 };
 
 // Forward declarations

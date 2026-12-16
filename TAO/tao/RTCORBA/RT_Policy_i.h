@@ -727,7 +727,6 @@ public:
    * describes the ORB messaging protocol.
    */
   static RTCORBA::ProtocolProperties *create_orb_protocol_property (IOP::ProfileId id);
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

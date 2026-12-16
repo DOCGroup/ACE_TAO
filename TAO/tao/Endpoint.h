@@ -135,7 +135,6 @@ protected:
    * currently used for RTCORBA only.
    */
   CORBA::Short priority_;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

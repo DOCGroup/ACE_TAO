@@ -55,7 +55,6 @@ namespace TAO
       TP_Collocated_Asynch_Request (TP_Collocated_Asynch_Request &&) = delete;
       TP_Collocated_Asynch_Request &operator= (TP_Collocated_Asynch_Request &&) = delete;
 
-
     protected:
       /// Prepare this TP_Collocated_Asynch_Request object to be placed
       /// into the request queue.  This will cause the underlying

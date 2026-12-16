@@ -85,7 +85,6 @@ protected:
 
   /// Lane to which this thread belongs to.
   TAO_Thread_Lane &lane_;
-
 };
 
 /**
@@ -111,7 +110,6 @@ public:
 protected:
   /// Do the real work
   int run (TAO_ORB_Core &orb_core) override;
-
 };
 
 class TAO_Thread_Pool;

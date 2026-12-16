@@ -84,7 +84,6 @@ namespace TAO
 #if TAO_HAS_INTERCEPTORS ==1
     virtual Dynamic::ParameterList *arguments ();
 #endif /*TAO_HAS_INTERCEPTORS == 1*/
-
   };
 }
 

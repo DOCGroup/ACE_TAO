@@ -40,7 +40,6 @@ public:
 
   /// Used to force the initialization of the ORB code.
   static int Initializer ();
-
 };
 
 //#if defined (TAO_AS_STATIC_LIBS)

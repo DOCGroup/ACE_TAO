@@ -90,7 +90,6 @@ protected:
 
   /// Flag indicating whether we're the trader others are bootstrapping to.
   CORBA::Boolean bootstrapper_;
-
 };
 
 ACE_FACTORY_DECLARE (TAO_Trading_Serv, TAO_Trading_Loader)

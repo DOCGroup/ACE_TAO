@@ -180,7 +180,6 @@ private:
 
   /// Already narrowed reference to the ServiceTypeRepository.
   CosTradingRepos::ServiceTypeRepository_var service_type_repos_;
-
 };
 
 /**
@@ -213,7 +212,6 @@ private:
 
   ///
   CosTrading::FollowOption max_link_follow_policy_;
-
 };
 
 /**
@@ -310,7 +308,6 @@ private:
   /// Limiting link follow policy for all links of the trader -
   /// overrides both link and importer policies.
   CosTrading::FollowOption max_follow_policy_;
-
 };
 
 /**
@@ -377,7 +374,6 @@ private:
   CosTrading::Link_var link_;
   CosTrading::Proxy_var proxy_;
   CosTrading::Admin_var admin_;
-
 };
 
   // TAO_Trader_Base
@@ -471,7 +467,6 @@ protected:
  protected:
   /// Implemented.
   TAO_Trader_Base ();
-
 };
 
 // Helpful typedefs

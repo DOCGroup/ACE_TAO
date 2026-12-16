@@ -148,7 +148,6 @@ private:
   CosNotifyChannelAdmin::ConsumerAdmin_var consumer_admin_;
 
   PortableServer::POA_var poa_;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -69,7 +69,6 @@ protected:
   bool closed_ {true};
   TAO_SYNCH_MUTEX thread_lock_;
   ACE_Lock *lock_;
-
 };
 
 class TAO_IORTable_Export TAO_Table_Adapter_Factory : public TAO_Adapter_Factory
@@ -84,7 +83,6 @@ public:
   /// The TAO_Adapter_Factory methods, please read tao/Adapter.h for
   /// details.
   TAO_Adapter *create (TAO_ORB_Core *orb_core) override;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

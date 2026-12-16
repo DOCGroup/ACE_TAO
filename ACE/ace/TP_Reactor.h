@@ -64,7 +64,6 @@ public:
 
 private:
   bool dispatch_;
-
 };
 
 /**
@@ -294,7 +293,6 @@ private:
   void clear_handle_read_set (ACE_HANDLE handle);
 
   int post_process_socket_event (ACE_EH_Dispatch_Info &dispatch_info,int status);
-
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

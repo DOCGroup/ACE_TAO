@@ -147,7 +147,6 @@ protected:
 
   /// Keeps track of whether to unlink the underlying file in the
   bool const unlink_in_destructor_;
-
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

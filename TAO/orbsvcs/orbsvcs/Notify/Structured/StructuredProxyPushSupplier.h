@@ -52,7 +52,6 @@ public:
   TAO_Notify_StructuredProxyPushSupplier &operator= (TAO_Notify_StructuredProxyPushSupplier const &) = delete;
   TAO_Notify_StructuredProxyPushSupplier &operator= (TAO_Notify_StructuredProxyPushSupplier &&) = delete;
 
-
   void load_attrs (TAO_Notify::NVPList const& attrs) override;
   void validate () override;
 

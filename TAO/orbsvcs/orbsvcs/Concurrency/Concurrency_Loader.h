@@ -50,7 +50,6 @@ public:
  protected:
   /// Instance of the TAO_Concurrency_Server
   TAO_Concurrency_Server concurrency_server_;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -60,7 +60,6 @@ public:
 protected:
   /// The policy to return the current time of day
   TIME_POLICY time_policy_;
-
 };
 
 using ACE_Event = ACE_Event_T<ACE_System_Time_Policy>;

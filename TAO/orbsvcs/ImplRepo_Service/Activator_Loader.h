@@ -39,7 +39,6 @@ private:
   ImR_Activator_i service_;
   Activator_Options opts_;
   std::unique_ptr<ImR_Activator_ORB_Runner> runner_;
-
 };
 
 ACE_FACTORY_DECLARE (Activator, ImR_Activator_Loader)

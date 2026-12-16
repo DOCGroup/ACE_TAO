@@ -202,7 +202,6 @@ private:
 #if defined (ACE_HAS_ICONV)
   static iconv_t ACE_Ascii_To_Wide_iconv_env;
 #endif /* ACE_HAS_ICONV */
-
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

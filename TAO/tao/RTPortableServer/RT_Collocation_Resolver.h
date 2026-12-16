@@ -43,9 +43,7 @@ public:
 
   /// Is @a object collocated?
   CORBA::Boolean is_collocated (CORBA::Object_ptr object) const override;
-
 };
-
 
 ACE_STATIC_SVC_DECLARE_EXPORT (TAO_RTPortableServer, TAO_RT_Collocation_Resolver)
 ACE_FACTORY_DECLARE (TAO_RTPortableServer, TAO_RT_Collocation_Resolver)

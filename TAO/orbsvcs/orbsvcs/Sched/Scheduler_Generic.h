@@ -121,7 +121,6 @@ private:
   /// Display the schedule, task-by-task.
   void print_schedule ();
   /// @}
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

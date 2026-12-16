@@ -44,7 +44,6 @@ public:
   void reset_event_loop_thread (int call_reset,
                                 TAO_Leader_Follower &) override;
   /// @}
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

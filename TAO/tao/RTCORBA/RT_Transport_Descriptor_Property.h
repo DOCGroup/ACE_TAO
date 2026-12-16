@@ -45,7 +45,6 @@ public:
 protected:
   /// Properties can be chanined using the @c next_ pointer;
   TAO_RT_Transport_Descriptor_Property* next_ {};
-
 };
 
 /**

@@ -43,7 +43,6 @@ namespace TAO
         ~TP_Strategy_Factory() override;
 
         int init (int argc, ACE_TCHAR* argv[]) override;
-
     };
   }
 }

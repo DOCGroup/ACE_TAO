@@ -38,7 +38,6 @@ namespace TAO_FTRT {
     /// Initialize the TransactionDepth loader hooks.
     int init (int argc,
       ACE_TCHAR *[]) override;
-
   };
 }
 

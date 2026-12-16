@@ -45,7 +45,6 @@ public:
   ///
   void set_dscp_codepoint (TAO_ServerRequest &req,
                            TAO_Root_POA &poa) override;
-
 };
 
 ACE_STATIC_SVC_DECLARE_EXPORT (TAO_DiffServPolicy,

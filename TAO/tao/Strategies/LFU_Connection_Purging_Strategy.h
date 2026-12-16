@@ -40,7 +40,6 @@ public:
 
   /// Called when accessing an item from the cache
   void update_item (TAO_Transport& transport) override;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

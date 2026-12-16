@@ -287,7 +287,6 @@ protected:
 
   /// Log Flush Interval
   static ACE_Time_Value const log_flush_interval_;
-
 };
 
 bool TAO_Log_Serv_Export

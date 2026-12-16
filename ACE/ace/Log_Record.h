@@ -189,7 +189,6 @@ private:
 
   ///
   ACE_Log_Category_TSS* category_ {};
-
 };
 
 // Forward decls.

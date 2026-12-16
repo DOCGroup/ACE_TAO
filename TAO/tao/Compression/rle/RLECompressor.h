@@ -38,7 +38,6 @@ namespace TAO
         void decompress (
             ::Compression::Buffer const &source,
             ::Compression::Buffer &target) override;
-
     };
 }
 

@@ -40,7 +40,6 @@ public:
   void destroy () override;
 
   static const IOP::ServiceId SchedulingInfo;
-
 };
 
 class TAO_RTScheduler_Export Server_Interceptor :

@@ -54,7 +54,6 @@ public:
   Client (Client &&) = delete;
   Client &operator= (Client &&) = delete;
 
-
   /// The thread entry point.
   int svc () override;
 

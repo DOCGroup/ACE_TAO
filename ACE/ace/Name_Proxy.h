@@ -80,7 +80,6 @@ private:
 
   /// Connection to ACE_Name Server peer.
   ACE_SOCK_Stream peer_;
-
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

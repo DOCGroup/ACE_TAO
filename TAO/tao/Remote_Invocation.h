@@ -97,7 +97,6 @@ namespace TAO
 
     /// Intended byte order for message output stream
     int byte_order_;
-
   };
 
   struct TAO_Export CDR_Byte_Order_Guard

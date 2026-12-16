@@ -115,7 +115,6 @@ protected:
 
   /// Keeps track of whether we acquired the lock or failed.
   int owner_;
-
 };
 
 /**
@@ -279,7 +278,6 @@ private:
   // FUZZ: disable check_for_ACE_Guard
   using Guard_Type = ACE_Guard<ACE_LOCK>;
   // FUZZ: enable check_for_ACE_Guard
-
 };
 
 /**

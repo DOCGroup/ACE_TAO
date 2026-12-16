@@ -66,7 +66,6 @@ namespace TAO
       TP_Remote_Request (TP_Remote_Request &&) = delete;
       TP_Remote_Request &operator= (TP_Remote_Request &&) = delete;
 
-
     protected:
       /// Prepare this TP_Remote_Request object to be placed into the
       /// request queue.  This will cause the underlying TAO_ServerRequest

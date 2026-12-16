@@ -97,7 +97,6 @@ protected:
    * whether or not the return value should be freed.
    */
   CORBA::Any** dp_cache_;
-
 };
 
 /**

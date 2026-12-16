@@ -88,7 +88,6 @@ namespace ACE_TMCast
     LinkListener& operator= (LinkListener const&) = delete;
     LinkListener& operator= (LinkListener&&) = delete;
 
-
     static ACE_THR_FUNC_RETURN
     thread_thunk (void* arg)
     {

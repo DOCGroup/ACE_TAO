@@ -39,7 +39,6 @@ public:
     TAO_Operation_Details &opdetails,
     TAO_Target_Specification &spec,
     TAO_OutputCDR &msg) override;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

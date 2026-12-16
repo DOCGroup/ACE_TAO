@@ -52,7 +52,6 @@ public:
   int locked () const { return 1; }
   int remove () { return 0; }
   void dump () const {}
-
 };
 // FUZZ: enable check_for_ACE_Guard
 #endif /* ACE_MT_SAFE && ACE_MT_SAFE == 0 */

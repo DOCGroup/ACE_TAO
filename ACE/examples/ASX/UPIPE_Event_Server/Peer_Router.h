@@ -112,7 +112,6 @@ protected:
 
   // Factory for accepting new PEER_HANDLERs.
   Acceptor_Factory<PEER_HANDLER, PEER_KEY> *acceptor_;
-
 };
 
 #if defined (__ACE_INLINE__)

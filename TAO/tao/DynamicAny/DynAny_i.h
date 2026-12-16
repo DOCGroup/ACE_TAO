@@ -81,7 +81,6 @@ private:
 
   /// Called by both versions of init().
   void init_common ();
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

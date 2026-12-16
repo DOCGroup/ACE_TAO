@@ -63,7 +63,6 @@ public:
 private:
   /// Top element of stack
   TAO_Queued_Data *top_ {};
-
 };
 }
 

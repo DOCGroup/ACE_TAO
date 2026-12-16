@@ -111,7 +111,6 @@ public:
   int locked () const { return 1; }
   int remove () { return 0; }
   void dump () const {}
-
 };
 
 template <class ACE_LOCK>

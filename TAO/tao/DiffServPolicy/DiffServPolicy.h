@@ -34,7 +34,6 @@ public:
 
   /// Register the DiffServ ORB initializer.
   int init (int argc, ACE_TCHAR* []) override;
-
 };
 
 static int

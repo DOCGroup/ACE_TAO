@@ -209,7 +209,6 @@ private:
    * method.
    */
   long id_counter_;
-
 };
 
 #include "ace/Timer_List_T.cpp"
