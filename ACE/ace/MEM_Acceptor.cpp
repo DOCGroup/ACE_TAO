@@ -36,11 +36,7 @@ ACE_MEM_Acceptor::ACE_MEM_Acceptor ()
 ACE_MEM_Acceptor::~ACE_MEM_Acceptor ()
 {
   ACE_TRACE ("ACE_MEM_Acceptor::~ACE_MEM_Acceptor");
-#if defined (ACE_HAS_ALLOC_HOOKS)
-  ACE_Allocator::instance()->free(this->mmap_prefix_);
-#else
-  delete[] this->mmap_prefix_;
-#endif /* ACE_HAS_ALLOC_HOOKS */
+  ACE::strdelete (this->mmap_prefix_);
 }
 
 // General purpose routine for performing server ACE_SOCK creation.

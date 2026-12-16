@@ -60,13 +60,11 @@ ACE_MEM_Acceptor::mmap_prefix () const
 ACE_INLINE void
 ACE_MEM_Acceptor::mmap_prefix (ACE_TCHAR const *prefix)
 {
-  if (prefix == nullptr)
+  ACE_TCHAR *const replacement = ACE::strnew (prefix);
+  if (prefix == nullptr || replacement != nullptr)
     {
-      this->mmap_prefix_ = nullptr;
-    }
-  else
-    {
-      this->mmap_prefix_ = ACE::strnew (prefix);
+      ACE::strdelete (this->mmap_prefix_);
+      this->mmap_prefix_ = replacement;
     }
 }
 

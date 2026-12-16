@@ -437,6 +437,25 @@ test_concurrent (ACE_TCHAR const *prog,
 }
 
 static void
+test_mmap_prefix ()
+{
+  ACE_MEM_Acceptor acceptor;
+  ACE_TEST_ASSERT (acceptor.mmap_prefix () == nullptr);
+
+  ACE_TCHAR prefix[] = ACE_TEXT ("prefix");
+  acceptor.mmap_prefix (prefix);
+  prefix[0] = ACE_TEXT ('X');
+  ACE_TEST_ASSERT (ACE_OS::strcmp (acceptor.mmap_prefix (), ACE_TEXT ("prefix")) == 0);
+
+  acceptor.mmap_prefix (acceptor.mmap_prefix () + 3);
+  ACE_TEST_ASSERT (ACE_OS::strcmp (acceptor.mmap_prefix (), ACE_TEXT ("fix")) == 0);
+  acceptor.mmap_prefix (ACE_TEXT (""));
+  ACE_TEST_ASSERT (acceptor.mmap_prefix () != nullptr && *acceptor.mmap_prefix () == 0);
+  acceptor.mmap_prefix (nullptr);
+  ACE_TEST_ASSERT (acceptor.mmap_prefix () == nullptr);
+}
+
+static void
 test_address_constructors ()
 {
   ACE_MEM_Addr const ephemeral;
@@ -480,6 +499,7 @@ run_main (int argc, ACE_TCHAR *argv[])
       int status {};
 
       ACE_START_TEST (ACE_TEXT ("MEM_Stream_Test"));
+      test_mmap_prefix ();
       test_address_constructors ();
       test_same_host ();
 #ifndef ACE_LACKS_ACCEPT
