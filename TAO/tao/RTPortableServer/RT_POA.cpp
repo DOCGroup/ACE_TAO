@@ -323,80 +323,22 @@ TAO_RT_POA::create_stub_object (TAO::ObjectKey const &object_key,
 {
   CORBA::PolicyList_var policies (policy_list);
 
-  bool error {};
-
-  // Count the number of endpoints.
-  size_t const profile_count = this->endpoint_count ();
-
-  // Create a profile container and have acceptor registries populate
-  // it with profiles as appropriate.
   TAO_MProfile mprofile (0);
-
-  // Allocate space for storing the profiles.  There can never be more
-  // profiles than there are endpoints.  In some cases, there can be
-  // less profiles than endpoints.
-  int result =
-    mprofile.set (static_cast <CORBA::ULong> (profile_count));
-  if (result == -1)
-    {
-    error = true;
-  }
-
-  // Leave it to the filter to decide which acceptors/in which order
-  // go into the mprofile.
+  int result = mprofile.set (static_cast<CORBA::ULong> (this->endpoint_count ()));
   for (std::unique_ptr<TAO_Thread_Lane> const &lane : this->thread_pool_->lanes ())
     {
-      if (error)
+      if (result == -1)
         {
-        break;
-      }
+          break;
+        }
 
       if (this->lane_required (lane.get (), priority_bands))
         {
-          TAO_Acceptor_Registry const &acceptor_registry =
-            lane->resources ().acceptor_registry ();
-
-          result =
-            filter->fill_profile (object_key,
-                                  mprofile,
-                                  acceptor_registry.acceptors (),
-                                  lane->lane_priority ());
-          if (result == -1)
-            {
-            error = true;
-          }
+          TAO_Acceptor_Registry const &registry = lane->resources ().acceptor_registry ();
+          result = filter->fill_profile (object_key, mprofile, registry.acceptors (), lane->lane_priority ());
         }
     }
-
-  if (!error)
-    {
-    result = filter->encode_endpoints (mprofile);
-  }
-  if (result == -1)
-    {
-    error = true;
-  }
-
-  if (error)
-    {
-      throw ::CORBA::INTERNAL (
-        CORBA::SystemException::_tao_minor_code (
-          TAO_MPROFILE_CREATION_ERROR,
-          0),
-        CORBA::COMPLETED_NO);
-    }
-
-  // Make sure we have at least one profile.  <mp> may end up being
-  // empty if none of the acceptor endpoints have the right priority
-  // for this object, for example.
-  if (mprofile.profile_count () == 0)
-    {
-      throw ::CORBA::BAD_PARAM (
-        CORBA::SystemException::_tao_minor_code (
-          TAO_MPROFILE_CREATION_ERROR,
-          0),
-        CORBA::COMPLETED_NO);
-    }
+  this->encode_profile_endpoints (mprofile, *filter, result);
 
   return
     this->orb_core_.create_stub_object (mprofile, type_id, policies._retn ());

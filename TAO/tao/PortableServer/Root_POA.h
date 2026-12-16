@@ -534,6 +534,9 @@ protected:
                                    char const *type_id,
                                    CORBA::Short priority);
 
+  /// Encode endpoints after successful profile creation and require at least one profile.
+  static void encode_profile_endpoints (TAO_MProfile &mprofile, TAO_Acceptor_Filter &filter, int creation_result);
+
   TAO_Stub *create_stub_object (TAO::ObjectKey const &object_key,
                                 char const *type_id,
                                 CORBA::PolicyList *policy_list,
