@@ -221,16 +221,15 @@ run_main (int argc, ACE_TCHAR *argv[])
       ACE_INIT_LOG (ACE_TEXT("Pipe_Test-children"));
 
       ACE_Process_Options options;
-#  ifndef ACE_LACKS_VA_FUNCTIONS
-      options.command_line (ACE_TEXT ("%") ACE_TEXT_PRIs
-                            ACE_TEXT (" -c%") ACE_TEXT_PRIs,
-                            argc > 0 ? argv[0] : ACE_TEXT ("Pipe_Test"),
-                            close_pipe == 0 ? ACE_TEXT (" -d") : ACE_TEXT (""));
-#  else
-      ACE_UNUSED_ARG (cmdline_fmt);
-#  endif
-
-      ACE_exitcode status = 0;
+      ACE_TCHAR const *const child_args[] = {
+        argc > 0 ? argv[0] : ACE_TEXT ("Pipe_Test"), ACE_TEXT ("-c"),
+        close_pipe ? nullptr : ACE_TEXT ("-d"), nullptr
+      };
+      if (options.command_line (child_args) != 0)
+        {
+          ACE_END_TEST;
+          return 1;
+        }
 
       for (int i = 0; i < ::iterations; ++i)
         {
@@ -250,22 +249,34 @@ run_main (int argc, ACE_TCHAR *argv[])
                           server.getpid ()));
             }
 
-          // Wait for the process we just created to exit.
-          server.wait (&status);
-
-          // Check if child exited without error.
-          if (WIFEXITED (status) != 0
-              && WEXITSTATUS (status) != 0)
+          ACE_exitcode status {};
+          pid_t waited;
+          do
             {
-              ACE_ERROR ((LM_ERROR,
-                          ACE_TEXT ("Child of server %d finished with error ")
-                          ACE_TEXT ("exit status %d\n"),
-                          server.getpid (),
-                          WEXITSTATUS (status)));
+              waited = server.wait (&status);
+            }
+          while (waited == -1 && errno == EINTR);
 
+          if (waited == -1)
+            {
+              ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("wait")));
               ACE_END_TEST;
+              return 1;
+            }
 
-              ACE_OS::exit (WEXITSTATUS (status));
+          if (!WIFEXITED (status))
+            {
+              ACE_ERROR ((LM_ERROR, ACE_TEXT ("Child %d terminated abnormally\n"), server.getpid ()));
+              ACE_END_TEST;
+              return 1;
+            }
+
+          if (WEXITSTATUS (status) != 0)
+            {
+              ACE_ERROR ((LM_ERROR, ACE_TEXT ("Child %d exited with status %d\n"),
+                          server.getpid (), WEXITSTATUS (status)));
+              ACE_END_TEST;
+              return WEXITSTATUS (status);
             }
 
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Server %d finished\n"),
