@@ -28,6 +28,7 @@
 
 #include "test_config.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_unistd.h"
 #include "ace/Acceptor.h"
 #include "ace/Handle_Set.h"
@@ -484,7 +485,7 @@ client (void *arg)
                            ACE_TEXT ("open")),
                           0);
       command = "inc";
-      command_len = ACE_OS::strlen (command);
+      command_len = std::strlen (command);
 
 #ifndef ACE_LACKS_VA_FUNCTIONS
       if (stream.send (4,
@@ -495,7 +496,7 @@ client (void *arg)
                            ACE_TEXT ("send")),
                           0);
       command = "read";
-      command_len = ACE_OS::strlen (command);
+      command_len = std::strlen (command);
 
       if (stream.send (4,
                        &command_len, sizeof command_len,
@@ -524,7 +525,7 @@ client (void *arg)
     }
 
   command = "read";
-  command_len = ACE_OS::strlen (command);
+  command_len = std::strlen (command);
   ssize_t bytes_read = 0;
 
   if (connector.connect (stream, server_addr) == -1)

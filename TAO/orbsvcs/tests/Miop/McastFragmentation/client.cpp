@@ -1,4 +1,5 @@
 #include "ace/Task.h"
+#include <cstring>
 #include "ace/Atomic_Op_T.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
@@ -142,7 +143,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                            ACE_TEXT ("ERROR: wrong arguments\n")),
                           -1);
 
-      if (id_offset + client_threads >= ACE_OS::strlen (Test::ClientIDs))
+      if (id_offset + client_threads >= std::strlen (Test::ClientIDs))
         ACE_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("ERROR: too many clients\n")),
                           -1);

@@ -1,6 +1,7 @@
 #include "ACEXML/common/Transcode.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_main.h"
 
 void dump_utf16 (ACEXML_UTF16 const *data, size_t len)
@@ -53,7 +54,7 @@ ACE_TMAIN (int, ACE_TCHAR*[])
   ACEXML_Transcoder::utf16s2utf8s (org, decoded, MAXPATHLEN);
 
   ACE_DEBUG ((LM_DEBUG, "Transcoded UTF8 string:\n"));
-  ACE_HEX_DUMP ((LM_DEBUG, decoded, ACE_OS::strlen (decoded) + 1));
+  ACE_HEX_DUMP ((LM_DEBUG, decoded, std::strlen (decoded) + 1));
   ACE_DEBUG ((LM_DEBUG, "\n\n"));
 
   ACEXML_UTF16 after [18];

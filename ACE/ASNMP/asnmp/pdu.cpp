@@ -27,6 +27,7 @@
 #include <memory>
 #include "asnmp/pdu.h"       // include Pdu class definition
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_stdio.h"
 
 //=====================[ constructor no args ]=========================
@@ -153,7 +154,7 @@ char const * Pdu::to_string()
   int z;
 
    for ( z = 0; z < vb_count_; z++)
-       size += ACE_OS::strlen(vbs_[z]->to_string());
+       size += std::strlen(vbs_[z]->to_string());
 
   ACE_NEW_RETURN(output_, char[size], "");
 

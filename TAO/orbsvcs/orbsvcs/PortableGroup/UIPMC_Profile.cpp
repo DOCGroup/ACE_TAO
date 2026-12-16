@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/PortableGroup/UIPMC_Profile.h"
 #include "orbsvcs/PortableGroup/miopconf.h"
 #include "tao/CDR.h"
@@ -438,7 +439,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
   // Port can have name thus letters and '-' are allowed.
   static const char port_chars[] =
     "-0123456789ABCDEFGHIGKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
-  size_t port_len = ACE_OS::strlen (string);
+  size_t port_len = std::strlen (string);
   if (ACE_OS::strspn (string, port_chars) != port_len)
     {
       // Throw an exception if it's not a proper port
@@ -529,7 +530,7 @@ TAO_UIPMC_Profile::to_string () const
 
   size_t buflen = (8 /* "corbaloc" */ +
                    1 /* colon separator */ +
-                   ACE_OS::strlen (::the_prefix) + /* "miop" */
+                   std::strlen (::the_prefix) + /* "miop" */
                    1 /* colon separator */ +
                    1 /* miop major version */ +
                    1 /* decimal point */ +
@@ -570,7 +571,7 @@ TAO_UIPMC_Profile::to_string () const
 
   if (this->has_ref_version_)
     {
-      ACE_OS::sprintf (&buf[ACE_OS::strlen (buf)],
+      ACE_OS::sprintf (&buf[std::strlen (buf)],
                        "-" ACE_UINT32_FORMAT_SPECIFIER_ASCII,
                        this->ref_version_);
     }
@@ -578,14 +579,14 @@ TAO_UIPMC_Profile::to_string () const
 #if defined (ACE_HAS_IPV6)
   if (this->endpoint_.object_addr ().get_type () == AF_INET6)
     {
-      ACE_OS::sprintf (&buf[ACE_OS::strlen (buf)],
+      ACE_OS::sprintf (&buf[std::strlen (buf)],
                        "/[%s]:%d",
                        this->endpoint_.host (),
                        this->endpoint_.port ());
     }
   else
 #endif /* ACE_HAS_IPV6 */
-  ACE_OS::sprintf (&buf[ACE_OS::strlen (buf)],
+  ACE_OS::sprintf (&buf[std::strlen (buf)],
                    "/%s:%d",
                    this->endpoint_.host (),
                    this->endpoint_.port ());

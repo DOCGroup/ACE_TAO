@@ -496,10 +496,10 @@ TAO_Policies::TAO_Policies (TAO_Trader_Base& trader,
   for (CORBA::ULong j = 0; j < policies.length (); j++)
     {
       char const* pol_name = (char const*) policies[j].name;
-      size_t const length = (pol_name == nullptr) ? 0 : ACE_OS::strlen (pol_name);
+      size_t const length = (pol_name == nullptr) ? 0 : std::strlen (pol_name);
       int index = -1;
 
-      if (length < ACE_OS::strlen (POLICY_NAMES[HOP_COUNT]))
+      if (length < std::strlen (POLICY_NAMES[HOP_COUNT]))
         throw CosTrading::Lookup::IllegalPolicyName (pol_name);
 
       switch (pol_name[0])

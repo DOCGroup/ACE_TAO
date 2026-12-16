@@ -134,9 +134,9 @@ Handler::handle_input (ACE_HANDLE fd)
 
   char buffer[BUFSIZ];
   ssize_t result = ACE::recv (fd, buffer, sizeof buffer);
-  if (result != ssize_t (ACE_OS::strlen (message)))
+  if (result != ssize_t (std::strlen (message)))
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("Handler recv'd %b bytes; expected %B\n"),
-                result, ACE_OS::strlen (message)));
+                result, std::strlen (message)));
   buffer[result] = '\0';
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Handler::handle_input: %C\n"), buffer));
@@ -168,11 +168,11 @@ test_reactor_dispatch_order (ACE_Reactor &reactor)
   ssize_t result =
     ACE::send_n (handler.pipe_.write_handle (),
                  message,
-                 ACE_OS::strlen (message));
-  if (result != ssize_t (ACE_OS::strlen (message)))
+                 std::strlen (message));
+  if (result != ssize_t (std::strlen (message)))
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Handler sent %b bytes; should be %B\n"),
-                  result, ACE_OS::strlen (message)));
+                  result, std::strlen (message)));
       ok_to_go = false;
     }
 

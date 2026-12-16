@@ -9,6 +9,7 @@
  */
 
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_main.h"
 #include "ace/Service_Config.h"
 #include "ace/Proactor.h"
@@ -342,8 +343,8 @@ Sender::Sender ()
   // Moment of inspiration... :-)
   static char const *data = "Welcome to Irfan World! Irfan RULES here !!\n";
   this->welcome_message_.init (data,
-                               ACE_OS::strlen (data));
-  this->welcome_message_.wr_ptr (ACE_OS::strlen (data));
+                               std::strlen (data));
+  this->welcome_message_.wr_ptr (std::strlen (data));
 }
 
 Sender::~Sender ()

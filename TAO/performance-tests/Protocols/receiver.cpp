@@ -1,6 +1,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_unistd.h"
 #include "ace/Sample_History.h"
 #include "ace/High_Res_Timer.h"
@@ -366,7 +367,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_OS::fprintf (output_file,
                          "%s",
                          ior.in ());
-      ACE_ASSERT (result == ACE_OS::strlen (ior.in ()));
+      ACE_ASSERT (result == std::strlen (ior.in ()));
       ACE_UNUSED_ARG (result);
 
       ACE_OS::fclose (output_file);

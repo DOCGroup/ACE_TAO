@@ -586,7 +586,7 @@ ACE_Svc_Conf_Lexer::convert_to_utf8 (
             ACE_YY_CONVERSION_SPACE) == ACE_Encoding_Converter::CONVERSION_OK)
         {
           ACE_OS::strcpy (param->buffer->input_ + skip_bytes, target);
-          param->buffer->size_ = ACE_OS::strlen (target) + skip_bytes;
+          param->buffer->size_ = std::strlen (target) + skip_bytes;
           status = true;
         }
     }

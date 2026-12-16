@@ -2,6 +2,7 @@
 #include "ace/ace_wchar.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/Truncate.h"
 
 #include "ACEXML/common/HttpCharStream.h"
@@ -272,7 +273,7 @@ ACEXML_HttpCharStream::send_request ()
   char* path = ACE::strnew (ACE_TEXT_ALWAYS_CHAR (this->url_addr_->get_path_name()));
   std::unique_ptr<char[]> path_ptr (path);
   size_t commandsize = ACE_OS::strlen (path)
-                       + ACE_OS::strlen (this->url_addr_->get_host_name ())
+                       + std::strlen (this->url_addr_->get_host_name ())
                        + 20     // Extra
                        + 1      // NUL byte
                        + 16 ;   // Protocol filler...

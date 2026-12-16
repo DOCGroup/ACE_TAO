@@ -35,6 +35,7 @@
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_signal.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/os_include/netinet/os_tcp.h"
@@ -1287,7 +1288,7 @@ Client::initiate_write_stream ()
       this->handle_ == ACE_INVALID_HANDLE)
     return -1;
 
-  static size_t const complete_message_length = ACE_OS::strlen (complete_message);
+  static size_t const complete_message_length = std::strlen (complete_message);
 
 #if defined (ACE_WIN32)
   ACE_Message_Block *mb1 = 0,
@@ -1367,7 +1368,7 @@ Client::initiate_read_stream ()
     return -1;
 
   static size_t const complete_message_length =
-    ACE_OS::strlen (complete_message);
+    std::strlen (complete_message);
 
 #if defined (ACE_WIN32)
   ACE_Message_Block *mb1 = 0,
@@ -1796,7 +1797,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
   clients = 10;                   // number of clients
   loglevel = 0;                   // log level : only errors and highlights
   // Default transfer limit 50 messages per Sender
-  xfer_limit = 50 * ACE_OS::strlen (complete_message);
+  xfer_limit = 50 * std::strlen (complete_message);
 
   // Linux kernels up to at least 2.6.9 (RHEL 4) can't do full duplex aio.
 # if defined (ACE_LINUX)

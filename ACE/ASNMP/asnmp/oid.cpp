@@ -29,6 +29,7 @@
 #include "asnmp/oid.h"                  // include def for oid class
 #include <memory>
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_Memory.h"
 #include "ace/OS_NS_ctype.h"
@@ -50,7 +51,7 @@ Oid::Oid( char const * dotted_oid_string, size_t size)
   set_null();
 
   size_t z;
-  if ((z = ACE_OS::strlen(dotted_oid_string)) == 0) {
+  if ((z = std::strlen(dotted_oid_string)) == 0) {
     set_invalid();
     return;
   }
@@ -204,7 +205,7 @@ Oid& Oid::operator+=( char const *a)
 
   if ( *a=='.')
     a++;
-  size_t sz = ACE_OS::strlen(a);
+  size_t sz = std::strlen(a);
 
   if (valid()) {
     n = (smival.value.oid.len *SNMPCHARSIZE) + smival.value.oid.len + 1 + sz;
@@ -217,7 +218,7 @@ Oid& Oid::operator+=( char const *a)
         return *this;
       }
 
-   if (ACE_OS::strlen(ptr))
+   if (std::strlen(ptr))
      ACE_OS::strcat(ptr,".");
    ACE_OS::strcat(ptr,a);
    if ( smival.value.oid.len !=0) {
@@ -390,7 +391,7 @@ Oid& Oid::operator+=( const unsigned long i)
        return *this;
     }
 
-    if (ACE_OS::strlen(ptr))
+    if (std::strlen(ptr))
        ACE_OS::strcat(ptr,".");
 
     if (ACE_OS::sprintf( buffer,"%lu",i) != -1) {
@@ -518,7 +519,7 @@ int Oid::StrToOid( char const *string, SmiLPOID dstOid, size_t& how_many)
   unsigned long nz;
 
   if (string && *string) {
-     nz = ACE_OS::strlen( string);
+     nz = std::strlen( string);
     }
   else {
      dstOid->len = 0;
@@ -694,7 +695,7 @@ int Oid::OidToStr( SmiLPOID srcOid, unsigned long size,
       return -1;
 
     // verify len is not over
-    if (totLen + ACE_OS::strlen(szNumber) + 1 >= size)
+    if (totLen + std::strlen(szNumber) + 1 >= size)
       return -2;
 
     // if not at end, pad with a dot
@@ -705,7 +706,7 @@ int Oid::OidToStr( SmiLPOID srcOid, unsigned long size,
     ACE_OS::strcpy(string + totLen, szNumber);
 
     // adjust the total len
-    totLen += ACE_OS::strlen(szNumber);
+    totLen += std::strlen(szNumber);
   }
 
   how_many_bytes = totLen + 1;

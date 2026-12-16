@@ -106,7 +106,7 @@ HTTP_Handler::svc ()
           else
             {
               last[0] = '\n';
-              count = ACE_OS::strlen (last);
+              count = std::strlen (last);
               ACE_OS::memmove (buf, last, count + 1);
             }
         }

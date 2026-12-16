@@ -1,4 +1,5 @@
 #include "ace/Get_Opt.h"
+#include <cstring>
 #include "tao/ORB_Core.h"
 #include "tao/RTCORBA/Thread_Pool.h"
 #include "tao/RTPortableServer/RTPortableServer.h"
@@ -156,7 +157,7 @@ write_iors_to_file (CORBA::Object_ptr object,
                      "%s",
                      ior.in ());
 
-  ACE_ASSERT (result == ACE_OS::strlen (ior.in ()));
+  ACE_ASSERT (result == std::strlen (ior.in ()));
   ACE_UNUSED_ARG (result);
 
   ACE_OS::fclose (file);

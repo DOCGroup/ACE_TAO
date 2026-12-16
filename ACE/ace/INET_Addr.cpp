@@ -47,7 +47,7 @@ ACE_INET_Addr::addr_to_string (ACE_TCHAR s[],
     return -1;
 
   size_t total_len =
-    ACE_OS::strlen (hoststr)
+    std::strlen (hoststr)
     + 5 // strlen ("65535"), Assuming the max port number.
     + 1 // sizeof (':'), addr/port sep
     + 1; // sizeof ('\0'), terminating NUL
@@ -1042,7 +1042,7 @@ ACE_INET_Addr::get_host_addr (char *dst, int size) const
           char scope_buf[32];
           ACE_OS::snprintf (scope_buf, 32, "%%%u",
                             this->inet_addr_.in6_.sin6_scope_id);
-          if ((ACE_OS::strlen (ch)+ACE_OS::strlen (scope_buf)) < (size_t)size)
+          if ((std::strlen (ch)+std::strlen (scope_buf)) < (size_t)size)
             {
               ACE_OS::strcat (dst, scope_buf);
             }
