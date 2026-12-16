@@ -11,7 +11,7 @@ JAWS_Cache_Heap<EXT_ID,FACT,H_FN,E_FN>::JAWS_Cache_Heap (ACE_Allocator *alloc,
     maxsize_ (maxsize),
     size_ (0)
 {
-  if (this->allocator_ == 0)
+  if (this->allocator_ == nullptr)
     this->allocator_ = ACE_Allocator::instance ();
 
   size_t memsize
@@ -21,7 +21,7 @@ JAWS_Cache_Heap<EXT_ID,FACT,H_FN,E_FN>::JAWS_Cache_Heap (ACE_Allocator *alloc,
   if (this->heap_)
     {
       for (size_t i = 0; i < this->maxsize_; i++)
-        this->heap_[i] = 0;
+        this->heap_[i] = nullptr;
     }
   else
     {
@@ -33,7 +33,7 @@ JAWS_Cache_Heap<EXT_ID,FACT,H_FN,E_FN>::JAWS_Cache_Heap (ACE_Allocator *alloc,
 template <class EXT_ID, class FACT, class H_FN, class E_FN>
 JAWS_Cache_Heap<EXT_ID,FACT,H_FN,E_FN>::~JAWS_Cache_Heap ()
 {
-  if (this->heap_ != 0)
+  if (this->heap_ != nullptr)
     {
       for (size_t i = 0; i < this->maxsize_; i++)
         {
@@ -43,14 +43,14 @@ JAWS_Cache_Heap<EXT_ID,FACT,H_FN,E_FN>::~JAWS_Cache_Heap ()
                                      JAWS_Cache_Heap_Item,
                                      EXT_ID, FACT, H_FN, E_FN);
 
-              this->heap_[i] = 0;
+              this->heap_[i] = nullptr;
             }
         }
       this->allocator_->free (this->heap_);
-      this->heap_ = 0;
+      this->heap_ = nullptr;
     }
 
-  this->allocator_ = 0;
+  this->allocator_ = nullptr;
 }
 
 template <class EXT_ID, class FACT, class H_FN, class E_FN> int
@@ -97,7 +97,7 @@ JAWS_Cache_Heap<EXT_ID,FACT,H_FN,E_FN>::maxsize (Cache_Manager *cm,
         if (i < this->size_)
           new_heap[i] = this->heap_[i];
         else
-          new_heap[i] = 0;
+          new_heap[i] = nullptr;
 
       Cache_Heap_Item ** volatile temp = this->heap_;
       this->heap_ = new_heap;
@@ -154,7 +154,7 @@ JAWS_Cache_Heap<EXT_ID,FACT,H_FN,E_FN>::remove_i ()
   /* ASSERT: this->size_ > 0 */
   this->size_--;
   Cache_Heap_Item *temp = this->heap_[this->size_];
-  this->heap_[this->size_] = 0;
+  this->heap_[this->size_] = nullptr;
 
   size_t i = 1;
   while (2*i <= this->size_)
@@ -210,7 +210,7 @@ JAWS_Cache_Heap<EXT_ID,FACT,H_FN,E_FN>::remove (EXT_ID &ext_id,
     return -1;
 
   Cache_Heap_Item *item = this->heap_[0];
-  item->int_id_->heap_item (0);
+  item->int_id_->heap_item (nullptr);
 
   this->remove_i ();
 
@@ -228,7 +228,7 @@ JAWS_Cache_Heap<EXT_ID,FACT,H_FN,E_FN>::remove (EXT_ID &ext_id,
 template <class EXT_ID, class FACT, class H_FN, class E_FN> int
 JAWS_Cache_Heap<EXT_ID,FACT,H_FN,E_FN>::remove (void *item)
 {
-  if (item == 0)
+  if (item == nullptr)
     return 0;
 
   Cache_Heap_Item *real_item = (Cache_Heap_Item *) item;
@@ -237,7 +237,7 @@ JAWS_Cache_Heap<EXT_ID,FACT,H_FN,E_FN>::remove (void *item)
   if (this->heap_[real_item->heap_idx_] != real_item)
     return -1;
 
-  real_item->int_id_->heap_item (0);
+  real_item->int_id_->heap_item (nullptr);
   this->remove_i (real_item->heap_idx_);
 
   ACE_DES_FREE_TEMPLATE4(real_item, this->allocator_->free,
@@ -252,7 +252,7 @@ JAWS_Cache_Heap<EXT_ID,FACT,H_FN,E_FN>::remove (void *item)
 template <class EXT_ID, class FACT, class H_FN, class E_FN> int
 JAWS_Cache_Heap<EXT_ID,FACT,H_FN,E_FN>::adjust (void *item)
 {
-  if (item == 0)
+  if (item == nullptr)
     return 0;
 
   Cache_Heap_Item *real_item = (Cache_Heap_Item *) item;

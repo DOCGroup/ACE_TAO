@@ -71,7 +71,7 @@ private:
   int argc_;
 
   /// the actual command line arguments
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 
   /// The underlying ORB
   CORBA::ORB_var orb_;

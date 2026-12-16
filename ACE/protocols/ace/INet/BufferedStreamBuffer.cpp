@@ -17,7 +17,7 @@ namespace ACE
         typename std::basic_ios<ACE_CHAR_T, TR>::openmode mode)
       : bufsize_ (bufsz),
         mode_ (mode),
-        interceptor_ (0)
+        interceptor_ (nullptr)
       {
         char_type* p = 0;
         ACE_NEW_NORETURN (p, char_type [bufsz]);

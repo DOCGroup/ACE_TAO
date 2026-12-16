@@ -42,7 +42,7 @@ int NamingTask::svc()
     if (naming.init(orb_.in(),
                     poa.in(),
                     ACE_DEFAULT_MAP_SIZE,
-                    0,
+                    nullptr,
                     0) == 0) {
       std::cout << "The Naming Service Task is ready." << std::endl;
       initialized_ = true;

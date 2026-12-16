@@ -43,7 +43,7 @@ Segment_Sched_Param_Policy::importance (CORBA::Short importance)
 CORBA::Policy_ptr
 Segment_Sched_Param_Policy::copy ()
 {
-  Segment_Sched_Param_Policy *copy = 0;
+  Segment_Sched_Param_Policy *copy {};
   ACE_NEW_THROW_EX (copy,
                     Segment_Sched_Param_Policy,
                     CORBA::NO_MEMORY ());
@@ -92,8 +92,8 @@ MIF_Scheduler::~MIF_Scheduler ()
 {
   while (free_que_.message_count () > 0)
     {
-      DT *dt = 0;
-      ACE_Message_Block *msg = 0;
+      DT *dt {};
+      ACE_Message_Block *msg {};
       free_que_.dequeue_head (msg);
       dt = dynamic_cast<DT*> (msg);
       delete dt;
@@ -174,7 +174,7 @@ MIF_Scheduler::begin_new_scheduling_segment (RTScheduling::Current::IdType const
   if (desired_priority != 100)
     {
       //NOT Main Thread
-      DT* new_dt = 0;
+      DT* new_dt {};
       ACE_NEW (new_dt,
                DT (this->lock_,
                    count));
@@ -223,7 +223,7 @@ MIF_Scheduler::update_scheduling_segment (RTScheduling::Current::IdType const &/
                 "%t MIF_Scheduler::update_scheduling_segment - Importance %d\n",
                 desired_priority));
 
-  DT* new_dt = 0;
+  DT* new_dt {};
   ACE_NEW (new_dt,
            DT (this->lock_,
                count));
@@ -233,7 +233,7 @@ MIF_Scheduler::update_scheduling_segment (RTScheduling::Current::IdType const &/
   if (ready_que_.message_count () > 0)
     {
       DT* run_dt;
-      ACE_Message_Block* msg = 0;
+      ACE_Message_Block* msg {};
       ready_que_.dequeue_head (msg);
       run_dt = dynamic_cast<DT*> (msg);
       if ((desired_priority == 100) || run_dt->msg_priority () >= (unsigned int)desired_priority)
@@ -269,8 +269,8 @@ MIF_Scheduler::end_scheduling_segment (RTScheduling::Current::IdType const &guid
 
   if (ready_que_.message_count () > 0)
     {
-      DT* run_dt = 0;
-      ACE_Message_Block* msg = 0;
+      DT* run_dt {};
+      ACE_Message_Block* msg {};
       ready_que_.dequeue_head (msg);
       run_dt = dynamic_cast<DT*> (msg);
       lock_.acquire ();
@@ -362,8 +362,8 @@ MIF_Scheduler::send_request (PortableInterceptor::ClientRequestInfo_ptr request_
                       priority));
         }
 
-      DT* run_dt = 0;
-      ACE_Message_Block* msg = 0;
+      DT* run_dt {};
+      ACE_Message_Block* msg {};
       ready_que_.dequeue_head (msg);
       run_dt = dynamic_cast<DT*> (msg);
       run_dt->resume ();
@@ -461,8 +461,8 @@ MIF_Scheduler::send_reply (PortableInterceptor::ServerRequestInfo_ptr)
 
   if (ready_que_.message_count () > 0)
     {
-      DT* run_dt = 0;
-      ACE_Message_Block* msg = 0;
+      DT* run_dt {};
+      ACE_Message_Block* msg {};
       ready_que_.dequeue_head (msg);
       run_dt = dynamic_cast<DT*> (msg);
       lock_.acquire ();
@@ -477,8 +477,8 @@ MIF_Scheduler::send_exception (PortableInterceptor::ServerRequestInfo_ptr)
 {
   if (ready_que_.message_count () > 0)
     {
-      DT* run_dt = 0;
-      ACE_Message_Block* msg = 0;
+      DT* run_dt {};
+      ACE_Message_Block* msg {};
       ready_que_.dequeue_head (msg);
       run_dt = dynamic_cast<DT*> (msg);
       lock_.acquire ();
@@ -635,7 +635,7 @@ MIF_Scheduler::receive_other (PortableInterceptor::ClientRequestInfo_ptr)
                   guid->get_buffer (),
                   guid->length ());
 
-  DT* new_dt = 0;
+  DT* new_dt {};
   ACE_NEW (new_dt,
            DT (this->lock_,
                gu_id));
@@ -670,7 +670,7 @@ MIF_Scheduler::cancel (RTScheduling::Current::IdType const &)
 CORBA::PolicyList*
 MIF_Scheduler::scheduling_policies ()
 {
-  return 0;
+  return nullptr;
 }
 
 void
@@ -681,20 +681,20 @@ MIF_Scheduler::scheduling_policies (CORBA::PolicyList const &)
 CORBA::PolicyList*
 MIF_Scheduler::poa_policies ()
 {
-        return 0;
+        return nullptr;
 }
 
 char *
 MIF_Scheduler::scheduling_discipline_name ()
 {
-        return 0;
+        return nullptr;
 }
 
 RTScheduling::ResourceManager_ptr
 MIF_Scheduler::create_resource_manager (char const *,
                                         CORBA::Policy_ptr)
 {
-        return 0;
+        return nullptr;
 }
 
 void

@@ -232,7 +232,7 @@ ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::handle_close (ACE_HANDLE,
 {
   ACE_TRACE ("ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::handle_close");
   // Guard against multiple closes.
-  if (this->reactor () != 0)
+  if (this->reactor () != nullptr)
     {
       ACE_HANDLE handle = this->get_handle ();
 
@@ -248,7 +248,7 @@ ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::handle_close (ACE_HANDLE,
                     ACE_TEXT ("close\n")));
       // Set the Reactor to 0 so that we don't try to close down
       // again.
-      this->reactor (0);
+      this->reactor (nullptr);
     }
   return 0;
 }
@@ -266,7 +266,7 @@ ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::make_svc_handler (SVC_HANDLER *&sh)
 {
   ACE_TRACE ("ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::make_svc_handler");
 
-  if (sh == 0)
+  if (sh == nullptr)
     ACE_NEW_RETURN (sh,
                     SVC_HANDLER,
                     -1);
@@ -308,8 +308,8 @@ ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::accept_svc_handler
     }
 
   if (this->acceptor ().accept (svc_handler->peer (), // stream
-                                0, // remote address
-                                0, // timeout
+                                nullptr, // remote address
+                                nullptr, // timeout
                                 true, // restart
                                 reset_new_handle  // reset new handler
                                 ) == -1)
@@ -402,7 +402,7 @@ ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::handle_input (ACE_HANDLE listener)
       // Create a service handler, using the appropriate creation
       // strategy.
 
-      SVC_HANDLER *svc_handler = nullptr;
+      SVC_HANDLER *svc_handler {};
 
       if (this->make_svc_handler (svc_handler) == -1)
         {
@@ -500,9 +500,9 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::dump () const
   this->scheduling_strategy_->dump ();
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("delete_scheduling_strategy_ = %d"), delete_scheduling_strategy_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nservice_name_ = %s"),
-              this->service_name_ == 0 ? ACE_TEXT ("<unknown>") : this->service_name_));
+              this->service_name_ == nullptr ? ACE_TEXT ("<unknown>") : this->service_name_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nservice_description_ = %s"),
-              this->service_description_ == 0 ? ACE_TEXT ("<unknown>") : this->service_description_));
+              this->service_description_ == nullptr ? ACE_TEXT ("<unknown>") : this->service_description_));
   this->service_addr_.dump ();
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
@@ -545,7 +545,7 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::open
 {
   ACE_TRACE ("ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::open");
   return this->open
-    (local_addr, reactor, 0, 0, 0, 0, 0, 0, use_select, reuse_addr);
+    (local_addr, reactor, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, use_select, reuse_addr);
 }
 
 template <typename SVC_HANDLER, typename PEER_ACCEPTOR> int
@@ -563,11 +563,11 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::open
 {
   ACE_TRACE ("ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::open");
 
-  if (this->service_name_ == 0 && service_name != nullptr)
+  if (this->service_name_ == nullptr && service_name != nullptr)
     ACE_ALLOCATOR_RETURN (this->service_name_,
                           ACE_OS::strdup (service_name),
                           -1);
-  if (this->service_description_ == 0 && service_description != nullptr)
+  if (this->service_description_ == nullptr && service_description != nullptr)
     ACE_ALLOCATOR_RETURN (this->service_description_,
                           ACE_OS::strdup (service_description),
                           -1);
@@ -582,7 +582,7 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::open
 
   // Initialize the creation strategy.
 
-  if (cre_s == 0)
+  if (cre_s == nullptr)
     {
       ACE_NEW_RETURN (cre_s,
                       CREATION_STRATEGY,
@@ -593,7 +593,7 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::open
 
   // Initialize the accept strategy.
 
-  if (acc_s == 0)
+  if (acc_s == nullptr)
     {
       ACE_NEW_RETURN (acc_s,
                       ACCEPT_STRATEGY (this->reactor ()),
@@ -616,7 +616,7 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::open
 
   // Initialize the concurrency strategy.
 
-  if (con_s == 0)
+  if (con_s == nullptr)
     {
       ACE_NEW_RETURN (con_s,
                       CONCURRENCY_STRATEGY,
@@ -627,7 +627,7 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::open
 
   // Initialize the scheduling strategy.
 
-  if (sch_s == 0)
+  if (sch_s == nullptr)
     {
       ACE_NEW_RETURN (sch_s,
                       SCHEDULING_STRATEGY,
@@ -723,29 +723,29 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::handle_close (ACE_HANDLE,
 {
   ACE_TRACE ("ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::handle_close");
   // Guard against multiple closes.
-  if (this->reactor () != 0)
+  if (this->reactor () != nullptr)
     {
       ACE_HANDLE handle = this->get_handle ();
 
       if (this->delete_creation_strategy_)
         delete this->creation_strategy_;
       this->delete_creation_strategy_ = false;
-      this->creation_strategy_ = 0;
+      this->creation_strategy_ = nullptr;
 
       if (this->delete_accept_strategy_)
         delete this->accept_strategy_;
       this->delete_accept_strategy_ = false;
-      this->accept_strategy_ = 0;
+      this->accept_strategy_ = nullptr;
 
       if (this->delete_concurrency_strategy_)
         delete this->concurrency_strategy_;
       this->delete_concurrency_strategy_ = false;
-      this->concurrency_strategy_ = 0;
+      this->concurrency_strategy_ = nullptr;
 
       if (this->delete_scheduling_strategy_)
         delete this->scheduling_strategy_;
       this->delete_scheduling_strategy_ = false;
-      this->scheduling_strategy_ = 0;
+      this->scheduling_strategy_ = nullptr;
 
       // We must use the <handle> obtained *before* we deleted the
       // accept_strategy_...
@@ -756,7 +756,7 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::handle_close (ACE_HANDLE,
 
       // Set the Reactor to 0 so that we don't try to close down
       // again.
-      this->reactor (0);
+      this->reactor (nullptr);
     }
   return 0;
 }
@@ -851,11 +851,11 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::info (ACE_TCHAR **strp,
   ACE_TCHAR buf[BUFSIZ + additional];
   ACE_OS::snprintf (buf, sizeof buf,
                     ACE_TEXT ("%s\t %s #%s\n"),
-                    this->service_name_ == 0
+                    this->service_name_ == nullptr
                     ? ACE_TEXT ("<unknown>")
                     : this->service_name_,
                     service_addr_str,
-                    this->service_description_ == 0
+                    this->service_description_ == nullptr
                     ? ACE_TEXT ("<unknown>")
                     : this->service_description_);
 
@@ -903,7 +903,7 @@ ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::open
 
   // Initialize the concurrency strategy.
 
-  if (con_s == 0)
+  if (con_s == nullptr)
     {
       ACE_NEW_RETURN (con_s,
                       ACE_Concurrency_Strategy<SVC_HANDLER>,
@@ -924,7 +924,7 @@ ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::ACE_Oneshot_Acceptor ()
     delete_concurrency_strategy_ (false)
 {
   ACE_TRACE ("ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::ACE_Oneshot_Acceptor");
-  this->reactor (0);
+  this->reactor (nullptr);
 }
 
 template <typename SVC_HANDLER, typename PEER_ACCEPTOR>
@@ -969,7 +969,7 @@ ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::handle_close (ACE_HANDLE,
     {
       delete this->concurrency_strategy_;
       this->delete_concurrency_strategy_ = false;
-      this->concurrency_strategy_ = 0;
+      this->concurrency_strategy_ = nullptr;
     }
   // Note that if we aren't actually registered with the
   // ACE_Reactor then it's ok for this call to fail...
@@ -1020,7 +1020,7 @@ ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::register_handler
 {
   ACE_TRACE ("ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::register_handler");
   // Can't do this if we don't have a Reactor.
-  if (this->reactor () == 0)
+  if (this->reactor () == nullptr)
     {
       errno = EINVAL;
       return -1;
@@ -1073,7 +1073,7 @@ ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::shared_accept
    bool reset_new_handle)
 {
   ACE_TRACE ("ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::shared_accept");
-  if (svc_handler == 0)
+  if (svc_handler == nullptr)
     return -1;
 
   // Accept connection into the Svc_Handler.
@@ -1176,8 +1176,8 @@ ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::handle_input (ACE_HANDLE)
     }
 
   if (this->shared_accept (this->svc_handler_, // stream
-                           0, // remote address
-                           0, // timeout
+                           nullptr, // remote address
+                           nullptr, // timeout
                            this->restart_, // restart
                            reset_new_handle // reset new handle
                            ) == -1)

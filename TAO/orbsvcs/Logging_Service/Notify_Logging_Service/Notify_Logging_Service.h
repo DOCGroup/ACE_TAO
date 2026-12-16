@@ -63,7 +63,7 @@ protected:
 
   // = Data members
 
-  TAO_Notify_Service * notify_service_;
+  TAO_Notify_Service * notify_service_ {};
 
   CosNotifyChannelAdmin::EventChannelFactory_var notify_factory_;
   // The Factory.

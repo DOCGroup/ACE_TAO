@@ -52,7 +52,7 @@ test_setenv ()
 int
 check_temp_file (ACE_TString const &tmpfilename)
 {
-  ACE_DIRENT *dir = nullptr;
+  ACE_DIRENT *dir {};
   ACE_Dirent entr;
   ACE_stat stat;
   char filename[MAXPATHLEN + 1];

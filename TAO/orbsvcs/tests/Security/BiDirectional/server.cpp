@@ -6,7 +6,7 @@
 #include <memory>
 
 
-ACE_TCHAR const *ior_output_file = 0;
+ACE_TCHAR const *ior_output_file {};
 int no_iterations = 10;
 
 int

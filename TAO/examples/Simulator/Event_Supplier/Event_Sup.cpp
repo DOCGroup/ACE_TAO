@@ -32,7 +32,7 @@ Event_Supplier::Event_Supplier (int argc, ACE_TCHAR** argv)
 : argc_(argc),
   argv_(argv),
   total_messages_(10),
-  input_file_name_(0)
+  input_file_name_(nullptr)
 {
   navigation_.roll = navigation_.pitch = 0;
 }
@@ -101,7 +101,7 @@ void
 Event_Supplier::load_schedule_data
       (ACE_Unbounded_Queue<Schedule_Viewer_Data *> &schedule_data)
 {
-  Schedule_Viewer_Data *data = 0;
+  Schedule_Viewer_Data *data {};
 
   if (this->input_file_name_)
     {
@@ -170,7 +170,7 @@ Event_Supplier::load_schedule_data
     {
       ACE_NEW (data, Schedule_Viewer_Data);
 
-      char const *oper_name = 0;
+      char const *oper_name {};
       switch (i % 4)
       {
       case 0:
@@ -385,7 +385,7 @@ Event_Supplier::get_options (int argc, ACE_TCHAR *argv [])
             ACE_DEBUG ((LM_DEBUG,"Reading file!\n"));
           else
             {
-              this->input_file_name_ = 0;
+              this->input_file_name_ = nullptr;
               ACE_ERROR_RETURN ((LM_ERROR,
                                  "%s: file name must be specified with -f option",
                                  argv[0]),

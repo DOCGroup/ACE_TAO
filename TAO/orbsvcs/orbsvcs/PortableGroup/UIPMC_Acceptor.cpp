@@ -109,7 +109,7 @@ TAO_UIPMC_Acceptor::open (
   ACE_INET_Addr addr;
 
   char const *port_separator_loc = ACE_OS::strchr (address, ':');
-  char const *specified_hostname = nullptr;
+  char const *specified_hostname {};
   char tmp_host[MAXHOSTNAMELEN + 1];
 
 #if defined (ACE_HAS_IPV6)
@@ -138,7 +138,7 @@ TAO_UIPMC_Acceptor::open (
           if (cp_pos[1] == ':')    // Look for a port
             port_separator_loc = cp_pos + 1;
           else
-            port_separator_loc = 0;
+            port_separator_loc = nullptr;
           // Extract out just the host part of the address.
           size_t const len = cp_pos - (address + 1);
           ACE_OS::memcpy (tmp_host, address + 1, len);
@@ -192,7 +192,7 @@ TAO_UIPMC_Acceptor::open (
                   char *[this->endpoint_count_],
                   -1);
 
-  this->hosts_[0] = 0;
+  this->hosts_[0] = nullptr;
 
   if (this->hostname (orb_core,
                       addr,
@@ -279,7 +279,7 @@ TAO_UIPMC_Acceptor::open_i (
     } // End loop replacing all preferred_interfaces tokens.
 
   // Create our connection handler and pass it our configurtion options.
-  TAO_UIPMC_Mcast_Connection_Handler *connection_handler = nullptr;
+  TAO_UIPMC_Mcast_Connection_Handler *connection_handler {};
   ACE_NEW_RETURN (connection_handler,
                   TAO_UIPMC_Mcast_Connection_Handler (this->orb_core_),
                   -1);

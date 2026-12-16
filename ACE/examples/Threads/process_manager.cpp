@@ -32,11 +32,11 @@ public:
   ~ExitHandler () override;
   int handle_exit (ACE_Process *proc) override;
   int handle_timeout (ACE_Time_Value const &tv,
-                      void const *arg = 0) override;
+                      void const *arg = nullptr) override;
   int handle_close (ACE_HANDLE handle,
                     ACE_Reactor_Mask close_mask) override;
 private:
-  char const *name_;
+  char const *name_ {};
 };
 
 ExitHandler::ExitHandler (char const *name)
@@ -253,7 +253,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 #endif /* ACE_WIN32 */
 
-  ExitHandler *main_thread_work = 0;
+  ExitHandler *main_thread_work {};
   ACE_NEW_RETURN (main_thread_work,
                   ExitHandler ("main thread worker"),
                   1);

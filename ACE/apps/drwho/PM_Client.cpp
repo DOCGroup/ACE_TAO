@@ -58,7 +58,7 @@ PM_Client::process ()
   // out the associated information.
 
   for (Protocol_Record *prp = this->Protocol_Manager::get_each_friend ();
-       prp != 0;
+       prp != nullptr;
        prp = this->Protocol_Manager::get_each_friend ())
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -90,7 +90,7 @@ PM_Client::process ()
                         "*"));
 
           np = np->next_;
-          if (np == 0)
+          if (np == nullptr)
             break;
           else
             ACE_DEBUG ((LM_DEBUG,

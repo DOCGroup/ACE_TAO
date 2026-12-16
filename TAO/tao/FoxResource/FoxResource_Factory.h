@@ -45,7 +45,7 @@ namespace TAO
     FoxResource_Factory &operator= (FoxResource_Factory &&) = delete;
 
     /// Reactor created by this factory.
-    ACE_FoxReactor *reactor_impl_;
+    ACE_FoxReactor *reactor_impl_ {};
 
     FXApp *fxapp_;
   };

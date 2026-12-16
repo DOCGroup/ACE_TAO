@@ -20,7 +20,7 @@ namespace TAO
            TAO::Null_RefCount_Policy> tc_Bounds (CORBA::tk_except,
                                                  tc_bounds_id,
                                                  tc_bounds_name,
-                                                 0,
+                                                 nullptr,
                                                  0);
 
     char const tc_bad_kind_id[]   = "IDL:omg.org/CORBA/TypeCode/BadKind:1.0";
@@ -32,7 +32,7 @@ namespace TAO
            TAO::Null_RefCount_Policy> tc_BadKind (CORBA::tk_except,
                                                   tc_bad_kind_id,
                                                   tc_bad_kind_name,
-                                                  0,
+                                                  nullptr,
                                                   0);
   }
 }

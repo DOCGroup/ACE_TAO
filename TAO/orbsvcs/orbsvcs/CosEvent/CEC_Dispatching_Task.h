@@ -58,7 +58,7 @@ public:
 
 private:
   /// An per-task allocator
-  ACE_Allocator *allocator_;
+  ACE_Allocator *allocator_ {};
 
   /// Helper data structure to minimize memory allocations...
   ACE_Locked_Data_Block<ACE_Lock_Adapter<TAO_SYNCH_MUTEX> > data_block_;

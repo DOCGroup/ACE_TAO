@@ -35,7 +35,7 @@ TAO_GOA::create_id_for_reference (CORBA::Object_ptr the_ref)
 PortableGroup::IDs *
 TAO_GOA::reference_to_ids (CORBA::Object_ptr)
 {
-  return 0;
+  return nullptr;
 }
 
 void
@@ -91,7 +91,7 @@ TAO_GOA::new_POA (String const &name,
                   TAO_ORB_Core &orb_core,
                   TAO_Object_Adapter *object_adapter)
 {
-  TAO_GOA *poa = nullptr;
+  TAO_GOA *poa {};
 
   ACE_NEW_THROW_EX (poa,
                     TAO_GOA (name,
@@ -376,7 +376,7 @@ TAO_GOA::find_group_component (CORBA::Object_ptr const the_ref,
                                PortableGroup::TagGroupTaggedComponent &group)
 {
   TAO_MProfile const& profiles = the_ref->_stubobj ()->base_profiles ();
-  TAO_Profile const* profile;
+  TAO_Profile const* profile {};
   CORBA::ULong slot;
 
   // Iterate through the tagged profiles, and
@@ -434,7 +434,7 @@ TAO_GOA::create_group_acceptors (CORBA::Object_ptr the_ref,
                                  TAO_ORB_Core &orb_core)
 {
   TAO_MProfile const& profiles = the_ref->_stubobj ()->base_profiles ();
-  TAO_Profile const* profile;
+  TAO_Profile const* profile {};
   CORBA::ULong slot;
   int num = 0;
 
@@ -463,7 +463,7 @@ TAO_GOA::associate_group_with_ref (
       CORBA::Object_ptr obj_ref)
 {
   // Find the Group Component so that we can extract the Group ID.
-  PortableGroup::TagGroupTaggedComponent *tmp_group_id;
+  PortableGroup::TagGroupTaggedComponent *tmp_group_id {};
   ACE_NEW_THROW_EX (tmp_group_id,
                     PortableGroup::TagGroupTaggedComponent,
                     CORBA::NO_MEMORY (

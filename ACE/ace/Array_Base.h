@@ -173,10 +173,10 @@ protected:
   size_type cur_size_;
 
   /// Pointer to the array's storage buffer.
-  value_type * array_;
+  value_type * array_ {};
 
   /// Allocation strategy of the ACE_Array_Base.
-  ACE_Allocator * allocator_;
+  ACE_Allocator * allocator_ {};
 
   friend class ACE_Array_Iterator<T>;
 };

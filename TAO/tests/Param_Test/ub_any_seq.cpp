@@ -46,7 +46,7 @@ Test_AnySeq::dii_req_invoke (CORBA::Request *req)
 
   req->invoke ();
 
-  CORBA::AnySeq const* tmp = 0;
+  CORBA::AnySeq const* tmp {};
   req->return_value () >>= tmp;
   this->ret_ = new CORBA::AnySeq (*tmp);
 

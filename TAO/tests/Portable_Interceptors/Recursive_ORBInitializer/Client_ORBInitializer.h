@@ -33,7 +33,7 @@ public:
   int pre_init_called;
   int post_init_called;
 private:
-  Client_ORBInitializer *second_;
+  Client_ORBInitializer *second_ {};
 };
 
 #if defined(_MSC_VER)

@@ -16,7 +16,7 @@ register_factories (CORBA::ORB_ptr orb)
 {
   // Create and register factories.
 
-  obvmod::tcOffset1_init *factory1 = 0;
+  obvmod::tcOffset1_init *factory1 {};
   ACE_NEW_RETURN (factory1,
                   obvmod::tcOffset1_init,
                   -1);
@@ -26,7 +26,7 @@ register_factories (CORBA::ORB_ptr orb)
 
   factory1->_remove_ref ();
 
-  obvmod::tcOffset003_init *factory3 = 0;
+  obvmod::tcOffset003_init *factory3 {};
   ACE_NEW_RETURN (factory3,
                   obvmod::tcOffset003_init,
                   -1);
@@ -36,7 +36,7 @@ register_factories (CORBA::ORB_ptr orb)
 
   factory3->_remove_ref ();
 
-  obvmod::tcOffset00005_init *factory5 = 0;
+  obvmod::tcOffset00005_init *factory5 {};
   ACE_NEW_RETURN (factory5,
                   obvmod::tcOffset00005_init,
                   -1);
@@ -46,7 +46,7 @@ register_factories (CORBA::ORB_ptr orb)
 
   factory5->_remove_ref ();
 
-  obvmod::tcOffset0000007_init *factory7 = 0;
+  obvmod::tcOffset0000007_init *factory7 {};
   ACE_NEW_RETURN (factory7,
                   obvmod::tcOffset0000007_init,
                   -1);

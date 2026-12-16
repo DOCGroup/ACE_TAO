@@ -101,7 +101,7 @@ ACE_Streambuf_T<STREAM>::get_handle ()
 template <class STREAM>
 ACE_IOStream<STREAM>::ACE_IOStream (STREAM &stream,
                                     u_int streambuf_size)
-  : iostream (0),
+  : iostream (nullptr),
     STREAM (stream)
 {
   ACE_NEW (streambuf_,
@@ -112,7 +112,7 @@ ACE_IOStream<STREAM>::ACE_IOStream (STREAM &stream,
 
 template <class STREAM>
 ACE_IOStream<STREAM>::ACE_IOStream (u_int streambuf_size)
-  : iostream (0)
+  : iostream (nullptr)
 {
   ACE_NEW (this->streambuf_,
            ACE_Streambuf_T<STREAM> ((STREAM *) this,

@@ -14,7 +14,7 @@ ACEXML_InputSource::ACEXML_InputSource (ACEXML_CharStream *stm)
   : charStream_ (stm),
     encoding_ (ACE::strnew (stm->getEncoding())),
     publicId_ (0),
-    systemId_ (stm->getSystemId() ? ACE::strnew (stm->getSystemId()): 0)
+    systemId_ (stm->getSystemId() ? ACE::strnew (stm->getSystemId()): nullptr)
 {
 }
 

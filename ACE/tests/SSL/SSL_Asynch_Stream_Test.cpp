@@ -142,9 +142,9 @@ disable_signal (int sigmin, int sigmax)
 # if defined (ACE_LACKS_PTHREAD_THR_SIGSETMASK)
   // In multi-threaded application this is not POSIX compliant
   // but let's leave it just in case.
-  if (ACE_OS::sigprocmask (SIG_BLOCK, &signal_set, 0) != 0)
+  if (ACE_OS::sigprocmask (SIG_BLOCK, &signal_set, nullptr) != 0)
 # else
-  if (ACE_OS::thr_sigsetmask (SIG_BLOCK, &signal_set, 0) != 0)
+  if (ACE_OS::thr_sigsetmask (SIG_BLOCK, &signal_set, nullptr) != 0)
 # endif /* ACE_LACKS_PTHREAD_THR_SIGSETMASK */
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Error: (%P|%t): %p\n"),
@@ -417,7 +417,7 @@ Server_Acceptor::handle_input (ACE_HANDLE)
                        ACE_TEXT ("(%t) %p\n"),
                        ACE_TEXT ("accept")),
                       -1);
-  Server_Handler *new_handler = 0;
+  Server_Handler *new_handler {};
   ACE_NEW_RETURN (new_handler, Server_Handler, -1);
   if (new_handler->open (new_stream.get_handle ()) != 0)
     delete new_handler;
@@ -474,7 +474,7 @@ start_clients (void *)
           continue;
         }
 
-      Client_Handler *new_handler = 0;
+      Client_Handler *new_handler {};
       ACE_NEW_RETURN (new_handler, Client_Handler, (ACE_THR_FUNC_RETURN)-1);
       if (new_handler->open (stream.get_handle ()) != 0)
         {

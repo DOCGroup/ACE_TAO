@@ -45,7 +45,7 @@ consumer (void *args)
   // message with a length == 0, which signals us to quit.
   for (char c = 'z'; ; c--)
     {
-      ACE_Message_Block *mb = nullptr;
+      ACE_Message_Block *mb {};
 
       int result = msg_queue->dequeue_head (mb);
 
@@ -91,7 +91,7 @@ producer (void *args)
   ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue =
     reinterpret_cast<ACE_Message_Queue<ACE_MT_SYNCH> *> (args);
 
-  ACE_Message_Block *mb = nullptr;
+  ACE_Message_Block *mb {};
 
   for (char const *c = ACE_ALPHABET; *c != '\0'; c++)
     {

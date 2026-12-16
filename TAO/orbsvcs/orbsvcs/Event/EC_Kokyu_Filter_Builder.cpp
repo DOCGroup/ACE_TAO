@@ -200,8 +200,8 @@ TAO_EC_Kokyu_Filter_Builder::recursive_build (
 
       RtecBase::handle_t conj_rt_info = parent_info;
 
-      TAO_EC_Filter** children;
-      ACE_NEW_RETURN (children, TAO_EC_Filter*[n], 0);
+      TAO_EC_Filter** children {};
+      ACE_NEW_RETURN (children, TAO_EC_Filter*[n], nullptr);
       for (CORBA::ULong i = 0; i != n; ++i)
         {
           children[i] = this->recursive_build (supplier, qos, pos,
@@ -209,7 +209,7 @@ TAO_EC_Kokyu_Filter_Builder::recursive_build (
                                                conj_rt_info);
         }
 
-      TAO_EC_Kokyu_Filter *filter;
+      TAO_EC_Kokyu_Filter *filter {};
       ACE_NEW_RETURN (filter,
                       TAO_EC_Kokyu_Filter (name.c_str (),
                                            conj_rt_info,
@@ -219,7 +219,7 @@ TAO_EC_Kokyu_Filter_Builder::recursive_build (
                                            conj_rt_info,
                                            conj_rt_info,
                                            RtecScheduler::CONJUNCTION),
-                      0);
+                      nullptr);
       TAO_EC_QOS_Info qos_info;
       filter->get_qos_info (qos_info);
       // @@
@@ -242,15 +242,15 @@ TAO_EC_Kokyu_Filter_Builder::recursive_build (
 
       CORBA::ULong n = this->count_children (qos, pos);
 
-      TAO_EC_Filter** children;
-      ACE_NEW_RETURN (children, TAO_EC_Filter*[n], 0);
+      TAO_EC_Filter** children {};
+      ACE_NEW_RETURN (children, TAO_EC_Filter*[n], nullptr);
       for (CORBA::ULong i = 0; i != n; ++i)
         {
           children[i] = this->recursive_build (supplier, qos, pos,
                                                scheduler,
                                                disj_rt_info);
         }
-      TAO_EC_Kokyu_Filter *filter;
+      TAO_EC_Kokyu_Filter *filter {};
       ACE_NEW_RETURN (filter,
                       TAO_EC_Kokyu_Filter (name.c_str (),
                                            disj_rt_info,
@@ -260,7 +260,7 @@ TAO_EC_Kokyu_Filter_Builder::recursive_build (
                                            disj_rt_info,
                                            disj_rt_info,
                                            RtecScheduler::DISJUNCTION),
-                      0);
+                      nullptr);
 
       TAO_EC_QOS_Info qos_info;
       filter->get_qos_info (qos_info);
@@ -296,7 +296,7 @@ TAO_EC_Kokyu_Filter_Builder::recursive_build (
           static_cast<RtecScheduler::Period_t> (e.header.creation_time);
 
 #if 1 //by VS original code replaced with this
-        RtecScheduler::RT_Info* consumer_rt_info_ptr;
+        RtecScheduler::RT_Info* consumer_rt_info_ptr {};
 
         consumer_rt_info_ptr = scheduler->get (h_consumer_rt_info);
         scheduler->set (qos_info.rt_info,
@@ -356,7 +356,7 @@ TAO_EC_Kokyu_Filter_Builder::recursive_build (
   ACE_CString name = info->entry_point.in ();
 
   pos++;
-  TAO_EC_Kokyu_Filter *filter;
+  TAO_EC_Kokyu_Filter *filter {};
   ACE_NEW_RETURN (filter,
                   TAO_EC_Kokyu_Filter (name.c_str (),
                                        parent_info,
@@ -365,7 +365,7 @@ TAO_EC_Kokyu_Filter_Builder::recursive_build (
                                        parent_info,
                                        parent_info,
                                        RtecScheduler::OPERATION),
-                  0);
+                  nullptr);
 
   TAO_EC_QOS_Info qos_info;
   filter->get_qos_info (qos_info);

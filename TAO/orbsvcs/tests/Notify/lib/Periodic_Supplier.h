@@ -63,7 +63,7 @@ protected:
   void send_prologue ();
 
   /// All tasks synch at this barrier.
-  ACE_Barrier* barrier_;
+  ACE_Barrier* barrier_ {};
 
   /// The event to send.
   TAO_Notify_Tests_StructuredEvent event_;
@@ -98,7 +98,7 @@ protected:
   Task_Stats stats_;
 
   /// Client
-  TAO_Notify_Tests_Task_Callback* client_;
+  TAO_Notify_Tests_Task_Callback* client_ {};
 };
 
 #include /**/ "ace/post.h"

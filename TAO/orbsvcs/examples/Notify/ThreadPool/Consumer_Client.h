@@ -58,7 +58,7 @@ protected:
   int consumer_done_count_;
 
   /// The Consumer.
-  TAO_Notify_ThreadPool_Consumer* consumer_;
+  TAO_Notify_ThreadPool_Consumer* consumer_ {};
 
   /// ProxySuppler Thread count.
   int proxy_supplier_thread_count_;

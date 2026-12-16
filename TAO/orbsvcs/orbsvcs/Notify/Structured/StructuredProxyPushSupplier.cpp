@@ -34,7 +34,7 @@ void
 TAO_Notify_StructuredProxyPushSupplier::connect_structured_push_consumer (CosNotifyComm::StructuredPushConsumer_ptr push_consumer)
 {
   // Convert Consumer to Base Type
-  TAO_Notify_StructuredPushConsumer* consumer;
+  TAO_Notify_StructuredPushConsumer* consumer {};
   ACE_NEW_THROW_EX (consumer,
                     TAO_Notify_StructuredPushConsumer (this),
                     CORBA::NO_MEMORY ());

@@ -19,7 +19,7 @@ ACEXML_Element_Tree_Node::next (ACEXML_Element_Tree_Node * n)
 ACEXML_INLINE
 ACEXML_Element_Tree_Name_Node::ACEXML_Element_Tree_Name_Node (ACEXML_Char const *name,
                                                               int release)
-  : name_ (name, 0, release)
+  : name_ (name, nullptr, release)
 {
 }
 
@@ -74,17 +74,17 @@ ACEXML_Element_Tree_List_Stack::push (ACEXML_Element_Tree_List_Node *n)
 ACEXML_INLINE ACEXML_Element_Tree_List_Node *
 ACEXML_Element_Tree_List_Stack::pop ()
 {
-  if (this->top_ != 0)
+  if (this->top_ != nullptr)
     {
       ACEXML_Element_Tree_List_Node *ptr = this->top_;
       this->top_ = this->top_->pop_next_;
       return ptr;
     }
-  return 0;
+  return nullptr;
 }
 
 ACEXML_INLINE int
 ACEXML_Element_Tree_List_Stack::empty ()
 {
-  return this->top_ == 0;
+  return this->top_ == nullptr;
 }

@@ -143,14 +143,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      Test::Client_Request_Interceptor* cri = 0;
+      Test::Client_Request_Interceptor* cri {};
       ACE_NEW_RETURN (cri,
                       Test::Client_Request_Interceptor (CLIENT_ORB_ID,
                                                         test_transport_current),
                       -1);
       PortableInterceptor::ClientRequestInterceptor_var cri_safe (cri);
 
-      PortableInterceptor::ORBInitializer_ptr temp_initializer = 0;
+      PortableInterceptor::ORBInitializer_ptr temp_initializer {};
       ACE_NEW_RETURN (temp_initializer,
                       Test::Client_ORBInitializer (cri),
                       -1);

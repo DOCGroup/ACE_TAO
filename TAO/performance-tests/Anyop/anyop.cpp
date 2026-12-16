@@ -379,7 +379,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 ACE_hrtime_t now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
-                Param_Test::Fixed_Struct const *o = 0;
+                Param_Test::Fixed_Struct const *o {};
 
                 result = any >>= o;
               }
@@ -387,7 +387,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               {
                 any <<= i;
 
-                Param_Test::Fixed_Struct const *o = 0;
+                Param_Test::Fixed_Struct const *o {};
 
                 ACE_hrtime_t start = ACE_OS::gethrtime ();
 
@@ -457,7 +457,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 ACE_hrtime_t now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
-                Param_Test::Fixed_Struct const *o = 0;
+                Param_Test::Fixed_Struct const *o {};
 
                 result = any >>= o;
               }
@@ -465,7 +465,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               {
                 any <<= i;
 
-                Param_Test::Fixed_Struct const *o = 0;
+                Param_Test::Fixed_Struct const *o {};
 
                 ACE_hrtime_t start = ACE_OS::gethrtime ();
 
@@ -534,7 +534,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 ACE_hrtime_t now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
-                Param_Test::Long_Seq const *o = 0;
+                Param_Test::Long_Seq const *o {};
 
                 result = any >>= o;
               }
@@ -542,7 +542,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               {
                 any <<= i;
 
-                Param_Test::Long_Seq const *o = 0;
+                Param_Test::Long_Seq const *o {};
 
                 ACE_hrtime_t start = ACE_OS::gethrtime ();
 
@@ -612,7 +612,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 ACE_hrtime_t now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
-                Param_Test::Long_Seq const *o = 0;
+                Param_Test::Long_Seq const *o {};
 
                 result = any >>= o;
               }
@@ -620,7 +620,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               {
                 any <<= i;
 
-                Param_Test::Long_Seq const *o = 0;
+                Param_Test::Long_Seq const *o {};
 
                 ACE_hrtime_t start = ACE_OS::gethrtime ();
 
@@ -682,7 +682,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 ACE_hrtime_t now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
-                CORBA::Any const *o;
+                CORBA::Any const *o {};
                 CORBA::Short oo;
 
                 result = any >>= o;
@@ -692,7 +692,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               {
                 any <<= i;
 
-                CORBA::Any const *o;
+                CORBA::Any const *o {};
                 CORBA::Short oo;
 
                 ACE_hrtime_t start = ACE_OS::gethrtime ();
@@ -760,7 +760,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 ACE_hrtime_t now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
-                CORBA::Any const *o;
+                CORBA::Any const *o {};
                 CORBA::Short oo;
 
                 result = any >>= o;
@@ -770,7 +770,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               {
                 any <<= i;
 
-                CORBA::Any const *o;
+                CORBA::Any const *o {};
                 CORBA::Short oo;
 
                 ACE_hrtime_t start = ACE_OS::gethrtime ();
@@ -834,7 +834,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 ACE_hrtime_t now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
-                char const *o;
+                char const *o {};
 
                 result = any >>= o;
                   }
@@ -842,7 +842,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               {
                 any <<= i;
 
-                char const *o;
+                char const *o {};
 
                 ACE_hrtime_t start = ACE_OS::gethrtime ();
 

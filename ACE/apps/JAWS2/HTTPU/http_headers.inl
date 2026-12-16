@@ -41,5 +41,5 @@ ACE_INLINE char const *
 HTTP_Headers::header_strings (int name) const
 {
   HTTP_Hdr_Node const **hn = this->header_nodes_->find (name);
-  return ((hn && *hn) ? (*hn)->format () : 0);
+  return ((hn && *hn) ? (*hn)->format () : nullptr);
 }

@@ -24,7 +24,7 @@ public:
 
 private:
   // = data_ will be thread-specific data so it doesn't need a lock.
-  void *data_;
+  void *data_ {};
 };
 
 using TSS_DATA = ACE_TSS_Singleton<TSS_Data, ACE_SYNCH_MUTEX>;

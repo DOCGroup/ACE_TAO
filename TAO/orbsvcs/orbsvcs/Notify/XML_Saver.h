@@ -54,7 +54,7 @@ private:
 
 private:
   /// A stream representing our current output.
-  FILE * output_;
+  FILE * output_ {};
   bool close_out_;
 
   /// the name of the output file

@@ -68,11 +68,11 @@ private:
   ACE_CString queue_item_stat_name_;
   ACE_CString overflow_stat_name_;
 
-  Monitor_Base * queue_item_count_;
-  Monitor_Base * overflows_;
+  Monitor_Base * queue_item_count_ {};
+  Monitor_Base * overflows_ {};
 
-  TAO_MonitorEventChannel* event_channel_;
-  TAO_MonitorConsumerAdmin * admin_;
+  TAO_MonitorEventChannel* event_channel_ {};
+  TAO_MonitorConsumerAdmin * admin_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

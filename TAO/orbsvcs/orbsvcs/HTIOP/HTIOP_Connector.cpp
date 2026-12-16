@@ -184,17 +184,17 @@ TAO::HTIOP::Connector::make_connection (TAO::Profile_Transport_Resolver *,
 
   // This is where we need to set the ACE::HTBP::Stream to the connection
   // handler.
-  TAO::HTIOP::Connection_Handler *svc_handler = nullptr;
+  TAO::HTIOP::Connection_Handler *svc_handler {};
 
   // In more traditional connectors, the following code would be part of a
   // strategized connector's connect() method. This include making the
   // handler, attaching the session, and activating the handler.
 
   // Instantiate a ACE::HTBP::Session
-  ACE::HTBP::Session *session = nullptr;
+  ACE::HTBP::Session *session {};
   if (ACE::HTBP::Session::find_session (session_id, session) == -1)
     {
-      ACE_INET_Addr *proxy = nullptr;
+      ACE_INET_Addr *proxy {};
       ACE_NEW_RETURN (proxy,
                       ACE_INET_Addr(static_cast<u_short> (proxy_port),proxy_host.c_str()),
                       0);
@@ -320,7 +320,7 @@ TAO::HTIOP::Connector::create_profile (TAO_InputCDR& cdr)
   TAO_Profile *pfile;
   ACE_NEW_RETURN (pfile,
                   TAO::HTIOP::Profile (this->orb_core ()),
-                  0);
+                  nullptr);
 
   int r = pfile->decode (cdr);
   if (r == -1)
@@ -343,7 +343,7 @@ TAO::HTIOP::Connector::make_profile ()
   // or:
   //    host:port/object_key
 
-  TAO_Profile *profile = nullptr;
+  TAO_Profile *profile {};
   ACE_NEW_THROW_EX (profile,
                     TAO::HTIOP::Profile (this->orb_core ()),
                     CORBA::NO_MEMORY (
@@ -389,7 +389,7 @@ TAO::HTIOP::Endpoint *
 TAO::HTIOP::Connector::remote_endpoint (TAO_Endpoint *endpoint)
 {
   if (endpoint->tag () != OCI_TAG_HTIOP_PROFILE)
-    return 0;
+    return nullptr;
 
   TAO::HTIOP::Endpoint *htiop_endpoint =
     dynamic_cast<TAO::HTIOP::Endpoint *> (endpoint );

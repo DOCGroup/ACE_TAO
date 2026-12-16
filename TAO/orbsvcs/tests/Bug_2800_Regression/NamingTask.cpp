@@ -57,7 +57,7 @@ int NamingTask::svc()
     if (naming.init(orb_.in(),
                     poa.in(),
                     ACE_DEFAULT_MAP_SIZE,
-                    0,
+                    nullptr,
                     0,
                     0,
                     TAO_NAMING_BASE_ADDR,

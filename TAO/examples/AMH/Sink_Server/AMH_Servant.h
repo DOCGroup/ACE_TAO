@@ -32,7 +32,7 @@ public:
                     Test::Timestamp send_time) override;
 
 protected:
-  ACE_Reactor *reactor_;
+  ACE_Reactor *reactor_ {};
   int sleep_time_;
 };
 

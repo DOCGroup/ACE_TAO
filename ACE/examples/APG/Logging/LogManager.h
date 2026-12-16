@@ -27,7 +27,7 @@ public:
   // Exclude 1
 private:
   ofstream *log_stream_;
-  ACE_OSTREAM_TYPE *output_stream_;
+  ACE_OSTREAM_TYPE *output_stream_ {};
   // Exclude 1
 };
 // Listing 1
@@ -83,7 +83,7 @@ LogManager::redirectToCallback (ACE_Log_Msg_Callback * callback)
 {
   ACE_Log_Msg_Callback *previous =
     ACE_LOG_MSG->msg_callback (callback);
-  if (callback == 0)
+  if (callback == nullptr)
     ACE_LOG_MSG->clr_flags (ACE_Log_Msg::MSG_CALLBACK);
   else
     ACE_LOG_MSG->set_flags (ACE_Log_Msg::MSG_CALLBACK);

@@ -120,7 +120,7 @@ ACE_Test_Output::set_output (ACE_TCHAR const *filename, int append)
   if (this->output_file_->bad ())
     return -1;
 #else /* when ACE_LACKS_IOSTREAM_TOTALLY */
-  ACE_TCHAR *fmode = 0;
+  ACE_TCHAR *fmode {};
   if (append)
     fmode = ACE_TEXT ("a");
   else

@@ -25,7 +25,7 @@ ACE_Process_Mutex coordMutex("Coord-Mutex");
 // Listing 2 code/ch17
 HASH_MAP* smap (ALLOCATOR *shmem_allocator)
 {
-  void *db = nullptr;
+  void *db {};
   if (shmem_allocator->find (MAP_NAME, db) == 0)
     return (HASH_MAP *) db;
   size_t hash_table_size = sizeof (HASH_MAP);

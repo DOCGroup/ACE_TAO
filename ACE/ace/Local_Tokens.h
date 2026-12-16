@@ -157,7 +157,7 @@ public:
   ACE_TOKEN_CONST::MUTEX lock_;
 
   /// Pointer to next in list.
-  ACE_TPQ_Entry *next_;
+  ACE_TPQ_Entry *next_ {};
 
   /// Get whether this client is blocked waiting for a token.
   int waiting () const;
@@ -170,13 +170,13 @@ private:
   int waiting_;
 
   /// Proxy.
-  ACE_Token_Proxy *proxy_;
+  ACE_Token_Proxy *proxy_ {};
 
   /// Nesting level.
   int nesting_level_;
 
   /// Arg.
-  void *arg_;
+  void *arg_ {};
 
   /// Client id.
   ACE_TCHAR client_id_[ACE_MAXCLIENTIDLEN];
@@ -321,10 +321,10 @@ public:
 
 protected:
   /// Head.
-  ACE_TPQ_Entry *head_;
+  ACE_TPQ_Entry *head_ {};
 
   /// Tail.
-  ACE_TPQ_Entry *tail_;
+  ACE_TPQ_Entry *tail_ {};
 
   /// Size.
   int size_;
@@ -760,7 +760,7 @@ public:
   /// Calls acquire on the token.  Blocks the calling thread if would
   /// block.
   virtual int acquire (int notify = 0,
-                       void (*sleep_hook)(void *) = 0,
+                       void (*sleep_hook)(void *) = nullptr,
                        ACE_Synch_Options &options =
                        ACE_Synch_Options::defaults);
 
@@ -770,7 +770,7 @@ public:
                      ACE_Synch_Options::defaults);
 
   /// Calls renew on the token.
-  virtual int tryacquire (void (*sleep_hook)(void *) = 0);
+  virtual int tryacquire (void (*sleep_hook)(void *) = nullptr);
 
   /// Calls release on the token.
   virtual int release (ACE_Synch_Options &options =
@@ -783,24 +783,24 @@ public:
   /// Since the locking mechanism doesn't support read locks then this
   /// just calls @c acquire.
   virtual int acquire_read (int notify = 0,
-                            void (*sleep_hook)(void *) = 0,
+                            void (*sleep_hook)(void *) = nullptr,
                             ACE_Synch_Options &options =
                             ACE_Synch_Options::defaults);
 
   /// Since the locking mechanism doesn't support write locks then this
   /// just calls @c acquire.
   virtual int acquire_write (int notify = 0,
-                             void (*sleep_hook)(void *) = 0,
+                             void (*sleep_hook)(void *) = nullptr,
                              ACE_Synch_Options &options =
                              ACE_Synch_Options::defaults);
 
   /// Since the locking mechanism doesn't support read locks then this
   /// just calls @c tryacquire.
-  virtual int tryacquire_read (void (*sleep_hook)(void *) = 0);
+  virtual int tryacquire_read (void (*sleep_hook)(void *) = nullptr);
 
   /// Since the locking mechanism doesn't support write locks then this
   /// just calls @c tryacquire.
-  virtual int tryacquire_write (void (*sleep_hook)(void *) = 0);
+  virtual int tryacquire_write (void (*sleep_hook)(void *) = nullptr);
   /// @}
 
   /// @name Utility methods
@@ -868,7 +868,7 @@ protected:
 
   /// Reference to the actual logical token.  Many ACE_Local_Mutex
   /// proxies can reference the same ACE_Mutex_Token.
-  ACE_Tokens *token_;
+  ACE_Tokens *token_ {};
 
   /// Handles cond_var waits.
   int handle_options (ACE_Synch_Options &options,
@@ -898,7 +898,7 @@ public:
 
   /// Acquire.
   int acquire (int /* notify */ = 0,
-               void (* /* sleep_hook */ )(void *) = 0,
+               void (* /* sleep_hook */ )(void *) = nullptr,
                ACE_Synch_Options & /* options */ =
                ACE_Synch_Options::defaults) override { return 0; }
 
@@ -908,7 +908,7 @@ public:
                      ACE_Synch_Options::defaults) override { return 0; }
 
   /// Try acquire.
-  int tryacquire (void (* /* sleep_hook */)(void *) = 0) override { return 0; }
+  int tryacquire (void (* /* sleep_hook */)(void *) = nullptr) override { return 0; }
 
   /// Release.
   int release (ACE_Synch_Options & /* options */ =
@@ -925,7 +925,7 @@ public:
   void dump () const;
 
   /// Do not allow the Token Manager to create us.
-  ACE_Tokens *create_token (ACE_TCHAR const *) override { return 0; }
+  ACE_Tokens *create_token (ACE_TCHAR const *) override { return nullptr; }
 };
 
 // 9..

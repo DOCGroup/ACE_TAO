@@ -36,7 +36,7 @@ ACE_INLINE int
 ACE_MT_MEM_IO::Simple_Queue::init (MQ_Struct *mq,
                                    ACE_MEM_SAP::MALLOC_TYPE *malloc)
 {
-  if (this->mq_ != 0)
+  if (this->mq_ != nullptr)
     return -1;
 
   this->mq_ = mq;
@@ -52,7 +52,7 @@ ACE_Reactive_MEM_IO::get_buf_len (ACE_OFF_T const off, ACE_MEM_SAP_Node *&buf)
   ACE_TRACE ("ACE_Reactive_MEM_IO::get_buf_len");
 #endif /* ACE_HAS_WIN32_STRUCTURED_EXCEPTIONS */
 
-  if (this->shm_malloc_ == 0)
+  if (this->shm_malloc_ == nullptr)
     {
       return -1;
     }
@@ -96,7 +96,7 @@ ACE_MEM_IO::fetch_recv_buf (int flag, ACE_Time_Value const *timeout)
   ACE_ASSERT (this->buf_size_ == this->cur_offset_);
 
   // We have done using the previous buffer, return it to malloc.
-  if (this->recv_buffer_ != 0)
+  if (this->recv_buffer_ != nullptr)
     this->deliver_strategy_->release_buffer (this->recv_buffer_);
 
   this->cur_offset_ = 0;
@@ -135,7 +135,7 @@ ACE_MEM_IO::send (void const *buf,
     this->deliver_strategy_->acquire_buffer (
       ACE_Utils::truncate_cast<ssize_t> (len));
 
-  if (sbuf == 0)
+  if (sbuf == nullptr)
     {
       return -1;                  // Memory buffer not initialized.
     }

@@ -22,7 +22,7 @@ class TAO_RTEC_Perf_Export ORB_Holder
 {
 public:
   ORB_Holder (int &argc, ACE_TCHAR *argv[],
-              char const *orb_id = 0);
+              char const *orb_id = nullptr);
 
   /**
    * @todo This method could benefit from the error logging described

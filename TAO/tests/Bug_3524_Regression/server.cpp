@@ -37,7 +37,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      ::Test::vtp_init *vtp_factory = nullptr;
+      ::Test::vtp_init *vtp_factory {};
       ACE_NEW_THROW_EX (vtp_factory,
                         ::Test::vtp_init,
                         CORBA::NO_MEMORY ());
@@ -65,7 +65,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       if (parse_args (argc, argv) != 0)
         return 1;
 
-      A_i *server_impl = nullptr;
+      A_i *server_impl {};
       ACE_NEW_RETURN (server_impl,
                       A_i (orb.in (), vtp_factory),
                       -1);

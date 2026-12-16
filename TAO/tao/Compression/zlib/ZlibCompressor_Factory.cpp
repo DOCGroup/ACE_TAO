@@ -25,7 +25,7 @@ Zlib_CompressorFactory::get_compressor (
 
     {
 
-        ACE_GUARD_RETURN( TAO_SYNCH_MUTEX, ace_mon, this->mutex_, 0 );
+        ACE_GUARD_RETURN( TAO_SYNCH_MUTEX, ace_mon, this->mutex_, nullptr );
 
         try {
             // Try and locate the compressor (we may already have it)

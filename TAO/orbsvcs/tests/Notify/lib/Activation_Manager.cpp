@@ -148,7 +148,7 @@ TAO_Notify_Tests_Activation_Manager::activate_suppliers ()
 {
   TAO_Notify_Tests_PeriodicSupplier_Iterator iter(this->supplier_map_);
 
-  TAO_Notify_Tests_PeriodicSupplier_Entry* entry;
+  TAO_Notify_Tests_PeriodicSupplier_Entry* entry {};
 
   // Create the barrier to synch activated auppiers.
   this->barrier_ = new ACE_Barrier (this->supplier_count () + 1);
@@ -186,7 +186,7 @@ TAO_Notify_Tests_Activation_Manager::dump_stats (int dump_samples)
 
   TAO_Notify_Tests_PeriodicSupplier_Iterator sup_iter(this->supplier_map_);
 
-  TAO_Notify_Tests_PeriodicSupplier_Entry* sup_entry;
+  TAO_Notify_Tests_PeriodicSupplier_Entry* sup_entry {};
 
   // For each supplier
   TAO_Notify_Tests_Periodic_Supplier* supplier = 0;
@@ -203,7 +203,7 @@ TAO_Notify_Tests_Activation_Manager::dump_stats (int dump_samples)
 
   TAO_Notify_Tests_PeriodicConsumer_Iterator cons_iter(this->consumer_map_);
 
-  TAO_Notify_Tests_PeriodicConsumer_Entry* cons_entry;
+  TAO_Notify_Tests_PeriodicConsumer_Entry* cons_entry {};
 
   TAO_Notify_Tests_Periodic_Consumer* consumer = 0;
   for (index = 0; cons_iter.done () == 0; cons_iter.advance (), ++index)

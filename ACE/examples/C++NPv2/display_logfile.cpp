@@ -26,8 +26,8 @@ public:
   {
     this->open (name,
                 &task_, // Initialize writer-side task.
-                0,      // Ignore reader-side task.
-                0,
+                nullptr,      // Ignore reader-side task.
+                nullptr,
                 ACE_Module<ACE_SYNCH>::M_DELETE_READER);
   }
 private:
@@ -146,7 +146,7 @@ public:
         head->cont (temp);
 
         // Extract the type
-        ACE_CDR::Long *lp;
+        ACE_CDR::Long *lp {};
         lp = reinterpret_cast<ACE_CDR::Long*> (temp->wr_ptr ());
         cdr >> *lp;
         temp->wr_ptr (sizeof (ACE_CDR::Long));
@@ -184,7 +184,7 @@ public:
 
     // Now that the file is done, send a block down the stream to tell
     // the other modules to stop.
-    ACE_Message_Block *stop;
+    ACE_Message_Block *stop {};
     ACE_NEW_RETURN
       (stop, ACE_Message_Block (0, ACE_Message_Block::MB_STOP),
        0);
@@ -201,8 +201,8 @@ public:
   {
     this->open (ACE_TEXT ("Logrec Reader"),
                 &task_, // Initialize writer-side.
-                0,      // Ignore reader-side.
-                0,
+                nullptr,      // Ignore reader-side.
+                nullptr,
                 ACE_Module<ACE_SYNCH>::M_DELETE_READER);
   }
 private:
@@ -246,7 +246,7 @@ public:
   int put (ACE_Message_Block *mblk, ACE_Time_Value *) override {
     if (mblk->msg_type () == Logrec_Reader::MB_CLIENT)
       for (ACE_Message_Block *temp = mblk;
-           temp != 0;
+           temp != nullptr;
            temp = temp->cont ()) {
         int mb_type =
           temp->msg_type () - ACE_Message_Block::MB_USER;
@@ -316,23 +316,23 @@ public:
   int put (ACE_Message_Block *mblk,
            ACE_Time_Value *) override {
     if (mblk->msg_type () != ACE_Message_Block::MB_STOP) {
-      ACE_Message_Block *separator;
+      ACE_Message_Block *separator {};
       ACE_NEW_RETURN
         (separator,
          ACE_Message_Block (std::strlen ("|") + 1,
                             ACE_Message_Block::MB_DATA,
-                            0, 0, 0, &lock_strategy_),
+                            nullptr, nullptr, nullptr, &lock_strategy_),
          -1);
       separator->copy ("|");
 
-      ACE_Message_Block *dup = 0;
-      for (ACE_Message_Block *temp = mblk; temp != 0; ) {
+      ACE_Message_Block *dup {};
+      for (ACE_Message_Block *temp = mblk; temp != nullptr; ) {
         dup = separator->duplicate ();
         dup->cont (temp->cont ());
         temp->cont (dup);
         temp = dup->cont ();
       }
-      ACE_Message_Block *nl;
+      ACE_Message_Block *nl {};
       ACE_NEW_RETURN (nl, ACE_Message_Block (2), 0);
       nl->copy ("\n");
       dup->cont (nl);

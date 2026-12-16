@@ -167,8 +167,8 @@ Test_Complex_Any::run_sii_test (Param_Test_ptr objref)
 CORBA::Boolean
 Test_Complex_Any::check_validity ()
 {
-  CORBA::AnySeq const *level2_in_seq = 0;
-  CORBA::AnySeq const *level2_test_seq = 0;
+  CORBA::AnySeq const *level2_in_seq {};
+  CORBA::AnySeq const *level2_test_seq {};
 
   if (!(this->in_ >>= level2_in_seq))
     return 0;
@@ -208,8 +208,8 @@ Test_Complex_Any::comp_engine (CORBA::AnySeq const *level2_in_seq,
 
   for (CORBA::ULong i = 0; i < level2_in_seq->length (); i++)
     {
-      CORBA::AnySeq const *level3_in_seq = 0;
-      CORBA::AnySeq const *level3_test_seq = 0;
+      CORBA::AnySeq const *level3_in_seq {};
+      CORBA::AnySeq const *level3_test_seq {};
 
       if (!((*level2_in_seq)[i] >>= level3_in_seq))
         return 0;
@@ -225,8 +225,8 @@ Test_Complex_Any::comp_engine (CORBA::AnySeq const *level2_in_seq,
 
       for (CORBA::ULong j = 0; j < level3_in_seq->length (); j ++)
         {
-          Param_Test::level4 const *level4_in_struct = 0;
-          Param_Test::level4 const *level4_test_struct = 0;
+          Param_Test::level4 const *level4_in_struct {};
+          Param_Test::level4 const *level4_test_struct {};
 
           if (!((*level3_in_seq)[j] >>= level4_in_struct))
             return 0;
@@ -255,8 +255,8 @@ Test_Complex_Any::comp_engine (CORBA::AnySeq const *level2_in_seq,
           if (!((*level6_test_any) >>= level7_test_any))
             return 0;
 
-          Param_Test::level8 const *level8_in_struct = 0;
-          Param_Test::level8 const *level8_test_struct = 0;
+          Param_Test::level8 const *level8_in_struct {};
+          Param_Test::level8 const *level8_test_struct {};
 
           if (!((*level7_in_any) >>= level8_in_struct))
             return 0;

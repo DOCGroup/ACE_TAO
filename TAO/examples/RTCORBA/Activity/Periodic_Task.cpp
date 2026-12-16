@@ -25,7 +25,7 @@ Periodic_Task::~Periodic_Task ()
 int
 Periodic_Task::init_task (ACE_Arg_Shifter& arg_shifter)
 {
-  ACE_TCHAR const *current_arg = 0;
+  ACE_TCHAR const *current_arg {};
 
   while (arg_shifter.is_anything_left ())
     {

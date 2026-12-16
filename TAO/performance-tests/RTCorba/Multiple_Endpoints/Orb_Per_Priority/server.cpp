@@ -22,14 +22,14 @@ public:
   int svc () override;
 
 private:
-  Test_i *server_;
+  Test_i *server_ {};
 
   int priority_;
   // Corba priority at which this thread is running.  (This number is
   // used for creating the name of the orb.)
 
   int argc_;
-  ACE_TCHAR *argv_[256];
+  ACE_TCHAR *argv_[256] {};
 };
 
 int nthreads = 0;
@@ -102,7 +102,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   // Create an ORB to obtain Priority Mapping functionality.
   CORBA::ORB_var orb;
-  RTCORBA::PriorityMapping *pm = 0;
+  RTCORBA::PriorityMapping *pm {};
 
   try
     {

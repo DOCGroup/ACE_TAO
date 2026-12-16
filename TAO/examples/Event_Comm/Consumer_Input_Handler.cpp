@@ -43,7 +43,7 @@ Consumer_Input_Handler::close ()
           // Gracefully shutdown the Receiver by removing it from the
           // Notifier's internal map.
 
-          if (notifier != 0)
+          if (notifier != nullptr)
             notifier->unsubscribe (receiver,
                                    "");
         }
@@ -107,7 +107,7 @@ Consumer_Input_Handler::handle_input (ACE_HANDLE h)
   Event_Comm::Notifier *notifier =
     this->receiver_handler_->notifier ();
 
-  ACE_ASSERT (notifier != 0);
+  ACE_ASSERT (notifier != nullptr);
 
   if (ACE_OS::strncmp (buf, "quit", 4) == 0)
     {

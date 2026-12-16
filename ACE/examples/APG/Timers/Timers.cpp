@@ -10,7 +10,7 @@
 
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  ACE_Timer_Queue *timer_queue;
+  ACE_Timer_Queue *timer_queue {};
 
 #if defined(HEAP)
 

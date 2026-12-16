@@ -359,7 +359,7 @@ protected:
   IOP::TaggedProfile *tagged_profile_;
 
   /// Object_key associated with this profile.
-  TAO::Refcounted_ObjectKey *ref_object_key_;
+  TAO::Refcounted_ObjectKey *ref_object_key_ {};
 
 private:
   /// IOP protocol tag.
@@ -370,7 +370,7 @@ private:
 
   /// The TAO_MProfile which contains the profiles for the forwarded
   /// object.
-  TAO_MProfile* forward_to_;
+  TAO_MProfile* forward_to_ {};
 
   /// Number of outstanding references to this object.
   std::atomic<uint32_t> refcount_;

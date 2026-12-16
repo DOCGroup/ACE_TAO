@@ -10,7 +10,7 @@ Test_Smart_Factory::create_proxy (Test_ptr proxy)
   if (CORBA::is_nil (proxy) == 0)
     ACE_NEW_RETURN (proxy,
                     Test_Smart_Proxy(proxy),
-                    0);
+                    nullptr);
 
   return proxy;
 }

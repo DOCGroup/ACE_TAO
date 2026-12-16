@@ -37,7 +37,7 @@ Messenger_i::send_message (CORBA::OctetSeq const & user_name)
       CORBA::Any_var user_name_as_any;
       user_name_as_any = codec->decode(user_name);
 
-      char const * name = 0;
+      char const * name {};
       user_name_as_any >>= name;
       ACE_DEBUG ((LM_DEBUG,  "User's name: %C\n", name));
     }

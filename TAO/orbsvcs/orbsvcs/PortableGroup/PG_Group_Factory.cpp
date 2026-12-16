@@ -243,7 +243,7 @@ int TAO::PG_Group_Factory::find_group_with_name (char const* target_group_name,
 
 int TAO::PG_Group_Factory::destroy_group (PortableGroup::ObjectGroupId group_id)
 {
-  ::TAO::PG_Object_Group * group = nullptr;
+  ::TAO::PG_Object_Group * group {};
   int result = (this->get_group_map ().unbind (group_id, group) == 0);
   if (result)
   {
@@ -286,7 +286,7 @@ TAO::PG_Group_Factory::groups_at_location (
 {
   Group_Map & group_map = this->get_group_map ();
   CORBA::ULong const upper_limit = static_cast<CORBA::ULong> (group_map.current_size ());
-  PortableGroup::ObjectGroups * result = nullptr;
+  PortableGroup::ObjectGroups * result {};
   ACE_NEW_THROW_EX (
     result,
     PortableGroup::ObjectGroups (upper_limit),
@@ -315,7 +315,7 @@ TAO::PG_Group_Factory::all_groups ()
 {
   Group_Map & group_map = this->get_group_map ();
   CORBA::ULong const upper_limit = static_cast<CORBA::ULong> (group_map.current_size ());
-  PortableGroup::ObjectGroups * result = nullptr;
+  PortableGroup::ObjectGroups * result {};
   ACE_NEW_THROW_EX (
     result,
     PortableGroup::ObjectGroups (upper_limit),
@@ -404,7 +404,7 @@ TAO::PG_Group_Factory::get_group_map ()
                it != groups_removed.end (); ++it)
             {
               PortableGroup::ObjectGroupId group_id = *it;
-              PG_Object_Group * group = nullptr;
+              PG_Object_Group * group {};
               int result = (this->get_group_map ().unbind (group_id, group) == 0);
               if (result)
                 {
@@ -434,7 +434,7 @@ TAO::PG_Group_Factory::create_persistent_group (
       TAO::PG_Property_Set_var const & type_properties,
       TAO::Storable_Factory & storable_factory)
 {
-  TAO::PG_Object_Group_Storable * objectGroup = nullptr;
+  TAO::PG_Object_Group_Storable * objectGroup {};
   ACE_NEW_THROW_EX (
   objectGroup,
   TAO::PG_Object_Group_Storable (
@@ -460,7 +460,7 @@ TAO::PG_Group_Factory::restore_persistent_group (
       TAO::PG_Object_Group_Manipulator & manipulator,
       TAO::Storable_Factory & storable_factory)
 {
-  TAO::PG_Object_Group_Storable * objectGroup = nullptr;
+  TAO::PG_Object_Group_Storable * objectGroup {};
   ACE_NEW_THROW_EX (
     objectGroup,
     TAO::PG_Object_Group_Storable (

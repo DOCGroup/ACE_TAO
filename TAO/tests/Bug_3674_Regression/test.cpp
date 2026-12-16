@@ -192,7 +192,7 @@ namespace
 
         // Need either a Client OR Server OR BOTH Request Interceptors
         // Registered for the use of PICurrent to make sense in the application.
-        PortableInterceptor::ClientRequestInterceptor_ptr client_tmp;
+        PortableInterceptor::ClientRequestInterceptor_ptr client_tmp {};
         ACE_NEW_THROW_EX (client_tmp,
                           ClientRequestInterceptor (),
                           CORBA::NO_MEMORY (
@@ -206,7 +206,7 @@ namespace
 
         // Need either a Client OR Server OR BOTH Request Interceptors
         // Registered for the use of PICurrent to make sense in the application.
-        PortableInterceptor::ServerRequestInterceptor_ptr server_tmp;
+        PortableInterceptor::ServerRequestInterceptor_ptr server_tmp {};
         ACE_NEW_THROW_EX (server_tmp,
                           ServerRequestInterceptor,
                           CORBA::NO_MEMORY (

@@ -88,8 +88,8 @@ public:
 
     ACE_MEM_SAP_Node *read ();
   private:
-    MQ_Struct *mq_;
-    ACE_MEM_SAP::MALLOC_TYPE *malloc_;
+    MQ_Struct *mq_ {};
+    ACE_MEM_SAP::MALLOC_TYPE *malloc_ {};
   };
 
   typedef struct
@@ -281,7 +281,7 @@ private:
   ACE_MEM_SAP *deliver_strategy_;
 
   /// Internal pointer for support recv/send.
-  ACE_MEM_SAP_Node *recv_buffer_;
+  ACE_MEM_SAP_Node *recv_buffer_ {};
 
   /// Record the current total buffer size of <recv_buffer_>.
   ssize_t buf_size_;

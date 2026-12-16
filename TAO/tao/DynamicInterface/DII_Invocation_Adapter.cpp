@@ -163,7 +163,7 @@ namespace TAO
                           TAO_TWOWAY_INVOCATION,
                           mode)
       , request_ (req)
-      , rd_ (0)
+      , rd_ (nullptr)
       , orb_core_ (oc)
   {
   }
@@ -179,7 +179,7 @@ namespace TAO
     // to prevent memory leaks. The invoke may encounter errors
     // before being able to handover the dispatcher to the invocation
     // using and managing it.
-    TAO_DII_Deferred_Reply_Dispatcher *new_rd = nullptr;
+    TAO_DII_Deferred_Reply_Dispatcher *new_rd {};
     ACE_NEW_THROW_EX (new_rd,
         TAO_DII_Deferred_Reply_Dispatcher (this->request_,
                                            this->orb_core_),

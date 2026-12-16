@@ -35,8 +35,8 @@ ACE_TCHAR const *SLEEP_PATH = ACE_TEXT ("sleep");
 #endif /* ACE_WIN32 */
 
 static ACE_TCHAR const *executable = EXEC_NAME;
-static ACE_TCHAR *print_file = nullptr;
-static ACE_TCHAR *environment_string = nullptr;
+static ACE_TCHAR *print_file {};
+static ACE_TCHAR *environment_string {};
 static int get_env = 0;
 static int run_date = 0;
 static int run_ls = 0;
@@ -305,12 +305,12 @@ win32_test_ls ()
   BOOL fork_result =
     ACE_TEXT_CreateProcess (ACE_TEXT ("c:\\Utils\\bin\\ls.exe"),
                             cmd_line,
-                            0, // No process attributes.
-                            0, // No thread attributes.
+                            nullptr, // No process attributes.
+                            nullptr, // No thread attributes.
                             TRUE, // Allow handle inheritance.
                             0, // CREATE_NEW_CONSOLE, // Create a new console window.
-                            0,
-                            0, // Current directory to start in.
+                            nullptr,
+                            nullptr, // Current directory to start in.
                             &startup_info,
                             &process_info);
 
@@ -418,13 +418,13 @@ win32_spawn_environment_process ()
   BOOL fork_result =
     ACE_TEXT_CreateProcess (ACE_TEXT ("d:\\harrison\\ACE_wrappers\\examples\\OS\\Process\\process.exe"),
                             cmd_line,
-                            0, // No process attributes.
-                            0, // No thread attributes.
+                            nullptr, // No process attributes.
+                            nullptr, // No thread attributes.
                             TRUE, // Allow handle inheritance.
                             0, // CREATE_NEW_CONSOLE, // Create a new console window.
                             environment, // Environment.
                             //"d:\\harrison\\ACE_wrappers\\examples\\OS\\Process\\",
-                            0,
+                            nullptr,
                             &startup_info,
                             &process_info);
 
@@ -547,7 +547,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 #if defined (ACE_WIN32)
   ACE_UNUSED_ARG (&win32_test_ls);
 
-  if (environment_string != 0)
+  if (environment_string != nullptr)
     win32_spawn_environment_process ();
 #endif /* ACE_WIN32 */
 

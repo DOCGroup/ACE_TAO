@@ -11,7 +11,7 @@ Protocol_Record *
 SL_Server::get_each_entry ()
 {
   Protocol_Record *prp = Single_Lookup::get_each_entry ();
-  return prp->get_drwho_list () == 0 ? 0 : prp;
+  return prp->get_drwho_list () == nullptr ? nullptr : prp;
 }
 
 Protocol_Record *

@@ -300,7 +300,7 @@ Test_DynSequence::run_test ()
       CORBA::Any_var out_any1 =
         ftc1->to_any ();
 
-      DynAnyTests::test_seq const *ts_out = 0;
+      DynAnyTests::test_seq const *ts_out {};
       out_any1.in () >>= ts_out;
 
       if (!std::strcmp ((*ts_out)[0U], data.m_string1))
@@ -339,7 +339,7 @@ Test_DynSequence::run_test ()
 
       CORBA::ULong index = 2;
       CORBA::Any out_any2 = as_out[index];
-      char* out_str2;
+      char* out_str2 {};
       out_any2 >>= CORBA::Any::to_string (out_str2, 8);
 
       if (std::strcmp (out_str2, data.m_string1))

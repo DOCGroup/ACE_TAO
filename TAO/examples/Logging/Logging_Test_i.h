@@ -76,7 +76,7 @@ private:
   int argc_;
 
   /// arguments from command line.
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 
   /// A pointer to the Logger_Factory; used in init_loggers
   Logger_Factory_var factory_;

@@ -51,7 +51,7 @@ TAO_Target_Specification::object_key ()
   if (this->specifier_ == TAO_Target_Specification::Key_Addr)
     return this->u_.object_key_;
 
-  return 0;
+  return nullptr;
 }
 
 ACE_INLINE IOP::TaggedProfile const *
@@ -60,7 +60,7 @@ TAO_Target_Specification::profile ()
   if (this->specifier_ == TAO_Target_Specification::Profile_Addr)
     return this->u_.profile_;
 
-  return 0;
+  return nullptr;
 }
 
 ACE_INLINE CORBA::ULong
@@ -72,7 +72,7 @@ TAO_Target_Specification::iop_ior (IOP::IOR *& ior)
       return this->profile_index_;
     }
 
-  ior = 0;
+  ior = nullptr;
   return 0;
 }
 

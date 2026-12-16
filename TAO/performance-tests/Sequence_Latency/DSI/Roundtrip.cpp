@@ -22,7 +22,7 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request)
     }
   else if (std::strcmp ("_is_a", request->operation ()) == 0)
     {
-      CORBA::NVList_ptr list;
+      CORBA::NVList_ptr list {};
       this->orb_->create_list (0, list);
 
       CORBA::Any type_id;
@@ -33,7 +33,7 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request)
 
       CORBA::NamedValue_ptr nv = list->item (0);
 
-      char const *arg;
+      char const *arg {};
       *(nv->value ()) >>= arg;
 
       CORBA::Boolean type_matches = 0;
@@ -51,7 +51,7 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request)
     }
   else if (std::strcmp ("test_octet_method", request->operation ()) == 0)
     {
-      CORBA::NVList_ptr list;
+      CORBA::NVList_ptr list {};
       this->orb_->create_list (0, list);
 
       // Set up the argument list
@@ -76,7 +76,7 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request)
     }
   else if (std::strcmp ("test_long_method", request->operation ()) == 0)
     {
-      CORBA::NVList_ptr list;
+      CORBA::NVList_ptr list {};
       this->orb_->create_list (0, list);
 
       // Set up the argument list
@@ -101,7 +101,7 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request)
     }
   else if (std::strcmp ("test_short_method", request->operation ()) == 0)
     {
-      CORBA::NVList_ptr list;
+      CORBA::NVList_ptr list {};
       this->orb_->create_list (0, list);
 
       // Set up the argument list
@@ -126,7 +126,7 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request)
     }
   else if (std::strcmp ("test_char_method", request->operation ()) == 0)
     {
-      CORBA::NVList_ptr list;
+      CORBA::NVList_ptr list {};
       this->orb_->create_list (0, list);
 
       // Set up the argument list
@@ -151,7 +151,7 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request)
     }
   else if (std::strcmp ("test_longlong_method", request->operation ()) == 0)
     {
-      CORBA::NVList_ptr list;
+      CORBA::NVList_ptr list {};
       this->orb_->create_list (0, list);
 
       // Set up the argument list
@@ -176,7 +176,7 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request)
     }
   else if (std::strcmp ("test_double_method", request->operation ()) == 0)
     {
-      CORBA::NVList_ptr list;
+      CORBA::NVList_ptr list {};
       this->orb_->create_list (0, list);
 
       // Set up the argument list
