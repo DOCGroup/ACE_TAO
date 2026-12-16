@@ -70,6 +70,9 @@ Locator_XMLHandler::startElement (const ACEXML_Char*,
       ACE_NEW (si, Server_Info);
       this->si_.reset (si);
       this->env_vars_.clear ();
+      this->peer_list_.clear ();
+      this->extra_params_.clear ();
+      this->server_started_ = false;
 
       // if attrs exists and if the previously required 9 fields
       size_t const previous_size = 9;
@@ -87,12 +90,12 @@ Locator_XMLHandler::startElement (const ACEXML_Char*,
           this->si_->partial_ior = ACE_TEXT_ALWAYS_CHAR (attrs->getValue (index++));
           this->si_->ior = ACE_TEXT_ALWAYS_CHAR (attrs->getValue (index++));
 
-          if (attrs->getLength () >= index)
+          if (index < attrs->getLength ())
             {
               this->server_started_ =
                 (ACE_OS::atoi (attrs->getValue (index++)) != 0);
             }
-          if (attrs->getLength () >= index)
+          if (index < attrs->getLength ())
             {
               this->si_->is_jacorb =
                 (ACE_OS::atoi (attrs->getValue (index++)) != 0);
@@ -121,7 +124,7 @@ Locator_XMLHandler::startElement (const ACEXML_Char*,
               else if (name == PID_TAG)
                 {
                   this->si_->pid =
-                    ACE_OS::atoi (attrs->getValue (index++));
+                    ACE_OS::atoi (attrs->getValue (index));
                 }
               else
                 {
