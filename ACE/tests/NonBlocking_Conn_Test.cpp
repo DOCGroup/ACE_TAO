@@ -19,6 +19,7 @@
 #include "ace/TP_Reactor.h"
 #include "ace/WFMO_Reactor.h"
 #include "ace/Get_Opt.h"
+#include <memory>
 
 static bool test_select_reactor = true;
 static bool test_tp_reactor = true;
@@ -105,7 +106,7 @@ test_connect (ACE_Reactor &reactor,
               ACE_Synch_Options &synch_options,
               Svc_Handler::Completion_Status complete_nonblocking_connections)
 {
-  CONNECTOR connector (&reactor);
+  CONNECTOR connector (std::addressof (reactor));
 
   int i = 0;
 

@@ -9,6 +9,7 @@
 #include "ace/SOCK_CODgram.h"
 #include "ace/INET_Addr.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_stdio.h"
@@ -117,7 +118,7 @@ ACE_TMAIN (int argc , ACE_TCHAR *argv[])
 
       for (int j=0; j<3; j++)
         {
-          ret2 = sock.send(buf, ACE_OS::strlen(buf));
+          ret2 = sock.send(buf, std::strlen(buf));
           if(ret2 == -1){
             ACE_DEBUG((LM_DEBUG, "send error: %m\n"));
           }

@@ -6,6 +6,7 @@
 #include "ace/Log_Msg.h"
 #include "ace/Countdown_Time.h"
 #include "ace/Truncate.h"
+#include <memory>
 
 #include <openssl/err.h>
 
@@ -64,7 +65,7 @@ namespace ACE
           t = *timeout;   // Need a non-const copy.
 
         // Take into account the time between each select() call below.
-        ACE_Countdown_Time countdown ((timeout == 0 ? 0 : &t));
+        ACE_Countdown_Time countdown ((timeout == 0 ? 0 : std::addressof (t)));
 
         int status;
 
@@ -155,10 +156,10 @@ namespace ACE
                     select_width = write_width;
                   }
                 status = ACE::select (select_width,
-                                      &rd_handle,
-                                      &wr_handle,
-                                      0,
-                                      (timeout == 0 ? 0 : &t));
+                                      std::addressof (rd_handle),
+                                      std::addressof (wr_handle),
+                                      nullptr,
+                                      (timeout == nullptr ? nullptr : std::addressof (t)));
 
                 (void) countdown.update ();
 

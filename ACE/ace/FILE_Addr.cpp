@@ -1,4 +1,5 @@
 #include "ace/FILE_Addr.h"
+#include <memory>
 #include "ace/Lib_Find.h"
 #include "ace/Log_Category.h"
 #include "ace/OS_NS_stdlib.h"
@@ -86,7 +87,7 @@ ACE_FILE_Addr::set (ACE_TCHAR const *filename)
 ACE_FILE_Addr &
 ACE_FILE_Addr::operator= (ACE_FILE_Addr const &sa)
 {
-  if (this != &sa)
+  if (this != std::addressof (sa))
     this->set (sa);
   return *this;
 }
@@ -110,7 +111,7 @@ ACE_FILE_Addr::addr_to_string (ACE_TCHAR *s, size_t len) const
 void *
 ACE_FILE_Addr::get_addr () const
 {
-  return (void *)&this->filename_;
+  return (void *)std::addressof (this->filename_);
 }
 
 void

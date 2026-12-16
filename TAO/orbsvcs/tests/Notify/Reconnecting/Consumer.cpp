@@ -1018,7 +1018,7 @@ Consumer_Main::load_ids()
       char * nb = eb + 1;
       if (eb == 0)
       {
-        eb = pb + ACE_OS::strlen (pb);
+        eb = pb + std::strlen (pb);
         nb = eb;
       }
       *eb = 0;

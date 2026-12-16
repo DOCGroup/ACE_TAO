@@ -2,6 +2,7 @@
 #include "ace/ACE.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_Memory.h"
+#include <memory>
 
 // Insert a KEY_NAME into the hash table, if it doesn't already exist
 // there.  What gets returned is a pointer to the node inserted.  Note
@@ -18,7 +19,7 @@ HT_Client::insert (char const *key_name, int max_len)
        *prpp != 0
          && ACE_OS::strncmp ((*prpp)->get_login (),
                              key_name, max_len) != 0;
-       prpp = &(*prpp)->next_)
+       prpp = std::addressof ((*prpp)->next_))
     continue;
 
   if (*prpp == 0)

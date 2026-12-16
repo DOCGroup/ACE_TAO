@@ -125,7 +125,7 @@ test_registering_all_handlers ()
   for (size_t i = 0; i < ACE_MAX_TIMERS; i++)
     {
       t_id[i] =
-        ACE_Reactor::instance ()->schedule_timer (&rt[i],
+        ACE_Reactor::instance ()->schedule_timer (std::addressof (rt[i]),
                                                   (void const *) i,
                                                   std::chrono::seconds {2 * i + 1});
       ACE_TEST_ASSERT (t_id[i] != -1);
@@ -151,7 +151,7 @@ test_registering_one_handler ()
   for (size_t i = 0; i < ACE_MAX_TIMERS; i++)
     {
       t_id[i] =
-        ACE_Reactor::instance ()->schedule_timer (&rt[0],
+        ACE_Reactor::instance ()->schedule_timer (std::addressof (rt[0]),
                                                   (void const *) i,
                                                   ACE_Time_Value (2 * i + 1));
       ACE_TEST_ASSERT (t_id[i] != -1);
@@ -176,7 +176,7 @@ test_canceling_odd_timers ()
 
   for (size_t i = 0; i < ACE_MAX_TIMERS; i++)
     {
-      t_id[i] = ACE_Reactor::instance ()->schedule_timer (&rt[i],
+      t_id[i] = ACE_Reactor::instance ()->schedule_timer (std::addressof (rt[i]),
                                                           (void const *) i,
                                                           ACE_Time_Value (2 * i + 1));
       ACE_TEST_ASSERT (t_id[i] != -1);
@@ -213,7 +213,7 @@ test_resetting_timer_intervals ()
 
   t_id =
     ACE_Reactor::instance ()->schedule_timer
-    (&rt,
+    (std::addressof (rt),
      (void const *) -1,
      ACE_Time_Value (1),
      // Start off by making this an interval timer.

@@ -1,5 +1,6 @@
 #include "orbsvcs/Log_Macros.h"
 #include <cstring>
+#include <memory>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/AV/UDP.h"
 #include "orbsvcs/AV/AVStreams_i.h"
@@ -131,7 +132,7 @@ TAO_AV_UDP_Flow_Handler::change_qos(AVStreams::QoS qos)
             {
               tos |= ecn;
             }
-          ret = sock_dgram_.set_option(IPPROTO_IP, IP_TOS, (int *)&tos , (int)sizeof(tos));
+          ret = sock_dgram_.set_option(IPPROTO_IP, IP_TOS, (int *)std::addressof (tos) , (int)sizeof(tos));
 
           if(TAO_debug_level > 1)
             {
@@ -192,7 +193,7 @@ TAO_AV_UDP_Transport::mtu ()
 ACE_Addr*
 TAO_AV_UDP_Transport::get_peer_addr ()
 {
-  return &this->peer_addr_;
+  return std::addressof (this->peer_addr_);
 }
 
 ssize_t
@@ -953,7 +954,7 @@ TAO_AV_UDP_Object::handle_input ()
 
   this->frame_.wr_ptr (this->frame_.rd_ptr () + n);
 
-  return this->callback_->receive_frame (&this->frame_);
+  return this->callback_->receive_frame (std::addressof (this->frame_));
 }
 
 int

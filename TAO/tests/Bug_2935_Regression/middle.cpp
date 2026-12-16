@@ -1,4 +1,5 @@
 #include "middle_i.h"
+#include <memory>
 
 ACE_TCHAR const *ior_output_file = nullptr;
 
@@ -128,7 +129,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           /////////////////////////////////
           // Activate server side mechanism
           PortableServer::ObjectId_var id =
-            root_poa->activate_object (&middle);
+            root_poa->activate_object (std::addressof (middle));
 
           CORBA::Object_var object = root_poa->id_to_reference (id.in ());
 

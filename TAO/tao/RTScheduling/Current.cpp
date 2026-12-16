@@ -6,6 +6,7 @@
 #include "tao/TSS_Resources.h"
 #include "ace/ACE.h"
 #include "ace/OS_NS_errno.h"
+#include <memory>
 #include "ace/OS_NS_string.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -52,7 +53,7 @@ TAO_RTScheduler_Current::orb ()
 DT_Hash_Map*
 TAO_RTScheduler_Current::dt_hash ()
 {
-  return &this->dt_hash_;
+  return std::addressof (this->dt_hash_);
 }
 
 void
@@ -67,7 +68,7 @@ TAO_RTScheduler_Current::begin_scheduling_segment (
     {
       ACE_NEW_THROW_EX (impl,
                         TAO_RTScheduler_Current_i (this->orb_,
-                                                   &this->dt_hash_),
+                                                   std::addressof (this->dt_hash_)),
                         CORBA::NO_MEMORY (
                                           CORBA::SystemException::_tao_minor_code (
                                           TAO::VMCID,
@@ -766,7 +767,7 @@ TAO_RTScheduler_Current_var::operator= (TAO_RTScheduler_Current_ptr p)
 TAO_RTScheduler_Current_var &
 TAO_RTScheduler_Current_var::operator= (::TAO_RTScheduler_Current_var const &p)
 {
-  if (this != &p)
+  if (this != std::addressof (p))
   {
     ::CORBA::release (this->ptr_);
     this->ptr_ = ::TAO_RTScheduler_Current::_duplicate (p.ptr ());

@@ -1,5 +1,6 @@
 #include "ace/Monitor_Control/CPU_Load_Monitor.h"
 #include <cstring>
+#include <memory>
 
 #if defined (ACE_HAS_MONITOR_FRAMEWORK) && (ACE_HAS_MONITOR_FRAMEWORK == 1)
 
@@ -136,9 +137,9 @@ namespace ACE
             {
               sscanf (arg,
                       "%lu %lu %lu %lu",
-                      &this->user_,
-                      &this->wait_,
-                      &this->kernel_,
+                      std::addressof (this->user_),
+                      std::addressof (this->wait_),
+                      std::addressof (this->kernel_),
                       which_idle);
               break;
             }

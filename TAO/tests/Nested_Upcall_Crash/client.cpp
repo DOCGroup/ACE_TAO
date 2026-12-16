@@ -5,6 +5,7 @@
 #include "tao/ORB_Core.h"
 #include "ace/Get_Opt.h"
 #include "ace/Reactor.h"
+#include <memory>
 
 const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
 
@@ -107,7 +108,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_Time_Value interval(0, 50 * Clock_Ticks::get_usecs_per_tick ());
       ACE_Reactor * reactor = orb->orb_core()->reactor();
-      reactor->schedule_timer(&timer, 0, interval, interval);
+      reactor->schedule_timer(std::addressof (timer), 0, interval, interval);
 
       ACE_Time_Value run_time(120, 0);
       orb->run (run_time);

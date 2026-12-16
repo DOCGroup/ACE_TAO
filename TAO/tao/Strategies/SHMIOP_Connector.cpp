@@ -14,6 +14,7 @@
 #include "tao/Blocked_Connect_Strategy.h"
 #include "ace/OS_NS_strings.h"
 #include <cstring>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -54,7 +55,7 @@ TAO_SHMIOP_Connector::open (TAO_ORB_Core *orb_core)
 
   if (this->base_connector_.open (this->orb_core ()->reactor (),
                                   connect_creation_strategy,
-                                  &this->connect_strategy_,
+                                  std::addressof (this->connect_strategy_),
                                   concurrency_strategy) == -1)
     return -1;
   // We can take advantage of the multithreaded shared-memory transport
@@ -202,7 +203,7 @@ TAO_SHMIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *,
 
   // Add the handler to Cache
   int retval =
-    this->orb_core ()->lane_resources ().transport_cache ().cache_transport (&desc,
+    this->orb_core ()->lane_resources ().transport_cache ().cache_transport (std::addressof (desc),
                                                                              transport);
 
   // Failure in adding to cache.

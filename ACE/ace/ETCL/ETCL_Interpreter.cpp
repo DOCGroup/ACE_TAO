@@ -1,6 +1,7 @@
 #include "ace/Guard_T.h"
 #include "ace/Truncate.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 
 #include "ace/ETCL/ETCL_Interpreter.h"
 #include "ace/ETCL/ETCL_Constraint.h"
@@ -105,7 +106,7 @@ Lex_String_Input::reset (char* input_string)
   Lex_String_Input::string_ = input_string;
   Lex_String_Input::current_ = input_string;
   Lex_String_Input::end_ =
-    input_string + ACE_OS::strlen (Lex_String_Input::string_);
+    input_string + std::strlen (Lex_String_Input::string_);
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

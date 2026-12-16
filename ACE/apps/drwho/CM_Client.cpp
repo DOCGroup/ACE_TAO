@@ -8,6 +8,7 @@
 #include "ace/OS_NS_sys_select.h"
 #include "ace/OS_NS_netdb.h"
 #include "ace/OS_NS_arpa_inet.h"
+#include <memory>
 #include "ace/os_include/os_string.h"
 
 // Creates and binds a UDP socket...
@@ -45,7 +46,7 @@ CM_Client::receive (int timeout)
     {
       this->time_out_.sec (timeout);
       this->time_out_.usec (0);
-      this->top_ = &time_out_;
+      this->top_ = std::addressof (time_out_);
     }
 
   while (Multicast_Manager::outstanding_hosts_remain ())
@@ -69,15 +70,15 @@ CM_Client::receive (int timeout)
                                     this->recv_packet_,
                                     UDP_PACKET_SIZE,
                                     0,
-                                    reinterpret_cast<sockaddr *> (&this->sin_),
-                                    &sin_len);
+                                    reinterpret_cast<sockaddr *> (std::addressof (this->sin_)),
+                                    std::addressof (sin_len));
           if (n < 0)
             return -1;
           else
             {
               if (Options::get_opt (Options::DEBUGGING) != 0)
                 {
-                  hostent *np = ACE_OS::gethostbyaddr ((char *) &this->sin_.sin_addr,
+                  hostent *np = ACE_OS::gethostbyaddr ((char *) std::addressof (this->sin_.sin_addr),
                                                        sizeof this->sin_.sin_addr,
                                                        AF_INET);
 
@@ -118,7 +119,7 @@ CM_Client::send ()
     {
       if (Options::get_opt (Options::DEBUGGING) != 0)
         {
-          hostent *np = ACE_OS::gethostbyaddr ((char *) &this->sin_.sin_addr,
+          hostent *np = ACE_OS::gethostbyaddr ((char *) std::addressof (this->sin_.sin_addr),
                                                sizeof this->sin_.sin_addr,
                                                AF_INET);
 
@@ -132,7 +133,7 @@ CM_Client::send ()
                          this->send_packet_,
                          packet_length,
                          0,
-                         reinterpret_cast<sockaddr *> (&this->sin_),
+                         reinterpret_cast<sockaddr *> (std::addressof (this->sin_)),
                          sizeof this->sin_) < 0)
         return -1;
     }

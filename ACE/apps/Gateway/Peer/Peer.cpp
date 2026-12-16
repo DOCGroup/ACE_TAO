@@ -1,6 +1,7 @@
 #define ACE_BUILD_SVC_DLL
 
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Signal.h"
@@ -74,7 +75,7 @@ Peer_Handler::transmit (ACE_Message_Block *mb,
   Event *event = (Event *) mb->rd_ptr ();
 
   // Initialize the header.
-  new (&event->header_) Event_Header (n,
+  new (std::addressof (event->header_)) Event_Header (n,
                                       this->connection_id_,
                                       event_type,
                                       0);
@@ -481,7 +482,7 @@ Peer_Handler::handle_input (ACE_HANDLE sd)
 int
 Peer_Handler::await_connection_id ()
 {
-  ssize_t n = this->peer ().recv (&this->connection_id_,
+  ssize_t n = this->peer ().recv (std::addressof (this->connection_id_),
                                   sizeof this->connection_id_);
 
   if (n != (ssize_t) sizeof this->connection_id_)

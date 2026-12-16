@@ -8,6 +8,7 @@
 #include <ace/UUID.h>
 
 #include <fstream>
+#include <memory>
 #include <vector>
 template <typename CALLBACK_TYPE>
 struct Map_Init
@@ -100,7 +101,7 @@ Stock_Database<CALLBACK_TYPE>::register_callback (CALLBACK_TYPE &obj)
   ACE_Utils::UUID uuid;
   ACE_Utils::UUID_GENERATOR::instance ()->generate_UUID (uuid);
 
-  this->callbacks_[uuid.to_string ()->c_str ()] = &obj;
+  this->callbacks_[uuid.to_string ()->c_str ()] = std::addressof (obj);
 
   return uuid.to_string ()->c_str ();
 }

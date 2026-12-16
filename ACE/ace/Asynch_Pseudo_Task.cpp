@@ -2,12 +2,13 @@
 
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_signal.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_Asynch_Pseudo_Task::ACE_Asynch_Pseudo_Task ()
   : select_reactor_ (),               // should be initialized before reactor_
-    reactor_ (&select_reactor_, 0)    // don't delete implementation
+    reactor_ (std::addressof (select_reactor_), 0)    // don't delete implementation
 {
 }
 

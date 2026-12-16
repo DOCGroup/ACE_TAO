@@ -1,5 +1,6 @@
 #include "TruncatableC.h"
 #include <cstring>
+#include <memory>
 #include "ExtraC.h"
 #include "ace/Get_Opt.h"
 
@@ -409,7 +410,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         OBV_TruncatableTest::TValue1_var ov1;
         CORBA::Any a;
-        a <<= &v1.inout ();
+        a <<= std::addressof (v1.inout ());
         desc = CORBA::string_dup ("A<-tB, known truncatable via Any");
         if (verbose)
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Case 10: %C: "),
@@ -435,7 +436,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         OBV_TruncatableTest::TValue1_var ov1;
         CORBA::Any a;
-        a <<= &v1.inout ();
+        a <<= std::addressof (v1.inout ());
         desc = CORBA::string_dup ("A<-tB, unknown truncatable via Any");
         if (verbose)
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Case 11: %C: "),

@@ -90,7 +90,7 @@ TAO_Thread_Pool_Threads::set_tss_resources (TAO_ORB_Core &orb_core,
     *orb_core.get_tss_resources ();
 
   /// Set the lane attribute in TSS.
-  tss.lane_ = &thread_lane;
+  tss.lane_ = std::addressof (thread_lane);
 
   TAO_TSS_Resources::instance ()->rtcorba_current_priority_
     = thread_lane.lane_priority ();
@@ -169,7 +169,7 @@ TAO_Thread_Lane::TAO_Thread_Lane (TAO_Thread_Pool &pool,
     dynamic_threads_ (*this),
     new_thread_generator_ (*this),
     resources_ (pool.manager ().orb_core (),
-                &new_thread_generator_),
+                std::addressof (new_thread_generator_)),
     lifespan_ (lifespan),
     dynamic_thread_time_ (dynamic_thread_time)
 {

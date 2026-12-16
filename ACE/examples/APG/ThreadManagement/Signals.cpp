@@ -7,6 +7,7 @@
 #include "ace/Log_Msg.h"
 #include "ace/Signal.h"
 #include "ace/Sig_Handler.h"
+#include <memory>
 
 // Listing 1 code/ch13
 class SignalableTask : public ACE_Task<ACE_MT_SYNCH>
@@ -33,7 +34,7 @@ public:
         ACE_Message_Block* mb = nullptr;
         ACE_Time_Value tv (0, 1000);
         tv += ACE_OS::time (nullptr);
-        int result = this->getq (mb, &tv);
+        int result = this->getq (mb, std::addressof (tv));
         if (result == -1 && errno == EWOULDBLOCK)
           continue;
         else
@@ -65,7 +66,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   handler.activate (THR_NEW_LWP | THR_JOINABLE , 5);
 
   ACE_Sig_Handler sh;
-  sh.register_handler (SIGUSR1, &handler);
+  sh.register_handler (SIGUSR1, std::addressof (handler));
 
   ACE_OS::sleep (1);
 

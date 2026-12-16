@@ -1,4 +1,5 @@
 #include "server.h"
+#include <memory>
 #include "ace/Get_Opt.h"
 
 static FILE *output_file = nullptr;
@@ -15,7 +16,7 @@ FTP_Server_StreamEndPoint::get_callback (char const *,
                                          TAO_AV_Callback *&callback)
 {
   // Return the server application callback to the AVStreams for further upcalls,
-  callback = &this->callback_;
+  callback = std::addressof (this->callback_);
   return 0;
 }
 
@@ -80,7 +81,7 @@ Server::init (int,
 
   // Register the server mmdevice object with the ORB
   ACE_NEW_RETURN (this->mmdevice_,
-                  TAO_MMDevice (&this->reactive_strategy_),
+                  TAO_MMDevice (std::addressof (this->reactive_strategy_)),
                   -1);
 
   // Register the mmdevice with the naming service.

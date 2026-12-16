@@ -18,6 +18,7 @@
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_sys_select.h"
 #include "ace/OS_NS_sys_stat.h"
+#include <memory>
 
 // For timer_queue_
 #include "ace/Recursive_Thread_Mutex.h"
@@ -62,7 +63,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::any_ready_i
   // &wait_set != &(this->ready_set_) means that we need to copy
   // the handles from the ready_set to the wait set because the
   // wait_set_ doesn't contain all the handles in the ready_set_
-  if (number_ready > 0 && &wait_set != &(this->ready_set_))
+  if (number_ready > 0 && std::addressof (wait_set) != std::addressof (this->ready_set_))
     {
       wait_set.rd_mask_ = this->ready_set_.rd_mask_;
       wait_set.wr_mask_ = this->ready_set_.wr_mask_;
@@ -232,7 +233,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::suspend_handlers ()
 
   ACE_Event_Handler *eh = nullptr;
 
-  for (ACE_Select_Reactor_Handler_Repository_Iterator iter (&this->handler_rep_);
+  for (ACE_Select_Reactor_Handler_Repository_Iterator iter (std::addressof (this->handler_rep_));
        iter.next (eh) != 0;
        iter.advance ())
     {
@@ -250,7 +251,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::resume_handlers ()
 
   ACE_Event_Handler *eh = nullptr;
 
-  for (ACE_Select_Reactor_Handler_Repository_Iterator iter (&this->handler_rep_);
+  for (ACE_Select_Reactor_Handler_Repository_Iterator iter (std::addressof (this->handler_rep_));
        iter.next (eh) != 0;
        iter.advance ())
     {
@@ -766,7 +767,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::handle_events
 {
   ACE_TRACE ("ACE_Select_Reactor_T::handle_events");
 
-  return this->handle_events (&max_wait_time);
+  return this->handle_events (std::addressof (max_wait_time));
 }
 
 template <class ACE_SELECT_REACTOR_TOKEN> int
@@ -1023,7 +1024,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::work_pending
   ACE_TRACE ("ACE_Select_Reactor_T::work_pending");
 
   ACE_Time_Value mwt (max_wait_time);
-  ACE_MT (ACE_Countdown_Time countdown (&mwt));
+  ACE_MT (ACE_Countdown_Time countdown (std::addressof (mwt)));
 
   ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN,
                             ace_mon,

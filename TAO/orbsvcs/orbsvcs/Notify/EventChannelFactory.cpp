@@ -18,6 +18,7 @@
 #include "orbsvcs/Notify/FilterFactory.h"
 
 #include "ace/Dynamic_Service.h"
+#include <memory>
 
 #include "tao/debug.h"
 //#define DEBUG_LEVEL 9
@@ -383,7 +384,7 @@ TAO_Notify_EventChannelFactory::load_child (ACE_CString const& type,
   }
   else if (type == TAO_Notify::REGISTRY_TYPE)
   {
-    result = & this->reconnect_registry_;
+    result = std::addressof (this->reconnect_registry_);
   }
   return result;
 }

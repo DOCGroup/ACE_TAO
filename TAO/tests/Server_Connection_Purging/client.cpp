@@ -3,6 +3,7 @@
 #include "ace/SOCK_Connector.h"
 #include "ace/TP_Reactor.h"
 #include "ace/Reactor.h"
+#include <memory>
 
 const ACE_TCHAR *host = ACE_TEXT("localhost");
 static int port = 10008;
@@ -76,9 +77,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   ACE_Select_Reactor sr;
 
-  ACE_Reactor reac (&sr);
+  ACE_Reactor reac (std::addressof (sr));
 
-  ACE_Reactor::instance (&reac);
+  ACE_Reactor::instance (std::addressof (reac));
 
   ACE_SOCK_Stream stream[iter];
 
@@ -122,7 +123,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   // of a minute
   ACE_Time_Value tv (3);
 
-  while (singleton->handle_events (&tv) >= 1)
+  while (singleton->handle_events (std::addressof (tv)) >= 1)
     {
       // No action.
     }

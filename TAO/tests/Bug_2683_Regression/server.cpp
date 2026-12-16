@@ -5,6 +5,7 @@
 #include "ace/Thread_Manager.h"
 #include "ace/Task.h"
 #include "ace/Get_Opt.h"
+#include <memory>
 
 ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
 
@@ -113,7 +114,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ORB_Killer killer (orb.in());
       test_i *servant;
       ACE_NEW_RETURN (servant,
-                      test_i (&killer),
+                      test_i (std::addressof (killer)),
                       1);
       PortableServer::ServantBase_var owner_transfer (servant);
 

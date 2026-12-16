@@ -1,4 +1,5 @@
 #include "ace/Guard_T.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -163,7 +164,7 @@ ACE_Strong_Bound_Ptr<X, ACE_LOCK>::operator = (ACE_Strong_Bound_Ptr<X, ACE_LOCK>
 {
   // This will work if &r == this, by first increasing the ref count, but
   // why go through all that?
-  if (&rhs == this)
+  if (std::addressof (rhs) == this)
     return;
 
   COUNTER *new_counter = rhs.counter_;

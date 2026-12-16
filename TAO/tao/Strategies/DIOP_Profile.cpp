@@ -1,4 +1,5 @@
 #include "tao/Strategies/DIOP_Profile.h"
+#include <memory>
 
 #if defined (TAO_HAS_DIOP) && (TAO_HAS_DIOP != 0)
 
@@ -292,8 +293,8 @@ TAO_DIOP_Profile::do_is_equivalent (TAO_Profile const *other_profile)
     return 0;
 
   // Check endpoints equivalence.
-  TAO_DIOP_Endpoint const *other_endp = &op->endpoint_;
-  for (TAO_DIOP_Endpoint *endp = &this->endpoint_;
+  TAO_DIOP_Endpoint const *other_endp = std::addressof (op->endpoint_);
+  for (TAO_DIOP_Endpoint *endp = std::addressof (this->endpoint_);
        endp != nullptr;
        endp = endp->next_)
     {
@@ -311,7 +312,7 @@ TAO_DIOP_Profile::hash (CORBA::ULong max)
 {
   // Get the hashvalue for all endpoints.
   CORBA::ULong hashval = 0;
-  for (TAO_DIOP_Endpoint *endp = &this->endpoint_;
+  for (TAO_DIOP_Endpoint *endp = std::addressof (this->endpoint_);
        endp != nullptr;
        endp = endp->next_)
     {
@@ -338,7 +339,7 @@ TAO_DIOP_Profile::hash (CORBA::ULong max)
 TAO_Endpoint*
 TAO_DIOP_Profile::endpoint ()
 {
-  return &this->endpoint_;
+  return std::addressof (this->endpoint_);
 }
 
 CORBA::ULong
@@ -369,13 +370,13 @@ TAO_DIOP_Profile::to_string () const
        8 /* "corbaloc" */ +
        1 /* colon separator */ +
        1 /* object key separator */ +
-       ACE_OS::strlen (key.in ()));
+       std::strlen (key.in ()));
   size_t pfx_len = (
-       ACE_OS::strlen (::the_prefix) /* "diop" */ +
+       std::strlen (::the_prefix) /* "diop" */ +
        1 /* colon separator */);
 
  TAO_DIOP_Endpoint const *endp = nullptr;
- for (endp = &this->endpoint_; endp != nullptr; endp = endp->next_)
+ for (endp = std::addressof (this->endpoint_); endp != nullptr; endp = endp->next_)
    {
       buflen += (
           pfx_len +
@@ -383,7 +384,7 @@ TAO_DIOP_Profile::to_string () const
           1 /* decimal point */ +
           1 /* minor version */ +
           1 /* `@' character */ +
-          ACE_OS::strlen (endp->host ()) +
+          std::strlen (endp->host ()) +
           1 /* colon separator */ +
           5 /* port number */ +
           1 /* comma */);
@@ -399,9 +400,9 @@ TAO_DIOP_Profile::to_string () const
 
   ACE_OS::strcpy (buf, "corbaloc:");
 
-  for (endp = &this->endpoint_; endp != nullptr; endp = endp->next_)
+  for (endp = std::addressof (this->endpoint_); endp != nullptr; endp = endp->next_)
     {
-      if (&this->endpoint_ != endp)
+      if (std::addressof (this->endpoint_) != endp)
       ACE_OS::strcat (buf, ",");
 
 #if defined (ACE_HAS_IPV6)
@@ -415,7 +416,7 @@ TAO_DIOP_Profile::to_string () const
               tmp = tmp.substr (0, pos + 1);
               tmp[pos] = '\0';
             }
-          ACE_OS::sprintf (buf + ACE_OS::strlen (buf),
+          ACE_OS::sprintf (buf + std::strlen (buf),
                   "%s:%c.%c@[%s]:%d",
                   ::the_prefix,
                   digits [this->version_.major],
@@ -425,7 +426,7 @@ TAO_DIOP_Profile::to_string () const
         }
       else
 #endif
-      ACE_OS::sprintf (buf + ACE_OS::strlen (buf),
+      ACE_OS::sprintf (buf + std::strlen (buf),
               "%s:%c.%c@%s:%d",
               ::the_prefix,
               digits [this->version_.major],
@@ -433,7 +434,7 @@ TAO_DIOP_Profile::to_string () const
               endp->host (),
               endp->port ());
   }
-  ACE_OS::sprintf (buf + ACE_OS::strlen (buf),
+  ACE_OS::sprintf (buf + std::strlen (buf),
                    "%c%s",
                    this->object_key_delimiter_,
                    key.in ());
@@ -505,7 +506,7 @@ TAO_DIOP_Profile::encode_endpoints ()
   TAO::IIOPEndpointSequence endpoints;
   endpoints.length (this->count_);
 
-  TAO_DIOP_Endpoint const *endpoint = &this->endpoint_;
+  TAO_DIOP_Endpoint const *endpoint = std::addressof (this->endpoint_);
   for (CORBA::ULong i = 0;
        i < this->count_;
        ++i)

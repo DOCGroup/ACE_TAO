@@ -39,6 +39,7 @@
 #include "ace/ACE.h"
 #include "ace/Test_and_Set.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/Null_Mutex.h"
 #include "ace/OS_NS_unistd.h"
 #if defined (ACE_WIN32)
@@ -72,7 +73,7 @@ private:
 };
 
 Ping_Pong::Ping_Pong (char b[], ACE_HANDLE f)
-  : buflen_ (ACE_OS::strlen (b) + 1 + (2 * sizeof (int))),
+  : buflen_ (std::strlen (b) + 1 + (2 * sizeof (int))),
     pid_ (ACE_OS::getpid ()),
     handle_ (f)
 {
