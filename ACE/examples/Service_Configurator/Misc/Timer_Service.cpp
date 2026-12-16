@@ -110,7 +110,7 @@ Timer_Service_1::handle_close (ACE_HANDLE,
   // Remove ourselves from the timer queue.
   ACE_Reactor::instance ()->cancel_timer (this);
 
-  ACE_Reactor::end_event_loop();
+  ACE_Reactor::end_event_loop ();
   return 0;
 }
 

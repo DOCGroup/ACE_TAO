@@ -884,11 +884,11 @@ case ACE_CC_YY_STATE_EOF(INITIAL):
              * ACE_CC_YY_NULL, it'll still work - another
              * ACE_CC_YY_NULL will get returned.
              */
-          ace_cc_yy_c_buf_p = ace_cc_yytext_ptr + ACE_CC_YY_MORE_ADJ;
+            ace_cc_yy_c_buf_p = ace_cc_yytext_ptr + ACE_CC_YY_MORE_ADJ;
 
-          ace_cc_yy_act = ACE_CC_YY_STATE_EOF(ACE_CC_YY_START);
-          goto do_action;
-          }
+            ace_cc_yy_act = ACE_CC_YY_STATE_EOF(ACE_CC_YY_START);
+            goto do_action;
+            }
 
         else
           {
@@ -900,21 +900,21 @@ case ACE_CC_YY_STATE_EOF(INITIAL):
         break;
         }
 
-      case EOB_ACT_CONTINUE_SCAN:
-        ace_cc_yy_c_buf_p =
-          ace_cc_yytext_ptr + ace_cc_yy_amount_of_matched_text;
+        case EOB_ACT_CONTINUE_SCAN:
+          ace_cc_yy_c_buf_p =
+            ace_cc_yytext_ptr + ace_cc_yy_amount_of_matched_text;
 
-        ace_cc_yy_current_state = ace_cc_yy_get_previous_state();
+          ace_cc_yy_current_state = ace_cc_yy_get_previous_state();
 
-        ace_cc_yy_cp = ace_cc_yy_c_buf_p;
-        ace_cc_yy_bp = ace_cc_yytext_ptr + ACE_CC_YY_MORE_ADJ;
-        goto ace_cc_yy_match;
+          ace_cc_yy_cp = ace_cc_yy_c_buf_p;
+          ace_cc_yy_bp = ace_cc_yytext_ptr + ACE_CC_YY_MORE_ADJ;
+          goto ace_cc_yy_match;
 
-      case EOB_ACT_LAST_MATCH:
-        ace_cc_yy_c_buf_p =
-        &ace_cc_yy_current_buffer->ace_cc_yy_ch_buf[ace_cc_yy_n_chars];
+        case EOB_ACT_LAST_MATCH:
+          ace_cc_yy_c_buf_p =
+          &ace_cc_yy_current_buffer->ace_cc_yy_ch_buf[ace_cc_yy_n_chars];
 
-        ace_cc_yy_current_state = ace_cc_yy_get_previous_state();
+          ace_cc_yy_current_state = ace_cc_yy_get_previous_state();
 
         ace_cc_yy_cp = ace_cc_yy_c_buf_p;
         ace_cc_yy_bp = ace_cc_yytext_ptr + ACE_CC_YY_MORE_ADJ;

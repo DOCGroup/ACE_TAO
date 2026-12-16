@@ -28,11 +28,11 @@ Quoter_Generic_Factory_Server::~Quoter_Generic_Factory_Server ()
         this->quoterNamingContext_var_->unbind (generic_Factory_Name);
       }
     }
-  catch (CORBA::SystemException const& sysex)
+  catch (CORBA::SystemException const &sysex)
     {
       sysex._tao_print_exception ("System Exception");
     }
-  catch (CORBA::UserException const& userex)
+  catch (CORBA::UserException const &userex)
     {
       userex._tao_print_exception ("User Exception");
     }
@@ -131,7 +131,7 @@ Quoter_Generic_Factory_Server::init (int argc,
       quoter_Generic_Factory_Name[0].id = CORBA::string_dup ("Quoter_Generic_Factory");
 
       exception_message = "Generic_Factory::_this";
-      CORBA::Object_var gf_obj = this->quoter_Generic_Factory_i_ptr_->_this();
+      CORBA::Object_var gf_obj = this->quoter_Generic_Factory_i_ptr_->_this ();
 
       exception_message = "While binding the Generic Factory";
       quoterNamingContext_var_->bind (quoter_Generic_Factory_Name,
@@ -164,7 +164,7 @@ Quoter_Generic_Factory_Server::init (int argc,
           ACE_DEBUG ((LM_DEBUG, "Generic_Factory: Have a proper reference to Life Cycle Service.\n"));
 
         exception_message = "While _this on Generic Factory";
-        CORBA::Object_var object_var = this->quoter_Generic_Factory_i_ptr_->_this();
+        CORBA::Object_var object_var = this->quoter_Generic_Factory_i_ptr_->_this ();
 
         exception_message = "While registering the generic factory";
         life_Cycle_Service_var->register_factory ("Quoter_Generic_Factory",  // name
@@ -178,7 +178,7 @@ Quoter_Generic_Factory_Server::init (int argc,
       }
 
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_ERROR ((LM_ERROR, "Quoter_Generic_Factory_Server::init - %C\n", exception_message));
       ex._tao_print_exception (
@@ -256,12 +256,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           quoter_Generic_Factory_Server.run ();
         }
     }
-  catch (CORBA::SystemException const& sysex)
+  catch (CORBA::SystemException const &sysex)
     {
       sysex._tao_print_exception ("System Exception");
       return -1;
     }
-  catch (CORBA::UserException const& userex)
+  catch (CORBA::UserException const &userex)
     {
       userex._tao_print_exception ("User Exception");
       return -1;

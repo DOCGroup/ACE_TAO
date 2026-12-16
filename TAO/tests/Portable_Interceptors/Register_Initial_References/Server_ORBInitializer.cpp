@@ -28,11 +28,11 @@ Server_ORBInitializer::pre_init (
       orbinitinfo->register_initial_reference ("",
                                                object.in ());
     }
-  catch (PortableInterceptor::ORBInitInfo::InvalidName const&)
+  catch (PortableInterceptor::ORBInitInfo::InvalidName const &)
     {
       invalid_name = true;
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
     }
 
@@ -47,11 +47,11 @@ Server_ORBInitializer::pre_init (
       orbinitinfo->register_initial_reference ("MyService",
                                                object.in ());
     }
-  catch (PortableInterceptor::ORBInitInfo::InvalidName const&)
+  catch (PortableInterceptor::ORBInitInfo::InvalidName const &)
     {
       duplicate_name = true;
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
     }
 
@@ -66,14 +66,14 @@ Server_ORBInitializer::pre_init (
       orbinitinfo->register_initial_reference ("NilServer",
                                                CORBA::Object::_nil());
     }
-  catch (CORBA::BAD_PARAM const& ex)
+  catch (CORBA::BAD_PARAM const &ex)
     {
       if (ex.minor () == (CORBA::OMGVMCID | 27))
         {
           invalid_object = true;
         }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
     }
 

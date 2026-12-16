@@ -65,7 +65,7 @@ public:
   int add_entity (ACEXML_Char const *ref, ACEXML_Char const *value);
 
   /// Resolve an entity reference.
-  ACEXML_Char const* resolve_entity (ACEXML_Char const *ref);
+  ACEXML_Char const *resolve_entity (ACEXML_Char const *ref);
 
   /// Resolve an entity reference and return the tuple of @c systemId and
   /// @c publicId

@@ -22,7 +22,7 @@ int parse_args (int argc, ACE_TCHAR *argv[]);
 using RECONFIG_SCHED_TYPE = TAO_Reconfig_Scheduler<TAO_MUF_FAIR_Reconfig_Sched_Strategy, TAO_SYNCH_MUTEX>;
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   TAO_EC_Default_Factory::init_svcs ();
 
@@ -282,15 +282,15 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       RtecEventComm::EventSet event1 (1);
       event1.length (1);
-      event1[0].header.type   = ACE_ES_EVENT_UNDEFINED;
+      event1[0].header.type = ACE_ES_EVENT_UNDEFINED;
       event1[0].header.source = supplier_id;
-      event1[0].header.ttl    = 1;
+      event1[0].header.ttl = 1;
 
       RtecEventComm::EventSet event2 (1);
       event2.length (1);
-      event2[0].header.type   = ACE_ES_EVENT_UNDEFINED + 1;
+      event2[0].header.type = ACE_ES_EVENT_UNDEFINED + 1;
       event2[0].header.source = supplier_id;
-      event2[0].header.ttl    = 1;
+      event2[0].header.ttl = 1;
 
       for (int i = 0; i != 200; ++i)
         {
@@ -312,7 +312,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // just a simple demo so we are going to be lazy.
 
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Service");
       return 1;
@@ -322,7 +322,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
 int parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("c"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("c"));
   int c;
 
   while ((c = get_opts ()) != -1)

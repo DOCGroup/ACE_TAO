@@ -31,8 +31,7 @@ StockDistributor_i::~StockDistributor_i ()
 }
 
 ::Stock::Cookie *
-StockDistributor_i::subscribe_notifier (::Stock::StockNameConsumer_ptr c,
-                                              ::RTCORBA::Priority priority)
+StockDistributor_i::subscribe_notifier (::Stock::StockNameConsumer_ptr c, ::RTCORBA::Priority priority)
 {
   // Get mutual exclusion of the <subscribers_list_>.
   ACE_WRITE_GUARD_RETURN (ACE_RW_Thread_Mutex, g, lock_, nullptr);
@@ -278,7 +277,7 @@ StockQuoter_i::get_stock_info (char const * stock_name)
 }
 
 StockDistributorHome_i::StockDistributorHome_i (CORBA::ORB_ptr orb)
-  :     orb_ (CORBA::ORB::_duplicate (orb)),
+  : orb_ (CORBA::ORB::_duplicate (orb)),
         rt_poa_ (RTPortableServer::POA::_nil ()),
         dist_id_ (nullptr)
 {
@@ -296,7 +295,7 @@ StockDistributorHome_i::StockDistributorHome_i (CORBA::ORB_ptr orb)
 
   Stock::Cookie_init *cookie_factory = new Stock::Cookie_init;
   this->orb_->register_value_factory (cookie_factory->tao_repository_id (),
-                               cookie_factory);
+                                      cookie_factory);
 
   Stock::Priority_Mapping::register_mapping (orb_.in ());
 
@@ -314,7 +313,8 @@ StockDistributorHome_i::StockDistributorHome_i (CORBA::ORB_ptr orb)
 
   // Create a threadpool with lanes for the distributor. Since the brokers
   // will have various priorities, create a lane for each priority.
-  RTCORBA::ThreadpoolLanes lanes (5); lanes.length (5);
+  RTCORBA::ThreadpoolLanes lanes (5);
+  lanes.length (5);
 
   for (CORBA::ULong i = 0; i < lanes.length (); ++i)
     {

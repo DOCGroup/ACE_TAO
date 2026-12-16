@@ -32,8 +32,7 @@ UDP_i::setResponseHandler (UDP_ptr udpHandler)
 }
 
 void
-UDP_i::invoke (char const * client_name,
-               CORBA::Long request_id)
+UDP_i::invoke (char const *client_name, CORBA::Long request_id)
 {
   try
     {
@@ -72,7 +71,7 @@ UDP_i::invoke (char const * client_name,
         }
 
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
        ACE_DEBUG ((LM_DEBUG,
                    "UDP_i::invoke: Received exception\n"));
@@ -80,7 +79,7 @@ UDP_i::invoke (char const * client_name,
 }
 
 void
-UDP_i::reset (char const * client_name)
+UDP_i::reset (char const *client_name)
 {
   try
     {
@@ -94,7 +93,7 @@ UDP_i::reset (char const * client_name)
           responseHandler_->reset (client_name);
         }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "UDP_i::reset: Received exception\n"));
@@ -115,7 +114,7 @@ UDP_i::shutdown ()
       // Instruct the ORB to shutdown.
       this->orb_->shutdown (false);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception: orb->shutdown");
     }

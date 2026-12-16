@@ -112,9 +112,9 @@ Sender::shutdown ()
     this->streamctrl_->destroy (stop_spec);
 
       // Shut the orb down.
-    TAO_AV_CORE::instance ()->orb ()->shutdown (false);
-  }
-  catch (CORBA::Exception const& ex)
+      TAO_AV_CORE::instance ()->orb ()->shutdown (false);
+    }
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("shutdown\n");
     }
@@ -128,7 +128,7 @@ Sender::parse_args (int argc,
   ACE_Get_Opt opts (argc, argv, ACE_TEXT("f:p:r:d"));
 
   int c;
-  while ((c= opts ()) != -1)
+  while ((c = opts ()) != -1)
     {
       switch (c)
         {
@@ -396,7 +396,7 @@ Sender::pace_data ()
         AVStreams::flowSpec stop_spec;
         this->streamctrl_->destroy (stop_spec);
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       return -1;
     }
@@ -404,8 +404,7 @@ Sender::pace_data ()
 }
 
 int
-ACE_TMAIN (int argc,
-      ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -452,10 +451,10 @@ ACE_TMAIN (int argc,
 
       // Start sending data.
       result = SENDER::instance ()->pace_data ();
-      ACE_Time_Value tv(3,0);
+      ACE_Time_Value tv (3, 0);
       orb->run (tv);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Sender Failed\n");
       return -1;

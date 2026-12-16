@@ -123,7 +123,7 @@ Identity_Server::init (int argc,
       create_objects (rr_objects_,
                       rr_group.in ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Identity_Server::init");
       return -1;
@@ -181,7 +181,7 @@ Identity_Server::~Identity_Server ()
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int result = 0;
   Identity_Server server;
@@ -195,7 +195,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     {
       result = server.run ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Identity_Server");
       return 1;

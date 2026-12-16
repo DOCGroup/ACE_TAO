@@ -51,9 +51,7 @@ static int timeout_count[4] = {0, 0, 0, 0};
 static int in_time_count[4] = {0, 0, 0, 0};
 
 void
-send_echo (TO_TYPE ctype, CORBA::ORB_ptr orb,
-           Simple_Server_ptr server,
-           CORBA::Long t)
+send_echo (TO_TYPE ctype, CORBA::ORB_ptr orb, Simple_Server_ptr server, CORBA::Long t)
 {
   try
     {
@@ -61,7 +59,7 @@ send_echo (TO_TYPE ctype, CORBA::ORB_ptr orb,
 
       in_time_count[ctype]++;
     }
-  catch (CORBA::TIMEOUT const& )
+  catch (CORBA::TIMEOUT const &)
     {
       timeout_count[ctype]++;
 
@@ -148,13 +146,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   min_timeout, max_timeout));
 
       for (CORBA::Long t = min_timeout; t < max_timeout; ++t)
-       {
-         ACE_DEBUG ((LM_DEBUG,
-                     "\n================================\n"
-                     "Trying with timeout = %d msec\n", t));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "\n================================\n"
+                      "Trying with timeout = %d msec\n", t));
 
-         ACE_DEBUG ((LM_DEBUG,
-                     "Cleanup ORB/Thread/Object policies\n"));
+          ACE_DEBUG ((LM_DEBUG,
+                      "Cleanup ORB/Thread/Object policies\n"));
 
           policy_list.length (0);
           policy_manager->set_policy_overrides (policy_list,
@@ -239,7 +237,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

@@ -135,13 +135,12 @@ public:
   int supplier_filtering () const;
 
   /// Accessor to ORBid
-  ACE_CString const& orb_id () const;
+  ACE_CString const &orb_id () const;
 
 protected:
   /// Helper for agrument parsing.  Prints out an error message about
   /// unsupported option value.
-  void unsupported_option_value (ACE_TCHAR const * option_name,
-                                 ACE_TCHAR const * option_value);
+  void unsupported_option_value (ACE_TCHAR const *option_name, ACE_TCHAR const *option_value);
 
 protected:
   /// Several flags to control the kind of object created.

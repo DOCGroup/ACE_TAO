@@ -347,7 +347,7 @@ Event_Supplier::insert_event_data (CORBA::Any &data,
     if (schedule_iter.done ())
       schedule_iter.first ();
   }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
   {
     ACE_ERROR ((LM_ERROR,
                 "(%t)Error in Event_Supplier::insert_event_data.\n"));
@@ -448,7 +448,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // when done, we clean up
       delete event_Supplier_ptr;
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("SYS_EX");
     }

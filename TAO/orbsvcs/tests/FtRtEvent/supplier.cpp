@@ -21,29 +21,29 @@ RtecEventChannelAdmin::EventChannel_ptr
 get_event_channel(int argc, ACE_TCHAR** argv)
 {
     FtRtecEventChannelAdmin::EventChannel_var channel;
-    ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("hi:nt:?"));
+    ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("hi:nt:?"));
     int opt;
     int use_gateway = 1;
 
-    while ((opt = get_opt ()) != EOF)
+  while ((opt = get_opt ()) != EOF)
     {
       switch (opt)
       {
       case 'i':
         {
           CORBA::Object_var obj = orb->string_to_object(get_opt.opt_arg ());
-          channel = FtRtecEventChannelAdmin::EventChannel::_narrow(obj.in());
+          channel = FtRtecEventChannelAdmin::EventChannel::_narrow (obj.in ());
         }
         break;
       case 'n':
         use_gateway = 0;
         break;
       case 't':
-        timer_interval.set(ACE_OS::atof(get_opt.opt_arg ()));
+        timer_interval.set (ACE_OS::atof (get_opt.opt_arg ()));
         break;
       case 'h':
       case '?':
-        ACE_DEBUG((LM_DEBUG,
+        ACE_DEBUG ((LM_DEBUG,
                    ACE_TEXT("Usage: %s ")
                    ACE_TEXT("-i ftrt_eventchannel_ior\n")
                    ACE_TEXT("-n       do not use gateway\n")
@@ -54,21 +54,20 @@ get_event_channel(int argc, ACE_TCHAR** argv)
       }
     }
 
-    if (CORBA::is_nil(channel.in()))
+  if (CORBA::is_nil (channel.in ()))
     {
       /// Find the FTRTEC from the Naming Service.
-      CosNaming::Name name(1);
-      name.length(1);
-      name[0].id = CORBA::string_dup("FT_EventService");
+      CosNaming::Name name (1);
+      name.length (1);
+      name[0].id = CORBA::string_dup ("FT_EventService");
 
       CosNaming::NamingContext_var naming_context =
-        resolve_init<CosNaming::NamingContext>(orb.in(), "NameService");
+        resolve_init<CosNaming::NamingContext> (orb.in (), "NameService");
 
-      channel  = resolve<FtRtecEventChannelAdmin::EventChannel> (naming_context.in (),
-        name);
+      channel = resolve<FtRtecEventChannelAdmin::EventChannel> (naming_context.in (), name);
     }
 
-    if (use_gateway)
+  if (use_gateway)
     {
       // use local gateway to communicate with FTRTEC
       gateway.reset (new TAO_FTRTEC::FTEC_Gateway (orb.in (), channel.in ()));
@@ -96,7 +95,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     PortableServer::POAManager_var mgr = poa->the_POAManager ();
 
-    mgr->activate ();
+      mgr->activate ();
 
     PushSupplier_impl push_supplier(orb.in ());
     if (push_supplier.init(channel.in ()) == -1)
@@ -107,7 +106,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     RtecEventComm::PushSupplier_var
       supplier = push_supplier._this();
 
-    orb->run();
+    orb->run ();
   }
   catch (CORBA::Exception const& ex){
       ex._tao_print_exception ("A CORBA Exception occurred.");

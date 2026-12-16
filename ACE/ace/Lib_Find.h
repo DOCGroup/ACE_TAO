@@ -30,9 +30,7 @@ namespace ACE
    * prefix (e.g., "lib" on UNIX and "" on Win32) if the @a filename
    * doesn't match directly.
    */
-  extern ACE_Export int ldfind (ACE_TCHAR const* filename,
-                                ACE_TCHAR pathname[],
-                                size_t maxpathnamelen);
+  extern ACE_Export int ldfind (ACE_TCHAR const * filename, ACE_TCHAR pathname[], size_t maxpathnamelen);
 
   /**
    * Uses @c ldfind to locate and open the appropriate @a filename and

@@ -9,8 +9,8 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Endpoint_Acceptor_Filter::TAO_Endpoint_Acceptor_Filter (EndpointPolicy::EndpointList const& eps)
-: endpoints_(eps)
+TAO_Endpoint_Acceptor_Filter::TAO_Endpoint_Acceptor_Filter (EndpointPolicy::EndpointList const &eps)
+  : endpoints_ (eps)
 {
 }
 
@@ -65,7 +65,7 @@ TAO_Endpoint_Acceptor_Filter::fill_profile (TAO::ObjectKey const& object_key,
 
       bool first_endpoint = true;
       // Iterate the endpoints in the profile.
-      while (ep_in_pfile != nullptr && pfile->endpoint_count() > 0)
+      while (ep_in_pfile != nullptr && pfile->endpoint_count () > 0)
         {
           // Iterate the endpoints in the endpoint policy to see if the endpoint
           // in the profile matches.
@@ -84,7 +84,7 @@ TAO_Endpoint_Acceptor_Filter::fill_profile (TAO::ObjectKey const& object_key,
               TAO_Endpoint_Value_Impl const* evi =
                 dynamic_cast<TAO_Endpoint_Value_Impl const*> (evb);
 
-              epmatch = evi->is_equivalent(ep_in_pfile);
+              epmatch = evi->is_equivalent (ep_in_pfile);
             }
 
           // The endpoint in profile does not match the endpoint specified in
@@ -98,7 +98,7 @@ TAO_Endpoint_Acceptor_Filter::fill_profile (TAO::ObjectKey const& object_key,
                             ACE_TEXT ("(%P|%t) EndpointPolicy filter ")
                             ACE_TEXT ("removing endpoint\n")));
               pfile->remove_generic_endpoint (ep_in_pfile);
-              ep_in_pfile = first_endpoint ? pfile->endpoint() : next;
+              ep_in_pfile = first_endpoint ? pfile->endpoint () : next;
             }
           else
             {
@@ -106,7 +106,7 @@ TAO_Endpoint_Acceptor_Filter::fill_profile (TAO::ObjectKey const& object_key,
                 TAOLIB_DEBUG ((LM_DEBUG,
                             ACE_TEXT ("(%P|%t) EndpointPolicy filter ")
                             ACE_TEXT ("Endpoint matched policy value\n")));
-              ep_in_pfile = ep_in_pfile->next();
+              ep_in_pfile = ep_in_pfile->next ();
               first_endpoint = false;
             }
         }

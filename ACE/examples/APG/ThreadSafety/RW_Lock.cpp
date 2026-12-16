@@ -30,7 +30,7 @@ public:
   void remove_device (Device *device)
   {
     ACE_READ_GUARD (ACE_RW_Thread_Mutex, mon, rwmutex_);
-    list_remove_item_i(device);
+    list_remove_item_i (device);
   }
 
   int contains_device (Device *device)
@@ -41,7 +41,7 @@ public:
   }
 
 private:
-  void list_add_item_i (Device * device);
+  void list_add_item_i (Device *device);
   int list_contains_item_i (Device * device);
   void list_remove_item_i (Device* device);
 

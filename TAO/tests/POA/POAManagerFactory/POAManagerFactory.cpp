@@ -59,7 +59,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -129,15 +129,15 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       pretest = fail;
       CORBA::Boolean got_expected_exception = false;
       try
-      {
-        PortableServer::POAManager_var poa_manager
-         = poa_manager_factory->create_POAManager ("POAManager1",
-                                                   policies);
-      }
-      catch (PortableServer::POAManagerFactory::ManagerAlreadyExists const& )
-      {
-        got_expected_exception = true;
-      }
+        {
+          PortableServer::POAManager_var poa_manager
+            = poa_manager_factory->create_POAManager ("POAManager1",
+                                                      policies);
+        }
+      catch (PortableServer::POAManagerFactory::ManagerAlreadyExists const &)
+        {
+          got_expected_exception = true;
+        }
 
       VERIFY_CONDITION (got_expected_exception);
       if (verbose)
@@ -199,7 +199,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       (pretest == fail) ? ACE_TEXT ("passed") : ACE_TEXT ("failed")));
 
         PortableServer::POAManager_var root_poa_manager
-          = root_poa->the_POAManager();
+          = root_poa->the_POAManager ();
 
         for (CORBA::ULong i = 0; i < managers->length(); ++i)
         {
@@ -244,7 +244,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::String_var name = manager->get_id ();
 
         VERIFY_CONDITION ((std::strcmp (name.in (), "POAManager1") == 0
-                 && manager.in () == poa_manager_1.in ()));
+                           && manager.in () == poa_manager_1.in ()));
 
         if (verbose)
           ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("%s\n"),
@@ -271,7 +271,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (verbose)
         ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("passed\n")));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       fail++;
       if (verbose)

@@ -83,7 +83,7 @@ DualEC_Supplier::DualEC_Supplier (int argc, ACE_TCHAR** argv)
 
       this->terminator_ = terminator_impl_._this ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
       ex._tao_print_exception (
         "DualEC_Supplier::DualEC_Supplier : could "
@@ -138,7 +138,7 @@ DualEC_Supplier::~DualEC_Supplier ()
       this->naming_context_->unbind (this->channel_hi_name_);
       this->naming_context_->unbind (this->channel_lo_name_);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("DualEC_Supplier::~DualEC_Supplier");
     }
@@ -184,7 +184,7 @@ DualEC_Supplier::init ()
     this->naming_context_ =
       CosNaming::NamingContext::_narrow (namingObj_var.in ());
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception ("DualEC_Supplier::init");
     return -1;
@@ -346,7 +346,7 @@ DualEC_Supplier::run_nav_thread (void *arg)
       }
       while (++total_sent < sup->total_messages_);
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
     }
 
@@ -412,7 +412,7 @@ DualEC_Supplier::run_weap_thread (void *arg)
       }
       while (++total_sent < sup->total_messages_);
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
     }
 
@@ -530,7 +530,7 @@ DualEC_Supplier::create_schedulers ()
                  static_cast<RtecScheduler::Info_Type_t> (this->rt_info_dummy_lo_.info_type));
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("DualEC_Supplier::create_schedulers");
       return -1;
@@ -579,7 +579,7 @@ DualEC_Supplier::create_event_channels ()
       naming_context_->bind (this->channel_lo_name_,
                                      this->ec_lo_.in ());
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception ("DualEC_Supplier::create_event_channels");
     return -1;
@@ -631,7 +631,7 @@ DualEC_Supplier::compute_schedules ()
                                                 this->lo_schedule_file_name_);
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
     ex._tao_print_exception ("SYS_EX");
     }
@@ -698,7 +698,7 @@ DualEC_Supplier::start_generating_events ()
         if (weap_iter.next (weap_temp) && weap_temp)
           delete (*weap_temp);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("SYS_EX");
     }
@@ -1031,7 +1031,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // when done, we clean up
       delete event_Supplier_ptr;
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("SYS_EX");
     }

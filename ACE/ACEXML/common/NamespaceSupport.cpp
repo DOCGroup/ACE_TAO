@@ -238,10 +238,11 @@ ACEXML_NamespaceSupport::processName (ACEXML_Char const *qName,
       name = qName + len + 1;
     }
 
-  if (is_attribute && len == -1) {
-    uri = ACEXML_DEFAULT_NS_PREFIX;
-    return 0;
-  }
+  if (is_attribute && len == -1)
+    {
+      uri = ACEXML_DEFAULT_NS_PREFIX;
+      return 0;
+    }
 
   ACEXML_NS_CONTEXT_ENTRY *entry {};
 

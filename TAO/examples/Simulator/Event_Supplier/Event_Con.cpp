@@ -100,13 +100,13 @@ Demo_Consumer::open_consumer (RtecEventChannelAdmin::EventChannel_ptr ec,
       this->suppliers_->connect_push_consumer (objref.in (),
                                                dependencies.get_ConsumerQOS ());
     }
-  catch (RtecEventChannelAdmin::EventChannel::SUBSCRIPTION_ERROR const& )
+  catch (RtecEventChannelAdmin::EventChannel::SUBSCRIPTION_ERROR const &)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Demo_Consumer::open: subscribe failed.\n"),
                         -1);
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Demo_Consumer::open: unexpected exception.\n"),
@@ -177,7 +177,7 @@ Demo_Consumer::push (RtecEventComm::EventSet const &events)
                     }
                 }
             }
-          catch (CORBA::Exception const&)
+          catch (CORBA::Exception const &)
             {
               ACE_ERROR ((LM_ERROR, "(%t)Error in extracting the Navigation and Weapons data.\n"));
             }
@@ -198,7 +198,7 @@ Demo_Consumer::shutdown ()
 
       TAO_ORB_Core_instance ()->orb ()->shutdown ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       ACE_ERROR ((LM_ERROR,
                  "(%t) Demo_Consumer::shutdown: unexpected exception.\n"));
@@ -325,7 +325,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       root_poa->destroy (true, true);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("SYS_EX");
     }

@@ -16,7 +16,7 @@ ACEXML_StrCharStream::~ACEXML_StrCharStream ()
 }
 
 int
-ACEXML_StrCharStream::open (ACEXML_Char const *str, ACEXML_Char const* name)
+ACEXML_StrCharStream::open (ACEXML_Char const *str, ACEXML_Char const *name)
 {
   if (str != nullptr && name != nullptr)
     {
@@ -63,7 +63,7 @@ ACEXML_StrCharStream::determine_encoding ()
   int i = 0;
   for ( ; i < 4 && sptr != (char*)this->end_; ++sptr, ++i)
     input[i] = *sptr;
-  ACEXML_Char const* temp = ACEXML_Encoding::get_encoding (input);
+  ACEXML_Char const * temp = ACEXML_Encoding::get_encoding (input);
   if (!temp)
     return -1;
   else
@@ -118,13 +118,13 @@ ACEXML_StrCharStream::peek ()
   return -1;
 }
 
-ACEXML_Char const*
+ACEXML_Char const *
 ACEXML_StrCharStream::getEncoding ()
 {
   return this->encoding_;
 }
 
-ACEXML_Char const*
+ACEXML_Char const *
 ACEXML_StrCharStream::getSystemId()
 {
   return this->name_;

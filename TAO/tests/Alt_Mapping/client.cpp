@@ -90,7 +90,7 @@ Alt_Mapping_Client<T>::run_sii_test ()
               this->test_object_->print_values ();
             }
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const &ex)
         {
           this->results_.error_count (this->results_.error_count () + 1);
           ex._tao_print_exception (opname);

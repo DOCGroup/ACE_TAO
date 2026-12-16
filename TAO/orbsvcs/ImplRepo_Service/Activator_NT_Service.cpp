@@ -17,11 +17,11 @@
 
 #include "ace/Reactor.h"
 
-ACE_TCHAR const * IMR_ACTIVATOR_SERVICE_NAME =
+ACE_TCHAR const *IMR_ACTIVATOR_SERVICE_NAME =
   ACE_TEXT("TAOImRActivator");
-ACE_TCHAR const * IMR_ACTIVATOR_DISPLAY_NAME =
+ACE_TCHAR const *IMR_ACTIVATOR_DISPLAY_NAME =
   ACE_TEXT("TAO Implementation Repository Activator");
-ACE_TCHAR const * IMR_ACTIVATOR_DESCRIPTION =
+ACE_TCHAR const *IMR_ACTIVATOR_DESCRIPTION =
   ACE_TEXT("Implementation Repository Activator service for TAO");
 
 /**

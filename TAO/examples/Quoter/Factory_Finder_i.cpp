@@ -15,7 +15,7 @@
 #include "ace/Get_Opt.h"
 
 Quoter_Factory_Finder_i::Quoter_Factory_Finder_i (int debug_level)
-: debug_level_ (debug_level)
+  : debug_level_ (debug_level)
 {
   // Nothing
 }
@@ -85,7 +85,7 @@ Quoter_Factory_Finder_i::find_factories (CosLifeCycle::Key const &factory_key)
       ACE_DEBUG ((LM_DEBUG,
                   "Factory Finder: Have reference to a Quoter Factory.\n"));
   }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       ACE_ERROR ((LM_ERROR, "Quoter_Factory_Finder::find_factories - %C\n", exception_message));
       throw CosLifeCycle::NoFactory (factory_key);

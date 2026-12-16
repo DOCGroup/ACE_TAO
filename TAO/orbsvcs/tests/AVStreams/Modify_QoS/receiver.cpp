@@ -29,7 +29,7 @@ Receiver_StreamEndPoint::get_callback (char const *,
       // Store the stream control for the stream with the callback.
       this->callback_.streamctrl (streamctrl);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Sender_StreamEndPoint::get_callback failed");
 
@@ -135,7 +135,7 @@ Receiver_Callback::handle_destroy ()
     {
       TAO_AV_CORE::instance ()->orb ()->shutdown (false);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Receiver_Callback::handle_destroy Failed\n");
       return -1;
@@ -289,7 +289,7 @@ ACE_TMAIN (int argc,
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("receiver::init");
       return -1;

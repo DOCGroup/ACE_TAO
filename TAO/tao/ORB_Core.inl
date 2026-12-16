@@ -187,14 +187,14 @@ TAO_ORB_Core::init_ref_map ()
 }
 
 ACE_INLINE void
-TAO_ORB_Core::set_default (char const * orb_id)
+TAO_ORB_Core::set_default (char const *orb_id)
 {
   TAO::ORB_Table * const table = TAO::ORB_Table::instance ();
   table->set_default (orb_id);
 }
 
 ACE_INLINE void
-TAO_ORB_Core::not_default (char const * orb_id)
+TAO_ORB_Core::not_default (char const *orb_id)
 {
   TAO::ORB_Table * const table = TAO::ORB_Table::instance ();
   table->not_default (orb_id);

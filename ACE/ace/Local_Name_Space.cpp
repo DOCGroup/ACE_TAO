@@ -11,9 +11,9 @@ ACE_NS_String::~ACE_NS_String ()
 {
   if (this->delete_rep_)
 #if defined (ACE_HAS_ALLOC_HOOKS)
-    ACE_Allocator::instance()->free(this->rep_);
+      ACE_Allocator::instance()->free (this->rep_);
 #else
-    delete [] this->rep_;
+      delete [] this->rep_;
 #endif /* ACE_HAS_ALLOC_HOOKS */
 }
 

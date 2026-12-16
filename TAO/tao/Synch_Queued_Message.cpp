@@ -13,7 +13,7 @@ TAO_Synch_Queued_Message::TAO_Synch_Queued_Message (
   ACE_Allocator *alloc,
   bool is_heap_allocated)
   : TAO_Queued_Message (oc, alloc, is_heap_allocated)
-  , contents_ (const_cast<ACE_Message_Block*> (contents))
+  , contents_ (const_cast<ACE_Message_Block *> (contents))
   , current_block_ (contents_)
   , own_contents_ (is_heap_allocated)
 {

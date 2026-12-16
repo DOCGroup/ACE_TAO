@@ -4,15 +4,15 @@
 #include "ace/ARGV.h"
 #include "ace/OS_NS_strings.h"
 
-void replace (ACE_TCHAR** a, ACE_TCHAR** b)
-  {
-    ACE_TCHAR* tmp = *a;
+void replace (ACE_TCHAR **a, ACE_TCHAR **b)
+{
+    ACE_TCHAR *tmp = *a;
 
     *a = *b;
     *b = tmp;
   }
 
-Server::Server (int , ACE_TCHAR* argv[])
+Server::Server (int, ACE_TCHAR *argv[])
   : init_ (false), shutdown_ (false)
 {
   try {
@@ -26,7 +26,7 @@ Server::Server (int , ACE_TCHAR* argv[])
       ACE_DEBUG ((LM_DEBUG, "\n"));
     */
 
-    ACE_TCHAR** my_argv = args_1.argv ();
+    ACE_TCHAR **my_argv = args_1.argv ();
     int my_argc = args_1.argc ();
     int count = 0;
     for (count = my_argc-1; count > -1; count--) {
@@ -127,7 +127,7 @@ Server::~Server ()
 }
 
 bool
-Server::parse_args (int , ACE_TCHAR* [])
+Server::parse_args (int, ACE_TCHAR *[])
 {
   /*
     ACE_Get_Opt get_opts (argc, argv, ACE_TEXT(""));

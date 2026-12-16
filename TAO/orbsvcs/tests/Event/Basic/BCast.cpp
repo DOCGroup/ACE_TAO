@@ -7,7 +7,7 @@
 #include "ace/INET_Addr.h"
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   EC_BCast driver;
   return driver.run (argc, argv);

@@ -43,8 +43,7 @@ private:
 class StatusUpdate : public ACE_Method_Request
 {
 public:
-  StatusUpdate (HA_ControllerAgent& controller,
-                ACE_Future<int>& returnVal)
+  StatusUpdate (HA_ControllerAgent &controller, ACE_Future<int>& returnVal)
     : controller_(controller), returnVal_(returnVal)
   {
     ACE_TRACE ("StatusUpdate::StatusUpdate");
@@ -60,7 +59,7 @@ public:
   }
 
 private:
-  HA_ControllerAgent& controller_;
+  HA_ControllerAgent &controller_;
   ACE_Future<int> returnVal_;
 };
 
@@ -116,7 +115,7 @@ class HA_ControllerAgentProxy
 public:
   ACE_Future<int> status_update ()
   {
-    ACE_TRACE("HA_ControllerAgentProxy::status_update");
+    ACE_TRACE ("HA_ControllerAgentProxy::status_update");
     ACE_Future<int> result;
 
     // Create and enqueue a method request on the scheduler.
@@ -146,10 +145,10 @@ class CompletionCallBack : public ACE_Future_Observer<int>
 {
 public:
   CompletionCallBack (HA_ControllerAgentProxy& proxy)
-    : proxy_(proxy)
+    : proxy_ (proxy)
   { }
 
-  void update (const ACE_Future<int>& future) override
+  void update (const ACE_Future<int> &future) override
   {
     int result = 0;
     ((ACE_Future<int>)future).get (result);
@@ -162,7 +161,7 @@ public:
   }
 
 private:
-  HA_ControllerAgentProxy& proxy_;
+  HA_ControllerAgentProxy &proxy_;
 };
 // Listing 1
 // Listing 2 code/ch15

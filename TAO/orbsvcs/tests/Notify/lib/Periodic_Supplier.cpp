@@ -317,12 +317,12 @@ TAO_Notify_Tests_Periodic_Supplier::svc ()
 
       this->handle_svc ();
     }
-  catch (CORBA::UserException const& ue)
+  catch (CORBA::UserException const & ue)
     {
       ue._tao_print_exception (
         "Error: Periodic supplier: error sending event. ");
     }
-  catch (CORBA::SystemException const& se)
+  catch (CORBA::SystemException const & se)
     {
       se._tao_print_exception (
         "Error: Periodic supplier: error sending event. ");

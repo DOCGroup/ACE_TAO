@@ -48,16 +48,16 @@ public:
    * spawning the synchronous signal handler.
    */
   int activate (long flags = THR_NEW_LWP | THR_JOINABLE,
-                        int n_threads = 1,
-                        int force_active = 0,
-                        long priority = ACE_DEFAULT_THREAD_PRIORITY,
-                        int grp_id = -1,
-                        ACE_Task_Base *task = nullptr,
-                        ACE_hthread_t thread_handles[] = nullptr,
-                        void *stack[] = nullptr,
-                        size_t stack_size[] = nullptr,
-                        ACE_thread_t thread_ids[] = nullptr,
-                        char const *thr_name[] = nullptr) override;
+                int n_threads = 1,
+                int force_active = 0,
+                long priority = ACE_DEFAULT_THREAD_PRIORITY,
+                int grp_id = -1,
+                ACE_Task_Base *task = nullptr,
+                ACE_hthread_t thread_handles[] = nullptr,
+                void *stack[] = nullptr,
+                size_t stack_size[] = nullptr,
+                ACE_thread_t thread_ids[] = nullptr,
+                char const *thr_name[] = nullptr) override;
 
   /// Called when object is signaled by OS (either via UNIX signals or
   /// when a Win32 object becomes signaled).

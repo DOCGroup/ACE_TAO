@@ -91,8 +91,8 @@ TAO_Asynch_Reply_Dispatcher::dispatch_reply (TAO_Pluggable_Reply_Params &params)
       if (TAO_debug_level >= 4)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO_Messaging (%P|%t) - Asynch_Reply_Dispatcher")
-                      ACE_TEXT ("::dispatch_reply status = %d\n"),
+                        ACE_TEXT ("TAO_Messaging (%P|%t) - Asynch_Reply_Dispatcher")
+                        ACE_TEXT ("::dispatch_reply status = %d\n"),
                                 this->reply_status_));
         }
 

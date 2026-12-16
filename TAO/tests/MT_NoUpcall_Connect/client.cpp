@@ -23,7 +23,7 @@ public:
     ping_end = ping_end.now ();
   }
 
-  void ping_excep (::Messaging::ExceptionHolder * ) override
+  void ping_excep (::Messaging::ExceptionHolder *) override
   {
     ACE_DEBUG ((LM_DEBUG, "exception caught on ping req\n"));
     ping_end = ping_end.now ();
@@ -35,13 +35,13 @@ public:
     upcall_end = upcall_end.now ();
   }
 
-  void do_upcall_excep (::Messaging::ExceptionHolder * excep ) override
+  void do_upcall_excep (::Messaging::ExceptionHolder *excep) override
   {
     try
       {
         excep->raise_exception ();
       }
-    catch (CORBA::Exception const &)
+    catch (CORBA::Exception const&)
       {
       }
     ACE_DEBUG ((LM_DEBUG, "exception caught on upcall req\n"));
@@ -80,7 +80,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   try
   {
-    ACE_DEBUG((LM_INFO,"(%P|%t) START OF CLIENT TEST\n"));
+    ACE_DEBUG ((LM_INFO,"(%P|%t) START OF CLIENT TEST\n"));
 
     orb_ = CORBA::ORB_init (argc, argv);
 
@@ -104,20 +104,20 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     obj = root_poa->id_to_reference (oid.in());
 
     Test_Idl::AMI_SharedIntfHandler_var cb =
-      Test_Idl::AMI_SharedIntfHandler::_narrow (obj.in());
+      Test_Idl::AMI_SharedIntfHandler::_narrow (obj.in ());
 
     obj = orb_->string_to_object ("file://server.ior");
-    intf = Test_Idl::SharedIntf::_narrow(obj.in());
+    intf = Test_Idl::SharedIntf::_narrow (obj.in ());
 
-    ACE_DEBUG((LM_INFO,"(%P|%t) invoking async upcall.\n"));
+    ACE_DEBUG ((LM_INFO,"(%P|%t) invoking async upcall.\n"));
 
     upcall_start = upcall_start.now ();
     intf->sendc_do_upcall (cb.in());
-    ACE_DEBUG((LM_INFO,"(%P|%t) invoking ping\n"));
+    ACE_DEBUG ((LM_INFO,"(%P|%t) invoking ping\n"));
 
     ping_start = ping_start.now ();
     intf->ping ();
-    ACE_DEBUG((LM_INFO,"(%P|%t) sync ping returned\n"));
+    ACE_DEBUG ((LM_INFO,"(%P|%t) sync ping returned\n"));
     ping_end = ping_end.now ();
 
     result = (upcall_end > ACE_Time_Value::zero && upcall_end <= ping_end) ? 0 : 1;

@@ -73,8 +73,8 @@ ACE_TMAIN (int, ACE_TCHAR*[])
   result =
     ACE_Utils::truncate_cast<int> (
       ::SetTimer (nullptr,                         // handle of window for timer messages
-                  0,                             // timer identifier
-                  timeout.msec (),               // time-out value
+                  0,                 // timer identifier
+                  timeout.msec (),   // time-out value
                   (TIMERPROC) &timer_callback)); // address of timer procedure
 
   ACE_TEST_ASSERT (result != 0);

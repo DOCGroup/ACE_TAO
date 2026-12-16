@@ -150,7 +150,7 @@ namespace TAO
         // Duplicated by Any_Impl base class constructor.
         ::CORBA::release (any_tc);
       }
-    catch (::CORBA::Exception const&)
+    catch (::CORBA::Exception const &)
       {
       }
 

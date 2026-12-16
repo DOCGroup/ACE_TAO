@@ -13,12 +13,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // Log Compaction Interval
 ACE_Time_Value const
-TAO_Log_i::log_compaction_interval_ = ACE_Time_Value(60);
+TAO_Log_i::log_compaction_interval_ = ACE_Time_Value (60);
 
 // Log Flush Interval
 ACE_Time_Value const
-TAO_Log_i::log_flush_interval_ = ACE_Time_Value(5 * 60);
-
+TAO_Log_i::log_flush_interval_ = ACE_Time_Value (5 * 60);
 
 TAO_Log_i::TAO_Log_i (CORBA::ORB_ptr orb,
                       TAO_LogMgr_i &logmgr_i,
@@ -748,8 +747,7 @@ TAO_Log_i::retrieve (DsLogAdmin::TimeT from_time,
 }
 
 CORBA::ULong
-TAO_Log_i::match (char const* grammar,
-                  char const *constraint)
+TAO_Log_i::match (char const *grammar, char const *constraint)
 {
   ACE_READ_GUARD_THROW_EX (ACE_SYNCH_RW_MUTEX,
                            guard,
@@ -1216,7 +1214,7 @@ TAO_Log_i::validate_capacity_alarm_thresholds (
 }
 
 void
-TAO_Log_i::reset_log_qos (DsLogAdmin::QoSList const& qos)
+TAO_Log_i::reset_log_qos (DsLogAdmin::QoSList const & qos)
 {
   // @@ The current revision of the specification (formal/03-07-01)
   // does not clearly define the semantics to follow when the QoSList
@@ -1247,7 +1245,7 @@ TAO_Log_i::reset_log_qos (DsLogAdmin::QoSList const& qos)
 }
 
 void
-TAO_Log_i::validate_log_qos (DsLogAdmin::QoSList const& qos)
+TAO_Log_i::validate_log_qos (DsLogAdmin::QoSList const & qos)
 {
   DsLogAdmin::QoSList denied;
 
@@ -1274,7 +1272,7 @@ TAO_Log_i::validate_log_qos (DsLogAdmin::QoSList const& qos)
 }
 
 void
-TAO_Log_i::reset_week_mask (DsLogAdmin::WeekMask const& masks)
+TAO_Log_i::reset_week_mask (DsLogAdmin::WeekMask const & masks)
 {
   CORBA::ULong count = 0;
   weekly_intervals_.length (100);
@@ -1314,7 +1312,7 @@ TAO_Log_i::reset_week_mask (DsLogAdmin::WeekMask const& masks)
 }
 
 void
-TAO_Log_i::validate_week_mask (DsLogAdmin::WeekMask const& masks)
+TAO_Log_i::validate_week_mask (DsLogAdmin::WeekMask const & masks)
 {
   for (CORBA::ULong i = 0; i < masks.length (); ++i)
     {
@@ -1358,8 +1356,8 @@ TAO_Log_i::validate_week_mask (DsLogAdmin::WeekMask const& masks)
 }
 
 bool
-operator==(DsLogAdmin::CapacityAlarmThresholdList const& rhs,
-           DsLogAdmin::CapacityAlarmThresholdList const& lhs)
+operator==(DsLogAdmin::CapacityAlarmThresholdList const & rhs,
+           DsLogAdmin::CapacityAlarmThresholdList const & lhs)
 {
   CORBA::ULong const length = rhs.length ();
 
@@ -1380,15 +1378,15 @@ operator==(DsLogAdmin::CapacityAlarmThresholdList const& rhs,
 }
 
 bool
-operator!=(DsLogAdmin::CapacityAlarmThresholdList const& rhs,
-           DsLogAdmin::CapacityAlarmThresholdList const& lhs)
+operator!=(DsLogAdmin::CapacityAlarmThresholdList const & rhs,
+           DsLogAdmin::CapacityAlarmThresholdList const & lhs)
 {
   return !(lhs == rhs);
 }
 
 bool
-operator==(DsLogAdmin::IntervalsOfDay const& rhs,
-           DsLogAdmin::IntervalsOfDay const& lhs)
+operator==(DsLogAdmin::IntervalsOfDay const & rhs,
+           DsLogAdmin::IntervalsOfDay const & lhs)
 {
   CORBA::ULong const length = rhs.length ();
 
@@ -1409,15 +1407,15 @@ operator==(DsLogAdmin::IntervalsOfDay const& rhs,
 }
 
 bool
-operator!=(DsLogAdmin::IntervalsOfDay const& rhs,
-           DsLogAdmin::IntervalsOfDay const& lhs)
+operator!=(DsLogAdmin::IntervalsOfDay const & rhs,
+           DsLogAdmin::IntervalsOfDay const & lhs)
 {
   return !(lhs == rhs);
 }
 
 bool
-operator==(DsLogAdmin::QoSList const& rhs,
-           DsLogAdmin::QoSList const& lhs)
+operator==(DsLogAdmin::QoSList const & rhs,
+           DsLogAdmin::QoSList const & lhs)
 {
   CORBA::ULong const length = rhs.length ();
 
@@ -1438,75 +1436,75 @@ operator==(DsLogAdmin::QoSList const& rhs,
 }
 
 bool
-operator!=(DsLogAdmin::QoSList const& rhs,
-           DsLogAdmin::QoSList const& lhs)
+operator!=(DsLogAdmin::QoSList const & rhs,
+           DsLogAdmin::QoSList const & lhs)
 {
   return !(lhs == rhs);
 }
 
 bool
-operator==(DsLogAdmin::Time24 const& rhs,
-           DsLogAdmin::Time24 const& lhs)
+operator==(DsLogAdmin::Time24 const & rhs,
+           DsLogAdmin::Time24 const & lhs)
 {
   return (rhs.hour   == lhs.hour &&
           rhs.minute == lhs.minute);
 }
 
 bool
-operator!=(DsLogAdmin::Time24 const& rhs,
-           DsLogAdmin::Time24 const& lhs)
+operator!=(DsLogAdmin::Time24 const & rhs,
+           DsLogAdmin::Time24 const & lhs)
 {
   return !(lhs == rhs);
 }
 
 bool
-operator==(DsLogAdmin::Time24Interval const& rhs,
-           DsLogAdmin::Time24Interval const& lhs)
+operator==(DsLogAdmin::Time24Interval const & rhs,
+           DsLogAdmin::Time24Interval const & lhs)
 {
   return (rhs.start == lhs.start &&
           rhs.stop  == lhs.stop);
 }
 
 bool
-operator!=(DsLogAdmin::Time24Interval const& rhs,
-           DsLogAdmin::Time24Interval const& lhs)
+operator!=(DsLogAdmin::Time24Interval const & rhs,
+           DsLogAdmin::Time24Interval const & lhs)
 {
   return !(lhs == rhs);
 }
 
 bool
-operator==(DsLogAdmin::TimeInterval const& rhs,
-           DsLogAdmin::TimeInterval const& lhs)
+operator==(DsLogAdmin::TimeInterval const & rhs,
+           DsLogAdmin::TimeInterval const & lhs)
 {
   return (rhs.start == lhs.start &&
           rhs.stop  == lhs.stop);
 }
 
 bool
-operator!=(DsLogAdmin::TimeInterval const& rhs,
-           DsLogAdmin::TimeInterval const& lhs)
+operator!=(DsLogAdmin::TimeInterval const & rhs,
+           DsLogAdmin::TimeInterval const & lhs)
 {
   return !(lhs == rhs);
 }
 
 bool
-operator==(DsLogAdmin::WeekMaskItem const& rhs,
-           DsLogAdmin::WeekMaskItem const& lhs)
+operator==(DsLogAdmin::WeekMaskItem const & rhs,
+           DsLogAdmin::WeekMaskItem const & lhs)
 {
   return (rhs.days      == lhs.days &&
           rhs.intervals == lhs.intervals);
 }
 
 bool
-operator!=(DsLogAdmin::WeekMaskItem const& rhs,
-           DsLogAdmin::WeekMaskItem const& lhs)
+operator!=(DsLogAdmin::WeekMaskItem const & rhs,
+           DsLogAdmin::WeekMaskItem const & lhs)
 {
   return !(lhs == rhs);
 }
 
 bool
-operator==(DsLogAdmin::WeekMask const& rhs,
-           DsLogAdmin::WeekMask const& lhs)
+operator==(DsLogAdmin::WeekMask const & rhs,
+           DsLogAdmin::WeekMask const & lhs)
 {
   CORBA::ULong const length = rhs.length ();
 
@@ -1527,8 +1525,8 @@ operator==(DsLogAdmin::WeekMask const& rhs,
 }
 
 bool
-operator!=(DsLogAdmin::WeekMask const& rhs,
-           DsLogAdmin::WeekMask const& lhs)
+operator!=(DsLogAdmin::WeekMask const & rhs,
+           DsLogAdmin::WeekMask const & lhs)
 {
   return !(lhs == rhs);
 }

@@ -148,7 +148,7 @@ TAO_Scheduling_Service::parse_args (int argc, ACE_TCHAR * argv[])
       switch (opt)
         {
         case 'n':
-          this->service_name_ = ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ());
+          this->service_name_ = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ());
           break;
 
         case 'p':
@@ -160,11 +160,11 @@ TAO_Scheduling_Service::parse_args (int argc, ACE_TCHAR * argv[])
           break;
 
         case 's':
-          if (ACE_OS::strcasecmp (ACE_TEXT("CONFIG"), get_opt.optarg) == 0)
+          if (ACE_OS::strcasecmp (ACE_TEXT ("CONFIG"), get_opt.optarg) == 0)
             {
               this->scheduler_type_ = CONFIG;
             }
-          else if (ACE_OS::strcasecmp (ACE_TEXT("RECONFIG"), get_opt.optarg) == 0)
+          else if (ACE_OS::strcasecmp (ACE_TEXT ("RECONFIG"), get_opt.optarg) == 0)
             {
               this->scheduler_type_ = RECONFIG;
             }

@@ -117,7 +117,7 @@ test_codec (IOP::Codec_ptr codec)
   // Extract the data from the octet sequence.
   decoded_data = codec->decode (encoded_data.in ());
 
-  if (!(decoded_data.in() >>= extracted_value))
+  if (!(decoded_data.in () >>= extracted_value))
     ACE_ERROR_RETURN ((LM_ERROR,
                         "ERROR: Unable to extract decoded data "
                         "from Any\n"),
@@ -132,7 +132,7 @@ test_codec (IOP::Codec_ptr codec)
                         "original data.\n"),
                       -1);
 
-      ACE_DEBUG ((LM_DEBUG,
+  ACE_DEBUG ((LM_DEBUG,
               "Testing CDR encapsulation Codec "
               "encode_value()/decode_value()\n"
               "================================"
@@ -153,7 +153,7 @@ test_codec (IOP::Codec_ptr codec)
   decoded_data = codec->decode_value (encoded_data.in (),
                                       Foo::_tc_Bar);
 
-  if (!(decoded_data.in() >>= extracted_value))
+  if (!(decoded_data.in () >>= extracted_value))
     ACE_ERROR_RETURN ((LM_ERROR,
                         "ERROR: Unable to extract decoded data "
                         "from Any\n"),
@@ -172,7 +172,7 @@ test_codec (IOP::Codec_ptr codec)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int retval = 0;
   try
@@ -217,7 +217,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       retval = test_codec (codec.in ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Codec test:");
       return -1;

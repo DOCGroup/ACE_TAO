@@ -78,7 +78,7 @@ TAO_Incoming_Message_Queue::dequeue_tail ()
     this->last_added_ = nullptr;
   }
 
- return ret_qd;
+  return ret_qd;
 }
 
 int

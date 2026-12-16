@@ -1,13 +1,13 @@
 #include "TestAppBase.h"
 
-TestAppBase::TestAppBase(char const* name)
+TestAppBase::TestAppBase(char const *name)
   : name_(name)
 {
 }
 
 TestAppBase::~TestAppBase() = default;
 
-char const*
+char const *
 TestAppBase::name() const
 {
   return this->name_.c_str();

@@ -117,7 +117,7 @@ Server<Servant>::init (char const *servant_name,
         }
 
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception in activation of POA");
       return -1;
@@ -126,7 +126,7 @@ Server<Servant>::init (char const *servant_name,
   return 0;
 }
 
-template <class Servant>int
+template <class Servant> int
 Server<Servant>::run ()
 {
   // Run the main event loop for the ORB.
@@ -263,7 +263,7 @@ Client<InterfaceObj, Var>::init (char const *name,
                            "no ior or naming options  specified\n"),
                           -1);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client_i::init");
       return -1;

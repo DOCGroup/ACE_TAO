@@ -39,7 +39,7 @@ public:
   /**
    * The returned "Location" is a sequence of length 1.
    */
-  CosLoadBalancing::Location * the_location () override;
+  CosLoadBalancing::Location *the_location () override;
 
   /// Return the average CPU load at the location which this
   /// LoadMonitor resides.
@@ -48,7 +48,7 @@ public:
    *         equal to CosLoadBalancing::LoadAverage, and the average CPU
    *         load.
    */
-  CosLoadBalancing::LoadList * loads () override;
+  CosLoadBalancing::LoadList *loads () override;
 
   /// @}
 

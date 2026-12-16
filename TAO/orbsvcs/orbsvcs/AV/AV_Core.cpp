@@ -594,7 +594,7 @@ TAO_AV_Core::get_acceptor (char const *flowname)
           }
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("TAO_AV_Core::get_acceptor");
     }
@@ -620,7 +620,7 @@ TAO_AV_Core::remove_acceptor (char const *flowname)
             }
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("TAO_AV_Core::get_acceptor");
     }
@@ -1131,7 +1131,7 @@ TAO_AV_Core::deactivate_servant (PortableServer::Servant servant)
 
       poa->deactivate_object (id.in ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("deactivate_servant");
       return -1;

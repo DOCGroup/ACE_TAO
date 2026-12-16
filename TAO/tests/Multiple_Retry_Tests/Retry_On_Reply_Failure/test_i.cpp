@@ -5,7 +5,7 @@ extern int raise_exception;
 
 Simple_Server_i::Simple_Server_i (CORBA::ORB_ptr orb, int num_exceptions_to_throw)
   : orb_ (CORBA::ORB::_duplicate (orb))
-  , num_exceptions_to_throw_(num_exceptions_to_throw)
+  , num_exceptions_to_throw_ (num_exceptions_to_throw)
   , num_exceptions_thrown_(0)
   , raise_exception_ (TAO::FOE_NON)
 {

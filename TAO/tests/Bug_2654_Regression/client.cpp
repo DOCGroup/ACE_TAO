@@ -223,7 +223,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   static int const orb_threads = 5;
   static int const total_threads = 15;
@@ -282,7 +282,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         policies[0]->destroy ();
       }
 
-      worker.asynch_hello_ = Test::Hello::_narrow(tmp.in ());
+      worker.asynch_hello_ = Test::Hello::_narrow (tmp.in ());
 
       if (CORBA::is_nil (worker.asynch_hello_.in ())) {
         ACE_ERROR_RETURN ((LM_ERROR,

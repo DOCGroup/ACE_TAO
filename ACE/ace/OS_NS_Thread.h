@@ -1762,7 +1762,7 @@ namespace ACE_OS {
   void thr_self (ACE_hthread_t &);
 
   ACE_NAMESPACE_INLINE_FUNCTION
-  char const* thr_name ();
+  char const * thr_name ();
 
   /// Stores a string version of the current thread id into buffer and
   /// returns the size of this thread id in bytes.

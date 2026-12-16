@@ -47,7 +47,7 @@ TAO_EC_Sched_Filter_Builder::recursive_build (
     RtecScheduler::Scheduler_ptr scheduler,
     RtecScheduler::handle_t parent_info) const
 {
-  RtecEventComm::Event const& e = qos.dependencies[pos].event;
+  RtecEventComm::Event const &e = qos.dependencies[pos].event;
 
   if (e.header.type == ACE_ES_CONJUNCTION_DESIGNATOR)
     {
@@ -207,7 +207,7 @@ TAO_EC_Sched_Filter_Builder:: recursive_name (
     RtecScheduler::Scheduler_ptr scheduler,
     ACE_CString& name) const
 {
-  RtecEventComm::Event const& e = qos.dependencies[pos].event;
+  RtecEventComm::Event const &e = qos.dependencies[pos].event;
 
   if (e.header.type == ACE_ES_CONJUNCTION_DESIGNATOR)
     {
@@ -296,7 +296,7 @@ TAO_EC_Sched_Filter_Builder::
   CORBA::ULong i;
   for (i = pos; i != l; ++i)
     {
-      RtecEventComm::Event const& e = qos.dependencies[i].event;
+      RtecEventComm::Event const &e = qos.dependencies[i].event;
       if (e.header.type == ACE_ES_CONJUNCTION_DESIGNATOR
           || e.header.type == ACE_ES_DISJUNCTION_DESIGNATOR)
       {

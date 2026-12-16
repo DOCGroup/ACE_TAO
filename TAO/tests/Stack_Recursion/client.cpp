@@ -1,7 +1,7 @@
 #include "Client_Task.h"
 #include "ace/Get_Opt.h"
 
-ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 static int iterations = 1000;
 
 int
@@ -46,10 +46,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       }
 
       CORBA::Object_var tmp =
-        orb->string_to_object(ior);
+        orb->string_to_object (ior);
 
       Test::Sender_var sender =
-        Test::Sender::_narrow(tmp.in ());
+        Test::Sender::_narrow (tmp.in ());
 
       if (CORBA::is_nil (sender.in ()))
         {
@@ -81,7 +81,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

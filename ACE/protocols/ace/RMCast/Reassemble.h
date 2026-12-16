@@ -18,8 +18,7 @@ namespace ACE_RMCast
     Reassemble (Parameters const& );
 
   public:
-    void
-    recv (Message_ptr m) override;
+    void recv (Message_ptr m) override;
 
   private:
    // Parameters const& params_;

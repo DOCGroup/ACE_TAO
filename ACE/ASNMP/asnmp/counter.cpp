@@ -30,7 +30,7 @@ Counter32::Counter32( const unsigned long i):SnmpUInt32(i)
 }
 
 // copy constructor
-Counter32::Counter32( Counter32 const &c)
+Counter32::Counter32 (Counter32 const &c)
   : SnmpUInt32 (c)
 {
    this->smival.value.uNumber = c.smival.value.uNumber;
@@ -78,7 +78,7 @@ Counter32& Counter32::operator=( const unsigned long int i)
 }
 
 /// Overloaded assignment.
-Counter32& Counter32::operator=( Counter32 const &uli)
+Counter32 &Counter32::operator= (Counter32 const &uli)
 {
   this->smival.value.uNumber = uli.smival.value.uNumber;
   return *this;

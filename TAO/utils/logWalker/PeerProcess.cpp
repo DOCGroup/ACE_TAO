@@ -116,7 +116,7 @@ Transport::close (size_t offset, const ACE_CString &time)
 }
 
 char *
-PeerProcess::nextIdent(bool is_server)
+PeerProcess::nextIdent (bool is_server)
 {
   static int count = 0;
   char *ident = new char[15];

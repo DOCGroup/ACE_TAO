@@ -5,22 +5,23 @@
 #include <memory>
 #include "ace/OS_NS_string.h"
 
-SimpleAddressServer::SimpleAddressServer (ACE_INET_Addr const & address) {
+SimpleAddressServer::SimpleAddressServer (ACE_INET_Addr const &address)
+{
 #if defined (ACE_HAS_IPV6)
-  if (address.get_type() == PF_INET6)
+  if (address.get_type () == PF_INET6)
     {
       RtecUDPAdmin::UDP_Addr_v6 v6;
       sockaddr_in6 *in6 =
         reinterpret_cast<sockaddr_in6 *>(address.get_addr());
       ACE_OS::memcpy (v6.ipaddr,std::addressof (in6->sin6_addr),16);
-      v6.port = address.get_port_number();
+      v6.port = address.get_port_number ();
       this->address_.v6_addr (v6);
       return;
     }
 #endif /* ACE_HAS_IPV6 */
   RtecUDPAdmin::UDP_Addr v4;
   v4.ipaddr = address.get_ip_address ();
-  v4.port   = address.get_port_number ();
+  v4.port = address.get_port_number ();
   this->address_.v4_addr (v4);
 }
 

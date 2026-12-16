@@ -129,13 +129,13 @@ Gateway_i::invoke (CORBA::ServerRequest_ptr request)
       // At this point the NVList contains all the out and inout
       // arguments, but we need to extract the return value...
     }
-  catch (CORBA::UnknownUserException& user_ex)
+  catch (CORBA::UnknownUserException &user_ex)
     {
       // Pass the exception back to the server request...
       request->set_exception (user_ex.exception ());
       return;
     }
-  catch (CORBA::SystemException const& sys_ex)
+  catch (CORBA::SystemException const &sys_ex)
     {
       CORBA::Any any;
       any <<= sys_ex;
@@ -143,7 +143,7 @@ Gateway_i::invoke (CORBA::ServerRequest_ptr request)
       request->set_exception (any);
       return;
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
     }
 

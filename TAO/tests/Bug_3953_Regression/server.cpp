@@ -59,7 +59,7 @@ Server_Task::svc ()
 
       this->orb_->run ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       return -1;
     }
@@ -98,7 +98,7 @@ static int
 parse_args (int argc,
             ACE_TCHAR **argv)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("q:f:t:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("q:f:t:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -200,7 +200,7 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("server::main");
       return -1;

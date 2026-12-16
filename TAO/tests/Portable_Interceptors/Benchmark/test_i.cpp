@@ -15,7 +15,7 @@ Secure_Vault_i::ready ()
 }
 
 void
-Secure_Vault_i::authenticate (char const * user)
+Secure_Vault_i::authenticate (char const *user)
 {
   if (std::strcmp (user, "root") != 0)
   {

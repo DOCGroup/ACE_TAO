@@ -8,7 +8,7 @@
 #include "ace/OS_NS_unistd.h"
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   RND_Driver driver;
   return driver.run (argc, argv);
@@ -27,7 +27,7 @@ deactivate_servant (PortableServer::Servant servant)
 }
 
 RND_Driver::RND_Driver ()
-  :  timer_ (this),
+  : timer_ (this),
      supplier_ (0),
      nsuppliers_ (4),
      nconsumers_ (4),
@@ -224,7 +224,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Random");
       return 1;
@@ -330,7 +330,7 @@ RND_Timer::push (RtecEventComm::EventSet const &event)
     {
       this->driver_->timer (event[0]);
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
     }
 }
@@ -467,7 +467,7 @@ RND_Supplier::svc ()
 
           this->push_new_event ();
         }
-      catch (CORBA::Exception const&)
+      catch (CORBA::Exception const &)
         {
         }
       if (this->verbose_

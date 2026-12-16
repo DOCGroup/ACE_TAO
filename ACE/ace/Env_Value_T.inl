@@ -48,7 +48,7 @@ ACE_Env_Value<T>::fetch_value ()
 #endif
 }
 
-template <class T> ACE_INLINE ACE_TCHAR const*
+template <class T> ACE_INLINE ACE_TCHAR const *
 ACE_Env_Value<T>::varname () const
 {
   return this->varname_;

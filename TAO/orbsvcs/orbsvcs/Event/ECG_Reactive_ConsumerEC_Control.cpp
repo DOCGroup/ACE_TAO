@@ -45,18 +45,18 @@ TAO_ECG_Reactive_ConsumerEC_Control::query_eventchannel ()
           this->event_channel_not_exist (gateway_);
         }
     }
-  catch (CORBA::OBJECT_NOT_EXIST const&)
+  catch (CORBA::OBJECT_NOT_EXIST const &)
     {
       this->event_channel_not_exist (gateway_);
     }
-  catch (CORBA::TRANSIENT const&)
+  catch (CORBA::TRANSIENT const &)
     {
       // This is TAO's minor code for a failed connection, we may
       // want to be more lenient in the future..
       // if (transient.minor () == 0x54410085)
       this->event_channel_not_exist (gateway_);
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // Ignore all exceptions
     }
@@ -97,7 +97,7 @@ TAO_ECG_Reactive_ConsumerEC_Control::handle_timeout (
           policies[i]->destroy ();
         }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // Ignore all exceptions
     }
@@ -143,7 +143,7 @@ TAO_ECG_Reactive_ConsumerEC_Control::activate ()
         }
       }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       return -1;
     }
@@ -178,7 +178,7 @@ TAO_ECG_Reactive_ConsumerEC_Control::event_channel_not_exist (
 
       gateway->cleanup_consumer_proxies ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "TAO_EC_Reactive_ConsumerControl::event_channel_not_exist");
@@ -197,7 +197,7 @@ TAO_ECG_Reactive_ConsumerEC_Control::system_exception (
 
       gateway->cleanup_consumer_proxies ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // Ignore all exceptions..
     }

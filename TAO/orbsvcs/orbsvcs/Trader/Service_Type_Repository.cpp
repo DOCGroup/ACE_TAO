@@ -183,7 +183,7 @@ list_types (CosTradingRepos::ServiceTypeRepository::SpecifiedServiceTypes const 
        itr++)
     {
       Type_Info* type_info = (*itr).int_id_;
-      char const* type_name = (*itr).ext_id_.in ();
+      char const *type_name = (*itr).ext_id_.in ();
 
       if (all
           || num < type_info->type_struct_.incarnation)
@@ -199,7 +199,7 @@ list_types (CosTradingRepos::ServiceTypeRepository::SpecifiedServiceTypes const 
 
 CosTradingRepos::ServiceTypeRepository::TypeStruct *
 TAO_Service_Type_Repository::
-describe_type (char const * name)
+describe_type (char const *name)
 {
   if (TAO_Trader_Base::is_valid_identifier_name (name) == 0)
     {

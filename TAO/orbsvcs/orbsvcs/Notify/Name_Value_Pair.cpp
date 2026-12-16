@@ -6,7 +6,7 @@
 
 namespace
 {
-  ACE_UINT64 string_to_uint64 (char const * s)
+  ACE_UINT64 string_to_uint64 (char const *s)
   {
     size_t const len = std::strlen (s);
     if (len == 0)
@@ -101,7 +101,7 @@ namespace TAO_Notify
     return ! (rhs == *this);
   }
 
-  bool NVPList::find (char const * name, ACE_CString& val) const
+  bool NVPList::find (char const *name, ACE_CString& val) const
   {
     for (size_t i = 0; i < list_.size(); ++i)
     {
@@ -114,7 +114,7 @@ namespace TAO_Notify
     return false;
   }
 
-  bool NVPList::find (char const * name, char const *& val) const
+  bool NVPList::find (char const *name, char const *& val) const
   {
     for (size_t i = 0; i < list_.size(); ++i)
     {
@@ -129,7 +129,7 @@ namespace TAO_Notify
 
   void NVPList::load(TAO_Notify_Property_Short& p) const
   {
-    char const * v;
+    char const *v;
     if (find(p.name(), v))
     {
       p.assign (static_cast<CORBA::Short> (ACE_OS::atoi(v)));
@@ -138,7 +138,7 @@ namespace TAO_Notify
 
   void NVPList::load(TAO_Notify_Property_Long& p) const
   {
-    char const * v;
+    char const *v;
     if (find(p.name(), v))
     {
       p.assign (static_cast<CORBA::Long> (ACE_OS::atoi(v)));
@@ -147,7 +147,7 @@ namespace TAO_Notify
 
   void NVPList::load(TAO_Notify_Property_Time& p) const
   {
-    char const * v;
+    char const *v;
     if (find(p.name (), v))
     {
       p.assign (static_cast<TimeBase::TimeT> (string_to_uint64(v)));
@@ -170,9 +170,9 @@ namespace TAO_Notify
     }
   }
 
-  bool NVPList::load(char const * n, CORBA::Long& v) const
+  bool NVPList::load(char const *n, CORBA::Long& v) const
   {
-    char const * val;
+    char const *val;
     if (find(n, val))
     {
       v = static_cast<CORBA::Long> (ACE_OS::atoi(val));
@@ -181,7 +181,7 @@ namespace TAO_Notify
     return false;
   }
 
-  bool NVPList::load(char const * n, ACE_CString& v) const
+  bool NVPList::load(char const *n, ACE_CString& v) const
   {
     return find(n, v);
   }

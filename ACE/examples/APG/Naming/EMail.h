@@ -4,9 +4,9 @@
 #include "ace/Log_Msg.h"
 
 class EMail
-  {
-  public:
-    EMail() = default;
+{
+public:
+  EMail () = default;
 
     int send (char const *to,
               char const *from,
@@ -18,8 +18,8 @@ class EMail
       ACE_DEBUG ((LM_ERROR, ACE_TEXT ("Subject:\t%s\n"), subject));
       ACE_DEBUG ((LM_ERROR, ACE_TEXT ("\n%s\n"), message));
 
-      return 0;
-    }
-  };
+    return 0;
+  }
+};
 
 #endif /* EMAIL_H */

@@ -66,11 +66,11 @@ test_register_nil_compression_factory (
   try
     {
       // Register nil factory
-      cm->register_factory (Compression::CompressorFactory::_nil());
+      cm->register_factory (Compression::CompressorFactory::_nil ());
     }
   catch (CORBA::BAD_PARAM const& ex)
     {
-      if ((ex.minor() & 0xFFFU) == 44)
+      if ((ex.minor () & 0xFFFU) == 44)
         {
           succeed = true;
         }
@@ -128,7 +128,7 @@ test_compression (CORBA::ULong nelements,
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int retval = 0;
   try
@@ -137,12 +137,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var compression_manager =
-        orb->resolve_initial_references("CompressionManager");
+        orb->resolve_initial_references ("CompressionManager");
 
       Compression::CompressionManager_var manager =
         Compression::CompressionManager::_narrow (compression_manager.in ());
 
-      if (CORBA::is_nil(manager.in ()))
+      if (CORBA::is_nil (manager.in ()))
         ACE_ERROR_RETURN ((LM_ERROR,
                            " (%P|%t) Panic: nil compression manager\n"),
                           1);
@@ -152,7 +152,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (compressor_factory, TAO::Zlib_CompressorFactory (), 1);
 
       Compression::CompressorFactory_var compr_fact = compressor_factory;
-      manager->register_factory(compr_fact.in ());
+      manager->register_factory (compr_fact.in ());
 
       if (!test_duplicate_compression_factory (manager.in (), compr_fact.in ()))
       {

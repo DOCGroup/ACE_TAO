@@ -256,8 +256,8 @@ public:
 
          char ld[16];
 
-         LongDouble& assign (NativeImpl const& rhs);
-         LongDouble& assign (LongDouble const& rhs);
+         LongDouble& assign (NativeImpl const & rhs);
+         LongDouble& assign (LongDouble const & rhs);
 
          bool operator== (LongDouble const &rhs) const;
          bool operator!= (LongDouble const &rhs) const;

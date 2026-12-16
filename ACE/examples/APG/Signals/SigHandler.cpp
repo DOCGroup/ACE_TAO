@@ -11,7 +11,7 @@ public:
   MySignalHandler (int signum) : signum_(signum)
   { }
 
-  ~MySignalHandler() override = default;
+  ~MySignalHandler () override = default;
 
   int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override
   {

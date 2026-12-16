@@ -55,11 +55,11 @@ public:
   void set_reactor (ACE_Reactor *reactor);
 
   /// Pass the q event to the <Consumer>.
-  void push (Event_Comm::Event const & event) override;
+  void push (Event_Comm::Event const &event) override;
 
   // Disconnect the <Consumer> from the <Notifier>, giving it the
   // @a reason.
-  void disconnect (char const * reason) override;
+  void disconnect (char const *reason) override;
 
   /// Set the Shutdown callback.
   void set (ShutdownCallback *_shutdown);
@@ -97,8 +97,7 @@ public:
 
   /// Subscribe the @a consumer to receive events that match
   /// @a filtering_criteria applied by the @c Notifier.
-  void subscribe (Event_Comm::Consumer_ptr Consumer,
-                  char const * filtering_criteria) override;
+  void subscribe (Event_Comm::Consumer_ptr Consumer, char const *filtering_criteria) override;
 
   /// Unsubscribe the @a Consumer.
   void unsubscribe (Event_Comm::Consumer *consumer,

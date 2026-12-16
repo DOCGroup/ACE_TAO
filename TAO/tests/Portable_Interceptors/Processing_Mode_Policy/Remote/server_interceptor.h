@@ -33,8 +33,7 @@ public:
 
   void destroy () override;
 
-  void receive_request_service_contexts (
-        PortableInterceptor::ServerRequestInfo_ptr) override;
+  void receive_request_service_contexts (PortableInterceptor::ServerRequestInfo_ptr) override;
 
   void receive_request (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
@@ -42,8 +41,7 @@ public:
 
   void send_exception (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-  void send_other (
-        PortableInterceptor::ServerRequestInfo_ptr) override;
+  void send_other (PortableInterceptor::ServerRequestInfo_ptr) override;
 
   // Some identifiers that are used for error checking
   static CORBA::ULong server_interceptor_check_;

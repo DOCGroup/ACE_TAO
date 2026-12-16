@@ -198,7 +198,7 @@ ACE_MMAP_Memory_Pool::ACE_MMAP_Memory_Pool (
           this->backing_store_name_[0] = 0;
         }
 #  else
-        ACE_OS::mktemp(this->backing_store_name_);
+          ACE_OS::mktemp(this->backing_store_name_);
 #  endif /* ACE_DISABLE_MKTEMP */
 #endif /* ACE_DEFAULT_BACKING_STORE */
     }

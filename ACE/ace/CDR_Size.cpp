@@ -32,7 +32,7 @@ ACE_SizeCDR::write_wchar (ACE_CDR::WChar x)
             {
               return
                 this->write_octet_array (
-                  reinterpret_cast<ACE_CDR::Octet const*> (&x),
+                  reinterpret_cast<ACE_CDR::Octet const *> (&x),
                   static_cast<ACE_CDR::ULong> (len));
             }
           else
@@ -42,7 +42,7 @@ ACE_SizeCDR::write_wchar (ACE_CDR::WChar x)
                   ACE_CDR::Short sx = static_cast<ACE_CDR::Short> (x);
                   return
                     this->write_octet_array (
-                      reinterpret_cast<ACE_CDR::Octet const*> (&sx),
+                      reinterpret_cast<ACE_CDR::Octet const *> (&sx),
                       static_cast<ACE_CDR::ULong> (len));
                 }
               else
@@ -50,7 +50,7 @@ ACE_SizeCDR::write_wchar (ACE_CDR::WChar x)
                   ACE_CDR::Octet ox = static_cast<ACE_CDR::Octet> (x);
                   return
                     this->write_octet_array (
-                      reinterpret_cast<ACE_CDR::Octet const*> (&ox),
+                      reinterpret_cast<ACE_CDR::Octet const *> (&ox),
                       static_cast<ACE_CDR::ULong> (len));
                 }
             }
@@ -235,8 +235,7 @@ ACE_SizeCDR::write_array (void const *,
 }
 
 ACE_CDR::Boolean
-ACE_SizeCDR::write_boolean_array (ACE_CDR::Boolean const*,
-                                  ACE_CDR::ULong length)
+ACE_SizeCDR::write_boolean_array (ACE_CDR::Boolean const *, ACE_CDR::ULong length)
 {
   this->adjust (length, 1);
   return true;

@@ -3,12 +3,11 @@ class Latency_Stats
 public:
   Latency_Stats ();
 
-  void dump_results (ACE_TCHAR const* test_name,
-                     ACE_TCHAR const* sub_test);
+  void dump_results (ACE_TCHAR const *test_name, ACE_TCHAR const* sub_test);
 
   void sample (ACE_hrtime_t sample);
 
-  void accumulate (Latency_Stats const& stats);
+  void accumulate (Latency_Stats const &stats);
   // Useful to merge several Latency_Stats.
 
 private:
@@ -76,7 +75,7 @@ Latency_Stats::dump_results (ACE_TCHAR const *test_name,
 }
 
 inline void
-Latency_Stats::accumulate (Latency_Stats const& rhs)
+Latency_Stats::accumulate (Latency_Stats const &rhs)
 {
   if (rhs.n_ == 0)
     {
@@ -112,14 +111,13 @@ class Throughput_Stats
 public:
   Throughput_Stats ();
 
-  void dump_results (ACE_TCHAR const* test_name,
-                     ACE_TCHAR const* sub_test);
+  void dump_results (ACE_TCHAR const *test_name, ACE_TCHAR const* sub_test);
 
   /// Record one received event.
   void sample ();
   // An event has been received
 
-  void accumulate (Throughput_Stats const& stats);
+  void accumulate (Throughput_Stats const &stats);
   // Useful to merge several Throughput_Stats.
 
 private:
@@ -129,7 +127,7 @@ private:
 };
 
 inline void
-Throughput_Stats::accumulate (Throughput_Stats const& rhs)
+Throughput_Stats::accumulate (Throughput_Stats const &rhs)
 {
   if (rhs.n_ == 0)
     {

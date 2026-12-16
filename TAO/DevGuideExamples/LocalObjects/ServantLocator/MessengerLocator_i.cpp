@@ -10,9 +10,9 @@ Messenger_Locator_i::Messenger_Locator_i()
 
 PortableServer::Servant
 Messenger_Locator_i::preinvoke (PortableServer::ObjectId const &oid,
-                                           PortableServer::POA_ptr,
-                                           char const *,
-                                           void * & cookie )
+                                PortableServer::POA_ptr,
+                                char const *,
+                                void *&cookie)
 {
   // Get the ObjectId in string format.
   CORBA::String_var oid_str = PortableServer::ObjectId_to_string (oid);
@@ -28,7 +28,7 @@ Messenger_Locator_i::preinvoke (PortableServer::ObjectId const &oid,
     // Set a flag so that we know to delete it in postinvoke().
     cookie = (void *)1;
 
-    return servant._retn();
+    return servant._retn ();
   }
   else {
     throw CORBA::OBJECT_NOT_EXIST ();
@@ -39,7 +39,7 @@ void
 Messenger_Locator_i::postinvoke (PortableServer::ObjectId const &,
                                  PortableServer::POA_ptr,
                                  char const *,
-                                 void * cookie,
+                                 void *cookie,
                                  PortableServer::Servant servant)
 {
   std::cout << "postinvoke called..." << std::endl;

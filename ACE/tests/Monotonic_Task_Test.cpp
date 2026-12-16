@@ -40,7 +40,7 @@
 
 #  if defined (ACE_HAS_THREADS)
 
-void set_system_time(ACE_Time_Value const& tv)
+void set_system_time(ACE_Time_Value const & tv)
 {
 #    if defined (ACE_WIN32)
   ACE_Date_Time curdt (tv);
@@ -222,7 +222,8 @@ MyTask::svc ()
           ACE_Time_Value_T<ACE_Monotonic_Time_Policy> tv_now (this->gettimeofday ());
 
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("First getq timed out at %#T (timeout was %#T)\n"), std::addressof (tv_now), std::addressof (tv)));
+                      ACE_TEXT ("First getq timed out at %#T (timeout was %#T)\n"),
+                      std::addressof (tv_now), std::addressof (tv)));
 
           tv =  this->gettimeofday () + ACE_Time_Value (4,0); // Now (monotonic time) + 3 sec
           if (this->getq (b, std::addressof (tv)) != -1)

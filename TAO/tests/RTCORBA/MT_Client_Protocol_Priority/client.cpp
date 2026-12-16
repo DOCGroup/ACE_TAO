@@ -263,7 +263,7 @@ Task::svc ()
       current->the_priority (priority1);
       server->shutdown ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Unexpected exception in MT_Client_Protocol_Priority test client:");
@@ -332,7 +332,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         thread_manager.wait ();
       ACE_ASSERT (result != -1);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Unexpected exception in MT_Client_Protocol_Priority test client:");
@@ -413,7 +413,7 @@ Worker_Thread::svc ()
           this->server_->test_method ();
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Worker Thread exception:");
     }

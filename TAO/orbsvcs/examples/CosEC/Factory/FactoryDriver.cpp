@@ -2,7 +2,7 @@
 #include "tao/debug.h"
 #include "ace/Get_Opt.h"
 
-FactoryDriver::FactoryDriver (ACE_TCHAR const* name)
+FactoryDriver::FactoryDriver (ACE_TCHAR const *name)
   :factoryName_ (name),
    child_poa_name_ ("CosEC_ChildPOA"),
    factory_servant_ (0)
@@ -58,7 +58,7 @@ FactoryDriver::start (int argc, ACE_TCHAR *argv [])
                       -1);
 
       CORBA::Object_var poa_object  =
-        orb_->resolve_initial_references("RootPOA");
+        orb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -115,12 +115,12 @@ FactoryDriver::start (int argc, ACE_TCHAR *argv [])
 
       orb_->run ();
     }
-  catch (CORBA::UserException const& ue)
+  catch (CORBA::UserException const &ue)
     {
       ue._tao_print_exception ("cosecfactory: ");
       return 1;
     }
-  catch (CORBA::SystemException const& se)
+  catch (CORBA::SystemException const &se)
     {
       se._tao_print_exception ("cosecfactory: ");
       return 1;

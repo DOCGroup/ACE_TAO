@@ -18,12 +18,11 @@ namespace TAO
   class PG_Group_List_Store_File_Guard : public TAO::Storable_File_Guard
   {
   public:
-    PG_Group_List_Store_File_Guard (PG_Group_List_Store & list_store,
-                                    Method_Type method_type);
+    PG_Group_List_Store_File_Guard (PG_Group_List_Store &list_store, Method_Type method_type);
 
     ~PG_Group_List_Store_File_Guard () noexcept(false) override;
 
-    void set_object_last_changed (time_t const & time) override;
+    void set_object_last_changed (time_t const &time) override;
 
     time_t get_object_last_changed () override;
 
@@ -35,7 +34,7 @@ namespace TAO
 
     bool is_loaded_from_stream () override;
 
-    TAO::Storable_Base * create_stream (char const * mode) override;
+    TAO::Storable_Base * create_stream (char const *mode) override;
 
 private:
     PG_Group_List_Store & list_store_;
@@ -71,8 +70,7 @@ TAO::PG_Group_List_Store_File_Guard::~PG_Group_List_Store_File_Guard () noexcept
 }
 
 void
-TAO::PG_Group_List_Store_File_Guard::set_object_last_changed (
-  time_t const & time)
+TAO::PG_Group_List_Store_File_Guard::set_object_last_changed (time_t const &time)
 {
   list_store_.last_changed_ = time;
 }
@@ -114,7 +112,7 @@ TAO::PG_Group_List_Store_File_Guard::is_loaded_from_stream ()
 }
 
 TAO::Storable_Base *
-TAO::PG_Group_List_Store_File_Guard::create_stream (char const * mode)
+TAO::PG_Group_List_Store_File_Guard::create_stream (char const *mode)
 {
   return list_store_.create_stream (mode);
 }
@@ -243,7 +241,7 @@ TAO::PG_Group_List_Store::write (TAO::Storable_Base & stream)
 }
 
 TAO::Storable_Base *
-TAO::PG_Group_List_Store::create_stream (char const * mode)
+TAO::PG_Group_List_Store::create_stream (char const *mode)
 {
   ACE_CString file_name("ObjectGroup_global");
 

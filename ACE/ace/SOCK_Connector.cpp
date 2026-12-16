@@ -220,7 +220,7 @@ ACE_SOCK_Connector::connect (ACE_SOCK_Stream &new_stream,
 
 #if defined(ACE_WIN32) && defined(ACE_HAS_IPV6)
   // On windows, the IPv4-mapped IPv6 address format can only be used on a dual-stack socket.
-  ACE_INET_Addr const& remote_address = static_cast<ACE_INET_Addr const&>(remote_sap);
+  ACE_INET_Addr const & remote_address = static_cast<ACE_INET_Addr const &>(remote_sap);
   if (remote_address.is_ipv4_mapped_ipv6()) {
     int zero = 0;
     ACE_OS::setsockopt(new_stream.get_handle(),
@@ -271,7 +271,7 @@ ACE_SOCK_Connector::connect (ACE_SOCK_Stream &new_stream,
 
 #if defined(ACE_WIN32) && defined(ACE_HAS_IPV6)
   // On windows, the IPv4-mapped IPv6 address format can only be used on a dual-stack socket.
-  ACE_INET_Addr const& remote_address = static_cast<ACE_INET_Addr const&>(remote_sap);
+  ACE_INET_Addr const & remote_address = static_cast<ACE_INET_Addr const &>(remote_sap);
   if (remote_address.is_ipv4_mapped_ipv6()) {
     int zero = 0;
     ACE_OS::setsockopt(new_stream.get_handle(),

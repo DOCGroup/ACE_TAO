@@ -12,7 +12,7 @@ Database_i::~Database_i ()
 
 void
 Database_i::set (Test::Index i,
-                 Test::OctetSeq const& seq,
+                 Test::OctetSeq const &seq,
                  CORBA::Double verification_token,
                  CORBA::Double_out returned_token)
 {

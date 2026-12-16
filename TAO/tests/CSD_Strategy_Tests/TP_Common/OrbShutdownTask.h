@@ -14,7 +14,7 @@ class CSD_TP_Test_Export OrbShutdownTask : public ACE_Task_Base
 {
 public:
   OrbShutdownTask();
-  ~OrbShutdownTask() override = default;
+  ~OrbShutdownTask () override = default;
 
   void orb(CORBA::ORB_ptr orb);
 

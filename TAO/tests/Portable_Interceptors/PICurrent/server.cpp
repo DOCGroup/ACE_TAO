@@ -19,7 +19,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
   bool error = false;
   for(int i = 1; i < argc; i++)
     {
-      if (ACE_OS::strncasecmp(argv[i], ACE_TEXT("-ORB"), 4) != 0)
+      if (ACE_OS::strncasecmp (argv[i], ACE_TEXT ("-ORB"), 4) != 0)
         {
           switch (argv[i][1])
             {
@@ -69,7 +69,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -155,12 +155,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->run ();
 
-      ACE_OS::sleep(1);
+      ACE_OS::sleep (1);
       orb->destroy ();
 
       ACE_DEBUG ((LM_INFO, "Event loop finished.\n"));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("PICurrent test (server-side):");
 

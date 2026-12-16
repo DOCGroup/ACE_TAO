@@ -8,9 +8,7 @@
 #include "ace/Log_Msg.h"
 #include "ace/Unbounded_Queue.h"
 
-Gadget_Part_Impl::Gadget_Part_Impl (Gadget_ptr owner,
-                                    char const* name,
-                                    int size)
+Gadget_Part_Impl::Gadget_Part_Impl (Gadget_ptr owner, char const *name, int size)
   : owner_ (owner),
     name_ (ACE::strnew (name)),
     size_ (size)

@@ -886,7 +886,7 @@ ACE_Proactor::create_asynch_read_stream_result
    ACE_HANDLE handle,
    ACE_Message_Block &message_block,
    u_long bytes_to_read,
-   void const* act,
+   void const * act,
    ACE_HANDLE event,
    int priority,
    int signal_number)
@@ -908,7 +908,7 @@ ACE_Proactor::create_asynch_write_stream_result
    ACE_HANDLE handle,
    ACE_Message_Block &message_block,
    u_long bytes_to_write,
-   void const* act,
+   void const * act,
    ACE_HANDLE event,
    int priority,
    int signal_number)
@@ -930,7 +930,7 @@ ACE_Proactor::create_asynch_read_file_result
    ACE_HANDLE handle,
    ACE_Message_Block &message_block,
    u_long bytes_to_read,
-   void const* act,
+   void const * act,
    u_long offset,
    u_long offset_high,
    ACE_HANDLE event,
@@ -956,7 +956,7 @@ ACE_Proactor::create_asynch_write_file_result
    ACE_HANDLE handle,
    ACE_Message_Block &message_block,
    u_long bytes_to_write,
-   void const* act,
+   void const * act,
    u_long offset,
    u_long offset_high,
    ACE_HANDLE event,
@@ -984,7 +984,7 @@ ACE_Proactor::create_asynch_read_dgram_result
    size_t bytes_to_read,
    int flags,
    int protocol_family,
-   void const* act,
+   void const * act,
    ACE_HANDLE event,
    int priority,
    int signal_number)
@@ -1009,7 +1009,7 @@ ACE_Proactor::create_asynch_write_dgram_result
    ACE_Message_Block *message_block,
    size_t bytes_to_write,
    int flags,
-   void const* act,
+   void const * act,
    ACE_HANDLE event,
    int priority,
    int signal_number)
@@ -1033,7 +1033,7 @@ ACE_Proactor::create_asynch_accept_result
    ACE_HANDLE accept_handle,
    ACE_Message_Block &message_block,
    u_long bytes_to_read,
-   void const* act,
+   void const * act,
    ACE_HANDLE event,
    int priority,
    int signal_number)
@@ -1054,7 +1054,7 @@ ACE_Asynch_Connect_Result_Impl *
 ACE_Proactor::create_asynch_connect_result
   (ACE_Handler::Proxy_Ptr &handler_proxy,
    ACE_HANDLE  connect_handle,
-   void const* act,
+   void const * act,
    ACE_HANDLE event,
    int priority,
    int signal_number)

@@ -100,7 +100,7 @@ HTTP_Request::parse_request (ACE_Message_Block &mb)
         while (this->headers_.complete_header_line (mb.rd_ptr ()) > 0);
     }
 
-  mb.wr_ptr (std::strlen(mb.rd_ptr ()) - mb.length ());
+  mb.wr_ptr (std::strlen (mb.rd_ptr ()) - mb.length ());
 
   if (this->headers_.end_of_headers ()
       || (this->got_request_line () && this->version () == nullptr))
@@ -500,8 +500,8 @@ HTTP_Request::cgi_in_path (char *uri_string, char *&extra_path_info)
         // match path to cgi path
         int in_cgi_path = 0;
 
-        if (*cgi_path_next == '/')
-          {
+          if (*cgi_path_next == '/')
+            {
               // cgi path next points to an ``absolute'' path
             extra_path_info = uri_string;
             in_cgi_path =
@@ -514,7 +514,7 @@ HTTP_Request::cgi_in_path (char *uri_string, char *&extra_path_info)
             in_cgi_path = (extra_path_info != nullptr);
           }
 
-        if (in_cgi_path)
+          if (in_cgi_path)
           {
             if (extra_path_info[len] == '/')
               {
@@ -631,7 +631,7 @@ HTTP_Request::cgi_args_and_env (char *&extra_path_info)
                           *ptr = '\0';
                         }
 
-                  HTTP_Helper::HTTP_decode_string (this->cgi_env_[i-1]);
+                  HTTP_Helper::HTTP_decode_string (this->cgi_env_[i - 1]);
                 }
               while (i < count);
 

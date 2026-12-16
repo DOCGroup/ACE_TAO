@@ -152,7 +152,7 @@ ACE_Log_Msg_NT_Event_Log::log (ACE_Log_Record &log_record)
   }
 
   // Send the log message to the system event log.
-  ACE_TCHAR const* msgs [1];
+  ACE_TCHAR const * msgs [1];
   msgs[0] = msg_data;
 
   if (ACE_TEXT_ReportEvent (this->evlog_handle_,

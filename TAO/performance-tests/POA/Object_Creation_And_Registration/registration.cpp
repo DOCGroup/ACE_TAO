@@ -145,7 +145,7 @@ void
 reverse_map_effectiveness (test_i *servants)
 {
   // Size of the active object map
-  TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters const &parameters =
+  TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters const& parameters =
     TAO_ORB_Core_instance ()->server_factory ()->active_object_map_creation_parameters ();
 
   u_long active_object_map_size = parameters.active_object_map_size_;

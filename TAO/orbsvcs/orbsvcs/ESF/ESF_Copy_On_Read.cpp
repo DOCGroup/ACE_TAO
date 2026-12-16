@@ -50,7 +50,7 @@ TAO_ESF_Copy_On_Read<PROXY,COLLECTION,ITERATOR,ACE_LOCK>::
             ++j;
           }
       }
-      worker->set_size(size);
+      worker->set_size (size);
       for (PROXY **j = proxies; j != proxies + size; ++j)
         {
           worker->work (*j);
@@ -58,7 +58,7 @@ TAO_ESF_Copy_On_Read<PROXY,COLLECTION,ITERATOR,ACE_LOCK>::
         }
       delete[] proxies;
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       for (PROXY **j = proxies; j != proxies + size; ++j)
         {

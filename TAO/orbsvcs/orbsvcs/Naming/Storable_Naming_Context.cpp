@@ -15,7 +15,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-char const * TAO_Storable_Naming_Context::root_name_;
+char const *TAO_Storable_Naming_Context::root_name_;
 ACE_UINT32 TAO_Storable_Naming_Context::gcounter_;
 std::unique_ptr<TAO::Storable_Base> TAO_Storable_Naming_Context::gfl_;
 int TAO_Storable_Naming_Context::redundant_;
@@ -26,8 +26,7 @@ TAO_Storable_IntId::TAO_Storable_IntId ()
 {
 }
 
-TAO_Storable_IntId::TAO_Storable_IntId (char const * ior,
-                                            CosNaming::BindingType type)
+TAO_Storable_IntId::TAO_Storable_IntId (char const *ior, CosNaming::BindingType type)
   : ref_ (ior),
     type_ (type)
 {
@@ -212,8 +211,8 @@ TAO_Storable_Bindings_Map::total_size ()
 }
 
 int
-TAO_Storable_Bindings_Map::shared_bind (char const * id,
-                                        char const * kind,
+TAO_Storable_Bindings_Map::shared_bind (char const *id,
+                                        char const *kind,
                                         CORBA::Object_ptr obj,
                                         CosNaming::BindingType type,
                                         int rebind)
@@ -331,7 +330,7 @@ File_Open_Lock_and_Check::mark_object_current ()
 
 void
 TAO_Storable_Naming_Context::
-File_Open_Lock_and_Check::set_object_last_changed (time_t const & time)
+File_Open_Lock_and_Check::set_object_last_changed (time_t const &time)
 {
   context_->last_changed_ = time;
 }
@@ -374,12 +373,12 @@ File_Open_Lock_and_Check::is_loaded_from_stream ()
 
 TAO::Storable_Base *
 TAO_Storable_Naming_Context::
-File_Open_Lock_and_Check::create_stream (char const * mode)
+File_Open_Lock_and_Check::create_stream (char const *mode)
 {
   ACE_CString file_name = context_->context_name_;
 
   // Create the stream
-  return context_->factory_->create_stream(file_name, mode);
+  return context_->factory_->create_stream (file_name, mode);
 }
 
 // Make shortcut to get to Method_Type enums
@@ -484,7 +483,7 @@ CosNaming::NamingContext_ptr
 TAO_Storable_Naming_Context::make_new_context (
                               CORBA::ORB_ptr orb,
                               PortableServer::POA_ptr poa,
-                              char const *context_name,
+      char const *context_name,
                               TAO_Storable_Naming_Context_Factory *cxt_factory,
                               TAO::Storable_Factory *pers_factory,
                               TAO_Storable_Naming_Context **new_context)
@@ -536,7 +535,7 @@ TAO_Storable_Naming_Context::make_new_context (
     {
       poa->activate_object_with_id (id.in (), context);
     }
-  catch (PortableServer::POA::ObjectAlreadyActive const&)
+  catch (PortableServer::POA::ObjectAlreadyActive const &)
     {
       throw CosNaming::NamingContext::AlreadyBound();
     }
@@ -629,8 +628,7 @@ TAO_Storable_Naming_Context::new_context ()
 }
 
 void
-TAO_Storable_Naming_Context::rebind (CosNaming::Name const& n,
-                                     CORBA::Object_ptr obj)
+TAO_Storable_Naming_Context::rebind (CosNaming::Name const &n, CORBA::Object_ptr obj)
 {
   ACE_TRACE("TAO_Storable_Naming_Context::rebind");
   CosNaming::NamingContext_var context;
@@ -772,7 +770,7 @@ TAO_Storable_Naming_Context::rebind_context (CosNaming::Name const &n,
 }
 
 CosNaming::NamingContext_ptr
-TAO_Storable_Naming_Context::bind_new_context (CosNaming::Name const& n)
+TAO_Storable_Naming_Context::bind_new_context (CosNaming::Name const &n)
 {
   ACE_TRACE("TAO_Storable_Naming_Context::bind_new_context");
   CosNaming::NamingContext_var context;
@@ -790,13 +788,13 @@ TAO_Storable_Naming_Context::bind_new_context (CosNaming::Name const& n)
     {
       bind_context (n, result.in ());
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       try
         {
           result->destroy ();
         }
-      catch (CORBA::Exception const&)
+      catch (CORBA::Exception const &)
         {
           // Do nothing?
         }
@@ -806,7 +804,7 @@ TAO_Storable_Naming_Context::bind_new_context (CosNaming::Name const& n)
 }
 
 void
-TAO_Storable_Naming_Context::unbind (CosNaming::Name const& n)
+TAO_Storable_Naming_Context::unbind (CosNaming::Name const &n)
 {
   ACE_TRACE("TAO_Storable_Naming_Context::unbind");
   CosNaming::NamingContext_var context;
@@ -842,8 +840,7 @@ TAO_Storable_Naming_Context::unbind (CosNaming::Name const& n)
 }
 
 void
-TAO_Storable_Naming_Context::bind (CosNaming::Name const& n,
-                                   CORBA::Object_ptr obj)
+TAO_Storable_Naming_Context::bind (CosNaming::Name const &n, CORBA::Object_ptr obj)
 {
   ACE_TRACE("TAO_Storable_Naming_Context::bind");
   CosNaming::NamingContext_var context;
@@ -917,7 +914,7 @@ TAO_Storable_Naming_Context::destroy ()
 }
 
 CORBA::Object_ptr
-TAO_Storable_Naming_Context::resolve (CosNaming::Name const& n)
+TAO_Storable_Naming_Context::resolve (CosNaming::Name const &n)
 {
   ACE_TRACE("TAO_Storable_Naming_Context::resolve");
 
@@ -1165,20 +1162,20 @@ TAO_Storable_Naming_Context::recreate_all (
   gfl_.reset(pers_factory->
              create_stream (file_name.c_str(),
                             "crw"));
-  if (gfl_->open() != 0)
+  if (gfl_->open () != 0)
     {
       delete gfl_.release();
-      throw CORBA::PERSIST_STORE();
+      throw CORBA::PERSIST_STORE ();
     }
 
   // get the counter from disk
   TAO_NS_Persistence_Global global;
   TAO_Storable_Naming_Context_ReaderWriter rw(*gfl_.get());
-  rw.read_global(global);
-  gcounter_ = global.counter();
+  rw.read_global (global);
+  gcounter_ = global.counter ();
   if (redundant_)
     {
-      gfl_->close();
+      gfl_->close ();
     }
 
   return result._retn ();

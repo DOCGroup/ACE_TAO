@@ -427,7 +427,7 @@ RR_Object_Group::resolve ()
     throw CORBA::INTERNAL ();
   }
 
-   return obj._retn ();
+  return obj._retn ();
 }
 
 void

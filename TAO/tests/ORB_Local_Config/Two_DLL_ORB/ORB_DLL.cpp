@@ -33,12 +33,12 @@ Service_Config_ORB_DLL::init (int argc, ACE_TCHAR *argv[])
       if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT ("-c")) == 0)
         {
           this->is_server_ = 0;
-          arg_shifter.consume_arg();
+          arg_shifter.consume_arg ();
         }
       else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT ("-s")) == 0)
         {
           this->is_server_ = 1;
-          arg_shifter.consume_arg();
+          arg_shifter.consume_arg ();
         }
       else
       {
@@ -70,9 +70,9 @@ Service_Config_ORB_DLL::init (int argc, ACE_TCHAR *argv[])
     ACE_NEW_RETURN (worker, Server_Worker, -1);
   }
   else
-  {
-    ACE_NEW_RETURN (worker, Client_Worker, -1);
-  }
+    {
+      ACE_NEW_RETURN (worker, Client_Worker, -1);
+    }
   this->worker_.reset (worker);
 
 #if defined (ACE_HAS_THREADS)
@@ -117,12 +117,12 @@ Service_Config_ORB_DLL::svc ()
     return ret;
   }
   catch (CORBA::Exception const& ex)
-  {
-    ex._tao_print_exception (ACE_TEXT("Failure:"));
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) Aborting.\n")),
-                       -1);
-  }
+    {
+      ex._tao_print_exception (ACE_TEXT ("Failure:"));
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%P|%t) Aborting.\n")),
+                        -1);
+    }
 }
 
 // Define our service for using with the Service Configurator

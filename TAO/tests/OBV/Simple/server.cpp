@@ -4,7 +4,7 @@
 // This is the main driver program for the time and date server.
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   Server<Checkpoint_i> server;
 

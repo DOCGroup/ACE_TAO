@@ -227,7 +227,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught in client:");
       return 1;
@@ -577,11 +577,12 @@ run_timeout (CORBA::ORB_ptr orb,
 
           if (elapsed.msec () > TIMEOUT_TOLERANCE)
             {
-              if (retry_attempt++ < 10) {
-                               ACE_DEBUG ((LM_DEBUG, "DEBUG: Retry attempt %d beyond TIMEOUT_TOLERANCE.\n",
-                                           retry_attempt));
-                               continue;
-              }
+              if (retry_attempt++ < 10)
+                {
+                  ACE_DEBUG ((LM_DEBUG, "DEBUG: Retry attempt %d beyond TIMEOUT_TOLERANCE.\n",
+                              retry_attempt));
+                  continue;
+                }
 
               test_failed = 1;
               ACE_DEBUG ((LM_DEBUG,
@@ -699,11 +700,12 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
 
           if (elapsed.msec () > TIMEOUT_TOLERANCE)
             {
-              if (retry_attempt++ < 10) {
-                ACE_DEBUG ((LM_DEBUG, "DEBUG: Retry attempt %d beyond TIMEOUT_TOLERANCE.\n",
-                            retry_attempt));
-                continue;
-              }
+              if (retry_attempt++ < 10)
+                {
+                  ACE_DEBUG ((LM_DEBUG, "DEBUG: Retry attempt %d beyond TIMEOUT_TOLERANCE.\n",
+                              retry_attempt));
+                  continue;
+                }
 
               test_failed = 1;
               ACE_DEBUG ((LM_DEBUG,

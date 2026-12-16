@@ -18,7 +18,7 @@ namespace TAO
 {
   namespace Transport
   {
-    Current_Impl::Current_Impl (TAO_ORB_Core* core, size_t tss_slot_id)
+    Current_Impl::Current_Impl (TAO_ORB_Core *core, size_t tss_slot_id)
       : core_ (core)
       , tss_slot_id_ (tss_slot_id)
     {
@@ -29,7 +29,7 @@ namespace TAO
     /// Obtains the current transport. Throws a NoContext exception
     /// if, there was no "current" transport selected on the current
     /// thread.
-    TAO_Transport const*
+    TAO_Transport const *
     Current_Impl::transport () const
     {
       Transport_Selection_Guard* topguard =
@@ -46,7 +46,7 @@ namespace TAO
     static TAO::Transport::Stats const dummy_transport_stats;
 
     /// Obtains the current transport's stats
-    TAO::Transport::Stats const*
+    TAO::Transport::Stats const *
     Current_Impl::transport_stats () const
     {
       static const TAO::Transport::Stats dummy;

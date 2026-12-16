@@ -112,7 +112,7 @@ static int allocate_chunks_chain (ACE_Message_Block *&head_mb,
 static void
 free_chunks_chain (ACE_Message_Block *&mb)
 {
-  for (ACE_Message_Block const* msg = mb;
+  for (ACE_Message_Block const * msg = mb;
        msg != 0;
        msg = msg->cont ())
     {

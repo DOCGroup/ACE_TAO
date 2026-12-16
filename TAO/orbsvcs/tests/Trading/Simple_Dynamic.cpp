@@ -5,15 +5,13 @@
 
 
 template <class T>
-TAO_Simple_Dynamic_Property<T>::TAO_Simple_Dynamic_Property (T const& dp)
+TAO_Simple_Dynamic_Property<T>::TAO_Simple_Dynamic_Property (T const &dp)
   : dp_ (dp)
 {
 }
 
 template <class T> CORBA::Any*
-TAO_Simple_Dynamic_Property<T>::evalDP (char const*,
-                                        CORBA::TypeCode_ptr,
-                                        CORBA::Any const&)
+TAO_Simple_Dynamic_Property<T>::evalDP (char const *, CORBA::TypeCode_ptr, CORBA::Any const &)
 {
   CORBA::Any* return_value {};
   ACE_NEW_RETURN (return_value, CORBA::Any, nullptr);

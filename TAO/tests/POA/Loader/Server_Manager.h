@@ -40,8 +40,7 @@ public:
    * servent_retention_policy value is 1 for the RETAIN policy and 0
    * for the NONRETAIN policy.
    */
-  PortableServer::POA_ptr create_poa (char const* name,
-                                      int servant_retention_policy);
+  PortableServer::POA_ptr create_poa (char const *name, int servant_retention_policy);
 
   /// A ServantActivator object is created and initialised.
   int create_activator (PortableServer::POA_var first_poa);

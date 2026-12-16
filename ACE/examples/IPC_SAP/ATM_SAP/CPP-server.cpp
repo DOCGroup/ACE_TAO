@@ -63,39 +63,39 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   double actual_rate;
 
   for (;;)
-  {
+    {
       // Create a new ACE_ATM_Stream endpoint (note automatic restart
       // if errno == EINTR).
-    ACE_OS::printf( "ATM_Server: expecting clients\n" );
+      ACE_OS::printf ("ATM_Server: expecting clients\n");
 
-    if (peer_acceptor.accept (new_stream,
-                              &addr,
-                              std::addressof (timeout)) == -1)
-    {
-      ACE_ERROR ((LM_ERROR,
-                  "%p\n",
-                  "accept"));
-      continue;
-    }
+      if (peer_acceptor.accept (new_stream,
+                                &addr,
+                                std::addressof (timeout)) == -1)
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "%p\n",
+                      "accept"));
+          continue;
+        }
 
-    ACE_OS::printf( "ATM_Server: got a connection\n" );
+      ACE_OS::printf ("ATM_Server: got a connection\n");
 
-    ACE_UINT16 vpi, vci;
-    vpi = vci = 0;
+      ACE_UINT16 vpi, vci;
+      vpi = vci = 0;
       // This has problem on PMP connections on NT
       //new_stream.get_vpi_vci(vpi, vci);
-    ACE_DEBUG ((LM_DEBUG,
-                "connected to VPI %d VCI %d\n",
-                vpi, vci));
+      ACE_DEBUG ((LM_DEBUG,
+                  "connected to VPI %d VCI %d\n",
+                  vpi, vci));
 
-    ACE_OS::printf( "ATM_Server: connection accepted\n" );
+      ACE_OS::printf ("ATM_Server: connection accepted\n");
 
-    ACE_DEBUG ((LM_DEBUG,
-                "client %s connected\n",
-                addr.addr_to_string ()));
-    ACE_DEBUG ((LM_DEBUG,
-                "client %s connected to host\n",
-                new_stream.get_peer_name ()));
+      ACE_DEBUG ((LM_DEBUG,
+                  "client %s connected\n",
+                  addr.addr_to_string ()));
+      ACE_DEBUG ((LM_DEBUG,
+                  "client %s connected to host\n",
+                  new_stream.get_peer_name ()));
 
       // Read data from client (terminate on error).
 

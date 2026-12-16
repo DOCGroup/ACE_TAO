@@ -85,7 +85,7 @@ namespace TAO
     /// removed.
     PortableGroup::ObjectGroupId next_group_id_;
 
-    TAO::Storable_Base * create_stream (char const * mode);
+    TAO::Storable_Base * create_stream (char const *mode);
 
     Storable_Factory & storable_factory_;
     bool loaded_from_stream_;

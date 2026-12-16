@@ -136,8 +136,8 @@ ACE_INET_Addr::operator < (ACE_INET_Addr const &rhs) const
   if (this->get_type() == PF_INET6)
   {
     int memval = ACE_OS::memcmp (this->ip_addr_pointer(),
-                                 rhs.ip_addr_pointer(),
-                                 this->ip_addr_size());
+                                 rhs.ip_addr_pointer (),
+                                 this->ip_addr_size ());
 
     return memval < 0
             || (memval == 0
@@ -234,8 +234,8 @@ ACE_INET_Addr::is_multicast () const
     }
 #endif /* ACE_HAS_IPV6 */
   return
-    (*static_cast<unsigned char const*> (
-        static_cast<void const*> (std::addressof (this->inet_addr_.in4_.sin_addr.s_addr))) & 0xf0) == 0xe0;
+    (*static_cast<unsigned char const *> (
+        static_cast<void const *> (std::addressof (this->inet_addr_.in4_.sin_addr.s_addr))) & 0xf0) == 0xe0;
 }
 
 #if defined (ACE_HAS_IPV6)

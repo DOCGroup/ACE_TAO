@@ -64,7 +64,8 @@ TAO_DII_Deferred_Reply_Dispatcher::dispatch_reply (
   if (TAO_debug_level >= 4)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO (%P|%t) - DII_Deferred_Reply_Dispatcher::dispatch_reply, id [%d]\n"), params.request_id_));
+                     ACE_TEXT ("TAO (%P|%t) - DII_Deferred_Reply_Dispatcher::dispatch_reply, id [%d]\n"),
+                     params.request_id_));
     }
 
   try
@@ -182,7 +183,7 @@ TAO_DII_Asynch_Reply_Dispatcher::dispatch_reply (
                                        this->callback_,
                                        this->reply_status_);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       if (TAO_debug_level >= 4)
         {
@@ -214,7 +215,7 @@ TAO_DII_Asynch_Reply_Dispatcher::connection_closed ()
           this->callback_,
           GIOP::SYSTEM_EXCEPTION);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       if (TAO_debug_level >= 4)
         {

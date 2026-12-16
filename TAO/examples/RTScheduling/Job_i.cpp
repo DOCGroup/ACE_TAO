@@ -24,13 +24,13 @@ Job_i::~Job_i ()
   delete task_stats_;
 }
 
-ACE_CString const&
+ACE_CString const &
 Job_i::name ()
 {
   return job_name_;
 }
 
-ACE_CString const&
+ACE_CString const &
 Job_i::poa ()
 {
   return POA_name_;

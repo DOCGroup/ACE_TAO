@@ -330,9 +330,9 @@ ACE_Mem_Map::remove ()
 
   if (this->filename_[0] != '\0')
 #if defined (ACE_INTEGRITY) || defined (__QNXNTO__) || defined (ACE_VXWORKS)
-  return ACE_OS::shm_unlink (this->filename_);
+      return ACE_OS::shm_unlink (this->filename_);
 #else
-  return ACE_OS::unlink (this->filename_);
+      return ACE_OS::unlink (this->filename_);
 #endif /* __QNXNTO__ */
 
   else

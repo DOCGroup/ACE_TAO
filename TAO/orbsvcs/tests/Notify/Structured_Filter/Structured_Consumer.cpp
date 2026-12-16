@@ -85,7 +85,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CosNotifyChannelAdmin::ConsumerAdmin_var consumer_admin =
       ec->new_for_consumers(CosNotifyChannelAdmin::AND_OP, adminid);
 
-    ACE_ASSERT(! CORBA::is_nil (consumer_admin.in ()));
+    ACE_ASSERT (! CORBA::is_nil (consumer_admin.in ()));
 
     if (useFilter)
     {
@@ -102,19 +102,19 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CosNotifyFilter::ConstraintExpSeq constraint_list (1);
-      constraint_list.length (1);
+        CosNotifyFilter::ConstraintExpSeq constraint_list (1);
+        constraint_list.length (1);
 
-      constraint_list[0].event_types.length (0);
-      constraint_list[0].constraint_expr =
-        CORBA::string_dup ("exist group and "
-                           "exist $.filterable_data(type) and "
-                           "$type != 1 and group != 0");
+        constraint_list[0].event_types.length (0);
+        constraint_list[0].constraint_expr =
+          CORBA::string_dup ("exist group and "
+                             "exist $.filterable_data(type) and "
+                             "$type != 1 and group != 0");
 
-      CosNotifyFilter::ConstraintInfoSeq_var cons_info = filter->add_constraints (constraint_list);
+        CosNotifyFilter::ConstraintInfoSeq_var cons_info = filter->add_constraints (constraint_list);
 
-      consumer_admin->add_filter (filter.in ());
-    }
+        consumer_admin->add_filter (filter.in ());
+      }
 
     CORBA::ORB_ptr orb = client.orb ();
 
@@ -123,19 +123,19 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     sig_var sig = sig::_narrow (object.in ());
 
-    ACE_ASSERT(! CORBA::is_nil (sig.in ()));
+    ACE_ASSERT (! CORBA::is_nil (sig.in ()));
 
     create_consumer (consumer_admin.in (), ec.in (), &client);
 
-    ACE_DEBUG((LM_DEBUG, "\nConsumer waiting for events...\n"));
+    ACE_DEBUG ((LM_DEBUG, "\nConsumer waiting for events...\n"));
 
     sig->go ();
 
-    client.ORB_run();
+    client.ORB_run ();
 
-    ACE_DEBUG((LM_DEBUG, "\nConsumer done.\n"));
+    ACE_DEBUG ((LM_DEBUG, "\nConsumer done.\n"));
 
-    sig->done();
+    sig->done ();
 
     return 0;
   }

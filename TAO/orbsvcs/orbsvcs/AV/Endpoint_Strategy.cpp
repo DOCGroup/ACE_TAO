@@ -139,7 +139,7 @@ TAO_AV_Endpoint_Process_Strategy::activate ()
       // Get the Vdev created by the child from the naming service
       this->get_vdev ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "TAO_AV_Endpoint_Process_Strategy::activate");
@@ -169,7 +169,7 @@ TAO_AV_Endpoint_Process_Strategy::bind_to_naming_service ()
       this->naming_context_ =
         CosNaming::NamingContext::_narrow (naming_obj.in ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "TAO_AV_Endpoint_Process_Strategy::bind_to_naming_service");
@@ -207,12 +207,12 @@ TAO_AV_Endpoint_Process_Strategy::get_vdev ()
         AVStreams::VDev::_narrow (vdev.in ());
 
       // Check if valid
-      if (CORBA::is_nil (this->vdev_.in() ))
+      if (CORBA::is_nil (this->vdev_.in ()))
         ORBSVCS_ERROR_RETURN ((LM_ERROR,
                            " could not resolve Stream_Endpoint_B in Naming service <%s>\n"),
                           -1);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "TAO_AV_Endpoint_Process_Strategy::get_vdev");
@@ -277,12 +277,12 @@ TAO_AV_Endpoint_Process_Strategy_A::get_stream_endpoint ()
         AVStreams::StreamEndPoint_A::_narrow (stream_endpoint_a.in ());
 
       // Check for validity
-      if (CORBA::is_nil (this->stream_endpoint_a_.in() ))
+      if (CORBA::is_nil (this->stream_endpoint_a_.in ()))
         ORBSVCS_ERROR_RETURN ((LM_ERROR,
                            " could not resolve Stream_Endpoint_A in Naming service <%s>\n"),
                           -1);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "TAO_AV_Endpoint_Process_Strategy_A::get_stream_endpoint");
@@ -321,7 +321,7 @@ TAO_AV_Endpoint_Process_Strategy_B::create_B (AVStreams::StreamEndPoint_B_ptr &s
     stream_endpoint = AVStreams::StreamEndPoint_B::_duplicate ( this->stream_endpoint_b_.in() );
     vdev = AVStreams::VDev::_duplicate( this->vdev_.in() );
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "TAO_AV_Endpoint_Process_Strategy_B::create_B\n");
@@ -360,12 +360,12 @@ TAO_AV_Endpoint_Process_Strategy_B::get_stream_endpoint ()
         AVStreams::StreamEndPoint_B::_narrow (stream_endpoint_b.in ());
 
       // Check for validity
-      if (CORBA::is_nil (this->stream_endpoint_b_.in() ))
+      if (CORBA::is_nil (this->stream_endpoint_b_.in ()))
         ORBSVCS_ERROR_RETURN ((LM_ERROR,
                            " could not resolve Stream_Endpoint_B in Naming service <%s>\n"),
                           -1);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "TAO_AV_Endpoint_Process_Strategy_B::get_stream_endpoint");

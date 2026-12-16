@@ -22,8 +22,7 @@ TAO_EC_Basic_ObserverStrategy::Observer_Entry::
 
 ACE_INLINE int
 TAO_EC_Basic_ObserverStrategy::Header_Compare::
-    operator () (RtecEventComm::EventHeader const& lhs,
-                 RtecEventComm::EventHeader const& rhs) const
+    operator () (RtecEventComm::EventHeader const & lhs, RtecEventComm::EventHeader const & rhs) const
 {
   if (lhs.source == rhs.source)
     {

@@ -121,7 +121,7 @@ Airplane_Server_i::init (int argc, ACE_TCHAR** argv)
       // Since the Implementation Repository keys off of the POA name, we need
       // to use the server_name_ as the POA's name.
       this->airplane_poa_ =
-        this->root_poa_->create_POA (this->server_name_.c_str(),
+        this->root_poa_->create_POA (this->server_name_.c_str (),
                                      this->poa_manager_.in (),
                                      policies);
 
@@ -161,7 +161,7 @@ Airplane_Server_i::init (int argc, ACE_TCHAR** argv)
       IORTable::Table_var adapter =
         IORTable::Table::_narrow (obj.in ());
       ACE_ASSERT(! CORBA::is_nil (adapter.in ()));
-      adapter->bind (this->server_name_.c_str(), plain_ior.in ());
+      adapter->bind (this->server_name_.c_str (), plain_ior.in ());
 
       this->poa_manager_->activate ();
 
@@ -178,7 +178,7 @@ Airplane_Server_i::init (int argc, ACE_TCHAR** argv)
           ACE_OS::fclose (this->pid_output_file_);
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Airplane_Server_i::init");
       throw;
@@ -192,7 +192,7 @@ Airplane_Server_i::run ()
 {
   try
     {
-      ACE_Time_Value tv(60);
+      ACE_Time_Value tv (60);
       ACE_Time_Value tvStart = ACE_OS::gettimeofday();
 
       this->orb_->run (tv);
@@ -200,12 +200,12 @@ Airplane_Server_i::run ()
       ACE_Time_Value tvEnd = ACE_OS::gettimeofday();
 
       this->root_poa_->destroy(1, 1);
-      this->orb_->destroy();
+      this->orb_->destroy ();
 
       if (tvEnd - tvStart > tv - ACE_Time_Value(5))
         return 1;
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Airplane_Server_i::run");
       throw;

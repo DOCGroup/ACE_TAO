@@ -10,7 +10,7 @@ public:
   OrbRunner(CORBA::ORB_ptr orb, unsigned num_orb_threads = 1);
   virtual ~OrbRunner();
 
-  void run();
+  void run ();
 
 private:
   CORBA::ORB_var orb_;

@@ -19,13 +19,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace TAO
 {
   void
-  ClientRequestInterceptor_Adapter_Impl::send_request (
-      Invocation_Base &invocation)
+  ClientRequestInterceptor_Adapter_Impl::send_request (Invocation_Base &invocation)
   {
     // This method implements one of the "starting" client side
     // interception point.
 
-    bool const is_remote_request = invocation.is_remote_request();
+    bool const is_remote_request = invocation.is_remote_request ();
 
     try
       {
@@ -46,7 +45,7 @@ namespace TAO
             ++invocation.stack_size ();
           }
       }
-    catch (::PortableInterceptor::ForwardRequest const& exc)
+    catch (::PortableInterceptor::ForwardRequest const &exc)
       {
         this->process_forward_request (invocation, exc);
       }
@@ -59,7 +58,7 @@ namespace TAO
     // This is an "ending" interception point so we only process the
     // interceptors pushed on to the flow stack.
 
-    bool const is_remote_request = invocation.is_remote_request();
+    bool const is_remote_request = invocation.is_remote_request ();
 
     // Notice that the interceptors are processed in the opposite order
     // they were pushed onto the stack since this is an "ending"
@@ -93,13 +92,12 @@ namespace TAO
   }
 
   void
-  ClientRequestInterceptor_Adapter_Impl::receive_exception (
-      Invocation_Base &invocation)
+  ClientRequestInterceptor_Adapter_Impl::receive_exception (Invocation_Base &invocation)
   {
     // This is an "ending" interception point so we only process the
     // interceptors pushed on to the flow stack.
 
-    bool const is_remote_request = invocation.is_remote_request();
+    bool const is_remote_request = invocation.is_remote_request ();
 
     // Notice that the interceptors are processed in the opposite order
     // they were pushed onto the stack since this is an "ending"
@@ -128,11 +126,11 @@ namespace TAO
               }
           }
       }
-    catch (::PortableInterceptor::ForwardRequest const& exc)
+    catch (::PortableInterceptor::ForwardRequest const &exc)
       {
         this->process_forward_request (invocation, exc);
       }
-    catch ( ::CORBA::Exception& ex)
+    catch (::CORBA::Exception &ex)
       {
         // The receive_exception() interception point in the remaining
         // interceptors must be called so call this method (not the
@@ -163,13 +161,12 @@ namespace TAO
   }
 
   void
-  ClientRequestInterceptor_Adapter_Impl::receive_other (
-      Invocation_Base &invocation)
+  ClientRequestInterceptor_Adapter_Impl::receive_other (Invocation_Base &invocation)
   {
     // This is an "ending" interception point so we only process the
     // interceptors pushed on to the flow stack.
 
-    bool const is_remote_request = invocation.is_remote_request();
+    bool const is_remote_request = invocation.is_remote_request ();
 
     // Notice that the interceptors are processed in the opposite order
     // they were pushed onto the stack since this is an "ending"
@@ -187,23 +184,23 @@ namespace TAO
             // invoked.  This is necessary to prevent an interceptor
             // already invoked in this "ending" interception point from
             // being invoked in another "ending" interception point.
-          --invocation.stack_size ();
+            --invocation.stack_size ();
 
           ClientRequestInterceptor_List::RegisteredInterceptor& registered =
             this->interceptor_list_.registered_interceptor (
               invocation.stack_size ());
 
-          if (registered.details_.should_be_processed (is_remote_request))
-            {
-              registered.interceptor_->receive_other (std::addressof (ri));
-            }
-        }
+            if (registered.details_.should_be_processed (is_remote_request))
+              {
+                registered.interceptor_->receive_other (std::addressof (ri));
+              }
+          }
       }
-    catch (::PortableInterceptor::ForwardRequest const& exc)
+    catch (::PortableInterceptor::ForwardRequest const &exc)
       {
         this->process_forward_request (invocation, exc);
       }
-    catch ( ::CORBA::Exception& ex)
+    catch (::CORBA::Exception &ex)
       {
         // The receive_exception() interception point in the remaining
         // interceptors must be called so call this method (not the
@@ -235,8 +232,8 @@ namespace TAO
 
   void
   ClientRequestInterceptor_Adapter_Impl::process_forward_request (
-      Invocation_Base &invocation,
-      PortableInterceptor::ForwardRequest const &exc)
+    Invocation_Base &invocation,
+    PortableInterceptor::ForwardRequest const &exc)
   {
     invocation.forwarded_reference (exc.forward.in ());
 
@@ -254,7 +251,7 @@ namespace TAO
   void
   ClientRequestInterceptor_Adapter_Impl::add_interceptor (
     PortableInterceptor::ClientRequestInterceptor_ptr interceptor,
-    CORBA::PolicyList const& policies)
+    CORBA::PolicyList const &policies)
   {
     this->interceptor_list_.add_interceptor (interceptor, policies);
   }

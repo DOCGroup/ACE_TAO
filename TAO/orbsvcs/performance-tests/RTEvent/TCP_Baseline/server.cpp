@@ -22,7 +22,7 @@ class Task : public ACE_Task_Base
 public:
   Task (ACE_TCHAR const *endpoint);
 
-  int svc() override;
+  int svc () override;
 
 private:
   ACE_TCHAR const *endpoint_;
@@ -60,7 +60,7 @@ class Svc_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_SYNCH>
 public:
   Svc_Handler(ACE_Reactor * reactor = nullptr);
 
-  int handle_input(ACE_HANDLE) override;
+  int handle_input (ACE_HANDLE) override;
   int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
 };
 

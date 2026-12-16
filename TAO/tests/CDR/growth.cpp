@@ -51,7 +51,7 @@ test_read (TAO_InputCDR &cdr, int n)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int n = 100;
   int low = 64;
@@ -59,7 +59,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   int s = 4;
   int quiet = 0;
 
-  ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("dn:l:h:s:q"));
+  ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("dn:l:h:s:q"));
   int opt;
 
   while ((opt = get_opt ()) != EOF)

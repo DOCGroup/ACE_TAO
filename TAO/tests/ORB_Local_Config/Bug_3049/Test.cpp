@@ -15,7 +15,7 @@ const ACE_TCHAR argC[] = ACE_TEXT ("BBB -ORBGestalt ORB:ORB-B -ORBId ORB-C");
 /// and ORB-C shares ORB-B's configuration. The service should be visible
 /// through ORB-C but remain unavailable globally.
 int
-testBug3049 (int , ACE_TCHAR *[])
+testBug3049 (int, ACE_TCHAR *[])
 {
   ACE_TRACE ("testBug3049");
 
@@ -65,12 +65,12 @@ testBug3049 (int , ACE_TCHAR *[])
     if (error > 0)
       return -1;
   }
-  catch(CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Unhandled exception caught");
       return -1;
     }
-  catch(...)
+  catch (...)
     {
       ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT("Unexpected exception\n")), -1);
     }
@@ -82,5 +82,5 @@ testBug3049 (int , ACE_TCHAR *[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  return testBug3049(argc, argv);
+  return testBug3049 (argc, argv);
 }

@@ -29,7 +29,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
  */
 
 class TAO_RTSched_Export ACE_Config_Scheduler
-: public POA_RtecScheduler::Scheduler
+  : public POA_RtecScheduler::Scheduler
 {
 public:
   ACE_Config_Scheduler ();
@@ -108,17 +108,17 @@ public:
 
   /// Sets characteristics of the RT_Infos corresponding to the passed handles.
   /// Tuples are added in the case of existing and/or multiple definitions.
-  void set_seq (RtecScheduler::RT_Info_Set const& infos) override;
+  void set_seq (RtecScheduler::RT_Info_Set const & infos) override;
 
   /// Resets characteristics of the RT_Infos corresponding to the passed handles.
   /// Tuples are replaced in the case of existing and/or multiple definitions.
-  void reset_seq (RtecScheduler::RT_Info_Set const& infos) override;
+  void reset_seq (RtecScheduler::RT_Info_Set const & infos) override;
 
   /// Replaces all RT_Infos, resetting characteristics of the RT_Infos
   /// corresponding to the passed handles. All other RT_Infos are reset to
   /// their uninitialized values, i.e., the same they have just after the create
   /// call.
-  void replace_seq (RtecScheduler::RT_Info_Set const& infos) override;
+  void replace_seq (RtecScheduler::RT_Info_Set const & infos) override;
 
   /// Removes a dependency between two RT_Infos.
   void remove_dependency (RtecScheduler::handle_t handle,

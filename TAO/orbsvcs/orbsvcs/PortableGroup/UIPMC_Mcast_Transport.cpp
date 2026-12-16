@@ -111,13 +111,23 @@ ssize_t TAO_UIPMC_Mcast_Transport::recv (char *, size_t, ACE_Time_Value const *)
   return -1;
 }
 
-int TAO_UIPMC_Mcast_Transport::send_request (TAO_Stub *, TAO_ORB_Core *, TAO_OutputCDR &, TAO_Message_Semantics, ACE_Time_Value *)
+int
+TAO_UIPMC_Mcast_Transport::send_request (TAO_Stub *,
+                                        TAO_ORB_Core *,
+                                        TAO_OutputCDR &,
+                                        TAO_Message_Semantics,
+                                        ACE_Time_Value *)
 {
   // Shouldn't ever be called on the server side.
   return -1;
 }
 
-int TAO_UIPMC_Mcast_Transport::send_message (TAO_OutputCDR &, TAO_Stub *, TAO_ServerRequest *, TAO_Message_Semantics, ACE_Time_Value *)
+int
+TAO_UIPMC_Mcast_Transport::send_message (TAO_OutputCDR &,
+                                         TAO_Stub *,
+                                         TAO_ServerRequest *,
+                                         TAO_Message_Semantics,
+                                         ACE_Time_Value *)
 {
   // Shouldn't ever be called on the server side.
   return -1;
@@ -276,11 +286,11 @@ TAO_UIPMC_Mcast_Transport::recv_packet (
 TAO_PG::UIPMC_Recv_Packet *
 TAO_UIPMC_Mcast_Transport::recv_all (TAO_Resume_Handle &rh)
 {
-  TAO_MIOP_Resource_Factory const *const factory =
+  TAO_MIOP_Resource_Factory const * const factory =
     ACE_Dynamic_Service<TAO_MIOP_Resource_Factory>::instance (
       this->orb_core_->configuration(),
       ACE_TEXT ("MIOP_Resource_Factory"));
-  bool const eager_dequeue= factory->enable_eager_dequeue ();
+  bool const eager_dequeue = factory->enable_eager_dequeue ();
 
   // Only one thread will do recv at the same time.
   // FUZZ: disable check_for_ACE_Guard

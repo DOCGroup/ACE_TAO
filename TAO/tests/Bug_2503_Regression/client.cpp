@@ -22,13 +22,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_DEBUG ((LM_DEBUG, "Testing colocated\n"));
     test_colocated_calls (orb.in ());
 
-    ACE_DEBUG ((LM_DEBUG, "Testing ready\n"));
-  }
+      ACE_DEBUG ((LM_DEBUG, "Testing ready\n"));
+    }
   catch (...)
-  {
-    report_exception ();
-    return 1;
-  }
+    {
+      report_exception ();
+      return 1;
+    }
 
   return 0;
 }
@@ -76,7 +76,7 @@ void test_impl (
 
   for (int i = 0; i != niterations; ++i)
   {
-    test->sendc_the_operation(AMI_TestHandler::_nil());
+    test->sendc_the_operation (AMI_TestHandler::_nil ());
   }
 
   ACE_Time_Value wait_for_responses_interval (1, 0);

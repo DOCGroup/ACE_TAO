@@ -72,12 +72,12 @@ exception_test (Test_ptr server,
     {
       server->test_method ();
     }
-  catch (CORBA::INV_POLICY const& )
+  catch (CORBA::INV_POLICY const &)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "INV_POLICY exception is caught as expected.\n"));
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       ACE_DEBUG ((LM_DEBUG, msg));
       throw;
@@ -233,7 +233,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // see Bug 1197  for details.
       ACE_OS::sleep (5);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Unexpected exception caught in ClientProtocolPolicy test client:");

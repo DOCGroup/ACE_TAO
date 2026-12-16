@@ -49,7 +49,7 @@ Consumer_Input_Handler::close ()
                                      "");
             }
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("Consumer_Input_Handler::handle_close\n");
         }
@@ -133,7 +133,7 @@ Consumer_Input_Handler::handle_input (ACE_HANDLE h)
 
           notifier->push (event);
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("Unexpected exception\n");
         }

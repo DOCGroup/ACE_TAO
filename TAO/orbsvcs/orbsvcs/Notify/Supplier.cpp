@@ -33,8 +33,8 @@ TAO_Notify_Supplier::proxy ()
 
 void
 TAO_Notify_Supplier::dispatch_updates_i (
-  CosNotification::EventTypeSeq const& added,
-  CosNotification::EventTypeSeq const& removed)
+  CosNotification::EventTypeSeq const &added,
+  CosNotification::EventTypeSeq const &removed)
 {
   if (!CORBA::is_nil (this->subscribe_.in ()))
   {

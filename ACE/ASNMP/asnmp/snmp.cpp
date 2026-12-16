@@ -66,13 +66,13 @@ Snmp::Snmp(unsigned short port): result_(0), construct_status_(SNMP_CLASS_ERROR)
   return;
 }
 
-Snmp::~Snmp()
+Snmp::~Snmp ()
 {
   ACE_TRACE("Snmp::~Snmp");
   iv_snmp_session_.close();
 }
 
-int Snmp::valid() const
+int Snmp::valid () const
 {
   return construct_status_;
 }
@@ -80,7 +80,7 @@ int Snmp::valid() const
 // given error code, return string definition
 // class version
 // static
-char const * Snmp::error_string(int last_transaction_status_)
+char const *Snmp::error_string (int last_transaction_status_)
 {
   ACE_TRACE("Snmp::error_string");
 
@@ -92,31 +92,32 @@ char const * Snmp::error_string(int last_transaction_status_)
 }
 
 // instance version
-char const * Snmp::error_string()
+char const *Snmp::error_string ()
 {
    return Snmp::error_string(last_transaction_status_);
 }
 
-void Snmp::check_default_port(UdpTarget& target, unsigned short port)
+void Snmp::check_default_port (UdpTarget &target, unsigned short port)
 {
   UdpAddress tmp;
   target.get_address(tmp);
-  if (tmp.get_port() == 0) {
-    tmp.set_port(port);
-    target.set_address(tmp);
-  }
+  if (tmp.get_port() == 0)
+    {
+      tmp.set_port(port);
+      target.set_address(tmp);
+    }
 }
 
-int Snmp::run_transaction(Pdu& pdu, UdpTarget& target)
+int Snmp::run_transaction (Pdu &pdu, UdpTarget &target)
 {
   int rc, done = 0;
 
   // 1. set unique id to match this packet on return
   size_t hold_req_id = req_id_++;
-  set_request_id(&pdu, hold_req_id);
+  set_request_id (&pdu, hold_req_id);
 
   // 2. write request to agent
-  transaction trans(pdu, target, iv_snmp_session_);
+  transaction trans (pdu, target, iv_snmp_session_);
 
   // this call blocks while it attempts to retrieve agent response
   while (!done) {
@@ -125,7 +126,7 @@ int Snmp::run_transaction(Pdu& pdu, UdpTarget& target)
        return rc;
     }
     else {
-      trans.result(pdu);
+      trans.result (pdu);
       // verify this is the pdu we are after
       if (pdu.get_request_id() == hold_req_id)
         done = 1 ;
@@ -134,14 +135,14 @@ int Snmp::run_transaction(Pdu& pdu, UdpTarget& target)
   return 0;
 }
 
-int Snmp::run_transaction(Pdu& pdu, UdpTarget& target, Snmp_Result * cb)
+int Snmp::run_transaction (Pdu &pdu, UdpTarget &target, Snmp_Result *cb)
 {
   if (!cb)
-     return run_transaction(pdu, target);
+     return run_transaction (pdu, target);
 
   // 1. set unique id to match this packet on return
   hold_req_id_ = req_id_++;
-  set_request_id(&pdu, hold_req_id_);
+  set_request_id (&pdu, hold_req_id_);
   pdu_ = &pdu;
   result_ = cb;
 
@@ -150,7 +151,7 @@ int Snmp::run_transaction(Pdu& pdu, UdpTarget& target, Snmp_Result * cb)
   return trans->run(this);
 }
 
-void Snmp::result(transaction *t, int rc)
+void Snmp::result (transaction *t, int rc)
 {
     t->result(*pdu_);
     // verify this is the pdu we are after
@@ -158,7 +159,7 @@ void Snmp::result(transaction *t, int rc)
     {
         last_transaction_status_ = rc;
         delete t;
-        result_->result(this, rc);
+        result_->result (this, rc);
     }
     else
     {
@@ -166,12 +167,12 @@ void Snmp::result(transaction *t, int rc)
         if (rc < 0)
         {
             delete t;
-            result_->result(this, rc);
+            result_->result (this, rc);
         }
     }
 }
 
-int Snmp::validate_args(Pdu const& pdu, UdpTarget const& target) const
+int Snmp::validate_args (Pdu const &pdu, UdpTarget const &target) const
 {
   // 0. check object status
   if (construct_status_ != SNMP_CLASS_SUCCESS)
@@ -184,52 +185,52 @@ int Snmp::validate_args(Pdu const& pdu, UdpTarget const& target) const
 }
 
 // SYNC API: write request to wire then wait for reply or timeout
-int Snmp::get( Pdu &pdu, UdpTarget &target, Snmp_Result * cb)
+int Snmp::get (Pdu &pdu, UdpTarget &target, Snmp_Result *cb)
 {
-   ACE_TRACE("Snmp::get");
+   ACE_TRACE ("Snmp::get");
   int rc;
   if ((rc = validate_args(pdu, target)) != 0)
      return rc;
 
-  pdu.set_type( sNMP_PDU_GET);
-  check_default_port(target);
-  return run_transaction(pdu, target, cb);
+  pdu.set_type (sNMP_PDU_GET);
+  check_default_port (target);
+  return run_transaction (pdu, target, cb);
 }
 
-int Snmp::get_next( Pdu &pdu, UdpTarget &target, Snmp_Result * cb)
+int Snmp::get_next (Pdu &pdu, UdpTarget &target, Snmp_Result *cb)
 {
-  ACE_TRACE("Snmp::get_next");
+  ACE_TRACE ("Snmp::get_next");
   int rc;
   if ((rc = validate_args(pdu, target)) != 0)
      return rc;
 
-  pdu.set_type( sNMP_PDU_GETNEXT);
-  check_default_port(target);
-  return run_transaction(pdu, target, cb);
+  pdu.set_type (sNMP_PDU_GETNEXT);
+  check_default_port (target);
+  return run_transaction (pdu, target, cb);
 }
 
-int Snmp::set( Pdu &pdu, UdpTarget &target, Snmp_Result * cb)
+int Snmp::set (Pdu &pdu, UdpTarget &target, Snmp_Result *cb)
 {
-  ACE_TRACE("Snmp::set");
+  ACE_TRACE ("Snmp::set");
   int rc;
   if ((rc = validate_args(pdu, target)) != 0)
      return rc;
 
-   pdu.set_type( sNMP_PDU_SET);
-   check_default_port(target);
-   return run_transaction(pdu, target, cb);
+   pdu.set_type (sNMP_PDU_SET);
+   check_default_port (target);
+   return run_transaction (pdu, target, cb);
 }
 
 // one way, best of luck, non-confirmed alert
-int Snmp::trap( Pdu &pdu, UdpTarget &target)
+int Snmp::trap (Pdu &pdu, UdpTarget &target)
 {
-  ACE_TRACE("Snmp::trap");
+  ACE_TRACE ("Snmp::trap");
   int rc;
   if ((rc = validate_args(pdu, target)) != 0)
      return rc;
 
-  pdu.set_type( sNMP_PDU_V1TRAP);
-  check_default_port(target, DEF_TRAP_PORT);
+  pdu.set_type (sNMP_PDU_V1TRAP);
+  check_default_port (target, DEF_TRAP_PORT);
 
   // 2. write request to agent
   transaction trans(pdu, target, iv_snmp_session_);
@@ -244,7 +245,7 @@ int Snmp::trap( Pdu &pdu, UdpTarget &target)
 
 // Allow host name to be overriden. Supplying a null pointer or zero
 // length string removes the override.
-void Snmp::override_host_name(char const* name)
+void Snmp::override_host_name (char const *name)
 {
   if (name)
   {
@@ -257,7 +258,7 @@ void Snmp::override_host_name(char const* name)
 }
 
 // Returns the current host name in the supplied string.
-void Snmp::get_host_name(char* name, int len)
+void Snmp::get_host_name (char *name, int len)
 {
   if (name)
   {
@@ -274,7 +275,7 @@ void Snmp::get_host_name(char* name, int len)
   }
 }
 
-Snmp_Result::~Snmp_Result() = default;
+Snmp_Result::~Snmp_Result () = default;
 
 Snmp_Result::Snmp_Result()
 {

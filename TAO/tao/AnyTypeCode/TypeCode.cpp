@@ -61,7 +61,7 @@ CORBA::TypeCode::equal (TypeCode_ptr tc) const
         return false;
       }
     }
-  catch (::CORBA::TypeCode::BadKind const&)
+  catch (::CORBA::TypeCode::BadKind const &)
     {
       // Some TypeCodes do not support the id() and name()
       // operations.  Ignore the failure, and continue equality
@@ -109,7 +109,7 @@ CORBA::TypeCode::equivalent (TypeCode_ptr tc) const
           return std::strcmp (this_id, tc_id) == 0;
         }
     }
-  catch (::CORBA::TypeCode::BadKind const&)
+  catch (::CORBA::TypeCode::BadKind const &)
     {
       // Some TypeCodes do not support the id() operation.  Ignore the
       // failure, and continue equivalence verification using TypeCode

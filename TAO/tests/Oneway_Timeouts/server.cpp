@@ -127,7 +127,8 @@ public:
     return 0;
   }
 
-  bool failed () const {
+  bool failed () const
+  {
     return this->failed_;
   }
 

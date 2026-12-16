@@ -101,9 +101,9 @@ TAO_RT_Collocation_Resolver::is_collocated (CORBA::Object_ptr object) const
 
   if (-1 == poa->find_servant_priority (servant_upcall.system_id_,
                                         target_priority))
-  {
-    return false;
-  }
+    {
+      return false;
+    }
 
   // If it matches the current thread's priority, then we are
   // collocated.  Otherwise we are not.

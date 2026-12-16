@@ -9,7 +9,7 @@ CORBA::ORB_var orb = CORBA::ORB::_nil ();
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT(""));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT (""));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -67,7 +67,7 @@ check_is_equivalent (char const *ior1, char const *ior2, CORBA::Boolean expected
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   CORBA::Boolean result = false;
   try
@@ -294,7 +294,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

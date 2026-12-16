@@ -81,7 +81,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       orb->destroy();
     }
 
-  catch(CORBA::Exception const& ex)
+  catch (CORBA::Exception const& ex)
     {
       std::cerr << "Exception in MessengerServer: " << ex << std::endl;
       return 1;

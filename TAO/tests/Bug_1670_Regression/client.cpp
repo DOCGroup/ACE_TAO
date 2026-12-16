@@ -5,8 +5,7 @@
 #include "TestC.h"
 
 #include "ace/Get_Opt.h"
-
-ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
+  ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -35,7 +34,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -56,8 +55,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (cobject.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                                "Cannot narrow Baz::C object <%s>\n",
-                                ior),
+                             "Cannot narrow Baz::C object <%s>\n",
+                             ior),
                             1);
         }
 
@@ -65,32 +64,28 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       result = cobject->op1 ();
       if (result != 1)
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                                "Result not 1\n"),
+          ACE_ERROR_RETURN ((LM_ERROR, "Result not 1\n"),
                             1);
         }
 
       result = cobject->op2 ();
       if (result != 2)
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                                "Result not 2\n"),
+          ACE_ERROR_RETURN ((LM_ERROR, "Result not 2\n"),
                             1);
         }
 
       result = cobject->op3 ();
       if (result != 3)
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                                "Result not 3\n"),
+          ACE_ERROR_RETURN ((LM_ERROR, "Result not 3\n"),
                             1);
         }
 
       result = cobject->op4 ();
       if (result != 4)
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                                "Result not 4\n"),
+          ACE_ERROR_RETURN ((LM_ERROR, "Result not 4\n"),
                             1);
         }
 
@@ -100,8 +95,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (bobject.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                                "Cannot narrow Foo::Bar::B object <%s>\n",
-                                ior),
+                             "Cannot narrow Foo::Bar::B object <%s>\n",
+                             ior),
                             1);
         }
 
@@ -119,8 +114,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (aobject.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                                "Cannot narrow Foo::Bar::A object <%s>\n",
-                                ior),
+                             "Cannot narrow Foo::Bar::A object <%s>\n",
+                             ior),
                             1);
         }
 
@@ -144,7 +139,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("");
       return 1;

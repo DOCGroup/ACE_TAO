@@ -28,16 +28,16 @@
 // constructor with value
 SnmpUInt32::SnmpUInt32 (unsigned long const i)
 {
-  smival.value.uNumber=i;
+  smival.value.uNumber = i;
   smival.syntax = sNMP_SYNTAX_UINT32;
   valid_flag = 1;
 }
 
 // copy constructor
-SnmpUInt32::SnmpUInt32( SnmpUInt32 const &c)
+SnmpUInt32::SnmpUInt32 (SnmpUInt32 const &c)
   : SnmpSyntax (c)
 {
-  smival.value.uNumber=c.smival.value.uNumber;
+  smival.value.uNumber = c.smival.value.uNumber;
   smival.syntax = sNMP_SYNTAX_UINT32;
   valid_flag = 1;
 }
@@ -62,7 +62,7 @@ int SnmpUInt32::valid() const
 // overloaded assignment
 SnmpUInt32& SnmpUInt32::operator=( const unsigned long int i)
 {
-  smival.value.uNumber=i;
+  smival.value.uNumber = i;
   valid_flag = 1;
   return *this;
 }
@@ -95,9 +95,10 @@ SnmpSyntax& SnmpUInt32::operator=( SnmpSyntax &in_val)
 }
 
 // overloaded assignment
-SnmpUInt32& SnmpUInt32::operator=( SnmpUInt32 const &uli)
+SnmpUInt32 &SnmpUInt32::operator= (SnmpUInt32 const &uli)
 {
-  this->smival.value.uNumber = uli.smival.value.uNumber; return *this;
+  this->smival.value.uNumber = uli.smival.value.uNumber;
+  return *this;
 }
 
 // otherwise, behave like an unsigned long int
@@ -113,7 +114,7 @@ SnmpSyntax* SnmpUInt32::clone() const
 }
 
 // ASCII format return
-char const * SnmpUInt32::to_string()
+char const *SnmpUInt32::to_string ()
 {
   ACE_OS::sprintf(output_buffer, "%d", (int) (this->smival.value.uNumber));
   return output_buffer;
@@ -123,7 +124,7 @@ char const * SnmpUInt32::to_string()
 
 SnmpInt32::SnmpInt32 (long const i)
 {
-  smival.value.sNumber=i;
+  smival.value.sNumber = i;
   smival.syntax = sNMP_SYNTAX_INT32;
   valid_flag = 1;
 }
@@ -132,7 +133,7 @@ SnmpInt32::SnmpInt32 (long const i)
 SnmpInt32::SnmpInt32 (SnmpInt32 const &c)
   : SnmpSyntax (c)
 {
-  smival.value.sNumber=c.smival.value.sNumber;
+  smival.value.sNumber = c.smival.value.sNumber;
   smival.syntax = sNMP_SYNTAX_INT32;
   valid_flag = 1;
 }
@@ -155,7 +156,7 @@ int SnmpInt32::valid() const
 }
 
 // overloaded assignment
-SnmpInt32& SnmpInt32::operator=( long const i)
+SnmpInt32 &SnmpInt32::operator= (long const i)
 {
   this->smival.value.sNumber = (unsigned long) i;
   valid_flag = 1;
@@ -163,7 +164,7 @@ SnmpInt32& SnmpInt32::operator=( long const i)
 }
 
 // overloaded assignment
-SnmpInt32& SnmpInt32::operator=( SnmpInt32 const &uli)
+SnmpInt32 &SnmpInt32::operator= (SnmpInt32 const &uli)
 {
   this->smival.value.sNumber = uli.smival.value.sNumber;
   valid_flag = 1;
@@ -211,7 +212,7 @@ SnmpSyntax* SnmpInt32::clone() const
 
 // ASCII format return
 
-char const *SnmpInt32::to_string()
+char const *SnmpInt32::to_string ()
 {
   ACE_OS::sprintf(output_buffer, "%d", (int) (long) this->smival.value.sNumber);
   return output_buffer;

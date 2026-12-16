@@ -46,7 +46,7 @@ public:
                   int iterations,
                   int period_in_usecs);
 
-  int svc() override;
+  int svc () override;
 
   ACE_Sample_History sample_history;
 

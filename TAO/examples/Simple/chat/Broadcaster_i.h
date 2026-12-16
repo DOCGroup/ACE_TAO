@@ -48,7 +48,7 @@ public:
   TAO_ORB_Manager orb_manager_;
 
   /// Broadcasts the text to all registered clients.
-  void broadcast (char const* text);
+  void broadcast (char const *text);
 
   /**
    * @class Receiver_Data

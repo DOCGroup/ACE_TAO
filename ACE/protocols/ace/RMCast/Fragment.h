@@ -16,8 +16,7 @@ namespace ACE_RMCast
     Fragment (Parameters const& params);
 
   public:
-    void
-    send (Message_ptr m) override;
+    void send (Message_ptr m) override;
 
     Parameters const& params_;
 

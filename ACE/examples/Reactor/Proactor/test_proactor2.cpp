@@ -110,13 +110,11 @@ protected:
 
   /// This is called when asynchronous read operation from the socket
   /// complete.
-  void handle_read_stream (ACE_Asynch_Read_Stream::Result const
-                           &result) override;
+  void handle_read_stream (ACE_Asynch_Read_Stream::Result const &result) override;
 
   /// This is called when an asynchronous write to the file
   /// completes.
-  void handle_write_stream (ACE_Asynch_Write_Stream::Result const
-                            &result) override;
+  void handle_write_stream (ACE_Asynch_Write_Stream::Result const &result) override;
 
 private:
   int  initiate_read_stream  ();
@@ -298,8 +296,7 @@ Receiver::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
 }
 
 void
-Receiver::handle_write_stream (ACE_Asynch_Write_Stream::Result const
-                               &result)
+Receiver::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
 {
   ACE_DEBUG ((LM_DEBUG, "handle_write_stream called\n"));
 
@@ -357,12 +354,10 @@ protected:
 // These methods are called by the framework
 
 /// This is called when asynchronous reads from the socket complete
-void handle_read_stream (ACE_Asynch_Read_Stream::Result const
-&result) override;
+void handle_read_stream (ACE_Asynch_Read_Stream::Result const &result) override;
 
 /// This is called when asynchronous writes from the socket complete
-void handle_write_stream (ACE_Asynch_Write_Stream::Result const
-&result) override;
+void handle_write_stream (ACE_Asynch_Write_Stream::Result const &result) override;
 
 private:
 int initiate_read_stream ();
@@ -513,9 +508,7 @@ int Sender::initiate_read_stream ()
   return 0;
 }
 
-
-void Sender::handle_write_stream (ACE_Asynch_Write_Stream::Result const
-                                  &result)
+void Sender::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
 {
   ACE_DEBUG ((LM_DEBUG,
               "handle_write_stream called\n"));

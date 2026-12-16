@@ -95,7 +95,7 @@ TAO_Connector::corbaloc_scan (char const *str, size_t &len)
       len = (slash_pos - str);
     }
   else len = comma_pos - str;
-  return this->make_profile();
+  return this->make_profile ();
 }
 
 int

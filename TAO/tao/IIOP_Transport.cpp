@@ -70,8 +70,8 @@ TAO_IIOP_Transport::send (iovec *iov, int iovcnt,
 
 #if TAO_HAS_SENDFILE == 1
 ssize_t
-TAO_IIOP_Transport::sendfile (TAO_MMAP_Allocator * allocator,
-                              iovec * iov,
+TAO_IIOP_Transport::sendfile (TAO_MMAP_Allocator *allocator,
+                              iovec *iov,
                               int iovcnt,
                               size_t &bytes_transferred,
                               TAO::Transport::Drain_Constraints const & dc)

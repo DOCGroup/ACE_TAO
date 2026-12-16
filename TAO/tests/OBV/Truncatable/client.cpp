@@ -132,7 +132,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Obtain reference to the object
       CORBA::Object_var tmp =
-        orb->string_to_object(ior);
+        orb->string_to_object (ior);
 
       OBV_TruncatableTest::Test_var test =
         OBV_TruncatableTest::Test::_narrow (tmp.in ());
@@ -160,7 +160,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         pretest = fail;
 
         test->op1 ("case1", v1.in (), ov1.out (), desc.inout ());
-
 
         VERIFY (! std::strcmp (desc.in (), "case1: A<-tB, truncate B to A"));
         VERIFY (v1->basic_data () == ov1->basic_data ());
@@ -446,7 +445,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         pretest = fail;
 
         test->op5 (a, "case11", ov1.out (), desc.inout ());
-
 
         VERIFY (! std::strcmp (desc.in (), "case11: A<-tB, unknown truncatable via Any"));
         VERIFY (v1->basic_data () == ov1->basic_data ()

@@ -16,12 +16,12 @@ RtEC_Based_CosEC::~RtEC_Based_CosEC ()
 }
 
 void
-RtEC_Based_CosEC::init_ORB  (int& argc, ACE_TCHAR *argv [])
+RtEC_Based_CosEC::init_ORB (int &argc, ACE_TCHAR *argv [])
 {
   this->orb_ = CORBA::ORB_init (argc, argv);
 
   CORBA::Object_var poa_object  =
-    this->orb_->resolve_initial_references("RootPOA");
+    this->orb_->resolve_initial_references ("RootPOA");
 
   this->poa_ =
     PortableServer::POA::_narrow (poa_object.in ());
@@ -35,7 +35,7 @@ RtEC_Based_CosEC::init_ORB  (int& argc, ACE_TCHAR *argv [])
 int
 RtEC_Based_CosEC::parse_args (int argc, ACE_TCHAR *argv [])
 {
-  ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("t:n:e:o:p:r"));
+  ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("t:n:e:o:p:r"));
   int opt;
 
   while ((opt = get_opt ()) != EOF)
@@ -110,7 +110,7 @@ RtEC_Based_CosEC::startup (int argc, ACE_TCHAR *argv[])
   this->activate ();
 
   // Register ourselves with the naming service.
-  ACE_ASSERT(!CORBA::is_nil (this->naming_.in ()));
+  ACE_ASSERT (!CORBA::is_nil (this->naming_.in ()));
 
   CORBA::Object_var obj =
     this->poa_->servant_to_reference (this);
@@ -212,7 +212,7 @@ RtEC_Based_CosEC::run ()
     {
       this->orb_->run ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "run"), 1);
     }
@@ -241,7 +241,7 @@ RtEC_Based_CosEC::shutdown ()
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   TAO_EC_Default_Factory::init_svcs ();
 
@@ -260,7 +260,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Failed to start CosEventService");
       return 1;

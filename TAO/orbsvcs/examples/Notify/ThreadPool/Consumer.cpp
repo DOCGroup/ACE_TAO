@@ -113,18 +113,18 @@ TAO_Notify_ThreadPool_Consumer::connect ()
 void
 TAO_Notify_ThreadPool_Consumer::disconnect ()
 {
-  this->proxy_supplier_->disconnect_structured_push_supplier();
+  this->proxy_supplier_->disconnect_structured_push_supplier ();
 }
 
 void
-TAO_Notify_ThreadPool_Consumer::offer_change (CosNotification::EventTypeSeq const & /*added*/,
-                               CosNotification::EventTypeSeq const & /*removed*/)
+TAO_Notify_ThreadPool_Consumer::offer_change (CosNotification::EventTypeSeq const& /*added*/,
+                                              CosNotification::EventTypeSeq const& /*removed*/)
 {
   // No-Op.
 }
 
 void
-TAO_Notify_ThreadPool_Consumer::push_structured_event (CosNotification::StructuredEvent const & /*notification*/)
+TAO_Notify_ThreadPool_Consumer::push_structured_event (CosNotification::StructuredEvent const& /*notification*/)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
 
@@ -165,7 +165,7 @@ TAO_Notify_ThreadPool_Consumer::dump_throughput ()
 
   ACE_DEBUG ((LM_DEBUG, "(%P,%t) Consumer %d\n", proxy_supplier_id_));
 
-  ACE_Throughput_Stats::dump_throughput (ACE_TEXT("Total"), gsf,
+  ACE_Throughput_Stats::dump_throughput (ACE_TEXT ("Total"), gsf,
                                          t_last_ - t_first_,
                                          this->max_events_);
 }
@@ -177,7 +177,7 @@ TAO_Notify_ThreadPool_Consumer::deactivate ()
 
   PortableServer::ObjectId_var id (poa->servant_to_id (this));
 
-  poa->deactivate_object (id.in());
+  poa->deactivate_object (id.in ());
 }
 
 void

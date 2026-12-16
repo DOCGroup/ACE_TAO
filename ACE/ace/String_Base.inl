@@ -123,7 +123,7 @@ ACE_String_Base<ACE_CHAR_T>::operator!= (ACE_CHAR_T const *s) const
 }
 
 template <class ACE_CHAR_T> ACE_INLINE typename ACE_String_Base<ACE_CHAR_T>::size_type
-ACE_String_Base<ACE_CHAR_T>::find (ACE_String_Base<ACE_CHAR_T> const&str,
+ACE_String_Base<ACE_CHAR_T>::find (ACE_String_Base<ACE_CHAR_T> const &str,
                              typename ACE_String_Base<ACE_CHAR_T>::size_type pos) const
 {
   ACE_TRACE ("ACE_String_Base<ACE_CHAR_T>::find");

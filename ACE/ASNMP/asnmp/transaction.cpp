@@ -21,38 +21,38 @@ inline void reset_receive_buffer(iovec& io)
   io.iov_len = 0;
 }
 
-transaction::transaction(Pdu const& pdu, UdpTarget const& target,
+transaction::transaction (Pdu const &pdu, UdpTarget const &target,
                          ACE_SOCK_Dgram& io):
                          result_(0),
                          wp_(pdu,target), params_(target), session_(io)
 {
   // last step, convert address (get ride of this once we have merged address
   UdpAddress udp;
-  target.get_address(udp);
+  target.get_address (udp);
   // via string conversion "dotted-quad:port"
   ACE_INET_Addr tmp(udp);
   addr_ = tmp;
   reset_receive_buffer(receive_iovec_);
 }
 
-transaction::~transaction()
+transaction::~transaction ()
 {
-  ACE_Reactor::instance()->remove_handler(this, READ_MASK | DONT_CALL);
-  ACE_Reactor::instance()->cancel_timer(this);
+  ACE_Reactor::instance ()->remove_handler (this, READ_MASK | DONT_CALL);
+  ACE_Reactor::instance ()->cancel_timer (this);
 
   delete [] (char *) receive_iovec_.iov_base;
 }
 
 // implement state machine, send, wait (timeout/results) return
-int transaction::run()
+int transaction::run ()
 {
   int rc, done = 0;
   int retry_counter = 0;
-  ACE_Time_Value to(params_.get_timeout(), 0); // seconds
+  ACE_Time_Value to (params_.get_timeout (), 0); // seconds
   ACE_Reactor *reactor = ACE_Reactor::instance ();
 
   // 1. register io port for read access
-  if (reactor->register_handler(session_.get_handle(), this,
+  if (reactor->register_handler (session_.get_handle (), this,
                                 ACE_Event_Handler::READ_MASK) == -1)
   {
     return SNMP_CLASS_INTERNAL_ERROR;
@@ -87,14 +87,14 @@ int transaction::run()
 }
 
 // implement state machine, send, wait (timeout/results) return
-int transaction::run(transaction_result * r)
+int transaction::run (transaction_result *r)
 {
     result_ = r;
     int rc;
 
     // 1. register io port for read access
     ACE_Reactor * reactor = ACE_Reactor::instance();
-    if (reactor->register_handler(session_.get_handle(),
+    if (reactor->register_handler (session_.get_handle (),
                                   this,
                                   READ_MASK) == -1)
         return SNMP_CLASS_INTERNAL_ERROR;
@@ -132,8 +132,7 @@ int transaction::handle_input (ACE_HANDLE)
   return 0;
 }
 
-int transaction::handle_timeout(ACE_Time_Value const &,
-                                void const *)
+int transaction::handle_timeout (ACE_Time_Value const &, void const *)
 {
     if (this->send() < 0)      // send pkt to agent
       {
@@ -141,19 +140,18 @@ int transaction::handle_timeout(ACE_Time_Value const &,
       }
     else
         if (retry_counter_++ > params_.get_retry())
-            result_->result(this, SNMP_CLASS_TIMEOUT);
+            result_->result (this, SNMP_CLASS_TIMEOUT);
 
     return 0;
 }
 
-
-ACE_INET_Addr const& transaction::get_from_addr() const
+ACE_INET_Addr const &transaction::get_from_addr () const
 {
   return receive_addr_;
 }
 
 /// Decode the received PDU and return its community and source address.
-int transaction::result(Pdu& pdu, char *comm_str, ACE_INET_Addr *from)
+int transaction::result (Pdu &pdu, char *comm_str, ACE_INET_Addr *from)
 {
   // TODO: check to see the sender matches the receiver address..
 
@@ -179,14 +177,13 @@ int transaction::result(Pdu& pdu, char *comm_str, ACE_INET_Addr *from)
  return rc;
 }
 
-transaction::transaction(ACE_SOCK_Dgram& io)
+transaction::transaction (ACE_SOCK_Dgram &io)
 : result_(0), session_(io)
 {
   reset_receive_buffer(receive_iovec_);
 }
 
-
-int transaction::send()
+int transaction::send ()
 {
   iovec io = wp_.get_buffer();
   if (io.iov_len == 0) {

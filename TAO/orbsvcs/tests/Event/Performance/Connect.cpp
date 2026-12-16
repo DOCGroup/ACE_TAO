@@ -7,7 +7,7 @@
 #include "ace/OS_NS_strings.h"
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   EC_Connect driver;
   return driver.run (argc, argv);
@@ -36,7 +36,7 @@ EC_Connect::parse_args (int& argc, ACE_TCHAR* argv[])
 
   while (arg_shifter.is_anything_left ())
     {
-      ACE_TCHAR const *arg = arg_shifter.get_current ();
+      ACE_TCHAR const* arg = arg_shifter.get_current ();
 
       if (ACE_OS::strcmp (arg, ACE_TEXT("-connection_order")) == 0)
         {
@@ -292,14 +292,14 @@ EC_Connect::disconnect_suppliers ()
 
 
 ECC_Consumer::ECC_Consumer (EC_Driver* driver, void* cookie)
-  :  EC_Consumer (driver, cookie)
+  : EC_Consumer (driver, cookie)
 {
 }
 
 void
 ECC_Consumer::connect (
     RtecEventChannelAdmin::ConsumerAdmin_ptr consumer_admin,
-    RtecEventChannelAdmin::ConsumerQOS const& qos,
+    RtecEventChannelAdmin::ConsumerQOS const &qos,
     int shutdown_event_type)
 {
   this->EC_Consumer::connect (consumer_admin,
@@ -308,9 +308,7 @@ ECC_Consumer::connect (
 }
 
 void
-ECC_Consumer::connect (
-    RtecEventChannelAdmin::ConsumerQOS const& qos,
-    int shutdown_event_type)
+ECC_Consumer::connect (RtecEventChannelAdmin::ConsumerQOS const &qos, int shutdown_event_type)
 {
   ACE_hrtime_t start = ACE_OS::gethrtime ();
   this->EC_Consumer::connect (qos,
@@ -328,14 +326,14 @@ ECC_Consumer::dump_results (ACE_TCHAR const* name,
 }
 
 ECC_Supplier::ECC_Supplier (EC_Driver* driver, void* cookie)
-  :  EC_Supplier (driver, cookie)
+  : EC_Supplier (driver, cookie)
 {
 }
 
 void
 ECC_Supplier::connect (
     RtecEventChannelAdmin::SupplierAdmin_ptr supplier_admin,
-    RtecEventChannelAdmin::SupplierQOS const& qos,
+    RtecEventChannelAdmin::SupplierQOS const &qos,
     int shutdown_event_type)
 {
   this->EC_Supplier::connect (supplier_admin,
@@ -344,9 +342,7 @@ ECC_Supplier::connect (
 }
 
 void
-ECC_Supplier::connect (
-    RtecEventChannelAdmin::SupplierQOS const& qos,
-    int shutdown_event_type)
+ECC_Supplier::connect (RtecEventChannelAdmin::SupplierQOS const &qos, int shutdown_event_type)
 {
   ACE_hrtime_t start = ACE_OS::gethrtime ();
   this->EC_Supplier::connect (qos,

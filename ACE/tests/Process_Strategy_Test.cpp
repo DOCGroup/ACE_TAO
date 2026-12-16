@@ -633,7 +633,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   // Note that this implicitly creates the Reactor singleton.
   if (acceptor.open (ACE_sap_any_cast (ACE_INET_Addr const &),
                      ACE_Reactor::instance(),
-                     nullptr,
+           nullptr,
                      nullptr,
                      OPTIONS::instance ()->concurrency_strategy ()) == -1
       || acceptor.acceptor ().get_local_addr (server_addr) == -1)

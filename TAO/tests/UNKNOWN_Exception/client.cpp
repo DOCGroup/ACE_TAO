@@ -38,7 +38,7 @@ parse_args (int argc, ACE_TCHAR **argv)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -69,7 +69,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         {
           test->unknown_exception_in_method ();
         }
-      catch (CORBA::UNKNOWN const&)
+      catch (CORBA::UNKNOWN const &)
         {
           unknown_exception_raised = 1;
 

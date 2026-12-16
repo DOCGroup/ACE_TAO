@@ -74,7 +74,11 @@ AIO_Output_Handler::~AIO_Output_Handler () {
 
 int AIO_Output_Handler::put (ACE_Message_Block *mb,
                              ACE_Time_Value *timeout) {
-  if (can_write_) { start_write (mb); return 0; }
+  if (can_write_)
+    {
+      start_write (mb);
+      return 0;
+    }
   return putq (mb, timeout);
 }
 
@@ -218,8 +222,8 @@ AIO_Input_Handler * AIO_CLD_Acceptor::make_handler () {
 #endif /* !CLD_KEY_FILENAME */
 
 int AIO_CLD_Connector::validate_connection
-  (ACE_Asynch_Connect::Result const& result,
-   ACE_INET_Addr const &remote, ACE_INET_Addr const&) {
+  (ACE_Asynch_Connect::Result const & result,
+   ACE_INET_Addr const &remote, ACE_INET_Addr const &) {
   remote_addr_ = remote;
   if (!result.success ()) {
     ACE_Time_Value delay (retry_delay_);
@@ -272,7 +276,7 @@ int AIO_CLD_Connector::validate_connection
 }
 
 void AIO_CLD_Connector::handle_time_out
-(ACE_Time_Value const&, void const *) {
+(ACE_Time_Value const &, void const *) {
   this->connect (remote_addr_);
 }
 

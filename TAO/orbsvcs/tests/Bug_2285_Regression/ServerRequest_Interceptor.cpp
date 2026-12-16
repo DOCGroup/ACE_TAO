@@ -45,20 +45,19 @@ TAO249_ServerRequest_Interceptor::receive_request (
     IOP::ServiceContext_var sc =
       ri->get_request_service_context (IOP::FT_REQUEST);
 
-    TAO_InputCDR cdr (reinterpret_cast <char const*>
-                     (sc->context_data.get_buffer ()),
-                     sc->context_data.length ());
+      TAO_InputCDR cdr (reinterpret_cast<char const *> (sc->context_data.get_buffer ()),
+                        sc->context_data.length ());
 
     CORBA::Boolean byte_order;
 
-    if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
+      if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
       {
         throw CORBA::BAD_PARAM (CORBA::OMGVMCID | 28, CORBA::COMPLETED_NO);
       }
 
-    cdr.reset_byte_order (static_cast <int> (byte_order));
+      cdr.reset_byte_order (static_cast<int> (byte_order));
 
-    FT::FTRequestServiceContext ftrsc;
+      FT::FTRequestServiceContext ftrsc;
 
     if ((cdr >> ftrsc) == 0)
     {

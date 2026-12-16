@@ -124,7 +124,7 @@ TAO_FlowSpec_Entry::address_str () const
 }
 
 ACE_INLINE
-char const*
+char const *
 TAO_FlowSpec_Entry::format () const
 {
   return this->format_.c_str();

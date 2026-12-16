@@ -32,10 +32,10 @@
 class getapp : public Snmp_Result
 {
 public:
-  getapp(int argc, char **argv); // process command line args
+  getapp (int argc, char **argv); // process command line args
   int valid() const;             // verify transaction can proceed
   int run();                     //  issue transaction
-  static void usage();           // operator help message
+  static void usage ();           // operator help message
 
   void result(Snmp * r, int rc) override;
 
@@ -59,7 +59,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (get.valid())
      return get.run();
   else
-    getapp::usage();
+    getapp::usage ();
   return 1;
 }
 
@@ -76,7 +76,7 @@ getapp::getapp(int argc, char *argv[]): valid_(0)
    }
 
    address_ = argv[argc - 1];
-   if ( !address_.valid()) {
+   if (!address_.valid ()) {
       cout << "ERROR: Invalid IPv4 address or DNS hostname: " \
      << argv[argc] << "\n";
       return;
@@ -99,15 +99,15 @@ getapp::getapp(int argc, char *argv[]): valid_(0)
 
        case 'c':
          community_ = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg());
-         target_.set_read_community(community_);
+         target_.set_read_community (community_);
          break;
 
        case 'r':
-         target_.set_retry(ACE_OS::atoi (get_opt.opt_arg()));
+         target_.set_retry (ACE_OS::atoi (get_opt.opt_arg ()));
          break;
 
        case 't':
-         target_.set_timeout(ACE_OS::atoi (get_opt.opt_arg()));
+         target_.set_timeout (ACE_OS::atoi (get_opt.opt_arg ()));
          break;
 
        default:
@@ -120,14 +120,14 @@ getapp::getapp(int argc, char *argv[]): valid_(0)
       vb.set_oid( req);                    // set the Oid portion of the Vb
     }
   else {
-     vb.set_oid( def_oid);               // set the Oid portion of the Vb
+     vb.set_oid (def_oid); // set the Oid portion of the Vb
   }
   pdu_ += vb;
-  vb.get_oid(oid_); // store for later use
+  vb.get_oid (oid_); // store for later use
   valid_ = 1;
 }
 
-void getapp::usage()
+void getapp::usage ()
 {
   cout << "Usage:\n";
   cout << "get [options] dotted-quad | DNSName[:port]\n";
@@ -137,11 +137,10 @@ void getapp::usage()
   cout << "      -t N  timeout in seconds default is 1 second" << endl;
 }
 
-
-int getapp::run()
+int getapp::run ()
 {
    // Create an ASNMP session.
-   if ( snmp_.valid() != SNMP_CLASS_SUCCESS) {
+   if (snmp_.valid () != SNMP_CLASS_SUCCESS) {
       cout << "\nASNMP:ERROR:Create session failed: "<<
           snmp_.error_string()<< "\n";
       return 1;
@@ -171,7 +170,7 @@ int getapp::run()
         Timeout=" << target_.get_timeout() <<" ms " << "Community=" << \
          community_.to_string() << " ]"<< endl;
 
-   if (snmp_.get( pdu_, target_, this) != SNMP_CLASS_SUCCESS) {
+   if (snmp_.get (pdu_, target_, this) != SNMP_CLASS_SUCCESS) {
     char const *ptr = snmp_.error_string();
     cout << "ASNMP:ERROR: get command failed reason: " << ptr << endl;
    } else {
@@ -180,7 +179,7 @@ int getapp::run()
    return 0;
 }
 
-void getapp::result(Snmp *, int rc)
+void getapp::result (Snmp *, int rc)
 {
     Vb vb;
     if (rc < 0)
@@ -191,15 +190,15 @@ void getapp::result(Snmp *, int rc)
     else
     {
       // check to see if there are any errors
-      if (pdu_.get_error_status())
+      if (pdu_.get_error_status ())
       {
         cout << "ERROR: agent replied as follows\n";
         cout << pdu_.agent_error_reason() << endl;
       }
       else
       {
-        VbIter iter(pdu_);
-        while (iter.next(vb))
+        VbIter iter (pdu_);
+        while (iter.next (vb))
         {
           cout << "\tOid = " << vb.to_string_oid() << "\n";
           cout << "\tValue = " << vb.to_string_value() << "\n";

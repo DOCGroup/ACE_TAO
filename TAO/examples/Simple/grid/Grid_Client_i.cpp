@@ -152,7 +152,7 @@ Grid_Client_i::run (char const *name,
 
       ACE_UNUSED_ARG (ret_val);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception in Grid_Client_i::run:");
       return -1;

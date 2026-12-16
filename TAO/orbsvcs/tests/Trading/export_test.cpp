@@ -154,7 +154,7 @@ int failure = 0;
 
       orb_manager.run ();
     }
-  catch (CORBA::Exception const& e)
+  catch (CORBA::Exception const & e)
     {
       e._tao_print_exception ("Trader export test ERROR!");
       failure = 1;

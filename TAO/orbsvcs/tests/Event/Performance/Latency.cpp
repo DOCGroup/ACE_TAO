@@ -21,7 +21,7 @@ ACE_TCHAR const *ec_ior = ACE_TEXT("file://ec.ior");
 static int parse_args (int argc, ACE_TCHAR *argv[]);
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int priority =
     (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO)
@@ -227,7 +227,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception (argv[0]);
     }
@@ -286,7 +286,7 @@ EC_Latency_Consumer::done ()
 }
 
 void
-EC_Latency_Consumer::push (RtecEventComm::EventSet const& events)
+EC_Latency_Consumer::push (RtecEventComm::EventSet const & events)
 {
   ACE_hrtime_t creation;
   ORBSVCS_Time::TimeT_to_hrtime (creation,
@@ -368,7 +368,7 @@ Task::svc ()
           }
         }
     }
-  catch (CORBA::SystemException const& ex)
+  catch (CORBA::SystemException const & ex)
     {
       ex._tao_print_exception ("Task::svc");
     }

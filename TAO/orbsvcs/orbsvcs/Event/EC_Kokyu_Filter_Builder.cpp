@@ -12,7 +12,7 @@
 #include "orbsvcs/Event/EC_Kokyu_Filter_Builder.inl"
 #endif /* __ACE_INLINE__ */
 
-char const* designator (long dsgn)
+char const *designator (long dsgn)
 {
   switch(dsgn)
     {
@@ -178,7 +178,7 @@ TAO_EC_Kokyu_Filter_Builder::recursive_build (
     RtecScheduler::Scheduler_ptr scheduler,
     RtecScheduler::handle_t parent_info) const
 {
-  RtecEventComm::Event const& e = qos.dependencies[pos].event;
+  RtecEventComm::Event const &e = qos.dependencies[pos].event;
 
 #ifdef EC_KOKYU_LOGGING
   ORBSVCS_DEBUG ((LM_DEBUG, "Filter_Builder::In recursive build\n"));
@@ -380,7 +380,7 @@ TAO_EC_Kokyu_Filter_Builder:: recursive_name (
     RtecScheduler::Scheduler_ptr scheduler,
     ACE_CString& name) const
 {
-  RtecEventComm::Event const& e = qos.dependencies[pos].event;
+  RtecEventComm::Event const &e = qos.dependencies[pos].event;
 
   if (e.header.type == ACE_ES_CONJUNCTION_DESIGNATOR)
     {
@@ -469,7 +469,7 @@ TAO_EC_Kokyu_Filter_Builder::
   CORBA::ULong i;
   for (i = pos; i != l; ++i)
     {
-      RtecEventComm::Event const& e = qos.dependencies[i].event;
+      RtecEventComm::Event const &e = qos.dependencies[i].event;
       if (e.header.type == ACE_ES_CONJUNCTION_DESIGNATOR
           || e.header.type == ACE_ES_DISJUNCTION_DESIGNATOR)
       {

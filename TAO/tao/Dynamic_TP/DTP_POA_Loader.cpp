@@ -160,8 +160,7 @@ TAO_DTP_POA_Loader::load_poa_map (ACE_TCHAR *map,
 }
 
 void
-TAO_DTP_POA_Loader::report_option_value_error (ACE_TCHAR const* name,
-                                               ACE_TCHAR const* value)
+TAO_DTP_POA_Loader::report_option_value_error (ACE_TCHAR const *name, ACE_TCHAR const *value)
 {
   if (TAO_debug_level > 0)
     {

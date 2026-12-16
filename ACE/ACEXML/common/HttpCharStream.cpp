@@ -59,23 +59,26 @@ ACEXML_HttpCharStream::open (ACEXML_Char const *url)
   }
 
   int result = this->send_request();
-  if (result == -1) {
-    this->close();
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "send_request"), -1);
-  }
+  if (result == -1)
+    {
+      this->close();
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "send_request"), -1);
+    }
 
   size_t len = 0;
   result = this->get_url(len);
-  if (result == -1) {
-    this->close();
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "get_url"), -1);
-  }
-  if (result != 200) {
-    this->close();
-    ACE_ERROR_RETURN ((LM_ERROR, "Server returned status %d : %s\n",
-                       result,
-                       "Refer HTTP/1.0 error code for details"), -1);
-  }
+  if (result == -1)
+    {
+      this->close();
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "get_url"), -1);
+    }
+  if (result != 200)
+    {
+      this->close();
+      ACE_ERROR_RETURN ((LM_ERROR, "Server returned status %d : %s\n",
+                         result,
+                         "Refer HTTP/1.0 error code for details"), -1);
+    }
 
   this->size_ = static_cast<ACE_OFF_T> (len);
   return this->determine_encoding();
@@ -399,13 +402,13 @@ ACEXML_HttpCharStream::rewind ()
   this->determine_encoding();
 }
 
-ACEXML_Char const*
+ACEXML_Char const *
 ACEXML_HttpCharStream::getEncoding ()
 {
   return this->encoding_;
 }
 
-ACEXML_Char const*
+ACEXML_Char const *
 ACEXML_HttpCharStream::getSystemId ()
 {
   return this->url_;
@@ -420,7 +423,7 @@ ACEXML_HttpCharStream::read (ACEXML_Char *str,
     return -1;
   }
   len = len * sizeof (ACEXML_Char);
-  char const* temp = this->stream_->recv (len);
+  char const *temp = this->stream_->recv (len);
   if (temp == nullptr)
     return -1;
   ACE_OS::strncpy (str, ACE_TEXT_CHAR_TO_TCHAR (temp), len);

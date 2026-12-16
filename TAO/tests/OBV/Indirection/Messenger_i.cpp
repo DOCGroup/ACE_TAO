@@ -23,12 +23,10 @@ char * Messenger_i::receive_boxedvalue (::demo::value::idl::boxedValue * b)
   else
     os << "boxed values: " << b->b1 ()->_value() << ", " << b->b2 ()->_value();
 
-  return CORBA::string_dup (os.str().c_str());
+  return CORBA::string_dup (os.str ().c_str ());
 }
 
-char * Messenger_i::receive_long (
-                                  ::demo::value::idl::boxedLong * p1,
-                                  ::demo::value::idl::boxedLong * p2)
+char * Messenger_i::receive_long (::demo::value::idl::boxedLong *p1, ::demo::value::idl::boxedLong *p2)
 {
   std::ostringstream os;
   if (p1 == nullptr || p2 == nullptr)
@@ -44,12 +42,10 @@ char * Messenger_i::receive_long (
       os << "two longs: " << p1->_value () << ", " << p2->_value ();
     }
 
-  return CORBA::string_dup (os.str().c_str());
+  return CORBA::string_dup (os.str ().c_str ());
 }
 
-char * Messenger_i::receive_string (
-                                    ::demo::value::idl::boxedString * s1,
-                                    ::demo::value::idl::boxedString * s2)
+char * Messenger_i::receive_string (::demo::value::idl::boxedString *s1, ::demo::value::idl::boxedString *s2)
 {
   std::ostringstream os;
   if (s1 == nullptr || s2 == nullptr)
@@ -65,10 +61,10 @@ char * Messenger_i::receive_string (
       os << "two strings: " << s1->_value () << ", " << s2->_value ();
     }
 
-  return CORBA::string_dup (os.str().c_str());
+  return CORBA::string_dup (os.str ().c_str ());
 }
 
-char * Messenger_i::receive_list (::demo::value::idl::Node * node)
+char * Messenger_i::receive_list (::demo::value::idl::Node *node)
 {
   std::ostringstream os;
   typedef ACE_Vector< ::demo::value::idl::Node *> NodeVector;
@@ -83,7 +79,7 @@ char * Messenger_i::receive_list (::demo::value::idl::Node * node)
     {
       if (l[i] == x)
         break;
-    }
+      }
 
     if (l[i] == x)
       break;
@@ -102,7 +98,7 @@ char * Messenger_i::receive_list (::demo::value::idl::Node * node)
     if (l[i]->next () != 0)
       os << " ";
   }
-  return CORBA::string_dup (os.str().c_str());
+  return CORBA::string_dup (os.str ().c_str ());
 }
 
 char *
@@ -113,11 +109,11 @@ Messenger_i::receive_truncatable (::demo::value::idl::TValue *& v)
 
   std::ostringstream os;
   os << "truncatable basic_data " << v->basic_data () << " data " << v->data ();
-  return CORBA::string_dup (os.str().c_str());
+  return CORBA::string_dup (os.str ().c_str ());
 }
 
 char *
-Messenger_i::receive_sequence (::demo::value::idl::ConfigValues const & v)
+Messenger_i::receive_sequence (::demo::value::idl::ConfigValues const &v)
 {
   std::ostringstream os;
   os << "valuetype sequence: " << std::endl;
@@ -130,6 +126,6 @@ Messenger_i::receive_sequence (::demo::value::idl::ConfigValues const & v)
     os << " - " << str << std::endl;
   }
   os << std::endl;
-  return CORBA::string_dup (os.str().c_str());
+  return CORBA::string_dup (os.str ().c_str ());
 }
 

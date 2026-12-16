@@ -16,9 +16,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
         n = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
-      case 'k':
-        ior = get_opts.opt_arg ();
-        break;
+        case 'k':
+          ior = get_opts.opt_arg ();
+          break;
 
       case '?':
       default:

@@ -15,8 +15,7 @@ namespace ACE_RMCast
     Simulator ();
 
   public:
-    void
-    send (Message_ptr m) override;
+    void send (Message_ptr m) override;
 
   private:
     Message_ptr hold_;

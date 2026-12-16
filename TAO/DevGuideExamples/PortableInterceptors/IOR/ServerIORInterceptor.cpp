@@ -24,8 +24,7 @@ ServerIORInterceptor::establish_components (
   IOP::TaggedComponent myTag;
 
   myTag.tag = tagID;
-  CORBA::ULong const len =
-    static_cast<CORBA::ULong> (std::strlen (permission));
+  CORBA::ULong const len = static_cast<CORBA::ULong> (std::strlen (permission));
   myTag.component_data.length (len + 1);
 
   CORBA::Octet *buf = myTag.component_data.get_buffer();
@@ -46,7 +45,7 @@ ServerIORInterceptor::components_established (
 
 void
 ServerIORInterceptor::adapter_manager_state_changed (
-                             char const* /*id*/,
+                             char const * /*id*/,
                              PortableInterceptor::AdapterState /*state*/)
 {
 }

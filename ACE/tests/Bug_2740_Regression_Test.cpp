@@ -24,7 +24,7 @@
 #include "ace/OS_NS_string.h"
 #include <memory>
 
-ACE_Time_Value const MAX_CLIENT_TIMEOUT(30);  // 30 secs
+ACE_Time_Value const MAX_CLIENT_TIMEOUT (30);  // 30 secs
 
 // The number of clients we'll run. When the ClientsLeft gets back to 0 (it's
 // decremented when a ClientSvcHandler is deleted) the event loop can stop.
@@ -185,7 +185,7 @@ ClientSvcHandler::handle_input (ACE_HANDLE handle)
 }
 
 int
-ClientSvcHandler::handle_timeout (ACE_Time_Value const &, void const*)
+ClientSvcHandler::handle_timeout (ACE_Time_Value const &, void const *)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("%t: client h %H: timeout\n"),
@@ -338,8 +338,7 @@ int run_main(int, ACE_TCHAR *[])
   ACE_Reactor reactor (std::addressof (dp_reactor));
 
   // Bind acceptor to any port and then find out what the port was.
-  ACE_Acceptor<ServerSvcHandler, ACE_SOCK_Acceptor> acceptor (std::addressof (reactor),
-                                                              ACE_NONBLOCK);
+  ACE_Acceptor<ServerSvcHandler, ACE_SOCK_Acceptor> acceptor (std::addressof (reactor), ACE_NONBLOCK);
   ACE_SOCK_Acceptor::PEER_ADDR server_addr;
   if (acceptor.open (ACE_sap_any_cast (ACE_INET_Addr const &), std::addressof (reactor)) == -1
       || acceptor.acceptor ().get_local_addr (server_addr) == -1)
@@ -358,8 +357,7 @@ int run_main(int, ACE_TCHAR *[])
                                             event_loop,
                                             std::addressof (reactor));
 
-  ACE_Connector<ClientSvcHandler, ACE_SOCK_CONNECTOR> connector (std::addressof (reactor),
-                                                                 ACE_NONBLOCK);
+  ACE_Connector<ClientSvcHandler, ACE_SOCK_CONNECTOR> connector (std::addressof (reactor), ACE_NONBLOCK);
   // Spin up clients to connect and iterate
   long i;
   for (i = 0; i < NrClients; ++i)

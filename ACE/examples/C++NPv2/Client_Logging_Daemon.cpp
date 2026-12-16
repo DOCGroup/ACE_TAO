@@ -371,7 +371,10 @@ int Client_Logging_Daemon::init (int argc, ACE_TCHAR *argv[]) {
       return -1;
     }
   else if (connector_.connect (&handler_, sld_addr) == -1)
-  { acceptor_.handle_close (); return -1; }
+    {
+      acceptor_.handle_close ();
+      return -1;
+    }
   return 0;
 }
 

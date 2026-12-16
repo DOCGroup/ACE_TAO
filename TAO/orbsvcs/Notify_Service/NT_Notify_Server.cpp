@@ -149,8 +149,8 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
         break;
       case 'd':
           //opt_debug = 1;
-        break;
-      default:
+          break;
+        default:
           // -c and -i can also be given without a value - if so, it defaults
           // to defined value.
         ACE_TCHAR const *lastarg = get_opt.argv ()[get_opt.opt_ind () - 1];

@@ -57,7 +57,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -99,7 +99,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           for (int i = 0; i != niterations; ++i)
             {
               CORBA::Long const tv = i + 100;
-              server->test_val(tv);
+              server->test_val (tv);
               CORBA::Long const rtv = server->test_val ();
 
               if (TAO_debug_level > 0)
@@ -117,7 +117,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                }
 
              the_in_structure.i = i;
-             CORBA::String_var name = CORBA::string_dup ("the name");
+              CORBA::String_var name = CORBA::string_dup ("the name");
 
              Structure_var the_out_structure;
 
@@ -155,7 +155,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           server->shutdown ();
         }
     }
-  catch (test_exception const& ex)
+  catch (test_exception const &ex)
     {
       if (test_user_exception == 1)
         ACE_DEBUG ((LM_DEBUG,
@@ -174,7 +174,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       return test_user_exception == 1 ? 0 : 1;
     }
-  catch (CORBA::NO_PERMISSION const& ex)
+  catch (CORBA::NO_PERMISSION const &ex)
     {
       if (test_system_exception == 1)
         ACE_DEBUG ((LM_DEBUG,
@@ -185,7 +185,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       return test_system_exception == 1 ? 0 : 1;
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client: exception caught - ");
       return 1;

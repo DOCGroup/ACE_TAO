@@ -56,7 +56,7 @@ public:
       {
         holder->raise_exception ();
       }
-    catch (CORBA::SystemException const& ex)
+    catch (CORBA::SystemException const &ex)
       {
         ex._tao_print_exception ("Reply_Handler::method_excep: ");
       }
@@ -74,7 +74,7 @@ public:
       {
         holder->raise_exception ();
       }
-    catch (CORBA::SystemException const& ex)
+    catch (CORBA::SystemException const &ex)
       {
         ex._tao_print_exception ("Reply_Handler::shutdown_excep: ");
       }
@@ -315,7 +315,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // queues before main() ends.
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;

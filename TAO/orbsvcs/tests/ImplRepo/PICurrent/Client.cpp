@@ -58,7 +58,7 @@ public:
                         ACE_TEXT("message <%d> to server\n"),
                         try_count));
           }
-        catch (CORBA::Exception const& ex)
+        catch (CORBA::Exception const & ex)
           {
             ACE_DEBUG ((LM_INFO,
                         ACE_TEXT("(%P|%t) ignoring %C\n"),
@@ -147,13 +147,11 @@ class ORB_Initializer : public virtual PortableInterceptor::ORBInitializer,
                         public virtual ::CORBA::LocalObject
 {
 public:
-  void
-  pre_init (PortableInterceptor::ORBInitInfo_ptr) override
+  void pre_init (PortableInterceptor::ORBInitInfo_ptr) override
   {
   }
 
-  void
-  post_init (PortableInterceptor::ORBInitInfo_ptr info) override
+  void post_init (PortableInterceptor::ORBInitInfo_ptr info) override
   {
     slot_id = info->allocate_slot_id ();
     ACE_DEBUG ((LM_DEBUG, "Allocated slot with id %d.\n", slot_id));
@@ -226,7 +224,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch(CORBA::Exception const& ex) {
+  catch(CORBA::Exception const & ex) {
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("Client main() Caught CORBA::Exception: %C\n"),
                 ex._name ()));

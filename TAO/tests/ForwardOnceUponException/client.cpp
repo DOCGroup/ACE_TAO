@@ -16,7 +16,7 @@ int expect_num_ex = 1;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("xk:e:i:n:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("xk:e:i:n:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -57,7 +57,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
   if (ACE_OS::strncmp (ior,
                        corbaloc_prefix,
-                       ACE_OS::strlen(corbaloc_prefix)) != 0)
+                       ACE_OS::strlen (corbaloc_prefix)) != 0)
     return 1;
 
   // Indicates successful parsing of the command line
@@ -95,7 +95,7 @@ private:
 };
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -159,7 +159,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t)client: test passed.\n"));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught in main:");
       return 1;
@@ -215,7 +215,7 @@ Worker::svc ()
               received_ex_kind_ |= TAO::FOE_OBJECT_NOT_EXIST;
             }
           }
-        catch (CORBA::COMM_FAILURE const &)
+          catch (CORBA::COMM_FAILURE const &)
           {
             //ACE_DEBUG ((LM_DEBUG, "(%P|%t)received COMM_FAILURE \n"));
             if (!this->done_)
@@ -224,7 +224,7 @@ Worker::svc ()
               received_ex_kind_ |= TAO::FOE_COMM_FAILURE;
             }
           }
-        catch (CORBA::TRANSIENT const &)
+          catch (CORBA::TRANSIENT const &)
           {
             //ACE_DEBUG ((LM_DEBUG, "(%P|%t)received TRANSIENT \n"));
             if (!this->done_)
@@ -233,7 +233,7 @@ Worker::svc ()
               received_ex_kind_ |= TAO::FOE_TRANSIENT;
             }
           }
-        catch (CORBA::INV_OBJREF const &)
+          catch (CORBA::INV_OBJREF const &)
           {
             //ACE_DEBUG ((LM_DEBUG, "(%P|%t)received INV_OBJREF \n"));
             if (!this->done_)
@@ -242,9 +242,9 @@ Worker::svc ()
               received_ex_kind_ |= TAO::FOE_INV_OBJREF;
             }
           }
-       }
+        }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Unexpected exception caught");

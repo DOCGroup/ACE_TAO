@@ -6,7 +6,7 @@ ACE_Log_Category::id() const
   return id_;
 }
 
-ACE_INLINE char const*
+ACE_INLINE char const *
 ACE_Log_Category::name () const
 {
   return name_;
@@ -18,7 +18,7 @@ ACE_Log_Category_TSS::id() const
   return category_->id_;
 }
 
-ACE_INLINE char const*
+ACE_INLINE char const *
 ACE_Log_Category_TSS::name () const
 {
   return category_->name_;

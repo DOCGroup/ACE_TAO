@@ -22,8 +22,7 @@
 using MT_Stream = ACE_Stream<ACE_MT_SYNCH>;
 using MT_Module = ACE_Module<ACE_MT_SYNCH>;
 
-static void
-end_event_loop_handler (int, siginfo_t *, ucontext_t *)
+static void end_event_loop_handler (int, siginfo_t *, ucontext_t *)
 {
   ACE_Reactor::end_event_loop ();
 }
@@ -58,7 +57,7 @@ Quit_Handler::handle_input (ACE_HANDLE)
   ACE_DEBUG ((LM_INFO, " (%t) closing down the test\n"));
   options.print_results ();
 
-  ACE_Reactor::end_event_loop();
+  ACE_Reactor::end_event_loop ();
   return 0;
 }
 
@@ -118,10 +117,10 @@ consumer (void *)
         }
     }
 
-    ACE_OS::time (&currsec);
-    par2 = currsec;
+  ACE_OS::time (&currsec);
+  par2 = currsec;
 
-    secs = par2 - par1;
+  secs = par2 - par1;
 
     if (secs <= 0)
     {

@@ -48,8 +48,7 @@ public:
   Adapter_Activator (PortableServer::POAManager_ptr poa_manager,
                      CORBA::ORB_ptr orb);
 
-  CORBA::Boolean unknown_adapter (PortableServer::POA_ptr parent,
-                                  char const *name) override;
+  CORBA::Boolean unknown_adapter (PortableServer::POA_ptr parent, char const *name) override;
 
   CORBA::PolicyList first_poa_policies_;
   CORBA::PolicyList second_poa_policies_;
@@ -364,7 +363,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

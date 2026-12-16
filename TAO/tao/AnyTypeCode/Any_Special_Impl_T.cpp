@@ -18,8 +18,7 @@ TAO::Any_Special_Impl_T<T, from_T, to_T>::Any_Special_Impl_T (
     _tao_destructor destructor,
     CORBA::TypeCode_ptr tc,
     T * const val,
-    CORBA::ULong bound
-  )
+    CORBA::ULong bound)
   : Any_Impl (destructor,
               tc),
     value_ (val),
@@ -33,8 +32,7 @@ TAO::Any_Special_Impl_T<T, from_T, to_T>::insert (CORBA::Any & any,
                                                   _tao_destructor destructor,
                                                   CORBA::TypeCode_ptr tc,
                                                   T * const value,
-                                                  CORBA::ULong bound
-  )
+                                                  CORBA::ULong bound)
 {
   CORBA::TypeCode_var bounded_tc;
 
@@ -154,7 +152,7 @@ TAO::Any_Special_Impl_T<T, from_T, to_T>::extract (CORBA::Any const & any,
       // Duplicated by Any_Impl base class constructor.
       ::CORBA::release (tc);
     }
-  catch (::CORBA::Exception const&)
+  catch (::CORBA::Exception const &)
     {
     }
 

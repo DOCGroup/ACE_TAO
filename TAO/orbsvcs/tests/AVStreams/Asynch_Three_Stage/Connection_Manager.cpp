@@ -10,7 +10,7 @@ Connection_Manager::~Connection_Manager ()
 }
 
 void
-Connection_Manager::load_ep_addr (char const* file_name)
+Connection_Manager::load_ep_addr (char const *file_name)
 {
   FILE* addr_file = ACE_OS::fopen (file_name, "r");
 
@@ -177,7 +177,7 @@ Connection_Manager::bind_to_receivers (ACE_CString const &sender_name,
       this->receiver_context_ =
         this->sender_context_->bind_new_context (name);
     }
-  catch (CosNaming::NamingContext::AlreadyBound const&)
+  catch (CosNaming::NamingContext::AlreadyBound const &)
     {
       //
       // The sender context already exists, probably created by the
@@ -412,7 +412,7 @@ Connection_Manager::bind_to_sender (ACE_CString const &sender_name,
       this->receiver_context_ =
         CosNaming::NamingContext::_narrow (object.in ());
     }
-  catch (CosNaming::NamingContext::NotFound const&)
+  catch (CosNaming::NamingContext::NotFound const &)
     {
       name [0].id =
         CORBA::string_dup (this->sender_name_.c_str ());
@@ -458,7 +458,7 @@ Connection_Manager::bind_to_sender (ACE_CString const &sender_name,
           this->sender_ =
             AVStreams::MMDevice::_narrow (object.in ());
         }
-      catch (CosNaming::NamingContext::NotFound const&)
+      catch (CosNaming::NamingContext::NotFound const &)
         {
           // No problem if the sender was not there.
         }

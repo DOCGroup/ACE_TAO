@@ -52,7 +52,7 @@ private:
 int
 parse_args (int argc, ACE_TCHAR * argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("xk:s:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("xk:s:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -191,7 +191,7 @@ Worker::svc ()
     {
       this->orb_->run ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
     }
   return 0;

@@ -13,12 +13,12 @@
 //#include <iostream.h>
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
       // Check arguments
-      if  (argc != 2)
+      if (argc != 2)
         {
           cerr << "Usage: client IOR_string" << endl;
           throw 0;
@@ -29,7 +29,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Destringify argv[1]
       CORBA::Object_var obj = orb->string_to_object (argv[1]);
-      if  (CORBA::is_nil (obj.in ()))
+      if (CORBA::is_nil (obj.in ()))
         {
           cerr << "Nil Time reference" << endl;
           throw 0;
@@ -38,7 +38,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Narrow
       Time_var tm = Time::_narrow (obj.in ());
 
-      if  (CORBA::is_nil (tm.in ()))
+      if (CORBA::is_nil (tm.in ()))
         {
           cerr << "Argument is not a Time reference" << endl;
           throw 0;
@@ -57,13 +57,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
            << setw (2) << setfill ('0') << tod.minute << ":"
            << setw (2) << setfill ('0') << tod.second << endl;
     }
-  catch  (CORBA::Exception const &x)
+  catch (CORBA::Exception const& x)
     {
       x._tao_print_exception ("Who is the culprit\n");
       cerr << "Uncaught CORBA exception" << endl;
       return 1;
     }
-  catch  (...)
+  catch (...)
     {
       return 1;
     }

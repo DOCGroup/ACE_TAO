@@ -7,7 +7,7 @@ ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 int
 parse_args (int argc, ACE_TCHAR * argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -86,23 +86,23 @@ public:
         if (CORBA::is_nil (obj.in ()))
           {
             ACE_ERROR_RETURN ((LM_DEBUG,
-                                               "Nil Test::Hello reference <%s>\n",
-                                               ior),
-                                              1);
+                               "Nil Test::Hello reference <%s>\n",
+                               ior),
+                              1);
           }
         ACE_DEBUG ((LM_DEBUG, "RepositoryID: %s\n", obj->_interface_repository_id()));
         client = IF_EXE_M_R::IF_ExeCtrlData::_narrow (obj.in ());
         if (CORBA::is_nil (client.in ()))
           {
             ACE_ERROR_RETURN ((LM_DEBUG,
-                                         "Reference is not of type IF_EXE_M_R::IF_ExeCtrlData\n"),
-                                        1);
+                               "Reference is not of type IF_EXE_M_R::IF_ExeCtrlData\n"),
+                              1);
           }
         client->foo (ts);
         if (shutdown)
-          {
-            client->shutdown ();
-          }
+        {
+          client->shutdown ();
+        }
       }
     catch (CORBA::Exception const &ex)
       {

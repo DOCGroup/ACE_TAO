@@ -87,7 +87,7 @@ initialize (TEST_MALLOC *allocator)
   lt->array_[4] = 1004;
   lt->bpl_ = lt->array_;
 
-  data1->long_test_= lt;
+  data1->long_test_ = lt;
 
   ACE_ASSERT (*lt->bpl_ == 1000);
   ACE_ASSERT (lt->bpl_[3] == 1003);
@@ -104,7 +104,7 @@ initialize (TEST_MALLOC *allocator)
   lt->array_[4] = 2004;
   lt->bpl_ = lt->array_;
 
-  data2->long_test_= lt;
+  data2->long_test_ = lt;
 
   ACE_ASSERT (*lt->bpl_ == 2000);
   ACE_ASSERT (lt->bpl_[4] == 2004);

@@ -60,7 +60,7 @@ parse_args (int argc, ACE_TCHAR **argv)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   ACE_HANDLE handle = ACE_OS::open ("big.txt",
                                     O_RDWR | O_CREAT,
@@ -174,9 +174,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       root_poa->destroy(1, 1);
 
-      orb->destroy();
+      orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("EXCEPTION CAUGHT");
       return -1;
@@ -199,7 +199,7 @@ Worker::svc ()
       ACE_Time_Value tv (75, 0);
       this->orb_->run (tv);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Worker::svc");
       return -1;

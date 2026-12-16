@@ -61,8 +61,7 @@ Sender_Callback::handle_destroy ()
 }
 
 int
-Sender_StreamEndPoint::get_callback (char const * flowname,
-                                     TAO_AV_Callback *&callback)
+Sender_StreamEndPoint::get_callback (char const *flowname, TAO_AV_Callback *&callback)
 {
   //SENDER::instance ()->add_stream ();
 
@@ -155,7 +154,7 @@ Sender::shut_down ()
       SENDER::instance ()->connection_manager ().unbind_sender (this->sender_name_,
                                                                 mmdevice.in ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Sender::shut_down Failed\n");
     }
@@ -399,7 +398,7 @@ Sender::pace_data ()
         } /// end while
 
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Sender::pace_data Failed\n");
       return -1;
@@ -450,7 +449,7 @@ ACE_TMAIN (int argc,
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Sender Failed\n");
       return -1;

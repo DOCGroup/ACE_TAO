@@ -80,7 +80,7 @@ TAO_Offer_Exporter::export_to (CosTrading::Register_ptr reg)
             }
         }
     }
-  catch (CORBA::Exception const& e)
+  catch (CORBA::Exception const &e)
     {
       e._tao_print_exception ("TAO_Offer_Exporter::export_to");
       throw;
@@ -142,7 +142,7 @@ TAO_Offer_Exporter::export_offers_to_all ()
 
           this->export_to (link_info->target_reg.in ());
         }
-      catch (CORBA::Exception const& e)
+      catch (CORBA::Exception const &e)
         {
           e._tao_print_exception ("TAO_Offer_Exporter::export_offers_to_all");
           throw;
@@ -170,7 +170,7 @@ TAO_Offer_Exporter::withdraw_offers ()
             }
         }
     }
-  catch (CORBA::Exception const& e)
+  catch (CORBA::Exception const &e)
     {
       e._tao_print_exception ("TAO_Offer_Exporter::withdraw_offers");
       throw;
@@ -209,7 +209,7 @@ TAO_Offer_Exporter::describe_offers ()
             }
         }
     }
-  catch (CORBA::Exception const& e)
+  catch (CORBA::Exception const &e)
     {
       e._tao_print_exception ("TAO_Offer_Exporter::describe_offers");
       throw;
@@ -247,7 +247,7 @@ TAO_Offer_Exporter::modify_offers ()
             }
         }
     }
-  catch (CORBA::Exception const& e)
+  catch (CORBA::Exception const &e)
     {
       e._tao_print_exception ("TAO_Offer_Exporter::modify_offers");
       throw;
@@ -280,7 +280,7 @@ withdraw_offers_using_constraints ()
         withdraw_using_constraint (TT_Info::INTERFACE_NAMES[TT_Info::FILESYSTEM],
                                    constraint);
     }
-  catch (CORBA::Exception const& e)
+  catch (CORBA::Exception const &e)
     {
       e._tao_print_exception ("TAO_Offer_Exporter::withdraw_offers_using_constraints");
       throw;
@@ -305,7 +305,7 @@ TAO_Offer_Exporter::grab_offerids ()
 
       // We might already have seq results but may have to process additional
       // iterator result fragments.
-      if (!CORBA::is_nil (offer_id_iter.in()))
+      if (!CORBA::is_nil (offer_id_iter.in ()))
         {
           CosTrading::OfferIdSeq_var offer_id_seq_remaining;
           CORBA::Boolean any_left = 0;
@@ -338,7 +338,7 @@ TAO_Offer_Exporter::grab_offerids ()
             ACE_DEBUG ((LM_DEBUG, "Offer Id: %C\n", offer_id_seq_result[i].in()));
         }
     }
-  catch (CORBA::Exception const& e)
+  catch (CORBA::Exception const &e)
     {
       e._tao_print_exception ("TAO_Offer_Exporter::grab_offerids");
       throw;

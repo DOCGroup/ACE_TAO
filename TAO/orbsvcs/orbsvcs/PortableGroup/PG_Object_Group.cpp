@@ -23,7 +23,7 @@ TAO::PG_Object_Group::MemberInfo::MemberInfo (
     CORBA::Object_ptr member,
     PortableGroup::Location const & location)
   : member_ (CORBA::Object::_duplicate (member))
-  , factory_(PortableGroup::GenericFactory::_nil ())
+  , factory_ (PortableGroup::GenericFactory::_nil ())
   , location_ (location)
   , is_primary_ (0)
 {
@@ -44,7 +44,7 @@ TAO::PG_Object_Group::MemberInfo::MemberInfo (
 
 TAO::PG_Object_Group::MemberInfo::~MemberInfo ()
 {
-  if( ! CORBA::is_nil (this->factory_.in()))
+  if (!CORBA::is_nil (this->factory_.in ()))
     {
       this->factory_->delete_object (this->factory_id_);
     }
@@ -119,16 +119,16 @@ TAO::PG_Object_Group::~PG_Object_Group ()
 /////////////////////
 // q&d debug function
 static void
-dump_ior (char const * base,
-          char const * ext,
+dump_ior (char const *base,
+          char const *ext,
           unsigned long version,
-          char const * iogr)
+          char const *iogr)
 {
   char filename[1000];
   ACE_OS::sprintf(filename, "%s_%lu.%s", base, version, ext );
 
   FILE * iorfile = ACE_OS::fopen(filename, "w");
-  ACE_OS::fwrite (iogr, 1, std::strlen(iogr), iorfile);
+  ACE_OS::fwrite (iogr, 1, std::strlen (iogr), iorfile);
   ACE_OS::fclose (iorfile);
 }
 #endif  // may want this again someday
@@ -233,7 +233,7 @@ TAO::PG_Object_Group::add_member (PortableGroup::Location const & the_location,
 
   // Verify that the member is not using V1.0 profiles
   // since IIOP V1.0 does not support tagged components
-  TAO_MProfile const &member_profiles =
+  TAO_MProfile const & member_profiles =
     member->_stubobj ()->base_profiles ();
   CORBA::ULong member_profile_count =
     member_profiles.profile_count ();
@@ -265,11 +265,11 @@ TAO::PG_Object_Group::add_member (PortableGroup::Location const & the_location,
     new_reference =
       this->add_member_to_iogr (member);
   }
-  catch (TAO_IOP::Duplicate const&)
+  catch (TAO_IOP::Duplicate const &)
     {
       throw PortableGroup::MemberAlreadyPresent ();
     }
-  catch (TAO_IOP::Invalid_IOR const&)
+  catch (TAO_IOP::Invalid_IOR const &)
     {
       throw PortableGroup::ObjectNotAdded ();
     }
@@ -564,7 +564,7 @@ TAO::PG_Object_Group::distribute_iogr ()
                                             this->tagged_component_.object_group_ref_version,
                                             info->is_primary_);
             }
-          catch (CORBA::Exception const&)
+          catch (CORBA::Exception const &)
             {
               // we expect an exception
               // tao_update_object_group is not a real method
@@ -825,7 +825,7 @@ TAO::PG_Object_Group::create_members (size_t count)
                     new_reference; // note var-to-var assignment does
                                    // a duplicate
                 }
-              catch (CORBA::Exception const&)
+              catch (CORBA::Exception const &)
                 {
                   // log, but otherwise ignore the errorf
                   if (TAO_debug_level > 0)
@@ -899,7 +899,7 @@ TAO::PG_Object_Group::distribute (int value)
 }
 
 void
-TAO::PG_Object_Group::set_name (char const* group_name)
+TAO::PG_Object_Group::set_name (char const * group_name)
 {
   if (group_name_ != nullptr)
     CORBA::string_free (group_name_);
@@ -907,7 +907,7 @@ TAO::PG_Object_Group::set_name (char const* group_name)
   group_name_ = CORBA::string_dup (group_name);
 }
 
-char const*
+char const *
 TAO::PG_Object_Group::get_name ()
 {
   return group_name_;

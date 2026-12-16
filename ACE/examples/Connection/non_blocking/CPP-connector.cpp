@@ -35,14 +35,14 @@ Peer_Handler<PEER_STREAM>::open (void *)
 #if defined (ACE_WIN32)
       // On Win32, the stdin HANDLE must be registered directly (and not
       // as a socket).
-    this->reactor ()->register_handler (this,
-                                        ACE_STDIN);
+      this->reactor ()->register_handler (this,
+                                          ACE_STDIN);
 #else
       // On non-Win32, the stdin HANDLE must be registered as a normal
       // handle with the <READ_Mask>.
-    this->reactor ()->register_handler (ACE_STDIN,
-                                        this,
-                                        ACE_Event_Handler::READ_MASK);
+      this->reactor ()->register_handler (ACE_STDIN,
+                                          this,
+                                          ACE_Event_Handler::READ_MASK);
 #endif /* ACE_WIN32 */
   else
     {
@@ -60,7 +60,7 @@ Peer_Handler<PEER_STREAM>::close (u_long)
 {
   ACE_ERROR ((LM_ERROR,
               ACE_TEXT ("Connect not successful: ending reactor event loop\n")));
-  this->reactor ()->end_reactor_event_loop();
+  this->reactor ()->end_reactor_event_loop ();
   return 0;
 }
 
@@ -130,8 +130,7 @@ Peer_Handler<PEER_STREAM>::stdio ()
 }
 
 template <typename PEER_STREAM> int
-Peer_Handler<PEER_STREAM>::handle_timeout (ACE_Time_Value const &,
-                                       void const *)
+Peer_Handler<PEER_STREAM>::handle_timeout (ACE_Time_Value const &, void const *)
 {
   ACE_ERROR ((LM_ERROR, ACE_TEXT ("Connect timedout. ")));
   return this->close ();
@@ -188,14 +187,14 @@ Peer_Handler<PEER_STREAM>::handle_close (ACE_HANDLE h,
 #if defined (ACE_WIN32)
           // On Win32, the std handle must be registered directly (and not
           // as a socket)
-        return this->reactor ()->register_handler (this,
-                                                   ACE_STDIN);
+          return this->reactor ()->register_handler (this,
+                                                     ACE_STDIN);
 #else
           // On non-Win32, the std handle must be registered as a normal
           // handle with the READ mask
-        return this->reactor ()->register_handler (ACE_STDIN,
-                                                   this,
-                                                   ACE_Event_Handler::READ_MASK);
+          return this->reactor ()->register_handler (ACE_STDIN,
+                                                     this,
+                                                     ACE_Event_Handler::READ_MASK);
 #endif /* ACE_WIN32 */
       else
         delete this;

@@ -32,8 +32,8 @@ ACEXML_UTF8 const ACEXML_Encoding::magic_values_[][4] = {
   { '\x3c', '\x3f', '\x78', '\x6d' }, // UTF-8
 };
 
-ACEXML_Char const*
-ACEXML_Encoding::get_encoding (char const* input)
+ACEXML_Char const *
+ACEXML_Encoding::get_encoding (char const *input)
 {
   if ((ACE_OS::memcmp (&ACEXML_Encoding::byte_order_mark_[ACEXML_Encoding::UTF16BE][0], input, 2) == 0)
       && (input[2] != 0 || input[3] != 0)) // 3 & 4 should not be both zero

@@ -207,8 +207,7 @@ TAO_Queued_Data::consolidate ()
     {
       // Create a message block big enough to hold the entire chain
       ACE_Message_Block *dest = clone_mb_nocopy_size (
-                                      this->msg_block_,
-                                      this->msg_block_->total_length ());
+        this->msg_block_, this->msg_block_->total_length ());
 
       if (nullptr == dest)
         {

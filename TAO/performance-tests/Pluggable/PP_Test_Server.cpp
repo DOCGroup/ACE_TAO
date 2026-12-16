@@ -44,8 +44,7 @@ PP_Test_Server::parse_args ()
 }
 
 int
-PP_Test_Server::init (int argc,
-                      ACE_TCHAR** argv)
+PP_Test_Server::init (int argc, ACE_TCHAR **argv)
 {
   // Call the init of <TAO_ORB_Manager> to initialize the ORB and
   // create a child POA under the root POA.

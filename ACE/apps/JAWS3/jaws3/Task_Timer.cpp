@@ -17,8 +17,7 @@ void
 JAWS_Task_Timer::schedule_timer ( long *timer_id
                                 , ACE_Time_Value const &delta
                                 , JAWS_Event_Completer *completer
-                                , void *act
-                                )
+                                , void *act)
 {
   JAWS_Timer_EH *eh = new JAWS_Timer_EH (completer, act);
   if (eh == 0
@@ -46,8 +45,7 @@ void
 JAWS_Task_Timer::schedule_absolute_timer ( long *timer_id
                                          , ACE_Time_Value const &tv
                                          , JAWS_Event_Completer *completer
-                                         , void *act
-                                         )
+                                         , void *act)
 {
   JAWS_Timer_EH *eh = new JAWS_Timer_EH (completer, act);
   if (eh == 0
@@ -71,8 +69,7 @@ void
 JAWS_Task_Timer::schedule_interval_timer ( long *timer_id
                                          , ACE_Time_Value const &interval
                                          , JAWS_Event_Completer *completer
-                                         , void *act
-                                         )
+                                         , void *act)
 {
   JAWS_Timer_EH *eh = new JAWS_Timer_EH (completer, act);
   if (eh == 0

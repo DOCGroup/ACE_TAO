@@ -482,12 +482,12 @@ Annotation_Test::results ()
 void
 Annotation_Test::print_idl_with_line_numbers ()
 {
-  static char const* start_marker =
+  static char const *start_marker =
 #ifndef ACE_WIN32
     "\x1b[31m"
 #endif
     ">";
-  static char const* end_marker =
+  static char const *end_marker =
 #ifndef ACE_WIN32
     "\x1b[0m"
 #endif

@@ -116,7 +116,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                              ACE_TEXT ("naming service.\n")),
                             1);
       }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const & ex)
       {
         ex._tao_print_exception (
           ACE_TEXT ("Exception caught while initializing name ")
@@ -217,7 +217,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       }
       orb->destroy ();
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
   {
     ex._tao_print_exception (
       ACE_TEXT ("Exception caught in client.cpp:"));

@@ -52,8 +52,7 @@ namespace TAO
   class TAO_Export Transport_Selection_Guard
   {
   public:
-    static Transport_Selection_Guard* current (TAO_ORB_Core* core,
-                                               size_t tss_slot_id);
+    static Transport_Selection_Guard *current (TAO_ORB_Core *core, size_t tss_slot_id);
 
   public:
     /// Ctor
@@ -62,25 +61,25 @@ namespace TAO
     ~Transport_Selection_Guard ();
 
     /// getter
-    TAO_Transport* operator-> () const
+    TAO_Transport *operator-> () const
     {
       return this->get ();
     }
 
     /// getter
-    TAO_Transport& operator* () const
+    TAO_Transport &operator* () const
     {
       return *this->get ();
     }
 
     /// Getter
-    TAO_Transport* get () const
+    TAO_Transport *get () const
     {
       return this->curr_;
     }
 
     /// Setter
-    Transport_Selection_Guard& set (TAO_Transport* t)
+    Transport_Selection_Guard &set (TAO_Transport *t)
     {
       this->curr_ = t;
       return *this;
@@ -98,36 +97,36 @@ namespace TAO
   }
 
   private:
-    Transport_Selection_Guard (Transport_Selection_Guard const&) = delete;
+    Transport_Selection_Guard (Transport_Selection_Guard const &) = delete;
 
 #if TAO_HAS_TRANSPORT_CURRENT == 1
     /// This is pointing to the guard that was active prior to
     /// instantiating us.
-    Transport_Selection_Guard* prev_;
+    Transport_Selection_Guard *prev_;
 
 #endif  /* TAO_HAS_TRANSPORT_CURRENT == 1 */
 
     /// The "real" Transport, i.e. the one selected at present
-    TAO_Transport* curr_;
+    TAO_Transport *curr_;
 
     friend TAO_Export bool
-    operator== (Transport_Selection_Guard const& lhs,
-                TAO_Transport const* rhs);
+    operator== (Transport_Selection_Guard const &lhs,
+                TAO_Transport const *rhs);
 
     friend TAO_Export bool
-    operator== (TAO_Transport const* lhs,
-                Transport_Selection_Guard const& rhs);
+    operator== (TAO_Transport const *lhs,
+                Transport_Selection_Guard const &rhs);
 
     friend TAO_Export bool
-    operator!= (Transport_Selection_Guard const& lhs,
-                TAO_Transport const* rhs);
+    operator!= (Transport_Selection_Guard const &lhs,
+                TAO_Transport const *rhs);
 
     friend TAO_Export bool
-    operator!= (TAO_Transport const* lhs,
-                Transport_Selection_Guard const& rhs);
+    operator!= (TAO_Transport const *lhs,
+                Transport_Selection_Guard const &rhs);
 
     template <class U> inline friend bool
-    operator== (Transport_Selection_Guard const& lhs,
+    operator== (Transport_Selection_Guard const &lhs,
                 const U* rhs)
     {
       return lhs.curr_ == rhs;
@@ -135,13 +134,13 @@ namespace TAO
 
     template <class U> inline friend bool
     operator== (const U* lhs,
-                Transport_Selection_Guard const& rhs)
+                Transport_Selection_Guard const &rhs)
     {
       return lhs == rhs.curr_;
     }
 
     template <class U> inline friend bool
-    operator!= (Transport_Selection_Guard const& lhs,
+    operator!= (Transport_Selection_Guard const &lhs,
                 const U* rhs)
     {
       return lhs.curr_ != rhs;
@@ -149,27 +148,27 @@ namespace TAO
 
     template <class U> inline friend bool
     operator!= (const U* lhs,
-                Transport_Selection_Guard const& rhs)
+                Transport_Selection_Guard const &rhs)
     {
       return lhs != rhs.curr_;
     }
   };
 
   TAO_Export bool
-  operator== (Transport_Selection_Guard const& lhs,
-              TAO_Transport const* rhs);
+  operator== (Transport_Selection_Guard const &lhs,
+              TAO_Transport const *rhs);
 
   TAO_Export bool
-  operator== (TAO_Transport const* lhs,
-              Transport_Selection_Guard const& rhs);
+  operator== (TAO_Transport const *lhs,
+              Transport_Selection_Guard const &rhs);
 
   TAO_Export bool
-  operator!= (Transport_Selection_Guard const& lhs,
-              TAO_Transport const* rhs);
+  operator!= (Transport_Selection_Guard const &lhs,
+              TAO_Transport const *rhs);
 
   TAO_Export bool
-  operator!= (TAO_Transport const* lhs,
-              Transport_Selection_Guard const& rhs);
+  operator!= (TAO_Transport const *lhs,
+              Transport_Selection_Guard const &rhs);
 } /* namespace TAO */
 
 TAO_END_VERSIONED_NAMESPACE_DECL

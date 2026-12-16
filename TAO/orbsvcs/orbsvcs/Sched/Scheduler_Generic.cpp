@@ -84,7 +84,7 @@ Scheduler_Generic::lookup_rt_info (handle_t handle,
     {
       return ST_UNKNOWN_TASK;
     }
-  RT_Info*** entry;
+  RT_Info ***entry;
   ACE_Unbounded_Set_Iterator <RT_Info **> i (task_entries_);
   while (i.next (entry) != 0)
     {

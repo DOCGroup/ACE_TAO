@@ -540,7 +540,7 @@ PortableGroup::ObjectGroup_ptr
 TAO_LB_LoadManager::create_member (
     PortableGroup::ObjectGroup_ptr object_group,
     PortableGroup::Location const & the_location,
-    char const * type_id,
+    char const *type_id,
     PortableGroup::Criteria const & the_criteria)
 {
   return
@@ -626,7 +626,7 @@ TAO_LB_LoadManager::get_member_ref (
 
 CORBA::Object_ptr
 TAO_LB_LoadManager::create_object (
-    char const * type_id,
+    char const *type_id,
     PortableGroup::Criteria const & the_criteria,
     PortableGroup::GenericFactory::FactoryCreationId_out
       factory_creation_id)

@@ -207,7 +207,7 @@ TAO_NT_Notify_Service::init (int argc,
 
   if (ACE_OS::strlen ((char *) buf) > 0)
     {
-      ACE_ARGV args ((char const*) buf);
+      ACE_ARGV args ((char const *) buf);
       // Allocate the internal args list to be one bigger than the
       // args list passed into the function. We use a 'save' list in
       // case we use a 'destructive' args list processor - this way we

@@ -38,7 +38,7 @@ Service::run_test (Test::Callback_ptr callback)
     {
       callback->shutdown ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       ACE_DEBUG ((LM_ERROR, "(%P|%t) - Service, client shutdown FAILED\n"));
     }
@@ -62,7 +62,7 @@ Service::call_are_you_there (Test::Callback_ptr callback)
         {
           (void) callback->are_you_there (out_str);
         }
-      catch (CORBA::Exception const&)
+      catch (CORBA::Exception const &)
         {
           exception_count++;
         }
@@ -85,7 +85,7 @@ Service::call_test_oneway (Test::Callback_ptr callback)
         {
           (void) callback->test_oneway ();
         }
-      catch (CORBA::Exception const&)
+      catch (CORBA::Exception const &)
         {
           exception_count++;
         }

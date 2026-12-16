@@ -27,7 +27,7 @@ void NamingTask::waitInit ()
 {
   // Wait for Naming Service initialized.
   while (! initialized_) {
-    ACE_OS::sleep(ACE_Time_Value(0, 100 * 1000));
+    ACE_OS::sleep (ACE_Time_Value (0, 100 * 1000));
   }
 }
 
@@ -78,9 +78,9 @@ int NamingTask::svc ()
     }
   }
   catch (CORBA::Exception const &ex)
-  {
+    {
       ex._tao_print_exception ("NamingTask::svc() CORBA::Exception: ");
-  }
+    }
 
   return -1;
 }

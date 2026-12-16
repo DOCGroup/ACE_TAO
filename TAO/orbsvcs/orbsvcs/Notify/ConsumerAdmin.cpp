@@ -83,8 +83,7 @@ TAO_Notify_ConsumerAdmin::destroy ()
 }
 
 TAO_Notify::Topology_Object*
-TAO_Notify_ConsumerAdmin::load_child (ACE_CString const &type,
-  CORBA::Long id, TAO_Notify::NVPList const& attrs)
+TAO_Notify_ConsumerAdmin::load_child (ACE_CString const &type, CORBA::Long id, TAO_Notify::NVPList const &attrs)
 {
   TAO_Notify::Topology_Object* result = this;
   if (type == "proxy_push_supplier")
@@ -162,7 +161,7 @@ TAO_Notify_ConsumerAdmin::obtain_notification_push_supplier (CosNotifyChannelAdm
 CosNotifyChannelAdmin::ProxySupplier_ptr
 TAO_Notify_ConsumerAdmin::obtain_notification_push_supplier_with_qos (CosNotifyChannelAdmin::ClientType ctype,
                                                                   CosNotifyChannelAdmin::ProxyID_out proxy_id,
-                                                                  CosNotification::QoSProperties const & initial_qos)
+                                                                  CosNotification::QoSProperties const &initial_qos)
 {
   CosNotifyChannelAdmin::ProxySupplier_var proxy =
     TAO_Notify_PROPERTIES::instance()->builder()->build_proxy (this
@@ -216,7 +215,7 @@ TAO_Notify_ConsumerAdmin::get_proxy_supplier (CosNotifyChannelAdmin::ProxyID pro
   return find_worker.resolve (proxy_id, this->proxy_container());
 }
 
-void TAO_Notify_ConsumerAdmin::set_qos (CosNotification::QoSProperties const & qos)
+void TAO_Notify_ConsumerAdmin::set_qos (CosNotification::QoSProperties const &qos)
 {
   this->TAO_Notify_Object::set_qos (qos);
 }
@@ -228,8 +227,8 @@ TAO_Notify_ConsumerAdmin::get_qos ()
 }
 
 void
-TAO_Notify_ConsumerAdmin::subscription_change (CosNotification::EventTypeSeq const & added,
-                                           CosNotification::EventTypeSeq const & removed)
+TAO_Notify_ConsumerAdmin::subscription_change (CosNotification::EventTypeSeq const &added,
+                                           CosNotification::EventTypeSeq const &removed)
 {
   TAO_Notify_EventTypeSeq seq_added (added);
   TAO_Notify_EventTypeSeq seq_removed (removed);

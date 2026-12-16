@@ -40,7 +40,7 @@ TAO_CEC_Event_Loader::init (int argc, ACE_TCHAR *argv[])
   try
     {
       // ORB initialization boiler plate...
-      this->orb_=
+      this->orb_ =
         CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var obj =
@@ -51,7 +51,7 @@ TAO_CEC_Event_Loader::init (int argc, ACE_TCHAR *argv[])
         return -1;
       }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (argv[0]);
       return -1;
@@ -79,7 +79,7 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
       // service and under what name...
       ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("n:o:p:xrtdb"));
       int opt;
-      ACE_TCHAR const *service_name = ACE_TEXT("CosEventService");
+      ACE_TCHAR const *service_name = ACE_TEXT ("CosEventService");
       ACE_TCHAR const *ior_file {};
       ACE_TCHAR const *pid_file {};
       this->bind_to_naming_service_ = 1;
@@ -374,7 +374,7 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (argv[0]);
       return CORBA::Object::_nil ();
@@ -390,7 +390,7 @@ TAO_CEC_Event_Loader::fini ()
   try
     {
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
-      if(this->typed_ec_impl_)
+      if (this->typed_ec_impl_)
         {
           // Release the resources of the Typed Event Channel
           this->typed_ec_impl_->destroy ();
@@ -421,7 +421,7 @@ TAO_CEC_Event_Loader::fini ()
           poa->deactivate_object (id.in ());
         }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // Do Nothing
     }
@@ -442,7 +442,7 @@ TAO_CEC_Event_Loader::fini ()
       delete this->attributes_;
       delete this->ec_impl_;
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // Do Nothing
       return -1;

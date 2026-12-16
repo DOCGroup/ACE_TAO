@@ -128,7 +128,7 @@ TAO_Notify_Admin::save_persistent (TAO_Notify::Topology_Saver& saver)
       TAO_Notify::NVPList attrs;
       this->save_attrs(attrs);
 
-      char const* type = this->get_admin_type_name();
+      char const *type = this->get_admin_type_name();
 
       bool want_all_children =
         saver.begin_object(this->id(), type, attrs, changed);
@@ -144,7 +144,7 @@ TAO_Notify_Admin::save_persistent (TAO_Notify::Topology_Saver& saver)
 
       TAO_Notify::Save_Persist_Worker<TAO_Notify_Proxy>
         wrk(saver, want_all_children);
-      this->proxy_container().collection()->for_each(std::addressof (wrk));
+      this->proxy_container().collection()->for_each (std::addressof (wrk));
 
       saver.end_object(this->id(), type);
     }
@@ -163,7 +163,7 @@ TAO_Notify_Admin::save_attrs (TAO_Notify::NVPList& attrs)
 }
 
 void
-TAO_Notify_Admin::load_attrs(TAO_Notify::NVPList const& attrs)
+TAO_Notify_Admin::load_attrs(TAO_Notify::NVPList const &attrs)
 {
   TAO_Notify_Object::load_attrs (attrs);
   char const* value {};
@@ -179,9 +179,7 @@ TAO_Notify_Admin::load_attrs(TAO_Notify::NVPList const& attrs)
 }
 
 TAO_Notify::Topology_Object*
-TAO_Notify_Admin::load_child (ACE_CString const &type,
-                              CORBA::Long id,
-                              TAO_Notify::NVPList const& attrs)
+TAO_Notify_Admin::load_child (ACE_CString const &type, CORBA::Long id, TAO_Notify::NVPList const &attrs)
 {
   ACE_UNUSED_ARG (attrs);
   TAO_Notify::Topology_Object* result = this;
@@ -213,7 +211,7 @@ void
 TAO_Notify_Admin::reconnect ()
 {
   TAO_Notify::Reconnect_Worker<TAO_Notify_Proxy> wrk;
-  this->proxy_container().collection()->for_each(std::addressof (wrk));
+  this->proxy_container().collection()->for_each (std::addressof (wrk));
 }
 
 void

@@ -35,8 +35,7 @@ public:
   void shutdown () override;
 
   /// The default POA
-  PortableServer::POA_ptr
-      _default_POA () override;
+  PortableServer::POA_ptr _default_POA () override;
 
 protected:
   /// Keep a pointer to the ORB so we can shut it down.

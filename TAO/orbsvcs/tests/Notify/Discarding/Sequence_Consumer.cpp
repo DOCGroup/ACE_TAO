@@ -29,7 +29,7 @@ public:
 int
 Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:l:h:d:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:l:h:d:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -93,8 +93,7 @@ create_consumeradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
   CosNotifyChannelAdmin::AdminID adminid = 0;
   CosNotifyChannelAdmin::ConsumerAdmin_var admin =
     ec->new_for_consumers (CosNotifyChannelAdmin::OR_OP,
-    adminid);
-
+                           adminid);
 
   return CosNotifyChannelAdmin::ConsumerAdmin::_duplicate (admin.in ());
 }
@@ -156,10 +155,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     sig->done ();
   }
   catch (CORBA::Exception const& e)
-  {
-    e._tao_print_exception ("Error: ");
-    status = 1;
-  }
+    {
+      e._tao_print_exception ("Error: ");
+      status = 1;
+    }
 
   return status;
 }

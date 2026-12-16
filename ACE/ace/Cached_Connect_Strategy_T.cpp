@@ -153,10 +153,10 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
   // Try to find the address in the cache.  Only if we don't find it
   // do we create a new <SVC_HANDLER> and connect it with the server.
   while (this->find (search_addr, entry) != -1)
-  {
+    {
       // We found a cached svc_handler.
       // Get the cached <svc_handler>
-    sh = entry->int_id_.first;
+      sh = entry->int_id_.first;
 
       // Is the connection clean?
     int const state_result =

@@ -59,9 +59,7 @@ ACE_Shared_Memory_Pool::in_use (ACE_OFF_T &offset,
 }
 
 int
-ACE_Shared_Memory_Pool::find_seg (void const* const searchPtr,
-                                  ACE_OFF_T &offset,
-                                  size_t &counter)
+ACE_Shared_Memory_Pool::find_seg (void const * const searchPtr, ACE_OFF_T &offset, size_t &counter)
 {
 #ifndef ACE_HAS_SYSV_IPC
   ACE_UNUSED_ARG (searchPtr);

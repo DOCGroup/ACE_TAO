@@ -254,7 +254,7 @@ TAO_Notify_EventChannel::remove (TAO_Notify_SupplierAdmin* supplier_admin)
 }
 
 void
-TAO_Notify_EventChannel::set_qos (CosNotification::QoSProperties const & qos)
+TAO_Notify_EventChannel::set_qos (CosNotification::QoSProperties const &qos)
 {
   this->TAO_Notify_Object::set_qos (qos);
 }
@@ -400,7 +400,7 @@ TAO_Notify_EventChannel::get_all_supplieradmins ()
 }
 
 void
-TAO_Notify_EventChannel::set_admin (CosNotification::AdminProperties const & admin)
+TAO_Notify_EventChannel::set_admin (CosNotification::AdminProperties const &admin)
 {
   this->admin_properties().init (admin);
 }
@@ -498,9 +498,7 @@ TAO_Notify_EventChannel::load_attrs(TAO_Notify::NVPList const& attrs)
 }
 
 TAO_Notify::Topology_Object *
-TAO_Notify_EventChannel::load_child (ACE_CString const &type,
-                                     CORBA::Long id,
-                                     TAO_Notify::NVPList const& attrs)
+TAO_Notify_EventChannel::load_child (ACE_CString const &type, CORBA::Long id, TAO_Notify::NVPList const &attrs)
 {
   TAO_Notify::Topology_Object* result = this;
   if (type == "filter_factory")

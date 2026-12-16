@@ -31,7 +31,7 @@ TimeTicks::TimeTicks( unsigned long const i):SnmpUInt32(i)
 }
 
 // copy constructor
-TimeTicks::TimeTicks( TimeTicks const &t)
+TimeTicks::TimeTicks (TimeTicks const &t)
   : SnmpUInt32 (t)
 {
   smival.value.uNumber = t.smival.value.uNumber;
@@ -58,13 +58,15 @@ SnmpSyntax *TimeTicks::clone() const
 // overloaded assignment from ulong
 TimeTicks& TimeTicks::operator=( const unsigned long int i)
 {
-  smival.value.uNumber =i; return *this;
+  smival.value.uNumber = i;
+  return *this;
 }
 
 // overloaded assignment from TimeTicks
-TimeTicks& TimeTicks::operator=( TimeTicks const &uli)
+TimeTicks &TimeTicks::operator= (TimeTicks const &uli)
 {
- this->smival.value.uNumber = uli.smival.value.uNumber; return *this;
+  this->smival.value.uNumber = uli.smival.value.uNumber;
+  return *this;
 }
 
 /// General assignment from any value.
@@ -99,7 +101,7 @@ TimeTicks::operator unsigned long()
 }
 
 /// Return the ASCII representation.
-char const * TimeTicks::to_string()
+char const *TimeTicks::to_string ()
   /* Should do something nicer like days:hours:minutes... */
 {
   unsigned long tt, hseconds, seconds, minutes, hours, days;
@@ -122,15 +124,15 @@ char const * TimeTicks::to_string()
 
   hseconds = tt;
 
-  if ( days ==0)
+  if (days == 0)
     ACE_OS::sprintf( output_buffer,"%ld:%02ld:%02ld.%02ld", hours,
                      minutes,seconds,hseconds);
-  else if ( days==1)
+  else if (days == 1)
     ACE_OS::sprintf( output_buffer,"1 day %ld:%02ld:%02ld.%02ld", hours,
                      minutes,seconds,hseconds);
   else
     ACE_OS::sprintf( output_buffer,"%ld days, %ld:%02ld:%02ld.%02ld",
-                     days,hours, minutes,seconds, hseconds);
+                     days, hours, minutes, seconds, hseconds);
 
   return output_buffer;
 }

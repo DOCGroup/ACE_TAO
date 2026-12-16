@@ -13,7 +13,7 @@
 #include "tao/IORManipulation/IORManip_Loader.h"
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int Status = 0;
 
@@ -75,8 +75,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // is_in_ior throws an exception if the intersection of the two
       // IORs is NULL.
-      CORBA::ULong in_count = iorm->is_in_ior (merged.in (),
-                                               name1.in ());
+      CORBA::ULong in_count = iorm->is_in_ior (merged.in (), name1.in ());
 
       if (count1 != in_count)
         ACE_DEBUG ((LM_ERROR,
@@ -142,7 +141,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // is_in_ior throws an exception if the intersection of the two
       // IORs is NULL.
-      in_count = iorm->is_in_ior (merged2.in (), name1. in ());
+      in_count = iorm->is_in_ior (merged2.in (), name1.in ());
 
       if (count1 != in_count)
         ACE_DEBUG ((LM_ERROR,
@@ -187,12 +186,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // This will generate a NotFound exception.
       in_count = iorm->is_in_ior (just2.in (), name1.in ());
     }
-  catch (TAO_IOP::EmptyProfileList const& userex)
+  catch (TAO_IOP::EmptyProfileList const &userex)
     {
       userex._tao_print_exception ("Unexpected EmptyProfileList Exception!\n");
       return -1;
     }
-  catch (TAO_IOP::NotFound const& userex)
+  catch (TAO_IOP::NotFound const &userex)
     {
       if (Status == 1)
         {
@@ -214,22 +213,22 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           return -1;
         }
     }
-  catch (TAO_IOP::Duplicate const& userex)
+  catch (TAO_IOP::Duplicate const &userex)
     {
       userex._tao_print_exception ("Unexpected Duplicate Exception!\n");
       return -1;
     }
-  catch (TAO_IOP::Invalid_IOR const& userex)
+  catch (TAO_IOP::Invalid_IOR const &userex)
     {
       userex._tao_print_exception ("Unexpected Invalid_IOR Exception!\n");
       return -1;
     }
-  catch (CORBA::SystemException const& sysex)
+  catch (CORBA::SystemException const &sysex)
     {
       sysex._tao_print_exception ("Unexpected system Exception!!\n");
       return -1;
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Unexpected CORBA Exception!\n");
       return -1;

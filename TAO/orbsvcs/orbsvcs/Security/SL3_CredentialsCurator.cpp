@@ -213,7 +213,7 @@ TAO::SL3::CredentialsCurator::release_own_credentials (
 }
 
 void
-TAO::SL3::CredentialsCurator:: register_acquirer_factory (
+TAO::SL3::CredentialsCurator::register_acquirer_factory (
   char const * acquisition_method,
   TAO::SL3::CredentialsAcquirerFactory * factory)
 {

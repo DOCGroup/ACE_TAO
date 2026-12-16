@@ -12,8 +12,7 @@ TAO_Stub::reset_base ()
   this->set_profile_in_use_i (base_profiles_.get_next ());
 }
 
-
-ACE_INLINE TAO_SYNCH_MUTEX const&
+ACE_INLINE TAO_SYNCH_MUTEX const &
 TAO_Stub::profile_lock () const
 {
   return this->profile_lock_;
@@ -280,7 +279,7 @@ TAO_Stub::next_profile_retry ()
   return false;
 }
 
-ACE_INLINE TAO_MProfile const&
+ACE_INLINE TAO_MProfile const &
 TAO_Stub::base_profiles () const
 {
   return this->base_profiles_;

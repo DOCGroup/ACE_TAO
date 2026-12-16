@@ -89,7 +89,7 @@ ACE_ARGV_T<CHAR_TYPE>::ACE_ARGV_T (CHAR_TYPE const buf[],
 
   // Make an internal copy of the string.
 #if defined (ACE_HAS_ALLOC_HOOKS)
-  ACE_ALLOCATOR(this->buf_,
+  ACE_ALLOCATOR (this->buf_,
                           static_cast<char*> (ACE_Allocator::instance()->malloc(sizeof (CHAR_TYPE) * (ACE_OS::strlen (buf) + 1))));
 #else
   ACE_NEW (this->buf_,
@@ -209,8 +209,8 @@ ACE_ARGV_T<CHAR_TYPE>::ACE_ARGV_T (CHAR_TYPE *first_argv[],
 
   // Delete the first and second buffers.
 #if defined (ACE_HAS_ALLOC_HOOKS)
-  ACE_Allocator::instance()->free (first_buf);
-  ACE_Allocator::instance()->free (second_buf);
+  ACE_Allocator::instance ()->free (first_buf);
+  ACE_Allocator::instance ()->free (second_buf);
 #else
   delete [] first_buf;
   delete [] second_buf;
@@ -249,7 +249,7 @@ ACE_ARGV_T<CHAR_TYPE>::add (CHAR_TYPE const *next_arg, bool quote_arg)
     {
       this->length_ += 2;
       if (ACE_OS::strchr (next_arg, '"') != nullptr)
-        for (CHAR_TYPE const * p = next_arg; *p != '\0'; ++p)
+        for (CHAR_TYPE const *p = next_arg; *p != '\0'; ++p)
           if (*p == '"') ++this->length_;
     }
   else
@@ -377,7 +377,7 @@ ACE_ARGV_T<CHAR_TYPE>::create_buf_from_queue ()
           if (ACE_OS::strchr (arg->arg_, '"') != nullptr)
             {
               CHAR_TYPE prev = 0;
-              for (CHAR_TYPE const * p = arg->arg_; *p != '\0'; ++p)
+              for (CHAR_TYPE const *p = arg->arg_; *p != '\0'; ++p)
                 {
                   if (*p == '"' && prev != '\\') *ptr++ = '\\';
                   prev = *ptr++ = *p;

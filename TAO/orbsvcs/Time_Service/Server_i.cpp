@@ -138,7 +138,7 @@ Server_i::register_server ()
       try
         {
           CosNaming::NamingContext_var server_context =
-            this->naming_client_->bind_new_context(server_context_name);
+            this->naming_client_->bind_new_context (server_context_name);
         }
       catch (CosNaming::NamingContext::AlreadyBound const &)
         {

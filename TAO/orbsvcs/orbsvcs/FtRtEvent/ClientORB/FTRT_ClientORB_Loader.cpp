@@ -62,7 +62,7 @@ namespace TAO_FTRT {
 
         PortableInterceptor::register_orb_initializer (orb_initializer.in ());
       }
-    catch (CORBA::Exception const& ex)
+    catch (CORBA::Exception const &ex)
       {
         ex._tao_print_exception (
           "Unexpected exception caught while ""initializing the TransactionDepth");

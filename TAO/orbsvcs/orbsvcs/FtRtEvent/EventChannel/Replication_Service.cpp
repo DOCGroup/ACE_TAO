@@ -114,7 +114,6 @@ namespace FTRTEC
     replication_strategy->check_validity();
   }
 
-
   void Replication_Service::replicate_request(FtRtecEventChannelAdmin::Operation const& update,
     RollbackOperation rollback)
   {
@@ -146,8 +145,7 @@ namespace FTRTEC
       update.object_id);
   }
 
-  void Replication_Service::add_member(FTRT::ManagerInfo const & info,
-                                       CORBA::ULong object_group_ref_version)
+  void Replication_Service::add_member(FTRT::ManagerInfo const &info, CORBA::ULong object_group_ref_version)
   {
     replication_strategy->add_member(info, object_group_ref_version);
   }

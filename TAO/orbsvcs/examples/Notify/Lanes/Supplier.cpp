@@ -57,7 +57,7 @@ TAO_Notify_Lanes_Supplier::run ()
 
       // Populate the Priority field so that the consumer can deduce the suppliers priority
       // to do a sanity check when it receives the event.
-      CosNotification::PropertySeq& opt =  event.header.variable_header;
+      CosNotification::PropertySeq& opt = event.header.variable_header;
       opt.length (1);
 
       CORBA::Any buffer;
@@ -70,7 +70,7 @@ TAO_Notify_Lanes_Supplier::run ()
       char type[BUFSIZ];
       ACE_OS::sprintf (type, "TEST_TYPE_%d", thread_priority);
 
-      event.header.fixed_header.event_type.domain_name = CORBA::string_dup("TEST_DOMAIN");
+      event.header.fixed_header.event_type.domain_name = CORBA::string_dup ("TEST_DOMAIN");
       event.header.fixed_header.event_type.type_name = CORBA::string_dup(type);
 
       ACE_DEBUG ((LM_DEBUG,
@@ -118,7 +118,7 @@ TAO_Notify_Lanes_Supplier::disconnect ()
 {
   ACE_ASSERT (!CORBA::is_nil (this->proxy_consumer_.in ()));
 
-  this->proxy_consumer_->disconnect_structured_push_consumer();
+  this->proxy_consumer_->disconnect_structured_push_consumer ();
 }
 
 void
@@ -128,11 +128,11 @@ TAO_Notify_Lanes_Supplier::deactivate ()
 
   PortableServer::ObjectId_var id (poa->servant_to_id (this));
 
-  poa->deactivate_object (id.in());
+  poa->deactivate_object (id.in ());
 }
 
 void
-TAO_Notify_Lanes_Supplier::subscription_change (CosNotification::EventTypeSeq const & added,
+TAO_Notify_Lanes_Supplier::subscription_change (CosNotification::EventTypeSeq const& added,
                                       CosNotification::EventTypeSeq const & /*removed */)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);

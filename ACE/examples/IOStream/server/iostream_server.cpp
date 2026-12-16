@@ -52,7 +52,7 @@ Handler::handle_input (ACE_HANDLE)
     ACE_ERROR_RETURN ((LM_ERROR, "(%P) %p\n", "error getting data"), -1);
 
   cerr << "(" << ACE_OS::getpid () << ") Client sent:\n\t";
-  cerr << "(" << i << ") (" << f << ") (" << s << ")" << endl ;
+  cerr << "(" << i << ") (" << f << ") (" << s << ")" << endl;
 
   if (!(this->peer () << "Received: " << i << " " << f << " " << s << endl))
     ACE_ERROR_RETURN ((LM_ERROR, "(%P) %p\n", "error sending data"), -1);

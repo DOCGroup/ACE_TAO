@@ -102,7 +102,7 @@ DatabaseImpl::Entry::is_a (CORBA::ServerRequest_ptr request)
 }
 
 CORBA::RepositoryId
-DatabaseImpl::Entry::_primary_interface (PortableServer::ObjectId const &/*oid*/,
+DatabaseImpl::Entry::_primary_interface (PortableServer::ObjectId const & /*oid*/,
                                          PortableServer::POA_ptr)
 {
   return 0;
@@ -305,8 +305,7 @@ DatabaseImpl::entry_type_to_repository_id (char const *entry_type)
   return result;
 }
 
-DatabaseImpl::Employee::Employee (char const* name,
-                                  CORBA::Long id)
+DatabaseImpl::Employee::Employee (char const *name, CORBA::Long id)
   : id_ (id),
     name_ {}
 {
@@ -325,7 +324,7 @@ DatabaseImpl::Employee::name () const
 }
 
 void
-DatabaseImpl::Employee::name (char const* name)
+DatabaseImpl::Employee::name (char const *name)
 {
   DATABASE::instance ()->free (this->name_);
 
@@ -368,7 +367,7 @@ DatabaseImpl::Employee::operator new (size_t size, std::nothrow_t const &)
 }
 
 void
-DatabaseImpl::Employee::operator delete (void *ptr, std::nothrow_t const&) noexcept
+DatabaseImpl::Employee::operator delete (void *ptr, std::nothrow_t const &) noexcept
 {
   DATABASE::instance ()->free (ptr);
 }

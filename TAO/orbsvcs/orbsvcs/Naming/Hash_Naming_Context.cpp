@@ -92,7 +92,7 @@ TAO_Hash_Naming_Context::get_context (CosNaming::Name const &name)
 }
 
 void
-TAO_Hash_Naming_Context::bind (CosNaming::Name const& n, CORBA::Object_ptr obj)
+TAO_Hash_Naming_Context::bind (CosNaming::Name const &n, CORBA::Object_ptr obj)
 {
   // Check to make sure this object didn't have <destroy> method
   // invoked on it.
@@ -124,7 +124,7 @@ TAO_Hash_Naming_Context::bind (CosNaming::Name const& n, CORBA::Object_ptr obj)
         {
           context->bind (simple_name, obj);
         }
-      catch (CORBA::SystemException const&)
+      catch (CORBA::SystemException const &)
         {
           throw CosNaming::NamingContext::CannotProceed(
             context.in (), simple_name);
@@ -156,8 +156,7 @@ TAO_Hash_Naming_Context::bind (CosNaming::Name const& n, CORBA::Object_ptr obj)
 }
 
 void
-TAO_Hash_Naming_Context::rebind (CosNaming::Name const& n,
-                                 CORBA::Object_ptr obj)
+TAO_Hash_Naming_Context::rebind (CosNaming::Name const &n, CORBA::Object_ptr obj)
 {
   // Check to make sure this object didn't have <destroy> method
   // invoked on it.
@@ -189,7 +188,7 @@ TAO_Hash_Naming_Context::rebind (CosNaming::Name const& n,
         {
           context->rebind (simple_name, obj);
         }
-      catch (CORBA::SystemException const&)
+      catch (CORBA::SystemException const &)
         {
           throw CosNaming::NamingContext::CannotProceed(
             context.in (), simple_name);
@@ -261,7 +260,7 @@ TAO_Hash_Naming_Context::bind_context (CosNaming::Name const &n,
         {
           context->bind_context (simple_name, nc);
         }
-      catch (CORBA::SystemException const&)
+      catch (CORBA::SystemException const &)
         {
           throw CosNaming::NamingContext::CannotProceed(
             context.in (), simple_name);
@@ -326,7 +325,7 @@ TAO_Hash_Naming_Context::rebind_context (CosNaming::Name const &n,
         {
           context->rebind_context (simple_name, nc);
         }
-      catch (CORBA::SystemException const&)
+      catch (CORBA::SystemException const &)
         {
           throw CosNaming::NamingContext::CannotProceed(
             context.in (), simple_name);
@@ -360,7 +359,7 @@ TAO_Hash_Naming_Context::rebind_context (CosNaming::Name const &n,
 }
 
 CORBA::Object_ptr
-TAO_Hash_Naming_Context::resolve (CosNaming::Name const& n)
+TAO_Hash_Naming_Context::resolve (CosNaming::Name const &n)
 {
   // Check to make sure this object didn't have <destroy> method
   // invoked on it.
@@ -447,7 +446,7 @@ TAO_Hash_Naming_Context::resolve (CosNaming::Name const& n)
               resolved_ref = context->resolve (rest_of_name);
               return resolved_ref;
             }
-          catch (CORBA::SystemException const&)
+          catch (CORBA::SystemException const &)
             {
               throw CosNaming::NamingContext::CannotProceed
                 (context.in (), rest_of_name);
@@ -476,7 +475,7 @@ TAO_Hash_Naming_Context::resolve (CosNaming::Name const& n)
 }
 
 void
-TAO_Hash_Naming_Context::unbind (CosNaming::Name const& n)
+TAO_Hash_Naming_Context::unbind (CosNaming::Name const &n)
 {
   // Check to make sure this object didn't have <destroy> method
   // invoked on it.
@@ -508,7 +507,7 @@ TAO_Hash_Naming_Context::unbind (CosNaming::Name const& n)
         {
           context->unbind (simple_name);
         }
-      catch (CORBA::SystemException const&)
+      catch (CORBA::SystemException const &)
         {
           throw CosNaming::NamingContext::CannotProceed(
             context.in (), simple_name);
@@ -532,7 +531,7 @@ TAO_Hash_Naming_Context::unbind (CosNaming::Name const& n)
 }
 
 CosNaming::NamingContext_ptr
-TAO_Hash_Naming_Context::bind_new_context (CosNaming::Name const& n)
+TAO_Hash_Naming_Context::bind_new_context (CosNaming::Name const &n)
 {
   // Check to make sure this object didn't have <destroy> method
   // invoked on it.
@@ -576,7 +575,7 @@ TAO_Hash_Naming_Context::bind_new_context (CosNaming::Name const& n)
     {
       this->bind_context (n, result.in ());
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // If the bind() operation fails we must destroy the recently
       // created context, should any exceptions be raised by the
@@ -586,7 +585,7 @@ TAO_Hash_Naming_Context::bind_new_context (CosNaming::Name const& n)
           {
             result->destroy ();
           }
-        catch (CORBA::Exception const&)
+        catch (CORBA::Exception const &)
           {
           }
       }

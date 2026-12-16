@@ -2,9 +2,7 @@
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-ACE::HTBP::Environment::Environment (ACE_Configuration *config,
-                                     int using_registry,
-                                     ACE_TCHAR const *persistent_file)
+ACE::HTBP::Environment::Environment (ACE_Configuration *config, int using_registry, ACE_TCHAR const* persistent_file)
   : config_ (config),
     imp_exp_ (0),
     own_config_ (config != nullptr)
@@ -37,8 +35,7 @@ ACE::HTBP::Environment::clear ()
 }
 
 int
-ACE::HTBP::Environment::initialize (int use_registry,
-                                    ACE_TCHAR const *persistent_file)
+ACE::HTBP::Environment::initialize (int use_registry, ACE_TCHAR const* persistent_file)
 {
   if (this->config_ == nullptr)
     {
@@ -96,7 +93,7 @@ ACE::HTBP::Environment::open_registry_config ()
 }
 
 int
-ACE::HTBP::Environment::open_persistent_config (ACE_TCHAR const *persistent_file)
+ACE::HTBP::Environment::open_persistent_config (ACE_TCHAR const* persistent_file)
 {
   ACE_Configuration_Heap *heap;
   ACE_NEW_RETURN (heap,
@@ -128,7 +125,7 @@ ACE::HTBP::Environment::get_htid_url (ACE_TString &htid_url) const
 }
 
 int
-ACE::HTBP::Environment::set_htid_url (ACE_TCHAR const *htid_generator_url)
+ACE::HTBP::Environment::set_htid_url (ACE_TCHAR const* htid_generator_url)
 {
   return this->config_->set_string_value (this->htbp_key_,
                                           ACE_TEXT("htid_url"),
@@ -160,7 +157,7 @@ ACE::HTBP::Environment::get_proxy_host (ACE_TString &proxy_host) const
 }
 
 int
-ACE::HTBP::Environment::set_proxy_host (ACE_TCHAR const *proxy_host)
+ACE::HTBP::Environment::set_proxy_host (ACE_TCHAR const* proxy_host)
 {
   return this->config_->set_string_value (this->htbp_key_,
                                           ACE_TEXT("proxy_host"),
@@ -196,13 +193,13 @@ ACE::HTBP::Environment::set_proxy_port (unsigned int proxy_port)
 }
 
 int
-ACE::HTBP::Environment::import_config (ACE_TCHAR const *filename)
+ACE::HTBP::Environment::import_config (ACE_TCHAR const* filename)
 {
   return this->imp_exp_->import_config (filename);
 }
 
 int
-ACE::HTBP::Environment::export_config (ACE_TCHAR const *filename)
+ACE::HTBP::Environment::export_config (ACE_TCHAR const* filename)
 {
   return this->imp_exp_->export_config (filename);
 }

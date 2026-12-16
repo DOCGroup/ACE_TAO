@@ -34,8 +34,7 @@ int
 EC_Wrapper::init (CORBA::ORB_ptr orb,
                   PortableServer::POA_ptr poa)
 {
-  if (CORBA::is_nil (orb)
-      || this->ec_impl_)
+  if (CORBA::is_nil (orb) || this->ec_impl_)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "EC_Wrapper::init invoked improperly\n"),

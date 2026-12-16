@@ -82,7 +82,7 @@ MIF_Scheduler::MIF_Scheduler (CORBA::ORB_ptr orb)
       this->mapping_manager_ =
         RTCORBA::PriorityMappingManager::_narrow (object.in ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Caught exception:");
     }
@@ -202,7 +202,7 @@ MIF_Scheduler::begin_nested_scheduling_segment (RTScheduling::Current::IdType co
 
 void
 MIF_Scheduler::update_scheduling_segment (RTScheduling::Current::IdType const &/*guid*/,
-                                          char const* /*name*/,
+                                          char const */*name*/,
                                           CORBA::Policy_ptr sched_policy,
                                           CORBA::Policy_ptr /*implicit_sched_param*/)
 {

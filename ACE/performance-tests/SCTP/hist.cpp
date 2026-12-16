@@ -76,8 +76,8 @@ void set_outer(unsigned int max_num_outer, hist_t *hist) {
   hist->max_num_outer = max_num_outer;
 }
 
-
-void enable_skew(hist_t *hist) {
+void enable_skew (hist_t *hist)
+{
   hist->skew = 1;
 }
 
@@ -113,8 +113,8 @@ void add_field_n(char *key, int value, hist_t *hist) {
   add_field(key,textvalue,hist);
 }
 
-
-void record(double point, hist_t *hist) {
+void record (double point, hist_t *hist)
+{
   unsigned int bin;
   double incsum;
   if (point < hist->min) hist->min = point;
@@ -303,9 +303,10 @@ void add_histogram(HIST dest, HIST source) {
    set_variance(dest, get_variance(source));
 }
 
-double histfloor (double x) {
+double histfloor (double x)
+{
 #ifdef WIN32
-  return ACE_OS::floor(x);
+  return ACE_OS::floor (x);
 #else
   return static_cast<double> (static_cast<long long> (x));
 #endif

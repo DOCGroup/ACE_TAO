@@ -9,8 +9,8 @@
 #include "ace/OS_NS_string.h"
 
 
-Criteria_Evaluator::Criteria_Evaluator (CosLifeCycle::Criteria const & criteria)
-: criteria_ (criteria)
+Criteria_Evaluator::Criteria_Evaluator (CosLifeCycle::Criteria const &criteria)
+  : criteria_ (criteria)
 {
 }
 

@@ -195,7 +195,7 @@ static bool test_port_names()
 }
 
 struct Address {
-  char const* name;
+  char const * name;
   bool loopback;
 };
 
@@ -461,7 +461,7 @@ int run_main (int, ACE_TCHAR *[])
     {
       char local_host_name[1024];
       ACE_OS::hostname(local_host_name, 1024);
-      char const* local_names[] = {"localhost", local_host_name};
+      char const * local_names[] = {"localhost", local_host_name};
 
       for (int i = 0; i < 2; ++i)
       {

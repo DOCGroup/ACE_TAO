@@ -140,7 +140,7 @@ Peer_Router_Context::~Peer_Router_Context ()
                     ACE_TEXT ("(%t) closing down peer on handle %H\n"),
                     ss->ext_id_));
 
-      if (ACE_Reactor::instance ()->remove_handler(ss->ext_id_,
+      if (ACE_Reactor::instance ()->remove_handler (ss->ext_id_,
                                                    ACE_Event_Handler::READ_MASK) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%t) p\n"),

@@ -172,7 +172,7 @@ CORBA::Object::can_convert_to_ior () const
 }
 
 char*
-CORBA::Object::convert_to_ior (bool, char const*) const
+CORBA::Object::convert_to_ior (bool, char const *) const
 {
   return nullptr;
 }
@@ -232,7 +232,7 @@ CORBA::Object::_is_a (char const *type_id)
   return this->proxy_broker ()->_is_a (this, type_id);
 }
 
-char const*
+char const *
 CORBA::Object::_interface_repository_id () const
 {
   return "IDL:omg.org/CORBA/Object:1.0";
@@ -497,7 +497,7 @@ CORBA::Object::_non_existent ()
     {
       retval = this->proxy_broker ()->_non_existent (this);
     }
-  catch (::CORBA::OBJECT_NOT_EXIST const&)
+  catch (::CORBA::OBJECT_NOT_EXIST const &)
     {
       retval = true;
     }
@@ -575,9 +575,7 @@ CORBA::Object::_get_cached_policy (TAO_Cached_Policy_Type type)
 }
 
 CORBA::Object_ptr
-CORBA::Object::_set_policy_overrides (
-  CORBA::PolicyList const & policies,
-  CORBA::SetOverrideType set_add)
+CORBA::Object::_set_policy_overrides (CORBA::PolicyList const &policies, CORBA::SetOverrideType set_add)
 {
   TAO_OBJECT_IOR_EVALUATE_RETURN;
 
@@ -619,7 +617,7 @@ CORBA::Object::_set_policy_overrides (
 }
 
 CORBA::PolicyList *
-CORBA::Object::_get_policy_overrides (CORBA::PolicyTypeSeq const & types)
+CORBA::Object::_get_policy_overrides (CORBA::PolicyTypeSeq const &types)
 {
   TAO_OBJECT_IOR_EVALUATE_RETURN;
   if (this->protocol_proxy_)
@@ -658,7 +656,7 @@ CORBA::Object::_validate_connection (
     {
       tao_call.invoke ();
     }
-  catch (::CORBA::INV_POLICY const&)
+  catch (::CORBA::INV_POLICY const &)
     {
       inconsistent_policies = tao_call.get_inconsistent_policies ();
       retval = false;
@@ -717,7 +715,7 @@ CORBA::Object::proxy_broker () const
  ****************************************************************/
 
 CORBA::Boolean
-operator<< (TAO_OutputCDR& cdr, CORBA::Object const* x)
+operator<< (TAO_OutputCDR& cdr, CORBA::Object const *x)
 {
   if (x == nullptr)
     {
@@ -827,7 +825,7 @@ CORBA::Object::tao_object_initialize (CORBA::Object *obj)
 
       objdata = orb_core->create_stub (obj->ior_->type_id.in (), mp);
     }
-  catch (::CORBA::Exception const& ex)
+  catch (::CORBA::Exception const &ex)
     {
       if (TAO_debug_level > 0)
         ex._tao_print_exception (
@@ -957,7 +955,7 @@ operator>> (TAO_InputCDR& cdr, CORBA::Object*& x)
 
           objdata = orb_core2->create_stub (type_hint.in (), mp);
         }
-      catch (::CORBA::Exception const& ex)
+      catch (::CORBA::Exception const &ex)
         {
           if (TAO_debug_level > 0)
             ex._tao_print_exception (

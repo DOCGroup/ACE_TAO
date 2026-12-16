@@ -239,7 +239,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Hack for now....
       ACE_OS::sleep (1);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("receiver::init");
       return -1;

@@ -77,11 +77,9 @@ namespace CORBA
 
     void _raise () const override;
 
-    void _tao_encode (
-        TAO_OutputCDR &) const override;
+    void _tao_encode (TAO_OutputCDR &) const override;
 
-    void _tao_decode (
-        TAO_InputCDR &) override;
+    void _tao_decode (TAO_InputCDR &) override;
 
     // TAO_IDL - Generated from
     // be\be_visitor_exception/exception_ch.cpp:129

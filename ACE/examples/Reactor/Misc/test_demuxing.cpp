@@ -166,8 +166,7 @@ public:
   STDIN_Handler ();
   ~STDIN_Handler () override;
   int handle_input (ACE_HANDLE) override;
-  int handle_timeout (ACE_Time_Value const &,
-                              void const *arg) override;
+  int handle_timeout (ACE_Time_Value const &, void const *arg) override;
 };
 
 STDIN_Handler::STDIN_Handler ()
@@ -210,8 +209,7 @@ STDIN_Handler::~STDIN_Handler ()
 }
 
 int
-STDIN_Handler::handle_timeout (ACE_Time_Value const &tv,
-                               void const *)
+STDIN_Handler::handle_timeout (ACE_Time_Value const &tv, void const *)
 {
   ACE_DEBUG ((LM_DEBUG,
               "(%t) timeout occurred at %d sec, %d usec\n",

@@ -226,9 +226,7 @@ TAO_CDR_Encaps_Codec::encode_value (CORBA::Any const& data)
            i = i->cont ())
         {
           size_t const len = i->length ();
-          std::memcpy (buf,
-                       i->rd_ptr (),
-                       len);
+          std::memcpy (buf, i->rd_ptr (), len);
           buf += len;
         }
 

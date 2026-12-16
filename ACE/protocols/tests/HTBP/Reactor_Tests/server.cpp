@@ -56,7 +56,7 @@ class Accept_Handler : public ACE_Event_Handler
 public:
   Accept_Handler (ACE_SOCK_Acceptor& a);
   ~Accept_Handler () override;
-  int handle_input (ACE_HANDLE ) override;
+  int handle_input (ACE_HANDLE) override;
 private:
   ACE_SOCK_Acceptor& acceptor_;
   ACE::HTBP::Channel *channels_[2];
@@ -67,7 +67,7 @@ class Stream_Handler : public ACE_Event_Handler
 public:
   Stream_Handler (ACE::HTBP::Stream &s);
   ~Stream_Handler () override;
-  int handle_input (ACE_HANDLE ) override;
+  int handle_input (ACE_HANDLE) override;
 private:
   ACE::HTBP::Stream &stream_;
 };

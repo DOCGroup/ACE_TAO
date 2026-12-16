@@ -106,9 +106,7 @@ create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 {
   CosNotifyChannelAdmin::AdminID adminid = 0;
   CosNotifyChannelAdmin::SupplierAdmin_var admin =
-    ec->new_for_suppliers (CosNotifyChannelAdmin::AND_OP,
-    adminid);
-
+    ec->new_for_suppliers (CosNotifyChannelAdmin::AND_OP, adminid);
 
   return CosNotifyChannelAdmin::SupplierAdmin::_duplicate (admin.in ());
 }
@@ -176,7 +174,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
                       "1 supplier sending %d batches of %d events...\n",
                       num_events, batch_size));
           CosNotification::EventBatch events;
-          events.length(batch_size);
+          events.length (batch_size);
           for (int i = 0; i < num_events; ++i)
             {
               supplier_1->send_events (events);

@@ -49,7 +49,7 @@ TAO_ECG_UDP_Sender::init (RtecEventChannelAdmin::EventChannel_ptr lcl_ec,
 }
 
 void
-TAO_ECG_UDP_Sender::connect (RtecEventChannelAdmin::ConsumerQOS const& sub)
+TAO_ECG_UDP_Sender::connect (RtecEventChannelAdmin::ConsumerQOS const &sub)
 {
   if (CORBA::is_nil (this->lcl_ec_.in ()))
     {
@@ -79,7 +79,7 @@ TAO_ECG_UDP_Sender::connect (RtecEventChannelAdmin::ConsumerQOS const& sub)
 }
 
 void
-TAO_ECG_UDP_Sender::new_connect (RtecEventChannelAdmin::ConsumerQOS const& sub)
+TAO_ECG_UDP_Sender::new_connect (RtecEventChannelAdmin::ConsumerQOS const &sub)
 {
   // Activate with poa.
   RtecEventComm::PushConsumer_var consumer_ref;
@@ -109,7 +109,7 @@ TAO_ECG_UDP_Sender::new_connect (RtecEventChannelAdmin::ConsumerQOS const& sub)
 }
 
 void
-TAO_ECG_UDP_Sender::reconnect (RtecEventChannelAdmin::ConsumerQOS const& sub)
+TAO_ECG_UDP_Sender::reconnect (RtecEventChannelAdmin::ConsumerQOS const &sub)
 {
   // Obtain our object reference from the POA.
   RtecEventComm::PushConsumer_var consumer_ref;
@@ -176,7 +176,7 @@ TAO_ECG_UDP_Sender::push (RtecEventComm::EventSet const &events)
         continue;
       }
 
-      RtecEventComm::Event const& e = events[i];
+      RtecEventComm::Event const &e = events[i];
 
       // We need to modify the TTL field, but copying the entire event
       // would be wasteful; instead we create a new header and only

@@ -76,7 +76,7 @@ Test_Unbounded_Struct_Sequence::run_sii_test (
 
       return 0;
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Test_Struct_Sequence::run_sii_test\n");
     }
@@ -135,8 +135,8 @@ Test_Unbounded_Struct_Sequence::compare (
 
   for (CORBA::ULong i=0; i < s1.size (); i++)
     {
-      Alt_Mapping::Fixed_Struct const& vs1 = s1[i];
-      Alt_Mapping::Fixed_Struct const& vs2 = s2[i];
+      Alt_Mapping::Fixed_Struct const &vs1 = s1[i];
+      Alt_Mapping::Fixed_Struct const &vs2 = s2[i];
 
       if (vs1.l != vs2.l
           || vs1.c != vs2.c
@@ -166,7 +166,7 @@ Test_Unbounded_Struct_Sequence::print_sequence (
 
   for (CORBA::ULong i = 0; i < s.size (); i++)
     {
-      Alt_Mapping::Fixed_Struct const& vs = s[i];
+      Alt_Mapping::Fixed_Struct const &vs = s[i];
 
       ACE_DEBUG ((LM_DEBUG,
                   "Element #%d\n"

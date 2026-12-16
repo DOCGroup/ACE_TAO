@@ -14,7 +14,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 TAO_EC_Timeout_Filter::TAO_EC_Timeout_Filter (
       TAO_EC_Event_Channel_Base *event_channel,
       TAO_EC_ProxyPushSupplier *supplier,
-      TAO_EC_QOS_Info const& qos_info,
+      TAO_EC_QOS_Info const &qos_info,
       RtecEventComm::EventType type,
       RtecEventComm::Time period)
   : event_channel_ (event_channel),
@@ -62,8 +62,7 @@ TAO_EC_Timeout_Filter::~TAO_EC_Timeout_Filter ()
 }
 
 void
-TAO_EC_Timeout_Filter::push_to_proxy (RtecEventComm::EventSet const& event,
-                                      TAO_EC_QOS_Info& qos_info)
+TAO_EC_Timeout_Filter::push_to_proxy (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info)
 {
   qos_info.timer_id_ = this->id_;
 
@@ -101,8 +100,7 @@ TAO_EC_Timeout_Filter::filter_nocopy (RtecEventComm::EventSet &event,
 }
 
 void
-TAO_EC_Timeout_Filter::push (RtecEventComm::EventSet const&,
-                          TAO_EC_QOS_Info&)
+TAO_EC_Timeout_Filter::push (RtecEventComm::EventSet const &, TAO_EC_QOS_Info&)
 {
 }
 
@@ -141,16 +139,13 @@ TAO_EC_Timeout_Filter::max_event_size () const
 }
 
 int
-TAO_EC_Timeout_Filter::can_match (
-      RtecEventComm::EventHeader const&) const
+TAO_EC_Timeout_Filter::can_match (RtecEventComm::EventHeader const &) const
 {
   return 0;
 }
 
 int
-TAO_EC_Timeout_Filter::add_dependencies (
-      RtecEventComm::EventHeader const&,
-      TAO_EC_QOS_Info const &)
+TAO_EC_Timeout_Filter::add_dependencies (RtecEventComm::EventHeader const &, TAO_EC_QOS_Info const &)
 {
   return 0;
 }

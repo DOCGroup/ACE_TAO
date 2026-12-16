@@ -73,7 +73,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               ACE_DEBUG ((LM_DEBUG, "Sending request %u\n", (unsigned) (j+1u)));
               test->process ();
             }
-          catch (CORBA::Exception const& ex)
+          catch (CORBA::Exception const &ex)
             {
               ex._tao_print_exception ("Exception caught during send\n");
             }
@@ -88,7 +88,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "Client shutting down\n"));
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught in client main ():");
       return -1;

@@ -3,7 +3,7 @@
 Timer_imp::Timer_imp (XtAppContext &app,
                       CORBA::Long interval,
                       Stopwatch_display *stopwatch)
-  :stopwatch_ (stopwatch),
+  : stopwatch_ (stopwatch),
    counter_ (0),
    interval_ (interval),
    id_ (0),

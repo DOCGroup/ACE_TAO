@@ -124,9 +124,9 @@ Event_Transceiver::Event_Transceiver (int argc, ACE_TCHAR *argv[])
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("%p\n"),
                       this->host_name_));
-          ACE_Reactor::instance()->remove_handler (sig_set);
-          ACE_Event_Handler::remove_stdin_handler (ACE_Reactor::instance(),
-                                                   ACE_Thread_Manager::instance());
+          ACE_Reactor::instance ()->remove_handler (sig_set);
+          ACE_Event_Handler::remove_stdin_handler (ACE_Reactor::instance (),
+                                                   ACE_Thread_Manager::instance ());
         }
     }
 }

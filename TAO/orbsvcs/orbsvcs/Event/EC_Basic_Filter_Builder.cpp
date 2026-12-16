@@ -40,7 +40,7 @@ TAO_EC_Basic_Filter_Builder:: recursive_build (
     return nullptr;
   }
 
-  RtecEventComm::Event const& e = qos.dependencies[pos].event;
+  RtecEventComm::Event const &e = qos.dependencies[pos].event;
   if (e.header.type == ACE_ES_CONJUNCTION_DESIGNATOR)
     {
       pos++; // Consume the designator
@@ -166,7 +166,7 @@ TAO_EC_Basic_Filter_Builder::
   int count = 0;
   for (i = pos; i != l; ++i)
     {
-      RtecEventComm::Event const& e = qos.dependencies[i].event;
+      RtecEventComm::Event const &e = qos.dependencies[i].event;
       if (e.header.type == ACE_ES_CONJUNCTION_DESIGNATOR
           || e.header.type == ACE_ES_DISJUNCTION_DESIGNATOR
           || e.header.type == ACE_ES_LOGICAL_AND_DESIGNATOR)

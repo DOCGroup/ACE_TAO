@@ -425,11 +425,11 @@ ACE_Filecache::finish (ACE_Filecache_Object *&file)
                                   hashlock,
                                   nullptr);
 
-          file->release ();
+        file->release ();
 
-          this->remove_i (file->filename_);
+        this->remove_i (file->filename_);
 #if 0
-          int result = this->hash_.bind (file->filename (), file);
+        int result = this->hash_.bind (file->filename (), file);
 
           if (result == 0)
             {
@@ -448,26 +448,26 @@ ACE_Filecache::finish (ACE_Filecache_Object *&file)
               }
           }
 #endif
-        }
+      }
 
-        break;
-      default:
-        file->release ();
+      break;
+    default:
+      file->release ();
 
       // Last one using a stale file is resposible for deleting it.
-        if (file->stale_)
-          {
+      if (file->stale_)
+        {
           // Try a lock.  If it succeds, we can delete it now.
           // Otherwise, it will clean itself up later.
-            if (file->lock_.tryacquire_write () == 0)
-              {
-                delete file;
-                file = nullptr;
-              }
-          }
+          if (file->lock_.tryacquire_write () == 0)
+            {
+              delete file;
+              file = nullptr;
+            }
+        }
 
-        break;
-      }
+      break;
+    }
 
   return file;
 }

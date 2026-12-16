@@ -47,21 +47,13 @@ JAWS_IO::JAWS_IO (JAWS_IO_Impl *impl)
 JAWS_IO::~JAWS_IO () = default;
 
 void
-JAWS_IO::send ( ACE_HANDLE handle
-              , ACE_Message_Block *mb
-              , JAWS_Event_Completer *completer
-              , void *act
-              )
+JAWS_IO::send ( ACE_HANDLE handle , ACE_Message_Block *mb , JAWS_Event_Completer *completer , void *act)
 {
   this->impl_->send (handle, mb, completer, act);
 }
 
 void
-JAWS_IO::recv ( ACE_HANDLE handle
-              , ACE_Message_Block *mb
-              , JAWS_Event_Completer *completer
-              , void *act
-              )
+JAWS_IO::recv ( ACE_HANDLE handle , ACE_Message_Block *mb , JAWS_Event_Completer *completer , void *act)
 {
   this->impl_->recv (handle, mb, completer, act);
 }
@@ -72,8 +64,7 @@ JAWS_IO::transmit ( ACE_HANDLE handle
                   , JAWS_Event_Completer *completer
                   , void *act
                   , ACE_Message_Block *header
-                  , ACE_Message_Block *trailer
-                  )
+                  , ACE_Message_Block *trailer)
 {
   this->impl_->transmit (handle, source, completer, act, header, trailer);
 }
@@ -83,8 +74,7 @@ JAWS_IO::send ( ACE_HANDLE handle
               , ACE_Message_Block *mb
               , JAWS_Event_Completer *completer
               , ACE_Time_Value const &tv
-              , void *act
-              )
+              , void *act)
 {
   this->impl_->send (handle, mb, completer, tv, act);
 }
@@ -94,8 +84,7 @@ JAWS_IO::recv ( ACE_HANDLE handle
               , ACE_Message_Block *mb
               , JAWS_Event_Completer *completer
               , ACE_Time_Value const &tv
-              , void *act
-              )
+              , void *act)
 {
   this->impl_->recv (handle, mb, completer, tv, act);
 }
@@ -107,8 +96,7 @@ JAWS_IO::transmit ( ACE_HANDLE handle
                   , ACE_Time_Value const &tv
                   , void *act
                   , ACE_Message_Block *header
-                  , ACE_Message_Block *trailer
-                  )
+                  , ACE_Message_Block *trailer)
 {
   this->impl_->transmit (handle, source, completer, tv, act, header, trailer);
 }

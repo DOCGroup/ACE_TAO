@@ -65,7 +65,7 @@ TAO_CEC_Reactive_Pulling_Strategy::handle_timeout (
 
           this->event_channel_->supplier_admin ()->for_each (&worker);
         }
-      catch (CORBA::Exception const&)
+      catch (CORBA::Exception const &)
         {
           // Ignore all exceptions
         }
@@ -77,7 +77,7 @@ TAO_CEC_Reactive_Pulling_Strategy::handle_timeout (
           policies[i]->destroy ();
         }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // Ignore all exceptions
     }
@@ -120,7 +120,7 @@ TAO_CEC_Reactive_Pulling_Strategy::activate ()
                Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE,
                any);
     }
-  catch (CORBA::Exception const&)
+    catch (CORBA::Exception const &)
     {
     }
 #endif /* TAO_HAS_CORBA_MESSAGING */
@@ -160,7 +160,7 @@ TAO_CEC_Pull_Event::work (TAO_CEC_ProxyPullConsumer *consumer)
     {
       any = consumer->try_pull_from_supplier (has_event);
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // Ignore all exceptions
       return;

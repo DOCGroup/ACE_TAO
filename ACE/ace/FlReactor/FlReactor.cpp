@@ -263,7 +263,7 @@ ACE_FlReactor::reset_timer_interval
 long
 ACE_FlReactor::schedule_timer (ACE_Event_Handler *event_handler,
                                void const *arg,
-                ACE_Time_Value const &delay,
+                               ACE_Time_Value const &delay,
                                ACE_Time_Value const &interval)
 {
   ACE_TRACE ("ACE_FlReactor::schedule_timer");

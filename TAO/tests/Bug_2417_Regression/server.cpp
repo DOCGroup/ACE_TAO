@@ -48,7 +48,7 @@ private:
 };
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -97,7 +97,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::Any orb_level;
       orb_level <<= Messaging::SYNC_NONE;
       CORBA::PolicyList policy_list;
-      policy_list.length(1);
+      policy_list.length (1);
       policy_list[0] = orb->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE,
                                             orb_level);
       policy_manager->set_policy_overrides (policy_list,
@@ -113,7 +113,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "event loop finished\n"));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;
@@ -131,11 +131,11 @@ int
 ThreadPool::svc ()
 {
   try
-  {
-    this->orb_->run ();
-  }
+    {
+      this->orb_->run ();
+    }
   catch (...)
-  {
-  }
+    {
+    }
   return 0;
 }

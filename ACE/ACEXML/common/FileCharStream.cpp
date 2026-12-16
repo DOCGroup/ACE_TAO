@@ -86,7 +86,7 @@ ACEXML_FileCharStream::determine_encoding ()
   // Rewind the stream
   ACE_OS::rewind (this->infile_);
 
-  ACEXML_Char const* temp = ACEXML_Encoding::get_encoding (input);
+  ACEXML_Char const * temp = ACEXML_Encoding::get_encoding (input);
   if (!temp)
     return -1;
   else
@@ -288,13 +288,13 @@ ACEXML_FileCharStream::peek_i ()
 }
 #endif /* ACE_USES_WCHAR */
 
-ACEXML_Char const*
+ACEXML_Char const *
 ACEXML_FileCharStream::getEncoding ()
 {
   return this->encoding_;
 }
 
-ACEXML_Char const*
+ACEXML_Char const *
 ACEXML_FileCharStream::getSystemId ()
 {
   return this->filename_;

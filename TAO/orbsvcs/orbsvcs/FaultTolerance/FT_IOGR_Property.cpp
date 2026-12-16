@@ -316,9 +316,7 @@ TAO_FT_IOGR_Property::get_primary_profile (
 }
 
 CORBA::Boolean
-TAO_FT_IOGR_Property::get_tagged_component (
-    CORBA::Object_ptr const iogr,
-    FT::TagFTGroupTaggedComponent& fgtc) const
+TAO_FT_IOGR_Property::get_tagged_component (CORBA::Object_ptr const iogr, FT::TagFTGroupTaggedComponent &fgtc) const
 {
   TAO_Stub *stub =
     iogr->_stubobj ();
@@ -347,7 +345,7 @@ TAO_FT_IOGR_Property::get_tagged_component (
       // Look for the primary
       if (pfile_tagged.get_component (tc) == 1)
         {
-          TAO_InputCDR cdr (reinterpret_cast<char const*> (tc.component_data.get_buffer ()),
+          TAO_InputCDR cdr (reinterpret_cast<char const *> (tc.component_data.get_buffer ()),
                             tc.component_data.length ());
           CORBA::Boolean byte_order;
 

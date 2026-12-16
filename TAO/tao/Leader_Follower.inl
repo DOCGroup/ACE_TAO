@@ -4,8 +4,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
-TAO_Leader_Follower::TAO_Leader_Follower (TAO_ORB_Core* orb_core,
-                                          TAO_New_Leader_Generator *new_leader_generator)
+TAO_Leader_Follower::TAO_Leader_Follower (TAO_ORB_Core *orb_core, TAO_New_Leader_Generator *new_leader_generator)
   : orb_core_ (orb_core),
     reverse_lock_ (lock_),
     leaders_ (0),

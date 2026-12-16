@@ -55,7 +55,7 @@ Initiator_Server::read_ior (ACE_TCHAR *filename, unsigned int A_B)
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Unable to allocate memory to read ior: %p\n"),
                         -1);
-  }
+    }
 
   ACE_OS::close (f_handle);
   return 0;
@@ -137,8 +137,7 @@ Initiator_Server::init (int argc,
       CORBA::Object_var object_A_obj_var =
         orb->string_to_object (this->object_A_key_);
 
-      this->object_A_var_ =
-        Object_A::_narrow (object_A_obj_var.in());
+      this->object_A_var_ = Object_A::_narrow (object_A_obj_var.in ());
 
       if (CORBA::is_nil (this->object_A_var_.in ()))
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -159,8 +158,7 @@ Initiator_Server::init (int argc,
       CORBA::Object_var object_B_obj_var =
         orb->string_to_object (this->object_B_key_);
 
-      this->object_B_var_ =
-        Object_B::_narrow (object_B_obj_var.in());
+      this->object_B_var_ = Object_B::_narrow (object_B_obj_var.in ());
 
       if (CORBA::is_nil (this->object_B_var_.in ()))
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -178,12 +176,12 @@ Initiator_Server::init (int argc,
 
       this->orb_manager_.activate_poa_manager ();
     }
-  catch (CORBA::SystemException const& sysex)
+  catch (CORBA::SystemException const &sysex)
     {
       sysex._tao_print_exception ("System Exception");
       return -1;
     }
-  catch (CORBA::UserException const& userex)
+  catch (CORBA::UserException const &userex)
     {
       userex._tao_print_exception ("User Exception");
       return -1;
@@ -222,12 +220,12 @@ Initiator_Server::run ()
                   "Initiator_Server::run: Returned from invoke "
                   "foo on Object A\n"));
     }
-  catch (CORBA::SystemException const& sysex)
+  catch (CORBA::SystemException const &sysex)
     {
       sysex._tao_print_exception ("System Exception");
       return -1;
     }
-  catch (CORBA::UserException const& userex)
+  catch (CORBA::UserException const &userex)
     {
       userex._tao_print_exception ("User Exception");
       return -1;
@@ -260,7 +258,7 @@ Initiator_Server::~Initiator_Server ()
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   ACE_DEBUG ((LM_DEBUG,
               "\n \t NestedUpCalls.Triangle_Test: Initiator Server \n\n"));
@@ -281,12 +279,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           initiator_Server.run ();
         }
     }
-  catch (CORBA::SystemException const& sysex)
+  catch (CORBA::SystemException const &sysex)
     {
       sysex._tao_print_exception ("System Exception");
       return -1;
     }
-  catch (CORBA::UserException const& userex)
+  catch (CORBA::UserException const &userex)
     {
       userex._tao_print_exception ("User Exception");
       return -1;

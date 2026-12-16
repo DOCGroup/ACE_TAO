@@ -83,7 +83,7 @@ MT_Client::parse_args ()
 
   while ((c = get_opts ()) != -1)
     switch (c)
-    {
+      {
       case 'd':  // debug flag
         TAO_debug_level++;
         break;
@@ -112,7 +112,8 @@ MT_Client::parse_args ()
                               -1);
         }
         break;
-      case 'i': this->iterations_ = ACE_OS::atoi (get_opts.opt_arg ());
+      case 'i':
+        this->iterations_ = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case 'h':
       case 'n':
@@ -121,16 +122,16 @@ MT_Client::parse_args ()
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                          "usage:  %s\n"
+                           "usage:  %s\n"
                            " [-f] first server ior file\n"
                            " [-g] second server ior file\n"
                            " [-h] third server ior file\n"
                            " [-i] client iterations\n"
                            " [-n] number of client threads\n"
                            " [-s] number of server iterations\n",
-                          this->argv_ [0]),
+                           this->argv_ [0]),
                           -1);
-    }
+      }
 
   // Indicates successful parsing of command line.
   return 0;
@@ -156,7 +157,7 @@ MT_Client::run ()
                                        nullptr);
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("MT_Client:run");
       return -1;
@@ -210,14 +211,14 @@ MT_Client::init (int argc, ACE_TCHAR **argv,
       CORBA::Object_var object_var =
         this->orb_var_->string_to_object (this->object_key_);
 
-      if (CORBA::is_nil (object_var.in()))
+      if (CORBA::is_nil (object_var.in ()))
           ACE_ERROR_RETURN ((LM_ERROR,
                              "No proper object has been returned.\n"),
                             -1);
 
-      this->mT_Object_var_ = MT_Object::_narrow (object_var.in());
+      this->mT_Object_var_ = MT_Object::_narrow (object_var.in ());
 
-      if (CORBA::is_nil (this->mT_Object_var_.in()))
+      if (CORBA::is_nil (this->mT_Object_var_.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "We have no proper reference to the Object.\n"),
@@ -228,7 +229,7 @@ MT_Client::init (int argc, ACE_TCHAR **argv,
         ACE_DEBUG ((LM_DEBUG, "We have a proper reference to the Object.\n"));
 
       CORBA::Object_var poa_object =
-        this->orb_var_->resolve_initial_references("RootPOA");
+        this->orb_var_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -243,7 +244,7 @@ MT_Client::init (int argc, ACE_TCHAR **argv,
 
       poa_manager->activate ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("MT_Client::init");
       return -1;
@@ -256,7 +257,7 @@ MT_Client::init (int argc, ACE_TCHAR **argv,
 // This function runs the test.
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int result = 0;
 
@@ -326,7 +327,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb_manager.fini ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("main");
     }

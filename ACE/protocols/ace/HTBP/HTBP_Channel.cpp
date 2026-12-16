@@ -347,10 +347,7 @@ ACE::HTBP::Channel::pre_recv()
 
 /// Recv an @a n byte buffer from the connected socket.
 ssize_t
-ACE::HTBP::Channel::recv (void *buf,
-                 size_t n,
-                 int flags,
-                 ACE_Time_Value const *timeout)
+ACE::HTBP::Channel::recv (void *buf, size_t n, int flags, ACE_Time_Value const* timeout)
 {
   ssize_t result = 0;
   if (this->pre_recv() == -1 && this->leftovers_.length() == 0)
@@ -380,9 +377,7 @@ ACE::HTBP::Channel::recv (void *buf,
 
   /// Recv an @a n byte buffer from the connected socket.
 ssize_t
-ACE::HTBP::Channel::recv (void *buf,
-                 size_t n,
-                 ACE_Time_Value const *timeout)
+ACE::HTBP::Channel::recv (void *buf, size_t n, ACE_Time_Value const* timeout)
 {
   ssize_t result = 0;
   if (this->pre_recv() == -1)
@@ -414,9 +409,7 @@ ACE::HTBP::Channel::recv (void *buf,
 
   /// Recv an @c iovec of size @a n from the connected socket.
 ssize_t
-ACE::HTBP::Channel::recvv (iovec iov[],
-                  int iovcnt,
-                  ACE_Time_Value const *timeout)
+ACE::HTBP::Channel::recvv (iovec iov[], int iovcnt, ACE_Time_Value const* timeout)
 {
   ssize_t result = 0;
   if (this->pre_recv() == -1)
@@ -462,8 +455,7 @@ ACE::HTBP::Channel::recvv (iovec iov[],
 }
 
 ssize_t
-ACE::HTBP::Channel::recvv (iovec *io_vec,
-                  ACE_Time_Value const *timeout)
+ACE::HTBP::Channel::recvv (iovec *io_vec, ACE_Time_Value const* timeout)
 {
   ssize_t result = 0;
   if (this->pre_recv() == -1)
@@ -501,10 +493,7 @@ ACE::HTBP::Channel::recvv (iovec *io_vec,
 }
 
 ssize_t
-ACE::HTBP::Channel::send (const void *buf,
-                 size_t n,
-                 int flags,
-                 ACE_Time_Value const *timeout)
+ACE::HTBP::Channel::send (const void *buf, size_t n, int flags, ACE_Time_Value const* timeout)
 {
   ssize_t result = 0;
   if (this->filter_->send_data_header(n,this) == -1)
@@ -524,9 +513,7 @@ ACE::HTBP::Channel::send (const void *buf,
 }
 
 ssize_t
-ACE::HTBP::Channel::send (const void *buf,
-                  size_t n,
-                  ACE_Time_Value const *timeout)
+ACE::HTBP::Channel::send (const void *buf, size_t n, ACE_Time_Value const* timeout)
 {
   ssize_t result = 0;
   if (this->filter_ == nullptr)
@@ -550,9 +537,7 @@ ACE::HTBP::Channel::send (const void *buf,
 }
 
 ssize_t
-ACE::HTBP::Channel::sendv (const iovec iov[],
-                           int iovcnt,
-                           ACE_Time_Value const *timeout)
+ACE::HTBP::Channel::sendv (const iovec iov[], int iovcnt, ACE_Time_Value const* timeout)
 {
   if (this->ace_stream_.get_handle() == ACE_INVALID_HANDLE)
   {

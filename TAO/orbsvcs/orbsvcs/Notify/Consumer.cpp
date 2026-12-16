@@ -77,7 +77,7 @@ TAO_Notify_Consumer::proxy ()
 }
 
 void
-TAO_Notify_Consumer::qos_changed (TAO_Notify_QoSProperties const& qos_properties)
+TAO_Notify_Consumer::qos_changed (TAO_Notify_QoSProperties const &qos_properties)
 {
   this->max_batch_size_ = qos_properties.maximum_batch_size ();
 }
@@ -811,10 +811,10 @@ TAO_Notify_Consumer::is_alive (bool allow_nil_consumer)
           status = false;
         }
       else if (do_liveliness_check || allow_nil_consumer)
-      {
-        last_ping_ = now;
-        status = !rtt_obj_->_non_existent ();
-      }
+        {
+          last_ping_ = now;
+          status = !rtt_obj_->_non_existent ();
+        }
       else
         {
           status = true;

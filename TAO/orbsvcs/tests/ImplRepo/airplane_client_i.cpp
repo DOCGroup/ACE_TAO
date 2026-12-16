@@ -68,7 +68,7 @@ Airplane_Client_i::get_planes (size_t count)
 
           ACE_DEBUG ((LM_DEBUG, "Plane %d is %C\n", i, response.in ()));
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const &ex)
         {
           ACE_ERROR ((LM_ERROR, "Plane %d exception:\n", i));
           ex._tao_print_exception ("get_planes");
@@ -123,13 +123,13 @@ Airplane_Client_i::init (int argc, ACE_TCHAR **argv)
       CORBA::Object_var server_object =
         this->orb_->string_to_object (this->server_key_);
 
-      this->server_ = Paper_Airplane_Server::_narrow (server_object.in());
+      this->server_ = Paper_Airplane_Server::_narrow (server_object.in ());
 
       if (CORBA::is_nil (server_object.in ()))
         ACE_ERROR_RETURN ((LM_ERROR,
           "Error: invalid server key <%s>\n", this->server_key_), -1);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Airplane_Client_i::init");
       return -1;

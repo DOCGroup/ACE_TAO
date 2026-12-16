@@ -57,7 +57,7 @@ public:
     return 0;
   }
 
-  ACE_Thread_ID const& thread_id ()
+  ACE_Thread_ID const & thread_id ()
   {
     return thread_id_;
   }
@@ -140,7 +140,7 @@ public:
 
   int shut_down ();
 
-  ACE_Thread_ID const& thread_id (Worker *worker);
+  ACE_Thread_ID const & thread_id (Worker *worker);
 
   int return_to_work (Worker *worker) override
   {
@@ -178,7 +178,7 @@ private:
   int shutdown_;
   ACE_Mutex workers_lock_;
   ACE_Condition<ACE_Mutex> workers_cond_;
-  ACE_Unbounded_Queue<Worker* > workers_;
+  ACE_Unbounded_Queue<Worker*> workers_;
 };
 // Listing 1
 
@@ -191,7 +191,7 @@ int
 Manager::shut_down ()
 {
   ACE_TRACE ("Manager::shut_down");
-  ACE_Unbounded_Queue<Worker* >::ITERATOR iter =
+  ACE_Unbounded_Queue<Worker*>::ITERATOR iter =
     this->workers_.begin ();
   Worker **worker_ptr {};
   do
@@ -230,7 +230,7 @@ Manager::shut_down ()
   return 0;
 }
 
-ACE_Thread_ID const&
+ACE_Thread_ID const &
 Manager::thread_id (Worker *worker)
 {
   return worker->thread_id ();

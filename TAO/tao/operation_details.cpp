@@ -42,7 +42,7 @@ TAO_Operation_Details::corba_exception (char const *id) const
 }
 
 bool
-TAO_Operation_Details::has_exception (::CORBA::Exception& ex) const
+TAO_Operation_Details::has_exception (::CORBA::Exception &ex) const
 {
   for (CORBA::ULong i = 0; i != this->ex_count_; ++i)
     {

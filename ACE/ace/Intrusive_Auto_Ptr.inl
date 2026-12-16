@@ -97,12 +97,12 @@ ACE_Intrusive_Auto_Ptr<X>::operator = (ACE_Intrusive_Auto_Ptr<X> const &rhs)
 
 /// Copy constructor from a derived class.
 template<class X> template <class U> ACE_INLINE
-ACE_Intrusive_Auto_Ptr<X>::ACE_Intrusive_Auto_Ptr (ACE_Intrusive_Auto_Ptr<U> const & rhs)
+ACE_Intrusive_Auto_Ptr<X>::ACE_Intrusive_Auto_Ptr (ACE_Intrusive_Auto_Ptr<U> const &rhs)
 {
   // note implicit cast from U* to T* so illegal copy will generate a
   // compiler warning here
   this->rep_ = rhs.operator-> ();
-  X::intrusive_add_ref(this->rep_);
+  X::intrusive_add_ref (this->rep_);
 }
 
   /// Equality operator that returns @c true if both
@@ -112,18 +112,22 @@ ACE_Intrusive_Auto_Ptr<X>::ACE_Intrusive_Auto_Ptr (ACE_Intrusive_Auto_Ptr<U> con
    * @note It also returns @c true if both objects have just been
    *       instantiated and not used yet.
    */
-template<class T, class U> ACE_INLINE bool operator==(ACE_Intrusive_Auto_Ptr<T> const & a, ACE_Intrusive_Auto_Ptr<U> const & b)
+template<class T, class U> ACE_INLINE bool
+operator== (ACE_Intrusive_Auto_Ptr<T> const &a,
+            ACE_Intrusive_Auto_Ptr<U> const &b)
 {
     return a.get() == b.get();
 }
 
 /// Inequality operator, which is the opposite of equality.
-template<class T, class U> ACE_INLINE bool operator!=(ACE_Intrusive_Auto_Ptr<T> const & a, ACE_Intrusive_Auto_Ptr<U> const & b)
+template<class T, class U> ACE_INLINE bool
+operator!= (ACE_Intrusive_Auto_Ptr<T> const &a,
+            ACE_Intrusive_Auto_Ptr<U> const &b)
 {
     return a.get() != b.get();
 }
 
-template<class T, class U> ACE_INLINE bool operator==(ACE_Intrusive_Auto_Ptr<T> const & a, U * b)
+template<class T, class U> ACE_INLINE bool operator== (ACE_Intrusive_Auto_Ptr<T> const &a, U *b)
 {
     return a.get() == b;
 }
@@ -133,12 +137,12 @@ template<class T, class U> ACE_INLINE bool operator!=(ACE_Intrusive_Auto_Ptr<T> 
     return a.get() != b;
 }
 
-template<class T, class U> ACE_INLINE bool operator==(T * a, ACE_Intrusive_Auto_Ptr<U> const & b)
+template<class T, class U> ACE_INLINE bool operator== (T *a, ACE_Intrusive_Auto_Ptr<U> const &b)
 {
     return a == b.get();
 }
 
-template<class T, class U> ACE_INLINE bool operator!=(T * a, ACE_Intrusive_Auto_Ptr<U> const & b)
+template<class T, class U> ACE_INLINE bool operator!= (T *a, ACE_Intrusive_Auto_Ptr<U> const &b)
 {
     return a != b.get();
 }

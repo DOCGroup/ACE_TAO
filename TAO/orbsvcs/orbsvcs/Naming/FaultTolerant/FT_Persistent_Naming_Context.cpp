@@ -39,7 +39,7 @@ TAO_FT_Persistent_Naming_Context::is_object_group (CORBA::Object_ptr obj) const
 }
 
 CORBA::Object_ptr
-TAO_FT_Persistent_Naming_Context::resolve (CosNaming::Name const& n)
+TAO_FT_Persistent_Naming_Context::resolve (CosNaming::Name const &n)
 {
   // Invoke the base class resolve operation to acquire the object at the
   // specified compound name.
@@ -71,13 +71,13 @@ TAO_FT_Persistent_Naming_Context::resolve (CosNaming::Name const& n)
     // next object reference from the object group.
     resolved_ref = this->naming_manager_impl_->next_member (resolved_ref.in ());
   }
-  catch (PortableGroup::ObjectGroupNotFound const&)
+  catch (PortableGroup::ObjectGroupNotFound const &)
   {
     // This is apparently not an object group, so we should return the
     // object reference itself
     // No action required
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
      ex._tao_print_exception (
         ACE_TEXT ("TAO_FT_Persistent_Naming_Context::resolve ")

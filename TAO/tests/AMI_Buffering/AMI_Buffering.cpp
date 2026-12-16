@@ -11,7 +11,7 @@ AMI_Buffering::AMI_Buffering (CORBA::ORB_ptr orb,
 }
 
 AMI_Buffering::Nest_Guard::Nest_Guard (AMI_Buffering &a)
-  :target_(a)
+  : target_ (a)
 {
   ++target_.nest_;
   if (target_.nest_ > target_.max_nest_)
@@ -33,7 +33,7 @@ AMI_Buffering::receive_data (Test::Payload const &the_payload)
       AMI_Buffering::Nest_Guard ng (*this);
       this->admin_->request_received (the_payload.length ());
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       ACE_DEBUG ((LM_DEBUG,"(%P|%t) DEBUG: AMI_Buffering::receive_data"));
     }

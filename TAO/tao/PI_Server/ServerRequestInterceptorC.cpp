@@ -49,16 +49,14 @@ namespace TAO
 
 PortableInterceptor::ServerRequestInterceptor_ptr
 TAO::Objref_Traits<PortableInterceptor::ServerRequestInterceptor>::duplicate (
-    PortableInterceptor::ServerRequestInterceptor_ptr p
-  )
+    PortableInterceptor::ServerRequestInterceptor_ptr p)
 {
   return PortableInterceptor::ServerRequestInterceptor::_duplicate (p);
 }
 
 void
 TAO::Objref_Traits<PortableInterceptor::ServerRequestInterceptor>::release (
-    PortableInterceptor::ServerRequestInterceptor_ptr p
-  )
+    PortableInterceptor::ServerRequestInterceptor_ptr p)
 {
   ::CORBA::release (p);
 }
@@ -72,8 +70,7 @@ TAO::Objref_Traits<PortableInterceptor::ServerRequestInterceptor>::nil ()
 ::CORBA::Boolean
 TAO::Objref_Traits<PortableInterceptor::ServerRequestInterceptor>::marshal (
     PortableInterceptor::ServerRequestInterceptor_ptr p,
-    TAO_OutputCDR & cdr
-  )
+    TAO_OutputCDR & cdr)
 {
   return ::CORBA::Object::marshal (p, cdr);
 }
@@ -124,10 +121,7 @@ PortableInterceptor::ServerRequestInterceptor::_tao_release (ServerRequestInterc
 }
 
 ::CORBA::Boolean
-PortableInterceptor::ServerRequestInterceptor::_is_a (
-    char const *value
-
-  )
+PortableInterceptor::ServerRequestInterceptor::_is_a (char const *value)
 {
   if (
       !std::strcmp (value, "IDL:omg.org/PortableInterceptor/Interceptor:1.0") ||

@@ -11,15 +11,13 @@ TAO_IORManip_Filter::~TAO_IORManip_Filter () = default;
 TAO_IORManip_Filter::TAO_IORManip_Filter () = default;
 
 CORBA::Object_ptr
-TAO_IORManip_Filter::sanitize_profiles (CORBA::Object_ptr object,
-                                        TAO_Profile* profile)
+TAO_IORManip_Filter::sanitize_profiles (CORBA::Object_ptr object, TAO_Profile *profile)
 {
   return this->sanitize (object, profile);
 }
 
 CORBA::Object_ptr
-TAO_IORManip_Filter::sanitize (CORBA::Object_ptr object,
-                               TAO_Profile* guideline)
+TAO_IORManip_Filter::sanitize (CORBA::Object_ptr object, TAO_Profile *guideline)
 {
   TAO_MProfile profiles = object->_stubobj ()->base_profiles ();
   TAO_MProfile new_profiles (profiles.profile_count ());

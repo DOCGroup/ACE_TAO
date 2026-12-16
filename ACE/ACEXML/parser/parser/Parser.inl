@@ -105,7 +105,7 @@ ACEXML_Parser::isCombiningchar (ACEXML_Char const c) const
   ACE_UNUSED_ARG (c);
       return 0;
 #endif /* ACE_USES_WCHAR */
-    }
+}
 
 ACEXML_INLINE int
 ACEXML_Parser::isDigit (ACEXML_Char const c) const
@@ -184,7 +184,7 @@ ACEXML_Parser::skip_whitespace_count (ACEXML_Char *peeky)
   ACEXML_Char dummy;
   ACEXML_Char &forward = (peeky == nullptr ? dummy : *peeky);
 
-  for (;this->is_whitespace ((forward = this->peek ())); ++wscount)
+  for (; this->is_whitespace ((forward = this->peek ())); ++wscount)
     this->get ();
   return wscount;
 }
@@ -244,7 +244,7 @@ ACEXML_Parser::peek ()
 }
 
 ACEXML_INLINE int
-ACEXML_Parser::parse_token (ACEXML_Char const* keyword)
+ACEXML_Parser::parse_token (ACEXML_Char const *keyword)
 {
   if (keyword == nullptr)
     {

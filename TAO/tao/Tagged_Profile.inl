@@ -51,7 +51,7 @@ TAO_Tagged_Profile::profile_index () const
   return this->profile_index_;
 }
 
-ACE_INLINE char const*
+ACE_INLINE char const *
 TAO_Tagged_Profile::type_id () const
 {
   return this->type_id_ == nullptr ? "" : this->type_id_;

@@ -23,7 +23,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int opt;
   while ((opt = ACE_OS::getopt (argc, argv, "s:?h")) != EOF)
     {
-    switch(opt)
+    switch (opt)
       {
       case 's':
         selector = ACE_OS::atoi (optarg);

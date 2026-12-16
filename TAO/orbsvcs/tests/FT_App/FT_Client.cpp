@@ -51,7 +51,7 @@ private:
 
   int argc_;
   ACE_TCHAR ** argv_;
-  ACE_TCHAR const * inFileName_;
+  ACE_TCHAR const *inFileName_;
   FILE *inFile_;
   FILE *commandIn_;
 
@@ -65,7 +65,7 @@ private:
 
   StringVec replica_iors_;
   size_t replica_pos_;
-  char const * replica_name_;
+  char const *replica_name_;
   FT_TEST::TestReplica_var replica_;
 };
 
@@ -440,7 +440,7 @@ int FTClientMain::pass (
               // not quite sure why, yet.  Dale
               this->replica_->is_alive();
             }
-            catch (CORBA::Exception const&)
+            catch (CORBA::Exception const &)
             {
               ACE_OS::fprintf (stdout, "FT Client: Ignoring expected exception during shutdown.\n");
               ; // ignore exception during shutdown
@@ -545,7 +545,7 @@ int FTClientMain::run ()
       {
         result = pass (counter, more, command, retry);
       }
-      catch (CORBA::SystemException const& sysex)
+      catch (CORBA::SystemException const & sysex)
       {
         ACE_OS::fprintf (stdout, "FT Client: Caught system exception:\n");
         sysex._tao_print_exception ("FT Client");
@@ -606,7 +606,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     {
       result = app.run ();
     }
-    catch (CORBA::Exception const& ex)
+    catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("FT_Client::main\t\n");
       result = -1;

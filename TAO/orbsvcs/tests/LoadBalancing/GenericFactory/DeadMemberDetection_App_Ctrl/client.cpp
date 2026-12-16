@@ -333,7 +333,7 @@ int hang_member_rand_test (CORBA::ORB_ptr orb,
       if (status == 0)
         locations.push_back (the_string.in ());
 
-     if (iter == 3)
+      if (iter == 3)
       {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t)Request %d should not complete\n"), iter));
         status = 1;
@@ -385,7 +385,7 @@ int hang_member_rand_test (CORBA::ORB_ptr orb,
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int status = 0;
   try
@@ -443,7 +443,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Exception caught in client.cpp:");
       status = 1;

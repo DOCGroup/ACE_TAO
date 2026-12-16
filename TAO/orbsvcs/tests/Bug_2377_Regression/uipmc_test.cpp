@@ -24,7 +24,7 @@ test_sleep (int microsec)
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("u:c:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("u:c:"));
   const unsigned char full_success = 0x03;
   unsigned char success = 0;
 
@@ -65,7 +65,7 @@ class ORBThread
   : public ACE_Task_Base
 {
 public:
-  ORBThread (CORBA::ORB_ptr orb, ACE_Manual_Event& me, ACE_Thread_Manager *thr_mgr)
+  ORBThread (CORBA::ORB_ptr orb, ACE_Manual_Event &me, ACE_Thread_Manager *thr_mgr)
     : ACE_Task_Base (thr_mgr)
     , orb_ (CORBA::ORB::_duplicate (orb))
     , me_ (me)
@@ -80,7 +80,7 @@ public:
         this->me_.signal ();
         this->orb_->run ();
       }
-    catch (CORBA::Exception const& ex)
+    catch (CORBA::Exception const &ex)
       {
         ex._tao_print_exception ("Exception caught in ORBThread:");
         return -1;
@@ -91,7 +91,7 @@ public:
 
 private:
   CORBA::ORB_var orb_;
-  ACE_Manual_Event& me_;
+  ACE_Manual_Event &me_;
 };
 
 class ClientThread
@@ -131,7 +131,7 @@ public:
             test_sleep (CLIENT_SLEEP_TIME);
           }
       }
-    catch (CORBA::Exception const& ex)
+    catch (CORBA::Exception const &ex)
       {
         ex._tao_print_exception ("Exception caught in ClientThread:");
         return -1;
@@ -159,7 +159,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+        orb->resolve_initial_references ("RootPOA");
 
       PortableGroup::GOA_var root_poa =
         PortableGroup::GOA::_narrow (poa_object.in ());
@@ -237,7 +237,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught in main ():");
       return 4;

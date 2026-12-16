@@ -6,8 +6,8 @@ Messenger_i::Messenger_i (
    CORBA::ORB_ptr orb,
    SSLIOP::Current_ptr ssliop_current
 )
-: orb_(CORBA::ORB::_duplicate(orb)),
-  ssliop_current_(SSLIOP::Current::_duplicate(ssliop_current))
+: orb_ (CORBA::ORB::_duplicate (orb)),
+  ssliop_current_ (SSLIOP::Current::_duplicate (ssliop_current))
   {
   }
 
@@ -15,11 +15,7 @@ Messenger_i::~Messenger_i ()
   {
   }
 
-CORBA::Boolean Messenger_i::send_message (
-    char const * user_name,
-    char const * subject,
-    char *& message
-  )
+CORBA::Boolean Messenger_i::send_message (char const * user_name, char const *subject, char *& message)
   {
     if (ssliop_current_->no_context())
       {
@@ -37,9 +33,7 @@ CORBA::Boolean Messenger_i::send_message (
   }
 
 
-void Messenger_i::shutdown (
-      char const * user_name
-    )
+void Messenger_i::shutdown (char const *user_name)
 {
   if ( ! (ssliop_current_->no_context()) )
   {

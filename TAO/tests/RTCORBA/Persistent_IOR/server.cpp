@@ -335,16 +335,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       create_poa_and_servant_with_tp_policy (orb.in (),
                                              rt_orb.in (),
-                                             root_poa.in  (),
+                                             root_poa.in (),
                                              poa_manager.in ());
 
       create_poa_and_servant_with_persistent_policy (orb.in (),
-                                                     root_poa.in  (),
+                                                     root_poa.in (),
                                                      poa_manager.in ());
 
       create_poa_with_tp_and_persistent_policy (orb.in (),
                                                 rt_orb.in (),
-                                                root_poa.in  (),
+                                                root_poa.in (),
                                                 poa_manager.in ());
 
       poa_manager->activate ();

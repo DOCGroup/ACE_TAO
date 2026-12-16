@@ -57,7 +57,7 @@ int Quoter_Factory_i::init ()
           CORBA::String_var quoter_ior =
             TAO_ORB_Core_instance()->orb()->object_to_string (quoter_var.in ());
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception (location_string);
           return -1;
@@ -210,7 +210,7 @@ Quoter_i::copy (CosLifeCycle::FactoryFinder_ptr there,
       lifeCycleObject_ptr =
         CosLifeCycle::LifeCycleObject::_duplicate ((CosLifeCycle::LifeCycleObject_ptr) quoter_var.in());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_ERROR ((LM_ERROR, "Quoter_i::copy - %C\n", exception_message));
       ex._tao_print_exception ("Exception");

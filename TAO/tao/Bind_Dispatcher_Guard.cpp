@@ -9,9 +9,9 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 TAO_Bind_Dispatcher_Guard::TAO_Bind_Dispatcher_Guard (CORBA::ULong request_id,
                                                       TAO_Reply_Dispatcher *rd,
                                                       TAO_Transport_Mux_Strategy *tms)
-  : status_(TAO_Bind_Dispatcher_Guard::UNBIND),
-    request_id_(request_id),
-    tms_(tms)
+  : status_ (TAO_Bind_Dispatcher_Guard::UNBIND),
+    request_id_ (request_id),
+    tms_ (tms)
 {
   int const retval =
     this->tms_->bind_dispatcher (this->request_id_, rd);

@@ -38,7 +38,7 @@ ACE_DLL_Handle::~ACE_DLL_Handle ()
 
 ACE_ALLOC_HOOK_DEFINE(ACE_DLL_Handle)
 
-ACE_TCHAR const  *
+ACE_TCHAR const *
 ACE_DLL_Handle::dll_name () const
 {
   ACE_TRACE ("ACE_DLL_Handle::dll_name");
@@ -637,7 +637,7 @@ ACE_DLL_Manager::unload_policy (u_long unload_policy)
                 this->handle_vector_[i]->refcount () == 0)
               this->handle_vector_[i]->close (1);
           }
-      }
+    }
 }
 
 int

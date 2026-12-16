@@ -115,7 +115,7 @@ TAO_GIOP_Message_Generator_Parser_10::write_request_header (
 bool
 TAO_GIOP_Message_Generator_Parser_10::write_locate_request_header (
     CORBA::ULong request_id,
-    TAO_Target_Specification  &spec,
+    TAO_Target_Specification &spec,
     TAO_OutputCDR &msg)
 {
   msg << request_id;

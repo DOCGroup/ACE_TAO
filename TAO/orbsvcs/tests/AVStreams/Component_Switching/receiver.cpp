@@ -267,7 +267,7 @@ Receiver::shut_down ()
                                                  this->receiver_name_,
                                                  mmdevice_obj.in ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Receiver::shut_down");
     }
@@ -301,9 +301,7 @@ ACE_TMAIN (int argc,
                                       root_poa.in ());
 
       Receiver receiver;
-      int result =
-        receiver.parse_args (argc,
-                             argv);
+      int result = receiver.parse_args (argc, argv);
       if (result == -1)
       {
         return -1;
@@ -341,7 +339,7 @@ ACE_TMAIN (int argc,
 
       ACE_OS::fclose (output_file);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("receiver::init");
       return -1;

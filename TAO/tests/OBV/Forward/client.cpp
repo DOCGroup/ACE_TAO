@@ -74,7 +74,7 @@ dump_tree (TreeController *tc)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -121,17 +121,17 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Obtain reference to the object.
       CORBA::Object_var tmp =
-        orb->string_to_object(ior);
+        orb->string_to_object (ior);
 
-      Test_var test = Test::_narrow(tmp.in ());
+      Test_var test = Test::_narrow (tmp.in ());
 
       if (CORBA::is_nil (test.in ()))
-      {
-        ACE_ERROR_RETURN ((LM_DEBUG,
-                           "Nil Test reference <%s>\n",
-                           ior),
-                          1);
-      }
+        {
+          ACE_ERROR_RETURN ((LM_DEBUG,
+                             "Nil Test reference <%s>\n",
+                             ior),
+                            1);
+        }
 
       // Now build simple graph (tree in our case).
 

@@ -20,12 +20,12 @@ Today::operator new (size_t bytes)
   return ::new char[bytes];
 }
 void *
-Today::operator new (size_t bytes, std::nothrow_t const&)
+Today::operator new (size_t bytes, std::nothrow_t const &)
 {
   return ::new (std::nothrow) char[bytes];
 }
 void
-Today::operator delete (void *p, std::nothrow_t const&) noexcept
+Today::operator delete (void *p, std::nothrow_t const &) noexcept
 {
   delete [] static_cast <char *> (p);
 }

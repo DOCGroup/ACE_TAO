@@ -6,7 +6,7 @@
 #include "ace/OS_NS_unistd.h"
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   RND_Driver driver;
   return driver.run (argc, argv);
@@ -190,7 +190,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Random");
       return 1;
@@ -199,7 +199,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 }
 
 void
-RND_Driver::timer (CORBA::Any const &e)
+RND_Driver::timer (CORBA::Any const & e)
 {
   int r = ACE_OS::rand ();
   if (r < 0)
@@ -276,7 +276,7 @@ RND_Driver::timer (CORBA::Any const &e)
 }
 
 void
-RND_Driver::event (CORBA::Any const &e)
+RND_Driver::event (CORBA::Any const & e)
 {
   this->timer (e);
 }
@@ -293,7 +293,7 @@ RND_Consumer::connect (CosEventChannelAdmin::ConsumerAdmin_ptr admin)
         this->proxy_ = admin->obtain_push_supplier ();
       }
     proxy =
-      CosEventChannelAdmin::ProxyPushSupplier::_duplicate(this->proxy_.in ());
+      CosEventChannelAdmin::ProxyPushSupplier::_duplicate (this->proxy_.in ());
   }
   CosEventComm::PushConsumer_var me =
     this->_this ();
@@ -315,7 +315,7 @@ RND_Consumer::disconnect ()
 }
 
 void
-RND_Consumer::push (CORBA::Any const &event)
+RND_Consumer::push (CORBA::Any const & event)
 {
   this->driver_->event (event);
 }
@@ -338,7 +338,7 @@ RND_Supplier::connect (CosEventChannelAdmin::SupplierAdmin_ptr admin)
       }
 
     proxy =
-      CosEventChannelAdmin::ProxyPushConsumer::_duplicate(this->proxy_.in ());
+      CosEventChannelAdmin::ProxyPushConsumer::_duplicate (this->proxy_.in ());
   }
   CosEventComm::PushSupplier_var me;
 
@@ -387,7 +387,7 @@ RND_Supplier::push (CORBA::Any &event)
     }
 
     proxy =
-      CosEventChannelAdmin::ProxyPushConsumer::_duplicate(this->proxy_.in ());
+      CosEventChannelAdmin::ProxyPushConsumer::_duplicate (this->proxy_.in ());
   }
 
   proxy->push (event);
@@ -413,7 +413,7 @@ RND_Supplier::svc ()
 
           this->push_new_event ();
         }
-      catch (CORBA::Exception const&)
+      catch (CORBA::Exception const &)
         {
         }
       if (i * 100 / niterations >= percent)

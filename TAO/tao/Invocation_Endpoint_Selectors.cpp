@@ -16,8 +16,7 @@ TAO_Invocation_Endpoint_Selector::~TAO_Invocation_Endpoint_Selector () = default
 TAO_Default_Endpoint_Selector::~TAO_Default_Endpoint_Selector () = default;
 
 void
-TAO_Default_Endpoint_Selector::select_endpoint (TAO::Profile_Transport_Resolver *r,
-                                                ACE_Time_Value *max_wait_time)
+  TAO_Default_Endpoint_Selector::select_endpoint (TAO::Profile_Transport_Resolver *r, ACE_Time_Value *max_wait_time)
 {
   do
     {
@@ -31,7 +30,7 @@ TAO_Default_Endpoint_Selector::select_endpoint (TAO::Profile_Transport_Resolver 
            r->profile ()->supports_non_blocking_oneways ()))
         {
           if (r->profile ()->endpoint_count () > 1 &&
-              r->use_parallel_connect())
+              r->use_parallel_connect ())
             {
               TAO_Endpoint *ep = r->profile ()->endpoint ();
 

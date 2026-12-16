@@ -103,7 +103,7 @@ Test_Client_Module::init (int argc, ACE_TCHAR *argv[])
                             1);
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Test_Client_Module::init"));
 
@@ -126,8 +126,7 @@ Test_Client_Module::init (int argc, ACE_TCHAR *argv[])
 int
 Test_Client_Module::fini ()
 {
-  ACE_DEBUG ((LM_INFO,
-              "Client is being finalized.\n"));
+  ACE_DEBUG ((LM_INFO, "Client is being finalized.\n"));
 
   // Pre-Test_Client_Module termination steps.
   // Explicitly clean up singletons and other objects created by TAO
@@ -175,7 +174,7 @@ Test_Client_Module::svc ()
       // the ORB.
       (void) this->test_.out ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Test_Client_Module::svc"));
       return -1;

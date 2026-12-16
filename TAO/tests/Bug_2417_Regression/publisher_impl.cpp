@@ -59,7 +59,7 @@ int Publisher_impl::Worker::svc ()
   bool doShutdown = false;
   unsigned long iteration = 0;
   ACE_Time_Value tv;
-  tv.set(0.01);
+  tv.set (0.01);
   while (!terminated)
     {
       data += 0.01;
@@ -110,7 +110,7 @@ int Publisher_impl::Worker::svc ()
       if (doShutdown)
         owner->shutdown ();
       else
-        ACE_OS::sleep(tv);
+        ACE_OS::sleep (tv);
     }
   return 0;
 }

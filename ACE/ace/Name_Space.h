@@ -38,7 +38,7 @@ public:
 
   ACE_Name_Binding (ACE_Name_Binding const &);
 
-  ACE_Name_Binding const& operator= (ACE_Name_Binding const &);
+  ACE_Name_Binding const & operator= (ACE_Name_Binding const &);
 
   ~ACE_Name_Binding ();
 

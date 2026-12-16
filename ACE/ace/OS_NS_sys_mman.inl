@@ -50,10 +50,10 @@ ACE_OS::mmap (void *addr,
       addr = 0;
     }
   else if (addr == 0)   // can not map to address 0
-  {
-    errno = EINVAL;
-    return MAP_FAILED;
-  }
+    {
+      errno = EINVAL;
+      return MAP_FAILED;
+    }
 
   int nt_flags = 0;
   ACE_HANDLE local_handle = ACE_INVALID_HANDLE;

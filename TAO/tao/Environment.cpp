@@ -11,7 +11,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-CORBA::Environment::Environment (CORBA::Environment const& rhs)
+CORBA::Environment::Environment (CORBA::Environment const &rhs)
   : exception_ (nullptr)
   , previous_ (nullptr)
 {
@@ -26,8 +26,8 @@ CORBA::Environment::Environment (TAO_ORB_Core* orb_core)
   orb_core->default_environment (this);
 }
 
-CORBA::Environment&
-CORBA::Environment::operator= (CORBA::Environment const& rhs)
+CORBA::Environment &
+CORBA::Environment::operator= (CORBA::Environment const &rhs)
 {
   CORBA::Environment tmp (rhs);
   {
@@ -93,7 +93,7 @@ CORBA::Environment::clear ()
   this->exception_ = nullptr;
 }
 
-CORBA::Environment&
+CORBA::Environment &
 CORBA::Environment::default_environment ()
 {
   // If we are using native C++ exceptions the user is *not* supposed
@@ -153,7 +153,7 @@ CORBA::Environment::exception_type () const
     return CORBA::USER_EXCEPTION;
 }
 
-char const*
+char const *
 CORBA::Environment::exception_id () const
 {
   if (this->exception_ == nullptr)

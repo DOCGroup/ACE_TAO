@@ -157,11 +157,10 @@ Task::svc ()
       // Shut down Server ORB.
       server->shutdown ();
     }
-  catch (CORBA::DATA_CONVERSION const& ex)
+  catch (CORBA::DATA_CONVERSION const &ex)
     {
-      ex._tao_print_exception (
-                          "Most likely, this is due to the in-ability "
-                          "to set the thread priority.");
+      ex._tao_print_exception ("Most likely, this is due to the in-ability "
+                               "to set the thread priority.");
       return -1;
     }
   catch (CORBA::Exception const & ae)

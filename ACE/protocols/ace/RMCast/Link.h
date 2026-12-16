@@ -21,18 +21,14 @@ namespace ACE_RMCast
 
     Link (Address const& addr, Parameters const& params);
 
-    void
-    in_start (In_Element* in) override;
+    void in_start (In_Element* in) override;
 
-    void
-    out_start (Out_Element* out) override;
+    void out_start (Out_Element* out) override;
 
-    void
-    in_stop () override;
+    void in_stop () override;
 
   public:
-    void
-    send (Message_ptr m) override;
+    void send (Message_ptr m) override;
 
   private:
     virtual void
@@ -46,8 +42,7 @@ namespace ACE_RMCast
     recv_thunk (void* obj);
 
   private:
-    void
-    recv (Message_ptr) override;
+    void recv (Message_ptr) override;
 
   private:
     Parameters const& params_;

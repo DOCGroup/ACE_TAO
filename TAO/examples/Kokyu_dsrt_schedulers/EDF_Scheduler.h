@@ -34,7 +34,7 @@ struct EDF_Scheduler_Traits
   class _Guid_Hash
   {
   public:
-    u_long operator () (Guid_t const& id)
+    u_long operator () (Guid_t const &id)
       {
         return ACE::hash_pjw ((char const *) id.get_buffer (),
                               id.length ());
@@ -50,7 +50,7 @@ public EDF_Scheduling::SchedulingParameterPolicy,
  public:
     EDF_Scheduling::SchedulingParameter value () override;
 
-    void value (EDF_Scheduling::SchedulingParameter const & value) override;
+    void value (EDF_Scheduling::SchedulingParameter const &value) override;
 
  private:
     EDF_Scheduling::SchedulingParameter value_;
@@ -69,30 +69,29 @@ public ::CORBA::LocalObject
   ~EDF_Scheduler ();
 
   EDF_Scheduling::SchedulingParameterPolicy_ptr
-    create_scheduling_parameter (EDF_Scheduling::SchedulingParameter const & value) override;
+    create_scheduling_parameter (EDF_Scheduling::SchedulingParameter const &value) override;
 
   void shutdown ();
 
-  void begin_new_scheduling_segment (RTScheduling::Current::IdType const & guid,
-                                     char const * name,
+  void begin_new_scheduling_segment (RTScheduling::Current::IdType const &guid,
+                                     char const *name,
                                      CORBA::Policy_ptr sched_param,
                                      CORBA::Policy_ptr implicit_sched_param) override;
 
-  void begin_nested_scheduling_segment (RTScheduling::Current::IdType const & guid,
-                                        char const * name,
+  void begin_nested_scheduling_segment (RTScheduling::Current::IdType const &guid,
+                                        char const *name,
                                         CORBA::Policy_ptr sched_param,
                                         CORBA::Policy_ptr implicit_sched_param) override;
 
-  void update_scheduling_segment (RTScheduling::Current::IdType const & guid,
-                                  char const * name,
+  void update_scheduling_segment (RTScheduling::Current::IdType const &guid,
+                                  char const *name,
                                   CORBA::Policy_ptr sched_param,
                                   CORBA::Policy_ptr implicit_sched_param) override;
 
-  void end_scheduling_segment (RTScheduling::Current::IdType const & guid,
-                               char const * name) override;
+  void end_scheduling_segment (RTScheduling::Current::IdType const &guid, char const *name) override;
 
-  void end_nested_scheduling_segment (RTScheduling::Current::IdType const & guid,
-                                      char const * name,
+  void end_nested_scheduling_segment (RTScheduling::Current::IdType const &guid,
+                                      char const *name,
                                       CORBA::Policy_ptr outer_sched_param) override;
 
   void send_request (PortableInterceptor::ClientRequestInfo_ptr ri) override;
@@ -117,21 +116,21 @@ public ::CORBA::LocalObject
 
   void receive_other (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  void cancel (RTScheduling::Current::IdType const & guid) override;
+  void cancel (RTScheduling::Current::IdType const &guid) override;
 
   CORBA::PolicyList * scheduling_policies () override;
 
-  void scheduling_policies (CORBA::PolicyList const & scheduling_policies) override;
+  void scheduling_policies (CORBA::PolicyList const &scheduling_policies) override;
 
   CORBA::PolicyList * poa_policies () override;
 
   char * scheduling_discipline_name () override;
 
-  RTScheduling::ResourceManager_ptr create_resource_manager (char const * name,
-                                                             CORBA::Policy_ptr scheduling_parameter) override;
+  RTScheduling::ResourceManager_ptr create_resource_manager (char const *name,
+    CORBA::Policy_ptr scheduling_parameter) override;
 
-  void set_scheduling_parameter (PortableServer::Servant & resource,
-                                 char const * name,
+  void set_scheduling_parameter (PortableServer::Servant &resource,
+                                 char const *name,
                                  CORBA::Policy_ptr scheduling_parameter) override;
 
   Kokyu::DSRT_Dispatcher_Factory<EDF_Scheduler_Traits>::DSRT_Dispatcher_Auto_Ptr

@@ -10,9 +10,8 @@ Updates_StructuredPushConsumer::Updates_StructuredPushConsumer (Updates *test_cl
 
 void
 Updates_StructuredPushConsumer::offer_change (
-        CosNotification::EventTypeSeq const & added,
-        CosNotification::EventTypeSeq const & removed
-      )
+        CosNotification::EventTypeSeq const &added,
+        CosNotification::EventTypeSeq const &removed)
 {
   if (TAO_debug_level)
     ACE_DEBUG ((LM_DEBUG, "StructuredPushConsumer::offer_change invoked:\n"));
@@ -28,9 +27,8 @@ Updates_StructuredPushSupplier::~Updates_StructuredPushSupplier () = default;
 
 void
 Updates_StructuredPushSupplier::subscription_change (
-    CosNotification::EventTypeSeq const & added,
-    CosNotification::EventTypeSeq const & removed
-  )
+    CosNotification::EventTypeSeq const &added,
+    CosNotification::EventTypeSeq const &removed)
 {
   if (TAO_debug_level)
     ACE_DEBUG ((LM_DEBUG, "StructuredPushSupplier::subscription_change invoked:\n"));
@@ -99,8 +97,7 @@ Updates::create_EC ()
 }
 
 void
-Updates::types_changed (CosNotification::EventTypeSeq const & added,
-                        CosNotification::EventTypeSeq const & removed)
+Updates::types_changed (CosNotification::EventTypeSeq const &added, CosNotification::EventTypeSeq const &removed)
 {
   if (TAO_debug_level)
     {
@@ -127,7 +124,7 @@ Updates::print_event_types (CosNotification::EventTypeSeq const &types)
 }
 
 void
-Updates::add_type (CosNotification::EventTypeSeq& type_seq, char const* type)
+Updates::add_type (CosNotification::EventTypeSeq &type_seq, char const *type)
 {
   // Make space.
   int index = type_seq.length ();
@@ -410,7 +407,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       updates.run_test ();
     }
-  catch (CORBA::SystemException const& se)
+  catch (CORBA::SystemException const &se)
     {
       se._tao_print_exception ("Error: ");
       return 1;

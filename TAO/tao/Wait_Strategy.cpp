@@ -13,7 +13,7 @@ TAO_Wait_Strategy::TAO_Wait_Strategy (TAO_Transport *transport)
 }
 
 int
-TAO_Wait_Strategy::defer_upcall (ACE_Event_Handler*)
+TAO_Wait_Strategy::defer_upcall (ACE_Event_Handler *)
 {
   return -1;
 }

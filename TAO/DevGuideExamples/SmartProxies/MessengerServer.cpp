@@ -44,7 +44,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
     //Get reference to Root POA
-    CORBA::Object_var obj = orb->resolve_initial_references( "RootPOA" );
+    CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
     PortableServer::POA_var poa = PortableServer::POA::_narrow( obj.in() );
 
     // Activate POA Manager
@@ -56,7 +56,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Write its strigified reference to a file
     PortableServer::ObjectId_var oid =
-      poa->activate_object( messenger_servant.in() );
+      poa->activate_object (messenger_servant.in ());
     CORBA::Object_var messenger_obj = poa->id_to_reference( oid.in() );
     CORBA::String_var str = orb->object_to_string( messenger_obj.in() );
     std::ofstream iorFile(ACE_TEXT_ALWAYS_CHAR(ior_output_file));
@@ -69,7 +69,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     orb->destroy();
   }
 
-  catch(CORBA::Exception const& ex) {
+  catch (CORBA::Exception const &ex) {
     std::cerr << "Caught a CORBA exception: " << ex << std::endl;
     return 1;
   }

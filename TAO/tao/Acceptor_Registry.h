@@ -71,7 +71,7 @@ public:
 
   /// Check if there is at least one profile in @a mprofile that
   /// corresponds to a collocated object.
-  bool is_collocated (TAO_MProfile const& mprofile);
+  bool is_collocated (TAO_MProfile const &mprofile);
 
   /// Return the acceptor bridges
   TAO_Acceptor *get_acceptor (CORBA::ULong tag);

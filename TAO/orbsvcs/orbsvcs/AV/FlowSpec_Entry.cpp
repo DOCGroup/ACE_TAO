@@ -498,7 +498,7 @@ TAO_FlowSpec_Entry::get_local_addr_str ()
                         0);
 
         ACE_INET_Addr *inet_addr = dynamic_cast<ACE_INET_Addr *> (this->local_addr_);
-        inet_addr->addr_to_string (buf,BUFSIZ);
+        inet_addr->addr_to_string (buf, BUFSIZ);
         ACE_CString cstring (ACE_TEXT_ALWAYS_CHAR(buf), 0, false);
 
         return cstring.rep ();
@@ -570,7 +570,7 @@ TAO_Forward_FlowSpec_Entry::parse (char const *flowSpec_entry)
     this->format_ = tokenizer [TAO_AV_FORMAT];
   }
 
-  if (tokenizer [TAO_AV_ADDRESS] != nullptr)
+  if (tokenizer[TAO_AV_ADDRESS] != nullptr)
     if (this->parse_address (tokenizer [TAO_AV_ADDRESS], TAO_AV_Core::TAO_AV_BOTH) < 0)
     {
       return -1;
@@ -914,13 +914,13 @@ TAO_Reverse_FlowSpec_Entry::parse (char const *flowSpec_entry)
                 "TAO_Reverse_FlowSpec_Entry::parse [%C]\n",
                 flowSpec_entry));
 
-  if (tokenizer [TAO_AV_ADDRESS] != nullptr)
+  if (tokenizer[TAO_AV_ADDRESS] != nullptr)
     if (this->parse_address (tokenizer [TAO_AV_ADDRESS], TAO_AV_Core::TAO_AV_BOTH) < 0)
     {
       return -1;
     }
 
-  if (tokenizer [TAO_AV_FLOW_PROTOCOL] != nullptr)
+  if (tokenizer[TAO_AV_FLOW_PROTOCOL] != nullptr)
     if (this->parse_flow_protocol_string (tokenizer [TAO_AV_FLOW_PROTOCOL]) < 0)
     {
       return -1;

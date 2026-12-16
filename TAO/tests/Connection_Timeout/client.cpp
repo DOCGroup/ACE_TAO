@@ -46,7 +46,7 @@ test_timeout (CORBA::Object_ptr object)
     {
       // First connection happens here..
       Test::Hello_var hello =
-        Test::Hello::_narrow(object);
+        Test::Hello::_narrow (object);
 
       if (CORBA::is_nil (hello.in ()))
         {
@@ -94,7 +94,7 @@ test_timeout (CORBA::Object_ptr object)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int retval = 1;
 

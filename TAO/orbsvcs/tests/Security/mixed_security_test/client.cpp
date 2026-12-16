@@ -19,7 +19,7 @@ public:
       : secure(sec), non_secure(nsec), successful(false) { }
   };
 
-  ClientTest (CORBA::ORB_ptr orb, ACE_TCHAR const* ior);
+  ClientTest (CORBA::ORB_ptr orb, ACE_TCHAR const *ior);
 
   /*!
    * Creates a Security::QOPPolicy with the Quality-of-Protection set
@@ -30,15 +30,15 @@ public:
   bool non_secure_invocation ();
   bool secure_invocation ();
 
-  Results run(Results const& expected_results);
+  Results run (Results const &expected_results);
 
 private:
   CORBA::ORB_var orb_;
   Foo::Bar_var obj_;
 };
 
-ClientTest::ClientTest (CORBA::ORB_ptr orb, ACE_TCHAR const* ior)
-  : orb_(CORBA::ORB::_duplicate (orb))
+ClientTest::ClientTest (CORBA::ORB_ptr orb, ACE_TCHAR const *ior)
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
   CORBA::Object_var o = this->orb_->string_to_object (ior);
   if (CORBA::is_nil (o.in()))
@@ -50,7 +50,7 @@ ClientTest::ClientTest (CORBA::ORB_ptr orb, ACE_TCHAR const* ior)
 }
 
 ClientTest::Results
-ClientTest::run (ClientTest::Results const& expected)
+ClientTest::run (ClientTest::Results const &expected)
 {
   Results actual;
 #if 1
@@ -112,7 +112,7 @@ ClientTest::non_secure_invocation ()
       server->baz ();
       ACE_DEBUG ((LM_DEBUG, "mixed_security/client: non-secured invocation succeeded\n"));
     }
-  catch (CORBA::NO_PERMISSION const& )
+  catch (CORBA::NO_PERMISSION const &)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "ClientTest::non_secure_invocation: got NO_PERMISSION\n"));
@@ -135,7 +135,7 @@ ClientTest::secure_invocation ()
       this->obj_->baz ();
       ACE_DEBUG ((LM_DEBUG, "mixed_security/client: secured invocation succeeded\n"));
     }
-  catch (CORBA::NO_PERMISSION const&)
+  catch (CORBA::NO_PERMISSION const &)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "ClientTest::secure_invocation: got NO_PERMISSION\n"));
@@ -189,14 +189,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (shutdown_server)
         {
           CORBA::Object_var o =
-          orb->string_to_object (TAO_Mixed_Security_Test::permitted_ior);
-          Foo::Bar_var foo = Foo::Bar::_narrow (o.in());
+            orb->string_to_object (TAO_Mixed_Security_Test::permitted_ior);
+          Foo::Bar_var foo = Foo::Bar::_narrow (o.in ());
           foo->shutdown ();
         }
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception
         (ACE_TEXT ("mixed_security/client: caught unexpected exception "));

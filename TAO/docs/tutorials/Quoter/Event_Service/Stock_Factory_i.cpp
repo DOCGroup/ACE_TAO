@@ -34,9 +34,9 @@ Quoter_Stock_Factory_i::destroy_stock_objects ()
 
 void
 Quoter_Stock_Factory_i::load_stock_objects (
-      PortableServer::POA_ptr poa,
-      PortableServer::POAManager_ptr poa_manager,
-      CosEventChannelAdmin::SupplierAdmin_ptr supplier_admin)
+  PortableServer::POA_ptr poa,
+  PortableServer::POAManager_ptr poa_manager,
+  CosEventChannelAdmin::SupplierAdmin_ptr supplier_admin)
 {
   if (!CORBA::is_nil (this->stock_factory_poa_.in ()))
   {
@@ -78,7 +78,7 @@ Quoter_Stock_Factory_i::load_stock_objects (
 
     PortableServer::ObjectId_var oid = PortableServer::string_to_ObjectId (symbol);
 
-    this->stock_factory_poa_->activate_object_with_id (oid.in (), servant.in ());
-    stock->connect (supplier_admin);
-  }
+      this->stock_factory_poa_->activate_object_with_id (oid.in (), servant.in ());
+      stock->connect (supplier_admin);
+    }
 }

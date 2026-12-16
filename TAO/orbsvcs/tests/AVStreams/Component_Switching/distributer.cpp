@@ -395,7 +395,7 @@ Distributer::shut_down ()
                                                                      sender_mmdevice.in ());
 
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Distributer::shut_down");
     }
@@ -441,15 +441,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           CORBA::Boolean wp = orb->work_pending ();
 
           if (wp)
-          {
-            orb->perform_work ();
-          }
+            {
+              orb->perform_work ();
+            }
         }
 
       DISTRIBUTER::instance ()->shut_down ();
 
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("main");
       return -1;
@@ -461,5 +461,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 }
 
 #if defined (ACE_HAS_EXPLICIT_STATIC_TEMPLATE_MEMBER_INSTANTIATION)
-template ACE_Unmanaged_Singleton<Distributer, ACE_Null_Mutex> *ACE_Unmanaged_Singleton<Distributer, ACE_Null_Mutex>::singleton_;
+template ACE_Unmanaged_Singleton<Distributer, ACE_Null_Mutex> *
+ACE_Unmanaged_Singleton<Distributer, ACE_Null_Mutex>::singleton_;
 #endif /* ACE_HAS_EXPLICIT_STATIC_TEMPLATE_MEMBER_INSTANTIATION */

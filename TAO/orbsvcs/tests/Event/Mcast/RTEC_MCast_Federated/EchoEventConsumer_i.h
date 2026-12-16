@@ -10,12 +10,12 @@ class EchoEventConsumer_i : public virtual POA_RtecEventComm::PushConsumer
 {
 public:
   // Constructor
-  EchoEventConsumer_i(CORBA::ORB_ptr orb, int event_limit);
+  EchoEventConsumer_i (CORBA::ORB_ptr orb, int event_limit);
 
   // Override operations from PushConsumer interface.
   void push(const RtecEventComm::EventSet& events) override;
 
-  void disconnect_push_consumer() override;
+  void disconnect_push_consumer () override;
 
 private:
   CORBA::ORB_var orb_;

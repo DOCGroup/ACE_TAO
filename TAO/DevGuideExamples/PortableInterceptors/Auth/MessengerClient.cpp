@@ -51,24 +51,26 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var obj = orb->string_to_object( ior );
+      CORBA::Object_var obj = orb->string_to_object (ior);
 
-      if ( CORBA::is_nil(obj.in() ) ) {
+      if (CORBA::is_nil (obj.in ()))
+      {
         std::cerr << "Nil Messenger reference" << std::endl;
         return 1;
       }
 
-      Messenger_var messenger = Messenger::_narrow( obj.in() );
+      Messenger_var messenger = Messenger::_narrow (obj.in ());
 
-      if( CORBA::is_nil( messenger.in() ) ) {
+      if (CORBA::is_nil (messenger.in ()))
+      {
         std::cerr << "Not a Messenger reference" << std::endl;
         return 1;
       }
 
-      CORBA::String_var message = CORBA::string_dup( "Hello!" );
-      messenger->send_message( "TAO User", "TAO Test", message.inout() );
+      CORBA::String_var message = CORBA::string_dup ("Hello!");
+      messenger->send_message ("TAO User", "TAO Test", message.inout ());
     }
-  catch(CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       std::cerr << "Caught CORBA exception: " << ex << std::endl;
       return 1;

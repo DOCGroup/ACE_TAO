@@ -302,11 +302,7 @@ ServerApp::arg_dependency_checks()
 }
 
 int
-ServerApp::set_arg(unsigned&   value,
-                   ACE_TCHAR const* arg,
-                   char        opt,
-                   char const* name,
-                   int         min)
+ServerApp::set_arg(unsigned&   value, ACE_TCHAR const *arg, char        opt, char const *name, int         min)
 {
   int tmp = ACE_OS::atoi(arg);
 
@@ -324,8 +320,7 @@ ServerApp::set_arg(unsigned&   value,
 }
 
 PortableServer::POA_ptr
-ServerApp::create_poa(CORBA::ORB_ptr orb,
-                      char const* poa_name)
+ServerApp::create_poa(CORBA::ORB_ptr orb, char const *poa_name)
 {
   // Get the Root POA.
   PortableServer::POA_var root_poa

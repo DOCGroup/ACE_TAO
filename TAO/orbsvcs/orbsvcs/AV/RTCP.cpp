@@ -73,7 +73,7 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
             RTCP_SR_Packet sr(&buf_ptr[length-more],
                               std::addressof (more));
 
-            if (!sr.is_valid(first_rtcp_packet))
+            if (!sr.is_valid (first_rtcp_packet))
               ORBSVCS_DEBUG ((LM_DEBUG,
                           "TAO_AV_RTCP_Callback::receive_control_frame - "
                           "warning invalid rtcp packet\n"));
@@ -99,7 +99,7 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
             RTCP_RR_Packet rr(&buf_ptr[length-more],
                               std::addressof (more));
 
-            if (!rr.is_valid(first_rtcp_packet))
+            if (!rr.is_valid (first_rtcp_packet))
               ORBSVCS_DEBUG ((LM_DEBUG,
                           "TAO_AV_RTCP_Callback::receive_control_frame - "
                           "warning invalid rtcp packet\n"));
@@ -126,7 +126,7 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
             RTCP_SDES_Packet sdes (&buf_ptr[length-more],
                                    std::addressof (more));
 
-            if (!sdes.is_valid(first_rtcp_packet))
+            if (!sdes.is_valid (first_rtcp_packet))
               ORBSVCS_DEBUG ((LM_DEBUG,
                           "TAO_AV_RTCP_Callback::receive_control_frame - "
                           "warning invalid rtcp packet\n"));
@@ -142,7 +142,7 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
             RTCP_BYE_Packet bye (&buf_ptr[length-more],
                                  std::addressof (more));
 
-            if (!bye.is_valid(first_rtcp_packet))
+            if (!bye.is_valid (first_rtcp_packet))
               ORBSVCS_DEBUG ((LM_DEBUG,
                           "TAO_AV_RTCP_Callback::receive_control_frame - "
                           "warning invalid rtcp packet\n"));
@@ -226,7 +226,7 @@ TAO_AV_RTCP::alloc_srcid (ACE_UINT32 addr)
   MD5Init (std::addressof (context));
   MD5Update (std::addressof (context), string_val, length);
   MD5Final ((unsigned char*)&digest, std::addressof (context));
-  r=0;
+  r = 0;
   for (i=0; i<3; i++)
     r ^= digest.x[i];
 
@@ -409,7 +409,7 @@ TAO_AV_RTCP_Object::handle_input ()
     }
   data.wr_ptr (n);
   ACE_Addr *peer_addr = this->transport_->get_peer_addr ();
-  this->callback_->receive_control_frame (std::addressof (data),*peer_addr);
+  this->callback_->receive_control_frame (std::addressof (data), *peer_addr);
   return 0;
 }
 
@@ -430,8 +430,7 @@ TAO_AV_RTCP_Object::send_frame (iovec const *iov,
 }
 
 int
-TAO_AV_RTCP_Object::send_frame (char const*,
-                                size_t)
+TAO_AV_RTCP_Object::send_frame (char const *, size_t)
 {
   return 0;
 }
@@ -566,7 +565,7 @@ TAO_AV_RTCP_Callback::send_report (int bye)
   RR_Block *b_iter = nullptr;
   RR_Block *b_ptr = nullptr;
 
-  while (iter != this->inputs_.end() )
+  while (iter != this->inputs_.end ())
     {
       if (!b_iter)
       {
@@ -766,7 +765,7 @@ TAO_AV_RTCP_Callback::get_timeout (ACE_Time_Value *&tv,
                                          rtcp_bw,                  // rtcp_bw
                                          this->output_.active (),  // we_sent
                                          this->packet_size_,       // packet_size
-                                         std::addressof (this->avg_rtcp_size_),    // avg_rtcp_size
+                                         std::addressof (this->avg_rtcp_size_), // avg_rtcp_size
                                          this->is_initial_timeout_);  // initial)
 
   this->is_initial_timeout_ = 0;

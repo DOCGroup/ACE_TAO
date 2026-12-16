@@ -37,7 +37,7 @@ ACE_TCHAR const * ior = ACE_TEXT ("file://Messenger.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -60,8 +60,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
     CORBA::ORB_var orb =
@@ -85,7 +84,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              "New Directive",
                              message.inout() );
 
-    messenger->shutdown("Chief of Security");
+    messenger->shutdown ("Chief of Security");
 
     Security::QOP qop =
       Security::SecQOPIntegrityAndConfidentiality;
@@ -134,11 +133,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     messenger2->shutdown("Chief of Security");
 
-    orb->destroy();
+    orb->destroy ();
   }
-  catch (CORBA::Exception const & ex)
+  catch (CORBA::Exception const &ex)
   {
-    ex._tao_print_exception("Client: main block");
+    ex._tao_print_exception ("Client: main block");
     return 1;
   }
 

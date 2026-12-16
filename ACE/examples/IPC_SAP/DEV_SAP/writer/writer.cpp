@@ -32,7 +32,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   myparams.baudrate = 19200;
   myparams.readmincharacters = 0;
-  myparams.readtimeoutmsec = 10*1000; // 10 seconds
+  myparams.readtimeoutmsec = 10 * 1000; // 10 seconds
 
   if (write_dev.control (ACE_TTY_IO::SETPARAMS, &myparams) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,

@@ -15,7 +15,7 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 //Class Messenger_i
-class  Messenger_i : public virtual POA_Messenger
+class Messenger_i : public virtual POA_Messenger
 {
 public:
   //Constructor
@@ -24,11 +24,7 @@ public:
   //Destructor
   ~Messenger_i () override;
 
-CORBA::Boolean send_message (
-    char const * user_name,
-    char const * subject,
-    char *& message
-  ) override;
+  CORBA::Boolean send_message (char const *user_name, char const *subject, char *&message) override;
 };
 
 #endif /* MESSENGERI_H_  */

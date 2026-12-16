@@ -20,7 +20,7 @@ Hello::get_stringList ()
   ACE_NEW_RETURN (seq,
                   Test::StringList(10),
                   0);
-  seq->length(10);
+  seq->length (10);
   for (CORBA::ULong i = 0; i<seq->length(); i++)
     {
       char tmp[255] = {0};
@@ -61,7 +61,7 @@ Hello::mod_stringList (::Test::StringList & iosl)
     {
       char tmp[255] = {0};
       ACE_OS::sprintf(tmp, "Hello Client %d", i);
-      if (i%2)
+      if (i % 2)
         {
           iosl[i] = CORBA::string_dup(tmp);
         }

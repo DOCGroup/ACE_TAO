@@ -28,8 +28,7 @@ TAO_RT_Servant_Dispatcher::pre_invoke_remote_request (
   TAO_Root_POA &poa,
   CORBA::Short servant_priority,
   TAO_ServerRequest &req,
-  TAO::Portable_Server::Servant_Upcall::Pre_Invoke_State &pre_invoke_state
-  )
+  TAO::Portable_Server::Servant_Upcall::Pre_Invoke_State &pre_invoke_state)
 {
   TAO_Service_Context &request_service_context = req.request_service_context ();
   TAO_Service_Context &reply_service_context = req.reply_service_context ();
@@ -100,7 +99,7 @@ TAO_RT_Servant_Dispatcher::pre_invoke_remote_request (
             {
               // Extract the target priority
               TAO_InputCDR cdr (reinterpret_cast
-                                <char const*>
+                                <char const *>
                                  (context->context_data.get_buffer ()),
                                 context->context_data.length ());
               CORBA::Boolean byte_order;
@@ -349,7 +348,7 @@ TAO_RT_Servant_Dispatcher::post_invoke (TAO_Root_POA &poa,
                 }
             }
         }
-      catch (::CORBA::Exception const& ex)
+      catch (::CORBA::Exception const &ex)
         {
           // Eat up the exception.
           ex._tao_print_exception (

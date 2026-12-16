@@ -75,7 +75,7 @@ private:
 Task_Stats task_stats;
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   Fixed_Priority_Scheduler* scheduler {};
   RTScheduling::Current_var current;
@@ -209,7 +209,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;
@@ -235,7 +235,7 @@ Worker::svc ()
     {
       this->orb_->run (tv);
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
     }
   ACE_DEBUG ((LM_DEBUG, "(%t|%T): Worker thread exiting...\n"));

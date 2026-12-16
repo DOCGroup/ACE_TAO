@@ -256,7 +256,7 @@ CC_Client::check_extended_test_params(ACE_TCHAR *params)
           break;
 
         case TAO_NUMBER:
-          if((*cp)==';')
+          if ((*cp) == ';')
             {
               state = TAO_ARG;
               no_of_params++;
@@ -269,7 +269,7 @@ CC_Client::check_extended_test_params(ACE_TCHAR *params)
           break;
 
         case TAO_ARG:
-          if((*cp)==';')
+          if ((*cp) == ';')
             {
               no_of_params++;
             }
@@ -374,7 +374,7 @@ CC_Client::init_naming_service ()
 
       this->naming_service_->Init (this->orb_);
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       return -1;
     }
@@ -438,7 +438,7 @@ CC_Client::init (int argc, ACE_TCHAR **argv)
       ACE_DEBUG ((LM_DEBUG,
                   "Factory received OK\n"));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("CC_Client::init");
       return -1;

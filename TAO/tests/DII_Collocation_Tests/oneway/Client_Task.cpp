@@ -189,7 +189,7 @@ Client_Task::svc ()
 
       req->send_oneway ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       error_count_ ++;
       ex._tao_print_exception ("Exception caught:");

@@ -57,7 +57,7 @@ namespace TAO_Notify
   XML_Loader::~XML_Loader () = default;
 
   bool
-  XML_Loader::open (ACE_TString const & base_name)
+  XML_Loader::open (ACE_TString const &base_name)
   {
     bool result = false;
 
@@ -94,7 +94,7 @@ namespace TAO_Notify
         {
           parser.parse (&input);
         }
-        catch (ACEXML_Exception const& ex)
+        catch (ACEXML_Exception const &ex)
         {
           // The only way to find out what it is, it to let it print itself, so...
           ORBSVCS_ERROR ((LM_ERROR, "Unable to load \"%s\".\n Will try backup file.\n", this->file_name_.c_str ()));
@@ -148,7 +148,7 @@ namespace TAO_Notify
         Topology_Object* cur = nullptr;
         object_stack_.pop (cur);
       }
-      catch (ACEXML_Exception const& ex)
+      catch (ACEXML_Exception const &ex)
       {
         // The only way to find out what it is, it to let it print itself, so...
         ORBSVCS_ERROR ((LM_ERROR, "Unable to load \"%s\".\n", this->file_name_.c_str ()));
@@ -164,9 +164,9 @@ namespace TAO_Notify
   }
 
   void
-  XML_Loader::startElement (ACEXML_Char const*,
-    ACEXML_Char const*,
-    ACEXML_Char const* name,
+  XML_Loader::startElement (ACEXML_Char const *,
+    ACEXML_Char const *,
+    ACEXML_Char const *name,
     ACEXML_Attributes* xml_attrs)
   {
     ACE_ASSERT (name != nullptr);
@@ -201,9 +201,7 @@ namespace TAO_Notify
   }
 
   void
-  XML_Loader::endElement (ACEXML_Char const*,
-    ACEXML_Char const*,
-    ACEXML_Char const* name)
+  XML_Loader::endElement (ACEXML_Char const *, ACEXML_Char const *, ACEXML_Char const *name)
   {
     ACE_UNUSED_ARG (name);
     if (this->live_)

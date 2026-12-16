@@ -9,7 +9,7 @@ Incoming_Message_Stack::Incoming_Message_Stack()
 }
 
 ACE_INLINE
-Incoming_Message_Stack::~Incoming_Message_Stack()
+Incoming_Message_Stack::~Incoming_Message_Stack ()
 {
   // Delete all the nodes left behind
   TAO_Queued_Data * del = nullptr;
@@ -21,7 +21,7 @@ Incoming_Message_Stack::~Incoming_Message_Stack()
 }
 
 ACE_INLINE void
-Incoming_Message_Stack::push(TAO_Queued_Data *data)
+Incoming_Message_Stack::push (TAO_Queued_Data *data)
 {
   data->next (this->top_);
   this->top_ = data;
@@ -29,7 +29,7 @@ Incoming_Message_Stack::push(TAO_Queued_Data *data)
 
 /// @return 0 for success, -1 for an empty stack.
 ACE_INLINE int
-Incoming_Message_Stack::pop (TAO_Queued_Data* &data)
+Incoming_Message_Stack::pop (TAO_Queued_Data *&data)
 {
   if (this->top_ == nullptr)
     {
@@ -43,7 +43,7 @@ Incoming_Message_Stack::pop (TAO_Queued_Data* &data)
 }
 
 ACE_INLINE int
-Incoming_Message_Stack::top (TAO_Queued_Data* &data) const
+Incoming_Message_Stack::top (TAO_Queued_Data *&data) const
 {
   if (this->top_ == nullptr)
     {

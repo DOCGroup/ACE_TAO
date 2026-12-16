@@ -65,7 +65,7 @@ TAO_NT_Naming_Service::handle_control (DWORD control_code)
         {
           TAO_ORB_Core_instance ()->orb ()->shutdown (1);
         }
-      catch (CORBA::Exception const&)
+      catch (CORBA::Exception const &)
         {
           // What should we do here? Even the log messages are not
           // showing up, since the thread that runs this is not an ACE
@@ -261,7 +261,7 @@ TAO_NT_Naming_Service::svc ()
 
       naming_service.run ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ORBSVCS_DEBUG ((LM_INFO, "Exception in service - exiting\n"));
       ex._tao_print_exception ("TAO NT Naming Service");

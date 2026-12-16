@@ -1,6 +1,6 @@
 #include "TestListener.h"
 
-TestListener::TestListener(
+TestListener::TestListener (
   CORBA::ORB * p_orb,
   std::string const & rc_channelIor,
   std::string const & rc_filterExpression
@@ -61,8 +61,7 @@ TestListener::TestListener(
   mv_proxySupplier->connect_structured_push_consumer(mv_structuredPushConsumer.in());
 }
 
-
-TestListener::~TestListener()
+TestListener::~TestListener ()
 {
   if(!CORBA::is_nil(mv_proxySupplier.in()))
   {
@@ -78,9 +77,7 @@ TestListener::~TestListener()
   }
 }
 
-
-void TestListener::push_structured_event (
-  CosNotification::StructuredEvent const & notification)
+void TestListener::push_structured_event (CosNotification::StructuredEvent const& notification)
 {
   CORBA::Long data;
   notification.remainder_of_body >>= data;
@@ -92,9 +89,6 @@ void TestListener::disconnect_structured_push_consumer ()
 {
 }
 
-void TestListener::offer_change(
-  CosNotification::EventTypeSeq const & ,
-  CosNotification::EventTypeSeq const &
-)
+void TestListener::offer_change (CosNotification::EventTypeSeq const&, CosNotification::EventTypeSeq const&)
 {
 }

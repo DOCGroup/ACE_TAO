@@ -14,8 +14,7 @@ public:
   {
   }
 
-  void
-  post_init (PortableInterceptor::ORBInitInfo_ptr info) override
+  void post_init (PortableInterceptor::ORBInitInfo_ptr info) override
   {
     slot_id = info->allocate_slot_id ();
     ACE_DEBUG ((LM_DEBUG, "Allocated slot with id %d.\n", slot_id));
