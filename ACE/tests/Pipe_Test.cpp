@@ -61,7 +61,20 @@ parse_args (int argc, ACE_TCHAR *argv[])
     }
 }
 
-// Consolidate the ACE_Pipe initializations.
+static void
+test_constructors ()
+{
+  ACE_Pipe closed;
+  ACE_TEST_ASSERT (closed.read_handle () == ACE_INVALID_HANDLE);
+  ACE_TEST_ASSERT (closed.write_handle () == ACE_INVALID_HANDLE);
+  ACE_HANDLE handles[2] {ACE_INVALID_HANDLE, ACE_INVALID_HANDLE};
+  ACE_Pipe pipe (handles);
+  ACE_TEST_ASSERT (handles[0] != ACE_INVALID_HANDLE && handles[1] != ACE_INVALID_HANDLE);
+  ACE_Pipe const borrowed (handles[0], handles[1]);
+  ACE_TEST_ASSERT (borrowed.read_handle () == pipe.read_handle ());
+  ACE_TEST_ASSERT (borrowed.write_handle () == pipe.write_handle ());
+  ACE_TEST_ASSERT (pipe.close () == 0);
+}
 
 #ifdef ACE_HAS_PROCESS_SPAWN
 static void
@@ -90,6 +103,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 
 #ifndef ACE_HAS_PROCESS_SPAWN
   ACE_START_TEST (ACE_TEXT ("Pipe_Test"));
+  test_constructors ();
   ACE_END_TEST;
 #else
 
@@ -109,6 +123,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   else
     {
       ACE_START_TEST (ACE_TEXT("Pipe_Test"));
+      test_constructors ();
       ACE_INIT_LOG (ACE_TEXT("Pipe_Test-children"));
 
       ACE_Process_Options options;

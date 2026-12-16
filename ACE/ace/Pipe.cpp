@@ -266,14 +266,9 @@ ACE_Pipe::open (ACE_HANDLE handles[2])
     }
 }
 
-// Do nothing...
-
 ACE_Pipe::ACE_Pipe ()
 {
   ACE_TRACE ("ACE_Pipe::ACE_Pipe");
-
-  this->handles_[0] = ACE_INVALID_HANDLE;
-  this->handles_[1] = ACE_INVALID_HANDLE;
 }
 
 ACE_Pipe::ACE_Pipe (ACE_HANDLE handles[2])
@@ -289,10 +284,9 @@ ACE_Pipe::ACE_Pipe (ACE_HANDLE handles[2])
 
 ACE_Pipe::ACE_Pipe (ACE_HANDLE read,
                     ACE_HANDLE write)
+  : handles_ {read, write}
 {
   ACE_TRACE ("ACE_Pipe::ACE_Pipe");
-  this->handles_[0] = read;
-  this->handles_[1] = write;
 }
 
 int

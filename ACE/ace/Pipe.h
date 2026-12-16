@@ -37,7 +37,7 @@ class ACE_Time_Value;
 class ACE_Export ACE_Pipe
 {
 public:
-  /// Default constructor (does nothing...).
+  /// Construct a closed pipe.
   ACE_Pipe ();
 
   /// Open the pipe and initialize the handles.
@@ -150,7 +150,7 @@ public:
                    int n) const;
 
 private:
-  ACE_HANDLE handles_[2];
+  ACE_HANDLE handles_[2] {ACE_INVALID_HANDLE, ACE_INVALID_HANDLE};
   int close_handle (int which);
 };
 
