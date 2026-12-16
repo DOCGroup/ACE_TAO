@@ -52,7 +52,6 @@ public:
     : pipe_ (pipe)
   {
   }
-
   ~Handler () override
   {
     this->reactor (nullptr);
@@ -116,7 +115,6 @@ public:
     : pipe_ (pipe)
   {
   }
-
   ~Different_Handler () override
   {
     this->reactor (nullptr);

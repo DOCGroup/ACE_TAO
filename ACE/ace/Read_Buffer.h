@@ -53,7 +53,6 @@ public:
   ACE_Read_Buffer (ACE_HANDLE handle,
                    bool close_on_delete = false,
                    ACE_Allocator * = nullptr);
-
   /// Closes the FILE *.
   ~ACE_Read_Buffer ();
 

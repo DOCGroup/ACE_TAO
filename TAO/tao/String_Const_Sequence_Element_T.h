@@ -42,7 +42,6 @@ public:
     , release_(rhs.release_)
   {
   }
-
   ~string_const_sequence_element() = default;
 
   inline operator const_value_type() const

@@ -127,7 +127,6 @@ class ACE_Export ACE_Select_Reactor_Notify : public ACE_Reactor_Notify
 {
 public:
   ACE_Select_Reactor_Notify ();
-
   ~ACE_Select_Reactor_Notify () override;
 
   /// Initialize.

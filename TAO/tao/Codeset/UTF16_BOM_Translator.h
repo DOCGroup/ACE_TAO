@@ -38,7 +38,6 @@ public:
   TAO_UTF16_BOM_Translator &operator= (TAO_UTF16_BOM_Translator &&) = delete;
   /// @param forceBE: true forces all wchar, warray, and wstrings to big-endian byte order
   explicit TAO_UTF16_BOM_Translator (bool forceBE);
-
   ~TAO_UTF16_BOM_Translator () override = default;
 
   /// @see ACE_WChar_Codeset_Translator

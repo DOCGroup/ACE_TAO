@@ -44,7 +44,6 @@ public:
   TAO_SCIOP_Acceptor (TAO_SCIOP_Acceptor &&) = delete;
   TAO_SCIOP_Acceptor &operator= (TAO_SCIOP_Acceptor &&) = delete;
   TAO_SCIOP_Acceptor ();
-
   ~TAO_SCIOP_Acceptor ();
 
   /// @@ Helper method for the implementation repository, should go

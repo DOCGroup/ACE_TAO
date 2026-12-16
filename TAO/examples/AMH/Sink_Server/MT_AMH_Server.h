@@ -16,7 +16,6 @@ class MT_AMH_Server
 {
 public:
   MT_AMH_Server (int &argc, ACE_TCHAR **argv);
-
   ~MT_AMH_Server () override;
   MT_AMH_Server (MT_AMH_Server const &) = delete;
   MT_AMH_Server (MT_AMH_Server &&) = delete;

@@ -22,7 +22,6 @@ class TAO_CosEC_PushConsumerWrapper :
 public:
   TAO_CosEC_PushConsumerWrapper (CosEventComm::PushConsumer_ptr consumer);
   // Constructor.
-
   ~TAO_CosEC_PushConsumerWrapper () override = default;
   TAO_CosEC_PushConsumerWrapper (TAO_CosEC_PushConsumerWrapper const &) = delete;
   TAO_CosEC_PushConsumerWrapper (TAO_CosEC_PushConsumerWrapper &&) = delete;

@@ -51,7 +51,6 @@ public:
   TAO_DIOP_Transport &operator= (TAO_DIOP_Transport &&) = delete;
   TAO_DIOP_Transport (TAO_DIOP_Connection_Handler *handler,
                       TAO_ORB_Core *orb_core);
-
   ~TAO_DIOP_Transport () override = default;
 
   /// Look for the documentation in Transport.h.

@@ -57,7 +57,6 @@ public:
   explicit TAO_SCIOP_Connection_Handler (ACE_Thread_Manager *t = nullptr);
 
   explicit TAO_SCIOP_Connection_Handler (TAO_ORB_Core *orb_core);
-
   ~TAO_SCIOP_Connection_Handler ();
 
   /// @{

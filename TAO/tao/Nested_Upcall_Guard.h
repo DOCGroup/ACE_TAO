@@ -59,7 +59,6 @@ namespace TAO
                     "TAO (%P|%t) - Wait_On_LF_No_Upcall[%d]::wait, "
                     "disabling upcalls\n", t->id ()));
     }
-
     ~Nested_Upcall_Guard ()
     {
       if (!this->enable_)

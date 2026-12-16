@@ -136,7 +136,6 @@ public:
   /// when no pointer is passed, a TQ is dynamically created
   ACE_Thread_Timer_Queue_Adapter (ACE_Thread_Manager * = ACE_Thread_Manager::instance (),
                                   TQ* timer_queue = nullptr);
-
   ~ACE_Thread_Timer_Queue_Adapter () override;
   ACE_Thread_Timer_Queue_Adapter (ACE_Thread_Timer_Queue_Adapter const &) = delete;
   ACE_Thread_Timer_Queue_Adapter (ACE_Thread_Timer_Queue_Adapter &&) = delete;

@@ -99,7 +99,6 @@ public:
   TAO_IFR_Service_Utils &operator= (TAO_IFR_Service_Utils const &) = delete;
   TAO_IFR_Service_Utils &operator= (TAO_IFR_Service_Utils &&) = delete;
   TAO_IFR_Service_Utils ();
-
   ~TAO_IFR_Service_Utils ();
 
   using name_clash_checker = int (*) (char const *);

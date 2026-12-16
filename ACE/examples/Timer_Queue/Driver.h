@@ -39,7 +39,6 @@ public:
   /// Sets the @c receiver_ of the Command to recvr, and the
   /// @c action_ of the Command to @a action.
   Command (RECEIVER &recvr, ACTION action);
-
   virtual ~Command ();
   Command (Command const &) = delete;
   Command (Command &&) = delete;

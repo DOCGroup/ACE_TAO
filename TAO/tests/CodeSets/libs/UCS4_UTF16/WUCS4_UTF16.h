@@ -29,7 +29,6 @@ class UCS4_UTF16_Export WUCS4_UTF16 : public ACE_WChar_Codeset_Translator
 {
 public:
   WUCS4_UTF16 ();
-
   /// Virtual destruction
   ~WUCS4_UTF16 () override;
   WUCS4_UTF16 (WUCS4_UTF16 const &) = delete;

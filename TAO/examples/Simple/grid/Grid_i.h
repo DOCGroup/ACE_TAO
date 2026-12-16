@@ -24,7 +24,6 @@ public:
 
   Grid_i (CORBA::Short,
           CORBA::Short);
-
   ~Grid_i () override;
   Grid_i (Grid_i const &) = delete;
   Grid_i &operator= (Grid_i const &) = delete;
@@ -82,7 +81,6 @@ class Grid_Factory_i : public POA_Grid_Factory
 {
 public:
   Grid_Factory_i ();
-
   ~Grid_Factory_i () override;
   Grid_Factory_i (Grid_Factory_i const &) = delete;
   Grid_Factory_i (Grid_Factory_i &&) = delete;

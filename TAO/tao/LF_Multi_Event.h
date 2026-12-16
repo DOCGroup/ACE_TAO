@@ -37,7 +37,6 @@ public:
   TAO_LF_Multi_Event (TAO_LF_Multi_Event const &) = delete;
   TAO_LF_Multi_Event &operator= (TAO_LF_Multi_Event const &) = delete;
   TAO_LF_Multi_Event ();
-
   ~TAO_LF_Multi_Event () override;
 
   /// Propagate the follower to all the events in the collection.

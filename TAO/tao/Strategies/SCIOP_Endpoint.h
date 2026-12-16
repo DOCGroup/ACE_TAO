@@ -60,7 +60,6 @@ public:
   TAO_SCIOP_Endpoint (char const *host,
                      CORBA::UShort port,
                      CORBA::Short priority);
-
   ~TAO_SCIOP_Endpoint () override = default;
 
   /// @name TAO_Endpoint methods

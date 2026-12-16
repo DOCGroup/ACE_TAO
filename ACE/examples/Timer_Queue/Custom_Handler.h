@@ -25,7 +25,6 @@ class Custom_Handler
 {
     public:
         Custom_Handler (ACE_Time_Value const &expiration_time);
-
         virtual ~Custom_Handler ();
         Custom_Handler (Custom_Handler const &) = delete;
         Custom_Handler (Custom_Handler &&) = delete;
@@ -62,7 +61,6 @@ class ACE_Svc_Export Custom_Handler_Upcall
         Custom_Handler_Upcall()
         {
         }
-
         ~Custom_Handler_Upcall()
         {
         }

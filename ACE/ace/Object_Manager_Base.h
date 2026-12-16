@@ -40,7 +40,6 @@ class ACE_Export ACE_Object_Manager_Base
 {
 protected:
   ACE_Object_Manager_Base ();
-
   virtual ~ACE_Object_Manager_Base ();
 
 public:
@@ -182,7 +181,6 @@ public:
   /// These remain public so ACE_Object_Manager can be constructed and
   /// destroyed in @c main when @c ACE_HAS_NONSTATIC_OBJECT_MANAGER is enabled.
   ACE_OS_Object_Manager ();
-
   ~ACE_OS_Object_Manager () override;
 
   /// Accessor to singleton instance.

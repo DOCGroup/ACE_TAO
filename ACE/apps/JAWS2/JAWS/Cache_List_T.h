@@ -22,7 +22,6 @@ public:
   JAWS_Cache_List (ACE_Allocator *alloc = nullptr, size_t maxsize = 8192);
   // maxsize is the total number of objects the in memory cache is
   // willing to manage
-
   ~JAWS_Cache_List ();
   JAWS_Cache_List (JAWS_Cache_List const &) = delete;
   JAWS_Cache_List (JAWS_Cache_List &&) = delete;

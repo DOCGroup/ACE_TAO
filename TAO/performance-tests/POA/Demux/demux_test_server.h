@@ -23,7 +23,6 @@ class Demux_Test_Server
 {
 public:
   Demux_Test_Server ();
-
   /// dtor
   ~Demux_Test_Server ();
   Demux_Test_Server (Demux_Test_Server const &) = delete;

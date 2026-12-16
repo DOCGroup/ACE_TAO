@@ -59,7 +59,6 @@ public:
   TAO_EC_Bitmask_Filter (CORBA::ULong source_mask,
                          CORBA::ULong type_mask,
                          TAO_EC_Filter* child);
-
   virtual ~TAO_EC_Bitmask_Filter () override;
 
   // = The TAO_EC_Filter methods, please check the documentation in

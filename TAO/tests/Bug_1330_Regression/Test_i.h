@@ -7,7 +7,6 @@ class Test_i: public POA_Test
 {
 public:
   Test_i (CORBA::ORB_ptr orb);
-
   ~Test_i () override;
   Test_i (Test_i const &) = delete;
   Test_i &operator= (Test_i const &) = delete;

@@ -120,7 +120,6 @@ public:
   Temperature_impl (CORBA::Float temp);
   // Constructor, should regularly be a factory create () method.
   // But it is more simple to do so here.
-
   ~Temperature_impl () override;
   Temperature_impl (Temperature_impl const&) = delete;
   Temperature_impl (Temperature_impl&&) = delete;
@@ -311,7 +310,6 @@ class Event_List_Iterator
   Event_List_Iterator ();
   Event_List_Iterator (Event_List *list);
   // Construct it to point to the first list link.
-
   virtual ~Event_List_Iterator ();
   Event_List_Iterator (Event_List_Iterator const&) = delete;
   Event_List_Iterator (Event_List_Iterator&&) = delete;
@@ -352,7 +350,6 @@ class Temperature_Criterion_impl :
 public:
   Temperature_Criterion_impl ();
   Temperature_Criterion_impl (CORBA::ULong origin_id, CORBA::Float temp);
-
   ~Temperature_Criterion_impl () override;
   Temperature_Criterion_impl (Temperature_Criterion_impl const&) = delete;
   Temperature_Criterion_impl (Temperature_Criterion_impl&&) = delete;
@@ -461,7 +458,6 @@ class Criterion_List_Iterator
  public:
   Criterion_List_Iterator (Criterion_List *list);
   // Construct it to point to the first list link.
-
   virtual ~Criterion_List_Iterator ();
   Criterion_List_Iterator (Criterion_List_Iterator const&) = delete;
   Criterion_List_Iterator (Criterion_List_Iterator&&) = delete;

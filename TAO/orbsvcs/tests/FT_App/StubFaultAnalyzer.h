@@ -31,7 +31,6 @@ public:
    * Default constructor.
    */
   StubFaultAnalyzer ();
-
   /**
    * destructor.
    */

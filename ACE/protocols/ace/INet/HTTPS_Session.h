@@ -53,7 +53,6 @@ namespace ACE
                          , Context* ctx = nullptr
 #endif
                          );
-
               ~Session_T () override;
               Session_T (Session_T const&) = delete;
               Session_T& operator= (Session_T const&) = delete;

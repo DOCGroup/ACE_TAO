@@ -43,7 +43,6 @@ namespace TAO
       TP_Servant_State_Map (TP_Servant_State_Map &&) = delete;
       TP_Servant_State_Map &operator= (TP_Servant_State_Map &&) = delete;
       TP_Servant_State_Map() = default;
-
       ~TP_Servant_State_Map();
 
       /// Accessor for the servant busy flag.

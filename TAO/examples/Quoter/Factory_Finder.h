@@ -25,7 +25,6 @@ class Quoter_Factory_Finder_Server
 {
 public:
   Quoter_Factory_Finder_Server ();
-
   ~Quoter_Factory_Finder_Server ();
   Quoter_Factory_Finder_Server (Quoter_Factory_Finder_Server const &) = delete;
   Quoter_Factory_Finder_Server &operator= (Quoter_Factory_Finder_Server const &) = delete;

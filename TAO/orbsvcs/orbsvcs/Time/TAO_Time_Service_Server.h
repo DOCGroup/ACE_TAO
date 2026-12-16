@@ -33,7 +33,6 @@ public:
   TAO_Time_Service_Server &operator= (TAO_Time_Service_Server const &) = delete;
   TAO_Time_Service_Server &operator= (TAO_Time_Service_Server &&) = delete;
   TAO_Time_Service_Server ();
-
   ~TAO_Time_Service_Server () override;
 
   /// This operation returns the current system time and an estimate of

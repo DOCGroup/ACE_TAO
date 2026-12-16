@@ -47,7 +47,6 @@ public:
   TAO_ZIOP_Stub (char const *repository_id,
                  TAO_MProfile const &profiles,
                  TAO_ORB_Core *orb_core);
-
   ~TAO_ZIOP_Stub () override;
 
   /**

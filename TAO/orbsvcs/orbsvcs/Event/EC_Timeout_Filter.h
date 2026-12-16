@@ -46,7 +46,6 @@ public:
                          TAO_EC_QOS_Info const& qos_info,
                          RtecEventComm::EventType type,
                          RtecEventComm::Time period);
-
   virtual ~TAO_EC_Timeout_Filter () override;
 
   /// Return the QOS_Info for this Timeout filter.

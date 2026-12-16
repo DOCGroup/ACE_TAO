@@ -19,7 +19,6 @@ class Echo_i : public POA_Echo
 public:
   void operator= (const Echo_i&) = delete;
   Echo_i (CORBA::ORB_ptr o);
-
   ~Echo_i () override = default;
   Echo_i (Echo_i const &) = delete;
   Echo_i (Echo_i &&) = delete;

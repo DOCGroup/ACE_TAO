@@ -130,7 +130,6 @@ public:
   /// Initialize the pool.
   ACE_MMAP_Memory_Pool (ACE_TCHAR const *backing_store_name = nullptr,
                         OPTIONS const *options = nullptr);
-
   ~ACE_MMAP_Memory_Pool () override;
 
   /// Ask system for initial chunk of shared memory.
@@ -309,7 +308,6 @@ public:
   /// Initialize the pool.
   ACE_Lite_MMAP_Memory_Pool (ACE_TCHAR const *backing_store_name = nullptr,
                              OPTIONS const *options = nullptr);
-
   ~ACE_Lite_MMAP_Memory_Pool () override;
 
   /// Overwrite the default sync behavior with no-op

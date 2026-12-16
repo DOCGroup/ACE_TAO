@@ -44,7 +44,6 @@ public:
                                   char const *poa_id,
                                   TAO_Storable_Naming_Context_Factory *cxt_factory,
                                   TAO::Storable_Factory *factory);
-
   ~TAO_FT_Storable_Naming_Context () override = default;
 
   /**

@@ -46,7 +46,6 @@ public:
   TAO_Endpoint &operator= (TAO_Endpoint &&) = delete;
   TAO_Endpoint (CORBA::ULong tag,
                 CORBA::Short priority = TAO_INVALID_PRIORITY);
-
   virtual ~TAO_Endpoint () = default;
 
   /// IOP protocol tag accessor.

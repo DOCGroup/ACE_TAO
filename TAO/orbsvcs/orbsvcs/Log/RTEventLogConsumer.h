@@ -54,7 +54,6 @@ public:
   TAO_Rtec_LogConsumer & operator= (TAO_Rtec_LogConsumer const &) = delete;
   TAO_Rtec_LogConsumer & operator= (TAO_Rtec_LogConsumer &&) = delete;
   TAO_Rtec_LogConsumer (TAO_RTEventLog_i * log);
-
   ~TAO_Rtec_LogConsumer () override;
 
   /// Connect to RTEventLog.

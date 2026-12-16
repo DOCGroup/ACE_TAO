@@ -56,7 +56,6 @@ public:
   TAO_Lookup (TAO_Lookup&&) = delete;
   TAO_Lookup& operator= (TAO_Lookup&&) = delete;
   TAO_Lookup (TAO_Trader<TRADER_LOCK_TYPE,MAP_LOCK_TYPE> &trader);
-
   ~TAO_Lookup ();
 
   void
@@ -186,7 +185,6 @@ public:
   TAO_Register (TAO_Register&&) = delete;
   TAO_Register& operator= (TAO_Register&&) = delete;
   TAO_Register (TAO_Trader<TRADER_LOCK_TYPE,MAP_LOCK_TYPE> &trader);
-
   ~TAO_Register () override;
 
   CosTrading::OfferId _cxx_export (CORBA::Object_ptr reference,
@@ -361,7 +359,6 @@ public:
   TAO_Admin (TAO_Admin&&) = delete;
   TAO_Admin& operator= (TAO_Admin&&) = delete;
   TAO_Admin (TAO_Trader<TRADER_LOCK_TYPE,MAP_LOCK_TYPE> &trader);
-
   ~TAO_Admin ();
 
   /// Search card is the cardinality of the offers searched for
@@ -451,7 +448,6 @@ public:
   TAO_Link (TAO_Link&&) = delete;
   TAO_Link& operator= (TAO_Link&&) = delete;
   TAO_Link (TAO_Trader<TRADER_LOCK_TYPE,MAP_LOCK_TYPE> &trader);
-
   ~TAO_Link ();
 
   /// The add_link operation allows a trader subsequently to use the
@@ -587,7 +583,6 @@ public:
   TAO_Proxy (TAO_Proxy&&) = delete;
   TAO_Proxy& operator= (TAO_Proxy&&) = delete;
   TAO_Proxy (TAO_Trader<TRADER_LOCK_TYPE,MAP_LOCK_TYPE> &trader);
-
   ~TAO_Proxy ();
 
   CosTrading::OfferId

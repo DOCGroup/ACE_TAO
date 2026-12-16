@@ -30,7 +30,6 @@ public:
   TAO_LF_Strategy_Null (TAO_LF_Strategy_Null &&) = delete;
   TAO_LF_Strategy_Null &operator= (TAO_LF_Strategy_Null &&) = delete;
   TAO_LF_Strategy_Null () = default;
-
   /// @{
   /** @name Virtual Methods
    *

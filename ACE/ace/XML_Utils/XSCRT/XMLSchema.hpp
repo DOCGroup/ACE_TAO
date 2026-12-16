@@ -296,7 +296,6 @@ namespace XMLSchema
     {
       unregister_id ();
     }
-
     ID ()
       : id_provider_ (*this)
     {

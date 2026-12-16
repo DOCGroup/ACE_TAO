@@ -58,7 +58,6 @@ public:
                   char** consumer_names);
   // Constructor, it assumes ownership of the buffers, strings must be
   // allocated using CORBA::string_alloc(), buffers using operator new.
-
   ~ECM_Federation ();
   ECM_Federation (ECM_Federation const&) = delete;
   ECM_Federation (ECM_Federation&&) = delete;

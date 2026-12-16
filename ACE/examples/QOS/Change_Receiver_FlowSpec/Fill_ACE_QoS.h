@@ -26,7 +26,6 @@ public:
 
   //Initialization and termination methods.
   Fill_ACE_QoS ();
-
   ~Fill_ACE_QoS ();
   Fill_ACE_QoS (Fill_ACE_QoS const &) = delete;
   Fill_ACE_QoS (Fill_ACE_QoS &&) = delete;

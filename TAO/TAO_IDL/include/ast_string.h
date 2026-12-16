@@ -82,7 +82,6 @@ public:
               UTL_ScopedName *n,
               AST_Expression *max_size,
               size_t wide = 1);
-
   ~AST_String () override;
   AST_String (AST_String const &) = delete;
   AST_String (AST_String &&) = delete;

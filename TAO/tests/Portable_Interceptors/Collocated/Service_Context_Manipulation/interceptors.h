@@ -25,7 +25,6 @@ class Echo_Client_Request_Interceptor
 public:
   Echo_Client_Request_Interceptor (char const *orb_id);
   // ctor.
-
   ~Echo_Client_Request_Interceptor () override;
   Echo_Client_Request_Interceptor (Echo_Client_Request_Interceptor const &) = delete;
   Echo_Client_Request_Interceptor (Echo_Client_Request_Interceptor &&) = delete;
@@ -69,7 +68,6 @@ class Echo_Server_Request_Interceptor
 public:
   Echo_Server_Request_Interceptor ();
   // cotr.
-
   ~Echo_Server_Request_Interceptor ();
   Echo_Server_Request_Interceptor (Echo_Server_Request_Interceptor const &) = delete;
   Echo_Server_Request_Interceptor (Echo_Server_Request_Interceptor &&) = delete;

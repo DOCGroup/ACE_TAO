@@ -15,7 +15,6 @@ public:
   AST_Consumes &operator= (AST_Consumes &&) = delete;
   AST_Consumes (UTL_ScopedName *n,
                 AST_Type *consumes_type);
-
   ~AST_Consumes () override;
 
   // Data Accessor.

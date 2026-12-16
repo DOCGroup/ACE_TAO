@@ -299,7 +299,6 @@ public:
    */
   ACE_Service_Config (ACE_TCHAR const program_name[],
                       ACE_TCHAR const *logger_key = ACE_DEFAULT_LOGGER_KEY);
-
   /// Perform user-specified close activities and remove dynamic
   /// memory.
   virtual ~ACE_Service_Config ();

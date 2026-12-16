@@ -45,7 +45,6 @@ public:
   TAO_UIPMC_Acceptor & operator= (TAO_UIPMC_Acceptor &&) = delete;
   TAO_UIPMC_Acceptor (bool listen_on_all_ifs,
                       char const *listener_interfaces);
-
   ~TAO_UIPMC_Acceptor () override;
 
   /// @@ Helper method for the implementation repository, should go

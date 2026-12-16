@@ -42,7 +42,6 @@ public:
   TAO_DIOP_Connector (TAO_DIOP_Connector &&) = delete;
   TAO_DIOP_Connector &operator= (TAO_DIOP_Connector &&) = delete;
   TAO_DIOP_Connector ();
-
   ~TAO_DIOP_Connector () override = default;
 
   /**

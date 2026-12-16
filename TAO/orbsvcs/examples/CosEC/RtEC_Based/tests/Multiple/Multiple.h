@@ -26,7 +26,6 @@ class Multiple
   //   via the Cos Event Service.
  public:
   Multiple ();
-
   virtual ~Multiple ();
   Multiple (Multiple const &) = delete;
   Multiple (Multiple &&) = delete;

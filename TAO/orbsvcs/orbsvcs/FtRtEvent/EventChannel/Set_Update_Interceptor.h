@@ -38,7 +38,6 @@ public:
   TAO_Set_Update_Interceptor (TAO_Set_Update_Interceptor &&) = delete;
   TAO_Set_Update_Interceptor &operator= (TAO_Set_Update_Interceptor &&) = delete;
   TAO_Set_Update_Interceptor ();
-
   ~TAO_Set_Update_Interceptor () override = default;
 
   /// Canonical name of the interceptor.

@@ -84,7 +84,6 @@ namespace TAO
       };
 
       explicit Servant_Upcall (TAO_ORB_Core *orb_core);
-
       ~Servant_Upcall ();
 
       /// Locate POA and servant.

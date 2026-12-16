@@ -46,7 +46,6 @@ public:
 
   // (TAO extension)
   TAO_Value_Var_T (T const *);
-
   ~TAO_Value_Var_T ();
 
   TAO_Value_Var_T &operator= (T *);

@@ -59,7 +59,6 @@ public:
                  ACE_Condition_Attributes const &attributes,
                  ACE_TCHAR const *name = nullptr,
                  void *arg = nullptr);
-
   /// Implicitly destroy the condition variable.
   ~ACE_Condition ();
 

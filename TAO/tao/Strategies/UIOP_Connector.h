@@ -48,7 +48,6 @@ public:
    * defined?
    */
   TAO_UIOP_Connector ();
-
   ~TAO_UIOP_Connector () override;
 
   /**

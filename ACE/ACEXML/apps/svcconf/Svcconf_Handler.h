@@ -86,7 +86,6 @@ public:
    * Default constructor.
    */
   ACEXML_Svcconf_Handler ();
-
   /*
    * Default destructor.
    */

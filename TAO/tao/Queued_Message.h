@@ -75,7 +75,6 @@ public:
   TAO_Queued_Message (TAO_ORB_Core *oc,
                       ACE_Allocator *alloc = nullptr,
                       bool is_heap_allocated = false);
-
   ~TAO_Queued_Message () override;
 
   /** @name Intrusive list manipulation

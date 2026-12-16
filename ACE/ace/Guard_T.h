@@ -73,7 +73,6 @@ public:
   /// the lock implicitly on destruction. The @a block parameter is
   /// ignored and is used here to disambiguate with the preceding
   ACE_Guard (ACE_LOCK &l, bool block, int become_owner);
-
   /// Implicitly release the lock.
   ~ACE_Guard ();
 
@@ -235,7 +234,6 @@ public:
   ACE_TSS_Guard (const ACE_TSS_Guard<ACE_LOCK> &) = delete;
   /// Implicitly and automatically acquire the thread-specific lock.
   ACE_TSS_Guard (ACE_LOCK &lock, bool block = true);
-
   /// Implicitly release the thread-specific lock.
   ~ACE_TSS_Guard ();
 

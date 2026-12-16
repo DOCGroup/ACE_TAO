@@ -17,7 +17,6 @@ public:
   Notify_Sequence_Push_Consumer (char const* name,
                                  unsigned int expected,
                                  Notify_Test_Client& client);
-
   ~Notify_Sequence_Push_Consumer () override;
   Notify_Sequence_Push_Consumer (Notify_Sequence_Push_Consumer const&) = delete;
   Notify_Sequence_Push_Consumer (Notify_Sequence_Push_Consumer&&) = delete;

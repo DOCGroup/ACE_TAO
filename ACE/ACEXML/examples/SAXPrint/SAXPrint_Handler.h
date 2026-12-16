@@ -23,7 +23,6 @@ public:
    * Default constructor.
    */
   ACEXML_SAXPrint_Handler (ACEXML_Char const* name);
-
   /*
    * Default destructor.
    */

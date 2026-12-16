@@ -74,7 +74,6 @@ namespace TAO
       TP_Task (TP_Task &&) = delete;
       TP_Task &operator= (TP_Task &&) = delete;
       TP_Task();
-
       ~TP_Task() override;
 
       /// Put a request object on to the request queue.

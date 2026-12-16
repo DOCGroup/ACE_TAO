@@ -58,7 +58,6 @@ namespace TAO_PG
      * Construct an empty set of properties.
      */
     Properties_Encoder ();
-
     ~Properties_Encoder () = default;
     Properties_Encoder (Properties_Encoder &&) = delete;
     Properties_Encoder &operator= (Properties_Encoder &&) = delete;

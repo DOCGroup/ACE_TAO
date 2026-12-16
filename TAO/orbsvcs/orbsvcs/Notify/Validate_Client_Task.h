@@ -42,7 +42,6 @@ public:
   TAO_Notify_validate_client_Task (ACE_Time_Value const &delay,
                                      ACE_Time_Value const &interval,
                                      TAO_Notify_EventChannelFactory *ecf);
-
   ~TAO_Notify_validate_client_Task () override;
   TAO_Notify_validate_client_Task (TAO_Notify_validate_client_Task const &) = delete;
   TAO_Notify_validate_client_Task (TAO_Notify_validate_client_Task &&) = delete;

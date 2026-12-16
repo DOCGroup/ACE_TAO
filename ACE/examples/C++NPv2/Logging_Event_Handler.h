@@ -26,7 +26,6 @@ public:
   Logging_Event_Handler (ACE_Reactor *reactor)
     : ACE_Event_Handler (reactor),
       logging_handler_ (log_file_) {};
-
   ~Logging_Event_Handler () override {}; // No-op destructor.
   Logging_Event_Handler (Logging_Event_Handler const &) = delete;
   Logging_Event_Handler (Logging_Event_Handler &&) = delete;

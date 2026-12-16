@@ -41,7 +41,6 @@ public:
    * @param policy_list The policy list use to create StockQuoter_POA.
    */
   StockDistributor_i (RTPortableServer::POA_ptr poa);
-
   ~StockDistributor_i () override;
   StockDistributor_i (StockDistributor_i const &) = delete;
   StockDistributor_i (StockDistributor_i &&) = delete;
@@ -138,7 +137,6 @@ class  StockQuoter_i
 {
 public:
   StockQuoter_i ();
-
   ~StockQuoter_i () override;
   StockQuoter_i (StockQuoter_i const &) = delete;
   StockQuoter_i (StockQuoter_i &&) = delete;
@@ -171,7 +169,6 @@ public:
    * @param orb
    */
   StockDistributorHome_i (CORBA::ORB_ptr orb);
-
   ~StockDistributorHome_i () override;
   StockDistributorHome_i (StockDistributorHome_i const &) = delete;
   StockDistributorHome_i (StockDistributorHome_i &&) = delete;

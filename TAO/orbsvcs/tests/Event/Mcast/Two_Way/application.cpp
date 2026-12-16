@@ -42,7 +42,6 @@ class Heartbeat_Application :
 {
 public:
   Heartbeat_Application ();
-
   ~Heartbeat_Application () override;
   Heartbeat_Application (Heartbeat_Application const &) = delete;
   Heartbeat_Application (Heartbeat_Application &&) = delete;

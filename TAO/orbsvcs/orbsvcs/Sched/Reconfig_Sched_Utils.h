@@ -38,7 +38,6 @@ struct TAO_RTSched_Export TAO_RT_Info_Ex
   TAO_RT_Info_Ex (RtecScheduler::RT_Info const &);
   // Constructor from an RT_Info
   // (also serves as a copy constructor).
-
   virtual ~TAO_RT_Info_Ex ();
   // Destructor.
 
@@ -74,7 +73,6 @@ struct TAO_RTSched_Export TAO_RT_Info_Tuple
   TAO_RT_Info_Tuple (RtecScheduler::RT_Info const &);
   // Constructor from an RT_Info.
   // (also serves as a copy constructor).
-
   ~TAO_RT_Info_Tuple () override;
   // Destructor.
 
@@ -108,7 +106,6 @@ public:
   enum Tuple_Type {ORIGINAL = 0x01UL, PROPAGATED = 0x02UL};
 
   TAO_Reconfig_Scheduler_Entry (TAO_RT_Info_Ex &rt_info);
-
   ~TAO_Reconfig_Scheduler_Entry ();
   TAO_Reconfig_Scheduler_Entry (TAO_Reconfig_Scheduler_Entry const &) = delete;
   TAO_Reconfig_Scheduler_Entry (TAO_Reconfig_Scheduler_Entry &&) = delete;
@@ -410,7 +407,6 @@ class TAO_RTSched_Export TAO_RSE_Reset_Visitor :
 {
 public:
   TAO_RSE_Reset_Visitor ();
-
   ~TAO_RSE_Reset_Visitor () override {}
 
   /// Resets the fields in the entry to pre-DFS traversal states.

@@ -33,7 +33,6 @@ public:
   TAO_TIO &operator= (TAO_TIO &&) = delete;
   TAO_TIO (TimeBase::TimeT lower,
            TimeBase::TimeT upper);
-
   ~TAO_TIO () override;
 
   /// This is the get method for the attribute time interval.

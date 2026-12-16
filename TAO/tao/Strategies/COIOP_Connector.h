@@ -42,7 +42,6 @@ public:
   TAO_COIOP_Connector (TAO_COIOP_Connector &&) = delete;
   TAO_COIOP_Connector &operator= (TAO_COIOP_Connector &&) = delete;
   TAO_COIOP_Connector ();
-
   ~TAO_COIOP_Connector () override = default;
 
   /**

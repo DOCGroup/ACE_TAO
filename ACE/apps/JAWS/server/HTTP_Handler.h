@@ -56,7 +56,6 @@ protected:
   /// IO mechanism that the handler should use.
   HTTP_Handler (JAWS_IO &io,
                 HTTP_Handler_Factory &factory);
-
   ~HTTP_Handler () override;
 
   /// This method is called by the framework when there is a timeout.

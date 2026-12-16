@@ -307,7 +307,6 @@ namespace XMLSchema
       : id_ (id)
     {
     }
-
     ~IdentityProvider () override = default;
 
     bool before (XSCRT::IdentityProvider const &y) const override
@@ -337,7 +336,6 @@ namespace XMLSchema
     {
       unregister_id ();
     }
-
     ID ()
       : id_provider_ (*this)
     {

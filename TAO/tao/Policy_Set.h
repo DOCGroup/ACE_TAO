@@ -41,7 +41,6 @@ public:
   TAO_Policy_Set (TAO_Policy_Scope scope);
 
   TAO_Policy_Set (TAO_Policy_Set const &rhs);
-
   ~TAO_Policy_Set ();
 
   /// Copy the state from @a source, it uses the copy() operator to

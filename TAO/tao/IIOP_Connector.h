@@ -47,7 +47,6 @@ public:
   TAO_IIOP_Connector (TAO_IIOP_Connector &&) = delete;
   TAO_IIOP_Connector &operator= (TAO_IIOP_Connector &&) = delete;
   TAO_IIOP_Connector ();
-
   ~TAO_IIOP_Connector () override;
 
   int open (TAO_ORB_Core *orb_core) override;

@@ -52,7 +52,6 @@ struct ACE_Export ACE_Sub_Barrier
                    ACE_Thread_Mutex &lock,
                    ACE_TCHAR const *name = nullptr,
                    void *arg = nullptr);
-
   ~ACE_Sub_Barrier () = default;
 
   /// True if this generation of the barrier is done.
@@ -94,7 +93,6 @@ public:
   ACE_Barrier (unsigned int count,
                ACE_TCHAR const *name = nullptr,
                void *arg = nullptr);
-
   ~ACE_Barrier () = default;
   ACE_Barrier (ACE_Barrier &&) = delete;
   ACE_Barrier &operator= (ACE_Barrier &&) = delete;
@@ -159,7 +157,6 @@ class ACE_Export ACE_Thread_Barrier : public ACE_Barrier
 public:
   /// Create a Thread_Barrier, passing in the optional @a name.
   ACE_Thread_Barrier (unsigned int count, ACE_TCHAR const *name = nullptr);
-
   ~ACE_Thread_Barrier () = default;
 
   /// Dump the state of an object.

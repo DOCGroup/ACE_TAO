@@ -49,7 +49,6 @@ public:
   /// A default constructor. Since no lock is provided by the user,
   /// one will be created internally.
   TAO_Condition ();
-
   /// Implicitly destroy the condition variable.
   ~TAO_Condition ();
 

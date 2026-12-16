@@ -99,7 +99,6 @@ class Receiver
 {
 public:
   Receiver ();
-
   virtual ~Receiver ();
   Receiver (Receiver const &) = delete;
   Receiver &operator= (Receiver const &) = delete;

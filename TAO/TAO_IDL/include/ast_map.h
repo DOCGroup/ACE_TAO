@@ -82,7 +82,6 @@ public:
            UTL_ScopedName *n,
            bool local,
            bool abstract);
-
   ~AST_Map () override = default;
   AST_Map (AST_Map const &) = delete;
   AST_Map (AST_Map &&) = delete;

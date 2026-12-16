@@ -29,7 +29,6 @@ public:
   TAO_Concurrency_Loader (TAO_Concurrency_Loader &&) = delete;
   TAO_Concurrency_Loader &operator = (TAO_Concurrency_Loader &&) = delete;
   TAO_Concurrency_Loader ();
-
   ~TAO_Concurrency_Loader () override;
 
   /// Called by the Service Configurator framework to initialize the

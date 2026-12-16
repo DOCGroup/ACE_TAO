@@ -41,7 +41,6 @@ public:
   TAO_FT_Endpoint_Selector_Factory (TAO_FT_Endpoint_Selector_Factory&&) = delete;
   TAO_FT_Endpoint_Selector_Factory& operator= (TAO_FT_Endpoint_Selector_Factory&&) = delete;
   TAO_FT_Endpoint_Selector_Factory ();
-
   ~TAO_FT_Endpoint_Selector_Factory () override;
 
   /// Get an Invocation's endpoint selection strategy and

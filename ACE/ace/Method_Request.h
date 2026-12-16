@@ -42,7 +42,6 @@ public:
   ACE_Method_Request (ACE_Method_Request &&) = delete;
   void operator= (ACE_Method_Request &&) = delete;
   ACE_Method_Request (unsigned long priority = 0);
-
   virtual ~ACE_Method_Request () = default;
 
   // = Accessors.

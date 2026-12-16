@@ -30,7 +30,6 @@ class TAO_Notify_Serv_Export TAO_Notify_Supplier : public TAO_Notify_Peer
 {
 public:
   TAO_Notify_Supplier (TAO_Notify_ProxyConsumer* proxy);
-
   ~TAO_Notify_Supplier () override;
   TAO_Notify_Supplier (TAO_Notify_Supplier const &) = delete;
   TAO_Notify_Supplier (TAO_Notify_Supplier &&) = delete;

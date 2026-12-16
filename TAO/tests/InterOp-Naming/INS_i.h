@@ -13,7 +13,6 @@ class INS_i : public POA_INS
 {
 public:
   INS_i ();
-
   ~INS_i () override;
   INS_i (INS_i const &) = delete;
   INS_i &operator= (INS_i const &) = delete;

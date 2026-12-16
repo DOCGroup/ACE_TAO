@@ -45,7 +45,6 @@ public:
   ACE_Thread_Mutex (const ACE_Thread_Mutex &) = delete;
   ACE_Thread_Mutex (ACE_TCHAR const *name = nullptr,
                     ACE_mutexattr_t *attributes = nullptr);
-
   /// Implicitly destroy the mutex.
   ~ACE_Thread_Mutex ();
 

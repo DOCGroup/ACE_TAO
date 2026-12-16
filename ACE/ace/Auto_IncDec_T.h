@@ -38,7 +38,6 @@ public:
   ACE_Auto_IncDec (const ACE_Auto_IncDec<ACE_SAFELY_INCREMENTABLE_DECREMENTABLE> &) = delete;
   /// Implicitly increment the counter.
   ACE_Auto_IncDec (ACE_SAFELY_INCREMENTABLE_DECREMENTABLE &counter);
-
   /// Implicitly decrement the counter.
   ~ACE_Auto_IncDec ();
 

@@ -159,7 +159,6 @@ public:
   MMDevice_Map_Hash_Key (AVStreams::MMDevice_ptr mmdevice);
 
   MMDevice_Map_Hash_Key (MMDevice_Map_Hash_Key const&);
-
   ~MMDevice_Map_Hash_Key ();
 
   /// operator== needed by  ACE_Hash_Map_Manager.

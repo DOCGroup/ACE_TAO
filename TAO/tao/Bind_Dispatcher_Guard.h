@@ -28,7 +28,6 @@ public:
   TAO_Bind_Dispatcher_Guard (CORBA::ULong request_id,
                              TAO_Reply_Dispatcher* rd,
                              TAO_Transport_Mux_Strategy* tms);
-
   ~TAO_Bind_Dispatcher_Guard ();
 
   /// Returns 0 if successful and non-zero otherwise.

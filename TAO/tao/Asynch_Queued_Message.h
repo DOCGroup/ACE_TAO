@@ -58,7 +58,6 @@ public:
                              ACE_Time_Value *timeout,
                              ACE_Allocator *alloc,
                              bool is_heap_allocated);
-
   ~TAO_Asynch_Queued_Message () override;
 
   /**

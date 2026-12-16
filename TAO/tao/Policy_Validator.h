@@ -50,7 +50,6 @@ public:
   TAO_Policy_Validator (TAO_Policy_Validator &&) = delete;
   TAO_Policy_Validator &operator= (TAO_Policy_Validator &&) = delete;
   TAO_Policy_Validator (TAO_ORB_Core &orb_core);
-
   virtual ~TAO_Policy_Validator ();
 
   /**

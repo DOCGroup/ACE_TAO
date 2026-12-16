@@ -17,7 +17,6 @@ public:
   // 521 == smallest number > 512 that is prime.  Why is a prime
   // number important?  I am trying to maximize scattering when using
   // mod on the hashed value.  This might be bogus though.
-
   virtual ~JAWS_Cache_Hash ();
   JAWS_Cache_Hash (JAWS_Cache_Hash const &) = delete;
   JAWS_Cache_Hash (JAWS_Cache_Hash &&) = delete;

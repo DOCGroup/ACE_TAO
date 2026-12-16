@@ -268,7 +268,6 @@ struct LockGuard
   {
     ACE_OS::thread_mutex_lock (&lock_);
   }
-
   ~LockGuard ()
   {
     ACE_OS::thread_mutex_unlock (&lock_);
@@ -2026,7 +2025,6 @@ public:
   ACE_OS_Thread_Mutex_Guard (const ACE_OS_Thread_Mutex_Guard &) = delete;
   /// Implicitly and automatically acquire the lock.
   ACE_OS_Thread_Mutex_Guard (ACE_thread_mutex_t &m);
-
   /// Implicitly release the lock.
   ~ACE_OS_Thread_Mutex_Guard ();
 
@@ -2069,7 +2067,6 @@ public:
   ACE_OS_Recursive_Thread_Mutex_Guard (const ACE_OS_Recursive_Thread_Mutex_Guard &) = delete;
   /// Implicitly and automatically acquire the lock.
   ACE_OS_Recursive_Thread_Mutex_Guard (ACE_recursive_thread_mutex_t &m);
-
   /// Implicitly release the lock.
   ~ACE_OS_Recursive_Thread_Mutex_Guard ();
   ACE_OS_Recursive_Thread_Mutex_Guard (ACE_OS_Recursive_Thread_Mutex_Guard &&) = delete;

@@ -142,7 +142,6 @@ public:
   ACE_Wide_To_Ascii () = delete;
   /// Constructor must take a wchar string.
   ACE_Wide_To_Ascii (wchar_t const *s);
-
   /// Destructor will free up the memory.
   ~ACE_Wide_To_Ascii ();
 
@@ -183,7 +182,6 @@ public:
   ACE_Ascii_To_Wide operator= (ACE_Ascii_To_Wide &) = delete;
   /// Constructor must take a wchar string.
   ACE_Ascii_To_Wide (char const *s);
-
   /// Destructor will free up the memory.
   ~ACE_Ascii_To_Wide ();
 

@@ -61,7 +61,6 @@ public:
   explicit ETCL_Literal_Constraint (char const* str);
 
   ETCL_Literal_Constraint (ETCL_Literal_Constraint const& lit);
-
   ~ETCL_Literal_Constraint() override;
 
   /// Visitor accept method.

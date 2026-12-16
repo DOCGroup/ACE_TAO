@@ -105,7 +105,6 @@ public:
 
   AST_PredefinedType (PredefinedType t,
                       UTL_ScopedName *n);
-
   ~AST_PredefinedType () override;
 
   // Data Accessors.

@@ -42,7 +42,6 @@ public:
   TAO_Parser_Registry (TAO_Parser_Registry &&) = delete;
   TAO_Parser_Registry &operator= (TAO_Parser_Registry &&) = delete;
   TAO_Parser_Registry ();
-
   ~TAO_Parser_Registry ();
 
   /// Initialize the parser registry with the list of known protocols.

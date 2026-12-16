@@ -80,7 +80,6 @@ public:
                  UTL_ScopedName *n,
                  bool local,
                  bool abstract);
-
   ~AST_Attribute () override;
   AST_Attribute (AST_Attribute const &) = delete;
   AST_Attribute (AST_Attribute &&) = delete;

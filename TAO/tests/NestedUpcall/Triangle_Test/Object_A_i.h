@@ -20,7 +20,6 @@ class Object_A_i : public POA_Object_A
 {
 public:
   Object_A_i ();
-
   ~Object_A_i () override;
   Object_A_i (Object_A_i const &) = delete;
   Object_A_i (Object_A_i &&) = delete;

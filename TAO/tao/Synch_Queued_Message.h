@@ -58,7 +58,6 @@ public:
                             TAO_ORB_Core *oc,
                             ACE_Allocator *alloc = nullptr,
                             bool is_heap_allocated = false);
-
   ~TAO_Synch_Queued_Message () override;
 
   ACE_Message_Block const *current_block () const;

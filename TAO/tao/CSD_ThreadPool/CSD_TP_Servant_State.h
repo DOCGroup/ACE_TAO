@@ -56,7 +56,6 @@ namespace TAO
       using HandleType = TAO_Intrusive_Ref_Count_Handle<TP_Servant_State>;
 
       TP_Servant_State() = default;
-
       ~TP_Servant_State() override;
 
       /// Accessor for the servant busy flag.

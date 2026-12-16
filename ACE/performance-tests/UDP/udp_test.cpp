@@ -84,7 +84,6 @@ public:
   Client &operator= (Client const &) = delete;
   Client (ACE_INET_Addr const &addr,
           ACE_INET_Addr const &remote_addr);
-
   ~Client () override;
 
   // = Override <ACE_Event_Handler> methods.
@@ -468,7 +467,6 @@ public:
   Server (Server const &) = delete;
   Server &operator= (Server const &) = delete;
   Server (ACE_INET_Addr const &addr);
-
   ~Server () override;
 
   // = Override <ACE_Event_Handler> methods.

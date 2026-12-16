@@ -70,7 +70,6 @@ namespace ACE_TMCast
                               std::addressof (unused),
                               std::addressof (thread_)) != 0) ACE_OS::abort ();
     }
-
     ~LinkListener ()
     {
       {

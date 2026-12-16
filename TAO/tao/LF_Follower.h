@@ -43,7 +43,6 @@ public:
   TAO_LF_Follower (TAO_LF_Follower &&) = delete;
   TAO_LF_Follower &operator= (TAO_LF_Follower &&) = delete;
   TAO_LF_Follower (TAO_Leader_Follower &leader_follower);
-
   ~TAO_LF_Follower ();
 
   /// Access the leader follower that owns this follower

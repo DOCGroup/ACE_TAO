@@ -19,7 +19,6 @@ class QoS_Util
 {
 public:
   QoS_Util (int argc, ACE_TCHAR *argv[]);
-
   // destructor.
   ~QoS_Util ();
   QoS_Util (QoS_Util const &) = delete;

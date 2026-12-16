@@ -38,7 +38,6 @@ namespace TAO
     * Default constructor.
     */
     FT_DefaultFaultAnalyzer ();
-
     ~FT_DefaultFaultAnalyzer () override;
 
   public:

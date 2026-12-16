@@ -48,7 +48,6 @@ class TAO_Event_Serv_Export TAO_CEC_SupplierControl
 {
 public:
   TAO_CEC_SupplierControl () = default;
-
   virtual ~TAO_CEC_SupplierControl () = default;
   TAO_CEC_SupplierControl (TAO_CEC_SupplierControl const &) = delete;
   TAO_CEC_SupplierControl (TAO_CEC_SupplierControl &&) = delete;

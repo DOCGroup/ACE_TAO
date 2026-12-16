@@ -81,7 +81,6 @@ public:
   ACE_Timer_Queue_T (FUNCTOR *upcall_functor = nullptr,
                     ACE_Free_List<ACE_Timer_Node_T <TYPE> > *freelist = nullptr,
                     TIME_POLICY const & time_policy = TIME_POLICY());
-
   /// Destructor - make virtual for proper destruction of inherited
   /// classes.
   ~ACE_Timer_Queue_T () override;

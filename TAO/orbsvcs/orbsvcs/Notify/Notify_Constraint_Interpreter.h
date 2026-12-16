@@ -33,7 +33,6 @@ class TAO_Notify_Serv_Export TAO_Notify_Constraint_Interpreter
 {
 public:
   TAO_Notify_Constraint_Interpreter ();
-
   ~TAO_Notify_Constraint_Interpreter () override;
   TAO_Notify_Constraint_Interpreter (TAO_Notify_Constraint_Interpreter const&) = delete;
   TAO_Notify_Constraint_Interpreter (TAO_Notify_Constraint_Interpreter&&) = delete;

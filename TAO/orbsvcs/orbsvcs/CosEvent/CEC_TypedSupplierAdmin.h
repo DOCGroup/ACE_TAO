@@ -34,7 +34,6 @@ public:
   TAO_CEC_TypedSupplierAdmin &operator= (TAO_CEC_TypedSupplierAdmin const &) = delete;
   TAO_CEC_TypedSupplierAdmin &operator= (TAO_CEC_TypedSupplierAdmin &&) = delete;
    TAO_CEC_TypedSupplierAdmin (TAO_CEC_TypedEventChannel* event_channel);
-
   ~TAO_CEC_TypedSupplierAdmin () override = default;
 
   /// For each elements call <worker->work()>.

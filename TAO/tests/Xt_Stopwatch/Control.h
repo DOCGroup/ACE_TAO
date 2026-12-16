@@ -17,7 +17,6 @@ class Control
  public:
   /// Stopwatch constructor
   Control (Widget &parent);
-
   virtual ~Control ();
   Control (Control const &) = delete;
   Control &operator= (Control const &) = delete;

@@ -55,7 +55,6 @@ public:
   using ERROR_STACK = ACE_Fixed_Stack<ACE_TString, 10>;
 
   ACE_DLL_Handle ();
-
   ~ACE_DLL_Handle ();
 
   /// Returns the name of the shared library (without prefixes or suffixes).
@@ -261,7 +260,6 @@ public:
 
 protected:
   ACE_DLL_Manager (int size = ACE_DLL_Manager::DEFAULT_SIZE);
-
   ~ACE_DLL_Manager ();
 
   /// Allocate handle_vector_.

@@ -48,7 +48,6 @@ public:
    */
   TAO_Property_Evaluator (CosTrading::Offer& offer,
                           CORBA::Boolean supports_dp = true);
-
   /// Clean up dynamic properties.
   virtual ~TAO_Property_Evaluator ();
 
@@ -235,7 +234,6 @@ public:
 
   TAO_Policies (TAO_Trader_Base& trader,
                 CosTrading::PolicySeq const& policies);
-
   // BEGIN SPEC
   // The "policies" parameter allows the importer to specify how the
   // search should be performed as opposed to what sort of services
@@ -257,7 +255,6 @@ public:
   // is included two or more times in this parameter, then the
   // DuplicatePolicyName exception is raised.
   // END SPEC
-
   ~TAO_Policies ();
 
   /// The "search_card" policy indicates to the trader the maximum
@@ -525,7 +522,6 @@ public:
   TAO_Offer_Modifier (char const* type,
                       CosTradingRepos::ServiceTypeRepository::TypeStruct const& type_struct,
                       CosTrading::Offer* offer);
-
   ~TAO_Offer_Modifier ();
 
   /// Delete the properties whose names were given to the

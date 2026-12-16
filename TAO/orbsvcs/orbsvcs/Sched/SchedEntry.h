@@ -45,7 +45,6 @@ public:
   Dispatch_Entry_Link (Dispatch_Entry &d);
 
   Dispatch_Entry_Link (Dispatch_Entry_Link const &d);
-
   ~Dispatch_Entry_Link ();
 
     /// Less than comparison operator.
@@ -92,7 +91,6 @@ public:
 
   // Constructor.
   Task_Entry ();
-
   ~Task_Entry ();
   Task_Entry (Task_Entry const &) = delete;
   Task_Entry (Task_Entry &&) = delete;

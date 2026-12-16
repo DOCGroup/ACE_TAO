@@ -54,7 +54,6 @@ namespace TAO
       TP_Strategy &operator= (TP_Strategy &&) = delete;
       explicit TP_Strategy(Thread_Counter num_threads = 1,
                            bool serialize_servants = true);
-
       ~TP_Strategy() override;
 
       /// Set the number of threads in the pool (must be > 0).

@@ -40,7 +40,6 @@ public:
   TAO_DynArray_i (TAO_DynArray_i &&) = delete;
   TAO_DynArray_i &operator= (TAO_DynArray_i &&) = delete;
   explicit TAO_DynArray_i (CORBA::Boolean allow_truncation=true);
-
   ~TAO_DynArray_i () override;
 
   /// Initialize using just a TypeCode.

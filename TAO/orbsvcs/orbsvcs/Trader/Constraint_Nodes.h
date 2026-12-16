@@ -152,7 +152,6 @@ public:
   TAO_Unary_Constraint& operator= (TAO_Unary_Constraint&&) = delete;
   TAO_Unary_Constraint (TAO_Expression_Type op_type,
                         TAO_Constraint* operand);
-
   ~TAO_Unary_Constraint () override;
 
   int accept (TAO_Constraint_Visitor* visitor) override;
@@ -184,7 +183,6 @@ public:
   TAO_Property_Constraint (TAO_Property_Constraint&&) = delete;
   TAO_Property_Constraint& operator= (TAO_Property_Constraint&&) = delete;
   TAO_Property_Constraint (char const* name);
-
   ~TAO_Property_Constraint () override;
 
   int accept (TAO_Constraint_Visitor* visitor) override;
@@ -220,7 +218,6 @@ public:
   TAO_Literal_Constraint (char const* str);
 
   TAO_Literal_Constraint (TAO_Literal_Constraint const& lit);
-
   ~TAO_Literal_Constraint () override;
 
   /// Visitor accept methods.

@@ -64,7 +64,6 @@ public:
    * in enumerated type above.
    */
   TAO_Trader (Trader_Components components = LOOKUP);
-
   ~TAO_Trader () override;
 
   /// Accessor for the structure with all the service offers.

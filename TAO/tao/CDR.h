@@ -176,7 +176,6 @@ public:
                  TAO_GIOP_Fragmentation_Strategy * fs = nullptr,
                  ACE_CDR::Octet major_version = TAO_DEF_GIOP_MAJOR,
                  ACE_CDR::Octet minor_version = TAO_DEF_GIOP_MINOR);
-
   ~TAO_OutputCDR ();
 
   // @todo do we want a special method to write an array of

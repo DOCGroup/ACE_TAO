@@ -297,7 +297,6 @@ public:
                    ACE_Name_Node *head);
 
     ACE_Name_Node ();
-
     ~ACE_Name_Node ();
     ACE_Name_Node (ACE_Name_Node &&) = delete;
     ACE_Name_Node &operator= (ACE_Name_Node const &) = delete;

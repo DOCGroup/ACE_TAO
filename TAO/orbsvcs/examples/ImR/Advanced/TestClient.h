@@ -10,7 +10,6 @@ class TestClient : public ACE_Task_Base, public ACE_Capabilities
 {
 public:
   TestClient (CORBA::ORB_ptr orb, int argc, ACE_TCHAR *argv[]);
-
   ~TestClient() override;
   TestClient (TestClient const &) = delete;
   TestClient (TestClient &&) = delete;

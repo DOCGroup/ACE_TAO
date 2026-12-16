@@ -56,7 +56,6 @@ public:
   TAO_Bindings_Iterator (TAO_Hash_Naming_Context *context,
                          ITERATOR *hash_iter,
                          PortableServer::POA_ptr poa);
-
   ~TAO_Bindings_Iterator () override;
 
   /// Returns the Default POA of this Servant object

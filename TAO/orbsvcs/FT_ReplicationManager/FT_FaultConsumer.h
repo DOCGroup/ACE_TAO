@@ -38,7 +38,6 @@ namespace TAO
 
   public:
     FT_FaultConsumer ();
-
     ~FT_FaultConsumer () override;
 
     /**

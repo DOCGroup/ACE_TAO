@@ -14,7 +14,6 @@ public:
   AST_Uses (UTL_ScopedName *n,
             AST_Type *uses_type,
             bool is_multiple);
-
   ~AST_Uses () override;
 
   // Data Accessors.

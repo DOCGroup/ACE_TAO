@@ -47,7 +47,6 @@ public:
   TAO_COIOP_Transport &operator= (TAO_COIOP_Transport &&) = delete;
   TAO_COIOP_Transport (TAO_COIOP_Connection_Handler *handler,
                        TAO_ORB_Core *orb_core);
-
   ~TAO_COIOP_Transport () override = default;
 
   /// Look for the documentation in Transport.h.

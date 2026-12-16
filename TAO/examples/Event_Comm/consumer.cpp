@@ -12,7 +12,6 @@ class Consumer : public ACE_Event_Handler, public ShutdownCallback
 {
 public:
   Consumer () = default;
-
   ~Consumer () override = default;
   Consumer (Consumer const &) = delete;
   Consumer &operator= (Consumer const &) = delete;

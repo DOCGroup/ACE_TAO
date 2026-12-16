@@ -39,7 +39,6 @@ class TAO_PortableGroup_Export TAO_PG_ObjectGroupManager
 {
 public:
   TAO_PG_ObjectGroupManager ();
-
   ~TAO_PG_ObjectGroupManager () override;
   TAO_PG_ObjectGroupManager (TAO_PG_ObjectGroupManager const &) = delete;
   TAO_PG_ObjectGroupManager (TAO_PG_ObjectGroupManager &&) = delete;

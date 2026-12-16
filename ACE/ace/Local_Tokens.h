@@ -110,7 +110,6 @@ public:
                  ACE_TCHAR const *client_id);
 
   ACE_TPQ_Entry (ACE_TPQ_Entry const &rhs);
-
   ~ACE_TPQ_Entry ();
 
   /// Copy operator use by the queue.
@@ -208,7 +207,6 @@ public:
   /// make_TSS_TYPE
   ACE_TSS_TPQ_Entry (ACE_Token_Proxy const *proxy,
                      ACE_TCHAR const *client_id);
-
   virtual ~ACE_TSS_TPQ_Entry () = default;
   ACE_TSS_TPQ_Entry (ACE_TSS_TPQ_Entry &&) = delete;
   ACE_TSS_TPQ_Entry &operator= (ACE_TSS_TPQ_Entry &&) = delete;
@@ -254,7 +252,6 @@ class ACE_Export ACE_TPQ_Iterator
 {
 public:
   ACE_TPQ_Iterator (ACE_Token_Proxy_Queue &q);
-
   ~ACE_TPQ_Iterator () = default;
 
   /// Pass back the @a next_item.
@@ -294,7 +291,6 @@ public:
   friend class ACE_TPQ_Iterator;
 
   ACE_Token_Proxy_Queue ();
-
   ~ACE_Token_Proxy_Queue () = default;
 
   /**
@@ -355,7 +351,6 @@ class ACE_Export ACE_Tokens
 public:
   /// Null constructor.
   ACE_Tokens ();
-
   virtual ~ACE_Tokens () = default;
 
   /// No implementation.
@@ -484,7 +479,6 @@ class ACE_Export ACE_Mutex_Token : public ACE_Tokens
 {
 public:
   explicit ACE_Mutex_Token (ACE_TCHAR const* name);
-
   virtual ~ACE_Mutex_Token ();
 
   // = Synchronization operations.
@@ -577,7 +571,6 @@ class ACE_Export ACE_RW_Token : public ACE_Tokens
 {
 public:
   explicit ACE_RW_Token (ACE_TCHAR const* name);
-
   virtual ~ACE_RW_Token ();
 
   // = Synchronization operations.
@@ -678,7 +671,6 @@ public:
 
   /// Copy construction.
   ACE_Token_Name (ACE_Token_Name const &rhs);
-
   virtual ~ACE_Token_Name ();
 
   /// Copy.
@@ -737,7 +729,6 @@ public:
   /// @name Initialization and termination
   /// @{
   ACE_Token_Proxy ();
-
   virtual ~ACE_Token_Proxy ();
   /// @}
 
@@ -891,7 +882,6 @@ class ACE_Export ACE_Null_Token : public ACE_Token_Proxy
 {
 public:
   ACE_Null_Token () = default;
-
   ~ACE_Null_Token () override = default;
 
   /// Acquire.
@@ -957,7 +947,6 @@ public:
   ACE_Local_Mutex (ACE_TCHAR const *token_name = nullptr,
                    int ignore_deadlock = 0,
                    int debug = 0);
-
   ~ACE_Local_Mutex () override;
 
   /// Dump the state of the class.
@@ -1008,7 +997,6 @@ public:
   ACE_Local_RLock (ACE_TCHAR const *token_name = nullptr,
                    int ignore_deadlock = 0,
                    int debug = 0);
-
   ~ACE_Local_RLock () override;
 
   /// Dump the state of the class.
@@ -1062,7 +1050,6 @@ public:
   ACE_Local_WLock (ACE_TCHAR const *token_name = nullptr,
                    int ignore_deadlock = 0,
                    int debug = 0);
-
   ~ACE_Local_WLock () override;
 
   /// Dump the state of the class.

@@ -55,7 +55,6 @@ namespace ACE
 
               BasicBufferedStreamBuffer (std::streamsize bufsz,
                                          typename std::basic_ios<ACE_CHAR_T, TR>::openmode mode);
-
               ~BasicBufferedStreamBuffer () override;
               BasicBufferedStreamBuffer (BasicBufferedStreamBuffer&&) = delete;
               BasicBufferedStreamBuffer& operator= (BasicBufferedStreamBuffer&&) = delete;

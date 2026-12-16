@@ -35,7 +35,6 @@ class Task_Stats
 {
  public:
   Task_Stats (size_t max_samples);
-
   ~Task_Stats ();
   Task_Stats (Task_Stats const &) = delete;
   Task_Stats (Task_Stats &&) = delete;

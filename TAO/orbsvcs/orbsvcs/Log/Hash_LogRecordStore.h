@@ -64,7 +64,6 @@ public:
                            DsLogAdmin::LogFullActionType log_full_action,
                            CORBA::ULongLong max_size,
                            DsLogAdmin::CapacityAlarmThresholdList const * thresholds);
-
   ~TAO_Hash_LogRecordStore () override;
 
   /// Initialization.

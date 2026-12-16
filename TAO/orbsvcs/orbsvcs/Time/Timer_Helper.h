@@ -47,9 +47,7 @@ public:
   Timer_Helper &operator= (Timer_Helper const &) = delete;
   Timer_Helper &operator= (Timer_Helper &&) = delete;
   Timer_Helper ();
-
   ~Timer_Helper () override;
-
   /// Constructor that sets the clerk.
   Timer_Helper (TAO_Time_Service_Clerk * clerk);
 

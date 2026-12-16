@@ -18,7 +18,6 @@ public:
     for (int i = 0; i < N_DEVICES; i++)
       tokens_[i] = new ACE_Local_Mutex (0, 0, 1);
   }
-
   ~HA_Device_Repository ()
   {
     for (int i = 0; i < N_DEVICES; i++)

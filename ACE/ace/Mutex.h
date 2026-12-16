@@ -50,7 +50,6 @@ public:
              ACE_TCHAR const *name = nullptr,
              ACE_mutexattr_t *arg = nullptr,
              mode_t mode = ACE_DEFAULT_FILE_PERMS);
-
   /// Implicitly destroy the mutex.
   ~ACE_Mutex ();
   ACE_Mutex (ACE_Mutex &&) = delete;

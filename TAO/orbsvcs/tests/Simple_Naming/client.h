@@ -235,7 +235,6 @@ public:
   Persistent_Test_Begin (CORBA::ORB_ptr orb,
                          PortableServer::POA_ptr poa,
                          FILE* ior_output_file);
-
   ~Persistent_Test_Begin () override;
 
   /// Execute the persistent test (part 1) code.
@@ -269,7 +268,6 @@ public:
   Persistent_Test_End (CORBA::ORB_ptr orb,
                        PortableServer::POA_ptr poa,
                        ACE_TCHAR const* ior);
-
   ~Persistent_Test_End () override;
 
   /// Execute the persistent test (part 2).
@@ -299,7 +297,6 @@ public:
   /// Constructor.  Takes in an orb pointer.
   Persistent_List_Test (CORBA::ORB_ptr orb,
                         PortableServer::POA_ptr poa);
-
   ~Persistent_List_Test () override;
 
   /// Execute the persistent test (part 3).
@@ -326,7 +323,6 @@ class CosNaming_Client
 {
 public:
   CosNaming_Client ();
-
   ~CosNaming_Client ();
   CosNaming_Client (CosNaming_Client const &) = delete;
   CosNaming_Client &operator= (CosNaming_Client const &) = delete;

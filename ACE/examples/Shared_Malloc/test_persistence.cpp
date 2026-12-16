@@ -35,7 +35,6 @@ public:
     this->name_ = reinterpret_cast<char *> (shmem_allocator->malloc (len));
     ACE_OS::strcpy (this->name_, name);
   }
-
   ~Employee () { shmem_allocator->free (this->name_); }
   Employee (Employee const &) = delete;
   Employee (Employee &&) = delete;
@@ -89,7 +88,6 @@ class GUI_Handler
 {
 public:
   GUI_Handler () { menu (); }
-
   ~GUI_Handler ()
   {
     TEST_MALLOC::MEMORY_POOL &pool =

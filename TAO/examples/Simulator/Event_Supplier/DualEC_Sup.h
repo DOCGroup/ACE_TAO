@@ -46,7 +46,6 @@ class DualEC_Supplier
 {
 public:
   DualEC_Supplier (int argc, ACE_TCHAR** argv);
-
   ~DualEC_Supplier ();
   DualEC_Supplier (DualEC_Supplier const &) = delete;
   DualEC_Supplier (DualEC_Supplier &&) = delete;

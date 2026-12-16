@@ -38,7 +38,6 @@ namespace TAO
     FT_PG_Group_Factory &operator= (FT_PG_Group_Factory const &) = delete;
     FT_PG_Group_Factory &operator= (FT_PG_Group_Factory &&) = delete;
     FT_PG_Group_Factory () = default;
-
     ~FT_PG_Group_Factory () override = default;
 
     /**

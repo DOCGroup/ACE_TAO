@@ -31,7 +31,6 @@ public:
     this->shutdown_.register_handler (SIGINT, this);
 #endif
   }
-
   ~TestShutdown () override
   {
 #if !defined(ACE_LACKS_UNIX_SIGNALS)

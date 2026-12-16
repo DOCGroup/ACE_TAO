@@ -38,7 +38,6 @@ public:
   TAO_Fault_Tolerance_Service (TAO_Fault_Tolerance_Service &&) = delete;
   TAO_Fault_Tolerance_Service &operator= (TAO_Fault_Tolerance_Service &&) = delete;
   TAO_Fault_Tolerance_Service () = default;
-
   ~TAO_Fault_Tolerance_Service ();
 
   /// Initialize the internal data structures

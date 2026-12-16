@@ -92,12 +92,10 @@ namespace
     {
       this->pBottom= this; // Doesn't leak this (it's the new start)
     }
-
     ~NestedNamingContexts ()
     {
       this->pBottom= this->pNext; // this node removed from list.
     }
-
     // Outlaw copying
     NestedNamingContexts (NestedNamingContexts const &);
     NestedNamingContexts &operator= (NestedNamingContexts const &);

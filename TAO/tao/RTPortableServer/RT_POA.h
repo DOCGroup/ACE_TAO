@@ -176,7 +176,6 @@ public:
               TAO_SYNCH_MUTEX &thread_lock,
               TAO_ORB_Core &orb_core,
               TAO_Object_Adapter *object_adapter);
-
   ~TAO_RT_POA () override = default;
 
   void *thread_pool () const override;

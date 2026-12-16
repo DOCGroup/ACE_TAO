@@ -35,7 +35,6 @@ namespace TAO
     FT_Property_Validator & operator= (FT_Property_Validator const &) = delete;
     FT_Property_Validator & operator= (FT_Property_Validator &&) = delete;
     FT_Property_Validator ();
-
     ~FT_Property_Validator () override;
 
     /// Validate the given properties.  Throw an exception when the

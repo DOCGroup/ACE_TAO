@@ -52,7 +52,6 @@ public:
   using offer_iterator = TAO_Service_Offer_Iterator<LOCK_TYPE>;
 
   TAO_Offer_Database ();
-
   ~TAO_Offer_Database ();
 
   /// Add an offer of type @ type and generate a CosTrading::OfferId
@@ -141,7 +140,6 @@ public:
 
   TAO_Service_Offer_Iterator (char const* type,
                               TAO_Offer_Database<LOCK_TYPE>& offer_database);
-
   /// Release all the locks acquired.
   ~TAO_Service_Offer_Iterator ();
 

@@ -34,7 +34,6 @@ class Supplier
 {
 public:
   Supplier ();
-
   ~Supplier ();
   Supplier (Supplier const &) = delete;
   Supplier &operator= (Supplier const &) = delete;

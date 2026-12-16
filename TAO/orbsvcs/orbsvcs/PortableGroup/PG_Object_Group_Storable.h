@@ -66,7 +66,6 @@ namespace TAO
       PortableGroup::FactoryRegistry_ptr factory_registry,
       TAO::PG_Object_Group_Manipulator & manipulator,
       TAO::Storable_Factory & storable_factory);
-
     ~PG_Object_Group_Storable () override;
     PG_Object_Group_Storable (PG_Object_Group_Storable &&) = delete;
     PG_Object_Group_Storable &operator= (PG_Object_Group_Storable &&) = delete;

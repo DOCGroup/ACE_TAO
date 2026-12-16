@@ -33,7 +33,6 @@ class TAO_Export TAO_Service_Context_Registry
     TAO_Service_Context_Registry (TAO_Service_Context_Registry &&) = delete;
     TAO_Service_Context_Registry &operator= (TAO_Service_Context_Registry &&) = delete;
     TAO_Service_Context_Registry () = default;
-
     ~TAO_Service_Context_Registry ();
 
     /**

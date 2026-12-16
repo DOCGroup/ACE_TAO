@@ -34,7 +34,6 @@ public:
   /// class takes.
   Application_Simulator (int max_fragments,
                     int max_fragment_size);
-
   /// Destructor, releases any memory left behind.
   ~Application_Simulator ();
   Application_Simulator (Application_Simulator const&) = delete;

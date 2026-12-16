@@ -105,7 +105,6 @@ public:
   TAO_PropertySetFactory &operator= (TAO_PropertySetFactory &&) = delete;
   TAO_PropertySetFactory ();
   // Constructor.
-
   ~TAO_PropertySetFactory () override;
 
   CosPropertyService::PropertySet_ptr create_propertyset () override;
@@ -142,7 +141,6 @@ public:
   TAO_PropertySetDefFactory &operator= (TAO_PropertySetDefFactory &&) = delete;
   TAO_PropertySetDefFactory();
   // Constructor.
-
   ~TAO_PropertySetDefFactory () override;
 
   CosPropertyService::PropertySetDef_ptr create_propertysetdef () override;
@@ -188,7 +186,6 @@ public:
   TAO_PropertySet (CosPropertyService::PropertyTypes const allowed_property_types,
                    CORBA::ULong const number_of_allowed_propertydefs);
   // PropertySetDef's construction needs this.
-
   ~TAO_PropertySet () override;
   // Destructor function.
 
@@ -280,7 +277,6 @@ public:
 
   TAO_PropertySetDef (CosPropertyService::PropertyDefs const initial_property_defs);
   // This is also for the factory.
-
   ~TAO_PropertySetDef () override;
   // Destructor.
 
@@ -334,7 +330,6 @@ public:
   TAO_PropertyNamesIterator &operator= (TAO_PropertyNamesIterator &&) = delete;
   TAO_PropertyNamesIterator (TAO_PropertySet &property_set);
   // Constructor.
-
   ~TAO_PropertyNamesIterator () override;
   // Destructor.
 
@@ -375,7 +370,6 @@ public:
   TAO_PropertiesIterator &operator= (TAO_PropertiesIterator &&) = delete;
   TAO_PropertiesIterator (TAO_PropertySet &property_set);
   // Constructor.
-
   ~TAO_PropertiesIterator () override;
   // Destructor.
 

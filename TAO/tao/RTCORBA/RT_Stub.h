@@ -46,7 +46,6 @@ public:
   TAO_RT_Stub (char const *repository_id,
                TAO_MProfile const &profiles,
                TAO_ORB_Core *orb_core);
-
   ~TAO_RT_Stub () override;
 
 #if (TAO_HAS_CORBA_MESSAGING == 1)

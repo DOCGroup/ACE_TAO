@@ -63,7 +63,6 @@ public:
   TAO_DTP_Task (TAO_DTP_Task &&) = delete;
   TAO_DTP_Task &operator= (TAO_DTP_Task &&) = delete;
   TAO_DTP_Task();
-
   ~TAO_DTP_Task () override;
 
   struct Open_Args {

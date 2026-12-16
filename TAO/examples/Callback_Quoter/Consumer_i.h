@@ -22,7 +22,6 @@ class Consumer_i : public POA_Callback_Quoter::Consumer
 {
 public:
   Consumer_i () = default;
-
   ~Consumer_i () = default;
   Consumer_i (Consumer_i const &) = delete;
   Consumer_i &operator= (Consumer_i const &) = delete;

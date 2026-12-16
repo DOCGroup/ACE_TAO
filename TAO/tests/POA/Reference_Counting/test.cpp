@@ -8,7 +8,6 @@ public:
   {
     ACE_DEBUG ((LM_DEBUG, "Hello_impl::Hello_impl()\n"));
   }
-
   ~Hello_impl () override
   {
     ACE_DEBUG ((LM_DEBUG, "Hello_impl::~Hello_impl()\n"));

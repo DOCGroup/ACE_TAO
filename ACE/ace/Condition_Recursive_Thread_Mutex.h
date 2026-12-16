@@ -40,7 +40,6 @@ public:
   /// Initialize the condition variable.
   ACE_Condition (ACE_Recursive_Thread_Mutex &m,
                  ACE_Condition_Attributes const &attributes);
-
   /// Implicitly destroy the condition variable.
   ~ACE_Condition ();
 

@@ -33,7 +33,6 @@ class URL_Processing_Strategy
 public:
   URL_Processing_Strategy (URL &,
                            URL_Iterator &);
-
   virtual ~URL_Processing_Strategy ();
 
   /// Perform the strategy.
@@ -118,7 +117,6 @@ class URL_Visitation_Strategy_Factory
 {
 public:
   URL_Visitation_Strategy_Factory (URL *);
-
   virtual ~URL_Visitation_Strategy_Factory ();
 
   /// @name Factory methods

@@ -35,7 +35,6 @@ class MT_Server
 {
 public:
   MT_Server ();
-
   ~MT_Server ();
 
   /// Initialize the MT_Server state - parsing arguments and ...

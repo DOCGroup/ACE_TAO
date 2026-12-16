@@ -48,7 +48,6 @@ public:
 
   /// constructor with another Pdu instance
   Pdu( Pdu const &pdu);
-
   ~Pdu();
 
   /// assignment to another Pdu object overloaded

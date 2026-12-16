@@ -82,7 +82,6 @@ class ACE_Export ACE_Thread_Exit_Maybe
 public:
   /// Don't create an ACE_Thread_Exit instance by default.
   ACE_Thread_Exit_Maybe (int flag = 0);
-
   /// Destroys the underlying ACE_Thread_Exit instance if it exists.
   ~ACE_Thread_Exit_Maybe ();
   ACE_Thread_Exit_Maybe (ACE_Thread_Exit_Maybe const &) = delete;

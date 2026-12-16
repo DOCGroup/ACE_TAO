@@ -39,7 +39,6 @@ public:
   ACE_Cleanup_Adapter (ACE_Cleanup_Adapter<TYPE> const &) = delete;
   void operator= (ACE_Cleanup_Adapter<TYPE> const &) = delete;
   ACE_Cleanup_Adapter ();
-
   /// Virtual destructor, needed by some compilers for vtable placement.
   ~ACE_Cleanup_Adapter () override;
 

@@ -11,7 +11,6 @@ class RolyPoly_i : public virtual POA_RolyPoly,
 {
 public:
   RolyPoly_i (CORBA::ORB_ptr orb);
-
   ~RolyPoly_i () override = default;
   RolyPoly_i (RolyPoly_i const &) = delete;
   RolyPoly_i (RolyPoly_i &&) = delete;

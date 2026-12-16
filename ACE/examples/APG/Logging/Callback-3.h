@@ -27,7 +27,6 @@ public:
           this->logger_ = 0;
         }
     }
-
   ~Callback () override
     {
       if (this->logger_)

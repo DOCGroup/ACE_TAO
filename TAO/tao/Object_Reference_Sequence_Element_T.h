@@ -55,7 +55,6 @@ public:
     , release_(rhs.release_)
   {
   }
-
   ~object_reference_sequence_element()
   {
   }

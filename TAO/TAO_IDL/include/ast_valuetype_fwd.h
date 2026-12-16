@@ -14,7 +14,6 @@ public:
   AST_ValueTypeFwd &operator= (AST_ValueTypeFwd &&) = delete;
   AST_ValueTypeFwd (AST_Interface *dummy,
                     UTL_ScopedName *n);
-
   ~AST_ValueTypeFwd () override;
 
   void destroy () override;

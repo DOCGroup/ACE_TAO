@@ -54,7 +54,6 @@ public:
   using Collection = TAO_ESF_Copy_On_Write_Collection<COLLECTION, ITERATOR>;
   TAO_ESF_Copy_On_Write_Read_Guard (ACE_LOCK &mutex,
                                     Collection *&collection);
-
   ~TAO_ESF_Copy_On_Write_Read_Guard ();
 
   Collection *collection;
@@ -82,7 +81,6 @@ public:
                                      int &pending_writes,
                                      int &writing_flag,
                                      Collection*& collection);
-
   ~TAO_ESF_Copy_On_Write_Write_Guard ();
   TAO_ESF_Copy_On_Write_Write_Guard (TAO_ESF_Copy_On_Write_Write_Guard const &) = delete;
   TAO_ESF_Copy_On_Write_Write_Guard (TAO_ESF_Copy_On_Write_Write_Guard &&) = delete;
@@ -115,7 +113,6 @@ public:
   using Read_Guard = TAO_ESF_Copy_On_Write_Read_Guard<COLLECTION, ITERATOR, ACE_SYNCH_MUTEX_T>;
   using Write_Guard = TAO_ESF_Copy_On_Write_Write_Guard<COLLECTION, ITERATOR, ACE_SYNCH_USE>;
   TAO_ESF_Copy_On_Write ();
-
   ~TAO_ESF_Copy_On_Write () override;
   TAO_ESF_Copy_On_Write (TAO_ESF_Copy_On_Write const &) = delete;
   TAO_ESF_Copy_On_Write (TAO_ESF_Copy_On_Write &&) = delete;

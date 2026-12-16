@@ -86,7 +86,6 @@ namespace TAO
      *       instantiated/used as a standalone object.
      */
     True_RefCount_Policy () = default;
-
     /**
      * @note The destructor must be virtual to ensure that subclass
      *       destructors are called when the reference count drops to

@@ -26,7 +26,6 @@ class ClientRequest_Interceptor
 {
 public:
 ClientRequest_Interceptor ();
-
 ~ClientRequest_Interceptor () override;
   ClientRequest_Interceptor (ClientRequest_Interceptor const &) = delete;
   ClientRequest_Interceptor (ClientRequest_Interceptor &&) = delete;

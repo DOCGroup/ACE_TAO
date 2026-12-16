@@ -39,7 +39,6 @@ public:
   TAO_LogActivator &operator= (TAO_LogActivator &&) = delete;
   ///
   TAO_LogActivator (TAO_LogMgr_i & logmgr_i);
-
   ///
   ~TAO_LogActivator () override;
 

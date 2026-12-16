@@ -174,7 +174,6 @@ public:
                  size_t memcpy_tradeoff = ACE_DEFAULT_CDR_MEMCPY_TRADEOFF,
                  ACE_CDR::Octet giop_major_version = ACE_CDR_GIOP_MAJOR_VERSION,
                  ACE_CDR::Octet giop_minor_version = ACE_CDR_GIOP_MINOR_VERSION);
-
   ~ACE_OutputCDR ();
 
   /**
@@ -782,7 +781,6 @@ public:
   };
   /// Transfer the contents from @a rhs to a new CDR
   ACE_InputCDR (Transfer_Contents rhs);
-
   virtual ~ACE_InputCDR ();
 
   /// Disambiguate overloading when extracting octets, chars,

@@ -34,7 +34,6 @@ public:
   /// id and address of the sender.
   RTCP_Channel_In(ACE_UINT32 ssrc,
                   ACE_Addr const *addr);
-
   ~RTCP_Channel_In();
 
   /// This operation takes the incoming ACE_Message_Block, converts it to an
@@ -164,7 +163,6 @@ class RTCP_Channel_Out
 {
 public:
   RTCP_Channel_Out();
-
   ~RTCP_Channel_Out();
 
   /// Update the channel statistics each time an RTP packet is sent.

@@ -598,7 +598,6 @@ public:
   using stream_type = typename SVC_HANDLER::stream_type;
 
   ACE_Scheduling_Strategy (SVC_HANDLER * = nullptr);
-
   virtual ~ACE_Scheduling_Strategy ();
 
   /// @name Scheduling methods
@@ -743,7 +742,6 @@ public:
   ACE_Refcounted_Hash_Recyclable (T const &t,
                                   long refcount = 0,
                                   ACE_Recyclable_State state = ACE_RECYCLABLE_UNKNOWN);
-
   ~ACE_Refcounted_Hash_Recyclable () override;
 
   /// Compares two instances.
@@ -795,7 +793,6 @@ public:
                                ACE_Recycling_Strategy<SVC_HANDLER> *rec_s = nullptr,
                                MUTEX *mutex = nullptr,
                                bool delete_lock = false);
-
   ~ACE_Cached_Connect_Strategy () override;
   ACE_Cached_Connect_Strategy (ACE_Cached_Connect_Strategy const &) = delete;
   ACE_Cached_Connect_Strategy &operator= (ACE_Cached_Connect_Strategy const &) = delete;

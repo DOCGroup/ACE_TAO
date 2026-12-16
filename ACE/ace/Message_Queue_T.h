@@ -793,7 +793,6 @@ public:
                              size_t hwm = ACE_Message_Queue_Base::DEFAULT_HWM,
                              size_t lwm = ACE_Message_Queue_Base::DEFAULT_LWM,
                              ACE_Notification_Strategy * = nullptr);
-
   /// Close down the message queue and release all resources.
   ~ACE_Dynamic_Message_Queue () override;
   ACE_Dynamic_Message_Queue (ACE_Dynamic_Message_Queue &&) = delete;
@@ -1523,7 +1522,6 @@ public:
   ACE_Message_Queue_Ex_N (size_t high_water_mark = ACE_Message_Queue_Base::DEFAULT_HWM,
                           size_t low_water_mark = ACE_Message_Queue_Base::DEFAULT_LWM,
                           ACE_Notification_Strategy * ns = nullptr);
-
   /// Close down the message queue and release all resources.
   virtual ~ACE_Message_Queue_Ex_N ();
 

@@ -39,7 +39,6 @@ public:
   Incoming_Message_Stack &operator= (Incoming_Message_Stack const &) = delete;
   /// default constructor, initiliazes empty stack.
   Incoming_Message_Stack();
-
   /// destructor, releases all elements on stack
   ~Incoming_Message_Stack() ;
   Incoming_Message_Stack (Incoming_Message_Stack &&) = delete;

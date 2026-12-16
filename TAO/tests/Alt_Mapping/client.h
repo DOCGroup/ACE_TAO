@@ -32,7 +32,6 @@ public:
   Alt_Mapping_Client (CORBA::ORB_ptr orb,
                      Alt_Mapping_ptr objref,
                      T *);
-
   ~Alt_Mapping_Client ();
   Alt_Mapping_Client (Alt_Mapping_Client const &) = delete;
   Alt_Mapping_Client (Alt_Mapping_Client &&) = delete;

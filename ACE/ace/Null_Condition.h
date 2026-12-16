@@ -44,7 +44,6 @@ public:
                  ACE_TCHAR const * = nullptr,
                  void * = nullptr)
   : mutex_ (const_cast<ACE_Null_Mutex &> (m)) {}
-
   ~ACE_Condition () = default;
 
   /// Returns 0.

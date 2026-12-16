@@ -55,7 +55,6 @@ namespace TAO
     public:
       Transport (Connection_Handler *handler,
                  TAO_ORB_Core *orb_core);
-
       ~Transport () override;
       Transport (Transport const&) = delete;
       Transport (Transport&&) = delete;

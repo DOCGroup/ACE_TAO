@@ -14,7 +14,6 @@ class Coffee_i : public POA_Coffee
 {
 public:
   Coffee_i (char const *name);
-
   ~Coffee_i () override;
   Coffee_i (Coffee_i const &) = delete;
   Coffee_i (Coffee_i &&) = delete;
@@ -46,7 +45,6 @@ class Param_Test_i : public POA_Param_Test
 public:
   Param_Test_i (char const *coffee_name,
                 CORBA::ORB_ptr orb);
-
   ~Param_Test_i () override;
   Param_Test_i (Param_Test_i const &) = delete;
   Param_Test_i (Param_Test_i &&) = delete;

@@ -24,7 +24,6 @@ class Nestea_Server_i
 {
 public:
   Nestea_Server_i (const char *filename = "nestea.dat");
-
   ~Nestea_Server_i ();
   Nestea_Server_i (Nestea_Server_i const &) = delete;
   Nestea_Server_i &operator= (Nestea_Server_i const &) = delete;

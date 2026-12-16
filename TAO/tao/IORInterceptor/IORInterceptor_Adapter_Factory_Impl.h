@@ -40,7 +40,6 @@ public:
   TAO_IORInterceptor_Adapter_Factory_Impl &operator= (
     TAO_IORInterceptor_Adapter_Factory_Impl &&) = delete;
   TAO_IORInterceptor_Adapter_Factory_Impl () = default;
-
   ~TAO_IORInterceptor_Adapter_Factory_Impl () override;
 
   TAO_IORInterceptor_Adapter *create () override;

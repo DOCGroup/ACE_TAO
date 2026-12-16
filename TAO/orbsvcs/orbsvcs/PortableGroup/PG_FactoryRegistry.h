@@ -66,7 +66,6 @@ namespace TAO
 
   public:
     PG_FactoryRegistry (char const * name = "FactoryRegistry");
-
     ~PG_FactoryRegistry () override;
     PG_FactoryRegistry (PG_FactoryRegistry const &) = delete;
     PG_FactoryRegistry (PG_FactoryRegistry &&) = delete;

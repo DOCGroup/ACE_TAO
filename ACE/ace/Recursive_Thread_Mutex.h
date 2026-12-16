@@ -37,7 +37,6 @@ public:
   /// Initialize a recursive mutex.
   ACE_Recursive_Thread_Mutex (ACE_TCHAR const *name = nullptr,
                               ACE_mutexattr_t *arg = nullptr);
-
   /// Implicitly release a recursive mutex.
   ~ACE_Recursive_Thread_Mutex ();
 

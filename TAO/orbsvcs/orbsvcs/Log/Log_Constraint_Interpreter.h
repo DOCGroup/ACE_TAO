@@ -43,7 +43,6 @@ public:
    * semantic errors, such as mismatched types.
    */
   TAO_Log_Constraint_Interpreter (char const * constraints);
-
   ~TAO_Log_Constraint_Interpreter () override;
 
   /// Returns true if the constraint is evaluated successfully by

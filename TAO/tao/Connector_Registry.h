@@ -49,7 +49,6 @@ public:
   TAO_Connector_Registry (TAO_Connector_Registry &&) = delete;
   TAO_Connector_Registry &operator= (TAO_Connector_Registry &&) = delete;
   TAO_Connector_Registry ();
-
   ~TAO_Connector_Registry ();
 
   /// Return the connector bridges

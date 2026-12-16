@@ -11,7 +11,6 @@ public:
   AST_Mirror_Port (
     UTL_ScopedName *n,
     AST_PortType *porttype_ref);
-
   ~AST_Mirror_Port () override;
   AST_Mirror_Port (AST_Mirror_Port const &) = delete;
   AST_Mirror_Port (AST_Mirror_Port &&) = delete;

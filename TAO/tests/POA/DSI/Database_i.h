@@ -109,7 +109,6 @@ public:
   {
   public:
     Employee (char const* name, CORBA::Long id);
-
     ~Employee ();
     Employee (Employee const &) = delete;
     Employee &operator= (Employee const &) = delete;

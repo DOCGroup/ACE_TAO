@@ -26,7 +26,6 @@ public:
            char const *ip_addr,
            ACE_TCHAR const *a_interface,
            ACE_Reactor & );
-
   ~Handler () override;
   Handler (Handler const &) = delete;
   Handler (Handler &&) = delete;

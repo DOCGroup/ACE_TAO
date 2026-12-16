@@ -206,7 +206,6 @@ public:
   ACE_Dynamic_Node (ACE_Dynamic_Node const&) = delete;
   ACE_Dynamic_Node& operator= (ACE_Dynamic_Node const&) = delete;
   ACE_Dynamic_Node (ACE_Service_Type_Factory const *, ACE_TCHAR *params);
-
   ~ACE_Dynamic_Node () override;
 
   //  virtual const ACE_Service_Type *record () const;
@@ -480,7 +479,6 @@ public:
                             int type,
                             ACE_Location_Node *location,
                             bool active);
-
   ~ACE_Service_Type_Factory ();
 
   ACE_Service_Type *make_service_type (ACE_Service_Gestalt *pcfg) const;

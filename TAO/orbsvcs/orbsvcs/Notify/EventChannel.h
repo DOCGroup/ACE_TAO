@@ -52,7 +52,6 @@ public:
   using SEQ_VAR = CosNotifyChannelAdmin::ChannelIDSeq_var;
 
   TAO_Notify_EventChannel ();
-
   ~TAO_Notify_EventChannel () override;
   TAO_Notify_EventChannel (TAO_Notify_EventChannel const &) = delete;
   TAO_Notify_EventChannel (TAO_Notify_EventChannel &&) = delete;

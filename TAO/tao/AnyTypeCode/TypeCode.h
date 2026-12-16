@@ -423,7 +423,6 @@ namespace CORBA
 
   protected:
     explicit TypeCode (CORBA::TCKind kind);
-
     /**
      * Protected destructor to enforce proper memory management
      * through the reference counting mechanism.

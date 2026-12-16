@@ -60,7 +60,6 @@ public:
                    CosNotifyChannelAdmin::EventChannelFactory_ptr ecf,
                    TAO_LogNotification * log_notifier,
                    DsLogAdmin::LogId id);
-
   ~TAO_NotifyLog_i () override;
 
   /// Duplicate the log.

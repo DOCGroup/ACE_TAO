@@ -111,7 +111,6 @@ public:
    * on STREAM.
    */
   ACE_IOStream (u_int streambuf_size = ACE_STREAMBUF_SIZE);
-
   /// We have to get rid of the <streambuf_> ourselves since we gave it
   /// to the <iostream> base class;
   ~ACE_IOStream () override;

@@ -52,7 +52,6 @@ public:
   /// Constructor. arg parameter is used by the Acceptor to pass the
   /// protocol configuration properties for this connection.
   TAO_UIPMC_Connection_Handler (TAO_ORB_Core *orb_core);
-
   ~TAO_UIPMC_Connection_Handler () override;
 
   /// @{

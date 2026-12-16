@@ -40,7 +40,6 @@ public:
                TAO_SYNCH_MUTEX &thread_lock,
                TAO_ORB_Core &orb_core,
                TAO_Object_Adapter *object_adapter);
-
   ~TAO_CSD_POA () override;
 
   /// Pass the Strategy object reference to the CSD poa.

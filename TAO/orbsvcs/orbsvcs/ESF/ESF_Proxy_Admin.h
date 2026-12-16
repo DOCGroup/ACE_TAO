@@ -61,7 +61,6 @@ class TAO_ESF_Proxy_Admin
 public:
   /// Constructor, allocate the internal collection
   TAO_ESF_Proxy_Admin (EVENT_CHANNEL *ec);
-
   /// Cleanup internal resources, destroy the internal collection
   virtual ~TAO_ESF_Proxy_Admin ();
 

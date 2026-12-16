@@ -85,7 +85,6 @@ namespace TAO
      * Call init after constructing the object to prepare it for use.
      */
     FT_ReplicationManager ();
-
     /**
      * Destructor.
      * Actual cleanup happens in the fini function.

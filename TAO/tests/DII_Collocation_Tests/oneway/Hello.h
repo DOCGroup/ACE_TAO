@@ -10,7 +10,6 @@ class  Test_Simple_Test_i
 public:
   //Constructor
   Test_Simple_Test_i ();
-
   //Destructor
   ~Test_Simple_Test_i () override;
   Test_Simple_Test_i (Test_Simple_Test_i const &) = delete;

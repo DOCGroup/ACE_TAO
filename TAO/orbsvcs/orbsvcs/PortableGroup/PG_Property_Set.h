@@ -84,7 +84,6 @@ namespace TAO
      * @param defaults a propert set decoder that supplies default values.
      */
     PG_Property_Set (PG_Property_Set_var const & defaults);
-
     ~PG_Property_Set ();
     PG_Property_Set (PG_Property_Set &&) = delete;
     PG_Property_Set &operator= (PG_Property_Set &&) = delete;

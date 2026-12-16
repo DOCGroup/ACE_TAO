@@ -132,7 +132,6 @@ public:
                    CORBA::ULong dynamic_threads,
                    TAO_RT_ORBInitializer::TAO_RTCORBA_DT_LifeSpan lifespan,
                    ACE_Time_Value const &dynamic_thread_time);
-
   ~TAO_Thread_Lane ();
 
   /// Open the lane.
@@ -279,7 +278,6 @@ public:
                    CORBA::ULong max_request_buffer_size,
                    TAO_RT_ORBInitializer::TAO_RTCORBA_DT_LifeSpan lifespan,
                    ACE_Time_Value const &dynamic_thread_time);
-
   ~TAO_Thread_Pool ();
   TAO_Thread_Pool (TAO_Thread_Pool const &) = delete;
   TAO_Thread_Pool &operator= (TAO_Thread_Pool const &) = delete;
@@ -355,7 +353,6 @@ class TAO_RTCORBA_Export TAO_Thread_Pool_Manager
 {
 public:
   explicit TAO_Thread_Pool_Manager (TAO_ORB_Core &orb_core);
-
   ~TAO_Thread_Pool_Manager ();
 
   /// Finalize the resources.

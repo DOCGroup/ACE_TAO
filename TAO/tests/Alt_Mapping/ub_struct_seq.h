@@ -15,7 +15,6 @@ class Test_Unbounded_Struct_Sequence
 public:
   /// ctor
   Test_Unbounded_Struct_Sequence ();
-
   /// dtor
   ~Test_Unbounded_Struct_Sequence ();
   Test_Unbounded_Struct_Sequence (Test_Unbounded_Struct_Sequence const &) = delete;

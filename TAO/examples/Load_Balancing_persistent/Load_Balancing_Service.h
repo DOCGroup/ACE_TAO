@@ -24,7 +24,6 @@ class Load_Balancing_Service
 {
 public:
   Load_Balancing_Service ();
-
   ~Load_Balancing_Service ();
   Load_Balancing_Service (Load_Balancing_Service const &) = delete;
   Load_Balancing_Service (Load_Balancing_Service &&) = delete;

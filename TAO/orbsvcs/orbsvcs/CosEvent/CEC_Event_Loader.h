@@ -38,7 +38,6 @@ public:
   TAO_CEC_Event_Loader (TAO_CEC_Event_Loader &&) = delete;
   TAO_CEC_Event_Loader &operator= (TAO_CEC_Event_Loader &&) = delete;
   TAO_CEC_Event_Loader ();
-
   ~TAO_CEC_Event_Loader () override = default;
 
   /// @{

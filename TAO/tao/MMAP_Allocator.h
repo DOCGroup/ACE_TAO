@@ -44,7 +44,6 @@ public:
   TAO_MMAP_Allocator (TAO_MMAP_Allocator &&) = delete;
   TAO_MMAP_Allocator &operator= (TAO_MMAP_Allocator &&) = delete;
   TAO_MMAP_Allocator ();
-
   ~TAO_MMAP_Allocator () override;
 
   /// Return backing store handle.

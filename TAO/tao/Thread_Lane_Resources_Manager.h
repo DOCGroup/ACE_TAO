@@ -40,7 +40,6 @@ public:
   TAO_Thread_Lane_Resources_Manager &operator= (
     TAO_Thread_Lane_Resources_Manager const &) = delete;
   TAO_Thread_Lane_Resources_Manager (TAO_ORB_Core &orb_core);
-
   virtual ~TAO_Thread_Lane_Resources_Manager ();
 
   /// Finalize resources.

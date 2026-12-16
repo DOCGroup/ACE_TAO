@@ -43,7 +43,6 @@ namespace TAO
       Strategy_Proxy (Strategy_Proxy &&) = delete;
       Strategy_Proxy &operator= (Strategy_Proxy &&) = delete;
       Strategy_Proxy() = default;
-
       ~Strategy_Proxy();
 
       /// Mutator to provide the proxy with a CSD Strategy object.

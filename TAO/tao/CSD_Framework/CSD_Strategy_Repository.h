@@ -36,7 +36,6 @@ public:
   TAO_CSD_Strategy_Repository (TAO_CSD_Strategy_Repository &&) = delete;
   TAO_CSD_Strategy_Repository &operator= (TAO_CSD_Strategy_Repository &&) = delete;
   TAO_CSD_Strategy_Repository() = default;
-
   ~TAO_CSD_Strategy_Repository() override;
 
   int init (int argc, ACE_TCHAR ** argv) override;

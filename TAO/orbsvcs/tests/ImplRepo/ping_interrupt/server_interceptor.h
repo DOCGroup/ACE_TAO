@@ -24,7 +24,6 @@ class Ping_Death_Request_Interceptor
 public:
   // cotr.
   Ping_Death_Request_Interceptor (int *counter);
-
   // dotr.
   ~Ping_Death_Request_Interceptor () override;
   Ping_Death_Request_Interceptor (Ping_Death_Request_Interceptor const &) = delete;

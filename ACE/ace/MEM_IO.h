@@ -27,7 +27,6 @@ class ACE_Export ACE_Reactive_MEM_IO : public ACE_MEM_SAP
 {
 public:
   ACE_Reactive_MEM_IO ();
-
   ~ACE_Reactive_MEM_IO () override;
 
   /**
@@ -100,7 +99,6 @@ public:
   } Channel;
 
   ACE_MT_MEM_IO ();
-
   ~ACE_MT_MEM_IO () override;
   ACE_MT_MEM_IO (ACE_MT_MEM_IO const &) = delete;
   ACE_MT_MEM_IO (ACE_MT_MEM_IO &&) = delete;
@@ -169,7 +167,6 @@ class ACE_Export ACE_MEM_IO : public ACE_SOCK
 {
 public:
   ACE_MEM_IO ();
-
   ~ACE_MEM_IO ();
 
   using Signal_Strategy = enum

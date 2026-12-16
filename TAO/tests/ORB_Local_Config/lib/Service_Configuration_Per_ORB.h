@@ -24,7 +24,6 @@ class ACE_Service_Gestalt_Test : public ACE_Service_Gestalt
     , teardown_ (true)
     {
     };
-
   ~ACE_Service_Gestalt_Test ()
     {
       if (this->teardown_)

@@ -24,7 +24,6 @@ class Collocation_Tester
 {
 public:
   Collocation_Tester (CORBA::Object_ptr object);
-
   ~Collocation_Tester ();
   Collocation_Tester (Collocation_Tester const &) = delete;
   Collocation_Tester (Collocation_Tester &&) = delete;

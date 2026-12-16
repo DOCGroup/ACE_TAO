@@ -35,7 +35,6 @@ class Kokyu_DSRT_Schedulers_Export Task_Stats
 {
  public:
   Task_Stats ();
-
   ~Task_Stats ();
   Task_Stats (Task_Stats const &) = delete;
   Task_Stats &operator= (Task_Stats const &) = delete;

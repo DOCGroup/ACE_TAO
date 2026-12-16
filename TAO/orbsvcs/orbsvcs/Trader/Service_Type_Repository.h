@@ -35,7 +35,6 @@ public:
    * lock.
    */
   TAO_Service_Type_Repository (ACE_Lock* lock = nullptr);
-
   ~TAO_Service_Type_Repository () override;
 
   CosTradingRepos::ServiceTypeRepository::IncarnationNumber incarnation () override;

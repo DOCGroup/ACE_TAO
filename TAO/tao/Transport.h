@@ -308,7 +308,6 @@ public:
   TAO_Transport (CORBA::ULong tag,
                  TAO_ORB_Core *orb_core,
                  size_t input_cdr_size = ACE_CDR::DEFAULT_BUFSIZE);
-
   virtual ~TAO_Transport ();
 
   /// Return the protocol tag.
@@ -1176,7 +1175,6 @@ private:
     Active_Request_Guard &operator= (Active_Request_Guard &&) = delete;
     /// Start tracking a synchronous request when idle expiry is enabled.
     explicit Active_Request_Guard (TAO_Transport &transport);
-
     /// Finish tracking and record request completion activity.
     ~Active_Request_Guard ();
 

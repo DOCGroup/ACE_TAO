@@ -21,7 +21,6 @@ public:
   Peer_Handler (int iterations = 0);
   // <iterations> is the number of buffers to send.  If <iterations>
   // == 0, then read from stdin.
-
   ~Peer_Handler () override;
   Peer_Handler (Peer_Handler const &) = delete;
   Peer_Handler (Peer_Handler &&) = delete;

@@ -207,7 +207,6 @@ public:
                              CORBA::Policy_ptr implicit_sched_param,
                              RTScheduling::DistributableThread_ptr dt,
                              TAO_RTScheduler_Current_i* prev_current);
-
   virtual ~TAO_RTScheduler_Current_i ();
 
   virtual RTScheduling::DistributableThread_ptr
@@ -296,7 +295,6 @@ public:
           char const* name,
           CORBA::Policy_ptr sched_param,
           CORBA::Policy_ptr implicit_sched_param);
-
   ~DTTask () override;
 
   int activate_task (RTCORBA::Priority base_priority,

@@ -40,7 +40,6 @@ public:
 
   /// Initialization.
   ServantManager_i (CORBA::ORB_ptr orb);
-
   /// Destruction.
    ~ServantManager_i ();
    ServantManager_i (ServantManager_i const &) = delete;

@@ -27,7 +27,6 @@ class Consumer_Handler
 {
 public:
   Consumer_Handler ();
-
  virtual ~Consumer_Handler () = default;
   Consumer_Handler (Consumer_Handler const &) = delete;
   Consumer_Handler &operator= (Consumer_Handler const &) = delete;

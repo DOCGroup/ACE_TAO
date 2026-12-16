@@ -38,7 +38,6 @@ class Peer_i : public POA_Peer
 {
 public:
   Peer_i ();
-
   ~Peer_i () override;
   Peer_i (Peer_i const &) = delete;
   Peer_i &operator= (Peer_i const &) = delete;

@@ -40,7 +40,6 @@ class ACE_Export ACE_Service_Object
 {
 public:
   ACE_Service_Object (ACE_Reactor * = nullptr);
-
   ~ACE_Service_Object () override;
   ACE_Service_Object (ACE_Service_Object const &) = delete;
   ACE_Service_Object (ACE_Service_Object &&) = delete;
@@ -169,7 +168,6 @@ class ACE_Export ACE_Service_Object_Ptr
 public:
   /// Acquire ownership of the @a so.
   ACE_Service_Object_Ptr (ACE_Service_Object *so);
-
   /// Release the held ACE_Service_Object by calling its fini() hook.
   ~ACE_Service_Object_Ptr ();
   ACE_Service_Object_Ptr (ACE_Service_Object_Ptr const &) = delete;

@@ -536,7 +536,6 @@ namespace ACE_RMCast
       if (buf_)
         operator delete (buf_);
     }
-
     Data (Header const& h, istream& is)
         : Profile (h),
           buf_ {},

@@ -23,7 +23,6 @@ class test_i : public virtual POA_test
 {
 public:
   test_i (CORBA::ORB_ptr orb);
-
   ~test_i () override;
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;

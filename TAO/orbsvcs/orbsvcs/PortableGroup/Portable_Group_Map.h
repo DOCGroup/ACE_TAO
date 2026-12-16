@@ -77,7 +77,6 @@ public:
   };
 
   TAO_Portable_Group_Map () = default;
-
   ~TAO_Portable_Group_Map ();
   TAO_Portable_Group_Map (TAO_Portable_Group_Map const &) = delete;
   TAO_Portable_Group_Map (TAO_Portable_Group_Map &&) = delete;

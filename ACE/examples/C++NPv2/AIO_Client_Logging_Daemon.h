@@ -22,7 +22,6 @@ class AIO_Input_Handler : public ACE_Service_Handler {
 public:
   AIO_Input_Handler (AIO_CLD_Acceptor *acc = nullptr)
     : acceptor_ (acc), mblk_ (0) {}
-
   ~AIO_Input_Handler () override;
   AIO_Input_Handler (AIO_Input_Handler const &) = delete;
   AIO_Input_Handler (AIO_Input_Handler &&) = delete;
@@ -52,7 +51,6 @@ class AIO_Output_Handler
     public ACE_Service_Handler {
 public:
   AIO_Output_Handler () : can_write_ (0) {}
-
   ~AIO_Output_Handler () override;
   AIO_Output_Handler (AIO_Output_Handler const &) = delete;
   AIO_Output_Handler (AIO_Output_Handler &&) = delete;
@@ -102,7 +100,6 @@ public:
   AIO_CLD_Connector ()
     : retry_delay_ (INITIAL_RETRY_DELAY), ssl_ctx_ (nullptr), ssl_ (nullptr)
   { open (); }
-
   // Destructor frees the SSL resources.
   ~AIO_CLD_Connector () override {
     SSL_free (ssl_);

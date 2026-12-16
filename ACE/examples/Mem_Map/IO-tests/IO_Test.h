@@ -14,7 +14,6 @@ public:
   /// Initializes the test name.
   IO_Test (char const *name,
            ACE_Profile_Timer &tm);
-
   virtual ~IO_Test ();
   IO_Test (IO_Test const &) = delete;
   IO_Test (IO_Test &&) = delete;

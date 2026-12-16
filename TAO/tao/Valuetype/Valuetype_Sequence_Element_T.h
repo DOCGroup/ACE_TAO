@@ -55,7 +55,6 @@ public:
     , release_(rhs.release_)
   {
   }
-
   ~valuetype_sequence_element() = default;
 
   valuetype_sequence_element & operator=(

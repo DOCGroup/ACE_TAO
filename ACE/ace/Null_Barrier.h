@@ -23,7 +23,6 @@ public:
   ACE_Null_Barrier (unsigned int,
                     char const * = nullptr,
                     void * = nullptr) {}
-
   ~ACE_Null_Barrier () = default;
 
   /// Block the caller until all @c count threads have called @c wait and

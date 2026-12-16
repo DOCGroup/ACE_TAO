@@ -28,7 +28,6 @@ class Server
 {
 public:
   Server ();
-
   ~Server ();
   Server (Server const&) = delete;
   Server (Server&&) = delete;
@@ -89,7 +88,6 @@ class Client
 {
 public:
   Client ();
-
   ~Client ();
   Client (Client const&) = delete;
   Client (Client&&) = delete;

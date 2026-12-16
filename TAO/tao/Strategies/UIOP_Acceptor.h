@@ -41,7 +41,6 @@ public:
   TAO_UIOP_Acceptor &operator= (TAO_UIOP_Acceptor &&) = delete;
   /// Create Acceptor object using addr.
   TAO_UIOP_Acceptor ();
-
   ~TAO_UIOP_Acceptor () override;
 
   using TAO_UIOP_BASE_ACCEPTOR = TAO_Strategy_Acceptor<TAO_UIOP_Connection_Handler, ACE_LSOCK_ACCEPTOR>;

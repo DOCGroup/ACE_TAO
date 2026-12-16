@@ -19,7 +19,6 @@ class Gadget_Impl : public Gadget
 {
 public:
   Gadget_Impl ();
-
   ~Gadget_Impl () override;
   Gadget_Impl (Gadget_Impl const &) = delete;
   Gadget_Impl (Gadget_Impl &&) = delete;

@@ -202,7 +202,6 @@ public:
 #endif /* USING_QUANTIFY */
       }
   }
-
   ~stats ()
   {
     if (this->quantify_)

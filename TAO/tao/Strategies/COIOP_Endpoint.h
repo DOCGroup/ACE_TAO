@@ -46,7 +46,6 @@ public:
   /// Constructor.  This is the most efficient constructor since it
   /// does not require any address resolution processing.
   explicit TAO_COIOP_Endpoint (ACE_Utils::UUID const &uuid);
-
   ~TAO_COIOP_Endpoint () override = default;
 
   /**

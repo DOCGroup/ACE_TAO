@@ -75,10 +75,8 @@ class ACE_Module : public ACE_Module_Base
 public:
   /// Create an empty Module.
   ACE_Module ();
-
   /// Shutdown the Module.
   ~ACE_Module () override;
-
   /// Create an initialized module with @a module_name as its identity
   /// and @a reader and @a writer as its tasks.
   ACE_Module (ACE_TCHAR const *module_name,

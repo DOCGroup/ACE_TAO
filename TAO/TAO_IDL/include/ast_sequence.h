@@ -81,7 +81,6 @@ public:
                 UTL_ScopedName *n,
                 bool local,
                 bool abstract);
-
   ~AST_Sequence () override;
   AST_Sequence (AST_Sequence const &) = delete;
   AST_Sequence (AST_Sequence &&) = delete;

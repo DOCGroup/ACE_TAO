@@ -50,7 +50,6 @@ public:
   /// @name Initialization and termination
   /// @{
   TAO_RTEventLogFactory_i ();
-
   ~TAO_RTEventLogFactory_i () override;
   /// @}
 

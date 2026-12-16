@@ -44,7 +44,6 @@ public:
   /// children.
   TAO_EC_Conjunction_Filter (TAO_EC_Filter* children[],
                              size_t n);
-
   virtual ~TAO_EC_Conjunction_Filter () override;
 
   // = The TAO_EC_Filter methods, please check the documentation in

@@ -29,7 +29,6 @@ class Server
 {
 public:
   Server ();
-
   ~Server () = default;
   Server (Server const &) = delete;
   Server &operator= (Server const &) = delete;
@@ -98,7 +97,6 @@ class Client
 {
 public:
   Client ();
-
   ~Client ();
   Client (Client const &) = delete;
   Client &operator= (Client const &) = delete;

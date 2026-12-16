@@ -32,7 +32,6 @@ namespace ACE
       Environment (ACE_Configuration *config = nullptr,
                    int using_registry = 0,
                    ACE_TCHAR const *persistent_file = nullptr);
-
       ~Environment ();
       Environment (Environment const&) = delete;
       Environment& operator= (Environment const&) = delete;

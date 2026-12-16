@@ -75,7 +75,6 @@ public:
   /// Constructor used if create_related is used to create the lock
   /// set.
   CC_LockSet (CosConcurrencyControl::LockSet_ptr related);
-
   ~CC_LockSet () override;
   CC_LockSet (CC_LockSet const &) = delete;
   CC_LockSet &operator = (CC_LockSet const &) = delete;

@@ -47,7 +47,6 @@ public:
   TAO_UIOP_Transport &operator= (TAO_UIOP_Transport &&) = delete;
   TAO_UIOP_Transport (TAO_UIOP_Connection_Handler *handler,
                       TAO_ORB_Core *orb_core);
-
   ~TAO_UIOP_Transport () override;
 
 protected:

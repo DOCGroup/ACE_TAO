@@ -79,7 +79,6 @@ public:
   TAO_Notify_ETCL_Filter (PortableServer::POA_ptr poa,
                           char const *constraint_grammar,
                           TAO_Notify_Object::ID const& id);
-
   ~TAO_Notify_ETCL_Filter () override;
   TAO_Notify_ETCL_Filter (TAO_Notify_ETCL_Filter const &) = delete;
   TAO_Notify_ETCL_Filter (TAO_Notify_ETCL_Filter &&) = delete;

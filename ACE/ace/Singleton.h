@@ -296,7 +296,6 @@ public:
 
 protected:
   ACE_DLL_Singleton_T ();
-
   ~ACE_DLL_Singleton_T ();
 
   /// Contained instance.

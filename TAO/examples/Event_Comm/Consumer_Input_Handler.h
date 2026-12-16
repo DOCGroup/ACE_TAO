@@ -29,7 +29,6 @@ class Consumer_Input_Handler : public ACE_Event_Handler
 public:
   // Initialization and termination methods.
   Consumer_Input_Handler();
-
   ~Consumer_Input_Handler () override = default;
   Consumer_Input_Handler (Consumer_Input_Handler const &) = delete;
   Consumer_Input_Handler &operator= (Consumer_Input_Handler const &) = delete;

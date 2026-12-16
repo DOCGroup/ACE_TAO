@@ -40,7 +40,6 @@ namespace TAO
       TP_Synch_Helper &operator= (TP_Synch_Helper &&) = delete;
       /// Starts in the PENDING state.
       TP_Synch_Helper();
-
       ~TP_Synch_Helper();
 
       /// Returns true if the helper state is DISPATCHED, and false if

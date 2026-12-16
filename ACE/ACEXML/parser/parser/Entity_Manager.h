@@ -57,7 +57,6 @@ class ACEXML_PARSER_Export ACEXML_Entity_Manager
 {
 public:
   ACEXML_Entity_Manager ();
-
   ~ACEXML_Entity_Manager ();
   ACEXML_Entity_Manager (ACEXML_Entity_Manager const &) = delete;
   ACEXML_Entity_Manager (ACEXML_Entity_Manager &&) = delete;

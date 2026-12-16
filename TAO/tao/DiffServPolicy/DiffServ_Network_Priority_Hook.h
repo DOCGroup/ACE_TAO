@@ -29,7 +29,6 @@ public:
   TAO_DiffServ_Network_Priority_Hook (TAO_DiffServ_Network_Priority_Hook &&) = delete;
   TAO_DiffServ_Network_Priority_Hook &operator= (TAO_DiffServ_Network_Priority_Hook &&) = delete;
   TAO_DiffServ_Network_Priority_Hook () = default;
-
   ~TAO_DiffServ_Network_Priority_Hook() override = default;
 
   /// This function is a hook, that is called from the Root_POA's

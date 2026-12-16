@@ -40,7 +40,6 @@ public:
   TAO_DIOP_Acceptor (TAO_DIOP_Acceptor &&) = delete;
   TAO_DIOP_Acceptor &operator= (TAO_DIOP_Acceptor &&) = delete;
   TAO_DIOP_Acceptor ();
-
   ~TAO_DIOP_Acceptor ();
 
   /// @@ Helper method for the implementation repository, should go

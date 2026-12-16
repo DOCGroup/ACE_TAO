@@ -49,7 +49,6 @@ namespace TAO
       Completion_Handler (ACE_Thread_Manager* t = nullptr);
       Completion_Handler (TAO_ORB_Core *orb_core,
                           CORBA::Boolean = false);
-
       ~Completion_Handler () override;
       Completion_Handler (Completion_Handler const&) = delete;
       Completion_Handler (Completion_Handler&&) = delete;

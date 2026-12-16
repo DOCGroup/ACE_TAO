@@ -47,7 +47,6 @@ public:
   /// @name Initialization and termination
   /// @{
   TAO_BasicLogFactory_i ();
-
   ~TAO_BasicLogFactory_i () override;
   /// @}
 

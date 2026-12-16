@@ -41,7 +41,6 @@ public:
   void operator= (TAO_On_Demand_Fragmentation_Strategy &&) = delete;
   TAO_On_Demand_Fragmentation_Strategy (TAO_Transport * transport,
                                         ACE_CDR::ULong max_message_size);
-
   ~TAO_On_Demand_Fragmentation_Strategy () override;
   int fragment (TAO_OutputCDR & cdr,
                 ACE_CDR::ULong pending_alignment,

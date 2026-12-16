@@ -59,7 +59,6 @@ class test_i :
 public:
   test_i (CORBA::ORB_ptr orb,
           PortableServer::POA_ptr poa);
-
   ~test_i () override;
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;

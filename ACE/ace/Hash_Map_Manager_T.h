@@ -36,7 +36,6 @@ public:
 
   ACE_Hash_Map_Entry (ACE_Hash_Map_Entry<EXT_ID, INT_ID> *next,
                       ACE_Hash_Map_Entry<EXT_ID, INT_ID> *prev);
-
   ~ACE_Hash_Map_Entry ();
 
   /// Key accessor.

@@ -44,7 +44,6 @@ public:
   TAO_Synch_Reply_Dispatcher &operator= (TAO_Synch_Reply_Dispatcher &&) = delete;
   TAO_Synch_Reply_Dispatcher (TAO_ORB_Core *orb_core,
                               IOP::ServiceContextList &sc);
-
   ~TAO_Synch_Reply_Dispatcher () override;
 
   /// Return the reply CDR.

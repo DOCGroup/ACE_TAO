@@ -58,7 +58,6 @@ namespace TAO
       /// @name Initialization and termination
       /// @{
       Connector (ACE::HTBP::Environment *ht_env);
-
       ~Connector () override;
       Connector (Connector const&) = delete;
       Connector (Connector&&) = delete;

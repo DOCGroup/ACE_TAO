@@ -23,7 +23,6 @@ public:
 
   TAO_PropertySet_Tester ();
   // Constructor.
-
   ~TAO_PropertySet_Tester ();
   TAO_PropertySet_Tester (TAO_PropertySet_Tester const&) = delete;
   TAO_PropertySet_Tester& operator= (TAO_PropertySet_Tester const&) = delete;
@@ -66,7 +65,6 @@ class TAO_PropertyNamesIterator_Tester
 public:
   TAO_PropertyNamesIterator_Tester (TAO_PropertySet_Tester &propertyset_tester);
   // Constructor. To make names iterator from the property set object.
-
   ~TAO_PropertyNamesIterator_Tester ();
   TAO_PropertyNamesIterator_Tester (TAO_PropertyNamesIterator_Tester const&) = delete;
   TAO_PropertyNamesIterator_Tester& operator= (TAO_PropertyNamesIterator_Tester const&) = delete;

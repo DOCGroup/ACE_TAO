@@ -27,7 +27,6 @@ public:
   TAO_PI_Server_Loader (TAO_PI_Server_Loader &&) = delete;
   TAO_PI_Server_Loader &operator= (TAO_PI_Server_Loader &&) = delete;
   TAO_PI_Server_Loader () = default;
-
   ~TAO_PI_Server_Loader () override = default;
 
   /// Initialize the PI_Server loader hooks.

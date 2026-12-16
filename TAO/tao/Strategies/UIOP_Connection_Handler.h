@@ -45,7 +45,6 @@ public:
   explicit TAO_UIOP_Connection_Handler (ACE_Thread_Manager *t = nullptr);
 
   explicit TAO_UIOP_Connection_Handler (TAO_ORB_Core *orb_core);
-
   ~TAO_UIOP_Connection_Handler ();
 
   /// @{

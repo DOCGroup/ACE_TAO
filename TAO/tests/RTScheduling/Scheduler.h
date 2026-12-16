@@ -10,7 +10,6 @@ public RTScheduling::Scheduler,
 {
  public:
   TAO_Scheduler (CORBA::ORB_ptr orb);
-
   ~TAO_Scheduler () override;
   TAO_Scheduler (TAO_Scheduler const &) = delete;
   TAO_Scheduler (TAO_Scheduler &&) = delete;

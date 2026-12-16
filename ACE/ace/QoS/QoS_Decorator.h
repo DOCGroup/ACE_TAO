@@ -39,7 +39,6 @@ public:
   ACE_QoS_Decorator_Base ();
 
   ACE_QoS_Decorator_Base (ACE_Event_Handler *event_handler);
-
   ~ACE_QoS_Decorator_Base () override;
 
   /// Forwards the request to its event_handler_ component.
@@ -114,7 +113,6 @@ public:
   ACE_QoS_Decorator (ACE_Event_Handler *event_handler,
                      ACE_QoS_Session *qos_session,
                      ACE_Reactor *reactor = ACE_Reactor::instance ());
-
   ~ACE_QoS_Decorator () override;
   ACE_QoS_Decorator (ACE_QoS_Decorator const &) = delete;
   ACE_QoS_Decorator &operator= (ACE_QoS_Decorator const &) = delete;

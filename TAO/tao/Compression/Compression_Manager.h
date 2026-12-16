@@ -31,7 +31,6 @@ namespace TAO
     CompressionManager (CompressionManager &&) = delete;
     CompressionManager &operator= (CompressionManager &&) = delete;
     CompressionManager () = default;
-
     ~CompressionManager () override;
 
     void register_factory (::Compression::CompressorFactory_ptr

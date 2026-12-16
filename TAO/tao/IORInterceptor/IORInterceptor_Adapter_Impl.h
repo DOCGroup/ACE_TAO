@@ -47,7 +47,6 @@ public:
   TAO_IORInterceptor_Adapter_Impl (TAO_IORInterceptor_Adapter_Impl &&) = delete;
   TAO_IORInterceptor_Adapter_Impl &operator= (TAO_IORInterceptor_Adapter_Impl &&) = delete;
   TAO_IORInterceptor_Adapter_Impl () = default;
-
   ~TAO_IORInterceptor_Adapter_Impl () override = default;
 
   void add_interceptor (

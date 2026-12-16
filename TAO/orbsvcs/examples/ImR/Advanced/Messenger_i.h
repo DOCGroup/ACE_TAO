@@ -12,7 +12,6 @@ class  Messenger_i
 {
 public:
   Messenger_i (CORBA::ORB_ptr orb, long instance);
-
   ~Messenger_i () override;
   Messenger_i (Messenger_i const &) = delete;
   Messenger_i (Messenger_i &&) = delete;

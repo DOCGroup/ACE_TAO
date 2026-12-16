@@ -59,7 +59,6 @@ public:
                     DsLogAdmin::LogMgr_ptr factory,
                     TAO_LogNotification * log_notifier,
                     DsLogAdmin::LogId id);
-
   ~TAO_RTEventLog_i () override;
 
   /// Duplicate the log.

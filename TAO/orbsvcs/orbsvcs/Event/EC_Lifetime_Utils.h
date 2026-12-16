@@ -45,12 +45,10 @@ public:
   /// disallow_deactivation () are invoked before the destruction.
   TAO_EC_Object_Deactivator (PortableServer::POA_ptr poa,
                              PortableServer::ObjectId const & id);
-
   /// Destructor.  Deactivates id_ from poa_ if those values have
   /// been set, and neither deactivate() nor disallow_deactivation()
   /// have been invoked.
   ~TAO_EC_Object_Deactivator ();
-
   TAO_EC_Object_Deactivator (TAO_EC_Object_Deactivator const &) = delete;
   TAO_EC_Object_Deactivator (TAO_EC_Object_Deactivator &&) = delete;
   TAO_EC_Object_Deactivator &operator= (TAO_EC_Object_Deactivator const &) = delete;
@@ -141,10 +139,8 @@ class TAO_RTEvent_Serv_Export TAO_EC_ORB_Holder
 public:
   /// Constructor. No-op.
   TAO_EC_ORB_Holder ();
-
   /// Destructor.  If holding an ORB, destroy it.
   ~TAO_EC_ORB_Holder ();
-
   TAO_EC_ORB_Holder (TAO_EC_ORB_Holder const &) = delete;
   TAO_EC_ORB_Holder (TAO_EC_ORB_Holder &&) = delete;
   TAO_EC_ORB_Holder &operator= (TAO_EC_ORB_Holder const &) = delete;
@@ -173,10 +169,8 @@ class TAO_RTEvent_Serv_Export TAO_EC_Event_Channel_Holder
 public:
   /// Constructor. No-op.
   TAO_EC_Event_Channel_Holder ();
-
   /// Destructor.  If holding an Event Channel, destroy it.
   ~TAO_EC_Event_Channel_Holder ();
-
   TAO_EC_Event_Channel_Holder (TAO_EC_Event_Channel_Holder const &) = delete;
   TAO_EC_Event_Channel_Holder (TAO_EC_Event_Channel_Holder &&) = delete;
   TAO_EC_Event_Channel_Holder &operator= (TAO_EC_Event_Channel_Holder const &) = delete;

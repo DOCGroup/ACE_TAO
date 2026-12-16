@@ -19,7 +19,6 @@ public:
   /// Initializes name options and the naming context.
   Dump_Restore (int argc, ACE_TCHAR *argv[]);
   // Initialize name options and naming context
-
   ~Dump_Restore ();
   Dump_Restore (Dump_Restore const &) = delete;
   Dump_Restore (Dump_Restore &&) = delete;

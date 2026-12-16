@@ -96,7 +96,6 @@ namespace
                  0)
     {
     }
-
     ~ImRifyProfiles () { delete [] list_buffer_; }
 
     CORBA::Object_ptr combined_ior ()

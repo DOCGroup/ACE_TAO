@@ -35,7 +35,6 @@ public:
   TAO_Hash_Persistence_Strategy &operator= (TAO_Hash_Persistence_Strategy const &) = delete;
   TAO_Hash_Persistence_Strategy &operator= (TAO_Hash_Persistence_Strategy &&) = delete;
   TAO_Hash_Persistence_Strategy ();
-
   ~TAO_Hash_Persistence_Strategy () override;
 
   /// @brief Log Store Factory

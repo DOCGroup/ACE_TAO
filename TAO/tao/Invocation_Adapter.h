@@ -111,7 +111,6 @@ namespace TAO
                         TAO::Invocation_Type type = TAO_TWOWAY_INVOCATION,
                         TAO::Invocation_Mode mode = TAO_SYNCHRONOUS_INVOCATION,
                         bool has_in_args = true);
-
     virtual ~Invocation_Adapter ();
 
     /// Invoke the target, and used by the generated code.

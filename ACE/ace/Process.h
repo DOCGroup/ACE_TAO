@@ -73,7 +73,6 @@ public:
                        size_t env_buf_len = ENVIRONMENT_BUFFER,
                        size_t max_env_args = MAX_ENVIRONMENT_ARGS,
                        size_t max_cmdline_args = MAX_COMMAND_LINE_OPTIONS);
-
   ~ACE_Process_Options ();
   ACE_Process_Options (ACE_Process_Options const &) = delete;
   ACE_Process_Options (ACE_Process_Options &&) = delete;
@@ -510,7 +509,6 @@ public:
 
   /// Default construction.  Use ACE_Process::spawn() to start a process.
   ACE_Process ();
-
   virtual ~ACE_Process ();
 
   /**

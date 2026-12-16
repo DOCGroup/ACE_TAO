@@ -36,7 +36,6 @@ namespace TAO
   public:
     Wait_On_LF_No_Upcall () = delete;
     explicit Wait_On_LF_No_Upcall (TAO_Transport *t);
-
     ~Wait_On_LF_No_Upcall () override = default;
     Wait_On_LF_No_Upcall (Wait_On_LF_No_Upcall const &) = delete;
     Wait_On_LF_No_Upcall &operator= (Wait_On_LF_No_Upcall const &) = delete;

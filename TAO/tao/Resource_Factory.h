@@ -53,7 +53,6 @@ public:
   /// Creator method, the protocol name can only be set when the
   /// object is created.
   TAO_Protocol_Item (const ACE_CString &name);
-
   /// Destructor that deallocates the factory object if the
   /// Protocol_Item retains ownership.
   ~TAO_Protocol_Item ();

@@ -22,7 +22,6 @@ class Time_Client_i
 {
 public:
   Time_Client_i ();
-
   ~Time_Client_i ();
   Time_Client_i (Time_Client_i const &) = delete;
   Time_Client_i &operator= (Time_Client_i const &) = delete;

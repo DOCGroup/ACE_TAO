@@ -107,7 +107,6 @@ namespace TAO
     void reset ();
     CDR_Byte_Order_Guard (TAO_OutputCDR&, int);
     ~CDR_Byte_Order_Guard ();
-
     CDR_Byte_Order_Guard (CDR_Byte_Order_Guard const &) = delete;
     CDR_Byte_Order_Guard &operator= (CDR_Byte_Order_Guard const &) = delete;
     CDR_Byte_Order_Guard (CDR_Byte_Order_Guard &&) = delete;

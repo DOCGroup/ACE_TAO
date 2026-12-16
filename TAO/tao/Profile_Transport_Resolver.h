@@ -69,7 +69,6 @@ namespace TAO
     Profile_Transport_Resolver (CORBA::Object *p,
                                 TAO_Stub *stub,
                                 bool block = true);
-
     ~Profile_Transport_Resolver ();
 
     /// Method where the bunch of the action takes place.

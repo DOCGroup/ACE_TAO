@@ -28,7 +28,6 @@ class Notifier_Input_Handler : public ACE_Event_Handler
 {
 public:
   Notifier_Input_Handler ();
-
   ~Notifier_Input_Handler ();
   Notifier_Input_Handler (Notifier_Input_Handler const &) = delete;
   Notifier_Input_Handler &operator= (Notifier_Input_Handler const &) = delete;

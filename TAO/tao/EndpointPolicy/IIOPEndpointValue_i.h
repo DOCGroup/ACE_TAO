@@ -63,7 +63,6 @@ public:
   /// Value initializing constructor, this is typically for creation
   /// of one-off values.
   IIOPEndpointValue_i (char const* host, CORBA::UShort port);
-
   ~IIOPEndpointValue_i () override = default;
 
   /// The is_equivalent test is used by the endpoint policy framework

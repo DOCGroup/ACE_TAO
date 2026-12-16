@@ -22,7 +22,6 @@ class Basic
 {
 public:
   Basic ();
-
   ~Basic ();
   Basic (Basic const &) = delete;
   Basic (Basic &&) = delete;

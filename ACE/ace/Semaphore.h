@@ -35,7 +35,6 @@ public:
                  ACE_TCHAR const *name = nullptr,
                  void * = nullptr,
                  int max = 0x7fffffff);
-
   /// Implicitly destroy the semaphore.
   ~ACE_Semaphore ();
   ACE_Semaphore (ACE_Semaphore &&) = delete;

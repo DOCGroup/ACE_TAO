@@ -43,7 +43,6 @@ namespace TAO
     TkResource_Loader (TkResource_Loader &&) = delete;
     TkResource_Loader &operator= (TkResource_Loader &&) = delete;
     TkResource_Loader ();
-
     virtual ~TkResource_Loader ();
   };
 }

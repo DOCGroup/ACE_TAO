@@ -14,7 +14,6 @@ public:
   AST_ComponentFwd &operator= (AST_ComponentFwd &&) = delete;
   AST_ComponentFwd (AST_Interface *dummy,
                     UTL_ScopedName *n);
-
   ~AST_ComponentFwd () override;
 
   void destroy () override;

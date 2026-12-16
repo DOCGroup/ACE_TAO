@@ -85,7 +85,6 @@ namespace TAO
     ObjectKey_Table (ObjectKey_Table &&) = delete;
     ObjectKey_Table &operator= (ObjectKey_Table &&) = delete;
     ObjectKey_Table ();
-
     ~ObjectKey_Table ();
 
     /// Iterates and unbinds the contents of the table.

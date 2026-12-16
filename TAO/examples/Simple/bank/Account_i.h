@@ -24,7 +24,6 @@ public:
   Account_i ();
 
   Account_i (const char *, CORBA::Float);
-
   ~Account_i () override;
   Account_i (Account_i const &) = delete;
   Account_i &operator= (Account_i const &) = delete;

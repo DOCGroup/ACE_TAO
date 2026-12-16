@@ -55,7 +55,6 @@ public:
 
   ACE_Hash_Multi_Map_Entry (ACE_Hash_Multi_Map_Entry<EXT_ID, INT_ID> *next,
                             ACE_Hash_Multi_Map_Entry<EXT_ID, INT_ID> *prev);
-
   ~ACE_Hash_Multi_Map_Entry () = default;
 
   /// Key accessor.

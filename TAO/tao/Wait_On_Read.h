@@ -26,7 +26,6 @@ class TAO_Wait_On_Read :  public TAO_Wait_Strategy
 public:
   TAO_Wait_On_Read () = delete;
   explicit TAO_Wait_On_Read (TAO_Transport *transport);
-
   ~TAO_Wait_On_Read () override = default;
 
   /// @copydoc TAO_Wait_Strategy::sending_request()

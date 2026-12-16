@@ -32,7 +32,6 @@ public:
   TAO_DTP_ORB_Loader (TAO_DTP_ORB_Loader &&) = delete;
   TAO_DTP_ORB_Loader &operator= (TAO_DTP_ORB_Loader &&) = delete;
   TAO_DTP_ORB_Loader ();
-
   ~TAO_DTP_ORB_Loader () override;
 
   /// Initialize the DynamicTP loader hooks.

@@ -44,7 +44,6 @@ namespace TAO
      * Default constructor.
      */
     FT_FaultNotifier_i ();
-
     ~FT_FaultNotifier_i () override;
 
     /**

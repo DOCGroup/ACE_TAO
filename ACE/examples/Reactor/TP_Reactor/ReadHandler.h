@@ -49,7 +49,6 @@ class ReadHandler : public ACE_Event_Handler {
          * Initialization.
          */
         ReadHandler();
-
         /**
          * Clean up data.
          */

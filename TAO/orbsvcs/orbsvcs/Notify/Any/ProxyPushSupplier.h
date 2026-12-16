@@ -43,7 +43,6 @@ class TAO_Notify_Serv_Export TAO_Notify_ProxyPushSupplier
   friend class TAO_Notify_Builder;
 public:
   TAO_Notify_ProxyPushSupplier ();
-
   ~TAO_Notify_ProxyPushSupplier () override;
   TAO_Notify_ProxyPushSupplier (TAO_Notify_ProxyPushSupplier const &) = delete;
   TAO_Notify_ProxyPushSupplier (TAO_Notify_ProxyPushSupplier &&) = delete;

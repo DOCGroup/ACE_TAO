@@ -28,7 +28,6 @@ class Supplier
 public:
   Supplier ();
   // Constructor
-
   ~Supplier ();
   Supplier (Supplier const &) = delete;
   Supplier (Supplier &&) = delete;

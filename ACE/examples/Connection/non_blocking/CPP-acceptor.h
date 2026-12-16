@@ -46,7 +46,6 @@ class IPC_Server : public ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>
 public:
   IPC_Server ();
   // Constructor.
-
   ~IPC_Server () override;
   IPC_Server (IPC_Server const &) = delete;
   IPC_Server (IPC_Server &&) = delete;

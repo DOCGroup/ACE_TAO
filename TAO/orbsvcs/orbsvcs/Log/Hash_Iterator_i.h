@@ -47,7 +47,6 @@ public:
                        CORBA::ULong start,
                        char const * constraint,
                        CORBA::ULong max_rec_list_len);
-
   ~TAO_Hash_Iterator_i () override;
 
   /// Gets a list of LogRecords.

@@ -142,7 +142,6 @@ public:
   TAO_DTP_Thread_Pool (TAO_DTP_Thread_Pool_Manager &manager,
                        CORBA::ULong id,
                        TAO_DTP_Definition &definition);
-
   ~TAO_DTP_Thread_Pool ();
 
   /// Open the pool.
@@ -234,7 +233,6 @@ public:
   TAO_DTP_Thread_Pool_Manager (TAO_DTP_Thread_Pool_Manager &&) = delete;
   TAO_DTP_Thread_Pool_Manager &operator= (TAO_DTP_Thread_Pool_Manager &&) = delete;
   TAO_DTP_Thread_Pool_Manager (TAO_ORB_Core &orb_core);
-
   ~TAO_DTP_Thread_Pool_Manager ();
 
   /// Wait for threads to exit.

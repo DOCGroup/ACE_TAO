@@ -23,7 +23,6 @@ class My_Test_Object :
 {
 public:
   My_Test_Object (CORBA::Short id = 0);
-
   ~My_Test_Object ();
   My_Test_Object (My_Test_Object const &) = delete;
   My_Test_Object &operator= (My_Test_Object const &) = delete;

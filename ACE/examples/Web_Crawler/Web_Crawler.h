@@ -29,7 +29,6 @@ class Web_Crawler
 {
 public:
   Web_Crawler ();
-
   ~Web_Crawler ();
   Web_Crawler (Web_Crawler const &) = delete;
   Web_Crawler &operator= (Web_Crawler const &) = delete;

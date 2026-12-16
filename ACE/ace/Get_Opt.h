@@ -382,7 +382,6 @@ private:
     ACE_Get_Opt_Long_Option (ACE_TCHAR const *name,
                              int has_arg,
                              int val = 0);
-
     ~ACE_Get_Opt_Long_Option ();
 
     bool operator < (ACE_Get_Opt_Long_Option const &rhs);

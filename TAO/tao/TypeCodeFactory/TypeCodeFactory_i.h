@@ -57,7 +57,6 @@ public:
   TAO_TypeCodeFactory_i &operator= (TAO_TypeCodeFactory_i &&) = delete;
   /// ctor
   TAO_TypeCodeFactory_i ();
-
   /// dtor
   ~TAO_TypeCodeFactory_i () override;
 

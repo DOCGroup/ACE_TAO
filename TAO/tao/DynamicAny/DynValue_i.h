@@ -37,7 +37,6 @@ public:
   TAO_DynValue_i (TAO_DynValue_i &&) = delete;
   TAO_DynValue_i &operator= (TAO_DynValue_i &&) = delete;
   explicit TAO_DynValue_i (CORBA::Boolean allow_truncation = true);
-
   ~TAO_DynValue_i () override = default;
 
   /// Initialize using an Any.

@@ -94,7 +94,6 @@ class Throughput_StructuredPushSupplier
 {
 public:
   Throughput_StructuredPushSupplier (Notify_Throughput * test_client);
-
   ~Throughput_StructuredPushSupplier () override;
   Throughput_StructuredPushSupplier (Throughput_StructuredPushSupplier const&) = delete;
   Throughput_StructuredPushSupplier (Throughput_StructuredPushSupplier&&) = delete;

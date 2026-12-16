@@ -47,7 +47,6 @@ public:
     int unique_id_policy,
     int persistent_id_policy,
     TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters const &creation_parameters);
-
   ~TAO_Active_Object_Map ();
   TAO_Active_Object_Map (TAO_Active_Object_Map const &) = delete;
   TAO_Active_Object_Map &operator= (TAO_Active_Object_Map const &) = delete;
@@ -621,7 +620,6 @@ class TAO_Active_Hint_Strategy : public TAO_Id_Hint_Strategy
 {
 public:
   explicit TAO_Active_Hint_Strategy (CORBA::ULong map_size);
-
   ~TAO_Active_Hint_Strategy () override = default;
 
   int

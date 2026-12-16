@@ -27,7 +27,6 @@ class EC_Master
 {
 public:
   EC_Master ();
-
   virtual ~EC_Master ();
   EC_Master (EC_Master const &) = delete;
   EC_Master &operator= (EC_Master const &) = delete;
@@ -75,7 +74,6 @@ public:
                CORBA::ORB_ptr orb,
                PortableServer::POA_ptr root_poa,
                int id);
-
   ~EC_Observer () override;
   EC_Observer (EC_Observer const &) = delete;
   EC_Observer &operator= (EC_Observer const &) = delete;

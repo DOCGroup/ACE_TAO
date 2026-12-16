@@ -116,7 +116,6 @@ class ACE_Timer_Hash_Iterator_T : public ACE_Timer_Queue_Iterator_T <TYPE>
 public:
   using Hash = ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>;
   ACE_Timer_Hash_Iterator_T (Hash &);
-
   ~ACE_Timer_Hash_Iterator_T () override;
 
   /// Positions the iterator at the earliest node in the Timer Queue
@@ -190,7 +189,6 @@ public:
   ACE_Timer_Hash_T (FUNCTOR *upcall_functor = nullptr,
                     ACE_Free_List<ACE_Timer_Node_T <TYPE> > *freelist = nullptr,
                     TIME_POLICY const & time_policy = TIME_POLICY());
-
   ~ACE_Timer_Hash_T () override;
   ACE_Timer_Hash_T (ACE_Timer_Hash_T &&) = delete;
   ACE_Timer_Hash_T &operator= (ACE_Timer_Hash_T &&) = delete;

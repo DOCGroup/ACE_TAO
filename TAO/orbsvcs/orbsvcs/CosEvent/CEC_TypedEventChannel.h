@@ -133,7 +133,6 @@ public:
   TAO_CEC_TypedEventChannel (TAO_CEC_TypedEventChannel_Attributes const &attributes,
                              TAO_CEC_Factory *factory = nullptr,
                              int own_factory = 0);
-
   ~TAO_CEC_TypedEventChannel () override;
 
   /// Start the internal threads (if any), etc.
@@ -342,7 +341,6 @@ class TAO_Event_Serv_Export TAO_CEC_Param
 {
 public:
   TAO_CEC_Param () = default;
-
   ~TAO_CEC_Param () = default;
 
 private:

@@ -38,7 +38,6 @@ namespace ACE
                            ACE_Time_Value const& timeout,
                            bool keep_alive = false,
                            ACE_Time_Value const* alive_timeout = nullptr);
-
               virtual ~SessionBase ();
               SessionBase (SessionBase const&) = delete;
               SessionBase& operator= (SessionBase const&) = delete;

@@ -22,7 +22,6 @@ class MT_Object_i : public POA_MT_Object
 {
 public:
   MT_Object_i ();
-
   ~MT_Object_i () override;
   MT_Object_i (MT_Object_i const &) = delete;
   MT_Object_i (MT_Object_i &&) = delete;

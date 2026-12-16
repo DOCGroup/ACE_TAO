@@ -57,7 +57,6 @@ public:
     , release_(rhs.release_)
   {
   }
-
   ~string_sequence_element() = default;
 
   string_sequence_element & operator=(const_value_type rhs)

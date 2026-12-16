@@ -40,7 +40,6 @@ public:
   using SEQ_VAR = CosNotifyChannelAdmin::ProxyIDSeq_var;
 
   TAO_Notify_Proxy ();
-
   ~TAO_Notify_Proxy () override;
   TAO_Notify_Proxy (TAO_Notify_Proxy const &) = delete;
   TAO_Notify_Proxy (TAO_Notify_Proxy &&) = delete;

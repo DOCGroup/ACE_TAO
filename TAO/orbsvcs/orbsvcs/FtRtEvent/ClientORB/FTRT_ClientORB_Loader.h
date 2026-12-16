@@ -32,7 +32,6 @@ namespace TAO_FTRT {
     FTRT_ClientORB_Loader (FTRT_ClientORB_Loader &&) = delete;
     FTRT_ClientORB_Loader &operator= (FTRT_ClientORB_Loader &&) = delete;
     FTRT_ClientORB_Loader ();
-
     ~FTRT_ClientORB_Loader () override;
 
     /// Initialize the TransactionDepth loader hooks.

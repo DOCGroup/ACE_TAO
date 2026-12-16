@@ -21,7 +21,6 @@ class DllOrb_Export DllOrb
 {
   public:
     DllOrb (int nthreads = 1);
-
     ~DllOrb () noexcept override;
     DllOrb (DllOrb const &) = delete;
     DllOrb (DllOrb &&) = delete;

@@ -35,7 +35,6 @@ public:
   };
 
   Demux_Test_Client ();
-
   /// DTOR
   ~Demux_Test_Client ();
   Demux_Test_Client (Demux_Test_Client const &) = delete;

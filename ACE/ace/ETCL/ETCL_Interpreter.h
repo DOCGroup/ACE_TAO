@@ -38,7 +38,6 @@ class ETCL_Parser_Export ETCL_Interpreter
 {
 protected:
   ETCL_Interpreter ();
-
   virtual ~ETCL_Interpreter ();
 
   /// Using the Yacc generated parser, construct an expression tree

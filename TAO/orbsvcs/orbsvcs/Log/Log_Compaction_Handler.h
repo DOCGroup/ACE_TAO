@@ -38,7 +38,6 @@ public:
   TAO_Log_Compaction_Handler (ACE_Reactor * reactor,
                               TAO_Log_i * log,
                               ACE_Time_Value const & interval);
-
   ~TAO_Log_Compaction_Handler () override;
 
   /// Schedule Timer.

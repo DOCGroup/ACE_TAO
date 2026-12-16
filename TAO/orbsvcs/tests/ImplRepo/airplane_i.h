@@ -34,7 +34,6 @@ class Airplane_i: public POA_Paper_Airplane_Server
 {
 public:
   Airplane_i ();
-
   ~Airplane_i () override;
   Airplane_i (Airplane_i const &) = delete;
   Airplane_i &operator= (Airplane_i const &) = delete;

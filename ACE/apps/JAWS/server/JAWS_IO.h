@@ -129,7 +129,6 @@ class JAWS_Synch_IO : public JAWS_IO
 {
 public:
   JAWS_Synch_IO ();
-
   ~JAWS_Synch_IO () override;
   JAWS_Synch_IO (JAWS_Synch_IO const &) = delete;
   JAWS_Synch_IO (JAWS_Synch_IO &&) = delete;
@@ -177,7 +176,6 @@ class JAWS_Asynch_IO : public JAWS_IO, public ACE_Handler
 {
 public:
   JAWS_Asynch_IO ();
-
   ~JAWS_Asynch_IO () override;
   JAWS_Asynch_IO (JAWS_Asynch_IO const &) = delete;
   JAWS_Asynch_IO (JAWS_Asynch_IO &&) = delete;
@@ -250,7 +248,6 @@ class JAWS_Synch_IO_No_Cache : public JAWS_IO
 {
 public:
   JAWS_Synch_IO_No_Cache ();
-
   ~JAWS_Synch_IO_No_Cache () override;
   JAWS_Synch_IO_No_Cache (JAWS_Synch_IO_No_Cache const &) = delete;
   JAWS_Synch_IO_No_Cache (JAWS_Synch_IO_No_Cache &&) = delete;

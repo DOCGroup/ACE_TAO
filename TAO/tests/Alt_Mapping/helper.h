@@ -16,7 +16,6 @@ class Generator
 {
 public:
   Generator ();
-
   ~Generator ();
   Generator (Generator const &) = delete;
   Generator (Generator &&) = delete;

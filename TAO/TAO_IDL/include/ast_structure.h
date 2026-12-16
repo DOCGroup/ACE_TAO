@@ -94,7 +94,6 @@ public:
                  UTL_ScopedName *n,
                  bool local,
                  bool abstract);
-
   ~AST_Structure () override;
 
   // This serves for both structs and unions.

@@ -79,7 +79,6 @@ class TAO_IDL_FE_Export AST_Factory : public virtual AST_Decl,
 public:
   AST_Factory () = delete;
   explicit AST_Factory (UTL_ScopedName *n);
-
   ~AST_Factory () override;
 
   /// Return the exception list.

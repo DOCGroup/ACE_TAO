@@ -9,7 +9,6 @@ public:
   // Initialization and termination methods
   FactoryClient ();
   // constructor.
-
   virtual ~FactoryClient ();
   FactoryClient (FactoryClient const &) = delete;
   FactoryClient (FactoryClient &&) = delete;

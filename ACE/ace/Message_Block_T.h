@@ -43,7 +43,6 @@ public:
                          ACE_Allocator *allocator_strategy,
                          ACE_Message_Block::Message_Flags flags,
                          ACE_Allocator *data_block_allocator);
-
   /// Delete all the resources held in the message.
   ~ACE_Locked_Data_Block () override;
 

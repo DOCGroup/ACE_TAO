@@ -30,7 +30,6 @@ class XML_Loader : public ACEXML_DefaultHandler , public Topology_Loader
 {
 public:
   XML_Loader ();
-
   ~XML_Loader () override;
   XML_Loader (XML_Loader const &) = delete;
   XML_Loader (XML_Loader &&) = delete;

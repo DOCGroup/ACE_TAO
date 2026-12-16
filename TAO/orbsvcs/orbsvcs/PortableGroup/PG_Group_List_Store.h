@@ -41,7 +41,6 @@ namespace TAO
   {
   public:
     PG_Group_List_Store (Storable_Factory & storable_factory);
-
     ~PG_Group_List_Store ();
     PG_Group_List_Store (PG_Group_List_Store const &) = delete;
     PG_Group_List_Store (PG_Group_List_Store &&) = delete;

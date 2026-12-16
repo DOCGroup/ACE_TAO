@@ -53,7 +53,6 @@ public:
   TAO_Reply_Dispatcher (TAO_Reply_Dispatcher &&) = delete;
   TAO_Reply_Dispatcher &operator= (TAO_Reply_Dispatcher &&) = delete;
   TAO_Reply_Dispatcher (ACE_Allocator *allocator = nullptr);
-
   virtual ~TAO_Reply_Dispatcher ();
 
   /**

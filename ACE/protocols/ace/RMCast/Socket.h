@@ -21,7 +21,6 @@ namespace ACE_RMCast
   public:
     virtual
     ~Socket ();
-
     // If 'simulator' is 'true' then internal message loss and
     // reordering simulator (on IPv4 level) is turned on.
     //

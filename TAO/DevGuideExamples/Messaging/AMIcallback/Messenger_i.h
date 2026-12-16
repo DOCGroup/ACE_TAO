@@ -20,7 +20,6 @@ public:
   //Constructor
   Messenger_i (unsigned int seconds_to_wait = 0,
                CORBA::Boolean throw_exception = 0);
-
   //Destructor
   ~Messenger_i () override;
   Messenger_i (Messenger_i const &) = delete;

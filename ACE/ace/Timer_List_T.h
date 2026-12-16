@@ -32,7 +32,6 @@ class ACE_Timer_List_Iterator_T
 public:
   using List = ACE_Timer_List_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>;
   ACE_Timer_List_Iterator_T (List& lst);
-
   ~ACE_Timer_List_Iterator_T () override;
 
   /// Positions the iterator at the earliest node in the Timer Queue
@@ -97,7 +96,6 @@ public:
    */
   ACE_Timer_List_T (FUNCTOR* upcall_functor = nullptr, FreeList* freelist = nullptr,
                     TIME_POLICY const & time_policy = TIME_POLICY());
-
   ~ACE_Timer_List_T () override;
   ACE_Timer_List_T (ACE_Timer_List_T &&) = delete;
   ACE_Timer_List_T &operator= (ACE_Timer_List_T &&) = delete;

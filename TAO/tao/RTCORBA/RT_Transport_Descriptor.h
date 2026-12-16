@@ -36,7 +36,6 @@ public:
   TAO_RT_Transport_Descriptor () = delete;
   TAO_RT_Transport_Descriptor (TAO_Endpoint *endpoint,
                                CORBA::Boolean flag = false);
-
   ~TAO_RT_Transport_Descriptor () override;
 
   /// Insert Properties.

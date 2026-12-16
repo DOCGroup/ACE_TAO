@@ -42,7 +42,6 @@ public:
                     JAWS_FILE *&file,
                     size_t size,
                     JAWS_Filecache_Proxy::Cache_Manager *cm = nullptr);
-
   ~JAWS_Cached_FILE ();
   JAWS_Cached_FILE (JAWS_Cached_FILE const &) = delete;
   JAWS_Cached_FILE (JAWS_Cached_FILE &&) = delete;

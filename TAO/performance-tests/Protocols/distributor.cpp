@@ -54,7 +54,6 @@ public:
           RTCORBA::RTORB_ptr rtorb,
           CORBA::PolicyManager_ptr policy_manager,
           test_ptr receiver);
-
   ~test_i () override;
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;

@@ -56,7 +56,6 @@ namespace TAO
       TP_Queue (TP_Queue &&) = delete;
       TP_Queue &operator= (TP_Queue &&) = delete;
       TP_Queue() = default;
-
       ~TP_Queue();
 
       /// Place a request at the end of the queue.

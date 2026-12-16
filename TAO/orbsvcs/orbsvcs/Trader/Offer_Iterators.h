@@ -33,7 +33,6 @@ public:
   TAO_Offer_Iterator (TAO_Offer_Iterator&&) = delete;
   TAO_Offer_Iterator& operator= (TAO_Offer_Iterator&&) = delete;
   TAO_Offer_Iterator (TAO_Property_Filter const& property_filter);
-
   ~TAO_Offer_Iterator () override;
 
   /**
@@ -98,7 +97,6 @@ public:
   TAO_Query_Only_Offer_Iterator (TAO_Query_Only_Offer_Iterator&&) = delete;
   TAO_Query_Only_Offer_Iterator& operator= (TAO_Query_Only_Offer_Iterator&&) = delete;
   TAO_Query_Only_Offer_Iterator (TAO_Property_Filter const& pfilter);
-
   ~TAO_Query_Only_Offer_Iterator () override;
 
   /// Deposit at most n offers into the return sequence and return true,
@@ -139,7 +137,6 @@ public:
   // = Constructors.
 
   TAO_Offer_Iterator_Collection ();
-
   ~TAO_Offer_Iterator_Collection () override;
 
   /// Retrieve n offers from the set of iterators.
@@ -178,7 +175,6 @@ class TAO_Offer_Id_Iterator :
   TAO_Offer_Id_Iterator& operator= (TAO_Offer_Id_Iterator&&) = delete;
   /// No op constructor
   TAO_Offer_Id_Iterator();
-
   ~TAO_Offer_Id_Iterator () override;
 
   /**

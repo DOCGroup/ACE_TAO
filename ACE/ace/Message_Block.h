@@ -702,7 +702,6 @@ public:
                   ACE_Lock *locking_strategy,
                   ACE_Message_Block::Message_Flags flags,
                   ACE_Allocator *data_block_allocator);
-
   /// Delete all the resources held in the message.
   virtual ~ACE_Data_Block ();
   ACE_Data_Block (ACE_Data_Block &&) = delete;

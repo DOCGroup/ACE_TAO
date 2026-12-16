@@ -14,7 +14,6 @@ public:
   AST_EventTypeFwd &operator= (AST_EventTypeFwd &&) = delete;
   AST_EventTypeFwd (AST_Interface *dummy,
                     UTL_ScopedName *n);
-
   ~AST_EventTypeFwd () override;
 
   void destroy () override;

@@ -73,7 +73,6 @@ class Receiver
 {
 public:
   Receiver ();
-
   ~Receiver ();
   Receiver (Receiver const &) = delete;
   Receiver &operator= (Receiver const &) = delete;

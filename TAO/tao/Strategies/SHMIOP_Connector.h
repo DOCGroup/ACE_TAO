@@ -45,7 +45,6 @@ public:
   TAO_SHMIOP_Connector (TAO_SHMIOP_Connector &&) = delete;
   TAO_SHMIOP_Connector &operator= (TAO_SHMIOP_Connector &&) = delete;
   TAO_SHMIOP_Connector ();
-
   ~TAO_SHMIOP_Connector () override = default;
 
   /**

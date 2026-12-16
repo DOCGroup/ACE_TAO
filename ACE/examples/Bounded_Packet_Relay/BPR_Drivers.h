@@ -67,7 +67,6 @@ public:
   Bounded_Packet_Relay (ACE_Thread_Manager *input_task_mgr,
                         Input_Device_Wrapper_Base *input_wrapper,
                         Output_Device_Wrapper_Base *output_wrapper);
-
   virtual ~Bounded_Packet_Relay ();
   Bounded_Packet_Relay (Bounded_Packet_Relay const &) = delete;
   Bounded_Packet_Relay (Bounded_Packet_Relay &&) = delete;
@@ -181,7 +180,6 @@ class Input_Device_Wrapper_Base : public ACE_Task_Base
 {
 public:
   Input_Device_Wrapper_Base (ACE_Thread_Manager *input_task_mgr);
-
   ~Input_Device_Wrapper_Base () override;
   Input_Device_Wrapper_Base (Input_Device_Wrapper_Base const &) = delete;
   Input_Device_Wrapper_Base (Input_Device_Wrapper_Base &&) = delete;

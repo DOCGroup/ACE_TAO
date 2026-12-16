@@ -18,7 +18,6 @@ class Database_i : public POA_Test::Database
 public:
   Database_i (CORBA::ORB_ptr orb,
               Test::Index max_range);
-
   /// dtor
   ~Database_i () override;
   Database_i (Database_i const &) = delete;

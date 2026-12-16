@@ -14,7 +14,6 @@ class Notifier : public ACE_Event_Handler
 {
  public:
   Notifier (int argc, ACE_TCHAR *argv[]);
-
   ~Notifier () override;
   Notifier (Notifier const &) = delete;
   Notifier &operator= (Notifier const &) = delete;

@@ -28,7 +28,6 @@ public:
     ACE_DEBUG ((LM_DEBUG,
                 "Event_Handler created\n"));
   }
-
   ~Event_Handler () override
   {
     ACE_DEBUG ((LM_DEBUG,

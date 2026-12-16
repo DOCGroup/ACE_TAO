@@ -50,7 +50,6 @@ public:
   TAO_FT_IOGR_Property (FT::TagFTGroupTaggedComponent &ft_group);
 
   TAO_FT_IOGR_Property ();
-
   ~TAO_FT_IOGR_Property () override;
   TAO_FT_IOGR_Property (TAO_FT_IOGR_Property const&) = delete;
   TAO_FT_IOGR_Property& operator= (TAO_FT_IOGR_Property const&) = delete;

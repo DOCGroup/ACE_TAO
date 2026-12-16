@@ -113,7 +113,6 @@ class TAO_Export TAO_Default_Resource_Factory
 {
 public:
   TAO_Default_Resource_Factory ();
-
   virtual ~TAO_Default_Resource_Factory ();
 
   /**

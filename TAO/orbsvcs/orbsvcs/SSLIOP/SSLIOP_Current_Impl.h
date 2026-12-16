@@ -41,7 +41,6 @@ namespace TAO
       Current_Impl (const Current_Impl &) = delete;
       void operator= (const Current_Impl &) = delete;
       Current_Impl ();
-
       ~Current_Impl () override;
       Current_Impl (Current_Impl &&) = delete;
       Current_Impl &operator= (Current_Impl &&) = delete;

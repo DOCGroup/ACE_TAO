@@ -22,7 +22,6 @@ class Persistent_Client_i
 {
 public:
   Persistent_Client_i ();
-
   virtual ~Persistent_Client_i ();
   Persistent_Client_i (Persistent_Client_i const&) = delete;
   Persistent_Client_i (Persistent_Client_i&&) = delete;

@@ -56,7 +56,6 @@ namespace TAO
       Endpoint (char const *host,
                 CORBA::UShort port,
                 char const *htid);
-
       ~Endpoint () override;
       Endpoint (Endpoint const&) = delete;
       Endpoint (Endpoint&&) = delete;

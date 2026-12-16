@@ -28,7 +28,6 @@ public:
   Client_Request_Interceptor &operator= (Client_Request_Interceptor &&) = delete;
   Client_Request_Interceptor (char const *orb_id);
   // ctor.
-
   ~Client_Request_Interceptor () override;
   // dtor.
 

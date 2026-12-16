@@ -51,7 +51,6 @@ public:
   TAO_SHMIOP_Transport &operator= (TAO_SHMIOP_Transport &&) = delete;
   TAO_SHMIOP_Transport (TAO_SHMIOP_Connection_Handler *handler,
                         TAO_ORB_Core *orb_core);
-
   ~TAO_SHMIOP_Transport () override;
 
 protected:

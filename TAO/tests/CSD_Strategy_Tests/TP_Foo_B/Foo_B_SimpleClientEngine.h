@@ -19,7 +19,6 @@ public:
   Foo_B_SimpleClientEngine(Foo_B_ptr obj,
                             Callback_ptr callback,
                             unsigned client_id = 0);
-
   ~Foo_B_SimpleClientEngine() override = default;
   Foo_B_SimpleClientEngine (Foo_B_SimpleClientEngine const &) = delete;
   Foo_B_SimpleClientEngine (Foo_B_SimpleClientEngine &&) = delete;

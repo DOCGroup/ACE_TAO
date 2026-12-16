@@ -425,7 +425,6 @@ namespace TAO_IIOP
       // Resources are acquired during initialization (RAII)
       ACE_NEW (tlist_, TAO_Transport*[count]);
     }
-
     ~TList_Holder ()
     {
       // Resources are unacquired during uninitialization

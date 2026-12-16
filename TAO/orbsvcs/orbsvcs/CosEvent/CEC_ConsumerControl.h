@@ -39,7 +39,6 @@ class TAO_Event_Serv_Export TAO_CEC_ConsumerControl
 {
 public:
   TAO_CEC_ConsumerControl () = default;
-
   virtual ~TAO_CEC_ConsumerControl () = default;
   TAO_CEC_ConsumerControl (TAO_CEC_ConsumerControl const &) = delete;
   TAO_CEC_ConsumerControl (TAO_CEC_ConsumerControl &&) = delete;

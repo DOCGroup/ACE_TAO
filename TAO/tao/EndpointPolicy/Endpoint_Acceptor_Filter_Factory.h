@@ -37,7 +37,6 @@ public:
   TAO_Endpoint_Acceptor_Filter_Factory (TAO_Endpoint_Acceptor_Filter_Factory &&) = delete;
   TAO_Endpoint_Acceptor_Filter_Factory &operator= (TAO_Endpoint_Acceptor_Filter_Factory &&) = delete;
   TAO_Endpoint_Acceptor_Filter_Factory () = default;
-
   ~TAO_Endpoint_Acceptor_Filter_Factory () override = default;
 
   /// Create a new TAO_Endpoint_Acceptor_Filter object.

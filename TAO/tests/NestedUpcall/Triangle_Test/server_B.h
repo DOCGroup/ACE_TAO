@@ -30,7 +30,6 @@ class Object_B_Server
 {
 public:
   Object_B_Server ();
-
   ~Object_B_Server ();
   Object_B_Server (Object_B_Server const &) = delete;
   Object_B_Server (Object_B_Server &&) = delete;

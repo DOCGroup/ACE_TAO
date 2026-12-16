@@ -40,7 +40,6 @@ public:
   TAO_Advanced_Resource_Factory (TAO_Advanced_Resource_Factory &&) = delete;
   TAO_Advanced_Resource_Factory &operator= (TAO_Advanced_Resource_Factory &&) = delete;
   TAO_Advanced_Resource_Factory ();
-
   ~TAO_Advanced_Resource_Factory () override;
 
   /// Dynamic linking hook

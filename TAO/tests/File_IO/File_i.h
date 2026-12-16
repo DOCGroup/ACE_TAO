@@ -28,7 +28,6 @@ public:
   {
   public:
     Descriptor (PortableServer::POA_ptr poa);
-
     ~Descriptor () override;
     Descriptor (Descriptor const &) = delete;
     Descriptor (Descriptor &&) = delete;
@@ -68,7 +67,6 @@ public:
     /// Constructor, Creates a single File Descriptor Servant and
     /// registers it with the POA as the Default Servant
     System (PortableServer::POA_ptr poa);
-
     ~System () override;
     System (System const &) = delete;
     System (System &&) = delete;

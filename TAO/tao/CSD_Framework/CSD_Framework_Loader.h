@@ -36,7 +36,6 @@ class TAO_CSD_FW_Export TAO_CSD_Framework_Loader : public ACE_Service_Object
   TAO_CSD_Framework_Loader (TAO_CSD_Framework_Loader &&) = delete;
   TAO_CSD_Framework_Loader &operator= (TAO_CSD_Framework_Loader &&) = delete;
   TAO_CSD_Framework_Loader () = default;
-
   ~TAO_CSD_Framework_Loader () override;
 
   /// Used to force the initialization of the ORB code.

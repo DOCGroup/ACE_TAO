@@ -31,7 +31,6 @@ public:
   TAO_DS_Network_Priority_Protocols_Hooks &operator= (
     TAO_DS_Network_Priority_Protocols_Hooks &&) = delete;
   TAO_DS_Network_Priority_Protocols_Hooks () = default;
-
   ~TAO_DS_Network_Priority_Protocols_Hooks () override = default;
 
   /// Initialize the network priority protocols hooks instance.

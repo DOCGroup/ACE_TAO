@@ -43,7 +43,6 @@ public:
   /// Constructor taking the command-line arguments.
   Concurrency_Service (int argc,
                        ACE_TCHAR **argv);
-
   ~Concurrency_Service ();
 
   /// Initialize the Concurrency Service with the arguments.

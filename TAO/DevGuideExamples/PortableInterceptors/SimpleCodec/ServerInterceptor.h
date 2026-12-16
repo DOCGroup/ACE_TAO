@@ -10,7 +10,6 @@ class ServerInterceptor
 {
  public:
   ServerInterceptor (IOP::CodecFactory_var);
-
   ~ServerInterceptor () override;
   ServerInterceptor (ServerInterceptor const &) = delete;
   ServerInterceptor (ServerInterceptor &&) = delete;

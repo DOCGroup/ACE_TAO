@@ -33,7 +33,6 @@ class PP_Test_Server
 {
 public:
   PP_Test_Server ();
-
   ~PP_Test_Server ();
   PP_Test_Server (PP_Test_Server const &) = delete;
   PP_Test_Server (PP_Test_Server &&) = delete;

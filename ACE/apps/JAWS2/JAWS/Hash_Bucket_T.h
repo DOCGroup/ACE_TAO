@@ -21,7 +21,6 @@ public:
                          JAWS_Hash_Bucket_Item<EXT_ID, INT_ID> *prev = nullptr);
   JAWS_Hash_Bucket_Item (JAWS_Hash_Bucket_Item<EXT_ID, INT_ID> *next = nullptr,
                          JAWS_Hash_Bucket_Item<EXT_ID, INT_ID> *prev = nullptr);
-
   ~JAWS_Hash_Bucket_Item ();
   JAWS_Hash_Bucket_Item (JAWS_Hash_Bucket_Item const &) = delete;
   JAWS_Hash_Bucket_Item (JAWS_Hash_Bucket_Item &&) = delete;

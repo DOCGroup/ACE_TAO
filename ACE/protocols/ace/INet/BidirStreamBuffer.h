@@ -56,7 +56,6 @@ namespace ACE
               using interceptor_type = StreamInterceptorBase<char_type, char_traits>;
 
               BasicBidirStreamBuffer (STREAM_HANDLER* sh, std::streamsize bufsz, openmode mode);
-
               ~BasicBidirStreamBuffer () override;
               BasicBidirStreamBuffer (BasicBidirStreamBuffer &&) = delete;
               BasicBidirStreamBuffer &operator= (BasicBidirStreamBuffer &&) = delete;

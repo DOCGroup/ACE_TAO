@@ -17,7 +17,6 @@ class JAWS_Cached_Allocator : public ACE_New_Allocator
 {
 public:
   JAWS_Cached_Allocator (size_t n_chunks = JAWS_DEFAULT_ALLOCATOR_CHUNKS);
-
   ~JAWS_Cached_Allocator () override;
   JAWS_Cached_Allocator (JAWS_Cached_Allocator const &) = delete;
   JAWS_Cached_Allocator (JAWS_Cached_Allocator &&) = delete;
@@ -57,7 +56,6 @@ class JAWS_TSS_Cached_Allocator : public ACE_New_Allocator
 {
 public:
   JAWS_TSS_Cached_Allocator (size_t n_chunks = JAWS_DEFAULT_ALLOCATOR_CHUNKS);
-
   ~JAWS_TSS_Cached_Allocator () override;
   JAWS_TSS_Cached_Allocator (JAWS_TSS_Cached_Allocator const &) = delete;
   JAWS_TSS_Cached_Allocator (JAWS_TSS_Cached_Allocator &&) = delete;

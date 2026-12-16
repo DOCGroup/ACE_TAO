@@ -34,7 +34,6 @@ public:
   TAO_COIOP_Protocol_Factory (TAO_COIOP_Protocol_Factory &&) = delete;
   TAO_COIOP_Protocol_Factory &operator= (TAO_COIOP_Protocol_Factory &&) = delete;
   TAO_COIOP_Protocol_Factory ();
-
   ~TAO_COIOP_Protocol_Factory () override = default;
 
   /// Dynamic linking hook

@@ -40,7 +40,6 @@ public:
   /// later locate offers using their ids.
   TAO_Register_Offer_Iterator (TAO_Offer_Database<MAP_LOCK_TYPE>& db,
                                TAO_Property_Filter const& pfilter);
-
   ~TAO_Register_Offer_Iterator () override;
 
   /// Deposit at most n offers into the return sequence and return true,

@@ -48,7 +48,6 @@ public:
 
   ///  Initialize the @c errno_ptr_ to the address of @a errno_ref.
   ACE_Errno_Guard (ACE_ERRNO_TYPE &errno_ref);
-
   /// Reset the value of @c errno to @c error.
   ~ACE_Errno_Guard ();
 

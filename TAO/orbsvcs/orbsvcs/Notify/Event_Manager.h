@@ -54,7 +54,6 @@ public:
   TAO_Notify_Event_Manager& operator= (TAO_Notify_Event_Manager&&) = delete;
   using Ptr = TAO_Notify_Refcountable_Guard_T< TAO_Notify_Event_Manager >;
   TAO_Notify_Event_Manager ();
-
   virtual ~TAO_Notify_Event_Manager ();
 
   void release() override;

@@ -85,7 +85,6 @@ namespace ACE_TMCast
                               std::addressof (unused),
                               std::addressof (thread_)) != 0) ACE_OS::abort ();
     }
-
     virtual ~Scheduler ()
     {
       {
@@ -332,7 +331,6 @@ namespace ACE_TMCast
     virtual ~GroupImpl ()
     {
     }
-
     GroupImpl (ACE_INET_Addr const& addr, char const* id)
         : send_cond_ (mutex_),
           recv_cond_ (mutex_),

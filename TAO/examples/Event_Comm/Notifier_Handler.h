@@ -27,7 +27,6 @@ public:
   /// This constructor gets the notifier object from the Naming
   /// Service.
   Notifier_Handler () = default;
-
   virtual ~Notifier_Handler () = default;
   Notifier_Handler (Notifier_Handler const &) = delete;
   Notifier_Handler &operator= (Notifier_Handler const &) = delete;

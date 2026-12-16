@@ -79,7 +79,6 @@ public:
                         size_t lwm = ACE_DEFAULT_FREE_LIST_LWM,
                         size_t hwm = ACE_DEFAULT_FREE_LIST_HWM,
                         size_t inc = ACE_DEFAULT_FREE_LIST_INC);
-
   /// Destructor - removes all the elements from the free_list.
   ~ACE_Locked_Free_List () override;
 

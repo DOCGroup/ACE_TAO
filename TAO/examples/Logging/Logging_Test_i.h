@@ -36,7 +36,6 @@ class Logger_Client
 {
 public:
   Logger_Client ();
-
   ~Logger_Client ();
   Logger_Client (Logger_Client const&) = delete;
   Logger_Client (Logger_Client&&) = delete;

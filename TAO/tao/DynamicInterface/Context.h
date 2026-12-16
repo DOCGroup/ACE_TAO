@@ -129,7 +129,6 @@ namespace CORBA
     /// Constructor - initialize given a length and an array of
     /// strings.
     ContextList (CORBA::ULong len, char **ctx_list);
-
     ~ContextList ();
 
     /// Return the number of elements.

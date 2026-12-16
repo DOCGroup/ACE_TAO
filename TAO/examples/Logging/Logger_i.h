@@ -22,7 +22,6 @@ class Logger_i : public virtual POA_Logger
 {
 public:
   Logger_i (const char* name);
-
   ~Logger_i () override;
   Logger_i (Logger_i const&) = delete;
   Logger_i (Logger_i&&) = delete;
@@ -78,7 +77,6 @@ class Logger_Factory_i : public virtual POA_Logger_Factory
 {
 public:
   Logger_Factory_i ();
-
   ~Logger_Factory_i () override;
   Logger_Factory_i (Logger_Factory_i const&) = delete;
   Logger_Factory_i (Logger_Factory_i&&) = delete;

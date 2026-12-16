@@ -49,7 +49,6 @@ public:
    */
   TAO_Constraint_Interpreter (TAO_Constraint_Validator& validator,
                               char const* constraints);
-
   ~TAO_Constraint_Interpreter ();
 
   /// @name Constraint evaluation
@@ -93,7 +92,6 @@ public:
     */
   TAO_Preference_Interpreter (TAO_Constraint_Validator& validator,
                               char const* preference);
-
   ~TAO_Preference_Interpreter ();
 
   void order_offer (CosTrading::Offer* offer,

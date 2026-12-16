@@ -57,7 +57,6 @@ namespace CORBA
     /// Constructor - initialize given a length and an array of
     /// TypeCodes.
     ExceptionList (CORBA::ULong len, CORBA::TypeCode_ptr *tc_list);
-
     ~ExceptionList ();
 
     /// Return the number of elements.

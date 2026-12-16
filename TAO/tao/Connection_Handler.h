@@ -44,7 +44,6 @@ public:
   TAO_Connection_Handler (TAO_Connection_Handler const &) = delete;
   TAO_Connection_Handler &operator= (TAO_Connection_Handler const &) = delete;
   explicit TAO_Connection_Handler (TAO_ORB_Core *orb_core);
-
   virtual ~TAO_Connection_Handler ();
 
   /// Return the underlying transport object

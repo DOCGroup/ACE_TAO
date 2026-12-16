@@ -37,7 +37,6 @@ class IBM1047_ISO8859_Export WIBM1047_ISO8859 : public ACE_WChar_Codeset_Transla
 public:
   /// A do nothing constructor.
   WIBM1047_ISO8859 ();
-
   /// Virtual destruction
   ~WIBM1047_ISO8859 () override;
   WIBM1047_ISO8859 (WIBM1047_ISO8859 const &) = delete;

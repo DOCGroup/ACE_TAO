@@ -83,7 +83,6 @@ public:
              UTL_ScopedName *n,
              bool local,
              bool abstract);
-
   ~AST_Union () override;
 
   /// Redefine this union and call the base class version.

@@ -33,7 +33,6 @@ class TAO_Export TAO_Connection_Purging_Strategy
 public:
   TAO_Connection_Purging_Strategy () = delete;
   TAO_Connection_Purging_Strategy (int cache_maximum);
-
   virtual ~TAO_Connection_Purging_Strategy () = default;
 
   /// Return the maximum number of cache entries

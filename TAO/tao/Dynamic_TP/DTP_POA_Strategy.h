@@ -67,7 +67,6 @@ class TAO_Dynamic_TP_Export TAO_DTP_POA_Strategy:
   /// the use of the apply_to() method.
   TAO_DTP_POA_Strategy(TAO_DTP_Definition * tp_config,
                               bool     serialize_servants = true);
-
   ~TAO_DTP_POA_Strategy () override;
 
   /// Turn on/off serialization of servants.

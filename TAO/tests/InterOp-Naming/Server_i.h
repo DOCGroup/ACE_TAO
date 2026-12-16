@@ -15,7 +15,6 @@ class Server_i
 {
 public:
   Server_i ();
-
   ~Server_i ();
   Server_i (Server_i const &) = delete;
   Server_i &operator= (Server_i const &) = delete;

@@ -41,7 +41,6 @@ public:
   TAO_EC_Negation_Filter& operator= (TAO_EC_Negation_Filter &&) = delete;
   /// Constructor. It assumes ownership of the child.
   TAO_EC_Negation_Filter (TAO_EC_Filter* child);
-
   virtual ~TAO_EC_Negation_Filter () override;
 
 

@@ -67,7 +67,6 @@ namespace TAO
 
       /// Profile constructor, default.
       Profile (TAO_ORB_Core *orb_core);
-
       /// Destructor is to be called only through @c _decr_refcnt().
       ~Profile () override;
       Profile (Profile const&) = delete;

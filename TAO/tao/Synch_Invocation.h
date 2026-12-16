@@ -180,7 +180,6 @@ namespace TAO
     Reply_Guard (Reply_Guard &&) = delete;
     Reply_Guard &operator= (Reply_Guard &&) = delete;
     Reply_Guard (Invocation_Base *s, Invocation_Status is);
-
     /// The destructor calls Invocation_Base::invoke_status with the
     /// right invoke status, which is useful for PI's.
     ~Reply_Guard ();

@@ -22,7 +22,6 @@ class Grid_Client_i
 {
 public:
   Grid_Client_i ();
-
   ~Grid_Client_i ();
   Grid_Client_i (Grid_Client_i const &) = delete;
   Grid_Client_i &operator= (Grid_Client_i const &) = delete;

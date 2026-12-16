@@ -43,7 +43,6 @@ public:
                                     TAO_Persistent_Context_Index *context_index,
                                     HASH_MAP *map = nullptr,
                                     ACE_UINT32 *counter = nullptr);
-
   ~TAO_FT_Persistent_Naming_Context () override = default;
 
   /**

@@ -49,7 +49,6 @@ public:
   TAO_Adapter_Registry (TAO_Adapter_Registry &&) = delete;
   TAO_Adapter_Registry &operator= (TAO_Adapter_Registry &&) = delete;
   explicit TAO_Adapter_Registry (TAO_ORB_Core *);
-
   ~TAO_Adapter_Registry ();
 
   /**

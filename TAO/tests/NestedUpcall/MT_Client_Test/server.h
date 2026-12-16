@@ -31,7 +31,6 @@ class MT_Object_Server
 {
 public:
   MT_Object_Server ();
-
   ~MT_Object_Server ();
   MT_Object_Server (MT_Object_Server const &) = delete;
   MT_Object_Server (MT_Object_Server &&) = delete;

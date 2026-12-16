@@ -15,7 +15,6 @@ class Test_Unbounded_String
 public:
   /// ctor
   Test_Unbounded_String ();
-
   /// dtor
   ~Test_Unbounded_String ();
   Test_Unbounded_String (Test_Unbounded_String const &) = delete;

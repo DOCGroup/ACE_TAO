@@ -99,7 +99,6 @@ public:
   ACE_Filecache_Handle (ACE_TCHAR const *filename,
                         int size,
                         ACE_Filecache_Flag mapit = ACE_MAPIT);
-
   /// Closes any open handles, release acquired file.
   ~ACE_Filecache_Handle ();
   ACE_Filecache_Handle (ACE_Filecache_Handle const &) = delete;
@@ -251,7 +250,6 @@ public:
                         ACE_OFF_T size,
                         ACE_SYNCH_RW_MUTEX &lock,
                         LPSECURITY_ATTRIBUTES sa = 0);
-
   /// Only if reference count is zero should this be called.
   ~ACE_Filecache_Object ();
 

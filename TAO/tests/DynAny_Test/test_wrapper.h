@@ -14,7 +14,6 @@ public:
   typedef T TEST_OBJECT;
 
   Test_Wrapper (T *);
-
   ~Test_Wrapper ();
   Test_Wrapper (Test_Wrapper const&) = delete;
   Test_Wrapper (Test_Wrapper&&) = delete;

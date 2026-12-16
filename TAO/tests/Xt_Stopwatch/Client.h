@@ -15,7 +15,6 @@ class Client
 public:
   /// ctor
   Client (CORBA::ORB_ptr orb);
-
   ///Dtor..
   ~Client ();
   Client (Client const &) = delete;

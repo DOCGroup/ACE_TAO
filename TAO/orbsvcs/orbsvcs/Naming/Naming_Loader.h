@@ -29,7 +29,6 @@ public:
   /// it will use that one instead. This object takes ownership of the provided
   /// Naming Server.
   TAO_Naming_Loader (TAO_Naming_Server *server = nullptr);
-
   ~TAO_Naming_Loader () override;
 
   /// Called by the Service Configurator framework to initialize the

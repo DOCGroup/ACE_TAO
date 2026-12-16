@@ -52,7 +52,6 @@ public:
 using Ptr = TAO_Notify_Refcountable_Guard_T< TAO_Notify_Consumer >;
 
   TAO_Notify_Consumer (TAO_Notify_ProxySupplier* proxy);
-
   ~TAO_Notify_Consumer () override;
   TAO_Notify_Consumer (TAO_Notify_Consumer const &) = delete;
   TAO_Notify_Consumer (TAO_Notify_Consumer &&) = delete;

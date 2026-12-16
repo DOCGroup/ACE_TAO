@@ -27,7 +27,6 @@ class FilterClient
 {
  public:
   FilterClient ();
-
   ~FilterClient ();
   FilterClient (FilterClient const &) = delete;
   FilterClient &operator= (FilterClient const &) = delete;

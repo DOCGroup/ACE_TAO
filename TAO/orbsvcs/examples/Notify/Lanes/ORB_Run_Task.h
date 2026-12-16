@@ -20,7 +20,6 @@ class TAO_Notify_ORB_Run_Task : public ACE_Task_Base
 {
 public:
   TAO_Notify_ORB_Run_Task (TAO_Notify_ORB_Objects& orb_objects);
-
   ~TAO_Notify_ORB_Run_Task () override;
   TAO_Notify_ORB_Run_Task (TAO_Notify_ORB_Run_Task const&) = delete;
   TAO_Notify_ORB_Run_Task& operator= (TAO_Notify_ORB_Run_Task const&) = delete;

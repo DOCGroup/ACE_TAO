@@ -113,7 +113,6 @@ public:
    * implementations of timer queues.
    */
   Reactor_Timer_Queue_Test_Driver ();
-
   ~Reactor_Timer_Queue_Test_Driver () override;
 
   /// Prints the menu of options.

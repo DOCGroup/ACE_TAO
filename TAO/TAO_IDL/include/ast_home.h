@@ -25,7 +25,6 @@ public:
             long n_supports,
             AST_Interface_List const& supports_flat,
             size_t n_supports_flat);
-
   ~AST_Home () override;
 
   /// Extend lookup to the base home.

@@ -51,7 +51,6 @@ class ACE_Intrusive_List
 {
 public:
   ACE_Intrusive_List () = default;
-
   ~ACE_Intrusive_List () = default;
 
   /// @name Boundary conditions

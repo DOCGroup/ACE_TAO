@@ -69,7 +69,6 @@ namespace TAO
 
   public:
     PG_Group_Factory ();
-
     virtual ~PG_Group_Factory ();
     PG_Group_Factory (PG_Group_Factory const &) = delete;
     PG_Group_Factory (PG_Group_Factory &&) = delete;

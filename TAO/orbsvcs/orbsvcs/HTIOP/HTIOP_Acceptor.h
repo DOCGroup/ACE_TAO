@@ -56,7 +56,6 @@ namespace TAO
     public:
       Acceptor (ACE::HTBP::Environment *ht_env,
                 int is_inside);
-
       ~Acceptor () override;
       Acceptor (Acceptor const&) = delete;
       Acceptor (Acceptor&&) = delete;

@@ -27,7 +27,6 @@ public:
   TAO_IFR_Service_Loader &operator= (TAO_IFR_Service_Loader const &) = delete;
   TAO_IFR_Service_Loader &operator= (TAO_IFR_Service_Loader &&) = delete;
   TAO_IFR_Service_Loader ();
-
   ~TAO_IFR_Service_Loader () override;
 
   /// Called by the Service Configurator framework to initialize the

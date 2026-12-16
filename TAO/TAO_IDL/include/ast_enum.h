@@ -83,7 +83,6 @@ public:
   AST_Enum (UTL_ScopedName *n,
             bool local,
             bool abstract);
-
   ~AST_Enum () override;
 
   // AST Dumping.

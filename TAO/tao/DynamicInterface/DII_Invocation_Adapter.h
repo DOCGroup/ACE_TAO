@@ -92,7 +92,6 @@ namespace TAO
                             CORBA::ExceptionList *exception,
                             CORBA::Request *r,
                             Invocation_Mode mode = TAO_DII_INVOCATION);
-
     ~DII_Invocation_Adapter () override;
 
     /// Invoke the target

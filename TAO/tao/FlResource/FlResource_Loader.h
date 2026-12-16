@@ -42,7 +42,6 @@ namespace TAO
     FlResource_Loader (FlResource_Loader &&) = delete;
     FlResource_Loader &operator= (FlResource_Loader &&) = delete;
     FlResource_Loader ();
-
     virtual ~FlResource_Loader ();
   };
 }

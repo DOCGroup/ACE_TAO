@@ -225,7 +225,6 @@ public:
 
   ACE_Reactor (ACE_Reactor_Impl *implementation = nullptr,
                bool delete_implementation = false);
-
   /// Close down and release all resources.
   /**
    * Any notifications that remain queued on this reactor instance are

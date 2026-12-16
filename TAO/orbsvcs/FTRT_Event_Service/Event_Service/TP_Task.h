@@ -23,7 +23,6 @@ public:
     : orb_ (orb)
   {
   }
-
   ~TP_Task () override = default;
 
   int svc () override

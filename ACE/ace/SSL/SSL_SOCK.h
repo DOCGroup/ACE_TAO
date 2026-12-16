@@ -61,7 +61,6 @@ protected:
   /// Default constructor is private to prevent instances of this class
   /// from being defined.
   ACE_SSL_SOCK ();
-
   /**
    * Not a virtual destructor.  Protected destructor to prevent
    * operator delete() from being called through a base class

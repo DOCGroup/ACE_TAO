@@ -27,7 +27,6 @@ class TAO_Trading_Serv_Export TAO_Interpreter
 {
 protected:
   TAO_Interpreter ();
-
   ~TAO_Interpreter ();
 
   /// Using the Yacc generated parser, construct an expression tree

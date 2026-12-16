@@ -41,7 +41,6 @@ public:
     , release_(rhs.release_)
   {
   }
-
   ~object_reference_const_sequence_element()
   {
   }

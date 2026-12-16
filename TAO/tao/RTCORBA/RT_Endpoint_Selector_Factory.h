@@ -50,7 +50,6 @@ public:
   RT_Endpoint_Selector_Factory (RT_Endpoint_Selector_Factory &&) = delete;
   void operator= (RT_Endpoint_Selector_Factory &&) = delete;
   RT_Endpoint_Selector_Factory ();
-
   ~RT_Endpoint_Selector_Factory () override;
 
   TAO_Invocation_Endpoint_Selector *get_selector () override;

@@ -46,7 +46,6 @@ class ReconnectionCallback_i : public virtual POA_NotifyExt::ReconnectionCallbac
 {
 public:
   ReconnectionCallback_i (Supplier_Main & supplier_main);
-
   ~ReconnectionCallback_i () override;
   ReconnectionCallback_i (ReconnectionCallback_i const&) = delete;
   ReconnectionCallback_i (ReconnectionCallback_i&&) = delete;

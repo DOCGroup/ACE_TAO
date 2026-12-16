@@ -68,7 +68,6 @@ class ACE_Svc_Export Peer_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_
 public:
   /// Initialize the peer.
   Peer_Handler ();
-
   /// Shutdown the Peer.
   ~Peer_Handler () override;
   Peer_Handler (Peer_Handler const &) = delete;

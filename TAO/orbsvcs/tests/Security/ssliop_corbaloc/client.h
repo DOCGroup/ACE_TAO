@@ -223,7 +223,6 @@ public:
   /// Constructor.  Takes in an orb pointer.
   Persistent_Test_Begin (CORBA::ORB_ptr orb,
                          FILE * ior_output_file);
-
   ~Persistent_Test_Begin () override;
 
   /// Execute the persistent test (part 1) code.
@@ -256,7 +255,6 @@ public:
   /// @c Persistent_Test_Begin.
   Persistent_Test_End (CORBA::ORB_ptr orb,
                        ACE_TCHAR const * ior);
-
   ~Persistent_Test_End () override;
 
   /// Execute the persistent test (part 2).
@@ -287,7 +285,6 @@ class CosNaming_Client : public ACE_Task_Base
 {
 public:
   CosNaming_Client ();
-
   ~CosNaming_Client ();
   CosNaming_Client (CosNaming_Client const &) = delete;
   CosNaming_Client (CosNaming_Client &&) = delete;

@@ -37,7 +37,6 @@ class IBM1047_ISO8859_Export IBM1047_ISO8859 : public ACE_Char_Codeset_Translato
 public:
   /// A do nothing constructor.
   IBM1047_ISO8859 ();
-
   /// Virtual destruction
   ~IBM1047_ISO8859 () override;
   IBM1047_ISO8859 (IBM1047_ISO8859 const &) = delete;

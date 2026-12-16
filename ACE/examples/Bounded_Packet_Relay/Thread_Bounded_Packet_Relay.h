@@ -63,7 +63,6 @@ public:
                              size_t read_length,
                              const char* text,
                              int logging = 0);
-
   ~Text_Input_Device_Wrapper () override;
   Text_Input_Device_Wrapper (Text_Input_Device_Wrapper const &) = delete;
   Text_Input_Device_Wrapper (Text_Input_Device_Wrapper &&) = delete;
@@ -160,7 +159,6 @@ public:
   User_Input_Task (Bounded_Packet_Relay *relay,
                    Thread_Timer_Queue *queue,
                    Thread_Bounded_Packet_Relay_Driver &timer_queue_driver);
-
   ~User_Input_Task () override;
   User_Input_Task (User_Input_Task const &) = delete;
   User_Input_Task (User_Input_Task &&) = delete;
@@ -238,7 +236,6 @@ public:
 
   BPR_Handler_Base (Bounded_Packet_Relay &relay,
                     Thread_Timer_Queue &queue);
-
   ~BPR_Handler_Base () override;
   BPR_Handler_Base (BPR_Handler_Base const &) = delete;
   BPR_Handler_Base (BPR_Handler_Base &&) = delete;
@@ -286,7 +283,6 @@ public:
                 Bounded_Packet_Relay &relay,
                 Thread_Timer_Queue &queue,
                 Thread_Bounded_Packet_Relay_Driver &driver);
-
   ~Send_Handler () override;
   Send_Handler (Send_Handler const &) = delete;
   Send_Handler (Send_Handler &&) = delete;
@@ -331,7 +327,6 @@ public:
   Termination_Handler (Bounded_Packet_Relay &relay,
                        Thread_Timer_Queue &queue,
                        Thread_Bounded_Packet_Relay_Driver &driver);
-
   ~Termination_Handler () override;
   Termination_Handler (Termination_Handler const &) = delete;
   Termination_Handler (Termination_Handler &&) = delete;
@@ -368,7 +363,6 @@ public:
   using MYCOMMAND = ACE_Command_Callback<User_Input_Task, User_Input_Task::ACTION>;
 
   Thread_Bounded_Packet_Relay_Driver (Bounded_Packet_Relay *relay);
-
   ~Thread_Bounded_Packet_Relay_Driver () override;
   Thread_Bounded_Packet_Relay_Driver (Thread_Bounded_Packet_Relay_Driver const &) = delete;
   Thread_Bounded_Packet_Relay_Driver (Thread_Bounded_Packet_Relay_Driver &&) = delete;

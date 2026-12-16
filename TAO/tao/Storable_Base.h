@@ -26,7 +26,6 @@ namespace TAO
   {
   public:
     Storable_Base (bool use_backup, bool retry_ebadf);
-
     virtual ~Storable_Base ();
 
     /// The process-wide default policy for doing a backup when close ()
@@ -133,7 +132,6 @@ namespace TAO
   public:
     Storable_Exception () = delete;
     Storable_Exception (const ACE_CString & file_name);
-
     virtual ~Storable_Exception ();
 
     const ACE_CString & get_file_name () const;

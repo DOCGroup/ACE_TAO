@@ -49,7 +49,6 @@ public:
   TAO_Leader_Follower &operator= (TAO_Leader_Follower &&) = delete;
   TAO_Leader_Follower (TAO_ORB_Core *orb_core,
                        TAO_New_Leader_Generator *new_leader_generator = nullptr);
-
   ~TAO_Leader_Follower ();
 
   /// The current thread has become a server thread (i.e. called
@@ -313,7 +312,6 @@ public:
   TAO_LF_Client_Thread_Helper (TAO_LF_Client_Thread_Helper &&) = delete;
   TAO_LF_Client_Thread_Helper &operator= (TAO_LF_Client_Thread_Helper &&) = delete;
   TAO_LF_Client_Thread_Helper (TAO_Leader_Follower &leader_follower);
-
   ~TAO_LF_Client_Thread_Helper ();
 
 private:
@@ -330,7 +328,6 @@ public:
   TAO_LF_Client_Leader_Thread_Helper (TAO_LF_Client_Leader_Thread_Helper &&) = delete;
   TAO_LF_Client_Leader_Thread_Helper &operator= (TAO_LF_Client_Leader_Thread_Helper &&) = delete;
   TAO_LF_Client_Leader_Thread_Helper (TAO_Leader_Follower &leader_follower);
-
   ~TAO_LF_Client_Leader_Thread_Helper ();
 
 private:

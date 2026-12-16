@@ -30,7 +30,6 @@ public:
   TAO_DynCommon (TAO_DynCommon &&) = delete;
   TAO_DynCommon &operator= (TAO_DynCommon &&) = delete;
   explicit TAO_DynCommon (CORBA::Boolean allow_truncation);
-
   ~TAO_DynCommon () override = default;
 
   // = Some functions common to all Dynamic Any types.

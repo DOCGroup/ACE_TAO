@@ -27,7 +27,6 @@ class TAO_RTEC_COSEC_Export CosEC_ServantBase :
 {
  public:
   CosEC_ServantBase ();
-
   ~CosEC_ServantBase () override = default;
   CosEC_ServantBase (CosEC_ServantBase const &) = delete;
   CosEC_ServantBase (CosEC_ServantBase &&) = delete;

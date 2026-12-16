@@ -39,7 +39,6 @@ public:
   TAO_DynUnion_i (TAO_DynUnion_i &&) = delete;
   TAO_DynUnion_i &operator= (TAO_DynUnion_i &&) = delete;
   explicit TAO_DynUnion_i (CORBA::Boolean allow_truncation=true);
-
   ~TAO_DynUnion_i () override = default;
 
   /// Constructor taking an Any argument.

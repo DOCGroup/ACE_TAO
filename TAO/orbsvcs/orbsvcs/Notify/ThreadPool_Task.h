@@ -41,7 +41,6 @@ class TAO_Notify_Serv_Export TAO_Notify_ThreadPool_Task
 
 public:
   TAO_Notify_ThreadPool_Task ();
-
   ~TAO_Notify_ThreadPool_Task () override;
   TAO_Notify_ThreadPool_Task (TAO_Notify_ThreadPool_Task const &) = delete;
   TAO_Notify_ThreadPool_Task (TAO_Notify_ThreadPool_Task &&) = delete;

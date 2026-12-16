@@ -40,7 +40,6 @@ public:
   TAO_SHMIOP_Acceptor (TAO_SHMIOP_Acceptor &&) = delete;
   TAO_SHMIOP_Acceptor &operator= (TAO_SHMIOP_Acceptor &&) = delete;
   TAO_SHMIOP_Acceptor ();
-
   ~TAO_SHMIOP_Acceptor ();
 
   using TAO_SHMIOP_BASE_ACCEPTOR = TAO_Strategy_Acceptor<TAO_SHMIOP_Connection_Handler, ACE_MEM_ACCEPTOR>;

@@ -28,7 +28,6 @@ public:
   {
   public:
     Descriptor (PortableServer::POA_ptr poa);
-
     ~Descriptor ();
     Descriptor (Descriptor const &) = delete;
     Descriptor &operator= (Descriptor const &) = delete;
@@ -69,7 +68,6 @@ public:
     /// registers it with the POA as the Default Servant
     System (CORBA::ORB_ptr orb,
             PortableServer::POA_ptr poa);
-
     ~System ();
     System (System const &) = delete;
     System &operator= (System const &) = delete;

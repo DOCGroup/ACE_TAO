@@ -9,7 +9,6 @@ class CSD_TP_Foo_C_Export Foo_C_Statistics
   public:
     Foo_C_Statistics(unsigned num_remote_clients,
                      unsigned num_collocated_clients);
-
     virtual ~Foo_C_Statistics();
     Foo_C_Statistics (Foo_C_Statistics const &) = delete;
     Foo_C_Statistics (Foo_C_Statistics &&) = delete;

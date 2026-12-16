@@ -41,7 +41,6 @@ class TAO_Notify_Serv_Export TAO_Notify_CosEC_ProxyPushSupplier
   friend class TAO_Notify_Builder;
 public:
   TAO_Notify_CosEC_ProxyPushSupplier ();
-
   ~TAO_Notify_CosEC_ProxyPushSupplier () override;
   TAO_Notify_CosEC_ProxyPushSupplier (TAO_Notify_CosEC_ProxyPushSupplier const &) = delete;
   TAO_Notify_CosEC_ProxyPushSupplier (TAO_Notify_CosEC_ProxyPushSupplier &&) = delete;

@@ -43,7 +43,6 @@ public:
   TAO_UTF8_Latin1_Translator (TAO_UTF8_Latin1_Translator &&) = delete;
   TAO_UTF8_Latin1_Translator &operator= (TAO_UTF8_Latin1_Translator &&) = delete;
   TAO_UTF8_Latin1_Translator () = default;
-
   ~TAO_UTF8_Latin1_Translator () override = default;
 
   /// @see ACE_Char_Codeset_Translator

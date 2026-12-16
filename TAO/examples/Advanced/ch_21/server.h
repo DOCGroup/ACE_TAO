@@ -102,7 +102,6 @@ public:
 
     Controller_impl(PortableServer::POA_ptr poa,
                     char const *            asset_file);
-
     ~Controller_impl() override;
     Controller_impl (Controller_impl&&) = delete;
     Controller_impl& operator= (Controller_impl&&) = delete;

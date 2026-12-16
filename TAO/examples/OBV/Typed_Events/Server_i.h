@@ -13,7 +13,6 @@ class Checkpoint_i : public POA_Checkpoint
 {
 public:
   Checkpoint_i ();
-
   ~Checkpoint_i () override;
   Checkpoint_i (Checkpoint_i const&) = delete;
   Checkpoint_i (Checkpoint_i&&) = delete;

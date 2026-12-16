@@ -23,7 +23,6 @@ class Service : public ACE_NT_Service
 {
 public:
   Service ();
-
   ~Service () override;
   Service (Service const &) = delete;
   Service (Service &&) = delete;

@@ -45,7 +45,6 @@ class DII_Cubit_Client
 {
 public:
   DII_Cubit_Client ();
-
   ~DII_Cubit_Client ();
   DII_Cubit_Client (DII_Cubit_Client const &) = delete;
   DII_Cubit_Client (DII_Cubit_Client &&) = delete;

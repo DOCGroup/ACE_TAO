@@ -35,7 +35,6 @@ public:
   Options &operator= (Options const &) = delete;
   Options &operator= (Options &&) = delete;
   Options ();
-
   ~Options();
 
 /// Parse the command-line arguments and initialize the options.

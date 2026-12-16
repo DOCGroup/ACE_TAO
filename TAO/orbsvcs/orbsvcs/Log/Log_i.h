@@ -49,7 +49,6 @@ public:
              DsLogAdmin::LogMgr_ptr factory,
              DsLogAdmin::LogId id,
              TAO_LogNotification *log_notifier);
-
   ~TAO_Log_i () override;
 
   /// Initlialize the Log.

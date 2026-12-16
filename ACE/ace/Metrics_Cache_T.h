@@ -64,7 +64,6 @@ public:
                          u_int id = 0,
                          char const *name = nullptr,
                          u_long size = METRICS_DEFAULT_TIMEPROBE_TABLE_SIZE);
-
   virtual ~ACE_Metrics_Timeprobe ();
 
   /// Returns true if a timeprobe event matches the passed id.
@@ -116,7 +115,6 @@ public:
                      u_long number_of_probes
                        = METRICS_DEFAULT_TIMEPROBE_COUNT,
                      ALLOCATOR * allocatorPtr = (ALLOCATOR*)ALLOCATOR::instance());
-
   ~ACE_Metrics_Cache () = default;
   ACE_Metrics_Cache (ACE_Metrics_Cache &&) = delete;
   ACE_Metrics_Cache &operator= (ACE_Metrics_Cache &&) = delete;

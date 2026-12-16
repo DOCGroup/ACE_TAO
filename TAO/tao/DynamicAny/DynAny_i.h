@@ -39,7 +39,6 @@ public:
   TAO_DynAny_i (TAO_DynAny_i &&) = delete;
   TAO_DynAny_i &operator= (TAO_DynAny_i &&) = delete;
   explicit TAO_DynAny_i (CORBA::Boolean allow_truncation=true);
-
   ~TAO_DynAny_i () override;
 
   /// Initialize using just a TypeCode

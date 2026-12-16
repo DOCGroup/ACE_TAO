@@ -42,7 +42,6 @@ public:
 
   TAO_UIOP_Endpoint (ACE_UNIX_Addr const &addr,
                      CORBA::Short priority = TAO_INVALID_PRIORITY);
-
   ~TAO_UIOP_Endpoint () override = default;
 
   // See Endpoint.h for the base interface.

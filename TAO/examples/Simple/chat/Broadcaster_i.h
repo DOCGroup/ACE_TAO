@@ -28,7 +28,6 @@ class Broadcaster_i : public POA_Broadcaster
 {
 public:
   Broadcaster_i () = default;
-
   ~Broadcaster_i () override = default;
   Broadcaster_i (Broadcaster_i const &) = delete;
   Broadcaster_i &operator= (Broadcaster_i const &) = delete;

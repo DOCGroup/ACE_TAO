@@ -15,7 +15,6 @@ public:
   AST_Publishes &operator= (AST_Publishes &&) = delete;
   AST_Publishes (UTL_ScopedName *n,
                  AST_Type *publishes_type);
-
   ~AST_Publishes () override;
 
   // Data Accessor.

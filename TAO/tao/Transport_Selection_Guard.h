@@ -62,7 +62,6 @@ namespace TAO
   public:
     /// Ctor
     Transport_Selection_Guard (TAO_Transport* t);
-
     ~Transport_Selection_Guard ();
 
     /// getter

@@ -15,7 +15,6 @@ public:
   AST_Emits &operator= (AST_Emits &&) = delete;
   AST_Emits (UTL_ScopedName *n,
              AST_Type *emits_type);
-
   ~AST_Emits () override;
 
   // Data Accessor.

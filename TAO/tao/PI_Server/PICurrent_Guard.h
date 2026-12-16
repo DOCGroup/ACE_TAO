@@ -63,7 +63,6 @@ namespace TAO
      */
     PICurrent_Guard (TAO_ServerRequest &server_request,
                      bool tsc_to_rsc);
-
     /**
      * The destructor copies (a logical copy whenever possible) data
      * held in a given PICurrent when transitioning from one PICurrent

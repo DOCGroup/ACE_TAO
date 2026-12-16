@@ -94,7 +94,6 @@ public:
   ACE_Cache_Map_Manager (CACHING_STRATEGY &caching_strategy,
                          size_t size = ACE_DEFAULT_MAP_SIZE,
                          ACE_Allocator *alloc = nullptr);
-
   /// Close down a @c Cache_Map_Manager and release dynamically allocated
   /// resources.
   virtual ~ACE_Cache_Map_Manager ();
@@ -254,7 +253,6 @@ public:
   ACE_Cache_Map_Iterator (IMPLEMENTATION const &iterator_impl);
 
   ACE_Cache_Map_Iterator (ACE_Cache_Map_Iterator<KEY, VALUE, IMPLEMENTATION, CACHING_STRATEGY, ATTRIBUTES> const &rhs);
-
   virtual ~ACE_Cache_Map_Iterator () = default;
   /// @}
 
@@ -333,7 +331,6 @@ public:
   ACE_Cache_Map_Reverse_Iterator (REVERSE_IMPLEMENTATION const &iterator_impl);
 
   ACE_Cache_Map_Reverse_Iterator (ACE_Cache_Map_Reverse_Iterator<KEY, VALUE, REVERSE_IMPLEMENTATION, CACHING_STRATEGY, ATTRIBUTES> const &rhs);
-
   ~ACE_Cache_Map_Reverse_Iterator () = default;
   /// @}
 

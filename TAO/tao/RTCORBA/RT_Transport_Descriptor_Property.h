@@ -35,7 +35,6 @@ public:
   TAO_RT_Transport_Descriptor_Property & operator= (TAO_RT_Transport_Descriptor_Property const &) = delete;
   TAO_RT_Transport_Descriptor_Property & operator= (TAO_RT_Transport_Descriptor_Property &&) = delete;
   TAO_RT_Transport_Descriptor_Property () = default;
-
   virtual ~TAO_RT_Transport_Descriptor_Property ();
 
   virtual TAO_RT_Transport_Descriptor_Property *duplicate () = 0;
@@ -62,7 +61,6 @@ class TAO_RTCORBA_Export TAO_RT_Transport_Descriptor_Private_Connection_Property
 public:
   TAO_RT_Transport_Descriptor_Private_Connection_Property () = default;
   explicit TAO_RT_Transport_Descriptor_Private_Connection_Property (long object_id);
-
   ~TAO_RT_Transport_Descriptor_Private_Connection_Property () override;
 
   /// Init
@@ -95,7 +93,6 @@ public:
   TAO_RT_Transport_Descriptor_Banded_Connection_Property () = default;
   TAO_RT_Transport_Descriptor_Banded_Connection_Property (CORBA::Short low_priority,
                                                           CORBA::Short high_priority);
-
   ~TAO_RT_Transport_Descriptor_Banded_Connection_Property () override;
 
   /// Init

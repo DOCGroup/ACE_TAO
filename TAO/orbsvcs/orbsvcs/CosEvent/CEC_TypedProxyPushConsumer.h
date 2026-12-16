@@ -39,7 +39,6 @@ public:
   TAO_CEC_TypedProxyPushConsumer (
       TAO_CEC_TypedEventChannel* typed_event_channel,
       ACE_Time_Value const &timeout);
-
   ~TAO_CEC_TypedProxyPushConsumer () override;
 
   /// Activate in the POA
@@ -153,9 +152,7 @@ public:
       CORBA::ULong &refcount,
       TAO_CEC_TypedEventChannel *ec,
       TAO_CEC_TypedProxyPushConsumer *proxy);
-
   ~TAO_CEC_TypedProxyPushConsumer_Guard ();
-
   TAO_CEC_TypedProxyPushConsumer_Guard (TAO_CEC_TypedProxyPushConsumer_Guard const &) = delete;
   TAO_CEC_TypedProxyPushConsumer_Guard (TAO_CEC_TypedProxyPushConsumer_Guard &&) = delete;
   TAO_CEC_TypedProxyPushConsumer_Guard &operator= (

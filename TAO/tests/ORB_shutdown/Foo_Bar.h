@@ -10,7 +10,6 @@ class Foo_Bar
 {
 public:
   Foo_Bar (CORBA::ORB_ptr orb);
-
   /// Dtor
   ~Foo_Bar () override;
   Foo_Bar (Foo_Bar const &) = delete;
