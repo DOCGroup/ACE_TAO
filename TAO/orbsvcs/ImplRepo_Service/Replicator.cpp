@@ -178,24 +178,24 @@ Replicator::handle_exception (ACE_HANDLE )
     }
   try
     {
-      CORBA::Long len = this->to_send_.length ();
+      CORBA::ULong const len = this->to_send_.length ();
       ImplementationRepository::UpdateInfoSeq payload (len);
       payload.length (len);
-      CORBA::Long p = 0;
-      for (CORBA::Long l {}; l < len; ++l)
+      CORBA::ULong payload_length {};
+      for (CORBA::ULong i {}; i < len; ++i)
         {
-          if (this->to_send_[l].action._d () != ImplementationRepository::access ||
-              this->to_send_[l].action.state () != ImplementationRepository::AAM_UPDATE_FAILED)
+          if (this->to_send_[i].action._d () != ImplementationRepository::access ||
+              this->to_send_[i].action.state () != ImplementationRepository::AAM_UPDATE_FAILED)
             {
-              payload[p++] = this->to_send_[l];
-              if (this->to_send_[l].action._d () == ImplementationRepository::access)
+              payload[payload_length++] = this->to_send_[i];
+              if (this->to_send_[i].action._d () == ImplementationRepository::access)
                 {
-                  ACE_CString sid = this->to_send_[l].name.in();
-                  this->prev_update_.bind (sid, this->to_send_[l].action.state ());
+                  ACE_CString sid = this->to_send_[i].name.in();
+                  this->prev_update_.bind (sid, this->to_send_[i].action.state ());
                 }
             }
         }
-      payload.length (p);
+      payload.length (payload_length);
       this->to_send_.length (0);
       CORBA::ULongLong seq = ++this->seq_num_;
       mon.release ();
@@ -223,9 +223,9 @@ Replicator::send_access_state (char const *name, ImplementationRepository::AAM_S
   ACE_CString sid = name;
   bool prev = this->prev_update_.find (sid, p) == 0 && p == state;
 
-  CORBA::Long len = this->to_send_.length ();
+  CORBA::ULong const len = this->to_send_.length ();
   bool found = false;
-  for (CORBA::Long i {}; !found && i < len; ++i)
+  for (CORBA::ULong i {}; !found && i < len; ++i)
     {
       if (this->to_send_[i].action._d () == ImplementationRepository::access &&
           std::strcmp (this->to_send_[i].name, name) == 0)
@@ -237,7 +237,7 @@ Replicator::send_access_state (char const *name, ImplementationRepository::AAM_S
     }
   if (!found && !prev)
     {
-      this->to_send_.length (len+1);
+      this->to_send_.length (len + 1);
       this->to_send_[len].name = CORBA::string_dup (name);
       this->to_send_[len].action.state (state);
     }
@@ -257,9 +257,9 @@ Replicator::send_entity (ImplementationRepository::UpdateInfo &info)
       return;
     }
   ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
-  CORBA::Long len = this->to_send_.length ();
+  CORBA::ULong const len = this->to_send_.length ();
   bool found = false;
-  for (CORBA::Long i {}; !found && i < len; ++i)
+  for (CORBA::ULong i {}; !found && i < len; ++i)
     {
       if (std::strcmp (this->to_send_[i].name, info.name) == 0)
         {
@@ -313,7 +313,7 @@ Replicator::send_entity (ImplementationRepository::UpdateInfo &info)
     }
   if (!found)
     {
-      this->to_send_.length (len+1);
+      this->to_send_.length (len + 1);
       this->to_send_[len] = info;
     }
   if (this->notified_)

@@ -1092,12 +1092,12 @@ Shared_Backing_Store::updates_available
 (const ImplementationRepository::UpdateInfoSeq& info, bool seq_gap)
 {
   //  ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->sync_lock_);
-  CORBA::Long len = this->updates_.length ();
+  CORBA::ULong len = this->updates_.length ();
   this->updates_.length (len + info.length () + (seq_gap ? 1 : 0));
   if (seq_gap)
     {
       bool found = false;
-      for (CORBA::Long i {}; !found && i < len; ++i)
+      for (CORBA::ULong i {}; !found && i < len; ++i)
         {
           if (this->updates_[i].action._d () == ImplementationRepository::repo_update)
             {
