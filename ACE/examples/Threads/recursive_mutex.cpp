@@ -73,14 +73,14 @@ recursive_worker (size_t nesting_level,
     }
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 worker (void *arg)
 {
   ACE_Recursive_Thread_Mutex *rm
     = (ACE_Recursive_Thread_Mutex *) arg;
 
   recursive_worker (0, rm);
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int

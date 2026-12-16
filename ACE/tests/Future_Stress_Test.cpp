@@ -30,16 +30,16 @@ struct Worker_Config
   ACE_Future<int> result;
 };
 
-void* worker (void* args)
+ACE_THR_FUNC_RETURN worker (void* args)
 {
   Worker_Config* config = static_cast<Worker_Config*>(args);
   int r = config->a + config->b * config->c;
   config->result.set(r);
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
-void* runner (void* args)
+ACE_THR_FUNC_RETURN runner (void* args)
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) runner start\n")));
 
@@ -86,7 +86,7 @@ void* runner (void* args)
   } while( *duration != ACE_Time_Value::zero );
    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) runner done\n"), runNum));
 
-   return nullptr;
+   return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int

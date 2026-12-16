@@ -60,7 +60,7 @@ Handler::handle_exception (ACE_HANDLE handle)
 
 // Execute the client tests.
 
-static void *
+static ACE_THR_FUNC_RETURN
 client (void *arg)
 {
   // Number of client (user) threads
@@ -80,7 +80,7 @@ client (void *arg)
   if (--thread_counter == 0)
     ACE_Reactor::instance()->end_reactor_event_loop ();
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // Sets up the correct reactor (based on platform and options)

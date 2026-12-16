@@ -88,7 +88,7 @@ My_Accept_Handler::port ()
 long max_connected_port = 0;
 
 #if defined (ACE_HAS_IPV6)
-static void *
+static ACE_THR_FUNC_RETURN
 client (void *arg)
 {
   ACE_INET_Addr *remote_addr = reinterpret_cast<ACE_INET_Addr *> (arg);
@@ -114,7 +114,7 @@ client (void *arg)
                   ACE_TEXT ("(%P|%t) %p\n"),
                   ACE_TEXT ("connection failed")));
 
-      return nullptr;
+      return ACE_THR_FUNC_RETURN_NULL;
     }
 
   // if connect succesful, what is the max port number we connected
@@ -126,7 +126,7 @@ client (void *arg)
 
   cli_stream.close ();
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 #endif /*ACE_HAS_IPV6*/
 

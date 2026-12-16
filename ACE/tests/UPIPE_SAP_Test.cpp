@@ -25,7 +25,7 @@ static ACE_UPIPE_Addr addr (ACE_TEXT ("pattern"));
 
 // connector thread.
 
-static void *
+static ACE_THR_FUNC_RETURN
 connector (void *)
 {
   ACE_UPIPE_Stream c_stream;
@@ -40,7 +40,7 @@ connector (void *)
 
   ACE_Message_Block *mb {};
 
-  ACE_NEW_RETURN (mb, ACE_Message_Block (sizeof ("hello thanks") * sizeof (char)), 0);
+  ACE_NEW_RETURN (mb, ACE_Message_Block (sizeof ("hello thanks") * sizeof (char)), ACE_THR_FUNC_RETURN_NULL);
 
   mb->copy ("hello");
 
@@ -82,10 +82,10 @@ connector (void *)
 
   c_stream.close ();
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) exiting thread\n")));
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 acceptor (void *args)
 {
   ACE_UPIPE_Acceptor *acceptor = (ACE_UPIPE_Acceptor *) args;
@@ -124,7 +124,7 @@ acceptor (void *args)
 
   s_stream.close ();
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) exiting thread\n")));
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 #endif /* ACE_HAS_THREADS && (ACE_HAS_STREAM_PIPES || ACE_HAS_WIN32_NAMED_PIPES) */
 

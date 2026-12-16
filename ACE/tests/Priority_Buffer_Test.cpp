@@ -85,7 +85,7 @@ consumer (void *args)
 // there is no more data to read.  The consumer uses this as a flag to
 // know when to exit.
 
-static void *
+static ACE_THR_FUNC_RETURN
 producer (void *args)
 {
   ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue =
@@ -101,7 +101,7 @@ producer (void *args)
 
       ACE_NEW_RETURN (mb,
                       ACE_Message_Block (1),
-                      nullptr);
+                      ACE_THR_FUNC_RETURN_NULL);
       *mb->wr_ptr () = *c;
 
       // Set the priority.
@@ -119,7 +119,7 @@ producer (void *args)
   // Now send a 0-sized shutdown message to the other thread
   ACE_NEW_RETURN (mb,
                   ACE_Message_Block ((size_t) 0),
-                  nullptr);
+                  ACE_THR_FUNC_RETURN_NULL);
 
   if (msg_queue->enqueue_tail (mb) == -1)
     ACE_ERROR ((LM_ERROR,
@@ -132,7 +132,7 @@ producer (void *args)
   // the size of the lines!).
   consumer (msg_queue);
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 #endif /* ACE_HAS_THREADS */

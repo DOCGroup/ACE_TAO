@@ -314,7 +314,7 @@ test_timed_wait (int nesting_level,
     }
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 recursion_worker (void *arg)
 {
   ACE_TEST_MUTEX *rm =
@@ -323,10 +323,10 @@ recursion_worker (void *arg)
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%P|%t) Starting test of recursion depth\n")));
   test_recursion_depth (0, rm);
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 timed_worker (void *arg)
 {
   ACE_TEST_MUTEX *rm =
@@ -335,7 +335,7 @@ timed_worker (void *arg)
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%P|%t) Starting test of timed wait\n")));
   test_timed_wait (0, rm);
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 #endif /* ACE_HAS_THREADS */

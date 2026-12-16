@@ -78,7 +78,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 // Iterate <n_iterations> each time checking that nobody modifies the
 // data while we have a read lock.
 
-static void *
+static ACE_THR_FUNC_RETURN
 reader (void *)
 {
   ACE_DEBUG ((LM_DEBUG, "(%t) reader starting\n"));
@@ -86,7 +86,7 @@ reader (void *)
   for (int iterations = 1;
        iterations <= n_iterations; iterations++)
     {
-      ACE_READ_GUARD_RETURN (ACE_RW_Mutex, g, rw_mutex, nullptr);
+      ACE_READ_GUARD_RETURN (ACE_RW_Mutex, g, rw_mutex, ACE_THR_FUNC_RETURN_NULL);
 
       ++current_readers;
 
@@ -109,13 +109,13 @@ reader (void *)
 
       ACE_Thread::yield ();
     }
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // Iterate <n_iterations> each time modifying the global data
 // and checking that nobody steps on it while we can write it.
 
-static void *
+static ACE_THR_FUNC_RETURN
 writer (void *)
 {
   ACE_DEBUG ((LM_DEBUG, "(%t) writer starting\n"));
@@ -124,7 +124,7 @@ writer (void *)
        iterations <= n_iterations;
        iterations++)
     {
-      ACE_WRITE_GUARD_RETURN (ACE_RW_Mutex, g, rw_mutex, nullptr);
+      ACE_WRITE_GUARD_RETURN (ACE_RW_Mutex, g, rw_mutex, ACE_THR_FUNC_RETURN_NULL);
 
       ++current_writers;
 
@@ -150,7 +150,7 @@ writer (void *)
 
       ACE_Thread::yield ();
     }
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // Spawn off threads.
