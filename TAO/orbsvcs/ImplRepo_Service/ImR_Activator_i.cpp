@@ -565,7 +565,7 @@ ImR_Activator_i::start_server(char const *name,
   if (debug_ > 0)
     {
       ORBSVCS_DEBUG((LM_DEBUG,
-                     "(%P|%t) ImR Activator: command line len <%d> <%C> directory <%C>\n",
+                     "(%P|%t) ImR Activator: command line len <%B> <%C> directory <%C>\n",
                      cmdline_buf_len, cmdline, dir)  );
     }
 
@@ -677,13 +677,11 @@ ImR_Activator_i::handle_exit_i (pid_t pid)
   // any of our launched processes die. We notify the locator
   // when this happens.
   ACE_CString name;
-  if (this->process_map_.find (pid, name) == 0)
+  this->process_map_.unbind (pid, name);
+  std::string const server_name (name.c_str ());
+  if (this->running_server_list_.erase (server_name) == 0)
     {
-      this->process_map_.unbind (pid);
-    }
-  if (this->running_server_list_.erase (name.c_str ()) == 0)
-    {
-      this->dying_server_list_.erase (name.c_str ());
+      this->dying_server_list_.erase (server_name);
     }
 
   if (this->notify_imr_ && !CORBA::is_nil (this->locator_.in ()))
