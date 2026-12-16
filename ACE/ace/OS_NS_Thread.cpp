@@ -2673,9 +2673,9 @@ namespace {
 
     if (init_condition)
       {
-        const int result = attributes ?
+        int const result = attributes ?
           ACE_OS::cond_init (&evtdata->condition_, *attributes, name, arg) :
-          ACE_OS::cond_init (&evtdata->condition_, (short) type, name, arg);
+          ACE_OS::cond_init (&evtdata->condition_, static_cast<short> (type), name, arg);
 
         if (result != 0)
           {
@@ -3312,7 +3312,7 @@ ACE_OS::rwlock_init (ACE_rwlock_t *rw,
   RWLockCleaner cleanup (attributes, rw);
 
   if (ACE_OS::mutex_init (&rw->lock_, type, UniqueName (type, &rw->lock_),
-                          (ACE_mutexattr_t *) arg) != 0)
+                          static_cast<ACE_mutexattr_t *> (arg)) != 0)
     {
       return -1;
     }

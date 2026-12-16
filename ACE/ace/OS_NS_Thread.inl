@@ -751,10 +751,7 @@ ACE_OS::recursive_mutex_init (ACE_recursive_thread_mutex_t *m,
     {
       return -1;
     }
-  else if (ACE_OS::cond_init (&m->lock_available_,
-                              (short) USYNC_THREAD,
-                              name,
-                              0) == -1)
+  else if (ACE_OS::cond_init (&m->lock_available_, static_cast<short> (USYNC_THREAD), name) == -1)
     {
       return -1;
     }
