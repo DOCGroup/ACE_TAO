@@ -9,6 +9,8 @@
 #include "ace/Task.h"
 #include "ace/OS_NS_time.h"
 
+#include <atomic>
+
 int nthreads = 5;
 int niterations = 100;
 
@@ -56,6 +58,8 @@ public:
   /// The thread entry point.
   int svc () override;
 
+  bool failed () const { return this->failed_.load (); }
+
   Manipulation (Manipulation const&) = delete;
   Manipulation (Manipulation&&) = delete;
   Manipulation& operator= (Manipulation const&) = delete;
@@ -76,6 +80,7 @@ private:
 
   /// The number of iterations on this thread
   int niterations_;
+  std::atomic<bool> failed_ {};
 };
 
 int
@@ -113,19 +118,18 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                            "Cannot activate manipulation threads\n"),
                           1);
 
-      manipulation.thr_mgr ()->wait ();
+      int const wait_result = manipulation.wait ();
 
       ACE_DEBUG ((LM_DEBUG, "threads finished\n"));
 
       orb->destroy ();
+      return wait_result == 0 && !manipulation.failed () ? 0 : 1;
     }
   catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;
     }
-
-  return 0;
 }
 
 // ****************************************************************
@@ -145,132 +149,125 @@ Manipulation::perform_iteration (unsigned int *seed,
                                  CORBA::PolicyManager_ptr policy_manager,
                                  CORBA::PolicyCurrent_ptr policy_current)
 {
-  try
+  int const r = ACE_OS::rand_r (seed);
+
+  int const ADD_OBJECT_POLICY  = 0;
+  int const ADD_CURRENT_POLICY = 1;
+  int const ADD_MANAGER_POLICY = 2;
+
+  int const SET_OBJECT_POLICY  = 3;
+  int const SET_CURRENT_POLICY = 4;
+  int const SET_MANAGER_POLICY = 5;
+
+  int const SAVE_CURRENT_POLICIES    = 6;
+  int const RESTORE_CURRENT_POLICIES = 7;
+  int const SAVE_MANAGER_POLICIES    = 8;
+  // const int RESTORE_MANAGER_POLICIES = 9;
+  int const LAST_OPERATION   = 10;
+  int const operation = r % LAST_OPERATION;
+
+  if (operation == ADD_OBJECT_POLICY
+      || operation == ADD_CURRENT_POLICY
+      || operation == ADD_MANAGER_POLICY
+      || operation == SET_OBJECT_POLICY
+      || operation == SET_CURRENT_POLICY
+      || operation == SET_MANAGER_POLICY)
     {
-      const int r = ACE_OS::rand_r (seed);
+      CORBA::Policy_var policy;
 
-      int const ADD_OBJECT_POLICY  = 0;
-      int const ADD_CURRENT_POLICY = 1;
-      int const ADD_MANAGER_POLICY = 2;
+      CORBA::Any any;
+      CORBA::ULong policy_type = 0;
 
-      int const SET_OBJECT_POLICY  = 3;
-      int const SET_CURRENT_POLICY = 4;
-      int const SET_MANAGER_POLICY = 5;
+      int const type = ACE_OS::rand_r (seed) % 3;
+      if (type == 0)
+        {
+          TimeBase::TimeT value = 0;
+          any <<= value;
 
-      int const SAVE_CURRENT_POLICIES    = 6;
-      int const RESTORE_CURRENT_POLICIES = 7;
-      int const SAVE_MANAGER_POLICIES    = 8;
-      // const int RESTORE_MANAGER_POLICIES = 9;
-      int const LAST_OPERATION   = 10;
-      int const operation = r % LAST_OPERATION;
+          policy_type =
+            Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE;
+        }
+      else if (type == 1)
+        {
+          TAO::BufferingConstraint value {};
+          any <<= value;
 
+          policy_type =
+            TAO::BUFFERING_CONSTRAINT_POLICY_TYPE;
+        }
+      else // type == 2 (or something else)
+        {
+          Messaging::SyncScope value = 0;
+          any <<= value;
+
+          policy_type =
+            Messaging::SYNC_SCOPE_POLICY_TYPE;
+        }
+
+      policy = this->orb_->create_policy (policy_type,
+                                          any);
+
+      CORBA::SetOverrideType override_type = CORBA::SET_OVERRIDE;
       if (operation == ADD_OBJECT_POLICY
           || operation == ADD_CURRENT_POLICY
-          || operation == ADD_MANAGER_POLICY
-          || operation ==  SET_OBJECT_POLICY
-          || operation ==  SET_CURRENT_POLICY
-          || operation ==  SET_MANAGER_POLICY)
+          || operation == ADD_MANAGER_POLICY)
         {
-          CORBA::Policy_var policy;
-
-          CORBA::Any any;
-          CORBA::ULong policy_type = 0;
-
-          const int type = ACE_OS::rand_r (seed) % 3;
-          if (type == 0)
-            {
-              TimeBase::TimeT value = 0;
-              any <<= value;
-
-              policy_type =
-                Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE;
-            }
-          else if (type == 1)
-            {
-              TAO::BufferingConstraint value;
-              any <<= value;
-
-              policy_type =
-                TAO::BUFFERING_CONSTRAINT_POLICY_TYPE;
-            }
-          else // type == 2 (or something else)
-            {
-              Messaging::SyncScope value = 0;
-              any <<= value;
-
-              policy_type =
-                Messaging::SYNC_SCOPE_POLICY_TYPE;
-            }
-
-          policy = this->orb_->create_policy (policy_type,
-                                              any);
-
-          CORBA::SetOverrideType override_type = CORBA::SET_OVERRIDE;
-          if (operation == ADD_OBJECT_POLICY
-              || operation == ADD_CURRENT_POLICY
-              || operation == ADD_MANAGER_POLICY)
-            {
-              override_type = CORBA::ADD_OVERRIDE;
-            }
-
-          CORBA::PolicyList policy_list (1);
-          policy_list.length (1);
-          policy_list[0] = CORBA::Policy::_duplicate (policy.in ());
-
-          if (operation == ADD_OBJECT_POLICY
-              || operation == SET_OBJECT_POLICY)
-            {
-              CORBA::Object_var tmp =
-                this->test_->_set_policy_overrides (policy_list,
-                                                    override_type);
-            }
-          else if (operation == ADD_CURRENT_POLICY
-                   || operation == SET_CURRENT_POLICY)
-            {
-              policy_current->set_policy_overrides (policy_list,
-                                                    override_type);
-            }
-          else
-            {
-              // operation == ADD_CURRENT_POLICY
-              // || operation == SET_CURRENT_POLICY)
-              policy_manager->set_policy_overrides (policy_list,
-                                                    override_type);
-            }
-          policy_list[0]->destroy ();
+          override_type = CORBA::ADD_OVERRIDE;
         }
-      else if (operation == SAVE_CURRENT_POLICIES)
+
+      CORBA::PolicyList policy_list (1);
+      policy_list.length (1);
+      policy_list[0] = CORBA::Policy::_duplicate (policy.in ());
+
+      if (operation == ADD_OBJECT_POLICY
+          || operation == SET_OBJECT_POLICY)
         {
-          CORBA::PolicyTypeSeq types;
-          policies =
-            policy_current->get_policy_overrides (types);
+          CORBA::Object_var tmp =
+            this->test_->_set_policy_overrides (policy_list,
+                                                override_type);
         }
-      else if (operation == SAVE_MANAGER_POLICIES)
+      else if (operation == ADD_CURRENT_POLICY
+               || operation == SET_CURRENT_POLICY)
         {
-          CORBA::PolicyTypeSeq types;
-          policies =
-            policy_manager->get_policy_overrides (types);
+          policy_current->set_policy_overrides (policy_list,
+                                                override_type);
         }
-      else if (operation == RESTORE_CURRENT_POLICIES)
+      else
         {
-          if (policies.ptr () != nullptr)
-            {
-              policy_current->set_policy_overrides (policies.in (),
-                                                    CORBA::SET_OVERRIDE);
-            }
+          // operation == ADD_CURRENT_POLICY
+          // || operation == SET_CURRENT_POLICY)
+          policy_manager->set_policy_overrides (policy_list,
+                                                override_type);
         }
-      else // operation == RESTORE_MANAGER_POLICIES)
+      policy_list[0]->destroy ();
+    }
+  else if (operation == SAVE_CURRENT_POLICIES)
+    {
+      CORBA::PolicyTypeSeq types;
+      policies =
+        policy_current->get_policy_overrides (types);
+    }
+  else if (operation == SAVE_MANAGER_POLICIES)
+    {
+      CORBA::PolicyTypeSeq types;
+      policies =
+        policy_manager->get_policy_overrides (types);
+    }
+  else if (operation == RESTORE_CURRENT_POLICIES)
+    {
+      if (policies.ptr () != nullptr)
         {
-          if (policies.ptr () != nullptr)
-            {
-              policy_manager->set_policy_overrides (policies.in (),
-                                                    CORBA::SET_OVERRIDE);
-            }
+          policy_current->set_policy_overrides (policies.in (),
+                                                CORBA::SET_OVERRIDE);
         }
     }
-  catch (CORBA::Exception const&)
+  else // operation == RESTORE_MANAGER_POLICIES)
     {
-      // Ignore all exceptions
+      if (policies.ptr () != nullptr)
+        {
+          policy_manager->set_policy_overrides (policies.in (),
+                                                CORBA::SET_OVERRIDE);
+        }
     }
 }
 
@@ -293,9 +290,9 @@ Manipulation::svc ()
       CORBA::PolicyCurrent_var policy_current =
         CORBA::PolicyCurrent::_narrow (object.in ());
 
-      for (int i = 0; i != this->niterations_; ++i)
+      CORBA::PolicyList_var policies;
+      for (int i = 0; i < this->niterations_; ++i)
         {
-          CORBA::PolicyList_var policies;
           this->perform_iteration (&seed,
                                    policies,
                                    policy_manager.in (),
@@ -304,7 +301,9 @@ Manipulation::svc ()
     }
   catch (CORBA::Exception const& ex)
     {
+      this->failed_.store (true);
       ex._tao_print_exception ("Manipulation: exception raised");
+      return -1;
     }
   return 0;
 }
