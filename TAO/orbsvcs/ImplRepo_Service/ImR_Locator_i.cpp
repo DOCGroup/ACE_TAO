@@ -284,27 +284,26 @@ ImR_Locator_i::shutdown
   if (activators != 0 && this->repository_->activators ().current_size () > 0)
     {
       std::vector<ImplementationRepository::Activator_var> acts;
-      Locator_Repository::AIMap::ENTRY* entry {};
-      Locator_Repository::AIMap::ITERATOR it (this->repository_->activators ());
-      for (;it.next (entry) != 0; it.advance ())
+      acts.reserve (this->repository_->activators ().current_size ());
+      for (Locator_Repository::AIMap::ENTRY const &entry : this->repository_->activators ())
         {
-          Activator_Info_Ptr info = entry->int_id_;
-          ACE_ASSERT (! info.null ());
+          Activator_Info_Ptr info = entry.int_id_;
+          ACE_ASSERT (!info.null ());
           this->connect_activator (*info);
-          if (! CORBA::is_nil (info->activator.in ()))
-          {
-            acts.push_back (info->activator);
-          }
+          if (!CORBA::is_nil (info->activator.in ()))
+            {
+              acts.push_back (info->activator);
+            }
         }
 
-      int shutdown_errs = 0;
+      int shutdown_errs {};
 
-      for (size_t i {}; i < acts.size (); ++i)
+      for (ImplementationRepository::Activator_var &act : acts)
         {
           try
             {
-              acts[i]->shutdown ();
-              acts[i] = ImplementationRepository::Activator::_nil ();
+              act->shutdown ();
+              act = ImplementationRepository::Activator::_nil ();
             }
           catch (CORBA::Exception const& ex)
             {
