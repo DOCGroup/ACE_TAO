@@ -45,6 +45,69 @@ namespace
     TAO_Cached_Policy_Type const slot_;
   };
 
+  class Destroy_Counting_Policy : public Cache_Slot_Policy
+  {
+  public:
+    Destroy_Counting_Policy (CORBA::PolicyType type, unsigned &calls)
+      : Cache_Slot_Policy (TAO_CACHED_POLICY_LIFESPAN), type_ (type), calls_ (calls) {}
+
+    CORBA::PolicyType policy_type () override
+    {
+      return this->type_;
+    }
+
+    CORBA::Policy_ptr copy () override
+    {
+      return new Destroy_Counting_Policy (this->type_, this->calls_);
+    }
+
+    void destroy () override
+    {
+      ++this->calls_;
+      if (this->type_ != Test::POLICY_TYPE)
+        {
+          throw CORBA::INTERNAL (this->type_, CORBA::COMPLETED_NO);
+        }
+    }
+
+  private:
+    CORBA::PolicyType const type_;
+    unsigned &calls_;
+  };
+
+  void check_failed_policy_cleanup ()
+  {
+    unsigned calls[3] {};
+    TAO_Policy_Set policies (TAO_POLICY_POA_SCOPE);
+    for (CORBA::ULong i {}; i < 3; ++i)
+      {
+        CORBA::Policy_var entry = new Destroy_Counting_Policy (Test::POLICY_TYPE + i, calls[i]);
+        policies.set_policy (entry.in ());
+      }
+
+    CORBA::PolicyList empty;
+    try
+      {
+        policies.set_policy_overrides (empty, CORBA::SET_OVERRIDE);
+        ACE_TEST_ASSERT (false);
+      }
+    catch (CORBA::INTERNAL const &ex)
+      {
+        ACE_TEST_ASSERT (ex.minor () == Test::POLICY_TYPE + 1);
+      }
+
+    ACE_TEST_ASSERT (policies.num_policies () == 0);
+    ACE_TEST_ASSERT (policies.get_cached_const_policy (TAO_CACHED_POLICY_LIFESPAN) == nullptr);
+    for (unsigned count : calls)
+      {
+        ACE_TEST_ASSERT (count == 1);
+      }
+    CORBA::Policy_var entry = new Destroy_Counting_Policy (Test::POLICY_TYPE, calls[0]);
+    policies.set_policy (entry.in ());
+    policies.set_policy_overrides (empty, CORBA::SET_OVERRIDE);
+    ACE_TEST_ASSERT (calls[0] == 2);
+  }
+
   void check_policy_cache_range ()
   {
     TAO_Policy_Set policies (TAO_POLICY_POA_SCOPE);
@@ -180,6 +243,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             -1);
         }
 
+      check_failed_policy_cleanup ();
       check_policy_cache_range ();
       check_policy_index (policy.in ());
       check_failed_policy_set_copy (root_poa.in ());

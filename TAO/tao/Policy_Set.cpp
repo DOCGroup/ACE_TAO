@@ -2,6 +2,7 @@
 #include "tao/SystemException.h"
 #include "tao/debug.h"
 #include "ace/CORBA_macros.h"
+#include <exception>
 
 #if !defined (__ACE_INLINE__)
 # include "tao/Policy_Set.inl"
@@ -125,18 +126,31 @@ TAO_Policy_Set::copy_from (TAO_Policy_Set const *source)
 void
 TAO_Policy_Set::cleanup_i ()
 {
-  CORBA::ULong const len = this->policy_list_.length ();
-  // Cleanup the policy list.
-  for (CORBA::ULong i {}; i < len; ++i)
+  CORBA::PolicyList policies;
+  this->policy_list_.swap (policies);
+  this->cached_policies_.fill (nullptr);
+
+  std::exception_ptr failure;
+  for (CORBA::ULong i {}; i < policies.length (); ++i)
     {
-      this->policy_list_[i]->destroy ();
-      this->policy_list_[i] = CORBA::Policy::_nil ();
+      try
+        {
+          policies[i]->destroy ();
+        }
+      catch (CORBA::Exception const &)
+        {
+          if (!failure)
+            {
+              failure = std::current_exception ();
+            }
+        }
+      policies[i] = CORBA::Policy::_nil ();
     }
 
-  this->policy_list_.length (0);
-
-  // Cleanup the cache.
-  this->cached_policies_.fill (nullptr);
+  if (failure)
+    {
+      std::rethrow_exception (failure);
+    }
 }
 
   // @@ !!! Add comments regarding Policy lifetimes, etc.
