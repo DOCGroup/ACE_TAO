@@ -1013,47 +1013,38 @@ TAO_IMR_Op_IOR::run ()
           ), -1);
       }
 
-      CORBA::String_var imr_str =
-        this->imr_->_stubobj ()->
-        profile_in_use ()->to_string ();
-
-      // Search for "corbaloc:" alone, without the protocol.  This code
-      // should be protocol neutral.
-      char const corbaloc[] = "corbaloc:";
-      char *pos = std::strstr (imr_str.inout (), corbaloc);
-
-      if (pos == 0)
-      {
-        ORBSVCS_ERROR_RETURN ((LM_ERROR, "Could not parse IMR IOR.\n"), -1);
-      }
-      else
-      {
-        pos = std::strchr (pos + sizeof (corbaloc), ':');
-        pos = std::strchr (pos + 1,
-          this->imr_->_stubobj ()->profile_in_use ()->object_key_delimiter ());
-
-        if (pos)
+      TAO_Profile const &profile = *this->imr_->_stubobj ()->profile_in_use ();
+      CORBA::String_var const imr_str = profile.to_string ();
+      constexpr std::string_view scheme = "corbaloc:";
+      if (imr_str.in () == nullptr)
         {
-          *(pos + 1) = 0;  // Crop the string
+          ORBSVCS_ERROR_RETURN ((LM_ERROR, "Could not stringify ImR profile.\n"), -1);
         }
-        else
-        {
-          ORBSVCS_ERROR_RETURN ((LM_ERROR, "Could not parse IMR IOR.\n"), -1);
-        }
-      }
-      ACE_CString ior (imr_str.in ());
 
-      // Add the key
-      char const jacorb[] = "JACORB:";
-      char const *posjacorb = std::strstr (server_name_.c_str (), jacorb);
-      if (posjacorb)
-      {
-        ior += posjacorb + sizeof(jacorb) - 1;
-      }
-      else
-      {
-        ior += this->server_name_;
-      }
+      std::string_view const address (imr_str.in ());
+      if (address.compare (0, scheme.size (), scheme) != 0)
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR, "Could not parse ImR IOR.\n"), -1);
+        }
+      size_t const protocol_end = address.find (':', scheme.size ());
+      if (protocol_end == address.npos)
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR, "Missing protocol in ImR IOR.\n"), -1);
+        }
+      size_t const delimiter = address.find (profile.object_key_delimiter (), protocol_end + 1);
+      if (delimiter == address.npos)
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR, "Missing object key delimiter in ImR IOR.\n"), -1);
+        }
+
+      std::string ior (address.substr (0, delimiter + 1));
+      std::string_view key (this->server_name_.c_str ());
+      constexpr std::string_view jacorb = "JACORB:";
+      if (key.compare (0, jacorb.size (), jacorb) == 0)
+        {
+          key.remove_prefix (jacorb.size ());
+        }
+      ior += key;
 
       ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("%C\n"), ior.c_str ()));
 
