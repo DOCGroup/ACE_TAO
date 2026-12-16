@@ -54,7 +54,6 @@ public:
 
 private:
   TAO_LF_Multi_Event (TAO_LF_Multi_Event const &) = delete;
-
   TAO_LF_Multi_Event (TAO_LF_Multi_Event &&) = delete;
   TAO_LF_Multi_Event &operator= (TAO_LF_Multi_Event &&) = delete;
   TAO_LF_Multi_Event &operator= (TAO_LF_Multi_Event const &) = delete;

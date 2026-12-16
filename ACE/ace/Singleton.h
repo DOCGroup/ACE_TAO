@@ -191,7 +191,6 @@ protected:
 
   void operator= (const ACE_TSS_Singleton<TYPE,ACE_LOCK> &) = delete;
   ACE_TSS_Singleton (const ACE_TSS_Singleton<TYPE,ACE_LOCK> &) = delete;
-
   ACE_TSS_Singleton (ACE_TSS_Singleton &&) = delete;
   ACE_TSS_Singleton &operator= (ACE_TSS_Singleton &&) = delete;
 

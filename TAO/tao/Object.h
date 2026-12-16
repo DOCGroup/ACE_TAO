@@ -328,7 +328,6 @@ namespace CORBA
 
   private:
     Object (Object const &) = delete;
-
     Object (Object &&) = delete;
     Object &operator= (Object &&) = delete;
     Object &operator = (Object const &) = delete;

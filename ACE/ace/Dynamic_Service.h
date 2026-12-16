@@ -60,7 +60,6 @@ public:
 private:
   ACE_Dynamic_Service () = delete;
   ACE_Dynamic_Service (ACE_Dynamic_Service const&) = delete;
-
   ACE_Dynamic_Service (ACE_Dynamic_Service &&) = delete;
   ACE_Dynamic_Service &operator= (ACE_Dynamic_Service &&) = delete;
   ACE_Dynamic_Service& operator= (ACE_Dynamic_Service const&) = delete;

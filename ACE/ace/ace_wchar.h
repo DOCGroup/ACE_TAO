@@ -200,7 +200,6 @@ private:
   /// Disallow these operation.
   ACE_Ascii_To_Wide () = delete;
   ACE_Ascii_To_Wide (ACE_Ascii_To_Wide &) = delete;
-
   ACE_Ascii_To_Wide (ACE_Ascii_To_Wide &&) = delete;
   ACE_Ascii_To_Wide &operator= (ACE_Ascii_To_Wide &&) = delete;
   ACE_Ascii_To_Wide operator= (ACE_Ascii_To_Wide &) = delete;

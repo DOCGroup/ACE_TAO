@@ -127,7 +127,6 @@ protected:
 private:
   // = Don't allow these operations for now.
   ACE_Locked_Free_List (const ACE_Locked_Free_List<T, ACE_LOCK> &) = delete;
-
   ACE_Locked_Free_List (ACE_Locked_Free_List &&) = delete;
   ACE_Locked_Free_List &operator= (ACE_Locked_Free_List &&) = delete;
   void operator= (const ACE_Locked_Free_List<T, ACE_LOCK> &) = delete;

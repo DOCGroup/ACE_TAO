@@ -276,7 +276,6 @@ private:
 
   void operator= (const ACE_TSS_Guard<ACE_LOCK> &) = delete;
   ACE_TSS_Guard (const ACE_TSS_Guard<ACE_LOCK> &) = delete;
-
   ACE_TSS_Guard (ACE_TSS_Guard &&) = delete;
   ACE_TSS_Guard &operator= (ACE_TSS_Guard &&) = delete;
 };
