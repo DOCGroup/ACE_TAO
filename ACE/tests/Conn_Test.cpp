@@ -327,7 +327,7 @@ cached_connect (STRAT_CONNECTOR &con,
     }
 }
 
-void *
+ACE_THR_FUNC_RETURN
 client_connections (void *arg)
 {
   Client_Info *info = (Client_Info *) arg;
@@ -359,12 +359,12 @@ client_connections (void *arg)
               ACE_TEXT ("(%P|%t) **** starting cached blocking connect\n")));
   cached_connect (*info->strat_connector_,
                   *info->server_addr_);
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // Execute the client tests.
 
-void *
+ACE_THR_FUNC_RETURN
 client (void *arg)
 {
   ACE_INET_Addr *remote_addr = reinterpret_cast<ACE_INET_Addr *> (arg);
@@ -410,12 +410,12 @@ client (void *arg)
 #else  /* ACE_HAS_THREADS */
   client_connections (&info);
 #endif /* ACE_HAS_THREADS */
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // Performs the iterative server activities.
 
-void *
+ACE_THR_FUNC_RETURN
 server (void *arg)
 {
 #if defined (VXWORKS)
@@ -433,7 +433,7 @@ server (void *arg)
   Svc_Handler *svc_handler;
   ACE_NEW_RETURN (svc_handler,
                   Svc_Handler,
-                  nullptr);
+                  ACE_THR_FUNC_RETURN_NULL);
 
   // Keep looping until we timeout on <accept> or fail.
 
@@ -462,7 +462,7 @@ server (void *arg)
             {
               ACE_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("accept timed out\n")));
-              return nullptr;
+              return ACE_THR_FUNC_RETURN_NULL;
             }
           else
             ACE_ERROR_RETURN ((LM_ERROR,
@@ -481,7 +481,7 @@ server (void *arg)
       svc_handler->recv_data ();
     }
 
-  ACE_NOTREACHED (return nullptr);
+  ACE_NOTREACHED (return ACE_THR_FUNC_RETURN_NULL);
 }
 
 #endif /* !ACE_LACKS_FORK || ACE_HAS_THREADS */

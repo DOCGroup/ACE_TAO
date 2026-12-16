@@ -233,7 +233,7 @@ static ACE_THR_FUNC_RETURN start_server(void* _arg)
 {
   ST_AMH_Server *amh_server = static_cast<ST_AMH_Server*>(_arg);
   amh_server->run_event_loop();
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // ------------------------------------------------------------------------
@@ -253,7 +253,7 @@ static ACE_THR_FUNC_RETURN start_client(void* _arg)
       ACE_DEBUG ((LM_DEBUG, "Sent call # %d\n", i));
     }
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 //

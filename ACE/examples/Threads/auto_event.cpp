@@ -24,7 +24,7 @@ using EVENT = ACE_Singleton <ACE_Auto_Event, ACE_Thread_Mutex>;
 static int work_time;
 
 // Reader thread.
-static void *
+static ACE_THR_FUNC_RETURN
 reader (void *arg)
 {
   // Shared data via a reference.
@@ -43,11 +43,11 @@ reader (void *arg)
   // Read shared data.
   ACE_DEBUG ((LM_DEBUG, "(%t) reader: value of data is: %d\n", data));
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // Writer thread.
-static void *
+static ACE_THR_FUNC_RETURN
 writer (void *arg)
 {
   int& data = *(int *) arg;
@@ -68,7 +68,7 @@ writer (void *arg)
       ACE_OS::exit (0);
     }
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int
