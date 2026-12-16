@@ -15,7 +15,7 @@ using ACE_TOKEN_INVARIANTS = ACE_Token_Invariant_Manager;
 static const char *rwname = "reader/writer";
 static const char *mutexname = "mutex";
 
-static void *
+static ACE_THR_FUNC_RETURN
 run_reader_writer (void *)
 {
   for (int x = 0; x < 50; x++)
@@ -58,10 +58,10 @@ run_reader_writer (void *)
     }
 
   ACE_DEBUG ((LM_DEBUG, "(%t) thread exiting.\n"));
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 run_mutex (void *)
 {
   for (int x = 0; x < 50; x++)
@@ -83,7 +83,7 @@ run_mutex (void *)
     }
 
   ACE_DEBUG ((LM_DEBUG, "(%t) thread exiting.\n"));
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 static int

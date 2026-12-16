@@ -83,14 +83,14 @@ malloc_recurse (int count)
 }
 
 #if defined (ACE_HAS_THREADS)
-static void *
+static ACE_THR_FUNC_RETURN
 worker (void *arg)
 {
   // Cast the arg to a long, first, because a pointer is the same
   // size as a long on all current ACE platforms.
   malloc_recurse (static_cast<int> (reinterpret_cast<intptr_t> (arg)));
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 #endif /* ACE_HAS_THREADS */
 

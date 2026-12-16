@@ -30,7 +30,7 @@ static int Test_Result = 0;
 
 #if !defined (ACE_LACKS_FORK) || defined (ACE_HAS_THREADS)
 
-static void *
+static ACE_THR_FUNC_RETURN
 client (void *arg)
 {
   ACE_INET_Addr *remote_addr = reinterpret_cast<ACE_INET_Addr *> (arg);
@@ -53,7 +53,7 @@ client (void *arg)
                   ACE_TEXT ("(%P|%t) %p\n"),
                   ACE_TEXT ("connection failed")));
       Test_Result = 1;
-      return nullptr;
+      return ACE_THR_FUNC_RETURN_NULL;
     }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -156,10 +156,10 @@ cleanup:
   if (in_fd != ACE_INVALID_HANDLE)
     (void) ACE_OS::close (in_fd);
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 server (void *arg)
 {
   ACE_SOCK_Acceptor *peer_acceptor = (ACE_SOCK_Acceptor *) arg;
@@ -177,7 +177,7 @@ server (void *arg)
                   ACE_TEXT ("(%P|%t) %p\n"),
                   ACE_TEXT ("accept")));
       Test_Result = 1;
-      return nullptr;
+      return ACE_THR_FUNC_RETURN_NULL;
     }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -247,7 +247,7 @@ server (void *arg)
 
   sock_str.close();
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 #endif /* !ACE_LACKS_FORK || ACE_HAS_THREADS */
