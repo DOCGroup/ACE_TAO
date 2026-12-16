@@ -443,21 +443,22 @@ ACE_OS::recvfrom (ACE_HANDLE handle,
   ACE_OS_TRACE ("ACE_OS::recvfrom");
 
 #if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
-  DWORD bytes_recvd;
-  DWORD the_flags = flags;
-  int result = ::WSARecvFrom ((SOCKET) handle,
-                              (WSABUF*)buffers,
-                              buffer_count,
-                              &bytes_recvd,
-                              &the_flags,
-                              addr,
-                              addrlen,
-                              overlapped,
-                              func);
-  if (result != 0) {
-    ACE_OS::set_errno_to_wsa_last_error ();
-  }
-  flags = the_flags;
+  DWORD bytes_recvd {};
+  DWORD the_flags = static_cast<DWORD> (flags);
+  int const result = ::WSARecvFrom (reinterpret_cast<SOCKET> (handle),
+                                    reinterpret_cast<WSABUF *> (buffers),
+                                    static_cast<DWORD> (buffer_count),
+                                    &bytes_recvd,
+                                    &the_flags,
+                                    addr,
+                                    addrlen,
+                                    overlapped,
+                                    func);
+  if (result != 0)
+    {
+      ACE_OS::set_errno_to_wsa_last_error ();
+    }
+  flags = static_cast<int> (the_flags);
   number_of_bytes_recvd = static_cast<size_t> (bytes_recvd);
   return result;
 #else

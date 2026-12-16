@@ -496,6 +496,26 @@ test_vectored_datagram ()
   return 0;
 }
 
+#if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
+static int
+test_failed_vectored_receive ()
+{
+  char data {};
+  iovec part {};
+  part.iov_base = &data;
+  part.iov_len = 1;
+  int flags {};
+  size_t received = 1;
+  ssize_t const result = ACE_OS::recvfrom (ACE_INVALID_HANDLE, &part, 1, received, flags,
+                                           nullptr, nullptr, nullptr, nullptr);
+  if (result != -1 || errno != WSAENOTSOCK || received != 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Incorrect result for an invalid UDP socket\n")), 1);
+    }
+  return 0;
+}
+#endif
+
 #if defined (FIONREAD)
 static int
 test_empty_allocating_receive ()
@@ -531,6 +551,12 @@ int run_main (int, ACE_TCHAR *[])
   ACE_START_TEST (ACE_TEXT ("SOCK_Dgram_Test"));
 
   int retval = test_vectored_datagram ();
+#if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
+  if (retval == 0)
+    {
+      retval = test_failed_vectored_receive ();
+    }
+#endif
 #if defined (FIONREAD)
   if (retval == 0)
     {
