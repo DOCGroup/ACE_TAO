@@ -704,6 +704,29 @@ version_test ()
   return 1;
 }
 
+#if defined (ACE_HAS_REENTRANT_FUNCTIONS) && defined (ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R)
+static void
+asctime_r_test ()
+{
+  tm date {};
+  date.tm_year = 70;
+  date.tm_mday = 1;
+  date.tm_wday = 4;
+  char const expected[] = "Thu Jan  1 00:00:00 1970\n";
+  char buf[sizeof expected + 1] {};
+  buf[sizeof expected] = 'Z';
+  ACE_TEST_ASSERT (ACE_OS::asctime_r (&date, buf, sizeof expected) == buf);
+  ACE_TEST_ASSERT (ACE_OS::strcmp (buf, expected) == 0);
+  ACE_TEST_ASSERT (buf[sizeof expected] == 'Z');
+
+  buf[0] = 'X';
+  errno = 0;
+  ACE_TEST_ASSERT (ACE_OS::asctime_r (&date, buf, sizeof expected - 1) == nullptr);
+  ACE_TEST_ASSERT (errno == ERANGE);
+  ACE_TEST_ASSERT (buf[0] == 'X');
+}
+#endif
+
 static int
 ctime_r_test ()
 {
@@ -1724,6 +1747,10 @@ run_main (int, ACE_TCHAR *[])
   {
     status = result;
   }
+
+#if defined (ACE_HAS_REENTRANT_FUNCTIONS) && defined (ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R)
+  asctime_r_test ();
+#endif
 
   if ((result = ctime_r_test ()) != 0)
   {

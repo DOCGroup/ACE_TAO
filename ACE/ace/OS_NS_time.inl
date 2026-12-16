@@ -7,6 +7,9 @@
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
+// Both asctime_r and ctime_r need 26 characters including the terminator.
+static constexpr int ctime_buf_size = 26;
+
 ACE_INLINE char *
 ACE_OS::asctime (const struct tm *t)
 {
@@ -25,10 +28,12 @@ ACE_OS::asctime_r (const struct tm *t, char *buf, int buflen)
   ACE_OS_TRACE ("ACE_OS::asctime_r");
 #if defined (ACE_HAS_REENTRANT_FUNCTIONS)
 # if defined (ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R)
-  char *result {};
-  ace_asctime_r_helper (t, buf);
-  ACE_OS::strsncpy (buf, result, static_cast<size_t> (buflen));
-  return buf;
+  if (buflen < ctime_buf_size)
+    {
+      errno = ERANGE;
+      return nullptr;
+    }
+  return ace_asctime_r_helper (t, buf);
 # else
 #   if defined (ACE_HAS_SIZET_PTR_ASCTIME_R_AND_CTIME_R)
   return ::asctime_r (t, buf, reinterpret_cast<size_t*>(&buflen));
@@ -82,9 +87,6 @@ ACE_OS::clock_settime (clockid_t clockid, const struct timespec *ts)
   ACE_NOTSUP_RETURN (-1);
 #endif /* ACE_HAS_CLOCK_SETTIME */
 }
-
-// Magic number declaration and definition for ctime and ctime_r ()
-static constexpr int ctime_buf_size = 26;
 
 ACE_INLINE ACE_TCHAR *
 ACE_OS::ctime (const time_t *t)
