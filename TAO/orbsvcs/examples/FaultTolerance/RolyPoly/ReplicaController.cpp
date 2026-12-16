@@ -45,7 +45,7 @@ Checkpointable::
 CORBA::Any* Checkpointable::
 get_state ()
 {
-  return 0;
+  return nullptr;
 }
 
 void Checkpointable::
@@ -291,7 +291,7 @@ ReplicaController::send_reply (
   // @@ What if this throws an exception??  We don't have any way to
   // check whether this succeeded
   for (ACE_Message_Block const* mb = cdr.begin ();
-       mb != 0;
+       mb != nullptr;
        mb = mb->cont ())
   {
     ACE_OS::memcpy (buf, mb->rd_ptr (), mb->length ());
@@ -329,7 +329,7 @@ ReplicaController::send_reply (
       {
         CORBA::Any_var tmp = target->get_state ();
 
-        if (tmp.ptr () != 0) state = tmp._retn ();
+        if (tmp.ptr () != nullptr) state = tmp._retn ();
       }
     }
 
@@ -354,7 +354,7 @@ ReplicaController::send_reply (
       CORBA::Octet* buf = msg->get_buffer ();
 
       for (ACE_Message_Block const* mb = cdr.begin ();
-           mb != 0;
+           mb != nullptr;
            mb = mb->cont ())
       {
         ACE_OS::memcpy (buf, mb->rd_ptr (), mb->length ());

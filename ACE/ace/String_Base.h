@@ -566,7 +566,7 @@ protected:
   /**
    *  Pointer to data.
    */
-  ACE_CHAR_T *rep_;
+  ACE_CHAR_T *rep_ {};
 
   /**
    *  Flag that indicates if we own the memory

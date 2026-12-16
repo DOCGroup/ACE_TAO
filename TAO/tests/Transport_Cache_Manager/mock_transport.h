@@ -42,7 +42,7 @@ private:
   friend TCM;
   size_t id_;
   bool is_connected_;
-  TCM::HASH_MAP_ENTRY *cache_map_entry_;
+  TCM::HASH_MAP_ENTRY *cache_map_entry_ {};
   unsigned long purging_order_;
   /// When did we got purged
   int purged_count_;

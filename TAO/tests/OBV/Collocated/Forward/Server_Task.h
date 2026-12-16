@@ -29,7 +29,7 @@ public:
 
 private:
   /// Output file for IOR
-  ACE_TCHAR const *output_;
+  ACE_TCHAR const *output_ {};
 
   /// Manual event to wake up the main thread to create a client
   /// thread.

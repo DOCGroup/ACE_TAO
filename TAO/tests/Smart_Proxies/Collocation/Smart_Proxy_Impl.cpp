@@ -16,7 +16,7 @@ Smart_Diamond_Top_Factory::create_proxy (Diamond::Top_ptr proxy
    if (CORBA::is_nil (proxy) == 0)
            ACE_NEW_RETURN (proxy,
                                Smart_Diamond_Top_Proxy (proxy),
-                                           0);
+                                           nullptr);
    return proxy;
  }
 
@@ -41,7 +41,7 @@ Smart_Diamond_Top_Proxy::shape ()
   catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Uncaught Exception");
-      return 0;
+      return nullptr;
     }
 
   return ans;

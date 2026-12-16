@@ -161,7 +161,7 @@ void
 Event_Channel::routing_event (Event_Key *forwarding_address,
                               ACE_Message_Block *data)
 {
-  Consumer_Dispatch_Set *dispatch_set = 0;
+  Consumer_Dispatch_Set *dispatch_set {};
 
   // Initialize the <dispatch_set> to points to the set of Consumers
   // associated with this forwarding address.
@@ -307,7 +307,7 @@ Event_Channel::reinitiate_connection_connection (Connection_Handler *connection_
       ACE_Time_Value const timeout (connection_handler->timeout ());
       if (ACE_Reactor::instance ()->schedule_timer
           (connection_handler,
-           0,
+           nullptr,
            timeout) == -1)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "(%t) %p\n",

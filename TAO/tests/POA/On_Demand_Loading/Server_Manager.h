@@ -60,7 +60,7 @@ private:
                           char const *second_ior);
 
   /// Default ior file.
-  ACE_TCHAR *ior_output_file_;
+  ACE_TCHAR *ior_output_file_ {};
 
   /// The orb pointer.
   CORBA::ORB_var orb_;

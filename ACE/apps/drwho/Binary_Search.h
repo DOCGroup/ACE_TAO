@@ -53,7 +53,7 @@ public:
   static int name_compare (const void *, const void *);
 
 protected:
-  Protocol_Record **current_ptr_;
+  Protocol_Record **current_ptr_ {};
   int current_index_;
 
   Protocol_Record *protocol_record_;

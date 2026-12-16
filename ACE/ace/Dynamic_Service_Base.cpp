@@ -37,7 +37,7 @@ ACE_Dynamic_Service_Base::find_i (ACE_Service_Gestalt const* &repo,
                                   bool no_global)
 {
   ACE_TRACE ("ACE_Dynamic_Service_Base::find_i");
-  ACE_Service_Type const *svc_rec = nullptr;
+  ACE_Service_Type const *svc_rec {};
 
   ACE_Service_Gestalt* global = ACE_Service_Config::global ();
 
@@ -59,8 +59,8 @@ ACE_Dynamic_Service_Base::instance (ACE_Service_Gestalt const* repo,
 {
   ACE_TRACE ("ACE_Dynamic_Service_Base::instance");
 
-  void *obj = nullptr;
-  ACE_Service_Type_Impl const *type = nullptr;
+  void *obj {};
+  ACE_Service_Type_Impl const *type {};
 
   ACE_Service_Gestalt const* repo_found = repo;
   ACE_Service_Type const *svc_rec = find_i (repo_found, name, no_global);

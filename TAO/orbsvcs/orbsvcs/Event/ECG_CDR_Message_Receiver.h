@@ -97,7 +97,7 @@ private:
   ACE_Message_Block payload_;
 
   /// This is a bit vector, used to keep track of the received buffers.
-  CORBA::ULong* received_fragments_;
+  CORBA::ULong* received_fragments_ {};
   int own_received_fragments_;
   CORBA::ULong received_fragments_size_;
   CORBA::ULong default_received_fragments_[ECG_DEFAULT_FRAGMENT_BUFSIZ];

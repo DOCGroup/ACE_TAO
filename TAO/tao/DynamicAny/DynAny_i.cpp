@@ -140,7 +140,7 @@ TAO_DynAny_i::set_to_default_value (CORBA::TypeCode_ptr tc)
         TAO_OutputCDR stream;
         stream << CORBA::Object::_nil ();
         TAO_InputCDR in (stream);
-        TAO::Unknown_IDL_Type *unk = nullptr;
+        TAO::Unknown_IDL_Type *unk {};
         ACE_NEW (unk,
                  TAO::Unknown_IDL_Type (tc, in));
         this->any_.replace (unk);
@@ -235,7 +235,7 @@ TAO_DynAny_i::to_any ()
       throw ::CORBA::OBJECT_NOT_EXIST ();
     }
 
-  CORBA::Any_ptr retval;
+  CORBA::Any_ptr retval {};
 
   ACE_NEW_THROW_EX (retval,
                     CORBA::Any (this->any_),
@@ -377,9 +377,9 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
       }
     case CORBA::tk_any:
       {
-        CORBA::Any const* rhs_v;
+        CORBA::Any const* rhs_v {};
         rhs_n->any_ >>= rhs_v;
-        CORBA::Any const* lhs_v;
+        CORBA::Any const* lhs_v {};
         this->any_ >>= lhs_v;
 
         DynamicAny::DynAny_var rhs_dyn =

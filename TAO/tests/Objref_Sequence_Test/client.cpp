@@ -79,7 +79,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                 Server::_duplicate (vAddition [iCount]);
             };
 
-          vAddition = 0;
+          vAddition = nullptr;
 
           if (iStep * 5 > iSize)
             {

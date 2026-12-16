@@ -44,7 +44,7 @@ public:
 
   /// We just need a place to store this until we can pass it along
   /// when creating a Connection_Handler.
-  Event_Channel *event_channel_;
+  Event_Channel *event_channel_ {};
 };
 
 /**

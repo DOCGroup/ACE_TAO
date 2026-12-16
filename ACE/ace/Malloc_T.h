@@ -121,7 +121,7 @@ public:
 private:
   /// Remember how we allocate the memory in the first place so
   /// we can clear things up later.
-  char *pool_;
+  char *pool_ {};
 
   /// Maintain a cached memory free list.
   ACE_Locked_Free_List<ACE_Cached_Mem_Pool_Node<T>, ACE_LOCK> free_list_;
@@ -186,7 +186,7 @@ public:
 private:
   /// Remember how we allocate the memory in the first place so
   /// we can clear things up later.
-  char *pool_;
+  char *pool_ {};
 
   /// Maintain a cached memory free list. We use @c char as template
   /// parameter, although sizeof(char) is usually less than
@@ -658,13 +658,13 @@ private:
 
   /// Pointer to the control block that is stored in memory controlled
   /// by <MEMORY_POOL>.
-  ACE_CB *cb_ptr_;
+  ACE_CB *cb_ptr_ {};
 
   /// Pool of memory used by ACE_Malloc to manage its freestore.
   MEMORY_POOL memory_pool_;
 
   /// Lock that ensures mutual exclusion for the memory pool.
-  ACE_LOCK *lock_;
+  ACE_LOCK *lock_ {};
 
   /// True if destructor should delete the lock
   bool delete_lock_;

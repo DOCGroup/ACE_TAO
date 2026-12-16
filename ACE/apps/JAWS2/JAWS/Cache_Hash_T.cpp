@@ -31,7 +31,7 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::isprime (size_t number) const
 template <class EXT_ID, class HASH_FUNC, class EQ_FUNC> int
 JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::new_cachebucket (size_t hash_idx)
 {
-  if (this->hashtable_[hash_idx] == 0)
+  if (this->hashtable_[hash_idx] == nullptr)
     {
       size_t alloc_size = sizeof (CACHE_BUCKET_MANAGER);
       ACE_NEW_MALLOC_RETURN (this->hashtable_[hash_idx],
@@ -47,14 +47,14 @@ template <class EXT_ID, class HASH_FUNC, class EQ_FUNC>
 JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::JAWS_Cache_Hash (ACE_Allocator *alloc,
                                                           size_t size)
   : allocator_ (alloc),
-    hashtable_ (0)
+    hashtable_ {}
 {
   while (!this->isprime (size))
     size++;
 
   this->size_ = size;
 
-  if (this->allocator_ == 0)
+  if (this->allocator_ == nullptr)
     this->allocator_ = ACE_Allocator::instance ();
 
   size_t memsize = this->size_ * sizeof (CACHE_BUCKET_MANAGER *);
@@ -65,7 +65,7 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::JAWS_Cache_Hash (ACE_Allocator *alloc
   if (this->hashtable_)
     {
       for (size_t i = 0; i < this->size_; i++)
-        this->hashtable_[i] = 0;
+        this->hashtable_[i] = nullptr;
     }
   else
     {
@@ -93,14 +93,14 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::~JAWS_Cache_Hash ()
 
 
 
-              this->hashtable_[i] = 0;
+              this->hashtable_[i] = nullptr;
             }
         }
       this->allocator_->free (this->hashtable_);
-      this->hashtable_ = 0;
+      this->hashtable_ = nullptr;
     }
 
-  this->allocator_ = 0;
+  this->allocator_ = nullptr;
 }
 
 template <class EXT_ID, class HASH_FUNC, class EQ_FUNC> int
@@ -108,7 +108,7 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::find (EXT_ID const &ext_id) const
 {
   unsigned long hash_idx = this->hash (ext_id);
 
-  if (this->hashtable_[hash_idx] == 0)
+  if (this->hashtable_[hash_idx] == nullptr)
     return -1;
 
   return this->hashtable_[hash_idx]->find (ext_id);
@@ -120,7 +120,7 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::find (EXT_ID const &ext_id,
 {
   unsigned long hash_idx = this->hash (ext_id);
 
-  if (this->hashtable_[hash_idx] == 0)
+  if (this->hashtable_[hash_idx] == nullptr)
     return -1;
 
   return this->hashtable_[hash_idx]->find (ext_id, int_id);
@@ -133,7 +133,7 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::bind (EXT_ID const &ext_id,
   int result;
   unsigned long hash_idx = this->hash (ext_id);
 
-  if (this->hashtable_[hash_idx] == 0)
+  if (this->hashtable_[hash_idx] == nullptr)
     {
       ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, g, this->lock_, -1);
 
@@ -155,7 +155,7 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::trybind (EXT_ID const &ext_id,
   int result;
   unsigned long hash_idx = this->hash (ext_id);
 
-  if (this->hashtable_[hash_idx] == 0)
+  if (this->hashtable_[hash_idx] == nullptr)
     {
       ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, g, this->lock_, -1);
 
@@ -179,7 +179,7 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::rebind (EXT_ID const &ext_id,
   int result;
   unsigned long hash_idx = this->hash (ext_id);
 
-  if (this->hashtable_[hash_idx] == 0)
+  if (this->hashtable_[hash_idx] == nullptr)
     {
       ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, g, this->lock_, -1);
 
@@ -201,7 +201,7 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::unbind (EXT_ID const &ext_id)
 {
   unsigned long hash_idx = this->hash (ext_id);
 
-  if (this->hashtable_[hash_idx] == 0)
+  if (this->hashtable_[hash_idx] == nullptr)
     return -1;
 
   return this->hashtable_[hash_idx]->unbind (ext_id);
@@ -213,7 +213,7 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::unbind (EXT_ID const &ext_id,
 {
   unsigned long hash_idx = this->hash (ext_id);
 
-  if (this->hashtable_[hash_idx] == 0)
+  if (this->hashtable_[hash_idx] == nullptr)
     return -1;
 
   return this->hashtable_[hash_idx]->unbind (ext_id, int_id);

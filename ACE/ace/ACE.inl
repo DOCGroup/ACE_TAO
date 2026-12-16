@@ -40,7 +40,7 @@ ACE::recv_n (ACE_HANDLE handle,
              ACE_Time_Value const *timeout,
              size_t *bytes_transferred)
 {
-  if (timeout == 0)
+  if (timeout == nullptr)
     return ACE::recv_n_i (handle,
                           buf,
                           len,
@@ -65,7 +65,7 @@ ACE::t_rcv_n (ACE_HANDLE handle,
               ACE_Time_Value const *timeout,
               size_t *bytes_transferred)
 {
-  if (timeout == 0)
+  if (timeout == nullptr)
     return ACE::t_rcv_n_i (handle,
                            buf,
                            len,
@@ -89,7 +89,7 @@ ACE::recv_n (ACE_HANDLE handle,
              ACE_Time_Value const *timeout,
              size_t *bytes_transferred)
 {
-  if (timeout == 0)
+  if (timeout == nullptr)
     return ACE::recv_n_i (handle,
                           buf,
                           len,
@@ -109,7 +109,7 @@ ACE::recvv_n (ACE_HANDLE handle,
               ACE_Time_Value const *timeout,
               size_t *bytes_transferred)
 {
-  if (timeout == 0)
+  if (timeout == nullptr)
     return ACE::recvv_n_i (handle,
                            iov,
                            iovcnt,
@@ -130,7 +130,7 @@ ACE::send_n (ACE_HANDLE handle,
              ACE_Time_Value const *timeout,
              size_t *bytes_transferred)
 {
-  if (timeout == 0)
+  if (timeout == nullptr)
     return ACE::send_n_i (handle,
                           buf,
                           len,
@@ -155,7 +155,7 @@ ACE::t_snd_n (ACE_HANDLE handle,
               ACE_Time_Value const *timeout,
               size_t *bytes_transferred)
 {
-  if (timeout == 0)
+  if (timeout == nullptr)
     return ACE::t_snd_n_i (handle,
                            buf,
                            len,
@@ -179,7 +179,7 @@ ACE::send_n (ACE_HANDLE handle,
              ACE_Time_Value const *timeout,
              size_t *bytes_transferred)
 {
-  if (timeout == 0)
+  if (timeout == nullptr)
     return ACE::send_n_i (handle,
                           buf,
                           len,
@@ -199,7 +199,7 @@ ACE::sendv_n (ACE_HANDLE handle,
               ACE_Time_Value const *timeout,
               size_t *bytes_transferred)
 {
-  if (timeout == 0)
+  if (timeout == nullptr)
     return ACE::sendv_n_i (handle,
                            iov,
                            iovcnt,

@@ -223,7 +223,7 @@ namespace TAO
 
   private:
     /// Pointer to the caught exception.
-    CORBA::Exception *caught_exception_;
+    CORBA::Exception *caught_exception_ {};
 
     /// Flag used to distinguish a remote invocation versus a collocated
     /// (thru-poa) invocation.

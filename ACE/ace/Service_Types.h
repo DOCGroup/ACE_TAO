@@ -35,7 +35,7 @@ public:
   ACE_Service_Type_Impl (void *object,
                          ACE_TCHAR const *s_name,
                          u_int flags = 0,
-                         ACE_Service_Object_Exterminator gobbler = 0,
+                         ACE_Service_Object_Exterminator gobbler = nullptr,
                          int stype = ACE_Service_Type::INVALID_TYPE);
   virtual ~ACE_Service_Type_Impl ();
 
@@ -99,7 +99,7 @@ public:
   ACE_Service_Object_Type (void *so,
                            ACE_TCHAR const *name,
                            u_int flags = 0,
-                           ACE_Service_Object_Exterminator gobbler = 0,
+                           ACE_Service_Object_Exterminator gobbler = nullptr,
                            int stype = ACE_Service_Type::SERVICE_OBJECT);
 
   ~ACE_Service_Object_Type () override;
@@ -153,7 +153,7 @@ public:
 
 private:
   /// Pointer to the next ACE_Module_Type in an ACE_Stream_Type.
-  ACE_Module_Type *link_;
+  ACE_Module_Type *link_ {};
 };
 
 /**
@@ -196,7 +196,7 @@ public:
 
 private:
   /// Pointer to the head of the ACE_Module list.
-  ACE_Module_Type *head_;
+  ACE_Module_Type *head_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

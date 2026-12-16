@@ -210,7 +210,7 @@ sigpipe ()
 {
 }
 
-char *title = 0;
+char *title {};
 int new_line = 0;
 
 int
@@ -322,7 +322,7 @@ main (int argc, char *argv[])
 
   // allocate the buffer
   message_buf = (Data_Control_Message *) malloc (total_msg_len);
-  if (message_buf == 0)
+  if (message_buf == nullptr)
     err ("malloc");
 
   //  if (bufalign != 0)
@@ -543,7 +543,7 @@ main (int argc, char *argv[])
     realt = 0.001;
 
 #if defined (LM_RESULTS)
-  if (trans && (title != 0))
+  if (trans && (title != nullptr))
     {
       double tmp;
       FILE *fd;

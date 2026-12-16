@@ -67,7 +67,7 @@ private:
 
 private:
   /// The servant that accepts data pushed from the content server.
-  Callback_i *callback_servant_;
+  Callback_i *callback_servant_ {};
 
   /// Reference to the callback object the server sends data to.
   Web_Server::Callback_var callback_;

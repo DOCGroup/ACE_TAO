@@ -53,7 +53,7 @@ ACEXML_XMLFilterImpl::parse (ACEXML_Char const *systemId)
 int
 ACEXML_XMLFilterImpl::getFeature (ACEXML_Char const *name)
 {
-  if (this->parent_ != 0)
+  if (this->parent_ != nullptr)
     return this->parent_->getFeature (name);
 
   throw ACEXML_SAXNotRecognizedException (name);
@@ -62,7 +62,7 @@ ACEXML_XMLFilterImpl::getFeature (ACEXML_Char const *name)
 void *
 ACEXML_XMLFilterImpl::getProperty (ACEXML_Char const *name)
 {
-  if (this->parent_ != 0)
+  if (this->parent_ != nullptr)
     return this->parent_->getProperty (name);
 
   throw ACEXML_SAXNotRecognizedException (name);
@@ -71,7 +71,7 @@ ACEXML_XMLFilterImpl::getProperty (ACEXML_Char const *name)
 void
 ACEXML_XMLFilterImpl::setFeature (ACEXML_Char const *name, int boolean_value)
 {
-  if (this->parent_ != 0)
+  if (this->parent_ != nullptr)
     {
       this->parent_->setFeature (name, boolean_value);
     }
@@ -84,7 +84,7 @@ ACEXML_XMLFilterImpl::setFeature (ACEXML_Char const *name, int boolean_value)
 void
 ACEXML_XMLFilterImpl::setProperty (ACEXML_Char const *name, void *value)
 {
-  if (this->parent_ != 0)
+  if (this->parent_ != nullptr)
     {
       this->parent_->setProperty (name, value);
     }
@@ -111,14 +111,14 @@ ACEXML_XMLFilterImpl::characters (ACEXML_Char const *ch,
                                   size_t start,
                                   size_t length)
 {
-  if (this->contentHandler_ != 0)
+  if (this->contentHandler_ != nullptr)
     this->contentHandler_->characters (ch, start, length);
 }
 
 void
 ACEXML_XMLFilterImpl::endDocument ()
 {
-  if (this->contentHandler_ != 0)
+  if (this->contentHandler_ != nullptr)
     this->contentHandler_->endDocument ();
 }
 
@@ -127,7 +127,7 @@ ACEXML_XMLFilterImpl::endElement (ACEXML_Char const *namespaceURI,
                                   ACEXML_Char const *localName,
                                   ACEXML_Char const *qName)
 {
-  if (this->contentHandler_ != 0)
+  if (this->contentHandler_ != nullptr)
     this->contentHandler_->endElement (namespaceURI,
                                        localName,
                                        qName);
@@ -136,7 +136,7 @@ ACEXML_XMLFilterImpl::endElement (ACEXML_Char const *namespaceURI,
 void
 ACEXML_XMLFilterImpl::endPrefixMapping (ACEXML_Char const *prefix)
 {
-  if (this->contentHandler_ != 0)
+  if (this->contentHandler_ != nullptr)
     this->contentHandler_->endPrefixMapping (prefix);
 }
 
@@ -145,7 +145,7 @@ ACEXML_XMLFilterImpl::ignorableWhitespace (ACEXML_Char const *ch,
                                            int start,
                                            int length)
 {
-  if (this->contentHandler_ != 0)
+  if (this->contentHandler_ != nullptr)
     this->contentHandler_->ignorableWhitespace (ch,
                                                 start,
                                                 length);
@@ -155,7 +155,7 @@ void
 ACEXML_XMLFilterImpl::processingInstruction (ACEXML_Char const *target,
                                              ACEXML_Char const *data)
 {
-  if (this->contentHandler_ != 0)
+  if (this->contentHandler_ != nullptr)
     this->contentHandler_->processingInstruction (target,
                                                   data);
 }
@@ -163,21 +163,21 @@ ACEXML_XMLFilterImpl::processingInstruction (ACEXML_Char const *target,
 void
 ACEXML_XMLFilterImpl::setDocumentLocator (ACEXML_Locator *locator)
 {
-  if (this->contentHandler_ != 0)
+  if (this->contentHandler_ != nullptr)
     this->contentHandler_->setDocumentLocator (locator);
 }
 
 void
 ACEXML_XMLFilterImpl::skippedEntity (ACEXML_Char const *name)
 {
-  if (this->contentHandler_ != 0)
+  if (this->contentHandler_ != nullptr)
     this->contentHandler_->skippedEntity (name);
 }
 
 void
 ACEXML_XMLFilterImpl::startDocument ()
 {
-  if (this->contentHandler_ != 0)
+  if (this->contentHandler_ != nullptr)
     this->contentHandler_->startDocument ();
 }
 
@@ -187,7 +187,7 @@ ACEXML_XMLFilterImpl::startElement (ACEXML_Char const *namespaceURI,
                                     ACEXML_Char const *qName,
                                     ACEXML_Attributes *atts)
 {
-  if (this->contentHandler_ != 0)
+  if (this->contentHandler_ != nullptr)
     this->contentHandler_->startElement (namespaceURI,
                                          localName,
                                          qName,
@@ -198,7 +198,7 @@ void
 ACEXML_XMLFilterImpl::startPrefixMapping (ACEXML_Char const *prefix,
                                           ACEXML_Char const *uri)
 {
-  if (this->contentHandler_ != 0)
+  if (this->contentHandler_ != nullptr)
     this->contentHandler_->startPrefixMapping (prefix,
                                                uri);
 }
@@ -208,7 +208,7 @@ ACEXML_XMLFilterImpl::notationDecl (ACEXML_Char const *name,
                                     ACEXML_Char const *publicId,
                                     ACEXML_Char const *systemId)
 {
-  if (this->dtdHandler_ != 0)
+  if (this->dtdHandler_ != nullptr)
     this->dtdHandler_->notationDecl (name,
                                      publicId,
                                      systemId);
@@ -220,7 +220,7 @@ ACEXML_XMLFilterImpl::unparsedEntityDecl (ACEXML_Char const *name,
                                           ACEXML_Char const *systemId,
                                           ACEXML_Char const *notationName)
 {
-  if (this->dtdHandler_ != 0)
+  if (this->dtdHandler_ != nullptr)
     this->dtdHandler_->unparsedEntityDecl (name,
                                            publicId,
                                            systemId,
@@ -231,30 +231,30 @@ ACEXML_InputSource *
 ACEXML_XMLFilterImpl::resolveEntity (ACEXML_Char const *publicId,
                                      ACEXML_Char const *systemId)
 {
-  if (this->entityResolver_ != 0)
+  if (this->entityResolver_ != nullptr)
     return this->entityResolver_->resolveEntity (publicId,
                                                  systemId);
-  return 0;
+  return nullptr;
 }
 
 void
 ACEXML_XMLFilterImpl::error (ACEXML_SAXParseException &exception)
 {
-  if (this->errorHandler_ != 0)
+  if (this->errorHandler_ != nullptr)
     this->errorHandler_->error (exception);
 }
 
 void
 ACEXML_XMLFilterImpl::fatalError (ACEXML_SAXParseException &exception)
 {
-  if (this->errorHandler_ != 0)
+  if (this->errorHandler_ != nullptr)
     this->errorHandler_->fatalError (exception);
 }
 
 void
 ACEXML_XMLFilterImpl::warning (ACEXML_SAXParseException &exception)
 {
-  if (this->errorHandler_ != 0)
+  if (this->errorHandler_ != nullptr)
     this->errorHandler_->warning (exception);
 }
 

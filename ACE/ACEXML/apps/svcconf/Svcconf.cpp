@@ -9,11 +9,11 @@
 extern "C" ACE_Proper_Export_Flag ACE_XML_Svc_Conf *
 _ACEXML_create_XML_Svc_Conf_Object ()
 {
-  ACE_XML_Svc_Conf *retp = 0;
+  ACE_XML_Svc_Conf *retp {};
 
   ACE_NEW_RETURN (retp,
                   ACEXML_Svcconf_Parser (),
-                  0);
+                  nullptr);
 
   return retp;
 }
@@ -42,7 +42,7 @@ ACEXML_Svcconf_Parser::~ACEXML_Svcconf_Parser ()
 int
 ACEXML_Svcconf_Parser::parse_file (ACE_TCHAR const file[])
 {
-  if (file == 0)
+  if (file == nullptr)
     ACE_ERROR_RETURN ((LM_ERROR, "ACEXML_Svcconf_Parser: No filename specified\n"), -1);
 
   ACEXML_FileCharStream *fstm = 0;
@@ -73,7 +73,7 @@ ACEXML_Svcconf_Parser::parse_file (ACE_TCHAR const file[])
 int
 ACEXML_Svcconf_Parser::parse_string (ACE_TCHAR const str[])
 {
-  if (str == 0)
+  if (str == nullptr)
     ACE_ERROR_RETURN ((LM_ERROR, "ACEXML_Svcconf_Parser: Can't parse a null string\n"), -1);
 
   ACEXML_StrCharStream *stm = 0;

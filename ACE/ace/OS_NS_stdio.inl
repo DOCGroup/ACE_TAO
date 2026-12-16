@@ -90,9 +90,9 @@ ACE_OS::flock_init (ACE_OS::ace_flock_t *lock,
   lock->overlapped_.hEvent = 0;
 #endif /* ACE_WIN32 */
   lock->handle_ = ACE_INVALID_HANDLE;
-  lock->lockname_ = 0;
+  lock->lockname_ = nullptr;
 
-  if (name != 0)
+  if (name != nullptr)
     {
       ACE_OSCALL (ACE_OS::open (name, flags, perms), ACE_HANDLE, lock->handle_);
       if (lock->handle_ != ACE_INVALID_HANDLE)
@@ -149,7 +149,7 @@ ACE_OS::flock_destroy (ACE_OS::ace_flock_t *lock,
       // Close the handle.
       ACE_OS::close (lock->handle_);
       lock->handle_ = ACE_INVALID_HANDLE;
-      if (lock->lockname_ != 0)
+      if (lock->lockname_ != nullptr)
         {
           if (unlink_file)
             ACE_OS::unlink (lock->lockname_);
@@ -161,7 +161,7 @@ ACE_OS::flock_destroy (ACE_OS::ace_flock_t *lock,
             static_cast<void *> (const_cast<ACE_TCHAR *> (lock->lockname_)));
 #endif /* ACE_HAS_ALLOC_HOOKS */
         }
-      lock->lockname_ = 0;
+      lock->lockname_ = nullptr;
     }
   return 0;
 }
@@ -370,10 +370,10 @@ ACE_OS::cuserid (char *user, size_t maxlen)
     {
       // It doesn't make sense to have a zero length user ID.
       errno = EINVAL;
-      return 0;
+      return nullptr;
     }
 
-  struct passwd *pw = nullptr;
+  struct passwd *pw {};
 
   // Make sure the file pointer is at the beginning of the password file
   ACE_OS::setpwent ();
@@ -386,16 +386,16 @@ ACE_OS::cuserid (char *user, size_t maxlen)
   // Make sure the password file is closed.
   ACE_OS::endpwent ();
 
-  if (pw == 0)
+  if (pw == nullptr)
     {
       errno = ENOENT;
-      return 0;
+      return nullptr;
     }
 
   size_t max_length = 0;
-  char *userid = nullptr;
+  char *userid {};
 
-  if (user == 0)
+  if (user == nullptr)
     {
       // Not reentrant/thread-safe, but nothing else can be done if a
       // zero pointer was passed in as the destination.
@@ -425,7 +425,7 @@ ACE_OS::cuserid (char *user, size_t maxlen)
   else
     {
       errno = ENOSPC;  // Buffer is not large enough.
-      return 0;
+      return nullptr;
     }
 #else
   // Hackish because of missing buffer size!
@@ -441,14 +441,14 @@ ACE_OS::cuserid (wchar_t *user, size_t maxlen)
 # if defined (ACE_WIN32)
   BOOL const result = GetUserNameW (user, (u_long *) &maxlen);
   if (result == FALSE)
-    ACE_FAIL_RETURN (0);
+    ACE_FAIL_RETURN (nullptr);
   else
     return user;
 # else /* ACE_WIN32 */
   char *char_user;
-  wchar_t *result = nullptr;
+  wchar_t *result {};
 
-  ACE_NEW_RETURN (char_user, char[maxlen + 1], 0);
+  ACE_NEW_RETURN (char_user, char[maxlen + 1], nullptr);
 
   if (ACE_OS::cuserid (char_user, maxlen))
     {
@@ -479,7 +479,7 @@ ACE_OS::fdopen (ACE_HANDLE handle, ACE_TCHAR const *mode)
   // kernel file handle -> FILE* conversion...
   // Options: _O_APPEND, _O_RDONLY and _O_TEXT are lost
 
-  FILE * file = nullptr;
+  FILE * file {};
 
   int const crt_handle = ::_open_osfhandle (intptr_t (handle), 0);
 

@@ -34,7 +34,7 @@ void
 TAO_Notify_StructuredProxyPushConsumer::connect_structured_push_supplier (CosNotifyComm::StructuredPushSupplier_ptr push_supplier)
 {
   // Convert Supplier to Base Type
-  TAO_Notify_StructuredPushSupplier * supplier;
+  TAO_Notify_StructuredPushSupplier * supplier {};
   ACE_NEW_THROW_EX (supplier,
                     TAO_Notify_StructuredPushSupplier (this),
                     CORBA::NO_MEMORY ());

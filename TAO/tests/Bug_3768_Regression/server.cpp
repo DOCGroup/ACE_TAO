@@ -78,7 +78,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (parse_args (argc, argv) != 0)
         return 1;
 
-      TestServer *test_impl = nullptr;
+      TestServer *test_impl {};
       ACE_NEW_RETURN (test_impl,
                       TestServer (),
                       1);

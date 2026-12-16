@@ -226,8 +226,8 @@ private:
   TAO_Queued_Message &operator= (TAO_Queued_Message &&) = delete;
 
   /// Implement an intrusive double-linked list for the message queue
-  TAO_Queued_Message *next_;
-  TAO_Queued_Message *prev_;
+  TAO_Queued_Message *next_ {};
+  TAO_Queued_Message *prev_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

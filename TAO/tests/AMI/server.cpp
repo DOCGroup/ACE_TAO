@@ -11,7 +11,7 @@
 #include "ace/Get_Opt.h"
 #include <memory>
 
-ACE_TCHAR const *ior_output_file = nullptr;
+ACE_TCHAR const *ior_output_file {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

@@ -27,7 +27,7 @@ ACEXML_Element_Tree_List_Node::~ACEXML_Element_Tree_List_Node ()
 int
 ACEXML_Element_Tree_List_Node::insert (ACEXML_Element_Tree_Node *node)
 {
-  if (this->head_ == 0)
+  if (this->head_ == nullptr)
     {
       this->tail_ = this->head_ = node;
     }
@@ -47,12 +47,12 @@ ACEXML_Element_Tree_List_Node::dump ()
 
   cout << "(";
 
-  if (ptr != 0)
+  if (ptr != nullptr)
     {
       ptr->dump ();
       ptr = ptr->next ();
 
-      while (ptr != 0)
+      while (ptr != nullptr)
         {
           cout << separator;
           ptr->dump ();

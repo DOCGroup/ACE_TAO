@@ -74,7 +74,7 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
       if (possible_entry->ext_id_.decrement () == 0)
         {
           // If refcount goes to zero, close down the svc_handler
-          possible_entry->int_id_.first->recycler (0, 0);
+          possible_entry->int_id_.first->recycler (nullptr, nullptr);
           possible_entry->int_id_.first->close ();
           this->purge_i (possible_entry);
         }
@@ -83,7 +83,7 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
       found = 0;
 
       // Reset hint
-      sh = 0;
+      sh = nullptr;
     }
 
   // If hint is not closed, see if it is connected to the correct
@@ -123,7 +123,7 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
 
       // If <sh> is not connected to the correct address or is busy,
       // we will not use it.
-      sh = 0;
+      sh = nullptr;
     }
 
   if (found)
@@ -167,7 +167,7 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
       if (sh->close () == -1)
         return -1;
 
-      sh = 0;
+      sh = nullptr;
 
       // Cycle it once again..
     }
@@ -202,7 +202,7 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
   // Note that making a new svc_handler, connecting remotely,
   // binding to the map, and assigning of the hint and recycler
   // should be atomic to the outside world.
-  SVC_HANDLER *potential_handler = nullptr;
+  SVC_HANDLER *potential_handler {};
 
   // Create a new svc_handler
   if (this->make_svc_handler (potential_handler) == -1)
@@ -318,10 +318,10 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
  int perms,
  int& found)
 {
-  CONNECTION_CACHE_ENTRY *entry = nullptr;
+  CONNECTION_CACHE_ENTRY *entry {};
 
   // Check if the user passed a hint svc_handler
-  if (sh != 0)
+  if (sh != nullptr)
     {
       int result = this->check_hint_i (sh,
                                        remote_addr,
@@ -445,7 +445,7 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
   if (entry->ext_id_.recycle_state () == ACE_RECYCLABLE_CLOSED &&
       refcount == 0)
     {
-      entry->int_id_.first->recycler (0, 0);
+      entry->int_id_.first->recycler (nullptr, nullptr);
       entry->int_id_.first->close ();
       this->purge_i (entry);
     }
@@ -528,14 +528,14 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
   typename CONNECTION_CACHE::ITERATOR iter = this->connection_cache_.begin ();
   while (iter != this->connection_cache_.end ())
     {
-      if ((*iter).second () != 0)
+      if ((*iter).second () != nullptr)
         {
           // save entry for future use
           CONNECTION_CACHE_ENTRY *entry = (CONNECTION_CACHE_ENTRY *)
             (*iter).second ()->recycling_act ();
 
           // close handler
-          (*iter).second ()->recycler (0, 0);
+          (*iter).second ()->recycler (nullptr, nullptr);
           (*iter).second ()->close ();
 
           // remember next iter
@@ -609,7 +609,7 @@ ACE_Bounded_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_S
               ACE_ASSERT (0);
               return -1;
             }
-          sh = 0;
+          sh = nullptr;
           // and rotate once more...
         }
       else if ((state_result == -1) && (errno == ETIME))
@@ -669,7 +669,7 @@ ACE_Bounded_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_S
   // Note that making a new svc_handler, connecting remotely,
   // binding to the map, and assigning of the hint and recycler
   // should be atomic to the outside world.
-  SVC_HANDLER *potential_handler = nullptr;
+  SVC_HANDLER *potential_handler {};
 
   // Create a new svc_handler
   if (this->make_svc_handler (potential_handler) == -1)

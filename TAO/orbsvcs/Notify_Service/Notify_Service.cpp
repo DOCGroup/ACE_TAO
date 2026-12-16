@@ -474,7 +474,7 @@ TAO_Notify_Service_Driver::parse_args (int argc, ACE_TCHAR * argv[])
 {
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
-  ACE_TCHAR const * current_arg = nullptr;
+  ACE_TCHAR const * current_arg {};
   while (arg_shifter.is_anything_left ())
     {
       if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Factory"))))
@@ -486,35 +486,35 @@ TAO_Notify_Service_Driver::parse_args (int argc, ACE_TCHAR * argv[])
         {
           current_arg = arg_shifter.get_the_parameter
                               (ACE_TEXT("-ShutdownORB"));
-          if (current_arg != 0 &&
+          if (current_arg != nullptr &&
               (ACE_OS::strcmp(ACE_TEXT ("0"), current_arg) == 0 ||
                ACE_OS::strcmp(ACE_TEXT ("1"), current_arg) == 0))
             {
               this->shutdown_orb_ =
                             static_cast<bool> (ACE_OS::atoi(current_arg));
             }
-          if (current_arg != 0)
+          if (current_arg != nullptr)
             arg_shifter.consume_arg ();
         }
       else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-ShutdownDispatchingORB")) == 0)
         {
           current_arg = arg_shifter.get_the_parameter
                               (ACE_TEXT("-ShutdownDispatchingORB"));
-          if (current_arg != 0 &&
+          if (current_arg != nullptr &&
               (ACE_OS::strcmp(ACE_TEXT ("0"), current_arg) == 0 ||
                ACE_OS::strcmp(ACE_TEXT ("1"), current_arg) == 0))
             {
               this->shutdown_dispatching_orb_ =
                             static_cast<bool> (ACE_OS::atoi(current_arg));
             }
-          if (current_arg != 0)
+          if (current_arg != nullptr)
             arg_shifter.consume_arg ();
         }
       else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-UseSeparateDispatchingORB")) == 0)
         {
           current_arg = arg_shifter.get_the_parameter
                               (ACE_TEXT("-UseSeparateDispatchingORB"));
-          if (current_arg != 0 &&
+          if (current_arg != nullptr &&
               (ACE_OS::strcmp(ACE_TEXT ("0"), current_arg) == 0 ||
                ACE_OS::strcmp(ACE_TEXT ("1"), current_arg) == 0))
             {
@@ -534,10 +534,10 @@ TAO_Notify_Service_Driver::parse_args (int argc, ACE_TCHAR * argv[])
                               ACE_TEXT ("WARNING: Unrecognized ")
                               ACE_TEXT ("argument (%s) to ")
                               ACE_TEXT ("-UseSeparateDispatchingORB.\n"),
-                              (current_arg == 0 ? ACE_TEXT ("''") : current_arg)));
+                              (current_arg == nullptr ? ACE_TEXT ("''") : current_arg)));
                 }
             }
-          if (current_arg != 0)
+          if (current_arg != nullptr)
             arg_shifter.consume_arg ();
         }
       else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-Boot")) == 0)
@@ -672,7 +672,7 @@ LoggingWorker::start ()
         if (this->ns_->logging_interval_ > ACE_Time_Value::zero)
         {
           timer_id_ = this->ns_->orb_->orb_core()->reactor()->
-              schedule_timer (logging_strategy, 0, this->ns_->logging_interval_,
+              schedule_timer (logging_strategy, nullptr, this->ns_->logging_interval_,
                               this->ns_->logging_interval_);
           if (timer_id_ == -1)
             {

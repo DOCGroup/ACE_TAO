@@ -12,7 +12,7 @@
 #if defined (ACE_HAS_TLI)
 
 // Name of the program.
-static ACE_TCHAR const *program_name;
+static ACE_TCHAR const *program_name {};
 
 // Port number to use.
 static u_short port_number = ACE_DEFAULT_THR_PORT;
@@ -59,7 +59,7 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   parse_args (argc, argv);
-  void *cp;
+  void *cp {};
   char buf[BUFSIZ];
   ACE_TLI_Stream sc;
   ACE_TLI_Connector con;

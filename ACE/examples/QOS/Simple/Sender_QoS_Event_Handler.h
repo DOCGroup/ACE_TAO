@@ -38,7 +38,7 @@ public:
 
 private:
   ACE_SOCK_Dgram_Mcast_QoS dgram_mcast_qos_;
-  ACE_QoS_Session *qos_session_;
+  ACE_QoS_Session *qos_session_ {};
 };
 
 #endif  /* SENDER_QOS_EVENT_HANDLER_H */

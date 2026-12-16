@@ -74,7 +74,7 @@ ServantManager_i::obtain_servant (ACE_TCHAR const *str,
     reinterpret_cast<SERVANT_FACTORY> (function);
 
   // Checking whether it is possible to create the servant.
-  if (servant_creator == 0)
+  if (servant_creator == nullptr)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "%p",
                        dll->error ()),

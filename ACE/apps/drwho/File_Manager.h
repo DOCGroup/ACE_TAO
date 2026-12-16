@@ -33,8 +33,8 @@ private:
   int number_of_friends;
   int max_key_length;
 
-  char *buffer_ptr;
-  char *current_ptr;
+  char *buffer_ptr {};
+  char *current_ptr {};
   int buffer_size;
 
   int open_friends_file (char const *filename);

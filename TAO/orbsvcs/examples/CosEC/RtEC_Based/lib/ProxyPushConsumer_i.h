@@ -56,7 +56,7 @@ private:
   RtecEventChannelAdmin::ProxyPushConsumer_var proxypushconsumer_;
 
   /// The Rtec PushSupplier wrapper used by the Rtec ProxyPushConsumer.
-  TAO_CosEC_PushSupplierWrapper *wrapper_;
+  TAO_CosEC_PushSupplierWrapper *wrapper_ {};
 };
 
 #include /**/ "ace/post.h"

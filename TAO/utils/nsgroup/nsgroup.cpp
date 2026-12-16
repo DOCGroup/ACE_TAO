@@ -108,11 +108,11 @@ private:
   NSGROUP_COMMAND nsgroup_cmd_;
 
   /// parsed command line arguments
-  ACE_TCHAR const *group_arg_;
-  ACE_TCHAR const *policy_arg_;
-  ACE_TCHAR const *location_arg_;
-  ACE_TCHAR const *ior_arg_;
-  ACE_TCHAR const *namepath_arg_;
+  ACE_TCHAR const *group_arg_ {};
+  ACE_TCHAR const *policy_arg_ {};
+  ACE_TCHAR const *location_arg_ {};
+  ACE_TCHAR const *ior_arg_ {};
+  ACE_TCHAR const *namepath_arg_ {};
 };
 
 
@@ -302,7 +302,7 @@ NSGROUP::parse_command_line ()
     long_only
   );
 
-  this->group_arg_ = 0;
+  this->group_arg_ = nullptr;
   if (get_opts.long_option (ACE_TEXT ("group"),
                            'g',
                            ACE_Get_Opt::ARG_REQUIRED) != 0)
@@ -310,7 +310,7 @@ NSGROUP::parse_command_line ()
                        ACE_TEXT ("Unable to add long option 'g'\n")),
                       NSGROUP_NONE);
 
-  this->policy_arg_ = 0;
+  this->policy_arg_ = nullptr;
   if (get_opts.long_option (ACE_TEXT ("policy"),
                            'p',
                            ACE_Get_Opt::ARG_REQUIRED) != 0)
@@ -318,7 +318,7 @@ NSGROUP::parse_command_line ()
                        ACE_TEXT ("Unable to add long option 'p'\n")),
                       NSGROUP_NONE);
 
-  this->location_arg_ = 0;
+  this->location_arg_ = nullptr;
   if (get_opts.long_option (ACE_TEXT ("location"),
                            'l',
                            ACE_Get_Opt::ARG_REQUIRED) != 0)
@@ -326,7 +326,7 @@ NSGROUP::parse_command_line ()
                        ACE_TEXT ("Unable to add long option 'l'\n")),
                       NSGROUP_NONE);
 
-  this->ior_arg_ = 0;
+  this->ior_arg_ = nullptr;
   if (get_opts.long_option (ACE_TEXT ("ior"),
                            'i',
                            ACE_Get_Opt::ARG_REQUIRED) != 0)
@@ -334,7 +334,7 @@ NSGROUP::parse_command_line ()
                        ACE_TEXT ("Unable to add long option 'i'\n")),
                       NSGROUP_NONE);
 
-  this->namepath_arg_ = 0;
+  this->namepath_arg_ = nullptr;
   if (get_opts.long_option (ACE_TEXT ("name"),
                            'n',
                            ACE_Get_Opt::ARG_REQUIRED) != 0)

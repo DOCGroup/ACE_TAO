@@ -28,13 +28,13 @@ usage (ACE_TCHAR const* program)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  ACEXML_Char* filename = 0;
+  ACEXML_Char* filename {};
   int sax = 0;                  // Use SAXPrint handler or not.
   int str = 0;
 #ifdef USE_ZZIP
   int zip = 0;
 #endif
-  ACEXML_Char* url = 0;
+  ACEXML_Char* url {};
 
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("sf:lu:z"));
   int c;
@@ -72,7 +72,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
     }
 
-  if (str == 0 && filename == 0 && url == 0) {
+  if (str == 0 && filename == nullptr && url == nullptr) {
     usage(argv[0]);
     return -1;
   }
@@ -85,7 +85,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 #ifdef USE_ZZIP
   ACEXML_ZipCharStream* zstm = 0;
 #endif /* USE_ZZIP */
-  if (filename != 0)
+  if (filename != nullptr)
     {
 #ifdef USE_ZZIP
       if (zip)
@@ -112,7 +112,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 #endif /* USE_ZZIP */
     }
-  else if (url != 0)
+  else if (url != nullptr)
     {
       ACE_NEW_RETURN (ustm, ACEXML_HttpCharStream (), -1);
       if (ustm->open (url) != 0)
@@ -133,7 +133,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       stm = sstm;
     }
 
-  ACEXML_Char* name = (filename == 0) ? url : filename;
+  ACEXML_Char* name = (filename == nullptr) ? url : filename;
   if (sax == 0)
     ACE_NEW_RETURN (handler,
                     ACEXML_Print_Handler (name),

@@ -436,7 +436,7 @@ TAO_UIPMC_Transport::send_request (
                                   message_semantics) == -1 ||
       this->send_message (stream,
                           stub,
-                          0,
+                          nullptr,
                           message_semantics,
                           max_wait_time) == -1)
     {

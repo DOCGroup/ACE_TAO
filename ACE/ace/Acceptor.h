@@ -61,7 +61,7 @@ public:
   using stream_type = typename SVC_HANDLER::stream_type;
 
   /// "Do-nothing" constructor.
-  ACE_Acceptor (ACE_Reactor * = 0,
+  ACE_Acceptor (ACE_Reactor * = nullptr,
                 int use_select = ACE_DEFAULT_ACCEPTOR_USE_SELECT);
 
   /**
@@ -462,28 +462,28 @@ protected:
   // = Strategy objects.
 
   /// Creation strategy for an Acceptor.
-  CREATION_STRATEGY *creation_strategy_;
+  CREATION_STRATEGY *creation_strategy_ {};
 
   /// true if {Acceptor} created the creation strategy and thus should
   /// delete it, else false.
   bool delete_creation_strategy_;
 
   /// Accept strategy for an {Acceptor}.
-  ACCEPT_STRATEGY *accept_strategy_;
+  ACCEPT_STRATEGY *accept_strategy_ {};
 
   /// true if {Acceptor} created the accept strategy and thus should delete
   /// it, else false.
   bool delete_accept_strategy_;
 
   /// Concurrency strategy for an {Acceptor}.
-  CONCURRENCY_STRATEGY *concurrency_strategy_;
+  CONCURRENCY_STRATEGY *concurrency_strategy_ {};
 
   /// true if {Acceptor} created the concurrency strategy and thus should
   /// delete it, else false.
   bool delete_concurrency_strategy_;
 
   /// Scheduling strategy for an {Acceptor}.
-  SCHEDULING_STRATEGY *scheduling_strategy_;
+  SCHEDULING_STRATEGY *scheduling_strategy_ {};
 
   /// true if {Acceptor} created the scheduling strategy and thus should
   /// delete it, else false.
@@ -492,10 +492,10 @@ protected:
   // = Service information objects.
 
   /// Name of the service.
-  ACE_TCHAR *service_name_;
+  ACE_TCHAR *service_name_ {};
 
   /// Description of the service.
-  ACE_TCHAR *service_description_;
+  ACE_TCHAR *service_description_ {};
 
   /// Address that the {Strategy_Acceptor} uses to listen for
   /// connections.
@@ -573,7 +573,7 @@ public:
   // = Explicit factory operation.
   /// Create a {SVC_HANDLER}, accept the connection into the
   /// {SVC_HANDLER}, and activate the {SVC_HANDLER}.
-  virtual int accept (SVC_HANDLER * = 0,
+  virtual int accept (SVC_HANDLER * = nullptr,
                       typename PEER_ACCEPTOR::PEER_ADDR *remote_addr = nullptr,
                       ACE_Synch_Options const &synch_options = ACE_Synch_Options::defaults,
                       bool restart = true,
@@ -671,7 +671,7 @@ private:
                         bool restart);
 
   /// Hold the svc_handler_ across asynchrony boundaries.
-  SVC_HANDLER *svc_handler_;
+  SVC_HANDLER *svc_handler_ {};
 
   /// Hold the restart flag across asynchrony boundaries.
   bool restart_;
@@ -680,7 +680,7 @@ private:
   PEER_ACCEPTOR peer_acceptor_;
 
   /// Concurrency strategy for an Acceptor.
-  ACE_Concurrency_Strategy<SVC_HANDLER> *concurrency_strategy_;
+  ACE_Concurrency_Strategy<SVC_HANDLER> *concurrency_strategy_ {};
 
   /// true if Acceptor created the concurrency strategy and thus should
   /// delete it, else false.

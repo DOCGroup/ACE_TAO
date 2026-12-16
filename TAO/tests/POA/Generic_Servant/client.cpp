@@ -4,7 +4,7 @@
 #include "ace/Read_Buffer.h"
 #include "testC.h"
 
-static ACE_TCHAR *IOR = 0;
+static ACE_TCHAR *IOR {};
 static int iterations = 1;
 static int oneway = 0;
 static int shutdown_server = 0;
@@ -59,7 +59,7 @@ parse_args (int argc, ACE_TCHAR **argv)
                           -1);
       }
 
-  if (IOR == 0)
+  if (IOR == nullptr)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Please specify the IOR for the servant\n"), -1);
 

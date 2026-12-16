@@ -75,13 +75,13 @@ protected:
 
 private:
   struct Event_Node {
-    TAO_Connection_Handler * ptr_;
+    TAO_Connection_Handler * ptr_ {};
     Event_Node *next_;
   };
 
   struct Event_Node *events_;
 
-  mutable TAO_Connection_Handler * winner_;
+  mutable TAO_Connection_Handler * winner_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

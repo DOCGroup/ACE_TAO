@@ -140,7 +140,7 @@ Client::test_define_property ()
   // Prepare a String and "define" that in the PropertySet.
   CORBA::String_var strvar (CORBA::string_dup ("Test_String"));
   anyval <<= strvar.in ();
-  char const * newstr;
+  char const * newstr {};
   anyval >>= newstr;
   propsetdef_->define_property ("string_property",
                                 anyval);
@@ -167,7 +167,7 @@ Client::test_get_all_property_names ()
   CosPropertyService::PropertyNames_out names_out (names_ptr);
 
   CosPropertyService::PropertyNamesIterator_var iterator_var;
-  CosPropertyService::PropertyNamesIterator_ptr iterator_ptr;
+  CosPropertyService::PropertyNamesIterator_ptr iterator_ptr {};
   CosPropertyService::PropertyNamesIterator_out iterator_out (iterator_ptr);
 
   propsetdef_->get_all_property_names (how_many,
@@ -181,7 +181,7 @@ Client::test_get_all_property_names ()
   // Print out the names in the names-sequence.
   if (TAO_debug_level > 0)
     {
-      if (names_var.ptr () != 0)
+      if (names_var.ptr () != nullptr)
         {
           CORBA::ULong len = names_var->length ();
 
@@ -192,7 +192,7 @@ Client::test_get_all_property_names ()
         }
 
       // Iterate thru and print out the names in the iterator, if any.
-      if (iterator_var.ptr () != 0)
+      if (iterator_var.ptr () != nullptr)
         {
           // Helper variables to stop the SunCC warnings on on foo.out
           // ().
@@ -246,7 +246,7 @@ Client::test_get_properties ()
   //names [2] = CORBA::string_dup ("no_property");
 
 
-  CosPropertyService::Properties *properties_ptr = 0;
+  CosPropertyService::Properties *properties_ptr {};
   CosPropertyService::Properties_out properties_out (properties_ptr);
 
   // Get the properties.
@@ -259,7 +259,7 @@ Client::test_get_properties ()
 
   if (TAO_debug_level > 0)
     {
-      if (properties.ptr () != 0)
+      if (properties.ptr () != nullptr)
         {
           // Go thru the properties and print them out, if they are not
           // _tc_void typed values.
@@ -278,7 +278,7 @@ Client::test_get_properties ()
               CORBA::ULong  ulong_val;
               CORBA::Float  float_val;
               CORBA::Double double_val;
-              char const *  string_val;
+              char const *  string_val {};
 
               if (properties [pi].property_value >>=
                   CORBA::Any::to_char (char_val))
@@ -432,9 +432,9 @@ Client::test_get_all_properties ()
   CORBA::ULong how_many = 1;
 
   // Helper variables to avoid SunCC warnings.
-  CosPropertyService::Properties *properties_ptr = 0;
+  CosPropertyService::Properties *properties_ptr {};
   CosPropertyService::Properties_out properties_out (properties_ptr);
-  CosPropertyService::PropertiesIterator_ptr iterator_ptr = 0;
+  CosPropertyService::PropertiesIterator_ptr iterator_ptr {};
   CosPropertyService::PropertiesIterator_out iterator_out (iterator_ptr);
 
   propsetdef_->get_all_properties (how_many,
@@ -448,7 +448,7 @@ Client::test_get_all_properties ()
   // Print out the properties now.
   if (TAO_debug_level > 0)
     {
-      if (properties.ptr () != 0)
+      if (properties.ptr () != nullptr)
         {
           CORBA::ULong len = properties->length ();
 
@@ -472,7 +472,7 @@ Client::test_get_all_properties ()
 
               if (properties [pi].property_value.type () == CORBA::_tc_string)
                 {
-                  char const* str;
+                  char const* str {};
                   properties [pi].property_value >>= str;
                   ACE_DEBUG ((LM_DEBUG,"%s\n", str));
                 }
@@ -487,10 +487,10 @@ Client::test_get_all_properties ()
         }
 
       // Pass thru the iterator.
-      if (iterator.ptr () != 0)
+      if (iterator.ptr () != nullptr)
         {
           // Helper variables to avoid warnings with .out () in SunCC.
-          CosPropertyService::Property* property_ptr = 0;
+          CosPropertyService::Property* property_ptr {};
           CosPropertyService::Property_out property_out (property_ptr);
 
           // Call the function.
@@ -529,7 +529,7 @@ Client::test_get_all_properties ()
 
               if (property->property_value.type () == CORBA::_tc_string)
                 {
-                  char const* str;
+                  char const* str {};
                   property->property_value >>= str;
                   ACE_DEBUG ((LM_DEBUG,"%s\n", str));
                 }
@@ -601,7 +601,7 @@ Client::test_define_property_with_mode ()
   // Prepare a String and "define" that in the PropertySet.
   CORBA::String_var strvar (CORBA::string_dup ("Test_String"));
   anyval <<= strvar.in ();
-  char const* newstr;
+  char const* newstr {};
   anyval >>= newstr;
 
   propsetdef_->define_property  ("string_property",

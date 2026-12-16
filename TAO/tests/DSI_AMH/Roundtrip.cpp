@@ -39,7 +39,7 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request,
       // list still has ownership of the item
       CORBA::NamedValue_ptr nv = list->item (0);
 
-      const char *arg;
+      const char *arg {};
       *(nv->value ()) >>= arg;
 
       CORBA::Boolean type_matches = false;
@@ -124,10 +124,10 @@ Roundtrip::_dispatch (TAO_ServerRequest &request,
 
   try
     {
-      TAO_AMH_DSI_Response_Handler_ptr rh_ptr;
+      TAO_AMH_DSI_Response_Handler_ptr rh_ptr {};
       ACE_NEW (rh_ptr, TAO_AMH_DSI_Response_Handler(request));
       TAO_AMH_DSI_Response_Handler_var rh(rh_ptr);
-      rh->init (request, 0);
+      rh->init (request, nullptr);
       // Delegate to user.
       this->invoke (dsi_request, rh.in());
     }

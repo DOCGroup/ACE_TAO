@@ -101,7 +101,7 @@ private:
   TAO_Condition &operator= (TAO_Condition<MUTEX> const &) = delete;
 
   /// Reference to mutex lock.
-  MUTEX *mutex_;
+  MUTEX *mutex_ {};
 
   /// A flag to indicate whether the lock needs to be deleted.
   bool delete_lock_;

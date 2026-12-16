@@ -110,9 +110,9 @@ protected:
 
   ACEXML_Element_Tree_Node *head_;
 
-  ACEXML_Element_Tree_Node *tail_;
+  ACEXML_Element_Tree_Node *tail_ {};
 
-  ACEXML_Element_Tree_List_Node *pop_next_;
+  ACEXML_Element_Tree_List_Node *pop_next_ {};
 };
 
 /**
@@ -138,7 +138,7 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 protected:
-  ACEXML_Element_Tree_List_Node *top_;
+  ACEXML_Element_Tree_List_Node *top_ {};
 };
 
 #if defined (__ACEXML_INLINE__)

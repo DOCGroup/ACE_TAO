@@ -74,7 +74,7 @@ ACE_Config_Scheduler::create (char const * entry_point)
 RtecScheduler::handle_t
 ACE_Config_Scheduler::lookup (char const * entry_point)
 {
-  RtecScheduler::RT_Info* rt_info = nullptr;
+  RtecScheduler::RT_Info* rt_info {};
   switch (impl->get_rt_info (entry_point, rt_info))
     {
     case BaseSchedImplType::SUCCEEDED:
@@ -94,13 +94,13 @@ ACE_Config_Scheduler::lookup (char const * entry_point)
 RtecScheduler::RT_Info*
 ACE_Config_Scheduler::get (RtecScheduler::handle_t handle)
 {
-  RtecScheduler::RT_Info* rt_info = nullptr;
+  RtecScheduler::RT_Info* rt_info {};
   switch (impl->lookup_rt_info (handle, rt_info))
     {
     case BaseSchedImplType::SUCCEEDED:
       {
         // IDL memory management semantics require that we return a copy.
-        RtecScheduler::RT_Info* copy;
+        RtecScheduler::RT_Info* copy {};
         ACE_NEW_RETURN (copy, RtecScheduler::RT_Info (*rt_info), nullptr);
         return copy;
       }
@@ -127,7 +127,7 @@ void ACE_Config_Scheduler::set (RtecScheduler::handle_t handle,
                                 CORBA::Long threads,
                                 RtecScheduler::Info_Type_t info_type)
 {
-  RtecScheduler::RT_Info* rt_info = nullptr;
+  RtecScheduler::RT_Info* rt_info {};
   switch (impl->lookup_rt_info (handle, rt_info))
     {
     case BaseSchedImplType::SUCCEEDED:
@@ -179,7 +179,7 @@ void ACE_Config_Scheduler::add_dependency (RtecScheduler::handle_t handle,
                                            RtecScheduler::Dependency_Type_t
                                              dependency_type)
 {
-  RtecScheduler::RT_Info* rt_info = nullptr;
+  RtecScheduler::RT_Info* rt_info {};
   switch (impl->lookup_rt_info (handle, rt_info))
     {
     case BaseSchedImplType::SUCCEEDED:
@@ -356,7 +356,7 @@ void ACE_Config_Scheduler::compute_scheduling (CORBA::Long minimum_priority,
        handle <= static_cast<RtecScheduler::handle_t> (impl->tasks ());
        ++handle)
     {
-      RtecScheduler::RT_Info* rt_info = nullptr;
+      RtecScheduler::RT_Info* rt_info {};
       switch (impl->lookup_rt_info (handle, rt_info))
         {
         case BaseSchedImplType::SUCCEEDED:
@@ -385,7 +385,7 @@ void ACE_Config_Scheduler::compute_scheduling (CORBA::Long minimum_priority,
          static_cast<RtecScheduler::Preemption_Priority_t> (impl->minimum_priority_queue ());
        ++priority)
     {
-      RtecScheduler::Config_Info* config_info = nullptr;
+      RtecScheduler::Config_Info* config_info {};
       switch (impl->lookup_config_info (priority, config_info))
         {
         case BaseSchedImplType::SUCCEEDED:
@@ -408,7 +408,7 @@ void ACE_Config_Scheduler::compute_scheduling (CORBA::Long minimum_priority,
   ACE_Scheduler_Factory::dump_schedule (*(infos.ptr()),
                                         *(dependencies.ptr()),
                                         *(configs.ptr()),
-                                        *(anomalies.ptr()), 0);
+                                        *(anomalies.ptr()), nullptr);
   ORBSVCS_DEBUG ((LM_DEBUG, "Dump done.\n"));
 }
 

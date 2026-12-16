@@ -22,7 +22,7 @@ TAO_FT_Endpoint_Selector_Factory::get_selector ()
       ACE_MT (ACE_GUARD_RETURN  (TAO_SYNCH_MUTEX,
                                  guard,
                                  this->mutex_,
-                                 0));
+                                 nullptr));
 
       // Double checked locking..
       if (this->ft_endpoint_selector_ == nullptr)

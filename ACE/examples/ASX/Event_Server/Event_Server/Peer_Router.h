@@ -26,17 +26,17 @@ class Peer_Router_Context;
 class Peer_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_SYNCH>
 {
 public:
-  Peer_Handler (Peer_Router_Context * = 0);
+  Peer_Handler (Peer_Router_Context * = nullptr);
   // Initialization method.
 
-  int open (void * = 0) override;
+  int open (void * = nullptr) override;
   // Called by the ACE_Acceptor::handle_input() to activate this
   // object.
 
   int handle_input (ACE_HANDLE) override;
   // Receive input from a peer.
 
-  int put (ACE_Message_Block *, ACE_Time_Value *tv = 0) override;
+  int put (ACE_Message_Block *, ACE_Time_Value *tv = nullptr) override;
   // Send output to a peer.  Note that this implementation "blocks" if
   // flow control occurs.  This is undesirable for "real"
   // applications.  The best way around this is to make the
@@ -44,7 +44,7 @@ public:
   // $ACE_ROOT/apps/Gateway/Gateway application.
 
 protected:
-  Peer_Router_Context *peer_router_context_;
+  Peer_Router_Context *peer_router_context_ {};
   // Pointer to router context.  This maintains the state that is
   // shared by both Tasks in a <Peer_Router> Module.
 };
@@ -92,7 +92,7 @@ public:
   void duplicate ();
 
 private:
-  Peer_Router *peer_router_;
+  Peer_Router *peer_router_ {};
   // Pointer to the <Peer_Router> that we are accepting for.
 
   /// @name Peer map aliases
@@ -142,7 +142,7 @@ protected:
   using inherited = ACE_Task<ACE_SYNCH>;
 
 private:
-  Peer_Router_Context *peer_router_context_;
+  Peer_Router_Context *peer_router_context_ {};
   // Reference to the context shared by the writer and reader Tasks,
   // e.g., in the <Consumer_Router> and <Supplier_Router> Modules.
 

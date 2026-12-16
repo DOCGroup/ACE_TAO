@@ -15,7 +15,7 @@ StructuredEventConsumer_i::push_structured_event (
 {
   std::cout << "event received " << std::endl;
 
-  char const *value = nullptr;
+  char const *value {};
 
   for (CORBA::ULong i = 0; i < event.filterable_data.length (); ++i)
     {

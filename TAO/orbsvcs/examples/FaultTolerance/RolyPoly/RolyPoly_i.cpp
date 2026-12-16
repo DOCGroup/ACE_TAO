@@ -21,7 +21,7 @@ get_state ()
   return state._retn ();
   */
 
-  return 0;
+  return nullptr;
 }
 
 

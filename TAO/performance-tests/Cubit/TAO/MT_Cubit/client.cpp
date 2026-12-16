@@ -83,7 +83,7 @@ Client_i::Client_i ()
 Client_i::~Client_i ()
 {
   delete this->high_priority_client_;
-  if (this->low_priority_client_ != 0)
+  if (this->low_priority_client_ != nullptr)
     // Delete the low priority task array.
     for (u_int i = this->num_low_priority_;
          i > 0;
@@ -204,7 +204,7 @@ Client_i::get_context_switches ()
 void
 Client_i::output_latency ()
 {
-  FILE *latency_file_handle = 0;
+  FILE *latency_file_handle {};
   char latency_file[BUFSIZ];
   char buffer[BUFSIZ];
 
@@ -235,7 +235,7 @@ Client_i::output_latency ()
         this->ts_->global_jitter_array_ [j]->begin ();
 
       u_int i = 0;
-      ACE_timer_t *latency = 0;
+      ACE_timer_t *latency {};
 
       for (iterator.first ();
            (i < (j == 0

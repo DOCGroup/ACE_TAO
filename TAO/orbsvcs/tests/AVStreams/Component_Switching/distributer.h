@@ -198,10 +198,10 @@ protected:
   RECEIVER_ENDPOINT_STRATEGY receiver_endpoint_strategy_;
 
   //// The distributer receiver multimedia device
-  TAO_MMDevice *distributer_receiver_mmdevice_;
+  TAO_MMDevice *distributer_receiver_mmdevice_ {};
 
   //// The distributer receiver multimedia device
-  TAO_MMDevice *distributer_sender_mmdevice_;
+  TAO_MMDevice *distributer_sender_mmdevice_ {};
 
   //// The name of the sender to connect to.
   ACE_CString sender_name_;

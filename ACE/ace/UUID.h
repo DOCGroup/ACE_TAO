@@ -252,7 +252,7 @@ namespace ACE_Utils
     /// The UUID generator persistent state.
     UUID_State uuid_state_;
 
-    ACE_SYNCH_MUTEX* lock_;
+    ACE_SYNCH_MUTEX* lock_ {};
 
     bool destroy_lock_;
 

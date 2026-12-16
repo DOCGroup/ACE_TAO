@@ -69,7 +69,7 @@ public:
                 int iovcnt,
                 ACE_Time_Value *s = nullptr) override;
 protected:
-  TAO_AV_UDP_MCast_Flow_Handler *handler_;
+  TAO_AV_UDP_MCast_Flow_Handler *handler_ {};
   ACE_INET_Addr peer_addr_;
   ACE_INET_Addr local_addr_;
 };
@@ -92,7 +92,7 @@ public:
   ACE_Event_Handler *event_handler () override { return this; }
   void set_peer_addr (ACE_INET_Addr *peer_addr);
 protected:
-  ACE_INET_Addr *peer_addr_;
+  ACE_INET_Addr *peer_addr_ {};
   ACE_SOCK_Dgram_Mcast *dgram_mcast_;
 };
 

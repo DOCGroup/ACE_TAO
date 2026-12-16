@@ -5,7 +5,7 @@
 int
 HTTP_Base::receive (ACE_Message_Block &mb)
 {
-  if (this->line () == 0)
+  if (this->line () == nullptr)
     {
       if (this->extract_line (mb) == 0)
         return 0;
@@ -195,7 +195,7 @@ HTTP_Base::build_headers (JAWS_Headers *new_headers)
                || data->header_type () == HTTP_HCodes::APPENDTO_HEADER)
         {
           data2 = this->headers ()->find (data->header_name ());
-          if (data2 != 0)
+          if (data2 != nullptr)
             {
               if (data->header_type () == HTTP_HCodes::APPENDTO_HEADER)
                 {
@@ -242,11 +242,11 @@ HTTP_Base::build_headers (JAWS_Headers *new_headers)
 int
 HTTP_Base::deliver_header_name (JAWS_Header_Data *&data)
 {
-  data = 0;
+  data = nullptr;
 
   for (;;)
     {
-      if ((data = this->iter_.next ()) == 0)
+      if ((data = this->iter_.next ()) == nullptr)
         {
           // No more headers, deliver final "\r\n"
           this->mb_->copy ("\r\n", 2);

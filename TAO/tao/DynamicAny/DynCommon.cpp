@@ -220,7 +220,7 @@ TAO_DynCommon::insert_reference (CORBA::Object_ptr value)
             }
 
           TAO_InputCDR in (cdr);
-          TAO::Unknown_IDL_Type *unk = nullptr;
+          TAO::Unknown_IDL_Type *unk {};
           ACE_NEW (unk,
                    TAO::Unknown_IDL_Type (this->type_.in (),
                                           in));
@@ -376,7 +376,7 @@ TAO_DynCommon::insert_val (CORBA::ValueBase *value)
         }
 
       TAO_InputCDR in (out);
-      TAO::Unknown_IDL_Type *unk = nullptr;
+      TAO::Unknown_IDL_Type *unk {};
       ACE_NEW (unk,
                TAO::Unknown_IDL_Type (this->type_.in (), in));
       this->any_.replace (unk);
@@ -464,7 +464,7 @@ TAO_DynCommon::get_string ()
           throw DynamicAny::DynAny::TypeMismatch ();
         }
 
-      char *retval = nullptr;
+      char *retval {};
 
       CORBA::ULong const bound =
         unaliased_tc->length ();
@@ -603,7 +603,7 @@ TAO_DynCommon::get_wstring ()
       CORBA::TypeCode_var unaliased_tc =
         this->check_type_and_unalias (CORBA::_tc_wstring);
 
-      CORBA::WChar *retval = nullptr;
+      CORBA::WChar *retval {};
 
       CORBA::ULong bound =
         unaliased_tc->length ();
@@ -631,17 +631,17 @@ TAO_DynCommon::get_any ()
     }
   else
     {
-      CORBA::Any const *tmp = nullptr;
+      CORBA::Any const *tmp {};
 
       if ((this->any_ >>= tmp) == 0)
         {
           throw DynamicAny::DynAny::TypeMismatch ();
         }
 
-      CORBA::Any *retval = nullptr;
+      CORBA::Any *retval {};
       ACE_NEW_RETURN (retval,
                       CORBA::Any (*tmp),
-                      0);
+                      nullptr);
       return retval;
     }
 }
@@ -867,7 +867,7 @@ TAO_DynCommon::insert_abstract (CORBA::AbstractBase_ptr value)
             }
 
           TAO_InputCDR in (out);
-          TAO::Unknown_IDL_Type *unk = nullptr;
+          TAO::Unknown_IDL_Type *unk {};
           ACE_NEW (unk,
                    TAO::Unknown_IDL_Type (this->type_.in (), in));
           this->any_.replace (unk);

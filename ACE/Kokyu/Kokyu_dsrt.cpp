@@ -78,7 +78,7 @@ create_DSRT_dispatcher (DSRT_ConfigInfo const& config_info)
                       DSRT_CV_Dispatcher_Impl<DSRT_Scheduler_Traits>(
                       config_info.sched_policy_,
                       config_info.sched_scope_),
-                      0);
+                      nullptr);
       break;
     }
 

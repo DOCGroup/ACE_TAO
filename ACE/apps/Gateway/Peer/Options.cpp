@@ -116,8 +116,8 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
 
             for (ACE_TCHAR *flag = ACE_OS::strtok (get_opt.opt_arg (),
                                                    ACE_TEXT ("|"));
-                 flag != 0;
-                 flag = ACE_OS::strtok (0, ACE_TEXT ("|")))
+                 flag != nullptr;
+                 flag = ACE_OS::strtok (nullptr, ACE_TEXT ("|")))
               if (ACE_OS::strncasecmp (flag, ACE_TEXT ("C"), 1) == 0)
                 {
                   ACE_SET_BITS (this->options_,
@@ -142,8 +142,8 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
 
             for (ACE_TCHAR *flag = ACE_OS::strtok (get_opt.opt_arg (),
                                                    ACE_TEXT ("|"));
-                 flag != 0;
-                 flag = ACE_OS::strtok (0, ACE_TEXT ("|")))
+                 flag != nullptr;
+                 flag = ACE_OS::strtok (nullptr, ACE_TEXT ("|")))
               if (ACE_OS::strncasecmp (flag, ACE_TEXT ("C"), 1) == 0)
                 {
                   ACE_SET_BITS (this->options_,

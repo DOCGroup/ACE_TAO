@@ -23,19 +23,19 @@ public:
   void schedule_timer ( long *timer_id
                       , ACE_Time_Value const &delta
                       , JAWS_Event_Completer *completer
-                      , void *act = 0
+                      , void *act = nullptr
                       );
 
   void schedule_absolute_timer ( long *timer_id
                                , ACE_Time_Value const &tv
                                , JAWS_Event_Completer *completer
-                               , void *act = 0
+                               , void *act = nullptr
                                );
 
   void schedule_interval_timer ( long *timer_id
                                , ACE_Time_Value const &interval
                                , JAWS_Event_Completer *completer
-                               , void *act = 0
+                               , void *act = nullptr
                                );
 
   void cancel_timer (long timer_id) override;

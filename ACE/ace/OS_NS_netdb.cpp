@@ -96,8 +96,8 @@ ACE_OS::getmacaddress (struct macaddr_node_t *node)
 
   // It's easiest to know the first MAC-using interface. Use the BSD
   // getifaddrs function that simplifies access to connected interfaces.
-  struct ifaddrs *ifap = nullptr;
-  struct ifaddrs *p_if = nullptr;
+  struct ifaddrs *ifap {};
+  struct ifaddrs *p_if {};
 
   if (::getifaddrs (&ifap) != 0)
     return -1;
@@ -176,7 +176,7 @@ ACE_OS::getmacaddress (struct macaddr_node_t *node)
   int numif = ifc.ifc_len / sizeof(struct ifreq);
 
   // find first eligible device
-  struct ifreq* ifr = nullptr;
+  struct ifreq* ifr {};
   for (int i=0; i< numif ;++i)
     {
       ifr = &ifr_buf[i];
@@ -226,7 +226,7 @@ ACE_OS::getmacaddress (struct macaddr_node_t *node)
   char buffer[BUFFERSIZE];
 
   struct ifconf ifc;
-  struct ifreq* ifr = nullptr;
+  struct ifreq* ifr {};
 
   ACE_HANDLE handle =
     ACE_OS::socket (AF_INET, SOCK_DGRAM, 0);
@@ -341,7 +341,7 @@ ACE_OS::getaddrinfo_emulation (char const *name, addrinfo **result)
   int herr = 0;
   const hostent *host = ACE_OS::gethostbyname_r (name, &entry, buffer, &herr);
 
-  if (host == 0)
+  if (host == nullptr)
     {
       switch (herr)
         {
@@ -359,7 +359,7 @@ ACE_OS::getaddrinfo_emulation (char const *name, addrinfo **result)
               entry.h_length = sizeof (in_addr);
               entry.h_addr_list = (char **) (buffer + sizeof (in_addr));
               entry.h_addr_list[0] = buffer;
-              entry.h_addr_list[1] = 0;
+              entry.h_addr_list[1] = nullptr;
               break;
             }
           // fall-through

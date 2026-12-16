@@ -88,7 +88,7 @@ public:
 
 private:
   /// Network "device" we are using.
-  char const *device_;
+  char const *device_ {};
 
   /// Number of connections to queue.
   int backlog_;
@@ -100,10 +100,10 @@ private:
   int handle_async_event (bool restart, int rwflag);
 
   /// Used for queueing up pending requests.
-  ACE_TLI_Request_Queue *queue_;
+  ACE_TLI_Request_Queue *queue_ {};
 
   /// Used for handling disconnects
-  struct t_discon *disp_;
+  struct t_discon *disp_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

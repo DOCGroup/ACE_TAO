@@ -125,12 +125,12 @@ TAO_RT_Thread_Lane_Resources_Manager::tp_manager ()
 TAO_Thread_Lane_Resources_Manager *
 TAO_RT_Thread_Lane_Resources_Manager_Factory::create_thread_lane_resources_manager (TAO_ORB_Core &core)
 {
-  TAO_Thread_Lane_Resources_Manager *manager = nullptr;
+  TAO_Thread_Lane_Resources_Manager *manager {};
 
   /// Create the RT Thread Lane Resources Manager.
   ACE_NEW_RETURN (manager,
                   TAO_RT_Thread_Lane_Resources_Manager (core),
-                  0);
+                  nullptr);
 
   return manager;
 }

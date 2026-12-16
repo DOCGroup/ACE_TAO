@@ -61,7 +61,7 @@ public:
   int client_leader_thread_;
 
   /// Lane for this thread.
-  void *lane_;
+  void *lane_ {};
 
   /// Generic container for thread-specific objects.
   ACE_Array_Base<void *> ts_objects_;
@@ -73,7 +73,7 @@ public:
   /// Pointer to the ORB core.  Needed to get access to the TSS
   /// cleanup functions for the TSS objects stored in the TSS object
   /// array in this class.
-  TAO_ORB_Core *orb_core_;
+  TAO_ORB_Core *orb_core_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

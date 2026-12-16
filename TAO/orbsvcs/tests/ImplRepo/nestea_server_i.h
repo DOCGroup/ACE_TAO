@@ -43,7 +43,7 @@ private:
   int argc_;
 
   /// The command line arguments.
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 
   CORBA::ORB_var orb_;
 

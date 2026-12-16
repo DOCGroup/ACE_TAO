@@ -149,7 +149,7 @@ TAO_Offer_Importer::perform_queries_with_policies (
                                 offer_iterator.out(),
                                 limits_applied.out());
 
-          CORBA::ULong seqlen = (offer_seq.ptr() == 0 ? 0 :
+          CORBA::ULong seqlen = (offer_seq.ptr() == nullptr ? 0 :
                                  offer_seq->length ());
           CORBA::ULong itrlen = (CORBA::is_nil(offer_iterator.in()) ? 0 :
                                  offer_iterator->max_left ());

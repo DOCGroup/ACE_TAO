@@ -190,7 +190,7 @@ join_object_group (CORBA::ORB_ptr orb,
         }
     }
 
-  Roundtrip * roundtrip_impl;
+  Roundtrip * roundtrip_impl {};
   ACE_NEW_THROW_EX (roundtrip_impl,
                     Roundtrip (orb),
                     CORBA::NO_MEMORY ());
@@ -234,7 +234,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   try
     {
-      ORBInitializer *initializer = 0;
+      ORBInitializer *initializer {};
       ACE_NEW_RETURN (initializer,
                       ORBInitializer,
                       -1);  // No exceptions yet!
@@ -271,7 +271,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CosLoadBalancing::LoadManager_var load_manager =
         CosLoadBalancing::LoadManager::_narrow (lm_object.in ());
 
-      RPS_Monitor * monitor_servant;
+      RPS_Monitor * monitor_servant {};
       ACE_NEW_THROW_EX (monitor_servant,
                         RPS_Monitor (initializer->interceptor ()),
                         CORBA::NO_MEMORY ());
@@ -299,7 +299,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // If the ior_output_file exists, output the ior to it
       FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-      if (output_file == 0)
+      if (output_file == nullptr)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot open output file for writing IOR: %s",
                            ior_output_file),

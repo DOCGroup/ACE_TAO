@@ -49,10 +49,10 @@ public:
 
 protected:
   /// The starting command. each command executes the next one when done.
-  TAO_Notify_Tests_Command* start_command_;
+  TAO_Notify_Tests_Command* start_command_ {};
 
   /// Last command initialized.
-  TAO_Notify_Tests_Command* last_command_;
+  TAO_Notify_Tests_Command* last_command_ {};
 
   /// The factory map.
   ACE_Hash_Map_Manager <ACE_CString, TAO_Notify_Tests_Command_Factory*, TAO_SYNCH_MUTEX> factory_map_;
