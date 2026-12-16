@@ -58,7 +58,7 @@ ACE_Configuration_Section_Key::ACE_Configuration_Section_Key (ACE_Configuration_
 ACE_Configuration_Section_Key&
 ACE_Configuration_Section_Key::operator= (ACE_Configuration_Section_Key const& rhs)
 {
-  if (this != &rhs)
+  if (this != std::addressof (rhs))
     {
       if (key_)
         key_->dec_ref ();
@@ -1050,7 +1050,7 @@ ACE_Configuration_Value_IntId::ACE_Configuration_Value_IntId (ACE_Configuration_
 
 ACE_Configuration_Value_IntId& ACE_Configuration_Value_IntId::operator= (ACE_Configuration_Value_IntId const& rhs)
 {
-  if (this != &rhs)
+  if (this != std::addressof (rhs))
     {
       type_ = rhs.type_;
       data_ = rhs.data_;
@@ -1077,7 +1077,7 @@ ACE_Configuration_ExtId::ACE_Configuration_ExtId (ACE_Configuration_ExtId const&
 
 ACE_Configuration_ExtId& ACE_Configuration_ExtId::operator= (ACE_Configuration_ExtId const& rhs)
 {
-  if (this != &rhs)
+  if (this != std::addressof (rhs))
     name_ = rhs.name_;
 
   return *this;
@@ -1127,7 +1127,7 @@ ACE_Configuration_Section_IntId::ACE_Configuration_Section_IntId (ACE_Configurat
 ACE_Configuration_Section_IntId&
 ACE_Configuration_Section_IntId::operator= (ACE_Configuration_Section_IntId const& rhs)
 {
-  if (this != &rhs)
+  if (this != std::addressof (rhs))
     {
       value_hash_map_ = rhs.value_hash_map_;
       section_hash_map_ = rhs.section_hash_map_;
@@ -1718,7 +1718,7 @@ ACE_Configuration_Heap::set_string_value (ACE_Configuration_Section_Key const& k
                                           ACE_TString const& value)
 {
   ACE_ASSERT (this->allocator_);
-  ACE_TCHAR const *t_name = name ? name : &this->NULL_String_;
+  ACE_TCHAR const *t_name = name ? name : std::addressof (this->NULL_String_);
   if (validate_value_name (t_name))
     return -1;
 
@@ -1775,7 +1775,7 @@ ACE_Configuration_Heap::set_integer_value (ACE_Configuration_Section_Key const& 
                                            u_int value)
 {
   ACE_ASSERT (this->allocator_);
-  ACE_TCHAR const *t_name = name ? name : &this->NULL_String_;
+  ACE_TCHAR const *t_name = name ? name : std::addressof (this->NULL_String_);
   if (validate_value_name (t_name))
     return -1;
 
@@ -1825,7 +1825,7 @@ ACE_Configuration_Heap::set_binary_value (ACE_Configuration_Section_Key const& k
                                           size_t length)
 {
   ACE_ASSERT (this->allocator_);
-  ACE_TCHAR const *t_name = name ? name : &this->NULL_String_;
+  ACE_TCHAR const *t_name = name ? name : std::addressof (this->NULL_String_);
   if (validate_value_name (t_name))
     return -1;
 
@@ -1882,7 +1882,7 @@ ACE_Configuration_Heap::get_string_value (ACE_Configuration_Section_Key const& k
                                           ACE_TString& value)
 {
   ACE_ASSERT (this->allocator_);
-  ACE_TCHAR const *t_name = name ? name : &this->NULL_String_;
+  ACE_TCHAR const *t_name = name ? name : std::addressof (this->NULL_String_);
   if (validate_value_name (t_name))
     return -1;
 
@@ -1922,7 +1922,7 @@ ACE_Configuration_Heap::get_integer_value (ACE_Configuration_Section_Key const& 
 {
   ACE_ASSERT (this->allocator_);
 
-  ACE_TCHAR const *t_name = name ? name : &this->NULL_String_;
+  ACE_TCHAR const *t_name = name ? name : std::addressof (this->NULL_String_);
   if (validate_value_name (t_name))
     return -1;
 
@@ -1972,7 +1972,7 @@ ACE_Configuration_Heap::get_binary_value (
   size_t& length)
 {
   ACE_ASSERT (this->allocator_);
-  ACE_TCHAR const *t_name = name ? name : &this->NULL_String_;
+  ACE_TCHAR const *t_name = name ? name : std::addressof (this->NULL_String_);
   if (validate_value_name (t_name))
     return -1;
 
@@ -2017,7 +2017,7 @@ ACE_Configuration_Heap::find_value (ACE_Configuration_Section_Key const& key,
                                     VALUETYPE& type_out)
 {
   ACE_ASSERT (this->allocator_);
-  ACE_TCHAR const *t_name = name ? name : &this->NULL_String_;
+  ACE_TCHAR const *t_name = name ? name : std::addressof (this->NULL_String_);
   if (validate_value_name (t_name))
     return -1;
 
@@ -2047,7 +2047,7 @@ ACE_Configuration_Heap::remove_value (ACE_Configuration_Section_Key const& key,
                                       ACE_TCHAR const* name)
 {
   ACE_ASSERT (this->allocator_);
-  ACE_TCHAR const *t_name = name ? name : &this->NULL_String_;
+  ACE_TCHAR const *t_name = name ? name : std::addressof (this->NULL_String_);
   if (validate_value_name (t_name))
     return -1;
 

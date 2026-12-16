@@ -16,6 +16,7 @@
 #include "ace/OS_main.h"
 #include "ace/OS_NS_fcntl.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -54,7 +55,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                           -1);
 
       // Read from it
-      if (blob.read (&mb, options->length_, options->offset_) == -1)
+      if (blob.read (std::addressof (mb), options->length_, options->offset_) == -1)
         ACE_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("%p\n"),
                            ACE_TEXT ("read error")),
@@ -101,7 +102,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       mb.wr_ptr (mb.size ());
 
       // Write to the blob
-      if (blob.write (&mb, options->length_, options->offset_) == -1)
+      if (blob.write (std::addressof (mb), options->length_, options->offset_) == -1)
         ACE_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("%p\n"),
                            ACE_TEXT ("network write error")),

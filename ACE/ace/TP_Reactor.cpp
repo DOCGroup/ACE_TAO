@@ -5,6 +5,7 @@
 #include "ace/Log_Category.h"
 #include "ace/Functor_T.h"
 #include "ace/OS_NS_sys_time.h"
+#include <memory>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/TP_Reactor.inl"
@@ -32,7 +33,7 @@ ACE_TP_Token_Guard::acquire_read_token (ACE_Time_Value *max_wait_time)
 
       ACE_MT (result = this->token_.acquire_read (&ACE_TP_Reactor::no_op_sleep_hook,
                                                   nullptr,
-                                                  &tv));
+                                                  std::addressof (tv)));
     }
   else
     {
@@ -70,7 +71,7 @@ ACE_TP_Token_Guard::acquire_token (ACE_Time_Value *max_wait_time)
 
       ACE_MT (result = this->token_.acquire (nullptr,
                                              nullptr,
-                                             &tv));
+                                             std::addressof (tv)));
     }
   else
     {
@@ -615,7 +616,7 @@ ACE_TP_Reactor::resumable_handler ()
 int
 ACE_TP_Reactor::handle_events (ACE_Time_Value &max_wait_time)
 {
-  return this->handle_events (&max_wait_time);
+  return this->handle_events (std::addressof (max_wait_time));
 }
 
 void

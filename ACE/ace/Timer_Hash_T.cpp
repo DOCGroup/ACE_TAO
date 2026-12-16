@@ -2,6 +2,7 @@
 #define ACE_TIMER_HASH_T_CPP
 
 #include "ace/Timer_Hash_T.h"
+#include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -200,7 +201,7 @@ ACE_Timer_Hash_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::first (
       // Check for an empty entry
       if (!this->timer_hash_.table_[this->position_]->is_empty ())
         {
-          this->iter_ = &this->timer_hash_.table_[this->position_]->iter ();
+          this->iter_ = std::addressof (this->timer_hash_.table_[this->position_]->iter ());
           this->iter_->first ();
           return;
         }
@@ -229,7 +230,7 @@ ACE_Timer_Hash_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::next ()
           // Check for an empty entry
           if (!this->timer_hash_.table_[this->position_]->is_empty ())
             {
-              this->iter_ = &this->timer_hash_.table_[this->position_]->iter ();
+              this->iter_ = std::addressof (this->timer_hash_.table_[this->position_]->iter ());
               this->iter_->first ();
               return;
             }
@@ -299,7 +300,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::ACE_Timer_Hash_T
        ++i)
     {
       ACE_NEW (this->table_[i],
-               BUCKET (&this->table_functor_,
+               BUCKET (std::addressof (this->table_functor_),
                       this->free_list_,
                       time_policy));
     }
@@ -333,7 +334,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::ACE_Timer_Hash_T
        ++i)
     {
       ACE_NEW (this->table_[i],
-               BUCKET (&this->table_functor_,
+               BUCKET (std::addressof (this->table_functor_),
                       this->free_list_,
                       time_policy));
     }

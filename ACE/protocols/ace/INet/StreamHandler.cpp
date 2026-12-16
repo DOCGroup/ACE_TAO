@@ -7,6 +7,7 @@
 #include "ace/OS_NS_errno.h"
 #include "ace/Countdown_Time.h"
 #include "ace/Truncate.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -66,7 +67,7 @@ namespace ACE
       {
         // always read non-blocking however much there is
         ACE_Time_Value to = ACE_Time_Value::zero;
-        return this->handle_input_i (MAX_INPUT_SIZE, &to);
+        return this->handle_input_i (MAX_INPUT_SIZE, std::addressof (to));
       }
 
     template <ACE_PEER_STREAM_1, ACE_SYNCH_DECL>
@@ -84,7 +85,7 @@ namespace ACE
         recv_cnt = this->peer ().recv_n (buffer,
                                          rdlen <= sizeof(buffer) ? rdlen : sizeof(buffer),
                                          timeout,
-                                         &bytes_in);
+                                         std::addressof (bytes_in));
 
         if (bytes_in > 0)
           {
@@ -95,7 +96,7 @@ namespace ACE
             ACE_NEW_RETURN (mb, ACE_Message_Block (bytes_in), -1);
             mb->copy (buffer, bytes_in);
             ACE_Time_Value nowait (ACE_OS::gettimeofday ());
-            if (this->putq (mb, &nowait) == -1)
+            if (this->putq (mb, std::addressof (nowait)) == -1)
               {
                 INET_ERROR (1, (LM_ERROR, DLINFO
                             ACE_TEXT ("ACE_IOS_StreamHandler - discarding input data, "),
@@ -127,7 +128,7 @@ namespace ACE
         if (this->use_timeout ())
           {
             ACE_Time_Value to = this->sync_opt_.timeout ();
-            return this->handle_output_i (&to);
+            return this->handle_output_i (std::addressof (to));
           }
         else
           return this->handle_output_i (0);
@@ -141,10 +142,10 @@ namespace ACE
         ACE_Message_Block *mb = 0;
         ACE_Time_Value nowait (ACE_OS::gettimeofday ());
         size_t bytes_out = 0;
-        if (-1 != this->getq (mb, &nowait))
+        if (-1 != this->getq (mb, std::addressof (nowait)))
           {
             ssize_t send_cnt =
-              this->peer ().send_n (mb->rd_ptr (), mb->length (), timeout, &bytes_out);
+              this->peer ().send_n (mb->rd_ptr (), mb->length (), timeout, std::addressof (bytes_out));
             if (bytes_out > 0)
               {
                 INET_HEX_DUMP (11, (LM_DEBUG, mb->rd_ptr (), bytes_out, DLINFO
@@ -206,7 +207,7 @@ namespace ACE
                   {
                     // Run the event loop.
                     result = this->reactor ()->handle_events (this->use_timeout () ?
-                                                                  &max_wait_time : 0);
+                                                                  std::addressof (max_wait_time) : 0);
                   }
 
                 if (result != -1)
@@ -215,7 +216,7 @@ namespace ACE
                                                   char_length,
                                                   char_size,
                                                   this->use_timeout () ?
-                                                        &max_wait_time : 0);
+                                                        std::addressof (max_wait_time) : 0);
                   }
 
                 if (result == -1)
@@ -254,7 +255,7 @@ namespace ACE
             // blocking for 1 char_size data
             size_t rdlen = MAX_INPUT_SIZE;
             ACE_Time_Value timeout = ACE_Time_Value::zero;
-            ACE_Time_Value* to = &timeout;
+            ACE_Time_Value* to = std::addressof (timeout);
             while ((this->connected_ || this->char_in_queue (char_size)) && char_length > 0)
               {
                 if (!this->char_in_queue (char_size))
@@ -270,7 +271,7 @@ namespace ACE
                                               char_length,
                                               char_size,
                                               this->use_timeout () ?
-                                                        &max_wait_time : 0);
+                                                        std::addressof (max_wait_time) : 0);
 
                 if (result == -1)
                   return result;
@@ -296,7 +297,7 @@ namespace ACE
                     // nothing has been read the first time round
                     // now start blocking read 1 char_size data at a time
                     rdlen = char_size;
-                    to = this->use_timeout () ? &max_wait_time : 0;
+                    to = this->use_timeout () ? std::addressof (max_wait_time) : 0;
                   }
               }
           }
@@ -329,7 +330,7 @@ namespace ACE
         while (!this->msg_queue ()->is_empty () && char_length > 0)
           {
             ACE_Message_Block *mb = 0;
-            if (this->getq (mb, &wait) == -1)
+            if (this->getq (mb, std::addressof (wait)) == -1)
               {
                 if (ACE_OS::last_error () == EWOULDBLOCK)
                   break; // timeout; queue still empty
@@ -446,14 +447,14 @@ namespace ACE
         // set notification strategy if reactive
         NotificationStrategyGuard ns_guard__(*this,
                                              use_reactor ?
-                                                &this->notification_strategy_ : 0);
+                                                std::addressof (this->notification_strategy_) : 0);
 
         size_t datasz = length * char_size;
         ACE_Message_Block *mb = 0;
         ACE_NEW_RETURN (mb, ACE_Message_Block (datasz), -1);
         mb->copy ((char const*)buf, datasz);
         ACE_Time_Value nowait (ACE_OS::gettimeofday ());
-        if (this->putq (mb, &nowait) == -1)
+        if (this->putq (mb, std::addressof (nowait)) == -1)
           {
             INET_ERROR (1, (LM_ERROR, DLINFO
                         ACE_TEXT ("(%d) ACE_IOS_StreamHandler - discarding output data, "),
@@ -480,7 +481,7 @@ namespace ACE
               {
                 // Run the event loop.
                 result = this->reactor ()->handle_events (this->use_timeout () ?
-                                                              &max_wait_time : 0);
+                                                              std::addressof (max_wait_time) : 0);
 
                 if (result == -1)
                   {
@@ -523,7 +524,7 @@ namespace ACE
             while (this->connected_)
               {
                 result = this->handle_output_i (this->use_timeout () ?
-                                                    &max_wait_time : 0);
+                                                    std::addressof (max_wait_time) : 0);
 
                 // If we got our message out, no need to run the event loop any
                 // further.

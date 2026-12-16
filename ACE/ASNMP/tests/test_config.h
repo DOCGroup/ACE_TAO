@@ -9,6 +9,7 @@
 #define ACE_TEST_CONFIG_H
 
 #include "ace/ACE.h"
+#include <memory>
 #include "ace/Log_Msg.h"
 #include "ace/OS_main.h"
 #include "ace/OS_NS_stdio.h"
@@ -136,7 +137,7 @@ ACE_Test_Output::set_output (ACE_TCHAR const *filename, int append)
 ofstream *
 ACE_Test_Output::output_file ()
 {
-  return &this->output_file_;
+  return std::addressof (this->output_file_);
 }
 
 void

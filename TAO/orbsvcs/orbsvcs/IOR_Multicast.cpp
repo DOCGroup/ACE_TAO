@@ -78,7 +78,7 @@ TAO_IOR_Multicast::init (char const *ior,
   else
     {
       actual_mcast_addr =
-        CORBA::string_alloc (static_cast<CORBA::ULong> (ACE_OS::strlen (mcast_addr)));
+        CORBA::string_alloc (static_cast<CORBA::ULong> (std::strlen (mcast_addr)));
 
       actual_mcast_addr = mcast_addr;
     }

@@ -7,6 +7,7 @@
 
 #include "ace/FILE_IO.h"
 #include "ace/SOCK_Stream.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Message_Block;
@@ -22,13 +23,13 @@ protected:
 
 public:
   // Initialization and termination methods.
-  Logging_Handler (ACE_FILE_IO &log_file): log_file_ (&log_file) {};
+  Logging_Handler (ACE_FILE_IO &log_file): log_file_ (std::addressof (log_file)) {};
   Logging_Handler (ACE_FILE_IO &log_file,
-                   ACE_HANDLE handle): log_file_ (&log_file)
+                   ACE_HANDLE handle): log_file_ (std::addressof (log_file))
     { logging_peer_.set_handle (handle); };
   Logging_Handler (ACE_FILE_IO &log_file,
                    ACE_SOCK_Stream const &logging_peer)
-    : log_file_ (&log_file), logging_peer_ (logging_peer) {};
+    : log_file_ (std::addressof (log_file)), logging_peer_ (logging_peer) {};
   Logging_Handler (ACE_SOCK_Stream const &logging_peer)
     : log_file_ (0), logging_peer_ (logging_peer) {};
   int close () { return logging_peer_.close (); };

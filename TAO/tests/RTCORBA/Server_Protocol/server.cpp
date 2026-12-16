@@ -6,6 +6,7 @@
 #include "tao/Policy_Set.h"
 #include "ace/Get_Opt.h"
 #include "tao/PortableServer/Root_POA.h"
+#include <memory>
 
 /// Implements the Test interface defined in test.idl.
 class Test_i : public POA_Test
@@ -286,7 +287,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       Test_i server_impl (orb.in ());
 
       PortableServer::ObjectId_var id =
-        poa->activate_object (&server_impl);
+        poa->activate_object (std::addressof (server_impl));
 
       CORBA::Object_var server =
         poa->id_to_reference (id.in ());

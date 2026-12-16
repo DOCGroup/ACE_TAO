@@ -21,6 +21,7 @@
 #include "ace/SOCK_Acceptor.h"
 #include "ace/Handle_Set.h"
 #include "ace/Time_Value.h"
+#include <memory>
 
 static const char ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
 
@@ -43,7 +44,7 @@ client (void *arg)
   ACE_SOCK_Stream cli_stream;
   ACE_SOCK_Connector con;
   ACE_Time_Value tv (ACE_DEFAULT_TIMEOUT);
-  ACE_Time_Value *timeout = &tv;
+  ACE_Time_Value *timeout = std::addressof (tv);
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) client: Connecting...\n")));
   // Initiate timed connection with server.
@@ -172,7 +173,7 @@ server (void *arg)
 
       ACE_DEBUG((LM_DEBUG, "(%P|%t) server: Waiting for connection...\n"));
 
-      int result = ACE::handle_read_ready (peer_acceptor->get_handle (), &tv);
+      int result = ACE::handle_read_ready (peer_acceptor->get_handle (), std::addressof (tv));
       ACE_TEST_ASSERT (tv == def_timeout);
 
       if (result == -1)
@@ -331,7 +332,7 @@ spawn (int num_clients)
               break;
             case 0:
               ACE_LOG_MSG->sync (ACE_TEXT ("MT_SOCK_Test-child"));
-              client (&server_addr);
+              client (std::addressof (server_addr));
               ACE_OS::exit (0);
               /* NOTREACHED */
             default:
@@ -339,7 +340,7 @@ spawn (int num_clients)
             }
         }
 
-      server ((void *) &peer_acceptor);
+      server ((void *) std::addressof (peer_acceptor));
 
       peer_acceptor.close();
 

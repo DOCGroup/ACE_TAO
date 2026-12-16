@@ -1,4 +1,5 @@
 #include "server.h"
+#include <memory>
 
 FTP_Server_FlowEndPoint::FTP_Server_FlowEndPoint ()
   :TAO_FlowConsumer ("Data",FTP_SERVER::instance ()->protocols (),FTP_SERVER::instance ()->format ())
@@ -132,7 +133,7 @@ Server::init (int argc, ACE_TCHAR *argv[])
 
       // Register the video mmdevice object with the ORB
       ACE_NEW_RETURN (this->mmdevice_,
-                      TAO_MMDevice (&this->reactive_strategy_),
+                      TAO_MMDevice (std::addressof (this->reactive_strategy_)),
                       -1);
 
       ACE_NEW_RETURN (this->fdev_,

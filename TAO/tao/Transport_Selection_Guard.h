@@ -7,6 +7,7 @@
 #define TAO_TRANSPORT_SELECTION_GUARD_H
 
 #include /**/ "ace/pre.h"
+#include <memory>
 
 #include "tao/TAO_Export.h"
 
@@ -86,7 +87,7 @@ namespace TAO
     }
 
   Transport_Selection_Guard& operator=(const Transport_Selection_Guard& rhs) {
-    if (this != &rhs)
+    if (this != std::addressof (rhs))
       {
 #if TAO_HAS_TRANSPORT_CURRENT == 1
         prev_ = rhs.prev_;

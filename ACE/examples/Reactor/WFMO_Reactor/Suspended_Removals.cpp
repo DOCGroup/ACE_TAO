@@ -13,6 +13,7 @@
 
 #include "ace/Reactor.h"
 #include "ace/WFMO_Reactor.h"
+#include <memory>
 
 class Event_Handler : public ACE_Event_Handler
 {
@@ -50,19 +51,19 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 {
   Event_Handler handler;
   ACE_WFMO_Reactor reactor;
-  ACE_Reactor base_reactor (&reactor);
+  ACE_Reactor base_reactor (std::addressof (reactor));
 
   ACE_Time_Value sleep_time (1);
 
   int result =
-    reactor.register_handler (&handler);
+    reactor.register_handler (std::addressof (handler));
   ACE_TEST_ASSERT (result == 0);
 
   ACE_WFMO_Reactor_Test::check_for_valid_state (reactor,
                                                 1, 0, 0, 0);
 
   result =
-    reactor.remove_handler (&handler,
+    reactor.remove_handler (std::addressof (handler),
                             ACE_Event_Handler::DONT_CALL |
                             ACE_Event_Handler::ALL_EVENTS_MASK);
   ACE_TEST_ASSERT (result == 0);
@@ -77,7 +78,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
                                                 0, 0, 0, 0);
 
   result =
-    reactor.register_handler (&handler);
+    reactor.register_handler (std::addressof (handler));
   ACE_TEST_ASSERT (result == 0);
 
   ACE_WFMO_Reactor_Test::check_for_valid_state (reactor,
@@ -90,14 +91,14 @@ ACE_TMAIN (int, ACE_TCHAR *[])
                                                 0, 0, 0, 0);
 
   result =
-    reactor.suspend_handler (&handler);
+    reactor.suspend_handler (std::addressof (handler));
   ACE_TEST_ASSERT (result == 0);
 
   ACE_WFMO_Reactor_Test::check_for_valid_state (reactor,
                                                 0, 1, 0, 0);
 
   result =
-    reactor.remove_handler (&handler,
+    reactor.remove_handler (std::addressof (handler),
                             ACE_Event_Handler::DONT_CALL |
                             ACE_Event_Handler::ALL_EVENTS_MASK);
   ACE_TEST_ASSERT (result == 0);
@@ -112,14 +113,14 @@ ACE_TMAIN (int, ACE_TCHAR *[])
                                                 0, 0, 0, 0);
 
   result =
-    reactor.register_handler (&handler);
+    reactor.register_handler (std::addressof (handler));
   ACE_TEST_ASSERT (result == 0);
 
   ACE_WFMO_Reactor_Test::check_for_valid_state (reactor,
                                                 1, 0, 0, 0);
 
   result =
-    reactor.suspend_handler (&handler);
+    reactor.suspend_handler (std::addressof (handler));
   ACE_TEST_ASSERT (result == 0);
 
   ACE_WFMO_Reactor_Test::check_for_valid_state (reactor,
@@ -132,14 +133,14 @@ ACE_TMAIN (int, ACE_TCHAR *[])
                                                 0, 0, 0, 0);
 
   result =
-    reactor.resume_handler (&handler);
+    reactor.resume_handler (std::addressof (handler));
   ACE_TEST_ASSERT (result == 0);
 
   ACE_WFMO_Reactor_Test::check_for_valid_state (reactor,
                                                 0, 0, 1, 0);
 
   result =
-    reactor.remove_handler (&handler,
+    reactor.remove_handler (std::addressof (handler),
                             ACE_Event_Handler::DONT_CALL |
                             ACE_Event_Handler::ALL_EVENTS_MASK);
   ACE_TEST_ASSERT (result == 0);

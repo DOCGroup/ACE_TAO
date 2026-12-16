@@ -1,5 +1,6 @@
 #include "ace/OS_NS_macros.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_errno.h"
 
 #if defined (ACE_LACKS_NETDB_REENTRANT_FUNCTIONS)
@@ -149,7 +150,7 @@ ACE_OS::gethostbyaddr_r (char const *addr,
     // And no aliases, so null-terminate h_aliases.
     result->h_aliases = &result->h_addr_list[1];
 
-    if (((2*sizeof(char*))+hp->h_length+ACE_OS::strlen (hp->h_name)+1) <= sizeof (ACE_HOSTENT_DATA))
+    if (((2*sizeof(char*))+hp->h_length+std::strlen (hp->h_name)+1) <= sizeof (ACE_HOSTENT_DATA))
     {
       result->h_name = (char *) result->h_addr_list[0] + hp->h_length;
       ACE_OS::strcpy (result->h_name, hp->h_name);
@@ -313,7 +314,7 @@ ACE_OS::gethostbyname_r (char const *name,
     // And no aliases, so null-terminate h_aliases.
     result->h_aliases = &result->h_addr_list[1];
 
-    if (((2*sizeof(char*))+hp->h_length+ACE_OS::strlen (hp->h_name)+1) <= sizeof (ACE_HOSTENT_DATA))
+    if (((2*sizeof(char*))+hp->h_length+std::strlen (hp->h_name)+1) <= sizeof (ACE_HOSTENT_DATA))
     {
       result->h_name = (char *) result->h_addr_list[0] + hp->h_length;
       ACE_OS::strcpy (result->h_name, hp->h_name);

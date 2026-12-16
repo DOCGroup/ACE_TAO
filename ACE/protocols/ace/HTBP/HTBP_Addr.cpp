@@ -1,5 +1,6 @@
 #include "HTBP_Addr.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -23,7 +24,7 @@ ACE::HTBP::Addr::set (u_short port,
                       char const host[],
                       char const *htid)
 {
-  if (htid != 0 && ACE_OS::strlen (htid) != 0)
+  if (htid != 0 && std::strlen (htid) != 0)
     return this->set_htid (htid);
   return this->ACE_INET_Addr::set(port,host);
 }

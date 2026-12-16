@@ -8,6 +8,7 @@
 #include "tao/ORB.h"
 #include "tao/Invocation_Adapter.h"
 #include "tao/Stub.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -77,7 +78,7 @@ TAO_IFR_Client_Adapter_Impl::get_interface_remote (
 
   TAO::Argument *_tao_signature [] =
     {
-      &_tao_retval
+      std::addressof (_tao_retval)
     };
 
   TAO::Invocation_Adapter _tao_call (

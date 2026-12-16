@@ -6,6 +6,7 @@
 #include "ace/UNIX_Addr.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_unistd.h"
@@ -98,7 +99,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   name[1] = '\0';
 #endif
   if (sd.send (name,
-               ACE_OS::strlen (name) + 1,
+               std::strlen (name) + 1,
                ACE_UNIX_Addr (rendezvous_dgram)) == -1)
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("send")),
                       -1);

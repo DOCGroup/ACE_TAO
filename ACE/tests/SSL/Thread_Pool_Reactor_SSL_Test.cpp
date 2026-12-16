@@ -38,9 +38,9 @@
 #include "ace/Signal.h"
 #include "ace/SSL/SSL_SOCK_Connector.h"
 #include "ace/SSL/SSL_SOCK_Acceptor.h"
+#include <memory>
 
 #include <cstring>
-#include <memory>
 
 #if defined (ACE_HAS_THREADS)
 
@@ -189,7 +189,7 @@ svr_worker (void *)
 {
   // Server thread function.
   int result =
-    ACE_Reactor::instance ()->run_reactor_event_loop (&reactor_event_hook);
+    ACE_Reactor::instance ()->run_reactor_event_loop (std::addressof (reactor_event_hook));
 
   if (result == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -334,8 +334,8 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   // Changed the default
   ACE_TP_Reactor sr;
-  ACE_Reactor new_reactor (&sr);
-  ACE_Reactor::instance (&new_reactor);
+  ACE_Reactor new_reactor (std::addressof (sr));
+  ACE_Reactor::instance (std::addressof (new_reactor));
 
   ACCEPTOR acceptor;
   ACE_INET_Addr accept_addr (rendezvous);

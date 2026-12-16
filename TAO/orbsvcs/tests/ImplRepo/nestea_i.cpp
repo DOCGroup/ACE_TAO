@@ -6,6 +6,7 @@
 #include "ace/FILE_IO.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 
 const size_t MAX_UINT32_STR_LEN = 11;  // Largest UINT32 is 8589934591 + NUL is 11 characters
 
@@ -119,7 +120,7 @@ Nestea_i::save_data ()
 
   ACE_OS::sprintf (str, "%d", this->cans_);
 
-  return file.send_n (str, ACE_OS::strlen (str) + 1);
+  return file.send_n (str, std::strlen (str) + 1);
 }
 
 // Loads bookshelf data from a file.

@@ -15,6 +15,7 @@
 #include "ace/Thread_Manager.h"
 #include "ace/TP_Reactor.h"
 #include "ace/Truncate.h"
+#include <memory>
 
 #include "Request_Handler.h"
 
@@ -227,8 +228,8 @@ class Client: public ACE_Task_Base
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
   ACE_TP_Reactor sr;
-  ACE_Reactor new_reactor (&sr);
-  ACE_Reactor::instance (&new_reactor);
+  ACE_Reactor new_reactor (std::addressof (sr));
+  ACE_Reactor::instance (std::addressof (new_reactor));
 
   ACCEPTOR acceptor;
   ACE_INET_Addr accept_addr (rendezvous);

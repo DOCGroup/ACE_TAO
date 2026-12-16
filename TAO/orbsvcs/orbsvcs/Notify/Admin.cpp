@@ -18,6 +18,7 @@
 #include "orbsvcs/Notify/Supplier_Map.h"
 #include "orbsvcs/Notify/ConsumerAdmin.h"
 #include "orbsvcs/Notify/SupplierAdmin.h"
+#include <memory>
 
 #include "tao/debug.h"
 
@@ -141,7 +142,7 @@ TAO_Notify_Admin::save_persistent (TAO_Notify::Topology_Saver& saver)
 
       TAO_Notify::Save_Persist_Worker<TAO_Notify_Proxy>
         wrk(saver, want_all_children);
-      this->proxy_container().collection()->for_each(&wrk);
+      this->proxy_container().collection()->for_each(std::addressof (wrk));
 
       saver.end_object(this->id(), type);
     }
@@ -192,7 +193,7 @@ TAO_Notify_Admin::load_child (ACE_CString const &type,
       // since we initialized our subscribed types to everything
       // in the constructor. we have to clear it out first.
       this->subscribed_types_.reset();
-      result = &this->subscribed_types_;
+      result = std::addressof (this->subscribed_types_);
     }
   else if (type == "filter_admin")
     {
@@ -201,7 +202,7 @@ TAO_Notify_Admin::load_child (ACE_CString const &type,
                     ACE_TEXT ("(%P|%t) Admin reload filter_admin %d\n"),
                     static_cast<int> (id)
                     ));
-      result = & this->filter_admin_;
+      result = std::addressof (this->filter_admin_);
     }
   return result;
 }
@@ -210,7 +211,7 @@ void
 TAO_Notify_Admin::reconnect ()
 {
   TAO_Notify::Reconnect_Worker<TAO_Notify_Proxy> wrk;
-  this->proxy_container().collection()->for_each(&wrk);
+  this->proxy_container().collection()->for_each(std::addressof (wrk));
 }
 
 void

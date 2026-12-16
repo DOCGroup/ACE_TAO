@@ -3,6 +3,7 @@
 #include "tao/AnyTypeCode/Any.h"
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
+#include <memory>
 
 ACE_TCHAR const *ior_output_file = ACE_TEXT ("ior.out");
 
@@ -68,7 +69,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       root_poa->the_POAManager();
 
       Publisher_impl publisher (orb.in ());
-      PortableServer::ObjectId_var id = root_poa->activate_object (&publisher);
+      PortableServer::ObjectId_var id = root_poa->activate_object (std::addressof (publisher));
 
       CORBA::Object_var object = root_poa->id_to_reference (id.in ());
 

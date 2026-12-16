@@ -171,7 +171,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       ACE_TEXT("Implicitly created POAManager's ID: [%C]\n"),
                       poa_manager_2_name.in()));
 
-        if (ACE_OS::strlen(poa_manager_2_name.in()) == 0)
+        if (std::strlen(poa_manager_2_name.in()) == 0)
           return 1;
 
         if (verbose)

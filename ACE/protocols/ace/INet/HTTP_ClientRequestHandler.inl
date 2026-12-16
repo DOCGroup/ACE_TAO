@@ -1,3 +1,4 @@
+#include <memory>
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace ACE
@@ -13,7 +14,7 @@ namespace ACE
     ACE_INLINE
     SessionBase* SessionHolder::operator -> ()
       {
-        return &this->session ();
+        return std::addressof (this->session ());
       }
 
     ACE_INLINE

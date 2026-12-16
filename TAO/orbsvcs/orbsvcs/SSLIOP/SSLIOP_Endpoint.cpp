@@ -1,5 +1,6 @@
 #include "orbsvcs/SSLIOP/SSLIOP_Endpoint.h"
 #include <cstring>
+#include <memory>
 
 #include "tao/IIOP_Endpoint.h"
 
@@ -106,9 +107,9 @@ int
 TAO_SSLIOP_Endpoint::addr_to_string (char *buffer, size_t length)
 {
   size_t actual_len =
-    ACE_OS::strlen (this->iiop_endpoint_->host ()) // chars in host name
+    std::strlen (this->iiop_endpoint_->host ()) // chars in host name
     + sizeof (':')                                 // delimiter
-    + ACE_OS::strlen ("65536")                     // max port
+    + std::strlen ("65536")                     // max port
     + sizeof ('\0');
 
   if (length < actual_len)
@@ -175,7 +176,7 @@ TAO_SSLIOP_Endpoint::duplicate ()
   // @@ We need to set the priority of the newly formed endpoint. It
   // shouldnt be a problem as long as SSL is not used with RTCORBA.
   ACE_NEW_RETURN (endpoint,
-                  TAO_SSLIOP_Endpoint (&this->ssl_component_,
+                  TAO_SSLIOP_Endpoint (std::addressof (this->ssl_component_),
                                          0),
                   0);
 

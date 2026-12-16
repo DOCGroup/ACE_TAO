@@ -1,4 +1,5 @@
 #include "ace/INet/ConnectionCache.h"
+#include <memory>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/INet/ConnectionCache.inl"
@@ -47,7 +48,7 @@ namespace ACE
 
     ConnectionCacheKey& ConnectionCacheKey::operator =(ConnectionCacheKey const& cachekey)
       {
-        if (this != &cachekey)
+        if (this != std::addressof (cachekey))
           {
             if (this->key_ != 0 && this->delete_key_)
               {

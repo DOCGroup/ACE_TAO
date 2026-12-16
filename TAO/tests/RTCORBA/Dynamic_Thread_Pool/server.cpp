@@ -5,6 +5,7 @@
 #include "ace/Task.h"
 #include "tao/RTPortableServer/RTPortableServer.h"
 #include "../check_supported_priorities.cpp"
+#include <memory>
 
 ACE_TCHAR const *ior_output_file = ACE_TEXT("ior");
 int ior_count = 1;
@@ -159,7 +160,7 @@ public:
 
 Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb)
-  : ACE_Task_Base (&thread_manager),
+  : ACE_Task_Base (std::addressof (thread_manager)),
     orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
@@ -197,7 +198,7 @@ Task::svc ()
                       root_poa.in (),
                       nap_time);
       PortableServer::ObjectId_var id =
-        root_poa->activate_object (&servant);
+        root_poa->activate_object (std::addressof (servant));
 
       CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
 

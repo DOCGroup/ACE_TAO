@@ -5,6 +5,7 @@
 # include "ace/OS_NS_fcntl.h"
 # include "ace/OS_NS_unistd.h"
 # include "ace/OS_NS_stdio.h"
+#include <memory>
 # include "ace/OS_NS_string.h"
 
 // Constructor.
@@ -103,7 +104,7 @@ Server<Servant>::init (char const *servant_name,
     {
       CORBA::String_var str  =
         this->orb_manager_.activate_under_child_poa (servant_name,
-                                                     &this->servant_);
+                                                     std::addressof (this->servant_));
 
       ACE_DEBUG ((LM_DEBUG,
                   "The IOR is: <%C>\n",

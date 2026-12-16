@@ -13,6 +13,7 @@
 #include "ace/Object_Manager.h"
 #include "tao/debug.h"
 #include "ace/os_include/os_typeinfo.h"
+#include <memory>
 
 #if !defined (__ACE_INLINE__)
 #include "tao/TAO_Singleton.inl"
@@ -83,14 +84,14 @@ TAO_Singleton<TYPE, ACE_LOCK>::instance ()
               TAO_Singleton_Manager::at_exit (singleton, 0,
                                               typeid (TYPE).name ());
 #else
-              TAO_Singleton_Manager::at_exit (singleton, &lock,
+              TAO_Singleton_Manager::at_exit (singleton, std::addressof (lock),
                                               typeid (TYPE).name());
             }
 #endif /* ACE_MT_SAFE */
         }
     }
 
-  return &singleton->instance_;
+  return std::addressof (singleton->instance_);
 }
 
 template <class TYPE, class ACE_LOCK> void
@@ -182,7 +183,7 @@ TAO_TSS_Singleton<TYPE, ACE_LOCK>::instance ()
         }
     }
 
-  return ACE_TSS_GET (&singleton->instance_, TYPE);
+  return ACE_TSS_GET (std::addressof (singleton->instance_), TYPE);
 }
 
 template <class TYPE, class ACE_LOCK> void

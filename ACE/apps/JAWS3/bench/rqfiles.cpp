@@ -1,4 +1,5 @@
 #include "ace/Get_Opt.h"
+#include <memory>
 #include "ace/Svc_Handler.h"
 #include "ace/Reactor.h"
 #include "ace/Select_Reactor.h"
@@ -202,7 +203,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   double rq_interval_sec;
   double rq_interval_usec;
-  rq_interval_usec = 1000000 * ::modf (1/request_rate, &rq_interval_sec);
+  rq_interval_usec = 1000000 * ::modf (1/request_rate, std::addressof (rq_interval_sec));
   ACE_Time_Value tv ((long) rq_interval_sec, (long) rq_interval_usec);
 
   // Scan file for number of lines.

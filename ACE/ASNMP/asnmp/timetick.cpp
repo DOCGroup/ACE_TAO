@@ -21,6 +21,7 @@
 =====================================================================*/
 
 #include "asnmp/timetick.h"            // include header file for timetick class
+#include <memory>
 #include "ace/OS_NS_stdio.h"
 
 // constructor with a value
@@ -69,7 +70,7 @@ TimeTicks& TimeTicks::operator=( TimeTicks const &uli)
 /// General assignment from any value.
 SnmpSyntax& TimeTicks::operator=( SnmpSyntax &in_val)
 {
-  if ( this == &in_val )        // handle assignment from itself
+  if ( this == std::addressof (in_val) )        // handle assignment from itself
       return *this;
 
   valid_flag = 0;               // will get set true if really valid

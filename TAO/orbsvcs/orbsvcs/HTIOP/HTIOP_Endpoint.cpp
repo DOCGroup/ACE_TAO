@@ -112,9 +112,9 @@ TAO::HTIOP::Endpoint::addr_to_string (char *buffer, size_t length)
   if (this->port_ != 0)
     {
       size_t actual_len =
-        ACE_OS::strlen (this->host_.in ()) // chars in host name
+        std::strlen (this->host_.in ()) // chars in host name
         + sizeof (':')                     // delimiter
-        + ACE_OS::strlen ("65536")         // max port
+        + std::strlen ("65536")         // max port
         + sizeof ('\0');
 
       if (length < actual_len)
@@ -125,7 +125,7 @@ TAO::HTIOP::Endpoint::addr_to_string (char *buffer, size_t length)
     }
   else
     {
-      if (length < ACE_OS::strlen (this->htid_.in())+1)
+      if (length < std::strlen (this->htid_.in())+1)
         return -1;
       ACE_OS::strcpy (buffer,this->htid_.in());
     }
@@ -194,7 +194,7 @@ TAO::HTIOP::Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
   if (endpoint == nullptr)
     return 0;
 
-  if (this->htid_.in() && ACE_OS::strlen (this->htid_.in()))
+  if (this->htid_.in() && std::strlen (this->htid_.in()))
     return (endpoint->htid() &&
             std::strcmp (this->htid_.in(),endpoint->htid()) == 0);
 
@@ -205,7 +205,7 @@ TAO::HTIOP::Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
 CORBA::ULong
 TAO::HTIOP::Endpoint::hash ()
 {
-  if (this->htid_.in() && ACE_OS::strlen (this->htid_.in()))
+  if (this->htid_.in() && std::strlen (this->htid_.in()))
     return ACE::hash_pjw(this->htid_.in());
   return this->object_addr ().hash();
 }

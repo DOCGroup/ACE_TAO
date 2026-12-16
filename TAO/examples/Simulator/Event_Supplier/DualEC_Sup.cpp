@@ -742,7 +742,7 @@ DualEC_Supplier::load_schedule_data ()
               // If there is anything besides whitespace in the line
               // read, scan its fields into the scheduling data
               // structure.
-              if (ACE_OS::strlen (temp) > 0)
+              if (std::strlen (temp) > 0)
                 {
                   scan_count = sscanf (temp, "%s %lf %lf %lu %lu %lu %lu",
                                        data.operation_name,

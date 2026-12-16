@@ -1,6 +1,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 #include "ChildServant.h"
+#include <memory>
 
 ACE_TCHAR const *ior_output_file = ACE_TEXT ("server.ior");
 
@@ -54,7 +55,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ChildServant servant (orb.in ());
 
       PortableServer::ObjectId_var id =
-        root_poa->activate_object (&servant);
+        root_poa->activate_object (std::addressof (servant));
 
       CORBA::Object_var object = root_poa->id_to_reference (id.in ());
 

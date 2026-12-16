@@ -3,6 +3,7 @@
 #include "Test_i.h"
 
 #include "tao/IORTable/IORTable.h"
+#include <memory>
 
 ACE_TCHAR const *object_key = nullptr;
 ACE_TCHAR const *ior_output_file = ACE_TEXT("server.ior");
@@ -64,7 +65,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       Test_i server_impl;
 
       PortableServer::ObjectId_var id =
-        root_poa->activate_object (&server_impl);
+        root_poa->activate_object (std::addressof (server_impl));
 
       CORBA::Object_var server = root_poa->id_to_reference (id.in ());
 

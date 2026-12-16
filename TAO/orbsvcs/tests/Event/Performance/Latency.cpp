@@ -10,6 +10,7 @@
 #include "ace/Basic_Stats.h"
 #include "ace/Sched_Params.h"
 #include "ace/OS_NS_errno.h"
+#include <memory>
 
 
 int iterations = 1000;
@@ -216,10 +217,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       PortableServer::ObjectId_var id;
 
-      id = root_poa->servant_to_id (&consumer);
+      id = root_poa->servant_to_id (std::addressof (consumer));
       root_poa->deactivate_object (id.in ());
 
-      id = root_poa->servant_to_id (&supplier);
+      id = root_poa->servant_to_id (std::addressof (supplier));
       root_poa->deactivate_object (id.in ());
 
       orb->destroy ();
