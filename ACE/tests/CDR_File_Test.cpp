@@ -173,42 +173,25 @@ run_test (int write_file,
 {
   if (write_file)
     {
-      char byte_order = ACE_CDR_BYTE_ORDER;
-      size_t n = file.send (&byte_order, 1);
-      if (n != 1)
-        {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("send failed on %p\n"),
-                             filename),
-                            -1);
-        }
-
-      ACE_OutputCDR output_cdr (0,
-                                ACE_CDR_BYTE_ORDER,
-                                nullptr,
-                                nullptr,
-                                nullptr,
-                                ACE_DEFAULT_CDR_MEMCPY_TRADEOFF,
-                                ACE_CDR_GIOP_MAJOR_VERSION,
-                                ACE_CDR_GIOP_MINOR_VERSION);
-      // Marshal the <CDR_Test> object data to the output CDR stream.
+      // Start small so writing this record exercises continuation blocks.
+      ACE_OutputCDR output_cdr (8, ACE_CDR_BYTE_ORDER);
       output_cdr << cdr_test;
+      if (!output_cdr.good_bit ())
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot marshal the CDR record\n")), -1);
+        }
+      ACE_TEST_ASSERT (output_cdr.begin ()->cont () != nullptr);
 
-      // Output the data to cout.
       *ace_file_stream::instance ()->output_file () << cdr_test;
-
-      // Save the data.
-      ACE_Message_Block const *output_mb =
-        output_cdr.begin ();
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("Writing file %s in %s endian format...\n"),
                   filename,
                   ACE_CDR_BYTE_ORDER ? ACE_TEXT("little") : ACE_TEXT("big")));
 
-      n = file.send (output_mb->rd_ptr (),
-                     output_mb->length ());
-      if (n != (size_t) output_mb->length ())
+      char const byte_order = ACE_CDR_BYTE_ORDER;
+      if (file.send_n (&byte_order, 1) != 1
+          || file.send_n (output_cdr.begin ()) != static_cast<ssize_t> (output_cdr.total_length ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("send failed on %p\n"),
@@ -261,7 +244,7 @@ run_test (int write_file,
           ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot allocate CDR input buffer\n")), -1);
         }
       ACE_CDR::mb_align (std::addressof (mb));
-      size = file.recv (mb.wr_ptr (), msgsize);
+      size = file.recv_n (mb.wr_ptr (), msgsize);
       if (size != static_cast<ssize_t> (msgsize))
         {
           ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Read %b bytes, expected %B\n"), size, msgsize), -1);
