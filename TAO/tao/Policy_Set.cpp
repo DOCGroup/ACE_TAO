@@ -237,49 +237,28 @@ CORBA::PolicyList *
 TAO_Policy_Set::get_policy_overrides (CORBA::PolicyTypeSeq const &types)
 {
   CORBA::ULong const slots = types.length ();
-  CORBA::PolicyList *raw_policy_list {};
+  CORBA::PolicyList_var policy_list;
 
   if (slots == 0)
     {
-      // Copy our own policy list.
-      ACE_NEW_THROW_EX (raw_policy_list,
-                        CORBA::PolicyList (this->policy_list_),
-                        CORBA::NO_MEMORY ());
-
-      return raw_policy_list;
+      ACE_NEW_THROW_EX (policy_list, CORBA::PolicyList (this->policy_list_), CORBA::NO_MEMORY ());
+      return policy_list._retn ();
     }
 
-  ACE_NEW_THROW_EX (raw_policy_list,
-                    CORBA::PolicyList (slots),
-                    CORBA::NO_MEMORY ());
-  CORBA::PolicyList_var policy_list (raw_policy_list);
-
+  ACE_NEW_THROW_EX (policy_list, CORBA::PolicyList (slots), CORBA::NO_MEMORY ());
   policy_list->length (slots);
-  CORBA::ULong n {};
 
-  for (CORBA::ULong j {}; j < slots; ++j)
+  CORBA::ULong matches {};
+  for (CORBA::ULong i {}; i < slots; ++i)
     {
-      CORBA::ULong const slot = types[j];
-      CORBA::ULong const length = this->policy_list_.length ();
-
-      for (CORBA::ULong i {}; i < length; ++i)
+      CORBA::Policy_var policy = this->get_policy (types[i]);
+      if (!CORBA::is_nil (policy.in ()))
         {
-          CORBA::ULong const current =
-            this->policy_list_[i]->policy_type ();
-
-          if (current != slot)
-            {
-              continue;
-            }
-
-          policy_list[n++] =
-            CORBA::Policy::_duplicate (this->policy_list_[i]);
-          break;
+          policy_list[matches++] = policy._retn ();
         }
     }
 
-  policy_list->length (n);  // Truncate buffer if necessary.
-
+  policy_list->length (matches);
   return policy_list._retn ();
 }
 
