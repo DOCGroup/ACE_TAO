@@ -1453,9 +1453,9 @@ ACE_OS::sema_destroy (ACE_sema_t *s)
           ACE_OS::sema_unlink (s->name_);
         }
 #if defined (ACE_HAS_ALLOC_HOOKS)
-      ACE_Allocator::instance()->free ((void *) s->name_);
+      ACE_Allocator::instance()->free (s->name_);
 #else
-      ACE_OS::free ((void *) s->name_);
+      ACE_OS::free (s->name_);
 #endif /* ACE_HAS_ALLOC_HOOKS */
       return ::sem_close (s->sema_);
     }
@@ -1482,9 +1482,9 @@ ACE_OS::sema_destroy (ACE_sema_t *s)
     {
       r0 = ACE_OS::unlink (s->name_);
 #if defined (ACE_HAS_ALLOC_HOOKS)
-      ACE_Allocator::instance()->free ((void *) s->name_);
+      ACE_Allocator::instance()->free (s->name_);
 #else
-      ACE_OS::free ((void *) s->name_);
+      ACE_OS::free (s->name_);
 #endif /* ACE_HAS_ALLOC_HOOKS */
       s->name_ = nullptr;
     }
@@ -1554,9 +1554,9 @@ ACE_OS::sema_init (ACE_sema_t *s,
   int result = -1;
 
   if (ACE_OS::mutex_init (&s->lock_, type, name,
-                          (ACE_mutexattr_t *) arg) == 0
+                          static_cast<ACE_mutexattr_t *> (arg)) == 0
       && (attributes == nullptr ?
-          ACE_OS::cond_init (&s->count_nonzero_, (short)type, name, arg) :
+          ACE_OS::cond_init (&s->count_nonzero_, static_cast<short> (type), name, arg) :
             ACE_OS::cond_init (&s->count_nonzero_, *attributes, name, arg)) == 0
       && ACE_OS::mutex_lock (&s->lock_) == 0)
     {
@@ -1797,9 +1797,9 @@ ACE_OS::sema_init (ACE_sema_t *s,
   int result = -1;
 
   if (ACE_OS::mutex_init (&s->lock_, type, name,
-                          (ACE_mutexattr_t *) arg) == 0
+                          static_cast<ACE_mutexattr_t *> (arg)) == 0
       && (attributes == nullptr ?
-          ACE_OS::cond_init (&s->count_nonzero_, (short)type, name, arg) :
+          ACE_OS::cond_init (&s->count_nonzero_, static_cast<short> (type), name, arg) :
             ACE_OS::cond_init (&s->count_nonzero_, *attributes, name, arg)) == 0
       && ACE_OS::mutex_lock (&s->lock_) == 0)
     {
