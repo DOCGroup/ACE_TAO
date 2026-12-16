@@ -456,11 +456,7 @@ ImR_Activator_i::kill_server (char const *name, CORBA::Long lastpid, CORBA::Shor
 #endif
         ACE::terminate_process (pid);
 
-      std::string const server_name (name);
-      if (this->running_server_list_.erase (server_name) != 0)
-        {
-          this->dying_server_list_.insert (server_name);
-        }
+      this->running_server_list_.erase (name);
 
       if (debug_ > 1)
         {
@@ -678,11 +674,7 @@ ImR_Activator_i::handle_exit_i (pid_t pid)
   // when this happens.
   ACE_CString name;
   this->process_map_.unbind (pid, name);
-  std::string const server_name (name.c_str ());
-  if (this->running_server_list_.erase (server_name) == 0)
-    {
-      this->dying_server_list_.erase (server_name);
-    }
+  this->running_server_list_.erase (name.c_str ());
 
   if (this->notify_imr_ && !CORBA::is_nil (this->locator_.in ()))
     {

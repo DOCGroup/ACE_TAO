@@ -163,7 +163,6 @@ private:
   ProcessMap process_map_;
 
   UniqueServerList running_server_list_;
-  UniqueServerList dying_server_list_;
 
   /// The default environment buffer length
   int env_buf_len_;
