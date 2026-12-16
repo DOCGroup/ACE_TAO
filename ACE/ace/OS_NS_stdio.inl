@@ -98,7 +98,7 @@ ACE_OS::flock_init (ACE_OS::ace_flock_t *lock,
 
   if (name != nullptr)
     {
-      ACE_OSCALL (ACE_OS::open (name, flags, perms), ACE_HANDLE, lock->handle_);
+      lock->handle_ = ACE_OS::open (name, flags, perms);
       if (lock->handle_ != ACE_INVALID_HANDLE)
         {
           lock->lockname_ = ACE_OS::strdup (name);
@@ -241,11 +241,7 @@ ACE_OS::flock_tryrdlock (ACE_OS::ace_flock_t *lock,
   lock->lock_.l_len = len;
   lock->lock_.l_type = F_RDLCK;         // set read lock
 
-  int result = 0;
-  // Does not block, if no access, returns -1 and set errno = EBUSY;
-  ACE_OSCALL (ACE_OS::fcntl (lock->handle_, F_SETLK,
-                             reinterpret_cast<long> (&lock->lock_)),
-              int, result);
+  int const result = ACE_OS::fcntl (lock->handle_, F_SETLK, reinterpret_cast<long> (&lock->lock_));
 
   if (result == -1 && (errno == EACCES || errno == EAGAIN))
     {
@@ -287,12 +283,7 @@ ACE_OS::flock_trywrlock (ACE_OS::ace_flock_t *lock,
   lock->lock_.l_len = len;
   lock->lock_.l_type = F_WRLCK;         // set write lock
 
-  int result = 0;
-  // Does not block, if no access, returns -1 and set errno = EBUSY;
-  ACE_OSCALL (ACE_OS::fcntl (lock->handle_,
-                             F_SETLK,
-                             reinterpret_cast<long> (&lock->lock_)),
-              int, result);
+  int const result = ACE_OS::fcntl (lock->handle_, F_SETLK, reinterpret_cast<long> (&lock->lock_));
 
   if (result == -1 && (errno == EACCES || errno == EAGAIN))
     {
