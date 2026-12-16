@@ -50,15 +50,19 @@ END {
 $target->DeleteFile ($store);
 $target->DeleteFile ($log);
 start_locator ();
-admin_command ('add "Research&Test" -a MANUAL -e "A&B=R&D"');
+my $command = "command-" . ("0123456789" x 500);
+admin_command ('add "Research&Test" -a MANUAL -e "A&B=R&D" -c ' . $command);
 stop_locator ();
 
 start_locator ();
 admin_command ('-ORBLogFile "' . $target->LocalFile ($log) . '" list "Research&Test"');
 $target->GetFile ($log) == 0 or die "ERROR: cannot retrieve $log\n";
 open my $fh, '<', $log or die "ERROR: cannot open $log: $!\n";
-my $found = grep { /Environment Variable: A&B=R&D\s*$/ } <$fh>;
+my @lines = <$fh>;
+my $found = grep { /Environment Variable: A&B=R&D\s*$/ } @lines;
+my $found_command = grep { /Command Line: \Q$command\E\s*$/ } @lines;
 close $fh;
 unlink $log;
+$found_command == 1 or die "ERROR: saved command line was truncated or changed\n";
 $found == 1 or die "ERROR: saved registration did not preserve A&B=R&D\n";
 stop_locator ();

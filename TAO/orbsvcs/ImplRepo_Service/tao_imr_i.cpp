@@ -12,9 +12,11 @@
 #include "ace/os_include/os_netdb.h"
 #include "ace/OS_NS_unistd.h"
 
+#include <algorithm>
 #include <cstring>
 #include <memory>
 #include <string>
+#include <string_view>
 
 TAO_IMR_i::TAO_IMR_i ()
   : argc_ (0),
@@ -209,6 +211,21 @@ TAO_IMR_Op::set_imr (ImplementationRepository::Administration_ptr imr)
   this->imr_ = imr;
 }
 
+namespace
+{
+  void log_command_line (std::basic_string_view<ACE_TCHAR> command)
+  {
+    constexpr size_t max_chunk = ACE_MAXLOGMSGLEN - 1;
+    static_assert (max_chunk > 0);
+    while (!command.empty ())
+      {
+        size_t const count = (std::min) (command.size (), max_chunk);
+        ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("%.*s"), static_cast<int> (count), command.data ()));
+        command.remove_prefix (count);
+      }
+  }
+}
+
 void
 TAO_IMR_Op::display_server_information (const ImplementationRepository::ServerInformation &info)
 {
@@ -246,28 +263,7 @@ TAO_IMR_Op::display_server_information (const ImplementationRepository::ServerIn
   ORBSVCS_DEBUG ((LM_DEBUG, "  Activator: %C\n", info.startup.activator.in ()));
 
   ORBSVCS_DEBUG ((LM_DEBUG, "  Command Line: "));
-  if (std::strlen (info.startup.command_line.in ()) <= ACE_MAXLOGMSGLEN)
-    {
-       ORBSVCS_DEBUG ((LM_DEBUG, "%C", info.startup.command_line.in ()));
-    }
-  else
-    {
-       char *cl = const_cast<char *>(info.startup.command_line.in ());
-       while (*cl)
-         {
-            char tmp = 0;
-            size_t len = std::strlen (cl);
-            if (len > ACE_MAXLOGMSGLEN)
-              {
-                 len = ACE_MAXLOGMSGLEN;
-                 tmp = cl[len+1];
-                 cl[len+1] = 0;
-              }
-            ORBSVCS_DEBUG ((LM_DEBUG, "%C", cl));
-            cl[len+1] = tmp;
-            cl += len;
-         }
-    }
+  log_command_line (ACE_TEXT_CHAR_TO_TCHAR (info.startup.command_line.in ()));
   ORBSVCS_DEBUG ((LM_DEBUG, "\n"));
   ORBSVCS_DEBUG ((LM_DEBUG, "  Working Directory: %C\n", info.startup.working_directory.in ()));
   ORBSVCS_DEBUG ((LM_DEBUG, "  Activation Mode: %C\n", act));
