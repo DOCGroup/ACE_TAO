@@ -19,7 +19,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
     }
   else
     {
-      first.close();
+      first.close ();
       ACE_ERROR ((LM_ERROR, "Error in opening stream : %m\n"));
     }
   if (second.open (simple) != -1)
@@ -29,10 +29,10 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
     }
   else
     {
-      second.close();
+      second.close ();
       ACE_ERROR ((LM_ERROR, "Error in opening stream : %m\n"));
     }
-  first.close();
-  second.close();
+  first.close ();
+  second.close ();
   return 0;
 }

@@ -95,14 +95,14 @@ ACE_RAPI_Session::source_port (const u_short &source_port)
   this->source_port_ = source_port;
 }
 
-ACE_INLINE ACE_INET_Addr*
+ACE_INLINE ACE_INET_Addr *
 ACE_RAPI_Session::source_addr () const
 {
   return this->src_addr_;
 }
 
 ACE_INLINE void
-ACE_RAPI_Session::source_addr (ACE_INET_Addr* source_addr)
+ACE_RAPI_Session::source_addr (ACE_INET_Addr *source_addr)
 {
   this->src_addr_ = source_addr;
 }
@@ -202,14 +202,14 @@ ACE_GQoS_Session::source_port (const u_short &source_port)
   this->source_port_ = source_port;
 }
 
-ACE_INLINE ACE_INET_Addr*
+ACE_INLINE ACE_INET_Addr *
 ACE_GQoS_Session::source_addr () const
 {
   return this->src_addr_;
 }
 
 ACE_INLINE void
-ACE_GQoS_Session::source_addr (ACE_INET_Addr* source_addr)
+ACE_GQoS_Session::source_addr (ACE_INET_Addr *source_addr)
 {
   this->src_addr_ = source_addr;
 }

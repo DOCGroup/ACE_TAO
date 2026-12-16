@@ -121,7 +121,7 @@ public:
    * only if an event will be dispatched, are encapsulated in the
    * ACE_Command_Base object.
    */
-  virtual int expire_single(ACE_Command_Base & pre_dispatch_command) = 0;
+  virtual int expire_single (ACE_Command_Base &pre_dispatch_command) = 0;
 
   /**
    * Resets the interval of the timer represented by @a timer_id to
@@ -203,7 +203,7 @@ public:
   using ITERATOR = ACE_Timer_Queue_Iterator_T<TYPE>;
 
   /// Returns a pointer to this ACE_Timer_Queue's iterator.
-  virtual ITERATOR & iter () = 0;
+  virtual ITERATOR &iter () = 0;
 
   /// Removes the earliest node from the queue and returns it
   virtual ACE_Timer_Node_T<TYPE> *remove_first () = 0;

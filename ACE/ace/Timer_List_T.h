@@ -51,7 +51,7 @@ public:
 
 protected:
   /// Pointer to the ACE_Timer_List that we are iterating over.
-  List& list_;
+  List &list_;
 
   /// Current position in the ACE_Timer_List
   ACE_Timer_Node_T<TYPE>* current_node_ {};
@@ -95,8 +95,8 @@ public:
    * default FUNCTOR will be created.  @a freelist is the freelist of
    * timer nodes.  If nullptr, then a default freelist will be created.
    */
-  ACE_Timer_List_T (FUNCTOR* upcall_functor = nullptr, FreeList* freelist = nullptr,
-                    TIME_POLICY const & time_policy = TIME_POLICY());
+  ACE_Timer_List_T (FUNCTOR *upcall_functor = nullptr, FreeList *freelist = nullptr,
+                    TIME_POLICY const &time_policy = TIME_POLICY());
 
   /// Destructor
   ~ACE_Timer_List_T () override;
@@ -106,7 +106,7 @@ public:
 
   /// Returns the time of the earlier node in the ACE_Timer_List.
   /// Must be called on a non-empty queue.
-  ACE_Time_Value const& earliest_time () const override;
+  ACE_Time_Value const &earliest_time () const override;
 
   /**
    * Resets the interval of the timer represented by @a timer_id to
@@ -115,16 +115,14 @@ public:
    * ACE_Time_Value::zero, the timer will become a non-rescheduling
    * timer.  Returns 0 if successful, -1 if not.
    */
-  int reset_interval (long timer_id,
-                      ACE_Time_Value const& interval) override;
+  int reset_interval (long timer_id, ACE_Time_Value const &interval) override;
 
   /**
    * Cancel all timers associated with @a type.  If @a dont_call_handle_close
    * is 0 then the @a functor will be invoked.  Returns the number of timers
    * cancelled.
    */
-  int cancel (TYPE const& type,
-              int dont_call_handle_close = 1) override;
+  int cancel (TYPE const &type, int dont_call_handle_close = 1) override;
 
   /**
    * Cancel the single timer that matches the @a timer_id value (which
@@ -135,9 +133,7 @@ public:
    * 0 then the @c functor will be invoked.  Returns 1 if cancellation
    * succeeded and 0 if the @a timer_id wasn't found.
    */
-  int cancel (long timer_id,
-              void const** act = nullptr,
-              int dont_call_handle_close = 1) override;
+  int cancel (long timer_id, void const **act = nullptr, int dont_call_handle_close = 1) override;
 
   /**
    * Destroy timer queue. Cancels all timers.
@@ -145,10 +141,10 @@ public:
   int close () override;
 
   /// Returns a pointer to this ACE_Timer_Queue's iterator.
-  ACE_Timer_Queue_Iterator_T<TYPE>& iter () override;
+  ACE_Timer_Queue_Iterator_T<TYPE> &iter () override;
 
   /// Removes the earliest node from the queue and returns it
-  ACE_Timer_Node_T<TYPE>* remove_first () override;
+  ACE_Timer_Node_T<TYPE> *remove_first () override;
 
   /// Dump the state of an object.
   void dump () const override;
@@ -158,7 +154,7 @@ public:
   void reschedule (ACE_Timer_Node_T<TYPE> *) override;
 
   /// Reads the earliest node from the queue and returns it.
-  ACE_Timer_Node_T<TYPE>* get_first () override;
+  ACE_Timer_Node_T<TYPE> *get_first () override;
 
 private:
   /**
@@ -176,24 +172,24 @@ private:
    * wrong timer.  Returns -1 on failure (which is guaranteed never to
    * be a valid @c timer_id).
    */
-  long schedule_i (TYPE const& type,
-                   void const* act,
-                   ACE_Time_Value const& future_time,
-                   ACE_Time_Value const& interval) override;
+  long schedule_i (TYPE const &type,
+                   void const *act,
+                   ACE_Time_Value const &future_time,
+                   ACE_Time_Value const &interval) override;
 
-  void schedule_i(ACE_Timer_Node_T<TYPE>* n, ACE_Time_Value const& exp);
+  void schedule_i (ACE_Timer_Node_T<TYPE> *n, ACE_Time_Value const &exp);
 
-  ACE_Timer_Node_T<TYPE>* find_node(long timer_id) const;
+  ACE_Timer_Node_T<TYPE> *find_node (long timer_id) const;
 
-  void cancel_i (ACE_Timer_Node_T<TYPE>* n);
+  void cancel_i (ACE_Timer_Node_T<TYPE> *n);
 
-  void unlink (ACE_Timer_Node_T<TYPE>* n);
+  void unlink (ACE_Timer_Node_T<TYPE> *n);
 
-  ACE_Timer_Node_T<TYPE>* get_first_i() const;
+  ACE_Timer_Node_T<TYPE> *get_first_i () const;
 
 private:
   /// Pointer to linked list of @c ACE_Timer_Handles.
-  ACE_Timer_Node_T<TYPE>* head_;
+  ACE_Timer_Node_T<TYPE> *head_;
 
   /// Iterator used to expire timers.
   Iterator* iterator_ {};

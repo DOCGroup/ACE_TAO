@@ -9,7 +9,7 @@
 
 const ACE_TCHAR *ior_output_file = ACE_TEXT ("server.ior");
 
-class Test_i: public virtual POA_Test
+class Test_i : public virtual POA_Test
 {
 public:
   Test_i (CORBA::ORB_ptr orb)
@@ -55,7 +55,7 @@ public:
     return 0;
   }
 
-  void leak (ACE_TCHAR const* file)
+  void leak (ACE_TCHAR const *file)
   {
     for (size_t i = 0; i < 0xffff; i++)
       {
@@ -66,12 +66,10 @@ public:
             // the test is not valid on windows so just wing this value
             this->min_close_ = 1000;
 #else
-            this->min_close_ = (ACE_DEFAULT_SELECT_REACTOR_SIZE - 2)
-              - (this->openfds_[i] - 1);
+            this->min_close_ = (ACE_DEFAULT_SELECT_REACTOR_SIZE - 2) - (this->openfds_[i] - 1);
 #endif /* ACE_WIN32 */
-            cout << "Server: first leaked handle is "
-                 << this->openfds_[i] << " min_close is "
-                 << this->min_close_ << endl;
+            cout << "Server: first leaked handle is " << this->openfds_[i]
+                 << " min_close is " << this->min_close_ << endl;
           }
         this->max_close_ = i;
         if (this->openfds_[i] == ACE_INVALID_HANDLE)
@@ -144,7 +142,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // the current rlimit for file desriptors (which will later on be
     // increased).
     rlimit rlim;
-    if (ACE_OS::getrlimit(RLIMIT_NOFILE, &rlim) == 0)
+    if (ACE_OS::getrlimit (RLIMIT_NOFILE, &rlim) == 0)
       {
         cout << "server evaluating rlimit, cur = "
              << rlim.rlim_cur << " max = " << rlim.rlim_max
@@ -155,7 +153,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           {
             rlim.rlim_cur = ACE_DEFAULT_SELECT_REACTOR_SIZE;
             rlim.rlim_max = ACE_DEFAULT_SELECT_REACTOR_SIZE;
-            ACE_OS::setrlimit(RLIMIT_NOFILE, &rlim);
+            ACE_OS::setrlimit (RLIMIT_NOFILE, &rlim);
             cout << "server set rlimit_nofile" << endl;
           }
       }
@@ -168,7 +166,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+        orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -233,7 +231,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_ERROR_RETURN ((LM_ERROR, "The accept error never occurred\n"), 1);
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

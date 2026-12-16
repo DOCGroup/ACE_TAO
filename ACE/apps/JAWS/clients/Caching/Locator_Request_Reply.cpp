@@ -256,7 +256,7 @@ ACE_URL_Locator_Request::dump () const
   ACE_DEBUG ((LM_DEBUG, "Property sequence 2: %x\n", this->seq2_));
   if (this->seq2_ != nullptr)
     for (i = 0; i < this->seq2_->size (); i++)
-      (*this->seq2_)[i].dump();
+      (*this->seq2_)[i].dump ();
 
   ACE_DEBUG ((LM_DEBUG, "Offer: %x\n", this->offer_));
   if (this->offer_ != nullptr)
@@ -447,7 +447,7 @@ ACE_URL_Locator_Reply::dump () const
   ACE_DEBUG ((LM_DEBUG, "Offer sequence: %x\n", this->offers_));
   if (this->offers_ != nullptr)
     for (size_t i = 0; i < this->offers_->size (); i++)
-      (*this->offers_)[i].dump();
+      (*this->offers_)[i].dump ();
 
   ACE_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 }

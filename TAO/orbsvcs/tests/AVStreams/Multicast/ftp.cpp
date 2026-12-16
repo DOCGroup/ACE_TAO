@@ -58,7 +58,7 @@ FTP_Client_Callback::handle_timeout (void *)
                   TAO_AV_CORE::instance ()->orb ()->shutdown (0);
                   return 0;
                 }
-              catch (CORBA::Exception const& ex)
+              catch (CORBA::Exception const &ex)
                 {
                   ex._tao_print_exception (
                     "FTP_Client_Callback::handle_timeout\n");
@@ -127,7 +127,7 @@ Client::parse_args (int argc,
 
   this->use_sfp_ = 0;
   int c;
-  while ((c= opts ()) != -1)
+  while ((c = opts ()) != -1)
     {
       switch (c)
         {
@@ -199,7 +199,7 @@ Client::bind_to_server (char const *name)
                            name),
                           -1);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client::bind_to_server\n");
       return -1;
@@ -312,7 +312,7 @@ Client::run ()
 
       ACE_DEBUG ((LM_DEBUG, "Exited the TAO_AV_Core::run\n"));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client::run");
       return -1;
@@ -344,8 +344,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (result < 0)
         ACE_ERROR_RETURN ((LM_ERROR,"client::run failed\n"),1);
     }
-  catch (CORBA::Exception const& ex)
-
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client Failed\n");
       return -1;

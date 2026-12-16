@@ -16,15 +16,15 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   for (int c = 1; c < argc; c++) {
-    if (ACE_OS::strcasecmp(argv[c],ACE_TEXT("-o")) == 0)
+    if (ACE_OS::strcasecmp (argv[c], ACE_TEXT ("-o")) == 0)
       {
         ior_file = argv[++c];
       }
-    else if (ACE_OS::strcasecmp(argv[c],ACE_TEXT("-p")) == 0)
+    else if (ACE_OS::strcasecmp (argv[c], ACE_TEXT ("-p")) == 0)
       {
         endpoint_port = ACE_OS::atoi (argv[++c]);
       }
-    else if (ACE_OS::strstr(argv[c],ACE_TEXT("-ORB")) == argv[c])
+    else if (ACE_OS::strstr (argv[c], ACE_TEXT ("-ORB")) == argv[c])
       {
         c++;
         continue;
@@ -44,7 +44,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   CORBA::ORB_var orb;
   CORBA::Object_var obj;
@@ -105,7 +105,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     }
   catch (CORBA::Exception const &ex)
     {
-      ex._tao_print_exception("initialization error ");
+      ex._tao_print_exception ("initialization error ");
       return 1;
     }
 
@@ -155,7 +155,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       FILE *output_file= 0;
       // Create poas assiciated with the each the good poa manager and the
       // bad poa manager.
-      policies.length(0);
+      policies.length (0);
       PortableServer::POA_var good_poa =
         root_poa->create_POA ("goodPOA",
                               good_pm.in (),

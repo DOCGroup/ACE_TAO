@@ -10,7 +10,7 @@
 #include "Service_Configuration_Per_ORB.h"
 
 int
-testCompatibility (int , ACE_TCHAR *[])
+testCompatibility (int, ACE_TCHAR *[])
 {
   ACE_TRACE ("testCompatibility");
 
@@ -69,7 +69,7 @@ testCompatibility (int , ACE_TCHAR *[])
 /// @brief Test command line processing
 
 int
-testCommandLineDirectives (int , ACE_TCHAR *[])
+testCommandLineDirectives (int, ACE_TCHAR *[])
 {
   ACE_TRACE ("testCommandLineDirectives");
 
@@ -110,7 +110,7 @@ testCommandLineDirectives (int , ACE_TCHAR *[])
 /// service
 
 int
-testTSSGestalt (int , ACE_TCHAR *[])
+testTSSGestalt (int, ACE_TCHAR *[])
 {
   ACE_TRACE ("testTSSGestalt");
 

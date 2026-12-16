@@ -20,7 +20,7 @@ Push_Iterator_Handler::~Push_Iterator_Handler ()
 
 void
 Push_Iterator_Handler::register_callback
-  (Web_Server::Metadata_Type const &metadata)
+  (Web_Server::Metadata_Type const& metadata)
 {
   this->callback_servant_->metadata (metadata);
 

@@ -12,7 +12,7 @@ int n_tasks = 45;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:c:x"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:c:x"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -83,7 +83,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var obj = orb->string_to_object (ior);
       test_var server = test::_narrow (obj.in ());
-      if (CORBA::is_nil(server.in ()))
+      if (CORBA::is_nil (server.in ()))
           {
             ACE_ERROR_RETURN ((LM_DEBUG,
                                "Nil reference <%s>\n",

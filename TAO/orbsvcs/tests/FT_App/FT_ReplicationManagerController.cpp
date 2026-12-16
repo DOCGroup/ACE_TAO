@@ -87,7 +87,7 @@ int TAO_FT_ReplicationManagerController::init (int &argc, ACE_TCHAR *argv[])
       }
     }
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
   {
     ex._tao_print_exception (
       ACE_TEXT (
@@ -157,7 +157,7 @@ int TAO_FT_ReplicationManagerController::run ()
       ACE_OS::sleep (tv);
     }
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
   {
     ex._tao_print_exception (
       ACE_TEXT ("TAO_FT_ReplicationManagerController::run:\n"));

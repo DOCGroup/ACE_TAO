@@ -12,7 +12,7 @@ namespace ACE
 {
   namespace HTTP
   {
-    char const* BasicAuthentication::SCHEME = "Basic";
+    char const * BasicAuthentication::SCHEME = "Basic";
 
     BasicAuthentication::BasicAuthentication()
       {

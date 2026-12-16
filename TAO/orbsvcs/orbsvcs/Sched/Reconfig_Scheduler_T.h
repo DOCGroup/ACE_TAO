@@ -146,11 +146,11 @@ public:
 
   /// Set characteristics of the RT_Infos corresponding to the passed handles.
   /// Tuples are added in the case of existing and/or multiple definitions.
-  void set_seq (RtecScheduler::RT_Info_Set const& infos) override;
+  void set_seq (RtecScheduler::RT_Info_Set const & infos) override;
 
   /// Reset characteristics of the RT_Infos corresponding to the passed handles.
   /// Tuples are replaced in the case of existing and/or multiple definitions.
-  void reset_seq (RtecScheduler::RT_Info_Set const& infos) override;
+  void reset_seq (RtecScheduler::RT_Info_Set const & infos) override;
 
   /**
    * Replace all RT_Infos, resetting characteristics of the RT_Infos
@@ -158,7 +158,7 @@ public:
    * reset to their uninitialized values, i.e., the same they have
    * just after the create call.
    */
-  void replace_seq (RtecScheduler::RT_Info_Set const& infos) override;
+  void replace_seq (RtecScheduler::RT_Info_Set const & infos) override;
 
   /// Returns the priority and subpriority values assigned to an RT_Info,
   /// based on its handle.

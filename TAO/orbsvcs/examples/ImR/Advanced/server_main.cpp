@@ -8,13 +8,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   {
     CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-    TestServer server (orb.in(), argc, argv);
-    server.run();
+      TestServer server (orb.in (), argc, argv);
+      server.run ();
 
-    orb->destroy();
+    orb->destroy ();
     return 0;
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
     cerr << "CORBA error: " << ex << endl;
   }

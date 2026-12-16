@@ -3,8 +3,8 @@
 class Terminator : public ACE_Task<ACE_MT_SYNCH>
 {
  public:
-  int open(void*) override;
+  int open (void *) override;
 
-  int svc() override;
+  int svc () override;
 };
 

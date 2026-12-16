@@ -35,14 +35,14 @@ namespace Kokyu
     DSRT_CV_Dispatcher_Impl &operator= (DSRT_CV_Dispatcher_Impl const &) = delete;
     DSRT_CV_Dispatcher_Impl &operator= (DSRT_CV_Dispatcher_Impl &&) = delete;
 
-    int init_i (DSRT_ConfigInfo const&) override;
+    int init_i (DSRT_ConfigInfo const &) override;
 
     /// Schedule a thread dynamically based on the qos info supplied.
-    int schedule_i (Guid_t, DSRT_QoSDescriptor const&) override;
+    int schedule_i (Guid_t, DSRT_QoSDescriptor const &) override;
 
     /// Update the schedule for a thread. This could alter the current
     /// schedule.
-    int update_schedule_i (Guid_t, DSRT_QoSDescriptor const&) override;
+    int update_schedule_i (Guid_t, DSRT_QoSDescriptor const &) override;
 
     /// Inform the scheduler that the caller thread is about to
     /// block. This could alter the current schedule.

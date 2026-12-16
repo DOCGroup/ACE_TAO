@@ -133,8 +133,7 @@ Persistent_File_Allocator::~Persistent_File_Allocator()
 }
 
 bool
-Persistent_File_Allocator::open (ACE_TCHAR const* filename,
-  size_t const block_size)
+Persistent_File_Allocator::open (ACE_TCHAR const *filename, size_t const block_size)
 {
   bool file_opened = this->pstore_.open(filename, block_size);
   if (file_opened)

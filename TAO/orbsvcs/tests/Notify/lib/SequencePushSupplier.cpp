@@ -16,8 +16,7 @@ TAO_Notify_Tests_SequencePushSupplier::TAO_Notify_Tests_SequencePushSupplier ()
 TAO_Notify_Tests_SequencePushSupplier::~TAO_Notify_Tests_SequencePushSupplier () = default;
 
 void
-TAO_Notify_Tests_SequencePushSupplier::send_events (CosNotification::EventBatch const& events
-                                          )
+TAO_Notify_Tests_SequencePushSupplier::send_events (CosNotification::EventBatch const & events)
 {
   ACE_ASSERT (!CORBA::is_nil (this->proxy_.in ()));
 

@@ -66,7 +66,7 @@ public:
   virtual ~TAO_Abstract_ServantBase () = default;
 
   /// Local implementation of the CORBA::Object::_is_a method.
-  virtual CORBA::Boolean _is_a (char const* logical_type_id) = 0;
+  virtual CORBA::Boolean _is_a (char const *logical_type_id) = 0;
 
 #if (TAO_HAS_MINIMUM_CORBA == 0)
   /// Default @c _non_existent: always returns false.
@@ -122,9 +122,9 @@ public:
   virtual void _collocated_dispatch (::CORBA::Object_ptr obj,
                                      ::CORBA::Object_out forward_obj,
                                      bool &is_forwarded,
-                                     TAO::Argument ** args,
+                                     TAO::Argument **args,
                                      int num_args,
-                                     char const * op,
+                                     char const *op,
                                      size_t op_len,
                                      TAO::Collocation_Strategy strategy) = 0;
 

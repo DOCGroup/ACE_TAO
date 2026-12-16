@@ -8,7 +8,7 @@
 
 /// Tests service visibility when a gestalt uses the process-global repository.
 int
-testReusingGlobals (int , ACE_TCHAR *[])
+testReusingGlobals (int, ACE_TCHAR *[])
 {
   ACE_TRACE ("testReusingGlobals");
 
@@ -67,7 +67,7 @@ testReusingGlobals (int , ACE_TCHAR *[])
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Not expected to find %s in the global repo\n"), svcname));
       return -1;
-      }
+    }
 
   return 0;
 }

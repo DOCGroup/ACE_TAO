@@ -27,11 +27,10 @@ public:
   // bootstrapped-to trader.
 
 private:
-  void perform_queries_with_policies (TAO_Policy_Creator const& policy_manager);
+  void perform_queries_with_policies (TAO_Policy_Creator const & policy_manager);
 
   /// Display query results.
-  void display_results (CosTrading::OfferSeq const& offer_seq,
-                        CosTrading::OfferIterator_ptr offer_iterator) const;
+  void display_results (CosTrading::OfferSeq const & offer_seq, CosTrading::OfferIterator_ptr offer_iterator) const;
 
   /// Whether to display the contents of each returned offer.
   CORBA::Boolean verbose_;

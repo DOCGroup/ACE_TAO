@@ -20,7 +20,7 @@ TAO_Notify_RT_POA_Helper::init (PortableServer::POA_ptr parent_poa, NotifyExt::T
 }
 
 void
-TAO_Notify_RT_POA_Helper::init (PortableServer::POA_ptr parent_poa, char const* poa_name
+TAO_Notify_RT_POA_Helper::init (PortableServer::POA_ptr parent_poa, char const *poa_name
                                  , NotifyExt::ThreadPoolParams const& tp_params)
 {
   CORBA::PolicyList policy_list (4);
@@ -72,7 +72,7 @@ TAO_Notify_RT_POA_Helper::init (PortableServer::POA_ptr parent_poa, NotifyExt::T
 }
 
 void
-TAO_Notify_RT_POA_Helper::init (PortableServer::POA_ptr parent_poa, char const* poa_name
+TAO_Notify_RT_POA_Helper::init (PortableServer::POA_ptr parent_poa, char const *poa_name
                                  , NotifyExt::ThreadPoolLanesParams const& tpl_params)
 {
   CORBA::PolicyList policy_list (4);

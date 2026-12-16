@@ -72,7 +72,7 @@ TAO_Notify_Tests_Peer::set_name (ACE_CString& name)
   this->name_ = name;
 }
 
-ACE_CString const&
+ACE_CString const &
 TAO_Notify_Tests_Peer::get_name ()
 {
   return this->name_;

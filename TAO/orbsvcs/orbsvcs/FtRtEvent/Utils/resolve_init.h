@@ -17,7 +17,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-template<class T>
+template <class T>
 typename T::_ptr_type
 resolve_init (CORBA::ORB_ptr orb,
               char const *id)
@@ -27,19 +27,18 @@ resolve_init (CORBA::ORB_ptr orb,
     try
     {
       CORBA::Object_var obj;
-      obj = orb->resolve_initial_references(id);
+      obj = orb->resolve_initial_references (id);
 
-      ref = T::_narrow(obj.in());
+      ref = T::_narrow (obj.in ());
     }
-
-    catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       ORBSVCS_ERROR((
                   LM_ERROR,
                   " (%P|%t) Unable to initialize %s.\n",
               id
             ));
-      if (!CORBA::is_nil(obj.in()))
+      if (!CORBA::is_nil (obj.in ()))
         ORBSVCS_ERROR((
                     LM_ERROR,
                     "    due to narrowing problem\n"
@@ -47,11 +46,11 @@ resolve_init (CORBA::ORB_ptr orb,
       throw;
     }
 
-    return ref._retn();
+  return ref._retn ();
 }
 
 #ifdef TAO_Naming_Export
-template<class T>
+template <class T>
 typename T::_ptr_type
 resolve (CosNaming::NamingContext_ptr context,
          CosNaming::Name const &id)
@@ -59,10 +58,10 @@ resolve (CosNaming::NamingContext_ptr context,
     CORBA::Object_var obj;
     obj = context->resolve(id);
 
-    ACE_ASSERT(!CORBA::is_nil(obj.in()));
+  ACE_ASSERT (!CORBA::is_nil(obj.in()));
 
-    typename T::_var_type ref = T::_narrow(obj.in());
-    return ref._retn();
+  typename T::_var_type ref = T::_narrow (obj.in ());
+  return ref._retn ();
 }
 #endif
 

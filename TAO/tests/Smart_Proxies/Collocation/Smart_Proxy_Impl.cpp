@@ -38,7 +38,7 @@ Smart_Diamond_Top_Proxy::shape ()
 
       ACE_DEBUG ((LM_DEBUG, "%C\n", ans));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Uncaught Exception");
       return nullptr;

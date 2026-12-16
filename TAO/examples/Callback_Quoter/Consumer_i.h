@@ -27,7 +27,7 @@ public:
   ~Consumer_i () = default;
 
   /// Gets the stock information from the Notifier.
-  void push (Callback_Quoter::Info const & data) override;
+  void push (Callback_Quoter::Info const &data) override;
 
   /// Used to get the consumer to shut down.
   void shutdown () override;

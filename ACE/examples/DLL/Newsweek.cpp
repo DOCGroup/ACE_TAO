@@ -19,12 +19,12 @@ Newsweek::operator new (size_t bytes)
   return ::new char[bytes];
 }
 void *
-Newsweek::operator new (size_t bytes, std::nothrow_t const&)
+Newsweek::operator new (size_t bytes, std::nothrow_t const &)
 {
   return ::new (std::nothrow) char[bytes];
 }
 void
-Newsweek::operator delete (void *p, std::nothrow_t const&) noexcept
+Newsweek::operator delete (void *p, std::nothrow_t const &) noexcept
 {
   delete [] static_cast <char *> (p);
 }

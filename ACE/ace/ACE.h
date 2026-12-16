@@ -95,7 +95,7 @@ namespace ACE
   /// expression" features are not implemented: collating symbols, equivalence
   /// class expressions, and character class expressions.  The POSIX locale is
   /// assumed.
-  extern ACE_Export bool wild_match(char const* s, char const* pattern,
+  extern ACE_Export bool wild_match(char const * s, char const * pattern,
     bool case_sensitive = true, bool character_classes = false);
 
   /**

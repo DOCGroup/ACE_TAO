@@ -38,7 +38,7 @@ LB_Factory_Server::run ()
       //    this->orb_->perform_work (&period);
       //  }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Exception caught while running LB_Factory_Server\n");
       return -1;
@@ -57,7 +57,7 @@ LB_Factory_Server::destroy ()
 
       this->orb_->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception (
         "Exception caught while destroying LB_Factory_Server\n");
@@ -132,7 +132,7 @@ LB_Factory_Server::init ()
       this->parse_args (this->argc_, this->argv_);
 
       CORBA::Object_var poa_object =
-        this->orb_->resolve_initial_references("RootPOA");
+        this->orb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -159,10 +159,9 @@ LB_Factory_Server::init ()
 
 
       Factory* servant = new Factory(server_id_);
-      PortableServer::ServantBase_var owner_transfer(servant);
+      PortableServer::ServantBase_var owner_transfer (servant);
       obj = servant->_this ();
-      PortableGroup::GenericFactory_var factory_obj
-        = PortableGroup::GenericFactory::_narrow (obj.in ());
+      PortableGroup::GenericFactory_var factory_obj = PortableGroup::GenericFactory::_narrow (obj.in ());
       CORBA::String_var ior =
         this->orb_->object_to_string (factory_obj.in ());
 
@@ -185,7 +184,7 @@ LB_Factory_Server::init ()
           ACE_TEXT_ALWAYS_CHAR (direct_obj2_file));
       }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Exception raised in LB_Factory_Server::init()");
       return -1;

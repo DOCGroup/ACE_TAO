@@ -43,7 +43,7 @@ ACEXML_ZipCharStream::determine_encoding ()
     ;
   if (i < 4)
     return -1;
-  ACEXML_Char const* temp = ACEXML_Encoding::get_encoding (input);
+  ACEXML_Char const *temp = ACEXML_Encoding::get_encoding (input);
   if (!temp)
     return -1;
   else
@@ -189,13 +189,13 @@ ACEXML_ZipCharStream::peek ()
 #endif /* ACE_USES_WCHAR */
 }
 
-ACEXML_Char const*
+ACEXML_Char const *
 ACEXML_ZipCharStream::getEncoding ()
 {
   return this->encoding_;
 }
 
-ACEXML_Char const*
+ACEXML_Char const *
 ACEXML_ZipCharStream::getSystemId ()
 {
   return this->filename_;
@@ -203,7 +203,7 @@ ACEXML_ZipCharStream::getSystemId ()
 
 #if defined (ACE_USES_WCHAR)
 int
-ACEXML_ZipCharStream::get_i (ACEXML_Char& ch)
+ACEXML_ZipCharStream::get_i (ACEXML_Char &ch)
 {
   if (ACE_OS::strcmp (this->encoding_, ACE_TEXT ("UTF-8")) == 0)
     return this->getchar_i (ch);

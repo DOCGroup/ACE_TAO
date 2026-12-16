@@ -20,7 +20,7 @@ Quoter_Stock_Factory_i::Quoter_Stock_Factory_i ()
   PortableServer::POA_var poa2 = servant2->_default_POA ();
   str = servant2->symbol ();
   PortableServer::ObjectId_var oid2 = PortableServer::string_to_ObjectId (str.in ());
-  poa2->activate_object_with_id (oid2.in(), servant2.in ());
+  poa2->activate_object_with_id (oid2.in (), servant2.in ());
   obj = poa2->id_to_reference (oid2.in ());
   ref2_ = Quoter::Stock::_narrow (obj.in ());
 }
@@ -34,9 +34,9 @@ Quoter_Stock_Factory_i::get_stock (char const *symbol)
     } else if (std::strcmp (symbol, "MSFT") == 0) {
       return Quoter::Stock::_duplicate (ref2_.in ());
     }
-  } catch (CORBA::Exception const & e) {
+  } catch (CORBA::Exception const &e) {
     std::cerr << "CORBA exception raised: " << e << std::endl;
   }
-  std::cerr << "Invalid_Stock_Symbol: " << symbol << std::endl ;
+  std::cerr << "Invalid_Stock_Symbol: " << symbol << std::endl;
   throw Quoter::Invalid_Stock_Symbol ();
 }

@@ -3,8 +3,7 @@
 
 #include "orbsvcs/CosNotifyCommS.h"
 
-class StructuredEventSupplier_i :
-  public virtual POA_CosNotifyComm::StructuredPushSupplier
+class StructuredEventSupplier_i : public virtual POA_CosNotifyComm::StructuredPushSupplier
 {
 public:
     // Constructor
@@ -14,10 +13,10 @@ public:
     StructuredEventSupplier_i &operator= (StructuredEventSupplier_i const &) = delete;
     StructuredEventSupplier_i &operator= (StructuredEventSupplier_i &&) = delete;
 
-    void disconnect_structured_push_supplier () override;
+  void disconnect_structured_push_supplier () override;
 
-    void subscription_change (CosNotification::EventTypeSeq const & added,
-                              CosNotification::EventTypeSeq const & removed) override;
+  void subscription_change (CosNotification::EventTypeSeq const &added,
+                            CosNotification::EventTypeSeq const &removed) override;
 
 private:
     CORBA::ORB_var orb_;

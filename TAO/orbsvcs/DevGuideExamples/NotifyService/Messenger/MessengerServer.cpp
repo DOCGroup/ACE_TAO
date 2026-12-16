@@ -9,7 +9,7 @@ ACE_TCHAR const * ior_output_file = ACE_TEXT ("Messenger.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -43,7 +43,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
       mgr->activate();
 
       PortableServer::Servant_var<Messenger_i> messenger_servant =
-        new Messenger_i(orb.in ());
+        new Messenger_i (orb.in ());
       PortableServer::ObjectId_var oid = poa->activate_object (messenger_servant.in());
       CORBA::Object_var messenger_obj = poa->id_to_reference (oid.in ());
       CORBA::String_var str = orb->object_to_string (messenger_obj.in());
@@ -56,12 +56,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
       orb->run ();
       orb->destroy ();
     }
-
-  catch (CORBA::Exception const & ex)
-  {
+  catch (CORBA::Exception const &ex)
+    {
       std::cerr << "Caught exception: " << ex << std::endl;
       return 1;
-  }
+    }
 
   return 0;
 }

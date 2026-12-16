@@ -7,7 +7,7 @@
 
 CORBA::ORB_var _orb;
 
-ACE_THR_FUNC_RETURN RunFunc(void *)
+ACE_THR_FUNC_RETURN RunFunc (void *)
 {
   ACE_DEBUG ((LM_DEBUG, "running the _orb\n"));
   _orb->run();
@@ -27,17 +27,17 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POA_var poa = PortableServer::POA::_narrow(obj.in ());
 
       // activate its managers so it can handle incoming requests
-      poa->the_POAManager()->activate();
+      poa->the_POAManager ()->activate ();
 
       // get a thread going to handle incoming requests
-      ACE_Thread::spawn(RunFunc);
+      ACE_Thread::spawn (RunFunc);
 
       // we could also use the c_orbaloc syntax to get a reference to the
       // object. This will cause the _orb to talk directly to the other
       // _orb with no name service or common file involved.
       obj = _orb->string_to_object("c_orbaloc::localhost:9999/Simple");
 
-      if (CORBA::is_nil(obj.in ()))
+      if (CORBA::is_nil (obj.in ()))
         {
           ACE_ERROR ((LM_ERROR, "could not get reference\n"));
           return 1;
@@ -55,7 +55,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // profile
       obj = _orb->resolve_initial_references("IORManipulation");
       TAO_IOP::TAO_IOR_Manipulation_var iorm =
-        TAO_IOP::TAO_IOR_Manipulation::_narrow(obj.in());
+        TAO_IOP::TAO_IOR_Manipulation::_narrow (obj.in ());
 
       // Status: The following scenarios appear to work:
       // - first profile invalid host name, second profile valid.
@@ -85,7 +85,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Callee_var callee = Callee::_narrow (object_act.in ());
 
-      if (CORBA::is_nil(callee.in ()))
+      if (CORBA::is_nil (callee.in ()))
         {
           ACE_ERROR ((LM_ERROR, "could not get callback object\n"));
           return 1;
@@ -118,7 +118,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       simple->registerCallee(doubleCallee.in ());
 
-      ACE_OS::sleep(120);
+      ACE_OS::sleep (120);
 
       ACE_DEBUG ((LM_DEBUG, "done sleeping\n"));
 
@@ -126,7 +126,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
   catch (::CORBA::Exception const &ex)
     {
-      ex._tao_print_exception("Caught unexpected CORBA exception :");
+      ex._tao_print_exception ("Caught unexpected CORBA exception :");
     }
   return 0;
 }

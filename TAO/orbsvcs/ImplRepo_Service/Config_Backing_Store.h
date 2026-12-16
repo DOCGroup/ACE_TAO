@@ -49,7 +49,7 @@ protected:
   int persistent_remove(ACE_CString const& name, bool activator) override;
 
   /// remove the section with the given name from the key section
-  int remove(ACE_CString const& name, ACE_TCHAR const* key);
+  int remove(ACE_CString const& name, ACE_TCHAR const *key);
 
   /// the ACE_Configuration backing store
   ACE_Configuration& config_;
@@ -78,7 +78,7 @@ public:
   virtual ~Heap_Backing_Store();
 
   /// indicate the Heap filename as the persistence mode for the repository
-  ACE_TCHAR const* repo_mode() const override;
+  ACE_TCHAR const *repo_mode() const override;
 
 private:
   /// the Heap filename
@@ -103,7 +103,7 @@ public:
   virtual ~Registry_Backing_Store();
 
   /// indicate Registry as the persistence mode for the repository
-  ACE_TCHAR const* repo_mode() const override;
+  ACE_TCHAR const *repo_mode() const override;
 
 private:
 #if defined (ACE_WIN32) && !defined (ACE_LACKS_WIN32_REGISTRY)

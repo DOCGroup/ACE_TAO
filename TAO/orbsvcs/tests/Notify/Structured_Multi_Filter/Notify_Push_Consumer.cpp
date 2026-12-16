@@ -17,7 +17,7 @@ Notify_Push_Consumer::Notify_Push_Consumer (const char* name,
 , supplierFilter_(supplierFilter)
 {
   // Calculate the expected number.
-  ACE_ASSERT(sent % 9 == 0);
+  ACE_ASSERT (sent % 9 == 0);
 
   // The supplier side filters combine group != 0 and type != 0, while the
   // consumer side combines group != 1 and type != 1
@@ -79,9 +79,7 @@ void
 Notify_Push_Consumer::_connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin,
                                 CosNotifyChannelAdmin::EventChannel_ptr notify_channel)
 {
-  CosNotifyComm::StructuredPushConsumer_var objref =
-    this->_this ();
-
+  CosNotifyComm::StructuredPushConsumer_var objref = this->_this ();
   CosNotifyChannelAdmin::ProxySupplier_var proxysupplier =
     consumer_admin->obtain_notification_push_supplier (
     CosNotifyChannelAdmin::STRUCTURED_EVENT,
@@ -110,30 +108,27 @@ Notify_Push_Consumer::_connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consume
 
 
   this->proxy_ =
-    CosNotifyChannelAdmin::StructuredProxyPushSupplier::_narrow (
-    proxysupplier.in ());
-
+    CosNotifyChannelAdmin::StructuredProxyPushSupplier::_narrow (proxysupplier.in ());
   this->proxy_->connect_structured_push_consumer (objref.in ());
 
   // give ownership to POA
   this->_remove_ref ();
 }
 
-static void validate_expression(bool expr, char const* msg)
+static void validate_expression (bool expr, char const* msg)
 {
-  if (! expr)
+  if (!expr)
   {
-    ACE_ERROR((LM_ERROR, "Error: %s\n", msg));
+    ACE_ERROR ((LM_ERROR, "Error: %s\n", msg));
   }
 }
 
 #define validate(expr) validate_expression(expr, #expr)
 
 void
-Notify_Push_Consumer::push_structured_event (
-  CosNotification::StructuredEvent const& event)
+Notify_Push_Consumer::push_structured_event (CosNotification::StructuredEvent const& event)
 {
-  ACE_DEBUG((LM_DEBUG, "-"));
+  ACE_DEBUG ((LM_DEBUG, "-"));
   received_++;
 
   CORBA::ULong id = 0;

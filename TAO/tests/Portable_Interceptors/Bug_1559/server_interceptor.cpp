@@ -139,10 +139,10 @@ Echo_Server_Request_Interceptor::send_reply (
 
   if (ACE_OS::strcmp (buf, reply_msg) != 0)
     {
-        ACE_ERROR ((LM_ERROR,
-                    "ERROR: Echo_Server_Request_Interceptor::send_reply: "
-                    "Expected reply service context to be: %C\n",
-                    reply_msg));
+      ACE_ERROR ((LM_ERROR,
+                  "ERROR: Echo_Server_Request_Interceptor::send_reply: "
+                  "Expected reply service context to be: %C\n",
+                  reply_msg));
     }
 
   // Check that the request service context hasn't been changed.
@@ -184,10 +184,10 @@ Echo_Server_Request_Interceptor::send_exception (
 
   if (ACE_OS::strcmp (buf, reply_msg) != 0)
     {
-        ACE_ERROR ((LM_ERROR,
-                    "ERROR: Echo_Server_Request_Interceptor::send_exception: "
-                    "Expected reply service context to be: %C\n",
-                    reply_msg));
+      ACE_ERROR ((LM_ERROR,
+                  "ERROR: Echo_Server_Request_Interceptor::send_exception: "
+                  "Expected reply service context to be: %C\n",
+                  reply_msg));
     }
 
   // Check that the request service context hasn't been changed.
@@ -208,8 +208,7 @@ Echo_Server_Request_Interceptor::send_exception (
 }
 
 void
-Echo_Server_Request_Interceptor::send_other (
-             PortableInterceptor::ServerRequestInfo_ptr ri)
+Echo_Server_Request_Interceptor::send_other (PortableInterceptor::ServerRequestInfo_ptr ri)
 {
   CORBA::String_var operation = ri->operation ();
 

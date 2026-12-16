@@ -19,31 +19,28 @@
 #include "ace/Dynamic_Service.h"
 #include "ace/ARGV.h"
 
-class TestSupplier
-: public POA_CosNotifyComm::StructuredPushSupplier
+class TestSupplier : public POA_CosNotifyComm::StructuredPushSupplier
 {
-  void disconnect_structured_push_supplier() override
+  void disconnect_structured_push_supplier () override
   {
   }
 
-  void subscription_change( CosNotification::EventTypeSeq const&,
-                                    CosNotification::EventTypeSeq const&) override
+  void subscription_change (CosNotification::EventTypeSeq const&, CosNotification::EventTypeSeq const&) override
   {
   }
 };
 
-class TestConsumer
-: public POA_CosNotifyComm::StructuredPushConsumer
+class TestConsumer : public POA_CosNotifyComm::StructuredPushConsumer
 {
-  void disconnect_structured_push_consumer() override
+  void disconnect_structured_push_consumer () override
   {
   }
 
-  void offer_change( CosNotification::EventTypeSeq const&, CosNotification::EventTypeSeq const&) override
+  void offer_change (CosNotification::EventTypeSeq const&, CosNotification::EventTypeSeq const&) override
   {
   }
 
-  void push_structured_event(CosNotification::StructuredEvent const&) override
+  void push_structured_event (CosNotification::StructuredEvent const&) override
   {
   }
 };

@@ -92,7 +92,7 @@ struct My_Task : public ACE_Task_Base
 // event handler used to signal when the reactor started
 struct Timer_Handler : public ACE_Event_Handler
 {
-   int handle_timeout (ACE_Time_Value const&, void const*) override
+   int handle_timeout (ACE_Time_Value const &, void const *) override
    {
      g_semaphore.release (); // signal reactor started
      return 0;

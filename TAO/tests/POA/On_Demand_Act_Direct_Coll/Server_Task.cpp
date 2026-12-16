@@ -37,9 +37,9 @@ Server_Task::Server_Task (ACE_TCHAR const *output,
                           ACE_Manual_Event &me,
                           ACE_Thread_Manager *thr_mgr)
   : ACE_Task_Base (thr_mgr)
-    , output_ (output)
-    , me_ (me)
-    , sorb_ (CORBA::ORB::_duplicate (sorb))
+  , output_ (output)
+  , me_ (me)
+  , sorb_ (CORBA::ORB::_duplicate (sorb))
 {
 }
 
@@ -49,7 +49,7 @@ Server_Task::svc ()
  try
    {
      CORBA::Object_var poa_object =
-       this->sorb_->resolve_initial_references("RootPOA");
+       this->sorb_->resolve_initial_references ("RootPOA");
 
      PortableServer::POA_var root_poa =
        PortableServer::POA::_narrow (poa_object.in ());
@@ -67,22 +67,22 @@ Server_Task::svc ()
      policies.length (4);
 
       // ID Assignment Policy
-     policies[0] =
-       root_poa->create_id_assignment_policy (PortableServer::USER_ID);
+      policies[0] =
+        root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
       // Lifespan Policy
-     policies[1] =
-       root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
+      policies[1] =
+        root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
 
       // Request Processing Policy
-     policies[2] =
-       root_poa->create_request_processing_policy (PortableServer::USE_SERVANT_MANAGER);
+      policies[2] =
+        root_poa->create_request_processing_policy (PortableServer::USE_SERVANT_MANAGER);
 
-     PortableServer::POA_var first_poa;
-     {
+      PortableServer::POA_var first_poa;
+      {
         // Servant Retention Policy
-       policies[3] =
-         root_poa->create_servant_retention_policy (PortableServer::RETAIN);
+        policies[3] =
+          root_poa->create_servant_retention_policy (PortableServer::RETAIN);
 
        ACE_CString name = "firstPOA";
 
@@ -103,7 +103,7 @@ Server_Task::svc ()
          policy->destroy ();
        }
 
-     ServantActivator activator (this->sorb_.in (),  ACE_Thread::self ());
+     ServantActivator activator (this->sorb_.in (), ACE_Thread::self ());
      first_poa->set_servant_manager (&activator);
 
      PortableServer::ObjectId_var first_test_oid =
@@ -129,13 +129,13 @@ Server_Task::svc ()
      this->me_.signal ();
      this->sorb_->run ();
 
-     ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - event loop finished\n"));
-   }
- catch (CORBA::Exception const& ex)
-   {
-     ex._tao_print_exception ("Exception caught:");
-     return 1;
-   }
+      ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - event loop finished\n"));
+    }
+  catch (CORBA::Exception const &ex)
+    {
+      ex._tao_print_exception ("Exception caught:");
+      return 1;
+    }
 
- return 0;
+  return 0;
 }

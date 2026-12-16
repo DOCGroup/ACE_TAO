@@ -23,10 +23,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 // TAO_UTF16_BOM_Translator implementation
 
 TAO_UTF16_BOM_Translator::TAO_UTF16_BOM_Translator (bool forceBE)
-  : forceBE_(forceBE)
+  : forceBE_ (forceBE)
 {
   if (TAO_debug_level > 1)
-    TAOLIB_DEBUG((LM_DEBUG,
+    TAOLIB_DEBUG ((LM_DEBUG,
                ACE_TEXT ("TAO (%P|%t) - UTF16_BOM_Translator: ")
                ACE_TEXT("forceBE %d\n"), this->forceBE_ ? 1:0 ));
 }
@@ -39,7 +39,7 @@ TAO_UTF16_BOM_Translator::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
       static_cast<ACE_CDR::Short> (this->minor_version (cdr)) == 2)
     {
       ACE_CDR::Octet len;
-      if (! this->read_1 (cdr, &len))
+      if (!this->read_1 (cdr, &len))
         return 0;
 
       if (len == 2) // no BOM present
@@ -47,12 +47,12 @@ TAO_UTF16_BOM_Translator::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
           ACE_CDR::Short sx;
 
           if (!this->read_array (cdr,
-                                 reinterpret_cast<char *> (&sx), 1,1,2))
+                                 reinterpret_cast<char *> (&sx), 1, 1, 2))
             return 0;
 
 #if defined (ACE_LITTLE_ENDIAN)
           ACE_CDR::Short ux;
-          ACE_CDR::swap_2 (reinterpret_cast<char const*> (&sx),
+          ACE_CDR::swap_2 (reinterpret_cast<char const *> (&sx),
                            reinterpret_cast<char *> (&ux));
           x = static_cast<ACE_CDR::WChar> (ux);
 #else
@@ -64,7 +64,7 @@ TAO_UTF16_BOM_Translator::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
       ACE_UTF16_T buf[2];
       if (len != 4 || !this->read_array (cdr,
                                          reinterpret_cast<char *> (buf),
-                                         1,1,4)) // get BO & payload
+                                         1, 1, 4)) // get BO & payload
         return 0;
       // Check for byte order mark, if found, consume and honor it.
       if (buf[0] == ACE_UNICODE_BOM_CORRECT ||
@@ -75,7 +75,7 @@ TAO_UTF16_BOM_Translator::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
           if (buf[0] == ACE_UNICODE_BOM_SWAPPED)
             {
               ACE_CDR::Short ux;
-              ACE_CDR::swap_2 (reinterpret_cast<char const*> (&buf[1]),
+              ACE_CDR::swap_2 (reinterpret_cast<char const *> (&buf[1]),
                                reinterpret_cast<char *> (&ux));
               x = static_cast<ACE_CDR::WChar> (ux);
             }
@@ -176,7 +176,7 @@ TAO_UTF16_BOM_Translator::read_wstring (ACE_InputCDR &cdr,
             {
               x.resize (len);
             }
-          catch (std::bad_alloc const&)
+          catch (std::bad_alloc const &)
             {
               return false;
             }
@@ -195,7 +195,7 @@ TAO_UTF16_BOM_Translator::read_wstring (ACE_InputCDR &cdr,
             {
               x.resize (len);
             }
-          catch (std::bad_alloc const&)
+          catch (std::bad_alloc const &)
             {
               return false;
             }
@@ -316,7 +316,7 @@ TAO_UTF16_BOM_Translator::write_wchar_i (ACE_OutputCDR &cdr,
       int len = 0;
       ACE_CDR::UShort buffer[2];
 
-      if( allow_BOM && cdr.byte_order())
+      if (allow_BOM && cdr.byte_order ())
         {
           len = 2;
 #if defined (ACE_LITTLE_ENDIAN)
@@ -351,7 +351,7 @@ TAO_UTF16_BOM_Translator::write_wchar_i (ACE_OutputCDR &cdr,
         static_cast<unsigned char> (len * ACE_UTF16_CODEPOINT_SIZE);
 
       if (this->write_1 (cdr, &tcsize))
-        return this->write_array(cdr, &buffer, tcsize, 1, 1);
+        return this->write_array (cdr, &buffer, tcsize, 1, 1);
       else
         return 0;
     }
@@ -381,9 +381,9 @@ TAO_UTF16_BOM_Translator::write_wstring (ACE_OutputCDR & cdr,
     {
       if (len == 0) // for zero length strings, only write a length of
                     // zero. The BOM is not needed in this case.
-        return this->write_4(cdr, &len);
+        return this->write_4 (cdr, &len);
 
-      if (this->forceBE_ && cdr.byte_order())
+      if (this->forceBE_ && cdr.byte_order ())
         {
           ACE_CDR::ULong l = (len+1) * ACE_UL_UTF16_CODEPOINT_SIZE;
           if (this->write_4 (cdr, &l) &&
@@ -414,7 +414,7 @@ TAO_UTF16_BOM_Translator::write_wstring (ACE_OutputCDR & cdr,
           else
             {
               ACE_UTF16_T s = 0;
-              return this->write_2 (cdr,&s);
+              return this->write_2 (cdr, &s);
             }
         }
     }
@@ -483,7 +483,7 @@ TAO_UTF16_BOM_Translator::write_swapped_wchar_array_i (ACE_OutputCDR & cdr,
 
   for (size_t i = 0; i < length; ++i)
     {
-      ACE_CDR::swap_2 (reinterpret_cast<char const*> (&x[i]),
+      ACE_CDR::swap_2 (reinterpret_cast<char const *> (&x[i]),
                        reinterpret_cast<char *> (&sb[i]));
     }
   return 1;

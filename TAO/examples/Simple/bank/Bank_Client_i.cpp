@@ -32,7 +32,7 @@ Bank_Client_i::run (char const *name,
       if (client_.do_shutdown () == 1)
         client_->shutdown ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("\nException caught in run\n")));
@@ -58,7 +58,7 @@ Bank_Client_i::check_accounts ()
                   ACE_TEXT ("\nTests for overdrafts\n")));
       this->test_for_overdraft ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("From Bank_Client_i::check_accounts()")));

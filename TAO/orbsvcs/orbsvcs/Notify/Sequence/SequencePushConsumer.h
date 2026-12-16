@@ -43,8 +43,7 @@ public:
 
   /// Add request to a queue if necessary.
   /// for Sequence it's always necessary.
-  bool enqueue_if_necessary(
-    TAO_Notify_Method_Request_Event * request) override;
+  bool enqueue_if_necessary (TAO_Notify_Method_Request_Event *request) override;
 
 // FUZZ: disable check_for_ACE_Guard
   bool dispatch_from_queue (
@@ -53,13 +52,13 @@ public:
 // FUZZ: enable check_for_ACE_Guard
 
   /// Push @a event to this consumer.
-  void push (CORBA::Any const& event) override;
+  void push (CORBA::Any const &event) override;
 
   /// Push event.
-  void push (CosNotification::StructuredEvent const & event) override;
+  void push (CosNotification::StructuredEvent const &event) override;
 
   /// Push a batch of events to this consumer.
-  void push (CosNotification::EventBatch const& event) override;
+  void push (CosNotification::EventBatch const &event) override;
 
   /// Retrieve the ior of this peer
   ACE_CString get_ior () const override;

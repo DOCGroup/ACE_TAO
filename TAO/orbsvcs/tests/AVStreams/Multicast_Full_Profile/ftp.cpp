@@ -52,7 +52,7 @@ FTP_Client_Callback::handle_timeout (void *)
                   TAO_AV_CORE::instance ()->orb ()->shutdown (0);
                   return 0;
                 }
-              catch (CORBA::Exception const& ex)
+              catch (CORBA::Exception const &ex)
                 {
                   ex._tao_print_exception (
                     "FTP_Client_Callback::handle_timeout\n");
@@ -74,7 +74,7 @@ FTP_Client_Callback::handle_timeout (void *)
 }
 
 FTP_Client_Producer::FTP_Client_Producer ()
-  :TAO_FlowProducer ("Data",CLIENT::instance ()->protocols (),CLIENT::instance ()->format ())
+  : TAO_FlowProducer ("Data",CLIENT::instance ()->protocols (),CLIENT::instance ()->format ())
 {
 }
 
@@ -104,7 +104,7 @@ Client::parse_args (int argc, ACE_TCHAR *argv[])
 
   this->use_sfp_ = 0;
   int c;
-  while ((c= opts ()) != -1)
+  while ((c = opts ()) != -1)
     {
       switch (c)
         {
@@ -167,7 +167,7 @@ Client::address ()
   return this->address_;
 }
 
-TAO_StreamCtrl*
+TAO_StreamCtrl *
 Client::streamctrl ()
 {
   return std::addressof (this->streamctrl_);
@@ -210,7 +210,7 @@ Client::bind_to_server (char const *name)
                            name),
                           -1);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Command_Handler::resolve_reference");
@@ -262,7 +262,7 @@ Client::init (int argc, ACE_TCHAR *argv[])
           ACE_DEBUG ((LM_DEBUG,"file opened successfully\n"));
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client::init");
       return -1;
@@ -335,14 +335,14 @@ Client::run ()
       // Schedule a timer for the for the flow handler.
       //TAO_AV_CORE::instance ()->run ();
 
-      ACE_Time_Value tv (10000,0);
+      ACE_Time_Value tv (10000, 0);
       TAO_AV_CORE::instance ()->orb ()->run (tv);
 
       ACE_DEBUG ((LM_DEBUG, "event loop finished\n"));
 
       ACE_DEBUG ((LM_DEBUG, "Exited the TAO_AV_Core::run\n"));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client::run");
       return -1;
@@ -366,7 +366,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TAO_AV_CORE::instance ()->init (orb.in (),
                                       poa.in ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("server::init");
       return -1;

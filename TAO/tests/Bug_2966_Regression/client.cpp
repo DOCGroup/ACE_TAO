@@ -9,7 +9,7 @@ ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -76,10 +76,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       req->set_return_type (CORBA::_tc_string);
 
       req->send_deferred ();
-      do {
-        ACE_OS::sleep (1);
-        ACE_DEBUG ((LM_INFO, "(%P|%t) - Polling...\n"));
-      } while (!req->poll_response ());
+      do
+        {
+          ACE_OS::sleep (1);
+          ACE_DEBUG ((LM_INFO, "(%P|%t) - Polling...\n"));
+        }
+      while (!req->poll_response ());
       req->return_value () >>= the_string;
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) - string returned <%C>\n",

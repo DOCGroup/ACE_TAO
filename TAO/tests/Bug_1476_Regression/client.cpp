@@ -47,7 +47,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -55,7 +55,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+        orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -82,7 +82,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::Any scope_as_any;
       scope_as_any <<= Messaging::SYNC_NONE;
 
-      CORBA::PolicyList policies (1); policies.length (1);
+      CORBA::PolicyList policies (1);
+      policies.length (1);
       policies[0] =
         orb->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE,
                             scope_as_any);
@@ -98,7 +99,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->string_to_object(ior);
 
       Test::Sender_var sender =
-        Test::Sender::_narrow(tmp.in ());
+        Test::Sender::_narrow (tmp.in ());
 
       if (CORBA::is_nil (sender.in ()))
         {
@@ -108,7 +109,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      Client_Task client_task (orb.in(),
+      Client_Task client_task (orb.in (),
                                sender.in (),
                                ACE_Thread_Manager::instance (),
                                number_of_oneways);
@@ -122,9 +123,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // on one of the transports
       sender->active_objects ((CORBA::Short) number_of_client_tasks);
 
-      TAO::Transport_Cache_Manager& manager = orb->orb_core()->lane_resources ().transport_cache ();
+      TAO::Transport_Cache_Manager &manager = orb->orb_core ()->lane_resources ().transport_cache ();
 
-      TAO::Transport_Cache_Manager::HASH_MAP& cachemap = manager.map();
+      TAO::Transport_Cache_Manager::HASH_MAP &cachemap = manager.map ();
       TAO::Transport_Cache_Manager::HASH_MAP_ITER end_iter = cachemap.end ();
 
       bool tranportwithqueue = false;
@@ -146,7 +147,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           }
         else
           {
-            ACE_DEBUG((LM_DEBUG, "(%P|%t) Found not connected transport with a queue\n"));
+            ACE_DEBUG ((LM_DEBUG, "(%P|%t) Found not connected transport with a queue\n"));
           }
 
       if (server_task.activate (THR_NEW_LWP | THR_JOINABLE, 2,1) == -1)
@@ -171,7 +172,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         return 1;
       }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

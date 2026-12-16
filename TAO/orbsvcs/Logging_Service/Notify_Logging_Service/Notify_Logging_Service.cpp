@@ -35,7 +35,7 @@ Notify_Logging_Service::init_ORB (int & argc, ACE_TCHAR * argv [])
     }
 
   CORBA::Object_var poa_object =
-    this->orb_->resolve_initial_references("RootPOA");
+    this->orb_->resolve_initial_references ("RootPOA");
 
   if (CORBA::is_nil (poa_object.in ()))
     ORBSVCS_ERROR_RETURN ((LM_ERROR,
@@ -64,7 +64,7 @@ Notify_Logging_Service::parse_args (int argc, ACE_TCHAR * argv[])
       switch (opt)
         {
         case 'n':
-          this->service_name_ = ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ());
+          this->service_name_ = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ());
           break;
 
         case 'o':
@@ -137,7 +137,7 @@ Notify_Logging_Service::init (int argc, ACE_TCHAR * argv[])
       IORTable::Table_var adapter =
         IORTable::Table::_narrow (table_object.in ());
 
-      adapter->bind("NotifyLogService", ior.in ());
+      adapter->bind ("NotifyLogService", ior.in ());
     }
 
   if (this->ior_file_name_ != nullptr)

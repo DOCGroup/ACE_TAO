@@ -118,8 +118,7 @@ static int dont_cleanup_added_ip = 0;
 // The function returns index of an interface by its name
 //
 int
-get_if_index (char const*const interface,
-              int &if_index)
+get_if_index (char const *const interface, int &if_index)
 {
   if_index = -1;
 
@@ -127,7 +126,7 @@ get_if_index (char const*const interface,
   ACE_OS::memset (std::addressof (if_req), 0, sizeof (struct ifreq));
 
   ACE_OS::strncpy (if_req.ifr_name,
-                   static_cast<char const*> (interface),
+                   static_cast<char const *> (interface),
                    sizeof (if_req.ifr_name));
 
   ACE_HANDLE s = ACE_OS::socket (AF_INET,SOCK_DGRAM,0);
@@ -141,7 +140,7 @@ get_if_index (char const*const interface,
 
   int result = ACE_OS::ioctl (s,
                               SIOCGIFINDEX,
-                              reinterpret_cast<char*> (std::addressof (if_req)));
+                              reinterpret_cast<char *> (std::addressof (if_req)));
 
   if (result == -1)
     {
@@ -277,8 +276,7 @@ private:
                             bool action);
 
   // Fills data part of Netlink_Request
-  int fill_inet_prefix (Inet_Prefix &inet_prefix,
-                        char const*const ip_slash_netmask);
+  int fill_inet_prefix (Inet_Prefix &inet_prefix, char const *const ip_slash_netmask);
 
   /**
    * Fills routing request (operations with ip-addresses are
@@ -622,9 +620,7 @@ Secondary_Ipaddr_Handler::socket ()
 }
 
 int
-Secondary_Ipaddr_Handler::fill_inet_prefix (
-                                            Inet_Prefix &inet_prefix,
-                                            char const*const ip_slash_netmask)
+Secondary_Ipaddr_Handler::fill_inet_prefix (Inet_Prefix &inet_prefix, char const *const ip_slash_netmask)
 {
   ACE_OS::memset (std::addressof (inet_prefix), 0, sizeof inet_prefix);
   char* slash =  const_cast <char *> (ACE_OS::strchr (ip_slash_netmask,  '/'));
@@ -803,8 +799,7 @@ Secondary_Ipaddr_Handler::init_netlink_request (
   return 0;
 }
 
-static int run_test (char*const ip_slash_netmask,
-                     char const*const if_name)
+static int run_test (char*const ip_slash_netmask, char const *const if_name)
 {
   Secondary_Ipaddr_Handler sec_ip_handler;
 
@@ -847,7 +842,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         {
         case 'a':     // ip_slash_netmask_bits
           ACE_OS::strcpy (ip_slash_mask,
-                          reinterpret_cast <char const*> (get_opt.opt_arg ()));
+                          reinterpret_cast <char const *> (get_opt.opt_arg ()));
 
           if (! (ip_len = ACE_OS::strlen (ip_slash_mask)))
             {
@@ -865,7 +860,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
         case 'i':     // name of the interface
           ACE_OS::strcpy (net_dev_name,
-                          reinterpret_cast <char const*> (get_opt.opt_arg ()));
+                          reinterpret_cast <char const *> (get_opt.opt_arg ()));
           if (! (if_len = ACE_OS::strlen (net_dev_name)))
             {
               ACE_ERROR ((LM_ERROR,

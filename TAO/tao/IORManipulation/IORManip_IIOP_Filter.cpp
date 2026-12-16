@@ -16,8 +16,8 @@ TAO_IORManip_IIOP_Filter::TAO_IORManip_IIOP_Filter () = default;
 
 CORBA::Boolean
 TAO_IORManip_IIOP_Filter::compare_profile_info (
-                        TAO_IORManip_IIOP_Filter::Profile_Info const& left,
-                        TAO_IORManip_IIOP_Filter::Profile_Info const& right)
+    TAO_IORManip_IIOP_Filter::Profile_Info const &left,
+    TAO_IORManip_IIOP_Filter::Profile_Info const &right)
 {
   return (left.version_.major == right.version_.major &&
           left.version_.minor == right.version_.minor &&
@@ -26,16 +26,13 @@ TAO_IORManip_IIOP_Filter::compare_profile_info (
 }
 
 CORBA::Boolean
-TAO_IORManip_IIOP_Filter::profile_info_matches (
-                            TAO_IORManip_IIOP_Filter::Profile_Info const&)
+TAO_IORManip_IIOP_Filter::profile_info_matches (TAO_IORManip_IIOP_Filter::Profile_Info const &)
 {
   return true;
 }
 
 void
-TAO_IORManip_IIOP_Filter::filter_and_add (TAO_Profile* profile,
-                                          TAO_MProfile& new_profiles,
-                                          TAO_Profile* guideline)
+TAO_IORManip_IIOP_Filter::filter_and_add (TAO_Profile *profile, TAO_MProfile &new_profiles, TAO_Profile *guideline)
 {
   TAO_IORManip_IIOP_Filter::Profile_Info ginfo;
   TAO_IORManip_IIOP_Filter::Profile_Info pinfo;
@@ -146,9 +143,7 @@ TAO_IORManip_IIOP_Filter::filter_and_add (TAO_Profile* profile,
 
 
 int
-TAO_IORManip_IIOP_Filter::fill_profile_info (
-                             TAO_Profile* profile,
-                             TAO_IORManip_IIOP_Filter::Profile_Info& pinfo)
+TAO_IORManip_IIOP_Filter::fill_profile_info (TAO_Profile *profile, TAO_IORManip_IIOP_Filter::Profile_Info &pinfo)
 {
   static constexpr int host_length = 384;
   int status = 0;
@@ -175,14 +170,13 @@ TAO_IORManip_IIOP_Filter::fill_profile_info (
 
 
 int
-TAO_IORManip_IIOP_Filter::get_endpoints (TAO_Profile* profile,
-                                         TAO::IIOPEndpointSequence& endpoints)
+TAO_IORManip_IIOP_Filter::get_endpoints (TAO_Profile *profile, TAO::IIOPEndpointSequence &endpoints)
 {
   // Reset the endpoints
   endpoints.length (0);
 
   // Get the endpoints tagged component
-  TAO_Tagged_Components const& comps = profile->tagged_components ();
+  TAO_Tagged_Components const &comps = profile->tagged_components ();
   IOP::TaggedComponent tagged_component;
   tagged_component.tag = TAO_TAG_ENDPOINTS;
 
@@ -192,7 +186,7 @@ TAO_IORManip_IIOP_Filter::get_endpoints (TAO_Profile* profile,
       CORBA::Octet const *buf =
         tagged_component.component_data.get_buffer ();
 
-      TAO_InputCDR in_cdr (reinterpret_cast<char const*> (buf),
+      TAO_InputCDR in_cdr (reinterpret_cast<char const *> (buf),
                           tagged_component.component_data.length ());
 
       // Extract the Byte Order.
@@ -214,9 +208,8 @@ TAO_IORManip_IIOP_Filter::get_endpoints (TAO_Profile* profile,
   return 1;
 }
 
-
-TAO_IIOP_Profile*
-TAO_IORManip_IIOP_Filter::create_profile (TAO_Profile* profile)
+TAO_IIOP_Profile *
+TAO_IORManip_IIOP_Filter::create_profile (TAO_Profile *profile)
 {
   ACE_INET_Addr addr;
   TAO_IIOP_Profile* new_profile {};
@@ -232,7 +225,7 @@ TAO_IORManip_IIOP_Filter::create_profile (TAO_Profile* profile)
                      CORBA::COMPLETED_NO));
 
   // Copy all of the tagged components
-  TAO_Tagged_Components const& comps = profile->tagged_components ();
+  TAO_Tagged_Components const &comps = profile->tagged_components ();
   new_profile->tagged_components () = comps;
 
   // Set the endpoints component to an empty list

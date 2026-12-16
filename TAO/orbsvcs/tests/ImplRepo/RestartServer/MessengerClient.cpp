@@ -101,7 +101,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         messenger->abort(2);
         ACE_OS::sleep(seconds_between_requests);
       }
-      catch (CORBA::Exception const&)
+      catch (CORBA::Exception const &)
       {
         // Swallow
       }
@@ -120,7 +120,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     orb->destroy ();
   }
-  catch(CORBA::Exception const& ex) {
+  catch(CORBA::Exception const & ex) {
     std::cerr << "Client main() Caught CORBA::Exception: " << ex << std::endl;
     return 1;
   }

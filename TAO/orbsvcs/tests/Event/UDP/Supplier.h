@@ -44,7 +44,7 @@ public:
   void disconnect_push_supplier () override;
 
 private:
-  void insert_into_any (CORBA::Any& any, Components::EventBase* vb);
+  void insert_into_any (CORBA::Any &any, Components::EventBase *vb);
 
   /// The proxy
   RtecEventChannelAdmin::ProxyPushConsumer_var proxy_;

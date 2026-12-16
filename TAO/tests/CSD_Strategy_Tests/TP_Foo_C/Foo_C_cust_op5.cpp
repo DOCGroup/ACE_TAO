@@ -56,7 +56,7 @@ Foo_C_cust_op5::execute_i()
   {
     this->servant_->cust_op5();
   }
-  catch (CustomException const& )
+  catch (CustomException const &)
   {
     this->exception_ = true;
   }

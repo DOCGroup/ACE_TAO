@@ -37,15 +37,15 @@ TAO_Notify_StructuredPushConsumer::init (CosNotifyComm::StructuredPushConsumer_p
     {
       // "Port" consumer's object reference from receiving ORB to dispatching ORB.
       CORBA::String_var temp =
-        TAO_Notify_PROPERTIES::instance()->orb()->object_to_string(push_consumer);
+        TAO_Notify_PROPERTIES::instance ()->orb ()->object_to_string (push_consumer);
 
       CORBA::Object_var obj =
-        TAO_Notify_PROPERTIES::instance()->dispatching_orb()->string_to_object(temp.in());
+        TAO_Notify_PROPERTIES::instance ()->dispatching_orb ()->string_to_object (temp.in ());
 
       try
         {
           CosNotifyComm::StructuredPushConsumer_var new_push_consumer =
-            CosNotifyComm::StructuredPushConsumer::_unchecked_narrow(obj.in());
+            CosNotifyComm::StructuredPushConsumer::_unchecked_narrow (obj.in ());
 
           this->push_consumer_ = CosNotifyComm::StructuredPushConsumer::_duplicate (new_push_consumer.in());
           this->publish_ = CosNotifyComm::NotifyPublish::_duplicate (new_push_consumer.in());
@@ -59,13 +59,13 @@ TAO_Notify_StructuredPushConsumer::init (CosNotifyComm::StructuredPushConsumer_p
           }
           //--cj end
         }
-      catch (CORBA::TRANSIENT const& ex)
+      catch (CORBA::TRANSIENT const &ex)
         {
           ex._tao_print_exception (
             "Got a TRANSIENT in NS_StructuredPushConsumer::init");
           ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t) got it for NS_StructuredPushConsumer %@\n", this));
         }
-      catch (CORBA::Exception const&)
+      catch (CORBA::Exception const &)
         {
           // _narrow failed
         }
@@ -80,7 +80,7 @@ TAO_Notify_StructuredPushConsumer::release ()
 }
 
 void
-TAO_Notify_StructuredPushConsumer::push (CORBA::Any const& event)
+TAO_Notify_StructuredPushConsumer::push (CORBA::Any const &event)
 {
   CosNotification::StructuredEvent notification;
 
@@ -93,7 +93,7 @@ TAO_Notify_StructuredPushConsumer::push (CORBA::Any const& event)
         CORBA::PolicyList_var inconsistent_policies;
         this->push_consumer_->_validate_connection (inconsistent_policies.out());
       }
-    catch (CORBA::COMM_FAILURE const&)
+    catch (CORBA::COMM_FAILURE const &)
       {
         // Expected exception when a bad connection is found
         if (TAO_debug_level >= 1)
@@ -110,7 +110,7 @@ TAO_Notify_StructuredPushConsumer::push (CORBA::Any const& event)
 }
 
 void
-TAO_Notify_StructuredPushConsumer::push (CosNotification::StructuredEvent const& event)
+TAO_Notify_StructuredPushConsumer::push (CosNotification::StructuredEvent const &event)
 {
   //--cj verify dispatching ORB
   if (TAO_debug_level >= 10) {
@@ -126,7 +126,7 @@ TAO_Notify_StructuredPushConsumer::push (CosNotification::StructuredEvent const&
         CORBA::PolicyList_var inconsistent_policies;
         this->push_consumer_->_validate_connection (inconsistent_policies.out());
       }
-    catch (CORBA::COMM_FAILURE const&)
+    catch (CORBA::COMM_FAILURE const &)
       {
         // Expected exception when a bad connection is found
         if (TAO_debug_level >= 1)
@@ -144,7 +144,7 @@ TAO_Notify_StructuredPushConsumer::push (CosNotification::StructuredEvent const&
 
 /// Push a batch of events to this consumer.
 void
-TAO_Notify_StructuredPushConsumer::push (CosNotification::EventBatch const& event)
+TAO_Notify_StructuredPushConsumer::push (CosNotification::EventBatch const &event)
 {
   ACE_ASSERT(false);
   ACE_UNUSED_ARG (event);
@@ -152,7 +152,7 @@ TAO_Notify_StructuredPushConsumer::push (CosNotification::EventBatch const& even
 }
 
 void
-TAO_Notify_StructuredPushConsumer::reconnect_from_consumer (TAO_Notify_Consumer* old_consumer)
+TAO_Notify_StructuredPushConsumer::reconnect_from_consumer (TAO_Notify_Consumer *old_consumer)
 {
   TAO_Notify_StructuredPushConsumer* tmp = dynamic_cast<TAO_Notify_StructuredPushConsumer *> (old_consumer);
   ACE_ASSERT(tmp != nullptr);
@@ -168,9 +168,9 @@ TAO_Notify_StructuredPushConsumer::get_ior () const
   try
   {
     CORBA::String_var ior = orb->object_to_string(this->push_consumer_.in());
-    result = static_cast<char const*> (ior.in ());
+    result = static_cast<char const *> (ior.in ());
   }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
   {
     result.fast_clear();
   }

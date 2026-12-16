@@ -29,7 +29,7 @@ public:
     // ClassWizard generated virtual function overrides
     //{{AFX_VIRTUAL(CAboutDlg)
     protected:
-    void DoDataExchange(CDataExchange* pDX) override;    // DDX/DDV support
+    void DoDataExchange (CDataExchange *pDX) override; // DDX/DDV support
     //}}AFX_VIRTUAL
 
 // Implementation

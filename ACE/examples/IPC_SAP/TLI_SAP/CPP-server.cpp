@@ -45,12 +45,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (peer_acceptor.accept (new_stream,
                                 &addr,
                                 std::addressof (timeout)) == -1)
-      {
-        ACE_ERROR ((LM_ERROR,
-                    "%p\n",
-                    "accept"));
-        continue;
-      }
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "%p\n",
+                      "accept"));
+          continue;
+        }
 
       ACE_DEBUG ((LM_DEBUG,
                   "client %s connected\n",

@@ -87,7 +87,7 @@ Identity_Server::init (int argc,
         }
 
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Identity_Server::init");
       return -1;
@@ -120,7 +120,7 @@ Identity_Server::register_groups ()
     {
       factory->unbind_random ("Random group");
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "(%N | %l) <Unbind> harmless here\n"));
@@ -131,7 +131,7 @@ Identity_Server::register_groups ()
     {
       factory->unbind_round_robin ("Round Robin group");
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "(%N | %l) <Unbind> harmless here\n"));
@@ -202,7 +202,7 @@ Identity_Server::create_objects (size_t number_of_objects,
         {
           group->unbind (ACE_TEXT_ALWAYS_CHAR(id));
         }
-      catch (CORBA::Exception const&)
+      catch (CORBA::Exception const &)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "(%N | %l) Harmless here\n"));
@@ -249,7 +249,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       result = server.run ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Identity_Server");
       return 1;

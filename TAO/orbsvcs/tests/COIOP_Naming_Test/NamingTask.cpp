@@ -4,25 +4,25 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/Argv_Type_Converter.h"
 
-NamingTask::NamingTask (char const* orbname, int argc, ACE_TCHAR** argv)
+NamingTask::NamingTask (char const *orbname, int argc, ACE_TCHAR **argv)
   : initialized_ (false)
 {
   ACE_Argv_Type_Converter satc (argc, argv);
-  orb_ = CORBA::ORB_init(satc.get_argc (), satc.get_TCHAR_argv (), orbname);
+  orb_ = CORBA::ORB_init (satc.get_argc (), satc.get_TCHAR_argv (), orbname);
 }
 
 void NamingTask::waitInit ()
 {
   // Wait for Naming Service initialized.
   while (! initialized_) {
-    ACE_OS::sleep(ACE_Time_Value(0, 100 * 1000));
+    ACE_OS::sleep (ACE_Time_Value (0, 100 * 1000));
   }
 }
 
 void NamingTask::end ()
 {
   orb_->shutdown(0);
-  this->wait();
+  this->wait ();
 }
 
 CosNaming::NamingContext_ptr
@@ -45,7 +45,7 @@ int NamingTask::svc ()
       // Initialize the naming service without searching for other naming servers.
     TAO_Naming_Server naming;
     if (naming.init(orb_.in(),
-                    poa.in(),
+                    poa.in (),
                     ACE_DEFAULT_MAP_SIZE,
                     0,
                     0,

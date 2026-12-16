@@ -9,15 +9,15 @@ Smart_Test_Factory::Smart_Test_Factory (int one_shot_factory)
 
 Test_ptr
 Smart_Test_Factory::create_proxy (Test_ptr proxy)
- {
-   ACE_DEBUG ((LM_DEBUG,
-               "create_smart_proxy\n"));
+{
+  ACE_DEBUG ((LM_DEBUG,
+              "create_smart_proxy\n"));
 
    if (CORBA::is_nil (proxy))
        ACE_NEW_RETURN (proxy, Smart_Test_Proxy (proxy), nullptr);
 
-   return proxy;
- }
+  return proxy;
+}
 
 Smart_Test_Proxy::Smart_Test_Proxy (Test_ptr proxy)
   : TAO_Smart_Proxy_Base (proxy)
@@ -35,7 +35,7 @@ Smart_Test_Proxy::method (CORBA::Short boo)
     {
       retval = TAO_Test_Smart_Proxy_Base::method (boo);
     }
-  catch (Test::Oops const& reason)
+  catch (Test::Oops const &reason)
     {
       reason._tao_print_exception ("User Exception");
       return -1;

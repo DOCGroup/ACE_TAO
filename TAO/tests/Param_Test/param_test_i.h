@@ -25,7 +25,7 @@ public:
   Coffee::Desc * description () override;
 
   /// set attribute
-  void description (Coffee::Desc const &description) override;
+  void description (Coffee::Desc const & description) override;
 
 private:
   /// my description
@@ -176,8 +176,7 @@ public:
                       Param_Test::Objref_Struct_out s3) override;
 
   /// make a coffee object
-  Coffee_ptr
-  make_coffee () override;
+  Coffee_ptr make_coffee () override;
 
   /// test for object references
   Coffee_ptr

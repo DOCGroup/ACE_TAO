@@ -82,9 +82,9 @@ ACE_TMAIN (int, ACE_TCHAR *[])
                        0);
     parser.parse (&input);
   }
-  catch (ACEXML_SAXException const& ex)
+  catch (ACEXML_SAXException const &ex)
   {
-    ex.print();
+    ex.print ();
     status = 1;
   }
   return status;

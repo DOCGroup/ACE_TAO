@@ -46,19 +46,19 @@ public:
       int i = 0;
       ACE_Time_Value due = ACE_OS::gettimeofday () + ACE_Time_Value (test_duration);
 
-      while (ACE_OS::gettimeofday () < due)
+    while (ACE_OS::gettimeofday () < due)
       {
         try
         {
-          ++ i;
+          ++i;
           ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)======client calling server1 sayHello %d\n"), i));
           char const* pMsg = " server1 say Hello";
           hello->sayHello(pMsg);
-          ACE_OS::sleep(2);
+          ACE_OS::sleep (2);
 
           if (caught_exception) {
             // Reconncted to server 1
-            ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t) client reconnected to server 1\n")));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT("(%P|%t) client reconnected to server 1\n")));
             reconnected = true;
           }
         }
@@ -66,7 +66,7 @@ public:
         {
           caught_exception = true;
           if (TAO_debug_level > 0) {
-            ACE_DEBUG((LM_DEBUG, ACE_TEXT ("sayHello() expected TRANSIENT exceptions.\n")));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("sayHello() expected TRANSIENT exceptions.\n")));
           }
         }
         catch (...) {
@@ -89,7 +89,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 't':
-        test_duration = ACE_OS::atoi(get_opts.opt_arg());
+        test_duration = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case '?':
@@ -106,7 +106,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
   {
@@ -120,7 +120,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
     PortableInterceptor::register_orb_initializer (initializer.in ());
 
-    orb = CORBA::ORB_init (argc, argv);
+      orb = CORBA::ORB_init (argc, argv);
 
     // Initialize options based on command-line arguments.
     if (parse_args (argc, argv))

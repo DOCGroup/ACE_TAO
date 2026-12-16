@@ -8,7 +8,7 @@
 #include "ace/OS_NS_stdio.h"
 
 PortableServer::POA_ptr
-createPOA (PortableServer::POA_ptr root_poa, ACE_TCHAR const* poa_name)
+createPOA (PortableServer::POA_ptr root_poa, ACE_TCHAR const *poa_name)
 {
   PortableServer::LifespanPolicy_var life =
     root_poa->create_lifespan_policy(PortableServer::PERSISTENT);
@@ -92,7 +92,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   ACE_TEXT ("(%P|%t) Server <%s> orb destroyed\n"),
                   poa_name));
     }
-  catch(CORBA::Exception const& ex) {
+  catch(CORBA::Exception const & ex) {
     ex._tao_print_exception (ACE_TEXT ("Server main()"));
     return 1;
   }

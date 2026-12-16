@@ -3,7 +3,7 @@
 Quoter_Stock_i::Quoter_Stock_i (char const *symbol,
                                 char const *full_name,
                                 CORBA::Double price)
-  :  supplier_personality_ (this)
+  : supplier_personality_ (this)
 {
   this->data_.symbol = symbol;
   this->data_.full_name = full_name;

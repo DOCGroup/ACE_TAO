@@ -7,9 +7,9 @@ Client_Task::Client_Task (ACE_TCHAR const *ior,
                           ACE_Thread_Manager *thr_mgr,
                           CORBA::Boolean except)
   : ACE_Task_Base (thr_mgr)
-    , input_ (ior)
-    , corb_ (CORBA::ORB::_duplicate (corb))
-    , except_ (except)
+  , input_ (ior)
+  , corb_ (CORBA::ORB::_duplicate (corb))
+  , except_ (except)
 {
 }
 
@@ -36,9 +36,7 @@ Client_Task::svc ()
       CORBA::String_var ior =
         this->corb_->object_to_string (test.in ());
 
-      ACE_DEBUG ((LM_DEBUG,
-                   "\nConnecting to: %C\n\n",
-                   ior.in ()));
+      ACE_DEBUG ((LM_DEBUG, "\nConnecting to: %C\n\n", ior.in ()));
       try
         {
            CORBA::String_var the_string = test->get_string ();
@@ -73,7 +71,7 @@ Client_Task::svc ()
            return 1;
          }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       status = 1;

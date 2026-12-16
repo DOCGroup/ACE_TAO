@@ -83,7 +83,7 @@ namespace TAO
      * @note The caller must decrease the reference count on the
      *       returned ORB_Core, i.e. the callers "owns" it.
      */
-    ::TAO_ORB_Core* find (char const *orb_id);
+    ::TAO_ORB_Core *find (char const *orb_id);
 
     int unbind (char const *orb_id);
     /// @}

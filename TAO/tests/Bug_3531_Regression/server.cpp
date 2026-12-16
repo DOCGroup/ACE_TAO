@@ -12,7 +12,7 @@ int nthreads = 4;
 int
 parse_args (int argc, ACE_TCHAR * argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:n:x:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:n:x:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -143,7 +143,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 }
 
 Worker::Worker (CORBA::ORB_ptr orb)
-  :  orb_ (CORBA::ORB::_duplicate (orb))
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
@@ -154,7 +154,7 @@ Worker::svc ()
     {
       this->orb_->run ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
     }
   return 0;

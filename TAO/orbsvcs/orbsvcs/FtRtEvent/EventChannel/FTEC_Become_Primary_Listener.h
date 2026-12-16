@@ -16,7 +16,7 @@ class TAO_FTRTEC_Export TAO_FTEC_Become_Primary_Listener
 {
 public:
   virtual ~TAO_FTEC_Become_Primary_Listener();
-  virtual void become_primary()=0;
+  virtual void become_primary () = 0;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

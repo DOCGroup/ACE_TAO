@@ -40,7 +40,7 @@ int Tree_Example::run ()
     {
       ACE_NEW_RETURN (d, DataElement (i), -1);
       int result = tree_.bind (i, d);
-      if (result!= 0)
+      if (result != 0)
         {
           ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
                              ACE_TEXT ("Bind")),
@@ -76,7 +76,7 @@ void Tree_Example::iterate_forward ()
   ACE_TRACE ("Tree_Example::iterate_forward");
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Forward Iteration:\n")));
-  for (Tree<int, DataElement*>::iterator iter = tree_.begin ();
+  for (Tree<int, DataElement *>::iterator iter = tree_.begin ();
        iter != tree_.end (); iter++)
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"),
@@ -90,7 +90,7 @@ void Tree_Example::iterate_reverse ()
   ACE_TRACE ("Tree_Example::iterate_reverse");
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Reverse Iteration:\n")));
-  for (Tree<int, DataElement*>::reverse_iterator iter
+  for (Tree<int, DataElement *>::reverse_iterator iter
          = tree_.rbegin ();
        iter != tree_.rend (); iter++)
     {

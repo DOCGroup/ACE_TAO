@@ -19,11 +19,11 @@ class PushSupplier_impl :
 {
 public:
   PushSupplier_impl(CORBA::ORB_ptr orb);
-  ~PushSupplier_impl() override;
+  ~PushSupplier_impl () override;
 
-  int init(RtecEventChannelAdmin::EventChannel_ptr);
+  int init (RtecEventChannelAdmin::EventChannel_ptr);
 
-    void  disconnect_push_supplier () override;
+  void disconnect_push_supplier () override;
 private:
   class ReactorTask : public ACE_Task_Base
   {

@@ -22,7 +22,7 @@ namespace
 }
 
 PortableServer::POA_ptr
-createPOA(PortableServer::POA_ptr root_poa, char const* poa_name)
+createPOA(PortableServer::POA_ptr root_poa, char const *poa_name)
 {
   PortableServer::LifespanPolicy_var life =
     root_poa->create_lifespan_policy(PortableServer::PERSISTENT);
@@ -172,7 +172,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     //    ACE_OS::unlink (pid_file.c_str ());
   }
-  catch(CORBA::Exception const& ex) {
+  catch(CORBA::Exception const & ex) {
     ex._tao_print_exception (ACE_TEXT ("Server main()"));
     return 1;
   }

@@ -14,13 +14,13 @@ CORBA::Boolean result = false;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("sk:o:n"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("sk:o:n"));
   int c;
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
-      case 's' :
+      case 's':
         result = true;
         break;
       case 'n':
@@ -37,7 +37,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (parse_args (argc,
                   argv) == -1)
@@ -47,9 +47,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     {
       // Start the Naming Service tasks
       NamingTask name_service ("NamingORBA", argc, argv);
-      name_service.activate();
+      name_service.activate ();
       // Wait for the Naming Service initialized.
-      name_service.waitInit();
+      name_service.waitInit ();
 
       ACE_Argv_Type_Converter satc (argc, argv);
       CORBA::ORB_var sorb =
@@ -101,7 +101,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           corb->destroy ();
         }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // Ignore exceptions..
     }

@@ -55,7 +55,7 @@ TAO_EC_Per_Supplier_Filter::unbind (TAO_EC_ProxyPushConsumer* consumer)
     {
       this->shutdown ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // @@ Ignore exceptions
     }
@@ -68,12 +68,12 @@ TAO_EC_Per_Supplier_Filter::connected (TAO_EC_ProxyPushSupplier* supplier)
 
   if (this->consumer_ != nullptr)
     {
-      RtecEventChannelAdmin::SupplierQOS const& pub =
+      RtecEventChannelAdmin::SupplierQOS const &pub =
         this->consumer_->publications_i ();
 
       for (CORBA::ULong j = 0; j < pub.publications.length (); ++j)
         {
-          RtecEventComm::Event const& event =
+          RtecEventComm::Event const &event =
             pub.publications[j].event;
 
 #if TAO_EC_ENABLE_DEBUG_MESSAGES
@@ -104,12 +104,12 @@ TAO_EC_Per_Supplier_Filter::reconnected (TAO_EC_ProxyPushSupplier* supplier)
 
   if (this->consumer_ != nullptr)
     {
-      RtecEventChannelAdmin::SupplierQOS const& pub =
+      RtecEventChannelAdmin::SupplierQOS const &pub =
         this->consumer_->publications_i ();
 
       for (CORBA::ULong j = 0; j < pub.publications.length (); ++j)
         {
-          RtecEventComm::Event const& event =
+          RtecEventComm::Event const &event =
             pub.publications[j].event;
 
           //      ORBSVCS_DEBUG ((LM_DEBUG, "Trying %d:%d in %x\n",
@@ -139,8 +139,7 @@ TAO_EC_Per_Supplier_Filter::shutdown ()
 }
 
 void
-TAO_EC_Per_Supplier_Filter::push (RtecEventComm::EventSet const& event,
-                                  TAO_EC_ProxyPushConsumer *consumer)
+TAO_EC_Per_Supplier_Filter::push (RtecEventComm::EventSet const &event, TAO_EC_ProxyPushConsumer *consumer)
 {
   TAO_EC_Scheduling_Strategy* scheduling_strategy =
     this->event_channel_->scheduling_strategy ();

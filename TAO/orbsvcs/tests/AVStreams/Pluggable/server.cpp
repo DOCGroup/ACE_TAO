@@ -87,7 +87,7 @@ Server::init (int,
   // Register the mmdevice with the naming service.
   CosNaming::Name server_mmdevice_name (1);
   server_mmdevice_name.length (1);
-  server_mmdevice_name [0].id = CORBA::string_dup ("Server_MMDevice");
+  server_mmdevice_name[0].id = CORBA::string_dup ("Server_MMDevice");
 
   CORBA::Object_var mmdevice =
     this->mmdevice_->_this ();
@@ -194,7 +194,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->shutdown(1);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("server::init");
       return -1;

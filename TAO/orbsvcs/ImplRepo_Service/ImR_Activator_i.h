@@ -83,12 +83,12 @@ public:
 
   ImR_Activator_i ();
 
-  void start_server (char const* name,
-                     char const* cmdline,
-                     char const* dir,
+  void start_server (char const *name,
+                     char const *cmdline,
+                     char const *dir,
                      const ImplementationRepository::EnvironmentList & env) override;
 
-  CORBA::Boolean kill_server (char const* name, CORBA::Long pid, CORBA::Short signum) override;
+  CORBA::Boolean kill_server (char const *name, CORBA::Long pid, CORBA::Short signum) override;
 
   CORBA::Boolean still_alive (CORBA::Long pid) override;
 

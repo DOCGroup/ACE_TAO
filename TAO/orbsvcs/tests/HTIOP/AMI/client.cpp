@@ -99,7 +99,7 @@ public:
       number_of_replies--;
     };
 
-   void foo_excep (::Messaging::ExceptionHolder * excep_holder) override
+  void foo_excep (::Messaging::ExceptionHolder * excep_holder) override
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Callback method <foo_excep> called:\n"));
@@ -107,7 +107,7 @@ public:
         {
           excep_holder->raise_exception ();
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const & ex)
         {
           ex._tao_print_exception ("Caught exception:");
         }
@@ -239,7 +239,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;
@@ -276,7 +276,7 @@ Client::svc ()
                       niterations));
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("MT_Client: exception raised");
     }

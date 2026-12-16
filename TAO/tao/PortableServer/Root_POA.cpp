@@ -206,7 +206,7 @@ TAO_Root_POA::TAO_Root_POA (TAO_Root_POA::String const &name,
   // Since we are keeping a reference to a POAManager, we need to
   // increment the reference count but we do this safely.
   PortableServer::POAManager_var pm_guard (
-    PortableServer::POAManager::_duplicate(std::addressof (this->poa_manager_)));
+    PortableServer::POAManager::_duplicate (std::addressof (this->poa_manager_)));
 
   // Parse the policies that are used in the critical path in
   // a cache.
@@ -1278,8 +1278,7 @@ TAO_Root_POA::create_reference_i (char const *intf,
 }
 
 CORBA::Object_ptr
-TAO_Root_POA::invoke_key_to_object_helper_i (char const * repository_id,
-                                             PortableServer::ObjectId const & id)
+TAO_Root_POA::invoke_key_to_object_helper_i (char const *repository_id, PortableServer::ObjectId const & id)
 {
   PortableInterceptor::ObjectId const &user_oid =
     reinterpret_cast <PortableInterceptor::ObjectId const &>(id);

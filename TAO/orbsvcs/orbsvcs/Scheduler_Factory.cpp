@@ -177,8 +177,7 @@ ACE_Scheduler_Factory::use_config (CosNaming::NamingContext_ptr naming)
 }
 
 int
-ACE_Scheduler_Factory::use_config (CosNaming::NamingContext_ptr naming,
-                                   char const* name)
+ACE_Scheduler_Factory::use_config (CosNaming::NamingContext_ptr naming, char const *name)
 {
   if (server_ != nullptr || TAO_SF_entry_count != -1)
     // No errors, runtime execution simply takes precedence over
@@ -291,10 +290,10 @@ int ACE_Scheduler_Factory::dump_schedule
     RtecScheduler::Dependency_Set const& dependencies,
     RtecScheduler::Config_Info_Set const& configs,
     RtecScheduler::Scheduling_Anomaly_Set const& anomalies,
-    ACE_TCHAR const* file_name,
-    char const* rt_info_format,
-    char const* dependency_format,
-    char const* config_info_format,
+    ACE_TCHAR const *file_name,
+    char const *rt_info_format,
+    char const *dependency_format,
+    char const *config_info_format,
     int dump_disabled_infos,
     int dump_disabled_dependencies)
 {
@@ -526,7 +525,7 @@ void ACE_Scheduler_Factory::log_scheduling_entry(TAO_Reconfig_Scheduler_Entry * 
    }
 
    // Print out the actual rt_info data
-   char const* rt_info_format = "{%20s, /* entry_point */\n"
+   char const *rt_info_format = "{%20s, /* entry_point */\n"
                                  "%10d, /* handle */\n"
                                  "%10d, /* period */\n"
                                  "%10d, /* criticality */\n"
@@ -551,7 +550,7 @@ void ACE_Scheduler_Factory::log_scheduling_entry(TAO_Reconfig_Scheduler_Entry * 
                     actual_info->enabled);
 
    // Print out the current admitted tuple
-   char const* admitted_tuple_format = "             {"
+   char const *admitted_tuple_format = "             {"
                                        "%13d, /* handle */\n"
                                        "%13d, /* rate_index */\n"
                                        "%13d, /* period */\n"
@@ -598,7 +597,7 @@ void ACE_Scheduler_Factory::log_tuple_subset(TUPLE_SET & tuple_subset,
                       FILE* file)
 {
    TAO_RT_Info_Tuple **tuple_ptr_ptr;
-   char const* subset_tuple_format = "             {\n"
+   char const *subset_tuple_format = "             {\n"
                                      "%13d, /* handle */\n"
                                      "%13d, /* rate_index */\n"
                                      "%13d, /* period */\n"
@@ -644,7 +643,7 @@ void ACE_Scheduler_Factory::log_tuple_subset(TUPLE_SET & tuple_subset,
 int
 ACE_Scheduler_Factory::log_scheduling_entries(TAO_Reconfig_Scheduler_Entry ** entry_ptr_array,
                                               long entry_ptr_array_size,
-                                              char const* file_name)
+                                              char const *file_name)
 {
    // Open the file
    FILE* file = stdout;
@@ -672,7 +671,7 @@ void
 ACE_Scheduler_Factory::log_scheduling_tuples(
   TAO_RT_Info_Tuple ** tuple_ptr_array,
   long tuple_ptr_array_size,
-  char const* file_name)
+  char const *file_name)
 {
    // Open the file
    FILE* file = stdout;

@@ -521,8 +521,7 @@ TAO_AV_SCTP_SEQ_Connector::connect (TAO_FlowSpec_Entry *entry,
       handler->peer ().get_local_addrs (peer_addrs, size);
       for (unsigned int i=0; i < size;i++)
         {
-          peer_addrs [i].addr_to_string (buf,
-                                         BUFSIZ);
+          peer_addrs[i].addr_to_string (buf, BUFSIZ);
           ORBSVCS_DEBUG ((LM_DEBUG,
                       "%s %d\n",
                       buf,
@@ -536,8 +535,7 @@ TAO_AV_SCTP_SEQ_Connector::connect (TAO_FlowSpec_Entry *entry,
       handler->peer ().get_remote_addrs (peer_addrs, size);
       for (unsigned int i=0; i < size;i++)
         {
-          peer_addrs [i].addr_to_string (buf,
-                                         BUFSIZ);
+          peer_addrs[i].addr_to_string (buf, BUFSIZ);
           ORBSVCS_DEBUG ((LM_DEBUG,
                       "%s %d\n",
                       buf,
@@ -633,8 +631,7 @@ TAO_AV_SCTP_SEQ_Object::send_frame (iovec const *iov,
 }
 
 int
-TAO_AV_SCTP_SEQ_Object::send_frame (char const*buf,
-                                    size_t len)
+TAO_AV_SCTP_SEQ_Object::send_frame (char const *buf, size_t len)
 {
   int result = this->transport_->send (buf, len, nullptr);
   return result;

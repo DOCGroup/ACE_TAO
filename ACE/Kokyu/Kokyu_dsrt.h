@@ -38,10 +38,10 @@ namespace Kokyu
     /// @{
 
     /// Schedule a thread dynamically based on the qos info supplied.
-    int schedule (Guid_t guid, DSRT_QoSDescriptor const&);
+    int schedule (Guid_t guid, DSRT_QoSDescriptor const &);
 
     /// Update the schedule for a thread. This could alter the current schedule.
-    int update_schedule (Guid_t guid, DSRT_QoSDescriptor const&);
+    int update_schedule (Guid_t guid, DSRT_QoSDescriptor const &);
 
     /// Inform the scheduler that the caller thread is about to
     /// block. This could alter the current schedule.
@@ -106,7 +106,7 @@ namespace Kokyu
       *
       * @return pointer to the DSRT dispatcher.
       */
-    static DSRT_Dispatcher<DSRT_Scheduler_Traits>* create_DSRT_dispatcher (DSRT_ConfigInfo const&);
+    static DSRT_Dispatcher<DSRT_Scheduler_Traits>* create_DSRT_dispatcher (DSRT_ConfigInfo const &);
   };
 
   /**
@@ -122,8 +122,7 @@ namespace Kokyu
   public:
     using Importance_t = typename QoSDesc::Importance_t;
 
-    int operator ()(QoSDesc const& qos1,
-                    QoSDesc const& qos2);
+    int operator ()(QoSDesc const &qos1, QoSDesc const &qos2);
   };
 
   /**
@@ -139,8 +138,7 @@ namespace Kokyu
   public:
     using Priority_t = typename QoSDesc::Priority_t;
 
-    int operator ()(QoSDesc const& qos1,
-                    QoSDesc const& qos2);
+    int operator ()(QoSDesc const &qos1, QoSDesc const &qos2);
   };
 
   /**
@@ -157,8 +155,7 @@ namespace Kokyu
     using Criticality_t = typename QoSDesc::Criticality_t;
     using Time_t = typename QoSDesc::Time_t;
 
-    int operator ()(QoSDesc const& qos1,
-                    QoSDesc const& qos2);
+    int operator ()(QoSDesc const &qos1, QoSDesc const &qos2);
   };
 
 } //end of namespace

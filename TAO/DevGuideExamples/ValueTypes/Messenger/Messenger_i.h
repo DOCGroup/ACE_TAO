@@ -6,7 +6,7 @@
 class  Messenger_i : public virtual POA_Messenger
 {
 public:
-  CORBA::Boolean send_message(Message*& msg) override;
+  CORBA::Boolean send_message (Message *&msg) override;
 };
 
 #endif

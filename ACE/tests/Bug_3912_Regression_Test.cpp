@@ -103,8 +103,8 @@ run_test (int argc, ACE_TCHAR *argv[])
   // by getting the close methods called so user shutdown hooks can fire.
   //
 
-  ACE_Module_Type const* module_type =
-    static_cast< ACE_Module_Type const*>(st->type ());
+  ACE_Module_Type const * module_type =
+    static_cast<ACE_Module_Type const *>(st->type ());
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Finding close test stream\n")));
 
@@ -116,8 +116,8 @@ run_test (int argc, ACE_TCHAR *argv[])
                        ACE_TEXT ("ACE_Service_Repository::find")),
                        status);
   }
-  ACE_Stream_Type const* close_test_stream =
-    static_cast<ACE_Stream_Type const*> (st->type ());
+  ACE_Stream_Type const * close_test_stream =
+    static_cast<ACE_Stream_Type const *> (st->type ());
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Removing module\n")));
 

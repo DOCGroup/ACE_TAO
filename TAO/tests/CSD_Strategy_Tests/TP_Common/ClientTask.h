@@ -16,7 +16,7 @@ class CSD_TP_Test_Export ClientTask : public ACE_Task_Base
 {
 public:
   ClientTask(bool shutdown_after_done = false);
-  ~ClientTask() override;
+  ~ClientTask () override;
 
   void add_engine(ClientEngine* engine);
 

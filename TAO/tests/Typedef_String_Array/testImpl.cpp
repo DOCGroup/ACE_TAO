@@ -19,7 +19,7 @@ static char const* data[maxd] = { "Hi there",
                                 };
 
 TestImpl::TestImpl (CORBA::ORB_ptr orb)
- : orb_ (CORBA::ORB::_duplicate(orb))
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
@@ -33,5 +33,5 @@ TestImpl::get_strings (ArrayOfString_out strings)
       strings[i] = data[i];
     }
 
-  orb_->shutdown();
+  orb_->shutdown ();
 }

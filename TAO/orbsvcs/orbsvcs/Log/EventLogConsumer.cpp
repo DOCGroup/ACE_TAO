@@ -58,19 +58,19 @@ TAO_Event_LogConsumer::push (CORBA::Any const & data)
       // log the RecordList.
       this->log_->write_recordlist (recList);
     }
-  catch (DsLogAdmin::LogFull const& )
+  catch (DsLogAdmin::LogFull const &)
     {
       throw CORBA::NO_RESOURCES ();
     }
-  catch (DsLogAdmin::LogOffDuty const& )
+  catch (DsLogAdmin::LogOffDuty const &)
     {
       throw CORBA::NO_RESOURCES ();
     }
-  catch (DsLogAdmin::LogLocked const& )
+  catch (DsLogAdmin::LogLocked const &)
     {
       throw CORBA::NO_PERMISSION ();
     }
-  catch (DsLogAdmin::LogDisabled const& )
+  catch (DsLogAdmin::LogDisabled const &)
     {
       throw CORBA::TRANSIENT ();
     }

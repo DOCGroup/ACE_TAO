@@ -35,8 +35,7 @@ class TAO_DiffServPolicy_Export TAO_DiffServ_PolicyFactory
 public:
   TAO_DiffServ_PolicyFactory () = default;
 
-  CORBA::Policy_ptr create_policy (CORBA::PolicyType type,
-                                   CORBA::Any const& value) override;
+  CORBA::Policy_ptr create_policy (CORBA::PolicyType type, CORBA::Any const &value) override;
 
   CORBA::Policy_ptr _create_policy (CORBA::PolicyType type) override;
 

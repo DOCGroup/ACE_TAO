@@ -12,13 +12,14 @@ PortableServer::Servant
 Quoter_Stock_Factory_Locator_i::preinvoke (PortableServer::ObjectId const &oid,
                                            PortableServer::POA_ptr,
                                            char const *,
-                                           void * & cookie)
+                                           void *&cookie)
 {
   // Check to see if the object ID is valid
-  try {
-    // Get the ObjectID in string format
-    CORBA::String_var oid_str =
-      PortableServer::ObjectId_to_string (oid);
+  try
+    {
+      // Get the ObjectID in string format
+      CORBA::String_var oid_str =
+        PortableServer::ObjectId_to_string (oid);
 
     // Check if the ObjectId is valid
     if (std::strcmp (oid_str.in (), "Quoter/Stock_Factory") != 0) {
@@ -42,7 +43,7 @@ void
 Quoter_Stock_Factory_Locator_i::postinvoke (PortableServer::ObjectId const &,
                                             PortableServer::POA_ptr,
                                             char const *,
-                                            void * cookie,
+                                            void *cookie,
                                             PortableServer::Servant servant)
 {
   // Delete the servant as it is no longer needed.

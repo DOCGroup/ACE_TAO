@@ -50,37 +50,37 @@ ACE_SizeCDR::write_char (ACE_CDR::Char x)
 {
   // Note: translator framework is not supported.
   //
-  return this->write_1 (reinterpret_cast<ACE_CDR::Octet const*> (&x));
+  return this->write_1 (reinterpret_cast<ACE_CDR::Octet const *> (&x));
 }
 
 ACE_INLINE ACE_CDR::Boolean
 ACE_SizeCDR::write_short (ACE_CDR::Short x)
 {
-  return this->write_2 (reinterpret_cast<ACE_CDR::UShort const*> (&x));
+  return this->write_2 (reinterpret_cast<ACE_CDR::UShort const *> (&x));
 }
 
 ACE_INLINE ACE_CDR::Boolean
 ACE_SizeCDR::write_ushort (ACE_CDR::UShort x)
 {
-  return this->write_2 (reinterpret_cast<ACE_CDR::UShort const*> (&x));
+  return this->write_2 (reinterpret_cast<ACE_CDR::UShort const *> (&x));
 }
 
 ACE_INLINE ACE_CDR::Boolean
 ACE_SizeCDR::write_long (ACE_CDR::Long x)
 {
-  return this->write_4 (reinterpret_cast<ACE_CDR::ULong const*> (&x));
+  return this->write_4 (reinterpret_cast<ACE_CDR::ULong const *> (&x));
 }
 
 ACE_INLINE ACE_CDR::Boolean
 ACE_SizeCDR::write_ulong (ACE_CDR::ULong x)
 {
-  return this->write_4 (reinterpret_cast<ACE_CDR::ULong const*> (&x));
+  return this->write_4 (reinterpret_cast<ACE_CDR::ULong const *> (&x));
 }
 
 ACE_INLINE ACE_CDR::Boolean
 ACE_SizeCDR::write_longlong (ACE_CDR::LongLong const &x)
 {
-  return this->write_8 (reinterpret_cast<ACE_CDR::ULongLong const*> (&x));
+  return this->write_8 (reinterpret_cast<ACE_CDR::ULongLong const *> (&x));
 }
 
 ACE_INLINE ACE_CDR::Boolean
@@ -101,14 +101,14 @@ ACE_INLINE ACE_CDR::Boolean
 ACE_SizeCDR::write_double (ACE_CDR::Double const &x)
 {
   void const *temp = &x;
-  return this->write_8 (reinterpret_cast<ACE_CDR::ULongLong const*> (temp));
+  return this->write_8 (reinterpret_cast<ACE_CDR::ULongLong const *> (temp));
 }
 
 ACE_INLINE ACE_CDR::Boolean
 ACE_SizeCDR::write_longdouble (ACE_CDR::LongDouble const &x)
 {
   void const *temp = &x;
-  return this->write_16 (reinterpret_cast<ACE_CDR::LongDouble const*> (temp));
+  return this->write_16 (reinterpret_cast<ACE_CDR::LongDouble const *> (temp));
 }
 
 ACE_INLINE ACE_CDR::Boolean
@@ -186,8 +186,7 @@ ACE_SizeCDR::write_char_array (ACE_CDR::Char const *x,
 }
 
 ACE_INLINE ACE_CDR::Boolean
-ACE_SizeCDR::write_wchar_array (ACE_CDR::WChar const* x,
-                                  ACE_CDR::ULong length)
+ACE_SizeCDR::write_wchar_array (ACE_CDR::WChar const * x, ACE_CDR::ULong length)
 {
   // Note: translator framework is not supported.
   //
@@ -207,8 +206,7 @@ ACE_SizeCDR::write_wchar_array (ACE_CDR::WChar const* x,
 }
 
 ACE_INLINE ACE_CDR::Boolean
-ACE_SizeCDR::write_octet_array (ACE_CDR::Octet const* x,
-                                  ACE_CDR::ULong length)
+ACE_SizeCDR::write_octet_array (ACE_CDR::Octet const * x, ACE_CDR::ULong length)
 {
   return this->write_array (x,
                             ACE_CDR::OCTET_SIZE,
@@ -297,8 +295,7 @@ ACE_SizeCDR::write_double_array (ACE_CDR::Double const *x,
 }
 
 ACE_INLINE ACE_CDR::Boolean
-ACE_SizeCDR::write_longdouble_array (ACE_CDR::LongDouble const* x,
-                                       ACE_CDR::ULong length)
+ACE_SizeCDR::write_longdouble_array (ACE_CDR::LongDouble const * x, ACE_CDR::ULong length)
 {
   return this->write_array (x,
                             ACE_CDR::LONGDOUBLE_SIZE,
@@ -398,7 +395,7 @@ operator<< (ACE_SizeCDR &ss, ACE_CDR::WChar const *x)
 }
 
 ACE_INLINE ACE_CDR::Boolean
-operator<< (ACE_SizeCDR &ss, std::string const& x)
+operator<< (ACE_SizeCDR &ss, std::string const & x)
 {
   ss.write_string (x);
   return ss.good_bit ();
@@ -406,7 +403,7 @@ operator<< (ACE_SizeCDR &ss, std::string const& x)
 
 #if !defined (ACE_LACKS_STD_STRING_VIEW)
 ACE_INLINE ACE_CDR::Boolean
-operator<< (ACE_SizeCDR &ss, std::string_view const& x)
+operator<< (ACE_SizeCDR &ss, std::string_view const & x)
 {
   ss.write_string_view (x);
   return ss.good_bit ();
@@ -415,7 +412,7 @@ operator<< (ACE_SizeCDR &ss, std::string_view const& x)
 
 #if !defined(ACE_LACKS_STD_WSTRING)
 ACE_INLINE ACE_CDR::Boolean
-operator<< (ACE_SizeCDR &ss, std::wstring const& x)
+operator<< (ACE_SizeCDR &ss, std::wstring const & x)
 {
   ss.write_wstring (x);
   return ss.good_bit ();

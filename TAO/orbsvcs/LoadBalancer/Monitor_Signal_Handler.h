@@ -29,7 +29,7 @@ public:
     CORBA::ORB_ptr orb,
     PortableServer::POA_ptr poa,
     CosLoadBalancing::LoadManager_ptr load_manager,
-    PortableGroup::Location const & location);
+    PortableGroup::Location const &location);
 
 protected:
   /// Template method that initiates the cleanup process.

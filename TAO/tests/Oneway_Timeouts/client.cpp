@@ -390,7 +390,7 @@ int ACE_TMAIN (int ac, ACE_TCHAR *av[])
                 }
 
             }
-          catch (CORBA::TRANSIENT const&)
+          catch (CORBA::TRANSIENT const &)
             {
               ACE_DEBUG ((LM_DEBUG,
                           "Transient exception during test () invocation %d\n",
@@ -400,7 +400,7 @@ int ACE_TMAIN (int ac, ACE_TCHAR *av[])
               else
                 throw;
             }
-          catch (CORBA::TIMEOUT const&)
+          catch (CORBA::TIMEOUT const &)
             {
               ACE_DEBUG ((LM_DEBUG,
                           "Timeout exception during test () invocation %d\n",
