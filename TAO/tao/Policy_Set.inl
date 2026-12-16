@@ -11,6 +11,10 @@ TAO_Policy_Set::compatible_scope (TAO_Policy_Scope policy_scope) const
 ACE_INLINE CORBA::Policy *
 TAO_Policy_Set::get_policy_by_index (CORBA::ULong index) const
 {
+  if (index >= this->policy_list_.length ())
+    {
+      return CORBA::Policy::_nil ();
+    }
   return CORBA::Policy::_duplicate (this->policy_list_[index]);
 }
 

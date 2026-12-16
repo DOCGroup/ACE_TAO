@@ -26,6 +26,21 @@ namespace
     bool const can_copy_;
   };
 
+  void check_policy_index (CORBA::Policy_ptr policy)
+  {
+    TAO_Policy_Set policies (TAO_POLICY_POA_SCOPE);
+    CORBA::Policy_var entry = policies.get_policy_by_index (0);
+    ACE_TEST_ASSERT (CORBA::is_nil (entry.in ()));
+
+    policies.set_policy (policy);
+    entry = policies.get_policy_by_index (0);
+    ACE_TEST_ASSERT (!CORBA::is_nil (entry.in ()));
+    ACE_TEST_ASSERT (entry->policy_type () == policy->policy_type ());
+
+    entry = policies.get_policy_by_index (policies.num_policies ());
+    ACE_TEST_ASSERT (CORBA::is_nil (entry.in ()));
+  }
+
   void check_failed_policy_set_copy (PortableServer::POA_ptr poa)
   {
     TAO_Policy_Set source (TAO_POLICY_POA_SCOPE);
@@ -119,6 +134,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             -1);
         }
 
+      check_policy_index (policy.in ());
       check_failed_policy_set_copy (root_poa.in ());
 
       PortableServer::POAManager_var const poa_manager =
