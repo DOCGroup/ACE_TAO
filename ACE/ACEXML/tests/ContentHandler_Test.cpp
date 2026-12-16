@@ -10,6 +10,7 @@
 #include "ACEXML/common/StrCharStream.h"
 #include "ACEXML/parser/parser/Parser.h"
 #include "ace/OS_main.h"
+#include "ace/OS_NS_string.h"
 #include <memory>
 #include <string>
 
@@ -34,6 +35,16 @@ public:
   Basic_Content_Tester &operator= (Basic_Content_Tester const &) = delete;
   Basic_Content_Tester &operator= (Basic_Content_Tester &&) = delete;
 
+  void startElement (ACEXML_Char const *uri, ACEXML_Char const *, ACEXML_Char const *,
+                     ACEXML_Attributes *attributes) override
+  {
+    if (ACE_OS::strcmp (uri, ACE_TEXT ("urn:translation")) != 0 ||
+        attributes->getIndex (ACE_TEXT ("xmlnsLabel")) < 0)
+      {
+        throw ACEXML_SAXException (ACE_TEXT ("Incorrect namespace or missing xmlnsLabel attribute"));
+      }
+  }
+
   /**
    * Receive notification of character data.
    */
@@ -50,7 +61,7 @@ private:
 
 ACEXML_Char const * const Basic_Content_Tester::test_string_ =
   ACE_TEXT ("<?xml version=\"1.0\"?>")
-  ACE_TEXT ("<translation type=\"unfinished\">Example\n")
+  ACE_TEXT ("<translation xmlns=\"urn:translation\" xmlnsLabel=\"label\" type=\"unfinished\">Example\n")
   ACE_TEXT ("d&apos;internationalisation</translation>");
 
 void

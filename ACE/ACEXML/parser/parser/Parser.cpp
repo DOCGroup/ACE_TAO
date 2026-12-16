@@ -759,7 +759,6 @@ ACEXML_Parser::parse_element (bool is_root)
             if (ns_flag)
               {
                 this->xml_namespace_.popContext ();
-                --this->nested_namespace_;
               }
             return;
           case '>':
@@ -785,20 +784,22 @@ ACEXML_Parser::parse_element (bool is_root)
 
             // Handling new namespace if any. Notice that the order of
             // namespace declaration does matter.
-            if (ACE_OS::strncmp (attname, ACE_TEXT("xmlns"), 5) == 0)
+            if (ACE_OS::strncmp (attname, ACE_TEXT ("xmlns"), 5) == 0 &&
+                (attname[5] == 0 || attname[5] == ':'))
               {
                 if (this->namespaces_)
                   {
                     if (!ns_flag)
                       {
-                        this->xml_namespace_.pushContext ();
-                        ++this->nested_namespace_;
+                        if (this->xml_namespace_.pushContext () != 0)
+                          {
+                            this->fatal_error (ACE_TEXT ("Unable to save namespace context"));
+                            return;
+                          }
                         ns_flag = true;
                       }
 
-                    ACEXML_Char * const name = ACE_OS::strchr (attname, ':');
-                    ACEXML_Char const * const ns_name = (name == nullptr)?
-                                                 empty_string:name+1;
+                    ACEXML_Char const * const ns_name = attname[5] == ':' ? attname + 6 : empty_string;
                     if (this->xml_namespace_.declarePrefix (ns_name,
                                                             attvalue) == -1)
                       {
@@ -927,13 +928,9 @@ ACEXML_Parser::parse_content (ACEXML_Char const *startname,
                                                         endname);
                     this->prefix_mapping (this->xml_namespace_.getPrefix(ns_uri),
                                           ns_uri, false);
-                    if (this->namespaces_ && ns_flag)
+                    if (ns_flag)
                       {
-                        if (this->nested_namespace_ >= 1)
-                          {
-                            this->xml_namespace_.popContext ();
-                            --this->nested_namespace_;
-                          }
+                        this->xml_namespace_.popContext ();
                       }
                     return 0;
                   }
@@ -3042,7 +3039,6 @@ ACEXML_Parser::reset ()
   this->obstack_.release();
   this->alt_stack_.release();
   this->xml_namespace_.reset();
-  this->nested_namespace_ = 0;
   this->internal_GE_.reset();
   this->external_GE_.reset();
   this->unparsed_entities_.reset();

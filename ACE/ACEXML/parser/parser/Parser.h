@@ -707,9 +707,6 @@ private:
   /// Namespace stack used by the parser to implement support for Namespaces
   ACEXML_NamespaceSupport xml_namespace_;
 
-  /// T => We are processing a nested namespace
-  int nested_namespace_ {};
-
   /// Set of internal parsed general entities in the document
   ACEXML_Entity_Manager internal_GE_;
 
