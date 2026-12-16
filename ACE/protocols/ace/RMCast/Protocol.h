@@ -785,18 +785,15 @@ namespace ACE_RMCast
     }
 
     iterator
-    begin () /* const */
+    begin ()
     {
       return iterator (sns_);
     }
 
-    /*
-    iterator
-    end ()  const
+    SerialNumbers const& serial_numbers () const
     {
-      return sns_.end ();
+      return sns_;
     }
-    */
 
     size_t
     count () const
@@ -845,41 +842,30 @@ namespace ACE_RMCast
   public:
     void serialize_body (ostream& os) const override
     {
-      NAK& this_ = const_cast<NAK&> (*this); // Don't put in ROM.
-
       u32 const addr (address_.get_ip_address ());
       u16 const port (address_.get_port_number ());
 
       os << addr;
       os << port;
 
-      // Stone age iteration.
-      //
-      for (iterator i (this_.begin ()); !i.done (); i.advance ())
-      {
-        u64* psn {};
-        i.next (psn);
-        os << *psn;
-      }
+      for (u64 const sn : sns_)
+        {
+          os << sn;
+        }
     }
 
     void serialize_body (sstream& ss) const override
     {
-      NAK& this_ = const_cast<NAK&> (*this); // Don't put in ROM.
-
       u32 const addr (0);
       u16 const port (0);
 
       ss << addr;
       ss << port;
 
-      // Stone age iteration.
-      //
-      for (iterator i (this_.begin ()); !i.done (); i.advance ())
-      {
-        u64 const sn (0);
-        ss << sn;
-      }
+      for (u64 const sn : sns_)
+        {
+          ss << sn;
+        }
     }
 
   private:

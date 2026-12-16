@@ -57,11 +57,24 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   nak.add (42);
   ACE_RMCast::NAK_ptr const nak_copy = nak.clone ();
   nak.add (43);
-  ACE_RMCast::u64 *serial {};
   if (nak_copy.null () || nak_copy->address () != address || nak_copy->count () != 1 ||
-      !nak_copy->begin ().next (serial) || *serial != 42)
+      nak_copy->serial_numbers ()[0] != 42)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("NAK clone lost its address or serial numbers\n")), 1);
+    }
+
+  ACE_RMCast::ostream encoded;
+  ACE_RMCast::sstream measured;
+  nak.serialize_body (encoded);
+  nak.serialize_body (measured);
+  ACE_RMCast::istream decoded (encoded);
+  ACE_RMCast::Address const decoded_address = ACE_RMCast::decode_address (decoded);
+  ACE_RMCast::u64 first {};
+  ACE_RMCast::u64 second {};
+  if (encoded.total_length () != measured.total_length () || decoded_address != address ||
+      !(decoded >> first) || !(decoded >> second) || first != 42 || second != 43 || decoded.length () != 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Incorrect NAK encoding or encoded size\n")), 1);
     }
 
   Derived_From source (address);

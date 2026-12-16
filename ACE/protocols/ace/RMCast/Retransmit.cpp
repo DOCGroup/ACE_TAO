@@ -62,18 +62,13 @@ namespace ACE_RMCast
       {
         Lock l (mutex_);
 
-        for (NAK::iterator j (const_cast<NAK*> (nak)->begin ());
-             !j.done ();
-             j.advance ())
+        for (u64 const sn : nak->serial_numbers ())
         {
-          u64* psn;
-          j.next (psn);
-
           Message_ptr retransmit_message;
 
           Queue::ENTRY* pair;
 
-          if (queue_.find (*psn, pair) == 0)
+          if (queue_.find (sn, pair) == 0)
           {
             //cerr << 5 << "PRTM " << to << " " << pair->ext_id_ << endl;
 
@@ -83,10 +78,10 @@ namespace ACE_RMCast
           }
           else
           {
-            //cerr << 4 << "message " << *psn << " not available" << endl;
+            //cerr << 4 << "message " << sn << " not available" << endl;
 
             retransmit_message = Message_ptr (new Message);
-            retransmit_message->add (Profile_ptr (new SN (*psn)));
+            retransmit_message->add (Profile_ptr (new SN (sn)));
             retransmit_message->add (Profile_ptr (new NoData));
           }
 
