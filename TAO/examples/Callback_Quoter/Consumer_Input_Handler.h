@@ -72,7 +72,7 @@ protected:
 
 private:
   /// The Consumer_Handler object.
-  Consumer_Handler *consumer_handler_;
+  Consumer_Handler *consumer_handler_ {};
 };
 
 #endif /* CONSUMER_INPUT_HANDLER_H */

@@ -97,9 +97,9 @@ class ACE_Svc_Export ACE_URL_Local_Locator
 
   /// Modify a previously registered offer.
   virtual int modify_offer (ACE_WString const &offer_id,
-                            ACE_WString const *url = 0,
-                            ACE_URL_Property_Seq const *del = 0,
-                            ACE_URL_Property_Seq const *modify = 0);
+                            ACE_WString const *url = nullptr,
+                            ACE_URL_Property_Seq const *del = nullptr,
+                            ACE_URL_Property_Seq const *modify = nullptr);
 
 protected:
   ACE_Unbounded_Set<ACE_URL_Record> repository_;

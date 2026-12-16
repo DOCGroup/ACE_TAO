@@ -5,7 +5,7 @@
 #include "ace/SString.h"
 #include "ace/Task.h"
 
-ACE_TCHAR const *ior_output_file = 0;
+ACE_TCHAR const *ior_output_file {};
 const char *cert_file = "cacert.pem";
 
 class OrbTask : public ACE_Task_Base

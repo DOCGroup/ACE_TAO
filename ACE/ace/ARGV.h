@@ -65,7 +65,7 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
   /// Pointer to the argument.
-  CHAR_TYPE const * arg_;
+  CHAR_TYPE const * arg_ {};
 
   /// The argument need to be quoted while adding to the vector.
   bool quote_arg_;
@@ -290,10 +290,10 @@ private:
   int argc_;
 
   /// The array of string arguments.
-  CHAR_TYPE **argv_;
+  CHAR_TYPE **argv_ {};
 
   /// Buffer containing the argv contents.
-  CHAR_TYPE *buf_;
+  CHAR_TYPE *buf_ {};
 
   /// Total length of the arguments in the queue, not counting
   /// separating spaces

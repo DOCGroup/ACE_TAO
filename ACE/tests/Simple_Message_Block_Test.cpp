@@ -31,7 +31,7 @@ run_main (int, ACE_TCHAR *[])
 
   {
     // Checks normal heap deletes.
-    ACE_Message_Block *mb = nullptr;
+    ACE_Message_Block *mb {};
 
     ACE_NEW_RETURN (mb, ACE_Message_Block, -1);
     mb->release ();
@@ -47,8 +47,8 @@ run_main (int, ACE_TCHAR *[])
 
   {
     // Checks continuation of message blocks on the heap.
-    ACE_Message_Block *mb1;
-    ACE_Message_Block *mb2;
+    ACE_Message_Block *mb1 {};
+    ACE_Message_Block *mb2 {};
 
     ACE_NEW_RETURN (mb1, ACE_Message_Block (1024), -1);
     ACE_NEW_RETURN (mb2, ACE_Message_Block (1024), -1);
@@ -70,7 +70,7 @@ run_main (int, ACE_TCHAR *[])
 
     {
       // Checks normal heap deletes.
-      ACE_Message_Block *mb = nullptr;
+      ACE_Message_Block *mb {};
       ACE_NEW_RETURN (mb, ACE_Message_Block, -1);
       mb->locking_strategy (lock);
       mb->release ();
@@ -90,8 +90,8 @@ run_main (int, ACE_TCHAR *[])
     {
       // Checks continuation of message blocks on the heap with one
       // lock strategy.
-      ACE_Message_Block *mb1;
-      ACE_Message_Block *mb2;
+      ACE_Message_Block *mb1 {};
+      ACE_Message_Block *mb2 {};
 
       ACE_NEW_RETURN (mb1, ACE_Message_Block (1024), -1);
       ACE_NEW_RETURN (mb2, ACE_Message_Block (1024), -1);
@@ -117,8 +117,8 @@ run_main (int, ACE_TCHAR *[])
     {
       // Checks continuation of message blocks on the heap with two
       // lock strategy
-      ACE_Message_Block *mb1;
-      ACE_Message_Block *mb2;
+      ACE_Message_Block *mb1 {};
+      ACE_Message_Block *mb2 {};
 
       ACE_NEW_RETURN (mb1, ACE_Message_Block (1024), -1);
       ACE_NEW_RETURN (mb2, ACE_Message_Block (1024), -1);
@@ -134,7 +134,7 @@ run_main (int, ACE_TCHAR *[])
       // Checks continuation of message blocks on the heap with two
       // lock strategy where the second one is a duplicate of the
       // first
-      ACE_Message_Block *mb1;
+      ACE_Message_Block *mb1 {};
       ACE_NEW_RETURN (mb1, ACE_Message_Block (1024), -1);
       mb1->locking_strategy (lock);
 
@@ -152,8 +152,8 @@ run_main (int, ACE_TCHAR *[])
     ACE_Lock_Adapter <ACE_SYNCH_MUTEX> lock1;
     ACE_Lock_Adapter <ACE_SYNCH_MUTEX> lock2;
 
-    ACE_Message_Block *mb1;
-    ACE_Message_Block *mb2;
+    ACE_Message_Block *mb1 {};
+    ACE_Message_Block *mb2 {};
 
     ACE_NEW_RETURN (mb1, ACE_Message_Block (1024), -1);
     ACE_NEW_RETURN (mb2, ACE_Message_Block (1024), -1);

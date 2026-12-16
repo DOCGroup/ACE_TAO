@@ -225,7 +225,7 @@ namespace TAO
     /**
      * A name to be used to register the factory with the name service.
      */
-    char const * ns_name_;
+    char const * ns_name_ {};
 
     ::CosNaming::NamingContext_var naming_context_;
 

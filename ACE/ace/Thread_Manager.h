@@ -102,7 +102,7 @@ public:
 
 protected:
   /// The next At_Thread_Exit hook in the list.
-  ACE_At_Thread_Exit *next_;
+  ACE_At_Thread_Exit *next_ {};
 
   /// Do the apply if necessary
   void do_apply ();
@@ -111,7 +111,7 @@ protected:
   virtual void apply () = 0;
 
   /// The Thread_Descriptor where this at is registered.
-  ACE_Thread_Descriptor* td_;
+  ACE_Thread_Descriptor* td_ {};
 
   /// The at was applied?
   bool was_applied_;
@@ -205,12 +205,12 @@ protected:
 
   /// Pointer to an ACE_Task_Base or NULL if there's no
   /// ACE_Task_Base.
-  ACE_Task_Base *task_;
+  ACE_Task_Base *task_ {};
 
   /// We need these pointers to maintain the double-linked list in a
   /// thread managers.
-  ACE_Thread_Descriptor_Base *next_;
-  ACE_Thread_Descriptor_Base *prev_;
+  ACE_Thread_Descriptor_Base *next_ {};
+  ACE_Thread_Descriptor_Base *prev_ {};
 };
 
 /**
@@ -320,10 +320,10 @@ private:
 private:
   /// Thread_Descriptor is the ownership of ACE_Log_Msg if log_msg_!=0
   /// This can occur because ACE_TSS_cleanup was executed before terminate.
-  ACE_Log_Msg *log_msg_;
+  ACE_Log_Msg *log_msg_ {};
 
   /// The AT_Thread_Exit list
-  ACE_At_Thread_Exit *at_exit_list_;
+  ACE_At_Thread_Exit *at_exit_list_ {};
 
 #if 0
 /// Currently not used
@@ -336,7 +336,7 @@ private:
 
   /// Pointer to an ACE_Thread_Manager or NULL if there's no
   /// ACE_Thread_Manager
-  ACE_Thread_Manager* tm_;
+  ACE_Thread_Manager* tm_ {};
 
   /// Registration lock to prevent premature removal of thread descriptor.
   ACE_DEFAULT_THREAD_MANAGER_LOCK *sync_;
@@ -599,10 +599,10 @@ public:
                long priority = ACE_DEFAULT_THREAD_PRIORITY,
                int grp_id = -1,
                ACE_Task_Base *task = nullptr,
-               ACE_hthread_t thread_handles[] = 0,
-               void *stack[] = 0,
-               size_t stack_size[] = 0,
-               char const *thr_name[] = 0);
+               ACE_hthread_t thread_handles[] = nullptr,
+               void *stack[] = nullptr,
+               size_t stack_size[] = nullptr,
+               char const *thr_name[] = nullptr);
 
   /**
    * Spawn a specified number of threads, all of which execute @a func
@@ -681,11 +681,11 @@ public:
                long flags,
                long priority = ACE_DEFAULT_THREAD_PRIORITY,
                int grp_id = -1,
-               void *stack[] = 0,
-               size_t stack_size[] = 0,
-               ACE_hthread_t thread_handles[] = 0,
+               void *stack[] = nullptr,
+               size_t stack_size[] = nullptr,
+               ACE_hthread_t thread_handles[] = nullptr,
                ACE_Task_Base *task = nullptr,
-               char const *thr_name[] = 0);
+               char const *thr_name[] = nullptr);
 
   /**
    * Called to clean up when a thread exits.

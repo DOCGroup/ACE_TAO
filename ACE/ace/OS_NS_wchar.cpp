@@ -69,7 +69,7 @@ ACE_OS::wcschr_emulation (const wchar_t *string, wchar_t c)
     if (*string == c)
       return const_cast<wchar_t *> (string);
 
-  return 0;
+  return nullptr;
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSCHR */
 
@@ -101,8 +101,8 @@ ACE_OS::wcscpy_emulation (wchar_t *destination,
 size_t
 ACE_OS::wcscspn_emulation (const wchar_t *s, const wchar_t *reject)
 {
-  const wchar_t *scan = nullptr;
-  const wchar_t *rej_scan = nullptr;
+  const wchar_t *scan {};
+  const wchar_t *rej_scan {};
   int count = 0;
 
   for (scan = s; *scan; scan++)
@@ -152,7 +152,7 @@ ACE_OS::wcsicmp_emulation (const wchar_t *s, const wchar_t *t)
 size_t
 ACE_OS::wcslen_emulation (ACE_WCHAR_T const *string)
 {
-  ACE_WCHAR_T const *s = nullptr;
+  ACE_WCHAR_T const *s {};
 
   for (s = string; *s; ++s)
     continue;
@@ -280,7 +280,7 @@ wchar_t *
 ACE_OS::wcspbrk_emulation (const wchar_t *string,
                            const wchar_t *charset)
 {
-  const wchar_t *scanp = nullptr;
+  const wchar_t *scanp {};
   int c, sc;
 
   while ((c = *string++) != 0)
@@ -290,7 +290,7 @@ ACE_OS::wcspbrk_emulation (const wchar_t *string,
           return const_cast<wchar_t *> (string - 1);
     }
 
-  return 0;
+  return nullptr;
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSPBRK */
 
@@ -302,7 +302,7 @@ ACE_OS::wcsrchr_emulation (const wchar_t *s, wint_t c)
 
   while (*p != static_cast<wchar_t> (c))
     if (p == s)
-      return 0;
+      return nullptr;
     else
       p--;
 
@@ -316,7 +316,7 @@ ACE_OS::wcsrchr_emulation (wchar_t *s, wint_t c)
 
   while (*p != static_cast<wchar_t> (c))
     if (p == s)
-      return 0;
+      return nullptr;
     else
       p--;
 
@@ -330,7 +330,7 @@ ACE_OS::wcsspn_emulation (const wchar_t *string,
                           const wchar_t *charset)
 {
   const wchar_t *p = string;
-  const wchar_t *spanp = nullptr;
+  const wchar_t *spanp {};
   wchar_t c, sc;
 
   // Skip any characters in charset, excluding the terminating \0.

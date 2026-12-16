@@ -103,7 +103,7 @@ public:
   int svc () override;
 
   /// Need to overload this method to do anything useful..
-  int put (ACE_Message_Block *, ACE_Time_Value * = 0) override;
+  int put (ACE_Message_Block *, ACE_Time_Value * = nullptr) override;
 
 private:
   /// Our referance to Synchronisers

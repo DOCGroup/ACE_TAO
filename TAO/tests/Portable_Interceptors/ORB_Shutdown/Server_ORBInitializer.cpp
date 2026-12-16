@@ -21,7 +21,7 @@ void
 Server_ORBInitializer::post_init (
     PortableInterceptor::ORBInitInfo_ptr info)
 {
-  PortableInterceptor::ServerRequestInterceptor_ptr interceptor;
+  PortableInterceptor::ServerRequestInterceptor_ptr interceptor {};
   ACE_NEW_THROW_EX (interceptor,
                     Server_Request_Interceptor (this->destroy_called_),
                     CORBA::NO_MEMORY (

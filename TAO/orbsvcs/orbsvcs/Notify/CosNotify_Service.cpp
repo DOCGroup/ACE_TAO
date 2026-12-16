@@ -25,7 +25,7 @@ TAO_CosNotify_Service::init (int argc, ACE_TCHAR *argv[])
 {
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
-  ACE_TCHAR const *current_arg = nullptr;
+  ACE_TCHAR const *current_arg {};
 
   // Default to an all reactive system.
   int ec_threads = 0;
@@ -109,7 +109,7 @@ TAO_CosNotify_Service::init (int argc, ACE_TCHAR *argv[])
         {
           current_arg = arg_shifter.get_the_parameter
                                 (ACE_TEXT("-UseSeparateDispatchingORB"));
-          if (current_arg != 0 &&
+          if (current_arg != nullptr &&
               (ACE_OS::strcmp(ACE_TEXT ("0"), current_arg) == 0 ||
                ACE_OS::strcmp(ACE_TEXT ("1"), current_arg) == 0))
             {
@@ -124,9 +124,9 @@ TAO_CosNotify_Service::init (int argc, ACE_TCHAR *argv[])
                           ACE_TEXT ("(%P|%t) WARNING: Unrecognized ")
                           ACE_TEXT ("argument (%s).  Ignoring invalid ")
                           ACE_TEXT ("-UseSeparateDispatchingORB usage.\n"),
-                          (current_arg == 0 ? ACE_TEXT ("''") : current_arg)));
+                          (current_arg == nullptr ? ACE_TEXT ("''") : current_arg)));
             }
-          if (current_arg != 0)
+          if (current_arg != nullptr)
             arg_shifter.consume_arg ();
         }
       else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-AllowReconnect")) == 0)
@@ -139,9 +139,9 @@ TAO_CosNotify_Service::init (int argc, ACE_TCHAR *argv[])
         current_arg = arg_shifter.get_the_parameter
                       (ACE_TEXT("-DefaultConsumerAdminFilterOp"));
         CosNotifyChannelAdmin::InterFilterGroupOperator op = CosNotifyChannelAdmin::OR_OP;
-        if (current_arg != 0 && (ACE_OS::strcmp(ACE_TEXT ("AND"), current_arg) == 0))
+        if (current_arg != nullptr && (ACE_OS::strcmp(ACE_TEXT ("AND"), current_arg) == 0))
                       op = CosNotifyChannelAdmin::AND_OP;
-        else if (current_arg != 0 && (ACE_OS::strcmp(ACE_TEXT ("OR"), current_arg) == 0))
+        else if (current_arg != nullptr && (ACE_OS::strcmp(ACE_TEXT ("OR"), current_arg) == 0))
                       op = CosNotifyChannelAdmin::OR_OP;
         else
           {
@@ -149,7 +149,7 @@ TAO_CosNotify_Service::init (int argc, ACE_TCHAR *argv[])
                         ACE_TEXT ("(%P|%t) WARNING: Unrecognized ")
                         ACE_TEXT ("argument (%s).  Ignoring invalid ")
                         ACE_TEXT ("-DefaultConsumerAdminFilterOp usage.\n"),
-                        (current_arg == 0 ? ACE_TEXT ("''") : current_arg)));
+                        (current_arg == nullptr ? ACE_TEXT ("''") : current_arg)));
           }
         properties->defaultConsumerAdminFilterOp (op);
         arg_shifter.consume_arg ();
@@ -159,9 +159,9 @@ TAO_CosNotify_Service::init (int argc, ACE_TCHAR *argv[])
         current_arg = arg_shifter.get_the_parameter
                       (ACE_TEXT("-DefaultSupplierAdminFilterOp"));
         CosNotifyChannelAdmin::InterFilterGroupOperator op = CosNotifyChannelAdmin::OR_OP;
-        if (current_arg != 0 && (ACE_OS::strcmp(ACE_TEXT ("AND"), current_arg) == 0))
+        if (current_arg != nullptr && (ACE_OS::strcmp(ACE_TEXT ("AND"), current_arg) == 0))
                       op = CosNotifyChannelAdmin::AND_OP;
-        else if (current_arg != 0 && (ACE_OS::strcmp(ACE_TEXT ("OR"), current_arg) == 0))
+        else if (current_arg != nullptr && (ACE_OS::strcmp(ACE_TEXT ("OR"), current_arg) == 0))
                       op = CosNotifyChannelAdmin::OR_OP;
         else
           {
@@ -169,7 +169,7 @@ TAO_CosNotify_Service::init (int argc, ACE_TCHAR *argv[])
                         ACE_TEXT ("(%P|%t) WARNING: Unrecognized ")
                         ACE_TEXT ("argument (%s).  Ignoring invalid ")
                         ACE_TEXT ("-DefaultSupplierAdminFilterOp usage.\n"),
-                        (current_arg == 0 ? ACE_TEXT ("''") : current_arg)));
+                        (current_arg == nullptr ? ACE_TEXT ("''") : current_arg)));
           }
         properties->defaultSupplierAdminFilterOp (op);
         arg_shifter.consume_arg ();
@@ -183,7 +183,7 @@ TAO_CosNotify_Service::init (int argc, ACE_TCHAR *argv[])
       else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-ValidateClientDelay")) == 0)
       {
         current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-ValidateClientDelay"));
-        if (current_arg != 0)
+        if (current_arg != nullptr)
         {
           ACE_Time_Value tv (ACE_OS::atoi (current_arg));
           TAO_Notify_PROPERTIES::instance()->validate_client_delay (tv);
@@ -194,15 +194,15 @@ TAO_CosNotify_Service::init (int argc, ACE_TCHAR *argv[])
             ACE_TEXT ("(%P|%t) WARNING: Unrecognized ")
             ACE_TEXT ("argument (%s).  Ignoring invalid ")
             ACE_TEXT ("-ValidateClientDelay usage.\n"),
-            (current_arg == 0 ? ACE_TEXT ("''") : current_arg)));
+            (current_arg == nullptr ? ACE_TEXT ("''") : current_arg)));
         }
-        if (current_arg != 0)
+        if (current_arg != nullptr)
           arg_shifter.consume_arg ();
       }
       else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-ValidateClientInterval")) == 0)
       {
         current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-ValidateClientInterval"));
-        if (current_arg != 0)
+        if (current_arg != nullptr)
         {
           ACE_Time_Value tv (ACE_OS::atoi (current_arg));
           TAO_Notify_PROPERTIES::instance()->validate_client_interval (tv);
@@ -213,9 +213,9 @@ TAO_CosNotify_Service::init (int argc, ACE_TCHAR *argv[])
             ACE_TEXT ("(%P|%t) WARNING: Unrecognized ")
             ACE_TEXT ("argument (%s).  Ignoring invalid ")
             ACE_TEXT ("-ValidateClientDelay usage.\n"),
-            (current_arg == 0 ? ACE_TEXT ("''") : current_arg)));
+            (current_arg == nullptr ? ACE_TEXT ("''") : current_arg)));
         }
-        if (current_arg != 0)
+        if (current_arg != nullptr)
           arg_shifter.consume_arg ();
       }
       else
@@ -321,7 +321,7 @@ TAO_CosNotify_Service::init_service (CORBA::ORB_ptr orb)
           ORBSVCS_DEBUG ((LM_DEBUG, "No dispatching orb supplied. Creating default one.\n"));
 
           int argc = 0;
-          ACE_TCHAR *argv0 = nullptr;
+          ACE_TCHAR *argv0 {};
           ACE_TCHAR **argv = std::addressof (argv0);  // ansi requires argv be null terminated.
           CORBA::ORB_var dispatcher = CORBA::ORB_init (argc, argv,
                                                        "default_dispatcher");
@@ -450,7 +450,7 @@ TAO_Notify_Factory*
 TAO_CosNotify_Service::create_factory ()
 {
   TAO_Notify_Factory* factory = ACE_Dynamic_Service<TAO_Notify_Factory>::instance ("TAO_Notify_Factory");
-  if (factory == 0)
+  if (factory == nullptr)
     {
        ACE_NEW_THROW_EX (factory,
                          TAO_Notify_Default_Factory (),
@@ -462,7 +462,7 @@ TAO_CosNotify_Service::create_factory ()
 TAO_Notify_Builder*
 TAO_CosNotify_Service::create_builder ()
 {
-  TAO_Notify_Builder* builder = nullptr;
+  TAO_Notify_Builder* builder {};
   ACE_NEW_THROW_EX (builder,
                     TAO_Notify_Builder (),
                     CORBA::NO_MEMORY ());

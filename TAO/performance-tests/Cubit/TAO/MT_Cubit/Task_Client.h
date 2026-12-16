@@ -104,7 +104,7 @@ public:
 
   /// Barrier for the multiple clients to synchronize after binding to
   /// the servants.
-  ACE_Barrier *barrier_;
+  ACE_Barrier *barrier_ {};
 
   /// All cubit objects will have this as prefix to its key.
   char const *key_;
@@ -117,10 +117,10 @@ public:
 
   /// Array to store the latency for every client, indexed by
   /// thread-id.
-  ACE_timer_t *latency_;
+  ACE_timer_t *latency_ {};
 
   /// Int array to store the latencies.
-  int *ave_latency_;
+  int *ave_latency_ {};
 
   /// Which datatype to use to make the calls.
   Cubit_Datatypes datatype_;
@@ -133,11 +133,11 @@ public:
 
   /// This array stores the latency seen by each client for each
   /// request, to be used later to compute jitter.
-  JITTER_ARRAY **global_jitter_array_;
+  JITTER_ARRAY **global_jitter_array_ {};
 
   /// This array stores the call count of each thread.  They will not
   /// always have the same call count.
-  u_int *count_;
+  u_int *count_ {};
 
   /// Flag that indicates if we are going to call the shutdown methos
   /// for the servant.
@@ -148,7 +148,7 @@ public:
   u_int oneway_;
 
   /// Ior array used if utilization test is run.
-  char *one_ior_;
+  char *one_ior_ {};
 
   /// indicates whether we are running the "1 to n" test, which has 1
   /// low priority servant and n low priority clients.
@@ -159,13 +159,13 @@ public:
 
   /// Array of pointers used to hold the ior strings read from the ior file
   /// that the server created.
-  char **iors_;
+  char **iors_ {};
 
   /// count on the number of iors
   int iors_count_;
 
   /// Name of the filename that the server used to store the iors.
-  ACE_TCHAR *ior_file_;
+  ACE_TCHAR *ior_file_ {};
 
   /**
    * this is the granularity of the timing of the CORBA requests. A
@@ -194,7 +194,7 @@ public:
    * as long as the low priority clients are running.  See explanation
    * of "high_priority_loop_count_" member in this class.
    */
-  ACE_SYNCH_SEMAPHORE *semaphore_;
+  ACE_SYNCH_SEMAPHORE *semaphore_ {};
 
   /**
    * flag to indicate we are to use multiple priorities for the low
@@ -324,13 +324,13 @@ private:
                           ACE_timer_t delta);
 
   /// pointer to the cubit object.
-  Cubit_ptr cubit_;
+  Cubit_ptr cubit_ {};
 
   /// cubit implementation object.
   Cubit_i cubit_impl_;
 
   /// Pointer to shared state.
-  Task_State *ts_;
+  Task_State *ts_ {};
 
   /// number used for cubing.
   u_int num_;
@@ -346,10 +346,10 @@ private:
 
   /// ACE Unbounded set holding the latency values for all the
   /// requests of this thread.
-  JITTER_ARRAY *my_jitter_array_;
+  JITTER_ARRAY *my_jitter_array_ {};
 
   /// Timer using ACE_Timer
-  MT_Cubit_Timer *timer_;
+  MT_Cubit_Timer *timer_ {};
 
   /// frequency of CORBA requests.
   ACE_timer_t frequency_;
@@ -359,7 +359,7 @@ private:
 
   // command-line arguments.
   int argc_;
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 };
 
 #endif /* !defined (TASK_CLIENT_H) */

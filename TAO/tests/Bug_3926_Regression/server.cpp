@@ -54,7 +54,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         return -1;
 
       // Servant
-      test_i *servant = 0;
+      test_i *servant {};
       ACE_NEW_RETURN (servant,
                       test_i (0, orb.in ()),
                       -1);

@@ -227,7 +227,7 @@ Connection_Handler::local_addr (ACE_INET_Addr &la)
 Connection_Handler *
 Connection_Handler_Factory::make_connection_handler (Connection_Config_Info const &pci)
 {
-  Connection_Handler *connection_handler = 0;
+  Connection_Handler *connection_handler {};
 
   // The next few lines of code are dependent on whether we are making
   // a threaded/reactive Supplier_Handler/Consumer_Handler.
@@ -239,13 +239,13 @@ Connection_Handler_Factory::make_connection_handler (Connection_Config_Info cons
                            Options::OUTPUT_MT))
         ACE_NEW_RETURN (connection_handler,
                         Thr_Consumer_Handler (pci),
-                        0);
+                        nullptr);
 
       // Create a reactive Consumer_Handler.
       else
         ACE_NEW_RETURN (connection_handler,
                         Consumer_Handler (pci),
-                        0);
+                        nullptr);
     }
   else // connection_role == 'S', so configure a Supplier_Handler.
     {
@@ -254,13 +254,13 @@ Connection_Handler_Factory::make_connection_handler (Connection_Config_Info cons
                            Options::INPUT_MT))
         ACE_NEW_RETURN (connection_handler,
                         Thr_Supplier_Handler (pci),
-                        0);
+                        nullptr);
 
       // Create a reactive Supplier_Handler.
       else
         ACE_NEW_RETURN (connection_handler,
                         Supplier_Handler (pci),
-                        0);
+                        nullptr);
     }
 
   return connection_handler;

@@ -26,7 +26,7 @@ namespace TAO
                                                          size_t tss_slot_id)
       {
         // Create the Current
-        Current_ptr tmp = nullptr;
+        Current_ptr tmp {};
         ACE_NEW_THROW_EX (tmp,
                           Impl (core, tss_slot_id),
                           CORBA::NO_MEMORY

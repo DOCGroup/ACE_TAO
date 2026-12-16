@@ -27,7 +27,7 @@ class Consumer_Handler
   : public Peer_Handler<CONSUMER_ROUTER, CONSUMER_KEY>
 {
 public:
-  Consumer_Handler (ACE_Thread_Manager *tm = 0);
+  Consumer_Handler (ACE_Thread_Manager *tm = nullptr);
   int open (void *) override;
 };
 
@@ -39,9 +39,9 @@ public:
 
 protected:
   // ACE_Task hooks..
-  int open (void *a = 0) override;
+  int open (void *a = nullptr) override;
   int close (u_long flags = 0) override;
-  int put (ACE_Message_Block *msg, ACE_Time_Value * = 0) override;
+  int put (ACE_Message_Block *msg, ACE_Time_Value * = nullptr) override;
   int svc () override;
 
   // Dynamic linking hooks.

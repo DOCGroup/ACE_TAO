@@ -106,7 +106,7 @@ ACEXML_SAXPrint_Handler::startElement (ACEXML_Char const *,
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("<%s"),
               qName));
-  if (alist != 0)
+  if (alist != nullptr)
     for (size_t i = 0; i < alist->getLength (); ++i)
       {
         ACE_DEBUG ((LM_DEBUG,
@@ -153,7 +153,7 @@ ACEXML_SAXPrint_Handler::resolveEntity (ACEXML_Char const *,
                                         ACEXML_Char const *)
 {
   // No-op.
-  return 0;
+  return nullptr;
 }
 
 // Methods inherited from ACEXML_ErrorHandler.
@@ -165,7 +165,7 @@ void
 ACEXML_SAXPrint_Handler::error (ACEXML_SAXParseException & ex)
 {
   ACE_DEBUG ((LM_DEBUG, "%s: line: %d col: %d ",
-              (this->locator_->getSystemId() == 0 ? this->fileName_ : this->locator_->getSystemId()),
+              (this->locator_->getSystemId() == nullptr ? this->fileName_ : this->locator_->getSystemId()),
               this->locator_->getLineNumber(),
               this->locator_->getColumnNumber()));
   ex.print();
@@ -175,7 +175,7 @@ void
 ACEXML_SAXPrint_Handler::fatalError (ACEXML_SAXParseException & ex)
 {
   ACE_DEBUG ((LM_DEBUG, "%s: line: %d col: %d ",
-              (this->locator_->getSystemId() == 0 ? this->fileName_ : this->locator_->getSystemId()),
+              (this->locator_->getSystemId() == nullptr ? this->fileName_ : this->locator_->getSystemId()),
               this->locator_->getLineNumber(),
               this->locator_->getColumnNumber()));
   ex.print();
@@ -185,7 +185,7 @@ void
 ACEXML_SAXPrint_Handler::warning (ACEXML_SAXParseException & ex)
 {
   ACE_DEBUG ((LM_DEBUG, "%s: line: %d col: %d ",
-              (this->locator_->getSystemId() == 0 ? this->fileName_ : this->locator_->getSystemId()),
+              (this->locator_->getSystemId() == nullptr ? this->fileName_ : this->locator_->getSystemId()),
               this->locator_->getLineNumber(),
               this->locator_->getColumnNumber()));
   ex.print();

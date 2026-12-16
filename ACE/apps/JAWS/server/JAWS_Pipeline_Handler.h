@@ -10,7 +10,7 @@ class JAWS_Pipeline_Handler : public JAWS_Pipeline_Task
 public:
   JAWS_Pipeline_Handler ();
 
-  virtual int put (ACE_Message_Block *mb, ACE_Time_Value *tv = 0);
+  virtual int put (ACE_Message_Block *mb, ACE_Time_Value *tv = nullptr);
   // inherited from ACE_Task
 
   /// Callback hook for specialized data processing.

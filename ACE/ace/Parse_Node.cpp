@@ -374,7 +374,7 @@ ACE_Service_Type const *
 ACE_Static_Node::record (ACE_Service_Gestalt const *config) const
 {
   ACE_TRACE ("ACE_Static_Node::record");
-  ACE_Service_Type *sr = nullptr;
+  ACE_Service_Type *sr {};
 
   if (config->find (this->name (), (ACE_Service_Type const **) &sr) == -1)
     return nullptr;
@@ -634,7 +634,7 @@ ACE_Function_Node::make_func_name (ACE_TCHAR const * func_name)
       ACE_TCHAR * mangled_func_name;
       ACE_NEW_RETURN (mangled_func_name,
                       ACE_TCHAR[len],
-                      0);
+                      nullptr);
 
       std::unique_ptr<ACE_TCHAR[]> safe (mangled_func_name);
 
@@ -796,7 +796,7 @@ ACE_Static_Function_Node::symbol (ACE_Service_Gestalt *config,
   // Locate the factory function <function_name> in the statically
   // linked svcs.
 
-  ACE_Static_Svc_Descriptor *ssd = nullptr;
+  ACE_Static_Svc_Descriptor *ssd {};
   if (config->find_static_svc_descriptor (this->function_name_, &ssd) == -1)
     {
       ++yyerrno;
@@ -896,7 +896,7 @@ ACE_Service_Type_Factory::make_service_type (ACE_Service_Gestalt *cfg) const
       if (stp == nullptr)
         ++yyerrno;
 
-      ACE_Service_Type *tmp = nullptr;
+      ACE_Service_Type *tmp {};
       ACE_NEW_RETURN (tmp,
                       ACE_Service_Type (this->name (),
                                         stp,

@@ -83,7 +83,7 @@ private:
 
   /// A StockNameConsumer servant that is used to get notification of
   /// updates.
-  Stock_StockNameConsumer_i *consumer_;
+  Stock_StockNameConsumer_i *consumer_ {};
 
   /// The distributor that we are registered with, useful for shutdown.
   Stock::StockDistributor_var distributor_;
@@ -119,8 +119,8 @@ public:
                                    char const *stock_name) override;
 
   virtual int handle_signal (int signum,
-                             siginfo_t * = 0,
-                             ucontext_t * = 0);
+                             siginfo_t * = nullptr,
+                             ucontext_t * = nullptr);
 
 private:
   /// The StockDistributor object created by its home.

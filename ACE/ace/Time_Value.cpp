@@ -152,7 +152,7 @@ ACE_Time_Value::to_absolute_time () const
 ACE_Time_Value *
 ACE_Time_Value::duplicate () const
 {
-  ACE_Time_Value * tmp = nullptr;
+  ACE_Time_Value * tmp {};
   ACE_NEW_RETURN (tmp, ACE_Time_Value (*this), nullptr);
   return tmp;
 }

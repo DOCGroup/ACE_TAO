@@ -239,14 +239,14 @@ private:
   Standard_Event_Persistence_Factory* factory_;
   Event_Header event_header_;
   Routing_Slip_Header routing_slip_header_;
-  Persistent_Storage_Block* first_event_block_;
-  Persistent_Storage_Block* first_routing_slip_block_;
+  Persistent_Storage_Block* first_event_block_ {};
+  Persistent_Storage_Block* first_routing_slip_block_ {};
   /// We are part of a doubly-linked list
   Routing_Slip_Persistence_Manager* prev_manager_;
   Routing_Slip_Persistence_Manager* next_manager_;
   ACE_Unbounded_Stack<size_t> allocated_event_blocks_;
   ACE_Unbounded_Stack<size_t> allocated_routing_slip_blocks_;
-  Persistent_Callback* callback_;
+  Persistent_Callback* callback_ {};
 
   /// If these are non-zero we own 'em
   ACE_Message_Block * event_mb_;

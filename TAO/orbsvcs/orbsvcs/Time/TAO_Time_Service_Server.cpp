@@ -25,7 +25,7 @@ TAO_Time_Service_Server::~TAO_Time_Service_Server ()
 CosTime::UTO_ptr
 TAO_Time_Service_Server::universal_time ()
 {
-  TAO_UTO * uto = nullptr;
+  TAO_UTO * uto {};
 
   TimeBase::TimeT timestamp;
   ORBSVCS_Time::Absolute_Time_Value_to_TimeT(timestamp, ACE_OS::gettimeofday());
@@ -59,7 +59,7 @@ TAO_Time_Service_Server::new_universal_time (TimeBase::TimeT time,
                                              TimeBase::InaccuracyT inaccuracy,
                                              TimeBase::TdfT tdf)
 {
-  TAO_UTO * uto = nullptr;
+  TAO_UTO * uto {};
 
   ACE_NEW_THROW_EX (uto,
                     TAO_UTO (time,
@@ -75,7 +75,7 @@ TAO_Time_Service_Server::new_universal_time (TimeBase::TimeT time,
 CosTime::UTO_ptr
 TAO_Time_Service_Server::uto_from_utc (TimeBase::UtcT const & utc)
 {
-  TAO_UTO * uto = nullptr;
+  TAO_UTO * uto {};
 
   ACE_NEW_THROW_EX (uto,
                     TAO_UTO (utc.time,
@@ -92,7 +92,7 @@ CosTime::TIO_ptr
 TAO_Time_Service_Server::new_interval (TimeBase::TimeT lower,
                                        TimeBase::TimeT upper)
 {
-  TAO_TIO * tio = nullptr;
+  TAO_TIO * tio {};
 
   ACE_NEW_THROW_EX (tio,
                     TAO_TIO (lower,

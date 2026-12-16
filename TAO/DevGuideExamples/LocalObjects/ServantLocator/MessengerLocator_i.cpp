@@ -45,7 +45,7 @@ Messenger_Locator_i::postinvoke (PortableServer::ObjectId const &,
   std::cout << "postinvoke called..." << std::endl;
 
   // Delete the servant as it is no longer needed.
-  if (cookie != 0) {
+  if (cookie != nullptr) {
     delete servant;
   }
 }

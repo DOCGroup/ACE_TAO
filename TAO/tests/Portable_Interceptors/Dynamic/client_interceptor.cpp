@@ -160,7 +160,7 @@ Echo_Client_Request_Interceptor::receive_reply (PortableInterceptor::ClientReque
                       "arguments\n"));
         }
 
-      char const *str = 0;
+      char const *str {};
 
       paramlist[second].argument >>= str;
 
@@ -201,7 +201,7 @@ Echo_Client_Request_Interceptor::receive_reply (PortableInterceptor::ClientReque
     {
       CORBA::Any_var a = ri->result ();
 
-      Test_Interceptors::Visual::VarLenStruct const * v = nullptr;
+      Test_Interceptors::Visual::VarLenStruct const * v {};
 
       (a.in ()) >>= v;
 

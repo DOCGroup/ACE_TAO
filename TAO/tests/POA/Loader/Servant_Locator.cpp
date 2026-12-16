@@ -61,7 +61,7 @@ ServantLocator::preinvoke (PortableServer::ObjectId const &oid,
     (*servant_supplier_) (oid,
                           poa,
                           this->orb_.in ());
-  if (servant != 0)
+  if (servant != nullptr)
     {
       // Return the servant as the cookie , used as a check when
       // postinvoke is called on this ServantLocator.

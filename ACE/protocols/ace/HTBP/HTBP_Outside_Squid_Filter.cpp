@@ -23,7 +23,7 @@ ACE::HTBP::Outside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
 
   // recv header details
   char *header_end = this->header_complete(ch);
-  if (header_end == 0)
+  if (header_end == nullptr)
     {
       if (ch->state() != ACE::HTBP::Channel::Closed)
         {
@@ -62,7 +62,7 @@ ACE::HTBP::Outside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
   ACE::HTBP::Session_Id_t session_id;
   char * slash = ACE_OS::strchr(start,'/');
   char * nl = ACE_OS::strchr (start,'\n');
-  if (slash == 0)
+  if (slash == nullptr)
     {
       ch->leftovers().length(0);
       errno = EINVAL;
@@ -76,7 +76,7 @@ ACE::HTBP::Outside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
   start = slash+1;
 
   slash =  ACE_OS::strchr(start,'/');
-  if (slash == 0)
+  if (slash == nullptr)
     {
       ch->leftovers().length(0);
       errno = EINVAL;
@@ -90,7 +90,7 @@ ACE::HTBP::Outside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
   start = slash + 1;
 
   slash =  ACE_OS::strchr(start,' ');
-  if (slash == 0)
+  if (slash == nullptr)
     {
       ch->leftovers().length (0);
       errno = EINVAL;
@@ -100,25 +100,25 @@ ACE::HTBP::Outside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
                          ACE_TEXT("missing sender key")),0);
     }
   *slash = 0;
-  session_id.id_ = ACE_OS::strtol(start,0,10);
+  session_id.id_ = ACE_OS::strtol(start,nullptr,10);
   start = slash + 1;
 
   if (is_inbound)
     {
       token = "Content-Length: ";
       char *tpos = ACE_OS::strstr(start,token.c_str());
-      if (tpos != 0)
+      if (tpos != nullptr)
         {
           nl = ACE_OS::strchr(tpos,'\n');
           tpos += token.length();
           *nl = 0;
-          ch->data_len(ACE_OS::strtol(tpos,0,10));
+          ch->data_len(ACE_OS::strtol(tpos,nullptr,10));
           start = nl+1;
         }
     }
   ch->leftovers().rd_ptr(header_end);
 
-  ACE::HTBP::Session *session = 0;
+  ACE::HTBP::Session *session {};
   if (ACE::HTBP::Session::find_session (session_id, session) == -1)
     {
       ACE_NEW_RETURN (session, ACE::HTBP::Session (session_id), 0);

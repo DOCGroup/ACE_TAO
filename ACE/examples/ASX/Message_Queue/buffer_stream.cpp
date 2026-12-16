@@ -36,7 +36,7 @@ public:
 
   //FUZZ: disable check_for_lack_ACE_OS
   // ACE_Task hooks
-  int open (void * = 0) override;
+  int open (void * = nullptr) override;
   int close (u_long = 0) override;
   //FUZZ: enable check_for_lack_ACE_OS
 };
@@ -61,7 +61,7 @@ public:
   Consumer () {}
 
   int put (ACE_Message_Block *mb,
-           ACE_Time_Value *tv = 0) override;
+           ACE_Time_Value *tv = nullptr) override;
   // Enqueue the message on the ACE_Message_Queue for subsequent
   // handling in the svc() method.
 
@@ -85,7 +85,7 @@ public:
   Filter (): count_ (1) {}
 
   virtual int put (ACE_Message_Block *mb,
-                   ACE_Time_Value *tv = 0);
+                   ACE_Time_Value *tv = nullptr);
   // Change the size of the message before passing it downstream.
 
 private:
@@ -136,7 +136,7 @@ Producer::svc ()
       // Allocate a new message (add one to avoid nasty boundary
       // conditions).
 
-      ACE_Message_Block *mb = 0;
+      ACE_Message_Block *mb {};
 
       ACE_NEW_RETURN (mb,
                       ACE_Message_Block (BUFSIZ + 1),
@@ -198,10 +198,10 @@ Consumer::svc ()
 
   for (;;)
     {
-      ACE_Message_Block *mb = 0;
+      ACE_Message_Block *mb {};
 
       // Wait for upto 4 seconds.
-      this->timeout_.sec (ACE_OS::time (0) + 4);
+      this->timeout_.sec (ACE_OS::time (nullptr) + 4);
 
       result = this->getq (mb, std::addressof (this->timeout_));
 
@@ -268,9 +268,9 @@ ACE_TMAIN (int, ACE_TCHAR *argv[])
   // This Stream controls hierachically-related active objects.
   MT_Stream stream;
 
-  MT_Module *pm = 0;
-  MT_Module *fm = 0;
-  MT_Module *cm = 0;
+  MT_Module *pm {};
+  MT_Module *fm {};
+  MT_Module *cm {};
 
   ACE_NEW_RETURN (cm,
                   MT_Module (ACE_TEXT ("Consumer"),

@@ -63,13 +63,13 @@ public:
   FILE *ior_output_file_;
 
   /// Memory pool name that stores the state
-  ACE_TCHAR* mem_pool_name_;
+  ACE_TCHAR* mem_pool_name_ {};
 
   /// Number of command line arguments.
   int argc_;
 
   /// The command line arguments.
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 };
 
 // Client Class starts here
@@ -122,7 +122,7 @@ protected:
   int argc_;
 
   /// arguments from command line.
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 
   /// IOR of the obj ref of the server.
   char *ior_;

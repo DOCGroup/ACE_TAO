@@ -44,7 +44,7 @@ protected:
 
   /// Keep track of event fragment to handle non-blocking recv's from
   /// Suppliers.
-  ACE_Message_Block *msg_frag_;
+  ACE_Message_Block *msg_frag_ {};
 };
 
 /**
@@ -64,7 +64,7 @@ public:
 
   /// Send an event to a Consumer (may be queued if necessary).
   int put (ACE_Message_Block *event,
-           ACE_Time_Value * = 0) override;
+           ACE_Time_Value * = nullptr) override;
 
 protected:
   /// Finish sending event when flow control conditions abate.
@@ -95,7 +95,7 @@ public:
   int open (void *) override;
 
   /// Send a message to a peer.
-  int put (ACE_Message_Block *, ACE_Time_Value * = 0) override;
+  int put (ACE_Message_Block *, ACE_Time_Value * = nullptr) override;
 
 protected:
   /// Called when Peer shutdown unexpectedly.

@@ -97,7 +97,7 @@ private:
   /// The union of all the possibilities
   union
   {
-    TAO::ObjectKey *object_key_;
+    TAO::ObjectKey *object_key_ {};
     IOP::TaggedProfile *profile_;
     IOP::IOR *ior_;
   } u_;

@@ -61,7 +61,7 @@ TAO_RT_POA::new_POA (String const &name,
                      TAO_ORB_Core &orb_core,
                      TAO_Object_Adapter *object_adapter)
 {
-  TAO_RT_POA *poa = nullptr;
+  TAO_RT_POA *poa {};
 
   ACE_NEW_THROW_EX (poa,
                     TAO_RT_POA (name,
@@ -233,7 +233,7 @@ TAO_RT_POA::key_to_stub_i (TAO::ObjectKey const &object_key,
   if (this->thread_pool_ == nullptr ||
       !this->thread_pool_->with_lanes ())
     {
-      TAO_Acceptor_Registry *acceptor_registry = nullptr;
+      TAO_Acceptor_Registry *acceptor_registry {};
 
       if (this->thread_pool_ == nullptr)
         {
@@ -425,7 +425,7 @@ TAO_RT_POA::lane_required (TAO_Thread_Lane *lane,
 CORBA::PolicyList *
 TAO_RT_POA::client_exposed_policies (CORBA::Short object_priority)
 {
-  CORBA::PolicyList *client_exposed_policies = nullptr;
+  CORBA::PolicyList *client_exposed_policies {};
   ACE_NEW_THROW_EX (client_exposed_policies,
                     CORBA::PolicyList (),
                     CORBA::NO_MEMORY (TAO::VMCID,
@@ -460,7 +460,7 @@ TAO_RT_POA::client_exposed_policies (CORBA::Short object_priority)
         client_exposed_policies->length ();
       client_exposed_policies->length (current_length + 1);
 
-      TAO_PriorityModelPolicy *priority_model_policy;
+      TAO_PriorityModelPolicy *priority_model_policy {};
       ACE_NEW_THROW_EX (priority_model_policy,
                         TAO_PriorityModelPolicy (RTCORBA::PriorityModel (priority_model),
                                                  priority),

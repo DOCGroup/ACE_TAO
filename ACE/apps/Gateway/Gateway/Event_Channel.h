@@ -31,7 +31,7 @@ public:
   ~Event_Channel () override;
 
   /// Open the channel.
-  virtual int open (void * = 0);
+  virtual int open (void * = nullptr);
 
   /// Close down the Channel.
   virtual int close (u_long = 0);
@@ -70,7 +70,7 @@ public:
 
   /// Pass @a mb to the Event Channel so it can forward it to Consumers.
   virtual int put (ACE_Message_Block *mb,
-                   ACE_Time_Value * = 0);
+                   ACE_Time_Value * = nullptr);
 
   /// Actively initiate connections to the Peers.
   void initiate_connector ();

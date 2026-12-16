@@ -222,7 +222,7 @@ Process::run (int argc, ACE_TCHAR* argv[])
         ACE_LOG_MSG->msg_ostream(output_file, 1);
       ACE_LOG_MSG->open(argv[0],
                         ACE_Log_Msg::STDERR | ACE_Log_Msg::OSTREAM,
-                        0);
+                        nullptr);
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%T (%t): Starting service.\n")));
 
       ACE_NT_SERVICE_RUN (Beeper,

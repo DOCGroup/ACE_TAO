@@ -92,7 +92,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       if (seed == 0)
         {
-          seed = static_cast<unsigned int> (ACE_OS::time (0));
+          seed = static_cast<unsigned int> (ACE_OS::time (nullptr));
           ACE_DEBUG ((LM_DEBUG, "Seed value is %d\n", seed));
         }
 

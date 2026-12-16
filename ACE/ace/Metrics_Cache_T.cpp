@@ -36,12 +36,12 @@ ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::ACE_Metrics_Timeprobe (u_int id,
     id_ (id),
     name_ (0)
 {
-  if (name == 0)
+  if (name == nullptr)
     {
       name = "";
     }
 
-  char * name_tmp = nullptr;
+  char * name_tmp {};
   ACE_NEW_MALLOC_ARRAY (name_tmp,
                         (char *) this->allocator ()->malloc (std::strlen(name)+1),
                         char,
@@ -63,12 +63,12 @@ ACE_Metrics_Timeprobe (ALLOCATOR *alloc,
     id_ (id),
     name_ (0)
 {
-  if (name == 0)
+  if (name == nullptr)
     {
       name = "";
     }
 
-  char * name_tmp = nullptr;
+  char * name_tmp {};
   ACE_NEW_MALLOC_ARRAY (name_tmp,
                         (char *) alloc->malloc(std::strlen(name)+1),
                         char,
@@ -114,7 +114,7 @@ template <class ACE_LOCK, class ALLOCATOR>
 void
 ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::probe_name (char * name)
 {
-  char * name_tmp = nullptr;
+  char * name_tmp {};
   ACE_NEW_MALLOC_ARRAY (name_tmp,
                         (char *) this->allocator ()->malloc (std::strlen(name)+1),
                         char,

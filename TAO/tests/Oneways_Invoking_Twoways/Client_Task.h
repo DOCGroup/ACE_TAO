@@ -29,7 +29,7 @@ private:
   /// Reference to the test interface
   Test::Receiver_var us_;
 
-  Receiver_i* receiver_impl_;
+  Receiver_i* receiver_impl_ {};
 };
 
 #include /**/ "ace/post.h"

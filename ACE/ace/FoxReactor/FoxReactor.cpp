@@ -235,7 +235,7 @@ ACE_FoxReactor::reset_timeout ()
   ACE_Time_Value *max_wait_time =
     this->timer_queue_->calculate_timeout (0);
 
-  if (max_wait_time != 0)
+  if (max_wait_time != nullptr)
     {
       float t = max_wait_time->sec () +
         max_wait_time->usec () / 1000000.0F;

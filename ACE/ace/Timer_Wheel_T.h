@@ -62,7 +62,7 @@ protected:
   u_int spoke_;
 
   /// Pointer to the position in the the <pos_>th list
-  ACE_Timer_Node_T<TYPE>* current_node_;
+  ACE_Timer_Node_T<TYPE>* current_node_ {};
 private:
   void goto_next(u_int start_spoke);
 };
@@ -197,7 +197,7 @@ private:
   /// Index of the list with the earliest time
   u_int earliest_spoke_;
   /// Iterator used to expire timers.
-  Iterator* iterator_;
+  Iterator* iterator_ {};
   /// The total amount of time in one iteration of the wheel. (resolution * spoke_count)
   ACE_Time_Value wheel_time_;
   /// The total number of timers currently scheduled.

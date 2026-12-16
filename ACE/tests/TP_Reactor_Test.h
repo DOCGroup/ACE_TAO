@@ -28,7 +28,7 @@ class Receiver : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_MT_SYNCH>
 {
   friend class Acceptor;
 public:
-  Receiver (Acceptor * acceptor=0, size_t index=MAX_RECEIVERS+1);
+  Receiver (Acceptor * acceptor=nullptr, size_t index=MAX_RECEIVERS+1);
 
   ~Receiver ();
 
@@ -102,7 +102,7 @@ class Sender : public ACE_Svc_Handler<ACE_SOCK_STREAM,ACE_MT_SYNCH>
   friend class Connector;
 
 public:
-  Sender (Connector * connector=0, size_t index=MAX_SENDERS+1);
+  Sender (Connector * connector=nullptr, size_t index=MAX_SENDERS+1);
 
   ~Sender ();
 

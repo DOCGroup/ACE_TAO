@@ -50,7 +50,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   try
     {
 #if TAO_HAS_INTERCEPTORS == 1
-      Server_ORBInitializer *temp_initializer = 0;
+      Server_ORBInitializer *temp_initializer {};
       ACE_NEW_RETURN (temp_initializer,
                       Server_ORBInitializer,
                       -1);
@@ -80,7 +80,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (::parse_args (argc, argv) != 0)
         return -1;
 
-      test_i *test_impl;
+      test_i *test_impl {};
       ACE_NEW_RETURN (test_impl, test_i (number, orb.in ()), 1);
       PortableServer::ServantBase_var owner_transfer (test_impl);
 

@@ -47,7 +47,7 @@ public:
   int visit_property (TAO_Property_Constraint*) override { return 1; }
 
 private:
-  Literal_Interpreter<T>* interp_;
+  Literal_Interpreter<T>* interp_ {};
 };
 
 template<class T>
@@ -107,7 +107,7 @@ Literal_Interpreter<T>::test (char const* str,
                               T expected)
 {
   this->build_tree (str);
-  if (this->root_ == 0)
+  if (this->root_ == nullptr)
     {
       ACE_ERROR ((LM_ERROR, "ERROR: Invalid interpreter string.\n"));
       return false;

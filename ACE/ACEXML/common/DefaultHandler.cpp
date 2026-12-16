@@ -106,7 +106,7 @@ ACEXML_DefaultHandler::resolveEntity (ACEXML_Char const *,
                                       ACEXML_Char const * )
 {
   // No-op.
-  return 0;
+  return nullptr;
 }
 
   // Methods inherited from ACEXML_ErrorHandler.

@@ -29,7 +29,7 @@ ListTest::run ()
 
   for (int i = 0; i < 100; i++)
     {
-      DataElement *element;
+      DataElement *element {};
       ACE_NEW_RETURN (element, DataElement (i), -1);
       list1.insert_tail (element);
     }

@@ -20,7 +20,7 @@ get_priority_bands (char const *test_type,
   FILE* file =
     ACE_OS::fopen (bands_file, "r");
 
-  if (file == 0)
+  if (file == nullptr)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Cannot open file %s\n",
                        bands_file),
@@ -32,7 +32,7 @@ get_priority_bands (char const *test_type,
     reader.read (EOF, ' ', '\0');
 
   // Check for empty bands file.
-  if (string == 0)
+  if (string == nullptr)
     {
       if (debug)
         ACE_DEBUG ((LM_DEBUG,
@@ -117,7 +117,7 @@ get_values (char const *test_type,
   FILE* file =
     ACE_OS::fopen (file_name, "r");
 
-  if (file == 0)
+  if (file == nullptr)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Cannot open file %s\n",
                        file_name),
@@ -129,7 +129,7 @@ get_values (char const *test_type,
     reader.read (EOF, ' ', '\0');
 
   // Check for empty lanes file.
-  if (string == 0)
+  if (string == nullptr)
     {
       if (debug)
         ACE_DEBUG ((LM_DEBUG,
@@ -157,7 +157,7 @@ get_values (char const *test_type,
     {
       // sscanf with "%ul" doesn't seem to work properly on HP-UX.  So,
       // we will use strtoul instead.
-      char* endptr = 0;
+      char* endptr {};
       values[i] = ACE_OS::strtoul (working_string, &endptr, 10);
 
       if (endptr != working_string && endptr != 0 && *endptr != '\0')

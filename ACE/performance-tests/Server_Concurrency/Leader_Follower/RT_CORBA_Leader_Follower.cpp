@@ -286,7 +286,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_High_Res_Timer::calibrate ();
 
   // Leader Followers.
-  Leader_Follower_Task **leader_followers = 0;
+  Leader_Follower_Task **leader_followers {};
   ACE_NEW_RETURN (leader_followers,
                   Leader_Follower_Task *[number_of_threads],
                   -1);

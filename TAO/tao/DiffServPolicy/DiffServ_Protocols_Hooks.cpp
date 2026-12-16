@@ -22,7 +22,7 @@ TAO_DS_Network_Priority_Protocols_Hooks::get_dscp_codepoint (
   TAO_Service_Context &sc)
 {
   CORBA::Long dscp_codepoint {};
-  IOP::ServiceContext const* context = nullptr;
+  IOP::ServiceContext const* context {};
 
   if (sc.get_context (IOP::REP_NWPRIORITY, std::addressof (context)) == 1)
     {

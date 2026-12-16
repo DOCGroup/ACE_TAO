@@ -28,7 +28,7 @@ handler (int)
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  char *username = ACE_OS::cuserid (static_cast<char *> (0));
+  char *username = ACE_OS::cuserid (static_cast<char *> (nullptr));
   Message_Data msg_data ((int) ACE_OS::getpid (), username, "I received your message.");
   ACE_Typed_SV_Message<Message_Data> send_msg (msg_data, 0, msg_data.length ());
   ACE_Typed_SV_Message<Message_Data> recv_msg (SRV_ID);

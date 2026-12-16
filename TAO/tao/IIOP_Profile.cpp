@@ -159,8 +159,8 @@ TAO_IIOP_Profile::parse_string_i (char const *ior)
       // In this case we have to find the end of the numeric address and
       // start looking for the port separator from there.
       char const *cp_pos_a_overrun = std::strchr(ior, ']');
-      char const *cp_pos_a = (cp_pos_a_overrun < okd) ? cp_pos_a_overrun : 0; // before object key
-      if (cp_pos_a == 0)
+      char const *cp_pos_a = (cp_pos_a_overrun < okd) ? cp_pos_a_overrun : nullptr; // before object key
+      if (cp_pos_a == nullptr)
         {
           // No valid IPv6 address specified.
           if (TAO_debug_level > 0)
@@ -181,7 +181,7 @@ TAO_IIOP_Profile::parse_string_i (char const *ior)
           if (cp_pos_a[1] == ':')    // Look for a port
             cp_pos = cp_pos_a + 1;
           else
-            cp_pos = 0;
+            cp_pos = nullptr;
           ipv6_in_host = true; // host string contains full IPv6 numeric address
         }
     }
@@ -574,8 +574,8 @@ TAO_IIOP_Profile::create_profile_body (TAO_OutputCDR &encap) const
 #if defined (ACE_HAS_IPV6)
   // For IPv6 decimal addresses make sure the possibly included scopeid
   // is not published as this has only local meaning.
-  char const *host = nullptr;
-  char const *pos = nullptr;
+  char const *host {};
+  char const *pos {};
   if (this->endpoint_.is_ipv6_decimal_ &&
       (pos = std::strchr (host = this->endpoint_.host (), '%')) != nullptr)
     {
@@ -631,8 +631,8 @@ TAO_IIOP_Profile::encode_alternate_endpoints ()
 #if defined (ACE_HAS_IPV6)
       // For IPv6 decimal addresses make sure the possibly included scopeid
       // is not published as this has only local meaning.
-      char const *host = nullptr;
-      char const *pos = nullptr;
+      char const *host {};
+      char const *pos {};
       if (endpoint->is_ipv6_decimal_ &&
           (pos = std::strchr (host = endpoint->host (), '%')) != nullptr)
         {

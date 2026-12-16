@@ -99,7 +99,7 @@ TAO_Notify_AnyEvent_No_Copy::marshal (TAO_OutputCDR & cdr) const
 TAO_Notify_AnyEvent *
 TAO_Notify_AnyEvent_No_Copy::unmarshal (TAO_InputCDR & cdr)
 {
-  TAO_Notify_AnyEvent * event = nullptr;
+  TAO_Notify_AnyEvent * event {};
   CORBA::Any body;
   if (cdr >> body)
   {
@@ -111,7 +111,7 @@ TAO_Notify_AnyEvent_No_Copy::unmarshal (TAO_InputCDR & cdr)
 TAO_Notify_Event *
 TAO_Notify_AnyEvent_No_Copy::copy () const
 {
-  TAO_Notify_Event * new_event;
+  TAO_Notify_Event * new_event {};
   ACE_NEW_THROW_EX (new_event,
                     TAO_Notify_AnyEvent (*this->event_),
                     CORBA::NO_MEMORY ());

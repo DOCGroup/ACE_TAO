@@ -125,14 +125,14 @@ char const *
 HTTP_Headers::value_next (int index)
 {
   char const *hs = 0;
-  char const *hv = 0;
+  char const *hv {};
   JAWS_Header_Data *data;
 
   if (0 <= index && index < NUM_HEADER_STRINGS)
     {
       hs = this->header (index);
       data = this->table ()->find_next (hs);
-      if (data != 0)
+      if (data != nullptr)
         hv = data->header_value ();
     }
 

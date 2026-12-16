@@ -7,16 +7,16 @@
 
 JAWS_Header_Data::JAWS_Header_Data (char const *name, char const *value,
                                     int type)
-  : header_name_ (name ? ACE_OS::strdup (name) : 0),
-    header_value_ (value ? ACE_OS::strdup (value) : 0),
+  : header_name_ (name ? ACE_OS::strdup (name) : nullptr),
+    header_value_ (value ? ACE_OS::strdup (value) : nullptr),
     header_type_ (type)
 {
 }
 
 JAWS_Header_Data::JAWS_Header_Data (char const *name, int type,
                                     char const *value)
-  : header_name_ (name ? ACE_OS::strdup (name) : 0),
-    header_value_ (value ? ACE_OS::strdup (value) : 0),
+  : header_name_ (name ? ACE_OS::strdup (name) : nullptr),
+    header_value_ (value ? ACE_OS::strdup (value) : nullptr),
     header_type_ (type)
 {
 }
@@ -54,7 +54,7 @@ JAWS_Header_Data::header_name (char const *name)
 {
   if (this->header_name_)
     ACE_OS::free ((void *)this->header_name_);
-  this->header_name_ = name ? ACE_OS::strdup (name) : 0;
+  this->header_name_ = name ? ACE_OS::strdup (name) : nullptr;
 }
 
 void
@@ -62,7 +62,7 @@ JAWS_Header_Data::header_value (char const *value)
 {
   if (this->header_value_)
     ACE_OS::free ((void *)this->header_value_);
-  this->header_value_ = value ? ACE_OS::strdup (value) : 0;
+  this->header_value_ = value ? ACE_OS::strdup (value) : nullptr;
 }
 
 void
@@ -106,19 +106,19 @@ JAWS_Headers::find (char const *const &header_name)
 JAWS_Header_Data *
 JAWS_Headers::find_next (char const *const &header_name)
 {
-  JAWS_Header_Data *data = 0;
+  JAWS_Header_Data *data {};
   JAWS_Header_Table_Iterator &i = this->iter_;
 
   while (! i.done ())
     {
       data = i.next ();
-      if (data != 0)
+      if (data != nullptr)
         {
           if (ACE_OS::strcasecmp (data->header_name (), header_name) != 0)
-            data = 0;
+            data = nullptr;
         }
       i.advance ();
-      if (data != 0)
+      if (data != nullptr)
         break;
     }
 
@@ -139,7 +139,7 @@ JAWS_Headers::remove_all (char const *const &header_name)
       while (! i.done ())
         {
           data = i.next ();
-          if (data != 0
+          if (data != nullptr
               && ACE_OS::strcasecmp (data->header_name (), header_name) == 0)
             {
               i.remove ();

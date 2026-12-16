@@ -159,7 +159,7 @@ Manager::make_merged_iors ()
       // Get an object reference for the ORBs IORManipultion object!
       CORBA::Object_var IORM =
         this->orb_->resolve_initial_references (TAO_OBJID_IORMANIPULATION,
-                                              0);
+                                              nullptr);
 
       iorm =
         TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in());
@@ -457,13 +457,13 @@ int run_full_abort_test (Simple_Server_ptr server)
       return rv;
     }
 
-  rv = run_abort_test (server, first_key, 0);
+  rv = run_abort_test (server, first_key, nullptr);
   if (rv)
     {
       return rv;
     }
 
-  rv = run_remote_test (server, 0);
+  rv = run_remote_test (server, nullptr);
   if (rv)
     {
       return rv;
@@ -498,7 +498,7 @@ int run_full_shutdown_test (Simple_Server_ptr server)
       return rv;
     }
 
-  rv = run_remote_test (server, 0);
+  rv = run_remote_test (server, nullptr);
   if (rv)
     {
       return rv;
@@ -556,7 +556,7 @@ Client_i::init ()
         }
       else
         {
-          rv = run_abort_test (server.in(), first_key, 0);
+          rv = run_abort_test (server.in(), first_key, nullptr);
         }
 
       if (!rv)

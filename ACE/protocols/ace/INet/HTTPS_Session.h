@@ -42,15 +42,15 @@ namespace ACE
 
               Session_T (bool keep_alive = true
 #if defined (SSL_HAS_SSL_set_SSL_CTX) && (SSL_HAS_SSL_set_SSL_CTX == 1)
-                         , Context* ctx = 0
+                         , Context* ctx = nullptr
 #endif
                          );
 
               Session_T (ACE_Time_Value const& timeout,
                          bool keep_alive = true,
-                         ACE_Time_Value const* alive_timeout = 0
+                         ACE_Time_Value const* alive_timeout = nullptr
 #if defined (SSL_HAS_SSL_set_SSL_CTX) && (SSL_HAS_SSL_set_SSL_CTX == 1)
-                         , Context* ctx = 0
+                         , Context* ctx = nullptr
 #endif
                          );
 
@@ -72,7 +72,7 @@ namespace ACE
             private:
               using sock_stream_type = ACE::IOS::SSLSock_IOStreamBase<ACE_SYNCH_USE>;
 
-              connection_type* connection_;
+              connection_type* connection_ {};
               sock_stream_type* sock_stream_;
 #if defined (SSL_HAS_SSL_set_SSL_CTX) && (SSL_HAS_SSL_set_SSL_CTX == 1)
               Context* context_;

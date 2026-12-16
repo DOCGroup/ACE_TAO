@@ -60,7 +60,7 @@ Gateway_i::invoke (CORBA::ServerRequest_ptr request)
     operation.in ()->params ();
 
   // Build the NVList based on the info from the IfR
-  CORBA::NVList_ptr arguments;
+  CORBA::NVList_ptr arguments {};
   this->orb_->create_list (parameters->length (),
                            arguments);
 
@@ -102,12 +102,12 @@ Gateway_i::invoke (CORBA::ServerRequest_ptr request)
   // Use the NVList (with values) to create a DII Request...
   CORBA::Request_var dii_request;
 
-  CORBA::NamedValue *named_value = 0;
+  CORBA::NamedValue *named_value {};
 
   this->orb_->create_named_value (named_value);
 
-  CORBA::ContextList *context_list = 0;
-  CORBA::ExceptionList *exceptions = 0;
+  CORBA::ContextList *context_list {};
+  CORBA::ExceptionList *exceptions {};
 
   target_object->_create_request (CORBA::Context::_nil (),
                                   operation_name.in (),
@@ -156,5 +156,5 @@ CORBA::RepositoryId
 Gateway_i::_primary_interface (PortableServer::ObjectId const &,
                                PortableServer::POA_ptr)
 {
-  return 0;
+  return nullptr;
 }

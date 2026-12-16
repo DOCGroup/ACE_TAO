@@ -23,7 +23,7 @@ private:
 
 protected:
   int handle_connections () override;
-  int handle_data (ACE_SOCK_Stream * = 0) override;
+  int handle_data (ACE_SOCK_Stream * = nullptr) override;
 
 public:
   // Template Method that runs logging server's event loop. Need to

@@ -71,16 +71,16 @@ private:
   // = Data members
 
   /// The directory root from which documents will be fetched
-  char const *document_root_;
+  char const *document_root_ {};
 
   /// The directories from which to expect CGI scripts
-  char const *cgi_path_;
+  char const *cgi_path_ {};
 
   /// Name of the sub-directory where user Web pages are
-  char const *user_dir_;
+  char const *user_dir_ {};
 
   /// Name of the Web page to present in place of a directory listing
-  char const *dir_index_;
+  char const *dir_index_ {};
 
   /// Should we support proxy requests?  Ignored for now.
   int proxy_flag_;

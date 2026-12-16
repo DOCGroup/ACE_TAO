@@ -40,7 +40,7 @@ private:
   registry_entry entry_;
   int linecounter_;
   char *source_line_;
-  char *line_data_;
+  char *line_data_ {};
   ifstream *inf_;
   FILE *outf_;
   char tempfilename_[MAXPATHLEN];
@@ -87,7 +87,7 @@ csdb_generator::read_line()
   inf_->getline (source_line_,max_line_);
   line_data_ = 0;
   char *cpos = ACE_OS::strchr (source_line_,'#');
-  if (cpos == 0)
+  if (cpos == nullptr)
     cpos = source_line_ + std::strlen(source_line_);
   while (cpos > source_line_ && ACE_OS::strchr(" \t",*(cpos - 1))) cpos--;
   *cpos = 0;
@@ -96,7 +96,7 @@ csdb_generator::read_line()
   for (int i = 0; tags_[i]; i++)
     {
       cpos = ACE_OS::strstr (source_line_,tags_[i]);
-      if (cpos == 0) // not found
+      if (cpos == nullptr) // not found
         continue;
       if (cpos > source_line_) // make sure it's first token
         {
@@ -138,8 +138,8 @@ csdb_generator::read_from (char const *srcfile)
     case 0: // comment or blank line
       break;
     case 1: // start
-      entry_.desc_ = 0;
-      entry_.loc_name_ = 0;
+      entry_.desc_ = nullptr;
+      entry_.loc_name_ = nullptr;
       entry_.codeset_id_ = 0;
       entry_.num_sets_ = 0;
       entry_.max_bytes_ = 0;

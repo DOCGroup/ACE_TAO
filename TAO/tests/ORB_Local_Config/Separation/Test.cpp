@@ -24,31 +24,31 @@ testSeparation (int , ACE_TCHAR *[])
   ACE_TCHAR const *svcname = ACE_TEXT ("IIOP_Factory");
 
   TAO_Protocol_Factory* p10 = ACE_Dynamic_Service<TAO_Protocol_Factory>::instance (one.get (), svcname);
-  if (p10 != 0)
+  if (p10 != nullptr)
     ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT("Not expected %s locally in one\n"), svcname), -1);
 
   TAO_Protocol_Factory* p11 =  ACE_Dynamic_Service<TAO_Protocol_Factory>::instance (two.get (), "IIOP_Factory");
-  if (p11 != 0)
+  if (p11 != nullptr)
     ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT("Not expected %s locally in two\n"), svcname), -1);
 
   svcname = ACE_TEXT ("CORBANAME_Parser");
 
   ACE_Service_Object* p20 =  ACE_Dynamic_Service<ACE_Service_Object>::instance (one.get (), svcname);
-  if (p20 == 0)
+  if (p20 == nullptr)
     ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT("Expected %s locally, in one\n"), svcname), -1);
 
   ACE_Service_Object* p31 = ACE_Dynamic_Service<ACE_Service_Object>::instance (two.get (), svcname);
-  if (p31 != 0)
+  if (p31 != nullptr)
     ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT("Not expected %s locally, in two\n"), svcname), -1);
 
   svcname = ACE_TEXT ("CORBALOC_Parser");
 
   ACE_Service_Object* p21 =  ACE_Dynamic_Service<ACE_Service_Object>::instance (one.get (), svcname);
-  if (p21 != 0)
+  if (p21 != nullptr)
     ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT("Not expected %s locally, in one\n"), svcname), -1);
 
   ACE_Service_Object* p30 = ACE_Dynamic_Service<ACE_Service_Object>::instance (two.get (), svcname);
-  if (p30 == 0)
+  if (p30 == nullptr)
     ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT("Expected %s locally, in two\n"), svcname), -1);
 
   return 0;

@@ -57,7 +57,7 @@ ACE_MEM_Acceptor::mmap_prefix () const
 ACE_INLINE void
 ACE_MEM_Acceptor::mmap_prefix (ACE_TCHAR const *prefix)
 {
-  if (prefix == 0)
+  if (prefix == nullptr)
     {
       this->mmap_prefix_ = nullptr;
     }

@@ -50,7 +50,7 @@ TAO_Offer_Database<LOCK_TYPE>::
 insert_offer (char const* type, CosTrading::Offer* offer)
 {
   CosTrading::OfferId return_value = 0;
-  typename Offer_Database::ENTRY* database_entry = nullptr;
+  typename Offer_Database::ENTRY* database_entry {};
   CORBA::String_var service_type (type);
 
   ACE_READ_GUARD_RETURN (LOCK_TYPE, ace_mon, this->db_lock_, 0);
@@ -59,8 +59,8 @@ insert_offer (char const* type, CosTrading::Offer* offer)
     {
       // If there's no entry for the service type, create one.
 
-      Offer_Map_Entry* new_offer_map_entry = nullptr;
-      ACE_NEW_RETURN (new_offer_map_entry, Offer_Map_Entry, 0);
+      Offer_Map_Entry* new_offer_map_entry {};
+      ACE_NEW_RETURN (new_offer_map_entry, Offer_Map_Entry, nullptr);
       ACE_NEW_RETURN (new_offer_map_entry->offer_map_, TAO_Offer_Map, 0);
       new_offer_map_entry->counter_ = 1;
 
@@ -100,7 +100,7 @@ remove_offer (char const* type, CORBA::ULong id)
   ACE_READ_GUARD_RETURN (LOCK_TYPE, ace_mon, this->db_lock_, -1);
 
   int return_value = -1;
-  typename Offer_Database::ENTRY* db_entry = nullptr;
+  typename Offer_Database::ENTRY* db_entry {};
   CORBA::String_var service_type (type);
 
   if (this->offer_db_.find (service_type, db_entry) == 0)
@@ -151,7 +151,7 @@ template <class LOCK_TYPE> int
 TAO_Offer_Database<LOCK_TYPE>::
 remove_offer (const CosTrading::OfferId offer_id)
 {
-  char* stype = nullptr;
+  char* stype {};
   CORBA::ULong index;
 
   this->parse_offer_id (offer_id,
@@ -202,8 +202,8 @@ lookup_offer (char const* type, CORBA::ULong id)
 {
   ACE_READ_GUARD_RETURN (LOCK_TYPE, ace_mon, this->db_lock_, 0);
 
-  CosTrading::Offer* return_value = nullptr;
-  typename Offer_Database::ENTRY* db_entry = nullptr;
+  CosTrading::Offer* return_value {};
+  typename Offer_Database::ENTRY* db_entry {};
   CORBA::String_var service_type (type);
 
   if (this->offer_db_.find (service_type, db_entry) == 0)
@@ -211,7 +211,7 @@ lookup_offer (char const* type, CORBA::ULong id)
       Offer_Map_Entry* offer_map_entry = db_entry->int_id_;
       ACE_READ_GUARD_RETURN (LOCK_TYPE, ace_mon, offer_map_entry->lock_, 0);
 
-      TAO_Offer_Map::ENTRY* offer_entry_ptr = nullptr;
+      TAO_Offer_Map::ENTRY* offer_entry_ptr {};
       if (offer_map_entry->offer_map_->find (id, offer_entry_ptr) == 0)
         return_value = offer_entry_ptr->int_id_;
     }
@@ -228,10 +228,10 @@ TAO_Offer_Database<LOCK_TYPE>::retrieve_all_offer_ids ()
   // exported to the TAO_Offer_Database. Iterates through the entire
   // map, cramming offer_id strings into a newly constructed
   // TAO_Offer_Id_Iterator.
-  TAO_Offer_Id_Iterator* id_iterator;
+  TAO_Offer_Id_Iterator* id_iterator {};
   ACE_NEW_RETURN (id_iterator,
                   TAO_Offer_Id_Iterator (),
-                  0);
+                  nullptr);
 
   for (typename Offer_Database::iterator type_iter (this->offer_db_);
        ! type_iter.done ();
@@ -312,7 +312,7 @@ TAO_Service_Offer_Iterator (char const* type,
   if (this->stm_.db_lock_.acquire_read () == -1)
     return;
 
-  typename TAO_Offer_Database<LOCK_TYPE>::Offer_Map_Entry* entry = nullptr;
+  typename TAO_Offer_Database<LOCK_TYPE>::Offer_Map_Entry* entry {};
   if (this->stm_.offer_db_.find (service_type, entry) == -1)
     return;
   else

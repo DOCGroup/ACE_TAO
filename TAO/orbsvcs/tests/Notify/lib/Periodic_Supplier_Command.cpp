@@ -63,7 +63,7 @@ TAO_Notify_Tests_Periodic_Supplier_Command::init (ACE_Arg_Shifter& arg_shifter)
 
           supplier->set_name (this->name_);
 
-         TAO_Notify_Tests_Activation_Manager* act_mgr = 0;
+         TAO_Notify_Tests_Activation_Manager* act_mgr {};
          LOOKUP_MANAGER->resolve (act_mgr);
 
          {
@@ -130,7 +130,7 @@ TAO_Notify_Tests_Periodic_Supplier_Command::init (ACE_Arg_Shifter& arg_shifter)
 TAO_Notify_Tests_Periodic_Supplier*
 TAO_Notify_Tests_Periodic_Supplier_Command::supplier ()
 {
-  TAO_Notify_Tests_Activation_Manager* act_mgr = 0;
+  TAO_Notify_Tests_Activation_Manager* act_mgr {};
   LOOKUP_MANAGER->resolve (act_mgr);
 
   // Locate the supplier

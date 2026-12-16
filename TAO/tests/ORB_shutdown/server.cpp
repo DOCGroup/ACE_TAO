@@ -24,7 +24,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
-      Foo_Bar *foobar_impl;
+      Foo_Bar *foobar_impl {};
       ACE_NEW_RETURN (foobar_impl,
                       Foo_Bar (orb.in ()),
                       1);

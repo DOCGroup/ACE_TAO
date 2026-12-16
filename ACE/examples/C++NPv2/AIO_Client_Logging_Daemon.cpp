@@ -85,24 +85,24 @@ void AIO_Output_Handler::open
   peer.set_option (SOL_SOCKET, SO_SNDBUF,
                    &bufsiz, sizeof bufsiz);
 
-  reader_.open (*this, new_handle, 0, proactor ());
-  writer_.open (*this, new_handle, 0, proactor ());
+  reader_.open (*this, new_handle, nullptr, proactor ());
+  writer_.open (*this, new_handle, nullptr, proactor ());
 
-  ACE_Message_Block *mb = 0;
+  ACE_Message_Block *mb {};
   ACE_NEW (mb, ACE_Message_Block (1));
   reader_.read (*mb, 1);
   ACE_Sig_Action no_sigpipe ((ACE_SignalHandler) SIG_IGN);
-  no_sigpipe.register_action (SIGPIPE, 0);
+  no_sigpipe.register_action (SIGPIPE, nullptr);
   can_write_ = 1;
-  start_write (0);
+  start_write (nullptr);
 }
 
 void AIO_Output_Handler::start_write (ACE_Message_Block *mblk) {
-  if (mblk == 0) {
+  if (mblk == nullptr) {
     ACE_Time_Value nonblock (0);
     getq (mblk, &nonblock);
   }
-  if (mblk != 0) {
+  if (mblk != nullptr) {
     can_write_ = 0;
     if (writer_.write (*mblk, mblk->length ()) == -1)
       ungetq (mblk);
@@ -147,7 +147,7 @@ AIO_Input_Handler::~AIO_Input_Handler () {
 
 void AIO_Input_Handler::open
   (ACE_HANDLE new_handle, ACE_Message_Block &) {
-  reader_.open (*this, new_handle, 0, proactor ());
+  reader_.open (*this, new_handle, nullptr, proactor ());
   ACE_NEW_NORETURN
     (mblk_, ACE_Message_Block (ACE_DEFAULT_CDR_BUFSIZE));
   // Align the Message Block for a CDR stream
@@ -196,9 +196,9 @@ void AIO_CLD_Acceptor::close () {
 
 AIO_Input_Handler * AIO_CLD_Acceptor::make_handler () {
   AIO_Input_Handler *ih;
-  ACE_NEW_RETURN (ih, AIO_Input_Handler (this), 0);
+  ACE_NEW_RETURN (ih, AIO_Input_Handler (this), nullptr);
   if (clients_.insert (ih) == -1)
-    { delete ih; return 0; }
+    { delete ih; return nullptr; }
   return ih;
 }
 
@@ -218,15 +218,15 @@ int AIO_CLD_Connector::validate_connection
     retry_delay_ *= 2;
     if (retry_delay_ > MAX_RETRY_DELAY)
       retry_delay_ = MAX_RETRY_DELAY;
-    proactor ()->schedule_timer (*this, 0, delay);
+    proactor ()->schedule_timer (*this, nullptr, delay);
     return -1;
   }
   retry_delay_ = INITIAL_RETRY_DELAY;
 
-  if (ssl_ctx_ == 0) {
+  if (ssl_ctx_ == nullptr) {
     OpenSSL_add_ssl_algorithms ();
     ssl_ctx_ = SSL_CTX_new (SSLv23_client_method ());
-    if (ssl_ctx_ == 0) return -1;
+    if (ssl_ctx_ == nullptr) return -1;
 
     if (SSL_CTX_use_certificate_file (ssl_ctx_,
                                       CLD_CERTIFICATE_FILENAME,
@@ -236,12 +236,12 @@ int AIO_CLD_Connector::validate_connection
                                        SSL_FILETYPE_PEM) <= 0
        || !SSL_CTX_check_private_key (ssl_ctx_)) {
       SSL_CTX_free (ssl_ctx_);
-      ssl_ctx_ = 0;
+      ssl_ctx_ = nullptr;
       return -1;
     }
     ssl_ = SSL_new (ssl_ctx_);
-    if (ssl_ == 0) {
-      SSL_CTX_free (ssl_ctx_); ssl_ctx_ = 0;
+    if (ssl_ == nullptr) {
+      SSL_CTX_free (ssl_ctx_); ssl_ctx_ = nullptr;
       return -1;
     }
   }
@@ -254,7 +254,7 @@ int AIO_CLD_Connector::validate_connection
 #else
   SSL_set_fd (ssl_, result.connect_handle ());
 #endif /* ACE_WIN32 */
-  SSL_set_verify (ssl_, SSL_VERIFY_PEER, 0);
+  SSL_set_verify (ssl_, SSL_VERIFY_PEER, nullptr);
 
   if (SSL_connect (ssl_) == -1
       || SSL_shutdown (ssl_) == -1) return -1;

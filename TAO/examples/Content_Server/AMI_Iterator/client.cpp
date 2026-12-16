@@ -153,7 +153,7 @@ void invoke_requests (int argc,
        i < argc - 1;  // Don't include the program name.
        ++i)
     {
-      Iterator_Handler *handler = 0;
+      Iterator_Handler *handler {};
       ACE_NEW_THROW_EX (handler,
                         Iterator_Handler,
                         CORBA::NO_MEMORY ());

@@ -202,7 +202,7 @@ private:
   int idx_;
 
   /// ptr to pdu being interated over
-  Pdu *pdu_;
+  Pdu *pdu_ {};
 };
 
 #endif //PDU_CLS_

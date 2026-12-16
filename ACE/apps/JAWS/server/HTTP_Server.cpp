@@ -128,7 +128,7 @@ HTTP_Server::init (int argc, ACE_TCHAR *argv[])
 
   //If the IO strategy is synchronous (SYNCH case), then choose a handler
   //factory based on the desired caching scheme
-  HTTP_Handler_Factory *f = 0;
+  HTTP_Handler_Factory *f {};
 
   if (this->strategy_ != (JAWS::JAWS_POOL | JAWS::JAWS_ASYNCH))
     {
@@ -215,7 +215,7 @@ Synch_Thread_Pool_Task::svc ()
         ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT("%p\n"),
                            ACE_TEXT ("HTTP_Acceptor::accept")), -1);
 
-      ACE_Message_Block *mb = 0;
+      ACE_Message_Block *mb {};
       ACE_NEW_RETURN (mb,
                       ACE_Message_Block (HTTP_Handler::MAX_REQUEST_SIZE + 1),
                       -1);
@@ -307,7 +307,7 @@ Thread_Per_Request_Task::open (void *)
     status = this->grp_id_ = this->activate (THR_DETACHED | THR_NEW_LWP);
   else
     status = this->activate (THR_DETACHED | THR_NEW_LWP,
-                             1, 0, -1, this->grp_id_, 0);
+                             1, 0, -1, this->grp_id_, nullptr);
 
   if (status == -1)
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
@@ -319,7 +319,7 @@ Thread_Per_Request_Task::open (void *)
 int
 Thread_Per_Request_Task::svc ()
 {
-  ACE_Message_Block *mb = 0;
+  ACE_Message_Block *mb {};
   ACE_NEW_RETURN (mb, ACE_Message_Block (HTTP_Handler::MAX_REQUEST_SIZE + 1),
                   -1);
   //Synch_HTTP_Handler_Factory factory;

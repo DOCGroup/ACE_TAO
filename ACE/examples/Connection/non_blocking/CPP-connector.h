@@ -19,9 +19,9 @@ template <typename PEER_STREAM>
 class Peer_Handler : public ACE_Svc_Handler<PEER_STREAM, ACE_SYNCH>
 {
 public:
-  Peer_Handler (ACE_Reactor *r = 0);
+  Peer_Handler (ACE_Reactor *r = nullptr);
 
-  int open (void * = 0) override;
+  int open (void * = nullptr) override;
   // Activate the handler when connection is established.
 
   int close (u_long flags = 0) override;
@@ -33,8 +33,8 @@ public:
   int handle_close (ACE_HANDLE,
                     ACE_Reactor_Mask mask) override;
   int handle_signal (int signum,
-                     siginfo_t * = 0,
-                     ucontext_t * = 0) override;
+                     siginfo_t * = nullptr,
+                     ucontext_t * = nullptr) override;
   int handle_timeout (ACE_Time_Value const &time,
                       void const *) override;
 protected:

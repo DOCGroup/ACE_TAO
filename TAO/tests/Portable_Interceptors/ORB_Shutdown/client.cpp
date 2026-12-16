@@ -1,7 +1,7 @@
 #include "ace/Get_Opt.h"
 #include "testC.h"
 
-ACE_TCHAR const *ior = 0;
+ACE_TCHAR const *ior {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -14,7 +14,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       {
       case 'k':
 
-        if (ior == 0)
+        if (ior == nullptr)
           ior = get_opts.opt_arg ();
 
         break;

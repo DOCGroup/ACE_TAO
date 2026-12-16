@@ -65,7 +65,7 @@ Obj_Module::read_line (ACE_HANDLE src, ACE_Message_Block **buf)
 {
   int eoln = 0;
   //  ACE_Time_Value timeout (1,0);
-  if (buf == 0 || *buf == 0) {
+  if (buf == 0 || *buf == nullptr) {
     char dummy;
     while (!eoln && ACE_OS::read(src,&dummy,1) == 1) {
       eoln = (dummy == '\n');
@@ -195,7 +195,7 @@ Obj_Module::populate_sig_list (Sig_List &siglist,
         {
           buf = buf->cont ();
 
-          if (buf == 0)
+          if (buf == nullptr)
             {
               siglist.add (temp);
             }

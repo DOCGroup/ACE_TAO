@@ -210,10 +210,10 @@ Test_ObjRef::print_values ()
   Coffee::Desc_var inout_desc;
   Coffee::Desc_var out_desc;
   Coffee::Desc_var ret_desc;
-  char const *in = 0;
-  char const *out = 0;
-  char const *inout = 0;
-  char const *ret = 0;
+  char const *in {};
+  char const *out {};
+  char const *inout {};
+  char const *ret {};
   try
     {
       if (!CORBA::is_nil (this->in_.in ()))

@@ -293,10 +293,10 @@ private:
   /// to be the target of a clone operation.
   TAO_ServerRequest ();
 
-  TAO_GIOP_Message_Base *mesg_base_;
+  TAO_GIOP_Message_Base *mesg_base_ {};
 
   /// Operation name.
-  char const* operation_;
+  char const* operation_ {};
 
   /// Operation length.
   size_t operation_len_;
@@ -309,10 +309,10 @@ private:
   bool is_forwarded_;
 
   /// Incoming stream.
-  TAO_InputCDR *incoming_;
+  TAO_InputCDR *incoming_ {};
 
   /// Outgoing stream.
-  TAO_OutputCDR *outgoing_;
+  TAO_OutputCDR *outgoing_ {};
 
   /// false: oneway (SYNC_NONE or SYNC_WITH_TRANSPORT)
   /// true: twoway, or oneway (SYNC_WITH_SERVER or SYNC_WITH_TARGET)
@@ -342,7 +342,7 @@ private:
 
   /// A pointer to the ORB Core for the context where the request was
   /// created.
-  TAO_ORB_Core *orb_core_;
+  TAO_ORB_Core *orb_core_ {};
 
   /// Service Context info
   TAO_Service_Context request_service_context_;
@@ -360,7 +360,7 @@ private:
   /// Used to pad CDR stream if we have used DSI.
   ptrdiff_t dsi_nvlist_align_;
 
-  TAO_Operation_Details * operation_details_;
+  TAO_Operation_Details * operation_details_ {};
 
   /**
    * An argument flag to indicate whether there is any data that is
@@ -377,10 +377,10 @@ private:
 
   /// The "Request Scope Current" (RSC) object, as required by
   /// Portable Interceptors.
-  TAO::PICurrent_Impl *rs_pi_current_;
+  TAO::PICurrent_Impl *rs_pi_current_ {};
 
   /// Pointer to the caught exception.
-  CORBA::Exception * caught_exception_;
+  CORBA::Exception * caught_exception_ {};
 
   /// Reply status for the current request.
   PortableInterceptor::ReplyStatus pi_reply_status_;

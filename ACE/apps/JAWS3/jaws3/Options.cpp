@@ -14,8 +14,8 @@ JAWS_Options::JAWS_Options ()
 char const *
 JAWS_Options::getenv (char const *key)
 {
-  char const *value = 0;
-  if (this->cf_ == 0 || this->cf_->find (key, value) < 0)
+  char const *value {};
+  if (this->cf_ == nullptr || this->cf_->find (key, value) < 0)
     value = ACE_OS::getenv (key);
 
   return value;

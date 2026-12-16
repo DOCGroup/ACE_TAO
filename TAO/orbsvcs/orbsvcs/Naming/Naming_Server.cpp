@@ -438,7 +438,7 @@ TAO_Naming_Server::init_with_orb (int argc,
       return -1;
     }
 
-  if (this->pid_file_name_ != 0)
+  if (this->pid_file_name_ != nullptr)
     {
       FILE *pidf = ACE_OS::fopen (this->pid_file_name_, ACE_TEXT("w"));
       if (pidf != 0)
@@ -481,7 +481,7 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
           // In lieu of a fully implemented service configurator version
           // of this Reader and Writer, let's just take something off the
           // command line for now.
-          TAO::Storable_Factory* pf = nullptr;
+          TAO::Storable_Factory* pf {};
           ACE_CString directory (ACE_TEXT_ALWAYS_CHAR (persistence_location));
           ACE_NEW_RETURN (pf, TAO::Storable_FlatFileFactory (directory), -1);
           std::unique_ptr<TAO::Storable_Factory> persFactory(pf);
@@ -491,7 +491,7 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
           TAO_Storable_Naming_Context_Factory* cf =
             this->storable_naming_context_factory (context_size);
           // Make sure we got a factory
-          if (cf == 0) return -1;
+          if (cf == nullptr) return -1;
           std::unique_ptr<TAO_Storable_Naming_Context_Factory> contextFactory (cf);
 
           // This instance will either get deleted after recreate all or,
@@ -499,7 +499,7 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
           // activator.
 
           // Was a location specified?
-          if (persistence_location == 0)
+          if (persistence_location == nullptr)
             {
               // No, assign the default location "NameService"
               persistence_location = ACE_TEXT ("NameService");
@@ -567,7 +567,7 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
             }
 
       }
-      else if (persistence_location != 0)
+      else if (persistence_location != nullptr)
         //
         // Initialize Persistent Naming Service.
         //
@@ -577,7 +577,7 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
           TAO_Persistent_Naming_Context_Factory *naming_context_factory =
             this->persistent_naming_context_factory ();
           // Make sure we got a factory.
-          if (naming_context_factory == 0) return -1;
+          if (naming_context_factory == nullptr) return -1;
 
           // Allocate and initialize Persistent Context Index.
           ACE_NEW_RETURN (this->context_index_,
@@ -659,7 +659,7 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
               char const *port_number =
                 ACE_OS::getenv ("NameServicePort");
 
-              if (port_number != 0)
+              if (port_number != nullptr)
                 port = static_cast<u_short> (ACE_OS::atoi (port_number));
             }
 
@@ -771,7 +771,7 @@ TAO_Naming_Server::fini ()
       orb_->orb_core()->reactor ()->remove_handler (this->ior_multicast_,
          ACE_Event_Handler::READ_MASK | ACE_Event_Handler::DONT_CALL);
       delete this->ior_multicast_;
-      this->ior_multicast_ = 0;
+      this->ior_multicast_ = nullptr;
     }
 
   for (size_t i = 0; i < bundle_size_; i++ )
@@ -880,7 +880,7 @@ TAO_Naming_Server::bundle_at(size_t ndx)
         ACE_TEXT("index %d out of range\n"),
         ndx));
       }
-    return 0;
+    return nullptr;
     }
   return std::addressof (iors_[ndx]);
   }
@@ -897,7 +897,7 @@ TAO_Naming_Server::bundle_at(size_t ndx) const
         ACE_TEXT("index %d out of range\n"),
         ndx));
       }
-    return 0;
+    return nullptr;
     }
   return std::addressof (iors_[ndx]);
   }
@@ -906,7 +906,7 @@ int
 TAO_Naming_Server::write(size_t ndx) const
 {
   IOR_Bundle const *b = bundle_at(ndx);
-  if (b == 0)
+  if (b == nullptr)
     return -1;
 
   if (b->filename_.length() == 0)
@@ -946,7 +946,7 @@ void
 TAO_Naming_Server::assign (size_t ndx, bool take, CORBA::Object_ptr obj)
 {
   IOR_Bundle *b = this->bundle_at(ndx);
-  if (b == 0)
+  if (b == nullptr)
     return;
 
   b->ref_ = take ? obj : CORBA::Object::_duplicate (obj);

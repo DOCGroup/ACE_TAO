@@ -69,7 +69,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_TCHAR const *nameService = 0;
       ACE_TCHAR kindsep = ACE_TEXT('.');
       ACE_TCHAR ctxsep[] = ACE_TEXT("/");
-      ACE_TCHAR *name = 0;
+      ACE_TCHAR *name {};
       ACE_Time_Value
         rtt = ACE_Time_Value::zero;
 
@@ -239,7 +239,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               the_name[index].kind= CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(++kind));
             }
           the_name[index].id = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(cp));
-          name = 0; // way strtok works
+          name = nullptr; // way strtok works
         }
 
       // Attempt to locate the object and destroy/unbind it

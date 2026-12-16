@@ -46,7 +46,7 @@ add_ft_prop (CORBA::ORB_ptr o,
   // Get an object reference for the ORBs IORManipultion object!
   CORBA::Object_var IORM =
     o->resolve_initial_references (TAO_OBJID_IORMANIPULATION,
-                                   0);
+                                   nullptr);
 
   TAO_IOP::TAO_IOR_Manipulation_var iorm =
     TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in());

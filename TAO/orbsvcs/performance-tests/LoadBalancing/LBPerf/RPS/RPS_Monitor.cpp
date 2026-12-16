@@ -28,7 +28,7 @@ RPS_Monitor::~RPS_Monitor ()
 CosLoadBalancing::Location *
 RPS_Monitor::the_location ()
 {
-  CosLoadBalancing::Location * location;
+  CosLoadBalancing::Location * location {};
   ACE_NEW_THROW_EX (location,
                     CosLoadBalancing::Location (this->location_),
                     CORBA::NO_MEMORY (
@@ -48,7 +48,7 @@ RPS_Monitor::loads ()
   ACE_Time_Value elapsed_time;
 
   {
-    ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, monitor, this->lock_, 0);
+    ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, monitor, this->lock_, nullptr);
 
     elapsed_time = current_time - this->last_time_;
     this->last_time_ = current_time;
@@ -57,7 +57,7 @@ RPS_Monitor::loads ()
   CORBA::Float const request_count =
     static_cast<CORBA::Float> (this->interceptor_->request_count ());
 
-  CosLoadBalancing::LoadList * tmp;
+  CosLoadBalancing::LoadList * tmp {};
   ACE_NEW_THROW_EX (tmp,
                     CosLoadBalancing::LoadList (1),
                     CORBA::NO_MEMORY (

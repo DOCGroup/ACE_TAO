@@ -55,7 +55,7 @@ public:
 
   ~Handler () override
   {
-    this->reactor (0);
+    this->reactor (nullptr);
   }
 
   ACE_HANDLE get_handle () const override
@@ -115,7 +115,7 @@ public:
 
   ~Different_Handler () override
   {
-    this->reactor (0);
+    this->reactor (nullptr);
   }
 
   ACE_HANDLE get_handle () const override
@@ -208,20 +208,20 @@ create_reactor ()
 #if defined (ACE_WIN32)
       ACE_NEW_RETURN (impl,
                       ACE_WFMO_Reactor,
-                      0);
+                      nullptr);
 #endif /* ACE_WIN32 */
     }
   else if (opt_select_reactor)
     {
       ACE_NEW_RETURN (impl,
                       ACE_Select_Reactor,
-                      0);
+                      nullptr);
     }
   else
     {
       ACE_Reactor *singleton_reactor =
         ACE_Reactor::instance ();
-      ACE_Reactor::instance (0);
+      ACE_Reactor::instance (nullptr);
       return singleton_reactor;
     }
 

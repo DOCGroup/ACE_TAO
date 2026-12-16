@@ -30,7 +30,7 @@ public:
   /// instead of the Quoter Generic_Factory
   Quoter_i (const char *obj_name = "",
             const unsigned char use_LifeCycle_Service = 0,
-            PortableServer::POA_ptr poa_ptr = 0);
+            PortableServer::POA_ptr poa_ptr = nullptr);
 
   /// Destructor
   ~Quoter_i () override;

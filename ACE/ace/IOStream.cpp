@@ -553,20 +553,20 @@ ACE_Streambuf::reset_get_buffer (char *newBuffer,
   if (newBuffer)
     {
       if (streambuf_size_ != _streambuf_size)
-        return 0;
+        return nullptr;
       this->eback_saved_ = newBuffer;
     }
   else
     ACE_NEW_RETURN (this->eback_saved_,
                     char[streambuf_size_],
-                    0);
+                    nullptr);
 
   this->gptr_saved_ = this->eback_saved_ + _gptr;
   this->egptr_saved_ = this->eback_saved_ + _egptr;
 
   // Disable the get area initially.  This will cause underflow to be
   // invoked on the first get operation.
-  setg (0, 0, 0);
+  setg (nullptr, nullptr, nullptr);
 
   reset_base ();
 
@@ -602,20 +602,20 @@ ACE_Streambuf::reset_put_buffer (char *newBuffer,
   if (newBuffer)
     {
       if (streambuf_size_ != _streambuf_size)
-        return 0;
+        return nullptr;
       this->pbase_saved_ = newBuffer;
     }
   else
     ACE_NEW_RETURN (this->pbase_saved_,
                     char[streambuf_size_],
-                    0);
+                    nullptr);
 
   this->pptr_saved_ = this->pbase_saved_ + _pptr;
   this->epptr_saved_ = this->pbase_saved_ + streambuf_size_;
 
   // Disable the put area.  Overflow will be called by the first call
   // to any put operator.
-  setp (0, 0);
+  setp (nullptr, nullptr);
 
   reset_base ();
 

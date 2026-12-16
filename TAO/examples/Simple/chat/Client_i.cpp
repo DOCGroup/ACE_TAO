@@ -18,7 +18,7 @@ Client_i::Client_i ()
   , ior_file_name_ (ACE_TEXT ("chat.ior"))
   , nickname_ ("noname")
 {
-  Receiver_i *tmp = 0;
+  Receiver_i *tmp {};
   ACE_NEW_THROW_EX (tmp,
                     Receiver_i (),
                     CORBA::NO_MEMORY ());
@@ -160,7 +160,7 @@ Client_i::handle_input (ACE_HANDLE)
 {
   char buf[BUFSIZ];
 
-  if (ACE_OS::fgets (buf, BUFSIZ, stdin) == 0)
+  if (ACE_OS::fgets (buf, BUFSIZ, stdin) == nullptr)
     return 0;
 
   try

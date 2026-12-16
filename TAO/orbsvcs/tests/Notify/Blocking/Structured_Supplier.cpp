@@ -59,7 +59,7 @@ public:
   }
 
 private:
-  CORBA::ORB_ptr orb_;
+  CORBA::ORB_ptr orb_ {};
   bool started_;
 };
 class Supplier_Client : public Notify_Test_Client
