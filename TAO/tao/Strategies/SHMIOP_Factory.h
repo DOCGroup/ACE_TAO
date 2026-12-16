@@ -36,7 +36,6 @@ public:
   TAO_SHMIOP_Protocol_Factory &operator= (TAO_SHMIOP_Protocol_Factory &&) = delete;
   TAO_SHMIOP_Protocol_Factory ();
 
-  /// Destructor.
   ~TAO_SHMIOP_Protocol_Factory () override;
 
   /// Dynamic linking hook

@@ -41,7 +41,6 @@ namespace TAO
       /// Starts in the PENDING state.
       TP_Synch_Helper();
 
-      /// Destructor.
       ~TP_Synch_Helper();
 
       /// Returns true if the helper state is DISPATCHED, and false if

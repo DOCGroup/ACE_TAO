@@ -42,7 +42,6 @@ public:
   /// Constructor.
   TAO_EC_Kokyu_Scheduling (RtecScheduler::Scheduler_ptr scheduler);
 
-  /// Destructor
   virtual ~TAO_EC_Kokyu_Scheduling () override;
 
   virtual void add_proxy_supplier_dependencies (

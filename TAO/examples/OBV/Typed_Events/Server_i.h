@@ -15,7 +15,6 @@ public:
   /// Constructor.
   Checkpoint_i ();
 
-  /// Destructor.
   ~Checkpoint_i () override;
   Checkpoint_i (Checkpoint_i const&) = delete;
   Checkpoint_i (Checkpoint_i&&) = delete;

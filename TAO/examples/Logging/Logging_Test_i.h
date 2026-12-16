@@ -38,7 +38,6 @@ public:
   /// Constructor.
   Logger_Client ();
 
-  /// Destructor.
   ~Logger_Client ();
   Logger_Client (Logger_Client const&) = delete;
   Logger_Client (Logger_Client&&) = delete;

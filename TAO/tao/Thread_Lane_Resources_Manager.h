@@ -88,7 +88,6 @@ class TAO_Export TAO_Thread_Lane_Resources_Manager_Factory
   : public ACE_Service_Object
 {
 public:
-  /// Virtual destructor.
   ~TAO_Thread_Lane_Resources_Manager_Factory () override;
 
   /// Factory method.

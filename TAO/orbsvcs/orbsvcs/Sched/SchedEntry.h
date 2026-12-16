@@ -48,7 +48,6 @@ public:
     /// Copy constructor.
   Dispatch_Entry_Link (Dispatch_Entry_Link const &d);
 
-    /// Destructor.
   ~Dispatch_Entry_Link ();
 
     /// Less than comparison operator.

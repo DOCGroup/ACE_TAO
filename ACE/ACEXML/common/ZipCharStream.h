@@ -34,7 +34,6 @@ class ACEXML_Export ACEXML_ZipCharStream : public ACEXML_CharStream
 public:
   ACEXML_ZipCharStream ();
 
-  /// Destructor
   ~ACEXML_ZipCharStream () override;
   ACEXML_ZipCharStream (ACEXML_ZipCharStream const &) = delete;
   ACEXML_ZipCharStream (ACEXML_ZipCharStream &&) = delete;

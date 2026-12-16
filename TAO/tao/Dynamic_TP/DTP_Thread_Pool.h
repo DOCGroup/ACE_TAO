@@ -146,7 +146,6 @@ public:
                        CORBA::ULong id,
                        TAO_DTP_Definition &definition);
 
-  /// Destructor.
   ~TAO_DTP_Thread_Pool ();
 
   /// Open the pool.

@@ -36,7 +36,6 @@ public:
   TAO_DynValueCommon_i &operator= (TAO_DynValueCommon_i &&) = delete;
   explicit TAO_DynValueCommon_i (CORBA::Boolean allow_truncation = true);
 
-  /// Destructor.
   ~TAO_DynValueCommon_i () override = default;
 
   static TAO_DynValueCommon_i *_narrow (CORBA::Object_ptr obj);

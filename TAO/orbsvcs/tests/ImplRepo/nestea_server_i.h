@@ -26,7 +26,6 @@ public:
   /// Default constructor
   Nestea_Server_i (const char *filename = "nestea.dat");
 
-  /// Destructor
   ~Nestea_Server_i ();
   Nestea_Server_i (Nestea_Server_i const &) = delete;
   Nestea_Server_i &operator= (Nestea_Server_i const &) = delete;

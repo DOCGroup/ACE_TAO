@@ -51,7 +51,6 @@ namespace TAO
                             PortableServer::Servant         servant,
                             TP_Servant_State*               servant_state);
 
-      /// Virtual Destructor.
       ~TP_Collocated_Synch_With_Server_Request() override;
       TP_Collocated_Synch_With_Server_Request (TP_Collocated_Synch_With_Server_Request const &) = delete;
       TP_Collocated_Synch_With_Server_Request &operator= (TP_Collocated_Synch_With_Server_Request const &) = delete;

@@ -55,7 +55,6 @@ public:
     size_t const block_size);
   /// The copy constructor.  Makes a deep copy of the passed in PSB.
   Persistent_Storage_Block(Persistent_Storage_Block const& psb);
-  /// The destructor.
   ~Persistent_Storage_Block();
 
   /// Set our block to not have any data at all - a no-op.  This can be

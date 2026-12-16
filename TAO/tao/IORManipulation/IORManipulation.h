@@ -72,7 +72,6 @@ public:
   CORBA::ULong get_profile_count (CORBA::Object_ptr group) override;
 
 protected:
-  /// Destructor
   ~TAO_IOR_Manipulation_impl () override = default;
 };
 

@@ -139,7 +139,6 @@ public:
   TAO_EC_Dispatch_Command (ACE_Data_Block*,
                            ACE_Allocator *mb_allocator = nullptr);
 
-  /// Destructor
   ~TAO_EC_Dispatch_Command () override;
   TAO_EC_Dispatch_Command (TAO_EC_Dispatch_Command const&) = delete;
   TAO_EC_Dispatch_Command (TAO_EC_Dispatch_Command&&) = delete;
@@ -172,7 +171,6 @@ public:
                        ACE_Data_Block* data_block,
                        ACE_Allocator *mb_allocator);
 
-  /// Destructor
   virtual ~TAO_EC_Push_Command () override;
   TAO_EC_Push_Command (TAO_EC_Push_Command const&) = delete;
   TAO_EC_Push_Command (TAO_EC_Push_Command&&) = delete;

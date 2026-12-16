@@ -32,7 +32,6 @@ public:
   /// Default constructor
   Object_A_Server ();
 
-  /// Destructor
   ~Object_A_Server ();
   Object_A_Server (Object_A_Server const &) = delete;
   Object_A_Server (Object_A_Server &&) = delete;

@@ -39,7 +39,6 @@ public:
   /// Constructor
   ACE_Timer_Wheel_Iterator_T (Wheel &);
 
-  /// Destructor
   ~ACE_Timer_Wheel_Iterator_T () override;
 
   /// Positions the iterator at the earliest node in the Timer Queue
@@ -106,7 +105,6 @@ public:
                      FreeList* freelist = nullptr,
                      TIME_POLICY const & time_policy = TIME_POLICY());
 
-  /// Destructor
   ~ACE_Timer_Wheel_T () override;
   ACE_Timer_Wheel_T (ACE_Timer_Wheel_T const &) = delete;
   ACE_Timer_Wheel_T (ACE_Timer_Wheel_T &&) = delete;

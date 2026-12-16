@@ -75,7 +75,6 @@ namespace TAO
       TP_Task &operator= (TP_Task &&) = delete;
       TP_Task();
 
-      /// Virtual Destructor.
       ~TP_Task() override;
 
       /// Put a request object on to the request queue.

@@ -46,7 +46,6 @@ public:
   TAO_PG_GenericFactory (TAO_PG_ObjectGroupManager & object_group_map,
                          TAO_PG_PropertyManager & property_manager);
 
-  /// Destructor.
   ~TAO_PG_GenericFactory () override;
   TAO_PG_GenericFactory (TAO_PG_GenericFactory const &) = delete;
   TAO_PG_GenericFactory (TAO_PG_GenericFactory &&) = delete;

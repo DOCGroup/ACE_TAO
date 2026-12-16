@@ -23,7 +23,6 @@ public:
   /// Constructor.
   Notifier_Server ();
 
-  /// Destructor.
   ~Notifier_Server ();
   Notifier_Server (Notifier_Server const &) = delete;
   Notifier_Server &operator= (Notifier_Server const &) = delete;

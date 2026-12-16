@@ -18,7 +18,6 @@ public:
   /// Constructor.
   Supplier () = default;
 
-  /// Destructor.
   ~Supplier () override = default;
   Supplier (Supplier const &) = delete;
   Supplier &operator= (Supplier const &) = delete;

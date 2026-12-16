@@ -45,7 +45,6 @@ public:
   TAO_SCIOP_Connector &operator= (TAO_SCIOP_Connector &&) = delete;
   TAO_SCIOP_Connector ();
 
-  /// Destructor.
   ~TAO_SCIOP_Connector () override;
 
   /// @name TAO_Connector methods

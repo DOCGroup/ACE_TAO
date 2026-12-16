@@ -29,7 +29,6 @@ class TAO_RT_NOTIFY_TEST_Export TAO_Notify_Tests_RT_POA_Command : public TAO_Not
 public:
   TAO_Notify_Tests_RT_POA_Command ();
 
-  /// Destructor
   ~TAO_Notify_Tests_RT_POA_Command () override;
   TAO_Notify_Tests_RT_POA_Command (TAO_Notify_Tests_RT_POA_Command const&) = delete;
   TAO_Notify_Tests_RT_POA_Command (TAO_Notify_Tests_RT_POA_Command&&) = delete;

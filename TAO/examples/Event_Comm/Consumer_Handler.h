@@ -29,7 +29,6 @@ public:
   /// Constructor.
   Consumer_Handler ();
 
-  /// Destructor.
  virtual ~Consumer_Handler () = default;
   Consumer_Handler (Consumer_Handler const &) = delete;
   Consumer_Handler &operator= (Consumer_Handler const &) = delete;

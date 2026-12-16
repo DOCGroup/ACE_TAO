@@ -894,7 +894,6 @@ class ACE_Export ACE_Null_Token : public ACE_Token_Proxy
 public:
   ACE_Null_Token () = default;
 
-  /// Destructor.
   ~ACE_Null_Token () override = default;
 
   /// Acquire.
@@ -961,7 +960,6 @@ public:
                    int ignore_deadlock = 0,
                    int debug = 0);
 
-  /// Destructor
   ~ACE_Local_Mutex () override;
 
   /// Dump the state of the class.
@@ -1013,7 +1011,6 @@ public:
                    int ignore_deadlock = 0,
                    int debug = 0);
 
-  /// Destructor
   ~ACE_Local_RLock () override;
 
   /// Dump the state of the class.
@@ -1068,7 +1065,6 @@ public:
                    int ignore_deadlock = 0,
                    int debug = 0);
 
-  /// Destructor
   ~ACE_Local_WLock () override;
 
   /// Dump the state of the class.

@@ -30,7 +30,6 @@ public:
     /// Constructor
     Descriptor (PortableServer::POA_ptr poa);
 
-    /// Destructor
     ~Descriptor () override;
     Descriptor (Descriptor const &) = delete;
     Descriptor (Descriptor &&) = delete;
@@ -71,7 +70,6 @@ public:
     /// registers it with the POA as the Default Servant
     System (PortableServer::POA_ptr poa);
 
-    ///Destructor
     ~System () override;
     System (System const &) = delete;
     System (System &&) = delete;

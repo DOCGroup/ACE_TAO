@@ -23,7 +23,6 @@ public:
                 ACE_UINT32 msec,
                 ACE_UINT32 iterations);
 
-  /// Destructor
   ~UDP_Client_i () override;
   UDP_Client_i (UDP_Client_i const &) = delete;
   UDP_Client_i (UDP_Client_i &&) = delete;

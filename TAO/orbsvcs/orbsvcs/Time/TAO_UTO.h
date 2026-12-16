@@ -42,7 +42,6 @@ public:
            TimeBase::InaccuracyT inaccuracy,
            TimeBase::TdfT tdf);
 
-  /// Destructor.
   ~TAO_UTO () override;
 
   /// For the readonly attribute @c time.

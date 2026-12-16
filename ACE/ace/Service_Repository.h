@@ -225,7 +225,6 @@ public:
   ACE_Service_Repository_Iterator (ACE_Service_Repository &sr,
                                    bool ignored_suspended = true);
 
-  /// Destructor.
   ~ACE_Service_Repository_Iterator ();
   ACE_Service_Repository_Iterator &operator= (ACE_Service_Repository_Iterator const &) = delete;
   ACE_Service_Repository_Iterator (ACE_Service_Repository_Iterator &&) = delete;

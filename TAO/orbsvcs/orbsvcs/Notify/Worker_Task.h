@@ -57,7 +57,6 @@ public:
   virtual TAO_Notify_Timer* timer () = 0;
 
 protected:
-  /// Destructor
   ~TAO_Notify_Worker_Task () override;
 };
 

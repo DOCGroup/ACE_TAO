@@ -33,7 +33,6 @@ public:
   /// Constructor
   TAO_Notify_AnyEvent_No_Copy (CORBA::Any const &event);
 
-  /// Destructor
   ~TAO_Notify_AnyEvent_No_Copy () override;
   TAO_Notify_AnyEvent_No_Copy (TAO_Notify_AnyEvent_No_Copy const &) = delete;
   TAO_Notify_AnyEvent_No_Copy (TAO_Notify_AnyEvent_No_Copy &&) = delete;
@@ -95,7 +94,6 @@ public:
   /// Constructor
   TAO_Notify_AnyEvent (CORBA::Any const &event);
 
-  /// Destructor
   ~TAO_Notify_AnyEvent () override;
   TAO_Notify_AnyEvent (TAO_Notify_AnyEvent const &) = delete;
   TAO_Notify_AnyEvent (TAO_Notify_AnyEvent &&) = delete;

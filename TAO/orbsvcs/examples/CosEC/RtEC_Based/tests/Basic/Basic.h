@@ -24,7 +24,6 @@ public:
   /// Constructor.
   Basic ();
 
-  /// Destructor.
   ~Basic ();
   Basic (Basic const &) = delete;
   Basic (Basic &&) = delete;

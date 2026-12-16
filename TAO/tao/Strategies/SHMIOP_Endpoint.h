@@ -63,7 +63,6 @@ public:
                        CORBA::UShort port,
                        CORBA::Short priority);
 
-  /// Destructor.
   ~TAO_SHMIOP_Endpoint () override;
 
   // See Endpoint.h for the base interface.

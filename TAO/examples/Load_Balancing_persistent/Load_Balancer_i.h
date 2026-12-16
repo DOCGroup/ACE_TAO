@@ -40,7 +40,6 @@ public:
   Object_Group_Factory_i (CORBA::ORB_ptr orb,
                           PortableServer::POA_ptr poa);
 
-  /// Destructor.
   ~Object_Group_Factory_i () override;
   Object_Group_Factory_i (Object_Group_Factory_i const &) = delete;
   Object_Group_Factory_i (Object_Group_Factory_i &&) = delete;
@@ -170,7 +169,6 @@ public:
   Object_Group_i (char const * id,
                   PortableServer::POA_ptr poa);
 
-  /// Destructor.
   ~Object_Group_i () override;
   Object_Group_i (Object_Group_i const &) = delete;
   Object_Group_i (Object_Group_i &&) = delete;

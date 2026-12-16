@@ -37,7 +37,6 @@ public:
   /// Constructor.
   Server_Request_Interceptor ();
 
-  /// Destructor.
   ~Server_Request_Interceptor ();
   Server_Request_Interceptor (Server_Request_Interceptor const &) = delete;
   Server_Request_Interceptor (Server_Request_Interceptor &&) = delete;

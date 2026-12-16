@@ -75,7 +75,6 @@ public:
   //@}
 
 protected:
-  /// Destructor.
   ~Server_Request_Interceptor () override;
 };
 

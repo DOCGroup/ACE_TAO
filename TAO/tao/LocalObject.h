@@ -43,7 +43,6 @@ namespace CORBA
     LocalObject &operator= (LocalObject &&) = delete;
     LocalObject (LocalObject const &) = delete;
     LocalObject & operator = (LocalObject const &)  = delete;
-    /// Destructor
     ~LocalObject () override;
 
     /// Increment the ref count

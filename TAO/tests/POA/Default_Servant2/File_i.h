@@ -30,7 +30,6 @@ public:
     /// Constructor
     Descriptor (PortableServer::POA_ptr poa);
 
-    /// Destructor
     ~Descriptor ();
     Descriptor (Descriptor const &) = delete;
     Descriptor &operator= (Descriptor const &) = delete;
@@ -72,7 +71,6 @@ public:
     System (CORBA::ORB_ptr orb,
             PortableServer::POA_ptr poa);
 
-    ///Destructor
     ~System ();
     System (System const &) = delete;
     System &operator= (System const &) = delete;

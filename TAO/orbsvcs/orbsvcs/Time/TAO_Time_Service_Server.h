@@ -35,7 +35,6 @@ public:
   /// Constructor.
   TAO_Time_Service_Server ();
 
-  /// Destructor.
   ~TAO_Time_Service_Server () override;
 
   /// This operation returns the current system time and an estimate of

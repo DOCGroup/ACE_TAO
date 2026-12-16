@@ -15,7 +15,6 @@ public:
   /// Constructor.
   INS_i ();
 
-  /// Destructor.
   ~INS_i () override;
   INS_i (INS_i const &) = delete;
   INS_i &operator= (INS_i const &) = delete;

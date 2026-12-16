@@ -30,7 +30,6 @@
 class ShutdownCallback
 {
 public:
-  /// Destructor.
   virtual ~ShutdownCallback ();
 
   /// This method is to be called to shutdown the application.
@@ -48,7 +47,6 @@ public:
   /// Constructor.
   Consumer_i ();
 
-  /// Destructor.
   ~Consumer_i () override;
   Consumer_i (Consumer_i const &) = delete;
   Consumer_i &operator= (Consumer_i const &) = delete;

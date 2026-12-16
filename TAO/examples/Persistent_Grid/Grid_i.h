@@ -26,7 +26,6 @@ public:
   /// Constructor.
   Grid_Factory_i ();
 
-  /// Destructor.
   ~Grid_Factory_i ();
   Grid_Factory_i (Grid_Factory_i const&) = delete;
   Grid_Factory_i (Grid_Factory_i&&) = delete;
@@ -78,7 +77,6 @@ public:
   /// Constructor.
   Grid_i (CORBA::Short, CORBA::Short, pool_t *);
 
-  /// Destructor
   ~Grid_i () override;
   Grid_i (Grid_i const&) = delete;
   Grid_i (Grid_i&&) = delete;

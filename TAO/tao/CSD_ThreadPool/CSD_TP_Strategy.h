@@ -55,7 +55,6 @@ namespace TAO
       explicit TP_Strategy(Thread_Counter num_threads = 1,
                            bool serialize_servants = true);
 
-      /// Virtual Destructor.
       ~TP_Strategy() override;
 
       /// Set the number of threads in the pool (must be > 0).

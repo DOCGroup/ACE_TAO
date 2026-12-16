@@ -18,7 +18,6 @@ class Control
   /// Stopwatch constructor
   Control (Widget &parent);
 
-  /// Destructor
   virtual ~Control ();
   Control (Control const &) = delete;
   Control &operator= (Control const &) = delete;

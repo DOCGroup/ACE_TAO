@@ -29,7 +29,6 @@ public:
           PortableInterceptor::SlotId id,
           CORBA::ORB_ptr orb);
 
-  /// Destructor.
   ~test_i () override;
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;

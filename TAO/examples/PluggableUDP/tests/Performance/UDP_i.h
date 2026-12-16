@@ -22,7 +22,6 @@ public:
   /// Constructor
   UDP_i ();
 
-  /// Destructor
   ~UDP_i () override;
   UDP_i (UDP_i const &) = delete;
   UDP_i &operator= (UDP_i const &) = delete;

@@ -87,7 +87,6 @@ public:
   /// Constructor.
   TAO_DTP_Config ();
 
-  /// Destructor.
   ~TAO_DTP_Config () override;
 
   /// Read a definition parameter set from the supplied args.

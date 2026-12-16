@@ -20,7 +20,6 @@ class Gadget_Impl : public Gadget
 public:
   Gadget_Impl ();
 
-  /// Destructor.
   ~Gadget_Impl () override;
   Gadget_Impl (Gadget_Impl const &) = delete;
   Gadget_Impl (Gadget_Impl &&) = delete;

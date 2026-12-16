@@ -51,7 +51,6 @@ public:
   ACE_Task (ACE_Thread_Manager *thr_mgr = nullptr,
             ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY> *mq = nullptr);
 
-  /// Destructor.
   ~ACE_Task () override;
   ACE_Task (ACE_Task &&) = delete;
   ACE_Task &operator= (ACE_Task &&) = delete;

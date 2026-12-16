@@ -59,7 +59,6 @@ protected:
   ACE_CString event_type_;
 
   // = Methods
-  /// Destructor
   ~TAO_Notify_Lanes_Consumer () override;
 
   // = ServantBase operations

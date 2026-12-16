@@ -32,7 +32,6 @@ class Notifier_i : public POA_Notifier
 public:
   Notifier_i () = default;
 
-  /// Destructor.
   ~Notifier_i () override = default;
   Notifier_i (Notifier_i const &) = delete;
   Notifier_i &operator= (Notifier_i const &) = delete;

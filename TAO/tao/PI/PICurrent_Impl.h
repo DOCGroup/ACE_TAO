@@ -50,7 +50,6 @@ namespace TAO
     PICurrent_Impl (TAO_ORB_Core *orb_core= nullptr,
                     size_t tss_slot= 0,
                     PICurrent_Impl *pop= nullptr);
-    /// Destructor.
     ~PICurrent_Impl ();
 
     /// Retrieve information stored in the slot table at the given

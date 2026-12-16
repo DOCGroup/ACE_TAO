@@ -24,7 +24,6 @@ public:
   /// Constructor
   Persistent_Client_i ();
 
-  /// Destructor
   virtual ~Persistent_Client_i ();
   Persistent_Client_i (Persistent_Client_i const&) = delete;
   Persistent_Client_i (Persistent_Client_i&&) = delete;

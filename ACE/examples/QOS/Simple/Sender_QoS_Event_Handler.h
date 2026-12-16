@@ -24,7 +24,6 @@ public:
   Sender_QoS_Event_Handler (const ACE_SOCK_Dgram_Mcast_QoS &dgram_mcast_qos,
                             ACE_QoS_Session *qos_session);
 
-  /// Destructor.
   ~Sender_QoS_Event_Handler () override;
   Sender_QoS_Event_Handler (Sender_QoS_Event_Handler const &) = delete;
   Sender_QoS_Event_Handler (Sender_QoS_Event_Handler &&) = delete;

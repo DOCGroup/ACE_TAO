@@ -38,7 +38,6 @@ public:
   ///constructor.
   Client_i ();
 
-  /// destructor.
   ~Client_i () override;
   Client_i (Client_i const &) = delete;
   Client_i (Client_i &&) = delete;

@@ -36,7 +36,6 @@ public:
   void shutdown () override;
 
 protected:
-  /// Destructor.
   ~test_i () override;
 
 private:

@@ -224,7 +224,6 @@ public:
   Persistent_Test_Begin (CORBA::ORB_ptr orb,
                          FILE * ior_output_file);
 
-  /// Destructor.
   ~Persistent_Test_Begin () override;
 
   /// Execute the persistent test (part 1) code.
@@ -258,7 +257,6 @@ public:
   Persistent_Test_End (CORBA::ORB_ptr orb,
                        ACE_TCHAR const * ior);
 
-  /// Destructor.
   ~Persistent_Test_End () override;
 
   /// Execute the persistent test (part 2).
@@ -291,7 +289,6 @@ public:
   /// Constructor.
   CosNaming_Client ();
 
-  /// Destructor.
   ~CosNaming_Client ();
   CosNaming_Client (CosNaming_Client const &) = delete;
   CosNaming_Client (CosNaming_Client &&) = delete;

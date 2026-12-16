@@ -29,7 +29,6 @@ public:
   /// Constructor.
   Server ();
 
-  /// Destructor.
   ~Server ();
   Server (Server const&) = delete;
   Server (Server&&) = delete;
@@ -94,7 +93,6 @@ public:
   /// Constructor.
   Client ();
 
-  /// Destructor.
   ~Client ();
   Client (Client const&) = delete;
   Client (Client&&) = delete;

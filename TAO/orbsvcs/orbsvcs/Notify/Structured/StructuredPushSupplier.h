@@ -31,7 +31,6 @@ public:
   /// Constructor
   TAO_Notify_StructuredPushSupplier (TAO_Notify_ProxyConsumer* proxy);
 
-  /// Destructor
   ~TAO_Notify_StructuredPushSupplier () override;
   TAO_Notify_StructuredPushSupplier (TAO_Notify_StructuredPushSupplier const &) = delete;
   TAO_Notify_StructuredPushSupplier (TAO_Notify_StructuredPushSupplier &&) = delete;

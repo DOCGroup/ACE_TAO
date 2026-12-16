@@ -52,7 +52,6 @@ protected:
   /// Send one event.
   virtual void send_event (CosNotification::StructuredEvent const& event);
 
-  /// Destructor
   ~TAO_Notify_Lanes_Supplier () override;
 
   // = NotifySubscribe

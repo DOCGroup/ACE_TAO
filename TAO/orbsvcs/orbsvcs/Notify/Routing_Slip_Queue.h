@@ -50,7 +50,6 @@ namespace TAO_Notify
      */
     Routing_Slip_Queue (size_t allowed = 1);
 
-    /// Destructor.
     ~Routing_Slip_Queue ();
     Routing_Slip_Queue (Routing_Slip_Queue &&) = delete;
     Routing_Slip_Queue &operator= (Routing_Slip_Queue &&) = delete;

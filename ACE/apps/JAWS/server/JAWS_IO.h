@@ -81,7 +81,6 @@ protected:
 class JAWS_IO_Handler
 {
 public:
-  /// Destructor.
   virtual ~JAWS_IO_Handler ();
 
   /// This method is called by the IO class when new client data shows

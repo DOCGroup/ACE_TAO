@@ -80,7 +80,6 @@ public:
                           char const *constraint_grammar,
                           TAO_Notify_Object::ID const& id);
 
-  /// Destructor
   ~TAO_Notify_ETCL_Filter () override;
   TAO_Notify_ETCL_Filter (TAO_Notify_ETCL_Filter const &) = delete;
   TAO_Notify_ETCL_Filter (TAO_Notify_ETCL_Filter &&) = delete;

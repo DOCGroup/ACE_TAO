@@ -23,7 +23,6 @@ public:
   /// Constructor.
   TAO_CosEventChannelFactory_i ();
 
-  /// Destructor.
   ~TAO_CosEventChannelFactory_i () override = default;
   TAO_CosEventChannelFactory_i (TAO_CosEventChannelFactory_i const &) = delete;
   TAO_CosEventChannelFactory_i (TAO_CosEventChannelFactory_i &&) = delete;

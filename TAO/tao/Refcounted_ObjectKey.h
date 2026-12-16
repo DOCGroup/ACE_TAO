@@ -46,7 +46,6 @@ namespace TAO
   protected:
     friend class ObjectKey_Table;
 
-    /// Protected destructor
     ~Refcounted_ObjectKey ();
 
     /// Methods for incrementing refcount.

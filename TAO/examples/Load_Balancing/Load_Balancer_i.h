@@ -32,7 +32,6 @@ public:
   /// Constructor.
   Object_Group_Factory_i ();
 
-  /// Destructor.
   ~Object_Group_Factory_i () override;
   Object_Group_Factory_i (Object_Group_Factory_i const &) = delete;
   Object_Group_Factory_i (Object_Group_Factory_i &&) = delete;
@@ -141,7 +140,6 @@ public:
   Object_Group_i (char const * id,
                   Object_Group_Factory_i * my_factory);
 
-  /// Destructor.
   ~Object_Group_i () override;
   Object_Group_i (Object_Group_i const &) = delete;
   Object_Group_i (Object_Group_i &&) = delete;
@@ -239,7 +237,6 @@ public:
   Random_Object_Group (char const *id,
                        Object_Group_Factory_i *my_factory);
 
-  /// Destructor.
   ~Random_Object_Group () override;
   Random_Object_Group (Random_Object_Group const &) = delete;
   Random_Object_Group (Random_Object_Group &&) = delete;
@@ -272,7 +269,6 @@ public:
   RR_Object_Group (char const *id,
                    Object_Group_Factory_i *my_factory);
 
-  /// Destructor.
   ~RR_Object_Group () override;
   RR_Object_Group (RR_Object_Group const &) = delete;
   RR_Object_Group (RR_Object_Group &&) = delete;

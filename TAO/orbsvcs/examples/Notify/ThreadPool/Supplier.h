@@ -54,7 +54,6 @@ protected:
   /// Send one event.
   virtual void send_event (CosNotification::StructuredEvent const& event);
 
-  /// Destructor
   ~TAO_Notify_ThreadPool_Supplier () override;
 
   // = NotifySubscribe

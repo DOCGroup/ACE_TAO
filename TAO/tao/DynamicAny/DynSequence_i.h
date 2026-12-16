@@ -42,7 +42,6 @@ public:
   /// Constructor.
   explicit TAO_DynSequence_i (CORBA::Boolean allow_truncation=true);
 
-  /// Destructor.
   ~TAO_DynSequence_i () override = default;
 
   /// Initialize using just a TypeCode.

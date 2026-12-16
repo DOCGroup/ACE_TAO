@@ -26,7 +26,6 @@ public:
   /// Default constructor.
   Load_Balancing_Service ();
 
-  /// Destructor.
   ~Load_Balancing_Service ();
   Load_Balancing_Service (Load_Balancing_Service const &) = delete;
   Load_Balancing_Service (Load_Balancing_Service &&) = delete;

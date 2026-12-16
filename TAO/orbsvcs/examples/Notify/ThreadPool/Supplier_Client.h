@@ -24,7 +24,6 @@ public:
   /// Constructor
   TAO_Notify_ThreadPool_Supplier_Client (TAO_Notify_ORB_Objects& orb_objects);
 
-  /// Destructor
   ~TAO_Notify_ThreadPool_Supplier_Client () override;
   TAO_Notify_ThreadPool_Supplier_Client (TAO_Notify_ThreadPool_Supplier_Client const&) = delete;
   TAO_Notify_ThreadPool_Supplier_Client (TAO_Notify_ThreadPool_Supplier_Client&&) = delete;

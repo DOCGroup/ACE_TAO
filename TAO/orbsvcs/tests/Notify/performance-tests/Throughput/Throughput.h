@@ -97,7 +97,6 @@ public:
   /// Constructor.
   Throughput_StructuredPushSupplier (Notify_Throughput * test_client);
 
-  /// Destructor.
   ~Throughput_StructuredPushSupplier () override;
   Throughput_StructuredPushSupplier (Throughput_StructuredPushSupplier const&) = delete;
   Throughput_StructuredPushSupplier (Throughput_StructuredPushSupplier&&) = delete;

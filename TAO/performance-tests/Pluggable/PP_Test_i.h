@@ -23,7 +23,6 @@ public:
   /// Constructor
   PP_Test_i (CORBA::ORB_ptr orb);
 
-  /// Destructor
   ~PP_Test_i ();
   PP_Test_i (PP_Test_i const &) = delete;
   PP_Test_i (PP_Test_i &&) = delete;
@@ -57,7 +56,6 @@ public:
   /// Constructor.
   Pluggable_Test_Factory_i (CORBA::ORB_ptr orb);
 
-  /// Destructor.
   ~Pluggable_Test_Factory_i ();
   Pluggable_Test_Factory_i (Pluggable_Test_Factory_i const &) = delete;
   Pluggable_Test_Factory_i (Pluggable_Test_Factory_i &&) = delete;

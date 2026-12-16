@@ -44,7 +44,6 @@ public:
                              CORBA::ULong source_value,
                              CORBA::ULong type_value);
 
-  /// Destructor
   virtual ~TAO_EC_Masked_Type_Filter () override;
 
   // = The TAO_EC_Filter methods, please check the documentation in

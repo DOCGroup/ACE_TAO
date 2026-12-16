@@ -109,7 +109,6 @@ public:
   /// Constructor
   Distributer ();
 
-  /// Destructor.
   ~Distributer ();
   Distributer (Distributer const &) = delete;
   Distributer &operator= (Distributer const &) = delete;

@@ -210,7 +210,6 @@ protected:
   ACE_Throughput_Stats throughput_;
 
   // = Methods
-  /// Destructor
   ~RedGreen_Test_StructuredPushConsumer () override;
 
   // = NotifyPublish method
@@ -279,7 +278,6 @@ protected:
   ACE_Throughput_Stats throughput_;
 
   // = Protected Methods
-  /// Destructor
   ~RedGreen_Test_StructuredPushSupplier () override;
 
   // = NotifyRedGreen_Test

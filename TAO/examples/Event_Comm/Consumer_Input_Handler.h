@@ -31,7 +31,6 @@ public:
   /// Constructor.
   Consumer_Input_Handler();
 
-  /// Destructor.
   ~Consumer_Input_Handler () override = default;
   Consumer_Input_Handler (Consumer_Input_Handler const &) = delete;
   Consumer_Input_Handler &operator= (Consumer_Input_Handler const &) = delete;

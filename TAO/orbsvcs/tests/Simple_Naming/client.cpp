@@ -25,7 +25,6 @@ public:
   /// Constructor.
   My_Test_Object (CORBA::Short id = 0);
 
-  /// Destructor.
   ~My_Test_Object ();
   My_Test_Object (My_Test_Object const &) = delete;
   My_Test_Object &operator= (My_Test_Object const &) = delete;

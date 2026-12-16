@@ -41,7 +41,6 @@ public:
   /// Constructor.
   explicit TAO_DynUnion_i (CORBA::Boolean allow_truncation=true);
 
-  /// Destructor.
   ~TAO_DynUnion_i () override = default;
 
   /// Constructor taking an Any argument.

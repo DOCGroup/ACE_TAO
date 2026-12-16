@@ -44,7 +44,6 @@ namespace TAO
       TP_Servant_State_Map &operator= (TP_Servant_State_Map &&) = delete;
       TP_Servant_State_Map() = default;
 
-      /// Destructor.
       ~TP_Servant_State_Map();
 
       /// Accessor for the servant busy flag.

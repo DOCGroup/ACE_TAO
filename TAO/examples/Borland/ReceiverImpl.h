@@ -7,7 +7,6 @@ public:
   /// Constructor.
   TReceiverImplementation (;
 
-  /// Destructor.
   ~TReceiverImplementation () override;
   TReceiverImplementation (TReceiverImplementation const&) = delete;
   TReceiverImplementation (TReceiverImplementation&&) = delete;

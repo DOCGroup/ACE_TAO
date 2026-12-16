@@ -35,7 +35,6 @@ public:
   /// Default constructor
   CC_Test (CC_naming_service *ns);
 
-  /// Destructor
   virtual ~CC_Test ();
   CC_Test (CC_Test const &) = delete;
   CC_Test (CC_Test &&) = delete;
@@ -78,7 +77,6 @@ public:
   Test_Single_Lock_With_Mode (CC_naming_service *naming_service,
                               CosConcurrencyControl::lock_mode mode);
 
-  /// Destructor
   ~Test_Single_Lock_With_Mode () override;
   Test_Single_Lock_With_Mode (Test_Single_Lock_With_Mode const &) = delete;
   Test_Single_Lock_With_Mode (Test_Single_Lock_With_Mode &&) = delete;
@@ -110,7 +108,6 @@ public:
   Test_Setup_LockSet (CC_naming_service *naming_service_,
                       char *name);
 
-  /// Destructor
   ~Test_Setup_LockSet () override;
   Test_Setup_LockSet (Test_Setup_LockSet const &) = delete;
   Test_Setup_LockSet (Test_Setup_LockSet &&) = delete;
@@ -142,7 +139,6 @@ public:
   Test_Use_Already_Created_LockSet (CC_naming_service *naming_service_,
                                    char *name);
 
-  /// Destructor
   ~Test_Use_Already_Created_LockSet () override;
   Test_Use_Already_Created_LockSet (Test_Use_Already_Created_LockSet const &) = delete;
   Test_Use_Already_Created_LockSet (Test_Use_Already_Created_LockSet &&) = delete;
@@ -174,7 +170,6 @@ public:
   Test_Unlock_Already_Created_LockSet (CC_naming_service *naming_service_,
                                        char *name);
 
-  /// Destructor
   ~Test_Unlock_Already_Created_LockSet () override;
   Test_Unlock_Already_Created_LockSet (Test_Unlock_Already_Created_LockSet const &) = delete;
   Test_Unlock_Already_Created_LockSet (Test_Unlock_Already_Created_LockSet &&) = delete;
@@ -203,7 +198,6 @@ public:
   Test_Release_Not_Held_Lock (CC_naming_service *naming_service_,
                                 CosConcurrencyControl::lock_mode mode_);
 
-  /// Destructor
   ~Test_Release_Not_Held_Lock () override;
   Test_Release_Not_Held_Lock (Test_Release_Not_Held_Lock const &) = delete;
   Test_Release_Not_Held_Lock (Test_Release_Not_Held_Lock &&) = delete;

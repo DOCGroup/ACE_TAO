@@ -34,7 +34,6 @@ public:
                           ACE_Reactor *reactor,
                           FILE *file_ptr);
 
-  /// Destructor.
   ~Supplier_Timer_Handler () = default;
   Supplier_Timer_Handler (Supplier_Timer_Handler const &) = delete;
   Supplier_Timer_Handler &operator= (Supplier_Timer_Handler const &) = delete;

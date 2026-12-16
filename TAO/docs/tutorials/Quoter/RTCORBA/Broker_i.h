@@ -36,7 +36,6 @@ public:
                        Stock::StockDistributor_ptr dist,
                        char const *stock_name);
 
-  /// Destructor
   ~Stock_StockBroker_i () override;
   Stock_StockBroker_i (Stock_StockBroker_i const &) = delete;
   Stock_StockBroker_i (Stock_StockBroker_i &&) = delete;
@@ -111,7 +110,6 @@ public:
    */
   Stock_StockBrokerHome_i (CORBA::ORB_ptr orb);
 
-  /// Destructor
   ~Stock_StockBrokerHome_i () override;
   Stock_StockBrokerHome_i (Stock_StockBrokerHome_i const &) = delete;
   Stock_StockBrokerHome_i (Stock_StockBrokerHome_i &&) = delete;

@@ -26,7 +26,6 @@ class DOVE_Supplier
 public:
   DOVE_Supplier ();
 
-  /// Destructor.
   ~DOVE_Supplier ();
   DOVE_Supplier (DOVE_Supplier const &) = delete;
   DOVE_Supplier (DOVE_Supplier &&) = delete;

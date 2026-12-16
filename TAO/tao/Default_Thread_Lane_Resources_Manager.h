@@ -80,7 +80,6 @@ class TAO_Export TAO_Default_Thread_Lane_Resources_Manager_Factory
   : public TAO_Thread_Lane_Resources_Manager_Factory
 {
 public:
-  /// Destructor.
   ~TAO_Default_Thread_Lane_Resources_Manager_Factory () override;
 
   /// Factory method.

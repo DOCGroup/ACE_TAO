@@ -31,7 +31,6 @@ public:
   /// Constructor
   TAO_Concurrency_Loader ();
 
-  /// Destructor
   ~TAO_Concurrency_Loader () override;
 
   /// Called by the Service Configurator framework to initialize the

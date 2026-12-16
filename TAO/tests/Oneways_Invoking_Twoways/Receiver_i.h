@@ -22,7 +22,6 @@ public:
               Test::Sender_ptr sender,
               CORBA::ULong iter);
 
-  ///Destructor
   ~Receiver_i () override;
   Receiver_i (Receiver_i const &) = delete;
   Receiver_i (Receiver_i &&) = delete;

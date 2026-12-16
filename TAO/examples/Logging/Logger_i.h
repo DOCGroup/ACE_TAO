@@ -24,7 +24,6 @@ public:
   /// constructor
   Logger_i (const char* name);
 
-  /// destructor
   ~Logger_i () override;
   Logger_i (Logger_i const&) = delete;
   Logger_i (Logger_i&&) = delete;
@@ -82,7 +81,6 @@ public:
   /// Constructor.
   Logger_Factory_i ();
 
-  /// Destructor.
   ~Logger_Factory_i () override;
   Logger_Factory_i (Logger_Factory_i const&) = delete;
   Logger_Factory_i (Logger_Factory_i&&) = delete;

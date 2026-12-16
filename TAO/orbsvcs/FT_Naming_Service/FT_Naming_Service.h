@@ -44,7 +44,6 @@ public:
   /// Shut down the TAO_Naming_Service; you must still call fini().
   virtual void shutdown ();
 
-  /// Destructor.
   virtual ~TAO_FT_Naming_Service ();
 
 protected:

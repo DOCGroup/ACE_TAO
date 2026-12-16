@@ -32,7 +32,6 @@ public:
             const unsigned char use_LifeCycle_Service = 0,
             PortableServer::POA_ptr poa_ptr = nullptr);
 
-  /// Destructor
   ~Quoter_i () override;
   Quoter_i (Quoter_i const &) = delete;
   Quoter_i &operator= (Quoter_i const &) = delete;
@@ -82,7 +81,6 @@ public:
   /// Constructor that takes in the number of quoters in the pool.
   Quoter_Factory_i (size_t num, PortableServer::POA_ptr poa_ptr);
 
-  /// Destructor.
   ~Quoter_Factory_i () override;
   Quoter_Factory_i (Quoter_Factory_i const &) = delete;
   Quoter_Factory_i &operator= (Quoter_Factory_i const &) = delete;

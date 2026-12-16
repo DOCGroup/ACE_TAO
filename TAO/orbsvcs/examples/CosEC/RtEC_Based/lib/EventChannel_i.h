@@ -27,7 +27,6 @@ class TAO_RTEC_COSEC_Export TAO_CosEC_EventChannel_i :
 public:
   TAO_CosEC_EventChannel_i ();
 
-  /// Destructor.
   ~TAO_CosEC_EventChannel_i () override = default;
   TAO_CosEC_EventChannel_i (TAO_CosEC_EventChannel_i const &) = delete;
   TAO_CosEC_EventChannel_i (TAO_CosEC_EventChannel_i &&) = delete;

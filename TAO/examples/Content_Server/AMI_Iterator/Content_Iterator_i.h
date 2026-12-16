@@ -26,7 +26,6 @@ public:
   /// Constructor
   Content_Iterator_i (char const *filename, CORBA::ULongLong file_size);
 
-  /// Destructor
   ~Content_Iterator_i () override;
   Content_Iterator_i (Content_Iterator_i const&) = delete;
   Content_Iterator_i (Content_Iterator_i&&) = delete;

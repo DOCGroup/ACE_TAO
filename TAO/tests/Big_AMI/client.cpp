@@ -62,7 +62,6 @@ public:
   /// Constructor.
   Handler () : reply_count_ (0) {};
 
-  /// Destructor.
   ~Handler () override = default;
   Handler (Handler const &) = delete;
   Handler &operator= (Handler const &) = delete;

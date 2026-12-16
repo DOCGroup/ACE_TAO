@@ -42,7 +42,6 @@ public:
   /// Constructor.
   ACE_QoS_Decorator_Base (ACE_Event_Handler *event_handler);
 
-  /// Destructor.
   ~ACE_QoS_Decorator_Base () override;
 
   /// Forwards the request to its event_handler_ component.
@@ -71,7 +70,6 @@ private:
  */
 class ACE_QoS_Export ACE_QoS_Event_Handler : public ACE_Event_Handler
 {
-  /// Destructor.
   ~ACE_QoS_Event_Handler () override;
 
   /// Returns the RAPI file descriptor for receiving QoS events.
@@ -120,7 +118,6 @@ public:
                      ACE_QoS_Session *qos_session,
                      ACE_Reactor *reactor = ACE_Reactor::instance ());
 
-  /// Destructor.
   ~ACE_QoS_Decorator () override;
   ACE_QoS_Decorator (ACE_QoS_Decorator const &) = delete;
   ACE_QoS_Decorator &operator= (ACE_QoS_Decorator const &) = delete;

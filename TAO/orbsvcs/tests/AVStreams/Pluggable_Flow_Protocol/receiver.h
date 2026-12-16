@@ -71,7 +71,6 @@ public:
   /// Constructor
   Receiver ();
 
-  /// Destructor.
   ~Receiver ();
   Receiver (Receiver const &) = delete;
   Receiver &operator= (Receiver const &) = delete;

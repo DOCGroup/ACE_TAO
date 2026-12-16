@@ -47,7 +47,6 @@ public:
                          RtecEventComm::EventType type,
                          RtecEventComm::Time period);
 
-  /// Destructor.
   virtual ~TAO_EC_Timeout_Filter () override;
 
   /// Return the QOS_Info for this Timeout filter.

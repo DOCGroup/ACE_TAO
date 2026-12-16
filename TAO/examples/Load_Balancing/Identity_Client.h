@@ -38,7 +38,6 @@ public:
   /// Default constructor.
   Identity_Client ();
 
-  /// Destructor.
   ~Identity_Client ();
   Identity_Client (Identity_Client const &) = delete;
   Identity_Client (Identity_Client &&) = delete;

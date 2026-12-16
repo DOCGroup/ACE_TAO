@@ -34,7 +34,6 @@ public:
   /// Constructor.
   ACE_Timer_List_Iterator_T (List& lst);
 
-  /// Destructor.
   ~ACE_Timer_List_Iterator_T () override;
 
   /// Positions the iterator at the earliest node in the Timer Queue
@@ -100,7 +99,6 @@ public:
   ACE_Timer_List_T (FUNCTOR* upcall_functor = nullptr, FreeList* freelist = nullptr,
                     TIME_POLICY const & time_policy = TIME_POLICY());
 
-  /// Destructor
   ~ACE_Timer_List_T () override;
   ACE_Timer_List_T (ACE_Timer_List_T &&) = delete;
   ACE_Timer_List_T &operator= (ACE_Timer_List_T &&) = delete;

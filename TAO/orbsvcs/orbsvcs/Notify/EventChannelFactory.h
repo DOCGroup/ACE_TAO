@@ -57,7 +57,6 @@ public:
   /// Init the factory
   void init (PortableServer::POA_ptr poa);
 
-  /// Destructor
   ~TAO_Notify_EventChannelFactory () override;
   TAO_Notify_EventChannelFactory (TAO_Notify_EventChannelFactory const &) = delete;
   TAO_Notify_EventChannelFactory (TAO_Notify_EventChannelFactory &&) = delete;

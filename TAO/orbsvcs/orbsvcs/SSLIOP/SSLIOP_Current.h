@@ -118,7 +118,6 @@ namespace TAO
       /// @}
 
     protected:
-      /// Destructor
       ~Current () override;
 
       /// Set the TSS SSLIOP::Current implementation.

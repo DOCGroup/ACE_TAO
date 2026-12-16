@@ -42,7 +42,6 @@ public:
   /// Constructor.
   explicit TAO_DynEnum_i (CORBA::Boolean allow_truncation=true);
 
-  /// Destructor.
   ~TAO_DynEnum_i () override = default;
 
   /// Initialize using just a TypeCode.

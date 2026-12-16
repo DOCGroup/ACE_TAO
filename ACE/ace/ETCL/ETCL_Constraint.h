@@ -63,7 +63,6 @@ public:
   /// Copy constructor
   ETCL_Literal_Constraint (ETCL_Literal_Constraint const& lit);
 
-  /// Destructor.
   ~ETCL_Literal_Constraint() override;
 
   /// Visitor accept method.

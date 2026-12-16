@@ -42,7 +42,6 @@ public:
   /// Constructor. It assumes ownership of the child.
   TAO_EC_Negation_Filter (TAO_EC_Filter* child);
 
-  /// Destructor
   virtual ~TAO_EC_Negation_Filter () override;
 
 

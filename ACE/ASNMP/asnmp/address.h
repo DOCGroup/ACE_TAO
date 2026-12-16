@@ -334,7 +334,6 @@ public:
   /// default port # to zero
   UdpAddress( IpAddress const &ipaddr);
 
-  /// destructor
   ~UdpAddress() override;
 
   /// syntax type
@@ -395,7 +394,6 @@ public:
   /// construct a MacAddress with a GenAddress
   MacAddress( GenAddress const &genaddr);
 
-  /// destructor
   ~MacAddress() override;
 
   /// syntax type
@@ -612,7 +610,6 @@ public:
   /// construct with a GenAddress
   IpxAddress( GenAddress const &genaddr);
 
-  /// destructor
   ~IpxAddress() override;
 
   /// syntax type
@@ -677,7 +674,6 @@ public:
   /// default socket # is 0
   IpxSockAddress( IpxAddress const &ipxaddr);
 
-  /// destructor
   ~IpxSockAddress() override;
 
   /// syntax type
@@ -736,7 +732,6 @@ public:
   /// constructor with another GenAddress
   GenAddress( GenAddress const &addr);
 
-  /// destructor
   ~GenAddress() override;
 
   /// get the snmp syntax of the contained address

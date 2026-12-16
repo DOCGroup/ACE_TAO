@@ -41,7 +41,6 @@ public:
 
   TAO_Notify_Proxy ();
 
-  /// Destructor
   ~TAO_Notify_Proxy () override;
   TAO_Notify_Proxy (TAO_Notify_Proxy const &) = delete;
   TAO_Notify_Proxy (TAO_Notify_Proxy &&) = delete;

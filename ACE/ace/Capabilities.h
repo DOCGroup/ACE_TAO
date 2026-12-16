@@ -134,7 +134,6 @@ public:
 
   ACE_Capabilities ();
 
-  /// The Destructor
   ~ACE_Capabilities();
   ACE_Capabilities (ACE_Capabilities const &) = delete;
   ACE_Capabilities (ACE_Capabilities &&) = delete;

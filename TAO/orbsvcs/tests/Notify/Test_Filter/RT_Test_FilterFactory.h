@@ -34,7 +34,6 @@ public:
   /// Constructor
   TAO_Notify_Tests_RT_Test_FilterFactory ();
 
-  /// Destructor
   ~TAO_Notify_Tests_RT_Test_FilterFactory () override;
   TAO_Notify_Tests_RT_Test_FilterFactory (TAO_Notify_Tests_RT_Test_FilterFactory const&) = delete;
   TAO_Notify_Tests_RT_Test_FilterFactory (TAO_Notify_Tests_RT_Test_FilterFactory&&) = delete;

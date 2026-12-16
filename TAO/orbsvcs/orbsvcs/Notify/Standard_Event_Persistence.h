@@ -33,7 +33,6 @@ namespace TAO_Notify
   {
   public:
     Standard_Event_Persistence_Factory ();
-    /// Destructor
     ~Standard_Event_Persistence_Factory() override;
     Standard_Event_Persistence_Factory (Standard_Event_Persistence_Factory const &) = delete;
     Standard_Event_Persistence_Factory (Standard_Event_Persistence_Factory &&) = delete;
@@ -98,7 +97,6 @@ namespace TAO_Notify
   {
   public :
     Standard_Event_Persistence ();
-    /// Destructor.
     ~Standard_Event_Persistence () override;
     Standard_Event_Persistence (Standard_Event_Persistence const &) = delete;
     Standard_Event_Persistence (Standard_Event_Persistence &&) = delete;

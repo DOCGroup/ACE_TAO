@@ -119,7 +119,6 @@ public:
                     ACE_Free_List<ACE_Timer_Node_T <TYPE> > *freelist = nullptr,
                     TIME_POLICY const & time_policy = TIME_POLICY());
 
-  /// Destructor.
   ~ACE_Timer_Heap_T () override;
   ACE_Timer_Heap_T (ACE_Timer_Heap_T const &) = delete;
   ACE_Timer_Heap_T (ACE_Timer_Heap_T &&) = delete;

@@ -49,7 +49,6 @@ namespace TAO
       TP_Custom_Request_Operation &operator= (TP_Custom_Request_Operation const &) = delete;
       TP_Custom_Request_Operation (TP_Custom_Request_Operation &&) = delete;
       TP_Custom_Request_Operation &operator= (TP_Custom_Request_Operation &&) = delete;
-      /// Virtual Destructor.
       ~TP_Custom_Request_Operation() override;
 
       /// Invoked by a worker thread to perform the operation.

@@ -42,7 +42,6 @@ public:
   ACE_Timer_Queue_Upcall_Base &operator= (ACE_Timer_Queue_Upcall_Base const &) = delete;
   ACE_Timer_Queue_Upcall_Base &operator= (ACE_Timer_Queue_Upcall_Base &&) = delete;
 
-  /// Destructor
   ~ACE_Timer_Queue_Upcall_Base () override;
 
   /// Accessor to the upcall functor

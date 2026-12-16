@@ -17,7 +17,6 @@ public:
   /// Stopwatch_display constructor
   Stopwatch_display (Widget &parent);
 
-  /// Destructor
   virtual ~Stopwatch_display ();
   Stopwatch_display (Stopwatch_display const &) = delete;
   Stopwatch_display &operator= (Stopwatch_display const &) = delete;

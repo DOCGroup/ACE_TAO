@@ -33,7 +33,6 @@ public:
   /// Default constructor
   MT_Object_Server ();
 
-  /// Destructor
   ~MT_Object_Server ();
   MT_Object_Server (MT_Object_Server const &) = delete;
   MT_Object_Server (MT_Object_Server &&) = delete;

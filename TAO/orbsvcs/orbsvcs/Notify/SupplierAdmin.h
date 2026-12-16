@@ -40,7 +40,6 @@ public:
 
   TAO_Notify_SupplierAdmin ();
 
-  /// Destructor
   ~TAO_Notify_SupplierAdmin () override;
   TAO_Notify_SupplierAdmin (TAO_Notify_SupplierAdmin const &) = delete;
   TAO_Notify_SupplierAdmin (TAO_Notify_SupplierAdmin &&) = delete;

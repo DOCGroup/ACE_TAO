@@ -37,7 +37,6 @@ class Task_Stats
   /// Constructor
   Task_Stats (size_t max_samples);
 
-  /// Destructor
   ~Task_Stats ();
   Task_Stats (Task_Stats const &) = delete;
   Task_Stats (Task_Stats &&) = delete;

@@ -25,7 +25,6 @@ public:
   /// Constructor
   TAO_Notify_Lanes_Supplier_Client (TAO_Notify_ORB_Objects& orb_objects);
 
-  /// Destructor
   ~TAO_Notify_Lanes_Supplier_Client () override;
   TAO_Notify_Lanes_Supplier_Client (TAO_Notify_Lanes_Supplier_Client const&) = delete;
   TAO_Notify_Lanes_Supplier_Client& operator= (TAO_Notify_Lanes_Supplier_Client const&) = delete;

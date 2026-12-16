@@ -33,7 +33,6 @@ public:
   Server &operator= (Server &&) = delete;
   Server ();
 
-  /// Destructor.
   ~Server ();
 
   /// Initialize the Server state - parsing arguments and waiting.

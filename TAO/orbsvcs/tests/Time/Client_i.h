@@ -25,7 +25,6 @@ public:
   /// Constructor.
   Client_i ();
 
-  /// Destructor.
   ~Client_i ();
   Client_i (Client_i const &) = delete;
   Client_i &operator= (Client_i const &) = delete;

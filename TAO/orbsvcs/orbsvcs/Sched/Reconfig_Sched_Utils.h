@@ -413,7 +413,6 @@ public:
   /// Constructor.
   TAO_RSE_Reset_Visitor ();
 
-  /// Destructor.
   ~TAO_RSE_Reset_Visitor () override {}
 
   /// Resets the fields in the entry to pre-DFS traversal states.

@@ -34,7 +34,6 @@ public:
 
   Options ();
 
-  /// destructor
   ~Options ();
   Options (Options const &) = delete;
   Options (Options &&) = delete;

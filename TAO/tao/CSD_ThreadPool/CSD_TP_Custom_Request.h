@@ -38,7 +38,6 @@ namespace TAO
     {
     public:
       TP_Custom_Request () = delete;
-      /// Virtual Destructor.
       ~TP_Custom_Request() override;
       TP_Custom_Request (TP_Custom_Request const &) = delete;
       TP_Custom_Request &operator= (TP_Custom_Request const &) = delete;

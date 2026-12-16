@@ -42,7 +42,6 @@ public:
    */
   StockDistributor_i (RTPortableServer::POA_ptr poa);
 
-  /// Destructor
   ~StockDistributor_i () override;
   StockDistributor_i (StockDistributor_i const &) = delete;
   StockDistributor_i (StockDistributor_i &&) = delete;
@@ -141,7 +140,6 @@ public:
   /// Constructor.
   StockQuoter_i ();
 
-  /// Destructor.
   ~StockQuoter_i () override;
   StockQuoter_i (StockQuoter_i const &) = delete;
   StockQuoter_i (StockQuoter_i &&) = delete;
@@ -175,7 +173,6 @@ public:
    */
   StockDistributorHome_i (CORBA::ORB_ptr orb);
 
-  /// Destructor
   ~StockDistributorHome_i () override;
   StockDistributorHome_i (StockDistributorHome_i const &) = delete;
   StockDistributorHome_i (StockDistributorHome_i &&) = delete;

@@ -28,7 +28,6 @@ class Multiple
   /// Constructor.
   Multiple ();
 
-  /// Destructor.
   virtual ~Multiple ();
   Multiple (Multiple const &) = delete;
   Multiple (Multiple &&) = delete;

@@ -155,7 +155,6 @@ protected:
   CosNotifyChannelAdmin::ProxyID proxy_supplier_id_;
 
   // = Methods
-  /// Destructor
   ~Filter_StructuredPushConsumer () override;
 
   // = NotifyPublish method
@@ -205,7 +204,6 @@ protected:
   CosNotifyChannelAdmin::ProxyID proxy_consumer_id_;
 
   // = Protected Methods
-  /// Destructor
   ~Filter_StructuredPushSupplier () override;
 
   // = NotifySubscribe

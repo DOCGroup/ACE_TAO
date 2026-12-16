@@ -49,7 +49,6 @@ public:
   /// Constructor.
   Timer_Helper ();
 
-  /// Destructor.
   ~Timer_Helper () override;
 
   /// Constructor that sets the clerk.

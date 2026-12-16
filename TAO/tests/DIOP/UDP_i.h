@@ -31,7 +31,6 @@ public:
   /// Constructor
   UDP_i (CORBA::ORB_ptr o);
 
-  /// Destructor
   ~UDP_i () override;
   UDP_i (UDP_i const &) = delete;
   UDP_i (UDP_i &&) = delete;

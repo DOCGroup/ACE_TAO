@@ -32,7 +32,6 @@ public:
     /// = Constructor.
   ACE_Strategy_Scheduler (ACE_Scheduler_Strategy &strategy);
 
-    /// = Virtual destructor.
   ~ACE_Strategy_Scheduler () override;
 
   /// Assigns priorities to the sorted dispatch schedule,
@@ -95,7 +94,6 @@ public:
   /// = Constructor.
   ACE_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
 
-  /// Destructor.
   virtual ~ACE_Scheduler_Strategy ();
 
     /**
@@ -178,7 +176,6 @@ public:
     /// = Constructor.
   ACE_MUF_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
 
-  /// = Virtual destructor.
   ~ACE_MUF_Scheduler_Strategy () override;
 
     /// = Returns an instance of the strategy.
@@ -248,7 +245,6 @@ public:
     /// = Constructor.
   ACE_RMS_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
 
-    /// = Virtual destructor.
   ~ACE_RMS_Scheduler_Strategy () override;
 
     /// Returns an instance of the strategy.
@@ -310,7 +306,6 @@ public:
     /// = Constructor.
   ACE_MLF_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
 
-    /// = Virtual destructor.
   ~ACE_MLF_Scheduler_Strategy () override;
 
     /// = Returns an instance of the strategy.
@@ -369,7 +364,6 @@ public:
     /// = Default constructor.
   ACE_EDF_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
 
-    /// = Virtual destructor.
   ~ACE_EDF_Scheduler_Strategy () override;
 
   ACE_EDF_Scheduler_Strategy (ACE_EDF_Scheduler_Strategy const &) = delete;
@@ -436,7 +430,6 @@ public:
     /// = Constructor.
   ACE_Criticality_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
 
-    /// = Virtual destructor.
   ~ACE_Criticality_Scheduler_Strategy () override;
 
   ACE_Criticality_Scheduler_Strategy (ACE_Criticality_Scheduler_Strategy const &) = delete;

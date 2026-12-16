@@ -47,7 +47,6 @@ namespace TAO
       TP_Request &operator= (TP_Request const &) = delete;
       TP_Request (TP_Request &&) = delete;
       TP_Request &operator= (TP_Request &&) = delete;
-      /// Virtual Destructor.
       ~TP_Request() override;
 
       /// Prepare the request to be placed into the request queue.

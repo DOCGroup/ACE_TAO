@@ -45,7 +45,6 @@ public:
                           int timer_value_usecs,
                           IORS const & server);
 
-  /// Destructor.
   ~TAO_Time_Service_Clerk () override;
 
   /// This operation returns the global time and an estimate of

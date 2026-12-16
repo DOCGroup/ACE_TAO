@@ -51,7 +51,6 @@ public:
     MUTEX *lock = nullptr,
     int delete_lock = 0);
 
-  /// Destructor
   ~ACE_Cached_Connect_Strategy_Ex () override;
 
   /// Explicit purging of connection entries from the connection cache.
@@ -203,7 +202,6 @@ public:
                                        MUTEX *lock = nullptr,
                                        int delete_lock = 0);
 
-  /// Destructor
   ~ACE_Bounded_Cached_Connect_Strategy () override = default;
   ACE_Bounded_Cached_Connect_Strategy (ACE_Bounded_Cached_Connect_Strategy const &) = delete;
   ACE_Bounded_Cached_Connect_Strategy &operator= (ACE_Bounded_Cached_Connect_Strategy const &) = delete;

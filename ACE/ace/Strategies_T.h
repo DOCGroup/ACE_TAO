@@ -294,7 +294,6 @@ public:
                     ACE_Reactor_Mask = ACE_Event_Handler::READ_MASK,
                     int flags = 0);
 
-  /// Destructor.
   ~ACE_Reactive_Strategy () override;
 
   // = Factory method.

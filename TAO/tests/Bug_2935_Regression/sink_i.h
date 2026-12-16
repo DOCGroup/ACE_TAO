@@ -20,7 +20,6 @@ public:
   /// @param an initialized ORB
   Sink_i (CORBA::ORB_ptr orb);
 
-  /// Destructor
   ~Sink_i () override = default;
   Sink_i (Sink_i const &) = delete;
   Sink_i &operator= (Sink_i const &) = delete;

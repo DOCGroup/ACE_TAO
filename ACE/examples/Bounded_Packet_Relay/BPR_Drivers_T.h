@@ -44,7 +44,6 @@ public:
   /// Constructor.
   Bounded_Packet_Relay_Driver ();
 
-  /// Destructor.
   virtual ~Bounded_Packet_Relay_Driver ();
   Bounded_Packet_Relay_Driver (Bounded_Packet_Relay_Driver const &) = delete;
   Bounded_Packet_Relay_Driver (Bounded_Packet_Relay_Driver &&) = delete;

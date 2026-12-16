@@ -61,7 +61,6 @@ public:
 
   bool error_status_;
 protected:
-  /// Destructor.
   ~ServantLocator () override;
 
 private:

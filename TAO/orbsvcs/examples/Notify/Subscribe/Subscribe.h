@@ -145,7 +145,6 @@ protected:
   Subscribe* subscribe_ {};
 
   // = Methods
-  /// Destructor
   ~Subscribe_StructuredPushConsumer () override;
 
   // = NotifyPublish method
@@ -192,7 +191,6 @@ protected:
   CosNotifyChannelAdmin::ProxyID proxy_consumer_id_;
 
   // = Protected Methods
-  /// Destructor
   ~Subscribe_StructuredPushSupplier () override;
 
   // = NotifySubscribe

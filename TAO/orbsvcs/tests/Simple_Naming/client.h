@@ -236,7 +236,6 @@ public:
                          PortableServer::POA_ptr poa,
                          FILE* ior_output_file);
 
-  /// Destructor.
   ~Persistent_Test_Begin () override;
 
   /// Execute the persistent test (part 1) code.
@@ -271,7 +270,6 @@ public:
                        PortableServer::POA_ptr poa,
                        ACE_TCHAR const* ior);
 
-  /// Destructor.
   ~Persistent_Test_End () override;
 
   /// Execute the persistent test (part 2).
@@ -302,7 +300,6 @@ public:
   Persistent_List_Test (CORBA::ORB_ptr orb,
                         PortableServer::POA_ptr poa);
 
-  /// Destructor.
   ~Persistent_List_Test () override;
 
   /// Execute the persistent test (part 3).
@@ -331,7 +328,6 @@ public:
   /// Constructor.
   CosNaming_Client ();
 
-  /// Destructor.
   ~CosNaming_Client ();
   CosNaming_Client (CosNaming_Client const &) = delete;
   CosNaming_Client &operator= (CosNaming_Client const &) = delete;

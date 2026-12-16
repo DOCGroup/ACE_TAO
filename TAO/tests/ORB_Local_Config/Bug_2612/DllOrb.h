@@ -23,7 +23,6 @@ class DllOrb_Export DllOrb
     /// Default constructor.
     DllOrb (int nthreads = 1);
 
-    /// Destructor.
     ~DllOrb () noexcept override;
     DllOrb (DllOrb const &) = delete;
     DllOrb (DllOrb &&) = delete;

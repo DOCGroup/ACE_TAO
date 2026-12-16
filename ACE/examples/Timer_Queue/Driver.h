@@ -74,7 +74,6 @@ template <class TQ, class RECEIVER, class ACTION>
 class Timer_Queue_Test_Driver
 {
 public:
-  /// Default destructor
   virtual ~Timer_Queue_Test_Driver ();
 
   /// Breaks up the input string buffer into pieces and executes

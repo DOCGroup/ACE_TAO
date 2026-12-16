@@ -32,7 +32,6 @@ public:
   /// Default constructor.
   Identity_Server ();
 
-  /// Destructor.
   ~Identity_Server ();
   Identity_Server (Identity_Server const &) = delete;
   Identity_Server (Identity_Server &&) = delete;

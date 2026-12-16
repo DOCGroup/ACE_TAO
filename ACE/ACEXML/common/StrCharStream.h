@@ -26,7 +26,6 @@ class ACEXML_Export ACEXML_StrCharStream : public ACEXML_CharStream
 public:
   ACEXML_StrCharStream ();
 
-  /// Destructor
   ~ACEXML_StrCharStream () override;
   ACEXML_StrCharStream (ACEXML_StrCharStream const&) = delete;
   ACEXML_StrCharStream (ACEXML_StrCharStream&&) = delete;

@@ -76,7 +76,6 @@ public:
                PortableServer::POA_ptr root_poa,
                int id);
 
-  /// Destructor
   ~EC_Observer () override;
   EC_Observer (EC_Observer const &) = delete;
   EC_Observer &operator= (EC_Observer const &) = delete;

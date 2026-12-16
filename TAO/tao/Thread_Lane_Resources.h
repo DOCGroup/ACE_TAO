@@ -49,7 +49,6 @@ public:
       TAO_ORB_Core &orb_core,
       TAO_New_Leader_Generator *new_leader_generator = nullptr);
 
-  /// Destructor.
   ~TAO_Thread_Lane_Resources ();
   TAO_Thread_Lane_Resources (TAO_Thread_Lane_Resources const &) = delete;
   TAO_Thread_Lane_Resources (TAO_Thread_Lane_Resources &&) = delete;

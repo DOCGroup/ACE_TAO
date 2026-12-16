@@ -24,7 +24,6 @@ public:
   /// Constructor.
   MT_Object_i ();
 
-  /// Destructor.
   ~MT_Object_i () override;
   MT_Object_i (MT_Object_i const &) = delete;
   MT_Object_i (MT_Object_i &&) = delete;

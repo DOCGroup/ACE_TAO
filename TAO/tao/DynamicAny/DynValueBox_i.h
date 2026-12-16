@@ -37,7 +37,6 @@ public:
   /// Constructor.
   explicit TAO_DynValueBox_i (CORBA::Boolean allow_truncation=true);
 
-  /// Destructor.
   ~TAO_DynValueBox_i () override = default;
 
   /// Initialize using just a TypeCode.

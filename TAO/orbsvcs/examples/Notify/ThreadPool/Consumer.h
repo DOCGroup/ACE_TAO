@@ -43,7 +43,6 @@ public:
 
 protected:
   // = Methods
-  /// Destructor
   ~TAO_Notify_ThreadPool_Consumer () override;
 
   /// Connect the Consumer to the EventChannel.

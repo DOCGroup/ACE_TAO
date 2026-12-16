@@ -28,7 +28,6 @@ public:
   /// Constructor
   Checkpoint_Client_i ();
 
-  /// Destructor
   virtual ~Checkpoint_Client_i ();
   Checkpoint_Client_i (Checkpoint_Client_i const&) = delete;
   Checkpoint_Client_i (Checkpoint_Client_i&&) = delete;

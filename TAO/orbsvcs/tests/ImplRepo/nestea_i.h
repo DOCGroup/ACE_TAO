@@ -31,7 +31,6 @@ public:
   /// Constructor
   Nestea_i (CORBA::ORB_ptr orb, ACE_TCHAR const *filename = ACE_TEXT("nestea.dat"));
 
-  /// Destructor
   ~Nestea_i () override;
   Nestea_i (Nestea_i const &) = delete;
   Nestea_i &operator= (Nestea_i const &) = delete;

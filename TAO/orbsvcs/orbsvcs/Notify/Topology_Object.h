@@ -104,7 +104,6 @@ namespace TAO_Notify
   public:
     Topology_Object ();
 
-    /// The destructor.
     ~Topology_Object () override;
     Topology_Object (Topology_Object const &) = delete;
     Topology_Object (Topology_Object &&) = delete;

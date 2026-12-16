@@ -171,7 +171,6 @@ public:
   /// Constructor.
   ACE_MEM_IO ();
 
-  /// Destructor.
   ~ACE_MEM_IO ();
 
   using Signal_Strategy = enum

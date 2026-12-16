@@ -102,7 +102,6 @@ public:
   //// Constructor
   Receiver ();
 
-  //// Destructor.
   virtual ~Receiver ();
   Receiver (Receiver const &) = delete;
   Receiver &operator= (Receiver const &) = delete;

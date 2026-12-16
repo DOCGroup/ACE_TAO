@@ -11,7 +11,6 @@ public:
   // constructor - takes a POA and a value parameter
   Tie_i (CORBA::Long value);
 
-  /// Destructor.
   virtual ~Tie_i ();
   Tie_i (Tie_i const &) = delete;
   Tie_i (Tie_i &&) = delete;

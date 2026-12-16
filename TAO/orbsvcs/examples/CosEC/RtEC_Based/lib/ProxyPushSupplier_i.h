@@ -28,7 +28,6 @@ public:
   TAO_CosEC_ProxyPushSupplier_i (RtecEventChannelAdmin::ConsumerQOS const &qos,
                                  RtecEventChannelAdmin::ProxyPushSupplier_ptr pps);
 
-  /// Destructor.
   ~TAO_CosEC_ProxyPushSupplier_i () override = default;
   TAO_CosEC_ProxyPushSupplier_i (TAO_CosEC_ProxyPushSupplier_i const &) = delete;
   TAO_CosEC_ProxyPushSupplier_i (TAO_CosEC_ProxyPushSupplier_i &&) = delete;

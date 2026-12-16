@@ -80,7 +80,6 @@ public:
   Task_Handler (size_t number_of_handles,
                 size_t concurrent_threads);
 
-  /// Destructor.
   ~Task_Handler () override;
   Task_Handler (Task_Handler const &) = delete;
   Task_Handler (Task_Handler &&) = delete;

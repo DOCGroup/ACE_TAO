@@ -41,7 +41,6 @@ public:
   /// Constructor.
   explicit TAO_DynAny_i (CORBA::Boolean allow_truncation=true);
 
-  /// Destructor.
   ~TAO_DynAny_i () override;
 
   /// Initialize using just a TypeCode
