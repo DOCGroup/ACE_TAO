@@ -43,7 +43,10 @@ ACE_MEM_Acceptor::get_local_addr (ACE_MEM_Addr &sap) const
 {
   ACE_INET_Addr temp;
 
-  this->ACE_SOCK_Acceptor::get_local_addr (temp);
+  if (this->ACE_SOCK_Acceptor::get_local_addr (temp) == -1)
+    {
+      return -1;
+    }
   sap.set_port_number (temp.get_port_number ());
   return 0;
 }

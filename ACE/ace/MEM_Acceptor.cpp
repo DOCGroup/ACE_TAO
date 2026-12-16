@@ -120,7 +120,7 @@ ACE_MEM_Acceptor::accept (ACE_MEM_Stream &new_stream,
              && errno == EINTR
              && timeout == nullptr);
 
-      if (remote_sap != nullptr)
+      if (remote_sap != nullptr && new_stream.get_handle () != ACE_INVALID_HANDLE)
         {
           ACE_INET_Addr const temp (&inet_addr, len);
           remote_sap->set_port_number (temp.get_port_number ());

@@ -483,6 +483,15 @@ run_main (int argc, ACE_TCHAR *argv[])
       test_address_constructors ();
       test_same_host ();
 #ifndef ACE_LACKS_ACCEPT
+      ACE_MEM_Acceptor unopened;
+      ACE_MEM_Addr address (1234);
+      ACE_TEST_ASSERT (unopened.get_local_addr (address) == -1);
+      ACE_TEST_ASSERT (address.get_port_number () == 1234);
+
+      ACE_MEM_Stream stream;
+      ACE_TEST_ASSERT (unopened.accept (stream, &address) == -1);
+      ACE_TEST_ASSERT (address.get_port_number () == 1234);
+
       create_reactor ();
       ACE_MEM_Addr server_addr (port);
 
