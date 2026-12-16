@@ -556,7 +556,7 @@ ImR_Activator_i::start_server(char const *name,
         }
       char reason[32];
       ACE_OS::snprintf (reason,32,"pid:%d",static_cast<int> (pid));
-      throw ImplementationRepository::CannotActivate(CORBA::string_dup (reason));
+      throw ImplementationRepository::CannotActivate (reason);
     }
 
   size_t const cmdline_buf_len = std::strlen (cmdline);
@@ -613,7 +613,7 @@ ImR_Activator_i::start_server(char const *name,
       ORBSVCS_ERROR ((LM_ERROR,
                       "(%P|%t) ImR Activator: Cannot start server <%C> using <%C>\n", name, cmdline));
 
-      throw ImplementationRepository::CannotActivate(CORBA::string_dup ("Process Creation Failed"));
+      throw ImplementationRepository::CannotActivate ("Process Creation Failed");
     }
   else
     {
@@ -654,7 +654,7 @@ ImR_Activator_i::start_server(char const *name,
                                       name,
                                       static_cast<int> (pid)));
                     }
-                  throw ImplementationRepository::CannotActivate(CORBA::string_dup ("Invocation of spawn_pid failed"));
+                  throw ImplementationRepository::CannotActivate ("Invocation of spawn_pid failed");
                 }
             }
         }
