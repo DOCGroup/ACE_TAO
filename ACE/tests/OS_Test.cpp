@@ -19,6 +19,7 @@
 #include "ace/OS_NS_sys_stat.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_errno.h"
+#include "ace/OS_QoS.h"
 #include "ace/OS_NS_ctype.h"
 #include "ace/OS_NS_netdb.h"
 
@@ -1682,10 +1683,32 @@ flock_detached_handle_test ()
   return 0;
 }
 
+static bool
+qos_defaults_test ()
+{
+  ACE_Flow_Spec const flow;
+  ACE_QoS const qos;
+  if (flow.token_rate () != 0 || flow.token_bucket_size () != 0 ||
+      flow.peak_bandwidth () != 0 || flow.latency () != 0 || flow.delay_variation () != 0 ||
+      flow.service_type () != 0 || flow.max_sdu_size () != 0 || flow.minimum_policed_size () != 0)
+    {
+      return false;
+    }
+
+#if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
+  return qos.ProviderSpecific.buf == nullptr && qos.ProviderSpecific.len == 0 &&
+         qos.SendingFlowspec.TokenRate == 0 && qos.ReceivingFlowspec.TokenRate == 0;
+#else
+  return qos.sending_flowspec () == nullptr && qos.receiving_flowspec () == nullptr &&
+         flow.ttl () == 0 && flow.priority () == 0;
+#endif
+}
+
 int
 run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("OS_Test"));
+  ACE_TEST_ASSERT (qos_defaults_test ());
 
   // Enable a locale that has digit grouping so that snprintf's %'d is
   // different than %d.  If the locale is not available the test won't
