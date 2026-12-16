@@ -11,8 +11,10 @@
 #include "ace/Log_Msg.h"
 #include "Log_Wrapper.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_unistd.h"
 #include "ace/os_include/os_netdb.h"
+#include <memory>
 
 
 #if defined (ACE_HAS_IP_MULTICAST)
@@ -170,7 +172,7 @@ Server_Events::handle_input (ACE_HANDLE)
       last_sequence_number_ =
         ACE_NTOHL (log_record_->sequence_number);
 
-      for (char *message_end = this->message_ + ACE_OS::strlen (this->message_) - 1;
+      for (char *message_end = this->message_ + std::strlen (this->message_) - 1;
            ACE_OS::strchr ("\r\n \t", *message_end) != 0;
            )
         {
@@ -218,7 +220,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   // Instance of the ACE_Reactor.
   ACE_Reactor reactor;
 
-  if (reactor.register_handler (&server_events,
+  if (reactor.register_handler (std::addressof (server_events),
                                 ACE_Event_Handler::READ_MASK) == -1)
     ACE_ERROR ((LM_ERROR,
                 "%p\n%a",

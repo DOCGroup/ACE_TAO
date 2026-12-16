@@ -5,6 +5,7 @@
 #include "tao/ORB_Core.h"
 #include "tao/Transport_Cache_Manager.h"
 #include "tao/Thread_Lane_Resources.h"
+#include <memory>
 
 ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 
@@ -93,7 +94,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ObjectId_var id =
         PortableServer::string_to_ObjectId ("client_callback");
 
-      child_poa->activate_object_with_id (id.in (), &callback_impl);
+      child_poa->activate_object_with_id (id.in (), std::addressof (callback_impl));
 
       CORBA::Object_var callback_object =
         child_poa->id_to_reference (id.in ());

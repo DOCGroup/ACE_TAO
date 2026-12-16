@@ -3,6 +3,7 @@
 #if (TAO_HAS_CORBA_MESSAGING == 1)
 
 #include "tao/TSS_Resources.h"
+#include <memory>
 
 #if !defined (__ACE_INLINE__)
 # include "tao/Policy_Current.inl"
@@ -16,7 +17,7 @@ TAO_Policy_Current::implementation (TAO_Policy_Current_Impl &current)
   TAO_TSS_Resources * const tss = TAO_TSS_Resources::instance ();
 
   TAO_Policy_Current_Impl *old = tss->policy_current_;
-  tss->policy_current_ = &current;
+  tss->policy_current_ = std::addressof (current);
   return *old;
 }
 

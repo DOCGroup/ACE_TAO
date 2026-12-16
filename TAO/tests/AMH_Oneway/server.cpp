@@ -2,6 +2,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/Get_Opt.h"
 #include "TestS.h"
+#include <memory>
 
 int num_calls = 10; // total calls client is going to make
 
@@ -209,7 +210,7 @@ ST_AMH_Server::run_event_loop ()
       while (true)
         {
           ACE_Time_Value period (0, 11000);
-          this->orb_->perform_work (&period);
+          this->orb_->perform_work (std::addressof (period));
 
           // when all calls from client have been received, exit
           if (calls_received == num_calls)
@@ -251,7 +252,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   ST_AMH_Servant servant (amh_server.orb ());
 
-  amh_server.register_servant (&servant);
+  amh_server.register_servant (std::addressof (servant));
 
   amh_server.run_event_loop ();
 

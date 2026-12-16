@@ -1,5 +1,6 @@
 #include "orbsvcs/Notify/EventType.h"
 #include <cstring>
+#include <memory>
 
 #include "ace/ACE.h"
 #include "orbsvcs/Log_Macros.h"
@@ -83,7 +84,7 @@ TAO_Notify_EventType::operator=(CosNotification::EventType const& event_type)
 TAO_Notify_EventType&
 TAO_Notify_EventType::operator=(TAO_Notify_EventType const& event_type)
 {
-  if (this == &event_type)
+  if (this == std::addressof (event_type))
     return *this;
 
   this->init_i (event_type.event_type_.domain_name.in (),event_type.event_type_.type_name.in ());

@@ -57,6 +57,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/Synch_Traits.h"
 #include "ace/Thread_Semaphore.h"
+#include <memory>
 
 //  Some debug helper functions
 static int disable_signal (int sigmin, int sigmax);
@@ -284,7 +285,7 @@ Acceptor::on_new_receiver (Receiver &rcvr)
 {
   ACE_GUARD (ACE_Recursive_Thread_Mutex, locker, this->mutex_);
   this->sessions_++;
-  this->list_receivers_[rcvr.index_] = & rcvr;
+  this->list_receivers_[rcvr.index_] = std::addressof (rcvr);
   ACE_DEBUG ((LM_DEBUG,
               "Receiver::CTOR sessions_=%d\n",
               this->sessions_));
@@ -303,7 +304,7 @@ Acceptor::on_delete_receiver (Receiver &rcvr)
   this->total_r_   += rcvr.get_total_r ();
 
   if (rcvr.index_ < MAX_RECEIVERS
-      && this->list_receivers_[rcvr.index_] == &rcvr)
+      && this->list_receivers_[rcvr.index_] == std::addressof (rcvr))
     this->list_receivers_[rcvr.index_] = nullptr;
 
   ACE_TCHAR bufs [256];
@@ -383,7 +384,7 @@ Receiver::~Receiver ()
       ACE_Time_Value tv = ACE_Time_Value::zero;
       ACE_Message_Block *mb = nullptr;
 
-      if (this->getq (mb, &tv) < 0)
+      if (this->getq (mb, std::addressof (tv)) < 0)
         break;
 
       ACE_Message_Block::release (mb);
@@ -510,7 +511,7 @@ Receiver::handle_input (ACE_HANDLE h)
 
   ACE_Time_Value tv = ACE_Time_Value::zero;
 
-  int qcount = this->putq (mb, & tv);
+  int qcount = this->putq (mb, std::addressof (tv));
 
   if (qcount <= 0)  // failed to putq
     {
@@ -552,7 +553,7 @@ Receiver::handle_output (ACE_HANDLE h)
   ssize_t res = 0;
   size_t  bytes = 0;
 
-  int     qcount = this->getq (mb, &tv);
+  int     qcount = this->getq (mb, std::addressof (tv));
 
   if (mb != nullptr)  // qcount >= 0)
     {
@@ -639,7 +640,7 @@ Connector::on_new_sender (Sender & sndr)
 {
   ACE_GUARD (ACE_Recursive_Thread_Mutex, locker, this->mutex_);
   this->sessions_++;
-  this->list_senders_[sndr.index_] = &sndr;
+  this->list_senders_[sndr.index_] = std::addressof (sndr);
   ACE_DEBUG ((LM_DEBUG,
               "Sender::CTOR sessions_=%d\n",
               this->sessions_));
@@ -657,7 +658,7 @@ Connector::on_delete_sender (Sender & sndr)
   this->total_r_   += sndr.get_total_r();
 
   if (sndr.index_ < MAX_SENDERS
-      && this->list_senders_[sndr.index_] == &sndr)
+      && this->list_senders_[sndr.index_] == std::addressof (sndr))
     this->list_senders_[sndr.index_] = nullptr;
 
   ACE_TCHAR bufs [256];
@@ -755,7 +756,7 @@ Sender::~Sender ()
       ACE_Time_Value tv = ACE_Time_Value::zero;
       ACE_Message_Block *mb = nullptr;
 
-      if (this->getq (mb, &tv) < 0)
+      if (this->getq (mb, std::addressof (tv)) < 0)
         break;
 
       ACE_Message_Block::release (mb);
@@ -812,7 +813,7 @@ Sender::initiate_write ()
 
       ACE_Time_Value tv = ACE_Time_Value::zero;
 
-      int qcount =this->putq (mb, & tv);
+      int qcount =this->putq (mb, std::addressof (tv));
 
       if (qcount <= 0)
         {
@@ -942,7 +943,7 @@ Sender::handle_output (ACE_HANDLE h)
   ssize_t res=0;
   size_t  bytes=0;
 
-  int     qcount = this->getq (mb , & tv);
+  int     qcount = this->getq (mb , std::addressof (tv));
 
   if (mb != nullptr)  // qcount >= 0
     {

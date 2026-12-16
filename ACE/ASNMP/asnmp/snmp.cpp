@@ -34,6 +34,7 @@
 #include "asnmp/wpdu.h"    // adapter to cmu_library / wire protocol
 #include "asnmp/transaction.h" // synchronous transaction processor
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_time.h"
 
@@ -258,7 +259,7 @@ void Snmp::get_host_name(char* name, int len)
 {
   if (name)
   {
-    if (ACE_OS::strlen(host_name_) > 0)
+    if (std::strlen(host_name_) > 0)
     {
       ACE_OS::strncpy(name, host_name_, len);
       name[len-1] = 0;

@@ -1,6 +1,7 @@
 #include "ace/Get_Opt.h"
 #include "test_i.h"
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 
 const ACE_TCHAR *ior_output_file = ACE_TEXT("ior");
 const ACE_TCHAR *client_done_file = ACE_TEXT("client_done.ior");
@@ -59,7 +60,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       test_i servant (orb.in (), client_done_file);
 
       PortableServer::ObjectId_var id =
-        root_poa->activate_object (&servant);
+        root_poa->activate_object (std::addressof (servant));
 
       CORBA::Object_var object = root_poa->id_to_reference (id.in ());
 

@@ -101,7 +101,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           obj = orb->resolve_initial_references ("RootPOA");
           PortableServer::POA_var poa =
             PortableServer::POA::_narrow (obj.in ());
-          PortableServer::ObjectId_var oid = poa->activate_object (&servant);
+          PortableServer::ObjectId_var oid = poa->activate_object (std::addressof (servant));
           CORBA::Object_var consumer_obj = poa->id_to_reference (oid.in ());
           CosEventComm::PushConsumer_var consumer =
             CosEventComm::PushConsumer::_narrow (consumer_obj.in ());

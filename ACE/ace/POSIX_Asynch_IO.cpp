@@ -11,6 +11,7 @@
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/OS_NS_sys_stat.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -1789,7 +1790,7 @@ ACE_POSIX_Asynch_Transmit_Handler::transmit ()
   // Transmit the header.
   if (this->ws_.write (*this->result_->header_and_trailer ()->header (),
                        this->result_->header_and_trailer ()->header_bytes (),
-                       reinterpret_cast<void *> (&this->header_act_),
+                       reinterpret_cast<void *> (std::addressof (this->header_act_)),
                        0) == -1)
     ACELIB_ERROR_RETURN ((LM_ERROR,
                        "Asynch_Transmit_Handler:transmitting header:write_stream failed\n"),
@@ -1924,7 +1925,7 @@ ACE_POSIX_Asynch_Transmit_Handler::handle_read_file (ACE_Asynch_Read_File::Resul
   // Write data to network.
   if (this->ws_.write (result.message_block (),
                        result.bytes_transferred (),
-                       (void *)&this->data_act_,
+                       (void *)std::addressof (this->data_act_),
                        this->result_->priority (),
                        this->result_->signal_number ()) == -1)
     {
@@ -1943,7 +1944,7 @@ ACE_POSIX_Asynch_Transmit_Handler::initiate_read_file ()
       // File is sent. Send the trailer.
       if (this->ws_.write (*this->result_->header_and_trailer ()->trailer (),
                            this->result_->header_and_trailer ()->trailer_bytes (),
-                           (void *)&this->trailer_act_,
+                           (void *)std::addressof (this->trailer_act_),
                            this->result_->priority (),
                            this->result_->signal_number ()) == -1)
         ACELIB_ERROR_RETURN ((LM_ERROR,

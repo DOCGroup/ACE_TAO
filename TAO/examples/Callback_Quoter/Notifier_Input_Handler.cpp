@@ -10,6 +10,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_ctype.h"
+#include <memory>
 
 // Constructor.
 Notifier_Input_Handler::Notifier_Input_Handler ()
@@ -153,7 +154,7 @@ Notifier_Input_Handler::init (int argc,
   // Activate the servant in the POA.
   CORBA::String_var str  =
     this->orb_manager_.activate_under_child_poa ("Notifier",
-                                                 &this->notifier_i_);
+                                                 std::addressof (this->notifier_i_));
 
   ACE_DEBUG ((LM_DEBUG,
               "The IOR is: <%s>\n",

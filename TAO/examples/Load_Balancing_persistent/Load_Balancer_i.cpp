@@ -104,7 +104,7 @@ Object_Group_Factory_i::unbind_round_robin (char const * id)
                             this->mem_pool_);
 
   // Free the memory from the pool
-  this->mem_pool_->free (int_id - (ACE_OS::strlen (id) + 1));
+  this->mem_pool_->free (int_id - (std::strlen (id) + 1));
 
   // Change the FLAGS variable
   if (this->flags_ == 0)
@@ -181,7 +181,7 @@ Object_Group_Factory_i::unbind_random (char const * id)
                                 this->mem_pool_);
 
   // Free the memory from the pool
-  this->mem_pool_->free (int_id - (ACE_OS::strlen (id) + 1));
+  this->mem_pool_->free (int_id - (std::strlen (id) + 1));
 
   // Change the FLAGS variable
   if (this->flags_ == 0)
@@ -247,8 +247,8 @@ Object_Group_Factory_i::make_group (int random,
 
   // Calculate and allocate the memory we need to store this name to
   // object binding.
-  size_t id_len = ACE_OS::strlen (id) + 1;
-  size_t kind_len = ACE_OS::strlen (ior.in ()) + 1;
+  size_t id_len = std::strlen (id) + 1;
+  size_t kind_len = std::strlen (ior.in ()) + 1;
 
   char *ptr = (char *) this->mem_pool_->malloc (id_len + kind_len);
 
@@ -620,8 +620,8 @@ Object_Group_i::bind (Load_Balancer::Member const & member)
                             this->allocator_) == 0)
     throw Load_Balancer::duplicate_member ();
 
-  size_t id_len = ACE_OS::strlen (member.id) + 1;
-  size_t ref_len = ACE_OS::strlen (member.obj) + 1;
+  size_t id_len = std::strlen (member.id) + 1;
+  size_t ref_len = std::strlen (member.obj) + 1;
 
   char *mem_alloc = (char *)this->allocator_->malloc (id_len + ref_len);
 

@@ -3,6 +3,7 @@
 #if defined (ACE_HAS_WIN32_PDH)
 
 #include "ace/Log_Category.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -57,7 +58,7 @@ namespace ACE
         ACE_TEXT_PdhAddCounter (this->query_,
                                 this->path_.c_str (),
                                 0,
-                                &this->counter_);
+                                std::addressof (this->counter_));
 
       if (ERROR_SUCCESS != this->status_)
         {

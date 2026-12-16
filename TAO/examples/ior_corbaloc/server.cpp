@@ -1,6 +1,7 @@
 #include "status_i.h"
 #include "tao/PortableServer/PortableServer.h"
 #include "orbsvcs/CosNamingC.h"
+#include <memory>
 
 int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {
@@ -35,7 +36,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       status_i.set_name (ACE_TEXT_ALWAYS_CHAR (argv[1]));
       // Activate it to obtain the reference
       PortableServer::ObjectId_var id =
-        poa->activate_object (&status_i);
+        poa->activate_object (std::addressof (status_i));
 
       CORBA::Object_var object = poa->id_to_reference (id.in ());
 

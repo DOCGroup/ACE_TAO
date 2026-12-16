@@ -2,6 +2,7 @@
 #include "tao/debug.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 int iterations = 60;
 int period = 10;
@@ -158,7 +159,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             persistent_poa.in ());
 
       PortableServer::ObjectId_var id =
-        root_poa->activate_object (&callback_impl);
+        root_poa->activate_object (std::addressof (callback_impl));
 
       CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
 

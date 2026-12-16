@@ -31,6 +31,7 @@
 #include "ace/INET_Addr.h"
 #include "ace/Process.h"
 #include "ace/Log_Msg.h"
+#include <memory>
 
 
 // Port used to receive for dgrams.
@@ -133,7 +134,7 @@ run_test (u_short localport,
 
   // Read data from other side.
   if (ACE_Reactor::instance ()->register_handler
-      (&endpoint,
+      (std::addressof (endpoint),
        ACE_Event_Handler::READ_MASK) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "ACE_Reactor::register_handler"),
@@ -177,7 +178,7 @@ run_test (u_short localport,
     }
 
   if (ACE_Reactor::instance ()->remove_handler
-      (&endpoint,
+      (std::addressof (endpoint),
        ACE_Event_Handler::READ_MASK) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "ACE_Reactor::remove_handler"),

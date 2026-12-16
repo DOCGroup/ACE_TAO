@@ -2,10 +2,12 @@
 #include "ace/ace_wchar.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/Truncate.h"
 
 #include "ACEXML/common/HttpCharStream.h"
 #include "ACEXML/common/Encoding.h"
+#include <memory>
 
 /* Header FSM states. */
 static const int HDST_LINE1_PROTOCOL = 0;
@@ -271,7 +273,7 @@ ACEXML_HttpCharStream::send_request ()
   char* path = ACE::strnew (ACE_TEXT_ALWAYS_CHAR (this->url_addr_->get_path_name()));
   std::unique_ptr<char[]> path_ptr (path);
   size_t commandsize = ACE_OS::strlen (path)
-                       + ACE_OS::strlen (this->url_addr_->get_host_name ())
+                       + std::strlen (this->url_addr_->get_host_name ())
                        + 20     // Extra
                        + 1      // NUL byte
                        + 16 ;   // Protocol filler...
@@ -290,7 +292,7 @@ ACEXML_HttpCharStream::send_request ()
   ACE_Time_Value tv (ACE_DEFAULT_TIMEOUT);
 
   // Send the command to the connected server.
-  int retval = static_cast<int> (this->stream_->send_n (command, bytes, &tv));
+  int retval = static_cast<int> (this->stream_->send_n (command, bytes, std::addressof (tv)));
   if (retval <= 0)
     return -1;
   return retval;

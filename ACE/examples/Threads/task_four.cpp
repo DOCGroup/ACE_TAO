@@ -34,6 +34,7 @@
 #include "ace/Task.h"
 #include "ace/Service_Config.h"
 #include "ace/Truncate.h"
+#include <memory>
 
 #if defined (ACE_HAS_THREADS)
 
@@ -277,7 +278,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_DEBUG ((LM_DEBUG,
               " (%t) suspending invoker task\n"));
 
-  if (invoker_manager.suspend_task (&invoker) == -1)
+  if (invoker_manager.suspend_task (std::addressof (invoker)) == -1)
     ACE_ERROR ((LM_DEBUG,
                 " (%t) %p\n",
                 "suspend_task"));
@@ -288,7 +289,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_DEBUG ((LM_DEBUG,
               " (%t) resuming invoker task\n"));
 
-  if (invoker_manager.resume_task (&invoker) == -1)
+  if (invoker_manager.resume_task (std::addressof (invoker)) == -1)
     ACE_ERROR ((LM_DEBUG,
                 " (%t) %p\n",
                 "resume_task"));

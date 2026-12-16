@@ -11,6 +11,7 @@
 
 #include "ace/OS_NS_sys_time.h"
 #include "ace/Time_Value.h"
+#include <memory>
 #include "ace/OS_NS_sys_time.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -96,7 +97,7 @@ namespace TAO
       // not own the data.
       poa_current_impl.replace_object_id (system_id);
 
-      servant_upcall.user_id (&system_id);
+      servant_upcall.user_id (std::addressof (system_id));
 
       return nullptr;
     }

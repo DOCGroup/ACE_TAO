@@ -1,4 +1,5 @@
 #include "ServerIORInterceptor.h"
+#include <cstring>
 #include <iostream>
 char *
 ServerIORInterceptor::name ()
@@ -24,7 +25,7 @@ ServerIORInterceptor::establish_components (
 
   myTag.tag = tagID;
   CORBA::ULong const len =
-    static_cast<CORBA::ULong> (ACE_OS::strlen (permission));
+    static_cast<CORBA::ULong> (std::strlen (permission));
   myTag.component_data.length (len + 1);
 
   CORBA::Octet *buf = myTag.component_data.get_buffer();
