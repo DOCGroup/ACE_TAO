@@ -42,8 +42,9 @@ static void convertEnvList (const Locator_XMLHandler::EnvList& in,
   out.length (sz);
   for (CORBA::ULong i {}; i < sz; ++i)
     {
-      out[i].name = ACE_TEXT_ALWAYS_CHAR (in[i].name.c_str ());
-      out[i].value = ACE_TEXT_ALWAYS_CHAR (in[i].value.c_str ());
+      Locator_XMLHandler::EnvVar const &entry = in[i];
+      out[i].name = ACE_TEXT_ALWAYS_CHAR (entry.first.c_str ());
+      out[i].value = ACE_TEXT_ALWAYS_CHAR (entry.second.c_str ());
     }
 }
 
@@ -159,18 +160,14 @@ Locator_XMLHandler::startElement (const ACEXML_Char*,
     {
       if (attrs != 0 && attrs->getLength () == 2)
         {
-          EnvVar ev;
-          ev.name = attrs->getValue ((size_t)0);
-          ev.value = attrs->getValue ((size_t)1);
-          this->env_vars_.push_back (ev);
+          this->env_vars_.emplace_back (attrs->getValue (size_t {}), attrs->getValue (size_t {1}));
         }
     }
   else if (ACE_OS::strcasecmp (qName, PEER_TAG) == 0)
     {
       if (attrs != 0)
         {
-          ACE_CString peer (ACE_TEXT_ALWAYS_CHAR (attrs->getValue((size_t)0)));
-          this->peer_list_.push_back (peer);
+          this->peer_list_.emplace_back (ACE_TEXT_ALWAYS_CHAR (attrs->getValue (size_t {})));
         }
     }
 }
@@ -197,15 +194,3 @@ Locator_XMLHandler::endElement (const ACEXML_Char*,
   }
   // activator info is handled in the startElement
 }
-
-bool
-Locator_XMLHandler::EnvVar::operator== (const EnvVar& rhs) const
-{
-  return name == rhs.name && value == rhs.value;
-}
-bool
-Locator_XMLHandler::EnvVar::operator!= (const EnvVar& rhs) const
-{
-  return ! (rhs == *this);
-}
-

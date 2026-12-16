@@ -12,6 +12,7 @@
 #include "Activator_Info.h"
 
 #include <memory>
+#include <utility>
 #include <vector>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -49,13 +50,7 @@ public:
   static ACE_TCHAR const *KEYNAME_TAG;
   static ACE_TCHAR const *ALTKEY_TAG;
 
-  struct EnvVar {
-    ACE_TString name;
-    ACE_TString value;
-    bool operator==(const EnvVar&) const;
-    bool operator!=(const EnvVar&) const;
-  };
-
+  using EnvVar = std::pair<ACE_TString, ACE_TString>;
   using EnvList = std::vector<EnvVar>;
   using PeerList = std::vector<ACE_CString>;
 
