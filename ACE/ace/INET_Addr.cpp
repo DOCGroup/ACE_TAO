@@ -984,33 +984,23 @@ int ACE_INET_Addr::set_address (char const *ip_addr,
 
   if (len == 4)
     {
-      ACE_UINT32 ip4 = *reinterpret_cast<ACE_UINT32 const *> (ip_addr);
+      ACE_UINT32 ip4;
+      std::memcpy (&ip4, ip_addr, sizeof (ip4));
       if (encode)
-      {
-        ip4 = ACE_HTONL (ip4);
-      }
-
-      if (this->get_type () == AF_INET && map == 0) {
-        this->base_set (AF_INET, sizeof (this->inet_addr_.in4_));
-#ifdef ACE_HAS_SOCKADDR_IN_SIN_LEN
-        this->inet_addr_.in4_.sin_len = sizeof (this->inet_addr_.in4_);
-#endif
-        this->inet_addr_.in4_.sin_family = AF_INET;
-        this->set_size (sizeof (this->inet_addr_.in4_));
-        std::memcpy (std::addressof (this->inet_addr_.in4_.sin_addr), &ip4, len);
-      }
-#if defined (ACE_HAS_IPV6)
-      else if (map == 0)
         {
-          // this->set_type (AF_INET);
+          ip4 = ACE_HTONL (ip4);
+        }
+
+      if (map == 0)
+        {
           this->base_set (AF_INET, sizeof (this->inet_addr_.in4_));
 #ifdef ACE_HAS_SOCKADDR_IN_SIN_LEN
           this->inet_addr_.in4_.sin_len = sizeof (this->inet_addr_.in4_);
 #endif
           this->inet_addr_.in4_.sin_family = AF_INET;
-          this->set_size (sizeof (this->inet_addr_.in4_));
-          std::memcpy (std::addressof (this->inet_addr_.in4_.sin_addr), &ip4, len);
+          this->inet_addr_.in4_.sin_addr.s_addr = ip4;
         }
+#if defined (ACE_HAS_IPV6)
       // If given an IPv4 address to copy to an IPv6 object, map it to
       // an IPv4-mapped IPv6 address.
       else

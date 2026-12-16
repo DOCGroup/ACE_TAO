@@ -234,6 +234,15 @@ int run_main (int, ACE_TCHAR *[])
   ACE_TEST_ASSERT (local_addr.addr_to_string (formatted, std::size (formatted) - 1) == -1);
   ACE_TEST_ASSERT (formatted[0] == ACE_TEXT ('!'));
 
+  // The byte buffer passed to set_address need not be aligned for ACE_UINT32.
+  alignas (ACE_UINT32) char bytes[sizeof (ACE_UINT32) + 1];
+  ACE_UINT32 const ipv4 = 0xc0000201;
+  std::memcpy (bytes + 1, &ipv4, sizeof (ipv4));
+  ACE_INET_Addr from_bytes (local_addr);
+  ACE_TEST_ASSERT (from_bytes.set_address (bytes + 1, sizeof (ipv4)) == 0);
+  ACE_TEST_ASSERT (from_bytes.get_ip_address () == ipv4);
+  ACE_TEST_ASSERT (from_bytes.get_port_number () == port);
+
   // Assignment constructor
   ACE_INET_Addr const local_addr2 (local_addr);
   status |= check_type_consistency (local_addr2);
