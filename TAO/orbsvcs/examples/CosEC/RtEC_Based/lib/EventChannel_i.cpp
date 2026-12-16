@@ -20,14 +20,14 @@ TAO_CosEC_EventChannel_i::init (RtecEventChannelAdmin::ConsumerQOS const &consum
                   TAO_CosEC_ConsumerAdmin_i (),
                   -1);
 
-  std::unique_ptr <TAO_CosEC_ConsumerAdmin_i> auto_consumer_ (consumer_);
+  std::unique_ptr<TAO_CosEC_ConsumerAdmin_i> auto_consumer_ (consumer_);
 
   TAO_CosEC_SupplierAdmin_i *supplier_ {};
   ACE_NEW_RETURN (supplier_,
                   TAO_CosEC_SupplierAdmin_i (),
                   -1);
 
-  std::unique_ptr <TAO_CosEC_SupplierAdmin_i> auto_supplier_ (supplier_);
+  std::unique_ptr<TAO_CosEC_SupplierAdmin_i> auto_supplier_ (supplier_);
 
   RtecEventChannelAdmin::ConsumerAdmin_ptr rtec_consumeradmin =
     rtec->for_consumers ();

@@ -624,8 +624,7 @@ protected:
 public:
   /// @todo Temporarily for servant retention
   CORBA::Object_ptr
-  invoke_key_to_object_helper_i (char const * repository_id,
-                                 PortableServer::ObjectId const & id);
+  invoke_key_to_object_helper_i (char const *repository_id, PortableServer::ObjectId const & id);
 protected:
   /// Get the ORT adapter, in case there is no adapter yet, this method will
   /// try to create one and hold the POA lock

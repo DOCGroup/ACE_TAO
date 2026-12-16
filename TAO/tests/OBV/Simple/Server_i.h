@@ -21,7 +21,7 @@ public:
   /// Destructor.
   ~Checkpoint_i () override;
 
-  void put_event (Event * e) override;
+  void put_event (Event *e) override;
 
   void shutdown () override;
 

@@ -24,8 +24,7 @@ Callback_i::callback_method ()
 }
 
 CORBA::Long
-Simple_Server_i::test_method (CORBA::Boolean do_callback
- )
+Simple_Server_i::test_method (CORBA::Boolean do_callback)
 {
   if (do_callback)
     {
@@ -36,8 +35,7 @@ Simple_Server_i::test_method (CORBA::Boolean do_callback
 }
 
 void
-Simple_Server_i::callback_object (Callback_ptr callback
- )
+Simple_Server_i::callback_object (Callback_ptr callback)
 {
   // Store the callback object
   this->callback_ = Callback::_duplicate (callback);
@@ -56,7 +54,7 @@ Simple_Server_i::call_client ()
           this->callback_->callback_method ();
 
           size_t cur_connections =
-            this->orb_->orb_core()->lane_resources().transport_cache().current_size ();
+            this->orb_->orb_core ()->lane_resources ().transport_cache ().current_size ();
 
           if (cur_connections > pre_call_connections)
             {

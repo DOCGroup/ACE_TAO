@@ -24,7 +24,7 @@ public:
        ACE_OS::closesocket (this->handle ());
    }
 
-  void open (ACE_HANDLE h, ACE_Message_Block&) override;
+  void open (ACE_HANDLE h, ACE_Message_Block &) override;
 
   // This method will be called when an asynchronous read
   // completes on a stream.
@@ -51,7 +51,7 @@ class HA_Proactive_Acceptor :
 {
 public:
   int validate_connection
-    (ACE_Asynch_Accept::Result const& result,
+    (ACE_Asynch_Accept::Result const &result,
      ACE_INET_Addr const &remote,
      ACE_INET_Addr const &local) override;
 };

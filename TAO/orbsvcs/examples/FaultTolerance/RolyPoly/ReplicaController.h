@@ -33,7 +33,7 @@ public:
   ReplicaController (CORBA::ORB_ptr orb);
 
 public:
-  char * name () override;
+  char *name () override;
 
   void destroy () override;
 
@@ -66,26 +66,26 @@ public:
 
 private:
   static ACE_THR_FUNC_RETURN
-  listener_thunk (void* p);
+  listener_thunk (void *p);
 
   void
   listener ();
 
   PortableServer::POA_ptr
-  resolve_poa (PortableInterceptor::AdapterName const& name);
+  resolve_poa (PortableInterceptor::AdapterName const &name);
 
 private:
   class RecordId
   {
   public:
-    RecordId (char const* client_id, CORBA::Long retention_id)
+    RecordId (char const *client_id, CORBA::Long retention_id)
         : client_id_ (CORBA::string_dup (client_id)),
           retention_id_ (retention_id)
     {
     }
 
     friend bool
-    operator< (RecordId const& a, RecordId const& b)
+    operator< (RecordId const &a, RecordId const &b)
     {
       int r (std::strcmp (a.client_id_.in (), b.client_id_.in ()));
 

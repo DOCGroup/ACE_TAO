@@ -12,11 +12,8 @@ FXIMPLEMENT(ACE_FoxReactor,FXObject,ACE_FoxReactorMap,ARRAYNUMBER(ACE_FoxReactor
 ACE_ALLOC_HOOK_DEFINE (ACE_FoxReactor)
 
 // Must be called with lock held
-ACE_FoxReactor::ACE_FoxReactor (FXApp* a,
-                                size_t size,
-                                bool restart,
-                                ACE_Sig_Handler *h)
-  : ACE_Select_Reactor (size, restart, h), fxapp(a)
+ACE_FoxReactor::ACE_FoxReactor (FXApp *a, size_t size, bool restart, ACE_Sig_Handler *h)
+  : ACE_Select_Reactor (size, restart, h), fxapp (a)
 {
   // When the ACE_Select_Reactor is constructed it creates the notify
   // pipe and registers it with the register_handler_i() method. The
@@ -37,7 +34,7 @@ ACE_FoxReactor::ACE_FoxReactor (FXApp* a,
 
 ACE_FoxReactor::~ACE_FoxReactor () = default;
 
-void ACE_FoxReactor::fxapplication(FXApp *a)
+void ACE_FoxReactor::fxapplication (FXApp *a)
 {
    fxapp=a;
 }
@@ -49,7 +46,7 @@ int
 ACE_FoxReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_set,
                                          ACE_Time_Value *max_wait_time)
 {
-  ACE_TRACE( "ACE_FoxReactor::wait_for_multiple_events" );
+  ACE_TRACE ("ACE_FoxReactor::wait_for_multiple_events");
 
   int nfound = 0;
   do
@@ -80,8 +77,8 @@ ACE_FoxReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_
 
 int
 ACE_FoxReactor::FoxWaitForMultipleEvents (int width,
-                                        ACE_Select_Reactor_Handle_Set &wait_set,
-                                        ACE_Time_Value */*max_wait_time*/)
+                                          ACE_Select_Reactor_Handle_Set &wait_set,
+                                          ACE_Time_Value * /*max_wait_time*/)
 {
   // Check to make sure our handle's are all usable.
   ACE_Select_Reactor_Handle_Set temp_set = wait_set;
@@ -105,7 +102,7 @@ ACE_FoxReactor::FoxWaitForMultipleEvents (int width,
 
   // Now actually read the result needed by the <Select_Reactor> using
   // <select>.
-  return ACE_OS::select(width,
+  return ACE_OS::select (width,
                         wait_set.rd_mask_,
                         wait_set.wr_mask_,
                         wait_set.ex_mask_,
@@ -136,11 +133,11 @@ long ACE_FoxReactor::onFileEvents(FXObject* /* ob */, FXSelector se, void* handl
   return 1;
 }
 
-long ACE_FoxReactor::onTimerEvents(FXObject* /* ob */, FXSelector /* sel */, void* /* handle */)
+long ACE_FoxReactor::onTimerEvents (FXObject * /* ob */, FXSelector /* sel */, void * /* handle */)
 {
   // Deal with any timer events
   ACE_Select_Reactor_Handle_Set handle_set;
-  this->dispatch (0, handle_set );
+  this->dispatch (0, handle_set);
 
   // Set next timeout signal
   this->reset_timeout ();
@@ -224,8 +221,7 @@ ACE_FoxReactor::remove_handler_i (ACE_HANDLE handle, ACE_Reactor_Mask mask)
 }
 
 int
-ACE_FoxReactor::remove_handler_i (ACE_Handle_Set const &handles,
-                               ACE_Reactor_Mask mask)
+ACE_FoxReactor::remove_handler_i (ACE_Handle_Set const &handles, ACE_Reactor_Mask mask)
 {
   return ACE_Select_Reactor::remove_handler_i (handles, mask);
 }

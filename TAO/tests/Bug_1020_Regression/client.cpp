@@ -17,8 +17,7 @@ class Crasher : public ACE_Event_Handler
 public:
   Crasher();
 
-  int handle_timeout (ACE_Time_Value const & current_time,
-                      void const * arg) override;
+  int handle_timeout (ACE_Time_Value const &current_time, void const *arg) override;
 };
 
 int
@@ -30,7 +29,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+        orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -57,7 +56,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::Any scope_as_any;
       scope_as_any <<= Messaging::SYNC_WITH_TRANSPORT;
 
-      CORBA::PolicyList policies(1); policies.length (1);
+      CORBA::PolicyList policies (1);
+      policies.length (1);
       policies[0] =
         orb->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE,
                             scope_as_any);
@@ -91,10 +91,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         Test::Echo::_narrow (object_act.in ());
 
       CORBA::Object_var tmp =
-        orb->string_to_object(ior);
+        orb->string_to_object (ior);
 
       Test::Server_var server =
-        Test::Server::_narrow(tmp.in ());
+        Test::Server::_narrow (tmp.in ());
 
       if (CORBA::is_nil (echo.in ()))
         {
@@ -113,13 +113,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_Reactor * reactor = orb->orb_core()->reactor();
       reactor->schedule_timer(std::addressof (crasher), nullptr, interval, interval);
 
-      ORB_Task task(orb.in());
+      ORB_Task task (orb.in ());
       task.activate(THR_NEW_LWP | THR_JOINABLE, 4, 1);
 
-      Test::Payload payload(16); payload.length(16);
-      for(int i = 0; i != 4; ++i)
+      Test::Payload payload (16);
+      payload.length (16);
+      for (int i = 0; i != 4; ++i)
         {
-          server->start_task(echo.in());
+          server->start_task (echo.in ());
         }
 
       task.wait();
@@ -130,7 +131,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;
@@ -170,10 +171,9 @@ Crasher::Crasher()
 }
 
 int
-Crasher::handle_timeout (ACE_Time_Value const & ,
-                         void const *)
+Crasher::handle_timeout (ACE_Time_Value const &, void const *)
 {
-  ACE_OS::abort();
+  ACE_OS::abort ();
 
   return 0;
 }

@@ -19,11 +19,10 @@ TAO_DTP_POA_Strategy::~TAO_DTP_POA_Strategy () = default;
 
 
 TAO_DTP_POA_Strategy::CustomRequestOutcome
-TAO_DTP_POA_Strategy::custom_synch_request(
-  TAO::CSD::TP_Custom_Request_Operation* op)
+TAO_DTP_POA_Strategy::custom_synch_request (TAO::CSD::TP_Custom_Request_Operation* op)
 {
   TAO::CSD::TP_Servant_State::HandleType servant_state =
-    this->get_servant_state(op->servant());
+    this->get_servant_state (op->servant ());
 
   TAO::CSD::TP_Custom_Synch_Request *req_ptr {};
   ACE_NEW_RETURN (req_ptr,
@@ -77,8 +76,8 @@ TAO_DTP_POA_Strategy::poa_activated_event_i (TAO_ORB_Core& orb_core)
           if (TAO_debug_level > 0)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("TAO (%P|%t) - DTP_POA_Strategy - ")
-              ACE_TEXT ("cannot retrieve configuration repo\n")));
+                             ACE_TEXT ("TAO (%P|%t) - DTP_POA_Strategy - ")
+                             ACE_TEXT ("cannot retrieve configuration repo\n")));
             }
           return false;
         }
@@ -120,9 +119,9 @@ TAO_DTP_POA_Strategy::poa_deactivated_event_i ()
 TAO::CSD::Strategy_Base::DispatchResult
 TAO_DTP_POA_Strategy::dispatch_remote_request_i
                              (TAO_ServerRequest&              server_request,
-                              PortableServer::ObjectId const& object_id,
+                              PortableServer::ObjectId const &object_id,
                               PortableServer::POA_ptr         poa,
-                              char const*                     operation,
+                              char const *                    operation,
                               PortableServer::Servant         servant)
 {
   TAO::CSD::TP_Servant_State::HandleType servant_state =
@@ -163,15 +162,15 @@ TAO_DTP_POA_Strategy::dispatch_remote_request_i
       return TAO::CSD::Strategy_Base::DISPATCH_REJECTED;
     }
 
-    return TAO::CSD::Strategy_Base::DISPATCH_HANDLED;
+  return TAO::CSD::Strategy_Base::DISPATCH_HANDLED;
 }
 
 TAO::CSD::Strategy_Base::DispatchResult
 TAO_DTP_POA_Strategy::dispatch_collocated_request_i
                              (TAO_ServerRequest&              server_request,
-                              PortableServer::ObjectId const& object_id,
+                              PortableServer::ObjectId const &object_id,
                               PortableServer::POA_ptr         poa,
-                              char const*                     operation,
+                              char const *                    operation,
                               PortableServer::Servant         servant)
 {
   TAO::CSD::TP_Servant_State::HandleType servant_state =
@@ -263,7 +262,7 @@ TAO_DTP_POA_Strategy::dispatch_collocated_request_i
           throw ::CORBA::NO_IMPLEMENT ();
         }
     }
-  else if (!synch_with_server_request.is_nil())
+  else if (!synch_with_server_request.is_nil ())
     {
       bool swsr = synch_with_server_request->wait();
       if (swsr == false)
@@ -279,7 +278,7 @@ TAO_DTP_POA_Strategy::dispatch_collocated_request_i
 void
 TAO_DTP_POA_Strategy::servant_activated_event_i
                                 (PortableServer::Servant servant,
-                                 PortableServer::ObjectId const&)
+                                 PortableServer::ObjectId const &)
 {
   if (this->serialize_servants_)
     {
@@ -291,7 +290,7 @@ TAO_DTP_POA_Strategy::servant_activated_event_i
 void
 TAO_DTP_POA_Strategy::servant_deactivated_event_i
                                 (PortableServer::Servant servant,
-                                 PortableServer::ObjectId const&)
+                                 PortableServer::ObjectId const &)
 {
   // Cancel all requests stuck in the queue for the specified servant.
   this->dtp_task_.cancel_servant (servant);

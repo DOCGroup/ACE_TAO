@@ -12,7 +12,7 @@
 class ImR_Utils
 {
 public:
-  static char const * activationModeToString (ImplementationRepository::ActivationMode mode);
+  static char const *activationModeToString (ImplementationRepository::ActivationMode mode);
   static ImplementationRepository::ActivationMode stringToActivationMode (ACE_CString const& s);
 
   static char const *envListToString (const ImplementationRepository::EnvironmentList& lst);

@@ -25,7 +25,7 @@ Timeout_i::sendTimeToWait (CORBA::Long msec)
       //            "Timeout_i::sendTimeToWait: sleeping\n\n"));
 
       ACE_Time_Value tv (0, msec * 1000);
-            ACE_OS::sleep (tv);
+      ACE_OS::sleep (tv);
     }
 }
 
@@ -66,7 +66,7 @@ TimeoutHandler_i::sendTimeToWait_excep (::Messaging::ExceptionHolder *excep_hold
     {
       excep_holder->raise_exception ();
     }
-  catch (CORBA::TIMEOUT const& )
+  catch (CORBA::TIMEOUT const &)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "timeout"));

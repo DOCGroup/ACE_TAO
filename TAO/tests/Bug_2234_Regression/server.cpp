@@ -26,7 +26,7 @@ const ACE_TCHAR *ior_output_file = ACE_TEXT ("test.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -63,15 +63,11 @@ class FooImpl : public POA_Test::Foo
 {
 public:
   FooImpl() = default;
-  ~FooImpl() override = default;
+  ~FooImpl () override = default;
 
   //-----------------------------------------------------------
 
-  CORBA::Long TestLong(
-    CORBA::Long a,
-    CORBA::Long_out b,
-    CORBA::Long &c
- ) override
+  CORBA::Long TestLong(CORBA::Long a, CORBA::Long_out b, CORBA::Long & c) override
   {
     ACE_DEBUG( (LM_INFO, ". in TestLong\n"));
     if (static_cast<CORBA::Long>(1) != a)
@@ -91,11 +87,7 @@ public:
     return static_cast<CORBA::Long>( 7);
   }
 
-  char *TestString(
-    char const *a,
-    CORBA::String_out b,
-    char *&c
- ) override
+  char *TestString(char const * a, CORBA::String_out b, char *& c) override
   {
     ACE_DEBUG( (LM_INFO, ". in TestString\n"));
     if (0 == a)
@@ -103,7 +95,7 @@ public:
       ACE_DEBUG( (LM_INFO, "* Incorrect nullptr string given for parameter a\n"));
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
     }
-    if (1 != std::strlen( a ))
+    if (1 != std::strlen (a))
     {
       ACE_DEBUG( (LM_INFO, "* Incorrect string length for parameter a\n"));
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
@@ -118,7 +110,7 @@ public:
       ACE_DEBUG( (LM_INFO, "* Incorrect nullptr string given for parameter c\n"));
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
     }
-    if (1 != std::strlen( c ))
+    if (1 != std::strlen (c))
     {
       ACE_DEBUG( (LM_INFO, "* Incorrect string length for parameter c\n"));
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
@@ -136,10 +128,9 @@ public:
   }
 
   Test::MyNonVarStruct TestNonVarStruct(
-    Test::MyNonVarStruct const &a,
+    Test::MyNonVarStruct const & a,
     Test::MyNonVarStruct_out b,
-    Test::MyNonVarStruct &c
- ) override
+    Test::MyNonVarStruct & c) override
   {
     Test::MyNonVarStruct
       newret;
@@ -170,11 +161,7 @@ public:
     return newret;
   }
 
-  Test::MyVarStruct *TestVarStruct(
-    Test::MyVarStruct const &a,
-    Test::MyVarStruct_out b,
-    Test::MyVarStruct &c
- ) override
+  Test::MyVarStruct *TestVarStruct(Test::MyVarStruct const & a, Test::MyVarStruct_out b, Test::MyVarStruct & c) override
   {
     ACE_DEBUG( (LM_INFO, ". in TestVarStruct\n"));
     if (0 == a.val.in())
@@ -182,7 +169,7 @@ public:
       ACE_DEBUG( (LM_INFO, "* Incorrect nullptr string given for parameter a\n"));
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
     }
-    if (1 != std::strlen( a.val.in() ))
+    if (1 != std::strlen (a.val.in()))
     {
       ACE_DEBUG( (LM_INFO, "* Incorrect string length for parameter a\n"));
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
@@ -197,7 +184,7 @@ public:
       ACE_DEBUG( (LM_INFO, "* Incorrect nullptr string given for parameter c\n"));
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
     }
-    if (1 != std::strlen( c.val.in() ))
+    if (1 != std::strlen (c.val.in()))
     {
       ACE_DEBUG( (LM_INFO, "* Incorrect string length for parameter c\n"));
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
@@ -232,9 +219,9 @@ public:
   }
 
   Test::MyNonVarUnion TestNonVarUnion(
-    Test::MyNonVarUnion const &a,
+    Test::MyNonVarUnion const & a,
     Test::MyNonVarUnion_out b,
-    Test::MyNonVarUnion &c) override
+    Test::MyNonVarUnion & c) override
   {
     Test::MyNonVarUnion
       newret;
@@ -275,11 +262,7 @@ public:
     return newret;
   }
 
-  Test::MyVarUnion *TestVarUnion(
-    Test::MyVarUnion const &a,
-    Test::MyVarUnion_out b,
-    Test::MyVarUnion &c
- ) override
+  Test::MyVarUnion *TestVarUnion(Test::MyVarUnion const & a, Test::MyVarUnion_out b, Test::MyVarUnion & c) override
   {
     ACE_DEBUG( (LM_INFO, ". in TestVarUnion\n") );
     if (static_cast<CORBA::Short>(1) != a._d())
@@ -323,10 +306,9 @@ public:
   }
 
   Test::MySeqOfLong *TestSeqOfLong (
-    Test::MySeqOfLong const &a,
+    Test::MySeqOfLong const & a,
     Test::MySeqOfLong_out b,
-    Test::MySeqOfLong &c
- ) override
+    Test::MySeqOfLong & c) override
   {
     ACE_DEBUG( (LM_INFO, ". in TestSeqOfLong\n") );
     if (1u != a.length())
@@ -370,11 +352,7 @@ public:
     return newret._retn();
   }
 
-  CORBA::Any *TestAny(
-    CORBA::Any const &a,
-    CORBA::Any_out b,
-    CORBA::Any &c
- ) override
+  CORBA::Any *TestAny(CORBA::Any const & a, CORBA::Any_out b, CORBA::Any & c) override
   {
     ACE_DEBUG( (LM_INFO, ". in TestAny\n") );
     CORBA::Long aL;
@@ -490,11 +468,7 @@ public:
     return ret._retn ();
   }
 
-  CORBA::Object_ptr TestObject(
-    CORBA::Object_ptr a,
-    CORBA::Object_out b,
-    CORBA::Object_ptr &c
-    ) override
+  CORBA::Object_ptr TestObject(CORBA::Object_ptr a, CORBA::Object_out b, CORBA::Object_ptr & c) override
   {
     b = CORBA::Object::_duplicate (a);
     return CORBA::Object::_duplicate (c);
@@ -516,23 +490,21 @@ public:
 class AnInterceptor : public PortableInterceptor::ServerRequestInterceptor
 {
 public:
-  char *name( ) override
+  char *name () override
   {
     return const_cast<char *>("");
   }
 
-  void destroy( ) override
+  void destroy () override
   {
   }
 
-  void receive_request_service_contexts(
-    PortableInterceptor::ServerRequestInfo_ptr
- ) override
+  void receive_request_service_contexts (PortableInterceptor::ServerRequestInfo_ptr) override
   {
   }
   // Note this helper only deals with the types inserted into
   // the any that we defined for this test.
-  static void display_any( CORBA::Any const &arg )
+  static void display_any (CORBA::Any const & arg)
   {
     CORBA::Any const           *holding {};
     Test::MyVarStruct const    *vS {};
@@ -580,9 +552,9 @@ public:
         ACE_DEBUG( (LM_INFO, "Long %d", fU->valLong()) );
         break;
 
-      case 2:
-        ACE_DEBUG( (LM_INFO, "Short %d", fU->valShort()) );
-        break;
+        case 2:
+          ACE_DEBUG ((LM_INFO, "Short %d", fU->valShort ()));
+          break;
 
       default:
         ACE_DEBUG( (LM_INFO, "*Unknown*") );
@@ -599,9 +571,9 @@ public:
         ACE_DEBUG( (LM_INFO, "Long %d", vU->valLong()) );
         break;
 
-      case 2:
-        ACE_DEBUG( (LM_INFO, "String %C", vU->valString()));
-        break;
+        case 2:
+          ACE_DEBUG ((LM_INFO, "String %C", vU->valString ()));
+          break;
 
       default:
         ACE_DEBUG( (LM_INFO, "*Unknown*") );
@@ -659,7 +631,7 @@ public:
 
   // Useful parameter dumping helper method.-----------| Note this VAR
   // which will automatically delete after the call!   V
-  static void display_arg_list( Dynamic::ParameterList_var param_list )
+  static void display_arg_list (Dynamic::ParameterList_var param_list)
   {
     for (unsigned int i= 0u; i < param_list->length(); ++i)
     {
@@ -687,9 +659,7 @@ public:
     }
   }
 
-  void receive_request(
-    PortableInterceptor::ServerRequestInfo_ptr ri
- ) override
+  void receive_request (PortableInterceptor::ServerRequestInfo_ptr ri) override
   {
     ACE_DEBUG( (LM_INFO, "AnInterceptor::receive_request\n") );
     Dynamic::ParameterList
@@ -702,9 +672,7 @@ public:
   // deleted (due to the display_arg_list( Dynamic::ParameterList_var ))
   // going out of scope, the "Owned" out pointer 'Argument B' would
   // be premiturely deleted before being sent back to the client.
-  void send_reply(
-    PortableInterceptor::ServerRequestInfo_ptr ri
- ) override
+  void send_reply (PortableInterceptor::ServerRequestInfo_ptr ri) override
   {
     ACE_DEBUG( (LM_INFO, "AnInterceptor::send_reply\n") );
     Dynamic::ParameterList
@@ -717,14 +685,10 @@ public:
     ACE_DEBUG( (LM_INFO, "\n") );
   }
 
-  void send_exception(
-    PortableInterceptor::ServerRequestInfo_ptr
-  ) override
+  void send_exception (PortableInterceptor::ServerRequestInfo_ptr) override
   {
   }
-  void send_other(
-    PortableInterceptor::ServerRequestInfo_ptr
- ) override
+  void send_other (PortableInterceptor::ServerRequestInfo_ptr) override
   {
   }
 };
@@ -739,15 +703,11 @@ public:
     this->interceptor_= interceptor;
   }
 
-  void pre_init(
-    PortableInterceptor::ORBInitInfo_ptr
- ) override
+  void pre_init (PortableInterceptor::ORBInitInfo_ptr) override
   {
   }
 
-  void post_init(
-     PortableInterceptor::ORBInitInfo_ptr info
- ) override
+  void post_init (PortableInterceptor::ORBInitInfo_ptr info) override
    {
      info->add_server_request_interceptor( interceptor_ );
    }
@@ -789,7 +749,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       phooeyObj= rootPOA->id_to_reference( phooeyId.in() );
     CORBA::String_var
       stringifiedObj= orb->object_to_string( phooeyObj.in() );
-    ofstream file( ACE_TEXT_ALWAYS_CHAR(ior_output_file) );
+    ofstream file (ACE_TEXT_ALWAYS_CHAR (ior_output_file));
     file << stringifiedObj;
     file.close();
 
@@ -799,12 +759,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     orb->destroy( );
   }
-  catch (CORBA::SystemException const& exception)
+  catch (CORBA::SystemException const & exception)
   {
     exception._tao_print_exception ("CORBA::SystemException: ");
     return -1;
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
   {
     ex._tao_print_exception ("CORBA::Exception: ");
     return -1;

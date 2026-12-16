@@ -44,7 +44,7 @@ Client_Task::svc ()
           this->test_double_seq ();
         }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       return 0;
     }

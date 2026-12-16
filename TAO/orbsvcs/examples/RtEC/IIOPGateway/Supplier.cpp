@@ -30,9 +30,9 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
   try
     {
       // First parse our command line options
-      if (this->parse_args(argc, argv) != 0)
+      if (this->parse_args (argc, argv) != 0)
       {
-         return -1;
+        return -1;
       }
 
       // ORB initialization boiler plate...
@@ -126,7 +126,7 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
       // Destroy the POA
       poa->destroy (1, 0);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Supplier::run");
       return 1;

@@ -7,7 +7,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
 
-ACE_TCHAR const *ior_output_file = ACE_TEXT ("client.ior");
+ACE_TCHAR const* ior_output_file = ACE_TEXT ("client.ior");
 int nr_threads = 1;
 
 int

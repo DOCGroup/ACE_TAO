@@ -8,7 +8,7 @@ ACE_TCHAR const *ior = ACE_TEXT ("corbaloc:iiop:localhost:12345/MyObjectKey");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -46,8 +46,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (result)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) got true from _validate_connection\n"),
-                          1);
+                             " (%P|%t) got true from _validate_connection\n"),
+                            1);
         }
     }
   catch (CORBA::TRANSIENT const &)

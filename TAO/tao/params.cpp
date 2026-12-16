@@ -234,7 +234,7 @@ TAO_ORB_Parameters::check_preferred_interfaces_string (char const *s)
 #if !defined (ACE_HAS_IPV6)
           // Can't use this as assignment operator when IPv6 decimal
           // addresses may be involved.
-    case ':':
+        case ':':
 #endif /* ACE_HAS_IPV6 */
     case '=':
       if (!expect_assign)
@@ -276,7 +276,7 @@ TAO_ORB_Parameters::check_preferred_interfaces_string (char const *s)
 bool
 TAO_ORB_Parameters::preferred_interfaces (char const *s)
 {
-  bool const valid= check_preferred_interfaces_string (s);
+  bool const valid = check_preferred_interfaces_string (s);
   if (valid)
     {
       // Append any valid string to those already specified

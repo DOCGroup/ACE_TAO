@@ -79,7 +79,7 @@ protected:
 private:
   /// Helper.  Given key and mcast address in string form, add them to
   /// the mapping.
-  int add_entry (char const * key, char const * mcast_addr);
+  int add_entry (char const *key, char const *mcast_addr);
 
   /// Flag indicating whether this address server maps event source or
   /// event type to mcast groups.

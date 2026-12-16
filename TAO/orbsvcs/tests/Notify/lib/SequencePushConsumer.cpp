@@ -38,8 +38,7 @@ TAO_Notify_Tests_SequencePushConsumer::disconnect_sequence_push_consumer ()
 
 void
 TAO_Notify_Tests_SequencePushConsumer::push_structured_events
-   (CosNotification::EventBatch const &/*notifications*/
-    )
+   (CosNotification::EventBatch const &/*notifications*/)
 {
   // NOP
 }

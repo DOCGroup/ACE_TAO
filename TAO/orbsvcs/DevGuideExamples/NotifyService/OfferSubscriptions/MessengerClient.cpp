@@ -2,16 +2,15 @@
 #include "orbsvcs/CosNamingC.h"
 #include <iostream>
 
-
-int ACE_TMAIN(int argc, ACE_TCHAR * argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 {
   try
   {
     // Initialize orb
-    CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
     CORBA::Object_var rootObj =
-                      orb->resolve_initial_references("NameService");
+                      orb->resolve_initial_references ("NameService");
 
     CosNaming::NamingContext_var rootContext =
                       CosNaming::NamingContext::_narrow(rootObj.in());
@@ -35,7 +34,7 @@ int ACE_TMAIN(int argc, ACE_TCHAR * argv[])
                              message.inout());
   }
 
-  catch(CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
     std::cerr << "Caught exception: " << ex << std::endl;
     return 1;

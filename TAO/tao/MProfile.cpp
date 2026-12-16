@@ -351,11 +351,11 @@ TAO_MProfile::give_shared_profile (TAO_Profile *pfile)
     if (pfile->tag() == this->pfiles_[i]->tag() &&
         pfile->compare_key(this->pfiles_[i]))
       {
-        this->pfiles_[i]->add_generic_endpoint(pfile->endpoint());
-        pfile->_decr_refcnt();
+        this->pfiles_[i]->add_generic_endpoint (pfile->endpoint ());
+        pfile->_decr_refcnt ();
         return i;
       }
-  return this->give_profile(pfile, 0);
+  return this->give_profile (pfile, 0);
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

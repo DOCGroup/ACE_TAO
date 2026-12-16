@@ -5,7 +5,7 @@
 #include <ace/Get_Opt.h>
 #include "ace/OS_NS_unistd.h"
 
-ACE_TCHAR const * ior_output_file = ACE_TEXT ("serverB.ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT ("serverB.ior");
 // server_notify_delay between resolving RootPOA init ref and create_POA.
 int server_notify_delay = 0;
 
@@ -25,7 +25,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
           server_notify_delay = ACE_OS::atoi (get_opts.opt_arg ());
           break;
         case '?':
-          default:
+        default:
           ACE_ERROR_RETURN ((LM_ERROR,
                            "usage:  %s "
                            "-o <iorfile> -l <server_notify_delay>"

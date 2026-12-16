@@ -61,7 +61,7 @@ public:
   ~TAO_PortableGroup_Acceptor_Registry ();
 
   /// Open an acceptor based on a tagged profile.
-  void open (TAO_Profile const* profile, TAO_ORB_Core &orb_core);
+  void open (TAO_Profile const *profile, TAO_ORB_Core &orb_core);
 
   /// Close all open acceptors.
   int close_all ();
@@ -71,13 +71,10 @@ public:
 
 protected:
   /// Helper function to open a group acceptor.
-  void open_i (TAO_Profile const* profile,
-               TAO_ORB_Core &orb_core,
-               TAO_ProtocolFactorySetItor &factory);
+  void open_i (TAO_Profile const *profile, TAO_ORB_Core &orb_core, TAO_ProtocolFactorySetItor &factory);
 
   /// Find an acceptor by using a profile.
-  int find (TAO_Profile const* profile,
-            Entry *&entry);
+  int find (TAO_Profile const *profile, Entry *&entry);
 
 private:
   // The acceptor registry should not be copied.

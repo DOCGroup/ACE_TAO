@@ -69,7 +69,7 @@ Client_Task::svc ()
       this->remote_ref_->shutdown ();
     }
 
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

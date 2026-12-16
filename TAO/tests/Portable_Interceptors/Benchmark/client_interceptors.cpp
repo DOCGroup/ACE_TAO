@@ -237,7 +237,7 @@ Vault_Client_Request_Dynamic_Interceptor::send_request (
 {
   CORBA::String_var op = ri->operation ();
 
- if (std::strcmp (op.in (), "authenticate") == 0)
+  if (std::strcmp (op.in (), "authenticate") == 0)
     {
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
@@ -248,7 +248,7 @@ Vault_Client_Request_Dynamic_Interceptor::send_request (
       paramlist[i].argument >>= user;
     }
 
- if (std::strcmp (op.in (), "update_records") == 0)
+  if (std::strcmp (op.in (), "update_records") == 0)
     {
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();

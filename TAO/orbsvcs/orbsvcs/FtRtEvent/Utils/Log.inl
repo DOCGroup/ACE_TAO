@@ -19,14 +19,14 @@ namespace TAO_FTRTEC {
   }
 
   ACE_INLINE
-  void Log::hexdump(unsigned int level, char const* buf, size_t len, ACE_TCHAR const* msg)
+  void Log::hexdump(unsigned int level, char const *buf, size_t len, ACE_TCHAR const *msg)
   {
     if (Log::log_level_ >= level)
       ORBSVCS_HEX_DUMP((LM_DEBUG, buf, len, msg));
   }
 #else // NDEBUG
   ACE_INLINE
-  Log::Log (unsigned int, ACE_TCHAR const*, ...)
+  Log::Log (unsigned int, ACE_TCHAR const *, ...)
   {
   }
 
@@ -42,7 +42,7 @@ namespace TAO_FTRTEC {
   }
 
   ACE_INLINE
-  void Log::hexdump(unsigned int, char const*, size_t, ACE_TCHAR const*)
+  void Log::hexdump(unsigned int, char const *, size_t, ACE_TCHAR const *)
   {
   }
 #endif

@@ -19,7 +19,7 @@ Server_Task::svc ()
           this->echo_->echo_payload (payload);
         }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       return -1;
     }

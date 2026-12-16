@@ -20,7 +20,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CosNaming::Name name;
       name.length (1);
-      name[0].id = CORBA::string_dup("MyEventChannel");
+      name[0].id = CORBA::string_dup ("MyEventChannel");
       CORBA::Object_var ecObj = naming_context->resolve(name);
 
       CosNotifyChannelAdmin::EventChannel_var ec =
@@ -41,7 +41,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
          PortableServer::POA::_narrow (poa_object.in());
 
       PortableServer::Servant_var<StructuredEventConsumer_i> servant =
-        new StructuredEventConsumer_i(orb.in());
+        new StructuredEventConsumer_i (orb.in ());
 
       PortableServer::ObjectId_var objectId = poa->activate_object (servant.in());
 
@@ -53,7 +53,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CosNotifyChannelAdmin::ProxyID consumeradmin_proxy_id;
 
       CosNotifyChannelAdmin::ProxySupplier_var proxy_supplier =
-        consumer_admin->obtain_notification_push_supplier(
+        consumer_admin->obtain_notification_push_supplier (
           CosNotifyChannelAdmin::STRUCTURED_EVENT,
           consumeradmin_proxy_id);
 
@@ -61,7 +61,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       supplier_proxy = CosNotifyChannelAdmin::StructuredProxyPushSupplier::
        _narrow(proxy_supplier.in());
 
-      supplier_proxy->connect_structured_push_consumer(consumer.in());
+      supplier_proxy->connect_structured_push_consumer (consumer.in ());
 
       CosNotification::EventTypeSeq added (1);
       CosNotification::EventTypeSeq removed (1);
@@ -80,12 +80,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate();
 
-      orb->run();
+      orb->run ();
     }
-  catch (CORBA::Exception const & ex)
+  catch (CORBA::Exception const &ex)
     {
       std::cerr << "Caught exception: " << ex << std::endl;
-        return 1;
+      return 1;
     }
 
   return 0;

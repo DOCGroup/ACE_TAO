@@ -16,7 +16,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       for (int i = 1; i < argc; i++)
         {
-          if (ACE_OS::strcasecmp(argv[i], ACE_TEXT("-k")) == 0)
+          if (ACE_OS::strcasecmp (argv[i], ACE_TEXT ("-k")) == 0)
             {
               if (argv[i+1] != 0)
                 ior = argv[++i];
@@ -31,10 +31,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       CORBA::Object_var tmp =
-        orb->string_to_object(ior);
+        orb->string_to_object (ior);
 
       RtecUDPAdmin::AddrServer_var as =
-        RtecUDPAdmin::AddrServer::_narrow (tmp.in());
+        RtecUDPAdmin::AddrServer::_narrow (tmp.in ());
 
       if (CORBA::is_nil (as.in ()))
         {
@@ -54,18 +54,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           RtecUDPAdmin::UDP_Address_var udp_addr;
 
-          as->get_address (header, udp_addr.out());
-          switch (udp_addr->_d())
+          as->get_address (header, udp_addr.out ());
+          switch (udp_addr->_d ())
             {
             case RtecUDPAdmin::Rtec_inet:
-              inet_addr.set(udp_addr->v4_addr().port,
-                            udp_addr->v4_addr().ipaddr);
+              inet_addr.set (udp_addr->v4_addr ().port,
+                             udp_addr->v4_addr ().ipaddr);
               break;
             case RtecUDPAdmin::Rtec_inet6:
 #if defined (ACE_HAS_IPV6)
-              inet_addr.set_type(PF_INET6);
-              inet_addr.set_address(udp_addr->v6_addr().ipaddr,16,0);
-              inet_addr.set_port_number(udp_addr->v6_addr().port);
+              inet_addr.set_type (PF_INET6);
+              inet_addr.set_address (udp_addr->v6_addr ().ipaddr, 16, 0);
+              inet_addr.set_port_number (udp_addr->v6_addr ().port);
 #else
               ACE_ERROR_RETURN ((LM_ERROR,
                                  "ERROR: address server returned "
@@ -75,7 +75,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               break;
             }
         }
-      catch (::CORBA::BAD_OPERATION const &)
+      catch (::CORBA::BAD_OPERATION const&)
         {
           // server only supports IPv4
            // Grab the right mcast group for this event...
@@ -93,18 +93,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           RtecUDPAdmin::UDP_Address_var udp_addr;
 
-          as->get_address (header, udp_addr.out());
-          switch (udp_addr->_d())
+          as->get_address (header, udp_addr.out ());
+          switch (udp_addr->_d ())
             {
             case RtecUDPAdmin::Rtec_inet:
-              inet_addr.set(udp_addr->v4_addr().port,
-                            udp_addr->v4_addr().ipaddr);
+              inet_addr.set (udp_addr->v4_addr ().port,
+                             udp_addr->v4_addr ().ipaddr);
               break;
             case RtecUDPAdmin::Rtec_inet6:
 #if defined (ACE_HAS_IPV6)
-              inet_addr.set_type(PF_INET6);
-              inet_addr.set_address(udp_addr->v6_addr().ipaddr,16,0);
-              inet_addr.set_port_number(udp_addr->v6_addr().port);
+              inet_addr.set_type (PF_INET6);
+              inet_addr.set_address (udp_addr->v6_addr ().ipaddr, 16, 0);
+              inet_addr.set_port_number (udp_addr->v6_addr ().port);
 #else
               ACE_ERROR_RETURN ((LM_ERROR,
                                  "ERROR: address server returned "
@@ -114,7 +114,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               break;
             }
         }
-      catch (::CORBA::BAD_OPERATION const &)
+      catch (::CORBA::BAD_OPERATION const&)
         {
           // server only supports IPv4
            // Grab the right mcast group for this event...

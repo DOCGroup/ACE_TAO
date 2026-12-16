@@ -13,7 +13,7 @@ const ACE_TCHAR *ior_input_file = ACE_TEXT ("file://inner.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:i:n"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:i:n"));
   int c;
 
   while ((c = get_opts ()) != -1)

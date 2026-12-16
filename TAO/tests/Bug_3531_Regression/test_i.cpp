@@ -42,7 +42,7 @@ Simple_Server_i::test_method (Simple_Server_ptr objref)
         }
     }
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) leaving test_method\n"));
-  return CORBA::string_dup("Hello world");
+  return CORBA::string_dup ("Hello world");
 }
 
 void

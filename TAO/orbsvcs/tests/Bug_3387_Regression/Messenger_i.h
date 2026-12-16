@@ -16,11 +16,9 @@ class  Messenger_i : public POA_Messenger
 
   ~Messenger_i () override;
 
-  CORBA::Boolean send_message (char const *user_name,
-                               char const *subject,
-                               char *&message) override;
+  CORBA::Boolean send_message (char const *user_name, char const *subject, char *&message) override;
 
- private:
+private:
   CORBA::ORB_var orb_;
   CosNotifyChannelAdmin::StructuredProxyPushConsumer_var consumer_proxy_;
 };

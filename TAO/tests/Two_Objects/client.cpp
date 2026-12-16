@@ -6,7 +6,7 @@ const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("r:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("r:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -30,7 +30,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -50,7 +50,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Narrow the object reference to the appropriate type
       Two_Objects_Test::Object_Factory_var factory =
-        Two_Objects_Test::Object_Factory::_narrow(tmp.in ());
+        Two_Objects_Test::Object_Factory::_narrow (tmp.in ());
 
       if (CORBA::is_nil (factory.in ()))
         {
@@ -64,8 +64,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       Two_Objects_Test::Second_var second;
 
       // Use the factory object to create the first and second interfaces
-      first = factory->create_first();
-      second = factory->create_second();
+      first = factory->create_first ();
+      second = factory->create_second ();
 
       // Call the oneway method
       first->oneway_method ();
@@ -82,7 +82,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

@@ -9,7 +9,8 @@ TAO_Network_Priority_Mapping_Manager_var::TAO_Network_Priority_Mapping_Manager_v
 {}
 
 ACE_INLINE
-TAO_Network_Priority_Mapping_Manager_var::TAO_Network_Priority_Mapping_Manager_var (TAO_Network_Priority_Mapping_Manager_ptr p)
+TAO_Network_Priority_Mapping_Manager_var::TAO_Network_Priority_Mapping_Manager_var (
+  TAO_Network_Priority_Mapping_Manager_ptr p)
   : ptr_ (p)
 {}
 
@@ -135,7 +136,8 @@ TAO_Network_Priority_Mapping_Manager_var::upcast (void *src)
 // Inline operations for class TAO_Network_Priority_Mapping_Manager_out
 
 ACE_INLINE
-TAO_Network_Priority_Mapping_Manager_out::TAO_Network_Priority_Mapping_Manager_out (TAO_Network_Priority_Mapping_Manager_ptr &p)
+TAO_Network_Priority_Mapping_Manager_out::TAO_Network_Priority_Mapping_Manager_out (
+  TAO_Network_Priority_Mapping_Manager_ptr &p)
   : ptr_ (p)
 {
   this->ptr_ = ::TAO_Network_Priority_Mapping_Manager::_nil ();

@@ -205,7 +205,7 @@ push_structured_event (StructuredEvent const& e)
   char* buffer = reinterpret_cast<char*> (seq.get_buffer ());
 
   {
-    char* buf = buffer;
+    char *buf = buffer;
 
     for (ACE_Message_Block const* mb = cdr.begin ();
          mb != nullptr;
@@ -219,15 +219,12 @@ push_structured_event (StructuredEvent const& e)
   socket_.send (buffer, size);
 }
 
-
-void
-Gate::disconnect_structured_push_consumer ()
+void Gate::disconnect_structured_push_consumer ()
 {
   // We don't care.
 }
 
-void
-Gate::offer_change (EventTypeSeq const&, EventTypeSeq const&)
+void Gate::offer_change (EventTypeSeq const&, EventTypeSeq const&)
 {
   // We don't care.
 }

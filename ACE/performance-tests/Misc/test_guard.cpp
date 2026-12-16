@@ -35,7 +35,7 @@ char const *test_name[TEST_END] = { "ACE_Guard" };
 guard_func test_function=guard;
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   ACE_Profile_Timer timer;
 
@@ -44,7 +44,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   int iterations = DEFAULT_ITERATIONS;
   int c, i;
 
-  while ((c = get_opt()) != -1)
+  while ((c = get_opt ()) != -1)
     switch (c)
       {
       case 'g':

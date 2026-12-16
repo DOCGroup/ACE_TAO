@@ -21,28 +21,27 @@ public:
   class NotFound {};
 
   void
-  insert (RecordIdType const& ri, RecordValueType const& rv)
+  insert (RecordIdType const &ri, RecordValueType const &rv)
   {
     if (map_.bind (ri, rv) != 0) throw Duplicate ();
   }
 
   bool
-  contains (RecordIdType const& ri) const
+  contains (RecordIdType const &ri) const
   {
     // Guess what: ACE_RB_Tree::find() is not const.
     //
-    Map_& m = const_cast<Map_&> (map_);
+    Map_ &m = const_cast<Map_ &> (map_);
 
     RecordValueType tmp;
 
     return m.find (ri, tmp) == 0;
   }
 
-
-  RecordValueType const&
-  lookup (RecordIdType const& ri) const
+  RecordValueType const &
+  lookup (RecordIdType const &ri) const
   {
-    Map_& m = const_cast<Map_&> (map_);
+    Map_ &m = const_cast<Map_ &> (map_);
 
     typename Map_::ENTRY* entry {};
 

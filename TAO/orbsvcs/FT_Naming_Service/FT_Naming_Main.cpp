@@ -14,11 +14,11 @@ public:
 
   void operator() (int which_signal) override;
 private:
-  TAO_FT_Naming_Service& ns_;
+  TAO_FT_Naming_Service & ns_;
 };
 
-Naming_Svc_Shutdown::Naming_Svc_Shutdown (TAO_FT_Naming_Service& ns)
-  : ns_(ns)
+Naming_Svc_Shutdown::Naming_Svc_Shutdown (TAO_FT_Naming_Service & ns)
+  : ns_ (ns)
 {
 }
 
@@ -34,14 +34,13 @@ Naming_Svc_Shutdown::operator() (int which_signal)
 
 // Driver function for the TAO FT Naming Service.
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   TAO_FT_Naming_Service naming_service;
 
   // Stuff to insure that we're gracefully shut down...
   Naming_Svc_Shutdown killer (naming_service);
-  Service_Shutdown kill_contractor(killer);
+  Service_Shutdown kill_contractor (killer);
 
   if (naming_service.init (argc, argv) == -1)
     ORBSVCS_ERROR_RETURN ((LM_ERROR,

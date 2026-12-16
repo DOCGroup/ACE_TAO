@@ -292,8 +292,7 @@ IdAssignment::default_supplier_admin_test (CosNotifyChannelAdmin::ChannelID chan
 void
 IdAssignment::destroy_consumer_admin (
     CosNotifyChannelAdmin::ChannelID channel_id,
-    CosNotifyChannelAdmin::AdminID admin_id
-  )
+    CosNotifyChannelAdmin::AdminID admin_id)
 {
   CosNotifyChannelAdmin::EventChannel_var ec =
     this->notify_factory_->get_event_channel (channel_id);
@@ -324,8 +323,7 @@ IdAssignment::destroy_consumer_admin (
 void
 IdAssignment::destroy_supplier_admin (
     CosNotifyChannelAdmin::ChannelID channel_id,
-    CosNotifyChannelAdmin::AdminID admin_id
-  )
+    CosNotifyChannelAdmin::AdminID admin_id)
 {
   CosNotifyChannelAdmin::EventChannel_var ec =
     this->notify_factory_->get_event_channel (channel_id);
@@ -484,7 +482,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       test.run_test ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Error: ");
       return 1;

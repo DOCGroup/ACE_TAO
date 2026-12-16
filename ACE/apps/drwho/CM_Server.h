@@ -24,7 +24,7 @@ public:
   int open (short port_number) override;
   int receive (int timeout = 0) override;
   int send () override;
-  int mux (char *packet, int &packet_length) override   = 0;
+  int mux (char *packet, int &packet_length) override = 0;
   int demux (char *packet, int &packet_length) override = 0;
 };
 

@@ -26,25 +26,24 @@ public:
    * @param mt Specifies whether multithreaded ORB is used.
    */
   Basic_Replication_Strategy(bool mt);
-  ~Basic_Replication_Strategy() override;
+  ~Basic_Replication_Strategy () override;
 
   void check_validity() override;
 
-  void replicate_request(FTRT::State const& state,
+  void replicate_request (FTRT::State const & state,
     RollbackOperation rollback,
     FtRtecEventChannelAdmin::ObjectId const& oid) override;
-  void add_member(FTRT::ManagerInfo const& info,
-                  CORBA::ULong object_group_ref_version) override;
+  void add_member (FTRT::ManagerInfo const & info, CORBA::ULong object_group_ref_version) override;
 
   int acquire_read () override;
   int acquire_write () override;
   int release () override;
 
 private:
-  Basic_Replication_Strategy(Basic_Replication_Strategy const&) = delete;
-  Basic_Replication_Strategy(Basic_Replication_Strategy&&) = delete;
-  Basic_Replication_Strategy& operator=(Basic_Replication_Strategy const&) = delete;
-  Basic_Replication_Strategy& operator=(Basic_Replication_Strategy&&) = delete;
+  Basic_Replication_Strategy (Basic_Replication_Strategy const &) = delete;
+  Basic_Replication_Strategy (Basic_Replication_Strategy &&) = delete;
+  Basic_Replication_Strategy & operator= (Basic_Replication_Strategy const &) = delete;
+  Basic_Replication_Strategy & operator= (Basic_Replication_Strategy &&) = delete;
 
   FTRT::SequenceNumber sequence_num_;
   ACE_SYNCH_RECURSIVE_MUTEX* mutex_;

@@ -16,8 +16,7 @@
   *
   */
 class DllOrb_Export DllOrb
-:
-  public ACE_Task_Base
+  : public ACE_Task_Base
 {
   public:
     /// Default constructor.
@@ -32,8 +31,8 @@ class DllOrb_Export DllOrb
 
     int fini () override;
 
-  protected:
-    int svc () override;
+protected:
+  int svc () override;
 
   // private methods and instance variables
   private:

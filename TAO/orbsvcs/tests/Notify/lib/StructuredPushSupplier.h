@@ -52,7 +52,8 @@ using TAO_Notify_Tests_StructuredPushSupplier_Base =
  *
  * @brief StructuredPushSupplier Implementation.
  */
-class TAO_NOTIFY_TEST_Export TAO_Notify_Tests_StructuredPushSupplier : public TAO_Notify_Tests_StructuredPushSupplier_Base
+class TAO_NOTIFY_TEST_Export TAO_Notify_Tests_StructuredPushSupplier
+  : public TAO_Notify_Tests_StructuredPushSupplier_Base
 {
   using Peer_Traits = TAO_Notify_Tests_StructuredPushSupplier_Traits;
   using Admin_Traits = Peer_Traits::Admin_Traits;
@@ -65,7 +66,7 @@ public:
   virtual ~TAO_Notify_Tests_StructuredPushSupplier ();
 
   /// Send one event.
-  virtual void send_event (CosNotification::StructuredEvent const& event);
+  virtual void send_event (CosNotification::StructuredEvent const & event);
 
 protected:
   /// Connect to Peer.

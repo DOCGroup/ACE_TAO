@@ -102,7 +102,7 @@ ACE_Tokens::owner ()
   return (ACE_TPQ_Entry *) this->waiters_.head ();
 }
 
-ACE_INLINE ACE_TCHAR const*
+ACE_INLINE ACE_TCHAR const *
 ACE_Tokens::owner_id ()
 {
   ACE_TRACE ("ACE_Tokens::owner_id");
@@ -112,7 +112,7 @@ ACE_Tokens::owner_id ()
     return this->owner ()->client_id ();
 }
 
-ACE_INLINE ACE_TCHAR const*
+ACE_INLINE ACE_TCHAR const *
 ACE_Tokens::name ()
 {
   ACE_TRACE ("ACE_Tokens::name");
@@ -192,7 +192,7 @@ ACE_Token_Name::name (ACE_TCHAR const *new_name)
   ACE_OS::strsncpy (this->token_name_, (ACE_TCHAR *) new_name, n);
 }
 
-ACE_INLINE ACE_TCHAR const*
+ACE_INLINE ACE_TCHAR const *
 ACE_Token_Name::name () const
 {
   ACE_TRACE ("ACE_Token_Name::name");

@@ -50,7 +50,8 @@ int parse_args(int argc, ACE_TCHAR* argv[])
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  try{
+  try
+  {
     CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv) == -1)
@@ -75,14 +76,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     if (id.length()) {
       CORBA::Object_var namng_contex_object =
-        orb->resolve_initial_references("NameService");
+        orb->resolve_initial_references ("NameService");
 
       CosNaming::NamingContext_var naming_context =
-        CosNaming::NamingContext::_narrow(namng_contex_object.in());
+        CosNaming::NamingContext::_narrow (namng_contex_object.in ());
 
       // register to naming service
-      CosNaming::Name name(1);
-      name.length(1);
+      CosNaming::Name name (1);
+      name.length (1);
       name[0].id = CORBA::string_dup(id.c_str());
       if (kind.length())
         name[0].kind = CORBA::string_dup(kind.c_str());
@@ -115,9 +116,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
 
-    orb->run();
+    orb->run ();
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
   {
     ex._tao_print_exception ("A CORBA Exception occurred.");
   }

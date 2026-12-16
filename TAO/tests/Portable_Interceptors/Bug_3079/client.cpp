@@ -15,7 +15,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                        "Wrong number of arguments.\n"),
                       -1);
 
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("p:f:s:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("p:f:s:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -42,7 +42,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int status = 0;
 
@@ -101,7 +101,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return -1;

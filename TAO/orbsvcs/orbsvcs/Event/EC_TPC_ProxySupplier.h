@@ -32,8 +32,8 @@ public:
 
   // = The RtecEventChannelAdmin::ProxyPushSupplier methods...
   void connect_push_consumer (
-                RtecEventComm::PushConsumer_ptr push_consumer,
-                RtecEventChannelAdmin::ConsumerQOS const &qos) override;
+    RtecEventComm::PushConsumer_ptr push_consumer,
+    RtecEventChannelAdmin::ConsumerQOS const &qos) override;
 
   virtual void disconnect_push_supplier () override;
 

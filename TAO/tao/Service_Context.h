@@ -113,8 +113,8 @@ public:
 
   /// @name Marshaling and demarshaling the list
   /// @{
-  int encode (TAO_OutputCDR& cdr) const;
-  int decode (TAO_InputCDR& cdr);
+  int encode (TAO_OutputCDR &cdr) const;
+  int decode (TAO_InputCDR &cdr);
   /// @}
 
   /// Return the underlying service context list

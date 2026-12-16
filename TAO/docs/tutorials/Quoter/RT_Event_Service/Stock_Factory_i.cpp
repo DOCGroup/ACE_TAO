@@ -34,9 +34,9 @@ Quoter_Stock_Factory_i::destroy_stock_objects ()
 
 void
 Quoter_Stock_Factory_i::load_stock_objects (
-      PortableServer::POA_ptr poa,
-      PortableServer::POAManager_ptr poa_manager,
-      RtecEventChannelAdmin::SupplierAdmin_ptr supplier_admin)
+  PortableServer::POA_ptr poa,
+  PortableServer::POAManager_ptr poa_manager,
+  RtecEventChannelAdmin::SupplierAdmin_ptr supplier_admin)
 {
   if (!CORBA::is_nil (this->stock_factory_poa_.in ()))
     return;

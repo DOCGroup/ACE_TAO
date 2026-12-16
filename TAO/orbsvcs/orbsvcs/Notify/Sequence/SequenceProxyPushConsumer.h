@@ -43,7 +43,7 @@ public:
 
   const char * get_proxy_type_name () const override;
 
-  void load_attrs (TAO_Notify::NVPList const& attrs) override;
+  void load_attrs (TAO_Notify::NVPList const &attrs) override;
   void validate () override;
   virtual void configure(TAO_Notify_SupplierAdmin & admin, CosNotifyChannelAdmin::ProxyID_out proxy_id);
 
@@ -60,7 +60,7 @@ protected:
 
   void connect_sequence_push_supplier (CosNotifyComm::SequencePushSupplier_ptr push_supplier) override;
 
-  void push_structured_events (CosNotification::EventBatch const & notifications) override;
+  void push_structured_events (CosNotification::EventBatch const &notifications) override;
 
   void disconnect_sequence_push_consumer () override;
 

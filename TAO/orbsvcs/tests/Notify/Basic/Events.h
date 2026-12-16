@@ -28,8 +28,7 @@ public:
   Event_StructuredPushConsumer (Events *test_client);
 
   // = StructuredPushSupplier methods.
-  void push_structured_event (
-      CosNotification::StructuredEvent const & notification) override;
+  void push_structured_event (CosNotification::StructuredEvent const &notification) override;
 
 protected:
   Events * test_client_;

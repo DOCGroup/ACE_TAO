@@ -49,7 +49,7 @@ TAO::ORBInitializer_Registry::init (int, ACE_TCHAR *[])
 
       this->register_orb_initializer (orb_initializer.in ());
     }
-  catch (::CORBA::Exception const& ex)
+  catch (::CORBA::Exception const &ex)
     {
       if (TAO_debug_level > 0)
         {

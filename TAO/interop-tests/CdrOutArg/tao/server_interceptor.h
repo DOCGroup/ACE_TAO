@@ -27,7 +27,7 @@ public:
   ~Echo_Server_Request_Interceptor () override;
   // dotr.
 
-  char * name () override;
+  char *name () override;
   // Canonical name of the interceptor.
 
   void destroy () override;

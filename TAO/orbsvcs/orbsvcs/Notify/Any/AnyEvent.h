@@ -37,15 +37,15 @@ public:
   ~TAO_Notify_AnyEvent_No_Copy () override;
 
   /// Get the event type.
-  TAO_Notify_EventType const& type () const override;
+  TAO_Notify_EventType const &type () const override;
 
   CORBA::Boolean do_match (CosNotifyFilter::Filter_ptr filter) const override;
 
   /// Convert to CosNotification::Structured type
-  void convert (CosNotification::StructuredEvent& notification) const override;
+  void convert (CosNotification::StructuredEvent &notification) const override;
 
   /// Push event to consumer
-  void push (TAO_Notify_Consumer* consumer) const override;
+  void push (TAO_Notify_Consumer *consumer) const override;
 
   /// Push event to the Event_Forwarder interface
   void push (Event_Forwarder::StructuredProxyPushSupplier_ptr forwarder) const override;
@@ -74,7 +74,7 @@ protected:
 protected:
   // This must be a pointer rather than a reference, because the derived
   // class needs to redirect it to a new copy
-  CORBA::Any const* event_;
+  CORBA::Any const *event_;
 
   /// Our event type.
   static TAO_Notify_EventType event_type_;

@@ -206,7 +206,7 @@ ACE_XtReactor::register_handler_i (ACE_HANDLE handle,
 #if defined ACE_WIN32
   // Let's handle this special case before we do any real work.
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::EXCEPT_MASK))
-    ACE_NOTSUP_RETURN(-1);
+    ACE_NOTSUP_RETURN (-1);
 #endif /* ACE_WIN32 */
 
   int result = ACE_Select_Reactor::register_handler_i (handle,
@@ -280,7 +280,7 @@ ACE_XtReactor::resume_i (ACE_HANDLE handle)
 }
 
 void
-ACE_XtReactor::synchronize_XtInput(ACE_HANDLE handle)
+ACE_XtReactor::synchronize_XtInput (ACE_HANDLE handle)
 {
   ACE_TRACE ("ACE_XtReactor::synchronize_XtInput");
 
@@ -325,13 +325,13 @@ ACE_XtReactor::synchronize_XtInput(ACE_HANDLE handle)
   // Finally, add input handler.
   (*XtID)->id_ = ::XtAppAddInput (this->context_,
                                   (int) handle,
-                                  reinterpret_cast <XtPointer> (condition),
+                                  reinterpret_cast<XtPointer> (condition),
                                   InputCallbackProc,
                                   (XtPointer) this);
 }
 
 int
-ACE_XtReactor::compute_Xt_condition(ACE_HANDLE handle)
+ACE_XtReactor::compute_Xt_condition (ACE_HANDLE handle)
 {
   ACE_TRACE ("ACE_XtReactor::compute_Xt_condition");
 
@@ -413,8 +413,8 @@ ACE_XtReactor::reset_timer_interval
 
 long
 ACE_XtReactor::schedule_timer (ACE_Event_Handler *event_handler,
-                void const *arg,
-                ACE_Time_Value const &delay,
+                               void const *arg,
+                               ACE_Time_Value const &delay,
                                ACE_Time_Value const &interval)
 {
   ACE_TRACE ("ACE_XtReactor::schedule_timer");

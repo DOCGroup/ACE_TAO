@@ -82,28 +82,28 @@ Notify_Sequence_Push_Consumer::push_structured_events (
 
   // The pacing interval is set large enough that it should never come into
   // play unless something goes wrong.
-  if (events.length() != static_cast<size_t>(BATCH_SIZE))
-  {
-    ACE_ERROR((LM_ERROR,
-      "Error : Unexpected batch size %u/%u\n", events.length(),
-      BATCH_SIZE));
-    this->client_.consumer_done (this);
-  }
-  ACE_ASSERT(std::strcmp(events[0].header.variable_header[0].name.in(), "Id") == 0);
+  if (events.length () != static_cast<size_t> (BATCH_SIZE))
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "Error : Unexpected batch size %u/%u\n", events.length(),
+                  BATCH_SIZE));
+      this->client_.consumer_done (this);
+    }
+  ACE_ASSERT (std::strcmp(events[0].header.variable_header[0].name.in(), "Id") == 0);
 
   CORBA::Long id1 = 0;
   CORBA::Long id2 = 0;
   events[0].header.variable_header[0].value >>= id1;
   events[events.length() - 1].header.variable_header[0].value >>= id2;
 
-  ACE_DEBUG((LM_DEBUG, "{%d-%d}\n", id1, id2));
+  ACE_DEBUG ((LM_DEBUG, "{%d-%d}\n", id1, id2));
 
   if (count_ == 1)
   {
     // We sleep long enough after the first batch to ensure that
     // the supplier has time to send all the events. This will allow
     // the notify service to discard all but one batch.
-    ACE_OS::sleep(FIRST_SLEEP_SECS);
+      ACE_OS::sleep (FIRST_SLEEP_SECS);
 
     first_ = id1;
   }
@@ -145,7 +145,7 @@ Notify_Sequence_Push_Consumer::push_structured_events (
   if (count_ == 1 && id1 != expected && discard_policy_ != CosNotification::LifoOrder)
   {
       // We expect to get another batch with the correct one.
-  }
+    }
   else
   {
     this->client_.consumer_done (this);
@@ -153,6 +153,6 @@ Notify_Sequence_Push_Consumer::push_structured_events (
 
   if (count_ > 2)
   {
-    ACE_ERROR((LM_ERROR, "Error : Too many batches received.\n"));
+    ACE_ERROR ((LM_ERROR, "Error : Too many batches received.\n"));
   }
 }

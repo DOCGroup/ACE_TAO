@@ -32,7 +32,7 @@ class NContextExt_Client_i
   /// Initialize the client communication endpoint with the server.
   int init (int argc, ACE_TCHAR *argv[]);
 
- private:
+private:
   /// Parses the arguments passed on the command line.
   int parse_args ();
 

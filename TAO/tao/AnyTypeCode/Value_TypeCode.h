@@ -73,10 +73,10 @@ namespace TAO
       /// @}
 
       /// Accessor for concrete_base_
-      TypeCodeType const& concrete_base() const;
+      TypeCodeType const & concrete_base() const;
 
       /// Accessor for fields_
-      FieldArrayType const& fields() const;
+      FieldArrayType const & fields() const;
 
     protected:
       /**

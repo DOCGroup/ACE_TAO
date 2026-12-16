@@ -24,7 +24,7 @@ class ACE_Allocator;
 template<typename T>
 struct ACE_Unbounded_Set_Default_Comparator
 {
-  bool operator() (T const&lhs, T const&rhs) const;
+  bool operator() (T const &lhs, T const &rhs) const;
 };
 
 template<typename T>

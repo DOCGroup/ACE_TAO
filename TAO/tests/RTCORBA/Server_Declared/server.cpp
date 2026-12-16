@@ -27,7 +27,7 @@ private:
 };
 
 Test_i::Test_i (CORBA::ORB_ptr orb)
-  :  orb_ (CORBA::ORB::_duplicate (orb))
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
@@ -76,7 +76,7 @@ CORBA::Short object_priority = -1;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("p:o:a:b:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("p:o:a:b:"));
   int c, result;
 
   while ((c = get_opts ()) != -1)
@@ -272,10 +272,9 @@ Task::svc ()
 
       ACE_DEBUG ((LM_DEBUG, "Server ORB event loop finished\n\n"));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
-      ex._tao_print_exception (
-        "Unexpected exception caught in Server_Declared test server:");
+      ex._tao_print_exception ("Unexpected exception caught in Server_Declared test server:");
       return -1;
     }
 
@@ -283,7 +282,7 @@ Task::svc ()
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -337,7 +336,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         thread_manager.wait ();
       ACE_ASSERT (result != -1);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

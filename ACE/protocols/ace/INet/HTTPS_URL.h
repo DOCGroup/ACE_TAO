@@ -46,7 +46,7 @@ namespace ACE
 
               u_short default_port () const override;
 
-              static char const* PROTOCOL;
+              static char const * PROTOCOL;
 
               static ACE_CString const& protocol ();
 

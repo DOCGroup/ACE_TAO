@@ -49,12 +49,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       CORBA::ValueFactoryBase_var vf = new Demo_BaseValueFactory();
-      CORBA::String_var repId = Demo::_tc_BaseValue->id();
-      orb->register_value_factory(repId.in(), vf.in());
+      CORBA::String_var repId = Demo::_tc_BaseValue->id ();
+      orb->register_value_factory (repId.in (), vf.in ());
 
       vf = new Demo_NestedValueFactory();
-      repId = Demo::_tc_NestedValue->id();
-      orb->register_value_factory(repId.in(), vf.in());
+      repId = Demo::_tc_NestedValue->id ();
+      orb->register_value_factory (repId.in (), vf.in ());
 
       CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var poa = PortableServer::POA::_narrow (obj.in ());

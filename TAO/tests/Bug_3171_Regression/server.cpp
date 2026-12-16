@@ -20,7 +20,7 @@ int initORB (int threadID);
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("min:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("min:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -120,10 +120,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_DEBUG ((LM_DEBUG, "Event loop finished\n"));
   }
   catch (CORBA::Exception const &ex)
-  {
-    ex._tao_print_exception ("Exception caught:");
-    return 1;
-  }
+    {
+      ex._tao_print_exception ("Exception caught:");
+      return 1;
+    }
 
   return 0;
 }
@@ -199,10 +199,10 @@ initORB (int threadID)
     delete pORBmgr;
   }
   catch (CORBA::Exception const &ex)
-  {
-    ACE_ERROR ((LM_ERROR, "Caught exception: %C\n", ex._info ().c_str ()));
-    return 1;
-  }
+    {
+      ACE_ERROR ((LM_ERROR, "Caught exception: %C\n", ex._info ().c_str ()));
+      return 1;
+    }
 
   return 0;
 }

@@ -9,11 +9,11 @@ class Temperature_Monitor2
 {
 public:
   Temperature_Monitor2 (Temperature_Monitor_Options & opt,
-                        Naming_Context & naming_context,
-                        Naming_Context & shared_context)
-        : opt_(opt),
-          naming_context_(naming_context),
-          shared_context_(shared_context)
+                        Naming_Context &naming_context,
+                        Naming_Context &shared_context)
+        : opt_ (opt),
+          naming_context_ (naming_context),
+          shared_context_ (shared_context)
     { }
 
   void monitor ();

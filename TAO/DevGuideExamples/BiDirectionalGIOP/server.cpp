@@ -36,8 +36,7 @@ parse_args(int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
   {
@@ -92,7 +91,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // We don't want to check for work pending, because we really want
       // to simulate a normal orb->run() while adding the ability to call
       // our routine which calls back to the client.
-      orb->perform_work();
+      orb->perform_work ();
     }
 
     std::cout << "Event loop finished." << std::endl;

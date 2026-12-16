@@ -39,7 +39,7 @@ private:
 
 private:
   /// The data type of the sequence load to be tested
-  ACE_TCHAR const* data_type_;
+  ACE_TCHAR const *data_type_;
 
   /// The size of the sequence data
   int size_;

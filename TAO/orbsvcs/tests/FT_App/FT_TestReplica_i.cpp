@@ -107,7 +107,7 @@ namespace
 //////////////////////////////////////////////////
 // class FT_TestReplica_i construction/destruction
 
-FT_TestReplica_i::FT_TestReplica_i (FT_ReplicaFactory_i * factory, char const * name, unsigned long factory_id)
+FT_TestReplica_i::FT_TestReplica_i (FT_ReplicaFactory_i * factory, char const *name, unsigned long factory_id)
   : death_pending_ (FT_TEST::TestReplica::NOT_YET)
   , verbose_ (1)
   , name_ (name)
@@ -126,8 +126,7 @@ FT_TestReplica_i::~FT_TestReplica_i ()
 //  cout << name_.c_str() << '@' << this->factory_->location() << '#' << this->factory_id_ << " Destruct" << endl;
 }
 
-
-void FT_TestReplica_i::suicide(char const * note)
+void FT_TestReplica_i::suicide(char const *note)
 {
   ACE_OS::fprintf (stdout, "%s@%s#%lu Simulate FAULT_CODE fault: %s\n",
                    name_.c_str(), this->factory_->location(), this->factory_id_, note);
@@ -140,9 +139,9 @@ void FT_TestReplica_i::suicide(char const * note)
 // class FT_TestReplica_i public, non-CORBA interface
 
 //static
-char const * FT_TestReplica_i::repository_id()
+char const *FT_TestReplica_i::repository_id()
 {
-  char const * id =
+  char const *id =
     FT_TEST::_tc_TestReplica->id();
 
   return id;
@@ -183,7 +182,7 @@ PortableServer::ObjectId FT_TestReplica_i::object_id()const
  * @param orbManager our ORB -- we keep var to it.
  * @return zero for success; nonzero is process return code for failure.
  */
-int FT_TestReplica_i::init (CORBA::ORB_var & orb, ACE_TCHAR const* file_persistent)
+int FT_TestReplica_i::init (CORBA::ORB_var & orb, ACE_TCHAR const *file_persistent)
 {
   this->orb_ = orb;
 
@@ -302,10 +301,9 @@ void FT_TestReplica_i::set_state (FT::State const & s)
 }
 
 void FT_TestReplica_i::tao_update_object_group (
-    char const * iogr,
+    char const *iogr,
     PortableGroup::ObjectGroupRefVersion version,
-    CORBA::Boolean is_primary
-  )
+    CORBA::Boolean is_primary)
 {
   ACE_UNUSED_ARG (iogr);
   ACE_UNUSED_ARG (version);
@@ -405,7 +403,7 @@ void FT_TestReplica_i::request_quit()
 
 void FT_TestReplica_i::store(long counter)
 {
-  FILE * f = ACE_OS::fopen(this->name_persistent_storage, "w");
+  FILE *f = ACE_OS::fopen(this->name_persistent_storage, "w");
   if(f != nullptr)
   {
     unsigned char* buffer = 0;
@@ -426,7 +424,7 @@ void FT_TestReplica_i::store(long counter)
 long FT_TestReplica_i::load ()
 {
   long counter = 0;
-  FILE * f = ACE_OS::fopen(this->name_persistent_storage,"r");
+  FILE *f = ACE_OS::fopen(this->name_persistent_storage, "r");
   if(f != nullptr)
   {
     unsigned char buffer[sizeof(long)];

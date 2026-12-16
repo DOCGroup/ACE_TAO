@@ -9,14 +9,14 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 IIOPEndpointValue_i::IIOPEndpointValue_i ()
-  :host_(""),
+  : host_ (""),
    port_(0)
 {
 }
 
 IIOPEndpointValue_i::IIOPEndpointValue_i (char const* host, CORBA::UShort port)
-  :host_(host),
-   port_(port)
+  : host_ (host),
+    port_ (port)
 {
   if (this->addr_.set(port, host) != 0 || host == nullptr || host[0] == 0)
     this->addr_.set_type (-1);

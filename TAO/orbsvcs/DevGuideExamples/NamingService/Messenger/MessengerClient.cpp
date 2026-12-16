@@ -5,14 +5,15 @@
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  try {
+  try
+  {
     // Initialize orb
     CORBA::ORB_var orb = CORBA::ORB_init( argc, argv );
 
     // Find the Naming Service
     CORBA::Object_var naming_obj = orb->resolve_initial_references("NameService");
     CosNaming::NamingContextExt_var root =
-      CosNaming::NamingContextExt::_narrow(naming_obj.in());
+      CosNaming::NamingContextExt::_narrow (naming_obj.in ());
     if (CORBA::is_nil(root.in())) {
       std::cerr << "Nil Naming Context reference" << std::endl;
       return 1;
@@ -26,10 +27,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::Object_var obj = CORBA::Object::_nil();
     while (CORBA::is_nil(obj.in())) {
       try {
-        obj = root->resolve_str("example/Messenger");
+        obj = root->resolve_str ("example/Messenger");
       } catch (CosNaming::NamingContext::NotFound const&) {
         // Sleep for a second and try again
-        ACE_OS::sleep(1);
+        ACE_OS::sleep (1);
       }
     }
 
@@ -40,14 +41,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-    CORBA::String_var message = CORBA::string_dup("Hello!");
+    CORBA::String_var message = CORBA::string_dup ("Hello!");
 
     // Send a message
-    messenger->send_message("TAO User", "TAO Test", message.inout());
+    messenger->send_message ("TAO User", "TAO Test", message.inout ());
 
     std::cout << "Message was sent" << std::endl;
 
-    orb->destroy();
+    orb->destroy ();
   }
   catch(const CORBA::Exception& ex) {
     std::cerr << "Caught a CORBA exception: " << ex << std::endl;

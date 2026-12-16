@@ -71,9 +71,7 @@ template<typename S_var,
 CORBA::Boolean
 TAO::Out_Var_Array_SArgument_T<S_var,
                                S_forany,
-                               Insert_Policy>::marshal (
-    TAO_OutputCDR & cdr
-  )
+                               Insert_Policy>::marshal (TAO_OutputCDR & cdr)
 {
   S_forany tmp (this->x_.ptr ());
   return cdr << tmp;
@@ -100,9 +98,7 @@ template<typename S_var,
 CORBA::Boolean
 TAO::Ret_Var_Array_SArgument_T<S_var,
                                S_forany,
-                               Insert_Policy>::marshal (
-    TAO_OutputCDR & cdr
-  )
+                               Insert_Policy>::marshal (TAO_OutputCDR & cdr)
 {
   return cdr << S_forany (this->x_.ptr ());
 }

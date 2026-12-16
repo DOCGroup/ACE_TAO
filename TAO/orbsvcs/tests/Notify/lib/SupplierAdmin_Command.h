@@ -36,8 +36,8 @@ public:
   void execute_i () override;
 
   /// Name of object
-  char const* get_name () override;
-  static char const* name ();
+  char const *get_name () override;
+  static char const *name ();
 
 protected:
   enum COMMAND

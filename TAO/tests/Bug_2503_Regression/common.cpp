@@ -33,8 +33,7 @@ void report_exception ()
   }
   catch (char const *msg)
   {
-    ACE_ERROR ((LM_ERROR, "Exception (char const*) raised: %s\n",
-            msg));
+    ACE_ERROR ((LM_ERROR, "Exception (char const*) raised: %s\n", msg));
   }
   catch (...)
   {

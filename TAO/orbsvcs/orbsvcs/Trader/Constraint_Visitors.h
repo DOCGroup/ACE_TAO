@@ -306,7 +306,7 @@ private:
   // from the expression evaluation results.
   {
   public:
-    Operand_Queue  ();
+    Operand_Queue ();
 
     /// In a binary operation, obtain the left operand.
     TAO_Literal_Constraint& get_left_operand ();
@@ -439,13 +439,12 @@ public:
 };
 
 template<>
-class TAO_Element_Equal<char const*>
+class TAO_Element_Equal<char const *>
 {
 public:
   /// Calls the correct method on dyn_seq to extract the element type,
   /// then uses the appropriate form of equals comparison.
-  int operator () (TAO_DynSequence_i& dyn_any,
-                   char const* element) const;
+  int operator () (TAO_DynSequence_i& dyn_any, char const *element) const;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

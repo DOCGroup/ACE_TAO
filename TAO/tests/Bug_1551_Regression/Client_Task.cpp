@@ -5,8 +5,8 @@ Client_Task::Client_Task (Test::Hello_ptr receiver,
                           ACE_Thread_Manager *thr_mgr)
   : ACE_Task_Base (thr_mgr)
   , receiver_ (Test::Hello::_duplicate (receiver))
-  , handler_ (new Reply_Handler(receiver, orb))
-  , handler_var_ (handler_->_this())
+  , handler_ (new Reply_Handler (receiver, orb))
+  , handler_var_ (handler_->_this ())
   , orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
@@ -49,12 +49,12 @@ Client_Task::svc ()
       ACE_Time_Value tv (10, 0);
       this->orb_->run (tv);
     }
-  catch (CORBA::TIMEOUT const&)
+  catch (CORBA::TIMEOUT const &)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Client received an expected CORBA::TIMEOUT exception.\n"));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("(%P|%t) Client_Task - caught exception:");
       return -1;

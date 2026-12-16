@@ -43,7 +43,7 @@ namespace ACE
       /// Returns 0 on success
       /// @{
       int get_htid_url (ACE_TString &htid_url) const;
-      int set_htid_url (ACE_TCHAR const *htid_generator_url);
+      int set_htid_url (ACE_TCHAR const* htid_generator_url);
       /// @}
 
       /// Accessors to HTID via proxy - If value is true, HTID request goes
@@ -58,7 +58,7 @@ namespace ACE
       /// Returns 0 on success
       /// @{
       int get_proxy_host (ACE_TString &proxy_host) const;
-      int set_proxy_host (ACE_TCHAR const *proxy_host);
+      int set_proxy_host (ACE_TCHAR const* proxy_host);
       /// @}
 
       /// Returns 0 on success
@@ -68,19 +68,18 @@ namespace ACE
       /// @}
 
       /// Import the configuration from the filename
-      int import_config (ACE_TCHAR const *filename);
+      int import_config (ACE_TCHAR const* filename);
 
       /// Export the configuration to the filename
-      int export_config (ACE_TCHAR const *filename);
+      int export_config (ACE_TCHAR const* filename);
 
     private:
       /// Open config, set sections etc
-      int initialize (int use_registry,
-                      ACE_TCHAR const *persistent_file);
+      int initialize (int use_registry, ACE_TCHAR const* persistent_file);
 
       /// Open an ACE_Configuration of the appropriate type.
       int open_registry_config ();
-      int open_persistent_config (ACE_TCHAR const *persistent_file);
+      int open_persistent_config (ACE_TCHAR const* persistent_file);
 
       /// Our Proxy and HTID generator URL database
       ACE_Configuration *config_;

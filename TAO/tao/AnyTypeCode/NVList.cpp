@@ -411,7 +411,7 @@ CORBA::NVList::_tao_target_alignment ()
       return ACE_CDR::MAX_ALIGNMENT;
     }
 
-  char const* rd = this->incoming_->start ()->rd_ptr ();
+  char const *rd = this->incoming_->start ()->rd_ptr ();
   ptrdiff_t t = ptrdiff_t (rd) % ACE_CDR::MAX_ALIGNMENT;
 
   if (t < 0)

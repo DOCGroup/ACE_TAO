@@ -70,9 +70,9 @@ namespace TAO_Notify
     /// Find the NVP with the same name as the property, copy the value.
     void load(TAO_Notify_Property_Boolean& p) const;
     /// Find the NVP with specified name, copy the value to a string.
-    bool load(char const * n, CORBA::Long& v) const;
+    bool load(char const *n, CORBA::Long& v) const;
     /// Find the NVP with specified name, copy the value to a long.
-    bool load(char const * n, ACE_CString& v) const;
+    bool load(char const *n, ACE_CString& v) const;
     /// add a new name/value pair.
     void push_back(NVP const& v);
     /// size of the collection.
@@ -80,9 +80,9 @@ namespace TAO_Notify
     /// access NVP via numeric index.
     NVP const& operator[](size_t ndx) const;
     /// low level access: find
-    bool find (char const * name, ACE_CString& val) const;
+    bool find (char const *name, ACE_CString& val) const;
     /// low level access:  use this when you don't need a CString
-    bool find (char const * name, char const *& val) const;
+    bool find (char const *name, char const *& val) const;
 
   private:
     ACE_Vector<NVP> list_;

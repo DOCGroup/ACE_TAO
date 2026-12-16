@@ -22,7 +22,7 @@ public:
   QoS_Signal_Handler (ACE_QoS_Session *qos_session);
 
   /// Override this method to implement graceful shutdown.
-  int handle_signal(int signum, siginfo_t*,ucontext_t*) override;
+  int handle_signal (int signum, siginfo_t *, ucontext_t *) override;
 
 private:
   /// Session to be gracefully shutdown.

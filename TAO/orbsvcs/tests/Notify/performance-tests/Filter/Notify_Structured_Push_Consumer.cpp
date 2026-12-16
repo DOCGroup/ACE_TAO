@@ -23,8 +23,7 @@ Notify_Structured_Push_Consumer::~Notify_Structured_Push_Consumer ()
 
 
 void
-Notify_Structured_Push_Consumer::_connect (
-                CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin)
+Notify_Structured_Push_Consumer::_connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin)
 {
   CosNotifyComm::StructuredPushConsumer_var objref =
     this->_this ();
@@ -44,8 +43,8 @@ Notify_Structured_Push_Consumer::_connect (
 }
 
 void
-Notify_Structured_Push_Consumer::push_structured_event(
-                          CosNotification::StructuredEvent const& /*event*/)
+Notify_Structured_Push_Consumer::push_structured_event (
+  CosNotification::StructuredEvent const& /*event*/)
 {
   if ( this->count_ == 0 )
   {

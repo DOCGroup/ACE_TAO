@@ -1,7 +1,7 @@
 #include "TestAppBase.h"
 
-TestAppBase::TestAppBase(char const* name)
-  : name_(name)
+TestAppBase::TestAppBase (char const *name)
+  : name_ (name)
 {
 }
 
@@ -10,13 +10,13 @@ TestAppBase::~TestAppBase() = default;
 
 
 const char*
-TestAppBase::name() const
+TestAppBase::name () const
 {
-  return this->name_.c_str();
+  return this->name_.c_str ();
 }
 
 int
-TestAppBase::run(int argc, ACE_TCHAR* argv[])
+TestAppBase::run (int argc, ACE_TCHAR *argv[])
 {
   int rc = this->run_i(argc, argv);
 

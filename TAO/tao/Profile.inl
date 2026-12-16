@@ -36,13 +36,13 @@ TAO_Profile::forward_to_i ()
   return this->forward_to_;
 }
 
-ACE_INLINE TAO_Tagged_Components const&
+ACE_INLINE TAO_Tagged_Components const &
 TAO_Profile::tagged_components () const
 {
   return this->tagged_components_;
 }
 
-ACE_INLINE TAO_Tagged_Components&
+ACE_INLINE TAO_Tagged_Components &
 TAO_Profile::tagged_components ()
 {
   return this->tagged_components_;

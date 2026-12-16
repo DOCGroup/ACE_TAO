@@ -49,7 +49,7 @@ namespace ACE
       bool add (Monitor_Base* type);
 
       /// Remove a monitor from the registry.
-      bool remove (char const* name);
+      bool remove (char const * name);
 
       /// Returns a list of names stored in the registry
       Monitor_Control_Types::NameList names ();

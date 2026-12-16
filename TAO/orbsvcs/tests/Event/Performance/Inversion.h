@@ -29,7 +29,7 @@ public:
    * The options controlling the event types are ignored, and only two
    * consumers are created.
    */
-  int parse_args (int &argc, ACE_TCHAR *argv[]) override;
+  int parse_args (int& argc, ACE_TCHAR* argv[]) override;
 
   /**
    * In this test there are two consumers, the high priority consumer

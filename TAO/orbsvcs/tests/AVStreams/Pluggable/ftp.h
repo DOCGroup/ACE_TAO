@@ -24,7 +24,7 @@ public:
 };
 
 /// Client stream endpoint providing the application callback and protocol object.
-class FTP_Client_StreamEndPoint  : public TAO_Client_StreamEndPoint
+class FTP_Client_StreamEndPoint : public TAO_Client_StreamEndPoint
 {
 public:
   FTP_Client_StreamEndPoint ();

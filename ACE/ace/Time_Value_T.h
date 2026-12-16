@@ -50,7 +50,7 @@ public:
   /// @}
 
   /// Construct from an @c ACE_Time_Value_T with the same time policy.
-  ACE_Time_Value_T(ACE_Time_Value_T<TIME_POLICY> const& tv)
+  ACE_Time_Value_T(ACE_Time_Value_T<TIME_POLICY> const & tv)
     : ACE_Time_Value (tv),
       time_policy_ (tv.time_policy_)
   {}

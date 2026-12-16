@@ -135,8 +135,8 @@ TAO_Persistent_Bindings_Map::set (HASH_MAP *map, ACE_Allocator *alloc)
 }
 
 int
-TAO_Persistent_Bindings_Map::shared_bind (char const * id,
-                                          char const * kind,
+TAO_Persistent_Bindings_Map::shared_bind (char const *id,
+                                          char const *kind,
                                           CORBA::Object_ptr obj,
                                           CosNaming::BindingType type,
                                           int rebind)

@@ -4,7 +4,8 @@
 #include "DiamondC.h"
 #include "stub_export.h"
 
-class MY_Stub_Export Smart_Diamond_Top_Factory : public virtual Diamond::TAO_Diamond_Top_Default_Proxy_Factory
+class MY_Stub_Export Smart_Diamond_Top_Factory
+  : public virtual Diamond::TAO_Diamond_Top_Default_Proxy_Factory
 {
 public:
   Smart_Diamond_Top_Factory ();
@@ -14,8 +15,8 @@ public:
   // This method will create the smart_proxy.
 };
 
-
-class MY_Stub_Export Smart_Diamond_Top_Proxy : public virtual Diamond::TAO_Diamond_Top_Smart_Proxy_Base
+class MY_Stub_Export Smart_Diamond_Top_Proxy
+  : public virtual Diamond::TAO_Diamond_Top_Smart_Proxy_Base
 {
 public:
   Smart_Diamond_Top_Proxy (Diamond::Top_ptr proxy);

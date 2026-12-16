@@ -1274,7 +1274,7 @@ ssize_t
 ACE_Asynch_Write_Dgram::send (ACE_Message_Block *message_block,
                               size_t &number_of_bytes_sent,
                               int flags,
-                              ACE_Addr const& remote_addr,
+                              ACE_Addr const & remote_addr,
                               void const *act,
                               int priority,
                               int signal_number)

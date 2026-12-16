@@ -120,7 +120,7 @@ TAO_Notify_ThreadPool_Supplier::disconnect ()
 {
   ACE_ASSERT (!CORBA::is_nil (this->proxy_consumer_.in ()));
 
-  this->proxy_consumer_->disconnect_structured_push_consumer();
+  this->proxy_consumer_->disconnect_structured_push_consumer ();
 }
 
 void
@@ -130,7 +130,7 @@ TAO_Notify_ThreadPool_Supplier::deactivate ()
 
   PortableServer::ObjectId_var id (poa->servant_to_id (this));
 
-  poa->deactivate_object (id.in());
+  poa->deactivate_object (id.in ());
 }
 
 void
