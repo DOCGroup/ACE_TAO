@@ -34,6 +34,22 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
       return 1;
     }
 
+  if (attributes.getIndex (ACE_TEXT ("p:two")) != 1 ||
+      attributes.getIndex (ACE_TEXT ("urn:two"), ACE_TEXT ("two")) != 1 ||
+      attributes.getType (ACE_TEXT ("p:two")) != attributes.getType (1) ||
+      attributes.getType (ACE_TEXT ("urn:two"), ACE_TEXT ("two")) != attributes.getType (1) ||
+      attributes.getValue (ACE_TEXT ("p:two")) != attributes.getValue (1) ||
+      attributes.getValue (ACE_TEXT ("urn:two"), ACE_TEXT ("two")) != attributes.getValue (1) ||
+      attributes.getIndex (ACE_TEXT ("missing")) != -1 ||
+      attributes.getIndex (ACE_TEXT ("urn:one"), ACE_TEXT ("two")) != -1 ||
+      attributes.getType (ACE_TEXT ("missing")) != nullptr ||
+      attributes.getType (ACE_TEXT ("urn:one"), ACE_TEXT ("two")) != nullptr ||
+      attributes.getValue (ACE_TEXT ("missing")) != nullptr ||
+      attributes.getValue (ACE_TEXT ("urn:one"), ACE_TEXT ("two")) != nullptr)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Attribute name lookup failed\n")), 1);
+    }
+
   ACEXML_AttributesImpl copy (attributes);
   if (copy.getLength () != 2 ||
       ACE_OS::strcmp (copy.getValue (ACE_TEXT ("p:two")),

@@ -286,6 +286,10 @@ public:
   virtual int setValue (size_t index,
                         ACEXML_Char const *value);
 private:
+  // Return attrs_.size () when the name is absent.
+  size_t find_index (ACEXML_Char const *qName) const;
+  size_t find_index (ACEXML_Char const *uri, ACEXML_Char const *localPart) const;
+
   /// Container for all attributes.
   ACEXML_Attribute_Array attrs_;
 };

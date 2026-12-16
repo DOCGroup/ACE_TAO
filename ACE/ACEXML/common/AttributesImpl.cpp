@@ -1,4 +1,5 @@
 #include "ACEXML/common/AttributesImpl.h"
+#include <limits>
 
 #if !defined (__ACEXML_INLINE__)
 # include "ACEXML/common/AttributesImpl.inl"
@@ -35,7 +36,11 @@ ACEXML_AttributesImpl::addAttribute (ACEXML_Char const *uri,
     return -1;
   }
   size_t const length = this->attrs_.size ();
-  this->attrs_.size (length + 1);
+  if (length > static_cast<size_t> ((std::numeric_limits<int>::max) ()) ||
+      this->attrs_.size (length + 1) != 0)
+    {
+      return -1;
+    }
   this->setAttribute (length, uri, localName, qName, type, value);
   return static_cast<int> (length);
 }
@@ -48,7 +53,11 @@ ACEXML_AttributesImpl::addAttribute (ACEXML_Attribute const &att)
     return -1;
   }
   size_t const length = this->attrs_.size ();
-  this->attrs_.size (length + 1);
+  if (length > static_cast<size_t> ((std::numeric_limits<int>::max) ()) ||
+      this->attrs_.size (length + 1) != 0)
+    {
+      return -1;
+    }
   this->attrs_[length] = att;
   return static_cast<int> (length);
 }
@@ -92,34 +101,49 @@ ACEXML_AttributesImpl::removeAttribute (size_t index)
   return 0;
 }
 
-int
-ACEXML_AttributesImpl::getIndex (ACEXML_Char const *qName)
+size_t
+ACEXML_AttributesImpl::find_index (ACEXML_Char const *qName) const
 {
   for (size_t i = 0; i < this->attrs_.size (); ++i)
     {
       if (ACE_OS::strcmp (qName, this->attrs_[i].qName ()) == 0)
         {
-          return static_cast<int> (i);
+          return i;
         }
     }
 
-  return -1;
+  return this->attrs_.size ();
 }
 
 int
-ACEXML_AttributesImpl::getIndex (ACEXML_Char const *uri,
-                                 ACEXML_Char const *localPart)
+ACEXML_AttributesImpl::getIndex (ACEXML_Char const *qName)
+{
+  size_t const index = this->find_index (qName);
+  return index == this->attrs_.size () ? -1 : static_cast<int> (index);
+}
+
+size_t
+ACEXML_AttributesImpl::find_index (ACEXML_Char const *uri,
+                                   ACEXML_Char const *localPart) const
 {
   for (size_t i = 0; i < this->attrs_.size (); ++i)
     {
       if (ACE_OS::strcmp (uri, this->attrs_[i].uri ()) == 0 &&
           ACE_OS::strcmp (localPart, this->attrs_[i].localName ()) == 0)
         {
-          return static_cast<int> (i);
+          return i;
         }
     }
 
-  return -1;
+  return this->attrs_.size ();
+}
+
+int
+ACEXML_AttributesImpl::getIndex (ACEXML_Char const *uri,
+                                 ACEXML_Char const *localPart)
+{
+  size_t const index = this->find_index (uri, localPart);
+  return index == this->attrs_.size () ? -1 : static_cast<int> (index);
 }
 
 size_t
@@ -161,31 +185,16 @@ ACEXML_AttributesImpl::getType (size_t index)
 ACEXML_Char const *
 ACEXML_AttributesImpl::getType (ACEXML_Char const *qName)
 {
-  for (size_t i = 0; i < this->attrs_.size (); ++i)
-    {
-      if (ACE_OS::strcmp (qName, this->attrs_[i].qName ()) == 0)
-        {
-          return this->attrs_[i].type ();
-        }
-    }
-
-  return nullptr;
+  size_t const index = this->find_index (qName);
+  return index == this->attrs_.size () ? nullptr : this->attrs_[index].type ();
 }
 
 ACEXML_Char const *
 ACEXML_AttributesImpl::getType (ACEXML_Char const *uri,
                                 ACEXML_Char const *localPart)
 {
-  for (size_t i = 0; i < this->attrs_.size (); ++i)
-    {
-      if (ACE_OS::strcmp (uri, this->attrs_[i].uri ()) == 0 &&
-          ACE_OS::strcmp (localPart, this->attrs_[i].localName ()) == 0)
-        {
-          return this->attrs_[i].type ();
-        }
-    }
-
-  return nullptr;
+  size_t const index = this->find_index (uri, localPart);
+  return index == this->attrs_.size () ? nullptr : this->attrs_[index].type ();
 }
 
 ACEXML_Char const *
@@ -211,31 +220,16 @@ ACEXML_AttributesImpl::getValue (size_t index)
 ACEXML_Char const *
 ACEXML_AttributesImpl::getValue (ACEXML_Char const *qName)
 {
-  for (size_t i = 0; i < this->attrs_.size (); ++i)
-    {
-      if (ACE_OS::strcmp (qName, this->attrs_[i].qName ()) == 0)
-        {
-          return this->attrs_[i].value ();
-        }
-    }
-
-  return nullptr;
+  size_t const index = this->find_index (qName);
+  return index == this->attrs_.size () ? nullptr : this->attrs_[index].value ();
 }
 
 ACEXML_Char const *
 ACEXML_AttributesImpl::getValue (ACEXML_Char const *uri,
                                  ACEXML_Char const *localPart)
 {
-  for (size_t i = 0; i < this->attrs_.size (); ++i)
-    {
-      if (ACE_OS::strcmp (uri, this->attrs_[i].uri ()) == 0 &&
-          ACE_OS::strcmp (localPart, this->attrs_[i].localName ()) == 0)
-        {
-          return this->attrs_[i].value ();
-        }
-    }
-
-  return nullptr;
+  size_t const index = this->find_index (uri, localPart);
+  return index == this->attrs_.size () ? nullptr : this->attrs_[index].value ();
 }
 
 int
