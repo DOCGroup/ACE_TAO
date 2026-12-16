@@ -691,8 +691,8 @@ Shared_Backing_Store::init_repo(PortableServer::POA_ptr)
       !this->replicator_.peer_available ())
     {
       Lockable_File listing_lf;
-      const XMLHandler_Ptr listings = get_listings(listing_lf, false);
-      if (listings.null())
+      XMLHandler_Ptr const listings = this->get_listings (listing_lf, false);
+      if (!listings)
         {
           if (this->opts_.debug() > 9)
             {
@@ -737,8 +737,8 @@ int
 Shared_Backing_Store::persistent_load (bool only_changes)
 {
   Lockable_File listing_lf;
-  const XMLHandler_Ptr listings = this->get_listings (listing_lf, only_changes);
-  if (listings.null())
+  XMLHandler_Ptr const listings = this->get_listings (listing_lf, only_changes);
+  if (!listings)
     {
       // failed to retrieve listings
       return -1;
@@ -778,18 +778,16 @@ Shared_Backing_Store::get_listings (Lockable_File& listing_lf,
                       LocatorListings_XMLHandler (this->filename_,
                                                   servers(),
                                                   activators()),
-                      XMLHandler_Ptr());
+                      nullptr);
     }
   else
     {
       ACE_NEW_RETURN (raw_xml,
                       LocatorListings_XMLHandler (this->filename_),
-                      XMLHandler_Ptr());
+                      nullptr);
     }
 
-  std::unique_ptr<LocatorListings_XMLHandler> raw_xml_owner (raw_xml);
-  XMLHandler_Ptr listings_handler (raw_xml_owner.get ());
-  raw_xml_owner.release ();
+  XMLHandler_Ptr listings_handler (raw_xml);
 
   if (this->load_file (this->listing_file_,
                        *listings_handler,
@@ -799,9 +797,9 @@ Shared_Backing_Store::get_listings (Lockable_File& listing_lf,
       if (this->load_file (this->listing_file_ + ACE_TEXT (".bak"),
                            *listings_handler,
                            this->opts_.debug()) != 0)
-         {
-           listings_handler.reset();
-         }
+        {
+          return nullptr;
+        }
     }
 
   return listings_handler;

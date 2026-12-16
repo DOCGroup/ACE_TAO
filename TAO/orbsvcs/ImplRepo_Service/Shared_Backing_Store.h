@@ -19,9 +19,9 @@
 
 #include "XML_Backing_Store.h"
 #include "Replicator.h"
-#include "ace/Bound_Ptr.h"
 #include "ACEXML/common/DefaultHandler.h"
 
+#include <memory>
 #include <set>
 #include <vector>
 
@@ -211,7 +211,7 @@ private:
     /// indicates if only changes should be tracked
     bool const only_changes_;
   };
-  using XMLHandler_Ptr = ACE_Strong_Bound_Ptr<LocatorListings_XMLHandler, ACE_Null_Mutex>;
+  using XMLHandler_Ptr = std::unique_ptr<LocatorListings_XMLHandler>;
 
   /// determine the filename where the replica ior is reported
   /// @param peer_ior_file if this is the filename for the peer
