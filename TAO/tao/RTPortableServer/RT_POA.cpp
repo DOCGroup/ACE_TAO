@@ -445,16 +445,7 @@ TAO_RT_POA::lane_required (TAO_Thread_Lane *lane,
 CORBA::PolicyList *
 TAO_RT_POA::client_exposed_policies (CORBA::Short object_priority)
 {
-  CORBA::PolicyList *client_exposed_policies {};
-  ACE_NEW_THROW_EX (client_exposed_policies,
-                    CORBA::PolicyList (),
-                    CORBA::NO_MEMORY (TAO::VMCID,
-                                      CORBA::COMPLETED_NO));
-
-  CORBA::PolicyList_var safe_client_exposed_policies = client_exposed_policies;
-
-  // Add in all of the client exposed policies.
-  this->policies_.add_client_exposed_fixed_policies (client_exposed_policies);
+  CORBA::PolicyList_var policies = this->TAO_Regular_POA::client_exposed_policies (object_priority);
 
   // Check if the priority model policy has been set, and if so, let
   // the client know about it.
@@ -466,23 +457,13 @@ TAO_RT_POA::client_exposed_policies (CORBA::Short object_priority)
       TAO::Portable_Server::Cached_Policies::PriorityModel const priority_model =
         this->cached_policies_.priority_model ();
 
-      // If the priority model is client propagated, let the client
-      // about the default server priority (the POA priority).  If
-      // the priority model is server declared, tell the client the
-      // servant's priority.
-      CORBA::Short priority;
-      if (priority_model == TAO::Portable_Server::Cached_Policies::CLIENT_PROPAGATED)
-        {
-          priority = poa_priority;
-        }
-      else
-        {
-        priority = object_priority;
-      }
+      // Client-propagated references expose the POA priority as the default.
+      // Server-declared references expose the servant's priority.
+      CORBA::Short const priority = priority_model == TAO::Portable_Server::Cached_Policies::CLIENT_PROPAGATED
+        ? poa_priority : object_priority;
 
-      CORBA::ULong const current_length =
-        client_exposed_policies->length ();
-      client_exposed_policies->length (current_length + 1);
+      CORBA::ULong const current_length = policies->length ();
+      policies->length (current_length + 1);
 
       TAO_PriorityModelPolicy *priority_model_policy {};
       ACE_NEW_THROW_EX (priority_model_policy,
@@ -491,10 +472,10 @@ TAO_RT_POA::client_exposed_policies (CORBA::Short object_priority)
                         CORBA::NO_MEMORY (TAO::VMCID,
                                           CORBA::COMPLETED_NO));
 
-      (*client_exposed_policies)[current_length] = priority_model_policy;
+      policies[current_length] = priority_model_policy;
     }
 
-  return safe_client_exposed_policies._retn ();
+  return policies._retn ();
 }
 
 // Standard POA interfaces
