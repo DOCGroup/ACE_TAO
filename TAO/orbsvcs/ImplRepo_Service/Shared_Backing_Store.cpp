@@ -863,23 +863,19 @@ Shared_Backing_Store::write_listing (FILE* list)
   UniqueId uid;
 
   // Save servers
-  Locator_Repository::SIMap::ENTRY* sientry {};
-  Locator_Repository::SIMap::CONST_ITERATOR siit (this->servers ());
-  for (; siit.next (sientry); siit.advance() )
+  for (SIMap::ENTRY const &entry : this->servers ())
     {
-      const Server_Info_Ptr& info = sientry->int_id_;
+      Server_Info_Ptr const &info = entry.int_id_;
 
-      this->find_unique_id (sientry->ext_id_, this->server_uids_, uid);
+      this->find_unique_id (entry.ext_id_, this->server_uids_, uid);
       ::write_listing_item (list, uid.unique_filename, info->key_name_,
                           Locator_XMLHandler::SERVER_INFO_TAG);
     }
 
   // Save Activators
-  Locator_Repository::AIMap::ENTRY* aientry {};
-  Locator_Repository::AIMap::CONST_ITERATOR aiit (this->activators ());
-  for (; aiit.next (aientry); aiit.advance ())
+  for (AIMap::ENTRY const &entry : this->activators ())
     {
-      ACE_CString const& aname = aientry->ext_id_;
+      ACE_CString const& aname = entry.ext_id_;
       this->find_unique_id (aname, this->activator_uids_, uid);
       ::write_listing_item (list, uid.unique_filename, aname,
                           Locator_XMLHandler::ACTIVATOR_INFO_TAG);
@@ -1304,18 +1300,14 @@ Shared_Backing_Store::LocatorListings_XMLHandler::LocatorListings_XMLHandler(
 : dir_(dir),
   only_changes_(true)
 {
-  Locator_Repository::SIMap::ENTRY* sientry {};
-  Locator_Repository::SIMap::CONST_ITERATOR siit (servers);
-  for (; siit.next (sientry); siit.advance() )
+  for (SIMap::ENTRY const &entry : servers)
     {
-      unmatched_servers_.bind (sientry->ext_id_, sientry->int_id_);
+      unmatched_servers_.bind (entry.ext_id_, entry.int_id_);
     }
 
-  Locator_Repository::AIMap::ENTRY* aientry {};
-  Locator_Repository::AIMap::CONST_ITERATOR aiit (activators);
-  for (; aiit.next (aientry); aiit.advance() )
+  for (AIMap::ENTRY const &entry : activators)
     {
-      unmatched_activators_.bind (aientry->ext_id_, aientry->int_id_);
+      unmatched_activators_.bind (entry.ext_id_, entry.int_id_);
     }
 }
 
@@ -1373,29 +1365,25 @@ void
 Shared_Backing_Store::LocatorListings_XMLHandler::remove_unmatched(
   Locator_Repository& repo)
 {
-  Locator_Repository::SIMap::ENTRY* sientry {};
-  Locator_Repository::SIMap::CONST_ITERATOR siit (this->unmatched_servers_);
-  for (; siit.next (sientry); siit.advance() )
+  for (SIMap::ENTRY const &entry : this->unmatched_servers_)
     {
-      int const ret = repo.servers().unbind (sientry->ext_id_);
+      int const ret = repo.servers().unbind (entry.ext_id_);
       if (ret != 0)
         {
           ORBSVCS_ERROR((LM_ERROR,
             ACE_TEXT ("ERROR: could not remove server: %C\n"),
-            sientry->int_id_->key_name_.c_str()));
+            entry.int_id_->key_name_.c_str()));
         }
     }
 
-  Locator_Repository::AIMap::ENTRY* aientry {};
-  Locator_Repository::AIMap::CONST_ITERATOR aiit (this->unmatched_activators_);
-  for (; aiit.next (aientry); aiit.advance ())
+  for (AIMap::ENTRY const &entry : this->unmatched_activators_)
     {
-      int ret = repo.activators().unbind (aientry->ext_id_);
+      int const ret = repo.activators().unbind (entry.ext_id_);
       if (ret != 0)
         {
           ORBSVCS_ERROR((LM_ERROR,
             ACE_TEXT ("ERROR: could not remove activator: %C\n"),
-            aientry->int_id_->name.c_str()));
+            entry.int_id_->name.c_str()));
         }
     }
 }
