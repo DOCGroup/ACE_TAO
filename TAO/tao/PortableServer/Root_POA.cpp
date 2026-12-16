@@ -815,27 +815,11 @@ TAO_Root_POA::destroy_i (CORBA::Boolean etherealize_objects,
 
   // Gather all ObjectReferenceTemplates and change all adapter states
   // to INACTIVE.
-  for (CHILDREN::iterator iterator = this->children_.begin ();
-       iterator != this->children_.end ();
-       ++iterator)
+  for (CHILDREN::value_type const &child : this->children_)
     {
-      TAO_Root_POA * const child_poa = (*iterator).int_id_;
-
+      TAO_Root_POA * const child_poa = child.int_id_;
       TAO::ORT_Adapter * const adapter = child_poa->ORT_adapter_i ();
-
-      // In case no ORT library is linked we get zero.
-      if (adapter != nullptr)
-        {
-          // Get the ObjectReferenceTemplate for the child POA.
-          PortableInterceptor::ObjectReferenceTemplate * const ort =
-            adapter->get_adapter_template ();
-
-          // Add it to the sequence of object reference templates that
-          // will be destroyed.
-          array_obj_ref_template.resize (1);
-
-          array_obj_ref_template[0] = ort;
-        }
+      array_obj_ref_template[0] = adapter != nullptr ? adapter->get_adapter_template () : nullptr;
 
       child_poa->adapter_state_ =
         PortableInterceptor::INACTIVE;
@@ -849,14 +833,10 @@ TAO_Root_POA::destroy_i (CORBA::Boolean etherealize_objects,
         }
     }
 
-  // Destroy all child POA's now.
-  for (CHILDREN::iterator destroy_iterator = this->children_.begin ();
-       destroy_iterator != this->children_.end ();
-       ++destroy_iterator)
+  // The parent keeps the child map intact during recursive destruction.
+  for (CHILDREN::value_type const &child : this->children_)
     {
-      TAO_Root_POA *destroy_child_poa = (*destroy_iterator).int_id_;
-
-      destroy_child_poa->destroy_i (etherealize_objects, wait_for_completion);
+      child.int_id_->destroy_i (etherealize_objects, wait_for_completion);
     }
 
   // Notify the lifespan strategy of our shutdown
