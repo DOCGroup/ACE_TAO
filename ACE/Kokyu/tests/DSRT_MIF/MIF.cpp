@@ -4,6 +4,7 @@
 #include "ace/High_Res_Timer.h"
 #include "ace/Barrier.h"
 #include "ace/Lock_Adapter_T.h"
+#include "ace/Malloc_Allocator.h"
 #include "ace/Countdown_Time.h"
 #include <atomic>
 #include <memory>
@@ -33,6 +34,64 @@ struct mif_scheduler_traits
     }
   };
 };
+
+namespace
+{
+  // Installed before starting any scheduler threads.
+  class Queue_Test_Allocator : public ACE_New_Allocator
+  {
+  public:
+    Queue_Test_Allocator ()
+      : previous_ (ACE_Allocator::instance (this))
+    {
+    }
+
+    ~Queue_Test_Allocator () override
+    {
+      ACE_Allocator::instance (this->previous_);
+    }
+
+    void *malloc (size_t bytes) override
+    {
+      if (this->allocations_left_ == 0)
+        {
+          return nullptr;
+        }
+      if (this->allocations_left_ > 0)
+        {
+          --this->allocations_left_;
+        }
+      return ACE_New_Allocator::malloc (bytes);
+    }
+
+    int allocations_left_ {-1};
+
+  private:
+    ACE_Allocator *const previous_;
+  };
+
+  bool test_queue_index_failure ()
+  {
+    using Comparator = Kokyu::Comparator_Adapter_Generator<mif_scheduler_traits>::MoreEligible;
+    using Item = Kokyu::DSRT_Dispatch_Item<mif_scheduler_traits>;
+    Queue_Test_Allocator allocator;
+    Kokyu::Sched_Ready_Queue<mif_scheduler_traits, Comparator, ACE_Null_Mutex> queue;
+    Kokyu::DSRT_Dispatch_Item_var<mif_scheduler_traits> found;
+
+    // Allow the tree node allocation, then fail the GUID index allocation.
+    allocator.allocations_left_ = 1;
+    int const result = queue.insert (new Item (1, {10}));
+    allocator.allocations_left_ = -1;
+    if (result != -1 || queue.current_size () != 0
+        || queue.find (1, found) != -1 || queue.most_eligible (found) != -1)
+      {
+        return false;
+      }
+    return queue.insert (new Item (1, {10})) == 0
+      && queue.find (1, found) == 0 && found->guid () == 1
+      && queue.remove (1) == 0 && queue.current_size () == 0;
+  }
+}
 
 class MyTask : public ACE_Task_Base
 {
@@ -111,6 +170,11 @@ int MyTask::svc ()
 
 int ACE_TMAIN (int, ACE_TCHAR **)
 {
+  if (!test_queue_index_failure ())
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Ready queue index failure left an inconsistent queue\n")), 1);
+    }
+
   Kokyu::DSRT_ConfigInfo config_info;
 
   //  config_info.scheduler_type_ = Kokyu::SCHED_MIF;
