@@ -17,5 +17,6 @@ module FOO
   /// @@ Hopefully, this tagged component ID won't be reserved by
   /// anything, anytime soon.
   const IOP::ComponentId COMPONENT_ID = 3456;
+  const IOP::ComponentId IIOP_COMPONENT_ID = 3457;
 
 };

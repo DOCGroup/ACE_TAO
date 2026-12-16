@@ -44,8 +44,9 @@
 #include "ace/SString.h"
 
 #include <string>
+#include <utility>
+#include <vector>
 #include "ace/Hash_Map_Manager_T.h"
-#include "ace/Array_Base.h"
 #include "ace/Synch_Traits.h"
 #include "ace/Thread_Mutex.h"
 #include "ace/Recursive_Thread_Mutex.h"
@@ -677,9 +678,8 @@ protected:
 
   IOP::TaggedComponentSeq tagged_component_;
 
-  IOP::TaggedComponentSeq tagged_component_id_;
-
-  ACE_Array_Base <IOP::ProfileId> profile_id_array_;
+  using Profile_Components = std::vector<std::pair<IOP::ProfileId, IOP::TaggedComponent>>;
+  Profile_Components profile_components_;
 
   TAO_POA_Policy_Set policies_;
 
