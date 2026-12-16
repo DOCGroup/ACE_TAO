@@ -58,12 +58,13 @@ inline long ace_timezone ()
   // The XPG/POSIX specification does not require gettimeofday to
   // set the timezone struct (it leaves the behavior of passing a
   // non-null struct undefined).
-  long result = 0;
   struct timeval time;
-  struct timezone zone;
-  ACE_UNUSED_ARG (result);
-  ACE_OSCALL (::gettimeofday (&time, &zone), int, result);
-  return zone.tz_minuteswest * 60;
+  struct timezone zone {};
+  if (::gettimeofday (&time, &zone) == -1)
+    {
+      return 0;
+    }
+  return zone.tz_minuteswest * 60L;
 #else
   ACE_NOTSUP_RETURN (0);
 #endif
