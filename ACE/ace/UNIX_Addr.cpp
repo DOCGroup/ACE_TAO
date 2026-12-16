@@ -1,5 +1,7 @@
 #include "ace/UNIX_Addr.h"
+#include <cstring>
 #include <algorithm>
+#include <memory>
 
 #if !defined (ACE_LACKS_UNIX_DOMAIN_SOCKETS)
 
@@ -22,7 +24,7 @@ ACE_UNIX_Addr::set_addr (void const *addr, int len)
   ACE_TRACE ("ACE_UNIX_Addr::set_addr");
 
   this->ACE_Addr::base_set (AF_UNIX, len);
-  ACE_OS::memcpy (&this->unix_addr_, addr, len);
+  ACE_OS::memcpy (std::addressof (this->unix_addr_), addr, len);
 }
 
 // Return a pointer to the underlying address.
@@ -30,7 +32,7 @@ ACE_UNIX_Addr::set_addr (void const *addr, int len)
 void *
 ACE_UNIX_Addr::get_addr () const
 {
-  return (void *) &this->unix_addr_;
+  return (void *) std::addressof (this->unix_addr_);
 }
 
 // Transform the string into the current addressing format.
@@ -41,7 +43,7 @@ ACE_UNIX_Addr::string_to_addr (char const addr[])
   ACE_OS::strsncpy (this->unix_addr_.sun_path, addr,
                     sizeof this->unix_addr_.sun_path);
 
-  size_t const len = ACE_OS::strlen (this->unix_addr_.sun_path);
+  size_t const len = std::strlen (this->unix_addr_.sun_path);
 #if defined (ACE_LINUX)
   if (*this->unix_addr_.sun_path == '@') // abstract path
     {
@@ -103,7 +105,7 @@ ACE_UNIX_Addr::ACE_UNIX_Addr ()
   : ACE_Addr (AF_UNIX,
               sizeof this->unix_addr_ - sizeof (this->unix_addr_.sun_path))
 {
-  (void) ACE_OS::memset ((void *) &this->unix_addr_,
+  (void) ACE_OS::memset ((void *) std::addressof (this->unix_addr_),
                          0,
                          sizeof this->unix_addr_);
 
@@ -114,7 +116,7 @@ int
 ACE_UNIX_Addr::set (ACE_UNIX_Addr const &sa)
 {
   if (sa.get_type () == AF_ANY)
-    (void) ACE_OS::memset ((void *) &this->unix_addr_,
+    (void) ACE_OS::memset ((void *) std::addressof (this->unix_addr_),
                            0,
                            sizeof this->unix_addr_);
   else
@@ -136,7 +138,7 @@ ACE_UNIX_Addr::ACE_UNIX_Addr (ACE_UNIX_Addr const &sa)
 int
 ACE_UNIX_Addr::set (sockaddr_un const *un, int len)
 {
-  (void) ACE_OS::memset ((void *) &this->unix_addr_, 0,
+  (void) ACE_OS::memset ((void *) std::addressof (this->unix_addr_), 0,
                    sizeof this->unix_addr_);
   this->unix_addr_.sun_family = AF_UNIX;
 #if defined (ACE_LINUX)
@@ -162,7 +164,7 @@ ACE_UNIX_Addr::ACE_UNIX_Addr (sockaddr_un const *un, int len)
 int
 ACE_UNIX_Addr::set (char const rendezvous_point[])
 {
-  (void) ACE_OS::memset ((void *) &this->unix_addr_,
+  (void) ACE_OS::memset ((void *) std::addressof (this->unix_addr_),
                          0,
                          sizeof this->unix_addr_);
   this->unix_addr_.sun_family = AF_UNIX;
@@ -170,7 +172,7 @@ ACE_UNIX_Addr::set (char const rendezvous_point[])
                            rendezvous_point,
                            sizeof this->unix_addr_.sun_path);
 
-  size_t const len = ACE_OS::strlen (this->unix_addr_.sun_path);
+  size_t const len = std::strlen (this->unix_addr_.sun_path);
 #if defined (ACE_LINUX)
   if (*this->unix_addr_.sun_path == '@') // abstract path
     {

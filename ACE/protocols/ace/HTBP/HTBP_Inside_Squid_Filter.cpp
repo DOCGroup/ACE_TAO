@@ -1,5 +1,6 @@
 // ACE_HTBP_Filter.cpp
 #include "ace/Log_Msg.h"
+#include <cstring>
 #include "ace/OS_NS_stdio.h"
 #include "HTBP_Session.h"
 #include "HTBP_Inside_Squid_Filter.h"
@@ -60,12 +61,12 @@ ACE::HTBP::Inside_Squid_Filter::make_request_header (ACE::HTBP::Channel *ch,
 
 
   size_t size =
-    ACE_OS::strlen(format)
+    std::strlen(format)
     - 12    // subtract out the size of the format specifiers
-    + ACE_OS::strlen (cmd)
-    + ACE_OS::strlen (remote_host)
+    + std::strlen (cmd)
+    + std::strlen (remote_host)
     + 5     // maximum size for a the remote port number
-    + ACE_OS::strlen (local_htid)
+    + std::strlen (local_htid)
     + sid_size // size of session id
     + rid_size; // size of request id
 
@@ -82,7 +83,7 @@ ACE::HTBP::Inside_Squid_Filter::make_request_header (ACE::HTBP::Channel *ch,
                    local_htid, session->session_id().id_,
                    ch->request_count());
 
-  return ACE_OS::strlen(buffer);
+  return std::strlen(buffer);
 }
 
 ssize_t

@@ -16,6 +16,7 @@
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_sys_utsname.h"
+#include <memory>
 
 static const char usage [] = "[-? |\n"
                              "            [-i <iterations> [1000000]]";
@@ -534,7 +535,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   ACE_utsname name;
 
-  if (ACE_OS::uname (&name) != -1)
+  if (ACE_OS::uname (std::addressof (name)) != -1)
     ACE_DEBUG ((LM_INFO, "%s (%s), %s %s at %T\n",
                 name.nodename, name.machine, name.sysname, name.release));
 

@@ -9,6 +9,7 @@
 #include "ace/SOCK_Dgram.h"
 #include "ace/INET_Addr.h"
 #include "ace/Log_Msg.h"
+#include <memory>
 
 // Port used to receive for dgrams.
 static u_short port1;
@@ -120,7 +121,7 @@ run_test (u_short localport)
   int ret;
   while(1){
     ACE_Time_Value tv(10, 0);
-    ret = ACE_Reactor::instance ()->handle_events (&tv);
+    ret = ACE_Reactor::instance ()->handle_events (std::addressof (tv));
     /* Error occurred while handling event */
     if (ret < 0)
       {

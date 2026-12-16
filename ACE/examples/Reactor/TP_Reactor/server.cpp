@@ -11,6 +11,7 @@
 #include <ace/streams.h>
 #include <ace/Thread_Manager.h>
 #include <ace/TP_Reactor.h>
+#include <memory>
 
 #include "AcceptHandler.h"
 
@@ -35,11 +36,11 @@ ACE_THR_FUNC_RETURN threadFunc(void *arg) {
 int ACE_TMAIN(int, ACE_TCHAR **) {
     // create a reactor from a TP reactor
     ACE_TP_Reactor tpReactor;
-    ACE_Reactor reactor(&tpReactor);
+    ACE_Reactor reactor(std::addressof (tpReactor));
 
     // create a new accept handler using that reactor
     AcceptHandler *acceptHandler = nullptr;
-    ACE_NEW_NORETURN (acceptHandler, AcceptHandler(&reactor));
+    ACE_NEW_NORETURN (acceptHandler, AcceptHandler(std::addressof (reactor)));
     if (acceptHandler == nullptr)
       ACE_ERROR_RETURN((LM_ERROR, ACE_TEXT("%N:%l: Failed to allocate ")
                         ACE_TEXT ("accept handler. (errno = %i: %m)\n"), ACE_ERRNO_GET), -1);
@@ -52,7 +53,7 @@ int ACE_TMAIN(int, ACE_TCHAR **) {
     }
 
     // spawn some threads which run the reactor event loop(s)
-    ACE_Thread_Manager::instance()->spawn_n(9, threadFunc, &reactor);
+    ACE_Thread_Manager::instance()->spawn_n(9, threadFunc, std::addressof (reactor));
 
     // let the thread manager wait for all threads
     ACE_Thread_Manager::instance()->wait();

@@ -38,12 +38,14 @@
 #include "ace/ACE.h"
 #include "ace/Reactor.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_strings.h"
 #include "ace/Task.h"
 #include "ace/Atomic_Op.h"
 #include "ace/SString.h"
 #include "ace/Signal.h"
 #include <algorithm>
+#include <memory>
 
 #if defined (ACE_HAS_IP_MULTICAST) && defined (ACE_HAS_THREADS)
 
@@ -510,7 +512,7 @@ MCT_Event_Handler::~MCT_Event_Handler ()
 ACE_SOCK_Dgram_Mcast *
 MCT_Event_Handler::mcast ()
 {
-  return &this->mcast_;
+  return std::addressof (this->mcast_);
 }
 
 int
@@ -766,7 +768,7 @@ int send_dgram (ACE_SOCK_Dgram &socket, ACE_INET_Addr addr, int done = 0)
       else
         ACE_OS::snprintf (buf, MAX_STRING_SIZE, "%s/%d", address, port);
       //ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("sending (%s)\n"), buf));
-      if (socket.send (buf, ACE_OS::strlen (buf),addr) == -1)
+      if (socket.send (buf, std::strlen (buf),addr) == -1)
         ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
                            ACE_TEXT ("send_dgram - error calling send on ")
                            ACE_TEXT ("ACE_SOCK_Dgram.")), -1);
@@ -994,7 +996,7 @@ run_main (int argc, ACE_TCHAR *argv[])
       ACE_Time_Value max_wait ( config.wait ()/* seconds */);
       ACE_Time_Value wait_time (ACE_OS::gettimeofday () + max_wait);
       ACE_Time_Value *ptime = ACE_BIT_ENABLED (role, MCT_Config::PRODUCER)
-                                ? &wait_time : nullptr;
+                                ? std::addressof (wait_time) : nullptr;
       if (ACE_Thread_Manager::instance ()->wait (ptime) == -1)
         {
           if (errno == ETIME)

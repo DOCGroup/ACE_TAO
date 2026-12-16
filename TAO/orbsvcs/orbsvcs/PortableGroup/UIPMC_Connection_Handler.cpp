@@ -15,6 +15,7 @@
 #include "tao/Base_Transport_Property.h"
 #include "tao/Resume_Handle.h"
 #include "tao/Protocols_Hooks.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -264,8 +265,8 @@ TAO_UIPMC_Connection_Handler::open (void*)
       result =
         this->peer ().get_option (SOL_SOCKET,
                                   SO_SNDBUF,
-                                  static_cast<void *> (&this->send_hi_water_mark_),
-                                  &size);
+                                  static_cast<void *> (std::addressof (this->send_hi_water_mark_)),
+                                  std::addressof (size));
       if (!result)
         {
           // Note unix kernals double the value that is set (to hold the
@@ -414,11 +415,11 @@ TAO_UIPMC_Connection_Handler::add_transport_to_cache ()
   TAO_UIPMC_Endpoint endpoint (addr);
 
   // Construct a property object
-  TAO_Base_Transport_Property prop (&endpoint);
+  TAO_Base_Transport_Property prop (std::addressof (endpoint));
 
   // Add the handler to Cache
   return this->orb_core ()->lane_resources ()
-          .transport_cache ().cache_transport (&prop,
+          .transport_cache ().cache_transport (std::addressof (prop),
                                                this->transport ());
 }
 

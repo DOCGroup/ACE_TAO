@@ -9,6 +9,7 @@
 #include "tao/AnyTypeCode/Null_RefCount_Policy.h"
 
 #include "tao/CORBA_String.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -86,7 +87,7 @@ namespace CORBA
 {
   // An internal TypeCode.
   TypeCode_ptr const _tc_CompletionStatus =
-    &TAO::TypeCode::tc_CompletionStatus;
+    std::addressof (TAO::TypeCode::tc_CompletionStatus);
 }
 
 namespace TAO
@@ -97,8 +98,8 @@ namespace TAO
                  CORBA::TypeCode_ptr const *> const
     fields_CORBA_SystemException[] =
       {
-        { "minor",     &CORBA::_tc_ulong },
-        { "completed", &CORBA::_tc_CompletionStatus }
+        { "minor",     std::addressof (CORBA::_tc_ulong) },
+        { "completed", std::addressof (CORBA::_tc_CompletionStatus) }
       };
 
     using tc_SystemException = TAO::TypeCode::Struct<char const *,

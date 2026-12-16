@@ -2,6 +2,7 @@
 #include "ACEXML/common/FileCharStream.h"
 #include "ACEXML/common/StrCharStream.h"
 #include "ACEXML/parser/parser/Parser.h"
+#include <memory>
 
 #if (ACE_USES_CLASSIC_SVC_CONF == 0)
 
@@ -19,10 +20,10 @@ _ACEXML_create_XML_Svc_Conf_Object ()
 
 ACEXML_Svcconf_Parser::ACEXML_Svcconf_Parser ()
 {
-  this->parser_.setContentHandler (&this->svcconf_handler_);
-  this->parser_.setDTDHandler (&this->svcconf_handler_);
-  this->parser_.setErrorHandler (&this->svcconf_handler_);
-  this->parser_.setEntityResolver (&this->svcconf_handler_);
+  this->parser_.setContentHandler (std::addressof (this->svcconf_handler_));
+  this->parser_.setDTDHandler (std::addressof (this->svcconf_handler_));
+  this->parser_.setErrorHandler (std::addressof (this->svcconf_handler_));
+  this->parser_.setEntityResolver (std::addressof (this->svcconf_handler_));
   try
     {
       this->parser_.setFeature (ACE_TEXT ("http://xml.org/sax/features/validation"),
@@ -59,7 +60,7 @@ ACEXML_Svcconf_Parser::parse_file (ACE_TCHAR const file[])
 
   try
     {
-      this->parser_.parse (&this->input_stream_);
+      this->parser_.parse (std::addressof (this->input_stream_));
     }
   catch (ACEXML_SAXException const& ex)
     {
@@ -84,7 +85,7 @@ ACEXML_Svcconf_Parser::parse_string (ACE_TCHAR const str[])
   this->input_stream_.setCharStream (stm);
   try
     {
-      this->parser_.parse (&this->input_stream_);
+      this->parser_.parse (std::addressof (this->input_stream_));
     }
   catch (ACEXML_SAXException const& ex)
     {

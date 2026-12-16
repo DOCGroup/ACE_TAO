@@ -16,6 +16,7 @@
 #include "ace/Sig_Adapter.h"
 
 #include "Connection_Handler.h"
+#include <memory>
 
 static void
 end_reactor_event_loop (int, siginfo_t *, ucontext_t *)
@@ -63,7 +64,7 @@ Connection_Handler::svc ()
   // Each <ACE_Svc_Handler> has its own <ACE_Reactor *>.  By default,
   // this points to the <Acceptor's> Reactor.  However, we can point
   // it to our local Reactor, which is what we do in this case.
-  this->reactor (&reactor);
+  this->reactor (std::addressof (reactor));
 
   // Register ourselves to handle input in this thread without
   // blocking.
@@ -194,7 +195,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_Sig_Adapter sa (end_reactor_event_loop);
 
   // Register the signal handler adapter.
-  if (ACE_Reactor::instance ()->register_handler (SIGINT, &sa) == -1)
+  if (ACE_Reactor::instance ()->register_handler (SIGINT, std::addressof (sa)) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("%p\n"),
                        ACE_TEXT ("register_handler")),

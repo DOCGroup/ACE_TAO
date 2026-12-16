@@ -5,6 +5,7 @@
 
 #include "ace/OS_NS_stdio.h"
 #include <cstring>
+#include <memory>
 #include "ace/OS_NS_string.h"
 #include "ace/Filecache.h"
 #include "http_handler.h"
@@ -105,7 +106,7 @@ HTTP_Handler::svc ()
           else
             {
               last[0] = '\n';
-              count = ACE_OS::strlen (last);
+              count = std::strlen (last);
               ACE_OS::memmove (buf, last, count + 1);
             }
         }
@@ -177,7 +178,7 @@ HTTP_Connector::connect (const char * url)
     }
 
   HTTP_Handler hh (path);
-  HTTP_Handler *hhptr = &hh;
+  HTTP_Handler *hhptr = std::addressof (hh);
 
   // First check the cache.
   if (ACE_Filecache::instance ()->find (ACE_TEXT_CHAR_TO_TCHAR (hh.filename ())) == 0)

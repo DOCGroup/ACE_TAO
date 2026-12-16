@@ -1,5 +1,6 @@
 #include "tao/AnyTypeCode/Struct_TypeCode_Static.h"
 #include "tao/AnyTypeCode/Null_RefCount_Policy.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -44,9 +45,9 @@ namespace TAO
 // all non-static TypeCode operations are const.
 
 CORBA::TypeCode_ptr const CORBA::TypeCode::_tc_BadKind =
-  &TAO::TypeCode::tc_BadKind;
+  std::addressof (TAO::TypeCode::tc_BadKind);
 CORBA::TypeCode_ptr const CORBA::TypeCode::_tc_Bounds =
-  &TAO::TypeCode::tc_Bounds;
+  std::addressof (TAO::TypeCode::tc_Bounds);
 
 /// @}
 

@@ -8,6 +8,7 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include "ace/Malloc_Base.h"
+#include <memory>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/Map_Manager.inl"
@@ -517,7 +518,7 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::resize_i (ACE_UINT32 new_size)
       // Call the constructor for each element in the array using
       // operator placement new.  Note that this requires a default
       // constructor for <EXT_ID> and <INT_ID>.
-      new (&(temp[i])) ENTRY;
+      new (std::addressof (temp[i])) ENTRY;
       temp[i].next (i + 1);
       temp[i].prev (i - 1);
 
@@ -575,7 +576,7 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::free_search_structure ()
       for (ACE_UINT32 i = 0; i < this->total_size_; i++)
         // Explicitly call the destructor.
         {
-          ENTRY *ss = &this->search_structure_[i];
+          ENTRY *ss = std::addressof (this->search_structure_[i]);
           // The "if" second argument results in a no-op instead of
           // deallocation.
           ACE_DES_FREE_TEMPLATE2 (ss, ACE_NOOP,

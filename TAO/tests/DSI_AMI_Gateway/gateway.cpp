@@ -1,6 +1,7 @@
 #include "test_dsi.h"
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
+#include <memory>
 
 const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
 int niterations = 5;
@@ -87,7 +88,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                      object.in (),
                                      root_poa.in ());
       PortableServer::ObjectId_var oid =
-        root_poa->activate_object (&server_impl);
+        root_poa->activate_object (std::addressof (server_impl));
 
       CORBA::Object_var server =
         root_poa->id_to_reference (oid.in ());

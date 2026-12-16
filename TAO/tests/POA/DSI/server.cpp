@@ -5,7 +5,9 @@
  */
 
 #include "Database_i.h"
+#include <cstring>
 #include "ace/Get_Opt.h"
+#include <memory>
 #include "ace/SString.h"
 
 static ACE_TCHAR const *ior_output_file = ACE_TEXT ("ior");
@@ -55,7 +57,7 @@ write_iors_to_file (char const *first_ior)
   ACE_OS::fclose (output_file);
 
   if (result < 0 ||
-      static_cast<size_t> (result) != ACE_OS::strlen (first_ior))
+      static_cast<size_t> (result) != std::strlen (first_ior))
     ACE_ERROR_RETURN ((LM_ERROR,
                        "ACE_OS::fprintf failed while writing %C to %s\n",
                        first_ior,
@@ -131,7 +133,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         PortableServer::string_to_ObjectId ("DatabaseAgent");
 
       first_poa->activate_object_with_id (database_agent_oid.in (),
-                                          &database_agent_impl);
+                                          std::addressof (database_agent_impl));
 
       CORBA::Object_var database_agent =
         first_poa->id_to_reference (database_agent_oid.in ());

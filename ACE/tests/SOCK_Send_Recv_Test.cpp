@@ -23,6 +23,7 @@
 #include "ace/SOCK_Connector.h"
 #include "ace/SOCK_Acceptor.h"
 #include "ace/SOCK_Stream.h"
+#include <memory>
 
 
 // Change to non-zero if test fails
@@ -59,7 +60,7 @@ client (void *arg)
   // Initiate connection with server; don't wait forever
   if (con.connect (cli_stream,
                    server_addr,
-                   &timeout) == -1)
+                   std::addressof (timeout)) == -1)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) %p\n"),
@@ -225,7 +226,7 @@ server (void *arg)
   // Don't lock up if client doesn't connect
   if (peer_acceptor->accept (sock_str,
                              &cli_addr,
-                             &timeout) == -1)
+                             std::addressof (timeout)) == -1)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) %p\n"),
@@ -398,11 +399,11 @@ spawn ()
           ACE_OS::abort ();
         case 0:
           ACE_LOG_MSG->sync (ACE_TEXT ("SOCK_Send_Recv_Test-child"));
-          client (&server_addr);
+          client (std::addressof (server_addr));
           ACE_OS::exit (0);
           /* NOTREACHED */
         default:
-          server (reinterpret_cast<void *> (&peer_acceptor));
+          server (reinterpret_cast<void *> (std::addressof (peer_acceptor)));
           ACE_OS::waitpid (0, nullptr, 0);
         }
 #elif defined (ACE_HAS_THREADS)

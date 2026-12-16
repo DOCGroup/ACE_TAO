@@ -15,6 +15,7 @@
 
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 #include "ace/Dynamic_Service.h"
 #include "ace/ARGV.h"
 
@@ -269,12 +270,12 @@ int ACE_TMAIN (int ac, ACE_TCHAR *av[])
 
       // Connect a PushConsumer and PushSupplier
       TestSupplier test_supplier_svt;
-      PortableServer::ObjectId_var oid1 = persistentPOA->activate_object (&test_supplier_svt);
+      PortableServer::ObjectId_var oid1 = persistentPOA->activate_object (std::addressof (test_supplier_svt));
       CORBA::Object_var obj1 = persistentPOA->id_to_reference (oid1.in ());
       CosNotifyComm::StructuredPushSupplier_var push_sup = CosNotifyComm::StructuredPushSupplier::_narrow (obj1.in ());
 
       TestConsumer test_consumer_svt;
-      PortableServer::ObjectId_var oid2 = persistentPOA->activate_object (&test_consumer_svt);
+      PortableServer::ObjectId_var oid2 = persistentPOA->activate_object (std::addressof (test_consumer_svt));
       CORBA::Object_var obj2 = persistentPOA->id_to_reference (oid2.in ());
       CosNotifyComm::StructuredPushConsumer_var push_cons = CosNotifyComm::StructuredPushConsumer::_narrow (obj2.in ());
       strpc->connect_structured_push_supplier(push_sup.in());

@@ -6,6 +6,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/Reactor.h"
 #include "ace/OS_NS_time.h"
+#include <memory>
 
 const ACE_TCHAR *ior_output_file = ACE_TEXT("test.ior");
 unsigned int seed;
@@ -112,7 +113,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_Time_Value interval(0, 500000);
       ACE_Reactor * reactor = orb->orb_core()->reactor();
-      reactor->schedule_timer(&sleeper, 0, interval, interval);
+      reactor->schedule_timer(std::addressof (sleeper), 0, interval, interval);
 
       // ACE_Time_Value run_time(600, 0);
       // orb->run (run_time);

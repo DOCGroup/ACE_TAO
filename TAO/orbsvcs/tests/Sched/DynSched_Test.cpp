@@ -1,5 +1,6 @@
 #include "orbsvcs/Sched/Strategy_Scheduler.h"
 #include "orbsvcs/Time_Utilities.h"
+#include <memory>
 #if defined (ACE_HAS_QUANTIFY)
 # include <quantify.h>
 #endif /* ACE_HAS_QUANTIFY */
@@ -82,7 +83,7 @@ DynSched_Test::register_rt_info (ACE_DynScheduler &scheduler,
 {
   int result = 0;
 
-  if (scheduler.register_task (&info, info.handle) !=
+  if (scheduler.register_task (std::addressof (info), info.handle) !=
       ACE_DynScheduler::SUCCEEDED)
   {
      result = 1;

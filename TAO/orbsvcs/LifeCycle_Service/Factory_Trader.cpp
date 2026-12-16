@@ -13,6 +13,7 @@
 #include "orbsvcs/Log_Macros.h"
 #include "Factory_Trader.h"
 #include "orbsvcs/CosTradingC.h"
+#include <memory>
 
 // This const char * is used for adding a new type to the service repository
 // the added types will be subclasses of this.
@@ -31,9 +32,9 @@ Factory_Trader::Factory_Trader (int debug_level)
       int argc = 0;
       // create the trader
       this->trader_ptr_ = TAO_Trader_Factory::create_trader (argc, nullptr);
-      this->support_Attributes_ptr_ = &(trader_ptr_->support_attributes ());
+      this->support_Attributes_ptr_ = std::addressof (trader_ptr_->support_attributes ());
       // this pointer is deleted when the trader_ptr is deleted
-      this->trading_Components_ptr_ = &(trader_ptr_->trading_components ());
+      this->trading_Components_ptr_ = std::addressof (trader_ptr_->trading_components ());
       // this pointer is deleted when the trader_ptr is deleted
 
       // Set the service type repository

@@ -13,6 +13,7 @@
 #include "Fill_ACE_QoS.h"
 #include "QoS_Signal_Handler.h"
 #include "Sender_QoS_Event_Handler.h"
+#include <memory>
 
 // To open QOS sockets administrative access is required on the
 // machine. Fill in default values for QoS structure.  The default
@@ -250,7 +251,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       // the application to gracefully release the QoS session and
       // shutdown.
       if (ACE_Reactor::instance ()->register_handler
-          (SIGINT, &qos_signal_handler) == -1)
+          (SIGINT, std::addressof (qos_signal_handler)) == -1)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Error in registering the Signal Handler.\n"),
                           -1);
@@ -270,7 +271,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
                           -1);
 
       // Register the decorated Event Handler with the Reactor.
-      if (ACE_Reactor::instance ()->register_handler (&qos_decorator,
+      if (ACE_Reactor::instance ()->register_handler (std::addressof (qos_decorator),
                                                       ACE_Event_Handler::QOS_MASK |
                                                       ACE_Event_Handler::READ_MASK) == -1)
         ACE_ERROR_RETURN ((LM_ERROR,

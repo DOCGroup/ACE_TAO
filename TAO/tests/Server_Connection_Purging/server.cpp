@@ -1,6 +1,7 @@
 #include "Test_i.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 
 const ACE_TCHAR *ior_output_file = ACE_TEXT("server.ior");
 
@@ -85,7 +86,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_Time_Value tv (120, 0);
 
-      orb->run (&tv);
+      orb->run (std::addressof (tv));
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - event loop finished\n"));
 

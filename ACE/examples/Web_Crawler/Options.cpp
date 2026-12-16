@@ -3,6 +3,7 @@
 #include "URL_Addr.h"
 #include "Options.h"
 #include "ace/OS_NS_string.h"
+#include <memory>
 
 
 int
@@ -108,7 +109,7 @@ Options::recurse () const
 ACE_Time_Value const *
 Options::timeout () const
 {
-  return &this->timeout_;
+  return std::addressof (this->timeout_);
 }
 
 int

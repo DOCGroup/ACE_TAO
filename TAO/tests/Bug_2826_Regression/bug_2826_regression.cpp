@@ -1,6 +1,7 @@
 #include "tao/ORB_Core.h"
 #include "tao/PortableServer/PortableServer.h"
 #include "fooS.h"
+#include <memory>
 
 namespace
 {
@@ -94,7 +95,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       Foo_i servant;
-      PortableServer::ObjectId_var oid = fooPoa->activate_object (&servant);
+      PortableServer::ObjectId_var oid = fooPoa->activate_object (std::addressof (servant));
 
     CORBA::Object_var obj = fooPoa->id_to_reference (oid.in ());
 

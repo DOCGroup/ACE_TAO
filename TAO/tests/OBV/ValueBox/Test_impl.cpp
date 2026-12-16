@@ -1,4 +1,5 @@
 #include "Test_impl.h"
+#include <cstring>
 
 Test_impl::Test_impl (CORBA::ORB_ptr orb)
     : orb_ (CORBA::ORB::_duplicate (orb))
@@ -12,7 +13,7 @@ void rotate_string(char *s)
    unsigned char c;
    size_t l;
 
-   l = ACE_OS::strlen(s);
+   l = std::strlen(s);
    if (l>1)
    {
       c = s[l-1];

@@ -3,6 +3,7 @@
 #include "tao/ORB_Core.h"
 #include "ace/Reactor.h"
 #include "ace/Event_Handler.h"
+#include <memory>
 
 ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 int iterations {3};
@@ -125,7 +126,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       PeriodicTask periodic_task (orb);
 
-      orb->orb_core ()->reactor ()->schedule_timer (&periodic_task, nullptr,
+      orb->orb_core ()->reactor ()->schedule_timer (std::addressof (periodic_task), nullptr,
         ACE_Time_Value::zero, ACE_Time_Value (timeout));
 
       orb->run ();

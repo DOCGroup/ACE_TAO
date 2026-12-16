@@ -10,6 +10,7 @@
 #include "orbsvcs/Notify/Method_Request_Event.h"
 #include "orbsvcs/Notify/QoSProperties.h"
 #include "orbsvcs/Notify/Properties.h"
+#include <memory>
 
 #include "orbsvcs/Time_Utilities.h"
 
@@ -702,7 +703,7 @@ TAO_Notify_Consumer::dispatch_updates_i (CosNotification::EventTypeSeq const& ad
 TAO_SYNCH_MUTEX*
 TAO_Notify_Consumer::proxy_lock ()
 {
-  return &this->proxy_->lock_;
+  return std::addressof (this->proxy_->lock_);
 }
 
 TAO_Notify_ProxySupplier*

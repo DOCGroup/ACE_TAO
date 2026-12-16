@@ -13,6 +13,7 @@
 #include "ace/streams.h"
 
 #include "ace/Log_Msg.h"
+#include <memory>
 
 
 int
@@ -45,7 +46,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
     return 1;
 
   // Set the ostream.
-  ACE_LOG_MSG->msg_ostream (&outfile);
+  ACE_LOG_MSG->msg_ostream (std::addressof (outfile));
 
   // This message should show up in the ostream.
   ACE_DEBUG ((LM_DEBUG,

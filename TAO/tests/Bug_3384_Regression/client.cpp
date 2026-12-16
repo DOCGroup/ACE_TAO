@@ -5,6 +5,7 @@
 #include "ace/OS_NS_sys_time.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Task.h"
+#include <memory>
 
 ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 
@@ -127,7 +128,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       Client client_impl;
 
       PortableServer::ObjectId_var id =
-        root_poa->activate_object (&client_impl);
+        root_poa->activate_object (std::addressof (client_impl));
 
       tmp = root_poa->id_to_reference (id.in ());
 

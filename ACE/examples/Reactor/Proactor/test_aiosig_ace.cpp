@@ -30,6 +30,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_fcntl.h"
 #include "ace/Asynch_IO.h" // for ACE_INFINITE
+#include <memory>
 
 static ACE_HANDLE file_handle = ACE_INVALID_HANDLE;
 static ACE_Message_Block mb1 (BUFSIZ + 1);
@@ -187,7 +188,7 @@ query_aio_completions ()
       // Await the RT completion signal.
       int sig_return = ACE_OS::sigtimedwait (&completion_signal,
                                              &sig_info,
-                                             &timeout);
+                                             std::addressof (timeout));
 
       // Error case.
       // If failure is coz of timeout, then return *0* but set
@@ -234,7 +235,7 @@ query_aio_completions ()
 
       // Retrive the aiocb.
       aiocb* aiocb_ptr = (aiocb *) sig_info.si_value.sival_ptr;
-      if (aiocb_ptr == &aiocb3)
+      if (aiocb_ptr == std::addressof (aiocb3))
         {
           ACE_ASSERT (sig_info.si_code == SI_QUEUE);
           ACE_DEBUG ((LM_DEBUG, "sigqueue caught... good\n"));
