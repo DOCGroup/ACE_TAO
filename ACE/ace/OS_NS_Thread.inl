@@ -1408,7 +1408,7 @@ ACE_OS::sema_destroy (ACE_sema_t *s)
       // Only destroy the semaphore if we're the ones who
       // initialized it.
 #  if !defined (ACE_LACKS_SEM_DESTROY)
-      ACE_OSCALL (::sem_destroy (s->sema_),int, result);
+      result = ::sem_destroy (s->sema_);
 #  endif /* ACE_LACKS_SEM_DESTROY */
       ACE_OS::shm_unlink (s->name_);
       delete s->name_;
@@ -1432,7 +1432,7 @@ ACE_OS::sema_destroy (ACE_sema_t *s)
   else
     {
 # if !defined (ACE_LACKS_UNNAMED_SEMAPHORE) && !defined (ACE_LACKS_SEM_DESTROY)
-      ACE_OSCALL (::sem_destroy (s->sema_), int, result);
+      result = ::sem_destroy (s->sema_);
 # endif /* !ACE_LACKS_UNNAMED_SEMAPHORE  && !ACE_LACKS_SEM_DESTROY */
 # if defined (ACE_LACKS_NAMED_POSIX_SEM)
       if (s->new_sema_)
@@ -1468,8 +1468,7 @@ ACE_OS::sema_destroy (ACE_sema_t *s)
 # elif defined (ACE_HAS_WTHREADS)
   ACE_WIN32CALL_RETURN (ACE_ADAPT_RETVAL (::CloseHandle (*s), ace_result_), int, -1);
 # elif defined (ACE_VXWORKS)
-  int result;
-  ACE_OSCALL (::semDelete (s->sema_), int, result);
+  int const result = ::semDelete (s->sema_);
   s->sema_ = 0;
   return result;
 # elif defined (ACE_INTEGRITY) && !defined (ACE_INTEGRITY178B)
@@ -2889,9 +2888,7 @@ ACE_OS::thr_kill (ACE_thread_t thr_id, int signum)
   return ::kill (thr_id, signum);
   //FUZZ: enable check_for_lack_ACE_OS
 # elif defined (ACE_INTEGRITY)
-  Error err;
-  ACE_OSCALL (::ExitTask (thr_id, (Value)signum), Error, err);
-  return err == Success ? 0 : -1;
+  return ::ExitTask (thr_id, static_cast<Value> (signum)) == Success ? 0 : -1;
 # else
   ACE_UNUSED_ARG (thr_id);
   ACE_UNUSED_ARG (signum);
@@ -2911,7 +2908,7 @@ ACE_OS::thr_min_stack ()
 #if defined (ACE_HAS_THREADS)
 # if defined (ACE_HAS_PTHREADS)
 #   if defined (_SC_THREAD_STACK_MIN)
-  return (size_t) ACE_OS::sysconf (_SC_THREAD_STACK_MIN);
+  return static_cast<size_t> (ACE_OS::sysconf (_SC_THREAD_STACK_MIN));
 #   elif defined (PTHREAD_STACK_MIN)
   return PTHREAD_STACK_MIN;
 #   else
@@ -2923,12 +2920,7 @@ ACE_OS::thr_min_stack ()
   TASK_DESC taskDesc;
   STATUS status;
 
-  ACE_thread_t tid = ACE_OS::thr_self ();
-
-  ACE_OSCALL (ACE_ADAPT_RETVAL (::taskInfoGet (tid, &taskDesc),
-                                status),
-              STATUS, status);
-  return status == OK ? taskDesc.td_stackSize : 0;
+  return ACE_ADAPT_RETVAL (::taskInfoGet (ACE_OS::thr_self (), &taskDesc), status) == OK ? taskDesc.td_stackSize : 0;
 # elif defined (ACE_INTEGRITY)
   // There seems no API to get the minimum stack size for a Task.
   // A related call, GetTaskStackLimits, returns the actual bottom and top of the current Task's stack.
@@ -3184,7 +3176,7 @@ ACE_OS::thr_setprio (ACE_hthread_t ht_id, int priority, int policy)
                                           ace_result_),
                         int, -1);
 # elif defined (ACE_HAS_VXTHREADS)
-  ACE_OSCALL_RETURN (::taskPrioritySet (ht_id, priority), int);
+  return ::taskPrioritySet (ht_id, priority);
 # else
   // For example, platforms that support Pthreads but LACK_SETSCHED.
   ACE_UNUSED_ARG (ht_id);
