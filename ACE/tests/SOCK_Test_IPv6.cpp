@@ -22,6 +22,7 @@
 #include "ace/SOCK_Connector.h"
 #include "ace/SOCK_Acceptor.h"
 #include "ace/Handle_Set.h"
+#include <memory>
 
 #if !defined (ACE_LACKS_FORK)
 # include "ace/OS_NS_unistd.h"
@@ -57,7 +58,7 @@ client (void *arg)
       // and wait up to ACE_DEFAULT_TIMEOUT seconds for it to complete.
       ACE_Time_Value tv (ACE_DEFAULT_TIMEOUT);
 
-      if (con.complete (cli_stream, &server_addr, &tv) == -1)
+      if (con.complete (cli_stream, &server_addr, std::addressof (tv)) == -1)
         ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("connection failed")), 0);
       else
         ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) connected to %C\n"),
@@ -114,7 +115,7 @@ server (void *arg)
 
   int result = ACE_OS::select (handle_set.select_width (),
                                handle_set,
-                               nullptr, nullptr, &tv);
+                               nullptr, nullptr, std::addressof (tv));
   ACE_TEST_ASSERT (tv == def_timeout);
 
   if (result == -1)
@@ -217,11 +218,11 @@ spawn ()
                       1));
           /* NOTREACHED */
         case 0:
-          client (&server_addr);
+          client (std::addressof (server_addr));
           ACE_OS::exit (0);
           /* NOTREACHED */
         default:
-          server ((void *) &peer_acceptor);
+          server ((void *) std::addressof (peer_acceptor));
           ACE_OS::wait ();
         }
 #elif defined (ACE_HAS_THREADS)

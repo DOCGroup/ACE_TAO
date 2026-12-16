@@ -1,4 +1,5 @@
 #include "tao/SystemException.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -60,7 +61,7 @@ namespace TAO
     ACE_INLINE void
     POA_Current_Impl::object_key (TAO::ObjectKey const &key)
     {
-      this->object_key_ = &key;
+      this->object_key_ = std::addressof (key);
     }
 
     ACE_INLINE TAO::ObjectKey const &

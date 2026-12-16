@@ -11,6 +11,7 @@
 #include "ace/TP_Reactor.h"
 #include "ace/WFMO_Reactor.h"
 #include "ace/ACE.h"
+#include <memory>
 
 static const char message[] = "abcdefghijklmnopqrstuvwxyz";
 static constexpr size_t message_size = 26;
@@ -37,7 +38,7 @@ public:
 Event_Handler::Event_Handler (ACE_Reactor &reactor,
                               ACE_HANDLE read,
                               ACE_HANDLE write)
-  : ACE_Event_Handler (&reactor),
+  : ACE_Event_Handler (std::addressof (reactor)),
     pipe_ (read, write),
     ok_ (false)
 {
@@ -144,7 +145,7 @@ test (ACE_Reactor_Impl &reactor_impl,
               ACE_TEXT ("\nTesting with %C\n\n"),
               reactor_type));
 
-  ACE_Reactor reactor (&reactor_impl,
+  ACE_Reactor reactor (std::addressof (reactor_impl),
                        false);
 
   Event_Handler *e = new Event_Handler (reactor,

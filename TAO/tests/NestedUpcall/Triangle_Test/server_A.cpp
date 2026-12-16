@@ -9,6 +9,7 @@
 #include "server_A.h"
 #include "tao/debug.h"
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 
 Object_A_Server::Object_A_Server ()
   : ior_output_file_ (0)
@@ -67,7 +68,7 @@ Object_A_Server::init (int argc,
 
   CORBA::String_var str  =
     this->orb_manager_.activate_under_child_poa ("object_A",
-                                                 &this->object_A_i_);
+                                                 std::addressof (this->object_A_i_));
 
   if (this->ior_output_file_)
     {

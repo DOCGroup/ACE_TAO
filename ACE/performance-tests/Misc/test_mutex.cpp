@@ -49,6 +49,7 @@
 #include "ace/Profile_Timer.h"
 #include "ace/OS_main.h"
 #include "ace/OS_NS_Thread.h"
+#include <memory>
 
 #if defined (ACE_HAS_THREADS)
 
@@ -69,24 +70,24 @@ private:
 
 Thread_Mutex::Thread_Mutex ()
 {
-  ACE_OS::mutex_init (&this->mutex_);
+  ACE_OS::mutex_init (std::addressof (this->mutex_));
 }
 
 Thread_Mutex::~Thread_Mutex ()
 {
-  ACE_OS::mutex_destroy (&this->mutex_);
+  ACE_OS::mutex_destroy (std::addressof (this->mutex_));
 }
 
 inline int
 Thread_Mutex::acquire ()
 {
-  return ACE_OS::mutex_lock (&this->mutex_);
+  return ACE_OS::mutex_lock (std::addressof (this->mutex_));
 }
 
 inline int
 Thread_Mutex::release ()
 {
-  return ACE_OS::mutex_unlock (&this->mutex_);
+  return ACE_OS::mutex_unlock (std::addressof (this->mutex_));
 }
 
 // Base class for mutex, declares pure virtual functions.
@@ -117,29 +118,29 @@ private:
 
 Thread_Mutex_Derived::Thread_Mutex_Derived ()
 {
-  ACE_OS::mutex_init (&this->mutex_);
+  ACE_OS::mutex_init (std::addressof (this->mutex_));
 }
 
 Thread_Mutex_Derived::~Thread_Mutex_Derived ()
 {
-  ACE_OS::mutex_destroy (&this->mutex_);
+  ACE_OS::mutex_destroy (std::addressof (this->mutex_));
 }
 
 inline int
 Thread_Mutex_Derived::acquire ()
 {
-  return ACE_OS::mutex_lock (&this->mutex_);
+  return ACE_OS::mutex_lock (std::addressof (this->mutex_));
 }
 
 inline int
 Thread_Mutex_Derived::release ()
 {
-  return ACE_OS::mutex_unlock (&this->mutex_);
+  return ACE_OS::mutex_unlock (std::addressof (this->mutex_));
 }
 
 static Thread_Mutex thread_mutex;
 static Thread_Mutex_Derived thread_mutex_derived;
-static Mutex_Base *mutex_base = &thread_mutex_derived;
+static Mutex_Base *mutex_base = std::addressof (thread_mutex_derived);
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])

@@ -29,7 +29,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_OS::t_error ((char *) host_name), ACE_OS::exit (1);
 
   ACE_OS::strcpy (buf, ACE_TEXT_ALWAYS_CHAR (emp_num));
-  n = ACE_OS::strlen (buf);
+  n = std::strlen (buf);
 
   if (client.send_n (buf, n) != n)
     ACE_OS::t_error ("client.send error");

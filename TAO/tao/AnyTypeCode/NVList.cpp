@@ -328,7 +328,7 @@ CORBA::NVList::_tao_encode (TAO_OutputCDR &cdr, int flag)
           CORBA::TypeCode_ptr tc = nv->value ()->_tao_get_typecode ();
           (void) TAO_Marshal_Object::perform_append (tc,
                                                      this->incoming_,
-                                                     &cdr);
+                                                     std::addressof (cdr));
         }
 
       delete this->incoming_;

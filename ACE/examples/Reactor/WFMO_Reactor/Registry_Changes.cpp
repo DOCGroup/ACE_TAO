@@ -15,6 +15,7 @@
 #include "ace/Registry.h"
 #include "ace/Auto_Event.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 static int stop_test = 0;
 static HKEY context_to_monitor = HKEY_CURRENT_USER;
@@ -38,7 +39,7 @@ private:
 Event_Handler::Event_Handler (ACE_Reactor &reactor)
   : context_ (context_to_monitor)
 {
-  this->reactor (&reactor);
+  this->reactor (std::addressof (reactor));
 
   if (::RegNotifyChangeKeyValue (this->context_.key (), // handle of key to watch
                                  FALSE, // flag for subkey notification
@@ -116,7 +117,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_Reactor reactor;
   Event_Handler handler (reactor);
 
-  int result = ACE_OS::thr_create ((ACE_THR_FUNC) worker, &handler, 0, 0);
+  int result = ACE_OS::thr_create ((ACE_THR_FUNC) worker, std::addressof (handler), 0, 0);
   ACE_TEST_ASSERT (result == 0);
 
   for (result = 0; result != -1; result = reactor.handle_events ())

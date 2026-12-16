@@ -1,4 +1,5 @@
 #include "Echo_Client_i.h"
+#include <cstring>
 #include "ace/Get_Opt.h"
 #include "ace/Read_Buffer.h"
 #include "ace/OS_NS_unistd.h"
@@ -61,7 +62,7 @@ Echo_Client_i::run (char const *name,
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("\nString echoed by client has len %B\n"),
-                  ACE_OS::strlen (s.in ())));
+                  std::strlen (s.in ())));
 
       if (client_.do_shutdown () == 1)
         client_->shutdown ();

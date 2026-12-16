@@ -22,6 +22,7 @@
 #include "Link.h"
 
 #include "Socket.h"
+#include <memory>
 
 /*
 #include <iostream>
@@ -170,7 +171,7 @@ namespace ACE_RMCast
         {
           if (timeout)
             {
-              if (cond_.wait (&abs_time) != -1)
+              if (cond_.wait (std::addressof (abs_time)) != -1)
                 break;
             }
           else
@@ -196,7 +197,7 @@ namespace ACE_RMCast
             {
               char c;
 
-              if (signal_pipe_.recv (&c, 1) != 1)
+              if (signal_pipe_.recv (std::addressof (c), 1) != 1)
                 {
                   ACE_OS::perror ("read: ");
                   ACE_OS::abort ();
@@ -236,7 +237,7 @@ namespace ACE_RMCast
         {
           if (timeout)
             {
-              if (cond_.wait (&abs_time) != -1)
+              if (cond_.wait (std::addressof (abs_time)) != -1)
                 break;
             }
           else
@@ -314,7 +315,7 @@ namespace ACE_RMCast
                 {
                   char c;
 
-                  if (signal_pipe_.send (&c, 1) != 1)
+                  if (signal_pipe_.send (std::addressof (c), 1) != 1)
                     {
                       // perror ("write: ");
                       ACE_OS::abort ();
@@ -350,12 +351,12 @@ namespace ACE_RMCast
 
   ssize_t Socket::recv (void* buf, size_t s, ACE_INET_Addr& from)
     {
-      return impl_->recv_ (buf, s, 0, &from);
+      return impl_->recv_ (buf, s, 0, std::addressof (from));
     }
 
   ssize_t Socket::recv (void* buf, size_t s, ACE_Time_Value const& timeout)
     {
-      return impl_->recv_ (buf, s, &timeout, 0);
+      return impl_->recv_ (buf, s, std::addressof (timeout), 0);
     }
 
   ssize_t Socket::recv (void* buf,
@@ -363,7 +364,7 @@ namespace ACE_RMCast
                         ACE_Time_Value const& timeout,
                         ACE_INET_Addr& from)
     {
-      return impl_->recv_ (buf, s, &timeout, &from);
+      return impl_->recv_ (buf, s, std::addressof (timeout), std::addressof (from));
     }
 
   ssize_t Socket::
@@ -375,7 +376,7 @@ namespace ACE_RMCast
   ssize_t Socket::
     size (ACE_Time_Value const& timeout)
     {
-      return impl_->size_ (&timeout);
+      return impl_->size_ (std::addressof (timeout));
     }
 
   ACE_HANDLE Socket::

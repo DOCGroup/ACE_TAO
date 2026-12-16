@@ -17,6 +17,7 @@
 #include "ace/High_Res_Timer.h"
 #include "ace/Basic_Types.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_main.h"
 
@@ -52,7 +53,7 @@ Options::init ()
 
   // Check for default case.
   if (this->message_len_ == 0)
-    this->message_len_ = ACE_OS::strlen ("TAO");
+    this->message_len_ = std::strlen ("TAO");
   ACE_DEBUG((LM_DEBUG,"Options::init, len = %d\n",this->message_len_));
 
   this->message_len_ += sizeof (ACE_UINT32);

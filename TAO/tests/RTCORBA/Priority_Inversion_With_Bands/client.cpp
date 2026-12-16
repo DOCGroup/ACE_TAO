@@ -4,6 +4,7 @@
 #include "tao/ORB_Core.h"
 #include "ace/Task.h"
 #include "../check_supported_priorities.cpp"
+#include <memory>
 
 static ACE_TCHAR const *ior = ACE_TEXT("file://ior_1");
 static int iterations = 12;
@@ -69,7 +70,7 @@ public:
 
 Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb)
-  : ACE_Task_Base (&thread_manager),
+  : ACE_Task_Base (std::addressof (thread_manager)),
     orb_ (CORBA::ORB::_duplicate (orb))
 {
 }

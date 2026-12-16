@@ -1,4 +1,5 @@
 #include "orbsvcs/Notify/Name_Value_Pair.h"
+#include <cstring>
 #include "orbsvcs/Notify/Property_T.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_ctype.h"
@@ -7,7 +8,7 @@ namespace
 {
   ACE_UINT64 string_to_uint64 (char const * s)
   {
-    size_t const len = ACE_OS::strlen (s);
+    size_t const len = std::strlen (s);
     if (len == 0)
       return 0;
     if (! ACE_OS::ace_isdigit(s[0]))

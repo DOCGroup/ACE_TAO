@@ -13,6 +13,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/Truncate.h"
 #include "tao/PortableServer/PortableServer.h"
+#include <memory>
 
 // IDL File::System constructor
 FileImpl::System::System (CORBA::ORB_ptr orb, PortableServer::POA_ptr poa)
@@ -22,7 +23,7 @@ FileImpl::System::System (CORBA::ORB_ptr orb, PortableServer::POA_ptr poa)
     fd_servant_ (poa)
 {
   // set the default servant of the POA
-  poa->set_servant (&this->fd_servant_);
+  poa->set_servant (std::addressof (this->fd_servant_));
 }
 
 FileImpl::System::~System ()

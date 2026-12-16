@@ -6,6 +6,7 @@
 #include "ace/High_Res_Timer.h"
 #include "ace/Stats.h"
 #include "ace/Throughput_Stats.h"
+#include <memory>
 
 ACE_TCHAR const *ior_output_file = ACE_TEXT ("ping.ior");
 char const *protocol = "RTP/UDP";
@@ -192,7 +193,7 @@ Ping_Recv::get_callback (char const *,
                          TAO_AV_Callback *&callback)
 {
   ACE_DEBUG ((LM_DEBUG,"Ping_Recv::get_callback\n"));
-  callback = &this->callback_;
+  callback = std::addressof (this->callback_);
   return 0;
 }
 
@@ -230,7 +231,7 @@ Ping_Recv_Callback::receive_frame (ACE_Message_Block *frame,
           if (i->length () < sizeof(stamp))
             return 0;
 
-          ACE_OS::memcpy (&stamp, i->rd_ptr (), sizeof(stamp));
+          ACE_OS::memcpy (std::addressof (stamp), i->rd_ptr (), sizeof(stamp));
 
           ACE_hrtime_t now = ACE_OS::gethrtime ();
           if (recv_base == 0)
@@ -271,7 +272,7 @@ Pong_Send::get_callback (char const *,
                          TAO_AV_Callback *&callback)
 {
   ACE_DEBUG ((LM_DEBUG,"Pong_Send::get_callback\n"));
-  callback = &pong_callback;
+  callback = std::addressof (pong_callback);
   return 0;
 }
 
@@ -310,7 +311,7 @@ Pong_Send_Callback::send_response (ACE_hrtime_t stamp)
   buf[1] = ACE_OS::gethrtime ();
   mb.wr_ptr (sizeof(buf));
 
-  int result = this->protocol_object_->send_frame (&mb);
+  int result = this->protocol_object_->send_frame (std::addressof (mb));
   if (result < 0)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Pong_Send_Callback::send - %p\n",

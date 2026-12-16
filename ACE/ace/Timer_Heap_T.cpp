@@ -7,6 +7,7 @@
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_string.h"
 #include "ace/Numeric_Limits.h"
+#include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -143,14 +144,14 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Heap_T (
 
       // Form the freelist by linking the next_ pointers together.
       for (size_t j = 1; j < size; ++j)
-        this->preallocated_nodes_[j - 1].set_next (&this->preallocated_nodes_[j]);
+        this->preallocated_nodes_[j - 1].set_next (std::addressof (this->preallocated_nodes_[j]));
 
       // NULL-terminate the freelist.
       this->preallocated_nodes_[size - 1].set_next (0);
 
       // Assign the freelist pointer to the front of the list.
       this->preallocated_nodes_freelist_ =
-        &this->preallocated_nodes_[0];
+        std::addressof (this->preallocated_nodes_[0]);
     }
 
   ACE_NEW (iterator_,
@@ -621,7 +622,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::grow_heap ()
 
       // Link new nodes together (as for original list).
       for (size_t k = 1; k < this->max_size_; ++k)
-        this->preallocated_nodes_[k - 1].set_next (&this->preallocated_nodes_[k]);
+        this->preallocated_nodes_[k - 1].set_next (std::addressof (this->preallocated_nodes_[k]));
 
       // NULL-terminate the new list.
       this->preallocated_nodes_[this->max_size_ - 1].set_next (0);
@@ -640,7 +641,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::grow_heap ()
                current = current->get_next ())
             previous = current;
 
-          previous->set_next (&this->preallocated_nodes_[0]);
+          previous->set_next (std::addressof (this->preallocated_nodes_[0]));
         }
     }
 

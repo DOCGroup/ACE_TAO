@@ -1,5 +1,6 @@
 #include "AddrServer.h"
 #include "tao/SystemException.h"
+#include <memory>
 
 
 AddrServer::AddrServer (ACE_INET_Addr const& addr)
@@ -29,7 +30,7 @@ AddrServer::get_address (RtecEventComm::EventHeader const& ,
       RtecUDPAdmin::UDP_Addr_v6 v6;
       sockaddr_in6 *in6 =
         reinterpret_cast<sockaddr_in6 *>(this->addr_.get_addr());
-      ACE_OS::memcpy (v6.ipaddr,&in6->sin6_addr,16);
+      ACE_OS::memcpy (v6.ipaddr,std::addressof (in6->sin6_addr),16);
       v6.port = this->addr_.get_port_number();
       addr.v6_addr (v6);
       return;

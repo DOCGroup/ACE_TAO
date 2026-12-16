@@ -11,6 +11,7 @@
 #include "ace/Task.h"
 #include "ace/Auto_Event.h"
 #include "tao/PortableServer/ServantActivatorC.h"
+#include <memory>
 
 class test_i :
   public virtual POA_test
@@ -60,7 +61,7 @@ public:
 
 Object_Activator::Object_Activator (ACE_Thread_Manager &thread_manager,
                                     PortableServer::POA_ptr poa)
-  : ACE_Task_Base (&thread_manager),
+  : ACE_Task_Base (std::addressof (thread_manager)),
     poa_ (PortableServer::POA::_duplicate (poa))
 {
 }
@@ -140,7 +141,7 @@ Servant_Activator::incarnate (PortableServer::ObjectId const &,
   ACE_Time_Value timeout (5);
 
   result =
-    global_object_activator->object_activated_.wait (&timeout, 0);
+    global_object_activator->object_activated_.wait (std::addressof (timeout), 0);
 
   if (result == 0)
     {

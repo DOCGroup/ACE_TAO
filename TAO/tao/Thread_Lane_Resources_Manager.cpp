@@ -3,11 +3,12 @@
 #include "tao/LF_Strategy.h"
 
 #include "ace/Dynamic_Service.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Thread_Lane_Resources_Manager::TAO_Thread_Lane_Resources_Manager (TAO_ORB_Core &orb_core)
-  : orb_core_ (&orb_core),
+  : orb_core_ (std::addressof (orb_core)),
     lf_strategy_ (nullptr)
 {
   this->lf_strategy_ =

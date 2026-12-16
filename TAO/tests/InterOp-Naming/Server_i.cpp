@@ -2,6 +2,7 @@
 #include "tao/debug.h"
 #include "tao/IORTable/IORTable.h"
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 
 // Constructor.
 Server_i::Server_i ()
@@ -119,7 +120,7 @@ Server_i::init (int argc,
     {
       CORBA::String_var str  =
         this->orb_manager_.activate_under_child_poa ("INS_servant",
-                                                     &this->servant_);
+                                                     std::addressof (this->servant_));
 
       ACE_DEBUG ((LM_DEBUG,
                   "The IOR is: <%C>\n",

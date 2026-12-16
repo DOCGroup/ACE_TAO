@@ -21,6 +21,7 @@
 =====================================================================*/
 
 #include "asnmp/counter.h"
+#include <memory>
 
 // constructor with a value
 Counter32::Counter32( const unsigned long i):SnmpUInt32(i)
@@ -45,7 +46,7 @@ SmiUINT32 Counter32::get_syntax()
 
 /// General assignment from any value.
 SnmpSyntax& Counter32::operator=( SnmpSyntax &in_val){
-  if ( this == &in_val )        // handle assignment from itself
+  if ( this == std::addressof (in_val) )        // handle assignment from itself
       return *this;
 
   valid_flag = 0;               // will get set true if really valid

@@ -13,6 +13,7 @@
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_fcntl.h"
 #include "ace/OS_Memory.h"
@@ -569,7 +570,7 @@ ACE_Process::wait (ACE_Time_Value const &tv,
   if (sleeptm > tv)              // if sleeptime > waittime
       sleeptm = tv;
   ACE_Time_Value tmo (tv);       // Need one we can change
-  for (ACE_Countdown_Time time_left (&tmo); tmo > ACE_Time_Value::zero ; time_left.update ())
+  for (ACE_Countdown_Time time_left (std::addressof (tmo)); tmo > ACE_Time_Value::zero ; time_left.update ())
     {
       pid = ACE_OS::waitpid (this->getpid (),
                              &this->exit_code_,
@@ -615,7 +616,7 @@ ACE_Process::wait (ACE_Time_Value const &tv,
 
   pid_t pid;
   ACE_Time_Value tmo (tv);       // Need one we can change
-  for (ACE_Countdown_Time time_left (&tmo); ; time_left.update ())
+  for (ACE_Countdown_Time time_left (std::addressof (tmo)); ; time_left.update ())
     {
       pid = ACE_OS::waitpid (this->getpid (),
                              &this->exit_code_,
@@ -706,7 +707,7 @@ ACE_Process::convert_env_buffer (char const* env) const
         }
       else
         {
-          i += ACE_OS::strlen (env + i);
+          i += std::strlen (env + i);
         }
     }
 
@@ -829,7 +830,7 @@ ACE_Process_Options::inherit_environment ()
       for (WCHAR *iter = existing_wide_env; *iter; ++iter)
         {
           ACE_Wide_To_Ascii wta (iter);
-          size_t const len = ACE_OS::strlen (wta.char_rep ());
+          size_t const len = std::strlen (wta.char_rep ());
           size_t const idx = temp_narrow_env.size ();
           temp_narrow_env.resize (idx + len + 1, 0);
           ACE_OS::strncpy (&temp_narrow_env[idx], wta.char_rep (), len);

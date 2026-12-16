@@ -6,6 +6,7 @@
 #include "ace/Sched_Params.h"
 
 #include "orbsvcs/Sched/Scheduler_Generic.h"
+#include <memory>
 #include "ace/OS_NS_stdio.h"
 
 
@@ -106,7 +107,7 @@ Scheduler_Generic::lookup_config_info (Preemption_Priority priority,
 {
   if (priority == config_info_.preemption_priority)
   {
-    config_info = &config_info_;
+    config_info = std::addressof (config_info_);
     return SUCCEEDED;
   }
   else

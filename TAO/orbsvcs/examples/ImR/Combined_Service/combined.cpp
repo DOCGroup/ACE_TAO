@@ -3,10 +3,12 @@
 // using the ACE Service Configurator framework.
 
 #include "service_configS.h"
+#include <memory>
 
 #include "ace/Service_Config.h"
 #include "ace/streams.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 
 
 using namespace CORBA;
@@ -24,7 +26,7 @@ public:
   CORBA::Long process_directive(char const* s) override
   {
     ACE_ASSERT(s != 0);
-    ACE_ASSERT(ACE_OS::strlen(s) > 0);
+    ACE_ASSERT(std::strlen(s) > 0);
     return asc_.process_directive(ACE_TEXT_CHAR_TO_TCHAR(s));
   }
 
@@ -49,7 +51,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     SvcConf svt(config);
 
-    ObjectId_var id = poa->activate_object(&svt);
+    ObjectId_var id = poa->activate_object(std::addressof (svt));
     obj = poa->id_to_reference(id.in());
     ACE_ASSERT(! is_nil(obj.in()));
     String_var ior = orb->object_to_string(obj.in());

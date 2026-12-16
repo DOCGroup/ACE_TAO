@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/SSLIOP/SSLIOP_CredentialsAcquirer.h"
 #include "orbsvcs/SSLIOP/SSLIOP_OwnCredentials.h"
 
@@ -34,7 +35,7 @@ TAO_SSLIOP_PASSWORD_CALLBACK_NAME (char *buf,
 
   if (password != nullptr)
     {
-      pwlen = static_cast<int> (ACE_OS::strlen (password));
+      pwlen = static_cast<int> (std::strlen (password));
 
       int copy_len = pwlen + 1;  // Include the NULL terminator
 

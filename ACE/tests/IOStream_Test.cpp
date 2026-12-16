@@ -14,6 +14,7 @@
 #include "ace/SOCK_Acceptor.h"
 #include "ace/IOStream.h"
 #include "ace/OS_NS_sys_wait.h"
+#include <memory>
 
 #if !defined (ACE_LACKS_ACE_IOSTREAM)
 #  include "ace/OS_NS_unistd.h"
@@ -197,7 +198,7 @@ client (void *arg = 0)
               ACE_TEXT (" (%P|%t) Client Receiving\n")));
 
   ACE_Time_Value timeout (2);
-  ACE_Time_Value *timeoutp = &timeout;
+  ACE_Time_Value *timeoutp = std::addressof (timeout);
 
   server >> timeoutp;
 
@@ -419,12 +420,12 @@ spawn ()
                       ACE_TEXT ("%p\n"),
                       ACE_TEXT ("get_local_addr")));
         else
-          client ((void *) &server_addr);
+          client ((void *) std::addressof (server_addr));
         ACE_END_LOG;
         break;
       }
     default: // In parent
-      server (&acceptor);
+      server (std::addressof (acceptor));
 
       // Allow the client to exit, then remove the Process_Mutex.
       ACE_OS::wait ();

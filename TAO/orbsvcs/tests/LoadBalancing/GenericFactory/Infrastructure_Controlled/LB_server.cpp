@@ -4,6 +4,7 @@
 
 #include "TestC.h"
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 
 LB_server::LB_server (int argc, ACE_TCHAR **argv)
   : argc_ (argc)
@@ -26,7 +27,7 @@ LB_server::run ()
       ACE_Time_Value period (0, 10);
       while (1)
         {
-          this->orb_->perform_work (&period);
+          this->orb_->perform_work (std::addressof (period));
         }
     }
   catch (CORBA::Exception const& ex)

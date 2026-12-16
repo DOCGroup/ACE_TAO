@@ -25,6 +25,7 @@
 #include "ace/Connector.h"
 #include "ace/SOCK_Connector.h"
 #include "ace/Thread_Mutex.h"
+#include <memory>
 
 #if defined (ACE_HAS_THREADS)
 
@@ -128,14 +129,14 @@ public:
   Connect_Thread (ACE_Thread_Manager &thread_manager,
                   ACE_Reactor &reactor,
                   ACE_Thread_Mutex &reactor_lock)
-    : ACE_Task_Base (&thread_manager)
+    : ACE_Task_Base (std::addressof (thread_manager))
     , reactor_ (reactor)
     , reactor_lock_ (reactor_lock)
     , threads_ (number_of_threads)
   {
     // Open the connector.
-    this->base_connector_.open (&this->reactor_,
-                                &this->cns_, &this->cts_, &this->cys_);
+    this->base_connector_.open (std::addressof (this->reactor_),
+                                std::addressof (this->cns_), std::addressof (this->cts_), std::addressof (this->cys_));
   }
 
   int svc () override;
