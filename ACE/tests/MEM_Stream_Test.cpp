@@ -461,8 +461,8 @@ run_main (int argc, ACE_TCHAR *argv[])
       // This is the "master" process.
 
       ACE_START_TEST (ACE_TEXT ("MEM_Stream_Test"));
-#ifndef ACE_LACKS_ACCEPT
       test_same_host ();
+#ifndef ACE_LACKS_ACCEPT
       create_reactor ();
       ACE_MEM_Addr server_addr (port);
 
