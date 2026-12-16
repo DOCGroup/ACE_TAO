@@ -10,42 +10,30 @@
 
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  ACE_Timer_Queue *timer_queue {};
-
-#if defined(HEAP)
-
-  ACE_NEW_RETURN (timer_queue, ACE_Timer_Heap, -1);
-#elif defined(HASH)
-
-  ACE_NEW_RETURN (timer_queue, ACE_Timer_Hash, -1);
-#elif defined(WHEEL)
-
-  ACE_NEW_RETURN (timer_queue, ACE_Timer_Wheel, -1);
-#else
-
-  ACE_NEW_RETURN (timer_queue, ACE_Timer_List, -1);
-#endif
-
-  // setup the timer queue
-  Timer::instance ()->set (timer_queue);
-
   CB cb[10] {};
   long args[10] {};
+
+#if defined (HEAP)
+  ACE_Timer_Heap timer_queue;
+#elif defined (HASH)
+  ACE_Timer_Hash timer_queue;
+#elif defined (WHEEL)
+  ACE_Timer_Wheel timer_queue;
+#else
+  ACE_Timer_List timer_queue;
+#endif
+  Timer::instance ()->set (&timer_queue);
+
   for (long i = 0; i < 10; ++i)
     {
       ACE_Time_Value const timeout (i);
-      long const timer_id =
-        Timer::instance ()->schedule
-          (&cb[i],
-           &args[i],
-           timer_queue->gettimeofday () + ACE_Time_Value(5),
-           timeout);
-
-      // Set the timerID state variable of the handler.
-      cb[i].setID (timer_id);
-
-      // Implicitly send the handler it's timer id.
-      args[i] = timer_id;
+      args[i] = Timer::instance ()->schedule (&cb[i], &args[i], timer_queue.gettimeofday () + ACE_Time_Value (5),
+                                              timeout);
+      if (args[i] == -1)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot schedule timer\n")), 1);
+        }
+      cb[i].setID (args[i]);
     }
 
   // "run" the timer.
