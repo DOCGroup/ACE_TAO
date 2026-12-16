@@ -190,7 +190,7 @@ public:
   TAO_Expression_Type expr_type () const override;
 
   /// Returns the name of the property.
-  char const* name () const;
+  char const *name () const;
 
 private:
   TAO_Property_Constraint (TAO_Property_Constraint const&) = delete;
@@ -241,7 +241,7 @@ public:
   operator CORBA::ULongLong () const;
   operator CORBA::LongLong () const;
   operator CORBA::Double () const;
-  operator char const* () const;
+  operator char const *() const;
   operator CORBA::Any const* () const;
   /// @}
 

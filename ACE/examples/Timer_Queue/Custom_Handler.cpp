@@ -47,55 +47,68 @@ Custom_Handler::on_timeout (ACE_Time_Value const &current_time,
   return 0;
 }
 
-int Custom_Handler_Upcall::registration(TTimerQueue& , Custom_Handler* , void const* )
+int Custom_Handler_Upcall::registration (TTimerQueue &, Custom_Handler *, void const *)
 {
-    ACE_TRACE("registration");
-
-    return 0;
+  ACE_TRACE ("registration");
+  return 0;
 }
 
-int Custom_Handler_Upcall::preinvoke(TTimerQueue& , Custom_Handler* , void const* , int , ACE_Time_Value const& , void const*& )
+int
+Custom_Handler_Upcall::preinvoke (TTimerQueue &,
+                                  Custom_Handler *,
+                                  void const *,
+                                  int,
+                                  ACE_Time_Value const &,
+                                  void const *&)
 {
-    ACE_TRACE("preinvoke");
-
-    return 0;
+  ACE_TRACE ("preinvoke");
+  return 0;
 }
 
-int Custom_Handler_Upcall::timeout(TTimerQueue& , Custom_Handler* handler, void const* arg, int , ACE_Time_Value const& cur_time)
+int
+Custom_Handler_Upcall::timeout (TTimerQueue &,
+                                Custom_Handler *handler,
+                                void const *arg,
+                                int,
+                                ACE_Time_Value const &cur_time)
 {
-    ACE_TRACE("timeout");
+    ACE_TRACE ("timeout");
 
     // Do the actual timer call
-    handler->on_timeout(cur_time, arg);
+    handler->on_timeout (cur_time, arg);
 
     return 0;
 }
 
-int Custom_Handler_Upcall::postinvoke(TTimerQueue& , Custom_Handler* , void const* , int , ACE_Time_Value const& , void const* )
+int
+Custom_Handler_Upcall::postinvoke (TTimerQueue &,
+                                   Custom_Handler *,
+                                   void const *,
+                                   int,
+                                   ACE_Time_Value const &,
+                                   void const *)
 {
-    ACE_TRACE("postinvoke");
-
-    return 0;
+  ACE_TRACE ("postinvoke");
+  return 0;
 }
 
-int Custom_Handler_Upcall::cancel_type(TTimerQueue& , Custom_Handler* , int , int& )
+int Custom_Handler_Upcall::cancel_type (TTimerQueue &, Custom_Handler *, int, int &)
 {
-    ACE_TRACE("cancel_type");
-
-    return 0;
+  ACE_TRACE ("cancel_type");
+  return 0;
 }
 
-int Custom_Handler_Upcall::cancel_timer(TTimerQueue& , Custom_Handler* handler, int , int )
+int Custom_Handler_Upcall::cancel_timer (TTimerQueue &, Custom_Handler *handler, int, int)
 {
-    ACE_TRACE("cancel_timer");
-    delete handler;
-    return 0;
+  ACE_TRACE ("cancel_timer");
+  delete handler;
+  return 0;
 }
 
-int Custom_Handler_Upcall::deletion(TTimerQueue& , Custom_Handler* handler, void const* )
+int Custom_Handler_Upcall::deletion (TTimerQueue &, Custom_Handler *handler, void const *)
 {
-    ACE_TRACE("deletion");
-    delete handler;
-    return 0;
+  ACE_TRACE ("deletion");
+  delete handler;
+  return 0;
 }
 

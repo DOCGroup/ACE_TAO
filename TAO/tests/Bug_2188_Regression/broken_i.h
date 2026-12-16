@@ -38,7 +38,7 @@ class ServerAdmin_i : public virtual POA_ServerAdmin
 public:
   ServerAdmin_i (ArrayTest_ptr target);
   ~ServerAdmin_i () override;
-  ArrayTest_ptr target() override;
+  ArrayTest_ptr target () override;
 
   void shutdown () override;
 private:

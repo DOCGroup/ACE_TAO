@@ -49,11 +49,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::PolicyList_var unused;
     messenger->_validate_connection (unused);
 
-    messenger->send ();
+      messenger->send ();
 
-    orb->destroy ();
+      orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

@@ -58,7 +58,7 @@ public:
 
   /// Value initializing constructor, this is typically for creation
   /// of one-off values.
-  IIOPEndpointValue_i (char const* host, CORBA::UShort port);
+  IIOPEndpointValue_i (char const *host, CORBA::UShort port);
 
   ~IIOPEndpointValue_i () override = default;
 

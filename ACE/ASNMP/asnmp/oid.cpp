@@ -119,7 +119,7 @@ Oid::~Oid()
 {
   // free up the octet deep memory
   if ( smival.value.oid.ptr ) {
-    set_invalid();
+    set_invalid ();
   }
 
   // free up the output string
@@ -152,7 +152,7 @@ void Oid::set_data( char const *dotted_oid_string)
 Oid& Oid::operator=( Oid const &oid)
 {
   // protect against assignment from self
-  if ( this == std::addressof (oid))
+  if (this == std::addressof (oid))
       return *this;
 
   set_invalid();
@@ -391,7 +391,7 @@ Oid& Oid::operator+=( const unsigned long i)
        return *this;
     }
 
-    if (std::strlen(ptr))
+    if (std::strlen (ptr))
        ACE_OS::strcat(ptr,".");
 
     if (ACE_OS::sprintf( buffer,"%lu",i) != -1) {
@@ -519,7 +519,7 @@ int Oid::StrToOid( char const *string, SmiLPOID dstOid, size_t& how_many)
   unsigned long nz;
 
   if (string && *string) {
-     nz = std::strlen( string);
+     nz = std::strlen (string);
     }
   else {
      dstOid->len = 0;
@@ -695,7 +695,7 @@ int Oid::OidToStr( SmiLPOID srcOid, unsigned long size,
       return -1;
 
     // verify len is not over
-    if (totLen + std::strlen(szNumber) + 1 >= size)
+    if (totLen + std::strlen (szNumber) + 1 >= size)
       return -2;
 
     // if not at end, pad with a dot
@@ -706,7 +706,7 @@ int Oid::OidToStr( SmiLPOID srcOid, unsigned long size,
     ACE_OS::strcpy(string + totLen, szNumber);
 
     // adjust the total len
-    totLen += std::strlen(szNumber);
+    totLen += std::strlen (szNumber);
   }
 
   how_many_bytes = totLen + 1;
@@ -716,7 +716,7 @@ int Oid::OidToStr( SmiLPOID srcOid, unsigned long size,
 SnmpSyntax& Oid::operator=( SnmpSyntax &val)
 {
   // protect against assignment from self
-  if ( this == std::addressof (val) )
+  if (this == std::addressof (val))
     return *this;
 
   // blow away old value

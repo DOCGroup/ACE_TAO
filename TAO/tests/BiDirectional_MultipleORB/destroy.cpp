@@ -63,7 +63,7 @@ test_with_bidir_poa (int argc,
           orb->destroy ();
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception raised");
     }

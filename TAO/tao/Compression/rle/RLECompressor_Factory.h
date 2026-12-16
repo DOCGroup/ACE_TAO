@@ -25,7 +25,7 @@ namespace TAO
         public ::TAO::CompressorFactory
     {
     public:
-        RLE_CompressorFactory();
+        RLE_CompressorFactory ();
 
         ::Compression::Compressor_ptr get_compressor (
             ::Compression::CompressionLevel = 0) override;

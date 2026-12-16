@@ -20,7 +20,7 @@ EDF_Sched_Param_Policy::value ()
 }
 
 void
-EDF_Sched_Param_Policy::value (EDF_Scheduling::SchedulingParameter const& value)
+EDF_Sched_Param_Policy::value (EDF_Scheduling::SchedulingParameter const & value)
 {
   this->value_ = value;
 }
@@ -160,8 +160,8 @@ EDF_Scheduler::begin_nested_scheduling_segment (RTScheduling::Current::IdType co
 }
 
 void
-EDF_Scheduler::update_scheduling_segment (RTScheduling::Current::IdType const& guid,
-                                          char const* name,
+EDF_Scheduler::update_scheduling_segment (RTScheduling::Current::IdType const & guid,
+                                          char const *name,
                                           CORBA::Policy_ptr sched_policy,
                                           CORBA::Policy_ptr implicit_sched_param)
 {

@@ -59,7 +59,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -93,7 +93,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (verbose)
         ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("%s\n"),
                     (pretest == fail) ? ACE_TEXT ("passed") : ACE_TEXT ("failed")));
-      if (CORBA::is_nil(poa_manager_factory.in()))
+      if (CORBA::is_nil (poa_manager_factory.in ()))
         return 1;
 
       CORBA::PolicyList policies (0);
@@ -113,7 +113,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (verbose)
         ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("%s\n"),
                     (pretest == fail) ? ACE_TEXT ("passed") : ACE_TEXT ("failed")));
-      if (CORBA::is_nil(poa_manager_1.in()))
+      if (CORBA::is_nil (poa_manager_1.in ()))
         return 1;
 
       // Creating a POAManager with an exiting POAManager name raises exception.
@@ -123,22 +123,22 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       pretest = fail;
       CORBA::Boolean got_expected_exception = false;
       try
-      {
-        PortableServer::POAManager_var poa_manager
-         = poa_manager_factory->create_POAManager ("POAManager1",
-                                                   policies);
-      }
-      catch (PortableServer::POAManagerFactory::ManagerAlreadyExists const& )
-      {
-        got_expected_exception = true;
-      }
+        {
+          PortableServer::POAManager_var poa_manager
+            = poa_manager_factory->create_POAManager ("POAManager1",
+                                                      policies);
+        }
+      catch (PortableServer::POAManagerFactory::ManagerAlreadyExists const &)
+        {
+          got_expected_exception = true;
+        }
 
       VERIFY_CONDITION (got_expected_exception);
       if (verbose)
         ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("%s\n"),
                     (pretest == fail) ? ACE_TEXT ("passed") : ACE_TEXT ("failed")));
 
-      if (! got_expected_exception)
+      if (!got_expected_exception)
         return 1;
 
       {
@@ -161,7 +161,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("%s\n"),
                       (pretest == fail) ? ACE_TEXT ("passed") : ACE_TEXT ("failed")));
 
-        if (CORBA::is_nil(poa_manager_2.in()))
+        if (CORBA::is_nil (poa_manager_2.in ()))
           return 1;
 
         CORBA::String_var poa_manager_2_name
@@ -171,7 +171,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       ACE_TEXT("Implicitly created POAManager's ID: [%C]\n"),
                       poa_manager_2_name.in()));
 
-        if (std::strlen(poa_manager_2_name.in()) == 0)
+        if (std::strlen (poa_manager_2_name.in ()) == 0)
           return 1;
 
         if (verbose)
@@ -187,7 +187,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       (pretest == fail) ? ACE_TEXT ("passed") : ACE_TEXT ("failed")));
 
         PortableServer::POAManager_var root_poa_manager
-          = root_poa->the_POAManager();
+          = root_poa->the_POAManager ();
 
         for (CORBA::ULong i = 0; i < managers->length(); ++i)
         {
@@ -232,7 +232,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::String_var name = manager->get_id ();
 
         VERIFY_CONDITION ((std::strcmp (name.in (), "POAManager1") == 0
-                 && manager.in () == poa_manager_1.in ()));
+                           && manager.in () == poa_manager_1.in ()));
 
         if (verbose)
           ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("%s\n"),
@@ -259,7 +259,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (verbose)
         ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("passed\n")));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       fail++;
       if (verbose)

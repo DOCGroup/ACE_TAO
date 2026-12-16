@@ -45,8 +45,7 @@ TAO_EC_Filter::get_qos_info (TAO_EC_QOS_Info& qos_info)
 }
 
 int
-TAO_EC_Null_Filter::filter (RtecEventComm::EventSet const& event,
-                            TAO_EC_QOS_Info& qos_info)
+TAO_EC_Null_Filter::filter (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info)
 {
   // This is a leaf, no need to query any children, and we accept all
   // events, so push it.
@@ -65,8 +64,7 @@ TAO_EC_Null_Filter::filter_nocopy (RtecEventComm::EventSet& event,
 }
 
 void
-TAO_EC_Null_Filter::push (RtecEventComm::EventSet const& event,
-                          TAO_EC_QOS_Info& qos_info)
+TAO_EC_Null_Filter::push (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info)
 {
   if (this->parent () != nullptr)
     this->parent ()->push (event, qos_info);
@@ -94,7 +92,7 @@ TAO_EC_Null_Filter::max_event_size () const
 }
 
 int
-TAO_EC_Null_Filter::can_match (RtecEventComm::EventHeader const&) const
+TAO_EC_Null_Filter::can_match (RtecEventComm::EventHeader const &) const
 {
   // @@ This method should be correctly so we can implement null
   // filtering at the consumers but real filtering on the suppliers.

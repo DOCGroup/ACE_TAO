@@ -36,9 +36,9 @@ Object_B_i::foo (Object_A_ptr theObject_A_ptr)
       long int usecs = 500000;
       ACE_Time_Value pause(0, usecs);
 
-      ACE_OS::sleep(pause);
+      ACE_OS::sleep (pause);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("calling the initiator");
     }

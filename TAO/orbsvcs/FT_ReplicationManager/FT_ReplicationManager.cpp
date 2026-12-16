@@ -95,7 +95,7 @@ int TAO::FT_ReplicationManager::parse_args (int argc, ACE_TCHAR * argv[])
         break;
 
       case 'n':
-        this->ns_name_ = ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg ());
+        this->ns_name_ = ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ());
         break;
 
       case 'f':
@@ -397,7 +397,7 @@ TAO::FT_ReplicationManager::register_fault_notifier_i (
         analyzer);
     }
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception (
       ACE_TEXT ("TAO::FT_ReplicationManager::register_fault_notifier_i: ")

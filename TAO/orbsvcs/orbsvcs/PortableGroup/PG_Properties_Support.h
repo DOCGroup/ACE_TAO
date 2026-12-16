@@ -114,9 +114,7 @@ namespace TAO
      * the uses to which this class could be put (although one could strategize the
      * validation.)
      */
-    void set_type_properties (
-        char const *type_id,
-        PortableGroup::Properties const & overrides);
+    void set_type_properties (char const * type_id, PortableGroup::Properties const & overrides);
 
     /**
      * Export the property set in a PortableGroup::Properties format.
@@ -135,8 +133,7 @@ namespace TAO
      * @param type_id identifies the set of properties to be exported.
      * @returns a newly allocated PortableGroup::Properties that must be released by the caller.
      */
-    PortableGroup::Properties * get_type_properties (
-        char const *type_id);
+    PortableGroup::Properties * get_type_properties (char const * type_id);
 
     /**
      * Export the property set in a PortableGroup::Properties format.
@@ -151,8 +148,7 @@ namespace TAO
      * @param type_id identifies the set of properties to be found.
      * @returns a pointer to a Property_Set owned by this Properties_Support object.
      */
-    TAO::PG_Property_Set_var  find_typeid_properties (
-        char const *type_id);
+    TAO::PG_Property_Set_var  find_typeid_properties (char const * type_id);
 
     /**
      * Undefine default properties that appear in props.
@@ -164,9 +160,7 @@ namespace TAO
      * @param type_id identifies the set of properties to be removed.
      * @param props a set of properties to be removed by name from the type_id set.
      */
-    void remove_type_properties (
-        char const *type_id,
-        PortableGroup::Properties const & props);
+    void remove_type_properties (char const * type_id, PortableGroup::Properties const & props);
 
     ///////////////
     // Data Members

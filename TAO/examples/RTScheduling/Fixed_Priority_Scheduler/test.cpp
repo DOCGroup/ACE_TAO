@@ -68,8 +68,7 @@ DT_Test::check_supported_priorities ()
 
       sched_policy_ = ACE_SCHED_RR;
     }
-  else
-  if (thr_sched_policy_ == THR_SCHED_FIFO)
+  else if (thr_sched_policy_ == THR_SCHED_FIFO)
     {
       // if (TAO_debug_level > 0)
         ACE_DEBUG ((LM_DEBUG, "Sched policy = THR_SCHED_FIFO\n"));
@@ -153,7 +152,7 @@ DT_Test::init (int argc, ACE_TCHAR *argv [])
 void
 DT_Test::run (int argc, ACE_TCHAR* argv [])
 {
-  init (argc,argv);
+  init (argc, argv);
 
   TestShutdown killer (this->orb_.in ());
 
@@ -249,7 +248,7 @@ DT_Test::svc ()
     {
       // This exception can occur if ORB is already shutdown.
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return -1;
@@ -275,7 +274,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     {
       DT_TEST::instance ()->run (argc, argv);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Caught exception:");
       status = 1;

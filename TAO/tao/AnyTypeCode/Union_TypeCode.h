@@ -72,7 +72,7 @@ namespace TAO
       /// @}
 
       /// Accessor for cases_
-      CaseArrayType const& cases() const;
+      CaseArrayType const & cases() const;
 
     protected:
       /**

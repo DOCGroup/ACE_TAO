@@ -32,8 +32,8 @@ class RTSCHEDTESTLIB_Export Job_i : public POA_Job
   int init (ACE_Arg_Shifter& arg_shifter);
 
   /// = Accessors
-  ACE_CString const& name ();
-  ACE_CString const& poa ();
+  ACE_CString const & name ();
+  ACE_CString const & poa ();
 
   /// = inteface Job method implementation.
   void work (CORBA::ULong work,

@@ -25,13 +25,13 @@ TAO_LF_Multi_Event::~TAO_LF_Multi_Event ()
 int
 TAO_LF_Multi_Event::bind (TAO_LF_Follower *follower)
 {
-  if (this->TAO_LF_Event::bind(follower) == -1)
+  if (this->TAO_LF_Event::bind (follower) == -1)
     {
       return -1;
     }
 
   for (Event_Node *n = this->events_; n != nullptr; n = n->next_)
-    if (n->ptr_->bind(follower) == -1)
+    if (n->ptr_->bind (follower) == -1)
       {
         return -1;
       }
@@ -65,7 +65,7 @@ TAO_LF_Multi_Event::add_event (TAO_Connection_Handler *ev)
   this->events_ = node;
 }
 
-TAO_Connection_Handler*
+TAO_Connection_Handler *
 TAO_LF_Multi_Event::winner ()
 {
   return this->winner_;
@@ -81,7 +81,7 @@ bool
 TAO_LF_Multi_Event::successful_i () const
 {
   for (Event_Node *n = this->events_; n != nullptr; n = n->next_)
-    if (n->ptr_->successful_i())
+    if (n->ptr_->successful_i ())
       {
         this->winner_ = n->ptr_;
         return true;
@@ -103,7 +103,7 @@ TAO_LF_Multi_Event::error_detected_i () const
 }
 
 void
-TAO_LF_Multi_Event::state_changed_i (LFS_STATE )
+TAO_LF_Multi_Event::state_changed_i (LFS_STATE)
 {
 }
 

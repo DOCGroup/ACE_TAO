@@ -19,7 +19,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
   ACE_Get_Opt get_opts (argc, argv, "p:");
   int c;
 
-  while ((c = get_opts ()) != -1)    switch (c)
+  while ((c = get_opts ()) != -1)
+    switch (c)
       {
       case 'p':
         pass = ACE_OS::atoi(get_opts.opt_arg ());
@@ -38,7 +39,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -51,11 +52,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->resolve_initial_references ("NameService");
 
       CosNaming::NamingContext_var naming_context =
-        CosNaming::NamingContext::_narrow(naming_obj.in());
+        CosNaming::NamingContext::_narrow (naming_obj.in ());
 
       CosNaming::Name name;
       name.length (1);
-      name[0].id = CORBA::string_dup("MyEventChannel");
+      name[0].id = CORBA::string_dup ("MyEventChannel");
       CORBA::Object_var ecObj = naming_context->resolve(name);
 
       CosNotifyChannelAdmin::EventChannel_var ec =
@@ -73,7 +74,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->resolve_initial_references("RootPOA");
 
       PortableServer::POA_var poa =
-        PortableServer::POA::_narrow (poa_object.in());
+        PortableServer::POA::_narrow (poa_object.in ());
 
       StructuredEventConsumer_i  servant (orb);
 
@@ -87,7 +88,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CosNotifyChannelAdmin::ProxyID consumeradmin_proxy_id;
 
       CosNotifyChannelAdmin::ProxySupplier_var proxy_supplier =
-        consumer_admin->obtain_notification_push_supplier(
+        consumer_admin->obtain_notification_push_supplier (
                                   CosNotifyChannelAdmin::STRUCTURED_EVENT,
                                   consumeradmin_proxy_id);
 
@@ -121,7 +122,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_Time_Value run_time(12);
       orb->run(std::addressof (run_time));
 
-      if ( servant.nummsgs() > 0 )
+      if (servant.nummsgs () > 0)
       {
         std::cout << "Success pass " << pass << ": events received " << std::endl;
       }
@@ -129,11 +130,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       {
         std::cout << "ERROR pass " << pass << ": no events received " << std::endl;
       }
-
-  }
-  catch(CORBA::Exception const& ex)
+    }
+  catch (CORBA::Exception const &ex)
     {
-          std::cerr << "Caught exception: " << ex << std::endl;
+      std::cerr << "Caught exception: " << ex << std::endl;
       return 1;
     }
 
@@ -150,11 +150,11 @@ printf("in consumerStop\n");
       supplier_proxy->disconnect_structured_push_supplier();
    }
 
-   catch(CORBA::Exception const& ex)
+   catch (CORBA::Exception const &ex)
    {
       std::cerr << "Caught exception: " << ex << std::endl;
       return 1;
-   }
+    }
 
    orb->shutdown(0);
    return 0;

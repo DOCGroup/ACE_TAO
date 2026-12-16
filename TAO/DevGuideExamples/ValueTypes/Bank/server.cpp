@@ -64,14 +64,14 @@ public:
 class PersonFactory
   : public virtual Person_init
 {
-  Person* create(char const* name) override
+  Person *create (char const *name) override
   {
     Person_i* p = new Person_i;
-    p->name(name);
+    p->name (name);
     return p;
   }
 
-  CORBA::ValueBase * create_for_unmarshal() override
+  CORBA::ValueBase *create_for_unmarshal () override
   {
     // It doesn't matter what values we construct it with
     // because they will be overwritten with the demarshaled values.
@@ -85,7 +85,7 @@ class Transaction_i
 public:
   CORBA::Long update(Person* p)
   {
-    ACE_DEBUG((LM_DEBUG,
+    ACE_DEBUG ((LM_DEBUG,
       "Server: Subtracting $1.50 from person:%s starting balance:$%.2f\n",
       p->name(),
       p->balance() / 100.0));
@@ -99,7 +99,8 @@ void write_ior(char const* ior) {
   out << ior;
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR* argv[]) {
+int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
+{
   try
     {
       CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
@@ -110,10 +111,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[]) {
       {
         CORBA::ValueFactoryBase_var factory = new PersonFactory;
         CORBA::String_var id = _tc_Person->id();
-        orb->register_value_factory(id.in(), factory.in());
+        orb->register_value_factory (id.in (), factory.in ());
       }
 
-      CORBA::Object_var obj = orb->resolve_initial_references("RootPOA");
+      CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var poa = PortableServer::POA::_narrow(obj.in());
 
       PortableServer::POAManager_var poaman = poa->the_POAManager();
@@ -122,19 +123,19 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[]) {
 
       {
         PortableServer::ObjectId_var id = poa->activate_object(svt.in());
-        obj = poa->id_to_reference(id.in());
+        obj = poa->id_to_reference (id.in ());
         CORBA::String_var ior = orb->object_to_string(obj.in());
         write_ior(ior.in());
       }
 
       std::cout << "Server: Running..." << std::endl;
 
-      poaman->activate();
+      poaman->activate ();
 
-      orb->run();
+      orb->run ();
 
-      poa->destroy(true, true);
-      orb->destroy();
+      poa->destroy (true, true);
+      orb->destroy ();
     }
   catch (CORBA::Exception const& ex)
     {

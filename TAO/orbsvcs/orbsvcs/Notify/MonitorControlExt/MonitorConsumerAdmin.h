@@ -46,14 +46,13 @@ public:
   ~TAO_MonitorConsumerAdmin () override;
 
   /// Register our statistic and control objects.
-  void register_stats_controls (TAO_MonitorEventChannel* mec,
-                                ACE_CString const& name);
+  void register_stats_controls (TAO_MonitorEventChannel* mec, ACE_CString const &name);
 
   CosNotifyChannelAdmin::ProxySupplier_ptr
   obtain_named_notification_push_supplier (
     CosNotifyChannelAdmin::ClientType ctype,
     CosNotifyChannelAdmin::ProxyID_out proxy_id,
-    char const * name) override;
+    char const *name) override;
 
   CosNotifyChannelAdmin::ProxySupplier_ptr
   obtain_notification_push_supplier (
@@ -62,8 +61,7 @@ public:
 
   TAO_MonitorEventChannel* get_ec () const;
 
-  ACE_CString const & stat_name () const;
-
+  ACE_CString const &stat_name () const;
 
   /// Receive the queue count and store the approximated queue size in
   /// our statistic object.

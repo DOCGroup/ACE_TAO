@@ -19,7 +19,7 @@ ACE_TCHAR const *ior_6 = ACE_TEXT ("ior_6");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("a:b:c:d:e:f:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("a:b:c:d:e:f:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -62,7 +62,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   char str[256];
 
@@ -258,7 +258,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (str);
       return -1;

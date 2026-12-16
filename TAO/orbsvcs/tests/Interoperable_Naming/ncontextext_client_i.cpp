@@ -158,7 +158,7 @@ NContextExt_Client_i::run ()
           factory_object =
             this->naming_context_->resolve_str (str_name.in ());
         }
-      catch (CosNaming::NamingContext::NotFound const&)
+      catch (CosNaming::NamingContext::NotFound const &)
         {
         }
 
@@ -221,7 +221,7 @@ NContextExt_Client_i::run ()
       ex._tao_print_exception ("A system exception oc client side");
       return -1;
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("client");
       return -1;
@@ -265,7 +265,7 @@ NContextExt_Client_i::init (int argc, ACE_TCHAR *argv[])
                            "Cannot narrow Naming Service\n"),
                           1);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("client");
       return 1;
@@ -281,7 +281,7 @@ NContextExt_Client_i::print_values (CosNaming::Name name,
                                     CORBA::String_var obj_name,
                                     CORBA::String_var url_string)
 {
-  ACE_DEBUG((LM_DEBUG, ACE_TEXT ("The first component id is %C,")
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("The first component id is %C,")
              ACE_TEXT ("The first component kind is %C,")
              ACE_TEXT ("The second component id is %C,")
              ACE_TEXT ("The second component kind is %C\n\n"),
@@ -303,11 +303,11 @@ NContextExt_Client_i::print_values (CosNaming::Name name,
               nm[1].id.in (),
               nm[1].kind.in ()));
 
- ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("When the address of the NamingContext is:")
-             ACE_TEXT ("myhost.555xyz.com:9999")
-             ACE_TEXT ("and the Object name is \n%C\n"),
-             obj_name.in ()));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("When the address of the NamingContext is:")
+              ACE_TEXT ("myhost.555xyz.com:9999")
+              ACE_TEXT ("and the Object name is \n%C\n"),
+              obj_name.in ()));
 
- ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("The URL form of the string is \n %C\n"),
-             url_string.in ()));
+  ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("The URL form of the string is \n %C\n"),
+              url_string.in ()));
 }

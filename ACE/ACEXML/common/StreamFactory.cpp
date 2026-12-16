@@ -9,7 +9,7 @@
 #endif /* USE_ZZIP */
 
 ACEXML_CharStream*
-ACEXML_StreamFactory::create_stream (ACEXML_Char const* uri)
+ACEXML_StreamFactory::create_stream (ACEXML_Char const *uri)
 {
   if (uri == nullptr)
     return 0;

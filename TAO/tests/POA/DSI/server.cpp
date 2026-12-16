@@ -15,7 +15,7 @@ static ACE_TCHAR const *ior_output_file = ACE_TEXT ("ior");
 static int
 parse_args (int argc, ACE_TCHAR **argv)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("f:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("f:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -68,7 +68,7 @@ write_iors_to_file (char const *first_ior)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -84,9 +84,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Narrow the object reference to a POA reference
       PortableServer::POA_var root_poa = PortableServer::POA::_narrow (obj.in ());
-
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var poa_manager = root_poa->the_POAManager ();
 
       CORBA::PolicyList policies (5);
       policies.length (5);
@@ -155,7 +153,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

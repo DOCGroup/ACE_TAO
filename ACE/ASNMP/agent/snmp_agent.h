@@ -19,15 +19,15 @@ class snmp_agent
 {
 public:
   snmp_agent(); // uses port 161, public, private
-  ~snmp_agent();
+  ~snmp_agent ();
 
   int valid() const;
   // did object construct ok
 
-  int set_args(int argc, char *argv[]);
+  int set_args (int argc, char *argv[]);
   // runtime arguments such as community strings, port to use
 
-  int run();
+  int run ();
   // begin processing requests
 
 private:

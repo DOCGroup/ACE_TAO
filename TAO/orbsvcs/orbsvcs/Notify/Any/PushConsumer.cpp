@@ -9,8 +9,8 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Notify_PushConsumer::TAO_Notify_PushConsumer (TAO_Notify_ProxySupplier* proxy)
-  :TAO_Notify_Consumer (proxy)
+TAO_Notify_PushConsumer::TAO_Notify_PushConsumer (TAO_Notify_ProxySupplier *proxy)
+  : TAO_Notify_Consumer (proxy)
 {
 }
 
@@ -43,13 +43,13 @@ TAO_Notify_PushConsumer::init (CosEventComm::PushConsumer_ptr push_consumer)
       {
         // "Port" consumer's object reference from receiving ORB to dispatching ORB.
         CORBA::String_var temp =
-          TAO_Notify_PROPERTIES::instance()->orb()->object_to_string(push_consumer);
+          TAO_Notify_PROPERTIES::instance ()->orb ()->object_to_string (push_consumer);
 
         CORBA::Object_var obj =
-          TAO_Notify_PROPERTIES::instance()->dispatching_orb()->string_to_object(temp.in());
+          TAO_Notify_PROPERTIES::instance ()->dispatching_orb ()->string_to_object (temp.in ());
 
         CosEventComm::PushConsumer_var new_cos_comm_pc =
-          CosEventComm::PushConsumer::_unchecked_narrow(obj.in());
+          CosEventComm::PushConsumer::_unchecked_narrow (obj.in ());
 
         this->push_consumer_ =
           CosEventComm::PushConsumer::_duplicate (new_cos_comm_pc.in());
@@ -75,12 +75,12 @@ TAO_Notify_PushConsumer::init (CosEventComm::PushConsumer_ptr push_consumer)
         //--cj end
       }
   }
-  catch (CORBA::TRANSIENT const& ex)
+  catch (CORBA::TRANSIENT const &ex)
     {
       ex._tao_print_exception ("Got a TRANSIENT in NS_PushConsumer::init");
       ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t) got it for NS_PushConsumer %@\n", this));
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // _narrow failed which probably means the interface is CosEventComm type.
     }
@@ -94,7 +94,7 @@ TAO_Notify_PushConsumer::release ()
 }
 
 void
-TAO_Notify_PushConsumer::push (CORBA::Any const& payload)
+TAO_Notify_PushConsumer::push (CORBA::Any const &payload)
 {
   //--cj verify dispatching ORB
   if (TAO_debug_level >= 10) {
@@ -108,7 +108,7 @@ TAO_Notify_PushConsumer::push (CORBA::Any const& payload)
 }
 
 void
-TAO_Notify_PushConsumer::push (CosNotification::StructuredEvent const& event)
+TAO_Notify_PushConsumer::push (CosNotification::StructuredEvent const &event)
 {
   CORBA::Any any;
 
@@ -120,7 +120,7 @@ TAO_Notify_PushConsumer::push (CosNotification::StructuredEvent const& event)
 
 /// Push a batch of events to this consumer.
 void
-TAO_Notify_PushConsumer::push (CosNotification::EventBatch const& event)
+TAO_Notify_PushConsumer::push (CosNotification::EventBatch const &event)
 {
   ACE_ASSERT(false);
   ACE_UNUSED_ARG (event);
@@ -135,9 +135,9 @@ TAO_Notify_PushConsumer::get_ior () const
   try
     {
       CORBA::String_var ior = orb->object_to_string(this->push_consumer_.in());
-      result = static_cast<char const*> (ior.in ());
+      result = static_cast<char const *> (ior.in ());
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       result.fast_clear();
     }
@@ -145,10 +145,10 @@ TAO_Notify_PushConsumer::get_ior () const
 }
 
 void
-TAO_Notify_PushConsumer::reconnect_from_consumer (TAO_Notify_Consumer* old_consumer)
+TAO_Notify_PushConsumer::reconnect_from_consumer (TAO_Notify_Consumer *old_consumer)
 {
   TAO_Notify_PushConsumer* tmp =
-    dynamic_cast<TAO_Notify_PushConsumer*> (old_consumer);
+    dynamic_cast<TAO_Notify_PushConsumer *> (old_consumer);
   ACE_ASSERT(tmp != nullptr);
   this->init(tmp->push_consumer_.in());
   this->schedule_timer(false);

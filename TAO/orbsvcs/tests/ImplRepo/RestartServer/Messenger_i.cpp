@@ -19,10 +19,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb, Terminator &terminator)
 
 Messenger_i::~Messenger_i () = default;
 
-CORBA::Boolean Messenger_i::send_message (
-  char const * user_name,
-  char const * subject,
-  char *& message)
+CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *subject, char *& message)
 {
   std::cout << "Message count: " << message_count_++ << std::endl;
   std::cout << "Message from: " << user_name << std::endl

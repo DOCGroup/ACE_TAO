@@ -105,8 +105,8 @@ public:
   // Hook method to detect failure and validate peer before
   // opening handler.
   int validate_connection
-    (ACE_Asynch_Connect::Result const& result,
-     ACE_INET_Addr const &remote, ACE_INET_Addr const& local) override;
+    (ACE_Asynch_Connect::Result const & result,
+     ACE_INET_Addr const &remote, ACE_INET_Addr const & local) override;
 
   /// Re-establish a connection to the logging server.
   int reconnect () { return connect (remote_addr_); }

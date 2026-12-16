@@ -17,8 +17,8 @@ __published:  // IDE-managed Components
   TMemo *OutputMemo;
   TMemo *InputMemo;
   TOpenDialog *OpenDialog;
-  void __fastcall FormClose (TObject *Sender, TCloseAction &Action);
-  void __fastcall InputMemoKeyPress (TObject *Sender, char &Key);
+  void __fastcall FormClose (TObject *Sender, TCloseAction& Action);
+  void __fastcall InputMemoKeyPress (TObject *Sender, char& Key);
 
 private:
   /// Function to read the server ior from a file.

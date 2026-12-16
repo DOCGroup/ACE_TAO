@@ -13,7 +13,7 @@ int wait_time = 10;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("sk:w:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("sk:w:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -42,7 +42,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -59,8 +59,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::Object_var object =
         orb->string_to_object (ior);
 
-      Simple_Server_var server =
-        Simple_Server::_narrow (object.in ());
+      Simple_Server_var server = Simple_Server::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
@@ -84,7 +83,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                 }
               while (i == 0);
             }
-          catch (CORBA::COMM_FAILURE const&)
+          catch (CORBA::COMM_FAILURE const &)
             {
               // If this happens second time then we are done.
               if (i != 0)
@@ -98,7 +97,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                           wait_time));
               ACE_OS::sleep (wait_time);
             }
-          catch (CORBA::TRANSIENT const&)
+          catch (CORBA::TRANSIENT const &)
             {
               // If this happens second time then we are done.
               if (i != 0)
@@ -126,11 +125,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             {
               server->shutdown ();
             }
-          catch (CORBA::COMM_FAILURE const&)
+          catch (CORBA::COMM_FAILURE const &)
             {
               // Ignored
             }
-          catch (CORBA::TRANSIENT const&)
+          catch (CORBA::TRANSIENT const &)
             {
               // Ignored
             }
@@ -141,7 +140,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   "CLIENT (%P): Done.\n"));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("CLIENT (%P): Caught exception:");
       return 1;

@@ -13,7 +13,7 @@ static ACEXML_Char const *test_string =
 ACE_TEXT ("<?xml version='1.0'?> <ACE_Svc_Conf> <static id=\"ACE_Service_Manager\" params='-d -p 4911'/> <dynamic id=\"Test_Task\" type=\"service_object\"> &#65; &quot; <initializer path=\"CCM_App\" init='_make_Test_Task' params='-p 3000'/> </dynamic> </ACE_Svc_Conf>");
 
 static void
-usage (ACE_TCHAR const* program)
+usage (ACE_TCHAR const *program)
 {
   ACE_ERROR ((LM_ERROR,
               ACE_TEXT ("Usage: %s [-sl] [-f <filename> | -u <url> | -z <ZIP Archive>]\n")
@@ -53,7 +53,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             filename = get_opt.opt_arg ();
             break;
           case 'u':
-            url = get_opt.opt_arg();
+            url = get_opt.opt_arg ();
             break;
           case 'z':
 #ifndef USE_ZZIP
@@ -67,13 +67,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             break;
 #endif /* USE_ZZIP */
           default:
-            usage(argv[0]);
+            usage (argv[0]);
             return -1;
         }
     }
 
   if (str == 0 && filename == nullptr && url == nullptr) {
-    usage(argv[0]);
+    usage (argv[0]);
     return -1;
   }
 
@@ -157,18 +157,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   {
     parser.parse (&input);
   }
-  catch (ACEXML_Exception const& ex)
+  catch (ACEXML_Exception const &ex)
     {
-      ex.print();
+      ex.print ();
       ACE_DEBUG ((LM_ERROR, ACE_TEXT ("Exception occurred. Exiting...\n")));
     }
   try
   {
     parser.parse (&input);
   }
-  catch (ACEXML_SAXException const& ex)
+  catch (ACEXML_SAXException const &ex)
     {
-      ex.print();
+      ex.print ();
       ACE_DEBUG ((LM_ERROR, ACE_TEXT ("Exception occurred. Exiting...\n")));
       return 1;
     }

@@ -45,14 +45,14 @@ Single_Query_Stock_Handler_i::
 void
 Single_Query_Stock_Handler_i::get_full_name (char const *)
 {
-    throw CORBA::NO_IMPLEMENT ();
+  throw CORBA::NO_IMPLEMENT ();
 }
 
 void
 Single_Query_Stock_Handler_i::
-   get_full_name_excep (::Messaging::ExceptionHolder *)
+    get_full_name_excep (::Messaging::ExceptionHolder *)
 {
-    throw CORBA::NO_IMPLEMENT ();
+  throw CORBA::NO_IMPLEMENT ();
 }
 
 void
@@ -65,5 +65,5 @@ void
 Single_Query_Stock_Handler_i::
     price_excep (::Messaging::ExceptionHolder *)
 {
-    throw CORBA::NO_IMPLEMENT ();
+  throw CORBA::NO_IMPLEMENT ();
 }

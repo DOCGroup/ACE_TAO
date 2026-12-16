@@ -25,7 +25,7 @@ ServerInitializer::post_init (
     {
       si = new ServerInterceptor ();
     }
-  catch(...)
+  catch (...)
     {
       std::cerr << "Exception occurred trying to create ServerInterceptor." << std::endl;
     }

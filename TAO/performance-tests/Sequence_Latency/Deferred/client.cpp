@@ -476,7 +476,7 @@ test_double_seq (Test::Roundtrip_ptr roundtrip)
           if ((request[j]->return_value () >>= retval) == 1)
             {
               ACE_hrtime_t now = ACE_OS::gethrtime ();
-              history.sample (ACE_HRTIME_TO_U64(now) - retval);
+              history.sample (ACE_HRTIME_TO_U64 (now) - retval);
             }
         }
     }
@@ -507,7 +507,7 @@ test_double_seq (Test::Roundtrip_ptr roundtrip)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int priority =
     (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO)
@@ -592,7 +592,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           roundtrip->shutdown ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (const CORBA::Exception &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

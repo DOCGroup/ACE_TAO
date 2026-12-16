@@ -29,7 +29,7 @@ Client_Task::svc ()
             break;
         }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       return -1;
     }

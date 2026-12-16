@@ -376,7 +376,7 @@ test_longlong_seq (CORBA::Object_var const object)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int priority =
     (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO)
@@ -460,13 +460,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       if (do_shutdown)
         {
-          CORBA::Request_var request =
-            object->_request ("shutdown");
-
+          CORBA::Request_var request = object->_request ("shutdown");
           request->invoke ();
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

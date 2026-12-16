@@ -3,8 +3,8 @@
 
 Simple_Server_i::Simple_Server_i (CORBA::ORB_ptr orb,
                                   Simple_Window *window)
-  :  orb_ (CORBA::ORB::_duplicate (orb)),
-     window_ (window)
+  : orb_ (CORBA::ORB::_duplicate (orb)),
+    window_ (window)
 {
 }
 
@@ -62,25 +62,25 @@ Simple_Window::draw ()
 {
   // Based on the CubeView example in the FL toolkit.
 
-  if (!this->valid())
+  if (!this->valid ())
     {
-      glLoadIdentity();
-      glViewport(0, 0, this->w(), this->h());
-      glOrtho(-2,2,-2,2,-20000,10000);
-      glEnable(GL_BLEND);
-      glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+      glLoadIdentity ();
+      glViewport (0, 0, this->w (), this->h ());
+      glOrtho (-2, 2, -2, 2, -20000, 10000);
+      glEnable (GL_BLEND);
+      glBlendFunc (GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     }
 
-    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+  glClear (GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-    glPushMatrix();
+  glPushMatrix ();
 
-    glRotatef(this->x_angle_, 0, 1, 0);
-    glRotatef(this->y_angle_, 1, 0, 0);
+  glRotatef (this->x_angle_, 0, 1, 0);
+  glRotatef (this->y_angle_, 1, 0, 0);
 
-    this->draw_cube ();
+  this->draw_cube ();
 
-    glPopMatrix ();
+  glPopMatrix ();
 }
 
 void
@@ -88,7 +88,7 @@ Simple_Window::draw_cube ()
 {
   const float ALPHA = 0.5;
 
-    glBegin(GL_QUADS);
+    glBegin (GL_QUADS);
       glColor4f(0.0, 0.0, 1.0, ALPHA);
       glVertex3fv(boxv0);
       glVertex3fv(boxv1);
@@ -124,10 +124,10 @@ Simple_Window::draw_cube ()
       glVertex3fv(boxv5);
       glVertex3fv(boxv6);
       glVertex3fv(boxv2);
-    glEnd();
+    glEnd ();
 
     glColor3f(1.0, 1.0, 1.0);
-    glBegin(GL_LINES);
+    glBegin (GL_LINES);
       glVertex3fv(boxv0);
       glVertex3fv(boxv1);
 
@@ -162,6 +162,6 @@ Simple_Window::draw_cube ()
 
       glVertex3fv(boxv3);
       glVertex3fv(boxv7);
-    glEnd();
+    glEnd ();
 }
 

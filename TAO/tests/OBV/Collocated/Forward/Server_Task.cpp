@@ -11,9 +11,9 @@ Server_Task::Server_Task (ACE_TCHAR const *output,
                           ACE_Manual_Event &me,
                           ACE_Thread_Manager *thr_mgr)
   : ACE_Task_Base (thr_mgr)
-    , output_ (output)
-    , me_ (me)
-    , sorb_ (CORBA::ORB::_duplicate (sorb))
+  , output_ (output)
+  , me_ (me)
+  , sorb_ (CORBA::ORB::_duplicate (sorb))
 {
 }
 
@@ -32,7 +32,7 @@ Server_Task::svc ()
                       1);
 
       this->sorb_->register_value_factory (bn_factory->tao_repository_id (),
-                                   bn_factory);
+                                           bn_factory);
       bn_factory->_remove_ref (); // release ownership
 
       // Create and register factory for TreeController.
@@ -42,7 +42,7 @@ Server_Task::svc ()
                       1);
 
       this->sorb_->register_value_factory (tc_factory->tao_repository_id (),
-                                   tc_factory);
+                                           tc_factory);
       tc_factory->_remove_ref (); // release ownership
 
       // Create and register factory for StringNode.
@@ -52,13 +52,13 @@ Server_Task::svc ()
                       1);
 
       this->sorb_->register_value_factory (sn_factory->tao_repository_id (),
-                                   sn_factory);
+                                           sn_factory);
       sn_factory->_remove_ref (); // release ownership
 
       //Well, done with factories.
 
       CORBA::Object_var poa_object =
-        this->sorb_->resolve_initial_references("RootPOA");
+        this->sorb_->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -76,7 +76,7 @@ Server_Task::svc ()
                       Test_impl (this->sorb_.in ()),
                       1);
 
-      PortableServer::ServantBase_var owner_transfer(test_impl);
+      PortableServer::ServantBase_var owner_transfer (test_impl);
 
       PortableServer::ObjectId_var id =
         root_poa->activate_object (test_impl);

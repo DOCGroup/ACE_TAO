@@ -7,7 +7,7 @@ const ACE_TCHAR *ior = ACE_TEXT ("file://test.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -31,7 +31,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -43,7 +43,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::Object_var tmp = orb->string_to_object(ior);
 
       ::Skeleton_Inheritance::Interface_3_var if_3 =
-        ::Skeleton_Inheritance::Interface_3::_narrow(tmp.in ());
+        ::Skeleton_Inheritance::Interface_3::_narrow (tmp.in ());
 
       if (CORBA::is_nil (if_3.in ()))
         {
@@ -66,7 +66,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                   if_result_2.in (),
                   if_result_3.in ()));
 
-      if (if_3->_is_a("no_name"))
+      if (if_3->_is_a ("no_name"))
         {
           ACE_ERROR ((LM_ERROR, "ERROR: no_name is known.\n"));
         }
@@ -75,7 +75,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ACE_DEBUG ((LM_DEBUG, "OK: no_name is unknown.\n"));
         }
       char const * name = "IDL:Skeleton_Inheritance/Interface_1:1.0";
-      if (if_3->_is_a(name))
+      if (if_3->_is_a (name))
         {
           ACE_DEBUG ((LM_DEBUG, "OK: <%C> is known.\n",
                       name));
@@ -90,7 +90,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

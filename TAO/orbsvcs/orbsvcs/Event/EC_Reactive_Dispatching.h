@@ -42,9 +42,9 @@ public:
   virtual void activate () override;
   virtual void shutdown () override;
   void push (TAO_EC_ProxyPushSupplier *proxy,
-             RtecEventComm::PushConsumer_ptr consumer,
-             RtecEventComm::EventSet const &event,
-             TAO_EC_QOS_Info &qos_info) override;
+                     RtecEventComm::PushConsumer_ptr consumer,
+                     RtecEventComm::EventSet const &event,
+                     TAO_EC_QOS_Info &qos_info) override;
   void push_nocopy (TAO_EC_ProxyPushSupplier *proxy,
                     RtecEventComm::PushConsumer_ptr consumer,
                     RtecEventComm::EventSet &event,

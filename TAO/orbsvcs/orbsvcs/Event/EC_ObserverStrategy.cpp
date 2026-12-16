@@ -386,7 +386,7 @@ TAO_EC_Accumulate_Supplier_Headers::work (TAO_EC_ProxyPushSupplier *supplier)
     return;
   for (CORBA::ULong j = 0; j < sub.dependencies.length (); ++j)
     {
-      RtecEventComm::Event const& event =
+      RtecEventComm::Event const & event =
         sub.dependencies[j].event;
       RtecEventComm::EventType type = event.header.type;
 
@@ -405,7 +405,7 @@ TAO_EC_Accumulate_Consumer_Headers::work (TAO_EC_ProxyPushConsumer *consumer)
     return;
   for (CORBA::ULong j = 0; j < pub.publications.length (); ++j)
     {
-      RtecEventComm::Event const& event =
+      RtecEventComm::Event const & event =
         pub.publications[j].event;
       RtecEventComm::EventType type = event.header.type;
 

@@ -19,7 +19,7 @@ CORBA::ORB_var orb;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:c:s:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:c:s:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -29,10 +29,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
         ior_output_file = get_opts.opt_arg ();
         break;
       case 'c':
-        number_of_servers = ACE_OS::atoi(get_opts.opt_arg ());
+        number_of_servers = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case 's':
-        steps = ACE_OS::atoi(get_opts.opt_arg ());
+        steps = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case '?':
@@ -65,8 +65,8 @@ public:
 
   void registerServer (MasterClient::Server_ptr c) override
   {
-    ACE_GUARD(TAO_SYNCH_MUTEX, mon, mutex);
-    servers.push_back(MasterClient::Server::_duplicate(c));
+    ACE_GUARD (TAO_SYNCH_MUTEX, mon, mutex);
+    servers.push_back (MasterClient::Server::_duplicate (c));
     if (servers.size () == number_of_servers)
     {
       started = true;
@@ -165,24 +165,24 @@ ACE_THR_FUNC_RETURN Dispatcher_run (void *arg)
           ++i;
         }
       if (i >= steps)
-      {
-        ACE_DEBUG ((LM_DEBUG, "Id %d ready\n", id));
-        break;
-      }
-      ACE_OS::sleep(1);
+        {
+          ACE_DEBUG ((LM_DEBUG, "Id %d ready\n", id));
+          break;
+        }
+      ACE_OS::sleep (1);
     }
   ACE_DEBUG ((LM_DEBUG, "Waiting for barrier\n"));
   barrier->wait ();
   if (id == 0)
-  {
-    ACE_DEBUG ((LM_DEBUG, "Shutting down ORB\n"));
-    orb->shutdown (true);
-  }
+    {
+      ACE_DEBUG ((LM_DEBUG, "Shutting down ORB\n"));
+      orb->shutdown (true);
+    }
   return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {

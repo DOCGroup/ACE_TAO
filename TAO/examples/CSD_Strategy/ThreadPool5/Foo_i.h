@@ -21,7 +21,7 @@ class Foo_i : public virtual POA_Foo
 
     void op4(CORBA::Long value) override;
 
-    void op5() override;
+    void op5 () override;
 
     CORBA::Boolean op6 (
         char const * user_name,
@@ -62,7 +62,7 @@ class Foo_i : public virtual POA_Foo
 
     void test_callback () override;
 
-    void done() override;
+    void done () override;
 
     void active (bool flag);
 
@@ -81,9 +81,9 @@ class Foo_i : public virtual POA_Foo
     AtomicUnsigned count_op5_;
 
     ACE_CString     servant_name_;
-    FooServantList* mgr_;
+    FooServantList *mgr_;
     AtomicBool      active_;
-    Callback_var    callback_;
+    Callback_var callback_;
 };
 
 #endif

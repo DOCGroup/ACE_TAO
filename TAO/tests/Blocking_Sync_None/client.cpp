@@ -10,7 +10,7 @@ int iterations = 1000;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:i:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:i:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -38,7 +38,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -52,7 +52,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->string_to_object(ior);
 
       Test::Blocking_Sync_None_var blocking_sync_none =
-        Test::Blocking_Sync_None::_narrow(tmp.in ());
+        Test::Blocking_Sync_None::_narrow (tmp.in ());
 
       if (CORBA::is_nil (blocking_sync_none.in ()))
         ACE_ERROR_RETURN ((LM_DEBUG,
@@ -74,7 +74,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::Any scope_as_any;
       scope_as_any <<= Messaging::SYNC_NONE;
 
-      CORBA::PolicyList policies(1); policies.length (1);
+      CORBA::PolicyList policies (1);
+      policies.length (1);
       policies[0] =
         orb->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE,
                             scope_as_any);
@@ -87,7 +88,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       unsigned int const sleep_milliseconds = 20;
       unsigned int const sleep_microseconds = sleep_milliseconds * 1000;
 
-      Test::Payload payload(payload_length);
+      Test::Payload payload (payload_length);
       payload.length (payload_length);
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) Test running . . .\n"));
@@ -127,7 +128,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       blocked_calls));
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

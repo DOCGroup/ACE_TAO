@@ -15,9 +15,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Initialize the ORB.
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-      ACE_TCHAR const *ior_file_name = ACE_TEXT ("as.ior");
-      char const *address = "224.6.6.1";
-      char const *address6 = "FF01::ABCD";
+      ACE_TCHAR const* ior_file_name = ACE_TEXT ("as.ior");
+      char const* address = "224.6.6.1";
+      char const* address6 = "FF01::ABCD";
       u_short port = 12345;
 
       for (int i = 0; argv[i] != nullptr; i++)
@@ -43,12 +43,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_INET_Addr addr (port, address);
       ACE_INET_Addr addr6 (port, address6);
 
-      TestAddrServer_i impl (addr,addr6);
+      TestAddrServer_i impl (addr, addr6);
 
-      PortableServer::ObjectId_var oid = poa->activate_object(std::addressof (impl));
-      tmpobj = poa->id_to_reference(oid.in());
+      PortableServer::ObjectId_var oid = poa->activate_object (std::addressof (impl));
+      tmpobj = poa->id_to_reference (oid.in ());
 
-      CORBA::String_var ior = orb->object_to_string (tmpobj.in());
+      CORBA::String_var ior = orb->object_to_string (tmpobj.in ());
 
       // Output the IOR to the <ior_output_file>
       FILE *output_file= ACE_OS::fopen (ior_file_name, "w");
@@ -62,8 +62,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_OS::fclose (output_file);
 
       // run the ORB
-      orb->run();
-      orb->destroy();
+      orb->run ();
+      orb->destroy ();
       return 0;
     }
   catch (CORBA::Exception const& exc)

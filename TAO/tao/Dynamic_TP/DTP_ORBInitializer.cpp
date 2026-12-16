@@ -100,7 +100,7 @@ TAO_DTP_ORBInitializer::post_init (PortableInterceptor::ORBInitInfo_ptr info)
 
       TAO_DTP_Definition def;
 
-      if (config_registry == nullptr || !config_registry->find(dtp_name, def))
+      if (config_registry == nullptr || !config_registry->find (dtp_name, def))
         {
           if (TAO_debug_level > 0)
             TAOLIB_ERROR ((LM_ERROR,
@@ -115,7 +115,7 @@ TAO_DTP_ORBInitializer::post_init (PortableInterceptor::ORBInitInfo_ptr info)
       TAO_DTP_Thread_Lane_Resources_Manager &dtp_tlrm =
         dynamic_cast<TAO_DTP_Thread_Lane_Resources_Manager &>(tlrm);
 
-      dtp_tlrm.tp_manager().create_threadpool (def);
+      dtp_tlrm.tp_manager ().create_threadpool (def);
 
       tao_info->orb_core ()->leader_follower ().set_avoid_client_leader ();
     }

@@ -43,7 +43,7 @@ namespace ACE
               Response(ACE_CString const& version, Status const& status = Status());
 
               /// Destructor
-              ~Response() override;
+              ~Response () override;
 
               /// Reset the response object
               void reset ();
@@ -65,12 +65,12 @@ namespace ACE
               void get_cookies(ACE_Array<ACE_CString> & cookies) const;
 
               /// Writes the HTTP response to the given stream
-              void write(std::ostream& str) const override;
+              void write (std::ostream& str) const override;
 
               /// Reads the HTTP response from the
               /// given stream.
               /// 100 Continue responses are ignored.
-              bool read(std::istream& str) override;
+              bool read (std::istream& str) override;
 
               static ACE_CString const COOKIE;
 

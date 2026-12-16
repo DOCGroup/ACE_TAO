@@ -7,7 +7,7 @@ const ACE_TCHAR *ior_output_file = ACE_TEXT ("server.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -31,12 +31,12 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
   {
     // Initialize orb
-    CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv) != 0)
       return 1;
@@ -46,8 +46,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     PortableServer::POA_var poa = PortableServer::POA::_narrow( POA_obj.in());
 
     // Activate POA Manager
-    PortableServer::POAManager_var mgr = poa->the_POAManager();
-    mgr->activate();
+    PortableServer::POAManager_var mgr = poa->the_POAManager ();
+    mgr->activate ();
 
     // Create an object
     Messenger_i messenger_servant (orb);
@@ -84,15 +84,15 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     }
 
     // Accept requests
-    orb->run();
+    orb->run ();
 
     poa->destroy (true, true);
 
-    orb->destroy();
+    orb->destroy ();
   }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
   {
-    ACE_ERROR((LM_ERROR, "Caught a CORBA exception: "));
+    ACE_ERROR ((LM_ERROR, "Caught a CORBA exception: "));
     return 1;
   }
 

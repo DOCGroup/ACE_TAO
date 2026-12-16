@@ -284,8 +284,7 @@ TAO_Notify_EventTypeSeq::save_persistent (TAO_Notify::Topology_Saver& saver)
 }
 
 TAO_Notify::Topology_Object*
-TAO_Notify_EventTypeSeq::load_child (ACE_CString const &type, CORBA::Long id,
-  TAO_Notify::NVPList const& attrs)
+TAO_Notify_EventTypeSeq::load_child (ACE_CString const & type, CORBA::Long id, TAO_Notify::NVPList const & attrs)
 {
   ACE_UNUSED_ARG (id);
   TAO_Notify::Topology_Object *result = this;

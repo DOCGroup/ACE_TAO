@@ -53,7 +53,7 @@ public:
   /// Create the Channel Factory.
   CosNotifyChannelAdmin::EventChannelFactory_ptr create (
     PortableServer::POA_ptr default_POA,
-    char const* factory_name = "EventChannelFactory") override;
+    char const *factory_name = "EventChannelFactory") override;
 
   /// Called by the factory when it is destroyed.
   virtual void remove (TAO_Notify_EventChannelFactory* ecf);
@@ -80,10 +80,10 @@ private:
   TAO_Notify_Builder& builder();
 
   /// Service component for object factory operations.
-  std::unique_ptr< TAO_Notify_Factory > factory_;
+  std::unique_ptr<TAO_Notify_Factory> factory_;
 
   /// Service component for building NS participants.
-  std::unique_ptr< TAO_Notify_Builder > builder_;
+  std::unique_ptr<TAO_Notify_Builder> builder_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

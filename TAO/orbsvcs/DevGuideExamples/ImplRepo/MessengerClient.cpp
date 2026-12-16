@@ -54,15 +54,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-    CORBA::String_var message = CORBA::string_dup( "Hello!" );
-    messenger->send_message( "TAO User", "TAO Test", message.inout() );
+    CORBA::String_var message = CORBA::string_dup ("Hello!");
+    messenger->send_message ("TAO User", "TAO Test", message.inout ());
 
     std::cout << "message was sent" << std::endl;
   }
-  catch (CORBA::Exception const & ex) {
-    std::cerr << "Client main() Caught CORBA::Exception: " << ex << std::endl;
-    return 1;
-  }
+  catch (CORBA::Exception const &ex)
+    {
+      std::cerr << "Client main() Caught CORBA::Exception: " << ex << std::endl;
+      return 1;
+    }
 
   return 0;
 }

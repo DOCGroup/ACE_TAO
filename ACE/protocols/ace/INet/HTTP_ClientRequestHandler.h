@@ -43,7 +43,7 @@ namespace ACE
           {
             protected:
               SessionHolder ();
-              ~SessionHolder() override;
+              ~SessionHolder () override;
 
               virtual SessionBase& session () = 0;
 
@@ -87,7 +87,7 @@ namespace ACE
                 {
                   public:
                     SessionHolder_Impl ();
-                    ~SessionHolder_Impl() override;
+                    ~SessionHolder_Impl () override;
 
                   protected:
                     SessionBase& session () override;
@@ -180,7 +180,7 @@ namespace ACE
                                        u_short proxy_port,
                                        ACE_CString const& target_host,
                                        u_short target_port);
-                    ~HttpConnectionKey() override;
+                    ~HttpConnectionKey () override;
 
                     u_long hash () const override;
 

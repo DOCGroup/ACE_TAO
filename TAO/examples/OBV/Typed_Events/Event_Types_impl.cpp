@@ -222,7 +222,7 @@ Event_List_Link_impl::Event_List_Link_impl ()
   this->next (nullptr);
 }
 
-Event_List_Link_impl::Event_List_Link_impl (Event* e)
+Event_List_Link_impl::Event_List_Link_impl (Event *e)
 {
   this->my_event (e);
   // Note that the modifier increases the reference counter of e.
@@ -295,7 +295,7 @@ Event_List_impl::_copy_value ()
 }
 
 void
-Event_List_impl::store_event (Event* e)
+Event_List_impl::store_event (Event *e)
 {
   // This operation should perform atomically and should
   // guard against the access to the list from another thread.
@@ -434,7 +434,7 @@ Temperature_Criterion_impl::_copy_value ()
 }
 
 CORBA::Boolean
-Temperature_Criterion_impl::is_critical (Event* e)
+Temperature_Criterion_impl::is_critical (Event *e)
 {
   // Downcast to a temperature.
   Temperature* t = Temperature::_downcast (e);
@@ -493,7 +493,7 @@ Position_Criterion_impl::_copy_value ()
 }
 
 CORBA::Boolean
-Position_Criterion_impl::is_critical (Event* e)
+Position_Criterion_impl::is_critical (Event *e)
 {
   Position* p = Position::_downcast (e);
   // Is Event really a Position ?
@@ -549,7 +549,7 @@ Log_Msg_Criterion_impl::_copy_value ()
 }
 
 CORBA::Boolean
-Log_Msg_Criterion_impl::is_critical (Event* e)
+Log_Msg_Criterion_impl::is_critical (Event *e)
 {
   Log_Msg* lm = Log_Msg::_downcast (e);
 

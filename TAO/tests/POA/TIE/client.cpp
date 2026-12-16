@@ -15,7 +15,7 @@ static int iterations = 1;
 static int
 parse_args (int argc, ACE_TCHAR **argv)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("a:b:c:d:e:f:i:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("a:b:c:d:e:f:i:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -137,7 +137,7 @@ public:
 };
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -171,7 +171,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception Caught in main");
       return -1;

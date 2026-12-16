@@ -11,7 +11,7 @@
 /// Verifies that services registered with separate repositories remain
 /// visible only through the gestalt where each service was registered.
 int
-testSeparation (int , ACE_TCHAR *[])
+testSeparation (int, ACE_TCHAR *[])
 {
   ACE_TRACE ("testSeparation");
 

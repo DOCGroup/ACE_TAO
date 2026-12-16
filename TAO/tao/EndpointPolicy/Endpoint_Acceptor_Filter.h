@@ -41,7 +41,7 @@ public:
 
   /// Populate @a mprofile with endpoints match the POAManager endpoint
   /// policy.
-  int fill_profile (TAO::ObjectKey const& object_key,
+  int fill_profile (TAO::ObjectKey const &object_key,
                     TAO_MProfile &mprofile,
                     TAO_Acceptor **acceptors_begin,
                     TAO_Acceptor **acceptors_end,

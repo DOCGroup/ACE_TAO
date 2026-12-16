@@ -15,11 +15,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 TAO_POA_Manager::TAO_POA_Manager (
   TAO_Object_Adapter &object_adapter,
 #if (TAO_HAS_MINIMUM_POA == 0) && !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO)
-  char const * id,
+  char const *id,
   const ::CORBA::PolicyList &policies,
   PortableServer::POAManagerFactory_ptr poa_manager_factory)
 #else
-  char const * id)
+  char const *id)
 #endif
   : state_ (PortableServer::POAManager::HOLDING),
     lock_ (object_adapter.lock ()),
@@ -70,8 +70,8 @@ TAO_POA_Manager::activate_i ()
       // strategy to launch the dispatching threads.
 
       for (POA_COLLECTION::iterator iterator = this->poa_collection_.begin ();
-       iterator != this->poa_collection_.end ();
-       ++iterator)
+           iterator != this->poa_collection_.end ();
+           ++iterator)
         {
           (*iterator)->poa_activated_hook ();
         }

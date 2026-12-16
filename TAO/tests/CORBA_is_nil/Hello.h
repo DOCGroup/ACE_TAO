@@ -13,7 +13,7 @@ public:
   Hello (CORBA::ORB_ptr orb);
 
   // = The skeleton methods
-  char * get_string () override;
+  char *get_string () override;
   Test::Hello_ptr get_Hello () override;
 
   void shutdown () override;

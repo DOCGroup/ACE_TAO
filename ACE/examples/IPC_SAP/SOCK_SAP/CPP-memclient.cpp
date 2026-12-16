@@ -27,7 +27,7 @@ run_client ()
   char buf [MAXPATHLEN];
   while (ACE_OS::fgets (buf, MAXPATHLEN, stdin) != nullptr)
     {
-      stream.send (buf, std::strlen (buf)+1);
+      stream.send (buf, std::strlen (buf) + 1);
       stream.recv (buf, MAXPATHLEN);
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Echo: %C\n"), buf));
     }

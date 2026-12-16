@@ -7,7 +7,7 @@
 namespace Test {
   using namespace TAO;
 
-  IIOP_Server_Request_Interceptor::IIOP_Server_Request_Interceptor (char const* orbid, TEST test)
+  IIOP_Server_Request_Interceptor::IIOP_Server_Request_Interceptor (char const *orbid, TEST test)
     : Server_Request_Interceptor (orbid, test)
     , iiop_test_successful_ (true)
   {
@@ -21,7 +21,7 @@ namespace Test {
 
   ///
   TAO::Transport::IIOP::Current_ptr
-  IIOP_Server_Request_Interceptor::resolve_iiop_transport_current (char const* orbid)
+  IIOP_Server_Request_Interceptor::resolve_iiop_transport_current (char const *orbid)
   {
     CORBA::String_var name (this->name ());
 
@@ -47,7 +47,7 @@ namespace Test {
     TAO::Transport::IIOP::Current_var tc =
       resolve_iiop_transport_current (this->orb_id_.in ());
 
-    CORBA::String_var host (tc->remote_host());
+    CORBA::String_var host (tc->remote_host ());
     EndPoint ep (tc->remote_port(), host.in ());
 
     if (requestID < sizeof (this->endPoints_) / sizeof (*this->endPoints_))
@@ -97,7 +97,7 @@ namespace Test {
         TAO::Transport::IIOP::Current_var tc =
           resolve_iiop_transport_current (this->orb_id_.in ());
 
-        CORBA::String_var host (tc->remote_host());
+        CORBA::String_var host (tc->remote_host ());
         EndPoint ep (tc->remote_port(), host.in ());
 
         if (ep != endPoints_[requestID])
@@ -110,7 +110,7 @@ namespace Test {
             return;
           }
       }
-    catch (CORBA::BAD_INV_ORDER const& )
+    catch (CORBA::BAD_INV_ORDER const &)
       {
         // Last reply after the orb has been shut down. Calling
         // resolve_iiop_transport_current in this case will cause
@@ -173,7 +173,7 @@ namespace Test {
 
         this->push_request_info (requestID);
       }
-    catch (CORBA::Exception const&)
+    catch (CORBA::Exception const &)
       {
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%C (%P|%t) Service context")
@@ -207,7 +207,7 @@ namespace Test {
       {
         inbound_process_context (ri);
       }
-    catch (CORBA::Exception const&)
+    catch (CORBA::Exception const &)
       {
         CORBA::String_var name (this->name ());
         ACE_ERROR ((LM_ERROR,
@@ -226,7 +226,7 @@ namespace Test {
       {
         outbound_process_context (ri);
       }
-    catch (CORBA::Exception const&)
+    catch (CORBA::Exception const &)
       {
         CORBA::String_var name (this->name ());
         ACE_ERROR ((LM_ERROR,
@@ -245,7 +245,7 @@ namespace Test {
       {
         outbound_process_context (ri);
       }
-    catch (CORBA::Exception const&)
+    catch (CORBA::Exception const &)
       {
         CORBA::String_var name (this->name ());
         ACE_ERROR ((LM_ERROR,
@@ -264,7 +264,7 @@ namespace Test {
       {
         outbound_process_context (ri);
       }
-    catch (CORBA::Exception const&)
+    catch (CORBA::Exception const &)
       {
         CORBA::String_var name (this->name ());
         ACE_ERROR ((LM_ERROR,

@@ -13,14 +13,13 @@
 class ClientTask : public ACE_Task_Base
 {
 public:
-  ClientTask(Foo_ptr foo,
-              Callback_ptr callback);
+  ClientTask (Foo_ptr foo, Callback_ptr callback);
 
   ~ClientTask() override;
 
   virtual int open(void* x = 0);
-  int svc() override;
-  int close(u_long) override;
+  int svc () override;
+  int close (u_long) override;
 
 private:
   Foo_var foo_;

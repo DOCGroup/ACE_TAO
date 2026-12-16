@@ -30,7 +30,7 @@ public:
 
   /// Create a new PortableServer::POA.
   /// The UNIQUE_ID, USER_ID , CLIENT_PROPAGATED and thread pool policy is applied to the new POA.
-  void init (PortableServer::POA_ptr parent_poa, char const* poa_name, NotifyExt::ThreadPoolParams const& tp_params);
+  void init (PortableServer::POA_ptr parent_poa, char const *poa_name, NotifyExt::ThreadPoolParams const& tp_params);
 
   /// Create a new PortableServer::POA. The name is chosen at random.
   /// The UNIQUE_ID, USER_ID , CLIENT_PROPAGATED and thread pool policy is applied to the new POA.
@@ -38,7 +38,7 @@ public:
 
   /// Create a new PortableServer::POA.
   /// The UNIQUE_ID, USER_ID , CLIENT_PROPAGATED and thread lane policy is applied to the new POA.
-  void init (PortableServer::POA_ptr parent_poa, char const* poa_name,
+  void init (PortableServer::POA_ptr parent_poa, char const *poa_name,
              NotifyExt::ThreadPoolLanesParams const& tpl_params);
 
   /// Create a new PortableServer::POA. The name is chosen at random.

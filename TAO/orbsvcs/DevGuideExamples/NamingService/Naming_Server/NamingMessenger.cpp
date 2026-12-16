@@ -11,10 +11,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // Start the Messenger task
   MessengerTask messenger;
-  messenger.activate();
+  messenger.activate ();
 
   // Wait the Messenger task finish.
-  messenger.wait();
+  messenger.wait ();
   // Shutdown the Naming Service.
   namingService.end();
 

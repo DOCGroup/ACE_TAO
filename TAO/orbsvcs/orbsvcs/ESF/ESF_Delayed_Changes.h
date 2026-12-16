@@ -134,7 +134,7 @@ private:
   CORBA::ULong busy_hwm_;
   CORBA::ULong max_write_delay_;
 
-  ACE_Unbounded_Queue<ACE_Command_Base*> command_queue_;
+  ACE_Unbounded_Queue<ACE_Command_Base *> command_queue_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

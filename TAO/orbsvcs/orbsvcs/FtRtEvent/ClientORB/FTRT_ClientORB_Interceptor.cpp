@@ -39,12 +39,12 @@ void
 FTRT_ClientORB_Interceptor::send_request (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  ACE_TRACE("FTRT_ClientORB_Interceptor::send_request");
+  ACE_TRACE ("FTRT_ClientORB_Interceptor::send_request");
   try
-  {
+    {
       // Add FT_REQUEST context
-    IOP::ServiceContext sc;
-    TAO_OutputCDR cdr;
+      IOP::ServiceContext sc;
+      TAO_OutputCDR cdr;
 
     if ((cdr << ACE_OutputCDR::from_boolean (TAO_ENCAP_BYTE_ORDER)) ==0)
       return;
@@ -54,10 +54,10 @@ FTRT_ClientORB_Interceptor::send_request (
       return;
     sc.context_id = FTRT::FT_TRANSACTION_DEPTH;
 
-    ACE_Message_Block mb;
-    ACE_CDR::consolidate(&mb, cdr.begin());
+      ACE_Message_Block mb;
+      ACE_CDR::consolidate (&mb, cdr.begin ());
 #if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
-    sc.context_data.replace(mb.length(), &mb);
+      sc.context_data.replace (mb.length (), &mb);
 #else
       // If the replace method is not available, we will need
       // to do the copy manually. First, set the octet sequence length.
@@ -74,19 +74,17 @@ FTRT_ClientORB_Interceptor::send_request (
 
     ri->add_request_service_context (sc, 0);
   }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
   {
       // Not much can be done anyway. Just keep quiet
-  }
+    }
 }
 
 void
 FTRT_ClientORB_Interceptor::receive_reply (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  ACE_TRACE("FTRT_ClientORB_Interceptor::receive_reply");
-
-
+  ACE_TRACE ("FTRT_ClientORB_Interceptor::receive_reply");
   IOP::ServiceContext_var service_context;
   try{
     service_context =
@@ -106,12 +104,13 @@ FTRT_ClientORB_Interceptor::receive_reply (
 
   CORBA::Object_var obj;
 
-  if (cdr >> obj) {
-    // update the target
-     CORBA::Object_var target = ri->target();
-     target->_stubobj ()->base_profiles ( obj->_stubobj()->base_profiles() );
-     ORBSVCS_DEBUG((LM_DEBUG, "target object updated\n"));
-  }
+  if (cdr >> obj)
+    {
+      // update the target
+      CORBA::Object_var target = ri->target ();
+      target->_stubobj ()->base_profiles (obj->_stubobj ()->base_profiles ());
+      ORBSVCS_DEBUG ((LM_DEBUG, "target object updated\n"));
+    }
 }
 
 void

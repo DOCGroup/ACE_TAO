@@ -109,7 +109,7 @@ Client_Task::validate_connection ()
           (void) this->sleep_service_->go_to_sleep (0);
         }
     }
-  catch (CORBA::TRANSIENT const& )
+  catch (CORBA::TRANSIENT const&)
     {
       // Ignore transient exceptions
     }
@@ -166,7 +166,7 @@ Client_Task::one_iteration ()
 
       return 1;
     }
-  catch (CORBA::TIMEOUT const& )
+  catch (CORBA::TIMEOUT const&)
     {
       // Ignore this exception, it is usually caused by a transient
       // condition

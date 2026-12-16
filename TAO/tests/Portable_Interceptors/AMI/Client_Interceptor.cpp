@@ -59,7 +59,7 @@ Echo_Client_Request_Interceptor::send_request (
   IOP::ServiceContext_var rc =
     ri->get_request_service_context (::service_id);
 
-  if (rc->context_data.length() != magic_cookie_len
+  if (rc->context_data.length () != magic_cookie_len
       || ACE_OS::memcmp(
              magic_cookie, rc->context_data.get_buffer(),
              magic_cookie_len) != 0
@@ -79,7 +79,7 @@ Echo_Client_Request_Interceptor::receive_reply (
   IOP::ServiceContext_var rc =
     ri->get_request_service_context (::service_id);
 
-  if (rc->context_data.length() != magic_cookie_len
+  if (rc->context_data.length () != magic_cookie_len
       || ACE_OS::memcmp(
              magic_cookie, rc->context_data.get_buffer(),
              magic_cookie_len) != 0
@@ -99,7 +99,7 @@ Echo_Client_Request_Interceptor::receive_other (
   IOP::ServiceContext_var rc =
     ri->get_request_service_context (::service_id);
 
-  if (rc->context_data.length() != magic_cookie_len
+  if (rc->context_data.length () != magic_cookie_len
       || ACE_OS::memcmp(
              magic_cookie, rc->context_data.get_buffer(),
              magic_cookie_len) != 0

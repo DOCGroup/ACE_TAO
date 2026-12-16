@@ -9,7 +9,7 @@
 Client_Task::Client_Task (int &argc, ACE_TCHAR **argv)
   : argc_ (argc)
   , argv_ (argv)
-  , ior_ (ACE_TEXT("file://test.ior"))
+  , ior_ (ACE_TEXT ("file://test.ior"))
   , iterations_ (1000)
 {
 }
@@ -49,7 +49,7 @@ Client_Task::parse_args ()
           }
       }
   // Indicates successful parsing of the command line
-    return 1;
+  return 1;
 }
 
 void
@@ -97,7 +97,7 @@ Client_Task::narrow_servant (CORBA::ORB_ptr orb)
                             0);
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught trying to narrow servant\n");
       return 0;
@@ -123,7 +123,7 @@ Client_Task::run_test ()
 
       test_end = ACE_OS::gethrtime ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       return 0;
     }
@@ -160,7 +160,7 @@ Client_Task::svc ()
           this->latency_.sample (now - start);
         }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       return 0;
     }

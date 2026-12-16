@@ -48,7 +48,7 @@ public:
   TAO_Queued_Data (TAO_Queued_Data const &qd);
 
   /// Creation of a node in the queue.
-  static TAO_Queued_Data* make_queued_data (
+  static TAO_Queued_Data *make_queued_data (
                                     ACE_Allocator *message_buffer_alloc = nullptr,
                                     ACE_Allocator *input_cdr_alloc = nullptr,
                                     ACE_Data_Block *db = nullptr);
@@ -58,7 +58,7 @@ public:
 
   /// Duplicate ourselves. This creates a copy of ourselves on the
   /// heap and returns a pointer to the duplicated node.
-  static TAO_Queued_Data* duplicate (TAO_Queued_Data &qd);
+  static TAO_Queued_Data *duplicate (TAO_Queued_Data &qd);
 
   /// Consolidate this fragments chained message blocks into one.
   /// @return -1 if consolidation failed, eg out or memory, otherwise 0
@@ -86,7 +86,7 @@ public:
   TAO_Queued_Data *next () const;
 
   /// Set next
-  void next (TAO_Queued_Data* qd);
+  void next (TAO_Queued_Data *qd);
 
   /// Get message block
   ACE_Message_Block *msg_block () const;
@@ -95,10 +95,10 @@ public:
   void msg_block (ACE_Message_Block *mb);
 
   /// Set the state
-  void state (TAO_GIOP_Message_State const& state);
+  void state (TAO_GIOP_Message_State const &state);
 
   /// Get the state
-  TAO_GIOP_Message_State const& state () const;
+  TAO_GIOP_Message_State const &state () const;
 
 private:
   TAO_Queued_Data &operator= (TAO_Queued_Data const &) = delete;

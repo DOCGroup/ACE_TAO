@@ -2,12 +2,7 @@
 #include "MessageC.h"
 #include "tao/corba.h"
 #include "tao/AnyTypeCode/TypeCode.h"
-
-
-int
-ACE_TMAIN (
-  int        argc,
-  ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -44,7 +39,7 @@ ACE_TMAIN (
           return 1;
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("CORBA exception caught during execution");
       return -1;

@@ -4,54 +4,54 @@
 #include <memory>
 
 class Reply_Handler
- : public POA_AMI_ChildHandler
+  : public POA_AMI_ChildHandler
 {
- public:
-   Reply_Handler () = default;
-   Reply_Handler (Reply_Handler const &) = delete;
-   Reply_Handler &operator= (Reply_Handler const &) = delete;
-   Reply_Handler (Reply_Handler &&) = delete;
-   Reply_Handler &operator= (Reply_Handler &&) = delete;
+public:
+  Reply_Handler () = default;
+  Reply_Handler (Reply_Handler const &) = delete;
+  Reply_Handler &operator= (Reply_Handler const &) = delete;
+  Reply_Handler (Reply_Handler &&) = delete;
+  Reply_Handler &operator= (Reply_Handler &&) = delete;
 
-   void childMethod () override
+  void childMethod () override
     {
     }
 
-   void childMethod_excep (Messaging::ExceptionHolder * excep_holder) override
+  void childMethod_excep (Messaging::ExceptionHolder * excep_holder) override
     {
       try
         {
           excep_holder->raise_exception ();
         }
-      catch (CORBA::SystemException const& ex)
+      catch (CORBA::SystemException const &ex)
         {
           ex._tao_print_exception ("Reply_Handler::childMethod_excep: ");
         }
     }
 
-   void parentMethod () override
+  void parentMethod () override
     {
       ACE_DEBUG ((LM_DEBUG,
                   "client: parentMethod reply %d @ %T\n",
                   ++parentMethod_count));
     }
 
-   void parentMethod_excep (Messaging::ExceptionHolder * excep_holder) override
-   {
+  void parentMethod_excep (Messaging::ExceptionHolder *excep_holder) override
+    {
       try
         {
           ++parentMethod_excep_count;
           excep_holder->raise_exception ();
         }
-      catch (CORBA::INTERNAL const&)
+      catch (CORBA::INTERNAL const &)
         {
           ACE_DEBUG ((LM_DEBUG, "Successfully received an Internal Excep*ion as expected.\n"));
         }
-      catch (CORBA::SystemException const& ex)
+      catch (CORBA::SystemException const &ex)
         {
           ex._tao_print_exception ("Reply_Handler::childMethod_excep: ");
         }
-   }
+    }
 
    CORBA::ULong reply_count () const { return parentMethod_count + parentMethod_excep_count; }
 
@@ -76,8 +76,8 @@ client_parse_args (int argc, ACE_TCHAR *argv[])
       switch (c)
       {
       case 'f':
-         server_ior = get_opts.opt_arg ();
-         break;
+        server_ior = get_opts.opt_arg ();
+        break;
       case '?':
       default:
          ACE_DEBUG((LM_ERROR,
@@ -92,7 +92,7 @@ client_parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   CORBA::ORB_var orb;
 
@@ -108,8 +108,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           return 1;
         }
 
-      CORBA::Object_var object =
-         orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var object = orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var root_poa =
          PortableServer::POA::_narrow (object.in ());
@@ -149,7 +148,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

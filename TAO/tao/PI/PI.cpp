@@ -46,7 +46,7 @@ TAO_PI_Init::Initializer ()
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
     }
-  catch (::CORBA::Exception const& ex)
+  catch (::CORBA::Exception const &ex)
     {
       if (TAO_debug_level > 0)
         {

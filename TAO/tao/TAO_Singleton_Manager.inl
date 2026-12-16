@@ -2,9 +2,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
 int
-TAO_Singleton_Manager::at_exit (ACE_Cleanup *object,
-                                void *param,
-                                char const* name)
+TAO_Singleton_Manager::at_exit (ACE_Cleanup *object, void *param, char const *name)
 {
   return TAO_Singleton_Manager::instance ()->at_exit_i (
     object,
@@ -15,10 +13,7 @@ TAO_Singleton_Manager::at_exit (ACE_Cleanup *object,
 
 ACE_INLINE
 int
-TAO_Singleton_Manager::at_exit (void *object,
-                                ACE_CLEANUP_FUNC cleanup_hook,
-                                void *param,
-                                char const* name)
+TAO_Singleton_Manager::at_exit (void *object, ACE_CLEANUP_FUNC cleanup_hook, void *param, char const *name)
 {
   return TAO_Singleton_Manager::instance ()->at_exit_i (
     object,

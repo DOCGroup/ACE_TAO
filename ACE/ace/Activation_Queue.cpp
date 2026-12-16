@@ -23,7 +23,7 @@ ACE_Activation_Queue::dump () const
               this->delete_queue_));
   ACELIB_DEBUG ((LM_INFO, ACE_TEXT ("queue_:\n")));
   if (this->queue_)
-    this->queue_->dump();
+    this->queue_->dump ();
   else
     ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("(nullptr)\n")));
 
@@ -36,7 +36,7 @@ ACE_Activation_Queue::ACE_Activation_Queue (ACE_Message_Queue<ACE_SYNCH> *new_qu
                                             ACE_Allocator *db_alloc)
   : delete_queue_ (false)
   , allocator_(alloc)
-  , data_block_allocator_(db_alloc)
+  , data_block_allocator_ (db_alloc)
 {
   if (this->allocator_ == nullptr)
     this->allocator_ = ACE_Allocator::instance ();

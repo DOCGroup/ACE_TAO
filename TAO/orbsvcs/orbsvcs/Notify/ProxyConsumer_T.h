@@ -34,18 +34,15 @@ public:
   virtual ~TAO_Notify_ProxyConsumer_T ();
 
   /// Notification of subscriptions set at the admin.
-  virtual void admin_types_changed (CosNotification::EventTypeSeq const & added,
-                                    CosNotification::EventTypeSeq const & removed);
+  virtual void admin_types_changed (CosNotification::EventTypeSeq const &added,
+                            CosNotification::EventTypeSeq const &removed);
 
   virtual CosNotifyChannelAdmin::SupplierAdmin_ptr MyAdmin ();
 
   virtual CosNotification::EventTypeSeq * obtain_subscription_types (
     CosNotifyChannelAdmin::ObtainInfoMode mode);
 
-  virtual void offer_change (
-    CosNotification::EventTypeSeq const & added,
-    CosNotification::EventTypeSeq const & removed
-  );
+  virtual void offer_change (CosNotification::EventTypeSeq const &added, CosNotification::EventTypeSeq const &removed);
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

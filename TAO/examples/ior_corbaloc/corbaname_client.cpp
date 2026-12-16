@@ -14,9 +14,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      if(argc < 2 )
+      if (argc < 2)
         {
-          ACE_ERROR_RETURN((LM_ERROR,
+          ACE_ERROR_RETURN ((LM_ERROR,
                             "Usage:\n  %s [corbaname URL]\n",
                             argv[0]),
                            1);
@@ -51,11 +51,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 
       return 0;
     }
-  catch (CORBA::SystemException const&)
+  catch (CORBA::SystemException const &)
     {
       //
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("client");
     }

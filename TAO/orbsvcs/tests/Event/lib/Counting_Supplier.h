@@ -49,7 +49,7 @@ public:
   void disconnect ();
 
   /// The Consumer side methods.
-  void push (RtecEventComm::EventSet const& events);
+  void push (RtecEventComm::EventSet const & events);
   void disconnect_push_consumer ();
 
   /// The skeleton methods.

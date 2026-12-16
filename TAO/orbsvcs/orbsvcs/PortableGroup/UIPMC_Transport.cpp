@@ -158,7 +158,7 @@ TAO_UIPMC_Transport::throttle_send_rate (
 
           // How much time does it take for "bytes_over_by" data to be
           // processed?
-          ACE_UINT64 const delay_in_micro_seconds=
+          ACE_UINT64 const delay_in_micro_seconds =
             bytes_over_by * max_fragment_rate / max_fragment_size;
           ACE_Time_Value const delay (
             static_cast <time_t>      (delay_in_micro_seconds / ACE_ONE_SECOND_IN_USECS),
@@ -198,7 +198,7 @@ TAO_UIPMC_Transport::send (
 
   // Determine the number of MIOP packets that we have to send (add one
   // if "bytes_to_send" is not a multiple of "max_fragment_payload").
-  TAO_MIOP_Resource_Factory *const factory =
+  TAO_MIOP_Resource_Factory * const factory =
     ACE_Dynamic_Service<TAO_MIOP_Resource_Factory>::instance (
       this->orb_core_->configuration(),
       ACE_TEXT ("MIOP_Resource_Factory"));
@@ -279,7 +279,7 @@ TAO_UIPMC_Transport::send (
   iovec this_fragment_iov[ACE_IOV_MAX];
   UIPMC_Message_Block_Data_Iterator mb_iter (iov, iovcnt);
   ACE_INET_Addr const &addr = this->connection_handler_->addr ();
-  for (*packet_number= 0u;
+  for (*packet_number = 0u;
        *packet_number < number_of_packets_required;
        ++*packet_number)
     {
@@ -318,7 +318,7 @@ TAO_UIPMC_Transport::send (
         *flags_field |= 0x02;
 
       ssize_t already_sent = 0; // No data sent yet!
-      iovec *current_iov= this_fragment_iov;
+      iovec *current_iov = this_fragment_iov;
       for (this_fragment_size+= MIOP_DEFAULT_HEADER_SIZE; // Now includes MIOP header
            this_fragment_size; // Still any data to send
            this_fragment_size-= static_cast<u_long> (already_sent))
@@ -443,7 +443,7 @@ TAO_UIPMC_Transport::send_request (
       return -1;
     }
 
-  this->first_request_sent();
+  this->first_request_sent ();
   return 0;
 }
 

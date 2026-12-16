@@ -221,9 +221,7 @@ public:
     from_string (ACE_CDR::Char* s,
                  ACE_CDR::ULong b,
                  ACE_CDR::Boolean nocopy = 0);
-    from_string (ACE_CDR::Char const* s,
-                 ACE_CDR::ULong b,
-                 ACE_CDR::Boolean nocopy = 0);
+    from_string (ACE_CDR::Char const * s, ACE_CDR::ULong b, ACE_CDR::Boolean nocopy = 0);
     ACE_CDR::Char *val_;
     ACE_CDR::ULong bound_;
     ACE_CDR::Boolean nocopy_;
@@ -234,9 +232,7 @@ public:
     from_wstring (ACE_CDR::WChar* ws,
                   ACE_CDR::ULong b,
                   ACE_CDR::Boolean nocopy = 0);
-    from_wstring (ACE_CDR::WChar const* ws,
-                  ACE_CDR::ULong b,
-                  ACE_CDR::Boolean nocopy = 0);
+    from_wstring (ACE_CDR::WChar const * ws, ACE_CDR::ULong b, ACE_CDR::Boolean nocopy = 0);
     ACE_CDR::WChar *val_;
     ACE_CDR::ULong bound_;
     ACE_CDR::Boolean nocopy_;
@@ -309,10 +305,8 @@ public:
                                         ACE_CDR::ULong length);
   ACE_CDR::Boolean write_char_array (ACE_CDR::Char const *x,
                                      ACE_CDR::ULong length);
-  ACE_CDR::Boolean write_wchar_array (ACE_CDR::WChar const* x,
-                                      ACE_CDR::ULong length);
-  ACE_CDR::Boolean write_octet_array (ACE_CDR::Octet const* x,
-                                      ACE_CDR::ULong length);
+  ACE_CDR::Boolean write_wchar_array (ACE_CDR::WChar const * x, ACE_CDR::ULong length);
+  ACE_CDR::Boolean write_octet_array (ACE_CDR::Octet const * x, ACE_CDR::ULong length);
   ACE_CDR::Boolean write_short_array (ACE_CDR::Short const *x,
                                       ACE_CDR::ULong length);
   ACE_CDR::Boolean write_ushort_array (ACE_CDR::UShort const *x,
@@ -321,22 +315,20 @@ public:
                                      ACE_CDR::ULong length);
   ACE_CDR::Boolean write_ulong_array (ACE_CDR::ULong const *x,
                                       ACE_CDR::ULong length);
-  ACE_CDR::Boolean write_longlong_array (ACE_CDR::LongLong const* x,
-                                         ACE_CDR::ULong length);
+  ACE_CDR::Boolean write_longlong_array (ACE_CDR::LongLong const * x, ACE_CDR::ULong length);
   ACE_CDR::Boolean write_ulonglong_array (ACE_CDR::ULongLong const *x,
                                           ACE_CDR::ULong length);
   ACE_CDR::Boolean write_float_array (ACE_CDR::Float const *x,
                                       ACE_CDR::ULong length);
   ACE_CDR::Boolean write_double_array (ACE_CDR::Double const *x,
                                        ACE_CDR::ULong length);
-  ACE_CDR::Boolean write_longdouble_array (ACE_CDR::LongDouble const* x,
-                                           ACE_CDR::ULong length);
+  ACE_CDR::Boolean write_longdouble_array (ACE_CDR::LongDouble const * x, ACE_CDR::ULong length);
   ACE_CDR::Boolean write_int8_array (ACE_CDR::Int8 const *x, ACE_CDR::ULong length);
   ACE_CDR::Boolean write_uint8_array (ACE_CDR::UInt8 const *x, ACE_CDR::ULong length);
 
   /// Write an octet array contained inside a MB, this can be optimized
   /// to minimize copies.
-  ACE_CDR::Boolean write_octet_array_mb (ACE_Message_Block const* mb);
+  ACE_CDR::Boolean write_octet_array_mb (ACE_Message_Block const * mb);
   /// @}
 
   /**
@@ -547,7 +539,7 @@ public:
 
 #if defined (ACE_HAS_MONITOR_POINTS) && (ACE_HAS_MONITOR_POINTS == 1)
   /// Register and unregister our buffer size monitor.
-  void register_monitor (char const* id);
+  void register_monitor (char const *id);
   void unregister_monitor ();
 #endif /* ACE_HAS_MONITOR_POINTS==1 */
 
@@ -556,10 +548,10 @@ private:
   /// that the provide location locates.
   ACE_Message_Block* find (char* loc);
 
-  ACE_OutputCDR (ACE_OutputCDR const&) = delete;
-  ACE_OutputCDR& operator= (ACE_OutputCDR const&) = delete;
-  ACE_OutputCDR (ACE_OutputCDR&&) = delete;
-  ACE_OutputCDR& operator= (ACE_OutputCDR&&) = delete;
+  ACE_OutputCDR (ACE_OutputCDR const &) = delete;
+  ACE_OutputCDR &operator= (ACE_OutputCDR const &) = delete;
+  ACE_OutputCDR (ACE_OutputCDR &&) = delete;
+  ACE_OutputCDR &operator= (ACE_OutputCDR &&) = delete;
 
   ACE_CDR::Boolean write_1 (ACE_CDR::Octet const *x);
   ACE_CDR::Boolean write_2 (ACE_CDR::UShort const *x);
@@ -584,9 +576,7 @@ private:
                                 size_t align,
                                 ACE_CDR::ULong length);
 
-
-  ACE_CDR::Boolean write_wchar_array_i (ACE_CDR::WChar const* x,
-                                        ACE_CDR::ULong length);
+  ACE_CDR::Boolean write_wchar_array_i (ACE_CDR::WChar const * x, ACE_CDR::ULong length);
 
   /**
    * Grow the CDR stream. When it returns @a buf contains a pointer to
@@ -751,23 +741,20 @@ public:
    * the internal buffer, so the same stream can be read multiple
    * times efficiently.
    */
-  ACE_InputCDR (ACE_InputCDR const& rhs);
+  ACE_InputCDR (ACE_InputCDR const & rhs);
 
-  ACE_InputCDR& operator= (ACE_InputCDR const& rhs);
+  ACE_InputCDR& operator= (ACE_InputCDR const & rhs);
 
   /// When interpreting indirected TypeCodes it is useful to make a
   /// "copy" of the stream starting in the new position.
-  ACE_InputCDR (ACE_InputCDR const& rhs,
-                size_t size,
-                ACE_CDR::Long offset);
+  ACE_InputCDR (ACE_InputCDR const & rhs, size_t size, ACE_CDR::Long offset);
 
   /// This creates an encapsulated stream, the first byte must be (per
   /// the spec) the byte order of the encapsulation.
-  ACE_InputCDR (ACE_InputCDR const& rhs,
-                size_t size);
+  ACE_InputCDR (ACE_InputCDR const & rhs, size_t size);
 
   /// Create an input CDR from an output CDR.
-  ACE_InputCDR (ACE_OutputCDR const& rhs,
+  ACE_InputCDR (ACE_OutputCDR const & rhs,
                 ACE_Allocator* buffer_allocator = nullptr,
                 ACE_Allocator* data_block_allocator = nullptr,
                 ACE_Allocator* message_block_allocator = nullptr);
@@ -988,7 +975,7 @@ public:
    * @note In the current implementation the chain has length 1, but
    *       we are planning to change that.
    */
-  ACE_Message_Block const* start () const;
+  ACE_Message_Block const * start () const;
 
   /// @name Reading the stream from a socket or file
   /// @{
@@ -1097,7 +1084,7 @@ public:
 
 #if defined (ACE_HAS_MONITOR_POINTS) && (ACE_HAS_MONITOR_POINTS == 1)
   /// Register and unregister our buffer size monitor.
-  void register_monitor (char const* id);
+  void register_monitor (char const *id);
   void unregister_monitor ();
 #endif /* ACE_HAS_MONITOR_POINTS==1 */
 
@@ -1220,15 +1207,11 @@ public:
 
   /// Write a string to the stream, including the length, converting
   /// from the native codeset to the stream codeset
-  virtual ACE_CDR::Boolean write_string (ACE_OutputCDR&,
-                                         ACE_CDR::ULong,
-                                         ACE_CDR::Char const*) = 0;
+  virtual ACE_CDR::Boolean write_string (ACE_OutputCDR&, ACE_CDR::ULong, ACE_CDR::Char const *) = 0;
 
   /// Write an array of characters to the stream, converting from the
   /// native codeset to the stream codeset
-  virtual ACE_CDR::Boolean write_char_array (ACE_OutputCDR&,
-                                             ACE_CDR::Char const*,
-                                             ACE_CDR::ULong) = 0;
+  virtual ACE_CDR::Boolean write_char_array (ACE_OutputCDR&, ACE_CDR::Char const *, ACE_CDR::ULong) = 0;
 
   virtual ACE_CDR::ULong ncs () = 0;
   virtual ACE_CDR::ULong tcs () = 0;
@@ -1313,12 +1296,8 @@ public:
                                              ACE_CDR::ULong) = 0;
   virtual ACE_CDR::Boolean write_wchar (ACE_OutputCDR&,
                                         ACE_CDR::WChar) = 0;
-  virtual ACE_CDR::Boolean write_wstring (ACE_OutputCDR&,
-                                          ACE_CDR::ULong,
-                                          ACE_CDR::WChar const*) = 0;
-  virtual ACE_CDR::Boolean write_wchar_array (ACE_OutputCDR&,
-                                              ACE_CDR::WChar const*,
-                                              ACE_CDR::ULong) = 0;
+  virtual ACE_CDR::Boolean write_wstring (ACE_OutputCDR&, ACE_CDR::ULong, ACE_CDR::WChar const *) = 0;
+  virtual ACE_CDR::Boolean write_wchar_array (ACE_OutputCDR&, ACE_CDR::WChar const *, ACE_CDR::ULong) = 0;
 
   virtual ACE_CDR::ULong ncs () = 0;
   virtual ACE_CDR::ULong tcs () = 0;
@@ -1440,22 +1419,22 @@ extern ACE_Export ACE_CDR::Boolean operator<< (ACE_OutputCDR &os,
 extern ACE_Export ACE_CDR::Boolean operator<< (ACE_OutputCDR &os,
                                                ACE_OutputCDR::from_wstring x);
 extern ACE_Export ACE_CDR::Boolean operator<< (ACE_OutputCDR &os,
-                                               ACE_CDR::Char const* x);
+                                               ACE_CDR::Char const * x);
 extern ACE_Export ACE_CDR::Boolean operator<< (ACE_OutputCDR &os,
-                                               ACE_CDR::WChar const* x);
+                                               ACE_CDR::WChar const * x);
 extern ACE_Export ACE_CDR::Boolean operator<< (ACE_OutputCDR &os,
                                                ACE_OutputCDR::from_std_string x);
 extern ACE_Export ACE_CDR::Boolean operator<< (ACE_OutputCDR &os,
-                                               std::string const& x);
+                                               std::string const & x);
 #if !defined (ACE_LACKS_STD_STRING_VIEW)
 extern ACE_Export ACE_CDR::Boolean operator<< (ACE_OutputCDR &os,
-                                               std::string_view const& x);
+                                               std::string_view const & x);
 #endif
 #if !defined(ACE_LACKS_STD_WSTRING)
 extern ACE_Export ACE_CDR::Boolean operator<< (ACE_OutputCDR &os,
                                                ACE_OutputCDR::from_std_wstring x);
 extern ACE_Export ACE_CDR::Boolean operator<< (ACE_OutputCDR &os,
-                                               std::wstring const& x);
+                                               std::wstring const & x);
 #endif
 extern ACE_Export ACE_CDR::Boolean operator<< (ACE_OutputCDR &os, ACE_OutputCDR::from_uint8 x);
 extern ACE_Export ACE_CDR::Boolean operator<< (ACE_OutputCDR &os, ACE_OutputCDR::from_int8 x);

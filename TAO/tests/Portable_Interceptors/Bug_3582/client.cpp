@@ -15,7 +15,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                        "Wrong number of arguments.\n"),
                       -1);
 
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("p:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("p:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -36,7 +36,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int status = 0;
 
@@ -94,7 +94,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       server->shutdown ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       if (!interceptor_invoked)
         {

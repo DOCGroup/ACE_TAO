@@ -109,7 +109,7 @@ TAO_Reconfig_Scheduler (int config_count,
                   dependency_count, dependency_infos,
                   stability_flags);
     }
-  catch (CORBA::SystemException const& )
+  catch (CORBA::SystemException const &)
     {
        ORBSVCS_ERROR ((LM_ERROR, "TAO_Reconfig_Scheduler<RECONFIG_SCHED_STRATEGY, "
                              "ACE_LOCK>::TAO_Reconfig_Scheduler "
@@ -130,7 +130,7 @@ TAO_Reconfig_Scheduler<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::
     {
       this->close ();
     }
-  catch (CORBA::SystemException const& )
+  catch (CORBA::SystemException const &)
     {
       ORBSVCS_ERROR ((LM_ERROR, "TAO_Reconfig_Scheduler<RECONFIG_SCHED_STRATEGY, "
                             "ACE_LOCK>::~TAO_Reconfig_Scheduler "
@@ -617,7 +617,7 @@ reset (RtecScheduler::handle_t handle,
 template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK>
 void
 TAO_Reconfig_Scheduler<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::
-set_seq (RtecScheduler::RT_Info_Set const& infos)
+set_seq (RtecScheduler::RT_Info_Set const & infos)
 {
 #if defined (SCHEDULER_LOGGING)
   ORBSVCS_DEBUG ((LM_TRACE,
@@ -672,7 +672,7 @@ set_seq (RtecScheduler::RT_Info_Set const& infos)
 template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK>
 void
 TAO_Reconfig_Scheduler<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::
-reset_seq (RtecScheduler::RT_Info_Set const& infos)
+reset_seq (RtecScheduler::RT_Info_Set const & infos)
 {
 #if defined (SCHEDULER_LOGGING)
   ORBSVCS_DEBUG ((LM_TRACE,
@@ -750,7 +750,7 @@ reset_seq (RtecScheduler::RT_Info_Set const& infos)
 template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK>
 void
 TAO_Reconfig_Scheduler<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::
-replace_seq (RtecScheduler::RT_Info_Set const& infos)
+replace_seq (RtecScheduler::RT_Info_Set const & infos)
 {
 #if defined (SCHEDULER_LOGGING)
   ORBSVCS_DEBUG ((LM_TRACE,
@@ -805,7 +805,7 @@ replace_seq (RtecScheduler::RT_Info_Set const& infos)
       if (rt_info_map_.find (infos[i].handle, rt_info_ptr) != 0)
         {
           throw RtecScheduler::UNKNOWN_TASK ();
-    }
+        }
 
       if (rt_info_ptr == nullptr)
     {
@@ -1507,8 +1507,8 @@ create_i (char const *entry_point,
   result = rt_info_map_.bind (handle, new_rt_info);
   switch (result)
     {
-      case -1:
-        throw RtecScheduler::INTERNAL ();
+    case -1:
+      throw RtecScheduler::INTERNAL ();
 
       case 1:
         if (ignore_duplicates)
@@ -1522,24 +1522,24 @@ create_i (char const *entry_point,
         throw RtecScheduler::DUPLICATE_NAME ();
           }
 
-      default:
-        break;
+    default:
+      break;
     }
 
   // Bind the new RT_Info to its entry point in the tree.
   result = rt_info_tree_.bind (new_rt_info->entry_point, new_rt_info);
   switch (result)
     {
-      case -1:
-        rt_info_map_.unbind (handle);
-        throw RtecScheduler::INTERNAL ();
+    case -1:
+      rt_info_map_.unbind (handle);
+      throw RtecScheduler::INTERNAL ();
 
-      case 1:
-        rt_info_map_.unbind (handle);
-        throw RtecScheduler::DUPLICATE_NAME ();
+    case 1:
+      rt_info_map_.unbind (handle);
+      throw RtecScheduler::DUPLICATE_NAME ();
 
-      default:
-        break;
+    default:
+      break;
     }
 
   // Create a new scheduling entry for the RT_Info.
@@ -1556,7 +1556,7 @@ create_i (char const *entry_point,
 
 
   // Store the new entry in the scheduling entry pointer array.
-  entry_ptr_array_ [handle - 1] = new_sched_entry;
+  entry_ptr_array_[handle - 1] = new_sched_entry;
 
   // Release the unique pointers, so their destruction does not
   // remove the new rt_info that is now in the map and tree,

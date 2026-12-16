@@ -3,7 +3,7 @@
 
 #include "TestS.h"
 
-class Server_impl   : public virtual POA_server
+class Server_impl : public virtual POA_server
 {
 public:
   Server_impl (CORBA::ORB_ptr orb);

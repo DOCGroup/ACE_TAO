@@ -49,7 +49,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Finally destroy the ORB
     orb->destroy ();
   }
-  catch (CORBA::Exception const& e) {
+  catch (CORBA::Exception const &e) {
     cerr << "CORBA exception raised: " << e << endl;
   }
   return 0;

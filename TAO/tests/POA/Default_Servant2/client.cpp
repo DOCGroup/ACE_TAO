@@ -117,7 +117,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       char *result = (char *) &data_received[0];
 
       // print the read message
-      ACE_DEBUG((LM_DEBUG, "%C\n",
+      ACE_DEBUG ((LM_DEBUG, "%C\n",
                  result));
 
       // close the file
@@ -127,7 +127,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught in main");
       return -1;

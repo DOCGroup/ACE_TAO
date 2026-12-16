@@ -106,7 +106,7 @@ EC_Counting_Supplier::disconnect ()
 }
 
 void
-EC_Counting_Supplier::push (RtecEventComm::EventSet const&)
+EC_Counting_Supplier::push (RtecEventComm::EventSet const &)
 {
   if (CORBA::is_nil (this->consumer_proxy_.in ()))
     return;
@@ -149,7 +149,7 @@ EC_Counting_Supplier_Task::svc ()
     {
       this->run ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       return -1;
     }

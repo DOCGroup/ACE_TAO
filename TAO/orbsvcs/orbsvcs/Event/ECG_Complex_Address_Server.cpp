@@ -27,7 +27,7 @@ TAO_ECG_Complex_Address_Server::init (char const *arg)
   ACE_CString mcast_string;
 
   // Our position in parsing initialization string.
-  char const * data = arg;
+  char const *data = arg;
 
   // Parse initialization string until we reach the end.
   while (*data != '\0')
@@ -75,8 +75,7 @@ TAO_ECG_Complex_Address_Server::init (char const *arg)
 }
 
 int
-TAO_ECG_Complex_Address_Server::add_entry (char const * key,
-                                           char const * mcast_addr)
+TAO_ECG_Complex_Address_Server::add_entry (char const *key, char const *mcast_addr)
 {
   // Check whether this is the default mcast address.
   if (std::strlen (key) == 1
@@ -121,9 +120,7 @@ TAO_ECG_Complex_Address_Server::add_entry (char const * key,
 }
 
 void
-TAO_ECG_Complex_Address_Server::get_addr (
-                         RtecEventComm::EventHeader const& header,
-                         RtecUDPAdmin::UDP_Addr_out addr)
+TAO_ECG_Complex_Address_Server::get_addr (RtecEventComm::EventHeader const &header, RtecUDPAdmin::UDP_Addr_out addr)
 {
   CORBA::Long key;
   if (this->is_source_mapping_)
@@ -155,7 +152,7 @@ TAO_ECG_Complex_Address_Server::get_addr (
 
 void
 TAO_ECG_Complex_Address_Server::get_address (
-                         RtecEventComm::EventHeader const& header,
+                         RtecEventComm::EventHeader const &header,
                          RtecUDPAdmin::UDP_Address_out addr)
 {
   CORBA::Long key;

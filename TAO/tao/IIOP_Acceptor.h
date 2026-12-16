@@ -44,16 +44,16 @@ public:
 
   /// @@ Helper method for the implementation repository, should go
   ///    away
-  ACE_INET_Addr const& address () const;
+  ACE_INET_Addr const &address () const;
 
   /// Returns the array of endpoints in this acceptor
   ACE_INET_Addr const *endpoints ();
 
   /// Returns address for default endpoint
-  ACE_INET_Addr const& default_address () const;
+  ACE_INET_Addr const &default_address () const;
 
   /// Set address for default endpoint
-  void set_default_address (ACE_INET_Addr const& addr);
+  void set_default_address (ACE_INET_Addr const &addr);
 
   using BASE_ACCEPTOR = TAO_Strategy_Acceptor<TAO_IIOP_Connection_Handler, ACE_SOCK_ACCEPTOR>;
   using CREATION_STRATEGY = TAO_Creation_Strategy<TAO_IIOP_Connection_Handler>;
@@ -175,7 +175,7 @@ protected:
    * implementations. an ill-formed option is one which is missing an
    * equal sign or something to the left of it.
    */
-  virtual int parse_options_i (int &argc, ACE_CString ** argv);
+  virtual int parse_options_i (int &argc, ACE_CString **argv);
 
   /// Helper method to add a new profile to the mprofile for
   /// each endpoint.

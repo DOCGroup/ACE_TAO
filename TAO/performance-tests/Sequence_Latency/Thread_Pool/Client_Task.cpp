@@ -18,8 +18,7 @@ Client_Task::svc ()
   try
     {
       this->validate_connection ();
-
-      if (ACE_OS::strcmp (this->data_type_, ACE_TEXT("octet")) == 0 )
+      if (ACE_OS::strcmp (this->data_type_, ACE_TEXT("octet")) == 0)
         {
           this->test_octet_seq ();
         }
@@ -44,7 +43,7 @@ Client_Task::svc ()
           this->test_double_seq ();
         }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       return 0;
     }
