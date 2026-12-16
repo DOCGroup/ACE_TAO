@@ -37,13 +37,13 @@ public:
   ACE_FIFO_Send_Msg (ACE_TCHAR const *rendezvous,
                      int flags = O_WRONLY,
                      mode_t perms = ACE_DEFAULT_FILE_PERMS,
-                     LPSECURITY_ATTRIBUTES sa = 0);
+                     LPSECURITY_ATTRIBUTES sa = {});
 
   /// Open up a record-oriented named pipe for writing.
   int open (ACE_TCHAR const *rendezvous,
             int flags = O_WRONLY,
             mode_t perms = ACE_DEFAULT_FILE_PERMS,
-            LPSECURITY_ATTRIBUTES sa = 0);
+            LPSECURITY_ATTRIBUTES sa = {});
 
   /// Send @a buf of up to @a len bytes.
   ssize_t send (ACE_Str_Buf const &msg);

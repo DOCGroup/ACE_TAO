@@ -62,7 +62,7 @@ public:
                                 size_t minimum_bytes = 0,
                                 u_int flags = 0,
                                 bool guess_on_fault = true,
-                                LPSECURITY_ATTRIBUTES sa = 0,
+                                LPSECURITY_ATTRIBUTES sa = {},
                                 mode_t file_mode = ACE_DEFAULT_FILE_PERMS,
                                 bool unique_ = false,
                                 bool install_signal_handler = true);

@@ -60,7 +60,7 @@ public:
   ACE_SPIPE_Acceptor (ACE_SPIPE_Addr const &local_sap,
                       int reuse_addr = 1,
                       int perms = ACE_DEFAULT_FILE_PERMS,
-                      LPSECURITY_ATTRIBUTES sa = 0,
+                      LPSECURITY_ATTRIBUTES sa = {},
                       int pipe_mode = PIPE_TYPE_MESSAGE | PIPE_READMODE_MESSAGE);
 
   /// Initiate a passive-mode STREAM pipe listener.
@@ -85,7 +85,7 @@ public:
   int open (ACE_SPIPE_Addr const &local_sap,
             int reuse_addr = 1,
             int perms = ACE_DEFAULT_FILE_PERMS,
-            LPSECURITY_ATTRIBUTES sa = 0,
+            LPSECURITY_ATTRIBUTES sa = {},
             int pipe_mode = PIPE_TYPE_MESSAGE | PIPE_READMODE_MESSAGE);
 
   /// Close down the passive-mode STREAM pipe listener.
