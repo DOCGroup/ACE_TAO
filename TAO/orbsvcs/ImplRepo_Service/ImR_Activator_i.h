@@ -30,24 +30,6 @@
 
 class Activator_Options;
 
-// ace/Functor.h doesn't provide functors for every built in integer type.
-// Depending on the platform and what pid_t maps to, the functors may be missing.
-struct ACE_Hash_pid_t
-{
-  unsigned long operator () (pid_t t) const
-  {
-    return t;
-  }
-};
-
-struct ACE_Equal_To_pid_t
-{
-  int operator () (pid_t const lhs, pid_t const rhs) const
-  {
-    return lhs == rhs;
-  }
-};
-
 #if defined (ACE_WIN32)
 class Active_Pid_Setter;
 
@@ -127,11 +109,7 @@ private:
 private:
   using UniqueServerList = std::unordered_set<std::string>;
 
-  using ProcessMap = ACE_Hash_Map_Manager_Ex<pid_t,
-                                              ACE_CString,
-                                              ACE_Hash_pid_t,
-                                              ACE_Equal_To_pid_t,
-                                              ACE_Null_Mutex>;
+  using ProcessMap = ACE_Hash_Map_Manager<pid_t, ACE_CString, ACE_Null_Mutex>;
 
   ACE_Process_Manager process_mgr_;
 
