@@ -100,8 +100,7 @@ dump<Test::RecursiveUnion> (Test::RecursiveUnion * data)
 
 template <typename T>
 void
-perform_invocation (Test::Hello_ptr hello,
-                    CORBA::Any const& the_any)
+perform_invocation (Test::Hello_ptr hello, CORBA::Any const& the_any)
 {
   // Execute more than once to help verify that mutable recursive
   // TypeCode state is managed correctly.

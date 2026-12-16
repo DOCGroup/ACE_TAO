@@ -332,9 +332,7 @@ void TAO::PG_FactoryRegistry::register_factory (
   METHOD_RETURN(TAO::PG_FactoryRegistry::register_factory);
 }
 
-void TAO::PG_FactoryRegistry::unregister_factory (
-    char const *role,
-    PortableGroup::Location const &location)
+void TAO::PG_FactoryRegistry::unregister_factory (char const *role, PortableGroup::Location const &location)
 {
   METHOD_ENTRY(TAO::PG_FactoryRegistry::unregister_factory);
 
@@ -420,8 +418,7 @@ void TAO::PG_FactoryRegistry::unregister_factory (
   METHOD_RETURN(TAO::PG_FactoryRegistry::unregister_factory);
 }
 
-void TAO::PG_FactoryRegistry::unregister_factory_by_role (
-    char const *role)
+void TAO::PG_FactoryRegistry::unregister_factory_by_role (char const *role)
 {
   METHOD_ENTRY(TAO::PG_FactoryRegistry::unregister_factory_by_role);
 
@@ -464,8 +461,7 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_role (
   METHOD_RETURN(TAO::PG_FactoryRegistry::unregister_factory_by_role);
 }
 
-void TAO::PG_FactoryRegistry::unregister_factory_by_location (
-    PortableGroup::Location const &location)
+void TAO::PG_FactoryRegistry::unregister_factory_by_location (PortableGroup::Location const &location)
 {
   METHOD_ENTRY(TAO::PG_FactoryRegistry::unregister_factory_by_location);
 

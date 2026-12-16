@@ -49,10 +49,7 @@ JAWS_Reactive_IO::send ( ACE_HANDLE handle
 }
 
 void
-JAWS_Reactive_IO::send ( ACE_HANDLE handle
-                       , ACE_Message_Block *mb
-                       , JAWS_Event_Completer *completer
-                       , void *act)
+JAWS_Reactive_IO::send ( ACE_HANDLE handle , ACE_Message_Block *mb , JAWS_Event_Completer *completer , void *act)
 {
   this->send (handle, mb, completer, ACE_Time_Value::zero, act);
 }
@@ -83,10 +80,7 @@ JAWS_Reactive_IO::recv ( ACE_HANDLE handle
 }
 
 void
-JAWS_Reactive_IO::recv ( ACE_HANDLE handle
-                       , ACE_Message_Block *mb
-                       , JAWS_Event_Completer *completer
-                       , void *act)
+JAWS_Reactive_IO::recv ( ACE_HANDLE handle , ACE_Message_Block *mb , JAWS_Event_Completer *completer , void *act)
 {
   this->recv (handle, mb, completer, ACE_Time_Value::zero, act);
 }
@@ -473,8 +467,7 @@ JAWS_IO_Reactive_Transmit::handle_output_trailer (ACE_HANDLE handle)
 }
 
 int
-JAWS_IO_Reactive_Transmit::handle_output_mb ( ACE_HANDLE handle
-                                            , ACE_Message_Block *&mb)
+JAWS_IO_Reactive_Transmit::handle_output_mb ( ACE_HANDLE handle , ACE_Message_Block *&mb)
 {
   ssize_t count = ACE::send (handle, mb->rd_ptr (), mb->length ());
 

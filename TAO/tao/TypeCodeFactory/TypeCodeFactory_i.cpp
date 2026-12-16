@@ -735,10 +735,7 @@ TAO_TypeCodeFactory_i::create_value_tc (
 }
 
 CORBA::TypeCode_ptr
-TAO_TypeCodeFactory_i::create_value_box_tc (
-    char const *id,
-    char const *name,
-    CORBA::TypeCode_ptr boxed_type)
+TAO_TypeCodeFactory_i::create_value_box_tc (char const *id, char const *name, CORBA::TypeCode_ptr boxed_type)
 {
   return this->alias_value_box_tc_common (id,
                                           name,
@@ -747,9 +744,7 @@ TAO_TypeCodeFactory_i::create_value_box_tc (
 }
 
 CORBA::TypeCode_ptr
-TAO_TypeCodeFactory_i::create_native_tc (
-    char const *id,
-    char const *name)
+TAO_TypeCodeFactory_i::create_native_tc (char const *id, char const *name)
 {
   return this->create_tc_common (id,
                                  name,
@@ -774,9 +769,7 @@ TAO_TypeCodeFactory_i::create_recursive_tc (char const *id)
 }
 
 CORBA::TypeCode_ptr
-TAO_TypeCodeFactory_i::create_abstract_interface_tc (
-    char const *id,
-    char const *name)
+TAO_TypeCodeFactory_i::create_abstract_interface_tc (char const *id, char const *name)
 {
   return this->create_tc_common (id,
                                  name,

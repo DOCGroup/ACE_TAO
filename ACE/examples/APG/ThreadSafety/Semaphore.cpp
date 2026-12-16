@@ -72,8 +72,7 @@ class Producer : public ACE_Task_Base
 public:
   enum { MAX_PROD = 128 };
 
-  Producer (ACE_Semaphore &psema, ACE_Semaphore &csema,
-            Consumer &consumer)
+  Producer (ACE_Semaphore &psema, ACE_Semaphore &csema, Consumer &consumer)
       : psema_(psema), csema_(csema), consumer_(consumer)
   { }
 

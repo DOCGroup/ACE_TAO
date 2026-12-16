@@ -20,9 +20,7 @@ ACE::HTBP::Addr::Addr (char const* htid)
 }
 
 int
-ACE::HTBP::Addr::set (u_short port,
-                      char const host[],
-                      char const* htid)
+ACE::HTBP::Addr::set (u_short port, char const host[], char const* htid)
 {
   if (htid != 0 && std::strlen (htid) != 0)
     return this->set_htid (htid);

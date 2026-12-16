@@ -358,9 +358,7 @@ TAO_Notify_EventChannelFactory::change_to_parent ()
 }
 
 TAO_Notify::Topology_Object*
-TAO_Notify_EventChannelFactory::load_child (ACE_CString const &type,
-                                        CORBA::Long id,
-                                        TAO_Notify::NVPList const &attrs)
+TAO_Notify_EventChannelFactory::load_child (ACE_CString const &type, CORBA::Long id, TAO_Notify::NVPList const &attrs)
 {
   // ignore anything but our valid children (ie channel)
   TAO_Notify::Topology_Object * result = this;

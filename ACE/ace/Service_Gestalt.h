@@ -307,8 +307,7 @@ public:
    * Using the supplied name, finds and (if needed) returns a pointer to a
    * static service descriptor. Returns 0 for success and -1 for failure
    */
-  int find_static_svc_descriptor (ACE_TCHAR const * name,
-                                  ACE_Static_Svc_Descriptor **ssd = nullptr) const;
+  int find_static_svc_descriptor (ACE_TCHAR const * name, ACE_Static_Svc_Descriptor **ssd = nullptr) const;
 
   struct Processed_Static_Svc
   {

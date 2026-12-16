@@ -16,9 +16,7 @@ public:
 protected:
   virtual int service (JAWS_Event_Completer *, void *data) = 0;
 
-  virtual JAWS_Protocol_State * transition ( JAWS_Event_Result const &
-                                           , void *data
-                                           , void *act) = 0;
+  virtual JAWS_Protocol_State * transition ( JAWS_Event_Result const & , void *data , void *act) = 0;
 };
 
 /// Abstraction that interacts with concurrency dispatching.

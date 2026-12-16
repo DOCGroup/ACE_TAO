@@ -21,8 +21,7 @@ class Consumer : public EC_Counting_Consumer
 {
 public:
   /// Constructor
-  Consumer (char const *name,
-            int event_base_type);
+  Consumer (char const *name, int event_base_type);
 
   void dump_results (int expected_count,
                      int tolerance);

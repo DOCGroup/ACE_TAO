@@ -99,9 +99,7 @@ ACE::HTBP::Session::Session (ACE::HTBP::Addr const& peer,
   ACE_NEW (outbound_,ACE::HTBP::Channel (this));
 }
 
-ACE::HTBP::Session::Session (ACE::HTBP::Session_Id_t const& id,
-                             ACE_INET_Addr *proxy,
-                             bool take_proxy)
+ACE::HTBP::Session::Session (ACE::HTBP::Session_Id_t const& id, ACE_INET_Addr *proxy, bool take_proxy)
   : proxy_addr_ (proxy),
     destroy_proxy_addr_ (take_proxy),
     session_id_(id),

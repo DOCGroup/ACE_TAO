@@ -12,8 +12,7 @@ ACEXML_LocatorImpl::ACEXML_LocatorImpl ()
 {
 }
 
-ACEXML_LocatorImpl::ACEXML_LocatorImpl (ACEXML_Char const *systemId,
-                                        ACEXML_Char const *publicId)
+ACEXML_LocatorImpl::ACEXML_LocatorImpl (ACEXML_Char const *systemId, ACEXML_Char const *publicId)
   : publicId_ (publicId ? ACE::strnew (publicId) : 0),
     systemId_ (systemId ? ACE::strnew (systemId) : 0),
     lineNumber_ (1),

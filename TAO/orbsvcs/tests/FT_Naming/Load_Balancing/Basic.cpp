@@ -2,10 +2,7 @@
 #include "LB_server.h"
 #include "orbsvcs/PortableGroup/PG_Property_Set.h"
 
-Basic::Basic (CORBA::Object_ptr object_group,
-              FT_Naming::NamingManager_ptr lm,
-              CORBA::ORB_ptr orb,
-              char const *loc)
+Basic::Basic (CORBA::Object_ptr object_group, FT_Naming::NamingManager_ptr lm, CORBA::ORB_ptr orb, char const *loc)
   : object_group_name_ ("Basic Group"), orb_ (CORBA::ORB::_duplicate (orb))
 {
   this->object_group_ = CORBA::Object::_duplicate (object_group);

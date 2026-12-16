@@ -610,8 +610,7 @@ TAO_AV_RTP_Object::send_frame (iovec const *iov,
 }
 
 int
-TAO_AV_RTP_Object::send_frame (char const *,
-                               size_t)
+TAO_AV_RTP_Object::send_frame (char const *, size_t)
 {
   return 0;
 }

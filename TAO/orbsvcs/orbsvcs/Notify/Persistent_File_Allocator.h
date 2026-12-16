@@ -123,8 +123,7 @@ public:
   Persistent_File_Allocator();
   ~Persistent_File_Allocator();
 
-  bool open (ACE_TCHAR const *filename,
-    size_t const block_size = 512);
+  bool open (ACE_TCHAR const *filename, size_t const block_size = 512);
 
   /// \brief Wait for pending I/O and terminate our work thread.
   void shutdown();

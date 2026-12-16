@@ -1,9 +1,7 @@
 #include "AppHelper.h"
 
 void
-AppHelper::ref_to_file(CORBA::ORB_ptr    orb,
-                       CORBA::Object_ptr obj,
-                       ACE_TCHAR const *filename)
+AppHelper::ref_to_file(CORBA::ORB_ptr    orb, CORBA::Object_ptr obj, ACE_TCHAR const *filename)
 {
   CORBA::String_var ior = orb->object_to_string(obj);
 

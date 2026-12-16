@@ -94,8 +94,7 @@ public:
                        ACE_CString const& ior,
                        const NameValues& extra_params) override;
 
-  void notify_remote_access (char const *id,
-                             ImplementationRepository::AAM_Status s) override;
+  void notify_remote_access (char const *id, ImplementationRepository::AAM_Status s) override;
 
   /// calls Locator_Repository::report_ior with the Fault Tolerant ImR
   /// Locator's IOR if available, otherwise reporting the ior is delayed

@@ -104,8 +104,7 @@ public:
 
   /// Setup the variables needed for a config run, using the
   /// NamingContext to locate a Scheduler.
-  static int use_config (CosNaming::NamingContext_ptr naming,
-                         char const *name);
+  static int use_config (CosNaming::NamingContext_ptr naming, char const *name);
 
   /// Disable config runs in the Factory and sets up the precomputed
   /// scheduling information.

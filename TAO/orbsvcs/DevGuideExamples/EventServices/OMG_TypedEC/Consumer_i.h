@@ -10,8 +10,7 @@ class Consumer_i : public virtual POA_CosTypedEventComm::TypedPushConsumer
 {
   public:
     // Constructor
-    Consumer_i (CORBA::ORB_ptr orb,
-               CORBA::Object_ptr obj);
+    Consumer_i (CORBA::ORB_ptr orb, CORBA::Object_ptr obj);
 
   Consumer_i (Consumer_i const &) = delete;
   Consumer_i (Consumer_i &&) = delete;

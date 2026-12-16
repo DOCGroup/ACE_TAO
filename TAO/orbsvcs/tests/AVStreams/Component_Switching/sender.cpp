@@ -61,8 +61,7 @@ Sender_Callback::handle_destroy ()
 }
 
 int
-Sender_StreamEndPoint::get_callback (char const *flowname,
-                                     TAO_AV_Callback *&callback)
+Sender_StreamEndPoint::get_callback (char const *flowname, TAO_AV_Callback *&callback)
 {
   //SENDER::instance ()->add_stream ();
 

@@ -86,10 +86,7 @@ Thermometer_impl::set_loc (char const *loc)
 }
 
 Thermometer_impl::
-Thermometer_impl (
-    CCS::AssetType anum,
-    char const *location
-) : m_anum (anum)
+Thermometer_impl (CCS::AssetType anum, char const *location) : m_anum (anum)
 {
     assert (ICP_online (anum) == 0);  // Mark device as on-line
     set_loc (location);
@@ -275,9 +272,7 @@ Controller_impl::list ()
 
 void
 Controller_impl::
-change (
-    CCS::Controller::ThermostatSeq const& tlist,
-    CORBA::Short delta)
+change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta)
 {
     CCS::Controller::EChange ec;    // Just in case we need it
 

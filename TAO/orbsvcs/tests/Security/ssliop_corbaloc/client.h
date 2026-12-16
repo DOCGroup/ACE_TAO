@@ -251,8 +251,7 @@ class Persistent_Test_End : public Naming_Test
 public:
   /// Constructor.  Takes in an orb pointer and the ior received from
   /// @c Persistent_Test_Begin.
-  Persistent_Test_End (CORBA::ORB_ptr orb,
-                       ACE_TCHAR const *ior);
+  Persistent_Test_End (CORBA::ORB_ptr orb, ACE_TCHAR const *ior);
 
   /// Destructor.
   ~Persistent_Test_End () override;

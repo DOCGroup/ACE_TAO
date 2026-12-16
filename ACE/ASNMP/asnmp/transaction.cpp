@@ -126,8 +126,7 @@ int transaction::handle_input (ACE_HANDLE)
   return 0;
 }
 
-int transaction::handle_timeout (ACE_Time_Value const &,
-                                 void const *)
+int transaction::handle_timeout (ACE_Time_Value const &, void const *)
 {
     if (this->send () < 0) // send pkt to agent
         result_->result (this, 0);

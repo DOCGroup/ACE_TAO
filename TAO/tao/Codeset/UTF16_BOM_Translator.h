@@ -65,10 +65,7 @@ private:
   TAO_UTF16_BOM_Translator (TAO_UTF16_BOM_Translator &&) = delete;
   TAO_UTF16_BOM_Translator &operator= (TAO_UTF16_BOM_Translator &&) = delete;
 
-  ACE_CDR::Boolean read_wchar_array_i (ACE_InputCDR &,
-                                       ACE_CDR::WChar *,
-                                       ACE_CDR::ULong &,
-                                       int adjust_len = 0);
+  ACE_CDR::Boolean read_wchar_array_i (ACE_InputCDR &, ACE_CDR::WChar *, ACE_CDR::ULong &, int adjust_len = 0);
 
   ACE_CDR::Boolean write_wchar_array_i (ACE_OutputCDR &,
                                         ACE_CDR::WChar const *,

@@ -141,8 +141,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::analyze_fault_event (
 
 // Extract a string type_id from CORBA::Any.
 // Caller owns the string returned via <type_id>.
-int TAO::FT_ReplicationManagerFaultAnalyzer::get_type_id (
-  CORBA::Any const &val, PortableGroup::TypeId_out type_id)
+int TAO::FT_ReplicationManagerFaultAnalyzer::get_type_id (CORBA::Any const &val, PortableGroup::TypeId_out type_id)
 {
   char const* type_id_value;
   if ((val >>= type_id_value) == 0)
@@ -174,8 +173,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::get_object_group_id (
   return 0;
 }
 
-int TAO::FT_ReplicationManagerFaultAnalyzer::get_location (
-  CORBA::Any const &val, PortableGroup::Location_out location)
+int TAO::FT_ReplicationManagerFaultAnalyzer::get_location (CORBA::Any const &val, PortableGroup::Location_out location)
 {
   PortableGroup::Location const* temp_loc;
   if ((val >>= temp_loc) == 0)

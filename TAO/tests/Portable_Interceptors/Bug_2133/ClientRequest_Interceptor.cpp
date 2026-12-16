@@ -65,15 +65,13 @@
 }
 
 void
-ClientRequest_Interceptor::receive_other (
-    PortableInterceptor::ClientRequestInfo_ptr)
+ClientRequest_Interceptor::receive_other (PortableInterceptor::ClientRequestInfo_ptr)
 {
   // No-op
 }
 
 void
-ClientRequest_Interceptor::receive_exception (
-    PortableInterceptor::ClientRequestInfo_ptr ri)
+ClientRequest_Interceptor::receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri)
   {
     // Print debug
     CORBA::String_var op =

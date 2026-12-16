@@ -152,8 +152,7 @@ TAO_EC_Gateway_IIOP_Factory::init (int argc, ACE_TCHAR* argv[])
 }
 
 void
-TAO_EC_Gateway_IIOP_Factory::unsupported_option_value (ACE_TCHAR const *option_name,
-                                                       ACE_TCHAR const *option_value)
+TAO_EC_Gateway_IIOP_Factory::unsupported_option_value (ACE_TCHAR const *option_name, ACE_TCHAR const *option_value)
 {
   ORBSVCS_ERROR ((LM_ERROR,
               "EC_Gateway_IIOP_Factory -"

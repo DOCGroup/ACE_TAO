@@ -192,8 +192,7 @@ public:
   /// be used when NOT using service configurator to obtain/configure
   /// TAO_ECG_Mcast_Gateway.  See class documentation above for more
   /// info.
-  int init (char const *address_server_arg,
-            Attributes const & attributes = Attributes());
+  int init (char const *address_server_arg, Attributes const & attributes = Attributes());
 
   /// Same as the method above, but also gives the client an opportunity to
   /// specify consumer qos, i.e., which EC traffic should get multicasted.

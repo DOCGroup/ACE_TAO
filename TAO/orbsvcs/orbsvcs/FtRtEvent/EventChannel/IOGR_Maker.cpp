@@ -48,8 +48,7 @@ IOGR_Maker::merge_iors (TAO_IOP::TAO_IOR_Manipulation::IORList const &list)
 }
 
 CORBA::Object_ptr
-IOGR_Maker::make_iogr (TAO_IOP::TAO_IOR_Manipulation::IORList const &list,
-                      CORBA::ULong object_group_ref_version)
+IOGR_Maker::make_iogr (TAO_IOP::TAO_IOR_Manipulation::IORList const &list, CORBA::ULong object_group_ref_version)
 {
   /// generate a new IOGR if the object group changes.
   CORBA::Object_var obj = merge_iors(list);
@@ -62,9 +61,7 @@ IOGR_Maker::make_iogr (TAO_IOP::TAO_IOR_Manipulation::IORList const &list,
   return obj._retn();
 }
 
-void replace_key(char* ior, char* end_ior,
-                TAO::ObjectKey const &oldkey,
-                TAO::ObjectKey const &newkey);
+void replace_key(char* ior, char* end_ior, TAO::ObjectKey const &oldkey, TAO::ObjectKey const &newkey);
 /// the definition of replace_key() is moved
 /// to replace_key.cpp.
 
@@ -117,8 +114,7 @@ IOGR_Maker::forge_iogr(CORBA::Object_ptr obj)
 }
 
 CORBA::Object_ptr
-IOGR_Maker::ior_replace_key(CORBA::Object_ptr obj,
-                            TAO::ObjectKey const &key)
+IOGR_Maker::ior_replace_key(CORBA::Object_ptr obj, TAO::ObjectKey const &key)
 {
     TAO_OutputCDR out_cdr;
     if (!(out_cdr << obj))

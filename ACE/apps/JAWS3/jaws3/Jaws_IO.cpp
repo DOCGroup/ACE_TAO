@@ -37,19 +37,13 @@ JAWS_IO::JAWS_IO (JAWS_IO_Impl *impl)
 JAWS_IO::~JAWS_IO () = default;
 
 void
-JAWS_IO::send ( ACE_HANDLE handle
-              , ACE_Message_Block *mb
-              , JAWS_Event_Completer *completer
-              , void *act)
+JAWS_IO::send ( ACE_HANDLE handle , ACE_Message_Block *mb , JAWS_Event_Completer *completer , void *act)
 {
   this->impl_->send (handle, mb, completer, act);
 }
 
 void
-JAWS_IO::recv ( ACE_HANDLE handle
-              , ACE_Message_Block *mb
-              , JAWS_Event_Completer *completer
-              , void *act)
+JAWS_IO::recv ( ACE_HANDLE handle , ACE_Message_Block *mb , JAWS_Event_Completer *completer , void *act)
 {
   this->impl_->recv (handle, mb, completer, act);
 }

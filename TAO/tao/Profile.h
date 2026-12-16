@@ -316,8 +316,7 @@ protected:
    * method in that it has a default implementation that may or not be
    * applicable to all TAO_Profile subclasses.
    */
-  virtual TAO_Service_Callbacks::Profile_Equivalence is_equivalent_hook (
-      TAO_Profile const *other);
+  virtual TAO_Service_Callbacks::Profile_Equivalence is_equivalent_hook (TAO_Profile const *other);
 
   CORBA::ULong hash_service_i (CORBA::ULong m);
 
@@ -431,8 +430,7 @@ public:
 
 protected:
   CORBA::Boolean do_is_equivalent (TAO_Profile const *other_profile) override;
-  TAO_Service_Callbacks::Profile_Equivalence is_equivalent_hook (
-      TAO_Profile const *other_profile) override;
+  TAO_Service_Callbacks::Profile_Equivalence is_equivalent_hook (TAO_Profile const *other_profile) override;
 
 private:
   void create_profile_body (TAO_OutputCDR &encap) const override;

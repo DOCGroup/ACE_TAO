@@ -105,8 +105,7 @@ public ::CORBA::LocalObject
                                   CORBA::Policy_ptr sched_param,
                                   CORBA::Policy_ptr implicit_sched_param) override;
 
-  void end_scheduling_segment (RTScheduling::Current::IdType const & guid,
-                               char const *name) override;
+  void end_scheduling_segment (RTScheduling::Current::IdType const & guid, char const *name) override;
 
   void end_nested_scheduling_segment (RTScheduling::Current::IdType const & guid,
                                       char const *name,

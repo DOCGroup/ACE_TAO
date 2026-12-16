@@ -295,8 +295,7 @@ DatabaseImpl::entry_type_to_repository_id (char const *entry_type)
   return result;
 }
 
-DatabaseImpl::Employee::Employee (char const *name,
-                                  CORBA::Long id)
+DatabaseImpl::Employee::Employee (char const *name, CORBA::Long id)
   : id_ (id),
     name_ (0)
 {

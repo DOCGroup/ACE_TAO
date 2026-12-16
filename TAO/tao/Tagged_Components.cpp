@@ -122,8 +122,7 @@ TAO_Tagged_Components::set_component (IOP::TaggedComponent& component)
 }
 
 void
-TAO_Tagged_Components::set_known_component_i (
-    IOP::TaggedComponent const & component)
+TAO_Tagged_Components::set_known_component_i (IOP::TaggedComponent const & component)
 {
   TAO_InputCDR cdr (reinterpret_cast<char const *> (
                       component.component_data.get_buffer ()),

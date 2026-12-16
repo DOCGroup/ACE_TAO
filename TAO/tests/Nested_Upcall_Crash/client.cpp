@@ -15,11 +15,9 @@ parse_args (int argc, ACE_TCHAR *argv[]);
 class Timer : public ACE_Event_Handler
 {
 public:
-  Timer (Test::Peer_ptr local_peer,
-        Test::Peer_ptr remote_peer);
+  Timer (Test::Peer_ptr local_peer, Test::Peer_ptr remote_peer);
 
-  int handle_timeout (ACE_Time_Value const &current_time,
-                      void const *arg) override;
+  int handle_timeout (ACE_Time_Value const &current_time, void const *arg) override;
 
 private:
   Test::Peer_var local_peer_;
@@ -154,16 +152,14 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-Timer::Timer (Test::Peer_ptr local_peer,
-              Test::Peer_ptr remote_peer)
+Timer::Timer (Test::Peer_ptr local_peer, Test::Peer_ptr remote_peer)
   : local_peer_ (Test::Peer::_duplicate (local_peer))
   , remote_peer_ (Test::Peer::_duplicate (remote_peer))
 {
 }
 
 int
-Timer::handle_timeout (ACE_Time_Value const &,
-                       void const *)
+Timer::handle_timeout (ACE_Time_Value const &, void const *)
 {
   Test::Payload data;
   this->remote_peer_->callme (this->local_peer_.in (), 32, data);

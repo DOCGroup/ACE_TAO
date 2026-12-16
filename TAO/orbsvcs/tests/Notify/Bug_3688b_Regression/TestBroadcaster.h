@@ -15,9 +15,7 @@ class bug3688_Export TestBroadcaster
 
     ~TestBroadcaster () noexcept;
 
-    bool connect (
-      CORBA::ORB_ptr p_orb,
-      std::string const & rc_channelIor);
+    bool connect (CORBA::ORB_ptr p_orb, std::string const & rc_channelIor);
 
     bool disconnect ();
 

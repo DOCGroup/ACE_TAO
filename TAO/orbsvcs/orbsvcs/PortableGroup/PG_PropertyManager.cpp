@@ -63,8 +63,7 @@ TAO_PG_PropertyManager::get_default_properties ()
 }
 
 void
-TAO_PG_PropertyManager::remove_default_properties (
-    PortableGroup::Properties const & props)
+TAO_PG_PropertyManager::remove_default_properties (PortableGroup::Properties const & props)
 {
   if (props.length () == 0)
     return;  // @@ Throw CORBA::BAD_PARAM instead?

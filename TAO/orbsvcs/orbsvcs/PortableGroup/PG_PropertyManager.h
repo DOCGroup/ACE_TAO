@@ -117,8 +117,7 @@ public:
 private:
   /// Remove properties "to_be_removed" from the given list of
   /// properties.
-  void remove_properties (PortableGroup::Properties const & to_be_removed,
-                          PortableGroup::Properties & properties);
+  void remove_properties (PortableGroup::Properties const & to_be_removed, PortableGroup::Properties & properties);
 
 private:
   /// Table that maps ObjectId to Object Group related information.

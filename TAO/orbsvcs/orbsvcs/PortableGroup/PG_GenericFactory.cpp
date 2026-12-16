@@ -174,8 +174,7 @@ TAO_PG_GenericFactory::create_object (
 }
 
 void
-TAO_PG_GenericFactory::delete_object (
-    PortableGroup::GenericFactory::FactoryCreationId const &factory_creation_id)
+TAO_PG_GenericFactory::delete_object (PortableGroup::GenericFactory::FactoryCreationId const &factory_creation_id)
 {
   CORBA::ULong fcid = 0;
 
@@ -216,8 +215,7 @@ TAO_PG_GenericFactory::delete_object (
 }
 
 void
-TAO_PG_GenericFactory::delete_object_i (TAO_PG_Factory_Set &factory_set,
-                                        CORBA::Boolean ignore_exceptions)
+TAO_PG_GenericFactory::delete_object_i (TAO_PG_Factory_Set &factory_set, CORBA::Boolean ignore_exceptions)
 {
   size_t const len = factory_set.size ();
 
@@ -262,9 +260,7 @@ TAO_PG_GenericFactory::delete_object_i (TAO_PG_Factory_Set &factory_set,
 }
 
 void
-TAO_PG_GenericFactory::delete_member (
-  CORBA::ULong group_id,
-  PortableGroup::Location const &location)
+TAO_PG_GenericFactory::delete_member (CORBA::ULong group_id, PortableGroup::Location const &location)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, guard, this->lock_);
 

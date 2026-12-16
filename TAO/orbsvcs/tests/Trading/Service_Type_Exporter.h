@@ -40,8 +40,7 @@ private:
 
   /// Dump a service type description to standard output.
   void
-  dump_typestruct (char const *type_name,
-                   CosTradingRepos::ServiceTypeRepository::TypeStruct const & type_struct) const;
+  dump_typestruct (char const *type_name, CosTradingRepos::ServiceTypeRepository::TypeStruct const & type_struct) const;
 
   /// Whether the user requested verbose output.
   CORBA::Boolean verbose_;

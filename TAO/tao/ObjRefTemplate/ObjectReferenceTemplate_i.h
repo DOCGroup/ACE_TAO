@@ -77,9 +77,7 @@ namespace TAO
      * PortableInterceptor::ObjectReferenceFactory ValueType.
      */
     /// @{
-    CORBA::Object_ptr make_object (
-      char const *repository_id,
-      PortableInterceptor::ObjectId const &id) override;
+    CORBA::Object_ptr make_object (char const *repository_id, PortableInterceptor::ObjectId const &id) override;
     //@}
 
   protected:

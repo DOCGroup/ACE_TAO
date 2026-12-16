@@ -14,8 +14,7 @@ NS_group_svc::NS_group_svc (bool quiet)
 }
 
 bool
-NS_group_svc::determine_policy_string (ACE_TCHAR const *policy,
-  FT_Naming::LoadBalancingStrategyValue& value)
+NS_group_svc::determine_policy_string (ACE_TCHAR const *policy, FT_Naming::LoadBalancingStrategyValue& value)
 {
   bool rc = false;
 
@@ -120,8 +119,7 @@ NS_group_svc::group_exist ( ACE_TCHAR const* group_name )
  */
 
 int
-NS_group_svc::group_create (ACE_TCHAR const *group_name,
-                            ACE_TCHAR const *policy)
+NS_group_svc::group_create (ACE_TCHAR const *group_name, ACE_TCHAR const *policy)
 {
   if (group_name == 0 || policy == 0 )
     {
@@ -213,8 +211,7 @@ NS_group_svc::group_create (ACE_TCHAR const *group_name,
  * specified object group.
  */
 int
-NS_group_svc::group_bind (ACE_TCHAR const *group_name,
-                          ACE_TCHAR const *path)
+NS_group_svc::group_bind (ACE_TCHAR const *group_name, ACE_TCHAR const *path)
 {
   if (group_name == 0 || path == 0)
     {
@@ -461,8 +458,7 @@ NS_group_svc::display_load_policy_group(FT_Naming::LoadBalancingStrategyValue st
  * requests to object group members.
  */
 int
-NS_group_svc::group_modify (ACE_TCHAR const *group_name,
-                            ACE_TCHAR const *policy)
+NS_group_svc::group_modify (ACE_TCHAR const *group_name, ACE_TCHAR const *policy)
 {
   if (group_name == 0 || policy == 0)
     {
@@ -569,9 +565,7 @@ NS_group_svc::group_remove (ACE_TCHAR const *group_name)
  * is available for selection.
  */
 int
-NS_group_svc::member_add (ACE_TCHAR const *group_name,
-                          ACE_TCHAR const *location,
-                          ACE_TCHAR const *ior)
+NS_group_svc::member_add (ACE_TCHAR const *group_name, ACE_TCHAR const *location, ACE_TCHAR const *ior)
 {
   if (group_name == 0 || location == 0 || ior == 0 )
     {
@@ -715,8 +709,7 @@ NS_group_svc::member_list (ACE_TCHAR const *group_name)
  * Removes the specified member object from the specified object group.
  */
 int
-NS_group_svc::member_remove (ACE_TCHAR const *group_name,
-                             ACE_TCHAR const *location)
+NS_group_svc::member_remove (ACE_TCHAR const *group_name, ACE_TCHAR const *location)
 {
   if (group_name == 0 || location == 0)
     {
@@ -790,8 +783,7 @@ NS_group_svc::member_remove (ACE_TCHAR const *group_name,
  * object group.
  */
 int
-NS_group_svc::member_show (ACE_TCHAR const *group_name,
-                           ACE_TCHAR const *location)
+NS_group_svc::member_show (ACE_TCHAR const *group_name, ACE_TCHAR const *location)
 {
   if (group_name == 0 || location == 0)
     {

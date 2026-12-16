@@ -38,8 +38,7 @@ ACE_Throughput_Stats::accumulate (ACE_Throughput_Stats const &rhs)
 }
 
 void
-ACE_Throughput_Stats::dump_results (ACE_TCHAR const *msg,
-                                    ACE_Basic_Stats::scale_factor_type sf)
+ACE_Throughput_Stats::dump_results (ACE_TCHAR const *msg, ACE_Basic_Stats::scale_factor_type sf)
 {
   if (this->samples_count () == 0u)
     {

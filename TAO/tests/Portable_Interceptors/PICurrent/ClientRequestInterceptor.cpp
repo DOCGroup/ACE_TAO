@@ -24,8 +24,7 @@ ClientRequestInterceptor::destroy ()
 }
 
 void
-ClientRequestInterceptor::send_request (
-    PortableInterceptor::ClientRequestInfo_ptr ri)
+ClientRequestInterceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
 {
   CORBA::String_var op = ri->operation ();
 

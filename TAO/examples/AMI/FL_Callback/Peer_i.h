@@ -38,9 +38,7 @@ public:
   /// Destructor
   ~Peer_i () override;
 
-  void init (CORBA::ORB_ptr orb,
-             Progress_ptr progress,
-             ACE_Time_Value const& delay);
+  void init (CORBA::ORB_ptr orb, Progress_ptr progress, ACE_Time_Value const& delay);
 
   /// Used by the Reply_Handler to indicate that a reply has been
   /// received.

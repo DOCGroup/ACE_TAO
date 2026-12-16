@@ -166,8 +166,7 @@ public:
   virtual int decode_supplier_cookie (void* cookie) const;
 
   /// One of the consumers in the test has received an event
-  virtual void consumer_push (void* consumer_cookie,
-                              RtecEventComm::EventSet const & event);
+  virtual void consumer_push (void* consumer_cookie, RtecEventComm::EventSet const & event);
 
   /// One of the consumers has received a shutdown event
   virtual void consumer_shutdown (void* consumer_cookie);

@@ -177,9 +177,7 @@ TAO_Notify_Admin::load_attrs(TAO_Notify::NVPList const &attrs)
 }
 
 TAO_Notify::Topology_Object*
-TAO_Notify_Admin::load_child (ACE_CString const &type,
-                              CORBA::Long id,
-                              TAO_Notify::NVPList const &attrs)
+TAO_Notify_Admin::load_child (ACE_CString const &type, CORBA::Long id, TAO_Notify::NVPList const &attrs)
 {
   ACE_UNUSED_ARG (attrs);
   TAO_Notify::Topology_Object* result = this;

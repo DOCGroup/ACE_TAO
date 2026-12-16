@@ -230,8 +230,7 @@ FT_EventService::setup_scheduler (CosNaming::NamingContext_ptr naming_context)
 }
 
 int
-FT_EventService::report_factory (CORBA::ORB_ptr orb,
-                                 FtRtecEventChannelAdmin::EventChannel_ptr ec)
+FT_EventService::report_factory (CORBA::ORB_ptr orb, FtRtecEventChannelAdmin::EventChannel_ptr ec)
 {
   try{
     char* addr = ACE_OS::getenv("EventChannelFactoryAddr");

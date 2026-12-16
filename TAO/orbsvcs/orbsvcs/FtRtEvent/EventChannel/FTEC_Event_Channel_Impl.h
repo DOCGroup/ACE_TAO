@@ -68,21 +68,15 @@ public:
         RtecEventComm::PushSupplier_ptr push_supplier,
         RtecEventChannelAdmin::SupplierQOS const & qos);
 
-    virtual void disconnect_push_supplier (
-        FtRtecEventChannelAdmin::ObjectId const & oid);
+    virtual void disconnect_push_supplier (FtRtecEventChannelAdmin::ObjectId const & oid);
 
-    virtual void disconnect_push_consumer (
-        FtRtecEventChannelAdmin::ObjectId const & oid);
+    virtual void disconnect_push_consumer (FtRtecEventChannelAdmin::ObjectId const & oid);
 
-    virtual void suspend_push_supplier (
-        FtRtecEventChannelAdmin::ObjectId const & oid);
+    virtual void suspend_push_supplier (FtRtecEventChannelAdmin::ObjectId const & oid);
 
-    virtual void resume_push_supplier (
-        FtRtecEventChannelAdmin::ObjectId const & oid);
+    virtual void resume_push_supplier (FtRtecEventChannelAdmin::ObjectId const & oid);
 
-    virtual void push (
-        FtRtecEventChannelAdmin::ObjectId const & oid,
-        RtecEventComm::EventSet const & data);
+    virtual void push (FtRtecEventChannelAdmin::ObjectId const & oid, RtecEventComm::EventSet const & data);
 
   ////////////////////////////////////////////
 

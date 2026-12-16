@@ -29,22 +29,18 @@ public:
 
   ::Monitor::NameList * get_statistic_names (char const *filter) override;
 
-  ::Monitor::DataList * get_statistics (
-      ::Monitor::NameList const &names) override;
+  ::Monitor::DataList * get_statistics (::Monitor::NameList const &names) override;
 
-  ::Monitor::DataList * get_and_clear_statistics (
-      ::Monitor::NameList const &names) override;
+  ::Monitor::DataList * get_and_clear_statistics (::Monitor::NameList const &names) override;
 
-  ::Monitor::NameList * clear_statistics (
-    ::Monitor::NameList const &names) override;
+  ::Monitor::NameList * clear_statistics (::Monitor::NameList const &names) override;
 
   ::Monitor::ConstraintStructList * register_constraint (
       ::Monitor::NameList const &names,
       char const *cs,
       ::Monitor::Subscriber_ptr sub) override;
 
-  void unregister_constraints (
-      ::Monitor::ConstraintStructList const &constraint) override;
+  void unregister_constraints (::Monitor::ConstraintStructList const &constraint) override;
 
 private:
   Monitor_Impl (Monitor_Impl const &) = delete;

@@ -176,8 +176,7 @@ using Destroy_Guard = TAO_ESF_Proxy_RefCount_Guard<TAO_EC_Event_Channel_Base,
                                                    TAO_EC_ProxyPushSupplier>;
 
 int
-TAO_EC_ProxyPushSupplier::filter (RtecEventComm::EventSet const & event,
-                                  TAO_EC_QOS_Info& qos_info)
+TAO_EC_ProxyPushSupplier::filter (RtecEventComm::EventSet const & event, TAO_EC_QOS_Info& qos_info)
 {
   Destroy_Guard auto_destroy (this->refcount_,
                               this->event_channel_,
@@ -220,8 +219,7 @@ TAO_EC_ProxyPushSupplier::filter_nocopy (RtecEventComm::EventSet& event,
 }
 
 void
-TAO_EC_ProxyPushSupplier::push (RtecEventComm::EventSet const & event,
-                                TAO_EC_QOS_Info& qos_info)
+TAO_EC_ProxyPushSupplier::push (RtecEventComm::EventSet const & event, TAO_EC_QOS_Info& qos_info)
 {
   // The mutex is already held by the caller (usually the filter()
   // method)

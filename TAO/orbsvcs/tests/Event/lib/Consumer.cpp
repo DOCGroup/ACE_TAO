@@ -27,9 +27,7 @@ EC_Consumer::connect (
 }
 
 void
-EC_Consumer::connect (
-    RtecEventChannelAdmin::ConsumerQOS const & qos,
-    int shutdown_event_type)
+EC_Consumer::connect (RtecEventChannelAdmin::ConsumerQOS const & qos, int shutdown_event_type)
 {
   if (CORBA::is_nil (this->supplier_proxy_.in ()))
     return; // @@ Throw?
@@ -81,8 +79,7 @@ EC_Consumer::shutdown ()
 }
 
 void
-EC_Consumer::dump_results (ACE_TCHAR const *name,
-                           ACE_High_Res_Timer::global_scale_factor_type gsf)
+EC_Consumer::dump_results (ACE_TCHAR const *name, ACE_High_Res_Timer::global_scale_factor_type gsf)
 {
   this->throughput_.dump_results (name, gsf);
 }

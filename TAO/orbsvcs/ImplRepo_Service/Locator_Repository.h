@@ -55,9 +55,7 @@ public:
 
   virtual void shutdown ();
 
-  int unregister_if_address_reused (ACE_CString const& fqname,
-                                    char const *partial_ior,
-                                    ImR_Locator_i* imr_locator);
+  int unregister_if_address_reused (ACE_CString const& fqname, char const *partial_ior, ImR_Locator_i* imr_locator);
 
   /// Add a new server to the Repository
   int add_server (ACE_CString const& fqname,
@@ -119,9 +117,7 @@ public:
   static ACE_CString lcase (ACE_CString const& s);
 
   /// Initialize the repo
-  int init(PortableServer::POA_ptr root_poa,
-           PortableServer::POA_ptr imr_poa,
-           char const *this_ior);
+  int init(PortableServer::POA_ptr root_poa, PortableServer::POA_ptr imr_poa, char const *this_ior);
 
   /// Indicate if multicast should be used
   bool multicast() const;

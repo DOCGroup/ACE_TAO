@@ -300,8 +300,7 @@ generate_offer_id (char const* service_type_name, CORBA::ULong id)
 
 template <class LOCK_TYPE>
 TAO_Service_Offer_Iterator<LOCK_TYPE>::
-TAO_Service_Offer_Iterator (char const *type,
-                            TAO_Offer_Database<LOCK_TYPE>& offer_database)
+TAO_Service_Offer_Iterator (char const *type, TAO_Offer_Database<LOCK_TYPE>& offer_database)
   : stm_ (offer_database),
     lock_ (nullptr),
     offer_iter_ (nullptr),

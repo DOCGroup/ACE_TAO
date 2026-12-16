@@ -114,10 +114,8 @@ private:
 
     /// Event Channel Observer methods
     //@{
-    void update_consumer (
-        RtecEventChannelAdmin::ConsumerQOS const &sub) override;
-    void update_supplier (
-        RtecEventChannelAdmin::SupplierQOS const &pub) override;
+    void update_consumer (RtecEventChannelAdmin::ConsumerQOS const &sub) override;
+    void update_supplier (RtecEventChannelAdmin::SupplierQOS const &pub) override;
     /// @}
 
   private:
@@ -154,9 +152,7 @@ private:
    *        several CORBA invocations, and it propagates any exceptions
    *        back to the caller.
    */
-  void compute_required_subscriptions (
-        RtecEventChannelAdmin::ConsumerQOS const &sub,
-              Address_Set& multicast_addresses);
+  void compute_required_subscriptions (RtecEventChannelAdmin::ConsumerQOS const &sub, Address_Set& multicast_addresses);
 
   /// Unsubscribe from any multicast addresses we are currently
   /// subscribed to that are not in the \a multicast_addresses list.

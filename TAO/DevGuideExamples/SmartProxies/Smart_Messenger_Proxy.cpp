@@ -3,8 +3,7 @@
 #include "Smart_Messenger_Proxy.h"
 #include <iostream>
 
-Smart_Messenger_Proxy_Factory::Smart_Messenger_Proxy_Factory (
-  CORBA::ORB_ptr orb)
+Smart_Messenger_Proxy_Factory::Smart_Messenger_Proxy_Factory (CORBA::ORB_ptr orb)
 {
   std::cout << "Creating smart proxy factory" << std::endl;
   // Convert the contents of the Logger.ior file to an object reference.
@@ -33,8 +32,7 @@ Smart_Messenger_Proxy_Factory::create_proxy (
   return smart_proxy;
 }
 
-Smart_Messenger_Proxy::Smart_Messenger_Proxy (
-  Messenger_ptr proxy, Logger_ptr logger)
+Smart_Messenger_Proxy::Smart_Messenger_Proxy (Messenger_ptr proxy, Logger_ptr logger)
     : TAO_Smart_Proxy_Base(proxy),
       logger_(Logger::_duplicate(logger))
 {
@@ -42,10 +40,7 @@ Smart_Messenger_Proxy::Smart_Messenger_Proxy (
 }
 
 CORBA::Boolean
-Smart_Messenger_Proxy::send_message (
-  char const *user_name,
-  char const *subject,
-  char *&message)
+Smart_Messenger_Proxy::send_message (char const *user_name, char const *subject, char *&message)
 {
   logger_->log_message("Before send_message()");
   CORBA::Boolean ret_val =

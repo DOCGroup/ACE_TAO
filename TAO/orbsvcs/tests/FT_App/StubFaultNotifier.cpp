@@ -321,8 +321,7 @@ void StubFaultNotifier::shutdown_i ()
   this->orb_->shutdown (false);
 }
 
-void StubFaultNotifier::push_structured_fault (
-    CosNotification::StructuredEvent const & event)
+void StubFaultNotifier::push_structured_fault (CosNotification::StructuredEvent const & event)
 {
   ACE_ERROR ((LM_ERROR,
     "FaultNotifier: Received Fault notification:\n"
@@ -347,15 +346,13 @@ void StubFaultNotifier::push_structured_fault (
   }
 }
 
-void StubFaultNotifier::push_sequence_fault (
-    CosNotification::EventBatch const & events)
+void StubFaultNotifier::push_sequence_fault (CosNotification::EventBatch const & events)
 {
   ACE_UNUSED_ARG (events);
   throw CORBA::NO_IMPLEMENT();
 }
 
-::CosNotifyFilter::Filter_ptr StubFaultNotifier::create_subscription_filter (
-    char const *constraint_grammar)
+::CosNotifyFilter::Filter_ptr StubFaultNotifier::create_subscription_filter (char const *constraint_grammar)
 {
   ACE_UNUSED_ARG (constraint_grammar);
   throw CORBA::NO_IMPLEMENT();
@@ -384,8 +381,7 @@ FT::FaultNotifier::ConsumerId StubFaultNotifier::connect_sequence_fault_consumer
   return 0;
 }
 
-void StubFaultNotifier::disconnect_consumer (
-    FT::FaultNotifier::ConsumerId connection)
+void StubFaultNotifier::disconnect_consumer (FT::FaultNotifier::ConsumerId connection)
 {
   ACE_UNUSED_ARG(connection);
 

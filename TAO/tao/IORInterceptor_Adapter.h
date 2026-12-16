@@ -82,9 +82,7 @@ public:
       TAO::ObjectReferenceTemplate_Array const &array_obj_ref_template,
       PortableInterceptor::AdapterState state) = 0;
 
-  virtual void adapter_manager_state_changed (
-      char const *id,
-      PortableInterceptor::AdapterState state) = 0;
+  virtual void adapter_manager_state_changed (char const *id, PortableInterceptor::AdapterState state) = 0;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

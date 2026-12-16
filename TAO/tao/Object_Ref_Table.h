@@ -57,9 +57,7 @@ public:
    * @retval 0 Success
    * @retval -1 Duplicate id if @c rebind is false
    */
-  int register_initial_reference (char const *id,
-                                  CORBA::Object_ptr obj,
-                                  bool rebind = false);
+  int register_initial_reference (char const *id, CORBA::Object_ptr obj, bool rebind = false);
 
   /**
    * Unregister an object reference with the table

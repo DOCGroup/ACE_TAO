@@ -1024,8 +1024,7 @@ TAO_InterfaceDef_i::base_interfaces_recursive (
 }
 
 void
-TAO_InterfaceDef_i::inherited_attributes (
-    std::deque<ACE_Configuration_Section_Key> &key_queue)
+TAO_InterfaceDef_i::inherited_attributes (std::deque<ACE_Configuration_Section_Key> &key_queue)
 {
   std::deque<CORBA::DefinitionKind> kind_queue;
   std::deque<ACE_TString> path_queue;
@@ -1075,8 +1074,7 @@ TAO_InterfaceDef_i::inherited_attributes (
 }
 
 void
-TAO_InterfaceDef_i::inherited_operations (
-    std::deque<ACE_Configuration_Section_Key> &key_queue)
+TAO_InterfaceDef_i::inherited_operations (std::deque<ACE_Configuration_Section_Key> &key_queue)
 {
   std::deque<CORBA::DefinitionKind> kind_queue;
   std::deque<ACE_TString> path_queue;

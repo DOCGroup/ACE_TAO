@@ -22,9 +22,7 @@ Messenger_i::~Messenger_i ()
 {
 }
 
-void Messenger_i::send_message (char const * user_name,
-                                char const *subject,
-                                char const *message)
+void Messenger_i::send_message (char const * user_name, char const *subject, char const *message)
 {
   std::cout << "Message from: " << user_name << std::endl;
   std::cout << "Subject:      " << subject << std::endl;

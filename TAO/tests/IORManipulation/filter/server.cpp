@@ -5,8 +5,7 @@
 class Filter_Localhost: public TAO_IORManip_IIOP_Filter
 {
 public:
-  CORBA::Boolean profile_info_matches (
-    TAO_IORManip_IIOP_Filter::Profile_Info const &pinfo) override;
+  CORBA::Boolean profile_info_matches (TAO_IORManip_IIOP_Filter::Profile_Info const &pinfo) override;
 };
 
 CORBA::Boolean

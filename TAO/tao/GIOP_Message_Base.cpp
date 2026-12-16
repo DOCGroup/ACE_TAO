@@ -1665,8 +1665,7 @@ TAO_GIOP_Message_Base::header_length () const
 }
 
 size_t
-TAO_GIOP_Message_Base::fragment_header_length (
-  TAO_GIOP_Message_Version const & giop_version) const
+TAO_GIOP_Message_Base::fragment_header_length (TAO_GIOP_Message_Version const & giop_version) const
 {
   // Get the parser we need to use
   TAO_GIOP_Message_Generator_Parser *generator_parser =

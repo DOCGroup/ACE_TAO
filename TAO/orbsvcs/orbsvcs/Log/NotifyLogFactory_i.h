@@ -113,8 +113,7 @@ public:
   /// CosNotification::QoSAdmin.
   CosNotification::QoSProperties* get_qos () override;
   void set_qos (CosNotification::QoSProperties const &) override;
-  void validate_qos (CosNotification::QoSProperties const &,
-                     CosNotification::NamedPropertyRangeSeq_out) override;
+  void validate_qos (CosNotification::QoSProperties const &, CosNotification::NamedPropertyRangeSeq_out) override;
 
   /// CosNotifyFilter::FilterAdmin.
   CosNotifyFilter::FilterID add_filter (CosNotifyFilter::Filter_ptr) override;

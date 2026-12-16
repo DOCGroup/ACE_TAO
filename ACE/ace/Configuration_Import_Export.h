@@ -101,9 +101,7 @@ public:
   int export_config (ACE_TCHAR const * filename) override;
 
 private:
-  int export_section (ACE_Configuration_Section_Key const & section,
-                      ACE_TString const & path,
-                      FILE* out);
+  int export_section (ACE_Configuration_Section_Key const & section, ACE_TString const & path, FILE* out);
 
   int process_previous_line_format (ACE_TCHAR* buffer,
                                     ACE_Configuration_Section_Key& section);
@@ -172,9 +170,7 @@ private:
    * to the file specified.  Called by export_config() when exporting
    * the entire configuration object.
    */
-  int export_section (ACE_Configuration_Section_Key const & section,
-                      ACE_TString const & path,
-                      FILE* out);
+  int export_section (ACE_Configuration_Section_Key const & section, ACE_TString const & path, FILE* out);
 
   /**
    * Method to squish leading and trailing whitespaces in a string.

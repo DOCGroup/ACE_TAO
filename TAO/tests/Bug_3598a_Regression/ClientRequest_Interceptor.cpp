@@ -25,8 +25,7 @@
   }
 
   void
-  ClientRequest_Interceptor::send_poll (
-    PortableInterceptor::ClientRequestInfo_ptr ri)
+  ClientRequest_Interceptor::send_poll (PortableInterceptor::ClientRequestInfo_ptr ri)
   {
     // Print debug
     CORBA::String_var op =

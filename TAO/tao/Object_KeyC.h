@@ -84,11 +84,7 @@ namespace TAO
   public:
     ObjectKey ();
     ObjectKey (CORBA::ULong max);
-    ObjectKey (
-        CORBA::ULong max,
-        CORBA::ULong length,
-        CORBA::Octet* buffer,
-        CORBA::Boolean release = false);
+    ObjectKey (CORBA::ULong max, CORBA::ULong length, CORBA::Octet* buffer, CORBA::Boolean release = false);
     ObjectKey (const ObjectKey &) = default;
     ObjectKey (ObjectKey &&) = default;
     ObjectKey& operator= (const ObjectKey &) = default;

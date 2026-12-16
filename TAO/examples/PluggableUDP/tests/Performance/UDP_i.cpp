@@ -32,8 +32,7 @@ UDP_i::setResponseHandler (UDP_ptr udpHandler)
 }
 
 void
-UDP_i::invoke (char const *client_name,
-               CORBA::Long request_id)
+UDP_i::invoke (char const *client_name, CORBA::Long request_id)
 {
   try
     {

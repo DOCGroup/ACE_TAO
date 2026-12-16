@@ -28,8 +28,7 @@ namespace TAO
   public:
     Test_CompressorFactory ();
 
-    ::Compression::Compressor_ptr get_compressor (
-      ::Compression::CompressionLevel compression_level) override;
+    ::Compression::Compressor_ptr get_compressor (::Compression::CompressionLevel compression_level) override;
 
   private:
     ::Compression::Compressor_var compressor_;

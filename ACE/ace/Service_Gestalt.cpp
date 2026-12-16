@@ -285,8 +285,7 @@ ACE_Service_Gestalt::load_static_svcs ()
 
 /// Find a static service descriptor by name
 int
-ACE_Service_Gestalt::find_static_svc_descriptor (ACE_TCHAR const * name,
-                                                 ACE_Static_Svc_Descriptor **ssd) const
+ACE_Service_Gestalt::find_static_svc_descriptor (ACE_TCHAR const * name, ACE_Static_Svc_Descriptor **ssd) const
 {
   ACE_TRACE ("ACE_Service_Gestalt::find_static_svc_descriptor");
 

@@ -118,8 +118,7 @@ static int dont_cleanup_added_ip = 0;
 // The function returns index of an interface by its name
 //
 int
-get_if_index (char const *const interface,
-              int &if_index)
+get_if_index (char const *const interface, int &if_index)
 {
   if_index = -1;
 
@@ -277,8 +276,7 @@ private:
                             bool action);
 
   // Fills data part of Netlink_Request
-  int fill_inet_prefix (Inet_Prefix &inet_prefix,
-                        char const *const ip_slash_netmask);
+  int fill_inet_prefix (Inet_Prefix &inet_prefix, char const *const ip_slash_netmask);
 
   /**
    * Fills routing request (operations with ip-addresses are
@@ -622,9 +620,7 @@ Secondary_Ipaddr_Handler::socket ()
 }
 
 int
-Secondary_Ipaddr_Handler::fill_inet_prefix (
-                                            Inet_Prefix &inet_prefix,
-                                            char const *const ip_slash_netmask)
+Secondary_Ipaddr_Handler::fill_inet_prefix (Inet_Prefix &inet_prefix, char const *const ip_slash_netmask)
 {
   ACE_OS::memset (std::addressof (inet_prefix), 0, sizeof inet_prefix);
   char* slash =  const_cast <char *> (ACE_OS::strchr (ip_slash_netmask,  '/'));
@@ -803,8 +799,7 @@ Secondary_Ipaddr_Handler::init_netlink_request (
   return 0;
 }
 
-static int run_test (char*const ip_slash_netmask,
-                     char const *const if_name)
+static int run_test (char*const ip_slash_netmask, char const *const if_name)
 {
   Secondary_Ipaddr_Handler sec_ip_handler;
 

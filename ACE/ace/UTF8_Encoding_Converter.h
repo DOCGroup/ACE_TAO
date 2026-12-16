@@ -50,8 +50,7 @@ public:
   /// This factory helper method determines if the source stream is UTF-8
   /// encoded.  If it is, allocate an ACE_UTF8_Encoding_Converter and
   /// return it.  The caller then owns the allocated object.
-  static ACE_UTF8_Encoding_Converter *encoded (ACE_Byte const *source,
-                                               size_t source_size);
+  static ACE_UTF8_Encoding_Converter *encoded (ACE_Byte const *source, size_t source_size);
 
 private:
   ACE_Encoding_Converter* native_;

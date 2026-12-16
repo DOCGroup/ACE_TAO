@@ -376,8 +376,7 @@ TAO_DynSequence_i::get_elements_as_dyn_any ()
 }
 
 void
-TAO_DynSequence_i::set_elements_as_dyn_any (
-  DynamicAny::DynAnySeq const &values)
+TAO_DynSequence_i::set_elements_as_dyn_any (DynamicAny::DynAnySeq const &values)
 {
   if (this->destroyed_)
     {

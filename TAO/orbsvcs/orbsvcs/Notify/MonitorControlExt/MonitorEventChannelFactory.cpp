@@ -49,8 +49,7 @@ private:
 
 // TAO_MonitorEventChannelFactory Methods
 
-TAO_MonitorEventChannelFactory::TAO_MonitorEventChannelFactory (
-  char const *name)
+TAO_MonitorEventChannelFactory::TAO_MonitorEventChannelFactory (char const *name)
   : name_ (name)
 {
   if (name != 0)
@@ -404,9 +403,7 @@ TAO_MonitorEventChannelFactory::get_ecs (
 
 // Unbinder Helper
 
-TAO_MonitorEventChannelFactory::Unbinder::Unbinder (
-  TAO_MonitorEventChannelFactory::Map& map,
-  ACE_CString const &name)
+TAO_MonitorEventChannelFactory::Unbinder::Unbinder (TAO_MonitorEventChannelFactory::Map& map, ACE_CString const &name)
   : map_ (map),
      name_ (name),
      released_ (false)

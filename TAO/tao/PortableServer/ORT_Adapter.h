@@ -80,9 +80,7 @@ namespace TAO
      * PortableInterceptor::ObjectReferenceFactory ValueType.
      */
     /// @{
-    virtual CORBA::Object_ptr make_object (
-      char const *repository_id,
-      PortableInterceptor::ObjectId const & id) = 0;
+    virtual CORBA::Object_ptr make_object (char const *repository_id, PortableInterceptor::ObjectId const & id) = 0;
     /// @}
   };
 

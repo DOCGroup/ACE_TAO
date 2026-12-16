@@ -13,8 +13,7 @@ struct RefHelper
   using T_ptr = typename T::_ptr_type;
   using T_var = typename T::_var_type;
 
-  static T_ptr string_to_ref (CORBA::ORB_ptr orb,
-                              ACE_TCHAR const *ior)
+  static T_ptr string_to_ref (CORBA::ORB_ptr orb, ACE_TCHAR const *ior)
   {
     CORBA::Object_var obj = orb->string_to_object (ior);
 
@@ -37,8 +36,7 @@ struct RefHelper
     return t_obj._retn ();
   }
 
-  static T_ptr resolve_initial_ref (CORBA::ORB_ptr orb,
-                                    char const *name)
+  static T_ptr resolve_initial_ref (CORBA::ORB_ptr orb, char const *name)
   {
     CORBA::Object_var obj = orb->resolve_initial_references (name);
 
@@ -66,17 +64,14 @@ struct RefHelper
 
 struct CSD_PT_TestInf_Export AppHelper
 {
-  static void ref_to_file (CORBA::ORB_ptr orb,
-                           CORBA::Object_ptr obj,
-                           ACE_TCHAR const *filename);
+  static void ref_to_file (CORBA::ORB_ptr orb, CORBA::Object_ptr obj, ACE_TCHAR const *filename);
 
   static PortableServer::POA_ptr create_poa (char const *name,
     PortableServer::POA_ptr root_poa,
     PortableServer::POAManager_ptr mgr,
     CORBA::PolicyList &policies);
 
-  static CORBA::Object_ptr activate_servant (PortableServer::POA_ptr poa,
-                                             PortableServer::Servant servant);
+  static CORBA::Object_ptr activate_servant (PortableServer::POA_ptr poa, PortableServer::Servant servant);
 
   // This helper method is used because there is a chance that the
   // initial CORBA request made to the target ORB will fail during

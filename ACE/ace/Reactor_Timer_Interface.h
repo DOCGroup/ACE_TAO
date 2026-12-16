@@ -48,8 +48,7 @@ public:
                                     ACE_Time_Value const &interval) = 0;
 
   template<class Rep, class Period>
-  int reset_timer_interval (long timer_id,
-                            std::chrono::duration<Rep, Period> const & interval)
+  int reset_timer_interval (long timer_id, std::chrono::duration<Rep, Period> const & interval)
   {
     ACE_Time_Value const tv_interval (interval);
     return this->reset_timer_interval (timer_id, tv_interval);

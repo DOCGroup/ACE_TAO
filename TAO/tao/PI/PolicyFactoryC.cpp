@@ -47,15 +47,13 @@ namespace TAO
 // Traits specializations for PortableInterceptor::PolicyFactory.
 
 PortableInterceptor::PolicyFactory_ptr
-TAO::Objref_Traits<PortableInterceptor::PolicyFactory>::duplicate (
-    PortableInterceptor::PolicyFactory_ptr p)
+TAO::Objref_Traits<PortableInterceptor::PolicyFactory>::duplicate (PortableInterceptor::PolicyFactory_ptr p)
 {
   return PortableInterceptor::PolicyFactory::_duplicate (p);
 }
 
 void
-TAO::Objref_Traits<PortableInterceptor::PolicyFactory>::release (
-    PortableInterceptor::PolicyFactory_ptr p)
+TAO::Objref_Traits<PortableInterceptor::PolicyFactory>::release (PortableInterceptor::PolicyFactory_ptr p)
 {
   ::CORBA::release (p);
 }
@@ -81,8 +79,7 @@ PortableInterceptor::PolicyFactory::~PolicyFactory ()
 {}
 
 PortableInterceptor::PolicyFactory_ptr
-PortableInterceptor::PolicyFactory::_narrow (
-    ::CORBA::Object_ptr _tao_objref)
+PortableInterceptor::PolicyFactory::_narrow (::CORBA::Object_ptr _tao_objref)
 {
   return PolicyFactory::_duplicate (
       dynamic_cast<PolicyFactory_ptr> (_tao_objref)
@@ -90,8 +87,7 @@ PortableInterceptor::PolicyFactory::_narrow (
 }
 
 PortableInterceptor::PolicyFactory_ptr
-PortableInterceptor::PolicyFactory::_unchecked_narrow (
-    ::CORBA::Object_ptr _tao_objref)
+PortableInterceptor::PolicyFactory::_unchecked_narrow (::CORBA::Object_ptr _tao_objref)
 {
   return PolicyFactory::_duplicate (
       dynamic_cast<PolicyFactory_ptr> (_tao_objref)

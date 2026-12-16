@@ -28,8 +28,7 @@ Notify_Structured_Push_Consumer::set_delay_parameters (unsigned int delay_count,
 }
 
 void
-Notify_Structured_Push_Consumer::_connect (
-  CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin)
+Notify_Structured_Push_Consumer::_connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin)
 {
 #ifdef TEST_QOS_MAX_EVENTS_PER_CONSUMER
   CosNotification::QoSProperties properties (8);
@@ -76,8 +75,7 @@ Notify_Structured_Push_Consumer::_connect (
 }
 
 void
-Notify_Structured_Push_Consumer::push_structured_event (
-  CosNotification::StructuredEvent const &)
+Notify_Structured_Push_Consumer::push_structured_event (CosNotification::StructuredEvent const &)
 {
   ACE_DEBUG ((LM_DEBUG, "-"));
   static ACE_Time_Value const sl (0, 2000);

@@ -217,8 +217,7 @@ public:
    * @retval   1 there are no more subsections in the section.
    * @retval  -1 for error; ACE_OS::last_error() retrieves error code.
    */
-  virtual int enumerate_sections (ACE_Configuration_Section_Key const & key,
-                                  int index, ACE_TString& name) = 0;
+  virtual int enumerate_sections (ACE_Configuration_Section_Key const & key, int index, ACE_TString& name) = 0;
 
   /// Sets a string-typed value.
   /**
@@ -244,9 +243,7 @@ public:
    * @retval   0 for success.
    * @retval  -1 for error; ACE_OS::last_error() retrieves error code.
    */
-  virtual int set_integer_value (ACE_Configuration_Section_Key const & key,
-                                 ACE_TCHAR const * name,
-                                 u_int value) = 0;
+  virtual int set_integer_value (ACE_Configuration_Section_Key const & key, ACE_TCHAR const * name, u_int value) = 0;
 
   /// Sets a binary-typed value.
   /**
@@ -288,9 +285,7 @@ public:
    * @retval   0 for success.
    * @retval  -1 for error; ACE_OS::last_error() retrieves error code.
    */
-  virtual int get_integer_value (ACE_Configuration_Section_Key const & key,
-                                 ACE_TCHAR const * name,
-                                 u_int& value) = 0;
+  virtual int get_integer_value (ACE_Configuration_Section_Key const & key, ACE_TCHAR const * name, u_int& value) = 0;
 
   /// Gets a binary-typed value.
   /**
@@ -321,9 +316,7 @@ public:
    * @retval   0 for success.
    * @retval  -1 for error; ACE_OS::last_error() retrieves error code.
    */
-  virtual int find_value(ACE_Configuration_Section_Key const & key,
-                         ACE_TCHAR const * name,
-                         VALUETYPE& type) = 0;
+  virtual int find_value(ACE_Configuration_Section_Key const & key, ACE_TCHAR const * name, VALUETYPE& type) = 0;
 
   /// Removes a named value.
   /**
@@ -333,8 +326,7 @@ public:
    * @retval   0 for success.
    * @retval  -1 for error; ACE_OS::last_error() retrieves error code.
    */
-  virtual int remove_value (ACE_Configuration_Section_Key const & key,
-                            ACE_TCHAR const * name) = 0;
+  virtual int remove_value (ACE_Configuration_Section_Key const & key, ACE_TCHAR const * name) = 0;
 
   /**
    * Expands @a path_in to @a key_out from @a key.  If create is true,
@@ -452,52 +444,39 @@ public:
                             bool create,
                             ACE_Configuration_Section_Key& result);
 
-  virtual int remove_section (ACE_Configuration_Section_Key const & key,
-                              ACE_TCHAR const * sub_section,
-                              bool recursive);
+  virtual int remove_section (ACE_Configuration_Section_Key const & key, ACE_TCHAR const * sub_section, bool recursive);
 
   virtual int enumerate_values (ACE_Configuration_Section_Key const & key,
                                 int index,
                                 ACE_TString& name,
                                 VALUETYPE& type);
 
-  virtual int enumerate_sections (ACE_Configuration_Section_Key const & key,
-                                  int index,
-                                  ACE_TString& name);
+  virtual int enumerate_sections (ACE_Configuration_Section_Key const & key, int index, ACE_TString& name);
 
   virtual int set_string_value (ACE_Configuration_Section_Key const & key,
                                 ACE_TCHAR const * name,
                                 ACE_TString const & value);
 
-  virtual int set_integer_value (ACE_Configuration_Section_Key const & key,
-                                 ACE_TCHAR const * name,
-                                 u_int value);
+  virtual int set_integer_value (ACE_Configuration_Section_Key const & key, ACE_TCHAR const * name, u_int value);
 
   virtual int set_binary_value (ACE_Configuration_Section_Key const & key,
                                 ACE_TCHAR const * name,
                                 void const * data,
                                 size_t length);
 
-  virtual int get_string_value (ACE_Configuration_Section_Key const & key,
-                                ACE_TCHAR const * name,
-                                ACE_TString& value);
+  virtual int get_string_value (ACE_Configuration_Section_Key const & key, ACE_TCHAR const * name, ACE_TString& value);
 
-  virtual int get_integer_value (ACE_Configuration_Section_Key const & key,
-                                 ACE_TCHAR const * name,
-                                 u_int& value);
+  virtual int get_integer_value (ACE_Configuration_Section_Key const & key, ACE_TCHAR const * name, u_int& value);
 
   virtual int get_binary_value (ACE_Configuration_Section_Key const & key,
                                 ACE_TCHAR const * name,
                                 void*& data,
                                 size_t& length);
 
-  virtual int find_value(ACE_Configuration_Section_Key const & key,
-                         ACE_TCHAR const * name,
-                         VALUETYPE& type);
+  virtual int find_value(ACE_Configuration_Section_Key const & key, ACE_TCHAR const * name, VALUETYPE& type);
 
   /// Removes the the value @a name from @a key.  returns non zero on error
-  virtual int remove_value (ACE_Configuration_Section_Key const & key,
-                            ACE_TCHAR const * name);
+  virtual int remove_value (ACE_Configuration_Section_Key const & key, ACE_TCHAR const * name);
 
   /**
    * This method traverses @c path through @c hKey.  It is useful when
@@ -775,43 +754,32 @@ public:
                                 ACE_TString& name,
                                 VALUETYPE& type) override;
 
-  int enumerate_sections (ACE_Configuration_Section_Key const & key,
-                                  int index,
-                                  ACE_TString& name) override;
+  int enumerate_sections (ACE_Configuration_Section_Key const & key, int index, ACE_TString& name) override;
 
   int set_string_value (ACE_Configuration_Section_Key const & key,
                                 ACE_TCHAR const * name,
                                 ACE_TString const & value) override;
 
-  int set_integer_value (ACE_Configuration_Section_Key const & key,
-                                 ACE_TCHAR const * name,
-                                 u_int value) override;
+  int set_integer_value (ACE_Configuration_Section_Key const & key, ACE_TCHAR const * name, u_int value) override;
 
   int set_binary_value (ACE_Configuration_Section_Key const & key,
                                 ACE_TCHAR const * name,
                                 void const * data,
                                 size_t length) override;
 
-  int get_string_value (ACE_Configuration_Section_Key const & key,
-                                ACE_TCHAR const * name,
-                                ACE_TString& value) override;
+  int get_string_value (ACE_Configuration_Section_Key const & key, ACE_TCHAR const * name, ACE_TString& value) override;
 
-  int get_integer_value (ACE_Configuration_Section_Key const & key,
-                                 ACE_TCHAR const * name,
-                                 u_int& value) override;
+  int get_integer_value (ACE_Configuration_Section_Key const & key, ACE_TCHAR const * name, u_int& value) override;
 
   int get_binary_value (ACE_Configuration_Section_Key const & key,
                                 ACE_TCHAR const * name,
                                 void* &data,
                                 size_t &length) override;
 
-  int find_value(ACE_Configuration_Section_Key const & key,
-                         ACE_TCHAR const * name,
-                         VALUETYPE& type) override;
+  int find_value(ACE_Configuration_Section_Key const & key, ACE_TCHAR const * name, VALUETYPE& type) override;
 
   /// Removes the the value @a name from @a key.  returns non zero on error
-  int remove_value (ACE_Configuration_Section_Key const & key,
-                            ACE_TCHAR const * name) override;
+  int remove_value (ACE_Configuration_Section_Key const & key, ACE_TCHAR const * name) override;
 
 private:
   /// @a sub_section may not contain path separators
@@ -836,8 +804,7 @@ private:
 
   int load_key (ACE_Configuration_Section_Key const & key, ACE_TString& name);
 
-  int new_section (ACE_TString const & section,
-                   ACE_Configuration_Section_Key& result);
+  int new_section (ACE_TString const & section, ACE_Configuration_Section_Key& result);
 
   ACE_Configuration_Heap (ACE_Configuration_Heap const & rhs);
   ACE_Configuration_Heap& operator= (ACE_Configuration_Heap const & rhs);

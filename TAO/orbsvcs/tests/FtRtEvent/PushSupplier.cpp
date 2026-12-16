@@ -90,8 +90,7 @@ void PushSupplier_impl::disconnect_push_supplier ()
   poa->deactivate_object (oid.in ());
 }
 
-int PushSupplier_impl::handle_timeout (ACE_Time_Value const &current_time,
-                                   void const *act)
+int PushSupplier_impl::handle_timeout (ACE_Time_Value const &current_time, void const *act)
 {
   ACE_UNUSED_ARG (act);
   ACE_UNUSED_ARG (current_time);

@@ -25,8 +25,7 @@ class TestSupplier : public POA_CosNotifyComm::StructuredPushSupplier
   {
   }
 
-  void subscription_change (CosNotification::EventTypeSeq const&,
-                            CosNotification::EventTypeSeq const&) override
+  void subscription_change (CosNotification::EventTypeSeq const&, CosNotification::EventTypeSeq const&) override
   {
   }
 };

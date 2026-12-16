@@ -17,10 +17,7 @@ extern "C"
   int ICP_offline (unsigned long id);
 
   /// Gets an attribute.
-  int ICP_get (unsigned long id,
-               char const *attr,
-               void *value,
-               size_t len);
+  int ICP_get (unsigned long id, char const *attr, void *value, size_t len);
   /// Set attribute.
   int ICP_set (unsigned long id,
                char const *attr,

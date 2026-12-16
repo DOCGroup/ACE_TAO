@@ -127,8 +127,7 @@ void CORBA::WrongTransaction::_tao_encode (
   throw ::CORBA::MARSHAL ();
 }
 
-void CORBA::WrongTransaction::_tao_decode (
-    TAO_InputCDR &cdr)
+void CORBA::WrongTransaction::_tao_decode (TAO_InputCDR &cdr)
 {
   if (cdr >> *this)
     {

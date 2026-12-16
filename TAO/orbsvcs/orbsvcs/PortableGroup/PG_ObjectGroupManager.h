@@ -100,8 +100,7 @@ public:
    * TAO-specific extension.
    * Return the ObjectGroup reference for the given ObjectGroupId.
    */
-  PortableGroup::ObjectGroup_ptr get_object_group_ref_from_id (
-    PortableGroup::ObjectGroupId group_id) override;
+  PortableGroup::ObjectGroup_ptr get_object_group_ref_from_id (PortableGroup::ObjectGroupId group_id) override;
 
   /// @}
 
@@ -239,9 +238,7 @@ private:
   TAO_PG_MemberInfo_Set get_members (bool is_alive);
 
   /// Ping the remote to verify the connections.
-  bool ping (CORBA::ORB_ptr orb,
-             CORBA::Object_var& obj,
-             TimeBase::TimeT const & tt);
+  bool ping (CORBA::ORB_ptr orb, CORBA::Object_var& obj, TimeBase::TimeT const & tt);
 
   /// Reference to the POA that created the object group references.
   PortableServer::POA_var poa_;

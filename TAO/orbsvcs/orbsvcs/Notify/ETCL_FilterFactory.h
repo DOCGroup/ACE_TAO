@@ -52,8 +52,7 @@ public:
 
   ///= CosNotifyFilter::FilterFactory methods
 
-  CosNotifyFilter::Filter_ptr create_filter (
-      char const *constraint_grammar) override;
+  CosNotifyFilter::Filter_ptr create_filter (char const *constraint_grammar) override;
 
   CosNotifyFilter::MappingFilter_ptr create_mapping_filter (
       char const *constraint_grammar,

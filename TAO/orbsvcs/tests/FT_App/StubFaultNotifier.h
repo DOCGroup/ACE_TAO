@@ -74,11 +74,9 @@ public:
   void push_structured_fault (
       const CosNotification::StructuredEvent & event) override;
 
-  void push_sequence_fault (
-    CosNotification::EventBatch const &events) override;
+  void push_sequence_fault (CosNotification::EventBatch const &events) override;
 
-  ::CosNotifyFilter::Filter_ptr create_subscription_filter (
-    char const *constraint_grammar) override;
+  ::CosNotifyFilter::Filter_ptr create_subscription_filter (char const *constraint_grammar) override;
 
   FT::FaultNotifier::ConsumerId connect_structured_fault_consumer (
     CosNotifyComm::StructuredPushConsumer_ptr push_consumer,

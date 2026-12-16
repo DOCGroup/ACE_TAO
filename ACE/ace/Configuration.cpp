@@ -918,8 +918,7 @@ ACE_Configuration_Win32Registry::find_value (ACE_Configuration_Section_Key const
 }
 
 int
-ACE_Configuration_Win32Registry::remove_value (ACE_Configuration_Section_Key const & key,
-                                               ACE_TCHAR const * name)
+ACE_Configuration_Win32Registry::remove_value (ACE_Configuration_Section_Key const & key, ACE_TCHAR const * name)
 {
   ACE_TCHAR const *t_name = temp_name (name);
   if (validate_value_name (t_name))
@@ -940,8 +939,7 @@ ACE_Configuration_Win32Registry::remove_value (ACE_Configuration_Section_Key con
 }
 
 int
-ACE_Configuration_Win32Registry::load_key (ACE_Configuration_Section_Key const & key,
-                                           HKEY& hKey)
+ACE_Configuration_Win32Registry::load_key (ACE_Configuration_Section_Key const & key, HKEY& hKey)
 {
   ACE_Section_Key_Win32* pKey = dynamic_cast<ACE_Section_Key_Win32*> (get_internal_key (key));
   if (!pKey)
@@ -952,10 +950,7 @@ ACE_Configuration_Win32Registry::load_key (ACE_Configuration_Section_Key const &
 }
 
 HKEY
-ACE_Configuration_Win32Registry::resolve_key (HKEY hKey,
-                                              ACE_TCHAR const * path,
-                                              bool create,
-                                              u_long security_access)
+ACE_Configuration_Win32Registry::resolve_key (HKEY hKey, ACE_TCHAR const * path, bool create, u_long security_access)
 {
   HKEY result = 0;
   // Make a copy of hKey
@@ -1204,9 +1199,7 @@ ACE_Configuration_Heap::open (size_t default_map_size)
 }
 
 int
-ACE_Configuration_Heap::open (ACE_TCHAR const * file_name,
-                              void* base_address,
-                              size_t default_map_size)
+ACE_Configuration_Heap::open (ACE_TCHAR const * file_name, void* base_address, size_t default_map_size)
 {
   if (this->allocator_)
     {
@@ -1287,8 +1280,7 @@ ACE_Configuration_Heap::create_index_helper (void *buffer)
 }
 
 int
-ACE_Configuration_Heap::load_key (ACE_Configuration_Section_Key const & key,
-                                  ACE_TString& name)
+ACE_Configuration_Heap::load_key (ACE_Configuration_Section_Key const & key, ACE_TString& name)
 {
   ACE_ASSERT (this->allocator_);
   ACE_Configuration_Section_Key_Heap* pKey =
@@ -1351,8 +1343,7 @@ ACE_Configuration_Heap::add_section (ACE_Configuration_Section_Key const & base,
 }
 
 int
-ACE_Configuration_Heap::new_section (ACE_TString const & section,
-                                     ACE_Configuration_Section_Key& result)
+ACE_Configuration_Heap::new_section (ACE_TString const & section, ACE_Configuration_Section_Key& result)
 {
   ACE_ASSERT (this->allocator_);
   // Create a new section and add it to the global list
@@ -1672,9 +1663,7 @@ ACE_Configuration_Heap::enumerate_values (ACE_Configuration_Section_Key const & 
 }
 
 int
-ACE_Configuration_Heap::enumerate_sections (ACE_Configuration_Section_Key const & key,
-                                            int index,
-                                            ACE_TString& name)
+ACE_Configuration_Heap::enumerate_sections (ACE_Configuration_Section_Key const & key, int index, ACE_TString& name)
 {
   ACE_ASSERT (this->allocator_);
   // cast to a heap section key
@@ -2043,8 +2032,7 @@ ACE_Configuration_Heap::find_value (ACE_Configuration_Section_Key const & key,
 }
 
 int
-ACE_Configuration_Heap::remove_value (ACE_Configuration_Section_Key const & key,
-                                      ACE_TCHAR const * name)
+ACE_Configuration_Heap::remove_value (ACE_Configuration_Section_Key const & key, ACE_TCHAR const * name)
 {
   ACE_ASSERT (this->allocator_);
   ACE_TCHAR const *t_name = name ? name : std::addressof (this->NULL_String_);

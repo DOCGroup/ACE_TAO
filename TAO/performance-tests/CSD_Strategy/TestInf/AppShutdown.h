@@ -11,8 +11,7 @@ class CSD_PT_TestInf_Export AppShutdown
     AppShutdown();
     virtual ~AppShutdown ();
 
-    void init (CORBA::ORB_ptr orb,
-               unsigned num_clients);
+    void init (CORBA::ORB_ptr orb, unsigned num_clients);
 
     void wait ();
 

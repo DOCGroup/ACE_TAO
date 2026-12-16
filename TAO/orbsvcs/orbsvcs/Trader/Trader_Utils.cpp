@@ -425,9 +425,7 @@ TAO_Dynamic_Property::~TAO_Dynamic_Property () = default;
 
 CosTradingDynamic::DynamicProp*
 TAO_Dynamic_Property::
-construct_dynamic_prop (char const *name,
-                        CORBA::TypeCode_ptr returned_type,
-                        CORBA::Any const& extra_info)
+construct_dynamic_prop (char const *name, CORBA::TypeCode_ptr returned_type, CORBA::Any const& extra_info)
 {
   ACE_UNUSED_ARG (name);
 

@@ -306,9 +306,7 @@ ECC_Consumer::connect (
 }
 
 void
-ECC_Consumer::connect (
-    RtecEventChannelAdmin::ConsumerQOS const &qos,
-    int shutdown_event_type)
+ECC_Consumer::connect (RtecEventChannelAdmin::ConsumerQOS const &qos, int shutdown_event_type)
 {
   ACE_hrtime_t start = ACE_OS::gethrtime ();
   this->EC_Consumer::connect (qos,
@@ -342,9 +340,7 @@ ECC_Supplier::connect (
 }
 
 void
-ECC_Supplier::connect (
-    RtecEventChannelAdmin::SupplierQOS const &qos,
-    int shutdown_event_type)
+ECC_Supplier::connect (RtecEventChannelAdmin::SupplierQOS const &qos, int shutdown_event_type)
 {
   ACE_hrtime_t start = ACE_OS::gethrtime ();
   this->EC_Supplier::connect (qos,

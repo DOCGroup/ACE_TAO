@@ -981,8 +981,7 @@ TAO_AV_UDP_Object::send_frame (iovec const *iov,
 }
 
 int
-TAO_AV_UDP_Object::send_frame (char const *buf,
-                               size_t len)
+TAO_AV_UDP_Object::send_frame (char const *buf, size_t len)
 {
   int const result = this->transport_->send (buf, len, 0);
   if (result < 0)

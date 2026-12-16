@@ -15,9 +15,7 @@ Server_Peer::Server_Peer (unsigned int seed,
 }
 
 void
-Server_Peer::callme (Test::Peer_ptr callback,
-                     CORBA::ULong max_depth,
-                     Test::Payload const &)
+Server_Peer::callme (Test::Peer_ptr callback, CORBA::ULong max_depth, Test::Payload const &)
 {
   int r = ACE_OS::rand_r(&this->seed_) % 50;
 

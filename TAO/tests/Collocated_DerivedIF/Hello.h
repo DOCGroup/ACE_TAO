@@ -11,8 +11,7 @@
   {
   public:
     /// Constructor
-    HelloAgain (CORBA::ORB_ptr orb,
-           ACE_thread_t thr_id);
+    HelloAgain (CORBA::ORB_ptr orb, ACE_thread_t thr_id);
 
     // = The skeleton methods
     char *get_string_again () override;

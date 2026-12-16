@@ -64,8 +64,7 @@ ExitHandler::handle_exit (ACE_Process *proc)
 }
 
 int
-ExitHandler::handle_timeout (ACE_Time_Value const &,
-                             void const *)
+ExitHandler::handle_timeout (ACE_Time_Value const &, void const *)
 {
   static int tick_tock = 0;
 

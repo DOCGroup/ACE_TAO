@@ -8,8 +8,7 @@ TAO_EC_Type_Filter::TAO_EC_Type_Filter (RtecEventComm::EventHeader const &header
 }
 
 int
-TAO_EC_Type_Filter::filter (RtecEventComm::EventSet const &event,
-                            TAO_EC_QOS_Info& qos_info)
+TAO_EC_Type_Filter::filter (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info)
 {
   if (event.length () != 1)
     return this->filter_set (event, qos_info);
@@ -38,8 +37,7 @@ TAO_EC_Type_Filter::filter_nocopy (RtecEventComm::EventSet& event,
 }
 
 void
-TAO_EC_Type_Filter::push (RtecEventComm::EventSet const &event,
-                          TAO_EC_QOS_Info& qos_info)
+TAO_EC_Type_Filter::push (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info)
 {
   if (this->parent () != nullptr)
     this->parent ()->push (event, qos_info);
@@ -65,8 +63,7 @@ TAO_EC_Type_Filter::max_event_size () const
 }
 
 int
-TAO_EC_Type_Filter::can_match (
-      RtecEventComm::EventHeader const &header) const
+TAO_EC_Type_Filter::can_match (RtecEventComm::EventHeader const &header) const
 {
   if (this->header_.source == 0)
     {
@@ -101,16 +98,13 @@ TAO_EC_Type_Filter::can_match (
 }
 
 int
-TAO_EC_Type_Filter::add_dependencies (
-      RtecEventComm::EventHeader const &header,
-      TAO_EC_QOS_Info const &)
+TAO_EC_Type_Filter::add_dependencies (RtecEventComm::EventHeader const &header, TAO_EC_QOS_Info const &)
 {
   return this->can_match (header);
 }
 
 int
-TAO_EC_Type_Filter::filter_set (RtecEventComm::EventSet const &event,
-                                TAO_EC_QOS_Info& qos_info)
+TAO_EC_Type_Filter::filter_set (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info)
 {
   CORBA::ULong maximum = event.length ();
   if (event.maximum () == 0)

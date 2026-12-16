@@ -452,9 +452,7 @@ WUCS4_UTF16::write_wchar_i (ACE_OutputCDR &cdr,
 }
 
 ACE_CDR::Boolean
-WUCS4_UTF16::write_wstring (ACE_OutputCDR & cdr,
-                            ACE_CDR::ULong len,
-                            ACE_CDR::WChar const *x)
+WUCS4_UTF16::write_wstring (ACE_OutputCDR & cdr, ACE_CDR::ULong len, ACE_CDR::WChar const *x)
 {
   if (static_cast<ACE_CDR::Short> (this->major_version(cdr)) == 1
       && static_cast<ACE_CDR::Short> (this->minor_version(cdr)) > 1)
@@ -494,9 +492,7 @@ WUCS4_UTF16::write_wstring (ACE_OutputCDR & cdr,
 }
 
 ACE_CDR::Boolean
-WUCS4_UTF16::write_wchar_array (ACE_OutputCDR & cdr,
-                                ACE_CDR::WChar const *x,
-                                ACE_CDR::ULong length)
+WUCS4_UTF16::write_wchar_array (ACE_OutputCDR & cdr, ACE_CDR::WChar const *x, ACE_CDR::ULong length)
 {
 #if 0
   // I do not believe this is correct, because this could yield an array

@@ -197,10 +197,7 @@ namespace {
       id.repo_id_str + ACE_TEXT (".xml");
   }
 
-  void write_listing_item (FILE* list,
-                           ACE_TString const& fname,
-                           ACE_CString const& name,
-                           ACE_TCHAR const *tag)
+  void write_listing_item (FILE* list, ACE_TString const& fname, ACE_CString const& name, ACE_TCHAR const *tag)
   {
     ACE_OS::fprintf (list, "\t<%s", ACE_TEXT_ALWAYS_CHAR (tag));
     ACE_OS::fprintf (list, " fname=\"%s\"", ACE_TEXT_ALWAYS_CHAR (fname.c_str ()));
@@ -965,8 +962,7 @@ Shared_Backing_Store::load_activator (ACE_CString const& activator_name,
 }
 
 void
-Shared_Backing_Store::notify_remote_access (char const *id,
-                                          ImplementationRepository::AAM_Status s)
+Shared_Backing_Store::notify_remote_access (char const *id, ImplementationRepository::AAM_Status s)
 {
   this->replicator_.send_access_state (id, s);
 }

@@ -369,10 +369,7 @@ Controller_impl::create_thermometer (CCS::AssetType anum, char const *loc)
 
 CCS::Thermostat_ptr
 Controller_impl::
-create_thermostat (
-    CCS::AssetType      anum,
-    char const *loc,
-    CCS::TempType       temp)
+create_thermostat (CCS::AssetType      anum, char const *loc, CCS::TempType       temp)
 {
   {
     ACE_GUARD (ACE_Mutex, ace_mon, m_assets_mutex);
@@ -443,9 +440,7 @@ Controller_impl::list ()
 
 void
 Controller_impl::
-change (
-    CCS::Controller::ThermostatSeq const& tlist,
-    CORBA::Short delta)
+change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta)
 {
     CCS::Controller::EChange ec;    // Just in case we need it
 

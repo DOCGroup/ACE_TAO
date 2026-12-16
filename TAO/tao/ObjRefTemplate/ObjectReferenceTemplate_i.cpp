@@ -69,9 +69,7 @@ namespace TAO
   }
 
   CORBA::Object_ptr
-  ObjectReferenceTemplate::make_object (
-    char const *,
-    PortableInterceptor::ObjectId const &)
+  ObjectReferenceTemplate::make_object (char const *, PortableInterceptor::ObjectId const &)
   {
     if (CORBA::is_nil (this->poa_.in ()))
       throw ::CORBA::BAD_INV_ORDER ();

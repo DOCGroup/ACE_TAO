@@ -51,8 +51,7 @@ public:
   MultiTypes_SequencePushConsumer (MultiTypes* client);
 
   // = SequencePushConsumer methods
-  void push_structured_events (
-        CosNotification::EventBatch const &notifications) override;
+  void push_structured_events (CosNotification::EventBatch const &notifications) override;
 
 protected:
   MultiTypes* client_;

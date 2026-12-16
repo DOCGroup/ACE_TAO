@@ -201,9 +201,7 @@ namespace TAO_Notify
   }
 
   void
-  XML_Loader::endElement (ACEXML_Char const *,
-    ACEXML_Char const *,
-    ACEXML_Char const *name)
+  XML_Loader::endElement (ACEXML_Char const *, ACEXML_Char const *, ACEXML_Char const *name)
   {
     ACE_UNUSED_ARG (name);
     if (this->live_)

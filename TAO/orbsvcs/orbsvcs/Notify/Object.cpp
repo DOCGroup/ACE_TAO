@@ -293,9 +293,7 @@ TAO_Notify_Object::get_qos ()
 }
 
 bool
-TAO_Notify_Object::find_qos_property_value (
-  char const *name,
-  CosNotification::PropertyValue & value) const
+TAO_Notify_Object::find_qos_property_value (char const *name, CosNotification::PropertyValue & value) const
 {
   // qos_properties_ is essentially a map and the find() method returns
   // zero on success.  We must convert this to a boolean value.

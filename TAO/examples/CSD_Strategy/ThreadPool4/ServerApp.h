@@ -19,9 +19,7 @@ class ServerApp
     void usage_statement();
 
     Foo_ptr
-    create_foo(
-      PortableServer::POA_ptr poa,
-      char const *servant_name);
+    create_foo(PortableServer::POA_ptr poa, char const *servant_name);
 
     Callback_ptr
     create_callback(

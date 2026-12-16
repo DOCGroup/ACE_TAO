@@ -77,8 +77,7 @@ public:
   virtual ~TAO_ECG_Reconnect_ConsumerEC_Control () override;
 
   /// Receive the timeout from the adapter
-  void handle_timeout (ACE_Time_Value const &tv,
-                       void const *arg);
+  void handle_timeout (ACE_Time_Value const &tv, void const *arg);
 
   // = Documented in TAO_EC_ConsumerControl
   virtual int activate () override;

@@ -53,8 +53,7 @@ public:
   RtecEventComm::EventType type () const;
 
   /// Callback from the Timeout_Generator
-  void push_to_proxy (RtecEventComm::EventSet const &event,
-                      TAO_EC_QOS_Info& qos_info);
+  void push_to_proxy (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info);
 
   // = The TAO_EC_Filter methods, please check the documentation in
   // TAO_EC_Filter.

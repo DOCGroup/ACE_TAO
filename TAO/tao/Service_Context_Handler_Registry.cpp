@@ -60,9 +60,7 @@ TAO_Service_Context_Registry::~TAO_Service_Context_Registry ()
 }
 
 int
-TAO_Service_Context_Registry::bind (
-  IOP::ServiceId id,
-  TAO_Service_Context_Handler *handler)
+TAO_Service_Context_Registry::bind (IOP::ServiceId id, TAO_Service_Context_Handler *handler)
 {
   value_type const value =
     std::make_pair (key_type (id), data_type (handler));

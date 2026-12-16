@@ -31,14 +31,12 @@ TAO249_ServerRequest_Interceptor::destroy ()
 }
 
 void
-TAO249_ServerRequest_Interceptor::receive_request_service_contexts (
-  PortableInterceptor::ServerRequestInfo_ptr)
+TAO249_ServerRequest_Interceptor::receive_request_service_contexts (PortableInterceptor::ServerRequestInfo_ptr)
 {
 }
 
 void
-TAO249_ServerRequest_Interceptor::receive_request (
-  PortableInterceptor::ServerRequestInfo_ptr ri)
+TAO249_ServerRequest_Interceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr ri)
 {
   CORBA::String_var op = ri->operation ();
 
@@ -85,20 +83,17 @@ TAO249_ServerRequest_Interceptor::receive_request (
 }
 
 void
-TAO249_ServerRequest_Interceptor::send_reply (
-  PortableInterceptor::ServerRequestInfo_ptr)
+TAO249_ServerRequest_Interceptor::send_reply (PortableInterceptor::ServerRequestInfo_ptr)
 {
 }
 
 void
-TAO249_ServerRequest_Interceptor::send_exception (
-  PortableInterceptor::ServerRequestInfo_ptr)
+TAO249_ServerRequest_Interceptor::send_exception (PortableInterceptor::ServerRequestInfo_ptr)
 {
 }
 
 void
-TAO249_ServerRequest_Interceptor::send_other (
-  PortableInterceptor::ServerRequestInfo_ptr)
+TAO249_ServerRequest_Interceptor::send_other (PortableInterceptor::ServerRequestInfo_ptr)
 {
 }
 

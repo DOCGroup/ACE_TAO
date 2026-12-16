@@ -56,8 +56,7 @@ public:
   // = interface methods
   CosNotifyChannelAdmin::ProxyType MyType () override;
 
-  void connect_structured_push_consumer (
-    CosNotifyComm::StructuredPushConsumer_ptr push_consumer) override;
+  void connect_structured_push_consumer (CosNotifyComm::StructuredPushConsumer_ptr push_consumer) override;
 
   void disconnect_structured_push_supplier () override;
 

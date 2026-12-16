@@ -134,8 +134,7 @@ Dispatcher_Task::svc ()
 }
 
 int
-Dispatcher_Task::enqueue (Dispatch_Command const *cmd,
-                          QoSDescriptor const &qos_info)
+Dispatcher_Task::enqueue (Dispatch_Command const *cmd, QoSDescriptor const &qos_info)
 {
   void* buf = this->allocator_->malloc (sizeof (Dispatch_Queue_Item));
 

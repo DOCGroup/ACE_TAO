@@ -15,8 +15,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_ETCL_Literal_Constraint::TAO_ETCL_Literal_Constraint (
-  TAO_ETCL_Literal_Constraint const &lit)
+TAO_ETCL_Literal_Constraint::TAO_ETCL_Literal_Constraint (TAO_ETCL_Literal_Constraint const &lit)
   : ETCL_Literal_Constraint ()
 {
   this->copy (lit);
@@ -425,8 +424,7 @@ TAO_ETCL_Literal_Constraint::operator- ()
 }
 
 Literal_Type
-TAO_ETCL_Literal_Constraint::widest_type (
-  ETCL_Literal_Constraint const &rhs)
+TAO_ETCL_Literal_Constraint::widest_type (ETCL_Literal_Constraint const &rhs)
 {
   Literal_Type rhs_type = rhs.expr_type ();
   Literal_Type return_value = rhs_type;

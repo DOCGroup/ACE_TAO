@@ -43,8 +43,7 @@ private:
 class StatusUpdate : public ACE_Method_Request
 {
 public:
-  StatusUpdate (HA_ControllerAgent &controller,
-                ACE_Future<int>& returnVal)
+  StatusUpdate (HA_ControllerAgent &controller, ACE_Future<int>& returnVal)
     : controller_(controller), returnVal_(returnVal)
   {
     ACE_TRACE ("StatusUpdate::StatusUpdate");

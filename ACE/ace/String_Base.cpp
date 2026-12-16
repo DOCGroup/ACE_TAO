@@ -203,8 +203,7 @@ ACE_String_Base<ACE_CHAR_T>::substring (
 }
 
 template <class ACE_CHAR_T> ACE_String_Base<ACE_CHAR_T> &
-ACE_String_Base<ACE_CHAR_T>::append (ACE_CHAR_T const * s,
-                               typename ACE_String_Base<ACE_CHAR_T>::size_type slen)
+ACE_String_Base<ACE_CHAR_T>::append (ACE_CHAR_T const * s, typename ACE_String_Base<ACE_CHAR_T>::size_type slen)
 {
   ACE_TRACE ("ACE_String_Base<ACE_CHAR_T>::append(const ACE_CHAR_T*, size_type)");
   if (slen > 0 && slen != npos)

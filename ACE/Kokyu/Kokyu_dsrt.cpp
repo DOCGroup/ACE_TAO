@@ -91,8 +91,7 @@ create_DSRT_dispatcher (DSRT_ConfigInfo const &config_info)
 
 template <class QoSDescriptor_t>
 int MUF_Comparator<QoSDescriptor_t>::
-operator ()(QoSDescriptor_t const &qos1,
-            QoSDescriptor_t const &qos2)
+operator ()(QoSDescriptor_t const &qos1, QoSDescriptor_t const &qos2)
 {
   if (qos1.criticality_ > qos2.criticality_)
     {
@@ -129,8 +128,7 @@ operator ()(QoSDescriptor_t const &qos1,
 
 template <class QoSDescriptor>
 int MIF_Comparator<QoSDescriptor>::
-operator ()(QoSDescriptor const &qos1,
-            QoSDescriptor const &qos2)
+operator ()(QoSDescriptor const &qos1, QoSDescriptor const &qos2)
 {
 #ifdef KOKYU_DSRT_LOGGING
   ACE_DEBUG ((LM_DEBUG,
@@ -154,8 +152,7 @@ operator ()(QoSDescriptor const &qos1,
 
 template <class QoSDescriptor>
 int Fixed_Priority_Comparator<QoSDescriptor>::
-operator ()(QoSDescriptor const &qos1,
-            QoSDescriptor const &qos2)
+operator ()(QoSDescriptor const &qos1, QoSDescriptor const &qos2)
 {
   if (qos1.priority_ > qos2.priority_)
     {

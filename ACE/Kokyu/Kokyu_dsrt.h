@@ -122,8 +122,7 @@ namespace Kokyu
   public:
     using Importance_t = typename QoSDesc::Importance_t;
 
-    int operator ()(QoSDesc const &qos1,
-                    QoSDesc const &qos2);
+    int operator ()(QoSDesc const &qos1, QoSDesc const &qos2);
   };
 
   /**
@@ -139,8 +138,7 @@ namespace Kokyu
   public:
     using Priority_t = typename QoSDesc::Priority_t;
 
-    int operator ()(QoSDesc const &qos1,
-                    QoSDesc const &qos2);
+    int operator ()(QoSDesc const &qos1, QoSDesc const &qos2);
   };
 
   /**
@@ -157,8 +155,7 @@ namespace Kokyu
     using Criticality_t = typename QoSDesc::Criticality_t;
     using Time_t = typename QoSDesc::Time_t;
 
-    int operator ()(QoSDesc const &qos1,
-                    QoSDesc const &qos2);
+    int operator ()(QoSDesc const &qos1, QoSDesc const &qos2);
   };
 
 } //end of namespace

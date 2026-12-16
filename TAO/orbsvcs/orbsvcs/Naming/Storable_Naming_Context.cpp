@@ -26,8 +26,7 @@ TAO_Storable_IntId::TAO_Storable_IntId ()
 {
 }
 
-TAO_Storable_IntId::TAO_Storable_IntId (char const *ior,
-                                            CosNaming::BindingType type)
+TAO_Storable_IntId::TAO_Storable_IntId (char const *ior, CosNaming::BindingType type)
   : ref_ (ior),
     type_ (type)
 {
@@ -609,8 +608,7 @@ TAO_Storable_Naming_Context::new_context ()
 }
 
 void
-TAO_Storable_Naming_Context::rebind (CosNaming::Name const &n,
-                                     CORBA::Object_ptr obj)
+TAO_Storable_Naming_Context::rebind (CosNaming::Name const &n, CORBA::Object_ptr obj)
 {
   ACE_TRACE("TAO_Storable_Naming_Context::rebind");
   CosNaming::NamingContext_var context;
@@ -796,8 +794,7 @@ TAO_Storable_Naming_Context::unbind (CosNaming::Name const &n)
 }
 
 void
-TAO_Storable_Naming_Context::bind (CosNaming::Name const &n,
-                                   CORBA::Object_ptr obj)
+TAO_Storable_Naming_Context::bind (CosNaming::Name const &n, CORBA::Object_ptr obj)
 {
   ACE_TRACE("TAO_Storable_Naming_Context::bind");
   CosNaming::NamingContext_var context;

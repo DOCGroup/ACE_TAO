@@ -35,8 +35,7 @@ class TAO_Event_Serv_Export TAO_CEC_TypedEvent
 public:
   TAO_CEC_TypedEvent ();
 
-  TAO_CEC_TypedEvent (CORBA::NVList_ptr list,
-                      char const *operation);
+  TAO_CEC_TypedEvent (CORBA::NVList_ptr list, char const *operation);
 
   TAO_CEC_TypedEvent (TAO_CEC_TypedEvent const &) = default;
 

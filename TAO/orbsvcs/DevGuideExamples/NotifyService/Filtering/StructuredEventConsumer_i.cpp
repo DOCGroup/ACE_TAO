@@ -32,7 +32,6 @@ StructuredEventConsumer_i::disconnect_structured_push_consumer ()
 }
 
 void
-StructuredEventConsumer_i::offer_change (CosNotification::EventTypeSeq const &,
-                                          CosNotification::EventTypeSeq const &)
+StructuredEventConsumer_i::offer_change (CosNotification::EventTypeSeq const &, CosNotification::EventTypeSeq const &)
 {
 }

@@ -39,9 +39,7 @@ namespace PortableInterceptor
   : public virtual PortableInterceptor::ORBInitializer
   {
     public:
-      DLL_Resident_ORB_Initializer (
-        PortableInterceptor::ORBInitializer_ptr initializer,
-        ACE_TCHAR const *dll_name);
+      DLL_Resident_ORB_Initializer (PortableInterceptor::ORBInitializer_ptr initializer, ACE_TCHAR const *dll_name);
       ~DLL_Resident_ORB_Initializer () override;
 
       void pre_init (::PortableInterceptor::ORBInitInfo_ptr info) override;

@@ -746,8 +746,7 @@ operator () (TAO_DynSequence_i& dyn_any,
 
 int
 TAO_Element_Equal<char const *>::
-operator () (TAO_DynSequence_i& dyn_any,
-             char const *element) const
+operator () (TAO_DynSequence_i& dyn_any, char const *element) const
 {
   int return_value = 0;
   try

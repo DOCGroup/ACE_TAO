@@ -2,8 +2,7 @@
 #include "MessageC.h"
 #include "tao/corba.h"
 #include "tao/AnyTypeCode/TypeCode.h"
-int ACE_TMAIN (
-  int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {

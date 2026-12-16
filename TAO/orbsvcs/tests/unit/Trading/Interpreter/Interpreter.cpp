@@ -81,8 +81,7 @@ public:
   Literal_Interpreter ();
   virtual ~Literal_Interpreter ();
 
-  bool test (char const *str,
-             T expected);
+  bool test (char const *str, T expected);
   void constraint (TAO_Literal_Constraint& constraint);
   TAO_Literal_Constraint const &constraint () const;
 
@@ -103,8 +102,7 @@ Literal_Interpreter<T>::~Literal_Interpreter ()
 }
 
 template<class T> bool
-Literal_Interpreter<T>::test (char const *str,
-                              T expected)
+Literal_Interpreter<T>::test (char const *str, T expected)
 {
   this->build_tree (str);
   if (this->root_ == 0)

@@ -618,8 +618,7 @@ template <class EXT_ID, class INT_ID, class ACE_LOCK>
 class ACE_Map_Const_Iterator : public ACE_Map_Const_Iterator_Base<EXT_ID, INT_ID, ACE_LOCK>
 {
 public:
-  ACE_Map_Const_Iterator (ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK> const &mm,
-                          int pass_end = 0);
+  ACE_Map_Const_Iterator (ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK> const &mm, int pass_end = 0);
 
   /// @name Iteration methods
   /// @{

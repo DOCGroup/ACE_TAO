@@ -42,8 +42,7 @@ class TAO_RTPortableServer_Export TAO_RT_POA
   , public virtual TAO_Regular_POA
 {
 public:
-  CORBA::Object_ptr create_reference_with_priority (char const *intf,
-                                                    RTCORBA::Priority priority) override;
+  CORBA::Object_ptr create_reference_with_priority (char const *intf, RTCORBA::Priority priority) override;
 
 #if !defined (CORBA_E_MICRO)
   CORBA::Object_ptr create_reference_with_id_and_priority (PortableServer::ObjectId const &oid,

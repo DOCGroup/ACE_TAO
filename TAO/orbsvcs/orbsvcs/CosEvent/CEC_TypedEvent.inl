@@ -6,8 +6,7 @@ TAO_CEC_TypedEvent::TAO_CEC_TypedEvent ()
 }
 
 ACE_INLINE
-TAO_CEC_TypedEvent::TAO_CEC_TypedEvent (CORBA::NVList_ptr list,
-                                        char const *operation)
+TAO_CEC_TypedEvent::TAO_CEC_TypedEvent (CORBA::NVList_ptr list, char const *operation)
   :  list_ (list),
      operation_ (operation)
 {

@@ -192,8 +192,7 @@ size_t TAO::FT_FaultConsumer::notifications () const
 // First, we validate the event to make sure it is something we can
 // handle.  Then, we analyze it.  If it is not an event we can handle,
 // we simply log the error and drop the event.
-void TAO::FT_FaultConsumer::push_structured_event (
-  CosNotification::StructuredEvent const &event)
+void TAO::FT_FaultConsumer::push_structured_event (CosNotification::StructuredEvent const &event)
 {
   // Debugging support.
   this->notifications_ += 1;

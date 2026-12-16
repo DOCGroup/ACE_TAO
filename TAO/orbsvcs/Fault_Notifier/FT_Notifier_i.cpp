@@ -449,8 +449,7 @@ int TAO::FT_FaultNotifier_i::init (CORBA::ORB_ptr orb )
 ///////////////////
 // CORBA METHODS
 
-void TAO::FT_FaultNotifier_i::push_structured_fault (
-    CosNotification::StructuredEvent const & event)
+void TAO::FT_FaultNotifier_i::push_structured_fault (CosNotification::StructuredEvent const & event)
 {
   METHOD_ENTRY(TAO::FT_FaultNotifier_i::push_structured_fault);
 
@@ -459,8 +458,7 @@ void TAO::FT_FaultNotifier_i::push_structured_fault (
   METHOD_RETURN(TAO::FT_FaultNotifier_i::push_structured_fault);
 }
 
-void TAO::FT_FaultNotifier_i::push_sequence_fault (
-    CosNotification::EventBatch const & events)
+void TAO::FT_FaultNotifier_i::push_sequence_fault (CosNotification::EventBatch const & events)
 {
   METHOD_ENTRY(TAO::FT_FaultNotifier_i::push_sequence_fault);
 
@@ -469,8 +467,7 @@ void TAO::FT_FaultNotifier_i::push_sequence_fault (
   METHOD_RETURN(TAO::FT_FaultNotifier_i::push_sequence_fault);
 }
 
-::CosNotifyFilter::Filter_ptr TAO::FT_FaultNotifier_i::create_subscription_filter (
-    char const * constraint_grammar)
+::CosNotifyFilter::Filter_ptr TAO::FT_FaultNotifier_i::create_subscription_filter (char const * constraint_grammar)
 {
   METHOD_ENTRY(TAO::FT_FaultNotifier_i::create_subscription_filter);
   ACE_UNUSED_ARG (constraint_grammar); //@@todo
@@ -601,8 +598,7 @@ FT::FaultNotifier::ConsumerId TAO::FT_FaultNotifier_i::connect_sequence_fault_co
   METHOD_RETURN(TAO::FT_FaultNotifier_i::connect_sequence_fault_consumer) result;
 }
 
-void TAO::FT_FaultNotifier_i::disconnect_consumer (
-    FT::FaultNotifier::ConsumerId connection)
+void TAO::FT_FaultNotifier_i::disconnect_consumer (FT::FaultNotifier::ConsumerId connection)
 {
   METHOD_ENTRY(TAO::FT_FaultNotifier_i::disconnect_consumer);
 

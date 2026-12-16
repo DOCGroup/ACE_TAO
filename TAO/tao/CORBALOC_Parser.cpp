@@ -67,8 +67,7 @@ TAO_CORBALOC_Parser::make_stub_from_mprofile (CORBA::ORB_ptr orb,
 }
 
 CORBA::Object_ptr
-TAO_CORBALOC_Parser::parse_string_rir_helper (char const *ior,
-                                              CORBA::ORB_ptr orb)
+TAO_CORBALOC_Parser::parse_string_rir_helper (char const *ior, CORBA::ORB_ptr orb)
 {
   // Pass the key string as an argument to resolve_initial_references.
   // NameService is the default if an empty key string is supplied.

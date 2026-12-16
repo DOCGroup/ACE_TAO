@@ -8,8 +8,7 @@
 class Temperature_Grapher
   {
   public:
-    Temperature_Grapher( Temperature_Grapher_Options & opt,
-                         Naming_Context &naming_context)
+    Temperature_Grapher( Temperature_Grapher_Options & opt, Naming_Context &naming_context)
         : opt_ (opt), naming_context_ (naming_context)
     {
     }

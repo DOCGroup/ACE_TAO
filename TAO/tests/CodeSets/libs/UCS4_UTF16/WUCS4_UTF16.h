@@ -34,18 +34,11 @@ public:
   ~WUCS4_UTF16 () override;
 
   // = Documented in $ACE_ROOT/ace/CDR_Stream.h
-  ACE_CDR::Boolean read_wchar (ACE_InputCDR &,
-                              ACE_CDR::WChar &) override;
-  ACE_CDR::Boolean read_wstring (ACE_InputCDR &,
-                                ACE_CDR::WChar *&) override;
-  ACE_CDR::Boolean read_wchar_array (ACE_InputCDR &,
-                                     ACE_CDR::WChar *,
-                                     ACE_CDR::ULong) override;
-  ACE_CDR::Boolean write_wchar (ACE_OutputCDR &,
-                                ACE_CDR::WChar) override;
-  ACE_CDR::Boolean write_wstring (ACE_OutputCDR &,
-                                  ACE_CDR::ULong,
-                                  ACE_CDR::WChar const *) override;
+  ACE_CDR::Boolean read_wchar (ACE_InputCDR &, ACE_CDR::WChar &) override;
+  ACE_CDR::Boolean read_wstring (ACE_InputCDR &, ACE_CDR::WChar *&) override;
+  ACE_CDR::Boolean read_wchar_array (ACE_InputCDR &, ACE_CDR::WChar *, ACE_CDR::ULong) override;
+  ACE_CDR::Boolean write_wchar (ACE_OutputCDR &, ACE_CDR::WChar) override;
+  ACE_CDR::Boolean write_wstring (ACE_OutputCDR &, ACE_CDR::ULong, ACE_CDR::WChar const *) override;
   ACE_CDR::Boolean write_wchar_array (ACE_OutputCDR &,
                                              ACE_CDR::WChar const *,
                                              ACE_CDR::ULong) override;
@@ -53,15 +46,9 @@ public:
   ACE_CDR::ULong tcs () override { return 0x00010109; }
 
 private:
-  ACE_CDR::Boolean read_wchar_array_i (ACE_InputCDR &,
-                                       ACE_CDR::WChar *,
-                                       ACE_CDR::ULong &,
-                                       int adjust_len = 0);
+  ACE_CDR::Boolean read_wchar_array_i (ACE_InputCDR &, ACE_CDR::WChar *, ACE_CDR::ULong &, int adjust_len = 0);
 
-  ACE_CDR::Boolean write_wchar_i (ACE_OutputCDR &,
-                                  ACE_CDR::WChar,
-                                  int use_BOM,
-                                  int encode_len);
+  ACE_CDR::Boolean write_wchar_i (ACE_OutputCDR &, ACE_CDR::WChar, int use_BOM, int encode_len);
 
   /**
     Due to surrogate pair substution the transmitted length of a wstring can

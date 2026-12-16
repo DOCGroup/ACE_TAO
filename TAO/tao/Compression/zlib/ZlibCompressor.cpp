@@ -13,9 +13,7 @@ ZlibCompressor::ZlibCompressor (
 }
 
 void
-ZlibCompressor::compress (
-  ::Compression::Buffer const &source,
-  ::Compression::Buffer &target)
+ZlibCompressor::compress (::Compression::Buffer const &source, ::Compression::Buffer &target)
 {
   // Ensure maximum is at least a bit bigger than input length.
   target.length (static_cast<CORBA::ULong> ((source.length () * 1.001) + 12));
@@ -42,9 +40,7 @@ ZlibCompressor::compress (
 }
 
 void
-ZlibCompressor::decompress (
-  ::Compression::Buffer const &source,
-  ::Compression::Buffer &target)
+ZlibCompressor::decompress (::Compression::Buffer const &source, ::Compression::Buffer &target)
 {
   uLongf max_length = static_cast<uLongf> (target.maximum ());
   int const retval = uncompress (reinterpret_cast <Bytef*>(target.get_buffer ()),

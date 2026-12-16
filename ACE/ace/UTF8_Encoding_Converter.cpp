@@ -69,8 +69,7 @@ ACE_UTF8_Encoding_Converter::from_utf8 (ACE_Byte const *source,
 }
 
 ACE_UTF8_Encoding_Converter *
-ACE_UTF8_Encoding_Converter::encoded (ACE_Byte const *source,
-                                      size_t source_size)
+ACE_UTF8_Encoding_Converter::encoded (ACE_Byte const *source, size_t source_size)
 {
   for(size_t i = 0; i < source_size; i++)
     {

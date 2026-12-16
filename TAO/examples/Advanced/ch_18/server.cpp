@@ -325,9 +325,7 @@ exists (CCS::AssetType anum)
 }
 
 Controller_impl::
-Controller_impl (
-    PortableServer::POA_ptr poa,
-    char const *asset_file)
+Controller_impl (PortableServer::POA_ptr poa, char const *asset_file)
             :  m_poa (PortableServer::POA::_duplicate (poa)),
                m_asset_file (asset_file)
 {
@@ -388,10 +386,7 @@ Controller_impl::create_thermometer (CCS::AssetType anum, char const *loc)
 
 CCS::Thermostat_ptr
 Controller_impl::
-create_thermostat (
-    CCS::AssetType      anum,
-    char const *loc,
-    CCS::TempType       temp)
+create_thermostat (CCS::AssetType      anum, char const *loc, CCS::TempType       temp)
 {
     if (anum % 2 != 0)
         throw CORBA::BAD_PARAM ();   // Thermostats have even numbers
@@ -451,9 +446,7 @@ Controller_impl::list ()
 
 void
 Controller_impl::
-change (
-    CCS::Controller::ThermostatSeq const& tlist,
-    CORBA::Short delta)
+change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta)
 {
     CCS::Controller::EChange ec;    // Just in case we need it
 

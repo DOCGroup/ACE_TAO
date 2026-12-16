@@ -12,10 +12,7 @@ FXIMPLEMENT(ACE_FoxReactor,FXObject,ACE_FoxReactorMap,ARRAYNUMBER(ACE_FoxReactor
 ACE_ALLOC_HOOK_DEFINE (ACE_FoxReactor)
 
 // Must be called with lock held
-ACE_FoxReactor::ACE_FoxReactor (FXApp *a,
-                                size_t size,
-                                bool restart,
-                                ACE_Sig_Handler *h)
+ACE_FoxReactor::ACE_FoxReactor (FXApp *a, size_t size, bool restart, ACE_Sig_Handler *h)
   : ACE_Select_Reactor (size, restart, h), fxapp (a)
 {
   // When the ACE_Select_Reactor is constructed it creates the notify
@@ -220,8 +217,7 @@ ACE_FoxReactor::remove_handler_i (ACE_HANDLE handle, ACE_Reactor_Mask mask)
 }
 
 int
-ACE_FoxReactor::remove_handler_i (ACE_Handle_Set const &handles,
-                                  ACE_Reactor_Mask mask)
+ACE_FoxReactor::remove_handler_i (ACE_Handle_Set const &handles, ACE_Reactor_Mask mask)
 {
   return ACE_Select_Reactor::remove_handler_i (handles, mask);
 }

@@ -31,9 +31,7 @@ public:
   Messenger_i &operator= (Messenger_i const &) = delete;
   Messenger_i &operator= (Messenger_i &&) = delete;
 
-  void send_message (char const *user_name,
-                     char const *subject,
-                     char const *message) override;
+  void send_message (char const *user_name, char const *subject, char const *message) override;
 
 private:
   CORBA::ORB_var orb_;

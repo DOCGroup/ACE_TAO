@@ -72,8 +72,7 @@ public:
                             ACE_Reactor_Mask mask) override;
 
 private:
-  int send_i (char const * buffer,
-              size_t size);
+  int send_i (char const * buffer, size_t size);
 
   std::queue<std::string*> buffer_list_;
   size_t offset_;
@@ -266,8 +265,7 @@ Server::handle_input (ACE_HANDLE handle)
 }
 
 int
-Server::send_i (char const * buffer,
-                size_t size)
+Server::send_i (char const * buffer, size_t size)
 {
   if (size == 0)
     {

@@ -26,8 +26,7 @@ AMI_Replication_Strategy::replicate_request(
 }
 
 void
-AMI_Replication_Strategy::add_member(FTRT::ManagerInfo const &info,
-                                     CORBA::ULong object_group_ref_version)
+AMI_Replication_Strategy::add_member(FTRT::ManagerInfo const &info, CORBA::ULong object_group_ref_version)
 {
   ACE_UNUSED_ARG(info);
   ACE_UNUSED_ARG(object_group_ref_version);

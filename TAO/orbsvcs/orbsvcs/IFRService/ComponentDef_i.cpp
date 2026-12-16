@@ -355,8 +355,7 @@ TAO_ComponentDef_i::supported_interfaces_i ()
 }
 
 void
-TAO_ComponentDef_i::supported_interfaces (
-    CORBA::InterfaceDefSeq const &supported_interfaces)
+TAO_ComponentDef_i::supported_interfaces (CORBA::InterfaceDefSeq const &supported_interfaces)
 {
   TAO_IFR_WRITE_GUARD;
 
@@ -366,8 +365,7 @@ TAO_ComponentDef_i::supported_interfaces (
 }
 
 void
-TAO_ComponentDef_i::supported_interfaces_i (
-    CORBA::InterfaceDefSeq const &supported_interfaces)
+TAO_ComponentDef_i::supported_interfaces_i (CORBA::InterfaceDefSeq const &supported_interfaces)
 {
   // Remove the old supported interfaces.
   this->repo_->config ()->remove_section (this->section_key_,
@@ -443,8 +441,7 @@ TAO_ComponentDef_i::base_component_i ()
 }
 
 void
-TAO_ComponentDef_i::base_component (
-    CORBA::ComponentIR::ComponentDef_ptr base_component)
+TAO_ComponentDef_i::base_component (CORBA::ComponentIR::ComponentDef_ptr base_component)
 {
   TAO_IFR_WRITE_GUARD;
 
@@ -454,8 +451,7 @@ TAO_ComponentDef_i::base_component (
 }
 
 void
-TAO_ComponentDef_i::base_component_i (
-    CORBA::ComponentIR::ComponentDef_ptr base_component)
+TAO_ComponentDef_i::base_component_i (CORBA::ComponentIR::ComponentDef_ptr base_component)
 {
   if (CORBA::is_nil (base_component))
     {

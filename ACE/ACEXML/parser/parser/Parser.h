@@ -582,9 +582,7 @@ private:
    * @param uri Namespace URI
    * @param start true => startPrefixMapping, false => endPrefixMapping
    */
-  void prefix_mapping (ACEXML_Char const *prefix,
-                       ACEXML_Char const *uri,
-                       int start);
+  void prefix_mapping (ACEXML_Char const *prefix, ACEXML_Char const *uri, int start);
   /**
    *  Parse a keyword.
    */
@@ -605,16 +603,12 @@ private:
    *  Create a new ACEXML_CharStream from @a systemId and @a publicId and
    *  replace the current input stream with the newly created stream.
    */
-  virtual int switch_input (ACEXML_CharStream* cstream,
-                            ACEXML_Char const *systemId,
-                            ACEXML_Char const* publicId = 0);
+  virtual int switch_input (ACEXML_CharStream* cstream, ACEXML_Char const *systemId, ACEXML_Char const* publicId = 0);
   /**
    *  Create a new ACEXML_InputSource from @a systemId and @a publicId and
    *  replace the current input source with the newly created InputSource.
    */
-  virtual int switch_input (ACEXML_InputSource* input,
-                            ACEXML_Char const *systemId,
-                            ACEXML_Char const* publicId = 0);
+  virtual int switch_input (ACEXML_InputSource* input, ACEXML_Char const *systemId, ACEXML_Char const* publicId = 0);
 
   /**
    * Check for a parameter entity reference. This is used to check for the

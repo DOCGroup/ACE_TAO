@@ -265,9 +265,7 @@ public:
 
   /// @sa wait
   template<class Rep, class Period>
-  pid_t wait (pid_t pid,
-              std::chrono::duration<Rep, Period> const & timeout,
-              ACE_exitcode *status = nullptr)
+  pid_t wait (pid_t pid, std::chrono::duration<Rep, Period> const & timeout, ACE_exitcode *status = nullptr)
   {
     ACE_Time_Value const tv (timeout);
     return this->wait (pid, tv, status);

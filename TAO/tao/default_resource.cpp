@@ -1156,9 +1156,7 @@ TAO_Default_Resource_Factory::create_fragmentation_strategy (
 }
 
 void
-TAO_Default_Resource_Factory::report_option_value_error (
-                                 ACE_TCHAR const *option_name,
-                                 ACE_TCHAR const *option_value)
+TAO_Default_Resource_Factory::report_option_value_error (ACE_TCHAR const *option_name, ACE_TCHAR const *option_value)
 {
   TAOLIB_DEBUG((LM_DEBUG,
              ACE_TEXT ("TAO (%P|%t) - Default_Resource_Factory - unknown ")

@@ -27,8 +27,7 @@ TAO_Notify_RT_StructuredProxyPushSupplier::activate (PortableServer::Servant ser
 }
 
 CORBA::Object_ptr
-TAO_Notify_RT_StructuredProxyPushSupplier::activate (PortableServer::Servant,
-                                                     CORBA::Long)
+TAO_Notify_RT_StructuredProxyPushSupplier::activate (PortableServer::Servant, CORBA::Long)
 {
    return CORBA::Object::_nil ();
 }

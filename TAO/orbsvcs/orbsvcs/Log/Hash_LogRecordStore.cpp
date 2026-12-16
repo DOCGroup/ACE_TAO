@@ -239,8 +239,7 @@ TAO_Hash_LogRecordStore::purge_old_records ()
 }
 
 void
-TAO_Hash_LogRecordStore::set_record_attribute (DsLogAdmin::RecordId id,
-                                              DsLogAdmin::NVList const &attr_list)
+TAO_Hash_LogRecordStore::set_record_attribute (DsLogAdmin::RecordId id, DsLogAdmin::NVList const &attr_list)
 {
   // TODO: validate attributes here.
 
@@ -461,8 +460,7 @@ TAO_Hash_LogRecordStore::retrieve (DsLogAdmin::TimeT from_time,
 }
 
 CORBA::ULong
-TAO_Hash_LogRecordStore::match (char const *grammar,
-                                char const *constraint)
+TAO_Hash_LogRecordStore::match (char const *grammar, char const *constraint)
 {
   this->check_grammar (grammar);
 

@@ -43,9 +43,7 @@ namespace TAO
   {
   public:
     /// Constructor.
-    PICurrent_Impl (TAO_ORB_Core *orb_core= nullptr,
-                    size_t tss_slot = 0,
-                    PICurrent_Impl *pop = nullptr);
+    PICurrent_Impl (TAO_ORB_Core *orb_core= nullptr, size_t tss_slot = 0, PICurrent_Impl *pop = nullptr);
     /// Destructor.
     ~PICurrent_Impl ();
 
@@ -54,8 +52,7 @@ namespace TAO
     CORBA::Any *get_slot (PortableInterceptor::SlotId identifier);
 
     /// Set information in the slot table at the given SlotId.
-    void set_slot (PortableInterceptor::SlotId identifier,
-                   CORBA::Any const &data);
+    void set_slot (PortableInterceptor::SlotId identifier, CORBA::Any const &data);
 
     /// Logically/Lazy (shallow) copy the given object's slot table.
     void take_lazy_copy (PICurrent_Impl *p);

@@ -232,9 +232,7 @@ protected:
   /// Remove the record from the LogRecordStore.
   void remove_i (LOG_RECORD_STORE_ITER iter);
 
-  DsLogAdmin::RecordList *query_i (char const *constraint,
-                                   DsLogAdmin::Iterator_out &iter_out,
-                                   CORBA::ULong how_many);
+  DsLogAdmin::RecordList *query_i (char const *constraint, DsLogAdmin::Iterator_out &iter_out, CORBA::ULong how_many);
 
   /// Throws DsLogAdmin::InvalidGrammar if we don't support this grammar.
   void check_grammar (char const *grammar);

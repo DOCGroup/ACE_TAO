@@ -528,8 +528,7 @@ ACE_CDR::grow (ACE_Message_Block *mb, size_t minsize)
 }
 
 size_t
-ACE_CDR::total_length (ACE_Message_Block const * begin,
-                       ACE_Message_Block const * end)
+ACE_CDR::total_length (ACE_Message_Block const * begin, ACE_Message_Block const * end)
 {
   size_t l = 0;
   // Compute the total size.

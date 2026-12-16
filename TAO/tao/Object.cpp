@@ -557,9 +557,7 @@ CORBA::Object::_get_cached_policy (TAO_Cached_Policy_Type type)
 }
 
 CORBA::Object_ptr
-CORBA::Object::_set_policy_overrides (
-  CORBA::PolicyList const &policies,
-  CORBA::SetOverrideType set_add)
+CORBA::Object::_set_policy_overrides (CORBA::PolicyList const &policies, CORBA::SetOverrideType set_add)
 {
   TAO_OBJECT_IOR_EVALUATE_RETURN;
 

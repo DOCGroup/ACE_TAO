@@ -27,9 +27,7 @@ namespace
   // are missing in set2.
   template <class T>
   void
-  find_missing (std::set<T> const & set1,
-                std::set<T> const & set2,
-                std::set<T> & missing_in_2)
+  find_missing (std::set<T> const & set1, std::set<T> const & set2, std::set<T> & missing_in_2)
   {
     missing_in_2.clear ();
     for (typename std::set<T>::const_iterator it = set1.begin();
@@ -216,8 +214,7 @@ int TAO::PG_Group_Factory::find_group (PortableGroup::ObjectGroup_ptr object_gro
   return result;
 }
 
-int TAO::PG_Group_Factory::find_group_with_name (char const * target_group_name,
-                                                 TAO::PG_Object_Group *& group_target)
+int TAO::PG_Group_Factory::find_group_with_name (char const * target_group_name, TAO::PG_Object_Group *& group_target)
 {
   int result = 0;
 

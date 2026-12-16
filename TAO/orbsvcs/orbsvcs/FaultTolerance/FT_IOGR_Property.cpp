@@ -306,9 +306,7 @@ TAO_FT_IOGR_Property::get_primary_profile (
 }
 
 CORBA::Boolean
-TAO_FT_IOGR_Property::get_tagged_component (
-    CORBA::Object_ptr const iogr,
-    FT::TagFTGroupTaggedComponent &fgtc) const
+TAO_FT_IOGR_Property::get_tagged_component (CORBA::Object_ptr const iogr, FT::TagFTGroupTaggedComponent &fgtc) const
 {
   TAO_Stub *stub =
     iogr->_stubobj ();

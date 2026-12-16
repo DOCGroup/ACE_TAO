@@ -664,8 +664,7 @@ ACE_OutputCDR::write_array (void const *x,
 }
 
 ACE_CDR::Boolean
-ACE_OutputCDR::write_boolean_array (ACE_CDR::Boolean const * x,
-                                    ACE_CDR::ULong length)
+ACE_OutputCDR::write_boolean_array (ACE_CDR::Boolean const * x, ACE_CDR::ULong length)
 {
   // It is hard to optimize this, the spec requires that on the wire
   // booleans be represented as a byte with value 0 or 1, but in
@@ -1170,9 +1169,7 @@ ACE_InputCDR::ACE_InputCDR (ACE_Data_Block *data,
 #endif /* ACE_HAS_MONITOR_POINTS==1 */
 }
 
-ACE_InputCDR::ACE_InputCDR (ACE_InputCDR const & rhs,
-                            size_t size,
-                            ACE_CDR::Long offset)
+ACE_InputCDR::ACE_InputCDR (ACE_InputCDR const & rhs, size_t size, ACE_CDR::Long offset)
   : start_ (rhs.start_,
             ACE_CDR::MAX_ALIGNMENT),
     do_byte_swap_ (rhs.do_byte_swap_),
@@ -1212,8 +1209,7 @@ ACE_InputCDR::ACE_InputCDR (ACE_InputCDR const & rhs,
 #endif /* ACE_HAS_MONITOR_POINTS==1 */
 }
 
-ACE_InputCDR::ACE_InputCDR (ACE_InputCDR const & rhs,
-                            size_t size)
+ACE_InputCDR::ACE_InputCDR (ACE_InputCDR const & rhs, size_t size)
   : start_ (rhs.start_,
             ACE_CDR::MAX_ALIGNMENT),
     do_byte_swap_ (rhs.do_byte_swap_),
@@ -2101,8 +2097,7 @@ ACE_InputCDR::grow (size_t newsize)
 }
 
 void
-ACE_InputCDR::reset (ACE_Message_Block const * data,
-                     int byte_order)
+ACE_InputCDR::reset (ACE_Message_Block const * data, int byte_order)
 {
   this->reset_byte_order (byte_order);
   ACE_CDR::consolidate (std::addressof (this->start_), data);

@@ -33,8 +33,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
 
 PortableServer::POA_ptr
-createPersistentPOA (PortableServer::POA_ptr root_poa,
-                     char const *poa_name)
+createPersistentPOA (PortableServer::POA_ptr root_poa, char const *poa_name)
 {
   CORBA::PolicyList policies;
   policies.length (2);

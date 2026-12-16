@@ -126,8 +126,7 @@ StructuredPushConsumer_i::check_serial_number (CORBA::ULong seq)
 }
 
 void
-StructuredPushConsumer_i::push_structured_event (
-        CosNotification::StructuredEvent const& notification)
+StructuredPushConsumer_i::push_structured_event (CosNotification::StructuredEvent const& notification)
 {
   this->received_ += 1;
   if (this->received_ == this->expect_ + 1)
@@ -336,8 +335,7 @@ SequencePushConsumer_i::check_serial_number (CORBA::ULong seq)
 }
 
 void
-SequencePushConsumer_i::push_structured_events (
-      CosNotification::EventBatch const& notifications)
+SequencePushConsumer_i::push_structured_events (CosNotification::EventBatch const& notifications)
 {
   CORBA::ULong batch_size = notifications.length();
   if (this->verbose_)
@@ -546,8 +544,7 @@ AnyPushConsumer_i::check_serial_number (CORBA::ULong seq)
 }
 
 void
-AnyPushConsumer_i::push (
-        CORBA::Any const& data)
+AnyPushConsumer_i::push (CORBA::Any const& data)
 {
   this->received_ += 1;
   if (this->received_ == this->expect_ + 1)

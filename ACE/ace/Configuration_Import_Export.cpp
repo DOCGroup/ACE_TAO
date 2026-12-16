@@ -308,9 +308,7 @@ namespace
 // the entire configuration object.
 
 int
-ACE_Registry_ImpExp::export_section (ACE_Configuration_Section_Key const & section,
-                                     ACE_TString const & path,
-                                     FILE* out)
+ACE_Registry_ImpExp::export_section (ACE_Configuration_Section_Key const & section, ACE_TString const & path, FILE* out)
 {
   // don't export the root
   if (path.length ())
@@ -589,9 +587,7 @@ ACE_Ini_ImpExp::export_config (ACE_TCHAR const * filename)
 // configuration objet
 
 int
-ACE_Ini_ImpExp::export_section (ACE_Configuration_Section_Key const & section,
-                                ACE_TString const & path,
-                                FILE* out)
+ACE_Ini_ImpExp::export_section (ACE_Configuration_Section_Key const & section, ACE_TString const & path, FILE* out)
 {
   // don't export the root
   if (path.length ())

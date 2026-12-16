@@ -31,8 +31,7 @@ StockDistributor_i::~StockDistributor_i ()
 }
 
 ::Stock::Cookie *
-StockDistributor_i::subscribe_notifier (::Stock::StockNameConsumer_ptr c,
-                                         ::RTCORBA::Priority priority)
+StockDistributor_i::subscribe_notifier (::Stock::StockNameConsumer_ptr c, ::RTCORBA::Priority priority)
 {
   // Get mutual exclusion of the <subscribers_list_>.
   ACE_WRITE_GUARD_RETURN (ACE_RW_Thread_Mutex, g, lock_, 0);

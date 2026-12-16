@@ -101,8 +101,7 @@ public:
   TAO_CEC_Reactive_ConsumerControl &operator= (TAO_CEC_Reactive_ConsumerControl &&) = delete;
 
   /// Receive the timeout from the adapter
-  void handle_timeout (ACE_Time_Value const &tv,
-                       void const *arg);
+  void handle_timeout (ACE_Time_Value const &tv, void const *arg);
 
   /// Documented in TAO_CEC_ConsumerControl
   int activate () override;

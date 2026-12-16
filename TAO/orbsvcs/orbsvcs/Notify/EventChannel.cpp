@@ -494,9 +494,7 @@ TAO_Notify_EventChannel::load_attrs(TAO_Notify::NVPList const& attrs)
 }
 
 TAO_Notify::Topology_Object *
-TAO_Notify_EventChannel::load_child (ACE_CString const &type,
-                                     CORBA::Long id,
-                                     TAO_Notify::NVPList const &attrs)
+TAO_Notify_EventChannel::load_child (ACE_CString const &type, CORBA::Long id, TAO_Notify::NVPList const &attrs)
 {
   TAO_Notify::Topology_Object* result = this;
   if (type == "filter_factory")

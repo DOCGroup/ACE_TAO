@@ -195,10 +195,7 @@ actual_temp (const StateMap::iterator & pos)
 
 extern "C"
 int
-ICP_get (unsigned long id,
-         char const *attr,
-         void *value,
-         size_t len)
+ICP_get (unsigned long id, char const *attr, void *value, size_t len)
 {
   // Look for id in state map
   StateMap::iterator pos = dstate.find (id);

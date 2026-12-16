@@ -11,17 +11,9 @@ class MessageImpl : public virtual OBV_Message,
 public:
   MessageImpl();
 
-  MessageImpl (
-    char const *address,
-    char const *user,
-    char const *subject,
-    char const *txt);
+  MessageImpl (char const *address, char const *user, char const *subject, char const *txt);
 
-  MessageImpl (
-    ::Message::AddrList &address,
-    char const *user,
-    char const *subject,
-    char const *txt);
+  MessageImpl (::Message::AddrList &address, char const *user, char const *subject, char const *txt);
 
   ::CORBA::ValueBase *_copy_value () override;
 

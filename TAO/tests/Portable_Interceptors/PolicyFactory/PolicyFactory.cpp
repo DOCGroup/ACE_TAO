@@ -2,8 +2,7 @@
 #include "Policy.h"
 
 CORBA::Policy_ptr
-PolicyFactory::create_policy (CORBA::PolicyType type,
-                              CORBA::Any const &value)
+PolicyFactory::create_policy (CORBA::PolicyType type, CORBA::Any const &value)
 {
   // Sanity check since this condition should be caught earlier by the
   // TAO_PolicyFactory_Registry.

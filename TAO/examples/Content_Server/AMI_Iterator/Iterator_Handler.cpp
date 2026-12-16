@@ -25,8 +25,7 @@ Iterator_Handler::~Iterator_Handler ()
 }
 
 void
-Iterator_Handler::next_chunk (CORBA::Boolean pending_data,
-                              Web_Server::Chunk_Type const& chunk_data)
+Iterator_Handler::next_chunk (CORBA::Boolean pending_data, Web_Server::Chunk_Type const& chunk_data)
 {
   if (pending_data)
     {

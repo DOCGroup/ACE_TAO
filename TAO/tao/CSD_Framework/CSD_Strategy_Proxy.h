@@ -70,12 +70,10 @@ namespace TAO
       void poa_deactivated_event();
 
       /// Event - A servant has been activated.
-      void servant_activated_event(PortableServer::Servant servant,
-                                  PortableServer::ObjectId const &oid);
+      void servant_activated_event(PortableServer::Servant servant, PortableServer::ObjectId const &oid);
 
       /// Event - A servant has been deactivated.
-      void servant_deactivated_event(PortableServer::Servant servant,
-                                    PortableServer::ObjectId const &oid);
+      void servant_deactivated_event(PortableServer::Servant servant, PortableServer::ObjectId const &oid);
 
     private:
       Strategy_Proxy (Strategy_Proxy const &) = delete;

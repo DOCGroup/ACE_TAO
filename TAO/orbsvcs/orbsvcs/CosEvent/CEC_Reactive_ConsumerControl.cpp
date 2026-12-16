@@ -111,8 +111,7 @@ TAO_CEC_Reactive_ConsumerControl::query_consumers ()
 }
 
 bool
-TAO_CEC_Reactive_ConsumerControl::need_to_disconnect (
-                                    PortableServer::ServantBase *proxy)
+TAO_CEC_Reactive_ConsumerControl::need_to_disconnect (PortableServer::ServantBase *proxy)
 {
   bool disconnect = true;
 
@@ -155,8 +154,7 @@ TAO_CEC_Reactive_ConsumerControl::need_to_disconnect (
 }
 
 void
-TAO_CEC_Reactive_ConsumerControl::successful_transmission (
-                                    PortableServer::ServantBase *proxy)
+TAO_CEC_Reactive_ConsumerControl::successful_transmission (PortableServer::ServantBase *proxy)
 {
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
   if (this->typed_event_channel_)

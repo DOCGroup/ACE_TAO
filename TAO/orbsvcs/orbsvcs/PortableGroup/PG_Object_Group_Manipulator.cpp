@@ -32,8 +32,7 @@ void TAO::PG_Object_Group_Manipulator::allocate_ogid (PortableGroup::ObjectGroup
 }
 
 PortableServer::ObjectId *
-TAO::PG_Object_Group_Manipulator::convert_ogid_to_oid (
-  PortableGroup::ObjectGroupId ogid) const
+TAO::PG_Object_Group_Manipulator::convert_ogid_to_oid (PortableGroup::ObjectGroupId ogid) const
 {
   // 4294967295 -- Largest 32 bit unsigned integer
   char oid_str[11];

@@ -35,10 +35,7 @@ ACE_Byte ACE_Base64::decoder_[256];
 ACE_Byte ACE_Base64::member_[256];
 
 ACE_Byte *
-ACE_Base64::encode (ACE_Byte const *input,
-                    size_t const input_len,
-                    size_t *output_len,
-                    bool is_chunked)
+ACE_Base64::encode (ACE_Byte const *input, size_t const input_len, size_t *output_len, bool is_chunked)
 {
   if (!ACE_Base64::init_)
     ACE_Base64::init();

@@ -48,8 +48,7 @@ TAO_DS_Network_Priority_Protocols_Hooks::get_dscp_codepoint (
 }
 
 CORBA::Long
-TAO_DS_Network_Priority_Protocols_Hooks::get_dscp_codepoint (
-  TAO_Stub *stub, CORBA::Object *object)
+TAO_DS_Network_Priority_Protocols_Hooks::get_dscp_codepoint (TAO_Stub *stub, CORBA::Object *object)
 {
   CORBA::Long dscp {};
   TAO::DiffservCodepoint diffserv_codepoint;

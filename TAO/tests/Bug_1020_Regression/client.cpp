@@ -17,8 +17,7 @@ class Crasher : public ACE_Event_Handler
 public:
   Crasher();
 
-  int handle_timeout (ACE_Time_Value const &current_time,
-                      void const *arg) override;
+  int handle_timeout (ACE_Time_Value const &current_time, void const *arg) override;
 };
 
 int
@@ -172,8 +171,7 @@ Crasher::Crasher()
 }
 
 int
-Crasher::handle_timeout (ACE_Time_Value const &,
-                         void const *)
+Crasher::handle_timeout (ACE_Time_Value const &, void const *)
 {
   ACE_OS::abort ();
 

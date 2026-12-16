@@ -20,8 +20,7 @@ TAO_Security_Current::~TAO_Security_Current ()
 }
 
 Security::AttributeList *
-TAO_Security_Current::get_attributes (
-    Security::AttributeTypeList const & attributes)
+TAO_Security_Current::get_attributes (Security::AttributeTypeList const & attributes)
 {
   TAO::Security::Current_Impl *impl = this->implementation ();
 

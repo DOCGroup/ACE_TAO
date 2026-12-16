@@ -9,8 +9,7 @@ SimpleAddressServer::SimpleAddressServer (ACE_INET_Addr const &address)
 }
 
 void
-SimpleAddressServer::get_addr (RtecEventComm::EventHeader const &,
-                               RtecUDPAdmin::UDP_Addr &address)
+SimpleAddressServer::get_addr (RtecEventComm::EventHeader const &, RtecUDPAdmin::UDP_Addr &address)
 {
 #if defined (ACE_HAS_IPV6)
   if (this->addr_.get_type() == PF_INET6)
@@ -21,8 +20,7 @@ SimpleAddressServer::get_addr (RtecEventComm::EventHeader const &,
 }
 
 void
-SimpleAddressServer::get_address (RtecEventComm::EventHeader const &,
-                                  RtecUDPAdmin::UDP_Address_out addr)
+SimpleAddressServer::get_address (RtecEventComm::EventHeader const &, RtecUDPAdmin::UDP_Address_out addr)
 {
 #if defined (ACE_HAS_IPV6)
   if (this->addr_.get_type() == PF_INET6)

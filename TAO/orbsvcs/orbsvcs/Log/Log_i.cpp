@@ -717,8 +717,7 @@ TAO_Log_i::retrieve (DsLogAdmin::TimeT from_time,
 }
 
 CORBA::ULong
-TAO_Log_i::match (char const *grammar,
-                  char const *constraint)
+TAO_Log_i::match (char const *grammar, char const *constraint)
 {
   ACE_READ_GUARD_THROW_EX (ACE_SYNCH_RW_MUTEX,
                            guard,

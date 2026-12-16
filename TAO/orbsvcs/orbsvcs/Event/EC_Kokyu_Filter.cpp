@@ -161,8 +161,7 @@ supplier2<-----|
 */
 
 int
-TAO_EC_Kokyu_Filter::add_dependencies (RtecEventComm::EventHeader const &header,
-                                       TAO_EC_QOS_Info const &qos_info)
+TAO_EC_Kokyu_Filter::add_dependencies (RtecEventComm::EventHeader const &header, TAO_EC_QOS_Info const &qos_info)
 {
 #ifdef EC_KOKYU_LOGGING
   ORBSVCS_DEBUG ((LM_DEBUG, "Entering EC_Kokyu_Filter::add_dependencies\n"));

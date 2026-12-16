@@ -699,8 +699,7 @@ TAO_FT_Naming_Server::naming_manager_ior ()
 }
 
 int
-TAO_FT_Naming_Server::update_object_group (
-    FT_Naming::ObjectGroupUpdate const &group_info)
+TAO_FT_Naming_Server::update_object_group (FT_Naming::ObjectGroupUpdate const &group_info)
 {
   ACE_GUARD_THROW_EX (ACE_SYNCH_RECURSIVE_MUTEX,
                       ace_mon,
@@ -733,8 +732,7 @@ TAO_FT_Naming_Server::update_object_group (
 }
 
 int
-TAO_FT_Naming_Server::update_naming_context (
-    FT_Naming::NamingContextUpdate const &context_info)
+TAO_FT_Naming_Server::update_naming_context (FT_Naming::NamingContextUpdate const &context_info)
 {
   ACE_GUARD_THROW_EX (ACE_SYNCH_RECURSIVE_MUTEX,
                       ace_mon,

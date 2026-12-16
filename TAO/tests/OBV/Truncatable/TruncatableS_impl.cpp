@@ -31,11 +31,7 @@ Test_impl::op1 (
  }
 
 void
-Test_impl::op2 (
-    ::OBV_TruncatableTest::TValue1 * iv,
-    char const *id,
-    ::OBV_TruncatableTest::TValue1_out ov,
-    char *&desc)
+Test_impl::op2 (::OBV_TruncatableTest::TValue1 * iv, char const *id, ::OBV_TruncatableTest::TValue1_out ov, char *&desc)
 {
   if (TAO_debug_level > 0)
     ACE_DEBUG((LM_DEBUG,
@@ -54,11 +50,7 @@ Test_impl::op2 (
 }
 
 void
-Test_impl::op3 (
-  char const *id,
-  ::OBV_TruncatableTest::TValue4 * iv,
-  ::OBV_TruncatableTest::TValue4_out ov,
-  char *&desc)
+Test_impl::op3 (char const *id, ::OBV_TruncatableTest::TValue4 * iv, ::OBV_TruncatableTest::TValue4_out ov, char *&desc)
 {
   if (TAO_debug_level > 0)
     ACE_DEBUG((LM_DEBUG,
@@ -132,10 +124,7 @@ Test_impl::op4 (
 }
 
 void
-Test_impl::op5 (CORBA::Any const &val,
-                char const *id,
-                ::OBV_TruncatableTest::TValue1_out ov,
-                char *&desc)
+Test_impl::op5 (CORBA::Any const &val, char const *id, ::OBV_TruncatableTest::TValue1_out ov, char *&desc)
 {
   ov = new ::OBV_OBV_TruncatableTest::TValue1();
   ::OBV_TruncatableTest::TValue1_var iv;

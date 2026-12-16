@@ -619,8 +619,7 @@ TAO_CEC_ProxyPushSupplier::push_to_consumer (CORBA::Any const &event)
 }
 
 void
-TAO_CEC_ProxyPushSupplier::reactive_push_to_consumer (
-    CORBA::Any const &event)
+TAO_CEC_ProxyPushSupplier::reactive_push_to_consumer (CORBA::Any const &event)
 {
   CosEventComm::PushConsumer_var consumer;
   {
@@ -740,8 +739,7 @@ TAO_CEC_ProxyPushSupplier::invoke_to_consumer (TAO_CEC_TypedEvent const &typed_e
 }
 
 void
-TAO_CEC_ProxyPushSupplier::reactive_invoke_to_consumer (
-    TAO_CEC_TypedEvent const &typed_event)
+TAO_CEC_ProxyPushSupplier::reactive_invoke_to_consumer (TAO_CEC_TypedEvent const &typed_event)
 {
   CORBA::Object_var typed_consumer_obj;
 

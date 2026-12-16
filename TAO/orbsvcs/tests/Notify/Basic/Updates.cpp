@@ -97,8 +97,7 @@ Updates::create_EC ()
 }
 
 void
-Updates::types_changed (CosNotification::EventTypeSeq const &added,
-                        CosNotification::EventTypeSeq const &removed)
+Updates::types_changed (CosNotification::EventTypeSeq const &added, CosNotification::EventTypeSeq const &removed)
 {
   if (TAO_debug_level)
     {

@@ -23,10 +23,7 @@ namespace Kokyu
 class Dispatch_Queue_Item : public ACE_Message_Block
 {
 public:
-  Dispatch_Queue_Item (
-        Dispatch_Command const *cmd,
-        QoSDescriptor const &qos_info,
-        ACE_Allocator* mb_allocator =0);
+  Dispatch_Queue_Item (Dispatch_Command const *cmd, QoSDescriptor const &qos_info, ACE_Allocator* mb_allocator =0);
 
   Dispatch_Queue_Item (
         Dispatch_Command const *cmd,
@@ -62,8 +59,7 @@ public:
   ~Dispatcher_Task () override;
   int initialize ();
 
-  int enqueue (Dispatch_Command const *cmd,
-               QoSDescriptor const &qos_info);
+  int enqueue (Dispatch_Command const *cmd, QoSDescriptor const &qos_info);
 
   /// Process the events in the queue.
   int svc () override;

@@ -368,9 +368,7 @@ int run_remote_test (Simple_Server_ptr server, ACE_TCHAR const *execute_key)
   return 0;
 }
 
-int run_abort_test (Simple_Server_ptr server,
-                    ACE_TCHAR const *request_key,
-                    ACE_TCHAR const *execute_key)
+int run_abort_test (Simple_Server_ptr server, ACE_TCHAR const *request_key, ACE_TCHAR const *execute_key)
 {
   char expected[1024], received[1024];
   if (execute_key)

@@ -33,10 +33,7 @@ class ACE_FoxReactor_Export ACE_FoxReactor : public FXObject, public ACE_Select_
 {
   FXDECLARE(ACE_FoxReactor)
 public:
-  ACE_FoxReactor (FXApp *a = nullptr,
-                 size_t size = DEFAULT_SIZE,
-                 bool restart = false,
-                 ACE_Sig_Handler * = 0);
+  ACE_FoxReactor (FXApp *a = nullptr, size_t size = DEFAULT_SIZE, bool restart = false, ACE_Sig_Handler * = 0);
   ~ACE_FoxReactor () override;
 
   void fxapplication(FXApp* a);

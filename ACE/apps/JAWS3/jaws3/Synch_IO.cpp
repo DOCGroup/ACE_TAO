@@ -83,10 +83,7 @@ JAWS_Synch_IO::send ( ACE_HANDLE handle
 }
 
 void
-JAWS_Synch_IO::send ( ACE_HANDLE handle
-                    , ACE_Message_Block *mb
-                    , JAWS_Event_Completer *completer
-                    , void *act)
+JAWS_Synch_IO::send ( ACE_HANDLE handle , ACE_Message_Block *mb , JAWS_Event_Completer *completer , void *act)
 {
   this->send (handle, mb, completer, ACE_Time_Value::zero, act);
 }
@@ -130,10 +127,7 @@ JAWS_Synch_IO::recv ( ACE_HANDLE handle
 }
 
 void
-JAWS_Synch_IO::recv ( ACE_HANDLE handle
-                    , ACE_Message_Block *mb
-                    , JAWS_Event_Completer *completer
-                    , void *act)
+JAWS_Synch_IO::recv ( ACE_HANDLE handle , ACE_Message_Block *mb , JAWS_Event_Completer *completer , void *act)
 {
   this->recv (handle, mb, completer, ACE_Time_Value::zero, act);
 }

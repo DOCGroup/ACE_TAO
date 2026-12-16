@@ -13,9 +13,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class SupplierAdminControl: public TAO_NS_Control
 {
 public:
-  SupplierAdminControl (TAO_MonitorEventChannel* ec,
-                        ACE_CString const &name,
-                        CosNotifyChannelAdmin::AdminID id)
+  SupplierAdminControl (TAO_MonitorEventChannel* ec, ACE_CString const &name, CosNotifyChannelAdmin::AdminID id)
   : TAO_NS_Control (name.c_str ()),
     ec_ (ec),
     id_ (id) {
@@ -60,9 +58,7 @@ TAO_MonitorSupplierAdmin::~TAO_MonitorSupplierAdmin ()
 }
 
 void
-TAO_MonitorSupplierAdmin::register_stats_controls (
-                                          TAO_MonitorEventChannel* mec,
-                                          ACE_CString const &base)
+TAO_MonitorSupplierAdmin::register_stats_controls (TAO_MonitorEventChannel* mec, ACE_CString const &base)
 {
   this->control_name_ = base;
   SupplierAdminControl* control = nullptr;

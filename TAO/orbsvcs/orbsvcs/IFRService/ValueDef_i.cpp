@@ -172,8 +172,7 @@ TAO_ValueDef_i::supported_interfaces_i ()
 }
 
 void
-TAO_ValueDef_i::supported_interfaces (
-    CORBA::InterfaceDefSeq const &supported_interfaces)
+TAO_ValueDef_i::supported_interfaces (CORBA::InterfaceDefSeq const &supported_interfaces)
 {
   TAO_IFR_WRITE_GUARD;
 
@@ -183,8 +182,7 @@ TAO_ValueDef_i::supported_interfaces (
 }
 
 void
-TAO_ValueDef_i::supported_interfaces_i (
-    CORBA::InterfaceDefSeq const &supported_interfaces)
+TAO_ValueDef_i::supported_interfaces_i (CORBA::InterfaceDefSeq const &supported_interfaces)
 {
   this->repo_->config ()->remove_section (this->section_key_,
                                           "supported",
@@ -514,8 +512,7 @@ TAO_ValueDef_i::abstract_base_values_i ()
 }
 
 void
-TAO_ValueDef_i::abstract_base_values (
-    CORBA::ValueDefSeq const &abstract_base_values)
+TAO_ValueDef_i::abstract_base_values (CORBA::ValueDefSeq const &abstract_base_values)
 {
   TAO_IFR_WRITE_GUARD;
 
@@ -525,8 +522,7 @@ TAO_ValueDef_i::abstract_base_values (
 }
 
 void
-TAO_ValueDef_i::abstract_base_values_i (
-    CORBA::ValueDefSeq const &abstract_base_values)
+TAO_ValueDef_i::abstract_base_values_i (CORBA::ValueDefSeq const &abstract_base_values)
 {
   this->repo_->config ()->remove_section (this->section_key_,
                                           "abstract_bases",

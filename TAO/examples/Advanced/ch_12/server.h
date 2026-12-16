@@ -86,19 +86,14 @@ public:
   CCS::Controller::ThermometerSeq* list () override;
   void
   find (CCS::Controller::SearchSeq & slist) override;
-  void change (CCS::Controller::ThermostatSeq const& tlist,
-               CORBA::Short delta) override;
+  void change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta) override;
   CCS::Thermometer_ptr
-  create_thermometer (CCS::AssetType      anum,
-                      char const *loc) override;
+  create_thermometer (CCS::AssetType      anum, char const *loc) override;
   CCS::Thermostat_ptr
-  create_thermostat (CCS::AssetType      anum,
-                     char const *loc,
-                     CCS::TempType temp) override;
+  create_thermostat (CCS::AssetType      anum, char const *loc, CCS::TempType temp) override;
 
   // Constructor and destructor
-  Controller_impl (PortableServer::POA_ptr poa,
-                   char const *asset_file);
+  Controller_impl (PortableServer::POA_ptr poa, char const *asset_file);
   ~Controller_impl () override;
 
   // Helper functions to allow access to the object map
@@ -128,8 +123,7 @@ private:
   class StrFinder
   {
   public:
-    StrFinder (CCS::Controller::SearchCriterion sc,
-               char const *str)
+    StrFinder (CCS::Controller::SearchCriterion sc, char const *str)
       : m_sc (sc), m_str (str) {}
     bool operator () (pair<CCS::AssetType const, Thermometer_impl *> & p) const
     {

@@ -643,8 +643,7 @@ ImR_Locator_i::split_key (ACE_CString &full, ACE_CString &key, Server_Info_Ptr &
 }
 
 void
-ImR_Locator_i::activate_server_by_name (char const *name, bool manual_start,
-                                        ImR_ResponseHandler *rh)
+ImR_Locator_i::activate_server_by_name (char const *name, bool manual_start, ImR_ResponseHandler *rh)
 {
   // Activate the server, starting it if necessary. Don't start MANUAL
   // servers unless manual_start=true

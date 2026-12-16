@@ -32,8 +32,7 @@ class TAO_IOR_Manipulation_impl
 public:
   TAO_IOR_Manipulation_impl ();
 
-  CORBA::Object_ptr merge_iors (
-    TAO_IOP::TAO_IOR_Manipulation::IORList const &iors) override;
+  CORBA::Object_ptr merge_iors (TAO_IOP::TAO_IOR_Manipulation::IORList const &iors) override;
 
   CORBA::Object_ptr add_profiles (
       CORBA::Object_ptr ior1, CORBA::Object_ptr ior2) override;
@@ -57,9 +56,7 @@ public:
       TAO_IOP::TAO_IOR_Property_ptr prop,
       CORBA::Object_ptr group) override;
 
-  CORBA::Boolean remove_primary_tag (
-      TAO_IOP::TAO_IOR_Property_ptr prop,
-      CORBA::Object_ptr iogr) override;
+  CORBA::Boolean remove_primary_tag (TAO_IOP::TAO_IOR_Property_ptr prop, CORBA::Object_ptr iogr) override;
 
   CORBA::ULong is_in_ior (
     CORBA::Object_ptr ior1,

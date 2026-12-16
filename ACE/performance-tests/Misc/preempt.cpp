@@ -194,8 +194,7 @@ private:
   High_Priority_Task const& high_priority_task_;
 };
 
-Low_Priority_Task::Low_Priority_Task (
-  High_Priority_Task const& high_priority_task)
+Low_Priority_Task::Low_Priority_Task (High_Priority_Task const& high_priority_task)
   : ACE_Task<ACE_SYNCH> (ACE_Thread_Manager::instance ()),
     priority_ (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO,
                                                ACE_SCOPE_THREAD)),

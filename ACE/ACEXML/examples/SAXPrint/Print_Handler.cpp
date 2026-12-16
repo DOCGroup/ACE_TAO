@@ -108,8 +108,7 @@ ACEXML_Print_Handler::startElement (ACEXML_Char const *uri,
 }
 
 void
-ACEXML_Print_Handler::startPrefixMapping (ACEXML_Char const *prefix,
-                                          ACEXML_Char const *uri)
+ACEXML_Print_Handler::startPrefixMapping (ACEXML_Char const *prefix, ACEXML_Char const *uri)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("* Event startPrefixMapping () ***************\n")));

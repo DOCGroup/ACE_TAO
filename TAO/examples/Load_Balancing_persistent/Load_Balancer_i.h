@@ -107,8 +107,7 @@ private:
    * @c make_random.  Creates a random @c Object_Group if @c random parameter is
    * true and round robin @c Object_Group otherwise.
    */
-  Load_Balancer::Object_Group_ptr make_group (int random,
-                                              char const *id);
+  Load_Balancer::Object_Group_ptr make_group (int random, char const *id);
 
   /**
    * This function factors out common code in @c random_groups and
@@ -164,8 +163,7 @@ class Object_Group_i
 {
 public:
   /// Constructor.
-  Object_Group_i (char const *id,
-                  PortableServer::POA_ptr poa);
+  Object_Group_i (char const *id, PortableServer::POA_ptr poa);
 
   /// Destructor.
   ~Object_Group_i () override;

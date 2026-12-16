@@ -396,10 +396,7 @@ Test_Supplier::Test_Supplier (ECMS_Driver *driver)
 }
 
 void
-Test_Supplier::connect (char const *name,
-                        int event_a,
-                        int event_b,
-                        RtecEventChannelAdmin::EventChannel_ptr ec)
+Test_Supplier::connect (char const *name, int event_a, int event_b, RtecEventChannelAdmin::EventChannel_ptr ec)
 {
   this->supplier_id_ = ACE::crc32 (name);
   ACE_DEBUG ((LM_DEBUG,

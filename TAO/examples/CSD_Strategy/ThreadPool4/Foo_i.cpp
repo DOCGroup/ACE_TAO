@@ -69,9 +69,7 @@ Foo_i::op5 ()
 }
 
 CORBA::Boolean
-Foo_i::op6 (
-  char const *user_name,
-  char *& message)
+Foo_i::op6 (char const *user_name, char *& message)
 {
   ACE_CString str(message);
   str += user_name;

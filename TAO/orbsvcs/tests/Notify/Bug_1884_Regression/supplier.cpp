@@ -7,8 +7,7 @@ namespace CosNotifyCommImpl
   public:
     void disconnect_structured_push_supplier () override
     {};
-    void subscription_change (CosNotification::EventTypeSeq const&,
-      CosNotification::EventTypeSeq const&) override
+    void subscription_change (CosNotification::EventTypeSeq const&, CosNotification::EventTypeSeq const&) override
     {};
   };
 }

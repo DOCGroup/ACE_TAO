@@ -52,8 +52,7 @@ namespace TAO
   class TAO_Export Transport_Selection_Guard
   {
   public:
-    static Transport_Selection_Guard *current (TAO_ORB_Core *core,
-                                               size_t tss_slot_id);
+    static Transport_Selection_Guard *current (TAO_ORB_Core *core, size_t tss_slot_id);
 
   public:
     /// Ctor

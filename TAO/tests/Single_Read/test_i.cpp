@@ -9,8 +9,7 @@ test_i::test_i (CORBA::ORB_ptr orb, const ACE_TCHAR *file_name)
 }
 
 void
-test_i::method (CORBA::ULong request_number,
-                test::data const&)
+test_i::method (CORBA::ULong request_number, test::data const&)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("server: Iteration %d @ %T\n"),

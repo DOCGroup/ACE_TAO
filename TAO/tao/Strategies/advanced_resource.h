@@ -98,8 +98,7 @@ protected:
   /// Obtain the reactor implementation
   ACE_Reactor_Impl *allocate_reactor_impl () const override;
 
-  void report_option_value_error (ACE_TCHAR const *option_name,
-                                  ACE_TCHAR const *option_value);
+  void report_option_value_error (ACE_TCHAR const *option_name, ACE_TCHAR const *option_value);
 
   void report_unsupported_error (ACE_TCHAR const *option_name);
 

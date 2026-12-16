@@ -20,8 +20,7 @@ public:
   test_i (CORBA::ORB_ptr orb, const ACE_TCHAR *file_name);
 
   // = The test interface methods.
-  void method (CORBA::ULong request_number,
-               test::data const&) override;
+  void method (CORBA::ULong request_number, test::data const&) override;
 
   void shutdown () override;
 

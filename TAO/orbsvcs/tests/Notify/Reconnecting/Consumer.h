@@ -87,8 +87,7 @@ class AnyPushConsumer_i : public virtual POA_CosNotifyComm::PushConsumer
 public:
   AnyPushConsumer_i ();
 
-  void offer_change (CosNotification::EventTypeSeq const& added,
-                     CosNotification::EventTypeSeq const& removed) override;
+  void offer_change (CosNotification::EventTypeSeq const& added, CosNotification::EventTypeSeq const& removed) override;
 
   void push (CORBA::Any const& data) override;
 

@@ -33,8 +33,7 @@ public:
   void replicate_request (FTRT::State const & state,
     RollbackOperation rollback,
     FtRtecEventChannelAdmin::ObjectId const& oid) override;
-  void add_member (FTRT::ManagerInfo const & info,
-                  CORBA::ULong object_group_ref_version) override;
+  void add_member (FTRT::ManagerInfo const & info, CORBA::ULong object_group_ref_version) override;
 
   int acquire_read () override;
   int acquire_write () override;

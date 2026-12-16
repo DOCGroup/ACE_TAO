@@ -200,8 +200,7 @@ Object_Group_Factory_i::unbind_random (char const *id)
 }
 
 Load_Balancer::Object_Group_ptr
-Object_Group_Factory_i::make_group (int random,
-                                    char const *id)
+Object_Group_Factory_i::make_group (int random, char const *id)
 {
   // Store our result here for return.
   Load_Balancer::Object_Group_var group;
@@ -536,8 +535,7 @@ Object_Group_Factory_i::update_objects ()
 
 }
 
-Object_Group_i::Object_Group_i (char const *id,
-                                PortableServer::POA_ptr poa)
+Object_Group_i::Object_Group_i (char const *id, PortableServer::POA_ptr poa)
   :poa_ (PortableServer::POA::_duplicate (poa)),
    member_id_list_ (0),
    members_ (0),

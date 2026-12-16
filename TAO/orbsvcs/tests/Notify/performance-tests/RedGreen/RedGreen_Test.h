@@ -218,8 +218,7 @@ class SlowConsumer : public RedGreen_Test_StructuredPushConsumer
 public:
   SlowConsumer (RedGreen_Test* RedGreen_Test);
 
-  void push_structured_event (
-      CosNotification::StructuredEvent const& notification) override;
+  void push_structured_event (CosNotification::StructuredEvent const& notification) override;
 };
 
 /// A supplier for the RedGreen_Test example.

@@ -1281,8 +1281,7 @@ TAO_Root_POA::create_reference_i (char const *intf,
 }
 
 CORBA::Object_ptr
-TAO_Root_POA::invoke_key_to_object_helper_i (char const *repository_id,
-                                             PortableServer::ObjectId const & id)
+TAO_Root_POA::invoke_key_to_object_helper_i (char const *repository_id, PortableServer::ObjectId const & id)
 {
   PortableInterceptor::ObjectId const &user_oid =
     reinterpret_cast <PortableInterceptor::ObjectId const &>(id);

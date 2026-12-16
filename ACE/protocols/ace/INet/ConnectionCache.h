@@ -203,15 +203,13 @@ namespace ACE
               /// Release a previously claimed connection making it
               /// available for renewed claiming.
               /// Returns true if the connection was successfully released.
-              bool release_connection (ConnectionKey const& key,
-                                    connection_type* connection);
+              bool release_connection (ConnectionKey const& key, connection_type* connection);
 
               /// Close a previously claimed connection.
               /// Deletes the actual connection object and marks the cache entry
               /// as CLOSED.
               /// Returns true is the connection was successfully closed.
-              bool close_connection (ConnectionKey const& key,
-                                    connection_type* connection);
+              bool close_connection (ConnectionKey const& key, connection_type* connection);
 
               /// Returns true if the cache contains a connection matching
               /// @a key. Cache entries with state CLOSED are not considered.

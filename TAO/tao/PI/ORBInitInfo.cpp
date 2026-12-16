@@ -43,9 +43,7 @@ TAO::Objref_Traits<TAO_ORBInitInfo>::nil ()
 }
 
 CORBA::Boolean
-TAO::Objref_Traits<TAO_ORBInitInfo>::marshal (
-    TAO_ORBInitInfo_ptr p,
-    TAO_OutputCDR & cdr)
+TAO::Objref_Traits<TAO_ORBInitInfo>::marshal (TAO_ORBInitInfo_ptr p, TAO_OutputCDR & cdr)
 {
   return p->marshal (cdr);
 }
@@ -133,9 +131,7 @@ TAO_ORBInitInfo::codec_factory ()
 }
 
 void
-TAO_ORBInitInfo::register_initial_reference (
-    char const *id,
-    CORBA::Object_ptr obj)
+TAO_ORBInitInfo::register_initial_reference (char const *id, CORBA::Object_ptr obj)
 {
   this->check_validity ();
 

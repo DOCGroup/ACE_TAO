@@ -29,9 +29,7 @@ namespace CosNotifyCommImpl
     void disconnect_structured_push_consumer () override
     {};
 
-    void offer_change (
-      CosNotification::EventTypeSeq const&,
-      CosNotification::EventTypeSeq const&) override
+    void offer_change (CosNotification::EventTypeSeq const&, CosNotification::EventTypeSeq const&) override
     {};
 
     bool received_events ()

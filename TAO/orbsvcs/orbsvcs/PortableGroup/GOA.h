@@ -178,9 +178,7 @@ protected:
   int find_group_component (CORBA::Object_ptr const the_ref,
                             PortableGroup::TagGroupTaggedComponent &group);
 
-  int find_group_component_in_profile (
-      TAO_Profile const *profile,
-      PortableGroup::TagGroupTaggedComponent &group);
+  int find_group_component_in_profile (TAO_Profile const *profile, PortableGroup::TagGroupTaggedComponent &group);
 
   int create_group_acceptors (
       CORBA::Object_ptr the_ref,

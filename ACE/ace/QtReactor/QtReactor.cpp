@@ -449,9 +449,7 @@ ACE_QtReactor::destroy_notifiers_for_handle (ACE_HANDLE handle)
 }
 
 int
-ACE_QtReactor::register_handler_i (ACE_HANDLE handle,
-                                   ACE_Event_Handler *handler,
-                                   ACE_Reactor_Mask mask)
+ACE_QtReactor::register_handler_i (ACE_HANDLE handle, ACE_Event_Handler *handler, ACE_Reactor_Mask mask)
 {
   ACE_TRACE ("ACE_QtReactor::register_handler_i");
 
@@ -482,8 +480,7 @@ ACE_QtReactor::register_handler_i (ACE_Handle_Set const &handles,
                                                  mask);
 }
 
-int ACE_QtReactor::remove_handler_i (ACE_HANDLE handle,
-                                 ACE_Reactor_Mask mask)
+int ACE_QtReactor::remove_handler_i (ACE_HANDLE handle, ACE_Reactor_Mask mask)
 {
   ACE_TRACE ("ACE_QtReactor::remove_handler_i");
 
@@ -495,8 +492,7 @@ int ACE_QtReactor::remove_handler_i (ACE_HANDLE handle,
 }
 
 int
-ACE_QtReactor::remove_handler_i (ACE_Handle_Set const &handles,
-                                 ACE_Reactor_Mask mask)
+ACE_QtReactor::remove_handler_i (ACE_Handle_Set const &handles, ACE_Reactor_Mask mask)
 {
   return ACE_Select_Reactor::remove_handler_i (handles,
                                                mask);
@@ -577,9 +573,7 @@ ACE_QtReactor::cancel_timer (ACE_Event_Handler *handler,
   }
 }
 
-int ACE_QtReactor::cancel_timer (long timer_id,
-                             void const **arg,
-                             int dont_call_handle_close)
+int ACE_QtReactor::cancel_timer (long timer_id, void const **arg, int dont_call_handle_close)
 {
   ACE_TRACE ("ACE_QtReactor::cancel_timer");
 

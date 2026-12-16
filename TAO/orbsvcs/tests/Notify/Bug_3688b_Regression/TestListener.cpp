@@ -89,8 +89,6 @@ void TestListener::disconnect_structured_push_consumer ()
 {
 }
 
-void TestListener::offer_change (
-  CosNotification::EventTypeSeq const&,
-  CosNotification::EventTypeSeq const&)
+void TestListener::offer_change (CosNotification::EventTypeSeq const&, CosNotification::EventTypeSeq const&)
 {
 }

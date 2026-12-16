@@ -51,8 +51,7 @@ protected:
   // = interface methods
   CosNotifyChannelAdmin::ProxyType MyType () override;
 
-  void connect_structured_push_supplier (
-    CosNotifyComm::StructuredPushSupplier_ptr push_supplier) override;
+  void connect_structured_push_supplier (CosNotifyComm::StructuredPushSupplier_ptr push_supplier) override;
 
   void push_structured_event (CosNotification::StructuredEvent const &notification) override;
 

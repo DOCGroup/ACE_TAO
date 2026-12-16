@@ -62,8 +62,7 @@ namespace ACE
       virtual void receive (Monitor_Control_Types::NameList const& data);
 
       /// Add a constraint, returns a unique constraint id.
-      long add_constraint (char const * expression,
-                           Control_Action* action = nullptr);
+      long add_constraint (char const * expression, Control_Action* action = nullptr);
 
       /// Remove a constraint and return the associated control action,
       /// which may be shared, for deletion or further use.

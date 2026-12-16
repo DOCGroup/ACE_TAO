@@ -24,8 +24,7 @@ class ServantList
                               ACE_TCHAR const *ior_fname_prefix);
 
     /// Activate servant and not output ior to a file.
-    void create_and_activate (unsigned num_servants,
-                              PortableServer::POA_ptr poa);
+    void create_and_activate (unsigned num_servants, PortableServer::POA_ptr poa);
 
     /// Get a (copy) of one of the object references (for a specific servant).
     T_stub_ptr objref (unsigned index);

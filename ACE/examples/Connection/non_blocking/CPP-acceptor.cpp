@@ -91,8 +91,7 @@ Svc_Handler<PEER_STREAM>::handle_input (ACE_HANDLE)
 }
 
 template <typename PEER_STREAM> int
-Svc_Handler<PEER_STREAM>::handle_timeout (ACE_Time_Value const &,
-                                          void const *)
+Svc_Handler<PEER_STREAM>::handle_timeout (ACE_Time_Value const &, void const *)
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%p\n"), ACE_TEXT ("handle_timeout")));
   return 0;
@@ -167,8 +166,7 @@ template <typename SVC_HANDLER, typename PEER_ACCEPTOR>
 IPC_Server<SVC_HANDLER, PEER_ACCEPTOR>::~IPC_Server () = default;
 
 template <typename SVC_HANDLER, typename PEER_ACCEPTOR> int
-IPC_Server<SVC_HANDLER, PEER_ACCEPTOR>::handle_close (ACE_HANDLE handle,
-                                                       ACE_Reactor_Mask mask)
+IPC_Server<SVC_HANDLER, PEER_ACCEPTOR>::handle_close (ACE_HANDLE handle, ACE_Reactor_Mask mask)
 {
   ACE_UNUSED_ARG (handle);
   ACE_UNUSED_ARG (mask);

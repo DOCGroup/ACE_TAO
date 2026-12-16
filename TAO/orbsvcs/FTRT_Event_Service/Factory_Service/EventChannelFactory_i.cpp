@@ -53,8 +53,7 @@ CORBA::Object_ptr EventChannelFactory_i::create_object (
   throw PortableGroup::ObjectNotCreated ();
 }
 
-void EventChannelFactory_i::delete_object (
-  PortableGroup::GenericFactory::FactoryCreationId const &factory_creation_id)
+void EventChannelFactory_i::delete_object (PortableGroup::GenericFactory::FactoryCreationId const &factory_creation_id)
 {
   ACE_TRACE("EventChannelFactory_i::delete_object");
   CORBA::ULong object_id;

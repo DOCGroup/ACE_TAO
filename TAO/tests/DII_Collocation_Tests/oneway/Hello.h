@@ -56,10 +56,7 @@ public:
       ::Test::Simple_Test_ptr arg3) override;
 
   virtual
-  void test_args_2 (
-      char const *arg1,
-      ::Test::Fixed_Array const arg2,
-      ::Test::TimeOfDay const & arg3);
+  void test_args_2 (char const *arg1, ::Test::Fixed_Array const arg2, ::Test::TimeOfDay const & arg3);
 
   virtual
   void test_args_3 (
@@ -71,10 +68,7 @@ public:
   char *get_string () override;
 
   virtual
-  char * test_unbounded_string (
-      char const *s1,
-      char *&s2,
-      CORBA::String_out s3);
+  char * test_unbounded_string (char const *s1, char *&s2, CORBA::String_out s3);
 
   void shutdown () override;
 

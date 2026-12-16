@@ -460,8 +460,7 @@ TAO_Stub::get_cached_policy (TAO_Cached_Policy_Type type)
 }
 
 TAO_Stub *
-TAO_Stub::set_policy_overrides (CORBA::PolicyList const &policies,
-                                CORBA::SetOverrideType set_add)
+TAO_Stub::set_policy_overrides (CORBA::PolicyList const &policies, CORBA::SetOverrideType set_add)
 {
   // Notice the use of an explicit constructor....
   std::unique_ptr<TAO_Policy_Set> policy_manager (new TAO_Policy_Set (TAO_POLICY_OBJECT_SCOPE));

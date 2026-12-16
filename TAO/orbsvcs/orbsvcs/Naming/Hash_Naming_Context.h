@@ -67,8 +67,7 @@ public:
 
   /// Remove a binding containing @a id and @a kind from the table.
   /// Return 0 on success and -1 on failure.
-  virtual int unbind (char const *id,
-                      char const *kind) = 0;
+  virtual int unbind (char const *id, char const *kind) = 0;
 
   /**
    * Find the binding containing @a id and @a kind in the table, and
@@ -77,10 +76,7 @@ public:
    * @note A duplicated object reference is assigned to @a obj, so the caller
    * is responsible for its deallocation.
    */
-  virtual int find (char const *id,
-                    char const *kind,
-                    CORBA::Object_ptr & obj,
-                    CosNaming::BindingType &type) = 0;
+  virtual int find (char const *id, char const *kind, CORBA::Object_ptr & obj, CosNaming::BindingType &type) = 0;
 };
 
 /**

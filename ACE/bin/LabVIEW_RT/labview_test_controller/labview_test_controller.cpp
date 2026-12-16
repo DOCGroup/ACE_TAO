@@ -43,9 +43,7 @@ static const char *format_errmsg (unsigned int errcode, const char *prefix);
 static const char *LogName = "acetao.log";
 static HANDLE logf = INVALID_HANDLE_VALUE;
 
-BOOL APIENTRY DllMain( HANDLE hModule,
-                       DWORD  ul_reason_for_call,
-                       LPVOID lpReserved)
+BOOL APIENTRY DllMain( HANDLE hModule, DWORD  ul_reason_for_call, LPVOID lpReserved)
 {
   if (ul_reason_for_call == DLL_PROCESS_ATTACH)
     {

@@ -27,8 +27,7 @@ class Marker
       // Accumulate the throughput statistics into <throughput>
       throughput.accumulate (this->throughput_);
     }
-  void dump_stats (ACE_TCHAR const *msg,
-                   ACE_High_Res_Timer::global_scale_factor_type gsf)
+  void dump_stats (ACE_TCHAR const *msg, ACE_High_Res_Timer::global_scale_factor_type gsf)
     {
       // Print stats
       this->throughput_.dump_results (msg, gsf);

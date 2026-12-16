@@ -2476,9 +2476,7 @@ ACEXML_Parser::parse_sddecl (ACEXML_Char*& str)
 }
 
 void
-ACEXML_Parser::prefix_mapping (ACEXML_Char const *prefix,
-                               ACEXML_Char const *uri,
-                               int start)
+ACEXML_Parser::prefix_mapping (ACEXML_Char const *prefix, ACEXML_Char const *uri, int start)
 {
   if (this->namespaces_)
     {
@@ -2494,9 +2492,7 @@ ACEXML_Parser::prefix_mapping (ACEXML_Char const *prefix,
 }
 
 int
-ACEXML_Parser::switch_input (ACEXML_CharStream* cstream,
-                             ACEXML_Char const *systemId,
-                             ACEXML_Char const *publicId)
+ACEXML_Parser::switch_input (ACEXML_CharStream* cstream, ACEXML_Char const *systemId, ACEXML_Char const *publicId)
 {
   ACEXML_InputSource* input = 0;
   ACE_NEW_RETURN (input, ACEXML_InputSource (cstream), -1);
@@ -2504,9 +2500,7 @@ ACEXML_Parser::switch_input (ACEXML_CharStream* cstream,
 }
 
 int
-ACEXML_Parser::switch_input (ACEXML_InputSource* input,
-                             ACEXML_Char const *systemId,
-                             ACEXML_Char const *publicId)
+ACEXML_Parser::switch_input (ACEXML_InputSource* input, ACEXML_Char const *systemId, ACEXML_Char const *publicId)
 {
   ACEXML_LocatorImpl* locator = 0;
   if (!systemId)

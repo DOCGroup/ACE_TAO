@@ -39,14 +39,12 @@ TAO_Notify_EventType::init_i (char const *domain_name, char const *type_name)
   this->recompute_hash ();
 }
 
-TAO_Notify_EventType::TAO_Notify_EventType (char const *domain_name,
-                                            char const *type_name)
+TAO_Notify_EventType::TAO_Notify_EventType (char const *domain_name, char const *type_name)
 {
   this->init_i (domain_name, type_name);
 }
 
-TAO_Notify_EventType::TAO_Notify_EventType (
-    CosNotification::EventType const& event_type)
+TAO_Notify_EventType::TAO_Notify_EventType (CosNotification::EventType const& event_type)
 {
   this->init_i (event_type.domain_name.in (), event_type.type_name.in ());
 }

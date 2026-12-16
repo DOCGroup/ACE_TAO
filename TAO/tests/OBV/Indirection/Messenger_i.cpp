@@ -24,8 +24,7 @@ char * Messenger_i::receive_boxedvalue (::demo::value::idl::boxedValue * b)
   return CORBA::string_dup (os.str ().c_str ());
 }
 
-char * Messenger_i::receive_long (::demo::value::idl::boxedLong *p1,
-                            ::demo::value::idl::boxedLong *p2)
+char * Messenger_i::receive_long (::demo::value::idl::boxedLong *p1, ::demo::value::idl::boxedLong *p2)
 {
   std::ostringstream os;
   if (p1 == 0 || p2 == 0)
@@ -38,8 +37,7 @@ char * Messenger_i::receive_long (::demo::value::idl::boxedLong *p1,
   return CORBA::string_dup (os.str ().c_str ());
 }
 
-char * Messenger_i::receive_string (::demo::value::idl::boxedString *s1,
-                              ::demo::value::idl::boxedString *s2)
+char * Messenger_i::receive_string (::demo::value::idl::boxedString *s1, ::demo::value::idl::boxedString *s2)
 {
   std::ostringstream os;
   if (s1 == 0 || s2 == 0)

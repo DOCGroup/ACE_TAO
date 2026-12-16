@@ -20,9 +20,7 @@ class TAO_Transport_Mux_Strategy;
 class TAO_Export TAO_Bind_Dispatcher_Guard
 {
 public:
-  TAO_Bind_Dispatcher_Guard (CORBA::ULong request_id,
-                             TAO_Reply_Dispatcher *rd,
-                             TAO_Transport_Mux_Strategy *tms);
+  TAO_Bind_Dispatcher_Guard (CORBA::ULong request_id, TAO_Reply_Dispatcher *rd, TAO_Transport_Mux_Strategy *tms);
 
   ~TAO_Bind_Dispatcher_Guard ();
 

@@ -14,8 +14,7 @@ public:
     StructuredEventConsumer_i &operator= (StructuredEventConsumer_i const &) = delete;
     StructuredEventConsumer_i &operator= (StructuredEventConsumer_i &&) = delete;
 
-    void push_structured_event (
-      CosNotification::StructuredEvent const &notification) override;
+    void push_structured_event (CosNotification::StructuredEvent const &notification) override;
 
     void offer_change (CosNotification::EventTypeSeq const &added,
                        CosNotification::EventTypeSeq const &removed) override;

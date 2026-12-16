@@ -49,8 +49,7 @@ Foo_B_i::op5()
 }
 
 CORBA::Boolean
-Foo_B_i::op6(TimeOfDay const & t,
-             char*& message)
+Foo_B_i::op6(TimeOfDay const & t, char*& message)
 {
   this->op_count_[5] ++;
   char buf [20];

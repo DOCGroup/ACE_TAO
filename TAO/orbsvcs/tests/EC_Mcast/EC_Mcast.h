@@ -391,8 +391,7 @@ private:
   int parse_config_file ();
   // parse the command line arguments
 
-  int parse_name_list (FILE* file, int n, char** names,
-                       char const *error_msg);
+  int parse_name_list (FILE* file, int n, char** names, char const *error_msg);
 
   /// Skips blank characters in the file.
   int skip_blanks (FILE* file,

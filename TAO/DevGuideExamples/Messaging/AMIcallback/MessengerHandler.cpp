@@ -13,11 +13,7 @@ MessengerHandler::~MessengerHandler ()
 {
 }
 
-void MessengerHandler::send_message (
-   CORBA::Boolean ami_return_val,
-   char const *message,
-   CORBA::Long time
-   )
+void MessengerHandler::send_message (CORBA::Boolean ami_return_val, char const *message, CORBA::Long time)
 {
   if (ami_return_val)
   {

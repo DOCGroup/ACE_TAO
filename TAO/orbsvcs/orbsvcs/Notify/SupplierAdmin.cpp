@@ -79,8 +79,7 @@ TAO_Notify_SupplierAdmin::destroy ()
 }
 
 TAO_Notify::Topology_Object*
-TAO_Notify_SupplierAdmin::load_child (ACE_CString const &type,
-  CORBA::Long id, TAO_Notify::NVPList const &attrs)
+TAO_Notify_SupplierAdmin::load_child (ACE_CString const &type, CORBA::Long id, TAO_Notify::NVPList const &attrs)
 {
   TAO_Notify::Topology_Object* result = this;
   if (type == "proxy_push_consumer")

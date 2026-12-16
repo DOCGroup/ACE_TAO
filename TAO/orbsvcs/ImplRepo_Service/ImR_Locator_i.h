@@ -151,9 +151,7 @@ public:
   void activate_server_by_info (const Server_Info_Ptr &si,
                                 ImR_ResponseHandler *rh);
 
-  void activate_server_by_name (char const *name,
-                                bool manual_start,
-                                ImR_ResponseHandler *rh);
+  void activate_server_by_name (char const *name, bool manual_start, ImR_ResponseHandler *rh);
 
   bool split_key (ACE_CString &full, ACE_CString &key, Server_Info_Ptr &si);
 

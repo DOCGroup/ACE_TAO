@@ -81,8 +81,7 @@ TAO_AV_Callback::receive_frame (ACE_Message_Block * /*frame*/,
 }
 
 int
-TAO_AV_Callback::receive_control_frame (ACE_Message_Block *,
-                                        ACE_Addr const &)
+TAO_AV_Callback::receive_control_frame (ACE_Message_Block *, ACE_Addr const &)
 {
   return 0;
 }

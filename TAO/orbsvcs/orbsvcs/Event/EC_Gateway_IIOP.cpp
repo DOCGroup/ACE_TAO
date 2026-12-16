@@ -184,8 +184,7 @@ TAO_EC_Gateway_IIOP::reconnect_consumer_ec()
 }
 
 void
-TAO_EC_Gateway_IIOP::update_consumer (
-    RtecEventChannelAdmin::ConsumerQOS const &c_qos)
+TAO_EC_Gateway_IIOP::update_consumer (RtecEventChannelAdmin::ConsumerQOS const &c_qos)
 {
   if (c_qos.dependencies.length () == 0)
     return;
@@ -231,8 +230,7 @@ TAO_EC_Gateway_IIOP::cleanup_consumer_proxies_i ()
 }
 
 void
-TAO_EC_Gateway_IIOP::update_consumer_i (
-    RtecEventChannelAdmin::ConsumerQOS const &c_qos)
+TAO_EC_Gateway_IIOP::update_consumer_i (RtecEventChannelAdmin::ConsumerQOS const &c_qos)
 {
   this->close_i ();
 
@@ -246,8 +244,7 @@ TAO_EC_Gateway_IIOP::update_consumer_i (
 }
 
 void
-TAO_EC_Gateway_IIOP::open_i (
-    RtecEventChannelAdmin::ConsumerQOS const &c_qos)
+TAO_EC_Gateway_IIOP::open_i (RtecEventChannelAdmin::ConsumerQOS const &c_qos)
 {
   // Connect as a supplier to the consumer event channel.
   RtecEventChannelAdmin::SupplierAdmin_var supplier_admin =
@@ -414,8 +411,7 @@ TAO_EC_Gateway_IIOP::open_i (
 }
 
 void
-TAO_EC_Gateway_IIOP::update_supplier (
-    RtecEventChannelAdmin::SupplierQOS const &)
+TAO_EC_Gateway_IIOP::update_supplier (RtecEventChannelAdmin::SupplierQOS const &)
 {
   // Do nothing...
 }

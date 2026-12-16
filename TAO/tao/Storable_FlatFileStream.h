@@ -126,9 +126,7 @@ namespace TAO
   // Factory Methods
 
     /// Create the stream that can operate on a disk file
-    virtual Storable_Base *create_stream (const ACE_CString & file,
-                                          char const *mode,
-                                          bool = false);
+    virtual Storable_Base *create_stream (const ACE_CString & file, char const *mode, bool = false);
   private:
     static bool is_nfs (const ACE_CString &dir);
     ACE_CString directory_;

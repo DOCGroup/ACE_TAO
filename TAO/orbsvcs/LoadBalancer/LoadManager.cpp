@@ -34,9 +34,7 @@ usage (ACE_TCHAR const * cmd)
 }
 
 void
-parse_args (int argc,
-            ACE_TCHAR * argv[],
-            int & default_strategy)
+parse_args (int argc, ACE_TCHAR * argv[], int & default_strategy)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:s:i:t:h"));
 

@@ -19,8 +19,7 @@ TAO_Notify_Constraint_Expr::TAO_Notify_Constraint_Expr ()
 TAO_Notify_Constraint_Expr::~TAO_Notify_Constraint_Expr () = default;
 
 void
-TAO_Notify_Constraint_Expr::save_persistent (
-  TAO_Notify::Topology_Saver &saver)
+TAO_Notify_Constraint_Expr::save_persistent (TAO_Notify::Topology_Saver &saver)
 {
   CosNotification::EventTypeSeq& event_types = this->constr_expr.event_types;
   CORBA::ULong len = event_types.length ();
@@ -37,8 +36,7 @@ TAO_Notify_Constraint_Expr::save_persistent (
 }
 
 void
-TAO_Notify_Constraint_Expr::load_attrs(
-  TAO_Notify::NVPList const &attrs)
+TAO_Notify_Constraint_Expr::load_attrs(TAO_Notify::NVPList const &attrs)
 {
   TAO_Notify_Object::load_attrs (attrs);
   char const* expr = nullptr;
@@ -49,10 +47,7 @@ TAO_Notify_Constraint_Expr::load_attrs(
 }
 
 TAO_Notify::Topology_Object*
-TAO_Notify_Constraint_Expr::load_child (
-  ACE_CString const &type,
-  CORBA::Long id,
-  TAO_Notify::NVPList const &attrs)
+TAO_Notify_Constraint_Expr::load_child (ACE_CString const &type, CORBA::Long id, TAO_Notify::NVPList const &attrs)
 {
   ACE_UNUSED_ARG (id);
   TAO_Notify::Topology_Object* result = this;
@@ -558,8 +553,7 @@ TAO_Notify_ETCL_Filter::load_attrs(TAO_Notify::NVPList const &attrs)
 }
 
 TAO_Notify::Topology_Object*
-TAO_Notify_ETCL_Filter::load_child (ACE_CString const &type,
-  CORBA::Long, TAO_Notify::NVPList const &attrs)
+TAO_Notify_ETCL_Filter::load_child (ACE_CString const &type, CORBA::Long, TAO_Notify::NVPList const &attrs)
 {
   TAO_Notify::Topology_Object* result = this;
   if (type == "constraint")

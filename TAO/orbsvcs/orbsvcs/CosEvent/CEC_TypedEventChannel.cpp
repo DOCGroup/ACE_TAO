@@ -17,9 +17,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_CEC_TypedEventChannel::
-TAO_CEC_TypedEventChannel (TAO_CEC_TypedEventChannel_Attributes const &attr,
-                           TAO_CEC_Factory *factory,
-                           int own_factory)
+TAO_CEC_TypedEventChannel (TAO_CEC_TypedEventChannel_Attributes const &attr, TAO_CEC_Factory *factory, int own_factory)
   : typed_supplier_poa_ (PortableServer::POA::_duplicate (attr.typed_supplier_poa)),
     typed_consumer_poa_ (PortableServer::POA::_duplicate (attr.typed_consumer_poa)),
     orb_ (CORBA::ORB::_duplicate (attr.orb)),

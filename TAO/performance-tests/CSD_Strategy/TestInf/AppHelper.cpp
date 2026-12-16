@@ -1,9 +1,7 @@
 #include "AppHelper.h"
 
 void
-AppHelper::ref_to_file (CORBA::ORB_ptr orb,
-                        CORBA::Object_ptr obj,
-                        ACE_TCHAR const *filename)
+AppHelper::ref_to_file (CORBA::ORB_ptr orb, CORBA::Object_ptr obj, ACE_TCHAR const *filename)
 {
   CORBA::String_var ior = orb->object_to_string (obj);
 
@@ -42,8 +40,7 @@ AppHelper::create_poa (char const *name,
 }
 
 CORBA::Object_ptr
-AppHelper::activate_servant (PortableServer::POA_ptr poa,
-                             PortableServer::Servant servant)
+AppHelper::activate_servant (PortableServer::POA_ptr poa, PortableServer::Servant servant)
 {
   // Activate the servant using the Child POA.
   PortableServer::ObjectId_var oid

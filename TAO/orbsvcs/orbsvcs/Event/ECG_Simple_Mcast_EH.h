@@ -52,8 +52,7 @@ public:
   /// To insure proper resource clean up, if open () is successful,
   /// the user MUST call shutdown () when handler is no longer needed
   /// (and its reactor still exists).
-  int open (char const *mcast_addr,
-            ACE_TCHAR const *net_if = nullptr);
+  int open (char const *mcast_addr, ACE_TCHAR const *net_if = nullptr);
 
   /// TAO_ECG_Handler_Shutdown method.
   /// Unsubscribe from the reactor and close the datagram.

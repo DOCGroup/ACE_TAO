@@ -793,9 +793,7 @@ Test_ECG::push_supplier (void * /* cookie */,
 }
 
 void
-Test_ECG::push_consumer (void *consumer_cookie,
-                         ACE_hrtime_t arrival,
-                         RtecEventComm::EventSet const& events)
+Test_ECG::push_consumer (void *consumer_cookie, ACE_hrtime_t arrival, RtecEventComm::EventSet const& events)
 {
   int ID =
     (reinterpret_cast<Test_Consumer**> (consumer_cookie)
