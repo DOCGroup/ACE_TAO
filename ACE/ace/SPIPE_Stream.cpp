@@ -23,10 +23,7 @@ ACE_SPIPE_Stream::dump () const
 
 // Simple-minded do nothing constructor.
 
-ACE_SPIPE_Stream::ACE_SPIPE_Stream ()
-{
-  // ACE_TRACE ("ACE_SPIPE_Stream::ACE_SPIPE_Stream");
-}
+ACE_SPIPE_Stream::ACE_SPIPE_Stream () = default;
 
 // Send N char *ptrs and int lengths.  Note that the char *'s precede
 // the ints (basically, an varargs version of writev).  The count N is
