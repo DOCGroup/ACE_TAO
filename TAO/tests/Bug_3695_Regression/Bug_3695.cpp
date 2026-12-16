@@ -10,6 +10,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 #else /* TAO_HAS_IIOP */
 
 #include "tao/IIOP_Profile.h"
+#include "tao/IIOP_EndpointsC.h"
 
 #include <cstring>
 #include <memory>
@@ -24,6 +25,41 @@ struct IIOP_Profile_Deleter
     }
   }
 };
+
+static bool
+test_rt_endpoints (TAO_IIOP_Profile &profile)
+{
+#if defined (ACE_HAS_IPV6)
+  TAO_IIOP_Endpoint *const last = static_cast<TAO_IIOP_Endpoint *> (profile.endpoint ()->next ()->next ());
+  last->host ("fe80::2%test");
+  char const *const expected_host = "fe80::2";
+#else
+  char const *const expected_host = "localhost";
+#endif
+  if (profile.encode_endpoints () != 0)
+    {
+      return false;
+    }
+  IOP::TaggedComponent component;
+  component.tag = TAO_TAG_ENDPOINTS;
+  if (!profile.tagged_components ().get_component (component))
+    {
+      return false;
+    }
+  TAO_InputCDR input (reinterpret_cast<char const *> (component.component_data.get_buffer ()),
+                      component.component_data.length ());
+  CORBA::Boolean byte_order {};
+  if (!input.read_boolean (byte_order))
+    {
+      return false;
+    }
+  input.reset_byte_order (byte_order);
+  TAO::IIOPEndpointSequence endpoints;
+  return (input >> endpoints) && input.length () == 0 && endpoints.length () == 3 &&
+         endpoints[0].port == 9238 && endpoints[1].port == 9239 && endpoints[1].priority == 1 &&
+         endpoints[2].port == 9240 && endpoints[2].priority == 2 &&
+         std::strcmp (endpoints[2].host.in (), expected_host) == 0;
+}
 
 #if defined (ACE_HAS_IPV6)
 static bool
@@ -75,8 +111,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     new TAO_IIOP_Profile ("localhost", 9238, okey,
                           addr, version, orb_core)};
   std::unique_ptr<TAO_IIOP_Endpoint> endpoint2 {std::make_unique<TAO_IIOP_Endpoint> (addr2, 0)};
+  endpoint2->priority (1);
   test_profile->add_endpoint (endpoint2.release ());
   std::unique_ptr<TAO_IIOP_Endpoint> endpoint3 {std::make_unique<TAO_IIOP_Endpoint> (addr3, 0)};
+  endpoint3->priority (2);
+  endpoint3->host ("localhost");
   test_profile->add_endpoint (endpoint3.release ());
   test_profile->encode_alternate_endpoints ();
 
@@ -94,7 +133,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // 3. The result of demarshalling should be equivalent to the original
 
-  return (test_profile->is_equivalent (test_profile2.get ()) ? 0 : 1);
+  if (!test_profile->is_equivalent (test_profile2.get ()))
+    {
+      return 1;
+    }
+  if (!test_rt_endpoints (*test_profile))
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "Incorrect RT IIOP endpoint sequence\n"), 1);
+    }
+  return 0;
 }
 
 #endif /* TAO_HAS_IIOP */

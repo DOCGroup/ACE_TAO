@@ -724,68 +724,34 @@ TAO_IIOP_Profile::encode_alternate_endpoints ()
 int
 TAO_IIOP_Profile::encode_endpoints ()
 {
-  CORBA::ULong actual_count {};
-
-  TAO_IIOP_Endpoint const *endpoint = std::addressof (this->endpoint_);
-
-  // Count the number of endpoints that needs to be encoded
-  for (CORBA::ULong c {};
-       c != this->count_;
-       ++c)
-    {
-      if (endpoint->is_encodable_)
-        {
-          ++actual_count;
-        }
-
-      endpoint = endpoint->next_;
-    }
-
-  // Create a data structure and fill it with endpoint info for wire
-  // transfer.
-  // We include information for the head of the list
-  // together with other endpoints because even though its addressing
-  // info is transmitted using standard ProfileBody components, its
-  // priority is not!
-
+  // Include the primary endpoint because its priority is absent from the profile body.
   TAO::IIOPEndpointSequence endpoints;
-  endpoints.length (actual_count);
-
-  endpoint = std::addressof (this->endpoint_);
-
-  for (CORBA::ULong i {};
-       i < actual_count;
-       ++i)
+  endpoints.length (this->count_);
+  CORBA::ULong encoded {};
+  TAO_IIOP_Endpoint const *endpoint = std::addressof (this->endpoint_);
+  for (CORBA::ULong i {}; i < this->count_; ++i, endpoint = endpoint->next_)
     {
-      if (endpoint->is_encodable_)
+      if (!endpoint->is_encodable_)
         {
-#if defined (ACE_HAS_IPV6)
-          if (endpoint->is_ipv6_decimal_)
-            {
-              // Don't publish scopeid if included.
-              ACE_CString tmp (endpoint->host ());
-              ACE_CString::size_type const pos = tmp.find ('%');
-              if (pos != ACE_CString::npos)
-                {
-                  tmp = tmp.substr (0, pos + 1);
-                  tmp[pos] = '\0';
-                  endpoints[i].host = tmp.c_str ();
-                }
-              else
-                {
-                  endpoints[i].host = tmp.c_str ();
-                }
-            }
-          else
-#endif /* ACE_HAS_IPV6 */
-            {
-              endpoints[i].host = endpoint->host ();
-            }
-          endpoints[i].port = endpoint->port ();
-          endpoints[i].priority = endpoint->priority ();
+          continue;
         }
-      endpoint = endpoint->next_;
+
+      TAO::IIOP_Endpoint_Info &info = endpoints[encoded++];
+      info.host = endpoint->host ();
+#if defined (ACE_HAS_IPV6)
+      if (endpoint->is_ipv6_decimal_)
+        {
+          char *const scope = std::strchr (info.host.inout (), '%');
+          if (scope != nullptr)
+            {
+              *scope = '\0';
+            }
+        }
+#endif
+      info.port = endpoint->port ();
+      info.priority = endpoint->priority ();
     }
+  endpoints.length (encoded);
 
   // Encode the data structure.
   TAO_OutputCDR out_cdr;
