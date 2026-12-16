@@ -33,6 +33,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Event_Serv_Export TAO_CEC_Event_Loader : public TAO_Object_Loader
 {
 public:
+  TAO_CEC_Event_Loader (const TAO_CEC_Event_Loader &) = delete;
+  TAO_CEC_Event_Loader &operator= (const TAO_CEC_Event_Loader &) = delete;
+  TAO_CEC_Event_Loader (TAO_CEC_Event_Loader &&) = delete;
+  TAO_CEC_Event_Loader &operator= (TAO_CEC_Event_Loader &&) = delete;
   /// Constructor
   TAO_CEC_Event_Loader ();
 
@@ -88,11 +92,6 @@ protected:
   /// The name used when binding to the NamingService.
   CosNaming::Name channel_name_;
 
-private:
-  TAO_CEC_Event_Loader (const TAO_CEC_Event_Loader &) = delete;
-  TAO_CEC_Event_Loader &operator= (const TAO_CEC_Event_Loader &) = delete;
-  TAO_CEC_Event_Loader (TAO_CEC_Event_Loader &&) = delete;
-  TAO_CEC_Event_Loader &operator= (TAO_CEC_Event_Loader &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

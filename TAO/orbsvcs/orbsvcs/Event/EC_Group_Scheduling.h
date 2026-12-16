@@ -26,6 +26,10 @@
 class TAO_RTEvent_Serv_Export TAO_EC_Group_Scheduling : public TAO_EC_Scheduling_Strategy
 {
 public:
+  TAO_EC_Group_Scheduling (TAO_EC_Group_Scheduling const &) = delete;
+  TAO_EC_Group_Scheduling (TAO_EC_Group_Scheduling &&) = delete;
+  TAO_EC_Group_Scheduling& operator= (TAO_EC_Group_Scheduling const &) = delete;
+  TAO_EC_Group_Scheduling& operator= (TAO_EC_Group_Scheduling &&) = delete;
   TAO_EC_Group_Scheduling ();
 
   // Read EC_Scheduling_Strategy.h for more details
@@ -36,11 +40,6 @@ public:
                                TAO_EC_ProxyPushConsumer *consumer,
                                TAO_EC_Supplier_Filter *filter) override;
 
-private:
-  TAO_EC_Group_Scheduling (TAO_EC_Group_Scheduling const &) = delete;
-  TAO_EC_Group_Scheduling (TAO_EC_Group_Scheduling &&) = delete;
-  TAO_EC_Group_Scheduling& operator= (TAO_EC_Group_Scheduling const &) = delete;
-  TAO_EC_Group_Scheduling& operator= (TAO_EC_Group_Scheduling &&) = delete;
 };
 
 #if defined (__ACE_INLINE__)

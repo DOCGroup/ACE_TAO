@@ -40,6 +40,11 @@ using TAO_COIOP_SVC_HANDLER = ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>;
 class TAO_Strategies_Export TAO_COIOP_Transport : public TAO_Transport
 {
 public:
+  TAO_COIOP_Transport () = delete;
+  TAO_COIOP_Transport (TAO_COIOP_Transport const &) = delete;
+  TAO_COIOP_Transport &operator= (TAO_COIOP_Transport const &) = delete;
+  TAO_COIOP_Transport (TAO_COIOP_Transport &&) = delete;
+  TAO_COIOP_Transport &operator= (TAO_COIOP_Transport &&) = delete;
   TAO_COIOP_Transport (TAO_COIOP_Connection_Handler *handler,
                        TAO_ORB_Core *orb_core);
 
@@ -91,12 +96,6 @@ public:
                     ACE_Time_Value *max_time_wait = nullptr) override;
 
 private:
-  TAO_COIOP_Transport () = delete;
-  TAO_COIOP_Transport (TAO_COIOP_Transport const &) = delete;
-  TAO_COIOP_Transport &operator= (TAO_COIOP_Transport const &) = delete;
-  TAO_COIOP_Transport (TAO_COIOP_Transport &&) = delete;
-  TAO_COIOP_Transport &operator= (TAO_COIOP_Transport &&) = delete;
-
   /// The connection service handler used for accessing lower layer
   /// communication protocols.
   TAO_COIOP_Connection_Handler *connection_handler_;

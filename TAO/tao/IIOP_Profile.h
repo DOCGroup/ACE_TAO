@@ -35,6 +35,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Export TAO_IIOP_Profile : public TAO_Profile
 {
 public:
+  TAO_IIOP_Profile () = delete;
   static const char object_key_delimiter_;
 
   /// Return the char string prefix.
@@ -166,8 +167,6 @@ protected:
 
   /// Number of endpoints in the list headed by <endpoint_>.
   CORBA::ULong count_;
-private:
-  TAO_IIOP_Profile () = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

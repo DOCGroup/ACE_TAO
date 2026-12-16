@@ -278,9 +278,9 @@ namespace XMLSchema
   private:
     NCName<C> const &id_;
 
+  public:
     IdentityProvider (IdentityProvider const &) = delete;
     IdentityProvider (IdentityProvider &&) = delete;
-
     IdentityProvider &operator= (IdentityProvider const &) = delete;
     IdentityProvider &operator= (IdentityProvider &&) = delete;
   };

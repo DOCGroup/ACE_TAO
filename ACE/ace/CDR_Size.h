@@ -36,6 +36,10 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_SizeCDR
 {
 public:
+  ACE_SizeCDR (ACE_SizeCDR const&) = delete;
+  ACE_SizeCDR& operator= (ACE_SizeCDR const&) = delete;
+  ACE_SizeCDR (ACE_SizeCDR&&) = delete;
+  ACE_SizeCDR& operator= (ACE_SizeCDR&&) = delete;
   ACE_SizeCDR (ACE_CDR::Octet major_version = ACE_CDR_GIOP_MAJOR_VERSION,
                ACE_CDR::Octet minor_version = ACE_CDR_GIOP_MINOR_VERSION);
 
@@ -125,11 +129,6 @@ public:
                size_t align);
 
 private:
-  ACE_SizeCDR (ACE_SizeCDR const&) = delete;
-  ACE_SizeCDR& operator= (ACE_SizeCDR const&) = delete;
-  ACE_SizeCDR (ACE_SizeCDR&&) = delete;
-  ACE_SizeCDR& operator= (ACE_SizeCDR&&) = delete;
-
   ACE_CDR::Boolean write_1 (ACE_CDR::Octet const *x);
   ACE_CDR::Boolean write_2 (ACE_CDR::UShort const *x);
   ACE_CDR::Boolean write_4 (ACE_CDR::ULong const *x);

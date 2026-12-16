@@ -29,6 +29,10 @@ class TAO_FtNaming_Export TAO_FT_Storable_Naming_Context :
       public TAO_Storable_Naming_Context
 {
 public:
+  TAO_FT_Storable_Naming_Context (TAO_FT_Storable_Naming_Context const &) = delete;
+  TAO_FT_Storable_Naming_Context (TAO_FT_Storable_Naming_Context &&) = delete;
+  TAO_FT_Storable_Naming_Context &operator= (TAO_FT_Storable_Naming_Context const &) = delete;
+  TAO_FT_Storable_Naming_Context &operator= (TAO_FT_Storable_Naming_Context &&) = delete;
   /**
    * Constructor that takes in preallocated data structure and takes
    * ownership of it.  Derived class from TAO_Persistent_Naming_Context
@@ -92,11 +96,6 @@ protected:
   bool stale_;
   TAO_FT_Naming_Replication_Manager *replicator_;
 
-private:
-  TAO_FT_Storable_Naming_Context (TAO_FT_Storable_Naming_Context const &) = delete;
-  TAO_FT_Storable_Naming_Context (TAO_FT_Storable_Naming_Context &&) = delete;
-  TAO_FT_Storable_Naming_Context &operator= (TAO_FT_Storable_Naming_Context const &) = delete;
-  TAO_FT_Storable_Naming_Context &operator= (TAO_FT_Storable_Naming_Context &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

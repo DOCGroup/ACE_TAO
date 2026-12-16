@@ -48,6 +48,11 @@ template <typename CHAR_TYPE>
 class ACE_Arg_Shifter_T
 {
 public:
+  /// Copy Constructor should not be used.
+  ACE_Arg_Shifter_T (ACE_Arg_Shifter_T const &) = delete;
+
+  /// Assignment '=' operator should not be used.
+  ACE_Arg_Shifter_T operator= (ACE_Arg_Shifter_T const &) = delete;
   /**
    * Initialize the ACE_Arg_Shifter to the vector over which to
    * iterate. Optionally, also provide the temporary array for
@@ -180,12 +185,6 @@ public:
   int num_ignored_args () const;
 
 private:
-  /// Copy Constructor should not be used.
-  ACE_Arg_Shifter_T (ACE_Arg_Shifter_T const &) = delete;
-
-  /// Assignment '=' operator should not be used.
-  ACE_Arg_Shifter_T operator= (ACE_Arg_Shifter_T const &) = delete;
-
   /// Refactor the constructor logic.
   void init ();
 

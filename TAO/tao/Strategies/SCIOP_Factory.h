@@ -29,6 +29,10 @@ class TAO_Strategies_Export TAO_SCIOP_Protocol_Factory
 : public TAO_Protocol_Factory
 {
 public:
+  TAO_SCIOP_Protocol_Factory (TAO_SCIOP_Protocol_Factory const &) = delete;
+  TAO_SCIOP_Protocol_Factory &operator= (TAO_SCIOP_Protocol_Factory const &) = delete;
+  TAO_SCIOP_Protocol_Factory (TAO_SCIOP_Protocol_Factory &&) = delete;
+  TAO_SCIOP_Protocol_Factory &operator= (TAO_SCIOP_Protocol_Factory &&) = delete;
   TAO_SCIOP_Protocol_Factory ();
   ~TAO_SCIOP_Protocol_Factory () override = default;
 
@@ -50,11 +54,6 @@ public:
   TAO_Connector *make_connector () override;
   int requires_explicit_endpoint () const override;
 
-private:
-  TAO_SCIOP_Protocol_Factory (TAO_SCIOP_Protocol_Factory const &) = delete;
-  TAO_SCIOP_Protocol_Factory &operator= (TAO_SCIOP_Protocol_Factory const &) = delete;
-  TAO_SCIOP_Protocol_Factory (TAO_SCIOP_Protocol_Factory &&) = delete;
-  TAO_SCIOP_Protocol_Factory &operator= (TAO_SCIOP_Protocol_Factory &&) = delete;
 };
 
 ACE_STATIC_SVC_DECLARE_EXPORT (TAO_Strategies, TAO_SCIOP_Protocol_Factory)

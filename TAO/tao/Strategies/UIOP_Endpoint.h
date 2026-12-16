@@ -32,6 +32,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Strategies_Export TAO_UIOP_Endpoint : public TAO_Endpoint
 {
 public:
+  TAO_UIOP_Endpoint (TAO_UIOP_Endpoint const &) = delete;
+  TAO_UIOP_Endpoint &operator= (TAO_UIOP_Endpoint const &) = delete;
+  TAO_UIOP_Endpoint (TAO_UIOP_Endpoint &&) = delete;
+  TAO_UIOP_Endpoint &operator= (TAO_UIOP_Endpoint &&) = delete;
   friend class TAO_UIOP_Profile;
 
   TAO_UIOP_Endpoint ();
@@ -71,11 +75,6 @@ public:
   /// @}
 
 private:
-  TAO_UIOP_Endpoint (TAO_UIOP_Endpoint const &) = delete;
-  TAO_UIOP_Endpoint &operator= (TAO_UIOP_Endpoint const &) = delete;
-  TAO_UIOP_Endpoint (TAO_UIOP_Endpoint &&) = delete;
-  TAO_UIOP_Endpoint &operator= (TAO_UIOP_Endpoint &&) = delete;
-
   /// Cached instance of @c ACE_UNIX_Addr for use in making
   /// invocations, etc.
   ACE_UNIX_Addr object_addr_;

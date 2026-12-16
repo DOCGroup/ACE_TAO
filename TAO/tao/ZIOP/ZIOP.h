@@ -33,6 +33,10 @@ class TAO_ServerRequest;
 class TAO_ZIOP_Export TAO_ZIOP_Loader : public TAO_ZIOP_Adapter
 {
 public:
+  TAO_ZIOP_Loader (TAO_ZIOP_Loader const &) = delete;
+  TAO_ZIOP_Loader &operator= (TAO_ZIOP_Loader const &) = delete;
+  TAO_ZIOP_Loader (TAO_ZIOP_Loader &&) = delete;
+  TAO_ZIOP_Loader &operator= (TAO_ZIOP_Loader &&) = delete;
   TAO_ZIOP_Loader () = default;
 
   ~TAO_ZIOP_Loader () override;
@@ -55,11 +59,6 @@ public:
   static char const * ziop_compressorid_name (::Compression::CompressorId st);
 
 private:
-  TAO_ZIOP_Loader (TAO_ZIOP_Loader const &) = delete;
-  TAO_ZIOP_Loader &operator= (TAO_ZIOP_Loader const &) = delete;
-  TAO_ZIOP_Loader (TAO_ZIOP_Loader &&) = delete;
-  TAO_ZIOP_Loader &operator= (TAO_ZIOP_Loader &&) = delete;
-
   /// Set to true after init is called.
   bool initialized_ {false};
 

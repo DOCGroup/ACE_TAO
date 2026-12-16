@@ -37,6 +37,9 @@ template <typename T>
 class TAO_Value_Var_T : private TAO_Base_var
 {
 public:
+  /// Prevent widening assignment.
+  TAO_Value_Var_T (TAO_Base_var const &) = delete;
+  void operator= (TAO_Base_var const &) = delete;
   TAO_Value_Var_T ();
   TAO_Value_Var_T (T *);
   TAO_Value_Var_T (TAO_Value_Var_T<T> const &);
@@ -69,11 +72,6 @@ public:
   T * ptr () const;
 
 private:
-  /// Prevent widening assignment.
-  TAO_Value_Var_T (TAO_Base_var const &) = delete;
-  void operator= (TAO_Base_var const &) = delete;
-
-private:
   T * ptr_ {};
 };
 
@@ -86,6 +84,8 @@ template <typename T>
 class TAO_Value_Out_T
 {
 public:
+  /// Assignment from _var not allowed.
+  TAO_Value_Out_T &operator= (TAO_Value_Var_T<T> const &) = delete;
   TAO_Value_Out_T (T *&);
   TAO_Value_Out_T (TAO_Value_Var_T<T> &);
   TAO_Value_Out_T (TAO_Value_Out_T<T> const &);
@@ -100,8 +100,6 @@ public:
 
 private:
   T *& ptr_;
-  /// Assignment from _var not allowed.
-  TAO_Value_Out_T &operator= (TAO_Value_Var_T<T> const &) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

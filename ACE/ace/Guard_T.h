@@ -59,6 +59,8 @@ class ACE_Guard
 {
 public:
   ACE_Guard () = delete;
+  void operator= (const ACE_Guard<ACE_LOCK> &) = delete;
+  ACE_Guard (const ACE_Guard<ACE_LOCK> &) = delete;
   ACE_Guard (ACE_LOCK &l);
 
   /// Implicitly and automatically acquire (or try to acquire) the
@@ -114,9 +116,6 @@ protected:
   /// Keeps track of whether we acquired the lock or failed.
   int owner_;
 
-private:
-  void operator= (const ACE_Guard<ACE_LOCK> &) = delete;
-  ACE_Guard (const ACE_Guard<ACE_LOCK> &) = delete;
 };
 
 /**
@@ -231,6 +230,10 @@ template <class ACE_LOCK>
 class ACE_TSS_Guard
 {
 public:
+  ACE_TSS_Guard (ACE_TSS_Guard &&) = delete;
+  ACE_TSS_Guard &operator= (ACE_TSS_Guard &&) = delete;
+  void operator= (const ACE_TSS_Guard<ACE_LOCK> &) = delete;
+  ACE_TSS_Guard (const ACE_TSS_Guard<ACE_LOCK> &) = delete;
   /// Implicitly and automatically acquire the thread-specific lock.
   ACE_TSS_Guard (ACE_LOCK &lock, bool block = true);
 
@@ -277,10 +280,6 @@ private:
   using Guard_Type = ACE_Guard<ACE_LOCK>;
   // FUZZ: enable check_for_ACE_Guard
 
-  void operator= (const ACE_TSS_Guard<ACE_LOCK> &) = delete;
-  ACE_TSS_Guard (const ACE_TSS_Guard<ACE_LOCK> &) = delete;
-  ACE_TSS_Guard (ACE_TSS_Guard &&) = delete;
-  ACE_TSS_Guard &operator= (ACE_TSS_Guard &&) = delete;
 };
 
 /**

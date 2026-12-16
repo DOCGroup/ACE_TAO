@@ -63,6 +63,10 @@ protected:
 class Peer_Router_Context : public ACE_Acceptor<Peer_Handler, ACE_SOCK_ACCEPTOR>
 {
 public:
+  Peer_Router_Context (Peer_Router_Context const &) = delete;
+  Peer_Router_Context (Peer_Router_Context &&) = delete;
+  Peer_Router_Context &operator= (Peer_Router_Context const &) = delete;
+  Peer_Router_Context &operator= (Peer_Router_Context &&) = delete;
   Peer_Router_Context (u_short port);
   // Constructor.
 
@@ -114,10 +118,6 @@ private:
 
   /// Private to ensure dynamic allocation.
   ~Peer_Router_Context ();
-  Peer_Router_Context (Peer_Router_Context const &) = delete;
-  Peer_Router_Context (Peer_Router_Context &&) = delete;
-  Peer_Router_Context &operator= (Peer_Router_Context const &) = delete;
-  Peer_Router_Context &operator= (Peer_Router_Context &&) = delete;
   // Private to ensure dynamic allocation.
 
   /// Friend used to avoid compiler warnings for the private destructor.
@@ -135,6 +135,10 @@ private:
  */
 class Peer_Router : public ACE_Task<ACE_SYNCH>
 {
+public:
+  Peer_Router (Peer_Router &&) = delete;
+  Peer_Router &operator= (Peer_Router &&) = delete;
+
 protected:
   Peer_Router (Peer_Router_Context *prc);
   // Initialization method.
@@ -156,8 +160,6 @@ private:
 
   // = Prevent copies and pass-by-value.
   Peer_Router (Peer_Router const &);
-  Peer_Router (Peer_Router &&) = delete;
-  Peer_Router &operator= (Peer_Router &&) = delete;
   void operator= (Peer_Router const &);
 };
 

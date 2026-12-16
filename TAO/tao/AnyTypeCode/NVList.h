@@ -74,7 +74,6 @@ namespace CORBA
     friend class Request;
 
   public:
-
     NamedValue (NamedValue const &) = delete;
     NamedValue (NamedValue &&) = delete;
     NamedValue &operator= (NamedValue const &) = delete;
@@ -156,7 +155,6 @@ namespace CORBA
     friend class Request;
 
   public:
-
     NVList (NVList const &) = delete;
     NVList (NVList &&) = delete;
     NVList &operator= (NVList const &) = delete;

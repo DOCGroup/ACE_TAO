@@ -35,6 +35,10 @@ class TAO_Log_Serv_Export TAO_Hash_Iterator_i
   : public TAO_Iterator_i
 {
 public:
+  TAO_Hash_Iterator_i (TAO_Hash_Iterator_i const &) = delete;
+  TAO_Hash_Iterator_i (TAO_Hash_Iterator_i &&) = delete;
+  TAO_Hash_Iterator_i &operator= (TAO_Hash_Iterator_i const &) = delete;
+  TAO_Hash_Iterator_i &operator= (TAO_Hash_Iterator_i &&) = delete;
   TAO_Hash_Iterator_i (PortableServer::POA_ptr poa,
                        ACE_Reactor * reactor,
                        TAO_Hash_LogRecordStore * recordstore,
@@ -51,11 +55,6 @@ public:
                                CORBA::ULong how_many) override;
 
 private:
-  TAO_Hash_Iterator_i (TAO_Hash_Iterator_i const &) = delete;
-  TAO_Hash_Iterator_i (TAO_Hash_Iterator_i &&) = delete;
-  TAO_Hash_Iterator_i &operator= (TAO_Hash_Iterator_i const &) = delete;
-  TAO_Hash_Iterator_i &operator= (TAO_Hash_Iterator_i &&) = delete;
-
   /// Pointer to record store
   TAO_Hash_LogRecordStore * recordstore_;
 

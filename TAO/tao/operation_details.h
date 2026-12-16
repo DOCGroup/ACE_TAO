@@ -59,6 +59,10 @@ class TAO_Reply_Dispatcher;
 class TAO_Export TAO_Operation_Details
 {
 public:
+  TAO_Operation_Details (TAO_Operation_Details const &) = delete;
+  TAO_Operation_Details &operator= (TAO_Operation_Details const &) = delete;
+  TAO_Operation_Details (TAO_Operation_Details &&) = delete;
+  TAO_Operation_Details &operator= (TAO_Operation_Details &&) = delete;
   TAO_Operation_Details () = delete;
   /// Declare FW_Server_Request_Wrapper a friend
   /// This friendship makes the FW_Server_Request_Wrapper be able to
@@ -172,11 +176,6 @@ public:
   void reply_dispatcher (TAO_Reply_Dispatcher *rd);
 
 private:
-
-  TAO_Operation_Details (TAO_Operation_Details const &) = delete;
-  TAO_Operation_Details &operator= (TAO_Operation_Details const &) = delete;
-  TAO_Operation_Details (TAO_Operation_Details &&) = delete;
-  TAO_Operation_Details &operator= (TAO_Operation_Details &&) = delete;
   /// Name of the operation being invoked.
   char const *opname_;
 

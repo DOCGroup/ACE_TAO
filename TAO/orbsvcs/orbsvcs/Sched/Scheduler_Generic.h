@@ -24,6 +24,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTSched_Export Scheduler_Generic : public ACE_Scheduler
 {
 public:
+  Scheduler_Generic (const Scheduler_Generic &) = delete;
+  Scheduler_Generic (Scheduler_Generic &&) = delete;
+  Scheduler_Generic &operator= (const Scheduler_Generic &) = delete;
+  Scheduler_Generic &operator= (Scheduler_Generic &&) = delete;
   Scheduler_Generic ();
   ~Scheduler_Generic () override;
 
@@ -118,10 +122,6 @@ private:
   void print_schedule ();
   /// @}
 
-  Scheduler_Generic (const Scheduler_Generic &) = delete;
-  Scheduler_Generic (Scheduler_Generic &&) = delete;
-  Scheduler_Generic &operator= (const Scheduler_Generic &) = delete;
-  Scheduler_Generic &operator= (Scheduler_Generic &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

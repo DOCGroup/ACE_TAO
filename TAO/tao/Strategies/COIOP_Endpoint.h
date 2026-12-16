@@ -34,6 +34,10 @@ class TAO_COIOP_Connection_Handler;
 class TAO_Strategies_Export TAO_COIOP_Endpoint : public TAO_Endpoint
 {
 public:
+  TAO_COIOP_Endpoint (TAO_COIOP_Endpoint const &) = delete;
+  TAO_COIOP_Endpoint &operator= (TAO_COIOP_Endpoint const &) = delete;
+  TAO_COIOP_Endpoint (TAO_COIOP_Endpoint &&) = delete;
+  TAO_COIOP_Endpoint &operator= (TAO_COIOP_Endpoint &&) = delete;
   friend class TAO_COIOP_Profile;
   friend class TAO_SSLIOP_Profile;
 
@@ -68,11 +72,6 @@ public:
   ACE_Utils::UUID const &uuid () const;
 
 private:
-  TAO_COIOP_Endpoint (TAO_COIOP_Endpoint const &) = delete;
-  TAO_COIOP_Endpoint &operator= (TAO_COIOP_Endpoint const &) = delete;
-  TAO_COIOP_Endpoint (TAO_COIOP_Endpoint &&) = delete;
-  TAO_COIOP_Endpoint &operator= (TAO_COIOP_Endpoint &&) = delete;
-
   /// UUID uniquely identifying this COIOP endpoint
   mutable ACE_Utils::UUID uuid_;
 

@@ -32,6 +32,10 @@ class TAO_Export TAO_Asynch_Queued_Message : public TAO_Queued_Message
 {
 public:
   TAO_Asynch_Queued_Message () = delete;
+  TAO_Asynch_Queued_Message (TAO_Asynch_Queued_Message const &) = delete;
+  TAO_Asynch_Queued_Message &operator= (TAO_Asynch_Queued_Message const &) = delete;
+  TAO_Asynch_Queued_Message (TAO_Asynch_Queued_Message &&) = delete;
+  TAO_Asynch_Queued_Message &operator= (TAO_Asynch_Queued_Message &&) = delete;
   /**
    * @param contents The message block chain that must be sent.
    *
@@ -97,12 +101,6 @@ protected:
                              ACE_Time_Value const &abs_timeout,
                              ACE_Allocator *alloc,
                              bool is_heap_allocated);
-
-private:
-  TAO_Asynch_Queued_Message (TAO_Asynch_Queued_Message const &) = delete;
-  TAO_Asynch_Queued_Message &operator= (TAO_Asynch_Queued_Message const &) = delete;
-  TAO_Asynch_Queued_Message (TAO_Asynch_Queued_Message &&) = delete;
-  TAO_Asynch_Queued_Message &operator= (TAO_Asynch_Queued_Message &&) = delete;
 
 private:
   /// The number of bytes in the buffer

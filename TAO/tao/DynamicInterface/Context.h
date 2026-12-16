@@ -120,6 +120,10 @@ namespace CORBA
   class TAO_DynamicInterface_Export ContextList
   {
   public:
+    ContextList (ContextList const &) = delete;
+    ContextList &operator= (ContextList const &) = delete;
+    ContextList (ContextList &&) = delete;
+    ContextList &operator= (ContextList &&) = delete;
     ContextList () = default;
 
     /// Constructor - initialize given a length and an array of
@@ -165,11 +169,6 @@ namespace CORBA
     using _out_type = CORBA::ContextList_out;
 
   private:
-    ContextList (ContextList const &) = delete;
-    ContextList &operator= (ContextList const &) = delete;
-    ContextList (ContextList &&) = delete;
-    ContextList &operator= (ContextList &&) = delete;
-
     /// Reference counter.
     std::atomic<uint32_t> refcount_ { 1 };
 

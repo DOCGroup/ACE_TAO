@@ -17,6 +17,10 @@
 class TestShutdown : public ACE_Event_Handler
 {
 public:
+  TestShutdown (TestShutdown const &) = delete;
+  TestShutdown (TestShutdown &&) = delete;
+  TestShutdown &operator= (TestShutdown const &) = delete;
+  TestShutdown &operator= (TestShutdown &&) = delete;
   TestShutdown (CORBA::ORB_ptr orb)
     : orb_(CORBA::ORB::_duplicate (orb))
   {
@@ -45,11 +49,6 @@ public:
   }
 
 private:
-
-  TestShutdown (TestShutdown const &) = delete;
-  TestShutdown (TestShutdown &&) = delete;
-  TestShutdown &operator= (TestShutdown const &) = delete;
-  TestShutdown &operator= (TestShutdown &&) = delete;
   CORBA::ORB_var orb_;
 
   ACE_Sig_Handler shutdown_;

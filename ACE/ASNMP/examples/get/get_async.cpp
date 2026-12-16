@@ -32,6 +32,9 @@
 class getapp : public Snmp_Result
 {
 public:
+  getapp (getapp &&) = delete;
+  getapp &operator= (getapp const &) = delete;
+  getapp &operator= (getapp &&) = delete;
   getapp(int argc, char **argv); // process command line args
   int valid() const;             // verify transaction can proceed
   int run();                     //  issue transaction
@@ -41,9 +44,6 @@ public:
 
 private:
   getapp(getapp const&);
-  getapp (getapp &&) = delete;
-  getapp &operator= (getapp const &) = delete;
-  getapp &operator= (getapp &&) = delete;
 
   UdpAddress address_;
   Pdu pdu_;                                // construct a request Pdu

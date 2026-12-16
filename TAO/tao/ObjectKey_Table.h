@@ -80,6 +80,10 @@ namespace TAO
   class TAO_Export ObjectKey_Table
   {
   public:
+    ObjectKey_Table (ObjectKey_Table const &) = delete;
+    ObjectKey_Table &operator= (ObjectKey_Table const &) = delete;
+    ObjectKey_Table (ObjectKey_Table &&) = delete;
+    ObjectKey_Table &operator= (ObjectKey_Table &&) = delete;
     /// Default Constructor and destructor..
     ObjectKey_Table ();
 
@@ -110,11 +114,6 @@ namespace TAO
     int unbind_i (Refcounted_ObjectKey *&key);
 
   private:
-    ObjectKey_Table (ObjectKey_Table const &) = delete;
-    ObjectKey_Table &operator= (ObjectKey_Table const &) = delete;
-    ObjectKey_Table (ObjectKey_Table &&) = delete;
-    ObjectKey_Table &operator= (ObjectKey_Table &&) = delete;
-
     /// Some useful typedefs.
     using TABLE = ACE_RB_Tree<TAO::ObjectKey,
                               TAO::Refcounted_ObjectKey *,

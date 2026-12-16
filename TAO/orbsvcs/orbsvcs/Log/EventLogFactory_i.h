@@ -44,6 +44,10 @@ class TAO_EventLog_Serv_Export TAO_EventLogFactory_i :
 
 {
 public:
+  TAO_EventLogFactory_i (TAO_EventLogFactory_i const &) = delete;
+  TAO_EventLogFactory_i (TAO_EventLogFactory_i &&) = delete;
+  TAO_EventLogFactory_i & operator= (TAO_EventLogFactory_i const &) = delete;
+  TAO_EventLogFactory_i & operator= (TAO_EventLogFactory_i &&) = delete;
   /// @name Initialization and termination
   /// @{
   TAO_EventLogFactory_i ();
@@ -101,11 +105,6 @@ protected:
   /// The ConsumerAdmin that the EventLogFactory supports.
   CosEventChannelAdmin::ConsumerAdmin_var consumer_admin_;
 
-private:
-  TAO_EventLogFactory_i (TAO_EventLogFactory_i const &) = delete;
-  TAO_EventLogFactory_i (TAO_EventLogFactory_i &&) = delete;
-  TAO_EventLogFactory_i & operator= (TAO_EventLogFactory_i const &) = delete;
-  TAO_EventLogFactory_i & operator= (TAO_EventLogFactory_i &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

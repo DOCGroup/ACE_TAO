@@ -53,6 +53,8 @@ namespace TAO
         public ::CORBA::LocalObject
     {
     public:
+      Current (const Current &) = delete;
+      void operator= (const Current &) = delete;
       using _ptr_type = Current_ptr;
       using _var_type = Current_var;
       using _out_type = Current_out;
@@ -124,10 +126,6 @@ namespace TAO
 
       /// Return the TSS SSLIOP::Current implementation.
       Current_Impl *implementation ();
-
-    private:
-      Current (const Current &) = delete;
-      void operator= (const Current &) = delete;
 
     private:
       /// TSS slot assigned to this object.

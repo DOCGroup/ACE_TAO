@@ -25,16 +25,16 @@ namespace TAO
       public ::TAO::CompressorFactory
     {
       public:
-        Lzo_CompressorFactory ();
-
-        ::Compression::Compressor_ptr get_compressor (
-            ::Compression::CompressionLevel compression_level) override;
-       private:
          Lzo_CompressorFactory (Lzo_CompressorFactory const &) = delete;
          Lzo_CompressorFactory &operator= (Lzo_CompressorFactory const &) = delete;
          Lzo_CompressorFactory (Lzo_CompressorFactory &&) = delete;
          Lzo_CompressorFactory &operator= (Lzo_CompressorFactory &&) = delete;
+        Lzo_CompressorFactory ();
 
+        ::Compression::Compressor_ptr get_compressor (
+            ::Compression::CompressionLevel compression_level) override;
+
+       private:
          ::Compression::Compressor_var compressor_;
     };
 }

@@ -37,6 +37,11 @@ class TAO_IOR_Parser;
 class TAO_Export TAO_Parser_Registry
 {
 public:
+  /// The parser registry should not be copied.
+  TAO_Parser_Registry (TAO_Parser_Registry const &) = delete;
+  TAO_Parser_Registry &operator= (TAO_Parser_Registry const &) = delete;
+  TAO_Parser_Registry (TAO_Parser_Registry &&) = delete;
+  TAO_Parser_Registry &operator= (TAO_Parser_Registry &&) = delete;
   TAO_Parser_Registry ();
 
   ~TAO_Parser_Registry ();
@@ -53,13 +58,6 @@ public:
   using Parser_Iterator = TAO_IOR_Parser**;
   Parser_Iterator begin () const;
   Parser_Iterator end () const;
-
-private:
-  /// The parser registry should not be copied.
-  TAO_Parser_Registry (TAO_Parser_Registry const &) = delete;
-  TAO_Parser_Registry &operator= (TAO_Parser_Registry const &) = delete;
-  TAO_Parser_Registry (TAO_Parser_Registry &&) = delete;
-  TAO_Parser_Registry &operator= (TAO_Parser_Registry &&) = delete;
 
 private:
   /// List of parsers

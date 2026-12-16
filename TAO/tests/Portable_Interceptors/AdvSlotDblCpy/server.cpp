@@ -177,6 +177,10 @@ namespace
 class InvokeMeImpl: public virtual POA_InvokeMe
 {
 public:
+  InvokeMeImpl (InvokeMeImpl const &) = delete;
+  InvokeMeImpl (InvokeMeImpl &&) = delete;
+  InvokeMeImpl & operator = (InvokeMeImpl const &) = delete;
+  InvokeMeImpl & operator = (InvokeMeImpl &&) = delete;
   InvokeMeImpl (ORB_ptr orb)
       : orb_ (ORB::_duplicate (orb))
   {
@@ -197,11 +201,6 @@ public:
   //FUZZ: enable check_for_lack_ACE_OS
 
 private:
-
-  InvokeMeImpl (InvokeMeImpl const &) = delete;
-  InvokeMeImpl (InvokeMeImpl &&) = delete;
-  InvokeMeImpl & operator = (InvokeMeImpl const &) = delete;
-  InvokeMeImpl & operator = (InvokeMeImpl &&) = delete;
   ORB_var orb_;
 };
 

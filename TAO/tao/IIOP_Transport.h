@@ -45,6 +45,11 @@ class TAO_Adapter;
 class TAO_Export TAO_IIOP_Transport : public TAO_Transport
 {
 public:
+  TAO_IIOP_Transport () = delete;
+  TAO_IIOP_Transport (TAO_IIOP_Transport const &) = delete;
+  TAO_IIOP_Transport &operator= (TAO_IIOP_Transport const &) = delete;
+  TAO_IIOP_Transport (TAO_IIOP_Transport &&) = delete;
+  TAO_IIOP_Transport &operator= (TAO_IIOP_Transport &&) = delete;
   TAO_IIOP_Transport (TAO_IIOP_Connection_Handler *handler,
                       TAO_ORB_Core *orb_core);
 
@@ -104,7 +109,6 @@ public:
   /// @}
 
 private:
-  TAO_IIOP_Transport () = delete;
   /// Set the Bidirectional context info in the service context list
   void set_bidir_context_info (TAO_Operation_Details &opdetails) override;
 
@@ -114,11 +118,6 @@ private:
   int get_listen_point (IIOP::ListenPointList &listen_point_list,
                         TAO_Acceptor *acceptor);
 private:
-
-  TAO_IIOP_Transport (TAO_IIOP_Transport const &) = delete;
-  TAO_IIOP_Transport &operator= (TAO_IIOP_Transport const &) = delete;
-  TAO_IIOP_Transport (TAO_IIOP_Transport &&) = delete;
-  TAO_IIOP_Transport &operator= (TAO_IIOP_Transport &&) = delete;
   /// The connection service handler used for accessing lower layer
   /// communication protocols.
   TAO_IIOP_Connection_Handler *connection_handler_;

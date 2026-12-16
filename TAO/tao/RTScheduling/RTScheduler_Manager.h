@@ -26,6 +26,10 @@ class TAO_RTScheduler_Export TAO_RTScheduler_Manager :
   public virtual ::CORBA::LocalObject
 {
 public:
+  TAO_RTScheduler_Manager (TAO_RTScheduler_Manager const &) = delete;
+  void operator= (TAO_RTScheduler_Manager const &) = delete;
+  TAO_RTScheduler_Manager (TAO_RTScheduler_Manager &&) = delete;
+  void operator= (TAO_RTScheduler_Manager &&) = delete;
   TAO_RTScheduler_Manager () = default;
 
   /// Constructor.
@@ -54,10 +58,6 @@ protected:
   ~TAO_RTScheduler_Manager () override = default;
 
 private:
-  TAO_RTScheduler_Manager (TAO_RTScheduler_Manager const &) = delete;
-  void operator= (TAO_RTScheduler_Manager const &) = delete;
-  TAO_RTScheduler_Manager (TAO_RTScheduler_Manager &&) = delete;
-  void operator= (TAO_RTScheduler_Manager &&) = delete;
   TAO_ORB_Core *orb_ {};
 
 private:
@@ -68,6 +68,8 @@ class TAO_RTScheduler_Export TAO_RTScheduler_Manager_var
   : private TAO_Base_var
 {
 public:
+  TAO_RTScheduler_Manager_var (TAO_Base_var const &rhs) = delete;
+  TAO_RTScheduler_Manager_var &operator= (TAO_Base_var const &rhs) = delete;
   TAO_RTScheduler_Manager_var ();
   TAO_RTScheduler_Manager_var (TAO_RTScheduler_Manager_ptr);
   TAO_RTScheduler_Manager_var (TAO_RTScheduler_Manager_var const &); // copy constructor
@@ -95,8 +97,6 @@ public:
 
 private:
   TAO_RTScheduler_Manager_ptr ptr_;
-  TAO_RTScheduler_Manager_var (TAO_Base_var const &rhs) = delete;
-  TAO_RTScheduler_Manager_var &operator= (TAO_Base_var const &rhs) = delete;
 };
 
 class TAO_RTScheduler_Export TAO_RTScheduler_Manager_out

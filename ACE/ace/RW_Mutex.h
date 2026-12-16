@@ -32,6 +32,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_RW_Mutex
 {
 public:
+  void operator= (const ACE_RW_Mutex &) = delete;
+  ACE_RW_Mutex (const ACE_RW_Mutex &) = delete;
   /// Initialize a readers/writer lock.
   ACE_RW_Mutex (int type = USYNC_THREAD,
                 ACE_TCHAR const *name = nullptr,
@@ -116,9 +118,6 @@ protected:
   /// remove() on the same object, which is a bad idea anyway...
   bool removed_;
 
-private:
-  void operator= (const ACE_RW_Mutex &) = delete;
-  ACE_RW_Mutex (const ACE_RW_Mutex &) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

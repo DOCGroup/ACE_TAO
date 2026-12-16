@@ -27,6 +27,8 @@ class ACE_Time_Value;
 class ACE_Export ACE_Semaphore
 {
 public:
+  void operator= (const ACE_Semaphore &) = delete;
+  ACE_Semaphore (const ACE_Semaphore &) = delete;
   /// Initialize the semaphore, with initial value of "count".
   ACE_Semaphore (unsigned int count = 1, // By default make this unlocked.
                  int type = USYNC_THREAD,
@@ -146,9 +148,6 @@ protected:
   /// remove () on the same object, which is a bad idea anyway...
   bool removed_;
 
-private:
-  void operator= (const ACE_Semaphore &) = delete;
-  ACE_Semaphore (const ACE_Semaphore &) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

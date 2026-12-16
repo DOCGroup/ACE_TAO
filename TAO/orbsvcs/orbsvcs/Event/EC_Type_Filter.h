@@ -32,6 +32,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTEvent_Serv_Export TAO_EC_Type_Filter : public TAO_EC_Filter
 {
 public:
+  TAO_EC_Type_Filter (TAO_EC_Type_Filter const &) = delete;
+  TAO_EC_Type_Filter (TAO_EC_Type_Filter &&) = delete;
+  TAO_EC_Type_Filter& operator= (TAO_EC_Type_Filter const &) = delete;
+  TAO_EC_Type_Filter& operator= (TAO_EC_Type_Filter &&) = delete;
   /// Constructor.
   TAO_EC_Type_Filter (RtecEventComm::EventHeader const& header);
 
@@ -52,11 +56,6 @@ public:
                                 TAO_EC_QOS_Info const &qos_info) override;
 
 private:
-  TAO_EC_Type_Filter (TAO_EC_Type_Filter const &) = delete;
-  TAO_EC_Type_Filter (TAO_EC_Type_Filter &&) = delete;
-  TAO_EC_Type_Filter& operator= (TAO_EC_Type_Filter const &) = delete;
-  TAO_EC_Type_Filter& operator= (TAO_EC_Type_Filter &&) = delete;
-
   /// Filter an EventSet that contains more than one event.
   int filter_set (RtecEventComm::EventSet const& event,
                   TAO_EC_QOS_Info& qos_info);

@@ -31,6 +31,10 @@ class TAO_Log_Serv_Export TAO_Log_Flush_Handler
   : public ACE_Event_Handler
 {
 public:
+  TAO_Log_Flush_Handler (TAO_Log_Flush_Handler const &) = delete;
+  TAO_Log_Flush_Handler (TAO_Log_Flush_Handler &&) = delete;
+  TAO_Log_Flush_Handler &operator= (TAO_Log_Flush_Handler const &) = delete;
+  TAO_Log_Flush_Handler &operator= (TAO_Log_Flush_Handler &&) = delete;
   TAO_Log_Flush_Handler (ACE_Reactor * reactor,
                          TAO_Log_i * log,
                          ACE_Time_Value const & interval);
@@ -46,11 +50,6 @@ public:
   int handle_timeout (ACE_Time_Value const & tv, void const * arg) override;
 
 private:
-  TAO_Log_Flush_Handler (TAO_Log_Flush_Handler const &) = delete;
-  TAO_Log_Flush_Handler (TAO_Log_Flush_Handler &&) = delete;
-  TAO_Log_Flush_Handler &operator= (TAO_Log_Flush_Handler const &) = delete;
-  TAO_Log_Flush_Handler &operator= (TAO_Log_Flush_Handler &&) = delete;
-
   long timer_id_;
   ACE_Reactor * reactor_;
   TAO_Log_i * log_;

@@ -52,6 +52,8 @@ namespace TAO_PG
     using NamedValueVec = ACE_Vector<NamedValue, 10>;
 
   public:
+    Properties_Encoder (const Properties_Encoder & rhs) = delete;
+    Properties_Encoder & operator = (const Properties_Encoder & rhs) = delete;
     /**
      * Construct an empty set of properties.
      */
@@ -72,9 +74,6 @@ namespace TAO_PG
      */
     void encode (PortableGroup::Properties * property_set) const;
 
-  private:
-    Properties_Encoder (const Properties_Encoder & rhs) = delete;
-    Properties_Encoder & operator = (const Properties_Encoder & rhs) = delete;
   private:
     NamedValueVec values_;
   };

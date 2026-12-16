@@ -36,6 +36,10 @@ namespace TAO
   {
   public:
     QtResource_Factory () = delete;
+    QtResource_Factory (QtResource_Factory const &) = delete;
+    QtResource_Factory &operator= (QtResource_Factory const &) = delete;
+    QtResource_Factory (QtResource_Factory &&) = delete;
+    QtResource_Factory &operator= (QtResource_Factory &&) = delete;
     QtResource_Factory (QApplication *qapp_);
 
   protected:
@@ -43,11 +47,6 @@ namespace TAO
     ACE_Reactor_Impl *reactor_impl () override;
 
   private:
-    QtResource_Factory (QtResource_Factory const &) = delete;
-    QtResource_Factory &operator= (QtResource_Factory const &) = delete;
-    QtResource_Factory (QtResource_Factory &&) = delete;
-    QtResource_Factory &operator= (QtResource_Factory &&) = delete;
-
     /// Reactor created by this factory.
     ACE_QtReactor *reactor_impl_ {};
 

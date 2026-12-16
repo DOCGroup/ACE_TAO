@@ -10,10 +10,10 @@ class CSD_PT_TestServant_Export Foo_i : public virtual POA_Foo
   public:
     Foo_i();
     ~Foo_i() override;
-  Foo_i (Foo_i const &) = delete;
-  Foo_i (Foo_i &&) = delete;
-  Foo_i &operator= (Foo_i const &) = delete;
-  Foo_i &operator= (Foo_i &&) = delete;
+    Foo_i (Foo_i const &) = delete;
+    Foo_i (Foo_i &&) = delete;
+    Foo_i &operator= (Foo_i const &) = delete;
+    Foo_i &operator= (Foo_i &&) = delete;
 
     void op1() override;
 

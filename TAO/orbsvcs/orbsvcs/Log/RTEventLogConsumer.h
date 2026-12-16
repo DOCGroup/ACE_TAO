@@ -49,6 +49,10 @@ class TAO_RTEventLogFactory_i;
 class TAO_RTEventLog_Serv_Export TAO_Rtec_LogConsumer : public virtual POA_RtecEventComm::PushConsumer
 {
 public:
+  TAO_Rtec_LogConsumer (TAO_Rtec_LogConsumer const &) = delete;
+  TAO_Rtec_LogConsumer (TAO_Rtec_LogConsumer &&) = delete;
+  TAO_Rtec_LogConsumer & operator= (TAO_Rtec_LogConsumer const &) = delete;
+  TAO_Rtec_LogConsumer & operator= (TAO_Rtec_LogConsumer &&) = delete;
   /// Constructor.
   TAO_Rtec_LogConsumer (TAO_RTEventLog_i * log);
 
@@ -64,11 +68,6 @@ private:
   /// This method will call TAO_Log_i::log() to write
   /// the event to the Log.
   void push (RtecEventComm::EventSet const & events) override;
-
-  TAO_Rtec_LogConsumer (TAO_Rtec_LogConsumer const &) = delete;
-  TAO_Rtec_LogConsumer (TAO_Rtec_LogConsumer &&) = delete;
-  TAO_Rtec_LogConsumer & operator= (TAO_Rtec_LogConsumer const &) = delete;
-  TAO_Rtec_LogConsumer & operator= (TAO_Rtec_LogConsumer &&) = delete;
 
   /// ProxyPushSupplier used to connect to RTEventLog.
   RtecEventChannelAdmin::ProxyPushSupplier_var supplier_proxy_;

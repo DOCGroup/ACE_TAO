@@ -27,6 +27,11 @@ class TAO_Connector;
 class TAO_Export TAO_Protocol_Factory : public ACE_Service_Object
 {
 public:
+  TAO_Protocol_Factory () = delete;
+  TAO_Protocol_Factory (TAO_Protocol_Factory const &) = delete;
+  TAO_Protocol_Factory &operator= (TAO_Protocol_Factory const &) = delete;
+  TAO_Protocol_Factory (TAO_Protocol_Factory &&) = delete;
+  TAO_Protocol_Factory &operator= (TAO_Protocol_Factory &&) = delete;
   TAO_Protocol_Factory (CORBA::ULong tag);
   ~TAO_Protocol_Factory () override;
 
@@ -67,12 +72,6 @@ public:
   virtual int requires_explicit_endpoint () const = 0;
 
 private:
-  TAO_Protocol_Factory () = delete;
-
-  TAO_Protocol_Factory (TAO_Protocol_Factory const &) = delete;
-  TAO_Protocol_Factory &operator= (TAO_Protocol_Factory const &) = delete;
-  TAO_Protocol_Factory (TAO_Protocol_Factory &&) = delete;
-  TAO_Protocol_Factory &operator= (TAO_Protocol_Factory &&) = delete;
   /// IOP protocol tag.
   CORBA::ULong const tag_;
 };

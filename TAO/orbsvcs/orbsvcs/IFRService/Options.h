@@ -30,6 +30,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_IFRService_Export Options
 {
 public:
+  Options (Options const &) = delete;
+  Options (Options &&) = delete;
+  Options &operator= (Options const &) = delete;
+  Options &operator= (Options &&) = delete;
   Options ();
 
   ~Options();
@@ -57,11 +61,6 @@ public:
   int support_multicast_discovery () const;
 
 private:
-  Options (Options const &) = delete;
-  Options (Options &&) = delete;
-  Options &operator= (Options const &) = delete;
-  Options &operator= (Options &&) = delete;
-
   /// File where the IOR of the server object is stored.
   std::string ior_output_file_;
 

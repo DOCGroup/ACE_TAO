@@ -29,6 +29,10 @@
 class TAO_LB_Push_Handler : public ACE_Event_Handler
 {
 public:
+  TAO_LB_Push_Handler (TAO_LB_Push_Handler const &) = delete;
+  TAO_LB_Push_Handler (TAO_LB_Push_Handler &&) = delete;
+  TAO_LB_Push_Handler & operator= (TAO_LB_Push_Handler const &) = delete;
+  TAO_LB_Push_Handler & operator= (TAO_LB_Push_Handler &&) = delete;
   TAO_LB_Push_Handler (CosLoadBalancing::LoadMonitor_ptr monitor,
                        PortableGroup::Location const & location,
                        CosLoadBalancing::LoadManager_ptr manager);
@@ -38,11 +42,6 @@ public:
                       void const *arg) override;
 
 private:
-  TAO_LB_Push_Handler (TAO_LB_Push_Handler const &) = delete;
-  TAO_LB_Push_Handler (TAO_LB_Push_Handler &&) = delete;
-  TAO_LB_Push_Handler & operator= (TAO_LB_Push_Handler const &) = delete;
-  TAO_LB_Push_Handler & operator= (TAO_LB_Push_Handler &&) = delete;
-
   /// Reference to the LoadMonitor.
   CosLoadBalancing::LoadMonitor_var monitor_;
 

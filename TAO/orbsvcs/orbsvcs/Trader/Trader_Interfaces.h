@@ -51,6 +51,10 @@ class TAO_Lookup :
   public TAO_Import_Attributes<POA_CosTrading::Lookup>
 {
 public:
+  TAO_Lookup (TAO_Lookup const&) = delete;
+  TAO_Lookup& operator= (TAO_Lookup const&) = delete;
+  TAO_Lookup (TAO_Lookup&&) = delete;
+  TAO_Lookup& operator= (TAO_Lookup&&) = delete;
   TAO_Lookup (TAO_Trader<TRADER_LOCK_TYPE,MAP_LOCK_TYPE> &trader);
 
   ~TAO_Lookup ();
@@ -152,11 +156,6 @@ private:
   CORBA::Boolean seen_request_id (TAO_Policies& policies,
                                   CosTrading::Admin::OctetSeq const*& seq);
 
-  TAO_Lookup (TAO_Lookup const&) = delete;
-  TAO_Lookup& operator= (TAO_Lookup const&) = delete;
-  TAO_Lookup (TAO_Lookup&&) = delete;
-  TAO_Lookup& operator= (TAO_Lookup&&) = delete;
-
   unsigned int const IDS_SAVED;
 
   /// A reference to the trader for obtaining offer maps.
@@ -182,6 +181,10 @@ class TAO_Register :
   public TAO_Support_Attributes<POA_CosTrading::Register>
 {
 public:
+  TAO_Register (TAO_Register const&) = delete;
+  TAO_Register& operator= (TAO_Register const&) = delete;
+  TAO_Register (TAO_Register&&) = delete;
+  TAO_Register& operator= (TAO_Register&&) = delete;
   TAO_Register (TAO_Trader<TRADER_LOCK_TYPE,MAP_LOCK_TYPE> &trader);
 
   ~TAO_Register () override;
@@ -320,11 +323,6 @@ public:
                             CosTradingRepos::ServiceTypeRepository::TypeStruct const* type_struct,
                             CosTrading::PropertySeq const& properties);
 
-  TAO_Register (TAO_Register const&) = delete;
-  TAO_Register& operator= (TAO_Register const&) = delete;
-  TAO_Register (TAO_Register&&) = delete;
-  TAO_Register& operator= (TAO_Register&&) = delete;
-
  private:
   TAO_Trader<TRADER_LOCK_TYPE,MAP_LOCK_TYPE> &trader_;
 };
@@ -358,6 +356,10 @@ class TAO_Admin :
   public TAO_Link_Attributes <POA_CosTrading::Admin>
 {
 public:
+  TAO_Admin (TAO_Admin const&) = delete;
+  TAO_Admin& operator= (TAO_Admin const&) = delete;
+  TAO_Admin (TAO_Admin&&) = delete;
+  TAO_Admin& operator= (TAO_Admin&&) = delete;
   TAO_Admin (TAO_Trader<TRADER_LOCK_TYPE,MAP_LOCK_TYPE> &trader);
 
   ~TAO_Admin ();
@@ -423,11 +425,6 @@ public:
                      CosTrading::OfferIdIterator_out) override;
 
 private:
-  TAO_Admin (TAO_Admin const&) = delete;
-  TAO_Admin& operator= (TAO_Admin const&) = delete;
-  TAO_Admin (TAO_Admin&&) = delete;
-  TAO_Admin& operator= (TAO_Admin&&) = delete;
-
   TAO_Trader<TRADER_LOCK_TYPE,MAP_LOCK_TYPE> &trader_;
 
   /// Unique prefix to create a sequence number space.
@@ -449,6 +446,10 @@ class TAO_Link :
   public TAO_Link_Attributes <POA_CosTrading::Link>
 {
 public:
+  TAO_Link (TAO_Link const&) = delete;
+  TAO_Link& operator= (TAO_Link const&) = delete;
+  TAO_Link (TAO_Link&&) = delete;
+  TAO_Link& operator= (TAO_Link&&) = delete;
   TAO_Link (TAO_Trader<TRADER_LOCK_TYPE,MAP_LOCK_TYPE> &trader);
 
   ~TAO_Link ();
@@ -561,11 +562,6 @@ public:
   // END SPEC
 
 private:
-  TAO_Link (TAO_Link const&) = delete;
-  TAO_Link& operator= (TAO_Link const&) = delete;
-  TAO_Link (TAO_Link&&) = delete;
-  TAO_Link& operator= (TAO_Link&&) = delete;
-
   using Links = ACE_Hash_Map_Manager_Ex<CORBA::String_var,
                                         CosTrading::Link::LinkInfo,
                                         ACE_Hash<CORBA::String_var>,
@@ -586,6 +582,10 @@ class TAO_Proxy :
   public TAO_Support_Attributes <POA_CosTrading::Proxy>
 {
 public:
+  TAO_Proxy (TAO_Proxy const&) = delete;
+  TAO_Proxy& operator= (TAO_Proxy const&) = delete;
+  TAO_Proxy (TAO_Proxy&&) = delete;
+  TAO_Proxy& operator= (TAO_Proxy&&) = delete;
   TAO_Proxy (TAO_Trader<TRADER_LOCK_TYPE,MAP_LOCK_TYPE> &trader);
 
   ~TAO_Proxy ();
@@ -608,11 +608,6 @@ public:
                      CosTrading::OfferIdIterator_ptr&);
 
 private:
-  TAO_Proxy (TAO_Proxy const&) = delete;
-  TAO_Proxy& operator= (TAO_Proxy const&) = delete;
-  TAO_Proxy (TAO_Proxy&&) = delete;
-  TAO_Proxy& operator= (TAO_Proxy&&) = delete;
-
   TAO_Trader<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>& trader_;
 };
 

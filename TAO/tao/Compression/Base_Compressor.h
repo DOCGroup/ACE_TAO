@@ -30,6 +30,10 @@ namespace TAO
   {
   public:
     BaseCompressor () = delete;
+    BaseCompressor (BaseCompressor const &) = delete;
+    BaseCompressor &operator= (BaseCompressor const &) = delete;
+    BaseCompressor (BaseCompressor &&) = delete;
+    BaseCompressor &operator= (BaseCompressor &&) = delete;
     BaseCompressor (::Compression::CompressorFactory_ptr compressor_factory,
                     ::Compression::CompressionLevel compression_level);
 
@@ -59,11 +63,6 @@ namespace TAO
     ::CORBA::ULongLong compressed_bytes_;
     ::CORBA::ULongLong uncompressed_bytes_;
 
-  private:
-    BaseCompressor (BaseCompressor const &) = delete;
-    BaseCompressor &operator= (BaseCompressor const &) = delete;
-    BaseCompressor (BaseCompressor &&) = delete;
-    BaseCompressor &operator= (BaseCompressor &&) = delete;
   };
 }
 

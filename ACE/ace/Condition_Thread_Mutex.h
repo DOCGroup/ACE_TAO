@@ -47,6 +47,8 @@ class ACE_Export ACE_Condition<ACE_Thread_Mutex>
 {
 public:
   ACE_Condition () = delete;
+  void operator= (const ACE_Condition<ACE_Thread_Mutex> &) = delete;
+  ACE_Condition (const ACE_Condition<ACE_Thread_Mutex> &) = delete;
   /// Initialize the condition variable.
   ACE_Condition (ACE_Thread_Mutex &m,
                  ACE_TCHAR const *name = nullptr,
@@ -119,9 +121,6 @@ protected:
   /// remove() on the same object, which is a bad idea anyway...
   bool removed_;
 
-private:
-  void operator= (const ACE_Condition<ACE_Thread_Mutex> &) = delete;
-  ACE_Condition (const ACE_Condition<ACE_Thread_Mutex> &) = delete;
 };
 
 using ACE_Condition_Thread_Mutex = ACE_Condition<ACE_Thread_Mutex>;

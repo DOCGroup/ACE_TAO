@@ -21,16 +21,17 @@ class TAO_AV_Endpoint_Reactive_Strategy
 : public TAO_AV_Endpoint_Strategy
 {
 protected:
-
   /// Constructor
   TAO_AV_Endpoint_Reactive_Strategy ();
 
   ~TAO_AV_Endpoint_Reactive_Strategy () override;
+public:
   TAO_AV_Endpoint_Reactive_Strategy (TAO_AV_Endpoint_Reactive_Strategy const &) = delete;
   TAO_AV_Endpoint_Reactive_Strategy &operator= (TAO_AV_Endpoint_Reactive_Strategy const &) = delete;
   TAO_AV_Endpoint_Reactive_Strategy (TAO_AV_Endpoint_Reactive_Strategy &&) = delete;
   TAO_AV_Endpoint_Reactive_Strategy &operator= (TAO_AV_Endpoint_Reactive_Strategy &&) = delete;
 
+protected:
   /// creates and activates the streamendpoint, vdev, and mediacontrol
   virtual int activate ();
 

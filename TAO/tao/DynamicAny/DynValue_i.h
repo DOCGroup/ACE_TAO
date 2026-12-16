@@ -30,6 +30,12 @@ class TAO_DynamicAny_Export TAO_DynValue_i
     public virtual TAO_DynValueCommon_i
 {
 public:
+  /// These are not implemented!
+  /// Use copy() or assign() instead of these.
+  TAO_DynValue_i (TAO_DynValue_i const &src) = delete;
+  TAO_DynValue_i &operator= (TAO_DynValue_i const &src) = delete;
+  TAO_DynValue_i (TAO_DynValue_i &&) = delete;
+  TAO_DynValue_i &operator= (TAO_DynValue_i &&) = delete;
   explicit TAO_DynValue_i (CORBA::Boolean allow_truncation = true);
 
   /// Destructor.
@@ -144,13 +150,6 @@ private:
 
   /// Read the value from the input stream
   void from_inputCDR (TAO_InputCDR &);
-
-  /// These are not implemented!
-  /// Use copy() or assign() instead of these.
-  TAO_DynValue_i (TAO_DynValue_i const &src) = delete;
-  TAO_DynValue_i &operator= (TAO_DynValue_i const &src) = delete;
-  TAO_DynValue_i (TAO_DynValue_i &&) = delete;
-  TAO_DynValue_i &operator= (TAO_DynValue_i &&) = delete;
 
   /// Each component of DynValue and DynValueBox is also a DynAny.
   ACE_Array_Base<DynamicAny::DynAny_var> da_members_;

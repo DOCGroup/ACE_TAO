@@ -32,6 +32,8 @@ class ACE_Condition<ACE_Null_Mutex>
 {
 public:
   ACE_Condition () = delete;
+  void operator= (const ACE_Condition<ACE_Null_Mutex> &) = delete;
+  ACE_Condition (const ACE_Condition<ACE_Null_Mutex> &) = delete;
   ACE_Condition (ACE_Null_Mutex const &m,
                  ACE_TCHAR const * = nullptr,
                  void * = nullptr)
@@ -71,9 +73,6 @@ public:
 protected:
   ACE_Null_Mutex &mutex_;
 
-private:
-  void operator= (const ACE_Condition<ACE_Null_Mutex> &) = delete;
-  ACE_Condition (const ACE_Condition<ACE_Null_Mutex> &) = delete;
 };
 
 using ACE_Null_Condition = ACE_Condition<ACE_Null_Mutex>;

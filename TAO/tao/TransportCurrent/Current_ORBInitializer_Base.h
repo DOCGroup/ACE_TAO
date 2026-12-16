@@ -32,6 +32,10 @@ namespace TAO
     {
     public:
       Current_ORBInitializer_Base () = delete;
+      Current_ORBInitializer_Base (Current_ORBInitializer_Base const &) = delete;
+      Current_ORBInitializer_Base &operator= (Current_ORBInitializer_Base const &) = delete;
+      Current_ORBInitializer_Base (Current_ORBInitializer_Base &&) = delete;
+      Current_ORBInitializer_Base &operator= (Current_ORBInitializer_Base &&) = delete;
       Current_ORBInitializer_Base (ACE_TCHAR const* id);
       ~Current_ORBInitializer_Base () override;
 
@@ -43,10 +47,6 @@ namespace TAO
         make_current_instance (TAO_ORB_Core* core, size_t tss_slot_id) = 0;
     protected:
       ACE_TString const id_;
-      Current_ORBInitializer_Base (Current_ORBInitializer_Base const &) = delete;
-      Current_ORBInitializer_Base &operator= (Current_ORBInitializer_Base const &) = delete;
-      Current_ORBInitializer_Base (Current_ORBInitializer_Base &&) = delete;
-      Current_ORBInitializer_Base &operator= (Current_ORBInitializer_Base &&) = delete;
     };
   } /* namespace Transport */
 

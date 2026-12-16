@@ -95,7 +95,6 @@ public:
    */
   void unsafe_remove (T *node);
 
-private:
   /** @name Disallow copying
    *
    */

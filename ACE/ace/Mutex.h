@@ -43,6 +43,8 @@ class ACE_Time_Value;
 class ACE_Export ACE_Mutex
 {
 public:
+  ACE_Mutex &operator= (const ACE_Mutex &) = delete;
+  ACE_Mutex (const ACE_Mutex &) = delete;
   /// Initialize the mutex.
   ACE_Mutex (int type = USYNC_THREAD,
              ACE_TCHAR const *name = nullptr,
@@ -186,9 +188,6 @@ public:
   /// @c remove on the same object, which is a bad idea anyway.
   bool removed_;
 
-private:
-  ACE_Mutex &operator= (const ACE_Mutex &) = delete;
-  ACE_Mutex (const ACE_Mutex &) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

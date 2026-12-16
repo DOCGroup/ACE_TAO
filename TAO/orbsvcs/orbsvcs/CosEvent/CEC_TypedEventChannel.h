@@ -106,6 +106,10 @@ class TAO_CEC_Operation_Params;
 class TAO_Event_Serv_Export TAO_CEC_TypedEventChannel : public virtual POA_CosTypedEventChannelAdmin::TypedEventChannel
 {
 public:
+  TAO_CEC_TypedEventChannel (TAO_CEC_TypedEventChannel const &) = delete;
+  TAO_CEC_TypedEventChannel (TAO_CEC_TypedEventChannel &&) = delete;
+  TAO_CEC_TypedEventChannel &operator= (TAO_CEC_TypedEventChannel const &) = delete;
+  TAO_CEC_TypedEventChannel &operator= (TAO_CEC_TypedEventChannel &&) = delete;
   class ServantBaseHash
   {
   public:
@@ -269,11 +273,6 @@ protected:
   int clear_ifr_cache ();
 
 private:
-  TAO_CEC_TypedEventChannel (TAO_CEC_TypedEventChannel const &) = delete;
-  TAO_CEC_TypedEventChannel (TAO_CEC_TypedEventChannel &&) = delete;
-  TAO_CEC_TypedEventChannel &operator= (TAO_CEC_TypedEventChannel const &) = delete;
-  TAO_CEC_TypedEventChannel &operator= (TAO_CEC_TypedEventChannel &&) = delete;
-
   /// The POAs used to activate "supplier-side" and "consumer-side"
   /// objects.
   PortableServer::POA_var typed_supplier_poa_;
@@ -362,6 +361,7 @@ class TAO_Event_Serv_Export TAO_CEC_Operation_Params
   /// destructor
   ~TAO_CEC_Operation_Params ();
 
+public:
   TAO_CEC_Operation_Params (TAO_CEC_Operation_Params const &) = delete;
   TAO_CEC_Operation_Params (TAO_CEC_Operation_Params &&) = delete;
   TAO_CEC_Operation_Params &operator= (TAO_CEC_Operation_Params const &) = delete;

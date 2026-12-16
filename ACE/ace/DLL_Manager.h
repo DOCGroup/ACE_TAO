@@ -47,6 +47,10 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_DLL_Handle
 {
 public:
+  ACE_DLL_Handle (ACE_DLL_Handle const &) = delete;
+  void operator= (ACE_DLL_Handle const &) = delete;
+  ACE_DLL_Handle (ACE_DLL_Handle &&) = delete;
+  void operator= (ACE_DLL_Handle &&) = delete;
   /// Error stack. Fixed size should suffice. Ignores any errors exceeding the size.
   using ERROR_STACK = ACE_Fixed_Stack<ACE_TString, 10>;
 
@@ -163,11 +167,6 @@ private:
    */
   bool open_i (ACE_TCHAR const *dll_name, int open_mode, ERROR_STACK* errors);
 
-  ACE_DLL_Handle (ACE_DLL_Handle const &) = delete;
-  void operator= (ACE_DLL_Handle const &) = delete;
-  ACE_DLL_Handle (ACE_DLL_Handle &&) = delete;
-  void operator= (ACE_DLL_Handle &&) = delete;
-
 private:
   /// Keep track of how many ACE_DLL objects have a reference to this
   /// dll.
@@ -228,6 +227,10 @@ class ACE_Framework_Repository;
 class ACE_Export ACE_DLL_Manager
 {
 public:
+  ACE_DLL_Manager (ACE_DLL_Manager const &) = delete;
+  void operator= (ACE_DLL_Manager const &) = delete;
+  ACE_DLL_Manager (ACE_DLL_Manager &&) = delete;
+  void operator= (ACE_DLL_Manager &&) = delete;
   friend class ACE_Framework_Repository;
   friend class ACE_Object_Manager;
 
@@ -276,11 +279,6 @@ protected:
 private:
   /// Close the singleton instance.
   static void close_singleton ();
-
-  ACE_DLL_Manager (ACE_DLL_Manager const &) = delete;
-  void operator= (ACE_DLL_Manager const &) = delete;
-  ACE_DLL_Manager (ACE_DLL_Manager &&) = delete;
-  void operator= (ACE_DLL_Manager &&) = delete;
 
 private:
   /// Vector containing all loaded handle objects.

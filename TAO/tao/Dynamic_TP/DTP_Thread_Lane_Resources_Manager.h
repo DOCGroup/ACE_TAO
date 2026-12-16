@@ -36,6 +36,12 @@ class TAO_Dynamic_TP_Export TAO_DTP_Thread_Lane_Resources_Manager :
 {
 public:
   TAO_DTP_Thread_Lane_Resources_Manager () = delete;
+  TAO_DTP_Thread_Lane_Resources_Manager (TAO_DTP_Thread_Lane_Resources_Manager const &) = delete;
+  TAO_DTP_Thread_Lane_Resources_Manager &operator= (
+    TAO_DTP_Thread_Lane_Resources_Manager const &) = delete;
+  TAO_DTP_Thread_Lane_Resources_Manager (TAO_DTP_Thread_Lane_Resources_Manager &&) = delete;
+  TAO_DTP_Thread_Lane_Resources_Manager &operator= (
+    TAO_DTP_Thread_Lane_Resources_Manager &&) = delete;
   /// Constructor.
   TAO_DTP_Thread_Lane_Resources_Manager (TAO_ORB_Core &orb_core);
 
@@ -67,14 +73,6 @@ public:
 
   /// @}
 
-private:
-  TAO_DTP_Thread_Lane_Resources_Manager (TAO_DTP_Thread_Lane_Resources_Manager const &) = delete;
-  TAO_DTP_Thread_Lane_Resources_Manager &operator= (
-    TAO_DTP_Thread_Lane_Resources_Manager const &) = delete;
-  TAO_DTP_Thread_Lane_Resources_Manager (TAO_DTP_Thread_Lane_Resources_Manager &&) = delete;
-  TAO_DTP_Thread_Lane_Resources_Manager &operator= (
-    TAO_DTP_Thread_Lane_Resources_Manager &&) = delete;
-
 protected:
   /// Default lane resources.
   TAO_Thread_Lane_Resources *default_lane_resources_ {};
@@ -95,21 +93,20 @@ class TAO_Dynamic_TP_Export TAO_DTP_Thread_Lane_Resources_Manager_Factory
   : public TAO_Thread_Lane_Resources_Manager_Factory
 {
 public:
+  TAO_DTP_Thread_Lane_Resources_Manager_Factory (
+    TAO_DTP_Thread_Lane_Resources_Manager_Factory const &) = delete;
+  TAO_DTP_Thread_Lane_Resources_Manager_Factory &operator= (
+    TAO_DTP_Thread_Lane_Resources_Manager_Factory const &) = delete;
+  TAO_DTP_Thread_Lane_Resources_Manager_Factory (
+    TAO_DTP_Thread_Lane_Resources_Manager_Factory &&) = delete;
+  TAO_DTP_Thread_Lane_Resources_Manager_Factory &operator= (
+    TAO_DTP_Thread_Lane_Resources_Manager_Factory &&) = delete;
   TAO_DTP_Thread_Lane_Resources_Manager_Factory () = default;
 
   /// Factory method.
   TAO_Thread_Lane_Resources_Manager *create_thread_lane_resources_manager (
     TAO_ORB_Core &core) override;
 
- private:
-  TAO_DTP_Thread_Lane_Resources_Manager_Factory (
-    TAO_DTP_Thread_Lane_Resources_Manager_Factory const &) = delete;
-  TAO_DTP_Thread_Lane_Resources_Manager_Factory &operator= (
-    TAO_DTP_Thread_Lane_Resources_Manager_Factory const &) = delete;
-  TAO_DTP_Thread_Lane_Resources_Manager_Factory (
-    TAO_DTP_Thread_Lane_Resources_Manager_Factory &&) = delete;
-  TAO_DTP_Thread_Lane_Resources_Manager_Factory &operator= (
-    TAO_DTP_Thread_Lane_Resources_Manager_Factory &&) = delete;
 };
 
 ACE_STATIC_SVC_DECLARE_EXPORT (TAO_Dynamic_TP,

@@ -28,6 +28,10 @@ class ACE_Time_Value;
 class ACE_Export ACE_Event_Handler_Handle_Timeout_Upcall
 {
 public:
+  ACE_Event_Handler_Handle_Timeout_Upcall (ACE_Event_Handler_Handle_Timeout_Upcall const &) = delete;
+  ACE_Event_Handler_Handle_Timeout_Upcall (ACE_Event_Handler_Handle_Timeout_Upcall &&) = delete;
+  ACE_Event_Handler_Handle_Timeout_Upcall &operator= (ACE_Event_Handler_Handle_Timeout_Upcall const &) = delete;
+  ACE_Event_Handler_Handle_Timeout_Upcall &operator= (ACE_Event_Handler_Handle_Timeout_Upcall &&) = delete;
   ACE_Event_Handler_Handle_Timeout_Upcall () = default;
 
   ~ACE_Event_Handler_Handle_Timeout_Upcall () = default;
@@ -82,11 +86,6 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 private:
-  ACE_Event_Handler_Handle_Timeout_Upcall (ACE_Event_Handler_Handle_Timeout_Upcall const &) = delete;
-  ACE_Event_Handler_Handle_Timeout_Upcall (ACE_Event_Handler_Handle_Timeout_Upcall &&) = delete;
-  ACE_Event_Handler_Handle_Timeout_Upcall &operator= (ACE_Event_Handler_Handle_Timeout_Upcall const &) = delete;
-  ACE_Event_Handler_Handle_Timeout_Upcall &operator= (ACE_Event_Handler_Handle_Timeout_Upcall &&) = delete;
-
   /// Flag indicating that reference counting is required for this
   /// event handler upcall.
   int requires_reference_counting_ {0};

@@ -74,6 +74,10 @@ namespace
   class ImRifyProfiles
   {
   public:
+    ImRifyProfiles (ImRifyProfiles const &) = delete;
+    ImRifyProfiles &operator= (ImRifyProfiles const &) = delete;
+    ImRifyProfiles (ImRifyProfiles &&) = delete;
+    ImRifyProfiles &operator= (ImRifyProfiles &&) = delete;
     ImRifyProfiles (TAO_MProfile const& base_profiles,
                     TAO_Profile const* const profile_in_use,
                     TAO_ORB_Core& orb_core,
@@ -131,12 +135,8 @@ namespace
           return default_obj ("could not ImRify object with all profiles");
         }
     }
-  private:
-    ImRifyProfiles (ImRifyProfiles const &) = delete;
-    ImRifyProfiles &operator= (ImRifyProfiles const &) = delete;
-    ImRifyProfiles (ImRifyProfiles &&) = delete;
-    ImRifyProfiles &operator= (ImRifyProfiles &&) = delete;
 
+  private:
     bool combine_profile(const CORBA::ULong i)
     {
       try

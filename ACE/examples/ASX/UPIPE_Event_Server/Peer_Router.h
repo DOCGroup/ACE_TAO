@@ -81,6 +81,8 @@ template <class PEER_HANDLER, class PEER_KEY>
 class Peer_Router : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  Peer_Router (const Peer_Router<PEER_HANDLER, PEER_KEY> &) = delete;
+  void operator= (const Peer_Router<PEER_HANDLER, PEER_KEY> &) = delete;
   Peer_Router (ACE_Thread_Manager * = nullptr);
   ~Peer_Router ();
   Peer_Router (Peer_Router &&) = delete;
@@ -111,9 +113,6 @@ protected:
   // Factory for accepting new PEER_HANDLERs.
   Acceptor_Factory<PEER_HANDLER, PEER_KEY> *acceptor_;
 
-private:
-  Peer_Router (const Peer_Router<PEER_HANDLER, PEER_KEY> &) = delete;
-  void operator= (const Peer_Router<PEER_HANDLER, PEER_KEY> &) = delete;
 };
 
 #if defined (__ACE_INLINE__)

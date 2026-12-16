@@ -34,7 +34,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTSched_Export ACE_DynScheduler
 {
 public:
-
+  // the following functions are not implememented
+  ACE_DynScheduler (const ACE_DynScheduler &) = delete;
+  ACE_DynScheduler (ACE_DynScheduler &&) = delete;
+  ACE_DynScheduler &operator= (const ACE_DynScheduler &) = delete;
+  ACE_DynScheduler &operator= (ACE_DynScheduler &&) = delete;
   using handle_t = RtecScheduler::handle_t;
   using Dependency_Info = RtecScheduler::Dependency_Info;
   using Preemption_Priority = RtecScheduler::Preemption_Priority_t;
@@ -250,7 +254,6 @@ public:
                                       Dispatching_Type & d_type);
 
 protected:
-
   ACE_DynScheduler ();
 
   /// thread scheduling method: sets up array of pointers to task
@@ -358,7 +361,6 @@ protected:
   ACE_Ordered_MultiSet <TimeLine_Entry_Link> *timeline_ {};
 
 private:
-
   using EXT = ACE_CString;
   using INT = RT_Info *;
 
@@ -438,12 +440,7 @@ private:
   /// calculate utilization, frame size, etc.
   status_t calculate_utilization_params ();
 
-  // the following functions are not implememented
-  ACE_DynScheduler (const ACE_DynScheduler &) = delete;
-  ACE_DynScheduler (ACE_DynScheduler &&) = delete;
-  ACE_DynScheduler &operator= (const ACE_DynScheduler &) = delete;
-  ACE_DynScheduler &operator= (ACE_DynScheduler &&) = delete;
-
+private:
   //////////////////////////
   // private data members //
   //////////////////////////

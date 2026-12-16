@@ -39,6 +39,12 @@ class TAO_ORB_Core;
 class TAO_Export TAO_Endpoint
 {
 public:
+  TAO_Endpoint () = delete;
+  /// Endpoints should not be copied.
+  TAO_Endpoint (TAO_Endpoint const &) = delete;
+  TAO_Endpoint &operator= (TAO_Endpoint const &) = delete;
+  TAO_Endpoint (TAO_Endpoint &&) = delete;
+  TAO_Endpoint &operator= (TAO_Endpoint &&) = delete;
   /// Constructor.
   TAO_Endpoint (CORBA::ULong tag,
                 CORBA::Short priority = TAO_INVALID_PRIORITY);
@@ -130,13 +136,6 @@ protected:
    */
   CORBA::Short priority_;
 
-private:
-  TAO_Endpoint () = delete;
-  /// Endpoints should not be copied.
-  TAO_Endpoint (TAO_Endpoint const &) = delete;
-  TAO_Endpoint &operator= (TAO_Endpoint const &) = delete;
-  TAO_Endpoint (TAO_Endpoint &&) = delete;
-  TAO_Endpoint &operator= (TAO_Endpoint &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

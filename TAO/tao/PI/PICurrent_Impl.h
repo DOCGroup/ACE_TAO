@@ -42,6 +42,10 @@ namespace TAO
   class TAO_PI_Export PICurrent_Impl
   {
   public:
+    PICurrent_Impl (PICurrent_Impl const &) = delete;
+    void operator= (PICurrent_Impl const &) = delete;
+    PICurrent_Impl (PICurrent_Impl &&) = delete;
+    void operator= (PICurrent_Impl &&) = delete;
     /// Constructor.
     PICurrent_Impl (TAO_ORB_Core *orb_core= nullptr,
                     size_t tss_slot= 0,
@@ -88,11 +92,6 @@ namespace TAO
      *         underlying slot table.
      */
     Table & current_slot_table ();
-
-    PICurrent_Impl (PICurrent_Impl const &) = delete;
-    void operator= (PICurrent_Impl const &) = delete;
-    PICurrent_Impl (PICurrent_Impl &&) = delete;
-    void operator= (PICurrent_Impl &&) = delete;
 
   private:
     /// Allow for stack of PICurrent_Impl as required.

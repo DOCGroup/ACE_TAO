@@ -32,6 +32,10 @@ class TAO_Transport;
 class TAO_Export TAO_LF_Multi_Event: public TAO_LF_Event
 {
 public:
+  TAO_LF_Multi_Event (TAO_LF_Multi_Event &&) = delete;
+  TAO_LF_Multi_Event &operator= (TAO_LF_Multi_Event &&) = delete;
+  TAO_LF_Multi_Event (TAO_LF_Multi_Event const &) = delete;
+  TAO_LF_Multi_Event &operator= (TAO_LF_Multi_Event const &) = delete;
   TAO_LF_Multi_Event ();
 
   ~TAO_LF_Multi_Event () override;
@@ -51,12 +55,6 @@ public:
 
   /// Returns the transport associated with the first entry in the collection.
   TAO_Transport *base_transport();
-
-private:
-  TAO_LF_Multi_Event (TAO_LF_Multi_Event const &) = delete;
-  TAO_LF_Multi_Event (TAO_LF_Multi_Event &&) = delete;
-  TAO_LF_Multi_Event &operator= (TAO_LF_Multi_Event &&) = delete;
-  TAO_LF_Multi_Event &operator= (TAO_LF_Multi_Event const &) = delete;
 
 protected:
   /// Validate the state change

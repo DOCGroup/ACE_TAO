@@ -62,6 +62,11 @@ private:
 class TAO_Thread_Pool_Threads : public ACE_Task_Base
 {
 public:
+  TAO_Thread_Pool_Threads () = delete;
+  TAO_Thread_Pool_Threads (TAO_Thread_Pool_Threads const &) = delete;
+  TAO_Thread_Pool_Threads &operator= (TAO_Thread_Pool_Threads const &) = delete;
+  TAO_Thread_Pool_Threads (TAO_Thread_Pool_Threads &&) = delete;
+  TAO_Thread_Pool_Threads &operator= (TAO_Thread_Pool_Threads &&) = delete;
   explicit TAO_Thread_Pool_Threads (TAO_Thread_Lane &lane);
 
   /// Method executed when a thread is spawned.
@@ -81,12 +86,6 @@ protected:
   /// Lane to which this thread belongs to.
   TAO_Thread_Lane &lane_;
 
-private:
-  TAO_Thread_Pool_Threads () = delete;
-  TAO_Thread_Pool_Threads (TAO_Thread_Pool_Threads const &) = delete;
-  TAO_Thread_Pool_Threads &operator= (TAO_Thread_Pool_Threads const &) = delete;
-  TAO_Thread_Pool_Threads (TAO_Thread_Pool_Threads &&) = delete;
-  TAO_Thread_Pool_Threads &operator= (TAO_Thread_Pool_Threads &&) = delete;
 };
 
 /**
@@ -100,13 +99,6 @@ private:
 class TAO_Dynamic_Thread_Pool_Threads : public TAO_Thread_Pool_Threads
 {
 public:
-  explicit TAO_Dynamic_Thread_Pool_Threads (TAO_Thread_Lane &lane);
-
-protected:
-  /// Do the real work
-  int run (TAO_ORB_Core &orb_core) override;
-
-private:
   TAO_Dynamic_Thread_Pool_Threads () = delete;
   TAO_Dynamic_Thread_Pool_Threads (TAO_Dynamic_Thread_Pool_Threads const &) = delete;
   TAO_Dynamic_Thread_Pool_Threads &operator= (
@@ -114,6 +106,12 @@ private:
   TAO_Dynamic_Thread_Pool_Threads (TAO_Dynamic_Thread_Pool_Threads &&) = delete;
   TAO_Dynamic_Thread_Pool_Threads &operator= (
     TAO_Dynamic_Thread_Pool_Threads &&) = delete;
+  explicit TAO_Dynamic_Thread_Pool_Threads (TAO_Thread_Lane &lane);
+
+protected:
+  /// Do the real work
+  int run (TAO_ORB_Core &orb_core) override;
+
 };
 
 class TAO_Thread_Pool;

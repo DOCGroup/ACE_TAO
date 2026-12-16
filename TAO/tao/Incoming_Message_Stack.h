@@ -35,6 +35,11 @@ namespace TAO
 class TAO_Export Incoming_Message_Stack
 {
 public:
+  /// Default Copy-Constructor -  not for public usage.
+  Incoming_Message_Stack (Incoming_Message_Stack const &) = delete;
+
+  /// Assignment operator - not for public usage
+  Incoming_Message_Stack &operator= (Incoming_Message_Stack const &) = delete;
   /// default constructor, initiliazes empty stack.
   Incoming_Message_Stack();
 
@@ -59,12 +64,6 @@ private:
   /// Top element of stack
   TAO_Queued_Data *top_ {};
 
-private:
-  /// Default Copy-Constructor -  not for public usage.
-  Incoming_Message_Stack (Incoming_Message_Stack const &) = delete;
-
-  /// Assignment operator - not for public usage
-  Incoming_Message_Stack &operator= (Incoming_Message_Stack const &) = delete;
 };
 }
 

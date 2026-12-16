@@ -38,6 +38,10 @@ class TAO_Strategies_Export TAO_UIOP_Connection_Handler
   , public TAO_Connection_Handler
 {
 public:
+  TAO_UIOP_Connection_Handler (TAO_UIOP_Connection_Handler const &) = delete;
+  TAO_UIOP_Connection_Handler &operator= (TAO_UIOP_Connection_Handler const &) = delete;
+  TAO_UIOP_Connection_Handler (TAO_UIOP_Connection_Handler &&) = delete;
+  TAO_UIOP_Connection_Handler &operator= (TAO_UIOP_Connection_Handler &&) = delete;
   explicit TAO_UIOP_Connection_Handler (ACE_Thread_Manager *t = nullptr);
 
   explicit TAO_UIOP_Connection_Handler (TAO_ORB_Core *orb_core);
@@ -80,11 +84,6 @@ protected:
   int handle_write_ready (ACE_Time_Value const *timeout) override;
   /// @}
 
-private:
-  TAO_UIOP_Connection_Handler (TAO_UIOP_Connection_Handler const &) = delete;
-  TAO_UIOP_Connection_Handler &operator= (TAO_UIOP_Connection_Handler const &) = delete;
-  TAO_UIOP_Connection_Handler (TAO_UIOP_Connection_Handler &&) = delete;
-  TAO_UIOP_Connection_Handler &operator= (TAO_UIOP_Connection_Handler &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

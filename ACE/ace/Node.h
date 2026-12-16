@@ -34,6 +34,7 @@ template<class T, class C = void>
 class ACE_Node
 {
 public:
+  void operator= (const ACE_Node<T, C> &) = delete;
   friend class ACE_Unbounded_Queue<T>;
   friend class ACE_Unbounded_Queue_Iterator<T>;
   friend class ACE_Unbounded_Queue_Const_Iterator<T>;
@@ -53,8 +54,6 @@ private:
   ACE_Node (T const &i, ACE_Node<T, C> *n);
   ACE_Node (ACE_Node<T, C> *n = nullptr, int = 0);
   ACE_Node (const ACE_Node<T, C> &n);
-private:
-  void operator= (const ACE_Node<T, C> &) = delete;
 
 private:
   /// Pointer to next element in the list of ACE_Nodes.

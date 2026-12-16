@@ -88,6 +88,10 @@ private:
 class TAO_Trading_Serv_Export TAO_Binary_Constraint : public TAO_Constraint
 {
 public:
+  TAO_Binary_Constraint (TAO_Binary_Constraint const&) = delete;
+  TAO_Binary_Constraint& operator= (TAO_Binary_Constraint const&) = delete;
+  TAO_Binary_Constraint (TAO_Binary_Constraint&&) = delete;
+  TAO_Binary_Constraint& operator= (TAO_Binary_Constraint&&) = delete;
   TAO_Binary_Constraint (TAO_Expression_Type op_type,
                          TAO_Constraint* left,
                          TAO_Constraint* right);
@@ -125,11 +129,6 @@ public:
   static int visit_in (TAO_Constraint_Visitor* , TAO_Binary_Constraint*);
 
 private:
-  TAO_Binary_Constraint (TAO_Binary_Constraint const&) = delete;
-  TAO_Binary_Constraint& operator= (TAO_Binary_Constraint const&) = delete;
-  TAO_Binary_Constraint (TAO_Binary_Constraint&&) = delete;
-  TAO_Binary_Constraint& operator= (TAO_Binary_Constraint&&) = delete;
-
   /// The operator type
   TAO_Expression_Type op_;
 
@@ -147,6 +146,10 @@ private:
 class TAO_Trading_Serv_Export TAO_Unary_Constraint : public TAO_Constraint
 {
 public:
+  TAO_Unary_Constraint (TAO_Unary_Constraint const&) = delete;
+  TAO_Unary_Constraint& operator= (TAO_Unary_Constraint const&) = delete;
+  TAO_Unary_Constraint (TAO_Unary_Constraint&&) = delete;
+  TAO_Unary_Constraint& operator= (TAO_Unary_Constraint&&) = delete;
   TAO_Unary_Constraint (TAO_Expression_Type op_type,
                         TAO_Constraint* operand);
 
@@ -160,11 +163,6 @@ public:
   TAO_Constraint* operand ();
 
 private:
-  TAO_Unary_Constraint (TAO_Unary_Constraint const&) = delete;
-  TAO_Unary_Constraint& operator= (TAO_Unary_Constraint const&) = delete;
-  TAO_Unary_Constraint (TAO_Unary_Constraint&&) = delete;
-  TAO_Unary_Constraint& operator= (TAO_Unary_Constraint&&) = delete;
-
   /// The operator type
   TAO_Expression_Type op_;
 
@@ -181,6 +179,10 @@ private:
 class TAO_Trading_Serv_Export TAO_Property_Constraint : public TAO_Constraint
 {
 public:
+  TAO_Property_Constraint (TAO_Property_Constraint const&) = delete;
+  TAO_Property_Constraint& operator= (TAO_Property_Constraint const&) = delete;
+  TAO_Property_Constraint (TAO_Property_Constraint&&) = delete;
+  TAO_Property_Constraint& operator= (TAO_Property_Constraint&&) = delete;
   TAO_Property_Constraint (char const* name);
 
   ~TAO_Property_Constraint () override;
@@ -193,11 +195,6 @@ public:
   char const* name () const;
 
 private:
-  TAO_Property_Constraint (TAO_Property_Constraint const&) = delete;
-  TAO_Property_Constraint& operator= (TAO_Property_Constraint const&) = delete;
-  TAO_Property_Constraint (TAO_Property_Constraint&&) = delete;
-  TAO_Property_Constraint& operator= (TAO_Property_Constraint&&) = delete;
-
   /// The name of the property.
   char* name_;
 };

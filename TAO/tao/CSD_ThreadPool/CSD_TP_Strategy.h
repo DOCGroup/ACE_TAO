@@ -48,6 +48,10 @@ namespace TAO
       : public Strategy_Base
     {
     public:
+      TP_Strategy (TP_Strategy const &) = delete;
+      TP_Strategy &operator= (TP_Strategy const &) = delete;
+      TP_Strategy (TP_Strategy &&) = delete;
+      TP_Strategy &operator= (TP_Strategy &&) = delete;
       explicit TP_Strategy(Thread_Counter num_threads = 1,
                            bool serialize_servants = true);
 
@@ -137,11 +141,6 @@ namespace TAO
                                      PortableServer::ObjectId const& oid) override;
 
     private:
-      TP_Strategy (TP_Strategy const &) = delete;
-      TP_Strategy &operator= (TP_Strategy const &) = delete;
-      TP_Strategy (TP_Strategy &&) = delete;
-      TP_Strategy &operator= (TP_Strategy &&) = delete;
-
       /**
       * Helper method that is responsible for looking up the servant
       * state object in the servant state map *if* the "serialize

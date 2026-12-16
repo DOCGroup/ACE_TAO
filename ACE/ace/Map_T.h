@@ -236,6 +236,9 @@ template <class KEY, class VALUE>
 class ACE_Map
 {
 public:
+  // = Disallow these operations.
+  void operator= (const ACE_Map<KEY, VALUE> &) = delete;
+  ACE_Map (const ACE_Map<KEY, VALUE> &) = delete;
   // = Traits.
   using key_type = KEY;
   using mapped_type = VALUE;
@@ -404,10 +407,6 @@ protected:
   virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rbegin_impl () = 0;
   virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rend_impl () = 0;
 
-private:
-  // = Disallow these operations.
-  void operator= (const ACE_Map<KEY, VALUE> &) = delete;
-  ACE_Map (const ACE_Map<KEY, VALUE> &) = delete;
 };
 
 /**
@@ -505,6 +504,9 @@ template <class KEY, class VALUE, class IMPLEMENTATION, class ITERATOR, class RE
 class ACE_Map_Impl : public ACE_Map<KEY, VALUE>
 {
 public:
+  // = Disallow these operations.
+  void operator= (const ACE_Map_Impl<KEY, VALUE, IMPLEMENTATION, ITERATOR, REVERSE_ITERATOR, ENTRY> &) = delete;
+  ACE_Map_Impl (const ACE_Map_Impl<KEY, VALUE, IMPLEMENTATION, ITERATOR, REVERSE_ITERATOR, ENTRY> &) = delete;
   // = Traits.
   using iterator_impl = ACE_Map_Impl_Iterator_Adapter<typename ACE_Map<KEY, VALUE>::value_type, ITERATOR, ENTRY>;
   using reverse_iterator_impl = ACE_Map_Impl_Reverse_Iterator_Adapter<typename ACE_Map<KEY, VALUE>::value_type, REVERSE_ITERATOR, ENTRY>;
@@ -674,10 +676,6 @@ protected:
   virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rend_impl ();
   /// @}
 
-private:
-  // = Disallow these operations.
-  void operator= (const ACE_Map_Impl<KEY, VALUE, IMPLEMENTATION, ITERATOR, REVERSE_ITERATOR, ENTRY> &) = delete;
-  ACE_Map_Impl (const ACE_Map_Impl<KEY, VALUE, IMPLEMENTATION, ITERATOR, REVERSE_ITERATOR, ENTRY> &) = delete;
 };
 
 /**
@@ -775,6 +773,9 @@ template <class KEY, class VALUE, class KEY_ADAPTER>
 class ACE_Active_Map_Manager_Adapter : public ACE_Map<KEY, VALUE>
 {
 public:
+  // = Disallow these operations.
+  void operator= (const ACE_Active_Map_Manager_Adapter<KEY, VALUE, KEY_ADAPTER> &) = delete;
+  ACE_Active_Map_Manager_Adapter (const ACE_Active_Map_Manager_Adapter<KEY, VALUE, KEY_ADAPTER> &) = delete;
   // = Traits.
   using expanded_value = std::pair<KEY, VALUE>;
   using iterator_impl = ACE_Active_Map_Manager_Iterator_Adapter<ACE_Reference_Pair<KEY const, VALUE>, expanded_value>;
@@ -957,10 +958,6 @@ protected:
   ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rend_impl () override;
   /// @}
 
-private:
-  // = Disallow these operations.
-  void operator= (const ACE_Active_Map_Manager_Adapter<KEY, VALUE, KEY_ADAPTER> &) = delete;
-  ACE_Active_Map_Manager_Adapter (const ACE_Active_Map_Manager_Adapter<KEY, VALUE, KEY_ADAPTER> &) = delete;
 };
 
 /**
@@ -1058,6 +1055,9 @@ template <class KEY, class VALUE, class HASH_KEY, class COMPARE_KEYS, class KEY_
 class ACE_Hash_Map_Manager_Ex_Adapter : public ACE_Map<KEY, VALUE>
 {
 public:
+  // = Disallow these operations.
+  void operator= (const ACE_Hash_Map_Manager_Ex_Adapter<KEY, VALUE, HASH_KEY, COMPARE_KEYS, KEY_GENERATOR> &) = delete;
+  ACE_Hash_Map_Manager_Ex_Adapter (const ACE_Hash_Map_Manager_Ex_Adapter<KEY, VALUE, HASH_KEY, COMPARE_KEYS, KEY_GENERATOR> &) = delete;
   // = Traits.
   using iterator_impl = ACE_Hash_Map_Manager_Ex_Iterator_Adapter<ACE_Reference_Pair<KEY const, VALUE>, KEY, VALUE, HASH_KEY, COMPARE_KEYS>;
   using reverse_iterator_impl = ACE_Hash_Map_Manager_Ex_Reverse_Iterator_Adapter<ACE_Reference_Pair<KEY const, VALUE>, KEY, VALUE, HASH_KEY, COMPARE_KEYS>;
@@ -1232,10 +1232,6 @@ protected:
   ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rend_impl () override;
   /// @}
 
-private:
-  // = Disallow these operations.
-  void operator= (const ACE_Hash_Map_Manager_Ex_Adapter<KEY, VALUE, HASH_KEY, COMPARE_KEYS, KEY_GENERATOR> &) = delete;
-  ACE_Hash_Map_Manager_Ex_Adapter (const ACE_Hash_Map_Manager_Ex_Adapter<KEY, VALUE, HASH_KEY, COMPARE_KEYS, KEY_GENERATOR> &) = delete;
 };
 
 /**
@@ -1333,6 +1329,9 @@ template <class KEY, class VALUE, class KEY_GENERATOR>
 class ACE_Map_Manager_Adapter : public ACE_Map<KEY, VALUE>
 {
 public:
+  // = Disallow these operations.
+  void operator= (const ACE_Map_Manager_Adapter<KEY, VALUE, KEY_GENERATOR> &) = delete;
+  ACE_Map_Manager_Adapter (const ACE_Map_Manager_Adapter<KEY, VALUE, KEY_GENERATOR> &) = delete;
   // = Traits.
   using iterator_impl = ACE_Map_Manager_Iterator_Adapter<ACE_Reference_Pair<KEY const, VALUE>, KEY, VALUE>;
   using reverse_iterator_impl = ACE_Map_Manager_Reverse_Iterator_Adapter<ACE_Reference_Pair<KEY const, VALUE>, KEY, VALUE>;
@@ -1507,10 +1506,6 @@ protected:
   ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rend_impl () override;
   /// @}
 
-private:
-  // = Disallow these operations.
-  void operator= (const ACE_Map_Manager_Adapter<KEY, VALUE, KEY_GENERATOR> &) = delete;
-  ACE_Map_Manager_Adapter (const ACE_Map_Manager_Adapter<KEY, VALUE, KEY_GENERATOR> &) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

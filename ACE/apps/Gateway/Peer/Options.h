@@ -17,7 +17,6 @@
 class ACE_Svc_Export Options
 {
 public:
-
   Options (Options const &) = delete;
   Options (Options &&) = delete;
   Options &operator= (Options const &) = delete;

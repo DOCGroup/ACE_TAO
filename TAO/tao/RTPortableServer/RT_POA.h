@@ -43,6 +43,10 @@ class TAO_RTPortableServer_Export TAO_RT_POA
 {
 public:
   TAO_RT_POA () = delete;
+  TAO_RT_POA (TAO_RT_POA const &) = delete;
+  TAO_RT_POA &operator= (TAO_RT_POA const &) = delete;
+  TAO_RT_POA (TAO_RT_POA &&) = delete;
+  TAO_RT_POA &operator= (TAO_RT_POA &&) = delete;
   CORBA::Object_ptr create_reference_with_priority (char const * intf,
                                                     RTCORBA::Priority priority) override;
 
@@ -212,11 +216,6 @@ protected:
                      TAO_PriorityBandedConnectionPolicy *priority_bands);
 
 private:
-  TAO_RT_POA (TAO_RT_POA const &) = delete;
-  TAO_RT_POA &operator= (TAO_RT_POA const &) = delete;
-  TAO_RT_POA (TAO_RT_POA &&) = delete;
-  TAO_RT_POA &operator= (TAO_RT_POA &&) = delete;
-
   TAO_Thread_Pool *thread_pool_ {};
 };
 

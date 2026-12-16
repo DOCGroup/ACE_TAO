@@ -26,6 +26,10 @@ namespace XML
   class XML_Utils_Export XML_Error_Handler : public xercesc::ErrorHandler
   {
   public:
+    XML_Error_Handler (XML_Error_Handler const &) = delete;
+    XML_Error_Handler &operator= (XML_Error_Handler const &) = delete;
+    XML_Error_Handler (XML_Error_Handler &&) = delete;
+    XML_Error_Handler &operator= (XML_Error_Handler &&) = delete;
     XML_Error_Handler () = default;
     ~XML_Error_Handler () override = default;
 
@@ -34,12 +38,6 @@ namespace XML
     void fatalError (xercesc::SAXParseException const &toCatch) override;
     void resetErrors () override;
     bool getErrors () const;
-
-  private:
-    XML_Error_Handler (XML_Error_Handler const &) = delete;
-    XML_Error_Handler &operator= (XML_Error_Handler const &) = delete;
-    XML_Error_Handler (XML_Error_Handler &&) = delete;
-    XML_Error_Handler &operator= (XML_Error_Handler &&) = delete;
 
   protected:
     bool errors_{};

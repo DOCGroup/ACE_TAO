@@ -884,6 +884,10 @@ class TAO_AV_Export TAO_FlowEndPoint :
   public virtual TAO_Base_StreamEndPoint
 {
 public:
+  TAO_FlowEndPoint (TAO_FlowEndPoint const &) = delete;
+  TAO_FlowEndPoint &operator= (TAO_FlowEndPoint const &) = delete;
+  TAO_FlowEndPoint (TAO_FlowEndPoint &&) = delete;
+  TAO_FlowEndPoint &operator= (TAO_FlowEndPoint &&) = delete;
   TAO_FlowEndPoint ();
 
   TAO_FlowEndPoint (char const *flowname,
@@ -1014,10 +1018,6 @@ protected:
   TAO_AV_FlowSpecSet flow_spec_set_;
   CORBA::String_var reverse_channel_;
 
-  TAO_FlowEndPoint (TAO_FlowEndPoint const &) = delete;
-  TAO_FlowEndPoint &operator= (TAO_FlowEndPoint const &) = delete;
-  TAO_FlowEndPoint (TAO_FlowEndPoint &&) = delete;
-  TAO_FlowEndPoint &operator= (TAO_FlowEndPoint &&) = delete;
 };
 
 class TAO_AV_Export TAO_FlowProducer:

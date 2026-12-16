@@ -33,6 +33,10 @@ namespace TAO
   class TAO_FtNaming_Export FT_PG_Group_Factory : public PG_Group_Factory
   {
   public:
+    FT_PG_Group_Factory (FT_PG_Group_Factory const &) = delete;
+    FT_PG_Group_Factory (FT_PG_Group_Factory &&) = delete;
+    FT_PG_Group_Factory &operator= (FT_PG_Group_Factory const &) = delete;
+    FT_PG_Group_Factory &operator= (FT_PG_Group_Factory &&) = delete;
     FT_PG_Group_Factory () = default;
 
     ~FT_PG_Group_Factory () override = default;
@@ -66,11 +70,6 @@ namespace TAO
 
     TAO_FT_Naming_Replication_Manager *replicator_ {};
 
-  private:
-    FT_PG_Group_Factory (FT_PG_Group_Factory const &) = delete;
-    FT_PG_Group_Factory (FT_PG_Group_Factory &&) = delete;
-    FT_PG_Group_Factory &operator= (FT_PG_Group_Factory const &) = delete;
-    FT_PG_Group_Factory &operator= (FT_PG_Group_Factory &&) = delete;
   };
 } // namespace TAO
 

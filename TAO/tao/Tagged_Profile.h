@@ -37,6 +37,10 @@ namespace TAO
 class TAO_Export TAO_Tagged_Profile
 {
 public:
+  TAO_Tagged_Profile (TAO_Tagged_Profile const &) = delete;
+  TAO_Tagged_Profile &operator= (TAO_Tagged_Profile const &) = delete;
+  TAO_Tagged_Profile (TAO_Tagged_Profile &&) = delete;
+  TAO_Tagged_Profile &operator= (TAO_Tagged_Profile &&) = delete;
   TAO_Tagged_Profile () = delete;
   /// Declare FW_Server_Request_Wrapper a friend
   /// This friendship makes the FW_Server_Request_Wrapper be able to
@@ -90,11 +94,6 @@ private:
   CORBA::Boolean unmarshall_ref_addr_i (TAO_InputCDR &cdr);
 
 private:
-
-  TAO_Tagged_Profile (TAO_Tagged_Profile const &) = delete;
-  TAO_Tagged_Profile &operator= (TAO_Tagged_Profile const &) = delete;
-  TAO_Tagged_Profile (TAO_Tagged_Profile &&) = delete;
-  TAO_Tagged_Profile &operator= (TAO_Tagged_Profile &&) = delete;
   /// Our ORB Core
   TAO_ORB_Core *orb_core_ {};
 

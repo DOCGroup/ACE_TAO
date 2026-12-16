@@ -67,6 +67,10 @@ class HTTP_Make_Request_Event_Handler
   : public ACE_Event_Handler
 {
 public:
+  HTTP_Make_Request_Event_Handler (HTTP_Make_Request_Event_Handler const &) = delete;
+  HTTP_Make_Request_Event_Handler (HTTP_Make_Request_Event_Handler &&) = delete;
+  HTTP_Make_Request_Event_Handler &operator= (HTTP_Make_Request_Event_Handler const &) = delete;
+  HTTP_Make_Request_Event_Handler &operator= (HTTP_Make_Request_Event_Handler &&) = delete;
   HTTP_Make_Request_Event_Handler (ACE_Time_Value const &request_rate,
                                    int number_of_requests = -1,
                                    char const *website = nullptr)
@@ -117,11 +121,6 @@ public:
   }
 
 private:
-
-  HTTP_Make_Request_Event_Handler (HTTP_Make_Request_Event_Handler const &) = delete;
-  HTTP_Make_Request_Event_Handler (HTTP_Make_Request_Event_Handler &&) = delete;
-  HTTP_Make_Request_Event_Handler &operator= (HTTP_Make_Request_Event_Handler const &) = delete;
-  HTTP_Make_Request_Event_Handler &operator= (HTTP_Make_Request_Event_Handler &&) = delete;
   int number_of_requests_;
   int number_of_outstanding_requests_;
 

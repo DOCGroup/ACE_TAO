@@ -51,6 +51,11 @@ namespace TAO
     public Invocation_Adapter
   {
   public:
+    DII_Invocation_Adapter () = delete;
+    DII_Invocation_Adapter (DII_Invocation_Adapter const &) = delete;
+    DII_Invocation_Adapter &operator= (DII_Invocation_Adapter const &) = delete;
+    DII_Invocation_Adapter (DII_Invocation_Adapter &&) = delete;
+    DII_Invocation_Adapter &operator= (DII_Invocation_Adapter &&) = delete;
     /// The only constructor used by the IDL compiler and only way to
     /// create this adapter.
     /**
@@ -113,12 +118,6 @@ namespace TAO
     CORBA::Request *request_ {};
 
     TAO::Exception_Data *ex_data_ {};
-  private:
-    DII_Invocation_Adapter () = delete;
-    DII_Invocation_Adapter (DII_Invocation_Adapter const &) = delete;
-    DII_Invocation_Adapter &operator= (DII_Invocation_Adapter const &) = delete;
-    DII_Invocation_Adapter (DII_Invocation_Adapter &&) = delete;
-    DII_Invocation_Adapter &operator= (DII_Invocation_Adapter &&) = delete;
   };
 
   /**
@@ -131,6 +130,10 @@ namespace TAO
   {
   public:
     DII_Deferred_Invocation_Adapter () = delete;
+    DII_Deferred_Invocation_Adapter (DII_Deferred_Invocation_Adapter const &) = delete;
+    DII_Deferred_Invocation_Adapter &operator= (DII_Deferred_Invocation_Adapter const &) = delete;
+    DII_Deferred_Invocation_Adapter (DII_Deferred_Invocation_Adapter &&) = delete;
+    DII_Deferred_Invocation_Adapter &operator= (DII_Deferred_Invocation_Adapter &&) = delete;
     DII_Deferred_Invocation_Adapter (
         CORBA::Object *target,
         Argument **args,
@@ -160,11 +163,6 @@ namespace TAO
         Collocation_Strategy strat) override;
 
   private:
-    DII_Deferred_Invocation_Adapter (DII_Deferred_Invocation_Adapter const &) = delete;
-    DII_Deferred_Invocation_Adapter &operator= (DII_Deferred_Invocation_Adapter const &) = delete;
-    DII_Deferred_Invocation_Adapter (DII_Deferred_Invocation_Adapter &&) = delete;
-    DII_Deferred_Invocation_Adapter &operator= (DII_Deferred_Invocation_Adapter &&) = delete;
-
     CORBA::Request *request_ {};
 
     /// Reply dispatcher for the current Invocation.
@@ -187,6 +185,10 @@ namespace TAO
   {
   public:
     DII_Oneway_Invocation_Adapter () = delete;
+    DII_Oneway_Invocation_Adapter (DII_Oneway_Invocation_Adapter const &) = delete;
+    DII_Oneway_Invocation_Adapter &operator= (DII_Oneway_Invocation_Adapter const &) = delete;
+    DII_Oneway_Invocation_Adapter (DII_Oneway_Invocation_Adapter &&) = delete;
+    DII_Oneway_Invocation_Adapter &operator= (DII_Oneway_Invocation_Adapter &&) = delete;
     DII_Oneway_Invocation_Adapter (
        CORBA::Object *target,
        Argument **args,
@@ -202,11 +204,6 @@ namespace TAO
         CORBA::Object_var &effective_target,
         Collocation_Strategy strat) override;
 
-  private:
-    DII_Oneway_Invocation_Adapter (DII_Oneway_Invocation_Adapter const &) = delete;
-    DII_Oneway_Invocation_Adapter &operator= (DII_Oneway_Invocation_Adapter const &) = delete;
-    DII_Oneway_Invocation_Adapter (DII_Oneway_Invocation_Adapter &&) = delete;
-    DII_Oneway_Invocation_Adapter &operator= (DII_Oneway_Invocation_Adapter &&) = delete;
   };
 } // End namespace TAO
 

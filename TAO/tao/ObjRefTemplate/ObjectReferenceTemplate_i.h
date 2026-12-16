@@ -50,6 +50,10 @@ namespace TAO
   {
   public:
     ObjectReferenceTemplate () = delete;
+    ObjectReferenceTemplate (ObjectReferenceTemplate const &) = delete;
+    ObjectReferenceTemplate &operator= (ObjectReferenceTemplate const &) = delete;
+    ObjectReferenceTemplate (ObjectReferenceTemplate &&) = delete;
+    ObjectReferenceTemplate &operator= (ObjectReferenceTemplate &&) = delete;
     /// Constructor
     ObjectReferenceTemplate (const char *server_id,
                              const char *orb_id,
@@ -91,11 +95,6 @@ namespace TAO
     ~ObjectReferenceTemplate () override;
 
   private:
-    ObjectReferenceTemplate (ObjectReferenceTemplate const &) = delete;
-    ObjectReferenceTemplate &operator= (ObjectReferenceTemplate const &) = delete;
-    ObjectReferenceTemplate (ObjectReferenceTemplate &&) = delete;
-    ObjectReferenceTemplate &operator= (ObjectReferenceTemplate &&) = delete;
-
     const char *server_id_;
     const char *orb_id_;
     PortableInterceptor::AdapterName_var adapter_name_;

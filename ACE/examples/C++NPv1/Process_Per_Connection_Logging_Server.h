@@ -17,6 +17,7 @@
 class Logging_Process : public ACE_Process
 {
 public:
+  Logging_Process () = delete; // Force desired constructor to be used.
   Logging_Process (char const *prog_name,
                    ACE_SOCK_Stream const &logging_peer);
   Logging_Process (Logging_Process const &) = delete;
@@ -28,8 +29,6 @@ public:
   void unmanage () override;
 
 private:
-  Logging_Process () = delete; // Force desired constructor to be used.
-
   char prog_name_[MAXPATHLEN + 1];
   ACE_SOCK_Stream logging_peer_;
 };

@@ -37,6 +37,10 @@ class TAO_COIOP_Endpoint;
 class TAO_Strategies_Export TAO_COIOP_Connector : public TAO_Connector
 {
 public:
+  TAO_COIOP_Connector (TAO_COIOP_Connector const &) = delete;
+  TAO_COIOP_Connector &operator= (TAO_COIOP_Connector const &) = delete;
+  TAO_COIOP_Connector (TAO_COIOP_Connector &&) = delete;
+  TAO_COIOP_Connector &operator= (TAO_COIOP_Connector &&) = delete;
   TAO_COIOP_Connector ();
 
   ~TAO_COIOP_Connector () override = default;
@@ -77,11 +81,6 @@ protected:
   int cancel_svc_handler (TAO_Connection_Handler *svc_handler) override;
 
 private:
-  TAO_COIOP_Connector (TAO_COIOP_Connector const &) = delete;
-  TAO_COIOP_Connector &operator= (TAO_COIOP_Connector const &) = delete;
-  TAO_COIOP_Connector (TAO_COIOP_Connector &&) = delete;
-  TAO_COIOP_Connector &operator= (TAO_COIOP_Connector &&) = delete;
-
   /// Return the remote endpoint, a helper function
   TAO_COIOP_Endpoint *remote_endpoint (TAO_Endpoint *ep);
 };

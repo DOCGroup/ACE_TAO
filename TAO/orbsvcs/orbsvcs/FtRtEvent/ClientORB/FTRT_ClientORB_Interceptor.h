@@ -31,6 +31,10 @@ class FTRT_ClientORB_Interceptor
     public virtual ::CORBA::LocalObject
 {
 public:
+  FTRT_ClientORB_Interceptor (FTRT_ClientORB_Interceptor const &) = delete;
+  FTRT_ClientORB_Interceptor &operator= (FTRT_ClientORB_Interceptor const &) = delete;
+  FTRT_ClientORB_Interceptor (FTRT_ClientORB_Interceptor &&) = delete;
+  FTRT_ClientORB_Interceptor &operator= (FTRT_ClientORB_Interceptor &&) = delete;
   /// ctor.
   FTRT_ClientORB_Interceptor (CORBA::Long transaction_depth);
 
@@ -52,11 +56,6 @@ public:
   void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
 private:
-  FTRT_ClientORB_Interceptor (FTRT_ClientORB_Interceptor const &) = delete;
-  FTRT_ClientORB_Interceptor &operator= (FTRT_ClientORB_Interceptor const &) = delete;
-  FTRT_ClientORB_Interceptor (FTRT_ClientORB_Interceptor &&) = delete;
-  FTRT_ClientORB_Interceptor &operator= (FTRT_ClientORB_Interceptor &&) = delete;
-
   char const *myname_;
   CORBA::Long transaction_depth_;
 };

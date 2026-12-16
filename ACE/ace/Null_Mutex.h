@@ -93,6 +93,10 @@ class ACE_Export ACE_Guard<ACE_Null_Mutex>
 {
 public:
   ACE_Guard () = delete;
+  ACE_Guard (ACE_Guard<ACE_Null_Mutex> const &) = delete;
+  void operator= (ACE_Guard<ACE_Null_Mutex> const &) = delete;
+  ACE_Guard (ACE_Guard<ACE_Null_Mutex> &&) = delete;
+  void operator= (ACE_Guard<ACE_Null_Mutex> &&) = delete;
   ACE_Guard (ACE_Null_Mutex &) {}
   ACE_Guard (ACE_Null_Mutex &, int) {}
   ACE_Guard (ACE_Null_Mutex &, int, int) {}
@@ -108,11 +112,6 @@ public:
   int remove () { return 0; }
   void dump () const {}
 
-private:
-  ACE_Guard (ACE_Guard<ACE_Null_Mutex> const &) = delete;
-  void operator= (ACE_Guard<ACE_Null_Mutex> const &) = delete;
-  ACE_Guard (ACE_Guard<ACE_Null_Mutex> &&) = delete;
-  void operator= (ACE_Guard<ACE_Null_Mutex> &&) = delete;
 };
 
 template <class ACE_LOCK>

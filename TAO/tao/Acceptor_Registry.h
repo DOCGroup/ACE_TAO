@@ -52,6 +52,10 @@ using TAO_AcceptorSetIterator = TAO_Acceptor**;
 class TAO_Export TAO_Acceptor_Registry
 {
 public:
+  TAO_Acceptor_Registry (TAO_Acceptor_Registry const &) = delete;
+  TAO_Acceptor_Registry &operator= (TAO_Acceptor_Registry const &) = delete;
+  TAO_Acceptor_Registry (TAO_Acceptor_Registry &&) = delete;
+  TAO_Acceptor_Registry &operator= (TAO_Acceptor_Registry &&) = delete;
   ///  Default constructor.
   TAO_Acceptor_Registry () = default;
 
@@ -81,11 +85,6 @@ public:
   TAO_AcceptorSetIterator end ();
 
 private:
-  TAO_Acceptor_Registry (TAO_Acceptor_Registry const &) = delete;
-  TAO_Acceptor_Registry &operator= (TAO_Acceptor_Registry const &) = delete;
-  TAO_Acceptor_Registry (TAO_Acceptor_Registry &&) = delete;
-  TAO_Acceptor_Registry &operator= (TAO_Acceptor_Registry &&) = delete;
-
   /// Create a default acceptor for all loaded protocols.
   int open_default (TAO_ORB_Core *orb_core,
                     ACE_Reactor *reactor,

@@ -94,7 +94,7 @@ namespace TAO
        */
       SecurityCurrent_Impl * implementation ();
 
-    private:
+    public:
       /**
        * @name Retricted Copying and Assignment
        *

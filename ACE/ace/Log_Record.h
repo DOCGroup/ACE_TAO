@@ -31,6 +31,10 @@ class ACE_Log_Category_TSS;
 class ACE_Export ACE_Log_Record
 {
 public:
+  ACE_Log_Record (ACE_Log_Record const&) = delete;
+  ACE_Log_Record& operator= (ACE_Log_Record const&) = delete;
+  ACE_Log_Record (ACE_Log_Record&&) = delete;
+  ACE_Log_Record& operator= (ACE_Log_Record&& rhs) = delete;
   /// Maximum size of a logging message.
   static constexpr int MAXLOGMSGLEN = ACE_MAXLOGMSGLEN+1;
 
@@ -186,10 +190,6 @@ private:
   ///
   ACE_Log_Category_TSS* category_ {};
 
-  ACE_Log_Record (ACE_Log_Record const&) = delete;
-  ACE_Log_Record& operator= (ACE_Log_Record const&) = delete;
-  ACE_Log_Record (ACE_Log_Record&&) = delete;
-  ACE_Log_Record& operator= (ACE_Log_Record&& rhs) = delete;
 };
 
 // Forward decls.

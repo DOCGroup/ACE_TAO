@@ -39,6 +39,10 @@ namespace CORBA
   class TAO_Export LocalObject : public virtual CORBA::Object
   {
   public:
+    LocalObject (LocalObject &&) = delete;
+    LocalObject &operator= (LocalObject &&) = delete;
+    LocalObject (LocalObject const &) = delete;
+    LocalObject & operator = (LocalObject const &)  = delete;
     /// Destructor
     ~LocalObject () override;
 
@@ -151,11 +155,6 @@ namespace CORBA
      */
     LocalObject ();
 
-  private:
-    LocalObject (LocalObject const &) = delete;
-    LocalObject (LocalObject &&) = delete;
-    LocalObject &operator= (LocalObject &&) = delete;
-    LocalObject & operator = (LocalObject const &)  = delete;
   };
 }   // End CORBA namespace
 

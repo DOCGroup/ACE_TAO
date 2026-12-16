@@ -39,10 +39,10 @@ public:
   ACE_Sample_History (size_t max_samples);
 
   ~ACE_Sample_History ();
-  ACE_Sample_History (ACE_Sample_History const &) = delete;
-  ACE_Sample_History (ACE_Sample_History &&) = delete;
-  ACE_Sample_History &operator= (ACE_Sample_History const &) = delete;
-  ACE_Sample_History &operator= (ACE_Sample_History &&) = delete;
+   ACE_Sample_History (ACE_Sample_History const &) = delete;
+   ACE_Sample_History (ACE_Sample_History &&) = delete;
+   ACE_Sample_History &operator= (ACE_Sample_History const &) = delete;
+   ACE_Sample_History &operator= (ACE_Sample_History &&) = delete;
 
   /// Record one sample.
   /**

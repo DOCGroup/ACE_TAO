@@ -43,6 +43,10 @@ class TAO_PortableGroup_Export TAO_UIPMC_Connection_Handler :
   public TAO_Connection_Handler
 {
 public:
+  TAO_UIPMC_Connection_Handler (TAO_UIPMC_Connection_Handler const &) = delete;
+  TAO_UIPMC_Connection_Handler (TAO_UIPMC_Connection_Handler &&) = delete;
+  TAO_UIPMC_Connection_Handler & operator= (TAO_UIPMC_Connection_Handler const &) = delete;
+  TAO_UIPMC_Connection_Handler & operator= (TAO_UIPMC_Connection_Handler &&) = delete;
   TAO_UIPMC_Connection_Handler (ACE_Thread_Manager* t = nullptr);
 
   /// Constructor. arg parameter is used by the Acceptor to pass the
@@ -95,11 +99,6 @@ public:
   /// @}
 
 protected:
-
-  TAO_UIPMC_Connection_Handler (TAO_UIPMC_Connection_Handler const &) = delete;
-  TAO_UIPMC_Connection_Handler (TAO_UIPMC_Connection_Handler &&) = delete;
-  TAO_UIPMC_Connection_Handler & operator= (TAO_UIPMC_Connection_Handler const &) = delete;
-  TAO_UIPMC_Connection_Handler & operator= (TAO_UIPMC_Connection_Handler &&) = delete;
   /// @name UIPMC additions
   /// @{
 

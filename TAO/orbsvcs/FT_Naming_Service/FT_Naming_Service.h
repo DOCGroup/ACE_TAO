@@ -22,6 +22,10 @@
 class TAO_FT_Naming_Service
 {
 public:
+  TAO_FT_Naming_Service (TAO_FT_Naming_Service const &) = delete;
+  TAO_FT_Naming_Service (TAO_FT_Naming_Service &&) = delete;
+  TAO_FT_Naming_Service & operator= (TAO_FT_Naming_Service const &) = delete;
+  TAO_FT_Naming_Service & operator= (TAO_FT_Naming_Service &&) = delete;
   /// Default Constructor.
   TAO_FT_Naming_Service ();
 
@@ -42,12 +46,6 @@ public:
 
   /// Destructor.
   virtual ~TAO_FT_Naming_Service ();
-
-private:
-  TAO_FT_Naming_Service (TAO_FT_Naming_Service const &) = delete;
-  TAO_FT_Naming_Service (TAO_FT_Naming_Service &&) = delete;
-  TAO_FT_Naming_Service & operator= (TAO_FT_Naming_Service const &) = delete;
-  TAO_FT_Naming_Service & operator= (TAO_FT_Naming_Service &&) = delete;
 
 protected:
   /// Parse the command line arguments to find

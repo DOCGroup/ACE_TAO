@@ -87,6 +87,10 @@ namespace CORBA
   class TAO_Export Object
   {
   public:
+    Object (Object &&) = delete;
+    Object &operator= (Object &&) = delete;
+    Object (Object const &) = delete;
+    Object &operator = (Object const &) = delete;
     virtual ~Object ();
 
     /**
@@ -325,12 +329,6 @@ namespace CORBA
     /// Number of outstanding references to this object.
 # define TAO_OBJECT_USES_STD_ATOMIC_REFCOUNT
     std::atomic<uint32_t> refcount_;
-
-  private:
-    Object (Object const &) = delete;
-    Object (Object &&) = delete;
-    Object &operator= (Object &&) = delete;
-    Object &operator = (Object const &) = delete;
 
   private:
     /// Specify whether this is a local object or not.

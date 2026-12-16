@@ -417,6 +417,8 @@ namespace TAO_IIOP
   class TList_Holder
   {
   public:
+    void operator= (const TList_Holder &) = delete;
+    TList_Holder (const TList_Holder &) = delete;
     TList_Holder (size_t count)
       : tlist_ (nullptr)
     {
@@ -437,9 +439,6 @@ namespace TAO_IIOP
 
   private:
     TAO_Transport** tlist_;
-  private:
-    void operator= (const TList_Holder &) = delete;
-    TList_Holder (const TList_Holder &) = delete;
   };
 }
 

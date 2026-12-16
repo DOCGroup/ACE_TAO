@@ -33,6 +33,9 @@
 //
 class set {
 public:
+  set (set &&) = delete;
+  set &operator= (set const &) = delete;
+  set &operator= (set &&) = delete;
   set(int argc, char **argv); // process command line args
   int valid() const;             // verify transaction can proceed
   int run();                     //  issue transaction
@@ -40,9 +43,6 @@ public:
 
 private:
   set(set const&);
-  set (set &&) = delete;
-  set &operator= (set const &) = delete;
-  set &operator= (set &&) = delete;
 
   UdpAddress address_;
   Pdu pdu_;                                // construct a request Pdu

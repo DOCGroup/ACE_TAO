@@ -45,15 +45,6 @@ class TAO_Export TAO_Default_Endpoint_Selector_Factory
   : public TAO_Endpoint_Selector_Factory
 {
 public:
-  TAO_Default_Endpoint_Selector_Factory ();
-
-  ~TAO_Default_Endpoint_Selector_Factory () override;
-
-  /// Get an Invocation's endpoint selection strategy and
-  /// initialize the endpoint selection state instance.
-  TAO_Invocation_Endpoint_Selector *get_selector () override;
-
-private:
   /// Prevent copying/assignment.
   TAO_Default_Endpoint_Selector_Factory (
     TAO_Default_Endpoint_Selector_Factory const &) = delete;
@@ -63,6 +54,13 @@ private:
     TAO_Default_Endpoint_Selector_Factory &&) = delete;
   TAO_Default_Endpoint_Selector_Factory &operator= (
     TAO_Default_Endpoint_Selector_Factory &&) = delete;
+  TAO_Default_Endpoint_Selector_Factory ();
+
+  ~TAO_Default_Endpoint_Selector_Factory () override;
+
+  /// Get an Invocation's endpoint selection strategy and
+  /// initialize the endpoint selection state instance.
+  TAO_Invocation_Endpoint_Selector *get_selector () override;
 
 protected:
   /// The possible endpoint selector strategies that can be

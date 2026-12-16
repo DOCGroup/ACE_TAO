@@ -28,6 +28,10 @@ class TAO_FT_Naming_Server;
 class TAO_FTNS_Notifier : public ACE_Event_Handler
 {
 public:
+  TAO_FTNS_Notifier (TAO_FTNS_Notifier const &) = delete;
+  TAO_FTNS_Notifier (TAO_FTNS_Notifier &&) = delete;
+  TAO_FTNS_Notifier &operator= (TAO_FTNS_Notifier const &) = delete;
+  TAO_FTNS_Notifier &operator= (TAO_FTNS_Notifier &&) = delete;
   TAO_FTNS_Notifier (TAO_FT_Naming_Server &owner, bool iors);
 
   int handle_exception (ACE_HANDLE) override;
@@ -35,11 +39,6 @@ public:
   TAO_FT_Naming_Server &owner_;
   bool iors_;
 
-private:
-  TAO_FTNS_Notifier (TAO_FTNS_Notifier const &) = delete;
-  TAO_FTNS_Notifier (TAO_FTNS_Notifier &&) = delete;
-  TAO_FTNS_Notifier &operator= (TAO_FTNS_Notifier const &) = delete;
-  TAO_FTNS_Notifier &operator= (TAO_FTNS_Notifier &&) = delete;
 };
 
 
@@ -57,6 +56,10 @@ private:
 class TAO_FtNaming_Export TAO_FT_Naming_Server : public TAO_Naming_Server
 {
 public:
+  TAO_FT_Naming_Server (TAO_FT_Naming_Server const &) = delete;
+  TAO_FT_Naming_Server (TAO_FT_Naming_Server &&) = delete;
+  TAO_FT_Naming_Server &operator= (TAO_FT_Naming_Server const &) = delete;
+  TAO_FT_Naming_Server &operator= (TAO_FT_Naming_Server &&) = delete;
   friend class TAO_FTNS_Notifier;
 
   TAO_FT_Naming_Server ();
@@ -153,12 +156,6 @@ protected:
   /// The object that implements the ObjectGroupManager, PropertyManager,
   /// and GenericFactory interfaces.
   TAO_FT_Naming_Manager naming_manager_;
-
-private:
-  TAO_FT_Naming_Server (TAO_FT_Naming_Server const &) = delete;
-  TAO_FT_Naming_Server (TAO_FT_Naming_Server &&) = delete;
-  TAO_FT_Naming_Server &operator= (TAO_FT_Naming_Server const &) = delete;
-  TAO_FT_Naming_Server &operator= (TAO_FT_Naming_Server &&) = delete;
 
 protected:
   /// The object that implements the FT_Naming::Replication_Manager

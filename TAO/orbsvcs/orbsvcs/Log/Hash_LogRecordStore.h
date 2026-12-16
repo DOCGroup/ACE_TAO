@@ -55,6 +55,10 @@ class TAO_Log_Serv_Export TAO_Hash_LogRecordStore
   : public TAO_LogRecordStore
 {
 public:
+  TAO_Hash_LogRecordStore (TAO_Hash_LogRecordStore const &) = delete;
+  TAO_Hash_LogRecordStore (TAO_Hash_LogRecordStore &&) = delete;
+  TAO_Hash_LogRecordStore &operator= (TAO_Hash_LogRecordStore const &) = delete;
+  TAO_Hash_LogRecordStore &operator= (TAO_Hash_LogRecordStore &&) = delete;
   TAO_Hash_LogRecordStore (TAO_LogMgr_i * logmgr,
                            DsLogAdmin::LogId id,
                            DsLogAdmin::LogFullActionType log_full_action,
@@ -198,12 +202,6 @@ public:
   /// Read-Write Lock
   ACE_SYNCH_RW_MUTEX &lock () override;
   /// @}
-
-private:
-  TAO_Hash_LogRecordStore (TAO_Hash_LogRecordStore const &) = delete;
-  TAO_Hash_LogRecordStore (TAO_Hash_LogRecordStore &&) = delete;
-  TAO_Hash_LogRecordStore &operator= (TAO_Hash_LogRecordStore const &) = delete;
-  TAO_Hash_LogRecordStore &operator= (TAO_Hash_LogRecordStore &&) = delete;
 
 public:
 /* protected: */

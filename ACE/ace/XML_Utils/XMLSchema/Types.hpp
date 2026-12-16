@@ -319,10 +319,9 @@ namespace XMLSchema
     /// IdentityProvider compares through this borrowed string reference.
     NCName<C> const &id_;
 
-  private:
+  public:
     IdentityProvider (IdentityProvider const &) = delete;
     IdentityProvider (IdentityProvider &&) = delete;
-
     IdentityProvider &operator= (IdentityProvider const &) = delete;
     IdentityProvider &operator= (IdentityProvider &&) = delete;
   };

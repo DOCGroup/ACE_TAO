@@ -68,6 +68,11 @@ namespace TAO
   class TAO_Export Invocation_Adapter
   {
   public:
+    Invocation_Adapter () = delete;
+    Invocation_Adapter (Invocation_Adapter const &) = delete;
+    Invocation_Adapter &operator= (Invocation_Adapter const &) = delete;
+    Invocation_Adapter (Invocation_Adapter &&) = delete;
+    Invocation_Adapter &operator= (Invocation_Adapter &&) = delete;
     /// The only constructor used by the IDL compiler, and only way to
     /// create this adapter.
     /**
@@ -242,12 +247,6 @@ namespace TAO
                              TAO_Operation_Details &details);
 
   private:
-    Invocation_Adapter () = delete;
-    Invocation_Adapter (Invocation_Adapter const &) = delete;
-    Invocation_Adapter &operator= (Invocation_Adapter const &) = delete;
-    Invocation_Adapter (Invocation_Adapter &&) = delete;
-    Invocation_Adapter &operator= (Invocation_Adapter &&) = delete;
-
     /**
     * This method returns the right collocation strategy, if any,
     * to be used to perform a method invocation on the given object.

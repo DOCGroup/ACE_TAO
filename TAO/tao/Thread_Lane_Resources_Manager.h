@@ -34,6 +34,11 @@ class TAO_MProfile;
 class TAO_Export TAO_Thread_Lane_Resources_Manager
 {
 public:
+  TAO_Thread_Lane_Resources_Manager () = delete;
+  TAO_Thread_Lane_Resources_Manager (TAO_Thread_Lane_Resources_Manager &&) = delete;
+  TAO_Thread_Lane_Resources_Manager (TAO_Thread_Lane_Resources_Manager const &) = delete;
+  TAO_Thread_Lane_Resources_Manager &operator= (
+    TAO_Thread_Lane_Resources_Manager const &) = delete;
   /// Constructor.
   TAO_Thread_Lane_Resources_Manager (TAO_ORB_Core &orb_core);
 
@@ -62,13 +67,6 @@ public:
 
   TAO_LF_Strategy &lf_strategy ();
   /// @}
-
-private:
-  TAO_Thread_Lane_Resources_Manager () = delete;
-  TAO_Thread_Lane_Resources_Manager (TAO_Thread_Lane_Resources_Manager const &) = delete;
-  TAO_Thread_Lane_Resources_Manager &operator= (
-    TAO_Thread_Lane_Resources_Manager const &) = delete;
-  TAO_Thread_Lane_Resources_Manager (TAO_Thread_Lane_Resources_Manager &&) = delete;
 
 protected:
   /// The ORB Core.

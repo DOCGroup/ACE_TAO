@@ -50,6 +50,10 @@ class TAO_Strategies_Export TAO_SCIOP_Connection_Handler
     public TAO_Connection_Handler
 {
 public:
+  TAO_SCIOP_Connection_Handler (TAO_SCIOP_Connection_Handler const &) = delete;
+  TAO_SCIOP_Connection_Handler &operator= (TAO_SCIOP_Connection_Handler const &) = delete;
+  TAO_SCIOP_Connection_Handler (TAO_SCIOP_Connection_Handler &&) = delete;
+  TAO_SCIOP_Connection_Handler &operator= (TAO_SCIOP_Connection_Handler &&) = delete;
   explicit TAO_SCIOP_Connection_Handler (ACE_Thread_Manager *t = nullptr);
 
   explicit TAO_SCIOP_Connection_Handler (TAO_ORB_Core *orb_core);
@@ -106,11 +110,6 @@ protected:
   /// @}
 
 private:
-  TAO_SCIOP_Connection_Handler (TAO_SCIOP_Connection_Handler const &) = delete;
-  TAO_SCIOP_Connection_Handler &operator= (TAO_SCIOP_Connection_Handler const &) = delete;
-  TAO_SCIOP_Connection_Handler (TAO_SCIOP_Connection_Handler &&) = delete;
-  TAO_SCIOP_Connection_Handler &operator= (TAO_SCIOP_Connection_Handler &&) = delete;
-
   /// Stores the type of service value.
   int dscp_codepoint_;
 };

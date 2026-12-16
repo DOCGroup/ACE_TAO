@@ -57,6 +57,8 @@ namespace TAO
       ACE_SYNCH_NULL_MUTEX>;
 
   public:
+    PG_Property_Set(const PG_Property_Set & rhs) = delete;
+    PG_Property_Set & operator = (const PG_Property_Set & rhs) = delete;
     /**
      * constructor: empty set with no defaults.
      */
@@ -140,9 +142,6 @@ namespace TAO
 
     ////////////////////
     // Forbidden methods
-  private:
-    PG_Property_Set(const PG_Property_Set & rhs) = delete;
-    PG_Property_Set & operator = (const PG_Property_Set & rhs) = delete;
 
     ///////////////
     // Data Members

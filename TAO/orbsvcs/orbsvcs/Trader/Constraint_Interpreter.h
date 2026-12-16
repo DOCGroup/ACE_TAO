@@ -79,6 +79,10 @@ public:
 class TAO_Trading_Serv_Export TAO_Preference_Interpreter : public TAO_Interpreter
 {
 public:
+  TAO_Preference_Interpreter (const TAO_Preference_Interpreter&) = delete;
+  TAO_Preference_Interpreter& operator= (const TAO_Preference_Interpreter&) = delete;
+  TAO_Preference_Interpreter (TAO_Preference_Interpreter&&) = delete;
+  TAO_Preference_Interpreter& operator= (TAO_Preference_Interpreter&&) = delete;
   TAO_Preference_Interpreter (CosTradingRepos::ServiceTypeRepository::TypeStruct const& ts,
                               char const* preference);
 
@@ -129,11 +133,6 @@ public:
   using Ordered_Offers = ACE_Unbounded_Queue<Preference_Info>;
 
 private:
-  TAO_Preference_Interpreter (const TAO_Preference_Interpreter&) = delete;
-  TAO_Preference_Interpreter& operator= (const TAO_Preference_Interpreter&) = delete;
-  TAO_Preference_Interpreter (TAO_Preference_Interpreter&&) = delete;
-  TAO_Preference_Interpreter& operator= (TAO_Preference_Interpreter&&) = delete;
-
   /// The ordered list of offers.
   Ordered_Offers offers_;
 };

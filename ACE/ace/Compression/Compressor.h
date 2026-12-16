@@ -43,6 +43,8 @@ enum ACE_CompressorId
 class ACE_Compression_Export ACE_Compressor
 {
 public:
+  ACE_Compressor (const ACE_Compressor&) = delete;
+  ACE_Compressor& operator= (const ACE_Compressor&) = delete;
   ACE_CompressorId get_compressor_id() const;
 
   ACE_UINT32 get_compression_level() const;
@@ -119,8 +121,6 @@ private:
   ACE_UINT64          compressed_bytes_;
   ACE_UINT64          uncompressed_bytes_;
 
-  ACE_Compressor (const ACE_Compressor&) = delete;
-  ACE_Compressor& operator= (const ACE_Compressor&) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

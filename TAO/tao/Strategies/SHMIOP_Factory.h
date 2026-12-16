@@ -30,6 +30,10 @@ class TAO_Strategies_Export TAO_SHMIOP_Protocol_Factory
   : public TAO_Protocol_Factory
 {
 public:
+  TAO_SHMIOP_Protocol_Factory (TAO_SHMIOP_Protocol_Factory const &) = delete;
+  TAO_SHMIOP_Protocol_Factory &operator= (TAO_SHMIOP_Protocol_Factory const &) = delete;
+  TAO_SHMIOP_Protocol_Factory (TAO_SHMIOP_Protocol_Factory &&) = delete;
+  TAO_SHMIOP_Protocol_Factory &operator= (TAO_SHMIOP_Protocol_Factory &&) = delete;
   TAO_SHMIOP_Protocol_Factory ();
 
   /// Destructor.
@@ -66,11 +70,6 @@ public:
   ACE_TCHAR const *mmap_file_prefix ();
 
 private:
-  TAO_SHMIOP_Protocol_Factory (TAO_SHMIOP_Protocol_Factory const &) = delete;
-  TAO_SHMIOP_Protocol_Factory &operator= (TAO_SHMIOP_Protocol_Factory const &) = delete;
-  TAO_SHMIOP_Protocol_Factory (TAO_SHMIOP_Protocol_Factory &&) = delete;
-  TAO_SHMIOP_Protocol_Factory &operator= (TAO_SHMIOP_Protocol_Factory &&) = delete;
-
   /// Specify the prefix (full path) for mmap files
   ACE_TCHAR *mmap_prefix_ {};
 

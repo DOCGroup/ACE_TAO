@@ -56,6 +56,8 @@ class Thermostat_impl :
     public virtual POA_CCS::Thermostat,
     public virtual Thermometer_impl {
 public:
+    Thermostat_impl (Thermostat_impl&&) = delete;
+    Thermostat_impl& operator= (Thermostat_impl&&) = delete;
     // CORBA operations
     CCS::TempType get_nominal() override;
     CCS::TempType set_nominal(CCS::TempType new_temp) override;
@@ -74,8 +76,6 @@ private:
 
     // Copy and assignment not supported
     Thermostat_impl(Thermostat_impl const &);
-    Thermostat_impl (Thermostat_impl&&) = delete;
-    Thermostat_impl& operator= (Thermostat_impl&&) = delete;
     void operator=(Thermostat_impl const &);
 };
 

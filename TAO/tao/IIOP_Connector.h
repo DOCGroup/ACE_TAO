@@ -42,6 +42,10 @@ class TAO_IIOP_Endpoint;
 class TAO_Export TAO_IIOP_Connector : public TAO_Connector
 {
 public:
+  TAO_IIOP_Connector (TAO_IIOP_Connector const &) = delete;
+  TAO_IIOP_Connector &operator= (TAO_IIOP_Connector const &) = delete;
+  TAO_IIOP_Connector (TAO_IIOP_Connector &&) = delete;
+  TAO_IIOP_Connector &operator= (TAO_IIOP_Connector &&) = delete;
   TAO_IIOP_Connector ();
 
   ~TAO_IIOP_Connector () override;
@@ -118,11 +122,6 @@ private:
   TAO_IIOP_Endpoint *remote_endpoint (TAO_Endpoint *ep);
 
 private:
-
-  TAO_IIOP_Connector (TAO_IIOP_Connector const &) = delete;
-  TAO_IIOP_Connector &operator= (TAO_IIOP_Connector const &) = delete;
-  TAO_IIOP_Connector (TAO_IIOP_Connector &&) = delete;
-  TAO_IIOP_Connector &operator= (TAO_IIOP_Connector &&) = delete;
   /// Our connect strategy
   TAO_IIOP_CONNECT_STRATEGY connect_strategy_;
 

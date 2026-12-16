@@ -30,6 +30,11 @@ class TAO_Export TAO_Default_Thread_Lane_Resources_Manager
   : public TAO_Thread_Lane_Resources_Manager
 {
 public:
+  TAO_Default_Thread_Lane_Resources_Manager () = delete;
+  TAO_Default_Thread_Lane_Resources_Manager (
+    TAO_Default_Thread_Lane_Resources_Manager const &) = delete;
+  TAO_Default_Thread_Lane_Resources_Manager &operator= (
+    TAO_Default_Thread_Lane_Resources_Manager const &) = delete;
   /// Constructor.
   TAO_Default_Thread_Lane_Resources_Manager (TAO_ORB_Core &orb_core);
 
@@ -57,13 +62,6 @@ public:
   TAO_Thread_Lane_Resources &default_lane_resources () override;
 
   /// @}
-
-private:
-  TAO_Default_Thread_Lane_Resources_Manager () = delete;
-  TAO_Default_Thread_Lane_Resources_Manager (
-    TAO_Default_Thread_Lane_Resources_Manager const &) = delete;
-  TAO_Default_Thread_Lane_Resources_Manager &operator= (
-    TAO_Default_Thread_Lane_Resources_Manager const &) = delete;
 
 protected:
   /// Default lane resources.

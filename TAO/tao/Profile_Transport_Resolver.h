@@ -55,6 +55,9 @@ namespace TAO
   class TAO_Export Profile_Transport_Resolver
   {
   public:
+    Profile_Transport_Resolver () = delete;
+    Profile_Transport_Resolver (Profile_Transport_Resolver &&) = delete;
+    Profile_Transport_Resolver &operator= (Profile_Transport_Resolver &&) = delete;
     /**
      * With @a block we tell whether this resolved should always deliver
      * a connection by blocking or unblock before the connection is
@@ -143,15 +146,12 @@ namespace TAO
 
     CORBA::PolicyList *steal_inconsistent_policies ();
   private:
-    Profile_Transport_Resolver () = delete;
     /// Helper method to access get the connection timeout from the
     /// ORB.
     bool get_connection_timeout (ACE_Time_Value &max_wait_time);
 
     void operator= (Profile_Transport_Resolver const &);
     Profile_Transport_Resolver (Profile_Transport_Resolver const &);
-    Profile_Transport_Resolver (Profile_Transport_Resolver &&) = delete;
-    Profile_Transport_Resolver &operator= (Profile_Transport_Resolver &&) = delete;
 
   private:
     bool try_connect_i (TAO_Transport_Descriptor_Interface *desc,

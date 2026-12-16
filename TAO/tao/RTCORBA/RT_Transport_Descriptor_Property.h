@@ -30,6 +30,10 @@ class TAO_RTCORBA_Export TAO_RT_Transport_Descriptor_Property
   friend class TAO_RT_Transport_Descriptor;
 
 public:
+  TAO_RT_Transport_Descriptor_Property (TAO_RT_Transport_Descriptor_Property const &) = delete;
+  TAO_RT_Transport_Descriptor_Property (TAO_RT_Transport_Descriptor_Property &&) = delete;
+  TAO_RT_Transport_Descriptor_Property & operator= (TAO_RT_Transport_Descriptor_Property const &) = delete;
+  TAO_RT_Transport_Descriptor_Property & operator= (TAO_RT_Transport_Descriptor_Property &&) = delete;
   TAO_RT_Transport_Descriptor_Property () = default;
 
   virtual ~TAO_RT_Transport_Descriptor_Property ();
@@ -42,11 +46,6 @@ protected:
   /// Properties can be chanined using the @c next_ pointer;
   TAO_RT_Transport_Descriptor_Property* next_ {};
 
-private:
-  TAO_RT_Transport_Descriptor_Property (TAO_RT_Transport_Descriptor_Property const &) = delete;
-  TAO_RT_Transport_Descriptor_Property (TAO_RT_Transport_Descriptor_Property &&) = delete;
-  TAO_RT_Transport_Descriptor_Property & operator= (TAO_RT_Transport_Descriptor_Property const &) = delete;
-  TAO_RT_Transport_Descriptor_Property & operator= (TAO_RT_Transport_Descriptor_Property &&) = delete;
 };
 
 /**

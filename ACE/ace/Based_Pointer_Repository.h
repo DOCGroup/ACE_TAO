@@ -34,6 +34,8 @@ class ACE_Based_Pointer_Repository_Rep;
 class ACE_Export ACE_Based_Pointer_Repository
 {
 public:
+  void operator= (const ACE_Based_Pointer_Repository &) = delete;
+  ACE_Based_Pointer_Repository (const ACE_Based_Pointer_Repository &) = delete;
   /// Uses ACE_Null_Mutex so the repository can be locked while iterating.
 
   ACE_Based_Pointer_Repository ();
@@ -64,9 +66,6 @@ private:
   /// order to avoid circular #include dependencies.
   ACE_Based_Pointer_Repository_Rep *rep_;
 
-private:
-  void operator= (const ACE_Based_Pointer_Repository &) = delete;
-  ACE_Based_Pointer_Repository (const ACE_Based_Pointer_Repository &) = delete;
 };
 
 /// Declare a process wide singleton

@@ -38,6 +38,10 @@ class TAO_NotifyLog_Serv_Export TAO_NotifyLogNotification :
   public POA_CosNotifyComm::PushSupplier
 {
 public:
+  TAO_NotifyLogNotification (TAO_NotifyLogNotification const &) = delete;
+  TAO_NotifyLogNotification (TAO_NotifyLogNotification &&) = delete;
+  TAO_NotifyLogNotification & operator= (TAO_NotifyLogNotification const &) = delete;
+  TAO_NotifyLogNotification & operator= (TAO_NotifyLogNotification &&) = delete;
   /// Constructor.
   TAO_NotifyLogNotification (CosNotifyChannelAdmin::EventChannel_ptr event_channel);
 
@@ -69,11 +73,6 @@ protected:
   void send_notification (CORBA::Any const & any) override;
 
 private:
-  TAO_NotifyLogNotification (TAO_NotifyLogNotification const &) = delete;
-  TAO_NotifyLogNotification (TAO_NotifyLogNotification &&) = delete;
-  TAO_NotifyLogNotification & operator= (TAO_NotifyLogNotification const &) = delete;
-  TAO_NotifyLogNotification & operator= (TAO_NotifyLogNotification &&) = delete;
-
   /// A reference to the ORB.
   CORBA::ORB_var orb_;
 

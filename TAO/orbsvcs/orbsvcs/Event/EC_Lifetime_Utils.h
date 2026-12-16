@@ -112,6 +112,10 @@ private:
 class TAO_RTEvent_Serv_Export TAO_EC_Deactivated_Object
 {
 public:
+  TAO_EC_Deactivated_Object (TAO_EC_Deactivated_Object const &) = delete;
+  TAO_EC_Deactivated_Object (TAO_EC_Deactivated_Object &&) = delete;
+  TAO_EC_Deactivated_Object &operator= (TAO_EC_Deactivated_Object const &) = delete;
+  TAO_EC_Deactivated_Object &operator= (TAO_EC_Deactivated_Object &&) = delete;
   /// Set deactivation state to that specified by the @a deactivator
   /// argument.
   void set_deactivator (TAO_EC_Object_Deactivator & deactivator);
@@ -119,11 +123,6 @@ public:
 protected:
   TAO_EC_Deactivated_Object ();
   ~TAO_EC_Deactivated_Object ();
-
-  TAO_EC_Deactivated_Object (TAO_EC_Deactivated_Object const &) = delete;
-  TAO_EC_Deactivated_Object (TAO_EC_Deactivated_Object &&) = delete;
-  TAO_EC_Deactivated_Object &operator= (TAO_EC_Deactivated_Object const &) = delete;
-  TAO_EC_Deactivated_Object &operator= (TAO_EC_Deactivated_Object &&) = delete;
 
   /// Utility for deactivating ourselves from POA.
   TAO_EC_Object_Deactivator deactivator_;

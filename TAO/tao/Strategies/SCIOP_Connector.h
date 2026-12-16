@@ -39,6 +39,10 @@ class TAO_SCIOP_Endpoint;
 class TAO_Strategies_Export TAO_SCIOP_Connector : public TAO_Connector
 {
 public:
+  TAO_SCIOP_Connector (TAO_SCIOP_Connector const &) = delete;
+  TAO_SCIOP_Connector &operator= (TAO_SCIOP_Connector const &) = delete;
+  TAO_SCIOP_Connector (TAO_SCIOP_Connector &&) = delete;
+  TAO_SCIOP_Connector &operator= (TAO_SCIOP_Connector &&) = delete;
   TAO_SCIOP_Connector ();
 
   /// Destructor.
@@ -86,11 +90,6 @@ protected:
   /// @}
 
 private:
-  TAO_SCIOP_Connector (TAO_SCIOP_Connector const &) = delete;
-  TAO_SCIOP_Connector &operator= (TAO_SCIOP_Connector const &) = delete;
-  TAO_SCIOP_Connector (TAO_SCIOP_Connector &&) = delete;
-  TAO_SCIOP_Connector &operator= (TAO_SCIOP_Connector &&) = delete;
-
   /// Return the remote endpoint, a helper function
   TAO_SCIOP_Endpoint *remote_endpoint (TAO_Endpoint *ep);
 

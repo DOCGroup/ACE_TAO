@@ -36,6 +36,10 @@ class TAO_IORTable_Export TAO_IOR_Table_Impl
     public virtual ::CORBA::LocalObject
 {
 public:
+  TAO_IOR_Table_Impl (TAO_IOR_Table_Impl const &) = delete;
+  TAO_IOR_Table_Impl &operator= (TAO_IOR_Table_Impl const &) = delete;
+  TAO_IOR_Table_Impl (TAO_IOR_Table_Impl &&) = delete;
+  TAO_IOR_Table_Impl &operator= (TAO_IOR_Table_Impl &&) = delete;
   static TAO_IOR_Table_Impl_ptr _nil ()
   {
     return nullptr;
@@ -78,11 +82,6 @@ protected:
   /// Synchronization
   TAO_SYNCH_MUTEX lock_;
 
-private:
-  TAO_IOR_Table_Impl (TAO_IOR_Table_Impl const &) = delete;
-  TAO_IOR_Table_Impl &operator= (TAO_IOR_Table_Impl const &) = delete;
-  TAO_IOR_Table_Impl (TAO_IOR_Table_Impl &&) = delete;
-  TAO_IOR_Table_Impl &operator= (TAO_IOR_Table_Impl &&) = delete;
 };
 
 // Traits specializations.

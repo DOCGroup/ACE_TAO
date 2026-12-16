@@ -42,6 +42,10 @@ template <class ITERATOR, class TABLE_ENTRY>
 class TAO_Bindings_Iterator : public virtual POA_CosNaming::BindingIterator
 {
 public:
+  TAO_Bindings_Iterator (TAO_Bindings_Iterator const &) = delete;
+  TAO_Bindings_Iterator (TAO_Bindings_Iterator &&) = delete;
+  TAO_Bindings_Iterator &operator= (TAO_Bindings_Iterator const &) = delete;
+  TAO_Bindings_Iterator &operator= (TAO_Bindings_Iterator &&) = delete;
   /// @name Initialization and termination methods
   /// @{
   /**
@@ -90,12 +94,8 @@ public:
   static int populate_binding (TABLE_ENTRY *hash_entry, CosNaming::Binding &b);
 
   /// @}
-private:
-  TAO_Bindings_Iterator (TAO_Bindings_Iterator const &) = delete;
-  TAO_Bindings_Iterator (TAO_Bindings_Iterator &&) = delete;
-  TAO_Bindings_Iterator &operator= (TAO_Bindings_Iterator const &) = delete;
-  TAO_Bindings_Iterator &operator= (TAO_Bindings_Iterator &&) = delete;
 
+private:
   /**
    * Flag indicating whether this iterator is still valid.  (The
    * iterator becomes invalid when @c destroy method has been invoked

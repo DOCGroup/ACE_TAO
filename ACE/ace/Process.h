@@ -502,6 +502,10 @@ protected:
 class ACE_Export ACE_Process
 {
 public:
+  ACE_Process (const ACE_Process &) = delete;
+  void operator= (const ACE_Process &) = delete;
+  ACE_Process (ACE_Process &&) = delete;
+  void operator= (ACE_Process &&) = delete;
   friend class ACE_Process_Manager;
 
   /// Default construction.  Use ACE_Process::spawn() to start a process.
@@ -627,12 +631,6 @@ public:
 #if defined (ACE_WIN32)
   PROCESS_INFORMATION process_info ();
 #endif /* ACE_WIN32 */
-
-private:
-  ACE_Process (const ACE_Process &) = delete;
-  void operator= (const ACE_Process &) = delete;
-  ACE_Process (ACE_Process &&) = delete;
-  void operator= (ACE_Process &&) = delete;
 
 protected:
   /// Set this process's exit code.  ACE_Process_Manager uses this

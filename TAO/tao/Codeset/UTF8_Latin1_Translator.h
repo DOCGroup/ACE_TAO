@@ -38,6 +38,10 @@ class TAO_Codeset_Export TAO_UTF8_Latin1_Translator
   : public ACE_Char_Codeset_Translator
 {
 public:
+  TAO_UTF8_Latin1_Translator (TAO_UTF8_Latin1_Translator const &) = delete;
+  TAO_UTF8_Latin1_Translator &operator= (TAO_UTF8_Latin1_Translator const &) = delete;
+  TAO_UTF8_Latin1_Translator (TAO_UTF8_Latin1_Translator &&) = delete;
+  TAO_UTF8_Latin1_Translator &operator= (TAO_UTF8_Latin1_Translator &&) = delete;
   TAO_UTF8_Latin1_Translator () = default;
 
   ~TAO_UTF8_Latin1_Translator () override = default;
@@ -64,11 +68,6 @@ public:
   ACE_CDR::ULong tcs () override { return 0x05010001U; }
 
  private:
-  TAO_UTF8_Latin1_Translator (TAO_UTF8_Latin1_Translator const &) = delete;
-  TAO_UTF8_Latin1_Translator &operator= (TAO_UTF8_Latin1_Translator const &) = delete;
-  TAO_UTF8_Latin1_Translator (TAO_UTF8_Latin1_Translator &&) = delete;
-  TAO_UTF8_Latin1_Translator &operator= (TAO_UTF8_Latin1_Translator &&) = delete;
-
   ACE_CDR::ULong read_char_i (ACE_InputCDR &, ACE_CDR::Char &);
 
   ACE_CDR::Boolean write_char_i (ACE_OutputCDR &, ACE_CDR::Char);

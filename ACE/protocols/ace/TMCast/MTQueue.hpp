@@ -24,7 +24,6 @@ namespace ACE_TMCast
     using QueueType = Q;
 
   public:
-
     MTQueue ()
         : mutexp_ (new MutexType),
           mutex_ (*mutexp_),

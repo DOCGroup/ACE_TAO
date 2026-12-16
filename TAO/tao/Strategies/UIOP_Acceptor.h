@@ -35,6 +35,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Strategies_Export TAO_UIOP_Acceptor : public TAO_Acceptor
 {
 public:
+  TAO_UIOP_Acceptor (TAO_UIOP_Acceptor const &) = delete;
+  TAO_UIOP_Acceptor &operator= (TAO_UIOP_Acceptor const &) = delete;
+  TAO_UIOP_Acceptor (TAO_UIOP_Acceptor &&) = delete;
+  TAO_UIOP_Acceptor &operator= (TAO_UIOP_Acceptor &&) = delete;
   /// Create Acceptor object using addr.
   TAO_UIOP_Acceptor ();
 
@@ -101,11 +105,6 @@ private:
                              CORBA::Short priority);
 
 private:
-  TAO_UIOP_Acceptor (TAO_UIOP_Acceptor const &) = delete;
-  TAO_UIOP_Acceptor &operator= (TAO_UIOP_Acceptor const &) = delete;
-  TAO_UIOP_Acceptor (TAO_UIOP_Acceptor &&) = delete;
-  TAO_UIOP_Acceptor &operator= (TAO_UIOP_Acceptor &&) = delete;
-
   /// The concrete acceptor, as a pointer to its base class.
   TAO_UIOP_BASE_ACCEPTOR base_acceptor_;
 

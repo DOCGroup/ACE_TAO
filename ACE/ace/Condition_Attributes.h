@@ -20,6 +20,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Condition_Attributes
 {
 public:
+  void operator= (const ACE_Condition_Attributes &) = delete;
+  ACE_Condition_Attributes (const ACE_Condition_Attributes &) = delete;
   /// Constructor
   ACE_Condition_Attributes (int type = ACE_DEFAULT_SYNCH_TYPE);
 
@@ -32,15 +34,14 @@ protected:
   /// The attributes
   ACE_condattr_t attributes_;
 
-private:
-  void operator= (const ACE_Condition_Attributes &) = delete;
-  ACE_Condition_Attributes (const ACE_Condition_Attributes &) = delete;
 };
 
 template <class TIME_POLICY>
 class ACE_Condition_Attributes_T : public ACE_Condition_Attributes
 {
 public:
+  void operator= (const ACE_Condition_Attributes_T<TIME_POLICY> &) = delete;
+  ACE_Condition_Attributes_T (const ACE_Condition_Attributes_T<TIME_POLICY> &) = delete;
   /// Constructor
   ACE_Condition_Attributes_T (int type = ACE_DEFAULT_SYNCH_TYPE)
     : ACE_Condition_Attributes (type)
@@ -49,10 +50,6 @@ public:
   ~ACE_Condition_Attributes_T () = default;
   ACE_Condition_Attributes_T (ACE_Condition_Attributes_T &&) = delete;
   ACE_Condition_Attributes_T &operator= (ACE_Condition_Attributes_T &&) = delete;
-
-private:
-  void operator= (const ACE_Condition_Attributes_T<TIME_POLICY> &) = delete;
-  ACE_Condition_Attributes_T (const ACE_Condition_Attributes_T<TIME_POLICY> &) = delete;
 };
 
 class ACE_Monotonic_Time_Policy;
@@ -62,14 +59,13 @@ class ACE_Export ACE_Condition_Attributes_T<ACE_Monotonic_Time_Policy>
   : public ACE_Condition_Attributes
 {
 public:
+  void operator= (const ACE_Condition_Attributes_T<ACE_Monotonic_Time_Policy> &) = delete;
+  ACE_Condition_Attributes_T (const ACE_Condition_Attributes_T<ACE_Monotonic_Time_Policy> &) = delete;
   /// Constructor
   ACE_Condition_Attributes_T (int type = ACE_DEFAULT_SYNCH_TYPE);
 
   ~ACE_Condition_Attributes_T () = default;
 
-private:
-  void operator= (const ACE_Condition_Attributes_T<ACE_Monotonic_Time_Policy> &) = delete;
-  ACE_Condition_Attributes_T (const ACE_Condition_Attributes_T<ACE_Monotonic_Time_Policy> &) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

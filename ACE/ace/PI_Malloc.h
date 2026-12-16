@@ -37,6 +37,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_PI_Control_Block
 {
 public:
+  void operator= (ACE_Control_Block const &) = delete;
   class ACE_Malloc_Header;
   class ACE_Name_Node;
 
@@ -184,8 +185,6 @@ public:
   /// Dump the state of the object.
   void dump () const;
 
-private:
-  void operator= (ACE_Control_Block const &) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

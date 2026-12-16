@@ -34,6 +34,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Strategies_Export TAO_DIOP_Profile : public TAO_Profile
 {
 public:
+  TAO_DIOP_Profile () = delete;
+  TAO_DIOP_Profile (TAO_DIOP_Profile const &) = delete;
+  TAO_DIOP_Profile &operator= (TAO_DIOP_Profile const &) = delete;
+  TAO_DIOP_Profile (TAO_DIOP_Profile &&) = delete;
+  TAO_DIOP_Profile &operator= (TAO_DIOP_Profile &&) = delete;
   /// The object key delimiter that DIOP uses or expects.
   static constexpr char object_key_delimiter_ {'/'};
   char object_key_delimiter () const override;
@@ -76,7 +81,6 @@ public:
   void add_endpoint (TAO_DIOP_Endpoint *endp);
 
 protected:
-  TAO_DIOP_Profile () = delete;
   /// Template methods. Please see tao/Profile.h for documentation.
   int decode_profile (TAO_InputCDR &cdr) override;
   void parse_string_i (char const *string) override;
@@ -85,11 +89,6 @@ protected:
   CORBA::Boolean do_is_equivalent (TAO_Profile const *other_profile) override;
 
 protected:
-  TAO_DIOP_Profile (TAO_DIOP_Profile const &) = delete;
-  TAO_DIOP_Profile &operator= (TAO_DIOP_Profile const &) = delete;
-  TAO_DIOP_Profile (TAO_DIOP_Profile &&) = delete;
-  TAO_DIOP_Profile &operator= (TAO_DIOP_Profile &&) = delete;
-
   /**
    * Head of this profile's list of endpoints.  This endpoint is not
    * dynamically allocated because a profile always contains at least

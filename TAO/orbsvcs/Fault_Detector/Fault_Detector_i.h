@@ -44,6 +44,11 @@ namespace TAO
     ///////////////////
     // Public interface
   public:
+    Fault_Detector_i () = delete;
+    Fault_Detector_i (Fault_Detector_i const &) = delete;
+    Fault_Detector_i (Fault_Detector_i &&) = delete;
+    Fault_Detector_i & operator= (Fault_Detector_i const &) = delete;
+    Fault_Detector_i & operator= (Fault_Detector_i &&) = delete;
     /**
      * Construct FaultDetector.
      * @param factory to be notified when this detector goes away.
@@ -109,12 +114,6 @@ namespace TAO
      */
     static ACE_THR_FUNC_RETURN thr_func (void * arg);
 
-  private:
-    Fault_Detector_i () = delete;
-    Fault_Detector_i (Fault_Detector_i const &) = delete;
-    Fault_Detector_i (Fault_Detector_i &&) = delete;
-    Fault_Detector_i & operator= (Fault_Detector_i const &) = delete;
-    Fault_Detector_i & operator= (Fault_Detector_i &&) = delete;
 
     ///////////////
     // Static data

@@ -25,6 +25,10 @@ namespace TAO
   {
     public:
       Bzip2Compressor () = delete;
+      Bzip2Compressor (Bzip2Compressor const &) = delete;
+      Bzip2Compressor &operator= (Bzip2Compressor const &) = delete;
+      Bzip2Compressor (Bzip2Compressor &&) = delete;
+      Bzip2Compressor &operator= (Bzip2Compressor &&) = delete;
       Bzip2Compressor (::Compression::CompressorFactory_ptr compressor_factory,
                        ::Compression::CompressionLevel compression_level);
 
@@ -36,11 +40,6 @@ namespace TAO
           ::Compression::Buffer const & source,
           ::Compression::Buffer & target) override;
 
-    private:
-      Bzip2Compressor (Bzip2Compressor const &) = delete;
-      Bzip2Compressor &operator= (Bzip2Compressor const &) = delete;
-      Bzip2Compressor (Bzip2Compressor &&) = delete;
-      Bzip2Compressor &operator= (Bzip2Compressor &&) = delete;
   };
 }
 

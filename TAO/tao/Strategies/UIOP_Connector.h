@@ -38,6 +38,10 @@ class TAO_Endpoint;
 class TAO_Strategies_Export TAO_UIOP_Connector : public TAO_Connector
 {
 public:
+  TAO_UIOP_Connector (TAO_UIOP_Connector const &) = delete;
+  TAO_UIOP_Connector &operator= (TAO_UIOP_Connector const &) = delete;
+  TAO_UIOP_Connector (TAO_UIOP_Connector &&) = delete;
+  TAO_UIOP_Connector &operator= (TAO_UIOP_Connector &&) = delete;
   /**
    * Constructor.
    * @@ Do we want to pass in the tag here or should it be statically
@@ -100,11 +104,6 @@ protected:
   /// @}
 
 private:
-  TAO_UIOP_Connector (TAO_UIOP_Connector const &) = delete;
-  TAO_UIOP_Connector &operator= (TAO_UIOP_Connector const &) = delete;
-  TAO_UIOP_Connector (TAO_UIOP_Connector &&) = delete;
-  TAO_UIOP_Connector &operator= (TAO_UIOP_Connector &&) = delete;
-
   /// Return the remote endpoint, a helper function
   TAO_UIOP_Endpoint *remote_endpoint (TAO_Endpoint *ep);
 

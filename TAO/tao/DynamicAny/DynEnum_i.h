@@ -34,6 +34,11 @@ class TAO_DynamicAny_Export TAO_DynEnum_i
     public virtual ::CORBA::LocalObject
 {
 public:
+  // = Use copy() or assign() instead of these.
+  TAO_DynEnum_i (TAO_DynEnum_i const &src) = delete;
+  TAO_DynEnum_i &operator= (TAO_DynEnum_i const &src) = delete;
+  TAO_DynEnum_i (TAO_DynEnum_i &&) = delete;
+  TAO_DynEnum_i &operator= (TAO_DynEnum_i &&) = delete;
   /// Constructor.
   explicit TAO_DynEnum_i (CORBA::Boolean allow_truncation=true);
 
@@ -84,12 +89,6 @@ public:
 private:
   /// Called by both versions of init().
   void init_common ();
-
-  // = Use copy() or assign() instead of these.
-  TAO_DynEnum_i (TAO_DynEnum_i const &src) = delete;
-  TAO_DynEnum_i &operator= (TAO_DynEnum_i const &src) = delete;
-  TAO_DynEnum_i (TAO_DynEnum_i &&) = delete;
-  TAO_DynEnum_i &operator= (TAO_DynEnum_i &&) = delete;
 
 private:
   /// Current numeric value of the enum.

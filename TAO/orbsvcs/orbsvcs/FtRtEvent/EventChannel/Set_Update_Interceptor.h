@@ -33,6 +33,10 @@ class TAO_Set_Update_Interceptor
   public virtual ::CORBA::LocalObject
 {
 public:
+  TAO_Set_Update_Interceptor (TAO_Set_Update_Interceptor const &) = delete;
+  TAO_Set_Update_Interceptor &operator= (TAO_Set_Update_Interceptor const &) = delete;
+  TAO_Set_Update_Interceptor (TAO_Set_Update_Interceptor &&) = delete;
+  TAO_Set_Update_Interceptor &operator= (TAO_Set_Update_Interceptor &&) = delete;
   TAO_Set_Update_Interceptor ();
 
   ~TAO_Set_Update_Interceptor () override = default;
@@ -53,11 +57,6 @@ public:
   void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
 private:
-  TAO_Set_Update_Interceptor (TAO_Set_Update_Interceptor const &) = delete;
-  TAO_Set_Update_Interceptor &operator= (TAO_Set_Update_Interceptor const &) = delete;
-  TAO_Set_Update_Interceptor (TAO_Set_Update_Interceptor &&) = delete;
-  TAO_Set_Update_Interceptor &operator= (TAO_Set_Update_Interceptor &&) = delete;
-
   char const *myname_;
 };
 

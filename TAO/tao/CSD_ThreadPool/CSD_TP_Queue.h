@@ -51,6 +51,10 @@ namespace TAO
     class TAO_CSD_TP_Export TP_Queue
     {
     public:
+      TP_Queue (TP_Queue const &) = delete;
+      TP_Queue &operator= (TP_Queue const &) = delete;
+      TP_Queue (TP_Queue &&) = delete;
+      TP_Queue &operator= (TP_Queue &&) = delete;
       TP_Queue() = default;
 
       /// Destructor.
@@ -68,11 +72,6 @@ namespace TAO
       void accept_visitor(TP_Queue_Visitor& visitor);
 
     private:
-      TP_Queue (TP_Queue const &) = delete;
-      TP_Queue &operator= (TP_Queue const &) = delete;
-      TP_Queue (TP_Queue &&) = delete;
-      TP_Queue &operator= (TP_Queue &&) = delete;
-
       /// The request at the front of the queue.
       TP_Request* head_ {};
 

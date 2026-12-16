@@ -44,6 +44,10 @@ namespace TAO
     , public virtual ::CORBA::LocalObject
   {
   public:
+    FT_ServerRequest_Interceptor (FT_ServerRequest_Interceptor const&) = delete;
+    FT_ServerRequest_Interceptor& operator= (FT_ServerRequest_Interceptor const&) = delete;
+    FT_ServerRequest_Interceptor (FT_ServerRequest_Interceptor&&) = delete;
+    FT_ServerRequest_Interceptor& operator= (FT_ServerRequest_Interceptor&&) = delete;
     FT_ServerRequest_Interceptor ();
 
     ~FT_ServerRequest_Interceptor () override;
@@ -92,10 +96,6 @@ namespace TAO
 
     CORBA::ORB_var orb_;
 
-    FT_ServerRequest_Interceptor (FT_ServerRequest_Interceptor const&) = delete;
-    FT_ServerRequest_Interceptor& operator= (FT_ServerRequest_Interceptor const&) = delete;
-    FT_ServerRequest_Interceptor (FT_ServerRequest_Interceptor&&) = delete;
-    FT_ServerRequest_Interceptor& operator= (FT_ServerRequest_Interceptor&&) = delete;
   };
 }
 

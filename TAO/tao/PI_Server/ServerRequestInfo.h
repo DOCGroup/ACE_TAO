@@ -64,6 +64,11 @@ namespace TAO
     , public virtual ::CORBA::LocalObject
   {
   public:
+    ServerRequestInfo () = delete;
+    ServerRequestInfo (ServerRequestInfo const &) = delete;
+    ServerRequestInfo &operator= (ServerRequestInfo const &) = delete;
+    ServerRequestInfo (ServerRequestInfo &&) = delete;
+    ServerRequestInfo &operator= (ServerRequestInfo &&) = delete;
     ServerRequestInfo (TAO_ServerRequest & server_request,
                        TAO::Argument * const * args,
                        size_t nargs,
@@ -203,7 +208,6 @@ namespace TAO
     TAO_ServerRequest &server_request ();
 
   protected:
-    ServerRequestInfo () = delete;
     /// Helper method to get the request and response service
     /// contexts.
     IOP::ServiceContext * get_service_context_i (
@@ -211,11 +215,6 @@ namespace TAO
         IOP::ServiceId id);
 
   protected:
-    ServerRequestInfo (ServerRequestInfo const &) = delete;
-    ServerRequestInfo &operator= (ServerRequestInfo const &) = delete;
-    ServerRequestInfo (ServerRequestInfo &&) = delete;
-    ServerRequestInfo &operator= (ServerRequestInfo &&) = delete;
-
     /// Underlying request object that contains much of the
     /// information encapsulated by this @c ServerRequestInfo
     /// implementation.

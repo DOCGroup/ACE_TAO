@@ -33,6 +33,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Export TAO_Policy_Set
 {
 public:
+  TAO_Policy_Set () = delete;
   /** Creates a TAO_Policy_Set that has a given scope. The
    * scope is used to determinate whether or not a given policy can
    * be set for the given Policy Manager Implementation.
@@ -90,7 +91,6 @@ public:
   CORBA::ULong num_policies () const;
 
 private:
-  TAO_Policy_Set () = delete;
   TAO_Policy_Set & operator= (TAO_Policy_Set const&);
 
   /// Remove and destroy all the policy objects owned by this policy

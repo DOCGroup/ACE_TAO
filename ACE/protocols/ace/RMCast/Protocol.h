@@ -68,6 +68,8 @@ namespace ACE_RMCast
   struct Profile
   {
   public:
+    Profile&
+    operator= (Profile const&) = delete;
     class Header
     {
     public:
@@ -134,10 +136,6 @@ namespace ACE_RMCast
 
     virtual Profile_ptr
     clone_ () = 0;
-
-  private:
-    Profile&
-    operator= (Profile const&) = delete;
 
   public:
     u16

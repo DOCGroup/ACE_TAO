@@ -28,6 +28,10 @@ namespace TAO
   {
     public:
       ZlibCompressor () = delete;
+      ZlibCompressor (ZlibCompressor const &) = delete;
+      ZlibCompressor &operator= (ZlibCompressor const &) = delete;
+      ZlibCompressor (ZlibCompressor &&) = delete;
+      ZlibCompressor &operator= (ZlibCompressor &&) = delete;
       ZlibCompressor (::Compression::CompressorFactory_ptr compressor_factory,
                       ::Compression::CompressionLevel compression_level);
 
@@ -39,11 +43,6 @@ namespace TAO
           ::Compression::Buffer const & source,
           ::Compression::Buffer & target) override;
 
-    private:
-      ZlibCompressor (ZlibCompressor const &) = delete;
-      ZlibCompressor &operator= (ZlibCompressor const &) = delete;
-      ZlibCompressor (ZlibCompressor &&) = delete;
-      ZlibCompressor &operator= (ZlibCompressor &&) = delete;
   };
 }
 

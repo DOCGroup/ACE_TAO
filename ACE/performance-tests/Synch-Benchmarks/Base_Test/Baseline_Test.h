@@ -15,7 +15,6 @@ const unsigned long DEFAULT_ITERATIONS = 1000000;
 class ACE_Svc_Export Baseline_Test_Base : public Benchmark_Base
 {
 public:
-
   Baseline_Test_Base (Baseline_Test_Base const &) = delete;
   Baseline_Test_Base (Baseline_Test_Base &&) = delete;
   Baseline_Test_Base &operator= (Baseline_Test_Base const &) = delete;

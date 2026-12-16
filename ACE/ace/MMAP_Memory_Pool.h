@@ -33,6 +33,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_MMAP_Memory_Pool_Options
 {
 public:
+  ACE_MMAP_Memory_Pool_Options (ACE_MMAP_Memory_Pool_Options const &) = delete;
+  ACE_MMAP_Memory_Pool_Options &operator= (ACE_MMAP_Memory_Pool_Options const &) = delete;
   enum
   {
     /**
@@ -113,9 +115,6 @@ public:
   /// Should we install a signal handler
   bool install_signal_handler_;
 
-private:
-  ACE_MMAP_Memory_Pool_Options (ACE_MMAP_Memory_Pool_Options const &) = delete;
-  ACE_MMAP_Memory_Pool_Options &operator= (ACE_MMAP_Memory_Pool_Options const &) = delete;
 };
 
 /**

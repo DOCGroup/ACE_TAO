@@ -36,6 +36,11 @@ class TAO_RTCORBA_Export TAO_Priority_Mapping_Manager :
   public virtual ::CORBA::LocalObject
 {
 public:
+  TAO_Priority_Mapping_Manager () = delete;
+  TAO_Priority_Mapping_Manager (TAO_Priority_Mapping_Manager const &) = delete;
+  TAO_Priority_Mapping_Manager &operator= (TAO_Priority_Mapping_Manager const &) = delete;
+  TAO_Priority_Mapping_Manager (TAO_Priority_Mapping_Manager &&) = delete;
+  TAO_Priority_Mapping_Manager &operator= (TAO_Priority_Mapping_Manager &&) = delete;
   explicit TAO_Priority_Mapping_Manager (RTCORBA::PriorityMapping * mapping);
 
   ///
@@ -67,13 +72,6 @@ protected:
   ~TAO_Priority_Mapping_Manager () override;
 
 private:
-  TAO_Priority_Mapping_Manager () = delete;
-  TAO_Priority_Mapping_Manager (TAO_Priority_Mapping_Manager const &) = delete;
-  TAO_Priority_Mapping_Manager &operator= (TAO_Priority_Mapping_Manager const &) = delete;
-  TAO_Priority_Mapping_Manager (TAO_Priority_Mapping_Manager &&) = delete;
-  TAO_Priority_Mapping_Manager &operator= (TAO_Priority_Mapping_Manager &&) = delete;
-
-private:
   TAO_Priority_Mapping *mapping_;
 };
 
@@ -81,6 +79,8 @@ class TAO_RTCORBA_Export TAO_Priority_Mapping_Manager_var
   : private TAO_Base_var
 {
 public:
+  TAO_Priority_Mapping_Manager_var (TAO_Base_var const &rhs) = delete;
+  TAO_Priority_Mapping_Manager_var &operator= (TAO_Base_var const &rhs) = delete;
   TAO_Priority_Mapping_Manager_var ();
   TAO_Priority_Mapping_Manager_var (TAO_Priority_Mapping_Manager_ptr);
   TAO_Priority_Mapping_Manager_var (TAO_Priority_Mapping_Manager_var const &); // copy constructor
@@ -109,8 +109,6 @@ public:
 
 private:
   TAO_Priority_Mapping_Manager_ptr ptr_;
-  TAO_Priority_Mapping_Manager_var (TAO_Base_var const &rhs) = delete;
-  TAO_Priority_Mapping_Manager_var &operator= (TAO_Base_var const &rhs) = delete;
 };
 
 class TAO_RTCORBA_Export TAO_Priority_Mapping_Manager_out

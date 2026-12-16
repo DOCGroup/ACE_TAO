@@ -46,6 +46,8 @@ class ACE_Condition
 {
 public:
   ACE_Condition () = delete;
+  void operator= (const ACE_Condition<MUTEX> &) = delete;
+  ACE_Condition (const ACE_Condition<MUTEX> &) = delete;
   /// Initialize the condition variable.
   ACE_Condition (MUTEX &m, int type = USYNC_THREAD,
                  ACE_TCHAR const *name = nullptr, void *arg = nullptr);
@@ -116,9 +118,6 @@ protected:
   /// Reference to mutex lock.
   MUTEX &mutex_;
 
-private:
-  void operator= (const ACE_Condition<MUTEX> &) = delete;
-  ACE_Condition (const ACE_Condition<MUTEX> &) = delete;
 };
 
 /**

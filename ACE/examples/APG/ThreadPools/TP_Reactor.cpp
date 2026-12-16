@@ -138,10 +138,10 @@ class Client: public ACE_Task_Base
     Client()
         :addr_(rendezvous)
     {}
-  Client (Client const &) = delete;
-  Client (Client &&) = delete;
-  Client &operator= (Client const &) = delete;
-  Client &operator= (Client &&) = delete;
+    Client (Client const &) = delete;
+    Client (Client &&) = delete;
+    Client &operator= (Client const &) = delete;
+    Client &operator= (Client &&) = delete;
 
     int svc() override
     {

@@ -26,6 +26,10 @@
 class TAO_Trading_Serv_Export TAO_Trading_Loader : public TAO_Object_Loader
 {
 public:
+  TAO_Trading_Loader (TAO_Trading_Loader const&) = delete;
+  TAO_Trading_Loader& operator= (TAO_Trading_Loader const&) = delete;
+  TAO_Trading_Loader (TAO_Trading_Loader&&) = delete;
+  TAO_Trading_Loader& operator= (TAO_Trading_Loader&&) = delete;
   /// Constructor
   TAO_Trading_Loader ();
 
@@ -87,11 +91,6 @@ protected:
   /// Flag indicating whether we're the trader others are bootstrapping to.
   CORBA::Boolean bootstrapper_;
 
-private:
-  TAO_Trading_Loader (TAO_Trading_Loader const&) = delete;
-  TAO_Trading_Loader& operator= (TAO_Trading_Loader const&) = delete;
-  TAO_Trading_Loader (TAO_Trading_Loader&&) = delete;
-  TAO_Trading_Loader& operator= (TAO_Trading_Loader&&) = delete;
 };
 
 ACE_FACTORY_DECLARE (TAO_Trading_Serv, TAO_Trading_Loader)

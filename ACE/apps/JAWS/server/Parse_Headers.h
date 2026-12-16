@@ -20,9 +20,6 @@ friend class Headers;
 private:
   Headers_Map_Item ();
   ~Headers_Map_Item ();
-  Headers_Map_Item (Headers_Map_Item const &) = delete;
-  Headers_Map_Item (Headers_Map_Item &&) = delete;
-  Headers_Map_Item &operator= (Headers_Map_Item &&) = delete;
 
   // operator const char * () const;
   Headers_Map_Item &operator= (char *);
@@ -30,6 +27,9 @@ private:
   Headers_Map_Item &operator= (Headers_Map_Item const &);
 
 public:
+  Headers_Map_Item (Headers_Map_Item const &) = delete;
+  Headers_Map_Item (Headers_Map_Item &&) = delete;
+  Headers_Map_Item &operator= (Headers_Map_Item &&) = delete;
   char const *header () const;
   char const *value () const;
 

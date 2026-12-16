@@ -21,6 +21,8 @@
 class Token_Strategy_Test : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  Token_Strategy_Test (Token_Strategy_Test const &) = delete;
+  Token_Strategy_Test &operator= (Token_Strategy_Test const &) = delete;
   Token_Strategy_Test (ACE_Token::QUEUEING_STRATEGY strategy = ACE_Token::FIFO,
                        int threads = 5, int invocations = 10);
   ~Token_Strategy_Test () override;
@@ -60,8 +62,6 @@ private:
   // Errors count, set in svc() and returned from open().
   ACE_Atomic_Op<ACE_Thread_Mutex, int> errors_;
 
-  Token_Strategy_Test (Token_Strategy_Test const &) = delete;
-  Token_Strategy_Test &operator= (Token_Strategy_Test const &) = delete;
 };
 
 Token_Strategy_Test::Token_Strategy_Test (ACE_Token::QUEUEING_STRATEGY strategy, int threads, int invocations)

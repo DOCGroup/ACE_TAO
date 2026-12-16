@@ -48,6 +48,11 @@ class TAO_Export TAO_Profile
 {
 public:
   TAO_Profile () = delete;
+  // Profiles should not be copied or assigned!
+  TAO_Profile (TAO_Profile const &) = delete;
+  TAO_Profile &operator= (TAO_Profile const &) = delete;
+  TAO_Profile (TAO_Profile &&) = delete;
+  TAO_Profile &operator= (TAO_Profile &&) = delete;
   /// Constructor
   TAO_Profile (CORBA::ULong tag,
                TAO_ORB_Core *orb_core,
@@ -333,12 +338,6 @@ private:
   /// Verify that the given profile supports tagged components,
   /// i.e. is not a GIOP 1.0 profile.
   void verify_profile_version ();
-
-  // Profiles should not be copied or assigned!
-  TAO_Profile (TAO_Profile const &) = delete;
-  TAO_Profile &operator= (TAO_Profile const &) = delete;
-  TAO_Profile (TAO_Profile &&) = delete;
-  TAO_Profile &operator= (TAO_Profile &&) = delete;
 
 protected:
   /// IIOP version number.

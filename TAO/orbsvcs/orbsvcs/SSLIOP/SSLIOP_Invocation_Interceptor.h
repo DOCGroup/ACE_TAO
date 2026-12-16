@@ -99,7 +99,7 @@ namespace TAO
        */
       ~Server_Invocation_Interceptor () override;
 
-    private:
+    public:
       /**
        * @name Copying and Assignment
        *

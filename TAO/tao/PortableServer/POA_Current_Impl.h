@@ -58,6 +58,11 @@ namespace TAO
     class TAO_PortableServer_Export POA_Current_Impl
     {
     public:
+      /// Copying and moving this current context is prohibited.
+      POA_Current_Impl (POA_Current_Impl const &) = delete;
+      POA_Current_Impl &operator= (POA_Current_Impl const &) = delete;
+      POA_Current_Impl (POA_Current_Impl &&) = delete;
+      POA_Current_Impl &operator= (POA_Current_Impl &&) = delete;
       friend class ::TAO_Root_POA;
 
       /// Return pointer to the invoking POA.  Raises the
@@ -130,13 +135,6 @@ namespace TAO
 
       /// Setup the current.
       void setup (::TAO_Root_POA *impl, TAO::ObjectKey const &key);
-
-    private:
-      /// Copying and moving this current context is prohibited.
-      POA_Current_Impl (POA_Current_Impl const &) = delete;
-      POA_Current_Impl &operator= (POA_Current_Impl const &) = delete;
-      POA_Current_Impl (POA_Current_Impl &&) = delete;
-      POA_Current_Impl &operator= (POA_Current_Impl &&) = delete;
 
     protected:
       /// Non-owning POA pointer, kept alive for the duration of this upcall.

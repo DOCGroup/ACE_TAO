@@ -34,6 +34,11 @@ class TAO_Transport;
 class TAO_On_Demand_Fragmentation_Strategy : public TAO_GIOP_Fragmentation_Strategy
 {
 public:
+  TAO_On_Demand_Fragmentation_Strategy () = delete;
+  TAO_On_Demand_Fragmentation_Strategy (TAO_On_Demand_Fragmentation_Strategy const &) = delete;
+  void operator= (TAO_On_Demand_Fragmentation_Strategy const &) = delete;
+  TAO_On_Demand_Fragmentation_Strategy (TAO_On_Demand_Fragmentation_Strategy &&) = delete;
+  void operator= (TAO_On_Demand_Fragmentation_Strategy &&) = delete;
   TAO_On_Demand_Fragmentation_Strategy (TAO_Transport * transport,
                                         ACE_CDR::ULong max_message_size);
 
@@ -41,13 +46,6 @@ public:
   int fragment (TAO_OutputCDR & cdr,
                 ACE_CDR::ULong pending_alignment,
                 ACE_CDR::ULong pending_length) override;
-
-private:
-  TAO_On_Demand_Fragmentation_Strategy () = delete;
-  TAO_On_Demand_Fragmentation_Strategy (TAO_On_Demand_Fragmentation_Strategy const &) = delete;
-  void operator= (TAO_On_Demand_Fragmentation_Strategy const &) = delete;
-  TAO_On_Demand_Fragmentation_Strategy (TAO_On_Demand_Fragmentation_Strategy &&) = delete;
-  void operator= (TAO_On_Demand_Fragmentation_Strategy &&) = delete;
 
 private:
   /// Pointer to the underlying transport object.

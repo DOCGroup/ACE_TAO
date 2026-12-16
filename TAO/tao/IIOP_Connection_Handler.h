@@ -49,6 +49,10 @@ class TAO_Export TAO_IIOP_Connection_Handler : public TAO_IIOP_SVC_HANDLER,
                                                public TAO_Connection_Handler
 {
 public:
+  TAO_IIOP_Connection_Handler (TAO_IIOP_Connection_Handler const &) = delete;
+  TAO_IIOP_Connection_Handler &operator= (TAO_IIOP_Connection_Handler const &) = delete;
+  TAO_IIOP_Connection_Handler (TAO_IIOP_Connection_Handler &&) = delete;
+  TAO_IIOP_Connection_Handler &operator= (TAO_IIOP_Connection_Handler &&) = delete;
 #ifdef TAO_LOG_CH_REF_COUNTS
   Reference_Count add_reference ();
   Reference_Count remove_reference ();
@@ -117,11 +121,6 @@ protected:
   int set_tos (int tos);
 
 private:
-
-  TAO_IIOP_Connection_Handler (TAO_IIOP_Connection_Handler const &) = delete;
-  TAO_IIOP_Connection_Handler &operator= (TAO_IIOP_Connection_Handler const &) = delete;
-  TAO_IIOP_Connection_Handler (TAO_IIOP_Connection_Handler &&) = delete;
-  TAO_IIOP_Connection_Handler &operator= (TAO_IIOP_Connection_Handler &&) = delete;
   /// Stores the type of service value.
   int dscp_codepoint_;
 };

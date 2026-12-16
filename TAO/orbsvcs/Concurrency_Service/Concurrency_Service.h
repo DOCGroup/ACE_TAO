@@ -34,6 +34,10 @@
 class Concurrency_Service : public TAO_ORB_Manager
 {
 public:
+  Concurrency_Service (Concurrency_Service const &) = delete;
+  Concurrency_Service (Concurrency_Service &&) = delete;
+  Concurrency_Service & operator= (Concurrency_Service const &) = delete;
+  Concurrency_Service & operator= (Concurrency_Service &&) = delete;
   Concurrency_Service ();
 
   /// Constructor taking the command-line arguments.
@@ -52,11 +56,6 @@ public:
 private:
   /// Parses the commandline arguments.
   int parse_args (int argc, ACE_TCHAR **argv);
-
-  Concurrency_Service (Concurrency_Service const &) = delete;
-  Concurrency_Service (Concurrency_Service &&) = delete;
-  Concurrency_Service & operator= (Concurrency_Service const &) = delete;
-  Concurrency_Service & operator= (Concurrency_Service &&) = delete;
 
   /**
    * Initialize the name server and register the concurency server

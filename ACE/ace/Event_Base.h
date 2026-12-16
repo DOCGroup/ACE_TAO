@@ -32,6 +32,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Event_Base
 {
 public:
+  ACE_Event_Base (const ACE_Event_Base& event) = delete;
+  const ACE_Event_Base &operator= (const ACE_Event_Base &rhs) = delete;
   /// Implicitly destroy the event variable.
   virtual ~ACE_Event_Base ();
 
@@ -115,9 +117,6 @@ protected:
   /// <remove> on the same object, which is a bad idea anyway...
   bool removed_;
 
-private:
-  ACE_Event_Base (const ACE_Event_Base& event) = delete;
-  const ACE_Event_Base &operator= (const ACE_Event_Base &rhs) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

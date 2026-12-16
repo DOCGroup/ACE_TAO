@@ -22,6 +22,10 @@ class Client_Request_Interceptor
   /// Client-side interceptor.  Verifies presence of RTCORBA priority
   /// context in the reply messages.
 public:
+  Client_Request_Interceptor (Client_Request_Interceptor const &) = delete;
+  Client_Request_Interceptor &operator= (Client_Request_Interceptor const &) = delete;
+  Client_Request_Interceptor (Client_Request_Interceptor &&) = delete;
+  Client_Request_Interceptor &operator= (Client_Request_Interceptor &&) = delete;
   Client_Request_Interceptor (char const *orb_id);
   // ctor.
 
@@ -44,11 +48,6 @@ public:
   void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
 private:
-
-  Client_Request_Interceptor (Client_Request_Interceptor const &) = delete;
-  Client_Request_Interceptor &operator= (Client_Request_Interceptor const &) = delete;
-  Client_Request_Interceptor (Client_Request_Interceptor &&) = delete;
-  Client_Request_Interceptor &operator= (Client_Request_Interceptor &&) = delete;
   const char *myname_;
 
   CORBA::String_var orb_id_;

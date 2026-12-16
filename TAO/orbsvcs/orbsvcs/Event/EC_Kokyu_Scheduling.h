@@ -35,6 +35,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTKokyuEvent_Export TAO_EC_Kokyu_Scheduling : public TAO_EC_Scheduling_Strategy
 {
 public:
+  TAO_EC_Kokyu_Scheduling (TAO_EC_Kokyu_Scheduling const &) = delete;
+  TAO_EC_Kokyu_Scheduling (TAO_EC_Kokyu_Scheduling &&) = delete;
+  TAO_EC_Kokyu_Scheduling& operator= (TAO_EC_Kokyu_Scheduling const &) = delete;
+  TAO_EC_Kokyu_Scheduling& operator= (TAO_EC_Kokyu_Scheduling &&) = delete;
   /// Constructor.
   TAO_EC_Kokyu_Scheduling (RtecScheduler::Scheduler_ptr scheduler);
 
@@ -49,11 +53,6 @@ public:
                                TAO_EC_Supplier_Filter *filter) override;
 
 private:
-  TAO_EC_Kokyu_Scheduling (TAO_EC_Kokyu_Scheduling const &) = delete;
-  TAO_EC_Kokyu_Scheduling (TAO_EC_Kokyu_Scheduling &&) = delete;
-  TAO_EC_Kokyu_Scheduling& operator= (TAO_EC_Kokyu_Scheduling const &) = delete;
-  TAO_EC_Kokyu_Scheduling& operator= (TAO_EC_Kokyu_Scheduling &&) = delete;
-
   /// Initialize our RT_Info handle and dependencies
   void init_rt_info ();
 

@@ -25,6 +25,10 @@ class ACE_Scheduler_Strategy;
 class TAO_RTSched_Export ACE_Strategy_Scheduler : public ACE_DynScheduler
 {
 public:
+  ACE_Strategy_Scheduler (ACE_Strategy_Scheduler const &) = delete;
+  ACE_Strategy_Scheduler (ACE_Strategy_Scheduler &&) = delete;
+  ACE_Strategy_Scheduler &operator= (ACE_Strategy_Scheduler const &) = delete;
+  ACE_Strategy_Scheduler &operator= (ACE_Strategy_Scheduler &&) = delete;
     /// = Constructor.
   ACE_Strategy_Scheduler (ACE_Scheduler_Strategy &strategy);
 
@@ -58,10 +62,6 @@ private:
   /// Strategy for comparing and sorting dispatch entries.
   ACE_Scheduler_Strategy &strategy_;
 
-  ACE_Strategy_Scheduler (ACE_Strategy_Scheduler const &) = delete;
-  ACE_Strategy_Scheduler (ACE_Strategy_Scheduler &&) = delete;
-  ACE_Strategy_Scheduler &operator= (ACE_Strategy_Scheduler const &) = delete;
-  ACE_Strategy_Scheduler &operator= (ACE_Strategy_Scheduler &&) = delete;
 };
 
 /**
@@ -172,6 +172,10 @@ protected:
 class TAO_RTSched_Export ACE_MUF_Scheduler_Strategy : public ACE_Scheduler_Strategy
 {
 public:
+  ACE_MUF_Scheduler_Strategy (ACE_MUF_Scheduler_Strategy const &) = delete;
+  ACE_MUF_Scheduler_Strategy (ACE_MUF_Scheduler_Strategy &&) = delete;
+  ACE_MUF_Scheduler_Strategy &operator= (ACE_MUF_Scheduler_Strategy const &) = delete;
+  ACE_MUF_Scheduler_Strategy &operator= (ACE_MUF_Scheduler_Strategy &&) = delete;
     /// = Constructor.
   ACE_MUF_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
 
@@ -220,11 +224,6 @@ protected:
                                 Dispatch_Entry const &second_entry) override;
 
 private:
-  ACE_MUF_Scheduler_Strategy (ACE_MUF_Scheduler_Strategy const &) = delete;
-  ACE_MUF_Scheduler_Strategy (ACE_MUF_Scheduler_Strategy &&) = delete;
-  ACE_MUF_Scheduler_Strategy &operator= (ACE_MUF_Scheduler_Strategy const &) = delete;
-  ACE_MUF_Scheduler_Strategy &operator= (ACE_MUF_Scheduler_Strategy &&) = delete;
-
     // = Comparison function to pass to qsort: calls instance ()->sort_comp ().
   static int sort_function (void *arg1, void *arg2);
 
@@ -243,6 +242,10 @@ private:
 class TAO_RTSched_Export ACE_RMS_Scheduler_Strategy : public ACE_Scheduler_Strategy
 {
 public:
+  ACE_RMS_Scheduler_Strategy (ACE_RMS_Scheduler_Strategy const &) = delete;
+  ACE_RMS_Scheduler_Strategy (ACE_RMS_Scheduler_Strategy &&) = delete;
+  ACE_RMS_Scheduler_Strategy &operator= (ACE_RMS_Scheduler_Strategy const &) = delete;
+  ACE_RMS_Scheduler_Strategy &operator= (ACE_RMS_Scheduler_Strategy &&) = delete;
     /// = Constructor.
   ACE_RMS_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
 
@@ -283,11 +286,6 @@ protected:
                                 Dispatch_Entry const &second_entry) override;
 
 private:
-  ACE_RMS_Scheduler_Strategy (ACE_RMS_Scheduler_Strategy const &) = delete;
-  ACE_RMS_Scheduler_Strategy (ACE_RMS_Scheduler_Strategy &&) = delete;
-  ACE_RMS_Scheduler_Strategy &operator= (ACE_RMS_Scheduler_Strategy const &) = delete;
-  ACE_RMS_Scheduler_Strategy &operator= (ACE_RMS_Scheduler_Strategy &&) = delete;
-
     /// = Comparison function to pass to qsort: calls instance ()->sort_comp ().
   static int sort_function (void *arg1, void *arg2);
 
@@ -306,6 +304,10 @@ private:
 class TAO_RTSched_Export ACE_MLF_Scheduler_Strategy : public ACE_Scheduler_Strategy
 {
 public:
+  ACE_MLF_Scheduler_Strategy (ACE_MLF_Scheduler_Strategy const &) = delete;
+  ACE_MLF_Scheduler_Strategy (ACE_MLF_Scheduler_Strategy &&) = delete;
+  ACE_MLF_Scheduler_Strategy &operator= (ACE_MLF_Scheduler_Strategy const &) = delete;
+  ACE_MLF_Scheduler_Strategy &operator= (ACE_MLF_Scheduler_Strategy &&) = delete;
     /// = Constructor.
   ACE_MLF_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
 
@@ -347,11 +349,6 @@ protected:
                                 Dispatch_Entry const &second_entry) override;
 
 private:
-  ACE_MLF_Scheduler_Strategy (ACE_MLF_Scheduler_Strategy const &) = delete;
-  ACE_MLF_Scheduler_Strategy (ACE_MLF_Scheduler_Strategy &&) = delete;
-  ACE_MLF_Scheduler_Strategy &operator= (ACE_MLF_Scheduler_Strategy const &) = delete;
-  ACE_MLF_Scheduler_Strategy &operator= (ACE_MLF_Scheduler_Strategy &&) = delete;
-
     /// = Comparison function to pass to qsort: calls instance ()->sort_comp ().
   static int sort_function (void *arg1, void *arg2);
 

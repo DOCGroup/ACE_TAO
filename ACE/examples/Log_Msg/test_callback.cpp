@@ -24,6 +24,10 @@
 class Logger : public ACE_Log_Msg_Callback
 {
 public:
+  Logger (Logger const &) = delete;
+  Logger (Logger &&) = delete;
+  Logger &operator= (Logger const &) = delete;
+  Logger &operator= (Logger &&) = delete;
   // Constructor sets whether we're testing "recursive" callback
   // logging!
   Logger (int be_recursive = 1);
@@ -34,11 +38,6 @@ public:
   void verbose (int be_verbose);
 
 private:
-
-  Logger (Logger const &) = delete;
-  Logger (Logger &&) = delete;
-  Logger &operator= (Logger const &) = delete;
-  Logger &operator= (Logger &&) = delete;
   /// Flag for testing verbose logging.
   int verbose_logging_;
 

@@ -48,6 +48,10 @@ class TAO_Pluggable_Reply_Params;
 class TAO_Export TAO_Reply_Dispatcher
 {
 public:
+  TAO_Reply_Dispatcher (TAO_Reply_Dispatcher const &) = delete;
+  TAO_Reply_Dispatcher &operator= (TAO_Reply_Dispatcher const &) = delete;
+  TAO_Reply_Dispatcher (TAO_Reply_Dispatcher &&) = delete;
+  TAO_Reply_Dispatcher &operator= (TAO_Reply_Dispatcher &&) = delete;
   /// Constructor.
   TAO_Reply_Dispatcher (ACE_Allocator *allocator = nullptr);
 
@@ -93,11 +97,6 @@ protected:
   GIOP::ReplyStatusType reply_status_;
 
 private:
-  TAO_Reply_Dispatcher (TAO_Reply_Dispatcher const &) = delete;
-  TAO_Reply_Dispatcher &operator= (TAO_Reply_Dispatcher const &) = delete;
-  TAO_Reply_Dispatcher (TAO_Reply_Dispatcher &&) = delete;
-  TAO_Reply_Dispatcher &operator= (TAO_Reply_Dispatcher &&) = delete;
-
   /// Support for intrusive reference counting
   std::atomic<uint32_t> refcount_;
 

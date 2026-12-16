@@ -38,6 +38,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Strategies_Export TAO_UIOP_Profile : public TAO_Profile
 {
 public:
+  TAO_UIOP_Profile () = delete;
+  TAO_UIOP_Profile (TAO_UIOP_Profile const &) = delete;
+  TAO_UIOP_Profile &operator= (TAO_UIOP_Profile const &) = delete;
+  TAO_UIOP_Profile (TAO_UIOP_Profile &&) = delete;
+  TAO_UIOP_Profile &operator= (TAO_UIOP_Profile &&) = delete;
   /// The object key delimiter that UIOP uses or expects.
   static constexpr char object_key_delimiter_ {'|'};
   char object_key_delimiter () const override;
@@ -86,12 +91,6 @@ protected:
   CORBA::Boolean do_is_equivalent (TAO_Profile const *other_profile) override;
 
 private:
-  TAO_UIOP_Profile () = delete;
-  TAO_UIOP_Profile (TAO_UIOP_Profile const &) = delete;
-  TAO_UIOP_Profile &operator= (TAO_UIOP_Profile const &) = delete;
-  TAO_UIOP_Profile (TAO_UIOP_Profile &&) = delete;
-  TAO_UIOP_Profile &operator= (TAO_UIOP_Profile &&) = delete;
-
   /**
    * Head of this profile's list of endpoints.  This endpoint is not
    * dynamically allocated because a profile always contains at least

@@ -33,6 +33,11 @@ namespace TAO
   class Nested_Upcall_Guard
   {
   public:
+    Nested_Upcall_Guard () = delete;
+    Nested_Upcall_Guard (Nested_Upcall_Guard const&) = delete;
+    Nested_Upcall_Guard &operator= (Nested_Upcall_Guard const&) = delete;
+    Nested_Upcall_Guard (Nested_Upcall_Guard&&) = delete;
+    Nested_Upcall_Guard &operator= (Nested_Upcall_Guard&&) = delete;
     // Maybe we should instead just take in a ptr to
     // TAO_ORB_Core_TSS_Resources?  Or at least ORB_Core*?
     explicit Nested_Upcall_Guard (TAO_Transport *t, bool enable=true)
@@ -74,14 +79,6 @@ namespace TAO
                       "re-enabling upcalls\n", this->t_->id ()));
         }
     }
-
-  private:
-    Nested_Upcall_Guard () = delete;
-
-    Nested_Upcall_Guard (Nested_Upcall_Guard const&) = delete;
-    Nested_Upcall_Guard &operator= (Nested_Upcall_Guard const&) = delete;
-    Nested_Upcall_Guard (Nested_Upcall_Guard&&) = delete;
-    Nested_Upcall_Guard &operator= (Nested_Upcall_Guard&&) = delete;
 
   private:
     /// Pointer to the transport that we plan to use.

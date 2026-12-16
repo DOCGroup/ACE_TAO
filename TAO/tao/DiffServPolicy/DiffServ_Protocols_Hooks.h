@@ -24,6 +24,12 @@ class TAO_DiffServPolicy_Export TAO_DS_Network_Priority_Protocols_Hooks
       : public TAO_Network_Priority_Protocols_Hooks
 {
 public:
+  TAO_DS_Network_Priority_Protocols_Hooks (TAO_DS_Network_Priority_Protocols_Hooks const &) = delete;
+  TAO_DS_Network_Priority_Protocols_Hooks &operator= (
+    TAO_DS_Network_Priority_Protocols_Hooks const &) = delete;
+  TAO_DS_Network_Priority_Protocols_Hooks (TAO_DS_Network_Priority_Protocols_Hooks &&) = delete;
+  TAO_DS_Network_Priority_Protocols_Hooks &operator= (
+    TAO_DS_Network_Priority_Protocols_Hooks &&) = delete;
   TAO_DS_Network_Priority_Protocols_Hooks () = default;
 
   ~TAO_DS_Network_Priority_Protocols_Hooks () override = default;
@@ -48,13 +54,6 @@ public:
   CORBA::Long get_dscp_codepoint (TAO_Service_Context &sc) override;
 
 protected:
-  TAO_DS_Network_Priority_Protocols_Hooks (TAO_DS_Network_Priority_Protocols_Hooks const &) = delete;
-  TAO_DS_Network_Priority_Protocols_Hooks &operator= (
-    TAO_DS_Network_Priority_Protocols_Hooks const &) = delete;
-  TAO_DS_Network_Priority_Protocols_Hooks (TAO_DS_Network_Priority_Protocols_Hooks &&) = delete;
-  TAO_DS_Network_Priority_Protocols_Hooks &operator= (
-    TAO_DS_Network_Priority_Protocols_Hooks &&) = delete;
-
   TAO_ORB_Core * orb_core_ {};
 };
 

@@ -39,12 +39,13 @@ protected:
   /// The root of the expression tree, not equal to null if build_tree
   /// successfully builds a tree from the constraints.
   TAO_Constraint* root_;
-private:
+public:
   TAO_Interpreter (TAO_Interpreter const&) = delete;
   TAO_Interpreter& operator= (TAO_Interpreter const&) = delete;
   TAO_Interpreter (TAO_Interpreter&&) = delete;
   TAO_Interpreter& operator= (TAO_Interpreter&&) = delete;
 
+private:
   /// This mutex protects the <build_tree> method from reentrance.
   static TAO_SYNCH_MUTEX parserMutex__;
 };

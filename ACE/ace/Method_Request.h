@@ -37,6 +37,10 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Method_Request
 {
 public:
+  ACE_Method_Request (const ACE_Method_Request &) = delete;
+  void operator= (const ACE_Method_Request &) = delete;
+  ACE_Method_Request (ACE_Method_Request &&) = delete;
+  void operator= (ACE_Method_Request &&) = delete;
   ACE_Method_Request (unsigned long priority = 0);
 
   virtual ~ACE_Method_Request () = default;
@@ -69,12 +73,6 @@ public:
    *         if needed.
    */
   virtual int call () = 0;
-
-private:
-  ACE_Method_Request (const ACE_Method_Request &) = delete;
-  void operator= (const ACE_Method_Request &) = delete;
-  ACE_Method_Request (ACE_Method_Request &&) = delete;
-  void operator= (ACE_Method_Request &&) = delete;
 
 protected:
   /// The priority of the request.

@@ -30,6 +30,10 @@ namespace TAO
   class FT_Property_Validator : public TAO_PG_Default_Property_Validator
   {
   public:
+    FT_Property_Validator (FT_Property_Validator const &) = delete;
+    FT_Property_Validator (FT_Property_Validator &&) = delete;
+    FT_Property_Validator & operator= (FT_Property_Validator const &) = delete;
+    FT_Property_Validator & operator= (FT_Property_Validator &&) = delete;
     FT_Property_Validator ();
 
     ~FT_Property_Validator () override;
@@ -45,11 +49,6 @@ namespace TAO
     void validate_criteria (PortableGroup::Properties const & criteria) override;
 
   private:
-    FT_Property_Validator (FT_Property_Validator const &) = delete;
-    FT_Property_Validator (FT_Property_Validator &&) = delete;
-    FT_Property_Validator & operator= (FT_Property_Validator const &) = delete;
-    FT_Property_Validator & operator= (FT_Property_Validator &&) = delete;
-
     /**
     * @name Pre-initialize property Names.
     *

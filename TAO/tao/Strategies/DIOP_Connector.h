@@ -37,6 +37,10 @@ class TAO_DIOP_Endpoint;
 class TAO_Strategies_Export TAO_DIOP_Connector : public TAO_Connector
 {
 public:
+  TAO_DIOP_Connector (TAO_DIOP_Connector const &) = delete;
+  TAO_DIOP_Connector &operator= (TAO_DIOP_Connector const &) = delete;
+  TAO_DIOP_Connector (TAO_DIOP_Connector &&) = delete;
+  TAO_DIOP_Connector &operator= (TAO_DIOP_Connector &&) = delete;
   TAO_DIOP_Connector ();
 
   ~TAO_DIOP_Connector () override = default;
@@ -77,11 +81,6 @@ protected:
   int cancel_svc_handler (TAO_Connection_Handler * svc_handler) override;
 
 private:
-  TAO_DIOP_Connector (TAO_DIOP_Connector const &) = delete;
-  TAO_DIOP_Connector &operator= (TAO_DIOP_Connector const &) = delete;
-  TAO_DIOP_Connector (TAO_DIOP_Connector &&) = delete;
-  TAO_DIOP_Connector &operator= (TAO_DIOP_Connector &&) = delete;
-
   /// Return the remote endpoint, a helper function
   TAO_DIOP_Endpoint *remote_endpoint (TAO_Endpoint *ep);
 };

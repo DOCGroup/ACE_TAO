@@ -16,6 +16,10 @@
 class Options
 {
 public:
+  Options (Options const &) = delete;
+  Options (Options &&) = delete;
+  Options &operator= (Options const &) = delete;
+  Options &operator= (Options &&) = delete;
   static Options *instance ();
   // Singleton access point.
 
@@ -75,10 +79,6 @@ private:
   // = Ensure we're a Singleton.
   Options ();
   ~Options ();
-  Options (Options const &) = delete;
-  Options (Options &&) = delete;
-  Options &operator= (Options const &) = delete;
-  Options &operator= (Options &&) = delete;
 
   ACE_Profile_Timer itimer_;
 

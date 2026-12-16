@@ -34,6 +34,10 @@ class TAO_DynamicAny_Export TAO_DynFixed_i
     public virtual ::CORBA::LocalObject
 {
 public:
+  TAO_DynFixed_i (TAO_DynFixed_i const &) = delete;
+  TAO_DynFixed_i &operator= (TAO_DynFixed_i const &) = delete;
+  TAO_DynFixed_i (TAO_DynFixed_i &&) = delete;
+  TAO_DynFixed_i &operator= (TAO_DynFixed_i &&) = delete;
   explicit TAO_DynFixed_i (CORBA::Boolean allow_truncation = true);
 
   /// Initialize from an Any or a TypeCode.
@@ -72,10 +76,6 @@ private:
 
   ACE_CDR::Fixed value_;
 
-  TAO_DynFixed_i (TAO_DynFixed_i const &) = delete;
-  TAO_DynFixed_i &operator= (TAO_DynFixed_i const &) = delete;
-  TAO_DynFixed_i (TAO_DynFixed_i &&) = delete;
-  TAO_DynFixed_i &operator= (TAO_DynFixed_i &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

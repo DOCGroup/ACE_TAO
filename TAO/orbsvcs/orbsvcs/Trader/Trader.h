@@ -43,6 +43,10 @@ class TAO_Trader_Base;
 class TAO_Trading_Serv_Export TAO_Trader_Factory
 {
 public:
+  TAO_Trader_Factory (TAO_Trader_Factory const&) = delete;
+  TAO_Trader_Factory& operator= (TAO_Trader_Factory const&) = delete;
+  TAO_Trader_Factory (TAO_Trader_Factory&&) = delete;
+  TAO_Trader_Factory& operator= (TAO_Trader_Factory&&) = delete;
   using TAO_TRADER = TAO_Trader_Base;
 
   /**
@@ -79,11 +83,6 @@ private:
   TAO_TRADER* manufacture_trader ();
 
   void parse_args (int& argc, ACE_TCHAR** argv);
-
-  TAO_Trader_Factory (TAO_Trader_Factory const&) = delete;
-  TAO_Trader_Factory& operator= (TAO_Trader_Factory const&) = delete;
-  TAO_Trader_Factory (TAO_Trader_Factory&&) = delete;
-  TAO_Trader_Factory& operator= (TAO_Trader_Factory&&) = delete;
 
   // = Command line configurable parameters.
 
@@ -139,6 +138,10 @@ protected:
 class TAO_Trading_Serv_Export TAO_Support_Attributes_i
 {
 public:
+  TAO_Support_Attributes_i (TAO_Support_Attributes_i const&) = delete;
+  TAO_Support_Attributes_i& operator= (TAO_Support_Attributes_i const&) = delete;
+  TAO_Support_Attributes_i (TAO_Support_Attributes_i&&) = delete;
+  TAO_Support_Attributes_i& operator= (TAO_Support_Attributes_i&&) = delete;
   TAO_Support_Attributes_i (TAO_Lockable &locker);
   ~TAO_Support_Attributes_i ();
 
@@ -178,10 +181,6 @@ private:
   /// Already narrowed reference to the ServiceTypeRepository.
   CosTradingRepos::ServiceTypeRepository_var service_type_repos_;
 
-  TAO_Support_Attributes_i (TAO_Support_Attributes_i const&) = delete;
-  TAO_Support_Attributes_i& operator= (TAO_Support_Attributes_i const&) = delete;
-  TAO_Support_Attributes_i (TAO_Support_Attributes_i&&) = delete;
-  TAO_Support_Attributes_i& operator= (TAO_Support_Attributes_i&&) = delete;
 };
 
 /**
@@ -196,6 +195,10 @@ private:
 class TAO_Trading_Serv_Export TAO_Link_Attributes_i
 {
 public:
+  TAO_Link_Attributes_i (TAO_Link_Attributes_i const&) = delete;
+  TAO_Link_Attributes_i& operator= (TAO_Link_Attributes_i const&) = delete;
+  TAO_Link_Attributes_i (TAO_Link_Attributes_i&&) = delete;
+  TAO_Link_Attributes_i& operator= (TAO_Link_Attributes_i&&) = delete;
   TAO_Link_Attributes_i (TAO_Lockable &locker);
   ~TAO_Link_Attributes_i ();
 
@@ -211,10 +214,6 @@ private:
   ///
   CosTrading::FollowOption max_link_follow_policy_;
 
-  TAO_Link_Attributes_i (TAO_Link_Attributes_i const&) = delete;
-  TAO_Link_Attributes_i& operator= (TAO_Link_Attributes_i const&) = delete;
-  TAO_Link_Attributes_i (TAO_Link_Attributes_i&&) = delete;
-  TAO_Link_Attributes_i& operator= (TAO_Link_Attributes_i&&) = delete;
 };
 
 /**
@@ -229,6 +228,10 @@ private:
 class TAO_Trading_Serv_Export TAO_Import_Attributes_i
 {
 public:
+  TAO_Import_Attributes_i (TAO_Import_Attributes_i const&) = delete;
+  TAO_Import_Attributes_i& operator= (TAO_Import_Attributes_i const&) = delete;
+  TAO_Import_Attributes_i (TAO_Import_Attributes_i&&) = delete;
+  TAO_Import_Attributes_i& operator= (TAO_Import_Attributes_i&&) = delete;
   TAO_Import_Attributes_i (TAO_Lockable &locker);
   ~TAO_Import_Attributes_i ();
 
@@ -308,10 +311,6 @@ private:
   /// overrides both link and importer policies.
   CosTrading::FollowOption max_follow_policy_;
 
-  TAO_Import_Attributes_i (TAO_Import_Attributes_i const&) = delete;
-  TAO_Import_Attributes_i& operator= (TAO_Import_Attributes_i const&) = delete;
-  TAO_Import_Attributes_i (TAO_Import_Attributes_i&&) = delete;
-  TAO_Import_Attributes_i& operator= (TAO_Import_Attributes_i&&) = delete;
 };
 
 /**
@@ -328,6 +327,10 @@ private:
 class TAO_Trading_Serv_Export TAO_Trading_Components_i
 {
 public:
+  TAO_Trading_Components_i (TAO_Trading_Components_i const&) = delete;
+  TAO_Trading_Components_i& operator= (TAO_Trading_Components_i const&) = delete;
+  TAO_Trading_Components_i (TAO_Trading_Components_i&&) = delete;
+  TAO_Trading_Components_i& operator= (TAO_Trading_Components_i&&) = delete;
   TAO_Trading_Components_i (TAO_Lockable &locker);
   ~TAO_Trading_Components_i ();
 
@@ -375,10 +378,6 @@ private:
   CosTrading::Proxy_var proxy_;
   CosTrading::Admin_var admin_;
 
-  TAO_Trading_Components_i (TAO_Trading_Components_i const&) = delete;
-  TAO_Trading_Components_i& operator= (TAO_Trading_Components_i const&) = delete;
-  TAO_Trading_Components_i (TAO_Trading_Components_i&&) = delete;
-  TAO_Trading_Components_i& operator= (TAO_Trading_Components_i&&) = delete;
 };
 
   // TAO_Trader_Base
@@ -400,6 +399,10 @@ private:
 class TAO_Trading_Serv_Export TAO_Trader_Base : public TAO_Lockable
 {
 public:
+  TAO_Trader_Base (TAO_Trader_Base const&) = delete;
+  TAO_Trader_Base& operator= (TAO_Trader_Base const&) = delete;
+  TAO_Trader_Base (TAO_Trader_Base&&) = delete;
+  TAO_Trader_Base& operator= (TAO_Trader_Base&&) = delete;
   enum Trader_Components
   {
     LOOKUP = 0x001,
@@ -469,11 +472,6 @@ protected:
   /// Implemented.
   TAO_Trader_Base ();
 
- private:
-  TAO_Trader_Base (TAO_Trader_Base const&) = delete;
-  TAO_Trader_Base& operator= (TAO_Trader_Base const&) = delete;
-  TAO_Trader_Base (TAO_Trader_Base&&) = delete;
-  TAO_Trader_Base& operator= (TAO_Trader_Base&&) = delete;
 };
 
 // Helpful typedefs

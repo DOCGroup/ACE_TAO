@@ -17,6 +17,7 @@
 class Echo_i : public POA_Echo
 {
 public:
+  void operator= (const Echo_i&) = delete;
   /// Constructor.
   Echo_i (CORBA::ORB_ptr o);
 
@@ -36,7 +37,6 @@ private:
   /// ORB pointer.
   CORBA::ORB_var orb_;
 
-  void operator= (const Echo_i&) = delete;
 };
 
 #endif /* ECHO_I_H */

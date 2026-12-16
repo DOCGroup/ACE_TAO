@@ -33,6 +33,10 @@ namespace TAO
     class TAO_CSD_TP_Export TP_Strategy_Factory : public ACE_Service_Object
     {
       public:
+        TP_Strategy_Factory (TP_Strategy_Factory const &) = delete;
+        TP_Strategy_Factory &operator= (TP_Strategy_Factory const &) = delete;
+        TP_Strategy_Factory (TP_Strategy_Factory &&) = delete;
+        TP_Strategy_Factory &operator= (TP_Strategy_Factory &&) = delete;
         TP_Strategy_Factory() = default;
 
         /// Virtual Destructor.
@@ -40,11 +44,6 @@ namespace TAO
 
         int init (int argc, ACE_TCHAR* argv[]) override;
 
-      private:
-        TP_Strategy_Factory (TP_Strategy_Factory const &) = delete;
-        TP_Strategy_Factory &operator= (TP_Strategy_Factory const &) = delete;
-        TP_Strategy_Factory (TP_Strategy_Factory &&) = delete;
-        TP_Strategy_Factory &operator= (TP_Strategy_Factory &&) = delete;
     };
   }
 }

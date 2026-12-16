@@ -47,6 +47,10 @@ public:
 class Async_Timer_Queue
 {
 public:
+  Async_Timer_Queue (Async_Timer_Queue const &) = delete;
+  Async_Timer_Queue (Async_Timer_Queue &&) = delete;
+  Async_Timer_Queue &operator= (Async_Timer_Queue const &) = delete;
+  Async_Timer_Queue &operator= (Async_Timer_Queue &&) = delete;
   using ACTION = int (Async_Timer_Queue::*) (void *);
 
    /// Singleton access point.
@@ -80,10 +84,6 @@ public:
 private:
   /// Private constructor enforces the Singleton.
   Async_Timer_Queue (ACE_Sig_Set *);
-  Async_Timer_Queue (Async_Timer_Queue const &) = delete;
-  Async_Timer_Queue (Async_Timer_Queue &&) = delete;
-  Async_Timer_Queue &operator= (Async_Timer_Queue const &) = delete;
-  Async_Timer_Queue &operator= (Async_Timer_Queue &&) = delete;
 
   /// Pointer to the timer queue.
   static Async_Timer_Queue *instance_;

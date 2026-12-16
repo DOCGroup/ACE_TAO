@@ -27,6 +27,10 @@ template <class Servant>
 class Server
 {
 public:
+  Server (Server const &) = delete;
+  Server (Server &&) = delete;
+  Server &operator= (Server const &) = delete;
+  Server &operator= (Server &&) = delete;
   Server ();
 
   /// Destructor.
@@ -71,10 +75,6 @@ private:
 
   /// The command line arguments.
   ACE_TCHAR **argv_ {};
-  Server (Server const &) = delete;
-  Server (Server &&) = delete;
-  Server &operator= (Server const &) = delete;
-  Server &operator= (Server &&) = delete;
 };
 
 /**
@@ -90,6 +90,10 @@ template <class ServerInterface>
 class Client
 {
 public:
+  Client (Client const &) = delete;
+  Client (Client &&) = delete;
+  Client &operator= (Client const &) = delete;
+  Client &operator= (Client &&) = delete;
   /// Constructor.
   Client ();
 
@@ -143,10 +147,6 @@ private:
 
   /// Flag for shutting down the server
   int do_shutdown_ {};
-  Client (Client const &) = delete;
-  Client (Client &&) = delete;
-  Client &operator= (Client const &) = delete;
-  Client &operator= (Client &&) = delete;
 };
 
 #include "Simple_util.cpp"

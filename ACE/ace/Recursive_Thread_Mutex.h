@@ -32,6 +32,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Recursive_Thread_Mutex
 {
 public:
+  void operator= (const ACE_Recursive_Thread_Mutex &) = delete;
+  ACE_Recursive_Thread_Mutex (const ACE_Recursive_Thread_Mutex &) = delete;
   /// Initialize a recursive mutex.
   ACE_Recursive_Thread_Mutex (ACE_TCHAR const *name = nullptr,
                               ACE_mutexattr_t *arg = nullptr);
@@ -167,9 +169,6 @@ protected:
   /// remove() on the same object, which is a bad idea anyway...
   bool removed_;
 
-private:
-  void operator= (const ACE_Recursive_Thread_Mutex &) = delete;
-  ACE_Recursive_Thread_Mutex (const ACE_Recursive_Thread_Mutex &) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

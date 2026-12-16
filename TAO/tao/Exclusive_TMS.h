@@ -33,6 +33,7 @@ class TAO_Reply_Dispatcher;
 class TAO_Export TAO_Exclusive_TMS : public TAO_Transport_Mux_Strategy
 {
 public:
+  TAO_Exclusive_TMS () = delete;
   /// Constructor.
   TAO_Exclusive_TMS (TAO_Transport *transport);
 
@@ -70,8 +71,6 @@ protected:
   /// Reply Dispatcher corresponding to the request. If this is zero we don't
   /// have a reply, if it not zero we have one
   ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> rd_;
-private:
-  TAO_Exclusive_TMS () = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

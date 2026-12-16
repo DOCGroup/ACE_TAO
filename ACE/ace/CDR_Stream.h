@@ -82,6 +82,10 @@ class ACE_InputCDR;
 class ACE_Export ACE_OutputCDR
 {
 public:
+  ACE_OutputCDR (ACE_OutputCDR const&) = delete;
+  ACE_OutputCDR& operator= (ACE_OutputCDR const&) = delete;
+  ACE_OutputCDR (ACE_OutputCDR&&) = delete;
+  ACE_OutputCDR& operator= (ACE_OutputCDR&&) = delete;
   /**
    * The Codeset translators need access to some private members to
    * efficiently marshal arrays
@@ -555,11 +559,6 @@ private:
   /// Find the message block in the chain of message blocks
   /// that the provide location locates.
   ACE_Message_Block* find (char* loc);
-
-  ACE_OutputCDR (ACE_OutputCDR const&) = delete;
-  ACE_OutputCDR& operator= (ACE_OutputCDR const&) = delete;
-  ACE_OutputCDR (ACE_OutputCDR&&) = delete;
-  ACE_OutputCDR& operator= (ACE_OutputCDR&&) = delete;
 
   ACE_CDR::Boolean write_1 (ACE_CDR::Octet const *x);
   ACE_CDR::Boolean write_2 (ACE_CDR::UShort const *x);

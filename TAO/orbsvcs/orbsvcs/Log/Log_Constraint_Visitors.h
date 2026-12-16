@@ -41,6 +41,10 @@ class TAO_Log_Serv_Export TAO_Log_Constraint_Visitor :
   public ETCL_Constraint_Visitor
 {
 public:
+  TAO_Log_Constraint_Visitor (TAO_Log_Constraint_Visitor const &) = delete;
+  TAO_Log_Constraint_Visitor (TAO_Log_Constraint_Visitor &&) = delete;
+  TAO_Log_Constraint_Visitor &operator= (TAO_Log_Constraint_Visitor const &) = delete;
+  TAO_Log_Constraint_Visitor &operator= (TAO_Log_Constraint_Visitor &&) = delete;
   /// Constructor.
   TAO_Log_Constraint_Visitor (DsLogAdmin::LogRecord const & rec);
 
@@ -122,10 +126,6 @@ private:
   /// nested type within that value.
   CORBA::Any_var current_member_;
 
-  TAO_Log_Constraint_Visitor (TAO_Log_Constraint_Visitor const &) = delete;
-  TAO_Log_Constraint_Visitor (TAO_Log_Constraint_Visitor &&) = delete;
-  TAO_Log_Constraint_Visitor &operator= (TAO_Log_Constraint_Visitor const &) = delete;
-  TAO_Log_Constraint_Visitor &operator= (TAO_Log_Constraint_Visitor &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -30,6 +30,8 @@ class DynServer_ORB_Runner;
 class DynServer_Export DynServer_Loader : public TAO_Object_Loader
 {
 public:
+  DynServer_Loader (const DynServer_Loader &) = delete;
+  DynServer_Loader &operator = (const DynServer_Loader &) = delete;
   DynServer_Loader() = default;
   ~DynServer_Loader () override;
   DynServer_Loader (DynServer_Loader &&) = delete;
@@ -53,9 +55,6 @@ private:
   DynServer service_;
   std::unique_ptr<DynServer_ORB_Runner> runner_;
 
-private:
-  DynServer_Loader (const DynServer_Loader &) = delete;
-  DynServer_Loader &operator = (const DynServer_Loader &) = delete;
 };
 
 ACE_FACTORY_DECLARE (DynServer, DynServer_Loader)

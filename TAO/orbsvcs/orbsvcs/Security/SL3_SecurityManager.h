@@ -33,6 +33,10 @@ namespace TAO
         public virtual ::CORBA::LocalObject
     {
     public:
+      SecurityManager (SecurityManager const &) = delete;
+      SecurityManager (SecurityManager &&) = delete;
+      SecurityManager &operator= (SecurityManager const &) = delete;
+      SecurityManager &operator= (SecurityManager &&) = delete;
       /// Constructor
       SecurityManager (SecurityLevel3::CredentialsCurator_ptr cc);
 
@@ -70,11 +74,6 @@ namespace TAO
       ~SecurityManager () override;
 
     private:
-      SecurityManager (SecurityManager const &) = delete;
-      SecurityManager (SecurityManager &&) = delete;
-      SecurityManager &operator= (SecurityManager const &) = delete;
-      SecurityManager &operator= (SecurityManager &&) = delete;
-
       /// The ORB-specific SecurityLevel3::CredentialsCurator
       /// reference.
       SecurityLevel3::CredentialsCurator_var credentials_curator_;

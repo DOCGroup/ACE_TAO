@@ -44,6 +44,10 @@ namespace TAO
     {
     public:
       IIOP_Current_Impl () = delete;
+      IIOP_Current_Impl (IIOP_Current_Impl const &) = delete;
+      void operator= (IIOP_Current_Impl const &) = delete;
+      IIOP_Current_Impl (IIOP_Current_Impl &&) = delete;
+      void operator= (IIOP_Current_Impl &&) = delete;
       /// Constructor.
       IIOP_Current_Impl (TAO_ORB_Core* core, size_t tss_slot_id);
 
@@ -77,11 +81,6 @@ namespace TAO
       /// throw NoContext, if no transport has been selected yet.
       TAO_IIOP_Connection_Handler* handler ();
 
-    private:
-      IIOP_Current_Impl (IIOP_Current_Impl const &) = delete;
-      void operator= (IIOP_Current_Impl const &) = delete;
-      IIOP_Current_Impl (IIOP_Current_Impl &&) = delete;
-      void operator= (IIOP_Current_Impl &&) = delete;
     };
   }
 }

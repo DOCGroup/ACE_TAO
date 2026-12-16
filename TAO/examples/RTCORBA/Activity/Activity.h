@@ -39,12 +39,12 @@ class Activity
 private:
   Activity ();
   ~Activity ();
+
+public:
   Activity (Activity const &) = delete;
   Activity (Activity &&) = delete;
   Activity &operator= (Activity const &) = delete;
   Activity &operator= (Activity &&) = delete;
-
-public:
   /// initialize the ORB et. al.
   int init (int& argc, ACE_TCHAR *argv []);
 

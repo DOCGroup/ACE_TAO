@@ -46,6 +46,10 @@ namespace CORBA
   class TAO_Export Principal
   {
   public:
+    Principal (Principal const &) = delete;
+    Principal &operator= (Principal const &) = delete;
+    Principal (Principal &&) = delete;
+    Principal &operator= (Principal &&) = delete;
     // To applications, the identifier is an opaque ID.
 
     //  CORBA::SEQUENCE <CORBA::Octet> id;
@@ -72,12 +76,6 @@ namespace CORBA
      * through the reference counting mechanism.
      */
     ~Principal ();
-
-  private:
-    Principal (Principal const &) = delete;
-    Principal &operator= (Principal const &) = delete;
-    Principal (Principal &&) = delete;
-    Principal &operator= (Principal &&) = delete;
 
   private:
     /// Reference counter.

@@ -58,7 +58,6 @@ private:
   }
 
 public:
-
   ~JAWS_IO_Reactive_Handler () override
   {
     if (this->timer_id_ != -1)
