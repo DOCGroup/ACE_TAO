@@ -43,10 +43,10 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
       return result;
     }
 
-  TheOrbShutdownTask::instance()->orb (orb.in ());
+  TheOrbShutdownTask::instance ()->orb (orb.in ());
 
   CORBA::Object_var obj
-    = orb->resolve_initial_references("RootPOA");
+    = orb->resolve_initial_references ("RootPOA");
 
   if (CORBA::is_nil(obj.in()))
     {
@@ -56,7 +56,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
     }
 
   PortableServer::POA_var root_poa
-    = PortableServer::POA::_narrow(obj.in());
+    = PortableServer::POA::_narrow (obj.in ());
 
   if (CORBA::is_nil(root_poa.in()))
     {
@@ -66,7 +66,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
     }
 
   PortableServer::POAManager_var poa_manager
-    = root_poa->the_POAManager();
+    = root_poa->the_POAManager ();
 
   // Create the child POA.
   CORBA::PolicyList policies(1);
@@ -185,11 +185,11 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
 }
 
 int
-ServerApp::parse_args(int argc, ACE_TCHAR* argv[])
+ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
 {
   this->exe_name_ = argv[0];
 
-  ACE_Get_Opt get_opts(argc, argv, ACE_TEXT("p:s:c:t:l:d:n:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("p:s:c:t:l:d:n:"));
 
   int c;
   int tmp;

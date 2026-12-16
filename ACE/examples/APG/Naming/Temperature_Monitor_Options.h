@@ -2,10 +2,10 @@
 #define TEMPERATURE_MONITOR_OPTIONS_H
 
 class Temperature_Monitor_Options
-  {
-  public:
-    Temperature_Monitor_Options (int, ACE_TCHAR *[])
-    { }
+{
+public:
+  Temperature_Monitor_Options (int, ACE_TCHAR *[])
+  { }
 
     const char *thermometer_address ()
     {

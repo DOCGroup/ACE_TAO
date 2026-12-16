@@ -27,8 +27,7 @@ ACE_OS_Thread_Adapter::ACE_OS_Thread_Adapter (
                              , selector
                              , handler
 #endif /* ACE_HAS_WIN32_STRUCTURED_EXCEPTIONS */
-                             , cancel_flags
-                             )
+                             , cancel_flags)
 {
 }
 
@@ -44,8 +43,7 @@ ACE_OS_Thread_Adapter::invoke ()
   this->inherit_log_msg ();
 
   // Extract the arguments.
-  ACE_THR_FUNC_INTERNAL func =
-    reinterpret_cast<ACE_THR_FUNC_INTERNAL> (this->user_func_);
+  ACE_THR_FUNC_INTERNAL func = reinterpret_cast<ACE_THR_FUNC_INTERNAL> (this->user_func_);
   void *arg = this->arg_;
 
   // Pick up the cancel-related flags before deleting this.

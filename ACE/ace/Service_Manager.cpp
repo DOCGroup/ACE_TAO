@@ -262,7 +262,7 @@ ACE_Service_Manager::reconfigure_services ()
 void
 ACE_Service_Manager::process_request (ACE_TCHAR *request)
 {
-  ACE_TRACE("ACE_Service_Manager::process_request");
+  ACE_TRACE ("ACE_Service_Manager::process_request");
   ACE_TCHAR *p;
 
   // Kill trailing newlines.
@@ -280,7 +280,7 @@ ACE_Service_Manager::process_request (ACE_TCHAR *request)
       // Return a list of the configured services.
       this->list_services ();
     }
-  else if (ACE_OS::strcmp (request, ACE_TEXT ("reconfigure") )== 0)
+  else if (ACE_OS::strcmp (request, ACE_TEXT ("reconfigure")) == 0)
     {
       // Trigger a reconfiguration by re-reading the local <svc.conf> file.
       this->reconfigure_services ();
@@ -325,7 +325,7 @@ ACE_Service_Manager::handle_input (ACE_HANDLE)
     {
       ACELIB_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("client_stream fd = %H\n"),
-                 this->client_stream_.get_handle ()));
+                  this->client_stream_.get_handle ()));
       ACE_INET_Addr sa;
 
       if (this->client_stream_.get_remote_addr (sa) == -1)

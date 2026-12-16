@@ -39,7 +39,7 @@ namespace TAO
   }
 
   int
-  Wait_On_LF_No_Upcall::defer_upcall (ACE_Event_Handler* eh)
+  Wait_On_LF_No_Upcall::defer_upcall (ACE_Event_Handler *eh)
   {
     if (TAO_debug_level > 6)
       TAOLIB_DEBUG ((LM_DEBUG,

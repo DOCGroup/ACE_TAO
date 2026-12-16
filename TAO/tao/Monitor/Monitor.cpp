@@ -38,7 +38,7 @@ TAO_Monitor_Init::create_object (CORBA::ORB_ptr orb,
 
       return obj._retn ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
     }
 

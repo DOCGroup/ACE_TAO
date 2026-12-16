@@ -49,7 +49,7 @@ checkResult (CORBA::Any const &any, MultiLabelUnion const &mlu)
 } // End of unnamed namespace
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   ACE_DEBUG ((LM_DEBUG, "Starting\n"));
   try
@@ -88,7 +88,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           error = true;
         }
 
-      ACE_DEBUG ((LM_DEBUG,  "Creating union using case 0\n"));
+      ACE_DEBUG ((LM_DEBUG, "Creating union using case 0\n"));
       mlu.mlu_char ('y');
       mlu._d (static_cast<CORBA::Long> (0)); // Note first case label for type.
       any <<= mlu;
@@ -97,7 +97,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           error = true;
         }
 
-      ACE_DEBUG ((LM_DEBUG,  "Encode->Decode any with union using case 0\n"));
+      ACE_DEBUG ((LM_DEBUG, "Encode->Decode any with union using case 0\n"));
       messageInCDR = codec->encode (any);
       ACE_DEBUG ((LM_DEBUG,  ". Size of encoding is %d\n", messageInCDR->length ()));
       decoded = codec->decode (messageInCDR);
@@ -111,7 +111,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           error = true;
         }
 
-      ACE_DEBUG ((LM_DEBUG,  "Creating union using case 1\n"));
+      ACE_DEBUG ((LM_DEBUG, "Creating union using case 1\n"));
       mlu.mlu_char ('z');
       mlu._d (static_cast<CORBA::Long> (1)); // Note second case label for same type as before
       any <<= mlu;
@@ -120,7 +120,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           error = true;
         }
 
-      ACE_DEBUG ((LM_DEBUG,  "Encode->Decode any with union using case 1\n"));
+      ACE_DEBUG ((LM_DEBUG, "Encode->Decode any with union using case 1\n"));
       messageInCDR = codec->encode (any);
       ACE_DEBUG ((LM_DEBUG,  ". Size of encoding is %d\n", messageInCDR->length ()));
       decoded = codec->decode (messageInCDR);

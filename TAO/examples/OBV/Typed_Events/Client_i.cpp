@@ -77,7 +77,7 @@ Checkpoint_Client_i::run (char const *name,
       if (checkpoint.shutdown () == 1)
         checkpoint->shutdown ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("\n Exception in RMI");
       return -1;

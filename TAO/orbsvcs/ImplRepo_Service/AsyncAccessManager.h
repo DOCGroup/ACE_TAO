@@ -80,7 +80,7 @@ class Locator_Export AsyncAccessManager
   void update_prev_pid ();
 
  private:
-  void report (char const* operation) const;
+  void report (char const *operation) const;
   void final_state (bool active = true);
   void notify_waiter (ImR_ResponseHandler *rh);
   void notify_waiters ();
@@ -140,14 +140,12 @@ private:
 class AccessLiveListener : public LiveListener
 {
  public:
-  AccessLiveListener (char const * server,
+  AccessLiveListener (char const *server,
                       AsyncAccessManager *aam,
                       LiveCheck &pinger,
                       ImplementationRepository::ServerObject_ptr ref);
 
-  AccessLiveListener (char const * server,
-                      AsyncAccessManager *aam,
-                      LiveCheck &pinger);
+  AccessLiveListener (char const *server, AsyncAccessManager *aam, LiveCheck &pinger);
 
   virtual ~AccessLiveListener ();
   bool start ();

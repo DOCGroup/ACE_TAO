@@ -7,7 +7,7 @@ const ACE_TCHAR *ior_output_file = ACE_TEXT("Messenger.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -31,7 +31,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
     // Initialize orb
@@ -46,10 +46,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
     // Activate POA Manager
     PortableServer::POAManager_var mgr = poa->the_POAManager();
-    mgr->activate();
+    mgr->activate ();
 
       // Create an object
-    Messenger_i messenger_servant (orb.in ());
+      Messenger_i messenger_servant (orb.in ());
 
     // Register the servant with the RootPOA, obtain its object
     // reference, stringify it, and write it to a file.
@@ -66,15 +66,15 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     ACE_OS::fprintf (output_file, "%s", str.in ());
     ACE_OS::fclose (output_file);
 
-    // Accept requests
-    orb->run();
-    orb->destroy();
-  }
-  catch( CORBA::Exception const & ex)
-  {
-    ex._tao_print_exception ("Caught CORBA exception: ");
-    return 1;
-  }
+      // Accept requests
+      orb->run ();
+      orb->destroy ();
+    }
+  catch (CORBA::Exception const &ex)
+    {
+      ex._tao_print_exception ("Caught CORBA exception: ");
+      return 1;
+    }
 
   return 0;
 }

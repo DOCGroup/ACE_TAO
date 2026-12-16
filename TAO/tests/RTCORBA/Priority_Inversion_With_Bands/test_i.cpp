@@ -23,8 +23,8 @@ test_i::test_i (CORBA::ORB_ptr orb,
       CORBA::Object_var object =
         this->orb_->resolve_initial_references ("RTCurrent");
 
-      this->rt_current_ =
-        RTCORBA::Current::_narrow (object.in ());
+  this->rt_current_ =
+    RTCORBA::Current::_narrow (object.in ());
 
       this->work_iterations_in_one_sec_ =
         this->estimate_iterations ();
@@ -36,8 +36,7 @@ test_i::test_i (CORBA::ORB_ptr orb,
 }
 
 void
-test_i::method (CORBA::ULong work,
-                char const * iteration)
+test_i::method (CORBA::ULong work, char const *iteration)
 {
   // Get the ORB_Core's TSS resources.
   TAO_ORB_Core_TSS_Resources *tss =
@@ -122,8 +121,7 @@ test_i::estimate_iterations ()
 void
 test_i::work (CORBA::ULong work)
 {
-  int i =
-    this->work_iterations_in_one_sec_ * work;
+  int i = this->work_iterations_in_one_sec_ * work;
 
   for (; i > 0; --i)
     {

@@ -24,7 +24,7 @@ class tcOffset7_i : public OBV_obvmod::tcOffset0000007
 {
 };
 
-class test_i :public virtual POA_test
+class test_i : public virtual POA_test
 {
 public:
   test_i (CORBA::ORB_ptr orb);

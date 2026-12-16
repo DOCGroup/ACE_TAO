@@ -45,9 +45,9 @@ public:
 
   ~TAO_ECG_UDP_Out_Endpoint ();
 
-  TAO_ECG_UDP_Out_Endpoint (TAO_ECG_UDP_Out_Endpoint const& rhs);
+  TAO_ECG_UDP_Out_Endpoint (TAO_ECG_UDP_Out_Endpoint const &rhs);
 
-  TAO_ECG_UDP_Out_Endpoint& operator= (TAO_ECG_UDP_Out_Endpoint const& rhs);
+  TAO_ECG_UDP_Out_Endpoint& operator= (TAO_ECG_UDP_Out_Endpoint const &rhs);
 
   /// Obtain the datagram associated with this endpoint. Clients of
   /// this class must open, and register (if necessary) this datagram.
@@ -58,7 +58,7 @@ public:
 
   /// The endpoint can detect if a data-gram was sent by itself, this
   /// is useful to ignore or remove messages sent by the same process.
-  CORBA::Boolean is_loopback (ACE_INET_Addr const& from);
+  CORBA::Boolean is_loopback (ACE_INET_Addr const &from);
 
 private:
   /// The request id....

@@ -39,14 +39,13 @@ public:
 
   virtual ~TAO_EC_Default_ProxyPushConsumer () = default;
 
- void activate (
-     RtecEventChannelAdmin::ProxyPushConsumer_ptr &proxy) override;
+  void activate (RtecEventChannelAdmin::ProxyPushConsumer_ptr &proxy) override;
 
   // = The RtecEventChannelAdmin::ProxyPushConsumer methods...
   void connect_push_supplier (
-                RtecEventComm::PushSupplier_ptr push_supplier,
-                RtecEventChannelAdmin::SupplierQOS const& qos) override;
-  void push (RtecEventComm::EventSet const& event) override;
+    RtecEventComm::PushSupplier_ptr push_supplier,
+    RtecEventChannelAdmin::SupplierQOS const& qos) override;
+  void push (RtecEventComm::EventSet const & event) override;
   void disconnect_push_consumer () override;
 
   // = The Servant methods
@@ -55,8 +54,7 @@ public:
   void _remove_ref () override;
 
 private:
-  PortableServer::ObjectId
-         object_id () override;
+  PortableServer::ObjectId object_id () override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

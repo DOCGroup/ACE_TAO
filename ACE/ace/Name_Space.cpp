@@ -44,7 +44,7 @@ ACE_Name_Binding::ACE_Name_Binding (ACE_Name_Binding const &s)
   ACE_TRACE ("ACE_Name_Binding::ACE_Name_Binding");
 }
 
-ACE_Name_Binding const&
+ACE_Name_Binding const &
 ACE_Name_Binding::operator = (ACE_Name_Binding const &s)
 {
   ACE_TRACE ("ACE_Name_Binding::operator =");

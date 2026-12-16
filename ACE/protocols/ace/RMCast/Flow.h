@@ -16,11 +16,9 @@ namespace ACE_RMCast
     Flow (Parameters const& );
 
   public:
-    void
-    send (Message_ptr m) override;
+    void send (Message_ptr m) override;
 
-    void
-    recv (Message_ptr m) override;
+    void recv (Message_ptr m) override;
 
   private:
     // Parameters const& params_;

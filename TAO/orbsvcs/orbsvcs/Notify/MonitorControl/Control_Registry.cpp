@@ -32,7 +32,7 @@ TAO_Control_Registry::add (TAO_NS_Control* type)
       throw Map_Error (Map_Error::MAP_ERROR_INVALID_VALUE);
     }
 
-  int status = this->map_.bind(type->name(), type);
+  int status = this->map_.bind (type->name (), type);
 
   if (status == -1)
     {
@@ -53,7 +53,7 @@ TAO_Control_Registry::remove (ACE_CString const& name)
   ACE_WRITE_GUARD_RETURN (TAO_SYNCH_RW_MUTEX, guard, this->mutex_, false);
 
   Map::data_type type = 0;
-  int status = this->map_.unbind(name, type);
+  int status = this->map_.unbind (name, type);
 
   if (status != 0)
     {

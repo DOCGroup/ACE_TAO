@@ -19,10 +19,7 @@ Messenger_i::~Messenger_i ()
 {
 }
 
-CORBA::Boolean Messenger_i::send_message (
-                                          char const * user_name,
-                                          char const * subject,
-                                          char *& message)
+CORBA::Boolean Messenger_i::send_message (char const * user_name, char const *subject, char *&message)
 
 {
   //Add your implementation here
@@ -37,7 +34,7 @@ char * Messenger_i::get_time ()
   time_t thetime;
   struct tm * timeinfo = 0;
 
-  ACE_OS::time(&thetime);
+  ACE_OS::time (&thetime);
   timeinfo = ACE_OS::localtime(&thetime);
   char *timestring = CORBA::string_dup(ACE_OS::asctime(timeinfo));
 

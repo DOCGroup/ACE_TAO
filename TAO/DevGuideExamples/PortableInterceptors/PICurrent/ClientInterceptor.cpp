@@ -38,7 +38,7 @@ ClientInterceptor::destroy ()
 void
 ClientInterceptor::send_poll (PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  ACE_UNUSED_ARG(ri);
+  ACE_UNUSED_ARG (ri);
   std::cout << "Calling send_poll()." << std::endl;
 }
 
@@ -64,7 +64,7 @@ ClientInterceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
   CORBA::Any *recurse = ri->get_slot(slot);
   CORBA::Boolean x;
   CORBA::Any flag;
-  if (*recurse >>= CORBA::Any::to_boolean(x)) {
+  if (*recurse >>= CORBA::Any::to_boolean (x)) {
     if (x == false)
       {
         x = true;
@@ -75,7 +75,9 @@ ClientInterceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
         // get server time
         std::cout << "Server Time = " << messenger->get_time() << std::endl;
       }
-  } else {
+  }
+  else
+  {
     std::cerr << "Could not extract a boolean value from any" << std::endl;
   }
 
@@ -91,20 +93,20 @@ ClientInterceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
 void
 ClientInterceptor::receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  ACE_UNUSED_ARG(ri);
+  ACE_UNUSED_ARG (ri);
   std::cout << "Calling receive_reply()." << std::endl;
 }
 
 void
 ClientInterceptor::receive_other (PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  ACE_UNUSED_ARG(ri);
+  ACE_UNUSED_ARG (ri);
   std::cout << "Calling receive_other()." << std::endl;
 }
 
 void
 ClientInterceptor::receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  ACE_UNUSED_ARG(ri);
+  ACE_UNUSED_ARG (ri);
   std::cout << "Calling receive_exception()." << std::endl;
 }

@@ -120,9 +120,9 @@ ACE_INET_Addr::is_ip_equal (ACE_INET_Addr const &sap) const
   if (this->get_type () == PF_INET6)
     {
       unsigned int const *addr =
-        reinterpret_cast<unsigned int const*>(this->ip_addr_pointer());
+        reinterpret_cast<unsigned int const *>(this->ip_addr_pointer());
       unsigned int const *saddr =
-        reinterpret_cast<unsigned int const*>(sap.ip_addr_pointer());
+        reinterpret_cast<unsigned int const *>(sap.ip_addr_pointer());
       return (addr[0] == saddr[0] &&
               addr[1] == saddr[1] &&
               addr[2] == saddr[2] &&
@@ -174,7 +174,7 @@ ACE_INET_Addr::ACE_INET_Addr ()
 }
 
 ACE_INET_Addr &
-ACE_INET_Addr::operator= (ACE_INET_Addr const& rhs)
+ACE_INET_Addr::operator= (ACE_INET_Addr const & rhs)
 {
   if (this != std::addressof (rhs))
     this->set (rhs);
@@ -503,7 +503,7 @@ ACE_INET_Addr::set (char const port_name[],
     }
 
   int address_family = PF_UNSPEC;
-  if (std::strcmp(protocol, "tcp") == 0)
+  if (std::strcmp (protocol, "tcp") == 0)
     address_family = AF_INET;
 
 #  if defined (ACE_HAS_IPV6)
@@ -637,7 +637,7 @@ ACE_INET_Addr::set_addr (void const *addr, int /* len */, int map)
 #endif /* ACE_HAS_IPV6 */
         this->set_type (AF_INET);
       this->set_port_number (getfamily->sin_port, 0);
-      this->set_address (reinterpret_cast<char const*> (&getfamily->sin_addr),
+      this->set_address (reinterpret_cast<char const *> (&getfamily->sin_addr),
                          sizeof (getfamily->sin_addr),
                          0, map);
     }
@@ -647,7 +647,7 @@ ACE_INET_Addr::set_addr (void const *addr, int /* len */, int map)
       const struct sockaddr_in6 *in6 =
         static_cast<const struct sockaddr_in6*> (addr);
       this->set_port_number (in6->sin6_port, 0);
-      this->set_address (reinterpret_cast<char const*> (&in6->sin6_addr),
+      this->set_address (reinterpret_cast<char const *> (&in6->sin6_addr),
                          sizeof (in6->sin6_addr),
                          0);
       this->inet_addr_.in6_.sin6_scope_id = in6->sin6_scope_id;

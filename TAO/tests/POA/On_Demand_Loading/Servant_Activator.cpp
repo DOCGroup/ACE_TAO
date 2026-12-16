@@ -21,8 +21,7 @@ ServantActivator_i::incarnate (PortableServer::ObjectId const &oid,
                                PortableServer::POA_ptr poa)
 {
   // Convert ObjectId to String.
-   CORBA::String_var s =
-     PortableServer::ObjectId_to_string (oid);
+  CORBA::String_var s = PortableServer::ObjectId_to_string (oid);
 
   // Activate and return the servant else exception.
   PortableServer::Servant servant =

@@ -59,7 +59,7 @@ class TAO_Notify_Serv_Export TAO_Notify_FilterAdmin
 
   void save_persistent (TAO_Notify::Topology_Saver& saver) override;
   TAO_Notify::Topology_Object* load_child (ACE_CString const &type, CORBA::Long id,
-    TAO_Notify::NVPList const& attrs) override;
+    TAO_Notify::NVPList const &attrs) override;
 
   void event_channel (TAO_Notify_EventChannel* ec);
 

@@ -78,12 +78,12 @@ public:
   void forward_to (TAO_MProfile *mprofiles);
 
   /// MProfile accessor
-  TAO_MProfile* forward_to ();
+  TAO_MProfile *forward_to ();
 
   /// Access the tagged components, notice that they they could be
   /// empty (or ignored) for non-GIOP protocols (and even for GIOP-1.0)
-  TAO_Tagged_Components const& tagged_components () const;
-  TAO_Tagged_Components& tagged_components ();
+  TAO_Tagged_Components const &tagged_components () const;
+  TAO_Tagged_Components &tagged_components ();
 
   /// Add the given tagged component to the profile.
   void add_tagged_component (IOP::TaggedComponent const &component);
@@ -113,7 +113,7 @@ public:
   virtual int encode (TAO_OutputCDR &stream) const;
 
   /// Initialize this object using the given CDR octet string.
-  virtual int decode (TAO_InputCDR& cdr);
+  virtual int decode (TAO_InputCDR &cdr);
 
   /**
    * This method is used to get the IOP::TaggedProfile. The profile
@@ -130,7 +130,7 @@ public:
   virtual void policies (CORBA::PolicyList *policy_list);
 
   /// Accessor for the client exposed policies of this profile.
-  virtual void  get_policies (CORBA::PolicyList &policy_list);
+  virtual void get_policies (CORBA::PolicyList &policy_list);
 
   /// Returns true if this profile can specify multicast endpoints.
   virtual int supports_multicast () const;
@@ -177,7 +177,7 @@ public:
   /// Return a string representation for this profile.  Client must
   /// deallocate memory. Only one endpoint is included into the
   /// string.
-  virtual char* to_string () const = 0;
+  virtual char *to_string () const = 0;
 
   /**
    * Encodes this profile's endpoints into a tagged component.
@@ -253,7 +253,7 @@ public:
    *
    * @return @c true if this profile is equivalent to @c other_profile.
    */
-  CORBA::Boolean is_equivalent (TAO_Profile const* other_profile);
+  CORBA::Boolean is_equivalent (TAO_Profile const *other_profile);
 
   /**
    * Compare the object key for this profile with that of
@@ -308,7 +308,7 @@ protected:
    * TAO_Profile subclasses must implement this template method so
    * that they can apply their own definition of profile equivalence.
    */
-  virtual CORBA::Boolean do_is_equivalent (TAO_Profile const * other) = 0;
+  virtual CORBA::Boolean do_is_equivalent (TAO_Profile const *other) = 0;
 
   /// Allow services to apply their own definition of "equivalence."
   /**
@@ -316,8 +316,7 @@ protected:
    * method in that it has a default implementation that may or not be
    * applicable to all TAO_Profile subclasses.
    */
-  virtual TAO_Service_Callbacks::Profile_Equivalence is_equivalent_hook (
-                                            TAO_Profile const * other);
+  virtual TAO_Service_Callbacks::Profile_Equivalence is_equivalent_hook (TAO_Profile const *other);
 
   CORBA::ULong hash_service_i (CORBA::ULong m);
 
@@ -388,10 +387,10 @@ private:
 using TAO_opaque = TAO::unbounded_value_sequence<CORBA::Octet>;
 
 TAO_Export CORBA::Boolean
-operator<< (TAO_OutputCDR&, TAO_opaque const&);
+operator<< (TAO_OutputCDR &, TAO_opaque const &);
 
 TAO_Export CORBA::Boolean
-operator>> (TAO_InputCDR&, TAO_opaque&);
+operator>> (TAO_InputCDR &, TAO_opaque &);
 
 /**
  * @class TAO_Unknown_Profile
@@ -416,8 +415,8 @@ public:
   // = The TAO_Profile methods look above
   void parse_string (char const *string) override;
   char object_key_delimiter () const override;
-  char* to_string () const override;
-  int decode (TAO_InputCDR& cdr) override;
+  char *to_string () const override;
+  int decode (TAO_InputCDR &cdr) override;
   int encode (TAO_OutputCDR &stream) const override;
   int encode_endpoints () override;
 
@@ -430,9 +429,8 @@ public:
   int decode_endpoints () override;
 
 protected:
-  CORBA::Boolean do_is_equivalent (TAO_Profile const* other_profile) override;
-  TAO_Service_Callbacks::Profile_Equivalence is_equivalent_hook (
-                                           TAO_Profile const* other_profile) override;
+  CORBA::Boolean do_is_equivalent (TAO_Profile const *other_profile) override;
+  TAO_Service_Callbacks::Profile_Equivalence is_equivalent_hook (TAO_Profile const *other_profile) override;
 
 private:
   void create_profile_body (TAO_OutputCDR &encap) const override;

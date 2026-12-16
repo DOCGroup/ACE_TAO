@@ -99,7 +99,7 @@ namespace RTCORBA
     // be\be_visitor_interface/interface_ch.cpp:216
 
     ::CORBA::Boolean _is_a (char const *type_id) override;
-    char const* _interface_repository_id () const override;
+    char const *_interface_repository_id () const override;
     ::CORBA::Boolean marshal (TAO_OutputCDR &cdr) override;
 
     // CDR Encoder/Decoder methods. (handcrafted)
@@ -144,17 +144,10 @@ namespace TAO
   template<>
   struct TAO_RTCORBA_Export Objref_Traits< ::RTCORBA::ProtocolProperties>
   {
-    static ::RTCORBA::ProtocolProperties_ptr duplicate (
-        ::RTCORBA::ProtocolProperties_ptr
-      );
-    static void release (
-        ::RTCORBA::ProtocolProperties_ptr
-      );
+    static ::RTCORBA::ProtocolProperties_ptr duplicate (::RTCORBA::ProtocolProperties_ptr);
+    static void release (::RTCORBA::ProtocolProperties_ptr);
     static ::RTCORBA::ProtocolProperties_ptr nil ();
-    static ::CORBA::Boolean marshal (
-        const ::RTCORBA::ProtocolProperties_ptr p,
-        TAO_OutputCDR & cdr
-      );
+    static ::CORBA::Boolean marshal (const ::RTCORBA::ProtocolProperties_ptr p, TAO_OutputCDR & cdr);
   };
 
 #endif /* end #if !defined */

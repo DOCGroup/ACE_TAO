@@ -94,7 +94,7 @@ TAO_ServantBase::_is_a_skel (TAO_ServerRequest & server_request,
                              TAO_ServantBase *servant)
 {
   TAO::SArg_Traits< ::ACE_InputCDR::to_boolean>::ret_val retval;
-  TAO::SArg_Traits< char *>::in_arg_val _tao_repository_id;
+  TAO::SArg_Traits<char *>::in_arg_val _tao_repository_id;
 
   TAO::Argument * const args[] =
     {
@@ -125,7 +125,7 @@ TAO_ServantBase::_is_a_thru_poa_skel (TAO_ServerRequest & server_request,
                                       TAO_ServantBase *servant)
 {
   TAO::SArg_Traits< ::ACE_InputCDR::to_boolean>::ret_val retval;
-  TAO::SArg_Traits< char *>::in_arg_val _tao_repository_id;
+  TAO::SArg_Traits<char *>::in_arg_val _tao_repository_id;
 
   TAO::Argument * const args[] =
     {
@@ -306,7 +306,7 @@ TAO_ServantBase::_repository_id_skel (TAO_ServerRequest & server_request,
                                       TAO::Portable_Server::Servant_Upcall* TAO_INTERCEPTOR (servant_upcall),
                                       TAO_ServantBase *servant)
 {
-  TAO::SArg_Traits< char *>::ret_val retval;
+  TAO::SArg_Traits<char *>::ret_val retval;
 
   TAO::Argument * const args[] =
     {
@@ -335,7 +335,7 @@ TAO_ServantBase::_repository_id_thru_poa_skel (TAO_ServerRequest & server_reques
                                               TAO::Portable_Server::Servant_Upcall* TAO_INTERCEPTOR (servant_upcall),
                                               TAO_ServantBase *servant)
 {
-  TAO::SArg_Traits< char *>::ret_val retval;
+  TAO::SArg_Traits<char *>::ret_val retval;
 
   TAO::Argument * const args[] =
     {
@@ -608,7 +608,7 @@ TAO_ServantBase::_collocated_dispatch (::CORBA::Object_ptr obj,
                                        bool &is_forwarded,
                                        TAO::Argument ** args,
                                        int num_args,
-                                       char const * op,
+                                       char const *op,
                                        size_t op_len,
                                        TAO::Collocation_Strategy strategy)
 {

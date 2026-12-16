@@ -98,20 +98,14 @@ protected:
       CORBA::Container_ptr new_container,
       char const *new_name,
       char const *new_version,
-      CORBA::Boolean cleanup
-    );
+      CORBA::Boolean cleanup);
 
 private:
   /// Check if @a name already exists in our container
-  CORBA::Boolean name_exists (
-      char const *name
-    );
+  CORBA::Boolean name_exists (char const *name);
 
   /// Recursively update the scoped name of our contents.
-  void contents_name_update (
-      ACE_TString stem,
-      ACE_Configuration_Section_Key key
-    );
+  void contents_name_update (ACE_TString stem, ACE_Configuration_Section_Key key);
 
   /**
    * Mangle the names of references that are also
@@ -119,20 +113,14 @@ private:
    * not occur when create_* is called. Create_*
    * unmangles the names.
    */
-  void move_pre_process (
-      CORBA::Container_ptr container,
-      char const *contained_path,
-      char const *name
-    );
+  void move_pre_process (CORBA::Container_ptr container, char const *contained_path, char const *name);
 
   /**
    * Recursively calls move_i for definitions,
    * as well as operations and attributes if
    * applicable.
    */
-  void move_contents (
-      CORBA::Container_ptr new_container
-    );
+  void move_contents (CORBA::Container_ptr new_container);
 
 private:
   static char const *tmp_name_holder_;

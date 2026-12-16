@@ -27,9 +27,10 @@ namespace TAO {
     sequence tmp;
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
-    if (!strm.read_short_array (buffer, new_length)) {
-      return false;
-    }
+    if (!strm.read_short_array (buffer, new_length))
+      {
+        return false;
+      }
     tmp.swap(target);
     return true;
   }
@@ -47,9 +48,10 @@ namespace TAO {
     sequence tmp;
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
-    if (!strm.read_long_array (buffer, new_length)) {
-      return false;
-    }
+    if (!strm.read_long_array (buffer, new_length))
+      {
+        return false;
+      }
     tmp.swap(target);
     return true;
   }
@@ -67,9 +69,10 @@ namespace TAO {
     sequence tmp;
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
-    if (!strm.read_ulong_array (buffer, new_length)) {
-      return false;
-    }
+    if (!strm.read_ulong_array (buffer, new_length))
+      {
+        return false;
+      }
     tmp.swap(target);
     return true;
   }
@@ -87,9 +90,10 @@ namespace TAO {
     sequence tmp;
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
-    if (!strm.read_ushort_array (buffer, new_length)) {
-      return false;
-    }
+    if (!strm.read_ushort_array (buffer, new_length))
+      {
+        return false;
+      }
     tmp.swap(target);
     return true;
   }
@@ -107,9 +111,10 @@ namespace TAO {
     sequence tmp;
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
-    if (!strm.read_octet_array (buffer, new_length)) {
-      return false;
-    }
+    if (!strm.read_octet_array (buffer, new_length))
+      {
+        return false;
+      }
     tmp.swap(target);
     return true;
   }
@@ -127,9 +132,10 @@ namespace TAO {
     sequence tmp;
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
-    if (!strm.read_char_array (buffer, new_length)) {
-      return false;
-    }
+    if (!strm.read_char_array (buffer, new_length))
+      {
+        return false;
+      }
     tmp.swap(target);
     return true;
   }
@@ -148,9 +154,10 @@ namespace TAO {
     sequence tmp;
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
-    if (!strm.read_wchar_array (buffer, new_length)) {
-      return false;
-    }
+    if (!strm.read_wchar_array (buffer, new_length))
+      {
+        return false;
+      }
     tmp.swap(target);
     return true;
   }
@@ -169,9 +176,10 @@ namespace TAO {
     sequence tmp;
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
-    if (!strm.read_float_array (buffer, new_length)) {
-      return false;
-    }
+    if (!strm.read_float_array (buffer, new_length))
+      {
+        return false;
+      }
     tmp.swap(target);
     return true;
   }
@@ -189,9 +197,10 @@ namespace TAO {
     sequence tmp;
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
-    if (!strm.read_double_array (buffer, new_length)) {
-      return false;
-    }
+    if (!strm.read_double_array (buffer, new_length))
+      {
+        return false;
+      }
     tmp.swap(target);
     return true;
   }
@@ -209,9 +218,10 @@ namespace TAO {
     sequence tmp;
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
-    if (!strm.read_longlong_array (buffer, new_length)) {
-      return false;
-    }
+    if (!strm.read_longlong_array (buffer, new_length))
+      {
+        return false;
+      }
     tmp.swap(target);
     return true;
   }
@@ -229,9 +239,10 @@ namespace TAO {
     sequence tmp;
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
-    if (!strm.read_ulonglong_array (buffer, new_length)) {
-      return false;
-    }
+    if (!strm.read_ulonglong_array (buffer, new_length))
+      {
+        return false;
+      }
     tmp.swap(target);
     return true;
   }
@@ -249,9 +260,10 @@ namespace TAO {
     sequence tmp;
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
-    if (!strm.read_longdouble_array (buffer, new_length)) {
-      return false;
-    }
+    if (!strm.read_longdouble_array (buffer, new_length))
+      {
+        return false;
+      }
     tmp.swap(target);
     return true;
   }
@@ -269,9 +281,10 @@ namespace TAO {
     sequence tmp;
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
-    if (!strm.read_boolean_array (buffer, new_length)) {
-      return false;
-    }
+    if (!strm.read_boolean_array (buffer, new_length))
+      {
+        return false;
+      }
     tmp.swap(target);
     return true;
   }
@@ -290,9 +303,10 @@ namespace TAO {
     sequence tmp;
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
-    if (!strm.read_uint8_array (buffer, new_length)) {
-      return false;
-    }
+    if (!strm.read_uint8_array (buffer, new_length))
+      {
+        return false;
+      }
     tmp.swap(target);
     return true;
   }
@@ -311,9 +325,10 @@ namespace TAO {
     sequence tmp;
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
-    if (!strm.read_int8_array (buffer, new_length)) {
-      return false;
-    }
+    if (!strm.read_int8_array (buffer, new_length))
+      {
+        return false;
+      }
     tmp.swap(target);
     return true;
   }
@@ -357,12 +372,14 @@ namespace TAO {
                  true);
     for(CORBA::ULong i = 0; i < new_length; ++i) {
       string_var string;
-      if (!(strm >> string.inout ())) {
-        return false;
-      }
-      else {
-        tmp[i] = string._retn ();
-      }
+      if (!(strm >> string.inout ()))
+        {
+          return false;
+        }
+      else
+        {
+          tmp[i] = string._retn ();
+        }
     }
     tmp.swap(target);
     return true;
@@ -425,146 +442,161 @@ namespace TAO {
   }
 
   template <typename stream, CORBA::ULong MAX>
-  bool marshal_sequence(stream & strm, TAO::bounded_value_sequence <CORBA::Short, MAX> const & source) {
+  bool marshal_sequence(stream & strm, TAO::bounded_value_sequence <CORBA::Short, MAX> const &source) {
     ::CORBA::ULong const length = source.length ();
-    if (length > source.maximum () || !(strm << length)) {
-      return false;
-    }
+    if (length > source.maximum () || !(strm << length))
+      {
+        return false;
+      }
     return strm.write_short_array (source.get_buffer (), length);
   }
 
   template <typename stream, CORBA::ULong MAX>
-  bool marshal_sequence(stream & strm, TAO::bounded_value_sequence <CORBA::Long, MAX> const & source) {
+  bool marshal_sequence(stream & strm, TAO::bounded_value_sequence <CORBA::Long, MAX> const &source) {
     ::CORBA::ULong const length = source.length ();
-    if (length > source.maximum () || !(strm << length)) {
-      return false;
-    }
+    if (length > source.maximum () || !(strm << length))
+      {
+        return false;
+      }
     return strm.write_long_array (source.get_buffer (), length);
   }
 
   template <typename stream, CORBA::ULong MAX>
-  bool marshal_sequence(stream & strm, TAO::bounded_value_sequence <CORBA::ULong, MAX> const & source) {
+  bool marshal_sequence(stream & strm, TAO::bounded_value_sequence <CORBA::ULong, MAX> const &source) {
     ::CORBA::ULong const length = source.length ();
-    if (length > source.maximum () || !(strm << length)) {
-      return false;
-    }
+    if (length > source.maximum () || !(strm << length))
+      {
+        return false;
+      }
     return strm.write_ulong_array (source.get_buffer (), length);
   }
 
   template <typename stream, CORBA::ULong MAX>
-  bool marshal_sequence(stream & strm, TAO::bounded_value_sequence <CORBA::UShort, MAX> const & source) {
+  bool marshal_sequence(stream & strm, TAO::bounded_value_sequence <CORBA::UShort, MAX> const &source) {
     ::CORBA::ULong const length = source.length ();
-    if (length > source.maximum () || !(strm << length)) {
-      return false;
-    }
+    if (length > source.maximum () || !(strm << length))
+      {
+        return false;
+      }
     return strm.write_ushort_array (source.get_buffer (), length);
   }
 
   template <typename stream, CORBA::ULong MAX>
-  bool marshal_sequence(stream & strm, TAO::bounded_value_sequence <CORBA::Octet, MAX> const & source) {
+  bool marshal_sequence(stream & strm, TAO::bounded_value_sequence <CORBA::Octet, MAX> const &source) {
     ::CORBA::ULong const length = source.length ();
-    if (length > source.maximum () || !(strm << length)) {
-      return false;
-    }
+    if (length > source.maximum () || !(strm << length))
+      {
+        return false;
+      }
     return strm.write_octet_array (source.get_buffer (), length);
   }
 
   template <typename stream, CORBA::ULong MAX>
-  bool marshal_sequence(stream & strm, TAO::bounded_value_sequence <CORBA::Char, MAX> const & source) {
+  bool marshal_sequence(stream & strm, TAO::bounded_value_sequence <CORBA::Char, MAX> const &source) {
     ::CORBA::ULong const length = source.length ();
-    if (length > source.maximum () || !(strm << length)) {
-      return false;
-    }
+    if (length > source.maximum () || !(strm << length))
+      {
+        return false;
+      }
     return strm.write_char_array (source.get_buffer (), length);
   }
 
 # if (defined (ACE_HAS_WCHAR) || defined (ACE_HAS_XPG4_MULTIBYTE_CHAR)) && !defined (ACE_LACKS_NATIVE_WCHAR_T)
   template <typename stream, CORBA::ULong MAX>
-  bool marshal_sequence(stream & strm, TAO::bounded_value_sequence <CORBA::WChar, MAX> const & source) {
+  bool marshal_sequence(stream & strm, TAO::bounded_value_sequence <CORBA::WChar, MAX> const &source) {
     ::CORBA::ULong const length = source.length ();
-    if (length > source.maximum () || !(strm << length)) {
-      return false;
-    }
+    if (length > source.maximum () || !(strm << length))
+      {
+        return false;
+      }
     return strm.write_wchar_array (source.get_buffer (), length);
   }
 #endif
 
   template <typename stream, CORBA::ULong MAX>
-  bool marshal_sequence(stream & strm, TAO::bounded_value_sequence <CORBA::Float, MAX> const & source) {
+  bool marshal_sequence(stream & strm, TAO::bounded_value_sequence <CORBA::Float, MAX> const &source) {
     ::CORBA::ULong const length = source.length ();
-    if (length > source.maximum () || !(strm << length)) {
-      return false;
-    }
+    if (length > source.maximum () || !(strm << length))
+      {
+        return false;
+      }
     return strm.write_float_array (source.get_buffer (), length);
   }
 
   template <typename stream, CORBA::ULong MAX>
-  bool marshal_sequence(stream & strm, TAO::bounded_value_sequence <CORBA::Double, MAX> const & source) {
+  bool marshal_sequence(stream & strm, TAO::bounded_value_sequence <CORBA::Double, MAX> const &source) {
     ::CORBA::ULong const length = source.length ();
-    if (length > source.maximum () || !(strm << length)) {
-      return false;
-    }
+    if (length > source.maximum () || !(strm << length))
+      {
+        return false;
+      }
     return strm.write_double_array (source.get_buffer (), length);
   }
 
   template <typename stream, CORBA::ULong MAX>
-  bool marshal_sequence(stream & strm, TAO::bounded_value_sequence <CORBA::LongLong, MAX> const & source) {
+  bool marshal_sequence(stream & strm, TAO::bounded_value_sequence <CORBA::LongLong, MAX> const &source) {
     ::CORBA::ULong const length = source.length ();
-    if (length > source.maximum () || !(strm << length)) {
-      return false;
-    }
+    if (length > source.maximum () || !(strm << length))
+      {
+        return false;
+      }
     return strm.write_longlong_array (source.get_buffer (), length);
   }
 
   template <typename stream, CORBA::ULong MAX>
-  bool marshal_sequence(stream & strm, TAO::bounded_value_sequence <CORBA::ULongLong, MAX> const & source) {
+  bool marshal_sequence(stream & strm, TAO::bounded_value_sequence <CORBA::ULongLong, MAX> const &source) {
     ::CORBA::ULong const length = source.length ();
-    if (length > source.maximum () || !(strm << length)) {
-      return false;
-    }
+    if (length > source.maximum () || !(strm << length))
+      {
+        return false;
+      }
     return strm.write_ulonglong_array (source.get_buffer (), length);
   }
 
   template <typename stream, CORBA::ULong MAX>
-  bool marshal_sequence(stream & strm, TAO::bounded_value_sequence <CORBA::LongDouble, MAX> const & source) {
+  bool marshal_sequence(stream & strm, TAO::bounded_value_sequence <CORBA::LongDouble, MAX> const &source) {
     ::CORBA::ULong const length = source.length ();
-    if (length > source.maximum () || !(strm << length)) {
-      return false;
-    }
+    if (length > source.maximum () || !(strm << length))
+      {
+        return false;
+      }
     return strm.write_longdouble_array (source.get_buffer (), length);
   }
 
   template <typename stream, CORBA::ULong MAX>
-  bool marshal_sequence(stream & strm, TAO::bounded_value_sequence <CORBA::Boolean, MAX> const & source) {
+  bool marshal_sequence(stream & strm, TAO::bounded_value_sequence <CORBA::Boolean, MAX> const &source) {
     ::CORBA::ULong const length = source.length ();
-    if (length > source.maximum () || !(strm << length)) {
-      return false;
-    }
+    if (length > source.maximum () || !(strm << length))
+      {
+        return false;
+      }
     return strm.write_boolean_array (source.get_buffer (), length);
   }
 
   template <typename stream, CORBA::ULong MAX>
   bool marshal_sequence(stream & strm,
-      TAO::bounded_value_sequence <CORBA::IDLv4::UInt8, MAX, CORBA::IDLv4::UInt8_tag> const & source) {
+      TAO::bounded_value_sequence <CORBA::IDLv4::UInt8, MAX, CORBA::IDLv4::UInt8_tag> const &source) {
     ::CORBA::ULong const length = source.length ();
-    if (length > source.maximum () || !(strm << length)) {
-      return false;
-    }
+    if (length > source.maximum () || !(strm << length))
+      {
+        return false;
+      }
     return strm.write_uint8_array (source.get_buffer (), length);
   }
 
   template <typename stream, CORBA::ULong MAX>
   bool marshal_sequence(stream & strm,
-      TAO::bounded_value_sequence <CORBA::IDLv4::Int8, MAX, CORBA::IDLv4::Int8_tag> const & source) {
+      TAO::bounded_value_sequence <CORBA::IDLv4::Int8, MAX, CORBA::IDLv4::Int8_tag> const &source) {
     ::CORBA::ULong const length = source.length ();
-    if (length > source.maximum () || !(strm << length)) {
-      return false;
-    }
+    if (length > source.maximum () || !(strm << length))
+      {
+        return false;
+      }
     return strm.write_int8_array (source.get_buffer (), length);
   }
 
   template <typename stream, typename value_t, CORBA::ULong MAX>
-  bool marshal_sequence(stream & strm, TAO::bounded_value_sequence <value_t, MAX> const & source) {
+  bool marshal_sequence(stream & strm, TAO::bounded_value_sequence <value_t, MAX> const &source) {
     ::CORBA::ULong const length = source.length ();
     if (length > source.maximum () || !(strm << length)) {
       return false;
@@ -578,7 +610,7 @@ namespace TAO {
   }
 
   template <typename stream, typename charT, CORBA::ULong MAX>
-  bool marshal_sequence(stream & strm, TAO::bounded_basic_string_sequence <charT, MAX> const & source) {
+  bool marshal_sequence(stream & strm, TAO::bounded_basic_string_sequence <charT, MAX> const &source) {
     ::CORBA::ULong const length = source.length ();
     if (length > source.maximum () || !(strm << length)) {
       return false;
@@ -592,7 +624,7 @@ namespace TAO {
   }
 
   template <typename stream, typename charT, CORBA::ULong MAX, CORBA::ULong BD_STR_MAX>
-  bool marshal_sequence(stream & strm, TAO::bounded_bd_string_sequence <charT, MAX, BD_STR_MAX> const & source) {
+  bool marshal_sequence(stream & strm, TAO::bounded_bd_string_sequence <charT, MAX, BD_STR_MAX> const &source) {
     ::CORBA::ULong const length = source.length ();
     if (length > source.maximum () || !(strm << length)) {
       return false;
@@ -602,9 +634,10 @@ namespace TAO {
           ACE_OS::strlen (source[i]) > source.bd_string_maximum ()) {
         throw ::CORBA::BAD_PARAM ();
       }
-      if (!(strm << source[i])) {
-        return false;
-      }
+      if (!(strm << source[i]))
+        {
+          return false;
+        }
     }
     return true;
   }

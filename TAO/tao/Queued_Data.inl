@@ -94,7 +94,7 @@ TAO_Queued_Data::next () const
 }
 
 ACE_INLINE void
-TAO_Queued_Data::next (TAO_Queued_Data* qd)
+TAO_Queued_Data::next (TAO_Queued_Data *qd)
 {
   this->next_ = qd;
 }
@@ -112,12 +112,12 @@ TAO_Queued_Data::msg_block (ACE_Message_Block *mb)
 }
 
 ACE_INLINE void
-TAO_Queued_Data::state (TAO_GIOP_Message_State const& state)
+TAO_Queued_Data::state (TAO_GIOP_Message_State const &state)
 {
   this->state_ = state;
 }
 
-ACE_INLINE TAO_GIOP_Message_State const&
+ACE_INLINE TAO_GIOP_Message_State const &
 TAO_Queued_Data::state () const
 {
   return this->state_;

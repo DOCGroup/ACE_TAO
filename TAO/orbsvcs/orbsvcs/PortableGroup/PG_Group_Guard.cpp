@@ -32,7 +32,7 @@ TAO_PG_Group_Guard::~TAO_PG_Group_Guard ()
           // used properly.
           this->group_manager_.destroy_object_group (this->oid_);
         }
-      catch (CORBA::Exception const&)
+      catch (CORBA::Exception const &)
         {
           // Ignore all exceptions.
         }

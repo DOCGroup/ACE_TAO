@@ -31,7 +31,7 @@ test_std_string_bounds ()
       output << ACE_OutputCDR::from_std_string (value, 4);
       ACE_ERROR_RETURN ((LM_ERROR, "Oversized std::string was accepted\n"), 1);
     }
-  catch (CORBA::BAD_PARAM const&)
+  catch (CORBA::BAD_PARAM const &)
     {
     }
 
@@ -44,7 +44,7 @@ test_std_string_bounds ()
       output << ACE_OutputCDR::from_std_wstring (wide, 4);
       ACE_ERROR_RETURN ((LM_ERROR, "Oversized std::wstring was accepted\n"), 1);
     }
-  catch (CORBA::BAD_PARAM const&)
+  catch (CORBA::BAD_PARAM const &)
     {
     }
 #endif
@@ -118,7 +118,7 @@ struct CDR_Test_Types
   CORBA::Octet o;
   CORBA::Short s;
   CORBA::Long l;
-  char const* str;
+  char const *str;
   CORBA::Double d;
   CORBA::Any any;
 
@@ -303,7 +303,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (test_sargument_initialization () != 0)
         return 1;
 
-      ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("dn:l:"));
+      ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("dn:l:"));
       int opt;
 
       while ((opt = get_opt ()) != EOF)
@@ -357,7 +357,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               }
 
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Basic_Types");
       return 1;

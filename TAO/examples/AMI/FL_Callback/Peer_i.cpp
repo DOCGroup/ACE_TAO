@@ -34,7 +34,7 @@ Peer_Handler_i::shutdown ()
 }
 
 Peer_i::Peer_i ()
-  :  reply_handler_ (this)
+  : reply_handler_ (this)
 {
 }
 
@@ -43,9 +43,7 @@ Peer_i::~Peer_i ()
 }
 
 void
-Peer_i::init (CORBA::ORB_ptr orb,
-              Progress_ptr progress,
-              ACE_Time_Value const &delay)
+Peer_i::init (CORBA::ORB_ptr orb, Progress_ptr progress, ACE_Time_Value const& delay)
 {
   this->orb_ = CORBA::ORB::_duplicate (orb);
   this->progress_ = Progress::_duplicate (progress);
@@ -73,8 +71,7 @@ Peer_i::request (CORBA::Long id)
 }
 
 void
-Peer_i::start (PeerSet const &the_peers,
-               CORBA::Long iterations)
+Peer_i::start (PeerSet const& the_peers, CORBA::Long iterations)
 {
   AMI_PeerHandler_var handler =
     this->reply_handler_._this ();
@@ -100,7 +97,7 @@ Peer_Task::Peer_Task (PeerSet const& the_peers,
                       Progress_ptr progress,
                       AMI_PeerHandler_ptr handler,
                       CORBA::Long id)
-  :  the_peers_ (the_peers),
+  : the_peers_ (the_peers),
      iterations_ (iterations),
      progress_ (Progress::_duplicate (progress)),
      handler_ (AMI_PeerHandler::_duplicate (handler)),
@@ -123,7 +120,7 @@ Peer_Task::svc ()
 
               this->progress_->sent_request (this->id_);
             }
-          catch (CORBA::Exception const&)
+          catch (CORBA::Exception const &)
             {
               // Ignore exceptions;
             }

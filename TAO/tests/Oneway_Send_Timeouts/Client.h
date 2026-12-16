@@ -10,14 +10,14 @@
 class Client
 {
  public:
-  Client (int argc, ACE_TCHAR* argv[]);
+  Client (int argc, ACE_TCHAR *argv[]);
   ~Client ();
 
   bool run ();
 
  private:
-  bool init (int argc, ACE_TCHAR* argv[]);
-  bool parse_args (int argc, ACE_TCHAR* argv[]);
+  bool init (int argc, ACE_TCHAR *argv[]);
+  bool parse_args (int argc, ACE_TCHAR *argv[]);
 
   enum Flushing_Strategy
   {

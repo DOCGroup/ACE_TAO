@@ -5,8 +5,8 @@
 
 Supplier::Supplier (RtecEventComm::EventSourceID id,
                     RtecEventChannelAdmin::ProxyPushConsumer_ptr const consumer_proxy)
-:id_ (id),
- consumer_proxy_ (consumer_proxy)
+  : id_ (id),
+    consumer_proxy_ (consumer_proxy)
 {
 }
 
@@ -19,7 +19,7 @@ Supplier::timeout_occurred ()
       event.length (1);
       event[0].header.type   = ACE_ES_EVENT_UNDEFINED;
       event[0].header.source = id_;
-      event[0].header.ttl    = 1;
+      event[0].header.ttl = 1;
     }
   else
     {
@@ -37,13 +37,13 @@ Supplier::disconnect_push_supplier ()
 {
 }
 
-Timeout_Consumer::Timeout_Consumer (Supplier* supplier)
-  :supplier_impl_ (supplier)
+Timeout_Consumer::Timeout_Consumer (Supplier *supplier)
+  : supplier_impl_ (supplier)
 {
 }
 
 void
-Timeout_Consumer::push (RtecEventComm::EventSet const& events)
+Timeout_Consumer::push (RtecEventComm::EventSet const &events)
 {
   if (events.length () == 0)
     {

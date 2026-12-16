@@ -9,21 +9,19 @@ class StructuredEventConsumer_i :
 public:
     StructuredEventConsumer_i (CORBA::ORB_ptr orb);
 
-    StructuredEventConsumer_i (StructuredEventConsumer_i const &) = delete;
-    StructuredEventConsumer_i (StructuredEventConsumer_i &&) = delete;
-    StructuredEventConsumer_i &operator= (StructuredEventConsumer_i const &) = delete;
-    StructuredEventConsumer_i &operator= (StructuredEventConsumer_i &&) = delete;
+  StructuredEventConsumer_i (StructuredEventConsumer_i const &) = delete;
+  StructuredEventConsumer_i (StructuredEventConsumer_i &&) = delete;
+  StructuredEventConsumer_i &operator= (StructuredEventConsumer_i const &) = delete;
+  StructuredEventConsumer_i &operator= (StructuredEventConsumer_i &&) = delete;
 
-    void push_structured_event (
-      CosNotification::StructuredEvent const & notification) override;
+  void push_structured_event (CosNotification::StructuredEvent const &notification) override;
 
-    void offer_change (CosNotification::EventTypeSeq const & added,
-                       CosNotification::EventTypeSeq const & removed) override;
+  void offer_change (CosNotification::EventTypeSeq const &added, CosNotification::EventTypeSeq const &removed) override;
 
-    void disconnect_structured_push_consumer () override;
+  void disconnect_structured_push_consumer () override;
 
 private:
-    CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_;
 };
 
 #endif

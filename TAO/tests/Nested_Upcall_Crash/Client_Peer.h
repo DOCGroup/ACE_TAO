@@ -13,11 +13,9 @@ class Client_Peer
 public:
   Client_Peer (CORBA::ORB_ptr orb);
 
-  void callme(Test::Peer_ptr callback,
-              CORBA::ULong max_depth,
-              Test::Payload const &) override;
-  void crash() override;
-  void noop() override;
+  void callme (Test::Peer_ptr callback, CORBA::ULong max_depth, Test::Payload const &) override;
+  void crash () override;
+  void noop () override;
 
 private:
   CORBA::ORB_var orb_;

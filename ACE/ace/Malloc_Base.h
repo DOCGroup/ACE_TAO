@@ -175,7 +175,7 @@ public:
   ACE_Allocator_Std_Adapter() = default;
 
   template <typename U>
-  ACE_Allocator_Std_Adapter(ACE_Allocator_Std_Adapter<U> const&) {}
+  ACE_Allocator_Std_Adapter(ACE_Allocator_Std_Adapter<U> const &) {}
 
   static T* allocate(std::size_t n)
   {
@@ -191,7 +191,7 @@ public:
     ACE_Allocator::instance()->free(ptr);
   }
 
-  static void construct(T* ptr, T const& value)
+  static void construct(T* ptr, T const & value)
   {
     new (static_cast<void*>(ptr)) T(value);
   }
@@ -208,13 +208,13 @@ public:
 };
 
 template <typename T, typename U>
-bool operator==(ACE_Allocator_Std_Adapter<T> const&, ACE_Allocator_Std_Adapter<U> const&)
+bool operator==(ACE_Allocator_Std_Adapter<T> const &, ACE_Allocator_Std_Adapter<U> const &)
 {
   return true;
 }
 
 template <typename T, typename U>
-bool operator!=(ACE_Allocator_Std_Adapter<T> const&, ACE_Allocator_Std_Adapter<U> const&)
+bool operator!=(ACE_Allocator_Std_Adapter<T> const &, ACE_Allocator_Std_Adapter<U> const &)
 {
   return false;
 }

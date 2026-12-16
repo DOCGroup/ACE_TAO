@@ -30,7 +30,7 @@ public:
   void test_char_method_excep (::Messaging::ExceptionHolder *holder) override;
 
   // = The skeleton methods for test long load
-  void test_long_method  (Test::Timestamp send_time) override;
+  void test_long_method (Test::Timestamp send_time) override;
   void test_long_method_excep (::Messaging::ExceptionHolder *holder) override;
 
   // = The skeleton methods for test short load

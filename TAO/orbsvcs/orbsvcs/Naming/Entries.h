@@ -40,12 +40,12 @@ public:
   TAO_IntId (CORBA::Object_ptr obj,
             CosNaming::BindingType type /* = CosNaming::nobject */);
 
-  TAO_IntId (TAO_IntId const & rhs);
+  TAO_IntId (TAO_IntId const &rhs);
 
   ~TAO_IntId ();
 
   /// Assignment operator (does copy memory).
-  void operator= (TAO_IntId const & rhs);
+  void operator= (TAO_IntId const &rhs);
 
   /// Object reference to be stored in a Transient Naming Context.
   CORBA::Object_ptr ref_;
@@ -74,7 +74,7 @@ public:
   TAO_ExtId (char const *id,
             char const *kind);
 
-  TAO_ExtId (TAO_ExtId const & rhs);
+  TAO_ExtId (TAO_ExtId const &rhs);
 
   ~TAO_ExtId ();
 
@@ -82,7 +82,7 @@ public:
   /// @{
 
   /// Assignment operator (does copy memory).
-  void operator= (TAO_ExtId const & rhs);
+  void operator= (TAO_ExtId const &rhs);
 
   /// Equality comparison operator (must match both id_ and kind_).
   bool operator== (TAO_ExtId const &rhs) const;

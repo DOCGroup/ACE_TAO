@@ -74,7 +74,7 @@ public:
   /**
    * Get the encoding of the file
    */
-  ACEXML_Char const* getEncoding () override;
+  ACEXML_Char const *getEncoding () override;
 
   /*
    * Get the systemId for the underlying CharStream

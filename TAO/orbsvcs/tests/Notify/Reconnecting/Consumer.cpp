@@ -64,9 +64,8 @@ StructuredPushConsumer_i::set_expectations (size_t expected, size_t fail, size_t
 
 void
 StructuredPushConsumer_i::offer_change (
-    CosNotification::EventTypeSeq const & added,
-    CosNotification::EventTypeSeq const & removed
-  )
+    CosNotification::EventTypeSeq const& added,
+    CosNotification::EventTypeSeq const& removed)
 {
   ACE_UNUSED_ARG (added);
   ACE_UNUSED_ARG (removed);
@@ -127,8 +126,7 @@ StructuredPushConsumer_i::check_serial_number (CORBA::ULong seq)
 }
 
 void
-StructuredPushConsumer_i::push_structured_event (
-        CosNotification::StructuredEvent const & notification)
+StructuredPushConsumer_i::push_structured_event (CosNotification::StructuredEvent const& notification)
 {
   this->received_ += 1;
   if (this->received_ == this->expect_ + 1)
@@ -154,7 +152,7 @@ StructuredPushConsumer_i::push_structured_event (
   {
     if (0 == std::strcmp (notification.filterable_data[0].name, "serial_number"))
     {
-      CORBA::Any const & data = notification.filterable_data[0].value;
+      CORBA::Any const& data = notification.filterable_data[0].value;
 
       CORBA::ULong seq = 0;
       if (data >>= seq)
@@ -181,7 +179,7 @@ StructuredPushConsumer_i::push_structured_event (
   else if (0 == std::strcmp (notification.header.fixed_header.event_type.type_name, "%ANY") &&
            0 == std::strcmp (notification.header.fixed_header.event_type.domain_name, ""))
   {
-    CORBA::Any const * any;
+    CORBA::Any const* any;
     if (notification.remainder_of_body >>= any)
     {
       // this is a wrapped "Any"
@@ -217,8 +215,7 @@ StructuredPushConsumer_i::push_structured_event (
 }
 
 void
-StructuredPushConsumer_i::disconnect_structured_push_consumer (
-  )
+StructuredPushConsumer_i::disconnect_structured_push_consumer ()
 {
   ACE_DEBUG ((LM_DEBUG,
     ACE_TEXT ("(%P,%t) StructuredPushConsumer received disconnect\n")
@@ -276,9 +273,8 @@ SequencePushConsumer_i::set_expectations (size_t expected, size_t fail,size_t se
 
 void
 SequencePushConsumer_i::offer_change (
-    CosNotification::EventTypeSeq const & added,
-    CosNotification::EventTypeSeq const & removed
-  )
+    CosNotification::EventTypeSeq const& added,
+    CosNotification::EventTypeSeq const& removed)
 {
   ACE_UNUSED_ARG (added);
   ACE_UNUSED_ARG (removed);
@@ -339,9 +335,7 @@ SequencePushConsumer_i::check_serial_number (CORBA::ULong seq)
 }
 
 void
-SequencePushConsumer_i::push_structured_events (
-      CosNotification::EventBatch const & notifications
-    )
+SequencePushConsumer_i::push_structured_events (CosNotification::EventBatch const& notifications)
 {
   CORBA::ULong batch_size = notifications.length();
   if (this->verbose_)
@@ -374,12 +368,12 @@ SequencePushConsumer_i::push_structured_events (
         ));
       throw CORBA::UNKNOWN();
     }
-    CosNotification::StructuredEvent const & notification = notifications[nevent];
+    CosNotification::StructuredEvent const& notification = notifications[nevent];
     if (notification.filterable_data.length () > 0)
     {
       if (0 == std::strcmp (notification.filterable_data[0].name, "serial_number"))
       {
-        CORBA::Any const & data = notification.filterable_data[0].value;
+        CORBA::Any const& data = notification.filterable_data[0].value;
 
         CORBA::ULong seq = 0;
         if (data >>= seq)
@@ -430,8 +424,7 @@ SequencePushConsumer_i::push_structured_events (
 }
 
 void
-SequencePushConsumer_i::disconnect_sequence_push_consumer (
-  )
+SequencePushConsumer_i::disconnect_sequence_push_consumer ()
 {
   ACE_DEBUG ((LM_DEBUG,
     ACE_TEXT ("(%P,%t) SequencePushConsumer received disconnect\n")
@@ -489,9 +482,8 @@ AnyPushConsumer_i::set_expectations (size_t expected, size_t fail, size_t serial
 
 void
 AnyPushConsumer_i::offer_change (
-    CosNotification::EventTypeSeq const & added,
-    CosNotification::EventTypeSeq const & removed
-  )
+    CosNotification::EventTypeSeq const& added,
+    CosNotification::EventTypeSeq const& removed)
 {
   ACE_UNUSED_ARG (added);
   ACE_UNUSED_ARG (removed);
@@ -552,9 +544,7 @@ AnyPushConsumer_i::check_serial_number (CORBA::ULong seq)
 }
 
 void
-AnyPushConsumer_i::push (
-        CORBA::Any const & data
-      )
+AnyPushConsumer_i::push (CORBA::Any const& data)
 {
   this->received_ += 1;
   if (this->received_ == this->expect_ + 1)
@@ -583,14 +573,14 @@ AnyPushConsumer_i::push (
   }
   else
   {
-    CosNotification::StructuredEvent const * notification;
+    CosNotification::StructuredEvent const* notification;
     if (data >>= notification)
     {
       if (notification->filterable_data.length () > 0)
       {
         if (0 == std::strcmp (notification->filterable_data[0].name, "serial_number"))
         {
-          CORBA::Any const & data = notification->filterable_data[0].value;
+          CORBA::Any const& data = notification->filterable_data[0].value;
 
           CORBA::ULong seq = 0;
           if (data >>= seq)
@@ -634,8 +624,7 @@ AnyPushConsumer_i::push (
 }
 
 void
-AnyPushConsumer_i::disconnect_push_consumer (
-  )
+AnyPushConsumer_i::disconnect_push_consumer ()
 {
   ACE_DEBUG ((LM_DEBUG,
     ACE_TEXT ("(%P,%t) AnyPushConsumer received disconnect\n")
@@ -926,7 +915,8 @@ int Consumer_Main::init (int argc, ACE_TCHAR *argv[])
           static_cast<int>(this->fail_)
           ));
       }
-      this->structured_push_consumer_.set_expectations (this->expect_, this->fail_, this->serial_number_, this->verbose_);
+      this->structured_push_consumer_.set_expectations (
+        this->expect_, this->fail_, this->serial_number_, this->verbose_);
       init_structured_proxy_supplier ();
       break;
     }

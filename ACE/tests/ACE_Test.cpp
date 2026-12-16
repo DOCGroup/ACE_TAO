@@ -37,7 +37,7 @@ ace_debug_test ()
 
   // Check if ACE::debug() is by default false when no ACE_DEBUG environment variable
   // is there
-  char const* debug = ACE_OS::getenv ("ACE_DEBUG");
+  char const * debug = ACE_OS::getenv ("ACE_DEBUG");
   if (debug == nullptr)
     {
       if (ACE::debug())

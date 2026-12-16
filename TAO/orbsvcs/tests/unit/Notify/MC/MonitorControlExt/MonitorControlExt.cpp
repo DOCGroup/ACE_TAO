@@ -17,7 +17,7 @@
 using namespace ACE_VERSIONED_NAMESPACE_NAME::ACE::Monitor_Control;
 
 void
-error (char const* msg)
+error (char const *msg)
 {
 #if defined (ACE_NLOGGING)
   ACE_UNUSED_ARG (msg);
@@ -95,7 +95,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
           error ("Expected a NotifyMonitoringExt::"
                  "NameAlreadyUsed exception");
         }
-      catch (NotifyMonitoringExt::NameAlreadyUsed const&)
+      catch (NotifyMonitoringExt::NameAlreadyUsed const &)
         {
           // This is expected.
         }
@@ -184,7 +184,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
           error ("Expected a SupplierAdmin "
                  "NotifyMonitoringExt::NameAlreadyUsed exception");
         }
-      catch (NotifyMonitoringExt::NameAlreadyUsed const&)
+      catch (NotifyMonitoringExt::NameAlreadyUsed const &)
         {
           // This is expected.
         };
@@ -220,7 +220,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
           error ("Expected a ProxyConsumer "
                  "NotifyMonitoringExt::NameAlreadyUsed exception");
         }
-      catch (NotifyMonitoringExt::NameAlreadyUsed const&)
+      catch (NotifyMonitoringExt::NameAlreadyUsed const &)
         {
           // This is expected.
         }
@@ -261,7 +261,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
               pid,
               "supplier");
         }
-      catch (NotifyMonitoringExt::NameAlreadyUsed const&)
+      catch (NotifyMonitoringExt::NameAlreadyUsed const &)
         {
           error ("Unexpected ProxyConsumer "
                  "NotifyMonitoringExt::NameAlreadyUsed exception");
@@ -282,7 +282,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
           error ("Expected a ConsumerAdmin "
                  "NotifyMonitoringExt::NameAlreadyUsed exception");
         }
-      catch (NotifyMonitoringExt::NameAlreadyUsed const&)
+      catch (NotifyMonitoringExt::NameAlreadyUsed const &)
         {
           // This is expected.
         };
@@ -319,7 +319,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
           error ("Expected a ProxySupplier "
                  "NotifyMonitoringExt::NameAlreadyUsed exception");
         }
-      catch (NotifyMonitoringExt::NameAlreadyUsed const&)
+      catch (NotifyMonitoringExt::NameAlreadyUsed const &)
         {
           // This is expected.
         }
@@ -360,7 +360,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
               pid,
               "consumer");
         }
-      catch (NotifyMonitoringExt::NameAlreadyUsed const&)
+      catch (NotifyMonitoringExt::NameAlreadyUsed const &)
         {
           error ("Unexpected ProxySupplier "
                  "NotifyMonitoringExt::NameAlreadyUsed exception");
@@ -369,7 +369,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       TAO_MonitorManager::shutdown ();
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("MonitorControlExt: ");
     }

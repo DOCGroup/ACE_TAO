@@ -26,7 +26,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       for (i = 1; i < argc; ++i)
         {
-          if (ACE_OS::strcmp (argv[i], ACE_TEXT("-l")) == 0)
+          if (ACE_OS::strcmp (argv [i], ACE_TEXT ("-l")) == 0)
             {
               // List initial services
               CORBA::ORB::ObjectIdList_var list =
@@ -86,11 +86,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
         }
     }
-  catch (CORBA::ORB::InvalidName const& )
+  catch (CORBA::ORB::InvalidName const &)
     {
       ACE_DEBUG ((LM_DEBUG, "Cannot resolve <%s>\n", argv[i]));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception:");
     }

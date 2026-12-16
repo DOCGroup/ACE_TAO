@@ -724,8 +724,7 @@ TAO_TypeCodeFactory_i::create_value_tc (
     char const *name,
     CORBA::ValueModifier type_modifier,
     CORBA::TypeCode_ptr concrete_base,
-    CORBA::ValueMemberSeq const &members
-  )
+    CORBA::ValueMemberSeq const &members)
 {
   return this->value_event_tc_common (id,
                                       name,
@@ -736,11 +735,7 @@ TAO_TypeCodeFactory_i::create_value_tc (
 }
 
 CORBA::TypeCode_ptr
-TAO_TypeCodeFactory_i::create_value_box_tc (
-    char const *id,
-    char const *name,
-    CORBA::TypeCode_ptr boxed_type
-  )
+TAO_TypeCodeFactory_i::create_value_box_tc (char const *id, char const *name, CORBA::TypeCode_ptr boxed_type)
 {
   return this->alias_value_box_tc_common (id,
                                           name,
@@ -749,10 +744,7 @@ TAO_TypeCodeFactory_i::create_value_box_tc (
 }
 
 CORBA::TypeCode_ptr
-TAO_TypeCodeFactory_i::create_native_tc (
-    char const *id,
-    char const *name
-  )
+TAO_TypeCodeFactory_i::create_native_tc (char const *id, char const *name)
 {
   return this->create_tc_common (id,
                                  name,
@@ -777,10 +769,7 @@ TAO_TypeCodeFactory_i::create_recursive_tc (char const *id)
 }
 
 CORBA::TypeCode_ptr
-TAO_TypeCodeFactory_i::create_abstract_interface_tc (
-    char const *id,
-    char const *name
-  )
+TAO_TypeCodeFactory_i::create_abstract_interface_tc (char const *id, char const *name)
 {
   return this->create_tc_common (id,
                                  name,
@@ -1272,8 +1261,7 @@ TAO_TypeCodeFactory_i::alias_value_box_tc_common (
     char const *id,
     char const *name,
     CORBA::TypeCode_ptr underlying_type,
-    CORBA::TCKind kind
-  )
+    CORBA::TCKind kind)
 {
   CORBA::TypeCode_ptr tc = CORBA::TypeCode_ptr ();
 

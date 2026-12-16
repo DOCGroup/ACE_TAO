@@ -5,7 +5,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 bool
-operator== (CosNaming::Name const & lhs, CosNaming::Name const & rhs)
+operator== (CosNaming::Name const &lhs, CosNaming::Name const &rhs)
 {
   CORBA::ULong const lhs_len = lhs.length ();
   CORBA::ULong const rhs_len = rhs.length ();
@@ -22,7 +22,7 @@ operator== (CosNaming::Name const & lhs, CosNaming::Name const & rhs)
 }
 
 bool
-operator!= (CosNaming::Name const & lhs, CosNaming::Name const & rhs)
+operator!= (CosNaming::Name const &lhs, CosNaming::Name const &rhs)
 {
   return !(lhs == rhs);
 }

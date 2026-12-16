@@ -69,7 +69,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                           if (CORBA::is_nil (server_object.in ()))
                           {
                             ACE_ERROR_RETURN ((LM_ERROR,
-                                  "name is not resolved to a valid object\n"),
+                                               "name is not resolved to a valid object\n"),
                                               -1);
                           }
                       }

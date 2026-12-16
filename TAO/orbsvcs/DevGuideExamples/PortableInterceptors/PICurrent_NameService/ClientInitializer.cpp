@@ -26,7 +26,7 @@ ClientInitializer::post_init (PortableInterceptor::ORBInitInfo_ptr info)
     CosNaming::NamingContext::_narrow(naming_obj.in());
   if( CORBA::is_nil(root.in())) {
     std::cerr << "Nil Naming Context reference" << std::endl;
-    ACE_ASSERT(false);
+    ACE_ASSERT (false);
   }
 
   // Resolve the Messenger object
@@ -60,8 +60,8 @@ ClientInitializer::post_init (PortableInterceptor::ORBInitInfo_ptr info)
 
   // Create and register the request interceptors.
   PortableInterceptor::ClientRequestInterceptor_var ci =
-      new ClientInterceptor(messenger, current_.in(), slot_);
-  info->add_client_request_interceptor (ci.in());
+      new ClientInterceptor (messenger, current_.in (), slot_);
+  info->add_client_request_interceptor (ci.in ());
 }
 
 void
@@ -71,7 +71,7 @@ ClientInitializer::set_slot_data ()
   CORBA::Any flag;
   CORBA::Boolean x = false;
   flag <<= CORBA::Any::from_boolean(x);
-  current_->set_slot(slot_, flag);
+  current_->set_slot (slot_, flag);
 
   // Now that we're done with the PICurrent, we will release
   // our reference to it.

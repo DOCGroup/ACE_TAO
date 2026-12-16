@@ -43,17 +43,17 @@ public:
   ServantLocator (CORBA::ORB_ptr orb);
 
   PortableServer::Servant preinvoke (
-      PortableServer::ObjectId const & oid,
-      PortableServer::POA_ptr adapter,
-      char const * operation,
-      PortableServer::ServantLocator::Cookie & the_cookie) override;
+    PortableServer::ObjectId const &oid,
+    PortableServer::POA_ptr adapter,
+    char const *operation,
+    PortableServer::ServantLocator::Cookie &the_cookie) override;
 
   void postinvoke (
-      PortableServer::ObjectId const & oid,
-      PortableServer::POA_ptr adapter,
-      char const * operation,
-      PortableServer::ServantLocator::Cookie the_cookie,
-      PortableServer::Servant the_servant) override;
+    PortableServer::ObjectId const &oid,
+    PortableServer::POA_ptr adapter,
+    char const *operation,
+    PortableServer::ServantLocator::Cookie the_cookie,
+    PortableServer::Servant the_servant) override;
 
   bool error_status_;
 protected:

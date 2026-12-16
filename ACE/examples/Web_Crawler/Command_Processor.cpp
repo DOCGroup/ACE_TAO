@@ -42,7 +42,7 @@ URL_Command::execute ()
   if (check_string.find (".jpg") != ACE_CString::npos)
     return 0;
 
-  if (this->url_->accept (OPTIONS::instance ()->visitor ()) !=0)
+  if (this->url_->accept (OPTIONS::instance ()->visitor ()) != 0)
     {
       ACE_DEBUG ((LM_DEBUG,
                 "Coudnt accept url\n"));
@@ -96,7 +96,7 @@ Command_Processor::insert (Command *command)
     {
       if (ACE_OS::strcmp (OPTIONS::instance ()->order (), ACE_TEXT ("FIFO")) == 0)
         {
-          if (this->url_queue_.enqueue_tail (command) !=0)
+          if (this->url_queue_.enqueue_tail (command) != 0)
             ACE_ERROR_RETURN ((LM_ERROR,
                                ACE_TEXT ("%p\n"), ACE_TEXT ("enqueue_tail")),
                               - 1);

@@ -52,17 +52,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Destringify ior
       CORBA::Object_var obj = orb->string_to_object( ior );
-      if( CORBA::is_nil( obj.in() ) ) {
-        std::cerr << "Nil Messenger reference" << std::endl;
-        return 1;
-      }
+      if (CORBA::is_nil (obj.in ()))
+        {
+          std::cerr << "Nil Messenger reference" << std::endl;
+          return 1;
+        }
 
       // Narrow
       Messenger_var messenger = Messenger::_narrow( obj.in() );
-      if( CORBA::is_nil( messenger.in() ) ) {
-        std::cerr << "Argument is not a Messenger reference" << std::endl;
-        return 1;
-      }
+      if (CORBA::is_nil (messenger.in ()))
+        {
+          std::cerr << "Argument is not a Messenger reference" << std::endl;
+          return 1;
+        }
 
       // Obtain a reference to the CodecFactory.
       CORBA::Object_var obj2 =
@@ -101,7 +103,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       messenger->send_message( client_uid );
     }
 
-  catch(CORBA::Exception const& ex)
+  catch (CORBA::Exception const& ex)
     {
       std::cerr << "Exception in MessengerClient: " << ex << std::endl;
       return 1;

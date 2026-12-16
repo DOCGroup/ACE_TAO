@@ -155,9 +155,9 @@ public:
    *              the service will not be opened.
    * @retval  0   Service opening will proceeed.
    */
-  virtual int validate_connection (ACE_Asynch_Accept::Result const& result,
+  virtual int validate_connection (ACE_Asynch_Accept::Result const & result,
                                    ACE_INET_Addr const &remote,
-                                   ACE_INET_Addr const& local);
+                                   ACE_INET_Addr const & local);
 
   /**
    * Template method for deciding whether to reissue accept.

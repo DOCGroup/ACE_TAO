@@ -50,7 +50,7 @@ public:
       {
       }
 
-    int svc() override
+    int svc () override
       {
         char c;
         std::cin.get (c);

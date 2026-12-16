@@ -7,7 +7,7 @@
 //the README.
 // #define TEST_WITH_SSLIOP
 
-ACE_TCHAR const*
+ACE_TCHAR const *
 config_file_name ()
 {
   // ASCII (UTF-8) encoded Service Configurator file.
@@ -25,7 +25,7 @@ config_file_name ()
 /// Load dynamic services in a local repository, which initializes its own ORB.
 
 int
-testLoadingTwoOrbs (int , ACE_TCHAR *argv[])
+testLoadingTwoOrbs (int, ACE_TCHAR *argv[])
 {
   ACE_ARGV new_argv;
 

@@ -94,7 +94,7 @@ public:
   /// Plain Old Data representation of anomalies for runtime schedule output.
   struct POD_Scheduling_Anomaly
   {
-    char const* description;
+    char const *description;
     RtecScheduler::Anomaly_Severity severity;
   };
 
@@ -104,8 +104,7 @@ public:
 
   /// Setup the variables needed for a config run, using the
   /// NamingContext to locate a Scheduler.
-  static int use_config (CosNaming::NamingContext_ptr naming,
-                         char const* name);
+  static int use_config (CosNaming::NamingContext_ptr naming, char const *name);
 
   /// Disable config runs in the Factory and sets up the precomputed
   /// scheduling information.
@@ -134,10 +133,10 @@ public:
                             RtecScheduler::Dependency_Set const& dependencies,
                             RtecScheduler::Config_Info_Set const& configs,
                             RtecScheduler::Scheduling_Anomaly_Set const& anomalies,
-                            ACE_TCHAR const* file_name = nullptr,
-                            char const* rt_info_format = nullptr,
-                            char const* dependency_format = nullptr,
-                            char const* config_info_format = nullptr,
+                            ACE_TCHAR const *file_name = nullptr,
+                            char const *rt_info_format = nullptr,
+                            char const *dependency_format = nullptr,
+                            char const *config_info_format = nullptr,
                             int dump_disabled_infos = 0,
                             int dump_disabled_dependencies = 0);
 
@@ -150,13 +149,13 @@ public:
   /// This helper function prints out the intermediate scheduling entries
   static int log_scheduling_entries(TAO_Reconfig_Scheduler_Entry ** entry_ptr_array,
                                      long entry_ptr_array_size,
-                                     char const* file_name);
+                                     char const *file_name);
 
   /// This helper function prints out the arry used to create scheduling entries
   /// sorted in topological order then priority order
   static void log_scheduling_tuples(TAO_RT_Info_Tuple ** tuple_ptr_array,
                                     long tuple_ptr_array_size,
-                                    char const* file_name);
+                                    char const *file_name);
 
   static void log_tuple_subset(TUPLE_SET & tuple_subset,
                                FILE* file);

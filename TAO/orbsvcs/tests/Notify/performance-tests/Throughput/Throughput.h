@@ -96,7 +96,7 @@ public:
   int svc () override;
 
   /// Accumulate the throughput statistics into <throughput>
-  void accumulate_into (ACE_Throughput_Stats &throughput) const;
+  void accumulate_into (ACE_Throughput_Stats& throughput) const;
 
   /// Accumulate the throughput statistics into <throughput>
   void dump_stats (ACE_TCHAR const* msg,
@@ -123,7 +123,7 @@ public:
   Notify_Throughput ();
   ~Notify_Throughput () override;
 
-  int parse_args(int argc, ACE_TCHAR *argv[]) override;
+  int parse_args (int argc, ACE_TCHAR *argv[]) override;
 
   /// initialization.
   int init (int argc, ACE_TCHAR *argv []) override;

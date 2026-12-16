@@ -66,8 +66,7 @@ protected:
                                  , CosNotification::QoSProperties& qos) override;
 
   // = NotifyPublish method
-  void offer_change (CosNotification::EventTypeSeq const & added,
-        CosNotification::EventTypeSeq const & removed) override;
+  void offer_change (CosNotification::EventTypeSeq const &added, CosNotification::EventTypeSeq const &removed) override;
 };
 
 #include "Consumer_T.cpp"

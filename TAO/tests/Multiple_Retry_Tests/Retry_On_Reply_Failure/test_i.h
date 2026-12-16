@@ -21,7 +21,7 @@ public:
   Simple_Server_i (CORBA::ORB_ptr orb, int num_exceptions_to_throw);
 
   // = The Simple_Server methods.
-  CORBA::Boolean test_is_a (char const * type) override;
+  CORBA::Boolean test_is_a (char const *type) override;
 
   void shutdown () override;
 

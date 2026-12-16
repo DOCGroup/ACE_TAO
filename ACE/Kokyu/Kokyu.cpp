@@ -10,7 +10,7 @@
 
 namespace Kokyu
 {
-int Dispatcher::dispatch (Dispatch_Command const* cmd, QoSDescriptor const& qos)
+int Dispatcher::dispatch (Dispatch_Command const *cmd, QoSDescriptor const &qos)
 {
   return dispatcher_impl_->dispatch (cmd, qos);
 }
@@ -25,7 +25,7 @@ int Dispatcher::activate ()
   return dispatcher_impl_->activate ();
 }
 
-void Dispatcher::implementation (Dispatcher_Impl* impl)
+void Dispatcher::implementation (Dispatcher_Impl *impl)
 {
   std::unique_ptr<Dispatcher_Impl> tmp_impl (impl);
   dispatcher_impl_ = std::move(tmp_impl);
@@ -33,7 +33,7 @@ void Dispatcher::implementation (Dispatcher_Impl* impl)
 
 Dispatcher*
 Dispatcher_Factory::
-create_dispatcher(Dispatcher_Attributes const& attrs)
+create_dispatcher (Dispatcher_Attributes const &attrs)
 {
   Dispatcher* disp = 0;
   Dispatcher_Impl* tmp = 0;

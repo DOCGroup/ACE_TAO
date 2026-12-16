@@ -33,7 +33,7 @@ public:
   void work (PROXY *proxy) override;
 
 private:
-  PEER* peer_;
+  PEER *peer_;
 };
 
 /**
@@ -53,7 +53,7 @@ public:
   void work (PROXY *proxy) override;
 
 private:
-  PEER* peer_;
+  PEER *peer_;
 };
 
 /**
@@ -73,7 +73,7 @@ public:
   void work (PROXY *proxy) override;
 
 private:
-  PEER* peer_;
+  PEER *peer_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

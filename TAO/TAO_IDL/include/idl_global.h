@@ -337,13 +337,13 @@ public:
   /// @name AST root accessors
   /// @{
   AST_Root         *root () const;          // Root of AST
-  void             set_root (std::unique_ptr<AST_Root>);
+  void set_root (std::unique_ptr<AST_Root>);
   /// @}
 
   /// @name Generator accessors
   /// @{
   AST_Generator    *gen () const;           // Generator
-  void             set_gen (std::unique_ptr<AST_Generator>);
+  void set_gen (std::unique_ptr<AST_Generator>);
   /// @}
 
   /// @name PrimaryKeyBase accessors
@@ -355,7 +355,7 @@ public:
   /// @name Error reporter accessors
   /// @{
   UTL_Error        *err () const;           // Error reporter
-  void             set_err (std::unique_ptr<UTL_Error>);
+  void set_err (std::unique_ptr<UTL_Error>);
   /// @}
 
   /// @name Error count accessors
@@ -428,7 +428,7 @@ public:
   /// @name Indenter accessors
   /// @{
   UTL_Indenter     *indent () const;        // Get indenter
-  void             set_indent (std::unique_ptr<UTL_Indenter>);
+  void set_indent (std::unique_ptr<UTL_Indenter>);
   /// @}
 
   void store_include_file_name (std::string const& filename);

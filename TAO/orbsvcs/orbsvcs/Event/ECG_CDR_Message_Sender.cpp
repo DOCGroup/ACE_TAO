@@ -63,7 +63,7 @@ TAO_ECG_CDR_Message_Sender::send_message  (TAO_OutputCDR const &cdr,
   CORBA::ULong fragment_id = 0;
   CORBA::ULong fragment_offset = 0;
   CORBA::ULong fragment_size = 0;
-  for (ACE_Message_Block const* b = cdr.begin ();
+  for (ACE_Message_Block const *b = cdr.begin ();
        b != cdr.end ();
        b = b->cont ())
     {
@@ -264,8 +264,8 @@ TAO_ECG_CDR_Message_Sender::send_fragment (ACE_INET_Addr const &addr,
 }
 
 CORBA::ULong
-TAO_ECG_CDR_Message_Sender::compute_fragment_count (ACE_Message_Block const* begin,
-                                                    ACE_Message_Block const* end,
+TAO_ECG_CDR_Message_Sender::compute_fragment_count (ACE_Message_Block const *begin,
+                                                    ACE_Message_Block const *end,
                                                     int iov_size,
                                                     CORBA::ULong max_fragment_payload,
                                                     CORBA::ULong& total_length)
@@ -276,7 +276,7 @@ TAO_ECG_CDR_Message_Sender::compute_fragment_count (ACE_Message_Block const* beg
   CORBA::ULong fragment_size = 0;
   // Reserve the first iovec for the header...
   int iovcnt = 1;
-  for (ACE_Message_Block const* b = begin;
+  for (ACE_Message_Block const *b = begin;
        b != end;
        b = b->cont ())
     {

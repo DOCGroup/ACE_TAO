@@ -44,7 +44,7 @@ public:
     started_ = false;
   }
 
-  void wait_for_startup()
+  void wait_for_startup ()
   {
     while (! started_) {
       ACE_Time_Value tv(0, 100 * 1000); // 100ms
@@ -52,7 +52,7 @@ public:
     }
   }
 
-  void wait_for_completion()
+  void wait_for_completion ()
   {
     while (started_) {
       ACE_Time_Value tv(0, 100 * 1000); // 100ms
@@ -149,11 +149,11 @@ SendEvents (int id)
       event.filterable_data[0].value <<= (CORBA::Long)10;
     }
 
-    event.filterable_data[1].value <<= z;
+      event.filterable_data[1].value <<= z;
 
-    event.filterable_data[2].value <<= types[id % 3];
-    events[z] = event;
-  }
+      event.filterable_data[2].value <<= types[id % 3];
+      events[z] = event;
+    }
 
   try
   {
@@ -223,25 +223,25 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         create_supplieradmin (ec.in ());
       if (!CORBA::is_nil (admin.in ()))
       {
-        create_suppliers(admin.in (), client.root_poa ());
+        create_suppliers (admin.in (), client.root_poa ());
 
-        sig_impl->wait_for_startup();
+        sig_impl->wait_for_startup ();
 
         ACE_DEBUG((LM_DEBUG, " 1 supplier sending %d batches of %d events...\n", num_batches, PER_BATCH));
         for (int i = 0; i < num_batches; ++i)
         {
-          ACE_DEBUG((LM_DEBUG, "+"));
+          ACE_DEBUG ((LM_DEBUG, "+"));
           SendEvents (i);
         }
-        ACE_DEBUG((LM_DEBUG, "\nSupplier waiting for consumer completion...\n"));
+        ACE_DEBUG ((LM_DEBUG, "\nSupplier waiting for consumer completion...\n"));
 
-        sig_impl->wait_for_completion();
+        sig_impl->wait_for_completion ();
 
-        ACE_DEBUG((LM_DEBUG, "\nSupplier finished.\n"));
+        ACE_DEBUG ((LM_DEBUG, "\nSupplier finished.\n"));
 
         ACE_OS::unlink (ior_output_file);
 
-        ec->destroy();
+        ec->destroy ();
       }
     }
   }

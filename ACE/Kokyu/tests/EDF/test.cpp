@@ -18,13 +18,13 @@ public:
     :Kokyu::Dispatch_Command(1),id_(i)
   {
   }
-  int execute() override;
+  int execute () override;
 
 private:
   int id_;
 };
 
-int MyCommand::execute()
+int MyCommand::execute ()
 {
   ACE_hthread_t thr_handle;
   ACE_Thread::self (thr_handle);
@@ -34,7 +34,7 @@ int MyCommand::execute()
   {
     if (errno == ENOTSUP)
     {
-      ACE_DEBUG((LM_DEBUG,
+      ACE_DEBUG ((LM_DEBUG,
                  ACE_TEXT ("getprior not supported on this platform\n")
                ));
       return 0;
@@ -45,15 +45,15 @@ int MyCommand::execute()
                       -1);
   }
 
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%t|prio=%d) | command %d executed\n"),
-                prio, id_));
-    return 0;
+  ACE_DEBUG ((LM_DEBUG,
+              ACE_TEXT ("(%t|prio=%d) | command %d executed\n"),
+              prio, id_));
+  return 0;
 }
 
 int ACE_TMAIN (int argc, ACE_TCHAR** argv)
 {
-  Kokyu::ConfigInfoSet config_info(3);
+  Kokyu::ConfigInfoSet config_info (3);
 
   int sched_policy=ACE_SCHED_FIFO;
 
@@ -62,15 +62,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR** argv)
   if (parse_args (argc, argv) == -1)
     return 0;
 
-  if (ACE_OS::strcasecmp(sched_policy_str.c_str(), "fifo") == 0)
+  if (ACE_OS::strcasecmp (sched_policy_str.c_str (), "fifo") == 0)
     {
       sched_policy = ACE_SCHED_FIFO;
     }
-  else if (ACE_OS::strcasecmp(sched_policy_str.c_str(), "other") == 0)
+  else if (ACE_OS::strcasecmp (sched_policy_str.c_str (), "other") == 0)
     {
       sched_policy = ACE_SCHED_OTHER;
     }
-  else if (ACE_OS::strcasecmp(sched_policy_str.c_str(), "rr") == 0)
+  else if (ACE_OS::strcasecmp (sched_policy_str.c_str (), "rr") == 0)
     {
       sched_policy = ACE_SCHED_RR;
     }

@@ -98,7 +98,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (servant,
                       client_i(server_object.in ()),
                       1);
-      PortableServer::ServantBase_var client_transfer(servant);
+      PortableServer::ServantBase_var client_transfer (servant);
 
       servant->loop (event_loop_depth,
                      event_loop_iterations);
@@ -111,7 +111,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       root_poa->destroy (true, true);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;

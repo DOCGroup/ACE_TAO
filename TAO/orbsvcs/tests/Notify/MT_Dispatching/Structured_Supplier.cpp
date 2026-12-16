@@ -43,7 +43,7 @@ public:
     started_ = false;
   }
 
-  void wait_for_startup()
+  void wait_for_startup ()
   {
     while (! started_) {
       ACE_Time_Value tv(0, 100 * 1000); // 100ms
@@ -51,7 +51,7 @@ public:
     }
   }
 
-  void wait_for_completion()
+  void wait_for_completion ()
   {
     while (started_) {
       ACE_Time_Value tv(0, 100 * 1000); // 100ms
@@ -208,26 +208,26 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     CosNotifyChannelAdmin::SupplierAdmin_var admin =
       create_supplieradmin (ec.in ());
-    ACE_ASSERT(!CORBA::is_nil (admin.in ()));
+    ACE_ASSERT (!CORBA::is_nil (admin.in ()));
     create_suppliers (admin.in (), &client);
 
-    sig_impl->wait_for_startup();
+    sig_impl->wait_for_startup ();
 
     ACE_DEBUG((LM_DEBUG, "%i supplier(s) sending %d events...\n", supplier_count, event_count));
     for (int i = 0; i < event_count; ++i)
     {
-      ACE_DEBUG((LM_DEBUG, "+"));
+      ACE_DEBUG ((LM_DEBUG, "+"));
       SendEvent (i);
     }
     ACE_DEBUG((LM_DEBUG, "\nEach Supplier sent %d events.\n", event_count));
 
-    sig_impl->wait_for_completion();
+    sig_impl->wait_for_completion ();
 
     ACE_OS::unlink (ior_output_file);
 
     disconnect_suppliers();
 
-    ec->destroy();
+    ec->destroy ();
 
     return 0;
   }

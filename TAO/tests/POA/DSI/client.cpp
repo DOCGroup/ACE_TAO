@@ -18,7 +18,7 @@ static int shutdown_server = 0;
 static int
 parse_args (int argc, ACE_TCHAR **argv)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("xk:f:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("xk:f:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -128,10 +128,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Database::NVPairSequence employee_attributes (2);
       employee_attributes.length (2);
 
-      Database::NamedValue &first =
-        employee_attributes[0];
-      Database::NamedValue &second =
-        employee_attributes[1];
+      Database::NamedValue &first = employee_attributes[0];
+      Database::NamedValue &second = employee_attributes[1];
 
       char const *name = "irfan";
       CORBA::Long id = 555;
@@ -186,7 +184,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (str);
       return -1;

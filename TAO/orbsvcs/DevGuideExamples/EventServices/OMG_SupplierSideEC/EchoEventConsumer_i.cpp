@@ -16,7 +16,7 @@ EchoEventConsumer_i::EchoEventConsumer_i (
 
 // Override the push() operation.
 void
-EchoEventConsumer_i::push (CORBA::Any const & data)
+EchoEventConsumer_i::push (CORBA::Any const &data)
 {
   // Extract event data from the any.
   char const * eventData;

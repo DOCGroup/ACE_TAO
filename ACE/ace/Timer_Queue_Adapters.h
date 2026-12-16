@@ -131,7 +131,7 @@ public:
   /// responsibility. Optionally a pointer to a timer queue can be passed,
   /// when no pointer is passed, a TQ is dynamically created
   ACE_Thread_Timer_Queue_Adapter (ACE_Thread_Manager * = ACE_Thread_Manager::instance (),
-                                  TQ* timer_queue = nullptr);
+                                  TQ *timer_queue = nullptr);
 
   ~ACE_Thread_Timer_Queue_Adapter () override;
 
@@ -179,7 +179,7 @@ public:
                         void *stack[] = nullptr,
                         size_t stack_size[] = nullptr,
                         ACE_thread_t thread_ids[] = nullptr,
-                        char const* thr_name[] = nullptr) override;
+                        char const *thr_name[] = nullptr) override;
 
 # if defined (ACE_HAS_DEFERRED_TIMER_COMMANDS)
 

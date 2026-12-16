@@ -24,11 +24,11 @@ int connection::connect(char *hostname_opt_port, int tcp_nodelay, int sockbufsiz
 
   ACE_SOCK_Connector con;
 
-  if(con.connect(stream_, server_addr) == -1) {
-    ACE_OS::perror("ACE_SOCK_Connector::connect");
-    return 1;
-  }
-
+  if (con.connect (stream_, server_addr) == -1)
+    {
+      ACE_OS::perror ("ACE_SOCK_Connector::connect");
+      return 1;
+    }
 
   // tcp_nodelay processing.
 
@@ -42,7 +42,7 @@ int connection::connect(char *hostname_opt_port, int tcp_nodelay, int sockbufsiz
                                  (char *)& one,
                                  sizeof (one)))
     {
-      ACE_OS::perror("tcp_nodelay");
+      ACE_OS::perror ("tcp_nodelay");
       return 1;
     }
   }
@@ -53,33 +53,37 @@ int connection::connect(char *hostname_opt_port, int tcp_nodelay, int sockbufsiz
                             (char *) &sockbufsiz,
                             sizeof sockbufsiz) == -1)
     {
-      ACE_OS::perror("socket_queue_size");
+      ACE_OS::perror ("socket_queue_size");
       return 1;
     }
 
   return 0;
 }
 
-int connection::read(void *buffer, size_t maxlen, unsigned int timeout_seconds) {
+int connection::read (void *buffer, size_t maxlen, unsigned int timeout_seconds)
+{
   ACE_UNUSED_ARG (timeout_seconds);
-  return stream_.recv(buffer, maxlen);
+  return stream_.recv (buffer, maxlen);
 }
 
-int connection::write(void const *buffer, size_t maxlen, unsigned int timeout_seconds) {
+int connection::write (void const *buffer, size_t maxlen, unsigned int timeout_seconds)
+{
   ACE_UNUSED_ARG (timeout_seconds);
-  return stream_.send(buffer, maxlen);
+  return stream_.send (buffer, maxlen);
 }
 
-int connection::write_n(void const *buffer, size_t len, unsigned int timeout_seconds) {
+int connection::write_n (void const *buffer, size_t len, unsigned int timeout_seconds)
+{
   ACE_UNUSED_ARG (timeout_seconds);
-  if(stream_.send_n(buffer, len) == -1)
+  if (stream_.send_n (buffer, len) == -1)
     ACE_ERROR_RETURN((LM_ERROR, "Write failed for %s", buffer),1);
   return 0;
 }
 
-int connection::read_n(void *buffer, size_t maxlen, unsigned int timeout_seconds) {
+int connection::read_n (void *buffer, size_t maxlen, unsigned int timeout_seconds)
+{
   ACE_UNUSED_ARG (timeout_seconds);
-  if(stream_.recv_n(buffer, maxlen) == -1)
+  if (stream_.recv_n (buffer, maxlen) == -1)
     ACE_ERROR_RETURN((LM_ERROR, "Read failed.."),1);
   return 1;
 }
@@ -91,6 +95,7 @@ int connection::close() {
   return 0;
 }
 
-connection::~connection() {
-  this->close();
+connection::~connection ()
+{
+  this->close ();
 }

@@ -13,8 +13,8 @@
 #include "tao/PI_Server/PI_Server.h"
 
 class ServerRequest_Interceptor2
-: public virtual PortableInterceptor::ServerRequestInterceptor,
-  public virtual ::CORBA::LocalObject
+  : public virtual PortableInterceptor::ServerRequestInterceptor,
+    public virtual ::CORBA::LocalObject
 {
 public:
 /// Constructor.

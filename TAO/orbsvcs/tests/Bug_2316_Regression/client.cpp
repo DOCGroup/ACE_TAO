@@ -8,7 +8,7 @@ const ACE_TCHAR *uipmc_ior = ACE_TEXT("corbaloc:miop:1.0@1.0-domain-1/127.0.0.1:
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -32,7 +32,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int result = 0;
   try
@@ -59,11 +59,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       try
         {
-          server->method (obj.in());
+          server->method (obj.in ());
 
           ACE_DEBUG ((LM_DEBUG, "Test passed !!\n"));
         }
-      catch (CORBA::SystemException const& marshal)
+      catch (CORBA::SystemException const &marshal)
         {
           ACE_DEBUG ((LM_ERROR, "Test Failed - Regression. "
                       "Sending UIPMC object ref to server failed with:\n"));
@@ -73,10 +73,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       server->shutdown ();
     }
-  catch(CORBA::SystemException const& e)
+  catch (CORBA::SystemException const &e)
     {
-        e._tao_print_exception ("Unexpected exception - not a regression.\n");
-        result = 1;
+      e._tao_print_exception ("Unexpected exception - not a regression.\n");
+      result = 1;
     }
-    return result;
+  return result;
 }

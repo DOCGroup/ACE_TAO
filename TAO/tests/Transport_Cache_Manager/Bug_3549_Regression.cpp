@@ -21,7 +21,7 @@ using TCM = TAO::Transport_Cache_Manager_T<mock_transport, mock_tdi, mock_ps>;
 #include "mock_ps.h"
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int result = 0;
 
@@ -63,21 +63,21 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             }
         }
 
-     if (mytransport[0].purged_count () != 1)
-       {
-         ACE_ERROR ((LM_ERROR, "ERROR Incorrect purged count for transport 0: %d\n", mytransport[0].purged_count ()));
-         ++result;
-       }
+      if (mytransport[0].purged_count () != 1)
+        {
+          ACE_ERROR ((LM_ERROR, "ERROR Incorrect purged count for transport 0: %d\n", mytransport[0].purged_count ()));
+          ++result;
+        }
 
-     if (mytransport[1].purged_count () != 2)
-       {
-         ACE_ERROR ((LM_ERROR, "ERROR Incorrect purged count for transport 1: %d\n", mytransport[1].purged_count ()));
-         ++result;
-       }
+      if (mytransport[1].purged_count () != 2)
+        {
+          ACE_ERROR ((LM_ERROR, "ERROR Incorrect purged count for transport 1: %d\n", mytransport[1].purged_count ()));
+          ++result;
+        }
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // Ignore exceptions..
     }

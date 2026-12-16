@@ -14,8 +14,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 TAO_IOR_Manipulation_impl::TAO_IOR_Manipulation_impl () = default;
 
 CORBA::Object_ptr
-TAO_IOR_Manipulation_impl::merge_iors (
-    TAO_IOP::TAO_IOR_Manipulation::IORList const & iors)
+TAO_IOR_Manipulation_impl::merge_iors (TAO_IOP::TAO_IOR_Manipulation::IORList const &iors)
 {
   // we need to create a new CORBA::Object which has the union of the
   // two profile lists.  However, if any profiles are duplicates (i.e. in
@@ -178,7 +177,7 @@ TAO_IOR_Manipulation_impl::remove_profiles (
   // the Object.
   tmp_pfiles.reset (ior2->_stubobj ()->make_profiles ());
 
-  TAO_MProfile& mp = stub -> base_profiles();
+  TAO_MProfile &mp = stub->base_profiles ();
   if (mp.remove_profiles (tmp_pfiles.get ()) < 0)
     throw TAO_IOP::NotFound ();
 

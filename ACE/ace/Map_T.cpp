@@ -27,7 +27,7 @@ template <class T, class IMPLEMENTATION, class ENTRY> int
 ACE_Map_Impl_Iterator_Adapter<T, IMPLEMENTATION, ENTRY>::compare (ACE_Iterator_Impl<T> const &rhs) const
 {
   ACE_Map_Impl_Iterator_Adapter<T, IMPLEMENTATION, ENTRY> const &rhs_local
-    = dynamic_cast<ACE_Map_Impl_Iterator_Adapter< T, IMPLEMENTATION, ENTRY> const &> (rhs);
+    = dynamic_cast<ACE_Map_Impl_Iterator_Adapter<T, IMPLEMENTATION, ENTRY> const &> (rhs);
 
   return this->implementation_ == rhs_local.implementation_;
 }
@@ -69,7 +69,7 @@ template <class T, class IMPLEMENTATION, class ENTRY> int
 ACE_Map_Impl_Reverse_Iterator_Adapter<T, IMPLEMENTATION, ENTRY>::compare (ACE_Reverse_Iterator_Impl<T> const &rhs) const
 {
   ACE_Map_Impl_Reverse_Iterator_Adapter<T, IMPLEMENTATION, ENTRY> const &rhs_local
-    = dynamic_cast<ACE_Map_Impl_Reverse_Iterator_Adapter< T, IMPLEMENTATION, ENTRY> const &> (rhs);
+    = dynamic_cast<ACE_Map_Impl_Reverse_Iterator_Adapter<T, IMPLEMENTATION, ENTRY> const &> (rhs);
 
   return this->implementation_ == rhs_local.implementation_;
 }
@@ -295,7 +295,7 @@ template <class T, class VALUE> int
 ACE_Active_Map_Manager_Iterator_Adapter<T, VALUE>::compare (ACE_Iterator_Impl<T> const &rhs) const
 {
   ACE_Active_Map_Manager_Iterator_Adapter<T, VALUE> const &rhs_local
-    = dynamic_cast<ACE_Active_Map_Manager_Iterator_Adapter< T, VALUE> const &> (rhs);
+    = dynamic_cast<ACE_Active_Map_Manager_Iterator_Adapter<T, VALUE> const &> (rhs);
 
   return this->implementation_ == rhs_local.implementation_;
 }
@@ -322,7 +322,8 @@ ACE_Active_Map_Manager_Iterator_Adapter<T, VALUE>::minus_minus ()
 }
 
 template <class T, class VALUE>
-ACE_Active_Map_Manager_Reverse_Iterator_Adapter<T, VALUE>::~ACE_Active_Map_Manager_Reverse_Iterator_Adapter () = default;
+ACE_Active_Map_Manager_Reverse_Iterator_Adapter<T, VALUE>::
+~ACE_Active_Map_Manager_Reverse_Iterator_Adapter () = default;
 
 template <class T, class VALUE> ACE_Reverse_Iterator_Impl<T> *
 ACE_Active_Map_Manager_Reverse_Iterator_Adapter<T, VALUE>::clone () const
@@ -338,7 +339,7 @@ template <class T, class VALUE> int
 ACE_Active_Map_Manager_Reverse_Iterator_Adapter<T, VALUE>::compare (ACE_Reverse_Iterator_Impl<T> const &rhs) const
 {
   ACE_Active_Map_Manager_Reverse_Iterator_Adapter<T, VALUE> const &rhs_local
-    = dynamic_cast<ACE_Active_Map_Manager_Reverse_Iterator_Adapter< T, VALUE> const &> (rhs);
+    = dynamic_cast<ACE_Active_Map_Manager_Reverse_Iterator_Adapter<T, VALUE> const &> (rhs);
 
   return this->implementation_ == rhs_local.implementation_;
 }
@@ -713,7 +714,8 @@ ACE_Active_Map_Manager_Adapter<KEY, VALUE, KEY_ADAPTER>::rend_impl ()
 }
 
 template <class T, class KEY, class VALUE, class HASH_KEY, class COMPARE_KEYS>
-ACE_Hash_Map_Manager_Ex_Iterator_Adapter<T, KEY, VALUE, HASH_KEY, COMPARE_KEYS>::~ACE_Hash_Map_Manager_Ex_Iterator_Adapter () = default;
+ACE_Hash_Map_Manager_Ex_Iterator_Adapter<T, KEY, VALUE, HASH_KEY, COMPARE_KEYS>::
+~ACE_Hash_Map_Manager_Ex_Iterator_Adapter () = default;
 
 template <class T, class KEY, class VALUE, class HASH_KEY, class COMPARE_KEYS> ACE_Iterator_Impl<T> *
 ACE_Hash_Map_Manager_Ex_Iterator_Adapter<T, KEY, VALUE, HASH_KEY, COMPARE_KEYS>::clone () const
@@ -729,7 +731,7 @@ template <class T, class KEY, class VALUE, class HASH_KEY, class COMPARE_KEYS> i
 ACE_Hash_Map_Manager_Ex_Iterator_Adapter<T, KEY, VALUE, HASH_KEY, COMPARE_KEYS>::compare (ACE_Iterator_Impl<T> const &rhs) const
 {
   ACE_Hash_Map_Manager_Ex_Iterator_Adapter<T, KEY, VALUE, HASH_KEY, COMPARE_KEYS> const &rhs_local
-    = dynamic_cast<ACE_Hash_Map_Manager_Ex_Iterator_Adapter< T, KEY, VALUE, HASH_KEY, COMPARE_KEYS> const &> (rhs);
+    = dynamic_cast<ACE_Hash_Map_Manager_Ex_Iterator_Adapter<T, KEY, VALUE, HASH_KEY, COMPARE_KEYS> const &> (rhs);
 
   return this->implementation_ == rhs_local.implementation_;
 }
@@ -756,7 +758,8 @@ ACE_Hash_Map_Manager_Ex_Iterator_Adapter<T, KEY, VALUE, HASH_KEY, COMPARE_KEYS>:
 }
 
 template <class T, class KEY, class VALUE, class HASH_KEY, class COMPARE_KEYS>
-ACE_Hash_Map_Manager_Ex_Reverse_Iterator_Adapter<T, KEY, VALUE, HASH_KEY, COMPARE_KEYS>::~ACE_Hash_Map_Manager_Ex_Reverse_Iterator_Adapter () = default;
+ACE_Hash_Map_Manager_Ex_Reverse_Iterator_Adapter<T, KEY, VALUE, HASH_KEY, COMPARE_KEYS>::
+~ACE_Hash_Map_Manager_Ex_Reverse_Iterator_Adapter () = default;
 
 template <class T, class KEY, class VALUE, class HASH_KEY, class COMPARE_KEYS> ACE_Reverse_Iterator_Impl<T> *
 ACE_Hash_Map_Manager_Ex_Reverse_Iterator_Adapter<T, KEY, VALUE, HASH_KEY, COMPARE_KEYS>::clone () const
@@ -799,7 +802,8 @@ ACE_Hash_Map_Manager_Ex_Reverse_Iterator_Adapter<T, KEY, VALUE, HASH_KEY, COMPAR
 }
 
 template <class KEY, class VALUE, class HASH_KEY, class COMPARE_KEYS, class KEY_GENERATOR>
-ACE_Hash_Map_Manager_Ex_Adapter<KEY, VALUE, HASH_KEY, COMPARE_KEYS, KEY_GENERATOR>::~ACE_Hash_Map_Manager_Ex_Adapter () = default;
+ACE_Hash_Map_Manager_Ex_Adapter<KEY, VALUE, HASH_KEY, COMPARE_KEYS, KEY_GENERATOR>::
+~ACE_Hash_Map_Manager_Ex_Adapter () = default;
 
 template <class KEY, class VALUE, class HASH_KEY, class COMPARE_KEYS, class KEY_GENERATOR> int
 ACE_Hash_Map_Manager_Ex_Adapter<KEY, VALUE, HASH_KEY, COMPARE_KEYS, KEY_GENERATOR>::open (size_t length,
@@ -1014,7 +1018,7 @@ template <class T, class KEY, class VALUE> int
 ACE_Map_Manager_Iterator_Adapter<T, KEY, VALUE>::compare (ACE_Iterator_Impl<T> const &rhs) const
 {
   ACE_Map_Manager_Iterator_Adapter<T, KEY, VALUE> const &rhs_local
-    = dynamic_cast<ACE_Map_Manager_Iterator_Adapter< T, KEY, VALUE> const &> (rhs);
+    = dynamic_cast<ACE_Map_Manager_Iterator_Adapter<T, KEY, VALUE> const &> (rhs);
 
   return this->implementation_ == rhs_local.implementation_;
 }
@@ -1057,7 +1061,7 @@ template <class T, class KEY, class VALUE> int
 ACE_Map_Manager_Reverse_Iterator_Adapter<T, KEY, VALUE>::compare (ACE_Reverse_Iterator_Impl<T> const &rhs) const
 {
   ACE_Map_Manager_Reverse_Iterator_Adapter<T, KEY, VALUE> const &rhs_local
-    = dynamic_cast<ACE_Map_Manager_Reverse_Iterator_Adapter< T, KEY, VALUE> const &> (rhs);
+    = dynamic_cast<ACE_Map_Manager_Reverse_Iterator_Adapter<T, KEY, VALUE> const &> (rhs);
 
   return this->implementation_ == rhs_local.implementation_;
 }

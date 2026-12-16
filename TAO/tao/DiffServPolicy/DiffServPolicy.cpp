@@ -14,7 +14,7 @@ TAO_DiffServPolicy_Initializer::static_init ()
     "DS_Network_Priority_Protocols_Hooks");
   ACE_Service_Config::process_directive (
     ace_svc_desc_TAO_DS_Network_Priority_Protocols_Hooks);
-  ACE_Service_Config::process_directive  (
+  ACE_Service_Config::process_directive (
     ace_svc_desc_TAO_DiffServPolicy_Initializer);
   return 0;
 }
@@ -41,7 +41,7 @@ TAO_DiffServPolicy_Initializer::init (int, ACE_TCHAR* [])
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
     }
-  catch (::CORBA::Exception const& ex)
+  catch (::CORBA::Exception const &ex)
     {
       if (TAO_debug_level > 0)
         {

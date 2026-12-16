@@ -85,8 +85,8 @@ class FilterClient
   void wait_consumer_complete ();
 
   void verify_filter (CosNotifyFilter::FilterAdmin_var& admin,
-                      char const* constraint_expr,
-                      char const* mod_constraint_expr);
+                      char const *constraint_expr,
+                      char const *mod_constraint_expr);
 
   /// @name Data members
   /// @{
@@ -207,7 +207,7 @@ protected:
 class Filter_StructuredPushSupplier : public POA_CosNotifyComm::StructuredPushSupplier
 {
 public:
-  Filter_StructuredPushSupplier (char const* my_name);
+  Filter_StructuredPushSupplier (char const *my_name);
 
   /// Connect the Supplier to the EventChannel.
   /// Creates a new proxy supplier and connects to it.
@@ -217,7 +217,7 @@ public:
   void disconnect ();
 
   /// Send one event.
-  virtual void send_event (CosNotification::StructuredEvent const& event);
+  virtual void send_event (CosNotification::StructuredEvent const & event);
 
 protected:
   /// @name Data members

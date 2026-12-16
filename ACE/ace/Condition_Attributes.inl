@@ -13,7 +13,7 @@ ACE_Condition_Attributes::~ACE_Condition_Attributes ()
 }
 
 ACE_INLINE
-ACE_condattr_t const&
+ACE_condattr_t const &
 ACE_Condition_Attributes::attributes () const
 {
   return this->attributes_;

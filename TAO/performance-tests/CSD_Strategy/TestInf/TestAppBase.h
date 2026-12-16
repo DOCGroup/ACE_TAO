@@ -9,10 +9,10 @@
 class CSD_PT_TestInf_Export TestAppBase
 {
   public:
-    virtual ~TestAppBase();
+    virtual ~TestAppBase ();
 
     // Returns 0 for success, and -1 for failure.
-    int run(int argc, ACE_TCHAR* argv[]);
+    int run (int argc, ACE_TCHAR *argv[]);
 
     const char* name() const;
 

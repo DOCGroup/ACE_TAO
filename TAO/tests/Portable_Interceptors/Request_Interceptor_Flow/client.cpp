@@ -15,7 +15,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                        "Wrong number of arguments.\n"),
                       -1);
 
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -61,15 +61,15 @@ client_test (Test_ptr server)
               "operation.\n"));
             }
         }
-      catch (Test::X const&)
+      catch (Test::X const &)
         {
           // Expected exception.  Ignore it.
         }
-      catch (CORBA::NO_PERMISSION const&)
+      catch (CORBA::NO_PERMISSION const &)
         {
           // Expected exception.  Ignore it.
         }
-      catch (Test::UnknownScenario const& ex)
+      catch (Test::UnknownScenario const &ex)
         {
           ACE_ERROR ((LM_ERROR,
                       "\nERROR: Unknown scenario <%d> condition "
@@ -78,7 +78,7 @@ client_test (Test_ptr server)
                       ex.scenario));
           throw;
         }
-      catch (CORBA::Exception const&)
+      catch (CORBA::Exception const &)
         {
           ACE_ERROR ((LM_ERROR,
                       "\nERROR: Exception thrown from client_test() "
@@ -114,15 +114,15 @@ server_test (Test_ptr server)
                           "operation.\n"));
             }
         }
-      catch (Test::X const&)
+      catch (Test::X const &)
         {
           // Expected exception.  Ignore it.
         }
-      catch (CORBA::NO_PERMISSION const&)
+      catch (CORBA::NO_PERMISSION const &)
         {
           // Expected exception.  Ignore it.
         }
-      catch (Test::UnknownScenario const& ex)
+      catch (Test::UnknownScenario const &ex)
         {
           ACE_ERROR ((LM_ERROR,
                       "\nERROR: Unknown scenario <%d> condition "
@@ -131,7 +131,7 @@ server_test (Test_ptr server)
                       ex.scenario));
           throw;
         }
-      catch (CORBA::Exception const&)
+      catch (CORBA::Exception const &)
         {
           ACE_ERROR ((LM_ERROR,
                       "\nERROR: Exception thrown from server_test() "
@@ -142,7 +142,7 @@ server_test (Test_ptr server)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -186,7 +186,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return -1;

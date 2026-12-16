@@ -75,7 +75,7 @@ Echo_Client_Request_Interceptor::send_request (
     {
       ri->get_request_service_context (::service_id);
     }
-  catch (CORBA::BAD_PARAM const&)
+  catch (CORBA::BAD_PARAM const &)
     {
       // This is supposed to happen
       exception_count++;
@@ -207,9 +207,9 @@ Echo_Client_Request_Interceptor::receive_reply (
 
   if (ACE_OS::strcmp (buf, reply_msg) != 0)
     {
-        ACE_ERROR ((LM_ERROR,
-                    "ERROR: Expected reply service context to be: %C\n",
-                    reply_msg));
+      ACE_ERROR ((LM_ERROR,
+                  "ERROR: Expected reply service context to be: %C\n",
+                  reply_msg));
     }
 
   // Check that no one has messed with the request service context.

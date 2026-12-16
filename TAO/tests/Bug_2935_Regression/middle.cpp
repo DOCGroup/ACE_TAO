@@ -113,9 +113,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (CORBA::is_nil (target.in ()))
         {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "IOR does not refer to a ThreeTier implementation"),
-                              -1);
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "IOR does not refer to a ThreeTier implementation"),
+                            -1);
         }
 
       // We should have a good connection now

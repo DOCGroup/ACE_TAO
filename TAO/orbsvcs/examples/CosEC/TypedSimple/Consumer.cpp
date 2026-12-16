@@ -9,7 +9,7 @@ const ACE_TCHAR *ior_output_file = ACE_TEXT("Consumer.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -33,7 +33,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -54,21 +54,21 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Obtain the event channel using the Naming Service.
       CORBA::Object_var nam_obj =
-        orb->resolve_initial_references ("NameService" );
+        orb->resolve_initial_references ("NameService");
 
       CosNaming::NamingContext_var root_context =
-        CosNaming::NamingContext::_narrow(nam_obj.in ());
+        CosNaming::NamingContext::_narrow (nam_obj.in ());
 
       CosNaming::Name channel_name (1);
       channel_name.length (1);
       channel_name[0].id = CORBA::string_dup ("CountryEventChannel");
 
       CORBA::Object_var ec_obj =
-        root_context->resolve(channel_name);
+        root_context->resolve (channel_name);
 
       // Downcast the object reference to a TypedEventChannel reference
       CosTypedEventChannelAdmin::TypedEventChannel_var typed_event_channel =
-        CosTypedEventChannelAdmin::TypedEventChannel::_narrow(ec_obj.in ());
+        CosTypedEventChannelAdmin::TypedEventChannel::_narrow (ec_obj.in ());
 
       // Initialise the Country Impl
       Country_i country (orb.in ());
@@ -81,7 +81,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CosEventChannelAdmin::ProxyPushSupplier_var proxy_push_supplier =
         typed_consumer_admin->obtain_typed_push_supplier (_tc_Country->id());
 
-      proxy_push_supplier->connect_push_consumer (typed_consumer.in () );
+      proxy_push_supplier->connect_push_consumer (typed_consumer.in ());
 
       CORBA::String_var str =
          orb->object_to_string (typed_consumer.in ());
@@ -109,7 +109,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Destroy the ORB
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("main");
       return 1;

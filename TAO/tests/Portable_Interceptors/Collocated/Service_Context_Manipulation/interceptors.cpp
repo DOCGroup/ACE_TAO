@@ -160,7 +160,7 @@ Echo_Client_Request_Interceptor::receive_reply (
                       buf2));
         }
     }
-  catch (CORBA::BAD_PARAM const&)
+  catch (CORBA::BAD_PARAM const &)
     {
       ACE_ERROR ((LM_ERROR,
                   "ERROR: Service Context Error\n"));
@@ -237,7 +237,7 @@ Echo_Client_Request_Interceptor::receive_exception (
                       buf2));
         }
     }
-  catch (CORBA::BAD_PARAM const&)
+  catch (CORBA::BAD_PARAM const &)
     {
       ACE_ERROR ((LM_ERROR,
                   "ERROR: Service Context Error\n"));

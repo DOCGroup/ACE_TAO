@@ -142,13 +142,13 @@ Supplier::send_market_status (char const *stock_name, long value)
       this->notifier_->market_status (stock_name,
                                       value);
     }
-  catch (CORBA::SystemException const& sysex)
+  catch (CORBA::SystemException const &sysex)
     {
       sysex._tao_print_exception (
         "System Exception : Supplier::send_market_status");
       return -1;
     }
-  catch (CORBA::UserException const& userex)
+  catch (CORBA::UserException const &userex)
     {
       userex._tao_print_exception (
         "User Exception : Supplier::send_market_status");
@@ -207,13 +207,13 @@ Supplier::via_naming_service ()
       this->notifier_ =
         Notifier::_narrow (notifier_obj.in ());
     }
-  catch (CORBA::SystemException const& sysex)
+  catch (CORBA::SystemException const &sysex)
     {
       sysex._tao_print_exception (
         "System Exception : Supplier::via_naming_service\n");
       return -1;
     }
-  catch (CORBA::UserException const& userex)
+  catch (CORBA::UserException const &userex)
     {
       userex._tao_print_exception (
         "User Exception : Supplier::via_naming_service\n");
@@ -266,12 +266,12 @@ Supplier::init (int argc, ACE_TCHAR **argv)
       // done using the <_narrow> method.
       this->notifier_ = Notifier::_narrow (notifier_object.in ());
     }
-  catch (CORBA::SystemException const& sysex)
+  catch (CORBA::SystemException const &sysex)
     {
       sysex._tao_print_exception ("System Exception : Supplier::init");
       return -1;
     }
-  catch (CORBA::UserException const& userex)
+  catch (CORBA::UserException const &userex)
     {
       userex._tao_print_exception ("User Exception : Supplier::init");
       return -1;
@@ -280,7 +280,7 @@ Supplier::init (int argc, ACE_TCHAR **argv)
   return 0;
 }
 
-ACE_Reactor*
+ACE_Reactor *
 Supplier::reactor_used () const
 {
   return ACE_Reactor::instance ();

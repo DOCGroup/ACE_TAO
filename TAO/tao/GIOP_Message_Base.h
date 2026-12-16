@@ -117,8 +117,7 @@ public:
   size_t header_length () const;
 
   /// The header length of a fragment
-  size_t fragment_header_length (
-    TAO_GIOP_Message_Version const& giop_version) const;
+  size_t fragment_header_length (TAO_GIOP_Message_Version const & giop_version) const;
 
   TAO_OutputCDR &out_stream ();
 
@@ -190,9 +189,7 @@ private:
   /// Writes the GIOP header in to @a msg
   /// @note If the GIOP header happens to change in the future, we can
   /// push this method in to the generator_parser classes.
-  int write_protocol_header (GIOP::MsgType t,
-                             TAO_GIOP_Message_Version const& version,
-                             TAO_OutputCDR &msg);
+  int write_protocol_header (GIOP::MsgType t, TAO_GIOP_Message_Version const & version, TAO_OutputCDR &msg);
 
   /// Make a GIOP_LOCATEREPLY and hand that over to the transport so
   /// that it can be sent over the connection.

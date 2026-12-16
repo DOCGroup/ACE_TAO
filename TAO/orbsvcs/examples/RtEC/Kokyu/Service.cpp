@@ -28,7 +28,7 @@ namespace
 inline RtecScheduler::Period_t time_val_to_period (ACE_Time_Value const &tv)
 {
   //100s of nanoseconds
-  return static_cast<RtecScheduler::Period_t> (tv.sec () * 1000000 + tv.usec ())*10;
+  return static_cast<RtecScheduler::Period_t> (tv.sec () * 1000000 + tv.usec ()) * 10;
 }
 
 int parse_args (int argc, ACE_TCHAR *argv[]);
@@ -38,7 +38,7 @@ using RECONFIG_RMS_SCHED_TYPE = TAO_Reconfig_Scheduler<TAO_RMS_FAIR_Reconfig_Sch
 using RECONFIG_MUF_SCHED_TYPE = TAO_Reconfig_Scheduler<TAO_MUF_FAIR_Reconfig_Sched_Strategy, TAO_SYNCH_MUTEX>;
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   ACE_UNUSED_ARG (config_run);
 
@@ -70,14 +70,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Create an scheduling service
       POA_RtecScheduler::Scheduler* sched_impl {};
 
-      if (ACE_OS::strcasecmp(sched_type.c_str(), "rms") == 0)
+      if (ACE_OS::strcasecmp (sched_type.c_str (), "rms") == 0)
         {
           ACE_DEBUG ((LM_DEBUG, "Creating RMS scheduler\n"));
           ACE_NEW_RETURN (sched_impl,
                           RECONFIG_RMS_SCHED_TYPE,
                           1);
         }
-      else if (ACE_OS::strcasecmp(sched_type.c_str(), "muf") == 0)
+      else if (ACE_OS::strcasecmp (sched_type.c_str (), "muf") == 0)
         {
           ACE_DEBUG ((LM_DEBUG, "Creating MUF scheduler\n"));
           ACE_NEW_RETURN (sched_impl,
@@ -410,7 +410,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // just a simple demo so we are going to be lazy.
 
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Service");
       return 1;
@@ -427,7 +427,7 @@ int parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 's':
-        sched_type = ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg ());
+        sched_type = ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ());
         break;
 
       case '?':
