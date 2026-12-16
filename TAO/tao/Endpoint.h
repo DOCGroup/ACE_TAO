@@ -40,7 +40,6 @@ class TAO_Export TAO_Endpoint
 {
 public:
   TAO_Endpoint () = delete;
-  /// Endpoints should not be copied.
   TAO_Endpoint (TAO_Endpoint const &) = delete;
   TAO_Endpoint &operator= (TAO_Endpoint const &) = delete;
   TAO_Endpoint (TAO_Endpoint &&) = delete;

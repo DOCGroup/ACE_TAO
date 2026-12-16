@@ -71,8 +71,6 @@ namespace TAO
     int analyze_fault_event (
       CosNotification::StructuredEvent const & event) override;
 
-    /// @name Disabled operations
-    /// @{
     FT_ReplicationManagerFaultAnalyzer () = delete;
     FT_ReplicationManagerFaultAnalyzer (
       FT_ReplicationManagerFaultAnalyzer const &) = delete;
@@ -81,7 +79,6 @@ namespace TAO
       FT_ReplicationManagerFaultAnalyzer const &) = delete;
     FT_ReplicationManagerFaultAnalyzer & operator= (
       FT_ReplicationManagerFaultAnalyzer &&) = delete;
-    /// @}
 
     /// @name Implementation methods
     /// @{

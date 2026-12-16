@@ -868,7 +868,6 @@ protected:
   ACE_Allocator *data_block_allocator_;
 
 private:
-  // = Disallow these operations.
   ACE_Data_Block &operator= (const ACE_Data_Block &);
   ACE_Data_Block (const ACE_Data_Block &);
 };

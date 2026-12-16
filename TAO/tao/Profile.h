@@ -48,7 +48,6 @@ class TAO_Export TAO_Profile
 {
 public:
   TAO_Profile () = delete;
-  // Profiles should not be copied or assigned!
   TAO_Profile (TAO_Profile const &) = delete;
   TAO_Profile &operator= (TAO_Profile const &) = delete;
   TAO_Profile (TAO_Profile &&) = delete;

@@ -15,7 +15,6 @@
 class Receiver_QoS_Event_Handler : public ACE_Event_Handler
 {
 public:
-  /// Constructor.
   Receiver_QoS_Event_Handler () = delete;
 
   /// Constructor.

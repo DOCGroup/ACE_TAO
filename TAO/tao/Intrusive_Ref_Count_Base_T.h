@@ -33,7 +33,6 @@ template <class ACE_LOCK>
 class TAO_Intrusive_Ref_Count_Base
 {
 public:
-  /// Prevent copying/assignment.
   TAO_Intrusive_Ref_Count_Base (TAO_Intrusive_Ref_Count_Base const &) = delete;
   TAO_Intrusive_Ref_Count_Base &operator= (TAO_Intrusive_Ref_Count_Base const &) = delete;
   TAO_Intrusive_Ref_Count_Base (TAO_Intrusive_Ref_Count_Base &&) = delete;

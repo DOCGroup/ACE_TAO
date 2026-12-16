@@ -38,7 +38,6 @@ namespace TAO
     : public ORBInitializer_Registry_Adapter
   {
   public:
-    /// Copying and assignment are disabled.
     ORBInitializer_Registry (ORBInitializer_Registry const &) = delete;
     void operator= (ORBInitializer_Registry const &) = delete;
     ORBInitializer_Registry (ORBInitializer_Registry &&) = delete;

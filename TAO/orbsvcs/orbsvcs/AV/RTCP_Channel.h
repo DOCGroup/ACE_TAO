@@ -25,12 +25,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class RTCP_Channel_In
 {
 public:
-  /// Don't want copy constructor.
   RTCP_Channel_In (RTCP_Channel_In const &) = delete;
   RTCP_Channel_In &operator= (RTCP_Channel_In const &) = delete;
   RTCP_Channel_In (RTCP_Channel_In &&) = delete;
   RTCP_Channel_In &operator= (RTCP_Channel_In &&) = delete;
-  /// Don't want default constructor.
   RTCP_Channel_In () = delete;
   /// Constructor for an incoming channel.  Requires the synchronization source
   /// id and address of the sender.

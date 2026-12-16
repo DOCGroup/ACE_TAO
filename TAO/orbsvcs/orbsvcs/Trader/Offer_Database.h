@@ -44,7 +44,6 @@ class TAO_Offer_Database
 {
   friend class TAO_Service_Offer_Iterator<LOCK_TYPE>;
 public:
-  // = Disallow these operations.
   TAO_Offer_Database (TAO_Offer_Database const&) = delete;
   TAO_Offer_Database& operator= (TAO_Offer_Database const&) = delete;
   TAO_Offer_Database (TAO_Offer_Database&&) = delete;

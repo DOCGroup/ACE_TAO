@@ -33,7 +33,6 @@
 class TAO_RTSched_Export ACE_Scheduler
 {
 public:
-  // the following functions are not implememented
   ACE_Scheduler (const ACE_Scheduler &) = delete;
   ACE_Scheduler (ACE_Scheduler &&) = delete;
   ACE_Scheduler &operator= (const ACE_Scheduler &) = delete;

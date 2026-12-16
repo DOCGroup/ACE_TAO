@@ -22,7 +22,6 @@ template<typename traits>
 class string_const_sequence_element
 {
 public:
-  // This function is not implemented
   string_const_sequence_element() = delete;
   using character_type = typename traits::char_type;
   using value_type = character_type *;

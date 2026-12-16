@@ -28,7 +28,6 @@ namespace TAO
   class TAO_ReplicationManagerLib_Export FT_FaultAnalyzer
   {
   public:
-    /// Copy constructor.
     FT_FaultAnalyzer (FT_FaultAnalyzer const &) = delete;
     FT_FaultAnalyzer (FT_FaultAnalyzer &&) = delete;
     FT_FaultAnalyzer & operator= (FT_FaultAnalyzer const &) = delete;

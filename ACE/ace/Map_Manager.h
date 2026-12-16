@@ -120,7 +120,6 @@ template <class EXT_ID, class INT_ID, class ACE_LOCK>
 class ACE_Map_Manager
 {
 public:
-  // = Disallow these operations.
   void operator= (const ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK> &) = delete;
   ACE_Map_Manager (const ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK> &) = delete;
   friend class ACE_Map_Iterator_Base<EXT_ID, INT_ID, ACE_LOCK>;

@@ -34,7 +34,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTSched_Export ACE_DynScheduler
 {
 public:
-  // the following functions are not implememented
   ACE_DynScheduler (const ACE_DynScheduler &) = delete;
   ACE_DynScheduler (ACE_DynScheduler &&) = delete;
   ACE_DynScheduler &operator= (const ACE_DynScheduler &) = delete;

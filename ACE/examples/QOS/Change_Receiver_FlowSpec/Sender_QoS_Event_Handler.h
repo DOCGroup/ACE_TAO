@@ -18,7 +18,6 @@
 class Sender_QoS_Event_Handler : public ACE_Event_Handler
 {
 public:
-  /// Constructor.
   Sender_QoS_Event_Handler () = delete;
 
   /// Constructor.

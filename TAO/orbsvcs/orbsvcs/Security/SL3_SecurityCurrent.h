@@ -95,18 +95,10 @@ namespace TAO
       SecurityCurrent_Impl * implementation ();
 
     public:
-      /**
-       * @name Retricted Copying and Assignment
-       *
-       * Prevent copying through the copy constructor and the
-       * assignment operator.
-       */
-      /// @{
       SecurityCurrent (SecurityCurrent const &) = delete;
       SecurityCurrent (SecurityCurrent &&) = delete;
       void operator= (SecurityCurrent const &) = delete;
       void operator= (SecurityCurrent &&) = delete;
-      //@}
 
     private:
       /// Thread-specific storage slot assigned to this object.

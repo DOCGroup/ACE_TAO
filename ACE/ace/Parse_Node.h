@@ -474,7 +474,6 @@ class ACE_Service_Type_Factory
 public:
   ACE_Service_Type_Factory (ACE_Service_Type_Factory &&) = delete;
   ACE_Service_Type_Factory &operator= (ACE_Service_Type_Factory &&) = delete;
-  /// Prevent copying and moving.
   ACE_Service_Type_Factory(ACE_Service_Type_Factory const&) = delete;
   ACE_Service_Type_Factory& operator=(ACE_Service_Type_Factory const&) = delete;
   ACE_Service_Type_Factory (ACE_TCHAR const *name,

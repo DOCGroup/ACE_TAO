@@ -48,7 +48,6 @@ namespace CORBA
   class TAO_DynamicInterface_Export ExceptionList
   {
   public:
-    // = Not allowed.
     ExceptionList (ExceptionList const &) = delete;
     ExceptionList &operator= (ExceptionList const &) = delete;
     ExceptionList (ExceptionList &&) = delete;

@@ -76,7 +76,6 @@ namespace TAO
 
   public:
     ////////////////
-    // Forbidden methods
     FT_ReplicationManager (FT_ReplicationManager const &) = delete;
     FT_ReplicationManager (FT_ReplicationManager &&) = delete;
     FT_ReplicationManager & operator= (FT_ReplicationManager const &) = delete;

@@ -54,7 +54,6 @@ namespace TAO
   class TAO_Export ORB_Table
   {
   public:
-    // Prevent copying
     ORB_Table (ORB_Table const &) = delete;
     ORB_Table &operator= (ORB_Table const &) = delete;
     ORB_Table (ORB_Table &&) = delete;

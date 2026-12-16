@@ -93,7 +93,6 @@ template <class TYPE>
 class ACE_Managed_Object
 {
 public:
-  /// Disallow instantiation of this class.
   ACE_Managed_Object () = delete;
   ACE_Managed_Object (ACE_Managed_Object<TYPE> const &) = delete;
   void operator= (ACE_Managed_Object<TYPE> const &) = delete;

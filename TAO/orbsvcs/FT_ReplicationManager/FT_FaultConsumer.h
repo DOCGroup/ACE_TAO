@@ -96,13 +96,10 @@ namespace TAO
 
     /// @}
 
-    /// @name Disabled operations
-    /// @{
     FT_FaultConsumer (FT_FaultConsumer const &) = delete;
     FT_FaultConsumer (FT_FaultConsumer &&) = delete;
     FT_FaultConsumer & operator= (FT_FaultConsumer const &) = delete;
     FT_FaultConsumer & operator= (FT_FaultConsumer &&) = delete;
-    /// @}
 
     ///////////////
     // Data Members

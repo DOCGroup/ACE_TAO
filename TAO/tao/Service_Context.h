@@ -55,7 +55,6 @@ namespace TAO
 class TAO_Export TAO_Service_Context
 {
 public:
-  // Prevent copying
   TAO_Service_Context (TAO_Service_Context const &) = delete;
   TAO_Service_Context &operator= (TAO_Service_Context const &) = delete;
   TAO_Service_Context (TAO_Service_Context &&) = delete;

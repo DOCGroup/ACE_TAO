@@ -31,10 +31,7 @@ template <class OBJ, class ACE_LOCK>
 class TAO_Intrusive_Ref_Count_Object : public TAO_Intrusive_Ref_Count_Base <ACE_LOCK>
 {
 public:
-  /// Prevent default constructor used.
   TAO_Intrusive_Ref_Count_Object () = delete;
-
-  /// Prevent copying/assignment.
   TAO_Intrusive_Ref_Count_Object (TAO_Intrusive_Ref_Count_Object const &) = delete;
   TAO_Intrusive_Ref_Count_Object &operator= (TAO_Intrusive_Ref_Count_Object const &) = delete;
   TAO_Intrusive_Ref_Count_Object (TAO_Intrusive_Ref_Count_Object &&) = delete;

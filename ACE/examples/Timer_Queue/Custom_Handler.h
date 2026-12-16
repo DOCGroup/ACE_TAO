@@ -63,7 +63,6 @@ class ACE_Svc_Export Custom_Handler_Upcall
         {
         }
 
-        // Destructor.
         ~Custom_Handler_Upcall()
         {
         }

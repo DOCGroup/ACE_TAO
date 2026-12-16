@@ -160,7 +160,6 @@ private:
   static iconv_t ACE_Wide_To_Ascii_iconv_env;
 #endif /* ACE_HAS_ICONV */
 
-  /// Disallow these operation.
   ACE_Wide_To_Ascii (ACE_Wide_To_Ascii &);
   ACE_Wide_To_Ascii& operator= (ACE_Wide_To_Ascii &);
 };
@@ -179,7 +178,6 @@ class ACE_Ascii_To_Wide
 public:
   ACE_Ascii_To_Wide (ACE_Ascii_To_Wide &&) = delete;
   ACE_Ascii_To_Wide &operator= (ACE_Ascii_To_Wide &&) = delete;
-  /// Disallow these operation.
   ACE_Ascii_To_Wide () = delete;
   ACE_Ascii_To_Wide (ACE_Ascii_To_Wide &) = delete;
   ACE_Ascii_To_Wide operator= (ACE_Ascii_To_Wide &) = delete;

@@ -45,7 +45,6 @@ class TAO_Export TAO_Default_Endpoint_Selector_Factory
   : public TAO_Endpoint_Selector_Factory
 {
 public:
-  /// Prevent copying/assignment.
   TAO_Default_Endpoint_Selector_Factory (
     TAO_Default_Endpoint_Selector_Factory const &) = delete;
   TAO_Default_Endpoint_Selector_Factory &operator= (

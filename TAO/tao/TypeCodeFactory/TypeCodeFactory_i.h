@@ -51,7 +51,6 @@ class TAO_TypeCodeFactory_Export TAO_TypeCodeFactory_i
  * Implementation of the CORBA::TypeCodeFactory interface
  */
 public:
-  /// Prohibited
   TAO_TypeCodeFactory_i (const TAO_TypeCodeFactory_i &src) = delete;
   TAO_TypeCodeFactory_i &operator= (const TAO_TypeCodeFactory_i &src) = delete;
   TAO_TypeCodeFactory_i (TAO_TypeCodeFactory_i &&) = delete;

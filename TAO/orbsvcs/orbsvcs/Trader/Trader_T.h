@@ -47,7 +47,6 @@ template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 class TAO_Trader : public TAO_Trader_Base
 {
 public:
-  // = Disallow these operations.
   TAO_Trader (TAO_Trader const&) = delete;
   TAO_Trader& operator= (TAO_Trader const&) = delete;
   TAO_Trader (TAO_Trader&&) = delete;

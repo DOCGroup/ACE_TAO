@@ -58,7 +58,6 @@ namespace TAO
     class TAO_PortableServer_Export POA_Current_Impl
     {
     public:
-      /// Copying and moving this current context is prohibited.
       POA_Current_Impl (POA_Current_Impl const &) = delete;
       POA_Current_Impl &operator= (POA_Current_Impl const &) = delete;
       POA_Current_Impl (POA_Current_Impl &&) = delete;

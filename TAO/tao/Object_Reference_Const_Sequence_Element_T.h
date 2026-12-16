@@ -21,7 +21,6 @@ template<typename obj_ref_traits>
 class object_reference_const_sequence_element
 {
 public:
-  // This function is not implemented
   object_reference_const_sequence_element() = delete;
   using object_reference_type = typename obj_ref_traits::object_type;
   using value_type = object_reference_type *;
