@@ -107,9 +107,9 @@ struct Server_Info
   /// The working directory.
   ACE_CString dir;
   /// The type of activation this supports.
-  ImplementationRepository::ActivationMode activation_mode_;
+  ImplementationRepository::ActivationMode activation_mode_ {ImplementationRepository::NORMAL};
   /// Limit of retries to start the server
-  int start_limit_;
+  int start_limit_ {1};
   /// Current number of start attempts
   int start_count_ {};
   /// Current endpoint used by the server.

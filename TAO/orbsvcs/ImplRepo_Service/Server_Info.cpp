@@ -1,10 +1,7 @@
 #include "Server_Info.h"
 #include <cstring>
 
-Server_Info::Server_Info ()
-{
-  this->clear ();
-}
+Server_Info::Server_Info () = default;
 
 Server_Info::Server_Info (Server_Info const &) = default;
 
@@ -21,24 +18,14 @@ Server_Info::Server_Info (ACE_CString const& fqname,
                           ACE_CString const& partial_ior,
                           ACE_CString const& server_ior,
                           ImplementationRepository::ServerObject_ptr svrobj)
-  : server_id ()
-  , poa_name ()
-  , is_jacorb (false)
-  , key_name_ ()
-  , activator (aname)
-  , cmdline( cmdline)
+  : activator (aname)
+  , cmdline (cmdline)
   , env_vars (env)
   , dir (working_dir)
   , activation_mode_ (amode)
-  , start_limit_ (1)
-  , start_count_ (0)
   , partial_ior (partial_ior)
   , ior (server_ior)
-  , server(ImplementationRepository::ServerObject::_duplicate (svrobj))
-  , peers ()
-  , alt_info_ ()
-  , pid (0)
-  , death_notify (false)
+  , server (ImplementationRepository::ServerObject::_duplicate (svrobj))
 {
   this->is_jacorb = parse_id (fqname.c_str(), this->server_id, this->poa_name);
   Server_Info::gen_key (this->server_id, this->poa_name, this->key_name_);
@@ -52,21 +39,7 @@ Server_Info::Server_Info (ACE_CString const& serverId,
   : server_id (serverId)
   , poa_name (pname)
   , is_jacorb (jacorb)
-  , key_name_ ()
-  , activator ("")
-  , cmdline ("")
-  , env_vars ()
-  , dir ("")
-  , activation_mode_ (ImplementationRepository::NORMAL)
-  , start_limit_ (1)
-  , start_count_ (0)
-  , partial_ior ("")
-  , ior ("")
-  , server (ImplementationRepository::ServerObject::_nil())
-  , peers ()
   , alt_info_ (alt)
-  , pid (0)
-  , death_notify (false)
 {
   Server_Info::gen_key (this->server_id, this->poa_name, this->key_name_);
 }
