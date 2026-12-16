@@ -416,7 +416,7 @@ ACE_OS::cond_timedwait (ACE_cond_t *cv,
 
 #   elif defined (ACE_HAS_WTHREADS) && defined (ACE_HAS_WTHREADS_CONDITION_VARIABLE)
   int msec_timeout = 0;
-  if (timeout != 0)
+  if (timeout != nullptr)
     {
       ACE_Time_Value relative_time = timeout->to_relative_time ();
       // Watchout for situations where a context switch has caused the
@@ -1486,7 +1486,7 @@ ACE_OS::sema_destroy (ACE_sema_t *s)
 #else
       ACE_OS::free ((void *) s->name_);
 #endif /* ACE_HAS_ALLOC_HOOKS */
-      s->name_ = 0;
+      s->name_ = nullptr;
     }
   int r1 = ACE_OS::close (s->fd_[0]);      /* ignore error */
   int r2 = ACE_OS::close (s->fd_[1]);      /* ignore error */
@@ -1555,7 +1555,7 @@ ACE_OS::sema_init (ACE_sema_t *s,
 
   if (ACE_OS::mutex_init (&s->lock_, type, name,
                           (ACE_mutexattr_t *) arg) == 0
-      && (attributes == 0 ?
+      && (attributes == nullptr ?
           ACE_OS::cond_init (&s->count_nonzero_, (short)type, name, arg) :
             ACE_OS::cond_init (&s->count_nonzero_, *attributes, name, arg)) == 0
       && ACE_OS::mutex_lock (&s->lock_) == 0)
@@ -1605,7 +1605,7 @@ ACE_OS::sema_init (ACE_sema_t *s,
               return -1;
             }
           s->name_ = ACE_OS::strdup (name);
-          if (s->name_ == 0)
+          if (s->name_ == nullptr)
             {
               return -1;
             }
@@ -1616,7 +1616,7 @@ ACE_OS::sema_init (ACE_sema_t *s,
         }
 
       s->sema_ = (sem_t *)
-        ACE_OS::mmap (0,
+        ACE_OS::mmap (nullptr,
                       sizeof (ACE_sema_t),
                       PROT_RDWR,
                       MAP_SHARED,
@@ -1699,7 +1699,7 @@ ACE_OS::sema_init (ACE_sema_t *s,
       name = uname;
     }
 
-  s->name_ = 0;
+  s->name_ = nullptr;
   s->fd_[0] = s->fd_[1] = ACE_INVALID_HANDLE;
   bool creator = false;
 
@@ -1732,7 +1732,7 @@ ACE_OS::sema_init (ACE_sema_t *s,
   if (type == USYNC_PROCESS)
     {
       s->name_ = ACE_OS::strdup (name);
-      if (s->name_ == 0)
+      if (s->name_ == nullptr)
         {
           if (creator)
             {
@@ -1798,7 +1798,7 @@ ACE_OS::sema_init (ACE_sema_t *s,
 
   if (ACE_OS::mutex_init (&s->lock_, type, name,
                           (ACE_mutexattr_t *) arg) == 0
-      && (attributes == 0 ?
+      && (attributes == nullptr ?
           ACE_OS::cond_init (&s->count_nonzero_, (short)type, name, arg) :
             ACE_OS::cond_init (&s->count_nonzero_, *attributes, name, arg)) == 0
       && ACE_OS::mutex_lock (&s->lock_) == 0)
@@ -1849,7 +1849,7 @@ ACE_OS::sema_init (ACE_sema_t *s,
   ACE_UNUSED_ARG (arg);
   ACE_UNUSED_ARG (max);
   ACE_UNUSED_ARG (sa);
-  s->name_ = 0;
+  s->name_ = nullptr;
   s->sema_ = ::semCCreate (type, count);
   return s->sema_ ? 0 : -1;
 #  elif defined (ACE_INTEGRITY)
