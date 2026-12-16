@@ -962,21 +962,17 @@ PortableServer::POAList *
 TAO_Root_POA::the_children_i ()
 {
   PortableServer::POAList_var children;
-  CORBA::ULong const child_current = static_cast <CORBA::ULong>
-                                           (this->children_.current_size ());
+  CORBA::ULong const child_count = static_cast<CORBA::ULong> (this->children_.current_size ());
   ACE_NEW_THROW_EX (children,
-                    PortableServer::POAList (child_current),
+                    PortableServer::POAList (child_count),
                     CORBA::NO_MEMORY ());
 
-  children->length (child_current);
+  children->length (child_count);
 
   CORBA::ULong index {};
-  for (CHILDREN::iterator iterator = this->children_.begin ();
-       iterator != this->children_.end ();
-       ++iterator, ++index)
+  for (CHILDREN::value_type const &child : this->children_)
     {
-      TAO_Root_POA *child_poa = (*iterator).int_id_;
-      children[index] = PortableServer::POA::_duplicate (child_poa);
+      children[index++] = PortableServer::POA::_duplicate (child.int_id_);
     }
 
   return children._retn ();
@@ -1001,8 +997,7 @@ TAO_Root_POA::adapter_name_i ()
       ++len;
     }
 
-  // Empty adapter name sequence.
-  PortableInterceptor::AdapterName *names {};
+  PortableInterceptor::AdapterName_var names;
   ACE_NEW_THROW_EX (names,
                     PortableInterceptor::AdapterName (len),
                     CORBA::NO_MEMORY (
@@ -1011,29 +1006,26 @@ TAO_Root_POA::adapter_name_i ()
                         ENOMEM),
                       CORBA::COMPLETED_NO));
 
-  PortableInterceptor::AdapterName_var safe_names (names);
-
   names->length (len);
 
   poa = PortableServer::POA::_duplicate (this);
 
-  (*names)[0] = CORBA::string_dup ("RootPOA");
+  names[0] = CORBA::string_dup ("RootPOA");
 
   // Fill in the AdapterName sequence as the POA hierarchy is
   // traversed.
-  CORBA::ULong ilen = len;
-  for (CORBA::ULong i = 1; i < len; ++i)
+  for (CORBA::ULong i = len; i > 1; --i)
     {
-      (*names)[--ilen] = poa->the_name ();
+      names[i - 1] = poa->the_name ();
 
       poa = poa->the_parent ();
 
       // If this condition asserts, the POA hierarchy was modified
       // (i.e. reduced in size) by another thread!
-      ACE_ASSERT (ilen == 0 || !CORBA::is_nil (poa.in ()));
+      ACE_ASSERT (!CORBA::is_nil (poa.in ()));
     }
 
-  return safe_names._retn ();
+  return names._retn ();
 }
 
 void
