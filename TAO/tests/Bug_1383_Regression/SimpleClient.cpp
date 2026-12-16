@@ -12,7 +12,7 @@ ACE_THR_FUNC_RETURN RunFunc(void *)
   ACE_DEBUG ((LM_DEBUG, "running the _orb\n"));
   _orb->run();
   ACE_DEBUG ((LM_DEBUG, "done running _orb\n"));
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])

@@ -44,14 +44,14 @@ static ACE_THR_FUNC_RETURN event_loop (void *arg) {
 
   reactor->owner (ACE_OS::thr_self ());
   reactor->run_reactor_event_loop ();
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 static ACE_THR_FUNC_RETURN controller (void *arg) {
   ACE_Reactor *reactor = static_cast<ACE_Reactor *> (arg);
 
   Quit_Handler *quit_handler {};
-  ACE_NEW_RETURN (quit_handler, Quit_Handler (reactor), 0);
+  ACE_NEW_RETURN (quit_handler, Quit_Handler (reactor), ACE_THR_FUNC_RETURN_NULL);
 
 #if defined (ACE_WIN32) && defined (ACE_USES_OLD_IOSTREAMS)
   for (;;) {
@@ -73,7 +73,7 @@ static ACE_THR_FUNC_RETURN controller (void *arg) {
   }
 #endif
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
