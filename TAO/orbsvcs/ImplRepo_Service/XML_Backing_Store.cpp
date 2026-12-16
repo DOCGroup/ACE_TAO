@@ -101,6 +101,15 @@ namespace {
     return ACE_TEXT_ALWAYS_CHAR (ACEXML_escape_string (
       ACE_TEXT_CHAR_TO_TCHAR (str.c_str ())).c_str ());
   }
+
+  void write_extra_attributes (FILE *fp, XML_Backing_Store::NameValues const &attributes)
+  {
+    for (XML_Backing_Store::NameValue const &attribute : attributes)
+      {
+        ACE_CString const value = ACEXML_escape_cstring (attribute.second);
+        ACE_OS::fprintf (fp, " %s=\"%s\"", attribute.first.c_str (), value.c_str ());
+      }
+  }
 }
 
 void
@@ -144,12 +153,7 @@ XML_Backing_Store::persist (FILE* fp,
   ACE_OS::fprintf (fp, " %s= \"%s\"", ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::KEYNAME_TAG), keyname.c_str ());
   ACE_OS::fprintf (fp, " %s= \"%s\"", ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::ALTKEY_TAG), altkey.c_str ());
 
-  NameValues::const_iterator name_value;
-  for (name_value = name_values.begin(); name_value != name_values.end(); ++name_value)
-    {
-      ACE_OS::fprintf (fp," %s=\"%s\"",
-                       name_value->first.c_str(), name_value->second.c_str());
-    }
+  write_extra_attributes (fp, name_values);
 
   CORBA::ULong elen = info.env_vars.length ();
   CORBA::ULong plen = info.peers.length ();
@@ -161,7 +165,8 @@ XML_Backing_Store::persist (FILE* fp,
         {
           ACE_OS::fprintf (fp,"%s\t<%s", tag_prepend,
             ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::ENVIRONMENT_TAG));
-          ACE_OS::fprintf (fp," name=\"%s\"", info.env_vars[i].name.in ());
+          ACE_CString const name = ACEXML_escape_cstring (info.env_vars[i].name.in ());
+          ACE_OS::fprintf (fp, " name=\"%s\"", name.c_str ());
           ACE_CString val = ACEXML_escape_cstring(info.env_vars[i].value.in());
           ACE_OS::fprintf (fp," value=\"%s\"", val.c_str());
           ACE_OS::fprintf (fp,"/>\n");
@@ -191,16 +196,13 @@ XML_Backing_Store::persist (FILE* fp,
 {
   ACE_OS::fprintf (fp,"%s<%s", tag_prepend,
     ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::ACTIVATOR_INFO_TAG));
-  ACE_OS::fprintf( fp," name=\"%s\"", info.name.c_str ());
+  ACE_CString const name = ACEXML_escape_cstring (info.name);
+  ACE_OS::fprintf (fp, " name=\"%s\"", name.c_str ());
   ACE_OS::fprintf (fp," token=\"%d\"", info.token);
-  ACE_OS::fprintf (fp," ior=\"%s\"", info.ior.c_str ());
+  ACE_CString const ior = ACEXML_escape_cstring (info.ior);
+  ACE_OS::fprintf (fp, " ior=\"%s\"", ior.c_str ());
 
-  NameValues::const_iterator name_value;
-  for (name_value = name_values.begin(); name_value != name_values.end(); ++name_value)
-    {
-      ACE_OS::fprintf (fp," %s=\"%s\"",
-                       name_value->first.c_str(), name_value->second.c_str());
-    }
+  write_extra_attributes (fp, name_values);
 
   ACE_OS::fprintf (fp,"/>\n");
 }

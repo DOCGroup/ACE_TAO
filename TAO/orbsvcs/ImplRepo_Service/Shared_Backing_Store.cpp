@@ -248,7 +248,8 @@ namespace {
   {
     ACE_OS::fprintf (list, "\t<%s", ACE_TEXT_ALWAYS_CHAR (tag));
     ACE_OS::fprintf (list, " fname=\"%s\"", ACE_TEXT_ALWAYS_CHAR (fname.c_str ()));
-    ACE_OS::fprintf (list, " name=\"%s\" />\n", name.c_str ());
+    ACE_TString const escaped_name = ACEXML_escape_string (ACE_TEXT_CHAR_TO_TCHAR (name.c_str ()));
+    ACE_OS::fprintf (list, " name=\"%s\" />\n", ACE_TEXT_ALWAYS_CHAR (escaped_name.c_str ()));
   }
 
 } // End anonymous namespace
@@ -467,7 +468,7 @@ Shared_Backing_Store::persistent_update (const Server_Info_Ptr& info, bool add)
         }
     }
 
-  ACE_TString name = ACEXML_escape_string (ACE_TEXT_CHAR_TO_TCHAR (info->key_name_.c_str ()));
+  ACE_TString const name = ACEXML_escape_string (ACE_TEXT_CHAR_TO_TCHAR (info->key_name_.c_str ()));
 
   UniqueId uid;
   this->find_unique_id (info->key_name_, this->server_uids_, uid);
@@ -871,8 +872,7 @@ Shared_Backing_Store::write_listing (FILE* list)
       const Server_Info_Ptr& info = sientry->int_id_;
 
       this->find_unique_id (sientry->ext_id_, this->server_uids_, uid);
-      ACE_TString listing_name = ACEXML_escape_string (ACE_TEXT_CHAR_TO_TCHAR (info->key_name_.c_str ()));
-      ::write_listing_item (list, uid.unique_filename, ACE_TEXT_ALWAYS_CHAR (listing_name.c_str ()),
+      ::write_listing_item (list, uid.unique_filename, info->key_name_,
                           Locator_XMLHandler::SERVER_INFO_TAG);
     }
 
