@@ -16,7 +16,7 @@ Second_i::Second_i (CORBA::ORB_ptr orb,
 Two_Objects_Test::Octet_Seq *
 Second_i::twoway_method ()
 {
-  Two_Objects_Test::Octet_Seq  *preply_mesg = 0;
+  Two_Objects_Test::Octet_Seq  *preply_mesg {};
 
   ACE_NEW_THROW_EX (preply_mesg,
                     Two_Objects_Test::Octet_Seq (this->length_),

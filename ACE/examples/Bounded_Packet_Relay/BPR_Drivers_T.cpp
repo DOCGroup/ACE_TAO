@@ -162,16 +162,16 @@ Bounded_Packet_Relay_Driver<TQ>::parse_commands (char const *buf)
           break;
         }
       case 6: // Run one transmission.
-        return run_transmission_cmd_->execute (0);
+        return run_transmission_cmd_->execute (nullptr);
         /* NOTREACHED */
       case 7: // Cancel current transmission.
-        return cancel_transmission_cmd_->execute (0);
+        return cancel_transmission_cmd_->execute (nullptr);
         /* NOTREACHED */
       case 8: // Report statistics.
-        return report_stats_cmd_->execute (0);
+        return report_stats_cmd_->execute (nullptr);
         /* NOTREACHED */
       case 9: // Shut down the driver.
-        return shutdown_cmd_->execute (0);
+        return shutdown_cmd_->execute (nullptr);
         /* NOTREACHED */
       default:
         // Display an error message.

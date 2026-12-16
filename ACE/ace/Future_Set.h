@@ -112,7 +112,7 @@ private:
 
   /// Message queue for notifying the reader thread of @c ACE_Futures which
   /// have been written to by client's writer thread.
-  ACE_Message_Queue<ACE_SYNCH> *future_notification_queue_;
+  ACE_Message_Queue<ACE_SYNCH> *future_notification_queue_ {};
 
   /// Keeps track of whether we need to delete the message queue.
   bool delete_queue_;

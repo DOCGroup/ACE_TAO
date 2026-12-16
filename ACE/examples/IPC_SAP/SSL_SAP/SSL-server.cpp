@@ -58,7 +58,7 @@ twoway_server (void *arg)
   size_t total_bytes = 0;
   size_t message_count = 0;
 
-  char *request = nullptr;
+  char *request {};
 
   // Read data from client (terminate on error).
 
@@ -175,7 +175,7 @@ oneway_server (void *arg)
   size_t total_bytes = 0;
   size_t message_count = 0;
 
-  char *request = nullptr;
+  char *request {};
 
   // Read data from client (terminate on error).
 
@@ -326,7 +326,7 @@ run_event_loop (u_short port)
       ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "set_bit_checked"), 1);
     }
 
-  ACE_SSL_SOCK_Stream * new_stream = nullptr;
+  ACE_SSL_SOCK_Stream * new_stream {};
 
   // Performs the iterative server activities.
   for (;;)

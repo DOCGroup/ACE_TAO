@@ -639,7 +639,7 @@ Address_Iter::Address_Iter (char const *hostname)
   int n;
   char **pc;
 
-  for (n = 0, pc = lookupResult_.h_addr_list; *pc != 0; ++n, ++pc)
+  for (n = 0, pc = lookupResult_.h_addr_list; *pc != nullptr; ++n, ++pc)
     {
       // Do nothing.
     }
@@ -849,10 +849,10 @@ int UdpAddress::parse_address( char const *inaddr)
   // like a normal IpAddress
   char *tmp;
   tmp = ACE_OS::strstr( buffer,":");
-  if (tmp==0)
+  if (tmp==nullptr)
     tmp = ACE_OS::strstr(buffer,"/");
 
-  if ( tmp != 0) {
+  if ( tmp != nullptr) {
     *tmp=0;   // null terminator
     tmp++;
     port = ACE_OS::atoi( tmp);
@@ -1607,7 +1607,7 @@ int IpxSockAddress::parse_address( char const *inaddr)
    char *tmp;
    tmp = ACE_OS::strstr( buffer,"/");
 
-   if (tmp != 0)
+   if (tmp != nullptr)
    {
      *tmp=0;   // null terminator
      tmp++;

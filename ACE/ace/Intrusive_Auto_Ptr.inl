@@ -7,7 +7,7 @@ template <class X> ACE_INLINE
 ACE_Intrusive_Auto_Ptr<X>::ACE_Intrusive_Auto_Ptr (X *p, bool addref)
   : rep_ (p)
 {
-  if (rep_ != 0  && addref)
+  if (rep_ != nullptr  && addref)
     X::intrusive_add_ref (rep_);
 }
 
@@ -15,7 +15,7 @@ template <class X> ACE_INLINE
 ACE_Intrusive_Auto_Ptr<X>::ACE_Intrusive_Auto_Ptr (ACE_Intrusive_Auto_Ptr<X> const &r)
   : rep_ (r.rep_)
 {
-  if (rep_ != 0)
+  if (rep_ != nullptr)
     X::intrusive_add_ref (rep_);
 }
 
@@ -42,7 +42,7 @@ template<class X> ACE_INLINE X *
 ACE_Intrusive_Auto_Ptr<X>::release ()
 {
   X *p = this->rep_;
-  if (this->rep_ != 0)
+  if (this->rep_ != nullptr)
     X::intrusive_remove_ref (this->rep_);
 
   this->rep_ = nullptr;
@@ -60,10 +60,10 @@ ACE_Intrusive_Auto_Ptr<X>::reset (X *p)
   X *old_rep = this->rep_;
   this->rep_ = p;
 
-  if (this->rep_ != 0)
+  if (this->rep_ != nullptr)
     X::intrusive_add_ref (this->rep_);
 
-  if (old_rep != 0)
+  if (old_rep != nullptr)
     X::intrusive_remove_ref (old_rep);
 
   return;
@@ -77,7 +77,7 @@ ACE_Intrusive_Auto_Ptr<X>::operator = (ACE_Intrusive_Auto_Ptr<X> const &rhs)
     return;
 
   // assign a zero
-  if (rhs.rep_  == 0)
+  if (rhs.rep_  == nullptr)
     {
       X::intrusive_remove_ref (this->rep_);
       this->rep_ = nullptr;

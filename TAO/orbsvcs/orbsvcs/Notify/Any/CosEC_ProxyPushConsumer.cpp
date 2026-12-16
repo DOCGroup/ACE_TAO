@@ -48,7 +48,7 @@ void
 TAO_Notify_CosEC_ProxyPushConsumer::connect_push_supplier (CosEventComm::PushSupplier_ptr push_supplier)
 {
   // Convert Supplier to Base Type
-  TAO_Notify_PushSupplier *supplier;
+  TAO_Notify_PushSupplier *supplier {};
   ACE_NEW_THROW_EX (supplier,
                     TAO_Notify_PushSupplier (this),
                     CORBA::NO_MEMORY ());

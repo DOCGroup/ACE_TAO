@@ -25,7 +25,7 @@ time_stamp ()
   time_t time_now;
   char *temp;
 
-  time_now = ACE_OS::time (0);
+  time_now = ACE_OS::time (nullptr);
   temp = ACE_OS::asctime (ACE_OS::localtime (std::addressof (time_now)));
   temp[12] = 0;
   return temp;

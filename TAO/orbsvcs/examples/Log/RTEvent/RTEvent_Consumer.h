@@ -42,7 +42,7 @@ private:
   CORBA::ULong event_count_;
   // Keep track of the number of events received.
 
-  CORBA::ORB_ptr orb_;
+  CORBA::ORB_ptr orb_ {};
   // The orb, just a pointer because the ORB does not outlive the
   // run() method...
 

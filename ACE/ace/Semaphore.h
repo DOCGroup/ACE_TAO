@@ -31,7 +31,7 @@ public:
   ACE_Semaphore (unsigned int count = 1, // By default make this unlocked.
                  int type = USYNC_THREAD,
                  ACE_TCHAR const *name = nullptr,
-                 void * = 0,
+                 void * = nullptr,
                  int max = 0x7fffffff);
 
   /// Implicitly destroy the semaphore.

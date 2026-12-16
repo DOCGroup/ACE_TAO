@@ -57,13 +57,13 @@ JAWS_Assoc_Array<KEY,DATA>::find (KEY const &k)
 {
   int i = this->find_i (k);
 
-  return (i < this->maxsize_) ? this->d_array_[i] : 0;
+  return (i < this->maxsize_) ? this->d_array_[i] : nullptr;
 }
 
 template <class KEY, class DATA> DATA *
 JAWS_Assoc_Array<KEY,DATA>::find_by_index (int i)
 {
-  return ((0 <= i) && (i < this->maxsize_)) ? this->d_array_[i] : 0;
+  return ((0 <= i) && (i < this->maxsize_)) ? this->d_array_[i] : nullptr;
 }
 
 template <class KEY, class DATA> DATA *

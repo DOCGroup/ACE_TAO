@@ -26,7 +26,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     ACE_Dynamic_Service<TAO_DTP_Config_Registry>::instance
     (current, "DTP_Config_Registry", true);
 
-  if (registry == 0)
+  if (registry == nullptr)
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT("Unable to load configuration\n")));
       return -1;

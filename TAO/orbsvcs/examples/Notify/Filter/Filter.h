@@ -135,7 +135,7 @@ protected:
   // = Data members
 
   /// The callback for <done>
-  FilterClient* filter_;
+  FilterClient* filter_ {};
 
   /// The name of this consumer.
   ACE_CString my_name_;

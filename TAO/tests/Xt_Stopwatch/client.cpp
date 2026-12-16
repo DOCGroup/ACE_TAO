@@ -11,11 +11,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   Widget toplevel = XtAppInitialize (&app,
                                      "Start & Stop",
                                      0,
-                                     0,
+                                     nullptr,
                                      &argc,
                                      argv,
-                                     0,
-                                     0,
+                                     nullptr,
+                                     nullptr,
                                      0);
 
   TAO::XtResource_Loader xt_loader (app);

@@ -82,8 +82,8 @@ Nestea_Server_i::parse_args ()
 static void printEnvVars() {
   char* useimr = ACE_OS::getenv("TAO_USE_IMR");
   char* ior = ACE_OS::getenv("ImplRepoServiceIOR");
-  ACE_OS::printf("nestea_server: TAO_USE_IMR=%s\n", useimr != 0 ? useimr : "<null>");
-  ACE_OS::printf("nestea_server: ImplRepoServiceIOR=%s\n", ior != 0 ? ior : "<null>");
+  ACE_OS::printf("nestea_server: TAO_USE_IMR=%s\n", useimr != nullptr ? useimr : "<null>");
+  ACE_OS::printf("nestea_server: ImplRepoServiceIOR=%s\n", ior != nullptr ? ior : "<null>");
 }
 
 int

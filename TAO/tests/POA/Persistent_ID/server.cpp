@@ -85,7 +85,7 @@ test_i::create_POA ()
 
   policies[0] =
     this->poa_->create_id_assignment_policy
-    (this->oid_.ptr () == 0 ? PortableServer::SYSTEM_ID :
+    (this->oid_.ptr () == nullptr ? PortableServer::SYSTEM_ID :
      PortableServer::USER_ID);
 
   policies[1] =
@@ -114,7 +114,7 @@ test_i::create_POA ()
 
   PortableServer::ServantBase_var safe_servant (servant);
 
-  if (this->oid_.ptr () == 0)
+  if (this->oid_.ptr () == nullptr)
     {
       this->oid_ =
         this->child_poa_->activate_object (servant);

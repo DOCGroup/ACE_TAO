@@ -632,24 +632,24 @@ protected:
 
   // = Links to other ACE_Message_Block *s.
   /// Pointer to next message block in the chain.
-  ACE_Message_Block *cont_;
+  ACE_Message_Block *cont_ {};
 
   /// Pointer to next message in the list.
-  ACE_Message_Block *next_;
+  ACE_Message_Block *next_ {};
 
   /// Pointer to previous message in the list.
-  ACE_Message_Block *prev_;
+  ACE_Message_Block *prev_ {};
 
   /// Misc flags (e.g., DONT_DELETE and USER_FLAGS).
   ACE_Message_Block::Message_Flags flags_;
 
   /// Pointer to the reference counted data structure that contains the
   /// actual memory buffer.
-  ACE_Data_Block *data_block_;
+  ACE_Data_Block *data_block_ {};
 
   /// The allocator used to destroy ourselves when release is called
   /// and create new message blocks on duplicate.
-  ACE_Allocator *message_block_allocator_;
+  ACE_Allocator *message_block_allocator_ {};
 
 private:
   // = Disallow these operations for now (use <clone> instead).

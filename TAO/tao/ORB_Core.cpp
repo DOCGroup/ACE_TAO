@@ -441,7 +441,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
 
   while (arg_shifter.is_anything_left ())
     {
-      ACE_TCHAR const *current_arg = nullptr;
+      ACE_TCHAR const *current_arg {};
 
       ////////////////////////////////////////////////////////////////
       // begin with the 'parameterless' flags                       //
@@ -825,7 +825,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
 
 #else /* ! ACE_LACKS_IOSTREAM_TOTALLY */
 
-          ofstream* output_stream = nullptr;
+          ofstream* output_stream {};
 
           //
           // note: we are allocating dynamic memory here....but
@@ -2015,7 +2015,7 @@ TAO_ORB_Core::create_stub_object (TAO_MProfile &mprofile,
   // orbos\98-05-05.pdf Section 5.4)
   if (policy_list->length () != 0)
     {
-      TAO_Profile * profile = nullptr;
+      TAO_Profile * profile {};
 
       CORBA::ULong const count = mprofile.profile_count ();
       for (CORBA::ULong i = 0; i < count; ++i)
@@ -2067,7 +2067,7 @@ TAO_ORB_Core::create_object (TAO_Stub *stub)
   // @@ We should thow CORBA::NO_MEMORY in platforms with exceptions,
   // but we are stuck in platforms without exceptions!
   TAO_ORB_Core_Auto_Ptr collocated_orb_core;
-  CORBA::Object_ptr x = nullptr;
+  CORBA::Object_ptr x {};
 
   {
     // Lock the ORB_Table against concurrent modification while we
@@ -2176,7 +2176,7 @@ TAO_ORB_Core::is_collocation_enabled (TAO_ORB_Core *orb_core,
 {
   TAO_MProfile mp_temp;
 
-  TAO_Profile* profile = nullptr;
+  TAO_Profile* profile {};
   if (this->service_profile_selection(mp, profile) && profile)
   {
     if (mp_temp.add_profile(profile) == -1)
@@ -2908,7 +2908,7 @@ TAO_ORB_Core::list_initial_references ()
     + this->init_ref_map_.size ()
     + this->object_ref_table_.current_size ();
 
-  CORBA::ORB::ObjectIdList *tmp = nullptr;
+  CORBA::ORB::ObjectIdList *tmp {};
 
   ACE_NEW_THROW_EX (tmp,
                     CORBA::ORB::ObjectIdList (
@@ -2995,15 +2995,15 @@ TAO_ORB_Core::transport_message_buffer_allocator ()
 ACE_Data_Block*
 TAO_ORB_Core::create_input_cdr_data_block (size_t size)
 {
-  ACE_Allocator *dblock_allocator = nullptr;
-  ACE_Allocator *buffer_allocator = nullptr;
+  ACE_Allocator *dblock_allocator {};
+  ACE_Allocator *buffer_allocator {};
 
   dblock_allocator =
     this->input_cdr_dblock_allocator ();
   buffer_allocator =
     this->input_cdr_buffer_allocator ();
 
-  ACE_Lock* lock_strategy = nullptr;
+  ACE_Lock* lock_strategy {};
   if (this->resource_factory ()->use_locked_data_blocks ())
     {
       lock_strategy = std::addressof (this->data_block_lock_);
@@ -3021,7 +3021,7 @@ TAO_ORB_Core::create_data_block_i (size_t size,
                                    ACE_Allocator *dblock_allocator,
                                    ACE_Lock *lock_strategy)
 {
-  ACE_Data_Block *nb = nullptr;
+  ACE_Data_Block *nb {};
 
   ACE_NEW_MALLOC_RETURN (
                          nb,
@@ -3684,7 +3684,7 @@ TAO_ORB_Core_instance ()
           try
             {
               int argc = 0;
-              ACE_TCHAR **const argv= nullptr;
+              ACE_TCHAR **const argv {};
               CORBA::ORB_var orb =
                 CORBA::ORB_init (argc, argv);
             }

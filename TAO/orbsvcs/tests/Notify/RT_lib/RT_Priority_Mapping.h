@@ -39,7 +39,7 @@ public:
 
 protected:
   /// The Priority Mapping helper.
-  RTCORBA::PriorityMapping *priority_mapping_;
+  RTCORBA::PriorityMapping *priority_mapping_ {};
 };
 
 #include /**/ "ace/post.h"

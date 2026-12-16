@@ -7,7 +7,7 @@
 char const *
 sched_policy_name (int sched_policy)
 {
-  char const *name = 0;
+  char const *name {};
 
   switch (sched_policy)
     {

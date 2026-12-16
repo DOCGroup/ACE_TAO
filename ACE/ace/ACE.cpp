@@ -231,7 +231,7 @@ ACE::terminate_process (pid_t pid)
                    pid);
 
   if (process_handle == ACE_INVALID_HANDLE
-      || process_handle == 0)
+      || process_handle == nullptr)
     return -1;
   else
     {
@@ -261,7 +261,7 @@ ACE::process_active (pid_t pid)
   // Create a handle for the given process id.
   ACE_HANDLE process_handle =
     ::OpenProcess (PROCESS_QUERY_INFORMATION, FALSE, pid);
-  if (process_handle == ACE_INVALID_HANDLE || process_handle == 0)
+  if (process_handle == ACE_INVALID_HANDLE || process_handle == nullptr)
     return 0;
   else
     {
@@ -283,9 +283,9 @@ ACE::execname (ACE_TCHAR const *old_name)
 {
 #if defined (ACE_WIN32)
   ACE_TCHAR const *suffix = ACE_OS::strrchr (old_name, ACE_TEXT ('.'));
-  if (suffix == 0 || ACE_OS::strcasecmp (suffix, ACE_TEXT (".exe")) != 0)
+  if (suffix == nullptr || ACE_OS::strcasecmp (suffix, ACE_TEXT (".exe")) != 0)
     {
-      ACE_TCHAR *new_name = nullptr;
+      ACE_TCHAR *new_name {};
 
       size_t size =
         ACE_OS::strlen (old_name)
@@ -294,7 +294,7 @@ ACE::execname (ACE_TCHAR const *old_name)
 
       ACE_NEW_RETURN (new_name,
                       ACE_TCHAR[size],
-                      0);
+                      nullptr);
       ACE_TCHAR *end = new_name;
 
       end = ACE_OS::strecpy (new_name, old_name);
@@ -470,7 +470,7 @@ ACE::t_rcv (ACE_HANDLE handle,
             int *flags,
             ACE_Time_Value const *timeout)
 {
-  if (timeout == 0)
+  if (timeout == nullptr)
     return ACE_OS::t_rcv (handle, (char *) buf, len, flags);
   else
     {
@@ -685,7 +685,7 @@ ACE::t_rcv_n_i (ACE_HANDLE handle,
                 size_t *bt)
 {
   size_t temp;
-  size_t &bytes_transferred = bt == 0 ? temp : *bt;
+  size_t &bytes_transferred = bt == nullptr ? temp : *bt;
   ssize_t n;
 
   for (bytes_transferred = 0;
@@ -708,7 +708,7 @@ ACE::t_rcv_n_i (ACE_HANDLE handle,
           if (errno == EWOULDBLOCK)
             {
               // Wait for the blocking to subside.
-              int const result = ACE::handle_read_ready (handle, 0);
+              int const result = ACE::handle_read_ready (handle, nullptr);
 
               // Did select() succeed?
               if (result != -1)
@@ -736,7 +736,7 @@ ACE::t_rcv_n_i (ACE_HANDLE handle,
                 size_t *bt)
 {
   size_t temp;
-  size_t &bytes_transferred = bt == 0 ? temp : *bt;
+  size_t &bytes_transferred = bt == nullptr ? temp : *bt;
   ssize_t n;
   ssize_t result = 0;
   bool error = false;
@@ -919,7 +919,7 @@ ACE::recv (ACE_HANDLE handle, size_t n, ...)
 {
   va_list argp;
   int const total_tuples = static_cast<int> (n / 2);
-  iovec *iovp = nullptr;
+  iovec *iovp {};
 #if defined (ACE_HAS_ALLOCA)
   iovp = (iovec *) alloca (total_tuples * sizeof (iovec));
 #else
@@ -1243,7 +1243,7 @@ ACE::t_snd (ACE_HANDLE handle,
             int flags,
             ACE_Time_Value const *timeout)
 {
-  if (timeout == 0)
+  if (timeout == nullptr)
     return ACE_OS::t_snd (handle, (char const *) buf, n, flags);
   else
     {
@@ -1466,7 +1466,7 @@ ACE::t_snd_n_i (ACE_HANDLE handle,
                 size_t *bt)
 {
   size_t temp;
-  size_t &bytes_transferred = bt == 0 ? temp : *bt;
+  size_t &bytes_transferred = bt == nullptr ? temp : *bt;
   ssize_t n;
 
   for (bytes_transferred = 0;
@@ -1489,7 +1489,7 @@ ACE::t_snd_n_i (ACE_HANDLE handle,
           if (errno == EWOULDBLOCK || errno == ENOBUFS)
             {
               // Wait for the blocking to subside.
-              int const result = ACE::handle_write_ready (handle, 0);
+              int const result = ACE::handle_write_ready (handle, nullptr);
 
               // Did select() succeed?
               if (result != -1)
@@ -1517,7 +1517,7 @@ ACE::t_snd_n_i (ACE_HANDLE handle,
                 size_t *bt)
 {
   size_t temp;
-  size_t &bytes_transferred = bt == 0 ? temp : *bt;
+  size_t &bytes_transferred = bt == nullptr ? temp : *bt;
   ssize_t n;
   ssize_t result = 0;
   bool error = false;
@@ -3209,7 +3209,7 @@ ACE::strndup (char const *str, size_t n)
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_ALLOCATOR_RETURN (s,
                         (char *) ACE_Allocator::instance()->malloc (len + 1),
-                        0);
+                        nullptr);
 #else
   ACE_ALLOCATOR_RETURN (s,
                         (char *) ACE_OS::malloc (len + 1),
@@ -3234,12 +3234,12 @@ ACE::strndup (const wchar_t *str, size_t n)
     continue;
 
   size_t const size = (len + 1) * sizeof (wchar_t);
-  wchar_t *s = nullptr;
+  wchar_t *s {};
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_ALLOCATOR_RETURN (s,
                         static_cast<wchar_t*> (
                           ACE_Allocator::instance ()->malloc (size)),
-                        0);
+                        nullptr);
 #else
   ACE_ALLOCATOR_RETURN (s,
                         static_cast<wchar_t*> (ACE_OS::malloc (size)),
@@ -3268,7 +3268,7 @@ ACE::strnnew (char const *str, size_t n)
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_ALLOCATOR_RETURN (s,
                         static_cast<char*> (ACE_Allocator::instance ()->malloc (sizeof (char) * (len + 1))),
-                        0);
+                        nullptr);
 #else
   ACE_NEW_RETURN (s,
                   char[len + 1],
@@ -3326,11 +3326,11 @@ ACE::strnew (char const *s)
 {
   if (s == nullptr)
     return nullptr;
-  char *t = nullptr;
+  char *t {};
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_ALLOCATOR_RETURN (t,
                         static_cast<char*> (ACE_Allocator::instance ()->malloc (sizeof (char) * (std::strlen (s) + 1))),
-    0);
+    nullptr);
 #else
   ACE_NEW_RETURN (t,
                   char [std::strlen (s) + 1],
@@ -3348,13 +3348,13 @@ ACE::strnew (const wchar_t *s)
     return nullptr;
 
   size_t const n = ACE_OS::strlen (s) + 1;
-  wchar_t *t = nullptr;
+  wchar_t *t {};
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_ALLOCATOR_RETURN (t,
                         static_cast<wchar_t*> (
                           ACE_Allocator::instance ()->malloc (
                             sizeof (wchar_t) * (n))),
-                        0);
+                        nullptr);
 #else
   ACE_NEW_RETURN (t, wchar_t[n], nullptr);
 #endif  /* ACE_HAS_ALLOC_HOOKS */

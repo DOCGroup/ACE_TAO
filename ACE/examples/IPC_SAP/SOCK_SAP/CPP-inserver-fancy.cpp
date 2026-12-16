@@ -65,7 +65,7 @@ class Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>
 
 public:
   //FUZZ: disable check_for_lack_ACE_OS
-  int open (void * = 0) override;
+  int open (void * = nullptr) override;
   // Generic initialization method.
 
   int close (u_long) override;
@@ -283,7 +283,7 @@ Twoway_Handler::run ()
 {
   // Read data from client (terminate on error).
 
-  char *request = 0;
+  char *request {};
 
   for (;;)
     {
@@ -335,7 +335,7 @@ Twoway_Handler::run ()
       this->message_count_++;
 
       delete [] request;
-      request = 0;
+      request = nullptr;
     }
 
   delete [] request;
@@ -373,7 +373,7 @@ Oneway_Handler::run ()
 {
   // Read data from client (terminate on error).
 
-  char *request = 0;
+  char *request {};
 
   for (;;)
     {
@@ -411,7 +411,7 @@ Oneway_Handler::run ()
       this->total_bytes_ += size_t (r_bytes);
       this->message_count_++;
       delete [] request;
-      request = 0;
+      request = nullptr;
     }
 
   delete [] request;

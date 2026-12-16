@@ -41,7 +41,7 @@ void
 TestEventConsumer_i::push (CORBA::Any const & data)
 {
   // Extract event data from the any.
-  char const *eventData;
+  char const *eventData {};
   if (data >>= eventData)
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("TestEventConsumer_i::push(): Received ")

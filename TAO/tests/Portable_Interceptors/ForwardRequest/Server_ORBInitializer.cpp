@@ -21,7 +21,7 @@ void
 Server_ORBInitializer::post_init (
     PortableInterceptor::ORBInitInfo_ptr info)
 {
-  PortableInterceptor::ServerRequestInterceptor_ptr interceptor;
+  PortableInterceptor::ServerRequestInterceptor_ptr interceptor {};
   // Install the server request interceptor.
   ACE_NEW_THROW_EX (interceptor,
                     Server_Request_Interceptor,

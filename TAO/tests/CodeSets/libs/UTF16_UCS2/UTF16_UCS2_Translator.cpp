@@ -142,7 +142,7 @@ UTF16_UCS2_Translator::read_wchar_array_i (ACE_InputCDR & cdr,
                                            int)
 {
   int must_swap = 0;
-  char* buf;
+  char* buf {};
   static const size_t align = ACE_CDR::SHORT_ALIGN;
   if (cdr.adjust (ACE_UTF16_CODEPOINT_SIZE * length, align, buf) == 0)
     {
@@ -237,7 +237,7 @@ UTF16_UCS2_Translator::write_wstring (ACE_OutputCDR & cdr,
                                      ACE_CDR::WChar const *x)
 {
   // we'll accept a null pointer but only for an empty string
-  ACE_ASSERT (x != 0 || len == 0);
+  ACE_ASSERT (x != nullptr || len == 0);
   if (static_cast <ACE_CDR::Short> (this->major_version(cdr)) == 1
       && static_cast <ACE_CDR::Short> (this->minor_version(cdr)) == 2)
     {
@@ -246,7 +246,7 @@ UTF16_UCS2_Translator::write_wstring (ACE_OutputCDR & cdr,
         return this->write_4(cdr, &len);
 
       ACE_CDR::ULong l = len * ACE_UTF16_CODEPOINT_SIZE;
-      if (this->write_4 (cdr, &l) && x != 0)
+      if (this->write_4 (cdr, &l) && x != nullptr)
         {
           if (cdr.do_byte_swap())
             {
@@ -265,7 +265,7 @@ UTF16_UCS2_Translator::write_wstring (ACE_OutputCDR & cdr,
 
       if (this->write_4 (cdr, &l))
         {
-          if (x != 0)
+          if (x != nullptr)
             {
               return this->write_wchar_array_i (cdr, x, len + 1);
             }
@@ -305,7 +305,7 @@ UTF16_UCS2_Translator::write_wchar_array_i (ACE_OutputCDR & cdr,
 {
   if (length == 0)
     return 1;
-  char* buf;
+  char* buf {};
   static const size_t align = ACE_CDR::SHORT_ALIGN;
   if (cdr.adjust (ACE_UTF16_CODEPOINT_SIZE * length, align, buf)
       != 0)
@@ -329,7 +329,7 @@ UTF16_UCS2_Translator::write_swapped_wchar_array_i (ACE_OutputCDR & cdr,
 {
   if (length == 0)
     return 1;
-  char* buf;
+  char* buf {};
   static const size_t align = ACE_CDR::SHORT_ALIGN;
   if (cdr.adjust (ACE_UTF16_CODEPOINT_SIZE * length, align, buf)
       != 0)

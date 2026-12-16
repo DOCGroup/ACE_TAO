@@ -14,7 +14,7 @@ Factory::create_object (
     PortableGroup::Criteria const & /*the_criteria*/,
     PortableGroup::GenericFactory::FactoryCreationId_out fcid)
 {
-  Simple *servant;
+  Simple *servant {};
 
   ACE_NEW_THROW_EX (servant,
                     Simple,
@@ -62,7 +62,7 @@ Factory::delete_object (
   if (fcid >>= my_fcid)
     {
       ACE_GUARD (TAO_SYNCH_MUTEX, guard, this->lock_);
-      Factory_Map::ENTRY *entry = 0;
+      Factory_Map::ENTRY *entry {};
       if (this->factory_map_.find (my_fcid, entry) == 0)
         {
           if (this->factory_map_.unbind (my_fcid) != 0)

@@ -78,7 +78,7 @@ private:
   size_t len_;
 
   /// This actually points into shared/persistent memory.
-  ACE_WCHAR_T *rep_;
+  ACE_WCHAR_T *rep_ {};
 
   /// Should rep_ be deleted when destructed (only used
   /// for WString conversions)
@@ -113,7 +113,7 @@ private:
   ACE_NS_String value_;
 
   /// Contains the type of the string.
-  char const *type_;
+  char const *type_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

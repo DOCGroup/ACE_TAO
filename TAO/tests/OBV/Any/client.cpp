@@ -44,7 +44,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Create and register factories.
 
-      OBV_AnyTest::VA_init *va_factory = 0;
+      OBV_AnyTest::VA_init *va_factory {};
       ACE_NEW_RETURN (va_factory,
                       OBV_AnyTest::VA_init,
                       1); // supplied by mapping
@@ -54,7 +54,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       va_factory->_remove_ref (); // release ownership
 
 
-      OBV_AnyTest::VB_init *vb_factory = 0;
+      OBV_AnyTest::VB_init *vb_factory {};
       ACE_NEW_RETURN (vb_factory,
                       OBV_AnyTest::VB_init,
                       1); // supplied by mapping
@@ -82,7 +82,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       OBV_AnyTest::VA *pva = va2._retn();
       a2 <<= &pva;
 
-      OBV_AnyTest::VA* dst = 0;
+      OBV_AnyTest::VA* dst {};
 
       if (!(a1 >>= dst) || dst->id () != magic)
         {
@@ -112,7 +112,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
       dst = OBV_AnyTest::VA::_downcast(target.in());
-      if (dst == 0 || dst->id() != magic)
+      if (dst == nullptr || dst->id() != magic)
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "(%P|%t) client - base extraction test failed.\n"),
@@ -148,7 +148,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
 
       // STEP 2.
-      OBV_AnyTest::VB* dst_vb = 0;
+      OBV_AnyTest::VB* dst_vb {};
       result = test->get_something (
           1);
 
@@ -188,7 +188,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
       dst_va = OBV_AnyTest::VA::_downcast(target._retn());
-      if (dst_va == 0 || dst_va->id() != magic)
+      if (dst_va == nullptr || dst_va->id() != magic)
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "(%P|%t) client -  test 4 failed.\n"),

@@ -42,7 +42,7 @@ Test_Recursive_Struct::dii_req_invoke (CORBA::Request *req)
 
   req->invoke ();
 
-  Param_Test::Recursive_Struct const *tmp = 0;
+  Param_Test::Recursive_Struct const *tmp {};
   req->return_value () >>= tmp;
   this->ret_ = new Param_Test::Recursive_Struct (*tmp);
 

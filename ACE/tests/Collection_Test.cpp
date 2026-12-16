@@ -40,7 +40,7 @@ void iterate_const(UNBOUNDED_SET const& set)
     UNBOUNDED_SET_CONST_ITERATOR iterator (set);
     while (!iterator.done ())
     {
-      DATA *data = nullptr;
+      DATA *data {};
       iterator.next (data);
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%x,%x\n"),
@@ -91,7 +91,7 @@ run_main (int, ACE_TCHAR *[])
       UNBOUNDED_SET_ITERATOR iterator (unbounded_set);
       while (!iterator.done ())
         {
-          DATA *data = nullptr;
+          DATA *data {};
           iterator.next (data);
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%x,%x\n"),
                       data->alloc_, (void *) data->dfunc_));
@@ -155,7 +155,7 @@ run_main (int, ACE_TCHAR *[])
       ARRAY_ITERATOR iterator (array1);
       while (!iterator.done ())
         {
-          ARRAY_DATA *data = nullptr;
+          ARRAY_DATA *data {};
           iterator.next (data);
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d\n"),
                       (*data)));

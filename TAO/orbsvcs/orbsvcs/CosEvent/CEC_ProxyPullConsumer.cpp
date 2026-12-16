@@ -89,7 +89,7 @@ TAO_CEC_ProxyPullConsumer::try_pull_from_supplier (
     // @@ CosEventChannelAdmin::EventChannel::SYNCHRONIZATION_ERROR ());
 
     if (!this->is_connected_i ())
-      return 0; // ACE_THROW (CosEventComm::Disconnected ());????
+      return nullptr; // ACE_THROW (CosEventComm::Disconnected ());????
 
     supplier =
       CosEventComm::PullSupplier::_duplicate (this->supplier_.in ());
@@ -135,7 +135,7 @@ TAO_CEC_ProxyPullConsumer::pull_from_supplier ()
     // @@ CosEventChannelAdmin::EventChannel::SYNCHRONIZATION_ERROR ());
 
     if (!this->is_connected_i ())
-      return 0; // ACE_THROW (CosEventComm::Disconnected ());????
+      return nullptr; // ACE_THROW (CosEventComm::Disconnected ());????
 
     supplier =
       CosEventComm::PullSupplier::_duplicate (this->supplier_.in ());

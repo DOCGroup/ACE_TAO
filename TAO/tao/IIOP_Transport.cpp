@@ -391,7 +391,7 @@ TAO_IIOP_Transport::get_listen_point (
 #if defined (ACE_HAS_IPV6)
       // If this is an IPv6 decimal linklocal address containing a scopeid than
       // remove the scopeid from the information being sent.
-      char const *cp_scope = nullptr;
+      char const *cp_scope {};
       if (endpoint_addr[index].get_type () == PF_INET6 &&
           (cp_scope = ACE_OS::strchr (interface_name.in (), '%')) != nullptr)
         {

@@ -101,10 +101,10 @@ class TAO_RTEC_COSEC_Export CosEC_ServantBase :
   PortableServer::POA_var poa_;
 
   /// The Event Channel servant.
-  POA_RtecEventChannelAdmin::EventChannel_ptr rtec_servant_;
+  POA_RtecEventChannelAdmin::EventChannel_ptr rtec_servant_ {};
 
   /// The servant object of the COS Event Channel.
-  TAO_CosEC_EventChannel_i *cosec_servant_;
+  TAO_CosEC_EventChannel_i *cosec_servant_ {};
 
   /// Ref to the Rtec.
   RtecEventChannelAdmin::EventChannel_var rtec_;
@@ -120,18 +120,18 @@ class TAO_RTEC_COSEC_Export CosEC_ServantBase :
 
   /// The list of EventTypeIDs (for ConsumerQOS) separated by spaces.
   /// e.g. "1 2 3 4"
-  ACE_TCHAR *eventTypeIds_;
+  ACE_TCHAR *eventTypeIds_ {};
 
   /// The list of EventSourceIDs (for ConsumerQOS) separated by spaces.
   /// e.g. "1 2 3 4"
-  ACE_TCHAR *eventSourceIds_;
+  ACE_TCHAR *eventSourceIds_ {};
 
   /**
    * The pairs of Source and EventType Ids (for the SupplierQOS).
    * e.g "1 4 2 5 3 6" where (1,4) (2,5) and (3,6) from source id,
    * event id pairs.
    */
-  ACE_TCHAR *source_type_pairs_;
+  ACE_TCHAR *source_type_pairs_ {};
 };
 
 #include /**/ "ace/post.h"

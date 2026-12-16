@@ -32,7 +32,7 @@ public:
 
   void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
-  Client_Request_Interceptor* client_interceptor_;
+  Client_Request_Interceptor* client_interceptor_ {};
 };
 
 #if defined(_MSC_VER)

@@ -109,13 +109,13 @@ private:
   int is_active_;
 
   /// Thread manager for the input device task.
-  ACE_Thread_Manager * input_task_mgr_;
+  ACE_Thread_Manager * input_task_mgr_ {};
 
   /// Pointer to the input device wrapper.
-  Input_Device_Wrapper_Base * input_wrapper_;
+  Input_Device_Wrapper_Base * input_wrapper_ {};
 
   /// Pointer to the output device wrapper.
-  Output_Device_Wrapper_Base * output_wrapper_;
+  Output_Device_Wrapper_Base * output_wrapper_ {};
 
   /// Queue used to buffer input messages.
   ACE_Message_Queue<ACE_SYNCH> queue_;
@@ -220,7 +220,7 @@ protected:
   virtual int send_input_message (ACE_Message_Block *);
 
   /// Send newly created input message.
-  ACE_Command_Base *send_input_msg_cmd_;
+  ACE_Command_Base *send_input_msg_cmd_ {};
 
   /// Period between when input values are produced (usecs).
   u_long input_period_;

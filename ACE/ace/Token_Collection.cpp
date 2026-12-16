@@ -14,7 +14,7 @@ ACE_Token_Collection::ACE_Token_Collection (bool debug,
 {
   ACE_TRACE ("ACE_Token_Collection::ACE_Token_Collection");
 
-  if (name == 0)
+  if (name == nullptr)
     name = ACE_TEXT ("no name");
 
   ACE_OS::strsncpy (this->name_,
@@ -55,9 +55,9 @@ ACE_Token_Collection::is_member (ACE_TCHAR const *token_name)
 {
   ACE_TRACE ("ACE_Token_Collection::is_member");
   TOKEN_NAME name (token_name);
-  ACE_Token_Proxy *temp;
+  ACE_Token_Proxy *temp {};
   // Get the token from the collection.
-  return collection_.find (name, temp) == -1 ? 0 : temp;
+  return collection_.find (name, temp) == -1 ? nullptr : temp;
 }
 
 int
@@ -107,7 +107,7 @@ ACE_Token_Collection::acquire (ACE_TCHAR const *token_name,
 {
   ACE_TRACE ("ACE_Token_Collection::acquire");
   TOKEN_NAME name (token_name);
-  ACE_Token_Proxy *temp;
+  ACE_Token_Proxy *temp {};
   // Get the token from the collection.
   int result = collection_.find (name, temp);
   // did we find it?
@@ -123,7 +123,7 @@ ACE_Token_Collection::tryacquire (ACE_TCHAR const *token_name,
 {
   ACE_TRACE ("ACE_Token_Collection::tryacquire");
   TOKEN_NAME name (token_name);
-  ACE_Token_Proxy *temp;
+  ACE_Token_Proxy *temp {};
   // Get the token from the collection.
   int result = collection_.find (name, temp);
   // did we find it?
@@ -185,7 +185,7 @@ ACE_Token_Collection::renew (ACE_TCHAR const *token_name,
 {
   ACE_TRACE ("ACE_Token_Collection::renew");
   TOKEN_NAME name (token_name);
-  ACE_Token_Proxy *temp;
+  ACE_Token_Proxy *temp {};
 
   // Get the token from the collection.
   int result = collection_.find (name, temp);
@@ -225,7 +225,7 @@ ACE_Token_Collection::release (ACE_TCHAR const *token_name,
 {
   ACE_TRACE ("ACE_Token_Collection::release");
   TOKEN_NAME name (token_name);
-  ACE_Token_Proxy *temp;
+  ACE_Token_Proxy *temp {};
   // get the token from the collection
   int result = collection_.find (name, temp);
   // did we find it?

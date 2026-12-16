@@ -112,13 +112,13 @@ protected:
   <Receiver_StreamEndPoint,TAO_VDev,AV_Null_MediaCtrl> reactive_strategy_;
 
   /// Receiver MMDevice.
-  TAO_MMDevice *mmdevice_;
+  TAO_MMDevice *mmdevice_ {};
 
   /// Rate at which the data will be sent.
   int frame_rate_;
 
   /// Protocol object corresponding to the transport protocol selected.
-  TAO_AV_Protocol_Object *protocol_object_;
+  TAO_AV_Protocol_Object *protocol_object_ {};
 
   /// Number of frames sent.
   int frame_count_;

@@ -248,16 +248,16 @@ public:
 
 private:
   /// Keep track of the options such as database name etc per Naming Context
-  ACE_Name_Options *name_options_;
+  ACE_Name_Options *name_options_ {};
 
   /// Name space (can be either local or remote) dynamically bound.
-  ACE_Name_Space *name_space_;
+  ACE_Name_Space *name_space_ {};
 
   /// Holds the local hostname.
   ACE_TCHAR hostname_[MAXHOSTNAMELEN + 1];
 
   /// Holds name of net name server.
-  ACE_TCHAR const *netnameserver_host_;
+  ACE_TCHAR const *netnameserver_host_ {};
 
   /// Holds port number of the net name server.
   int netnameserver_port_;
@@ -357,7 +357,7 @@ private:
   ACE_TCHAR *namespace_dir_;
 
   /// Name of this process.
-  ACE_TCHAR const *process_name_;
+  ACE_TCHAR const *process_name_ {};
 
   /// Name of the database that stores the name/value/type bindings.
   ACE_TCHAR const *database_;

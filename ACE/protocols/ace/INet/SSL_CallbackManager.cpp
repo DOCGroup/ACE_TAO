@@ -28,7 +28,7 @@ namespace ACE
       {
         if (ssl_ctx_mngr_index_ < -1)
           {
-            ssl_ctx_mngr_index_ = ::SSL_CTX_get_ex_new_index (0, 0, 0,0,0);
+            ssl_ctx_mngr_index_ = ::SSL_CTX_get_ex_new_index (0, nullptr, nullptr,nullptr,nullptr);
             if (ssl_ctx_mngr_index_ < 0)
               {
                 INET_ERROR (1, (LM_ERROR, DLINFO
@@ -38,7 +38,7 @@ namespace ACE
               }
           }
 
-        this->ssl_ctx_ = ssl_ctx == 0 ? ACE_SSL_Context::instance () : ssl_ctx;
+        this->ssl_ctx_ = ssl_ctx == nullptr ? ACE_SSL_Context::instance () : ssl_ctx;
         ::SSL_CTX_set_ex_data (this->ssl_ctx_->context (), ssl_ctx_mngr_index_, this);
         this->ssl_ctx_->default_verify_callback (extern_C_verify_certificate_callback);
         ::SSL_CTX_set_default_passwd_cb (ssl_ctx->context(), extern_C_passwd_callback);

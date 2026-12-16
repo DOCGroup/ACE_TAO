@@ -45,12 +45,12 @@ public:
   Name_Binding *fetch (char const *name)
   {
     ACE_NS_WString value;
-    char *type = 0;
+    char *type {};
 
     if (this->resolve (name, value, type) != 0 ||
         value.length () < 1)
       {
-        return 0;
+        return nullptr;
       }
 
     Name_Binding *rval =

@@ -19,7 +19,7 @@ void
 Server_Timer::activate ()
 {
   ACE_Time_Value tv (0, 20000);
-  this->reactor()->schedule_timer (this, 0, tv, tv);
+  this->reactor()->schedule_timer (this, nullptr, tv, tv);
 }
 
 int

@@ -92,7 +92,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  Fixed_Priority_Scheduler* scheduler=0;
+  Fixed_Priority_Scheduler* scheduler {};
   RTScheduling::Current_var current;
   int prio;
   int max_prio;
@@ -231,8 +231,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
               sched_param.base_priority = 0;
               CORBA::Policy_var sched_param_policy
                 = scheduler->create_segment_scheduling_parameter (sched_param);
-              CORBA::Policy_ptr implicit_sched_param = 0;
-              current->begin_scheduling_segment (0,
+              CORBA::Policy_ptr implicit_sched_param {};
+              current->begin_scheduling_segment (nullptr,
                                                  sched_param_policy.in (),
                                                  implicit_sched_param);
             }
@@ -245,7 +245,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
             if (enable_dynamic_scheduling)
             {
-              current->end_scheduling_segment (0);
+              current->end_scheduling_segment (nullptr);
             }
         }
 
@@ -316,7 +316,7 @@ Worker::svc ()
       CORBA::Policy_var sched_param_policy
         = scheduler_->create_segment_scheduling_parameter (sched_param);
 
-      CORBA::Policy_ptr implicit_sched_param = 0;
+      CORBA::Policy_ptr implicit_sched_param {};
       ACE_DEBUG ((LM_DEBUG, "(%t|%T):before begin_sched_segment\n"));
       scheduler_current_->begin_scheduling_segment (name,
                                                     sched_param_policy.in (),

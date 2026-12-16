@@ -100,7 +100,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                      inarg,
                      outarg.out ());
 
-      char const *any_reply;
+      char const *any_reply {};
       outarg >>= any_reply;
 
       ACE_DEBUG ((LM_DEBUG,

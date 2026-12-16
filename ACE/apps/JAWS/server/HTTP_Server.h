@@ -113,7 +113,7 @@ public:
                            ACE_Thread_Manager &tm,
                            int &grp_id,
                            HTTP_Handler_Factory &factory);
-  int open (void *args = 0) override;
+  int open (void *args = nullptr) override;
   int close (u_long) override;
   int svc () override;
 

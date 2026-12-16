@@ -567,14 +567,14 @@ public:
 
 private:
   /// Pointer to the wfmo_reactor's timer queue.
-  ACE_Timer_Queue *timer_queue_;
+  ACE_Timer_Queue *timer_queue_ {};
 
   /**
    * Called when the notification event waited on by
    * @c ACE_WFMO_Reactor is signaled.  This dequeues all pending
    * ACE_Event_Handlers and dispatches them.
    */
-  virtual int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0);
+  virtual int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr);
 
   /// An auto event is used so that we can signal() it to wakeup one
   /// thread up (e.g., when the @c notify method is called).

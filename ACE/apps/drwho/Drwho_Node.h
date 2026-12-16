@@ -32,13 +32,13 @@ public:
   char const *get_real_name ();
   char const *set_real_name (char const *);
 
-  char const *key_name1_;
-  char const *key_name2_;
-  char const *tty_name_;
+  char const *key_name1_ {};
+  char const *key_name2_ {};
+  char const *tty_name_ {};
   int idle_time_;
   int active_count_;
   int inactive_count_;
-  Drwho_Node *next_;
+  Drwho_Node *next_ {};
 };
 
 #endif /* _DRWHO_NODE_H */

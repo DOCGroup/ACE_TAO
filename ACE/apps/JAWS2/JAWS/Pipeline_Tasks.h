@@ -18,7 +18,7 @@ class JAWS_Export JAWS_Pipeline_Handler
 public:
   JAWS_Pipeline_Handler ();
   virtual ~JAWS_Pipeline_Handler ();
-  int put (ACE_Message_Block *mb, ACE_Time_Value *tv = 0) override;
+  int put (ACE_Message_Block *mb, ACE_Time_Value *tv = nullptr) override;
   int handle_put (JAWS_Data_Block *data, ACE_Time_Value *tv) override = 0;
 
   virtual JAWS_Dispatch_Policy * policy ();
@@ -31,7 +31,7 @@ private:
 class JAWS_Pipeline_Accept_Task : public JAWS_Pipeline_Handler
 {
 public:
-  int put (ACE_Message_Block *mb, ACE_Time_Value *tv = 0) override;
+  int put (ACE_Message_Block *mb, ACE_Time_Value *tv = nullptr) override;
   int handle_put (JAWS_Data_Block *data, ACE_Time_Value *tv) override;
 
   virtual JAWS_IO_Handler * new_handler (JAWS_Data_Block *data);
@@ -40,7 +40,7 @@ public:
 class JAWS_Pipeline_Done_Task : public JAWS_Pipeline_Handler
 {
 public:
-  int put (ACE_Message_Block *mb, ACE_Time_Value *tv = 0) override;
+  int put (ACE_Message_Block *mb, ACE_Time_Value *tv = nullptr) override;
   int handle_put (JAWS_Data_Block *data, ACE_Time_Value *tv) override;
 };
 

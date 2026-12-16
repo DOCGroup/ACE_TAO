@@ -277,7 +277,7 @@ ACE_Service_Repository::find_i (ACE_TCHAR const name[],
 
   for (iter = this->service_array_.begin(); iter != this->service_array_.end(); ++iter)
     {
-      if ((*iter).second != 0 // skip any empty slots
+      if ((*iter).second != nullptr // skip any empty slots
           && ACE_OS::strcmp (name, (*iter).second->name ()) == 0)
       {
         break;

@@ -45,7 +45,7 @@ public:
 protected:
   /// Pointer to a @c Notifier_Handler that's used to inform Consumers
   /// that events of interest have occurred.
-    Notifier_Handler *notifier_;
+    Notifier_Handler *notifier_ {};
 };
 
 #endif /* SUPPLIER_INPUT_HANDLER_H */

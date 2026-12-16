@@ -205,7 +205,7 @@ ACE_INLINE ACE_SignalHandler
 signal (int signum, ACE_SignalHandler func)
 {
   if (signum == 0)
-    return 0;
+    return nullptr;
   else
     {
 #if (defined ACE_WIN32) || \
@@ -238,7 +238,7 @@ sigsuspend (const sigset_t *s)
 #if defined (ACE_HAS_SIGSUSPEND)
   sigset_t sigset;
 
-  if (s == 0)
+  if (s == nullptr)
     {
       ACE_OS::sigemptyset (&sigset);
       s = &sigset;

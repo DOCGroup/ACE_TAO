@@ -48,7 +48,7 @@ FTP_Server_Callback::receive_frame (ACE_Message_Block *frame,
                                     ACE_Addr const &)
 {
   ACE_DEBUG ((LM_DEBUG,"FTP_Server_Callback::receive_frame\n"));
-  while (frame != 0)
+  while (frame != nullptr)
     {
       int result = ACE_OS::fwrite (frame->rd_ptr (),
                                    frame->length (),

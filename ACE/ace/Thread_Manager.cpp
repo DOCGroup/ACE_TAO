@@ -230,7 +230,7 @@ ACE_Thread_Descriptor::at_exit (void *object,
    }
   else
    {
-     ACE_At_Thread_Exit* cleanup = nullptr;
+     ACE_At_Thread_Exit* cleanup {};
      ACE_NEW_RETURN (cleanup,
                      ACE_At_Thread_Exit_Func (object,
                                               cleanup_hook,
@@ -592,7 +592,7 @@ ACE_Thread_Manager::spawn_i (ACE_THR_FUNC func,
   // Reset thread descriptor status
   new_thr_desc->reset (this);
 
-  ACE_Thread_Adapter *thread_args = nullptr;
+  ACE_Thread_Adapter *thread_args {};
 # if defined (ACE_HAS_WIN32_STRUCTURED_EXCEPTIONS)
   ACE_NEW_RETURN (thread_args,
                   ACE_Thread_Adapter (func,
@@ -817,7 +817,7 @@ ACE_Thread_Manager::append_thr (ACE_thread_t t_id,
                                 ACE_Thread_Descriptor *td)
 {
   ACE_TRACE ("ACE_Thread_Manager::append_thr");
-  ACE_Thread_Descriptor *thr_desc = nullptr;
+  ACE_Thread_Descriptor *thr_desc {};
 
   if (td == nullptr)
     {
@@ -972,7 +972,7 @@ ACE_Thread_Manager::remove_thr (ACE_Thread_Descriptor *td,
 void
 ACE_Thread_Manager::remove_thr_all ()
 {
-  ACE_Thread_Descriptor *td = nullptr;
+  ACE_Thread_Descriptor *td {};
 
   while ((td = this->thr_list_.delete_head ()) != nullptr)
     {
@@ -1122,7 +1122,7 @@ ACE_Thread_Manager::kill_thr (ACE_Thread_Descriptor *td, int signum)
   ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1)); \
   ACE_ASSERT (this->thr_to_be_removed_.is_empty ()); \
   ACE_FIND (this->find_thread (t_id), ptr); \
-  if (ptr == 0) \
+  if (ptr == nullptr) \
     { \
       errno = ENOENT; \
       return -1; \
@@ -1130,7 +1130,7 @@ ACE_Thread_Manager::kill_thr (ACE_Thread_Descriptor *td, int signum)
   int const result = OP (ptr, ARG); \
   ACE_Errno_Guard error (errno); \
   while (! this->thr_to_be_removed_.is_empty ()) { \
-    ACE_Thread_Descriptor * td = nullptr; \
+    ACE_Thread_Descriptor * td {}; \
     this->thr_to_be_removed_.dequeue_head (td); \
     this->remove_thr (td, 1); \
   } \
@@ -1768,7 +1768,7 @@ ACE_Thread_Manager::wait (ACE_Time_Value const *timeout,
         this->remove_thr_all ();
 
 #if !defined (ACE_HAS_VXTHREADS)
-  ACE_Thread_Descriptor_Base* item = nullptr;
+  ACE_Thread_Descriptor_Base* item {};
   while ((item = this->terminated_thr_list_.delete_head ()) != nullptr)
     {
       term_thr_list_copy.insert_tail (item);

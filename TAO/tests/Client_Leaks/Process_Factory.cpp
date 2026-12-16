@@ -17,7 +17,7 @@ Process_Factory::shutdown_received ()
 Test::Process_ptr
 Process_Factory::create_new_process ()
 {
-  Startup_Callback *startup_callback_impl;
+  Startup_Callback *startup_callback_impl {};
   ACE_NEW_THROW_EX (startup_callback_impl,
                     Startup_Callback,
                     CORBA::NO_MEMORY ());
@@ -44,7 +44,7 @@ Process_Factory::create_new_process ()
   ACE_TCHAR const* argv[3] = {
     ACE_TEXT("child"),
     ACE_TEXT_CHAR_TO_TCHAR(ior.in ()),
-    0};
+    nullptr};
 
   ACE_Process_Options options;
 #if !defined(ACE_WIN32)

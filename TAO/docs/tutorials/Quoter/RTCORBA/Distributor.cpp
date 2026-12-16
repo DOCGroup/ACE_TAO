@@ -103,7 +103,7 @@ set_distributor_reference (CORBA::ORB_ptr orb,
       // bootstrapping.
       CORBA::String_var str = orb->object_to_string (obj);
       FILE *output_file = ACE_OS::fopen (ior.c_str (), "w");
-      if (output_file == 0)
+      if (output_file == nullptr)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot open output file for writing IOR: %s\n",
                            ior.c_str ()),

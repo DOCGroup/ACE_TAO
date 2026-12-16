@@ -17,12 +17,12 @@ DSI_Simple_Server::invoke (CORBA::ServerRequest_ptr request)
 
   CORBA::Request_var target_request;
 
-  this->target_->_create_request (0, // ctx
+  this->target_->_create_request (nullptr, // ctx
                                   request->operation (),
                                   list,
-                                  0, // result
-                                  0, // exception_list,
-                                  0, // context_list,
+                                  nullptr, // result
+                                  nullptr, // exception_list,
+                                  nullptr, // context_list,
                                   target_request.inout (),
                                   0);
 

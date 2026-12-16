@@ -25,7 +25,7 @@ public:
   TYPE type_;
 
   /// Asynchronous completion token associated with the timer.
-  void const *act_;
+  void const *act_ {};
 
   /// Flag to check if the timer is recurring.
   int recurring_timer_;
@@ -129,7 +129,7 @@ private:
   TYPE type_;
 
   /// Asynchronous completion token associated with the timer.
-  void const *act_;
+  void const *act_ {};
 
   /// Time until the timer expires.
   ACE_Time_Value timer_value_;
@@ -139,10 +139,10 @@ private:
   ACE_Time_Value interval_;
 
   /// Pointer to previous timer.
-  ACE_Timer_Node_T<TYPE> *prev_;
+  ACE_Timer_Node_T<TYPE> *prev_ {};
 
   /// Pointer to next timer.
-  ACE_Timer_Node_T<TYPE> *next_;
+  ACE_Timer_Node_T<TYPE> *next_ {};
 
   /// Id of this timer (used to cancel timers before they expire).
   long timer_id_;

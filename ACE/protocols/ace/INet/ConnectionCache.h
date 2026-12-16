@@ -72,7 +72,7 @@ namespace ACE
               ConnectionKey const& key () const;
 
             private:
-              ConnectionKey* key_;
+              ConnectionKey* key_ {};
               bool delete_key_;
           };
 
@@ -154,7 +154,7 @@ namespace ACE
 
             private:
               State state_;
-              connection_type* connection_;
+              connection_type* connection_ {};
           };
 
         /**

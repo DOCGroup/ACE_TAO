@@ -26,7 +26,7 @@ TAO_RT_Object_Adapter_Factory::create (TAO_ORB_Core *orb_core)
                   TAO_Object_Adapter (orb_core->server_factory ()->
                                         active_object_map_creation_parameters (),
                                       *orb_core),
-                  0);
+                  nullptr);
 
   // Create and register the RT servant dispatcher.
   TAO_RT_Servant_Dispatcher *rt_servant_dispatcher = nullptr;

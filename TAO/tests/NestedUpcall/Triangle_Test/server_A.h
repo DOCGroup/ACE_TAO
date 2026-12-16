@@ -59,7 +59,7 @@ private:
   int argc_;
 
   /// commandline arguments.
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 };
 
 #endif /* _TRIANGLE_TEST_OBJECT_A_SERVER_H */

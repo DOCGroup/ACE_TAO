@@ -57,7 +57,7 @@ TAO_DTP_Config::init (int argc, ACE_TCHAR* argv[])
 {
   TAO_DTP_Definition entry;
 
-  ACE_TCHAR *name = nullptr;
+  ACE_TCHAR *name {};
   bool overwrite = false;
 
   int curarg = 0;
@@ -228,12 +228,12 @@ TAO_DTP_Config::parse_long (int &curarg,
                                    int argc, ACE_TCHAR *argv[],
                                    ACE_TCHAR const *match, long &value)
 {
-  ACE_TCHAR *str;
+  ACE_TCHAR *str {};
   int result = this->parse_string (curarg, argc, argv, match, str);
   if (result < 1)
     return result;
 
-  ACE_TCHAR *err = nullptr;
+  ACE_TCHAR *err {};
   value = ACE_OS::strtol (str, &err, 10);
   if (err && *err != 0)
     {

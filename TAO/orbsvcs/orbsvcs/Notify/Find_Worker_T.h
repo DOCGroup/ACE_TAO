@@ -48,7 +48,7 @@ protected:
   TAO_Notify_Object::ID id_;
 
   /// The result
-  TYPE* result_;
+  TYPE* result_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

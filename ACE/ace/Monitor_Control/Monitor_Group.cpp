@@ -23,7 +23,7 @@ namespace ACE
     {
       for (MEMBERS_ITERATOR i (this->members_); !i.done (); i.advance ())
         {
-          Monitor_Base **member;
+          Monitor_Base **member {};
           i.next (member);
           (*member)->update ();
         }
@@ -52,7 +52,7 @@ namespace ACE
     {
       for (MEMBERS_ITERATOR i (this->members_); !i.done (); i.advance ())
         {
-          Monitor_Base **member = nullptr;
+          Monitor_Base **member {};
           i.next (member);
           (*member)->clear ();
         }

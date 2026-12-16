@@ -32,14 +32,14 @@ class ACE_Condition<ACE_Null_Mutex>
 {
 public:
   ACE_Condition (ACE_Null_Mutex const &m,
-                 ACE_TCHAR const * = 0,
-                 void * = 0)
+                 ACE_TCHAR const * = nullptr,
+                 void * = nullptr)
     : mutex_ (const_cast<ACE_Null_Mutex &> (m)) {}
 
   ACE_Condition (ACE_Null_Mutex const &m,
                  ACE_Condition_Attributes const &,
-                 ACE_TCHAR const * = 0,
-                 void * = 0)
+                 ACE_TCHAR const * = nullptr,
+                 void * = nullptr)
   : mutex_ (const_cast<ACE_Null_Mutex &> (m)) {}
 
   ~ACE_Condition () = default;
@@ -48,11 +48,11 @@ public:
   int remove () {return 0;}
 
   /// Returns -1 with @c errno == @c ETIME.
-  int wait (ACE_Time_Value const * = 0) {errno = ETIME; return -1;}
+  int wait (ACE_Time_Value const * = nullptr) {errno = ETIME; return -1;}
 
   /// Returns -1 with @c errno == @c ETIME.
   int wait (ACE_Null_Mutex &,
-            ACE_Time_Value const * = 0) {errno = ETIME; return -1;}
+            ACE_Time_Value const * = nullptr) {errno = ETIME; return -1;}
 
   /// Returns 0.
   int signal () {return 0;}

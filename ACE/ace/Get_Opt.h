@@ -365,7 +365,7 @@ public:
    * write code that relies on this member being public; use the
    * @c opt_arg() accessor method instead.
    */
-  ACE_TCHAR *optarg;
+  ACE_TCHAR *optarg {};
 
 private:
   /**
@@ -448,7 +448,7 @@ private:
    * If this is zero, or a null string, it means resume the scan
    * by advancing to the next @c argv-element.
    */
-  ACE_TCHAR *nextchar_;
+  ACE_TCHAR *nextchar_ {};
 
   /// Most recently matched short option character.
   int optopt_;
@@ -465,7 +465,7 @@ private:
   int nonopt_end_;
 
   /// Points to the long_option found on last call to <operator()>.
-  ACE_Get_Opt_Long_Option *long_option_;
+  ACE_Get_Opt_Long_Option *long_option_ {};
 
   /// Array of long options.
   ACE_Array<ACE_Get_Opt_Long_Option*> long_opts_;

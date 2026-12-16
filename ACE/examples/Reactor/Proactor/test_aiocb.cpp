@@ -148,11 +148,11 @@ Test_Aio::do_aio ()
     {
       return_val = aio_suspend (list_aiocb,
                                 2,
-                                0);
+                                nullptr);
       cerr << "Return value :" << return_val << endl;
 
       // Analyze return and error values.
-      if (list_aiocb[0] != 0)
+      if (list_aiocb[0] != nullptr)
         {
           if (aio_error (list_aiocb [0]) != EINPROGRESS)
             {
@@ -166,14 +166,14 @@ Test_Aio::do_aio ()
                   // Successful. Store the pointer somewhere and make the
                   // entry NULL in the list.
                   this->aiocb_write_ = list_aiocb [0];
-                  list_aiocb [0] = 0;
+                  list_aiocb [0] = nullptr;
                 }
             }
           else
             cout << "AIO write in progress" << endl;
         }
 
-      if (list_aiocb[1] != 0)
+      if (list_aiocb[1] != nullptr)
         {
           if (aio_error (list_aiocb [1]) != EINPROGRESS)
             {
@@ -188,7 +188,7 @@ Test_Aio::do_aio ()
                   // Successful. Store the pointer somewhere and make the
                   // entry NULL in the list.
                   this->aiocb_read_ = list_aiocb [1];
-                  list_aiocb [1] = 0;
+                  list_aiocb [1] = nullptr;
                   this->buffer_read_[read_return] = '\0';
                 }
             }

@@ -64,7 +64,7 @@ public:
   void set_orb_manager (TAO_ORB_Manager *orb_manager);
 
   /// The ORB manager.
-  TAO_ORB_Manager *orb_manager_;
+  TAO_ORB_Manager *orb_manager_ {};
 
 private:
   /// ORB pointer.

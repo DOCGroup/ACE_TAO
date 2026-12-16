@@ -422,13 +422,13 @@ protected:
   size_t environment_argv_index_;
 
   /// Pointer to buffer of the environment settings.
-  ACE_TCHAR *environment_buf_;
+  ACE_TCHAR *environment_buf_ {};
 
   /// Size of the environment buffer. Configurable
   size_t environment_buf_len_;
 
   /// Pointers into environment_buf_.
-  ACE_TCHAR **environment_argv_;
+  ACE_TCHAR **environment_argv_ {};
 
   /// Maximum number of environment variables. Configurable
   size_t max_environment_args_;
@@ -443,11 +443,11 @@ protected:
   bool command_line_argv_calculated_;
 
   /// Pointer to buffer of command-line arguments.  E.g., "-f foo -b bar".
-  ACE_TCHAR *command_line_buf_;
+  ACE_TCHAR *command_line_buf_ {};
 
   /// Pointer to copy of command-line arguments, which is needed when
   /// converting a command-line string into a command-line argv.
-  ACE_TCHAR *command_line_copy_;
+  ACE_TCHAR *command_line_copy_ {};
 
   /// Max length of command_line_buf_
   size_t command_line_buf_len_;
@@ -456,7 +456,7 @@ protected:
   size_t max_command_line_args_;
 
   /// Argv-style command-line arguments.
-  ACE_TCHAR **command_line_argv_;
+  ACE_TCHAR **command_line_argv_ {};
 
   /// Process-group on Unix; unused on Win32.
   pid_t process_group_;

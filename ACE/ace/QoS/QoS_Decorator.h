@@ -56,7 +56,7 @@ public:
 
 private:
   /// The event handler that is decorated by this class.
-  ACE_Event_Handler *event_handler_;
+  ACE_Event_Handler *event_handler_ {};
 };
 
 /**
@@ -94,7 +94,7 @@ private:
   ACE_QoS_Event_Handler (ACE_QoS_Decorator_Base *decorator_base);
 
   /// Used to get to the RAPI file descriptor for QoS Events.
-  ACE_QoS_Session *qos_session_;
+  ACE_QoS_Session *qos_session_ {};
 
   /// Requests on the class are forwarded to this base class;
   ACE_QoS_Decorator_Base *decorator_base_;
@@ -146,11 +146,11 @@ private:
 
   /// Passed to the ACE_QoS_Event_Handler for retrieving the RAPI
   /// session specific information like rapi_fd.
-  ACE_QoS_Session *qos_session_;
+  ACE_QoS_Session *qos_session_ {};
 
   /// If the application wants to use an instance of Reactor other
   /// than the Singleton one.
-  ACE_Reactor *reactor_;
+  ACE_Reactor *reactor_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

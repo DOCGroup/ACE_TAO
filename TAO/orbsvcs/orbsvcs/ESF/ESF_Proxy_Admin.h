@@ -115,7 +115,7 @@ private:
   using Collection = TAO_ESF_Proxy_Collection<PROXY>;
 
   /// The proxy collection object
-  Collection *collection_;
+  Collection *collection_ {};
 };
 
 template <class COUNTED>

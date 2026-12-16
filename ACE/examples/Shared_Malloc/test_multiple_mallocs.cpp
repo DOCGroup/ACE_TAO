@@ -52,7 +52,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
                                &response_options),
                   1);
   std::unique_ptr <TEST_MALLOC> shmem_response (ptr);
-  void *data = nullptr;
+  void *data {};
 
   // If we find "foo" then we're running the "second" time, so we must
   // release the resources.

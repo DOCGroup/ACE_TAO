@@ -196,7 +196,7 @@ init (int config_count,
   std::unique_ptr<RtecScheduler::Config_Info> new_config_info_ptr;
   for (i = 0; i < config_count; ++i)
     {
-      RtecScheduler::Config_Info* new_config_info;
+      RtecScheduler::Config_Info* new_config_info {};
       ACE_NEW_THROW_EX (new_config_info,
                         RtecScheduler::Config_Info,
                         CORBA::NO_MEMORY ());
@@ -243,13 +243,13 @@ init (int config_count,
     }
 
   // Add RT_Infos to scheduler
-  TAO_RT_Info_Ex* new_rt_info;
+  TAO_RT_Info_Ex* new_rt_info {};
   for (int num_rt_infos = 0; num_rt_infos < rt_info_count; ++num_rt_infos)
     {
       new_rt_info = create_i (rt_info [num_rt_infos].entry_point,
                               rt_info [num_rt_infos].handle, 1);
 
-      if (new_rt_info == 0)
+      if (new_rt_info == nullptr)
         {
           throw RtecScheduler::INTERNAL ();
         }
@@ -313,7 +313,7 @@ TAO_Reconfig_Scheduler<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::close ()
 
   // Unbind and delete each RT_Info in the map: this also cleans up
   // all the entries and tuples associated with each RT_Info.
-  TAO_RT_Info_Ex *rt_info = nullptr;
+  TAO_RT_Info_Ex *rt_info {};
   RtecScheduler::handle_t handle;
   while (rt_info_map_.current_size () > 0)
     {
@@ -341,7 +341,7 @@ TAO_Reconfig_Scheduler<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::close ()
 
   // Delete each Config_Info in the map.
   RtecScheduler::Preemption_Priority_t config_priority;
-  RtecScheduler::Config_Info *config_info = nullptr;
+  RtecScheduler::Config_Info *config_info {};
   while (config_info_map_.current_size () > 0)
     {
       config_priority = (*config_info_map_.begin ()).ext_id_;
@@ -356,7 +356,7 @@ TAO_Reconfig_Scheduler<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::close ()
     }
 
   // Delete each dependency set in the caller map
-  RtecScheduler::Dependency_Set *dependency_set = nullptr;
+  RtecScheduler::Dependency_Set *dependency_set {};
   while (calling_dependency_set_map_.current_size () > 0)
     {
       handle = (*calling_dependency_set_map_.begin ()).ext_id_;
@@ -475,14 +475,14 @@ get (RtecScheduler::handle_t handle)
                       RtecScheduler::SYNCHRONIZATION_FAILURE ());
 
   // Find the RT_Info in the hash map.
-  TAO_RT_Info_Ex *rt_info = nullptr;
+  TAO_RT_Info_Ex *rt_info {};
   if (rt_info_map_.find (handle, rt_info) != 0)
     {
       throw RtecScheduler::UNKNOWN_TASK ();
     }
 
   // Allocate a new RT_Info
-  RtecScheduler::RT_Info* new_info;
+  RtecScheduler::RT_Info* new_info {};
   ACE_NEW_THROW_EX (new_info,
                     RtecScheduler::RT_Info,
                     CORBA::NO_MEMORY ());
@@ -517,13 +517,13 @@ set (::RtecScheduler::handle_t handle,
                       RtecScheduler::SYNCHRONIZATION_FAILURE ());
 
   // Look up the RT_Info by its handle, throw an exception if it's not there.
-  TAO_RT_Info_Ex *rt_info_ptr = nullptr;
+  TAO_RT_Info_Ex *rt_info_ptr {};
   if (rt_info_map_.find (handle, rt_info_ptr) != 0)
     {
       throw RtecScheduler::UNKNOWN_TASK ();
     }
 
-  if (rt_info_ptr == 0)
+  if (rt_info_ptr == nullptr)
     {
       throw RtecScheduler::INTERNAL ();
     }
@@ -572,12 +572,12 @@ reset (RtecScheduler::handle_t handle,
                       RtecScheduler::SYNCHRONIZATION_FAILURE ());
 
   // Look up the RT_Info by its handle, throw an exception if it's not there.
-  TAO_RT_Info_Ex *rt_info_ptr = nullptr;
+  TAO_RT_Info_Ex *rt_info_ptr {};
   if (rt_info_map_.find (handle, rt_info_ptr) != 0)
     {
       throw RtecScheduler::UNKNOWN_TASK ();
     }
-  if (rt_info_ptr == 0)
+  if (rt_info_ptr == nullptr)
     {
       throw RtecScheduler::INTERNAL ();
     }
@@ -630,13 +630,13 @@ set_seq (RtecScheduler::RT_Info_Set const& infos)
   for (u_int i = 0; i < infos.length (); ++i)
     {
       // Look up the RT_Info by its handle, throw an exception if it's not there.
-      TAO_RT_Info_Ex *rt_info_ptr = nullptr;
+      TAO_RT_Info_Ex *rt_info_ptr {};
       if (rt_info_map_.find (infos[i].handle, rt_info_ptr) != 0)
         {
           throw RtecScheduler::UNKNOWN_TASK ();
         }
 
-      if (rt_info_ptr == 0)
+      if (rt_info_ptr == nullptr)
         {
           throw RtecScheduler::INTERNAL ();
         }
@@ -682,7 +682,7 @@ reset_seq (RtecScheduler::RT_Info_Set const& infos)
   ACE_GUARD_THROW_EX (ACE_LOCK, ace_mon, this->mutex_,
                       RtecScheduler::SYNCHRONIZATION_FAILURE ());
 
-  TAO_RT_Info_Ex *rt_info_ptr = nullptr;
+  TAO_RT_Info_Ex *rt_info_ptr {};
   u_int i;
 
   for (i = 0; i < infos.length (); ++i)
@@ -719,7 +719,7 @@ reset_seq (RtecScheduler::RT_Info_Set const& infos)
           throw RtecScheduler::UNKNOWN_TASK ();
         }
 
-      if (rt_info_ptr == 0)
+      if (rt_info_ptr == nullptr)
     {
           throw RtecScheduler::INTERNAL ();
         }
@@ -760,7 +760,7 @@ replace_seq (RtecScheduler::RT_Info_Set const& infos)
   ACE_GUARD_THROW_EX (ACE_LOCK, ace_mon, this->mutex_,
                       RtecScheduler::SYNCHRONIZATION_FAILURE ());
 
-  TAO_RT_Info_Ex *rt_info_ptr = nullptr;
+  TAO_RT_Info_Ex *rt_info_ptr {};
 
   for (typename RT_INFO_MAP::iterator info_iter (this->rt_info_map_);
        info_iter.done () == 0;
@@ -807,7 +807,7 @@ replace_seq (RtecScheduler::RT_Info_Set const& infos)
           throw RtecScheduler::UNKNOWN_TASK ();
     }
 
-      if (rt_info_ptr == 0)
+      if (rt_info_ptr == nullptr)
     {
           throw RtecScheduler::INTERNAL ();
         }
@@ -866,7 +866,7 @@ priority (RtecScheduler::handle_t handle,
   // adaptive transition.  For now, go ahead and return whatever
   // priority is there, even if the RT_Info_Ex is disabled.
 
-  TAO_RT_Info_Ex *rt_info = nullptr;
+  TAO_RT_Info_Ex *rt_info {};
   if (rt_info_map_.find (handle, rt_info) != 0)
     {
       throw RtecScheduler::UNKNOWN_TASK ();
@@ -1028,13 +1028,13 @@ set_rt_info_enable_state (RtecScheduler::handle_t handle,
                       RtecScheduler::SYNCHRONIZATION_FAILURE ());
 
   // Look up the RT_Info by its handle, throw an exception if it's not there.
-  TAO_RT_Info_Ex *rt_info_ptr = nullptr;
+  TAO_RT_Info_Ex *rt_info_ptr {};
   if (rt_info_map_.find (handle, rt_info_ptr) != 0)
     {
       throw RtecScheduler::UNKNOWN_TASK ();
     }
 
-  if (rt_info_ptr == 0)
+  if (rt_info_ptr == nullptr)
     {
       throw RtecScheduler::INTERNAL ();
     }
@@ -1061,13 +1061,13 @@ set_rt_info_enable_state_seq (RtecScheduler::RT_Info_Enable_State_Pair_Set const
   for (u_int i = 0; i < pair_set.length (); ++i)
     {
       // Look up the RT_Info by its handle, throw an exception if it's not there.
-      TAO_RT_Info_Ex *rt_info_ptr = nullptr;
+      TAO_RT_Info_Ex *rt_info_ptr {};
       if (rt_info_map_.find (pair_set[i].handle, rt_info_ptr) != 0)
         {
           throw RtecScheduler::UNKNOWN_TASK ();
         }
 
-      if (rt_info_ptr == 0)
+      if (rt_info_ptr == nullptr)
         {
           throw RtecScheduler::INTERNAL ();
         }
@@ -1106,7 +1106,7 @@ compute_scheduling (CORBA::Long minimum_priority,
   ORBSVCS_DEBUG ((LM_TRACE, "Schedule prepared.\n"));
   ORBSVCS_DEBUG ((LM_TRACE, "Dumping to stdout.\n"));
   ACE_Scheduler_Factory::dump_schedule (*(infos.ptr()), *(dependencies.ptr()), *(configs.ptr()),
-                                            *(anomalies.ptr()), 0);
+                                            *(anomalies.ptr()), nullptr);
   ORBSVCS_DEBUG ((LM_TRACE, "Dump done.\n"));
 #endif // SCHEDULER_DUMP
 
@@ -1237,7 +1237,7 @@ recompute_scheduling (CORBA::Long /* minimum_priority */,
 
   // @@ TODO: record any scheduling anomalies in a set within the scheduler,
   //          storing the maximum severity level recorded so far.
-  if (anomalies.ptr () == 0)
+  if (anomalies.ptr () == nullptr)
     {
       ACE_NEW_THROW_EX (anomalies,
                         RtecScheduler::Scheduling_Anomaly_Set (0),
@@ -1273,7 +1273,7 @@ get_rt_info_set (RtecScheduler::RT_Info_Set_out infos)
 {
   // return the set of scheduled RT_Infos
 
-  if (infos.ptr () == 0)
+  if (infos.ptr () == nullptr)
     {
       ACE_NEW_THROW_EX (infos,
                         RtecScheduler::RT_Info_Set (this->rt_info_count_),
@@ -1281,7 +1281,7 @@ get_rt_info_set (RtecScheduler::RT_Info_Set_out infos)
     }
 
   infos->length (this->rt_info_count_);
-  TAO_RT_Info_Ex* rt_info = nullptr;
+  TAO_RT_Info_Ex* rt_info {};
   for (typename RT_INFO_MAP::iterator info_iter (this->rt_info_map_);
        info_iter.done () == 0;
        ++info_iter)
@@ -1304,12 +1304,12 @@ get_dependency_set (RtecScheduler::Dependency_Set_out dependencies)
 {
   // Return the set of dependencies: just need to iterate over one of the maps.
 
-  if (dependencies.ptr () == 0)
+  if (dependencies.ptr () == nullptr)
     {
       dependencies = new RtecScheduler::Dependency_Set (this->dependency_count_);
     }
   dependencies->length (this->dependency_count_);
-  RtecScheduler::Dependency_Set *dependency_set = nullptr;
+  RtecScheduler::Dependency_Set *dependency_set {};
   int i = 0;
   for (typename DEPENDENCY_SET_MAP::iterator
          dependency_iter (this->called_dependency_set_map_);
@@ -1344,7 +1344,7 @@ get_config_info_set (RtecScheduler::Config_Info_Set_out configs)
 {
   // Return the set of scheduled Config_Infos.
 
-  if (configs.ptr () == 0)
+  if (configs.ptr () == nullptr)
     {
       ACE_NEW_THROW_EX (configs,
                         RtecScheduler::Config_Info_Set(this->
@@ -1353,7 +1353,7 @@ get_config_info_set (RtecScheduler::Config_Info_Set_out configs)
     }
 
   configs->length (this->config_info_count_);
-  RtecScheduler::Config_Info* config_info = nullptr;
+  RtecScheduler::Config_Info* config_info {};
   for (typename CONFIG_INFO_MAP::iterator config_iter (this->config_info_map_);
        config_iter.done () == 0;
        ++config_iter)
@@ -1390,7 +1390,7 @@ dispatch_configuration (RtecScheduler::Preemption_Priority_t p_priority,
       throw RtecScheduler::NOT_SCHEDULED ();
     }
 
-  RtecScheduler::Config_Info *config_info = nullptr;
+  RtecScheduler::Config_Info *config_info {};
   if (config_info_map_.find (p_priority, config_info) != 0)
     {
       throw RtecScheduler::UNKNOWN_PRIORITY_LEVEL();
@@ -1446,14 +1446,14 @@ get_config_infos (RtecScheduler::Config_Info_Set_out configs)
     }
 
   // return the set of Config_Infos
-  if (configs.ptr () == 0)
+  if (configs.ptr () == nullptr)
     {
       ACE_NEW_THROW_EX (configs,
                         RtecScheduler::Config_Info_Set(this->config_info_count_),
                         CORBA::NO_MEMORY ());
     }
   configs->length (this->config_info_count_);
-  RtecScheduler::Config_Info* config_info = nullptr;
+  RtecScheduler::Config_Info* config_info {};
   for (typename CONFIG_INFO_MAP::iterator config_iter (this->config_info_map_);
        config_iter.done () == 0;
        ++config_iter)
@@ -1481,8 +1481,8 @@ create_i (char const *entry_point,
               " TAO_Reconfig_Scheduler::create_i.\n"));
 #endif /* SCHEDULER_LOGGING */
 
-  TAO_RT_Info_Ex* new_rt_info = nullptr;
-  TAO_Reconfig_Scheduler_Entry* new_sched_entry = nullptr;
+  TAO_RT_Info_Ex* new_rt_info {};
+  TAO_Reconfig_Scheduler_Entry* new_sched_entry {};
   int result = 0;
 
   // If we're ignoring duplicates, check for and return the existing
@@ -1627,7 +1627,7 @@ set_i (TAO_RT_Info_Ex *rt_info,
       TAO_Reconfig_Scheduler_Entry * rse_ptr =
         ACE_LONGLONG_TO_PTR (TAO_Reconfig_Scheduler_Entry *,
                              rt_info->volatile_token);
-      if (rse_ptr == 0)
+      if (rse_ptr == nullptr)
         {
           throw RtecScheduler::INTERNAL ();
         }
@@ -1640,7 +1640,7 @@ set_i (TAO_RT_Info_Ex *rt_info,
       else if (result == 0)  // We did not find an existing tuple.
         {
           // Create a new RT_Info tuple from the passed RT_Info.
-          TAO_RT_Info_Tuple *tuple_ptr = nullptr;
+          TAO_RT_Info_Tuple *tuple_ptr {};
           ACE_NEW_THROW_EX (tuple_ptr,
                             TAO_RT_Info_Tuple (*rt_info),
                             CORBA::NO_MEMORY ());
@@ -1684,7 +1684,7 @@ lookup_i (char const * entry_point)
               " TAO_Reconfig_Scheduler::lookup_i.\n"));
 #endif /* SCHEDULER_LOGGING */
 
-  TAO_RT_Info_Ex *rt_info = nullptr;
+  TAO_RT_Info_Ex *rt_info {};
   if (rt_info_tree_.find (entry_point, rt_info) != 0)
     {
       throw RtecScheduler::UNKNOWN_TASK ();
@@ -1711,7 +1711,7 @@ priority_i (RtecScheduler::handle_t handle,
       throw RtecScheduler::NOT_SCHEDULED ();
     }
 
-  TAO_RT_Info_Ex *rt_info = nullptr;
+  TAO_RT_Info_Ex *rt_info {};
   if (rt_info_map_.find (handle, rt_info) != 0)
     {
       throw RtecScheduler::UNKNOWN_TASK ();
@@ -1973,7 +1973,7 @@ map_dependency_i (RtecScheduler::handle_t key,
               " TAO_Reconfig_Scheduler::map_dependency_i.\n"));
 #endif /* SCHEDULER_LOGGING */
 
-  RtecScheduler::Dependency_Set *dependency_set = nullptr;
+  RtecScheduler::Dependency_Set *dependency_set {};
 
   // Look up the dependency set in the passed map
   if (dependency_map.find (key, dependency_set) != 0)
@@ -2016,7 +2016,7 @@ unmap_dependency_i (RtecScheduler::handle_t key,
               " TAO_Reconfig_Scheduler::unmap_dependency_i.\n"));
 #endif /* SCHEDULER_LOGGING */
 
-  RtecScheduler::Dependency_Set *dependency_set = nullptr;
+  RtecScheduler::Dependency_Set *dependency_set {};
 
   // Try to unbind the matching dependency set from the passed map
   // and if successful, destroy the
@@ -2082,7 +2082,7 @@ map_dependency_enable_state_i (RtecScheduler::handle_t key,
               " TAO_Reconfig_Scheduler::map_dependency_enable_state_i.\n"));
 #endif /* SCHEDULER_LOGGING */
 
-  RtecScheduler::Dependency_Set *dependency_set = nullptr;
+  RtecScheduler::Dependency_Set *dependency_set {};
 
   // Try to unbind the matching dependency set from the passed map
   // and if successful, destroy the
@@ -2430,7 +2430,7 @@ assign_priorities_i ()
 
   // Empty out the previously stored configuration infos, if any.
   RtecScheduler::Preemption_Priority_t config_priority;
-  RtecScheduler::Config_Info *config_info_temp = nullptr;
+  RtecScheduler::Config_Info *config_info_temp {};
   while (config_info_map_.current_size () > 0)
     {
       config_priority = (*config_info_map_.begin ()).ext_id_;
@@ -2701,7 +2701,7 @@ maintain_scheduling_array (ARRAY_ELEMENT_TYPE ** & current_ptr_array,
   if (current_ptr_array_size <= handle)
     {
       long new_size = handle + 1;
-      ARRAY_ELEMENT_TYPE ** new_array = nullptr;
+      ARRAY_ELEMENT_TYPE ** new_array {};
 
       if (current_ptr_array_size > 0)
         {

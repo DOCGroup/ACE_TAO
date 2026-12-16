@@ -164,14 +164,14 @@ public:
 
 #ifdef ACE_MUTEX_USE_PROCESS_LOCK
   /// This lock resides in shared memory.
-  Process_Lock *process_lock_;
+  Process_Lock *process_lock_ {};
 
   /**
    * Remember the name of the mutex if we created it so we can unlink
    * it when we go away (only the actor that initialized the memory
    * can destroy it).
    */
-  ACE_TCHAR const *lockname_;
+  ACE_TCHAR const *lockname_ {};
 #endif /* ACE_MUTEX_USE_PROCESS_LOCK */
 
   /// Mutex type supported by the OS.

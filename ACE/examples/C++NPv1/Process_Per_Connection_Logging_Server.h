@@ -37,7 +37,7 @@ protected:
 
 protected:
   int handle_connections () override;
-  int handle_data (ACE_SOCK_Stream *client = 0) override;
+  int handle_data (ACE_SOCK_Stream *client = nullptr) override;
 
   int run_master (int argc, char *argv[]);
   int run_worker (int argc, char *argv[]);

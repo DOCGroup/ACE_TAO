@@ -35,7 +35,7 @@ StockDistributor_i::subscribe_notifier (::Stock::StockNameConsumer_ptr c,
                                               ::RTCORBA::Priority priority)
 {
   // Get mutual exclusion of the <subscribers_list_>.
-  ACE_WRITE_GUARD_RETURN (ACE_RW_Thread_Mutex, g, lock_, 0);
+  ACE_WRITE_GUARD_RETURN (ACE_RW_Thread_Mutex, g, lock_, nullptr);
 
   // Generate a unique id for the cookie.
   ACE_Utils::UUID uuid;
@@ -58,14 +58,14 @@ StockDistributor_i::subscribe_notifier (::Stock::StockNameConsumer_ptr c,
 ::Stock::StockNameConsumer_ptr
 StockDistributor_i::unsubscribe_notifier (::Stock::Cookie *ck)
 {
-  if (ck == 0)
+  if (ck == nullptr)
     {
       ACE_DEBUG ((LM_DEBUG, "ERROR: Cookie given to unsubscribe_notifier was null\n"));
       return 0;
     }
 
   // Get mutual exclusion of the <subscribers_list_>.
-  ACE_WRITE_GUARD_RETURN (ACE_RW_Thread_Mutex, guard, lock_, 0);
+  ACE_WRITE_GUARD_RETURN (ACE_RW_Thread_Mutex, guard, lock_, nullptr);
 
   ACE_DEBUG ((LM_DEBUG, "Unsubscribing  %s\n", ck->cookie_id ()));
 
@@ -87,7 +87,7 @@ StockDistributor_i::unsubscribe_notifier (::Stock::Cookie *ck)
 ::Stock::StockQuoter_ptr
 StockDistributor_i::provide_quoter_info (::Stock::Cookie *ck)
 {
-  ACE_READ_GUARD_RETURN (ACE_RW_Thread_Mutex, guard, lock_, 0);
+  ACE_READ_GUARD_RETURN (ACE_RW_Thread_Mutex, guard, lock_, nullptr);
 
   try
     {
@@ -276,7 +276,7 @@ StockQuoter_i::get_stock_info (char const * stock_name)
 StockDistributorHome_i::StockDistributorHome_i (CORBA::ORB_ptr orb)
   :     orb_ (CORBA::ORB::_duplicate (orb)),
         rt_poa_ (RTPortableServer::POA::_nil ()),
-        dist_id_ (0)
+        dist_id_ (nullptr)
 {
   // Register this class as a signal handler to catch keyboard interrupts.
   if (orb_->orb_core ()->reactor ()->register_handler (SIGINT, this) == -1)

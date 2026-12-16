@@ -52,7 +52,7 @@ static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
     size_t bt;
     ACE_CDR::ULong msgBufSize=0;
     // read the size of the buffer to follow
-    if ((dataModeStream->recv_n(&msgBufSize, ACE_CDR::LONG_SIZE, 0, &bt)) == -1)
+    if ((dataModeStream->recv_n(&msgBufSize, ACE_CDR::LONG_SIZE, nullptr, &bt)) == -1)
       ACE_ERROR_RETURN((LM_ERROR,
                         ACE_TEXT ("%p\n"),
                         ACE_TEXT ("recv_n")),
@@ -66,7 +66,7 @@ static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
                    0);
 
     // read the buffer
-    if ((dataModeStream->recv_n(msgBuf, msgBufSize, 0, &bt)) == -1)
+    if ((dataModeStream->recv_n(msgBuf, msgBufSize, nullptr, &bt)) == -1)
       ACE_ERROR_RETURN((LM_ERROR,
                         ACE_TEXT ("%p\n"),
                         ACE_TEXT ("recv_n")),
@@ -79,7 +79,7 @@ static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
 
     // send back a 2 byte reply
     ACE_CDR::Short reply;
-    if ((dataModeStream->send_n(&reply, ACE_CDR::SHORT_SIZE, 0, &bt)) == -1)
+    if ((dataModeStream->send_n(&reply, ACE_CDR::SHORT_SIZE, nullptr, &bt)) == -1)
       ACE_ERROR_RETURN((LM_ERROR,
                         ACE_TEXT ("%p\n"),
                         ACE_TEXT ("send_n")),
@@ -160,7 +160,7 @@ static void run_server (ACE_HANDLE handle)
 
   size_t bt;
   // read the header
-  if ((dataModeStream->recv_n(hdrBuf_a, hdrBufSize, 0, &bt)) == -1){
+  if ((dataModeStream->recv_n(hdrBuf_a, hdrBufSize, nullptr, &bt)) == -1){
     ACE_ERROR ((LM_ERROR,
                 ACE_TEXT ("%p\n"),
                 ACE_TEXT ("recv_n")));

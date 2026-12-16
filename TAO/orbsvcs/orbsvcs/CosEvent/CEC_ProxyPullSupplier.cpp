@@ -152,7 +152,7 @@ TAO_CEC_ProxyPullSupplier::pull ()
   if (this->is_connected () == 0)
     throw CosEventComm::Disconnected ();
 
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, queue_lock_, 0);
+  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, queue_lock_, nullptr);
   while (this->queue_.is_empty ())
     {
       this->wait_not_empty_.wait ();
@@ -172,7 +172,7 @@ TAO_CEC_ProxyPullSupplier::try_pull (CORBA::Boolean_out has_event)
   if (this->is_connected () == 0)
     throw CosEventComm::Disconnected ();
 
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, queue_lock_, 0);
+  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, queue_lock_, nullptr);
   CORBA::Any any;
   if (this->queue_.is_empty ())
     {

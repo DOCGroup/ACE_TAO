@@ -60,7 +60,7 @@ TAO_NT_Notify_Service::report_error (ACE_TCHAR const *format,
 {
   ACE_TCHAR msg[100];
   ACE_TEXT_FormatMessage (FORMAT_MESSAGE_FROM_SYSTEM,
-                          0,
+                          nullptr,
                           result,
                           LANG_SYSTEM_DEFAULT,
                           msg,
@@ -95,7 +95,7 @@ TAO_NT_Notify_Service::arg_manip (char *args, DWORD arglen, bool query)
         {
           result = ACE_TEXT_RegQueryValueEx (hkey,
                                              TAO_NOTIFY_SERVICE_OPTS_NAME,
-                                             0,
+                                             nullptr,
                                              &type,
                                              (BYTE *)args,
                                              &arglen);
@@ -118,12 +118,12 @@ TAO_NT_Notify_Service::arg_manip (char *args, DWORD arglen, bool query)
           result = ACE_TEXT_RegCreateKeyEx (REGISTRY_KEY_ROOT,
                                             TAO_REGISTRY_SUBKEY,
                                             0,
-                                            0,
+                                            nullptr,
                                             0,
                                             KEY_WRITE,
-                                            0,
+                                            nullptr,
                                             &hkey,
-                                            0);
+                                            nullptr);
         }
       DWORD bufSize = static_cast<DWORD>(ACE_OS::strlen (args) + 1);
       if (result == ERROR_SUCCESS)
@@ -154,7 +154,7 @@ int
 TAO_NT_Notify_Service::set_args (ACE_TCHAR const *args)
 {
   char argbuf[ACE_DEFAULT_ARGV_BUFSIZ];
-  if (args == 0)
+  if (args == nullptr)
     {
       this->arg_manip (argbuf, ACE_DEFAULT_ARGV_BUFSIZ, true);
       ACE_OS::printf ("%s\n", argbuf);
@@ -194,7 +194,7 @@ TAO_NT_Notify_Service::init (int argc,
 
   ACE_TEXT_RegQueryValueEx (hkey,
                             TAO_NOTIFY_SERVICE_OPTS_NAME,
-                            0,
+                            nullptr,
                             &type,
                             buf,
                             &bufSize);

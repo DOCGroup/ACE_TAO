@@ -27,7 +27,7 @@ public:
   int update_device (int device_id);
 
 private:
-  ACE_Task_Base * owner_;
+  ACE_Task_Base * owner_ {};
 };
 // Listing 1
 
@@ -67,7 +67,7 @@ HA_CommandHandler::svc ()
       this->rep_.update_device (i);
 
       ACE_ASSERT (this->rep_.is_owner (this));
-      this->rep_.set_owner (0);
+      this->rep_.set_owner (nullptr);
 
       this->waitCond_.signal ();
     }

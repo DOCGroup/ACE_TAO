@@ -64,7 +64,7 @@ private:
   FILE* ior_output_file_;
 
   /// The ORB manager
-  TAO_ORB_Manager* orb_manager_ptr_;
+  TAO_ORB_Manager* orb_manager_ptr_ {};
 
   /// Implementation object
   MT_Object_i mT_Object_i_;
@@ -106,7 +106,7 @@ private:
   MT_Server mT_Server_;
   int argc_;
   ACE_TCHAR **argv_;
-  TAO_ORB_Manager* orb_manager_ptr_;
+  TAO_ORB_Manager* orb_manager_ptr_ {};
 };
 
 #endif /* MT_CLIENT_TEST_MT_SERVER_H */

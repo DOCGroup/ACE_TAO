@@ -73,10 +73,10 @@ namespace ACE
       Session (Addr const& peer,
                Addr const& local,
                ACE_UINT32 sid = 0,
-               ACE_INET_Addr *proxy = 0,
+               ACE_INET_Addr *proxy = nullptr,
                bool take_proxy = false);
       Session (Session_Id_t const &id,
-               ACE_INET_Addr *proxy = 0,
+               ACE_INET_Addr *proxy = nullptr,
                bool take_proxy = false);
 
       Session (Session const &other);

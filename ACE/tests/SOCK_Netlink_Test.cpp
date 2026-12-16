@@ -417,7 +417,7 @@ Secondary_Ipaddr_Handler::handle_input (ACE_HANDLE)
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("(%P) Secondary_Ipaddr_Handler::handle_input -  entered\n")));
 
-  nlmsghdr *hdr = nullptr;
+  nlmsghdr *hdr {};
   iovec iov;
 
   iov.iov_base = this->recv_buff_;

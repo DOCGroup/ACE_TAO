@@ -351,7 +351,7 @@ void Oid::trim( size_t const n)
 /// Invalidate this OID and release its storage.
 void Oid::set_invalid() {
   delete [] smival.value.oid.ptr;
-  smival.value.oid.ptr = 0;
+  smival.value.oid.ptr = nullptr;
   smival.value.oid.len = 0;
   delete [] iv_str;
   iv_str = 0;
@@ -359,7 +359,7 @@ void Oid::set_invalid() {
 
 void Oid::set_null() {
   smival.syntax = sNMP_SYNTAX_OID;
-  smival.value.oid.ptr = 0;
+  smival.value.oid.ptr = nullptr;
   smival.value.oid.len = 0;
   iv_str = 0;
 }
@@ -523,7 +523,7 @@ int Oid::StrToOid( char const *string, SmiLPOID dstOid, size_t& how_many)
     }
   else {
      dstOid->len = 0;
-     dstOid->ptr = 0;
+     dstOid->ptr = nullptr;
      return -1;
   }
 
