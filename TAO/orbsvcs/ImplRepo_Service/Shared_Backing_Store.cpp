@@ -25,30 +25,18 @@
 #include <string>
 
 namespace {
+  using File_Ptr = std::unique_ptr<FILE, int (*) (FILE *)>;
+
   class Lockable_File
   {
   public:
-    Lockable_File ()
-      : file_lock_ (),
-        file_ (nullptr),
-        flags_ (0),
-        locked_ (false),
-        unlink_in_destructor_ (false),
-        filename_ ()
-    {
-    }
+    Lockable_File () = default;
 
-    Lockable_File (ACE_TString const& file,
-                   const int flags,
+    Lockable_File (ACE_TString const &file,
+                   int flags,
                    bool unlink_in_destructor = false)
-      : file_lock_ (),
-        file_(nullptr),
-        flags_(0),
-        locked_(false),
-        unlink_in_destructor_(false),
-        filename_ ()
     {
-      init_fl(file, flags, unlink_in_destructor);
+      this->init_fl (file, flags, unlink_in_destructor);
     }
 
     ~Lockable_File ()
@@ -90,7 +78,7 @@ namespace {
 #endif
         }
 
-      return this->file_;
+      return this->file_.get ();
     }
 
     FILE* get_file (ACE_TString const& file,
@@ -116,20 +104,20 @@ namespace {
         (((flags_ & O_WRONLY) != 0) ? ACE_TEXT ("w") : ACE_TEXT ("r"));
       this->filename_ = file;
 #if defined (ACE_WIN32)
-      this->file_ = ACE_OS::fopen (file.c_str(), flags_str);
+      this->file_.reset (ACE_OS::fopen (file.c_str (), flags_str));
 #else
       this->file_lock_ = std::make_unique<ACE_File_Lock> (file.c_str (),
                                                           flags_, 0666,
                                                           unlink_in_destructor);
 
 #if defined (ACE_LACKS_DUP)
-      this->file_ = ACE_OS::fdopen (this->file_lock_->get_handle (), flags_str);
+      this->file_.reset (ACE_OS::fdopen (this->file_lock_->get_handle (), flags_str));
 #else
       // The stream and the file lock each own their descriptor.
       ACE_HANDLE const stream_handle = ACE_OS::dup (this->file_lock_->get_handle ());
       if (stream_handle != ACE_INVALID_HANDLE)
         {
-          this->file_ = ACE_OS::fdopen (stream_handle, flags_str);
+          this->file_.reset (ACE_OS::fdopen (stream_handle, flags_str));
           if (this->file_ == nullptr)
             {
               int const saved_errno = errno;
@@ -143,14 +131,7 @@ namespace {
 
     void close_file ()
     {
-      if (this->file_ == nullptr)
-      {
-        return;
-      }
-
-      ACE_OS::fflush (this->file_);
-      ACE_OS::fclose (this->file_);
-      this->file_ = nullptr;
+      this->file_.reset ();
 #if defined (ACE_WIN32)
       if (this->unlink_in_destructor_)
         {
@@ -208,11 +189,11 @@ namespace {
 #endif
     }
 
-    std::unique_ptr <ACE_File_Lock> file_lock_;
-    FILE* file_;
-    int flags_;
-    bool locked_;
-    bool unlink_in_destructor_;
+    std::unique_ptr<ACE_File_Lock> file_lock_;
+    File_Ptr file_ {nullptr, ACE_OS::fclose};
+    int flags_ {};
+    bool locked_ {};
+    bool unlink_in_destructor_ {};
     ACE_TString filename_;
   }; // class Lockable_File
 
@@ -503,7 +484,7 @@ Shared_Backing_Store::persistent_update (const Server_Info_Ptr& info, bool add)
     }
 
   // Copy the current file to a backup.
-  std::unique_ptr<FILE, int (*) (FILE *)> bfp (
+  File_Ptr bfp (
     ACE_OS::fopen (bfname.c_str (), ACE_TEXT ("w")), ACE_OS::fclose);
   if (!bfp)
     {
@@ -587,7 +568,7 @@ Shared_Backing_Store::persistent_update(const Activator_Info_Ptr& info, bool add
     }
 
   // Copy the current file to a backup.
-  std::unique_ptr<FILE, int (*) (FILE *)> bfp (
+  File_Ptr bfp (
     ACE_OS::fopen (bfname.c_str (), ACE_TEXT ("w+")), ACE_OS::fclose);
   if (!bfp)
     {
@@ -909,7 +890,7 @@ Shared_Backing_Store::persist_listings (Lockable_File& listing_lf)
   ACE_TString const bfname = this->listing_file_ + ACE_TEXT (".bak");
 
   // Write backup file
-  std::unique_ptr<FILE, int (*) (FILE *)> baklist (
+  File_Ptr baklist (
     ACE_OS::fopen (bfname.c_str (), ACE_TEXT ("w")), ACE_OS::fclose);
   if (baklist == nullptr)
     {
@@ -946,7 +927,7 @@ Shared_Backing_Store::report_ior(PortableServer::POA_ptr imr_poa)
 
   char const *const replica_name(IMR_REPLICA[this->imr_type_]);
   ACE_CString replica_filename = replica_ior_filename(false);
-  std::unique_ptr<FILE, int (*) (FILE *)> fp (
+  File_Ptr fp (
     ACE_OS::fopen (replica_filename.c_str (), "w"), ACE_OS::fclose);
   if (fp == nullptr)
     {
