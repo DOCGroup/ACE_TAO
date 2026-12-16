@@ -63,7 +63,7 @@ static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
     ACE_CDR::Octet * msgBuf = 0;
     ACE_NEW_RETURN(msgBuf,
                    ACE_CDR::Octet[msgBufSize],
-                   0);
+                   ACE_THR_FUNC_RETURN_NULL);
 
     // read the buffer
     if ((dataModeStream->recv_n(msgBuf, msgBufSize, nullptr, &bt)) == -1)
@@ -90,7 +90,7 @@ static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
   dataModeStream->close();
   delete dataModeStream;
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // sets up the dataModeSocket Stream, reads the test header infomation

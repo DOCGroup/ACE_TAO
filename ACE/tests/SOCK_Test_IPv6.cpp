@@ -33,7 +33,7 @@
 
 static const char ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
 
-static void *
+static ACE_THR_FUNC_RETURN
 client (void *arg)
 {
   ACE_INET_Addr *remote_addr = (ACE_INET_Addr *) arg;
@@ -89,10 +89,10 @@ client (void *arg)
   if (cli_stream.close () == -1)
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("close")));
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 server (void *arg)
 {
   ACE_SOCK_Acceptor *peer_acceptor = (ACE_SOCK_Acceptor *) arg;
@@ -146,7 +146,7 @@ server (void *arg)
   else if (result == 0)
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) select timed out, shutting down\n")));
-      return nullptr;
+      return ACE_THR_FUNC_RETURN_NULL;
     }
 
   // Create a new ACE_SOCK_Stream endpoint (note automatic restart
@@ -212,7 +212,7 @@ server (void *arg)
               // Close endpoint.
               if (new_stream.close () == -1)
                 ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("close")));
-              return nullptr;
+              return ACE_THR_FUNC_RETURN_NULL;
             }
           else if (r_bytes == -1)
             {
@@ -232,7 +232,7 @@ server (void *arg)
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("accept")));
     }
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 static void
