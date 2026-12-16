@@ -59,9 +59,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       iorTable->bind ("hello", ior_string.in ());
 
-      ACE_DEBUG ((LM_DEBUG,
-                  "Created binding of name 'hello' in IOR table for IOR:\n%C\n",
-                  ior_string.in ()));
+      ACE_DEBUG ((LM_DEBUG, "Created binding of name 'hello' in IOR table for IOR:\n%C\n", ior_string.in ()));
 
       // Activate the POA manager
       PortableServer::POAManager_var poaManager = rootPOA->the_POAManager ();

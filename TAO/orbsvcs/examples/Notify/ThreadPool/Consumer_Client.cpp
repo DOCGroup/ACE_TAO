@@ -149,8 +149,7 @@ TAO_Notify_ThreadPool_Consumer_Client::create_rt_poa ()
   PortableServer::POAManager_var poa_manager =
     this->orb_objects_.root_poa_->the_POAManager ();
 
-  rt_poa = this->orb_objects_.root_poa_->create_POA (
-    "RT POA!",
+  rt_poa = this->orb_objects_.root_poa_->create_POA ("RT POA!",
     poa_manager.in (),
     poa_policy_list);
 

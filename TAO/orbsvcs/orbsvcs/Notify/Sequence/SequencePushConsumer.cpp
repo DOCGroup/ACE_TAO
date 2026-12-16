@@ -288,15 +288,13 @@ TAO_Notify_SequencePushConsumer::push (CORBA::Any const &/*event*/)
 }
 
 void
-TAO_Notify_SequencePushConsumer::push (
-  CosNotification::StructuredEvent const &/*notification*/)
+TAO_Notify_SequencePushConsumer::push (CosNotification::StructuredEvent const &/*notification*/)
 {
   //NOP
 }
 
 void
-TAO_Notify_SequencePushConsumer::push (
-  CosNotification::EventBatch const &event_batch)
+TAO_Notify_SequencePushConsumer::push (CosNotification::EventBatch const &event_batch)
 {
   //--cj verify dispatching ORB
   if (TAO_debug_level >= 10) {

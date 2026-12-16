@@ -83,8 +83,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 
   CosNotifyComm::StructuredPushSupplier_var supplier = servant->_this ();
 
-  s_proxy_consumer_ = CosNotifyChannelAdmin::StructuredProxyPushConsumer::_narrow (
-    proxy_consumer.in ());
+  s_proxy_consumer_ = CosNotifyChannelAdmin::StructuredProxyPushConsumer::_narrow (proxy_consumer.in ());
 
   if (CORBA::is_nil (s_proxy_consumer_.in())) {
     std::cerr << "Unable to find structured proxy push consumer" << std::endl;

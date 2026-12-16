@@ -199,8 +199,7 @@ removeServant (
               id));
 }
 
-void
-shutdownORB (CORBA::ORB_ptr orb, char const *orbid)
+void shutdownORB (CORBA::ORB_ptr orb, char const *orbid)
 {
   orb->shutdown (true);
   ACE_DEBUG ((LM_DEBUG,
@@ -213,8 +212,7 @@ shutdownORB (CORBA::ORB_ptr orb, char const *orbid)
               orbid));
 }
 
-int
-write_iorfile (ACE_TCHAR const *ior_output_file, char const *ior)
+int write_iorfile (ACE_TCHAR const *ior_output_file, char const *ior)
 {
   FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
   if (output_file == nullptr)

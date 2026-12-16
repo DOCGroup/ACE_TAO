@@ -46,8 +46,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       char const* the_string = 0;
 
-      ACE_DEBUG ((LM_INFO,
-                  "(%P|%t) - #### Deferred twoway DII (using get_response())\n"));
+      ACE_DEBUG ((LM_INFO, "(%P|%t) - #### Deferred twoway DII (using get_response())\n"));
 
       CORBA::Request_var req = obj->_request ("get_string");
       req->set_return_type (CORBA::_tc_string);
@@ -60,8 +59,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) - string returned <%C>\n",
                   the_string));
 
-      ACE_DEBUG ((LM_INFO,
-                  "(%P|%t) - #### Oneway DII to initiate crash\n"));
+      ACE_DEBUG ((LM_INFO, "(%P|%t) - #### Oneway DII to initiate crash\n"));
 
       req = obj->_request ("crash");
 
@@ -99,9 +97,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
       else
         {
-          ACE_DEBUG ((LM_INFO,
-                      "(%P|%t) - Caught exceptions from requests as expected (%d)\n",
-                      exceptions));
+          ACE_DEBUG ((LM_INFO, "(%P|%t) - Caught exceptions from requests as expected (%d)\n", exceptions));
         }
 
       orb->destroy ();

@@ -122,8 +122,7 @@ Worker::svc ()
 
 Controller_Handler::Controller_Handler (TAO_SYNCH_MUTEX *mutex,
                                         int *pending_replies)
-  : mutex_ (mutex),
-    pending_replies_ (pending_replies)
+  : mutex_ (mutex), pending_replies_ (pending_replies)
 {
 }
 

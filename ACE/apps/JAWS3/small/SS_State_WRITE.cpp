@@ -21,12 +21,7 @@ TeraSS_State_WRITE::service (JAWS_Event_Completer *ec, void *data)
   ACE_FILE_Addr file_addr (tdata->mb ().rd_ptr ());
   ACE_FILE_Connector file_connector;
 
-  if (file_connector.connect (tdata->file_io (),
-                              file_addr,
-                              0,
-                              ACE_Addr::sap_any,
-                              0,
-                              O_RDONLY) < 0)
+  if (file_connector.connect (tdata->file_io (), file_addr, 0, ACE_Addr::sap_any, 0, O_RDONLY) < 0)
     {
       ec->output_complete (fake_bad_result, std::addressof (tdata->file_io ()));
       return 0;

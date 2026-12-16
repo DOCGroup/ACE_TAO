@@ -150,8 +150,7 @@ static void create_supplier (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
   supplier->connect (admin);
 }
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   std::unique_ptr<sig_i> sig_impl;
   try

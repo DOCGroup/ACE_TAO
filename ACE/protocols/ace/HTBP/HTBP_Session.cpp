@@ -43,8 +43,7 @@ ACE::HTBP::Session::remove_session (ACE::HTBP::Session *s)
 }
 
 int
-ACE::HTBP::Session::find_session (ACE::HTBP::Session_Id_t const& sid,
-                                  ACE::HTBP::Session *&out)
+ACE::HTBP::Session::find_session (ACE::HTBP::Session_Id_t const& sid, ACE::HTBP::Session *&out)
 {
   ACE::HTBP::Session::Map_Entry *e = 0;
   if (session_map_.find (sid,e) == -1)

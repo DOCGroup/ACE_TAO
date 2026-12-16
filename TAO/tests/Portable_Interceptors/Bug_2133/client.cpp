@@ -71,8 +71,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      ACE_DEBUG ((LM_DEBUG,
-                  "Client about to make method call that is doomed to failure...\n"));
+      ACE_DEBUG ((LM_DEBUG, "Client about to make method call that is doomed to failure...\n"));
 
       CORBA::String_var the_string =
         hello->get_string ();

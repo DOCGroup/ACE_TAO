@@ -52,14 +52,12 @@ Test_Idl_SharedIntf_i::do_upcall ()
    ACE_DEBUG((LM_DEBUG,"(%P|%t) Test_Idl_SharedIntf::do_upcall returning\n"));
 }
 
-void
-Test_Idl_SharedIntf_i::ping ()
+void Test_Idl_SharedIntf_i::ping ()
 {
    ACE_DEBUG((LM_DEBUG,"(%P|%t) Test_Idl_SharedIntf::ping - called\n"));
 }
 
-void
-Test_Idl_SharedIntf_i::farewell ()
+void Test_Idl_SharedIntf_i::farewell ()
 {
   ACE_DEBUG((LM_INFO,"(%P|%t) farewell begins\n"));
   // if (!CORBA::is_nil (this->upper_.in ()))

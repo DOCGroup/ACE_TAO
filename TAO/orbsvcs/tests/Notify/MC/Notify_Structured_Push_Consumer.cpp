@@ -21,9 +21,7 @@ Notify_Structured_Push_Consumer::Notify_Structured_Push_Consumer (
 }
 
 void
-Notify_Structured_Push_Consumer::set_delay_parameters (
-  unsigned int delay_count,
-  unsigned long delay_period)
+Notify_Structured_Push_Consumer::set_delay_parameters (unsigned int delay_count, unsigned long delay_period)
 {
   this->delay_count_ = delay_count;
   this->delay_period_ = delay_period;

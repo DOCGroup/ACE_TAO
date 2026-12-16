@@ -20,8 +20,7 @@
 #include "ace/Log_Msg.h"
 #include "ace/CORBA_macros.h"
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv [])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 {
   try
     {

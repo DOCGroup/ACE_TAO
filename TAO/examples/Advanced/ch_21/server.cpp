@@ -45,8 +45,7 @@ operator<< (ostream & os, CORBA::Exception const & e)
 
 // Helper function to create object references.
 
-static CCS::Thermometer_ptr
-make_dref (PortableServer::POA_ptr poa, CCS::AssetType anum)
+static CCS::Thermometer_ptr make_dref (PortableServer::POA_ptr poa, CCS::AssetType anum)
 {
     // Convert asset number to OID.
     ostrstream ostr;

@@ -37,9 +37,7 @@ TAO_Notify_ThreadPool_Supplier::run ()
   {
     ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
 
-    ACE_DEBUG ((LM_DEBUG,
-                "(%P, %t) Waiting for %d consumers to connect...\n",
-                this->expected_consumer_count_-1));
+    ACE_DEBUG ((LM_DEBUG, "(%P, %t) Waiting for %d consumers to connect...\n", this->expected_consumer_count_-1));
 
     // Wait till the consumers are ready to go.
     while (this->consumer_count_ != this->expected_consumer_count_)
@@ -151,10 +149,7 @@ TAO_Notify_ThreadPool_Supplier::subscription_change (CosNotification::EventTypeS
 
       ++this->consumer_count_;
 
-      ACE_DEBUG ((LM_DEBUG,
-                  "(%P,%t) Received Type %d: (%s)\n",
-                  this->consumer_count_,
-                  added[0].type_name.in ()));
+      ACE_DEBUG ((LM_DEBUG, "(%P,%t) Received Type %d: (%s)\n", this->consumer_count_, added[0].type_name.in ()));
 
       if (this->consumer_count_ == this->expected_consumer_count_)
         this->consumers_connected_.signal ();

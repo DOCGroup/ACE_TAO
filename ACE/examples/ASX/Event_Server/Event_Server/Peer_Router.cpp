@@ -293,8 +293,7 @@ Peer_Handler::handle_input (ACE_HANDLE h)
                           -1);
 
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) shutting down handle %H\n"),
-                  h));
+                  ACE_TEXT ("(%t) shutting down handle %H\n"), h));
       // Instruct the <ACE_Reactor> to deregister us by returning -1.
       return -1;
     }

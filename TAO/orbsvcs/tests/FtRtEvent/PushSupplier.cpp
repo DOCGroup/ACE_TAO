@@ -76,8 +76,7 @@ int PushSupplier_impl::init(RtecEventChannelAdmin::EventChannel_ptr channel)
   return 0;
 }
 
-void
-PushSupplier_impl::disconnect_push_supplier ()
+void PushSupplier_impl::disconnect_push_supplier ()
 {
   reactor_task_.reactor_->end_reactor_event_loop ();
 
@@ -91,8 +90,7 @@ PushSupplier_impl::disconnect_push_supplier ()
   poa->deactivate_object (oid.in ());
 }
 
-int
-PushSupplier_impl::handle_timeout (ACE_Time_Value const &current_time,
+int PushSupplier_impl::handle_timeout (ACE_Time_Value const &current_time,
                                    void const *act)
 {
   ACE_UNUSED_ARG (act);

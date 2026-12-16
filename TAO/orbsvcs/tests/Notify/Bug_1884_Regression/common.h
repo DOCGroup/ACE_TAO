@@ -26,8 +26,7 @@ get_event_channel(CORBA::ORB_ptr orb)
     CosNotifyChannelAdmin::EventChannelFactory::_narrow (obj.in ());
   if (CORBA::is_nil (factory.in ()))
     {
-      std::cerr << "Could not _narrow object to type CosNotifyChannelAdmin::EventChannelFactory"
-                << std::endl;
+      std::cerr << "Could not _narrow object to type CosNotifyChannelAdmin::EventChannelFactory" << std::endl;
       ACE_OS::exit (1);
     }
 

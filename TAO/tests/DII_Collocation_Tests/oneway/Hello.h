@@ -38,11 +38,9 @@ public:
   virtual
   void test_var_array_arg (::Test::Var_Array const messages);
 
-  void test_bounded_var_size_arg (
-    ::Test::Bounded_Var_Size_Arg const &message) override;
+  void test_bounded_var_size_arg (::Test::Bounded_Var_Size_Arg const &message) override;
 
-  void test_unbounded_var_size_arg (
-    ::Test::Unbounded_Var_Size_Arg const &message) override;
+  void test_unbounded_var_size_arg (::Test::Unbounded_Var_Size_Arg const &message) override;
 
   void test_fixed_size_arg (::Test::TimeOfDay const &t) override;
 

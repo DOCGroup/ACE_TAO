@@ -119,8 +119,7 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
 
   // Lookup it up.
   TAO::ORBInitializer_Registry_Adapter *oir =
-    ACE_Dynamic_Service<TAO::ORBInitializer_Registry_Adapter>::instance (
-      one.get (), "ORBInitializer_Registry");
+    ACE_Dynamic_Service<TAO::ORBInitializer_Registry_Adapter>::instance (one.get (), "ORBInitializer_Registry");
 
 #if defined (TAO_AS_STATIC_LIBS)
   if ((oir == 0))

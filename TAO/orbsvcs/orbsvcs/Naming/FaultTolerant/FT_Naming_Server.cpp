@@ -125,8 +125,7 @@ TAO_FT_Naming_Server::update_info (FT_Naming::UpdateInfoSeq &infos)
     this->u_infos_.enqueue_tail (block._retn());
   }
 
-  this->orb_->orb_core ()->reactor ()->notify (
-    std::addressof (this->info_notifier_));
+  this->orb_->orb_core ()->reactor ()->notify (std::addressof (this->info_notifier_));
 }
 
 void
@@ -164,8 +163,7 @@ TAO_FT_Naming_Server::update_iors (FT_Naming::ReplicaInfo const &iors)
     ACE_GUARD(TAO_SYNCH_MUTEX, guard, this->ior_lock_);
     this->u_iors_.enqueue_tail(iors);
   }
-  this->orb_->orb_core ()->reactor ()->notify (
-    std::addressof (this->ior_notifier_));
+  this->orb_->orb_core ()->reactor ()->notify (std::addressof (this->ior_notifier_));
 }
 
 int
@@ -303,8 +301,7 @@ TAO_FT_Naming_Server::init_naming_manager_with_orb (int, ACE_TCHAR *[], CORBA::O
       PortableServer::ObjectId_var id =
         PortableServer::string_to_ObjectId ("NamingManager");
 
-      this->naming_manager_poa_->activate_object_with_id (
-        id.in (), std::addressof (this->naming_manager_));
+      this->naming_manager_poa_->activate_object_with_id (id.in (), std::addressof (this->naming_manager_));
       this->assign (size_t(GROUP), true, this->naming_manager_poa_->id_to_reference (id.in ()));
 
       if (write (size_t(GROUP)) != 0)

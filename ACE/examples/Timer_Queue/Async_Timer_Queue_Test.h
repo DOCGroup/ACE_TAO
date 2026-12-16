@@ -100,9 +100,7 @@ private:
  * parent class @c Timer_Queue_Test_Driver.
  */
 class ACE_Svc_Export Async_Timer_Queue_Test_Driver
-  : public Timer_Queue_Test_Driver<Async_Timer_Queue *,
-                                   Async_Timer_Queue,
-                                   Async_Timer_Queue::ACTION>
+  : public Timer_Queue_Test_Driver<Async_Timer_Queue *, Async_Timer_Queue, Async_Timer_Queue::ACTION>
 {
 public:
   Async_Timer_Queue_Test_Driver ();

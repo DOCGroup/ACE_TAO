@@ -78,8 +78,7 @@ Consumer::run (int argc, ACE_TCHAR *argv[])
 
       ACE_ASSERT (!CORBA::is_nil (proxysupplier.in ()));
 
-      this->proxy_supplier_ = CosNotifyChannelAdmin::ProxyPushSupplier::_narrow (
-        proxysupplier.in ());
+      this->proxy_supplier_ = CosNotifyChannelAdmin::ProxyPushSupplier::_narrow (proxysupplier.in ());
 
       ACE_ASSERT (!CORBA::is_nil (proxy_supplier_.in ()));
 

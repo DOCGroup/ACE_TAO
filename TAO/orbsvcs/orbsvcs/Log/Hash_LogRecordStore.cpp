@@ -617,8 +617,7 @@ TAO_Hash_LogRecordStore::get_capacity_alarm_thresholds () const
 }
 
 void
-TAO_Hash_LogRecordStore::set_capacity_alarm_thresholds (
-    DsLogAdmin::CapacityAlarmThresholdList const &thresholds)
+TAO_Hash_LogRecordStore::set_capacity_alarm_thresholds (DsLogAdmin::CapacityAlarmThresholdList const &thresholds)
 {
   this->thresholds_ = thresholds;
 }

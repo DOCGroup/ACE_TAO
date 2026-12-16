@@ -70,11 +70,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Simple_Server_i server_impl (orb.in ());
 
-      PortableServer::ObjectId_var oidServer =
-        root_poa->activate_object (std::addressof (server_impl));
+      PortableServer::ObjectId_var oidServer = root_poa->activate_object (std::addressof (server_impl));
 
-      CORBA::Object_var objOne =
-        root_poa->id_to_reference (oidServer.in ());
+      CORBA::Object_var objOne = root_poa->id_to_reference (oidServer.in ());
 
       Simple_Server_var server = Simple_Server::_narrow (objOne.in ());
 

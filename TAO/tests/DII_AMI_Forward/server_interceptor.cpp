@@ -25,8 +25,7 @@ ForwardTest_Request_Interceptor::~ForwardTest_Request_Interceptor ()
 }
 
 void
-ForwardTest_Request_Interceptor::forward_reference (
-  CORBA::Object_ptr forward_location)
+ForwardTest_Request_Interceptor::forward_reference (CORBA::Object_ptr forward_location)
 {
   if (CORBA::is_nil (forward_location))
     throw CORBA::INV_OBJREF (

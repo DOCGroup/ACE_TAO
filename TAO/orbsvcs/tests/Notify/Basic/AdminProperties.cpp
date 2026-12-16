@@ -101,7 +101,8 @@ AdminProperties_StructuredPushConsumer::AdminProperties_StructuredPushConsumer (
 }
 
 void
-AdminProperties_StructuredPushConsumer::push_structured_event (CosNotification::StructuredEvent const & /*notification*/)
+AdminProperties_StructuredPushConsumer::push_structured_event (CosNotification::StructuredEvent const & /*notification*/
+                                                               )
 {
   ++events_received_;
 

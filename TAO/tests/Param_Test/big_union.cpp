@@ -447,18 +447,12 @@ Test_Big_Union::check_validity ()
         const Param_Test::Var_Struct& ret =
           this->ret_->the_var_struct ();
 
-        if (!(std::strcmp (in.dummy1.in (),
-                              inout.dummy1.in ()) == 0
-              && std::strcmp (in.dummy2.in (),
-                                 inout.dummy2.in ()) == 0)
-            || !(std::strcmp (in.dummy1.in (),
-                                 out.dummy1.in ()) == 0
-               && std::strcmp (in.dummy2.in (),
-                                  out.dummy2.in ()) == 0)
-            || !(std::strcmp (in.dummy1.in (),
-                                 ret.dummy1.in ()) == 0
-               && std::strcmp (in.dummy2.in (),
-                                  ret.dummy2.in ()) == 0))
+        if (!(std::strcmp (in.dummy1.in (), inout.dummy1.in ()) == 0
+              && std::strcmp (in.dummy2.in (), inout.dummy2.in ()) == 0)
+            || !(std::strcmp (in.dummy1.in (), out.dummy1.in ()) == 0
+               && std::strcmp (in.dummy2.in (), out.dummy2.in ()) == 0)
+            || !(std::strcmp (in.dummy1.in (), ret.dummy1.in ()) == 0
+               && std::strcmp (in.dummy2.in (), ret.dummy2.in ()) == 0))
           {
             return 0;
           }
@@ -474,12 +468,9 @@ Test_Big_Union::check_validity ()
 
         for (CORBA::ULong i = 0; i != len; ++i)
           {
-            if (std::strcmp (in.seq[i],
-                                inout.seq[i])
-                || std::strcmp (in.seq[i],
-                                   out.seq[i])
-                || std::strcmp (in.seq[i],
-                                   ret.seq[i]))
+            if (std::strcmp (in.seq[i], inout.seq[i])
+                || std::strcmp (in.seq[i], out.seq[i])
+                || std::strcmp (in.seq[i], ret.seq[i]))
               {
                 return 0;
               }

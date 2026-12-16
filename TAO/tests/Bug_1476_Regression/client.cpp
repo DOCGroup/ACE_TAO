@@ -123,8 +123,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // on one of the transports
       sender->active_objects ((CORBA::Short) number_of_client_tasks);
 
-      TAO::Transport_Cache_Manager &manager =
-        orb->orb_core ()->lane_resources ().transport_cache ();
+      TAO::Transport_Cache_Manager &manager = orb->orb_core ()->lane_resources ().transport_cache ();
 
       TAO::Transport_Cache_Manager::HASH_MAP &cachemap = manager.map ();
       TAO::Transport_Cache_Manager::HASH_MAP_ITER end_iter = cachemap.end ();

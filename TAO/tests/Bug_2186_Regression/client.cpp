@@ -101,8 +101,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      ACE_DEBUG ((LM_DEBUG,
-                  "(%P|%t) - Sending client obj ref to the server and requesting a callback.\n"));
+      ACE_DEBUG ((LM_DEBUG, "(%P|%t) - Sending client obj ref to the server and requesting a callback.\n"));
 
       server->request_callback (hello.in ());
 

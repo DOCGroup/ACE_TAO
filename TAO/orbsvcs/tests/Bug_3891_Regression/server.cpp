@@ -10,8 +10,7 @@ class Hello : public virtual POA_Test::Hello
 {
 };
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {

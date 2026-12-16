@@ -8,8 +8,7 @@
 
 #include "TestC.h"
 
-void
-shutdownORB (CORBA::ORB_ptr orb, char const *orbid)
+void shutdownORB (CORBA::ORB_ptr orb, char const *orbid)
 {
   orb->shutdown (false);
   ACE_DEBUG ((LM_DEBUG,

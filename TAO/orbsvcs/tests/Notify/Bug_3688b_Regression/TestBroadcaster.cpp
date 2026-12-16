@@ -64,8 +64,7 @@ bool TestBroadcaster::connect(
   return true;
 }
 
-bool
-TestBroadcaster::disconnect ()
+bool TestBroadcaster::disconnect ()
 {
   try
   {

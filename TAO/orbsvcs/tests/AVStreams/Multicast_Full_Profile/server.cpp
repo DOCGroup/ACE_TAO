@@ -2,9 +2,7 @@
 #include <memory>
 
 FTP_Server_FlowEndPoint::FTP_Server_FlowEndPoint ()
-  : TAO_FlowConsumer ("Data",
-                      FTP_SERVER::instance ()->protocols (),
-                      FTP_SERVER::instance ()->format ())
+  : TAO_FlowConsumer ("Data",FTP_SERVER::instance ()->protocols (),FTP_SERVER::instance ()->format ())
 {
   AVStreams::protocolSpec protocols (2);
   protocols.length (2);

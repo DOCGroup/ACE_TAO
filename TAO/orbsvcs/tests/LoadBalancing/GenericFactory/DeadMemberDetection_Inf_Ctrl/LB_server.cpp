@@ -16,8 +16,7 @@ const ACE_TCHAR* factory2_ior = ACE_TEXT ("file://factory2.ior");
 const ACE_TCHAR* factory3_ior = ACE_TEXT ("file://factory3.ior");
 
 LB_server::LB_server (int argc, ACE_TCHAR ** argv)
-  : argc_ (argc),
-    argv_ (argv)
+  : argc_ (argc), argv_ (argv)
 {
 }
 

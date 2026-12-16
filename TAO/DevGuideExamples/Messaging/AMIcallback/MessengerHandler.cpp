@@ -38,8 +38,7 @@ void MessengerHandler::send_message (
   orb_->shutdown(false);
 }
 
-void
-MessengerHandler::send_message_excep (Messaging::ExceptionHolder *excep_holder)
+void MessengerHandler::send_message_excep (Messaging::ExceptionHolder *excep_holder)
 {
   // We'll print an error message and shut down the orb
   try

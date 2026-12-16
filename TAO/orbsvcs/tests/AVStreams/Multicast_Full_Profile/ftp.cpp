@@ -74,9 +74,7 @@ FTP_Client_Callback::handle_timeout (void *)
 }
 
 FTP_Client_Producer::FTP_Client_Producer ()
-  : TAO_FlowProducer ("Data",
-                      CLIENT::instance ()->protocols (),
-                      CLIENT::instance ()->format ())
+  : TAO_FlowProducer ("Data",CLIENT::instance ()->protocols (),CLIENT::instance ()->format ())
 {
 }
 

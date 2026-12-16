@@ -28,8 +28,7 @@ void TAO::PG_Properties_Support::set_default_property (char const * name,
   this->default_properties_->set_property(name, value);
 }
 
-void TAO::PG_Properties_Support::set_default_properties (
-    PortableGroup::Properties const & props)
+void TAO::PG_Properties_Support::set_default_properties (PortableGroup::Properties const & props)
 {
   this->default_properties_->decode (props);
 }

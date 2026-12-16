@@ -23,8 +23,7 @@ TAO_Notify_Tests_RT_Test_Filter::constraint_grammar ()
 }
 
 CosNotifyFilter::ConstraintInfoSeq*
-TAO_Notify_Tests_RT_Test_Filter::add_constraints (
-  CosNotifyFilter::ConstraintExpSeq const& constraint_list)
+TAO_Notify_Tests_RT_Test_Filter::add_constraints (CosNotifyFilter::ConstraintExpSeq const& constraint_list)
 {
   char const* PoolId_prefix = "PoolId = ";
   size_t poolId_index = std::strlen (PoolId_prefix);
@@ -71,15 +70,13 @@ TAO_Notify_Tests_RT_Test_Filter::add_constraints (
 }
 
 void
-TAO_Notify_Tests_RT_Test_Filter::modify_constraints (
-  CosNotifyFilter::ConstraintIDSeq const& /*del_list*/,
+TAO_Notify_Tests_RT_Test_Filter::modify_constraints (CosNotifyFilter::ConstraintIDSeq const& /*del_list*/,
   CosNotifyFilter::ConstraintInfoSeq const& /*modify_list*/)
 {
 }
 
 CosNotifyFilter::ConstraintInfoSeq*
-TAO_Notify_Tests_RT_Test_Filter::get_constraints (
-  CosNotifyFilter::ConstraintIDSeq const& /*id_list*/)
+TAO_Notify_Tests_RT_Test_Filter::get_constraints (CosNotifyFilter::ConstraintIDSeq const& /*id_list*/)
 {
   return 0;
 }
@@ -116,8 +113,7 @@ TAO_Notify_Tests_RT_Test_Filter::match (CORBA::Any const & /*filterable_data */
 }
 
 CORBA::Boolean
-TAO_Notify_Tests_RT_Test_Filter::match_structured (
-  CosNotification::StructuredEvent const& notification)
+TAO_Notify_Tests_RT_Test_Filter::match_structured (CosNotification::StructuredEvent const& notification)
 {
   ACE_GUARD_THROW_EX (TAO_SYNCH_MUTEX, ace_mon, this->lock_,
                       CORBA::INTERNAL ());

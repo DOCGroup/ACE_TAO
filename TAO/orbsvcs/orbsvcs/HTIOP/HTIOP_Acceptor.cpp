@@ -232,8 +232,7 @@ TAO::HTIOP::Acceptor::is_collocated (TAO_Endpoint const *endpoint)
         {
           if (endp->port() == 0)
             {
-              return (std::strcmp (endp->htid(),
-                                      this->addrs_[i].get_htid()) == 0);
+              return (std::strcmp (endp->htid(), this->addrs_[i].get_htid()) == 0);
             }
           else
             {

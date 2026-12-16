@@ -118,8 +118,7 @@ Test_Consumer::push (RtecEventComm::EventSet const& events)
     {
       this->first_event_ = ACE_OS::gethrtime ();
       ACE_DEBUG ((LM_DEBUG,
-                  "ECT_Consumer (%P|%t) stalling for %d seconds\n",
-                  this->stall_length_));
+                  "ECT_Consumer (%P|%t) stalling for %d seconds\n", this->stall_length_));
       ACE_OS::sleep (this->stall_length_);
       ACE_DEBUG ((LM_DEBUG, "ECT_Consumer (%P|%t) finished stalling\n"));
     }

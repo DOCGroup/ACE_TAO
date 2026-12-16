@@ -98,8 +98,7 @@ Client_Task::svc ()
                 {
                   if (transient_count == TRANSIENT_LIMIT / 2)
                     {
-                      ACE_DEBUG ((LM_DEBUG,
-                                  "(%P|%t) Client_Task %s large TRANSIENTS encountered at payload %d/%d.\n",
+                      ACE_DEBUG ((LM_DEBUG, "(%P|%t) Client_Task %s large TRANSIENTS encountered at payload %d/%d.\n",
                                   this->ID (), i+1, this->event_count_));
                     }
                   ACE_OS::sleep (TRANSIENT_HOLDOFF);

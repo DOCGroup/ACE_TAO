@@ -161,8 +161,7 @@ LB_Factory_Server::init ()
       Factory* servant = new Factory(server_id_);
       PortableServer::ServantBase_var owner_transfer (servant);
       obj = servant->_this ();
-      PortableGroup::GenericFactory_var factory_obj =
-        PortableGroup::GenericFactory::_narrow (obj.in ());
+      PortableGroup::GenericFactory_var factory_obj = PortableGroup::GenericFactory::_narrow (obj.in ());
       CORBA::String_var ior =
         this->orb_->object_to_string (factory_obj.in ());
 

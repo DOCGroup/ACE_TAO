@@ -14,8 +14,7 @@ NS_group_svc::NS_group_svc (bool quiet)
 }
 
 bool
-NS_group_svc::determine_policy_string (
-  ACE_TCHAR const *policy,
+NS_group_svc::determine_policy_string (ACE_TCHAR const *policy,
   FT_Naming::LoadBalancingStrategyValue& value)
 {
   bool rc = false;

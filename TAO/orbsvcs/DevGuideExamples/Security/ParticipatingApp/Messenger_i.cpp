@@ -33,8 +33,7 @@ CORBA::Boolean Messenger_i::send_message (
   }
 
 
-void
-Messenger_i::shutdown (char const *user_name)
+void Messenger_i::shutdown (char const *user_name)
 {
   if ( ! (ssliop_current_->no_context()) )
   {

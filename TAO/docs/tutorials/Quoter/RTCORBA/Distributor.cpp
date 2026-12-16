@@ -91,8 +91,7 @@ set_distributor_reference (CORBA::ORB_ptr orb,
         }
       catch (CosNaming::NamingContext::AlreadyBound &)
         {
-          ACE_DEBUG ((LM_DEBUG,
-                      "%s already bound, rebinding....\n",
+          ACE_DEBUG ((LM_DEBUG, "%s already bound, rebinding....\n",
                       distributor_name.c_str ()));
           naming_context->rebind (name, obj);
         }

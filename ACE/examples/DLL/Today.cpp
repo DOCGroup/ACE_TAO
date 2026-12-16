@@ -40,8 +40,7 @@ Today::operator delete (void *ptr)
 /// take care of exporting the function for Win32 platforms.
 extern "C" ACE_Svc_Export Magazine *create_magazine ();
 
-Magazine *
-create_magazine ()
+Magazine *create_magazine ()
 {
   Magazine *mag = nullptr;
   ACE_NEW_RETURN (mag, Today, 0);

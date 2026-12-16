@@ -25,8 +25,7 @@ ACE_TCHAR const * const scpc_loadNamingService = ACE_DYNAMIC_VERSIONED_SERVICE_D
 
 ACE_TCHAR const * const scpc_unloadNamingService = ACE_REMOVE_SERVICE_DIRECTIVE("testNamingService");
 
-void
-loadunloadcycle ()
+void loadunloadcycle ()
 {
   ACE_DEBUG((
     LM_DEBUG,
@@ -104,8 +103,7 @@ loadunloadcycle ()
   ));
 }
 
-int
-ACE_TMAIN (int , ACE_TCHAR **)
+int ACE_TMAIN (int , ACE_TCHAR **)
 {
   ACE_DEBUG ((
     LM_DEBUG,

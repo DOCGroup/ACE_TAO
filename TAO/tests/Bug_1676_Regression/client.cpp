@@ -107,8 +107,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-void
-get_stringList2 (Test::Hello_var hello)
+void get_stringList2 (Test::Hello_var hello)
 {
   Test::StringList_var seq2;
 

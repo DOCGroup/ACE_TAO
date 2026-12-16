@@ -85,8 +85,7 @@ Notify_Sequence_Push_Consumer::push_structured_events (
   if (events.length () != static_cast<size_t> (BATCH_SIZE))
     {
       ACE_ERROR ((LM_ERROR,
-                  "Error : Unexpected batch size %u/%u\n",
-                  events.length(),
+                  "Error : Unexpected batch size %u/%u\n", events.length(),
                   BATCH_SIZE));
       this->client_.consumer_done (this);
     }

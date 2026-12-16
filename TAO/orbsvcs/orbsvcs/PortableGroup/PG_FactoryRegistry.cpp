@@ -649,8 +649,7 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (
 //////////////////////////////
 // Implementation methods
 
-int TAO::PG_FactoryRegistry::write_ior_file (ACE_TCHAR const *outputFile,
-                                             char const *ior)
+int TAO::PG_FactoryRegistry::write_ior_file (ACE_TCHAR const *outputFile, char const *ior)
 {
   int result = -1;
   FILE* out = ACE_OS::fopen (outputFile, "w");

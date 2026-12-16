@@ -132,9 +132,7 @@ long ACE_FoxReactor::onFileEvents(FXObject* /* ob */, FXSelector se, void* handl
   return 1;
 }
 
-long ACE_FoxReactor::onTimerEvents (FXObject * /* ob */,
-                                   FXSelector /* sel */,
-                                   void * /* handle */)
+long ACE_FoxReactor::onTimerEvents (FXObject * /* ob */, FXSelector /* sel */, void * /* handle */)
 {
   // Deal with any timer events
   ACE_Select_Reactor_Handle_Set handle_set;

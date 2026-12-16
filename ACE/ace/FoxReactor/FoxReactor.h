@@ -83,9 +83,7 @@ protected:
   int wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &,
                                 ACE_Time_Value *) override;
 
-  int FoxWaitForMultipleEvents (int,
-                                ACE_Select_Reactor_Handle_Set &,
-                                ACE_Time_Value *);
+  int FoxWaitForMultipleEvents (int,ACE_Select_Reactor_Handle_Set &,ACE_Time_Value *);
 
 private:
   /// This method ensures there's an Fox timeout for the first timeout

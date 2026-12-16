@@ -775,7 +775,7 @@ template <class T, class KEY, class VALUE, class HASH_KEY, class COMPARE_KEYS> i
 ACE_Hash_Map_Manager_Ex_Reverse_Iterator_Adapter<T, KEY, VALUE, HASH_KEY, COMPARE_KEYS>::compare (ACE_Reverse_Iterator_Impl<T> const &rhs) const
 {
   ACE_Hash_Map_Manager_Ex_Reverse_Iterator_Adapter<T, KEY, VALUE, HASH_KEY, COMPARE_KEYS> const &rhs_local
-    = dynamic_cast<ACE_Hash_Map_Manager_Ex_Reverse_Iterator_Adapter<T, KEY, VALUE, HASH_KEY, COMPARE_KEYS> const &> (rhs);
+    = dynamic_cast<ACE_Hash_Map_Manager_Ex_Reverse_Iterator_Adapter< T, KEY, VALUE, HASH_KEY, COMPARE_KEYS> const &> (rhs);
 
   return this->implementation_ == rhs_local.implementation_;
 }

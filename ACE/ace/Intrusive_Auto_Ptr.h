@@ -110,13 +110,11 @@ protected:
    *       instantiated and not used yet.
    */
 template<class T, class U>
-bool operator== (ACE_Intrusive_Auto_Ptr<T> const &a,
-                 ACE_Intrusive_Auto_Ptr<U> const &b);
+bool operator== (ACE_Intrusive_Auto_Ptr<T> const &a, ACE_Intrusive_Auto_Ptr<U> const &b);
 
 /// Inequality operator, which is the opposite of equality.
 template<class T, class U>
-bool operator!= (ACE_Intrusive_Auto_Ptr<T> const &a,
-                 ACE_Intrusive_Auto_Ptr<U> const &b);
+bool operator!= (ACE_Intrusive_Auto_Ptr<T> const &a, ACE_Intrusive_Auto_Ptr<U> const &b);
 
 template<class T, class U>
 bool operator== (ACE_Intrusive_Auto_Ptr<T> const &a, U *b);

@@ -126,8 +126,7 @@ TAO_FT_Service_Callbacks::is_profile_equivalent (TAO_Profile const* this_p,
           that_cdr >> that_group_component;
 
           // check if domain id and group id are the same
-          if ((std::strcmp (this_group_component.group_domain_id,
-                               that_group_component.group_domain_id) == 0) &&
+          if ((std::strcmp (this_group_component.group_domain_id, that_group_component.group_domain_id) == 0) &&
               (this_group_component.object_group_id ==
                that_group_component.object_group_id))
              {

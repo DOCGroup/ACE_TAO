@@ -21,8 +21,7 @@ NamingTask::NamingTask (const char* orbname, int argc, ACE_TCHAR **argv, unsigne
   delete [] my_argv;
 }
 
-void
-NamingTask::waitInit ()
+void NamingTask::waitInit ()
 {
   // Wait for Naming Service initialized.
   while (! initialized_) {
@@ -30,8 +29,7 @@ NamingTask::waitInit ()
   }
 }
 
-void
-NamingTask::end ()
+void NamingTask::end ()
 {
   orb_->shutdown(0);
   this->wait ();
@@ -42,8 +40,7 @@ char const* NamingTask::ior()
   return ior_.in ();
 }
 
-int
-NamingTask::svc ()
+int NamingTask::svc ()
 {
   try {
     // Get reference to Root POA

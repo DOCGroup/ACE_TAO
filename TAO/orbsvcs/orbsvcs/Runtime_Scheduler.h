@@ -124,12 +124,10 @@ public:
                                  RtecScheduler::RT_Info_Enabled_Type_t enabled) override;
 
   /// This method sets the enable state of a sequence of dependencies.
-  void set_dependency_enable_state_seq (
-      RtecScheduler::Dependency_Set const & dependencies) override;
+  void set_dependency_enable_state_seq (RtecScheduler::Dependency_Set const & dependencies) override;
 
   /// This method enables or disables a sequence of RT_Infos.
-  void set_rt_info_enable_state_seq (
-      RtecScheduler::RT_Info_Enable_State_Pair_Set const & pair_set) override;
+  void set_rt_info_enable_state_seq (RtecScheduler::RT_Info_Enable_State_Pair_Set const & pair_set) override;
 
   /**
    * In the config run scheduler, this method causes scheduling information

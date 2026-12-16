@@ -341,8 +341,7 @@ ImR_Locator_i::Shutdown_Handler::handle_exception (ACE_HANDLE)
 void
 ImR_Locator_i::signal_shutdown ()
 {
-  this->orb_->orb_core ()->reactor ()->notify
-    (std::addressof (this->shutdown_handler_));
+  this->orb_->orb_core ()->reactor ()->notify (std::addressof (this->shutdown_handler_));
 }
 
 void

@@ -59,10 +59,7 @@ check_is_equivalent (char const *ior1, char const *ior2, CORBA::Boolean expected
     }
   catch (CORBA::Exception const &ex)
     {
-      ACE_DEBUG ((LM_ERROR,
-                  "Vastly unexpected exception comparing %s and %s:\n",
-                  ior1,
-                  ior2));
+      ACE_DEBUG ((LM_ERROR, "Vastly unexpected exception comparing %s and %s:\n", ior1, ior2));
       ex._tao_print_exception ("Exception:");
       result = false;
     }

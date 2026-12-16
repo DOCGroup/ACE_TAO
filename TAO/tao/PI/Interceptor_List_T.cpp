@@ -146,8 +146,7 @@ namespace TAO
                     CORBA::String_var existing_name =
                       this->interceptor (i)->name ();
 
-                    if (std::strcmp (existing_name.in (),
-                                     name.in ()) == 0)
+                    if (std::strcmp (existing_name.in (), name.in ()) == 0)
                       {
                         throw PortableInterceptor::ORBInitInfo::DuplicateName ();
                       }

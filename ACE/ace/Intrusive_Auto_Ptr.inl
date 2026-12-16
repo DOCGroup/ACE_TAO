@@ -12,8 +12,7 @@ ACE_Intrusive_Auto_Ptr<X>::ACE_Intrusive_Auto_Ptr (X *p, bool addref)
 }
 
 template <class X> ACE_INLINE
-ACE_Intrusive_Auto_Ptr<X>::ACE_Intrusive_Auto_Ptr (
-  ACE_Intrusive_Auto_Ptr<X> const &r)
+ACE_Intrusive_Auto_Ptr<X>::ACE_Intrusive_Auto_Ptr (ACE_Intrusive_Auto_Ptr<X> const &r)
   : rep_ (r.rep_)
 {
   if (rep_ != 0)
@@ -94,8 +93,7 @@ ACE_Intrusive_Auto_Ptr<X>::operator = (ACE_Intrusive_Auto_Ptr<X> const &rhs)
 
 /// Copy constructor from a derived class.
 template<class X> template <class U> ACE_INLINE
-ACE_Intrusive_Auto_Ptr<X>::ACE_Intrusive_Auto_Ptr (
-  ACE_Intrusive_Auto_Ptr<U> const &rhs)
+ACE_Intrusive_Auto_Ptr<X>::ACE_Intrusive_Auto_Ptr (ACE_Intrusive_Auto_Ptr<U> const &rhs)
 {
   // note implicit cast from U* to T* so illegal copy will generate a
   // compiler warning here
@@ -125,8 +123,7 @@ operator!= (ACE_Intrusive_Auto_Ptr<T> const &a,
     return a.get() != b.get();
 }
 
-template<class T, class U> ACE_INLINE bool
-operator== (ACE_Intrusive_Auto_Ptr<T> const &a, U *b)
+template<class T, class U> ACE_INLINE bool operator== (ACE_Intrusive_Auto_Ptr<T> const &a, U *b)
 {
     return a.get() == b;
 }
@@ -136,14 +133,12 @@ template<class T, class U> ACE_INLINE bool operator!=(ACE_Intrusive_Auto_Ptr<T> 
     return a.get() != b;
 }
 
-template<class T, class U> ACE_INLINE bool
-operator== (T *a, ACE_Intrusive_Auto_Ptr<U> const &b)
+template<class T, class U> ACE_INLINE bool operator== (T *a, ACE_Intrusive_Auto_Ptr<U> const &b)
 {
     return a == b.get();
 }
 
-template<class T, class U> ACE_INLINE bool
-operator!= (T *a, ACE_Intrusive_Auto_Ptr<U> const &b)
+template<class T, class U> ACE_INLINE bool operator!= (T *a, ACE_Intrusive_Auto_Ptr<U> const &b)
 {
     return a != b.get();
 }

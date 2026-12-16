@@ -173,8 +173,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Register ourselves to receive signals so we can shut down
       // gracefully.
-      if (ACE_Reactor::instance ()->register_handler (sig_set,
-                                                       std::addressof (sa)) == -1)
+      if (ACE_Reactor::instance ()->register_handler (sig_set, std::addressof (sa)) == -1)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                             ACE_TEXT ("%p\n"),

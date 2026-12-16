@@ -107,8 +107,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->object_to_string (obj.in ());
 
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) Server activated as <%C>\n"),
-                  ior.in ()));
+                  ACE_TEXT ("(%P|%t) Server activated as <%C>\n"), ior.in ()));
 
       // If the ior_output_file exists, output the ior to it
       if (ior_output_file != 0)

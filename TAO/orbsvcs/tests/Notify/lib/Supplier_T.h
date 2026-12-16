@@ -62,8 +62,7 @@ protected:
   Proxy_Traits_PTR obtain_proxy (Admin_Traits_PTR admin_ptr) override;
 
   /// Obtain Proxy with QoS.
-  Proxy_Traits_PTR obtain_proxy (Admin_Ext_Traits_PTR admin_ptr,
-                                 CosNotification::QoSProperties &qos) override;
+  Proxy_Traits_PTR obtain_proxy (Admin_Ext_Traits_PTR admin_ptr, CosNotification::QoSProperties &qos) override;
 
   // = NotifySubscribe
   void subscription_change (

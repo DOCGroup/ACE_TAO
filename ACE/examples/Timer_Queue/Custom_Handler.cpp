@@ -47,10 +47,7 @@ Custom_Handler::on_timeout (ACE_Time_Value const &current_time,
   return 0;
 }
 
-int
-Custom_Handler_Upcall::registration (TTimerQueue &,
-                                    Custom_Handler *,
-                                    void const *)
+int Custom_Handler_Upcall::registration (TTimerQueue &, Custom_Handler *, void const *)
 {
   ACE_TRACE ("registration");
   return 0;
@@ -95,31 +92,20 @@ Custom_Handler_Upcall::postinvoke (TTimerQueue &,
   return 0;
 }
 
-int
-Custom_Handler_Upcall::cancel_type (TTimerQueue &,
-                                    Custom_Handler *,
-                                    int,
-                                    int &)
+int Custom_Handler_Upcall::cancel_type (TTimerQueue &, Custom_Handler *, int, int &)
 {
   ACE_TRACE ("cancel_type");
   return 0;
 }
 
-int
-Custom_Handler_Upcall::cancel_timer (TTimerQueue &,
-                                     Custom_Handler *handler,
-                                     int,
-                                     int)
+int Custom_Handler_Upcall::cancel_timer (TTimerQueue &, Custom_Handler *handler, int, int)
 {
   ACE_TRACE ("cancel_timer");
   delete handler;
   return 0;
 }
 
-int
-Custom_Handler_Upcall::deletion (TTimerQueue &,
-                                 Custom_Handler *handler,
-                                 void const *)
+int Custom_Handler_Upcall::deletion (TTimerQueue &, Custom_Handler *handler, void const *)
 {
   ACE_TRACE ("deletion");
   delete handler;

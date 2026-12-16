@@ -343,8 +343,7 @@ TAO_UIPMC_Mcast_Connection_Handler::add_transport_to_cache ()
 }
 
 int
-TAO_UIPMC_Mcast_Connection_Handler::handle_write_ready (
-  ACE_Time_Value const *t)
+TAO_UIPMC_Mcast_Connection_Handler::handle_write_ready (ACE_Time_Value const *t)
 {
   return ACE::handle_write_ready (this->peer ().get_handle (), t);
 }

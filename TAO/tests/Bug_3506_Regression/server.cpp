@@ -52,8 +52,7 @@ public:
     IF_EXE_M_R::CORBA_FOOIInPlan const *anUnion_p = new IF_EXE_M_R::CORBA_FOOIInPlan;
     if (ts.whatEver >>= anUnion_p)
       {
-        ACE_DEBUG ((LM_DEBUG, "Any successfully marshalled\nAny is %@\nID: %C\nNAME: %C\nKIND: %d\n",
-                    &ts.whatEver,
+        ACE_DEBUG ((LM_DEBUG, "Any successfully marshalled\nAny is %@\nID: %C\nNAME: %C\nKIND: %d\n", &ts.whatEver,
                     ts.whatEver._tao_get_typecode()->id(),
                     ts.whatEver._tao_get_typecode()->name(),
                     ts.whatEver._tao_get_typecode()->kind()));

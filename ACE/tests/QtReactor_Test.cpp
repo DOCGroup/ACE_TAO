@@ -400,8 +400,7 @@ int TCPConnectionHandler::handle_input (ACE_HANDLE handle)
 
   ACE_ERROR ((LM_WARNING,
               ACE_TEXT (" (%P:%p (%H)\n"),
-              ACE_TEXT ("TCPConnectionHandler::handle_input call with no data on handle "),
-              handle));
+              ACE_TEXT ("TCPConnectionHandler::handle_input call with no data on handle "), handle));
 
   return 0;
 }

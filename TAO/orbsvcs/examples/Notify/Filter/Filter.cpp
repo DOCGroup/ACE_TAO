@@ -285,9 +285,7 @@ FilterClient::send_events ()
     }
 }
 
-Filter_StructuredPushConsumer::Filter_StructuredPushConsumer (
-  FilterClient *filter,
-  char const *my_name)
+Filter_StructuredPushConsumer::Filter_StructuredPushConsumer (FilterClient *filter, char const *my_name)
   :filter_ (filter),
    my_name_ (my_name)
 {
@@ -327,15 +325,13 @@ Filter_StructuredPushConsumer::disconnect ()
 }
 
 void
-Filter_StructuredPushConsumer::offer_change (
-  CosNotification::EventTypeSeq const & /*added*/,
+Filter_StructuredPushConsumer::offer_change (CosNotification::EventTypeSeq const & /*added*/,
   CosNotification::EventTypeSeq const & /*removed*/)
 {
 }
 
 void
-Filter_StructuredPushConsumer::push_structured_event (
-  CosNotification::StructuredEvent const &notification)
+Filter_StructuredPushConsumer::push_structured_event (CosNotification::StructuredEvent const &notification)
 {
     CORBA::Long val;
 

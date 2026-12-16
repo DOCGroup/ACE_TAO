@@ -65,8 +65,7 @@ int parse_args (int argc, ACE_TCHAR *argv[])
   return 0; // successful parse
 }
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
   {

@@ -11,8 +11,7 @@ NamingTask::NamingTask (char const *orbname, int argc, ACE_TCHAR **argv)
   orb_ = CORBA::ORB_init (satc.get_argc (), satc.get_TCHAR_argv (), orbname);
 }
 
-void
-NamingTask::waitInit ()
+void NamingTask::waitInit ()
 {
   // Wait for Naming Service initialized.
   while (! initialized_) {
@@ -20,8 +19,7 @@ NamingTask::waitInit ()
   }
 }
 
-void
-NamingTask::end ()
+void NamingTask::end ()
 {
   orb_->shutdown(0);
   this->wait ();
@@ -33,8 +31,7 @@ NamingTask::root () const
   return CosNaming::NamingContext::_duplicate (root_);
 }
 
-int
-NamingTask::svc ()
+int NamingTask::svc ()
 {
   try {
     // Get reference to Root POA

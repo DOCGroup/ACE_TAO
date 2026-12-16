@@ -326,9 +326,7 @@ ACE_Unbounded_Queue_Const_Iterator<T>::dump () const
 }
 
 template <class T>
-ACE_Unbounded_Queue_Const_Iterator<T>::ACE_Unbounded_Queue_Const_Iterator (
-  ACE_Unbounded_Queue<T> const &q,
-  int end)
+ACE_Unbounded_Queue_Const_Iterator<T>::ACE_Unbounded_Queue_Const_Iterator (ACE_Unbounded_Queue<T> const &q, int end)
   : current_ (end == 0 ? q.head_->next_ : q.head_ ),
     queue_ (q)
 {

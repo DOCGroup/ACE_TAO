@@ -413,8 +413,7 @@ int
 TAO_Codeset_Manager_i::init_ccs (TAO_Codeset_Descriptor& cd,
                                  CONV_FRAME::CodeSetComponent& cs_comp)
 {
-  cs_comp.conversion_code_sets.length (
-    static_cast<CORBA::ULong> (cd.num_translators ()));
+  cs_comp.conversion_code_sets.length (static_cast<CORBA::ULong> (cd.num_translators ()));
 
   CORBA::ULong index;
   TAO_Codeset_Descriptor::Translator_Node *tlist = cd.translators();

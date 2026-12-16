@@ -5,9 +5,7 @@
 #include "ace/OS_NS_stdio.h"
 
 LB_server::LB_server (int argc, ACE_TCHAR **argv)
-  : argc_ (argc),
-    argv_ (argv),
-    ior_output_file_ (ACE_TEXT ("obj.ior"))
+  : argc_ (argc), argv_ (argv), ior_output_file_ (ACE_TEXT ("obj.ior"))
 {
 }
 

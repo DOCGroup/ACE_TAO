@@ -22,8 +22,7 @@ Bzip2Compressor::compress (
 
   unsigned int max_length = static_cast<unsigned int> (target.maximum ());
 
-  int const retval = ::BZ2_bzBuffToBuffCompress (
-    reinterpret_cast<char *> (target.get_buffer ()),
+  int const retval = ::BZ2_bzBuffToBuffCompress (reinterpret_cast<char *> (target.get_buffer ()),
     &max_length,
     reinterpret_cast<char *> (const_cast<CORBA::Octet *> (source.get_buffer ())),
     source.length (),

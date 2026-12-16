@@ -34,8 +34,7 @@ class Periodic_Task : public ACE_Task <ACE_SYNCH>
   int init_task (ACE_Arg_Shifter& arg_shifter);
 
   /// Activate this task, synch on the given barrier.
-  virtual int activate_task (ACE_Barrier *barrier,
-                             RTCORBA::PriorityMapping *priority_mapping) = 0;
+  virtual int activate_task (ACE_Barrier *barrier, RTCORBA::PriorityMapping *priority_mapping) = 0;
 
   /// Dump the stats collected.
   void dump_stats (ACE_TCHAR* msg);

@@ -70,8 +70,7 @@ TAO::CSD::TP_Strategy::poa_deactivated_event_i()
 }
 
 TAO::CSD::Strategy_Base::DispatchResult
-TAO::CSD::TP_Strategy::dispatch_remote_request_i (
-  TAO_ServerRequest &server_request,
+TAO::CSD::TP_Strategy::dispatch_remote_request_i (TAO_ServerRequest &server_request,
   PortableServer::ObjectId const &object_id,
   PortableServer::POA_ptr poa,
   char const *operation,
@@ -115,8 +114,7 @@ TAO::CSD::TP_Strategy::dispatch_remote_request_i (
 }
 
 TAO::CSD::Strategy_Base::DispatchResult
-TAO::CSD::TP_Strategy::dispatch_collocated_request_i (
-  TAO_ServerRequest &server_request,
+TAO::CSD::TP_Strategy::dispatch_collocated_request_i (TAO_ServerRequest &server_request,
   PortableServer::ObjectId const &object_id,
   PortableServer::POA_ptr poa,
   char const *operation,
@@ -207,8 +205,7 @@ TAO::CSD::TP_Strategy::dispatch_collocated_request_i (
 }
 
 void
-TAO::CSD::TP_Strategy::servant_activated_event_i (
-  PortableServer::Servant servant,
+TAO::CSD::TP_Strategy::servant_activated_event_i (PortableServer::Servant servant,
   PortableServer::ObjectId const &)
 {
   if (this->serialize_servants_)
@@ -219,8 +216,7 @@ TAO::CSD::TP_Strategy::servant_activated_event_i (
 }
 
 void
-TAO::CSD::TP_Strategy::servant_deactivated_event_i (
-  PortableServer::Servant servant,
+TAO::CSD::TP_Strategy::servant_deactivated_event_i (PortableServer::Servant servant,
   PortableServer::ObjectId const &)
 {
   // Cancel all requests stuck in the queue for the specified servant.

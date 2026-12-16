@@ -142,8 +142,7 @@ int runDynamic(CORBA::ORB_ptr orb)
   return 0;
 }
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {

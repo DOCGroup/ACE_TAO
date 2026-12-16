@@ -136,9 +136,7 @@ public:
   {
     // Open the connector.
     this->base_connector_.open (std::addressof (this->reactor_),
-                                std::addressof (this->cns_),
-                                std::addressof (this->cts_),
-                                std::addressof (this->cys_));
+                                std::addressof (this->cns_), std::addressof (this->cts_), std::addressof (this->cys_));
   }
 
   int svc () override;

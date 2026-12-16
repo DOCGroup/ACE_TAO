@@ -235,8 +235,7 @@ Filter_StructuredPushSupplier::~Filter_StructuredPushSupplier ()
 }
 
 void
-Filter_StructuredPushSupplier::connect (
-  CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin)
+Filter_StructuredPushSupplier::connect (CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin)
 {
   CosNotifyComm::StructuredPushSupplier_var objref =
     this->_this ();
@@ -272,8 +271,7 @@ Filter_StructuredPushSupplier::subscription_change
 }
 
 void
-Filter_StructuredPushSupplier::send_event (
-  CosNotification::StructuredEvent const &event)
+Filter_StructuredPushSupplier::send_event (CosNotification::StructuredEvent const &event)
 {
   ACE_ASSERT (!CORBA::is_nil (this->proxy_consumer_.in ()));
 

@@ -53,9 +53,7 @@ int ACE_TMAIN(int, ACE_TCHAR **) {
     }
 
     // spawn some threads which run the reactor event loop(s)
-    ACE_Thread_Manager::instance()->spawn_n (9,
-                                             threadFunc,
-                                             std::addressof (reactor));
+    ACE_Thread_Manager::instance()->spawn_n (9, threadFunc, std::addressof (reactor));
 
     // let the thread manager wait for all threads
     ACE_Thread_Manager::instance()->wait();

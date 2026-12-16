@@ -10,8 +10,7 @@
 #define CA_FILTER "($.From == 'sysadmin@company.com') and ($.Subject == 'urgent') "
 #define TCL_GRAMMAR "EXTENDED_TCL"
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
   {

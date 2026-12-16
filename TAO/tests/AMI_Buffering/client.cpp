@@ -577,8 +577,7 @@ run_timeout (CORBA::ORB_ptr orb,
             {
               if (retry_attempt++ < 10)
                 {
-                  ACE_DEBUG ((LM_DEBUG,
-                              "DEBUG: Retry attempt %d beyond TIMEOUT_TOLERANCE.\n",
+                  ACE_DEBUG ((LM_DEBUG, "DEBUG: Retry attempt %d beyond TIMEOUT_TOLERANCE.\n",
                               retry_attempt));
                   continue;
                 }
@@ -699,8 +698,7 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
             {
               if (retry_attempt++ < 10)
                 {
-                  ACE_DEBUG ((LM_DEBUG,
-                              "DEBUG: Retry attempt %d beyond TIMEOUT_TOLERANCE.\n",
+                  ACE_DEBUG ((LM_DEBUG, "DEBUG: Retry attempt %d beyond TIMEOUT_TOLERANCE.\n",
                               retry_attempt));
                   continue;
                 }

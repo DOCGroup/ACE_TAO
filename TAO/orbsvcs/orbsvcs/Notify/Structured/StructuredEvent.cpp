@@ -13,8 +13,7 @@ TAO_Notify_StructuredEvent_No_Copy::TAO_Notify_StructuredEvent_No_Copy (
   CosNotification::StructuredEvent const &notification)
   : notification_ (std::addressof (notification)), type_ (notification.header.fixed_header.event_type)
 {
-  CosNotification::PropertySeq const &prop_seq =
-    notification.header.variable_header;
+  CosNotification::PropertySeq const &prop_seq = notification.header.variable_header;
 
   for (CORBA::ULong i = 0; i < prop_seq.length (); ++i)
     {
@@ -77,8 +76,7 @@ TAO_Notify_StructuredEvent_No_Copy::do_match (CosNotifyFilter::Filter_ptr filter
 }
 
 void
-TAO_Notify_StructuredEvent_No_Copy::convert (
-  CosNotification::StructuredEvent &notification) const
+TAO_Notify_StructuredEvent_No_Copy::convert (CosNotification::StructuredEvent &notification) const
 {
   notification = *this->notification_;
 }

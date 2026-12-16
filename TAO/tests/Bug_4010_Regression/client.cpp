@@ -126,10 +126,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PeriodicTask periodic_task (orb);
 
-      orb->orb_core ()->reactor ()->schedule_timer (std::addressof (periodic_task),
-                                                    nullptr,
-                                                    ACE_Time_Value::zero,
-                                                    ACE_Time_Value (timeout));
+      orb->orb_core ()->reactor ()->schedule_timer (std::addressof (periodic_task), nullptr,
+                                                    ACE_Time_Value::zero, ACE_Time_Value (timeout));
 
       orb->run ();
 

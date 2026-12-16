@@ -62,8 +62,7 @@ get_gmt ()
   return tod;
 }
 
-void
-do_something_else ()
+void do_something_else ()
 {
   // Sleep a bit so we don't eat up
   // a ton of cpu

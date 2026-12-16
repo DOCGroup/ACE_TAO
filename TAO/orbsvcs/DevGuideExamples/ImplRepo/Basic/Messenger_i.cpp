@@ -2,8 +2,7 @@
 #include <iostream>
 #include <exception>
 
-CORBA::Boolean
-Messenger_i::send_message (char const *user_name,
+CORBA::Boolean Messenger_i::send_message (char const *user_name,
                            char const *subject,
                            char *&message)
 {

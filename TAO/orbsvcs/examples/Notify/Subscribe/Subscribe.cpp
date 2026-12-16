@@ -264,8 +264,7 @@ Subscribe_StructuredPushConsumer::~Subscribe_StructuredPushConsumer ()
 }
 
 void
-Subscribe_StructuredPushConsumer::connect (
-  CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin)
+Subscribe_StructuredPushConsumer::connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin)
 {
   // Activate the consumer with the default_POA_
   CosNotifyComm::StructuredPushConsumer_var objref =
@@ -294,15 +293,13 @@ Subscribe_StructuredPushConsumer::disconnect ()
 }
 
 void
-Subscribe_StructuredPushConsumer::offer_change (
-  CosNotification::EventTypeSeq const & /*added*/,
+Subscribe_StructuredPushConsumer::offer_change (CosNotification::EventTypeSeq const & /*added*/,
   CosNotification::EventTypeSeq const & /*removed*/)
 {
 }
 
 void
-Subscribe_StructuredPushConsumer::push_structured_event (
-  CosNotification::StructuredEvent const &notification)
+Subscribe_StructuredPushConsumer::push_structured_event (CosNotification::StructuredEvent const &notification)
 {
   char const* domain_name =
     notification.header.fixed_header.event_type.domain_name;
@@ -349,8 +346,7 @@ Subscribe_StructuredPushSupplier::~Subscribe_StructuredPushSupplier ()
 }
 
 void
-Subscribe_StructuredPushSupplier::connect (
-  CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin)
+Subscribe_StructuredPushSupplier::connect (CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin)
 {
   CosNotifyComm::StructuredPushSupplier_var objref =
     this->_this ();
@@ -385,8 +381,7 @@ Subscribe_StructuredPushSupplier::subscription_change
 }
 
 void
-Subscribe_StructuredPushSupplier::send_event (
-  CosNotification::StructuredEvent const &event)
+Subscribe_StructuredPushSupplier::send_event (CosNotification::StructuredEvent const &event)
 {
   ACE_ASSERT (!CORBA::is_nil (this->proxy_consumer_.in ()));
 

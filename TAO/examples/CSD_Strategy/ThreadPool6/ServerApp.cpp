@@ -66,8 +66,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
   policies.length (1);
 
   policies[0] =
-    root_poa->create_implicit_activation_policy (
-      PortableServer::IMPLICIT_ACTIVATION);
+    root_poa->create_implicit_activation_policy (PortableServer::IMPLICIT_ACTIVATION);
 
   PortableServer::POA_var child_poa
     = root_poa->create_POA("ChildPoa",

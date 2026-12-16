@@ -283,8 +283,7 @@ TAO_TypeCodeFactory_i::create_union_tc (
         {
           // Is this a duplicate case label? If so, skip it - a member
           // goes into the TypeCode only once.
-          if (std::strcmp (member.name,
-                           members[index - 1].name) == 0)
+          if (std::strcmp (member.name, members[index - 1].name) == 0)
             {
               continue;
             }

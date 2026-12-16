@@ -4,8 +4,7 @@
 #include "ace/OS_NS_string.h"
 #include "ace/Log_Msg.h"
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {

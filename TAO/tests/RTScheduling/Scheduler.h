@@ -21,8 +21,7 @@ public RTScheduling::Scheduler,
 
   char * scheduling_discipline_name () override;
 
-  RTScheduling::ResourceManager_ptr create_resource_manager (
-    char const * name,
+  RTScheduling::ResourceManager_ptr create_resource_manager (char const * name,
     CORBA::Policy_ptr scheduling_parameter) override;
 
   void set_scheduling_parameter (PortableServer::Servant & resource,

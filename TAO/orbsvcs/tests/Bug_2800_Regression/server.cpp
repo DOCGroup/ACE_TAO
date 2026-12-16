@@ -53,8 +53,7 @@ TestTask::parse_args (int argc, ACE_TCHAR **argv)
   return 0;
 }
 
-int
-TestTask::svc ()
+int TestTask::svc ()
 {
   try {
     // Get reference to Root POA

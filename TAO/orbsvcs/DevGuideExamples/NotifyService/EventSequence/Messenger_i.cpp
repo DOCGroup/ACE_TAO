@@ -8,8 +8,7 @@
 #include <iostream>
 
 Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
-  : orb_ (CORBA::ORB::_duplicate (orb)),
-    supplier_ (new EventSequenceSupplier_i (orb))
+  : orb_ (CORBA::ORB::_duplicate (orb)), supplier_ (new EventSequenceSupplier_i (orb))
 {
   CORBA::Object_var naming_obj =
     orb_->resolve_initial_references ("NameService");
@@ -70,8 +69,7 @@ Messenger_i::~Messenger_i ()
 {
 }
 
-CORBA::Boolean
-Messenger_i::send_message (char const *user_name,
+CORBA::Boolean Messenger_i::send_message (char const *user_name,
                            char const *subject,
                            char *&message)
 {

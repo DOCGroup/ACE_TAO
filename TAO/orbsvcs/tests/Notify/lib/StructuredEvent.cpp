@@ -18,7 +18,7 @@ TAO_Notify_Tests_StructuredEvent::TAO_Notify_Tests_StructuredEvent (char const *
   event_.header.fixed_header.event_type.type_name = CORBA::string_dup(type);
 }
 
-TAO_Notify_Tests_StructuredEvent::TAO_Notify_Tests_StructuredEvent (char const *name, char const *domain, char const *type)
+TAO_Notify_Tests_StructuredEvent::TAO_Notify_Tests_StructuredEvent (char const* name, char const* domain, char const* type)
 {
   event_.header.fixed_header.event_name = CORBA::string_dup(name);
   event_.header.fixed_header.event_type.domain_name = CORBA::string_dup(domain);

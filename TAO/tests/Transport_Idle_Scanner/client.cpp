@@ -28,9 +28,7 @@ bool expect_close_connection (ACE_SOCK_Stream &stream)
 {
   unsigned char message[12];
   ACE_Time_Value timeout (5);
-  ssize_t const result = stream.recv_n (message,
-                                       sizeof message,
-                                       std::addressof (timeout));
+  ssize_t const result = stream.recv_n (message, sizeof message, std::addressof (timeout));
   unsigned char const expected[] = {
     'G', 'I', 'O', 'P', 1, 2, ACE_CDR_BYTE_ORDER, 5, 0, 0, 0, 0
   };

@@ -141,8 +141,7 @@ TAO_Optimized_Connection_Endpoint_Selector::select_endpoint
           for (size_t i = 0; i < endpoint_count; ++i)
             {
               TAO_Base_Transport_Property desc (ep);
-              bool const retval =
-                r->try_connect (std::addressof (desc), max_wait_time);
+              bool const retval = r->try_connect (std::addressof (desc), max_wait_time);
 
               // Check if the connect has completed.
               if (retval)

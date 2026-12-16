@@ -59,8 +59,7 @@ ACE_UTF16_T
 load_raw_wchar (char const * buffer, size_t & pos, int do_byte_swap)
 {
   // need a two byte object to load the UTF16 2 byte codepoint
-  ACE_UTF16_T utf16_char = *reinterpret_cast<ACE_UTF16_T const *> (
-    &buffer[pos * ACE_UTF16_CODEPOINT_SIZE]);
+  ACE_UTF16_T utf16_char = *reinterpret_cast<ACE_UTF16_T const *> (&buffer[pos * ACE_UTF16_CODEPOINT_SIZE]);
 #if ! defined (ACE_DISABLE_SWAP_ON_READ)
   if (do_byte_swap)
     {

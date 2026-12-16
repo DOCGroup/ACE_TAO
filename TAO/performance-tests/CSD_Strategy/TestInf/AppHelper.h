@@ -70,8 +70,7 @@ struct CSD_PT_TestInf_Export AppHelper
                            CORBA::Object_ptr obj,
                            ACE_TCHAR const *filename);
 
-  static PortableServer::POA_ptr create_poa (
-    char const *name,
+  static PortableServer::POA_ptr create_poa (char const *name,
     PortableServer::POA_ptr root_poa,
     PortableServer::POAManager_ptr mgr,
     CORBA::PolicyList &policies);

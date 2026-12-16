@@ -8,8 +8,7 @@
 
 Client_Request_Interceptor::Client_Request_Interceptor (
   char const *orb_id,
-  char const *first_forward_str,
-  char const *second_forward_str)
+  char const *first_forward_str, char const *second_forward_str)
   : orb_id_ (CORBA::string_dup (orb_id)),
     orb_ (),
     request_count_ (0),

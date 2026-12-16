@@ -290,8 +290,7 @@ NContextExt_Client_i::print_values (CosNaming::Name name,
              name[1].id.in (),
              name[1].kind.in ()));
 
-  ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("The string form of the input name is: \n%C\n\n"),
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("The string form of the input name is: \n%C\n\n"),
               str_name.in ()));
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("The unstringified version of the name components are:,")

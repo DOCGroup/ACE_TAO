@@ -77,8 +77,7 @@ TestListener::~TestListener ()
   }
 }
 
-void
-TestListener::push_structured_event (CosNotification::StructuredEvent const& notification)
+void TestListener::push_structured_event (CosNotification::StructuredEvent const& notification)
 {
   CORBA::Long data;
   notification.remainder_of_body >>= data;
@@ -86,13 +85,11 @@ TestListener::push_structured_event (CosNotification::StructuredEvent const& not
   m_receivedData.push_back(data);
 }
 
-void
-TestListener::disconnect_structured_push_consumer ()
+void TestListener::disconnect_structured_push_consumer ()
 {
 }
 
-void
-TestListener::offer_change (
+void TestListener::offer_change (
   CosNotification::EventTypeSeq const&,
   CosNotification::EventTypeSeq const&)
 {

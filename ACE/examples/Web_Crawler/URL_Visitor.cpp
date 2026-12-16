@@ -463,9 +463,7 @@ URL_Download_Visitation_Strategy_Factory::URL_Download_Visitation_Strategy_Facto
 {
 }
 
-URL_Validation_Visitation_Strategy_Factory::
-URL_Validation_Visitation_Strategy_Factory (
-  URL *url,
+URL_Validation_Visitation_Strategy_Factory::URL_Validation_Visitation_Strategy_Factory (URL *url,
   URL_Validation_Visitor &visitor_context)
   : URL_Visitation_Strategy_Factory (url),
     visitor_context_ (visitor_context)

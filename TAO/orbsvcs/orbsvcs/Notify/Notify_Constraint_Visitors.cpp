@@ -159,8 +159,7 @@ TAO_Notify_Constraint_Visitor::visit_identifier (ETCL_Identifier *ident)
     {
       if (any.impl () != 0)
         {
-          this->queue_.enqueue_head
-            (TAO_ETCL_Literal_Constraint (std::addressof (any)));
+          this->queue_.enqueue_head (TAO_ETCL_Literal_Constraint (std::addressof (any)));
           return_value = 0;
         }
     }

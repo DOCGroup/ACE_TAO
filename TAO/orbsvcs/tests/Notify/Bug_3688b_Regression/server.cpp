@@ -180,8 +180,7 @@ int loadunloadcycle()
   return publish_result;
 }
 
-int
-ACE_TMAIN (int , ACE_TCHAR **)
+int ACE_TMAIN (int , ACE_TCHAR **)
 {
   ACE_DEBUG((
     LM_DEBUG,

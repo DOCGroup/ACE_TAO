@@ -51,8 +51,7 @@ int parse_args (int argc, ACE_TCHAR *argv[])
       CosNaming::NamingContext_var naming_context =
         resolve_init<CosNaming::NamingContext>(orb.in(), "NameService");
 
-      ftec = resolve<FtRtecEventChannelAdmin::EventChannel> (
-        naming_context.in (), name);
+      ftec = resolve<FtRtecEventChannelAdmin::EventChannel> (naming_context.in (), name);
 
       if (CORBA::is_nil (ftec.in ()))
         ORBSVCS_ERROR_RETURN((LM_ERROR, "Cannot Find FT_EventService\n"), -1);

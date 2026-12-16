@@ -21,8 +21,7 @@ char const * decodeTypeCode (CORBA::TypeCode_ptr typeCode);
 char const * decodeParameterMode (CORBA::ParameterMode mode);
 char const * decodeOperationMode (CORBA::OperationMode mode);
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
   {

@@ -1122,7 +1122,7 @@ ACE_Configuration_Section_IntId::ACE_Configuration_Section_IntId (VALUE_MAP* val
 {
 }
 
-ACE_Configuration_Section_IntId::ACE_Configuration_Section_IntId (ACE_Configuration_Section_IntId const & rhs) = default;
+ACE_Configuration_Section_IntId::ACE_Configuration_Section_IntId (ACE_Configuration_Section_IntId const& rhs) = default;
 
 ACE_Configuration_Section_IntId&
 ACE_Configuration_Section_IntId::operator= (ACE_Configuration_Section_IntId const & rhs)

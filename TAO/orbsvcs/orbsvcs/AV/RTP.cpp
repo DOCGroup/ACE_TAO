@@ -358,9 +358,7 @@ TAO_AV_RTP_Object::handle_input ()
   ACE_OS::memcpy (this->frame_.rd_ptr (), data_ptr, length);
   this->frame_.wr_ptr (this->frame_.rd_ptr() + length);
 
-  this->callback_->receive_frame (std::addressof (this->frame_),
-                                  std::addressof (frame_info),
-                                  *addr);
+  this->callback_->receive_frame (std::addressof (this->frame_), std::addressof (frame_info), *addr);
 
   return 0;
 }

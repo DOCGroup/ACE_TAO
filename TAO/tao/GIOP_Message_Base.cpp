@@ -694,8 +694,7 @@ TAO_GIOP_Message_Base::process_request_message (TAO_Transport *transport,
                           qd->giop_version ().minor_version (),
                           this->orb_core_);
 
-  transport->assign_translators (std::addressof (input_cdr),
-                                 std::addressof (output));
+  transport->assign_translators (std::addressof (input_cdr),std::addressof (output));
 
   // We know we have some request message. Check whether it is a
   // GIOP_REQUEST or GIOP_LOCATE_REQUEST to take action.

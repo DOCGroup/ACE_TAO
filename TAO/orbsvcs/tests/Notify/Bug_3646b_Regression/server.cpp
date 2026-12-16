@@ -102,8 +102,7 @@ void loadunloadcycle()
   ));
 }
 
-int
-ACE_TMAIN (int , ACE_TCHAR **)
+int ACE_TMAIN (int , ACE_TCHAR **)
 {
   ACE_DEBUG ((
     LM_DEBUG, ACE_TEXT ("(%P|%t) main - entered\n")

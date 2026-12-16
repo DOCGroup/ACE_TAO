@@ -315,8 +315,7 @@ Client_i::Client_i (CORBA::ORB_ptr orb)
 {
 }
 
-int
-run_remote_test (Simple_Server_ptr server, ACE_TCHAR const *execute_key)
+int run_remote_test (Simple_Server_ptr server, ACE_TCHAR const *execute_key)
 {
   char expected[1024], received[1024];
   if (execute_key)

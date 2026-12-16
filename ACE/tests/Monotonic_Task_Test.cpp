@@ -231,8 +231,7 @@ MyTask::svc ()
               tv_now = tv.now ();
 
               ACE_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("Second getq succeeded at %#T\n"),
-                          std::addressof (tv_now)));
+                          ACE_TEXT ("Second getq succeeded at %#T\n"), std::addressof (tv_now)));
               delete b;
             }
           else
@@ -300,8 +299,7 @@ run_main (int , ACE_TCHAR *[])
             {
               ACE_Time_Value_T<ACE_Monotonic_Time_Policy> tv_now (my_task.gettimeofday ());
 
-              ACE_DEBUG ((LM_INFO, ACE_TEXT ("Thread manager timed out at %#T\n"),
-                          std::addressof (tv_now)));
+              ACE_DEBUG ((LM_INFO, ACE_TEXT ("Thread manager timed out at %#T\n"), std::addressof (tv_now)));
             }
         }
       else

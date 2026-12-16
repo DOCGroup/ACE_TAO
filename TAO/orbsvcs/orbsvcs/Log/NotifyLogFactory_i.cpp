@@ -287,8 +287,7 @@ TAO_NotifyLogFactory_i::set_qos (CosNotification::QoSProperties const &qos)
 }
 
 void
-TAO_NotifyLogFactory_i::validate_qos (
-    CosNotification::QoSProperties const &required_qos,
+TAO_NotifyLogFactory_i::validate_qos (CosNotification::QoSProperties const &required_qos,
     CosNotification::NamedPropertyRangeSeq_out available_qos)
 {
   consumer_admin_->validate_qos (required_qos, available_qos);

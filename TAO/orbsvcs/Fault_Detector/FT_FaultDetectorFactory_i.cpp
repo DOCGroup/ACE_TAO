@@ -382,9 +382,7 @@ CORBA::ULong TAO::FT_FaultDetectorFactory_i::allocate_id ()
   return id;
 }
 
-void TAO::FT_FaultDetectorFactory_i::remove_detector (
-  CORBA::ULong id,
-  TAO::Fault_Detector_i * detector)
+void TAO::FT_FaultDetectorFactory_i::remove_detector (CORBA::ULong id, TAO::Fault_Detector_i * detector)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->internals_);
 

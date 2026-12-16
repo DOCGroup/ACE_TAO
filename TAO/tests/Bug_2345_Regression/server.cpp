@@ -1,8 +1,7 @@
 #include "tao/PortableServer/PortableServer.h"
 #include "tao/ImR_Client/ImR_Client.h"
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   // Put orb outside try scope since there will be an
   // exception and it will not be possible to call

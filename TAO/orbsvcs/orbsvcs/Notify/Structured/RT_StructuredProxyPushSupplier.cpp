@@ -52,8 +52,7 @@ TAO_Notify_RT_StructuredProxyPushSupplier::deliver (TAO_Notify_Method_Request_Di
 }
 
 void
-TAO_Notify_RT_StructuredProxyPushSupplier::push_no_filtering (
-  TAO_Notify_Event const *event)
+TAO_Notify_RT_StructuredProxyPushSupplier::push_no_filtering (TAO_Notify_Event const *event)
 {
   try
     {

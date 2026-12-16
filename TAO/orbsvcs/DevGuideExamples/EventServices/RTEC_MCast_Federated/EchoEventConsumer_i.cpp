@@ -17,8 +17,7 @@ EchoEventConsumer_i::EchoEventConsumer_i (
 }
 
 // Implement the push() operation.
-void
-EchoEventConsumer_i::push (RtecEventComm::EventSet const &events)
+void EchoEventConsumer_i::push (RtecEventComm::EventSet const &events)
 {
   // Loop through the events, looking for shutdown events.
   for (u_int i = 0; i < events.length (); ++i) {

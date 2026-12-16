@@ -263,8 +263,7 @@ FT_EventService::report_factory (CORBA::ORB_ptr orb,
   return 0;
 }
 
-void
-FT_EventService::become_primary ()
+void FT_EventService::become_primary ()
 {
   if (this->num_threads_ > 1) {
     task_.activate(THR_NEW_LWP | THR_JOINABLE, num_threads_-1);

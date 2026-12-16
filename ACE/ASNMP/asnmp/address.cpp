@@ -1015,8 +1015,7 @@ NetbiosAddress::NetbiosAddress( GenAddress const& genaddr)
   NetbiosAddress::format_output();
 }
 
-NetbiosAddress::~NetbiosAddress()
-= default;
+NetbiosAddress::~NetbiosAddress() = default;
 
 char const *NetbiosAddress::to_string()
 {
@@ -2334,8 +2333,7 @@ DecNetAddress::DecNetAddress( GenAddress const& genaddr)
   DecNetAddress::format_output();
 }
 
-DecNetAddress::~DecNetAddress()
-= default;
+DecNetAddress::~DecNetAddress() = default;
 
 char const *DecNetAddress::to_string()
 {
@@ -2469,8 +2467,7 @@ AppleTalkAddress::AppleTalkAddress( GenAddress const& genaddr)
   AppleTalkAddress::format_output();
 }
 
-AppleTalkAddress::~AppleTalkAddress()
-= default;
+AppleTalkAddress::~AppleTalkAddress() = default;
 
 char const *AppleTalkAddress::to_string()
 {

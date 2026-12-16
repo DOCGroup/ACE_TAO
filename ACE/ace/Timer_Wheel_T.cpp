@@ -43,9 +43,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 */
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY>
 ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Wheel_T
-  (FUNCTOR *upcall_functor,
-   FreeList *freelist,
-   TIME_POLICY const &time_policy)
+  (FUNCTOR *upcall_functor, FreeList *freelist, TIME_POLICY const &time_policy)
   : Base_Timer_Queue (upcall_functor, freelist, time_policy)
 , spokes_(0)
 , spoke_count_(0) // calculated in open_i

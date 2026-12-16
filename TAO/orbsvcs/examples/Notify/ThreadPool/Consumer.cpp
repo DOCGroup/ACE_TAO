@@ -124,8 +124,7 @@ TAO_Notify_ThreadPool_Consumer::offer_change (CosNotification::EventTypeSeq cons
 }
 
 void
-TAO_Notify_ThreadPool_Consumer::push_structured_event (
-  CosNotification::StructuredEvent const& /*notification*/)
+TAO_Notify_ThreadPool_Consumer::push_structured_event (CosNotification::StructuredEvent const& /*notification*/)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
 

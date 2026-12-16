@@ -37,8 +37,7 @@ class TestConsumer : public POA_CosNotifyComm::StructuredPushConsumer
   {
   }
 
-  void offer_change (CosNotification::EventTypeSeq const&,
-                     CosNotification::EventTypeSeq const&) override
+  void offer_change (CosNotification::EventTypeSeq const&, CosNotification::EventTypeSeq const&) override
   {
   }
 

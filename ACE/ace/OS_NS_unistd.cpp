@@ -806,9 +806,9 @@ ACE_OS::string_to_argv (ACE_TCHAR *buf,
   // enough.
   if (cp - buf >= ACE_DEFAULT_ARGV_BUFSIZ)
 #if defined (ACE_HAS_ALLOC_HOOKS)
-      ACE_ALLOCATOR_RETURN(argp,
-                           static_cast<ACE_TCHAR *>(ACE_Allocator::instance()->malloc(sizeof (ACE_TCHAR) * (cp - buf + 1))),
-                           -1);
+  ACE_ALLOCATOR_RETURN(argp,
+                       static_cast<ACE_TCHAR *>(ACE_Allocator::instance()->malloc(sizeof (ACE_TCHAR) * (cp - buf + 1))),
+                       -1);
 #else
       ACE_NEW_RETURN (argp,
                       ACE_TCHAR[cp - buf + 1],

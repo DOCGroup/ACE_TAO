@@ -224,8 +224,7 @@ ServerSvcHandler::open (void* factory)
 int
 ServerSvcHandler::handle_input (ACE_HANDLE handle)
 {
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%t: server h %H input\n"),
-              handle));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%t: server h %H input\n"), handle));
 
   // Receive whatever is here and send it back.
   char buffer[ACE_DEFAULT_MAX_SOCKET_BUFSIZ];
@@ -271,8 +270,7 @@ ServerSvcHandler::handle_input (ACE_HANDLE handle)
 int
 ServerSvcHandler::handle_close(ACE_HANDLE handle, ACE_Reactor_Mask mask)
 {
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%t: server h %H: handle_close\n"),
-              handle));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%t: server h %H: handle_close\n"), handle));
   return ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>::handle_close (handle,
                                                                          mask);
 }
@@ -336,11 +334,9 @@ int run_main(int, ACE_TCHAR *[])
   ACE_Reactor reactor (std::addressof (dp_reactor));
 
   // Bind acceptor to any port and then find out what the port was.
-  ACE_Acceptor<ServerSvcHandler, ACE_SOCK_Acceptor> acceptor (
-    std::addressof (reactor), ACE_NONBLOCK);
+  ACE_Acceptor<ServerSvcHandler, ACE_SOCK_Acceptor> acceptor (std::addressof (reactor), ACE_NONBLOCK);
   ACE_SOCK_Acceptor::PEER_ADDR server_addr;
-  if (acceptor.open (ACE_sap_any_cast (ACE_INET_Addr const &),
-                     std::addressof (reactor)) == -1
+  if (acceptor.open (ACE_sap_any_cast (ACE_INET_Addr const &), std::addressof (reactor)) == -1
       || acceptor.acceptor ().get_local_addr (server_addr) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -357,8 +353,7 @@ int run_main(int, ACE_TCHAR *[])
                                             event_loop,
                                             std::addressof (reactor));
 
-  ACE_Connector<ClientSvcHandler, ACE_SOCK_CONNECTOR> connector (
-    std::addressof (reactor), ACE_NONBLOCK);
+  ACE_Connector<ClientSvcHandler, ACE_SOCK_CONNECTOR> connector (std::addressof (reactor), ACE_NONBLOCK);
   // Spin up clients to connect and iterate
   long i;
   for (i = 0; i < NrClients; ++i)

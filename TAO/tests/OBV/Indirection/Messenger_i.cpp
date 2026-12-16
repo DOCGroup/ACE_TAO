@@ -24,8 +24,7 @@ char * Messenger_i::receive_boxedvalue (::demo::value::idl::boxedValue * b)
   return CORBA::string_dup (os.str ().c_str ());
 }
 
-char *
-Messenger_i::receive_long (::demo::value::idl::boxedLong *p1,
+char * Messenger_i::receive_long (::demo::value::idl::boxedLong *p1,
                             ::demo::value::idl::boxedLong *p2)
 {
   std::ostringstream os;
@@ -39,8 +38,7 @@ Messenger_i::receive_long (::demo::value::idl::boxedLong *p1,
   return CORBA::string_dup (os.str ().c_str ());
 }
 
-char *
-Messenger_i::receive_string (::demo::value::idl::boxedString *s1,
+char * Messenger_i::receive_string (::demo::value::idl::boxedString *s1,
                               ::demo::value::idl::boxedString *s2)
 {
   std::ostringstream os;
@@ -54,8 +52,7 @@ Messenger_i::receive_string (::demo::value::idl::boxedString *s1,
   return CORBA::string_dup (os.str ().c_str ());
 }
 
-char *
-Messenger_i::receive_list (::demo::value::idl::Node *node)
+char * Messenger_i::receive_list (::demo::value::idl::Node *node)
 {
   std::ostringstream os;
   typedef ACE_Vector< ::demo::value::idl::Node *> NodeVector;
@@ -104,8 +101,7 @@ Messenger_i::receive_truncatable (::demo::value::idl::TValue *& v)
 }
 
 char *
-Messenger_i::receive_sequence (
-    ::demo::value::idl::ConfigValues const &v)
+Messenger_i::receive_sequence (::demo::value::idl::ConfigValues const &v)
 {
   std::ostringstream os;
   os << "valuetype sequence: " << std::endl;
