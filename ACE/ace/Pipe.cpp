@@ -5,6 +5,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/Malloc_Base.h"
+#include "ace/OS_Errno.h"
 #include <memory>
 #include <limits>
 
@@ -320,6 +321,7 @@ namespace
 
     void operator() (iovec *p) const
     {
+      ACE_Errno_Guard const guard (errno);
       this->allocator->free (p);
     }
   };

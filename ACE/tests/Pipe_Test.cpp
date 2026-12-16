@@ -7,13 +7,16 @@
 #include "test_config.h"
 #include "ace/Pipe.h"
 #include "ace/Process.h"
-#include <cstring>
-#include <limits>
 #include "ace/Get_Opt.h"
 #include "ace/ACE.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_unistd.h"
+#if defined (ACE_HAS_ALLOC_HOOKS)
+# include "ace/Malloc_Allocator.h"
+#endif
+#include <cstring>
+#include <limits>
 
 // Indicates whether we should close the pipe or not.
 static int close_pipe = 1;
@@ -78,12 +81,60 @@ test_constructors ()
   ACE_TEST_ASSERT (pipe.close () == 0);
 }
 
+#if !defined (ACE_LACKS_VA_FUNCTIONS)
+#if defined (ACE_HAS_ALLOC_HOOKS)
+class Pipe_Test_Allocator : public ACE_New_Allocator
+{
+public:
+  void free (void *ptr) override
+  {
+    ACE_New_Allocator::free (ptr);
+    ++this->frees;
+    errno = 0;
+  }
+
+  unsigned frees {};
+};
+#endif
+
+static void
+test_variadic_send_failure ()
+{
+  ACE_Pipe closed;
+  char byte {};
+  iovec buffers[17] {};
+  for (iovec &buffer : buffers)
+    {
+      buffer.iov_base = &byte;
+      buffer.iov_len = 1;
+    }
+  ACE_TEST_ASSERT (closed.sendv (buffers, 17) == -1);
+  int const expected_errno = errno;
+
+#if defined (ACE_HAS_ALLOC_HOOKS)
+  Pipe_Test_Allocator allocator;
+  ACE_Allocator *const previous = ACE_Allocator::instance (&allocator);
+#endif
+  ssize_t const result = closed.send (34, &byte, 1, &byte, 1, &byte, 1, &byte, 1,
+                                      &byte, 1, &byte, 1, &byte, 1, &byte, 1,
+                                      &byte, 1, &byte, 1, &byte, 1, &byte, 1,
+                                      &byte, 1, &byte, 1, &byte, 1, &byte, 1, &byte, 1);
+  int const error = errno;
+#if defined (ACE_HAS_ALLOC_HOOKS)
+  ACE_Allocator::instance (previous);
+  ACE_TEST_ASSERT (allocator.frees == 1);
+#endif
+  ACE_TEST_ASSERT (result == -1 && error == expected_errno);
+}
+#endif
+
 static void
 test_recvv_n ()
 {
   ACE_Pipe pipe;
   ACE_TEST_ASSERT (pipe.open () == 0);
 #if !defined (ACE_LACKS_VA_FUNCTIONS)
+  test_variadic_send_failure ();
   char left[] = "ab";
   char right[] = "cde";
   char word[5] {};
