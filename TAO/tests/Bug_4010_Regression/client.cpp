@@ -13,7 +13,7 @@ int process_result {1};
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:i:t:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:i:t:"));
   int c {};
 
   while ((c = get_opts ()) != -1)
@@ -115,7 +115,7 @@ private:
 };
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -126,8 +126,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       PeriodicTask periodic_task (orb);
 
-      orb->orb_core ()->reactor ()->schedule_timer (std::addressof (periodic_task), nullptr,
-        ACE_Time_Value::zero, ACE_Time_Value (timeout));
+      orb->orb_core ()->reactor ()->schedule_timer (std::addressof (periodic_task),
+                                                    nullptr,
+                                                    ACE_Time_Value::zero,
+                                                    ACE_Time_Value (timeout));
 
       orb->run ();
 

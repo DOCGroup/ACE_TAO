@@ -2,15 +2,13 @@
 #include "tao/PortableServer/PS_CurrentC.h"
 #include <iostream>
 
-StructuredEventConsumer_i::StructuredEventConsumer_i(CORBA::ORB_ptr orb)
-  : orb_(CORBA::ORB::_duplicate(orb))
+StructuredEventConsumer_i::StructuredEventConsumer_i (CORBA::ORB_ptr orb)
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
 void
-StructuredEventConsumer_i::push_structured_event(
-       CosNotification::StructuredEvent const &event
-      )
+StructuredEventConsumer_i::push_structured_event (CosNotification::StructuredEvent const &event)
 {
    char const *value;
 
@@ -19,12 +17,11 @@ StructuredEventConsumer_i::push_structured_event(
       std::cout << event.filterable_data[i].name << "\t" <<value<<  std::endl;
   }
 
-    std::cerr << "MessengerConsumer: success" <<  std::endl;
+  std::cerr << "MessengerConsumer: success" << std::endl;
 }
 
 void
-StructuredEventConsumer_i::disconnect_structured_push_consumer(
-      )
+StructuredEventConsumer_i::disconnect_structured_push_consumer ()
 {
    CORBA::Object_var obj = orb_->resolve_initial_references ("POACurrent");
    PortableServer::Current_var current =
@@ -35,9 +32,7 @@ StructuredEventConsumer_i::disconnect_structured_push_consumer(
 }
 
 void
-StructuredEventConsumer_i::offer_change(
-        CosNotification::EventTypeSeq const &,
-        CosNotification::EventTypeSeq const &
-      )
+StructuredEventConsumer_i::offer_change (CosNotification::EventTypeSeq const &,
+                                          CosNotification::EventTypeSeq const &)
 {
 }

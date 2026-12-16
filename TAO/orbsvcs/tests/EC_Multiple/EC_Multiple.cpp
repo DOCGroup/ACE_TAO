@@ -55,7 +55,7 @@ Test_ECG::Test_ECG ()
 }
 
 void
-print_priority_info (char const *const name)
+print_priority_info (char const* const name)
 {
 #if defined (ACE_HAS_PTHREADS)
 #if defined (ACE_HAS_PTHREADS)
@@ -769,7 +769,7 @@ Test_ECG::connect_ecg (RtecEventChannelAdmin::EventChannel_ptr local_ec,
 void
 Test_ECG::push_supplier (void * /* cookie */,
                          RtecEventChannelAdmin::ProxyPushConsumer_ptr consumer,
-                         RtecEventComm::EventSet const &events)
+                         RtecEventComm::EventSet const& events)
 {
   this->wait_until_ready ();
   // ACE_DEBUG ((LM_DEBUG, "(%P|%t) events sent by supplier\n"));
@@ -795,7 +795,7 @@ Test_ECG::push_supplier (void * /* cookie */,
 void
 Test_ECG::push_consumer (void *consumer_cookie,
                          ACE_hrtime_t arrival,
-                         RtecEventComm::EventSet const &events)
+                         RtecEventComm::EventSet const& events)
 {
   int ID =
     (reinterpret_cast<Test_Consumer**> (consumer_cookie)
@@ -1064,21 +1064,21 @@ Test_ECG::parse_args (int argc, ACE_TCHAR *argv [])
                 char* arg = ACE_OS::strtok_r (ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ()), ",", &aux);
 
             this->hp_suppliers_ = ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (nullptr, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->hp_consumers_ = ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (nullptr, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->hp_workload_ = ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (nullptr, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->hp_interval_ = ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (nullptr, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->hp_message_count_ = ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (nullptr, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->hps_event_a_ = ACE_ES_EVENT_UNDEFINED + ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (nullptr, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->hps_event_b_ = ACE_ES_EVENT_UNDEFINED + ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (nullptr, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->hpc_event_a_ = ACE_ES_EVENT_UNDEFINED + ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (nullptr, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->hpc_event_b_ = ACE_ES_EVENT_UNDEFINED + ACE_OS::atoi (arg);
           }
           break;
@@ -1089,21 +1089,21 @@ Test_ECG::parse_args (int argc, ACE_TCHAR *argv [])
                 char* arg = ACE_OS::strtok_r (ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ()), ",", &aux);
 
             this->lp_suppliers_ = ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (nullptr, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->lp_consumers_ = ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (nullptr, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->lp_workload_ = ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (nullptr, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->lp_interval_ = ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (nullptr, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->lp_message_count_ = ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (nullptr, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->lps_event_a_ = ACE_ES_EVENT_UNDEFINED + ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (nullptr, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->lps_event_b_ = ACE_ES_EVENT_UNDEFINED + ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (nullptr, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->lpc_event_a_ = ACE_ES_EVENT_UNDEFINED + ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (nullptr, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->lpc_event_b_ = ACE_ES_EVENT_UNDEFINED + ACE_OS::atoi (arg);
           }
           break;
@@ -1466,7 +1466,7 @@ Test_Consumer::disconnect_push_consumer ()
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   Test_ECG *test;
 

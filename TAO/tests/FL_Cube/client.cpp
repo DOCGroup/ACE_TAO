@@ -47,7 +47,8 @@ private:
   // The server.
 };
 
-int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
+int
+ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {
   TAO::FlResource_Loader fl_loader;
 
@@ -70,7 +71,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
       Fl::run ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;
@@ -113,14 +114,14 @@ Client::show ()
 }
 
 void
-Client::x_cb (Fl_Widget*, void* cookie)
+Client::x_cb (Fl_Widget *, void *cookie)
 {
   Client *self = static_cast<Client*> (cookie);
   self->x_changed ();
 }
 
 void
-Client::y_cb (Fl_Widget*, void* cookie)
+Client::y_cb (Fl_Widget *, void *cookie)
 {
   Client *self = static_cast<Client*> (cookie);
   self->y_changed ();
@@ -134,7 +135,7 @@ Client::x_changed ()
       CORBA::Long x = CORBA::Long (this->x_roller_->value ());
       this->server_->set_x_angle (x);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client::x_changed");
     }
@@ -148,7 +149,7 @@ Client::y_changed ()
       CORBA::Long y = CORBA::Long (this->y_roller_->value ());
       this->server_->set_y_angle (y);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client::x_changed");
     }

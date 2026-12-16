@@ -60,7 +60,7 @@ TAO_Connector_Registry::open (TAO_ORB_Core *orb_core)
        factory != end;
        ++factory)
     {
-      std::unique_ptr <TAO_Connector> connector ((*factory)->factory ()->make_connector ());
+      std::unique_ptr<TAO_Connector> connector ((*factory)->factory ()->make_connector ());
 
       if (connector.get ())
         {

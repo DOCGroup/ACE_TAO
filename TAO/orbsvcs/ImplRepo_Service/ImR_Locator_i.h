@@ -67,59 +67,59 @@ public:
 
   void register_activator
     (ImplementationRepository::AMH_LocatorResponseHandler_ptr _tao_rh,
-     char const* name,
+     char const *name,
      ImplementationRepository::Activator_ptr admin) override;
 
   void unregister_activator
     (ImplementationRepository::AMH_LocatorResponseHandler_ptr _tao_rh,
-     char const* name,
+     char const *name,
      CORBA::Long token) override;
 
   void child_death_pid
     (ImplementationRepository::AMH_LocatorResponseHandler_ptr _tao_rh,
-     char const* name, CORBA::Long pid) override;
+     char const *name, CORBA::Long pid) override;
 
   void spawn_pid
     (ImplementationRepository::AMH_LocatorResponseHandler_ptr _tao_rh,
-     char const* name, CORBA::Long pid) override;
+     char const *name, CORBA::Long pid) override;
 
   // tao_imr->Locator
 
   void activate_server
     (ImplementationRepository::AMH_AdministrationResponseHandler_ptr _tao_rh,
-     char const * name) override;
+     char const *name) override;
 
   void add_or_update_server
     (ImplementationRepository::AMH_AdministrationResponseHandler_ptr _tao_rh,
-     char const * name,
+     char const *name,
      const ImplementationRepository::StartupOptions &options) override;
 
   void link_servers
     (ImplementationRepository::AMH_AdministrationExtResponseHandler_ptr _tao_rh,
-     char const * name,
+     char const *name,
      CORBA::StringSeq const & peers) override;
 
   void kill_server
     (ImplementationRepository::AMH_AdministrationExtResponseHandler_ptr _tao_rh,
-     char const * name,
+     char const *name,
      CORBA::Short signum) override;
 
   void remove_server
     (ImplementationRepository::AMH_AdministrationResponseHandler_ptr _tao_rh,
-     char const * name) override;
+     char const *name) override;
 
   void shutdown_server
     (ImplementationRepository::AMH_AdministrationResponseHandler_ptr _tao_rh,
-     char const * name) override;
+     char const *name) override;
 
   void force_remove_server
     (ImplementationRepository::AMH_AdministrationExtResponseHandler_ptr _tao_rh,
-     char const * name,
+     char const *name,
      CORBA::Short signum) override;
 
   void find
     (ImplementationRepository::AMH_AdministrationResponseHandler_ptr _tao_rh,
-     char const * name) override;
+     char const *name) override;
 
   void list
     (ImplementationRepository::AMH_AdministrationResponseHandler_ptr _tao_rh,
@@ -135,23 +135,23 @@ public:
 
   void server_is_running
     (ImplementationRepository::AMH_AdministrationResponseHandler_ptr _tao_rh,
-     char const* name,
-     char const* partial_ior,
+     char const *name,
+     char const *partial_ior,
      ImplementationRepository::ServerObject_ptr server_object) override;
 
   void server_is_shutting_down
     (ImplementationRepository::AMH_AdministrationResponseHandler_ptr _tao_rh,
-     char const * name) override;
+     char const *name) override;
 
   // Used by the INS_Locator to start a sever given an object name synchronously
-  char* activate_server_by_object (char const* object_name);
-  char* activate_server_by_name (char const * name, bool manual_start);
+  char* activate_server_by_object (char const *object_name);
+  char* activate_server_by_name (char const *name, bool manual_start);
 
   // Asynchronous versions, used by both INS_Locator and Forwarder
   void activate_server_by_info (const Server_Info_Ptr &si,
                                 ImR_ResponseHandler *rh);
 
-  void activate_server_by_name (char const * name,
+  void activate_server_by_name (char const *name,
                                 bool manual_start,
                                 ImR_ResponseHandler *rh);
 
@@ -187,7 +187,7 @@ private:
 
   bool server_is_alive (UpdateableServerInfo& info);
 
-  void unregister_activator_i (char const* activator);
+  void unregister_activator_i (char const *activator);
 
   void connect_activator (Activator_Info& info);
 
@@ -195,9 +195,9 @@ private:
 
   void connect_server (UpdateableServerInfo& info);
 
-  PortableServer::POA_ptr findPOA (char const* name);
+  PortableServer::POA_ptr findPOA (char const *name);
 
-  void child_death_i (char const* name, int pid);
+  void child_death_i (char const *name, int pid);
 
   void remove_aam_i (char const *name, bool active);
 

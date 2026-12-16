@@ -130,7 +130,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Obtain reference to the object
       CORBA::Object_var tmp =
-        orb->string_to_object(ior);
+        orb->string_to_object (ior);
 
       OBV_TruncatableTest::Test_var test =
         OBV_TruncatableTest::Test::_narrow (tmp.in ());
@@ -159,8 +159,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         test->op1 ("case1", v1.in (), ov1.out (), desc.inout ());
 
-
-        VERIFY (! std::strcmp (desc.in (), "case1: A<-tB, truncate B to A"));
+        VERIFY (! std::strcmp (desc.in (),
+                                  "case1: A<-tB, truncate B to A"));
         VERIFY (v1->basic_data () == ov1->basic_data ());
         if (verbose)
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%s\n"),
@@ -184,7 +184,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         test->op1 ("case2", v2.in (), ov2.out (), desc.inout ());
 
-        VERIFY (! std::strcmp (desc.in (), "case2: A<-tB<-tC, truncate C to A"));
+        VERIFY (! std::strcmp (desc.in (),
+                                  "case2: A<-tB<-tC, truncate C to A"));
         VERIFY (v2->basic_data () == ov2->basic_data ());
         if (verbose)
           ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("%s\n"),
@@ -200,7 +201,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         test->op2 (v2.in (), "case3", otv1.out (), desc.inout ());
 
-        VERIFY (! std::strcmp (desc.in (), "case3: A<-tB<-tC, truncate C to B"));
+        VERIFY (! std::strcmp (desc.in (),
+                                  "case3: A<-tB<-tC, truncate C to B"));
         VERIFY (v2->basic_data () == otv1->basic_data ());
         VERIFY (v2->data1 () == otv1->data1 ());
         if (verbose)
@@ -223,7 +225,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         test->op2 (itv1b.in (), "case3b", otv1b.out (), desc.inout ());
 
-        VERIFY (! std::strcmp (desc.in (), "case3b: A<-tB, truncatable but no truncation"));
+        VERIFY (! std::strcmp (desc.in (),
+                "case3b: A<-tB, truncatable but no truncation"));
         VERIFY (itv1b->basic_data () == otv1b->basic_data ());
         VERIFY (itv1b->data1 () == otv1b->data1 ());
         if (verbose)
@@ -287,7 +290,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         pretest = fail;
         test->op1 ("case5", v5.in (), ov5.out (), desc.inout ());
 
-        VERIFY (! std::strcmp (desc.in (), "case5: A<-tB<-tC, B & C have nested value type, truncate C to A"));
+        VERIFY (! std::strcmp (desc.in (),
+          "case5: A<-tB<-tC, B & C have nested value type, truncate C to A"));
         VERIFY (v5->basic_data () == ov5->basic_data ());
         if (verbose)
           ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("%s\n"),
@@ -303,7 +307,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         pretest = fail;
         test->op3 ("case6", v5.in (), otv4.out (), desc.inout ());
 
-        VERIFY (! std::strcmp (desc.in (), "case6: A<-tB<-tC, B & C have nested value type, truncate C to B"));
+        VERIFY (! std::strcmp (desc.in (),
+           "case6: A<-tB<-tC, B & C have nested value type, truncate C to B"));
         VERIFY (v5->basic_data () == otv4->basic_data ());
         VERIFY (v5->nv4 ()->data () == otv4->nv4 ()->data ());
         VERIFY (v5->data4 () == otv4->data4 ());
@@ -325,7 +330,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         pretest = fail;
         test->op1 ("case7", iv.in (), ov.out (), desc.inout ());
 
-        VERIFY (! std::strcmp (desc.in (), "case7: A<-tB, B has no data, truncate B to A"));
+        VERIFY (! std::strcmp (desc.in (),
+                "case7: A<-tB, B has no data, truncate B to A"));
         VERIFY (iv->basic_data () == ov->basic_data ());
         if (verbose)
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%s\n"),
@@ -394,7 +400,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         test->op2 (v1.in (), "case9", ov1.out (), desc.inout ());
 
-        VERIFY (! std::strcmp (desc.in (), "case9: A<-tB, truncate unknown B to A"));
+        VERIFY (! std::strcmp (desc.in (),
+                                  "case9: A<-tB, truncate unknown B to A"));
         VERIFY (v1->basic_data () == ov1->basic_data ()
                 && v1->data1() == ov1->data1());
         if (verbose)
@@ -419,7 +426,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         test->op5 (a, "case10", ov1.out (), desc.inout ());
 
-        VERIFY (! std::strcmp (desc.in (), "case10: A<-tB, known truncatable via Any"));
+        VERIFY (! std::strcmp (desc.in (),
+                                  "case10: A<-tB, known truncatable via Any"));
         VERIFY (v1->basic_data () == ov1->basic_data ()
                 && v1->data1() == ov1->data1());
         if (verbose)
@@ -445,8 +453,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         test->op5 (a, "case11", ov1.out (), desc.inout ());
 
-
-        VERIFY (! std::strcmp (desc.in (), "case11: A<-tB, unknown truncatable via Any"));
+        VERIFY (! std::strcmp (desc.in (),
+                                  "case11: A<-tB, unknown truncatable via Any"));
         VERIFY (v1->basic_data () == ov1->basic_data ()
                 && v1->data1() == ov1->data1());
         if (verbose)

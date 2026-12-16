@@ -82,7 +82,7 @@ DynAnyAnalyzer::get_base_types (
     base (base_types[0]->concrete_base_type());
   while (0 != base.in() &&
          CORBA::tk_value ==
-         (base = TAO_DynAnyFactory::strip_alias (base.in()))
+         (base = TAO_DynAnyFactory::strip_alias (base.in ()))
          ->kind ())
     {
       if (total_member_count)
@@ -92,7 +92,7 @@ DynAnyAnalyzer::get_base_types (
 
       base_types.size (numberOfBases + 1);
       base_types[numberOfBases++] = CORBA::TypeCode::_duplicate (base.in ());
-      base = base->concrete_base_type();
+      base = base->concrete_base_type ();
     }
 }
 
@@ -149,8 +149,7 @@ DynAnyAnalyzer::analyze (
 {
   CORBA::TypeCode_var tc (da->type ());
   CORBA::TCKind kind (tc->kind ());
-  CORBA::TypeCode_var
-    dup (CORBA::TypeCode::_duplicate (tc.in ()));
+  CORBA::TypeCode_var dup (CORBA::TypeCode::_duplicate (tc.in ()));
 
   // strip aliases
   while (CORBA::tk_alias == kind)
@@ -240,7 +239,7 @@ DynAnyAnalyzer::analyze (
                         base_types[i]->id ()  ));
             ++level_;
           }
-         level_ -= base_types.size();
+        level_ -= base_types.size ();
 
         if (!(dvt->is_null ()))
           {
@@ -473,8 +472,7 @@ DynAnyAnalyzer::analyze (
 
     case CORBA::tk_TypeCode:
       {
-        CORBA::TCKind const
-          kind =da->get_typecode ()->kind ();
+        CORBA::TCKind const kind = da->get_typecode ()->kind ();
         if (!newline)
           {
             tab("");
@@ -486,8 +484,7 @@ DynAnyAnalyzer::analyze (
 
     default:
       {
-        CORBA::TCKind const
-          kind = tc->kind ();
+        CORBA::TCKind const kind = tc->kind ();
         if (newline)
           {
             ACE_DEBUG ((LM_DEBUG, "\n"));

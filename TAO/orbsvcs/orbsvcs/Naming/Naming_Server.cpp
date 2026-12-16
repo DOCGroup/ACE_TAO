@@ -150,7 +150,7 @@ TAO_Naming_Server::init (CORBA::ORB_ptr orb,
               return 0;
             }
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("TAO_Naming_Server::init");
         }
@@ -425,7 +425,7 @@ TAO_Naming_Server::init_with_orb (int argc,
       if (result == -1)
         return result;
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "TAO_Naming_Server::init_with_orb");
@@ -536,7 +536,7 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
                                                   persFactory.get (),
                                                   use_redundancy_));
           }
-          catch (CORBA::Exception const& ex)
+          catch (CORBA::Exception const &ex)
           {
             // The activator already took over the factories so we need to release the auto_ptr
             if (this->use_servant_activator_)
@@ -740,7 +740,7 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
   ACE_UNUSED_ARG (round_trip_timeout);
 #endif /* TAO_HAS_CORBA_MESSAGING */
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "TAO_Naming_Server::init_new_naming");
@@ -786,7 +786,7 @@ TAO_Naming_Server::fini ()
       if (!CORBA::is_nil (this->ns_poa_.in ()))
         this->ns_poa_->destroy (1, 1);
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // Ignore
     }
@@ -804,7 +804,7 @@ TAO_Naming_Server::fini ()
         }
 
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // Ignore
     }
@@ -817,7 +817,7 @@ TAO_Naming_Server::fini ()
 #endif /* CORBA_E_MICRO */
 
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // Ignore
     }

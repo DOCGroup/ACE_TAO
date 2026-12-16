@@ -29,7 +29,7 @@ Supplier::~Supplier ()
 }
 
 int
-Supplier::run (int argc, ACE_TCHAR* argv[])
+Supplier::run (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -136,11 +136,11 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
       // FixedEventHeader
       // EventType
       // string
-      event.header.fixed_header.event_type.domain_name = CORBA::string_dup("*");
+      event.header.fixed_header.event_type.domain_name = CORBA::string_dup ("*");
       // string
-      event.header.fixed_header.event_type.type_name = CORBA::string_dup("*");
+      event.header.fixed_header.event_type.type_name = CORBA::string_dup ("*");
       // string
-      event.header.fixed_header.event_name = CORBA::string_dup("myevent");
+      event.header.fixed_header.event_name = CORBA::string_dup ("myevent");
 
       // OptionalHeaderFields
       // PropertySeq
@@ -151,12 +151,12 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
       // PropertySeq
       // sequence<Property>: string name, any value
       event.filterable_data.length (3);
-      event.filterable_data[0].name = CORBA::string_dup("threshold");
+      event.filterable_data[0].name = CORBA::string_dup ("threshold");
 
-      event.filterable_data[1].name = CORBA::string_dup("temperature");
+      event.filterable_data[1].name = CORBA::string_dup ("temperature");
       event.filterable_data[1].value <<= (CORBA::Long)70;
 
-      event.filterable_data[2].name = CORBA::string_dup("pressure");
+      event.filterable_data[2].name = CORBA::string_dup ("pressure");
       event.filterable_data[2].value <<= (CORBA::Long)80;
 
       event.filterable_data[0].value <<= (CORBA::Long)4;
@@ -171,8 +171,8 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
         // any
         event.remainder_of_body <<= (CORBA::Long)k;
 
-        supplier_1->send_event (event);
-      }
+          supplier_1->send_event (event);
+        }
 
       ACE_DEBUG ((LM_DEBUG,
                   "Calling NotifyLog get_n_records...\n"));
@@ -215,9 +215,9 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
 
      ACE_DEBUG ((LM_DEBUG, "Size of data in Log = %d\n", retval));
 
-     this->notify_log_->destroy();
-     }
-  catch (CORBA::Exception const& ex)
+      this->notify_log_->destroy ();
+    }
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Supplier::run");
       return 1;
@@ -235,7 +235,8 @@ Filter_StructuredPushSupplier::~Filter_StructuredPushSupplier ()
 }
 
 void
-Filter_StructuredPushSupplier::connect (CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin)
+Filter_StructuredPushSupplier::connect (
+  CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin)
 {
   CosNotifyComm::StructuredPushSupplier_var objref =
     this->_this ();
@@ -259,7 +260,7 @@ Filter_StructuredPushSupplier::disconnect ()
 {
   ACE_ASSERT (!CORBA::is_nil (this->proxy_consumer_.in ()));
 
-  this->proxy_consumer_->disconnect_structured_push_consumer();
+  this->proxy_consumer_->disconnect_structured_push_consumer ();
 }
 
 void
@@ -271,8 +272,8 @@ Filter_StructuredPushSupplier::subscription_change
 }
 
 void
-Filter_StructuredPushSupplier::send_event
-   (CosNotification::StructuredEvent const& event)
+Filter_StructuredPushSupplier::send_event (
+  CosNotification::StructuredEvent const &event)
 {
   ACE_ASSERT (!CORBA::is_nil (this->proxy_consumer_.in ()));
 
@@ -280,8 +281,7 @@ Filter_StructuredPushSupplier::send_event
 }
 
 void
-Filter_StructuredPushSupplier::disconnect_structured_push_supplier
-   ()
+Filter_StructuredPushSupplier::disconnect_structured_push_supplier ()
 {
   // No-Op.
 }

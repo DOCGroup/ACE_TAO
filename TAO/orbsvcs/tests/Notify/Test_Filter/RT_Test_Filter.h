@@ -36,32 +36,34 @@ public:
   ~TAO_Notify_Tests_RT_Test_Filter () override;
 
 protected:
-  char * constraint_grammar () override;
+  char* constraint_grammar () override;
 
-  CosNotifyFilter::ConstraintInfoSeq * add_constraints (CosNotifyFilter::ConstraintExpSeq const & constraint_list) override;
+  CosNotifyFilter::ConstraintInfoSeq* add_constraints (
+    CosNotifyFilter::ConstraintExpSeq const& constraint_list) override;
 
-  void modify_constraints (CosNotifyFilter::ConstraintIDSeq const & del_list,
-                           CosNotifyFilter::ConstraintInfoSeq const & modify_list) override;
+  void modify_constraints (CosNotifyFilter::ConstraintIDSeq const& del_list,
+                           CosNotifyFilter::ConstraintInfoSeq const& modify_list) override;
 
-  CosNotifyFilter::ConstraintInfoSeq * get_constraints (CosNotifyFilter::ConstraintIDSeq const & id_list) override;
+  CosNotifyFilter::ConstraintInfoSeq* get_constraints (
+    CosNotifyFilter::ConstraintIDSeq const& id_list) override;
 
-  CosNotifyFilter::ConstraintInfoSeq * get_all_constraints () override;
+  CosNotifyFilter::ConstraintInfoSeq* get_all_constraints () override;
 
   void remove_all_constraints () override;
 
   void destroy () override;
 
-  CORBA::Boolean match (CORBA::Any const & filterable_data) override;
+  CORBA::Boolean match (CORBA::Any const& filterable_data) override;
 
-  CORBA::Boolean match_structured (CosNotification::StructuredEvent const & filterable_data) override;
+  CORBA::Boolean match_structured (CosNotification::StructuredEvent const& filterable_data) override;
 
-  CORBA::Boolean match_typed (CosNotification::PropertySeq const & filterable_data) override;
+  CORBA::Boolean match_typed (CosNotification::PropertySeq const& filterable_data) override;
 
   CosNotifyFilter::CallbackID attach_callback (CosNotifyComm::NotifySubscribe_ptr callback) override;
 
   void detach_callback (CosNotifyFilter::CallbackID callback) override;
 
-  CosNotifyFilter::CallbackIDSeq * get_callbacks () override;
+  CosNotifyFilter::CallbackIDSeq* get_callbacks () override;
 
 protected:
   /// Lock to serialize access to data members.

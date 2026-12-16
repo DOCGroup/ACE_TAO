@@ -57,7 +57,7 @@ public:
 
   /// Unbind the sender from the Naming Service
   void unbind_sender (ACE_CString const &sender_name,
-                      AVStreams::MMDevice_ptr sender_mmdevice) ;
+                      AVStreams::MMDevice_ptr sender_mmdevice);
 
   /// Unbind the Receiver from the Naming Service
   void unbind_receiver (ACE_CString const &sender_name,

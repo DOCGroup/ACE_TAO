@@ -161,7 +161,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ACE_ERROR ((LM_ERROR,
                      "(%P) Server did not receive all of the SYNC_WITH_TARGET messages\n"));
           result = 1;
-      }
+        }
 
       ACE_DEBUG ((LM_DEBUG,
                   "(%P) Server got %d of %d SYNC_WITH_TARGET messages\n"
@@ -178,7 +178,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "(%P) Ending server (result %d)\n", result));
       return result;
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_DEBUG ((LM_DEBUG, "(%P) Server terminated by: "));
       ex._tao_print_exception ("CORBA Exception:");

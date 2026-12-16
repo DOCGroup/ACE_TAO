@@ -9,7 +9,7 @@
 #include "orbsvcs/FaultTolerance/FT_IOGR_Property.h"
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   ACE_DEBUG ((LM_DEBUG, "---------------------------------------------\n"));
   ACE_DEBUG ((LM_DEBUG, "Running the IOGRManipulation Tests.\n"));
@@ -135,28 +135,28 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb_->destroy ();
     }
-  catch (TAO_IOP::NotFound const& userex)
+  catch (TAO_IOP::NotFound const &userex)
     {
       userex._tao_print_exception (
         ACE_TEXT ("Unexpected NotFound Exception!\n"));
       return -1;
     }
-  catch (TAO_IOP::Duplicate const& userex)
+  catch (TAO_IOP::Duplicate const &userex)
     {
       userex._tao_print_exception ("Unexpected Duplicate Exception!\n");
       return -1;
     }
-  catch (TAO_IOP::Invalid_IOR const& userex)
+  catch (TAO_IOP::Invalid_IOR const &userex)
     {
       userex._tao_print_exception ("Unexpected Invalid_IOR Exception!\n");
       return -1;
     }
-  catch (CORBA::SystemException const& sysex)
+  catch (CORBA::SystemException const &sysex)
     {
       sysex._tao_print_exception ("Unexpected system Exception!!\n");
       return -1;
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Unexpected CORBA Exception!\n");
       return -1;

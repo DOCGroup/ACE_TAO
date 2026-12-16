@@ -57,7 +57,7 @@ Sender::parse_args (int argc,
                     ACE_TCHAR *argv[])
 {
   // Parse command line arguments
-  ACE_Get_Opt opts (argc, argv, ACE_TEXT("f:p:r:d"));
+  ACE_Get_Opt opts (argc, argv, ACE_TEXT ("f:p:r:d"));
 
   int c;
   while ((c= opts ()) != -1)
@@ -167,7 +167,7 @@ Sender::init (int argc,
 
   AVStreams::flowSpec flow_spec (1);
   flow_spec.length (1);
-  flow_spec [0] = CORBA::string_dup (entry.entry_to_string ());
+  flow_spec[0] = CORBA::string_dup (entry.entry_to_string ());
 
   // Register the sender mmdevice object with the ORB
   ACE_NEW_RETURN (this->sender_mmdevice_,
@@ -314,7 +314,7 @@ Sender::pace_data ()
       // Shut the orb down.
       TAO_AV_CORE::instance ()->orb ()->shutdown (0);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Sender::pace_data Failed\n");
       return -1;
@@ -324,7 +324,7 @@ Sender::pace_data ()
 
 int
 ACE_TMAIN (int argc,
-      ACE_TCHAR *argv[])
+           ACE_TCHAR *argv[])
 {
   try
     {
@@ -362,7 +362,7 @@ ACE_TMAIN (int argc,
       // Start sending data.
       result = SENDER::instance ()->pace_data ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Sender Failed\n");
       return -1;
@@ -374,5 +374,6 @@ ACE_TMAIN (int argc,
 }
 
 #if defined (ACE_HAS_EXPLICIT_STATIC_TEMPLATE_MEMBER_INSTANTIATION)
-template ACE_Unmanaged_Singleton<Sender, ACE_Null_Mutex> *ACE_Unmanaged_Singleton<Sender, ACE_Null_Mutex>::singleton_;
+template ACE_Unmanaged_Singleton<Sender, ACE_Null_Mutex> *
+ACE_Unmanaged_Singleton<Sender, ACE_Null_Mutex>::singleton_;
 #endif /* ACE_HAS_EXPLICIT_STATIC_TEMPLATE_MEMBER_INSTANTIATION */

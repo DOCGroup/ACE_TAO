@@ -56,7 +56,7 @@ public:
   /// To insure proper resource clean up, if open () is successful,
   /// the user MUST call shutdown () when handler is no longer needed
   /// (and its reactor still exists).
-  int open (ACE_INET_Addr const& ipaddr,
+  int open (ACE_INET_Addr const &ipaddr,
             int reuse_addr = 0);
 
   /// TAO_ECG_Handler_Shutdown method.

@@ -44,7 +44,7 @@ Factory_Trader::Factory_Trader (int debug_level)
       // Add the "Factory" type to the repository
       this->add_type ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "LifeCycle Server: (Factory_Trader::Factory_Trader) Failed adding a new type.\n");
@@ -93,7 +93,7 @@ Factory_Trader::add_type ()
                                   propStructSeq,
                                   superTypeSeq);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("LifeCycle Server: (Factory_Trader::init).\n");
     }
@@ -133,7 +133,7 @@ Factory_Trader::_cxx_export (char const * name,
                                  CORBA::string_dup("GenericFactory"),
                                  propertySeq);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "LifeCycle Server (Factory_Trader::export): ""Failed to export factory.\n");
@@ -199,7 +199,7 @@ Factory_Trader::query (char const * constraint)
         }
       return object_ptr;
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Factory_Trader::query: Failed.\n");

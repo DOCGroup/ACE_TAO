@@ -192,7 +192,7 @@ public:
   /// be used when NOT using service configurator to obtain/configure
   /// TAO_ECG_Mcast_Gateway.  See class documentation above for more
   /// info.
-  int init (char const * address_server_arg,
+  int init (char const *address_server_arg,
             Attributes const & attributes = Attributes());
 
   /// Same as the method above, but also gives the client an opportunity to
@@ -202,7 +202,7 @@ public:
   /// (as long as their TTL is greater than zero). This method allows clients
   /// to specify a more restrictive QoS, limiting which traffic gets multicasted.
   int init (RtecEventChannelAdmin::ConsumerQOS const & consumer_qos,
-            char const * address_server_arg,
+            char const *address_server_arg,
             Attributes const & attributes = Attributes());
 
   /// The main method - create, configure and run federation

@@ -18,7 +18,7 @@ const ACE_TCHAR *ior_file = 0;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -137,7 +137,7 @@ void test_colocal (ForwardRequestTest::test_ptr server)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -228,7 +228,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         {
           ForwardRequestTest::test_var server =
             ForwardRequestTest::test::_narrow (obj1.in ());
-          test_colocal (server.in());
+          test_colocal (server.in ());
 
           // Reset interceptor for remote tests
           interceptor->reset ();
@@ -268,7 +268,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 #else
 
 int
-ACE_TMAIN(int, ACE_TCHAR *[])
+ACE_TMAIN (int, ACE_TCHAR *[])
 {
   return 0;
 }

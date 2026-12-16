@@ -8,7 +8,8 @@
 
 #include "TestC.h"
 
-void shutdownORB (CORBA::ORB_ptr orb, char const *orbid)
+void
+shutdownORB (CORBA::ORB_ptr orb, char const *orbid)
 {
   orb->shutdown (false);
   ACE_DEBUG ((LM_DEBUG,
@@ -27,7 +28,7 @@ ACE_TCHAR const *orbidBfile = ACE_TEXT ("file://iorB.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("a:b:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("a:b:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -83,12 +84,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     shutdownORB (orbA.in (), orbidA);
   }
   catch (CORBA::Exception const &ex)
-  {
-    ex._tao_print_exception ("Caught unexpected exception:");
+    {
+      ex._tao_print_exception ("Caught unexpected exception:");
 
-    ACE_ERROR ((LM_ERROR, "Bug_2953_Regression test failed.\n"));
-    return 1;
-  }
+      ACE_ERROR ((LM_ERROR, "Bug_2953_Regression test failed.\n"));
+      return 1;
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               "Client test completed successfully.\n"));

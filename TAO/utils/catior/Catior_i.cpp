@@ -276,9 +276,9 @@ Catior_i::catior (char const * str)
         buffer_ += buf;
 
           // We keep decoding until we find a valid IIOP profile.
-        CORBA::ULong tag;
+          CORBA::ULong tag;
 
-        continue_decoding = stream.read_ulong (tag);
+          continue_decoding = stream.read_ulong (tag);
 
           // Get the profile ID tag.
         if (!continue_decoding)
@@ -293,37 +293,37 @@ Catior_i::catior (char const * str)
             continue_decoding = cat_iiop_profile (stream);
           }
         else if (tag == IOP::TAG_MULTIPLE_COMPONENTS)
-          {
-            continue_decoding = cat_multiple_components (stream);
-          }
+            {
+              continue_decoding = cat_multiple_components (stream);
+            }
         else if (tag == TAO_TAG_SCIOP_PROFILE)
-          {
-            continue_decoding = cat_sciop_profile (stream);
-          }
+            {
+              continue_decoding = cat_sciop_profile (stream);
+            }
         else if (tag == TAO_TAG_UIOP_PROFILE)
-          {
-            continue_decoding = cat_uiop_profile (stream);
-          }
+            {
+              continue_decoding = cat_uiop_profile (stream);
+            }
         else if (tag == TAO_TAG_SHMEM_PROFILE)
-          {
-            continue_decoding = cat_shmiop_profile (stream);
-          }
+            {
+              continue_decoding = cat_shmiop_profile (stream);
+            }
         else if (tag == TAO_TAG_DIOP_PROFILE)
-          {
-            continue_decoding =  cat_profile_helper(stream, "DIOP (GIOP over UDP)");
-          }
+            {
+              continue_decoding =  cat_profile_helper(stream, "DIOP (GIOP over UDP)");
+            }
         else if (tag == TAO_TAG_COIOP_PROFILE)
-          {
-            continue_decoding =  cat_coiop_profile(stream);
-          }
+            {
+              continue_decoding =  cat_coiop_profile(stream);
+            }
         else if (tag == TAO_TAG_NSKPW_PROFILE)
-          {
-            continue_decoding = cat_nskpw_profile (stream);
-          }
+            {
+              continue_decoding = cat_nskpw_profile (stream);
+            }
         else if (tag == TAO_TAG_NSKFS_PROFILE)
-          {
-            continue_decoding = cat_nskfs_profile (stream);
-          }
+            {
+              continue_decoding = cat_nskfs_profile (stream);
+            }
         else
           {
             indent ();
@@ -547,7 +547,8 @@ Catior_i::cat_tag_orb_type (TAO_InputCDR& stream) {
 }
 
 CORBA::Boolean
-Catior_i::cat_ibm_partner_version (TAO_InputCDR& stream) {
+Catior_i::cat_ibm_partner_version (TAO_InputCDR& stream)
+{
   /*
    * IBM Partner version looks like:
    * 49424d0a 00000008 00000000 1400 0005
@@ -686,11 +687,12 @@ Catior_i::cat_tag_policies (TAO_InputCDR& stream) {
 
     stream3.reset_byte_order (static_cast <int> (byte_order));
 
-    if (policies[iter].ptype == RTCORBA::PRIORITY_MODEL_POLICY_TYPE) {
+    if (policies[iter].ptype == RTCORBA::PRIORITY_MODEL_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (PRIORITY_MODEL_POLICY_TYPE)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
 
       RTCORBA::PriorityModel priority_model;
@@ -702,15 +704,20 @@ Catior_i::cat_tag_policies (TAO_InputCDR& stream) {
         return true;
 
       indent ();
-      if (priority_model == RTCORBA::CLIENT_PROPAGATED) {
+      if (priority_model == RTCORBA::CLIENT_PROPAGATED)
+      {
         ACE_OS::snprintf (buf, bufsize,
                          "\t Priority Model: %d (CLIENT_PROPAGATED)\n",
                          priority_model);
-      } else if (priority_model == RTCORBA::SERVER_DECLARED) {
+      }
+      else if (priority_model == RTCORBA::SERVER_DECLARED)
+      {
         ACE_OS::snprintf (buf, bufsize,
                           "\t Priority Model: %d (SERVER_DECLARED)\n",
                           priority_model);
-      } else {
+      }
+      else
+      {
         ACE_OS::snprintf (buf, bufsize,
                           "\t Priority Model: %d (UNKNOWN!)\n",
                           priority_model);
@@ -720,97 +727,127 @@ Catior_i::cat_tag_policies (TAO_InputCDR& stream) {
       ACE_OS::snprintf (buf, bufsize,
                        "\t Priority: %d\n", server_priority);
       buffer_ += buf;
-    } else if (policies[iter].ptype == RTCORBA::PRIORITY_BANDED_CONNECTION_POLICY_TYPE) {
+    }
+    else if (policies[iter].ptype == RTCORBA::PRIORITY_BANDED_CONNECTION_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (PRIORITY_BANDED_CONNECTION_POLICY_TYPE)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
-    } else if (policies[iter].ptype == Messaging::REBIND_POLICY_TYPE) {
+    }
+    else if (policies[iter].ptype == Messaging::REBIND_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                   "Policy #%d Type: %d (REBIND_POLICY_TYPE)\n",
-                  iter+1, policies[iter].ptype);
+                  iter + 1, policies[iter].ptype);
       buffer_ += buf;
 #if (TAO_HAS_SYNC_SCOPE_POLICY == 1)
-    } else if (policies[iter].ptype == Messaging::SYNC_SCOPE_POLICY_TYPE) {
+    }
+    else if (policies[iter].ptype == Messaging::SYNC_SCOPE_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (SYNC_SCOPE_POLICY_TYPE)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
 #endif
-    } else if (policies[iter].ptype == Messaging::REQUEST_PRIORITY_POLICY_TYPE) {
+    }
+    else if (policies[iter].ptype == Messaging::REQUEST_PRIORITY_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (REQUEST_PRIORITY_POLICY_TYPE)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
-    } else if (policies[iter].ptype == Messaging::REPLY_PRIORITY_POLICY_TYPE) {
+    }
+    else if (policies[iter].ptype == Messaging::REPLY_PRIORITY_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (REPLY_PRIORITY_POLICY_TYPE)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
-    } else if (policies[iter].ptype == Messaging::REQUEST_START_TIME_POLICY_TYPE) {
+    }
+    else if (policies[iter].ptype == Messaging::REQUEST_START_TIME_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (REQUEST_START_TIME_POLICY_TYPE)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
-    } else if (policies[iter].ptype == Messaging::REQUEST_END_TIME_POLICY_TYPE) {
+    }
+    else if (policies[iter].ptype == Messaging::REQUEST_END_TIME_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (REQUEST_END_TIME_POLICY_TYPE)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
-    } else if (policies[iter].ptype == Messaging::REPLY_START_TIME_POLICY_TYPE) {
+    }
+    else if (policies[iter].ptype == Messaging::REPLY_START_TIME_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (REPLY_START_TIME_POLICY_TYPE)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
-    } else if (policies[iter].ptype == Messaging::REPLY_END_TIME_POLICY_TYPE) {
+    }
+    else if (policies[iter].ptype == Messaging::REPLY_END_TIME_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (REPLY_END_TIME_POLICY_TYPE)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
-    } else if (policies[iter].ptype == Messaging::RELATIVE_REQ_TIMEOUT_POLICY_TYPE) {
+    }
+    else if (policies[iter].ptype == Messaging::RELATIVE_REQ_TIMEOUT_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (RELATIVE_REQ_TIMEOUT_POLICY_TYPE)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
-    } else if (policies[iter].ptype == Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE) {
+    }
+    else if (policies[iter].ptype == Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (RELATIVE_RT_TIMEOUT_POLICY_TYPE)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
-    } else if (policies[iter].ptype == Messaging::ROUTING_POLICY_TYPE) {
+    }
+    else if (policies[iter].ptype == Messaging::ROUTING_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (ROUTING_POLICY_TYPE)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
-    } else if (policies[iter].ptype == Messaging::MAX_HOPS_POLICY_TYPE) {
+    }
+    else if (policies[iter].ptype == Messaging::MAX_HOPS_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (MAX_HOPS_POLICY_TYPE)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
-    } else if (policies[iter].ptype == Messaging::QUEUE_ORDER_POLICY_TYPE) {
+    }
+    else if (policies[iter].ptype == Messaging::QUEUE_ORDER_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (QUEUE_ORDER_POLICY_TYPE)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
-    } else if (policies[iter].ptype == ZIOP::COMPRESSOR_ID_LEVEL_LIST_POLICY_ID) {
+    }
+    else if (policies[iter].ptype == ZIOP::COMPRESSOR_ID_LEVEL_LIST_POLICY_ID)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (COMPRESSOR_ID_LEVEL_LIST_POLICY_ID)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
       ::Compression::CompressorIdLevelList idlist;
       if (!(stream3 >> idlist))
@@ -824,11 +861,13 @@ Catior_i::cat_tag_policies (TAO_InputCDR& stream) {
                             idlist[index].compressor_id, idlist[index].compression_level);
           buffer_ += buf;
         }
-    } else if (policies[iter].ptype == ZIOP::COMPRESSION_ENABLING_POLICY_ID) {
+    }
+    else if (policies[iter].ptype == ZIOP::COMPRESSION_ENABLING_POLICY_ID)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (COMPRESSION_ENABLING_POLICY_ID)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
       CORBA::Boolean status;
       if (!(stream3 >> ACE_InputCDR::to_boolean (status)))
@@ -836,7 +875,9 @@ Catior_i::cat_tag_policies (TAO_InputCDR& stream) {
       indent ();
       ACE_OS::snprintf (buf, bufsize, "\t Enabled: %d\n", status);
       buffer_ += buf;
-    } else {
+    }
+    else
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (UNKNOWN)\n", iter+1,
@@ -881,7 +922,8 @@ Catior_i::cat_security_association (const CORBA::UShort& a) {
 }
 
 CORBA::Boolean
-Catior_i::cat_tag_ssl_sec_trans (TAO_InputCDR& cdr) {
+Catior_i::cat_tag_ssl_sec_trans (TAO_InputCDR& cdr)
+{
   /*
     Decode the following from the stream (copied from SSLIOP.idl)
 
@@ -1028,7 +1070,7 @@ Catior_i::_find_info (CORBA::ULong id)
 }
 
 void
-Catior_i::displayHex (TAO_InputCDR & str)
+Catior_i::displayHex (TAO_InputCDR &str)
 {
   if (!str.good_bit ())
     return;
@@ -1169,64 +1211,81 @@ Catior_i::cat_tagged_components (TAO_InputCDR& stream)
       ACE_OS::snprintf (buf, bufsize,
                         "The component <" ACE_UINT32_FORMAT_SPECIFIER_ASCII
                         "> ID is " ACE_UINT32_FORMAT_SPECIFIER_ASCII,
-                        i+1, tag);
+                        i + 1, tag);
       buffer_ += buf;
 
-      if (tag == IOP::TAG_ORB_TYPE) {
-        ACE_OS::snprintf (buf, bufsize, " (TAG_ORB_TYPE)\n");
-        buffer_ += buf;
-        trace_depth_ += 2;
-        cat_tag_orb_type(stream);
-        trace_depth_ -= 2;
-      } else if (tag == IOP::TAG_CODE_SETS) {
-        ACE_OS::snprintf (buf, bufsize, " (TAG_CODE_SETS)\n");
-        buffer_ += buf;
-        trace_depth_ += 2;
-        cat_codeset_info(stream);
-        trace_depth_ -= 2;
-      } else if (tag == IOP::TAG_ALTERNATE_IIOP_ADDRESS) {
-        ACE_OS::snprintf (buf, bufsize, " (TAG_ALTERNATE_IIOP_ADDRESS)\n");
-        buffer_ += buf;
-        trace_depth_ += 2;
-        cat_tag_alternate_endpoints (stream);
-        trace_depth_ -= 2;
-      } else if (tag == TAO_TAG_ENDPOINTS) {
-        ACE_OS::snprintf (buf, bufsize, " (TAO_TAG_ENDPOINTS)\n");
-        buffer_ += buf;
-        trace_depth_ += 2;
-        cat_tao_tag_endpoints(stream);
-        trace_depth_ -= 2;
-      } else if (tag == IOP::TAG_POLICIES) {
-        ACE_OS::snprintf (buf, bufsize, " (TAG_POLICIES)\n");
-        buffer_ += buf;
-        trace_depth_ += 2;
-        cat_tag_policies(stream);
-        trace_depth_ -= 2;
-      } else if (tag == 20U /* SSLIOP::TAG_SSL_SEC_TRANS */) {
-        ACE_OS::snprintf (buf, bufsize, " (TAG_SSL_SEC_TRANS)\n");
-        buffer_ += buf;
-        trace_depth_ += 2;
-        cat_tag_ssl_sec_trans(stream);
-        trace_depth_ -= 2;
-      }  else if (tag == 38U /* TAG_RMI_CUSTOM_MAX_STREAM_FORMAT */) {
-        ACE_OS::snprintf (buf, bufsize, "(TAG_RMI_CUSTOM_MAX_STREAM_FORMAT)\n");
-        buffer_ += buf;
-        trace_depth_ += 2;
-        cat_octet_seq ("Component Value", stream);
-        trace_depth_ -= 2;
-      } else if (tag == 1229081866U /* IBM_PARTNER_VERSION */) {
-        ACE_OS::snprintf (buf, bufsize, " (IBM_PARTNER_VERSION)\n");
-        buffer_ += buf;
-        trace_depth_ += 2;
-        cat_ibm_partner_version (stream);
-        trace_depth_ -= 2;
-      } else {
-        ACE_OS::snprintf (buf, bufsize, " (Unrecognized tag)\n");
-        buffer_ += buf;
-        trace_depth_ += 2;
-        cat_octet_seq ("Component Value", stream);
-        trace_depth_ -= 2;
-      }
+      if (tag == IOP::TAG_ORB_TYPE)
+        {
+          ACE_OS::snprintf (buf, bufsize, " (TAG_ORB_TYPE)\n");
+          buffer_ += buf;
+          trace_depth_ += 2;
+          cat_tag_orb_type (stream);
+          trace_depth_ -= 2;
+        }
+      else if (tag == IOP::TAG_CODE_SETS)
+        {
+          ACE_OS::snprintf (buf, bufsize, " (TAG_CODE_SETS)\n");
+          buffer_ += buf;
+          trace_depth_ += 2;
+          cat_codeset_info (stream);
+          trace_depth_ -= 2;
+        }
+      else if (tag == IOP::TAG_ALTERNATE_IIOP_ADDRESS)
+        {
+          ACE_OS::snprintf (buf, bufsize, " (TAG_ALTERNATE_IIOP_ADDRESS)\n");
+          buffer_ += buf;
+          trace_depth_ += 2;
+          cat_tag_alternate_endpoints (stream);
+          trace_depth_ -= 2;
+        }
+      else if (tag == TAO_TAG_ENDPOINTS)
+        {
+          ACE_OS::snprintf (buf, bufsize, " (TAO_TAG_ENDPOINTS)\n");
+          buffer_ += buf;
+          trace_depth_ += 2;
+          cat_tao_tag_endpoints (stream);
+          trace_depth_ -= 2;
+        }
+      else if (tag == IOP::TAG_POLICIES)
+        {
+          ACE_OS::snprintf (buf, bufsize, " (TAG_POLICIES)\n");
+          buffer_ += buf;
+          trace_depth_ += 2;
+          cat_tag_policies (stream);
+          trace_depth_ -= 2;
+        }
+      else if (tag == 20U /* SSLIOP::TAG_SSL_SEC_TRANS */)
+        {
+          ACE_OS::snprintf (buf, bufsize, " (TAG_SSL_SEC_TRANS)\n");
+          buffer_ += buf;
+          trace_depth_ += 2;
+          cat_tag_ssl_sec_trans (stream);
+          trace_depth_ -= 2;
+        }
+      else if (tag == 38U /* TAG_RMI_CUSTOM_MAX_STREAM_FORMAT */)
+        {
+          ACE_OS::snprintf (buf, bufsize, "(TAG_RMI_CUSTOM_MAX_STREAM_FORMAT)\n");
+          buffer_ += buf;
+          trace_depth_ += 2;
+          cat_octet_seq ("Component Value", stream);
+          trace_depth_ -= 2;
+        }
+      else if (tag == 1229081866U /* IBM_PARTNER_VERSION */)
+        {
+          ACE_OS::snprintf (buf, bufsize, " (IBM_PARTNER_VERSION)\n");
+          buffer_ += buf;
+          trace_depth_ += 2;
+          cat_ibm_partner_version (stream);
+          trace_depth_ -= 2;
+        }
+      else
+        {
+          ACE_OS::snprintf (buf, bufsize, " (Unrecognized tag)\n");
+          buffer_ += buf;
+          trace_depth_ += 2;
+          cat_octet_seq ("Component Value", stream);
+          trace_depth_ -= 2;
+        }
     }
 
   return true;

@@ -20,7 +20,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv [])
           ACE_throw_bad_alloc;
         }
 
-      ACE_Intrusive_Auto_Ptr <ACE_Service_Gestalt> auto_clean (gestalt);
+      ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> auto_clean (gestalt);
 
       // Without the following line, the application will crash while ACE
       // is *cleaning* the ACE_Service_Config::global () object. We want
@@ -34,7 +34,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv [])
                              -1);
         }
 
-      void * symbol = module.symbol (ACE_TEXT ("_make_ACE_DLL_TAO_Service"));
+      void *symbol = module.symbol (ACE_TEXT ("_make_ACE_DLL_TAO_Service"));
 
       if (symbol == nullptr)
         {
@@ -44,7 +44,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv [])
         }
 
       using factory_type = ACE_DLL_Service * (*) ();
-      ptrdiff_t tmp_ptr = reinterpret_cast <ptrdiff_t> (symbol);
+      ptrdiff_t tmp_ptr = reinterpret_cast<ptrdiff_t> (symbol);
       factory_type f = reinterpret_cast <factory_type> (tmp_ptr);
 
       ACE_DLL_Service * svc = (*f) ();

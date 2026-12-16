@@ -9,10 +9,8 @@ test_i::test_i (CORBA::ORB_ptr orb)
 }
 
 void
-test_i::method (CORBA::ULong request_number,
-                CORBA::Long start_time,
-                test::data const &,
-                CORBA::ULong work)
+test_i::method (CORBA::ULong request_number, CORBA::Long start_time,
+                test::data const &, CORBA::ULong work)
 {
   ACE_Time_Value start (0);
   start.msec (static_cast<long> (start_time));

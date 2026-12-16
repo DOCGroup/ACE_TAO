@@ -8,7 +8,7 @@ const ACE_TCHAR *ior_input_file = 0;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -34,7 +34,7 @@ void
 run_test (Simple_Server_ptr server);
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -66,7 +66,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       run_test (server.in ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught an exception\n");
       return -1;
@@ -96,21 +96,21 @@ void run_test (Simple_Server_ptr server)
           server->shutdown ();
           ACE_OS::sleep (23);
         }
-      catch (CORBA::UserException const& x)
+      catch (CORBA::UserException const &x)
         {
           x._tao_print_exception ("Caught an ");
         }
-      catch (CORBA::TRANSIENT const& t)
+      catch (CORBA::TRANSIENT const &t)
         {
           t._tao_print_exception ("Caught Exception");
         }
-      catch (CORBA::COMM_FAILURE const& f)
+      catch (CORBA::COMM_FAILURE const &f)
         {
           f._tao_print_exception ("A (sort of) expected COMM_FAILURE");
           ACE_DEBUG ((LM_DEBUG,
                       "Automagically re-issuing request on COMM_FAILURE\n"));
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("Unexpected exception");
           throw;

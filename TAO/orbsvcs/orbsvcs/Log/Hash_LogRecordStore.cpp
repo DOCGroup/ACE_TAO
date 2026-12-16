@@ -204,7 +204,7 @@ TAO_Hash_LogRecordStore::remove_i (LOG_RECORD_STORE_ITER iter)
 {
   size_t size = log_record_size(iter->item ());
 
-  rec_map_.unbind(std::addressof (*iter));
+  rec_map_.unbind (std::addressof (*iter));
 
   --this->num_records_;
   this->current_size_ -= size;
@@ -240,8 +240,7 @@ TAO_Hash_LogRecordStore::purge_old_records ()
 
 void
 TAO_Hash_LogRecordStore::set_record_attribute (DsLogAdmin::RecordId id,
-                DsLogAdmin::NVList const
-                &attr_list)
+                                              DsLogAdmin::NVList const &attr_list)
 {
   // TODO: validate attributes here.
 
@@ -263,8 +262,7 @@ CORBA::ULong
 TAO_Hash_LogRecordStore::set_records_attribute (
   char const *grammar,
   char const *constraint,
-  DsLogAdmin::NVList const
-  &attr_list)
+  DsLogAdmin::NVList const &attr_list)
 {
   this->check_grammar (grammar);
 
@@ -463,7 +461,7 @@ TAO_Hash_LogRecordStore::retrieve (DsLogAdmin::TimeT from_time,
 }
 
 CORBA::ULong
-TAO_Hash_LogRecordStore::match (char const* grammar,
+TAO_Hash_LogRecordStore::match (char const *grammar,
                                 char const *constraint)
 {
   this->check_grammar (grammar);
@@ -579,14 +577,14 @@ TAO_Hash_LogRecordStore::remove_old_records ()
   return count;
 }
 
-ACE_SYNCH_RW_MUTEX&
-TAO_Hash_LogRecordStore::lock()
+ACE_SYNCH_RW_MUTEX &
+TAO_Hash_LogRecordStore::lock ()
 {
   return lock_;
 }
 
 void
-TAO_Hash_LogRecordStore::check_grammar (char const* grammar)
+TAO_Hash_LogRecordStore::check_grammar (char const *grammar)
 {
   // Verify grammar
   if (std::strcmp (grammar, "TCL") != 0 &&
@@ -619,7 +617,8 @@ TAO_Hash_LogRecordStore::get_capacity_alarm_thresholds () const
 }
 
 void
-TAO_Hash_LogRecordStore::set_capacity_alarm_thresholds (DsLogAdmin::CapacityAlarmThresholdList const& thresholds)
+TAO_Hash_LogRecordStore::set_capacity_alarm_thresholds (
+    DsLogAdmin::CapacityAlarmThresholdList const &thresholds)
 {
   this->thresholds_ = thresholds;
 }
@@ -672,7 +671,7 @@ TAO_Hash_LogRecordStore::get_log_qos () const
 }
 
 void
-TAO_Hash_LogRecordStore::set_log_qos (DsLogAdmin::QoSList const& qos)
+TAO_Hash_LogRecordStore::set_log_qos (DsLogAdmin::QoSList const &qos)
 {
   this->log_qos_ = qos;
 }

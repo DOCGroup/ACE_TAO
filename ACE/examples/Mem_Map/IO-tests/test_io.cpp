@@ -158,7 +158,7 @@ run_tests (int iterations, FILE *input_fp, FILE *output_fp)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   program_name = ACE::basename (argv[0],
                                 ACE_DIRECTORY_SEPARATOR_CHAR);
@@ -200,7 +200,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return 0;
 }
 #else
-int ACE_TMAIN (int, ACE_TCHAR*[]) {
+int ACE_TMAIN (int, ACE_TCHAR*[])
+{
   // not supported on win32
   return 0;
 }

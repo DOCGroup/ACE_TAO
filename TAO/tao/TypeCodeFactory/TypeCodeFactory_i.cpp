@@ -283,7 +283,8 @@ TAO_TypeCodeFactory_i::create_union_tc (
         {
           // Is this a duplicate case label? If so, skip it - a member
           // goes into the TypeCode only once.
-          if (std::strcmp (member.name, members[index - 1].name) == 0)
+          if (std::strcmp (member.name,
+                           members[index - 1].name) == 0)
             {
               continue;
             }
@@ -724,8 +725,7 @@ TAO_TypeCodeFactory_i::create_value_tc (
     char const *name,
     CORBA::ValueModifier type_modifier,
     CORBA::TypeCode_ptr concrete_base,
-    CORBA::ValueMemberSeq const &members
-  )
+    CORBA::ValueMemberSeq const &members)
 {
   return this->value_event_tc_common (id,
                                       name,
@@ -739,8 +739,7 @@ CORBA::TypeCode_ptr
 TAO_TypeCodeFactory_i::create_value_box_tc (
     char const *id,
     char const *name,
-    CORBA::TypeCode_ptr boxed_type
-  )
+    CORBA::TypeCode_ptr boxed_type)
 {
   return this->alias_value_box_tc_common (id,
                                           name,
@@ -751,8 +750,7 @@ TAO_TypeCodeFactory_i::create_value_box_tc (
 CORBA::TypeCode_ptr
 TAO_TypeCodeFactory_i::create_native_tc (
     char const *id,
-    char const *name
-  )
+    char const *name)
 {
   return this->create_tc_common (id,
                                  name,
@@ -779,8 +777,7 @@ TAO_TypeCodeFactory_i::create_recursive_tc (char const *id)
 CORBA::TypeCode_ptr
 TAO_TypeCodeFactory_i::create_abstract_interface_tc (
     char const *id,
-    char const *name
-  )
+    char const *name)
 {
   return this->create_tc_common (id,
                                  name,
@@ -1272,8 +1269,7 @@ TAO_TypeCodeFactory_i::alias_value_box_tc_common (
     char const *id,
     char const *name,
     CORBA::TypeCode_ptr underlying_type,
-    CORBA::TCKind kind
-  )
+    CORBA::TCKind kind)
 {
   CORBA::TypeCode_ptr tc = CORBA::TypeCode_ptr ();
 

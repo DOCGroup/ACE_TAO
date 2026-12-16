@@ -19,7 +19,7 @@ Throughput_StructuredPushConsumer::Throughput_StructuredPushConsumer (
 
 void
 Throughput_StructuredPushConsumer::accumulate_into (
-    ACE_Throughput_Stats &throughput) const
+    ACE_Throughput_Stats& throughput) const
 {
   throughput.accumulate (this->throughput_);
 }
@@ -34,8 +34,7 @@ Throughput_StructuredPushConsumer::dump_stats (
 
 void
 Throughput_StructuredPushConsumer::push_structured_event (
-    CosNotification::StructuredEvent const & notification
-  )
+    CosNotification::StructuredEvent const& notification)
 {
   // Extract payload.
   char const* msg;
@@ -68,7 +67,7 @@ Throughput_StructuredPushConsumer::push_structured_event (
   this->throughput_.sample (now - this->throughput_start_,
                             now - Throughput_base);
 
-  if (this->push_count_%1000 == 0)
+  if (this->push_count_ % 1000 == 0)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "(%P)(%t) event count = %d\n",
@@ -97,7 +96,7 @@ Throughput_StructuredPushSupplier::~Throughput_StructuredPushSupplier ()
 
 void
 Throughput_StructuredPushSupplier::accumulate_into (
-    ACE_Throughput_Stats &throughput) const
+    ACE_Throughput_Stats& throughput) const
 {
   throughput.accumulate (this->throughput_);
 }
@@ -133,7 +132,7 @@ Throughput_StructuredPushSupplier::svc ()
   // OptionalHeaderFields
   // PropertySeq
   // sequence<Property>: string name, any value
-  CosNotification::PropertySeq& qos =  event.header.variable_header;
+  CosNotification::PropertySeq& qos = event.header.variable_header;
   qos.length (0); // put nothing here
 
   // FilterableEventBody
@@ -288,9 +287,9 @@ Notify_Throughput::init (int argc, ACE_TCHAR* argv [])
 }
 
 int
-Notify_Throughput::parse_args(int argc, ACE_TCHAR *argv[])
+Notify_Throughput::parse_args (int argc, ACE_TCHAR *argv [])
 {
-    ACE_Arg_Shifter arg_shifter (argc, argv);
+  ACE_Arg_Shifter arg_shifter (argc, argv);
 
     ACE_TCHAR const* current_arg = 0;
     while (arg_shifter.is_anything_left ())
@@ -354,7 +353,7 @@ Notify_Throughput::parse_args(int argc, ACE_TCHAR *argv[])
         }
       else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-?")) == 0)
         {
-          ACE_DEBUG((LM_DEBUG,
+          ACE_DEBUG ((LM_DEBUG,
                      "usage: %s "
                      "-collocated_ec, "
                      "-consumers [count], "
@@ -423,10 +422,10 @@ else
   {
     CosNotifyChannelAdmin::ChannelID id;
 
-    ec_ = notify_factory_->create_channel (initial_qos_,
-                                           initial_admin_,
-                                           id);
-  }
+      ec_ = notify_factory_->create_channel (initial_qos_,
+                                             initial_admin_,
+                                             id);
+    }
 
   ACE_ASSERT (!CORBA::is_nil (ec_.in ()));
 }
@@ -506,7 +505,7 @@ Notify_Throughput::dump_results ()
 
   for (int j = 0; j < this->consumer_count_; ++j)
     {
-      ACE_OS::sprintf (buf, ACE_TEXT("Consumer [%02d]"), j);
+      ACE_OS::sprintf (buf, ACE_TEXT ("Consumer [%02d]"), j);
 
       this->consumers_[j]->dump_stats (buf, gsf);
       this->consumers_[j]->accumulate_into (throughput);
@@ -518,17 +517,17 @@ Notify_Throughput::dump_results ()
 
   for (int i = 0; i < this->supplier_count_; ++i)
     {
-      ACE_OS::sprintf (buf, ACE_TEXT("Supplier [%02d]"), i);
+      ACE_OS::sprintf (buf, ACE_TEXT ("Supplier [%02d]"), i);
 
       this->suppliers_[i]->dump_stats (buf, gsf);
       this->suppliers_[i]->accumulate_into (suppliers);
     }
 
   ACE_DEBUG ((LM_DEBUG, "\nTotals:\n"));
-  throughput.dump_results (ACE_TEXT("Notify_Consumer/totals"), gsf);
+  throughput.dump_results (ACE_TEXT ("Notify_Consumer/totals"), gsf);
 
   ACE_DEBUG ((LM_DEBUG, "\n"));
-  suppliers.dump_results (ACE_TEXT("Notify_Supplier/totals"), gsf);
+  suppliers.dump_results (ACE_TEXT ("Notify_Supplier/totals"), gsf);
 }
 
 int
@@ -551,7 +550,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "Waiting for threads to exit...\n"));
       ACE_Thread_Manager::instance ()->wait ();
-      events.dump_results();
+      events.dump_results ();
 
       ACE_DEBUG ((LM_DEBUG, "ending main...\n"));
     }
@@ -578,7 +577,7 @@ Worker::orb (CORBA::ORB_ptr orb)
 int
 Worker::svc ()
 {
-  ACE_Time_Value tv(5);
+  ACE_Time_Value tv (5);
 
   do
     {

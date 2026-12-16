@@ -19,7 +19,7 @@ class EventChannels
 {
 public:
   EventChannels (TAO_MonitorEventChannelFactory* ecf,
-                 ACE_CString const& name,
+                 ACE_CString const &name,
                  Monitor_Control_Types::Information_Type type,
                  bool active)
     : TAO_Dynamic_Statistic<TAO_MonitorEventChannelFactory> (ecf,
@@ -50,7 +50,7 @@ private:
 // TAO_MonitorEventChannelFactory Methods
 
 TAO_MonitorEventChannelFactory::TAO_MonitorEventChannelFactory (
-  char const* name)
+  char const *name)
   : name_ (name)
 {
   if (name != 0)
@@ -161,10 +161,10 @@ TAO_MonitorEventChannelFactory::~TAO_MonitorEventChannelFactory ()
 
 CosNotifyChannelAdmin::EventChannel_ptr
 TAO_MonitorEventChannelFactory::create_named_channel (
-   CosNotification::QoSProperties const& initial_qos,
-   CosNotification::AdminProperties const& initial_admin,
+   CosNotification::QoSProperties const &initial_qos,
+   CosNotification::AdminProperties const &initial_admin,
    CosNotifyChannelAdmin::ChannelID_out id,
-   char const* name)
+   char const *name)
 {
   if (std::strlen (name) == 0)
     {
@@ -213,8 +213,8 @@ TAO_MonitorEventChannelFactory::create_named_channel (
 
 CosNotifyChannelAdmin::EventChannel_ptr
 TAO_MonitorEventChannelFactory::create_channel (
-  CosNotification::QoSProperties const& initial_qos,
-  CosNotification::AdminProperties const& initial_admin,
+  CosNotification::QoSProperties const &initial_qos,
+  CosNotification::AdminProperties const &initial_admin,
   CosNotifyChannelAdmin::ChannelID_out id)
 {
   CosNotifyChannelAdmin::EventChannel_var ec =
@@ -406,7 +406,7 @@ TAO_MonitorEventChannelFactory::get_ecs (
 
 TAO_MonitorEventChannelFactory::Unbinder::Unbinder (
   TAO_MonitorEventChannelFactory::Map& map,
-  ACE_CString const& name)
+  ACE_CString const &name)
   : map_ (map),
      name_ (name),
      released_ (false)

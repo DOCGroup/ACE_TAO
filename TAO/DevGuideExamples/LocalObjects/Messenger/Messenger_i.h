@@ -19,8 +19,8 @@ public:
   ~Messenger_i () override;
 
 CORBA::Boolean send_message (
-    char const * user_name,
-    char const * subject,
+    char const *user_name,
+    char const *subject,
     char *& message
   ) override;
 };

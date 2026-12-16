@@ -39,9 +39,9 @@ public:
 
   // = Documented in $ACE_ROOT/ace/CDR_Stream.h
   ACE_CDR::Boolean read_wchar (ACE_InputCDR &,
-                               ACE_CDR::WChar &) override;
+                              ACE_CDR::WChar &) override;
   ACE_CDR::Boolean read_wstring (ACE_InputCDR &,
-                                 ACE_CDR::WChar *&) override;
+                                ACE_CDR::WChar *&) override;
   ACE_CDR::Boolean read_wchar_array (ACE_InputCDR &,
                                      ACE_CDR::WChar *,
                                      ACE_CDR::ULong) override;

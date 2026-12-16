@@ -12,9 +12,9 @@ class HA_CommandHandler : public ACE_Task<ACE_MT_SYNCH>
 public:
   enum { N_THREADS = 5 };
 
-  HA_CommandHandler (ACE_Barrier& startup_barrier,
+  HA_CommandHandler (ACE_Barrier &startup_barrier,
                      ACE_Barrier &shutdown_barrier)
-    : startup_barrier_(startup_barrier),
+    : startup_barrier_ (startup_barrier),
       shutdown_barrier_(shutdown_barrier)
     { }
 
@@ -37,8 +37,8 @@ public:
   }
 
 private:
-  ACE_Barrier& startup_barrier_;
-  ACE_Barrier& shutdown_barrier_;
+  ACE_Barrier &startup_barrier_;
+  ACE_Barrier &shutdown_barrier_;
 };
 // Listing 2
 

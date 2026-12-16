@@ -15,19 +15,15 @@ TeraSS_State_READ::service (JAWS_Event_Completer *ec, void *data)
   TeraSS_Data *tdata = (TeraSS_Data *) data;
 
   // Read until we see a newline.
-  JAWS_IO::instance ()->recv ( tdata->peer ().get_handle ()
-                             , std::addressof (tdata->mb ())
-                             , ec
-                             );
+  JAWS_IO::instance ()->recv (tdata->peer ().get_handle (), std::addressof (tdata->mb ()), ec);
 
   return 0;
 }
 
 JAWS_Protocol_State *
-TeraSS_State_READ::transition ( JAWS_Event_Result const &result
-                              , void *
-                              , void *
-                              )
+TeraSS_State_READ::transition (JAWS_Event_Result const &result,
+                                void *,
+                                void *)
 {
   // In the READ state, move to PARSE if success.
   // Otherwise ERROR.

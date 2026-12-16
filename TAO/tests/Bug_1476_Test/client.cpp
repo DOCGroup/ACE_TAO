@@ -69,8 +69,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
         ACE_ERROR_RETURN ((LM_ERROR,
                            "usage:  %s "
                            "-k <ior> "
-         "-l <obj|orb|thread> "
-         "-s <none|delayed> "
+                           "-l <obj|orb|thread> "
+                           "-s <none|delayed> "
                            "\n",
                            argv [0]),
                           -1);
@@ -80,7 +80,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -140,9 +140,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                         "(%P|%t) - Applying Synch Scope at orb level.\n"));
 
             CORBA::Object_var obj =
-              orb->resolve_initial_references("ORBPolicyManager");
+              orb->resolve_initial_references ("ORBPolicyManager");
             CORBA::PolicyManager_var policy_manager =
-              CORBA::PolicyManager::_narrow(obj.in());
+              CORBA::PolicyManager::_narrow (obj.in ());
 
             policy_manager->set_policy_overrides (policies,
                                                   CORBA::ADD_OVERRIDE);
@@ -159,7 +159,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       }
 
       Test::Hello_var hello =
-        Test::Hello::_unchecked_narrow(tmp.in ());
+        Test::Hello::_unchecked_narrow (tmp.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {
@@ -180,11 +180,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       TAO_Base_Transport_Property desc (hello->_stubobj ()->profile_in_use ()->endpoint ());
 
-      if (tcm.current_size() == 0)
+      if (tcm.current_size () == 0)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-           "The Transport Cache shouldn't be empty here.\n"),
-          1);
+                             "The Transport Cache shouldn't be empty here.\n"),
+                            1);
         }
 
       size_t busy_count = 0;
@@ -194,24 +194,25 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // We don't need this transport any more. Release the ownership.
       transport->remove_reference ();
 
-      switch (find_result){
+      switch (find_result)
+        {
         case TAO::Transport_Cache_Manager::CACHE_FOUND_NONE:
           {
             ACE_ERROR_RETURN ((LM_ERROR,
-              ACE_TEXT("Expected to find a transport in the cache.\n")
+                               ACE_TEXT("Expected to find a transport in the cache.\n")
               ),1);
           }
         case TAO::Transport_Cache_Manager::CACHE_FOUND_CONNECTING:
           {
             ACE_DEBUG (( LM_DEBUG,
-              ACE_TEXT ("Transport Cache contains connecting entry as expected.\n")
+                        ACE_TEXT ("Transport Cache contains connecting entry as expected.\n")
               ));
             break; // that's what we expected
           }
         case TAO::Transport_Cache_Manager::CACHE_FOUND_BUSY:
           {
             ACE_ERROR_RETURN ((LM_ERROR,
-              ACE_TEXT("Cached Transport is busy.  Should not happen because there's no server.\n")
+                               ACE_TEXT("Cached Transport is busy.  Should not happen because there's no server.\n")
               ),1);
           }
         case TAO::Transport_Cache_Manager::CACHE_FOUND_AVAILABLE:
@@ -223,17 +224,20 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         default:
           {
             ACE_ERROR_RETURN ((LM_ERROR,
-              ACE_TEXT("Transport_Cache::find returned unknown status.\n")
+                               ACE_TEXT("Transport_Cache::find returned unknown status.\n")
               ),1);
           }
-      }
+        }
 
       orb->destroy ();
     }
   catch (CORBA::Exception const &ex)
     {
-      ACE_ERROR ((LM_ERROR, "ERROR: Exception caught: %s\"%s\"\n"
-      , ex._name(), ex._rep_id ()));
+      ACE_ERROR ((LM_ERROR,
+                  "ERROR: Exception caught: %s\"%s\"\n"
+      ,
+                  ex._name(),
+                  ex._rep_id ()));
       return 1;
     }
 

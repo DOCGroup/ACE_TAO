@@ -54,11 +54,11 @@ public:
 
   /// Add a timer at the given priority, returns the timer ID.
   virtual int schedule_timer (TAO_EC_Timeout_Filter* filter,
-                              ACE_Time_Value const& delta,
-                              ACE_Time_Value const& interval) = 0;
+                              ACE_Time_Value const & delta,
+                              ACE_Time_Value const & interval) = 0;
 
   /// Cancel a timer at the given priority.
-  virtual int cancel_timer (TAO_EC_QOS_Info const& info,
+  virtual int cancel_timer (TAO_EC_QOS_Info const & info,
                             int id) = 0;
 };
 

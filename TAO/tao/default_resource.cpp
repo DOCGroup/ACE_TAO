@@ -55,7 +55,7 @@ TAO_Codeset_Parameters::~TAO_Codeset_Parameters ()
   ACE_OS::free (this->native_);
 }
 
-ACE_TCHAR const*
+ACE_TCHAR const *
 TAO_Codeset_Parameters::native ()
 {
   return (this->native_);
@@ -81,14 +81,14 @@ TAO_Codeset_Parameters::apply_to (TAO_Codeset_Descriptor_Base *csd)
 }
 
 void
-TAO_Codeset_Parameters::native (ACE_TCHAR const* n)
+TAO_Codeset_Parameters::native (ACE_TCHAR const *n)
 {
   ACE_OS::free (this->native_);
   this->native_ = ACE_OS::strdup (n);
 }
 
 void
-TAO_Codeset_Parameters::add_translator (ACE_TCHAR const*name)
+TAO_Codeset_Parameters::add_translator (ACE_TCHAR const *name)
 {
   this->translators_.enqueue_tail (ACE_OS::strdup (name));
 }
@@ -1157,8 +1157,8 @@ TAO_Default_Resource_Factory::create_fragmentation_strategy (
 
 void
 TAO_Default_Resource_Factory::report_option_value_error (
-                                 ACE_TCHAR const* option_name,
-                                 ACE_TCHAR const* option_value)
+                                 ACE_TCHAR const *option_name,
+                                 ACE_TCHAR const *option_value)
 {
   TAOLIB_DEBUG((LM_DEBUG,
              ACE_TEXT ("TAO (%P|%t) - Default_Resource_Factory - unknown ")

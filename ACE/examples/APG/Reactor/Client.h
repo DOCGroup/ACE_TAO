@@ -26,7 +26,7 @@ class Client :
 
 public:
   Client () : notifier_ (0, this, ACE_Event_Handler::WRITE_MASK)
-      {}
+      { }
 
   int open (void * = 0) override;
 

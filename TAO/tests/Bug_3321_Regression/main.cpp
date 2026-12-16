@@ -25,7 +25,7 @@ main_orb (void *)
         {
           ACE_DEBUG ((LM_DEBUG, "ORB not nil\n"));
 
-          CORBA::Any connection_timeout_as_any;
+      CORBA::Any connection_timeout_as_any;
           connection_timeout_as_any <<= connection_timeout;
 
           CORBA::Any rt_timeout_as_any;

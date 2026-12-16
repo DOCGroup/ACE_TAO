@@ -47,7 +47,7 @@ size_t
 ACE_URL_Property::decode (void *buf)
 {
   char *cbuf = (char *) buf;
-  size_t len = ACE_WString_Helper::decode(buf);
+  size_t len = ACE_WString_Helper::decode (buf);
   this->name ((ACE_UINT16 *) cbuf);
 
   cbuf += len;

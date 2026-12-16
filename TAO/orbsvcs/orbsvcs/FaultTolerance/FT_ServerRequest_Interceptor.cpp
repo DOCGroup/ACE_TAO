@@ -46,12 +46,12 @@ namespace TAO
 
         this->check_iogr_version (sc.in ());
       }
-    catch (CORBA::BAD_PARAM const&)
+    catch (CORBA::BAD_PARAM const &)
       {
         // No group version context, no problem just return.
         return;
       }
-    catch (CORBA::Exception const&)
+    catch (CORBA::Exception const &)
       {
         throw;
       }
@@ -66,7 +66,8 @@ namespace TAO
     CORBA::String_var op =
       ri->operation ();
 
-    if (std::strcmp (op.in (), "tao_update_object_group") == 0)
+    if (std::strcmp (op.in (),
+                        "tao_update_object_group") == 0)
     {
       this->update_iogr (ri);
     }
@@ -96,7 +97,7 @@ namespace TAO
   FT_ServerRequest_Interceptor::check_iogr_version (
       IOP::ServiceContext const &svc)
   {
-    TAO_InputCDR cdr (reinterpret_cast<char const*> (svc.context_data.get_buffer ()),
+    TAO_InputCDR cdr (reinterpret_cast<char const *> (svc.context_data.get_buffer ()),
                       svc.context_data.length ());
 
     CORBA::Boolean byte_order;

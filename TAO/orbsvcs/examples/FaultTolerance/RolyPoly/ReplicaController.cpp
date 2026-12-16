@@ -63,7 +63,7 @@ associate_state (CORBA::ORB_ptr orb, CORBA::Any const& state)
 
     pic->set_slot (state_slot_id (), state);
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception ("Caught exception:");
   }
@@ -79,17 +79,16 @@ ReplicaController::
 
 ReplicaController::
 ReplicaController (CORBA::ORB_ptr orb)
-    : orb_ (CORBA::ORB::_duplicate (orb))
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
   try
   {
     CORBA::Object_var poa_object =
       orb_->resolve_initial_references ("RootPOA");
 
-    root_poa_ = PortableServer::POA::_narrow (
-      poa_object.in ());
+    root_poa_ = PortableServer::POA::_narrow (poa_object.in ());
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception ("Caught exception:");
     ACE_OS::abort ();
@@ -147,7 +146,7 @@ listener ()
       {
         ACE_DEBUG ((LM_DEBUG, "CDR failed\n"));
           //@@ what to do?
-      }
+        }
 
       ACE_DEBUG ((LM_DEBUG,
                   "Received log for %s with rid %i\n",
@@ -199,7 +198,7 @@ resolve_poa (PortableInterceptor::AdapterName const&)
 ACE_THR_FUNC_RETURN ReplicaController::
 listener_thunk (void* p)
 {
-  ReplicaController* obj = reinterpret_cast<ReplicaController*> (p);
+  ReplicaController *obj = reinterpret_cast<ReplicaController*> (p);
   obj->listener();
   return 0;
 }
@@ -412,7 +411,7 @@ namespace
     IOP::ServiceContext_var svc =
       ri->get_request_service_context (IOP::FT_REQUEST);
 
-    TAO_InputCDR cdr (reinterpret_cast<char const*> (svc->context_data.get_buffer ()),
+    TAO_InputCDR cdr (reinterpret_cast<char const *> (svc->context_data.get_buffer ()),
                       svc->context_data.length ());
 
     CORBA::Boolean byte_order;
@@ -455,8 +454,7 @@ namespace
   }
 }
 
-
-char*
+char *
 ReplicaController::name ()
 {
   return CORBA::string_dup ("ReplicaController");

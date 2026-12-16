@@ -17,8 +17,7 @@ void
 JAWS_Asynch_IO::send ( ACE_HANDLE handle
                      , ACE_Message_Block *mb
                      , JAWS_Event_Completer *completer
-                     , void *act
-                     )
+                     , void *act)
 {
   JAWS_EC_AH_Adapter *jecaha;
   jecaha = JAWS_EC_AH_Adapter::make (completer);
@@ -44,8 +43,7 @@ void
 JAWS_Asynch_IO::recv ( ACE_HANDLE handle
                      , ACE_Message_Block *mb
                      , JAWS_Event_Completer *completer
-                     , void *act
-                     )
+                     , void *act)
 {
   JAWS_EC_AH_Adapter *jecaha;
   jecaha = JAWS_EC_AH_Adapter::make (completer);
@@ -73,8 +71,7 @@ JAWS_Asynch_IO::transmit ( ACE_HANDLE handle
                          , JAWS_Event_Completer *completer
                          , void *act
                          , ACE_Message_Block *header
-                         , ACE_Message_Block *trailer
-                         )
+                         , ACE_Message_Block *trailer)
 {
   JAWS_EC_AH_Adapter *jecaha;
   jecaha = JAWS_EC_AH_Adapter::make (completer);
@@ -180,8 +177,7 @@ JAWS_Event_Result
 JAWS_EC_AH_Adapter
 ::make_io_result ( ACE_Asynch_Result const &result
                  , JAWS_Event_Result::JE_REASON reason_ok
-                 , JAWS_Event_Result::JE_REASON reason_fail
-                 )
+                 , JAWS_Event_Result::JE_REASON reason_fail)
 {
   size_t bytes = result.bytes_transferred ();
 
@@ -212,8 +208,7 @@ void
 JAWS_Asynch_IO::send ( ACE_HANDLE handle
                      , ACE_Message_Block *mb
                      , JAWS_Event_Completer *completer
-                     , void *act
-                     )
+                     , void *act)
 {
   JAWS_Reactive_IO::instance ()->send (handle, mb, completer, act);
 }
@@ -222,8 +217,7 @@ void
 JAWS_Asynch_IO::recv ( ACE_HANDLE handle
                      , ACE_Message_Block *mb
                      , JAWS_Event_Completer *completer
-                     , void *act
-                     )
+                     , void *act)
 {
   JAWS_Reactive_IO::instance ()->recv (handle, mb, completer, act);
 }
@@ -234,8 +228,7 @@ JAWS_Asynch_IO::transmit ( ACE_HANDLE handle
                          , JAWS_Event_Completer *completer
                          , void *act
                          , ACE_Message_Block *header
-                         , ACE_Message_Block *trailer
-                         )
+                         , ACE_Message_Block *trailer)
 {
   JAWS_Reactive_IO::instance ()->transmit ( handle
                                           , source
@@ -259,8 +252,7 @@ JAWS_Asynch_IO::send ( ACE_HANDLE handle
                      , ACE_Message_Block *mb
                      , JAWS_Event_Completer *completer
                      , ACE_Time_Value const &tv
-                     , void *act
-                     )
+                     , void *act)
 {
   JAWS_Reactive_IO::instance ()->send (handle, mb, completer, tv, act);
 }
@@ -270,8 +262,7 @@ JAWS_Asynch_IO::recv ( ACE_HANDLE handle
                      , ACE_Message_Block *mb
                      , JAWS_Event_Completer *completer
                      , ACE_Time_Value const &tv
-                     , void *act
-                     )
+                     , void *act)
 {
   JAWS_Reactive_IO::instance ()->recv (handle, mb, completer, tv, act);
 }
@@ -283,8 +274,7 @@ JAWS_Asynch_IO::transmit ( ACE_HANDLE handle
                          , ACE_Time_Value const &tv
                          , void *act
                          , ACE_Message_Block *header
-                         , ACE_Message_Block *trailer
-                         )
+                         , ACE_Message_Block *trailer)
 {
   JAWS_Reactive_IO::instance ()->transmit ( handle
                                           , source

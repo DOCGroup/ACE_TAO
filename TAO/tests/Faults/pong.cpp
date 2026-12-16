@@ -61,7 +61,7 @@ run_client (CORBA::ORB_ptr orb,
   for (int i = 0; i != iterations; ++i)
     {
       ACE_Time_Value tv (0, 1000 * period);
-      char const* reason = "";
+      char const *reason = "";
       try
         {
           reason = "Exception during ping call";
@@ -81,20 +81,20 @@ run_client (CORBA::ORB_ptr orb,
               server->shutdown ();
             }
         }
-      catch (CORBA::TRANSIENT const&)
+      catch (CORBA::TRANSIENT const &)
         {
           if (TAO_debug_level > 0)
             ACE_DEBUG ((LM_DEBUG, "Ignoring transient exception\n"));
           // ACE_PRINT_EXCEPTION (t, reason);
           ACE_OS::sleep (tv);
         }
-      catch (CORBA::COMM_FAILURE const&)
+      catch (CORBA::COMM_FAILURE const &)
         {
           ACE_DEBUG ((LM_DEBUG, "Ignoring comm failure exception\n"));
           // ACE_PRINT_EXCEPTION (f, reason);
           ACE_OS::sleep (tv);
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception (reason);
           ACE_OS::sleep (tv);
@@ -103,7 +103,7 @@ run_client (CORBA::ORB_ptr orb,
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -111,7 +111,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+        orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -125,12 +125,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::PolicyList policies;
       policies.length (2);
       policies[0] =
-        root_poa->create_lifespan_policy(PortableServer::PERSISTENT);
+        root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
       policies[1] =
-        root_poa->create_implicit_activation_policy(PortableServer::IMPLICIT_ACTIVATION);
+        root_poa->create_implicit_activation_policy (PortableServer::IMPLICIT_ACTIVATION);
 
       PortableServer::POA_var persistent_poa =
-        root_poa->create_POA("persistent",
+        root_poa->create_POA ("persistent",
                              poa_manager.in (),
                              policies);
       policies[0]->destroy ();
@@ -155,8 +155,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PingObject_i callback_impl (orb.in (),
-                            persistent_poa.in ());
+      PingObject_i callback_impl (orb.in (), persistent_poa.in ());
 
       PortableServer::ObjectId_var id =
         root_poa->activate_object (std::addressof (callback_impl));
@@ -176,7 +175,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       root_poa->destroy (true, true);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

@@ -43,7 +43,7 @@ private:
 public:
   valuetype_sequence_element(
       value_type & e, CORBA::Boolean release)
-    : element_(std::addressof (e))
+    : element_ (std::addressof (e))
     , release_(release)
   {
   }

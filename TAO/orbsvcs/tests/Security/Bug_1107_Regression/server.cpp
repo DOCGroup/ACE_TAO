@@ -9,7 +9,7 @@ const char *cert_file = "cacert.pem";
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -32,7 +32,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -76,8 +76,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       Foo_i *server_impl = 0;
 
       ACE_NEW_RETURN (server_impl,
-                      Foo_i (orb.in (),
-                             security_current.in ()),
+                      Foo_i (orb.in (), security_current.in ()),
                       -1);
 
       PortableServer::ServantBase_var owner_transfer (server_impl);
@@ -89,12 +88,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Since the POA is reference counting the servants, this
       // implementation must still exist when the POA is destroyed.
       Foo_i server_impl2 (orb.in (), security_current.in ());
-      Foo::Bar_var server2 =
-        server_impl2._this ();
-
-      CORBA::Boolean const equivalent =
-        server->_is_equivalent (server2.in ());
-
+      Foo::Bar_var server2 = server_impl2._this ();
+      CORBA::Boolean const equivalent = server->_is_equivalent (server2.in ());
       if (equivalent)
         {
           ACE_ERROR ((LM_ERROR,
@@ -102,9 +97,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       "check failed.\n"));
         }
 
-      CORBA::String_var ior =
-        orb->object_to_string (server.in ());
-
+      CORBA::String_var ior = orb->object_to_string (server.in ());
       ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
 
       // If the ior_output_file exists, output the ior to it
@@ -134,7 +127,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_LOG_MSG->set_flags (ACE_Log_Msg::STDERR);
       ex._tao_print_exception ("Caught exception:");

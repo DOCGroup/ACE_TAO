@@ -75,7 +75,7 @@ public:
 
   /// destroys this FDev.
   void destroy (AVStreams::FlowEndPoint_ptr the_ep,
-                char const * fdev_name) override;
+                char const *fdev_name) override;
 
 protected:
   ACE_DLList <TAO_FlowProducer> producer_list_;

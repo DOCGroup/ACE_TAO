@@ -59,7 +59,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->string_to_object(ior);
 
       Test::Coordinator_var coordinator =
-        Test::Coordinator::_narrow(tmp.in ());
+        Test::Coordinator::_narrow (tmp.in ());
 
       if (CORBA::is_nil (coordinator.in ()))
         {
@@ -73,7 +73,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (peer_impl,
                       Peer (orb.in ()),
                       1);
-      PortableServer::ServantBase_var peer_owner_transfer(peer_impl);
+      PortableServer::ServantBase_var peer_owner_transfer (peer_impl);
 
       PortableServer::ObjectId_var id =
         root_poa->activate_object (peer_impl);
@@ -96,7 +96,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

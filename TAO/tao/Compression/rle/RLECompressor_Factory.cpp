@@ -5,7 +5,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO
 {
-RLE_CompressorFactory::RLE_CompressorFactory()
+RLE_CompressorFactory::RLE_CompressorFactory ()
     : ::TAO::CompressorFactory(Compression::COMPRESSORID_RLE)
     , compressor_(::Compression::Compressor::_nil())
 {
@@ -19,7 +19,7 @@ RLE_CompressorFactory::get_compressor(Compression::CompressionLevel)
          ACE_NEW_RETURN( compressor, ::TAO::RLECompressor(this), 0 );
          this->compressor_ = compressor;
     }
-    return ::Compression::Compressor::_duplicate(this->compressor_.in());
+    return ::Compression::Compressor::_duplicate (this->compressor_.in ());
 }
 }
 

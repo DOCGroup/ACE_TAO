@@ -107,8 +107,7 @@ TAO_Notify_Tests_Peer_T<Peer_Traits>::connect ()
 template <class Peer_Traits>
 void
 TAO_Notify_Tests_Peer_T<Peer_Traits>::set_qos (
-    CosNotification::QoSProperties& qos
-  )
+    CosNotification::QoSProperties& qos)
 {
   this->get_proxy ()->set_qos (qos);
 }
@@ -136,14 +135,14 @@ TAO_Notify_Tests_Peer_T<Peer_Traits>::status ()
                       this->name_.c_str ()));
         }
     }
-  catch (CORBA::TRANSIENT const& ex)
+  catch (CORBA::TRANSIENT const & ex)
     {
       ex._tao_print_exception ("Error: ");
       ACE_DEBUG ((LM_DEBUG,
                   "Peer %s is_equivalent transient exception.",
                   this->name_.c_str ()));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Error: ");
       ACE_DEBUG ((LM_DEBUG,
@@ -163,7 +162,7 @@ TAO_Notify_Tests_Peer_T<Peer_Traits>::disconnect ()
     {
       this->disconnect_from_proxy ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Peer %s failed to disconnect from proxy.",
@@ -174,7 +173,7 @@ TAO_Notify_Tests_Peer_T<Peer_Traits>::disconnect ()
     {
       this->deactivate ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Peer %s failed to deactivate.",
@@ -184,8 +183,7 @@ TAO_Notify_Tests_Peer_T<Peer_Traits>::disconnect ()
 
 template <class Peer_Traits>
 PortableServer::POA_ptr
-TAO_Notify_Tests_Peer_T<Peer_Traits>::_default_POA (
-  )
+TAO_Notify_Tests_Peer_T<Peer_Traits>::_default_POA ()
 {
   return PortableServer::POA::_duplicate (this->default_POA_.in ());
 }

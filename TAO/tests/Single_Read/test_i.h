@@ -21,7 +21,7 @@ public:
 
   // = The test interface methods.
   void method (CORBA::ULong request_number,
-               test::data const &) override;
+               test::data const&) override;
 
   void shutdown () override;
 

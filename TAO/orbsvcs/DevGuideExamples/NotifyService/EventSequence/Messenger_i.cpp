@@ -8,14 +8,14 @@
 #include <iostream>
 
 Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
-: orb_ (CORBA::ORB::_duplicate (orb))
-, supplier_(new EventSequenceSupplier_i(orb))
+  : orb_ (CORBA::ORB::_duplicate (orb)),
+    supplier_ (new EventSequenceSupplier_i (orb))
 {
   CORBA::Object_var naming_obj =
     orb_->resolve_initial_references ("NameService");
 
   CosNaming::NamingContextExt_var naming_context =
-    CosNaming::NamingContextExt::_narrow (naming_obj.in());
+    CosNaming::NamingContextExt::_narrow (naming_obj.in ());
 
   CORBA::Object_var obj = naming_context->resolve_str("NotifyEventChannelFactory");
 
@@ -44,7 +44,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   CosNotifyChannelAdmin::ProxyID supplieradmin_proxy_id;
 
   CosNotifyChannelAdmin::ProxyConsumer_var proxy_consumer =
-    supplier_admin->obtain_notification_push_consumer(
+    supplier_admin->obtain_notification_push_consumer (
     CosNotifyChannelAdmin::SEQUENCE_EVENT,
     supplieradmin_proxy_id);
 
@@ -57,12 +57,12 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   CORBA::Object_var supplier_obj = poa->id_to_reference(objectId.in());
 
   CosNotifyComm::SequencePushSupplier_var supplier =
-    CosNotifyComm::SequencePushSupplier::_narrow(supplier_obj.in());
+    CosNotifyComm::SequencePushSupplier::_narrow (supplier_obj.in ());
 
   consumer_proxy_ =
     CosNotifyChannelAdmin::SequenceProxyPushConsumer::_narrow(proxy_consumer.in());
 
-  consumer_proxy_->connect_sequence_push_supplier(supplier.in());
+  consumer_proxy_->connect_sequence_push_supplier (supplier.in ());
 }
 
 
@@ -70,9 +70,10 @@ Messenger_i::~Messenger_i ()
 {
 }
 
-CORBA::Boolean Messenger_i::send_message (char const * user_name,
-                                          char const * subject,
-                                          char *& message)
+CORBA::Boolean
+Messenger_i::send_message (char const *user_name,
+                           char const *subject,
+                           char *&message)
 {
   std::cout << "Message from: " << user_name << std::endl;
   std::cout << "Subject:      " << subject << std::endl;
@@ -101,18 +102,18 @@ CORBA::Boolean Messenger_i::send_message (char const * user_name,
   event.filterable_data[1].name = CORBA::string_dup("Subject:");
   event.filterable_data[1].value <<= (const char *)subject;
   event.filterable_data.length (3);
-  event.filterable_data[2].name = CORBA::string_dup("Message:");
+  event.filterable_data[2].name = CORBA::string_dup ("Message:");
   event.filterable_data[2].value <<= (const char *)message;
 
   std::cout << "pushing " << std::endl;
   CosNotification::EventBatch events;
-  events.length(4);
+  events.length (4);
   events[0] = event;
   events[1] = event;
   events[2] = event;
   events[3] = event;
 
-  consumer_proxy_->push_structured_events(events);
+  consumer_proxy_->push_structured_events (events);
 
   return 1;
 }

@@ -8,7 +8,7 @@ int iterations = 2000;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:i:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:i:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -45,7 +45,7 @@ single_iteration (Test::Oneway_Receiver_ptr oneway_receiver)
       ACE_Time_Value tv (0, 40000);
       ACE_OS::sleep (tv);
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       return 1;
     }
@@ -53,7 +53,7 @@ single_iteration (Test::Oneway_Receiver_ptr oneway_receiver)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -67,7 +67,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->string_to_object(ior);
 
       Test::Oneway_Receiver_var oneway_receiver =
-        Test::Oneway_Receiver::_narrow(tmp.in ());
+        Test::Oneway_Receiver::_narrow (tmp.in ());
 
       if (CORBA::is_nil (oneway_receiver.in ()))
         {
@@ -103,7 +103,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

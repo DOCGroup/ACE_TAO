@@ -460,7 +460,7 @@ TAO_Stub::get_cached_policy (TAO_Cached_Policy_Type type)
 }
 
 TAO_Stub *
-TAO_Stub::set_policy_overrides (CORBA::PolicyList const & policies,
+TAO_Stub::set_policy_overrides (CORBA::PolicyList const &policies,
                                 CORBA::SetOverrideType set_add)
 {
   // Notice the use of an explicit constructor....
@@ -522,7 +522,7 @@ TAO_Stub::marshal (TAO_OutputCDR &cdr)
 
   if ( ! this->forward_profiles_perm_)
     {
-      TAO_MProfile const& mprofile = this->base_profiles_;
+      TAO_MProfile const &mprofile = this->base_profiles_;
 
       CORBA::ULong const profile_count = mprofile.profile_count ();
       if ((cdr << profile_count) == 0)
@@ -555,7 +555,7 @@ TAO_Stub::marshal (TAO_OutputCDR &cdr)
 
       // paranoid - in case of FT the basic_profiles_ would do, too,
       // but might be dated
-      TAO_MProfile const& mprofile =
+      TAO_MProfile const &mprofile =
           this->forward_profiles_perm_
         ? *(this->forward_profiles_perm_)
         : this->base_profiles_;

@@ -10,9 +10,9 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 TAO_LB_IORInterceptor::TAO_LB_IORInterceptor (
   CORBA::StringSeq const & object_groups,
   CORBA::StringSeq const & repository_ids,
-  char const * location,
+  char const *location,
   CosLoadBalancing::LoadManager_ptr lm,
-  char const * orb_id,
+  char const *orb_id,
   TAO_LB_LoadAlert & load_alert)
   : object_groups_ (object_groups),
     repository_ids_ (repository_ids),

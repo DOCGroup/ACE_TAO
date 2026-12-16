@@ -9,7 +9,8 @@
 
 #include "ncontextext_client_i.h"
 
-int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int result = 0;
 
@@ -22,7 +23,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       result = client.run ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("client");
       return 1;

@@ -10,11 +10,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace TAO
 {
   ACE_Time_Policy_T<ACE_Default_Time_Policy> ORB_Time_Policy::default_policy_;
-  ACE_Dynamic_Time_Policy_Base const * ORB_Time_Policy::active_policy_ = std::addressof (ORB_Time_Policy::default_policy_);
+  ACE_Dynamic_Time_Policy_Base const * ORB_Time_Policy::active_policy_ =
+    std::addressof (ORB_Time_Policy::default_policy_);
 
   void ORB_Time_Policy::set_time_policy (ACE_Dynamic_Time_Policy_Base const * pol)
   {
-    if (pol != nullptr )
+    if (pol != nullptr)
       {
         active_policy_ = pol;
       }
@@ -22,7 +23,7 @@ namespace TAO
 
   void ORB_Time_Policy::reset_time_policy ()
   {
-    active_policy_ = std::addressof (default_policy_);
+      active_policy_ = std::addressof (default_policy_);
   }
 }
 

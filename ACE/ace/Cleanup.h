@@ -115,7 +115,7 @@ public:
   ~ACE_OS_Exit_Info () = default;
 
   /// Use to register a cleanup hook.
-  int at_exit_i (void *object, ACE_CLEANUP_FUNC cleanup_hook, void *param, char const* name = nullptr);
+  int at_exit_i (void *object, ACE_CLEANUP_FUNC cleanup_hook, void *param, char const * name = nullptr);
 
   /// Look for a registered cleanup hook object.  Returns true if already
   /// registered, false if not.

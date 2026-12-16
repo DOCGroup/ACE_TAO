@@ -26,15 +26,15 @@ Echo_Client_ORBInitializer::post_init (
 
   CORBA::ORB_var orb = CORBA::ORB::_duplicate(tao_info->orb_core()->orb());
 
-  if (CORBA::is_nil(orb.in()))
+  if (CORBA::is_nil (orb.in ()))
     {
       throw CORBA::INTERNAL ();
     }
 
   PortableInterceptor::ORBInitInfo_3_1_var info_3_1 =
-    PortableInterceptor::ORBInitInfo_3_1::_narrow(info);
+    PortableInterceptor::ORBInitInfo_3_1::_narrow (info);
 
-  if (CORBA::is_nil(info_3_1.in()))
+  if (CORBA::is_nil (info_3_1.in ()))
     {
       throw CORBA::INTERNAL ();
     }

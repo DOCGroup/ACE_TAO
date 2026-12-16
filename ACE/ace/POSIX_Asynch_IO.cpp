@@ -106,7 +106,7 @@ ACE_POSIX_Asynch_Result::~ACE_POSIX_Asynch_Result () = default;
 
 ACE_POSIX_Asynch_Result::ACE_POSIX_Asynch_Result
   (ACE_Handler::Proxy_Ptr const &handler_proxy,
-   void const* act,
+   void const * act,
    ACE_HANDLE /* event */,      // Event is not used on POSIX.
    u_long offset,
    u_long offset_high,
@@ -222,7 +222,7 @@ ACE_POSIX_Asynch_Read_Stream_Result::ACE_POSIX_Asynch_Read_Stream_Result
    ACE_HANDLE handle,
    ACE_Message_Block &message_block,
    size_t bytes_to_read,
-   void const* act,
+   void const * act,
    ACE_HANDLE event,
    int priority,
    int signal_number)
@@ -331,7 +331,7 @@ ACE_POSIX_Asynch_Write_Stream_Result::ACE_POSIX_Asynch_Write_Stream_Result
    ACE_HANDLE handle,
    ACE_Message_Block &message_block,
    size_t bytes_to_write,
-   void const* act,
+   void const * act,
    ACE_HANDLE event,
    int priority,
    int signal_number)
@@ -423,7 +423,7 @@ ACE_POSIX_Asynch_Read_File_Result::ACE_POSIX_Asynch_Read_File_Result
    ACE_HANDLE handle,
    ACE_Message_Block &message_block,
    size_t bytes_to_read,
-   void const* act,
+   void const * act,
    u_long offset,
    u_long offset_high,
    ACE_HANDLE event,
@@ -542,7 +542,7 @@ ACE_POSIX_Asynch_Write_File_Result::ACE_POSIX_Asynch_Write_File_Result
    ACE_HANDLE handle,
    ACE_Message_Block &message_block,
    size_t bytes_to_write,
-   void const* act,
+   void const * act,
    u_long offset,
    u_long offset_high,
    ACE_HANDLE event,
@@ -686,7 +686,7 @@ ACE_POSIX_Asynch_Accept_Result::ACE_POSIX_Asynch_Accept_Result
    ACE_HANDLE accept_handle,
    ACE_Message_Block &message_block,
    size_t bytes_to_read,
-   void const* act,
+   void const * act,
    ACE_HANDLE event,
    int priority,
    int signal_number)
@@ -899,7 +899,7 @@ ACE_POSIX_Asynch_Accept::cancel_uncompleted (int flg_notify)
       else                                 //else notify as any cancelled AIO
         {
           // Store the new handle.
-          result->aio_fildes = ACE_INVALID_HANDLE ;
+          result->aio_fildes = ACE_INVALID_HANDLE;
           result->set_bytes_transferred (0);
           result->set_error (ECANCELED);
 
@@ -1097,7 +1097,7 @@ void ACE_POSIX_Asynch_Connect_Result::connect_handle (ACE_HANDLE handle)
 ACE_POSIX_Asynch_Connect_Result::ACE_POSIX_Asynch_Connect_Result
   (ACE_Handler::Proxy_Ptr const &handler_proxy,
    ACE_HANDLE connect_handle,
-   void const* act,
+   void const * act,
    ACE_HANDLE event,
    int priority,
    int signal_number)
@@ -1287,7 +1287,7 @@ int ACE_POSIX_Asynch_Connect::post_result (ACE_POSIX_Asynch_Connect_Result * res
 
    delete result;
 
-   return -1;
+  return -1;
 }
 
 //connect_i
@@ -2107,7 +2107,7 @@ ACE_POSIX_Asynch_Read_Dgram_Result::ACE_POSIX_Asynch_Read_Dgram_Result
    size_t bytes_to_read,
    int flags,
    int protocol_family,
-   void const* act,
+   void const * act,
    ACE_HANDLE event,
    int priority,
    int signal_number)
@@ -2191,7 +2191,7 @@ ACE_POSIX_Asynch_Write_Dgram_Result::ACE_POSIX_Asynch_Write_Dgram_Result
    ACE_Message_Block *message_block,
    size_t bytes_to_write,
    int flags,
-   void const* act,
+   void const * act,
    ACE_HANDLE event,
    int priority,
    int signal_number)

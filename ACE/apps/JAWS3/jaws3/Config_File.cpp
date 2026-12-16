@@ -184,7 +184,7 @@ JAWS_Config_File_Impl::parse_file ()
             {
               if (*p == '=')
                 {
-                  line.rd_ptr (p+1);
+                  line.rd_ptr (p + 1);
                   while (p != name && (p[-1] == ' ' || p[-1] == '\t'))
                     p--;
                   *p = '\0';

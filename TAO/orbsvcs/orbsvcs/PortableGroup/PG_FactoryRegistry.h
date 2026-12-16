@@ -97,7 +97,7 @@ namespace TAO
      * @param result is a place to return status to be returned by the process
      * @returns 0 to continue.  1 to quit.
      */
-    int idle(int & result);
+    int idle (int &result);
 
     /**
      * Identify this object.
@@ -109,7 +109,7 @@ namespace TAO
      * An object reference to the this object.
      * Duplicated by the call so it may (and probably should) be assigned to a _var..
      */
-    ::PortableGroup::FactoryRegistry_ptr reference();
+    ::PortableGroup::FactoryRegistry_ptr reference ();
 
     /// Override the servant base reference-counting method.
     void _remove_ref () override;
@@ -119,32 +119,32 @@ namespace TAO
     // See IDL for documentation
 
     void register_factory (
-        char const * role,
-        char const * type_id,
-        PortableGroup::FactoryInfo const & factory_info) override;
+        char const *role,
+        char const *type_id,
+        PortableGroup::FactoryInfo const &factory_info) override;
 
     void unregister_factory (
-        char const * role,
-        PortableGroup::Location const & location) override;
+        char const *role,
+        PortableGroup::Location const &location) override;
 
     void unregister_factory_by_role (char const * role) override;
 
 
     void unregister_factory_by_location (
-      PortableGroup::Location const & location) override;
+      PortableGroup::Location const &location) override;
 
     ::PortableGroup::FactoryInfos * list_factories_by_role (
-        char const * role,
+        char const *role,
         CORBA::String_out type_id) override;
 
     ::PortableGroup::FactoryInfos * list_factories_by_location (
-      PortableGroup::Location const & location) override;
+      PortableGroup::Location const &location) override;
 
   private:
     /**
      * Write this factory's IOR to a file
      */
-    int write_ior_file (ACE_TCHAR const * outputFile, char const * ior);
+    int write_ior_file (ACE_TCHAR const *outputFile, char const *ior);
 
     ///////////////
     // Data Members

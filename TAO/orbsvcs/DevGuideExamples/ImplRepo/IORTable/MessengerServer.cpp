@@ -38,28 +38,28 @@ PortableServer::POA_ptr
 createPersistentPOA (PortableServer::POA_ptr root_poa,
                      char const * poa_name) {
   PortableServer::LifespanPolicy_var life =
-    root_poa->create_lifespan_policy(PortableServer::PERSISTENT);
+    root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
 
   PortableServer::IdAssignmentPolicy_var assign =
-    root_poa->create_id_assignment_policy(PortableServer::USER_ID);
+    root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
   CORBA::PolicyList pols;
-  pols.length(2);
-  pols[0] = PortableServer::LifespanPolicy::_duplicate(life.in());
-  pols[1] = PortableServer::IdAssignmentPolicy::_duplicate(assign.in());
+  pols.length (2);
+  pols[0] = PortableServer::LifespanPolicy::_duplicate (life.in ());
+  pols[1] = PortableServer::IdAssignmentPolicy::_duplicate (assign.in ());
 
   PortableServer::POAManager_var mgr = root_poa->the_POAManager();
   PortableServer::POA_var poa =
     root_poa->create_POA(poa_name, mgr.in(), pols);
 
-  life->destroy();
-  assign->destroy();
+  life->destroy ();
+  assign->destroy ();
 
   return poa._retn();
 }
 
 void writeIORFile (char const * ior, ACE_TCHAR const * name) {
-  std::ofstream out(ACE_TEXT_ALWAYS_CHAR (name));
+  std::ofstream out (ACE_TEXT_ALWAYS_CHAR (name));
   out << ior;
 }
 
@@ -72,7 +72,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     if (parse_args (argc, argv) != 0)
       return 1;
 
-    CORBA::Object_var obj = orb->resolve_initial_references("RootPOA");
+    CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
     PortableServer::POA_var root_poa = PortableServer::POA::_narrow(obj.in());
 
     PortableServer::POAManager_var mgr = root_poa->the_POAManager();
@@ -85,23 +85,23 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     PortableServer::Servant_var<Messenger_i> servant2 = new Messenger_i;
 
     PortableServer::ObjectId_var id1 = PortableServer::string_to_ObjectId("Object1");
-    poa->activate_object_with_id(id1.in(), servant1.in());
+    poa->activate_object_with_id (id1.in (), servant1.in ());
     PortableServer::ObjectId_var id2 = PortableServer::string_to_ObjectId("Object2");
-    poa->activate_object_with_id(id2.in(), servant2.in());
+    poa->activate_object_with_id (id2.in (), servant2.in ());
 
-    obj = poa->id_to_reference(id1.in());
+    obj = poa->id_to_reference (id1.in ());
     CORBA::String_var ior1 = orb->object_to_string(obj.in());
-    obj = poa->id_to_reference(id2.in());
+    obj = poa->id_to_reference (id2.in ());
     CORBA::String_var ior2 = orb->object_to_string(obj.in());
 
     TAO_Root_POA * tpoa = dynamic_cast<TAO_Root_POA *>(poa.in());
-    obj = tpoa->id_to_reference_i(id1.in(), false);
+    obj = tpoa->id_to_reference_i (id1.in (), false);
     CORBA::String_var direct_ior1 = orb->object_to_string(obj.in());
 
-    obj = orb->resolve_initial_references("IORTable");
+    obj = orb->resolve_initial_references ("IORTable");
     IORTable::Table_var ior_table = IORTable::Table::_narrow(obj.in());
-    ior_table->bind("MessengerService/Object1", direct_ior1.in());
-    ior_table->bind("MessengerService/Object2", ior2.in());
+    ior_table->bind ("MessengerService/Object1", direct_ior1.in ());
+    ior_table->bind ("MessengerService/Object2", ior2.in ());
 
     writeIORFile(ior1.in(), ior_output_file1);
     writeIORFile(ior2.in(), ior_output_file2);
@@ -110,12 +110,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     std::cout << "Messenger server ready." << std::endl;
 
-    orb->run();
+    orb->run ();
 
     std::cout << "Messenger server shutting down." << std::endl;
 
     root_poa->destroy(1,1);
-    orb->destroy();
+    orb->destroy ();
 
     return 0;
   } catch (CORBA::Exception const & ex) {

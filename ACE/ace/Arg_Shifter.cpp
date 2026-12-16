@@ -49,11 +49,11 @@ ACE_Arg_Shifter_T<CHAR_TYPE>::init ()
   // If not provided with one, allocate a temporary array.
   if (this->temp_ == 0)
 #if defined (ACE_HAS_ALLOC_HOOKS)
-    this->temp_ = reinterpret_cast<CHAR_TYPE **>
-      (ACE_Allocator::instance ()->malloc (sizeof (CHAR_TYPE*) * this->total_size_));
+      this->temp_ = reinterpret_cast<CHAR_TYPE **>
+        (ACE_Allocator::instance ()->malloc (sizeof (CHAR_TYPE*) * this->total_size_));
 #else
-    ACE_NEW (this->temp_,
-             CHAR_TYPE *[this->total_size_]);
+      ACE_NEW (this->temp_,
+               CHAR_TYPE *[this->total_size_]);
 #endif /* ACE_HAS_ALLOC_HOOKS */
   if (this->temp_ != 0)
     {

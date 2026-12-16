@@ -7,7 +7,7 @@ int message_size = 0;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:v:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:v:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -16,9 +16,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'k':
         ior = get_opts.opt_arg ();
         break;
-      case 'v' :
-       message_size = ACE_OS::atoi (get_opts.opt_arg ());
-       break;
+      case 'v':
+        message_size = ACE_OS::atoi (get_opts.opt_arg ());
+        break;
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,

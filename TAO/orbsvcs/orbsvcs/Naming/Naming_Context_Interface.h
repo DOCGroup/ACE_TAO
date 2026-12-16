@@ -157,14 +157,14 @@ public:
    * context. This function returns a fully formed URL string like
    * iiopname://1.1@myhost.555xyz.com:9999/a/b/c
    */
-  char * to_url ( char const * addr,
-                  char const * sn) override;
+  char * to_url (char const *addr,
+                 char const *sn) override;
 
   /**
    * Similar to @c resolve as in the CosNaming::NamingContext interface.
    * It accepts a strigified name as an argument instead of a Name.
    */
-  CORBA::Object_ptr resolve_str (char const * n) override;
+  CORBA::Object_ptr resolve_str (char const *n) override;
 
   /**
    * Mark the implementation stale state for replicated
@@ -190,14 +190,14 @@ private:
    * 'kind' fields or a seperator between two name components, the
    * control is returned back to the calling function @c to_name.
    */
-  void to_name_helper (char *dest, char const*& src, Hint hint);
+  void to_name_helper (char *dest, char const *&src, Hint hint);
 
   /**
    * This method functions similar to @c to_name_helper. If the
    * character read is '.' or '/' or '\', an escape character '\' is
    * prepended before the character.
    */
-  void to_string_helper_assign (char * &k, char const * &src);
+  void to_string_helper_assign (char *&k, char const *&src);
 
   /**
    * This method helps count the number of characters in 'src' so
@@ -207,7 +207,7 @@ private:
    * added. Seperators between 'id' and 'kind' as well as seperators
    * between the name components are also counted.
    */
-  void to_string_helper_length (CORBA::ULong &len, char const * &src);
+  void to_string_helper_length (CORBA::ULong &len, char const *&src);
 
   /// Return 1 if the character is alphanumeric or a non-scaped
   /// punctuation.

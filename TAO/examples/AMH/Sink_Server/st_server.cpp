@@ -18,10 +18,10 @@ usage (char const *message)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   Base_Server amh_server (argc, argv);
-  amh_server.try_RT_scheduling();
+  amh_server.try_RT_scheduling ();
   amh_server.start_orb_and_poa ();
 
   if (amh_server.parse_args () != 1)

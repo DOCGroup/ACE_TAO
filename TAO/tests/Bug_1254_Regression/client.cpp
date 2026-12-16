@@ -6,7 +6,7 @@ ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -29,10 +29,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {
-    try
+  try
     {
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
@@ -50,13 +49,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
                              "Nil Test::Hello reference <%s>\n",
                              ior),
                             1);
-      }
+        }
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) client - test\n"));
 
       BlobType1 blob1;
 
-      blob1.length(16384);
+      blob1.length (16384);
       for(CORBA::ULong i = 0; i <  blob1.length(); i++)
         {
           blob1[i] = i & 255;
@@ -70,7 +69,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
       for(CORBA::ULong i = 0; i <  blob1.length(); i++)
         {
-          if (blob1[i] != static_cast <CORBA::Octet> ('A' + i))
+          if (blob1[i] != static_cast<CORBA::Octet> ('A' + i))
             {
               ACE_ERROR ((LM_ERROR,
                          "Error invalid value detected on position <%d> in blob1\n",
@@ -80,7 +79,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
       for(CORBA::ULong i = 0; i <  blob2.length(); i++)
         {
-         if (blob2[i] != static_cast <CORBA::Octet> ('A' + i))
+         if (blob2[i] != static_cast<CORBA::Octet> ('A' + i))
            {
              ACE_ERROR ((LM_ERROR,
                         "Error invalid value detected on position <%d> in blob2\n",
@@ -94,7 +93,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

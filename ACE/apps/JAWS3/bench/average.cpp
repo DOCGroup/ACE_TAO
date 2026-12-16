@@ -1,5 +1,5 @@
 int
-ACE_TMAIN(int, ACE_TCHAR *[])
+ACE_TMAIN (int, ACE_TCHAR *[])
 {
   double sum = 0;
   double count = 0;

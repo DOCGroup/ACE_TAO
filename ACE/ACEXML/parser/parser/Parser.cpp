@@ -654,7 +654,7 @@ ACEXML_Parser::parse_external_id (ACEXML_Char *&publicId,
 }
 
 ACEXML_Char*
-ACEXML_Parser::normalize_systemid (ACEXML_Char const* systemId)
+ACEXML_Parser::normalize_systemid (ACEXML_Char const *systemId)
 {
   if (ACE_OS::strstr (systemId, ACE_TEXT("ftp://")) != 0 ||
       ACE_OS::strstr (systemId, ACE_TEXT ("http://")) != 0 ||
@@ -840,8 +840,8 @@ ACEXML_Parser::parse_element (int is_root)
 }
 
 int
-ACEXML_Parser::parse_content (ACEXML_Char const* startname,
-                              ACEXML_Char const*& ns_uri,
+ACEXML_Parser::parse_content (ACEXML_Char const *startname,
+                              ACEXML_Char const *&ns_uri,
                               ACEXML_Char const*& ns_lname, int ns_flag)
 {
   ACEXML_Char *cdata;
@@ -1997,11 +1997,12 @@ ACEXML_Parser::parse_entity_reference ()
     }
 
   //  [WFC: Parsed Entity]
-  if (this->unparsed_entities_.resolve_entity (replace)) {
-    this->fatal_error (ACE_TEXT ("EntityRef refers to unparsed entity"));
-  }
+  if (this->unparsed_entities_.resolve_entity (replace))
+    {
+      this->fatal_error (ACE_TEXT ("EntityRef refers to unparsed entity"));
+    }
   // Look in the internal general entities set first.
-  ACEXML_Char const* entity = this->internal_GE_.resolve_entity(replace);
+  ACEXML_Char const *entity = this->internal_GE_.resolve_entity(replace);
 
   // Look in the predefined entities.
   if (!entity)
@@ -2059,7 +2060,7 @@ ACEXML_Parser::parse_entity_reference ()
     }
 
   // [WFC: No Recursion]
-  ACEXML_Char* ref_name = replace;
+  ACEXML_Char *ref_name = replace;
   int present = this->GE_reference_.insert (ref_name);
   if (present == 1 || present == -1)
     {
@@ -2144,7 +2145,7 @@ ACEXML_Parser::parse_PE_reference ()
     }
 
   // [WFC: No Recursion]
-  ACEXML_Char* ref_name = replace;
+  ACEXML_Char *ref_name = replace;
   int present = this->PE_reference_.insert (ref_name);
   if (present == 1 || present == -1)
     {
@@ -2475,8 +2476,8 @@ ACEXML_Parser::parse_sddecl (ACEXML_Char*& str)
 }
 
 void
-ACEXML_Parser::prefix_mapping (ACEXML_Char const* prefix,
-                               ACEXML_Char const* uri,
+ACEXML_Parser::prefix_mapping (ACEXML_Char const *prefix,
+                               ACEXML_Char const *uri,
                                int start)
 {
   if (this->namespaces_)
@@ -2494,8 +2495,8 @@ ACEXML_Parser::prefix_mapping (ACEXML_Char const* prefix,
 
 int
 ACEXML_Parser::switch_input (ACEXML_CharStream* cstream,
-                             ACEXML_Char const* systemId,
-                             ACEXML_Char const* publicId)
+                             ACEXML_Char const *systemId,
+                             ACEXML_Char const *publicId)
 {
   ACEXML_InputSource* input = 0;
   ACE_NEW_RETURN (input, ACEXML_InputSource (cstream), -1);
@@ -2504,8 +2505,8 @@ ACEXML_Parser::switch_input (ACEXML_CharStream* cstream,
 
 int
 ACEXML_Parser::switch_input (ACEXML_InputSource* input,
-                             ACEXML_Char const* systemId,
-                             ACEXML_Char const* publicId)
+                             ACEXML_Char const *systemId,
+                             ACEXML_Char const *publicId)
 {
   ACEXML_LocatorImpl* locator = 0;
   if (!systemId)
@@ -2644,7 +2645,7 @@ ACEXML_Parser::setProperty (ACEXML_Char const *name, void *)
 }
 
 void
-ACEXML_Parser::error (ACEXML_Char const* msg)
+ACEXML_Parser::error (ACEXML_Char const *msg)
 {
   ACEXML_SAXParseException exception(msg);
   if (this->error_handler_)
@@ -2654,7 +2655,7 @@ ACEXML_Parser::error (ACEXML_Char const* msg)
 }
 
 void
-ACEXML_Parser::warning (ACEXML_Char const* msg)
+ACEXML_Parser::warning (ACEXML_Char const *msg)
 {
   ACEXML_SAXParseException exception(msg);
   if (this->error_handler_)
@@ -2662,7 +2663,7 @@ ACEXML_Parser::warning (ACEXML_Char const* msg)
 }
 
 void
-ACEXML_Parser::fatal_error (ACEXML_Char const* msg)
+ACEXML_Parser::fatal_error (ACEXML_Char const *msg)
 {
   ACEXML_SAXParseException exception(msg);
   if (this->error_handler_)

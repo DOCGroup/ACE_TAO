@@ -38,7 +38,7 @@ TestEventConsumer_i::ORB_task::svc ()
 }
 
 void
-TestEventConsumer_i::push (CORBA::Any const & data)
+TestEventConsumer_i::push (CORBA::Any const &data)
 {
   // Extract event data from the any.
   char const *eventData;

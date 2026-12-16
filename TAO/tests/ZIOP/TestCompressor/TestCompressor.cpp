@@ -6,15 +6,15 @@ namespace TAO
 {
 TestCompressor::TestCompressor (
   ::Compression::CompressorFactory_ptr compressor_factory,
-  ::Compression::CompressionLevel compression_level) :
-    BaseCompressor (compressor_factory, compression_level)
+  ::Compression::CompressionLevel compression_level)
+  : BaseCompressor (compressor_factory, compression_level)
 {
 }
 
 void
 TestCompressor::compress (
-    ::Compression::Buffer const &,
-    ::Compression::Buffer &)
+  ::Compression::Buffer const &,
+  ::Compression::Buffer &)
 {
   throw ::Compression::CompressionException (0, "");
 }

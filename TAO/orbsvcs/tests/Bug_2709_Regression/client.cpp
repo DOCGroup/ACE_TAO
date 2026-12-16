@@ -19,7 +19,7 @@ ACE_TString server_ior_file(ACE_TEXT("server.ior"));
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("s:o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("s:o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -47,7 +47,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int failed = 0;
 
@@ -107,7 +107,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       sorb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

@@ -19,7 +19,7 @@ void Timer_Dispatcher::wait_for_event ()
           ACE_Time_Value next_timeout =
             timer_queue_->gettimeofday ();
           next_timeout += *this_timeout;
-          if (this->timer_.wait (&next_timeout) == -1 )
+          if (this->timer_.wait (&next_timeout) == -1)
             this->timer_queue_->expire ();
         }
     }
@@ -62,7 +62,7 @@ Timer_Dispatcher::reset_interval (long timer_id,
 {
   ACE_TRACE ("Timer_Dispatcher::reset_interval");
 
-  return timer_queue_->reset_interval(timer_id, interval);
+  return timer_queue_->reset_interval (timer_id, interval);
 }
 ACE_SINGLETON_TEMPLATE_INSTANTIATE(ACE_Singleton, Timer_Dispatcher, ACE_Null_Mutex);
 

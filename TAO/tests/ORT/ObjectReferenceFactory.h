@@ -48,7 +48,7 @@ class ObjectReferenceFactory
   /// @{
   CORBA::Object_ptr make_object (
       char const *repository_id,
-      PortableInterceptor::ObjectId const & id) override;
+      PortableInterceptor::ObjectId const &id) override;
   /// @}
 
 protected:

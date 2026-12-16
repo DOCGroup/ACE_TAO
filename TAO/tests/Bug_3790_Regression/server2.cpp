@@ -12,7 +12,7 @@ ACE_TCHAR const *anotherIOR = ACE_TEXT ("file://test.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:a:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:a:"));
   int c {};
 
   while ((c = get_opts ()) != -1)
@@ -76,7 +76,7 @@ Task::Task (CORBA::ORB_ptr orb)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {

@@ -190,7 +190,7 @@ public:
   static ACE_OS_Object_Manager *instance ();
 
   /// For @c ACE_OS::atexit support.
-  int at_exit (ACE_EXIT_HOOK func, char const* name = nullptr);
+  int at_exit (ACE_EXIT_HOOK func, char const * name = nullptr);
 
 //private:
   /// Singleton instance pointer.

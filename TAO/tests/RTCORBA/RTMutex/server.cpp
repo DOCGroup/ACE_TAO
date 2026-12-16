@@ -21,7 +21,7 @@ static int test_try_lock_flag =
 static int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("t"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("t"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -77,7 +77,7 @@ test_mutex_simple (RTCORBA::RTORB_ptr rt_orb)
 
       rt_orb->destroy_mutex (my_mutex.in ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Unexpected exception caught in test_mutex_simple()");
@@ -168,7 +168,7 @@ test_named_mutex_simple (RTCORBA::RTORB_ptr rt_orb)
 
       rt_orb->destroy_mutex (moe_mutex1.in ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Unexpected exception caught in test_named_mutex_simple()");
@@ -195,11 +195,11 @@ test_named_mutex_exception (RTCORBA::RTORB_ptr rt_orb)
                          "Expected a MutexNotFound exception, but didn't get one.\n"),
                         -1);
     }
-  catch (RTCORBA::RTORB::MutexNotFound const& ex)
+  catch (RTCORBA::RTORB::MutexNotFound const &ex)
     {
       ACE_DEBUG ((LM_DEBUG, "Caught expected MutexNotFound exception.\n"));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Unexpected exception caught in test_named_mutex_exception()");
@@ -277,7 +277,7 @@ mutex_test_thread (void *args)
                       i));
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Unexpected exception caught in mutex_test_thread()");
@@ -321,7 +321,7 @@ test_mutex_threads (RTCORBA::RTORB_ptr rt_orb)
 
       CORBA::release (mutex);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Unexpected exception caught in test_mutex_threads()");
@@ -391,7 +391,7 @@ mutex_test_try_lock_thread (void *args)
             }
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Unexpected exception caught in mutex_test_try_lock_thread()");
@@ -442,7 +442,7 @@ test_mutex_try_lock (RTCORBA::RTORB_ptr rt_orb)
 
       CORBA::release (mutex);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Unexpected exception caught in test_mutex_try_lock()");
@@ -455,7 +455,7 @@ test_mutex_try_lock (RTCORBA::RTORB_ptr rt_orb)
 #endif /* ACE_HAS_THREADS */
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -512,7 +512,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "Mutex test finished\n\n"));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Unexpected exception caught in Mutex test server:");

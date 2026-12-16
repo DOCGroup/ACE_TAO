@@ -127,7 +127,7 @@ TAO_UIPMC_Connector::make_connection (TAO::Profile_Transport_Resolver *,
 
   u_short port = 0;
   ACE_UINT32 const ia_any = INADDR_ANY;
-  ACE_INET_Addr any_addr(port, ia_any);
+  ACE_INET_Addr any_addr (port, ia_any);
 
 #if defined (ACE_HAS_IPV6)
   if (remote_address.get_type () == AF_INET6)
@@ -137,7 +137,7 @@ TAO_UIPMC_Connector::make_connection (TAO::Profile_Transport_Resolver *,
   ACE_INET_Addr local_addr(any_addr);
   svc_handler->addr (remote_address);
 
-  int retval= 0;
+  int retval = 0;
   while (uipmc_endpoint != nullptr)
     {
       if (uipmc_endpoint->is_preferred_network ())
@@ -271,7 +271,7 @@ TAO_UIPMC_Connector::make_connection (TAO::Profile_Transport_Resolver *,
 }
 
 TAO_Profile *
-TAO_UIPMC_Connector::create_profile (TAO_InputCDR& cdr)
+TAO_UIPMC_Connector::create_profile (TAO_InputCDR &cdr)
 {
   TAO_Profile *pfile;
   ACE_NEW_RETURN (pfile,

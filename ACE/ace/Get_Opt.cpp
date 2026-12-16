@@ -568,7 +568,7 @@ ACE_Get_Opt::long_option (ACE_TCHAR const *name,
   return 0;
 }
 
-ACE_TCHAR const*
+ACE_TCHAR const *
 ACE_Get_Opt::long_option () const
 {
   ACE_TRACE ("ACE_Get_Opt::long_option ()");
@@ -577,7 +577,7 @@ ACE_Get_Opt::long_option () const
   return nullptr;
 }
 
-ACE_TCHAR const*
+ACE_TCHAR const *
 ACE_Get_Opt::last_option () const
 {
   return this->last_option_->c_str ();

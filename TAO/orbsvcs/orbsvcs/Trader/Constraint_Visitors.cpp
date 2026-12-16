@@ -584,7 +584,7 @@ sequence_does_contain (CORBA::Any* sequence,
       break;
     case CORBA::tk_string:
       {
-        char const* value = element;
+        char const *value = element;
         return_value = ::TAO_find (*sequence, value);
       }
       break;
@@ -745,9 +745,9 @@ operator () (TAO_DynSequence_i& dyn_any,
 }
 
 int
-TAO_Element_Equal<char const*>::
+TAO_Element_Equal<char const *>::
 operator () (TAO_DynSequence_i& dyn_any,
-             char const* element) const
+             char const *element) const
 {
   int return_value = 0;
   try

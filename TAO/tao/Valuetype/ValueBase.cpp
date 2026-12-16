@@ -186,9 +186,9 @@ CORBA::ValueBase::_tao_unmarshal (TAO_InputCDR &strm,
     }
 
   if (is_null_object || is_indirected)
-  {
-    return true;
-  }
+    {
+      return true;
+    }
 
   // If we have now obtained the ValueType
   // continue by unmarshalling the values into it.
@@ -393,7 +393,7 @@ CORBA::ValueBase::_tao_unmarshal_find_factory (
   for (size_t i = 0u; i < num_ids; ++i)
     {
       factory = orb_core->orb ()->lookup_value_factory (ids[i].c_str ());
-  if (factory.in() != nullptr)
+      if (factory.in () != nullptr)
         {
           id = ids[i].c_str ();
           requires_truncation = (i != 0u);
@@ -630,9 +630,9 @@ CORBA::ValueBase::_tao_unmarshal_repo_id_indirection (TAO_InputCDR &strm,
 {
   CORBA::Long offset {};
   if (!strm.read_long (offset) ||  offset >= 0)
-  {
-    return false;
-  }
+    {
+      return false;
+    }
 
   void* pos = strm.rd_ptr () + offset - sizeof (CORBA::Long);
   if (strm.get_repo_id_map()->get()->find (pos, id) != 0)
@@ -661,9 +661,9 @@ CORBA::ValueBase::_tao_unmarshal_codebase_url_indirection (TAO_InputCDR &strm,
 {
   CORBA::Long offset {};
   if (!strm.read_long (offset) ||  offset >= 0)
-  {
-    return false;
-  }
+    {
+      return false;
+    }
 
   void* pos = strm.rd_ptr () + offset - sizeof (CORBA::Long);
 
@@ -708,9 +708,9 @@ CORBA::ValueBase::_tao_write_special_value (TAO_OutputCDR &strm,
 {
   // If the 'value' is null then write the null value to the stream.
   if (value == nullptr)
-  {
-    return strm.write_long (TAO_OBV_GIOP_Flags::Null_tag);
-  }
+    {
+      return strm.write_long (TAO_OBV_GIOP_Flags::Null_tag);
+    }
   else
   {
 #ifdef TAO_HAS_VALUETYPE_OUT_INDIRECTION
@@ -1255,7 +1255,7 @@ CORBA::ValueBase::_tao_read_repository_id (TAO_InputCDR& strm,
   // It's possible the id is read again from an indirection stream,
   // so make sure the id is the same.
   ACE_CString mapped_id;
-  if (strm.get_repo_id_map ()->get()->find (pos, mapped_id) == 0)
+  if (strm.get_repo_id_map ()->get ()->find (pos, mapped_id) == 0)
   {
     if (TAO_debug_level)
     {
@@ -1286,11 +1286,11 @@ CORBA::ValueBase::_tao_read_repository_id (TAO_InputCDR& strm,
     throw CORBA::INTERNAL ();
   }
   else if (TAO_debug_level)
-  {
-    TAOLIB_DEBUG ((LM_DEBUG,
-      ACE_TEXT ("TAO (%P|%t) - %N:%l ValueBase::_tao_read_repository_id, bound %@=%C\n"),
-      pos, id.c_str ()));
-  }
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+        ACE_TEXT ("TAO (%P|%t) - %N:%l ValueBase::_tao_read_repository_id, bound %@=%C\n"),
+        pos, id.c_str ()));
+    }
 
   // Since the ID is always read from the indirection cdr we have to skip
   // the main CDR forward if we were in fact reading from the current
@@ -1345,7 +1345,7 @@ CORBA::ValueBase::_tao_read_codebase_url (TAO_InputCDR& strm,
   // It's possible the codebase url is read again from an indirection stream,
   // so make sure the codebase url is the same.
   ACE_CString mapped_url;
-  if (strm.get_codebase_url_map ()->get()->find (pos, mapped_url) == 0)
+  if (strm.get_codebase_url_map ()->get ()->find (pos, mapped_url) == 0)
   {
     if (TAO_debug_level)
     {
@@ -1364,7 +1364,7 @@ CORBA::ValueBase::_tao_read_codebase_url (TAO_InputCDR& strm,
         throw CORBA::INTERNAL ();
       }
   }
-  else if (strm.get_codebase_url_map ()->get()->bind (pos, codebase_url) != 0)
+  else if (strm.get_codebase_url_map ()->get ()->bind (pos, codebase_url) != 0)
   {
     if (TAO_debug_level > 0)
       {

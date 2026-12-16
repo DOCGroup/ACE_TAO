@@ -20,7 +20,7 @@ Server_Task::svc ()
  try
    {
      CORBA::Object_var poa_object =
-       this->sorb_->resolve_initial_references("RootPOA");
+       this->sorb_->resolve_initial_references ("RootPOA");
 
      PortableServer::POA_var root_poa =
        PortableServer::POA::_narrow (poa_object.in ());
@@ -40,7 +40,7 @@ Server_Task::svc ()
      PortableServer::ServantBase_var server_impl = vi;
 
      PortableServer::ObjectId_var id =
-       root_poa->activate_object (server_impl.in());
+       root_poa->activate_object (server_impl.in ());
 
      CORBA::Object_var test_obj =
        root_poa->id_to_reference (id.in ());
@@ -76,12 +76,12 @@ Server_Task::svc ()
      root_poa->destroy (true, true);
 
      this->sorb_->destroy ();
-   }
- catch (CORBA::Exception const& ex)
-   {
+    }
+  catch (CORBA::Exception const &ex)
+    {
      ex._tao_print_exception ("Exception caught in server task:");
      return 1;
-   }
+    }
 
- return 0;
+  return 0;
 }

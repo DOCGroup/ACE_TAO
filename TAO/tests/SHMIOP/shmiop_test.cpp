@@ -55,7 +55,8 @@ struct ORBTask : ACE_Task_Base
   CORBA::ORB_var orb_;
 };
 
-int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {

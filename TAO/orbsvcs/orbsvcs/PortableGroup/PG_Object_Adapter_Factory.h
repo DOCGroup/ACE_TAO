@@ -27,7 +27,7 @@ public:
   TAO_PG_Object_Adapter_Factory ();
 
   /// Create adapter.
-  TAO_Adapter *create (TAO_ORB_Core *orb_core) override;
+  TAO_Adapter * create (TAO_ORB_Core * orb_core) override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

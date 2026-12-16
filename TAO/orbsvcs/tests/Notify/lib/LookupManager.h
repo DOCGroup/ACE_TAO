@@ -48,7 +48,7 @@ public:
   void _register (TAO_Notify_Tests_Priority_Mapping *priority_mapping);
 
   /// Register Objects with Naming Service
-  void _register(CORBA::Object_ptr obj, char const* obj_name);
+  void _register(CORBA::Object_ptr obj, char const *obj_name);
   /// @}
 
   /// @name Object resolution
@@ -88,7 +88,7 @@ protected:
   TAO_Notify_Tests_Activation_Manager* activation_manager_;
 
   /// Resolve to CORBA::Object
-  CORBA::Object_ptr resolve_object (char const* obj_name);
+  CORBA::Object_ptr resolve_object (char const *obj_name);
 
   /// The ORB that we use.
   CORBA::ORB_var orb_;

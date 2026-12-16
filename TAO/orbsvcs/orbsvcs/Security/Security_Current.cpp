@@ -21,7 +21,7 @@ TAO_Security_Current::~TAO_Security_Current ()
 
 Security::AttributeList *
 TAO_Security_Current::get_attributes (
-    Security::AttributeTypeList const &attributes)
+    Security::AttributeTypeList const & attributes)
 {
   TAO::Security::Current_Impl *impl = this->implementation ();
 
@@ -67,7 +67,7 @@ TAO_Security_Current::init ()
       // occupying.
       (void) this->orb_id_.out ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       if (TAO_debug_level >= 1)
         ex._tao_print_exception ("Could not initialize SecurityCurrent:");

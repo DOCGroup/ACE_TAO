@@ -22,7 +22,7 @@ Process_Factory::create_new_process ()
                     Startup_Callback,
                     CORBA::NO_MEMORY ());
 
-  PortableServer::ServantBase_var owner_transfer(startup_callback_impl);
+  PortableServer::ServantBase_var owner_transfer (startup_callback_impl);
 
   CORBA::Object_var poa_object =
     this->orb_->resolve_initial_references("RootPOA");
@@ -41,7 +41,7 @@ Process_Factory::create_new_process ()
   CORBA::String_var ior =
     this->orb_->object_to_string (startup_callback.in ());
 
-  ACE_TCHAR const* argv[3] = {
+  ACE_TCHAR const *argv[3] = {
     ACE_TEXT("child"),
     ACE_TEXT_CHAR_TO_TCHAR(ior.in ()),
     0};
@@ -84,7 +84,7 @@ Process_Factory::create_new_process ()
         poa->servant_to_id (startup_callback_impl);
       poa->deactivate_object (id.in ());
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
     }
 

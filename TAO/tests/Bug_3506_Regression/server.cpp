@@ -9,7 +9,7 @@ ACE_TCHAR const *ior_output_file = ACE_TEXT("test.ior");
 int
 parse_args (int argc, ACE_TCHAR * argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -21,7 +21,7 @@ parse_args (int argc, ACE_TCHAR * argv[])
 
         case '?':
         default:
-          ACE_ERROR_RETURN((LM_ERROR,
+          ACE_ERROR_RETURN ((LM_ERROR,
                             "usage:  %s "
                             "-o <iorfile>"
                             "\n",
@@ -52,25 +52,26 @@ public:
     IF_EXE_M_R::CORBA_FOOIInPlan const *anUnion_p = new IF_EXE_M_R::CORBA_FOOIInPlan;
     if (ts.whatEver >>= anUnion_p)
       {
-        ACE_DEBUG((LM_DEBUG, "Any successfully marshalled\nAny is %@\nID: %C\nNAME: %C\nKIND: %d\n", &ts.whatEver,
-                               ts.whatEver._tao_get_typecode()->id(),
-                               ts.whatEver._tao_get_typecode()->name(),
-                               ts.whatEver._tao_get_typecode()->kind()));
+        ACE_DEBUG ((LM_DEBUG, "Any successfully marshalled\nAny is %@\nID: %C\nNAME: %C\nKIND: %d\n",
+                    &ts.whatEver,
+                    ts.whatEver._tao_get_typecode()->id(),
+                    ts.whatEver._tao_get_typecode()->name(),
+                    ts.whatEver._tao_get_typecode()->kind()));
       }
     else
       {
-        ACE_ERROR((LM_ERROR, "ERROR Any not successfully marshalled\nAny is %@\n", &ts.whatEver));
+        ACE_ERROR ((LM_ERROR, "ERROR Any not successfully marshalled\nAny is %@\n", &ts.whatEver));
         if (ts.whatEver._tao_get_typecode ()->kind () != CORBA::tk_null)
           {
-            ACE_ERROR((LM_ERROR, "ID: %C\nNAME: %C\nKIND: %d\n",
-                                       ts.whatEver._tao_get_typecode()->id(),
-                                       ts.whatEver._tao_get_typecode()->name(),
-                                       ts.whatEver._tao_get_typecode()->kind()));
+            ACE_ERROR ((LM_ERROR, "ID: %C\nNAME: %C\nKIND: %d\n",
+                        ts.whatEver._tao_get_typecode()->id(),
+                        ts.whatEver._tao_get_typecode()->name(),
+                        ts.whatEver._tao_get_typecode()->kind()));
           }
         else
           {
-            ACE_ERROR((LM_ERROR, "Typecode is NULL\nKIND: %d\n",
-                                       ts.whatEver._tao_get_typecode()->kind()));
+            ACE_ERROR ((LM_ERROR, "Typecode is NULL\nKIND: %d\n",
+                        ts.whatEver._tao_get_typecode()->kind()));
           }
       }
   }
@@ -114,7 +115,7 @@ Main_C::Create (int argc, ACE_TCHAR * argv[])
       // Output the IOR to the <ior_output_file>
       FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
       if (output_file == nullptr)
-        ACE_ERROR_RETURN((LM_ERROR,
+        ACE_ERROR_RETURN ((LM_ERROR,
                           "Cannot open output file for writing IOR: %s\n",
                           ior_output_file),
                           1);

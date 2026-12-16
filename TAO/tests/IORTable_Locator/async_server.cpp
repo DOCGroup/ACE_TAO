@@ -21,14 +21,14 @@ public:
   AsyncLocatorTask (CORBA::ORB_ptr orb);
 
   void async_locate (IORTable::Locate_ResponseHandler rh, char const *) override;
-  char * locate (char const *) override;
+  char *locate (char const *) override;
 
 private:
   CORBA::ORB_var orb_;
 };
 
 void
-AsyncLocatorTask::async_locate (IORTable::Locate_ResponseHandler rh, char const * id)
+AsyncLocatorTask::async_locate (IORTable::Locate_ResponseHandler rh, char const *id)
 {
   CORBA::Object_var fwdObj = orb_->string_to_object(testIOR.in ());
   CORBA::String_var fwdString = orb_->object_to_string(fwdObj.in ());
@@ -41,7 +41,7 @@ AsyncLocatorTask::async_locate (IORTable::Locate_ResponseHandler rh, char const 
 }
 
 char *
-AsyncLocatorTask::locate (char const * id)
+AsyncLocatorTask::locate (char const *id)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("In async locator::locate, id = %C, throwing\n"),
@@ -63,14 +63,14 @@ class SyncLocatorTask
 public:
   SyncLocatorTask (CORBA::ORB_ptr orb);
 
-  char * locate (char const *) override;
+  char *locate (char const *) override;
 
 private:
   CORBA::ORB_var orb_;
 };
 
 char *
-SyncLocatorTask::locate (char const * id)
+SyncLocatorTask::locate (char const *id)
 {
   CORBA::Object_var fwdObj = orb_->string_to_object(testIOR.in ());
   CORBA::String_var fwdString = orb_->object_to_string(fwdObj.in ());
@@ -112,7 +112,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -179,7 +179,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       IORTable::Table_var local_ior_table =
         IORTable::Table::_narrow (iorTableObj.in ());
 
-      local_ior_table->set_locator (iorloc.in());
+      local_ior_table->set_locator (iorloc.in ());
 
       orb->run ();
 
@@ -190,7 +190,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Server - Exception caught:"));
       return 1;

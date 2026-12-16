@@ -12,15 +12,15 @@
 
 #include <iostream>
 Asynch_Middle_i::Asynch_Middle_i (PortableServer::POA_ptr poa,
-                    Inner_ptr inner)
-  : poa_ (PortableServer::POA::_duplicate(poa)),
-    inner_ (Inner::_duplicate(inner))
+                                  Inner_ptr inner)
+  : poa_ (PortableServer::POA::_duplicate (poa)),
+    inner_ (Inner::_duplicate (inner))
 {
 }
 
 void
 Asynch_Middle_i::get_the_answer (AMH_MiddleResponseHandler_ptr _tao_rh,
-                                 char const * question)
+                                 char const *question)
 {
   // The callback handler servant instance holds on to a reference to the
   // AMH response handler. That way, it can forward the reply back to the
@@ -43,12 +43,12 @@ Asynch_Middle_i::get_the_answer (AMH_MiddleResponseHandler_ptr _tao_rh,
 
 
 Middle_i::Middle_i (Inner_ptr inner)
-  : inner_ (Inner::_duplicate(inner))
+  : inner_ (Inner::_duplicate (inner))
 {
 }
 
 char *
-Middle_i::get_the_answer ( char const * question )
+Middle_i::get_the_answer (char const *question)
 {
   return inner_->answer (question);
 }

@@ -249,7 +249,7 @@ TAO_ZIOP_Stub::effective_compression_id_list_policy ()
               // compressor (the one we are going to employ) use slot 0 in the
               // list we are returning. Since we can't modify the original list
               // we have to make a copy and modify that.
-              policy= clientCompressors->copy ();
+              policy = clientCompressors->copy ();
               ZIOP::CompressorIdLevelListPolicy_var returningCompressors (
                 ZIOP::CompressorIdLevelListPolicy::_narrow (policy.in ()));
               if (CORBA::is_nil (returningCompressors.in ()))

@@ -70,7 +70,7 @@ Session::svc ()
       }
       this->terminate (1);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_ERROR ((LM_ERROR,
                           "(%P|%t) ERROR: Session::svc, "
@@ -115,7 +115,7 @@ Session::start (Test::Session_List const &other_sessions)
                 this->active_thread_count_++;
               }
           }
-        catch (CORBA::Exception const& ex)
+        catch (CORBA::Exception const &ex)
           {
             ex._tao_print_exception ("Session::start, ignored");
           }
@@ -220,7 +220,7 @@ Session::validate_connections ()
           (void) this->other_sessions_[j]->_is_a ("Not_An_IDL_Type");
 #endif /* TAO_HAS_MESSAGING == 1 */
         }
-      catch (CORBA::Exception const&)
+      catch (CORBA::Exception const &)
         {
         }
     }
@@ -234,7 +234,7 @@ Session::terminate (CORBA::Boolean success)
     {
       this->control_->session_finished (success);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Session::terminate, ignored");
     }

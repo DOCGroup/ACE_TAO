@@ -209,7 +209,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       events.ORB_run();
     }
-  catch (CORBA::Exception const& se)
+  catch (CORBA::Exception const &se)
     {
       se._tao_print_exception ("Error: ");
       return 1;
@@ -221,7 +221,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     {
       status = events.check_results ();
     }
-  catch (CORBA::Exception const& se)
+  catch (CORBA::Exception const &se)
     {
       se._tao_print_exception ("Error: ");
       status = 1;

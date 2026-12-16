@@ -37,11 +37,11 @@ public:
    * a new RT_Info.  Here, we just return its handle, or an error value if
    * it's not present.
    */
-  RtecScheduler::handle_t create (char const * entry_point) override;
+  RtecScheduler::handle_t create (char const *entry_point) override;
 
   /// Lookup a handle for an RT_Info, and return its handle, or an error
   /// value if it's not present.
-  RtecScheduler::handle_t lookup (char const * entry_point) override;
+  RtecScheduler::handle_t lookup (char const *entry_point) override;
 
   /// Return a pointer to the RT_Info corresponding to the passed handle.
   RtecScheduler::RT_Info* get (RtecScheduler::handle_t handle) override;
@@ -85,16 +85,16 @@ public:
   /// Returns the priority and subpriority values assigned to an RT_Info,
   /// based on its handle.
   void priority (RtecScheduler::handle_t handle,
-                 RtecScheduler::OS_Priority& o_priority,
-                 RtecScheduler::Preemption_Subpriority_t& p_subpriority,
-                 RtecScheduler::Preemption_Priority_t& p_priority) override;
+                         RtecScheduler::OS_Priority& o_priority,
+                         RtecScheduler::Preemption_Subpriority_t& p_subpriority,
+                         RtecScheduler::Preemption_Priority_t& p_priority) override;
 
   /// Returns the priority and subpriority values assigned to an RT_Info,
   /// based on its entry point name.
-  void entry_point_priority (char const * entry_point,
-                             RtecScheduler::OS_Priority& o_priority,
-                             RtecScheduler::Preemption_Subpriority_t& p_subpriority,
-                             RtecScheduler::Preemption_Priority_t& p_priority) override;
+  void entry_point_priority (char const *entry_point,
+                                     RtecScheduler::OS_Priority& o_priority,
+                                     RtecScheduler::Preemption_Subpriority_t& p_subpriority,
+                                     RtecScheduler::Preemption_Priority_t& p_priority) override;
 
   /// In the config run scheduler, this method registers a dependency between
   /// two RT_Infos.  In the run time scheduler, this is a no-op.
@@ -124,10 +124,12 @@ public:
                                  RtecScheduler::RT_Info_Enabled_Type_t enabled) override;
 
   /// This method sets the enable state of a sequence of dependencies.
-  void set_dependency_enable_state_seq (RtecScheduler::Dependency_Set const & dependencies) override;
+  void set_dependency_enable_state_seq (
+      RtecScheduler::Dependency_Set const & dependencies) override;
 
   /// This method enables or disables a sequence of RT_Infos.
-  void set_rt_info_enable_state_seq (RtecScheduler::RT_Info_Enable_State_Pair_Set const & pair_set) override;
+  void set_rt_info_enable_state_seq (
+      RtecScheduler::RT_Info_Enable_State_Pair_Set const & pair_set) override;
 
   /**
    * In the config run scheduler, this method causes scheduling information

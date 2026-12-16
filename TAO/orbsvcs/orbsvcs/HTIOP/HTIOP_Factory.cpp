@@ -13,7 +13,7 @@ static const char the_prefix[] = "htiop";
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO::HTIOP::Protocol_Factory::Protocol_Factory ()
-  :  TAO_Protocol_Factory (OCI_TAG_HTIOP_PROFILE),
+  : TAO_Protocol_Factory (OCI_TAG_HTIOP_PROFILE),
      ht_env_ (nullptr),
      inside_ (-1)
 {

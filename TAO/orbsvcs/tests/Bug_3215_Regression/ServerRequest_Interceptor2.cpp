@@ -37,15 +37,13 @@ TAO249_ServerRequest_Interceptor2::destroy ()
 
 void
 TAO249_ServerRequest_Interceptor2::receive_request_service_contexts (
-  PortableInterceptor::ServerRequestInfo_ptr
-  )
+  PortableInterceptor::ServerRequestInfo_ptr)
 {
 }
 
 void
 TAO249_ServerRequest_Interceptor2::receive_request (
-  PortableInterceptor::ServerRequestInfo_ptr ri
-  )
+  PortableInterceptor::ServerRequestInfo_ptr ri)
 {
   CORBA::String_var op = ri->operation ();
 
@@ -69,13 +67,11 @@ TAO249_ServerRequest_Interceptor2::receive_request (
   CORBA::Boolean byte_order;
 
   if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
-    {
-      throw CORBA::BAD_PARAM (CORBA::OMGVMCID | 28,
-                           CORBA::COMPLETED_NO);
-    }
+  {
+    throw CORBA::BAD_PARAM (CORBA::OMGVMCID | 28, CORBA::COMPLETED_NO);
+  }
 
-
-  cdr.reset_byte_order (static_cast <int>(byte_order));
+  cdr.reset_byte_order (static_cast<int> (byte_order));
 
   FT::FTRequestServiceContext ftrsc;
 
@@ -152,21 +148,18 @@ TAO249_ServerRequest_Interceptor2::get_now () const
 
 void
 TAO249_ServerRequest_Interceptor2::send_reply (
-  PortableInterceptor::ServerRequestInfo_ptr
-  )
+  PortableInterceptor::ServerRequestInfo_ptr)
 {
 }
 
 void
 TAO249_ServerRequest_Interceptor2::send_exception (
-  PortableInterceptor::ServerRequestInfo_ptr
-  )
+  PortableInterceptor::ServerRequestInfo_ptr)
 {
 }
 
 void
 TAO249_ServerRequest_Interceptor2::send_other (
-  PortableInterceptor::ServerRequestInfo_ptr
-  )
+  PortableInterceptor::ServerRequestInfo_ptr)
 {
 }

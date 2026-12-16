@@ -3,7 +3,7 @@
 #include "orbsvcs/Log_Macros.h"
 
 TAO_EC_Kokyu_Filter::
-    TAO_EC_Kokyu_Filter (char const* name,
+    TAO_EC_Kokyu_Filter (char const *name,
                          RtecScheduler::handle_t rt_info,
                          RtecScheduler::Scheduler_ptr scheduler,
                          TAO_EC_Filter* body,
@@ -129,7 +129,7 @@ TAO_EC_Kokyu_Filter::max_event_size () const
 }
 
 int
-TAO_EC_Kokyu_Filter::can_match (RtecEventComm::EventHeader const& header) const
+TAO_EC_Kokyu_Filter::can_match (RtecEventComm::EventHeader const &header) const
 {
   return this->body_->can_match (header);
 }
@@ -161,7 +161,7 @@ supplier2<-----|
 */
 
 int
-TAO_EC_Kokyu_Filter::add_dependencies (RtecEventComm::EventHeader const& header,
+TAO_EC_Kokyu_Filter::add_dependencies (RtecEventComm::EventHeader const &header,
                                        TAO_EC_QOS_Info const &qos_info)
 {
 #ifdef EC_KOKYU_LOGGING

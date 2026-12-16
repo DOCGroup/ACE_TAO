@@ -37,26 +37,26 @@ public ::CORBA::LocalObject
     create_segment_scheduling_parameter (RTCORBA::Priority segment_priority) override;
 
   void begin_new_scheduling_segment (RTScheduling::Current::IdType const & guid,
-                                     char const * name,
-                                     CORBA::Policy_ptr sched_param,
-                                     CORBA::Policy_ptr implicit_sched_param) override;
+                                             char const *name,
+                                             CORBA::Policy_ptr sched_param,
+                                             CORBA::Policy_ptr implicit_sched_param) override;
 
   void begin_nested_scheduling_segment (RTScheduling::Current::IdType const & guid,
-                                        char const * name,
-                                        CORBA::Policy_ptr sched_param,
-                                        CORBA::Policy_ptr implicit_sched_param) override;
+                                                char const *name,
+                                                CORBA::Policy_ptr sched_param,
+                                                CORBA::Policy_ptr implicit_sched_param) override;
 
   void update_scheduling_segment (RTScheduling::Current::IdType const & guid,
-                                  char const * name,
-                                  CORBA::Policy_ptr sched_param,
-                                  CORBA::Policy_ptr implicit_sched_param) override;
+                                          char const *name,
+                                          CORBA::Policy_ptr sched_param,
+                                          CORBA::Policy_ptr implicit_sched_param) override;
 
   void end_scheduling_segment (RTScheduling::Current::IdType const & guid,
-                               char const * name) override;
+                                       char const *name) override;
 
   void end_nested_scheduling_segment (RTScheduling::Current::IdType const & guid,
-                                      char const * name,
-                                      CORBA::Policy_ptr outer_sched_param) override;
+                                              char const *name,
+                                              CORBA::Policy_ptr outer_sched_param) override;
 
   void send_request (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
@@ -91,12 +91,12 @@ public ::CORBA::LocalObject
   char * scheduling_discipline_name () override;
 
   RTScheduling::ResourceManager_ptr
-    create_resource_manager (char const * name,
+    create_resource_manager (char const *name,
                              CORBA::Policy_ptr scheduling_parameter) override;
 
   void set_scheduling_parameter (PortableServer::Servant & resource,
-                                 char const * name,
-                                 CORBA::Policy_ptr scheduling_parameter) override;
+                                         char const *name,
+                                         CORBA::Policy_ptr scheduling_parameter) override;
 
  private:
   RTScheduling::Current_var current_;

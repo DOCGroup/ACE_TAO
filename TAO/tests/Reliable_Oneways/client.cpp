@@ -22,7 +22,7 @@ int failed_calls = 0;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:i:ntsr"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:i:ntsr"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -73,7 +73,7 @@ void run_test_sync_none (Test::Oneway_Receiver_ptr oneway_receiver);
 
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -87,7 +87,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->string_to_object(ior);
 
       Test::Oneway_Receiver_var oneway_receiver =
-        Test::Oneway_Receiver::_narrow(tmp.in ());
+        Test::Oneway_Receiver::_narrow (tmp.in ());
 
       if (CORBA::is_nil (oneway_receiver.in ()))
         {
@@ -140,7 +140,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;
@@ -169,8 +169,8 @@ set_sync_scope_policy (Messaging::SyncScope sync_scope)
     }
   CORBA::Any scope_as_any;
   scope_as_any <<= sync_scope;
-
-  CORBA::PolicyList policies(1); policies.length (1);
+  CORBA::PolicyList policies (1);
+  policies.length (1);
   policies[0] =
     orb->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE,
                         scope_as_any);
@@ -200,7 +200,7 @@ run_one_iteration (int i,
           shutdown_helper->shutdown ();
         }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
     }
 
@@ -231,21 +231,21 @@ run_test_sync_with_target (Test::Oneway_Receiver_ptr oneway_receiver)
         {
           run_one_iteration (i, oneway_receiver, shutdown_helper.in ());
         }
-      catch (CORBA::NO_PERMISSION const& ex)
+      catch (CORBA::NO_PERMISSION const &ex)
         {
           if (server_status == ALIVE)
             successful_calls++;
           else
             call_failed (ex);
         }
-      catch (CORBA::OBJECT_NOT_EXIST const& ex)
+      catch (CORBA::OBJECT_NOT_EXIST const &ex)
         {
           if (server_status == DESTROYED)
             successful_calls++;
           else
             call_failed (ex);
         }
-      catch (CORBA::COMM_FAILURE const& ex)
+      catch (CORBA::COMM_FAILURE const &ex)
         {
           if (server_status == SHUTDOWN && had_comm_failure == 0)
             successful_calls++;
@@ -253,14 +253,14 @@ run_test_sync_with_target (Test::Oneway_Receiver_ptr oneway_receiver)
             call_failed (ex);
           had_comm_failure = 1;
         }
-      catch (CORBA::TRANSIENT const& ex)
+      catch (CORBA::TRANSIENT const &ex)
         {
           if (server_status == SHUTDOWN)
             successful_calls++;
           else
             call_failed (ex);
         }
-      catch (CORBA::SystemException const& ex)
+      catch (CORBA::SystemException const &ex)
         {
           call_failed (ex);
         }
@@ -288,18 +288,18 @@ run_test_sync_with_server (Test::Oneway_Receiver_ptr oneway_receiver)
           else
             successful_calls++;
         }
-      catch (CORBA::NO_PERMISSION const& ex)
+      catch (CORBA::NO_PERMISSION const &ex)
         {
           call_failed (ex);
         }
-      catch (CORBA::OBJECT_NOT_EXIST const& ex)
+      catch (CORBA::OBJECT_NOT_EXIST const &ex)
         {
           if (server_status == DESTROYED)
             successful_calls++;
           else
             call_failed (ex);
         }
-      catch (CORBA::COMM_FAILURE const& ex)
+      catch (CORBA::COMM_FAILURE const &ex)
         {
           if (server_status == SHUTDOWN && had_comm_failure == 0)
             successful_calls++;
@@ -307,14 +307,14 @@ run_test_sync_with_server (Test::Oneway_Receiver_ptr oneway_receiver)
             call_failed (ex);
           had_comm_failure = 1;
         }
-      catch (CORBA::TRANSIENT const& ex)
+      catch (CORBA::TRANSIENT const &ex)
         {
           if (server_status == SHUTDOWN)
             successful_calls++;
           else
             call_failed (ex);
         }
-      catch (CORBA::SystemException const& ex)
+      catch (CORBA::SystemException const &ex)
         {
           call_failed (ex);
         }
@@ -365,19 +365,19 @@ run_test_unreliable (Test::Oneway_Receiver_ptr oneway_receiver)
           else
             successful_calls++;
         }
-      catch (CORBA::NO_PERMISSION const& ex)
+      catch (CORBA::NO_PERMISSION const &ex)
         {
           call_failed (ex);
         }
-      catch (CORBA::OBJECT_NOT_EXIST const& ex)
+      catch (CORBA::OBJECT_NOT_EXIST const &ex)
         {
           call_failed (ex);
         }
-      catch (CORBA::COMM_FAILURE const& ex)
+      catch (CORBA::COMM_FAILURE const &ex)
         {
           call_failed (ex);
         }
-      catch (CORBA::TRANSIENT const& ex)
+      catch (CORBA::TRANSIENT const &ex)
         {
           if (server_status == SHUTDOWN)
             successful_calls++;
@@ -385,11 +385,10 @@ run_test_unreliable (Test::Oneway_Receiver_ptr oneway_receiver)
             call_failed (ex);
           had_transient = 1;
         }
-      catch (CORBA::SystemException const& ex)
+      catch (CORBA::SystemException const &ex)
         {
           call_failed (ex);
         }
     }
-  ACE_DEBUG ((LM_DEBUG, "Undetected TRANSIENT count = %d\n",
-              undetected));
+  ACE_DEBUG ((LM_DEBUG, "Undetected TRANSIENT count = %d\n", undetected));
 }

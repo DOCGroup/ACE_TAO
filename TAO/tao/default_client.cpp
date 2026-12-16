@@ -515,8 +515,8 @@ TAO_Default_Client_Strategy_Factory::allow_callback ()
 
 void
 TAO_Default_Client_Strategy_Factory::report_option_value_error (
-                                 ACE_TCHAR const* option_name,
-                                 ACE_TCHAR const* option_value)
+                                 ACE_TCHAR const *option_name,
+                                 ACE_TCHAR const *option_value)
 {
   TAOLIB_DEBUG((LM_DEBUG,
              ACE_TEXT ("Client_Strategy_Factory - unknown argument")

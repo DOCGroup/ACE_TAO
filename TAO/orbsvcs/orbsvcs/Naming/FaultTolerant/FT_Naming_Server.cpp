@@ -119,13 +119,14 @@ TAO_FT_Naming_Server::update_info (FT_Naming::UpdateInfoSeq &infos)
   CORBA::ULong count = infos.length();
   FT_Naming::UpdateInfo* guts = infos.get_buffer(true);
   FT_Naming::UpdateInfoSeq_var block = 0;
-  ACE_NEW(block, FT_Naming::UpdateInfoSeq (count,count,guts,true));
+  ACE_NEW (block, FT_Naming::UpdateInfoSeq (count,count,guts,true));
   {
     ACE_GUARD(TAO_SYNCH_MUTEX, guard, this->info_lock_);
     this->u_infos_.enqueue_tail (block._retn());
   }
 
-  this->orb_->orb_core ()->reactor ()->notify (std::addressof (this->info_notifier_));
+  this->orb_->orb_core ()->reactor ()->notify (
+    std::addressof (this->info_notifier_));
 }
 
 void
@@ -157,13 +158,14 @@ TAO_FT_Naming_Server::update_iors_i ()
 }
 
 void
-TAO_FT_Naming_Server::update_iors (FT_Naming::ReplicaInfo const & iors )
+TAO_FT_Naming_Server::update_iors (FT_Naming::ReplicaInfo const &iors)
 {
   {
     ACE_GUARD(TAO_SYNCH_MUTEX, guard, this->ior_lock_);
     this->u_iors_.enqueue_tail(iors);
   }
-  this->orb_->orb_core ()->reactor ()->notify (std::addressof (this->ior_notifier_));
+  this->orb_->orb_core ()->reactor ()->notify (
+    std::addressof (this->ior_notifier_));
 }
 
 int
@@ -231,7 +233,7 @@ TAO_FT_Naming_Server::init_with_orb (int argc,
       init_replication_pairing ();
       this->naming_manager_.set_replicator (this->replicator_);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     { // No exceptions are expected.
       ex._tao_print_exception
         (ACE_TEXT ("TAO_FT_Naming_Server::init_with_orb"));
@@ -301,7 +303,8 @@ TAO_FT_Naming_Server::init_naming_manager_with_orb (int, ACE_TCHAR *[], CORBA::O
       PortableServer::ObjectId_var id =
         PortableServer::string_to_ObjectId ("NamingManager");
 
-      this->naming_manager_poa_->activate_object_with_id (id.in (), std::addressof (this->naming_manager_));
+      this->naming_manager_poa_->activate_object_with_id (
+        id.in (), std::addressof (this->naming_manager_));
       this->assign (size_t(GROUP), true, this->naming_manager_poa_->id_to_reference (id.in ()));
 
       if (write (size_t(GROUP)) != 0)
@@ -311,7 +314,7 @@ TAO_FT_Naming_Server::init_naming_manager_with_orb (int, ACE_TCHAR *[], CORBA::O
       this->naming_manager_.initialize (this->orb_.in (),
                                         this->naming_manager_poa_.in ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
                                ACE_TEXT ("TAO_FT_Naming_Server::init_naming_manager_with_orb"));
@@ -348,7 +351,7 @@ TAO_FT_Naming_Server::init_replicator ()
       this->iors_[REPLICATOR].filename_ = this->replica_ior_filename (false);
       this->write(REPLICATOR);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         ACE_TEXT ("TAO_FT_Naming_Server::init_replicator\n"));
@@ -628,7 +631,7 @@ TAO_FT_Naming_Server::fini ()
         this->naming_manager_poa_->destroy (1, 1);
       this->naming_manager_poa_ = PortableServer::POA::_nil ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // Ignore
     }
@@ -645,7 +648,7 @@ TAO_FT_Naming_Server::fini ()
           ior_table->unbind ("NamingManager");
         }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // Ignore
     }
@@ -659,7 +662,7 @@ TAO_FT_Naming_Server::fini ()
 #endif /* CORBA_E_MICRO */
 
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // Ignore
     }
@@ -700,7 +703,7 @@ TAO_FT_Naming_Server::naming_manager_ior ()
 
 int
 TAO_FT_Naming_Server::update_object_group (
-    FT_Naming::ObjectGroupUpdate const & group_info)
+    FT_Naming::ObjectGroupUpdate const &group_info)
 {
   ACE_GUARD_THROW_EX (ACE_SYNCH_RECURSIVE_MUTEX,
                       ace_mon,
@@ -734,7 +737,7 @@ TAO_FT_Naming_Server::update_object_group (
 
 int
 TAO_FT_Naming_Server::update_naming_context (
-    FT_Naming::NamingContextUpdate const & context_info)
+    FT_Naming::NamingContextUpdate const &context_info)
 {
   ACE_GUARD_THROW_EX (ACE_SYNCH_RECURSIVE_MUTEX,
                       ace_mon,
@@ -962,7 +965,7 @@ TAO_FT_Naming_Server::recover_iors ()
               this->assign(index[i], true, obj);
             }
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const &ex)
         {
           if (TAO_debug_level > 0)
             {

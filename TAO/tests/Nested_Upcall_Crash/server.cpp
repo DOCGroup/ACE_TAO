@@ -20,15 +20,15 @@ class Sleeper : public ACE_Event_Handler
 public:
   Sleeper(CORBA::ORB_ptr orb);
 
-  int handle_timeout (ACE_Time_Value const & current_time,
-                      void const * arg) override;
+  int handle_timeout (ACE_Time_Value const &current_time,
+                      void const *arg) override;
 
 private:
   CORBA::ORB_var orb_;
 };
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -36,7 +36,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+        orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -62,15 +62,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
       CORBA::Any scope_as_any;
       scope_as_any <<= Messaging::SYNC_WITH_SERVER;
-
-      CORBA::PolicyList policies(1); policies.length (1);
+      CORBA::PolicyList policies (1);
+      policies.length (1);
       policies[0] =
         orb->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE,
                             scope_as_any);
-
-      policy_current->set_policy_overrides (policies,
-                                            CORBA::ADD_OVERRIDE);
-
+      policy_current->set_policy_overrides (policies, CORBA::ADD_OVERRIDE);
       policies[0]->destroy ();
 
       seed = (unsigned int) ACE_OS::gethrtime ();
@@ -125,7 +122,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;
@@ -170,17 +167,16 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-Sleeper::Sleeper(CORBA::ORB_ptr orb)
+Sleeper::Sleeper (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
 int
-Sleeper::handle_timeout (ACE_Time_Value const & ,
+Sleeper::handle_timeout (ACE_Time_Value const &,
                          void const *)
 {
   ACE_Time_Value clk_tck (0, Clock_Ticks::get_usecs_per_tick ());
-  this->orb_->perform_work(clk_tck);
-
+  this->orb_->perform_work (clk_tck);
   return 0;
 }

@@ -1,6 +1,6 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-ACE_INLINE ACE_INET_Addr const&
+ACE_INLINE ACE_INET_Addr const &
 TAO_UIPMC_Acceptor::address () const
 {
   ACE_ASSERT (this->addrs_ != 0);

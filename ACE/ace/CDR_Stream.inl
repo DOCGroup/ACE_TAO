@@ -412,7 +412,7 @@ ACE_OutputCDR::write_char_array (ACE_CDR::Char const *x,
 }
 
 ACE_INLINE ACE_CDR::Boolean
-ACE_OutputCDR::write_wchar_array (ACE_CDR::WChar const* x,
+ACE_OutputCDR::write_wchar_array (ACE_CDR::WChar const * x,
                                   ACE_CDR::ULong length)
 {
   if (this->wchar_translator_)
@@ -435,7 +435,7 @@ ACE_OutputCDR::write_wchar_array (ACE_CDR::WChar const* x,
 }
 
 ACE_INLINE ACE_CDR::Boolean
-ACE_OutputCDR::write_octet_array (ACE_CDR::Octet const* x,
+ACE_OutputCDR::write_octet_array (ACE_CDR::Octet const * x,
                                   ACE_CDR::ULong length)
 {
   return this->write_array (x,
@@ -525,7 +525,7 @@ ACE_OutputCDR::write_double_array (ACE_CDR::Double const *x,
 }
 
 ACE_INLINE ACE_CDR::Boolean
-ACE_OutputCDR::write_longdouble_array (ACE_CDR::LongDouble const* x,
+ACE_OutputCDR::write_longdouble_array (ACE_CDR::LongDouble const * x,
                                        ACE_CDR::ULong length)
 {
   return this->write_array (x,
@@ -610,20 +610,19 @@ ACE_OutputCDR::get_version (ACE_CDR::Octet &major, ACE_CDR::Octet &minor)
   minor = this->minor_version_;
 }
 
-
-ACE_INLINE ACE_Message_Block const*
+ACE_INLINE ACE_Message_Block const *
 ACE_OutputCDR::begin () const
 {
   return std::addressof (this->start_);
 }
 
-ACE_INLINE ACE_Message_Block const*
+ACE_INLINE ACE_Message_Block const *
 ACE_OutputCDR::end () const
 {
   return this->current_->cont ();
 }
 
-ACE_INLINE ACE_Message_Block const*
+ACE_INLINE ACE_Message_Block const *
 ACE_OutputCDR::current () const
 {
   return this->current_;
@@ -635,7 +634,7 @@ ACE_OutputCDR::total_length () const
   return ACE_CDR::total_length (this->begin (), this->end ());
 }
 
-ACE_INLINE char const*
+ACE_INLINE char const *
 ACE_OutputCDR::buffer () const
 {
   return this->start_.rd_ptr ();
@@ -1260,7 +1259,7 @@ ACE_InputCDR::adjust (size_t size,
   return this->adjust (size, size, buf);
 }
 
-ACE_INLINE ACE_Message_Block const*
+ACE_INLINE ACE_Message_Block const *
 ACE_InputCDR::start () const
 {
   return std::addressof (this->start_);
@@ -1384,7 +1383,7 @@ operator<< (ACE_OutputCDR &os, ACE_OutputCDR::from_std_wstring x)
 #endif
 
 ACE_INLINE ACE_CDR::Boolean
-operator<< (ACE_OutputCDR &os, std::string const& x)
+operator<< (ACE_OutputCDR &os, std::string const & x)
 {
   os.write_string (x);
   return os.good_bit ();
@@ -1392,7 +1391,7 @@ operator<< (ACE_OutputCDR &os, std::string const& x)
 
 #if !defined (ACE_LACKS_STD_STRING_VIEW)
 ACE_INLINE ACE_CDR::Boolean
-operator<< (ACE_OutputCDR &os, std::string_view const& x)
+operator<< (ACE_OutputCDR &os, std::string_view const & x)
 {
   os.write_string_view (x);
   return os.good_bit ();
@@ -1401,7 +1400,7 @@ operator<< (ACE_OutputCDR &os, std::string_view const& x)
 
 #if !defined(ACE_LACKS_STD_WSTRING)
 ACE_INLINE ACE_CDR::Boolean
-operator<< (ACE_OutputCDR &os, std::wstring const& x)
+operator<< (ACE_OutputCDR &os, std::wstring const & x)
 {
   os.write_wstring (x);
   return os.good_bit ();

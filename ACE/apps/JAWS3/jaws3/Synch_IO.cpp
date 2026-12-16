@@ -68,8 +68,7 @@ JAWS_Synch_IO::send ( ACE_HANDLE handle
                     , ACE_Message_Block *mb
                     , JAWS_Event_Completer *completer
                     , ACE_Time_Value const &tv
-                    , void *act
-                    )
+                    , void *act)
 {
   JAWS_Event_Result io_result;
   ACE_Time_Value const *tvp = 0;
@@ -87,8 +86,7 @@ void
 JAWS_Synch_IO::send ( ACE_HANDLE handle
                     , ACE_Message_Block *mb
                     , JAWS_Event_Completer *completer
-                    , void *act
-                    )
+                    , void *act)
 {
   this->send (handle, mb, completer, ACE_Time_Value::zero, act);
 }
@@ -98,8 +96,7 @@ JAWS_Synch_IO::recv ( ACE_HANDLE handle
                     , ACE_Message_Block *mb
                     , JAWS_Event_Completer *completer
                     , ACE_Time_Value const &tv
-                    , void *act
-                    )
+                    , void *act)
 {
   JAWS_Event_Result io_result;
   ACE_Time_Value const *tvp = 0;
@@ -136,8 +133,7 @@ void
 JAWS_Synch_IO::recv ( ACE_HANDLE handle
                     , ACE_Message_Block *mb
                     , JAWS_Event_Completer *completer
-                    , void *act
-                    )
+                    , void *act)
 {
   this->recv (handle, mb, completer, ACE_Time_Value::zero, act);
 }
@@ -149,8 +145,7 @@ JAWS_Synch_IO::transmit ( ACE_HANDLE handle
                         , ACE_Time_Value const &tv
                         , void *act
                         , ACE_Message_Block *header
-                        , ACE_Message_Block *trailer
-                        )
+                        , ACE_Message_Block *trailer)
 {
   JAWS_Event_Result io_result;
   ACE_Time_Value const *tvp = 0;
@@ -244,8 +239,7 @@ JAWS_Synch_IO::transmit ( ACE_HANDLE handle
                         , JAWS_Event_Completer *completer
                         , void *act
                         , ACE_Message_Block *header
-                        , ACE_Message_Block *trailer
-                        )
+                        , ACE_Message_Block *trailer)
 {
   this->transmit ( handle
                  , source

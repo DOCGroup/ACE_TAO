@@ -75,14 +75,14 @@ AdminProperties_Task::svc ()
           ACE_DEBUG((LM_DEBUG, "+"));
           this->supplier_->send_event (event);
         }
-      catch (CORBA::IMP_LIMIT const&)
+      catch (CORBA::IMP_LIMIT const &)
         {
           if (TAO_debug_level > 0)
             ACE_DEBUG ((LM_DEBUG, "\nEvent %d was not send due to Impl Limit reached\n", i));
 
           ++ this->client_->rejections_;
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception (
             "Error: Exception sending event\n");
@@ -101,8 +101,7 @@ AdminProperties_StructuredPushConsumer::AdminProperties_StructuredPushConsumer (
 }
 
 void
-AdminProperties_StructuredPushConsumer::push_structured_event (CosNotification::StructuredEvent const & /*notification*/
-                                                               )
+AdminProperties_StructuredPushConsumer::push_structured_event (CosNotification::StructuredEvent const & /*notification*/)
 {
   ++events_received_;
 
@@ -374,12 +373,12 @@ AdminProperties::create_suppliers ()
           this->suppliers_connected_count_++;
         }
     }
-  catch (CORBA::IMP_LIMIT const&)
+  catch (CORBA::IMP_LIMIT const &)
     {
       if (TAO_debug_level)
         ACE_DEBUG ((LM_DEBUG, "\nImpl Limit excpetion when connecting supplier\n"));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("\nError: Exception in connecting supplier\n");
     }
@@ -409,12 +408,12 @@ AdminProperties::create_consumers ()
           this->consumers_connected_count_++;
         }
     }
-  catch (CORBA::IMP_LIMIT const&)
+  catch (CORBA::IMP_LIMIT const &)
     {
       if (TAO_debug_level)
         ACE_DEBUG ((LM_DEBUG, "\nImpl Limit exception when connecting consumer\n"));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
         ex._tao_print_exception (
           "\nError: Exception in connecting consumer\n");
@@ -432,7 +431,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       test.run_test ();
     }
-  catch (CORBA::Exception const& se)
+  catch (CORBA::Exception const &se)
     {
       se._tao_print_exception ("Error: ");
       return 1;

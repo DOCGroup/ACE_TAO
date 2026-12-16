@@ -1,7 +1,7 @@
 #include "server.h"
 
 FTP_Server_FlowEndPoint::FTP_Server_FlowEndPoint ()
-  :TAO_FlowConsumer ("Data",FTP_SERVER::instance ()->protocols (), FTP_SERVER::instance ()->format ())
+  : TAO_FlowConsumer ("Data", FTP_SERVER::instance ()->protocols (), FTP_SERVER::instance ()->format ())
 {
   AVStreams::protocolSpec protocols (2);
   protocols.length (3);
@@ -12,7 +12,7 @@ FTP_Server_FlowEndPoint::FTP_Server_FlowEndPoint ()
     {
       this->set_protocol_restriction (protocols);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "FTP_Server_FlowEndPoint::FTP_Server_FlowEndPoint\n");
@@ -87,7 +87,7 @@ Server::protocols ()
   return protocols;
 }
 
-char const*
+char const *
 Server::format ()
 {
   return "UNS:ftp";
@@ -106,7 +106,7 @@ Server::init (int argc,
 
       int result = this->parse_args (argc, argv);
       if (result == -1)
-        ACE_ERROR_RETURN  ((LM_ERROR,"parse args failed\n"),-1);
+        ACE_ERROR_RETURN ((LM_ERROR,"parse args failed\n"),-1);
 
       // Initialize the naming services
       if (my_naming_client_.init (this->orb_.in ()) != 0)
@@ -137,7 +137,7 @@ Server::init (int argc,
       this->my_naming_client_->rebind (server_sep_b_name,
                                        sep_b_.in ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("server::init");
       return -1;
@@ -152,7 +152,7 @@ Server::run ()
     {
       this->orb_->run ();
     }
-    catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("server::run\n");
       return -1;
@@ -193,7 +193,7 @@ Server::parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-FILE*
+FILE *
 Server::file ()
 {
   return this->fp_;
@@ -201,24 +201,22 @@ Server::file ()
 
 int
 ACE_TMAIN (int argc,
-      ACE_TCHAR *argv[])
+           ACE_TCHAR *argv[])
 {
   int result = 0;
 
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc,
-                                        argv);
+      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
       CORBA::Object_var obj
         = orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var poa
         = PortableServer::POA::_narrow (obj.in ());
 
-      TAO_AV_CORE::instance ()->init (orb.in (),
-                                      poa.in ());
+      TAO_AV_CORE::instance ()->init (orb.in (), poa.in ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("server::init");
       return -1;

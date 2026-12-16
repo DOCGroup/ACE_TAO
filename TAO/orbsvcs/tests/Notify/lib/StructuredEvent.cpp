@@ -7,18 +7,18 @@ TAO_Notify_Tests_StructuredEvent::TAO_Notify_Tests_StructuredEvent ()
 
 TAO_Notify_Tests_StructuredEvent::~TAO_Notify_Tests_StructuredEvent () = default;
 
-TAO_Notify_Tests_StructuredEvent::TAO_Notify_Tests_StructuredEvent (char const* name)
+TAO_Notify_Tests_StructuredEvent::TAO_Notify_Tests_StructuredEvent (char const *name)
 {
   event_.header.fixed_header.event_name = CORBA::string_dup(name);
 }
 
-TAO_Notify_Tests_StructuredEvent::TAO_Notify_Tests_StructuredEvent (char const* domain, char const* type)
+TAO_Notify_Tests_StructuredEvent::TAO_Notify_Tests_StructuredEvent (char const *domain, char const *type)
 {
   event_.header.fixed_header.event_type.domain_name = CORBA::string_dup(domain);
   event_.header.fixed_header.event_type.type_name = CORBA::string_dup(type);
 }
 
-TAO_Notify_Tests_StructuredEvent::TAO_Notify_Tests_StructuredEvent (char const* name, char const* domain, char const* type)
+TAO_Notify_Tests_StructuredEvent::TAO_Notify_Tests_StructuredEvent (char const *name, char const *domain, char const *type)
 {
   event_.header.fixed_header.event_name = CORBA::string_dup(name);
   event_.header.fixed_header.event_type.domain_name = CORBA::string_dup(domain);
@@ -26,19 +26,19 @@ TAO_Notify_Tests_StructuredEvent::TAO_Notify_Tests_StructuredEvent (char const* 
 }
 
 void
-TAO_Notify_Tests_StructuredEvent::name (char const* name)
+TAO_Notify_Tests_StructuredEvent::name (char const *name)
 {
   event_.header.fixed_header.event_name = CORBA::string_dup(name);
 }
 
 void
-TAO_Notify_Tests_StructuredEvent::type (char const* domain, char const* type)
+TAO_Notify_Tests_StructuredEvent::type (char const *domain, char const *type)
 {
   event_.header.fixed_header.event_type.domain_name = CORBA::string_dup(domain);
   event_.header.fixed_header.event_type.type_name = CORBA::string_dup(type);
 }
 
-char const*
+char const *
 TAO_Notify_Tests_StructuredEvent::type ()
 {
   return event_.header.fixed_header.event_type.type_name;

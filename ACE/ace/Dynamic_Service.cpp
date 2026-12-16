@@ -35,7 +35,7 @@ ACE_Dynamic_Service<TYPE>::instance (ACE_TCHAR const *name,
 }
 
 template <class TYPE> TYPE *
-ACE_Dynamic_Service<TYPE>::instance (ACE_Service_Gestalt const* conf,
+ACE_Dynamic_Service<TYPE>::instance (ACE_Service_Gestalt const *conf,
                                      ACE_TCHAR const *name)
 {
   ACE_Service_Object * svc_obj =
@@ -45,7 +45,7 @@ ACE_Dynamic_Service<TYPE>::instance (ACE_Service_Gestalt const* conf,
 }
 
 template <class TYPE> TYPE *
-ACE_Dynamic_Service<TYPE>::instance (ACE_Service_Gestalt const* conf,
+ACE_Dynamic_Service<TYPE>::instance (ACE_Service_Gestalt const *conf,
                                      ACE_TCHAR const *name,
                                      bool no_global)
 {

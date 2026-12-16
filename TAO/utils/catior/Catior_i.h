@@ -48,14 +48,14 @@ private:
 
   CORBA::Boolean cat_tag_ssl_sec_trans (TAO_InputCDR& cdr);
 
-  CORBA::Boolean cat_octet_seq (char const* object_name,
+  CORBA::Boolean cat_octet_seq (char const *object_name,
                                 TAO_InputCDR& stream);
 
   CORBA::Boolean cat_object_key (TAO_InputCDR& stream);
 
   ACE_CString _find_info (CORBA::ULong id);
 
-  void displayHex (TAO_InputCDR & str);
+  void displayHex (TAO_InputCDR &str);
 
   CORBA::Boolean cat_codeset_info (TAO_InputCDR& cdr);
 
@@ -64,7 +64,7 @@ private:
   CORBA::Boolean cat_multiple_components (TAO_InputCDR& stream);
 
   CORBA::Boolean cat_profile_helper (TAO_InputCDR& stream,
-                                     char const* protocol);
+                                     char const *protocol);
 
   CORBA::Boolean cat_coiop_profile (TAO_InputCDR& stream);
 
@@ -77,7 +77,7 @@ private:
   CORBA::Boolean cat_sciop_profile (TAO_InputCDR& stream);
 
   CORBA::Boolean cat_nsk_profile_helper (TAO_InputCDR& stream,
-                                         char const* protocol);
+                                         char const *protocol);
 
   CORBA::Boolean cat_nskpw_profile (TAO_InputCDR& stream);
 

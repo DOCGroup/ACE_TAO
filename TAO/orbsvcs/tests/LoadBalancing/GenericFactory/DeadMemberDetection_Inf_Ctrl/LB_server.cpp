@@ -16,8 +16,8 @@ const ACE_TCHAR* factory2_ior = ACE_TEXT ("file://factory2.ior");
 const ACE_TCHAR* factory3_ior = ACE_TEXT ("file://factory3.ior");
 
 LB_server::LB_server (int argc, ACE_TCHAR ** argv)
-  : argc_ (argc)
-  , argv_ (argv)
+  : argc_ (argc),
+    argv_ (argv)
 {
 }
 
@@ -39,7 +39,7 @@ LB_server::run ()
       //    this->orb_->perform_work (&period);
       //  }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Exception caught while running LB_server\n");
       return -1;
@@ -58,7 +58,7 @@ LB_server::destroy ()
 
       this->orb_->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception (
         "Exception caught while destroying LB_server\n");
@@ -132,7 +132,7 @@ LB_server::init ()
       this->parse_args (this->argc_, this->argv_);
 
       CORBA::Object_var poa_object =
-        this->orb_->resolve_initial_references("RootPOA");
+        this->orb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -159,7 +159,7 @@ LB_server::init ()
 
       this->create_object_group (location1, location2, location3);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Exception raised in LB_server::init()");
       return -1;
@@ -258,7 +258,7 @@ LB_server::create_object_group (const char *loc_1, const char *loc_2, const char
 
       this->write_ior_to_file (ior.in (), ACE_TEXT_ALWAYS_CHAR (group_file));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception (
         "Exception raised while creating object group");

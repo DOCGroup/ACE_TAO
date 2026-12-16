@@ -45,8 +45,7 @@ TAO::Objref_Traits<TAO_ORBInitInfo>::nil ()
 CORBA::Boolean
 TAO::Objref_Traits<TAO_ORBInitInfo>::marshal (
     TAO_ORBInitInfo_ptr p,
-    TAO_OutputCDR & cdr
-  )
+    TAO_OutputCDR & cdr)
 {
   return p->marshal (cdr);
 }
@@ -135,7 +134,7 @@ TAO_ORBInitInfo::codec_factory ()
 
 void
 TAO_ORBInitInfo::register_initial_reference (
-    char const * id,
+    char const *id,
     CORBA::Object_ptr obj)
 {
   this->check_validity ();
@@ -153,7 +152,7 @@ TAO_ORBInitInfo::register_initial_reference (
 }
 
 CORBA::Object_ptr
-TAO_ORBInitInfo::resolve_initial_references (char const * id)
+TAO_ORBInitInfo::resolve_initial_references (char const *id)
 {
   this->check_validity ();
 
@@ -215,7 +214,7 @@ TAO_ORBInitInfo::add_ior_interceptor (
 void
 TAO_ORBInitInfo::add_client_request_interceptor_with_policy (
     PortableInterceptor::ClientRequestInterceptor_ptr interceptor,
-    CORBA::PolicyList const& policies)
+    CORBA::PolicyList const &policies)
 {
 # if TAO_HAS_INTERCEPTORS == 1
   this->check_validity ();
@@ -235,7 +234,7 @@ TAO_ORBInitInfo::add_client_request_interceptor_with_policy (
 void
 TAO_ORBInitInfo::add_server_request_interceptor_with_policy (
     PortableInterceptor::ServerRequestInterceptor_ptr interceptor,
-    CORBA::PolicyList const& policies)
+    CORBA::PolicyList const &policies)
 {
 # if TAO_HAS_INTERCEPTORS == 1
   this->check_validity ();
@@ -256,7 +255,7 @@ TAO_ORBInitInfo::add_server_request_interceptor_with_policy (
 void
 TAO_ORBInitInfo::add_ior_interceptor_with_policy (
     PortableInterceptor::IORInterceptor_ptr interceptor,
-    CORBA::PolicyList const& policies)
+    CORBA::PolicyList const &policies)
 {
   this->check_validity ();
 
@@ -375,7 +374,7 @@ TAO_ORBInitInfo::_duplicate (TAO_ORBInitInfo_ptr obj)
   return obj;
 }
 
-char const* TAO_ORBInitInfo::_interface_repository_id () const
+char const *TAO_ORBInitInfo::_interface_repository_id () const
 {
   return "IDL:TAO_ORBInitInfo:1.0";
 }

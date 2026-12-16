@@ -50,7 +50,7 @@ public:
    *
    *  @return 0 on success, -1 on failure, -2 on bad argument.
    */
-  int group_unbind (ACE_TCHAR const* path);
+  int group_unbind (ACE_TCHAR const *path);
 
   /**
    *  The naming service shall provide a command line utility to display all
@@ -92,8 +92,8 @@ public:
    *  @return 0 on success, -1 on failure, -2 on bad argument.
    */
   int member_add (ACE_TCHAR const* group,
-                  ACE_TCHAR const* location,
-                  ACE_TCHAR const* ior);
+                  ACE_TCHAR const *location,
+                  ACE_TCHAR const *ior);
 
   /**
    *  The naming service shall provide a command line utility for displaying all

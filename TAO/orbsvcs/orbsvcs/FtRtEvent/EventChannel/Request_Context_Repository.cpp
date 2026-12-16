@@ -46,7 +46,7 @@ void Request_Context_Repository::generate_object_id(
 
 void
 Request_Context_Repository::set_object_id(
-  FtRtecEventChannelAdmin::ObjectId const& object_id)
+  FtRtecEventChannelAdmin::ObjectId const &object_id)
 {
   /*
   PortableInterceptor::Current_var pic =
@@ -108,7 +108,7 @@ Request_Context_Repository::get_object_id(
 void
 Request_Context_Repository::set_cached_result(
   PortableInterceptor::ServerRequestInfo_ptr ri,
-  CORBA::Any const& result)
+  CORBA::Any const &result)
 {
   ri->set_slot(cached_result_slot,
                result);

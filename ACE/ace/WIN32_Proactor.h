@@ -120,7 +120,7 @@ public:
                                                                                 ACE_HANDLE handle,
                                                                                 ACE_Message_Block &message_block,
                                                                                 size_t bytes_to_read,
-                                                                                void const* act,
+                                                                                void const * act,
                                                                                 ACE_HANDLE event,
                                                                                 int priority,
                                                                                 int signal_number = 0);
@@ -129,7 +129,7 @@ public:
                                                                                   ACE_HANDLE handle,
                                                                                   ACE_Message_Block &message_block,
                                                                                   size_t bytes_to_write,
-                                                                                  void const* act,
+                                                                                  void const * act,
                                                                                   ACE_HANDLE event,
                                                                                   int priority,
                                                                                   int signal_number = 0);
@@ -138,7 +138,7 @@ public:
                                                                             ACE_HANDLE handle,
                                                                             ACE_Message_Block &message_block,
                                                                             size_t bytes_to_read,
-                                                                            void const* act,
+                                                                            void const * act,
                                                                             u_long offset,
                                                                             u_long offset_high,
                                                                             ACE_HANDLE event,
@@ -149,7 +149,7 @@ public:
                                                                               ACE_HANDLE handle,
                                                                               ACE_Message_Block &message_block,
                                                                               size_t bytes_to_write,
-                                                                              void const* act,
+                                                                              void const * act,
                                                                               u_long offset,
                                                                               u_long offset_high,
                                                                               ACE_HANDLE event,
@@ -163,7 +163,7 @@ public:
                                                                               size_t bytes_to_read,
                                                                               int flags,
                                                                               int protocol_family,
-                                                                              void const* act,
+                                                                              void const * act,
                                                                               ACE_HANDLE event,
                                                                               int priority,
                                                                               int signal_number = 0);
@@ -174,7 +174,7 @@ public:
                                                                                 ACE_Message_Block *message_block,
                                                                                 size_t bytes_to_write,
                                                                                 int flags,
-                                                                                void const* act,
+                                                                                void const * act,
                                                                                 ACE_HANDLE event,
                                                                                 int priority,
                                                                                 int signal_number = 0);
@@ -184,7 +184,7 @@ public:
                                                                       ACE_HANDLE accept_handle,
                                                                       ACE_Message_Block &message_block,
                                                                       size_t bytes_to_read,
-                                                                      void const* act,
+                                                                      void const * act,
                                                                       ACE_HANDLE event,
                                                                       int priority,
                                                                       int signal_number = 0);

@@ -103,8 +103,7 @@ TAO_Offer_Importer::perform_directed_queries ()
 
 void
 TAO_Offer_Importer::perform_queries_with_policies (
-    TAO_Policy_Creator const& policies
-  )
+    TAO_Policy_Creator const & policies)
 {
   try
     {
@@ -191,14 +190,14 @@ TAO_Offer_Importer::perform_queries_with_policies (
 
               for (int length = limits_applied->length (), j = 0; j < length; j++)
                 {
-                  char const *policy_name = (*limits_applied.ptr())[j];
+                  char const *policy_name = (*limits_applied.ptr ())[j];
                   ACE_DEBUG ((LM_DEBUG, "%C\n",
                               static_cast<const char*> (policy_name)));
                 }
             }
         }
     }
-  catch (CORBA::Exception const& e)
+  catch (CORBA::Exception const &e)
     {
       e._tao_print_exception ("TAO_Offer_Importer::perform_queries_with_policies");
       throw;
@@ -206,7 +205,7 @@ TAO_Offer_Importer::perform_queries_with_policies (
 }
 
 void
-TAO_Offer_Importer::display_results (CosTrading::OfferSeq const& offer_seq,
+TAO_Offer_Importer::display_results (CosTrading::OfferSeq const & offer_seq,
                                      CosTrading::OfferIterator_ptr offer_iterator) const
 {
   try
@@ -241,7 +240,7 @@ TAO_Offer_Importer::display_results (CosTrading::OfferSeq const& offer_seq,
               // Howmany to process is a choice between next_n call 'dispatch
               // costs' and 'larges results marshalling bandwidth costs'.
               CORBA::ULong how_many = 100;
-              any_left = offer_iterator->next_n (how_many, offers.out());
+              any_left = offer_iterator->next_n (how_many, offers.out ());
 
               for (CORBA::ULong i = 0; i < offers->length (); i++)
                 {
@@ -264,7 +263,7 @@ TAO_Offer_Importer::display_results (CosTrading::OfferSeq const& offer_seq,
           offer_iterator->destroy ();
         }
     }
-  catch (CORBA::Exception const& e)
+  catch (CORBA::Exception const &e)
     {
       e._tao_print_exception ("TAO_Offer_Importer::display_results");
       throw;

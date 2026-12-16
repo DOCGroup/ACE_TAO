@@ -33,7 +33,7 @@ int parse_args (int argc, ACE_TCHAR* argv[])
   return 0;
 }
 
-int ACE_TMAIN( int argc, ACE_TCHAR* argv[] )
+int ACE_TMAIN ( int argc, ACE_TCHAR* argv[] )
 {
   try {
     // Initialize the ORB.
@@ -58,22 +58,22 @@ int ACE_TMAIN( int argc, ACE_TCHAR* argv[] )
     }
 
     // Send a message the the Messenger object.
-    CORBA::String_var message = CORBA::string_dup( "Hello!" );
-    messenger->send_message( "TAO User", "TAO Test", message.inout() );
+    CORBA::String_var message = CORBA::string_dup ("Hello!");
+    messenger->send_message ("TAO User", "TAO Test", message.inout ());
 
     // Print the Messenger's reply.
-    std::cout << "Reply: " << message.in() << std::endl;
+    std::cout << "Reply: " << message.in () << std::endl;
 
     // Shutdown server?
     if (call_shutdown == 1)
     {
-      messenger->shutdown();
-      orb->perform_work();
+      messenger->shutdown ();
+      orb->perform_work ();
     }
 
-    orb->destroy();
+    orb->destroy ();
   }
-  catch(CORBA::Exception const& ex) {
+  catch (CORBA::Exception const &ex) {
     std::cerr << "CORBA exception: " << ex << std::endl;
     return 1;
   }

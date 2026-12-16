@@ -55,8 +55,8 @@ testCurrentLoader (int, char *[])
                                            ""));
           ACE_ASSERT (ret == 0);
 
-          factory = ACE_Dynamic_Service<ACE_Service_Object>::instance
-            (ACE_TEXT ("TAO_Transport_Current_Loader"));
+      factory = ACE_Dynamic_Service<ACE_Service_Object>::instance
+        (ACE_TEXT ("TAO_Transport_Current_Loader"));
 
 #endif /* !TAO_AS_STATIC_LIBS */
         }

@@ -5,9 +5,9 @@
 
 int runtime = 5; //sec
 
-
-namespace CosNotifyCommImpl{
-  class StructuredPushConsumer: public virtual POA_CosNotifyComm:: StructuredPushConsumer
+namespace CosNotifyCommImpl
+{
+  class StructuredPushConsumer : public virtual POA_CosNotifyComm::StructuredPushConsumer
   {
   public:
     StructuredPushConsumer () : received_ (false) {};
@@ -26,12 +26,12 @@ namespace CosNotifyCommImpl{
         << std::endl;
     };
 
-    void disconnect_structured_push_consumer() override
+    void disconnect_structured_push_consumer () override
     {};
 
     void offer_change (
-      CosNotification::EventTypeSeq const &,
-      CosNotification::EventTypeSeq const &) override
+      CosNotification::EventTypeSeq const&,
+      CosNotification::EventTypeSeq const&) override
     {};
 
     bool received_events ()
@@ -72,21 +72,21 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   {
     PortableServer::POAManager_var poa_manager;
 
-    CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-    CORBA::Object_var poa_obj = orb->resolve_initial_references("RootPOA");
-    PortableServer::POA_var root_poa = PortableServer::POA::_narrow(poa_obj.in());
+    CORBA::Object_var poa_obj = orb->resolve_initial_references ("RootPOA");
+    PortableServer::POA_var root_poa = PortableServer::POA::_narrow (poa_obj.in ());
 
-    poa_manager = root_poa->the_POAManager();
+    poa_manager = root_poa->the_POAManager ();
 
     if (parse_args (argc, argv) != 0)
       return 1;
 
-    poa_manager->activate();
+    poa_manager->activate ();
 
     /*Get event_channel*/
     std::cout << "Get event_channel now"  << std::endl;
-    CosNotifyChannelAdmin::EventChannel_var ec = get_event_channel(orb.in());
+    CosNotifyChannelAdmin::EventChannel_var ec = get_event_channel (orb.in ());
 
     //Instanciating the Consumer
     CosNotifyComm::StructuredPushConsumer_var spc =
@@ -112,7 +112,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CosNotifyChannelAdmin::ProxySupplier_var proxySupplier_obj;
     try
     {
-      proxySupplier_obj = ca->obtain_notification_push_supplier(ctype, proxy_id);
+      proxySupplier_obj = ca->obtain_notification_push_supplier (ctype, proxy_id);
     }
     catch(CosNotifyChannelAdmin::AdminLimitExceeded& err)
     {
@@ -121,16 +121,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
     CosNotifyChannelAdmin::StructuredProxyPushSupplier_var pps =
-      CosNotifyChannelAdmin::StructuredProxyPushSupplier::_narrow(proxySupplier_obj.in());
-
+      CosNotifyChannelAdmin::StructuredProxyPushSupplier::_narrow (proxySupplier_obj.in ());
 
     //Attaching a filter to pps
     CosNotifyFilter::FilterFactory_var dff =
-      ec->default_filter_factory();
+      ec->default_filter_factory ();
 
-    ACE_ASSERT(!CORBA::is_nil(dff.in()));
+    ACE_ASSERT (!CORBA::is_nil(dff.in()));
 
-    CosNotifyFilter::Filter_var filter = dff->create_filter("EXTENDED_TCL");
+    CosNotifyFilter::Filter_var filter = dff->create_filter ("EXTENDED_TCL");
 
     CosNotification::EventTypeSeq event_types(1);
     event_types.length(2);
@@ -144,9 +143,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     constraints.length(1);
 
     constraints[0].event_types = event_types;
-    constraints[0].constraint_expr = CORBA::string_dup("");
+    constraints[0].constraint_expr = CORBA::string_dup ("");
 
-    CosNotifyFilter::ConstraintInfoSeq_var cons_info = filter->add_constraints(constraints);
+    CosNotifyFilter::ConstraintInfoSeq_var cons_info = filter->add_constraints (constraints);
 
     pps->add_filter(filter.in());
 
@@ -159,14 +158,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     //Connecting a Supplier to a Proxy Consumer
     try
     {
-      pps->connect_structured_push_consumer(spc.in());
+      pps->connect_structured_push_consumer (spc.in ());
     }
     catch (CosEventChannelAdmin::AlreadyConnected& ac)
     {
       std::cerr << "CosEventChannelAdmin::AlreadyConnected" << std::endl;
       throw;
     }
-    catch (CORBA::SystemException const& se)
+    catch (CORBA::SystemException const & se)
     {
       std::cerr << "System exception occurred during connect: " <<
         se << std::endl;

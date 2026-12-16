@@ -352,13 +352,15 @@ TAO_AV_RTP_Object::handle_input ()
                         static_cast<int> (this->frame_.length ()));
 
   rtp_packet.get_frame_info (std::addressof (frame_info));
-  rtp_packet.get_payload(std::addressof (data_ptr), length);
+  rtp_packet.get_payload (std::addressof (data_ptr), length);
 
   this->frame_.rd_ptr (this->frame_.base ());
   ACE_OS::memcpy (this->frame_.rd_ptr (), data_ptr, length);
   this->frame_.wr_ptr (this->frame_.rd_ptr() + length);
 
-  this->callback_->receive_frame (std::addressof (this->frame_), std::addressof (frame_info), *addr);
+  this->callback_->receive_frame (std::addressof (this->frame_),
+                                  std::addressof (frame_info),
+                                  *addr);
 
   return 0;
 }
@@ -598,7 +600,7 @@ TAO_AV_RTP_Object::send_frame (iovec const *iov,
   send_iov [0].iov_base = data_ptr;
   send_iov [0].iov_len  = data_length;
   for (int i=1;i<iovcnt; i++)
-    send_iov [i] = iov [i];
+    send_iov[i] = iov[i];
   result = this->transport_->send (send_iov, iovcnt);
 
   delete rtp_packet;
@@ -610,7 +612,7 @@ TAO_AV_RTP_Object::send_frame (iovec const *iov,
 }
 
 int
-TAO_AV_RTP_Object::send_frame (char const*,
+TAO_AV_RTP_Object::send_frame (char const *,
                                size_t)
 {
   return 0;

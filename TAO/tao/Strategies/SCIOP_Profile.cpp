@@ -36,7 +36,7 @@ TAO_SCIOP_Profile::TAO_SCIOP_Profile (ACE_INET_Addr const &addr,
 {
 }
 
-TAO_SCIOP_Profile::TAO_SCIOP_Profile (char const* host,
+TAO_SCIOP_Profile::TAO_SCIOP_Profile (char const *host,
                                     CORBA::UShort port,
                                     TAO::ObjectKey const &object_key,
                                     ACE_INET_Addr const &addr,
@@ -112,9 +112,10 @@ TAO_SCIOP_Profile::decode_profile (TAO_InputCDR& cdr)
   // We are ignoring it for now since ACE SCTP code fixes at 1 anyway.
 
   CORBA::UShort max_streams;
-  if ((cdr.read_ushort(max_streams)) == 0) {
-    return -1;
-  }
+  if ((cdr.read_ushort(max_streams)) == 0)
+    {
+      return -1;
+    }
 
   if (cdr.good_bit ())
     {
@@ -459,7 +460,7 @@ TAO_SCIOP_Profile::decode_endpoints ()
       CORBA::Octet const *buf =
         tagged_component.component_data.get_buffer ();
 
-      TAO_InputCDR in_cdr (reinterpret_cast<char const*> (buf),
+      TAO_InputCDR in_cdr (reinterpret_cast<char const *> (buf),
                            tagged_component.component_data.length ());
 
       // Extract the Byte Order.

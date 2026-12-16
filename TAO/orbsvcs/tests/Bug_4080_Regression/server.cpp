@@ -58,7 +58,7 @@ public:
       {
         this->orb_->run ();
       }
-    catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const &ex)
       {
         ex._tao_print_exception ("Exception caught in OrbThread:");
         return -1;
@@ -84,7 +84,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                           -1);
 
       CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+        orb->resolve_initial_references ("RootPOA");
 
       PortableGroup::GOA_var root_goa =
         PortableGroup::GOA::_narrow (poa_object.in ());
@@ -157,13 +157,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught in server main ():");
       return -1;
     }
 
-  ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("\nServer finished successfully.\n")));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\nServer finished successfully.\n")));
   return 0;
 }

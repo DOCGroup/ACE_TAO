@@ -57,7 +57,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
   // This is a multicast application.
   if (qos_util.multicast_flag ())
     {
-       Fill_ACE_QoS  fill_ace_qos;
+       Fill_ACE_QoS fill_ace_qos;
 
        // The application adds the flow specs that it wants into the
        // Fill_ACE_QoS. The Fill_ACE_QoS indexes the flow specs by the
@@ -95,7 +95,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
        // This is a receiver. So we fill in the receiving QoS parameters.
        ACE_QoS ace_qos_receiver;
        if (fill_ace_qos.fill_simplex_receiver_qos (ace_qos_receiver,
-                                                   g_711) !=0)
+                                                   g_711) != 0)
          ACE_ERROR_RETURN ((LM_ERROR,
                             "Unable to fill simplex receiver qos\n"),
                            -1);

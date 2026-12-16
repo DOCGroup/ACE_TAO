@@ -6,14 +6,12 @@ ServerInitializer::ServerInitializer ()
 }
 
 void
-ServerInitializer::pre_init (
-                             PortableInterceptor::ORBInitInfo_ptr)
+ServerInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr)
 {
 }
 
 void
-ServerInitializer::post_init (
-                              PortableInterceptor::ORBInitInfo_ptr info)
+ServerInitializer::post_init (PortableInterceptor::ORBInitInfo_ptr info)
 {
   // Create and register the request interceptors.
   PortableInterceptor::ServerRequestInterceptor_var si =

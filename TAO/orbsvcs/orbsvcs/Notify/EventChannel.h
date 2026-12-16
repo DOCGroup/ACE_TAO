@@ -47,7 +47,7 @@ class TAO_Notify_Serv_Export TAO_Notify_EventChannel
   friend class TAO_Notify_Builder;
 
 public:
-  using Ptr = TAO_Notify_Refcountable_Guard_T< TAO_Notify_EventChannel >;
+  using Ptr = TAO_Notify_Refcountable_Guard_T<TAO_Notify_EventChannel>;
   using SEQ = CosNotifyChannelAdmin::ChannelIDSeq;
   using SEQ_VAR = CosNotifyChannelAdmin::ChannelIDSeq_var;
 
@@ -78,8 +78,8 @@ public:
 
   void save_persistent (TAO_Notify::Topology_Saver& saver) override;
   TAO_Notify::Topology_Object* load_child (ACE_CString const &type,
-                                           CORBA::Long id,
-                                           TAO_Notify::NVPList const& attrs) override;
+                                                   CORBA::Long id,
+                                                   TAO_Notify::NVPList const &attrs) override;
   void reconnect () override;
   virtual void validate ();
 
@@ -141,11 +141,13 @@ protected:
 
   ::CosNotifyFilter::FilterFactory_ptr default_filter_factory () override;
 
-  ::CosNotifyChannelAdmin::ConsumerAdmin_ptr new_for_consumers (CosNotifyChannelAdmin::InterFilterGroupOperator op,
-                                                                CosNotifyChannelAdmin::AdminID_out id) override;
+  ::CosNotifyChannelAdmin::ConsumerAdmin_ptr new_for_consumers (
+    CosNotifyChannelAdmin::InterFilterGroupOperator op,
+    CosNotifyChannelAdmin::AdminID_out id) override;
 
-  ::CosNotifyChannelAdmin::SupplierAdmin_ptr new_for_suppliers (CosNotifyChannelAdmin::InterFilterGroupOperator op,
-                                                                CosNotifyChannelAdmin::AdminID_out id) override;
+  ::CosNotifyChannelAdmin::SupplierAdmin_ptr new_for_suppliers (
+    CosNotifyChannelAdmin::InterFilterGroupOperator op,
+    CosNotifyChannelAdmin::AdminID_out id) override;
 
   ::CosNotifyChannelAdmin::AdminIDSeq * get_all_consumeradmins () override;
 
@@ -153,14 +155,14 @@ protected:
 
   ::CosNotification::QoSProperties * get_qos () override;
 
-  void set_qos (CosNotification::QoSProperties const & qos) override;
+  void set_qos (CosNotification::QoSProperties const &qos) override;
 
-  void validate_qos (CosNotification::QoSProperties const & required_qos,
+  void validate_qos (CosNotification::QoSProperties const &required_qos,
                      CosNotification::NamedPropertyRangeSeq_out available_qos) override;
 
   ::CosNotification::AdminProperties * get_admin () override;
 
-  void set_admin (CosNotification::AdminProperties const & admin) override;
+  void set_admin (CosNotification::AdminProperties const &admin) override;
 
   ::CosEventChannelAdmin::ConsumerAdmin_ptr for_consumers () override;
 

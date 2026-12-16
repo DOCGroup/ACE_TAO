@@ -9,12 +9,12 @@ public:
   Single_Query_Stock_Handler_i (int *response_count);
 
   void get_price_and_names (CORBA::Double ami_return_val,
-                           char const *symbol,
-                           char const *full_name) override;
+                            char const *symbol,
+                            char const *full_name) override;
 
   void get_price_and_names_excep (::Messaging::ExceptionHolder *) override;
 
-  void get_symbol(char const *) override;
+  void get_symbol (char const *) override;
   void get_symbol_excep (::Messaging::ExceptionHolder *) override;
 
   void get_full_name (char const *) override;

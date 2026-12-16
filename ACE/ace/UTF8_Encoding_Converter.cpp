@@ -31,9 +31,9 @@ ACE_UTF8_Encoding_Converter::~ACE_UTF8_Encoding_Converter ()
 }
 
 ACE_UTF8_Encoding_Converter::Result
-ACE_UTF8_Encoding_Converter::to_utf8 (void const* source,
+ACE_UTF8_Encoding_Converter::to_utf8 (void const *source,
                                       size_t source_size,
-                                      ACE_Byte* target,
+                                      ACE_Byte *target,
                                       size_t target_size,
                                       bool /*strict*/)
 {
@@ -47,9 +47,9 @@ ACE_UTF8_Encoding_Converter::to_utf8 (void const* source,
 }
 
 ACE_UTF8_Encoding_Converter::Result
-ACE_UTF8_Encoding_Converter::from_utf8 (ACE_Byte const* source,
+ACE_UTF8_Encoding_Converter::from_utf8 (ACE_Byte const *source,
                                         size_t source_size,
-                                        void* target,
+                                        void *target,
                                         size_t target_size,
                                         bool strict)
 {
@@ -68,8 +68,8 @@ ACE_UTF8_Encoding_Converter::from_utf8 (ACE_Byte const* source,
   return CONVERSION_OK;
 }
 
-ACE_UTF8_Encoding_Converter*
-ACE_UTF8_Encoding_Converter::encoded (ACE_Byte const* source,
+ACE_UTF8_Encoding_Converter *
+ACE_UTF8_Encoding_Converter::encoded (ACE_Byte const *source,
                                       size_t source_size)
 {
   for(size_t i = 0; i < source_size; i++)

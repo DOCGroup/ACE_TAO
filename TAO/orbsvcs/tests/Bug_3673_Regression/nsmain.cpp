@@ -25,7 +25,7 @@ private:
 };
 
 TestTask::TestTask (int argc, ACE_TCHAR **argv)
- : namingServiceA_("NamingORBA", argc, argv, 9931),
+ : namingServiceA_ ("NamingORBA", argc, argv, 9931),
    namingServiceB_("NamingORBB", argc, argv, 9932)
 {
   orb_ = CORBA::ORB_init (argc, argv, "ServerORB");
@@ -42,7 +42,7 @@ void TestTask::end()
 int
 TestTask::parse_args (int argc, ACE_TCHAR **argv)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:s:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:s:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -60,7 +60,8 @@ TestTask::parse_args (int argc, ACE_TCHAR **argv)
   return 0;
 }
 
-int TestTask::svc()
+int
+TestTask::svc ()
 {
   try {
     // Start the Naming Service tasks
@@ -167,12 +168,12 @@ int TestTask::svc()
         namingServiceB_.end();
       }
 
-    return 0;
-  }
-  catch (CORBA::Exception const& ex)
-  {
-    ex._tao_print_exception ("CORBA exception: ");
-  }
+      return 0;
+    }
+  catch (CORBA::Exception const &ex)
+    {
+      ex._tao_print_exception ("CORBA exception: ");
+    }
 
   return -1;
 }
@@ -181,7 +182,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   // Start the Test task
   TestTask test_ (argc, argv);
-  if (test_.activate() == -1)
+  if (test_.activate () == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "Unable to start test task.\n"), -1);
     }

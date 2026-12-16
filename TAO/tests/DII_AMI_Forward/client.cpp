@@ -16,7 +16,7 @@ int do_shutdown = 0;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("xk:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("xk:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -61,16 +61,15 @@ do_primary_test (CORBA::Object_var &server,
           return;
         }
 
-      ACE_DEBUG((LM_DEBUG,"Client sending test string\n"));
+      ACE_DEBUG ((LM_DEBUG,"Client sending test string\n"));
       CORBA::String_var test_string = CORBA::string_dup ("123 look at me");
       req->add_in_arg ("text") <<=
-        CORBA::Any::from_string(test_string.in(),30);
-      req->sendc(callback.in());
+        CORBA::Any::from_string (test_string.in (), 30);
+      req->sendc (callback.in ());
     }
   catch (CORBA::Exception const &ex)
     {
-      ACE_ERROR ((LM_ERROR,
-                  "Client caught exception: %C\n",ex._name()));
+      ACE_ERROR ((LM_ERROR, "Client caught exception: %C\n",ex._name()));
     }
 }
 
@@ -81,9 +80,9 @@ int do_shutdown_test (CORBA::Object_var &server)
   try
     {
       CORBA::Request_var req = server->_request("shutdown");
-      req->invoke();
+      req->invoke ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client: exception caught during shutdown - ");
       return 1;
@@ -92,7 +91,7 @@ int do_shutdown_test (CORBA::Object_var &server)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int result = 0;
 
@@ -108,7 +107,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var root =
-        PortableServer::POA::_narrow (obj.in());
+        PortableServer::POA::_narrow (obj.in ());
 
       PortableServer::POAManager_var pm = root->the_POAManager();
       pm->activate();
@@ -127,7 +126,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         result = do_shutdown_test (server);
 
       ACE_DEBUG ((LM_DEBUG,"Shutting down and destrying ORB.\n"));
-      orb->destroy();
+      orb->destroy ();
       ACE_DEBUG ((LM_DEBUG,"ORB destroyed\n"));
     }
   catch (const ::CORBA::Exception &ex)

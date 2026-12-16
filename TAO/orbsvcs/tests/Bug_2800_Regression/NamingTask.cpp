@@ -21,18 +21,20 @@ NamingTask::NamingTask (const char* orbname, int argc, ACE_TCHAR **argv, unsigne
   delete [] my_argv;
 }
 
-void NamingTask::waitInit ()
+void
+NamingTask::waitInit ()
 {
   // Wait for Naming Service initialized.
   while (! initialized_) {
-    ACE_OS::sleep(ACE_Time_Value(0, 100 * 1000));
+    ACE_OS::sleep (ACE_Time_Value (0, 100 * 1000));
   }
 }
 
-void NamingTask::end()
+void
+NamingTask::end ()
 {
   orb_->shutdown(0);
-  this->wait();
+  this->wait ();
 }
 
 char const* NamingTask::ior()
@@ -40,11 +42,12 @@ char const* NamingTask::ior()
   return ior_.in ();
 }
 
-int NamingTask::svc()
+int
+NamingTask::svc ()
 {
   try {
     // Get reference to Root POA
-    CORBA::Object_var obj = orb_->resolve_initial_references("RootPOA");
+    CORBA::Object_var obj = orb_->resolve_initial_references ("RootPOA");
     PortableServer::POA_var poa = PortableServer::POA::_narrow(obj.in());
 
     // Activate POA Manager
@@ -78,7 +81,7 @@ int NamingTask::svc()
   catch (const CORBA::Exception& ex)
   {
       ex._tao_print_exception ("NamingTask::svc() CORBA::Exception: ");
-  }
+    }
 
   return -1;
 }

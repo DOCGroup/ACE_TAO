@@ -13,7 +13,8 @@
 #endif /* __ACE_INLINE__ */
 
 void
-DSI_Simple_Server::_dispatch (TAO_ServerRequest &request, TAO::Portable_Server::Servant_Upcall *)
+DSI_Simple_Server::_dispatch (TAO_ServerRequest &request,
+                              TAO::Portable_Server::Servant_Upcall *)
 {
   // No need to do any of this if the client isn't waiting.
   if (request.response_expected ())
@@ -46,13 +47,12 @@ DSI_Simple_Server::_dispatch (TAO_ServerRequest &request, TAO::Portable_Server::
       TAO_AMH_DSI_Response_Handler_ptr rh_ptr;
       ACE_NEW (rh_ptr, TAO_AMH_DSI_Response_Handler(request));
 
-      TAO_AMH_DSI_Response_Handler_var rh(rh_ptr);
+      TAO_AMH_DSI_Response_Handler_var rh (rh_ptr);
       rh->init (request, 0);
       // Delegate to user.
       this->invoke (dsi_request, rh.in());
     }
-  catch (CORBA::Exception const& ex)
-
+  catch (CORBA::Exception const &ex)
     {
       // Only if the client is waiting.
       if (request.response_expected () && !request.sync_with_server ())
@@ -99,10 +99,10 @@ DSI_Simple_Server::invoke (CORBA::ServerRequest_ptr request,
       // Updates the byte order state, if necessary.
       TAO_DII_Reply_Handler_ptr rh_ptr;
       ACE_NEW (rh_ptr, My_DII_Reply_Handler (rph, this->orb_));
-      TAO_DII_Reply_Handler_var rh(rh_ptr);
-      target_request->sendc (rh.in());
+      TAO_DII_Reply_Handler_var rh (rh_ptr);
+      target_request->sendc (rh.in ());
     }
-  catch (CORBA::UNKNOWN const&)
+  catch (CORBA::UNKNOWN const &)
     {
       // Outgoing reply must have the same byte order as the incoming one.
       request->_tao_reply_byte_order (target_request->_tao_byte_order ());

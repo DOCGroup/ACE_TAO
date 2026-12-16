@@ -36,11 +36,11 @@ public:
   TAO_CEC_TypedEvent ();
 
   TAO_CEC_TypedEvent (CORBA::NVList_ptr list,
-                      char const * operation);
+                      char const *operation);
 
   TAO_CEC_TypedEvent (TAO_CEC_TypedEvent const &) = default;
 
-  TAO_CEC_TypedEvent & operator= (TAO_CEC_TypedEvent const &);
+  TAO_CEC_TypedEvent &operator= (TAO_CEC_TypedEvent const &);
 
 private:
   /// Only the ProxyPushSupplier can read the private fields.

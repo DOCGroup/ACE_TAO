@@ -33,24 +33,24 @@ public:
   /// Since the source *must be* UTF-8, there is no conversion required.
   /// This method just copies the source to the target given that there
   /// is enough space.
-  Result to_utf8 (void const* source,
+  Result to_utf8 (void const *source,
                   size_t source_size,
-                  ACE_Byte* target,
+                  ACE_Byte *target,
                   size_t target_size,
                   bool strict = true) override;
 
   /// Utilize the native converter to convert the UTF-8 source into an
   /// alternate encoding and store it in the provided target buffer.
-  Result from_utf8 (ACE_Byte const* source,
+  Result from_utf8 (ACE_Byte const *source,
                     size_t source_size,
-                    void* target,
+                    void *target,
                     size_t target_size,
                     bool strict = true) override;
 
   /// This factory helper method determines if the source stream is UTF-8
   /// encoded.  If it is, allocate an ACE_UTF8_Encoding_Converter and
   /// return it.  The caller then owns the allocated object.
-  static ACE_UTF8_Encoding_Converter* encoded (ACE_Byte const* source,
+  static ACE_UTF8_Encoding_Converter *encoded (ACE_Byte const *source,
                                                size_t source_size);
 
 private:

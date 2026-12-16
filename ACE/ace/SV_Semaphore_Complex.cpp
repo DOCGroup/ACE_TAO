@@ -122,9 +122,9 @@ ACE_SV_Semaphore_Complex::open (key_t k,
 
       if (semval == -1)
 #ifdef ACE_HAS_SYSV_IPC
-        return this->init ();
+          return this->init ();
 #else
-        return -1;
+          return -1;
 #endif
       else if (semval == 0)
         {
@@ -158,9 +158,9 @@ ACE_SV_Semaphore_Complex::open (key_t k,
       if (ACE_OS::semop (this->internal_id_,
                          &ACE_SV_Semaphore_Complex::op_open_[0], 1) < 0)
 #ifdef ACE_HAS_SYSV_IPC
-        return this->init ();
+          return this->init ();
 #else
-        return -1;
+          return -1;
 #endif
       return 0;
     }

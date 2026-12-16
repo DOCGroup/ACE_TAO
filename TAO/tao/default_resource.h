@@ -53,13 +53,13 @@ public:
   ~TAO_Codeset_Parameters ();
 
   /// The native codeset (getter)
-  ACE_TCHAR const* native ();
+  ACE_TCHAR const *native ();
 
   /// The native codeset (setter)
-  void native (ACE_TCHAR const* n);
+  void native (ACE_TCHAR const *n);
 
   /// Add a new codeset
-  void add_translator (ACE_TCHAR const* name);
+  void add_translator (ACE_TCHAR const *name);
 
   using iterator = ACE_Unbounded_Queue_Iterator<ACE_TCHAR*>;
 
@@ -197,8 +197,8 @@ protected:
   /// Add a Parser name to the list of Parser names.
   int add_to_ior_parser_names (char const *);
 
-  void report_option_value_error (ACE_TCHAR const* option_name,
-                                  ACE_TCHAR const* option_value);
+  void report_option_value_error (ACE_TCHAR const *option_name,
+                                  ACE_TCHAR const *option_value);
 
 protected:
   /// The type of data blocks that the ORB should use

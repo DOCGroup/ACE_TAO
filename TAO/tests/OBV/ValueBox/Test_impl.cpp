@@ -92,7 +92,7 @@ Test_impl::string_op1 (::VBstring * p1,
 }
 
 char *
-Test_impl::string_op2 (char const * p1,
+Test_impl::string_op2 (char const *p1,
                        char *& p2,
                        CORBA::String_out p3)
 {
@@ -138,7 +138,7 @@ Test_impl::seq_op1 (::VBseqlong * p1,
 }
 
 void
-Test_impl::seq_op2 (::TDseqlong const & p1,
+Test_impl::seq_op2 (::TDseqlong const &p1,
                     ::TDseqlong & p2,
                     ::TDseqlong_out p3)
 {
@@ -183,7 +183,7 @@ Test_impl::struct_op1 (::VBfixed_struct1 * p1,
 }
 
 void
-Test_impl::struct_op2 (::Fixed_Struct1 const & p1,
+Test_impl::struct_op2 (::Fixed_Struct1 const &p1,
                        ::Fixed_Struct1 & p2,
                        ::Fixed_Struct1_out p3)
 {
@@ -216,7 +216,7 @@ Test_impl::struct_op3 (::VBvariable_struct1 * p1,
 }
 
 void
-Test_impl::struct_op4 (::Variable_Struct1 const & p1,
+Test_impl::struct_op4 (::Variable_Struct1 const &p1,
                        ::Variable_Struct1 & p2,
                        ::Variable_Struct1_out p3)
 {
@@ -368,7 +368,7 @@ Test_impl::union_op1 (::VBfixed_union1 * p1,
 }
 
 void
-Test_impl::union_op2 (::Fixed_Union1 const & p1,
+Test_impl::union_op2 (::Fixed_Union1 const &p1,
                       ::Fixed_Union1 & p2,
                       ::Fixed_Union1_out p3)
 {
@@ -434,7 +434,7 @@ Test_impl::union_op3 (::VBvariable_union1 * p1,
 }
 
 void
-Test_impl::union_op4 (::Variable_Union1 const & p1,
+Test_impl::union_op4 (::Variable_Union1 const &p1,
                       ::Variable_Union1 & p2,
                       ::Variable_Union1_out p3)
 {

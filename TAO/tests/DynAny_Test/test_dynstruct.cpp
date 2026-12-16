@@ -233,7 +233,7 @@ Test_DynStruct::run_test ()
               ts_out2 = 0;
             }
         }
-      catch (CORBA::TypeCode::BadKind const& )
+      catch (CORBA::TypeCode::BadKind const & )
         {
         }
 
@@ -363,7 +363,7 @@ Test_DynStruct::run_test ()
         ++this->error_count_;
       }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("test_dynstruct::run_test");
       ++this->error_count_;

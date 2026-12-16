@@ -46,7 +46,7 @@ TAO_CEC_TypedSupplierAdmin::shutdown ()
 
 CosTypedEventChannelAdmin::TypedProxyPushConsumer_ptr
 TAO_CEC_TypedSupplierAdmin::obtain_typed_push_consumer (
-    char const * supported_interface)
+    char const *supported_interface)
 
 {
   int result = this->typed_event_channel_->supplier_register_supported_interface (supported_interface);

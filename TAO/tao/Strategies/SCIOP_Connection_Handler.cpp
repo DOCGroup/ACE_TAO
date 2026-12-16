@@ -239,7 +239,8 @@ TAO_SCIOP_Connection_Handler::open (void*)
       TAOLIB_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("TAO (%P|%t) - SCIOP_Connection_Handler::open, SCIOP ")
                   ACE_TEXT ("connection to peer <%s> on [%H]\n"),
-                  client, this->peer ().get_handle ()));
+                  client,
+                  this->peer ().get_handle ()));
     }
 
   // Set that the transport is now connected, if fails we return -1

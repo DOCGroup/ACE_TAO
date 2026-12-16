@@ -120,7 +120,7 @@ ACE_IBM1047_ISO8859::read_string (ACE_InputCDR& in,
         {
           x.resize (len);
         }
-      catch (std::bad_alloc const&)
+      catch (std::bad_alloc const &)
         {
           return false;
         }
@@ -168,7 +168,7 @@ ACE_IBM1047_ISO8859::write_char (ACE_OutputCDR& out,
 ACE_CDR::Boolean
 ACE_IBM1047_ISO8859::write_string (ACE_OutputCDR& out,
                                    ACE_CDR::ULong len,
-                                   ACE_CDR::Char const* x)
+                                   ACE_CDR::Char const * x)
 {
   if (out.write_ulong (len + 1))
     return this->write_char_array (out, x, len + 1);
@@ -177,7 +177,7 @@ ACE_IBM1047_ISO8859::write_string (ACE_OutputCDR& out,
 
 ACE_CDR::Boolean
 ACE_IBM1047_ISO8859::write_char_array (ACE_OutputCDR& out,
-                                       ACE_CDR::Char const* x,
+                                       ACE_CDR::Char const * x,
                                        ACE_CDR::ULong len)
 {
   char *buf = nullptr;
@@ -256,7 +256,7 @@ ACE_ISO8859_IBM1047::read_string (ACE_InputCDR& in,
         {
           x.resize (len);
         }
-      catch (std::bad_alloc const&)
+      catch (std::bad_alloc const &)
         {
           return false;
         }
@@ -304,7 +304,7 @@ ACE_ISO8859_IBM1047::write_char (ACE_OutputCDR &out,
 ACE_CDR::Boolean
 ACE_ISO8859_IBM1047::write_string (ACE_OutputCDR& out,
                                    ACE_CDR::ULong len,
-                                   ACE_CDR::Char const* x)
+                                   ACE_CDR::Char const * x)
 {
   if (out.write_ulong (len + 1))
     return this->write_char_array (out, x, len + 1);

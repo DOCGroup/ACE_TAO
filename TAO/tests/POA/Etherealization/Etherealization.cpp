@@ -70,7 +70,7 @@ Servant_Activator::incarnate (PortableServer::ObjectId const &id,
 
 void
 Servant_Activator::etherealize (PortableServer::ObjectId const &id,
-                                PortableServer::POA_ptr ,
+                                PortableServer::POA_ptr,
                                 PortableServer::Servant servant,
                                 CORBA::Boolean,
                                 CORBA::Boolean)
@@ -91,7 +91,7 @@ Servant_Activator::etherealize (PortableServer::ObjectId const &id,
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -208,7 +208,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

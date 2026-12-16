@@ -17,7 +17,7 @@ void invoke_requests (int argc,
                       Web_Server::Iterator_Factory_ptr f);
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -167,7 +167,7 @@ void invoke_requests (int argc,
 
       // This ends up being an AMI call, so it won't block.
       handler->run (request_count,
-                    ACE_TEXT_ALWAYS_CHAR(argv[i + 1]),
+                    ACE_TEXT_ALWAYS_CHAR (argv[i + 1]),
                     factory.in ());
     }
 }

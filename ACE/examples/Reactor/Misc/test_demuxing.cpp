@@ -166,8 +166,7 @@ public:
   STDIN_Handler ();
   ~STDIN_Handler () override;
   int handle_input (ACE_HANDLE) override;
-  int handle_timeout (ACE_Time_Value const &,
-                              void const *arg) override;
+  int handle_timeout (ACE_Time_Value const &, void const *arg) override;
 };
 
 STDIN_Handler::STDIN_Handler ()
@@ -210,8 +209,7 @@ STDIN_Handler::~STDIN_Handler ()
 }
 
 int
-STDIN_Handler::handle_timeout (ACE_Time_Value const &tv,
-                               void const *)
+STDIN_Handler::handle_timeout (ACE_Time_Value const &tv, void const *)
 {
   ACE_DEBUG ((LM_DEBUG,
               "(%t) timeout occurred at %d sec, %d usec\n",
@@ -281,7 +279,8 @@ Message_Handler::Message_Handler ()
                             ACE_Event_Handler::READ_MASK)
 {
   // Set this to the Reactor notification strategy.
-  this->msg_queue ()->notification_strategy (std::addressof (this->notification_strategy_));
+  this->msg_queue ()->notification_strategy (
+    std::addressof (this->notification_strategy_));
 
   if (this->activate ())
     ACE_ERROR ((LM_ERROR,

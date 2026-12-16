@@ -122,7 +122,7 @@ class Filter_StructuredPushConsumer
 {
  public:
   /// Constructor.
-  Filter_StructuredPushConsumer (FilterClient* filter, char const *my_name);
+  Filter_StructuredPushConsumer (FilterClient *filter, char const *my_name);
 
   /// Connect the Consumer to the EventChannel.
   /// Creates a new proxy supplier and connects to it.
@@ -153,7 +153,7 @@ protected:
   // = NotifyPublish method
     void offer_change (
         CosNotification::EventTypeSeq const & added,
-        CosNotification::EventTypeSeq const & removed) override;
+        CosNotification::EventTypeSeq const &removed) override;
 
   // = StructuredPushSupplier methods
   void push_structured_event (
@@ -199,7 +199,7 @@ protected:
   // = NotifySubscribe
   void subscription_change (
         CosNotification::EventTypeSeq const & added,
-        CosNotification::EventTypeSeq const & removed) override;
+        CosNotification::EventTypeSeq const &removed) override;
 
   // = StructuredPushSupplier method
   void disconnect_structured_push_supplier () override;

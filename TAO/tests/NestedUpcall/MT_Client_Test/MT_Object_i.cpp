@@ -26,7 +26,7 @@ MT_Object_i::~MT_Object_i ()
 
 CORBA::Long
 MT_Object_i::yadda (CORBA::Long hop_count,
-                       MT_Object_ptr partner)
+                    MT_Object_ptr partner)
 {
 #if 0
   ACE_DEBUG ((LM_DEBUG,

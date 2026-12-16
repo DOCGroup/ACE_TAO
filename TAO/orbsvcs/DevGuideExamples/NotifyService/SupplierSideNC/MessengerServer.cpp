@@ -9,7 +9,7 @@ const ACE_TCHAR *ior_output_file = ACE_TEXT ("Messenger.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -63,7 +63,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
     // Bind it in the Naming Service.
     CosNaming::Name name;
     name.length (1);
-    name[0].id = CORBA::string_dup("MessengerService");
+    name[0].id = CORBA::string_dup ("MessengerService");
     rootNC->rebind(name, messenger_obj.in());
 
     CORBA::String_var str = orb->object_to_string (messenger_obj.in());

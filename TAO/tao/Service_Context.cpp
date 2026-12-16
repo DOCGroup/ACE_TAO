@@ -81,7 +81,7 @@ TAO_Service_Context::set_context (IOP::ServiceContext const &context,
 }
 
 void
-TAO_Service_Context::set_context_i (IOP::ServiceContext const& context)
+TAO_Service_Context::set_context_i (IOP::ServiceContext const &context)
 {
   // @@ TODO Some contexts can show up multiple times, others
   //    can't find out and take appropriate action.
@@ -98,7 +98,7 @@ TAO_Service_Context::set_context_i (IOP::ServiceContext const& context)
 }
 
 void
-TAO_Service_Context::set_context_i (IOP::ServiceContext& context)
+TAO_Service_Context::set_context_i (IOP::ServiceContext &context)
 {
   for (CORBA::ULong i = 0; i != this->service_context_.length (); ++i)
     {
@@ -116,7 +116,7 @@ TAO_Service_Context::set_context_i (IOP::ServiceContext& context)
 }
 
 void
-TAO_Service_Context::add_context_i (IOP::ServiceContext& context)
+TAO_Service_Context::add_context_i (IOP::ServiceContext &context)
 {
   // @@ TODO Some contexts can show up multiple times, others
   //    can't find out and take appropriate action.
@@ -130,7 +130,7 @@ TAO_Service_Context::add_context_i (IOP::ServiceContext& context)
 }
 
 void
-TAO_Service_Context::add_context_i (IOP::ServiceContext const& context)
+TAO_Service_Context::add_context_i (IOP::ServiceContext const &context)
 {
   // @@ TODO Some contexts can show up multiple times, others
   //    can't find out and take appropriate action.
@@ -140,7 +140,7 @@ TAO_Service_Context::add_context_i (IOP::ServiceContext const& context)
 }
 
 int
-TAO_Service_Context::get_context (IOP::ServiceContext& context) const
+TAO_Service_Context::get_context (IOP::ServiceContext &context) const
 {
   for (CORBA::ULong i = 0; i != this->service_context_.length (); ++i)
     {
@@ -192,13 +192,13 @@ TAO_Service_Context::get_context (IOP::ServiceId id,
 }
 
 int
-TAO_Service_Context::encode (TAO_OutputCDR& cdr) const
+TAO_Service_Context::encode (TAO_OutputCDR &cdr) const
 {
   return (cdr << this->service_context_);
 }
 
 int
-TAO_Service_Context::decode (TAO_InputCDR& cdr)
+TAO_Service_Context::decode (TAO_InputCDR &cdr)
 {
   if (!(cdr >> this->service_context_))
     {

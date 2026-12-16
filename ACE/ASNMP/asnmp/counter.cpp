@@ -30,7 +30,7 @@ Counter32::Counter32( const unsigned long i):SnmpUInt32(i)
 }
 
 // copy constructor
-Counter32::Counter32( Counter32 const &c)
+Counter32::Counter32 (Counter32 const &c)
   : SnmpUInt32 (c)
 {
    this->smival.value.uNumber = c.smival.value.uNumber;
@@ -46,7 +46,7 @@ SmiUINT32 Counter32::get_syntax()
 
 /// General assignment from any value.
 SnmpSyntax& Counter32::operator=( SnmpSyntax &in_val){
-  if ( this == std::addressof (in_val) )        // handle assignment from itself
+  if (this == std::addressof (in_val))        // handle assignment from itself
       return *this;
 
   valid_flag = 0;               // will get set true if really valid
@@ -76,7 +76,7 @@ Counter32& Counter32::operator=( const unsigned long int i)
 }
 
 /// Overloaded assignment.
-Counter32& Counter32::operator=( Counter32 const &uli)
+Counter32 &Counter32::operator= (Counter32 const &uli)
 {
   this->smival.value.uNumber = uli.smival.value.uNumber;
   return *this;

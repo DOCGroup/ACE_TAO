@@ -18,8 +18,7 @@
 
 using namespace CORBA;
 
-int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -37,7 +36,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       return 0;
     }
-  catch (CORBA::Exception const& e)
+  catch (CORBA::Exception const &e)
     {
       e._tao_print_exception ("test:");
     }

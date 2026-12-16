@@ -35,7 +35,7 @@ usage (ACE_TCHAR const * cmd)
 
 void
 parse_args (int argc,
-            ACE_TCHAR *argv[],
+            ACE_TCHAR * argv[],
             int & default_strategy)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:s:i:t:h"));
@@ -102,7 +102,7 @@ TAO_LB_run_load_manager (void * orb_arg)
     {
       orb->run ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("TAO Load Manager");
 
@@ -266,7 +266,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 //     {
 //       ORBSVCS_DEBUG ((LM_DEBUG, "Property ----> %s\n", ex.nam[0].id.in ()));
 //     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("TAO Load Manager");
 

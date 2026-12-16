@@ -7,12 +7,12 @@
 class ServerInterceptor
 : public PortableInterceptor::ServerRequestInterceptor
 {
- public:
+public:
   ServerInterceptor ();
 
   ~ServerInterceptor () override;
 
-  char * name () override;
+  char *name () override;
 
   void destroy () override;
 

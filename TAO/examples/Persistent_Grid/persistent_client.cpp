@@ -3,7 +3,7 @@
 // The "persistent client" program for the application.
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   Persistent_Client_i client;
 

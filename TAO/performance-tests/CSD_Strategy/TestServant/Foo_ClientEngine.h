@@ -16,14 +16,14 @@ class CSD_PT_TestServant_Export Foo_ClientEngine : public ClientEngine
 {
 public:
   Foo_ClientEngine(Foo_ptr obj, unsigned  client_id = 0);
-  ~Foo_ClientEngine() override;
+  ~Foo_ClientEngine () override;
 
-  bool execute(unsigned num_loops) override;
+  bool execute (unsigned num_loops) override;
 
-  static void expected_results(Foo_Statistics& stats);
+  static void expected_results (Foo_Statistics& stats);
 
 private:
-  Foo_var  obj_;
+  Foo_var obj_;
   unsigned client_id_;
 };
 

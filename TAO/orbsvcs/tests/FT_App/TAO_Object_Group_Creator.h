@@ -44,15 +44,15 @@ namespace TAO
     /////////////////
     // functionality
     CORBA::Object_ptr create_group(
-        char const * role,
+        char const *role,
         int write_iors);
 
     /////////////////
     // functionality
     CORBA::Object_ptr create_infrastructure_managed_group(
-        char const * type_id);
+        char const *type_id);
 
-    int unregister_role(char const * role);
+    int unregister_role(char const *role);
 
     ////////////
     // shut down
@@ -61,12 +61,12 @@ namespace TAO
     /////////////////
     // implementation
   private:
-    int write_ior_file(char const * outputFile, char const * ior);
+    int write_ior_file(char const *outputFile, char const *ior);
 
   int create_detector_for_replica (
     CORBA::Object_ptr replica,
-    char const * role,
-    char const * type_id,
+    char const *role,
+    char const *type_id,
     PortableGroup::ObjectGroupId group_id,
     PortableGroup::Location const & location);
 

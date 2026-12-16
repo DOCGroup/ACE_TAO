@@ -25,17 +25,15 @@ namespace TAO
 {
   class TAO_TESTCOMPRESSOR_Export TestCompressor : public BaseCompressor
   {
-    public:
-      TestCompressor (::Compression::CompressorFactory_ptr compressor_factory,
-                      ::Compression::CompressionLevel compression_level);
+  public:
+    TestCompressor (::Compression::CompressorFactory_ptr compressor_factory,
+                    ::Compression::CompressionLevel compression_level);
 
-      void compress (
-          ::Compression::Buffer const &,
-          ::Compression::Buffer &) override;
+    void compress (::Compression::Buffer const &,
+                   ::Compression::Buffer &) override;
 
-      void decompress (
-          ::Compression::Buffer const &,
-          ::Compression::Buffer &) override;
+    void decompress (::Compression::Buffer const &,
+                     ::Compression::Buffer &) override;
   };
 }
 

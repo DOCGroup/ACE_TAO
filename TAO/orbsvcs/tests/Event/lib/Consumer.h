@@ -38,7 +38,7 @@ public:
   /// ConsumerAdmin, we do the rest.
   virtual void connect (
       RtecEventChannelAdmin::ConsumerAdmin_ptr consumer_admin,
-      RtecEventChannelAdmin::ConsumerQOS const& qos,
+      RtecEventChannelAdmin::ConsumerQOS const & qos,
       int shutdown_event_type);
 
   /**
@@ -47,7 +47,7 @@ public:
    * tests).
    */
   virtual void connect (
-      RtecEventChannelAdmin::ConsumerQOS const& qos,
+      RtecEventChannelAdmin::ConsumerQOS const & qos,
       int shutdown_event_type);
 
   /// returns 0 if it is not connected
@@ -65,13 +65,13 @@ public:
 
   /// Printout the statistics
   virtual void dump_results (
-    ACE_TCHAR const* name,
+    ACE_TCHAR const *name,
     ACE_High_Res_Timer::global_scale_factor_type global_scale_factor);
 
   // = The RtecEventComm::PushConsumer methods
 
   /// The skeleton methods.
-  void push (RtecEventComm::EventSet const& events) override;
+  void push (RtecEventComm::EventSet const & events) override;
   void disconnect_push_consumer () override;
 
 private:

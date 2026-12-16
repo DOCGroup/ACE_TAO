@@ -60,19 +60,19 @@
   void
   ClientRequest_Interceptor::receive_reply (
     PortableInterceptor::ClientRequestInfo_ptr)
-  {
+{
   // No-op
-  }
+}
 
-  void
-  ClientRequest_Interceptor::receive_other (
+void
+ClientRequest_Interceptor::receive_other (
     PortableInterceptor::ClientRequestInfo_ptr)
-  {
+{
   // No-op
-  }
+}
 
-  void
-  ClientRequest_Interceptor::receive_exception (
+void
+ClientRequest_Interceptor::receive_exception (
     PortableInterceptor::ClientRequestInfo_ptr ri)
   {
     // Print debug

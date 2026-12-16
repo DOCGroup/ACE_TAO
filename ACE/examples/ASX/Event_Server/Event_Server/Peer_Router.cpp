@@ -138,7 +138,7 @@ Peer_Router_Context::~Peer_Router_Context ()
                     ACE_TEXT ("(%t) closing down peer on handle %H\n"),
                     ss->ext_id_));
 
-      if (ACE_Reactor::instance ()->remove_handler(ss->ext_id_,
+      if (ACE_Reactor::instance ()->remove_handler (ss->ext_id_,
                                                    ACE_Event_Handler::READ_MASK) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%t) p\n"),
@@ -293,7 +293,8 @@ Peer_Handler::handle_input (ACE_HANDLE h)
                           -1);
 
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) shutting down handle %H\n"), h));
+                  ACE_TEXT ("(%t) shutting down handle %H\n"),
+                  h));
       // Instruct the <ACE_Reactor> to deregister us by returning -1.
       return -1;
     }

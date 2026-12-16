@@ -9,7 +9,7 @@ bool remove_object = false;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:r"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:r"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -38,7 +38,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -78,7 +78,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (remove_object)
       {
           PortableServer::ObjectId_var oid = root_poa->reference_to_id(server.in());
-          root_poa->deactivate_object(oid.in());
+          root_poa->deactivate_object (oid.in ());
           ACE_DEBUG ((LM_DEBUG,
                       "server (%P) deactivated object immediately\n"
                     ));
@@ -104,7 +104,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->run ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

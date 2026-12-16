@@ -26,7 +26,7 @@ public:
   ~TAO_CosEC_PushConsumerWrapper () override = default;
   // Destructor.
 
-  void push (RtecEventComm::EventSet const & data) override;
+  void push (RtecEventComm::EventSet const &data) override;
 
   /// Disconnects the consumer from the event channel.
   void disconnect_push_consumer () override;
@@ -48,7 +48,7 @@ TAO_CosEC_PushConsumerWrapper::TAO_CosEC_PushConsumerWrapper
 }
 
 void
-TAO_CosEC_PushConsumerWrapper::push (RtecEventComm::EventSet const& set)
+TAO_CosEC_PushConsumerWrapper::push (RtecEventComm::EventSet const &set)
 {
   for (CORBA::ULong i = 0;
        i < set.length ();
@@ -58,7 +58,7 @@ TAO_CosEC_PushConsumerWrapper::push (RtecEventComm::EventSet const& set)
         {
           this->consumer_->push (set[i].data.any_value);
         }
-      catch (CORBA::Exception const&)
+      catch (CORBA::Exception const &)
         {
           // Ignore the exception...
         }
@@ -84,8 +84,8 @@ TAO_CosEC_PushConsumerWrapper::disconnect_push_consumer ()
 }
 
 TAO_CosEC_ProxyPushSupplier_i::TAO_CosEC_ProxyPushSupplier_i
-(RtecEventChannelAdmin::ConsumerQOS const &qos,
- RtecEventChannelAdmin::ProxyPushSupplier_ptr pps)
+  (RtecEventChannelAdmin::ConsumerQOS const &qos,
+   RtecEventChannelAdmin::ProxyPushSupplier_ptr pps)
   : qos_ (qos),
     pps_ (RtecEventChannelAdmin::ProxyPushSupplier::_duplicate (pps)),
     wrapper_ (0)
@@ -116,7 +116,7 @@ TAO_CosEC_ProxyPushSupplier_i::connect_push_consumer (CosEventComm::PushConsumer
   if (this->connected ())
     throw CosEventChannelAdmin::AlreadyConnected ();
 
-  if (push_consumer == CosEventComm::PushConsumer::_nil())
+  if (push_consumer == CosEventComm::PushConsumer::_nil ())
     throw CORBA::BAD_PARAM ();
 
   TAO_CosEC_PushConsumerWrapper *wrapper;
@@ -124,7 +124,7 @@ TAO_CosEC_ProxyPushSupplier_i::connect_push_consumer (CosEventComm::PushConsumer
                     TAO_CosEC_PushConsumerWrapper (push_consumer),
                     CORBA::NO_MEMORY ());
 
-  std::unique_ptr <TAO_CosEC_PushConsumerWrapper> auto_wrapper (wrapper);
+  std::unique_ptr<TAO_CosEC_PushConsumerWrapper> auto_wrapper (wrapper);
 
   // @@ This code is not exception safe.
   RtecEventComm::PushConsumer_ptr  rtecpushconsumer =

@@ -45,7 +45,7 @@ TAO_Target_Specification::target_specifier (IOP::IOR &ior,
 
 }
 
-ACE_INLINE TAO::ObjectKey const*
+ACE_INLINE TAO::ObjectKey const *
 TAO_Target_Specification::object_key ()
 {
   if (this->specifier_ == TAO_Target_Specification::Key_Addr)

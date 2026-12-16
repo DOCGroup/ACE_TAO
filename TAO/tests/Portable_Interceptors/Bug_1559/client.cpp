@@ -8,7 +8,7 @@ const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("ef:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("ef:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -46,7 +46,7 @@ run_test (Test_Interceptors::Visual_ptr server)
     {
       server->user ();
     }
-  catch (Test_Interceptors::Silly const&)
+  catch (Test_Interceptors::Silly const &)
     {
       ACE_DEBUG ((LM_DEBUG, "Caught Silly\n"));
     }
@@ -55,14 +55,14 @@ run_test (Test_Interceptors::Visual_ptr server)
     {
       server->system ();
     }
-  catch (CORBA::INV_OBJREF const&)
+  catch (CORBA::INV_OBJREF const &)
     {
       ACE_DEBUG ((LM_DEBUG, "Caught CORBA::INV_OBJREF\n"));
     }
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -102,7 +102,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception in client:");
       return 1;

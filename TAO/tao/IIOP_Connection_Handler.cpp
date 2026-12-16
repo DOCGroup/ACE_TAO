@@ -340,7 +340,8 @@ TAO_IIOP_Connection_Handler::open (void*)
       TAOLIB_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("TAO (%P|%t) - IIOP_Connection_Handler::open, IIOP ")
                   ACE_TEXT ("connection to peer <%s> on [%H]\n"),
-                  client_addr, this->peer ().get_handle ()));
+                  client_addr,
+                  this->peer ().get_handle ()));
     }
 
   // Set that the transport is now connected, if fails we return -1
@@ -582,8 +583,8 @@ TAO_IIOP_Connection_Handler::set_tos (int tos)
           if (TAO_debug_level)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT("TAO (%P|%t) - IIOP_Connection_Handler::")
-                          ACE_TEXT("set_dscp_codepoint -> IPV6_TCLASS not supported yet\n")));
+                             ACE_TEXT("TAO (%P|%t) - IIOP_Connection_Handler::")
+                             ACE_TEXT("set_dscp_codepoint -> IPV6_TCLASS not supported yet\n")));
             }
           return 0;
         }

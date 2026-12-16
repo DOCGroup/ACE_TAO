@@ -701,7 +701,7 @@ Server::cancel ()
 }
 
 void
-Server::addresses (ACE_INET_Addr const& peer, ACE_INET_Addr const&)
+Server::addresses (ACE_INET_Addr const & peer, ACE_INET_Addr const &)
 {
   ACE_TCHAR str[256];
   if (0 == peer.addr_to_string (str, sizeof (str) / sizeof (ACE_TCHAR)))
@@ -1055,7 +1055,7 @@ Connector::make_handler ()
 }
 
 int
-Connector::start (ACE_INET_Addr const& addr, int num)
+Connector::start (ACE_INET_Addr const & addr, int num)
 {
   if (num > MAX_CLIENTS)
     num = MAX_CLIENTS;
@@ -1181,7 +1181,7 @@ Client::close ()
 }
 
 void
-Client::addresses (ACE_INET_Addr const& /* peer */, ACE_INET_Addr const& local)
+Client::addresses (ACE_INET_Addr const & /* peer */, ACE_INET_Addr const & local)
 {
   ACE_TCHAR str[256];
   if (0 == local.addr_to_string (str, sizeof (str) / sizeof (ACE_TCHAR)))

@@ -103,7 +103,7 @@ run_test (Test_Interceptors::Secure_Vault_ptr server)
         }
       marker.dump_stats (ACE_TEXT ("Authenticate method  "), gsf, 2);
     }
-  catch (Test_Interceptors::Invalid const&)
+  catch (Test_Interceptors::Invalid const &)
     {
       ACE_DEBUG ((LM_DEBUG, "Invalid user\n"));
     }
@@ -140,7 +140,7 @@ run_test (Test_Interceptors::Secure_Vault_ptr server)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int priority =
     (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO)
@@ -206,10 +206,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       server->shutdown ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
-     return 1;
+      return 1;
     }
 
   return 0;

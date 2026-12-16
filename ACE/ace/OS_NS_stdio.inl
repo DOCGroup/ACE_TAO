@@ -154,11 +154,11 @@ ACE_OS::flock_destroy (ACE_OS::ace_flock_t *lock,
           if (unlink_file)
             ACE_OS::unlink (lock->lockname_);
 #if defined (ACE_HAS_ALLOC_HOOKS)
-          ACE_Allocator::instance()->free (
-            static_cast<void *> (const_cast<ACE_TCHAR *> (lock->lockname_)));
+      ACE_Allocator::instance()->free (
+        static_cast<void *> (const_cast<ACE_TCHAR *> (lock->lockname_)));
 #else
-          ACE_OS::free (
-            static_cast<void *> (const_cast<ACE_TCHAR *> (lock->lockname_)));
+      ACE_OS::free (
+        static_cast<void *> (const_cast<ACE_TCHAR *> (lock->lockname_)));
 #endif /* ACE_HAS_ALLOC_HOOKS */
         }
       lock->lockname_ = 0;

@@ -169,24 +169,24 @@ testBug1459 (int, ACE_TCHAR *[])
                       ACE_TEXT("DIOP_Factory globally\n")));
         }
 
-      ORBM->destroy();
+      ORBM->destroy ();
 
 #if TAO_HAS_UIOP == 1
-      ORBA->destroy();
+      ORBA->destroy ();
 #endif /* TAO_HAS_UIOP */
 
 #if defined (DO_1459_SSLIOP_TEST)
-      ORBB->destroy();
+      ORBB->destroy ();
 #endif
 
-      ORBC->destroy();
+      ORBC->destroy ();
 
-      ORBD->destroy();
+      ORBD->destroy ();
 
       if (error > 0)
         return -1;
     }
-  catch(CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Unhandled exception caught");
       return -1;
@@ -199,5 +199,5 @@ testBug1459 (int, ACE_TCHAR *[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  return testBug1459(argc, argv);
+  return testBug1459 (argc, argv);
 }

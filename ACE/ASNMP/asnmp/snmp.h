@@ -51,7 +51,7 @@ class ASNMP_Export Snmp_Result
 public:
   Snmp_Result ();
   virtual ~Snmp_Result();
-  virtual void result(Snmp *snmp, int result) = 0;
+  virtual void result (Snmp *snmp, int result) = 0;
 };
 
 // Snmp session class - supports Version 1 operations in blocking mode
@@ -68,7 +68,7 @@ class ASNMP_Export Snmp : public transaction_result
   unsigned hold_req_id_;
 public:
   Snmp(unsigned short port = INADDR_ANY);
-  ~Snmp() override;
+  ~Snmp () override;
 
   /// retrieve data from a peer agent for a given list of oid values
   /// default port 161
@@ -86,31 +86,31 @@ public:
   int set( Pdu &pdu, UdpTarget &target, Snmp_Result * cb = 0);
 
   /// send an SNMPv1 trap (unreliable) to a remote system (def port 162)
-  int trap( Pdu &pdu, UdpTarget &target);
+  int trap (Pdu &pdu, UdpTarget &target);
 
   /// status of object after construction
-  int valid() const;
+  int valid () const;
 
   /// given error code, return string reason
-  static char const * error_string(int code);
+  static char const *error_string (int code);
 
   /// retrieve a reason string if any of the above commands fail
-  char const * error_string();
+  char const *error_string ();
 
   /// for async transaction results
-  void result(transaction * t, int rc) override;
+  void result (transaction *t, int rc) override;
 
   /// allow the host name to be overriden
-  static void override_host_name(char const* name);
+  static void override_host_name (char const *name);
 
   /// returns the overriden host name
-  static void get_host_name(char* name, int len);
+  static void get_host_name (char *name, int len);
 
 protected:
-  void check_default_port(UdpTarget& target,unsigned short port=DEF_AGENT_PORT);
-  int run_transaction(Pdu& pdu, UdpTarget& target);
-  int run_transaction(Pdu& pdu, UdpTarget& target, Snmp_Result * cb);
-  int validate_args(Pdu const& pdu, UdpTarget const& target) const;
+  void check_default_port (UdpTarget &target, unsigned short port = DEF_AGENT_PORT);
+  int run_transaction (Pdu &pdu, UdpTarget &target);
+  int run_transaction (Pdu &pdu, UdpTarget &target, Snmp_Result *cb);
+  int validate_args (Pdu const &pdu, UdpTarget const &target) const;
 
   Snmp(const Snmp&);
 

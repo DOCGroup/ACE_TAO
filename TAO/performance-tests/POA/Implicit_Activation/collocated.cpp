@@ -109,7 +109,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ACE_NEW_RETURN (simple_impl,
                           Simple,
                           1);
-          PortableServer::ServantBase_var owner_transfer(simple_impl);
+          PortableServer::ServantBase_var owner_transfer (simple_impl);
 
           references[i] =
             simple_impl->_this ();

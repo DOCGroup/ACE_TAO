@@ -115,7 +115,7 @@ namespace TAO
      * validation.)
      */
     void set_type_properties (
-        char const *type_id,
+        char const * type_id,
         PortableGroup::Properties const & overrides);
 
     /**
@@ -136,7 +136,7 @@ namespace TAO
      * @returns a newly allocated PortableGroup::Properties that must be released by the caller.
      */
     PortableGroup::Properties * get_type_properties (
-        char const *type_id);
+        char const * type_id);
 
     /**
      * Export the property set in a PortableGroup::Properties format.
@@ -152,7 +152,7 @@ namespace TAO
      * @returns a pointer to a Property_Set owned by this Properties_Support object.
      */
     TAO::PG_Property_Set_var  find_typeid_properties (
-        char const *type_id);
+        char const * type_id);
 
     /**
      * Undefine default properties that appear in props.
@@ -165,7 +165,7 @@ namespace TAO
      * @param props a set of properties to be removed by name from the type_id set.
      */
     void remove_type_properties (
-        char const *type_id,
+        char const * type_id,
         PortableGroup::Properties const & props);
 
     ///////////////

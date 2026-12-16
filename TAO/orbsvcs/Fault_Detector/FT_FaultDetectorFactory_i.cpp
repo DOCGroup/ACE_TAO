@@ -84,7 +84,7 @@ TAO::FT_FaultDetectorFactory_i::~FT_FaultDetectorFactory_i ()
 ////////////////////////////////////////////
 // FT_FaultDetectorFactory_i private methods
 
-void TAO::FT_FaultDetectorFactory_i::shutdown_i()
+void TAO::FT_FaultDetectorFactory_i::shutdown_i ()
 {
   // assume mutex is locked
   for (size_t nDetector = 0; nDetector < this->detectors_.size(); ++nDetector)
@@ -97,7 +97,7 @@ void TAO::FT_FaultDetectorFactory_i::shutdown_i()
   }
 }
 
-int TAO::FT_FaultDetectorFactory_i::write_ior()
+int TAO::FT_FaultDetectorFactory_i::write_ior ()
 {
   int result = -1;
   FILE* out = ACE_OS::fopen (this->ior_output_file_, "w");
@@ -130,13 +130,13 @@ int TAO::FT_FaultDetectorFactory_i::parse_args (int argc, ACE_TCHAR * argv[])
     {
       case 'd':
       {
-        this->domain_ = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg ()));
+        this->domain_ = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()));
         break;
       }
       case 'l':
       {
         this->location_.length(1);
-        this->location_[0].id = CORBA::string_dup(ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg ()));
+        this->location_[0].id = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()));
         break;
       }
       case 'o':
@@ -177,7 +177,7 @@ int TAO::FT_FaultDetectorFactory_i::parse_args (int argc, ACE_TCHAR * argv[])
 
 char const * TAO::FT_FaultDetectorFactory_i::identity () const
 {
-  return this->identity_.c_str();
+  return this->identity_.c_str ();
 }
 
 int TAO::FT_FaultDetectorFactory_i::idle (int & result)
@@ -292,7 +292,7 @@ int TAO::FT_FaultDetectorFactory_i::init (CORBA::ORB_ptr orb)
         ORBSVCS_ERROR ((LM_ERROR,"FaultNotifier: Can't resolve ReplicationManager, It will not be registered.\n" ));
       }
     }
-    catch (CORBA::Exception const& ex)
+    catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "ReplicaFactory: Exception resolving ReplicationManager.  Factory will not be registered.\n");
@@ -361,8 +361,7 @@ int TAO::FT_FaultDetectorFactory_i::fini ()
   return 0;
 }
 
-
-CORBA::ULong TAO::FT_FaultDetectorFactory_i::allocate_id()
+CORBA::ULong TAO::FT_FaultDetectorFactory_i::allocate_id ()
 {
   CORBA::ULong id = this->detectors_.size();
   if (this->empty_slots_ != 0)
@@ -383,11 +382,13 @@ CORBA::ULong TAO::FT_FaultDetectorFactory_i::allocate_id()
   return id;
 }
 
-void TAO::FT_FaultDetectorFactory_i::remove_detector(CORBA::ULong id, TAO::Fault_Detector_i * detector)
+void TAO::FT_FaultDetectorFactory_i::remove_detector (
+  CORBA::ULong id,
+  TAO::Fault_Detector_i * detector)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->internals_);
 
-  if (id < this->detectors_.size())
+  if (id < this->detectors_.size ())
   {
     if(this->detectors_[id] == detector)
     {
@@ -592,9 +593,9 @@ CORBA::Object_ptr TAO::FT_FaultDetectorFactory_i::create_object (
     ORBSVCS_ERROR ((LM_ERROR,
       "New FaultDetector_i returned NULL.  Throwing ObjectNotCreated.\n"
       ));
-    throw PortableGroup::ObjectNotCreated();
+    throw PortableGroup::ObjectNotCreated ();
   }
-  std::unique_ptr<TAO::Fault_Detector_i> detector(pFD);
+  std::unique_ptr<TAO::Fault_Detector_i> detector (pFD);
 
   ACE_NEW_NORETURN ( factory_creation_id,
     PortableGroup::GenericFactory::FactoryCreationId);

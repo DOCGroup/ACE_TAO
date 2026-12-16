@@ -17,7 +17,7 @@
 /// The various config files have the same effect of loading 5
 /// new service objects.
 
-ACE_TCHAR const*
+ACE_TCHAR const *
 file_Service_Config_Test ()
 {
 #if defined (ACE_USES_WCHAR)
@@ -52,7 +52,7 @@ file_Service_Config_Test ()
 
 /// Loads dynamic services into a local repository and checks the service count.
 int
-testOpenDynamicServices (int , ACE_TCHAR *[])
+testOpenDynamicServices (int, ACE_TCHAR *[])
 {
   ACE_TRACE ("testOpenDynamicServices");
 
@@ -97,7 +97,7 @@ testOpenDynamicServices (int , ACE_TCHAR *[])
 /// Tests local loading and dependency registration for the
 /// ORBInitializer_Registry service.
 int
-testORBInitializer_Registry (int , ACE_TCHAR *[])
+testORBInitializer_Registry (int, ACE_TCHAR *[])
 {
   ACE_TRACE ("testORBInitializer_Registry");
 
@@ -118,9 +118,9 @@ testORBInitializer_Registry (int , ACE_TCHAR *[])
     }
 
   // Lookup it up.
-  TAO::ORBInitializer_Registry_Adapter* oir =
-    ACE_Dynamic_Service<TAO::ORBInitializer_Registry_Adapter>::instance
-    (one.get (), "ORBInitializer_Registry");
+  TAO::ORBInitializer_Registry_Adapter *oir =
+    ACE_Dynamic_Service<TAO::ORBInitializer_Registry_Adapter>::instance (
+      one.get (), "ORBInitializer_Registry");
 
 #if defined (TAO_AS_STATIC_LIBS)
   if ((oir == 0))
@@ -143,7 +143,7 @@ testORBInitializer_Registry (int , ACE_TCHAR *[])
   if (oir == 0)
     {
       one->process_directive (
-        ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE("ORBInitializer_Registry",
+        ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE ("ORBInitializer_Registry",
                                       "TAO_PI",
                                       TAO_VERSION,
                                       "_make_ORBInitializer_Registry",
@@ -193,7 +193,7 @@ testORBInitializer_Registry (int , ACE_TCHAR *[])
 
 // Right! It should not have been global.
   if (oir1 != 0)
-    ACE_ERROR_RETURN((LM_ERROR,
+    ACE_ERROR_RETURN ((LM_ERROR,
                       ACE_TEXT ("Unexpected to find ORBInitializer_Registry\n")),
                      -1);
 
@@ -208,7 +208,7 @@ testORBInitializer_Registry (int , ACE_TCHAR *[])
 
   // Right! That's local.
   if (oir2 == 0)
-    ACE_ERROR_RETURN((LM_ERROR,
+    ACE_ERROR_RETURN ((LM_ERROR,
                       ACE_TEXT ("Expected to find ORBInitializer_Registry locally\n")),
                      -1);
 
@@ -232,7 +232,7 @@ testORBInitializer_Registry (int , ACE_TCHAR *[])
   // ... and also one of the dependent static services
   if (0 == ACE_Dynamic_Service <ACE_Service_Object>::instance
       (one.get (), "CodecFactory_Loader"))
-    ACE_ERROR_RETURN((LM_ERROR,
+    ACE_ERROR_RETURN ((LM_ERROR,
                       ACE_TEXT ("Error: Expected to find CodecFactory_Loader locally\n")),
                      -1);
 
@@ -251,7 +251,7 @@ testORBInitializer_Registry (int , ACE_TCHAR *[])
 
   if (0 == ACE_Dynamic_Service <ACE_Service_Object>::instance
       (one.get (), "PolicyFactory_Loader"))
-    ACE_ERROR_RETURN((LM_ERROR,
+    ACE_ERROR_RETURN ((LM_ERROR,
                       ACE_TEXT ("Error: Expected to find PolicyFactory_Loader locally\n")),
                      -1);
 
@@ -264,7 +264,7 @@ testORBInitializer_Registry (int , ACE_TCHAR *[])
 /// Tests lifetime dependencies between a service object and its dynamic
 /// library.
 int
-testServiceDependency (int , ACE_TCHAR *[])
+testServiceDependency (int, ACE_TCHAR *[])
 {
   ACE_TRACE ("testServiceDependency");
 
@@ -286,7 +286,7 @@ testServiceDependency (int , ACE_TCHAR *[])
                                      "_make_TAO_Codeset_Manager_Factory",
                                      ""));
     if (result != 0)
-      ACE_ERROR_RETURN((LM_ERROR,
+      ACE_ERROR_RETURN ((LM_ERROR,
                         ACE_TEXT ("Expected to register TAO_Codeset successfuly\n")),
                        -1);
 
@@ -295,7 +295,7 @@ testServiceDependency (int , ACE_TCHAR *[])
       (one.get (), "TAO_Codeset");
 
     if (factory == 0)
-      ACE_ERROR_RETURN((LM_ERROR,
+      ACE_ERROR_RETURN ((LM_ERROR,
                         ACE_TEXT ("Expected to obtain an instance successfuly\n")),
                        -1);
 

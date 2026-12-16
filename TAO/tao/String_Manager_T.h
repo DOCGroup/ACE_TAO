@@ -63,7 +63,7 @@ public:
   }
 
   /// Assignment from var type will make a copy
-  inline String_Manager_T &operator= (typename s_traits::string_var const& value) {
+  inline String_Manager_T &operator= (typename s_traits::string_var const &value) {
     // Strongly exception safe by means of copy and non-throwing swap
     // technique.
     String_Manager_T <character_type> tmp (value.in ());
@@ -89,7 +89,7 @@ public:
   }
 
   /// Cast (read-only)
-  inline operator character_type const*() const {
+  inline operator character_type const *() const {
     return this->ptr_;
   }
 
@@ -128,12 +128,12 @@ private:
 
 inline bool operator< (TAO::String_Manager const &lhs, TAO::String_Manager const &rhs)
 {
-  return std::strcmp (lhs.in(), rhs.in ()) < 0;
+  return std::strcmp (lhs.in (), rhs.in ()) < 0;
 }
 
 inline bool operator< (TAO::WString_Manager const &lhs, TAO::WString_Manager const &rhs)
 {
-  return ACE_OS::strcmp (lhs.in(), rhs.in ()) < 0;
+  return ACE_OS::strcmp (lhs.in (), rhs.in ()) < 0;
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

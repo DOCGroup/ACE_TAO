@@ -127,8 +127,8 @@ ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::insert (ACE_TCHAR const *prev_name,
         if (next_mod == 0)
           return -1;
 
-        mod->link (next_mod);
-        prev_mod->link (mod);
+          mod->link (next_mod);
+          prev_mod->link (mod);
 
         if (mod->reader ()->open (mod->arg ()) == -1)
           return -1;
@@ -622,7 +622,8 @@ ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::~ACE_Stream ()
 }
 
 template <ACE_SYNCH_DECL, class TIME_POLICY>
-ACE_Stream_Iterator<ACE_SYNCH_USE, TIME_POLICY>::ACE_Stream_Iterator (ACE_Stream<ACE_SYNCH_USE, TIME_POLICY> const &sr)
+ACE_Stream_Iterator<ACE_SYNCH_USE, TIME_POLICY>::ACE_Stream_Iterator (
+  ACE_Stream<ACE_SYNCH_USE, TIME_POLICY> const &sr)
   : next_ (sr.stream_head_)
 {
   ACE_TRACE ("ACE_Stream_Iterator<ACE_SYNCH_USE, TIME_POLICY>::ACE_Stream_Iterator");

@@ -128,7 +128,7 @@ TAO_ECG_Mcast_EH::handle_input (ACE_HANDLE fd)
 
 void
 TAO_ECG_Mcast_EH::update_consumer (
-         RtecEventChannelAdmin::ConsumerQOS const& sub)
+         RtecEventChannelAdmin::ConsumerQOS const &sub)
 {
   Address_Set multicast_addresses;
 
@@ -142,13 +142,13 @@ TAO_ECG_Mcast_EH::update_consumer (
 
 void
 TAO_ECG_Mcast_EH::compute_required_subscriptions (
-    RtecEventChannelAdmin::ConsumerQOS const& sub,
+    RtecEventChannelAdmin::ConsumerQOS const &sub,
     Address_Set& multicast_addresses)
 {
   CORBA::ULong count = sub.dependencies.length ();
   for (CORBA::ULong i = 0; i != count; ++i)
     {
-      RtecEventComm::EventHeader const& header =
+      RtecEventComm::EventHeader const &header =
                            sub.dependencies[i].event.header;
       if (0 < header.type && header.type < ACE_ES_EVENT_UNDEFINED)
         {
@@ -249,11 +249,12 @@ TAO_ECG_Mcast_EH::add_new_subscriptions (Address_Set& multicast_addresses)
                     ACE_ERRNO_GET));
       }
 
-      if ( socket->enable (ACE_NONBLOCK) != 0 ) {
-        ORBSVCS_ERROR ((LM_ERROR,
-                    "Error: %d - Unable to enable nonblocking on mcast_eh\n",
-                    ACE_ERRNO_GET));
-      }
+      if (socket->enable (ACE_NONBLOCK) != 0)
+        {
+          ORBSVCS_ERROR ((LM_ERROR,
+                          "Error: %d - Unable to enable nonblocking on mcast_eh\n",
+                          ACE_ERRNO_GET));
+        }
 
       if (socket->join (new_subscription.mcast_addr, 1, this->net_if_) == -1) {
         ORBSVCS_ERROR ((LM_ERROR,
@@ -287,7 +288,7 @@ TAO_ECG_Mcast_EH::Observer::Observer (TAO_ECG_Mcast_EH* eh)
 
 void
 TAO_ECG_Mcast_EH::Observer::update_consumer (
-    RtecEventChannelAdmin::ConsumerQOS const& sub)
+        RtecEventChannelAdmin::ConsumerQOS const &sub)
 {
   if (this->eh_)
     this->eh_->update_consumer (sub);
@@ -295,7 +296,7 @@ TAO_ECG_Mcast_EH::Observer::update_consumer (
 
 void
 TAO_ECG_Mcast_EH::Observer::update_supplier (
-    RtecEventChannelAdmin::SupplierQOS const&)
+    RtecEventChannelAdmin::SupplierQOS const &)
 {
 }
 

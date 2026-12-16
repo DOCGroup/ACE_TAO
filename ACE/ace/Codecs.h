@@ -47,9 +47,9 @@ public:
    * @return Encoded Base64 data in byte stream or nullptr if input data cannot
    *         be encoded. Release the result with free() or Buffer.
    */
-  static ACE_Byte* encode (ACE_Byte const* input,
+  static ACE_Byte *encode (ACE_Byte const *input,
                            size_t const input_len,
-                           size_t* output_len,
+                           size_t *output_len,
                            bool is_chunked = true);
   /**
    * Decodes a stream of Base64 to bytes data
@@ -59,8 +59,8 @@ public:
    * @return Binary data in byte stream or nullptr if input data cannot
    *         be decoded. Release the result with free() or Buffer.
    */
-  static ACE_Byte* decode (ACE_Byte const* input,
-                           size_t* output_len);
+  static ACE_Byte *decode (ACE_Byte const *input,
+                           size_t *output_len);
 
   /**
    * Return the length of the encoded input data
@@ -69,7 +69,7 @@ public:
    * @return Length of the encoded Base64 data.
    *
    */
-  static size_t length (ACE_Byte const* input);
+  static size_t length (ACE_Byte const *input);
 
   /// @}
 

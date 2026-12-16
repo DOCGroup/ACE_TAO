@@ -37,7 +37,7 @@ public:
   void shutdown () override;
 
   /// Do a clean up of the memory map
-  void cleanup ( ) override;
+  void cleanup () override;
 
   /// Set the ORB pointer.
   void orb (CORBA::ORB_ptr o);

@@ -44,7 +44,7 @@ namespace ACE
       using CONSTRAINTS = Monitor_Control_Types::ConstraintList;
       using CONSTRAINT_ITERATOR = CONSTRAINTS::const_iterator;
 
-      Monitor_Base (char const* name,
+      Monitor_Base (char const * name,
                     Monitor_Control_Types::Information_Type type);
       ~Monitor_Base () override;
 
@@ -62,7 +62,7 @@ namespace ACE
       virtual void receive (Monitor_Control_Types::NameList const& data);
 
       /// Add a constraint, returns a unique constraint id.
-      long add_constraint (char const* expression,
+      long add_constraint (char const * expression,
                            Control_Action* action = nullptr);
 
       /// Remove a constraint and return the associated control action,
@@ -85,8 +85,8 @@ namespace ACE
         ACE_Time_Value const& time = ACE_Time_Value::zero);
       void remove_from_registry ();
 
-      char const* name () const;
-      void name (char const* new_name);
+      char const * name () const;
+      void name (char const * new_name);
 
       void add_ref ();
       void remove_ref ();

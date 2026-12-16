@@ -11,14 +11,14 @@
 int
 PushSupplier_impl::ReactorTask::svc ()
 {
-  ACE_DEBUG((LM_DEBUG, "Reactor Thread started\n"));
+  ACE_DEBUG ((LM_DEBUG, "Reactor Thread started\n"));
   ACE_Reactor reactor (new ACE_Select_Reactor) ;
   reactor_ = std::addressof (reactor);
 
   extern ACE_Time_Value timer_interval;
 
   if (reactor_->schedule_timer(handler_, 0, ACE_Time_Value::zero, timer_interval)== -1)
-    ACE_ERROR_RETURN((LM_ERROR,"Cannot schedule timer\n"),-1);
+    ACE_ERROR_RETURN ((LM_ERROR,"Cannot schedule timer\n"),-1);
 
   reactor_->run_reactor_event_loop();
   ACE_DEBUG((LM_DEBUG, "Reactor Thread ended\n"));
@@ -76,11 +76,10 @@ int PushSupplier_impl::init(RtecEventChannelAdmin::EventChannel_ptr channel)
   return 0;
 }
 
-
-void  PushSupplier_impl::disconnect_push_supplier (
-      )
+void
+PushSupplier_impl::disconnect_push_supplier ()
 {
-  reactor_task_.reactor_->end_reactor_event_loop();
+  reactor_task_.reactor_->end_reactor_event_loop ();
 
   PortableServer::Current_var current =
     resolve_init<PortableServer::Current>(orb_.in(), "POACurrent");
@@ -92,29 +91,30 @@ void  PushSupplier_impl::disconnect_push_supplier (
   poa->deactivate_object (oid.in ());
 }
 
-int PushSupplier_impl::handle_timeout (ACE_Time_Value const &current_time,
-                     void const *act)
+int
+PushSupplier_impl::handle_timeout (ACE_Time_Value const &current_time,
+                                   void const *act)
 {
-  ACE_UNUSED_ARG(act);
-  ACE_UNUSED_ARG(current_time);
+  ACE_UNUSED_ARG (act);
+  ACE_UNUSED_ARG (current_time);
 
   try{
     RtecEventComm::EventSet event (1);
     event.length (1);
-    event[0].header.type   = ACE_ES_EVENT_UNDEFINED;
+    event[0].header.type = ACE_ES_EVENT_UNDEFINED;
     event[0].header.source = 1;
-    event[0].header.ttl    = 1;
+    event[0].header.ttl = 1;
 
     ACE_Time_Value time_val = ACE_OS::gettimeofday ();
 
-    event[0].header.ec_send_time = time_val.sec () * 10000000 + time_val.usec ()* 10;
+    event[0].header.ec_send_time = time_val.sec () * 10000000 + time_val.usec () * 10;
     event[0].data.any_value <<= seq_no_;
 
-    consumer_->push(event);
-    ACE_DEBUG((LM_DEBUG, "sending data %d\n", seq_no_));
+    consumer_->push (event);
+    ACE_DEBUG ((LM_DEBUG, "sending data %d\n", seq_no_));
     ++seq_no_;
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception ("A CORBA Exception occurred.");
   }

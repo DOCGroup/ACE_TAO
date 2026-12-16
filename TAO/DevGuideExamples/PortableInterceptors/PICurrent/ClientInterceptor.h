@@ -18,7 +18,7 @@ class ClientInterceptor:
 
   ~ClientInterceptor () override;
 
-  char * name () override;
+  char *name () override;
 
   void destroy () override;
 

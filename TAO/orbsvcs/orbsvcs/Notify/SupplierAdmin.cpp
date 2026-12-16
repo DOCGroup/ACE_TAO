@@ -80,7 +80,7 @@ TAO_Notify_SupplierAdmin::destroy ()
 
 TAO_Notify::Topology_Object*
 TAO_Notify_SupplierAdmin::load_child (ACE_CString const &type,
-  CORBA::Long id, TAO_Notify::NVPList const& attrs)
+  CORBA::Long id, TAO_Notify::NVPList const &attrs)
 {
   TAO_Notify::Topology_Object* result = this;
   if (type == "proxy_push_consumer")
@@ -131,7 +131,7 @@ TAO_Notify_SupplierAdmin::load_proxy (
 }
 
 void
-TAO_Notify_SupplierAdmin::set_qos (CosNotification::QoSProperties const & qos)
+TAO_Notify_SupplierAdmin::set_qos (CosNotification::QoSProperties const &qos)
 {
   this->TAO_Notify_Object::set_qos (qos);
 }
@@ -161,7 +161,7 @@ TAO_Notify_SupplierAdmin::obtain_notification_push_consumer (CosNotifyChannelAdm
 CosNotifyChannelAdmin::ProxyConsumer_ptr
 TAO_Notify_SupplierAdmin::obtain_notification_push_consumer_with_qos (CosNotifyChannelAdmin::ClientType ctype,
                                                                   CosNotifyChannelAdmin::ProxyID_out proxy_id,
-                                                                  CosNotification::QoSProperties const & initial_qos)
+                                                                  CosNotification::QoSProperties const &initial_qos)
 {
   CosNotifyChannelAdmin::ProxyConsumer_var proxy =
     TAO_Notify_PROPERTIES::instance()->builder()->build_proxy (this
@@ -216,8 +216,8 @@ TAO_Notify_SupplierAdmin::get_proxy_consumer (CosNotifyChannelAdmin::ProxyID pro
 }
 
 void
-TAO_Notify_SupplierAdmin::offer_change (CosNotification::EventTypeSeq const & added,
-                                        CosNotification::EventTypeSeq const & removed)
+TAO_Notify_SupplierAdmin::offer_change (CosNotification::EventTypeSeq const &added,
+                                        CosNotification::EventTypeSeq const &removed)
 
 {
   TAO_Notify_EventTypeSeq seq_added (added);

@@ -84,14 +84,13 @@ TAO::FT_FaultNotifier_i::~FT_FaultNotifier_i ()
   }
 }
 
-
-int TAO::FT_FaultNotifier_i::idle(int &result)
+int TAO::FT_FaultNotifier_i::idle (int & result)
 {
   static unsigned long linger = 0;
-  ACE_UNUSED_ARG(result);
+  ACE_UNUSED_ARG (result);
   if (gone_)
   {
-    if ( linger == 0)
+    if (linger == 0)
     {
       ORBSVCS_ERROR ((LM_ERROR,
         "FaultNotifier (%P|%t) Begin linger.\n"
@@ -115,7 +114,7 @@ int TAO::FT_FaultNotifier_i::idle(int &result)
 // FT_FaultNotifier_i private methods
 
 // TODO: find this a common home
-int TAO::FT_FaultNotifier_i::write_ior()
+int TAO::FT_FaultNotifier_i::write_ior ()
 {
   int result = -1;
   FILE* out = ACE_OS::fopen (this->ior_output_file_, "w");
@@ -183,7 +182,7 @@ int TAO::FT_FaultNotifier_i::parse_args (int argc, ACE_TCHAR * argv[])
 
 char const * TAO::FT_FaultNotifier_i::identity () const
 {
-  return this->identity_.c_str();
+  return this->identity_.c_str ();
 }
 
 PortableServer::POA_ptr TAO::FT_FaultNotifier_i::_default_POA ()
@@ -403,7 +402,7 @@ int TAO::FT_FaultNotifier_i::init (CORBA::ORB_ptr orb )
   // Set up and ready for action
   // publish our IOR
 
-  if(result == 0)
+  if (result == 0)
   {
     if (this->ior_output_file_ != nullptr)
     {
@@ -451,8 +450,7 @@ int TAO::FT_FaultNotifier_i::init (CORBA::ORB_ptr orb )
 // CORBA METHODS
 
 void TAO::FT_FaultNotifier_i::push_structured_fault (
-    CosNotification::StructuredEvent const & event
-  )
+    CosNotification::StructuredEvent const & event)
 {
   METHOD_ENTRY(TAO::FT_FaultNotifier_i::push_structured_fault);
 
@@ -462,8 +460,7 @@ void TAO::FT_FaultNotifier_i::push_structured_fault (
 }
 
 void TAO::FT_FaultNotifier_i::push_sequence_fault (
-    CosNotification::EventBatch const & events
-  )
+    CosNotification::EventBatch const & events)
 {
   METHOD_ENTRY(TAO::FT_FaultNotifier_i::push_sequence_fault);
 
@@ -473,8 +470,7 @@ void TAO::FT_FaultNotifier_i::push_sequence_fault (
 }
 
 ::CosNotifyFilter::Filter_ptr TAO::FT_FaultNotifier_i::create_subscription_filter (
-    char const * constraint_grammar
-  )
+    char const * constraint_grammar)
 {
   METHOD_ENTRY(TAO::FT_FaultNotifier_i::create_subscription_filter);
   ACE_UNUSED_ARG (constraint_grammar); //@@todo
@@ -486,8 +482,7 @@ void TAO::FT_FaultNotifier_i::push_sequence_fault (
 
 FT::FaultNotifier::ConsumerId TAO::FT_FaultNotifier_i::connect_structured_fault_consumer (
     CosNotifyComm::StructuredPushConsumer_ptr push_consumer,
-    CosNotifyFilter::Filter_ptr filter
-  )
+    CosNotifyFilter::Filter_ptr filter)
 {
   METHOD_ENTRY(TAO::FT_FaultNotifier_i::connect_structured_fault_consumer);
 
@@ -497,7 +492,7 @@ FT::FaultNotifier::ConsumerId TAO::FT_FaultNotifier_i::connect_structured_fault_
 
   size_t infoPos = 0;
   int looking = 1;
-  for ( size_t pos = 0; looking && pos < this->proxy_infos_.size (); ++pos)
+  for (size_t pos = 0; looking && pos < this->proxy_infos_.size (); ++pos)
   {
     ProxyInfo & pi = this->proxy_infos_[pos];
     if (CORBA::is_nil(pi.proxyVar_.in ()))
@@ -549,8 +544,7 @@ FT::FaultNotifier::ConsumerId TAO::FT_FaultNotifier_i::connect_structured_fault_
 
 FT::FaultNotifier::ConsumerId TAO::FT_FaultNotifier_i::connect_sequence_fault_consumer (
     CosNotifyComm::SequencePushConsumer_ptr push_consumer,
-    CosNotifyFilter::Filter_ptr filter
-  )
+    CosNotifyFilter::Filter_ptr filter)
 {
   METHOD_ENTRY(TAO::FT_FaultNotifier_i::connect_sequence_fault_consumer);
   /////////////////////////
@@ -559,7 +553,7 @@ FT::FaultNotifier::ConsumerId TAO::FT_FaultNotifier_i::connect_sequence_fault_co
 
   size_t infoPos = 0;
   int looking = 1;
-  for ( size_t pos = 0; looking && pos < this->proxy_infos_.size (); ++pos)
+  for (size_t pos = 0; looking && pos < this->proxy_infos_.size (); ++pos)
   {
     ProxyInfo & pi = this->proxy_infos_[pos];
     if (CORBA::is_nil(pi.proxyVar_.in ()))
@@ -608,8 +602,7 @@ FT::FaultNotifier::ConsumerId TAO::FT_FaultNotifier_i::connect_sequence_fault_co
 }
 
 void TAO::FT_FaultNotifier_i::disconnect_consumer (
-    FT::FaultNotifier::ConsumerId connection
-  )
+    FT::FaultNotifier::ConsumerId connection)
 {
   METHOD_ENTRY(TAO::FT_FaultNotifier_i::disconnect_consumer);
 

@@ -123,8 +123,7 @@ TAO_RTScheduler_Manager_var::nil ()
 
 ACE_INLINE ::TAO_RTScheduler_Manager_ptr
 TAO_RTScheduler_Manager_var::narrow (
-  CORBA::Object * p
-  )
+  CORBA::Object * p)
 {
   return ::TAO_RTScheduler_Manager::_narrow (p);
 }
@@ -197,7 +196,7 @@ TAO_RTScheduler_Manager_out::operator-> ()
 }
 
 ACE_INLINE
-TAO_RTScheduler_Manager::TAO_RTScheduler_Manager (TAO_ORB_Core* orb)
+TAO_RTScheduler_Manager::TAO_RTScheduler_Manager (TAO_ORB_Core *orb)
   : orb_ (orb)
 {
 }

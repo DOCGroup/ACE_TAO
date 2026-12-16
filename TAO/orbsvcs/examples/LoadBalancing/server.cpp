@@ -91,7 +91,7 @@ join_object_group (CORBA::ORB_ptr orb,
     {
       group = nc->resolve (name);
     }
-  catch (CosNaming::NamingContext::NotFound const& )
+  catch (CosNaming::NamingContext::NotFound const &)
     {
       // Object group not created.  Create one.
       const char repository_id[] = "IDL:Test/StockFactory:1.0";
@@ -182,7 +182,7 @@ join_object_group (CORBA::ORB_ptr orb,
 
           lm->set_default_properties (props);
         }
-      catch (CosNaming::NamingContext::AlreadyBound const& )
+      catch (CosNaming::NamingContext::AlreadyBound const &)
         {
           // Somebody beat us to creating the object group.  Clean up
           // the one we created.
@@ -210,7 +210,7 @@ join_object_group (CORBA::ORB_ptr orb,
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -301,7 +301,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("lb_server exception");
       return 1;

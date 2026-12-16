@@ -18,7 +18,7 @@ extern "C"
 
   /// Gets an attribute.
   int ICP_get (unsigned long id,
-               char const * attr,
+               char const *attr,
                void *value,
                size_t len);
   /// Set attribute.

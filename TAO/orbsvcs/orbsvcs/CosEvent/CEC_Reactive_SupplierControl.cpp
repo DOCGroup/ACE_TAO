@@ -113,7 +113,7 @@ TAO_CEC_Reactive_SupplierControl::query_suppliers ()
 
 bool
 TAO_CEC_Reactive_SupplierControl::need_to_disconnect (
-                                    PortableServer::ServantBase* proxy)
+                                    PortableServer::ServantBase *proxy)
 {
   bool disconnect = true;
 
@@ -157,7 +157,7 @@ TAO_CEC_Reactive_SupplierControl::need_to_disconnect (
 
 void
 TAO_CEC_Reactive_SupplierControl::successful_transmission (
-                                    PortableServer::ServantBase* proxy)
+                                    PortableServer::ServantBase *proxy)
 {
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
   if (this->typed_event_channel_)
@@ -210,7 +210,7 @@ TAO_CEC_Reactive_SupplierControl::handle_timeout (
           // Query the state of the suppliers...
           this->query_suppliers ();
         }
-      catch (CORBA::Exception const&)
+      catch (CORBA::Exception const &)
         {
           // Ignore all exceptions
         }
@@ -222,7 +222,7 @@ TAO_CEC_Reactive_SupplierControl::handle_timeout (
           policies[i]->destroy ();
         }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // Ignore all exceptions
     }
@@ -270,7 +270,7 @@ TAO_CEC_Reactive_SupplierControl::activate ()
           return -1;
       }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       return -1;
     }
@@ -299,7 +299,7 @@ TAO_CEC_Reactive_SupplierControl::supplier_not_exist (
     {
       proxy->disconnect_push_consumer ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // Ignore all exceptions..
     }
@@ -314,7 +314,7 @@ TAO_CEC_Reactive_SupplierControl::supplier_not_exist (
     {
       proxy->disconnect_push_consumer ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // Ignore all exceptions..
     }
@@ -329,7 +329,7 @@ TAO_CEC_Reactive_SupplierControl::supplier_not_exist (
     {
       proxy->disconnect_pull_consumer ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // Ignore all exceptions..
     }
@@ -347,7 +347,7 @@ TAO_CEC_Reactive_SupplierControl::system_exception (
           proxy->disconnect_pull_consumer ();
         }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // Ignore all exceptions..
     }
@@ -381,18 +381,18 @@ TAO_CEC_Ping_Push_Supplier::work (TAO_CEC_ProxyPushConsumer *consumer)
           this->control_->supplier_not_exist (consumer);
         }
     }
-  catch (CORBA::OBJECT_NOT_EXIST const& )
+  catch (CORBA::OBJECT_NOT_EXIST const &)
     {
       this->control_->supplier_not_exist (consumer);
     }
-  catch (CORBA::TRANSIENT const& )
+  catch (CORBA::TRANSIENT const &)
     {
       if (this->control_->need_to_disconnect (consumer))
         {
           this->control_->supplier_not_exist (consumer);
         }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // Ignore all exceptions
     }
@@ -412,18 +412,18 @@ TAO_CEC_Ping_Typed_Push_Supplier::work (TAO_CEC_TypedProxyPushConsumer *consumer
           this->control_->supplier_not_exist (consumer);
         }
     }
-  catch (CORBA::OBJECT_NOT_EXIST const& )
+  catch (CORBA::OBJECT_NOT_EXIST const &)
     {
       this->control_->supplier_not_exist (consumer);
     }
-  catch (CORBA::TRANSIENT const& )
+  catch (CORBA::TRANSIENT const &)
     {
       if (this->control_->need_to_disconnect (consumer))
         {
           this->control_->supplier_not_exist (consumer);
         }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // Ignore all exceptions
     }
@@ -443,18 +443,18 @@ TAO_CEC_Ping_Pull_Supplier::work (TAO_CEC_ProxyPullConsumer *consumer)
           this->control_->supplier_not_exist (consumer);
         }
     }
-  catch (CORBA::OBJECT_NOT_EXIST const& )
+  catch (CORBA::OBJECT_NOT_EXIST const &)
     {
       this->control_->supplier_not_exist (consumer);
     }
-  catch (CORBA::TRANSIENT const& )
+  catch (CORBA::TRANSIENT const &)
     {
       if (this->control_->need_to_disconnect (consumer))
         {
           this->control_->supplier_not_exist (consumer);
         }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // Ignore all exceptions
     }

@@ -185,7 +185,7 @@ TAO_EC_Gateway_IIOP::reconnect_consumer_ec()
 
 void
 TAO_EC_Gateway_IIOP::update_consumer (
-    RtecEventChannelAdmin::ConsumerQOS const& c_qos)
+    RtecEventChannelAdmin::ConsumerQOS const &c_qos)
 {
   if (c_qos.dependencies.length () == 0)
     return;
@@ -232,7 +232,7 @@ TAO_EC_Gateway_IIOP::cleanup_consumer_proxies_i ()
 
 void
 TAO_EC_Gateway_IIOP::update_consumer_i (
-    RtecEventChannelAdmin::ConsumerQOS const& c_qos)
+    RtecEventChannelAdmin::ConsumerQOS const &c_qos)
 {
   this->close_i ();
 
@@ -247,7 +247,7 @@ TAO_EC_Gateway_IIOP::update_consumer_i (
 
 void
 TAO_EC_Gateway_IIOP::open_i (
-    RtecEventChannelAdmin::ConsumerQOS const& c_qos)
+    RtecEventChannelAdmin::ConsumerQOS const &c_qos)
 {
   // Connect as a supplier to the consumer event channel.
   RtecEventChannelAdmin::SupplierAdmin_var supplier_admin =
@@ -319,7 +319,7 @@ TAO_EC_Gateway_IIOP::open_i (
           RtecEventComm::EventSourceID sid = (*j).ext_id_;
           for (CORBA::ULong k = 0; k < sub.dependencies.length (); ++k)
             {
-              RtecEventComm::EventHeader const& h =
+              RtecEventComm::EventHeader const &h =
                 sub.dependencies[k].event.header;
               if (h.source != sid
                   || (ACE_ES_EVENT_ANY < h.type
@@ -356,7 +356,7 @@ TAO_EC_Gateway_IIOP::open_i (
   int c = 0;
   for (CORBA::ULong k = 0; k < sub.dependencies.length (); ++k)
     {
-      RtecEventComm::EventHeader const& h =
+      RtecEventComm::EventHeader const &h =
         sub.dependencies[k].event.header;
       RtecEventComm::EventSourceID sid = h.source;
 
@@ -415,7 +415,7 @@ TAO_EC_Gateway_IIOP::open_i (
 
 void
 TAO_EC_Gateway_IIOP::update_supplier (
-    RtecEventChannelAdmin::SupplierQOS const&)
+    RtecEventChannelAdmin::SupplierQOS const &)
 {
   // Do nothing...
 }
@@ -511,7 +511,7 @@ TAO_EC_Gateway_IIOP::push (RtecEventComm::EventSet const &events)
 void
 TAO_EC_Gateway_IIOP::push_to_consumer (
     RtecEventChannelAdmin::ProxyPushConsumer_ptr consumer,
-    RtecEventComm::EventSet const& event)
+    RtecEventComm::EventSet const &event)
 {
   try
     {

@@ -125,13 +125,13 @@ public:
 
   // = The TAO_EC_Filter methods, only push() is implemented...
   int filter (RtecEventComm::EventSet const &event,
-              TAO_EC_QOS_Info& qos_info) override;
+                      TAO_EC_QOS_Info& qos_info) override;
   int filter_nocopy (RtecEventComm::EventSet &event,
-                     TAO_EC_QOS_Info &qos_info) override;
+                             TAO_EC_QOS_Info &qos_info) override;
   void push (RtecEventComm::EventSet const &event,
-             TAO_EC_QOS_Info& qos_info) override;
+                     TAO_EC_QOS_Info& qos_info) override;
   void push_nocopy (RtecEventComm::EventSet &event,
-                    TAO_EC_QOS_Info &qos_info) override;
+                            TAO_EC_QOS_Info &qos_info) override;
   void clear () override;
   CORBA::ULong max_event_size () const override;
   int can_match (RtecEventComm::EventHeader const &header) const override;

@@ -51,7 +51,7 @@ public:
     /// Destructor.
   ~Dispatch_Entry_Link ();
 
-    /// Less than comparison operator.
+  /// Less than comparison operator.
   bool operator < (Dispatch_Entry_Link const &d) const;
 
   /// Accessor for reference to the dispatch entry.
@@ -554,7 +554,7 @@ public:
   TimeLine_Entry *prev () const;
   void prev (TimeLine_Entry *);
 
-  bool operator < (TimeLine_Entry const&) const;
+  bool operator < (TimeLine_Entry const &) const;
 
 private:
   // the dispatch entry to which the time slice corresponds
@@ -592,7 +592,7 @@ public:
   TimeLine_Entry &entry () const;
 
   /// comparison operator
-  bool operator < (TimeLine_Entry_Link const&) const;
+  bool operator < (TimeLine_Entry_Link const &) const;
 
 private:
   /// the underlying entry

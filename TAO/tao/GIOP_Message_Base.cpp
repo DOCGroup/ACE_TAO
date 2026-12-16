@@ -266,7 +266,7 @@ TAO_GIOP_Message_Base::format_message (TAO_OutputCDR &stream, TAO_Stub *stub, TA
               this->dump_consolidated_msg (stream);
             }
 
-          bool const compressed=
+          bool const compressed =
             stub ?
             ziop_adapter->marshal_data (stream, *stub) :
             ziop_adapter->marshal_data (stream, *this->orb_core_, request);
@@ -694,7 +694,8 @@ TAO_GIOP_Message_Base::process_request_message (TAO_Transport *transport,
                           qd->giop_version ().minor_version (),
                           this->orb_core_);
 
-  transport->assign_translators(std::addressof (input_cdr),std::addressof (output));
+  transport->assign_translators (std::addressof (input_cdr),
+                                 std::addressof (output));
 
   // We know we have some request message. Check whether it is a
   // GIOP_REQUEST or GIOP_LOCATE_REQUEST to take action.
@@ -1326,7 +1327,7 @@ TAO_GIOP_Message_Base::send_error (TAO_Transport *transport)
                              nullptr,
                              ACE_Message_Block::DONT_DELETE,
                              nullptr);
-  ACE_Message_Block message_block(std::addressof (data_block),
+  ACE_Message_Block message_block (std::addressof (data_block),
                                   ACE_Message_Block::DONT_DELETE);
   message_block.wr_ptr (TAO_GIOP_MESSAGE_HEADER_LEN);
 
@@ -1355,15 +1356,15 @@ TAO_GIOP_Message_Base::get_parser (
         case 0:
           return
             const_cast<TAO_GIOP_Message_Generator_Parser_10 *> (
-                                     std::addressof (this->tao_giop_impl_.tao_giop_10));
+              std::addressof (this->tao_giop_impl_.tao_giop_10));
         case 1:
           return
             const_cast<TAO_GIOP_Message_Generator_Parser_11 *> (
-                                     std::addressof (this->tao_giop_impl_.tao_giop_11));
+              std::addressof (this->tao_giop_impl_.tao_giop_11));
         case 2:
           return
             const_cast<TAO_GIOP_Message_Generator_Parser_12 *> (
-                                     std::addressof (this->tao_giop_impl_.tao_giop_12));
+              std::addressof (this->tao_giop_impl_.tao_giop_12));
         default:
           throw ::CORBA::INTERNAL (0, CORBA::COMPLETED_NO);
         }
@@ -1458,8 +1459,7 @@ TAO_GIOP_Message_Base::send_reply_exception (
     TAO_OutputCDR &output,
     CORBA::ULong request_id,
     IOP::ServiceContextList *svc_info,
-    CORBA::Exception *x
-  )
+    CORBA::Exception *x)
 {
   TAO_Pluggable_Reply_Params_Base reply_params;
   reply_params.request_id_ = request_id;
@@ -1667,7 +1667,7 @@ TAO_GIOP_Message_Base::header_length () const
 
 size_t
 TAO_GIOP_Message_Base::fragment_header_length (
-  TAO_GIOP_Message_Version const& giop_version) const
+  TAO_GIOP_Message_Version const & giop_version) const
 {
   // Get the parser we need to use
   TAO_GIOP_Message_Generator_Parser *generator_parser =

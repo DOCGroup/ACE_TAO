@@ -8,9 +8,9 @@ class Client_Task : public ACE_Task_Base
 {
 public:
   Client_Task (CORBA::ORB_ptr corb,
-    ACE_Thread_Manager *thr_mgr,
-    ACE_TString const & collocated_ior_file,
-    ACE_TString const & server_ior_file);
+               ACE_Thread_Manager *thr_mgr,
+               ACE_TString const &collocated_ior_file,
+               ACE_TString const &server_ior_file);
 
   Client_Task (Client_Task const &) = delete;
   Client_Task (Client_Task &&) = delete;
@@ -18,9 +18,9 @@ public:
   Client_Task &operator= (Client_Task &&) = delete;
 
   CORBA::Object_ptr make_iogr (
-     char const * domain_id,
-     CORBA::ULongLong group_id,
-     CORBA::ULong group_version);
+    char const *domain_id,
+    CORBA::ULongLong group_id,
+    CORBA::ULong group_version);
 
   /// Thread entry point
   int svc () override;

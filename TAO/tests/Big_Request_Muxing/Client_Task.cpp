@@ -13,7 +13,7 @@ Client_Task::Client_Task (ACE_Thread_Manager *thr_mgr,
                           CORBA::ULong event_size,
                           CORBA::ORB_ptr orb,
                           Messaging::SyncScope sync_scope,
-                          ACE_CString const & ident)
+                          ACE_CString const &ident)
   : ACE_Task_Base (thr_mgr)
   , payload_receiver_ (Test::Payload_Receiver::_duplicate (payload_receiver))
   , event_count_ (event_count)
@@ -27,7 +27,7 @@ Client_Task::Client_Task (ACE_Thread_Manager *thr_mgr,
 }
 
 bool
-Client_Task::done() const
+Client_Task::done () const
 {
   if (tasks_running_ == 0)
     return done_;
@@ -90,7 +90,7 @@ Client_Task::svc ()
           try
             {
               this->payload_receiver_->more_data (payload, this->sync_scope_ != Messaging::SYNC_WITH_TARGET);
-              transient_count= 0;
+              transient_count = 0;
             }
           catch (CORBA::TRANSIENT const &)
             {
@@ -98,8 +98,9 @@ Client_Task::svc ()
                 {
                   if (transient_count == TRANSIENT_LIMIT / 2)
                     {
-                      ACE_DEBUG ((LM_DEBUG, "(%P|%t) Client_Task %s large TRANSIENTS encountered at payload %d/%d.\n",
-                                this->ID (), i+1, this->event_count_));
+                      ACE_DEBUG ((LM_DEBUG,
+                                  "(%P|%t) Client_Task %s large TRANSIENTS encountered at payload %d/%d.\n",
+                                  this->ID (), i+1, this->event_count_));
                     }
                   ACE_OS::sleep (TRANSIENT_HOLDOFF);
                   --i; // Re-try the same message
@@ -111,7 +112,7 @@ Client_Task::svc ()
             }
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) Client_Task %s: ", this->ID ()));
       ex._tao_print_exception ("CORBA Exception caught:");
@@ -147,8 +148,8 @@ Client_Task::validate_connection ()
         {
           try
             {
-              this->payload_receiver_->ping();
-              transient_count= 0;
+              this->payload_receiver_->ping ();
+              transient_count = 0;
             }
           catch (CORBA::TRANSIENT const &)
             {
@@ -157,8 +158,8 @@ Client_Task::validate_connection ()
                   if (transient_count == TRANSIENT_LIMIT / 2)
                     {
                       ACE_DEBUG ((LM_DEBUG,
-                        "(%P|%t) Client Task %s large TRANSIENTS encountered at validation %d%%.\n",
-                        this->ID (), i+1));
+                                  "(%P|%t) Client Task %s large TRANSIENTS encountered at validation %d%%.\n",
+                                  this->ID (), i+1));
                     }
                   ACE_OS::sleep (TRANSIENT_HOLDOFF);
                   --i; // Re-try the same message

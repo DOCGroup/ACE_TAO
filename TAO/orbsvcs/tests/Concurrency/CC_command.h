@@ -36,7 +36,7 @@ class CC_Command
   /// Function to look up the lock set we are operating on, or if the
   /// name is "" return the global lock set variable
   CosConcurrencyControl::LockSet_var
-    GetLockSet (char const *lock_set_name);
+    GetLockSet (char const* lock_set_name);
 
   /// Default constructor. We do not want instances of this class
   CC_Command();
@@ -124,7 +124,7 @@ class CC_Lock_Cmd:public CC_Command
 {
  public:
   /// Constructor.
-  CC_Lock_Cmd(char const *lock_set_name,
+  CC_Lock_Cmd(char const* lock_set_name,
               CosConcurrencyControl::lock_mode mode);
 
   /// Destructor
@@ -154,7 +154,7 @@ class CC_UnLock_Cmd:public CC_Command
 {
  public:
   /// Constructor.
-  CC_UnLock_Cmd(char const *lock_set_name,
+  CC_UnLock_Cmd(char const* lock_set_name,
                 CosConcurrencyControl::lock_mode mode);
 
   /// Destructor
@@ -187,7 +187,7 @@ class CC_TryLock_Cmd:public CC_Command
 {
  public:
   /// Constructor
-  CC_TryLock_Cmd(char const *lock_set_name,
+  CC_TryLock_Cmd(char const* lock_set_name,
                  CosConcurrencyControl::lock_mode mode);
 
   /// Destructor
@@ -220,7 +220,7 @@ class CC_ChangeMode_Cmd:public CC_Command
 {
  public:
   /// Constructor
-  CC_ChangeMode_Cmd (char const *lock_set_name,
+  CC_ChangeMode_Cmd (char const* lock_set_name,
                      CosConcurrencyControl::lock_mode held_mode,
                      CosConcurrencyControl::lock_mode new_mode);
 

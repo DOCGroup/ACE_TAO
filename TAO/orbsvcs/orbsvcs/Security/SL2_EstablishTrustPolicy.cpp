@@ -4,7 +4,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO::Security::EstablishTrustPolicy::EstablishTrustPolicy (
-  ::Security::EstablishTrust const &trust)
+  ::Security::EstablishTrust const & trust)
   : trust_ (trust)
 {
 }

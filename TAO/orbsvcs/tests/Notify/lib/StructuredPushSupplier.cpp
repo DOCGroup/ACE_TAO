@@ -17,8 +17,7 @@ TAO_Notify_Tests_StructuredPushSupplier::~TAO_Notify_Tests_StructuredPushSupplie
 
 void
 TAO_Notify_Tests_StructuredPushSupplier::send_event (
-    CosNotification::StructuredEvent const& event
-  )
+    CosNotification::StructuredEvent const & event)
 {
   ACE_ASSERT (!CORBA::is_nil (this->proxy_.in ()));
 

@@ -18,7 +18,7 @@ TAO_IORInterceptor_Adapter_Impl::add_interceptor (
 void
 TAO_IORInterceptor_Adapter_Impl::add_interceptor (
     PortableInterceptor::IORInterceptor_ptr i,
-    CORBA::PolicyList const& policies)
+    CORBA::PolicyList const &policies)
 {
   this->ior_interceptor_list_.add_interceptor (i, policies);
 }
@@ -33,7 +33,7 @@ TAO_IORInterceptor_Adapter_Impl::destroy_interceptors ()
 }
 
 void
-TAO_IORInterceptor_Adapter_Impl::establish_components (TAO_Root_POA * poa)
+TAO_IORInterceptor_Adapter_Impl::establish_components (TAO_Root_POA *poa)
 {
   size_t const interceptor_count = this->ior_interceptor_list_.size ();
 
@@ -63,7 +63,7 @@ TAO_IORInterceptor_Adapter_Impl::establish_components (TAO_Root_POA * poa)
           this->ior_interceptor_list_.interceptor (i)->establish_components (
             info.in ());
         }
-      catch (::CORBA::Exception const& ex)
+      catch (::CORBA::Exception const &ex)
         {
           // According to the Portable Interceptors specification,
           // IORInterceptor::establish_components() must not throw an
@@ -126,7 +126,7 @@ TAO_IORInterceptor_Adapter_Impl::components_established (
               ior_3_interceptor->components_established (info);
             }
         }
-      catch (::CORBA::Exception const&)
+      catch (::CORBA::Exception const &)
         {
           throw ::CORBA::OBJ_ADAPTER (CORBA::OMGVMCID | 6,
                                       CORBA::COMPLETED_NO);
@@ -136,7 +136,7 @@ TAO_IORInterceptor_Adapter_Impl::components_established (
 
 void
 TAO_IORInterceptor_Adapter_Impl::adapter_state_changed (
-      TAO::ObjectReferenceTemplate_Array const& array_obj_ref_template,
+      TAO::ObjectReferenceTemplate_Array const &array_obj_ref_template,
       PortableInterceptor::AdapterState state)
 {
   size_t const interceptor_count = this->ior_interceptor_list_.size ();
@@ -147,7 +147,7 @@ TAO_IORInterceptor_Adapter_Impl::adapter_state_changed (
   PortableInterceptor::ObjectReferenceTemplateSeq seq_obj_ref_template;
 
   seq_obj_ref_template.length (
-    static_cast <CORBA::ULong> (array_obj_ref_template.size()));
+    static_cast<CORBA::ULong> (array_obj_ref_template.size()));
 
   for (size_t counter = 0; counter < array_obj_ref_template.size(); ++counter)
     {
@@ -175,7 +175,7 @@ TAO_IORInterceptor_Adapter_Impl::adapter_state_changed (
 
 void
 TAO_IORInterceptor_Adapter_Impl::adapter_manager_state_changed (
-      char const* id,
+      char const *id,
       PortableInterceptor::AdapterState state)
 {
   /// Whenever the POAManager state is changed, the

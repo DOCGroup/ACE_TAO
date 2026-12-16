@@ -69,12 +69,12 @@ public:
   /// Construct the ACE_Time_Value object from a timespec_t.
   explicit ACE_Time_Value (timespec_t const &t);
 
-  ACE_Time_Value (ACE_Time_Value const&) = default;
-  ACE_Time_Value (ACE_Time_Value&&) = default;
+  ACE_Time_Value (ACE_Time_Value const &) = default;
+  ACE_Time_Value (ACE_Time_Value &&) = default;
 
   /// Construct the ACE_Time_Value object from a chrono duration.
-  template< class Rep, class Period >
-  explicit ACE_Time_Value (std::chrono::duration<Rep, Period> const& duration)
+  template<class Rep, class Period>
+  explicit ACE_Time_Value (std::chrono::duration<Rep, Period> const &duration)
   {
     this->set (duration);
   }
@@ -108,8 +108,8 @@ public:
 # endif /* ACE_WIN32 */
 
   /// Initializes the ACE_Time_Value object from a std::duration.
-  template< class Rep, class Period >
-  void set (std::chrono::duration<Rep, Period> const& duration)
+  template<class Rep, class Period>
+  void set (std::chrono::duration<Rep, Period> const &duration)
   {
     using std::chrono::seconds;
     using std::chrono::microseconds;
@@ -255,7 +255,7 @@ public:
 
   /// Assign @a tv to this
   ACE_Time_Value &operator = (ACE_Time_Value const &) = default;
-  ACE_Time_Value &operator = (ACE_Time_Value &&)  = default;
+  ACE_Time_Value &operator = (ACE_Time_Value &&) = default;
 
   /// Assign @a tv to this
   ACE_Time_Value &operator = (time_t tv);
@@ -267,23 +267,23 @@ public:
   ACE_Time_Value &operator -= (time_t tv);
 
   /// Add @a std::duration to this.
-  template< class Rep, class Period >
-  ACE_Time_Value &operator += (std::chrono::duration<Rep, Period> const& duration)
+  template<class Rep, class Period>
+  ACE_Time_Value &operator += (std::chrono::duration<Rep, Period> const &duration)
   {
     return *this += ACE_Time_Value (duration);
   }
 
   /// Assign @a std::duration to this
-  template< class Rep, class Period >
-  ACE_Time_Value &operator = (std::chrono::duration<Rep, Period> const& duration)
+  template<class Rep, class Period>
+  ACE_Time_Value &operator = (std::chrono::duration<Rep, Period> const &duration)
   {
     this->set (duration);
     return *this;
   }
 
   /// Subtract @a std::duration to this.
-  template< class Rep, class Period >
-  ACE_Time_Value &operator -= (std::chrono::duration<Rep, Period> const& duration)
+  template<class Rep, class Period>
+  ACE_Time_Value &operator -= (std::chrono::duration<Rep, Period> const &duration)
   {
     return *this -= ACE_Time_Value (duration);
   }
@@ -453,7 +453,8 @@ private:
 #endif /* ACE_HAS_TIME_T_LONG_MISMATCH */
 };
 
-extern ACE_Export std::ostream &operator<<(std::ostream &o, ACE_Time_Value const &v );
+extern ACE_Export std::ostream &operator<< (std::ostream &o,
+                                           ACE_Time_Value const &v);
 
 ACE_END_VERSIONED_NAMESPACE_DECL
 
@@ -521,8 +522,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 // The MingW linker has problems with the exported statics
 // zero and max_time with these two statics the linker will be able to
 // resolve the static exported symbols.
-static ACE_Time_Value const& __zero_time = ACE_Time_Value::zero;
-static ACE_Time_Value const& __max_time = ACE_Time_Value::max_time;
+static ACE_Time_Value const &__zero_time = ACE_Time_Value::zero;
+static ACE_Time_Value const &__max_time = ACE_Time_Value::max_time;
 ACE_END_VERSIONED_NAMESPACE_DECL
 #endif /* __MINGW32__ */
 

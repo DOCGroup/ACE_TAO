@@ -82,7 +82,7 @@ void Tree_Example::iterate_forward ()
   ACE_TRACE ("Tree_Example::iterate_forward");
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Forward Iteration\n")));
-  for (Tree<KeyType, DataElement*>::iterator iter = tree_.begin ();
+  for (Tree<KeyType, DataElement *>::iterator iter = tree_.begin ();
        iter != tree_.end (); iter++)
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"), (*iter).item ()->getData ()));
@@ -95,7 +95,7 @@ void Tree_Example::iterate_reverse ()
   ACE_TRACE ("Tree_Example::iterate_reverse");
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Reverse Iteration\n")));
-  for (Tree<KeyType, DataElement*>::reverse_iterator iter = tree_.rbegin ();
+  for (Tree<KeyType, DataElement *>::reverse_iterator iter = tree_.rbegin ();
        iter != tree_.rend (); iter++)
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"), (*iter).item ()->getData ()));

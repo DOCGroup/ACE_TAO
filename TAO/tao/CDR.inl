@@ -407,7 +407,7 @@ ACE_INLINE CORBA::Boolean operator<< (TAO_OutputCDR &os,
 }
 
 ACE_INLINE CORBA::Boolean operator<< (TAO_OutputCDR &os,
-                                      char const * x)
+                                      char const *x)
 {
   return
     os.fragment_stream (ACE_CDR::OCTET_ALIGN,
@@ -416,7 +416,7 @@ ACE_INLINE CORBA::Boolean operator<< (TAO_OutputCDR &os,
 }
 
 ACE_INLINE CORBA::Boolean operator<< (TAO_OutputCDR &os,
-                                      CORBA::WChar const * x)
+                                      CORBA::WChar const *x)
 {
   return
     os.fragment_stream ((sizeof (CORBA::WChar) == 2

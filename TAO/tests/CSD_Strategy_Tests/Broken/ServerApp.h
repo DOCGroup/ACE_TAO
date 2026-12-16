@@ -35,16 +35,16 @@ class ServerApp : public TestAppBase
     int parse_args(int argc, ACE_TCHAR* argv[]);
 
     int set_arg(unsigned&   value,
-                 ACE_TCHAR const* arg,
+                 ACE_TCHAR const *arg,
                  char        opt,
-                 char const* name,
+                 char const *name,
                  int         min = 0);
 
     void usage_statement();
     int arg_dependency_checks();
 
     PortableServer::POA_ptr create_poa(CORBA::ORB_ptr orb,
-                                       char const* poa_name);
+                                       char const *poa_name);
 
     using FooServantListType = ServantList<Foo_B_i>;
     using CallbackServantListType = ServantList<Callback_i>;

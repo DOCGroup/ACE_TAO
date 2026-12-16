@@ -39,8 +39,7 @@ rsvp_callback (rapi_sid_t /* sid */,
                rapi_flowspec_t *flow_spec_list,
                int /* ad_spec_no */,
                rapi_adspec_t * /* ad_spec_list */,
-               void *args
-               )
+               void *args)
 {
   if (args == 0)
     ACELIB_DEBUG ((LM_DEBUG,
@@ -406,7 +405,7 @@ ACE_RAPI_Session::sending_qos (ACE_QoS const &ace_qos)
                            0,
                            sending_flowspec->ttl ()) ;
   */
-  if(result!= 0)
+  if (result != 0)
     ACELIB_ERROR_RETURN ((LM_ERROR,
                        "(%N|%l) rapi_sender error %d:\n\tPATH Generation can't be started\n",
                       result),
@@ -564,7 +563,7 @@ ACE_RAPI_Session::init_tspec_simplified (ACE_Flow_Spec const &flow_spec)
 /// @note The form of the FlowSpec is simplified as against the
 /// full bodied IntServ version.
 rapi_flowspec_t *
-ACE_RAPI_Session::init_flowspec_simplified(ACE_Flow_Spec const &flow_spec)
+ACE_RAPI_Session::init_flowspec_simplified (ACE_Flow_Spec const &flow_spec)
 {
   rapi_flowspec_t *flowsp;
   ACE_NEW_RETURN (flowsp,

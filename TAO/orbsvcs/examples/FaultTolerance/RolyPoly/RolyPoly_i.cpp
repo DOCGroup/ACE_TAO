@@ -10,7 +10,8 @@ RolyPoly_i::RolyPoly_i (CORBA::ORB_ptr orb)
 {
 }
 
-CORBA::Any* RolyPoly_i::
+CORBA::Any *
+RolyPoly_i::
 get_state ()
 {
   /*
@@ -24,9 +25,8 @@ get_state ()
   return 0;
 }
 
-
-void RolyPoly_i::
-set_state (CORBA::Any const& state)
+void
+RolyPoly_i::set_state (CORBA::Any const &state)
 {
   state >>= this->number_;
 }

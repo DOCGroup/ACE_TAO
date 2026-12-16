@@ -11,7 +11,7 @@ class Consumer : public ACE_Task<ACE_MT_SYNCH>
 public:
   enum { N_THREADS = 5 };
 
-  Consumer (ACE_Semaphore& psema, ACE_Semaphore& csema)
+  Consumer (ACE_Semaphore &psema, ACE_Semaphore &csema)
     : psema_(psema), csema_(csema), exit_condition_(0)
   { }
 
@@ -61,8 +61,8 @@ public:
   }
 
 private:
-  ACE_Semaphore& psema_;
-  ACE_Semaphore& csema_;
+  ACE_Semaphore &psema_;
+  ACE_Semaphore &csema_;
   int exit_condition_;
 };
 // Listing 2
@@ -72,7 +72,7 @@ class Producer : public ACE_Task_Base
 public:
   enum { MAX_PROD = 128 };
 
-  Producer (ACE_Semaphore& psema, ACE_Semaphore& csema,
+  Producer (ACE_Semaphore &psema, ACE_Semaphore &csema,
             Consumer &consumer)
       : psema_(psema), csema_(csema), consumer_(consumer)
   { }
@@ -96,7 +96,7 @@ public:
     this->consumer_.putq (mb);
 
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Produced %d\n"), item));
-    csema_.release();
+    csema_.release ();
   }
 
   void hang_up ()
@@ -109,9 +109,9 @@ public:
   }
 
 private:
-  ACE_Semaphore& psema_;
-  ACE_Semaphore& csema_;
-  Consumer& consumer_;
+  ACE_Semaphore &psema_;
+  ACE_Semaphore &csema_;
+  Consumer &consumer_;
 };
 // Listing 1
 // Listing 3 code/ch14

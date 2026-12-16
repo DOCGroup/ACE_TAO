@@ -12,7 +12,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_Name_Options *name_options =
       process_context.name_options ();
     name_options->context (ACE_Naming_Context::PROC_LOCAL);
-    ACE_TCHAR *nargv[] = { argv[0] };
+    ACE_TCHAR *nargv[] = {argv[0]};
     name_options->parse_args (sizeof(nargv) / sizeof(ACE_TCHAR*),
                               nargv);
     process_context.open (name_options->context ());

@@ -52,7 +52,7 @@ public:
   virtual RtecEventChannelAdmin::SupplierAdmin_ptr
       for_suppliers () override;
 
-  void get_state (FtRtecEventChannelAdmin::EventChannelState & s) override;
+  void get_state (FtRtecEventChannelAdmin::EventChannelState &s) override;
 
   void set_state (FTRT::State const & stat);
 
@@ -62,35 +62,27 @@ public:
 
    virtual ::FtRtecEventChannelAdmin::ObjectId * connect_push_consumer (
         RtecEventComm::PushConsumer_ptr push_consumer,
-        RtecEventChannelAdmin::ConsumerQOS const & qos
-      );
-
+        RtecEventChannelAdmin::ConsumerQOS const & qos);
 
     virtual ::FtRtecEventChannelAdmin::ObjectId * connect_push_supplier (
         RtecEventComm::PushSupplier_ptr push_supplier,
-        RtecEventChannelAdmin::SupplierQOS const & qos
-      );
+        RtecEventChannelAdmin::SupplierQOS const & qos);
 
     virtual void disconnect_push_supplier (
-        FtRtecEventChannelAdmin::ObjectId const & oid
-      );
+        FtRtecEventChannelAdmin::ObjectId const & oid);
 
     virtual void disconnect_push_consumer (
-        FtRtecEventChannelAdmin::ObjectId const & oid
-      );
+        FtRtecEventChannelAdmin::ObjectId const & oid);
 
     virtual void suspend_push_supplier (
-        FtRtecEventChannelAdmin::ObjectId const & oid
-      );
+        FtRtecEventChannelAdmin::ObjectId const & oid);
 
     virtual void resume_push_supplier (
-        FtRtecEventChannelAdmin::ObjectId const & oid
-      );
+        FtRtecEventChannelAdmin::ObjectId const & oid);
 
     virtual void push (
         FtRtecEventChannelAdmin::ObjectId const & oid,
-        RtecEventComm::EventSet const & data
-      );
+        RtecEventComm::EventSet const & data);
 
   ////////////////////////////////////////////
 

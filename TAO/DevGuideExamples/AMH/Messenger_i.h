@@ -22,10 +22,9 @@ public:
   virtual ~Messenger_i ();
 
 virtual CORBA::Boolean send_message (
-    char const * user_name,
-    char const * subject,
-    char *& message
-  );
+    char const *user_name,
+    char const *subject,
+    char *& message);
 };
 
 #endif /* MESSENGERI_H_  */

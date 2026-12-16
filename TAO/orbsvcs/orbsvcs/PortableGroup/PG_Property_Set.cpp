@@ -161,8 +161,7 @@ void TAO::PG_Property_Set::set_property (
     }
 }
 
-
-void TAO::PG_Property_Set::export_properties(PortableGroup::Properties & property_set) const
+void TAO::PG_Property_Set::export_properties (PortableGroup::Properties & property_set) const
 {
   ValueMap merged_values;
   this->merge_properties (merged_values);
@@ -235,13 +234,13 @@ int TAO_PG::test_encode_decode ()
 {
   int result = 1;
   static const long testLong = 123456L;
-  static char const * testLongKey = "MyLong";
+  static char const *testLongKey = "MyLong";
 
-  static char const * testString = "Now is the time for all good people.";
-  static char const * testStringKey = "plover";
+  static char const *testString = "Now is the time for all good people.";
+  static char const *testStringKey = "plover";
 
   static const double testDouble = 3.1415;
-  static char const * testDoubleKey = "pi";
+  static char const *testDoubleKey = "pi";
 
   PortableGroup::Properties_var property_set = new PortableGroup::Properties;
   //scope encoder to be sure its gone before decoding
@@ -284,7 +283,7 @@ int TAO_PG::test_encode_decode ()
     result = 0;
   }
 
-  char const * stringResult = "";
+  char const *stringResult = "";
   if (find (decoder, testStringKey, stringResult))
   {
     if (0 != std::strcmp (testString, stringResult))

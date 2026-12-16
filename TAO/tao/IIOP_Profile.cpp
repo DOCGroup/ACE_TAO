@@ -56,7 +56,7 @@ TAO_IIOP_Profile::TAO_IIOP_Profile (ACE_INET_Addr const &addr,
 {
 }
 
-TAO_IIOP_Profile::TAO_IIOP_Profile (char const* host,
+TAO_IIOP_Profile::TAO_IIOP_Profile (char const *host,
                                     CORBA::UShort port,
                                     TAO::ObjectKey const &object_key,
                                     ACE_INET_Addr const &addr,
@@ -84,7 +84,7 @@ TAO_IIOP_Profile::TAO_IIOP_Profile (TAO_ORB_Core *orb_core)
 }
 
 int
-TAO_IIOP_Profile::decode_profile (TAO_InputCDR& cdr)
+TAO_IIOP_Profile::decode_profile (TAO_InputCDR &cdr)
 {
   // Decode host and port into the <endpoint_>.
   // it is necessary to do it indirectly so that IPv6 host addresses
@@ -92,7 +92,7 @@ TAO_IIOP_Profile::decode_profile (TAO_InputCDR& cdr)
   CORBA::String_var host;
   CORBA::UShort port;
 
-  if (cdr.read_string(host.out()) == 0 ||
+  if (cdr.read_string (host.out ()) == 0 ||
       cdr.read_ushort (port) == 0)
     {
       if (TAO_debug_level > 0)
@@ -102,15 +102,15 @@ TAO_IIOP_Profile::decode_profile (TAO_InputCDR& cdr)
       return -1;
     }
 
-  this->endpoint_.host(host.in());
-  this->endpoint_.port(port);
+  this->endpoint_.host (host.in ());
+  this->endpoint_.port (port);
 
   if (cdr.good_bit ())
     {
       // Invalidate the object_addr_ until first access.
       this->endpoint_.object_addr_.set_type (-1);
 
-      char const* csv = this->orb_core()->orb_params()->preferred_interfaces();
+      char const *csv = this->orb_core ()->orb_params ()->preferred_interfaces ();
       if (csv != nullptr && *csv != '\0')
         {
           bool const enforce =
@@ -158,7 +158,7 @@ TAO_IIOP_Profile::parse_string_i (char const *ior)
     {
       // In this case we have to find the end of the numeric address and
       // start looking for the port separator from there.
-      char const *cp_pos_a_overrun = std::strchr(ior, ']');
+      char const *cp_pos_a_overrun = std::strchr (ior, ']');
       char const *cp_pos_a = (cp_pos_a_overrun < okd) ? cp_pos_a_overrun : 0; // before object key
       if (cp_pos_a == 0)
         {
@@ -298,9 +298,9 @@ TAO_IIOP_Profile::parse_string_i (char const *ior)
         }
 
       this->endpoint_.host_ = CORBA::string_dup (tmp_host);
-      char const* csv = this->orb_core()->orb_params()->preferred_interfaces();
+      char const *csv = this->orb_core ()->orb_params ()->preferred_interfaces ();
       bool const enforce =
-        this->orb_core()->orb_params()->enforce_pref_interfaces();
+        this->orb_core ()->orb_params ()->enforce_pref_interfaces ();
       this->endpoint_.preferred_interfaces (csv, enforce, *this);
     }
 
@@ -374,7 +374,7 @@ TAO_IIOP_Profile::hash (CORBA::ULong max)
   return hashval % max;
 }
 
-TAO_Endpoint*
+TAO_Endpoint *
 TAO_IIOP_Profile::endpoint ()
 {
   return std::addressof (this->endpoint_);
@@ -414,7 +414,7 @@ TAO_IIOP_Profile::remove_endpoint (TAO_IIOP_Endpoint *endp)
     {
       if (--this->count_ > 0)
         {
-          TAO_IIOP_Endpoint* n = this->endpoint_.next_;
+          TAO_IIOP_Endpoint *n = this->endpoint_.next_;
           this->endpoint_ = *n;
           // since the assignment operator does not copy the next_
           // pointer, we must do it by hand
@@ -428,8 +428,8 @@ TAO_IIOP_Profile::remove_endpoint (TAO_IIOP_Endpoint *endp)
       return;
     }
 
-  TAO_IIOP_Endpoint* prev = std::addressof (this->endpoint_);
-  TAO_IIOP_Endpoint* cur = this->endpoint_.next_;
+  TAO_IIOP_Endpoint *prev = std::addressof (this->endpoint_);
+  TAO_IIOP_Endpoint *cur = this->endpoint_.next_;
 
   while (cur != nullptr)
   {
@@ -455,13 +455,13 @@ TAO_IIOP_Profile::remove_endpoint (TAO_IIOP_Endpoint *endp)
 void
 TAO_IIOP_Profile::remove_generic_endpoint (TAO_Endpoint *ep)
 {
-  this->remove_endpoint(dynamic_cast<TAO_IIOP_Endpoint *>(ep));
+  this->remove_endpoint (dynamic_cast<TAO_IIOP_Endpoint *> (ep));
 }
 
 void
 TAO_IIOP_Profile::add_generic_endpoint (TAO_Endpoint *endp)
 {
-  TAO_IIOP_Endpoint *iep = dynamic_cast<TAO_IIOP_Endpoint *>(endp);
+  TAO_IIOP_Endpoint *iep = dynamic_cast<TAO_IIOP_Endpoint *> (endp);
   if (iep != nullptr)
     {
       TAO_IIOP_Endpoint *clone;
@@ -476,7 +476,7 @@ TAO_IIOP_Profile::to_string () const
   // corbaloc:iiop:1.2@host:port,iiop:1.2@host:port,.../key
 
   CORBA::String_var key;
-  TAO::ObjectKey::encode_sequence_to_string (key.inout(),
+  TAO::ObjectKey::encode_sequence_to_string (key.inout (),
                                              this->ref_object_key_->object_key ());
 
   size_t buflen = (
@@ -505,7 +505,7 @@ TAO_IIOP_Profile::to_string () const
       if (endp->is_ipv6_decimal_)
         buflen += 2; // room for '[' and ']'
 #endif /* ACE_HAS_IPV6 */
-   }
+    }
 
   static const char digits [] = "0123456789";
 
@@ -515,18 +515,18 @@ TAO_IIOP_Profile::to_string () const
 
   for (endp = std::addressof (this->endpoint_); endp != nullptr; endp = endp->next_)
     {
-      if(std::addressof (this->endpoint_) != endp)
+      if (std::addressof (this->endpoint_) != endp)
       ACE_OS::strcat(buf, ",");
 
 #if defined (ACE_HAS_IPV6)
       if (endp->is_ipv6_decimal_)
         {
           // Don't publish scopeid if included.
-          ACE_CString tmp(endp->host ());
+          ACE_CString tmp (endp->host ());
           ACE_CString::size_type pos = tmp.find('%');
           if (pos != ACE_CString::npos)
             {
-              tmp = tmp.substr(0, pos + 1);
+              tmp = tmp.substr (0, pos + 1);
               tmp[pos] = '\0';
             }
           ACE_OS::sprintf (buf + std::strlen(buf),
@@ -535,7 +535,7 @@ TAO_IIOP_Profile::to_string () const
                   digits [this->version_.major],
                   digits [this->version_.minor],
                   tmp.c_str (),
-                  endp->port () );
+                  endp->port ());
         }
       else
 #endif
@@ -545,7 +545,7 @@ TAO_IIOP_Profile::to_string () const
               digits [this->version_.major],
               digits [this->version_.minor],
               endp->host (),
-              endp->port () );
+              endp->port ());
   }
   ACE_OS::sprintf (buf + std::strlen(buf),
           "%c%s",
@@ -675,7 +675,7 @@ TAO_IIOP_Profile::encode_alternate_endpoints ()
       // TaggedComponents.
       tagged_components_.set_component (tagged_component);
     }
-  return  0;
+  return 0;
 }
 
 int
@@ -718,16 +718,16 @@ TAO_IIOP_Profile::encode_endpoints ()
           if (endpoint->is_ipv6_decimal_)
             {
               // Don't publish scopeid if included.
-              ACE_CString tmp(endpoint->host ());
+              ACE_CString tmp (endpoint->host ());
               ACE_CString::size_type pos = tmp.find('%');
               if (pos != ACE_CString::npos)
                 {
                   tmp = tmp.substr (0, pos + 1);
                   tmp[pos] = '\0';
-                  endpoints[i].host = tmp.c_str();
+                  endpoints[i].host = tmp.c_str ();
                 }
               else
-                endpoints[i].host = tmp.c_str();
+                endpoints[i].host = tmp.c_str ();
             }
           else
 #endif /* ACE_HAS_IPV6 */
@@ -804,7 +804,7 @@ TAO_IIOP_Profile::decode_endpoints ()
   // Now decode if there are any TAG_ALTERNATE_IIOP_ADDRESS
   // components.
 
-  IOP::MultipleComponentProfile& tc = this->tagged_components_.components();
+  IOP::MultipleComponentProfile &tc = this->tagged_components_.components ();
   for (CORBA::ULong index = 0; index < tc.length(); index++)
     {
       if (tc[index].tag != IOP::TAG_ALTERNATE_IIOP_ADDRESS)
@@ -812,7 +812,7 @@ TAO_IIOP_Profile::decode_endpoints ()
       CORBA::Octet const *buf =
         tc[index].component_data.get_buffer ();
 
-      TAO_InputCDR in_cdr (reinterpret_cast<char const*>(buf),
+      TAO_InputCDR in_cdr (reinterpret_cast<char const *> (buf),
                            tc[index].component_data.length ());
 
       // Extract the Byte Order.
@@ -820,12 +820,12 @@ TAO_IIOP_Profile::decode_endpoints ()
       if (!(in_cdr >> ACE_InputCDR::to_boolean (byte_order)))
         return -1;
 
-      in_cdr.reset_byte_order (static_cast<int>(byte_order));
+      in_cdr.reset_byte_order (static_cast<int> (byte_order));
 
       CORBA::String_var host;
       CORBA::Short port;
 
-      if (!(in_cdr >> host.out()) || !(in_cdr >> port))
+      if (!(in_cdr >> host.out ()) || !(in_cdr >> port))
         return -1;
 
       TAO_IIOP_Endpoint *endpoint = nullptr;

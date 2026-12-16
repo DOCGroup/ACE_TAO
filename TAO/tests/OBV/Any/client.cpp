@@ -30,7 +30,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -79,7 +79,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Test both copying and non-copying version of operator<<=
       a1 <<= va1.in ();
 
-      OBV_AnyTest::VA *pva = va2._retn();
+      OBV_AnyTest::VA *pva = va2._retn ();
       a2 <<= &pva;
 
       OBV_AnyTest::VA* dst = 0;
@@ -111,7 +111,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                              "(%P|%t) client - base extraction test failed.\n"),
                             1);
         }
-      dst = OBV_AnyTest::VA::_downcast(target.in());
+      dst = OBV_AnyTest::VA::_downcast (target.in ());
       if (dst == 0 || dst->id() != magic)
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
@@ -122,19 +122,18 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Now do remote test
 
       CORBA::Object_var tmp =
-        orb->string_to_object(ior);
+        orb->string_to_object (ior);
 
       OBV_AnyTest::Test_var test =
-        OBV_AnyTest::Test::_narrow(tmp.in ());
+        OBV_AnyTest::Test::_narrow (tmp.in ());
 
       if (CORBA::is_nil (test.in ()))
-      {
-        ACE_ERROR_RETURN ((LM_DEBUG,
-                         "Nil OBV_AnyTest::Test reference <%s>\n",
-                         ior),
-                        1);
-      }
-
+        {
+          ACE_ERROR_RETURN ((LM_DEBUG,
+                             "Nil OBV_AnyTest::Test reference <%s>\n",
+                             ior),
+                            1);
+        }
 
       // STEP 1.
       CORBA::Any_var result = test->get_something (
@@ -187,7 +186,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                              "(%P|%t) client - test 4 extraction failed.\n"),
                             1);
         }
-      dst_va = OBV_AnyTest::VA::_downcast(target._retn());
+      dst_va = OBV_AnyTest::VA::_downcast (target._retn ());
       if (dst_va == 0 || dst_va->id() != magic)
         {
           ACE_ERROR_RETURN ((LM_DEBUG,

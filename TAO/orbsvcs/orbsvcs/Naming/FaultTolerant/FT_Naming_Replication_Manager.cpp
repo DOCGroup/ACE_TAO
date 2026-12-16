@@ -54,7 +54,7 @@ FT_Update_Replicant_i::notify_update (CORBA::ULongLong seq_num,
 
 void
 FT_Update_Replicant_i::register_peer (FT_Naming::UpdatePushNotifier_ptr peer,
-                                      FT_Naming::ReplicaInfo const& iors,
+                                      FT_Naming::ReplicaInfo const &iors,
                                       CORBA::ULongLong seq_num)
 {
   this->owner_.peer_ = FT_Naming::UpdatePushNotifier::_duplicate (peer);
@@ -300,7 +300,8 @@ TAO_FT_Naming_Replication_Manager::send_context_update (const ACE_CString & name
   for (CORBA::Long i = len -1; !found && i >= 0; i--)
     {
       if (this->to_send_[i]._d() == FT_Naming::ctx_name &&
-          std::strcmp (this->to_send_[i].ctx().context_name, name.c_str()) == 0)
+          std::strcmp (this->to_send_[i].ctx().context_name,
+                       name.c_str()) == 0)
         {
           found = true;
           FT_Naming::ChangeType pending = this->to_send_[i].ctx().change_type;
@@ -372,7 +373,7 @@ TAO_FT_Naming_Replication_Manager::peer_init_i ()
           this->peer_ = FT_Naming::UpdatePushNotifier::_narrow (obj.in());
           non_exist = (this->peer_->_non_existent() == 1);
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const &ex)
         {
           if (TAO_debug_level > 0)
             {

@@ -31,9 +31,9 @@ Iterator_Factory_i::get_iterator (char const *pathname,
   if (iterator_servant->init () != 0)
     {
       if (errno == EACCES)
-        {
-          throw Web_Server::Error_Result (403);
-        }
+      {
+        throw Web_Server::Error_Result (403);
+      }
       else
         {
           throw Web_Server::Error_Result (500);

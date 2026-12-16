@@ -61,7 +61,7 @@ namespace TAO
 
     /// Register an interceptor with policies.
     void add_interceptor (InterceptorType_ptr_type i,
-                          CORBA::PolicyList const& policies);
+                          CORBA::PolicyList const &policies);
 
     void destroy_interceptors ();
 
@@ -74,7 +74,7 @@ namespace TAO
     size_t size () const;
 
   private:
-    using RegisteredArray = ACE_Array_Base<RegisteredInterceptor >;
+    using RegisteredArray = ACE_Array_Base<RegisteredInterceptor>;
 
     /// Dynamic array of registered interceptors.
     RegisteredArray interceptors_;

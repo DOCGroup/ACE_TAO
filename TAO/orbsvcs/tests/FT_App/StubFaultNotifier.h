@@ -49,7 +49,7 @@ public:
   /**
    * Return a string to identify this object for logging/console message purposes.
    */
-  ACE_TCHAR const * identity () const;
+  ACE_TCHAR const *identity () const;
 
   /**
    * idle time activity.
@@ -59,7 +59,7 @@ public:
   int idle(int &result);
 
   // override virtuals
-::PortableServer::POA_ptr _default_POA () override;
+  ::PortableServer::POA_ptr _default_POA () override;
 
   PortableServer::ObjectId objectId()const;
 
@@ -75,10 +75,10 @@ public:
       const CosNotification::StructuredEvent & event) override;
 
   void push_sequence_fault (
-    CosNotification::EventBatch const & events) override;
+    CosNotification::EventBatch const &events) override;
 
   ::CosNotifyFilter::Filter_ptr create_subscription_filter (
-    char const * constraint_grammar) override;
+    char const *constraint_grammar) override;
 
   FT::FaultNotifier::ConsumerId connect_structured_fault_consumer (
     CosNotifyComm::StructuredPushConsumer_ptr push_consumer,
@@ -126,12 +126,12 @@ private:
   /**
    * A file to which the factory's IOR should be written.
    */
-  ACE_TCHAR const * ior_output_file_;
+  ACE_TCHAR const *ior_output_file_;
 
   /**
    * A file from which the detector's IOR should be read.
    */
-  ACE_TCHAR const * detector_ior_;
+  ACE_TCHAR const *detector_ior_;
 
   ::FT::FaultDetectorFactory_var factory_;
 

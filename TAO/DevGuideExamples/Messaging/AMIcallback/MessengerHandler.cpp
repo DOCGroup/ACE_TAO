@@ -15,7 +15,7 @@ MessengerHandler::~MessengerHandler ()
 
 void MessengerHandler::send_message (
    CORBA::Boolean ami_return_val,
-   char const * message,
+   char const *message,
    CORBA::Long time
    )
 {
@@ -23,7 +23,7 @@ void MessengerHandler::send_message (
   {
     time_ = time;
     time_t t = time_;
-    ACE_TCHAR const * time_str = ACE_OS::ctime(&t);
+    ACE_TCHAR const *time_str = ACE_OS::ctime (&t);
     if (time_str != 0) {
       std::cout << std::endl << "Message sent at " <<
         ACE_TEXT_ALWAYS_CHAR (time_str) << std::endl;
@@ -31,21 +31,22 @@ void MessengerHandler::send_message (
     std::cout << "Content of message: " << message << std::endl;
   }
   else
-  {
-    std::cerr << "Error: Message was not sent." << std::endl;
-  }
+    {
+      std::cerr << "Error: Message was not sent." << std::endl;
+    }
   // Our simple test just shuts down after sending one message.
   orb_->shutdown(false);
 }
 
-void MessengerHandler::send_message_excep (Messaging::ExceptionHolder* excep_holder)
+void
+MessengerHandler::send_message_excep (Messaging::ExceptionHolder *excep_holder)
 {
   // We'll print an error message and shut down the orb
   try
   {
     excep_holder->raise_exception();
   }
-  catch(CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
     std::cerr << "A CORBA Exception was thrown: " << ex << std::endl;
   }

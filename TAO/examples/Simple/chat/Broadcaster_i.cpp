@@ -45,7 +45,7 @@ Broadcaster_i::add (Receiver_ptr receiver,
     {
       this->broadcast (broadcast_string.fast_rep ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Broadcaster_i::broadcast failed.\t\n");
     }
@@ -113,7 +113,7 @@ Broadcaster_i::say (Receiver_ptr receiver,
 
       this->broadcast (broadcast_string.fast_rep ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Broadcaster_i::say\t\n");
     }
@@ -132,7 +132,7 @@ Broadcaster_i::broadcast (char const *text)
         {
           (*iter).receiver_->message (text);
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("Failed to send a message\n");
         }

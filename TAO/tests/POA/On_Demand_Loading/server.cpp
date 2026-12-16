@@ -7,7 +7,7 @@
 #include "Server_Manager.h"
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   Server_i server;
 
@@ -43,7 +43,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       -1);
 
   // The Servant Locator interface is created and initialised.
-  if (server.create_locator (second_poa) !=0)
+  if (server.create_locator (second_poa) != 0)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Failure during first Servant Locator creation: create_activator()\n"),
                       -1);

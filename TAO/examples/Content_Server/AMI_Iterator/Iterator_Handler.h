@@ -35,7 +35,7 @@ public:
   Iterator_Handler ();
 
   void next_chunk (CORBA::Boolean pending_data,
-                   Web_Server::Chunk_Type const & chunk) override;
+                   Web_Server::Chunk_Type const& chunk) override;
 
   void next_chunk_excep (
       ::Messaging::ExceptionHolder *) override

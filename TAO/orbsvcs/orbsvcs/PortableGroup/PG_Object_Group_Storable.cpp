@@ -40,12 +40,12 @@ namespace TAO
   class Object_Group_File_Guard : public TAO::Storable_File_Guard
   {
   public:
-    Object_Group_File_Guard ( TAO::PG_Object_Group_Storable & object_group,
+    Object_Group_File_Guard (TAO::PG_Object_Group_Storable &object_group,
                               Method_Type method_type);
 
     ~Object_Group_File_Guard () override;
 
-    void set_object_last_changed (time_t const & time) override;
+    void set_object_last_changed (time_t const &time) override;
 
     time_t get_object_last_changed () override;
 
@@ -62,7 +62,7 @@ namespace TAO
 
     bool is_loaded_from_stream () override;
 
-    TAO::Storable_Base * create_stream (char const * mode) override;
+    TAO::Storable_Base * create_stream (char const *mode) override;
 
   private:
     TAO::PG_Object_Group_Storable & object_group_;
@@ -70,7 +70,7 @@ namespace TAO
 }
 
 TAO::Object_Group_File_Guard::Object_Group_File_Guard (
-  TAO::PG_Object_Group_Storable & object_group,
+  TAO::PG_Object_Group_Storable &object_group,
   Method_Type method_type)
   : TAO::Storable_File_Guard(true)
   , object_group_(object_group)
@@ -169,7 +169,7 @@ TAO::Object_Group_File_Guard::~Object_Group_File_Guard ()
 }
 
 void
-TAO::Object_Group_File_Guard::set_object_last_changed (time_t const & time)
+TAO::Object_Group_File_Guard::set_object_last_changed (time_t const &time)
 {
   object_group_.last_changed_ = time;
 }
@@ -208,7 +208,7 @@ TAO::Object_Group_File_Guard::is_loaded_from_stream ()
 }
 
 TAO::Storable_Base *
-TAO::Object_Group_File_Guard::create_stream (char const * mode)
+TAO::Object_Group_File_Guard::create_stream (char const *mode)
 {
   return object_group_.create_stream (mode);
 }
@@ -221,10 +221,10 @@ TAO::PG_Object_Group_Storable::PG_Object_Group_Storable (
   PortableGroup::FactoryRegistry_ptr factory_registry,
   TAO::PG_Object_Group_Manipulator & manipulator,
   CORBA::Object_ptr empty_group,
-  PortableGroup::TagGroupTaggedComponent const & tagged_component,
-  char const * type_id,
-  PortableGroup::Criteria const & the_criteria,
-  TAO::PG_Property_Set_var const & type_properties,
+  PortableGroup::TagGroupTaggedComponent const &tagged_component,
+  char const *type_id,
+  PortableGroup::Criteria const &the_criteria,
+  TAO::PG_Property_Set_var const &type_properties,
   TAO::Storable_Factory & storable_factory)
   : PG_Object_Group(orb,
                     factory_registry,
@@ -328,7 +328,7 @@ TAO::PG_Object_Group_Storable::get_primary_location ()
 
 void
 TAO::PG_Object_Group_Storable::add_member (
-  PortableGroup::Location const & the_location,
+  PortableGroup::Location const &the_location,
   CORBA::Object_ptr member)
 {
   Object_Group_File_Guard fg (*this, SFG::MUTATOR);
@@ -339,7 +339,7 @@ TAO::PG_Object_Group_Storable::add_member (
 int
 TAO::PG_Object_Group_Storable::set_primary_member (
   TAO_IOP::TAO_IOR_Property * prop,
-  PortableGroup::Location const & the_location)
+  PortableGroup::Location const &the_location)
 {
   Object_Group_File_Guard fg (*this, SFG::MUTATOR);
   int primary_member = PG_Object_Group::set_primary_member (prop, the_location);
@@ -349,7 +349,7 @@ TAO::PG_Object_Group_Storable::set_primary_member (
 
 void
 TAO::PG_Object_Group_Storable::remove_member (
-  PortableGroup::Location const & the_location)
+  PortableGroup::Location const &the_location)
 {
   Object_Group_File_Guard fg (*this, SFG::MUTATOR);
   PG_Object_Group::remove_member (the_location);
@@ -365,9 +365,9 @@ TAO::PG_Object_Group_Storable::locations_of_members ()
 
 void
 TAO::PG_Object_Group_Storable::create_member (
-  PortableGroup::Location const & the_location,
-  char const * type_id,
-  PortableGroup::Criteria const & the_criteria)
+  PortableGroup::Location const &the_location,
+  char const *type_id,
+  PortableGroup::Criteria const &the_criteria)
 {
   Object_Group_File_Guard fg (*this, SFG::MUTATOR);
   PG_Object_Group::create_member (the_location,
@@ -377,14 +377,14 @@ TAO::PG_Object_Group_Storable::create_member (
 }
 
 void
-TAO::PG_Object_Group_Storable::set_name (char const* group_name)
+TAO::PG_Object_Group_Storable::set_name (char const *group_name)
 {
   Object_Group_File_Guard fg (*this, SFG::MUTATOR);
   PG_Object_Group::set_name (group_name);
   this->write (fg.peer ());
 }
 
-char const*
+char const *
 TAO::PG_Object_Group_Storable::get_name ()
 {
   Object_Group_File_Guard fg (*this, SFG::ACCESSOR);
@@ -409,7 +409,7 @@ TAO::PG_Object_Group_Storable::minimum_populate ()
 
 int
 TAO::PG_Object_Group_Storable::has_member_at (
-  PortableGroup::Location const & location)
+  PortableGroup::Location const &location)
 {
   Object_Group_File_Guard fg (*this, SFG::ACCESSOR);
   return PG_Object_Group::has_member_at (location);
@@ -425,7 +425,7 @@ TAO::PG_Object_Group_Storable::distribute (int value)
 
 CORBA::Object_ptr
 TAO::PG_Object_Group_Storable::get_member_reference (
-  PortableGroup::Location const & the_location)
+  PortableGroup::Location const &the_location)
 {
   Object_Group_File_Guard fg (*this, SFG::ACCESSOR);
   return PG_Object_Group::get_member_reference (the_location);
@@ -441,7 +441,7 @@ TAO::PG_Object_Group_Storable::get_object_group_id () const
 }
 
 TAO::Storable_Base *
-TAO::PG_Object_Group_Storable::create_stream (char const * mode)
+TAO::PG_Object_Group_Storable::create_stream (char const *mode)
 {
   char file_name[BUFSIZ];
   int id =  static_cast<int> (this->get_object_group_id ());
@@ -457,7 +457,7 @@ TAO::PG_Object_Group_Storable::read (TAO::Storable_Base & stream)
   ACE_CString group_name;
   stream >> group_name;
 
-  PG_Object_Group::set_name(group_name.c_str());
+  PG_Object_Group::set_name (group_name.c_str ());
 
   stream >> this->distribute_;
 

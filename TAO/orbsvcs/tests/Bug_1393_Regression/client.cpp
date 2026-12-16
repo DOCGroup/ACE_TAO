@@ -4,7 +4,8 @@
 #include "ace/OS_NS_string.h"
 #include "ace/Log_Msg.h"
 
-int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -17,8 +18,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
 
       CORBA::ContainedSeq_var interfaces =
-                  repo_->contents (CORBA::dk_Interface,    // Any type of contained object.
-                                   1);                     // Exclude parents of interfaces.
+        repo_->contents (CORBA::dk_Interface, // Any type of contained object.
+                         1); // Exclude parents of interfaces.
 
       CORBA::ULong length = interfaces->length ();
 
@@ -44,7 +45,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
 
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception ...");
       return -1;

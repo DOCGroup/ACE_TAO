@@ -55,7 +55,7 @@ public:
    * Read the next ACEXML_Char.  Return -1 if we are not able to
    * return an ACEXML_Char, 0 if EOF is reached, or 1 if succeed.
    */
-  int get (ACEXML_Char& ch) override;
+  int get (ACEXML_Char &ch) override;
 
   /**
    * Read the next batch of ACEXML_Char strings
@@ -86,13 +86,13 @@ public:
   /*
    * Get the systemId for the underlying CharStream
    */
-  ACEXML_Char const* getSystemId () override;
+  ACEXML_Char const *getSystemId () override;
 
 protected:
   /** Read the next character as a normal character. Return -1 if EOF is
    *  reached, else return 0.
    */
-  virtual int getchar_i (char& ch);
+  virtual int getchar_i (char &ch);
 
   /**
    * Peek @c offset bytes into the stream and return the character at @c
@@ -106,7 +106,7 @@ private:
    *  Read the next character from the stream taking into account the
    *  encoding of the file.
    */
-  int get_i (ACEXML_Char& ch);
+  int get_i (ACEXML_Char &ch);
 
   /**
    *  Return the next character from the stream taking into account the

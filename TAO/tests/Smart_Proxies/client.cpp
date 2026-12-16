@@ -10,7 +10,7 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
 
-ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -23,7 +23,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       {
       case 'i':
         ior = get_opts.opt_arg ();
-      break;
+        break;
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -47,7 +47,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (parse_args (argc, argv) != 0)
         return 1;
 
-       CORBA::Object_var object =
+      CORBA::Object_var object =
         orb->string_to_object (ior);
 
       // To use the smart proxy it is necessary to allocate the
@@ -86,7 +86,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                           Smart_Test_Proxy::fake_ior ().c_str ()));
             }
         }
-      catch (CORBA::MARSHAL const& ex)
+      catch (CORBA::MARSHAL const &ex)
         {
           status = 1;
           ex._tao_print_exception ("Unexpected MARSHAL exception:");
@@ -104,7 +104,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client-side exception:");
       status = 1;

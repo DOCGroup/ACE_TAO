@@ -81,8 +81,8 @@ TAO_Transient_Bindings_Map::total_size ()
 }
 
 int
-TAO_Transient_Bindings_Map::shared_bind (char const * id,
-                                         char const * kind,
+TAO_Transient_Bindings_Map::shared_bind (char const *id,
+                                         char const *kind,
                                          CORBA::Object_ptr obj,
                                          CosNaming::BindingType type,
                                          int rebind)

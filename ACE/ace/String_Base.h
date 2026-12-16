@@ -307,7 +307,7 @@ public:
    *  @return The combined string (input append to the end of the old). New
    *    string is zero terminated.
    */
-  ACE_String_Base <ACE_CHAR_T>& operator += (ACE_CHAR_T const* s);
+  ACE_String_Base <ACE_CHAR_T>& operator += (ACE_CHAR_T const * s);
 
   /**
    *  Concat operator (copies memory).
@@ -326,7 +326,7 @@ public:
    *  @return The combined string (input append to the end of the old). New
    *    string is zero terminated.
    */
-  ACE_String_Base <ACE_CHAR_T>& append (ACE_CHAR_T const* s, size_type slen);
+  ACE_String_Base <ACE_CHAR_T>& append (ACE_CHAR_T const * s, size_type slen);
 
   /**
    *  Returns a hash value for this string.

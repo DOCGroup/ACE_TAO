@@ -25,7 +25,7 @@ TAO_Notify_CosEC_ProxyPushConsumer::release ()
 }
 
 void
-TAO_Notify_CosEC_ProxyPushConsumer::push (CORBA::Any const& any)
+TAO_Notify_CosEC_ProxyPushConsumer::push (CORBA::Any const &any)
 {
   // Check if we should proceed at all.
   if (this->admin_properties().reject_new_events () == 1
@@ -61,7 +61,7 @@ TAO_Notify_CosEC_ProxyPushConsumer::connect_push_supplier (CosEventComm::PushSup
 void
 TAO_Notify_CosEC_ProxyPushConsumer::disconnect_push_consumer ()
 {
-  TAO_Notify_CosEC_ProxyPushConsumer::Ptr guard( this );
+  TAO_Notify_CosEC_ProxyPushConsumer::Ptr guard (this);
   this->destroy ();
 }
 
@@ -89,7 +89,7 @@ TAO_Notify_CosEC_ProxyPushConsumer::validate ()
 }
 
 void
-TAO_Notify_CosEC_ProxyPushConsumer::configure(
+TAO_Notify_CosEC_ProxyPushConsumer::configure (
   TAO_Notify_SupplierAdmin & /*admin*/,
   CosNotifyChannelAdmin::ProxyID_out /*proxy_id*/)
 {

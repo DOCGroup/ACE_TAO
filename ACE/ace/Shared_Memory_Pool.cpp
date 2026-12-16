@@ -59,7 +59,7 @@ ACE_Shared_Memory_Pool::in_use (ACE_OFF_T &offset,
 }
 
 int
-ACE_Shared_Memory_Pool::find_seg (void const* const searchPtr,
+ACE_Shared_Memory_Pool::find_seg (void const * const searchPtr,
                                   ACE_OFF_T &offset,
                                   size_t &counter)
 {

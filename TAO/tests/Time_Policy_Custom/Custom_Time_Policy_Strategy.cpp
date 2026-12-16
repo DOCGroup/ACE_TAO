@@ -20,7 +20,7 @@ public:
   void set_gettimeofday (ACE_Time_Value (*)(void)) {}
 };
 
-static ACE_Time_Policy_T<Custom_Time_Policy>  custom_time_policy_;
+static ACE_Time_Policy_T<Custom_Time_Policy> custom_time_policy_;
 
 Custom_Time_Policy_Strategy::~Custom_Time_Policy_Strategy ()
 {

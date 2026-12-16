@@ -103,7 +103,7 @@ Client_i::init (int argc, ACE_TCHAR *argv[])
                             -1);
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("client_i::init\n");
       return -1;
@@ -146,7 +146,7 @@ Client_i::run ()
       // Run the ORB.
       this->orb_manager_.run ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client_i::run ()");
       return -1;
@@ -189,7 +189,7 @@ Client_i::handle_input (ACE_HANDLE)
       this->server_->say (this->receiver_var_.in (),
                           buf);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Input_Handler::init");
       return -1;

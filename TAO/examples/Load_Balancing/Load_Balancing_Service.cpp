@@ -52,7 +52,7 @@ Load_Balancing_Service::parse_args (int argc, ACE_TCHAR *argv[])
 
 int
 Load_Balancing_Service::init (int argc,
-                    ACE_TCHAR* argv[])
+                              ACE_TCHAR *argv[])
 {
   int result;
   CORBA::String_var ior;
@@ -84,7 +84,7 @@ Load_Balancing_Service::init (int argc,
                     "Load_Balancer: Object Group Factory ior is %C\n",
                     ior.in ()));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Load_Balancing_Service::init");
       return -1;
@@ -118,7 +118,7 @@ Load_Balancing_Service::~Load_Balancing_Service ()
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int result = 0;
   Load_Balancing_Service factory;
@@ -130,7 +130,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     {
       result = factory.run ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Load_Balancing_Service");
       return 1;

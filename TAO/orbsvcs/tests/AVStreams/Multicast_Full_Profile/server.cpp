@@ -2,7 +2,9 @@
 #include <memory>
 
 FTP_Server_FlowEndPoint::FTP_Server_FlowEndPoint ()
-  :TAO_FlowConsumer ("Data",FTP_SERVER::instance ()->protocols (),FTP_SERVER::instance ()->format ())
+  : TAO_FlowConsumer ("Data",
+                      FTP_SERVER::instance ()->protocols (),
+                      FTP_SERVER::instance ()->format ())
 {
   AVStreams::protocolSpec protocols (2);
   protocols.length (2);
@@ -12,7 +14,7 @@ FTP_Server_FlowEndPoint::FTP_Server_FlowEndPoint ()
     {
       this->set_protocol_restriction (protocols);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "FTP_Server_FlowEndPoint::FTP_Server_FlowEndPoint");
@@ -103,7 +105,7 @@ Server::protocols ()
   return protocols;
 }
 
-char const*
+char const *
 Server::format ()
 {
   return "UNS:ftp";
@@ -154,14 +156,14 @@ Server::init (int argc, ACE_TCHAR *argv[])
           this->my_naming_client_->bind (server_mmdevice_name,
                                          mmdevice.in ());
         }
-      catch (CosNaming::NamingContext::AlreadyBound const&)
+      catch (CosNaming::NamingContext::AlreadyBound const &)
         {
           server_mmdevice_name [0].id = CORBA::string_dup ("Server_MMDevice2");
           this->my_naming_client_->bind (server_mmdevice_name,
                                          mmdevice.in ());
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("server::init");
       return -1;
@@ -176,7 +178,7 @@ Server::run ()
     {
       TAO_AV_CORE::instance ()->orb ()->run ();
     }
-    catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("server::init");
       return -1;
@@ -211,7 +213,7 @@ Server::parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-FILE*
+FILE *
 Server::file ()
 {
   return this->fp_;
@@ -233,7 +235,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TAO_AV_CORE::instance ()->init (orb.in (),
                                       poa.in ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("server::init");
       return -1;

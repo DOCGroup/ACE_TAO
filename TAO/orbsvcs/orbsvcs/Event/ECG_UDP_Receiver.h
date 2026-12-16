@@ -136,7 +136,7 @@ public:
    * necessary, the EC must have reconnects enabled in order for this
    * method to succeed.
    */
-  void connect (RtecEventChannelAdmin::SupplierQOS const& pub);
+  void connect (RtecEventChannelAdmin::SupplierQOS const &pub);
 
   /// Set the handler we must notify when shutdown occurs.  (This is
   /// the handler that alerts us when data is available on udp/mcast socket.)
@@ -157,12 +157,12 @@ public:
   /// Accessor.
   /// Call the RtecUDPAdmin::AddrServer::get_addr.  Throws exception
   /// if nil Address Server was specified in init ().
-  void get_addr (RtecEventComm::EventHeader const& header,
+  void get_addr (RtecEventComm::EventHeader const &header,
                  RtecUDPAdmin::UDP_Addr_out addr) override;
 
   /// Call the RtecUDPAdmin::AddrServer::get_address.  Throws exception
   /// if nil Address Server was specified in init ().
-  void get_address (RtecEventComm::EventHeader const& header,
+  void get_address (RtecEventComm::EventHeader const &header,
                     RtecUDPAdmin::UDP_Address_out addr) override;
 
   /// The PushSupplier idl method.
@@ -188,10 +188,10 @@ private:
   /// Helpers for the connect() method.
   /// @{
   /// Establishes connection to the Event Channel for the first time.
-  void new_connect (RtecEventChannelAdmin::SupplierQOS const& pub);
+  void new_connect (RtecEventChannelAdmin::SupplierQOS const &pub);
 
   /// Updates existing connection to the Event Channel.
-  void reconnect (RtecEventChannelAdmin::SupplierQOS const& pub);
+  void reconnect (RtecEventChannelAdmin::SupplierQOS const &pub);
   /// @}
 
   /// Event Channel to which we act as a supplier.

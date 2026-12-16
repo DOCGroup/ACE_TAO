@@ -12,7 +12,7 @@
 #include "tao/CSD_ThreadPool/CSD_ThreadPool.h"
 
 
-ServerApp::ServerApp()
+ServerApp::ServerApp ()
   : TestAppBase("CSD_PT_ServerApp"),
     ior_filename_prefix_(ACE_TEXT("foo")),
     num_servants_(1),
@@ -27,36 +27,33 @@ ServerApp::ServerApp()
 {
 }
 
-
-ServerApp::~ServerApp() = default;
-
+ServerApp::~ServerApp () = default;
 
 int
-ServerApp::run_i(int argc, ACE_TCHAR* argv[])
+ServerApp::run_i (int argc, ACE_TCHAR *argv[])
 {
-  int result = this->init(argc, argv);
+  int result = this->init (argc, argv);
   if (result != 0)
     {
       return result;
     }
 
-  this->poa_setup();
-  this->csd_setup();
-  this->servant_setup();
-  this->collocated_setup();
-  this->poa_activate();
+  this->poa_setup ();
+  this->csd_setup ();
+  this->servant_setup ();
+  this->collocated_setup ();
+  this->poa_activate ();
 
   ACE_High_Res_Timer timer;
   timer.start();
 
-  this->run_collocated_clients();
-  this->run_orb_event_loop();
-
+  this->run_collocated_clients ();
+  this->run_orb_event_loop ();
 
   timer.stop();
 
   ACE_Time_Value tv;
-  timer.elapsed_time(tv);
+  timer.elapsed_time (tv);
 
   // Calling wait on ACE_Thread_Manager singleton to avoid the problem
   // that the main thread might exit before all CSD Threads exit.
@@ -80,9 +77,9 @@ ServerApp::run_i(int argc, ACE_TCHAR* argv[])
 }
 
 int
-ServerApp::init(int argc, ACE_TCHAR* argv[])
+ServerApp::init (int argc, ACE_TCHAR *argv[])
 {
-  this->orb_ = CORBA::ORB_init(argc, argv);
+  this->orb_ = CORBA::ORB_init (argc, argv);
 
   // Parse the command-line args for this application.
   // * Raises -1 if problems are encountered.
@@ -95,30 +92,29 @@ ServerApp::init(int argc, ACE_TCHAR* argv[])
       return result;
     }
 
-  TheAppShutdown->init(this->orb_.in(),
-                       this->num_remote_clients_ +
-                       this->num_collocated_clients_);
+  TheAppShutdown->init (this->orb_.in (),
+                        this->num_remote_clients_ +
+                        this->num_collocated_clients_);
 
   return 0;
 }
 
 void
-ServerApp::poa_setup()
+ServerApp::poa_setup ()
 {
-  this->poa_ = this->create_poa(this->orb_.in(),
-                                "ChildPoa");
+  this->poa_ = this->create_poa (this->orb_.in (), "ChildPoa");
 }
 
 void
-ServerApp::csd_setup()
+ServerApp::csd_setup ()
 {
-  this->tp_strategy_ = new TAO::CSD::TP_Strategy(this->num_csd_threads_);
+  this->tp_strategy_ = new TAO::CSD::TP_Strategy (this->num_csd_threads_);
 
   if (this->use_csd_ > 0)
     {
-      if (!this->tp_strategy_->apply_to(this->poa_.in()))
+      if (!this->tp_strategy_->apply_to (this->poa_.in ()))
         {
-          ACE_ERROR((LM_ERROR,
+          ACE_ERROR ((LM_ERROR,
                      "Failed to apply CSD strategy to poa.\n"));
           throw TestAppException();
         }
@@ -126,16 +122,16 @@ ServerApp::csd_setup()
 }
 
 void
-ServerApp::servant_setup()
+ServerApp::servant_setup ()
 {
-  this->servants_.create_and_activate(this->num_servants_,
-                                      this->orb_.in (),
-                                      this->poa_.in (),
-                                      this->ior_filename_prefix_.c_str());
+  this->servants_.create_and_activate (this->num_servants_,
+                                       this->orb_.in (),
+                                       this->poa_.in (),
+                                       this->ior_filename_prefix_.c_str ());
 }
 
 void
-ServerApp::collocated_setup()
+ServerApp::collocated_setup ()
 {
   int client_id = this->num_remote_clients_;
 
@@ -146,31 +142,30 @@ ServerApp::collocated_setup()
       // Dole out the servant object references in a round-robin fashion.
       unsigned servant_index = i % this->num_servants_;
 
-      ServantListType::T_stub_var obj = this->servants_.objref(servant_index);
+      ServantListType::T_stub_var obj = this->servants_.objref (servant_index);
 
-      ClientEngine_Handle engine = new Foo_ClientEngine(obj.in(), client_id);
+      ClientEngine_Handle engine = new Foo_ClientEngine (obj.in (), client_id);
 
-      this->collocated_client_task_.add_engine(engine.in());
+      this->collocated_client_task_.add_engine (engine.in ());
     }
 
-  this->collocated_client_task_.num_loops(this->num_loops_);
+  this->collocated_client_task_.num_loops (this->num_loops_);
 }
 
 void
-ServerApp::poa_activate()
+ServerApp::poa_activate ()
 {
-  PortableServer::POAManager_var poa_manager
-    = this->poa_->the_POAManager();
+  PortableServer::POAManager_var poa_manager = this->poa_->the_POAManager ();
 
-  poa_manager->activate();
+  poa_manager->activate ();
 }
 
 void
-ServerApp::run_collocated_clients()
+ServerApp::run_collocated_clients ()
 {
   if (this->num_collocated_clients_ > 0)
     {
-      if (this->collocated_client_task_.open() == -1)
+      if (this->collocated_client_task_.open () == -1)
         {
           throw TestAppException ();
         }
@@ -178,10 +173,10 @@ ServerApp::run_collocated_clients()
 }
 
 void
-ServerApp::run_orb_event_loop()
+ServerApp::run_orb_event_loop ()
 {
-  OrbRunner orb_runner(this->orb_.in(), this->num_orb_threads_);
-  orb_runner.run();
+  OrbRunner orb_runner (this->orb_.in (), this->num_orb_threads_);
+  orb_runner.run ();
   TheAppShutdown->wait ();
 }
 
@@ -193,11 +188,11 @@ ServerApp::cleanup()
 
 
 int
-ServerApp::parse_args(int argc, ACE_TCHAR* argv[])
+ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
 {
   this->exe_name_ = argv[0];
 
-  ACE_Get_Opt get_opts(argc, argv, ACE_TEXT("p:s:n:t:r:c:l:u:x:z:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("p:s:n:t:r:c:l:u:x:z:"));
 
   int c;
 
@@ -211,76 +206,76 @@ ServerApp::parse_args(int argc, ACE_TCHAR* argv[])
           break;
 
         case 's':
-          result = this->set_arg(this->num_servants_,
-                  get_opts.opt_arg(),
-                  c,
-                  "num_servants",
-                  1);
+          result = this->set_arg (this->num_servants_,
+                                  get_opts.opt_arg (),
+                                  c,
+                                  "num_servants",
+                                  1);
           break;
 
         case 'n':
-          result = this->set_arg(this->num_csd_threads_,
-                  get_opts.opt_arg(),
+          result = this->set_arg (this->num_csd_threads_,
+                  get_opts.opt_arg (),
                   c,
                   "num_servants",
                   1);
           break;
 
         case 't':
-          result = this->set_arg(this->num_orb_threads_,
-                  get_opts.opt_arg(),
-                  c,
-                  "num_orb_threads",
-                  1);
+          result = this->set_arg (this->num_orb_threads_,
+                                  get_opts.opt_arg (),
+                                  c,
+                                  "num_orb_threads",
+                                  1);
           break;
 
         case 'r':
-          result = this->set_arg(this->num_remote_clients_,
-                  get_opts.opt_arg(),
-                  c,
-                  "num_remote_clients");
+          result = this->set_arg (this->num_remote_clients_,
+                                  get_opts.opt_arg (),
+                                  c,
+                                  "num_remote_clients");
           break;
 
         case 'c':
-          result = this->set_arg(this->num_collocated_clients_,
-                  get_opts.opt_arg(),
-                  c,
-                  "num_collocated_clients");
+          result = this->set_arg (this->num_collocated_clients_,
+                                  get_opts.opt_arg (),
+                                  c,
+                                  "num_collocated_clients");
           break;
 
         case 'l':
-          result = this->set_arg(this->num_loops_,
-                        get_opts.opt_arg(),
-                        c,
-                        "num_loops",
-                        1);
+          result = this->set_arg (this->num_loops_,
+                                  get_opts.opt_arg (),
+                                  c,
+                                  "num_loops",
+                                  1);
           break;
 
         case 'u':
-          result = this->set_arg(this->use_csd_,
-                        get_opts.opt_arg(),
-                        c,
-                        "use_csd_flag");
+          result = this->set_arg (this->use_csd_,
+                                  get_opts.opt_arg (),
+                                  c,
+                                  "use_csd_flag");
           break;
 
         case 'x':
-          this->scenario_id_ = ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg());
+          this->scenario_id_ = ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg());
           break;
 
         case 'z':
-          result = this->set_arg(this->trial_id_,
-                        get_opts.opt_arg(),
-                        c,
-                        "trial_id_number",
-                        1);
+          result = this->set_arg (this->trial_id_,
+                                  get_opts.opt_arg (),
+                                  c,
+                                  "trial_id_number",
+                                  1);
           break;
 
         case '?':
-          this->usage_statement();
+          this->usage_statement ();
           return 1;
 
         default:
-          this->usage_statement();
+          this->usage_statement ();
           return -1;
       }
 
@@ -290,13 +285,13 @@ ServerApp::parse_args(int argc, ACE_TCHAR* argv[])
         }
     }
 
-  return this->arg_dependency_checks();
+  return this->arg_dependency_checks ();
 }
 
 void
-ServerApp::usage_statement()
+ServerApp::usage_statement ()
 {
-  ACE_ERROR((LM_ERROR,
+  ACE_ERROR ((LM_ERROR,
              "Usage:  %s [options]\n\n"
              "OPTIONS:\n\n"
              "\t[-p <ior_filename_prefix>]\n"
@@ -314,27 +309,27 @@ ServerApp::usage_statement()
 }
 
 int
-ServerApp::arg_dependency_checks()
+ServerApp::arg_dependency_checks ()
 {
   return (this->num_remote_clients_
          + this->num_collocated_clients_) > 0 ? 0 : -1;
 }
 
 int
-ServerApp::set_arg(unsigned&   value,
-                   ACE_TCHAR const* arg,
-                   char        opt,
-                   char const* name,
-                   int         min)
+ServerApp::set_arg (unsigned &value,
+                    ACE_TCHAR const *arg,
+                    char opt,
+                    char const *name,
+                    int min)
 {
   int tmp = ACE_OS::atoi(arg);
 
   if (tmp < min)
     {
-      ACE_ERROR((LM_ERROR,
+      ACE_ERROR ((LM_ERROR,
                  "Error: -%c <%s> must be integer type with a value of, "
                  "at least, %d.\n", opt, name, min));
-      this->usage_statement();
+      this->usage_statement ();
       return -1;
     }
 
@@ -343,44 +338,42 @@ ServerApp::set_arg(unsigned&   value,
 }
 
 PortableServer::POA_ptr
-ServerApp::create_poa(CORBA::ORB_ptr orb,
-                      char const* poa_name)
+ServerApp::create_poa (CORBA::ORB_ptr orb,
+                       char const *poa_name)
 {
   // Get the Root POA.
   PortableServer::POA_var root_poa
-    = RefHelper<PortableServer::POA>::resolve_initial_ref(orb,
-                                                          "RootPOA");
+    = RefHelper<PortableServer::POA>::resolve_initial_ref (orb, "RootPOA");
 
   // Get the POAManager from the Root POA.
-  PortableServer::POAManager_var poa_manager
-    = root_poa->the_POAManager();
+  PortableServer::POAManager_var poa_manager = root_poa->the_POAManager ();
 
   // Create the child POA Policies.
   CORBA::PolicyList policies(0);
   policies.length(0);
 
   // Create the child POA
-  PortableServer::POA_var poa = AppHelper::create_poa(poa_name,
-                                                      root_poa.in(),
-                                                      poa_manager.in(),
-                                                      policies);
+  PortableServer::POA_var poa = AppHelper::create_poa (poa_name,
+                                                       root_poa.in (),
+                                                       poa_manager.in (),
+                                                       policies);
 
   // Give away the child POA_ptr from the POA_var variable.
   return poa._retn();
 }
 
 bool
-ServerApp::check_results()
+ServerApp::check_results ()
 {
-  this->stats_.init(this->num_remote_clients_ +
-                    this->num_collocated_clients_,
-                    this->num_loops_);
+  this->stats_.init (this->num_remote_clients_ +
+                     this->num_collocated_clients_,
+                     this->num_loops_);
 
-  Foo_ClientEngine::expected_results(this->stats_);
+  Foo_ClientEngine::expected_results (this->stats_);
 
   for (unsigned i = 0; i < this->num_servants_; i++)
     {
-      this->servants_.servant(i)->gather_stats(this->stats_);
+      this->servants_.servant (i)->gather_stats (this->stats_);
     }
 
   this->stats_.actual_vs_expected();

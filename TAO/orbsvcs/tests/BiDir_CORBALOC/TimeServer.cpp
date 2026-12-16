@@ -22,8 +22,8 @@ public:
   void Shutdown () override;
 };
 
-
-TimeModule::TimeOfDay Time_impl::get_gmt ()
+TimeModule::TimeOfDay
+Time_impl::get_gmt ()
 {
   time_t time_now = ACE_OS::time (nullptr);
   tm *time_p = ACE_OS::gmtime (&time_now);
@@ -117,7 +117,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       CosNaming::Name service_name;
-      service_name.length(1);
+      service_name.length (1);
       service_name[0].id   =
         CORBA::string_dup ("Time");
 
@@ -134,7 +134,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const & ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught an exception\n");
 

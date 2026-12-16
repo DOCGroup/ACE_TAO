@@ -129,17 +129,17 @@ private:
   /// Remove all consumer proxies without calling disconnect on them
   void cleanup_consumer_proxies_i ();
 
-  void update_consumer_i (RtecEventChannelAdmin::ConsumerQOS const& sub);
+  void update_consumer_i (RtecEventChannelAdmin::ConsumerQOS const &sub);
 
   /// Create all connections to consumer ec and to supplier ec.
-  void open_i (RtecEventChannelAdmin::ConsumerQOS const& sub);
+  void open_i (RtecEventChannelAdmin::ConsumerQOS const &sub);
 
   /// Helper method to see if consumer ec is connected
   CORBA::Boolean is_consumer_ec_connected_i () const;
 
   /// Push the @a event to the @a consumer.
   void push_to_consumer (RtecEventChannelAdmin::ProxyPushConsumer_ptr consumer,
-                         RtecEventComm::EventSet const& event);
+                         RtecEventComm::EventSet const &event);
 
   void cleanup_consumer_ec_i ();
 

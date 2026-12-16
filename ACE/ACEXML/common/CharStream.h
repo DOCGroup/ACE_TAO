@@ -66,7 +66,7 @@ public:
   virtual ACEXML_Char const *getEncoding ()  = 0;
 
   /// Get the systemId for the underlying CharStream
-  virtual ACEXML_Char const* getSystemId () = 0;
+  virtual ACEXML_Char const * getSystemId () = 0;
 };
 
 #include /**/ "ace/post.h"

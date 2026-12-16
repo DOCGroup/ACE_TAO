@@ -167,7 +167,7 @@ public:
 
   /// One of the consumers in the test has received an event
   virtual void consumer_push (void* consumer_cookie,
-                              RtecEventComm::EventSet const& event);
+                              RtecEventComm::EventSet const & event);
 
   /// One of the consumers has received a shutdown event
   virtual void consumer_shutdown (void* consumer_cookie);
@@ -268,7 +268,7 @@ protected:
   int supplier_type_shift_;
 
   /// The name of a file where the process stores its pid
-  ACE_TCHAR const* pid_file_name_;
+  ACE_TCHAR const *pid_file_name_;
 
   /// Verbosity flag
   int verbose_;

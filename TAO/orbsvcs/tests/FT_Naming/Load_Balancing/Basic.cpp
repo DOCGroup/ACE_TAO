@@ -5,7 +5,7 @@
 Basic::Basic (CORBA::Object_ptr object_group,
               FT_Naming::NamingManager_ptr lm,
               CORBA::ORB_ptr orb,
-              char const* loc)
+              char const *loc)
   : object_group_name_ ("Basic Group"), orb_ (CORBA::ORB::_duplicate (orb))
 {
   this->object_group_ = CORBA::Object::_duplicate (object_group);
@@ -34,17 +34,17 @@ Basic::remove_member ()
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) - Removed Member at Location <%C>\n",
                       this->location_.in ()));
     }
-  catch (PortableGroup::ObjectNotFound const& ex)
+  catch (PortableGroup::ObjectNotFound const & ex)
     {
       ex._tao_print_exception ("Caught exception in remove_member");
       throw CORBA::INTERNAL ();
     }
-  catch (PortableGroup::MemberNotFound const& ex)
+  catch (PortableGroup::MemberNotFound const & ex)
     {
       ex._tao_print_exception ("Caught exception in remove_member");
       throw CORBA::INTERNAL ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Exception caught while destroying member\n");
     }

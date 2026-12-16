@@ -38,16 +38,16 @@ public:
     }
 
   void log (ACE_Log_Record &log_record) override
-    {
-      if (!this->logger_)
-        {
+  {
+    if (!this->logger_)
+      {
 #  if defined (ACE_LACKS_IOSTREAM_TOTALLY)
-          log_record.print (ACE_TEXT (""), ACE_Log_Msg::VERBOSE, stderr);
+        log_record.print (ACE_TEXT (""), ACE_Log_Msg::VERBOSE, stderr);
 #  else
-          log_record.print(ACE_TEXT (""), ACE_Log_Msg::VERBOSE, cerr);
+        log_record.print (ACE_TEXT (""), ACE_Log_Msg::VERBOSE, cerr);
 #  endif /* ACE_LACKS_IOSTREAM_TOTALLY */
-          return;
-        }
+        return;
+      }
 
       ACE_OutputCDR cdr;
       cdr << log_record;

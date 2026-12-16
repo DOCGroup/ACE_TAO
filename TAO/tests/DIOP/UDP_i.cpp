@@ -12,7 +12,7 @@ UDP_i::~UDP_i ()
 }
 
 void
-UDP_i::invoke (char const * client_name,
+UDP_i::invoke (char const *client_name,
                UDP_ptr udpHandler,
                CORBA::Long request_id)
 {
@@ -46,7 +46,7 @@ UDP_i::invoke (char const * client_name,
         }
 
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
        ACE_ERROR ((LM_ERROR,
                    "UDP_i::svc: Received exception\n"));

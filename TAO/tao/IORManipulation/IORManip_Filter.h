@@ -39,7 +39,7 @@ public:
   /// Perform filtering using the profile passed in as a guide.
   /// If no profile is provided, filter using the profile_matches() method.
   CORBA::Object_ptr sanitize_profiles (CORBA::Object_ptr object,
-                                       TAO_Profile* profile = nullptr);
+                                       TAO_Profile *profile = nullptr);
 
 protected:
   /// This will be the bulk of the filtering code.
@@ -55,7 +55,7 @@ private:
 
   /// The sanitize_profiles() methods call this to do the work.
   CORBA::Object_ptr sanitize (CORBA::Object_ptr object,
-                              TAO_Profile* profile);
+                              TAO_Profile *profile);
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -53,7 +53,7 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request,
 
       // AMH way of replying
       CORBA::NamedValue_var result = 0;
-      this->orb_->create_named_value (result.out());
+      this->orb_->create_named_value (result.out ());
       *(result->value()) = result_any;
       rh->invoke_reply (list, result.in ());
 
@@ -126,13 +126,12 @@ Roundtrip::_dispatch (TAO_ServerRequest &request,
     {
       TAO_AMH_DSI_Response_Handler_ptr rh_ptr;
       ACE_NEW (rh_ptr, TAO_AMH_DSI_Response_Handler(request));
-      TAO_AMH_DSI_Response_Handler_var rh(rh_ptr);
+      TAO_AMH_DSI_Response_Handler_var rh (rh_ptr);
       rh->init (request, 0);
       // Delegate to user.
       this->invoke (dsi_request, rh.in());
     }
-  catch (CORBA::Exception const& ex)
-
+  catch (CORBA::Exception const &ex)
     {
       // Only if the client is waiting.
       if (request.response_expected () && !request.sync_with_server ())
@@ -147,5 +146,5 @@ Roundtrip::_dispatch (TAO_ServerRequest &request,
 void
 Roundtrip::invoke (CORBA::ServerRequest_ptr)
 {
-  throw CORBA::NO_IMPLEMENT();
+  throw CORBA::NO_IMPLEMENT ();
 }

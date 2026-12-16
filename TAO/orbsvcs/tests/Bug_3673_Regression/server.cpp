@@ -25,7 +25,7 @@ private:
   CORBA::Boolean shutdown_ns_;
 };
 
-TestTask::TestTask(int argc, ACE_TCHAR **argv)
+TestTask::TestTask (int argc, ACE_TCHAR **argv)
 {
   orb_ = CORBA::ORB_init (argc, argv, "ServerORB");
   shutdown_ns_ = false;
@@ -58,7 +58,8 @@ TestTask::parse_args (int argc, ACE_TCHAR **argv)
   return 0;
 }
 
-int TestTask::svc()
+int
+TestTask::svc ()
 {
   try {
     // Get reference to Root POA
@@ -85,30 +86,30 @@ int TestTask::svc()
     name[0].id = CORBA::string_dup("example");
     try
     {
-      obj = root->resolve(name);
+      obj = root->resolve (name);
       example_nc =
         CosNaming::NamingContext::_narrow(obj.in());
     }
-    catch (CosNaming::NamingContext::NotFound const&)
+    catch (CosNaming::NamingContext::NotFound const &)
     {
-      example_nc = root->bind_new_context(name);
+      example_nc = root->bind_new_context (name);
     }
 
     // Bind the Test object
-    name.length(2);
-    name[1].id = CORBA::string_dup("Hello");
+    name.length (2);
+    name[1].id = CORBA::string_dup ("Hello");
 
     // Create an object
     Hello servant(orb_.in ());
     PortableServer::ObjectId_var oid = poa->activate_object(std::addressof (servant));
-    obj = poa->id_to_reference(oid.in());
-    root->rebind(name, obj.in());
+    obj = poa->id_to_reference (oid.in ());
+    root->rebind (name, obj.in ());
 
     ACE_DEBUG ((LM_INFO, "Hello object bound in Naming Service B\n"));
 
-    name.length(1);
+    name.length (1);
     obj = orb_->string_to_object ("corbaloc:iiop:1.2@localhost:9931/NameService");
-    root = CosNaming::NamingContext::_narrow(obj.in());
+    root = CosNaming::NamingContext::_narrow (obj.in ());
     root->bind_context (name, example_nc.in ());
 
     ACE_DEBUG ((LM_INFO, "'example' context of NS B bound in Naming Service A\n"));
@@ -137,7 +138,7 @@ int TestTask::svc()
 
     return 0;
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception ("CORBA exception: ");
   }
@@ -145,10 +146,11 @@ int TestTask::svc()
   return -1;
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   TestTask test_ (argc, argv);
-  if (test_.activate() == -1)
+  if (test_.activate () == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "Unable to start test task.\n"), -1);
     }

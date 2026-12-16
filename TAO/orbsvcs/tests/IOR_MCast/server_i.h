@@ -11,16 +11,16 @@ public:
   Server_i ();
   ~Server_i ();
 
-  int init (int& argc, ACE_TCHAR** argv);
+  int init (int &argc, ACE_TCHAR **argv);
   // Initialize the server multicast.
 
 private:
   /// Sets the IOR_Multicast class to listen for multicast requests
   // for this server.
-  int enable_multicast (char const* ior);
+  int enable_multicast (char const *ior);
 
   /// Parse the command line arguments.
-  int parse_args (int argc, ACE_TCHAR* argv[]);
+  int parse_args (int argc, ACE_TCHAR *argv[]);
 
 private:
   int argc_;

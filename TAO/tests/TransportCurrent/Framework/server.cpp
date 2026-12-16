@@ -76,7 +76,7 @@ Worker::svc ()
     {
       this->orb_->run ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Server: exception raised");
     }
@@ -202,7 +202,7 @@ server_main (int argc,
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Server (%P|%t) ERROR: "));
 

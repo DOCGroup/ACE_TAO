@@ -10,7 +10,7 @@
 Temperature_Monitor::Temperature_Monitor
   (Temperature_Monitor_Options &opt,
    Naming_Context &naming_context)
-    : opt_(opt), naming_context_(naming_context)
+    : opt_ (opt), naming_context_ (naming_context)
 { }
 // Listing 1
 

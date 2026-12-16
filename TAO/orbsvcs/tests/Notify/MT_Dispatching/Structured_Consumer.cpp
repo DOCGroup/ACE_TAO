@@ -91,7 +91,7 @@ create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
 
     consumers[ i ]->init (client->root_poa ());
 
-    consumers[ i ]->connect (admin);
+    consumers[i]->connect (admin);
   }
 }
 
@@ -100,7 +100,7 @@ disconnect_consumers ()
 {
   for (unsigned int i = 0; i < consumer_count; i++)
   {
-    consumers[ i ]->disconnect ();
+    consumers[i]->disconnect ();
   }
 }
 
@@ -143,7 +143,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         // Tell the supplier to go
         sig->go ();
 
-        client.ORB_run();
+        client.ORB_run ();
 
         disconnect_consumers();
 

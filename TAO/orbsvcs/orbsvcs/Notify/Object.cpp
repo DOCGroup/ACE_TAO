@@ -151,7 +151,7 @@ TAO_Notify_Object::destroy_proxy_poa ()
       if ( this->own_proxy_poa_ == true )
       {
         this->own_proxy_poa_ = false;
-        std::unique_ptr< TAO_Notify_POA_Helper > app( proxy_poa_ );
+        std::unique_ptr<TAO_Notify_POA_Helper> app( proxy_poa_ );
         this->proxy_poa_->destroy ();
       }
       this->proxy_poa_ = nullptr;
@@ -294,7 +294,7 @@ TAO_Notify_Object::get_qos ()
 
 bool
 TAO_Notify_Object::find_qos_property_value (
-  char const * name,
+  char const *name,
   CosNotification::PropertyValue & value) const
 {
   // qos_properties_ is essentially a map and the find() method returns

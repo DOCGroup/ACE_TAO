@@ -14,7 +14,7 @@ const ACE_TCHAR *ior_output_file = 0;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("a:b:c:d:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("a:b:c:d:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -66,7 +66,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       manager.run ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught");
       return -1;
@@ -196,7 +196,7 @@ Manager::make_iors_register ()
 
   // Create the list
   TAO_IOP::TAO_IOR_Manipulation::IORList iors (3);
-  iors.length(3);
+  iors.length (3);
   iors [0] = CORBA::Object::_duplicate (object_primary.in ());
   iors [1] = CORBA::Object::_duplicate (object_secondary.in ());
   iors [2] = CORBA::Object::_duplicate (this->new_manager_ior_.in ());
@@ -214,7 +214,7 @@ Manager::make_iors_register ()
                 " There is a problem\n"));
 
   TAO_IOP::TAO_IOR_Manipulation::IORList iors_again (3);
-  iors_again.length(3);
+  iors_again.length (3);
   iors_again [0] = CORBA::Object::_duplicate (object_secondary.in ());
   iors_again [1] = CORBA::Object::_duplicate (object_tertiary.in ());
   iors_again [2] = CORBA::Object::_duplicate (this->new_manager_ior_.in ());

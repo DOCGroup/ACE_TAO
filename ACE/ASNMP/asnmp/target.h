@@ -67,7 +67,7 @@ public:
   virtual ~SnmpTarget();
 
   /// return validity of target
-  int valid() const;
+  int valid () const;
 
   /// set the retry value
   void set_retry( const int r);
@@ -97,24 +97,24 @@ public:
   /// @{
 
   /// get the retry value
-  int get_default_retry() const;
+  int get_default_retry () const;
 
   /// get the timeout (seconds)
-  unsigned long get_timeout() const;
+  unsigned long get_timeout () const;
 
   /// get instance max buffer size
-  unsigned long get_max_pdu_size() const;
+  unsigned long get_max_pdu_size () const;
 
   /// all classes constructed will have this write community string
   void get_default_max_pdu_size(const unsigned long max_pdu_sz);
 
   /// get the version
-  snmp_version get_version() const;
+  snmp_version get_version () const;
 
-  snmp_version get_default_version() const;
+  snmp_version get_default_version () const;
 
   /// return send retry number for this instancd
-  int get_retry() const;
+  int get_retry () const;
   /// @}
 
   /**
@@ -122,12 +122,12 @@ public:
     * SnmpTarget.  The caller MUST use the delete operation on the return
     * value when done.
     */
-  virtual SnmpTarget *clone() const = 0;
+  virtual SnmpTarget *clone () const = 0;
 
   /// manipulate the base part
-  friend bool operator==(SnmpTarget const& lhs, SnmpTarget const& rhs);
+  friend bool operator== (SnmpTarget const &lhs, SnmpTarget const &rhs);
 
-  SnmpTarget& operator=(SnmpTarget const& lhs);
+  SnmpTarget &operator= (SnmpTarget const &lhs);
 
 protected:
   ///     SnmpTarget(const SnmpTarget &);
@@ -184,57 +184,57 @@ public:
   UdpTarget( ACE_INET_Addr& ace_inet_addr);
 
   /// destructor
-  ~UdpTarget() override;
+  ~UdpTarget () override;
 
   /// @name Set methods.
   /// @{
 
   /// set the read community using an OctetStr
-  void set_read_community( OctetStr const& new_read_community);
+  void set_read_community (OctetStr const &new_read_community);
 
   /// set the write community using an OctetStr
-  void set_write_community( OctetStr const& write_community);
+  void set_write_community (OctetStr const &write_community);
 
   /// set the address
-  int set_address( UdpAddress &udp_address);
+  int set_address (UdpAddress &udp_address);
 
   /// @}
   /// @name Get methods.
   /// @{
 
   /// get the read community as an Octet Str object
-  void get_read_community( OctetStr& read_community_oct) const;
+  void get_read_community (OctetStr &read_community_oct) const;
 
   /// get the write community as an OctetStr
-  void get_write_community( OctetStr &write_community_oct) const;
+  void get_write_community (OctetStr &write_community_oct) const;
 
   /// get the address
-  void get_address( UdpAddress& address) const;
+  void get_address (UdpAddress &address) const;
   /// @}
 
   /// all classes constructed will have this read community string
-  void set_default_read_community(OctetStr const& rd_community);
+  void set_default_read_community (OctetStr const &rd_community);
 
   /// all classes constructed will have this write community string
-  void set_default_write_community(OctetStr const& wr_community);
+  void set_default_write_community (OctetStr const &wr_community);
 
   /// all classes constructed will have this read community string
-  void get_default_read_community(OctetStr& rd_community) const;
+  void get_default_read_community (OctetStr &rd_community) const;
 
   /// all classes constructed will have this write community string
-  void get_default_write_community(OctetStr& wr_community) const;
+  void get_default_write_community (OctetStr &wr_community) const;
 
   /// overloaded assignment
-  UdpTarget& operator=( UdpTarget const& target);
+  UdpTarget &operator= (UdpTarget const &target);
 
   /// compare two C targets
-  friend bool operator==( UdpTarget const &lhs, UdpTarget const &rhs);
+  friend bool operator== (UdpTarget const &lhs, UdpTarget const &rhs);
 
   /// string representation of object
-  char const *to_string();
+  char const *to_string ();
 
   /// clone from existing UdpTarget
-  SnmpTarget *clone() const override;
+  SnmpTarget *clone () const override;
 
 protected:
   static OctetStr default_rd_community_;

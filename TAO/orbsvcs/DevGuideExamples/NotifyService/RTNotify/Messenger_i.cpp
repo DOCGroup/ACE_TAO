@@ -32,13 +32,11 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   CosNotification::AdminProperties initial_admin;
 
   CosNotifyChannelAdmin::EventChannel_var ec =
-    notify_factory->create_channel (initial_qos,
-            initial_admin,
-            id);
+    notify_factory->create_channel (initial_qos, initial_admin, id);
 
   name[0].id = CORBA::string_dup ("MyEventChannel");
 
-  naming_context->rebind (name, ec.in());
+  naming_context->rebind (name, ec.in ());
 
   CosNotifyChannelAdmin::AdminID adminid;
   CosNotifyChannelAdmin::InterFilterGroupOperator ifgop =
@@ -64,23 +62,23 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   tpl_params.lanes[1].static_threads  = 2;
   tpl_params.lanes[1].dynamic_threads = 0;
   CosNotification::QoSProperties qos;
-  qos.length(1);
+  qos.length (1);
   qos[0].name = CORBA::string_dup (NotifyExt::ThreadPoolLanes);
   qos[0].value <<= tpl_params;
 
-  supplier_admin->set_qos(qos);
+  supplier_admin->set_qos (qos);
   CORBA::Object_var current_obj =
     this->orb_->resolve_initial_references ("RTCurrent");
 
   current_ = RTCORBA::Current::_narrow (current_obj.in ());
-  current_->the_priority(HIGH_PRIORITY);
+  current_->the_priority (HIGH_PRIORITY);
 
   CosNotifyChannelAdmin::ProxyID supplieradmin_proxy_id;
 
   CosNotifyChannelAdmin::ProxyConsumer_var proxy_consumer =
-    supplier_admin->obtain_notification_push_consumer(
-         CosNotifyChannelAdmin::STRUCTURED_EVENT,
-         supplieradmin_proxy_id);
+    supplier_admin->obtain_notification_push_consumer (
+      CosNotifyChannelAdmin::STRUCTURED_EVENT,
+      supplieradmin_proxy_id);
 
   StructuredEventSupplier_i *servant =
     new StructuredEventSupplier_i (orb_.in ());
@@ -98,7 +96,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
     CosNotifyComm::StructuredPushSupplier::_narrow (supplier_obj.in ());
 
   consumer_proxy_ =
-    CosNotifyChannelAdmin::StructuredProxyPushConsumer::_narrow (proxy_consumer.in());
+    CosNotifyChannelAdmin::StructuredProxyPushConsumer::_narrow (proxy_consumer.in ());
 
   consumer_proxy_->
     connect_structured_push_supplier (supplier.in());
@@ -110,9 +108,9 @@ Messenger_i::~Messenger_i ()
 }
 
 CORBA::Boolean Messenger_i::send_message (
-    char const * user_name,
-    char const * subject,
-    char *& message)
+  char const *user_name,
+  char const *subject,
+  char *&message)
 {
   ACE_OS::printf("Message from: %s\nSubject:      %s\nMessage:      %s\n",
                  user_name, subject, message);
@@ -139,7 +137,7 @@ CORBA::Boolean Messenger_i::send_message (
   event.filterable_data[2].value <<= message;
 
   std::cout << "pushing " << std::endl;
-  current_->the_priority(HIGH_PRIORITY);
+  current_->the_priority (HIGH_PRIORITY);
   consumer_proxy_->push_structured_event (event);
 
   return 1;

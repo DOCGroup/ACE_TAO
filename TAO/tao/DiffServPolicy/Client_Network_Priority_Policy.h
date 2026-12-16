@@ -41,12 +41,12 @@ public:
   TAO_Client_Network_Priority_Policy () = default;
 
   TAO_Client_Network_Priority_Policy (
-     TAO::DiffservCodepoint request_diffserv_codepoint,
-     TAO::DiffservCodepoint reply_diffserv_codepoint,
-     TAO::NetworkPriorityModel network_priority_model);
+    TAO::DiffservCodepoint request_diffserv_codepoint,
+    TAO::DiffservCodepoint reply_diffserv_codepoint,
+    TAO::NetworkPriorityModel network_priority_model);
 
   TAO_Client_Network_Priority_Policy (
-     TAO_Client_Network_Priority_Policy const& rhs);
+    TAO_Client_Network_Priority_Policy const &rhs);
 
   /// Returns a copy of @c *this.
   TAO_Client_Network_Priority_Policy *clone () const;
@@ -63,7 +63,7 @@ public:
 
   void network_priority_model (TAO::NetworkPriorityModel npm) override;
 
-  static CORBA::Policy_ptr create (CORBA::Any const& val);
+  static CORBA::Policy_ptr create (CORBA::Any const &val);
 
   CORBA::PolicyType policy_type () override;
 

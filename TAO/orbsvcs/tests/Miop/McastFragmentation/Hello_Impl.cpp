@@ -112,7 +112,7 @@ Hello_Impl::shutdown ()
     {
       this->orb_->shutdown (false);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ++Number_of_Problems;
       ex._tao_print_exception ("Exception caught in shutdown():");

@@ -635,9 +635,9 @@ TSS_Cleanup_Instance::TSS_Cleanup_Instance (Purpose purpose)
   if (purpose == CREATE)
   {
     if (instance_ == 0)
-    {
-      instance_ = new ACE_TSS_Cleanup();
-    }
+      {
+        instance_ = new ACE_TSS_Cleanup();
+      }
     ptr_ = instance_;
     ++reference_count_;
   }
@@ -649,9 +649,9 @@ TSS_Cleanup_Instance::TSS_Cleanup_Instance (Purpose purpose)
       instance_ = 0;
       ACE_SET_BITS(flags_, FLAG_DELETING);
       while (reference_count_ > 0)
-      {
-        condition_->wait();
-      }
+        {
+          condition_->wait();
+        }
     }
   }
   else // must be normal use
@@ -1082,9 +1082,9 @@ ACE_OS::cleanup_tss (const u_int main_thread)
       // called by the ACE_Object_Manager.
       TSS_Cleanup_Instance cleanup(TSS_Cleanup_Instance::DESTROY);
       if (cleanup.valid ())
-      {
-        ; // the pointer deletes the Cleanup when it goes out of scope
-      }
+        {
+          ; // the pointer deletes the Cleanup when it goes out of scope
+        }
 
 #endif /* WIN32 || ACE_HAS_TSS_EMULATION */
 
@@ -1373,9 +1373,9 @@ ACE_OS::cond_wait (ACE_cond_t *cv,
   // then let all the other threads proceed.
   else if (last_waiter)
 #   if defined (ACE_VXWORKS) || defined (ACE_MQX) || defined (ACE_INTEGRITY)
-    ACE_OS::sema_post (&cv->waiters_done_);
+      ACE_OS::sema_post (&cv->waiters_done_);
 #   else
-    ACE_OS::event_signal (&cv->waiters_done_);
+      ACE_OS::event_signal (&cv->waiters_done_);
 #   endif /* ACE_VXWORKS */
 
   // We must always regain the <external_mutex>, even when errors
@@ -3446,19 +3446,19 @@ ACE_OS::thr_create (ACE_THR_FUNC func,
   ACE_Base_Thread_Adapter *thread_args = nullptr;
   if (thread_adapter == nullptr)
 #if defined (ACE_HAS_WIN32_STRUCTURED_EXCEPTIONS)
-    ACE_NEW_RETURN (thread_args,
-                    ACE_OS_Thread_Adapter (func, args,
-                                           (ACE_THR_C_FUNC) ACE_THREAD_ADAPTER_NAME,
-                                           ACE_OS_Object_Manager::seh_except_selector(),
-                                           ACE_OS_Object_Manager::seh_except_handler(),
-                                           flags),
-                    -1);
+      ACE_NEW_RETURN (thread_args,
+                      ACE_OS_Thread_Adapter (func, args,
+                                             (ACE_THR_C_FUNC) ACE_THREAD_ADAPTER_NAME,
+                                             ACE_OS_Object_Manager::seh_except_selector(),
+                                             ACE_OS_Object_Manager::seh_except_handler(),
+                                             flags),
+                      -1);
 #else
-  ACE_NEW_RETURN (thread_args,
-                  ACE_OS_Thread_Adapter (func, args,
-                                         (ACE_THR_C_FUNC) ACE_THREAD_ADAPTER_NAME,
-                                         flags),
-                  -1);
+      ACE_NEW_RETURN (thread_args,
+                      ACE_OS_Thread_Adapter (func, args,
+                                             (ACE_THR_C_FUNC) ACE_THREAD_ADAPTER_NAME,
+                                             flags),
+                      -1);
 
 #endif /* ACE_HAS_WIN32_STRUCTURED_EXCEPTIONS */
   else

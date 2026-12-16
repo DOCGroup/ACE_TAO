@@ -23,7 +23,7 @@ TAO_Time_Service_Clerk::TAO_Time_Service_Clerk (int timer_value,
       (std::addressof (helper_),
        0,
        ACE_Time_Value::zero,
-       ACE_Time_Value(timer_value,timer_value_usecs)) == -1)
+       ACE_Time_Value (timer_value, timer_value_usecs)) == -1)
     ORBSVCS_ERROR ((LM_ERROR,
                 "%p\n",
                 "schedule_timer ()"));

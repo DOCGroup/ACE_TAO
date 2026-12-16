@@ -30,7 +30,7 @@ namespace
   /// consumed. This could create problems if
   /// the data that follows the newline is binary.
   template<typename T>
-  void read_integer(char const * format, T & i,
+  void read_integer(char const *format, T & i,
                     TAO::Storable_Base::Storable_State & state,
                     FILE * fl)
   {
@@ -120,7 +120,7 @@ namespace
 }
 
 TAO::Storable_FlatFileStream::Storable_FlatFileStream (const ACE_CString & file,
-                                                       char const * mode,
+                                                       char const *mode,
                                                        bool use_backup,
                                                        bool retry_on_ebadf)
   : Storable_Base(use_backup, retry_on_ebadf)
@@ -184,8 +184,8 @@ TAO::Storable_FlatFileStream::open()
     flags |= O_CREAT;
 
 #ifndef ACE_WIN32
-  if( ACE_OS::flock_init (std::addressof (filelock_), flags,
-                          ACE_TEXT_CHAR_TO_TCHAR (file_.c_str()), 0666) != 0 )
+  if (ACE_OS::flock_init (std::addressof (filelock_), flags,
+                          ACE_TEXT_CHAR_TO_TCHAR (file_.c_str()), 0666) != 0)
     TAOLIB_ERROR_RETURN ((LM_ERROR,
                           ACE_TEXT ("(%P|%t) Storable_FFS::open ")
                           ACE_TEXT ("Cannot open file %s for mode %s: %p\n"),
@@ -353,7 +353,9 @@ TAO::Storable_FlatFileStream::last_changed ()
                                  ACE_TEXT ("TAO (%P|%t) - ")
                                  ACE_TEXT ("Storable_FlatFileStream::last_changed, ")
                                  ACE_TEXT ("File %C, handle %H,  %p\n"),
-                                 file_.c_str (), filelock_.handle_,  ACE_TEXT ("fstat")));
+                                 file_.c_str (),
+                                 filelock_.handle_,
+                                 ACE_TEXT ("fstat")));
                 }
               if (errno != EBADF)
                 break;
@@ -373,7 +375,9 @@ TAO::Storable_FlatFileStream::last_changed ()
                      ACE_TEXT ("TAO (%P|%t) - ")
                      ACE_TEXT ("Storable_FlatFileStream::last_changed, ")
                      ACE_TEXT ("Error getting file information for %C, handle %H, %p\n"),
-                     this->file_.c_str(), filelock_.handle_, ACE_TEXT ("fstat")));
+                     this->file_.c_str(),
+                     filelock_.handle_,
+                     ACE_TEXT ("fstat")));
       throw Storable_Exception (this->file_);
     }
 
@@ -403,7 +407,7 @@ TAO::Storable_FlatFileStream::operator << (const ACE_CString& str)
 {
   int n =
     ACE_OS::fprintf(this->fl_, ACE_SSIZE_T_FORMAT_SPECIFIER_ASCII "\n%s\n",
-                    str.length(), str.c_str());
+                    str.length (), str.c_str ());
   if (n < 0)
     this->throw_on_write_error (badbit);
 
@@ -530,7 +534,7 @@ TAO::Storable_FlatFileStream::operator >> (ACE_INT64 &i)
 }
 
 TAO::Storable_Base &
-TAO::Storable_FlatFileStream::operator << (TAO_OutputCDR const & cdr)
+TAO::Storable_FlatFileStream::operator << (TAO_OutputCDR const &cdr)
 {
   unsigned int const length =
     ACE_Utils::truncate_cast<unsigned int> (cdr.total_length ());
@@ -545,7 +549,7 @@ TAO::Storable_FlatFileStream::operator << (TAO_OutputCDR const & cdr)
 }
 
 size_t
-TAO::Storable_FlatFileStream::write (size_t size, char const * bytes)
+TAO::Storable_FlatFileStream::write (size_t size, char const *bytes)
 {
   return ACE_OS::fwrite (bytes, size, 1, fl_);
 }
@@ -638,7 +642,7 @@ TAO::Storable_FlatFileStream::restore_backup ()
 
   FILE * backup = ACE_OS::fopen (backup_name.c_str (),
                                  "r");
-  this->rewind();
+  this->rewind ();
   int result = file_copy(backup, this->fl_);
   ACE_OS::fclose (backup);
   this->flush ();
@@ -767,7 +771,7 @@ TAO::Storable_FlatFileFactory::is_nfs (const ACE_CString& directory)
   return ret;
 }
 
-TAO::Storable_FlatFileFactory::~Storable_FlatFileFactory() = default;
+TAO::Storable_FlatFileFactory::~Storable_FlatFileFactory () = default;
 
 const ACE_CString &
 TAO::Storable_FlatFileFactory::get_directory () const
@@ -777,7 +781,7 @@ TAO::Storable_FlatFileFactory::get_directory () const
 
 TAO::Storable_Base *
 TAO::Storable_FlatFileFactory::create_stream (const ACE_CString & file,
-                                              char const * mode,
+                                              char const *mode,
                                               bool )
 {
   TAO::Storable_Base *stream = nullptr;

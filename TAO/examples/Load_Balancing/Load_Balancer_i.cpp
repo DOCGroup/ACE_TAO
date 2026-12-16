@@ -395,7 +395,7 @@ RR_Object_Group::resolve ()
   if (members_.find (*id, obj) == -1)
     throw CORBA::INTERNAL ();
 
-   return obj._retn ();
+  return obj._retn ();
 }
 
 void

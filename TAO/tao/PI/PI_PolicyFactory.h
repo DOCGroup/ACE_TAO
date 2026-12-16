@@ -29,7 +29,8 @@ class TAO_PI_Export TAO_PI_PolicyFactory
     public virtual ::CORBA::LocalObject
 {
 public:
-  CORBA::Policy_ptr create_policy (CORBA::PolicyType type, CORBA::Any const & value) override;
+  CORBA::Policy_ptr create_policy (CORBA::PolicyType type,
+                                   CORBA::Any const &value) override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -265,7 +265,7 @@ public:
   /// @c Persistent_Test_Begin.
   Persistent_Test_End (CORBA::ORB_ptr orb,
                        PortableServer::POA_ptr poa,
-                       ACE_TCHAR const* ior);
+                       ACE_TCHAR const *ior);
 
   /// Destructor.
   ~Persistent_Test_End () override;
@@ -334,7 +334,7 @@ public:
   int run ();
 
   /// Initialize the client communication endpoint with server.
-  int init (int argc, ACE_TCHAR** argv);
+  int init (int argc, ACE_TCHAR **argv);
 
   /// @name Symbolic ids
   /// @{

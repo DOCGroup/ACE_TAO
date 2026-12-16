@@ -47,7 +47,7 @@ ServerRequestInterceptor::receive_request_service_contexts (
                   "(%P|%t) Inserted number <%d> into RSC.\n",
                   number));
     }
-  catch (PortableInterceptor::InvalidSlot const& ex)
+  catch (PortableInterceptor::InvalidSlot const &ex)
     {
       ex._tao_print_exception (
         "Exception thrown in ""receive_request_service_contexts()\n");
@@ -90,7 +90,7 @@ ServerRequestInterceptor::receive_request (
           throw CORBA::INTERNAL ();
         }
     }
-  catch (PortableInterceptor::InvalidSlot const& ex)
+  catch (PortableInterceptor::InvalidSlot const &ex)
     {
       ex._tao_print_exception ("Exception thrown in ""send_reply()\n");
 
@@ -174,7 +174,7 @@ ServerRequestInterceptor::send_reply (
           throw CORBA::INTERNAL ();
         }
     }
-  catch (PortableInterceptor::InvalidSlot const& ex)
+  catch (PortableInterceptor::InvalidSlot const &ex)
     {
       ex._tao_print_exception ("Exception thrown in ""send_reply()\n");
 

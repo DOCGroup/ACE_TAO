@@ -15,7 +15,7 @@ static IOGR_Maker* maker;
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-IOGR_Maker::IOGR_Maker()
+IOGR_Maker::IOGR_Maker ()
 {
 }
 
@@ -37,7 +37,7 @@ IOGR_Maker::instance()
 }
 
 CORBA::Object_ptr
-IOGR_Maker::merge_iors(TAO_IOP::TAO_IOR_Manipulation::IORList const& list)
+IOGR_Maker::merge_iors (TAO_IOP::TAO_IOR_Manipulation::IORList const &list)
 {
   CORBA::Object_var obj;
   if (list.length() != 1)
@@ -48,7 +48,7 @@ IOGR_Maker::merge_iors(TAO_IOP::TAO_IOR_Manipulation::IORList const& list)
 }
 
 CORBA::Object_ptr
-IOGR_Maker::make_iogr(TAO_IOP::TAO_IOR_Manipulation::IORList const& list,
+IOGR_Maker::make_iogr (TAO_IOP::TAO_IOR_Manipulation::IORList const &list,
                       CORBA::ULong object_group_ref_version)
 {
   /// generate a new IOGR if the object group changes.
@@ -63,8 +63,8 @@ IOGR_Maker::make_iogr(TAO_IOP::TAO_IOR_Manipulation::IORList const& list,
 }
 
 void replace_key(char* ior, char* end_ior,
-                TAO::ObjectKey const& oldkey,
-                TAO::ObjectKey const& newkey);
+                TAO::ObjectKey const &oldkey,
+                TAO::ObjectKey const &newkey);
 /// the definition of replace_key() is moved
 /// to replace_key.cpp.
 
@@ -118,7 +118,7 @@ IOGR_Maker::forge_iogr(CORBA::Object_ptr obj)
 
 CORBA::Object_ptr
 IOGR_Maker::ior_replace_key(CORBA::Object_ptr obj,
-                            TAO::ObjectKey const& key)
+                            TAO::ObjectKey const &key)
 {
     TAO_OutputCDR out_cdr;
     if (!(out_cdr << obj))
@@ -163,7 +163,7 @@ IOGR_Maker::copy_ft_group_component(CORBA::Object_ptr ior)
           // @@ NOTE: This involves an allocation and a dellocation. This is
           // really bad.
           Safe_InputCDR cdr (
-            reinterpret_cast<char const*> (tagged_components.component_data.get_buffer ()),
+            reinterpret_cast<char const *> (tagged_components.component_data.get_buffer ()),
             tagged_components.component_data.length ());
           CORBA::Boolean byte_order;
 
@@ -180,7 +180,7 @@ IOGR_Maker::copy_ft_group_component(CORBA::Object_ptr ior)
 }
 
 void
-IOGR_Maker::set_ft_domain_id(char const* domain_id)
+IOGR_Maker::set_ft_domain_id (char const *domain_id)
 {
   ft_tag_component_.group_domain_id = domain_id;
 }

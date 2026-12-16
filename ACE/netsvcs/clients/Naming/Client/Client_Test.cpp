@@ -78,13 +78,13 @@ Client_Test::handle_input (ACE_HANDLE)
 
   switch (ACE_OS::ace_isupper (option[0]) ? ACE_OS::ace_tolower (option[0]) : option[0])
     {
-    case 'p' :
+    case 'p':
       result = this->set_proc_local ();
       break;
-    case 'n' :
+    case 'n':
       result = this->set_node_local ();
       break;
-    case 'h' :
+    case 'h':
       if (::scanf ("%s %d", buf1, &port) <= 0)
         break;
       result = this->set_host (buf1, port);
@@ -199,16 +199,16 @@ Client_Test::handle_input (ACE_HANDLE)
       else
         result = this->list_value_entries (buf1);
       break;
-    case 'e' :
+    case 'e':
       if (::scanf ("%s", buf1) <= 0)
         break;
       else
         result = this->list_type_entries (buf1);
       break;
-    case 'q' :
+    case 'q':
       result = -1;
       break;
-    default :
+    default:
       ACE_DEBUG ((LM_DEBUG,
                   "Unrecognized command.\n"));
     }
@@ -358,8 +358,8 @@ Client_Test::list_names (const char *pattern)
       ACE_PWSTRING_ITERATOR set_iterator (set);
 
       for (ACE_NS_WString *name = 0;
-           set_iterator.next (name) !=0;
-           set_iterator.advance())
+           set_iterator.next (name) != 0;
+           set_iterator.advance ())
         ACE_DEBUG ((LM_DEBUG,
                     "%s\n",
                     name->char_rep ()));
@@ -382,8 +382,8 @@ Client_Test::list_values (const char *pattern)
       ACE_PWSTRING_ITERATOR set_iterator (set);
 
       for (ACE_NS_WString *value = 0;
-           set_iterator.next (value) !=0;
-           set_iterator.advance())
+           set_iterator.next (value) != 0;
+           set_iterator.advance ())
         ACE_DEBUG ((LM_DEBUG,
                     "%s\n",
                     value->char_rep ()));
@@ -406,8 +406,8 @@ Client_Test::list_types (const char *pattern)
       ACE_PWSTRING_ITERATOR set_iterator (set);
 
       for (ACE_NS_WString *type = 0;
-           set_iterator.next (type) !=0;
-           set_iterator.advance())
+           set_iterator.next (type) != 0;
+           set_iterator.advance ())
         ACE_DEBUG ((LM_DEBUG,
                     "%s\n",
                     type->char_rep ()));
@@ -430,8 +430,8 @@ Client_Test::list_name_entries (const char *pattern)
       ACE_BINDING_ITERATOR set_iterator (set);
 
       for (ACE_Name_Binding *entry = 0;
-           set_iterator.next (entry) !=0;
-           set_iterator.advance())
+           set_iterator.next (entry) != 0;
+           set_iterator.advance ())
         {
           ACE_DEBUG ((LM_DEBUG,
                       "%s\t",
@@ -462,8 +462,8 @@ Client_Test::list_value_entries (const char *pattern)
     {
       ACE_BINDING_ITERATOR set_iterator (set);
       for (ACE_Name_Binding *entry = 0;
-           set_iterator.next (entry) !=0;
-           set_iterator.advance())
+           set_iterator.next (entry) != 0;
+           set_iterator.advance ())
         {
           ACE_DEBUG ((LM_DEBUG,
                       "%s\t",
@@ -495,8 +495,8 @@ Client_Test::list_type_entries (const char *pattern)
       ACE_BINDING_ITERATOR set_iterator (set);
 
       for (ACE_Name_Binding *entry = 0;
-           set_iterator.next (entry) !=0;
-           set_iterator.advance())
+           set_iterator.next (entry) != 0;
+           set_iterator.advance ())
         {
           ACE_DEBUG ((LM_DEBUG,
                       "%s\t",

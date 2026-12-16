@@ -37,9 +37,9 @@ public:
     }
 
   void setLine (int line)
-    {
-      this->line_ = line;
-    }
+  {
+    this->line_ = line;
+  }
 
   ~Trace ()
     {

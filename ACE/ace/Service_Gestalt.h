@@ -307,7 +307,7 @@ public:
    * Using the supplied name, finds and (if needed) returns a pointer to a
    * static service descriptor. Returns 0 for success and -1 for failure
    */
-  int find_static_svc_descriptor (ACE_TCHAR const* name,
+  int find_static_svc_descriptor (ACE_TCHAR const * name,
                                   ACE_Static_Svc_Descriptor **ssd = nullptr) const;
 
   struct Processed_Static_Svc
@@ -375,7 +375,7 @@ protected:
   /// the designated shared object in this file.
   int initialize_i (ACE_Service_Type const *sr, ACE_TCHAR const *parameters);
 
-  ACE_Static_Svc_Descriptor const* find_processed_static_svc (ACE_TCHAR const*);
+  ACE_Static_Svc_Descriptor const* find_processed_static_svc (ACE_TCHAR const *);
   void add_processed_static_svc (ACE_Static_Svc_Descriptor const *);
 
   /// Performs the common initialization tasks for a new or previously
@@ -490,7 +490,7 @@ private:
 
 #if defined (ACE_MT_SAFE) && (ACE_MT_SAFE != 0)
 // FUZZ: disable check_for_ACE_Guard
-  ACE_Guard< ACE_Recursive_Thread_Mutex > repo_monitor_;
+  ACE_Guard<ACE_Recursive_Thread_Mutex> repo_monitor_;
 // FUZZ: enable check_for_ACE_Guard
 #endif
 };

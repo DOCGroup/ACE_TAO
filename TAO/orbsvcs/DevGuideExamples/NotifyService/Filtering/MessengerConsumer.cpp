@@ -10,7 +10,8 @@
 #define CA_FILTER "($.From == 'sysadmin@company.com') and ($.Subject == 'urgent') "
 #define TCL_GRAMMAR "EXTENDED_TCL"
 
-int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
   {
@@ -25,11 +26,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
     CosNaming::NamingContext_var naming_context =
-      CosNaming::NamingContext::_narrow(naming_obj.in());
+      CosNaming::NamingContext::_narrow (naming_obj.in ());
 
-    CosNaming::Name name(1);
+    CosNaming::Name name (1);
     name.length (1);
-    name[0].id = CORBA::string_dup("NotifyEventChannelFactory");
+    name[0].id = CORBA::string_dup ("NotifyEventChannelFactory");
 
     CORBA::Object_var obj = naming_context->resolve(name);
 
@@ -42,7 +43,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
     name.length (1);
-    name[0].id = CORBA::string_dup("MyEventChannel");
+    name[0].id = CORBA::string_dup ("MyEventChannel");
     CORBA::Object_var ecObj = naming_context->resolve(name);
 
     CosNotifyChannelAdmin::EventChannel_var ec =

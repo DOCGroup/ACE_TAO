@@ -64,7 +64,8 @@ TAO_UIOP_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
   if (endpoint == nullptr)
     return 0;
 
-  return std::strcmp (this->rendezvous_point (), endpoint->rendezvous_point ()) == 0;
+  return std::strcmp (this->rendezvous_point (),
+                      endpoint->rendezvous_point ()) == 0;
 }
 
 CORBA::ULong

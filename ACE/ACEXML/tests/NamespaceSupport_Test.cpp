@@ -4,18 +4,18 @@
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
   ACEXML_NamespaceSupport xmlns;
-  if (xmlns.init() == -1)
+  if (xmlns.init () == -1)
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("Error in initializing namespace support.")));
       return 1;
     }
-  xmlns.pushContext();
+  xmlns.pushContext ();
   xmlns.declarePrefix(ACE_TEXT (""),
                       ACE_TEXT ("http://www.w3.org/1999/xhtml"));
-  xmlns.declarePrefix(ACE_TEXT ("dc"),
+  xmlns.declarePrefix (ACE_TEXT ("dc"),
                       ACE_TEXT ("http://www.purl.org/dc#"));
-  xmlns.declarePrefix(ACE_TEXT ("xc"),
+  xmlns.declarePrefix (ACE_TEXT ("xc"),
                       ACE_TEXT ("http://www.purl.org/dc#"));
 
   ACEXML_Char const *lName, *uri;
@@ -63,7 +63,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
       ACEXML_STR_LIST::ITERATOR iter = prefixes.begin ();
       ACEXML_Char const **prefix = 0;
 
-      for (; iter.next (prefix);iter.advance ())
+      for (; iter.next (prefix); iter.advance ())
         ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("prefix: \"%s\"\n"), *prefix));
     }
 
@@ -126,7 +126,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   ACEXML_Char const *URI = 0;
 
   if ((URI = xmlns.getURI (ACE_TEXT ("dc"))) == 0)
-    ACE_DEBUG((LM_ERROR, ACE_TEXT ("Fail to get URI for \"dc\"\n")));
+    ACE_DEBUG ((LM_ERROR, ACE_TEXT ("Fail to get URI for \"dc\"\n")));
   else
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("URI for \"dc\" is %s\n"), URI));
   if ((URI = xmlns.getURI (ACE_TEXT ("xc"))) == 0)
@@ -142,7 +142,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   else
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("URI for default namespace is %s\n"), URI));
 
-  xmlns.popContext();
+  xmlns.popContext ();
 
   return 0;
 }

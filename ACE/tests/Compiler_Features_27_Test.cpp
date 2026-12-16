@@ -23,7 +23,7 @@ run_main (int, ACE_TCHAR *[])
   ACE_START_TEST (ACE_TEXT("Compiler_Features_27_Test"));
 
   Foo any;
-  any <<= std::move("abc");
+  any <<= std::move ("abc");
 
   ACE_END_TEST;
 

@@ -229,7 +229,7 @@ template <class DSRT_Scheduler_Traits,
 int Sched_Ready_Queue<DSRT_Scheduler_Traits,
                        More_Eligible_Comparator,
                        ACE_LOCK>::
-change_prio(int old_prio, int new_prio, int policy)
+change_prio (int old_prio, int new_prio, int policy)
 {
   if (dispatch_items_prio_queue_.current_size ())
     {
@@ -238,15 +238,16 @@ change_prio(int old_prio, int new_prio, int policy)
       int prio = 0;
 
       iter = dispatch_items_prio_queue_.begin ();
-      while( iter != end_iter )
+      while (iter != end_iter)
         {
           PRIO_QUEUE_ENTRY &ent = (*iter);
           DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits>
             item_var = ent.item ();
           ACE_OS::thr_getprio (item_var->thread_handle (), prio);
-          if (prio==old_prio) {
-            ACE_OS::thr_setprio(item_var->thread_handle (), new_prio, policy);
-          }
+          if (prio == old_prio)
+            {
+              ACE_OS::thr_setprio (item_var->thread_handle (), new_prio, policy);
+            }
           ++iter;
         }
     }

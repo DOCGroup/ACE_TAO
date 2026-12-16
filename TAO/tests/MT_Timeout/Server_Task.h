@@ -15,7 +15,7 @@ class Server_Task : public ACE_Task_Base
 public:
   Server_Task (ACE_Thread_Manager *thr_mgr,
                CORBA::ORB_ptr orb,
-               ACE_Time_Value const &running_time);
+               ACE_Time_Value const& running_time);
 
   /// Thread entry point
   int svc () override;

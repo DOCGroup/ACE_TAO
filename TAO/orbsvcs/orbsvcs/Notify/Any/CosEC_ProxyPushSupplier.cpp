@@ -37,7 +37,7 @@ TAO_Notify_CosEC_ProxyPushSupplier::connect_push_consumer (CosEventComm::PushCon
 void
 TAO_Notify_CosEC_ProxyPushSupplier::disconnect_push_supplier ()
 {
-  TAO_Notify_CosEC_ProxyPushSupplier::Ptr guard( this );
+  TAO_Notify_CosEC_ProxyPushSupplier::Ptr guard (this);
   this->destroy ();
 }
 
@@ -64,7 +64,7 @@ TAO_Notify_CosEC_ProxyPushSupplier::validate ()
 }
 
 void
-TAO_Notify_CosEC_ProxyPushSupplier::configure(
+TAO_Notify_CosEC_ProxyPushSupplier::configure (
   TAO_Notify_ConsumerAdmin & /*admin*/,
   CosNotifyChannelAdmin::ProxyID_out /*proxy_id*/)
 {

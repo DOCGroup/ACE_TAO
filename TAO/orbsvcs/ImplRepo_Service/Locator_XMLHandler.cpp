@@ -4,10 +4,10 @@
 #include "ace/OS_NS_strings.h"
 #include "ace/OS_NS_sys_time.h"
 
-ACE_TCHAR const* Locator_XMLHandler::ROOT_TAG = ACE_TEXT("ImplementationRepository");
-ACE_TCHAR const* Locator_XMLHandler::SERVER_INFO_TAG = ACE_TEXT("Servers");
-ACE_TCHAR const* Locator_XMLHandler::ACTIVATOR_INFO_TAG = ACE_TEXT("Activators");
-ACE_TCHAR const* Locator_XMLHandler::ENVIRONMENT_TAG = ACE_TEXT("EnvironmentVariables");
+ACE_TCHAR const *Locator_XMLHandler::ROOT_TAG = ACE_TEXT("ImplementationRepository");
+ACE_TCHAR const *Locator_XMLHandler::SERVER_INFO_TAG = ACE_TEXT("Servers");
+ACE_TCHAR const *Locator_XMLHandler::ACTIVATOR_INFO_TAG = ACE_TEXT("Activators");
+ACE_TCHAR const *Locator_XMLHandler::ENVIRONMENT_TAG = ACE_TEXT("EnvironmentVariables");
 
 ACE_TCHAR const* Locator_XMLHandler::SERVER_TAG = ACE_TEXT("server_id");
 ACE_TCHAR const* Locator_XMLHandler::POANAME_TAG = ACE_TEXT("poa_name");

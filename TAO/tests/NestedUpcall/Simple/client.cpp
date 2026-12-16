@@ -48,7 +48,7 @@ Client_Task::svc ()
       this->server_->start (this->client_.in (),
                             call_count);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client_Task::svc");
       return -1;
@@ -154,7 +154,7 @@ ACE_TMAIN (int argc,
 
       root_poa->destroy (true, true);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("client::main");
       return -1;

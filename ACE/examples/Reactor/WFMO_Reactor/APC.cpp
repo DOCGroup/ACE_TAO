@@ -94,7 +94,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
   ACE_Reactor::run_alertable_event_loop ();
 
-  ACE_Reactor::instance ()->cancel_timer(std::addressof (event_handler));
+  ACE_Reactor::instance ()->cancel_timer (std::addressof (event_handler));
 
   return 0;
 }

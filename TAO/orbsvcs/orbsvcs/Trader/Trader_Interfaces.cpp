@@ -78,7 +78,7 @@ query (char const *type,
     {
       CosTrading::PolicySeq policies_to_forward;
       policies.copy_to_forward (policies_to_forward, *trader_name);
-      char const* next_hop = (*trader_name)[0];
+      char const *next_hop = (*trader_name)[0];
       this->forward_query (next_hop,
                            type,
                            constraint,
@@ -197,7 +197,7 @@ query (char const *type,
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 void
 TAO_Lookup<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-lookup_one_type (char const* type,
+lookup_one_type (char const *type,
                  TAO_Offer_Database<MAP_LOCK_TYPE>& offer_database,
                  TAO_Constraint_Interpreter& constr_inter,
                  TAO_Preference_Interpreter& pref_inter,
@@ -249,7 +249,7 @@ lookup_one_type (char const* type,
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 void
 TAO_Lookup<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-lookup_all_subtypes (char const* type,
+lookup_all_subtypes (char const *type,
                      CosTradingRepos::ServiceTypeRepository::IncarnationNumber& inc_num,
                      TAO_Offer_Database<MAP_LOCK_TYPE>& offer_database,
                      CosTradingRepos::ServiceTypeRepository_ptr rep,
@@ -315,7 +315,7 @@ lookup_all_subtypes (char const* type,
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 int
 TAO_Lookup<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-fill_receptacles (char const* /* type */,
+fill_receptacles (char const */* type */,
                   CORBA::ULong how_many,
                   CosTrading::Lookup::SpecifiedProps const& desired_props,
                   TAO_Policies& policies,
@@ -664,7 +664,7 @@ order_merged_sequence (TAO_Preference_Interpreter& pref_inter,
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 void
 TAO_Lookup<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-forward_query (char const* next_hop,
+forward_query (char const *next_hop,
                char const *type,
                char const *constr,
                char const *pref,
@@ -1056,7 +1056,7 @@ resolve (CosTrading::TraderName const &name)
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 void
 TAO_Register<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-validate_properties (char const* type,
+validate_properties (char const *type,
                      CosTradingRepos::ServiceTypeRepository::TypeStruct const* type_struct,
                      CosTrading::PropertySeq const& properties)
 {
@@ -1071,7 +1071,7 @@ validate_properties (char const* type,
     {
       CosTradingRepos::ServiceTypeRepository::PropStruct const&
         prop_struct = prop_types[i];
-      char const* prop_name  = prop_struct.name;
+      char const *prop_name  = prop_struct.name;
 
       // Obtain the type of the exported property.
       CORBA::TypeCode_var prop_type = prop_eval.property_type (prop_name);
@@ -1186,8 +1186,7 @@ TAO_Admin<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::request_id_stem ()
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 CORBA::ULong
 TAO_Admin<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-set_def_search_card (CORBA::ULong value
- )
+set_def_search_card (CORBA::ULong value)
 {
   CORBA::ULong return_value =
     this->trader_.import_attributes ().def_search_card ();
@@ -1199,8 +1198,7 @@ set_def_search_card (CORBA::ULong value
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 CORBA::ULong
 TAO_Admin<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-set_max_search_card (CORBA::ULong value
- )
+set_max_search_card (CORBA::ULong value)
 {
   CORBA::ULong return_value =
     this->trader_.import_attributes ().max_search_card ();
@@ -1212,8 +1210,7 @@ set_max_search_card (CORBA::ULong value
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 CORBA::ULong
 TAO_Admin<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-set_def_match_card (CORBA::ULong value
- )
+set_def_match_card (CORBA::ULong value)
 {
   CORBA::ULong return_value =
     this->trader_.import_attributes ().def_match_card ();
@@ -1225,8 +1222,7 @@ set_def_match_card (CORBA::ULong value
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 CORBA::ULong
 TAO_Admin<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-set_max_match_card (CORBA::ULong value
- )
+set_max_match_card (CORBA::ULong value)
 {
   CORBA::ULong return_value =
     this->trader_.import_attributes ().max_match_card ();
@@ -1238,8 +1234,7 @@ set_max_match_card (CORBA::ULong value
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 CORBA::ULong
 TAO_Admin<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-set_def_return_card (CORBA::ULong value
- )
+set_def_return_card (CORBA::ULong value)
 {
   CORBA::ULong return_value =
     this->trader_.import_attributes ().def_return_card ();
@@ -1251,8 +1246,7 @@ set_def_return_card (CORBA::ULong value
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 CORBA::ULong
 TAO_Admin<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-set_max_return_card (CORBA::ULong value
- )
+set_max_return_card (CORBA::ULong value)
 {
   CORBA::ULong return_value =
     this->trader_.import_attributes ().max_return_card ();
@@ -1264,8 +1258,7 @@ set_max_return_card (CORBA::ULong value
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 CORBA::ULong
 TAO_Admin<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-set_max_list (CORBA::ULong value
- )
+set_max_list (CORBA::ULong value)
 {
   CORBA::ULong return_value =
     this->trader_.import_attributes ().max_list ();
@@ -1277,8 +1270,7 @@ set_max_list (CORBA::ULong value
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 CORBA::Boolean
 TAO_Admin<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-set_supports_modifiable_properties (CORBA::Boolean value
- )
+set_supports_modifiable_properties (CORBA::Boolean value)
 {
   CORBA::Boolean return_value =
     this->trader_.support_attributes ().supports_modifiable_properties ();
@@ -1290,8 +1282,7 @@ set_supports_modifiable_properties (CORBA::Boolean value
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 CORBA::Boolean
 TAO_Admin<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-set_supports_dynamic_properties (CORBA::Boolean value
- )
+set_supports_dynamic_properties (CORBA::Boolean value)
 {
   CORBA::Boolean return_value =
     this->trader_.support_attributes ().supports_dynamic_properties ();
@@ -1303,8 +1294,7 @@ set_supports_dynamic_properties (CORBA::Boolean value
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 CORBA::Boolean
 TAO_Admin<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-set_supports_proxy_offers (CORBA::Boolean value
- )
+set_supports_proxy_offers (CORBA::Boolean value)
 {
   CORBA::Boolean return_value =
     this->trader_.support_attributes ().supports_proxy_offers ();
@@ -1316,8 +1306,7 @@ set_supports_proxy_offers (CORBA::Boolean value
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 CORBA::ULong
 TAO_Admin<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-set_def_hop_count (CORBA::ULong value
- )
+set_def_hop_count (CORBA::ULong value)
 {
   CORBA::ULong return_value =
     this->trader_.import_attributes ().def_hop_count ();
@@ -1329,8 +1318,7 @@ set_def_hop_count (CORBA::ULong value
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 CORBA::ULong
 TAO_Admin<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-set_max_hop_count (CORBA::ULong value
- )
+set_max_hop_count (CORBA::ULong value)
 {
   CORBA::ULong return_value =
     this->trader_.import_attributes ().max_hop_count ();
@@ -1342,8 +1330,7 @@ set_max_hop_count (CORBA::ULong value
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 CosTrading::FollowOption
 TAO_Admin<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-set_def_follow_policy (CosTrading::FollowOption policy
- )
+set_def_follow_policy (CosTrading::FollowOption policy)
 {
   CosTrading::FollowOption return_value =
     this->trader_.import_attributes ().def_follow_policy ();
@@ -1355,8 +1342,7 @@ set_def_follow_policy (CosTrading::FollowOption policy
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 CosTrading::FollowOption
 TAO_Admin<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-set_max_follow_policy (CosTrading::FollowOption policy
- )
+set_max_follow_policy (CosTrading::FollowOption policy)
 {
   CosTrading::FollowOption return_value =
     this->trader_.import_attributes ().max_follow_policy ();

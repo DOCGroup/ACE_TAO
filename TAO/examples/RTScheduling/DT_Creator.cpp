@@ -189,7 +189,7 @@ DT_Creator::register_synch_obj ()
       //
 
     }
-  catch (CosNaming::NamingContext::AlreadyBound const& )
+  catch (CosNaming::NamingContext::AlreadyBound const & )
     {
       //
       // The synch context already exists, probably created by the
@@ -566,7 +566,7 @@ DT_Creator::check_ifexit ()
         ACE_OS::fprintf (log_file, "%s\n", log [i]);
       }
 
-    ACE_OS::fclose (log_file);
+          ACE_OS::fclose (log_file);
         }
       ACE_DEBUG ((LM_DEBUG,
       "Log File Ready\n"));

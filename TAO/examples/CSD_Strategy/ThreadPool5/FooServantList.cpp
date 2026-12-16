@@ -5,7 +5,7 @@
 #include "OrbShutdownTask.h"
 #include "ace/OS_NS_unistd.h"
 
-FooServantList::FooServantList(ACE_TCHAR const* prefix,
+FooServantList::FooServantList(ACE_TCHAR const *prefix,
                                unsigned    num_servants,
                                unsigned    num_clients,
                                int         collocated_test,
@@ -15,7 +15,7 @@ FooServantList::FooServantList(ACE_TCHAR const* prefix,
     num_servants_(num_servants),
     num_clients_(num_clients),
     init_num_clients_ (num_clients_),
-    collocated_test_(collocated_test),
+    collocated_test_ (collocated_test),
     servant_to_deactivate_ (servant_to_deactivate),
     collocated_client_ (0),
     orb_ (CORBA::ORB::_duplicate(orb))
@@ -149,7 +149,7 @@ FooServantList::client_done()
 }
 
 
-ClientTask*
+ClientTask *
 FooServantList::collocated_client () const
 {
   return collocated_client_;

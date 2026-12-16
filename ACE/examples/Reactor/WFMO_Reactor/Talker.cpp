@@ -275,7 +275,8 @@ Peer_Handler::Peer_Handler (int argc, ACE_TCHAR *argv[])
   // This code sets up the message to notify us when a new message is
   // added to the queue.  Actually, the queue notifies Reactor which
   // then notifies us.
-  this->msg_queue ()->notification_strategy (std::addressof (this->strategy_));
+  this->msg_queue ()->notification_strategy (
+    std::addressof (this->strategy_));
 
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("h:p:"));
   int c;
@@ -375,7 +376,7 @@ Peer_Handler::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
       // If a read failed, we will assume it's because the remote peer
       // went away.  We will end the event loop.  Since we're in the
       // main thread, we don't need to do a notify.
-      ACE_Reactor::end_event_loop();
+      ACE_Reactor::end_event_loop ();
       return;
     }
 

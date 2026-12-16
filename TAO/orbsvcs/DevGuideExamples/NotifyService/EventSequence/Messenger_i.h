@@ -8,17 +8,16 @@
 
 class EventSequenceSupplier_i;
 
-class  Messenger_i : public POA_Messenger
+class Messenger_i : public POA_Messenger
 {
 public:
   Messenger_i (CORBA::ORB_ptr orb);
 
   ~Messenger_i () override;
 
-  CORBA::Boolean send_message (
-      char const * user_name,
-      char const * subject,
-      char *& message) override;
+  CORBA::Boolean send_message (char const *user_name,
+                               char const *subject,
+                               char *&message) override;
 
 private:
   CORBA::ORB_var orb_;

@@ -7,7 +7,7 @@
 #include "ace/Get_Opt.h"
 
 bool
-show_help(int argc, ACE_TCHAR *argv[])
+show_help (int argc, ACE_TCHAR *argv[])
 {
   static const ACE_TCHAR options[] = ACE_TEXT("h");
   static const int skip_args     = 1;
@@ -16,10 +16,10 @@ show_help(int argc, ACE_TCHAR *argv[])
   static const int long_only     = 0;
 
   // Not enough arguments indicates help is required
-  if( argc < 2 )
-  {
-    return true;
-  }
+  if (argc < 2)
+    {
+      return true;
+    }
 
   // Did they ask for help?
   ACE_Get_Opt get_opts (
@@ -32,7 +32,7 @@ show_help(int argc, ACE_TCHAR *argv[])
     long_only
   );
 
-  if (get_opts.long_option (ACE_TEXT ("help"),'h') != 0)
+  if (get_opts.long_option (ACE_TEXT ("help"), 'h') != 0)
   {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("  Unable to add long option 'H'\n")),
@@ -59,7 +59,7 @@ show_help(int argc, ACE_TCHAR *argv[])
  * @brief Encapsulate the NS group command line operations in a class.
  */
 
-class  NSGROUP
+class NSGROUP
 {
 public:
   enum NSGROUP_COMMAND {
@@ -86,13 +86,13 @@ public:
   int run_cmd ();
 
   /// Display command line interface usage
-  int show_usage();
+  int show_usage ();
 
-  ACE_TCHAR const * group_arg() const { return group_arg_; }
-  ACE_TCHAR const * policy_arg() const { return policy_arg_; }
-  ACE_TCHAR const * location_arg() const { return location_arg_; }
-  ACE_TCHAR const * ior_arg() const { return ior_arg_; }
-  ACE_TCHAR const * namepath_arg() const { return namepath_arg_; }
+  ACE_TCHAR const *group_arg () const { return group_arg_; }
+  ACE_TCHAR const *policy_arg () const { return policy_arg_; }
+  ACE_TCHAR const *location_arg () const { return location_arg_; }
+  ACE_TCHAR const *ior_arg () const { return ior_arg_; }
+  ACE_TCHAR const *namepath_arg () const { return namepath_arg_; }
 
 private:
   /// parse command line arguments
@@ -115,8 +115,7 @@ private:
   ACE_TCHAR const *namepath_arg_;
 };
 
-
- NSGROUP::NSGROUP (int argc, ACE_TCHAR **argv)
+NSGROUP::NSGROUP (int argc, ACE_TCHAR **argv)
   : argc_ (argc),
     argv_ (argv),
     nsgroup_cmd_(NSGROUP::NSGROUP_NONE),
@@ -204,57 +203,57 @@ NSGROUP::start_orb ()
 }
 
 int
-NSGROUP::run_cmd()
+NSGROUP::run_cmd ()
 {
   const int RC_ERROR   = -1;
   const int RC_BADARG  = -2;
 
   int rc = RC_ERROR;
 
-  switch( parse_command_line () )
+  switch (parse_command_line ())
   {
     case NSGROUP_HELP:
       return show_usage ();
     break;
 
     case NSGROUP_GROUP_CREATE:
-      rc = svc_.group_create ( group_arg(), policy_arg() );
+      rc = svc_.group_create (group_arg (), policy_arg ());
     break;
 
     case NSGROUP_GROUP_BIND:
-      rc = svc_.group_bind ( group_arg(), namepath_arg() );
+      rc = svc_.group_bind (group_arg (), namepath_arg ());
     break;
 
     case NSGROUP_GROUP_UNBIND:
-      rc = svc_.group_unbind ( namepath_arg() );
+      rc = svc_.group_unbind (namepath_arg ());
     break;
 
     case NSGROUP_GROUP_MODIFY:
-      rc = svc_.group_modify ( group_arg(), policy_arg() );
+      rc = svc_.group_modify (group_arg (), policy_arg ());
     break;
 
     case NSGROUP_GROUP_LIST:
       rc = svc_.group_list ();
-    break;
+      break;
 
     case NSGROUP_GROUP_REMOVE:
-      rc = svc_.group_remove ( group_arg() );
+      rc = svc_.group_remove (group_arg ());
     break;
 
     case NSGROUP_MEMBER_LIST:
-      rc = svc_.member_list ( group_arg() );
+      rc = svc_.member_list (group_arg ());
     break;
 
     case NSGROUP_MEMBER_ADD:
-      rc = svc_.member_add ( group_arg(), location_arg(), ior_arg() );
+      rc = svc_.member_add (group_arg (), location_arg (), ior_arg ());
     break;
 
     case NSGROUP_MEMBER_REMOVE:
-      rc = svc_.member_remove ( group_arg(), location_arg() );
+      rc = svc_.member_remove (group_arg (), location_arg ());
     break;
 
     case NSGROUP_MEMBER_SHOW:
-      rc = svc_.member_show ( group_arg(), location_arg() );
+      rc = svc_.member_show (group_arg (), location_arg ());
     break;
 
     default:
@@ -264,9 +263,9 @@ NSGROUP::run_cmd()
   }
 
   if (rc == RC_BADARG)
-  {
-    show_usage ();
-  }
+    {
+      show_usage ();
+    }
 
   return rc;
 }
@@ -352,7 +351,7 @@ NSGROUP::parse_command_line ()
     switch (c)
       {
       case 'g':  // group
-        this->group_arg_ =  get_opts.opt_arg ();
+        this->group_arg_ = get_opts.opt_arg ();
         break;
       case 'p':  // policy
         this->policy_arg_ = get_opts.opt_arg ();
@@ -478,17 +477,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       NSGROUP ns_group (argc, argv);
 
-      if ( show_help (argc, argv) )
-      {
-        rc = ns_group.show_usage ();
-      }
-      else if ( RC_SUCCESS == ns_group.start_orb ())
-      {
-        rc = ns_group.run_cmd ();
-      }
-
+      if (show_help (argc, argv))
+        {
+          rc = ns_group.show_usage ();
+        }
+      else if (RC_SUCCESS == ns_group.start_orb ())
+        {
+          rc = ns_group.run_cmd ();
+        }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("Unable to run %s\n"),

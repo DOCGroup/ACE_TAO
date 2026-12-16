@@ -30,7 +30,7 @@ SO_Group::~SO_Group ()
 }
 
 void
-SO_Group::add_executable (char const * path)
+SO_Group::add_executable (char const *path)
 {
   ACE_Process proc;
   ACE_Process_Options opts;
@@ -79,7 +79,7 @@ SO_Group::add_executable (char const * path)
     while ((nread = ACE_OS::read (pipe[0], line + len, 1)) == 1
            && (line[len] != ' '))
       {
-        if (! bogus && ++len == max_line_length)
+        if (!bogus && ++len == max_line_length)
           {
             bogus = 1;
             break;
@@ -126,7 +126,7 @@ SO_Group::add_executable (char const * path)
       while ((nread = ACE_OS::read(pipe[0],line + len,1)) == 1 &&
              (line[len] != ' '))
         {
-          if (! bogus && ++len == max_line_length)
+          if (!bogus && ++len == max_line_length)
             {
               bogus = 1;
               break;

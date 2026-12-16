@@ -70,14 +70,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Simple_Server_i server_impl (orb.in ());
 
-      PortableServer::ObjectId_var oidServer = root_poa->activate_object (std::addressof (server_impl));
+      PortableServer::ObjectId_var oidServer =
+        root_poa->activate_object (std::addressof (server_impl));
 
-      CORBA::Object_var objOne = root_poa->id_to_reference (oidServer.in ());
+      CORBA::Object_var objOne =
+        root_poa->id_to_reference (oidServer.in ());
 
       Simple_Server_var server = Simple_Server::_narrow (objOne.in ());
 
-      CORBA::String_var ior =
-              orb->object_to_string (server.in ());
+      CORBA::String_var ior = orb->object_to_string (server.in ());
 
       ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
 
@@ -104,7 +105,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

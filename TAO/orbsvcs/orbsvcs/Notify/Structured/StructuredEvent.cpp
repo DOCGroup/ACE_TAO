@@ -9,10 +9,12 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Notify_StructuredEvent_No_Copy::TAO_Notify_StructuredEvent_No_Copy (CosNotification::StructuredEvent const &notification)
+TAO_Notify_StructuredEvent_No_Copy::TAO_Notify_StructuredEvent_No_Copy (
+  CosNotification::StructuredEvent const &notification)
   : notification_ (std::addressof (notification)), type_ (notification.header.fixed_header.event_type)
 {
-  CosNotification::PropertySeq const& prop_seq = notification.header.variable_header;
+  CosNotification::PropertySeq const &prop_seq =
+    notification.header.variable_header;
 
   for (CORBA::ULong i = 0; i < prop_seq.length (); ++i)
     {
@@ -23,7 +25,7 @@ TAO_Notify_StructuredEvent_No_Copy::TAO_Notify_StructuredEvent_No_Copy (CosNotif
     }
 }
 
-TAO_Notify_EventType const&
+TAO_Notify_EventType const &
 TAO_Notify_StructuredEvent_No_Copy::type () const
 {
   return this->type_;
@@ -75,13 +77,14 @@ TAO_Notify_StructuredEvent_No_Copy::do_match (CosNotifyFilter::Filter_ptr filter
 }
 
 void
-TAO_Notify_StructuredEvent_No_Copy::convert (CosNotification::StructuredEvent& notification) const
+TAO_Notify_StructuredEvent_No_Copy::convert (
+  CosNotification::StructuredEvent &notification) const
 {
   notification = *this->notification_;
 }
 
 void
-TAO_Notify_StructuredEvent_No_Copy::push (TAO_Notify_Consumer* consumer) const
+TAO_Notify_StructuredEvent_No_Copy::push (TAO_Notify_Consumer *consumer) const
 {
   if (TAO_debug_level > 0)
     ORBSVCS_DEBUG ((LM_DEBUG, "Notify (%P|%t) - "

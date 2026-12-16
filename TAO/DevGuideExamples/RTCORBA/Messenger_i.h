@@ -27,7 +27,7 @@ public:
 
   CORBA::Boolean send_message(const char* user_name,
                               const char* subject,
-                              char*& message) override;
+                              char *&message) override;
 
 private:
   RTCORBA::Current_var rt_current_;

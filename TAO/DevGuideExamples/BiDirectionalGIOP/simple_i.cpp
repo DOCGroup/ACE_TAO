@@ -16,7 +16,8 @@ Simple_i::Simple_i (CORBA::ORB_ptr orb, int callback_count)
 {
 }
 
-CORBA::Long Simple_i::test_method (CORBA::Boolean do_callback)
+CORBA::Long
+Simple_i::test_method (CORBA::Boolean do_callback)
 {
   if (do_callback) {
     ready_for_callback_ = 1;
@@ -24,19 +25,21 @@ CORBA::Long Simple_i::test_method (CORBA::Boolean do_callback)
   return 0;
 }
 
-void Simple_i::callback_object (Callback_ptr cb)
+void
+Simple_i::callback_object (Callback_ptr cb)
 {
   callback_ = Callback::_duplicate(cb);
 }
 
-void Simple_i::shutdown ()
+void
+Simple_i::shutdown ()
 {
   CORBA::Boolean wait = false;
   orb_->shutdown(wait);
 }
 
 int
-Simple_i::call_client()
+Simple_i::call_client ()
 {
   if (ready_for_callback_) {
     ready_for_callback_ = 0;

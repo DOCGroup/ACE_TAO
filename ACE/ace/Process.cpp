@@ -246,8 +246,8 @@ ACE_Process::spawn (ACE_Process_Options &options)
         procenv[i] = ACE_Wide_To_Ascii::convert (wargv[i]);
     }
 # else
-  char const **procargv = const_cast<char const**> (options.command_line_argv ());
-  char const **procenv = const_cast<char const**> (options.env_argv ());
+  char const **procargv = const_cast<char const **> (options.command_line_argv ());
+  char const **procenv = const_cast<char const **> (options.env_argv ());
 # endif /* ACE_USES_WCHAR */
 
   this->child_id_ = ::rtpSpawn (procargv[0],
@@ -331,9 +331,9 @@ ACE_Process::spawn (ACE_Process_Options &options)
               // We can't emit this log message because ACELIB_ERROR(), etc.
               // will invoke async signal unsafe functions, which results
               // in undefined behavior in threaded programs.
-            ACELIB_ERROR ((LM_ERROR,
-                        ACE_TEXT ("%p.\n"),
-                        ACE_TEXT ("ACE_Process::spawn: setregid failed.")));
+              ACELIB_ERROR ((LM_ERROR,
+                             ACE_TEXT ("%p.\n"),
+                             ACE_TEXT ("ACE_Process::spawn: setregid failed.")));
 #endif
           }
 # endif /* ACE_LACKS_SETREGID */
@@ -349,9 +349,9 @@ ACE_Process::spawn (ACE_Process_Options &options)
               // We can't emit this log message because ACELIB_ERROR(), etc.
               // will invoke async signal unsafe functions, which results
               // in undefined behavior in threaded programs.
-            ACELIB_ERROR ((LM_ERROR,
-                        ACE_TEXT ("%p.\n"),
-                        ACE_TEXT ("ACE_Process::spawn: setreuid failed.")));
+              ACELIB_ERROR ((LM_ERROR,
+                             ACE_TEXT ("%p.\n"),
+                             ACE_TEXT ("ACE_Process::spawn: setreuid failed.")));
 #endif
           }
 # endif /* ACE_LACKS_SETREUID */
@@ -679,7 +679,7 @@ ACE_Process::close_passed_handles ()
 #if defined (ACE_WIN32) && \
     defined (ACE_HAS_WCHAR) && !defined (ACE_USES_WCHAR)
 wchar_t*
-ACE_Process::convert_env_buffer (char const* env) const
+ACE_Process::convert_env_buffer (char const *env) const
 {
   // Total starts out at 1 due to the final block nul terminator
   size_t total = 1;

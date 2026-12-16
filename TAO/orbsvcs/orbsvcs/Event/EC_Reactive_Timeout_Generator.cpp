@@ -29,8 +29,8 @@ TAO_EC_Reactive_Timeout_Generator::shutdown ()
 int
 TAO_EC_Reactive_Timeout_Generator::schedule_timer (
       TAO_EC_Timeout_Filter* filter,
-      ACE_Time_Value const& delta,
-      ACE_Time_Value const& interval)
+      ACE_Time_Value const & delta,
+      ACE_Time_Value const & interval)
 {
   return this->reactor_->schedule_timer (std::addressof (this->event_handler_),
                                          static_cast<void*> (filter),
@@ -40,7 +40,7 @@ TAO_EC_Reactive_Timeout_Generator::schedule_timer (
 
 int
 TAO_EC_Reactive_Timeout_Generator::cancel_timer (
-      TAO_EC_QOS_Info const&,
+      TAO_EC_QOS_Info const &,
       int id)
 {
   void const *vp;

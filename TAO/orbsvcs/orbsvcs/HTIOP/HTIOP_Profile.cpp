@@ -39,9 +39,9 @@ TAO::HTIOP::Profile::Profile (ACE::HTBP::Addr const &addr,
 {
 }
 
-TAO::HTIOP::Profile::Profile (char const* host,
+TAO::HTIOP::Profile::Profile (char const *host,
                                       CORBA::UShort port,
-                                      char const* htid,
+                                      char const *htid,
                                       TAO::ObjectKey const &object_key,
                                       ACE::HTBP::Addr const &addr,
                                       TAO_GIOP_Message_Version const &version,
@@ -421,7 +421,7 @@ TAO::HTIOP::Profile::decode_endpoints ()
       CORBA::Octet const *buf =
         tagged_component.component_data.get_buffer ();
 
-      TAO_InputCDR in_cdr (reinterpret_cast<char const*> (buf),
+      TAO_InputCDR in_cdr (reinterpret_cast<char const *> (buf),
                            tagged_component.component_data.length ());
 
       // Extract the Byte Order.

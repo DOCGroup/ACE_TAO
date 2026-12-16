@@ -226,7 +226,7 @@ class Event_List_Link_impl : public virtual OBV_Event_List_Link,
  private:
   Event_List_Link *get_next_link () override;
 
-  void attach_next_link (Event_List_Link * chain) override;
+  void attach_next_link (Event_List_Link *chain) override;
 };
 
 class Event_List_Link_factory : public CORBA::ValueFactoryBase
@@ -252,9 +252,9 @@ class Event_List_impl : public virtual OBV_Event_List,
   ~Event_List_impl () override;
   ::CORBA::ValueBase *_copy_value () override;
 
-  void store_event (Event* e) override;
+  void store_event (Event *e) override;
 
-  Event_List_Link *get_first_link();
+  Event_List_Link *get_first_link ();
   // The iterator needs it.
 
  private:
@@ -328,7 +328,7 @@ public:
   ~Temperature_Criterion_impl () override;
   ::CORBA::ValueBase *_copy_value () override;
 
-  CORBA::Boolean is_critical (Event* e) override;
+  CORBA::Boolean is_critical (Event *e) override;
 
   void do_print () override;
 };
@@ -355,7 +355,7 @@ public:
   ~Position_Criterion_impl () override;
   ::CORBA::ValueBase *_copy_value () override;
 
-  CORBA::Boolean is_critical (Event* e) override;
+  CORBA::Boolean is_critical (Event *e) override;
 
   void do_print () override;
 };
@@ -380,7 +380,7 @@ public:
   ~Log_Msg_Criterion_impl () override;
   ::CORBA::ValueBase *_copy_value () override;
 
-  CORBA::Boolean is_critical (Event* e) override;
+  CORBA::Boolean is_critical (Event *e) override;
 
   void do_print () override;
 };

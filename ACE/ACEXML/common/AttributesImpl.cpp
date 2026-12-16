@@ -31,7 +31,7 @@ ACEXML_AttributesImpl::addAttribute (ACEXML_Char const *uri,
   if (this->isDuplicate (uri, localName, qName))
     return -1;
   size_t length = this->attrs_.size ();
-  this->attrs_.size (length+1);
+  this->attrs_.size (length + 1);
   this->setAttribute (length,
                       uri,
                       localName,
@@ -47,7 +47,7 @@ ACEXML_AttributesImpl::addAttribute (ACEXML_Attribute const &att)
   if (this->isDuplicate (att.uri(), att.localName(), att.qName()))
     return -1;
   size_t length = this->attrs_.size ();
-  this->attrs_.size (length+1);
+  this->attrs_.size (length + 1);
   this->attrs_[length] = att;
   return static_cast<int> (length);
 }
@@ -57,7 +57,7 @@ ACEXML_AttributesImpl::isDuplicate (ACEXML_Char const *uri,
                                     ACEXML_Char const *localName,
                                     ACEXML_Char const *qName)
 {
-  for (size_t i = 0; i < this->attrs_.size(); ++i)
+  for (size_t i = 0; i < this->attrs_.size (); ++i)
     {
       if (ACE_OS::strcmp (this->attrs_[i].localName(), localName) == 0)
         {

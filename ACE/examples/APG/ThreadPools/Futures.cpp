@@ -16,10 +16,10 @@
 #define OUTSTANDING_REQUESTS 20
 
 // Listing 2 code/ch16
-class CompletionCallBack: public ACE_Future_Observer<ACE_CString*>
+class CompletionCallBack : public ACE_Future_Observer<ACE_CString *>
 {
 public:
-  void update (ACE_Future<ACE_CString*> const & future) override
+  void update (ACE_Future<ACE_CString *> const &future) override
   {
     ACE_CString *result = nullptr;
 
@@ -62,7 +62,7 @@ public:
   }
 
 private:
-  ACE_Future<ACE_CString*> result_;
+  ACE_Future<ACE_CString *> result_;
 };
 // Listing 1
 
@@ -87,11 +87,11 @@ public:
 };
 
 // Listing 3 code/ch16
-class Worker: public ACE_Task<ACE_MT_SYNCH>
+class Worker : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
   Worker (IManager *manager)
-    : manager_(manager), queue_ (msg_queue ())
+    : manager_ (manager), queue_ (msg_queue ())
   { }
 
   int perform (ACE_Method_Request *req)
@@ -105,7 +105,7 @@ public:
     thread_id_ = ACE_Thread::self ();
     while (1)
       {
-        ACE_Method_Request *request = this->queue_.dequeue();
+        ACE_Method_Request *request = this->queue_.dequeue ();
         if (request == nullptr)
           return -1;
 
@@ -168,7 +168,8 @@ public:
         tv += ACE_OS::time (nullptr);
 
         // Get the next message
-        ACE_Method_Request *request = this->queue_.dequeue (std::addressof (tv));
+        ACE_Method_Request *request = this->queue_.dequeue (
+          std::addressof (tv));
         if (request == nullptr)
           {
             shut_down ();
@@ -251,7 +252,7 @@ int
 Manager::shut_down ()
 {
   ACE_TRACE ("Manager::shut_down");
-  ACE_Unbounded_Queue<Worker* >::ITERATOR iter = this->workers_.begin ();
+  ACE_Unbounded_Queue<Worker *>::ITERATOR iter = this->workers_.begin ();
   Worker **worker_ptr = nullptr;
   do
     {

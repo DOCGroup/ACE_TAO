@@ -25,7 +25,7 @@ TAO_Notify_EventType::TAO_Notify_EventType ()
 }
 
 void
-TAO_Notify_EventType::init_i (char const* domain_name, char const* type_name)
+TAO_Notify_EventType::init_i (char const *domain_name, char const *type_name)
 {
   this->event_type_.domain_name = domain_name;
   this->event_type_.type_name = type_name;
@@ -39,15 +39,14 @@ TAO_Notify_EventType::init_i (char const* domain_name, char const* type_name)
   this->recompute_hash ();
 }
 
-TAO_Notify_EventType::TAO_Notify_EventType (char const* domain_name,
-                                            char const* type_name)
+TAO_Notify_EventType::TAO_Notify_EventType (char const *domain_name,
+                                            char const *type_name)
 {
   this->init_i (domain_name, type_name);
 }
 
 TAO_Notify_EventType::TAO_Notify_EventType (
-    CosNotification::EventType const& event_type
-  )
+    CosNotification::EventType const& event_type)
 {
   this->init_i (event_type.domain_name.in (), event_type.type_name.in ());
 }
@@ -95,10 +94,12 @@ TAO_Notify_EventType::operator=(TAO_Notify_EventType const& event_type)
 bool
 TAO_Notify_EventType::operator==(TAO_Notify_EventType const& event_type) const
 {
-  return (std::strcmp (this->event_type_.domain_name, event_type.event_type_.domain_name) == 0 ||
+  return (std::strcmp (this->event_type_.domain_name,
+                          event_type.event_type_.domain_name) == 0 ||
           this->domain_is_wildcard (this->event_type_.domain_name) ||
           this->domain_is_wildcard (event_type.event_type_.type_name)) &&
-         (std::strcmp (this->event_type_.type_name, event_type.event_type_.type_name) == 0 ||
+         (std::strcmp (this->event_type_.type_name,
+                          event_type.event_type_.type_name) == 0 ||
           this->type_is_wildcard (this->event_type_.type_name)   ||
           this->type_is_wildcard (event_type.event_type_.type_name));
 }

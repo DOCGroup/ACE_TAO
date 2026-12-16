@@ -82,7 +82,7 @@ public:
   ACE_NS_WString (size_type len, ACE_Allocator *alloc = nullptr);
 
   ACE_NS_WString (ACE_NS_WString const &) = default;
-  ACE_NS_WString &operator= (ACE_NS_WString const&) = default;
+  ACE_NS_WString &operator= (ACE_NS_WString const &) = default;
 
   /// Constructor that copies @a c into dynamically allocated memory.
   ACE_NS_WString (ACE_WSTRING_TYPE c, ACE_Allocator *alloc = nullptr);

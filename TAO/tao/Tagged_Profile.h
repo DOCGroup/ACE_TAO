@@ -70,7 +70,7 @@ public:
 
   /// Accessor to the type_id contained in the IOP::IOR received from
   /// the client.
-  char const* type_id () const;
+  char const *type_id () const;
 
   CORBA::Short discriminator () const;
 

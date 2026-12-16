@@ -15,8 +15,11 @@ TAO_Notify_Find_Worker_T<TYPE,INTERFACE,INTERFACE_PTR,EXCEPTION>::TAO_Notify_Fin
 {
 }
 
-template<class TYPE, class INTERFACE, class INTERFACE_PTR, class EXCEPTION> TYPE*
-TAO_Notify_Find_Worker_T<TYPE,INTERFACE,INTERFACE_PTR,EXCEPTION>::find (TAO_Notify_Object::ID const id, CONTAINER& container)
+template<class TYPE, class INTERFACE, class INTERFACE_PTR, class EXCEPTION>
+TYPE*
+TAO_Notify_Find_Worker_T<TYPE,INTERFACE,INTERFACE_PTR,EXCEPTION>::find (
+  TAO_Notify_Object::ID const id,
+  CONTAINER& container)
 {
   this->id_ = id;
 
@@ -25,8 +28,11 @@ TAO_Notify_Find_Worker_T<TYPE,INTERFACE,INTERFACE_PTR,EXCEPTION>::find (TAO_Noti
   return this->result_;
 }
 
-template<class TYPE, class INTERFACE, class INTERFACE_PTR, class EXCEPTION> INTERFACE_PTR
-TAO_Notify_Find_Worker_T<TYPE,INTERFACE,INTERFACE_PTR,EXCEPTION>::resolve (TAO_Notify_Object::ID const id, CONTAINER& container)
+template<class TYPE, class INTERFACE, class INTERFACE_PTR, class EXCEPTION>
+INTERFACE_PTR
+TAO_Notify_Find_Worker_T<TYPE,INTERFACE,INTERFACE_PTR,EXCEPTION>::resolve (
+  TAO_Notify_Object::ID const id,
+  CONTAINER& container)
 {
   this->find (id, container);
 

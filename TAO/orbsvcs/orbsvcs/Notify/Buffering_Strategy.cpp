@@ -151,11 +151,11 @@ TAO_Notify_Buffering_Strategy::enqueue (TAO_Notify_Method_Request_Queueable* met
           timeout += ACE_OS::gettimeofday();
           if (local_overflow)
             {
-              local_not_full_.wait(std::addressof (timeout));
+              local_not_full_.wait (std::addressof (timeout));
             }
           else
             {
-              global_not_full_.wait(std::addressof (timeout));
+              global_not_full_.wait (std::addressof (timeout));
             }
           if (errno != ETIME)
             {

@@ -30,8 +30,8 @@ public:
 
   /// This method takes action on an signal event.
   int handle_signal (int signum,
-                     siginfo_t*,
-                     ucontext_t*) override;
+                     siginfo_t *,
+                     ucontext_t *) override;
 
   /**
    * For removal of the signal handler from the dispatch tables.  When

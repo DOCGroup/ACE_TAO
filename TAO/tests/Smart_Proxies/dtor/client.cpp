@@ -49,10 +49,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       Test_Smart_Factory,
                       -1);
 
-      ACE_UNUSED_ARG (test_factory);
+        ACE_UNUSED_ARG (test_factory);
 
-      Test_var server =
-        Test::_narrow(obj.in());
+        Test_var server = Test::_narrow (obj.in ());
 
       if (CORBA::is_nil (server.in())) {
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -61,7 +60,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                           1);
       }
 
-      server->hello(3);
+        server->hello (3);
 
 #if (TAO_HAS_MINIMUM_CORBA == 0)
         // Test the _non_existent function.
@@ -76,13 +75,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_DEBUG ((LM_DEBUG,"Successfully called _non_existent()\n"));
 #endif /* TAO_HAS_MINIMUM_CORBA */
 
-      server->shutdown();
+        server->shutdown ();
 
       // The following sleep is a hack to make sure the above oneway
       // request gets sent before we exit. Otherwise, at least on
       // Windows XP, the server may not even get the request.
       ACE_Time_Value tv (0, 100000);
-      ACE_OS::sleep(tv);
+      ACE_OS::sleep (tv);
     }
     // here we should get the smart proxy destructor printout
     if (!dtor_called) {

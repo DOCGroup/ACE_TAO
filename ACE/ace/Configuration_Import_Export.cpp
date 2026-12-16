@@ -20,7 +20,7 @@ ACE_Registry_ImpExp::ACE_Registry_ImpExp (ACE_Configuration& config)
 // Imports the configuration database from filename.
 // No existing data is removed.
 int
-ACE_Registry_ImpExp::import_config (ACE_TCHAR const* filename)
+ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
 {
   if (nullptr == filename)
     {
@@ -266,7 +266,7 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const* filename)
 // Once the file is opened this method calls 'export_section' passing
 // the root section.
 int
-ACE_Registry_ImpExp::export_config (ACE_TCHAR const* filename)
+ACE_Registry_ImpExp::export_config (ACE_TCHAR const * filename)
 {
   if (nullptr == filename)
     {
@@ -308,8 +308,8 @@ namespace
 // the entire configuration object.
 
 int
-ACE_Registry_ImpExp::export_section (ACE_Configuration_Section_Key const& section,
-                                     ACE_TString const& path,
+ACE_Registry_ImpExp::export_section (ACE_Configuration_Section_Key const & section,
+                                     ACE_TString const & path,
                                      FILE* out)
 {
   // don't export the root
@@ -461,7 +461,7 @@ ACE_Ini_ImpExp::ACE_Ini_ImpExp (ACE_Configuration& config)
 
 // Method to read file and populate object.
 int
-ACE_Ini_ImpExp::import_config (ACE_TCHAR const* filename)
+ACE_Ini_ImpExp::import_config (ACE_TCHAR const * filename)
 {
   if (nullptr == filename)
     {
@@ -561,7 +561,7 @@ ACE_Ini_ImpExp::import_config (ACE_TCHAR const* filename)
 // Once the file is opened this method calls 'export_section' passing
 // the root section.
 int
-ACE_Ini_ImpExp::export_config (ACE_TCHAR const* filename)
+ACE_Ini_ImpExp::export_config (ACE_TCHAR const * filename)
 {
   if (nullptr == filename)
     {
@@ -589,8 +589,8 @@ ACE_Ini_ImpExp::export_config (ACE_TCHAR const* filename)
 // configuration objet
 
 int
-ACE_Ini_ImpExp::export_section (ACE_Configuration_Section_Key const& section,
-                                ACE_TString const& path,
+ACE_Ini_ImpExp::export_section (ACE_Configuration_Section_Key const & section,
+                                ACE_TString const & path,
                                 FILE* out)
 {
   // don't export the root

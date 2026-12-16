@@ -30,7 +30,7 @@ public:
 int
 Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:e:t:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:e:t:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -98,8 +98,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int status = 0;
   try
-  {
-    Consumer_Client client;
+    {
+      Consumer_Client client;
 
     status = client.init (argc, argv);
     if (status != 0)
@@ -112,35 +112,35 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::Object_var object =
       orb->string_to_object (ior);
 
-    sig_var sig = sig::_narrow (object.in ());
+      sig_var sig = sig::_narrow (object.in ());
 
     if (CORBA::is_nil (sig.in ()))
       ACE_ERROR_RETURN ((LM_ERROR, "Error: Narrow failed.\n"),1);
 
-    CosNotifyChannelAdmin::ConsumerAdmin_var admin =
-      create_consumeradmin (ec.in ());
+      CosNotifyChannelAdmin::ConsumerAdmin_var admin =
+        create_consumeradmin (ec.in ());
 
     if (CORBA::is_nil (admin.in ()))
       ACE_ERROR_RETURN ((LM_ERROR, "Error: nil ConsumerAdmin.\n"),1);
 
     create_consumers (admin.in (), &client);
 
-    sig->go ();
+      sig->go ();
 
-    ACE_DEBUG((LM_DEBUG, "\nConsumer waiting for events...\n"));
+      ACE_DEBUG ((LM_DEBUG, "\nConsumer waiting for events...\n"));
 
-    client.ORB_run ();
+      client.ORB_run ();
 
-    ACE_DEBUG((LM_DEBUG, "Consumer done.\n"));
+    ACE_DEBUG ((LM_DEBUG, "Consumer done.\n"));
     consumer_1->disconnect();
 
-    sig->done ();
-  }
+      sig->done ();
+    }
   catch (CORBA::Exception const& e)
-  {
-    e._tao_print_exception ("Error: ");
-    status = 1;
-  }
+    {
+      e._tao_print_exception ("Error: ");
+      status = 1;
+    }
 
   return status;
 }

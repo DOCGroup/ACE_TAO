@@ -6,7 +6,7 @@
 # include "SAXPrint_Handler.inl"
 #endif /* __ACEXML_INLINE__ */
 
-ACEXML_SAXPrint_Handler::ACEXML_SAXPrint_Handler (ACEXML_Char const* filename)
+ACEXML_SAXPrint_Handler::ACEXML_SAXPrint_Handler (ACEXML_Char const *filename)
   : indent_ (0),  fileName_(ACE::strnew (filename)), locator_ (0)
 {
 }
@@ -53,7 +53,7 @@ ACEXML_SAXPrint_Handler::endPrefixMapping (ACEXML_Char const *)
 }
 
 void
-ACEXML_SAXPrint_Handler::ignorableWhitespace (ACEXML_Char const * cdata,
+ACEXML_SAXPrint_Handler::ignorableWhitespace (ACEXML_Char const *cdata,
                                               int,
                                               int)
 {
@@ -118,7 +118,7 @@ ACEXML_SAXPrint_Handler::startElement (ACEXML_Char const *,
 }
 
 void
-ACEXML_SAXPrint_Handler::startPrefixMapping (ACEXML_Char const * ,
+ACEXML_SAXPrint_Handler::startPrefixMapping (ACEXML_Char const *,
                                              ACEXML_Char const *)
 {
 //   ACE_DEBUG ((LM_DEBUG,
@@ -162,7 +162,7 @@ ACEXML_SAXPrint_Handler::resolveEntity (ACEXML_Char const *,
  * Receive notification of a recoverable error.
  */
 void
-ACEXML_SAXPrint_Handler::error (ACEXML_SAXParseException & ex)
+ACEXML_SAXPrint_Handler::error (ACEXML_SAXParseException &ex)
 {
   ACE_DEBUG ((LM_DEBUG, "%s: line: %d col: %d ",
               (this->locator_->getSystemId() == 0 ? this->fileName_ : this->locator_->getSystemId()),
@@ -172,7 +172,7 @@ ACEXML_SAXPrint_Handler::error (ACEXML_SAXParseException & ex)
 }
 
 void
-ACEXML_SAXPrint_Handler::fatalError (ACEXML_SAXParseException & ex)
+ACEXML_SAXPrint_Handler::fatalError (ACEXML_SAXParseException &ex)
 {
   ACE_DEBUG ((LM_DEBUG, "%s: line: %d col: %d ",
               (this->locator_->getSystemId() == 0 ? this->fileName_ : this->locator_->getSystemId()),
@@ -182,7 +182,7 @@ ACEXML_SAXPrint_Handler::fatalError (ACEXML_SAXParseException & ex)
 }
 
 void
-ACEXML_SAXPrint_Handler::warning (ACEXML_SAXParseException & ex)
+ACEXML_SAXPrint_Handler::warning (ACEXML_SAXParseException &ex)
 {
   ACE_DEBUG ((LM_DEBUG, "%s: line: %d col: %d ",
               (this->locator_->getSystemId() == 0 ? this->fileName_ : this->locator_->getSystemId()),

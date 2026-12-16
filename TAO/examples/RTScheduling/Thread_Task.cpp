@@ -64,7 +64,7 @@ Thread_Task::svc ()
     {
       // Threads can be cancelled.
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Caught exception:");
     }
@@ -89,8 +89,7 @@ Thread_Task::perform_task ()
   return 0;
 }
 
-
-char const*
+char const *
 Thread_Task::job ()
 {
   return job_name_.in ();

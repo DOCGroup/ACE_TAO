@@ -11,9 +11,9 @@
 Messenger_i::Messenger_i (CORBA::ORB_ptr orb,
                           CosEventChannelAdmin::ProxyPushSupplier_ptr supplier,
                           int event_limit)
-  : orb_(CORBA::ORB::_duplicate(orb))
-  , supplier_(CosEventChannelAdmin::ProxyPushSupplier::_duplicate(supplier))
-  , event_limit_(event_limit)
+  : orb_ (CORBA::ORB::_duplicate (orb)),
+    supplier_ (CosEventChannelAdmin::ProxyPushSupplier::_duplicate (supplier)),
+    event_limit_ (event_limit)
 {
 }
 
@@ -23,8 +23,8 @@ Messenger_i::~Messenger_i ()
 }
 
 void Messenger_i::send_message (char const * user_name,
-                                char const * subject,
-                                char const * message)
+                                char const *subject,
+                                char const *message)
 {
   std::cout << "Message from: " << user_name << std::endl;
   std::cout << "Subject:      " << subject << std::endl;

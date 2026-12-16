@@ -32,12 +32,12 @@ Consumer::connect (RtecEventChannelAdmin::ConsumerAdmin_ptr consumer_admin)
   qos.is_gateway = 0;
 
   qos.dependencies.length (2);
-  RtecEventComm::EventHeader& h0 =
+  RtecEventComm::EventHeader &h0 =
     qos.dependencies[0].event.header;
   h0.type   = ACE_ES_DISJUNCTION_DESIGNATOR;
   h0.source = 1; // The disjunction has one element
 
-  RtecEventComm::EventHeader& h1 =
+  RtecEventComm::EventHeader &h1 =
     qos.dependencies[1].event.header;
   h1.type   = ACE_ES_EVENT_UNDEFINED;  // first free event type
   h1.source = ACE_ES_EVENT_SOURCE_ANY; // Any source is OK
@@ -53,7 +53,7 @@ Consumer::disconnect ()
       // Disconnect from the proxy
       this->proxy_->disconnect_push_supplier ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // Ignore exceptions
     }
@@ -70,7 +70,7 @@ Consumer::disconnect ()
 }
 
 void
-Consumer::push (RtecEventComm::EventSet const& events)
+Consumer::push (RtecEventComm::EventSet const &events)
 {
   if (events.length () == 0)
     {

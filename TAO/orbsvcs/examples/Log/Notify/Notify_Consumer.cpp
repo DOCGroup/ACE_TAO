@@ -27,7 +27,7 @@ Consumer::Consumer ()
 }
 
 int
-Consumer::run (int argc, ACE_TCHAR* argv[])
+Consumer::run (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -78,10 +78,8 @@ Consumer::run (int argc, ACE_TCHAR* argv[])
 
       ACE_ASSERT (!CORBA::is_nil (proxysupplier.in ()));
 
-
-      this->proxy_supplier_ =
-        CosNotifyChannelAdmin::ProxyPushSupplier::
-        _narrow (proxysupplier.in ());
+      this->proxy_supplier_ = CosNotifyChannelAdmin::ProxyPushSupplier::_narrow (
+        proxysupplier.in ());
 
       ACE_ASSERT (!CORBA::is_nil (proxy_supplier_.in ()));
 
@@ -96,7 +94,7 @@ Consumer::run (int argc, ACE_TCHAR* argv[])
       // work_pending()/perform_work() to do more interesting stuff.
       // Check the supplier for the proper way to do cleanup.
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Consumer::run");
       return 1;
@@ -117,17 +115,14 @@ Consumer::push (CORBA::Any const &event)
 }
 
 void
-Consumer::disconnect_push_consumer
-   ()
+Consumer::disconnect_push_consumer ()
 {
-  this->proxy_supplier_->
-    disconnect_push_supplier();
+  this->proxy_supplier_->disconnect_push_supplier ();
 }
 
 void
-Consumer::offer_change
-   (CosNotification::EventTypeSeq const & /*added*/,
-    CosNotification::EventTypeSeq const & /*removed*/)
+Consumer::offer_change (CosNotification::EventTypeSeq const & /*added*/,
+                        CosNotification::EventTypeSeq const & /*removed*/)
 {
   // No-Op.
 }

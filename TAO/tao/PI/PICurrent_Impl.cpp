@@ -64,7 +64,7 @@ TAO::PICurrent_Impl::get_slot (PortableInterceptor::SlotId identifier)
 
 void
 TAO::PICurrent_Impl::set_slot (PortableInterceptor::SlotId identifier,
-                               CORBA::Any const & data)
+                               CORBA::Any const &data)
 {
   // No need to check validity of SlotId.  It is validated before this
   // method is invoked.
@@ -133,7 +133,7 @@ TAO::PICurrent_Impl::~PICurrent_Impl ()
       // We have YOUNGER stack members to REMOVE as well. HOWEVER we
       // don't want the entry above us coming back down and trying
       // to delete us again. (As we are currently doing just that.)
-      this->push_->pop_= nullptr;
+      this->push_->pop_ = nullptr;
 
       delete this->push_;
     }
@@ -162,11 +162,11 @@ TAO::PICurrent_Impl::~PICurrent_Impl ()
       // don't want multiple adjustments of the stack head pointer from
       // every older entry as they delete, as this requires multiple
       // set_tss_resource updates which would be slow and unnecessary.
-      this->pop_->orb_core_= nullptr;
+      this->pop_->orb_core_ = nullptr;
 
       // We also don't want double deletions of what used to be above these
       // since we have just completed the deletion of these ourselves.
-      this->pop_->push_= nullptr;
+      this->pop_->push_ = nullptr;
       delete this->pop_;
     }
 }

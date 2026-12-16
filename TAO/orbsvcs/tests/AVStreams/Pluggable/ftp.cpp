@@ -61,7 +61,7 @@ Client::parse_args (int argc,
                     ACE_TCHAR *argv[])
 {
   // Parse command line arguments
-  ACE_Get_Opt opts (argc, argv, ACE_TEXT("f:l:a:p:r:sd"));
+  ACE_Get_Opt opts (argc, argv, ACE_TEXT ("f:l:a:p:r:sd"));
 
   this->use_sfp_ = 0;
 
@@ -138,7 +138,7 @@ Client::bind_to_server ()
 
   CosNaming::Name server_mmdevice_name (1);
   server_mmdevice_name.length (1);
-  server_mmdevice_name [0].id = CORBA::string_dup ("Server_MMDevice");
+  server_mmdevice_name[0].id = CORBA::string_dup ("Server_MMDevice");
 
   // Resolve the server object reference from the Naming Service
   CORBA::Object_var server_mmdevice_obj =
@@ -165,7 +165,7 @@ Client::init (int argc,
   CORBA::String_var ior;
 
   // Initialize the endpoint strategy with the orb and poa.
-  this->endpoint_strategy_.init(TAO_AV_CORE::instance ()->orb (),
+  this->endpoint_strategy_.init (TAO_AV_CORE::instance ()->orb (),
                                 TAO_AV_CORE::instance ()->poa ());
 
   // Parse the command line arguments
@@ -259,7 +259,7 @@ Client::init (int argc,
 
   AVStreams::flowSpec flow_spec (1);
   flow_spec.length (1);
-  flow_spec [0] = CORBA::string_dup (entry.entry_to_string ());
+  flow_spec[0] = CORBA::string_dup (entry.entry_to_string ());
 
   AVStreams::MMDevice_var client_mmdevice =
     this->client_mmdevice_._this ();
@@ -385,7 +385,7 @@ Client::pace_data ()
       // Shut the orb down.
       TAO_AV_CORE::instance ()->orb ()->shutdown (0);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client::pace_data Failed");
       return -1;
@@ -431,8 +431,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
-
+  catch (CORBA::Exception const &ex)
     {
     ex._tao_print_exception ("Client Failed\n");
     return -1;
@@ -444,5 +443,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 }
 
 #if defined (ACE_HAS_EXPLICIT_STATIC_TEMPLATE_MEMBER_INSTANTIATION)
-template ACE_Unmanaged_Singleton<Client, ACE_Null_Mutex> *ACE_Unmanaged_Singleton<Client, ACE_Null_Mutex>::singleton_;
+template ACE_Unmanaged_Singleton<Client, ACE_Null_Mutex> *
+ACE_Unmanaged_Singleton<Client, ACE_Null_Mutex>::singleton_;
 #endif /* ACE_HAS_EXPLICIT_STATIC_TEMPLATE_MEMBER_INSTANTIATION */

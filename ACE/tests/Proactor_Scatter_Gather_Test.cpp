@@ -108,7 +108,7 @@ static int allocate_chunks_chain (ACE_Message_Block *&head_mb,
 static void
 free_chunks_chain (ACE_Message_Block *&mb)
 {
-  for (ACE_Message_Block const* msg = mb;
+  for (ACE_Message_Block const * msg = mb;
        msg != 0;
        msg = msg->cont ())
     {
@@ -775,7 +775,7 @@ Writer::initiate_write_file ()
     {
       pre_odd = new_odd_chain_head;
       if (new_odd_chain_head)
-        new_odd_chain_head  = new_odd_chain_head->cont ();
+        new_odd_chain_head = new_odd_chain_head->cont ();
       pre_even = new_even_chain_head;
       if (new_even_chain_head)
         new_even_chain_head = new_even_chain_head->cont ();

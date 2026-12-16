@@ -131,7 +131,7 @@ public:
   ACE_Capabilities ();
 
   /// The Destructor
-  ~ACE_Capabilities();
+  ~ACE_Capabilities ();
 
 public:
   /// Get a string entry.

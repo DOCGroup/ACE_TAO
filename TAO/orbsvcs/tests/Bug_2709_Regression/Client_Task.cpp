@@ -8,21 +8,24 @@ ACE_TString file_prefix(ACE_TEXT("file://"));
 
 /// Constructor
 Client_Task::Client_Task (CORBA::ORB_ptr corb,
-  ACE_Thread_Manager *thr_mgr,
-  ACE_TString const& collocated_ior_file,
-  ACE_TString const& server_ior_file)
+                          ACE_Thread_Manager *thr_mgr,
+                          ACE_TString const &collocated_ior_file,
+                          ACE_TString const &server_ior_file)
   : ACE_Task_Base (thr_mgr)
   , corb_ (CORBA::ORB::_duplicate (corb))
-  , collocated_ior_file_(collocated_ior_file)
-  , server_ior_file_(server_ior_file)
+  , collocated_ior_file_ (collocated_ior_file)
+  , server_ior_file_ (server_ior_file)
 {
 }
 
 CORBA::Object_ptr
-Client_Task::make_iogr (char const* domain_id, CORBA::ULongLong group_id, CORBA::ULong group_version)
+Client_Task::make_iogr (char const *domain_id,
+                        CORBA::ULongLong group_id,
+                        CORBA::ULong group_version)
 {
-  CORBA::Object_var remote_server(
-    corb_->string_to_object (ACE_TString(file_prefix + this->server_ior_file_).c_str()));
+  CORBA::Object_var remote_server (
+    corb_->string_to_object (
+      ACE_TString (file_prefix + this->server_ior_file_).c_str ()));
 
   if (CORBA::is_nil (remote_server.in ()))
     {
@@ -30,8 +33,9 @@ Client_Task::make_iogr (char const* domain_id, CORBA::ULongLong group_id, CORBA:
       throw CORBA::INTERNAL ();
     }
 
-  CORBA::Object_var collocated_server(
-    corb_->string_to_object (ACE_TString(file_prefix + this->collocated_ior_file_).c_str()));
+  CORBA::Object_var collocated_server (
+    corb_->string_to_object (
+      ACE_TString (file_prefix + this->collocated_ior_file_).c_str ()));
 
   if (CORBA::is_nil (collocated_server.in ()))
     {
@@ -114,44 +118,46 @@ int Client_Task::svc ()
             "Object reference <%s> is nil\n", iorgr_string.in()), 1);
         }
 
-      CORBA::Object_var remote_server(
-        corb_->string_to_object (ACE_TString(file_prefix + this->server_ior_file_).c_str()));
+      CORBA::Object_var remote_server (
+        corb_->string_to_object (
+          ACE_TString (file_prefix + this->server_ior_file_).c_str ()));
 
       Test_var remote_server_as_test =
         Test::_narrow (remote_server.in ());
 
-      CORBA::Object_var collocated_server(
-        corb_->string_to_object (ACE_TString(file_prefix + this->collocated_ior_file_).c_str()));
+      CORBA::Object_var collocated_server (
+        corb_->string_to_object (
+          ACE_TString (file_prefix + this->collocated_ior_file_).c_str ()));
 
       Test_var collocated_server_as_test =
         Test::_narrow (collocated_server.in ());
 
-      if (!collocated_server->_is_collocated())
+      if (!collocated_server->_is_collocated ())
         {
           ACE_DEBUG ((LM_ERROR, "Test has no sense, because collocation is disabled.\n"));
         }
       else
         {
           try
-          {
+            {
               // Following call will fail if the problem is not fixed.
 
               // Because we are using TRANSIENT objects with the SYSTEM_ID policy
               // the object keys won't match so the POA won't be able to dispatch locally.
               // This wouldn't work with 'direct' collocation strategy but the default is 'through poa'.
-            server->myMethod ();
-          }
-          catch (CORBA::Exception const& ex)
-          {
-            ex._tao_print_exception ("Exception caught in client task:");
-          }
+              server->myMethod ();
+            }
+          catch (CORBA::Exception const &ex)
+            {
+              ex._tao_print_exception ("Exception caught in client task:");
+            }
         }
 
-      remote_server_as_test->shutdown();
+      remote_server_as_test->shutdown ();
 
-      collocated_server_as_test->shutdown();
+      collocated_server_as_test->shutdown ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught in client task:");
       return 1;

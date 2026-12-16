@@ -96,7 +96,7 @@ ACE_Threading_Helper<ACE_Null_Mutex>::get ()
   */
 using ACE_SERVICE_CONFIG_SINGLETON = ACE_Unmanaged_Singleton<ACE_Service_Config, ACE_SYNCH_RECURSIVE_MUTEX>;
 
-ACE_Service_Config_Guard::ACE_Service_Config_Guard (ACE_Service_Gestalt * psg)
+ACE_Service_Config_Guard::ACE_Service_Config_Guard (ACE_Service_Gestalt *psg)
   : saved_ (ACE_Service_Config::current ())
 {
   if (ACE::debug ())
@@ -114,7 +114,7 @@ ACE_Service_Config_Guard::ACE_Service_Config_Guard (ACE_Service_Gestalt * psg)
 
 ACE_Service_Config_Guard::~ACE_Service_Config_Guard ()
 {
-  ACE_Service_Gestalt* s = this->saved_.get ();
+  ACE_Service_Gestalt *s = this->saved_.get ();
   ACE_ASSERT (s != nullptr);
 
   ACE_Service_Config::current (s);
@@ -199,9 +199,9 @@ ACE_Service_Config::parse_args_i (int argc, ACE_TCHAR *argv[])
                                ACE_TEXT ("cannot obtain signal handler\n")),
                               -1);
 #endif /* ACE_LACKS_UNIX_SIGNALS */
-          break;
-        }
-      default:; // unknown arguments are benign
+            break;
+          }
+        default:; // unknown arguments are benign
 
       }
 

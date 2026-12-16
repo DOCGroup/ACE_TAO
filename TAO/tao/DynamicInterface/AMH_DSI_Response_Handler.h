@@ -74,7 +74,7 @@ class TAO_DynamicInterface_Export TAO_AMH_DSI_Exception_Holder_var
 public:
   TAO_AMH_DSI_Exception_Holder_var ();
   TAO_AMH_DSI_Exception_Holder_var (TAO_AMH_DSI_Exception_Holder*);
-  TAO_AMH_DSI_Exception_Holder_var (TAO_AMH_DSI_Exception_Holder const*);
+  TAO_AMH_DSI_Exception_Holder_var (TAO_AMH_DSI_Exception_Holder const *);
   TAO_AMH_DSI_Exception_Holder_var (TAO_AMH_DSI_Exception_Holder_var const &);
   ~TAO_AMH_DSI_Exception_Holder_var ();
 
@@ -83,7 +83,7 @@ public:
       TAO_AMH_DSI_Exception_Holder_var const &);
   TAO_AMH_DSI_Exception_Holder* operator-> () const;
 
-  operator TAO_AMH_DSI_Exception_Holder const* () const;
+  operator TAO_AMH_DSI_Exception_Holder const * () const;
   operator TAO_AMH_DSI_Exception_Holder*& ();
 
   TAO_AMH_DSI_Exception_Holder* in () const;
@@ -147,7 +147,7 @@ public:
   static CORBA::Boolean _tao_unmarshal ( TAO_InputCDR &,
                                          TAO_AMH_DSI_Exception_Holder *& );
   char const* _tao_obv_repository_id () const override;
-  static char const* _tao_obv_static_repository_id ();
+  static char const *_tao_obv_static_repository_id ();
 
   static void _tao_any_destructor (void *);
 

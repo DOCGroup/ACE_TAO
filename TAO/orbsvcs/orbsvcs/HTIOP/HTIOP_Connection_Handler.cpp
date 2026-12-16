@@ -126,7 +126,8 @@ TAO::HTIOP::Connection_Handler::open (void*)
       ORBSVCS_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("TAO (%P|%t) TAO_HTIOP connection to peer ")
                   ACE_TEXT ("<%s> on %H\n"),
-                  client, this->peer ().get_handle ()));
+                  client,
+                  this->peer ().get_handle ()));
     }
 
   // Set the id in the transport now that we're active.

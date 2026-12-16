@@ -25,7 +25,7 @@ const ACE_TCHAR *parms = ACE_TEXT ("{-1,1,-1,0,60,0}");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:s:p:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:s:p:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -95,7 +95,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+        orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -134,7 +134,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Create the thread pool servant dispatching strategy object, and
   // hold it in a (local) smart pointer variable.
   TAO_Intrusive_Ref_Count_Handle<TAO_DTP_POA_Strategy> csd_strategy =
-    new TAO_DTP_POA_Strategy(&dtp_config, false);
+    new TAO_DTP_POA_Strategy (&dtp_config, false);
 
   // Tell the strategy to apply itself to the child poa.
     if (csd_strategy->apply_to(root_poa.in()) == false)
@@ -191,7 +191,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

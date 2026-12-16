@@ -19,7 +19,7 @@ class ConsumerAdminControl : public TAO_NS_Control
 {
 public:
   ConsumerAdminControl (TAO_MonitorEventChannel* ec,
-                        ACE_CString const& name,
+                        ACE_CString const &name,
                         CosNotifyChannelAdmin::AdminID id)
     : TAO_NS_Control (name.c_str ()),
       ec_ (ec),
@@ -27,7 +27,7 @@ public:
   {
   }
 
-  bool execute (char const* command) override
+  bool execute (char const *command) override
   {
     if (std::strcmp (command, TAO_NS_CONTROL_REMOVE_CONSUMERADMIN) == 0)
       {
@@ -72,7 +72,7 @@ TAO_MonitorConsumerAdmin::~TAO_MonitorConsumerAdmin ()
 void
 TAO_MonitorConsumerAdmin::register_stats_controls (
   TAO_MonitorEventChannel* mec,
-  ACE_CString const& base)
+  ACE_CString const &base)
 {
   // Set up the statistic name, create it and register it
   this->stat_name_ = base + "/";
@@ -127,7 +127,7 @@ CosNotifyChannelAdmin::ProxySupplier_ptr
 TAO_MonitorConsumerAdmin::obtain_named_notification_push_supplier (
   CosNotifyChannelAdmin::ClientType ctype,
   CosNotifyChannelAdmin::ProxyID_out proxy_id,
-  char const * name)
+  char const *name)
 {
   // First, make sure we can get down to the real ec type.
   TAO_MonitorEventChannel* ec =
@@ -214,7 +214,7 @@ TAO_MonitorConsumerAdmin::get_ec () const
 }
 
 ACE_CString const &
-TAO_MonitorConsumerAdmin::stat_name ()const
+TAO_MonitorConsumerAdmin::stat_name () const
 {
   return stat_name_;
 }

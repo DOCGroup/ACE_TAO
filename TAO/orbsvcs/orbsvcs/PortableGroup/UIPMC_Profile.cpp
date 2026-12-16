@@ -146,7 +146,7 @@ TAO_UIPMC_Profile::decode_profile (TAO_InputCDR& cdr)
   CORBA::UShort port = 0u;
   ACE_CString address;
   if (!cdr.read_string (address) ||
-      !cdr.read_ushort (port)      )
+      !cdr.read_ushort (port))
     {
       if (TAO_debug_level)
         ORBSVCS_DEBUG ((LM_ERROR,
@@ -371,9 +371,9 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
 #if defined (ACE_HAS_IPV6)
   // Check if this is a (possibly) IPv6 supporting profile containing a
   // decimal IPv6 address representation.
-  if ( (this->version ().major > TAO_MIN_IPV6_IIOP_MAJOR     ||
+  if ((this->version ().major > TAO_MIN_IPV6_IIOP_MAJOR ||
        (this->version ().major == TAO_MIN_IPV6_IIOP_MAJOR &&
-        this->version ().minor >= TAO_MIN_IPV6_IIOP_MINOR   )  ) &&
+        this->version ().minor >= TAO_MIN_IPV6_IIOP_MINOR)) &&
       string[0] == '[')
     {
       // In this case we have to find the end of the numeric address and
@@ -789,7 +789,7 @@ TAO_UIPMC_Profile::extract_group_component (
   CORBA::Octet const *buf =
     profile.profile_data.get_buffer ();
 
-  TAO_InputCDR cdr (reinterpret_cast<char const*> (buf),
+  TAO_InputCDR cdr (reinterpret_cast<char const *> (buf),
                     profile.profile_data.length ());
 //#endif /* TAO_NO_COPY_OCTET_SEQUENCES == 1 */
 
@@ -807,7 +807,7 @@ TAO_UIPMC_Profile::extract_group_component (
   // Read the version. We just read it here. We don't*do any*
   // processing.
   if (!cdr.read_octet (major) ||
-      !cdr.read_octet (minor)   )
+      !cdr.read_octet (minor))
     {
       if (TAO_debug_level)
         ORBSVCS_DEBUG ((LM_DEBUG,
@@ -821,7 +821,7 @@ TAO_UIPMC_Profile::extract_group_component (
   CORBA::UShort port;
 
   if (!cdr.read_string (address) ||
-      !cdr.read_ushort (port)      )
+      !cdr.read_ushort (port))
     {
       if (TAO_debug_level)
         ORBSVCS_DEBUG ((LM_ERROR,
@@ -845,7 +845,7 @@ TAO_UIPMC_Profile::extract_group_component (
   // Found it.
   buf = tagged_component.component_data.get_buffer ();
 
-  TAO_InputCDR in_cdr (reinterpret_cast<char const*> (buf),
+  TAO_InputCDR in_cdr (reinterpret_cast<char const *> (buf),
                        tagged_component.component_data.length ());
 
   // Extract the Byte Order.

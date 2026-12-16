@@ -12,7 +12,7 @@
 class TAO_TTest_Export TT_Info
 {
 public:
-  static void dump_properties (CosTrading::PropertySeq const& prop_seq,
+  static void dump_properties (CosTrading::PropertySeq const & prop_seq,
                                CORBA::Boolean print_dynamic = 1);
   // Dump the contents of this property sequence.
 
@@ -90,7 +90,7 @@ public:
   ///@}
 
 #define NUM_TYPES 5
-  static char const* INTERFACE_NAMES[];
+  static char const *INTERFACE_NAMES[];
 
   ///@name Remote I/O property descriptions
   ///@{
@@ -105,8 +105,8 @@ public:
     MISCELLANEOUS
   };
 
-  static char const* REMOTE_IO_NAME;
-  static char const* REMOTE_IO_PROPERTY_NAMES[];
+  static char const *REMOTE_IO_NAME;
+  static char const *REMOTE_IO_PROPERTY_NAMES[];
   ///@}
 
   ///@name Plotter property descriptions
@@ -122,8 +122,8 @@ public:
     PLOTTER_FILE_SIZES_PENDING
   };
 
-  static char const* PLOTTER_NAME;
-  static char const* PLOTTER_PROPERTY_NAMES[];
+  static char const *PLOTTER_NAME;
+  static char const *PLOTTER_PROPERTY_NAMES[];
   ///@}
 
   ///@name Printer property descriptions
@@ -140,8 +140,8 @@ public:
     PRINTER_FILE_SIZES_PENDING
   };
 
-  static char const* PRINTER_NAME;
-  static char const* PRINTER_PROPERTY_NAMES[];
+  static char const *PRINTER_NAME;
+  static char const *PRINTER_PROPERTY_NAMES[];
   ///@}
 
   ///@name File system property descriptions
@@ -154,8 +154,8 @@ public:
     PERMISSION_LEVEL
   };
 
-  static char const* FILESYSTEM_NAME;
-  static char const* FILESYSTEM_PROPERTY_NAMES[];
+  static char const *FILESYSTEM_NAME;
+  static char const *FILESYSTEM_PROPERTY_NAMES[];
   ///@}
 
   ///@name PostScript printer property descriptions
@@ -166,24 +166,24 @@ public:
     VERSION
   };
 
-  static char const* PS_PRINTER_NAME;
-  static char const* PS_PRINTER_PROPERTY_NAMES[];
+  static char const *PS_PRINTER_NAME;
+  static char const *PS_PRINTER_PROPERTY_NAMES[];
   ///@}
 
   ///@name Offer information
   ///@{
 
 #define NUM_OFFERS 15
-  static char const* LOCATIONS[];
-  static char const* USERS[];
-  static char const* MODEL_NUMBERS[];
+  static char const *LOCATIONS[];
+  static char const *USERS[];
+  static char const *MODEL_NUMBERS[];
   ///@}
 
   ///@name Query information
   ///@{
 
   static const int NUM_QUERIES;
-  static char const* QUERIES[][4];
+  static char const *QUERIES[][4];
   ///@}
 };
 

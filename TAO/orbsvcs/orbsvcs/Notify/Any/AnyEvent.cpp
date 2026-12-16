@@ -23,14 +23,14 @@ TAO_Notify_AnyEvent_No_Copy::~TAO_Notify_AnyEvent_No_Copy ()
 {
 }
 
-TAO_Notify_EventType const&
+TAO_Notify_EventType const &
 TAO_Notify_AnyEvent_No_Copy::type () const
 {
   return this->event_type_;
 }
 
 void
-TAO_Notify_AnyEvent_No_Copy::convert (CosNotification::StructuredEvent& notification) const
+TAO_Notify_AnyEvent_No_Copy::convert (CosNotification::StructuredEvent &notification) const
 {
   TAO_Notify_Event::translate (*this->event_, notification);
 }
@@ -42,11 +42,11 @@ TAO_Notify_AnyEvent_No_Copy::do_match (CosNotifyFilter::Filter_ptr filter) const
     ORBSVCS_DEBUG ((LM_DEBUG, "Notify (%P|%t) - "
                 "TAO_Notify_AnyEvent::do_match ()\n"));
 
-  return filter->match(*this->event_);
+  return filter->match (*this->event_);
 }
 
 void
-TAO_Notify_AnyEvent_No_Copy::push (TAO_Notify_Consumer* consumer) const
+TAO_Notify_AnyEvent_No_Copy::push (TAO_Notify_Consumer *consumer) const
 {
   if (DEBUG_LEVEL > 0)
     ORBSVCS_DEBUG ((LM_DEBUG, "Notify (%P|%t) - "

@@ -27,7 +27,7 @@ class MultiTypes_PushConsumer : public TAO_Notify_Tests_PushConsumer
 public:
   MultiTypes_PushConsumer (MultiTypes* client);
 
-  void push (CORBA::Any const & data) override;
+  void push (CORBA::Any const &data) override;
 
 protected:
   MultiTypes* client_;
@@ -39,7 +39,7 @@ public:
   MultiTypes_StructuredPushConsumer (MultiTypes* client);
 
   // = StructuredPushSupplier methods
-  void push_structured_event (CosNotification::StructuredEvent const & notification) override;
+  void push_structured_event (CosNotification::StructuredEvent const &notification) override;
 
 protected:
   MultiTypes* client_;
@@ -52,7 +52,7 @@ public:
 
   // = SequencePushConsumer methods
   void push_structured_events (
-        CosNotification::EventBatch const & notifications) override;
+        CosNotification::EventBatch const &notifications) override;
 
 protected:
   MultiTypes* client_;

@@ -15,7 +15,7 @@ class Client;
 class FTP_Client_Callback;
 
 class FTP_Client_Producer
-  :public virtual TAO_FlowProducer
+  : public virtual TAO_FlowProducer
 {
 public:
   FTP_Client_Producer ();
@@ -28,7 +28,7 @@ protected:
 };
 
 class FTP_Client_Callback
-  :public TAO_AV_Callback
+  : public TAO_AV_Callback
 {
 public:
   FTP_Client_Callback ();

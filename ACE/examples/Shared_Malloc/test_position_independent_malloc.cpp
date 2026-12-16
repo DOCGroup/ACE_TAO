@@ -87,7 +87,7 @@ initialize (TEST_MALLOC *allocator)
   lt->array_[4] = 1004;
   lt->bpl_ = lt->array_;
 
-  data1->long_test_= lt;
+  data1->long_test_ = lt;
 
   ACE_ASSERT (*lt->bpl_ == 1000);
   ACE_ASSERT (lt->bpl_[3] == 1003);
@@ -104,7 +104,7 @@ initialize (TEST_MALLOC *allocator)
   lt->array_[4] = 2004;
   lt->bpl_ = lt->array_;
 
-  data2->long_test_= lt;
+  data2->long_test_ = lt;
 
   ACE_ASSERT (*lt->bpl_ == 2000);
   ACE_ASSERT (lt->bpl_[4] == 2004);
@@ -125,7 +125,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
         {
         case 'a':
           // Override the default base address.
-          base_addr = reinterpret_cast<void *> (static_cast<intptr_t> (ACE_OS::atoi (get_opt.opt_arg ())));
+          base_addr = reinterpret_cast<void *> (
+            static_cast<intptr_t> (ACE_OS::atoi (get_opt.opt_arg ())));
           break;
         case 'T':
 #if defined (ACE_HAS_TRACE)

@@ -30,7 +30,7 @@ public:
 int
 Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:l:h:d:f:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:l:h:d:f:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -66,17 +66,17 @@ create_proxyFilter (CosNotifyChannelAdmin::EventChannel_ptr ec)
   CosNotifyFilter::Filter_var filter =
     ffact->create_filter ("EXTENDED_TCL");
 
-  if(!CORBA::is_nil(filter.in()))
+  if (!CORBA::is_nil (filter.in ()))
     {
-    CosNotifyFilter::ConstraintExpSeq constraint_list (1);
-    constraint_list.length(1);
+      CosNotifyFilter::ConstraintExpSeq constraint_list (1);
+      constraint_list.length (1);
 
-    constraint_list[0].event_types.length (0);
+      constraint_list[0].event_types.length (0);
 
-    constraint_list[0].constraint_expr =
-      CORBA::string_dup ("$.domain_name == 'domain1'");
+      constraint_list[0].constraint_expr =
+        CORBA::string_dup ("$.domain_name == 'domain1'");
 
-    CosNotifyFilter::ConstraintInfoSeq_var cons_info = filter->add_constraints (constraint_list);
+      CosNotifyFilter::ConstraintInfoSeq_var cons_info = filter->add_constraints (constraint_list);
     }
   return filter._retn();
 }
@@ -127,10 +127,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
 
           CosNotifyChannelAdmin::ConsumerAdmin_var admin =
-            ec->default_consumer_admin();
+            ec->default_consumer_admin ();
 
           CosNotifyFilter::Filter_var filter =
-            create_proxyFilter (ec.in());
+            create_proxyFilter (ec.in ());
 
           if (!CORBA::is_nil (admin.in ()))
             {
@@ -139,9 +139,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               // Tell the supplier to go
               sig->go ();
 
-              ACE_Time_Value tv(10, 0);
-              client.ORB_run(tv);
-              ACE_DEBUG((LM_DEBUG, "Consumer done.\n"));
+              ACE_Time_Value tv (10, 0);
+              client.ORB_run (tv);
+              ACE_DEBUG ((LM_DEBUG, "Consumer done.\n"));
 
               sig->done ();
 
@@ -153,7 +153,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               else
                 status = consumer_1->messages_received() == 1 ? 0 : 1;
 
-              ACE_DEBUG((LM_DEBUG, "Test status is %s.\n", status == 1 ? "fail" : "pass"));
+              ACE_DEBUG ((LM_DEBUG,
+                          "Test status is %s.\n",
+                          status == 1 ? "fail" : "pass"));
             }
         }
     }

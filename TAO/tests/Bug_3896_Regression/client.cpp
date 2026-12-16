@@ -11,7 +11,7 @@ bool shutdown_server = false;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:x"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:x"));
   int c {};
 
   while ((c = get_opts ()) != -1)
@@ -53,7 +53,7 @@ private:
 };
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -113,12 +113,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             {
               the_string = hello->get_string ();
             }
-          catch (CORBA::TIMEOUT const&)
+            catch (CORBA::TIMEOUT const &)
             {
               ACE_DEBUG ((LM_DEBUG,
                           "(%P|%t) Error: got timeout\n"));
             }
-          catch (CORBA::COMM_FAILURE const&)
+            catch (CORBA::COMM_FAILURE const &)
             {
               ACE_DEBUG ((LM_DEBUG,
                           "(%P|%t) Ok: got comm exception\n"));

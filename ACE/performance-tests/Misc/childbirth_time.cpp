@@ -327,7 +327,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
   Profiler profiler = 0;
   char const *profile_name = 0;
 
-  while ((c=get_opt ()) != -1)
+  while ((c = get_opt ()) != -1)
     {
       switch (c)
         {

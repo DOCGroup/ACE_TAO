@@ -84,7 +84,7 @@ public:
 
   /// Receive the timeout from the adapter
   void handle_timeout (ACE_Time_Value const &tv,
-                       void const* arg);
+                       void const *arg);
 
   /// @name The CEC_Pulling_Strategy methods
   /// @{

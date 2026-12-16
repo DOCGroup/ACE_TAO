@@ -55,12 +55,12 @@ Time_Date_Client_i::run (char const *name,
       if (client_.do_shutdown () == 1)
         client_->shutdown ();
     }
-  catch (CORBA::UserException const& range_ex)
+  catch (CORBA::UserException const &range_ex)
     {
       range_ex._tao_print_exception ("\tFrom get and set time_date");
       return -1;
     }
-  catch (CORBA::SystemException const& memex)
+  catch (CORBA::SystemException const &memex)
     {
       memex._tao_print_exception ("Cannot make time_date");
       return -1;

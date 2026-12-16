@@ -31,7 +31,7 @@ CORBA::Object_var object_secondary = 0;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("a:k:b:l:g:h:t:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("a:k:b:l:g:h:t:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -102,7 +102,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Client_i client_imp (manager.orb ());
       return client_imp.init ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught");
       return -1;
@@ -150,22 +150,22 @@ Manager::make_merged_iors ()
   TAO_IOP::TAO_IOR_Manipulation_var iorm =
     TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in());
 
-  if (CORBA::is_nil (iorm.in()))
+  if (CORBA::is_nil (iorm.in ()))
     return -1;
 
   CORBA::Object_var first = orb_->string_to_object (first_ior);
 
-  if (CORBA::is_nil (first.in()))
+  if (CORBA::is_nil (first.in ()))
     return -1;
 
   // Create the list
   TAO_IOP::TAO_IOR_Manipulation::IORList iors (1);
-  iors.length(1);
-  iors [0] = first;
+  iors.length (1);
+  iors[0] = first;
 
   merged_set_10_ = iorm->merge_iors (iors);
 
-  if (CORBA::is_nil (merged_set_10_.in()))
+  if (CORBA::is_nil (merged_set_10_.in ()))
     {
       return -1;
     }
@@ -179,25 +179,25 @@ Manager::make_merged_iors ()
     }
 
   first = orb_->string_to_object (first_ior);
-  if (CORBA::is_nil (first.in()))
+  if (CORBA::is_nil (first.in ()))
     {
       return -1;
     }
 
   CORBA::Object_var second = orb_->string_to_object (second_ior);
 
-  if (CORBA::is_nil (second.in()))
+  if (CORBA::is_nil (second.in ()))
     {
       return -1;
     }
 
-  iors.length(2);
-  iors [0] = first;
-  iors [1] = second;
+  iors.length (2);
+  iors[0] = first;
+  iors[1] = second;
 
   merged_set_11_ = iorm->merge_iors (iors);
 
-  if (CORBA::is_nil (merged_set_11_.in()))
+  if (CORBA::is_nil (merged_set_11_.in ()))
     {
       return -1;
     }
@@ -311,11 +311,12 @@ Manager::orb ()
 }
 
 Client_i::Client_i (CORBA::ORB_ptr orb)
-  :orb_ (CORBA::ORB::_duplicate (orb))
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
-int run_remote_test (Simple_Server_ptr server, ACE_TCHAR const* execute_key)
+int
+run_remote_test (Simple_Server_ptr server, ACE_TCHAR const *execute_key)
 {
   char expected[1024], received[1024];
   if (execute_key)
@@ -343,11 +344,11 @@ int run_remote_test (Simple_Server_ptr server, ACE_TCHAR const* execute_key)
           ACE_OS::strcpy (received, s.in());
         }
     }
-  catch (CORBA::TRANSIENT const&)
+  catch (CORBA::TRANSIENT const &)
     {
       ACE_OS::strcpy (received, "CORBA::TRANSIENT");
     }
-  catch (CORBA::COMM_FAILURE const&)
+  catch (CORBA::COMM_FAILURE const &)
     {
       ACE_OS::strcpy (received, "CORBA::COMM_FAILURE");
     }
@@ -369,8 +370,8 @@ int run_remote_test (Simple_Server_ptr server, ACE_TCHAR const* execute_key)
 }
 
 int run_abort_test (Simple_Server_ptr server,
-                    ACE_TCHAR const* request_key,
-                    ACE_TCHAR const* execute_key)
+                    ACE_TCHAR const *request_key,
+                    ACE_TCHAR const *execute_key)
 {
   char expected[1024], received[1024];
   if (execute_key)
@@ -397,11 +398,11 @@ int run_abort_test (Simple_Server_ptr server,
           ACE_OS::strcpy (received, s.in());
         }
     }
-  catch (CORBA::TRANSIENT const&)
+  catch (CORBA::TRANSIENT const &)
     {
       ACE_OS::strcpy (received, "CORBA::TRANSIENT");
     }
-  catch (CORBA::COMM_FAILURE const&)
+  catch (CORBA::COMM_FAILURE const &)
     {
       ACE_OS::strcpy (received, "CORBA::COMM_FAILURE");
     }

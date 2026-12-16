@@ -30,7 +30,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-class foo_i: public POA_foo
+class foo_i : public POA_foo
 {
 public:
   explicit foo_i (CORBA::ORB_ptr orb)
@@ -68,9 +68,9 @@ foo_i::destroy ()
       // This should case an BAD_INV_ORDER exception
       this->orb_->destroy ();
     }
-  catch (CORBA::BAD_INV_ORDER const& ex)
+    catch (CORBA::BAD_INV_ORDER const &ex)
     {
-      if ((ex.minor() & 0xFFFU) == 3)
+      if ((ex.minor () & 0xFFFU) == 3)
         {
           expected_exception_raised = true;
         }
@@ -83,7 +83,7 @@ foo_i::destroy ()
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -139,7 +139,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       root_poa->destroy (true, true);
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("CORBA::Exception");
     }

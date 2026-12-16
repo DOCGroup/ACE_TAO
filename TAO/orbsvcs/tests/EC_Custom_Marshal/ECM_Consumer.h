@@ -32,7 +32,7 @@ public:
   void disconnect ();
 
   /// Forward received event batches to the driver.
-  void push (RtecEventComm::EventSet const &events) override;
+  void push (RtecEventComm::EventSet const& events) override;
   void disconnect_push_consumer () override;
 
 private:

@@ -16,14 +16,14 @@ ACE_Dynamic_Service<TYPE>::instance (ACE_ANTI_TCHAR const *name,
 }
 
 template <class TYPE> ACE_INLINE TYPE *
-ACE_Dynamic_Service<TYPE>::instance (ACE_Service_Gestalt const* repo,
+ACE_Dynamic_Service<TYPE>::instance (ACE_Service_Gestalt const *repo,
                                      ACE_ANTI_TCHAR const *name)
 {
   return instance (repo, ACE_TEXT_CHAR_TO_TCHAR (name),false);
 }
 
 template <class TYPE> ACE_INLINE TYPE *
-ACE_Dynamic_Service<TYPE>::instance (ACE_Service_Gestalt const* repo,
+ACE_Dynamic_Service<TYPE>::instance (ACE_Service_Gestalt const *repo,
                                      ACE_ANTI_TCHAR const *name,
                                      bool no_global)
 {

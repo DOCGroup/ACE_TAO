@@ -11,8 +11,8 @@
 
 ACE_TCHAR const *good_ior_file = ACE_TEXT ("good.ior");
 ACE_TCHAR const *bad_ior_file = ACE_TEXT ("bad.ior");
-ACE_TCHAR const *root_ior_file = ACE_TEXT("root.ior");
-ACE_TCHAR const *svc_conf_file = ACE_TEXT("multi_prot.conf");
+ACE_TCHAR const *root_ior_file = ACE_TEXT ("root.ior");
+ACE_TCHAR const *svc_conf_file = ACE_TEXT ("multi_prot.conf");
 
 int load_advanced_resources =
 ACE_Service_Config::process_directive (ace_svc_desc_TAO_Advanced_Resource_Factory);
@@ -112,7 +112,7 @@ make_ior (CORBA::ORB_ptr orb,
       CORBA::String_var ior =
         orb->object_to_string (o.in ());
 
-      FILE *output_file= ACE_OS::fopen (ior_file, "w");
+      FILE *output_file = ACE_OS::fopen (ior_file, "w");
       if (output_file == 0)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot open output file %s for writing IOR: %C",
@@ -136,8 +136,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (parse_args (argc, argv) != 0)
     return 1;
 
-  ACE_TCHAR const *e1_format= ACE_TEXT ("iiop://%s:%d");
-  ACE_TCHAR const *e2_format= ACE_TEXT ("iiop://%s:%d/hostname_in_ior=unreachable");
+  ACE_TCHAR const *e1_format = ACE_TEXT ("iiop://%s:%d");
+  ACE_TCHAR const *e2_format = ACE_TEXT ("iiop://%s:%d/hostname_in_ior=unreachable");
   ACE_TCHAR hostname[256];
   int num_extra = 4;
 

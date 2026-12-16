@@ -22,7 +22,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_AV_Export TAO_Tokenizer
 {
 public:
-  TAO_Tokenizer (char const *string,char delimiter);
+  TAO_Tokenizer (char const *string, char delimiter);
 
   ~TAO_Tokenizer ();
   TAO_Tokenizer (TAO_Tokenizer const &) = delete;
@@ -31,7 +31,7 @@ public:
   TAO_Tokenizer &operator= (TAO_Tokenizer &&) = delete;
 
   /// parses the string and tokenizes it.
-  int parse (char const *string,char delimiter);
+  int parse (char const *string, char delimiter);
 
   /// Returns the next token.
   char *token ();
@@ -42,7 +42,7 @@ public:
   char const *operator [] (size_t index) const;
 
 protected:
-  ACE_Array<char*> token_array_;
+  ACE_Array<char *> token_array_;
   size_t count_;
   size_t num_tokens_;
   char string_ [BUFSIZ];
@@ -108,7 +108,7 @@ public:
   virtual Role role () = 0;
   void role (Role role);
   /// accessor to string version of direction .
-  char const * direction_str () const;
+  char const *direction_str () const;
 
   /// accessor to the flow protocol string.
   char const *flow_protocol_str () const;
@@ -131,7 +131,7 @@ public:
   TAO_AV_Core::Protocol carrier_protocol ();
 
   /// accessor to string version of carrier protocol.
-  char const * carrier_protocol_str () const;
+  char const *carrier_protocol_str () const;
 
   /// accessor to format to be used for this flow.
   char const *format () const;

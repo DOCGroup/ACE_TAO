@@ -41,9 +41,9 @@ ACE_TCHAR scpc_loadNotifyService[max_length] = ACE_DYNAMIC_VERSIONED_SERVICE_DIR
 ACE_TCHAR const * const scpc_unloadNotifyService = ACE_REMOVE_SERVICE_DIRECTIVE("testNotifyService");
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR* argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("h:p:o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("h:p:o:"));
   int c;
 
   ACE_TCHAR *hostname = 0;
@@ -98,11 +98,10 @@ return 0;
 
 void loadunloadcycle()
 {
-  ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%P|%t) loadunloadcycle - loading\n")));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) loadunloadcycle - loading\n")));
 
   int result = ACE_Service_Config::process_directive(scpc_loadOrb);
-  ACE_DEBUG(( LM_DEBUG,
+  ACE_DEBUG (( LM_DEBUG,
               ACE_TEXT ("(%P|%t) loadunloadcycle - loading ORB done. Result: <%d>\n"),
               result));
 
@@ -135,8 +134,7 @@ void loadunloadcycle()
 
   if (p_notifyService == 0)
     {
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) Could not resolve testNotifyService\n")));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Could not resolve testNotifyService\n")));
     }
   else
     {
@@ -156,15 +154,15 @@ void loadunloadcycle()
   ACE_DEBUG((LM_DEBUG,
              ACE_TEXT ("(%P|%t) loadunloadcycle - unloading ORB ...\n")));
   result = ACE_Service_Config::process_directive(scpc_unloadOrb);
-  ACE_DEBUG((LM_DEBUG,
+  ACE_DEBUG ((LM_DEBUG,
              ACE_TEXT ("(%P|%t) loadunloadcycle - unloading ORB done. Result: <%d>\n"),
              result));
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  ACE_DEBUG((LM_DEBUG,
-             ACE_TEXT ("(%P|%t) main - entered\n")));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) main - entered\n")));
 
   if (parse_args (argc, argv) != 0)
     return 1;
@@ -181,8 +179,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   cnt));
     }
 
-  ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%P|%t) main - leaving\n")));
-
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) main - leaving\n")));
   return 0;
 }

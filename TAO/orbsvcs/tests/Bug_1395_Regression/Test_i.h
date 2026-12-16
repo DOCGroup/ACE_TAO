@@ -11,17 +11,17 @@ public:
    /// Constructor
    Test_i (CORBA::ORB_ptr orb);
 
-   Test_i (Test_i const &) = delete;
-   Test_i (Test_i &&) = delete;
-   Test_i &operator= (Test_i const &) = delete;
-   Test_i &operator= (Test_i &&) = delete;
+  Test_i (Test_i const &) = delete;
+  Test_i (Test_i &&) = delete;
+  Test_i &operator= (Test_i const &) = delete;
+  Test_i &operator= (Test_i &&) = delete;
 
    ~Test_i () override;
 
    /// Try and create a persistant POA
    int try_and_create_POA () override;
 
-   void shutdown () override;
+  void shutdown () override;
 
 protected:
    CORBA::ORB_var orb_;

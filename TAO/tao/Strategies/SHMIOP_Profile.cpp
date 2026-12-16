@@ -39,7 +39,7 @@ TAO_SHMIOP_Profile::TAO_SHMIOP_Profile (ACE_MEM_Addr const &addr,
 {
 }
 
-TAO_SHMIOP_Profile::TAO_SHMIOP_Profile (char const* host,
+TAO_SHMIOP_Profile::TAO_SHMIOP_Profile (char const *host,
                                         CORBA::UShort port,
                                         TAO::ObjectKey const &object_key,
                                         ACE_INET_Addr const &addr,
@@ -455,7 +455,7 @@ TAO_SHMIOP_Profile::decode_endpoints ()
       CORBA::Octet const *buf =
         tagged_component.component_data.get_buffer ();
 
-      TAO_InputCDR in_cdr (reinterpret_cast <char const*> (buf),
+      TAO_InputCDR in_cdr (reinterpret_cast <char const *> (buf),
                            tagged_component.component_data.length ());
 
       // Extract the Byte Order.

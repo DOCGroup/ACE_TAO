@@ -26,12 +26,14 @@ BaseValue_impl::print ()
               this->Base_us2 () ));
 }
 
-char const * BaseValue_Factory::id () const
+char const *
+BaseValue_Factory::id () const
 {
   return DynValue_Test::_tc_BaseValue->id ();
 }
 
-CORBA::ValueBase * BaseValue_Factory::create_for_unmarshal ()
+CORBA::ValueBase *
+BaseValue_Factory::create_for_unmarshal ()
 {
   CORBA::ValueBase *vb= 0;
   ACE_NEW_THROW_EX (vb, BaseValue_impl (), CORBA::NO_MEMORY ());
@@ -54,12 +56,14 @@ CORBA::ValueBase * NestedValue_impl::_copy_value ()
   return vb;
 }
 
-char const * NestedValue_Factory::id () const
+char const *
+NestedValue_Factory::id () const
 {
   return DynValue_Test::_tc_NestedValue->id ();
 }
 
-CORBA::ValueBase * NestedValue_Factory::create_for_unmarshal ()
+CORBA::ValueBase *
+NestedValue_Factory::create_for_unmarshal ()
 {
   CORBA::ValueBase *vb= 0;
   ACE_NEW_THROW_EX (vb, NestedValue_impl (), CORBA::NO_MEMORY ());
@@ -79,12 +83,14 @@ CORBA::ValueBase * NullValue_impl::_copy_value ()
   return vb;
 }
 
-char const * NullValue_Factory::id () const
+char const *
+NullValue_Factory::id () const
 {
   return DynValue_Test::_tc_NullValue->id ();
 }
 
-CORBA::ValueBase * NullValue_Factory::create_for_unmarshal ()
+CORBA::ValueBase *
+NullValue_Factory::create_for_unmarshal ()
 {
   CORBA::ValueBase *vb= 0;
   ACE_NEW_THROW_EX (vb, NullValue_impl (), CORBA::NO_MEMORY ());
@@ -137,12 +143,14 @@ Trunc_impl::print ()
               (void *) this->Trunc_null3()  ));
 }
 
-char const * Trunc_Factory::id () const
+char const *
+Trunc_Factory::id () const
 {
   return DynValue_Test::_tc_Trunc->id ();
 }
 
-CORBA::ValueBase * Trunc_Factory::create_for_unmarshal ()
+CORBA::ValueBase *
+Trunc_Factory::create_for_unmarshal ()
 {
   CORBA::ValueBase *vb= 0;
   ACE_NEW_THROW_EX (vb, Trunc_impl (), CORBA::NO_MEMORY ());

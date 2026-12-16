@@ -36,7 +36,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-int ACE_TMAIN(int argc, ACE_TCHAR * argv[])
+int
+ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 {
   try {
     CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
@@ -49,15 +50,15 @@ int ACE_TMAIN(int argc, ACE_TCHAR * argv[])
       std::cerr << "Nil Messenger reference" << std::endl;
       return 1;
     }
-    Messenger_var messenger = Messenger::_narrow(obj.in());
-    ACE_ASSERT(! CORBA::is_nil(messenger.in()));
+    Messenger_var messenger = Messenger::_narrow (obj.in ());
+    ACE_ASSERT (! CORBA::is_nil(messenger.in()));
 
-    obj = orb->resolve_initial_references("ORBPolicyManager");
+    obj = orb->resolve_initial_references ("ORBPolicyManager");
     CORBA::PolicyManager_var policy_manager = CORBA::PolicyManager::_narrow(obj.in());
-    ACE_ASSERT(! CORBA::is_nil(policy_manager.in()));
-    obj = orb->resolve_initial_references("PolicyCurrent");
+    ACE_ASSERT (! CORBA::is_nil(policy_manager.in()));
+    obj = orb->resolve_initial_references ("PolicyCurrent");
     CORBA::PolicyCurrent_var policy_current = CORBA::PolicyCurrent::_narrow (obj.in());
-    ACE_ASSERT(! CORBA::is_nil(policy_current.in()));
+    ACE_ASSERT (! CORBA::is_nil(policy_current.in()));
 
     // TimeT is in 10ths of a microsecond (10000 == 1.0e-3 * 1.0e7).
     if (msecs <= 0) {
@@ -93,11 +94,14 @@ int ACE_TMAIN(int argc, ACE_TCHAR * argv[])
     try {
       messenger->send_message ("TAO User", "TAO Test", message.inout());
       std::cerr << "ERROR: Message did not timeout." << std::endl;
-    } catch(CORBA::TIMEOUT const&) {
+    }
+    catch (CORBA::TIMEOUT const &)
+    {
       std::cout << "Message Timed out as expected." << std::endl;
     }
   }
-  catch(CORBA::Exception const& ex) {
+  catch (CORBA::Exception const &ex)
+  {
     std::cerr << "Caught a CORBA exception: " << ex << std::endl;
     return 1;
   }

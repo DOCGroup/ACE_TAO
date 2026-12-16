@@ -20,7 +20,7 @@ PortableServer::Servant
 ServantLocator::preinvoke (
     PortableServer::ObjectId const & /* oid */,
     PortableServer::POA_ptr /* adapter */,
-    char const * operation,
+    char const *operation,
     PortableServer::ServantLocator::Cookie & /* the_cookie */)
 {
   if (std::strcmp (operation, "shutdown") != 0)
@@ -56,7 +56,7 @@ void
 ServantLocator::postinvoke (
     PortableServer::ObjectId const & /* oid */,
     PortableServer::POA_ptr /* adapter */,
-    char const * operation,
+    char const *operation,
     PortableServer::ServantLocator::Cookie /* the_cookie */,
     PortableServer::Servant /* the_servant */)
 {

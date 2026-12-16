@@ -24,8 +24,8 @@ vc_check (foo_ptr ff, bool active = true)
       if (!rv)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) got false from _validate_connection\n"),
-                          1);
+                             " (%P|%t) got false from _validate_connection\n"),
+                            1);
         }
     }
   catch (CORBA::INV_POLICY const &)
@@ -45,8 +45,8 @@ vc_check (foo_ptr ff, bool active = true)
   catch (CORBA::Exception const &)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) unexpect exception\n"),
-                          4);
+                         " (%P|%t) unexpect exception\n"),
+                        4);
     }
   return 0;
 }

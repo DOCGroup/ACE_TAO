@@ -31,11 +31,13 @@ void TAO::PG_Object_Group_Manipulator::allocate_ogid (PortableGroup::ObjectGroup
   this->next_ogid_ += 1;
 }
 
-PortableServer::ObjectId * TAO::PG_Object_Group_Manipulator::convert_ogid_to_oid (PortableGroup::ObjectGroupId ogid) const
+PortableServer::ObjectId *
+TAO::PG_Object_Group_Manipulator::convert_ogid_to_oid (
+  PortableGroup::ObjectGroupId ogid) const
 {
   // 4294967295 -- Largest 32 bit unsigned integer
   char oid_str[11];
-  ACE_OS::snprintf (oid_str, sizeof(oid_str),
+  ACE_OS::snprintf (oid_str, sizeof (oid_str),
                     ACE_UINT32_FORMAT_SPECIFIER_ASCII,
                     static_cast<ACE_UINT32> (ogid));
   oid_str[sizeof(oid_str) - 1] = '\0';
@@ -50,7 +52,7 @@ TAO::PG_Object_Group_Manipulator::create_object_group (
   PortableGroup::ObjectGroupId & group_id)
 {
    allocate_ogid(group_id);
-   return this->create_object_group_using_id(type_id, domain_id, group_id);
+   return this->create_object_group_using_id (type_id, domain_id, group_id);
 }
 
 PortableGroup::ObjectGroup_ptr

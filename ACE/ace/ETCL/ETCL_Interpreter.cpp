@@ -21,7 +21,7 @@ ETCL_Interpreter::~ETCL_Interpreter ()
 }
 
 int
-ETCL_Interpreter::build_tree (char const* constraints)
+ETCL_Interpreter::build_tree (char const *constraints)
 {
   ACE_GUARD_RETURN (ACE_SYNCH_MUTEX,
                     guard,
@@ -46,7 +46,7 @@ ETCL_Interpreter::build_tree (char const* constraints)
 }
 
 int
-ETCL_Interpreter::is_empty_string (char const* str)
+ETCL_Interpreter::is_empty_string (char const *str)
 {
   int return_value = 0;
 
@@ -80,7 +80,7 @@ char* Lex_String_Input::end_ = nullptr;
 // Routine to have Lex read its input from the constraint string.
 
 int
-Lex_String_Input::copy_into (char* buf,
+Lex_String_Input::copy_into (char *buf,
                              int max_size)
 {
   int const chars_left =

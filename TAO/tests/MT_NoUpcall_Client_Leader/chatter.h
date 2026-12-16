@@ -9,7 +9,7 @@
 class Chatter : public Worker
 {
 public:
-  Chatter (CORBA::ORB_ptr orb, ACE_TCHAR const *ior, ACE_Condition<ACE_Mutex>& cond);
+  Chatter (CORBA::ORB_ptr orb, ACE_TCHAR const* ior, ACE_Condition<ACE_Mutex>& cond);
   int svc () override;
   int farewell ();
   long nrequests ();

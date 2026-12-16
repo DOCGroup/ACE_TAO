@@ -56,7 +56,8 @@ int box_test1 (BoxT *valuebox, UT val1, UT val2)
                     1);
 
     // should be a deep copy of val1...
-    OBV_VERITY (std::addressof (valuebox_clone->_boxed_inout ()) != std::addressof (valuebox->_boxed_inout ()));
+    OBV_VERITY (std::addressof (valuebox_clone->_boxed_inout ())
+                != std::addressof (valuebox->_boxed_inout ()));
 
     // but values should be equal
     OBV_VERITY (ACE::is_equal (valuebox_clone->_value (), valuebox->_value ()));
@@ -157,13 +158,16 @@ int box_test_ref (BoxT *valuebox, UT &val1, UT &val2)
                     1);
 
     // should be a deep copy of val1...
-    OBV_VERITY (std::addressof (p->_boxed_inout ()) != std::addressof (valuebox->_boxed_inout ()));
+    OBV_VERITY (std::addressof (p->_boxed_inout ())
+                != std::addressof (valuebox->_boxed_inout ()));
 
     p->_value (val2); // deep copy
-    OBV_VERITY (std::addressof (p->_boxed_inout ()) != std::addressof (valuebox->_boxed_inout ()) );
+    OBV_VERITY (std::addressof (p->_boxed_inout ())
+                != std::addressof (valuebox->_boxed_inout ()) );
 
     *valuebox = val2;      // deep copy, too.
-    OBV_VERITY (std::addressof (p->_boxed_inout ()) != std::addressof (valuebox->_boxed_inout ()) );
+    OBV_VERITY (std::addressof (p->_boxed_inout ())
+                != std::addressof (valuebox->_boxed_inout ()) );
 
     CORBA::remove_ref (p);
 
@@ -918,7 +922,6 @@ int test_boxed_struct_invocations (Test * test_object)
       OBV_VERITY (p6->l() == vs1.l);
       OBV_VERITY (std::strcmp(p6->str(), vs1.str) == 0);
 
-
       p4->_remove_ref ();
       p5->_remove_ref ();
       p6->_remove_ref ();
@@ -1401,7 +1404,7 @@ int test_boxed_union_invocations (Test * test_object)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   Test_var test_object;
   CORBA::ORB_var orb;

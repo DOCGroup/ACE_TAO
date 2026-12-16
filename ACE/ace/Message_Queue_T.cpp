@@ -1827,7 +1827,7 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::enqueue_head (ACE_Message_Block *
   }
 
   if (nullptr != notifier)
-    notifier->notify();
+    notifier->notify ();
   return queue_count;
 }
 

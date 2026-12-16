@@ -108,7 +108,7 @@ ST_AMH_Servant::test_method (Test::AMH_RoundtripResponseHandler_ptr,
                              Test::Timestamp)
 {
   ACE_OS::printf("Received Timestamp # %d\n", calls_received);
-  ACE_OS::sleep(1);
+  ACE_OS::sleep (1);
   ++calls_received;
 
   // When _tao_rh destructor is called, it shouldn't send anything to
@@ -138,7 +138,7 @@ int ST_AMH_Server::start_orb_and_poa (CORBA::ORB_var const &_orb)
       this->orb_ = CORBA::ORB::_duplicate(_orb.in ());
 
       CORBA::Object_var poa_object =
-        this->orb_->resolve_initial_references("RootPOA");
+        this->orb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -152,7 +152,7 @@ int ST_AMH_Server::start_orb_and_poa (CORBA::ORB_var const &_orb)
 
       poa_manager->activate ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;
@@ -183,7 +183,7 @@ void ST_AMH_Server::register_servant (ST_AMH_Servant *servant)
 
       (void) this->write_ior_to_file(iorstr);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
     }
@@ -204,7 +204,7 @@ void ST_AMH_Server::run_event_loop ()
             return;
         }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
     }
 }
@@ -232,7 +232,7 @@ ST_AMH_Server::write_ior_to_file (CORBA::String_var iorstr)
 static ACE_THR_FUNC_RETURN start_server(void* _arg)
 {
   ST_AMH_Server *amh_server = static_cast<ST_AMH_Server*>(_arg);
-  amh_server->run_event_loop();
+  amh_server->run_event_loop ();
   return 0;
 }
 
@@ -249,7 +249,7 @@ static ACE_THR_FUNC_RETURN start_client(void* _arg)
 
   for (int i = 0; i < num_calls; i++)
     {
-      roundtrip->test_method(time);
+      roundtrip->test_method (time);
       ACE_DEBUG ((LM_DEBUG, "Sent call # %d\n", i));
     }
 
@@ -297,11 +297,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                         &clientThr);
 
   ACE_Thread_Manager::instance()->join(clientThr);
-  ACE_OS::printf("End client\n");
+  ACE_OS::printf ("End client\n");
   ACE_Thread_Manager::instance()->join(serverThr);
-  ACE_OS::printf("End server\n");
+  ACE_OS::printf ("End server\n");
 
-  orb->destroy();
+  orb->destroy ();
 
   return 0;
 }

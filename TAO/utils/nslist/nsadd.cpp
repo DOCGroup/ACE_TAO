@@ -388,7 +388,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           break;
         }
       nf._tao_print_exception (why);
-      for (index= 0u; index < nf.rest_of_name.length(); ++index)
+      for (index = 0u; index < nf.rest_of_name.length (); ++index)
         {
           if (nf.rest_of_name[index].kind && nf.rest_of_name[index].kind[0])
              ACE_DEBUG ((LM_DEBUG, "ID: %C  (Kind: %C)\n",

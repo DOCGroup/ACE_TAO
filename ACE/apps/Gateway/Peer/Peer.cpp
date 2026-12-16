@@ -76,9 +76,9 @@ Peer_Handler::transmit (ACE_Message_Block *mb,
 
   // Initialize the header.
   new (std::addressof (event->header_)) Event_Header (n,
-                                      this->connection_id_,
-                                      event_type,
-                                      0);
+                                                      this->connection_id_,
+                                                      event_type,
+                                                      0);
 
   // Convert all the fields into network byte order.
   event->header_.encode ();
@@ -192,7 +192,7 @@ Peer_Handler::nonblk_put (ACE_Message_Block *mb)
       // We didn't manage to send everything, so requeue.
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("queueing activated on handle %H to connection id %d\n"),
-                 this->get_handle (),
+                  this->get_handle (),
                   this->connection_id_));
 
       // Re-queue in *front* of the list to preserve order.
@@ -512,7 +512,7 @@ Peer_Handler::await_connection_id ()
     this->subscribe ();
 
   // No need to disconnect by timeout.
-  ACE_Reactor::instance ()->cancel_timer(this);
+  ACE_Reactor::instance ()->cancel_timer (this);
   // Transition to the action that waits for Peer events.
   this->do_action_ = &Peer_Handler::await_events;
 
@@ -771,10 +771,10 @@ int
 Peer_Factory::handle_signal (int signum, siginfo_t *, ucontext_t *)
 {
   if (signum != SIGPIPE)
-  {
+    {
       // Shut down the main event loop.
     ACE_DEBUG((LM_NOTICE, ACE_TEXT ("Exit case signal\n"))); // Why do I exit?
-    ACE_Reactor::instance ()->end_reactor_event_loop();
+    ACE_Reactor::instance ()->end_reactor_event_loop ();
   }
 
   return 0;

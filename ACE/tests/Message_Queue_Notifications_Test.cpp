@@ -107,7 +107,8 @@ Message_Handler::Message_Handler (ACE_Reactor &reactor)
                             this,
                             ACE_Event_Handler::READ_MASK)
 {
-  this->msg_queue ()->notification_strategy (std::addressof (this->notification_strategy_));
+  this->msg_queue ()->notification_strategy (
+    std::addressof (this->notification_strategy_));
   this->make_message ();
 }
 

@@ -107,7 +107,7 @@ AccountManager_i::close (Bank::Account_ptr account)
           poa->deactivate_object (id.in ());
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Unable to close Account\n");
     }

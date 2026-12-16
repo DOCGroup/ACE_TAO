@@ -231,7 +231,7 @@ DII_Cubit_Client::init (int argc, ACE_TCHAR **argv)
                            " could not obtain Cubit object from Cubit factory <%s>\n"),
                           -1);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("DII_Cubit_Client::init");
       return -1;
@@ -386,7 +386,7 @@ DII_Cubit_Client::cube_short_dii ()
           this->error_count_++;
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       this->error_count_++;
       ex._tao_print_exception ("cube_short_dii");
@@ -425,7 +425,7 @@ DII_Cubit_Client::cube_long_dii ()
             this->error_count_++;
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       this->error_count_++;
       ex._tao_print_exception ("cube_long_dii");
@@ -467,7 +467,7 @@ DII_Cubit_Client::cube_octet_dii ()
           this->error_count_++;
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       this->error_count_++;
       ex._tao_print_exception ("cube_octet_dii");
@@ -516,7 +516,7 @@ DII_Cubit_Client::cube_union_dii ()
           this->error_count_++;
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       this->error_count_++;
       ex._tao_print_exception ("cube_union_dii");
@@ -562,7 +562,7 @@ DII_Cubit_Client::cube_struct_dii ()
           this->error_count_++;
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       this->error_count_++;
       ex._tao_print_exception ("cube_struct_dii");
@@ -617,7 +617,7 @@ DII_Cubit_Client::cube_octet_seq_dii (int length)
           this->error_count_++;
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       this->error_count_++;
       ex._tao_print_exception ("cube_octet_seq_dii");
@@ -672,7 +672,7 @@ DII_Cubit_Client::cube_long_seq_dii (int length)
           this->error_count_++;
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       this->error_count_++;
       ex._tao_print_exception ("cube_long_seq_dii");
@@ -739,7 +739,7 @@ DII_Cubit_Client::run ()
       dii_timer.start ();
 
       for (i = 0; i < this->loop_count_; i++)
-        (this->*op_array_[j])();
+        (this->*op_array_[j]) ();
 
       dii_timer.stop ();
 
@@ -763,7 +763,7 @@ DII_Cubit_Client::run ()
                       "\n\t Shutting down IDL_Cubit server \n\n"));
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("DII_Cubit_Client: server shutdown");
       return -1;

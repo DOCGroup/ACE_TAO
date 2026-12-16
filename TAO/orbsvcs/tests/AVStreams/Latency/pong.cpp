@@ -187,11 +187,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_High_Res_Timer::global_scale_factor ();
       ACE_DEBUG ((LM_DEBUG, "done\n"));
 
-      recv_latency.dump_results (ACE_TEXT("Receive"), gsf);
+      recv_latency.dump_results (ACE_TEXT ("Receive"), gsf);
 
-      send_latency.dump_results (ACE_TEXT("Send"), gsf);
+      send_latency.dump_results (ACE_TEXT ("Send"), gsf);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;
@@ -200,7 +200,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 Pong_Recv::Pong_Recv ()
-  :  TAO_FlowConsumer ("Pong",
+  : TAO_FlowConsumer ("Pong",
                        pong_protocols,
                        "UNS:pong")
 {
@@ -262,7 +262,7 @@ Pong_Recv_Callback::handle_destroy ()
 }
 
 Ping_Send::Ping_Send ()
-  :  TAO_FlowProducer ("Ping",
+  : TAO_FlowProducer ("Ping",
                        ping_protocols,
                        "UNS:ping")
 {

@@ -59,12 +59,13 @@ ACE_UTF16_T
 load_raw_wchar (char const * buffer, size_t & pos, int do_byte_swap)
 {
   // need a two byte object to load the UTF16 2 byte codepoint
-  ACE_UTF16_T utf16_char = * reinterpret_cast<ACE_UTF16_T const *> (&buffer[pos*ACE_UTF16_CODEPOINT_SIZE]);
+  ACE_UTF16_T utf16_char = *reinterpret_cast<ACE_UTF16_T const *> (
+    &buffer[pos * ACE_UTF16_CODEPOINT_SIZE]);
 #if ! defined (ACE_DISABLE_SWAP_ON_READ)
   if (do_byte_swap)
     {
       ACE_CDR::swap_2 (
-        &buffer[pos*ACE_UTF16_CODEPOINT_SIZE],
+        &buffer[pos * ACE_UTF16_CODEPOINT_SIZE],
         reinterpret_cast<char *> (&utf16_char));
     }
 #endif
@@ -116,9 +117,9 @@ load_wchar (char const * buffer, size_t & pos, size_t length, int do_byte_swap)
                   }
               }
               else
-              {
-                rc = ACE_UNICODE_SUBSTITUTE_CHARACTER;
-              }
+                {
+                  rc = ACE_UNICODE_SUBSTITUTE_CHARACTER;
+                }
             }
           else
             {
@@ -214,7 +215,7 @@ WUCS4_UTF16::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
       int old_bo = cdr.byte_order();
 
       ACE_UTF16_T sx = 0;
-      if (! this->read_2 (cdr,&sx))
+      if (!this->read_2 (cdr, &sx))
         {
           return 0;
         }
@@ -242,7 +243,7 @@ WUCS4_UTF16::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
             }
 
             ACE_UTF16_T low;
-            if (! this->read_2 (cdr, &low))
+            if (!this->read_2 (cdr, &low))
               {
                 cdr.reset_byte_order (old_bo);
                 return 0;
@@ -260,7 +261,7 @@ WUCS4_UTF16::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
           x = static_cast<ACE_CDR::WChar> (sx);
         }
 
-        cdr.reset_byte_order (old_bo);
+      cdr.reset_byte_order (old_bo);
     }
   else
     {
@@ -379,12 +380,12 @@ WUCS4_UTF16::read_wchar_array (ACE_InputCDR & cdr,
       && static_cast<ACE_CDR::Short> (this->minor_version(cdr)) > 1)
     {
       for (size_t i = 0; i < length; i++)
-        if (!this->read_wchar(cdr,x[i]))
+        if (!this->read_wchar (cdr, x[i]))
           return 0;
       return 1;
     }
   else
-    return this->read_wchar_array_i(cdr,x,length);
+    return this->read_wchar_array_i (cdr, x, length);
 }
 
 ACE_CDR::Boolean
@@ -440,21 +441,21 @@ WUCS4_UTF16::write_wchar_i (ACE_OutputCDR &cdr,
     {
       unsigned char tcsize = static_cast<unsigned char> (len * ACE_UTF16_CODEPOINT_SIZE);
       if (this->write_1 (cdr, &tcsize))
-        return this->write_array(cdr, &buffer, tcsize, 1, 1);
+        return this->write_array (cdr, &buffer, tcsize, 1, 1);
       else
         return 0;
     }
   if (this->write_2 (cdr, buffer) == 0)
     return 0;
   if (len == 2)
-    return this->write_2 (cdr,buffer+1);
+    return this->write_2 (cdr, buffer + 1);
   return 1;
 }
 
 ACE_CDR::Boolean
 WUCS4_UTF16::write_wstring (ACE_OutputCDR & cdr,
-                ACE_CDR::ULong len,
-                ACE_CDR::WChar const *x)
+                            ACE_CDR::ULong len,
+                            ACE_CDR::WChar const *x)
 {
   if (static_cast<ACE_CDR::Short> (this->major_version(cdr)) == 1
       && static_cast<ACE_CDR::Short> (this->minor_version(cdr)) > 1)
@@ -495,8 +496,8 @@ WUCS4_UTF16::write_wstring (ACE_OutputCDR & cdr,
 
 ACE_CDR::Boolean
 WUCS4_UTF16::write_wchar_array (ACE_OutputCDR & cdr,
-                ACE_CDR::WChar const *x,
-                ACE_CDR::ULong length)
+                                ACE_CDR::WChar const *x,
+                                ACE_CDR::ULong length)
 {
 #if 0
   // I do not believe this is correct, because this could yield an array

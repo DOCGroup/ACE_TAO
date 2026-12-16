@@ -43,14 +43,14 @@ public:
   CORBA::PolicyList * get_policy_overrides (
         CORBA::PolicyTypeSeq const & ts) override;
 
-  void set_policy_overrides (CORBA::PolicyList const & policies,
+  void set_policy_overrides (CORBA::PolicyList const &policies,
                              CORBA::SetOverrideType set_add) override;
 
 private:
   TAO_Policy_Manager (TAO_Policy_Manager const &) = delete;
-  TAO_Policy_Manager & operator= (TAO_Policy_Manager const &) = delete;
+  TAO_Policy_Manager &operator= (TAO_Policy_Manager const &) = delete;
   TAO_Policy_Manager (TAO_Policy_Manager &&) = delete;
-  TAO_Policy_Manager & operator= (TAO_Policy_Manager &&) = delete;
+  TAO_Policy_Manager &operator= (TAO_Policy_Manager &&) = delete;
 
 private:
   /// Protect access

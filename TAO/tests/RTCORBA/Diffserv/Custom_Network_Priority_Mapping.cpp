@@ -90,8 +90,9 @@ Custom_Network_Priority_Mapping::corba_priority (RTCORBA::Priority corba_priorit
 }
 
 CORBA::Boolean
-Custom_Network_Priority_Mapping::to_network (RTCORBA::Priority,
-                                             RTCORBA::NetworkPriority &network_priority)
+Custom_Network_Priority_Mapping::to_network (
+  RTCORBA::Priority,
+  RTCORBA::NetworkPriority &network_priority)
 {
   if (TAO_debug_level)
     ACE_DEBUG ((LM_DEBUG,
@@ -117,8 +118,9 @@ Custom_Network_Priority_Mapping::to_network (RTCORBA::Priority,
 }
 
 CORBA::Boolean
-Custom_Network_Priority_Mapping::to_CORBA (RTCORBA::NetworkPriority,
-                                           RTCORBA::Priority &)
+Custom_Network_Priority_Mapping::to_CORBA (
+  RTCORBA::NetworkPriority,
+  RTCORBA::Priority &)
 {
   // This method should not be called.
   ACE_ASSERT (0);

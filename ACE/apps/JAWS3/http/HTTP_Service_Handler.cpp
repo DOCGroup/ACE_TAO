@@ -10,7 +10,8 @@
 #include "HTTP_Data.h"
 
 JAWS_HTTP_Service_Handler::JAWS_HTTP_Service_Handler ()
-  : JAWS_Protocol_Handler (JAWS_HTTP_Read_Request::instance (), std::addressof (this->data_))
+  : JAWS_Protocol_Handler (JAWS_HTTP_Read_Request::instance (),
+                           std::addressof (this->data_))
   , data_ (this)
 {
 }

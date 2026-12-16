@@ -32,15 +32,13 @@ TAO249_ServerRequest_Interceptor::destroy ()
 
 void
 TAO249_ServerRequest_Interceptor::receive_request_service_contexts (
-  PortableInterceptor::ServerRequestInfo_ptr
-  )
+  PortableInterceptor::ServerRequestInfo_ptr)
 {
 }
 
 void
 TAO249_ServerRequest_Interceptor::receive_request (
-  PortableInterceptor::ServerRequestInfo_ptr ri
-  )
+  PortableInterceptor::ServerRequestInfo_ptr ri)
 {
   CORBA::String_var op = ri->operation ();
 
@@ -49,7 +47,7 @@ TAO249_ServerRequest_Interceptor::receive_request (
     IOP::ServiceContext_var sc =
       ri->get_request_service_context (IOP::FT_GROUP_VERSION);
 
-    TAO_InputCDR cdr (reinterpret_cast <char const*>
+    TAO_InputCDR cdr (reinterpret_cast <char const *>
                      (sc->context_data.get_buffer ()),
                      sc->context_data.length ());
 
@@ -77,35 +75,30 @@ TAO249_ServerRequest_Interceptor::receive_request (
         Hello::extended_context_ok_ = (cdr >> tftgtc) != 0;
       }
   }
-catch (CORBA::Exception const &ex)
-  {
-    ACE_DEBUG ((LM_ERROR, "Unexpected (non regression) error - test failed\n"));
-    ex._tao_print_exception (
-                               "Exception in TAO249_ServerRequest_Interceptor::receive_request\n");
-    throw;
-  }
-
-
+  catch (CORBA::Exception const &ex)
+    {
+      ACE_DEBUG ((LM_ERROR, "Unexpected (non regression) error - test failed\n"));
+      ex._tao_print_exception (
+        "Exception in TAO249_ServerRequest_Interceptor::receive_request\n");
+      throw;
+    }
 }
 
 void
 TAO249_ServerRequest_Interceptor::send_reply (
-  PortableInterceptor::ServerRequestInfo_ptr
-  )
+  PortableInterceptor::ServerRequestInfo_ptr)
 {
 }
 
 void
 TAO249_ServerRequest_Interceptor::send_exception (
-  PortableInterceptor::ServerRequestInfo_ptr
-  )
+  PortableInterceptor::ServerRequestInfo_ptr)
 {
 }
 
 void
 TAO249_ServerRequest_Interceptor::send_other (
-  PortableInterceptor::ServerRequestInfo_ptr
-  )
+  PortableInterceptor::ServerRequestInfo_ptr)
 {
 }
 

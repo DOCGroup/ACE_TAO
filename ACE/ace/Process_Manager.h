@@ -239,8 +239,8 @@ public:
   int wait (ACE_Time_Value const &timeout = ACE_Time_Value::max_time);
 
   /// @sa wait
-  template< class Rep, class Period >
-  int wait (std::chrono::duration<Rep, Period> const& timeout)
+  template<class Rep, class Period>
+  int wait (std::chrono::duration<Rep, Period> const & timeout)
   {
     ACE_Time_Value const tv (timeout);
     return this->wait (tv);
@@ -264,9 +264,9 @@ public:
               ACE_exitcode *status = nullptr);
 
   /// @sa wait
-  template< class Rep, class Period >
+  template<class Rep, class Period>
   pid_t wait (pid_t pid,
-              std::chrono::duration<Rep, Period> const& timeout,
+              std::chrono::duration<Rep, Period> const & timeout,
               ACE_exitcode *status = nullptr)
   {
     ACE_Time_Value const tv (timeout);

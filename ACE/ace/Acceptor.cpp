@@ -453,7 +453,8 @@ ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::handle_input (ACE_HANDLE listener)
       // Now, check to see if there is another connection pending and
       // break out of the loop if there is none.
     } while (this->use_select_ &&
-             ACE::handle_read_ready (listener, std::addressof (timeout)) == 1);
+             ACE::handle_read_ready (listener,
+                                     std::addressof (timeout)) == 1);
   return 0;
 }
 

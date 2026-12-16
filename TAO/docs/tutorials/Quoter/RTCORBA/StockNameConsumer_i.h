@@ -42,7 +42,7 @@ public:
    * @param parent The parent StockBroker object reference of the StockNameConsumer object.
    * @param stock_name The name of the stock that the parent StockBroker object need to listen to.
    */
-  Stock_StockNameConsumer_i (Stock_StockBroker_i  &context,
+  Stock_StockNameConsumer_i (Stock_StockBroker_i &context,
                              char const *stock_name);
 
   /// Destructor.

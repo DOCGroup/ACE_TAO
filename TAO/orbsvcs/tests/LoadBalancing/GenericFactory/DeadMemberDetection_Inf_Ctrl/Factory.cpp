@@ -85,7 +85,7 @@ Factory::delete_object (
     {
       throw PortableGroup::ObjectNotFound ();
     }
-}
+  }
 
 
 CORBA::Object_ptr

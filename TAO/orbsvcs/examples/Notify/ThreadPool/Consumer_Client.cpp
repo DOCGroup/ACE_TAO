@@ -149,9 +149,10 @@ TAO_Notify_ThreadPool_Consumer_Client::create_rt_poa ()
   PortableServer::POAManager_var poa_manager =
     this->orb_objects_.root_poa_->the_POAManager ();
 
-  rt_poa = this->orb_objects_.root_poa_->create_POA ("RT POA!",
-                                                     poa_manager.in (),
-                                                     poa_policy_list);
+  rt_poa = this->orb_objects_.root_poa_->create_POA (
+    "RT POA!",
+    poa_manager.in (),
+    poa_policy_list);
 
   return rt_poa._retn ();
 }
@@ -229,7 +230,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       orb_run_task.thr_mgr ()->wait ();
       client.thr_mgr ()->wait ();
 
-          client.dump_stats ();
+      client.dump_stats ();
     }
   catch (CORBA::Exception const& ex)
     {

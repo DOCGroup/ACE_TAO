@@ -2,7 +2,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
 TAO::CSD::TP_Corba_Request::TP_Corba_Request
-                             (PortableServer::ObjectId const& object_id,
+                             (PortableServer::ObjectId const &object_id,
                               PortableServer::POA_ptr         poa,
                               char const*                     operation,
                               PortableServer::Servant         servant,

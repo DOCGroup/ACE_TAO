@@ -406,7 +406,7 @@ public:
   ACE_TCHAR const *owner_id ();
 
   /// Token name.
-  ACE_TCHAR const* name ();
+  ACE_TCHAR const * name ();
   /// @}
 
   /// @name Reference counting
@@ -483,7 +483,7 @@ class ACE_Export ACE_Mutex_Token : public ACE_Tokens
 {
 public:
   /// Constructor
-  explicit ACE_Mutex_Token (ACE_TCHAR const* name);
+  explicit ACE_Mutex_Token (ACE_TCHAR const * name);
 
   virtual ~ACE_Mutex_Token ();
 
@@ -577,7 +577,7 @@ class ACE_Export ACE_RW_Token : public ACE_Tokens
 {
 public:
   /// Constructor.
-  explicit ACE_RW_Token (ACE_TCHAR const* name);
+  explicit ACE_RW_Token (ACE_TCHAR const * name);
 
   virtual ~ACE_RW_Token ();
 
@@ -904,19 +904,19 @@ public:
 
   /// Renew.
   int renew (int /* requeue_position */ = -1,
-                     ACE_Synch_Options & /* options */ =
-                     ACE_Synch_Options::defaults) override { return 0; }
+             ACE_Synch_Options & /* options */ =
+             ACE_Synch_Options::defaults) override { return 0; }
 
   /// Try acquire.
   int tryacquire (void (* /* sleep_hook */)(void *) = 0) override { return 0; }
 
   /// Release.
   int release (ACE_Synch_Options & /* options */ =
-                       ACE_Synch_Options::defaults) override { return 0; }
+               ACE_Synch_Options::defaults) override { return 0; }
 
   /// Remove.
   int remove (ACE_Synch_Options & /* options */ =
-                      ACE_Synch_Options::defaults) override { return 0; }
+              ACE_Synch_Options::defaults) override { return 0; }
 
   /// Return a dynamically allocated clone of the derived class.
   ACE_Token_Proxy *clone () const override { return new ACE_Null_Token; }

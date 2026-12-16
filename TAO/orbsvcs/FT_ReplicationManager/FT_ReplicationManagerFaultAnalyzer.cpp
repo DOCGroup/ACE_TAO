@@ -142,7 +142,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::analyze_fault_event (
 // Extract a string type_id from CORBA::Any.
 // Caller owns the string returned via <type_id>.
 int TAO::FT_ReplicationManagerFaultAnalyzer::get_type_id (
-  CORBA::Any const& val, PortableGroup::TypeId_out type_id)
+  CORBA::Any const &val, PortableGroup::TypeId_out type_id)
 {
   char const* type_id_value;
   if ((val >>= type_id_value) == 0)
@@ -160,7 +160,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::get_type_id (
 
 // Extract the ObjectGroupId from CORBA::Any.
 int TAO::FT_ReplicationManagerFaultAnalyzer::get_object_group_id (
-  CORBA::Any const& val, PortableGroup::ObjectGroupId& id)
+  CORBA::Any const &val, PortableGroup::ObjectGroupId &id)
 {
   PortableGroup::ObjectGroupId temp_id = (PortableGroup::ObjectGroupId)0;
   if ((val >>= temp_id) == 0)
@@ -175,7 +175,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::get_object_group_id (
 }
 
 int TAO::FT_ReplicationManagerFaultAnalyzer::get_location (
-  CORBA::Any const& val, PortableGroup::Location_out location)
+  CORBA::Any const &val, PortableGroup::Location_out location)
 {
   PortableGroup::Location const* temp_loc;
   if ((val >>= temp_loc) == 0)
@@ -439,7 +439,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::is_primary_member (
       result = -1;
     }
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception (
       ACE_TEXT ("TAO::FT_ReplicationManagerFaultAnalyzer::is_primary_member: "));
@@ -479,7 +479,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::single_replica_failure (
     properties = this->replication_manager_->get_properties (
       the_object_group.in());
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception (
       ACE_TEXT (
@@ -738,7 +738,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::remove_failed_member (
         fault_event_desc.location.in());
     new_iogr = temp_iogr._retn ();
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception (
       "TAO::FT_ReplicationManagerFaultAnalyzer::remove_failed_member: ");
@@ -781,7 +781,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::set_new_primary (
         -1);
     }
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception (
       "TAO::FT_ReplicationManagerFaultAnalyzer::set_new_primary: ");
@@ -880,7 +880,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::add_members (
 
     }
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception (
       "TAO::FT_ReplicationManagerFaultAnalyzer::add_members: ");
@@ -942,7 +942,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::location_failure (
       result = this->single_replica_failure (fault_event_desc);
     }
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception (
       "TAO::FT_ReplicationManagerFaultAnalyzer::location_failure: ");
@@ -1012,7 +1012,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::type_failure (
       }
     }
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception (
       "TAO::FT_ReplicationManagerFaultAnalyzer::type_failure: ");

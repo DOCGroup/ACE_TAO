@@ -40,7 +40,7 @@ RedGreen_Test::parse_args (int argc,
         }
       else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT ("-?")) == 0)
         {
-          ACE_DEBUG((LM_DEBUG,
+          ACE_DEBUG ((LM_DEBUG,
                      "usage: %s "
                      "-burst_size [count]\n",
                      argv[0],
@@ -117,8 +117,8 @@ void
 RedGreen_Test::run ()
 {
   try
-  {
-    this->send_events ();
+    {
+      this->send_events ();
 
     while (! consumer_is_done)
     {
@@ -268,23 +268,23 @@ RedGreen_Test::send_events ()
 {
   // Setup the Consumer 1 to receive
   //event_type : "DOMAIN_GREEN", "DOMAIN_GREEN".
-  CosNotification::EventTypeSeq added_1(1);
+  CosNotification::EventTypeSeq added_1 (1);
   added_1.length (1);
   CosNotification::EventTypeSeq removed_1 (0);
   removed_1.length (0);
 
-  added_1[0].domain_name =  CORBA::string_dup (DOMAIN_GREEN);
+  added_1[0].domain_name = CORBA::string_dup (DOMAIN_GREEN);
   added_1[0].type_name = CORBA::string_dup (TYPE_GREEN);
 
   this->normal_consumer_->get_proxy_supplier ()->subscription_change (added_1, removed_1);
 
   // Setup the Consumer 2 to receive event_type : "DOMAIN_RED", "TYPE_RED"
-  CosNotification::EventTypeSeq added_2(1);
+  CosNotification::EventTypeSeq added_2 (1);
   added_2.length (1);
   CosNotification::EventTypeSeq removed_2 (0);
   removed_2.length (0);
 
-  added_2[0].domain_name =  CORBA::string_dup (DOMAIN_RED);
+  added_2[0].domain_name = CORBA::string_dup (DOMAIN_RED);
   added_2[0].type_name = CORBA::string_dup (TYPE_RED);
 
   this->slow_consumer_->get_proxy_supplier ()->subscription_change (added_2, removed_2);
@@ -294,9 +294,9 @@ RedGreen_Test::send_events ()
   // Event 2
   CosNotification::StructuredEvent green_event;
   green_event.header.fixed_header.event_type.domain_name =
-    CORBA::string_dup(DOMAIN_GREEN);
+    CORBA::string_dup (DOMAIN_GREEN);
   green_event.header.fixed_header.event_type.type_name =
-    CORBA::string_dup(TYPE_GREEN);
+    CORBA::string_dup (TYPE_GREEN);
   green_event.header.fixed_header.event_name = CORBA::string_dup ("");
   green_event.header.variable_header.length (0); // put nothing here
   green_event.filterable_data.length (0);
@@ -305,10 +305,10 @@ RedGreen_Test::send_events ()
   // event 3
   CosNotification::StructuredEvent red_event;
   red_event.header.fixed_header.event_type.domain_name =
-    CORBA::string_dup(DOMAIN_RED);
+    CORBA::string_dup (DOMAIN_RED);
   red_event.header.fixed_header.event_type.type_name =
-    CORBA::string_dup(TYPE_RED);
-  red_event.header.fixed_header.event_name = CORBA::string_dup("");
+    CORBA::string_dup (TYPE_RED);
+  red_event.header.fixed_header.event_name = CORBA::string_dup ("");
   red_event.header.variable_header.length (0); // put nothing here
   red_event.filterable_data.length (0);
   red_event.remainder_of_body <<= (CORBA::Long)10;
@@ -359,10 +359,10 @@ RedGreen_Test::dump_results ()
   this->supplier_->accumulate_into (suppliers);
 
   ACE_DEBUG ((LM_DEBUG, "\nTotals:\n"));
-  throughput.dump_results (ACE_TEXT("Notify_Consumer/totals"), gsf);
+  throughput.dump_results (ACE_TEXT ("Notify_Consumer/totals"), gsf);
 
   ACE_DEBUG ((LM_DEBUG, "\n"));
-  suppliers.dump_results (ACE_TEXT("Notify_Supplier/totals"), gsf);
+  suppliers.dump_results (ACE_TEXT ("Notify_Supplier/totals"), gsf);
 }
 
 RedGreen_Test_StructuredPushConsumer::RedGreen_Test_StructuredPushConsumer (
@@ -381,7 +381,7 @@ RedGreen_Test_StructuredPushConsumer::~RedGreen_Test_StructuredPushConsumer (
 
 void
 RedGreen_Test_StructuredPushConsumer::accumulate_into (
-    ACE_Throughput_Stats &throughput) const
+    ACE_Throughput_Stats& throughput) const
 {
   throughput.accumulate (this->throughput_);
 }
@@ -396,8 +396,7 @@ RedGreen_Test_StructuredPushConsumer::dump_stats (
 
 void
 RedGreen_Test_StructuredPushConsumer::connect (
-    CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin
-  )
+    CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin)
 {
   // Activate the consumer with the default_POA_.
   CosNotifyComm::StructuredPushConsumer_var objref =
@@ -429,17 +428,15 @@ RedGreen_Test_StructuredPushConsumer::disconnect ()
 
 void
 RedGreen_Test_StructuredPushConsumer::offer_change (
-    CosNotification::EventTypeSeq const & /*added*/,
-    CosNotification::EventTypeSeq const & /*removed*/
-  )
+    CosNotification::EventTypeSeq const& /*added*/,
+    CosNotification::EventTypeSeq const& /*removed*/)
 {
   // No-Op.
 }
 
 void
 RedGreen_Test_StructuredPushConsumer::push_structured_event (
-    CosNotification::StructuredEvent const & notification
-  )
+    CosNotification::StructuredEvent const& notification)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX,
              ace_mon,
@@ -482,8 +479,7 @@ RedGreen_Test_StructuredPushConsumer::push_structured_event (
 }
 
 void
-RedGreen_Test_StructuredPushConsumer::disconnect_structured_push_consumer (
-  )
+RedGreen_Test_StructuredPushConsumer::disconnect_structured_push_consumer ()
 {
   // No-Op.
 }
@@ -501,8 +497,7 @@ SlowConsumer::SlowConsumer (RedGreen_Test* RedGreen_Test)
 
 void
 SlowConsumer::push_structured_event (
-    CosNotification::StructuredEvent const & notification
-  )
+    CosNotification::StructuredEvent const& notification)
 {
   // Slow it down ...
   ACE_OS::sleep (1);
@@ -520,7 +515,7 @@ RedGreen_Test_StructuredPushSupplier::~RedGreen_Test_StructuredPushSupplier ()
 
 void
 RedGreen_Test_StructuredPushSupplier::accumulate_into (
-    ACE_Throughput_Stats &throughput) const
+    ACE_Throughput_Stats& throughput) const
 {
   throughput.accumulate (this->throughput_);
 }
@@ -535,8 +530,7 @@ RedGreen_Test_StructuredPushSupplier::dump_stats (
 
 void
 RedGreen_Test_StructuredPushSupplier::connect (
-    CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin
-  )
+    CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin)
 {
   CosNotifyComm::StructuredPushSupplier_var objref =
     this->_this ();
@@ -568,7 +562,7 @@ RedGreen_Test_StructuredPushSupplier::disconnect ()
 
 void
 RedGreen_Test_StructuredPushSupplier::subscription_change (
-    CosNotification::EventTypeSeq const & /*added*/,
+    CosNotification::EventTypeSeq const& /*added*/,
     CosNotification::EventTypeSeq const &) /*removed */
 {
   //No-Op.

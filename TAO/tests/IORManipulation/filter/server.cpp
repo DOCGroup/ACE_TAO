@@ -6,24 +6,23 @@ class Filter_Localhost: public TAO_IORManip_IIOP_Filter
 {
 public:
   CORBA::Boolean profile_info_matches (
-                         TAO_IORManip_IIOP_Filter::Profile_Info const& pinfo) override;
+    TAO_IORManip_IIOP_Filter::Profile_Info const &pinfo) override;
 };
 
 CORBA::Boolean
-Filter_Localhost::profile_info_matches (
-                         TAO_IORManip_IIOP_Filter::Profile_Info const& pinfo)
+Filter_Localhost::profile_info_matches (TAO_IORManip_IIOP_Filter::Profile_Info const &pinfo)
 {
   static const ACE_CString localhost ("localhost");
   static const ACE_CString localip ("127.0.0.1");
   return (pinfo.host_name_ != localhost && pinfo.host_name_ != localip);
 }
 
-class Hello: public POA_Test::Hello
+class Hello : public POA_Test::Hello
 {
 };
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int status = 0;
   try
@@ -70,7 +69,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       status++;

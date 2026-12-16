@@ -5,8 +5,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO
 {
-  Transport_Selection_Guard*
-  Transport_Selection_Guard::current (TAO_ORB_Core* core, size_t tss_slot_id)
+  Transport_Selection_Guard *
+  Transport_Selection_Guard::current (TAO_ORB_Core *core, size_t tss_slot_id)
   {
     // @NOTE: (Iliyan) Started making this method aware of the core
     // and the tss slot that correspond to the "current" transport,
@@ -30,10 +30,10 @@ namespace TAO
   }
 
   /// Ctor
-  Transport_Selection_Guard::Transport_Selection_Guard (TAO_Transport* t)
+  Transport_Selection_Guard::Transport_Selection_Guard (TAO_Transport *t)
     :
 #if TAO_HAS_TRANSPORT_CURRENT == 1
-    prev_ (TAO_TSS_Resources::instance ()->tsg_) ,
+    prev_ (TAO_TSS_Resources::instance ()->tsg_),
 #endif  /* TAO_HAS_TRANSPORT_CURRENT == 1 */
     curr_ (t)
   {
@@ -52,29 +52,29 @@ namespace TAO
   }
 
   bool
-  operator== (Transport_Selection_Guard const& lhs,
-              TAO_Transport const* rhs)
+  operator== (Transport_Selection_Guard const &lhs,
+              TAO_Transport const *rhs)
   {
     return lhs.curr_ == rhs;
   }
 
   bool
-  operator== (TAO_Transport const* lhs,
-              Transport_Selection_Guard const& rhs)
+  operator== (TAO_Transport const *lhs,
+              Transport_Selection_Guard const &rhs)
   {
     return lhs == rhs.curr_;
   }
 
   bool
-  operator!= (Transport_Selection_Guard const& lhs,
-              TAO_Transport const* rhs)
+  operator!= (Transport_Selection_Guard const &lhs,
+              TAO_Transport const *rhs)
   {
     return lhs.curr_ != rhs;
   }
 
   bool
-  operator!= (TAO_Transport const* lhs,
-              Transport_Selection_Guard const& rhs)
+  operator!= (TAO_Transport const *lhs,
+              Transport_Selection_Guard const &rhs)
   {
     return lhs != rhs.curr_;
   }

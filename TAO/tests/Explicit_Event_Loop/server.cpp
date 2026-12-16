@@ -62,15 +62,16 @@ get_gmt ()
   return tod;
 }
 
-void do_something_else()
+void
+do_something_else ()
 {
   // Sleep a bit so we don't eat up
   // a ton of cpu
-  ACE_OS::sleep(3);
+  ACE_OS::sleep (3);
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -149,7 +150,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       orb->destroy ();
     }
 
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("server: a CORBA exception occurred");
       return 1;

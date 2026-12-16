@@ -90,7 +90,8 @@ template <class CONCRETE> ACE_INLINE bool
 ACE_Based_Pointer_Basic<CONCRETE>::operator== (ACE_Based_Pointer_Basic const &rhs) const
 {
   ACE_TRACE ("ACE_Based_Pointer_Basic<CONCRETE>::operator==");
-  return ACE_Based_Pointer_Basic::based (this) == ACE_Based_Pointer_Basic::based (std::addressof (rhs));
+  return ACE_Based_Pointer_Basic::based (this)
+    == ACE_Based_Pointer_Basic::based (std::addressof (rhs));
 }
 
 template <class CONCRETE> ACE_INLINE bool
@@ -104,28 +105,32 @@ template <class CONCRETE> ACE_INLINE bool
 ACE_Based_Pointer_Basic<CONCRETE>::operator< (ACE_Based_Pointer_Basic const &rhs) const
 {
   ACE_TRACE ("ACE_Based_Pointer_Basic<CONCRETE>::operator<");
-  return ACE_Based_Pointer_Basic::based (this) < ACE_Based_Pointer_Basic::based (std::addressof (rhs));
+  return ACE_Based_Pointer_Basic::based (this)
+    < ACE_Based_Pointer_Basic::based (std::addressof (rhs));
 }
 
 template <class CONCRETE> ACE_INLINE bool
 ACE_Based_Pointer_Basic<CONCRETE>::operator<= (ACE_Based_Pointer_Basic const &rhs) const
 {
   ACE_TRACE ("ACE_Based_Pointer_Basic<CONCRETE>::operator<=");
-  return ACE_Based_Pointer_Basic::based (this) <= ACE_Based_Pointer_Basic::based (std::addressof (rhs));
+  return ACE_Based_Pointer_Basic::based (this)
+    <= ACE_Based_Pointer_Basic::based (std::addressof (rhs));
 }
 
 template <class CONCRETE> ACE_INLINE bool
 ACE_Based_Pointer_Basic<CONCRETE>::operator> (ACE_Based_Pointer_Basic const &rhs) const
 {
   ACE_TRACE ("ACE_Based_Pointer_Basic<CONCRETE>::operator>");
-  return ACE_Based_Pointer_Basic::based (this) > ACE_Based_Pointer_Basic::based (std::addressof (rhs));
+  return ACE_Based_Pointer_Basic::based (this)
+    > ACE_Based_Pointer_Basic::based (std::addressof (rhs));
 }
 
 template <class CONCRETE> ACE_INLINE bool
 ACE_Based_Pointer_Basic<CONCRETE>::operator>= (ACE_Based_Pointer_Basic const &rhs) const
 {
   ACE_TRACE ("ACE_Based_Pointer_Basic<CONCRETE>::operator>=");
-  return ACE_Based_Pointer_Basic::based (this) >= ACE_Based_Pointer_Basic::based (std::addressof (rhs));
+  return ACE_Based_Pointer_Basic::based (this)
+    >= ACE_Based_Pointer_Basic::based (std::addressof (rhs));
 }
 
 template <class CONCRETE> ACE_INLINE void

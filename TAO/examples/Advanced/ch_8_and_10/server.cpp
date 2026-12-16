@@ -26,7 +26,7 @@ operator<< (ostream & os, CORBA::Exception const & e)
     CORBA::Any tmp;
     tmp <<= e;
     CORBA::TypeCode_var tc = tmp.type ();
-    char const * p = tc->name ();
+    char const *p = tc->name ();
     if (*p != '\0')
         os << p;
     else
@@ -78,8 +78,7 @@ get_loc ()
 // Helper function to set the location of a device.
 
 void
-Thermometer_impl::
-set_loc (char const * loc)
+Thermometer_impl::set_loc (char const *loc)
 {
     long result = 0;
     result = ICP_set (m_anum, "location", loc);
@@ -88,8 +87,8 @@ set_loc (char const * loc)
 
 Thermometer_impl::
 Thermometer_impl (
-    CCS::AssetType      anum,
-    char const *        location
+    CCS::AssetType anum,
+    char const *location
 ) : m_anum (anum)
 {
     assert (ICP_online (anum) == 0);  // Mark device as on-line
@@ -146,7 +145,7 @@ Thermometer_impl::location ()
 // IDL location attribute modifier.
 
 void
-Thermometer_impl::location (char const * loc)
+Thermometer_impl::location (char const *loc)
 {
     set_loc (loc);
 }
@@ -204,9 +203,9 @@ set_nominal_temp (CCS::TempType new_temp)
 
 Thermostat_impl::
 Thermostat_impl (
-    CCS::AssetType      anum,
-    char const *        location,
-    CCS::TempType       nominal_temp
+    CCS::AssetType anum,
+    char const *location,
+    CCS::TempType nominal_temp
 ) : Thermometer_impl (anum, location)
 {
     // Base Thermometer_impl constructor does most of the
@@ -277,9 +276,8 @@ Controller_impl::list ()
 void
 Controller_impl::
 change (
-    CCS::Controller::ThermostatSeq const &  tlist,
-    CORBA::Short                            delta
-)
+    CCS::Controller::ThermostatSeq const& tlist,
+    CORBA::Short delta)
 {
     CCS::Controller::EChange ec;    // Just in case we need it
 
@@ -297,7 +295,7 @@ change (
         try {
             tlist[i]->set_nominal (tnom);
         }
-        catch (CCS::Thermostat::BadTemp const & bt) {
+        catch (CCS::Thermostat::BadTemp const& bt) {
             // If the update failed because the temperature
             // is out of range, we add the thermostat's info
             // to the errors sequence.
@@ -420,7 +418,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         // Accept requests
         orb->run ();
     }
-    catch (CORBA::Exception const & e) {
+    catch (CORBA::Exception const& e) {
         std::cerr << "Uncaught CORBA exception: "
                   << e
                   << std::endl;

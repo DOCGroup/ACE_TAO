@@ -33,7 +33,7 @@ class ACE_FoxReactor_Export ACE_FoxReactor : public FXObject, public ACE_Select_
 {
   FXDECLARE(ACE_FoxReactor)
 public:
-  ACE_FoxReactor (FXApp* a=nullptr,
+  ACE_FoxReactor (FXApp *a = nullptr,
                  size_t size = DEFAULT_SIZE,
                  bool restart = false,
                  ACE_Sig_Handler * = 0);
@@ -55,8 +55,8 @@ public:
                     int dont_call_handle_close = 1) override;
 
   // = Integrate with the Fox callback function mechanism.
-  long onFileEvents (FXObject*, FXSelector, void*);
-  long onTimerEvents (FXObject*, FXSelector, void*);
+  long onFileEvents (FXObject *, FXSelector, void *);
+  long onTimerEvents (FXObject *, FXSelector, void *);
 
 
 protected:
@@ -83,7 +83,9 @@ protected:
   int wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &,
                                 ACE_Time_Value *) override;
 
-  int FoxWaitForMultipleEvents (int,ACE_Select_Reactor_Handle_Set &,ACE_Time_Value *);
+  int FoxWaitForMultipleEvents (int,
+                                ACE_Select_Reactor_Handle_Set &,
+                                ACE_Time_Value *);
 
 private:
   /// This method ensures there's an Fox timeout for the first timeout

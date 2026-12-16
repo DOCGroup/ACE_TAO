@@ -33,7 +33,7 @@ public:
 
   // This is called by the Proactor. This is declared in ACE_Handler.
   void handle_time_out (ACE_Time_Value const &tv,
-                                void const *arg) override
+                        void const *arg) override
     {
       // Print out when timeouts occur.
       ACE_DEBUG ((LM_DEBUG, "(%t) %d timeout occurred for %s @ %d.\n",
@@ -51,7 +51,7 @@ public:
 
   // This method is declared in ACE_Event_Handler.
   int handle_timeout (ACE_Time_Value const &tv,
-                              void const *arg) override
+                      void const *arg) override
     {
       this->handle_time_out (tv, arg);
       return 0;

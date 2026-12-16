@@ -91,7 +91,7 @@ TAO_Connector::corbaloc_scan (char const *str, size_t &len)
   else if (comma_pos == nullptr || comma_pos > slash_pos)
     len = (slash_pos - str);
   else len = comma_pos - str;
-  return this->make_profile();
+  return this->make_profile ();
 }
 
 int
@@ -335,7 +335,7 @@ TAO_Connector::parallel_connect (TAO::Profile_Transport_Resolver *r,
       ++endpoint_count;
   if (endpoint_count == 0)
     return nullptr;
-  return this->make_parallel_connection (r,*desc,timeout);
+  return this->make_parallel_connection (r, *desc, timeout);
 }
 
 bool

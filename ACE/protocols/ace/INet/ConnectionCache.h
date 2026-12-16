@@ -33,9 +33,9 @@ namespace ACE
               ConnectionKey ();
               virtual ~ConnectionKey ();
 
-              bool operator ==(ConnectionKey const& key) const;
+              bool operator == (ConnectionKey const& key) const;
 
-              bool operator !=(ConnectionKey const& key) const;
+              bool operator != (ConnectionKey const& key) const;
 
               virtual u_long hash () const = 0;
 
@@ -61,11 +61,11 @@ namespace ACE
               ConnectionCacheKey (ConnectionCacheKey const& cachekey);
               virtual ~ConnectionCacheKey ();
 
-              ConnectionCacheKey& operator =(ConnectionCacheKey const& cachekey);
+              ConnectionCacheKey& operator = (ConnectionCacheKey const& cachekey);
 
-              bool operator ==(ConnectionCacheKey const& cachekey) const;
+              bool operator == (ConnectionCacheKey const& cachekey) const;
 
-              bool operator !=(ConnectionCacheKey const& cachekey) const;
+              bool operator != (ConnectionCacheKey const& cachekey) const;
 
               u_long hash () const;
 
@@ -195,7 +195,7 @@ namespace ACE
               /// Returns true if a connection could be successfully
               /// claimed and sets @a connection to the claimed connection.
               /// Returns false otherwise.
-              bool claim_connection(ConnectionKey const& key,
+              bool claim_connection (ConnectionKey const& key,
                                     connection_type*& connection,
                                     factory_type const& connection_factory,
                                     bool wait = true);
@@ -203,14 +203,14 @@ namespace ACE
               /// Release a previously claimed connection making it
               /// available for renewed claiming.
               /// Returns true if the connection was successfully released.
-              bool release_connection(ConnectionKey const& key,
+              bool release_connection (ConnectionKey const& key,
                                     connection_type* connection);
 
               /// Close a previously claimed connection.
               /// Deletes the actual connection object and marks the cache entry
               /// as CLOSED.
               /// Returns true is the connection was successfully closed.
-              bool close_connection(ConnectionKey const& key,
+              bool close_connection (ConnectionKey const& key,
                                     connection_type* connection);
 
               /// Returns true if the cache contains a connection matching
@@ -233,7 +233,7 @@ namespace ACE
               /// Returns true and sets @a connection if successful.
               /// Returns false otherwise.
               /// Does not wait when no connection available.
-              bool claim_existing_connection(ConnectionKey const& key,
+              bool claim_existing_connection (ConnectionKey const& key,
                                              connection_type*& connection,
                                              ConnectionCacheValue::State& state);
 

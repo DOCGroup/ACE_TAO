@@ -15,7 +15,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 CORBA::Policy_ptr
 TAO::Security::PolicyFactory::create_policy (
     CORBA::PolicyType type,
-    CORBA::Any const &value)
+    CORBA::Any const & value)
 {
   // Not all security policies can be created using the
   // ORB::create_policy() mechanism.  Only those that can be created

@@ -13,25 +13,25 @@
 
 snmp_agent::snmp_agent() : agent_(0)
 {
-  ACE_TRACE("snmp_agent::snmp_agent");
+  ACE_TRACE ("snmp_agent::snmp_agent");
 }
 
-snmp_agent::~snmp_agent()
+snmp_agent::~snmp_agent ()
 {
-  ACE_TRACE("snmp_agent::~snmp_agent");
+  ACE_TRACE ("snmp_agent::~snmp_agent");
   delete agent_;
 }
 
 
 int snmp_agent::valid() const
 {
-  ACE_TRACE("snmp_agent::valid");
+  ACE_TRACE ("snmp_agent::valid");
   return (agent_ != 0);
 }
 
-int snmp_agent::set_args(int argc, char *argv[])
+int snmp_agent::set_args (int argc, char *argv[])
 {
-  ACE_TRACE("snmp_agent::set_args");
+  ACE_TRACE ("snmp_agent::set_args");
   unsigned short port = SNMP_AGENT_PORT;
   ACE_TCHAR const *rd = RD_COM;
   ACE_TCHAR const *wr = WR_COM;
@@ -70,7 +70,7 @@ int snmp_agent::set_args(int argc, char *argv[])
    return 0;
 }
 
-int snmp_agent::run()
+int snmp_agent::run ()
 {
   ACE_TRACE("snmp_agent::run");
   ACE_ASSERT(agent_);

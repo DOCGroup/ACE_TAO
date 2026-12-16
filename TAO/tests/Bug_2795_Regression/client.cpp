@@ -42,8 +42,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
   catch (CORBA::Exception const &ex)
     {
-      ACE_ERROR ((LM_ERROR, "Exception caught: %s\"%s\"\n"
-                  , ex._name(), ex._rep_id ()));
+      ACE_ERROR ((LM_ERROR,
+                  "Exception caught: %s\"%s\"\n"
+                  ,
+                  ex._name(),
+                  ex._rep_id ()));
       return 1;
     }
 

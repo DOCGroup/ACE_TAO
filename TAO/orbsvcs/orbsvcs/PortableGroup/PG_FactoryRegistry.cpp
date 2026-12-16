@@ -38,8 +38,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
       ));                             \
   return /* value goes here */
 
-TAO::PG_FactoryRegistry::PG_FactoryRegistry (char const * name)
-  : identity_(name)
+TAO::PG_FactoryRegistry::PG_FactoryRegistry (char const *name)
+  : identity_ (name)
   , orb_ (0)
   , poa_ (0)
   , object_id_ (0)
@@ -58,7 +58,7 @@ TAO::PG_FactoryRegistry::~PG_FactoryRegistry () = default;
 //////////////////////////////////////////////////////
 // PG_FactoryRegistry public, non-CORBA methods
 
-int TAO::PG_FactoryRegistry::parse_args (int argc, ACE_TCHAR * argv[])
+int TAO::PG_FactoryRegistry::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:n:q"));
   int c;
@@ -101,7 +101,7 @@ int TAO::PG_FactoryRegistry::parse_args (int argc, ACE_TCHAR * argv[])
   return 0;
 }
 
-char const * TAO::PG_FactoryRegistry::identity () const
+char const *TAO::PG_FactoryRegistry::identity () const
 {
   return this->identity_.c_str();
 }
@@ -111,7 +111,7 @@ void TAO::PG_FactoryRegistry::_remove_ref ()
   this->quit_state_ = GONE;
 }
 
-int TAO::PG_FactoryRegistry::idle (int & result)
+int TAO::PG_FactoryRegistry::idle (int &result)
 {
   result = 0;
   int quit = 0;
@@ -260,14 +260,14 @@ int TAO::PG_FactoryRegistry::init (CORBA::ORB_ptr orb)
 */
 
 TAO::PG_FactoryRegistry::RoleInfo::RoleInfo(size_t estimated_number_entries)
-  : infos_(static_cast<CORBA::ULong> (estimated_number_entries))
+  : infos_ (static_cast<CORBA::ULong> (estimated_number_entries))
 {
 }
 
 void TAO::PG_FactoryRegistry::register_factory (
-    char const * role,
-    char const * type_id,
-    PortableGroup::FactoryInfo const & factory_info)
+    char const *role,
+    char const *type_id,
+    PortableGroup::FactoryInfo const &factory_info)
 {
   METHOD_ENTRY(TAO::PG_FactoryRegistry::register_factory);
 
@@ -333,8 +333,8 @@ void TAO::PG_FactoryRegistry::register_factory (
 }
 
 void TAO::PG_FactoryRegistry::unregister_factory (
-    char const * role,
-    PortableGroup::Location const & location)
+    char const *role,
+    PortableGroup::Location const &location)
 {
   METHOD_ENTRY(TAO::PG_FactoryRegistry::unregister_factory);
 
@@ -421,8 +421,7 @@ void TAO::PG_FactoryRegistry::unregister_factory (
 }
 
 void TAO::PG_FactoryRegistry::unregister_factory_by_role (
-    char const * role
-  )
+    char const *role)
 {
   METHOD_ENTRY(TAO::PG_FactoryRegistry::unregister_factory_by_role);
 
@@ -466,7 +465,7 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_role (
 }
 
 void TAO::PG_FactoryRegistry::unregister_factory_by_location (
-    PortableGroup::Location const & location)
+    PortableGroup::Location const &location)
 {
   METHOD_ENTRY(TAO::PG_FactoryRegistry::unregister_factory_by_location);
 
@@ -576,7 +575,7 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (
 }
 
 ::PortableGroup::FactoryInfos * TAO::PG_FactoryRegistry::list_factories_by_role (
-    char const * role,
+    char const *role,
     CORBA::String_out type_id)
 {
   METHOD_ENTRY(TAO::PG_FactoryRegistry::list_factories_by_role);
@@ -606,8 +605,7 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (
 }
 
 ::PortableGroup::FactoryInfos * TAO::PG_FactoryRegistry::list_factories_by_location (
-    PortableGroup::Location const & location
-  )
+    PortableGroup::Location const &location)
 {
   METHOD_ENTRY(TAO::PG_FactoryRegistry::list_factories_by_location);
   ::PortableGroup::FactoryInfos_var result;
@@ -651,7 +649,8 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (
 //////////////////////////////
 // Implementation methods
 
-int TAO::PG_FactoryRegistry::write_ior_file(ACE_TCHAR const * outputFile, char const * ior)
+int TAO::PG_FactoryRegistry::write_ior_file (ACE_TCHAR const *outputFile,
+                                             char const *ior)
 {
   int result = -1;
   FILE* out = ACE_OS::fopen (outputFile, "w");

@@ -69,7 +69,7 @@ namespace TAO
 
     /// Set information in the slot table at the given SlotId.
     void set_slot (PortableInterceptor::SlotId identifier,
-                   CORBA::Any const & data) override;
+                   CORBA::Any const &data) override;
     /// @}
 
     CORBA::ORB_ptr _get_orb () override;

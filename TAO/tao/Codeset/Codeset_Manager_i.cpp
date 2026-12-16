@@ -167,7 +167,7 @@ TAO_Codeset_Manager_i::process_service_context (TAO_ServerRequest &request)
     {
       // Convert the Service Context to Codeset Context
       char const *buffer =
-        reinterpret_cast<char const*> (context.context_data.get_buffer ());
+        reinterpret_cast<char const *> (context.context_data.get_buffer ());
 
       TAO_InputCDR cdr (buffer,context.context_data.length ());
       CORBA::Boolean byte_order;
@@ -413,8 +413,8 @@ int
 TAO_Codeset_Manager_i::init_ccs (TAO_Codeset_Descriptor& cd,
                                  CONV_FRAME::CodeSetComponent& cs_comp)
 {
-  cs_comp.conversion_code_sets.length
-    (static_cast<CORBA::ULong> (cd.num_translators()));
+  cs_comp.conversion_code_sets.length (
+    static_cast<CORBA::ULong> (cd.num_translators ()));
 
   CORBA::ULong index;
   TAO_Codeset_Descriptor::Translator_Node *tlist = cd.translators();

@@ -438,7 +438,8 @@ Sender::transmit_file ()
 
   // Header and trailer data for the file.
   // @@ What happens if header and trailer are the same?
-  this->header_and_trailer_.header_and_trailer (std::addressof (this->welcome_message_),
+  this->header_and_trailer_.header_and_trailer (
+                                                std::addressof (this->welcome_message_),
                                                 this->welcome_message_.length (),
                                                 std::addressof (this->welcome_message_),
                                                 this->welcome_message_.length ());

@@ -29,14 +29,10 @@ public:
   virtual ~Bottom_Impl ();
 
   // IDL Interface Methods
-  char * top_quote () override;
-
-  char * left_quote () override;
-
-  char * right_quote () override;
-
-  char * bottom_quote () override;
-
+  char *top_quote () override;
+  char *left_quote () override;
+  char *right_quote () override;
+  char *bottom_quote () override;
   void shutdown () override;
 private:
   CORBA::ORB_var orb_;
@@ -60,11 +56,10 @@ public:
   virtual ~Delegated_Bottom_Impl ();
 
   // IDL Interface Methods.
-  char * top_quote () override;
-  char * left_quote () override;
-  char * right_quote () override;
-  char * bottom_quote () override;
-
+  char *top_quote () override;
+  char *left_quote () override;
+  char *right_quote () override;
+  char *bottom_quote () override;
   void shutdown () override;
 
 private:

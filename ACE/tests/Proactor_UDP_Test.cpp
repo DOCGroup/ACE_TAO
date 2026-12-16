@@ -1303,7 +1303,7 @@ Connector::Connector (TestData *tester)
 }
 
 int
-Connector::start (ACE_INET_Addr const& addr, int num)
+Connector::start (ACE_INET_Addr const & addr, int num)
 {
   ACE_OS::sleep(3);  // Let Master get going
   if (num > MAX_CLIENTS)

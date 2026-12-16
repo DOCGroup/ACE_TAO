@@ -133,7 +133,7 @@ namespace TAO
      * @return bool true if found
      */
     int find_group_with_name (
-      char const* group_name,
+      char const * group_name,
       ::TAO::PG_Object_Group *& group);
 
     /**

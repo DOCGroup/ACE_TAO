@@ -34,7 +34,7 @@ ssize_t
 ACE::HTBP::Stream::recv (void *buf,
                          size_t n,
                          int flags,
-                         ACE_Time_Value const *timeout) const
+                         ACE_Time_Value const* timeout) const
 {
   if (this->session_->inbound() == 0)
     {
@@ -52,7 +52,7 @@ ACE::HTBP::Stream::recv (void *buf,
 ssize_t
 ACE::HTBP::Stream::recv (void *buf,
                          size_t n,
-                         ACE_Time_Value const *timeout) const
+                         ACE_Time_Value const* timeout) const
 {
   if (this->session_->inbound() == 0)
     {
@@ -70,7 +70,7 @@ ACE::HTBP::Stream::recv (void *buf,
 ssize_t
 ACE::HTBP::Stream::recvv (iovec iov[],
                   int iovcnt,
-                  ACE_Time_Value const *timeout) const
+                  ACE_Time_Value const* timeout) const
 {
   if (this->session_->inbound() == 0)
     {
@@ -86,7 +86,7 @@ ACE::HTBP::Stream::recvv (iovec iov[],
 
 ssize_t
 ACE::HTBP::Stream::recvv (iovec *io_vec,
-                  ACE_Time_Value const *timeout) const
+                  ACE_Time_Value const* timeout) const
 {
   if (this->session_->inbound() == 0)
     {
@@ -115,7 +115,7 @@ ssize_t
 ACE::HTBP::Stream::send (const void *buf,
                  size_t n,
                  int flags,
-                 ACE_Time_Value const *timeout) const
+                 ACE_Time_Value const* timeout) const
 {
   if (this->session_->outbound() == 0)
     {
@@ -133,7 +133,7 @@ ACE::HTBP::Stream::send (const void *buf,
 ssize_t
 ACE::HTBP::Stream::send (const void *buf,
                  size_t n,
-                 ACE_Time_Value const *timeout) const
+                 ACE_Time_Value const* timeout) const
 {
   if (this->session_->outbound() == 0)
     {
@@ -148,7 +148,7 @@ ACE::HTBP::Stream::send (const void *buf,
 ssize_t
 ACE::HTBP::Stream::sendv (const iovec iov[],
                   int iovcnt,
-                  ACE_Time_Value const *timeout) const
+                  ACE_Time_Value const* timeout) const
 {
   if (this->session_->outbound() == 0)
     {
@@ -181,7 +181,7 @@ ssize_t
 ACE::HTBP::Stream::recv_n (void *,
                    size_t ,
                    int ,
-                   ACE_Time_Value const *,
+                   ACE_Time_Value const*,
                    size_t *) const
 {
   errno = ENOTSUP;
@@ -194,7 +194,7 @@ ACE::HTBP::Stream::recv_n (void *,
 ssize_t
 ACE::HTBP::Stream::recv_n (void *,
                    size_t ,
-                   ACE_Time_Value const *,
+                   ACE_Time_Value const*,
                    size_t *) const
 {
   errno = ENOTSUP;
@@ -207,7 +207,7 @@ ACE::HTBP::Stream::recv_n (void *,
 ssize_t
 ACE::HTBP::Stream::recvv_n (iovec [],
                    int ,
-                   ACE_Time_Value const *,
+                   ACE_Time_Value const*,
                    size_t *) const
 {
   errno = ENOTSUP;
@@ -221,7 +221,7 @@ ssize_t
 ACE::HTBP::Stream::send_n (const void *,
                    size_t ,
                    int ,
-                   ACE_Time_Value const *,
+                   ACE_Time_Value const*,
                    size_t *) const
 {
   errno = ENOTSUP;
@@ -234,7 +234,7 @@ ACE::HTBP::Stream::send_n (const void *,
 ssize_t
 ACE::HTBP::Stream::send_n (const void *,
                    size_t ,
-                   ACE_Time_Value const *,
+                   ACE_Time_Value const*,
                    size_t *) const
 {
   errno = ENOTSUP;
@@ -248,7 +248,7 @@ ACE::HTBP::Stream::send_n (const void *,
   /// operation to reduce the domain-crossing penalty.
 ssize_t
 ACE::HTBP::Stream::send_n (const ACE_Message_Block *,
-                   ACE_Time_Value const *,
+                   ACE_Time_Value const*,
                    size_t *) const
 {
   errno = ENOTSUP;
@@ -261,7 +261,7 @@ ACE::HTBP::Stream::send_n (const ACE_Message_Block *,
 ssize_t
 ACE::HTBP::Stream::sendv_n (const iovec [],
                     int,
-                    ACE_Time_Value const *,
+                    ACE_Time_Value const*,
                     size_t *) const
 {
   errno = ENOTSUP;

@@ -25,7 +25,7 @@
 class EC_Test_Export EC_Counting_Consumer : public POA_RtecEventComm::PushConsumer
 {
 public:
-  EC_Counting_Consumer (char const* name);
+  EC_Counting_Consumer (char const *name);
 
   /// Simple connect/disconnect methods..
   void connect (RtecEventChannelAdmin::ConsumerAdmin_ptr consumer_admin,
@@ -40,7 +40,7 @@ public:
   // = The RtecEventComm::PushConsumer methods
 
   /// The skeleton methods.
-  void push (RtecEventComm::EventSet const& events) override;
+  void push (RtecEventComm::EventSet const & events) override;
   void disconnect_push_consumer () override;
 
   /// Keep track of the number of events received.
@@ -54,7 +54,7 @@ protected:
   RtecEventChannelAdmin::ProxyPushSupplier_var supplier_proxy_;
 
   /// The name
-  char const* name_;
+  char const *name_;
 };
 
 #endif /* ECT_CONSUMER_H */

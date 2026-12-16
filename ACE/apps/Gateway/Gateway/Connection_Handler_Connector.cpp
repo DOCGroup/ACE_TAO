@@ -49,7 +49,8 @@ Connection_Handler_Connector::initiate_connection (Connection_Handler *connectio
     {
       connection_handler->state (Connection_Handler::ESTABLISHED);
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) connected to %s on %H\n"),
-                  addr_buf, connection_handler->get_handle ()));
+                  addr_buf,
+                  connection_handler->get_handle ()));
     }
   return 0;
 }

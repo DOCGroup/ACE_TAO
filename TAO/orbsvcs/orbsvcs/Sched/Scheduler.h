@@ -218,8 +218,8 @@ public:
   /// (debug)
   void output_level (const u_int level) { output_level_ = level; }
 
-  static int add_dependency(RT_Info* rt_info,
-                            Dependency_Info const& d);
+  static int add_dependency (RT_Info *rt_info,
+                             Dependency_Info const &d);
 
   static int number_of_dependencies(RT_Info* rt_info);
   static int number_of_dependencies(RT_Info& rt_info);
@@ -229,9 +229,8 @@ public:
 
   /// provide the thread priority and queue type for the given priority level
   virtual int dispatch_configuration (Preemption_Priority const &p_priority,
-                                      OS_Thread_Priority& priority,
-                                      Dispatching_Type & d_type);
-
+                                      OS_Thread_Priority &priority,
+                                      Dispatching_Type &d_type);
 
 protected:
   ACE_Scheduler ();

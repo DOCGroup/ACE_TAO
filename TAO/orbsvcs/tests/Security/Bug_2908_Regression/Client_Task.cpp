@@ -2,9 +2,9 @@
 #include "MessengerC.h"
 
 Client_Task::Client_Task (
-        CORBA::ORB_ptr corb,
-        Messenger_ptr messenger,
-        ACE_Thread_Manager *thr_mgr)
+  CORBA::ORB_ptr corb,
+  Messenger_ptr messenger,
+  ACE_Thread_Manager *thr_mgr)
   : ACE_Task_Base (thr_mgr)
     , result_ (0)
     , corb_ (CORBA::ORB::_duplicate (corb))
@@ -20,12 +20,12 @@ Client_Task::svc ()
       // call message
       messenger_->call_message("user");
     }
-  catch(CORBA::NO_PERMISSION const& ex)
+  catch (CORBA::NO_PERMISSION const &ex)
     {
       result_ = 1;
       ex._tao_print_exception ("ERROR: Caught CORBA::NO_PERMISSION exception");
     }
-  catch(CORBA::Exception const &ex)
+  catch (CORBA::Exception const &ex)
     {
       result_ = 1;
       ex._tao_print_exception ("Caught exception:");

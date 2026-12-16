@@ -163,7 +163,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
   int status = 0;
 
-  ACE_Service_Config::static_svcs ()->insert (std::addressof (ace_svc_desc_MIF_DT_Creator));
+  ACE_Service_Config::static_svcs ()->insert (
+    std::addressof (ace_svc_desc_MIF_DT_Creator));
 
   try
     {
@@ -171,7 +172,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
          "%t Main Thread\n"));
       DT_TEST::instance ()->run (argc, argv);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Caught exception:");
       status = 1;

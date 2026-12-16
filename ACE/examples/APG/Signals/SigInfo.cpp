@@ -16,7 +16,9 @@ public:
   { }
 
   // Listing A code/ch11
-  int handle_signal (int signum, siginfo_t * siginfo = nullptr, ucontext_t * = nullptr) override
+  int handle_signal (int signum,
+                     siginfo_t *siginfo = nullptr,
+                     ucontext_t * = nullptr) override
   {
     ACE_DEBUG ((LM_INFO, ACE_TEXT ("Received signal [%S]\n"),
                 signum));

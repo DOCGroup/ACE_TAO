@@ -66,7 +66,7 @@ static int
 parse_args (int argc,
             ACE_TCHAR **argv)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("qxn:k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("qxn:k:"));
   int c {};
 
   while ((c = get_opts ()) != -1)
@@ -113,7 +113,7 @@ parse_args (int argc,
 
 int
 ACE_TMAIN (int argc,
-      ACE_TCHAR **argv)
+           ACE_TCHAR **argv)
 {
   int result {};
   try
@@ -149,8 +149,7 @@ ACE_TMAIN (int argc,
 
       client_var client_object = client::_narrow (object_act.in ());
 
-      Client_Task client_tasks (client_object.in (),
-                                server.in ());
+      Client_Task client_tasks (client_object.in (), server.in ());
 
       client_tasks.svc ();
 

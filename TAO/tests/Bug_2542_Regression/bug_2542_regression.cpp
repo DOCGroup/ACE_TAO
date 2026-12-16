@@ -1,7 +1,8 @@
 #include "TestC.h"
 #include "tao/CodecFactory/CodecFactory.h"
 
-int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -22,7 +23,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::OctetSeq_var bin = codec->encode (any_o);
       CORBA::Any_var any_n = codec->decode (bin.in ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught a CORBA exception\n");
       return 1;

@@ -333,7 +333,7 @@ public:
    * exercised wrt alignment, because this constructor will *not* work
    * if the buffer is unproperly aligned.
    */
-  TAO_InputCDR (char const* buf,
+  TAO_InputCDR (char const *buf,
                 size_t bufsiz,
                 int byte_order = ACE_CDR_BYTE_ORDER,
                 ACE_CDR::Octet major_version = TAO_DEF_GIOP_MAJOR,
@@ -488,9 +488,9 @@ TAO_Export CORBA::Boolean operator<< (TAO_OutputCDR &os,
 TAO_Export CORBA::Boolean operator<< (TAO_OutputCDR &os,
                                       ACE_CDR::Fixed const &x);
 TAO_Export CORBA::Boolean operator<< (TAO_OutputCDR &os,
-                                      CORBA::Char const* x);
+                                      CORBA::Char const *x);
 TAO_Export CORBA::Boolean operator<< (TAO_OutputCDR &os,
-                                      CORBA::WChar const* x);
+                                      CORBA::WChar const *x);
 TAO_Export CORBA::Boolean operator<< (TAO_OutputCDR &os,
                                       ACE_OutputCDR::from_string x);
 TAO_Export CORBA::Boolean operator<< (TAO_OutputCDR &os,

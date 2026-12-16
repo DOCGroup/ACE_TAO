@@ -23,7 +23,7 @@ ClientRequestInterceptor2::destroy ()
 
 void
 ClientRequestInterceptor2::send_request (
-      PortableInterceptor::ClientRequestInfo_ptr ri)
+    PortableInterceptor::ClientRequestInfo_ptr ri)
 {
   CORBA::String_var op = ri->operation ();
 
@@ -58,7 +58,7 @@ ClientRequestInterceptor2::send_request (
                   number,
                   this->slot_id_));
     }
-  catch (PortableInterceptor::InvalidSlot const& ex)
+  catch (PortableInterceptor::InvalidSlot const &ex)
     {
       ex._tao_print_exception ("Exception thrown in ""send_request()\n");
 

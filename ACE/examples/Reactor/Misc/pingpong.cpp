@@ -54,8 +54,7 @@ public:
   ACE_HANDLE get_handle () const override;
   int handle_input (ACE_HANDLE) override;
   int handle_output (ACE_HANDLE) override;
-  int handle_timeout (ACE_Time_Value const &,
-                              void const *) override;
+  int handle_timeout (ACE_Time_Value const &, void const *) override;
   int handle_close (ACE_HANDLE handle,
                             ACE_Reactor_Mask close_mask) override;
 private:
@@ -93,8 +92,7 @@ Ping_Pong::get_handle () const
 }
 
 int
-Ping_Pong::handle_close (ACE_HANDLE,
-                         ACE_Reactor_Mask)
+Ping_Pong::handle_close (ACE_HANDLE, ACE_Reactor_Mask)
 {
   delete this; // Cleanup when we're removed from the reactor.
   return 0;
@@ -179,8 +177,7 @@ Ping_Pong::handle_output (ACE_HANDLE)
 }
 
 int
-Ping_Pong::handle_timeout (ACE_Time_Value const &,
-                           void const *)
+Ping_Pong::handle_timeout (ACE_Time_Value const &, void const *)
 {
   this->set (1);
   return 0;

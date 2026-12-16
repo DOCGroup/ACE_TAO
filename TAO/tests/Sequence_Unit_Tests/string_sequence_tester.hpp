@@ -35,7 +35,7 @@ struct string_sequence_test_helpers<char>
 
   static bool compare_test_string(char const * value)
   {
-    return std::strcmp(test_string(), value) == 0;
+    return std::strcmp (test_string (), value) == 0;
   }
 
   inline static char * to_string(CORBA::ULong i)
@@ -50,12 +50,12 @@ struct string_sequence_test_helpers<char>
   {
     std::ostringstream os;
     os << i;
-    return std::strcmp(os.str().c_str(), value) == 0;
+    return std::strcmp (os.str ().c_str (), value) == 0;
   }
 
   inline static bool compare_empty(char const * value)
   {
-    return std::strcmp(value, "") == 0;
+    return std::strcmp (value, "") == 0;
   }
 };
 

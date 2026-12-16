@@ -13,7 +13,7 @@ namespace Test
   {
   public:
     // = The skeleton methods
-    void send_stuff (char const* str,
+    void send_stuff (char const *str,
                              CORBA::Boolean flag) override
     {
       ACE_DEBUG ((LM_DEBUG,

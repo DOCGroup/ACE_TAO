@@ -55,7 +55,7 @@ public:
 
   /// Set the capacity alarm thresholds
   virtual void
-    set_capacity_alarm_thresholds (DsLogAdmin::CapacityAlarmThresholdList const& thresholds) = 0;
+    set_capacity_alarm_thresholds (DsLogAdmin::CapacityAlarmThresholdList const &thresholds) = 0;
 
   /// Gets the forwarding state
   virtual DsLogAdmin::ForwardingState
@@ -70,7 +70,7 @@ public:
 
   /// Set the log duration.
   virtual void
-    set_interval (DsLogAdmin::TimeInterval const& interval) = 0;
+    set_interval (DsLogAdmin::TimeInterval const &interval) = 0;
 
   /// Get the log full action
   virtual DsLogAdmin::LogFullActionType
@@ -86,7 +86,7 @@ public:
 
   /// Set the list of the QoS properties supported by the log.
   virtual void
-    set_log_qos (DsLogAdmin::QoSList const& qos) = 0;
+    set_log_qos (DsLogAdmin::QoSList const &qos) = 0;
 
   /// Gets the max record life
   virtual CORBA::ULong
@@ -110,7 +110,7 @@ public:
 
   /// Set the weekly scheduling parameters.
   virtual void
-    set_week_mask (DsLogAdmin::WeekMask const& masks) = 0;
+    set_week_mask (DsLogAdmin::WeekMask const &masks) = 0;
   /// @}
 
   /// @name LogRecordStore status methods
@@ -150,14 +150,14 @@ public:
   /// Set single record attributes.
   virtual void
     set_record_attribute (DsLogAdmin::RecordId id,
-                          DsLogAdmin::NVList const & attr_list) = 0;
+                          DsLogAdmin::NVList const &attr_list) = 0;
 
   /// Set the attributes of all records that matches the
   /// constraints with same attr_list.
   virtual CORBA::ULong
-    set_records_attribute (char const * grammar,
-                           char const * c,
-                           DsLogAdmin::NVList const & attr_list) = 0;
+    set_records_attribute (char const *grammar,
+                           char const *c,
+                           DsLogAdmin::NVList const &attr_list) = 0;
 
   /// Get the attributes of the record with ID @a id. Raises
   /// DsLogAdmin::InvalidRecordId
@@ -172,8 +172,8 @@ public:
   /// Returns all records in the log that match the given constraint
   /// @a c.
   virtual DsLogAdmin::RecordList*
-    query (char const * grammar,
-           char const * c,
+    query (char const *grammar,
+           char const *c,
            DsLogAdmin::Iterator_out i) = 0;
 
   /// Retrieve @a how_many records from time @a from_time using iterator
@@ -185,24 +185,23 @@ public:
 
   /// Returns the number of records matching constraint @a c.
   virtual CORBA::ULong
-    match (char const * grammar,
-           char const * c) = 0;
+    match (char const *grammar,
+           char const *c) = 0;
 
   /// Delete records matching constraint @a c.
   virtual CORBA::ULong
-    delete_records (char const * grammar,
-                    char const * c) = 0;
+    delete_records (char const *grammar,
+                    char const *c) = 0;
 
   /// Delete records matching IDs in @a ids.
   virtual CORBA::ULong
-    delete_records_by_id (DsLogAdmin::RecordIdList const & ids) = 0;
-
+    delete_records_by_id (DsLogAdmin::RecordIdList const &ids) = 0;
 
   virtual CORBA::ULong
     remove_old_records () = 0;
 
   /// Read-Write Lock
-  virtual ACE_SYNCH_RW_MUTEX& lock() = 0;
+  virtual ACE_SYNCH_RW_MUTEX &lock () = 0;
   /// @}
 
 protected:

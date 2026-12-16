@@ -183,12 +183,12 @@ public:
   bool no_leaders_available ();
 
   /// Set the new leader generator.
-  void set_new_leader_generator(TAO_New_Leader_Generator *new_leader_generator);
+  void set_new_leader_generator (TAO_New_Leader_Generator *new_leader_generator);
 
   /// Method to support deferring an event till later (f.i. in
   /// cases where transport()->wait_strategy()->can_process_upcalls()
   /// returns false).
-  int defer_event (ACE_Event_Handler*);
+  int defer_event (ACE_Event_Handler *);
 
 private:
   /// Shortcut to obtain the TSS resources of the orb core.

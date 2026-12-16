@@ -13,7 +13,7 @@
 class SignalableTask : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
-  int handle_signal (int signum, siginfo_t *  = nullptr, ucontext_t * = nullptr) override
+  int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override
   {
     if (signum == SIGUSR1)
       {
@@ -41,8 +41,8 @@ public:
           process_message (mb);
       }
 
-      ACE_NOTREACHED (return 0);
-    }
+    ACE_NOTREACHED (return 0);
+  }
 
   void handle_alert ();
   void process_message (ACE_Message_Block *mb);

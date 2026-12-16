@@ -26,7 +26,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
           ior_output_file = get_opts.opt_arg ();
           break;
         case '?':
-          default:
+        default:
           ACE_ERROR_RETURN ((LM_ERROR,
                            "usage:  %s "
                            "-i <iorfile>"
@@ -40,7 +40,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -152,7 +152,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught an exception in server:");
       return 1;

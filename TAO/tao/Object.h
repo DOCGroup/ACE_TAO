@@ -117,7 +117,7 @@ namespace CORBA
 
     /// The repository ID for the most derived class, this is an
     /// implementation method and does no remote invocations!
-    virtual char const* _interface_repository_id () const;
+    virtual char const *_interface_repository_id () const;
 
     /**
      * Return a (potentially non-unique) hash value for this object.
@@ -189,11 +189,11 @@ namespace CORBA
     CORBA::Policy_ptr _get_cached_policy (TAO_Cached_Policy_Type type);
 
     CORBA::Object_ptr _set_policy_overrides (
-      CORBA::PolicyList const & policies,
+      CORBA::PolicyList const &policies,
       CORBA::SetOverrideType set_add);
 
     CORBA::PolicyList * _get_policy_overrides (
-      CORBA::PolicyTypeSeq const & types);
+      CORBA::PolicyTypeSeq const &types);
 
     CORBA::Boolean _validate_connection (
       CORBA::PolicyList_out inconsistent_policies);
@@ -309,7 +309,7 @@ namespace CORBA
     /// @note This method is intended to be used by classes that
     /// implement Smart Proxies and no others.
     virtual char* convert_to_ior (bool use_omg_ior_format,
-                                  char const* ior_prefix) const;
+                                  char const *ior_prefix) const;
 
     /// Wrapper for _remove_ref(), naming convention for templatizing.
     void _decr_refcount ();
@@ -328,7 +328,7 @@ namespace CORBA
 
   private:
     Object (Object const &) = delete;
-    Object &operator = (Object const &) = delete;
+    Object &operator= (Object const &) = delete;
 
   private:
     /// Specify whether this is a local object or not.
@@ -412,7 +412,7 @@ extern
   (*_TAO_Object_Proxy_Broker_Factory_function_pointer) ();
 
 TAO_Export CORBA::Boolean
-operator<< (TAO_OutputCDR&, CORBA::Object const*);
+operator<< (TAO_OutputCDR&, CORBA::Object const *);
 
 TAO_Export CORBA::Boolean
 operator>> (TAO_InputCDR&, CORBA::Object *&);

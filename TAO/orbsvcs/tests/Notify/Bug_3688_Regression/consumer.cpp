@@ -7,7 +7,7 @@ int runtime = 5; //sec
 
 
 namespace CosNotifyCommImpl{
-  class StructuredPushConsumer: public virtual POA_CosNotifyComm:: StructuredPushConsumer
+  class StructuredPushConsumer : public virtual POA_CosNotifyComm::StructuredPushConsumer
   {
   public:
     StructuredPushConsumer () : received_ (false) {};
@@ -19,19 +19,18 @@ namespace CosNotifyCommImpl{
       received_ = true;
       std::cout << "Received an event...," << std::endl;
       std::cout << "event.header.fixed_header.event_type.domain_name = "
-        << event.header.fixed_header.event_type.domain_name
-        << std::endl;
+                << event.header.fixed_header.event_type.domain_name << std::endl;
       std::cout << "event.header.fixed_header.event_type.type_name = "
         << event.header.fixed_header.event_type.type_name
         << std::endl;
     };
 
-    void disconnect_structured_push_consumer() override
+    void disconnect_structured_push_consumer () override
     {};
 
     void offer_change (
-      CosNotification::EventTypeSeq const &,
-      CosNotification::EventTypeSeq const &) override
+      CosNotification::EventTypeSeq const&,
+      CosNotification::EventTypeSeq const&) override
     {};
 
     bool received_events ()
@@ -66,7 +65,8 @@ int parse_args (int argc, ACE_TCHAR *argv[])
   return 0; // successful parse
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
   {

@@ -114,8 +114,7 @@ Receiver::init (int,
   // Register the mmdevice with the naming service.
   CosNaming::Name name (1);
   name.length (1);
-  name [0].id =
-    CORBA::string_dup ("Receiver");
+  name[0].id = CORBA::string_dup ("Receiver");
 
   if (this->naming_client_.init (TAO_AV_CORE::instance ()->orb ()) != 0)
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -159,7 +158,7 @@ parse_args (int argc,
 
 int
 ACE_TMAIN (int argc,
-      ACE_TCHAR *argv[])
+           ACE_TCHAR *argv[])
 {
   try
     {
@@ -223,7 +222,7 @@ ACE_TMAIN (int argc,
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("receiver::init");
       return -1;

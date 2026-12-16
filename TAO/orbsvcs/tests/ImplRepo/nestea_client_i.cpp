@@ -118,13 +118,13 @@ Nestea_Client_i::init (int argc, ACE_TCHAR **argv)
       CORBA::Object_var server_object =
         this->orb_->string_to_object (this->server_key_);
 
-      this->server_ = Nestea_Bookshelf::_narrow (server_object.in());
+      this->server_ = Nestea_Bookshelf::_narrow (server_object.in ());
 
       if (CORBA::is_nil (server_object.in ()))
         ACE_ERROR_RETURN ((LM_ERROR,
           "Error: invalid server key <%s>\n", this->server_key_), -1);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Nestea_Client_i::init");
       return -1;

@@ -14,7 +14,7 @@ parse_args (int argc,
   ACE_Get_Opt opts (argc, argv, ACE_TEXT("f:"));
 
   int c;
-  while ((c= opts ()) != -1)
+  while ((c = opts ()) != -1)
     {
       switch (c)
         {
@@ -98,13 +98,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
           current->end_scheduling_segment (name);
         }
-      catch (CORBA::THREAD_CANCELLED const& )
+      catch (CORBA::THREAD_CANCELLED const &)
         {
           ACE_DEBUG ((LM_DEBUG,
             "Distributable Thread Cancelled - Expected Exception\n"));
           server->shutdown ();
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const & ex)
         {
           ex._tao_print_exception ("Caught exception:");
 
@@ -113,7 +113,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Caught unexpected exception:");
 

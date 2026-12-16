@@ -77,7 +77,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
         }
         catch (Quoter::Invalid_Stock_Symbol &) {
           cerr << "Invalid stock symbol <"
-                    << argv[i] << ">" << endl;
+               << argv[i] << ">" << endl;
         }
         ACE_Time_Value tv (0, 500000);
         ACE_OS::sleep (tv);

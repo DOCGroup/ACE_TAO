@@ -13,7 +13,7 @@ class OrbTask : public ACE_Task_Base
 {
 public:
   OrbTask(CORBA::ORB_ptr orb, unsigned num_threads = 1);
-  ~OrbTask() override = default;
+  ~OrbTask () override = default;
 
   int open(void* x = 0) override;
   int svc() override;

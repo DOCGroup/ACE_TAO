@@ -21,7 +21,7 @@ sorter (const void* a, const void* b)
 
 // It's reasonable to assume that there is only one event channel
 // factory and that we know its name.
-class MonitorTestInterface_i: public virtual POA_MonitorTestInterface
+class MonitorTestInterface_i : public virtual POA_MonitorTestInterface
 {
 public:
   MonitorTestInterface_i (
@@ -61,38 +61,38 @@ MonitorTestInterface_i::running (MonitorTestInterface::Which proc)
         nsm_->get_statistic (NotifyMonitoringExt::EventChannelFactoryNames);
       list = data->data_union.list ();
 
-      if (list.length () != 1)
-        {
-          ACE_ERROR ((LM_ERROR,
-                      "ERROR: There should be only one Event "
-                      "Channel Factory\n"));
-        }
+        if (list.length () != 1)
+          {
+            ACE_ERROR ((LM_ERROR,
+                        "ERROR: There should be only one Event "
+                        "Channel Factory\n"));
+          }
 
-      this->base_ = list[0];
-      this->base_ += "/";
-      str = this->base_ + NotifyMonitoringExt::ActiveEventChannelCount;
-      data = this->nsm_->get_statistic (str.c_str ());
-      num = data->data_union.num ();
+        this->base_ = list[0];
+        this->base_ += "/";
+        str = this->base_ + NotifyMonitoringExt::ActiveEventChannelCount;
+        data = this->nsm_->get_statistic (str.c_str ());
+        num = data->data_union.num ();
 
-      if (!ACE::is_equal (num.dlist[0].value, 0.0))
-        {
-          ACE_ERROR ((LM_ERROR,
-                      "ERROR: There should be no active Event "
-                      "Channels\n"));
-        }
+        if (!ACE::is_equal (num.dlist[0].value, 0.0))
+          {
+            ACE_ERROR ((LM_ERROR,
+                        "ERROR: There should be no active Event "
+                        "Channels\n"));
+          }
 
-      str = this->base_ + NotifyMonitoringExt::InactiveEventChannelCount;
-      data = this->nsm_->get_statistic (str.c_str ());
-      num = data->data_union.num ();
+        str = this->base_ + NotifyMonitoringExt::InactiveEventChannelCount;
+        data = this->nsm_->get_statistic (str.c_str ());
+        num = data->data_union.num ();
 
-      if (!ACE::is_equal (num.dlist[0].value, 0.0))
-        {
-          ACE_ERROR ((LM_ERROR,
-                      "ERROR: There should be no inactive Event "
-                      "Channels\n"));
-        }
+        if (!ACE::is_equal (num.dlist[0].value, 0.0))
+          {
+            ACE_ERROR ((LM_ERROR,
+                        "ERROR: There should be no inactive Event "
+                        "Channels\n"));
+          }
 
-      break;
+        break;
       }
     case MonitorTestInterface::Consumer:
       {
@@ -100,12 +100,12 @@ MonitorTestInterface_i::running (MonitorTestInterface::Which proc)
       data = nsm_->get_statistic (str.c_str ());
       list = data->data_union.list ();
 
-      if (list.length () != 1)
-        {
-          ACE_ERROR ((LM_ERROR,
-                      "ERROR: There should be only one active "
-                      "Event Channel\n"));
-        }
+        if (list.length () != 1)
+          {
+            ACE_ERROR ((LM_ERROR,
+                        "ERROR: There should be only one active "
+                        "Event Channel\n"));
+          }
 
         // Base will now be the factory plus the event channel.
       this->base_ = list[0];
@@ -415,10 +415,8 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       ACE_NEW_RETURN (mti, MonitorTestInterface_i (nsm.in ()), 1);
       PortableServer::ServantBase_var owner_transfer (mti);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      CORBA::Object_var poa_object = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       PortableServer::ObjectId_var id = root_poa->activate_object (mti);
       CORBA::Object_var object = root_poa->id_to_reference (id.in ());

@@ -134,7 +134,7 @@ TAO::Any_Dual_Impl_T<T>::extract (CORBA::Any const & any,
 
       return replace (for_reading, any, destructor, any_tc, _tao_elem);
     }
-  catch (::CORBA::Exception const&)
+  catch (::CORBA::Exception const &)
     {
     }
 

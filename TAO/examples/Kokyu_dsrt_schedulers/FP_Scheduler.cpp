@@ -74,7 +74,7 @@ Fixed_Priority_Scheduler::Fixed_Priority_Scheduler (
   Kokyu::DSRT_Dispatcher_Factory<FP_Scheduler_Traits>::DSRT_Dispatcher_Auto_Ptr
     tmp( Kokyu::DSRT_Dispatcher_Factory<FP_Scheduler_Traits>::
          create_DSRT_dispatcher (config) );
-  kokyu_dispatcher_ = std::move(tmp);
+  kokyu_dispatcher_ = std::move (tmp);
 
   CORBA::Object_var object =
     orb->resolve_initial_references ("RTScheduler_Current");
@@ -117,8 +117,7 @@ Fixed_Priority_Scheduler::shutdown ()
 
 FP_Scheduling::SegmentSchedulingParameterPolicy_ptr
 Fixed_Priority_Scheduler::create_segment_scheduling_parameter (
-        FP_Scheduling::SegmentSchedulingParameter const & value
-      )
+        FP_Scheduling::SegmentSchedulingParameter const & value)
 {
   FP_Scheduling::SegmentSchedulingParameterPolicy_ptr
     segment_sched_param_policy;
@@ -136,7 +135,7 @@ Fixed_Priority_Scheduler::create_segment_scheduling_parameter (
 }
 
 void
-Fixed_Priority_Scheduler::begin_new_scheduling_segment (RTScheduling::Current::IdType const& guid,
+Fixed_Priority_Scheduler::begin_new_scheduling_segment (RTScheduling::Current::IdType const & guid,
                                              char const *,
                                              CORBA::Policy_ptr sched_policy,
                                              CORBA::Policy_ptr)
@@ -183,7 +182,7 @@ Fixed_Priority_Scheduler::begin_nested_scheduling_segment (RTScheduling::Current
 
 void
 Fixed_Priority_Scheduler::update_scheduling_segment (RTScheduling::Current::IdType const &guid,
-                                          char const* name,
+                                          char const *name,
                                           CORBA::Policy_ptr sched_policy,
                                           CORBA::Policy_ptr implicit_sched_param)
 {

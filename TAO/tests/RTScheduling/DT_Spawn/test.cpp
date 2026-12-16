@@ -53,12 +53,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             0,
                             0);
         }
-      catch (CORBA::BAD_INV_ORDER const& )
+      catch (CORBA::BAD_INV_ORDER const &)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Spawn should be in the context of a Scheduling Segment - Expected Exception\n"));
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const & ex)
         {
           ex._tao_print_exception ("\n");
         }
@@ -105,7 +105,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Caught Exception\n");
     }

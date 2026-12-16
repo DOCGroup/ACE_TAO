@@ -18,7 +18,7 @@
 
 #include "Library.h"
 
-MPC_Generator::MPC_Generator (ACE_CString const& libname)
+MPC_Generator::MPC_Generator (ACE_CString const &libname)
   : mpcfile_(),
     libname_(libname),
     mpcfilename_()
@@ -31,13 +31,13 @@ MPC_Generator::~MPC_Generator ()
 }
 
 void
-MPC_Generator::write_file (ACE_CString const& file)
+MPC_Generator::write_file (ACE_CString const &file)
 {
   mpcfile_ << "    " << file << ".cpp" << endl;
 }
 
 void
-MPC_Generator::write_prolog (ACE_CString const& path)
+MPC_Generator::write_prolog (ACE_CString const &path)
 {
   ACE_CString fname (path + "/" + mpcfilename_);
   ACE_DEBUG ((LM_DEBUG, "writing file %s\n",fname.c_str()));
@@ -86,7 +86,7 @@ MPC_Generator::write_projectinfo()
 }
 
 //-----------------------------------------------------------------------------
-MPC_ACE_Dep_Lib::MPC_ACE_Dep_Lib (ACE_CString const& libname)
+MPC_ACE_Dep_Lib::MPC_ACE_Dep_Lib (ACE_CString const &libname)
   : MPC_Generator(libname)
 {}
 
@@ -105,7 +105,7 @@ MPC_ACE_Dep_Lib::write_projectinfo()
 }
 
 //-----------------------------------------------------------------------------
-MPC_TAO_Lib::MPC_TAO_Lib (ACE_CString const& libname)
+MPC_TAO_Lib::MPC_TAO_Lib (ACE_CString const &libname)
   : MPC_ACE_Dep_Lib(libname)
 {}
 
@@ -124,7 +124,7 @@ MPC_TAO_Lib::write_projectinfo()
 }
 
 //-----------------------------------------------------------------------------
-MPC_TAO_Dep_Lib::MPC_TAO_Dep_Lib (ACE_CString const& libname)
+MPC_TAO_Dep_Lib::MPC_TAO_Dep_Lib (ACE_CString const &libname)
   : MPC_TAO_Lib(libname)
 {}
 
@@ -156,7 +156,7 @@ MPC_TAO_Dep_Lib::write_projectinfo()
 //-----------------------------------------------------------------------------
 
 Library::Library (char const *name)
-  : name_(name),
+  : name_ (name),
     path_(),
     num_modules_(0),
     num_exports_(0),
@@ -243,7 +243,7 @@ Library::load_modules ()
 
   struct dirent **dent;
   num_modules_ = ACE_OS::scandir(ACE_TEXT_CHAR_TO_TCHAR (subdir.c_str()),
-                                 &dent,selector,comparator);
+                                 &dent, selector, comparator);
 
   if (num_modules_ > 0) {
     modules_ = new Obj_Module * [num_modules_];
@@ -251,12 +251,12 @@ Library::load_modules ()
       ACE_CString ent_name (ACE_TEXT_ALWAYS_CHAR (dent[i]->d_name));
       modules_[i] = new Obj_Module(ent_name);
       modules_[i]->add_source (ACE_CString(subdir + "/" + ent_name).c_str());
-      ACE_OS::free(dent[i]);
+      ACE_OS::free (dent[i]);
     };
   }
 
   if (num_modules_ > -1)
-    ACE_OS::free(dent);
+    ACE_OS::free (dent);
 }
 
 void
@@ -265,25 +265,25 @@ Library::resolve (Sig_List &undefs)
   if (num_modules_ < 1)
     return;
 
-  for (Signature const *uname = undefs.first();
-       undefs.hasmore();
-       uname = undefs.next()) {
+  for (Signature const *uname = undefs.first ();
+       undefs.hasmore ();
+       uname = undefs.next ()) {
     if (exported_.index_of(uname) != -1) {
-      undefs.remove_current();
+      undefs.remove_current ();
     }
     else
       for (int i = 0; i < num_modules_; i++)
         if (modules_[i]->extref() == 0 &&
             modules_[i]->exports().index_of(uname) != -1)
           {
-            undefs.remove_current();
-            exported_.add (modules_[i]->exports());
-            for (Signature const *needed = modules_[i]->imports().first();
-                 modules_[i]->imports().hasmore();
-                 needed = modules_[i]->imports().next())
+            undefs.remove_current ();
+            exported_.add (modules_[i]->exports ());
+            for (Signature const *needed = modules_[i]->imports ().first ();
+                 modules_[i]->imports ().hasmore ();
+                 needed = modules_[i]->imports ().next ())
               if (exported_.index_of(needed) == -1)
-                undefs.add (needed->name());
-            modules_[i]->add_extref();
+                undefs.add (needed->name ());
+            modules_[i]->add_extref ();
             num_extrefs_++;
             break;
           }
@@ -306,7 +306,7 @@ Library::write_export_list (int show_ref_counts)
 
   if (show_ref_counts) {
     ACE_DEBUG ((LM_DEBUG, "Making directory %s\n",rcpath.c_str()));
-    if (ACE_OS::mkdir(ACE_TEXT_CHAR_TO_TCHAR (rcpath.c_str())) == -1 &&
+    if (ACE_OS::mkdir (ACE_TEXT_CHAR_TO_TCHAR (rcpath.c_str())) == -1 &&
         errno != EEXIST)
       ACE_ERROR ((LM_ERROR, "%p\n", "mkdir"));
   }
@@ -314,34 +314,34 @@ Library::write_export_list (int show_ref_counts)
   ACE_DEBUG ((LM_DEBUG,"%s: %d out of %d modules required\n",
               name_.c_str(), num_extrefs_, num_modules_));
 
-  mpcfile_->write_prolog(path_);
+  mpcfile_->write_prolog (path_);
 
   for (int i = 0; i < num_modules_ ; i++)
     if (modules_[i]->extref()) {
       if (show_ref_counts) {
         ACE_CString fname = rcpath + "/" +  modules_[i]->name();
-        ofstream countfile (fname.c_str());
+        ofstream countfile (fname.c_str ());
         countfile << "Exported symbols:" << endl;
-        for (Signature const *sig = modules_[i]->exports().first();
-             modules_[i]->exports().hasmore();
-             sig = modules_[i]->exports().next())
+        for (Signature const *sig = modules_[i]->exports ().first ();
+             modules_[i]->exports ().hasmore ();
+             sig = modules_[i]->exports ().next ())
           {
-            countfile.width(5);
-            countfile << sig->used_count() << " " << sig->name() << endl;
+            countfile.width (5);
+            countfile << sig->used_count () << " " << sig->name () << endl;
           }
         countfile << "\nImported symbols:" << endl;
-        for (Signature const *n_sig = modules_[i]->imports().first();
-             modules_[i]->imports().hasmore();
-             n_sig = modules_[i]->imports().next())
-          countfile << n_sig->name() << endl;
+        for (Signature const *n_sig = modules_[i]->imports ().first ();
+             modules_[i]->imports ().hasmore ();
+             n_sig = modules_[i]->imports ().next ())
+          countfile << n_sig->name () << endl;
       }
-      mpcfile_->write_file(modules_[i]->name().substring(0,modules_[i]->name().length()-2));
+      mpcfile_->write_file (modules_[i]->name ().substring (0, modules_[i]->name ().length () - 2));
     } else {
       //      const char * modname = modules_[i]->name().c_str();
       exclusions
-        << modules_[i]->name().substring(0,modules_[i]->name().length()-2)
+        << modules_[i]->name ().substring (0, modules_[i]->name ().length () - 2)
         << endl;
     }
 
-  mpcfile_->write_epilog();
+  mpcfile_->write_epilog ();
 }

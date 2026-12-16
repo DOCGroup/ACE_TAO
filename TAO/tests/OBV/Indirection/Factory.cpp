@@ -8,7 +8,7 @@ NodeFactory::register_new_factory (CORBA::ORB& orb) {
   orb.register_value_factory (id.in (), mf.in ());
 }
 
-CORBA::ValueBase*
+CORBA::ValueBase *
 NodeFactory::create_for_unmarshal ()
 {
   ::CORBA::ValueBase *ret_val = 0;
@@ -27,7 +27,7 @@ BoxedValueFactory::register_new_factory (CORBA::ORB& orb) {
   orb.register_value_factory (id.in (), mf.in ());
 }
 
-CORBA::ValueBase*
+CORBA::ValueBase *
 BoxedValueFactory::create_for_unmarshal ()
 {
   ::CORBA::ValueBase *ret_val = 0;
@@ -46,7 +46,7 @@ BaseValueFactory::register_new_factory (CORBA::ORB& orb) {
   orb.register_value_factory (id.in (), mf.in ());
 }
 
-CORBA::ValueBase*
+CORBA::ValueBase *
 BaseValueFactory::create_for_unmarshal ()
 {
   ::CORBA::ValueBase *ret_val = 0;
@@ -65,7 +65,7 @@ TValueFactory::register_new_factory (CORBA::ORB& orb) {
   orb.register_value_factory (id.in (), mf.in ());
 }
 
-CORBA::ValueBase*
+CORBA::ValueBase *
 TValueFactory::create_for_unmarshal ()
 {
   ::CORBA::ValueBase *ret_val = 0;
@@ -84,7 +84,7 @@ ConfigValueFactory::register_new_factory (CORBA::ORB& orb) {
   orb.register_value_factory (id.in (), mf.in ());
 }
 
-CORBA::ValueBase*
+CORBA::ValueBase *
 ConfigValueFactory::create_for_unmarshal ()
 {
   ::CORBA::ValueBase *ret_val = 0;
@@ -95,7 +95,7 @@ ConfigValueFactory::create_for_unmarshal ()
   return ret_val;
 }
 
-ConfigValueImpl::ConfigValueImpl (char const* name, char const* value)
+ConfigValueImpl::ConfigValueImpl (char const *name, char const *value)
 {
   this->name (name);
   this->value () <<= value;

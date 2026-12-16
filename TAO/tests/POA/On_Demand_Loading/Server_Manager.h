@@ -39,7 +39,7 @@ public:
    * ServantActivator or ServantLocator interfaces. The
    * Pass true for RETAIN and false for NON_RETAIN.
    */
-  PortableServer::POA_ptr create_poa (char const* name,
+  PortableServer::POA_ptr create_poa (char const *name,
                                       int servant_retention_policy);
 
   /// A ServantActivator object is created and initialised.

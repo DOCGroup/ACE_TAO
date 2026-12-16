@@ -7,9 +7,9 @@ Client_Task::Client_Task (const ACE_TCHAR *ior,
                           ACE_Thread_Manager *thr_mgr,
                           CORBA::Boolean result)
   : ACE_Task_Base (thr_mgr)
-    , input_ (ior)
-    , corb_ (CORBA::ORB::_duplicate (corb))
-    , result_ (result)
+  , input_ (ior)
+  , corb_ (CORBA::ORB::_duplicate (corb))
+  , result_ (result)
 {
 }
 
@@ -47,7 +47,7 @@ Client_Task::svc ()
 
       hello->shutdown ();
     }
-  catch (CORBA::TRANSIENT const& ex)
+  catch (CORBA::TRANSIENT const &ex)
     {
       if (!this->result_)
         {
@@ -60,7 +60,7 @@ Client_Task::svc ()
       ex._tao_print_exception ("Caught exception:");
       return 1;
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

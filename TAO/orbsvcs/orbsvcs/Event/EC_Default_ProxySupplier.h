@@ -37,12 +37,12 @@ public:
   virtual ~TAO_EC_Default_ProxyPushSupplier ();
 
   void activate (
-     RtecEventChannelAdmin::ProxyPushSupplier_ptr &proxy) override;
+    RtecEventChannelAdmin::ProxyPushSupplier_ptr &proxy) override;
 
   /// IDL methods.
   void connect_push_consumer (
-                RtecEventComm::PushConsumer_ptr push_consumer,
-                RtecEventChannelAdmin::ConsumerQOS const &qos) override;
+    RtecEventComm::PushConsumer_ptr push_consumer,
+    RtecEventChannelAdmin::ConsumerQOS const &qos) override;
   void disconnect_push_supplier () override;
   void suspend_connection () override;
   void resume_connection () override;
@@ -53,8 +53,7 @@ public:
   void _remove_ref () override;
 
 private:
-  PortableServer::ObjectId
-            object_id () override;
+  PortableServer::ObjectId object_id () override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -2,7 +2,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-ACE_INLINE ACE_INET_Addr const&
+ACE_INLINE ACE_INET_Addr const &
 TAO_IIOP_Acceptor::address () const
 {
   ACE_ASSERT (this->addrs_ != 0);
@@ -23,14 +23,14 @@ TAO_IIOP_Acceptor::endpoints ()
   return this->addrs_;
 }
 
-ACE_INLINE ACE_INET_Addr const&
+ACE_INLINE ACE_INET_Addr const &
 TAO_IIOP_Acceptor::default_address () const
 {
   return this->default_address_;
 }
 
 ACE_INLINE void
-TAO_IIOP_Acceptor::set_default_address (ACE_INET_Addr const& addr)
+TAO_IIOP_Acceptor::set_default_address (ACE_INET_Addr const &addr)
 {
   this->default_address_.set (addr);
 }

@@ -129,7 +129,7 @@ client_i::loop (CORBA::ULong event_loop_depth,
                                    event_loop_depth,
                                    event_loop_iterations);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught in client_i::loop:");
     }
@@ -145,7 +145,7 @@ client_i::oneway_no_op (act const &act_for_iterations,
                                     act_for_iterations,
                                     act_for_flag);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught in client_i::oneway_no_op:");
     }

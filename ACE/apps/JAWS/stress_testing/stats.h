@@ -15,11 +15,11 @@ public:
 class Stats {
 public:
   Stats(int);
-  void log(int, float, float);
-  void i_have_started(int);
-  void i_am_done(int);
+  void log (int, float, float);
+  void i_have_started (int);
+  void i_am_done (int);
   void print (char *);
-  void output();
+  void output ();
 private:
   float *throughput_;
   float *latency_;

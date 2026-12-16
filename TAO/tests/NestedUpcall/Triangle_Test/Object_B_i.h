@@ -25,7 +25,7 @@ public:
   /// Destructor.
   ~Object_B_i () override;
 
-  void foo(Object_A_ptr theObject_A_ptr) override;
+  void foo (Object_A_ptr theObject_A_ptr) override;
 
   void shutdown () override;
 };

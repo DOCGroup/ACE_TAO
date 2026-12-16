@@ -9,8 +9,7 @@
 #include "ace/Sig_Adapter.h"
 #include <memory>
 
-static void
-end_reactor_event_loop (int, siginfo_t *, ucontext_t *)
+static void end_reactor_event_loop (int, siginfo_t *, ucontext_t *)
 {
   ACE_Reactor::end_event_loop ();
 }
@@ -85,6 +84,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Perform logging service until we receive SIGINT.
 
   ACE_Reactor::instance ()->run_reactor_event_loop ();
-  handler.remove_stdin_handler (ACE_Reactor::instance (),ACE_Thread_Manager::instance ());
+  handler.remove_stdin_handler (ACE_Reactor::instance (),
+                                ACE_Thread_Manager::instance ());
   return 0;
 }

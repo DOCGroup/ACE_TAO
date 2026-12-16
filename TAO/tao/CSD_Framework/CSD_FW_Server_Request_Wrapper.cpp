@@ -75,7 +75,7 @@ TAO::CSD::FW_Server_Request_Wrapper::dispatch (
       servant->_dispatch(*this->request_, servant_upcall);
     }
   // Only CORBA exceptions are caught here.
-  catch (::CORBA::Exception const& ex)
+  catch (::CORBA::Exception const &ex)
     {
       if (this->request_->collocated())
         {
@@ -361,11 +361,11 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details const *& from,
             {
           // A chain was not made, so we can just adjust the read and write
           // pointers
-              mb->rd_ptr (begin->rd_ptr ());
-              mb->wr_ptr (begin->wr_ptr ());
-            }
-          else
-            {
+          mb->rd_ptr (begin->rd_ptr ());
+          mb->wr_ptr (begin->wr_ptr ());
+        }
+      else
+        {
           // A costly, but necessary, copying of data blocks.  This shouldn't
           // happen that often assuming that the size of the message block
           // allocated during the allocation of TAO_InputCDR is "big enough"

@@ -17,10 +17,10 @@ Server_Task::Server_Task (ACE_TCHAR const *output,
                           CORBA::ORB_ptr sorb,
                           ACE_Manual_Event &me,
                           ACE_Thread_Manager *thr_mgr)
-  : ACE_Task_Base (thr_mgr),
-    output_ (output),
-    me_ (me),
-    sorb_ (CORBA::ORB::_duplicate (sorb))
+  : ACE_Task_Base (thr_mgr)
+  , output_ (output)
+  , me_ (me)
+  , sorb_ (CORBA::ORB::_duplicate (sorb))
 {
 }
 
@@ -97,7 +97,7 @@ Server_Task::svc ()
 
       sorb_->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught an exception in server task: ");
       return 1;

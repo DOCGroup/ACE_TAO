@@ -172,13 +172,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           CORBA::ORB_var orb = CORBA::ORB_init (orb_argc, largv.data (), orb_name);
 
-          u_long const log_flags = ACE_LOG_MSG->flags ();
+            u_long const log_flags = ACE_LOG_MSG->flags ();
 
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("log flags %d verbose: %d\n"),
                       log_flags, verbose));
 
-          result += check_flags (log_flags, verbose);
+            result += check_flags (log_flags, verbose);
 
           orb->destroy ();
           orb = CORBA::ORB::_nil ();

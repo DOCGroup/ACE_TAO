@@ -74,7 +74,7 @@ create_consumeradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
   CosNotifyFilter::Filter_var filter =
     ffact->create_filter ("EXTENDED_TCL");
 
-  if(CORBA::is_nil(filter.in()))
+  if (CORBA::is_nil (filter.in ()))
     {
       ACE_ERROR ((LM_ERROR,
                   " (%P|%t) Consumer unable to initialize filter.\n"));
@@ -82,7 +82,7 @@ create_consumeradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
     }
 
   CosNotifyFilter::ConstraintExpSeq constraint_list (1);
-  constraint_list.length(1);
+  constraint_list.length (1);
 
   constraint_list[0].event_types.length (0);
   constraint_list[0].constraint_expr = CORBA::string_dup ("$.enum < 0");
@@ -153,8 +153,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               // Tell the supplier to go
               sig->go ();
 
-              client.ORB_run();
-              ACE_DEBUG((LM_DEBUG, "Consumer done.\n"));
+              client.ORB_run ();
+              ACE_DEBUG ((LM_DEBUG, "Consumer done.\n"));
 
               sig->done ();
             }

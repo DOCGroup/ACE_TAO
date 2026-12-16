@@ -67,7 +67,7 @@ private:
 
   ACE_CDR::Boolean read_wchar_array_i (ACE_InputCDR &,
                                        ACE_CDR::WChar *,
-                                       ACE_CDR::ULong&,
+                                       ACE_CDR::ULong &,
                                        int adjust_len = 0);
 
   ACE_CDR::Boolean write_wchar_array_i (ACE_OutputCDR &,

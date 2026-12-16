@@ -71,7 +71,7 @@ CosEC_ServantBase::activate ()
 }
 
 int
-CosEC_ServantBase::activate (char const* servant_id)
+CosEC_ServantBase::activate (char const *servant_id)
 {
   ACE_ASSERT (!CORBA::is_nil (this->poa_.in ()));
   ACE_ASSERT (!CORBA::is_nil (this->thispoa_.in ()));

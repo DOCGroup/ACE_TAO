@@ -22,7 +22,7 @@ size_t ace_array_encode (void *buf, T const &x)
   size_t len = 0;
   for (size_t i = 0; i < x.size (); i++)
       len+= x[i].encode ((void *) ((char *) buf + len));
-  return len ;
+  return len;
 }
 
 template <class T>

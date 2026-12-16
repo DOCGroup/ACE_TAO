@@ -3,7 +3,7 @@
 #include "server_interceptors.h"
 
 Server_ORBInitializer::Server_ORBInitializer (int interceptor_type)
-  :  interceptor_type_ (interceptor_type)
+  : interceptor_type_ (interceptor_type)
 {
 }
 

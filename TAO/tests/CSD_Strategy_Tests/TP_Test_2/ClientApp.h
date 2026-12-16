@@ -26,9 +26,9 @@ class ClientApp : public TestAppBase
     int parse_args(int argc, ACE_TCHAR* argv[]);
 
     int set_arg(unsigned&   value,
-                 ACE_TCHAR const* arg,
+                 ACE_TCHAR const *arg,
                  char        opt,
-                 char const* name,
+                 char const *name,
                  int         min = 0);
 
     void usage_statement();

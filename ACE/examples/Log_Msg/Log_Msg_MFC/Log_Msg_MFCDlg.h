@@ -39,7 +39,7 @@ protected:
 
   // Generated message map functions
   //{{AFX_MSG(CLog_Msg_MFCDlg)
-  BOOL OnInitDialog() override;
+  BOOL OnInitDialog () override;
   afx_msg void OnSysCommand(UINT nID, LPARAM lParam);
   afx_msg void OnPaint();
   afx_msg HCURSOR OnQueryDragIcon();

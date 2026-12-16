@@ -237,7 +237,7 @@ ACE_Process_Options::inherit_environment (bool nv)
 }
 
 ACE_INLINE int
-ACE_Process_Options::setreugid (ACE_TCHAR const* user)
+ACE_Process_Options::setreugid (ACE_TCHAR const *user)
 {
 #if !defined (ACE_LACKS_PWD_FUNCTIONS)
   struct passwd *ent = ACE_OS::getpwnam (ACE_TEXT_ALWAYS_CHAR (user));

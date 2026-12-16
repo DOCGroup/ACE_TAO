@@ -77,7 +77,7 @@ public:
   /// Create a sequence of octets from a single message block (i.e. it
   /// ignores any chaining in the message block).
   inline unbounded_value_sequence (CORBA::ULong length,
-                                                 ACE_Message_Block const* mb)
+                                                 ACE_Message_Block const *mb)
     : maximum_ (length)
     , length_ (length)
     , buffer_ (reinterpret_cast <CORBA::Octet *>(mb->rd_ptr ()))
@@ -204,7 +204,7 @@ public:
 
   // moved inside the class to resolve namespace lookup issues.
   // This is a replacement for the commented block below.
-  inline bool operator== (unbounded_value_sequence const & rhs) const {
+  inline bool operator== (unbounded_value_sequence const &rhs) const {
     unbounded_value_sequence const & lhs = *this;
     CORBA::ULong const len = lhs.length();
 
@@ -217,7 +217,7 @@ public:
            : ACE_OS::memcmp(&lhs[0], &rhs[0], len) == 0));
   }
 
-  inline bool operator!= (unbounded_value_sequence const & rhs) const
+  inline bool operator!= (unbounded_value_sequence const &rhs) const
   {
     return !this->operator==(rhs);
   }
@@ -244,7 +244,7 @@ public:
 
   /// Replaces the current buffer with @a mb, using only @a length bytes.
   /// It takes a duplicate of @a mb so the user still owns it.
-  inline void replace (CORBA::ULong length, ACE_Message_Block const* mb) {
+  inline void replace (CORBA::ULong length, ACE_Message_Block const *mb) {
     unbounded_value_sequence s (length, mb);
     swap (s);
   }
@@ -287,7 +287,7 @@ public:
   }
 
   unbounded_value_sequence &
-  operator= (unbounded_value_sequence const & rhs)
+  operator= (unbounded_value_sequence const &rhs)
   {
     unbounded_value_sequence tmp(rhs);
     swap(tmp);
@@ -371,8 +371,8 @@ operator== (TAO_VERSIONED_NAMESPACE_NAME::TAO::unbounded_value_sequence<CORBA::O
       return false;
     }
 
-  CORBA::Octet const * rhs_buff = rhs.get_buffer ();
-  CORBA::Octet const * lhs_buff = lhs.get_buffer ();
+  CORBA::Octet const *rhs_buff = rhs.get_buffer ();
+  CORBA::Octet const *lhs_buff = lhs.get_buffer ();
   bool const result = (ACE_OS::memcmp (lhs_buff, rhs_buff, rlen) == 0);
 
   return result;

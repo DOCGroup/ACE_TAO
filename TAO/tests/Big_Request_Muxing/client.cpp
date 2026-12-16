@@ -58,7 +58,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       orb->string_to_object(ior);
 
     Test::Payload_Receiver_var payload_receiver =
-      Test::Payload_Receiver::_narrow(tmp.in ());
+      Test::Payload_Receiver::_narrow (tmp.in ());
 
     if (CORBA::is_nil (payload_receiver.in ()))
     {
@@ -74,21 +74,21 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       MSG_SIZE,
       orb.in (),
       Messaging::SYNC_WITH_TARGET,
-      ACE_CString("Sync_With_Target"));
+      ACE_CString ("Sync_With_Target"));
     Client_Task task1 (ACE_Thread_Manager::instance (),
       payload_receiver.in (),
       NUM_MSGS,
       MSG_SIZE,
       orb.in (),
       Messaging::SYNC_WITH_TRANSPORT,
-      ACE_CString("Sync_With_Transport"));
+      ACE_CString ("Sync_With_Transport"));
     Client_Task task2 (ACE_Thread_Manager::instance (),
       payload_receiver.in (),
       NUM_MSGS,
       MSG_SIZE,
       orb.in (),
       Messaging::SYNC_NONE,
-      ACE_CString("Sync_None"));
+      ACE_CString ("Sync_None"));
 
     if (TAO_debug_level > 0)
     {
@@ -112,7 +112,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     {
       ACE_Time_Value tv (0, 100 * 1000);
       orb->run (tv);
-      if (task0.done() && task1.done() && task2.done())
+      if (task0.done () && task1.done () && task2.done ())
         break;
     }
 
@@ -122,10 +122,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         ACE_DEBUG ((LM_DEBUG, "(%P) Client: Threads finished posting\n"));
       }
 
-    while (orb->work_pending())
+    while (orb->work_pending ())
     {
-      ACE_Time_Value tv(0, 100 * 1000);
-      orb->run(tv);
+      ACE_Time_Value tv (0, 100 * 1000);
+      orb->run (tv);
     }
 
     if (TAO_debug_level > 0)
@@ -141,7 +141,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     orb->run (tv);
     orb->destroy ();
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
     ACE_DEBUG ((LM_DEBUG, "(%P) Client: "));
     ex._tao_print_exception ("CORBA Exception caught:");

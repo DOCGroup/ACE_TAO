@@ -21,23 +21,24 @@ class Unbounded_Queue : public ACE_Unbounded_Queue<T>
 public:
   using BASE = ACE_Unbounded_Queue<T>;
 
-  Unbounded_Queue(ACE_Allocator* allocator)
+  Unbounded_Queue (ACE_Allocator *allocator)
     : ACE_Unbounded_Queue<T> (allocator)
-  { }
+  {
+  }
 
-  int enqueue_tail (T const &new_item, ACE_Allocator* allocator)
+  int enqueue_tail (T const &new_item, ACE_Allocator *allocator)
   {
     this->allocator_ = allocator;
     return BASE::enqueue_tail (new_item);
   }
 
-  int dequeue_head (T &item, ACE_Allocator* allocator)
+  int dequeue_head (T &item, ACE_Allocator *allocator)
   {
     this->allocator_ = allocator;
     return BASE::dequeue_head (item);
   }
 
-  void delete_nodes (ACE_Allocator* allocator)
+  void delete_nodes (ACE_Allocator *allocator)
   {
     this->allocator_ = allocator;
     delete_nodes ();
@@ -49,7 +50,7 @@ public:
 
 using QUEUE = Unbounded_Queue<Record>;
 
-QUEUE* squeue(ALLOCATOR* shmem_allocator)
+QUEUE *squeue (ALLOCATOR *shmem_allocator)
 {
   void *queue = nullptr;
 
@@ -75,7 +76,7 @@ QUEUE* squeue(ALLOCATOR* shmem_allocator)
       // Attempt to clean up.
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("squeue bind\n")));
-      shmem_allocator->remove();
+      shmem_allocator->remove ();
 
       return nullptr;
     }
@@ -90,7 +91,7 @@ int processRecord (ALLOCATOR *shmem_allocator)
 {
   ACE_GUARD_RETURN (ACE_Process_Mutex, ace_mon, coordMutex, -1);
 
-  QUEUE* queue = squeue (shmem_allocator);
+  QUEUE *queue = squeue (shmem_allocator);
   if (queue == nullptr)
     {
       delete shmem_allocator;
@@ -170,7 +171,7 @@ int sendRecord (int recordId,  ALLOCATOR *shmem_allocator)
               ACE_TEXT ("(%P|%t) Sending record %d\n"),
               recordId));
 
-  QUEUE * queue = squeue (shmem_allocator);
+  QUEUE *queue = squeue (shmem_allocator);
   char buf[128];
   ACE_OS::sprintf (buf, "%s:%d", "Record", recordId);
   Record newRecord (recordId, recordId+1, buf);

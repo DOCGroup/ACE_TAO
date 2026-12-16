@@ -16,44 +16,44 @@
 class ServerApp : public TestAppBase
 {
 public:
-  ServerApp();
-  ~ServerApp() override;
+  ServerApp ();
+  ~ServerApp () override;
 
 protected:
-  int run_i(int argc, ACE_TCHAR* argv[]) override;
+  int run_i (int argc, ACE_TCHAR *argv[]) override;
 
 private:
   // These are all called, in order, by the run_i() method.
-  int init(int argc, ACE_TCHAR* argv[]);
-  void poa_setup();
-  void csd_setup();
-  void servant_setup();
-  void collocated_setup();
-  void poa_activate();
-  void run_collocated_clients();
-  void run_orb_event_loop();
-  bool check_results();
+  int init (int argc, ACE_TCHAR *argv[]);
+  void poa_setup ();
+  void csd_setup ();
+  void servant_setup ();
+  void collocated_setup ();
+  void poa_activate ();
+  void run_collocated_clients ();
+  void run_orb_event_loop ();
+  bool check_results ();
   void cleanup();
 
   // Helper methods used by the methods above.
-  int parse_args(int argc, ACE_TCHAR* argv[]);
+  int parse_args (int argc, ACE_TCHAR *argv[]);
 
-  int set_arg(unsigned&   value,
-                ACE_TCHAR const* arg,
-                char        opt,
-                char const* name,
-                int         min = 0);
+  int set_arg (unsigned &value,
+               ACE_TCHAR const *arg,
+               char opt,
+               char const *name,
+               int min = 0);
 
-  void usage_statement();
-  int arg_dependency_checks();
+  void usage_statement ();
+  int arg_dependency_checks ();
 
-  PortableServer::POA_ptr create_poa(CORBA::ORB_ptr orb,
-                                      char const* poa_name);
+  PortableServer::POA_ptr create_poa (CORBA::ORB_ptr orb,
+                                      char const *poa_name);
 
   using ServantListType = ServantList<Foo_i>;
 
-  CORBA::ORB_var               orb_;
-  PortableServer::POA_var      poa_;
+  CORBA::ORB_var orb_;
+  PortableServer::POA_var poa_;
   TAO::CSD::TP_Strategy_Handle tp_strategy_;
 
   ServantListType servants_;

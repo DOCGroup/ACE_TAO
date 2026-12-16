@@ -25,7 +25,8 @@ Subscriber_impl::isAlive ()
   return true;
 }
 
-void Subscriber_impl::shutdown ()
+void
+Subscriber_impl::shutdown ()
 {
   this->orb_->shutdown (false);
 }

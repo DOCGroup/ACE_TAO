@@ -21,7 +21,7 @@ using TCM = TAO::Transport_Cache_Manager_T<mock_transport, mock_tdi, mock_ps>;
 #include "mock_ps.h"
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int result = 0;
 
@@ -45,7 +45,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Cache all transports in the cache
       for (i = 0; i < transport_max; i++)
         {
-          my_cache.cache_transport (std::addressof (mytdi[i]), std::addressof (mytransport[i]));
+          my_cache.cache_transport (std::addressof (mytdi[i]),
+                                    std::addressof (mytransport[i]));
           mytransport[i].purging_order (i);
         }
 
@@ -63,21 +64,25 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             }
         }
 
-     if (mytransport[0].purged_count () != 1)
-       {
-         ACE_ERROR ((LM_ERROR, "ERROR Incorrect purged count for transport 0: %d\n", mytransport[0].purged_count ()));
-         ++result;
-       }
+      if (mytransport[0].purged_count () != 1)
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "ERROR Incorrect purged count for transport 0: %d\n",
+                      mytransport[0].purged_count ()));
+          ++result;
+        }
 
-     if (mytransport[1].purged_count () != 2)
-       {
-         ACE_ERROR ((LM_ERROR, "ERROR Incorrect purged count for transport 1: %d\n", mytransport[1].purged_count ()));
-         ++result;
-       }
+      if (mytransport[1].purged_count () != 2)
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "ERROR Incorrect purged count for transport 1: %d\n",
+                      mytransport[1].purged_count ()));
+          ++result;
+        }
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // Ignore exceptions..
     }

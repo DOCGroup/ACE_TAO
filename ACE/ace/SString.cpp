@@ -43,9 +43,9 @@ ACE_OSTREAM_TYPE &
 operator<< (ACE_OSTREAM_TYPE &os, ACE_SString const &ss)
 {
   if (ss.fast_rep ())
-  {
-    os << ss.fast_rep ();
-  }
+    {
+      os << ss.fast_rep ();
+    }
   return os;
 }
 #endif /* !ACE_LACKS_IOSTREAM_TOTALLY */
@@ -289,7 +289,7 @@ ACE_SString::operator= (ACE_SString const &s)
   ACE_TRACE ("ACE_SString::operator=");
   // Check for identify.
 
-  if (this != std::addressof(s))
+  if (this != std::addressof (s))
     {
       // Only reallocate if we don't have enough space...
       if (this->len_ < s.len_)

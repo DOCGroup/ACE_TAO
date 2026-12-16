@@ -133,22 +133,22 @@ int loadOrb(ACE_Service_Config & service_config)
 }
 
 int
-ACE_TMAIN(int, ACE_TCHAR **argv)
+ACE_TMAIN (int, ACE_TCHAR **argv)
 {
   int result = 0;
 
   ACE_TCHAR signum[64];
-  ACE_OS::sprintf(signum, ACE_TEXT("%d"), SIGUSR1);
+  ACE_OS::sprintf (signum, ACE_TEXT ("%d"), SIGUSR1);
 
   ACE_ARGV args;
-  args.add(argv[0]);
-  args.add(ACE_TEXT("-s"));
-  args.add(signum);
+  args.add (argv[0]);
+  args.add (ACE_TEXT ("-s"));
+  args.add (signum);
 
   ACE_Service_Config &serviceConfig = *ACE_Service_Config::singleton ();
 
   result = serviceConfig.open (args.argc(),
-                               args.argv(),
+                               args.argv (),
                                ACE_DEFAULT_LOGGER_KEY,
                                true, // ignore_static_svcs = 1,
                                true, // ignore_default_svc_conf_file = 0,

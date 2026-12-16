@@ -38,7 +38,7 @@ TAO_EC_Prefix_Filter_Builder:: recursive_build (
   if (pos == l)
     return nullptr;
 
-  RtecEventComm::Event const& e = qos.dependencies[pos].event;
+  RtecEventComm::Event const &e = qos.dependencies[pos].event;
   if (e.header.type == ACE_ES_CONJUNCTION_DESIGNATOR)
     {
       pos++; // Consume the designator

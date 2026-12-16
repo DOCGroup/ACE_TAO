@@ -203,7 +203,7 @@ ACE_String_Base<ACE_CHAR_T>::substring (
 }
 
 template <class ACE_CHAR_T> ACE_String_Base<ACE_CHAR_T> &
-ACE_String_Base<ACE_CHAR_T>::append (ACE_CHAR_T const* s,
+ACE_String_Base<ACE_CHAR_T>::append (ACE_CHAR_T const * s,
                                typename ACE_String_Base<ACE_CHAR_T>::size_type slen)
 {
   ACE_TRACE ("ACE_String_Base<ACE_CHAR_T>::append(const ACE_CHAR_T*, size_type)");
@@ -294,11 +294,11 @@ ACE_String_Base<ACE_CHAR_T>::clear (bool release)
     if (this->buf_len_ != 0 && this->release_)
       this->allocator_->free (this->rep_);
 
-    this->rep_ = &ACE_String_Base<ACE_CHAR_T>::NULL_String_;
-    this->len_ = 0;
-    this->buf_len_ = 0;
-    this->release_ = false;
-  }
+      this->rep_ = &ACE_String_Base<ACE_CHAR_T>::NULL_String_;
+      this->len_ = 0;
+      this->buf_len_ = 0;
+      this->release_ = false;
+    }
   else
     {
       this->fast_clear ();
@@ -624,7 +624,7 @@ operator + (const ACE_CHAR_T c,
 
 template <class ACE_CHAR_T>
 ACE_String_Base<ACE_CHAR_T> &
-ACE_String_Base<ACE_CHAR_T>::operator+= (ACE_CHAR_T const* s)
+ACE_String_Base<ACE_CHAR_T>::operator+= (ACE_CHAR_T const * s)
 {
   size_t slen = 0;
   if (s != 0)

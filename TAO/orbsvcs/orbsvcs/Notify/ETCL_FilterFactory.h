@@ -53,22 +53,20 @@ public:
   ///= CosNotifyFilter::FilterFactory methods
 
   CosNotifyFilter::Filter_ptr create_filter (
-      char const * constraint_grammar) override;
+      char const *constraint_grammar) override;
 
   CosNotifyFilter::MappingFilter_ptr create_mapping_filter (
-      char const * constraint_grammar,
+      char const *constraint_grammar,
       CORBA::Any const & default_value) override;
 
-  void remove_filter (
-      CosNotifyFilter::Filter_ptr filter) override;
+  void remove_filter (CosNotifyFilter::Filter_ptr filter) override;
 
-
-  void save_persistent (TAO_Notify::Topology_Saver& saver) override;
+  void save_persistent (TAO_Notify::Topology_Saver &saver) override;
 
   TAO_Notify::Topology_Object* load_child (
           ACE_CString const &type,
           CORBA::Long id,
-          TAO_Notify::NVPList const& attrs) override;
+          TAO_Notify::NVPList const &attrs) override;
 
   TAO_Notify_Object::ID get_filter_id (CosNotifyFilter::Filter_ptr filter) override;
   CosNotifyFilter::Filter_ptr get_filter (const TAO_Notify_Object::ID& id) override;

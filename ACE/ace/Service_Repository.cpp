@@ -316,7 +316,7 @@ ACE_Service_Repository::find_i (ACE_TCHAR const name[],
 int
 ACE_Service_Repository::relocate_i (size_t begin,
                                     size_t end,
-                                    ACE_DLL const& adll)
+                                    ACE_DLL const &adll)
 {
   ACE_SHLIB_HANDLE new_handle = adll.get_handle (0);
 

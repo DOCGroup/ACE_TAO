@@ -1135,7 +1135,7 @@ ACE_Fixed_Set_Const_Iterator<T, ACE_SIZE>::next (T const *&item)
   return this->next_i (item);
 }
 
-template <class T, size_t ACE_SIZE> T const&
+template <class T, size_t ACE_SIZE> T const &
 ACE_Fixed_Set_Const_Iterator<T, ACE_SIZE>::operator* () const
 {
   T const *retv = nullptr;

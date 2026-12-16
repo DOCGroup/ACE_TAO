@@ -573,9 +573,9 @@ Svc_Handler::send_data ()
   // this may fail if the server reads the char and closes before
   // it is done, so let the server report the error if there was one
   send_desc = ACE_TEXT ("indicating no more messages");
-  this->send(FINISHED_CHAR, send_desc);
+  this->send (FINISHED_CHAR, send_desc);
 
-  this->wait_for_completion(READX);
+  this->wait_for_completion (READX);
   if (close () == -1)
     {
       ACE_ERROR ((LM_ERROR,
@@ -593,7 +593,7 @@ Svc_Handler::send (IovecGuard& iovec_array,
                    bool const test_message)
 {
   ++expected_num_messages;
-  ACE_TCHAR const* const send_func_name =
+  ACE_TCHAR const * const send_func_name =
     (use_sendv) ? ACE_TEXT ("ACE_OS::sendv") : ACE_TEXT ("ACE_OS::send");
   if (ACE::debug())
     ACE_DEBUG ((LM_DEBUG,
@@ -803,10 +803,10 @@ Svc_Handler::recv_data ()
                 total_bytes += r_bytes)
             {
               bool finished = false;
-              char const* const actualBufferEnd = buffer + r_bytes;
+              char const * const actualBufferEnd = buffer + r_bytes;
               *(buffer + r_bytes) = 0;
-              char const* partOfBufferEnd = actualBufferEnd;
-              char const* partOfBufferStart = buffer;
+              char const * partOfBufferEnd = actualBufferEnd;
+              char const * partOfBufferStart = buffer;
               if (*(actualBufferEnd - 1) == FINISHED_CHAR)
                 {
                   finished = true;
@@ -820,7 +820,7 @@ Svc_Handler::recv_data ()
               // loop through in case there is more than one message represented
               while (partOfBufferStart < partOfBufferEnd)
                 {
-                  char const* restartLoc =
+                  char const * restartLoc =
                     ACE_OS::strchr(partOfBufferStart, RESTART_CHAR);
                   if (restartLoc && (restartLoc < partOfBufferEnd))
                     {

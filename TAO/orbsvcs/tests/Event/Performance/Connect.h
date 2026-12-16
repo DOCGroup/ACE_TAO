@@ -78,10 +78,10 @@ public:
 
   void connect (
       RtecEventChannelAdmin::ConsumerAdmin_ptr consumer_admin,
-      RtecEventChannelAdmin::ConsumerQOS const& qos,
+      RtecEventChannelAdmin::ConsumerQOS const &qos,
       int shutdown_event_type) override;
   void connect (
-      RtecEventChannelAdmin::ConsumerQOS const& qos,
+      RtecEventChannelAdmin::ConsumerQOS const &qos,
       int shutdown_event_type) override;
   void dump_results (ACE_TCHAR const* name,
                      ACE_High_Res_Timer::global_scale_factor_type global_scale_factor) override;
@@ -96,11 +96,11 @@ public:
   ECC_Supplier (EC_Driver *driver, void* cookie);
 
   void connect (
-        RtecEventChannelAdmin::SupplierAdmin_ptr supplier_admin,
-        RtecEventChannelAdmin::SupplierQOS const& qos,
-        int shutdown_event_type) override;
+      RtecEventChannelAdmin::SupplierAdmin_ptr supplier_admin,
+      RtecEventChannelAdmin::SupplierQOS const &qos,
+      int shutdown_event_type) override;
   void connect (
-      RtecEventChannelAdmin::SupplierQOS const& qos,
+      RtecEventChannelAdmin::SupplierQOS const &qos,
       int shutdown_event_type) override;
   void dump_results (ACE_TCHAR const* name,
                      ACE_High_Res_Timer::global_scale_factor_type global_scale_factor) override;

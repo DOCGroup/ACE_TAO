@@ -67,7 +67,7 @@ Sender::parse_args (int argc,
   ACE_Get_Opt opts (argc, argv, ACE_TEXT("f:p:r:dl:a:s:b:"));
 
   int c;
-  while ((c= opts ()) != -1)
+  while ((c = opts ()) != -1)
     {
       switch (c)
         {
@@ -97,7 +97,7 @@ Sender::parse_args (int argc,
           }
         case 'l':
           {
-            TAO_Tokenizer addr_token (ACE_TEXT_ALWAYS_CHAR(opts.opt_arg ()), ',');
+            TAO_Tokenizer addr_token (ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ()), ',');
             this->address_ = CORBA::string_dup (addr_token [0]);
             num_local_sec_addrs_ = addr_token.num_tokens () - 1;
             if (num_local_sec_addrs_ != 0)
@@ -114,7 +114,7 @@ Sender::parse_args (int argc,
           break;
         case 'a':
           {
-            TAO_Tokenizer addr_token (ACE_TEXT_ALWAYS_CHAR(opts.opt_arg ()), ',');
+            TAO_Tokenizer addr_token (ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ()), ',');
             this->peer_address_ = CORBA::string_dup (addr_token [0]);
             num_peer_sec_addrs_ = addr_token.num_tokens () - 1;
             if (num_peer_sec_addrs_ != 0)
@@ -405,7 +405,7 @@ Sender::pace_data ()
       // Shut the orb down.
       TAO_AV_CORE::instance ()->orb ()->shutdown (0);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Sender::pace_data Failed\n");
       return -1;
@@ -450,7 +450,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Start sending data.
       result = SENDER::instance ()->pace_data ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Sender Failed\n");
       return -1;
@@ -462,5 +462,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 }
 
 #if defined (ACE_HAS_EXPLICIT_STATIC_TEMPLATE_MEMBER_INSTANTIATION)
-template ACE_Unmanaged_Singleton<Sender, ACE_Null_Mutex> *ACE_Unmanaged_Singleton<Sender, ACE_Null_Mutex>::singleton_;
+template ACE_Unmanaged_Singleton<Sender, ACE_Null_Mutex> *
+ACE_Unmanaged_Singleton<Sender, ACE_Null_Mutex>::singleton_;
 #endif /* ACE_HAS_EXPLICIT_STATIC_TEMPLATE_MEMBER_INSTANTIATION */

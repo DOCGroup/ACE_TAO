@@ -326,7 +326,7 @@ CORBA::Request::poll_response ()
                           false);
         response_received = this->response_received_;
       }
-    }
+  }
 
   return response_received;
 }

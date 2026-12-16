@@ -61,7 +61,7 @@ MIF_DT_Creator::yield (time_t suspend_time,
             break;
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Caught exception:");
     }

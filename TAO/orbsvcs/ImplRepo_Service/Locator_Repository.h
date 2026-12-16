@@ -56,7 +56,7 @@ public:
   virtual void shutdown ();
 
   int unregister_if_address_reused (ACE_CString const& fqname,
-                                    char const* partial_ior,
+                                    char const *partial_ior,
                                     ImR_Locator_i* imr_locator);
 
   /// Add a new server to the Repository
@@ -80,8 +80,7 @@ public:
     CORBA::Long const token,
     ACE_CString const& ior = ACE_CString(""),
     ImplementationRepository::Activator_ptr act =
-      ImplementationRepository::Activator::_nil()
-    );
+      ImplementationRepository::Activator::_nil());
 
   /// Update the associated information.
   int update_server (const Server_Info_Ptr& info);
@@ -114,7 +113,7 @@ public:
   const AIMap& activators() const;
 
   /// Indicate the persistence mode for the repository
-  virtual ACE_TCHAR const* repo_mode() const = 0;
+  virtual ACE_TCHAR const *repo_mode() const = 0;
 
   /// Convert to lower case
   static ACE_CString lcase (ACE_CString const& s);
@@ -122,7 +121,7 @@ public:
   /// Initialize the repo
   int init(PortableServer::POA_ptr root_poa,
            PortableServer::POA_ptr imr_poa,
-           char const* this_ior);
+           char const *this_ior);
 
   /// Indicate if multicast should be used
   bool multicast() const;
@@ -151,7 +150,7 @@ protected:
   /// recover the ImR Locator's IOR from the persisted file
   virtual int recover_ior ();
 
-  int setup_multicast (ACE_Reactor* reactor, char const* imr_ior);
+  int setup_multicast (ACE_Reactor* reactor, char const *imr_ior);
   void teardown_multicast ();
 
   bool registered () const;
@@ -186,7 +185,7 @@ public:
   virtual ~No_Backing_Store();
 
   /// indicate the persistence mode for the repository
-  ACE_TCHAR const* repo_mode() const override;
+  ACE_TCHAR const *repo_mode() const override;
 
 private:
   /// perform repo mode specific initialization (no-op)

@@ -43,13 +43,12 @@ public:
 
 
   void load_attrs(
-    TAO_Notify::NVPList const& attrs) override;
+    TAO_Notify::NVPList const &attrs) override;
 
   TAO_Notify::Topology_Object* load_child (
     ACE_CString const &type,
     CORBA::Long id,
-    TAO_Notify::NVPList const& attrs) override;
-
+    TAO_Notify::NVPList const &attrs) override;
 
 private:
   /// Release this object.
@@ -79,20 +78,22 @@ public:
   /// Destructor
   ~TAO_Notify_ETCL_Filter () override;
 
-  void save_persistent (TAO_Notify::Topology_Saver& saver) override;
-  void load_attrs(TAO_Notify::NVPList const& attrs) override;
+  void save_persistent (TAO_Notify::Topology_Saver &saver) override;
+  void load_attrs (TAO_Notify::NVPList const &attrs) override;
   TAO_Notify::Topology_Object* load_child (ACE_CString const &type,
-    CORBA::Long id, TAO_Notify::NVPList const& attrs) override;
+    CORBA::Long id, TAO_Notify::NVPList const &attrs) override;
 
 protected:
   char * constraint_grammar () override;
 
-  CosNotifyFilter::ConstraintInfoSeq * add_constraints (CosNotifyFilter::ConstraintExpSeq const & constraint_list) override;
+  CosNotifyFilter::ConstraintInfoSeq * add_constraints (
+    CosNotifyFilter::ConstraintExpSeq const &constraint_list) override;
 
-  void modify_constraints (CosNotifyFilter::ConstraintIDSeq const & del_list,
-                           CosNotifyFilter::ConstraintInfoSeq const & modify_list) override;
+  void modify_constraints (CosNotifyFilter::ConstraintIDSeq const &del_list,
+                           CosNotifyFilter::ConstraintInfoSeq const &modify_list) override;
 
-  CosNotifyFilter::ConstraintInfoSeq * get_constraints (CosNotifyFilter::ConstraintIDSeq const & id_list) override;
+  CosNotifyFilter::ConstraintInfoSeq * get_constraints (
+    CosNotifyFilter::ConstraintIDSeq const &id_list) override;
 
   CosNotifyFilter::ConstraintInfoSeq * get_all_constraints () override;
 
@@ -100,11 +101,11 @@ protected:
 
   void destroy () override;
 
-  CORBA::Boolean match (CORBA::Any const & filterable_data) override;
+  CORBA::Boolean match (CORBA::Any const &filterable_data) override;
 
-  CORBA::Boolean match_structured (CosNotification::StructuredEvent const & filterable_data) override;
+  CORBA::Boolean match_structured (CosNotification::StructuredEvent const &filterable_data) override;
 
-  CORBA::Boolean match_typed (CosNotification::PropertySeq const & filterable_data) override;
+  CORBA::Boolean match_typed (CosNotification::PropertySeq const &filterable_data) override;
 
   CosNotifyFilter::CallbackID attach_callback (CosNotifyComm::NotifySubscribe_ptr callback) override;
 

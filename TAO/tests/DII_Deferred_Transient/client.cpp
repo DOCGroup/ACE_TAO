@@ -9,7 +9,7 @@ const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -33,7 +33,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -46,7 +46,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       char const* the_string = 0;
 
-      ACE_DEBUG ((LM_INFO, "(%P|%t) - #### Deferred twoway DII (using get_response())\n"));
+      ACE_DEBUG ((LM_INFO,
+                  "(%P|%t) - #### Deferred twoway DII (using get_response())\n"));
 
       CORBA::Request_var req = obj->_request ("get_string");
       req->set_return_type (CORBA::_tc_string);
@@ -59,7 +60,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) - string returned <%C>\n",
                   the_string));
 
-      ACE_DEBUG ((LM_INFO, "(%P|%t) - #### Oneway DII to initiate crash\n"));
+      ACE_DEBUG ((LM_INFO,
+                  "(%P|%t) - #### Oneway DII to initiate crash\n"));
 
       req = obj->_request ("crash");
 
@@ -96,13 +98,15 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         ACE_DEBUG ((LM_ERROR, "(%P|%t) - All requests unexpectedly succeeded\n"));
       }
       else
-      {
-        ACE_DEBUG ((LM_INFO, "(%P|%t) - Caught exceptions from requests as expected (%d)\n", exceptions));
-      }
+        {
+          ACE_DEBUG ((LM_INFO,
+                      "(%P|%t) - Caught exceptions from requests as expected (%d)\n",
+                      exceptions));
+        }
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

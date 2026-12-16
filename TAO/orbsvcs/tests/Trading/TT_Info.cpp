@@ -4,7 +4,7 @@
 #include "ace/OS_NS_string.h"
 
 
-char const* TT_Info::INTERFACE_NAMES[] =
+char const *TT_Info::INTERFACE_NAMES[] =
 {
   "TAO_Trader_Test::Remote_IO",
   "TAO_Trader_Test::Plotter",
@@ -13,9 +13,9 @@ char const* TT_Info::INTERFACE_NAMES[] =
   "TAO_Trader_Test::PostScript_Printer"
 };
 
-char const* TT_Info::REMOTE_IO_NAME = "Remote_IO";
+char const *TT_Info::REMOTE_IO_NAME = "Remote_IO";
 
-char const* TT_Info::REMOTE_IO_PROPERTY_NAMES[] =
+char const *TT_Info::REMOTE_IO_PROPERTY_NAMES[] =
 {
   "Name",
   "Location",
@@ -25,9 +25,9 @@ char const* TT_Info::REMOTE_IO_PROPERTY_NAMES[] =
   "Miscellaneous"
 };
 
-char const* TT_Info::PLOTTER_NAME = "Plotter";
+char const *TT_Info::PLOTTER_NAME = "Plotter";
 
-char const* TT_Info::PLOTTER_PROPERTY_NAMES[] =
+char const *TT_Info::PLOTTER_PROPERTY_NAMES[] =
 {
   "Num_Colors",
   "Auto_Loading",
@@ -37,9 +37,9 @@ char const* TT_Info::PLOTTER_PROPERTY_NAMES[] =
   "File_Sizes_Pending"
 };
 
-char const* TT_Info::PRINTER_NAME = "Printer";
+char const *TT_Info::PRINTER_NAME = "Printer";
 
-char const* TT_Info::PRINTER_PROPERTY_NAMES[] =
+char const *TT_Info::PRINTER_PROPERTY_NAMES[] =
 {
   "Color",
   "Double_Sided",
@@ -50,23 +50,23 @@ char const* TT_Info::PRINTER_PROPERTY_NAMES[] =
   "File_Sizes_Pending"
 };
 
-char const* TT_Info::FILESYSTEM_NAME = "File_System";
+char const *TT_Info::FILESYSTEM_NAME = "File_System";
 
-char const* TT_Info::FILESYSTEM_PROPERTY_NAMES[] =
+char const *TT_Info::FILESYSTEM_PROPERTY_NAMES[] =
 {
   "Disk_Space",
   "Space_Remaining",
   "Permission_Level"
 };
 
-char const* TT_Info::PS_PRINTER_PROPERTY_NAMES[] =
+char const *TT_Info::PS_PRINTER_PROPERTY_NAMES[] =
 {
   "Version"
 };
 
-char const* TT_Info::PS_PRINTER_NAME = "PostScript_Printer";
+char const *TT_Info::PS_PRINTER_NAME = "PostScript_Printer";
 
-char const* TT_Info::LOCATIONS[] =
+char const *TT_Info::LOCATIONS[] =
 {
   "Bryan 509",
   "Bryan 503",
@@ -85,7 +85,7 @@ char const* TT_Info::LOCATIONS[] =
   "McMillan 123"
 };
 
-char const* TT_Info::USERS[] =
+char const *TT_Info::USERS[] =
 {
   "sbw1",
   "schmidt",
@@ -105,7 +105,7 @@ char const* TT_Info::USERS[] =
   "brunsch"
 };
 
-char const* TT_Info::MODEL_NUMBERS[] =
+char const *TT_Info::MODEL_NUMBERS[] =
 {
   "HP238293892bn2398",
   "PK92839nkse092309",
@@ -125,7 +125,7 @@ char const* TT_Info::MODEL_NUMBERS[] =
 };
 
 const int TT_Info::NUM_QUERIES = 9;
-char const* TT_Info::QUERIES[][4] =
+char const *TT_Info::QUERIES[][4] =
 {
   {INTERFACE_NAMES[REMOTE_IO], "", "", "45"},
   {INTERFACE_NAMES[REMOTE_IO], "'Cupples' ~ Location", "", "6"},
@@ -139,7 +139,7 @@ char const* TT_Info::QUERIES[][4] =
 };
 
 void
-TT_Info::dump_properties (CosTrading::PropertySeq const& prop_seq,
+TT_Info::dump_properties (CosTrading::PropertySeq const & prop_seq,
                           CORBA::Boolean print_dynamic)
 {
   TAO_Property_Evaluator prop_eval (prop_seq);
@@ -165,7 +165,7 @@ TT_Info::dump_properties (CosTrading::PropertySeq const& prop_seq,
               ACE_DEBUG ((LM_DEBUG, "Dynamic Property\n"));
             }
         }
-      catch (CORBA::Exception const&)
+      catch (CORBA::Exception const &)
         {
           // @@ Seth, don't pass the exceptions back?
           ACE_DEBUG ((LM_DEBUG, "Error retrieving property value.\n"));

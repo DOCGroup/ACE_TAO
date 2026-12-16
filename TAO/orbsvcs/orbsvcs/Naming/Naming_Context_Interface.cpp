@@ -93,7 +93,7 @@ TAO_Naming_Context::list (CORBA::ULong how_many,
 
 void
 TAO_Naming_Context::
-to_string_helper_length (CORBA::ULong &len, char const * &src)
+to_string_helper_length (CORBA::ULong &len, char const *&src)
 {
   for (char const *j =src; *j != '\0'; ++j)
     {
@@ -107,7 +107,7 @@ to_string_helper_length (CORBA::ULong &len, char const * &src)
 
 void
 TAO_Naming_Context::
-to_string_helper_assign (char * &k, char const * &src)
+to_string_helper_assign (char *&k, char const *&src)
 {
   for (; *src != '\0'; ++src)
     {
@@ -203,7 +203,7 @@ TAO_Naming_Context::to_string (CosNaming::Name const &n)
 
 void
 TAO_Naming_Context::
-to_name_helper (char *dest, char const*& src, Hint hint)
+to_name_helper (char *dest, char const *&src, Hint hint)
 {
   for (; *src != '\0'; ++src, ++dest)
     {
@@ -374,8 +374,8 @@ TAO_Naming_Context::to_url_validate_and_compute_size (
 }
 
 char *
-TAO_Naming_Context::to_url (char const * addr,
-                            char const * sn)
+TAO_Naming_Context::to_url (char const *addr,
+                            char const *sn)
 {
   /// Compute how many characters will be required for the URL
   size_t no_char =
@@ -439,7 +439,7 @@ TAO_Naming_Context::to_url (char const * addr,
 }
 
 CORBA::Object_ptr
-TAO_Naming_Context::resolve_str (char const * n)
+TAO_Naming_Context::resolve_str (char const *n)
 {
   // Similar to <resolve> above. It accepts a strigified name as an
   // argument instead of a Name.

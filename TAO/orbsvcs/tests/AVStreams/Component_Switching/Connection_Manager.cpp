@@ -56,7 +56,7 @@ Connection_Manager::bind_to_receivers (ACE_CString const &sender_name,
       this->receiver_context_ =
         this->sender_context_->bind_new_context (name);
     }
-  catch (CosNaming::NamingContext::AlreadyBound const&)
+  catch (CosNaming::NamingContext::AlreadyBound const &)
     {
       //
       // The sender context already exists, probably created by the
@@ -262,7 +262,7 @@ Connection_Manager::bind_to_sender (ACE_CString const &sender_name,
       this->receiver_context_ =
         CosNaming::NamingContext::_narrow (object.in ());
     }
-  catch (CosNaming::NamingContext::NotFound const&)
+  catch (CosNaming::NamingContext::NotFound const &)
     {
       name [0].id =
         CORBA::string_dup (this->sender_name_.c_str ());
@@ -308,7 +308,7 @@ Connection_Manager::bind_to_sender (ACE_CString const &sender_name,
           this->sender_ =
             AVStreams::MMDevice::_narrow (object.in ());
         }
-      catch (CosNaming::NamingContext::NotFound const&)
+      catch (CosNaming::NamingContext::NotFound const &)
         {
           // No problem if the sender was not there.
         }
@@ -387,12 +387,12 @@ Connection_Manager::add_streamctrl (ACE_CString const &flowname,
 
   AVStreams::StreamCtrl_ptr streamctrl;
 
-  if( streamctrl_any.in() >>= streamctrl )
+  if (streamctrl_any.in () >>= streamctrl)
   {
     // the CORBA::Any_var owns the pointer, so we should
     // _duplicate it before passing it around
-    AVStreams::StreamCtrl::_duplicate( streamctrl);
-    this->streamctrls_.unbind(flowname);
+    AVStreams::StreamCtrl::_duplicate (streamctrl);
+    this->streamctrls_.unbind (flowname);
     this->streamctrls_.bind (flowname, streamctrl);
   }
 }
@@ -403,7 +403,7 @@ Connection_Manager::destroy (ACE_CString const &flowname)
   this->protocol_objects_.unbind (flowname);
   this->receivers_.unbind (flowname);
 
-  this->streamctrls_.unbind(flowname);
+  this->streamctrls_.unbind (flowname);
 }
 
 void
@@ -450,7 +450,7 @@ Connection_Manager::unbind_sender (ACE_CString const &sender_name,
                           "Sender Unbound\n"));
           }
         }
-      catch (CosNaming::NamingContext::NotFound const&)
+      catch (CosNaming::NamingContext::NotFound const &)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Sender object not found\n"));
@@ -458,7 +458,7 @@ Connection_Manager::unbind_sender (ACE_CString const &sender_name,
         }
 
     }
-  catch (CosNaming::NamingContext::NotFound const&)
+  catch (CosNaming::NamingContext::NotFound const &)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Sender Context Not Found\n"));
@@ -528,7 +528,7 @@ Connection_Manager::unbind_receiver (ACE_CString const &sender_name,
                           "Receiver Unbound\n"));
           }
         }
-      catch (CosNaming::NamingContext::NotFound const&)
+      catch (CosNaming::NamingContext::NotFound const &)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Receiver Not found\n"));
@@ -536,7 +536,7 @@ Connection_Manager::unbind_receiver (ACE_CString const &sender_name,
         }
 
     }
-  catch (CosNaming::NamingContext::NotFound const&)
+  catch (CosNaming::NamingContext::NotFound const &)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Sender Context Not Found\n"));

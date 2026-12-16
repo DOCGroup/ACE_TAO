@@ -20,7 +20,8 @@
 #include "ace/Log_Msg.h"
 #include "ace/CORBA_macros.h"
 
-int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
+int
+ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 {
   try
     {
@@ -61,7 +62,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
         }
 
     }
-  catch (CORBA::SystemException const&)
+  catch (CORBA::SystemException const &)
     {
       ACE_DEBUG ((LM_ERROR,
                   "CORBA System Exception Raised!\n"));

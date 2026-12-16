@@ -339,7 +339,7 @@ void test_longlong_seq (Test::Roundtrip_ptr roundtrip,
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int priority =
     (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO)
@@ -407,11 +407,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (roundtrip_handler_impl,
                       Roundtrip_Handler (niterations),
                       1);
-      PortableServer::ServantBase_var owner_transfer(roundtrip_handler_impl);
-
-      Test::AMI_RoundtripHandler_var roundtrip_handler =
-        roundtrip_handler_impl->_this ();
-
+      PortableServer::ServantBase_var owner_transfer (roundtrip_handler_impl);
+      Test::AMI_RoundtripHandler_var roundtrip_handler = roundtrip_handler_impl->_this ();
       poa_manager->activate ();
 
       if (ACE_OS::strcmp (data_type, ACE_TEXT("octet")) == 0 )
@@ -463,7 +460,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught: ");
       return 1;

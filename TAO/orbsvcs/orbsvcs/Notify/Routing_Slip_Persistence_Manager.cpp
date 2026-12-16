@@ -254,11 +254,11 @@ Routing_Slip_Persistence_Manager::remove()
     delete this->first_event_block_;
     this->first_event_block_ = 0;
   }
-  while (this->allocated_routing_slip_blocks_.pop(block_number) == 0)
+  while (this->allocated_routing_slip_blocks_.pop (block_number) == 0)
   {
     this->allocator_->free(block_number);
   }
-  while (this->allocated_event_blocks_.pop(block_number) == 0)
+  while (this->allocated_event_blocks_.pop (block_number) == 0)
   {
     this->allocator_->free(block_number);
   }
@@ -563,9 +563,9 @@ Routing_Slip_Persistence_Manager::build_chain(
 
   // reverse the order so when we pop, we free up things closer to block 0
   // first
-  while (allocated_blocks.pop(block_number) == 0)
+  while (allocated_blocks.pop (block_number) == 0)
   {
-    blocks_to_free.push(block_number);
+    blocks_to_free.push (block_number);
   }
   size_t pos = first_header.put_header(
     *first_block);
@@ -590,7 +590,7 @@ Routing_Slip_Persistence_Manager::build_chain(
     ACE_NEW_RETURN(hdr, Overflow_Header, result);
 
     Persistent_Storage_Block* curblk = this->allocator_->allocate();
-    allocated_blocks.push(curblk->block_number());
+    allocated_blocks.push (curblk->block_number ());
     // Set the previous block's overflow "pointer" to us.
     prevhdr->next_overflow = ACE_Utils::truncate_cast<Block_Number> (curblk->block_number());
     prevhdr->put_header(*prevblk);
@@ -632,7 +632,7 @@ Routing_Slip_Persistence_Manager::build_chain(
   pos = first_header.put_header(
     *first_block);
   // Free all but the first routing_slip_block
-  while (blocks_to_free.pop(block_number) == 0)
+  while (blocks_to_free.pop (block_number) == 0)
   {
     this->allocator_->free(block_number);
   }
@@ -645,8 +645,7 @@ Routing_Slip_Persistence_Manager::reload_chain(
   Persistent_Storage_Block* first_block, Block_Header& first_header,
   ACE_Unbounded_Stack<size_t>& allocated_blocks,
   ACE_Message_Block* amb,
-  ACE_UINT64 expected_serial_number
-  )
+  ACE_UINT64 expected_serial_number)
 {
   bool result = false;
   size_t block_size = this->allocator_->block_size();
@@ -677,7 +676,7 @@ Routing_Slip_Persistence_Manager::reload_chain(
         psb->reassign_data(static_cast<unsigned char*> (static_cast<void*> (mbptr->wr_ptr())), true);
         // ...read into the PSB (whose data is inside of the AMB)...
         this->allocator_->read(psb);
-        allocated_blocks.push(psb->block_number());
+        allocated_blocks.push (psb->block_number ());
         // ...extract all headers so we know the data's size...
         pos = overflow_header.extract_header(*psb);
         // ...set up the region that somebody else can look at...

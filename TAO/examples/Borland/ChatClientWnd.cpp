@@ -52,7 +52,7 @@ __fastcall TChatClientWindow::TChatClientWindow (TComponent* Owner)
       // Register ourselves with the server.
       server_->add (receiver_var_, nickname_.c_str ());
     }
-  catch (CORBA::Exception const &e)
+  catch (CORBA::Exception const& e)
     {
       ShowMessage ("CORBA Exception in TChatClientWindow constructor: "
                    + String (e._rep_id ()));
@@ -75,7 +75,7 @@ void __fastcall TChatClientWindow::WMMessageReceived (TMessage& Message)
   delete str;
 }
 void __fastcall TChatClientWindow::FormClose (TObject *,
-      TCloseAction &)
+      TCloseAction&)
 {
   try
     {
@@ -83,13 +83,13 @@ void __fastcall TChatClientWindow::FormClose (TObject *,
       server_->remove (receiver_var_);
       receiver_i_.shutdown ();
     }
-  catch (CORBA::Exception const &e)
+  catch (CORBA::Exception const& e)
     {
       ShowMessage ("CORBA Exception in FormClose: " + String (e._rep_id ()));
     }
 }
 //---------------------------------------------------------------------------
-void __fastcall TChatClientWindow::InputMemoKeyPress (TObject *, char &Key)
+void __fastcall TChatClientWindow::InputMemoKeyPress (TObject *, char& Key)
 {
   if (Key == '\n' || Key == '\r')
     {
@@ -99,7 +99,7 @@ void __fastcall TChatClientWindow::InputMemoKeyPress (TObject *, char &Key)
           // the server.
           server_->say (receiver_var_, InputMemo->Text.c_str ());
         }
-      catch (CORBA::Exception const &e)
+      catch (CORBA::Exception const& e)
         {
           ShowMessage ("CORBA Exception in InputMemoKeyPress: " + String (e._rep_id ()));
         }

@@ -2,7 +2,7 @@
 #include "ace/Thread.h"
 #include <iostream>
 
-Messenger_i::Messenger_i(CORBA::ORB_ptr orb)
+Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 {
   CORBA::Object_var obj = orb->resolve_initial_references("RTCurrent");
   rt_current_ = RTCORBA::Current::_narrow(obj.in());
@@ -14,9 +14,9 @@ Messenger_i::~Messenger_i()
 }
 
 CORBA::Boolean
-Messenger_i::send_message (char const* user_name,
-                           char const* subject,
-                           char*& message)
+Messenger_i::send_message (char const *user_name,
+                           char const *subject,
+                           char *&message)
 {
   CORBA::Short priority = rt_current_->the_priority();
 
@@ -27,7 +27,8 @@ Messenger_i::send_message (char const* user_name,
   std::cout << "Message from:    " << user_name << std::endl
             << "Subject:         " << subject   << std::endl
             << "CORBA Priority:  " << priority  << std::endl;
-  if (ACE_Thread::getprio (current, native_priority) != -1) {
+  if (ACE_Thread::getprio (current, native_priority) != -1)
+  {
     std::cout << "Native Priority: " << native_priority  << std::endl;
   }
   std::cout << "Message:         " << message   << std::endl << std::endl;

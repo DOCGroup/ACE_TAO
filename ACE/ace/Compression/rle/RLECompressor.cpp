@@ -3,17 +3,17 @@
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-ACE_RLECompressor::ACE_RLECompressor()
-    : ACE_Compressor(ACE_COMPRESSORID_RLE)
+ACE_RLECompressor::ACE_RLECompressor ()
+  : ACE_Compressor (ACE_COMPRESSORID_RLE)
 {
 }
 
 // Compress using Run Length Encoding (RLE)
 ACE_UINT64
-ACE_RLECompressor::compress(void const *in_ptr,
-                            ACE_UINT64 in_len,
-                            void *out_ptr,
-                            ACE_UINT64 max_out_len)
+ACE_RLECompressor::compress (void const *in_ptr,
+                             ACE_UINT64 in_len,
+                             void *out_ptr,
+                             ACE_UINT64 max_out_len)
 {
     ACE_Byte const *in_p    = static_cast<ACE_Byte const *>(in_ptr);
     ACE_Byte *out_p         = static_cast<ACE_Byte *>(out_ptr);
@@ -35,7 +35,7 @@ ACE_RLECompressor::compress(void const *in_ptr,
                 if ((out_base = out_index++) >= max_out_len) {
                     return ACE_UINT64(-1);      // Output Exhausted
                 }
-                run_code  = false;
+                run_code = false;
                 run_count = 0; // Switch off compressing
 
                 // Fall Through
@@ -51,7 +51,7 @@ ACE_RLECompressor::compress(void const *in_ptr,
                         if ((out_base = out_index++) >= max_out_len) {
                             return ACE_UINT64(-1); // Output Exhausted
                         }
-                        run_count = 0;
+                      run_count = 0;
                     }
                     run_code  = true;           // We Are Now Compressing
 
@@ -62,12 +62,12 @@ ACE_RLECompressor::compress(void const *in_ptr,
                     if (in_len && (out_base = out_index++) >= max_out_len) {
                         return ACE_UINT64(-1);  // Output Exhausted
                     }
-                    run_code    = false;
-                    run_count   = 0;
+                    run_code = false;
+                    run_count = 0;
                     continue;   // Now restart Uncompressed
                 }
 
-                break;
+              break;
             }
 
             out_p[out_base] = ACE_Byte(run_count++ | (run_code ? 0x80 : 0));
@@ -75,9 +75,9 @@ ACE_RLECompressor::compress(void const *in_ptr,
             if (out_index >= max_out_len) {
                 return ACE_UINT64(-1);          // Output Exhausted
             }
-            out_p[out_index++] = cur_byte;
+          out_p[out_index++] = cur_byte;
         }
-        this->update_stats(src_len, out_index);
+      this->update_stats (src_len, out_index);
     }
 
     return out_index;  // return as our output length
@@ -85,10 +85,10 @@ ACE_RLECompressor::compress(void const *in_ptr,
 
 // Decompress using Run Length Encoding (RLE)
 ACE_UINT64
-ACE_RLECompressor::decompress(void const *in_ptr,
-                              ACE_UINT64 in_len,
-                              void *out_ptr,
-                              ACE_UINT64 max_out_len)
+ACE_RLECompressor::decompress (void const *in_ptr,
+                               ACE_UINT64 in_len,
+                               void *out_ptr,
+                               ACE_UINT64 max_out_len)
 {
     ACE_UINT64  out_len     = 0;
 
@@ -115,12 +115,12 @@ ACE_RLECompressor::decompress(void const *in_ptr,
             return ACE_UINT64(-1); // Output Exhausted
         }
 
-        out_p       += cpy_len;
+        out_p += cpy_len;
         max_out_len -= cpy_len;
-        out_len     += cpy_len;
+        out_len += cpy_len;
     }
 
-    return out_len;
+  return out_len;
 }
 
 ACE_SINGLETON_TEMPLATE_INSTANTIATE(ACE_Singleton, ACE_RLECompressor, ACE_SYNCH_MUTEX);

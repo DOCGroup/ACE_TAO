@@ -6,7 +6,7 @@ Hello::Hello (CORBA::ORB_ptr orb)
 }
 
 CORBA::Any *
-Hello::get_any (CORBA::Any const & the_any)
+Hello::get_any (CORBA::Any const &the_any)
 {
   CORBA::Any *retval = nullptr;
 

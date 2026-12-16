@@ -110,7 +110,7 @@ TAO::Any_SystemException::extract (CORBA::Any const & any,
                                                 empty_value),
                       false);
 
-      std::unique_ptr<TAO::Any_SystemException > replacement_safety (replacement);
+      std::unique_ptr<TAO::Any_SystemException> replacement_safety (replacement);
 
       // We know this will work since the unencoded case is covered above.
       TAO::Unknown_IDL_Type * const unk =
@@ -134,7 +134,7 @@ TAO::Any_SystemException::extract (CORBA::Any const & any,
           return true;
         }
     }
-  catch (::CORBA::Exception const&)
+  catch (::CORBA::Exception const &)
     {
     }
 
@@ -168,7 +168,7 @@ TAO::Any_SystemException::marshal_value (TAO_OutputCDR &cdr)
       this->value_->_tao_encode (cdr);
       return true;
     }
-  catch (::CORBA::Exception const&)
+  catch (::CORBA::Exception const &)
     {
     }
   return false;
@@ -182,7 +182,7 @@ TAO::Any_SystemException::demarshal_value (TAO_InputCDR &cdr)
       this->value_->_tao_decode (cdr);
       return true;
     }
-  catch (::CORBA::Exception const&)
+  catch (::CORBA::Exception const &)
     {
     }
   return false;

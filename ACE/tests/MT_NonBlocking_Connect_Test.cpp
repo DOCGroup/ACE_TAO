@@ -37,7 +37,7 @@ static int number_of_threads = 10;
 static int debug = 0;
 static int result = 0;
 
-static ACE_TCHAR const* hosts[] = {
+static ACE_TCHAR const * hosts[] = {
   ACE_TEXT ("www.russiantvguide.com:80"),
   ACE_TEXT ("news.bbc.co.uk:80"),
   ACE_TEXT ("www.cnn.com:80"),
@@ -136,7 +136,9 @@ public:
   {
     // Open the connector.
     this->base_connector_.open (std::addressof (this->reactor_),
-                                std::addressof (this->cns_), std::addressof (this->cts_), std::addressof (this->cys_));
+                                std::addressof (this->cns_),
+                                std::addressof (this->cts_),
+                                std::addressof (this->cys_));
   }
 
   int svc () override;

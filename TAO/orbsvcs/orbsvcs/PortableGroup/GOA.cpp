@@ -16,7 +16,7 @@ TAO_GOA::create_id_for_reference (CORBA::Object_ptr the_ref)
 {
   // Get the RepositoryId from the Group reference so
   // we know what kind of reference to make.
-  char const* repository_id = the_ref->_stubobj ()->type_id.in ();
+  char const *repository_id = the_ref->_stubobj ()->type_id.in ();
 
   // Create a temporary object reference and then get the
   // ObjectId out of it.
@@ -40,7 +40,7 @@ TAO_GOA::reference_to_ids (CORBA::Object_ptr)
 
 void
 TAO_GOA::associate_reference_with_id (CORBA::Object_ptr ref,
-                                      PortableServer::ObjectId const & oid)
+                                      PortableServer::ObjectId const &oid)
 {
   // Create a reference for the specified ObjectId, since
   // it is much easier to extract the object key from the
@@ -54,7 +54,7 @@ TAO_GOA::associate_reference_with_id (CORBA::Object_ptr ref,
 
 void
 TAO_GOA::disassociate_reference_with_id (CORBA::Object_ptr ref,
-                                         PortableServer::ObjectId const & oid)
+                                         PortableServer::ObjectId const &oid)
 {
   ACE_UNUSED_ARG (ref);
   ACE_UNUSED_ARG (oid);
@@ -375,7 +375,7 @@ int
 TAO_GOA::find_group_component (CORBA::Object_ptr const the_ref,
                                PortableGroup::TagGroupTaggedComponent &group)
 {
-  TAO_MProfile const& profiles = the_ref->_stubobj ()->base_profiles ();
+  TAO_MProfile const &profiles = the_ref->_stubobj ()->base_profiles ();
   TAO_Profile const* profile;
   CORBA::ULong slot;
 
@@ -395,12 +395,12 @@ TAO_GOA::find_group_component (CORBA::Object_ptr const the_ref,
 }
 
 int
-TAO_GOA::find_group_component_in_profile (TAO_Profile const* profile,
+TAO_GOA::find_group_component_in_profile (TAO_Profile const *profile,
                                           PortableGroup::TagGroupTaggedComponent &group)
 {
   // Iterate through the tagged components looking for
   // group tag.
-  TAO_Tagged_Components const& components = profile->tagged_components ();
+  TAO_Tagged_Components const &components = profile->tagged_components ();
 
   IOP::TaggedComponent tagged_component;
   tagged_component.tag = IOP::TAG_GROUP;
@@ -413,7 +413,7 @@ TAO_GOA::find_group_component_in_profile (TAO_Profile const* profile,
   CORBA::Octet const *buf =
     tagged_component.component_data.get_buffer ();
 
-  TAO_InputCDR in_cdr (reinterpret_cast <char const*> (buf),
+  TAO_InputCDR in_cdr (reinterpret_cast <char const *> (buf),
                        tagged_component.component_data.length ());
 
   // Extract the Byte Order.
@@ -433,7 +433,7 @@ TAO_GOA::create_group_acceptors (CORBA::Object_ptr the_ref,
                                  TAO_PortableGroup_Acceptor_Registry &acceptor_registry,
                                  TAO_ORB_Core &orb_core)
 {
-  TAO_MProfile const& profiles = the_ref->_stubobj ()->base_profiles ();
+  TAO_MProfile const &profiles = the_ref->_stubobj ()->base_profiles ();
   TAO_Profile const* profile;
   CORBA::ULong slot;
   int num = 0;

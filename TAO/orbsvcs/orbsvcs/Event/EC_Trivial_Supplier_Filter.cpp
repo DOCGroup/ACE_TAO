@@ -47,7 +47,7 @@ TAO_EC_Trivial_Supplier_Filter::shutdown ()
 }
 
 void
-TAO_EC_Trivial_Supplier_Filter::push (RtecEventComm::EventSet const& event,
+TAO_EC_Trivial_Supplier_Filter::push (RtecEventComm::EventSet const &event,
                                       TAO_EC_ProxyPushConsumer *consumer)
 {
   TAO_EC_Scheduling_Strategy* scheduling_strategy =

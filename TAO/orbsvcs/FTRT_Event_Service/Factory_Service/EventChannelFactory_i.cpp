@@ -19,10 +19,9 @@ EventChannelFactory_i::EventChannelFactory_i (char const *conf_filename, CORBA::
 }
 
 CORBA::Object_ptr EventChannelFactory_i::create_object (
-  char const * type_id,
-  PortableGroup::Criteria const & the_criteria,
-  PortableGroup::GenericFactory::FactoryCreationId_out factory_creation_id
-  )
+  char const *type_id,
+  PortableGroup::Criteria const &the_criteria,
+  PortableGroup::GenericFactory::FactoryCreationId_out factory_creation_id)
 {
   ORBSVCS_DEBUG((LM_DEBUG,"EventChannelFactory_i::create_object\n"));
   FILE *file = nullptr;
@@ -51,26 +50,25 @@ CORBA::Object_ptr EventChannelFactory_i::create_object (
     throw;
   }
 
-    throw PortableGroup::ObjectNotCreated();
+  throw PortableGroup::ObjectNotCreated ();
 }
 
 void EventChannelFactory_i::delete_object (
-  PortableGroup::GenericFactory::FactoryCreationId const & factory_creation_id
-  )
+  PortableGroup::GenericFactory::FactoryCreationId const &factory_creation_id)
 {
   ACE_TRACE("EventChannelFactory_i::delete_object");
   CORBA::ULong object_id;
   factory_creation_id >>= object_id;
   CORBA::Object_var obj;
   if (objects.find(object_id, obj) == 0) {
-    objects.unbind(object_id);
+    objects.unbind (object_id);
     //obj->shutdown();
   }
 }
 
 CORBA::Object_ptr EventChannelFactory_i::create_process (
   char * process_str,
-  PortableGroup::Criteria const & the_criteria,
+  PortableGroup::Criteria const &the_criteria,
   PortableGroup::GenericFactory::FactoryCreationId_out factory_creation_id)
 {
   ACE_TRACE("EventChannelFactory_i::create_process");
@@ -111,10 +109,10 @@ CORBA::Object_ptr EventChannelFactory_i::create_process (
   // extract the object ID from the criteria
   for (CORBA::ULong i = 0; i < the_criteria.length(); ++i)
   {
-    CosNaming::Name const& name = the_criteria[i].nam;
+    CosNaming::Name const &name = the_criteria[i].nam;
     if (name.length() > 0) {
       char const* val;
-      char const* id_str = name[0].id.in();
+      char const *id_str = name[0].id.in ();
       the_criteria[i].val >>= val;
       if (id_str[0] != '-') // environment variable
         options.setenv(ACE_TEXT_CHAR_TO_TCHAR(id_str),
@@ -149,7 +147,7 @@ CORBA::Object_ptr EventChannelFactory_i::create_process (
 
   ORBSVCS_DEBUG((LM_DEBUG, "accepting connection from event channel\n"));
   if (acceptor.accept(stream, std::addressof (client_addr), std::addressof (timeout)) == -1)
-     ORBSVCS_ERROR_RETURN((LM_ERROR, "accept fail\n"), 0);
+     ORBSVCS_ERROR_RETURN ((LM_ERROR, "accept fail\n"), 0);
 
 
   ORBSVCS_DEBUG((LM_DEBUG, "Factory Connect established with %s:%d\n",

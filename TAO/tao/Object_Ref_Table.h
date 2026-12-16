@@ -57,18 +57,18 @@ public:
    * @retval 0 Success
    * @retval -1 Duplicate id if @c rebind is false
    */
-  int register_initial_reference (char const * id,
+  int register_initial_reference (char const *id,
                                   CORBA::Object_ptr obj,
                                   bool rebind = false);
 
   /**
    * Unregister an object reference with the table
    */
-  CORBA::Object_ptr unregister_initial_reference (char const * id);
+  CORBA::Object_ptr unregister_initial_reference (char const *id);
 
   /// Return the object reference associated with the given ID.
   /// A duplicate is returned.
-  CORBA::Object_ptr resolve_initial_reference (char const * id);
+  CORBA::Object_ptr resolve_initial_reference (char const *id);
 
   /// Explicitly destroy the contents of the object reference table.
   void destroy ();

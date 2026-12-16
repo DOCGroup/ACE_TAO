@@ -53,8 +53,7 @@ TAO_FTEC_Group_Manager::~TAO_FTEC_Group_Manager()
 
 CORBA::Boolean TAO_FTEC_Group_Manager::start (
         FTRT::FaultListener_ptr listener,
-        FTRT::Location_out cur
-      )
+        FTRT::Location_out cur)
 {
   listener_ = listener;
   ACE_NEW_RETURN(cur , FTRT::Location(Fault_Detector::instance()->my_location()), false);
@@ -113,7 +112,7 @@ void TAO_FTEC_Group_Manager::add_member (
     CORBA::ULong object_group_ref_version)
 {
   TAO_FTRTEC::Log(1, ACE_TEXT("add_member location = <%s>\n"),
-    (char const*)info.the_location[0].id);
+    (char const *)info.the_location[0].id);
 
   std::unique_ptr<TAO_FTEC_Group_Manager_Impl> new_impl(new TAO_FTEC_Group_Manager_Impl);
 
@@ -154,7 +153,7 @@ void TAO_FTEC_Group_Manager::add_member (
         publisher->setup_info(new_impl->info_list,
                               new_impl->my_position,
                               object_group_ref_version));
-      group_info = std::move(group_info1);
+      group_info = std::move (group_info1);
 
       last_one = true;
     }

@@ -43,7 +43,7 @@ int StubFaultConsumer::parse_args (int argc, ACE_TCHAR * argv[])
       {
         if (this->replicaIorBuffer_ == 0)
         {
-          char const * repNames = get_opts.opt_arg ();
+          char const *repNames = get_opts.opt_arg ();
           size_t repNameLen = std::strlen(repNames);
 
           // make a working copy of the string
@@ -202,7 +202,7 @@ int StubFaultConsumer::init (CORBA::ORB_ptr orb,
 /**
  * Return a string to identify this object for logging/console message purposes.
  */
-char const * StubFaultConsumer::identity () const
+char const *StubFaultConsumer::identity () const
 {
   return this->identity_.c_str();
 }
@@ -225,8 +225,7 @@ int StubFaultConsumer::idle(int & result)
 ////////////////
 // CORBA methods
 void StubFaultConsumer::push_structured_event(
-  CosNotification::StructuredEvent const &notification
-  )
+  CosNotification::StructuredEvent const &notification)
 {
   ////////////////////////////////////////
   // keep track of how many we've received
@@ -248,8 +247,8 @@ void StubFaultConsumer::push_structured_event(
   {
     CosNotification::Property const & property = filterable[nProp];
 
-    char const * property_name = static_cast<char const *> (property.name);
-    char const * value = "<unknown>";
+    char const *property_name = static_cast<char const *> (property.name);
+    char const *value = "<unknown>";
     if (property.value >>= value )
     {
       // ok!
@@ -267,8 +266,7 @@ void StubFaultConsumer::push_structured_event(
 
 void StubFaultConsumer::offer_change (
     CosNotification::EventTypeSeq const & added,
-    CosNotification::EventTypeSeq const & removed
-  )
+    CosNotification::EventTypeSeq const & removed)
 {
   ACE_UNUSED_ARG (added);
   ACE_UNUSED_ARG (removed);

@@ -531,7 +531,7 @@ int
 TAO_AV_Flow_Handler::cancel_timer ()
 {
   if (this->timer_id_ != -1)
-  return TAO_AV_CORE::instance()->reactor ()->cancel_timer (this->timer_id_);
+  return TAO_AV_CORE::instance ()->reactor ()->cancel_timer (this->timer_id_);
   else
     return 0;
 }

@@ -5,7 +5,7 @@
 #include "tao/AnyTypeCode/Any_Impl.h"
 
 DII_ReplyHandler::DII_ReplyHandler (bool &reply_notifier)
-  :got_reply_(reply_notifier)
+  : got_reply_ (reply_notifier)
 {
 }
 
@@ -21,7 +21,7 @@ DII_ReplyHandler::handle_response (TAO_InputCDR &incoming)
   CORBA::String_var result;
   try
     {
-      if (incoming >> result.inout())
+      if (incoming >> result.inout ())
         ACE_DEBUG ((LM_DEBUG,"Got response: %C\n",result.in()));
       else
         ACE_ERROR ((LM_ERROR,"ERROR: Response is not a string!\n"));
@@ -46,7 +46,7 @@ DII_ReplyHandler::handle_excep (TAO_InputCDR &incoming,
 {
   TAO_InputCDR for_reading (incoming);
   CORBA::String_var id;
-  if ((for_reading >> id.inout()) == 0)
+  if ((for_reading >> id.inout ()) == 0)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "DII_ReplyHandler::handle_excep could not extract id\n"));

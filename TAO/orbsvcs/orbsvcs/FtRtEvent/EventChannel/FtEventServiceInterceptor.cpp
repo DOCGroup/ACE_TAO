@@ -80,7 +80,7 @@ retrieve_ft_request_context(
 {
   service_context = ri->get_request_service_context(IOP::FT_REQUEST);
 
-  char const * buf =
+  char const *buf =
     reinterpret_cast<char const *> (service_context->context_data.get_buffer ());
 
   Safe_InputCDR cdr (buf,
@@ -106,13 +106,13 @@ get_transaction_depth_context(
   try{
     service_context = ri->get_request_service_context(FTRT::FT_TRANSACTION_DEPTH);
   }
-  catch (CORBA::BAD_PARAM const&)
+  catch (CORBA::BAD_PARAM const &)
   {
     ORBSVCS_DEBUG((LM_DEBUG, "Received request without transaction depth context\n"));
     return -1;
   }
 
-  char const * buf =
+  char const *buf =
     reinterpret_cast<char const *> (service_context->context_data.get_buffer ());
   Safe_InputCDR cdr (buf,
     service_context->context_data.length ());
@@ -139,7 +139,7 @@ get_sequence_number_context(
   IOP::ServiceContext_var service_context;
   service_context = ri->get_request_service_context(FTRT::FT_SEQUENCE_NUMBER);
 
-  char const * buf =
+  char const *buf =
     reinterpret_cast<char const *> (service_context->context_data.get_buffer ());
   Safe_InputCDR cdr (buf,
     service_context->context_data.length ());
@@ -193,7 +193,7 @@ void
 FtEventServiceInterceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr ri)
 {
   CORBA::String_var operation = ri->operation ();
-  if (std::strcmp(operation.in(), "push") == 0) {
+  if (std::strcmp (operation.in (), "push") == 0) {
     TAO_FTRTEC::Log(3, ACE_TEXT ("Received push command\n"));
     return;
   }

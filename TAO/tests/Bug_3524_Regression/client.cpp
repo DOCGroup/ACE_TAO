@@ -31,10 +31,10 @@ parse_args (int argc, ACE_TCHAR * argv[])
 int
 call_method (::Test::A_ptr server,
              ::Test::A::FailOn where,
-             char const * arg1,
+             char const *arg1,
              ::CORBA::String_out & arg2,
              char *& arg3,
-             char const * error_message)
+             char const *error_message)
 {
   try
     {
@@ -66,10 +66,10 @@ call_method (::Test::A_ptr server,
 int
 call_method_s (::Test::A_ptr server,
                ::Test::A::FailOn where,
-               char const * arg1,
+               char const *arg1,
                ::CORBA::String_out & arg2,
                char *& arg3,
-               char const * error_message)
+               char const *error_message)
 {
   try
     {
@@ -101,10 +101,10 @@ call_method_s (::Test::A_ptr server,
 int
 call_seq_method (::Test::A_ptr server,
                  ::Test::A::FailOn where,
-                 ::Test::seq_bd_str const & arg1,
+                 ::Test::seq_bd_str const &arg1,
                  ::Test::seq_bd_str_out & arg2,
                  ::Test::seq_bd_str & arg3,
-                 char const * error_message)
+                 char const *error_message)
 {
   try
     {
@@ -137,10 +137,10 @@ call_seq_method (::Test::A_ptr server,
 int
 call_seq_method_s (::Test::A_ptr server,
                    ::Test::A::FailOn where,
-                   ::Test::seq_bds_str const & arg1,
+                   ::Test::seq_bds_str const &arg1,
                    ::Test::seq_bds_str_out & arg2,
                    ::Test::seq_bds_str & arg3,
-                   char const * error_message)
+                   char const *error_message)
 {
   try
     {
@@ -173,10 +173,10 @@ call_seq_method_s (::Test::A_ptr server,
 int
 call_arr_method (::Test::A_ptr server,
                  ::Test::A::FailOn where,
-                 ::Test::arr_bd_str const & arg1,
+                 ::Test::arr_bd_str const &arg1,
                  ::Test::arr_bd_str_out & arg2,
                  ::Test::arr_bd_str & arg3,
-                 char const * error_message)
+                 char const *error_message)
 {
   try
     {
@@ -209,10 +209,10 @@ call_arr_method (::Test::A_ptr server,
 int
 call_arr_method_s (::Test::A_ptr server,
                    ::Test::A::FailOn where,
-                   ::Test::arr_bds_str const & arg1,
+                   ::Test::arr_bds_str const &arg1,
                    ::Test::arr_bds_str_out & arg2,
                    ::Test::arr_bds_str & arg3,
-                   char const * error_message)
+                   char const *error_message)
 {
   try
     {
@@ -245,10 +245,10 @@ call_arr_method_s (::Test::A_ptr server,
 int
 call_sct_method (::Test::A_ptr server,
                  ::Test::A::FailOn where,
-                 ::Test::sct const & arg1,
+                 ::Test::sct const &arg1,
                  ::Test::sct_out & arg2,
                  ::Test::sct & arg3,
-                 char const * error_message)
+                 char const *error_message)
 {
   try
     {
@@ -281,10 +281,10 @@ call_sct_method (::Test::A_ptr server,
 int
 call_unn_method (::Test::A_ptr server,
                  ::Test::A::FailOn where,
-                 ::Test::unn const & arg1,
+                 ::Test::unn const &arg1,
                  ::Test::unn_out & arg2,
                  ::Test::unn & arg3,
-                 char const * error_message)
+                 char const *error_message)
 {
   try
     {
@@ -320,7 +320,7 @@ call_vbx_method (::Test::A_ptr server,
                  ::Test::val_bd_str * arg1,
                  ::Test::val_bd_str_out arg2,
                  ::Test::val_bd_str *& arg3,
-                 char const * error_message)
+                 char const *error_message)
 {
   try
     {
@@ -356,7 +356,7 @@ call_vbx_method_s (::Test::A_ptr server,
                    ::Test::val_bds_str * arg1,
                    ::Test::val_bds_str_out arg2,
                    ::Test::val_bds_str *& arg3,
-                   char const * error_message)
+                   char const *error_message)
 {
   try
     {
@@ -392,7 +392,7 @@ call_vtp_method (::Test::A_ptr server,
                  ::Test::vtp * arg1,
                  ::Test::vtp_out arg2,
                  ::Test::vtp *& arg3,
-                 char const * error_message)
+                 char const *error_message)
 {
   try
     {

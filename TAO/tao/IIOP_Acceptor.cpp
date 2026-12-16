@@ -433,7 +433,7 @@ TAO_IIOP_Acceptor::open_default (TAO_ORB_Core *orb_core,
 }
 
 int
-TAO_IIOP_Acceptor::open_i (ACE_INET_Addr const& addr,
+TAO_IIOP_Acceptor::open_i (ACE_INET_Addr const &addr,
                            ACE_Reactor *reactor)
 {
   ACE_NEW_RETURN (this->creation_strategy_,

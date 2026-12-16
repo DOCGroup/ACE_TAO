@@ -285,7 +285,7 @@ ACE_Service_Gestalt::load_static_svcs ()
 
 /// Find a static service descriptor by name
 int
-ACE_Service_Gestalt::find_static_svc_descriptor (ACE_TCHAR const* name,
+ACE_Service_Gestalt::find_static_svc_descriptor (ACE_TCHAR const * name,
                                                  ACE_Static_Svc_Descriptor **ssd) const
 {
   ACE_TRACE ("ACE_Service_Gestalt::find_static_svc_descriptor");
@@ -312,7 +312,7 @@ ACE_Service_Gestalt::find_static_svc_descriptor (ACE_TCHAR const* name,
 
 /// @brief
 ACE_Static_Svc_Descriptor const*
-ACE_Service_Gestalt::find_processed_static_svc (ACE_TCHAR const* name)
+ACE_Service_Gestalt::find_processed_static_svc (ACE_TCHAR const * name)
 {
   if (this->processed_static_svcs_ == nullptr || name == nullptr)
     return nullptr;
@@ -958,7 +958,7 @@ ACE_Service_Gestalt::init_svc_conf_file_queue ()
 
 int
 ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
-                             ACE_TCHAR const* logger_key,
+                             ACE_TCHAR const * logger_key,
                              bool ignore_static_svcs,
                              bool ignore_default_svc_conf_file,
                              bool ignore_debug_flag)

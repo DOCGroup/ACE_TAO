@@ -22,7 +22,7 @@ Consumer_Handler::init (int argc,
 
    // Then override these variables with command-line arguments if
    // necessary.
-  filtering_criteria = argc > 1 ? ACE_TEXT_ALWAYS_CHAR(argv[1]) : "";
+  filtering_criteria = argc > 1 ? ACE_TEXT_ALWAYS_CHAR (argv[1]) : "";
 
   try
     {
@@ -60,7 +60,7 @@ Consumer_Handler::init (int argc,
       this->notifier_->subscribe (this->receiver_.in (),
                                   filtering_criteria);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
    {
      ex._tao_print_exception ("Consumer_Handler::init\n");
      return -1;
@@ -93,7 +93,7 @@ Consumer_Handler::get_notifier ()
       this->notifier_ =
         Event_Comm::Notifier::_narrow (notifier_obj.in ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Consumer_Handler::get_notifier\n");
       return -1;
@@ -127,13 +127,13 @@ Consumer_Handler::run ()
     {
       this->orb_->run ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
     }
   return 0;
 }
 
-ACE_Reactor*
+ACE_Reactor *
 Consumer_Handler::reactor()
 {
   // @@ Please see if there's a way to get to the Reactor without

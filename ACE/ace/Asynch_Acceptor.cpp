@@ -342,9 +342,9 @@ ACE_Asynch_Acceptor<HANDLER>::handle_accept (ACE_Asynch_Accept::Result const &re
 
 template <class HANDLER> int
 ACE_Asynch_Acceptor<HANDLER>::validate_connection
-  (ACE_Asynch_Accept::Result const& /* result */,
-   ACE_INET_Addr const& /* remote */,
-   ACE_INET_Addr const& /* local */)
+  (ACE_Asynch_Accept::Result const & /* result */,
+   ACE_INET_Addr const & /* remote */,
+   ACE_INET_Addr const & /* local */)
 {
   // Default implementation always validates the remote address.
   return 0;

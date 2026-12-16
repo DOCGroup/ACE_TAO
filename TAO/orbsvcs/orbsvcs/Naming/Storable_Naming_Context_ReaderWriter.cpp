@@ -154,8 +154,7 @@ TAO_Storable_Naming_Context_ReaderWriter::read (TAO_Storable_Naming_Context & co
         {
           PortableServer::ObjectId_var
             id = PortableServer::string_to_ObjectId (record.ref ().c_str ());
-          char const
-            *intf = context.interface_->_interface_repository_id ();
+          char const *intf = context.interface_->_interface_repository_id ();
           CORBA::Object_var
             objref = context.poa_->create_reference_with_id (id.in (), intf);
           bindings_map->bind ( record.id ().c_str (),
@@ -184,7 +183,7 @@ TAO_Storable_Naming_Context_ReaderWriter::read (TAO_Storable_Naming_Context & co
 }
 
 void
-TAO_Storable_Naming_Context_ReaderWriter::write_header (TAO_NS_Persistence_Header const & header)
+TAO_Storable_Naming_Context_ReaderWriter::write_header (TAO_NS_Persistence_Header const &header)
 {
   stream_.rewind();
   stream_ << header.size();
@@ -207,7 +206,7 @@ TAO_Storable_Naming_Context_ReaderWriter::read_header (TAO_NS_Persistence_Header
 }
 
 void
-TAO_Storable_Naming_Context_ReaderWriter::write_record (TAO_NS_Persistence_Record const & record)
+TAO_Storable_Naming_Context_ReaderWriter::write_record (TAO_NS_Persistence_Record const &record)
 {
   TAO_NS_Persistence_Record::Record_Type type = record.type();
   stream_ << type;
@@ -242,7 +241,7 @@ TAO_Storable_Naming_Context_ReaderWriter::read_record (TAO_NS_Persistence_Record
 }
 
 void
-TAO_Storable_Naming_Context_ReaderWriter::write_global (TAO_NS_Persistence_Global const & global)
+TAO_Storable_Naming_Context_ReaderWriter::write_global (TAO_NS_Persistence_Global const &global)
 {
   stream_.rewind();
   stream_ << global.counter();

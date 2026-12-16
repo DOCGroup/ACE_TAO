@@ -24,7 +24,7 @@ TAO_UIPMC_Endpoint::TAO_UIPMC_Endpoint ()
     object_addr_ (),
     preferred_path_ (),
     next_ (0),
-    preferred_if_()
+    preferred_if_ ()
 {
 }
 

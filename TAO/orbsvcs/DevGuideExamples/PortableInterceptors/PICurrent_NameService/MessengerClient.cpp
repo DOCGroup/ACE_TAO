@@ -8,8 +8,7 @@
 #include "ace/OS_NS_unistd.h"
 #include <iostream>
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -38,8 +37,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // get Messenger
       CosNaming::Name name;
-      name.length(1);
-      name[0].id = CORBA::string_dup( "Messenger" );
+      name.length (1);
+      name[0].id = CORBA::string_dup ("Messenger");
 
       CORBA::Object_var obj = CORBA::Object::_nil();
       while ( CORBA::is_nil( obj.in() ) ) {
@@ -47,7 +46,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           obj = root->resolve( name );
         } catch (CosNaming::NamingContext::NotFound const &) {
           // Sleep for a second and try again
-          ACE_OS::sleep(1);
+          ACE_OS::sleep (1);
         }
       }
 
@@ -57,11 +56,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::String_var message = CORBA::string_dup( "Hello!" );
-      messenger->send_message( "TAO User", "TAO Test", message.inout() );
+      CORBA::String_var message = CORBA::string_dup ("Hello!");
+      messenger->send_message ("TAO User", "TAO Test", message.inout ());
     }
 
-  catch (CORBA::Exception const & ex)
+  catch (CORBA::Exception const &ex)
     {
       std::cerr << "Caught CORBA exception: " << ex << std::endl;
       return 1;

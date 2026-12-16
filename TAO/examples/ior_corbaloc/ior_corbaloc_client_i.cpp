@@ -56,15 +56,15 @@ IOR_corbaloc_Client_i::run ()
                     0));
         }
     }
-  catch (CosNaming::NamingContext::NotFound const& ex)
+  catch (CosNaming::NamingContext::NotFound const &ex)
     {
       ex._tao_print_exception ("CosNaming::NamingContext::NotFound");
     }
-  catch (CORBA::SystemException const& ex)
+  catch (CORBA::SystemException const &ex)
     {
       ex._tao_print_exception ("A system exception on client side");
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("client");
     }
@@ -73,7 +73,7 @@ IOR_corbaloc_Client_i::run ()
 }
 
 int
-IOR_corbaloc_Client_i::init (int& argc,
+IOR_corbaloc_Client_i::init (int &argc,
                              ACE_TCHAR *argv[])
 {
   try
@@ -107,12 +107,12 @@ IOR_corbaloc_Client_i::init (int& argc,
                            "Cannot narrow Naming Service\n :client"),
                           -1);
     }
-  catch (CORBA::SystemException const& ex)
+  catch (CORBA::SystemException const &ex)
     {
       ex._tao_print_exception ("client");
       return -1;
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("client");
     }

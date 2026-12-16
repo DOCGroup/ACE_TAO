@@ -20,18 +20,18 @@ RtecEventChannelAdmin::EventChannel_ptr
 get_event_channel(int argc, ACE_TCHAR** argv)
 {
     FtRtecEventChannelAdmin::EventChannel_var channel;
-    ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("hi:n"));
+    ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("hi:n"));
     int opt;
     int use_gateway = 1;
 
-    while ((opt = get_opt ()) != EOF)
+  while ((opt = get_opt ()) != EOF)
     {
       switch (opt)
       {
       case 'i':
         {
           CORBA::Object_var obj = orb->string_to_object(get_opt.opt_arg ());
-          channel = FtRtecEventChannelAdmin::EventChannel::_narrow(obj.in());
+          channel = FtRtecEventChannelAdmin::EventChannel::_narrow (obj.in ());
         }
         break;
       case 'n':
@@ -39,7 +39,7 @@ get_event_channel(int argc, ACE_TCHAR** argv)
          break;
       case 'h':
       case '?':
-        ACE_DEBUG((LM_DEBUG,
+        ACE_DEBUG ((LM_DEBUG,
                    ACE_TEXT("Usage: %s ")
                    ACE_TEXT("-i ftrt_eventchannel_ior\n")
                    ACE_TEXT("-n       do not use gateway\n")
@@ -49,26 +49,25 @@ get_event_channel(int argc, ACE_TCHAR** argv)
       }
     }
 
-    if (CORBA::is_nil(channel.in()))
+  if (CORBA::is_nil (channel.in ()))
     {
-      CosNaming::Name name(1);
-      name.length(1);
-      name[0].id = CORBA::string_dup("FT_EventService");
+      CosNaming::Name name (1);
+      name.length (1);
+      name[0].id = CORBA::string_dup ("FT_EventService");
 
       CosNaming::NamingContext_var naming_context =
-        resolve_init<CosNaming::NamingContext>(orb.in(), "NameService");
+        resolve_init<CosNaming::NamingContext> (orb.in (), "NameService");
 
-      channel  = resolve<FtRtecEventChannelAdmin::EventChannel>(naming_context.in(),
-        name);
+      channel = resolve<FtRtecEventChannelAdmin::EventChannel> (naming_context.in (), name);
     }
 
-    if (use_gateway)
+  if (use_gateway)
     {
       gateway.reset (new TAO_FTRTEC::FTEC_Gateway(orb.in(), channel.in()));
-      return gateway->_this();
+      return gateway->_this ();
     }
     else
-      return channel._retn();
+      return channel._retn ();
 }
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -80,26 +79,26 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       = get_event_channel (argc, argv);
 
 
-    if (CORBA::is_nil(channel.in()))
+    if (CORBA::is_nil (channel.in ()))
       ACE_ERROR_RETURN ((LM_ERROR, "Cannot Find FT_EventService\n"), -1);
 
     PortableServer::POA_var poa =
-      resolve_init<PortableServer::POA>(orb.in(), "RootPOA");
+      resolve_init<PortableServer::POA> (orb.in (), "RootPOA");
 
     PortableServer::POAManager_var mgr = poa->the_POAManager();
 
-    mgr->activate();
+      mgr->activate ();
 
-    PushConsumer_impl push_consumer_impl(orb.in());
+    PushConsumer_impl push_consumer_impl (orb.in ());
     RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin =
       channel->for_consumers();
 
     RtecEventChannelAdmin::ProxyPushSupplier_var supplier =
-      consumer_admin->obtain_push_supplier();
+      consumer_admin->obtain_push_supplier ();
 
     RtecEventChannelAdmin::ConsumerQOS qos;
     qos.is_gateway = 1;
-    qos.dependencies.length(1);
+    qos.dependencies.length (1);
 
     RtecEventComm::EventHeader& h0 =
       qos.dependencies[0].event.header;
@@ -109,10 +108,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     RtecEventComm::PushConsumer_var push_consumer =
       push_consumer_impl._this();
 
-    supplier->connect_push_consumer(push_consumer.in(),
-      qos);
+      supplier->connect_push_consumer (push_consumer.in (), qos);
 
-    orb->run();
+    orb->run ();
   }
   catch (CORBA::Exception const& ex){
     ex._tao_print_exception ("A CORBA Exception occurred.");

@@ -51,7 +51,7 @@ insecure_invocation_test (CORBA::ORB_ptr orb,
       // This invocation should result in a CORBA::NO_PERMISSION exception.
       server->baz ();
     }
-  catch (CORBA::NO_PERMISSION const&)
+  catch (CORBA::NO_PERMISSION const &)
     {
       ACE_DEBUG ((LM_INFO,
                   "(%P|%t) Received CORBA::NO_PERMISSION from "
@@ -70,9 +70,7 @@ insecure_invocation_test (CORBA::ORB_ptr orb,
 int
 secure_invocation_test (CORBA::Object_ptr object)
 {
-  Foo::Bar_var server =
-    Foo::Bar::_narrow (object);
-
+  Foo::Bar_var server = Foo::Bar::_narrow (object);
   if (CORBA::is_nil (server.in ()))
     {
       ACE_ERROR ((LM_ERROR,
@@ -94,7 +92,7 @@ secure_invocation_test (CORBA::Object_ptr object)
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("nk:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("nk:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -119,7 +117,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int status = 0;
   bool set_cert_file = true;
@@ -194,7 +192,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception in main:");
       return 1;

@@ -6,7 +6,7 @@
 #include "AppHelper.h"
 #include "ace/Log_Msg.h"
 
-char const* ONEWAY_ARG_TEST_STR = "TEST";
+char const *ONEWAY_ARG_TEST_STR = "TEST";
 
 Foo_B_ClientEngine::Foo_B_ClientEngine(Foo_B_ptr obj,
                                        Callback_ptr callback,
@@ -54,7 +54,7 @@ Foo_B_ClientEngine::execute()
   {
     this->obj_->op5();
   }
-  catch (FooException const& )
+  catch (FooException const & )
   {
     // Expected
     caught_exception = true;

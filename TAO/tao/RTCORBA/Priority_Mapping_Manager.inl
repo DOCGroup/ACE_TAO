@@ -9,7 +9,8 @@ TAO_Priority_Mapping_Manager_var::TAO_Priority_Mapping_Manager_var ()
 {}
 
 ACE_INLINE
-TAO_Priority_Mapping_Manager_var::TAO_Priority_Mapping_Manager_var (TAO_Priority_Mapping_Manager_ptr p)
+TAO_Priority_Mapping_Manager_var::TAO_Priority_Mapping_Manager_var (
+  TAO_Priority_Mapping_Manager_ptr p)
   : ptr_ (p)
 {}
 
@@ -135,7 +136,8 @@ TAO_Priority_Mapping_Manager_var::upcast (void *src)
 // Inline operations for class TAO_Priority_Mapping_Manager_out
 
 ACE_INLINE
-TAO_Priority_Mapping_Manager_out::TAO_Priority_Mapping_Manager_out (TAO_Priority_Mapping_Manager_ptr &p)
+TAO_Priority_Mapping_Manager_out::TAO_Priority_Mapping_Manager_out (
+  TAO_Priority_Mapping_Manager_ptr &p)
   : ptr_ (p)
 {
   this->ptr_ = ::TAO_Priority_Mapping_Manager::_nil ();

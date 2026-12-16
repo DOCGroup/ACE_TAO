@@ -178,7 +178,7 @@ Test_ObjRef::check_validity ()
 
       Coffee::Desc_var ret_desc = this->out_->description ();
 
-      char const* ret = ret_desc->name.in ();
+      char const *ret = ret_desc->name.in ();
 
       // now compare them
       if (!std::strcmp (in, inout) &&

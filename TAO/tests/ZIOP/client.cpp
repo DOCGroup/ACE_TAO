@@ -417,7 +417,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         {
           result += start_tests(hello.in (), orb.in ());
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const & ex)
         {
           ex._tao_print_exception ("Exception caught:");
           ++result;
@@ -433,7 +433,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Exception caught:");
       ++result;

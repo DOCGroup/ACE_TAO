@@ -639,23 +639,23 @@ ACE_Name_Options::parse_args (int argc, ACE_TCHAR *argv[])
         else if (ACE_OS::strcasecmp (get_opt.opt_arg (), ACE_TEXT ("OFF")) == 0)
           ACE_Trace::stop_tracing ();
 #endif /* ACE_HAS_TRACE */
-        break;
-      case 'v':
-        this->verbosity_ = true;
-        break;
-      default:
+          break;
+        case 'v':
+          this->verbosity_ = true;
+          break;
+        default:
 #ifndef ACE_LACKS_STDERR
-        ACE_OS::fprintf (stderr, "%s\n"
-                         "\t[-d] (enable debugging)\n"
-                         "\t[-h nameserver host]\n"
-                         "\t[-l namespace directory]\n"
-                         "\t[-P processname]\n"
-                         "\t[-p nameserver port]\n"
-                         "\t[-s database name]\n"
-                         "\t[-b base address]\n"
-                         "\t[-v] (verbose)\n"
-                         "\t[-r] (use Win32 Registry)\n",
-                         ACE_TEXT_ALWAYS_CHAR (argv[0]));
+          ACE_OS::fprintf (stderr, "%s\n"
+                           "\t[-d] (enable debugging)\n"
+                           "\t[-h nameserver host]\n"
+                           "\t[-l namespace directory]\n"
+                           "\t[-P processname]\n"
+                           "\t[-p nameserver port]\n"
+                           "\t[-s database name]\n"
+                           "\t[-b base address]\n"
+                           "\t[-v] (verbose)\n"
+                           "\t[-r] (use Win32 Registry)\n",
+                           ACE_TEXT_ALWAYS_CHAR (argv[0]));
 #endif
           /* NOTREACHED */
         break;

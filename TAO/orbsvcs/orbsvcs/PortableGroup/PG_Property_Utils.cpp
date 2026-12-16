@@ -25,7 +25,7 @@ TAO_PG::get_property_value (PortableGroup::Name const & property_name,
 void
 TAO_PG::override_properties (
   PortableGroup::Properties const & overrides,
-  PortableGroup::Properties &properties)
+  PortableGroup::Properties & properties)
 {
   CORBA::ULong const num_overrides = overrides.length ();
   if (num_overrides == 0)
@@ -47,7 +47,7 @@ TAO_PG::override_properties (
   //    an operation.
   for (CORBA::ULong i = 0; i < num_overrides; ++i)
     {
-      PortableGroup::Property const &override = overrides[i];
+      PortableGroup::Property const & override = overrides[i];
 
       CORBA::ULong j = 0;
       for ( ; j < old_length; ++j)

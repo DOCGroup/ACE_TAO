@@ -757,7 +757,7 @@ ACE_OS::recursive_mutex_lock (ACE_recursive_thread_mutex_t *m)
   if (ACE_OS::thread_mutex_lock (&m->nesting_mutex_) == -1)
     result = -1;
   else
-  {
+    {
       // If there's no contention, just grab the lock immediately
       // (since this is the common case we'll optimize for it).
     if (m->nesting_level_ == 0)
@@ -768,18 +768,18 @@ ACE_OS::recursive_mutex_lock (ACE_recursive_thread_mutex_t *m)
     {
           // Wait until the nesting level has dropped to zero, at
           // which point we can acquire the lock.
-      while (m->nesting_level_ > 0)
-        ACE_OS::cond_wait (&m->lock_available_,
-                            &m->nesting_mutex_);
+          while (m->nesting_level_ > 0)
+            ACE_OS::cond_wait (&m->lock_available_,
+                                &m->nesting_mutex_);
 
           // At this point the nesting_mutex_ is held...
-      m->owner_id_ = t_id;
-    }
+          m->owner_id_ = t_id;
+        }
 
       // At this point, we can safely increment the nesting_level_ no
       // matter how we got here!
-    ++m->nesting_level_;
-  }
+      ++m->nesting_level_;
+    }
 
   {
     // Save/restore errno.
@@ -824,7 +824,8 @@ ACE_OS::recursive_mutex_lock (ACE_recursive_thread_mutex_t *m,
             {
               result = ACE_OS::cond_timedwait (&m->lock_available_,
                                                &m->nesting_mutex_,
-                                               const_cast <ACE_Time_Value *> (std::addressof (timeout)));
+                                               const_cast <ACE_Time_Value *> (
+                                                 std::addressof (timeout)));
 
               // The mutex is reacquired even in the case of a timeout
               // release the mutex to prevent a deadlock

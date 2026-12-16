@@ -53,8 +53,8 @@ public:
   PortableServer::ObjectId const& object_id() const;
   CosNaming::Name const& name() const;
 
-  void object_id(char const* oid);
-  void name(char const* nam);
+  void object_id(char const *oid);
+  void name(char const *nam);
   GroupInfoPublisherBase();
 
 private:

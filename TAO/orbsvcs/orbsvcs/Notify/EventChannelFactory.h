@@ -50,7 +50,7 @@ class TAO_Notify_Serv_Export TAO_Notify_EventChannelFactory
   using Routing_Slip_Set = ACE_Unbounded_Set <TAO_Notify::Routing_Slip_Ptr>;
 
 public:
-  using Ptr = TAO_Notify_Refcountable_Guard_T< TAO_Notify_EventChannelFactory >;
+  using Ptr = TAO_Notify_Refcountable_Guard_T<TAO_Notify_EventChannelFactory>;
 
   TAO_Notify_EventChannelFactory ();
 
@@ -70,10 +70,10 @@ public:
   /// This method is called by the Notify_Service when the event channel
   /// is automatically created and bound in the name service.
   virtual CosNotifyChannelAdmin::EventChannel_ptr create_named_channel (
-      CosNotification::QoSProperties const& initial_qos,
-      CosNotification::AdminProperties const& initial_admin,
+      CosNotification::QoSProperties const &initial_qos,
+      CosNotification::AdminProperties const &initial_admin,
       CosNotifyChannelAdmin::ChannelID_out id,
-      char const* name);
+      char const *name);
 
   /// @name Unit testing and debugging
   /// @{
@@ -95,7 +95,7 @@ public:
   bool change_to_parent () override;
   TAO_Notify::Topology_Object* load_child (ACE_CString const &type,
                                            CORBA::Long id,
-                                           TAO_Notify::NVPList const& attrs) override;
+                                           TAO_Notify::NVPList const &attrs) override;
   CosNotifyChannelAdmin::EventChannelFactory_ptr activate_self ();
   void reconnect () override;
   virtual void validate ();
@@ -135,8 +135,8 @@ private:
 protected:
   /// = CosNotifyChannelAdmin Methods
   ::CosNotifyChannelAdmin::EventChannel_ptr create_channel (
-      CosNotification::QoSProperties const & initial_qos,
-      CosNotification::AdminProperties const & initial_admin,
+      CosNotification::QoSProperties const &initial_qos,
+      CosNotification::AdminProperties const &initial_admin,
       CosNotifyChannelAdmin::ChannelID_out id) override;
 
   ::CosNotifyChannelAdmin::ChannelIDSeq * get_all_channels () override;
@@ -151,7 +151,7 @@ private:
   TAO_Notify_EventChannel_Container& ec_container();
 
   /// Container for Event Channels.
-  std::unique_ptr< TAO_Notify_EventChannel_Container > ec_container_;
+  std::unique_ptr<TAO_Notify_EventChannel_Container> ec_container_;
 
   TAO_SYNCH_MUTEX topology_save_lock_;
 

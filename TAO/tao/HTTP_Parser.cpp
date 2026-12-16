@@ -107,7 +107,7 @@ TAO_HTTP_Parser::parse_string (char const *nior,
   {
       client.close ();
       return nullptr;
-  }
+    }
 
   // We get multiple message blocks back, concatenate them to
   // one large string

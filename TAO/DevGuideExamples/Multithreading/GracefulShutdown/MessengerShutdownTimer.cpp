@@ -7,7 +7,7 @@ MessengerShutdownTimer::MessengerShutdownTimer (CORBA::ORB_ptr orb)
 
 int MessengerShutdownTimer::handle_timeout (
   ACE_Time_Value const &,
-  void const*)
+  void const *)
 {
   ACE_DEBUG((LM_DEBUG, "In MessengerShutdownTimer::handle_timeout\n"));
   orb_->shutdown (false);

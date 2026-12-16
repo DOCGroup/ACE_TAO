@@ -156,7 +156,7 @@ ACE_SOCK_SEQPACK_Association::get_local_addrs (ACE_INET_Addr *addrs, size_t &siz
 #else
     ACE_NEW_RETURN (addr_structs_bootstrap, sockaddr_in[size], -1);
 #endif
-    addr_structs.reset(addr_structs_bootstrap);
+    addr_structs.reset (addr_structs_bootstrap);
   }
 
   // Physical size of this array is its logical size multiplied by
@@ -295,7 +295,7 @@ ACE_SOCK_SEQPACK_Association::get_remote_addrs (ACE_INET_Addr *addrs, size_t &si
 #else
     ACE_NEW_RETURN (addr_structs_bootstrap, sockaddr_in[size], -1);
 #endif
-    addr_structs.reset(addr_structs_bootstrap);
+    addr_structs.reset (addr_structs_bootstrap);
   }
 
   // Physical size of this array is its logical size multiplied by

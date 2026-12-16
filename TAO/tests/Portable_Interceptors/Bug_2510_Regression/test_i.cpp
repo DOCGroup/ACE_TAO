@@ -19,17 +19,17 @@ Visual_i::normal (CORBA::Long arg)
       PortableInterceptor::Current::_narrow (piobj.in ());
 
   if (CORBA::is_nil (pi_current.in ()))
-  {
-    ACE_DEBUG ((LM_DEBUG, "Visual_i::normal : Unable to obtain PICurrent reference\n"));
-    throw CORBA::INTERNAL();
-  }
+    {
+      ACE_DEBUG ((LM_DEBUG, "Visual_i::normal : Unable to obtain PICurrent reference\n"));
+      throw CORBA::INTERNAL ();
+    }
 
   CORBA::Any_var retrieved_any;
   try
   {
       retrieved_any = pi_current->get_slot(slotId);
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
       ex._tao_print_exception (
         "Visual_i::normal : get_slot() threw Exception\n");
@@ -37,15 +37,16 @@ Visual_i::normal (CORBA::Long arg)
   }
 
   char const *str = 0;
-  if (! (retrieved_any.in() >>= str) )
+  if (!(retrieved_any.in () >>= str))
   {
     ACE_DEBUG ((LM_DEBUG, "Visual_i::normal : Problem extracting data from CORBA::Any\n"));
-    throw CORBA::INTERNAL();
+    throw CORBA::INTERNAL ();
   }
   else
-  {
-    ACE_DEBUG ((LM_DEBUG, "Visual_i::normal : extracted %C data from CORBA::Any\n",str));
-  }
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Visual_i::normal : extracted %C data from CORBA::Any\n",str));
+    }
 }
 
 void

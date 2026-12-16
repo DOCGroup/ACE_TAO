@@ -67,7 +67,7 @@ Event_Service::run (int argc, ACE_TCHAR *argv[])
         return 1;
 
       CORBA::Object_var root_poa_object =
-        this->orb_->resolve_initial_references("RootPOA");
+        this->orb_->resolve_initial_references ("RootPOA");
       if (CORBA::is_nil (root_poa_object.in ()))
         ORBSVCS_ERROR_RETURN ((LM_ERROR,
                            " (%P|%t) Unable to initialize the root POA.\n"),
@@ -236,7 +236,7 @@ Event_Service::run (int argc, ACE_TCHAR *argv[])
       if (ACE_OS::strcmp (this->ior_file_name_.c_str (), ACE_TEXT("")) != 0)
         {
           FILE *output_file =
-            ACE_OS::fopen (this->ior_file_name_.c_str(),
+            ACE_OS::fopen (this->ior_file_name_.c_str (),
                            ACE_TEXT("w"));
           if (output_file == nullptr)
             ORBSVCS_ERROR_RETURN ((LM_ERROR,
@@ -250,7 +250,7 @@ Event_Service::run (int argc, ACE_TCHAR *argv[])
       if (ACE_OS::strcmp (this->pid_file_name_.c_str (), ACE_TEXT("")) != 0)
         {
           FILE *pidf =
-            ACE_OS::fopen (this->pid_file_name_.c_str(),
+            ACE_OS::fopen (this->pid_file_name_.c_str (),
                            ACE_TEXT("w"));
           if (pidf != nullptr)
             {
@@ -319,7 +319,7 @@ Event_Service::parse_args (int argc, ACE_TCHAR *argv [])
           // This is processed in main()
           break;
         case 'n':
-          this->service_name_ = ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ());
+          this->service_name_ = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ());
           break;
 
         case 'o':
@@ -331,7 +331,7 @@ Event_Service::parse_args (int argc, ACE_TCHAR *argv [])
           break;
 
         case 'q':
-          this->object_id_ = ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ());
+          this->object_id_ = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ());
           break;
 
         case 'b':
@@ -347,15 +347,15 @@ Event_Service::parse_args (int argc, ACE_TCHAR *argv [])
           // argument, but this is consistent with the EC_Multiple
           // test and also allows for a runtime scheduling service.
 
-          if (ACE_OS::strcasecmp (get_opt.opt_arg (), ACE_TEXT("global")) == 0)
+          if (ACE_OS::strcasecmp (get_opt.opt_arg (), ACE_TEXT ("global")) == 0)
             {
               this->scheduler_type_ = ES_SCHED_GLOBAL;
             }
-          else if (ACE_OS::strcasecmp (get_opt.opt_arg (), ACE_TEXT("local")) == 0)
+          else if (ACE_OS::strcasecmp (get_opt.opt_arg (), ACE_TEXT ("local")) == 0)
             {
               this->scheduler_type_ = ES_SCHED_LOCAL;
             }
-          else if (ACE_OS::strcasecmp (get_opt.opt_arg (), ACE_TEXT("none")) == 0)
+          else if (ACE_OS::strcasecmp (get_opt.opt_arg (), ACE_TEXT ("none")) == 0)
             {
               this->scheduler_type_ = ES_SCHED_NONE;
             }

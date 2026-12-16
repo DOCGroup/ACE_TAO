@@ -13,7 +13,7 @@ Messenger_i::~Messenger_i ()
 {
 }
 
-void Messenger_i::send_message (CORBA::OctetSeq const & user_name)
+void Messenger_i::send_message (CORBA::OctetSeq const& user_name)
 {
   try
     {

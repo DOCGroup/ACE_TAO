@@ -80,7 +80,7 @@ namespace TAO
       {
         tp = ri->get_effective_component (IOP::TAG_FT_GROUP);
       }
-    catch (CORBA::Exception const&)
+    catch (CORBA::Exception const &)
       {
         return;
       }
@@ -121,7 +121,7 @@ namespace TAO
     {
        status = ri->reply_status();
     }
-    catch (CORBA::Exception const&)
+    catch (CORBA::Exception const &)
     {
        // No reply status => Not a location forward.
        return;
@@ -194,14 +194,18 @@ namespace TAO
 
     // If it is COMPLETED_MAYBE, then we will throw a COMPLETED_NO,
     // which the ORB should understand
-    if (std::strcmp (rep_id.in (), "IDL:omg.org/CORBA/TRANSIENT:1.0") == 0)
+    if (std::strcmp (rep_id.in (),
+                               "IDL:omg.org/CORBA/TRANSIENT:1.0") == 0)
       throw CORBA::TRANSIENT (min, CORBA::COMPLETED_NO);
-    else if (std::strcmp (rep_id.in (), "IDL:omg.org/CORBA/COMM_FAILURE:1.0") == 0)
+    else if (std::strcmp (rep_id.in (),
+                                  "IDL:omg.org/CORBA/COMM_FAILURE:1.0") == 0)
       throw CORBA::COMM_FAILURE (min, CORBA::COMPLETED_NO);
-    else if (std::strcmp (rep_id.in (), "IDL:omg.org/CORBA/NO_REPONSE:1.0") == 0)
+    else if (std::strcmp (rep_id.in (),
+                                    "IDL:omg.org/CORBA/NO_REPONSE:1.0") == 0)
       throw CORBA::NO_RESPONSE (min, CORBA::COMPLETED_NO);
 
-    else if (std::strcmp (rep_id.in (), "IDL:omg.org/CORBA/OBJ_ADAPTER:1.0") == 0)
+    else if (std::strcmp (rep_id.in (),
+                                    "IDL:omg.org/CORBA/OBJ_ADAPTER:1.0") == 0)
     throw CORBA::OBJ_ADAPTER (min, CORBA::COMPLETED_NO);
     cout << "Didnt throw exception " << endl;
 #endif /*if 0*/
@@ -228,7 +232,7 @@ namespace TAO
       else
         {
           // Grab the object group version
-          TAO_InputCDR cdr (reinterpret_cast<char const*> (tp->component_data.get_buffer ()),
+          TAO_InputCDR cdr (reinterpret_cast<char const *> (tp->component_data.get_buffer ()),
             tp->component_data.length ());
           CORBA::Boolean byte_order;
 
@@ -265,7 +269,7 @@ namespace TAO
       // Add this context to the service context list.
       ri->add_request_service_context (sc, false);
     }
-    catch (CORBA::Exception const&)
+    catch (CORBA::Exception const &)
     {
       // Not much can be done anyway. Just keep quiet
     }
@@ -339,7 +343,7 @@ namespace TAO
       // Add this context to the service context list.
       ri->add_request_service_context (sc, false);
     }
-    catch (CORBA::Exception const&)
+    catch (CORBA::Exception const &)
     {
     }
   }

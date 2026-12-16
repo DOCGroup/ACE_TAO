@@ -125,11 +125,11 @@ void loadunloadcycle()
   ));
 }
 
-int ACE_TMAIN (int , ACE_TCHAR **)
+int
+ACE_TMAIN (int , ACE_TCHAR **)
 {
-  ACE_DEBUG((
-    LM_DEBUG,
-    ACE_TEXT ("(%P|%t) main - entered\n")
+  ACE_DEBUG ((
+    LM_DEBUG, ACE_TEXT ("(%P|%t) main - entered\n")
   ));
 
   for (int cnt = 0, max = 10; cnt < max; ++cnt)
@@ -145,10 +145,8 @@ int ACE_TMAIN (int , ACE_TCHAR **)
       ));
     }
 
-  ACE_DEBUG((
-    LM_DEBUG,
-    ACE_TEXT ("(%P|%t) main - leaving\n")
+  ACE_DEBUG ((
+    LM_DEBUG, ACE_TEXT ("(%P|%t) main - leaving\n")
   ));
-
   return 0;
 }

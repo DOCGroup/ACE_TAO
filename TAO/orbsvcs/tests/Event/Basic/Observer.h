@@ -91,7 +91,7 @@ public:
     RtecEventChannelAdmin::ConsumerAdmin_ptr consumer_admin,
     int i) override;
   void consumer_push (void*,
-                      RtecEventComm::EventSet const&) override;
+                      RtecEventComm::EventSet const &) override;
 
 private:
   EC_Master *master_;

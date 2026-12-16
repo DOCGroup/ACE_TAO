@@ -16,7 +16,7 @@ Default_Dispatcher_Impl::Default_Dispatcher_Impl ()
 }
 
 int
-Default_Dispatcher_Impl::init_i (Dispatcher_Attributes const& attrs)
+Default_Dispatcher_Impl::init_i (Dispatcher_Attributes const &attrs)
 {
   //create and init the dispatcher tasks here
 
@@ -99,7 +99,7 @@ Default_Dispatcher_Impl::find_task_with_preemption_prio (Priority_t prio)
 {
   int i;
 
-  if (prio >=0)
+  if (prio >= 0)
   {
     for( i=0; i<ntasks_; ++i)
     {
@@ -112,14 +112,14 @@ Default_Dispatcher_Impl::find_task_with_preemption_prio (Priority_t prio)
 }
 
 int
-Default_Dispatcher_Impl::dispatch_i (Dispatch_Command const* cmd,
-                  QoSDescriptor const& qos_info)
+Default_Dispatcher_Impl::dispatch_i (Dispatch_Command const *cmd,
+                                     QoSDescriptor const &qos_info)
 {
   //delegate to the appropriate task
   if (qos_info.preemption_priority_ < 0)
     return -1;
 
-  Dispatcher_Task* task =
+  Dispatcher_Task *task =
     find_task_with_preemption_prio (qos_info.preemption_priority_);
 
   //@@VS - We should insert this into the lowest prio queue.

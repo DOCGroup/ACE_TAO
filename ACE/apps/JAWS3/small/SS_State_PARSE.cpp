@@ -30,10 +30,9 @@ TeraSS_State_PARSE::service (JAWS_Event_Completer *ec, void *data)
 }
 
 JAWS_Protocol_State *
-TeraSS_State_PARSE::transition ( JAWS_Event_Result const &result
-                               , void *
-                               , void *
-                               )
+TeraSS_State_PARSE::transition (JAWS_Event_Result const &result,
+                                void *,
+                                void *)
 {
   // In the PARSE state, we transition to WRITE on success,
   // and to READ on failure.

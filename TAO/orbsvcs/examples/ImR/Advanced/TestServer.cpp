@@ -22,8 +22,8 @@ using std::string;
 // Does this function already exist?
 // Is there a path class?
 
-string normalizePath(string const& dir, char delim = '/', bool toLower = false);
-string getWorkingPath(char delim = '/', bool toLower = false);
+string normalizePath (string const &dir, char delim = '/', bool toLower = false);
+string getWorkingPath (char delim = '/', bool toLower = false);
 
 string deleteLeaf(const string& dir)
 {
@@ -39,7 +39,7 @@ string getWorkingPath(char delim, bool toLower)
   return normalizePath(buffer, delim, toLower);
 }
 
-string normalizePath(string const& dir, char delim, bool toLower)
+string normalizePath (string const &dir, char delim, bool toLower)
 {
   if (dir.empty ())
     {
@@ -197,7 +197,7 @@ TestServer::~TestServer()
 //
 int TestServer::parseCommands (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("w:e:d:t:o:s:c:a:r:p:n:x:z:q:b:m:i:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("w:e:d:t:o:s:c:a:r:p:n:x:z:q:b:m:i:"));
   int c;
   while ((c = get_opts ()) != -1)
   {
@@ -209,7 +209,7 @@ int TestServer::parseCommands (int argc, ACE_TCHAR *argv[])
 
     case 'e':
       {
-        string name = ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg());
+        string name = ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg());
         string::size_type i = name.find_first_of("=");
         string value = name.substr(i +  1, name.length() - 1);
         name.resize(i);
@@ -223,21 +223,21 @@ int TestServer::parseCommands (int argc, ACE_TCHAR *argv[])
 
     case 't':
       {
-        ACE_TCHAR const* opt = get_opts.opt_arg();
+        ACE_TCHAR const *opt = get_opts.opt_arg ();
         useIORTable_ = (opt && opt[0] != '0');
         break;
       }
 
     case 'q':
       {
-        ACE_TCHAR const* opt = get_opts.opt_arg();
+        ACE_TCHAR const *opt = get_opts.opt_arg ();
         retryQuery_ = (opt && opt[0] != '0');
         break;
       }
 
     case 'o':
       {
-        ACE_TCHAR const* opt = get_opts.opt_arg();
+        ACE_TCHAR const *opt = get_opts.opt_arg ();
         writeIORFile_ = (opt && opt[0] != '0');
         break;
       }
@@ -288,7 +288,7 @@ int TestServer::parseCommands (int argc, ACE_TCHAR *argv[])
 
     case '?':
     default:
-      ACE_ERROR_RETURN((LM_ERROR,
+      ACE_ERROR_RETURN ((LM_ERROR,
         "usage:  %s\n"
         "\t-d <startup pause in milliseconds>\n"
         "\t-t 'use IOR Table'\n"
@@ -312,7 +312,7 @@ int TestServer::parseCommands (int argc, ACE_TCHAR *argv[])
 //  TestServer::verifyEnvironment
 //  Checks to see if the activator setup requested env vars and current directory
 //
-bool TestServer::verifyEnvironment() const
+bool TestServer::verifyEnvironment () const
 {
   bool err = false;
 
@@ -349,18 +349,18 @@ bool TestServer::verifyEnvironment() const
 //  TestServer::pause
 //  Pause processing by either sleep or timed run-loop
 //
-void TestServer::pause(int milliseconds)
+void TestServer::pause (int milliseconds)
 {
   if (milliseconds > 0)
   {
     if (pauseType_ == 's')
     {
-      ACE_OS::sleep(ACE_Time_Value(0, milliseconds * 1000));
+      ACE_OS::sleep (ACE_Time_Value (0, milliseconds * 1000));
     }
     else if (pauseType_ == 'r')
     {
-      ACE_Time_Value tv(0, milliseconds * 1000);
-      orb_->run(tv);
+      ACE_Time_Value tv (0, milliseconds * 1000);
+      orb_->run (tv);
     }
     else
     {
@@ -369,14 +369,14 @@ void TestServer::pause(int milliseconds)
   }
 }
 
-void TestServer::run()
+void TestServer::run ()
 {
   pause(startupPause_);
 
   // FUZZ: disable check_for_missing_rir_env
-  CORBA::Object_var obj = orb_->resolve_initial_references("RootPOA");
-  root_ = PortableServer::POA::_narrow(obj.in());
-  mgr_ = root_->the_POAManager();
+  CORBA::Object_var obj = orb_->resolve_initial_references ("RootPOA");
+  root_ = PortableServer::POA::_narrow (obj.in ());
+  mgr_ = root_->the_POAManager ();
 
   if (registerWithManager() == false)
     return;
@@ -387,16 +387,16 @@ void TestServer::run()
   if (useIORTable_ == true)
   {
     // FUZZ: disable check_for_missing_rir_env
-    CORBA::Object_var obj = orb_->resolve_initial_references("IORTable");
-    iorTable_ = IORTable::Table::_narrow(obj.in());
+    CORBA::Object_var obj = orb_->resolve_initial_references ("IORTable");
+    iorTable_ = IORTable::Table::_narrow (obj.in ());
   }
 
   servant_ = new Messenger_i(orb_.in(), serverInstanceID_);
 
-  buildObjects();
+  buildObjects ();
 
   pause(activatePause_);
-  mgr_->activate();
+  mgr_->activate ();
 
   if (useItLoseItSecs_ > 0)
   {
@@ -404,9 +404,9 @@ void TestServer::run()
     do
     {
       ACE_Time_Value tv(useItLoseItSecs_);
-      orb_->run(tv);
+      orb_->run (tv);
     } while (orb_->orb_core()->has_shutdown() == 0
-      && servant_->acknowledgeHit());
+      && servant_->acknowledgeHit ());
   }
 
   if (orb_->orb_core()->has_shutdown() != 0)
@@ -424,7 +424,7 @@ void TestServer::run()
 //  TestServer::registerServer
 //  This will register the server with the manager.
 //
-bool TestServer::registerWithManager()
+bool TestServer::registerWithManager ()
 {
   //  So-far, the use cases dictate writting IOR
   // responsibility is exclusive of registering
@@ -432,13 +432,13 @@ bool TestServer::registerWithManager()
   {
     // Get the manager's ref
     CORBA::Object_var obj = orb_->string_to_object(managerIor_.c_str());
-    if (CORBA::is_nil(obj.in()))
+    if (CORBA::is_nil (obj.in ()))
     {
       cerr << "Server Error: Could not get Manager IOR." << endl;
       return false;
     }
-    Manager_var manager = Manager::_narrow(obj.in());
-    if (CORBA::is_nil(manager.in())) {
+    Manager_var manager = Manager::_narrow (obj.in ());
+    if (CORBA::is_nil (manager.in ())) {
       cerr << "Server Error: IOR was not a Manager object reference." << endl;
       return false;
     }
@@ -471,7 +471,7 @@ bool TestServer::registerWithManager()
 //  Builds all the objects required by the client and server
 //  Writes IORs if requested
 //
-void TestServer::buildObjects()
+void TestServer::buildObjects ()
 {
   // Append to existing file
   ofstream iorFile(outputIor_.c_str(), ios::app);
@@ -480,22 +480,22 @@ void TestServer::buildObjects()
   for (int i = 0; i < numPOAS_; i++)
   {
     CORBA::PolicyList policies(3);
-    policies.length(3);
-    policies[0] = root_->create_id_assignment_policy(PortableServer::USER_ID);
-    policies[1] = root_->create_id_uniqueness_policy(PortableServer::MULTIPLE_ID);
-    policies[2] = root_->create_lifespan_policy(PortableServer::PERSISTENT);
+    policies.length (3);
+    policies[0] = root_->create_id_assignment_policy (PortableServer::USER_ID);
+    policies[1] = root_->create_id_uniqueness_policy (PortableServer::MULTIPLE_ID);
+    policies[2] = root_->create_lifespan_policy (PortableServer::PERSISTENT);
 
     // Create a POA
     string poaName;
     {
       std::stringstream poaStream;
       poaStream << "POA_" << serverID_ << "_" << (i + 1);
-      poaName = poaStream.str();
+      poaName = poaStream.str ();
     }
 
     ACE_DEBUG((LM_DEBUG, "* Creating POA: %C\n", poaName.c_str()));
 
-    PortableServer::POA_var sub_poa = root_->create_POA(poaName.c_str(), mgr_.in(), policies);
+    PortableServer::POA_var sub_poa = root_->create_POA (poaName.c_str (), mgr_.in (), policies);
 
     pause(objActivatePause_);
     // Create number of requested object references
@@ -506,12 +506,12 @@ void TestServer::buildObjects()
       {
         std::stringstream objStream;
         objStream << "OBJ_" << serverID_ << "_" << (i + 1) << "_" << (j + 1);
-        objName = objStream.str();
+        objName = objStream.str ();
       }
       ACE_DEBUG((LM_DEBUG, "* Activating Obj: %C\n", objName.c_str()));
 
-      PortableServer::ObjectId_var oid = PortableServer::string_to_ObjectId(objName.c_str());
-      sub_poa->activate_object_with_id(oid.in(), servant_.in());
+      PortableServer::ObjectId_var oid = PortableServer::string_to_ObjectId (objName.c_str ());
+      sub_poa->activate_object_with_id (oid.in (), servant_.in ());
 
       // Output the stringified ID to the file for the client
       if (! useIORTable_)
@@ -519,31 +519,31 @@ void TestServer::buildObjects()
         if (writeIORFile_)
         {
           // Write out IOR
-          CORBA::Object_var obj = sub_poa->id_to_reference(oid.in());
-          CORBA::String_var ior = orb_->object_to_string(obj.in());
+          CORBA::Object_var obj = sub_poa->id_to_reference (oid.in ());
+          CORBA::String_var ior = orb_->object_to_string (obj.in ());
           iorFile << ior.in () << endl;
         }
       }
       else  // use IOR table
       {
         // Write out corbaloc
-        TAO_Root_POA* tmp_poa = dynamic_cast<TAO_Root_POA*>(sub_poa.in());
+        TAO_Root_POA *tmp_poa = dynamic_cast<TAO_Root_POA*> (sub_poa.in ());
         // Make entry into ior table using the non IMRified object ref.
-        CORBA::Object_var obj = tmp_poa->id_to_reference_i(oid.in(), false);
-        CORBA::String_var ior = orb_->object_to_string(obj.in());
+        CORBA::Object_var obj = tmp_poa->id_to_reference_i (oid.in (), false);
+        CORBA::String_var ior = orb_->object_to_string (obj.in ());
         string key = (poaName + "/" + objName);
-        iorTable_->bind(key.c_str(), ior.in());
+        iorTable_->bind (key.c_str (), ior.in ());
 
         if (writeIORFile_)
         {
           // Use the IMRified object ref to create the corbaloc.
-          CORBA::Object_var obj = sub_poa->id_to_reference(oid.in());
+          CORBA::Object_var obj = sub_poa->id_to_reference (oid.in ());
 
           // Create a corbaloc
-          TAO_Profile* profile = obj->_stubobj()->profile_in_use();
-          CORBA::String_var temp = profile->to_string();
-          string corbaloc = temp.in();
-          corbaloc.resize(corbaloc.find_first_of(profile->object_key_delimiter()) + 1);
+          TAO_Profile *profile = obj->_stubobj ()->profile_in_use ();
+          CORBA::String_var temp = profile->to_string ();
+          string corbaloc = temp.in ();
+          corbaloc.resize (corbaloc.find_first_of (profile->object_key_delimiter ()) + 1);
           corbaloc += key;
 
           // Write out corbaloc

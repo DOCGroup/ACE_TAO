@@ -250,7 +250,7 @@ Client::run ()
 
       timer.elapsed_time (sample);     // in nanoseconds.
 
-      if (i < 0 )
+      if (i < 0)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Ignoring first sample of %u usecs\n",
@@ -481,7 +481,7 @@ private:
 };
 
 Server::Server (ACE_INET_Addr const &addr)
-  :  endpoint_ (addr)
+  : endpoint_ (addr)
 {
   if (use_reactor)
     {

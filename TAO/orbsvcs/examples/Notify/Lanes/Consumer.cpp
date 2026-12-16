@@ -66,18 +66,19 @@ TAO_Notify_Lanes_Consumer::connect ()
 void
 TAO_Notify_Lanes_Consumer::disconnect ()
 {
-  this->proxy_supplier_->disconnect_structured_push_supplier();
+  this->proxy_supplier_->disconnect_structured_push_supplier ();
 }
 
 void
-TAO_Notify_Lanes_Consumer::offer_change (CosNotification::EventTypeSeq const & /*added*/,
-                               CosNotification::EventTypeSeq const & /*removed*/)
+TAO_Notify_Lanes_Consumer::offer_change (CosNotification::EventTypeSeq const& /*added*/,
+                                         CosNotification::EventTypeSeq const& /*removed*/)
 {
   // No-Op.
 }
 
 void
-TAO_Notify_Lanes_Consumer::push_structured_event (CosNotification::StructuredEvent const & notification)
+TAO_Notify_Lanes_Consumer::push_structured_event (
+  CosNotification::StructuredEvent const& notification)
 {
   try
     {
@@ -127,7 +128,7 @@ TAO_Notify_Lanes_Consumer::deactivate ()
 
   PortableServer::ObjectId_var id (poa->servant_to_id (this));
 
-  poa->deactivate_object (id.in());
+  poa->deactivate_object (id.in ());
 }
 
 void

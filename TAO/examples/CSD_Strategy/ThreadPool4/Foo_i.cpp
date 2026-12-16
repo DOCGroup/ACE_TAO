@@ -19,7 +19,7 @@ Foo_i::~Foo_i()
 
 
 void
-Foo_i::op1()
+Foo_i::op1 ()
 {
   ++this->count_op1_;
   // Sleep for 10 milliseconds (10,000 microseconds)
@@ -28,28 +28,28 @@ Foo_i::op1()
 
 
 void
-Foo_i::op2(CORBA::Long value)
+Foo_i::op2 (CORBA::Long value)
 {
   ++this->count_op2_;
   this->value_ = value;
 }
 
 CORBA::Long
-Foo_i::op3()
+Foo_i::op3 ()
 {
   ++this->count_op3_;
   return this->value_;
 }
 
 void
-Foo_i::op4(CORBA::Long value)
+Foo_i::op4 (CORBA::Long value)
 {
   ++this->count_op4_;
   this->value_ = value;
 
   if (this->count_op4_ % 1 == 0)
     {
-      ACE_DEBUG((LM_DEBUG,
+      ACE_DEBUG ((LM_DEBUG,
                  "(%P|%t) op4() has been called %d times now.  value == %d\n",
                  this->count_op4_, this->value_));
     }
@@ -59,20 +59,19 @@ Foo_i::op4(CORBA::Long value)
 }
 
 void
-Foo_i::op5()
+Foo_i::op5 ()
 {
-  ACE_DEBUG((LM_DEBUG, "(%P|%t) Foo_i::op5() - ENTER\n"));
-  ACE_DEBUG((LM_DEBUG, "(%P|%t) Foo_i::op5() - Increment counter.\n"));
+  ACE_DEBUG ((LM_DEBUG, "(%P|%t) Foo_i::op5() - ENTER\n"));
+  ACE_DEBUG ((LM_DEBUG, "(%P|%t) Foo_i::op5() - Increment counter.\n"));
   unsigned newcount = ++this->count_op5_;
   ACE_DEBUG((LM_DEBUG, "(%P|%t) Foo_i::op5() - Counter is now %d.\n", newcount));
-  ACE_DEBUG((LM_DEBUG, "(%P|%t) Foo_i::op5() - EXIT - Raise a FooException.\n"));
+  ACE_DEBUG ((LM_DEBUG, "(%P|%t) Foo_i::op5() - EXIT - Raise a FooException.\n"));
 }
 
 CORBA::Boolean
 Foo_i::op6 (
-  char const * user_name,
-  char *& message
-)
+  char const *user_name,
+  char *& message)
 {
   ACE_CString str(message);
   str += user_name;
@@ -82,9 +81,7 @@ Foo_i::op6 (
 }
 
 void
-Foo_i::test_unbounded_string_arg (
-  char const * message
-)
+Foo_i::test_unbounded_string_arg (char const *message)
 {
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_unbounded_string_arg ")
                        ACE_TEXT("got unbounded string %s\n"),
@@ -92,9 +89,7 @@ Foo_i::test_unbounded_string_arg (
 }
 
 void
-Foo_i::test_bounded_string_arg (
-  char const * message
-)
+Foo_i::test_bounded_string_arg (char const *message)
 {
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_bounded_string_arg ")
                        ACE_TEXT("got bounded string %s\n"),
@@ -102,9 +97,7 @@ Foo_i::test_bounded_string_arg (
 }
 
 void
-Foo_i::test_fixed_array_arg (
-  ::Fixed_Array const message
-)
+Foo_i::test_fixed_array_arg (::Fixed_Array const message)
 {
   for (CORBA::ULong i = 0; i < 20; i++)
     {
@@ -115,9 +108,7 @@ Foo_i::test_fixed_array_arg (
 }
 
 void
-Foo_i::test_bounded_var_size_arg (
-  ::Bounded_Var_Size const & message
-)
+Foo_i::test_bounded_var_size_arg (::Bounded_Var_Size const &message)
 {
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_bounded_var_size_arg ")
                        ACE_TEXT("got var array chars %s\n"),
@@ -125,9 +116,7 @@ Foo_i::test_bounded_var_size_arg (
 }
 
 void
-Foo_i::test_unbounded_var_size_arg (
-  ::Unbounded_Var_Size const & message
-)
+Foo_i::test_unbounded_var_size_arg (::Unbounded_Var_Size const &message)
 {
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_unbounded_var_size_arg ")
                        ACE_TEXT("got var array chars %s\n"),
@@ -135,9 +124,7 @@ Foo_i::test_unbounded_var_size_arg (
 }
 
 void
-Foo_i::test_fixed_size_arg (
-  ::TimeOfDay const & t
-)
+Foo_i::test_fixed_size_arg (::TimeOfDay const &t)
 {
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_fixed_size_arg ")
                        ACE_TEXT("got timeofday %d:%d:%d\n"),
@@ -145,9 +132,7 @@ Foo_i::test_fixed_size_arg (
 }
 
 void
-Foo_i::test_fixed_size_arg_two_way (
-  ::TimeOfDay const & t
-)
+Foo_i::test_fixed_size_arg_two_way (::TimeOfDay const &t)
 {
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_fixed_size_arg_two_way ")
                        ACE_TEXT("got timeofday %d:%d:%d\n"),
@@ -155,9 +140,7 @@ Foo_i::test_fixed_size_arg_two_way (
 }
 
 void
-Foo_i::test_var_array_arg (
-  ::Var_Array const messages
-)
+Foo_i::test_var_array_arg (::Var_Array const messages)
 {
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_var_array_arg ")
                        ACE_TEXT(" %s\n"), messages[0].in ()));
@@ -168,18 +151,14 @@ Foo_i::test_var_array_arg (
 }
 
 void
-Foo_i::test_special_basic_arg (
-  ::CORBA::Boolean value
-)
+Foo_i::test_special_basic_arg (::CORBA::Boolean value)
 {
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_special_basic_arg ")
                        ACE_TEXT(" got special basic arg: %d\n"), value));
 }
 
 void
-Foo_i::test_objref_arg (
-  ::Callback_ptr cb
-)
+Foo_i::test_objref_arg (::Callback_ptr cb)
 {
   this->callback_ = Callback::_duplicate (cb);
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_objref_arg ")
@@ -187,16 +166,13 @@ Foo_i::test_objref_arg (
 }
 
 void
-Foo_i::callback_object (
-  ::Callback_ptr cb
-)
+Foo_i::callback_object (::Callback_ptr cb)
 {
   this->callback_ = Callback::_duplicate (cb);
 }
 
 void
-Foo_i::test_callback (
-)
+Foo_i::test_callback ()
 {
   if (CORBA::is_nil (this->callback_.in ()))
     {
@@ -210,7 +186,7 @@ Foo_i::test_callback (
 
 
 void
-Foo_i::done()
+Foo_i::done ()
 {
   static ACE_Atomic_Op <TAO_SYNCH_MUTEX, unsigned> num_clients = 2;
 

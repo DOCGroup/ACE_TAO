@@ -37,8 +37,8 @@ public:
    * underlying ACE_MMAP.
    */
   int init (ACE_HANDLE handle,
-                    ACE_TCHAR const *name,
-                    MALLOC_OPTIONS *options) override;
+            ACE_TCHAR const *name,
+            MALLOC_OPTIONS *options) override;
 
   /**
    * Fetch location of next available data into @c recv_buffer_.
@@ -46,16 +46,16 @@ public:
    * using ACE::recv, @a timeout only applies to ACE::recv.
    */
   ssize_t recv_buf (ACE_MEM_SAP_Node *&buf,
-                            int flags,
-                            ACE_Time_Value const *timeout) override;
+                    int flags,
+                    ACE_Time_Value const *timeout) override;
 
   /**
    * Wait to to @a timeout amount of time to send @a buf.  If @c send
    * times out a -1 is returned with @c errno == ETIME.  If it succeeds
    * the number of bytes sent is returned.  */
   ssize_t send_buf (ACE_MEM_SAP_Node *buf,
-                            int flags,
-                            ACE_Time_Value const *timeout) override;
+                    int flags,
+                    ACE_Time_Value const *timeout) override;
 
   /**
    * Convert the buffer offset @a off to absolute address to @a buf.

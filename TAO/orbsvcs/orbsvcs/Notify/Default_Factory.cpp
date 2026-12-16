@@ -86,7 +86,7 @@ TAO_Notify_Default_Factory::create (TAO_Notify_Proxy_Collection* &collection)
 
 void
 TAO_Notify_Default_Factory::create (TAO_Notify_EventChannelFactory*& factory,
-                                    char const*)
+                                    char const *)
 {
   ACE_NEW_THROW_EX (factory,
                     TAO_Notify_EventChannelFactory (),
@@ -95,7 +95,7 @@ TAO_Notify_Default_Factory::create (TAO_Notify_EventChannelFactory*& factory,
 
 void
 TAO_Notify_Default_Factory::create (TAO_Notify_EventChannel*& channel,
-                                    char const*)
+                                    char const *)
 {
   ACE_NEW_THROW_EX (channel,
                     TAO_Notify_EventChannel (),

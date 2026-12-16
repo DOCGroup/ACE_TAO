@@ -64,7 +64,7 @@ TAO_PG_PropertyManager::get_default_properties ()
 
 void
 TAO_PG_PropertyManager::remove_default_properties (
-    PortableGroup::Properties const &props)
+    PortableGroup::Properties const & props)
 {
   if (props.length () == 0)
     return;  // @@ Throw CORBA::BAD_PARAM instead?
@@ -260,7 +260,7 @@ TAO_PG_PropertyManager::get_properties (
 void
 TAO_PG_PropertyManager::remove_properties (
     PortableGroup::Properties const & to_be_removed,
-    PortableGroup::Properties &properties)
+    PortableGroup::Properties & properties)
 {
   CORBA::ULong const num_removed = to_be_removed.length ();
   if (num_removed == 0)
@@ -280,7 +280,7 @@ TAO_PG_PropertyManager::remove_properties (
   for (CORBA::ULong i = 0; i < num_removed; ++i)
     {
       CORBA::ULong const old_n = n;
-      PortableGroup::Property const &remove = to_be_removed[i];
+      PortableGroup::Property const & remove = to_be_removed[i];
 
       for (CORBA::ULong j = 0; j < old_length; ++j)
         if (remove.nam != properties[j].nam)

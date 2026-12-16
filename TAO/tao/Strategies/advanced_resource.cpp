@@ -152,15 +152,15 @@ TAO_Advanced_Resource_Factory::init (int argc, ACE_TCHAR **argv)
             this->reactor_type_ = TAO_REACTOR_SELECT_ST;
           else if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("wfmo")) == 0)
 #if defined(ACE_WIN32)
-            this->reactor_type_ = TAO_REACTOR_WFMO;
+              this->reactor_type_ = TAO_REACTOR_WFMO;
 #else
-            this->report_unsupported_error (ACE_TEXT ("WFMO Reactor"));
+              this->report_unsupported_error (ACE_TEXT ("WFMO Reactor"));
 #endif /* ACE_WIN32 */
           else if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("msg_wfmo")) == 0)
 #if defined(ACE_WIN32) && !defined (ACE_LACKS_MSG_WFMO)
-            this->reactor_type_ = TAO_REACTOR_MSGWFMO;
+              this->reactor_type_ = TAO_REACTOR_MSGWFMO;
 #else
-            this->report_unsupported_error (ACE_TEXT ("MsgWFMO Reactor"));
+              this->report_unsupported_error (ACE_TEXT ("MsgWFMO Reactor"));
 #endif /* ACE_WIN32 && !ACE_LACKS_MSG_WFMO */
 
           else if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("tp")) == 0)

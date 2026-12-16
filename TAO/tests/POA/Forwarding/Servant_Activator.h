@@ -27,10 +27,10 @@ public:
   ServantActivator (CORBA::ORB_ptr orb,
                     CORBA::Object_ptr forward_to);
 
-  PortableServer::Servant incarnate (PortableServer::ObjectId const & oid,
+  PortableServer::Servant incarnate (PortableServer::ObjectId const &oid,
                                      PortableServer::POA_ptr adapter) override;
 
-  void etherealize (PortableServer::ObjectId const & oid,
+  void etherealize (PortableServer::ObjectId const &oid,
                     PortableServer::POA_ptr adapter,
                     PortableServer::Servant serv,
                     CORBA::Boolean cleanup_in_progress,

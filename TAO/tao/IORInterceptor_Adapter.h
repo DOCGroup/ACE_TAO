@@ -60,7 +60,7 @@ public:
 
   virtual void add_interceptor (
       PortableInterceptor::IORInterceptor_ptr interceptor,
-      CORBA::PolicyList const& policies) = 0;
+      CORBA::PolicyList const & policies) = 0;
 
   virtual void destroy_interceptors () = 0;
 
@@ -83,7 +83,7 @@ public:
       PortableInterceptor::AdapterState state) = 0;
 
   virtual void adapter_manager_state_changed (
-      char const * id,
+      char const *id,
       PortableInterceptor::AdapterState state) = 0;
 };
 

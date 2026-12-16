@@ -154,9 +154,9 @@ ACE_Async_Timer_Queue_Adapter<TQ, TYPE>::handle_signal (int signum, siginfo_t *,
 
 template<class TQ, class TYPE>
 ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::ACE_Thread_Timer_Queue_Adapter (ACE_Thread_Manager *tm,
-                                                                    TQ* timer_queue)
+                                                                    TQ *timer_queue)
   : ACE_Task_Base (tm),
-    timer_queue_(timer_queue),
+    timer_queue_ (timer_queue),
     delete_timer_queue_(false),
     condition_ (mutex_, cond_attr_),
     active_ (true), // Assume that we start in active mode.
@@ -307,7 +307,7 @@ ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::activate (long flags,
                                               void *stack[],
                                               size_t stack_size[],
                                               ACE_thread_t thread_ids[],
-                                              char const* thr_name[])
+                                              char const *thr_name[])
 {
   // Make sure to set this flag in case we were deactivated earlier.
   this->active_ = true;

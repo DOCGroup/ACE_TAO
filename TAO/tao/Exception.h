@@ -105,10 +105,10 @@ namespace CORBA
     /// @}
 
     /// Return the repository ID of the Exception.
-    virtual char const * _rep_id () const;
+    virtual char const *_rep_id () const;
 
     /// Return the name of the Exception.
-    virtual char const * _name () const;
+    virtual char const *_name () const;
 
     /// @name TAO-specific extensions
     /// @{

@@ -73,7 +73,7 @@ private:
 
   /// Traverse the type hierarchy to pull the matching offers from all
   /// subtypes of the root type.
-  void lookup_all_subtypes (char const* type,
+  void lookup_all_subtypes (char const *type,
                             CosTradingRepos::ServiceTypeRepository::IncarnationNumber& inc_num,
                             TAO_Offer_Database<MAP_LOCK_TYPE>& offer_database,
                             CosTradingRepos::ServiceTypeRepository_ptr rep,
@@ -83,7 +83,7 @@ private:
 
   /// Check if offers of a type fit the constraints and order them
   /// according to the preferences submitted.
-  void lookup_one_type (char const* type,
+  void lookup_one_type (char const *type,
                         TAO_Offer_Database<MAP_LOCK_TYPE>& offer_database,
                         TAO_Constraint_Interpreter& constr_inter,
                         TAO_Preference_Interpreter& pref_inter,
@@ -106,7 +106,7 @@ private:
 
   /// If a starting_trader policy was specfied, foward the query to the
   /// next link in the sequence.
-  void forward_query (char const* next_hop,
+  void forward_query (char const *next_hop,
                       char const *type,
                       char const *constr,
                       char const *pref,
@@ -316,7 +316,7 @@ public:
     resolve (CosTrading::TraderName const& name) override;
 
  protected:
-  void validate_properties (char const* type,
+  void validate_properties (char const *type,
                             CosTradingRepos::ServiceTypeRepository::TypeStruct const* type_struct,
                             CosTrading::PropertySeq const& properties);
 

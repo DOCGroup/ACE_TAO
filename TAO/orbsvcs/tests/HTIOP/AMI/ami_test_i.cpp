@@ -18,7 +18,7 @@ AMI_Test_i::AMI_Test_i (CORBA::ORB_ptr orb)
 CORBA::Long
 AMI_Test_i::foo (CORBA::Long_out out_l,
                  CORBA::Long in_l,
-                 char const* in_str)
+                 char const *in_str)
 {
   out_l = 931233;
 

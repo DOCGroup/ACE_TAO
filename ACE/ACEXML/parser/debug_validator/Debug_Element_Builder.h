@@ -88,10 +88,9 @@ public:
    *
    * @retval 0 on success, -1 otherwise.
    */
-  int insertElement  (ACEXML_Char const *namespaceURI,
-                              ACEXML_Char const *localName,
-                              ACEXML_Char const *qName) override
-    ;
+  int insertElement (ACEXML_Char const *namespaceURI,
+                     ACEXML_Char const *localName,
+                     ACEXML_Char const *qName) override;
 
   /**
    * Dump the content of the attribute definition.

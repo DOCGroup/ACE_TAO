@@ -5,7 +5,7 @@
 #include "ace/Get_Opt.h"
 
 
-ClientApp::ClientApp()
+ClientApp::ClientApp ()
   : TestAppBase("CSD_PT_ClientApp"),
     ior_(ACE_TEXT("Not Set")),
     client_id_(0),
@@ -13,12 +13,10 @@ ClientApp::ClientApp()
 {
 }
 
-
-ClientApp::~ClientApp() = default;
-
+ClientApp::~ClientApp () = default;
 
 int
-ClientApp::run_i(int argc, ACE_TCHAR* argv[])
+ClientApp::run_i (int argc, ACE_TCHAR *argv[])
 {
   int result = this->init(argc, argv);
   if (result != 0)
@@ -35,7 +33,7 @@ ClientApp::run_i(int argc, ACE_TCHAR* argv[])
 }
 
 int
-ClientApp::init(int argc, ACE_TCHAR* argv[])
+ClientApp::init (int argc, ACE_TCHAR *argv[])
 {
   this->orb_ = CORBA::ORB_init(argc, argv);
 
@@ -47,18 +45,18 @@ ClientApp::init(int argc, ACE_TCHAR* argv[])
 }
 
 void
-ClientApp::client_setup()
+ClientApp::client_setup ()
 {
   // Turn the ior_ into a Foo obj ref.
-  Foo_var foo = RefHelper<Foo>::string_to_ref(this->orb_.in(),
-                                              this->ior_.c_str());
+  Foo_var foo = RefHelper<Foo>::string_to_ref (this->orb_.in (),
+                                               this->ior_.c_str ());
 
   // Create the ClientEngine object, and give it the Foo obj ref.
-  this->engine_ = new Foo_ClientEngine(foo.in(), this->client_id_);
+  this->engine_ = new Foo_ClientEngine (foo.in (), this->client_id_);
 }
 
 int
-ClientApp::run_engine()
+ClientApp::run_engine ()
 {
   bool result = this->engine_->execute(this->num_loops_);
   return result ? 0 : -1;
@@ -72,11 +70,11 @@ ClientApp::cleanup()
 
 
 int
-ClientApp::parse_args(int argc, ACE_TCHAR* argv[])
+ClientApp::parse_args (int argc, ACE_TCHAR *argv[])
 {
   this->exe_name_ = argv[0];
 
-  ACE_Get_Opt get_opts(argc, argv, ACE_TEXT("i:n:l:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("i:n:l:"));
 
   int c;
 
@@ -90,27 +88,27 @@ ClientApp::parse_args(int argc, ACE_TCHAR* argv[])
           break;
 
         case 'n':
-          result = this->set_arg(this->client_id_,
-                        get_opts.opt_arg(),
-                        c,
-                        "client_id",
-                        1);
+          result = this->set_arg (this->client_id_,
+                                  get_opts.opt_arg (),
+                                  c,
+                                  "client_id",
+                                  1);
           break;
 
         case 'l':
-          result = this->set_arg(this->num_loops_,
-                        get_opts.opt_arg(),
-                        c,
-                        "num_loops",
-                        1);
+          result = this->set_arg (this->num_loops_,
+                                  get_opts.opt_arg (),
+                                  c,
+                                  "num_loops",
+                                  1);
           break;
 
         case '?':
-          this->usage_statement();
+          this->usage_statement ();
           return 1;
 
         default:
-          this->usage_statement();
+          this->usage_statement ();
           return -1;
       }
 
@@ -120,13 +118,13 @@ ClientApp::parse_args(int argc, ACE_TCHAR* argv[])
         }
     }
 
-  return this->arg_dependency_checks();
+  return this->arg_dependency_checks ();
 }
 
 void
-ClientApp::usage_statement()
+ClientApp::usage_statement ()
 {
-  ACE_ERROR((LM_ERROR,
+  ACE_ERROR ((LM_ERROR,
              "Usage:  %s [options]\n\n"
              "OPTIONS:\n\n"
              "\t[-i <ior>]\n"
@@ -137,22 +135,22 @@ ClientApp::usage_statement()
 }
 
 int
-ClientApp::arg_dependency_checks()
+ClientApp::arg_dependency_checks ()
 {
   if (this->ior_ == ACE_TEXT("Not Set"))
     {
-      ACE_ERROR((LM_ERROR,
+      ACE_ERROR ((LM_ERROR,
                  "Error: Missing required command-line option (-i <ior>).\n"));
-      this->usage_statement();
+      this->usage_statement ();
       return -1;
     }
 
   if (this->client_id_ <= 0)
     {
-      ACE_ERROR((LM_ERROR,
+      ACE_ERROR ((LM_ERROR,
                  "Error: Required command-line option (-n <client id>).\n"
                  "       The client id should be positive integer.\n"));
-      this->usage_statement();
+      this->usage_statement ();
       return -1;
     }
 
@@ -160,20 +158,20 @@ ClientApp::arg_dependency_checks()
 }
 
 int
-ClientApp::set_arg(unsigned&   value,
-                   ACE_TCHAR const* arg,
-                   char        opt,
-                   char const* name,
-                   int         min)
+ClientApp::set_arg (unsigned &value,
+                    ACE_TCHAR const *arg,
+                    char opt,
+                    char const *name,
+                    int min)
 {
   int tmp = ACE_OS::atoi(arg);
 
   if (tmp < min)
     {
-      ACE_ERROR((LM_ERROR,
+      ACE_ERROR ((LM_ERROR,
                  "Error: -%c <%s> must be integer type with a value of, "
                  "at least, %d.\n", opt, name, min));
-      this->usage_statement();
+      this->usage_statement ();
       return -1;
     }
 

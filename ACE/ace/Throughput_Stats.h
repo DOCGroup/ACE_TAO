@@ -46,7 +46,7 @@ public:
   void accumulate (ACE_Throughput_Stats const &throughput);
 
   /// Print down the stats
-  void dump_results (ACE_TCHAR const* msg, scale_factor_type scale_factor);
+  void dump_results (ACE_TCHAR const *msg, scale_factor_type scale_factor);
 
   /// Dump the average throughput stats.
   static void dump_throughput (ACE_TCHAR const *msg,

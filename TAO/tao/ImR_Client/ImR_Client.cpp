@@ -16,7 +16,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace
 {
-  char* find_delimiter (char* const ior, char const delimiter)
+  char *find_delimiter (char * const ior, char const delimiter)
   {
     // Search for "corbaloc:" alone, without the protocol.  This code
     // should be protocol neutral.
@@ -28,10 +28,10 @@ namespace
     return pos;
   }
 
-  CORBA::Object_ptr combine (TAO_ORB_Core& orb_core,
-                             TAO_Profile const& profile,
-                             char const* const key_str,
-                             char const* type_id)
+  CORBA::Object_ptr combine (TAO_ORB_Core &orb_core,
+                             TAO_Profile const &profile,
+                             char const * const key_str,
+                             char const *type_id)
   {
     CORBA::String_var profile_str = profile.to_string ();
 
@@ -41,7 +41,7 @@ namespace
                        ACE_TEXT ("TAO_ImR_Client (%P|%t) - IMR partial IOR <%C>\n"),
                        profile_str.in ()));
       }
-    char* const pos = find_delimiter (profile_str.inout (),
+    char * const pos = find_delimiter (profile_str.inout (),
                                       profile.object_key_delimiter ());
     if (pos)
       pos[1] = 0;  // Crop the string.
@@ -52,7 +52,7 @@ namespace
             TAOLIB_ERROR ((LM_ERROR,
                            ACE_TEXT ("TAO_ImR_Client (%P|%t) - Could not parse ImR IOR, skipping ImRification\n")));
           }
-        return CORBA::Object::_nil();
+        return CORBA::Object::_nil ();
       }
 
     ACE_CString ior (profile_str.in ());
@@ -67,24 +67,24 @@ namespace
                        ior.c_str ()));
       }
     CORBA::Object_ptr obj = orb_core.orb ()->string_to_object (ior.c_str ());
-    obj->_stubobj()->type_id = type_id;
+    obj->_stubobj ()->type_id = type_id;
     return obj;
   }
 
   class ImRifyProfiles
   {
   public:
-    ImRifyProfiles (TAO_MProfile const& base_profiles,
-                    TAO_Profile const* const profile_in_use,
-                    TAO_ORB_Core& orb_core,
-                    char const* const key_str,
-                    char const* type_id)
+    ImRifyProfiles (TAO_MProfile const &base_profiles,
+                    TAO_Profile const * const profile_in_use,
+                    TAO_ORB_Core &orb_core,
+                    char const * const key_str,
+                    char const *type_id)
     : base_profiles_ (base_profiles),
       profile_in_use_ (profile_in_use),
       orb_core_ (orb_core),
       key_str_ (key_str),
       type_id_ (type_id),
-      objs_ (base_profiles.profile_count()),
+      objs_ (base_profiles.profile_count ()),
       list_buffer_ (new CORBA::Object_ptr[base_profiles.profile_count()]),
       ior_list_ (base_profiles.profile_count (),
                  base_profiles.profile_count (),
@@ -124,9 +124,9 @@ namespace
 
       try
         {
-          return iorm->merge_iors(ior_list_);
+          return iorm->merge_iors (ior_list_);
         }
-      catch (::CORBA::Exception const& )
+      catch (::CORBA::Exception const &)
         {
           return default_obj ("could not ImRify object with all profiles");
         }
@@ -151,16 +151,16 @@ namespace
 
           return true;
         }
-      catch (::CORBA::Exception const& )
+      catch (::CORBA::Exception const &)
         {
           return false;
         }
     }
 
-    CORBA::Object_ptr default_obj(char const* desc)
+    CORBA::Object_ptr default_obj (char const *desc)
     {
       CORBA::ULong const pcount = base_profiles_.profile_count ();
-      char const* info = "because couldn't find ImR profile_in_use in profiles";
+      char const *info = "because couldn't find ImR profile_in_use in profiles";
 
       // identify the profile in use to see if we can default to
       // that profiles partial ImR-ification
@@ -170,7 +170,7 @@ namespace
             {
               // if there is no object then try one last time to combine
               // the profile
-              if (CORBA::is_nil(objs_[i].in ()) && !combine_profile (i))
+              if (CORBA::is_nil (objs_[i].in ()) && !combine_profile (i))
                 {
                   info = "because couldn't ImR-ify profile_in_use";
                   break;
@@ -178,10 +178,10 @@ namespace
 
               if (TAO_debug_level > 0)
                 {
-                  TAOLIB_ERROR((LM_ERROR,
-                    ACE_TEXT("TAO_ImR_Client (%P|%t) - ERROR: %C. ")
-                    ACE_TEXT("Defaulting to ImR-ifying profile_in_use\n"),
-                    desc));
+                  TAOLIB_ERROR ((LM_ERROR,
+                                 ACE_TEXT("TAO_ImR_Client (%P|%t) - ERROR: %C. ")
+                                 ACE_TEXT("Defaulting to ImR-ifying profile_in_use\n"),
+                                 desc));
                 }
               return objs_[i]._retn ();
             }
@@ -189,20 +189,20 @@ namespace
 
       if (TAO_debug_level > 0)
         {
-          TAOLIB_ERROR((LM_ERROR,
-                    ACE_TEXT ("TAO_ImR_Client (%P|%t) - ERROR: %C, ")
-                    ACE_TEXT ("but cannot default to ImR-ifying profile_in_use %C\n"),
-                    desc,
-                    info));
+          TAOLIB_ERROR ((LM_ERROR,
+                         ACE_TEXT ("TAO_ImR_Client (%P|%t) - ERROR: %C, ")
+                         ACE_TEXT ("but cannot default to ImR-ifying profile_in_use %C\n"),
+                         desc,
+                         info));
         }
       return CORBA::Object::_nil();
     }
 
-    TAO_MProfile const& base_profiles_;
-    TAO_Profile const* const profile_in_use_;
-    TAO_ORB_Core& orb_core_;
-    char const* const key_str_;
-    char const* const type_id_;
+    TAO_MProfile const &base_profiles_;
+    TAO_Profile const * const profile_in_use_;
+    TAO_ORB_Core &orb_core_;
+    char const * const key_str_;
+    char const * const type_id_;
     ACE_Vector<CORBA::Object_var> objs_;
     CORBA::Object_ptr* const list_buffer_;
     TAO_IOP::TAO_IOR_Manipulation::IORList ior_list_;
@@ -216,7 +216,7 @@ namespace TAO
     ImR_Client_Adapter_Impl::ImR_Client_Adapter_Impl () = default;
 
     void
-    ImR_Client_Adapter_Impl::imr_notify_startup (TAO_Root_POA* poa )
+    ImR_Client_Adapter_Impl::imr_notify_startup (TAO_Root_POA *poa)
     {
       CORBA::Object_var imr = poa->orb_core ().implrepo_service ();
 
@@ -306,15 +306,15 @@ namespace TAO
       CORBA::ORB_var orb = root_poa->_get_orb ();
       CORBA::String_var full_ior = orb->object_to_string (obj.in ());
       TAO_Profile& profile = *(svr->_stubobj ()->profile_in_use ());
-      CORBA::String_var ior = profile.to_string();
+      CORBA::String_var ior = profile.to_string ();
       if (TAO_debug_level > 0)
         {
-          TAOLIB_DEBUG((LM_INFO,
+          TAOLIB_DEBUG ((LM_INFO,
                         "TAO_ImR_Client (%P|%t) - full_ior <%C>\nior <%C>\n",
                         full_ior.in(),
                         ior.in()));
         }
-      char* const pos = find_delimiter (ior.inout (),
+      char * const pos = find_delimiter (ior.inout (),
                                         profile.object_key_delimiter ());
 
       const ACE_CString partial_ior (ior.in (), (pos - ior.in ()) + 1);
@@ -367,7 +367,7 @@ namespace TAO
     }
 
     void
-    ImR_Client_Adapter_Impl::imr_notify_shutdown (TAO_Root_POA* poa )
+    ImR_Client_Adapter_Impl::imr_notify_shutdown (TAO_Root_POA *poa)
     {
       // Notify the Implementation Repository about shutting down.
       CORBA::Object_var imr = poa->orb_core ().implrepo_service ();
@@ -432,7 +432,7 @@ namespace TAO
             this->server_object_->_default_POA ();
 
           TAO_Root_POA *root_poa =
-            dynamic_cast <TAO_Root_POA*> (default_poa.in ());
+            dynamic_cast<TAO_Root_POA *> (default_poa.in ());
 
           if (!root_poa)
             {
@@ -461,11 +461,11 @@ namespace TAO
     }
 
     CORBA::Object_ptr
-    ImR_Client_Adapter_Impl::imr_key_to_object(TAO_Root_POA* poa,
-                                               TAO::ObjectKey const &key,
-                                               char const* type_id) const
+    ImR_Client_Adapter_Impl::imr_key_to_object (TAO_Root_POA *poa,
+                                                TAO::ObjectKey const &key,
+                                                char const *type_id) const
     {
-      TAO_ORB_Core& orb_core = poa->orb_core ();
+      TAO_ORB_Core &orb_core = poa->orb_core ();
       // Check to see if we alter the IOR.
       CORBA::Object_var imr = orb_core.implrepo_service ();
 
@@ -478,20 +478,20 @@ namespace TAO
               TAOLIB_DEBUG ((LM_DEBUG,
                              ACE_TEXT ("TAO_ImR_Client (%P|%t) - Missing ImR IOR, will not use the ImR\n")));
             }
-          return CORBA::Object::_nil();
+          return CORBA::Object::_nil ();
         }
 
-      TAO_MProfile const& base_profiles = imr->_stubobj ()->base_profiles ();
+      TAO_MProfile const &base_profiles = imr->_stubobj ()->base_profiles ();
       CORBA::String_var key_str;
       TAO::ObjectKey::encode_sequence_to_string (key_str.inout (), key);
 
       // if there is only one profile, no need to use IORManipulation
-      if (base_profiles.profile_count() == 1)
+      if (base_profiles.profile_count () == 1)
         {
-          return combine(orb_core,
-                         *base_profiles.get_profile(0),
-                         key_str.in(),
-                         type_id);
+          return combine (orb_core,
+                          *base_profiles.get_profile (0),
+                          key_str.in (),
+                          type_id);
         }
 
       // need to combine each profile in the ImR with the key and

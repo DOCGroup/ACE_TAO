@@ -19,14 +19,13 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Leader_Follower::Deferred_Event::Deferred_Event (ACE_Event_Handler* h)
-: eh_ (h)
+TAO_Leader_Follower::Deferred_Event::Deferred_Event (ACE_Event_Handler *h)
+  : eh_ (h)
 {
   h->add_reference ();
 }
 
-
-ACE_Event_Handler* TAO_Leader_Follower::Deferred_Event::handler () const
+ACE_Event_Handler *TAO_Leader_Follower::Deferred_Event::handler () const
 {
   return this->eh_.handler ();
 }
@@ -75,7 +74,7 @@ TAO_Leader_Follower::release_follower (TAO_LF_Follower *follower)
 int
 TAO_Leader_Follower::elect_new_leader_i ()
 {
-  TAO_LF_Follower* const follower = this->follower_set_.head ();
+  TAO_LF_Follower * const follower = this->follower_set_.head ();
 
 #if defined (TAO_DEBUG_LEADER_FOLLOWER)
   TAOLIB_DEBUG ((LM_DEBUG,
@@ -202,7 +201,7 @@ TAO_Leader_Follower::reset_client_thread ()
 }
 
 int
-TAO_Leader_Follower::defer_event (ACE_Event_Handler* eh)
+TAO_Leader_Follower::defer_event (ACE_Event_Handler *eh)
 {
   // Obtain the lock.
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock (), -1);
@@ -239,7 +238,8 @@ TAO_Leader_Follower::resume_events ()
                       ACE_TEXT ("TAO (%P|%t) - TAO_Leader_Follower::resume_events, ")
                       ACE_TEXT ("an event handler[%H] has been resumed, ")
                       ACE_TEXT ("notified the reactor, retval=%d.\n"),
-                      event->handler ()->get_handle (), retval));
+                      event->handler ()->get_handle (),
+                      retval));
         }
     }
 }
@@ -338,7 +338,7 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
             //
             // but only the first one has any effect, so the leader is
             // lost.
-          TAO_LF_Follower_Auto_Adder auto_adder (*this, follower);
+            TAO_LF_Follower_Auto_Adder auto_adder (*this, follower);
 
           if (max_wait_time == nullptr)
           {

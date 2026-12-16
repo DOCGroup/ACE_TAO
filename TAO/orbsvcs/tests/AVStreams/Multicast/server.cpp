@@ -100,14 +100,14 @@ Server::init (int argc,
           this->my_naming_client_->bind (server_mmdevice_name,
                                          mmdevice.in ());
         }
-      catch (CosNaming::NamingContext::AlreadyBound const&)
+      catch (CosNaming::NamingContext::AlreadyBound const &)
         {
           server_mmdevice_name [0].id = CORBA::string_dup ("Server_MMDevice2");
           this->my_naming_client_->bind (server_mmdevice_name,
                                          mmdevice.in ());
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("server::init");
       return -1;
@@ -118,21 +118,21 @@ Server::init (int argc,
 int
 Server::run ()
 {
-  CORBA::ORB_ptr orb = TAO_AV_CORE::instance ()->orb();
+  CORBA::ORB_ptr orb = TAO_AV_CORE::instance ()->orb ();
   try
     {
-      while( !done )
+      while (!done)
       {
         CORBA::Boolean wp = orb->work_pending ();
         if (wp)
          {
-              orb->perform_work();
+              orb->perform_work ();
          }
       }
 
-      orb->shutdown(true);
+      orb->shutdown (true);
     }
-    catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("server::init");
       return -1;
@@ -193,7 +193,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TAO_AV_CORE::instance ()->init (orb.in (),
                                       poa.in ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("server::init");
       return -1;

@@ -87,7 +87,7 @@ DOVE_Supplier::init ()
     this->namingContext_var_ =
       CosNaming::NamingContext::_narrow (namingObj_var.in ());
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception ("DOVE_Supplier::init");
     return -1;
@@ -98,9 +98,9 @@ DOVE_Supplier::init ()
 }
 
 int
-DOVE_Supplier::connect (char const* MIB_name,
-                        char const* es_name,
-                        char const * ss_name,
+DOVE_Supplier::connect (char const *MIB_name,
+                        char const *es_name,
+                        char const *ss_name,
                         ACE_Scheduler_Factory::POD_RT_Info * pod_rt_info)
 {
   // Initialize the supplier if this has not already been done.
@@ -249,7 +249,7 @@ DOVE_Supplier::notify (CORBA::Any &message)
     // Now we invoke a RPC
     this->current_connection_params_->proxyPushConsumer_var_->push (events);
   }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
   {
     ACE_ERROR ((LM_ERROR,
                 "DOVE_Supplier::notify: "
@@ -313,7 +313,7 @@ DOVE_Supplier::get_Scheduler ()
       this->current_connection_params_->scheduler_var_ =
         RtecScheduler::Scheduler::_narrow(objref.in ());
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       current_connection_params_->scheduler_var_ = 0;
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -348,7 +348,7 @@ DOVE_Supplier::get_EventChannel ()
                          "The reference to the event channel is nil!"),
                          1);
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception ("DOVE_Supplier::get_EventChannel");
     return -1;
@@ -414,7 +414,7 @@ DOVE_Supplier::connect_Supplier ()
       proxyPushConsumer_var_->connect_push_supplier (pushSupplier_var.in (),
                                                      qos);
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception ("DOVE_Supplier::connect_supplier");
     return -1;

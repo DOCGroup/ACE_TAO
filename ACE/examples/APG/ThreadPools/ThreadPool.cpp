@@ -83,7 +83,7 @@ private:
 };
 
 // Listing 1 code/ch16
-class Manager: public ACE_Task<ACE_MT_SYNCH>, private IManager
+class Manager : public ACE_Task<ACE_MT_SYNCH>, private IManager
 {
 public:
   enum {POOL_SIZE = 5, MAX_TIMEOUT = 5};
@@ -188,7 +188,7 @@ int
 Manager::shut_down ()
 {
   ACE_TRACE ("Manager::shut_down");
-  ACE_Unbounded_Queue<Worker* >::ITERATOR iter =
+  ACE_Unbounded_Queue<Worker *>::ITERATOR iter =
     this->workers_.begin ();
   Worker **worker_ptr = 0;
   do
@@ -227,7 +227,7 @@ Manager::shut_down ()
   return 0;
 }
 
-ACE_Thread_ID const&
+ACE_Thread_ID const &
 Manager::thread_id (Worker *worker)
 {
   return worker->thread_id ();

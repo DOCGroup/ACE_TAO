@@ -44,8 +44,8 @@ namespace TAO
   public:
     /// Constructor.
     PICurrent_Impl (TAO_ORB_Core *orb_core= nullptr,
-                    size_t tss_slot= 0,
-                    PICurrent_Impl *pop= nullptr);
+                    size_t tss_slot = 0,
+                    PICurrent_Impl *pop = nullptr);
     /// Destructor.
     ~PICurrent_Impl ();
 
@@ -55,7 +55,7 @@ namespace TAO
 
     /// Set information in the slot table at the given SlotId.
     void set_slot (PortableInterceptor::SlotId identifier,
-                   CORBA::Any const & data);
+                   CORBA::Any const &data);
 
     /// Logically/Lazy (shallow) copy the given object's slot table.
     void take_lazy_copy (PICurrent_Impl *p);
@@ -87,7 +87,7 @@ namespace TAO
      * @return Logically copied slot table if available, otherwise
      *         underlying slot table.
      */
-    Table & current_slot_table ();
+    Table &current_slot_table ();
 
     PICurrent_Impl (PICurrent_Impl const &) = delete;
     void operator= (PICurrent_Impl const &) = delete;
@@ -96,8 +96,8 @@ namespace TAO
 
   private:
     /// Allow for stack of PICurrent_Impl as required.
-    TAO_ORB_Core   *orb_core_;
-    size_t         tss_slot_;
+    TAO_ORB_Core *orb_core_;
+    size_t tss_slot_;
     PICurrent_Impl *pop_;
     PICurrent_Impl *push_;
 

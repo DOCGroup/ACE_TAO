@@ -16,7 +16,7 @@ TAO_IOP::TAO_IOR_Manipulation_var iorm = 0;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:p:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:p:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -48,7 +48,7 @@ make_iogr (char const* domain_id, CORBA::ULongLong group_id, CORBA::ULong group_
   FT::TagFTGroupTaggedComponent ft_tag_component;
   // Create the list
   TAO_IOP::TAO_IOR_Manipulation::IORList iors (1);
-  iors.length(1);
+  iors.length (1);
   iors [0] = CORBA::Object::_duplicate (ref);
 
   CORBA::Object_var new_ref =
@@ -89,7 +89,7 @@ make_iogr (char const* domain_id, CORBA::ULongLong group_id, CORBA::ULong group_
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -106,7 +106,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+        orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -209,7 +209,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

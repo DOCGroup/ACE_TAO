@@ -55,7 +55,7 @@ TAO_UIPMC_Protocol_Factory::make_acceptor ()
 
 int
 TAO_UIPMC_Protocol_Factory::init (int argc,
-                                  ACE_TCHAR* argv [])
+                                  ACE_TCHAR *argv [])
 {
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
@@ -80,7 +80,7 @@ TAO_UIPMC_Protocol_Factory::init (int argc,
                 (ACE_TEXT("-ORBListenInterface"))) )
         {
           if (0 == ACE_OS::strcasecmp (current_arg, ACE_TEXT ("CopyPreferredInterfaces")) ||
-              0 == ACE_OS::strcasecmp (current_arg, ACE_TEXT ("CopyPreferredInterface"))    )
+              0 == ACE_OS::strcasecmp (current_arg, ACE_TEXT ("CopyPreferredInterface")))
             {
               // Add a special token (see TAO_UIPMC_Acceptor) which will be
               // subsituted (when we have access to the orb->params).

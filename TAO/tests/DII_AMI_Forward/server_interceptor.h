@@ -39,7 +39,7 @@ public:
   void receive_request (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
   void receive_request_service_contexts (
-        PortableInterceptor::ServerRequestInfo_ptr) override;
+    PortableInterceptor::ServerRequestInfo_ptr) override;
 
   void send_reply (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
@@ -47,7 +47,7 @@ public:
 
   void send_other (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-  bool forward_location_done() const;
+  bool forward_location_done () const;
 private:
   char const *myname_;
   CORBA::Object_var forward_location_;

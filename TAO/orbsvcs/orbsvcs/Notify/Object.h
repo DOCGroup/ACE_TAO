@@ -76,7 +76,7 @@ public:
   CosNotification::QoSProperties* get_qos ();
 
   bool find_qos_property_value (
-    char const * name,
+    char const *name,
     CosNotification::PropertyValue & value)const;
 
   /// Obtain the Timer manager associated with this object.
@@ -186,7 +186,7 @@ private:
 
   /// The event manager.
   /// TAO_Notify_Event_Manager inl includes Object.h
-  TAO_Notify_Refcountable_Guard_T< TAO_Notify_Event_Manager > event_manager_;
+  TAO_Notify_Refcountable_Guard_T<TAO_Notify_Event_Manager> event_manager_;
 
   /// Admin Properties.
   TAO_Notify_AdminProperties::Ptr admin_properties_;

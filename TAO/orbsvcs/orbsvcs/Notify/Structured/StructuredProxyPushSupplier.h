@@ -49,7 +49,7 @@ public:
   ~TAO_Notify_StructuredProxyPushSupplier () override;
 
 
-  void load_attrs (TAO_Notify::NVPList const& attrs) override;
+  void load_attrs (TAO_Notify::NVPList const &attrs) override;
   void validate () override;
 
   /// = Servant methods
@@ -57,11 +57,9 @@ public:
   CosNotifyChannelAdmin::ProxyType MyType () override;
 
   void connect_structured_push_consumer (
-    CosNotifyComm::StructuredPushConsumer_ptr push_consumer
-  ) override;
+    CosNotifyComm::StructuredPushConsumer_ptr push_consumer) override;
 
-  void disconnect_structured_push_supplier (
-  ) override;
+  void disconnect_structured_push_supplier () override;
 
   char const * get_proxy_type_name () const override;
 

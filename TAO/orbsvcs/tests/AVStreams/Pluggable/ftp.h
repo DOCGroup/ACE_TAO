@@ -24,7 +24,7 @@ public:
 };
 
 /// Client stream endpoint providing the application callback and protocol object.
-class FTP_Client_StreamEndPoint  : public TAO_Client_StreamEndPoint
+class FTP_Client_StreamEndPoint : public TAO_Client_StreamEndPoint
 {
 public:
   FTP_Client_StreamEndPoint ();
@@ -43,7 +43,8 @@ protected:
   FTP_Client_Callback callback_;
 };
 
-using ENDPOINT_STRATEGY = TAO_AV_Endpoint_Reactive_Strategy_A<FTP_Client_StreamEndPoint, TAO_VDev, AV_Null_MediaCtrl>;
+using ENDPOINT_STRATEGY = TAO_AV_Endpoint_Reactive_Strategy_A<
+  FTP_Client_StreamEndPoint, TAO_VDev, AV_Null_MediaCtrl>;
 
 /// Client application that streams file data to the server.
 class Client

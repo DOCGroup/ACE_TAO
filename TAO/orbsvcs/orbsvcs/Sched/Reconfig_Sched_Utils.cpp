@@ -853,10 +853,10 @@ int
 TAO_Reconfig_Sched_Strategy_Base::comp_entry_finish_times (void const *first, void const *second)
 {
   TAO_Reconfig_Scheduler_Entry const *first_entry =
-    * reinterpret_cast<TAO_Reconfig_Scheduler_Entry const *const *> (first);
+    * reinterpret_cast<TAO_Reconfig_Scheduler_Entry const * const *> (first);
 
   TAO_Reconfig_Scheduler_Entry const *second_entry =
-    * reinterpret_cast<TAO_Reconfig_Scheduler_Entry const *const *> (second);
+    * reinterpret_cast<TAO_Reconfig_Scheduler_Entry const * const *> (second);
 
   // sort blank entries to the end
   if (! first_entry)
@@ -1051,13 +1051,13 @@ TAO_MUF_FAIR_Reconfig_Sched_Strategy::total_admission_comp (void const *s,
 
   // sort disabled tuples to the end
   if ((*first)->enabled_state () == RtecScheduler::RT_INFO_DISABLED)
-  {
-    return ((*second)->enabled_state () == RtecScheduler::RT_INFO_DISABLED) ? 0 : 1;
-  }
+    {
+      return ((*second)->enabled_state () == RtecScheduler::RT_INFO_DISABLED) ? 0 : 1;
+    }
   else if ((*second)->enabled_state () == RtecScheduler::RT_INFO_DISABLED)
-  {
-    return -1;
-  }
+    {
+      return -1;
+    }
 
   // First, compare according to rate index.
 
@@ -1243,13 +1243,13 @@ TAO_RMS_FAIR_Reconfig_Sched_Strategy::total_admission_comp (void const *s,
 
   // sort disabled tuples to the end
   if ((*first)->enabled_state () == RtecScheduler::RT_INFO_DISABLED)
-  {
-    return ((*second)->enabled_state () == RtecScheduler::RT_INFO_DISABLED) ? 0 : 1;
-  }
+    {
+      return ((*second)->enabled_state () == RtecScheduler::RT_INFO_DISABLED) ? 0 : 1;
+    }
   else if ((*second)->enabled_state () == RtecScheduler::RT_INFO_DISABLED)
-  {
-    return -1;
-  }
+    {
+      return -1;
+    }
 
   // First, compare by rate index.
 

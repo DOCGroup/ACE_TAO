@@ -27,7 +27,7 @@ TAO_Notify_RT_StructuredProxyPushSupplier::activate (PortableServer::Servant ser
 }
 
 CORBA::Object_ptr
-TAO_Notify_RT_StructuredProxyPushSupplier::activate (PortableServer::Servant ,
+TAO_Notify_RT_StructuredProxyPushSupplier::activate (PortableServer::Servant,
                                                      CORBA::Long)
 {
    return CORBA::Object::_nil ();
@@ -40,7 +40,7 @@ TAO_Notify_RT_StructuredProxyPushSupplier::deliver (TAO_Notify_Method_Request_Di
     {
       request.event()->push (this->event_forwarder_.in ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       if (TAO_debug_level > 2)
         {
@@ -52,13 +52,14 @@ TAO_Notify_RT_StructuredProxyPushSupplier::deliver (TAO_Notify_Method_Request_Di
 }
 
 void
-TAO_Notify_RT_StructuredProxyPushSupplier::push_no_filtering (TAO_Notify_Event const* event)
+TAO_Notify_RT_StructuredProxyPushSupplier::push_no_filtering (
+  TAO_Notify_Event const *event)
 {
   try
     {
       event->push_no_filtering (this->event_forwarder_.in ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       if (TAO_debug_level > 2)
         {

@@ -10,7 +10,7 @@ ACE_TCHAR const *control_ior = nullptr;
 int
 parse_args (int argc, ACE_TCHAR * argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("p:c:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("p:c:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -30,7 +30,7 @@ parse_args (int argc, ACE_TCHAR * argv[])
                            "-p <proxy>"
                            "\n",
                            argv [0]),
-                           -1);
+                          -1);
       }
   return 0;
 }
@@ -51,9 +51,9 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 
       if (CORBA::is_nil (obj.in ()))
         {
-          ACE_ERROR_RETURN  ((LM_ERROR,
-                              "The received object is nil\n"),
-                              -1);
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "The received object is nil\n"),
+                            -1);
         }
 
       Simple_Server_var server =
@@ -63,7 +63,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Object reference is nil\n"),
-                             -1);
+                            -1);
         }
 
       try
@@ -96,9 +96,9 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 
       if (obj.in () == 0)
         {
-          ACE_ERROR_RETURN  ((LM_ERROR,
-                              "The received objref is NULL\n"),
-                              -1);
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "The received objref is NULL\n"),
+                            -1);
         }
 
       server =

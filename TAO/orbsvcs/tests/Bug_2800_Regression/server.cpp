@@ -20,7 +20,7 @@ private:
   CORBA::Boolean shutdown_ns_;
 };
 
-TestTask::TestTask(int argc, ACE_TCHAR **argv)
+TestTask::TestTask (int argc, ACE_TCHAR **argv)
 {
   orb_ = CORBA::ORB_init (argc, argv, "ServerORB");
   shutdown_ns_ = false;
@@ -53,7 +53,8 @@ TestTask::parse_args (int argc, ACE_TCHAR **argv)
   return 0;
 }
 
-int TestTask::svc()
+int
+TestTask::svc ()
 {
   try {
     // Get reference to Root POA
@@ -80,7 +81,7 @@ int TestTask::svc()
     name[0].id = CORBA::string_dup("example");
     try
     {
-      obj = root->resolve(name);
+      obj = root->resolve (name);
       example_nc =
         CosNaming::NamingContext::_narrow(obj.in());
     }

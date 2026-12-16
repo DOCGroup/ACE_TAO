@@ -40,7 +40,8 @@ Fault_Detector_T<ACCEPTOR, CONNECTOR, DETECTION_HANDLER>::init_acceptor()
 
 template <class ACCEPTOR, class CONNECTOR, class DETECTION_HANDLER>
 int
-Fault_Detector_T<ACCEPTOR, CONNECTOR, DETECTION_HANDLER>::connect(FTRT::Location const& location)
+Fault_Detector_T<ACCEPTOR, CONNECTOR, DETECTION_HANDLER>::connect(
+  FTRT::Location const& location)
 {
     if (location.length() == 0)
       return -1;

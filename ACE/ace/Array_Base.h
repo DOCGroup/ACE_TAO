@@ -59,19 +59,19 @@ public:
 
   /// Dynamically create an uninitialized array.
   ACE_Array_Base (size_type size = 0,
-                  ACE_Allocator * the_allocator = nullptr);
+                           ACE_Allocator *the_allocator = nullptr);
 
   /// Dynamically initialize the entire array to the @a default_value.
   ACE_Array_Base (size_type size,
-                  T const & default_value,
-                  ACE_Allocator * the_allocator = nullptr);
+                  T const &default_value,
+                  ACE_Allocator *the_allocator = nullptr);
 
   /**
    * The copy constructor performs initialization by making an exact
    * copy of the contents of parameter @a s, i.e., *this == s will
    * return true.
    */
-  ACE_Array_Base (ACE_Array_Base<T> const & s);
+  ACE_Array_Base (ACE_Array_Base<T> const &s);
 
   /**
    * Assignment operator performs an assignment by making an exact
@@ -83,7 +83,7 @@ public:
    * @c s.max_size_, we must delete the @c array_,
    * reallocate a new @c array_, and then copy the contents of @a s.
    */
-  void operator= (ACE_Array_Base<T> const & s);
+  void operator= (ACE_Array_Base<T> const &s);
 
   /// Clean up the array (e.g., delete dynamically allocated memory).
   ~ACE_Array_Base ();
@@ -101,7 +101,7 @@ public:
 
   /// Set an item in the array at location @a slot.  Returns
   /// -1 if @a slot is not in range, else returns 0.
-  int set (T const & new_item, size_type slot);
+  int set (T const &new_item, size_type slot);
 
   /**
    * Get an item in the array at location @a slot.  Returns -1 if
@@ -110,7 +110,7 @@ public:
    * @note This function copies the item.  To avoid the copy, use
    * the const operator [], but then you'll be responsible for range checking.
    */
-  int get (T & item, size_type slot) const;
+  int get (T &item, size_type slot) const;
 
   /// Returns the @c cur_size_ of the array.
   size_type size () const;

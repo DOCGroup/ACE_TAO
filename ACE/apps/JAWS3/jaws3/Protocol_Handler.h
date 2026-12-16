@@ -18,8 +18,7 @@ protected:
 
   virtual JAWS_Protocol_State * transition ( JAWS_Event_Result const &
                                            , void *data
-                                           , void *act
-                                           ) = 0;
+                                           , void *act) = 0;
 };
 
 /// Abstraction that interacts with concurrency dispatching.

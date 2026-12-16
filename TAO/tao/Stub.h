@@ -65,11 +65,11 @@ public:
 
   virtual CORBA::Policy_ptr get_cached_policy (TAO_Cached_Policy_Type type);
 
-  virtual TAO_Stub* set_policy_overrides (CORBA::PolicyList const & policies,
+  virtual TAO_Stub *set_policy_overrides (CORBA::PolicyList const &policies,
                                           CORBA::SetOverrideType set_add);
 
   virtual CORBA::PolicyList *get_policy_overrides (
-    CORBA::PolicyTypeSeq const & types);
+    CORBA::PolicyTypeSeq const &types);
 #endif
 
   /// Return the queueing strategy to be used in by the transport.
@@ -106,7 +106,7 @@ public:
 
   /// Return the Profile lock. This lock can be used at places where
   /// profiles need to be edited.
-  TAO_SYNCH_MUTEX const& profile_lock () const;
+  TAO_SYNCH_MUTEX const &profile_lock () const;
 
   /// Manage the base (non-forwarded) profiles.
   /// Returns a pointer to the profile_in_use object.  This object
@@ -124,7 +124,7 @@ public:
   TAO_MProfile *make_profiles ();
 
   /// Obtain a reference to the basic profile set.
-  TAO_MProfile const& base_profiles () const;
+  TAO_MProfile const &base_profiles () const;
 
   /// Obtain a reference to the basic profile set.
   TAO_MProfile& base_profiles ();
@@ -174,7 +174,7 @@ public:
 
   /// Initialize the base_profiles_ and set profile_in_use_ to
   /// reference the first profile.
-  TAO_Profile *base_profiles (TAO_MProfile const& mprofiles);
+  TAO_Profile *base_profiles (TAO_MProfile const &mprofiles);
 
   /**
    * THREAD SAFE.
@@ -301,8 +301,8 @@ private:
 private:
   TAO_Stub (TAO_Stub const &) = delete;
   TAO_Stub (TAO_Stub &&) = delete;
-  TAO_Stub &operator = (TAO_Stub const &) = delete;
-  TAO_Stub &operator = (TAO_Stub &&) = delete;
+  TAO_Stub &operator= (TAO_Stub const &) = delete;
+  TAO_Stub &operator= (TAO_Stub &&) = delete;
 
 protected:
   /// Automatically manage the ORB_Core reference count

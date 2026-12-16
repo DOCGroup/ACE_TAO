@@ -36,22 +36,22 @@ class TAO_Export Incoming_Message_Stack
 {
 public:
   /// default constructor, initiliazes empty stack.
-  Incoming_Message_Stack();
+  Incoming_Message_Stack ();
 
   /// destructor, releases all elements on stack
-  ~Incoming_Message_Stack() ;
+  ~Incoming_Message_Stack ();
 
   /// pushing a new element onto stack,
   /// @a data must be a valid pointer, not NULL
-  void push(TAO_Queued_Data *data);
+  void push (TAO_Queued_Data *data);
 
   /// removing top element of stack,
   /// @return 0 for Ok and @a data is defined, -1 for error
-  int pop (TAO_Queued_Data* &data);
+  int pop (TAO_Queued_Data *&data);
 
   /// peeking top element of stack
   /// @return 0 for Ok, -1 for error
-  int top (TAO_Queued_Data* &data) const;
+  int top (TAO_Queued_Data *&data) const;
 
 private:
   /// Top element of stack

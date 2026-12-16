@@ -26,7 +26,7 @@ ACE_Notification_Queue_Node::matches_for_purging(ACE_Event_Handler * eh) const
 }
 
 ACE_INLINE bool
-ACE_Notification_Queue_Node::mask_disables_all_notifications(
+ACE_Notification_Queue_Node::mask_disables_all_notifications (
     ACE_Reactor_Mask mask)
 {
   // the existing notification mask is left with nothing when applying

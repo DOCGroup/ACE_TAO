@@ -11,7 +11,7 @@ TAO_CosEventChannelFactory_i::TAO_CosEventChannelFactory_i ()
 
 int
 TAO_CosEventChannelFactory_i::init (PortableServer::POA_ptr poa,
-                                    char const* child_poa_name,
+                                    char const *child_poa_name,
                                     CosNaming::NamingContext_ptr naming)
 {
   // Check if we have a parent poa.
@@ -48,11 +48,11 @@ TAO_CosEventChannelFactory_i::init (PortableServer::POA_ptr poa,
   idpolicy->destroy ();
 
   assignpolicy->destroy ();
-   return 0;
+  return 0;
 }
 
 CosEventChannelAdmin::EventChannel_ptr
-TAO_CosEventChannelFactory_i::create (char const * channel_id,
+TAO_CosEventChannelFactory_i::create (char const *channel_id,
                                       CORBA::Boolean store_in_naming_service)
 {
   ACE_ASSERT (!CORBA::is_nil (this->poa_.in ()));
@@ -100,35 +100,35 @@ TAO_CosEventChannelFactory_i::create (char const * channel_id,
 
       ec_return = CosEventChannelAdmin::EventChannel::_narrow (obj.in ());
     }
-  catch (PortableServer::POA::ServantAlreadyActive const&)
+  catch (PortableServer::POA::ServantAlreadyActive const &)
     {
       throw CosEventChannelFactory::DuplicateChannel ();
     }
-  catch (PortableServer::POA::ObjectAlreadyActive const&)
+  catch (PortableServer::POA::ObjectAlreadyActive const &)
     {
       throw CosEventChannelFactory::DuplicateChannel ();
     }
-  catch (PortableServer::POA::WrongPolicy const&)
+  catch (PortableServer::POA::WrongPolicy const &)
     {
       throw CORBA::UNKNOWN ();
     }
-  catch (PortableServer::POA::ObjectNotActive const&)
+  catch (PortableServer::POA::ObjectNotActive const &)
     {
       throw CosEventChannelFactory::BindFailed ();
     }
-  catch (CosNaming::NamingContext::NotFound const&)
+  catch (CosNaming::NamingContext::NotFound const &)
     {
       throw CosEventChannelFactory::BindFailed ();
     }
-  catch (CosNaming::NamingContext::CannotProceed const&)
+  catch (CosNaming::NamingContext::CannotProceed const &)
     {
       throw CosEventChannelFactory::BindFailed ();
     }
-  catch (CosNaming::NamingContext::InvalidName const&)
+  catch (CosNaming::NamingContext::InvalidName const &)
     {
       throw CosEventChannelFactory::BindFailed ();
     }
-  catch (CosNaming::NamingContext::AlreadyBound const&)
+  catch (CosNaming::NamingContext::AlreadyBound const &)
     {
       throw CosEventChannelFactory::BindFailed ();
     }
@@ -138,7 +138,7 @@ TAO_CosEventChannelFactory_i::create (char const * channel_id,
 
 void
 TAO_CosEventChannelFactory_i::destroy
-  (char const * channel_id,
+  (char const *channel_id,
    CORBA::Boolean unbind_from_naming_service)
 {
   ACE_ASSERT (!CORBA::is_nil (this->poa_.in ()));
@@ -168,26 +168,26 @@ TAO_CosEventChannelFactory_i::destroy
           this->naming_->unbind (name);
         }
     }
-  catch (CosNaming::NamingContext::NotFound const&)
+  catch (CosNaming::NamingContext::NotFound const &)
     {
       return; // don't bother the user with exceptions if unbind fails.
     }
-  catch (CosNaming::NamingContext::CannotProceed const&)
+  catch (CosNaming::NamingContext::CannotProceed const &)
     {
       return; // don't bother the user with exceptions if unbind fails.
     }
-  catch (CosNaming::NamingContext::InvalidName const&)
+  catch (CosNaming::NamingContext::InvalidName const &)
     {
       return; // don't bother the user with exceptions if unbind fails.
     }
-  catch (CORBA::UserException const&)// Translate any other user exception.
+  catch (CORBA::UserException const &) // Translate any other user exception.
     {
       throw CosEventChannelFactory::NoSuchChannel ();
     }
 }
 
 CosEventChannelAdmin::EventChannel_ptr
-TAO_CosEventChannelFactory_i::find(char const * channel_id)
+TAO_CosEventChannelFactory_i::find (char const *channel_id)
 {
   ACE_ASSERT (!CORBA::is_nil (this->poa_.in ()));
 
@@ -203,7 +203,7 @@ TAO_CosEventChannelFactory_i::find(char const * channel_id)
 
       ec_return = CosEventChannelAdmin::EventChannel::_narrow (obj.in ());
     }
-  catch (CORBA::UserException const&)// Translate any user exception.
+  catch (CORBA::UserException const &) // Translate any user exception.
     {
       throw CosEventChannelFactory::NoSuchChannel ();
     }
@@ -211,8 +211,8 @@ TAO_CosEventChannelFactory_i::find(char const * channel_id)
   return ec_return._retn ();
 }
 
-char*
-TAO_CosEventChannelFactory_i::find_channel_id(CosEventChannelAdmin::EventChannel_ptr channel)
+char *
+TAO_CosEventChannelFactory_i::find_channel_id (CosEventChannelAdmin::EventChannel_ptr channel)
 {
   ACE_ASSERT (!CORBA::is_nil (this->poa_.in ()));
 
@@ -224,7 +224,7 @@ TAO_CosEventChannelFactory_i::find_channel_id(CosEventChannelAdmin::EventChannel
 
       str_return = PortableServer::ObjectId_to_string (oid.in ());
     }
-  catch (CORBA::UserException const&)// Translate any user exception.
+  catch (CORBA::UserException const &) // Translate any user exception.
     {
       throw CosEventChannelFactory::NoSuchChannel ();
     }

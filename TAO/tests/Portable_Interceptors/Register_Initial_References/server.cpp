@@ -23,11 +23,11 @@ int test_orb (CORBA::ORB_ptr orb)
       orb->register_initial_reference ("",
                                        object.in ());
     }
-  catch (CORBA::ORB::InvalidName const&)
+  catch (CORBA::ORB::InvalidName const &)
     {
       invalid_name = true;
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
     }
 
@@ -45,11 +45,11 @@ int test_orb (CORBA::ORB_ptr orb)
       orb->register_initial_reference ("ORBMyService",
                                         object.in ());
     }
-  catch (CORBA::ORB::InvalidName const&)
+  catch (CORBA::ORB::InvalidName const &)
     {
       duplicate_name = true;
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
     }
 
@@ -67,14 +67,14 @@ int test_orb (CORBA::ORB_ptr orb)
       orb->register_initial_reference ("ORBNilServer",
                                        CORBA::Object::_nil());
     }
-  catch (CORBA::BAD_PARAM const& ex)
+  catch (CORBA::BAD_PARAM const &ex)
     {
       if ((ex.minor() & 0xFFFU) == 27)
         {
           invalid_object = true;
         }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
     }
 
@@ -117,7 +117,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception in server:");
       return 1;

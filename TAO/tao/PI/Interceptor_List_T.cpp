@@ -109,8 +109,7 @@ namespace TAO
   void
   Interceptor_List<InterceptorType,DetailsType>::add_interceptor (
     InterceptorType_ptr_type interceptor,
-    CORBA::PolicyList const& policies
-    )
+    CORBA::PolicyList const &policies)
   {
     if (!CORBA::is_nil (interceptor))
       {
@@ -147,7 +146,8 @@ namespace TAO
                     CORBA::String_var existing_name =
                       this->interceptor (i)->name ();
 
-                    if (std::strcmp (existing_name.in (), name.in ()) == 0)
+                    if (std::strcmp (existing_name.in (),
+                                     name.in ()) == 0)
                       {
                         throw PortableInterceptor::ORBInitInfo::DuplicateName ();
                       }

@@ -100,9 +100,9 @@ ACEXML_Debug_Element_Builder::setSequence ()
 }
 
 int
-ACEXML_Debug_Element_Builder::insertElement  (ACEXML_Char const *,
-                                              ACEXML_Char const *,
-                                              ACEXML_Char const *qName)
+ACEXML_Debug_Element_Builder::insertElement (ACEXML_Char const *,
+                                             ACEXML_Char const *,
+                                             ACEXML_Char const *qName)
 {
   ACEXML_Element_Tree_Name_Node *node = 0;
 

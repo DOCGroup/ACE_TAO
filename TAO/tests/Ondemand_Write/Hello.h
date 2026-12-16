@@ -13,11 +13,11 @@ public:
   Hello (CORBA::ORB_ptr orb);
 
   // = The skeleton methods
-  char * get_string (
+  char *get_string (
     ::CORBA::Long valuea,
-    char const * inputa,
+    char const *inputa,
     ::CORBA::Long valueb,
-    char const * inputb) override;
+    char const *inputb) override;
 
   void shutdown () override;
 

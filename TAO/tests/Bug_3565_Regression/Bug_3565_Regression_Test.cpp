@@ -60,7 +60,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::ORB_var second_orb = CORBA::ORB_init (second_largc, second_largv.data (), "SecondORB");
 
-      if (second_orb->orb_core ()->client_factory ()->reply_dispatcher_table_size () != 666)
+        if (second_orb->orb_core ()->client_factory ()->reply_dispatcher_table_size () != 666)
         {
           ++result;
         }

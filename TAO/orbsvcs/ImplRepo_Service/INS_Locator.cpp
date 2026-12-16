@@ -16,7 +16,7 @@ INS_Locator::INS_Locator (ImR_Locator_i& loc)
 }
 
 char *
-INS_Locator::locate (char const* object_key)
+INS_Locator::locate (char const *object_key)
 {
   ACE_ASSERT (object_key != nullptr);
   try
@@ -35,7 +35,7 @@ INS_Locator::locate (char const* object_key)
 
 void
 INS_Locator::async_locate (::IORTable::Locate_ResponseHandler handler,
-                           char const* object_key)
+                           char const *object_key)
 {
   ACE_ASSERT (object_key != nullptr);
 

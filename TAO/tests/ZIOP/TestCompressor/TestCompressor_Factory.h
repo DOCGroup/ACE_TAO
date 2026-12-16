@@ -22,17 +22,18 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO
 {
-    class TAO_TESTCOMPRESSOR_Export Test_CompressorFactory :
-      public ::TAO::CompressorFactory
-    {
-      public:
-        Test_CompressorFactory ();
+  class TAO_TESTCOMPRESSOR_Export Test_CompressorFactory
+    : public ::TAO::CompressorFactory
+  {
+  public:
+    Test_CompressorFactory ();
 
-        ::Compression::Compressor_ptr get_compressor (
-            ::Compression::CompressionLevel compression_level) override;
-       private:
-         ::Compression::Compressor_var compressor_;
-    };
+    ::Compression::Compressor_ptr get_compressor (
+      ::Compression::CompressionLevel compression_level) override;
+
+  private:
+    ::Compression::Compressor_var compressor_;
+  };
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL
