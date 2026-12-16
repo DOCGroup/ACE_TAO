@@ -31,6 +31,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Export TAO_Asynch_Queued_Message : public TAO_Queued_Message
 {
 public:
+  TAO_Asynch_Queued_Message () = delete;
   /**
    * @param contents The message block chain that must be sent.
    *

@@ -95,6 +95,7 @@ protected:
   TAO_ORB_Core &orb_core_;
 
 private:
+  TAO_Policy_Validator () = delete;
   void operator= (TAO_Policy_Validator const &);
   TAO_Policy_Validator (TAO_Policy_Validator const &);
   TAO_Policy_Validator (TAO_Policy_Validator &&) = delete;

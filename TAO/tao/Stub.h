@@ -55,6 +55,7 @@ namespace IOP
 class TAO_Export TAO_Stub
 {
 public:
+  TAO_Stub () = delete;
 #if (TAO_HAS_CORBA_MESSAGING == 1)
   /**
    * Returns the effective policy if @a type is a known client-exposed

@@ -42,6 +42,7 @@ namespace TAO
       : public TAO_Intrusive_Ref_Count_Base<TAO_SYNCH_MUTEX>
     {
     public:
+      TP_Request () = delete;
       /// Virtual Destructor.
       ~TP_Request() override;
 

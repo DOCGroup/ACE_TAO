@@ -203,6 +203,7 @@ namespace TAO
     TAO_ServerRequest &server_request ();
 
   protected:
+    ServerRequestInfo () = delete;
     /// Helper method to get the request and response service
     /// contexts.
     IOP::ServiceContext * get_service_context_i (

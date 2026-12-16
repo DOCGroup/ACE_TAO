@@ -31,6 +31,7 @@ namespace TAO
       , public virtual ::CORBA::LocalObject
     {
     public:
+      Current_ORBInitializer_Base () = delete;
       Current_ORBInitializer_Base (ACE_TCHAR const* id);
       ~Current_ORBInitializer_Base () override;
 

@@ -889,6 +889,7 @@ public:
   TAO::Transport::Stats* stats () const;
 
 private:
+  TAO_Transport () = delete;
   /// Helper method that returns the Transport Cache Manager.
   TAO::Transport_Cache_Manager &transport_cache_manager ();
 
@@ -1179,6 +1180,7 @@ private:
     bool acquired () const;
 
   private:
+    Active_Request_Guard () = delete;
     /// A guard represents one dispatch and cannot transfer ownership.
     Active_Request_Guard (Active_Request_Guard const &) = delete;
     Active_Request_Guard &operator= (Active_Request_Guard const &) = delete;

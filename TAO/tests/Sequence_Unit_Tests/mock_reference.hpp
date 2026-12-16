@@ -78,7 +78,7 @@ public:
   }
 
 private:
-  mock_reference ();
+  mock_reference () = delete;
 
   inline mock_reference(int id)
     : id_(id)

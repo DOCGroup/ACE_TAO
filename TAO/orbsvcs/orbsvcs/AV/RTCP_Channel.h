@@ -61,7 +61,7 @@ public:
 
 private:
   /// Don't want default constructor.
-  RTCP_Channel_In();
+  RTCP_Channel_In() = delete;
 
   /// Don't want copy constructor.
   RTCP_Channel_In (RTCP_Channel_In const &) = delete;

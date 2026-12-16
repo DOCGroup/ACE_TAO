@@ -43,6 +43,7 @@ class TAO_Dynamic_TP_Export TAO_DTP_New_Leader_Generator
   : public TAO_New_Leader_Generator
 {
 public:
+  TAO_DTP_New_Leader_Generator () = delete;
   /// Constructor.
   TAO_DTP_New_Leader_Generator (TAO_DTP_Thread_Pool &lane);
 
@@ -72,6 +73,7 @@ private:
 class TAO_DTP_Thread_Pool_Threads : public ACE_Task_Base
 {
 public:
+  TAO_DTP_Thread_Pool_Threads () = delete;
   /// Constructor.
   TAO_DTP_Thread_Pool_Threads (TAO_DTP_Thread_Pool &pool);
 
@@ -106,6 +108,7 @@ protected:
 class TAO_DTP_Termination_Waiter : public ACE_Task_Base
 {
 public:
+  TAO_DTP_Termination_Waiter () = delete;
   /// Constructor.
   TAO_DTP_Termination_Waiter (TAO_DTP_Thread_Pool &pool);
 
@@ -136,6 +139,7 @@ protected:
 class TAO_Dynamic_TP_Export TAO_DTP_Thread_Pool
 {
 public:
+  TAO_DTP_Thread_Pool () = delete;
   friend class TAO_DTP_Thread_Pool_Threads;
   friend class TAO_DTP_Termination_Waiter;
 
@@ -233,6 +237,7 @@ private:
 class TAO_Dynamic_TP_Export TAO_DTP_Thread_Pool_Manager
 {
 public:
+  TAO_DTP_Thread_Pool_Manager () = delete;
   /// Constructor.
   TAO_DTP_Thread_Pool_Manager (TAO_ORB_Core &orb_core);
 

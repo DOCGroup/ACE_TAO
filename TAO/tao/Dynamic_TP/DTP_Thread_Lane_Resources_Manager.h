@@ -35,6 +35,7 @@ class TAO_Dynamic_TP_Export TAO_DTP_Thread_Lane_Resources_Manager :
   public TAO_Thread_Lane_Resources_Manager
 {
 public:
+  TAO_DTP_Thread_Lane_Resources_Manager () = delete;
   /// Constructor.
   TAO_DTP_Thread_Lane_Resources_Manager (TAO_ORB_Core &orb_core);
 

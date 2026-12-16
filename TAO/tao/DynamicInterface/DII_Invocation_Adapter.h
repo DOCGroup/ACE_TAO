@@ -130,6 +130,7 @@ namespace TAO
     : public Invocation_Adapter
   {
   public:
+    DII_Deferred_Invocation_Adapter () = delete;
     DII_Deferred_Invocation_Adapter (
         CORBA::Object *target,
         Argument **args,
@@ -185,6 +186,7 @@ namespace TAO
     : public Invocation_Adapter
   {
   public:
+    DII_Oneway_Invocation_Adapter () = delete;
     DII_Oneway_Invocation_Adapter (
        CORBA::Object *target,
        Argument **args,

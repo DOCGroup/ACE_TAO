@@ -82,6 +82,7 @@ protected:
   TAO_Thread_Lane &lane_;
 
 private:
+  TAO_Thread_Pool_Threads () = delete;
   TAO_Thread_Pool_Threads (TAO_Thread_Pool_Threads const &) = delete;
   TAO_Thread_Pool_Threads &operator= (TAO_Thread_Pool_Threads const &) = delete;
   TAO_Thread_Pool_Threads (TAO_Thread_Pool_Threads &&) = delete;
@@ -106,6 +107,7 @@ protected:
   int run (TAO_ORB_Core &orb_core) override;
 
 private:
+  TAO_Dynamic_Thread_Pool_Threads () = delete;
   TAO_Dynamic_Thread_Pool_Threads (TAO_Dynamic_Thread_Pool_Threads const &) = delete;
   TAO_Dynamic_Thread_Pool_Threads &operator= (
     TAO_Dynamic_Thread_Pool_Threads const &) = delete;
@@ -256,6 +258,7 @@ class TAO_Thread_Pool_Manager;
 class TAO_RTCORBA_Export TAO_Thread_Pool
 {
 public:
+  TAO_Thread_Pool () = delete;
   /// Constructor (for pools without lanes).
   TAO_Thread_Pool (TAO_Thread_Pool_Manager &manager,
                    CORBA::ULong id,

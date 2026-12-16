@@ -76,7 +76,7 @@ namespace TAO
     }
 
   private:
-    Nested_Upcall_Guard ();
+    Nested_Upcall_Guard () = delete;
 
     Nested_Upcall_Guard (Nested_Upcall_Guard const&) = delete;
     Nested_Upcall_Guard &operator= (Nested_Upcall_Guard const&) = delete;

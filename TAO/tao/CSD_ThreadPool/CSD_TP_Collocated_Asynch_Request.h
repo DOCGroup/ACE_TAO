@@ -39,6 +39,7 @@ namespace TAO
                                                  : public TP_Corba_Request
     {
     public:
+      TP_Collocated_Asynch_Request () = delete;
       TP_Collocated_Asynch_Request
                            (TAO_ServerRequest&              server_request,
                             PortableServer::ObjectId const& object_id,

@@ -28,7 +28,7 @@ public:
   void unmanage () override;
 
 private:
-  Logging_Process (); // Force desired constructor to be used.
+  Logging_Process () = delete; // Force desired constructor to be used.
 
   char prog_name_[MAXPATHLEN + 1];
   ACE_SOCK_Stream logging_peer_;

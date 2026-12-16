@@ -234,6 +234,7 @@ namespace CORBA
   class TAO_AnyTypeCode_Export Any_out
   {
   public:
+    Any_out () = delete;
     Any_out (Any *&);
     Any_out (Any_var &);
     Any_out (Any_out const &);

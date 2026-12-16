@@ -24,6 +24,7 @@ namespace TAO
     class TAO_RLECOMPRESSOR_Export RLECompressor : public ::TAO::BaseCompressor
     {
     public:
+    RLECompressor () = delete;
         RLECompressor(::Compression::CompressorFactory_ptr);
 
         void compress (

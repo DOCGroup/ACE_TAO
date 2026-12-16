@@ -62,6 +62,7 @@ namespace TAO
   class Transport_Cache_Manager_T
   {
   public:
+    Transport_Cache_Manager_T () = delete;
     using transport_type = TT;
     using transport_descriptor_type = TRDT;
     using purging_strategy = PSTRAT;

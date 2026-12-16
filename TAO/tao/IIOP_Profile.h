@@ -166,6 +166,8 @@ protected:
 
   /// Number of endpoints in the list headed by <endpoint_>.
   CORBA::ULong count_;
+private:
+  TAO_IIOP_Profile () = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

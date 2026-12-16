@@ -67,6 +67,7 @@ class TAO_PortableServer_Export TAO_Object_Adapter
   : public TAO_Adapter
 {
 public:
+  TAO_Object_Adapter () = delete;
   friend class TAO_Root_POA;
 
   using poa_name = PortableServer::ObjectId;

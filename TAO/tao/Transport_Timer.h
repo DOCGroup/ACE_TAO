@@ -32,6 +32,7 @@ namespace TAO
   class Transport_Timer : public ACE_Event_Handler
   {
   public:
+    Transport_Timer () = delete;
     /// Constructor
     /**
     * @param transport The adaptee

@@ -46,6 +46,7 @@ template <>
 class ACE_Export ACE_Condition<ACE_Thread_Mutex>
 {
 public:
+  ACE_Condition () = delete;
   /// Initialize the condition variable.
   ACE_Condition (ACE_Thread_Mutex &m,
                  ACE_TCHAR const *name = nullptr,

@@ -26,6 +26,7 @@ namespace TAO
     public virtual ::CORBA::LocalObject
   {
   public:
+    CompressorFactory () = delete;
     CompressorFactory (::Compression::CompressorId compressor_id);
 
     ::Compression::CompressorId compressor_id () override;

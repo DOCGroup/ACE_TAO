@@ -43,6 +43,7 @@ class TAO_Resource_Factory;
 class TAO_Export TAO_Thread_Lane_Resources
 {
 public:
+  TAO_Thread_Lane_Resources () = delete;
   /// Constructor.
   TAO_Thread_Lane_Resources (
       TAO_ORB_Core &orb_core,

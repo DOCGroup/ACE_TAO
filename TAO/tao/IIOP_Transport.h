@@ -104,6 +104,7 @@ public:
   /// @}
 
 private:
+  TAO_IIOP_Transport () = delete;
   /// Set the Bidirectional context info in the service context list
   void set_bidir_context_info (TAO_Operation_Details &opdetails) override;
 

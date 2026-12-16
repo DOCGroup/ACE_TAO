@@ -464,6 +464,7 @@ namespace CORBA
     /// @}
 
   private:
+    TypeCode () = delete;
     // Prevent copying and assignment.
     TypeCode (TypeCode const &) = delete;
     void operator= (TypeCode const &) = delete;

@@ -38,6 +38,7 @@ class TAO_RTPortableServer_Export TAO_Server_Protocol_Acceptor_Filter :
   public TAO_Acceptor_Filter
 {
 public:
+  TAO_Server_Protocol_Acceptor_Filter () = delete;
   /// Constructor
   TAO_Server_Protocol_Acceptor_Filter (RTCORBA::ProtocolList &protocols);
 

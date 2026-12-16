@@ -76,6 +76,7 @@ public:
   void add_endpoint (TAO_DIOP_Endpoint *endp);
 
 protected:
+  TAO_DIOP_Profile () = delete;
   /// Template methods. Please see tao/Profile.h for documentation.
   int decode_profile (TAO_InputCDR &cdr) override;
   void parse_string_i (char const *string) override;

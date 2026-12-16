@@ -26,6 +26,7 @@ namespace TAO
   class TAO_Export Storable_File_Guard
   {
   public:
+    Storable_File_Guard () = delete;
     Storable_File_Guard (bool redundant,
                          bool use_backup = Storable_Base::use_backup_default);
 

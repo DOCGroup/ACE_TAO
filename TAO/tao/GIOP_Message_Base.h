@@ -156,6 +156,7 @@ public:
                               TAO_Transport *transport);
 
 private:
+  TAO_GIOP_Message_Base () = delete;
 #if defined (TAO_HAS_ZIOP) && TAO_HAS_ZIOP ==1
   /// Decompresses a ZIOP message and turns it into a GIOP message
   /// When decompressed, db contains a complete new ACE_Data_Block and

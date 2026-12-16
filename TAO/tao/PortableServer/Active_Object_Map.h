@@ -41,6 +41,7 @@ struct TAO_Active_Object_Map_Entry;
 class TAO_Active_Object_Map
 {
 public:
+  TAO_Active_Object_Map () = delete;
   TAO_Active_Object_Map (
     int user_id_policy,
     int unique_id_policy,

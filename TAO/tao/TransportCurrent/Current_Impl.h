@@ -37,6 +37,7 @@ namespace TAO
       , public virtual ::CORBA::LocalObject
       {
       public:
+      Current_Impl () = delete;
         /// Constructor.
         Current_Impl (TAO_ORB_Core* core, size_t tss_slot_id);
 

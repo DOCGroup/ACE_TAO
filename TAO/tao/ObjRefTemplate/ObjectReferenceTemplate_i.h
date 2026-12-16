@@ -49,6 +49,7 @@ namespace TAO
       public virtual CORBA::DefaultValueRefCountBase
   {
   public:
+    ObjectReferenceTemplate () = delete;
     /// Constructor
     ObjectReferenceTemplate (const char *server_id,
                              const char *orb_id,

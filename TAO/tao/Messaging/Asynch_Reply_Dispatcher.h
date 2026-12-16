@@ -28,6 +28,7 @@ class TAO_Asynch_Reply_Dispatcher
   : public TAO_Asynch_Reply_Dispatcher_Base
 {
 public:
+  TAO_Asynch_Reply_Dispatcher () = delete;
   TAO_Asynch_Reply_Dispatcher (
       TAO_Reply_Handler_Stub const &reply_handler_stub,
       Messaging::ReplyHandler_ptr reply_handler_ptr,

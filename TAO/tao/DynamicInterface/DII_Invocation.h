@@ -36,6 +36,7 @@ namespace TAO
     public Synch_Twoway_Invocation
   {
   public:
+    DII_Invocation () = delete;
     friend class DII_Invocation_Adapter;
 
     DII_Invocation (CORBA::Object_ptr otarget,
@@ -68,6 +69,7 @@ namespace TAO
     : public Asynch_Remote_Invocation
   {
   public:
+    DII_Deferred_Invocation () = delete;
     friend class DII_Deferred_Invocation_Adapter;
 
     DII_Deferred_Invocation (CORBA::Object_ptr otarget,

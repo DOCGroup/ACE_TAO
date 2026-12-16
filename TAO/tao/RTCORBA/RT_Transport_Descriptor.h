@@ -58,6 +58,7 @@ public:
   /// @}
 
 private:
+  TAO_RT_Transport_Descriptor () = delete;
   /// Stack of properties.
   TAO_RT_Transport_Descriptor_Property *property_list_ {};
 

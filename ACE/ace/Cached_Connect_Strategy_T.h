@@ -42,6 +42,7 @@ class ACE_Cached_Connect_Strategy_Ex
  : public ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>
 {
 public:
+  ACE_Cached_Connect_Strategy_Ex () = delete;
   ACE_Cached_Connect_Strategy_Ex (
     CACHING_STRATEGY &caching_s,
     ACE_Creation_Strategy<SVC_HANDLER> *cre_s = nullptr,
@@ -192,6 +193,7 @@ class ACE_Bounded_Cached_Connect_Strategy
   using REFCOUNTED_HASH_RECYCLABLE_ADDRESS = ARHR<typename _ACE_PEER_CONNECTOR::PEER_ADDR>;
 
 public:
+  ACE_Bounded_Cached_Connect_Strategy () = delete;
   /// Constructor
   ACE_Bounded_Cached_Connect_Strategy (size_t  max_size,
                                        CACHING_STRATEGY &caching_s,

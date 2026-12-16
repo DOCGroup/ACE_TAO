@@ -192,6 +192,7 @@ private:
 class TAO_RTScheduler_Export TAO_RTScheduler_Current_i
 {
 public:
+  TAO_RTScheduler_Current_i () = delete;
   TAO_RTScheduler_Current_i (TAO_ORB_Core* orb,
                              DT_Hash_Map* dt_hash);
 
@@ -284,6 +285,7 @@ private:
 class DTTask : public ACE_Task <ACE_SYNCH>
 {
 public:
+  DTTask () = delete;
   DTTask (TAO_ORB_Core* orb,
           DT_Hash_Map* ,
           TAO_RTScheduler_Current_i*,

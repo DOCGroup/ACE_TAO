@@ -37,6 +37,7 @@ class TAO_ZIOP_ORBInitializer
     public virtual ::CORBA::LocalObject
 {
 public:
+  TAO_ZIOP_ORBInitializer () = delete;
   explicit TAO_ZIOP_ORBInitializer (TAO_ZIOP_Loader *loader);
   TAO_ZIOP_ORBInitializer (TAO_ZIOP_ORBInitializer const &) = delete;
   TAO_ZIOP_ORBInitializer &operator= (TAO_ZIOP_ORBInitializer const &) = delete;

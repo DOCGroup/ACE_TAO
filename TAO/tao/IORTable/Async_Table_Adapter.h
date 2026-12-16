@@ -21,6 +21,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Async_IORTable_Export TAO_Async_Table_Adapter : public TAO_Table_Adapter
 {
 public:
+  TAO_Async_Table_Adapter () = delete;
   /// Constructor
   TAO_Async_Table_Adapter (TAO_ORB_Core &orb_core);
 

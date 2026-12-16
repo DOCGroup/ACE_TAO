@@ -16,7 +16,7 @@ class Receiver_QoS_Event_Handler : public ACE_Event_Handler
 {
 public:
   /// Constructor.
-  Receiver_QoS_Event_Handler ();
+  Receiver_QoS_Event_Handler () = delete;
 
   /// Constructor.
   Receiver_QoS_Event_Handler (const ACE_SOCK_Dgram_Mcast_QoS &dgram_mcast_qos,

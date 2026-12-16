@@ -54,6 +54,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Framework_Component
 {
 public:
+  ACE_Framework_Component () = delete;
   friend class ACE_Framework_Repository;
 
   /// Constructor.

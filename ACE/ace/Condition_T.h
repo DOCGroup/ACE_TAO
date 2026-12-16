@@ -45,6 +45,7 @@ template <class MUTEX>
 class ACE_Condition
 {
 public:
+  ACE_Condition () = delete;
   /// Initialize the condition variable.
   ACE_Condition (MUTEX &m, int type = USYNC_THREAD,
                  ACE_TCHAR const *name = nullptr, void *arg = nullptr);
@@ -141,6 +142,7 @@ template <class MUTEX>
 class ACE_Thread_Condition : public ACE_Condition<MUTEX>
 {
 public:
+  ACE_Thread_Condition () = delete;
   ACE_Thread_Condition (MUTEX &m, ACE_TCHAR const *name = nullptr, void *arg = nullptr);
   ACE_Thread_Condition (ACE_Thread_Condition const &) = delete;
   ACE_Thread_Condition (ACE_Thread_Condition &&) = delete;

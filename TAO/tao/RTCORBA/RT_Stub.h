@@ -61,6 +61,7 @@ public:
 #endif /* TAO_HAS_CORBA_MESSAGING */
 
 private:
+  TAO_RT_Stub () = delete;
   /// Helper method used to parse the policies.
   void parse_policies ();
 

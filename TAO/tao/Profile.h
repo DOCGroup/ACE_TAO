@@ -47,6 +47,7 @@ namespace CORBA
 class TAO_Export TAO_Profile
 {
 public:
+  TAO_Profile () = delete;
   /// Constructor
   TAO_Profile (CORBA::ULong tag,
                TAO_ORB_Core *orb_core,
@@ -409,6 +410,7 @@ operator>> (TAO_InputCDR&, TAO_opaque&);
 class TAO_Export TAO_Unknown_Profile : public TAO_Profile
 {
 public:
+  TAO_Unknown_Profile () = delete;
   /// Create the profile
   TAO_Unknown_Profile (CORBA::ULong tag,
                        TAO_ORB_Core *orb_core);

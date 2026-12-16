@@ -58,6 +58,7 @@ public:
   }
 
 private:
+  sig_i () = delete;
 
   sig_i (sig_i const&) = delete;
   sig_i (sig_i&&) = delete;

@@ -76,6 +76,7 @@ public:
   void add_endpoint (TAO_SCIOP_Endpoint *endp);
 
 protected:
+  TAO_SCIOP_Profile () = delete;
   /// Template methods. Please see Profile.h for the documentation.
   int decode_profile (TAO_InputCDR &cdr) override;
   int decode_endpoints () override;

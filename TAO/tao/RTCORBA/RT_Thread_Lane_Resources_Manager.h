@@ -66,6 +66,7 @@ public:
   /// @}
 
 private:
+  TAO_RT_Thread_Lane_Resources_Manager () = delete;
   TAO_RT_Thread_Lane_Resources_Manager &operator= (
     TAO_RT_Thread_Lane_Resources_Manager const &) = delete;
   TAO_RT_Thread_Lane_Resources_Manager (

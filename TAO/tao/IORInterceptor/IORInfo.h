@@ -39,6 +39,7 @@ class TAO_IORInfo
     public virtual ::CORBA::LocalObject
 {
 public:
+  TAO_IORInfo () = delete;
   /// Constructor.
   TAO_IORInfo (TAO_Root_POA *poa);
 

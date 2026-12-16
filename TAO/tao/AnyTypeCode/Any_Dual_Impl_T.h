@@ -31,6 +31,7 @@ namespace TAO
   class Any_Dual_Impl_T : public Any_Impl
   {
   public:
+    Any_Dual_Impl_T () = delete;
     Any_Dual_Impl_T (_tao_destructor destructor,
                      CORBA::TypeCode_ptr,
                      T * const);

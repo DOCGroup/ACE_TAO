@@ -34,6 +34,7 @@ namespace TAO
   class Wait_On_LF_No_Upcall : public TAO_Wait_On_Leader_Follower
   {
   public:
+    Wait_On_LF_No_Upcall () = delete;
     explicit Wait_On_LF_No_Upcall (TAO_Transport *t);
 
     ~Wait_On_LF_No_Upcall () override = default;

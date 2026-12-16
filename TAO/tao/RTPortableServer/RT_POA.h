@@ -42,6 +42,7 @@ class TAO_RTPortableServer_Export TAO_RT_POA
   , public virtual TAO_Regular_POA
 {
 public:
+  TAO_RT_POA () = delete;
   CORBA::Object_ptr create_reference_with_priority (char const * intf,
                                                     RTCORBA::Priority priority) override;
 

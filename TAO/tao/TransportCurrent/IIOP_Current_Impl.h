@@ -43,6 +43,7 @@ namespace TAO
       , public virtual Current_Impl
     {
     public:
+      IIOP_Current_Impl () = delete;
       /// Constructor.
       IIOP_Current_Impl (TAO_ORB_Core* core, size_t tss_slot_id);
 

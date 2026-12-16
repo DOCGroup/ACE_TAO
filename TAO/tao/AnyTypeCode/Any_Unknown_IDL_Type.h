@@ -33,6 +33,7 @@ namespace TAO
   class TAO_AnyTypeCode_Export Unknown_IDL_Type : public Any_Impl
   {
   public:
+    Unknown_IDL_Type () = delete;
     Unknown_IDL_Type (CORBA::TypeCode_ptr,
                       TAO_InputCDR &cdr);
 

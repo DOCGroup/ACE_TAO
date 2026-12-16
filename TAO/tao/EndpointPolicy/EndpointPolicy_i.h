@@ -37,6 +37,7 @@ class TAO_EndpointPolicy_Export TAO_EndpointPolicy_i
     public virtual ::CORBA::LocalObject
 {
 public:
+  TAO_EndpointPolicy_i () = delete;
   /// Constructor.
   TAO_EndpointPolicy_i (EndpointPolicy::EndpointList const& value);
 

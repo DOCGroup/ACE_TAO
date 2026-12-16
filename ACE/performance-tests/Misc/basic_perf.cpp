@@ -93,7 +93,7 @@ private:
   ACE_hrtime_t empty_iteration_time_;
 
   // Require the timer reference.
-  Basic_Test ();
+  Basic_Test () = delete;
 
   // Force construction of independent instances by prohibiting copying.
   Basic_Test (Basic_Test const &);
@@ -150,7 +150,7 @@ public:
 
 private:
   // Require the timer reference.
-  Empty_Iteration_Test ();
+  Empty_Iteration_Test () = delete;
 
   // Force construction of independent instances by prohibiting copying.
   Empty_Iteration_Test (Empty_Iteration_Test const &);
@@ -189,7 +189,7 @@ public:
 
 private:
   // Require the timer reference.
-  Inline_Call_Test ();
+  Inline_Call_Test () = delete;
 
   // Force construction of independent instances by prohibiting copying.
   Inline_Call_Test (Inline_Call_Test const &);
@@ -226,7 +226,7 @@ public:
 
 private:
   // Require the timer reference.
-  Noninline_Call_Test ();
+  Noninline_Call_Test () = delete;
 
   // Force construction of independent instances by prohibiting copying.
   Noninline_Call_Test (Noninline_Call_Test const &);
@@ -263,7 +263,7 @@ public:
 
 private:
   // Require the timer reference.
-  Inline_Member_Call_Test ();
+  Inline_Member_Call_Test () = delete;
 
   // Force construction of independent instances by prohibiting copying.
   Inline_Member_Call_Test (Inline_Member_Call_Test const &);
@@ -300,7 +300,7 @@ public:
 
 private:
   // Require the timer reference.
-  Noninline_Member_Call_Test ();
+  Noninline_Member_Call_Test () = delete;
 
   // Force construction of independent instances by prohibiting copying.
   Noninline_Member_Call_Test (Noninline_Member_Call_Test const &);
@@ -337,7 +337,7 @@ public:
 
 private:
   // Require the timer reference.
-  Inline_Member_With_Virtual_Call_Test ();
+  Inline_Member_With_Virtual_Call_Test () = delete;
 
   // Force construction of independent instances by prohibiting copying.
   Inline_Member_With_Virtual_Call_Test (
@@ -374,7 +374,7 @@ public:
 
 private:
   // Require the timer reference.
-  Noninline_Member_With_Virtual_Call_Test ();
+  Noninline_Member_With_Virtual_Call_Test () = delete;
 
   // Force construction of independent instances by prohibiting copying.
   Noninline_Member_With_Virtual_Call_Test
@@ -411,7 +411,7 @@ public:
 
 private:
   // Require the timer reference.
-  Virtual_Member_Optimizable_Call_Test ();
+  Virtual_Member_Optimizable_Call_Test () = delete;
 
   // Force construction of independent instances by prohibiting copying.
   Virtual_Member_Optimizable_Call_Test (
@@ -450,7 +450,7 @@ public:
 
 private:
   // Require the timer reference.
-  Virtual_Member_Call_Test ();
+  Virtual_Member_Call_Test () = delete;
 
   // Force construction of independent instances by prohibiting copying.
   Virtual_Member_Call_Test (Virtual_Member_Call_Test const &);

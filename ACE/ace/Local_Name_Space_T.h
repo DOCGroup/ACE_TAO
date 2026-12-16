@@ -52,6 +52,7 @@ template <class ALLOCATOR>
 class ACE_Name_Space_Map : public MAP_MANAGER
 {
 public:
+  ACE_Name_Space_Map () = delete;
   /// Constructor.
   ACE_Name_Space_Map (ALLOCATOR *alloc);
 

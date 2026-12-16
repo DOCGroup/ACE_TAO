@@ -191,6 +191,7 @@ public:
   int defer_event (ACE_Event_Handler*);
 
 private:
+  TAO_Leader_Follower () = delete;
   /// Shortcut to obtain the TSS resources of the orb core.
   TAO_ORB_Core_TSS_Resources *get_tss_resources () const;
 
@@ -287,6 +288,7 @@ private:
   : public ACE_Intrusive_List_Node<Deferred_Event>
   {
   public:
+    Deferred_Event () = delete;
     Deferred_Event (ACE_Event_Handler* h);
 
     ACE_Event_Handler* handler () const;
@@ -313,6 +315,7 @@ public:
   ~TAO_LF_Client_Thread_Helper ();
 
 private:
+  TAO_LF_Client_Thread_Helper () = delete;
 
   TAO_LF_Client_Thread_Helper (TAO_LF_Client_Thread_Helper const &) = delete;
   TAO_LF_Client_Thread_Helper &operator= (TAO_LF_Client_Thread_Helper const &) = delete;
@@ -331,6 +334,7 @@ public:
   ~TAO_LF_Client_Leader_Thread_Helper ();
 
 private:
+  TAO_LF_Client_Leader_Thread_Helper () = delete;
 
   TAO_LF_Client_Leader_Thread_Helper (TAO_LF_Client_Leader_Thread_Helper const &) = delete;
   TAO_LF_Client_Leader_Thread_Helper &operator= (TAO_LF_Client_Leader_Thread_Helper const &) = delete;

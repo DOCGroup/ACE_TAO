@@ -24,6 +24,7 @@ class TAO_DynamicAny_Export TAO_DynCommon
   : public virtual DynamicAny::DynAny
 {
 public:
+  TAO_DynCommon () = delete;
   explicit TAO_DynCommon (CORBA::Boolean allow_truncation);
 
   ~TAO_DynCommon () override = default;

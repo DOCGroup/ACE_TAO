@@ -33,6 +33,7 @@ namespace TAO
   class TAO_XtResource_Export XtResource_Factory : public GUIResource_Factory
   {
   public:
+    XtResource_Factory () = delete;
     XtResource_Factory (XtAppContext context);
 
     /// Create or obtain current reactor implementation

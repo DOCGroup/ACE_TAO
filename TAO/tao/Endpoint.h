@@ -131,6 +131,7 @@ protected:
   CORBA::Short priority_;
 
 private:
+  TAO_Endpoint () = delete;
   /// Endpoints should not be copied.
   TAO_Endpoint (TAO_Endpoint const &) = delete;
   TAO_Endpoint &operator= (TAO_Endpoint const &) = delete;

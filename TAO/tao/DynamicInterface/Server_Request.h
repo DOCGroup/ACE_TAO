@@ -50,6 +50,7 @@ namespace CORBA
   class TAO_DynamicInterface_Export ServerRequest
   {
   public:
+    ServerRequest () = delete;
     /// Constructor.
     ServerRequest (TAO_ServerRequest &orb_server_request);
 

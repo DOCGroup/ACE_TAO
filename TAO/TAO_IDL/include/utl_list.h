@@ -83,6 +83,7 @@ class  UTL_ListActiveIterator;
 class TAO_IDL_FE_Export UTL_List
 {
 public:
+  UTL_List () = delete;
   explicit UTL_List (UTL_List *c);
 
   UTL_List (UTL_List const &) = delete;
@@ -126,6 +127,7 @@ private:
 class TAO_IDL_FE_Export UTL_ListActiveIterator
 {
 public:
+  UTL_ListActiveIterator () = delete;
   explicit UTL_ListActiveIterator (UTL_List *s);
 
   virtual ~UTL_ListActiveIterator () = default;

@@ -35,6 +35,7 @@ class ACE_MEM_IO;
 class ACE_MEM_SAP_Node
 {
 public:
+  ACE_MEM_SAP_Node () = delete;
   using ACE_MEM_SAP_NODE_PTR = ACE_Based_Pointer<ACE_MEM_SAP_Node>;
 
   /// Initialize the node with its capacity.

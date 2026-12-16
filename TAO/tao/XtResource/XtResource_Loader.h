@@ -37,6 +37,7 @@ namespace TAO
   class TAO_XtResource_Export XtResource_Loader
   {
   public:
+    XtResource_Loader () = delete;
     XtResource_Loader  (XtAppContext context);
 
     virtual ~XtResource_Loader ();

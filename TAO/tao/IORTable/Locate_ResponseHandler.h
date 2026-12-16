@@ -89,6 +89,7 @@ class TAO_Async_IORTable_Export TAO_AMH_Locate_ResponseHandler
   : public virtual TAO_AMH_Response_Handler
 {
 public:
+  TAO_AMH_Locate_ResponseHandler () = delete;
   using _ptr_type = TAO_AMH_Locate_ResponseHandler_ptr;
   using _var_type = TAO_AMH_Locate_ResponseHandler_var;
 
