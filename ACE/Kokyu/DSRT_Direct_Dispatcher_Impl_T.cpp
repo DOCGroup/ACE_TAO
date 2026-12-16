@@ -82,18 +82,18 @@ DSRT_Direct_Dispatcher_Impl<DSRT_Scheduler_Traits>::svc ()
                         sched_queue_modified_cond_lock_,
                         0);
 
-      if (this->shutdown_flagged_)
-        {
-          break;
-        }
-
-      while (!sched_queue_modified_)
+      while (!this->shutdown_flagged_ && !this->sched_queue_modified_)
         {
 #ifdef KOKYU_DSRT_LOGGING
           ACE_DEBUG ((LM_DEBUG,
                       "(%t|%T): sched thread about to wait on cv\n"));
 #endif
           sched_queue_modified_cond_.wait ();
+        }
+
+      if (this->shutdown_flagged_)
+        {
+          break;
         }
 
 #ifdef KOKYU_DSRT_LOGGING
@@ -330,20 +330,12 @@ template <class DSRT_Scheduler_Traits> int
 DSRT_Direct_Dispatcher_Impl<DSRT_Scheduler_Traits>::
 shutdown_i ()
 {
-  this->shutdown_flagged_ = true;
-
-  ACE_GUARD_RETURN (cond_lock_t, mon, this->sched_queue_modified_cond_lock_, 0);
-  this->sched_queue_modified_ = true;
-  this->sched_queue_modified_cond_.signal ();
-  // We have to wait until the scheduler executive thread shuts
-  // down. But we have acquired the lock and if we wait without
-  // releasing it, the scheduler thread will try to acquire it after
-  // it gets woken up by the above signal and it fails to acquire the
-  // lock. This will lead to a deadlock. So release the lock before we
-  // wait.
-  mon.release ();
-  this->wait ();
-  return 0;
+  {
+    ACE_GUARD_RETURN_CONST (cond_lock_t, mon, this->sched_queue_modified_cond_lock_, -1);
+    this->shutdown_flagged_ = true;
+    this->sched_queue_modified_cond_.signal ();
+  }
+  return this->wait ();
 }
 
 }

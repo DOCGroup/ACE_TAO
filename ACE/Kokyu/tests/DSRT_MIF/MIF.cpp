@@ -186,9 +186,16 @@ int ACE_TMAIN (int, ACE_TCHAR **)
 
   config_info.sched_strategy_ = Kokyu::DSRT_MIF;
 
-  Kokyu::DSRT_Dispatcher_Factory<mif_scheduler_traits>::DSRT_Dispatcher_Auto_Ptr
-    disp (Kokyu::DSRT_Dispatcher_Factory<mif_scheduler_traits>::
-          create_DSRT_dispatcher (config_info));
+  using Factory = Kokyu::DSRT_Dispatcher_Factory<mif_scheduler_traits>;
+  {
+    Factory::DSRT_Dispatcher_Auto_Ptr idle (Factory::create_DSRT_dispatcher (config_info));
+    if (!idle || idle->shutdown () == -1)
+      {
+        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot stop an idle MIF dispatcher\n")), 1);
+      }
+  }
+
+  Factory::DSRT_Dispatcher_Auto_Ptr disp (Factory::create_DSRT_dispatcher (config_info));
 
   ACE_DEBUG ((LM_DEBUG, "after create_dispatcher\n" ));
 
