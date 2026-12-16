@@ -447,11 +447,49 @@ test_dual_stack_multicast_interface ()
 }
 #endif /* ACE_LINUX && ACE_HAS_IPV6 && IP_MULTICAST_IF */
 
+static int
+test_vectored_datagram ()
+{
+  ACE_INET_Addr address (static_cast<u_short> (0), static_cast<ACE_UINT32> (INADDR_LOOPBACK));
+  ACE_SOCK_Dgram socket;
+  if (socket.open (address) == -1 || socket.get_local_addr (address) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Opening UDP loopback socket failed\n")), 1);
+    }
+
+  char first[] = "ab";
+  char last[] = "cde";
+  iovec parts[3] {};
+  parts[0].iov_base = first;
+  parts[0].iov_len = 2;
+  parts[1].iov_base = first;
+  parts[2].iov_base = last;
+  parts[2].iov_len = 3;
+  size_t sent {};
+  ssize_t const status = socket.send (parts, 3, sent, 0, address, nullptr, nullptr);
+  char received[6] {};
+  ACE_INET_Addr peer;
+  ACE_Time_Value const timeout (2);
+  bool const ok = status == 0 && sent == 5 &&
+                  socket.recv (received, sizeof (received), peer, 0, &timeout) == 5 &&
+                  ACE_OS::strcmp (received, "abcde") == 0;
+  socket.close ();
+  if (!ok)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Expected one five-byte UDP datagram\n")), 1);
+    }
+  return 0;
+}
+
 int run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("SOCK_Dgram_Test"));
 
-  int retval = spawn (AF_INET);
+  int retval = test_vectored_datagram ();
+  if (retval == 0)
+    {
+      retval = spawn (AF_INET);
+    }
 
 #if defined (ACE_HAS_IPV6)
 

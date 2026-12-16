@@ -282,10 +282,8 @@ ACE_SOCK_Dgram::ACE_SOCK_Dgram (ACE_Addr const &local,
     }
 }
 
-#if defined (ACE_HAS_MSG)
-// Send an iovec of size N to ADDR as a datagram (connectionless
-// version).
-
+/// Send an iovec of size N to ADDR as a datagram (connectionless
+/// version).
 ssize_t
 ACE_SOCK_Dgram::send (const iovec iov[],
                       int n,
@@ -293,34 +291,13 @@ ACE_SOCK_Dgram::send (const iovec iov[],
                       int flags) const
 {
   ACE_TRACE ("ACE_SOCK_Dgram::send");
-  msghdr send_msg;
 
-  send_msg.msg_iov = (iovec *) iov;
-  send_msg.msg_iovlen = n;
-#if defined (ACE_HAS_SOCKADDR_MSG_NAME)
-  send_msg.msg_name = static_cast<struct sockaddr *> (addr.get_addr ());
-#else
-  send_msg.msg_name = static_cast<char *> (addr.get_addr ());
-#endif /* ACE_HAS_SOCKADDR_MSG_NAME */
-  send_msg.msg_namelen = addr.get_size ();
-
-#if defined (ACE_HAS_4_4BSD_SENDMSG_RECVMSG)
-  send_msg.msg_control = nullptr;
-  send_msg.msg_controllen = 0;
-  send_msg.msg_flags = 0;
-#elif !defined ACE_LACKS_SENDMSG
-  send_msg.msg_accrights    = 0;
-  send_msg.msg_accrightslen = 0;
-#endif /* ACE_HAS_4_4BSD_SENDMSG_RECVMSG */
-
-#ifdef ACE_WIN32
-  send_msg.msg_control = 0;
-  send_msg.msg_controllen = 0;
-#endif
-
-  return ACE_OS::sendmsg (this->get_handle (), &send_msg, flags);
+  size_t sent {};
+  ssize_t const status = this->send (iov, n, sent, flags, addr, nullptr, nullptr);
+  return status == -1 ? -1 : static_cast<ssize_t> (sent);
 }
 
+#if defined (ACE_HAS_MSG)
 // Recv an iovec of size N to ADDR as a datagram (connectionless
 // version).
 ssize_t
@@ -415,68 +392,6 @@ ACE_SOCK_Dgram::recv (iovec iov[],
 }
 
 #else /* ACE_HAS_MSG */
-
-/// Send an iovec of size N to ADDR as a datagram (connectionless
-/// version).
-ssize_t
-ACE_SOCK_Dgram::send (const iovec iov[],
-                      int n,
-                      ACE_Addr const &addr,
-                      int flags) const
-{
-  ACE_TRACE ("ACE_SOCK_Dgram::send");
-
-  size_t length = 0;
-  int i;
-
-  // Determine the total length of all the buffers in <iov>.
-  for (i = 0; i < n; ++i)
-#if ! (defined(ACE_LACKS_IOVEC) || defined(ACE_LINUX))
-    // The iov_len is unsigned on Linux and when using the ACE iovec struct. If we go
-    // ahead and try the if, it will emit a warning.
-    if (iov[i].iov_len < 0)
-      {
-        return -1;
-      }
-    else
-#endif
-      {
-        length += iov[i].iov_len;
-      }
-
-  char *buf {};
-
-#if defined (ACE_HAS_ALLOCA)
-  buf = alloca (length);
-#else
-# ifdef ACE_HAS_ALLOC_HOOKS
-  ACE_ALLOCATOR_RETURN (buf, (buf *)
-                        ACE_Allocator::instance ()->malloc (length), -1);
-# else
-  ACE_NEW_RETURN (buf,
-                  char[length],
-                  -1);
-# endif /* ACE_HAS_ALLOC_HOOKS */
-#endif /* !defined (ACE_HAS_ALLOCA) */
-
-  char *ptr = buf;
-
-  for (i = 0; i < n; ++i)
-    {
-      std::memcpy (ptr, iov[i].iov_base, iov[i].iov_len);
-      ptr += iov[i].iov_len;
-    }
-
-  ssize_t result = ACE_SOCK_Dgram::send (buf, length, addr, flags);
-#if !defined (ACE_HAS_ALLOCA)
-# ifdef ACE_HAS_ALLOC_HOOKS
-  ACE_Allocator::instance ()->free (buf);
-# else
-  delete [] buf;
-# endif /* ACE_HAS_ALLOC_HOOKS */
-#endif /* !defined (ACE_HAS_ALLOCA) */
-  return result;
-}
 
 // Recv an iovec of size N to ADDR as a datagram (connectionless
 // version).

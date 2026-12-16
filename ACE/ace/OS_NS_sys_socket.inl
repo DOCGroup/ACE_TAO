@@ -1,4 +1,12 @@
 #include "ace/OS_NS_errno.h"
+#if !defined (ACE_HAS_WINSOCK2) || (ACE_HAS_WINSOCK2 == 0)
+# if !defined (ACE_HAS_MSG) || defined (ACE_LACKS_SENDMSG)
+#  include <cstring>
+#  include <limits>
+#  include <memory>
+#  include <new>
+# endif
+#endif
 #include "ace/OS_NS_macros.h"
 #include "ace/OS_NS_sys_uio.h"
 #include "ace/OS_NS_stdio.h"
@@ -750,25 +758,70 @@ ACE_OS::sendto (ACE_HANDLE handle,
 
   number_of_bytes_sent = 0;
 
-  ssize_t result = 0;
-
-  for (int i = 0; i < buffer_count; ++i)
+  if (buffer_count < 0 || (buffer_count > 0 && buffers == nullptr))
     {
-       result = ACE_OS::sendto (handle,
-                                reinterpret_cast<char *> (
-                                                 buffers[i].iov_base),
-                                buffers[i].iov_len,
-                                flags,
-                                addr,
-                                addrlen);
-       if (result == -1)
-         {
-           break;
-         }
-       number_of_bytes_sent += static_cast<size_t> (result);
+      errno = EINVAL;
+      return -1;
     }
 
-  return result;
+# if defined (ACE_HAS_MSG) && !defined (ACE_LACKS_SENDMSG)
+  msghdr msg {};
+  msg.msg_name = reinterpret_cast<decltype (msg.msg_name)> (const_cast<sockaddr *> (addr));
+  msg.msg_namelen = addrlen;
+  msg.msg_iov = const_cast<iovec *> (buffers);
+  msg.msg_iovlen = buffer_count;
+  ssize_t const result = ACE_OS::sendmsg (handle, &msg, flags);
+# else
+  // A socket without sendmsg still needs one sendto for the whole datagram.
+  size_t length {};
+  for (int i {}; i < buffer_count; ++i)
+    {
+      size_t const part = buffers[i].iov_len;
+      if (part > static_cast<size_t> ((std::numeric_limits<ssize_t>::max) ()) - length)
+        {
+          errno = EMSGSIZE;
+          return -1;
+        }
+      if (part != 0 && buffers[i].iov_base == nullptr)
+        {
+          errno = EFAULT;
+          return -1;
+        }
+      length += part;
+    }
+  char const *data = "";
+  std::unique_ptr<char[]> joined;
+  if (buffer_count == 1 && length != 0)
+    {
+      data = static_cast<char const *> (buffers[0].iov_base);
+    }
+  else if (length != 0)
+    {
+      joined.reset (new (std::nothrow) char[length]);
+      if (!joined)
+        {
+          errno = ENOMEM;
+          return -1;
+        }
+      char *next = joined.get ();
+      for (int i {}; i < buffer_count; ++i)
+        {
+          if (buffers[i].iov_len != 0)
+            {
+              std::memcpy (next, buffers[i].iov_base, buffers[i].iov_len);
+              next += buffers[i].iov_len;
+            }
+        }
+      data = joined.get ();
+    }
+  ssize_t const result = ACE_OS::sendto (handle, data, length, flags, addr, addrlen);
+# endif
+  if (result == -1)
+    {
+      return -1;
+    }
+  number_of_bytes_sent = static_cast<size_t> (result);
+  return 0;
 #endif /* defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0) */
 }
 
