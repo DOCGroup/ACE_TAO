@@ -28,7 +28,7 @@ UpcallHandler::cancellation (PTimerQueue &,
   ACE_TRACE ("UpcallHandler::cancellation");
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Handler %d has been cancelled\n"),
+              ACE_TEXT ("Handler %Ld has been cancelled\n"),
               handler->getID ()));
 
   return handler->handleCancel ();
@@ -44,7 +44,7 @@ UpcallHandler::deletion (PTimerQueue &,
   ACE_TRACE ("UpcallHandler::deletion");
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Handler %d has been deleted\n"),
+              ACE_TEXT ("Handler %Ld has been deleted\n"),
               handler->getID ()));
 
   return handler->handleClose ();
@@ -62,7 +62,7 @@ UpcallHandler::registration (PTimerQueue &,
   ACE_TRACE ("UpcallHandler::registration");
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Handler %d has been registered.\n"),
+              ACE_TEXT ("Handler %Ld has been registered.\n"),
               handler->getID ()));
   return 0;
 }
@@ -81,7 +81,7 @@ UpcallHandler::preinvoke (PTimerQueue &,
   ACE_TRACE ("UpcallHandler::preinvoke");
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Handler %d is about to upcalled.\n"),
+              ACE_TEXT ("Handler %Ld is about to upcalled.\n"),
               handler->getID ()));
   return 0;
 }
@@ -100,7 +100,7 @@ UpcallHandler::postinvoke (PTimerQueue &,
   ACE_TRACE ("UpcallHandler::postinvoke");
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Handler %d returned from upcall.\n"),
+              ACE_TEXT ("Handler %Ld returned from upcall.\n"),
               handler->getID ()));
   return 0;
 }
@@ -115,7 +115,7 @@ UpcallHandler::cancel_type (PTimerQueue &,
   ACE_TRACE ("UpcallHandler::cancel_type");
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Handler %d has been cancelled\n"),
+              ACE_TEXT ("Handler %Ld has been cancelled\n"),
               handler->getID ()));
   if (!dont_call)
   {
@@ -134,7 +134,7 @@ UpcallHandler::cancel_timer (PTimerQueue &,
   ACE_TRACE ("UpcallHandler::cancel_timer");
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Handler %d has been cancelled\n"),
+              ACE_TEXT ("Handler %Ld has been cancelled\n"),
               handler->getID ()));
   if (!dont_call)
   {

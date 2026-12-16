@@ -12,12 +12,12 @@ int PCB::handleEvent (void const *arg)
   ACE_UNUSED_ARG (val);
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT("Timer %d expiry handled by thread %t\n"),
+              ACE_TEXT("Timer %Ld expiry handled by thread %t\n"),
               timerID_));
   if (count_ == 5)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Reseting interval for timer %d\n"),
+                  ACE_TEXT ("Resetting interval for timer %Ld\n"),
                   timerID_));
 
       // New interval is 10 ms.
@@ -33,7 +33,7 @@ int PCB::handleEvent (void const *arg)
 
   if (count_++ == 10)
     {
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Canceling %d\n"),
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Canceling %Ld\n"),
                   timerID_));
       PTimer::instance ()->cancel (this);
     }

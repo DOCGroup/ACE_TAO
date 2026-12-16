@@ -8,7 +8,7 @@ int CB::handle_timeout (ACE_Time_Value const &,
 {
   ACE_TRACE ("CB::handle_timeout");
 
-  int const *val = static_cast<int const *> (arg);
+  long const *val = static_cast<long const *> (arg);
   ACE_ASSERT ((*val) == timerID_);
 
   ACE_UNUSED_ARG (val);
@@ -16,7 +16,7 @@ int CB::handle_timeout (ACE_Time_Value const &,
   if (count_ == 5)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Reseting interval for timer %d\n"),
+                  ACE_TEXT ("Resetting interval for timer %Ld\n"),
                   timerID_));
 
       // New interval is 10 ms.
@@ -32,7 +32,7 @@ int CB::handle_timeout (ACE_Time_Value const &,
 
   if (count_++ == 10)
     {
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Canceling %d\n"),
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Canceling %Ld\n"),
                   timerID_));
       int const cancel_result = Timer::instance ()->cancel (this);
       ACE_TEST_ASSERT (cancel_result != 0);
