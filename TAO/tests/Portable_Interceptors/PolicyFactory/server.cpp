@@ -108,6 +108,25 @@ namespace
     ACE_TEST_ASSERT (calls[0] == 2);
   }
 
+  void check_partial_copy_cleanup ()
+  {
+    unsigned calls {};
+    {
+      TAO_Policy_Set source (TAO_POLICY_POA_SCOPE);
+      CORBA::Policy_var first = new Destroy_Counting_Policy (Test::POLICY_TYPE + 1, calls);
+      CORBA::Policy_var second = new Copy_Once_Policy (true);
+      source.set_policy (first.in ());
+      source.set_policy (second.in ());
+
+      TAO_Policy_Set copy (source);
+      ACE_TEST_ASSERT (calls == 1);
+      ACE_TEST_ASSERT (copy.num_policies () == 0);
+      ACE_TEST_ASSERT (copy.get_cached_const_policy (TAO_CACHED_POLICY_LIFESPAN) == nullptr);
+      ACE_TEST_ASSERT (source.num_policies () == 2);
+    }
+    ACE_TEST_ASSERT (calls == 2);
+  }
+
   void check_policy_cache_range ()
   {
     TAO_Policy_Set policies (TAO_POLICY_POA_SCOPE);
@@ -244,6 +263,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       check_failed_policy_cleanup ();
+      check_partial_copy_cleanup ();
       check_policy_cache_range ();
       check_policy_index (policy.in ());
       check_failed_policy_set_copy (root_poa.in ());

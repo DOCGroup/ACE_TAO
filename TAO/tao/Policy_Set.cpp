@@ -38,43 +38,16 @@ TAO_Policy_Set::~TAO_Policy_Set ()
 TAO_Policy_Set::TAO_Policy_Set (TAO_Policy_Set const &rhs)
   : scope_ (rhs.scope_)
 {
-  // Copy over the policy list.
-  this->policy_list_.length (rhs.policy_list_.length ());
-
   try
     {
-      for (CORBA::ULong i {}; i < rhs.policy_list_.length (); ++i)
-        {
-          CORBA::Policy_ptr policy = rhs.policy_list_[i];
-
-          if (CORBA::is_nil (policy))
-            {
-              continue;
-            }
-
-          CORBA::Policy_var copy = policy->copy ();
-
-          TAO_Cached_Policy_Type const cached_type = copy->_tao_cached_type ();
-
-          // Add the "cacheable" policies into the cache.
-          if (is_cacheable (cached_type))
-            {
-              this->cached_policies_[cached_type] = copy.ptr ();
-            }
-
-          this->policy_list_[i] = copy._retn ();
-        }
+      this->copy_from (&rhs);
     }
   catch (::CORBA::Exception const &ex)
     {
       if (TAO_debug_level > 4)
-      {
-        ex._tao_print_exception ("TAO_Policy_Set::TAO_Policy_Set");
-      }
-
-      // Recover with an empty set, including the borrowed references in the cache.
-      this->cached_policies_.fill (nullptr);
-      this->policy_list_.length (0);
+        {
+          ex._tao_print_exception ("TAO_Policy_Set::TAO_Policy_Set");
+        }
     }
 }
 
@@ -87,6 +60,9 @@ TAO_Policy_Set::copy_from (TAO_Policy_Set const *source)
     }
 
   TAO_Policy_Set replacement (this->scope_);
+
+  CORBA::PolicyList storage (source->policy_list_.length ());
+  replacement.policy_list_.swap (storage);
 
   for (CORBA::ULong i {}; i < source->policy_list_.length (); ++i)
     {
