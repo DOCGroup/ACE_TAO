@@ -9,6 +9,7 @@
 #include <cstring>
 #include <memory>
 
+
 Criteria_Evaluator::Criteria_Evaluator (CosLifeCycle::Criteria const &criteria)
   : criteria_ (criteria)
 {

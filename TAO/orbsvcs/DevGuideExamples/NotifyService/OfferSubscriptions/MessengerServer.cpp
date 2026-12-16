@@ -58,7 +58,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
      CosNaming::Name name;
      name.length (1);
-      name[0].id = CORBA::string_dup ("MessengerService");
+     name[0].id = CORBA::string_dup ("MessengerService");
 
       root_context->rebind (name, messenger.in ());
 

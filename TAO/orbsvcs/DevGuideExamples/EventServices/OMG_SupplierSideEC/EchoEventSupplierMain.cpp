@@ -75,7 +75,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
         any <<= eventData;
 
         // Now push the event to the consumer
-        consumer->push (any);
+      consumer->push (any);
 
         ACE_Time_Value tv (0, 1000 * EVENT_DELAY_MS);
         orb->run (tv);

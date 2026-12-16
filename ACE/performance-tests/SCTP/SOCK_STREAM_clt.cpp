@@ -254,6 +254,7 @@ ACE_SCTP::HIST runUnmarshalledOctetTest (
                          0);
       }
 
+
     ACE_CDR::ULong msgLenExpressed = ACE_HTONL (msgLen);
     iov[0].iov_base = reinterpret_cast<char *> (&msgLenExpressed);
     iov[0].iov_len = ACE_CDR::LONG_SIZE;

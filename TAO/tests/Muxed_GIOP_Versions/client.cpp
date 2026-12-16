@@ -124,6 +124,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   CORBA::Object_var const probably_not_exist =
                     orb->string_to_object (options.corbaloc);
 
+
                   if (CORBA::is_nil (probably_not_exist.in ()))
                     {
                       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("not found\n")));

@@ -8,7 +8,8 @@
 #include <iostream>
 
 Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
-  : orb_ (CORBA::ORB::_duplicate (orb))
+ : orb_ (CORBA::ORB::_duplicate (orb))
+
 {
   CORBA::Object_var const poa_obj = orb_->resolve_initial_references ("RootPOA");
   PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_obj.in ());

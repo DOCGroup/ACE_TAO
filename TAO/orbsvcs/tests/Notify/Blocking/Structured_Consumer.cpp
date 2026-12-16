@@ -145,7 +145,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       sig->go ();
 
-      ACE_DEBUG ((LM_DEBUG, "\nConsumer waiting for events...\n"));
+    ACE_DEBUG ((LM_DEBUG, "\nConsumer waiting for events...\n"));
 
       client.ORB_run ();
 

@@ -272,6 +272,7 @@ SelfClient::svc ()
               CORBA::Object_var const probably_not_exist =
                 this->orb_->string_to_object (this->corbaloc_.c_str ());
 
+
               if (CORBA::is_nil (probably_not_exist.in ()))
                 {
                   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("not found\n")));
