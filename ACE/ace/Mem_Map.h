@@ -48,7 +48,7 @@ public:
                int share = ACE_MAP_PRIVATE,
                void *addr = nullptr,
                ACE_OFF_T offset = 0,
-               LPSECURITY_ATTRIBUTES sa = 0);
+               LPSECURITY_ATTRIBUTES sa = {});
 
   /// Map a file specified by @a file_name.
   ACE_Mem_Map (ACE_TCHAR const *filename,
@@ -59,7 +59,7 @@ public:
                int share = ACE_MAP_PRIVATE,
                void *addr = nullptr,
                ACE_OFF_T offset = 0,
-               LPSECURITY_ATTRIBUTES sa = 0);
+               LPSECURITY_ATTRIBUTES sa = {});
 
   /// Map a file from an open file descriptor @a handle.  This function
   /// will lookup the length of the file if it is not given.
@@ -69,7 +69,7 @@ public:
            int share = ACE_MAP_PRIVATE,
            void *addr = nullptr,
            ACE_OFF_T offset = 0,
-           LPSECURITY_ATTRIBUTES sa = 0);
+           LPSECURITY_ATTRIBUTES sa = {});
 
   /// Remap the file associated with @c handle_.
   int map (size_t length = static_cast<size_t> (-1),
@@ -77,7 +77,7 @@ public:
            int share = ACE_MAP_PRIVATE,
            void *addr = nullptr,
            ACE_OFF_T offset = 0,
-           LPSECURITY_ATTRIBUTES sa = 0);
+           LPSECURITY_ATTRIBUTES sa = {});
 
   /// Map a file specified by @a filename.
   int map (ACE_TCHAR const *filename,
@@ -88,7 +88,7 @@ public:
            int share = ACE_MAP_PRIVATE,
            void *addr = nullptr,
            ACE_OFF_T offset = 0,
-           LPSECURITY_ATTRIBUTES sa = 0);
+           LPSECURITY_ATTRIBUTES sa = {});
 
   ~ACE_Mem_Map ();
 
@@ -96,7 +96,7 @@ public:
   int open (ACE_TCHAR const *filename,
             int flags = O_RDWR | O_CREAT,
             mode_t perms = ACE_DEFAULT_FILE_PERMS,
-            LPSECURITY_ATTRIBUTES sa = 0);
+            LPSECURITY_ATTRIBUTES sa = {});
 
   /// Close down the @c handle_ if necessary and unmap the mapping.
   int close ();
@@ -188,7 +188,7 @@ private:
               int share = MAP_SHARED,
               void *addr = nullptr,
               ACE_OFF_T offset = 0,
-              LPSECURITY_ATTRIBUTES sa = 0);
+              LPSECURITY_ATTRIBUTES sa = {});
 
 private:
   /// Base address of the memory-mapped file.

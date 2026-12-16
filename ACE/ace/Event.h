@@ -41,7 +41,8 @@ public:
                int type = USYNC_THREAD,
                ACE_TCHAR const *name = nullptr,
                void *arg = nullptr,
-               LPSECURITY_ATTRIBUTES sa = 0);
+               LPSECURITY_ATTRIBUTES sa = {});
+
   /// Implicitly destroy the event variable.
   ~ACE_Event_T () override = default;
 

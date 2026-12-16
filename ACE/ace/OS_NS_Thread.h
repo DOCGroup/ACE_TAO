@@ -906,7 +906,7 @@ private:
 
 #   if defined (ACE_HAS_THREAD_SPECIFIC_STORAGE)
   /// Location of current thread's TSS array.
-  static void **tss_base (void* ts_storage[] = 0, u_int *ts_created = nullptr);
+  static void **tss_base (void* ts_storage[] = nullptr, u_int *ts_created = nullptr);
 #   else  /* ! ACE_HAS_THREAD_SPECIFIC_STORAGE */
   /// Location of current thread's TSS array.
   static void **&tss_base ();
@@ -1231,7 +1231,7 @@ namespace ACE_OS {
                   int type = ACE_DEFAULT_SYNCH_TYPE,
                   char const *name = nullptr,
                   void *arg = nullptr,
-                  LPSECURITY_ATTRIBUTES sa = 0);
+                  LPSECURITY_ATTRIBUTES sa = {});
 
   extern ACE_Export
   int event_init (ACE_event_t *event,
@@ -1241,7 +1241,7 @@ namespace ACE_OS {
                   int initial_state = 0,
                   char const *name = nullptr,
                   void *arg = nullptr,
-                  LPSECURITY_ATTRIBUTES sa = 0);
+                  LPSECURITY_ATTRIBUTES sa = {});
 
 # if defined (ACE_HAS_WCHAR)
   ACE_NAMESPACE_INLINE_FUNCTION
@@ -1251,7 +1251,7 @@ namespace ACE_OS {
                   int type,
                   wchar_t const *name,
                   void *arg = nullptr,
-                  LPSECURITY_ATTRIBUTES sa = 0);
+                  LPSECURITY_ATTRIBUTES sa = {});
 
   ACE_NAMESPACE_INLINE_FUNCTION
   int event_init (ACE_event_t *event,
@@ -1261,7 +1261,7 @@ namespace ACE_OS {
                   int initial_state,
                   wchar_t const *name,
                   void *arg = nullptr,
-                  LPSECURITY_ATTRIBUTES sa = 0);
+                  LPSECURITY_ATTRIBUTES sa = {});
 # endif /* ACE_HAS_WCHAR */
 
   extern ACE_Export
@@ -1300,7 +1300,7 @@ namespace ACE_OS {
                   int lock_scope = ACE_DEFAULT_SYNCH_TYPE,
                   char const *name = nullptr,
                   ACE_mutexattr_t *arg = nullptr,
-                  LPSECURITY_ATTRIBUTES sa = 0,
+                  LPSECURITY_ATTRIBUTES sa = {},
                   int lock_type = 0);
 
 #if defined (ACE_HAS_WCHAR)
@@ -1309,7 +1309,7 @@ namespace ACE_OS {
                   int lock_scope,
                   wchar_t const *name,
                   ACE_mutexattr_t *arg = nullptr,
-                  LPSECURITY_ATTRIBUTES sa = 0,
+                  LPSECURITY_ATTRIBUTES sa = {},
                   int lock_type = 0);
 #endif /* ACE_HAS_WCHAR */
 
@@ -1400,7 +1400,7 @@ namespace ACE_OS {
   int recursive_mutex_init (ACE_recursive_thread_mutex_t *m,
                             ACE_TCHAR const *name = nullptr,
                             ACE_mutexattr_t *arg = nullptr,
-                            LPSECURITY_ATTRIBUTES sa = 0);
+                            LPSECURITY_ATTRIBUTES sa = {});
 
   ACE_NAMESPACE_INLINE_FUNCTION
   int recursive_mutex_lock (ACE_recursive_thread_mutex_t *m);
@@ -1478,7 +1478,7 @@ namespace ACE_OS {
                  char const *name = nullptr,
                  void *arg = nullptr,
                  int max = 0x7fffffff,
-                 LPSECURITY_ATTRIBUTES sa = 0);
+                 LPSECURITY_ATTRIBUTES sa = {});
 
   ACE_NAMESPACE_INLINE_FUNCTION
   int sema_init (ACE_sema_t *s,
@@ -1488,7 +1488,7 @@ namespace ACE_OS {
                  char const *name = nullptr,
                  void *arg = nullptr,
                  int max = 0x7fffffff,
-                 LPSECURITY_ATTRIBUTES sa = 0);
+                 LPSECURITY_ATTRIBUTES sa = {});
 
 # if defined (ACE_HAS_WCHAR)
   ACE_NAMESPACE_INLINE_FUNCTION
@@ -1498,7 +1498,7 @@ namespace ACE_OS {
                  wchar_t const *name,
                  void *arg = nullptr,
                  int max = 0x7fffffff,
-                 LPSECURITY_ATTRIBUTES sa = 0);
+                 LPSECURITY_ATTRIBUTES sa = {});
 
   ACE_NAMESPACE_INLINE_FUNCTION
   int sema_init (ACE_sema_t *s,
@@ -1508,7 +1508,7 @@ namespace ACE_OS {
                  wchar_t const *name,
                  void *arg = nullptr,
                  int max = 0x7fffffff,
-                 LPSECURITY_ATTRIBUTES sa = 0);
+                 LPSECURITY_ATTRIBUTES sa = {});
 # endif /* ACE_HAS_WCHAR */
 
   ACE_NAMESPACE_INLINE_FUNCTION

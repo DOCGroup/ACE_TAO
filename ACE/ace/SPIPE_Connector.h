@@ -54,7 +54,7 @@ public:
                        int reuse_addr = 0,
                        int flags = O_RDWR,
                        int perms = 0,
-                       LPSECURITY_ATTRIBUTES sa = 0,
+                       LPSECURITY_ATTRIBUTES sa = {},
                        int pipe_mode = PIPE_READMODE_MESSAGE | PIPE_WAIT);
 
   /**
@@ -82,7 +82,7 @@ public:
                int reuse_addr = 0,
                int flags = O_RDWR,
                int perms = 0,
-               LPSECURITY_ATTRIBUTES sa = 0,
+               LPSECURITY_ATTRIBUTES sa = {},
                int pipe_mode = PIPE_READMODE_MESSAGE | PIPE_WAIT);
 
   /// Resets any event associations on this handle
