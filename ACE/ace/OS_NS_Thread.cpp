@@ -1806,7 +1806,7 @@ ACE_OS::cond_wait (ACE_cond_t *cv,
 #   if defined (ACE_HAS_THREADS)
 #   if defined (ACE_HAS_WTHREADS_CONDITION_VARIABLE)
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (::SleepConditionVariableCS (cv, external_mutex, INFINITE), result), int);
+  return ACE_ADAPT_RETVAL (::SleepConditionVariableCS (cv, external_mutex, INFINITE), result);
 #else
   if (ACE_OS::thread_mutex_lock (&cv->waiters_lock_) != 0)
     {
@@ -2065,7 +2065,7 @@ ACE_OS::mutex_destroy (ACE_mutex_t *m)
   ACE_NOTSUP_RETURN (-1);
 #  else
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (::pthread_mutex_destroy (m), result), int);
+  return ACE_ADAPT_RETVAL (::pthread_mutex_destroy (m), result);
 #  endif /* ACE_LACKS_PTHREAD_MUTEX_DESTROY */
 # elif defined (ACE_HAS_WTHREADS)
   switch (m->type_)
@@ -2151,7 +2151,7 @@ ACE_OS::mutex_lock (ACE_mutex_t *m)
 # if defined (ACE_HAS_PTHREADS)
   // Note, don't use "::" here since the following call is often a macro.
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_mutex_lock (m), result), int);
+  return ACE_ADAPT_RETVAL (pthread_mutex_lock (m), result);
 # elif defined (ACE_HAS_WTHREADS)
   switch (m->type_)
 {
@@ -2332,7 +2332,7 @@ ACE_OS::mutex_trylock (ACE_mutex_t *m)
 # if defined (ACE_HAS_PTHREADS)
   // Note, don't use "::" here since the following call is often a macro.
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_mutex_trylock (m), result), int);
+  return ACE_ADAPT_RETVAL (pthread_mutex_trylock (m), result);
 # elif defined (ACE_HAS_WTHREADS)
   switch (m->type_)
 {
@@ -2438,7 +2438,7 @@ ACE_OS::mutex_unlock (ACE_mutex_t *m)
 # if defined (ACE_HAS_PTHREADS)
   // Note, don't use "::" here since the following call is often a macro.
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_mutex_unlock (m), result), int);
+  return ACE_ADAPT_RETVAL (pthread_mutex_unlock (m), result);
 # elif defined (ACE_HAS_WTHREADS)
   switch (m->type_)
 {
@@ -3394,11 +3394,7 @@ ACE_OS::sched_params (ACE_Sched_Params const &sched_params,
       ACE_thread_t const thr_id = ACE_OS::thr_self ();
 
       int result;
-      ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (::pthread_setschedparam (thr_id,
-                                                                    sched_params.policy (),
-                                                                    &param),
-                                           result),
-                         int);
+      return ACE_ADAPT_RETVAL (::pthread_setschedparam (thr_id, sched_params.policy (), &param), result);
     }
   else // sched_params.scope () == ACE_SCOPE_LWP, which isn't POSIX
     {
@@ -4771,9 +4767,7 @@ ACE_OS::thr_keycreate_native (ACE_OS_thread_key_t *key,
 # if defined (ACE_HAS_THREADS)
 #   if defined (ACE_HAS_PTHREADS)
     int result;
-    ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (::pthread_key_create (key, dest),
-                                         result),
-                       int);
+    return ACE_ADAPT_RETVAL (::pthread_key_create (key, dest), result);
 #   elif defined (ACE_HAS_WTHREADS)
     ACE_UNUSED_ARG (dest);
     *key = ::TlsAlloc ();
@@ -4948,9 +4942,7 @@ ACE_OS::thr_setspecific_native (ACE_OS_thread_key_t key, void *data)
 #   if defined (ACE_HAS_THREADS)
 #     if defined (ACE_HAS_PTHREADS)
       int result;
-      ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_setspecific (key, data),
-                                           result),
-                         int);
+      return ACE_ADAPT_RETVAL (pthread_setspecific (key, data), result);
 #     elif defined (ACE_HAS_WTHREADS)
       ::TlsSetValue (key, data);
       return 0;

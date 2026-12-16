@@ -222,10 +222,7 @@ ACE_OS::condattr_setclock (ACE_condattr_t &attributes, clockid_t clock_id)
 {
 #if defined (ACE_HAS_CONDATTR_SETCLOCK) && !defined (ACE_LACKS_CONDATTR_SETCLOCK)
   int result = -1;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_condattr_setclock (&attributes, clock_id),
-                                       result),
-                     int);
-  return result;
+  return ACE_ADAPT_RETVAL (pthread_condattr_setclock (&attributes, clock_id), result);
 #else
   ACE_UNUSED_ARG (clock_id);
   ACE_UNUSED_ARG (attributes);
@@ -246,9 +243,7 @@ ACE_OS::cond_broadcast (ACE_cond_t *cv)
 # if defined (ACE_HAS_THREADS)
 #   if defined (ACE_HAS_PTHREADS)
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_cond_broadcast (cv),
-                                       result),
-                     int);
+  return ACE_ADAPT_RETVAL (pthread_cond_broadcast (cv), result);
 #   elif defined (ACE_HAS_WTHREADS) && defined (ACE_HAS_WTHREADS_CONDITION_VARIABLE)
   ::WakeAllConditionVariable  (cv);
   return 0;
@@ -266,7 +261,7 @@ ACE_OS::cond_destroy (ACE_cond_t *cv)
 # if defined (ACE_HAS_THREADS)
 #   if defined (ACE_HAS_PTHREADS)
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_cond_destroy (cv), result), int);
+  return ACE_ADAPT_RETVAL (pthread_cond_destroy (cv), result);
 #   elif defined (ACE_HAS_WTHREADS) && defined (ACE_HAS_WTHREADS_CONDITION_VARIABLE)
   // Windows doesn't have a destroy
   return 0;
@@ -349,8 +344,7 @@ ACE_OS::cond_signal (ACE_cond_t *cv)
 # if defined (ACE_HAS_THREADS)
 #   if defined (ACE_HAS_PTHREADS)
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_cond_signal (cv), result),
-                     int);
+  return ACE_ADAPT_RETVAL (pthread_cond_signal (cv), result);
 #   elif defined (ACE_HAS_WTHREADS) && defined (ACE_HAS_WTHREADS_CONDITION_VARIABLE)
   ::WakeConditionVariable (cv);
   return 0;
@@ -369,12 +363,10 @@ ACE_OS::cond_wait (ACE_cond_t *cv,
 # if defined (ACE_HAS_THREADS)
 #   if defined (ACE_HAS_PTHREADS)
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_cond_wait (cv, external_mutex), result),
-                     int);
+  return ACE_ADAPT_RETVAL (pthread_cond_wait (cv, external_mutex), result);
 #   elif defined (ACE_HAS_WTHREADS) && defined (ACE_HAS_WTHREADS_CONDITION_VARIABLE)
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (::SleepConditionVariableCS (cv, &external_mutex->thr_mutex_, INFINITE), result),
-                     int);
+  return ACE_ADAPT_RETVAL (::SleepConditionVariableCS (cv, &external_mutex->thr_mutex_, INFINITE), result);
 #   endif /* ACE_HAS_PTHREADS */
 # else
   ACE_UNUSED_ARG (cv);
@@ -1019,12 +1011,10 @@ ACE_OS::rw_rdlock (ACE_rwlock_t *rw)
 # if !defined (ACE_LACKS_RWLOCK_T)
 #  if defined (ACE_HAS_PTHREADS_UNIX98_EXT)
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_rwlock_rdlock (rw),
-                                       result),
-                     int);
+  return ACE_ADAPT_RETVAL (pthread_rwlock_rdlock (rw), result);
 #  else /* ACE_HAS_PTHREADS_UNIX98_EXT */
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (::rw_rdlock (rw), result), int);
+  return ACE_ADAPT_RETVAL (::rw_rdlock (rw), result);
 #  endif /* ACE_HAS_PTHREADS_UNIX98_EXT */
 # else /* NT, POSIX, and VxWorks don't support this natively. */
 #   if defined (ACE_HAS_PTHREADS)
@@ -1076,12 +1066,10 @@ ACE_OS::rw_tryrdlock (ACE_rwlock_t *rw)
 # if !defined (ACE_LACKS_RWLOCK_T)
 #  if defined (ACE_HAS_PTHREADS_UNIX98_EXT)
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_rwlock_tryrdlock (rw),
-                                       result),
-                     int);
+  return ACE_ADAPT_RETVAL (pthread_rwlock_tryrdlock (rw), result);
 #  else /* ACE_HAS_PTHREADS_UNIX98_EXT */
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (::rw_tryrdlock (rw), result), int);
+  return ACE_ADAPT_RETVAL (::rw_tryrdlock (rw), result);
 #  endif /* ACE_HAS_PTHREADS_UNIX98_EXT */
 # else /* NT, POSIX, and VxWorks don't support this natively. */
   int result = -1;
@@ -1119,12 +1107,10 @@ ACE_OS::rw_trywrlock (ACE_rwlock_t *rw)
 # if !defined (ACE_LACKS_RWLOCK_T)
 #  if defined (ACE_HAS_PTHREADS_UNIX98_EXT)
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_rwlock_trywrlock (rw),
-                                       result),
-                     int);
+  return ACE_ADAPT_RETVAL (pthread_rwlock_trywrlock (rw), result);
 #  else /* ACE_HAS_PTHREADS_UNIX98_EXT */
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (::rw_trywrlock (rw), result), int);
+  return ACE_ADAPT_RETVAL (::rw_trywrlock (rw), result);
 #  endif /* ACE_HAS_PTHREADS_UNIX98_EXT */
 # else /* NT, POSIX, and VxWorks don't support this natively. */
   int result = -1;
@@ -1167,9 +1153,7 @@ ACE_OS::rw_trywrlock_upgrade (ACE_rwlock_t *rw)
 #if defined (ACE_HAS_THREADS)
 # if defined (ACE_HAS_PTHREADS_UNIX98_EXT) && !defined (ACE_LACKS_RWLOCK_T)
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_rwlock_trywrlock (rw),
-                                       result),
-                     int);
+  return ACE_ADAPT_RETVAL (pthread_rwlock_trywrlock (rw), result);
 # elif !defined (ACE_LACKS_RWLOCK_T)
   // Some native rwlocks
   ACE_UNUSED_ARG (rw);
@@ -1241,12 +1225,10 @@ ACE_OS::rw_unlock (ACE_rwlock_t *rw)
 # if !defined (ACE_LACKS_RWLOCK_T)
 #  if defined (ACE_HAS_PTHREADS_UNIX98_EXT)
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_rwlock_unlock (rw),
-                                       result),
-                     int);
+  return ACE_ADAPT_RETVAL (pthread_rwlock_unlock (rw), result);
 #  else /* ACE_HAS_PTHREADS_UNIX98_EXT */
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (::rw_unlock (rw), result), int);
+  return ACE_ADAPT_RETVAL (::rw_unlock (rw), result);
 #  endif /* ACE_HAS_PTHREADS_UNIX98_EXT */
 # else /* NT, POSIX, and VxWorks don't support this natively. */
   if (ACE_OS::mutex_lock (&rw->lock_) == -1)
@@ -1306,12 +1288,10 @@ ACE_OS::rw_wrlock (ACE_rwlock_t *rw)
 # if !defined (ACE_LACKS_RWLOCK_T)
 #  if defined (ACE_HAS_PTHREADS_UNIX98_EXT)
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_rwlock_wrlock (rw),
-                                       result),
-                     int);
+  return ACE_ADAPT_RETVAL (pthread_rwlock_wrlock (rw), result);
 #  else /* ACE_HAS_PTHREADS_UNIX98_EXT */
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (::rw_wrlock (rw), result), int);
+  return ACE_ADAPT_RETVAL (::rw_wrlock (rw), result);
 #  endif /* ACE_HAS_PTHREADS_UNIX98_EXT */
 # else /* NT, POSIX, and VxWorks don't support this natively. */
 #   if defined (ACE_HAS_PTHREADS)
@@ -1365,12 +1345,10 @@ ACE_OS::rwlock_destroy (ACE_rwlock_t *rw)
 # if !defined (ACE_LACKS_RWLOCK_T)
 #  if defined (ACE_HAS_PTHREADS_UNIX98_EXT)
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_rwlock_destroy (rw),
-                                       result),
-                     int);
+  return ACE_ADAPT_RETVAL (pthread_rwlock_destroy (rw), result);
 #  else /* ACE_HAS_PTHREADS_UNIX98_EXT */
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (::rwlock_destroy (rw), result), int);
+  return ACE_ADAPT_RETVAL (::rwlock_destroy (rw), result);
 #  endif /* ACE_HAS_PTHREADS_UNIX98_EXT */
 # else /* NT, POSIX, and VxWorks don't support this natively. */
   ACE_OS::mutex_destroy (&rw->lock_);
@@ -1415,7 +1393,7 @@ ACE_OS::rwlock_init (ACE_rwlock_t *rw,
   type = type;
   name = name;
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (::rwlock_init (rw, type, arg), result), int);
+  return ACE_ADAPT_RETVAL (::rwlock_init (rw, type, arg), result);
 #  endif /* ACE_HAS_PTHREADS_UNIX98_EXT */
 }
 #endif /* ACE_HAS_THREADS && !defined (ACE_LACKS_RWLOCK_T) */
@@ -2598,9 +2576,7 @@ ACE_OS::thr_cancel (ACE_thread_t thr_id)
 #if defined (ACE_HAS_THREADS)
 # if defined (ACE_HAS_PTHREADS) && !defined (ACE_LACKS_PTHREAD_CANCEL)
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_cancel (thr_id),
-                                        result),
-                      int);
+  return ACE_ADAPT_RETVAL (pthread_cancel (thr_id), result);
 # elif defined (ACE_HAS_VXTHREADS)
   return ::taskDelete (thr_id);
 # else /* Could be ACE_HAS_PTHREADS && ACE_LACKS_PTHREAD_CANCEL */
@@ -2638,19 +2614,13 @@ ACE_OS::thr_continue (ACE_hthread_t target_thread)
 # if defined (ACE_HAS_PTHREADS)
 #  if defined (ACE_HAS_PTHREAD_CONTINUE)
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_continue (target_thread),
-                                       result),
-                     int);
+  return ACE_ADAPT_RETVAL (pthread_continue (target_thread), result);
 #  elif defined (ACE_HAS_PTHREAD_CONTINUE_NP)
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_continue_np (target_thread),
-                                       result),
-                     int);
+  return ACE_ADAPT_RETVAL (pthread_continue_np (target_thread), result);
 #  elif defined (ACE_HAS_PTHREAD_RESUME_NP)
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_resume_np (target_thread),
-                                       result),
-                     int);
+  return ACE_ADAPT_RETVAL (pthread_resume_np (target_thread), result);
 #  else
   ACE_UNUSED_ARG (target_thread);
   ACE_NOTSUP_RETURN (-1);
@@ -2827,8 +2797,7 @@ ACE_OS::thr_join (ACE_hthread_t thr_handle,
   ACE_NOTSUP_RETURN (-1);
 #  else
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_join (thr_handle, status), result),
-                     int);
+  return ACE_ADAPT_RETVAL (pthread_join (thr_handle, status), result);
 #  endif /* ACE_LACKS_PTHREAD_JOIN */
 # elif defined (ACE_HAS_WTHREADS)
   // Waiting on the calling thread will deadlock, so try to avoid that. The
@@ -2891,8 +2860,7 @@ ACE_OS::thr_join (ACE_thread_t waiter_id,
 #  else
   ACE_UNUSED_ARG (thr_id);
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_join (waiter_id, status), result),
-                     int);
+  return ACE_ADAPT_RETVAL (pthread_join (waiter_id, status), result);
 #  endif /* ACE_LACKS_PTHREAD_JOIN */
 # elif defined (ACE_HAS_WTHREADS)
   ACE_UNUSED_ARG (waiter_id);
@@ -2924,9 +2892,7 @@ ACE_OS::thr_kill (ACE_thread_t thr_id, int signum)
   ACE_NOTSUP_RETURN (-1);
 #   else
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_kill (thr_id, signum),
-                                       result),
-                     int);
+  return ACE_ADAPT_RETVAL (pthread_kill (thr_id, signum), result);
 #   endif /* ACE_LACKS_PTHREAD_KILL */
 # elif defined (ACE_HAS_VXTHREADS)
   //FUZZ: disable check_for_lack_ACE_OS
@@ -3190,7 +3156,7 @@ ACE_OS::thr_setconcurrency (int hint)
 #if defined (ACE_HAS_THREADS)
 # if defined (ACE_HAS_PTHREADS) && defined (ACE_HAS_PTHREAD_SETCONCURRENCY)
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_setconcurrency (hint), result), int);
+  return ACE_ADAPT_RETVAL (pthread_setconcurrency (hint), result);
 # else
   ACE_UNUSED_ARG (hint);
   ACE_NOTSUP_RETURN (-1);
@@ -3228,11 +3194,7 @@ ACE_OS::thr_setprio (ACE_hthread_t ht_id, int priority, int policy)
 
   param.sched_priority = priority;
 
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_setschedparam (ht_id,
-                                                              policy,
-                                                              &param),
-                                       result),
-                     int);
+  return ACE_ADAPT_RETVAL (pthread_setschedparam (ht_id, policy, &param), result);
 # elif defined (ACE_HAS_WTHREADS)
   ACE_WIN32CALL_RETURN (ACE_ADAPT_RETVAL (::SetThreadPriority (ht_id, priority),
                                           ace_result_),
@@ -3268,16 +3230,16 @@ ACE_OS::thr_sigsetmask (int how,
   ACE_NOTSUP_RETURN (-1);
 # elif defined (ACE_HAS_SIGTHREADMASK)
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (::sigthreadmask (how, nsm, osm), result), int);
+  return ACE_ADAPT_RETVAL (::sigthreadmask (how, nsm, osm), result);
 # elif defined (ACE_HAS_PTHREADS)
 #   if !defined (ACE_LACKS_PTHREAD_SIGMASK)
   int result;
   //FUZZ: disable check_for_lack_ACE_OS
 #    if defined (ACE_HAS_NONCONST_PTHREAD_SIGMASK)
   sigset_t *ncnsm = const_cast<sigset_t *>(nsm);
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (::pthread_sigmask (how, ncnsm, osm), result), int);
+  return ACE_ADAPT_RETVAL (::pthread_sigmask (how, ncnsm, osm), result);
 #    else
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (::pthread_sigmask (how, nsm, osm), result), int);
+  return ACE_ADAPT_RETVAL (::pthread_sigmask (how, nsm, osm), result);
 #    endif /* ACE_HAS_NONCONST__PTHREAD_SIGMASK */
   //FUZZ: enable check_for_lack_ACE_OS
 #   endif /* !ACE_LACKS_PTHREAD_SIGMASK */
@@ -3340,10 +3302,10 @@ ACE_OS::thr_suspend (ACE_hthread_t target_thread)
 # if defined (ACE_HAS_PTHREADS)
 #  if defined (ACE_HAS_PTHREAD_SUSPEND)
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_suspend (target_thread), result), int);
+  return ACE_ADAPT_RETVAL (pthread_suspend (target_thread), result);
 #  elif defined (ACE_HAS_PTHREAD_SUSPEND_NP)
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_suspend_np (target_thread), result), int);
+  return ACE_ADAPT_RETVAL (pthread_suspend_np (target_thread), result);
 #  else
   ACE_UNUSED_ARG (target_thread);
   ACE_NOTSUP_RETURN (-1);
