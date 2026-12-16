@@ -41,6 +41,11 @@ public:
   ServerRequestInterceptor (PortableInterceptor::SlotId id,
                             PortableInterceptor::Current_ptr pi_current);
 
+  ServerRequestInterceptor (ServerRequestInterceptor const &) = delete;
+  ServerRequestInterceptor (ServerRequestInterceptor &&) = delete;
+  ServerRequestInterceptor &operator= (ServerRequestInterceptor const &) = delete;
+  ServerRequestInterceptor &operator= (ServerRequestInterceptor &&) = delete;
+
   /**
    * @name Methods Required by the Server Request Interceptor
    * Interface

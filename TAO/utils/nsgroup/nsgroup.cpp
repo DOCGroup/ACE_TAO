@@ -79,6 +79,11 @@ public:
 
   NSGROUP (int argc, ACE_TCHAR **argv);
 
+  NSGROUP (NSGROUP const &) = delete;
+  NSGROUP (NSGROUP &&) = delete;
+  NSGROUP &operator= (NSGROUP const &) = delete;
+  NSGROUP &operator= (NSGROUP &&) = delete;
+
   /// start the ORB.
   int start_orb ();
 

@@ -26,6 +26,11 @@ public:
   /// Destructor
   ~UDP_PerformanceClient () override;
 
+  UDP_PerformanceClient (UDP_PerformanceClient const &) = delete;
+  UDP_PerformanceClient &operator= (UDP_PerformanceClient const &) = delete;
+  UDP_PerformanceClient (UDP_PerformanceClient &&) = delete;
+  UDP_PerformanceClient &operator= (UDP_PerformanceClient &&) = delete;
+
 private:
   // Runs in a separate thread.
   int svc () override;

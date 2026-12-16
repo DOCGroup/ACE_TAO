@@ -214,6 +214,9 @@ public:
   /// Cleanup the Hash_Multi_Map_Manager.
   ~ACE_Hash_Multi_Map_Manager ();
 
+  ACE_Hash_Multi_Map_Manager (ACE_Hash_Multi_Map_Manager &&) = delete;
+  ACE_Hash_Multi_Map_Manager &operator= (ACE_Hash_Multi_Map_Manager &&) = delete;
+
   /**
    * Associate @a ext_id with @a int_id.  If @a ext_id and @a int_id is already
    * in the map then the @c ACE_Hash_Multi_Map_Entry is not changed.  Returns 0 if

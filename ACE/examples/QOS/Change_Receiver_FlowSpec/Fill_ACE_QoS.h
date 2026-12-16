@@ -31,6 +31,11 @@ public:
   /// destructor.
   ~Fill_ACE_QoS ();
 
+  Fill_ACE_QoS (Fill_ACE_QoS const &) = delete;
+  Fill_ACE_QoS (Fill_ACE_QoS &&) = delete;
+  Fill_ACE_QoS &operator= (Fill_ACE_QoS const &) = delete;
+  Fill_ACE_QoS &operator= (Fill_ACE_QoS &&) = delete;
+
   /// To be used by receivers. Fills the receiver qos and sets the
   /// sender qos to NO_TRAFFIC.
   int fill_simplex_receiver_qos (ACE_QoS &ace_qos,

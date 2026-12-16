@@ -12,6 +12,11 @@ public:
   /// Constructor
   Service ();
 
+  Service (Service const&) = delete;
+  Service (Service&&) = delete;
+  Service& operator= (Service const&) = delete;
+  Service& operator= (Service&&) = delete;
+
   /// Dump the results.
   /**
    * In case of failure this exposes any incomplete runs.

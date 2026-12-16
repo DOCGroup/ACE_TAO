@@ -43,6 +43,11 @@ public:
   /// Destructor
   virtual ~TAO_CEC_ConsumerControl () = default;
 
+  TAO_CEC_ConsumerControl (TAO_CEC_ConsumerControl const &) = delete;
+  TAO_CEC_ConsumerControl (TAO_CEC_ConsumerControl &&) = delete;
+  TAO_CEC_ConsumerControl &operator= (TAO_CEC_ConsumerControl const &) = delete;
+  TAO_CEC_ConsumerControl &operator= (TAO_CEC_ConsumerControl &&) = delete;
+
   /// Activate any internal threads or timers used to poll the state of
   /// the consumers
   virtual int activate ();

@@ -15,6 +15,11 @@ public:
   Test_DynEnum (CORBA::ORB_var orb, int debug);
   ~Test_DynEnum ();
 
+  Test_DynEnum (Test_DynEnum const&) = delete;
+  Test_DynEnum (Test_DynEnum&&) = delete;
+  Test_DynEnum& operator= (Test_DynEnum const&) = delete;
+  Test_DynEnum& operator= (Test_DynEnum&&) = delete;
+
   char const* test_name () const;
 
   int run_test ();

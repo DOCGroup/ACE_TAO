@@ -21,6 +21,11 @@ class JAWS_Pipeline : public JAWS_Pipeline_Task
 {
 public:
   JAWS_Pipeline ();
+
+  JAWS_Pipeline (JAWS_Pipeline const &) = delete;
+  JAWS_Pipeline (JAWS_Pipeline &&) = delete;
+  JAWS_Pipeline &operator= (JAWS_Pipeline const &) = delete;
+  JAWS_Pipeline &operator= (JAWS_Pipeline &&) = delete;
   // ACE_Task hooks
 
   int open (void * = nullptr) override;

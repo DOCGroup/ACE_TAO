@@ -22,6 +22,11 @@ class Task : public ACE_Task_Base
 public:
   Task (ACE_TCHAR const *endpoint);
 
+  Task (Task const &) = delete;
+  Task (Task &&) = delete;
+  Task &operator= (Task const &) = delete;
+  Task &operator= (Task &&) = delete;
+
   int svc() override;
 
 private:
@@ -57,6 +62,11 @@ class Svc_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_SYNCH>
 {
 public:
   Svc_Handler(ACE_Reactor * reactor = nullptr);
+
+  Svc_Handler (Svc_Handler const &) = delete;
+  Svc_Handler (Svc_Handler &&) = delete;
+  Svc_Handler &operator= (Svc_Handler const &) = delete;
+  Svc_Handler &operator= (Svc_Handler &&) = delete;
 
   int handle_input(ACE_HANDLE) override;
   int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;

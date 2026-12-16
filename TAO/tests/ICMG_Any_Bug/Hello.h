@@ -13,6 +13,11 @@ class Hello
 public:
   Hello (CORBA::ORB_ptr orb, PortableServer::POA_ptr poa);
 
+  Hello (Hello const &) = delete;
+  Hello (Hello &&) = delete;
+  Hello &operator= (Hello const &) = delete;
+  Hello &operator= (Hello &&) = delete;
+
   Test::HelloWorld_ptr get_helloworld () override;
 
   void shutdown () override;

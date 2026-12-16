@@ -24,6 +24,11 @@ public:
   // Constructor.
 
   ~TAO_CosEC_PushConsumerWrapper () override = default;
+
+  TAO_CosEC_PushConsumerWrapper (TAO_CosEC_PushConsumerWrapper const &) = delete;
+  TAO_CosEC_PushConsumerWrapper (TAO_CosEC_PushConsumerWrapper &&) = delete;
+  TAO_CosEC_PushConsumerWrapper &operator= (TAO_CosEC_PushConsumerWrapper const &) = delete;
+  TAO_CosEC_PushConsumerWrapper &operator= (TAO_CosEC_PushConsumerWrapper &&) = delete;
   // Destructor.
 
   void push (RtecEventComm::EventSet const & data) override;

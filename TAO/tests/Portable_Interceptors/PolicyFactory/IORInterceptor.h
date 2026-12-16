@@ -40,6 +40,11 @@ public:
   /// Constructor
   IORInterceptor ();
 
+  IORInterceptor (IORInterceptor const &) = delete;
+  IORInterceptor (IORInterceptor &&) = delete;
+  IORInterceptor &operator= (IORInterceptor const &) = delete;
+  IORInterceptor &operator= (IORInterceptor &&) = delete;
+
   /**
    * @name Methods Required by the IOR Interceptor Interface
    *

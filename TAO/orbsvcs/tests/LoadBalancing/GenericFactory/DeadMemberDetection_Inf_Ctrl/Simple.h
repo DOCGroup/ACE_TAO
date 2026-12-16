@@ -14,6 +14,11 @@ class Simple
 {
 public:
   Simple (int server_id);
+
+  Simple (Simple const &) = delete;
+  Simple &operator= (Simple const &) = delete;
+  Simple (Simple &&) = delete;
+  Simple &operator= (Simple &&) = delete;
   /// Constructor
 
   /// Default _non_existent: always returns false.

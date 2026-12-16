@@ -15,6 +15,11 @@ public:
 
   ~JAWS_FILE ();
 
+  JAWS_FILE (JAWS_FILE const &) = delete;
+  JAWS_FILE (JAWS_FILE &&) = delete;
+  JAWS_FILE &operator= (JAWS_FILE const &) = delete;
+  JAWS_FILE &operator= (JAWS_FILE &&) = delete;
+
   ACE_Mem_Map *mem_map (int length = -1,
                         int prot = PROT_RDWR,
                         int share = ACE_MAP_PRIVATE,

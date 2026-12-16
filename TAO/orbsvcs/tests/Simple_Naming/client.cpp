@@ -28,6 +28,11 @@ public:
   /// Destructor.
   ~My_Test_Object ();
 
+  My_Test_Object (My_Test_Object const &) = delete;
+  My_Test_Object &operator= (My_Test_Object const &) = delete;
+  My_Test_Object (My_Test_Object &&) = delete;
+  My_Test_Object &operator= (My_Test_Object &&) = delete;
+
   // = Interface implementation accessor methods.
 
   /// Sets id.

@@ -12,6 +12,11 @@ public:
          char const *full_name,
          CORBA::Double price);
 
+  Stock (Stock const &) = delete;
+  Stock (Stock &&) = delete;
+  Stock &operator= (Stock const &) = delete;
+  Stock &operator= (Stock &&) = delete;
+
   char *symbol () override;
   char *full_name () override;
   CORBA::Double price () override;

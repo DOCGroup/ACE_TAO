@@ -25,6 +25,11 @@ public:
          char const* loc,
          int server_id);
 
+  Basic (Basic const &) = delete;
+  Basic &operator= (Basic const &) = delete;
+  Basic (Basic &&) = delete;
+  Basic &operator= (Basic &&) = delete;
+
   /// Default _non_existent: always returns false.
   CORBA::Boolean _non_existent () override;
 

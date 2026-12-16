@@ -62,6 +62,11 @@ public:
   /// Destructor.
   ~Handler () override = default;
 
+  Handler (Handler const &) = delete;
+  Handler &operator= (Handler const &) = delete;
+  Handler (Handler &&) = delete;
+  Handler &operator= (Handler &&) = delete;
+
   void foo (CORBA::Long ami_return_val,
             CORBA::Long out_l) override
     {

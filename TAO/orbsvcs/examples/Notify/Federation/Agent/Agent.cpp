@@ -176,6 +176,11 @@ private:
   }
 
 private:
+
+  Agent (Agent const &) = delete;
+  Agent (Agent &&) = delete;
+  Agent &operator= (Agent const &) = delete;
+  Agent &operator= (Agent &&) = delete;
   String_var space_craft_name_;
   String_var agent_name_;
   ULong counter_;

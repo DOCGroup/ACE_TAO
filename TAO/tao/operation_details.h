@@ -171,6 +171,11 @@ public:
   void reply_dispatcher (TAO_Reply_Dispatcher *rd);
 
 private:
+
+  TAO_Operation_Details (TAO_Operation_Details const &) = delete;
+  TAO_Operation_Details &operator= (TAO_Operation_Details const &) = delete;
+  TAO_Operation_Details (TAO_Operation_Details &&) = delete;
+  TAO_Operation_Details &operator= (TAO_Operation_Details &&) = delete;
   /// Name of the operation being invoked.
   char const *opname_;
 

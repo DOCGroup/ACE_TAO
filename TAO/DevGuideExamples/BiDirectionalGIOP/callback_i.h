@@ -10,6 +10,11 @@ public:
 
   ~Callback_i () override = default;
 
+  Callback_i (Callback_i const &) = delete;
+  Callback_i (Callback_i &&) = delete;
+  Callback_i &operator= (Callback_i const &) = delete;
+  Callback_i &operator= (Callback_i &&) = delete;
+
   void shutdown () override;
 
   void callback_method () override;

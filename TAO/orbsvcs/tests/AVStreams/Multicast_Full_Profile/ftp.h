@@ -16,6 +16,11 @@ class FTP_Client_Producer
 {
 public:
   FTP_Client_Producer ();
+
+  FTP_Client_Producer (FTP_Client_Producer const &) = delete;
+  FTP_Client_Producer &operator= (FTP_Client_Producer const &) = delete;
+  FTP_Client_Producer (FTP_Client_Producer &&) = delete;
+  FTP_Client_Producer &operator= (FTP_Client_Producer &&) = delete;
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
   int set_protocol_object (char const *flowname,
@@ -29,6 +34,11 @@ class FTP_Client_Callback
 {
 public:
   FTP_Client_Callback ();
+
+  FTP_Client_Callback (FTP_Client_Callback const &) = delete;
+  FTP_Client_Callback &operator= (FTP_Client_Callback const &) = delete;
+  FTP_Client_Callback (FTP_Client_Callback &&) = delete;
+  FTP_Client_Callback &operator= (FTP_Client_Callback &&) = delete;
   int handle_timeout (void *arg) override;
   int handle_end_stream ();
   void get_timeout (ACE_Time_Value *&tv,

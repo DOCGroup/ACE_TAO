@@ -160,6 +160,9 @@ public:
   /// resources.
   ~ACE_Map_Manager ();
 
+  ACE_Map_Manager (ACE_Map_Manager &&) = delete;
+  ACE_Map_Manager &operator= (ACE_Map_Manager &&) = delete;
+
   /**
    * Associate @a ext_id with @a int_id.  If @a ext_id is already in the
    * map then the ACE_Map_Entry is not changed.

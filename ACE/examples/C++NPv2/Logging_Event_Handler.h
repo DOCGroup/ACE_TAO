@@ -29,6 +29,11 @@ public:
 
   ~Logging_Event_Handler () override {}; // No-op destructor.
 
+  Logging_Event_Handler (Logging_Event_Handler const &) = delete;
+  Logging_Event_Handler (Logging_Event_Handler &&) = delete;
+  Logging_Event_Handler &operator= (Logging_Event_Handler const &) = delete;
+  Logging_Event_Handler &operator= (Logging_Event_Handler &&) = delete;
+
   // Activate the object.
   virtual int open ();
 

@@ -9,6 +9,11 @@ class CSD_PT_TestServant_Export Foo_Statistics
     Foo_Statistics();
     virtual ~Foo_Statistics();
 
+  Foo_Statistics (Foo_Statistics const &) = delete;
+  Foo_Statistics (Foo_Statistics &&) = delete;
+  Foo_Statistics &operator= (Foo_Statistics const &) = delete;
+  Foo_Statistics &operator= (Foo_Statistics &&) = delete;
+
     void init(unsigned num_clients, unsigned num_loops);
 
     void expected(unsigned op_num, unsigned count);

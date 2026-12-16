@@ -240,6 +240,9 @@ public:
    */
   virtual ~ACE_Message_Block ();
 
+  ACE_Message_Block (ACE_Message_Block &&) = delete;
+  ACE_Message_Block &operator= (ACE_Message_Block &&) = delete;
+
   // = Message Type accessors and mutators.
 
   /// Get type of the message.
@@ -703,6 +706,9 @@ public:
 
   /// Delete all the resources held in the message.
   virtual ~ACE_Data_Block ();
+
+  ACE_Data_Block (ACE_Data_Block &&) = delete;
+  ACE_Data_Block &operator= (ACE_Data_Block &&) = delete;
 
   /// Get type of the message.
   ACE_Message_Block::ACE_Message_Type msg_type () const;

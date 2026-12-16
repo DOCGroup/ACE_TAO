@@ -25,6 +25,11 @@ public:
 
   ~Echo_Client_i () = default;
 
+  Echo_Client_i (Echo_Client_i const &) = delete;
+  Echo_Client_i &operator= (Echo_Client_i const &) = delete;
+  Echo_Client_i (Echo_Client_i &&) = delete;
+  Echo_Client_i &operator= (Echo_Client_i &&) = delete;
+
   /// Execute the methods
   int run (char const *, int, ACE_TCHAR **);
 

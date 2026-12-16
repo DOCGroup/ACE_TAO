@@ -41,6 +41,11 @@ namespace ACE_TMCast
     {
     }
 
+    MTQueue (MTQueue const&) = delete;
+    MTQueue (MTQueue&&) = delete;
+    MTQueue& operator= (MTQueue const&) = delete;
+    MTQueue& operator= (MTQueue&&) = delete;
+
   public:
     bool
     empty () const

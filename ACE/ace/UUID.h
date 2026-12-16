@@ -198,6 +198,11 @@ namespace ACE_Utils
 
     ~UUID_Generator();
 
+    UUID_Generator (UUID_Generator const&) = delete;
+    UUID_Generator& operator = (UUID_Generator const&) = delete;
+    UUID_Generator (UUID_Generator&&) = delete;
+    UUID_Generator& operator = (UUID_Generator&&) = delete;
+
     /// Initialize the UUID generator
     /// @deprecated This method may go away in some future release.
     void init ();

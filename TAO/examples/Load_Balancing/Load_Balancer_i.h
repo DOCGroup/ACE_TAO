@@ -35,6 +35,11 @@ public:
   /// Destructor.
   ~Object_Group_Factory_i () override;
 
+  Object_Group_Factory_i (Object_Group_Factory_i const &) = delete;
+  Object_Group_Factory_i (Object_Group_Factory_i &&) = delete;
+  Object_Group_Factory_i &operator= (Object_Group_Factory_i const &) = delete;
+  Object_Group_Factory_i &operator= (Object_Group_Factory_i &&) = delete;
+
   // = Load_Balancer::Object_Group_Factory idl methods.
 
   /**
@@ -140,6 +145,11 @@ public:
   /// Destructor.
   ~Object_Group_i () override;
 
+  Object_Group_i (Object_Group_i const &) = delete;
+  Object_Group_i (Object_Group_i &&) = delete;
+  Object_Group_i &operator= (Object_Group_i const &) = delete;
+  Object_Group_i &operator= (Object_Group_i &&) = delete;
+
   // = Load_Balancer::Object_Group idl methods.
 
   /// Get group's id.
@@ -234,6 +244,11 @@ public:
   /// Destructor.
   ~Random_Object_Group () override;
 
+  Random_Object_Group (Random_Object_Group const &) = delete;
+  Random_Object_Group (Random_Object_Group &&) = delete;
+  Random_Object_Group &operator= (Random_Object_Group const &) = delete;
+  Random_Object_Group &operator= (Random_Object_Group &&) = delete;
+
   /// Returns a member object from this @c Object_Group in accordance with
   /// the "random" load balancing policy.
   CORBA::Object_ptr resolve () override;
@@ -262,6 +277,11 @@ public:
 
   /// Destructor.
   ~RR_Object_Group () override;
+
+  RR_Object_Group (RR_Object_Group const &) = delete;
+  RR_Object_Group (RR_Object_Group &&) = delete;
+  RR_Object_Group &operator= (RR_Object_Group const &) = delete;
+  RR_Object_Group &operator= (RR_Object_Group &&) = delete;
 
   /**
    * We need to override the implementation of @c unbind from

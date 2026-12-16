@@ -14,6 +14,11 @@ private:
   struct Thread_Args {
     Thread_Args (Thread_Per_Connection_Logging_Server *lsp) : this_ (lsp) {}
 
+    Thread_Args (Thread_Args const &) = delete;
+    Thread_Args (Thread_Args &&) = delete;
+    Thread_Args &operator= (Thread_Args const &) = delete;
+    Thread_Args &operator= (Thread_Args &&) = delete;
+
     Thread_Per_Connection_Logging_Server *this_;
     ACE_SOCK_Stream logging_peer_;
   };

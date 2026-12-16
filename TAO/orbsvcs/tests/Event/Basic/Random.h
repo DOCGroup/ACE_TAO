@@ -26,6 +26,11 @@ public:
   /// Constructor
   RND_Consumer (RND_Driver *driver);
 
+  RND_Consumer (RND_Consumer const &) = delete;
+  RND_Consumer &operator= (RND_Consumer const &) = delete;
+  RND_Consumer (RND_Consumer &&) = delete;
+  RND_Consumer &operator= (RND_Consumer &&) = delete;
+
   void push (RtecEventComm::EventSet const &event) override;
   void disconnect_push_consumer () override;
 
@@ -55,6 +60,11 @@ class RND_Timer : public RND_Consumer
 public:
   RND_Timer (RND_Driver *driver);
 
+  RND_Timer (RND_Timer const &) = delete;
+  RND_Timer &operator= (RND_Timer const &) = delete;
+  RND_Timer (RND_Timer &&) = delete;
+  RND_Timer &operator= (RND_Timer &&) = delete;
+
   void push (RtecEventComm::EventSet const &event) override;
 };
 
@@ -74,6 +84,11 @@ class RND_Supplier
 public:
   /// Constructor
   RND_Supplier (int verbose);
+
+  RND_Supplier (RND_Supplier const &) = delete;
+  RND_Supplier &operator= (RND_Supplier const &) = delete;
+  RND_Supplier (RND_Supplier &&) = delete;
+  RND_Supplier &operator= (RND_Supplier &&) = delete;
 
   void connect (RtecEventChannelAdmin::SupplierAdmin_ptr admin,
                 RtecEventChannelAdmin::SupplierQOS const &qos);
@@ -109,6 +124,9 @@ class RND_Driver
 {
 public:
   RND_Driver ();
+
+  RND_Driver (RND_Driver &&) = delete;
+  RND_Driver &operator= (RND_Driver &&) = delete;
 
   /// Run the test
   int run (int argc, ACE_TCHAR *argv[]);

@@ -20,6 +20,11 @@ public:
   // ctor takes a 1 to delay and return string, a 0 to crash
   Inner_i (int d);
 
+  Inner_i (Inner_i const &) = delete;
+  Inner_i (Inner_i &&) = delete;
+  Inner_i &operator= (Inner_i const &) = delete;
+  Inner_i &operator= (Inner_i &&) = delete;
+
   // will either return a string after a brief delay, or crash
   char * answer (const char *question) override;
 

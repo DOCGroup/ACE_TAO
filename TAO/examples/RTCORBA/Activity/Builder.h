@@ -33,6 +33,11 @@ class Builder : public ACE_Service_Object
   Builder ();
   ~Builder () override;
 
+  Builder (Builder const &) = delete;
+  Builder (Builder &&) = delete;
+  Builder &operator= (Builder const &) = delete;
+  Builder &operator= (Builder &&) = delete;
+
   /// = Service_Object virtual method overloads.
   int init (int argc, ACE_TCHAR *argv[]) override;
   int fini () override;

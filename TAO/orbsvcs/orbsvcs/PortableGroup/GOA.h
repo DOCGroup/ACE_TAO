@@ -156,6 +156,11 @@ public:
 
   ~TAO_GOA () override;
 
+  TAO_GOA (TAO_GOA const &) = delete;
+  TAO_GOA (TAO_GOA &&) = delete;
+  TAO_GOA & operator= (TAO_GOA const &) = delete;
+  TAO_GOA & operator= (TAO_GOA &&) = delete;
+
     // Used to force the initialization of the code.
     static int Initializer ();
 

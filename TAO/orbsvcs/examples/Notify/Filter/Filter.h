@@ -31,6 +31,11 @@ class FilterClient
 
   ~FilterClient ();
 
+  FilterClient (FilterClient const &) = delete;
+  FilterClient &operator= (FilterClient const &) = delete;
+  FilterClient (FilterClient &&) = delete;
+  FilterClient &operator= (FilterClient &&) = delete;
+
   /// Init the Client.
   void init (int argc, ACE_TCHAR *argv []);
 
@@ -124,6 +129,11 @@ class Filter_StructuredPushConsumer
   /// Constructor.
   Filter_StructuredPushConsumer (FilterClient* filter, char const *my_name);
 
+  Filter_StructuredPushConsumer (Filter_StructuredPushConsumer const &) = delete;
+  Filter_StructuredPushConsumer &operator= (Filter_StructuredPushConsumer const &) = delete;
+  Filter_StructuredPushConsumer (Filter_StructuredPushConsumer &&) = delete;
+  Filter_StructuredPushConsumer &operator= (Filter_StructuredPushConsumer &&) = delete;
+
   /// Connect the Consumer to the EventChannel.
   /// Creates a new proxy supplier and connects to it.
   void connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin);
@@ -171,6 +181,11 @@ class Filter_StructuredPushSupplier
  public:
   /// Constructor.
   Filter_StructuredPushSupplier (char const* my_name);
+
+  Filter_StructuredPushSupplier (Filter_StructuredPushSupplier const &) = delete;
+  Filter_StructuredPushSupplier &operator= (Filter_StructuredPushSupplier const &) = delete;
+  Filter_StructuredPushSupplier (Filter_StructuredPushSupplier &&) = delete;
+  Filter_StructuredPushSupplier &operator= (Filter_StructuredPushSupplier &&) = delete;
 
   /// Connect the Supplier to the EventChannel.
   /// Creates a new proxy supplier and connects to it.

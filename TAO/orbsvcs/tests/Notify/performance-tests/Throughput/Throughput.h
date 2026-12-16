@@ -33,6 +33,11 @@ public:
   /// ctor
   Worker ();
 
+  Worker (Worker const&) = delete;
+  Worker (Worker&&) = delete;
+  Worker& operator= (Worker const&) = delete;
+  Worker& operator= (Worker&&) = delete;
+
   void orb (CORBA::ORB_ptr orb);
 
   /// The thread entry point.
@@ -53,6 +58,11 @@ class Throughput_StructuredPushConsumer
 public:
   /// Constructor.
   Throughput_StructuredPushConsumer (Notify_Throughput *test_client);
+
+  Throughput_StructuredPushConsumer (Throughput_StructuredPushConsumer const&) = delete;
+  Throughput_StructuredPushConsumer (Throughput_StructuredPushConsumer&&) = delete;
+  Throughput_StructuredPushConsumer& operator= (Throughput_StructuredPushConsumer const&) = delete;
+  Throughput_StructuredPushConsumer& operator= (Throughput_StructuredPushConsumer&&) = delete;
 
   // = StructuredPushSupplier methods
   void push_structured_event (
@@ -92,6 +102,11 @@ public:
   /// Destructor.
   ~Throughput_StructuredPushSupplier () override;
 
+  Throughput_StructuredPushSupplier (Throughput_StructuredPushSupplier const&) = delete;
+  Throughput_StructuredPushSupplier (Throughput_StructuredPushSupplier&&) = delete;
+  Throughput_StructuredPushSupplier& operator= (Throughput_StructuredPushSupplier const&) = delete;
+  Throughput_StructuredPushSupplier& operator= (Throughput_StructuredPushSupplier&&) = delete;
+
   // = The ACE_Task_Base methods....
   int svc () override;
 
@@ -122,6 +137,11 @@ public:
   /// @{
   Notify_Throughput ();
   ~Notify_Throughput () override;
+
+  Notify_Throughput (Notify_Throughput const&) = delete;
+  Notify_Throughput (Notify_Throughput&&) = delete;
+  Notify_Throughput& operator= (Notify_Throughput const&) = delete;
+  Notify_Throughput& operator= (Notify_Throughput&&) = delete;
 
   int parse_args(int argc, ACE_TCHAR *argv[]) override;
 

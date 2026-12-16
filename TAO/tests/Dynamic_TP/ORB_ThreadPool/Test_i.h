@@ -13,6 +13,11 @@ public:
   /// Constructor
   Sleeper_i (CORBA::ORB_ptr orb);
 
+  Sleeper_i (Sleeper_i const &) = delete;
+  Sleeper_i (Sleeper_i &&) = delete;
+  Sleeper_i &operator= (Sleeper_i const &) = delete;
+  Sleeper_i &operator= (Sleeper_i &&) = delete;
+
   // = The skeleton methods
   void delay (CORBA::Short sec) override;
 
@@ -27,6 +32,11 @@ class Middle_i : public virtual POA_Test::Middle
 {
 public:
   Middle_i (CORBA::ORB_ptr orb, Test::Sleeper_ptr sleeper);
+
+  Middle_i (Middle_i const &) = delete;
+  Middle_i (Middle_i &&) = delete;
+  Middle_i &operator= (Middle_i const &) = delete;
+  Middle_i &operator= (Middle_i &&) = delete;
 
   // = The skeleton methods
   void call_delay (CORBA::Short sec) override;

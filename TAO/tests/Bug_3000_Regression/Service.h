@@ -12,6 +12,11 @@ public:
   /// Constructor
   Service (CORBA::ORB_ptr orb);
 
+  Service (Service const &) = delete;
+  Service &operator= (Service const &) = delete;
+  Service (Service &&) = delete;
+  Service &operator= (Service &&) = delete;
+
   /// @name Skeleton methods
   /// @{
   void run_test (Test::Callback_ptr callback) override;

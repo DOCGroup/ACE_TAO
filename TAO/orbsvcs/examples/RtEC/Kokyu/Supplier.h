@@ -32,6 +32,11 @@ public:
   Supplier (RtecEventComm::EventSourceID id,
             RtecEventChannelAdmin::ProxyPushConsumer_ptr const consumer_proxy);
 
+  Supplier (Supplier const &) = delete;
+  Supplier (Supplier &&) = delete;
+  Supplier &operator= (Supplier const &) = delete;
+  Supplier &operator= (Supplier &&) = delete;
+
   // = The RtecEventComm::PushSupplier methods
 
   /// The skeleton methods.
@@ -58,6 +63,11 @@ class Timeout_Consumer : public POA_RtecEventComm::PushConsumer
 public:
   /// Constructor
   Timeout_Consumer (Supplier * supplier_impl);
+
+  Timeout_Consumer (Timeout_Consumer const &) = delete;
+  Timeout_Consumer (Timeout_Consumer &&) = delete;
+  Timeout_Consumer &operator= (Timeout_Consumer const &) = delete;
+  Timeout_Consumer &operator= (Timeout_Consumer &&) = delete;
 
   // = The RtecEventComm::PushConsumer methods
 

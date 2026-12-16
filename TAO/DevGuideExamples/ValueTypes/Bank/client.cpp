@@ -48,6 +48,11 @@ public:
     balance(bal);
   }
 
+  Person_i (Person_i const &) = delete;
+  Person_i (Person_i &&) = delete;
+  Person_i &operator= (Person_i const &) = delete;
+  Person_i &operator= (Person_i &&) = delete;
+
   ::CORBA::ValueBase *_copy_value () override
   {
     ::CORBA::ValueBase *ret_val {};

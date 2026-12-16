@@ -205,6 +205,11 @@ private:
       IOP::ServiceId id);
 
 private:
+
+  TAO_ClientRequestInfo (TAO_ClientRequestInfo const &) = delete;
+  TAO_ClientRequestInfo &operator= (TAO_ClientRequestInfo const &) = delete;
+  TAO_ClientRequestInfo (TAO_ClientRequestInfo &&) = delete;
+  TAO_ClientRequestInfo &operator= (TAO_ClientRequestInfo &&) = delete;
   /// Pointer to the invocation object.
   TAO::Invocation_Base *invocation_;
 

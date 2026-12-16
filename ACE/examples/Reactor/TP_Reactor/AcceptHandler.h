@@ -37,6 +37,11 @@ class AcceptHandler : public ACE_Event_Handler {
          */
         ~AcceptHandler() override;
 
+        AcceptHandler(AcceptHandler const &) = delete;
+        AcceptHandler(AcceptHandler &&) = delete;
+        AcceptHandler &operator= (AcceptHandler const &) = delete;
+        AcceptHandler &operator= (AcceptHandler &&) = delete;
+
         /**
          * Open the listening socket and register the handler with the reactor.
          *

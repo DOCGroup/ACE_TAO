@@ -31,6 +31,11 @@ public:
   /// Construction.
   STDIN_Token ();
 
+  STDIN_Token (STDIN_Token const &) = delete;
+  STDIN_Token (STDIN_Token &&) = delete;
+  STDIN_Token &operator= (STDIN_Token const &) = delete;
+  STDIN_Token &operator= (STDIN_Token &&) = delete;
+
   /// Parse command-line arguments.
   int parse_args (int argc, ACE_TCHAR *argv[]);
 

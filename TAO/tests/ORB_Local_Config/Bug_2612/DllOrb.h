@@ -26,6 +26,11 @@ class DllOrb_Export DllOrb
     /// Destructor.
     ~DllOrb () noexcept override;
 
+  DllOrb (DllOrb const &) = delete;
+  DllOrb (DllOrb &&) = delete;
+  DllOrb &operator= (DllOrb const &) = delete;
+  DllOrb &operator= (DllOrb &&) = delete;
+
     CORBA::ORB_ptr orb () const;
 
     int init (int argc, ACE_TCHAR *argv[]) override;

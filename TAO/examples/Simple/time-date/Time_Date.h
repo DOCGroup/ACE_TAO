@@ -67,6 +67,11 @@ public:
   /// Constructor.
   Time_Date_Servant ();
 
+  Time_Date_Servant (Time_Date_Servant const &) = delete;
+  Time_Date_Servant &operator= (Time_Date_Servant const &) = delete;
+  Time_Date_Servant (Time_Date_Servant &&) = delete;
+  Time_Date_Servant &operator= (Time_Date_Servant &&) = delete;
+
   /// Initialize the @c Time_Date servant.
   int init (int argc, ACE_TCHAR *argv[]) override;
 

@@ -58,6 +58,9 @@ public:
 
 private:
   TAO_EC_Auto_Command (TAO_EC_Auto_Command const &);
+
+  TAO_EC_Auto_Command (TAO_EC_Auto_Command&&) = delete;
+  TAO_EC_Auto_Command& operator= (TAO_EC_Auto_Command&&) = delete;
   TAO_EC_Auto_Command & operator=  (TAO_EC_Auto_Command const &);
 
   T command_;

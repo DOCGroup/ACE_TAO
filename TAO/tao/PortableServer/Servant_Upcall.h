@@ -214,6 +214,8 @@ namespace TAO
 
     private:
       Servant_Upcall (Servant_Upcall const &);
+
+      Servant_Upcall (Servant_Upcall &&) = delete;
       void operator= (Servant_Upcall const &);
     };
   }

@@ -29,6 +29,11 @@ public:
 
   ~Handler () override;
 
+  Handler (Handler const &) = delete;
+  Handler (Handler &&) = delete;
+  Handler &operator= (Handler const &) = delete;
+  Handler &operator= (Handler &&) = delete;
+
   // Event demuxer hooks.
   int handle_input (ACE_HANDLE) override;
   int handle_close (ACE_HANDLE,

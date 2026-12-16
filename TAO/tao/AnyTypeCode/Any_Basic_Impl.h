@@ -37,6 +37,11 @@ namespace TAO
 
     ~Any_Basic_Impl () override;
 
+    Any_Basic_Impl (Any_Basic_Impl const &) = delete;
+    Any_Basic_Impl (Any_Basic_Impl &&) = delete;
+    Any_Basic_Impl &operator= (Any_Basic_Impl const &) = delete;
+    Any_Basic_Impl &operator= (Any_Basic_Impl &&) = delete;
+
     static void insert (CORBA::Any &,
                         CORBA::TypeCode_ptr,
                         void const *);

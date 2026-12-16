@@ -21,6 +21,11 @@ class Control
   /// Destructor
   virtual ~Control ();
 
+  Control (Control const &) = delete;
+  Control &operator= (Control const &) = delete;
+  Control (Control &&) = delete;
+  Control &operator= (Control &&) = delete;
+
   /// Manage the widget
   virtual void manage ();
 

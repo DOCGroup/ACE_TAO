@@ -41,6 +41,11 @@ namespace ACE
 
               virtual ~SessionBase ();
 
+              SessionBase (SessionBase const&) = delete;
+              SessionBase& operator= (SessionBase const&) = delete;
+              SessionBase (SessionBase&&) = delete;
+              SessionBase& operator= (SessionBase&&) = delete;
+
               void set_keep_alive (bool f);
 
               bool keep_alive () const;

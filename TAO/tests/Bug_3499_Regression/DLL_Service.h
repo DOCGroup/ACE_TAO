@@ -10,6 +10,11 @@ public:
 
   virtual ~ACE_DLL_Service ();
 
+  ACE_DLL_Service (ACE_DLL_Service const &) = delete;
+  ACE_DLL_Service (ACE_DLL_Service &&) = delete;
+  ACE_DLL_Service &operator= (ACE_DLL_Service const &) = delete;
+  ACE_DLL_Service &operator= (ACE_DLL_Service &&) = delete;
+
   virtual int init (int , ACE_TCHAR * []);
 
   virtual int fini ();

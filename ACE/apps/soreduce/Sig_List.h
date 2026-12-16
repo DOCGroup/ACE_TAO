@@ -18,6 +18,11 @@ class Sig_List {
 public:
   Sig_List (int cap = 500);
   ~Sig_List ();
+
+  Sig_List (Sig_List const &) = delete;
+  Sig_List (Sig_List &&) = delete;
+  Sig_List &operator= (Sig_List const &) = delete;
+  Sig_List &operator= (Sig_List &&) = delete;
   void add (ACE_CString const &s);
   void add (Sig_List const &other);
   void remove (const Signature &s);

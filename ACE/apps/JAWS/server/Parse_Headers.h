@@ -21,6 +21,10 @@ private:
   Headers_Map_Item ();
   ~Headers_Map_Item ();
 
+  Headers_Map_Item (Headers_Map_Item const &) = delete;
+  Headers_Map_Item (Headers_Map_Item &&) = delete;
+  Headers_Map_Item &operator= (Headers_Map_Item &&) = delete;
+
   // operator const char * () const;
   Headers_Map_Item &operator= (char *);
   Headers_Map_Item &operator= (char const *);
@@ -46,6 +50,11 @@ class Headers_Map
 public:
   Headers_Map ();
   ~Headers_Map ();
+
+  Headers_Map (Headers_Map const &) = delete;
+  Headers_Map (Headers_Map &&) = delete;
+  Headers_Map &operator= (Headers_Map const &) = delete;
+  Headers_Map &operator= (Headers_Map &&) = delete;
 
   Headers_Map_Item &operator[] (char const *const header);
   Headers_Map_Item const &operator[] (char const *const header) const;
@@ -83,6 +92,11 @@ class Headers
 public:
   Headers ();
   ~Headers ();
+
+  Headers (Headers const &) = delete;
+  Headers (Headers &&) = delete;
+  Headers &operator= (Headers const &) = delete;
+  Headers &operator= (Headers &&) = delete;
 
   void recognize (char const *const header);
 

@@ -97,6 +97,9 @@ public:
   /// resources.
   virtual ~ACE_Cache_Map_Manager ();
 
+  ACE_Cache_Map_Manager (ACE_Cache_Map_Manager &&) = delete;
+  ACE_Cache_Map_Manager &operator= (ACE_Cache_Map_Manager &&) = delete;
+
   /// Initialize a cache with size @a length.
   int open (size_t length = ACE_DEFAULT_MAP_SIZE,
             ACE_Allocator *alloc = nullptr);

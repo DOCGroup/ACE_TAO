@@ -284,6 +284,9 @@ public:
 
   ~ACE_Asynch_Read_Stream () override;
 
+  ACE_Asynch_Read_Stream (ACE_Asynch_Read_Stream &&) = delete;
+  ACE_Asynch_Read_Stream &operator= (ACE_Asynch_Read_Stream &&) = delete;
+
   /**
    * Initializes the factory with information which will be used with
    * each asynchronous call.
@@ -425,6 +428,9 @@ public:
   ACE_Asynch_Write_Stream ();
 
   ~ACE_Asynch_Write_Stream () override;
+
+  ACE_Asynch_Write_Stream (ACE_Asynch_Write_Stream &&) = delete;
+  ACE_Asynch_Write_Stream &operator= (ACE_Asynch_Write_Stream &&) = delete;
 
   /**
    * Initializes the factory with information which will be used with
@@ -581,6 +587,9 @@ public:
 
   ~ACE_Asynch_Read_File () override;
 
+  ACE_Asynch_Read_File (ACE_Asynch_Read_File &&) = delete;
+  ACE_Asynch_Read_File &operator= (ACE_Asynch_Read_File &&) = delete;
+
   /**
    * Initializes the factory with information which will be used with
    * each asynchronous operation.
@@ -728,6 +737,9 @@ public:
 
   ~ACE_Asynch_Write_File () override;
 
+  ACE_Asynch_Write_File (ACE_Asynch_Write_File &&) = delete;
+  ACE_Asynch_Write_File &operator= (ACE_Asynch_Write_File &&) = delete;
+
   /**
    * Initializes the factory with information which will be used with
    * each asynchronous call. If ({handle} == ACE_INVALID_HANDLE),
@@ -857,6 +869,9 @@ public:
   ACE_Asynch_Accept ();
 
   ~ACE_Asynch_Accept () override;
+
+  ACE_Asynch_Accept (ACE_Asynch_Accept &&) = delete;
+  ACE_Asynch_Accept &operator= (ACE_Asynch_Accept &&) = delete;
 
   /**
    * Initializes the factory with information which will be used with
@@ -990,6 +1005,9 @@ public:
 
   ~ACE_Asynch_Connect () override;
 
+  ACE_Asynch_Connect (ACE_Asynch_Connect &&) = delete;
+  ACE_Asynch_Connect &operator= (ACE_Asynch_Connect &&) = delete;
+
   /**
    * Initializes the factory with information which will be used with
    * each asynchronous call.
@@ -1092,6 +1110,9 @@ public:
   ACE_Asynch_Transmit_File ();
 
   ~ACE_Asynch_Transmit_File () override;
+
+  ACE_Asynch_Transmit_File (ACE_Asynch_Transmit_File &&) = delete;
+  ACE_Asynch_Transmit_File &operator= (ACE_Asynch_Transmit_File &&) = delete;
 
   /**
    * Initializes the factory with information which will be used with
@@ -1293,6 +1314,9 @@ public:
 
   ~ACE_Asynch_Read_Dgram () override;
 
+  ACE_Asynch_Read_Dgram (ACE_Asynch_Read_Dgram &&) = delete;
+  ACE_Asynch_Read_Dgram &operator= (ACE_Asynch_Read_Dgram &&) = delete;
+
   /**
    * Initializes the factory with information which will be used with
    * each asynchronous call. If ({handle} == ACE_INVALID_HANDLE),
@@ -1424,6 +1448,9 @@ public:
 
   ~ACE_Asynch_Write_Dgram () override;
 
+  ACE_Asynch_Write_Dgram (ACE_Asynch_Write_Dgram &&) = delete;
+  ACE_Asynch_Write_Dgram &operator= (ACE_Asynch_Write_Dgram &&) = delete;
+
   /**
    * Initializes the factory with information which will be used with
    * each asynchronous call. If ({handle} == ACE_INVALID_HANDLE),
@@ -1546,6 +1573,9 @@ public:
 
   /// Virtual destruction.
   virtual ~ACE_Handler ();
+
+  ACE_Handler (ACE_Handler &&) = delete;
+  ACE_Handler &operator= (ACE_Handler &&) = delete;
 
   /// This method will be called when an asynchronous read completes on
   /// a stream.

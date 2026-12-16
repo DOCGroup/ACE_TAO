@@ -18,6 +18,11 @@ public:
   /// Constructor
   Receiver ();
 
+  Receiver (Receiver const &) = delete;
+  Receiver (Receiver &&) = delete;
+  Receiver &operator= (Receiver const &) = delete;
+  Receiver &operator= (Receiver &&) = delete;
+
   // = The skeleton methods
   void receive_data (Test::Message const &message) override;
 

@@ -13,6 +13,11 @@ public RTScheduling::Scheduler,
 
   ~TAO_Scheduler () override;
 
+  TAO_Scheduler (TAO_Scheduler const &) = delete;
+  TAO_Scheduler (TAO_Scheduler &&) = delete;
+  TAO_Scheduler & operator= (TAO_Scheduler const &) = delete;
+  TAO_Scheduler & operator= (TAO_Scheduler &&) = delete;
+
   CORBA::PolicyList * scheduling_policies () override;
 
   void scheduling_policies (CORBA::PolicyList const & scheduling_policies) override;

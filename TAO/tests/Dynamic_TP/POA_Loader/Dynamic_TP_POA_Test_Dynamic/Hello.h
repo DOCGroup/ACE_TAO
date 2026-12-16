@@ -12,6 +12,11 @@ public:
   /// Constructor
   Hello (CORBA::ORB_ptr orb);
 
+  Hello (Hello const &) = delete;
+  Hello (Hello &&) = delete;
+  Hello &operator= (Hello const &) = delete;
+  Hello &operator= (Hello &&) = delete;
+
   // = The skeleton methods
   CORBA::Short sleep_sec () override;
   void sleep_sec (CORBA::Short sleep_sec) override;

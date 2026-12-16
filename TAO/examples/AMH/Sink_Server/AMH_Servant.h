@@ -20,6 +20,11 @@ public:
 
   ~AMH_Servant () override;
 
+  AMH_Servant (AMH_Servant const &) = delete;
+  AMH_Servant (AMH_Servant &&) = delete;
+  AMH_Servant &operator= (AMH_Servant const &) = delete;
+  AMH_Servant &operator= (AMH_Servant &&) = delete;
+
   /// parse arguments from command line for sleep time
   virtual int parse_args (int &argc, ACE_TCHAR **argv);
 

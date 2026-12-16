@@ -29,6 +29,11 @@ public:
   /// Destructor
   ~Airplane_Server_i ();
 
+  Airplane_Server_i (Airplane_Server_i const &) = delete;
+  Airplane_Server_i &operator= (Airplane_Server_i const &) = delete;
+  Airplane_Server_i (Airplane_Server_i &&) = delete;
+  Airplane_Server_i &operator= (Airplane_Server_i &&) = delete;
+
   /// Initialize the Server state - parsing arguments and waiting
   int init (int argc, ACE_TCHAR **argv);
 

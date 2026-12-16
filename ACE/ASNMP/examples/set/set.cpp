@@ -41,6 +41,10 @@ public:
 private:
   set(set const&);
 
+  set (set &&) = delete;
+  set &operator= (set const &) = delete;
+  set &operator= (set &&) = delete;
+
   UdpAddress address_;
   Pdu pdu_;                                // construct a request Pdu
   Oid oid_;

@@ -11,6 +11,11 @@ class Hello
 public:
   /// Constructor
   Hello ();
+
+  Hello (Hello const &) = delete;
+  Hello (Hello &&) = delete;
+  Hello &operator= (Hello const &) = delete;
+  Hello &operator= (Hello &&) = delete;
 };
 
 #include /**/ "ace/post.h"

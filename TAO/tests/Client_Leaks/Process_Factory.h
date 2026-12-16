@@ -12,6 +12,11 @@ public:
   /// Constructor
   Process_Factory (CORBA::ORB_ptr orb);
 
+  Process_Factory (Process_Factory const &) = delete;
+  Process_Factory (Process_Factory &&) = delete;
+  Process_Factory &operator= (Process_Factory const &) = delete;
+  Process_Factory &operator= (Process_Factory &&) = delete;
+
   /// Return 1 if the shutdown message has been received already
   int shutdown_received ();
 

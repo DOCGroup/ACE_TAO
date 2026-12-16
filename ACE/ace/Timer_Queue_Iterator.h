@@ -45,6 +45,11 @@ public:
   /// Destructor
   ~ACE_Timer_Node_T ();
 
+  ACE_Timer_Node_T (ACE_Timer_Node_T const &) = delete;
+  ACE_Timer_Node_T (ACE_Timer_Node_T &&) = delete;
+  ACE_Timer_Node_T &operator= (ACE_Timer_Node_T const &) = delete;
+  ACE_Timer_Node_T &operator= (ACE_Timer_Node_T &&) = delete;
+
   using DISPATCH_INFO = ACE_Timer_Node_Dispatch_Info_T<TYPE>;
 
   /// Singly linked list

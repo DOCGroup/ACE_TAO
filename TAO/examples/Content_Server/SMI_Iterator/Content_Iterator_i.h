@@ -34,6 +34,11 @@ public:
   /// Destructor
   ~Content_Iterator_i () override;
 
+  Content_Iterator_i (Content_Iterator_i const&) = delete;
+  Content_Iterator_i (Content_Iterator_i&&) = delete;
+  Content_Iterator_i& operator= (Content_Iterator_i const&) = delete;
+  Content_Iterator_i& operator= (Content_Iterator_i&&) = delete;
+
   /// This operation returns the next <chunk> of the file starting at
   /// <offset>.  If there are no more bindings, false is returned.
   CORBA::Boolean next_chunk (CORBA::ULongLong offset,

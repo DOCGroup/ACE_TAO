@@ -40,6 +40,11 @@ public:
                           TAO_EC_Queue_Full_Service_Object* so);
   ~TAO_EC_TPC_Dispatching () override;
 
+  TAO_EC_TPC_Dispatching (TAO_EC_TPC_Dispatching const &) = delete;
+  TAO_EC_TPC_Dispatching (TAO_EC_TPC_Dispatching &&) = delete;
+  TAO_EC_TPC_Dispatching &operator= (TAO_EC_TPC_Dispatching const &) = delete;
+  TAO_EC_TPC_Dispatching &operator= (TAO_EC_TPC_Dispatching &&) = delete;
+
   // = The EC_Dispatching methods.
   void activate () override;
   void shutdown () override;

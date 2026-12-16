@@ -76,6 +76,11 @@ private:
   Options ();
   ~Options ();
 
+  Options (Options const &) = delete;
+  Options (Options &&) = delete;
+  Options &operator= (Options const &) = delete;
+  Options &operator= (Options &&) = delete;
+
   ACE_Profile_Timer itimer_;
 
   size_t thr_count_;

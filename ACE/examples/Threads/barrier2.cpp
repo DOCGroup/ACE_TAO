@@ -29,6 +29,11 @@ public:
                int n_threads,
                int inp_serialize = 1);
 
+  Worker_Task (Worker_Task const &) = delete;
+  Worker_Task (Worker_Task &&) = delete;
+  Worker_Task &operator= (Worker_Task const &) = delete;
+  Worker_Task &operator= (Worker_Task &&) = delete;
+
   virtual int producer ();
 
   virtual int input (ACE_Message_Block *mb);

@@ -14,6 +14,11 @@ public:
 
   ~Consumer_Entry ();
 
+  Consumer_Entry (Consumer_Entry const &) = delete;
+  Consumer_Entry &operator= (Consumer_Entry const &) = delete;
+  Consumer_Entry (Consumer_Entry &&) = delete;
+  Consumer_Entry &operator= (Consumer_Entry &&) = delete;
+
   // = Set/get filtering criteria.
   void criteria (const char *criteria);
   const char *criteria ();

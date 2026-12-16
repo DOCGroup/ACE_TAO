@@ -153,6 +153,9 @@ namespace CORBA
 
   private:
     LocalObject (LocalObject const &) = delete;
+
+    LocalObject (LocalObject &&) = delete;
+    LocalObject &operator= (LocalObject &&) = delete;
     LocalObject & operator = (LocalObject const &)  = delete;
   };
 }   // End CORBA namespace

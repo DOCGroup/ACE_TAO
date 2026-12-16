@@ -13,6 +13,11 @@ public:
 
   ~TAO_Offer_Exporter ();
 
+  TAO_Offer_Exporter (TAO_Offer_Exporter const &) = delete;
+  TAO_Offer_Exporter &operator= (TAO_Offer_Exporter const &) = delete;
+  TAO_Offer_Exporter (TAO_Offer_Exporter &&) = delete;
+  TAO_Offer_Exporter &operator= (TAO_Offer_Exporter &&) = delete;
+
   /// Export offers to the Trading Service.
   void export_offers ();
 

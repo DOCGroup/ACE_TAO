@@ -272,6 +272,9 @@ public:
   ACE_TSS_Connection ();
   ~ACE_TSS_Connection ();
 
+  ACE_TSS_Connection (ACE_TSS_Connection &&) = delete;
+  ACE_TSS_Connection &operator= (ACE_TSS_Connection &&) = delete;
+
   /// Retrieve the thread's connection
   ACE_SOCK_Stream *get_connection ();
 

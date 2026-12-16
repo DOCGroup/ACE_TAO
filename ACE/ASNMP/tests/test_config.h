@@ -94,6 +94,11 @@ class ACE_Test_Output
 public:
   ACE_Test_Output ();
   ~ACE_Test_Output ();
+
+  ACE_Test_Output (ACE_Test_Output const &) = delete;
+  ACE_Test_Output (ACE_Test_Output &&) = delete;
+  ACE_Test_Output &operator= (ACE_Test_Output const &) = delete;
+  ACE_Test_Output &operator= (ACE_Test_Output &&) = delete;
   int set_output (ACE_TCHAR const *filename, int append = 0);
   ofstream *output_file ();
   void close ();

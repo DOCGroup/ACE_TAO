@@ -82,6 +82,11 @@ public:
   void print_times () const;
 
 private:
+
+  High_Priority_Task (High_Priority_Task const &) = delete;
+  High_Priority_Task &operator= (High_Priority_Task const &) = delete;
+  High_Priority_Task (High_Priority_Task &&) = delete;
+  High_Priority_Task &operator= (High_Priority_Task &&) = delete;
   int priority_;
   int done_;
   u_long *time_;
@@ -190,6 +195,11 @@ public:
   int svc () override;
 
 private:
+
+  Low_Priority_Task (Low_Priority_Task const &) = delete;
+  Low_Priority_Task &operator= (Low_Priority_Task const &) = delete;
+  Low_Priority_Task (Low_Priority_Task &&) = delete;
+  Low_Priority_Task &operator= (Low_Priority_Task &&) = delete;
   int priority_;
   High_Priority_Task const &high_priority_task_;
 };

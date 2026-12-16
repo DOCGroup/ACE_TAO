@@ -33,6 +33,11 @@ public:
 
   ~XML_Loader () override;
 
+  XML_Loader (XML_Loader const &) = delete;
+  XML_Loader (XML_Loader &&) = delete;
+  XML_Loader &operator= (XML_Loader const &) = delete;
+  XML_Loader &operator= (XML_Loader &&) = delete;
+
   /// Open a file and perform preliminary validation to determine whether
   /// the file is complete and valid.
   bool open (ACE_TString const & file_name);

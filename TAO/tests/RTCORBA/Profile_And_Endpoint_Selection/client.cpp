@@ -121,6 +121,11 @@ public:
                  RTCORBA::Current_ptr current,
                  CORBA::Short priority);
 
+  Worker_Thread (Worker_Thread const &) = delete;
+  Worker_Thread (Worker_Thread &&) = delete;
+  Worker_Thread &operator= (Worker_Thread const &) = delete;
+  Worker_Thread &operator= (Worker_Thread &&) = delete;
+
   int svc () override;
 
   void validate_connection ();
@@ -358,6 +363,11 @@ class Task : public ACE_Task_Base
 public:
   Task (ACE_Thread_Manager &thread_manager,
         CORBA::ORB_ptr orb);
+
+  Task (Task const &) = delete;
+  Task (Task &&) = delete;
+  Task &operator= (Task const &) = delete;
+  Task &operator= (Task &&) = delete;
 
   int svc () override;
 

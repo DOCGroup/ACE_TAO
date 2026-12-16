@@ -16,6 +16,11 @@ class ServerApp : public TestAppBase
     ~ServerApp() override = default;
 
   protected:
+
+    ServerApp (ServerApp const &) = delete;
+    ServerApp (ServerApp &&) = delete;
+    ServerApp & operator= (ServerApp const &) = delete;
+    ServerApp & operator= (ServerApp &&) = delete;
     int run_i(int argc, ACE_TCHAR* argv[]) override;
 
   private:

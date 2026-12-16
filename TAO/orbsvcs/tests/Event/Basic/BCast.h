@@ -22,6 +22,11 @@ class EC_BCast : public EC_Driver
 public:
   EC_BCast ();
 
+  EC_BCast (EC_BCast const &) = delete;
+  EC_BCast &operator= (EC_BCast const &) = delete;
+  EC_BCast (EC_BCast &&) = delete;
+  EC_BCast &operator= (EC_BCast &&) = delete;
+
   // = The EC_Driver methods
   /// add some command line args to enable/disable bcastions
   int parse_args (int& argc, ACE_TCHAR* argv[]) override;

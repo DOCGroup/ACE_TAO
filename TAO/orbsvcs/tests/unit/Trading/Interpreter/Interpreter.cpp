@@ -13,6 +13,11 @@ public:
   Literal_Visitor (Literal_Interpreter<T>* interp);
   ~Literal_Visitor () override;
 
+  Literal_Visitor (Literal_Visitor const &) = delete;
+  Literal_Visitor (Literal_Visitor &&) = delete;
+  Literal_Visitor &operator= (Literal_Visitor const &) = delete;
+  Literal_Visitor &operator= (Literal_Visitor &&) = delete;
+
   int visit_constraint (TAO_Unary_Constraint*) override;
 
   int visit_with (TAO_Unary_Constraint*) override { return 1; }
@@ -80,6 +85,11 @@ class Literal_Interpreter: public TAO_Interpreter
 public:
   Literal_Interpreter ();
   virtual ~Literal_Interpreter ();
+
+  Literal_Interpreter (Literal_Interpreter const &) = delete;
+  Literal_Interpreter (Literal_Interpreter &&) = delete;
+  Literal_Interpreter &operator= (Literal_Interpreter const &) = delete;
+  Literal_Interpreter &operator= (Literal_Interpreter &&) = delete;
 
   bool test (char const* str,
              T expected);

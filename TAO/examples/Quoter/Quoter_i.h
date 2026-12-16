@@ -35,6 +35,11 @@ public:
   /// Destructor
   ~Quoter_i () override;
 
+  Quoter_i (Quoter_i const &) = delete;
+  Quoter_i &operator= (Quoter_i const &) = delete;
+  Quoter_i (Quoter_i &&) = delete;
+  Quoter_i &operator= (Quoter_i &&) = delete;
+
   /// Returns the current quote for the stock <stock_name>
   CORBA::Long get_quote (char const *stock_name) override;
 
@@ -80,6 +85,11 @@ public:
 
   /// Destructor.
   ~Quoter_Factory_i () override;
+
+  Quoter_Factory_i (Quoter_Factory_i const &) = delete;
+  Quoter_Factory_i &operator= (Quoter_Factory_i const &) = delete;
+  Quoter_Factory_i (Quoter_Factory_i &&) = delete;
+  Quoter_Factory_i &operator= (Quoter_Factory_i &&) = delete;
 
   /// Initialize everything in the factory
   int init ();

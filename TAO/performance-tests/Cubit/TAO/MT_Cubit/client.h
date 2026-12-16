@@ -41,6 +41,11 @@ public:
   /// destructor.
   ~Client_i () override;
 
+  Client_i (Client_i const &) = delete;
+  Client_i (Client_i &&) = delete;
+  Client_i &operator= (Client_i const &) = delete;
+  Client_i &operator= (Client_i &&) = delete;
+
   /// Initialize the state of @c Client_i.
   int init (int argc, ACE_TCHAR *argv[]);
 

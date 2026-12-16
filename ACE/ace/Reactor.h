@@ -230,6 +230,9 @@ public:
    */
   ~ACE_Reactor () override;
 
+  ACE_Reactor (ACE_Reactor &&) = delete;
+  ACE_Reactor &operator= (ACE_Reactor &&) = delete;
+
   /**
    * Initialize the ACE_Reactor to manage @a max_number_of_handles.
    * If @a restart is false then the ACE_Reactor's handle_events()

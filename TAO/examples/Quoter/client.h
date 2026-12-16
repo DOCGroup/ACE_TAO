@@ -34,6 +34,11 @@ public:
   Quoter_Client ();
   ~Quoter_Client ();
 
+  Quoter_Client (Quoter_Client const &) = delete;
+  Quoter_Client &operator= (Quoter_Client const &) = delete;
+  Quoter_Client (Quoter_Client &&) = delete;
+  Quoter_Client &operator= (Quoter_Client &&) = delete;
+
   /// Execute client example code.
   int run ();
 
@@ -96,6 +101,11 @@ class Quoter_Task : public ACE_Task<ACE_SYNCH>
 {
 public:
   Quoter_Task (int argc, ACE_TCHAR **argv);
+
+  Quoter_Task (Quoter_Task const &) = delete;
+  Quoter_Task &operator= (Quoter_Task const &) = delete;
+  Quoter_Task (Quoter_Task &&) = delete;
+  Quoter_Task &operator= (Quoter_Task &&) = delete;
 
   int svc () override;
 

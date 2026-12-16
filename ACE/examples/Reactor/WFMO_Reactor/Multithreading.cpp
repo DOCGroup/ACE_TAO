@@ -83,6 +83,11 @@ public:
   /// Destructor.
   ~Task_Handler () override;
 
+  Task_Handler (Task_Handler const &) = delete;
+  Task_Handler (Task_Handler &&) = delete;
+  Task_Handler &operator= (Task_Handler const &) = delete;
+  Task_Handler &operator= (Task_Handler &&) = delete;
+
   /// Called when object is removed from the ACE_Reactor
   int handle_close (ACE_HANDLE handle,
                     ACE_Reactor_Mask close_mask) override;

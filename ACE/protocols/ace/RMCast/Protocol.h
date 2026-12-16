@@ -245,6 +245,9 @@ namespace ACE_RMCast
     {
     }
 
+    Message (Message&&) = delete;
+    Message& operator= (Message&&) = delete;
+
     Message_ptr
     clone ()
     {
@@ -564,6 +567,10 @@ namespace ACE_RMCast
 
       Profile::size (calculate_size ());
     }
+
+    Data& operator= (Data const&) = delete;
+    Data (Data&&) = delete;
+    Data& operator= (Data&&) = delete;
 
     Data_ptr
     clone ()

@@ -35,6 +35,9 @@ public:
 
   virtual ~ACEXML_Parser_Context();
 
+  ACEXML_Parser_Context (ACEXML_Parser_Context&&) = delete;
+  ACEXML_Parser_Context& operator= (ACEXML_Parser_Context&&) = delete;
+
   /// Reset the parser context. This does not free up the memory. Only sets
   /// it to zero. Meant to be called after a context is pushed on to a
   /// stack.

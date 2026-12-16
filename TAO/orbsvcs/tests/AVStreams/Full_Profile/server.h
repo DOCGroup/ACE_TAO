@@ -15,6 +15,11 @@ class FTP_Server_Callback
 {
 public:
   FTP_Server_Callback ();
+
+  FTP_Server_Callback (FTP_Server_Callback const &) = delete;
+  FTP_Server_Callback &operator= (FTP_Server_Callback const &) = delete;
+  FTP_Server_Callback (FTP_Server_Callback &&) = delete;
+  FTP_Server_Callback &operator= (FTP_Server_Callback &&) = delete;
   int handle_stop () override;
   int receive_frame (ACE_Message_Block *frame,
                      TAO_AV_frame_info *,
@@ -27,6 +32,11 @@ class FTP_Server_FlowEndPoint
 {
 public:
   FTP_Server_FlowEndPoint ();
+
+  FTP_Server_FlowEndPoint (FTP_Server_FlowEndPoint const &) = delete;
+  FTP_Server_FlowEndPoint &operator= (FTP_Server_FlowEndPoint const &) = delete;
+  FTP_Server_FlowEndPoint (FTP_Server_FlowEndPoint &&) = delete;
+  FTP_Server_FlowEndPoint &operator= (FTP_Server_FlowEndPoint &&) = delete;
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 };

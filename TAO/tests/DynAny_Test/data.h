@@ -16,6 +16,11 @@ public:
   Data (CORBA::ORB_var orb);
   ~Data ();
 
+  Data (Data const&) = delete;
+  Data (Data&&) = delete;
+  Data& operator= (Data const&) = delete;
+  Data& operator= (Data&&) = delete;
+
   CORBA::Boolean        m_bool1,      m_bool2;
   CORBA::Octet          m_octet1,     m_octet2;
   CORBA::Char           m_char1,      m_char2;

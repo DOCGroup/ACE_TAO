@@ -59,6 +59,9 @@ public:
 
   ~ACE_TkReactor () override;
 
+  ACE_TkReactor (ACE_TkReactor &&) = delete;
+  ACE_TkReactor &operator = (ACE_TkReactor &&) = delete;
+
   // = Timer operations.
   long schedule_timer (ACE_Event_Handler *event_handler,
                        void const *arg,

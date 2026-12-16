@@ -86,6 +86,11 @@ public:
   /// Destroys the underlying ACE_Thread_Exit instance if it exists.
   ~ACE_Thread_Exit_Maybe ();
 
+  ACE_Thread_Exit_Maybe (ACE_Thread_Exit_Maybe const &) = delete;
+  ACE_Thread_Exit_Maybe (ACE_Thread_Exit_Maybe &&) = delete;
+  ACE_Thread_Exit_Maybe &operator= (ACE_Thread_Exit_Maybe const &) = delete;
+  ACE_Thread_Exit_Maybe &operator= (ACE_Thread_Exit_Maybe &&) = delete;
+
   /// Delegates to underlying instance.
   ACE_Thread_Exit * operator -> () const;
 

@@ -25,6 +25,11 @@ public:
   ECT_Consumer_Driver ();
   ~ECT_Consumer_Driver () override;
 
+  ECT_Consumer_Driver (ECT_Consumer_Driver const&) = delete;
+  ECT_Consumer_Driver (ECT_Consumer_Driver&&) = delete;
+  ECT_Consumer_Driver& operator= (ECT_Consumer_Driver const&) = delete;
+  ECT_Consumer_Driver& operator= (ECT_Consumer_Driver&&) = delete;
+
   enum {
     MAX_CONSUMERS = 16
     // Maximum number of consumers.

@@ -28,6 +28,11 @@ public:
                  int n_suppliers,
                  int stall_length = 0);
 
+  Test_Consumer (Test_Consumer const&) = delete;
+  Test_Consumer (Test_Consumer&&) = delete;
+  Test_Consumer& operator= (Test_Consumer const&) = delete;
+  Test_Consumer& operator= (Test_Consumer&&) = delete;
+
   void connect (RtecScheduler::Scheduler_ptr scheduler,
                 char const* name,
                 int type_start,

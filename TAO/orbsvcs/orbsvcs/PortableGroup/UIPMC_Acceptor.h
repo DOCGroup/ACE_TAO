@@ -96,6 +96,11 @@ public:
                               char *&host);
 
 protected:
+
+  TAO_UIPMC_Acceptor (TAO_UIPMC_Acceptor const &) = delete;
+  TAO_UIPMC_Acceptor (TAO_UIPMC_Acceptor &&) = delete;
+  TAO_UIPMC_Acceptor & operator= (TAO_UIPMC_Acceptor const &) = delete;
+  TAO_UIPMC_Acceptor & operator= (TAO_UIPMC_Acceptor &&) = delete;
   /**
    * Implement the common part of the open*() methods.  This method is
    * virtual to allow a derived class implementation to be invoked

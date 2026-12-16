@@ -19,6 +19,11 @@ public:
 
   ~MT_AMH_Server () override;
 
+  MT_AMH_Server (MT_AMH_Server const &) = delete;
+  MT_AMH_Server (MT_AMH_Server &&) = delete;
+  MT_AMH_Server &operator= (MT_AMH_Server const &) = delete;
+  MT_AMH_Server &operator= (MT_AMH_Server &&) = delete;
+
   // print usage text
   void usage (char const *message);
 

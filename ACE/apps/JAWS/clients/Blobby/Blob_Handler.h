@@ -55,6 +55,11 @@ public:
 
   ~ACE_Blob_Handler () override;
 
+  ACE_Blob_Handler (ACE_Blob_Handler const &) = delete;
+  ACE_Blob_Handler (ACE_Blob_Handler &&) = delete;
+  ACE_Blob_Handler &operator= (ACE_Blob_Handler const &) = delete;
+  ACE_Blob_Handler &operator= (ACE_Blob_Handler &&) = delete;
+
 protected:
   virtual int send_request ();
   virtual int receive_reply ();
@@ -84,6 +89,11 @@ public:
                    char const *request_prefix = "GET",
                    char const *request_suffix = "HTTP/1.0\r\n\r\n");
 
+  ACE_Blob_Reader (ACE_Blob_Reader const &) = delete;
+  ACE_Blob_Reader (ACE_Blob_Reader &&) = delete;
+  ACE_Blob_Reader &operator= (ACE_Blob_Reader const &) = delete;
+  ACE_Blob_Reader &operator= (ACE_Blob_Reader &&) = delete;
+
 private:
   int send_request () override;
   int receive_reply () override;
@@ -100,6 +110,11 @@ public:
                    ACE_TCHAR *filename,
                    char const *request_prefix = "PUT",
                    char const *request_suffix = "HTTP/1.0\nContent-length:");
+
+  ACE_Blob_Writer (ACE_Blob_Writer const &) = delete;
+  ACE_Blob_Writer (ACE_Blob_Writer &&) = delete;
+  ACE_Blob_Writer &operator= (ACE_Blob_Writer const &) = delete;
+  ACE_Blob_Writer &operator= (ACE_Blob_Writer &&) = delete;
 
 private:
   int send_request () override;

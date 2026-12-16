@@ -26,6 +26,11 @@ public:
   /// Constructor.
   Distributer_Receiver_Callback ();
 
+  Distributer_Receiver_Callback (Distributer_Receiver_Callback const &) = delete;
+  Distributer_Receiver_Callback &operator= (Distributer_Receiver_Callback const &) = delete;
+  Distributer_Receiver_Callback (Distributer_Receiver_Callback &&) = delete;
+  Distributer_Receiver_Callback &operator= (Distributer_Receiver_Callback &&) = delete;
+
   /// Receive and forward a frame from the sender.
   int receive_frame (ACE_Message_Block *frame,
                      TAO_AV_frame_info *frame_info,

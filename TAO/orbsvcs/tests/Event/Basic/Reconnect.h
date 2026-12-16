@@ -33,6 +33,11 @@ class EC_Reconnect : public EC_Driver
 public:
   EC_Reconnect ();
 
+  EC_Reconnect (EC_Reconnect const &) = delete;
+  EC_Reconnect &operator= (EC_Reconnect const &) = delete;
+  EC_Reconnect (EC_Reconnect &&) = delete;
+  EC_Reconnect &operator= (EC_Reconnect &&) = delete;
+
   // = The EC_Driver methods
   /// add some command line args to enable/disable reconnections
   int parse_args (int& argc, ACE_TCHAR* argv[]) override;

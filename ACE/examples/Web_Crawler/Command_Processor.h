@@ -46,6 +46,11 @@ public:
   /// Constructor.
   URL_Command (URL *);
 
+  URL_Command (URL_Command const &) = delete;
+  URL_Command &operator= (URL_Command const &) = delete;
+  URL_Command (URL_Command &&) = delete;
+  URL_Command &operator= (URL_Command &&) = delete;
+
   /// Execute the URL command.
   int execute () override;
 

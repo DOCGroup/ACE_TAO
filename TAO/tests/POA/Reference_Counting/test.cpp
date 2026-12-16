@@ -14,6 +14,11 @@ public:
     ACE_DEBUG ((LM_DEBUG, "Hello_impl::~Hello_impl()\n"));
   }
 
+  Hello_impl (Hello_impl const &) = delete;
+  Hello_impl (Hello_impl &&) = delete;
+  Hello_impl &operator= (Hello_impl const &) = delete;
+  Hello_impl &operator= (Hello_impl &&) = delete;
+
   void moo (
     ) override
   {

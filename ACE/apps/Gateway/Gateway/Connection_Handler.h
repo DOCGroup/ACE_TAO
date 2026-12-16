@@ -39,6 +39,11 @@ public:
   /// Real constructor.
   Connection_Handler (Connection_Config_Info const &);
 
+  Connection_Handler (Connection_Handler const &) = delete;
+  Connection_Handler (Connection_Handler &&) = delete;
+  Connection_Handler &operator= (Connection_Handler const &) = delete;
+  Connection_Handler &operator= (Connection_Handler &&) = delete;
+
   /// Initialize and activate a single-threaded <Connection_Handler>
   /// (called by <ACE_Connector::handle_output>).
   int open (void * = nullptr) override;

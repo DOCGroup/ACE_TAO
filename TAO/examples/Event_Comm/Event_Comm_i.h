@@ -51,6 +51,11 @@ public:
   /// Destructor.
   ~Consumer_i () override;
 
+  Consumer_i (Consumer_i const &) = delete;
+  Consumer_i &operator= (Consumer_i const &) = delete;
+  Consumer_i (Consumer_i &&) = delete;
+  Consumer_i &operator= (Consumer_i &&) = delete;
+
   /// set the ACE_Reactor to use when quitting.
   void set_reactor (ACE_Reactor *reactor);
 
@@ -87,6 +92,11 @@ public:
 
   /// Initialize a Notifier_i object with the specified size hint.
   Notifier_i (size_t size_hint = Notifier_i::DEFAULT_SIZE);
+
+  Notifier_i (Notifier_i const &) = delete;
+  Notifier_i &operator= (Notifier_i const &) = delete;
+  Notifier_i (Notifier_i &&) = delete;
+  Notifier_i &operator= (Notifier_i &&) = delete;
 
   /// Disconnect all the receivers, giving them the @a reason.
   void disconnect (char const *reason) override;

@@ -29,6 +29,11 @@ public:
   /// Destructor.
   ~Current_Test_Impl () override;
 
+  Current_Test_Impl (Current_Test_Impl const &) = delete;
+  Current_Test_Impl (Current_Test_Impl &&) = delete;
+  Current_Test_Impl &operator= (Current_Test_Impl const &) = delete;
+  Current_Test_Impl &operator= (Current_Test_Impl &&) = delete;
+
   /// Main servant test method.
   void invoked_by_client () override;
 

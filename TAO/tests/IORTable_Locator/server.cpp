@@ -15,6 +15,11 @@ class Task
 public:
   Task (CORBA::ORB_ptr orb);
 
+  Task (Task const &) = delete;
+  Task (Task &&) = delete;
+  Task &operator= (Task const &) = delete;
+  Task &operator= (Task &&) = delete;
+
   char * locate (char const *) override;
 
 private:

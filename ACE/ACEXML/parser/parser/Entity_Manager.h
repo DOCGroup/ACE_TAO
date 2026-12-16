@@ -61,6 +61,11 @@ public:
   /// Destructor.
   ~ACEXML_Entity_Manager ();
 
+  ACEXML_Entity_Manager (ACEXML_Entity_Manager const &) = delete;
+  ACEXML_Entity_Manager (ACEXML_Entity_Manager &&) = delete;
+  ACEXML_Entity_Manager &operator= (ACEXML_Entity_Manager const &) = delete;
+  ACEXML_Entity_Manager &operator= (ACEXML_Entity_Manager &&) = delete;
+
   /// Add a new entity declaration.
   int add_entity (ACEXML_Char const *ref, ACEXML_Char const *value);
 

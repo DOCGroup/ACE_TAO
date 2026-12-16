@@ -1027,6 +1027,9 @@ protected:
 
 private:
   TAO_Transport (TAO_Transport const &) = delete;
+
+  TAO_Transport (TAO_Transport &&) = delete;
+  TAO_Transport &operator= (TAO_Transport &&) = delete;
   TAO_Transport &operator= (TAO_Transport const &) = delete;
 
   /// Assume the lock is held

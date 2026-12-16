@@ -289,6 +289,10 @@ class ASNMP_Export Address_Iter
 public:
   Address_Iter(char const *hostname); // fully qualified domain name, hostname
 
+  Address_Iter &operator= (Address_Iter const &) = delete;
+  Address_Iter (Address_Iter &&) = delete;
+  Address_Iter &operator= (Address_Iter &&) = delete;
+
   /// did hostname resolve via DNS?
   int valid() const;
 

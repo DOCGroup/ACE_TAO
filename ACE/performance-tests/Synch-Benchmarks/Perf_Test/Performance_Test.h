@@ -11,6 +11,11 @@ class ACE_Svc_Export Performance_Test : public Benchmark_Method_Base
 {
 public:
   Performance_Test ();
+
+  Performance_Test (Performance_Test const &) = delete;
+  Performance_Test (Performance_Test &&) = delete;
+  Performance_Test &operator= (Performance_Test const &) = delete;
+  Performance_Test &operator= (Performance_Test &&) = delete;
   int init (int argc, ACE_TCHAR *argv[]) override;
   int pre_run_test (Benchmark_Base *bp) override;
   int run_test () override;

@@ -12,6 +12,11 @@ public:
   /// Constructor
   Crashed_Callback ();
 
+  Crashed_Callback (Crashed_Callback const&) = delete;
+  Crashed_Callback (Crashed_Callback&&) = delete;
+  Crashed_Callback& operator= (Crashed_Callback const&) = delete;
+  Crashed_Callback& operator= (Crashed_Callback&&) = delete;
+
   // = The skeleton methods
   CORBA::Boolean are_you_there () override;
 

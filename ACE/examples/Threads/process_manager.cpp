@@ -30,6 +30,11 @@ public:
 
   /// Called when object is removed from the <ACE_Reactor>.
   ~ExitHandler () override;
+
+  ExitHandler (ExitHandler const &) = delete;
+  ExitHandler (ExitHandler &&) = delete;
+  ExitHandler &operator= (ExitHandler const &) = delete;
+  ExitHandler &operator= (ExitHandler &&) = delete;
   int handle_exit (ACE_Process *proc) override;
   int handle_timeout (ACE_Time_Value const &tv,
                       void const *arg = nullptr) override;

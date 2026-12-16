@@ -66,6 +66,11 @@ namespace CORBA
     Context () = default;
     ~Context () = default;
 
+    Context (Context const &) = delete;
+    Context &operator= (Context const &) = delete;
+    Context (Context &&) = delete;
+    Context &operator= (Context &&) = delete;
+
     // = Pseudo-object methods
     static Context *_duplicate (Context*);
     static Context *_nil ();

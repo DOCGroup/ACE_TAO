@@ -62,6 +62,9 @@ public:
 
   ~TAO_ECG_UDP_Request_Entry ();
 
+  TAO_ECG_UDP_Request_Entry (TAO_ECG_UDP_Request_Entry&&) = delete;
+  TAO_ECG_UDP_Request_Entry& operator= (TAO_ECG_UDP_Request_Entry&&) = delete;
+
   /// Validate a fragment, it should be rejected if it is invalid..
   int validate_fragment (CORBA::Boolean byte_order,
                          CORBA::ULong request_size,

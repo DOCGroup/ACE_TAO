@@ -45,6 +45,11 @@ public:
   }
 
 private:
+
+  TestShutdown (TestShutdown const &) = delete;
+  TestShutdown (TestShutdown &&) = delete;
+  TestShutdown &operator= (TestShutdown const &) = delete;
+  TestShutdown &operator= (TestShutdown &&) = delete;
   CORBA::ORB_var orb_;
 
   ACE_Sig_Handler shutdown_;

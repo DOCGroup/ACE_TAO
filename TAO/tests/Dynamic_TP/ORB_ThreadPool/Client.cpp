@@ -7,6 +7,11 @@ class MT_Requestor : public virtual ACE_Task_Base
 public:
   MT_Requestor (Test::Middle_ptr m, CORBA::Short sec);
 
+  MT_Requestor (MT_Requestor const &) = delete;
+  MT_Requestor (MT_Requestor &&) = delete;
+  MT_Requestor &operator= (MT_Requestor const &) = delete;
+  MT_Requestor &operator= (MT_Requestor &&) = delete;
+
   int svc () override;
 private:
   Test::Middle_var middle_;

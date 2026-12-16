@@ -56,6 +56,11 @@ public:
      exec_duration_ (exec_duration)
   {}
 
+  MyTask (MyTask const &) = delete;
+  MyTask (MyTask &&) = delete;
+  MyTask &operator= (MyTask const &) = delete;
+  MyTask &operator= (MyTask &&) = delete;
+
   int svc () override;
 
  private:

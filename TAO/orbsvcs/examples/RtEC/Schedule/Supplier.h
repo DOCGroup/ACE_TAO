@@ -31,6 +31,11 @@ public:
   /// Constructor
   Supplier ();
 
+  Supplier (Supplier const &) = delete;
+  Supplier (Supplier &&) = delete;
+  Supplier &operator= (Supplier const &) = delete;
+  Supplier &operator= (Supplier &&) = delete;
+
   // = The RtecEventComm::PushSupplier methods
 
   /// The skeleton methods.

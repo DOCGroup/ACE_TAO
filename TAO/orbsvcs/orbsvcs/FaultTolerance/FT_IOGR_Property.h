@@ -54,6 +54,11 @@ public:
   /// Destructor
   ~TAO_FT_IOGR_Property () override;
 
+  TAO_FT_IOGR_Property (TAO_FT_IOGR_Property const&) = delete;
+  TAO_FT_IOGR_Property& operator= (TAO_FT_IOGR_Property const&) = delete;
+  TAO_FT_IOGR_Property (TAO_FT_IOGR_Property&&) = delete;
+  TAO_FT_IOGR_Property& operator= (TAO_FT_IOGR_Property&&) = delete;
+
   /// Set the property for the IOGR
   CORBA::Boolean set_property (
       CORBA::Object_ptr& ior) override;

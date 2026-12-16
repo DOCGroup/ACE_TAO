@@ -70,6 +70,10 @@ public:
   Snmp(unsigned short port = INADDR_ANY);
   ~Snmp() override;
 
+  Snmp (Snmp &&) = delete;
+  Snmp &operator= (Snmp const &) = delete;
+  Snmp &operator= (Snmp &&) = delete;
+
   /// retrieve data from a peer agent for a given list of oid values
   /// default port 161
   int get( Pdu &pdu, UdpTarget &target, Snmp_Result * cb = nullptr);

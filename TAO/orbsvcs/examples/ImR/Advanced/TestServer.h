@@ -14,6 +14,11 @@ public:
 
   ~TestServer();
 
+  TestServer (TestServer const &) = delete;
+  TestServer (TestServer &&) = delete;
+  TestServer &operator= (TestServer const &) = delete;
+  TestServer &operator= (TestServer &&) = delete;
+
   void run();
 
 private:

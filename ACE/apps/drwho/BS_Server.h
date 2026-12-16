@@ -20,6 +20,11 @@ public:
   // = Initialization.
   BS_Server (char const *packet);
 
+  BS_Server (BS_Server const &) = delete;
+  BS_Server &operator= (BS_Server const &) = delete;
+  BS_Server (BS_Server &&) = delete;
+  BS_Server &operator= (BS_Server &&) = delete;
+
   /**
    * This function is used to merge the @c key_name from server
    * @c host_name into the sorted list of userids kept on the client's

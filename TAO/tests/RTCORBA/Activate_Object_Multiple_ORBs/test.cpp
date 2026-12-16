@@ -14,6 +14,11 @@ class TestMonitorable_i: public virtual POA_Arch_Idl::Monitorable
 {
 public:
   TestMonitorable_i () {}
+
+  TestMonitorable_i (TestMonitorable_i const &) = delete;
+  TestMonitorable_i (TestMonitorable_i &&) = delete;
+  TestMonitorable_i &operator= (TestMonitorable_i const &) = delete;
+  TestMonitorable_i &operator= (TestMonitorable_i &&) = delete;
 };
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])

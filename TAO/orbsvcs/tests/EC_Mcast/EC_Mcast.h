@@ -60,6 +60,11 @@ public:
   // allocated using CORBA::string_alloc(), buffers using operator new.
 
   ~ECM_Federation ();
+
+  ECM_Federation (ECM_Federation const&) = delete;
+  ECM_Federation (ECM_Federation&&) = delete;
+  ECM_Federation& operator= (ECM_Federation const&) = delete;
+  ECM_Federation& operator= (ECM_Federation&&) = delete;
   // Dtor
 
   char const* name () const;
@@ -136,6 +141,11 @@ class ECM_Supplier : public POA_RtecEventComm::PushSupplier
 public:
   ECM_Supplier (ECM_Local_Federation* federation);
 
+  ECM_Supplier (ECM_Supplier const&) = delete;
+  ECM_Supplier (ECM_Supplier&&) = delete;
+  ECM_Supplier& operator= (ECM_Supplier const&) = delete;
+  ECM_Supplier& operator= (ECM_Supplier&&) = delete;
+
   void open (char const* name,
              RtecEventChannelAdmin::EventChannel_ptr event_channel);
 
@@ -179,6 +189,11 @@ class ECM_Consumer : public POA_RtecEventComm::PushConsumer
 public:
   ECM_Consumer (ECM_Local_Federation* federation);
 
+  ECM_Consumer (ECM_Consumer const&) = delete;
+  ECM_Consumer (ECM_Consumer&&) = delete;
+  ECM_Consumer& operator= (ECM_Consumer const&) = delete;
+  ECM_Consumer& operator= (ECM_Consumer&&) = delete;
+
   void open (char const* name,
              RtecEventChannelAdmin::EventChannel_ptr event_channel,
              unsigned int *seed);
@@ -212,6 +227,11 @@ public:
                         ECM_Driver *driver);
   // Constructor.
   ~ECM_Local_Federation ();
+
+  ECM_Local_Federation (ECM_Local_Federation const&) = delete;
+  ECM_Local_Federation (ECM_Local_Federation&&) = delete;
+  ECM_Local_Federation& operator= (ECM_Local_Federation const&) = delete;
+  ECM_Local_Federation& operator= (ECM_Local_Federation&&) = delete;
   // Destructor
 
   /// Connects the supplier and consumer.
@@ -338,6 +358,11 @@ class ECM_Driver
 {
 public:
   ECM_Driver ();
+
+  ECM_Driver (ECM_Driver const&) = delete;
+  ECM_Driver (ECM_Driver&&) = delete;
+  ECM_Driver& operator= (ECM_Driver const&) = delete;
+  ECM_Driver& operator= (ECM_Driver&&) = delete;
 
   enum {
     /// Maximum number of events to send on each federation.

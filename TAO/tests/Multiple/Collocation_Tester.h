@@ -28,6 +28,11 @@ public:
 
   ~Collocation_Tester ();
 
+  Collocation_Tester (Collocation_Tester const &) = delete;
+  Collocation_Tester (Collocation_Tester &&) = delete;
+  Collocation_Tester &operator= (Collocation_Tester const &) = delete;
+  Collocation_Tester &operator= (Collocation_Tester &&) = delete;
+
   // -- Command --
   /// Runs the test.
   void run ();

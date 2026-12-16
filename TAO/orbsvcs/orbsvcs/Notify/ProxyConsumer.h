@@ -39,6 +39,11 @@ public:
   /// Destructor
   ~TAO_Notify_ProxyConsumer () override;
 
+  TAO_Notify_ProxyConsumer (TAO_Notify_ProxyConsumer const &) = delete;
+  TAO_Notify_ProxyConsumer (TAO_Notify_ProxyConsumer &&) = delete;
+  TAO_Notify_ProxyConsumer &operator= (TAO_Notify_ProxyConsumer const &) = delete;
+  TAO_Notify_ProxyConsumer &operator= (TAO_Notify_ProxyConsumer &&) = delete;
+
   /// init: overrides Topology_Object method
   virtual void init (TAO_Notify::Topology_Parent * topology_parent);
 

@@ -29,6 +29,10 @@ public:
   /// Destructor.
   ~Grid_Factory_i ();
 
+  Grid_Factory_i (Grid_Factory_i const&) = delete;
+  Grid_Factory_i (Grid_Factory_i&&) = delete;
+  Grid_Factory_i& operator= (Grid_Factory_i&&) = delete;
+
   /// This function creates and returns a <Grid>.
   Grid_ptr make_grid (CORBA::Short,
                       CORBA::Short) override;
@@ -77,6 +81,11 @@ public:
 
   /// Destructor
   ~Grid_i () override;
+
+  Grid_i (Grid_i const&) = delete;
+  Grid_i (Grid_i&&) = delete;
+  Grid_i& operator= (Grid_i const&) = delete;
+  Grid_i& operator= (Grid_i&&) = delete;
 
   /// Returns the width of the grid
   CORBA::Short width () override;

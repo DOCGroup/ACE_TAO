@@ -11,6 +11,11 @@ public:
   bogus ();
   ~bogus () override;
 
+  bogus (bogus const &) = delete;
+  bogus (bogus &&) = delete;
+  bogus &operator= (bogus const &) = delete;
+  bogus &operator= (bogus &&) = delete;
+
   void noop () override;
 };
 

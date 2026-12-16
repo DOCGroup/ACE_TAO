@@ -42,6 +42,10 @@ public:
 private:
   getapp(getapp const&);
 
+  getapp (getapp &&) = delete;
+  getapp &operator= (getapp const &) = delete;
+  getapp &operator= (getapp &&) = delete;
+
   UdpAddress address_;
   Pdu pdu_;                                // construct a request Pdu
   Oid oid_;

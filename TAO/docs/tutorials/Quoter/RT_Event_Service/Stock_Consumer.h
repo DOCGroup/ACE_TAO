@@ -8,6 +8,11 @@ class Stock_Consumer : public POA_RtecEventComm::PushConsumer {
 public:
   Stock_Consumer ();
 
+  Stock_Consumer (Stock_Consumer const &) = delete;
+  Stock_Consumer (Stock_Consumer &&) = delete;
+  Stock_Consumer &operator= (Stock_Consumer const &) = delete;
+  Stock_Consumer &operator= (Stock_Consumer &&) = delete;
+
   /// Connects to the event channel using consumer_admin and subscriptions.
   void connect (RtecEventChannelAdmin::EventChannel_ptr event_channel,
                 RtecEventChannelAdmin::ConsumerQOS const &subscriptions);

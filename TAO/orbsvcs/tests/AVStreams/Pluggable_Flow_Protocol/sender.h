@@ -47,6 +47,11 @@ public:
   /// Constructor
   Sender ();
 
+  Sender (Sender const &) = delete;
+  Sender &operator= (Sender const &) = delete;
+  Sender (Sender &&) = delete;
+  Sender &operator= (Sender &&) = delete;
+
   /// Method to initialize the various data components.
   int init (int argc,
             ACE_TCHAR *argv[]);

@@ -41,6 +41,11 @@ public:
   /// Destructor.
   ~Logger_Client ();
 
+  Logger_Client (Logger_Client const&) = delete;
+  Logger_Client (Logger_Client&&) = delete;
+  Logger_Client& operator= (Logger_Client const&) = delete;
+  Logger_Client& operator= (Logger_Client&&) = delete;
+
   /// Initialize the client communication endpoint with server.
   int init (int argc, ACE_TCHAR **argv);
 

@@ -38,6 +38,11 @@ public:
 
   ~Employee () { shmem_allocator->free (this->name_); }
 
+  Employee (Employee const &) = delete;
+  Employee (Employee &&) = delete;
+  Employee &operator= (Employee const &) = delete;
+  Employee &operator= (Employee &&) = delete;
+
   char const *name () const { return this->name_; }
 
   void name (char const *name)
@@ -92,6 +97,11 @@ public:
       shmem_allocator->memory_pool ();
     pool.sync ();
   }
+
+  GUI_Handler (GUI_Handler const &) = delete;
+  GUI_Handler (GUI_Handler &&) = delete;
+  GUI_Handler &operator= (GUI_Handler const &) = delete;
+  GUI_Handler &operator= (GUI_Handler &&) = delete;
 
   int service()
   {

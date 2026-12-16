@@ -16,6 +16,11 @@ public:
 
   ~simple_i () override = default;
 
+  simple_i (simple_i const&) = delete;
+  simple_i (simple_i&&) = delete;
+  simple_i& operator= (simple_i const&) = delete;
+  simple_i& operator= (simple_i&&) = delete;
+
   void test () override;
 };
 

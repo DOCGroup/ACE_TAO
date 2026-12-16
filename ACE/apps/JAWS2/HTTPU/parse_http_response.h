@@ -15,6 +15,11 @@ public:
   Parse_HTTP_Response (char const *response = nullptr);
   ~Parse_HTTP_Response ();
 
+  Parse_HTTP_Response (Parse_HTTP_Response const &) = delete;
+  Parse_HTTP_Response (Parse_HTTP_Response &&) = delete;
+  Parse_HTTP_Response &operator= (Parse_HTTP_Response const &) = delete;
+  Parse_HTTP_Response &operator= (Parse_HTTP_Response &&) = delete;
+
   void init (char const *response);
 
   int code () const;

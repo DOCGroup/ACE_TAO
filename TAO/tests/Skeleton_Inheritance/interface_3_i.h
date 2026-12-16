@@ -11,6 +11,11 @@ public:
   /// Constructor
   interface_3_i (CORBA::ORB_ptr orb);
 
+  interface_3_i (interface_3_i const &) = delete;
+  interface_3_i (interface_3_i &&) = delete;
+  interface_3_i &operator= (interface_3_i const &) = delete;
+  interface_3_i &operator= (interface_3_i &&) = delete;
+
   char * operation_1 () override;
   char * operation_2 () override;
   char * operation_3 () override;

@@ -17,6 +17,11 @@ public:
   /// Constructor
   Session_Task (Session *session);
 
+  Session_Task (Session_Task const &) = delete;
+  Session_Task &operator= (Session_Task const &) = delete;
+  Session_Task (Session_Task &&) = delete;
+  Session_Task &operator= (Session_Task &&) = delete;
+
   /// Thread entry point
   int svc () override;
 

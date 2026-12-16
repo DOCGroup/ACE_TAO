@@ -12,6 +12,11 @@ public:
   /// Constructor
   Callback ();
 
+  Callback (Callback const &) = delete;
+  Callback &operator= (Callback const &) = delete;
+  Callback (Callback &&) = delete;
+  Callback &operator= (Callback &&) = delete;
+
   void test_oneway () override;
 
   bool received_callback ();

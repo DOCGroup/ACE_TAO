@@ -21,6 +21,11 @@ class FTP_Client_Callback : public TAO_AV_Callback
 public:
   ///Constructor
   FTP_Client_Callback ();
+
+  FTP_Client_Callback (FTP_Client_Callback const &) = delete;
+  FTP_Client_Callback &operator= (FTP_Client_Callback const &) = delete;
+  FTP_Client_Callback (FTP_Client_Callback &&) = delete;
+  FTP_Client_Callback &operator= (FTP_Client_Callback &&) = delete;
 };
 
 /// Client stream endpoint providing the application callback and protocol object.
@@ -28,6 +33,11 @@ class FTP_Client_StreamEndPoint  : public TAO_Client_StreamEndPoint
 {
 public:
   FTP_Client_StreamEndPoint ();
+
+  FTP_Client_StreamEndPoint (FTP_Client_StreamEndPoint const &) = delete;
+  FTP_Client_StreamEndPoint &operator= (FTP_Client_StreamEndPoint const &) = delete;
+  FTP_Client_StreamEndPoint (FTP_Client_StreamEndPoint &&) = delete;
+  FTP_Client_StreamEndPoint &operator= (FTP_Client_StreamEndPoint &&) = delete;
 
   /// Create the application client callback and return its handle to the
   /// AVStreams for further application callbacks

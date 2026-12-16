@@ -8,6 +8,11 @@ class StackExample
 public:
   StackExample (): privateStack_(100) {}
 
+  StackExample (StackExample const &) = delete;
+  StackExample (StackExample &&) = delete;
+  StackExample &operator= (StackExample const &) = delete;
+  StackExample &operator= (StackExample &&) = delete;
+
   // Illustrate all the differnet
   // types of stacks provided by ACE.
   int run ();

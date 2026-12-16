@@ -58,6 +58,11 @@ namespace TAO
 
       ~Transport () override;
 
+      Transport (Transport const&) = delete;
+      Transport (Transport&&) = delete;
+      Transport& operator= (Transport const&) = delete;
+      Transport& operator= (Transport&&) = delete;
+
     protected:
       /** @name Overridden Template Methods
        *

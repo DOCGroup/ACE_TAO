@@ -29,6 +29,11 @@ public:
 
   ~Servant_Locator () override;
 
+  Servant_Locator (Servant_Locator const &) = delete;
+  Servant_Locator (Servant_Locator &&) = delete;
+  Servant_Locator &operator= (Servant_Locator const &) = delete;
+  Servant_Locator &operator= (Servant_Locator &&) = delete;
+
   /// This method is invoked by a POA whenever it receives a request
   /// for MyFoo object that is not currently active.
   PortableServer::Servant preinvoke (const PortableServer::ObjectId &oid,

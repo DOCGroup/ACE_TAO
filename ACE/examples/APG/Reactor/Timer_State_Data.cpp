@@ -56,6 +56,11 @@ public:
   {
   }
 
+  TemperatureQueryHandler (TemperatureQueryHandler const &) = delete;
+  TemperatureQueryHandler (TemperatureQueryHandler &&) = delete;
+  TemperatureQueryHandler &operator= (TemperatureQueryHandler const &) = delete;
+  TemperatureQueryHandler &operator= (TemperatureQueryHandler &&) = delete;
+
   int handle_timeout (ACE_Time_Value const &current_time,
                       void const *arg) override
   {

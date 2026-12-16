@@ -46,6 +46,11 @@ public:
   // ctor
   Client (test_ptr server);
 
+  Client (Client const &) = delete;
+  Client &operator= (Client const &) = delete;
+  Client (Client &&) = delete;
+  Client &operator= (Client &&) = delete;
+
   int svc () override;
 
   /// The server.

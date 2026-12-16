@@ -19,6 +19,11 @@ public:
                    int w, int h,
                    char const* l = nullptr);
 
+  Progress_Window (Progress_Window const &) = delete;
+  Progress_Window &operator= (Progress_Window const &) = delete;
+  Progress_Window (Progress_Window &&) = delete;
+  Progress_Window &operator= (Progress_Window &&) = delete;
+
   /// Keep track of the progress on each peer
   void sent_request (CORBA::Long id);
   void recv_reply (CORBA::Long id);
@@ -61,6 +66,11 @@ class Progress_i : public POA_Progress
 public:
   /// ctor
   Progress_i (Progress_Window* window);
+
+  Progress_i (Progress_i const &) = delete;
+  Progress_i &operator= (Progress_i const &) = delete;
+  Progress_i (Progress_i &&) = delete;
+  Progress_i &operator= (Progress_i &&) = delete;
 
   // = The Progress methods.
   void sent_request (CORBA::Long id) override;

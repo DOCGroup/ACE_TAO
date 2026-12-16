@@ -22,6 +22,11 @@ public:
   /// ctor
   Callback_i (CORBA::ORB_ptr orb);
 
+  Callback_i (Callback_i const &) = delete;
+  Callback_i (Callback_i &&) = delete;
+  Callback_i &operator= (Callback_i const &) = delete;
+  Callback_i &operator= (Callback_i &&) = delete;
+
   /// Safe way to shutdown
   void shutdown () override;
 
@@ -44,6 +49,11 @@ class Simple_Server_i : public POA_Simple_Server
 {
 public:
   Simple_Server_i (CORBA::ORB_ptr orb, int no_iterations);
+
+  Simple_Server_i (Simple_Server_i const &) = delete;
+  Simple_Server_i (Simple_Server_i &&) = delete;
+  Simple_Server_i &operator= (Simple_Server_i const &) = delete;
+  Simple_Server_i &operator= (Simple_Server_i &&) = delete;
 
   // = The Simple_Server methods.
   CORBA::Long test_method (CORBA::Boolean do_callback) override;

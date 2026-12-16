@@ -34,6 +34,11 @@ public:
   /// Destructor
   ~Nestea_i () override;
 
+  Nestea_i (Nestea_i const &) = delete;
+  Nestea_i &operator= (Nestea_i const &) = delete;
+  Nestea_i (Nestea_i &&) = delete;
+  Nestea_i &operator= (Nestea_i &&) = delete;
+
   /// Add <cans> number of cans to the bookshelf.
   void drink (CORBA::Long cans) override;
 

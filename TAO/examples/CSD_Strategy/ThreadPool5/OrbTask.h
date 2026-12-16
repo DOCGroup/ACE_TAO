@@ -15,6 +15,11 @@ public:
   OrbTask(CORBA::ORB_ptr orb, unsigned num_threads = 1);
   ~OrbTask() override = default;
 
+  OrbTask (OrbTask const &) = delete;
+  OrbTask (OrbTask &&) = delete;
+  OrbTask &operator= (OrbTask const &) = delete;
+  OrbTask &operator= (OrbTask &&) = delete;
+
   int open(void* x = 0) override;
   int svc() override;
   int close(u_long) override;

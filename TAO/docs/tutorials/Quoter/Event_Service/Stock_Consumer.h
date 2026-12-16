@@ -8,6 +8,11 @@ class Stock_Consumer : public POA_CosEventComm::PushConsumer {
 public:
   Stock_Consumer ();
 
+  Stock_Consumer (Stock_Consumer const &) = delete;
+  Stock_Consumer (Stock_Consumer &&) = delete;
+  Stock_Consumer &operator= (Stock_Consumer const &) = delete;
+  Stock_Consumer &operator= (Stock_Consumer &&) = delete;
+
   /// Connects to the event channel using consumer_admin.
   void connect (CosEventChannelAdmin::EventChannel_ptr event_channel);
   // Connect to the event channel, using <consumer_admin>

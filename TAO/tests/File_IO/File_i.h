@@ -33,6 +33,11 @@ public:
     /// Destructor
     ~Descriptor () override;
 
+    Descriptor (Descriptor const &) = delete;
+    Descriptor (Descriptor &&) = delete;
+    Descriptor &operator= (Descriptor const &) = delete;
+    Descriptor &operator= (Descriptor &&) = delete;
+
     /// Returns the default POA of this object
     PortableServer::POA_ptr _default_POA () override;
 
@@ -69,6 +74,11 @@ public:
 
     ///Destructor
     ~System () override;
+
+    System (System const &) = delete;
+    System (System &&) = delete;
+    System &operator= (System const &) = delete;
+    System &operator= (System &&) = delete;
 
     ///Returns the default POA of this object
     PortableServer::POA_ptr _default_POA () override;

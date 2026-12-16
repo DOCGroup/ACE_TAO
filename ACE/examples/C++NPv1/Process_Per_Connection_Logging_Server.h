@@ -20,6 +20,11 @@ public:
   Logging_Process (char const *prog_name,
                    ACE_SOCK_Stream const &logging_peer);
 
+  Logging_Process (Logging_Process const &) = delete;
+  Logging_Process (Logging_Process &&) = delete;
+  Logging_Process &operator= (Logging_Process const &) = delete;
+  Logging_Process &operator= (Logging_Process &&) = delete;
+
   int prepare (ACE_Process_Options &options) override;
   void unmanage () override;
 

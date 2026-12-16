@@ -44,6 +44,11 @@ public:
   /// Destructor
   ~TAO_Notify_Proxy () override;
 
+  TAO_Notify_Proxy (TAO_Notify_Proxy const &) = delete;
+  TAO_Notify_Proxy (TAO_Notify_Proxy &&) = delete;
+  TAO_Notify_Proxy &operator= (TAO_Notify_Proxy const &) = delete;
+  TAO_Notify_Proxy &operator= (TAO_Notify_Proxy &&) = delete;
+
   /// Activate
   CORBA::Object_ptr activate (PortableServer::Servant servant) override;
 

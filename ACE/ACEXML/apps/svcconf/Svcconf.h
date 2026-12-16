@@ -20,6 +20,11 @@ public:
 
   ~ACEXML_Svcconf_Parser () override;
 
+  ACEXML_Svcconf_Parser (ACEXML_Svcconf_Parser const &) = delete;
+  ACEXML_Svcconf_Parser (ACEXML_Svcconf_Parser &&) = delete;
+  ACEXML_Svcconf_Parser &operator= (ACEXML_Svcconf_Parser const &) = delete;
+  ACEXML_Svcconf_Parser &operator= (ACEXML_Svcconf_Parser &&) = delete;
+
   int parse_file (ACE_TCHAR const file[]) override;
 
   int parse_string (ACE_TCHAR const str[]) override;

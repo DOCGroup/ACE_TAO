@@ -53,6 +53,11 @@ namespace TAO
 
       ~Completion_Handler () override;
 
+      Completion_Handler (Completion_Handler const&) = delete;
+      Completion_Handler (Completion_Handler&&) = delete;
+      Completion_Handler& operator= (Completion_Handler const&) = delete;
+      Completion_Handler& operator= (Completion_Handler&&) = delete;
+
       /// Called by @c Strategy_Acceptor when the handler is completely
       /// connected. Argument is unused.
       int open (void *) override;

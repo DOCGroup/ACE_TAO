@@ -27,6 +27,10 @@ public:
   /// Destructor
   ~Time_i () override;
 
+  Time_i (Time_i const &) = delete;
+  Time_i (Time_i &&) = delete;
+  Time_i &operator= (Time_i &&) = delete;
+
   /// Return the current time/date on the server
   CORBA::Long current_time () override;
 

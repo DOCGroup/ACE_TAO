@@ -27,6 +27,11 @@ public:
   /// Constructor
   Consumer (bool valuetype);
 
+  Consumer (Consumer const &) = delete;
+  Consumer (Consumer&&) = delete;
+  Consumer& operator= (Consumer const &) = delete;
+  Consumer& operator= (Consumer&&) = delete;
+
   /// Connect to the Event Channel
   void connect (RtecEventChannelAdmin::ConsumerAdmin_ptr consumer_admin);
 

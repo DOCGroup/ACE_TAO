@@ -23,6 +23,11 @@ public:
     : asc_(asc)
   {
   }
+
+  SvcConf (SvcConf const &) = delete;
+  SvcConf &operator= (SvcConf const &) = delete;
+  SvcConf (SvcConf &&) = delete;
+  SvcConf &operator= (SvcConf &&) = delete;
   CORBA::Long process_directive(char const* s) override
   {
     ACE_ASSERT(s != nullptr);

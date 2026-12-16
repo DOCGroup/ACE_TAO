@@ -37,6 +37,9 @@ public:
   /// Implicitly destroy the semaphore.
   ~ACE_Semaphore ();
 
+  ACE_Semaphore (ACE_Semaphore &&) = delete;
+  ACE_Semaphore &operator= (ACE_Semaphore &&) = delete;
+
   /**
    * Explicitly destroy the semaphore.  Note that only one thread
    * should call this method since it doesn't protect against race

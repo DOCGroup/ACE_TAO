@@ -52,6 +52,9 @@ public:
   /// Implicitly destroy the mutex.
   ~ACE_Mutex ();
 
+  ACE_Mutex (ACE_Mutex &&) = delete;
+  ACE_Mutex &operator= (ACE_Mutex &&) = delete;
+
   /// Explicitly destroy the mutex.
   /**
    * @note Only one thread should call this method since it doesn't

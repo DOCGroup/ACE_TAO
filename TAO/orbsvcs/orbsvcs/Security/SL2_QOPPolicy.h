@@ -48,6 +48,11 @@ namespace TAO
       /// Constructor
       QOPPolicy (::Security::QOP qop);
 
+      QOPPolicy (QOPPolicy const &) = delete;
+      QOPPolicy (QOPPolicy &&) = delete;
+      QOPPolicy &operator= (QOPPolicy const &) = delete;
+      QOPPolicy &operator= (QOPPolicy &&) = delete;
+
       /**
        * @name CORBA::Policy Methods
        */

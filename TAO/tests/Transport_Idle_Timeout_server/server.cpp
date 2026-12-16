@@ -15,6 +15,11 @@ public:
   {
   }
 
+  Test_i (Test_i const &) = delete;
+  Test_i (Test_i &&) = delete;
+  Test_i & operator= (Test_i const &) = delete;
+  Test_i & operator= (Test_i &&) = delete;
+
   void ping () override
   {
     ACE_DEBUG ((LM_DEBUG, "(%P|%t) server: ping received\n"));

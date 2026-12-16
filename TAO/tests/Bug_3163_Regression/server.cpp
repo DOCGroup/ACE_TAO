@@ -40,6 +40,11 @@ public:
   {
   }
 
+  ctest_impl (ctest_impl const &) = delete;
+  ctest_impl &operator= (ctest_impl const &) = delete;
+  ctest_impl (ctest_impl &&) = delete;
+  ctest_impl &operator= (ctest_impl &&) = delete;
+
   CORBA::Long ctestfn (CORBA::Long size, ctest::UCSeq_out data) override
   {
     data = new ctest::UCSeq;

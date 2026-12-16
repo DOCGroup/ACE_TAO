@@ -26,6 +26,11 @@ public:
   /// Constructor.
   Policy (CORBA::ULong val);
 
+  Policy (Policy const &) = delete;
+  Policy (Policy &&) = delete;
+  Policy &operator= (Policy const &) = delete;
+  Policy &operator= (Policy &&) = delete;
+
   /// Test method defined in test IDL.
   CORBA::ULong value () override;
 

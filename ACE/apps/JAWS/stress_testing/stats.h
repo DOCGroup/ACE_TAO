@@ -15,6 +15,11 @@ public:
 class Stats {
 public:
   Stats(int);
+
+  Stats (Stats const &) = delete;
+  Stats (Stats &&) = delete;
+  Stats &operator= (Stats const &) = delete;
+  Stats &operator= (Stats &&) = delete;
   void log(int, float, float);
   void i_have_started(int);
   void i_am_done(int);

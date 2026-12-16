@@ -16,6 +16,11 @@ public:
                   CORBA::ORB_ptr orb);
   ~FooServantList();
 
+  FooServantList (FooServantList const &) = delete;
+  FooServantList (FooServantList &&) = delete;
+  FooServantList & operator= (FooServantList const &) = delete;
+  FooServantList & operator= (FooServantList &&) = delete;
+
   void create_and_activate(PortableServer::POA_ptr poa);
 
   void client_done();

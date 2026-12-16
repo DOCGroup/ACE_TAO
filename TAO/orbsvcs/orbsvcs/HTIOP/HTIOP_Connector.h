@@ -62,6 +62,11 @@ namespace TAO
 
       ~Connector () override;
 
+      Connector (Connector const&) = delete;
+      Connector (Connector&&) = delete;
+      Connector& operator= (Connector const&) = delete;
+      Connector& operator= (Connector&&) = delete;
+
       /// @}
 
       /// The TAO_Connector methods, please check the documentation on

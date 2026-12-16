@@ -33,6 +33,11 @@ public:
     : poa_ (PortableServer::POA::_duplicate (poa))
   {}
 
+  B_i (B_i const &) = delete;
+  B_i (B_i &&) = delete;
+  B_i &operator= (B_i const &) = delete;
+  B_i &operator= (B_i &&) = delete;
+
   A_ptr
   makeA () override
   {

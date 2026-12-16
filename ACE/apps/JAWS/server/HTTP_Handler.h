@@ -90,6 +90,11 @@ protected:
   void error_message_complete () override;
 
 public:
+
+  HTTP_Handler (HTTP_Handler const &) = delete;
+  HTTP_Handler (HTTP_Handler &&) = delete;
+  HTTP_Handler &operator= (HTTP_Handler const &) = delete;
+  HTTP_Handler &operator= (HTTP_Handler &&) = delete;
   enum
   {
     MAX_SOCKBUFSIZE = 64 * 1024,

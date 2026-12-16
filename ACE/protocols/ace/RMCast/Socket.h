@@ -29,6 +29,11 @@ namespace ACE_RMCast
             bool loop = true,
             Parameters const& params = Parameters ());
 
+    Socket (Socket const&) = delete;
+    Socket& operator= (Socket const&) = delete;
+    Socket (Socket&&) = delete;
+    Socket& operator= (Socket&&) = delete;
+
   public:
     virtual void
     send (void const* buf, size_t s);

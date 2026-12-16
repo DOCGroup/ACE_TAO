@@ -23,6 +23,11 @@ public:
   Driver ();
   ~Driver ();
 
+  Driver (Driver const &) = delete;
+  Driver (Driver &&) = delete;
+  Driver &operator= (Driver const &) = delete;
+  Driver &operator= (Driver &&) = delete;
+
   /// Initialize the driver object
   int init (int argc, ACE_TCHAR **argv);
 

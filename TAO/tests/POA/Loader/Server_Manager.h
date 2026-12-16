@@ -30,6 +30,11 @@ public:
 
   ~Server_i ();
 
+  Server_i (Server_i const &) = delete;
+  Server_i &operator= (Server_i const &) = delete;
+  Server_i (Server_i &&) = delete;
+  Server_i &operator= (Server_i &&) = delete;
+
   /// Initialisation of the ORB and poa.
   int init (int argc, ACE_TCHAR **argv);
 

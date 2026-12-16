@@ -14,6 +14,11 @@ public:
   //Destructor
   virtual ~MessengerServer ();
 
+  MessengerServer (MessengerServer const &) = delete;
+  MessengerServer (MessengerServer &&) = delete;
+  MessengerServer &operator= (MessengerServer const &) = delete;
+  MessengerServer &operator= (MessengerServer &&) = delete;
+
   // parse arguments
   int parse_args (int argc, ACE_TCHAR* argv[]);
 
@@ -49,6 +54,11 @@ public:
       : orb_(CORBA::ORB::_duplicate(orb))
       {
       }
+
+    ConsoleMonitor (ConsoleMonitor const &) = delete;
+    ConsoleMonitor (ConsoleMonitor &&) = delete;
+    ConsoleMonitor &operator= (ConsoleMonitor const &) = delete;
+    ConsoleMonitor &operator= (ConsoleMonitor &&) = delete;
 
     int svc() override
       {

@@ -220,6 +220,9 @@ public:
   /// Cleanup the ACE_Hash_Map_Manager_Ex.
   ~ACE_Hash_Map_Manager_Ex ();
 
+  ACE_Hash_Map_Manager_Ex (ACE_Hash_Map_Manager_Ex &&) = delete;
+  ACE_Hash_Map_Manager_Ex &operator= (ACE_Hash_Map_Manager_Ex &&) = delete;
+
   /**
    * Associate @a item with @a int_id.  If @a item is already in the
    * map then the map is not changed.

@@ -10,6 +10,11 @@ class Foo_i
     Foo_i(unsigned num_clients);
     virtual ~Foo_i();
 
+    Foo_i (Foo_i const &) = delete;
+    Foo_i (Foo_i &&) = delete;
+    Foo_i &operator= (Foo_i const &) = delete;
+    Foo_i &operator= (Foo_i &&) = delete;
+
     virtual void op1();
 
     virtual void op2(CORBA::Long value);

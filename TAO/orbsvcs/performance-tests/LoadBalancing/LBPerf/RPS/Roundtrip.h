@@ -17,6 +17,11 @@ public:
   /// Constructor
   Roundtrip (CORBA::ORB_ptr orb);
 
+  Roundtrip (Roundtrip const &) = delete;
+  Roundtrip (Roundtrip &&) = delete;
+  Roundtrip &operator= (Roundtrip const &) = delete;
+  Roundtrip &operator= (Roundtrip &&) = delete;
+
   // = The skeleton methods
   Test::Timestamp test_method (Test::Timestamp send_time,
                                Test::number cl_number) override;

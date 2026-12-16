@@ -23,6 +23,11 @@ public:
   // Constructor.
 
   ~TAO_CosEC_PushSupplierWrapper () override = default;
+
+  TAO_CosEC_PushSupplierWrapper (TAO_CosEC_PushSupplierWrapper const &) = delete;
+  TAO_CosEC_PushSupplierWrapper (TAO_CosEC_PushSupplierWrapper &&) = delete;
+  TAO_CosEC_PushSupplierWrapper &operator= (TAO_CosEC_PushSupplierWrapper const &) = delete;
+  TAO_CosEC_PushSupplierWrapper &operator= (TAO_CosEC_PushSupplierWrapper &&) = delete;
   // Destructor.
 
   void disconnect_push_supplier () override;

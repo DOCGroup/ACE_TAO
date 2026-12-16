@@ -88,6 +88,9 @@ private:
 
   // Force proper construction of independent instances.
   Low_Priority_Null_Task (Low_Priority_Null_Task const &);
+
+  Low_Priority_Null_Task (Low_Priority_Null_Task&&) = delete;
+  Low_Priority_Null_Task& operator= (Low_Priority_Null_Task&&) = delete;
   Low_Priority_Null_Task &operator= (Low_Priority_Null_Task const &);
 };
 
@@ -172,6 +175,9 @@ private:
   // Force proper construction of independent instances.
   Suspend_Resume_Test ();
   Suspend_Resume_Test (Suspend_Resume_Test const &);
+
+  Suspend_Resume_Test (Suspend_Resume_Test&&) = delete;
+  Suspend_Resume_Test& operator= (Suspend_Resume_Test&&) = delete;
   Suspend_Resume_Test &operator= (Suspend_Resume_Test const &);
 };
 
@@ -276,6 +282,9 @@ private:
 
   // Force proper construction of independent instances.
   High_Priority_Simple_Task (High_Priority_Simple_Task const &);
+
+  High_Priority_Simple_Task (High_Priority_Simple_Task&&) = delete;
+  High_Priority_Simple_Task& operator= (High_Priority_Simple_Task&&) = delete;
   High_Priority_Simple_Task &operator= (High_Priority_Simple_Task const &);
 };
 
@@ -379,6 +388,9 @@ private:
   // Force proper construction of independent instances.
   Ping_Suspend_Resume_Test ();
   Ping_Suspend_Resume_Test (Ping_Suspend_Resume_Test const &);
+
+  Ping_Suspend_Resume_Test (Ping_Suspend_Resume_Test&&) = delete;
+  Ping_Suspend_Resume_Test& operator= (Ping_Suspend_Resume_Test&&) = delete;
   Ping_Suspend_Resume_Test &operator= (Ping_Suspend_Resume_Test const &);
 };
 
@@ -508,6 +520,9 @@ private:
   // Force proper construction of independent instances.
   Yield_Test ();
   Yield_Test (Yield_Test const &);
+
+  Yield_Test (Yield_Test&&) = delete;
+  Yield_Test& operator= (Yield_Test&&) = delete;
   Yield_Test &operator= (Yield_Test const &);
 };
 
@@ -651,6 +666,9 @@ private:
   // Force proper construction of independent instances.
   Mutex_Acquire_Release_Test ();
   Mutex_Acquire_Release_Test (Mutex_Acquire_Release_Test const &);
+
+  Mutex_Acquire_Release_Test (Mutex_Acquire_Release_Test&&) = delete;
+  Mutex_Acquire_Release_Test& operator= (Mutex_Acquire_Release_Test&&) = delete;
   Mutex_Acquire_Release_Test &operator= (Mutex_Acquire_Release_Test const &);
 };
 
@@ -748,6 +766,9 @@ private:
   // Force proper construction of independent instances.
   High_Priority_Synchronized_Task ();
   High_Priority_Synchronized_Task (High_Priority_Synchronized_Task const &);
+
+  High_Priority_Synchronized_Task (High_Priority_Synchronized_Task&&) = delete;
+  High_Priority_Synchronized_Task& operator= (High_Priority_Synchronized_Task&&) = delete;
   High_Priority_Synchronized_Task &
     operator= (High_Priority_Synchronized_Task const &);
 };
@@ -911,6 +932,9 @@ private:
   // Force proper construction of independent instances.
   Synchronized_Suspend_Resume_Test ();
   Synchronized_Suspend_Resume_Test (Synchronized_Suspend_Resume_Test const &);
+
+  Synchronized_Suspend_Resume_Test (Synchronized_Suspend_Resume_Test&&) = delete;
+  Synchronized_Suspend_Resume_Test& operator= (Synchronized_Suspend_Resume_Test&&) = delete;
   Synchronized_Suspend_Resume_Test &
     operator= (Synchronized_Suspend_Resume_Test const &);
 };

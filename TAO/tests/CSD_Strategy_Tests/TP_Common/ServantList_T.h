@@ -17,6 +17,11 @@ public:
   ServantList();
   ~ServantList();
 
+  ServantList (ServantList const &) = delete;
+  ServantList (ServantList &&) = delete;
+  ServantList & operator= (ServantList const &) = delete;
+  ServantList & operator= (ServantList &&) = delete;
+
   /// Activate servant and output ior to a file.
   void create_and_activate(unsigned                num_servants,
                            CORBA::ORB_ptr          orb,

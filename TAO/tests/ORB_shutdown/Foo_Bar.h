@@ -15,6 +15,11 @@ public:
   /// Dtor
   ~Foo_Bar () override;
 
+  Foo_Bar (Foo_Bar const &) = delete;
+  Foo_Bar (Foo_Bar &&) = delete;
+  Foo_Bar &operator= (Foo_Bar const &) = delete;
+  Foo_Bar &operator= (Foo_Bar &&) = delete;
+
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

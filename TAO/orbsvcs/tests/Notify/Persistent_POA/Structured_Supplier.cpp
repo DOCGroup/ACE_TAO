@@ -58,6 +58,11 @@ public:
   }
 
 private:
+
+  sig_i (sig_i const&) = delete;
+  sig_i (sig_i&&) = delete;
+  sig_i& operator= (sig_i const&) = delete;
+  sig_i& operator= (sig_i&&) = delete;
   CORBA::ORB_ptr orb_;
   bool started_;
 };

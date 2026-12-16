@@ -95,6 +95,11 @@ public:
   /// @}
 
 protected:
+
+  TAO_UIPMC_Connection_Handler (TAO_UIPMC_Connection_Handler const &) = delete;
+  TAO_UIPMC_Connection_Handler (TAO_UIPMC_Connection_Handler &&) = delete;
+  TAO_UIPMC_Connection_Handler & operator= (TAO_UIPMC_Connection_Handler const &) = delete;
+  TAO_UIPMC_Connection_Handler & operator= (TAO_UIPMC_Connection_Handler &&) = delete;
   /// @name UIPMC additions
   /// @{
 

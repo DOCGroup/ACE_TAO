@@ -226,6 +226,11 @@ public:
     print_stats (elapsed_time);
   }
 
+  stats (stats const&) = delete;
+  stats& operator= (stats const&) = delete;
+  stats (stats&&) = delete;
+  stats& operator= (stats&&) = delete;
+
 private:
   // Profile timer
   ACE_Profile_Timer timer_;

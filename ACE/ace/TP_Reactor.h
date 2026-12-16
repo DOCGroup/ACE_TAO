@@ -185,6 +185,9 @@ public:
                   bool mask_signals = true,
                   int s_queue = ACE_Select_Reactor_Token::FIFO);
 
+  ACE_TP_Reactor (ACE_TP_Reactor &&) = delete;
+  ACE_TP_Reactor &operator= (ACE_TP_Reactor &&) = delete;
+
   /**
    * This event loop driver that blocks for @a max_wait_time before
    * returning.  It will return earlier if timer events, I/O events,

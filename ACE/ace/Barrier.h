@@ -95,6 +95,9 @@ public:
 
   ~ACE_Barrier () = default;
 
+  ACE_Barrier (ACE_Barrier &&) = delete;
+  ACE_Barrier &operator= (ACE_Barrier &&) = delete;
+
   /// Block the caller until all @c count threads have called @c wait and
   /// then allow all the caller threads to continue in parallel.
   ///

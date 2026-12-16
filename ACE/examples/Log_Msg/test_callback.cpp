@@ -34,6 +34,11 @@ public:
   void verbose (int be_verbose);
 
 private:
+
+  Logger (Logger const &) = delete;
+  Logger (Logger &&) = delete;
+  Logger &operator= (Logger const &) = delete;
+  Logger &operator= (Logger &&) = delete;
   /// Flag for testing verbose logging.
   int verbose_logging_;
 

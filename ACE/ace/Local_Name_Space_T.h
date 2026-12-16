@@ -119,6 +119,11 @@ public:
   /// file
   ~ACE_Local_Name_Space () override;
 
+  ACE_Local_Name_Space (ACE_Local_Name_Space const &) = delete;
+  ACE_Local_Name_Space &operator= (ACE_Local_Name_Space const &) = delete;
+  ACE_Local_Name_Space (ACE_Local_Name_Space &&) = delete;
+  ACE_Local_Name_Space &operator= (ACE_Local_Name_Space &&) = delete;
+
   /// Bind a new name to a naming context (Wide character strings).
   int bind (ACE_NS_WString const &name,
                     ACE_NS_WString const &value,

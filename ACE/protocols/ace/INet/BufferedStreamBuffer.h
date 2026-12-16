@@ -58,6 +58,9 @@ namespace ACE
 
               ~BasicBufferedStreamBuffer () override;
 
+              BasicBufferedStreamBuffer (BasicBufferedStreamBuffer&&) = delete;
+              BasicBufferedStreamBuffer& operator= (BasicBufferedStreamBuffer&&) = delete;
+
               int_type overflow (int_type c) override;
               int_type underflow () override;
               int sync () override;

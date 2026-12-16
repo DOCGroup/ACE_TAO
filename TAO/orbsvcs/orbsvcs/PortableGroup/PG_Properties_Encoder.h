@@ -59,6 +59,9 @@ namespace TAO_PG
 
     ~Properties_Encoder () = default;
 
+    Properties_Encoder (Properties_Encoder &&) = delete;
+    Properties_Encoder &operator= (Properties_Encoder &&) = delete;
+
     /**
      * add a name/value property to the Properties_Encoder.
      */

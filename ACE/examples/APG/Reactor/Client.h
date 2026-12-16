@@ -28,6 +28,11 @@ public:
   Client () : notifier_ (nullptr, this, ACE_Event_Handler::WRITE_MASK)
       {}
 
+  Client (Client const &) = delete;
+  Client (Client &&) = delete;
+  Client &operator= (Client const &) = delete;
+  Client &operator= (Client &&) = delete;
+
   int open (void * = nullptr) override;
 
   // Called when input is available from the client.

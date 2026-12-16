@@ -138,6 +138,11 @@ namespace Kokyu
 
     virtual ~DSRT_Dispatcher_Impl ();
 
+    DSRT_Dispatcher_Impl (DSRT_Dispatcher_Impl const &) = delete;
+    DSRT_Dispatcher_Impl (DSRT_Dispatcher_Impl &&) = delete;
+    DSRT_Dispatcher_Impl &operator= (DSRT_Dispatcher_Impl const &) = delete;
+    DSRT_Dispatcher_Impl &operator= (DSRT_Dispatcher_Impl &&) = delete;
+
   private:
     /// Following an idiom to avoid public virtual functions.
     /// Instead make them private and use the template method

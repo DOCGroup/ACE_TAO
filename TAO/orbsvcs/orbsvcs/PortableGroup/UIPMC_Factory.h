@@ -29,6 +29,11 @@ public:
   TAO_UIPMC_Protocol_Factory ();
   ~TAO_UIPMC_Protocol_Factory () override = default;
 
+  TAO_UIPMC_Protocol_Factory (TAO_UIPMC_Protocol_Factory const &) = delete;
+  TAO_UIPMC_Protocol_Factory (TAO_UIPMC_Protocol_Factory &&) = delete;
+  TAO_UIPMC_Protocol_Factory & operator= (TAO_UIPMC_Protocol_Factory const &) = delete;
+  TAO_UIPMC_Protocol_Factory & operator= (TAO_UIPMC_Protocol_Factory &&) = delete;
+
   // = Service Configurator hooks.
   /// Dynamic linking hook
   int init (int argc, ACE_TCHAR* argv[]) override;

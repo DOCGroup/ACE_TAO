@@ -42,6 +42,11 @@ public:
   JAWS_IO ();
   virtual ~JAWS_IO ();
 
+  JAWS_IO (JAWS_IO const &) = delete;
+  JAWS_IO (JAWS_IO &&) = delete;
+  JAWS_IO &operator= (JAWS_IO const &) = delete;
+  JAWS_IO &operator= (JAWS_IO &&) = delete;
+
   //  void acceptor (JAWS_IO_Acceptor *acceptor);
   //  void handler (JAWS_IO_Handler *handler);
   //  void handle (ACE_HANDLE h);
@@ -111,6 +116,11 @@ public:
 
   ~JAWS_Synch_IO () override;
 
+  JAWS_Synch_IO (JAWS_Synch_IO const &) = delete;
+  JAWS_Synch_IO (JAWS_Synch_IO &&) = delete;
+  JAWS_Synch_IO &operator= (JAWS_Synch_IO const &) = delete;
+  JAWS_Synch_IO &operator= (JAWS_Synch_IO &&) = delete;
+
   void accept (JAWS_IO_Handler *ioh,
                ACE_Message_Block *mb = nullptr,
                unsigned int size = 0) override;
@@ -169,6 +179,11 @@ public:
   JAWS_Asynch_IO ();
 
   ~JAWS_Asynch_IO () override;
+
+  JAWS_Asynch_IO (JAWS_Asynch_IO const &) = delete;
+  JAWS_Asynch_IO (JAWS_Asynch_IO &&) = delete;
+  JAWS_Asynch_IO &operator= (JAWS_Asynch_IO const &) = delete;
+  JAWS_Asynch_IO &operator= (JAWS_Asynch_IO &&) = delete;
 
   void accept (JAWS_IO_Handler *ioh,
                ACE_Message_Block *mb = nullptr,

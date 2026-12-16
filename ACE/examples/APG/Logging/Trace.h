@@ -62,6 +62,11 @@ public:
         }
     }
 
+  Trace (Trace const &) = delete;
+  Trace (Trace &&) = delete;
+  Trace &operator= (Trace const &) = delete;
+  Trace &operator= (Trace &&) = delete;
+
 private:
   enum { nesting_indent_ = 3 };
 

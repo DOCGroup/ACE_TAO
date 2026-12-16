@@ -103,6 +103,11 @@ public:
 
   ~ACE_MT_MEM_IO () override;
 
+  ACE_MT_MEM_IO (ACE_MT_MEM_IO const &) = delete;
+  ACE_MT_MEM_IO (ACE_MT_MEM_IO &&) = delete;
+  ACE_MT_MEM_IO &operator= (ACE_MT_MEM_IO const &) = delete;
+  ACE_MT_MEM_IO &operator= (ACE_MT_MEM_IO &&) = delete;
+
   /**
    * Initialize the MEM_SAP object.
    */
@@ -169,6 +174,11 @@ public:
 
   /// Destructor.
   ~ACE_MEM_IO ();
+
+  ACE_MEM_IO (ACE_MEM_IO const &) = delete;
+  ACE_MEM_IO (ACE_MEM_IO &&) = delete;
+  ACE_MEM_IO &operator= (ACE_MEM_IO const &) = delete;
+  ACE_MEM_IO &operator= (ACE_MEM_IO &&) = delete;
 
   using Signal_Strategy = enum
   {

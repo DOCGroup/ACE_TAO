@@ -20,6 +20,11 @@ public:
 
   virtual ~JAWS_Cache_Hash ();
 
+  JAWS_Cache_Hash (JAWS_Cache_Hash const &) = delete;
+  JAWS_Cache_Hash (JAWS_Cache_Hash &&) = delete;
+  JAWS_Cache_Hash &operator= (JAWS_Cache_Hash const &) = delete;
+  JAWS_Cache_Hash &operator= (JAWS_Cache_Hash &&) = delete;
+
   int find (EXT_ID const &ext_id) const;
   int find (EXT_ID const &ext_id, JAWS_Cache_Object *&int_id) const;
   int bind (EXT_ID const &ext_id, JAWS_Cache_Object *const &int_id);

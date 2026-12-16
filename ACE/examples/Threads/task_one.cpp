@@ -19,6 +19,11 @@ public:
                 int n_threads,
                 int n_iterations);
 
+  Barrier_Task (Barrier_Task const &) = delete;
+  Barrier_Task (Barrier_Task &&) = delete;
+  Barrier_Task &operator= (Barrier_Task const &) = delete;
+  Barrier_Task &operator= (Barrier_Task &&) = delete;
+
   int svc () override;
   // Iterate <n_iterations> time printing off a message and "waiting"
   // for all other threads to complete this iteration.

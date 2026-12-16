@@ -47,6 +47,11 @@ public:
   /// Destructor
   ~TAO_Notify_SequenceProxyPushSupplier () override;
 
+  TAO_Notify_SequenceProxyPushSupplier (TAO_Notify_SequenceProxyPushSupplier const &) = delete;
+  TAO_Notify_SequenceProxyPushSupplier (TAO_Notify_SequenceProxyPushSupplier &&) = delete;
+  TAO_Notify_SequenceProxyPushSupplier &operator= (TAO_Notify_SequenceProxyPushSupplier const &) = delete;
+  TAO_Notify_SequenceProxyPushSupplier &operator= (TAO_Notify_SequenceProxyPushSupplier &&) = delete;
+
 
   char const * get_proxy_type_name () const override;
 

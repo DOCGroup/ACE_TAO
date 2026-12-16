@@ -120,6 +120,9 @@ public:
 
   ~ACE_Metrics_Cache () = default;
 
+  ACE_Metrics_Cache (ACE_Metrics_Cache &&) = delete;
+  ACE_Metrics_Cache &operator= (ACE_Metrics_Cache &&) = delete;
+
   // = Dispatching metrics.
 
   /// Report start, stop, suspend, and resume times of a dispatch

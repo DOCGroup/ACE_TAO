@@ -11,6 +11,11 @@ public:
   Server_i ();
   ~Server_i ();
 
+  Server_i (Server_i const&) = delete;
+  Server_i (Server_i&&) = delete;
+  Server_i& operator= (Server_i const&) = delete;
+  Server_i& operator= (Server_i&&) = delete;
+
   int init (int& argc, ACE_TCHAR** argv);
   // Initialize the server multicast.
 

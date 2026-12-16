@@ -13,6 +13,11 @@ public:
           PortableServer::POA_ptr poa,
           long msec_sleep);
 
+  test_i (test_i const &) = delete;
+  test_i (test_i &&) = delete;
+  test_i &operator= (test_i const &) = delete;
+  test_i &operator= (test_i &&) = delete;
+
   /// Test method.
   CORBA::Long method (CORBA::Long client_id,
                       CORBA::Long iteration) override;

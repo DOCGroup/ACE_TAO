@@ -31,6 +31,11 @@ class Logging_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>
 public:
   Logging_Handler ();
 
+  Logging_Handler (Logging_Handler const &) = delete;
+  Logging_Handler (Logging_Handler &&) = delete;
+  Logging_Handler &operator= (Logging_Handler const &) = delete;
+  Logging_Handler &operator= (Logging_Handler &&) = delete;
+
   // = Hooks for opening and closing handlers.
   int open (void *) override;
 

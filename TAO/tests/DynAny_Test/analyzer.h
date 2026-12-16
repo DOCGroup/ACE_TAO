@@ -25,6 +25,11 @@ public:
 
   ~DynAnyAnalyzer ();
 
+  DynAnyAnalyzer (DynAnyAnalyzer const&) = delete;
+  DynAnyAnalyzer (DynAnyAnalyzer&&) = delete;
+  DynAnyAnalyzer& operator= (DynAnyAnalyzer const&) = delete;
+  DynAnyAnalyzer& operator= (DynAnyAnalyzer&&) = delete;
+
   void resetTab ();
 
   void analyze (DynamicAny::DynAny_ptr da);

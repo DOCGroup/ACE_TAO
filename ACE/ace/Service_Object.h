@@ -44,6 +44,11 @@ public:
 
   ~ACE_Service_Object () override;
 
+  ACE_Service_Object (ACE_Service_Object const &) = delete;
+  ACE_Service_Object (ACE_Service_Object &&) = delete;
+  ACE_Service_Object &operator= (ACE_Service_Object const &) = delete;
+  ACE_Service_Object &operator= (ACE_Service_Object &&) = delete;
+
   /// Temporarily disable a service without removing it completely.
   virtual int suspend ();
 
@@ -94,6 +99,11 @@ public:
                     ACE_SHLIB_HANDLE handle,
                     bool active);
   ~ACE_Service_Type ();
+
+  ACE_Service_Type (ACE_Service_Type const &) = delete;
+  ACE_Service_Type (ACE_Service_Type &&) = delete;
+  ACE_Service_Type &operator= (ACE_Service_Type const &) = delete;
+  ACE_Service_Type &operator= (ACE_Service_Type &&) = delete;
 
   const ACE_TCHAR *name () const;
   void name (const ACE_TCHAR *);
@@ -165,6 +175,11 @@ public:
 
   /// Release the held ACE_Service_Object by calling its fini() hook.
   ~ACE_Service_Object_Ptr ();
+
+  ACE_Service_Object_Ptr (ACE_Service_Object_Ptr const &) = delete;
+  ACE_Service_Object_Ptr &operator= (ACE_Service_Object_Ptr const &) = delete;
+  ACE_Service_Object_Ptr (ACE_Service_Object_Ptr &&) = delete;
+  ACE_Service_Object_Ptr &operator= (ACE_Service_Object_Ptr &&) = delete;
 
   /// Smart pointer to access the underlying ACE_Service_Object.
   ACE_Service_Object *operator-> ();

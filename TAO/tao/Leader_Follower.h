@@ -225,6 +225,11 @@ private:
   void resume_events ();
 
 private:
+
+  TAO_Leader_Follower (TAO_Leader_Follower const &) = delete;
+  TAO_Leader_Follower &operator= (TAO_Leader_Follower const &) = delete;
+  TAO_Leader_Follower (TAO_Leader_Follower &&) = delete;
+  TAO_Leader_Follower &operator= (TAO_Leader_Follower &&) = delete;
   /// The orb core
   TAO_ORB_Core *orb_core_;
 
@@ -286,6 +291,11 @@ private:
 
     ACE_Event_Handler* handler () const;
   private:
+
+    Deferred_Event (Deferred_Event const &) = delete;
+    Deferred_Event &operator= (Deferred_Event const &) = delete;
+    Deferred_Event (Deferred_Event &&) = delete;
+    Deferred_Event &operator= (Deferred_Event &&) = delete;
     ACE_Event_Handler_var eh_;
   };
 
@@ -303,6 +313,11 @@ public:
   ~TAO_LF_Client_Thread_Helper ();
 
 private:
+
+  TAO_LF_Client_Thread_Helper (TAO_LF_Client_Thread_Helper const &) = delete;
+  TAO_LF_Client_Thread_Helper &operator= (TAO_LF_Client_Thread_Helper const &) = delete;
+  TAO_LF_Client_Thread_Helper (TAO_LF_Client_Thread_Helper &&) = delete;
+  TAO_LF_Client_Thread_Helper &operator= (TAO_LF_Client_Thread_Helper &&) = delete;
   /// Reference to leader/followers object.
   TAO_Leader_Follower &leader_follower_;
 };
@@ -316,6 +331,11 @@ public:
   ~TAO_LF_Client_Leader_Thread_Helper ();
 
 private:
+
+  TAO_LF_Client_Leader_Thread_Helper (TAO_LF_Client_Leader_Thread_Helper const &) = delete;
+  TAO_LF_Client_Leader_Thread_Helper &operator= (TAO_LF_Client_Leader_Thread_Helper const &) = delete;
+  TAO_LF_Client_Leader_Thread_Helper (TAO_LF_Client_Leader_Thread_Helper &&) = delete;
+  TAO_LF_Client_Leader_Thread_Helper &operator= (TAO_LF_Client_Leader_Thread_Helper &&) = delete;
   /// Reference to leader/followers object.
   TAO_Leader_Follower &leader_follower_;
 };

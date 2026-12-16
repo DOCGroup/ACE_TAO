@@ -87,6 +87,11 @@ public:
   TAO_ESF_Delayed_Changes ();
   TAO_ESF_Delayed_Changes (COLLECTION const &collection);
 
+  TAO_ESF_Delayed_Changes (TAO_ESF_Delayed_Changes const &) = delete;
+  TAO_ESF_Delayed_Changes (TAO_ESF_Delayed_Changes &&) = delete;
+  TAO_ESF_Delayed_Changes &operator= (TAO_ESF_Delayed_Changes const &) = delete;
+  TAO_ESF_Delayed_Changes &operator= (TAO_ESF_Delayed_Changes &&) = delete;
+
   int busy ();
   int idle ();
   int execute_delayed_operations ();

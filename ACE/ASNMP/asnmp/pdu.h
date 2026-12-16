@@ -191,6 +191,10 @@ public:
   /// default constructor
   VbIter(Pdu& pdu);
 
+  VbIter &operator= (VbIter const &) = delete;
+  VbIter (VbIter &&) = delete;
+  VbIter &operator= (VbIter &&) = delete;
+
   /// returns 1 if ok, else 0 if none left
   int next(Vb& vb);
 

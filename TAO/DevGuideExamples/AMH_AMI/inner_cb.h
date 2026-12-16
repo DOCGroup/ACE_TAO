@@ -13,6 +13,11 @@ public:
   //Destructor
   ~Inner_callback_i() override;
 
+  Inner_callback_i (Inner_callback_i const &) = delete;
+  Inner_callback_i (Inner_callback_i &&) = delete;
+  Inner_callback_i &operator= (Inner_callback_i const &) = delete;
+  Inner_callback_i &operator= (Inner_callback_i &&) = delete;
+
   void answer (char const * ami_return_val) override;
 
   void answer_excep (Messaging::ExceptionHolder * excep_holder) override;

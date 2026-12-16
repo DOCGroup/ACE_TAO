@@ -36,6 +36,11 @@ public:
 
   ~Param_Test_Client ();
 
+  Param_Test_Client (Param_Test_Client const &) = delete;
+  Param_Test_Client (Param_Test_Client &&) = delete;
+  Param_Test_Client &operator= (Param_Test_Client const &) = delete;
+  Param_Test_Client &operator= (Param_Test_Client &&) = delete;
+
   /// run the SII test
   int run_sii_test ();
 

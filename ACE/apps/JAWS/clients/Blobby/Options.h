@@ -20,6 +20,11 @@
 class Options
 {
 public:
+
+  Options (Options const &) = delete;
+  Options (Options &&) = delete;
+  Options &operator= (Options const &) = delete;
+  Options &operator= (Options &&) = delete;
   /// Returns the singleton instance
   static Options *instance ();
 

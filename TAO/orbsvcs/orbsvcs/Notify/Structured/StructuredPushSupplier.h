@@ -34,6 +34,11 @@ public:
   /// Destructor
   ~TAO_Notify_StructuredPushSupplier () override;
 
+  TAO_Notify_StructuredPushSupplier (TAO_Notify_StructuredPushSupplier const &) = delete;
+  TAO_Notify_StructuredPushSupplier (TAO_Notify_StructuredPushSupplier &&) = delete;
+  TAO_Notify_StructuredPushSupplier &operator= (TAO_Notify_StructuredPushSupplier const &) = delete;
+  TAO_Notify_StructuredPushSupplier &operator= (TAO_Notify_StructuredPushSupplier &&) = delete;
+
   /// Init
   void init (CosNotifyComm::StructuredPushSupplier_ptr push_supplier);
 

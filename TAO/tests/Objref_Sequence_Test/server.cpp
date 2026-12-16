@@ -10,6 +10,11 @@ public:
   ServerServant (PortableServer::POA_ptr poa,
                  CORBA::ORB_ptr orb);
 
+  ServerServant (ServerServant const &) = delete;
+  ServerServant (ServerServant &&) = delete;
+  ServerServant &operator= (ServerServant const &) = delete;
+  ServerServant &operator= (ServerServant &&) = delete;
+
   void CreateExtra (CORBA::ULong length,
                     ServerSequence_out seq) override;
 

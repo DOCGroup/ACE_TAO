@@ -18,6 +18,11 @@ class ACE_Svc_Export Handle_Timeout : public ACE_Service_Object
 {
 public:
   Handle_Timeout ();
+
+  Handle_Timeout (Handle_Timeout const &) = delete;
+  Handle_Timeout (Handle_Timeout &&) = delete;
+  Handle_Timeout &operator= (Handle_Timeout const &) = delete;
+  Handle_Timeout &operator= (Handle_Timeout &&) = delete;
   int init (int argc, ACE_TCHAR *argv[]) override;
   int info (ACE_TCHAR **, size_t) const override;
   int fini () override;

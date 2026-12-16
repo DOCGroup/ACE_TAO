@@ -18,6 +18,11 @@ public:
                       unsigned  client_id);
   ~Foo_C_ClientEngine() override;
 
+  Foo_C_ClientEngine (Foo_C_ClientEngine const &) = delete;
+  Foo_C_ClientEngine (Foo_C_ClientEngine &&) = delete;
+  Foo_C_ClientEngine & operator= (Foo_C_ClientEngine const &) = delete;
+  Foo_C_ClientEngine & operator= (Foo_C_ClientEngine &&) = delete;
+
   bool execute() override;
 
   static void expected_results(Foo_C_Statistics& stats);

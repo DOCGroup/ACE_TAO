@@ -20,6 +20,11 @@ struct bug3688_Export TestListener
 
   ~TestListener() override;
 
+  TestListener (TestListener const&) = delete;
+  TestListener (TestListener&&) = delete;
+  TestListener& operator= (TestListener const&) = delete;
+  TestListener& operator= (TestListener&&) = delete;
+
   void push_structured_event (
     CosNotification::StructuredEvent const & notification) override;
 

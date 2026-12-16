@@ -40,6 +40,11 @@ public:
 
   ~ACE_Sample_History ();
 
+  ACE_Sample_History (ACE_Sample_History const &) = delete;
+  ACE_Sample_History (ACE_Sample_History &&) = delete;
+  ACE_Sample_History &operator= (ACE_Sample_History const &) = delete;
+  ACE_Sample_History &operator= (ACE_Sample_History &&) = delete;
+
   /// Record one sample.
   /**
    * Return 0 on success, -1 if the sample could not be stored

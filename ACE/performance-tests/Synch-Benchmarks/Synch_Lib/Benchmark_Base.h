@@ -34,6 +34,11 @@ class Thr_ID
 {
 public:
   Thr_ID ();
+
+  Thr_ID (Thr_ID const &) = delete;
+  Thr_ID (Thr_ID &&) = delete;
+  Thr_ID &operator= (Thr_ID const &) = delete;
+  Thr_ID &operator= (Thr_ID &&) = delete;
   int thr_id ();
   void thr_id (int);
 
@@ -52,6 +57,11 @@ private:
 class SYNCHLIB_Export Benchmark_Base : public ACE_Service_Object
 {
 public:
+
+  Benchmark_Base (Benchmark_Base const &) = delete;
+  Benchmark_Base (Benchmark_Base &&) = delete;
+  Benchmark_Base &operator= (Benchmark_Base const &) = delete;
+  Benchmark_Base &operator= (Benchmark_Base &&) = delete;
   enum {
     BENCHMARK_BASE,
     METHOD,
@@ -85,6 +95,11 @@ class SYNCHLIB_Export Benchmark_Method_Base : public Benchmark_Base
   //     This class identifies itself as Benmarking Method class.
   //     It defines a method as of how the test is setup and measured.
 public:
+
+  Benchmark_Method_Base (Benchmark_Method_Base const &) = delete;
+  Benchmark_Method_Base (Benchmark_Method_Base &&) = delete;
+  Benchmark_Method_Base &operator= (Benchmark_Method_Base const &) = delete;
+  Benchmark_Method_Base &operator= (Benchmark_Method_Base &&) = delete;
   int exec (ACE_Service_Repository_Iterator *sri);
 
   /// Prepares a test before it runs.

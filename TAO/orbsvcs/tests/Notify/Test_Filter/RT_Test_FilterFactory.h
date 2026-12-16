@@ -37,6 +37,11 @@ public:
   /// Destructor
   ~TAO_Notify_Tests_RT_Test_FilterFactory () override;
 
+  TAO_Notify_Tests_RT_Test_FilterFactory (TAO_Notify_Tests_RT_Test_FilterFactory const&) = delete;
+  TAO_Notify_Tests_RT_Test_FilterFactory (TAO_Notify_Tests_RT_Test_FilterFactory&&) = delete;
+  TAO_Notify_Tests_RT_Test_FilterFactory& operator= (TAO_Notify_Tests_RT_Test_FilterFactory const&) = delete;
+  TAO_Notify_Tests_RT_Test_FilterFactory& operator= (TAO_Notify_Tests_RT_Test_FilterFactory&&) = delete;
+
   ///= TAO_Notify_Tests_FilterFactory methods.
 
   CosNotifyFilter::FilterFactory_ptr create (PortableServer::POA_ptr filter_poa) override;

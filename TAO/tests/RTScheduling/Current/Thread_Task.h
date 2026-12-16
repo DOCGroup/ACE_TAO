@@ -15,6 +15,11 @@ class Thread_Task : public ACE_Task <ACE_SYNCH>
 
   ~Thread_Task () override;
 
+  Thread_Task (Thread_Task const &) = delete;
+  Thread_Task (Thread_Task &&) = delete;
+  Thread_Task & operator= (Thread_Task const &) = delete;
+  Thread_Task & operator= (Thread_Task &&) = delete;
+
  protected:
   /// task svc
   int svc () override;

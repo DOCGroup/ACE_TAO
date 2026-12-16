@@ -59,6 +59,11 @@ namespace TAO
 
       ~Acceptor () override;
 
+      Acceptor (Acceptor const&) = delete;
+      Acceptor (Acceptor&&) = delete;
+      Acceptor& operator= (Acceptor const&) = delete;
+      Acceptor& operator= (Acceptor&&) = delete;
+
       /// @@ Helper method for the implementation repository, should go
       ///    away
       ACE::HTBP::Addr const& address () const;

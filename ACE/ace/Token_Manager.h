@@ -46,6 +46,11 @@ public:
   ACE_Token_Manager ();
   virtual ~ACE_Token_Manager ();
 
+  ACE_Token_Manager (ACE_Token_Manager const &) = delete;
+  ACE_Token_Manager (ACE_Token_Manager &&) = delete;
+  ACE_Token_Manager &operator= (ACE_Token_Manager const &) = delete;
+  ACE_Token_Manager &operator= (ACE_Token_Manager &&) = delete;
+
   /// Get the pointer to token manager singleton.
   static ACE_Token_Manager *instance ();
 

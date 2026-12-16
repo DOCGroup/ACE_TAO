@@ -38,6 +38,11 @@ public:
   /// Destructor, releases any memory left behind.
   ~Application_Simulator ();
 
+  Application_Simulator (Application_Simulator const&) = delete;
+  Application_Simulator (Application_Simulator&&) = delete;
+  Application_Simulator& operator= (Application_Simulator const&) = delete;
+  Application_Simulator& operator= (Application_Simulator&&) = delete;
+
   /**
    * Simulate an upcall. The class allocates some memory and then
    * releases some memory too, the amount of memory allocated and the

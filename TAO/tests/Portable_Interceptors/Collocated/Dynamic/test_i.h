@@ -18,6 +18,11 @@ public:
   /// ctor
   Visual_i (CORBA::ORB_ptr orb);
 
+  Visual_i (Visual_i const &) = delete;
+  Visual_i (Visual_i &&) = delete;
+  Visual_i &operator= (Visual_i const &) = delete;
+  Visual_i &operator= (Visual_i &&) = delete;
+
   void normal (CORBA::Long arg) override;
 
   CORBA::Long calculate (

@@ -26,6 +26,11 @@ class EC_Shutdown : public EC_Driver
 public:
   EC_Shutdown ();
 
+  EC_Shutdown (EC_Shutdown const &) = delete;
+  EC_Shutdown &operator= (EC_Shutdown const &) = delete;
+  EC_Shutdown (EC_Shutdown &&) = delete;
+  EC_Shutdown &operator= (EC_Shutdown &&) = delete;
+
   // = The EC_Driver methods
   /// Don't run the suppliers just create the EC and then destroy it.
   void execute_test () override;

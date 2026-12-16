@@ -9,6 +9,11 @@ class Manager
 {
 public:
   Manager (CORBA::ORB_ptr orb);
+
+  Manager (Manager const &) = delete;
+  Manager (Manager &&) = delete;
+  Manager &operator= (Manager const &) = delete;
+  Manager &operator= (Manager &&) = delete;
   // Constructor
 
   // = The skeleton methods
@@ -28,6 +33,11 @@ public:
   Worker (ACE_Thread_Manager *thr_mgr,
           Test::Controller_ptr controller,
           CORBA::Long milliseconds);
+
+  Worker (Worker const &) = delete;
+  Worker (Worker &&) = delete;
+  Worker &operator= (Worker const &) = delete;
+  Worker &operator= (Worker &&) = delete;
 
   int svc () override;
   // The service method

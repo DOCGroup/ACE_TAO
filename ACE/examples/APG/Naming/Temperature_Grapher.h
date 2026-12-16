@@ -14,6 +14,11 @@ class Temperature_Grapher
     {
     }
 
+  Temperature_Grapher (Temperature_Grapher const &) = delete;
+  Temperature_Grapher &operator= (Temperature_Grapher const &) = delete;
+  Temperature_Grapher (Temperature_Grapher &&) = delete;
+  Temperature_Grapher &operator= (Temperature_Grapher &&) = delete;
+
     void monitor();
 
   protected:

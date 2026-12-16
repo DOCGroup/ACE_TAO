@@ -72,6 +72,11 @@ public:
   {
   }
 
+  ORBThread (ORBThread const &) = delete;
+  ORBThread (ORBThread &&) = delete;
+  ORBThread &operator= (ORBThread const &) = delete;
+  ORBThread &operator= (ORBThread &&) = delete;
+
   int
   svc () override
   {
@@ -105,6 +110,11 @@ public:
     , count_ (0)
   {
   }
+
+  ClientThread (ClientThread const &) = delete;
+  ClientThread (ClientThread &&) = delete;
+  ClientThread &operator= (ClientThread const &) = delete;
+  ClientThread &operator= (ClientThread &&) = delete;
 
   int
   svc () override

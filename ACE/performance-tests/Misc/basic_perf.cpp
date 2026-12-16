@@ -97,6 +97,9 @@ private:
 
   // Force construction of independent instances by prohibiting copying.
   Basic_Test (Basic_Test const &);
+
+  Basic_Test (Basic_Test &&) = delete;
+  Basic_Test &operator= (Basic_Test &&) = delete;
   Basic_Test &operator= (Basic_Test const &);
 };
 
@@ -152,6 +155,9 @@ private:
 
   // Force construction of independent instances by prohibiting copying.
   Empty_Iteration_Test (Empty_Iteration_Test const &);
+
+  Empty_Iteration_Test (Empty_Iteration_Test &&) = delete;
+  Empty_Iteration_Test &operator= (Empty_Iteration_Test &&) = delete;
   Empty_Iteration_Test &operator= (Empty_Iteration_Test const &);
 };
 
@@ -189,6 +195,9 @@ private:
 
   // Force construction of independent instances by prohibiting copying.
   Inline_Call_Test (Inline_Call_Test const &);
+
+  Inline_Call_Test (Inline_Call_Test &&) = delete;
+  Inline_Call_Test &operator= (Inline_Call_Test &&) = delete;
   Inline_Call_Test &operator= (Inline_Call_Test const &);
 };
 
@@ -224,6 +233,9 @@ private:
 
   // Force construction of independent instances by prohibiting copying.
   Noninline_Call_Test (Noninline_Call_Test const &);
+
+  Noninline_Call_Test (Noninline_Call_Test &&) = delete;
+  Noninline_Call_Test &operator= (Noninline_Call_Test &&) = delete;
   Noninline_Call_Test &operator= (Noninline_Call_Test const &);
 };
 
@@ -259,6 +271,9 @@ private:
 
   // Force construction of independent instances by prohibiting copying.
   Inline_Member_Call_Test (Inline_Member_Call_Test const &);
+
+  Inline_Member_Call_Test (Inline_Member_Call_Test &&) = delete;
+  Inline_Member_Call_Test &operator= (Inline_Member_Call_Test &&) = delete;
   Inline_Member_Call_Test &operator= (Inline_Member_Call_Test const &);
 };
 
@@ -294,6 +309,9 @@ private:
 
   // Force construction of independent instances by prohibiting copying.
   Noninline_Member_Call_Test (Noninline_Member_Call_Test const &);
+
+  Noninline_Member_Call_Test (Noninline_Member_Call_Test &&) = delete;
+  Noninline_Member_Call_Test &operator= (Noninline_Member_Call_Test &&) = delete;
   Noninline_Member_Call_Test &operator= (Noninline_Member_Call_Test const &);
 };
 
@@ -442,6 +460,9 @@ private:
 
   // Force construction of independent instances by prohibiting copying.
   Virtual_Member_Call_Test (Virtual_Member_Call_Test const &);
+
+  Virtual_Member_Call_Test (Virtual_Member_Call_Test &&) = delete;
+  Virtual_Member_Call_Test &operator= (Virtual_Member_Call_Test &&) = delete;
   Virtual_Member_Call_Test &operator= (Virtual_Member_Call_Test const &);
 };
 

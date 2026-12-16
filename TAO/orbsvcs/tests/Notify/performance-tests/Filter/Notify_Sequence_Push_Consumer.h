@@ -20,6 +20,11 @@ public:
 
   ~Notify_Sequence_Push_Consumer () override;
 
+  Notify_Sequence_Push_Consumer (Notify_Sequence_Push_Consumer const&) = delete;
+  Notify_Sequence_Push_Consumer (Notify_Sequence_Push_Consumer&&) = delete;
+  Notify_Sequence_Push_Consumer& operator= (Notify_Sequence_Push_Consumer const&) = delete;
+  Notify_Sequence_Push_Consumer& operator= (Notify_Sequence_Push_Consumer&&) = delete;
+
   void _connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin);
 
 private:

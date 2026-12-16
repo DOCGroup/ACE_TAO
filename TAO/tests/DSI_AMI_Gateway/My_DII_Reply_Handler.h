@@ -15,6 +15,11 @@ public:
                         CORBA::ORB_var orb);
   ~My_DII_Reply_Handler () override;
 
+  My_DII_Reply_Handler (My_DII_Reply_Handler const &) = delete;
+  My_DII_Reply_Handler (My_DII_Reply_Handler &&) = delete;
+  My_DII_Reply_Handler &operator= (My_DII_Reply_Handler const &) = delete;
+  My_DII_Reply_Handler &operator= (My_DII_Reply_Handler &&) = delete;
+
   // Callback method for deferred synchronous requests.
   void handle_response (TAO_InputCDR &incoming) override;
   void handle_excep (TAO_InputCDR &incoming,

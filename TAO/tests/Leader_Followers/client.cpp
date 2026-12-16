@@ -99,6 +99,11 @@ public:
     {
     }
 
+  Client_Task (Client_Task const &) = delete;
+  Client_Task (Client_Task &&) = delete;
+  Client_Task &operator= (Client_Task const &) = delete;
+  Client_Task &operator= (Client_Task &&) = delete;
+
   int svc () override
     {
       try
@@ -166,6 +171,11 @@ public:
        event_loop_timeout_so_far_ (0)
     {
     }
+
+  Event_Loop_Task (Event_Loop_Task const &) = delete;
+  Event_Loop_Task (Event_Loop_Task &&) = delete;
+  Event_Loop_Task &operator= (Event_Loop_Task const &) = delete;
+  Event_Loop_Task &operator= (Event_Loop_Task &&) = delete;
 
   int svc () override
     {

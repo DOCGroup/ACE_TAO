@@ -34,6 +34,11 @@ public:
   /// Destructor
   ~Connection_Manager ();
 
+  Connection_Manager (Connection_Manager const &) = delete;
+  Connection_Manager &operator= (Connection_Manager const &) = delete;
+  Connection_Manager (Connection_Manager &&) = delete;
+  Connection_Manager &operator= (Connection_Manager &&) = delete;
+
   /// Initialize this class.
   int init (CORBA::ORB_ptr orb);
 

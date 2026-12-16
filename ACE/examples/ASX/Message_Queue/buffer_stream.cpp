@@ -34,6 +34,11 @@ class Common_Task : public MT_Task
 public:
   Common_Task () {}
 
+  Common_Task (Common_Task const &) = delete;
+  Common_Task (Common_Task &&) = delete;
+  Common_Task &operator= (Common_Task const &) = delete;
+  Common_Task &operator= (Common_Task &&) = delete;
+
   //FUZZ: disable check_for_lack_ACE_OS
   // ACE_Task hooks
   int open (void * = nullptr) override;
@@ -47,6 +52,11 @@ class Producer : public Common_Task
 public:
   Producer () {}
 
+  Producer (Producer const &) = delete;
+  Producer (Producer &&) = delete;
+  Producer &operator= (Producer const &) = delete;
+  Producer &operator= (Producer &&) = delete;
+
   // Read data from stdin and pass to consumer.
   int svc () override;
 };
@@ -59,6 +69,11 @@ class Consumer : public Common_Task
 {
 public:
   Consumer () {}
+
+  Consumer (Consumer const &) = delete;
+  Consumer (Consumer &&) = delete;
+  Consumer &operator= (Consumer const &) = delete;
+  Consumer &operator= (Consumer &&) = delete;
 
   int put (ACE_Message_Block *mb,
            ACE_Time_Value *tv = nullptr) override;
@@ -83,6 +98,11 @@ class Filter : public MT_Task
 {
 public:
   Filter (): count_ (1) {}
+
+  Filter (Filter const &) = delete;
+  Filter (Filter &&) = delete;
+  Filter &operator= (Filter const &) = delete;
+  Filter &operator= (Filter &&) = delete;
 
   virtual int put (ACE_Message_Block *mb,
                    ACE_Time_Value *tv = nullptr);

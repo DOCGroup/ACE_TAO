@@ -25,6 +25,11 @@ public:
   Callback (int iterations,
             PortableServer::POA_ptr poa);
 
+  Callback (Callback const &) = delete;
+  Callback (Callback &&) = delete;
+  Callback &operator= (Callback const &) = delete;
+  Callback &operator= (Callback &&) = delete;
+
   /// Access the history of samples
   ACE_Sample_History &sample_history ();
 

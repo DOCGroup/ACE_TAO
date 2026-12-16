@@ -25,6 +25,11 @@ public:
   ///Destructor
   ~Receiver_i () override;
 
+  Receiver_i (Receiver_i const &) = delete;
+  Receiver_i (Receiver_i &&) = delete;
+  Receiver_i &operator= (Receiver_i const &) = delete;
+  Receiver_i &operator= (Receiver_i &&) = delete;
+
   // = The skeleton methods
   CORBA::Long receive_call () override;
 

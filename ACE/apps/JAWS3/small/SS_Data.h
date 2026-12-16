@@ -12,6 +12,11 @@ class TeraSS_Data
 public:
   TeraSS_Data (TeraSS_Service_Handler *sh);
 
+  TeraSS_Data (TeraSS_Data const &) = delete;
+  TeraSS_Data (TeraSS_Data &&) = delete;
+  TeraSS_Data &operator= (TeraSS_Data const &) = delete;
+  TeraSS_Data &operator= (TeraSS_Data &&) = delete;
+
   ACE_SOCK_Stream & peer ();
   ACE_Message_Block & mb ();
   ACE_FILE_IO & file_io ();

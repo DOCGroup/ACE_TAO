@@ -19,6 +19,11 @@ public:
   ///Dtor..
   ~Client ();
 
+  Client (Client const &) = delete;
+  Client &operator= (Client const &) = delete;
+  Client (Client &&) = delete;
+  Client &operator= (Client &&) = delete;
+
   /// The callbacks
   static void start_callback (Widget w,
                               XtPointer client_data,

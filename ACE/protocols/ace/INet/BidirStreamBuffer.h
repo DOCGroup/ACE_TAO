@@ -60,6 +60,9 @@ namespace ACE
               /// Destructor
               ~BasicBidirStreamBuffer () override;
 
+              BasicBidirStreamBuffer (BasicBidirStreamBuffer &&) = delete;
+              BasicBidirStreamBuffer &operator= (BasicBidirStreamBuffer &&) = delete;
+
               int_type overflow (int_type c) override;
               int_type underflow () override;
               int sync () override;
@@ -113,6 +116,9 @@ namespace ACE
 
               BidirStreamBuffer (STREAM_HANDLER* sh, std::streamsize bufsz, openmode mode);
               virtual ~BidirStreamBuffer ();
+
+              BidirStreamBuffer (BidirStreamBuffer &&) = delete;
+              BidirStreamBuffer &operator= (BidirStreamBuffer &&) = delete;
 
             private:
               BidirStreamBuffer(BidirStreamBuffer const&);

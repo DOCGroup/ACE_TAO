@@ -60,6 +60,9 @@ namespace TAO
       /// Constructor.
       Current (TAO_ORB_Core *orb_core);
 
+      Current (Current &&) = delete;
+      Current &operator= (Current &&) = delete;
+
       /// Return the peer certificate associated with the current
       /// request.
       ::SSLIOP::ASN_1_Cert * get_peer_certificate () override;

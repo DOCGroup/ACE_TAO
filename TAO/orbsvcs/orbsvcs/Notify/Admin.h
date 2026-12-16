@@ -42,6 +42,11 @@ public:
   /// Destructor
   ~TAO_Notify_Admin () override;
 
+  TAO_Notify_Admin (TAO_Notify_Admin const &) = delete;
+  TAO_Notify_Admin (TAO_Notify_Admin &&) = delete;
+  TAO_Notify_Admin &operator= (TAO_Notify_Admin const &) = delete;
+  TAO_Notify_Admin &operator= (TAO_Notify_Admin &&) = delete;
+
   /// Init
   void init (TAO_Notify::Topology_Parent * parent);
 

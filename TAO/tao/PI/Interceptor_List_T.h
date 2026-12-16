@@ -74,6 +74,11 @@ namespace TAO
     size_t size () const;
 
   private:
+
+    Interceptor_List (Interceptor_List const &) = delete;
+    Interceptor_List &operator= (Interceptor_List const &) = delete;
+    Interceptor_List (Interceptor_List &&) = delete;
+    Interceptor_List &operator= (Interceptor_List &&) = delete;
     using RegisteredArray = ACE_Array_Base<RegisteredInterceptor >;
 
     /// Dynamic array of registered interceptors.

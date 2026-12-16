@@ -16,6 +16,11 @@ public:
           shared_context_(shared_context)
     { }
 
+  Temperature_Monitor2 (Temperature_Monitor2 const &) = delete;
+  Temperature_Monitor2 &operator = (Temperature_Monitor2 const &) = delete;
+  Temperature_Monitor2 (Temperature_Monitor2 &&) = delete;
+  Temperature_Monitor2 &operator = (Temperature_Monitor2 &&) = delete;
+
   void monitor ();
 
 protected:

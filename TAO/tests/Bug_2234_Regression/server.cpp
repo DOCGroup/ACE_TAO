@@ -65,6 +65,11 @@ public:
   FooImpl() = default;
   ~FooImpl() override = default;
 
+  FooImpl (FooImpl const &) = delete;
+  FooImpl (FooImpl &&) = delete;
+  FooImpl & operator= (FooImpl const &) = delete;
+  FooImpl & operator= (FooImpl &&) = delete;
+
   //-----------------------------------------------------------
 
   CORBA::Long TestLong(
@@ -738,6 +743,11 @@ public:
   {
     this->interceptor_= interceptor;
   }
+
+  Initialiser (Initialiser const &) = delete;
+  Initialiser (Initialiser &&) = delete;
+  Initialiser & operator= (Initialiser const &) = delete;
+  Initialiser & operator= (Initialiser &&) = delete;
 
   void pre_init(
     PortableInterceptor::ORBInitInfo_ptr

@@ -11,6 +11,11 @@ namespace CosNotifyCommImpl{
   {
   public:
     StructuredPushConsumer () : received_ (false) {};
+
+    StructuredPushConsumer (StructuredPushConsumer const&) = delete;
+    StructuredPushConsumer (StructuredPushConsumer&&) = delete;
+    StructuredPushConsumer& operator= (StructuredPushConsumer const&) = delete;
+    StructuredPushConsumer& operator= (StructuredPushConsumer&&) = delete;
     ~ StructuredPushConsumer () override {};
 
     void push_structured_event(

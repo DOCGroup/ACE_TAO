@@ -83,6 +83,9 @@ namespace ACE
       Session& operator= (Session const &other);
 
       ~Session ();
+
+      Session (Session&& other) = delete;
+      Session& operator= (Session&& other) = delete;
       /// @}
 
       /// The following methods are specific to the Session

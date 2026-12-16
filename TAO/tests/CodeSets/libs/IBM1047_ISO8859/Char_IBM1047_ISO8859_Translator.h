@@ -41,6 +41,11 @@ public:
   /// Virtual destruction
   ~IBM1047_ISO8859 () override;
 
+  IBM1047_ISO8859 (IBM1047_ISO8859 const &) = delete;
+  IBM1047_ISO8859 (IBM1047_ISO8859 &&) = delete;
+  IBM1047_ISO8859 &operator= (IBM1047_ISO8859 const &) = delete;
+  IBM1047_ISO8859 &operator= (IBM1047_ISO8859 &&) = delete;
+
   // = Documented in $ACE_ROOT/ace/CDR_Stream.h
   ACE_CDR::Boolean read_char (ACE_InputCDR &, ACE_CDR::Char &) override;
   ACE_CDR::Boolean read_string (ACE_InputCDR &, ACE_CDR::Char *&) override;

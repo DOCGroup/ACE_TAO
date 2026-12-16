@@ -57,6 +57,11 @@ class Worker : public ACE_Task_Base
 public:
   Worker ();
 
+  Worker (Worker const &) = delete;
+  Worker &operator= (Worker const &) = delete;
+  Worker (Worker &&) = delete;
+  Worker &operator= (Worker &&) = delete;
+
   int svc () override;
 
 private:
@@ -71,6 +76,11 @@ public:
     : orbID_ (orbID)
   {
   }
+
+  MyORBinitializer (MyORBinitializer const &) = delete;
+  MyORBinitializer &operator= (MyORBinitializer const &) = delete;
+  MyORBinitializer (MyORBinitializer &&) = delete;
+  MyORBinitializer &operator= (MyORBinitializer &&) = delete;
 
   void pre_init (PortableInterceptor::ORBInitInfo_ptr) override
   {

@@ -12,6 +12,11 @@ public:
   /// Constructor
   Blocking_Sync_None (CORBA::ORB_ptr orb);
 
+  Blocking_Sync_None (Blocking_Sync_None const &) = delete;
+  Blocking_Sync_None (Blocking_Sync_None &&) = delete;
+  Blocking_Sync_None &operator= (Blocking_Sync_None const &) = delete;
+  Blocking_Sync_None &operator= (Blocking_Sync_None &&) = delete;
+
   // = The skeleton methods
   void slow_operation (Test::Payload const &the_payload,
                        CORBA::ULong sleep_microseconds) override;

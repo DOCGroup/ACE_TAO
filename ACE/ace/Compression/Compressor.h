@@ -100,6 +100,9 @@ public:
 
   virtual ~ACE_Compressor () = default;
 
+  ACE_Compressor (ACE_Compressor &&) = delete;
+  ACE_Compressor &operator= (ACE_Compressor &&) = delete;
+
 protected:
   ACE_Compressor(ACE_CompressorId compressor_id,
                  ACE_UINT32 compression_level = 0); // Must be inherited.

@@ -463,6 +463,9 @@ public:
 
   ACE_Select_Reactor_Impl (bool mask_signals = true);
 
+  ACE_Select_Reactor_Impl (ACE_Select_Reactor_Impl &&) = delete;
+  ACE_Select_Reactor_Impl &operator= (ACE_Select_Reactor_Impl &&) = delete;
+
   friend class ACE_Select_Reactor_Notify;
   friend class ACE_Select_Reactor_Handler_Repository;
 

@@ -10,6 +10,11 @@ public:
   /// Destructor.
   ~TReceiverImplementation () override;
 
+  TReceiverImplementation (TReceiverImplementation const&) = delete;
+  TReceiverImplementation (TReceiverImplementation&&) = delete;
+  TReceiverImplementation& operator= (TReceiverImplementation const&) = delete;
+  TReceiverImplementation& operator= (TReceiverImplementation&&) = delete;
+
   void message (char const* msg) override;
 
   /// Called when the chat server is going away.  The client

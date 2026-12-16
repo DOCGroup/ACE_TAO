@@ -41,6 +41,11 @@ public:
   /// Virtual destruction
   ~WIBM1047_ISO8859 () override;
 
+  WIBM1047_ISO8859 (WIBM1047_ISO8859 const &) = delete;
+  WIBM1047_ISO8859 (WIBM1047_ISO8859 &&) = delete;
+  WIBM1047_ISO8859 &operator= (WIBM1047_ISO8859 const &) = delete;
+  WIBM1047_ISO8859 &operator= (WIBM1047_ISO8859 &&) = delete;
+
   // = Documented in $ACE_ROOT/ace/CDR_Stream.h
   ACE_CDR::Boolean read_wchar (ACE_InputCDR &, ACE_CDR::WChar &) override;
   ACE_CDR::Boolean read_wstring (ACE_InputCDR &, ACE_CDR::WChar *&) override;

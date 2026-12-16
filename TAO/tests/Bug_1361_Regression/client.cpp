@@ -22,6 +22,11 @@ public:
       ACE_Event_Handler::Reference_Counting_Policy::ENABLED);
   }
 
+  Client_Timer (Client_Timer const &) = delete;
+  Client_Timer &operator= (Client_Timer const &) = delete;
+  Client_Timer (Client_Timer &&) = delete;
+  Client_Timer &operator= (Client_Timer &&) = delete;
+
   void activate ()
   {
     ACE_Time_Value tv (150, 0);

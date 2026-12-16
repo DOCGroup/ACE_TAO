@@ -47,6 +47,11 @@ namespace TAO
 
     ~Any_SystemException () override = default;
 
+    Any_SystemException (Any_SystemException const &) = delete;
+    Any_SystemException (Any_SystemException &&) = delete;
+    Any_SystemException &operator= (Any_SystemException const &) = delete;
+    Any_SystemException &operator= (Any_SystemException &&) = delete;
+
     static void insert (CORBA::Any &,
                         _tao_destructor,
                         CORBA::TypeCode_ptr,

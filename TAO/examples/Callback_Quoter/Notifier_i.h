@@ -35,6 +35,11 @@ public:
   /// Destructor.
   ~Notifier_i () override = default;
 
+  Notifier_i (Notifier_i const &) = delete;
+  Notifier_i &operator= (Notifier_i const &) = delete;
+  Notifier_i (Notifier_i &&) = delete;
+  Notifier_i &operator= (Notifier_i &&) = delete;
+
   /// Register a distributed callback handler that is invoked when the
   /// given stock reaches the desired threshold value.
   void register_callback (char const *stock_name,

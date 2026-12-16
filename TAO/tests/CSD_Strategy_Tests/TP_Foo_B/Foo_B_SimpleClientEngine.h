@@ -22,6 +22,11 @@ public:
 
   ~Foo_B_SimpleClientEngine() override = default;
 
+  Foo_B_SimpleClientEngine (Foo_B_SimpleClientEngine const &) = delete;
+  Foo_B_SimpleClientEngine (Foo_B_SimpleClientEngine &&) = delete;
+  Foo_B_SimpleClientEngine & operator= (Foo_B_SimpleClientEngine const &) = delete;
+  Foo_B_SimpleClientEngine & operator= (Foo_B_SimpleClientEngine &&) = delete;
+
   bool execute() override;
 
   static void expected_results(Foo_B_Statistics& stats);

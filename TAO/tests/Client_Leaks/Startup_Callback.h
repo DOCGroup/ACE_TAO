@@ -12,6 +12,11 @@ public:
   /// Constructor
   Startup_Callback ();
 
+  Startup_Callback (Startup_Callback const &) = delete;
+  Startup_Callback (Startup_Callback &&) = delete;
+  Startup_Callback &operator= (Startup_Callback const &) = delete;
+  Startup_Callback &operator= (Startup_Callback &&) = delete;
+
   /// Return 1 if the process has started already
   /**
    * If the process has started then @c the_process returns the object

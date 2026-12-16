@@ -51,6 +51,11 @@ public:
   /// Destructor.
   ~TAO_Thread_Lane_Resources ();
 
+  TAO_Thread_Lane_Resources (TAO_Thread_Lane_Resources const &) = delete;
+  TAO_Thread_Lane_Resources (TAO_Thread_Lane_Resources &&) = delete;
+  TAO_Thread_Lane_Resources &operator= (TAO_Thread_Lane_Resources const &) = delete;
+  TAO_Thread_Lane_Resources &operator= (TAO_Thread_Lane_Resources &&) = delete;
+
   /// Does @a mprofile belong to us?
   int is_collocated (TAO_MProfile const &mprofile);
 

@@ -703,6 +703,9 @@ public:
   /// Close down the ACE_WFMO_Reactor and release all of its resources.
   virtual ~ACE_WFMO_Reactor ();
 
+  ACE_WFMO_Reactor (ACE_WFMO_Reactor &&) = delete;
+  ACE_WFMO_Reactor &operator= (ACE_WFMO_Reactor &&) = delete;
+
   /// @name Event loop drivers
   /// @{
 

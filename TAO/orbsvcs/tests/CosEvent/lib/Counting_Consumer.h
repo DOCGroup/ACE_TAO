@@ -29,6 +29,11 @@ public:
   /// Constructor
   CEC_Counting_Consumer (const char* name);
 
+  CEC_Counting_Consumer (CEC_Counting_Consumer const &) = delete;
+  CEC_Counting_Consumer (CEC_Counting_Consumer &&) = delete;
+  CEC_Counting_Consumer &operator= (CEC_Counting_Consumer const &) = delete;
+  CEC_Counting_Consumer &operator= (CEC_Counting_Consumer &&) = delete;
+
   /// Simple connect/disconnect methods..
   void connect (CosEventChannelAdmin::ConsumerAdmin_ptr consumer_admin);
   void disconnect ();
@@ -72,6 +77,11 @@ public:
   /// Constructor
   CEC_Pull_Counting_Consumer (const char* name);
 
+  CEC_Pull_Counting_Consumer (CEC_Pull_Counting_Consumer const &) = delete;
+  CEC_Pull_Counting_Consumer (CEC_Pull_Counting_Consumer &&) = delete;
+  CEC_Pull_Counting_Consumer &operator= (CEC_Pull_Counting_Consumer const &) = delete;
+  CEC_Pull_Counting_Consumer &operator= (CEC_Pull_Counting_Consumer &&) = delete;
+
   /// Simple connect/disconnect methods..
   void connect (CosEventChannelAdmin::ConsumerAdmin_ptr consumer_admin);
   void disconnect ();
@@ -109,6 +119,11 @@ public:
   /// Create the task...
   CEC_Counting_Consumer_Task (CEC_Pull_Counting_Consumer *consumer,
                               int milliseconds = 0);
+
+  CEC_Counting_Consumer_Task (CEC_Counting_Consumer_Task const &) = delete;
+  CEC_Counting_Consumer_Task (CEC_Counting_Consumer_Task &&) = delete;
+  CEC_Counting_Consumer_Task &operator= (CEC_Counting_Consumer_Task const &) = delete;
+  CEC_Counting_Consumer_Task &operator= (CEC_Counting_Consumer_Task &&) = delete;
 
   int svc () override;
 

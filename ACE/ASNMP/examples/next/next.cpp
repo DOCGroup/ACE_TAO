@@ -42,6 +42,10 @@ public:
 private:
   nextapp(nextapp const&);
 
+  nextapp (nextapp &&) = delete;
+  nextapp &operator= (nextapp const &) = delete;
+  nextapp &operator= (nextapp &&) = delete;
+
   UdpAddress address_;
   Pdu pdu_;                                // construct a request Pdu
   Oid oid_;

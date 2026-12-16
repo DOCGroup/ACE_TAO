@@ -21,6 +21,11 @@ class TLS_Client
   TLS_Client ();
   ~TLS_Client ();
 
+  TLS_Client (TLS_Client const &) = delete;
+  TLS_Client (TLS_Client &&) = delete;
+  TLS_Client &operator= (TLS_Client const &) = delete;
+  TLS_Client &operator= (TLS_Client &&) = delete;
+
   void init (int argc, ACE_TCHAR *argv []);
 
   /// Runs the tests.

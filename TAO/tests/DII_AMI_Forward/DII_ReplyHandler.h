@@ -11,6 +11,11 @@ public:
   DII_ReplyHandler (bool &reply_notifier);
   ~DII_ReplyHandler () override;
 
+  DII_ReplyHandler (DII_ReplyHandler const &) = delete;
+  DII_ReplyHandler (DII_ReplyHandler &&) = delete;
+  DII_ReplyHandler &operator= (DII_ReplyHandler const &) = delete;
+  DII_ReplyHandler &operator= (DII_ReplyHandler &&) = delete;
+
   void handle_response (TAO_InputCDR &incoming) override;
   void handle_excep (TAO_InputCDR &incoming,
                      CORBA::ULong reply_status) override;

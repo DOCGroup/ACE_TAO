@@ -12,6 +12,11 @@ public:
   //Destructor
   ~MessengerHandler () override;
 
+  MessengerHandler (MessengerHandler const &) = delete;
+  MessengerHandler (MessengerHandler &&) = delete;
+  MessengerHandler &operator= (MessengerHandler const &) = delete;
+  MessengerHandler &operator= (MessengerHandler &&) = delete;
+
 void send_message (
     CORBA::Boolean ami_return_val,
     char const * message,

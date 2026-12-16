@@ -25,6 +25,11 @@ public:
   /// Destructor.
   ~Receiver_QoS_Event_Handler () override;
 
+  Receiver_QoS_Event_Handler (Receiver_QoS_Event_Handler const &) = delete;
+  Receiver_QoS_Event_Handler (Receiver_QoS_Event_Handler &&) = delete;
+  Receiver_QoS_Event_Handler &operator= (Receiver_QoS_Event_Handler const &) = delete;
+  Receiver_QoS_Event_Handler &operator= (Receiver_QoS_Event_Handler &&) = delete;
+
   /// Override this to return the handle of the Dgram_Mcast
   /// that we are using.
   ACE_HANDLE get_handle () const override;

@@ -39,6 +39,11 @@ public:
   /// Destructor
   ~Stock_StockBroker_i () override;
 
+  Stock_StockBroker_i (Stock_StockBroker_i const &) = delete;
+  Stock_StockBroker_i (Stock_StockBroker_i &&) = delete;
+  Stock_StockBroker_i &operator= (Stock_StockBroker_i const &) = delete;
+  Stock_StockBroker_i &operator= (Stock_StockBroker_i &&) = delete;
+
   /**
    * Return the StockNameConsumer object created by the Constructor.
    *
@@ -109,6 +114,11 @@ public:
 
   /// Destructor
   ~Stock_StockBrokerHome_i () override;
+
+  Stock_StockBrokerHome_i (Stock_StockBrokerHome_i const &) = delete;
+  Stock_StockBrokerHome_i (Stock_StockBrokerHome_i &&) = delete;
+  Stock_StockBrokerHome_i &operator= (Stock_StockBrokerHome_i const &) = delete;
+  Stock_StockBrokerHome_i &operator= (Stock_StockBrokerHome_i &&) = delete;
 
   /**
    * Return the StockBroker object created by the Constructor.

@@ -37,6 +37,11 @@ public:
   HTTP_Config_Info ();
   ~HTTP_Config_Info ();
 
+  HTTP_Config_Info (HTTP_Config_Info const &) = delete;
+  HTTP_Config_Info (HTTP_Config_Info &&) = delete;
+  HTTP_Config_Info &operator= (HTTP_Config_Info const &) = delete;
+  HTTP_Config_Info &operator= (HTTP_Config_Info &&) = delete;
+
   // Accessors to the information
 
   /// Where the root of the document tree begins.  This prevents

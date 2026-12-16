@@ -12,6 +12,11 @@ public:
   Session_Factory (CORBA::ORB_ptr orb,
                    PortableServer::POA_ptr poa);
 
+  Session_Factory (Session_Factory const &) = delete;
+  Session_Factory (Session_Factory &&) = delete;
+  Session_Factory &operator= (Session_Factory const &) = delete;
+  Session_Factory &operator= (Session_Factory &&) = delete;
+
   // = The skeleton methods
   Test::Session_ptr create_new_session (Test::Callback_ptr cb) override;
 

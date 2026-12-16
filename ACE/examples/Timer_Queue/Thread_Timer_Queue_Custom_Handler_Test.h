@@ -52,6 +52,11 @@ public:
   Custom_Handler_Input_Task (Thread_Timer_Queue *queue,
               Thread_Timer_Queue_Custom_Handler_Test &timer_queue_driver);
 
+  Custom_Handler_Input_Task (Custom_Handler_Input_Task const &) = delete;
+  Custom_Handler_Input_Task (Custom_Handler_Input_Task &&) = delete;
+  Custom_Handler_Input_Task &operator= (Custom_Handler_Input_Task const &) = delete;
+  Custom_Handler_Input_Task &operator= (Custom_Handler_Input_Task &&) = delete;
+
   /// This method runs the event loop in the new thread.
   int svc () override;
 

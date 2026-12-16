@@ -159,6 +159,9 @@ public:
   /// Constructor.
   TAO_ORB_Core (char const* id, ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> g);
 
+  TAO_ORB_Core (TAO_ORB_Core &&) = delete;
+  TAO_ORB_Core &operator= (TAO_ORB_Core &&) = delete;
+
   /// Accessor for the ORB parameters.
   TAO_ORB_Parameters *orb_params ();
 

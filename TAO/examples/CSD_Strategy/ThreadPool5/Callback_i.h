@@ -10,6 +10,11 @@ class Callback_i : public virtual POA_Callback
 
     ~Callback_i() override;
 
+    Callback_i (Callback_i const &) = delete;
+    Callback_i (Callback_i &&) = delete;
+    Callback_i &operator= (Callback_i const &) = delete;
+    Callback_i &operator= (Callback_i &&) = delete;
+
     void test_method (
     ) override;
 };

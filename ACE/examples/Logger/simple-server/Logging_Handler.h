@@ -31,6 +31,11 @@ class Logging_Handler : public ACE_Event_Handler
 public:
   Logging_Handler () = default;
 
+  Logging_Handler (Logging_Handler const &) = delete;
+  Logging_Handler (Logging_Handler &&) = delete;
+  Logging_Handler &operator= (Logging_Handler const &) = delete;
+  Logging_Handler &operator= (Logging_Handler &&) = delete;
+
   /// Initialize the handler.
   virtual int open ();
   virtual int close ();

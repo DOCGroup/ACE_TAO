@@ -68,6 +68,9 @@ namespace TAO
 
     ~PG_Object_Group_Storable () override;
 
+    PG_Object_Group_Storable (PG_Object_Group_Storable &&) = delete;
+    PG_Object_Group_Storable &operator= (PG_Object_Group_Storable &&) = delete;
+
   public:
     /**
      * Indicate that this object group is to be permanently

@@ -21,6 +21,11 @@ class JAWS_Concurrency_Base : public ACE_Task<ACE_SYNCH>
 {
 public:
   JAWS_Concurrency_Base ();
+
+  JAWS_Concurrency_Base (JAWS_Concurrency_Base const &) = delete;
+  JAWS_Concurrency_Base (JAWS_Concurrency_Base &&) = delete;
+  JAWS_Concurrency_Base &operator= (JAWS_Concurrency_Base const &) = delete;
+  JAWS_Concurrency_Base &operator= (JAWS_Concurrency_Base &&) = delete;
   int put (ACE_Message_Block *mb, ACE_Time_Value *tv = nullptr) override;
   int svc () override;
 };
@@ -35,6 +40,11 @@ class JAWS_Dispatch_Policy
 public:
   JAWS_Dispatch_Policy ();
   virtual ~JAWS_Dispatch_Policy ();
+
+  JAWS_Dispatch_Policy (JAWS_Dispatch_Policy const &) = delete;
+  JAWS_Dispatch_Policy (JAWS_Dispatch_Policy &&) = delete;
+  JAWS_Dispatch_Policy &operator= (JAWS_Dispatch_Policy const &) = delete;
+  JAWS_Dispatch_Policy &operator= (JAWS_Dispatch_Policy &&) = delete;
   virtual JAWS_Concurrency_Base * update (void *state = nullptr) = 0;
 };
 
@@ -48,6 +58,11 @@ class JAWS_Dispatcher
 {
 public:
   JAWS_Dispatcher (JAWS_Dispatch_Policy *policy);
+
+  JAWS_Dispatcher (JAWS_Dispatcher const &) = delete;
+  JAWS_Dispatcher (JAWS_Dispatcher &&) = delete;
+  JAWS_Dispatcher &operator= (JAWS_Dispatcher const &) = delete;
+  JAWS_Dispatcher &operator= (JAWS_Dispatcher &&) = delete;
 
   int dispatch (JAWS_IO_Handler *ioh);
 

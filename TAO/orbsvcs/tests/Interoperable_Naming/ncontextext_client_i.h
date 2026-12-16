@@ -26,6 +26,11 @@ class NContextExt_Client_i
   NContextExt_Client_i ();
   ~NContextExt_Client_i ();
 
+  NContextExt_Client_i (NContextExt_Client_i const &) = delete;
+  NContextExt_Client_i (NContextExt_Client_i &&) = delete;
+  NContextExt_Client_i &operator= (NContextExt_Client_i const &) = delete;
+  NContextExt_Client_i &operator= (NContextExt_Client_i &&) = delete;
+
   /// Execute the client example code.
   int run ();
 

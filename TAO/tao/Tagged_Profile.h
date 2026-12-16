@@ -89,6 +89,11 @@ private:
   CORBA::Boolean unmarshall_ref_addr_i (TAO_InputCDR &cdr);
 
 private:
+
+  TAO_Tagged_Profile (TAO_Tagged_Profile const &) = delete;
+  TAO_Tagged_Profile &operator= (TAO_Tagged_Profile const &) = delete;
+  TAO_Tagged_Profile (TAO_Tagged_Profile &&) = delete;
+  TAO_Tagged_Profile &operator= (TAO_Tagged_Profile &&) = delete;
   /// Our ORB Core
   TAO_ORB_Core *orb_core_ {};
 

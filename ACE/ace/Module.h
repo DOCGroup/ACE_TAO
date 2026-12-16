@@ -87,6 +87,11 @@ public:
               void *args = nullptr,
               int flags = M_DELETE);
 
+  ACE_Module (ACE_Module const &) = delete;
+  ACE_Module (ACE_Module &&) = delete;
+  ACE_Module &operator= (ACE_Module const &) = delete;
+  ACE_Module &operator= (ACE_Module &&) = delete;
+
   /**
    * Initialize the module with @a module_name as its identity
    * and @a reader> and @a writer as its tasks.  Previously register

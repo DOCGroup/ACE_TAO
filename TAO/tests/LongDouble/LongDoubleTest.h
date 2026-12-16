@@ -12,6 +12,11 @@ public:
   /// Constructor
   LongDoubleTest (CORBA::ORB_ptr orb);
 
+  LongDoubleTest (LongDoubleTest const &) = delete;
+  LongDoubleTest (LongDoubleTest &&) = delete;
+  LongDoubleTest &operator= (LongDoubleTest const &) = delete;
+  LongDoubleTest &operator= (LongDoubleTest &&) = delete;
+
   // = The skeleton methods
   CORBA::LongDouble get_long_double () override;
 

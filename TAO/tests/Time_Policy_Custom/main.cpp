@@ -29,6 +29,11 @@ public:
       timeout_triggered_ (false)
   {}
 
+  TestHandler (TestHandler const &) = delete;
+  TestHandler (TestHandler &&) = delete;
+  TestHandler & operator= (TestHandler const &) = delete;
+  TestHandler & operator= (TestHandler &&) = delete;
+
   int handle_timeout (const ACE_Time_Value &tv,
                       const void *arg) override;
 

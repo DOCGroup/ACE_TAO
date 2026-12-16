@@ -116,6 +116,11 @@ namespace
     {
       cdr_.reset_byte_order (byte_order_);
     }
+
+    TAO_InputCDRByteOrderGuard (TAO_InputCDRByteOrderGuard const &) = delete;
+    TAO_InputCDRByteOrderGuard & operator= (TAO_InputCDRByteOrderGuard const &) = delete;
+    TAO_InputCDRByteOrderGuard (TAO_InputCDRByteOrderGuard &&) = delete;
+    TAO_InputCDRByteOrderGuard & operator= (TAO_InputCDRByteOrderGuard &&) = delete;
   };
 
   CORBA::ULong const TYPECODE_INDIRECTION = 0xffffffffU;

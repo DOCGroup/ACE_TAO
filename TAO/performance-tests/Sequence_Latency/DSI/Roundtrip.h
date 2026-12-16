@@ -19,6 +19,11 @@ public:
   /// Constructor
   Roundtrip (CORBA::ORB_ptr orb);
 
+  Roundtrip (Roundtrip const &) = delete;
+  Roundtrip (Roundtrip &&) = delete;
+  Roundtrip &operator= (Roundtrip const &) = delete;
+  Roundtrip &operator= (Roundtrip &&) = delete;
+
   // = The DSI methods
   void invoke (CORBA::ServerRequest_ptr request) override;
   CORBA::RepositoryId _primary_interface (

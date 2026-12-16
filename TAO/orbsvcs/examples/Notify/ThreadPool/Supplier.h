@@ -27,6 +27,11 @@ public:
   /// Constructor.
   TAO_Notify_ThreadPool_Supplier (TAO_Notify_ORB_Objects& orb_objects);
 
+  TAO_Notify_ThreadPool_Supplier (TAO_Notify_ThreadPool_Supplier const&) = delete;
+  TAO_Notify_ThreadPool_Supplier (TAO_Notify_ThreadPool_Supplier&&) = delete;
+  TAO_Notify_ThreadPool_Supplier& operator= (TAO_Notify_ThreadPool_Supplier const&) = delete;
+  TAO_Notify_ThreadPool_Supplier& operator= (TAO_Notify_ThreadPool_Supplier&&) = delete;
+
   /// Init
   void init (CosNotifyChannelAdmin::SupplierAdmin_var& admin, int expected_consumer_count, int max_events,
              int proxy_consumer_thread_count);

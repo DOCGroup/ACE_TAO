@@ -120,6 +120,9 @@ private:
 
   Client () = delete;
   Client (Client const &) = delete;
+
+  Client (Client &&) = delete;
+  Client &operator= (Client &&) = delete;
   Client &operator= (Client const &) = delete;
 };
 
@@ -296,6 +299,9 @@ private:
 
   Server () = delete;
   Server (Server const &) = delete;
+
+  Server (Server &&) = delete;
+  Server &operator= (Server &&) = delete;
   Server &operator= (Server const &) = delete;
 };
 

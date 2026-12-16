@@ -35,6 +35,11 @@ class JAWS_IO
 public:
   JAWS_IO ();
   virtual ~JAWS_IO ();
+
+  JAWS_IO (JAWS_IO const &) = delete;
+  JAWS_IO (JAWS_IO &&) = delete;
+  JAWS_IO &operator= (JAWS_IO const &) = delete;
+  JAWS_IO &operator= (JAWS_IO &&) = delete;
   void handler (JAWS_IO_Handler *handler);
 
   virtual void handle (ACE_HANDLE h) = 0;
@@ -129,6 +134,11 @@ public:
 
   ~JAWS_Synch_IO () override;
 
+  JAWS_Synch_IO (JAWS_Synch_IO const &) = delete;
+  JAWS_Synch_IO (JAWS_Synch_IO &&) = delete;
+  JAWS_Synch_IO &operator= (JAWS_Synch_IO const &) = delete;
+  JAWS_Synch_IO &operator= (JAWS_Synch_IO &&) = delete;
+
   void handle (ACE_HANDLE h) override;
   ACE_HANDLE handle () const override;
 
@@ -172,6 +182,11 @@ public:
   JAWS_Asynch_IO ();
 
   ~JAWS_Asynch_IO () override;
+
+  JAWS_Asynch_IO (JAWS_Asynch_IO const &) = delete;
+  JAWS_Asynch_IO (JAWS_Asynch_IO &&) = delete;
+  JAWS_Asynch_IO &operator= (JAWS_Asynch_IO const &) = delete;
+  JAWS_Asynch_IO &operator= (JAWS_Asynch_IO &&) = delete;
 
   void handle (ACE_HANDLE h) override { ACE_Handler::handle (h); };
   ACE_HANDLE handle () const override { return ACE_Handler::handle (); };
@@ -241,6 +256,11 @@ public:
   JAWS_Synch_IO_No_Cache ();
 
   ~JAWS_Synch_IO_No_Cache () override;
+
+  JAWS_Synch_IO_No_Cache (JAWS_Synch_IO_No_Cache const &) = delete;
+  JAWS_Synch_IO_No_Cache (JAWS_Synch_IO_No_Cache &&) = delete;
+  JAWS_Synch_IO_No_Cache &operator= (JAWS_Synch_IO_No_Cache const &) = delete;
+  JAWS_Synch_IO_No_Cache &operator= (JAWS_Synch_IO_No_Cache &&) = delete;
 
   void handle (ACE_HANDLE h) override;
   ACE_HANDLE handle () const override;

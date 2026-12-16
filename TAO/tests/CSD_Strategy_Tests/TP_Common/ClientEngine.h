@@ -22,6 +22,11 @@ public:
   ClientEngine();
   ~ClientEngine() override;
 
+  ClientEngine (ClientEngine const &) = delete;
+  ClientEngine (ClientEngine &&) = delete;
+  ClientEngine & operator= (ClientEngine const &) = delete;
+  ClientEngine & operator= (ClientEngine &&) = delete;
+
   virtual bool execute() = 0;
 };
 

@@ -40,6 +40,10 @@ public:
 private:
   walkapp(walkapp const&);
 
+  walkapp (walkapp &&) = delete;
+  walkapp &operator= (walkapp const &) = delete;
+  walkapp &operator= (walkapp &&) = delete;
+
   UdpAddress address_;
   Pdu pdu_;                                // construct a request Pdu
   Oid oid_;
@@ -142,6 +146,11 @@ public:
    int next(Vb& vb, char *&err_reason);   // return next oid in mib
 
  private:
+
+  MibIter (MibIter const &) = delete;
+  MibIter (MibIter &&) = delete;
+  MibIter &operator= (MibIter const &) = delete;
+  MibIter &operator= (MibIter &&) = delete;
   Snmp *snmp_;
   UdpTarget *target_;
   Pdu pdu_;

@@ -117,6 +117,11 @@ protected:
   int set_tos (int tos);
 
 private:
+
+  TAO_IIOP_Connection_Handler (TAO_IIOP_Connection_Handler const &) = delete;
+  TAO_IIOP_Connection_Handler &operator= (TAO_IIOP_Connection_Handler const &) = delete;
+  TAO_IIOP_Connection_Handler (TAO_IIOP_Connection_Handler &&) = delete;
+  TAO_IIOP_Connection_Handler &operator= (TAO_IIOP_Connection_Handler &&) = delete;
   /// Stores the type of service value.
   int dscp_codepoint_;
 };

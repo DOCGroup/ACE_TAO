@@ -25,6 +25,11 @@ public:
     char const* txt
     );
 
+  MessageImpl (MessageImpl const &) = delete;
+  MessageImpl (MessageImpl &&) = delete;
+  MessageImpl &operator= (MessageImpl const &) = delete;
+  MessageImpl &operator= (MessageImpl &&) = delete;
+
   ::CORBA::ValueBase *_copy_value () override;
 
   ::Message::AddrList* getAddresses() override;

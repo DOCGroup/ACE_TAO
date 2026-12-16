@@ -42,6 +42,9 @@ public:
   Thermometer_impl (CCS::AssetType anum);
   ~Thermometer_impl () override;
 
+  Thermometer_impl (Thermometer_impl&&) = delete;
+  Thermometer_impl& operator= (Thermometer_impl&&) = delete;
+
   static Controller_impl *    m_ctrl; // My controller
   CCS::AssetType const        m_anum; // My asset number
 
@@ -68,6 +71,9 @@ public:
   // Constructor and destructor
   Thermostat_impl (CCS::AssetType anum);
   ~Thermostat_impl () override;
+
+  Thermostat_impl (Thermostat_impl&&) = delete;
+  Thermostat_impl& operator= (Thermostat_impl&&) = delete;
 
 private:
   // Helper functions
@@ -100,6 +106,9 @@ public:
   Controller_impl (PortableServer::POA_ptr poa,
                    char const *            asset_file);
   ~Controller_impl () override;
+
+  Controller_impl (Controller_impl&&) = delete;
+  Controller_impl& operator= (Controller_impl&&) = delete;
 
   // Helper functions to allow access to the object map
   void                add_impl (CCS::AssetType      anum,
@@ -158,6 +167,9 @@ class DeviceLocator_impl :
 {
 public:
   DeviceLocator_impl (Controller_impl * ctrl);
+
+  DeviceLocator_impl (DeviceLocator_impl&&) = delete;
+  DeviceLocator_impl& operator= (DeviceLocator_impl&&) = delete;
 
   PortableServer::Servant
   preinvoke (PortableServer::ObjectId const & oid,

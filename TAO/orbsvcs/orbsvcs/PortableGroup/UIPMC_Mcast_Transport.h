@@ -51,6 +51,11 @@ public:
 
   ~TAO_UIPMC_Mcast_Transport () override;
 
+  TAO_UIPMC_Mcast_Transport (TAO_UIPMC_Mcast_Transport const &) = delete;
+  TAO_UIPMC_Mcast_Transport (TAO_UIPMC_Mcast_Transport &&) = delete;
+  TAO_UIPMC_Mcast_Transport & operator= (TAO_UIPMC_Mcast_Transport const &) = delete;
+  TAO_UIPMC_Mcast_Transport & operator= (TAO_UIPMC_Mcast_Transport &&) = delete;
+
   /// Look for the documentation in Transport.h.
   int handle_input (TAO_Resume_Handle &rh,
                     ACE_Time_Value *max_wait_time = nullptr) override;

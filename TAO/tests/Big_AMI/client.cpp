@@ -65,6 +65,11 @@ public:
   /// Destructor.
   ~Handler () override = default;
 
+  Handler (Handler const &) = delete;
+  Handler &operator= (Handler const &) = delete;
+  Handler (Handler &&) = delete;
+  Handler &operator= (Handler &&) = delete;
+
   /// Get the reply count
   long reply_count () const
   {

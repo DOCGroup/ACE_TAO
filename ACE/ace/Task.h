@@ -64,6 +64,9 @@ public:
 
   ~ACE_Task_Base () override;
 
+  ACE_Task_Base (ACE_Task_Base &&) = delete;
+  ACE_Task_Base &operator= (ACE_Task_Base &&) = delete;
+
   // These methods should be overridden by subclasses if you'd like to
   // provide <Task>-specific initialization and termination behavior.
 

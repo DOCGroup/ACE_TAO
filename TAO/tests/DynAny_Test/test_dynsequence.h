@@ -15,6 +15,11 @@ public:
   Test_DynSequence (CORBA::ORB_var orb, int debug);
   ~Test_DynSequence ();
 
+  Test_DynSequence (Test_DynSequence const&) = delete;
+  Test_DynSequence (Test_DynSequence&&) = delete;
+  Test_DynSequence& operator= (Test_DynSequence const&) = delete;
+  Test_DynSequence& operator= (Test_DynSequence&&) = delete;
+
   char const* test_name () const;
 
   int run_test ();

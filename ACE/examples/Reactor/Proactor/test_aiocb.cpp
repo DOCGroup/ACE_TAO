@@ -39,6 +39,11 @@ public:
   int do_aio ();
 
   ~Test_Aio ();
+
+  Test_Aio (Test_Aio const &) = delete;
+  Test_Aio (Test_Aio &&) = delete;
+  Test_Aio &operator= (Test_Aio const &) = delete;
+  Test_Aio &operator= (Test_Aio &&) = delete;
 private:
   /// Output file descriptor.
   int out_fd_;

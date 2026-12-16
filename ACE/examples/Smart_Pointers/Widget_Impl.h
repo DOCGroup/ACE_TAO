@@ -27,6 +27,11 @@ public:
   /// Destructor.
   ~Widget_Impl () override;
 
+  Widget_Impl (Widget_Impl const &) = delete;
+  Widget_Impl (Widget_Impl &&) = delete;
+  Widget_Impl &operator= (Widget_Impl const &) = delete;
+  Widget_Impl &operator= (Widget_Impl &&) = delete;
+
   /// Add a new part to the widget. The widget takes ownership of the part
   /// object.
   void add_part (Widget_Part *part) override;

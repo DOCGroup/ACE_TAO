@@ -42,6 +42,9 @@ namespace ACE
 
               virtual ~BasicAuthentication();
 
+              BasicAuthentication (BasicAuthentication &&) = delete;
+              BasicAuthentication &operator= (BasicAuthentication &&) = delete;
+
               /// Set user id.
               void user (ACE_CString const& user);
 

@@ -38,6 +38,11 @@ namespace TAO
 
     ~Wait_On_LF_No_Upcall () override = default;
 
+    Wait_On_LF_No_Upcall (Wait_On_LF_No_Upcall const &) = delete;
+    Wait_On_LF_No_Upcall &operator= (Wait_On_LF_No_Upcall const &) = delete;
+    Wait_On_LF_No_Upcall (Wait_On_LF_No_Upcall &&) = delete;
+    Wait_On_LF_No_Upcall &operator= (Wait_On_LF_No_Upcall &&) = delete;
+
     /// @copydoc TAO_Wait_Strategy::wait()
     int wait (ACE_Time_Value *max_wait_time, TAO_Synch_Reply_Dispatcher &rd) override;
 

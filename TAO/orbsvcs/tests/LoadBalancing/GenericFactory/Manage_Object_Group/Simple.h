@@ -23,6 +23,11 @@ public:
          CORBA::Short num,
          char const* loc);
 
+  Simple (Simple const &) = delete;
+  Simple (Simple &&) = delete;
+  Simple &operator= (Simple const &) = delete;
+  Simple &operator= (Simple &&) = delete;
+
   char* get_string () override;
 
   void shutdown () override;

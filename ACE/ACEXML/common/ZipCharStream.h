@@ -37,6 +37,11 @@ public:
   /// Destructor
   ~ACEXML_ZipCharStream () override;
 
+  ACEXML_ZipCharStream (ACEXML_ZipCharStream const &) = delete;
+  ACEXML_ZipCharStream (ACEXML_ZipCharStream &&) = delete;
+  ACEXML_ZipCharStream &operator= (ACEXML_ZipCharStream const &) = delete;
+  ACEXML_ZipCharStream &operator= (ACEXML_ZipCharStream &&) = delete;
+
   /// Open a file.
   int open (ACEXML_Char const *name);
 

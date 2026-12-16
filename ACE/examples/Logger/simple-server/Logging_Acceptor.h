@@ -29,6 +29,11 @@ friend class Logging_Handler;
 public:
   Logging_Acceptor () = default;
 
+  Logging_Acceptor (Logging_Acceptor const &) = delete;
+  Logging_Acceptor (Logging_Acceptor &&) = delete;
+  Logging_Acceptor &operator= (Logging_Acceptor const &) = delete;
+  Logging_Acceptor &operator= (Logging_Acceptor &&) = delete;
+
   /// Initialization.
   int open (ACE_INET_Addr const &a);
 

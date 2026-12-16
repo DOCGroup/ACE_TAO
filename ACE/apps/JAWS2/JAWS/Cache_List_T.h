@@ -25,6 +25,11 @@ public:
 
   ~JAWS_Cache_List ();
 
+  JAWS_Cache_List (JAWS_Cache_List const &) = delete;
+  JAWS_Cache_List (JAWS_Cache_List &&) = delete;
+  JAWS_Cache_List &operator= (JAWS_Cache_List const &) = delete;
+  JAWS_Cache_List &operator= (JAWS_Cache_List &&) = delete;
+
   int is_empty () const;
   int is_full () const;
 

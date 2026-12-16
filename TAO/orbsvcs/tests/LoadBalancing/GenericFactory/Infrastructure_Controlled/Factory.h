@@ -15,6 +15,11 @@ class Factory
 {
 public:
   Factory ();
+
+  Factory (Factory const &) = delete;
+  Factory &operator= (Factory const &) = delete;
+  Factory (Factory &&) = delete;
+  Factory &operator= (Factory &&) = delete;
   /// creates a Test::Simple servant reference.
   /// This reference is then passed as a FactoryInfos property
   /// when the LoadManager creates the object group.

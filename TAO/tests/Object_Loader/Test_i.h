@@ -20,6 +20,11 @@ public:
   /// ctor
   Test_i (PortableServer::POA_ptr poa);
 
+  Test_i (Test_i const &) = delete;
+  Test_i (Test_i &&) = delete;
+  Test_i & operator= (Test_i const &) = delete;
+  Test_i & operator= (Test_i &&) = delete;
+
   CORBA::Long instance_count () override;
 
   void destroy () override;

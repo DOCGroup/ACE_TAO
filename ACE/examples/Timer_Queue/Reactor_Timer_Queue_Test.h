@@ -46,6 +46,11 @@ public:
   Input_Handler (ACE_Timer_Queue *tq,
                  Reactor_Timer_Queue_Test_Driver &timer_queue_driver);
 
+  Input_Handler (Input_Handler const &) = delete;
+  Input_Handler (Input_Handler &&) = delete;
+  Input_Handler &operator= (Input_Handler const &) = delete;
+  Input_Handler &operator= (Input_Handler &&) = delete;
+
   /// Hook method for the <ACE_Reactor> to call whenever there is input
   /// ready to be read.
   int handle_input (ACE_HANDLE) override;

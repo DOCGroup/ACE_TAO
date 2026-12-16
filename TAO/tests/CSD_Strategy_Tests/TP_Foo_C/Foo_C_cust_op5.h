@@ -24,6 +24,11 @@ public:
   void result();
 
 protected:
+
+  Foo_C_cust_op5 (Foo_C_cust_op5 const &) = delete;
+  Foo_C_cust_op5 (Foo_C_cust_op5 &&) = delete;
+  Foo_C_cust_op5 & operator= (Foo_C_cust_op5 const &) = delete;
+  Foo_C_cust_op5 & operator= (Foo_C_cust_op5 &&) = delete;
   void execute_i() override;
   void cancel_i() override;
 

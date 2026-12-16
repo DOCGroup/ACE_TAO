@@ -49,6 +49,11 @@ namespace ACE
       Constraint_Visitor (Monitor_Control_Types::Data const& data);
       ~Constraint_Visitor () override = default;
 
+      Constraint_Visitor (Constraint_Visitor const &) = delete;
+      Constraint_Visitor (Constraint_Visitor &&) = delete;
+      Constraint_Visitor &operator= (Constraint_Visitor const &) = delete;
+      Constraint_Visitor &operator= (Constraint_Visitor &&) = delete;
+
       ACE_CDR::Boolean evaluate_constraint (ETCL_Constraint *root);
 
       int visit_literal (ETCL_Literal_Constraint *) override;

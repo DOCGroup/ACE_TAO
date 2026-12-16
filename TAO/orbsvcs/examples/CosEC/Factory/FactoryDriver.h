@@ -31,6 +31,11 @@ class FactoryDriver
 
   ~FactoryDriver () = default;
 
+  FactoryDriver (FactoryDriver const &) = delete;
+  FactoryDriver (FactoryDriver &&) = delete;
+  FactoryDriver &operator= (FactoryDriver const &) = delete;
+  FactoryDriver &operator= (FactoryDriver &&) = delete;
+
   /// Start the driver.
   int start (int argc, ACE_TCHAR *argv []);
 

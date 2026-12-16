@@ -34,6 +34,11 @@ public:
 
   ~CC_naming_service ();
 
+  CC_naming_service (CC_naming_service const &) = delete;
+  CC_naming_service (CC_naming_service &&) = delete;
+  CC_naming_service &operator= (CC_naming_service const &) = delete;
+  CC_naming_service &operator= (CC_naming_service &&) = delete;
+
   /// Initialization method must be called after first call of Instance()
   /// in order to initialize the object correctly
   void Init (CORBA::ORB_var orb_);

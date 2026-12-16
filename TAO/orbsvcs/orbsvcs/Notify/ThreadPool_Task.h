@@ -45,6 +45,11 @@ public:
   /// Destructor
   ~TAO_Notify_ThreadPool_Task () override;
 
+  TAO_Notify_ThreadPool_Task (TAO_Notify_ThreadPool_Task const &) = delete;
+  TAO_Notify_ThreadPool_Task (TAO_Notify_ThreadPool_Task &&) = delete;
+  TAO_Notify_ThreadPool_Task &operator= (TAO_Notify_ThreadPool_Task const &) = delete;
+  TAO_Notify_ThreadPool_Task &operator= (TAO_Notify_ThreadPool_Task &&) = delete;
+
   /// Call the base class init
   int init (int argc, ACE_TCHAR **argv) override;
 

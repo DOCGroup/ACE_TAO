@@ -71,6 +71,11 @@ public:
   }
 
 private:
+
+  Stdout (Stdout const &) = delete;
+  Stdout (Stdout &&) = delete;
+  Stdout &operator= (Stdout const &) = delete;
+  Stdout &operator= (Stdout &&) = delete;
   ACE_Reactor *reactor_;
   ACE_Message_Block msg_;
 };
@@ -102,6 +107,11 @@ public:
   }
 
 private:
+
+  Stdin (Stdin const &) = delete;
+  Stdin (Stdin &&) = delete;
+  Stdin &operator= (Stdin const &) = delete;
+  Stdin &operator= (Stdin &&) = delete;
   Stdout *out_;
 };
 

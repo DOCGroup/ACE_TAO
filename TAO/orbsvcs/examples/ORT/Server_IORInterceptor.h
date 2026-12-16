@@ -21,6 +21,11 @@ class Server_IORInterceptor
 public:
   Server_IORInterceptor (Gateway::Object_Factory_ptr gateway_object_factory);
 
+  Server_IORInterceptor (Server_IORInterceptor const &) = delete;
+  Server_IORInterceptor (Server_IORInterceptor &&) = delete;
+  Server_IORInterceptor &operator= (Server_IORInterceptor const &) = delete;
+  Server_IORInterceptor &operator= (Server_IORInterceptor &&) = delete;
+
   /**
    * @name Methods Required by the IOR Interceptor Interface
    *

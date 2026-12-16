@@ -25,6 +25,11 @@ public:
   /// Destructor.
   ~Initiator_i () override;
 
+  Initiator_i (Initiator_i const &) = delete;
+  Initiator_i (Initiator_i &&) = delete;
+  Initiator_i &operator= (Initiator_i const &) = delete;
+  Initiator_i &operator= (Initiator_i &&) = delete;
+
   void foo_object_B () override;
 
 private:

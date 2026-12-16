@@ -15,6 +15,11 @@ public:
   Test_DynUnion (CORBA::ORB_var orb, int debug);
   ~Test_DynUnion ();
 
+  Test_DynUnion (Test_DynUnion const&) = delete;
+  Test_DynUnion (Test_DynUnion&&) = delete;
+  Test_DynUnion& operator= (Test_DynUnion const&) = delete;
+  Test_DynUnion& operator= (Test_DynUnion&&) = delete;
+
   char const* test_name () const;
 
   int run_test ();

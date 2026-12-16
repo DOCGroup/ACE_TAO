@@ -25,6 +25,11 @@ public:
   /// Destructor.
   ~Receiver_i () override;
 
+  Receiver_i (Receiver_i const &) = delete;
+  Receiver_i &operator= (Receiver_i const &) = delete;
+  Receiver_i (Receiver_i &&) = delete;
+  Receiver_i &operator= (Receiver_i &&) = delete;
+
   /// Receives a message string.
   void message (char const *msg) override;
 

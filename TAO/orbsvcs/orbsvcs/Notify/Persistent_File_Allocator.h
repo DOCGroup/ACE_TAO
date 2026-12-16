@@ -123,6 +123,11 @@ public:
   Persistent_File_Allocator();
   ~Persistent_File_Allocator();
 
+  Persistent_File_Allocator (Persistent_File_Allocator const&) = delete;
+  Persistent_File_Allocator (Persistent_File_Allocator&&) = delete;
+  Persistent_File_Allocator& operator= (Persistent_File_Allocator const&) = delete;
+  Persistent_File_Allocator& operator= (Persistent_File_Allocator&&) = delete;
+
   bool open (ACE_TCHAR const* filename,
     size_t const block_size = 512);
 

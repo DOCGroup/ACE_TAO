@@ -38,6 +38,11 @@ class Test_Supplier : public POA_RtecEventComm::PushSupplier
 public:
   Test_Supplier (Test_ECG* test, void* cookie);
 
+  Test_Supplier (Test_Supplier const&) = delete;
+  Test_Supplier (Test_Supplier&&) = delete;
+  Test_Supplier& operator= (Test_Supplier const&) = delete;
+  Test_Supplier& operator= (Test_Supplier&&) = delete;
+
   void open (char const* name,
              int event_a, int event_b,
              int message_count,
@@ -101,6 +106,11 @@ class Test_Consumer : public POA_RtecEventComm::PushConsumer
 public:
   Test_Consumer (Test_ECG* test, void *cookie);
 
+  Test_Consumer (Test_Consumer const&) = delete;
+  Test_Consumer (Test_Consumer&&) = delete;
+  Test_Consumer& operator= (Test_Consumer const&) = delete;
+  Test_Consumer& operator= (Test_Consumer&&) = delete;
+
   void open (char const* name,
              int event_a, int event_b,
              RtecEventChannelAdmin::EventChannel_ptr ec);
@@ -134,6 +144,11 @@ class Test_ECG
 {
 public:
   Test_ECG ();
+
+  Test_ECG (Test_ECG const&) = delete;
+  Test_ECG (Test_ECG&&) = delete;
+  Test_ECG& operator= (Test_ECG const&) = delete;
+  Test_ECG& operator= (Test_ECG&&) = delete;
 
   enum {
     /// Maximum number of events stored per consumer.

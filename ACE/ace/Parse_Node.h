@@ -65,6 +65,9 @@ private:
 
 private:
   ACE_Parse_Node (ACE_Parse_Node const&) = delete;
+
+  ACE_Parse_Node (ACE_Parse_Node &&) = delete;
+  ACE_Parse_Node &operator= (ACE_Parse_Node &&) = delete;
   ACE_Parse_Node& operator= (ACE_Parse_Node const&) = delete;
 };
 
@@ -93,6 +96,9 @@ public:
 
 private:
   ACE_Suspend_Node (ACE_Suspend_Node const&) = delete;
+
+  ACE_Suspend_Node (ACE_Suspend_Node &&) = delete;
+  ACE_Suspend_Node &operator= (ACE_Suspend_Node &&) = delete;
   ACE_Suspend_Node& operator= (ACE_Suspend_Node const&) = delete;
 };
 
@@ -121,6 +127,9 @@ public:
 
 private:
   ACE_Resume_Node (ACE_Resume_Node const&) = delete;
+
+  ACE_Resume_Node (ACE_Resume_Node &&) = delete;
+  ACE_Resume_Node &operator= (ACE_Resume_Node &&) = delete;
   ACE_Resume_Node& operator= (ACE_Resume_Node const&) = delete;
 };
 
@@ -149,6 +158,9 @@ public:
 
 private:
   ACE_Remove_Node (ACE_Remove_Node const&) = delete;
+
+  ACE_Remove_Node (ACE_Remove_Node &&) = delete;
+  ACE_Remove_Node &operator= (ACE_Remove_Node &&) = delete;
   ACE_Remove_Node& operator= (ACE_Remove_Node const&) = delete;
 };
 
@@ -184,6 +196,9 @@ private:
 
 private:
   ACE_Static_Node (ACE_Static_Node const&) = delete;
+
+  ACE_Static_Node (ACE_Static_Node &&) = delete;
+  ACE_Static_Node &operator= (ACE_Static_Node &&) = delete;
   ACE_Static_Node& operator= (ACE_Static_Node const&) = delete;
 };
 
@@ -220,6 +235,9 @@ private:
 
 private:
   ACE_Dynamic_Node (ACE_Dynamic_Node const&) = delete;
+
+  ACE_Dynamic_Node (ACE_Dynamic_Node &&) = delete;
+  ACE_Dynamic_Node &operator= (ACE_Dynamic_Node &&) = delete;
   ACE_Dynamic_Node& operator= (ACE_Dynamic_Node const&) = delete;
 };
 
@@ -253,6 +271,9 @@ private:
 
 private:
   ACE_Stream_Node (ACE_Stream_Node const&) = delete;
+
+  ACE_Stream_Node (ACE_Stream_Node &&) = delete;
+  ACE_Stream_Node &operator= (ACE_Stream_Node &&) = delete;
   ACE_Stream_Node& operator= (ACE_Stream_Node const&) = delete;
 };
 
@@ -285,6 +306,9 @@ private:
 
 private:
   ACE_Dummy_Node (ACE_Dummy_Node const&) = delete;
+
+  ACE_Dummy_Node (ACE_Dummy_Node &&) = delete;
+  ACE_Dummy_Node &operator= (ACE_Dummy_Node &&) = delete;
   ACE_Dummy_Node& operator= (ACE_Dummy_Node const&) = delete;
 };
 
@@ -342,6 +366,9 @@ protected:
 
 private:
   ACE_Location_Node (ACE_Location_Node const&) = delete;
+
+  ACE_Location_Node (ACE_Location_Node &&) = delete;
+  ACE_Location_Node &operator= (ACE_Location_Node &&) = delete;
   ACE_Location_Node& operator= (ACE_Location_Node const&) = delete;
 };
 
@@ -375,6 +402,9 @@ private:
 
 private:
   ACE_Object_Node (ACE_Object_Node const&) = delete;
+
+  ACE_Object_Node (ACE_Object_Node &&) = delete;
+  ACE_Object_Node &operator= (ACE_Object_Node &&) = delete;
   ACE_Object_Node& operator= (ACE_Object_Node const&) = delete;
 };
 
@@ -428,6 +458,9 @@ private:
 
 private:
   ACE_Function_Node (ACE_Function_Node const&) = delete;
+
+  ACE_Function_Node (ACE_Function_Node &&) = delete;
+  ACE_Function_Node &operator= (ACE_Function_Node &&) = delete;
   ACE_Function_Node& operator= (ACE_Function_Node const&) = delete;
 };
 
@@ -463,6 +496,9 @@ private:
 
 private:
   ACE_Static_Function_Node (ACE_Static_Function_Node const&) = delete;
+
+  ACE_Static_Function_Node (ACE_Static_Function_Node &&) = delete;
+  ACE_Static_Function_Node &operator= (ACE_Static_Function_Node &&) = delete;
   ACE_Static_Function_Node& operator= (ACE_Static_Function_Node const&) = delete;
 };
 
@@ -489,6 +525,9 @@ public:
 private:
   /// Prevent copying and moving.
   ACE_Service_Type_Factory(ACE_Service_Type_Factory const&) = delete;
+
+  ACE_Service_Type_Factory (ACE_Service_Type_Factory &&) = delete;
+  ACE_Service_Type_Factory &operator= (ACE_Service_Type_Factory &&) = delete;
   ACE_Service_Type_Factory& operator=(ACE_Service_Type_Factory const&) = delete;
 
 private:

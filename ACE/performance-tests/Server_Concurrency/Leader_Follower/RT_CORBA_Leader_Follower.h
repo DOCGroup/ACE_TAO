@@ -48,6 +48,11 @@ public:
   int  end_synchronization ();
 
 private:
+
+  Synchronisers (Synchronisers const &) = delete;
+  Synchronisers &operator= (Synchronisers const &) = delete;
+  Synchronisers (Synchronisers &&) = delete;
+  Synchronisers &operator= (Synchronisers &&) = delete;
   /// The mutex and condition variable that is used for
   /// synchronisation.
   ACE_SYNCH_MUTEX mutex_;
@@ -82,6 +87,11 @@ public:
   int svc () override;
 
 private:
+
+  Leader_Follower_Task (Leader_Follower_Task const &) = delete;
+  Leader_Follower_Task &operator= (Leader_Follower_Task const &) = delete;
+  Leader_Follower_Task (Leader_Follower_Task &&) = delete;
+  Leader_Follower_Task &operator= (Leader_Follower_Task &&) = delete;
   /// Number of messages processed by this thread
   int messages_consumed_;
 

@@ -38,6 +38,11 @@ public:
   TAO_Notify_Constraint_Expr ();
   ~TAO_Notify_Constraint_Expr () override;
 
+  TAO_Notify_Constraint_Expr (TAO_Notify_Constraint_Expr const &) = delete;
+  TAO_Notify_Constraint_Expr (TAO_Notify_Constraint_Expr &&) = delete;
+  TAO_Notify_Constraint_Expr &operator= (TAO_Notify_Constraint_Expr const &) = delete;
+  TAO_Notify_Constraint_Expr &operator= (TAO_Notify_Constraint_Expr &&) = delete;
+
   void save_persistent (
     TAO_Notify::Topology_Saver& saver) override;
 
@@ -78,6 +83,11 @@ public:
 
   /// Destructor
   ~TAO_Notify_ETCL_Filter () override;
+
+  TAO_Notify_ETCL_Filter (TAO_Notify_ETCL_Filter const &) = delete;
+  TAO_Notify_ETCL_Filter (TAO_Notify_ETCL_Filter &&) = delete;
+  TAO_Notify_ETCL_Filter &operator= (TAO_Notify_ETCL_Filter const &) = delete;
+  TAO_Notify_ETCL_Filter &operator= (TAO_Notify_ETCL_Filter &&) = delete;
 
   void save_persistent (TAO_Notify::Topology_Saver& saver) override;
   void load_attrs(TAO_Notify::NVPList const& attrs) override;

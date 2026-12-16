@@ -35,6 +35,11 @@ public:
 
 private:
   Options ();
+
+  Options (Options const &) = delete;
+  Options (Options &&) = delete;
+  Options &operator= (Options const &) = delete;
+  Options &operator= (Options &&) = delete;
   // Ensure Singleton.
 
   static Options *instance_;

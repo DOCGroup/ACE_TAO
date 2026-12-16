@@ -36,6 +36,11 @@ namespace Kokyu
   public:
     Default_Dispatcher_Impl ();
 
+    Default_Dispatcher_Impl (Default_Dispatcher_Impl const &) = delete;
+    Default_Dispatcher_Impl (Default_Dispatcher_Impl &&) = delete;
+    Default_Dispatcher_Impl &operator= (Default_Dispatcher_Impl const &) = delete;
+    Default_Dispatcher_Impl &operator= (Default_Dispatcher_Impl &&) = delete;
+
   private:
     int activate_i () override;
     int init_i (Dispatcher_Attributes const&) override;

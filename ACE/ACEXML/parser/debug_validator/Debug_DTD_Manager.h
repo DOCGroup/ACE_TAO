@@ -21,6 +21,11 @@ public:
 
   ~ACEXML_Debug_DTD_Manager () override;
 
+  ACEXML_Debug_DTD_Manager (ACEXML_Debug_DTD_Manager const &) = delete;
+  ACEXML_Debug_DTD_Manager (ACEXML_Debug_DTD_Manager &&) = delete;
+  ACEXML_Debug_DTD_Manager &operator= (ACEXML_Debug_DTD_Manager const &) = delete;
+  ACEXML_Debug_DTD_Manager &operator= (ACEXML_Debug_DTD_Manager &&) = delete;
+
   /**
    * Acquire a pointer to an element definition builder. The XML parser use
    * this interface to acquire the definition builder and use the builder

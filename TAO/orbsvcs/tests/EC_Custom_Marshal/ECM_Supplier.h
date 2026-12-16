@@ -22,6 +22,11 @@ class Test_Supplier : public ACE_Task<ACE_SYNCH>
 public:
   Test_Supplier (ECMS_Driver *driver);
 
+  Test_Supplier (Test_Supplier const&) = delete;
+  Test_Supplier (Test_Supplier&&) = delete;
+  Test_Supplier& operator= (Test_Supplier const&) = delete;
+  Test_Supplier& operator= (Test_Supplier&&) = delete;
+
   int svc () override;
 
   /// Connect the supplier servant to the event channel.
@@ -66,6 +71,11 @@ class ECMS_Driver
 {
 public:
   ECMS_Driver ();
+
+  ECMS_Driver (ECMS_Driver const&) = delete;
+  ECMS_Driver (ECMS_Driver&&) = delete;
+  ECMS_Driver& operator= (ECMS_Driver const&) = delete;
+  ECMS_Driver& operator= (ECMS_Driver&&) = delete;
 
   enum {
     MAX_SUPPLIERS = 16

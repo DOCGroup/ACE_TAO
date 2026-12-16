@@ -192,6 +192,9 @@ public:
   /// Destructor
   ~ACE_Timer_Hash_T () override;
 
+  ACE_Timer_Hash_T (ACE_Timer_Hash_T &&) = delete;
+  ACE_Timer_Hash_T &operator= (ACE_Timer_Hash_T &&) = delete;
+
   /// True if queue is empty, else false.
   bool is_empty () const override;
 

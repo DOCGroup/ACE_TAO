@@ -23,6 +23,11 @@ public:
   /// Constructor
   EC_Inversion ();
 
+  EC_Inversion (EC_Inversion const &) = delete;
+  EC_Inversion (EC_Inversion&&) = delete;
+  EC_Inversion& operator= (EC_Inversion const &) = delete;
+  EC_Inversion& operator= (EC_Inversion&&) = delete;
+
   // = The EC_Driver methods
   /**
    * Parse the arguments, but override the number of consumers.

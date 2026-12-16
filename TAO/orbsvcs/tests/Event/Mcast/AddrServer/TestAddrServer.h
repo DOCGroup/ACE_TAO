@@ -11,6 +11,11 @@ public:
   TestAddrServer_i (ACE_INET_Addr const& addr,
                     ACE_INET_Addr const& addr6);
 
+  TestAddrServer_i (TestAddrServer_i const&) = delete;
+  TestAddrServer_i (TestAddrServer_i&&) = delete;
+  TestAddrServer_i& operator= (TestAddrServer_i const&) = delete;
+  TestAddrServer_i& operator= (TestAddrServer_i&&) = delete;
+
   void get_addr (const RtecEventComm::EventHeader& header,
                  RtecUDPAdmin::UDP_Addr& address) override;
 

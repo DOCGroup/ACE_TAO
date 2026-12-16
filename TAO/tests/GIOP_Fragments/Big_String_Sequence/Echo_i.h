@@ -22,6 +22,10 @@ public:
 
   ~Echo_i () override = default;
 
+  Echo_i (Echo_i const &) = delete;
+  Echo_i (Echo_i &&) = delete;
+  Echo_i &operator= (Echo_i &&) = delete;
+
   /// Return the result sequences to the cllient.
   Echo::List *return_list () override;
   Echo::WList *return_wlist () override;

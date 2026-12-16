@@ -15,6 +15,11 @@ public:
   /// Constructor
   Server_Task (CORBA::ORB_ptr orb);
 
+  Server_Task (Server_Task const &) = delete;
+  Server_Task (Server_Task &&) = delete;
+  Server_Task &operator= (Server_Task const &) = delete;
+  Server_Task &operator= (Server_Task &&) = delete;
+
   /// The thread entry point
   int svc () override;
 

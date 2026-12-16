@@ -18,6 +18,11 @@ public:
   /// Destructor.
   ~Checkpoint_i () override;
 
+  Checkpoint_i (Checkpoint_i const&) = delete;
+  Checkpoint_i (Checkpoint_i&&) = delete;
+  Checkpoint_i& operator= (Checkpoint_i const&) = delete;
+  Checkpoint_i& operator= (Checkpoint_i&&) = delete;
+
   virtual void put_event (
         Event * e
   );

@@ -101,6 +101,9 @@ public:
   /// Destructor
   ~ACE_Timer_List_T () override;
 
+  ACE_Timer_List_T (ACE_Timer_List_T &&) = delete;
+  ACE_Timer_List_T &operator= (ACE_Timer_List_T &&) = delete;
+
   /// True if queue is empty, else false.
   bool is_empty () const override;
 

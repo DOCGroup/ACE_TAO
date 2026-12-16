@@ -31,6 +31,11 @@ public:
   /// Constructor.
   ServantLocator_i (CORBA::ORB_ptr orb);
 
+  ServantLocator_i (ServantLocator_i const &) = delete;
+  ServantLocator_i &operator= (ServantLocator_i const &) = delete;
+  ServantLocator_i (ServantLocator_i &&) = delete;
+  ServantLocator_i &operator= (ServantLocator_i &&) = delete;
+
   /**
    * This method is invoked by a POA whenever it receives a request
    * for test object that is not currently active.  When the POA is

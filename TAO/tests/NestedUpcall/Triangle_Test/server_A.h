@@ -35,6 +35,11 @@ public:
   /// Destructor
   ~Object_A_Server ();
 
+  Object_A_Server (Object_A_Server const &) = delete;
+  Object_A_Server (Object_A_Server &&) = delete;
+  Object_A_Server &operator= (Object_A_Server const &) = delete;
+  Object_A_Server &operator= (Object_A_Server &&) = delete;
+
   /// Initialize the NestedUpCalls_Server state - parsing arguments and ...
   int init (int argc,
             ACE_TCHAR **argv);

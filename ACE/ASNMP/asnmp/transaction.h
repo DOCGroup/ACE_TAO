@@ -36,6 +36,10 @@ public:
   transaction(ACE_SOCK_Dgram& io);
   ~transaction();
 
+  transaction &operator= (transaction const &) = delete;
+  transaction (transaction &&) = delete;
+  transaction &operator= (transaction &&) = delete;
+
   /// begin polling for values
   int run();
   int run(transaction_result *r); // Async interface, with callback object

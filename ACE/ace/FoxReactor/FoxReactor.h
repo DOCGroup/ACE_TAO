@@ -39,6 +39,9 @@ public:
                  ACE_Sig_Handler * = nullptr);
   ~ACE_FoxReactor () override;
 
+  ACE_FoxReactor (ACE_FoxReactor &&) = delete;
+  ACE_FoxReactor &operator = (ACE_FoxReactor &&) = delete;
+
   void fxapplication(FXApp* a);
 
   // = Timer operations.

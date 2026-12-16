@@ -57,6 +57,11 @@ public:
 
   ~Routing_Slip_Persistence_Manager();
 
+  Routing_Slip_Persistence_Manager (Routing_Slip_Persistence_Manager const &) = delete;
+  Routing_Slip_Persistence_Manager (Routing_Slip_Persistence_Manager &&) = delete;
+  Routing_Slip_Persistence_Manager &operator= (Routing_Slip_Persistence_Manager const &) = delete;
+  Routing_Slip_Persistence_Manager &operator= (Routing_Slip_Persistence_Manager &&) = delete;
+
   /// Set up callbacks
   void set_callback(Persistent_Callback* callback);
 

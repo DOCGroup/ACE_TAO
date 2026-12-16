@@ -46,6 +46,11 @@ public:
   /// Destructor.
   ~Heartbeat_Application () override;
 
+  Heartbeat_Application (Heartbeat_Application const &) = delete;
+  Heartbeat_Application (Heartbeat_Application &&) = delete;
+  Heartbeat_Application &operator= (Heartbeat_Application const &) = delete;
+  Heartbeat_Application &operator= (Heartbeat_Application &&) = delete;
+
   // Initializes the object: connects with EC as a supplier and a
   // consumer and registers with reactor for timeouts.  If init ()
   // completes successfully, shutdown () must be called when this
@@ -88,6 +93,11 @@ private:
   public:
     /// Constructor.
     Timeout_Handler (Heartbeat_Application *recv);
+
+    Timeout_Handler (Timeout_Handler const &) = delete;
+    Timeout_Handler (Timeout_Handler &&) = delete;
+    Timeout_Handler &operator= (Timeout_Handler const &) = delete;
+    Timeout_Handler &operator= (Timeout_Handler &&) = delete;
     /// Reactor callback.
     int handle_timeout (ACE_Time_Value const& tv,
                         void const* act) override;

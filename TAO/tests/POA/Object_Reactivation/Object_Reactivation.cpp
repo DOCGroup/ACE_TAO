@@ -47,6 +47,11 @@ class test_i : public POA_test
 public:
   test_i (ACE_Auto_Event &event);
 
+  test_i (test_i const &) = delete;
+  test_i (test_i &&) = delete;
+  test_i &operator= (test_i const &) = delete;
+  test_i &operator= (test_i &&) = delete;
+
   void deactivate_self () override;
 
 private:
@@ -92,6 +97,11 @@ public:
              PortableServer::Servant servant,
              ACE_CString const &task_id,
              PortableServer::ObjectId const &id);
+
+  Activator (Activator const &) = delete;
+  Activator (Activator &&) = delete;
+  Activator &operator= (Activator const &) = delete;
+  Activator &operator= (Activator &&) = delete;
   int svc () override;
 
 private:
@@ -159,6 +169,11 @@ class Deactivator : public ACE_Task_Base
 {
 public:
   Deactivator (test_ptr t);
+
+  Deactivator (Deactivator const &) = delete;
+  Deactivator (Deactivator &&) = delete;
+  Deactivator &operator= (Deactivator const &) = delete;
+  Deactivator &operator= (Deactivator &&) = delete;
   int svc () override;
 
 private:

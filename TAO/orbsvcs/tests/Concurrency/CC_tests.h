@@ -38,6 +38,11 @@ public:
   /// Destructor
   virtual ~CC_Test ();
 
+  CC_Test (CC_Test const &) = delete;
+  CC_Test (CC_Test &&) = delete;
+  CC_Test &operator= (CC_Test const &) = delete;
+  CC_Test &operator= (CC_Test &&) = delete;
+
   /// Run the test times_to_run number of times. Returns CC_SUCCESS on
   /// success CC_FAIL otherwise.
   virtual int run (int times_to_run = 1) = 0;
@@ -77,6 +82,11 @@ public:
   /// Destructor
   ~Test_Single_Lock_With_Mode () override;
 
+  Test_Single_Lock_With_Mode (Test_Single_Lock_With_Mode const &) = delete;
+  Test_Single_Lock_With_Mode (Test_Single_Lock_With_Mode &&) = delete;
+  Test_Single_Lock_With_Mode &operator= (Test_Single_Lock_With_Mode const &) = delete;
+  Test_Single_Lock_With_Mode &operator= (Test_Single_Lock_With_Mode &&) = delete;
+
   /// Runs the test the specified number of times.
   int run (int times_to_run = 1) override;
 
@@ -104,6 +114,11 @@ public:
 
   /// Destructor
   ~Test_Setup_LockSet () override;
+
+  Test_Setup_LockSet (Test_Setup_LockSet const &) = delete;
+  Test_Setup_LockSet (Test_Setup_LockSet &&) = delete;
+  Test_Setup_LockSet &operator= (Test_Setup_LockSet const &) = delete;
+  Test_Setup_LockSet &operator= (Test_Setup_LockSet &&) = delete;
 
   /// Runs the test the specified number of times.
   int run (int times_to_run = 1) override;
@@ -133,6 +148,11 @@ public:
   /// Destructor
   ~Test_Use_Already_Created_LockSet () override;
 
+  Test_Use_Already_Created_LockSet (Test_Use_Already_Created_LockSet const &) = delete;
+  Test_Use_Already_Created_LockSet (Test_Use_Already_Created_LockSet &&) = delete;
+  Test_Use_Already_Created_LockSet &operator= (Test_Use_Already_Created_LockSet const &) = delete;
+  Test_Use_Already_Created_LockSet &operator= (Test_Use_Already_Created_LockSet &&) = delete;
+
   /// Runs the test the specified number of times.
   int run (int times_to_run = 1) override;
 
@@ -161,6 +181,11 @@ public:
   /// Destructor
   ~Test_Unlock_Already_Created_LockSet () override;
 
+  Test_Unlock_Already_Created_LockSet (Test_Unlock_Already_Created_LockSet const &) = delete;
+  Test_Unlock_Already_Created_LockSet (Test_Unlock_Already_Created_LockSet &&) = delete;
+  Test_Unlock_Already_Created_LockSet &operator= (Test_Unlock_Already_Created_LockSet const &) = delete;
+  Test_Unlock_Already_Created_LockSet &operator= (Test_Unlock_Already_Created_LockSet &&) = delete;
+
   /// Runs the test the specified number of times.
   int run (int times_to_run = 1) override;
 
@@ -185,6 +210,11 @@ public:
 
   /// Destructor
   ~Test_Release_Not_Held_Lock () override;
+
+  Test_Release_Not_Held_Lock (Test_Release_Not_Held_Lock const &) = delete;
+  Test_Release_Not_Held_Lock (Test_Release_Not_Held_Lock &&) = delete;
+  Test_Release_Not_Held_Lock &operator= (Test_Release_Not_Held_Lock const &) = delete;
+  Test_Release_Not_Held_Lock &operator= (Test_Release_Not_Held_Lock &&) = delete;
 
   /// Runs the test the specified number of times.
   int run (int times_to_run = 1) override;

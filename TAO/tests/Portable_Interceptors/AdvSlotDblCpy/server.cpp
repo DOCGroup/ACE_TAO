@@ -197,6 +197,11 @@ public:
   //FUZZ: enable check_for_lack_ACE_OS
 
 private:
+
+  InvokeMeImpl (InvokeMeImpl const &) = delete;
+  InvokeMeImpl (InvokeMeImpl &&) = delete;
+  InvokeMeImpl & operator = (InvokeMeImpl const &) = delete;
+  InvokeMeImpl & operator = (InvokeMeImpl &&) = delete;
   ORB_var orb_;
 };
 
@@ -210,6 +215,11 @@ public:
     : pi_current_( pi_current )
   {
   }
+
+  ReplicaController (ReplicaController const &) = delete;
+  ReplicaController (ReplicaController &&) = delete;
+  ReplicaController & operator = (ReplicaController const &) = delete;
+  ReplicaController & operator = (ReplicaController &&) = delete;
 
   char*
   name () override

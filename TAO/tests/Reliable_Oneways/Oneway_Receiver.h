@@ -12,6 +12,11 @@ public:
   /// Constructor
   Oneway_Receiver (CORBA::ORB_ptr orb);
 
+  Oneway_Receiver (Oneway_Receiver const &) = delete;
+  Oneway_Receiver (Oneway_Receiver &&) = delete;
+  Oneway_Receiver &operator= (Oneway_Receiver const &) = delete;
+  Oneway_Receiver &operator= (Oneway_Receiver &&) = delete;
+
   // = The skeleton methods
   void raise_no_permission () override;
 

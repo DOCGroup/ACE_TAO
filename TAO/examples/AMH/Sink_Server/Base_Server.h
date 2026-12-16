@@ -39,6 +39,11 @@ public:
   // short answer to your question is : I don't know. :)
   virtual ~Base_Server ();
 
+  Base_Server (Base_Server const &) = delete;
+  Base_Server (Base_Server &&) = delete;
+  Base_Server &operator= (Base_Server const &) = delete;
+  Base_Server &operator= (Base_Server &&) = delete;
+
   // Just parse the command line for the output-file (-o) option.
   // return -1 if -o option is not present
   virtual int parse_args ();

@@ -288,6 +288,11 @@ class ICP_Persist
 public:
   ICP_Persist (const char *file);
   ~ICP_Persist ();
+
+  ICP_Persist (ICP_Persist const&) = delete;
+  ICP_Persist (ICP_Persist&&) = delete;
+  ICP_Persist& operator= (ICP_Persist const&) = delete;
+  ICP_Persist& operator= (ICP_Persist&&) = delete;
 private:
   string m_filename;
 };

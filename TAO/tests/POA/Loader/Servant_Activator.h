@@ -56,6 +56,11 @@ public:
                     ACE_TCHAR const *factory_function,
                     ACE_TCHAR const *garbage_collection_function);
 
+  ServantActivator (ServantActivator const &) = delete;
+  ServantActivator &operator= (ServantActivator const &) = delete;
+  ServantActivator (ServantActivator &&) = delete;
+  ServantActivator &operator= (ServantActivator &&) = delete;
+
   /**
    * This method is invoked by a POA with USE_SERVANT_MANAGER and
    * RETAIN policies, whenever it receives a request for a

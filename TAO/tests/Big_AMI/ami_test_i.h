@@ -20,6 +20,11 @@ public:
   /// ctor
   AMI_Test_i (CORBA::ORB_ptr orb);
 
+  AMI_Test_i (AMI_Test_i const &) = delete;
+  AMI_Test_i &operator= (AMI_Test_i const &) = delete;
+  AMI_Test_i (AMI_Test_i &&) = delete;
+  AMI_Test_i &operator= (AMI_Test_i &&) = delete;
+
   // The AMI_Test methods.
   CORBA::Long foo (CORBA::Long_out out_l,
                    CORBA::Long in_l,

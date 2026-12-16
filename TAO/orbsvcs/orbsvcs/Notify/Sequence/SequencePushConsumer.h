@@ -38,6 +38,11 @@ public:
 
   ~TAO_Notify_SequencePushConsumer () override;
 
+  TAO_Notify_SequencePushConsumer (TAO_Notify_SequencePushConsumer const &) = delete;
+  TAO_Notify_SequencePushConsumer (TAO_Notify_SequencePushConsumer &&) = delete;
+  TAO_Notify_SequencePushConsumer &operator= (TAO_Notify_SequencePushConsumer const &) = delete;
+  TAO_Notify_SequencePushConsumer &operator= (TAO_Notify_SequencePushConsumer &&) = delete;
+
   /// Init the Consumer
   void init (CosNotifyComm::SequencePushConsumer_ptr push_consumer);
 

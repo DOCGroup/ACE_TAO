@@ -113,6 +113,11 @@ private:
   int get_listen_point (IIOP::ListenPointList &listen_point_list,
                         TAO_Acceptor *acceptor);
 private:
+
+  TAO_IIOP_Transport (TAO_IIOP_Transport const &) = delete;
+  TAO_IIOP_Transport &operator= (TAO_IIOP_Transport const &) = delete;
+  TAO_IIOP_Transport (TAO_IIOP_Transport &&) = delete;
+  TAO_IIOP_Transport &operator= (TAO_IIOP_Transport &&) = delete;
   /// The connection service handler used for accessing lower layer
   /// communication protocols.
   TAO_IIOP_Connection_Handler *connection_handler_;

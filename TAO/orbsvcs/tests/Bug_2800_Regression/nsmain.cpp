@@ -12,6 +12,11 @@ class TestTask : public ACE_Task_Base
 {
 public:
   TestTask (int argc, ACE_TCHAR **argv);
+
+  TestTask (TestTask const &) = delete;
+  TestTask (TestTask &&) = delete;
+  TestTask &operator= (TestTask const &) = delete;
+  TestTask &operator= (TestTask &&) = delete;
   int svc () override;
 
   int parse_args (int argc, ACE_TCHAR **argv);

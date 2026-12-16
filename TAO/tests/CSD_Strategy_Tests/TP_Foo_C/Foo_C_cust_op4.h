@@ -22,6 +22,11 @@ public:
   ~Foo_C_cust_op4() override;
 
 protected:
+
+  Foo_C_cust_op4 (Foo_C_cust_op4 const &) = delete;
+  Foo_C_cust_op4 (Foo_C_cust_op4 &&) = delete;
+  Foo_C_cust_op4 & operator= (Foo_C_cust_op4 const &) = delete;
+  Foo_C_cust_op4 & operator= (Foo_C_cust_op4 &&) = delete;
   void execute_i() override;
   void cancel_i() override;
 

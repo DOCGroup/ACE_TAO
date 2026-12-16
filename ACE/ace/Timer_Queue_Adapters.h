@@ -55,6 +55,11 @@ public:
    */
   ACE_Async_Timer_Queue_Adapter (ACE_Sig_Set *mask = nullptr);
 
+  ACE_Async_Timer_Queue_Adapter (ACE_Async_Timer_Queue_Adapter const &) = delete;
+  ACE_Async_Timer_Queue_Adapter (ACE_Async_Timer_Queue_Adapter &&) = delete;
+  ACE_Async_Timer_Queue_Adapter &operator= (ACE_Async_Timer_Queue_Adapter const &) = delete;
+  ACE_Async_Timer_Queue_Adapter &operator= (ACE_Async_Timer_Queue_Adapter &&) = delete;
+
   /// Schedule the timer according to the semantics of the
   /// ACE_Timer_List.
   /**
@@ -134,6 +139,11 @@ public:
                                   TQ* timer_queue = nullptr);
 
   ~ACE_Thread_Timer_Queue_Adapter () override;
+
+  ACE_Thread_Timer_Queue_Adapter (ACE_Thread_Timer_Queue_Adapter const &) = delete;
+  ACE_Thread_Timer_Queue_Adapter (ACE_Thread_Timer_Queue_Adapter &&) = delete;
+  ACE_Thread_Timer_Queue_Adapter &operator= (ACE_Thread_Timer_Queue_Adapter const &) = delete;
+  ACE_Thread_Timer_Queue_Adapter &operator= (ACE_Thread_Timer_Queue_Adapter &&) = delete;
 
   /// Schedule the timer according to the semantics of the @c TQ; wakes
   /// up the dispatching thread.

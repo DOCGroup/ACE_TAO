@@ -23,6 +23,11 @@ public:
   Baseline_Lock_Test ();
   virtual ~Baseline_Lock_Test ();
 
+  Baseline_Lock_Test (Baseline_Lock_Test const &) = delete;
+  Baseline_Lock_Test (Baseline_Lock_Test &&) = delete;
+  Baseline_Lock_Test &operator= (Baseline_Lock_Test const &) = delete;
+  Baseline_Lock_Test &operator= (Baseline_Lock_Test &&) = delete;
+
   int acquire () override;
   int release () override;
   // These two method are used to test try_acquire performance.

@@ -49,6 +49,11 @@ public:
   /// Constructor
   EC_Latency_Supplier ();
 
+  EC_Latency_Supplier (EC_Latency_Supplier const &) = delete;
+  EC_Latency_Supplier (EC_Latency_Supplier&&) = delete;
+  EC_Latency_Supplier& operator= (EC_Latency_Supplier const &) = delete;
+  EC_Latency_Supplier& operator= (EC_Latency_Supplier&&) = delete;
+
   void disconnect_push_supplier () override;
 };
 
@@ -58,6 +63,11 @@ class Task : public ACE_Task_Base
 public:
   Task (RtecEventChannelAdmin::ProxyPushConsumer_ptr consumer,
         int iterations);
+
+  Task (Task const &) = delete;
+  Task (Task&&) = delete;
+  Task& operator= (Task const &) = delete;
+  Task& operator= (Task&&) = delete;
 
   /// Return 1 when all the messages have been sent
   int done ();

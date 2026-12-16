@@ -27,6 +27,11 @@ public:
   Subscribe ();
   ~Subscribe ();
 
+  Subscribe (Subscribe const &) = delete;
+  Subscribe &operator= (Subscribe const &) = delete;
+  Subscribe (Subscribe &&) = delete;
+  Subscribe &operator= (Subscribe &&) = delete;
+
   /// Init the Client.
   void init (int argc, ACE_TCHAR *argv []);
 
@@ -114,6 +119,11 @@ public:
   /// Constructor.
   Subscribe_StructuredPushConsumer (Subscribe* subscribe);
 
+  Subscribe_StructuredPushConsumer (Subscribe_StructuredPushConsumer const &) = delete;
+  Subscribe_StructuredPushConsumer &operator= (Subscribe_StructuredPushConsumer const &) = delete;
+  Subscribe_StructuredPushConsumer (Subscribe_StructuredPushConsumer &&) = delete;
+  Subscribe_StructuredPushConsumer &operator= (Subscribe_StructuredPushConsumer &&) = delete;
+
   /// Connect the Consumer to the EventChannel.
   /// Creates a new proxy supplier and connects to it.
   void connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin);
@@ -161,6 +171,11 @@ class Subscribe_StructuredPushSupplier
 public:
   /// Constructor.
   Subscribe_StructuredPushSupplier ();
+
+  Subscribe_StructuredPushSupplier (Subscribe_StructuredPushSupplier const &) = delete;
+  Subscribe_StructuredPushSupplier &operator= (Subscribe_StructuredPushSupplier const &) = delete;
+  Subscribe_StructuredPushSupplier (Subscribe_StructuredPushSupplier &&) = delete;
+  Subscribe_StructuredPushSupplier &operator= (Subscribe_StructuredPushSupplier &&) = delete;
 
   /// Connect the Supplier to the EventChannel.
   /// Creates a new proxy consumer and connects to it.

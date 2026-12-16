@@ -15,6 +15,11 @@ public:
   Parse_HTTP_Request (char const *request = nullptr);
   ~Parse_HTTP_Request ();
 
+  Parse_HTTP_Request (Parse_HTTP_Request const &) = delete;
+  Parse_HTTP_Request (Parse_HTTP_Request &&) = delete;
+  Parse_HTTP_Request &operator= (Parse_HTTP_Request const &) = delete;
+  Parse_HTTP_Request &operator= (Parse_HTTP_Request &&) = delete;
+
   void init (char const *request);
 
   int method () const;

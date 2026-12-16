@@ -31,6 +31,11 @@ public:
   /// Destructor.
   virtual ~Notifier_Handler () = default;
 
+  Notifier_Handler (Notifier_Handler const &) = delete;
+  Notifier_Handler &operator= (Notifier_Handler const &) = delete;
+  Notifier_Handler (Notifier_Handler &&) = delete;
+  Notifier_Handler &operator= (Notifier_Handler &&) = delete;
+
   /// Initialize the client communication endpoint with server.
   int init (int argc, ACE_TCHAR *argv[], ShutdownCallback* _shutdowncallback);
 

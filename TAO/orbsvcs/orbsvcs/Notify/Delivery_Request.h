@@ -64,6 +64,9 @@ public:
   /// a normal destructor.
   ~Delivery_Request ();
 
+  Delivery_Request (Delivery_Request&&) = delete;
+  Delivery_Request& operator= (Delivery_Request&&) = delete;
+
   /// \brief A method to indicate the delivery is complete.
   ///
   /// To be called by the delivery method associated with this delivery request.

@@ -38,6 +38,11 @@ public:
 
   ~PP_Test_Client ();
 
+  PP_Test_Client (PP_Test_Client const &) = delete;
+  PP_Test_Client (PP_Test_Client &&) = delete;
+  PP_Test_Client &operator= (PP_Test_Client const &) = delete;
+  PP_Test_Client &operator= (PP_Test_Client &&) = delete;
+
   /// Execute client example code.
   int run ();
 

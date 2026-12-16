@@ -79,6 +79,11 @@ public:
 
   ~TAO_Object_Adapter ();
 
+  TAO_Object_Adapter (TAO_Object_Adapter const &) = delete;
+  TAO_Object_Adapter &operator= (TAO_Object_Adapter const &) = delete;
+  TAO_Object_Adapter (TAO_Object_Adapter &&) = delete;
+  TAO_Object_Adapter &operator= (TAO_Object_Adapter &&) = delete;
+
   int dispatch_servant (TAO::ObjectKey const &key,
                         TAO_ServerRequest &req,
                         CORBA::Object_out forward_to);

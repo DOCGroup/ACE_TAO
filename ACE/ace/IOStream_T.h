@@ -116,6 +116,11 @@ public:
   /// to the <iostream> base class;
   ~ACE_IOStream () override;
 
+  ACE_IOStream (ACE_IOStream const &) = delete;
+  ACE_IOStream (ACE_IOStream &&) = delete;
+  ACE_IOStream &operator= (ACE_IOStream const &) = delete;
+  ACE_IOStream &operator= (ACE_IOStream &&) = delete;
+
   /// The only ambiguity in the multiple inheritance is the @c close()
   /// function.
   virtual int close ();

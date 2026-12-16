@@ -20,6 +20,11 @@ public:
   /// Constructor
   Receiver (CORBA::ORB_ptr orb);
 
+  Receiver (Receiver const &) = delete;
+  Receiver (Receiver &&) = delete;
+  Receiver &operator= (Receiver const &) = delete;
+  Receiver &operator= (Receiver &&) = delete;
+
   /// Print out the results
   void dump_results ();
 

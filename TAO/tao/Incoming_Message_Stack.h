@@ -41,6 +41,9 @@ public:
   /// destructor, releases all elements on stack
   ~Incoming_Message_Stack() ;
 
+  Incoming_Message_Stack (Incoming_Message_Stack &&) = delete;
+  Incoming_Message_Stack &operator= (Incoming_Message_Stack &&) = delete;
+
   /// pushing a new element onto stack,
   /// @a data must be a valid pointer, not NULL
   void push(TAO_Queued_Data *data);

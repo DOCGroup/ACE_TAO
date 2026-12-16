@@ -24,6 +24,11 @@ public:
   Policy_Tester () = default;
   ~Policy_Tester () = default;
 
+  Policy_Tester (Policy_Tester const &) = delete;
+  Policy_Tester (Policy_Tester &&) = delete;
+  Policy_Tester &operator= (Policy_Tester const &) = delete;
+  Policy_Tester &operator= (Policy_Tester &&) = delete;
+
   /// Runs the test.
   void run ();
 

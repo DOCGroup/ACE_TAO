@@ -10,6 +10,11 @@ public:
   Messenger_i (CORBA::ORB_ptr orb);
   ~Messenger_i () override;
 
+  Messenger_i (Messenger_i const &) = delete;
+  Messenger_i &operator= (Messenger_i const &) = delete;
+  Messenger_i (Messenger_i &&) = delete;
+  Messenger_i &operator= (Messenger_i &&) = delete;
+
  CORBA::Boolean send_message (
     char const * user_name,
     char const * subject,

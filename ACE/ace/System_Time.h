@@ -53,6 +53,11 @@ public:
 
   ~ACE_System_Time ();
 
+  ACE_System_Time (ACE_System_Time const &) = delete;
+  ACE_System_Time (ACE_System_Time &&) = delete;
+  ACE_System_Time &operator= (ACE_System_Time const &) = delete;
+  ACE_System_Time &operator= (ACE_System_Time &&) = delete;
+
   /// Get the local system time, i.e., the value returned by
   /// ACE_OS::time().
   static int get_local_system_time (time_t & time_out);

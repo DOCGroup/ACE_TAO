@@ -27,6 +27,11 @@ public:
   {
   }
 
+  Roundtrip_Task (Roundtrip_Task const &) = delete;
+  Roundtrip_Task (Roundtrip_Task &&) = delete;
+  Roundtrip_Task &operator= (Roundtrip_Task const &) = delete;
+  Roundtrip_Task &operator= (Roundtrip_Task &&) = delete;
+
   virtual void run_test () = 0;
 
   int svc () override

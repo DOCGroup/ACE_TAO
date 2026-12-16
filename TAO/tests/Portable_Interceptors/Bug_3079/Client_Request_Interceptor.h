@@ -31,6 +31,11 @@ public:
                               char const *first_forward_str,
                               char const *second_forward_str);
 
+  Client_Request_Interceptor (Client_Request_Interceptor const &) = delete;
+  Client_Request_Interceptor (Client_Request_Interceptor &&) = delete;
+  Client_Request_Interceptor &operator= (Client_Request_Interceptor const &) = delete;
+  Client_Request_Interceptor &operator= (Client_Request_Interceptor &&) = delete;
+
   /**
    * @name Methods Required by the Client Request Interceptor
    * Interface

@@ -12,6 +12,11 @@ public:
   /// Constructor
   Shutdown_Helper (CORBA::ORB_ptr orb);
 
+  Shutdown_Helper (Shutdown_Helper const &) = delete;
+  Shutdown_Helper (Shutdown_Helper &&) = delete;
+  Shutdown_Helper &operator= (Shutdown_Helper const &) = delete;
+  Shutdown_Helper &operator= (Shutdown_Helper &&) = delete;
+
   // = The skeleton methods
   void shutdown () override;
 

@@ -21,6 +21,11 @@ public:
   Util_Thread (Task_State *,
                ACE_Thread_Manager *thr_mgr);
 
+  Util_Thread (Util_Thread const &) = delete;
+  Util_Thread (Util_Thread &&) = delete;
+  Util_Thread &operator= (Util_Thread const &) = delete;
+  Util_Thread &operator= (Util_Thread &&) = delete;
+
   /// The thread entry point function.
   int svc () override;
 

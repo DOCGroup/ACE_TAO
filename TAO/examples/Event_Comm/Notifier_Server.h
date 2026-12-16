@@ -26,6 +26,11 @@ public:
   /// Destructor.
   ~Notifier_Server ();
 
+  Notifier_Server (Notifier_Server const &) = delete;
+  Notifier_Server &operator= (Notifier_Server const &) = delete;
+  Notifier_Server (Notifier_Server &&) = delete;
+  Notifier_Server &operator= (Notifier_Server &&) = delete;
+
   /// Initialize the Server state.
  int init (int argc, ACE_TCHAR *argv[]);
 

@@ -37,6 +37,11 @@ public:
   /// Constructor
   EC_Schedule ();
 
+  EC_Schedule (EC_Schedule const &) = delete;
+  EC_Schedule &operator= (EC_Schedule const &) = delete;
+  EC_Schedule (EC_Schedule &&) = delete;
+  EC_Schedule &operator= (EC_Schedule &&) = delete;
+
   // = The EC_Driver methods
   /// add some command line args to change the scheduling service to
   /// use.

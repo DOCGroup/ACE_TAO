@@ -27,6 +27,11 @@ public:
   /// Destructor.
   ~MT_Object_i () override;
 
+  MT_Object_i (MT_Object_i const &) = delete;
+  MT_Object_i (MT_Object_i &&) = delete;
+  MT_Object_i &operator= (MT_Object_i const &) = delete;
+  MT_Object_i &operator= (MT_Object_i &&) = delete;
+
   CORBA::Long yadda (CORBA::Long hop_count,
                      MT_Object_ptr partner) override;
 };

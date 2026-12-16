@@ -44,6 +44,11 @@ namespace TAO
 
     ~PG_Group_List_Store ();
 
+    PG_Group_List_Store (PG_Group_List_Store const &) = delete;
+    PG_Group_List_Store (PG_Group_List_Store &&) = delete;
+    PG_Group_List_Store &operator= (PG_Group_List_Store const &) = delete;
+    PG_Group_List_Store &operator= (PG_Group_List_Store &&) = delete;
+
     /**
      * Return a group ID that can be used for creating a new object group.
      */

@@ -11,6 +11,11 @@ class TestEventConsumer_i : public virtual POA_CosEventComm::PushConsumer
 public:
   TestEventConsumer_i (CORBA::ORB_ptr orb, bool hang);
 
+  TestEventConsumer_i (TestEventConsumer_i const &) = delete;
+  TestEventConsumer_i (TestEventConsumer_i &&) = delete;
+  TestEventConsumer_i &operator= (TestEventConsumer_i const &) = delete;
+  TestEventConsumer_i &operator= (TestEventConsumer_i &&) = delete;
+
   // Override operations from PushConsumer interface.
   void push (CORBA::Any const &data) override;
 
@@ -22,6 +27,11 @@ public:
   {
     ORB_task (CORBA::ORB_ptr orb) : orb_ (CORBA::ORB::_duplicate (orb))
     {}
+
+    ORB_task (ORB_task const &) = delete;
+    ORB_task (ORB_task &&) = delete;
+    ORB_task &operator= (ORB_task const &) = delete;
+    ORB_task &operator= (ORB_task &&) = delete;
 
     CORBA::ORB_var orb_;
 

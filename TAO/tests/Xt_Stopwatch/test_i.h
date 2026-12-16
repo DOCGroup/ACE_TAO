@@ -21,6 +21,11 @@ public:
   /// ctor
   Stopwatch_imp (CORBA::ORB_ptr, Timer_imp *);
 
+  Stopwatch_imp (Stopwatch_imp const &) = delete;
+  Stopwatch_imp &operator= (Stopwatch_imp const &) = delete;
+  Stopwatch_imp (Stopwatch_imp &&) = delete;
+  Stopwatch_imp &operator= (Stopwatch_imp &&) = delete;
+
   // = The Simple_Server methods.
   void start () override;
 

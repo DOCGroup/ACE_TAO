@@ -75,6 +75,9 @@ public:
   /// Close down the message queue and release all resources.
   virtual ~ACE_Message_Queue_Base () = default;
 
+  ACE_Message_Queue_Base (ACE_Message_Queue_Base &&) = delete;
+  ACE_Message_Queue_Base &operator= (ACE_Message_Queue_Base &&) = delete;
+
   /// @name Enqueue and dequeue methods
   /// @{
 

@@ -83,6 +83,11 @@ public:
 
   ImR_Activator_i ();
 
+  ImR_Activator_i (ImR_Activator_i const &) = delete;
+  ImR_Activator_i &operator= (ImR_Activator_i const &) = delete;
+  ImR_Activator_i (ImR_Activator_i &&) = delete;
+  ImR_Activator_i &operator= (ImR_Activator_i &&) = delete;
+
   void start_server (char const* name,
                      char const* cmdline,
                      char const* dir,

@@ -58,6 +58,11 @@ public:
   int  end_synchronization ();
 
 private:
+
+  Synchronisers (Synchronisers const &) = delete;
+  Synchronisers &operator= (Synchronisers const &) = delete;
+  Synchronisers (Synchronisers &&) = delete;
+  Synchronisers &operator= (Synchronisers &&) = delete;
   /// The mutex that is used for synchronisation.
   ACE_SYNCH_MUTEX mutex_;
 
@@ -82,6 +87,11 @@ public:
   int svc () override;
 
 private:
+
+  Input_Task (Input_Task const &) = delete;
+  Input_Task &operator= (Input_Task const &) = delete;
+  Input_Task (Input_Task &&) = delete;
+  Input_Task &operator= (Input_Task &&) = delete;
   /// Our referance to Synchronisers
   Synchronisers &synch_;
 };
@@ -106,6 +116,11 @@ public:
   int put (ACE_Message_Block *, ACE_Time_Value * = nullptr) override;
 
 private:
+
+  Output_Task (Output_Task const &) = delete;
+  Output_Task &operator= (Output_Task const &) = delete;
+  Output_Task (Output_Task &&) = delete;
+  Output_Task &operator= (Output_Task &&) = delete;
   /// Our referance to Synchronisers
   Synchronisers &synch_;
 };
@@ -129,6 +144,11 @@ public:
   /// Processed messages
   int processed ();
 private:
+
+  Worker_Task (Worker_Task const &) = delete;
+  Worker_Task &operator= (Worker_Task const &) = delete;
+  Worker_Task (Worker_Task &&) = delete;
+  Worker_Task &operator= (Worker_Task &&) = delete;
   /// Our referance to Synchronisers
   Synchronisers &synch_;
 

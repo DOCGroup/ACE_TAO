@@ -66,6 +66,11 @@ public:
   bool got_object_not_exist () const;
 
 private:
+
+  Worker (Worker const &) = delete;
+  Worker (Worker &&) = delete;
+  Worker &operator= (Worker const &) = delete;
+  Worker &operator= (Worker &&) = delete;
   CORBA::ORB_var orb_;
   // The ORB reference
   bool got_object_not_exist_;

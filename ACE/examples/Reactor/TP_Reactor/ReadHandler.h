@@ -55,6 +55,11 @@ class ReadHandler : public ACE_Event_Handler {
          */
         ~ReadHandler() override;
 
+        ReadHandler(ReadHandler const &) = delete;
+        ReadHandler(ReadHandler &&) = delete;
+        ReadHandler &operator= (ReadHandler const &) = delete;
+        ReadHandler &operator= (ReadHandler &&) = delete;
+
         /**
          * Provide access to the internal stream socket.
          */

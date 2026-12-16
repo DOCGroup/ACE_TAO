@@ -13,6 +13,11 @@ class Test_i : public POA_Test
 {
 public:
   Test_i (CORBA::ORB_ptr orb);
+
+  Test_i (Test_i const &) = delete;
+  Test_i (Test_i &&) = delete;
+  Test_i &operator= (Test_i const &) = delete;
+  Test_i &operator= (Test_i &&) = delete;
   // ctor
 
   void test_method () override;
@@ -88,6 +93,11 @@ class Task : public ACE_Task_Base
 public:
   Task (ACE_Thread_Manager &thread_manager,
         CORBA::ORB_ptr orb);
+
+  Task (Task const &) = delete;
+  Task (Task &&) = delete;
+  Task &operator= (Task const &) = delete;
+  Task &operator= (Task &&) = delete;
 
   int svc () override;
 

@@ -10,6 +10,11 @@ public:
   // Constructor
   MessengerShutdownTimer (CORBA::ORB_ptr orb);
 
+  MessengerShutdownTimer (MessengerShutdownTimer const &) = delete;
+  MessengerShutdownTimer (MessengerShutdownTimer &&) = delete;
+  MessengerShutdownTimer &operator= (MessengerShutdownTimer const &) = delete;
+  MessengerShutdownTimer &operator= (MessengerShutdownTimer &&) = delete;
+
   int handle_timeout (
     const ACE_Time_Value & current_time,
     const void * act) override;

@@ -56,6 +56,9 @@ public:
   public:
     ACE_Malloc_Header ();
 
+    ACE_Malloc_Header (ACE_Malloc_Header &&) = delete;
+    ACE_Malloc_Header &operator= (ACE_Malloc_Header &&) = delete;
+
     /// Points to next block if on free list.
     MALLOC_HEADER_PTR next_block_;
 
@@ -105,6 +108,9 @@ public:
     ACE_Name_Node ();
 
     ~ACE_Name_Node ();
+
+    ACE_Name_Node (ACE_Name_Node &&) = delete;
+    ACE_Name_Node &operator= (ACE_Name_Node &&) = delete;
 
     /// Initialize a name node pointer.
     static void init_ptr (NAME_NODE_PTR *ptr,

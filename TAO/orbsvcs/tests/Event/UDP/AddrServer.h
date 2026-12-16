@@ -29,6 +29,11 @@ public:
   /// Constructor
   AddrServer (ACE_INET_Addr const& addr);
 
+  AddrServer (AddrServer const &) = delete;
+  AddrServer (AddrServer&&) = delete;
+  AddrServer& operator= (AddrServer const &) = delete;
+  AddrServer& operator= (AddrServer&&) = delete;
+
   // = The RtecUDPAdmin::AddrServer methods
   void get_addr (const RtecEventComm::EventHeader& header,
                  RtecUDPAdmin::UDP_Addr_out addr) override;

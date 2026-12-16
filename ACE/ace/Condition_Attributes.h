@@ -48,6 +48,9 @@ public:
 
   ~ACE_Condition_Attributes_T () = default;
 
+  ACE_Condition_Attributes_T (ACE_Condition_Attributes_T &&) = delete;
+  ACE_Condition_Attributes_T &operator= (ACE_Condition_Attributes_T &&) = delete;
+
 private:
   void operator= (const ACE_Condition_Attributes_T<TIME_POLICY> &) = delete;
   ACE_Condition_Attributes_T (const ACE_Condition_Attributes_T<TIME_POLICY> &) = delete;

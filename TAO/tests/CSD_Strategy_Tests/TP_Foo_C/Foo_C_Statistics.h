@@ -12,6 +12,11 @@ class CSD_TP_Foo_C_Export Foo_C_Statistics
 
     virtual ~Foo_C_Statistics();
 
+    Foo_C_Statistics (Foo_C_Statistics const &) = delete;
+    Foo_C_Statistics (Foo_C_Statistics &&) = delete;
+    Foo_C_Statistics & operator= (Foo_C_Statistics const &) = delete;
+    Foo_C_Statistics & operator= (Foo_C_Statistics &&) = delete;
+
     void expected(unsigned op_num, unsigned count, bool remote_client);
     void actual(unsigned op_num, unsigned count);
     void actual_in_values(unsigned op_num, LongVector lv);

@@ -20,6 +20,11 @@ public:
   /// Destructor
   virtual ~Stopwatch_display ();
 
+  Stopwatch_display (Stopwatch_display const &) = delete;
+  Stopwatch_display &operator= (Stopwatch_display const &) = delete;
+  Stopwatch_display (Stopwatch_display &&) = delete;
+  Stopwatch_display &operator= (Stopwatch_display &&) = delete;
+
   /// Manage the widget
   virtual void manage ();
 

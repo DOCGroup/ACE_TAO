@@ -12,6 +12,11 @@ public:
   /// Constructor
   Worker_Thread (CORBA::ORB_ptr orb);
 
+  Worker_Thread (Worker_Thread const &) = delete;
+  Worker_Thread (Worker_Thread &&) = delete;
+  Worker_Thread &operator= (Worker_Thread const &) = delete;
+  Worker_Thread &operator= (Worker_Thread &&) = delete;
+
   // = The service method
   int svc () override;
 

@@ -39,6 +39,11 @@ public:
   /// Constructor.
   Worker ();
 
+  Worker (Worker const&) = delete;
+  Worker (Worker&&) = delete;
+  Worker& operator= (Worker const&) = delete;
+  Worker& operator= (Worker&&) = delete;
+
   void orb (CORBA::ORB_ptr orb);
 
   /// The thread entry point.
@@ -64,6 +69,11 @@ class RedGreen_Test
  public:
   // = Initialization
   RedGreen_Test ();
+
+  RedGreen_Test (RedGreen_Test const&) = delete;
+  RedGreen_Test (RedGreen_Test&&) = delete;
+  RedGreen_Test& operator= (RedGreen_Test const&) = delete;
+  RedGreen_Test& operator= (RedGreen_Test&&) = delete;
 
   int parse_args (int argc,
                   ACE_TCHAR *argv[]);
@@ -161,6 +171,11 @@ public:
   /// Constructor.
   RedGreen_Test_StructuredPushConsumer (RedGreen_Test* RedGreen_Test);
 
+  RedGreen_Test_StructuredPushConsumer (RedGreen_Test_StructuredPushConsumer const&) = delete;
+  RedGreen_Test_StructuredPushConsumer (RedGreen_Test_StructuredPushConsumer&&) = delete;
+  RedGreen_Test_StructuredPushConsumer& operator= (RedGreen_Test_StructuredPushConsumer const&) = delete;
+  RedGreen_Test_StructuredPushConsumer& operator= (RedGreen_Test_StructuredPushConsumer&&) = delete;
+
   /// Connect the Consumer to the EventChannel.
   /// Creates a new proxy supplier and connects to it.
   void connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin);
@@ -218,6 +233,11 @@ class SlowConsumer : public RedGreen_Test_StructuredPushConsumer
 public:
   SlowConsumer (RedGreen_Test* RedGreen_Test);
 
+  SlowConsumer (SlowConsumer const&) = delete;
+  SlowConsumer (SlowConsumer&&) = delete;
+  SlowConsumer& operator= (SlowConsumer const&) = delete;
+  SlowConsumer& operator= (SlowConsumer&&) = delete;
+
   void push_structured_event (
       CosNotification::StructuredEvent const & notification) override;
 };
@@ -229,6 +249,11 @@ class RedGreen_Test_StructuredPushSupplier
 public:
   /// Constructor.
   RedGreen_Test_StructuredPushSupplier ();
+
+  RedGreen_Test_StructuredPushSupplier (RedGreen_Test_StructuredPushSupplier const&) = delete;
+  RedGreen_Test_StructuredPushSupplier (RedGreen_Test_StructuredPushSupplier&&) = delete;
+  RedGreen_Test_StructuredPushSupplier& operator= (RedGreen_Test_StructuredPushSupplier const&) = delete;
+  RedGreen_Test_StructuredPushSupplier& operator= (RedGreen_Test_StructuredPushSupplier&&) = delete;
 
   /// Connect the Supplier to the EventChannel.
   /// Creates a new proxy supplier and connects to it.

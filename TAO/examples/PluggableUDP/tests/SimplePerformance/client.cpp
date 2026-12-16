@@ -61,6 +61,11 @@ public:
 
   virtual ~Client () {};
 
+  Client (Client const &) = delete;
+  Client &operator= (Client const &) = delete;
+  Client (Client &&) = delete;
+  Client &operator= (Client &&) = delete;
+
   /// The thread entry point.
   virtual int svc ();
 

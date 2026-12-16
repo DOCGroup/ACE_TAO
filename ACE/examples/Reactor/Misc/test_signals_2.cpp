@@ -122,6 +122,11 @@ public:
                   "register_handler"));
   }
 
+  Sig_Handler_1 (Sig_Handler_1 const &) = delete;
+  Sig_Handler_1 (Sig_Handler_1 &&) = delete;
+  Sig_Handler_1 &operator= (Sig_Handler_1 const &) = delete;
+  Sig_Handler_1 &operator= (Sig_Handler_1 &&) = delete;
+
   // @@ Note that this code is not portable to all OS platforms since
   // it does print statements within the signal handler.
   int handle_signal (int signum, siginfo_t *, ucontext_t *) override

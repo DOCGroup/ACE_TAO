@@ -35,6 +35,11 @@ public:
   /// Destructor
   ~TAO_Notify_Tests_RT_Test_Filter () override;
 
+  TAO_Notify_Tests_RT_Test_Filter (TAO_Notify_Tests_RT_Test_Filter const&) = delete;
+  TAO_Notify_Tests_RT_Test_Filter (TAO_Notify_Tests_RT_Test_Filter&&) = delete;
+  TAO_Notify_Tests_RT_Test_Filter& operator= (TAO_Notify_Tests_RT_Test_Filter const&) = delete;
+  TAO_Notify_Tests_RT_Test_Filter& operator= (TAO_Notify_Tests_RT_Test_Filter&&) = delete;
+
 protected:
   char * constraint_grammar () override;
 

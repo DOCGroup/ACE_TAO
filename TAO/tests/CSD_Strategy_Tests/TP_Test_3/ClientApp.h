@@ -17,6 +17,11 @@ class ClientApp : public TestAppBase
     ~ClientApp() override;
 
   protected:
+
+    ClientApp (ClientApp const &) = delete;
+    ClientApp (ClientApp &&) = delete;
+    ClientApp & operator= (ClientApp const &) = delete;
+    ClientApp & operator= (ClientApp &&) = delete;
     int run_i(int argc, ACE_TCHAR* argv[]) override;
 
 

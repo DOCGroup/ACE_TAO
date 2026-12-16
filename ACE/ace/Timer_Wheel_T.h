@@ -109,6 +109,11 @@ public:
   /// Destructor
   ~ACE_Timer_Wheel_T () override;
 
+  ACE_Timer_Wheel_T (ACE_Timer_Wheel_T const &) = delete;
+  ACE_Timer_Wheel_T (ACE_Timer_Wheel_T &&) = delete;
+  ACE_Timer_Wheel_T &operator= (ACE_Timer_Wheel_T const &) = delete;
+  ACE_Timer_Wheel_T &operator= (ACE_Timer_Wheel_T &&) = delete;
+
   /// True if queue is empty, else false.
   bool is_empty () const override;
 

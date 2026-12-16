@@ -65,6 +65,11 @@ public:
   int release ();
 
 private:
+
+  Thread_Mutex (Thread_Mutex const &) = delete;
+  Thread_Mutex &operator= (Thread_Mutex const &) = delete;
+  Thread_Mutex (Thread_Mutex &&) = delete;
+  Thread_Mutex &operator= (Thread_Mutex &&) = delete;
   ACE_mutex_t mutex_;
 };
 
@@ -113,6 +118,11 @@ public:
   int release () override;
 
 private:
+
+  Thread_Mutex_Derived (Thread_Mutex_Derived const &) = delete;
+  Thread_Mutex_Derived &operator= (Thread_Mutex_Derived const &) = delete;
+  Thread_Mutex_Derived (Thread_Mutex_Derived &&) = delete;
+  Thread_Mutex_Derived &operator= (Thread_Mutex_Derived &&) = delete;
   ACE_mutex_t mutex_;
 };
 

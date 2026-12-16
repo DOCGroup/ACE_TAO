@@ -9,6 +9,11 @@ class MY_Stub_Export Smart_Diamond_Top_Factory : public virtual Diamond::TAO_Dia
 public:
   Smart_Diamond_Top_Factory ();
 
+  Smart_Diamond_Top_Factory (Smart_Diamond_Top_Factory const &) = delete;
+  Smart_Diamond_Top_Factory (Smart_Diamond_Top_Factory &&) = delete;
+  Smart_Diamond_Top_Factory &operator= (Smart_Diamond_Top_Factory const &) = delete;
+  Smart_Diamond_Top_Factory &operator= (Smart_Diamond_Top_Factory &&) = delete;
+
   Diamond::Top_ptr create_proxy (Diamond::Top_ptr proxy) override;
 
   // This method will create the smart_proxy.
@@ -19,6 +24,11 @@ class MY_Stub_Export Smart_Diamond_Top_Proxy : public virtual Diamond::TAO_Diamo
 {
 public:
   Smart_Diamond_Top_Proxy (Diamond::Top_ptr proxy);
+
+  Smart_Diamond_Top_Proxy (Smart_Diamond_Top_Proxy const &) = delete;
+  Smart_Diamond_Top_Proxy (Smart_Diamond_Top_Proxy &&) = delete;
+  Smart_Diamond_Top_Proxy &operator= (Smart_Diamond_Top_Proxy const &) = delete;
+  Smart_Diamond_Top_Proxy &operator= (Smart_Diamond_Top_Proxy &&) = delete;
 
   char * shape () override;
   // Smartify the method call!

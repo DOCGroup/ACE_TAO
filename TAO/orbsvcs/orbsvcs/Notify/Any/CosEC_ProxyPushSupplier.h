@@ -45,6 +45,11 @@ public:
   /// Destructor
   ~TAO_Notify_CosEC_ProxyPushSupplier () override;
 
+  TAO_Notify_CosEC_ProxyPushSupplier (TAO_Notify_CosEC_ProxyPushSupplier const &) = delete;
+  TAO_Notify_CosEC_ProxyPushSupplier (TAO_Notify_CosEC_ProxyPushSupplier &&) = delete;
+  TAO_Notify_CosEC_ProxyPushSupplier &operator= (TAO_Notify_CosEC_ProxyPushSupplier const &) = delete;
+  TAO_Notify_CosEC_ProxyPushSupplier &operator= (TAO_Notify_CosEC_ProxyPushSupplier &&) = delete;
+
   char const * get_proxy_type_name () const override;
 
   // = Interface methods

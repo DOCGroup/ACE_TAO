@@ -43,6 +43,10 @@ public:
 private:
   trapapp(trapapp const&);
 
+  trapapp (trapapp &&) = delete;
+  trapapp &operator= (trapapp const &) = delete;
+  trapapp &operator= (trapapp &&) = delete;
+
   UdpAddress address_;
   Pdu pdu_;                                // construct a request Pdu
   Oid oid_;

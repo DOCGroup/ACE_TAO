@@ -18,6 +18,11 @@ public:
   ClientTask(bool shutdown_after_done = false);
   ~ClientTask() override;
 
+  ClientTask (ClientTask const &) = delete;
+  ClientTask (ClientTask &&) = delete;
+  ClientTask & operator= (ClientTask const &) = delete;
+  ClientTask & operator= (ClientTask &&) = delete;
+
   void add_engine(ClientEngine* engine);
 
   int open(void* arg = nullptr) override;

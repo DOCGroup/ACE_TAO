@@ -14,6 +14,11 @@ class Workers : public ACE_Task<ACE_MT_SYNCH>
 public:
   Workers () = default;
 
+  Workers (Workers const &) = delete;
+  Workers (Workers &&) = delete;
+  Workers &operator= (Workers const &) = delete;
+  Workers &operator= (Workers &&) = delete;
+
   int svc () override
   {
     while (1)
@@ -62,6 +67,11 @@ public:
   {
     ACE_TRACE ("Manager::Manager");
   }
+
+  Manager (Manager const &) = delete;
+  Manager (Manager &&) = delete;
+  Manager &operator= (Manager const &) = delete;
+  Manager &operator= (Manager &&) = delete;
 
   int svc () override
   {

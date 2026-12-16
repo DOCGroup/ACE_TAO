@@ -55,6 +55,11 @@ namespace CORBA
 
     ~ServerRequest ();
 
+    ServerRequest (ServerRequest const &) = delete;
+    ServerRequest &operator= (ServerRequest const &) = delete;
+    ServerRequest (ServerRequest &&) = delete;
+    ServerRequest &operator= (ServerRequest &&) = delete;
+
     /// Implementation uses this to provide the ORB with the operation's
     /// parameter list ... on return, their values are available; the
     /// list fed in has typecodes and (perhap) memory assigned.

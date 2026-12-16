@@ -47,6 +47,10 @@ namespace ACE
 
               ~Context ();
 
+              Context (Context &&) = delete;
+              Context &operator= (Context const &) = delete;
+              Context &operator= (Context &&) = delete;
+
               explicit operator bool () const;
 
               bool operator ! () const;

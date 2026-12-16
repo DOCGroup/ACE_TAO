@@ -27,6 +27,11 @@ public:
   /// Destructor
   virtual ~Time_Date_Client_i ();
 
+  Time_Date_Client_i (Time_Date_Client_i const &) = delete;
+  Time_Date_Client_i &operator= (Time_Date_Client_i const &) = delete;
+  Time_Date_Client_i (Time_Date_Client_i &&) = delete;
+  Time_Date_Client_i &operator= (Time_Date_Client_i &&) = delete;
+
   /// Execute the methods.
   virtual int run (char const *, int, ACE_TCHAR *[]);
 

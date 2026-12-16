@@ -22,6 +22,11 @@ public:
   /// dtor
   ~Database_i () override;
 
+  Database_i (Database_i const &) = delete;
+  Database_i &operator= (Database_i const &) = delete;
+  Database_i (Database_i &&) = delete;
+  Database_i &operator= (Database_i &&) = delete;
+
   // = The Simple_Server methods.
   void set (Test::Index i,
             Test::OctetSeq const& seq,

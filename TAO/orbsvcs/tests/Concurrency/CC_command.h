@@ -29,6 +29,11 @@ class CC_Command
  public:
   virtual ~CC_Command();
 
+  CC_Command (CC_Command const&) = delete;
+  CC_Command (CC_Command&&) = delete;
+  CC_Command& operator= (CC_Command const&) = delete;
+  CC_Command& operator= (CC_Command&&) = delete;
+
   /// Abstract execute method
   virtual int execute() = 0;
 
@@ -478,6 +483,11 @@ class CC_CommandList
 
   /// Destructor.
   ~CC_CommandList();
+
+  CC_CommandList (CC_CommandList const&) = delete;
+  CC_CommandList (CC_CommandList&&) = delete;
+  CC_CommandList& operator= (CC_CommandList const&) = delete;
+  CC_CommandList& operator= (CC_CommandList&&) = delete;
 
   /// Adds the command to the list
   int add(CC_Command *cmd);

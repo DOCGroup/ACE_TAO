@@ -36,6 +36,11 @@ namespace TAO_Notify
     /// Destructor
     ~Standard_Event_Persistence_Factory() override;
 
+    Standard_Event_Persistence_Factory (Standard_Event_Persistence_Factory const &) = delete;
+    Standard_Event_Persistence_Factory (Standard_Event_Persistence_Factory &&) = delete;
+    Standard_Event_Persistence_Factory &operator= (Standard_Event_Persistence_Factory const &) = delete;
+    Standard_Event_Persistence_Factory &operator= (Standard_Event_Persistence_Factory &&) = delete;
+
     /// Open persistence file and initialize.
     /// /param filename the fully qualified path/name of the file to contain
     ///        persistent information.
@@ -96,6 +101,11 @@ namespace TAO_Notify
     Standard_Event_Persistence ();
     /// Destructor.
     ~Standard_Event_Persistence () override;
+
+    Standard_Event_Persistence (Standard_Event_Persistence const &) = delete;
+    Standard_Event_Persistence (Standard_Event_Persistence &&) = delete;
+    Standard_Event_Persistence &operator= (Standard_Event_Persistence const &) = delete;
+    Standard_Event_Persistence &operator= (Standard_Event_Persistence &&) = delete;
     /////////////////////////////////////////////
     // Override Event_Persistent_Strategy methods
     // Parse arguments and initialize.

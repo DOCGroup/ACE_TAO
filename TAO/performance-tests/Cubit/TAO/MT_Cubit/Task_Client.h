@@ -102,6 +102,11 @@ public:
 
   ~Task_State ();
 
+  Task_State (Task_State const &) = delete;
+  Task_State (Task_State &&) = delete;
+  Task_State &operator= (Task_State const &) = delete;
+  Task_State &operator= (Task_State &&) = delete;
+
   /// Barrier for the multiple clients to synchronize after binding to
   /// the servants.
   ACE_Barrier *barrier_ {};
@@ -244,6 +249,11 @@ public:
           u_int id);
 
   ~Client ();
+
+  Client (Client const &) = delete;
+  Client (Client &&) = delete;
+  Client &operator= (Client const &) = delete;
+  Client &operator= (Client &&) = delete;
 
   /// The thread function.
   int svc () override;

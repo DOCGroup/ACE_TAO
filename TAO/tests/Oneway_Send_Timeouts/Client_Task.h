@@ -13,6 +13,11 @@ public:
     : args_ (args)
   {}
 
+  Client_Task (Client_Task const &) = delete;
+  Client_Task &operator= (Client_Task const &) = delete;
+  Client_Task (Client_Task &&) = delete;
+  Client_Task &operator= (Client_Task &&) = delete;
+
   int svc () override
   {
     ACE_ARGV my_args (args_.c_str ());

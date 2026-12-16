@@ -45,6 +45,11 @@ public:
 
   ~JAWS_Cached_FILE ();
 
+  JAWS_Cached_FILE (JAWS_Cached_FILE const &) = delete;
+  JAWS_Cached_FILE (JAWS_Cached_FILE &&) = delete;
+  JAWS_Cached_FILE &operator= (JAWS_Cached_FILE const &) = delete;
+  JAWS_Cached_FILE &operator= (JAWS_Cached_FILE &&) = delete;
+
   ACE_FILE_IO * file ();
   ACE_Mem_Map * mmap ();
 

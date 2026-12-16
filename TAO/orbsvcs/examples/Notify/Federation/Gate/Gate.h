@@ -32,6 +32,11 @@ public:
         CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin,
         CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin);
 
+  Gate (Gate const&) = delete;
+  Gate& operator= (Gate const&) = delete;
+  Gate (Gate&&) = delete;
+  Gate& operator= (Gate&&) = delete;
+
 private:
   void
   init (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin,

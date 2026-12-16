@@ -76,6 +76,11 @@ public:
     : shutdown_ (false)
   {}
 
+  Worker (Worker const &) = delete;
+  Worker (Worker &&) = delete;
+  Worker &operator= (Worker const &) = delete;
+  Worker &operator= (Worker &&) = delete;
+
   int svc () override;
   int close (u_long = 0) override;
   int put (ACE_Message_Block *mblk, ACE_Time_Value *tv = nullptr) override;

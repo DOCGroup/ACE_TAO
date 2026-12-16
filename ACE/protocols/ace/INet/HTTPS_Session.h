@@ -56,6 +56,11 @@ namespace ACE
 
               ~Session_T () override;
 
+              Session_T (Session_T const&) = delete;
+              Session_T& operator= (Session_T const&) = delete;
+              Session_T (Session_T&&) = delete;
+              Session_T& operator= (Session_T&&) = delete;
+
               bool is_connected () const override;
 
               bool attach_connection (connection_type* connection);

@@ -49,6 +49,11 @@ public:
 
   ~TAO_Active_Object_Map ();
 
+  TAO_Active_Object_Map (TAO_Active_Object_Map const &) = delete;
+  TAO_Active_Object_Map &operator= (TAO_Active_Object_Map const &) = delete;
+  TAO_Active_Object_Map (TAO_Active_Object_Map &&) = delete;
+  TAO_Active_Object_Map &operator= (TAO_Active_Object_Map &&) = delete;
+
   /// Must be used with UNIQUE_ID policy.
   int
   is_servant_in_map (PortableServer::Servant servant,

@@ -27,6 +27,11 @@ public:
   /// Constructor
   TAO_Notify_Lanes_Consumer (TAO_Notify_ORB_Objects& orb_objects);
 
+  TAO_Notify_Lanes_Consumer (TAO_Notify_Lanes_Consumer const&) = delete;
+  TAO_Notify_Lanes_Consumer& operator= (TAO_Notify_Lanes_Consumer const&) = delete;
+  TAO_Notify_Lanes_Consumer (TAO_Notify_Lanes_Consumer&&) = delete;
+  TAO_Notify_Lanes_Consumer& operator= (TAO_Notify_Lanes_Consumer&&) = delete;
+
   /// Init
   void init (PortableServer::POA_var& poa, CosNotifyChannelAdmin::ConsumerAdmin_var& admin, ACE_CString& event_type);
 

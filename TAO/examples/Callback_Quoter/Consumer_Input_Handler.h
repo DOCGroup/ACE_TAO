@@ -35,6 +35,11 @@ public:
   /// Constructor.
   Consumer_Input_Handler (Consumer_Handler *consumer_handler);
 
+  Consumer_Input_Handler (Consumer_Input_Handler const &) = delete;
+  Consumer_Input_Handler &operator= (Consumer_Input_Handler const &) = delete;
+  Consumer_Input_Handler (Consumer_Input_Handler &&) = delete;
+  Consumer_Input_Handler &operator= (Consumer_Input_Handler &&) = delete;
+
   /// Handle the user input.
   int handle_input (ACE_HANDLE) override;
 

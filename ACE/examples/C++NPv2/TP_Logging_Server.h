@@ -55,6 +55,11 @@ public:
       queued_count_ (0),
       deferred_close_ (0) {}
 
+  TP_Logging_Handler (TP_Logging_Handler const &) = delete;
+  TP_Logging_Handler (TP_Logging_Handler &&) = delete;
+  TP_Logging_Handler &operator= (TP_Logging_Handler const &) = delete;
+  TP_Logging_Handler &operator= (TP_Logging_Handler &&) = delete;
+
   // Called when input events occur, e.g., connection or data.
   int handle_input (ACE_HANDLE) override;
 

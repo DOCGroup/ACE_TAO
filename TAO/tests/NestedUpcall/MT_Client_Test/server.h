@@ -36,6 +36,11 @@ public:
   /// Destructor
   ~MT_Object_Server ();
 
+  MT_Object_Server (MT_Object_Server const &) = delete;
+  MT_Object_Server (MT_Object_Server &&) = delete;
+  MT_Object_Server &operator= (MT_Object_Server const &) = delete;
+  MT_Object_Server &operator= (MT_Object_Server &&) = delete;
+
   /// Initialize the NestedUpCalls_Server state - parsing arguments and ...
   int init (int argc,
             ACE_TCHAR **argv);

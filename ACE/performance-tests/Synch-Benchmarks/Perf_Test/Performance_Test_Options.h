@@ -21,6 +21,11 @@ class ACE_Svc_Export Performance_Test_Options
 {
 public:
   Performance_Test_Options ();
+
+  Performance_Test_Options (Performance_Test_Options const &) = delete;
+  Performance_Test_Options (Performance_Test_Options &&) = delete;
+  Performance_Test_Options &operator= (Performance_Test_Options const &) = delete;
+  Performance_Test_Options &operator= (Performance_Test_Options &&) = delete;
   void   parse_args (int argc, ACE_TCHAR *argv[]);
 
   void   init ();

@@ -32,6 +32,11 @@ public:
   /// Destructor.
   ~Server ();
 
+  Server (Server const &) = delete;
+  Server &operator= (Server const &) = delete;
+  Server (Server &&) = delete;
+  Server &operator= (Server &&) = delete;
+
   /// Initialize the Server state - parsing arguments and waiting.
   /// interface_name is the name used to register the Servant.
   int init (char const *servant_name,
@@ -90,6 +95,11 @@ public:
 
   /// Destructor.
   ~Client ();
+
+  Client (Client const &) = delete;
+  Client &operator= (Client const &) = delete;
+  Client (Client &&) = delete;
+  Client &operator= (Client &&) = delete;
 
   /// Initialize the client communication endpoint with server.
   int init (char const *name,int argc, ACE_TCHAR *argv[]);

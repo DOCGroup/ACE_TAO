@@ -70,6 +70,11 @@ public:
     target_ (Test::Hello::_duplicate(h))
   {}
 
+  ClientTask (ClientTask const &) = delete;
+  ClientTask (ClientTask &&) = delete;
+  ClientTask &operator= (ClientTask const &) = delete;
+  ClientTask &operator= (ClientTask &&) = delete;
+
   int svc () override;
 
   int replies_;

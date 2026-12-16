@@ -25,6 +25,11 @@ public:
   Handle_Thr_Acceptor ();
   ~Handle_Thr_Acceptor ();
 
+  Handle_Thr_Acceptor (Handle_Thr_Acceptor const &) = delete;
+  Handle_Thr_Acceptor (Handle_Thr_Acceptor &&) = delete;
+  Handle_Thr_Acceptor &operator= (Handle_Thr_Acceptor const &) = delete;
+  Handle_Thr_Acceptor &operator= (Handle_Thr_Acceptor &&) = delete;
+
   // = Dynamic linking hooks.
   int init (int argc, ACE_TCHAR *argv[]) override;
   int info (ACE_TCHAR **, size_t) const override;
@@ -50,6 +55,11 @@ class CLI_Stream : public ACE_Svc_Handler<ACE_PEER_STREAM_2, ACE_MT_SYNCH>
 {
 public:
   CLI_Stream (ACE_Thread_Manager * = 0);
+
+  CLI_Stream (CLI_Stream const &) = delete;
+  CLI_Stream (CLI_Stream &&) = delete;
+  CLI_Stream &operator= (CLI_Stream const &) = delete;
+  CLI_Stream &operator= (CLI_Stream &&) = delete;
 
   int open (void *) override;
   // Open the service.

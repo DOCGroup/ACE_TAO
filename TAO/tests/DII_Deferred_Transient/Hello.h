@@ -11,6 +11,11 @@ class Hello
 public:
   Hello () = default;
 
+  Hello (Hello const &) = delete;
+  Hello (Hello &&) = delete;
+  Hello &operator= (Hello const &) = delete;
+  Hello &operator= (Hello &&) = delete;
+
   /// @name Skeleton methods
   /// @{
   void crash () override;

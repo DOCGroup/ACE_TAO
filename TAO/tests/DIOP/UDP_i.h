@@ -34,6 +34,11 @@ public:
   /// Destructor
   ~UDP_i () override;
 
+  UDP_i (UDP_i const &) = delete;
+  UDP_i (UDP_i &&) = delete;
+  UDP_i &operator= (UDP_i const &) = delete;
+  UDP_i &operator= (UDP_i &&) = delete;
+
   void invoke (char const *client_name,
                UDP_ptr udpHandler,
                CORBA::Long request_id) override;

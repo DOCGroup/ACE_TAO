@@ -16,6 +16,11 @@ public:
   SO_Group ();
   ~SO_Group ();
 
+  SO_Group (SO_Group const &) = delete;
+  SO_Group (SO_Group &&) = delete;
+  SO_Group &operator= (SO_Group const &) = delete;
+  SO_Group &operator= (SO_Group &&) = delete;
+
   // For each executable named, run ldd to get the dependances list, For each
   // library listed, see if there is a path to .shobj and add to the list of
   // libraries if found. Finally, add the undefined symbols from the executable

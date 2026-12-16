@@ -45,6 +45,11 @@ namespace TAO
       /// Constructor for TypeCode factory.
       explicit Indirected_Type (char const * id);
 
+      Indirected_Type (Indirected_Type const &) = delete;
+      Indirected_Type (Indirected_Type &&) = delete;
+      Indirected_Type &operator= (Indirected_Type const &) = delete;
+      Indirected_Type &operator= (Indirected_Type &&) = delete;
+
       /**
        * @name TAO-specific @c CORBA::TypeCode Methods
        *

@@ -24,6 +24,11 @@ public:
 
   ~Peer_Handler () override;
 
+  Peer_Handler (Peer_Handler const &) = delete;
+  Peer_Handler (Peer_Handler &&) = delete;
+  Peer_Handler &operator= (Peer_Handler const &) = delete;
+  Peer_Handler &operator= (Peer_Handler &&) = delete;
+
   int open (void * = nullptr) override;
   // Activate the handler when connection is established.
 
@@ -47,6 +52,11 @@ public:
   // Initialization
   IPC_Client ();
   ~IPC_Client () override;
+
+  IPC_Client (IPC_Client const &) = delete;
+  IPC_Client (IPC_Client &&) = delete;
+  IPC_Client &operator= (IPC_Client const &) = delete;
+  IPC_Client &operator= (IPC_Client &&) = delete;
 
   // = Dynamic linking hooks.
   int init (int argc, ACE_TCHAR *argv[]) override;

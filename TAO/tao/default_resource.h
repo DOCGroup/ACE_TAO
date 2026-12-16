@@ -71,6 +71,9 @@ public:
 
 private:
   TAO_Codeset_Parameters (TAO_Codeset_Parameters const &) = delete;
+
+  TAO_Codeset_Parameters (TAO_Codeset_Parameters &&) = delete;
+  TAO_Codeset_Parameters &operator= (TAO_Codeset_Parameters &&) = delete;
   TAO_Codeset_Parameters &operator= (TAO_Codeset_Parameters const &) = delete;
 
   ACE_Unbounded_Queue<ACE_TCHAR*> translators_;

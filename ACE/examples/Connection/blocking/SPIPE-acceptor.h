@@ -26,6 +26,11 @@ public:
   Svc_Handler ();
   ~Svc_Handler () override;
 
+  Svc_Handler (Svc_Handler const &) = delete;
+  Svc_Handler (Svc_Handler &&) = delete;
+  Svc_Handler &operator= (Svc_Handler const &) = delete;
+  Svc_Handler &operator= (Svc_Handler &&) = delete;
+
   int open (void *) override;
 
   void handle_read_stream (ACE_Asynch_Read_Stream::Result const &result) override;
@@ -42,6 +47,11 @@ class IPC_Server : public ACE_Oneshot_Acceptor<Svc_Handler, ACE_SPIPE_ACCEPTOR>
 public:
   IPC_Server ();
   ~IPC_Server () override;
+
+  IPC_Server (IPC_Server const &) = delete;
+  IPC_Server (IPC_Server &&) = delete;
+  IPC_Server &operator= (IPC_Server const &) = delete;
+  IPC_Server &operator= (IPC_Server &&) = delete;
 
   // = Dynamic linking hooks.
   int init (int argc, ACE_TCHAR *argv[]) override;

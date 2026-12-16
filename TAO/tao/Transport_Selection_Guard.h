@@ -100,6 +100,9 @@ namespace TAO
   private:
     Transport_Selection_Guard (Transport_Selection_Guard const&) = delete;
 
+    Transport_Selection_Guard (Transport_Selection_Guard &&) = delete;
+    Transport_Selection_Guard &operator= (Transport_Selection_Guard &&) = delete;
+
 #if TAO_HAS_TRANSPORT_CURRENT == 1
     /// This is pointing to the guard that was active prior to
     /// instantiating us.

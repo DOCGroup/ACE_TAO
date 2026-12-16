@@ -133,6 +133,11 @@ public:
   /// The Destructor
   ~ACE_Capabilities();
 
+  ACE_Capabilities (ACE_Capabilities const &) = delete;
+  ACE_Capabilities (ACE_Capabilities &&) = delete;
+  ACE_Capabilities &operator= (ACE_Capabilities const &) = delete;
+  ACE_Capabilities &operator= (ACE_Capabilities &&) = delete;
+
 public:
   /// Get a string entry.
   int getval (ACE_TCHAR const *ent, ACE_TString &val);

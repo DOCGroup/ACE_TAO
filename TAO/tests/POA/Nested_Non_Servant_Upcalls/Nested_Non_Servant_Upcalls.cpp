@@ -21,6 +21,11 @@ public:
 
   ~test_i () override;
 
+  test_i (test_i const &) = delete;
+  test_i (test_i &&) = delete;
+  test_i &operator= (test_i const &) = delete;
+  test_i &operator= (test_i &&) = delete;
+
   void method () override;
 
   PortableServer::POA_var poa_;
@@ -51,6 +56,11 @@ class Object_Activator : public ACE_Task_Base
 public:
   Object_Activator (ACE_Thread_Manager &thread_manager,
                     PortableServer::POA_ptr poa);
+
+  Object_Activator (Object_Activator const &) = delete;
+  Object_Activator (Object_Activator &&) = delete;
+  Object_Activator &operator= (Object_Activator const &) = delete;
+  Object_Activator &operator= (Object_Activator &&) = delete;
 
   int svc () override;
 
@@ -100,6 +110,11 @@ class Servant_Activator :
 {
 public:
   Servant_Activator (PortableServer::POA_ptr poa);
+
+  Servant_Activator (Servant_Activator const &) = delete;
+  Servant_Activator (Servant_Activator &&) = delete;
+  Servant_Activator &operator= (Servant_Activator const &) = delete;
+  Servant_Activator &operator= (Servant_Activator &&) = delete;
 
   PortableServer::Servant incarnate (PortableServer::ObjectId const &oid,
                                      PortableServer::POA_ptr poa) override;

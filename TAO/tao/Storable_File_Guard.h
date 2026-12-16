@@ -31,6 +31,11 @@ namespace TAO
 
     virtual ~Storable_File_Guard () noexcept(false);
 
+    Storable_File_Guard (Storable_File_Guard const &) = delete;
+    Storable_File_Guard (Storable_File_Guard &&) = delete;
+    Storable_File_Guard & operator= (Storable_File_Guard const &) = delete;
+    Storable_File_Guard & operator= (Storable_File_Guard &&) = delete;
+
     /// Releases the lock, closes the file, and deletes the I/O stream.
     /// Derived class destructors should call this while virtual functions
     /// are still available.

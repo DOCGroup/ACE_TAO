@@ -18,6 +18,11 @@ public:
                         const char* name,
                         unsigned int expected,
                         Notify_Test_Client& client);
+
+  Notify_Structured_Push_Consumer (Notify_Structured_Push_Consumer const&) = delete;
+  Notify_Structured_Push_Consumer (Notify_Structured_Push_Consumer&&) = delete;
+  Notify_Structured_Push_Consumer& operator= (Notify_Structured_Push_Consumer const&) = delete;
+  Notify_Structured_Push_Consumer& operator= (Notify_Structured_Push_Consumer&&) = delete;
   void set_delay_parameters (unsigned int delay_count, unsigned long delay_period);
 
 protected:

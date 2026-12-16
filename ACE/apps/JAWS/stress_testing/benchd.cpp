@@ -38,6 +38,11 @@ public:
                  ACE_Reactor &reactor);
   ~Handle_Events () override;
 
+  Handle_Events (Handle_Events const &) = delete;
+  Handle_Events (Handle_Events &&) = delete;
+  Handle_Events &operator= (Handle_Events const &) = delete;
+  Handle_Events &operator= (Handle_Events &&) = delete;
+
   int handle_input (ACE_HANDLE) override;
   int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
 

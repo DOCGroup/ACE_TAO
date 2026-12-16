@@ -20,6 +20,11 @@ public:
   HTTP_Response ();
   ~HTTP_Response () override;
 
+  HTTP_Response (HTTP_Response const &) = delete;
+  HTTP_Response (HTTP_Response &&) = delete;
+  HTTP_Response &operator= (HTTP_Response const &) = delete;
+  HTTP_Response &operator= (HTTP_Response &&) = delete;
+
   /// Return the parsed response line.
   Parse_HTTP_Response *response_line ();
   // Returns the parsed response line.

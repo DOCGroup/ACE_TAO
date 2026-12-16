@@ -15,6 +15,11 @@ public:
     : psema_(psema), csema_(csema), exit_condition_(0)
   { }
 
+  Consumer (Consumer const &) = delete;
+  Consumer (Consumer &&) = delete;
+  Consumer &operator= (Consumer const &) = delete;
+  Consumer &operator= (Consumer &&) = delete;
+
   int svc () override
   {
     while (!is_closed ())
@@ -76,6 +81,11 @@ public:
             Consumer &consumer)
       : psema_(psema), csema_(csema), consumer_(consumer)
   { }
+
+  Producer (Producer const &) = delete;
+  Producer (Producer &&) = delete;
+  Producer &operator= (Producer const &) = delete;
+  Producer &operator= (Producer &&) = delete;
 
   int svc () override
   {

@@ -15,6 +15,11 @@ class ClientInterceptor:
 
   ~ClientInterceptor () override;
 
+  ClientInterceptor (ClientInterceptor const &) = delete;
+  ClientInterceptor (ClientInterceptor &&) = delete;
+  ClientInterceptor &operator= (ClientInterceptor const &) = delete;
+  ClientInterceptor &operator= (ClientInterceptor &&) = delete;
+
   char * name () override;
 
   void destroy () override;

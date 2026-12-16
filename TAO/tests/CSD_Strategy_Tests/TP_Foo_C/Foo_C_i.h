@@ -11,6 +11,11 @@ class CSD_TP_Foo_C_Export Foo_C_i : public virtual POA_Foo_C
     Foo_C_i();
     ~Foo_C_i() override;
 
+    Foo_C_i (Foo_C_i const &) = delete;
+    Foo_C_i (Foo_C_i &&) = delete;
+    Foo_C_i & operator= (Foo_C_i const &) = delete;
+    Foo_C_i & operator= (Foo_C_i &&) = delete;
+
     void op1() override;
 
     void op2(CORBA::Long value) override;

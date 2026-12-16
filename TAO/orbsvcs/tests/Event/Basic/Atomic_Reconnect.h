@@ -24,6 +24,11 @@ public:
   Consumer (char const* name,
             int event_base_type);
 
+  Consumer (Consumer const &) = delete;
+  Consumer &operator= (Consumer const &) = delete;
+  Consumer (Consumer &&) = delete;
+  Consumer &operator= (Consumer &&) = delete;
+
   void dump_results (int expected_count,
                      int tolerance);
   void dump_results (int base_count,

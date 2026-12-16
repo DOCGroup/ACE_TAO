@@ -39,6 +39,11 @@ public:
 
   ~TAO_UIPMC_Transport () override = default;
 
+  TAO_UIPMC_Transport (TAO_UIPMC_Transport const &) = delete;
+  TAO_UIPMC_Transport (TAO_UIPMC_Transport &&) = delete;
+  TAO_UIPMC_Transport & operator= (TAO_UIPMC_Transport const &) = delete;
+  TAO_UIPMC_Transport & operator= (TAO_UIPMC_Transport &&) = delete;
+
 protected:
   /** @name Overridden Template Methods
    *

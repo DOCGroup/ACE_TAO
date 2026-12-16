@@ -26,6 +26,11 @@ public:
   /// Constructor.
   Receiver_Callback ();
 
+  Receiver_Callback (Receiver_Callback const &) = delete;
+  Receiver_Callback &operator= (Receiver_Callback const &) = delete;
+  Receiver_Callback (Receiver_Callback &&) = delete;
+  Receiver_Callback &operator= (Receiver_Callback &&) = delete;
+
   // Method that is called when there is data to be received from a
   // sender.
   int receive_frame (ACE_Message_Block *frame,
@@ -69,6 +74,11 @@ public:
 
   /// Destructor.
   ~Receiver ();
+
+  Receiver (Receiver const &) = delete;
+  Receiver &operator= (Receiver const &) = delete;
+  Receiver (Receiver &&) = delete;
+  Receiver &operator= (Receiver &&) = delete;
 
   /// Initialize data components.
   int init (int argc,

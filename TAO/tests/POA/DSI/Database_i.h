@@ -35,6 +35,11 @@ public:
            PortableServer::POA_ptr poa);
     ~Entry () override;
 
+    Entry (Entry const &) = delete;
+    Entry &operator= (Entry const &) = delete;
+    Entry (Entry &&) = delete;
+    Entry &operator= (Entry &&) = delete;
+
     void invoke (CORBA::ServerRequest_ptr request) override;
     // The invoke() method receives requests issued to any CORBA
     // object incarnated by the DSI servant and performs the
@@ -70,6 +75,11 @@ public:
            PortableServer::POA_ptr poa);
     ~Agent () override;
 
+    Agent (Agent const &) = delete;
+    Agent &operator= (Agent const &) = delete;
+    Agent (Agent &&) = delete;
+    Agent &operator= (Agent &&) = delete;
+
     Database::Entry_ptr create_entry (char const *key,
                                       char const *entry_type,
                                       const Database::NVPairSequence &initial_attributes) override;
@@ -103,6 +113,11 @@ public:
     Employee (char const* name, CORBA::Long id);
 
     ~Employee ();
+
+    Employee (Employee const &) = delete;
+    Employee &operator= (Employee const &) = delete;
+    Employee (Employee &&) = delete;
+    Employee &operator= (Employee &&) = delete;
 
     const char *name () const;
     void name (const char* name);

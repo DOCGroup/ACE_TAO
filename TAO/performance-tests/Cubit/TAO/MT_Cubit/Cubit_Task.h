@@ -33,6 +33,11 @@ public:
               ACE_Thread_Manager *thr_mgr,
               u_int task_id);
 
+  Cubit_Task (Cubit_Task const &) = delete;
+  Cubit_Task (Cubit_Task &&) = delete;
+  Cubit_Task &operator= (Cubit_Task const &) = delete;
+  Cubit_Task &operator= (Cubit_Task &&) = delete;
+
   /// Active Object entry point.
   int svc () override;
 

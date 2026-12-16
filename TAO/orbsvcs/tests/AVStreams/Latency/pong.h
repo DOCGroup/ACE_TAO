@@ -24,6 +24,11 @@ class Pong_Recv : public TAO_FlowConsumer
 public:
   Pong_Recv ();
 
+  Pong_Recv (Pong_Recv const &) = delete;
+  Pong_Recv &operator= (Pong_Recv const &) = delete;
+  Pong_Recv (Pong_Recv &&) = delete;
+  Pong_Recv &operator= (Pong_Recv &&) = delete;
+
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 
@@ -36,6 +41,11 @@ class Ping_Send_Callback : public TAO_AV_Callback
 {
 public:
   Ping_Send_Callback ();
+
+  Ping_Send_Callback (Ping_Send_Callback const &) = delete;
+  Ping_Send_Callback &operator= (Ping_Send_Callback const &) = delete;
+  Ping_Send_Callback (Ping_Send_Callback &&) = delete;
+  Ping_Send_Callback &operator= (Ping_Send_Callback &&) = delete;
 
   int handle_timeout (void *arg) override;
   int handle_end_stream ();
@@ -55,6 +65,11 @@ class Ping_Send : public TAO_FlowProducer
 {
 public:
   Ping_Send ();
+
+  Ping_Send (Ping_Send const &) = delete;
+  Ping_Send &operator= (Ping_Send const &) = delete;
+  Ping_Send (Ping_Send &&) = delete;
+  Ping_Send &operator= (Ping_Send &&) = delete;
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 

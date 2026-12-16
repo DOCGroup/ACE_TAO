@@ -84,6 +84,11 @@ namespace ACE_TMCast
       // cerr << "Link listener is down." << endl;
     }
 
+    LinkListener (LinkListener const&) = delete;
+    LinkListener (LinkListener&&) = delete;
+    LinkListener& operator= (LinkListener const&) = delete;
+    LinkListener& operator= (LinkListener&&) = delete;
+
 
     static ACE_THR_FUNC_RETURN
     thread_thunk (void* arg)

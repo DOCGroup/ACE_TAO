@@ -34,6 +34,11 @@ public:
   /// name of the file being retrieved from the web server.
   Iterator_Handler ();
 
+  Iterator_Handler (Iterator_Handler const&) = delete;
+  Iterator_Handler (Iterator_Handler&&) = delete;
+  Iterator_Handler& operator= (Iterator_Handler const&) = delete;
+  Iterator_Handler& operator= (Iterator_Handler&&) = delete;
+
   void next_chunk (CORBA::Boolean pending_data,
                    Web_Server::Chunk_Type const & chunk) override;
 

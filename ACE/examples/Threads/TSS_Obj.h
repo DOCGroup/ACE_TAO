@@ -25,6 +25,11 @@ public:
   TSS_Obj ();
   ~TSS_Obj ();
 
+  TSS_Obj (TSS_Obj const &) = delete;
+  TSS_Obj (TSS_Obj &&) = delete;
+  TSS_Obj &operator= (TSS_Obj const &) = delete;
+  TSS_Obj &operator= (TSS_Obj &&) = delete;
+
 private:
  static ACE_Atomic_Op<ACE_SYNCH_MUTEX, int> count_;
 };

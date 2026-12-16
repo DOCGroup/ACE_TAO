@@ -50,6 +50,11 @@ public:
 
   ~TAO_Incoming_Message_Queue ();
 
+  TAO_Incoming_Message_Queue (TAO_Incoming_Message_Queue const &) = delete;
+  TAO_Incoming_Message_Queue &operator= (TAO_Incoming_Message_Queue const &) = delete;
+  TAO_Incoming_Message_Queue (TAO_Incoming_Message_Queue &&) = delete;
+  TAO_Incoming_Message_Queue &operator= (TAO_Incoming_Message_Queue &&) = delete;
+
   /// Adding and deleting a node from the queue.
   TAO_Queued_Data *dequeue_head ();
   TAO_Queued_Data *dequeue_tail ();

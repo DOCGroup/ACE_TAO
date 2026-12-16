@@ -28,6 +28,11 @@ class Sig_Handler : public ACE_Event_Handler
 {
 public:
   Sig_Handler ();
+
+  Sig_Handler (Sig_Handler const &) = delete;
+  Sig_Handler (Sig_Handler &&) = delete;
+  Sig_Handler &operator= (Sig_Handler const &) = delete;
+  Sig_Handler &operator= (Sig_Handler &&) = delete;
   ACE_HANDLE get_handle () const override;
   int handle_input (ACE_HANDLE) override;
 
@@ -165,6 +170,11 @@ class STDIN_Handler : public ACE_Event_Handler
 public:
   STDIN_Handler ();
   ~STDIN_Handler () override;
+
+  STDIN_Handler (STDIN_Handler const &) = delete;
+  STDIN_Handler (STDIN_Handler &&) = delete;
+  STDIN_Handler &operator= (STDIN_Handler const &) = delete;
+  STDIN_Handler &operator= (STDIN_Handler &&) = delete;
   int handle_input (ACE_HANDLE) override;
   int handle_timeout (ACE_Time_Value const &,
                               void const *arg) override;
@@ -260,6 +270,11 @@ class Message_Handler : public ACE_Task <ACE_SYNCH>
 {
 public:
   Message_Handler ();
+
+  Message_Handler (Message_Handler const &) = delete;
+  Message_Handler (Message_Handler &&) = delete;
+  Message_Handler &operator= (Message_Handler const &) = delete;
+  Message_Handler &operator= (Message_Handler &&) = delete;
 
   int handle_input (ACE_HANDLE) override;
   // Called back within the context of the <ACE_Reactor> Singleton to

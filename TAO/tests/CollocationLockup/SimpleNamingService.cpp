@@ -37,6 +37,11 @@ public:
 #endif
   }
 
+  TestShutdown (TestShutdown const &) = delete;
+  TestShutdown (TestShutdown &&) = delete;
+  TestShutdown &operator= (TestShutdown const &) = delete;
+  TestShutdown &operator= (TestShutdown &&) = delete;
+
   int handle_signal (int, siginfo_t*, ucontext_t*) override
   {
     this->orb_->shutdown ();

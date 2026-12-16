@@ -24,6 +24,11 @@ public:
   Gateway_i (CORBA::ORB_ptr orb,
              PortableServer::Current_ptr poa_current);
 
+  Gateway_i (Gateway_i const &) = delete;
+  Gateway_i (Gateway_i &&) = delete;
+  Gateway_i &operator= (Gateway_i const &) = delete;
+  Gateway_i &operator= (Gateway_i &&) = delete;
+
   void invoke (CORBA::ServerRequest_ptr request) override;
 
   CORBA::RepositoryId _primary_interface (

@@ -28,6 +28,11 @@ public:
   /// Constructor.
   Server_Request_Interceptor ();
 
+  Server_Request_Interceptor (Server_Request_Interceptor const &) = delete;
+  Server_Request_Interceptor (Server_Request_Interceptor &&) = delete;
+  Server_Request_Interceptor &operator= (Server_Request_Interceptor const &) = delete;
+  Server_Request_Interceptor &operator= (Server_Request_Interceptor &&) = delete;
+
   /**
    * @name Methods Required by the Server Request Interceptor
    * Interface

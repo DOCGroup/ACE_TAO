@@ -19,6 +19,11 @@ public:
   /// destructor
   ~Coffee_i () override;
 
+  Coffee_i (Coffee_i const &) = delete;
+  Coffee_i (Coffee_i &&) = delete;
+  Coffee_i & operator= (Coffee_i const &) = delete;
+  Coffee_i & operator= (Coffee_i &&) = delete;
+
   /// Coffee attribute methods.
 
   /// get attribute
@@ -48,6 +53,11 @@ public:
 
   /// Destructor
   ~Param_Test_i () override;
+
+  Param_Test_i (Param_Test_i const &) = delete;
+  Param_Test_i (Param_Test_i &&) = delete;
+  Param_Test_i & operator= (Param_Test_i const &) = delete;
+  Param_Test_i & operator= (Param_Test_i &&) = delete;
 
   /// test for shorts
   CORBA::Short test_short (CORBA::Short s1,

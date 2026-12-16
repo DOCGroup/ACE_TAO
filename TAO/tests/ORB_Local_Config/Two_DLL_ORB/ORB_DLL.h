@@ -26,6 +26,11 @@ class Abstract_Worker
 public:
   Abstract_Worker (ACE_TCHAR const *ior);
   virtual ~Abstract_Worker ();
+
+  Abstract_Worker (Abstract_Worker const &) = delete;
+  Abstract_Worker &operator= (Abstract_Worker const &) = delete;
+  Abstract_Worker (Abstract_Worker &&) = delete;
+  Abstract_Worker &operator= (Abstract_Worker &&) = delete;
   virtual int test_main (int argc,
                     ACE_TCHAR *argv[]) = 0;
   virtual ACE_TCHAR const * kind () const = 0;
@@ -71,6 +76,11 @@ class Service_Config_ORB_DLL_Export Service_Config_ORB_DLL
 public:
   Service_Config_ORB_DLL ();
   ~Service_Config_ORB_DLL () override;
+
+  Service_Config_ORB_DLL (Service_Config_ORB_DLL const &) = delete;
+  Service_Config_ORB_DLL &operator= (Service_Config_ORB_DLL const &) = delete;
+  Service_Config_ORB_DLL (Service_Config_ORB_DLL &&) = delete;
+  Service_Config_ORB_DLL &operator= (Service_Config_ORB_DLL &&) = delete;
 
   /// Initializes object when dynamic linking occurs.
   int init (int argc, ACE_TCHAR *argv[]) override;

@@ -32,6 +32,11 @@ public:
 
   ~Notifier_Input_Handler ();
 
+  Notifier_Input_Handler (Notifier_Input_Handler const &) = delete;
+  Notifier_Input_Handler &operator= (Notifier_Input_Handler const &) = delete;
+  Notifier_Input_Handler (Notifier_Input_Handler &&) = delete;
+  Notifier_Input_Handler &operator= (Notifier_Input_Handler &&) = delete;
+
   /// Initialize the Notifier who plays the role of the server here.
   int init (int argc, ACE_TCHAR *argv[]);
 

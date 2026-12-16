@@ -15,6 +15,11 @@ public:
 
   virtual ~Messenger_i ();
 
+  Messenger_i (Messenger_i const &) = delete;
+  Messenger_i (Messenger_i &&) = delete;
+  Messenger_i &operator= (Messenger_i const &) = delete;
+  Messenger_i &operator= (Messenger_i &&) = delete;
+
   void send_message (const CORBA::OctetSeq & user_name) override;
 
   void shutdown () override;

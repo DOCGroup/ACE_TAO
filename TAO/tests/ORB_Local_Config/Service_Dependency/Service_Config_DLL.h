@@ -31,6 +31,11 @@ public:
   /// Constructor.
   Service_Config_DLL ();
 
+  Service_Config_DLL (Service_Config_DLL const &) = delete;
+  Service_Config_DLL (Service_Config_DLL &&) = delete;
+  Service_Config_DLL &operator= (Service_Config_DLL const &) = delete;
+  Service_Config_DLL &operator= (Service_Config_DLL &&) = delete;
+
   /// Initializes object when dynamic linking occurs.
   int init (int argc, ACE_TCHAR *argv[]) override;
 

@@ -23,6 +23,11 @@ public:
   /// Constructor
   EC_Throughput ();
 
+  EC_Throughput (EC_Throughput const &) = delete;
+  EC_Throughput (EC_Throughput&&) = delete;
+  EC_Throughput& operator= (EC_Throughput const &) = delete;
+  EC_Throughput& operator= (EC_Throughput&&) = delete;
+
   // = The EC_Driver methods
   /// add some command line args to enable/disable throughputions
   int parse_args (int& argc, ACE_TCHAR* argv[]) override;

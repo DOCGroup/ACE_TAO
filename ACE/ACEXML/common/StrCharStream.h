@@ -29,6 +29,11 @@ public:
   /// Destructor
   ~ACEXML_StrCharStream () override;
 
+  ACEXML_StrCharStream (ACEXML_StrCharStream const&) = delete;
+  ACEXML_StrCharStream (ACEXML_StrCharStream&&) = delete;
+  ACEXML_StrCharStream& operator= (ACEXML_StrCharStream const&) = delete;
+  ACEXML_StrCharStream& operator= (ACEXML_StrCharStream&&) = delete;
+
   /// Initializing StrCharStream with @a str and @a name
   int open (ACEXML_Char const *str, ACEXML_Char const* name);
 

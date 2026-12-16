@@ -116,6 +116,11 @@ public:
   {
   }
 
+  ClientThread (ClientThread const &) = delete;
+  ClientThread (ClientThread &&) = delete;
+  ClientThread &operator= (ClientThread const &) = delete;
+  ClientThread &operator= (ClientThread &&) = delete;
+
   int
   svc () override
   {

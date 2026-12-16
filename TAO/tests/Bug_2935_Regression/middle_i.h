@@ -24,6 +24,11 @@ public:
   Middle_i (CORBA::ORB_ptr orb, ThreeTier_ptr target);
   ~Middle_i () override = default;
 
+  Middle_i (Middle_i const &) = delete;
+  Middle_i &operator= (Middle_i const &) = delete;
+  Middle_i (Middle_i &&) = delete;
+  Middle_i &operator= (Middle_i &&) = delete;
+
   bool parse_args (int argc, ACE_TCHAR *argv[]);
 
   //////////////////////////////////////

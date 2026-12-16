@@ -40,6 +40,11 @@ public:
 
   ~TAO_FT_Service_Callbacks () override;
 
+  TAO_FT_Service_Callbacks (TAO_FT_Service_Callbacks const&) = delete;
+  TAO_FT_Service_Callbacks& operator= (TAO_FT_Service_Callbacks const&) = delete;
+  TAO_FT_Service_Callbacks (TAO_FT_Service_Callbacks&&) = delete;
+  TAO_FT_Service_Callbacks& operator= (TAO_FT_Service_Callbacks&&) = delete;
+
   /// Select the profile from MProfile as the needs of the services
   /// may be. Return the profile in @a pfile
   CORBA::Boolean select_profile (TAO_MProfile const& mprofile,

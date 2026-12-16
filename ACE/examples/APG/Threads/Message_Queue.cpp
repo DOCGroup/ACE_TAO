@@ -127,6 +127,11 @@ public:
   Acceptor(HA_CommandHandler *handler) : handler_(handler)
   { }
 
+  Acceptor (Acceptor const &) = delete;
+  Acceptor (Acceptor &&) = delete;
+  Acceptor &operator= (Acceptor const &) = delete;
+  Acceptor &operator= (Acceptor &&) = delete;
+
 protected:
   int make_svc_handler (Message_Receiver *&mr) override
   {

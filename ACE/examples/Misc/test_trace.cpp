@@ -43,6 +43,11 @@ public:
   {
   }
 
+  My_Task (My_Task const &) = delete;
+  My_Task (My_Task &&) = delete;
+  My_Task &operator= (My_Task const &) = delete;
+  My_Task &operator= (My_Task &&) = delete;
+
   int recursive (size_t depth);
 
   int svc () override

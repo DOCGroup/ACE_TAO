@@ -14,6 +14,11 @@ class Echo
 public:
   Echo(CORBA::ORB_ptr orb);
 
+  Echo (Echo const &) = delete;
+  Echo (Echo &&) = delete;
+  Echo &operator= (Echo const &) = delete;
+  Echo &operator= (Echo &&) = delete;
+
   char * echo_operation(char const * the_input) override;
   void shutdown() override;
 

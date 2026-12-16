@@ -20,6 +20,11 @@ public:
   Task (RtecEventChannelAdmin::EventChannel_ptr ec,
         int use_callbacks);
 
+  Task (Task const &) = delete;
+  Task &operator= (Task const &) = delete;
+  Task (Task &&) = delete;
+  Task &operator= (Task &&) = delete;
+
   // = Check the ACE_Task_Base documentation.
   int svc () override;
 

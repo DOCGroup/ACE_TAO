@@ -82,6 +82,11 @@ namespace ACE
 
       ~Channel ();
 
+      Channel (Channel const&) = delete;
+      Channel& operator= (Channel const&) = delete;
+      Channel (Channel&&) = delete;
+      Channel& operator= (Channel&&) = delete;
+
       enum State {
         Init,
         Ready,

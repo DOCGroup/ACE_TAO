@@ -13,6 +13,11 @@ struct Servant : virtual POA_Test::Hello
     : orb_ (orb)
   {}
 
+  Servant (Servant const &) = delete;
+  Servant &operator= (Servant const &) = delete;
+  Servant (Servant &&) = delete;
+  Servant &operator= (Servant &&) = delete;
+
   char *get_string () override
   {
     CORBA::String_var str ("hello");

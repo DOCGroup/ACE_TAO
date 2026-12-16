@@ -150,6 +150,9 @@ namespace TAO
     void operator= (Profile_Transport_Resolver const &);
     Profile_Transport_Resolver (Profile_Transport_Resolver const &);
 
+    Profile_Transport_Resolver (Profile_Transport_Resolver &&) = delete;
+    Profile_Transport_Resolver &operator= (Profile_Transport_Resolver &&) = delete;
+
   private:
     bool try_connect_i (TAO_Transport_Descriptor_Interface *desc,
                         ACE_Time_Value *val,

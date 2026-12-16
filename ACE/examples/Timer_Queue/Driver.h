@@ -42,6 +42,11 @@ public:
 
   virtual ~Command ();
 
+  Command (Command const &) = delete;
+  Command (Command &&) = delete;
+  Command &operator= (Command const &) = delete;
+  Command &operator= (Command &&) = delete;
+
   /// Invokes the method <action_> from the object <receiver_>.
   virtual int execute (void *arg);
 

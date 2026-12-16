@@ -31,6 +31,11 @@ class TAO_RTEC_COSEC_Export CosEC_ServantBase :
   /// Destructor.
   ~CosEC_ServantBase () override = default;
 
+  CosEC_ServantBase (CosEC_ServantBase const &) = delete;
+  CosEC_ServantBase (CosEC_ServantBase &&) = delete;
+  CosEC_ServantBase &operator= (CosEC_ServantBase const &) = delete;
+  CosEC_ServantBase &operator= (CosEC_ServantBase &&) = delete;
+
   /**
    * This method creates a local scheduler, rtec and cosec.
    * The POA specified by @a poa is used when @c activate() is called to

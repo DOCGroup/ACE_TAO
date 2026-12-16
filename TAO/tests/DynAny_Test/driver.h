@@ -16,6 +16,11 @@ public:
   Driver ();
   ~Driver ();
 
+  Driver (Driver const&) = delete;
+  Driver (Driver&&) = delete;
+  Driver& operator= (Driver const&) = delete;
+  Driver& operator= (Driver&&) = delete;
+
 enum TEST_TYPE
   {
     NO_TEST,

@@ -18,6 +18,11 @@ public:
   Timer(Test::Peer_ptr local_peer,
         Test::Peer_ptr remote_peer);
 
+  Timer (Timer const &) = delete;
+  Timer (Timer &&) = delete;
+  Timer &operator= (Timer const &) = delete;
+  Timer &operator= (Timer &&) = delete;
+
   int handle_timeout (ACE_Time_Value const & current_time,
                       void const * arg) override;
 
