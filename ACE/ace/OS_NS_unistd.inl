@@ -744,13 +744,10 @@ ACE_OS::read (ACE_HANDLE handle, void *buf, size_t len)
   return MQX_Filesystem::inst ().read (handle, reinterpret_cast<unsigned char *> (buf), len);
 
 #else
-
-  ssize_t result;
-
 # if defined (ACE_HAS_CHARPTR_SOCKOPT)
-  ACE_OSCALL (::read (handle, static_cast <char *> (buf), len), ssize_t, result);
+  ssize_t const result = ::read (handle, static_cast<char *> (buf), len);
 # else
-  ACE_OSCALL (::read (handle, buf, len), ssize_t, result);
+  ssize_t const result = ::read (handle, buf, len);
 # endif /* ACE_HAS_CHARPTR_SOCKOPT */
 
 # if !(defined (EAGAIN) && defined (EWOULDBLOCK) && EAGAIN == EWOULDBLOCK)
