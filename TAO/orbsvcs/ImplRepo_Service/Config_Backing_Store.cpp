@@ -90,9 +90,7 @@ void Config_Backing_Store::loadActivators ()
           Activator_Info* ai {};
           ACE_NEW (ai, Activator_Info (name_cstr, token, ior));
 
-          std::unique_ptr<Activator_Info> ai_owner (ai);
-          Activator_Info_Ptr info (ai_owner.get ());
-          ai_owner.release ();
+          Activator_Info_Ptr info (ai);
           activators ().bind (lcase (name_cstr), info);
           ++index;
         }
@@ -120,9 +118,7 @@ Config_Backing_Store::loadServers ()
           if (this->servers ().find (name_cstr, info) != 0)
             {
               ACE_NEW (si, Server_Info);
-              std::unique_ptr<Server_Info> si_owner (si);
-              info.reset (si_owner.get ());
-              si_owner.release ();
+              info.reset (si);
               si->key_name_ = name_cstr;
             }
 
@@ -162,8 +158,7 @@ Config_Backing_Store::loadServers ()
                   ACE_NEW (base_si, Server_Info);
                   std::unique_ptr<Server_Info> base_si_owner (base_si);
                   base_si->key_name_ = tmp;
-                  si->alt_info_.reset (base_si_owner.get ());
-                  base_si_owner.release ();
+                  si->alt_info_.reset (base_si_owner.release ());
                   this->servers ().bind (tmp, si->alt_info_);
                 }
             }
