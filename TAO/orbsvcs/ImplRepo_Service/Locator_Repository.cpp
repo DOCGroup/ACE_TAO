@@ -337,11 +337,9 @@ Locator_Repository::unregister_if_address_reused (ACE_CString const& fqname,
       poa_name = si->active_info ()->poa_name;
     }
 
-  Locator_Repository::SIMap::ENTRY* sientry {};
-  Locator_Repository::SIMap::ITERATOR siit (servers ());
-  for (; siit.next (sientry); siit.advance() )
+  for (SIMap::ENTRY const &entry : this->servers ())
   {
-    Server_Info *info = sientry->int_id_->active_info ();
+    Server_Info *info = entry.int_id_->active_info ();
 
     if (this->opts_.debug() > 0)
     {
@@ -480,11 +478,9 @@ Locator_Repository::notify_remote_access (char const *,
 Server_Info_Ptr
 Locator_Repository::find_by_poa (ACE_CString const & name)
 {
-  Locator_Repository::SIMap::ENTRY* sientry {};
-  Locator_Repository::SIMap::ITERATOR siit (servers ());
-  for (; siit.next (sientry); siit.advance() )
+  for (SIMap::ENTRY const &entry : this->servers ())
   {
-    Server_Info_Ptr& info = sientry->int_id_;
+    Server_Info_Ptr const &info = entry.int_id_;
     if (info->poa_name == name)
       {
         return info;
@@ -665,11 +661,9 @@ Locator_Repository::remove_activator (ACE_CString const& name)
       return ret;
     }
 
-  Locator_Repository::SIMap::ENTRY* sientry {};
-  Locator_Repository::SIMap::ITERATOR siit (servers ());
-  for (; siit.next (sientry); siit.advance() )
+  for (SIMap::ENTRY const &entry : this->servers ())
   {
-    Server_Info *info = sientry->int_id_->active_info ();
+    Server_Info *info = entry.int_id_->active_info ();
 
     if (info->death_notify && info->activator == name)
       {
