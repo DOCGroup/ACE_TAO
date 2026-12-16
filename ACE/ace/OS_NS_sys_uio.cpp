@@ -4,15 +4,16 @@
 # include "ace/OS_NS_sys_uio.inl"
 #endif /* ACE_HAS_INLINED_OSCALLS */
 
-#include "ace/OS_Memory.h"
+#include "ace/OS_Errno.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
 #include <algorithm>
 #include <cstdint>
 #include <limits>
+#include <memory>
+#include <new>
 
 #ifdef ACE_HAS_ALLOC_HOOKS
-# include "ace/Global_Macros.h"
 # include "ace/Malloc_Base.h"
 #endif
 
@@ -21,6 +22,40 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 #if defined (ACE_LACKS_READV) || defined (ACE_LACKS_WRITEV)
 namespace
 {
+  struct Buffer_Deleter
+  {
+#if defined (ACE_HAS_ALLOC_HOOKS)
+    ACE_Allocator *allocator;
+#endif
+
+    void operator() (char *p) const
+    {
+      ACE_Errno_Guard const guard (errno);
+#if defined (ACE_HAS_ALLOC_HOOKS)
+      this->allocator->free (p);
+#else
+      delete[] p;
+#endif
+    }
+  };
+
+  using Transfer_Buffer = std::unique_ptr<char[], Buffer_Deleter>;
+
+  Transfer_Buffer allocate_buffer (size_t size)
+  {
+#if defined (ACE_HAS_ALLOC_HOOKS)
+    ACE_Allocator *const allocator = ACE_Allocator::instance ();
+    Transfer_Buffer buffer (static_cast<char *> (allocator->malloc (size)), Buffer_Deleter {allocator});
+#else
+    Transfer_Buffer buffer (new (std::nothrow) char[size]);
+#endif
+    if (!buffer)
+      {
+        errno = ENOMEM;
+      }
+    return buffer;
+  }
+
   ssize_t transfer_size (iovec const *iov, int n)
   {
     if (n < 0)
@@ -73,22 +108,17 @@ ACE_OS::readv_emulation (ACE_HANDLE handle,
       return ACE_OS::read (handle, iov[0].iov_base, iov[0].iov_len);
     }
 
-  char *buf;
-# ifdef ACE_HAS_ALLOC_HOOKS
-  ACE_ALLOCATOR_RETURN (buf,
-                        static_cast<char *> (ACE_Allocator::instance ()->malloc (length)),
-                        -1);
-# else
-  ACE_NEW_RETURN (buf,
-                  char[length],
-                  -1);
-# endif /* ACE_HAS_ALLOC_HOOKS */
+  Transfer_Buffer const buffer = allocate_buffer (length);
+  if (!buffer)
+    {
+      return -1;
+    }
 
-  ssize_t const received = ACE_OS::read (handle, buf, length);
+  ssize_t const received = ACE_OS::read (handle, buffer.get (), length);
   if (received > 0)
     {
       size_t remaining = static_cast<size_t> (received);
-      char const *ptr = buf;
+      char const *ptr = buffer.get ();
       for (int i = 0; i < n && remaining != 0; ++i)
         {
           size_t const copied = (std::min) (remaining, static_cast<size_t> (iov[i].iov_len));
@@ -101,11 +131,6 @@ ACE_OS::readv_emulation (ACE_HANDLE handle,
         }
     }
 
-# ifdef ACE_HAS_ALLOC_HOOKS
-  ACE_Allocator::instance ()->free (buf);
-# else
-  delete [] buf;
-# endif /* ACE_HAS_ALLOC_HOOKS */
   return received;
 }
 #endif /* ACE_LACKS_READV */
@@ -134,16 +159,13 @@ ACE_OS::writev_emulation (ACE_HANDLE handle, const iovec *iov, int n)
       return ACE_OS::write (handle, iov[0].iov_base, iov[0].iov_len);
     }
 
-  char *buf;
-# ifdef ACE_HAS_ALLOC_HOOKS
-  ACE_ALLOCATOR_RETURN (buf,
-                        static_cast<char *> (ACE_Allocator::instance ()->malloc (length)),
-                        -1);
-# else
-  ACE_NEW_RETURN (buf, char[length], -1);
-# endif /* ACE_HAS_ALLOC_HOOKS */
+  Transfer_Buffer const buffer = allocate_buffer (length);
+  if (!buffer)
+    {
+      return -1;
+    }
 
-  char *iter = buf;
+  char *iter = buffer.get ();
   for (int i = 0; i < n; ++i)
     {
       if (iov[i].iov_len != 0)
@@ -153,15 +175,7 @@ ACE_OS::writev_emulation (ACE_HANDLE handle, const iovec *iov, int n)
         }
     }
 
-  ssize_t const result = ACE_OS::write (handle, buf, length);
-
-# ifdef ACE_HAS_ALLOC_HOOKS
-  ACE_Allocator::instance ()->free (buf);
-# else
-  delete[] buf;
-# endif /* ACE_HAS_ALLOC_HOOKS */
-
-  return result;
+  return ACE_OS::write (handle, buffer.get (), length);
 }
 # endif /* ACE_LACKS_WRITEV */
 

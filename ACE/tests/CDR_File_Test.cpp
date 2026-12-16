@@ -13,6 +13,9 @@
 #include "ace/OS_NS_string.h"
 #include "ace/CDR_Stream.h"
 #include "ace/FILE_Connector.h"
+#if defined (ACE_HAS_ALLOC_HOOKS) && (defined (ACE_LACKS_READV) || defined (ACE_LACKS_WRITEV))
+# include "ace/Malloc_Allocator.h"
+#endif
 #include <cstdint>
 #include <limits>
 #include <memory>
@@ -281,6 +284,36 @@ run_test (int write_file,
   return 0;
 }
 
+#if defined (ACE_HAS_ALLOC_HOOKS) && (defined (ACE_LACKS_READV) || defined (ACE_LACKS_WRITEV))
+class File_Test_Allocator : public ACE_New_Allocator
+{
+public:
+  void free (void *ptr) override
+  {
+    ACE_New_Allocator::free (ptr);
+    errno = 0;
+  }
+};
+
+static void
+test_vector_io_errors ()
+{
+  char byte {};
+  iovec buffers[2] {};
+  buffers[1].iov_base = &byte;
+  buffers[1].iov_len = 1;
+  File_Test_Allocator allocator;
+  ACE_Allocator *const previous = ACE_Allocator::instance (&allocator);
+# if defined (ACE_LACKS_READV)
+  ACE_TEST_ASSERT (ACE_OS::readv (ACE_INVALID_HANDLE, buffers, 2) == -1 && errno != 0);
+# endif
+# if defined (ACE_LACKS_WRITEV)
+  ACE_TEST_ASSERT (ACE_OS::writev (ACE_INVALID_HANDLE, buffers, 2) == -1 && errno != 0);
+# endif
+  ACE_Allocator::instance (previous);
+}
+#endif
+
 static void
 test_short_readv (ACE_FILE_IO &file)
 {
@@ -410,6 +443,9 @@ run_main (int argc, ACE_TCHAR *argv[])
   if (status == 0 && reading)
     {
       test_short_readv (file);
+#if defined (ACE_HAS_ALLOC_HOOKS) && (defined (ACE_LACKS_READV) || defined (ACE_LACKS_WRITEV))
+      test_vector_io_errors ();
+#endif
     }
   if (file.close () == -1)
     {
