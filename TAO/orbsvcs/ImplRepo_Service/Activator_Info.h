@@ -16,7 +16,7 @@
 struct Activator_Info
 {
   Activator_Info ();
-  Activator_Info (const Activator_Info& other);
+  Activator_Info (Activator_Info const &other);
 
   Activator_Info (ACE_CString const& aname,
     CORBA::Long atoken,
@@ -30,7 +30,7 @@ struct Activator_Info
   void reset_runtime();
 
   ACE_CString name;
-  CORBA::Long token;
+  CORBA::Long token {};
   ACE_CString ior;
   ImplementationRepository::Activator_var activator;
 };
