@@ -2163,35 +2163,38 @@ TAO_Root_POA::find_servant_priority (
 TAO::ORT_Adapter *
 TAO_Root_POA::ORT_adapter_i ()
 {
-  if ((this->ort_adapter_factory_) && (this->ort_adapter_ == nullptr))
+  if (this->ort_adapter_ != nullptr || this->ort_adapter_factory_ == nullptr)
     {
-      try
-        {
-          // Get the full adapter name of this POA, do this before we
-          // create the adapter so that in case this fails, we just
-          // return 0 and not a not activated adapter
-          PortableInterceptor::AdapterName_var adapter_name = this->adapter_name_i ();
+      return this->ort_adapter_;
+    }
 
-          this->ort_adapter_ = this->ort_adapter_factory_->create ();
+  struct Adapter_Deleter
+  {
+    TAO::ORT_Adapter_Factory &factory;
+    void operator() (TAO::ORT_Adapter *adapter) const
+    {
+      this->factory.destroy (adapter);
+    }
+  };
 
-          if (this->ort_adapter_)
-            {
-              // @todo We have to look at this, we activate it but hold the POA lock,
-              // in case we are called by ORT_adapter, we shouldn't keep the lock
-              // here, but then the ort_adapter should be guarded against multiple
-              // activations.
-              this->ort_adapter_->activate (this->orb_core_.server_id (),
-                                            this->orb_core_.orbid (),
-                                            adapter_name._retn (),
-                                            this);
-            }
-        }
-      catch (const ::CORBA::Exception& ex)
+  try
+    {
+      PortableInterceptor::AdapterName_var name = this->adapter_name_i ();
+      std::unique_ptr<TAO::ORT_Adapter, Adapter_Deleter> adapter (
+        this->ort_adapter_factory_->create (), Adapter_Deleter {*this->ort_adapter_factory_});
+
+      // @todo Activation runs under the POA lock. Releasing it here would
+      // require separate synchronization to prevent concurrent activation.
+      if (adapter && adapter->activate (this->orb_core_.server_id (), this->orb_core_.orbid (),
+                                        name._retn (), this) == 0)
         {
-          ex._tao_print_exception (
-            "(%P|%t) Cannot initialize the "
-            "object_reference_template_adapter\n");
+          this->ort_adapter_ = adapter.release ();
         }
+    }
+  catch (CORBA::Exception const &ex)
+    {
+      ex._tao_print_exception (
+        "(%P|%t) Cannot initialize the object_reference_template_adapter");
     }
 
   return this->ort_adapter_;
