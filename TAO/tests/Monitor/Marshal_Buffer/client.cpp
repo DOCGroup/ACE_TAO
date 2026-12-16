@@ -1,4 +1,5 @@
 #include "ace/OS_NS_unistd.h"
+#include <cstring>
 #include "ace/OS_NS_stdio.h"
 #include "ace/Task.h"
 #include "ace/streams.h"
@@ -111,7 +112,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_OS::memset (tmp, 'a', 1024 * i);
           tmp[1024 * i] = '\0';
           CORBA::String_var result = target->test_op (tmp);
-          cout << "reply to client = " << ACE_OS::strlen (result.in ())
+          cout << "reply to client = " << std::strlen (result.in ())
                << " bytes" << endl;
           delete [] tmp;
 

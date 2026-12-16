@@ -3,12 +3,14 @@
 #define SPIPE_CONNECTOR_C
 
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/SPIPE_Addr.h"
 #include "ace/SPIPE_Connector.h"
 #include "ace/Get_Opt.h"
 #include "ace/Truncate.h"
 #include "ace/OS_NS_unistd.h"
 #include "SPIPE-connector.h"
+#include <memory>
 
 static void
 end_reactor_event_loop (int, siginfo_t *, ucontext_t *)
@@ -57,7 +59,7 @@ Peer_Handler::open (void *)
         "Where seldom is heard\n"
         "A discouraging word,\n"
         "And the skies are not cloudy all day.\n";
-      int length = ACE_Utils::truncate_cast<int> (ACE_OS::strlen (buffer));
+      int length = ACE_Utils::truncate_cast<int> (std::strlen (buffer));
 
       while (iterations_-- > 0
              && this->peer ().send_n (buffer, length) == length)
@@ -149,7 +151,7 @@ IPC_Client::init (int argc, ACE_TCHAR *argv[])
   // Handle signals through the ACE_Reactor.
   else if (ACE_Reactor::instance ()->register_handler
            (SIGINT,
-            &this->done_handler_) == -1)
+            std::addressof (this->done_handler_)) == -1)
     return -1;
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Opening %s\n"), rendezvous_));

@@ -23,6 +23,7 @@
 #include "ace/Thread_Manager.h"
 #include "Logging_Acceptor.h"
 #include "CLD_export.h"
+#include <memory>
 
 #if !defined (FLUSH_TIMEOUT)
 #define FLUSH_TIMEOUT 120 /* 120 seconds == 2 minutes. */
@@ -172,7 +173,7 @@ ACE_THR_FUNC_RETURN CLD_Handler::forward () {
       timeout += FLUSH_TIMEOUT;
     }
     ACE_Message_Block *mblk = nullptr;
-    if (msg_queue_.dequeue_head (mblk, &timeout) == -1) {
+    if (msg_queue_.dequeue_head (mblk, std::addressof (timeout)) == -1) {
       if (errno != EWOULDBLOCK) break;
       else if (message_index == 0) continue;
     } else {
@@ -287,7 +288,7 @@ int CLD_Connector::reconnect () {
   for (i = 0; i < MAX_RETRIES; ++i) {
     if (i > 0) ACE_OS::sleep (timeout);
     if (connector.connect (handler_->peer (), remote_addr_,
-                           &timeout) == -1)
+                           std::addressof (timeout)) == -1)
       timeout *= 2; // Exponential backoff.
     else {
       int bufsiz = ACE_DEFAULT_MAX_SOCKET_BUFSIZ;

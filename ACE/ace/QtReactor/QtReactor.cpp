@@ -1,4 +1,5 @@
 #include "ace/QtReactor/QtReactor.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -295,9 +296,9 @@ ACE_QtReactor::bit_ops (ACE_HANDLE handle,
 
   // disable or enable the notifiers based on handle_set and mask
   int enableFlag = -1;
-  if (&handle_set == &this->suspend_set_)
+  if (std::addressof (handle_set) == &this->suspend_set_)
     enableFlag = 0;
-  else if (&handle_set == &this->wait_set_)
+  else if (std::addressof (handle_set) == std::addressof (this->wait_set_))
     enableFlag = 1;
   else
     // We have no work to do here, so just return

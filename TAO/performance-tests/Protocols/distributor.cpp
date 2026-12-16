@@ -365,7 +365,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_OS::fprintf (output_file,
                          "%s",
                          ior.in ());
-      ACE_ASSERT (result == ACE_OS::strlen (ior.in ()));
+      ACE_ASSERT (result == std::strlen (ior.in ()));
       ACE_UNUSED_ARG (result);
 
       ACE_OS::fclose (output_file);

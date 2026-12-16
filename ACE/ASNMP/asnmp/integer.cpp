@@ -22,6 +22,7 @@
 =====================================================================*/
 
 #include "asnmp/integer.h"        // header file for gauge class
+#include <memory>
 #include "ace/OS_NS_stdio.h"
 
 // constructor with value
@@ -69,7 +70,7 @@ SnmpUInt32& SnmpUInt32::operator=( const unsigned long int i)
 // general assignment from any Value
 SnmpSyntax& SnmpUInt32::operator=( SnmpSyntax &in_val)
 {
-  if ( this == &in_val )        // handle assignment from itself
+  if ( this == std::addressof (in_val) )        // handle assignment from itself
       return *this;
 
   valid_flag = 0;               // will get set true if really valid
@@ -170,7 +171,7 @@ SnmpInt32& SnmpInt32::operator=( SnmpInt32 const &uli)
 // general assignment from any Value
 SnmpSyntax& SnmpInt32::operator=( SnmpSyntax &in_val)
 {
-  if ( this == &in_val )        // handle assignment from itself
+  if ( this == std::addressof (in_val) )        // handle assignment from itself
       return *this;
 
   valid_flag = 0;               // will get set true if really valid

@@ -2,6 +2,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Get_Opt.h"
+#include <memory>
 
 #include "TestS.h"
 #include "TestC.h"
@@ -196,7 +197,7 @@ void ST_AMH_Server::run_event_loop ()
       ACE_Time_Value period (1, 0);
       while (1)
         {
-          this->orb_->perform_work (&period);
+          this->orb_->perform_work (std::addressof (period));
 
           // when all calls from client have been received, exit
           if (calls_received == num_calls )
@@ -268,7 +269,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   ST_AMH_Servant servant(orb.in());
 
-  amh_server.register_servant(&servant);
+  amh_server.register_servant(std::addressof (servant));
 
   CORBA::Object_var object =  orb->string_to_object(ior);
 

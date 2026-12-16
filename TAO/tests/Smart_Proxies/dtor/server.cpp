@@ -1,5 +1,6 @@
 #include "testS.h"
 #include "ace/Get_Opt.h"
+#include <memory>
 #include "ace/OS_NS_string.h"
 
 class Test_i: public virtual POA_Test
@@ -85,7 +86,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     Test_i servant (orb.in ());
 
     PortableServer::ObjectId_var oid =
-      root_poa->activate_object (&servant);
+      root_poa->activate_object (std::addressof (servant));
 
     obj = root_poa->id_to_reference (oid.in());
 

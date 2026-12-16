@@ -3,6 +3,7 @@
 #include "NsShutdown.h"
 #include "orbsvcs/CosNamingC.h"
 #include "ace/Get_Opt.h"
+#include <memory>
 
 ACE_TCHAR const *ior_output_file = ACE_TEXT("ns.ior");
 ACE_TCHAR const *ior_shutdown_file = ACE_TEXT("shutdown.ior");
@@ -117,7 +118,7 @@ int TestTask::svc()
 
     // Create an object
     Hello servant(orb_.in ());
-    PortableServer::ObjectId_var oid = poa->activate_object(&servant);
+    PortableServer::ObjectId_var oid = poa->activate_object(std::addressof (servant));
     obj = poa->id_to_reference(oid.in());
     root->rebind(name, obj.in());
 
@@ -139,7 +140,7 @@ int TestTask::svc()
 
     // Create shutdown server
     NsShutdown shutdown_servant(orb_.in ());
-    PortableServer::ObjectId_var shutdown_oid = poa->activate_object(&shutdown_servant);
+    PortableServer::ObjectId_var shutdown_oid = poa->activate_object(std::addressof (shutdown_servant));
     obj = poa->id_to_reference(shutdown_oid.in());
     CORBA::String_var ior = orb_->object_to_string (obj.in ());
 

@@ -4,6 +4,7 @@
 
 #include "StructuredEventConsumer_i.h"
 #include <iostream>
+#include <memory>
 
 #include "tao/ORB_Core.h"
 #include "ace/Get_Opt.h"
@@ -76,7 +77,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       StructuredEventConsumer_i  servant (orb);
 
-      PortableServer::ObjectId_var objectId = poa->activate_object (&servant);
+      PortableServer::ObjectId_var objectId = poa->activate_object (std::addressof (servant));
 
       CORBA::Object_var consumer_obj = poa->id_to_reference (objectId.in ());
 
@@ -118,7 +119,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       poa_manager->activate();
 
       ACE_Time_Value run_time(12);
-      orb->run(&run_time);
+      orb->run(std::addressof (run_time));
 
       if ( servant.nummsgs() > 0 )
       {

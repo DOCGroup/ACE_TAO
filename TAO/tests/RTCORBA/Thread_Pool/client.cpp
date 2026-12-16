@@ -5,6 +5,7 @@
 #include "ace/Task.h"
 #include "ace/OS_NS_unistd.h"
  #include "../check_supported_priorities.cpp"
+#include <memory>
 
 ACE_TCHAR const *ior = ACE_TEXT("file://ior_1");
 int iterations = 6;
@@ -60,7 +61,7 @@ public:
 
 Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb)
-  : ACE_Task_Base (&thread_manager),
+  : ACE_Task_Base (std::addressof (thread_manager)),
     orb_ (CORBA::ORB::_duplicate (orb))
 {
 }

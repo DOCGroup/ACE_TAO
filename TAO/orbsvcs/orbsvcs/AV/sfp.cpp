@@ -1,5 +1,6 @@
 #include "orbsvcs/Log_Macros.h"
 #include <cstring>
+#include <memory>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/AV/sfp.h"
 #include "tao/debug.h"
@@ -213,7 +214,7 @@ TAO_SFP_Base::read_frame (TAO_AV_Transport *transport,
     ORBSVCS_ERROR_RETURN ((LM_ERROR,"SFP::handle_input -peek"),0);
   else if (n != message_len)
     ORBSVCS_ERROR_RETURN ((LM_ERROR,"SFP::read_simple_frame:message truncated\n"),0);
-  message_block = &state.static_frame_;
+  message_block = std::addressof (state.static_frame_);
   // print the buffer.
   //      this->dump_buf (message,n);
   // skip over the frame header.
@@ -233,12 +234,12 @@ TAO_SFP_Base::read_frame (TAO_AV_Transport *transport,
           {
             // read the frame info.
             ACE_Message_Block frame_info_mb (message_len-frame_header_len+ACE_CDR::MAX_ALIGNMENT);
-            ACE_CDR::mb_align (&frame_info_mb);
+            ACE_CDR::mb_align (std::addressof (frame_info_mb));
             frame_info_mb.copy (message_block->rd_ptr (),
                                 message_block->length ());
             // print the buffer.
             //          this->dump_buf (message_block->rd_ptr (),16);
-            TAO_InputCDR frame_info_cdr (&frame_info_mb,byte_order);
+            TAO_InputCDR frame_info_cdr (std::addressof (frame_info_mb),byte_order);
             frame_info_cdr >> state.frame_;
             if (TAO_debug_level > 0)
               ORBSVCS_DEBUG ((LM_DEBUG,
@@ -1133,7 +1134,7 @@ TAO_SFP_Consumer_Object::handle_input ()
       this->callback_->receive_frame (this->state_.frame_block_,
                                       frame_info);
       // Now release the memory for the frame.
-      if (this->state_.frame_block_ != &this->state_.static_frame_)
+      if (this->state_.frame_block_ != std::addressof (this->state_.static_frame_))
         {
           ACE_Message_Block *temp = nullptr;
           for (temp = this->state_.frame_block_;

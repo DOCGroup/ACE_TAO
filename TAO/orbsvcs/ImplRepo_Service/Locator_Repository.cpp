@@ -11,6 +11,7 @@
 #include "ace/OS_NS_ctype.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Vector_T.h"
+#include <memory>
 
 Locator_Repository::Locator_Repository (const Options& opts,
                                         CORBA::ORB_ptr orb)
@@ -232,7 +233,7 @@ Locator_Repository::setup_multicast (ACE_Reactor* reactor, char const* ior)
     }
 
   // Register event handler for the ior multicast.
-  if (reactor->register_handler (&this->ior_multicast_,
+  if (reactor->register_handler (std::addressof (this->ior_multicast_),
                                  ACE_Event_Handler::READ_MASK) == -1)
     {
       if (this->opts_.debug() > 0)
@@ -251,7 +252,7 @@ Locator_Repository::teardown_multicast ()
 {
   ACE_Reactor* r = ior_multicast_.reactor ();
   if (r != nullptr) {
-    r->remove_handler (&ior_multicast_, ACE_Event_Handler::READ_MASK);
+    r->remove_handler (std::addressof (ior_multicast_), ACE_Event_Handler::READ_MASK);
     ior_multicast_.reactor (nullptr);
   }
 }

@@ -3,13 +3,14 @@
 #include "ace/Get_Opt.h"
 
 #include "jaws3/Concurrency.h"
+#include <memory>
 
 #include "SS_Service_Handler.h"
 #include "SS_State_READ.h"
 #include "SS_Data.h"
 
 TeraSS_Service_Handler::TeraSS_Service_Handler ()
-  : JAWS_Protocol_Handler (TeraSS_State_READ::instance (), & this->data_)
+  : JAWS_Protocol_Handler (TeraSS_State_READ::instance (), std::addressof (this->data_))
   , data_ (this)
 {
 }

@@ -13,6 +13,7 @@
 #include "ace/Profile_Timer.h"
 #include "ace/Get_Opt.h"
 #include "ace/Truncate.h"
+#include <memory>
 
 //
 // The following macros help take a very precise look into the
@@ -164,7 +165,7 @@ reverse_map_effectiveness (test_i *servants)
   // Calculate the effectiveness of the hash.
   for (i = 0; i < iterations; i++)
     {
-      u_long hash_index = ACE_Utils::truncate_cast<u_long> ((intptr_t)&servants[i]) % active_object_map_size;
+      u_long hash_index = ACE_Utils::truncate_cast<u_long> ((intptr_t)std::addressof (servants[i])) % active_object_map_size;
       hash_counter[hash_index]++;
     }
 
@@ -297,7 +298,7 @@ child_poa_testing (PortableServer::POA_ptr root_poa)
     for (i = 0; i < iterations; i++)
       {
         child_poa->activate_object_with_id (object_ids[i].in (),
-                                            &servants[i]);
+                                            std::addressof (servants[i]));
       }
   }
 
@@ -366,7 +367,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         for (i = 0; i < iterations; i++)
           {
             PortableServer::ObjectId_var id =
-              root_poa->activate_object (&servants[i]);
+              root_poa->activate_object (std::addressof (servants[i]));
             CORBA::Object_var object = root_poa->id_to_reference (id.in ());
             objects[i] = test::_narrow (object.in ());
           }
@@ -379,7 +380,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         for (i = 0; i < iterations; i++)
           {
-            object_ids[i] = root_poa->servant_to_id (&servants[i]);
+            object_ids[i] = root_poa->servant_to_id (std::addressof (servants[i]));
           }
       }
 

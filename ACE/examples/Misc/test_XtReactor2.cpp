@@ -7,6 +7,7 @@
 #include "ace/Message_Block.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 #include <Xm/PushB.h>
 
@@ -68,7 +69,7 @@ ACE_TMAIN (int argc, ACE_TCHAR**argv)
 
   // A reactor beastie.
   ACE_XtReactor xreactor (XtWidgetToApplicationContext (top_level));
-  ACE_Reactor reactor (&xreactor);
+  ACE_Reactor reactor (std::addressof (xreactor));
 
   // Print a message when data is recv'd on stdin...
   ACE_Event_Handler * stdin_;

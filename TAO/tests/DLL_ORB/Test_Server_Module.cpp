@@ -5,6 +5,7 @@
 #include "ace/Service_Config.h"
 #include "ace/Argv_Type_Converter.h"
 #include "ace/Get_Opt.h"
+#include <memory>
 
 
 const ACE_TCHAR *ior_file = ACE_TEXT("test.ior");
@@ -105,7 +106,7 @@ Test_Server_Module::init (int argc, ACE_TCHAR *argv[])
         return -1;
 
       PortableServer::ObjectId_var id =
-        this->poa_->activate_object (&servant_);
+        this->poa_->activate_object (std::addressof (servant_));
 
       CORBA::Object_var obj = this->poa_->id_to_reference (id.in ());
 

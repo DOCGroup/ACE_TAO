@@ -1,10 +1,12 @@
 #include "ace/Get_Opt.h"
+#include <cstring>
 #include "ace/Task.h"
 #include "tao/ORB_Core.h"
 #include "testS.h"
 #include "tao/RTPortableServer/RTPortableServer.h"
 #include "../check_supported_priorities.cpp"
 #include "../common_args.cpp"
+#include <memory>
 
 class test_i :
   public POA_test
@@ -128,7 +130,7 @@ write_iors_to_file (CORBA::Object_ptr object,
                      "%s",
                      ior.in ());
 
-  ACE_ASSERT (result == ACE_OS::strlen (ior.in ()));
+  ACE_ASSERT (result == std::strlen (ior.in ()));
   ACE_UNUSED_ARG (result);
 
   ACE_OS::fclose (file);
@@ -147,7 +149,7 @@ public:
 
 Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb)
-  : ACE_Task_Base (&thread_manager),
+  : ACE_Task_Base (std::addressof (thread_manager)),
     orb_ (CORBA::ORB::_duplicate (orb))
 {
 }

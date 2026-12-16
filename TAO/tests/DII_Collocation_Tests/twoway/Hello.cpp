@@ -1,4 +1,5 @@
 #include "Hello.h"
+#include <cstring>
 #include "tao/ORB_Core.h"
 #include "tao/ORB_Table.h"
 #include "tao/ORB_Core_Auto_Ptr.h"
@@ -126,7 +127,7 @@ Hello::test_unbounded_var_size_arg(::Test::Unbounded_Var_Size_Arg const& message
   if (debug)
     ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_unbounded_var_size_arg ")
                         ACE_TEXT("got unbounded var size arg.\n")));
-  if (ACE_OS::strncmp (message.get_buffer (), TEST_STR, ACE_OS::strlen (TEST_STR)) != 0)
+  if (ACE_OS::strncmp (message.get_buffer (), TEST_STR, std::strlen (TEST_STR)) != 0)
     ERROR_COUNT ("Hello::test_unbounded_var_size_arg")
 }
 
@@ -264,11 +265,11 @@ void Hello::test_args_3 (
 {
   if (debug)
     ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_args_3\n")));
-  if (ACE_OS::strncmp (arg1, TEST_STR, ACE_OS::strlen (arg1)) != 0)
+  if (ACE_OS::strncmp (arg1, TEST_STR, std::strlen (arg1)) != 0)
     ERROR_COUNT ("Hello::test_args_3")
   if (ACE_OS::strncmp (arg2.get_buffer (), TEST_STR, ::Test::BOUNDED_VAR_SIZE) != 0)
     ERROR_COUNT ("Hello::test_args_3")
-  if (ACE_OS::strncmp (arg3.get_buffer (), TEST_STR, ACE_OS::strlen (TEST_STR)) != 0)
+  if (ACE_OS::strncmp (arg3.get_buffer (), TEST_STR, std::strlen (TEST_STR)) != 0)
     ERROR_COUNT ("Hello::test_args_3")
   for (CORBA::ULong i = 0; i != ::Test::VAR_ARRAY_SIZE; i ++)
   {
@@ -325,7 +326,7 @@ Hello::test_unbounded_string (
 {
   char *retstr = CORBA::string_dup (s1);
   s3 = CORBA::string_dup (s1);
-  char *tmp = CORBA::string_alloc (2*ACE_OS::strlen (s2));
+  char *tmp = CORBA::string_alloc (2*std::strlen (s2));
   ACE_OS::sprintf (tmp, "%s%s", s2, s2);
   CORBA::string_free (s2);
   s2 = tmp;

@@ -2,6 +2,7 @@
 #include "Messenger_i.h"
 #include "ace/Get_Opt.h"
 #include <iostream>
+#include <memory>
 #include <fstream>
 
 const ACE_TCHAR *ior_file = ACE_TEXT ("Messenger.ior");
@@ -48,7 +49,7 @@ ACE_TMAIN(int argc, ACE_TCHAR * argv[])
       mgr->activate();
 
       Messenger_i messenger_servant (orb.in ());
-      PortableServer::ObjectId_var oid = poa->activate_object (&messenger_servant);
+      PortableServer::ObjectId_var oid = poa->activate_object (std::addressof (messenger_servant));
       CORBA::Object_var messenger_obj = poa->id_to_reference (oid.in ());
       CORBA::String_var str = orb->object_to_string (messenger_obj.in());
 

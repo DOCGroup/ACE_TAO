@@ -6,6 +6,7 @@
 #include "orbsvcs/Event/EC_Gateway_IIOP_Factory.h"
 #include "ace/Arg_Shifter.h"
 #include "ace/Dynamic_Service.h"
+#include <memory>
 
 static const ACE_TCHAR *supplierec = 0;
 static const ACE_TCHAR *consumerec = 0;
@@ -94,7 +95,7 @@ Gateway::run (int argc, ACE_TCHAR* argv[])
       gateway.init(supplier_event_channel.in(), consumer_event_channel.in());
 
       PortableServer::ObjectId_var gateway_oid =
-         poa->activate_object(&gateway);
+         poa->activate_object(std::addressof (gateway));
 
       CORBA::Object_var gateway_obj =
          poa->id_to_reference(gateway_oid.in());

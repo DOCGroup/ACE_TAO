@@ -19,6 +19,7 @@
 #include "ace/ACE.h"
 #include "ace/Task.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 
 static char const *message =
@@ -59,7 +60,7 @@ public:
 };
 
 Handler::Handler (ACE_Reactor &reactor, bool close_other)
-  : ACE_Event_Handler (&reactor)
+  : ACE_Event_Handler (std::addressof (reactor))
 {
   // Create the pipe.
   if (0 != this->other_pipe_.open () || 0 != this->pipe_.open())
@@ -119,9 +120,9 @@ Handler::handle_input (ACE_HANDLE fd)
   char buffer[BUFSIZ];
   ssize_t result = ACE::recv (fd, buffer, sizeof buffer);
 
-  if (result != ssize_t (ACE_OS::strlen (message)))
+  if (result != ssize_t (std::strlen (message)))
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("Handler recv'd %b bytes; expected %B\n"),
-                result, ACE_OS::strlen (message)));
+                result, std::strlen (message)));
   buffer[result] = '\0';
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Handler::handle_input: %C\n"), buffer));
@@ -145,10 +146,10 @@ test_for_crash (ACE_Reactor &reactor)
   ssize_t result =
     ACE::send_n (handler.pipe_.write_handle (),
                  message,
-                 ACE_OS::strlen (message));
-  if (result != ssize_t (ACE_OS::strlen (message)))
+                 std::strlen (message));
+  if (result != ssize_t (std::strlen (message)))
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("Handler sent %b bytes; should be %B\n"),
-                result, ACE_OS::strlen (message)));
+                result, std::strlen (message)));
 
   reactor.run_reactor_event_loop ();
 
@@ -176,10 +177,10 @@ test_for_spin (ACE_Reactor &reactor)
   ssize_t result =
     ACE::send_n (handler.pipe_.write_handle (),
                  message,
-                 ACE_OS::strlen (message));
-  if (result != ssize_t (ACE_OS::strlen (message)))
+                 std::strlen (message));
+  if (result != ssize_t (std::strlen (message)))
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("Handler sent %b bytes; should be %B\n"),
-                result, ACE_OS::strlen (message)));
+                result, std::strlen (message)));
 
   reactor.run_reactor_event_loop ();
 
@@ -204,7 +205,7 @@ run_main (int, ACE_TCHAR *[])
   ACE_START_TEST (ACE_TEXT ("Bug_2653_Regression_Test"));
 
   ACE_TP_Reactor tp_reactor_impl;
-  ACE_Reactor tp_reactor (&tp_reactor_impl);
+  ACE_Reactor tp_reactor (std::addressof (tp_reactor_impl));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing for crash\n")));
   test_for_crash (tp_reactor);
   // if that passes, start the watchdog. We don't need to wait

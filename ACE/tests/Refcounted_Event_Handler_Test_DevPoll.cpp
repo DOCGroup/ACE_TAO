@@ -16,6 +16,7 @@
 #include "ace/Dev_Poll_Reactor.h"
 #include "ace/Pipe.h"
 #include "ace/ACE.h"
+#include <memory>
 
 
 #if defined (ACE_HAS_DEV_POLL) || defined (ACE_HAS_EVENT_POLL)
@@ -57,7 +58,7 @@ public:
 };
 
 Handler::Handler (ACE_Reactor &reactor)
-  : ACE_Event_Handler (&reactor),
+  : ACE_Event_Handler (std::addressof (reactor)),
     dispatch_order_ (1),
     ok_ (false)
 {
@@ -133,9 +134,9 @@ Handler::handle_input (ACE_HANDLE fd)
 
   char buffer[BUFSIZ];
   ssize_t result = ACE::recv (fd, buffer, sizeof buffer);
-  if (result != ssize_t (ACE_OS::strlen (message)))
+  if (result != ssize_t (std::strlen (message)))
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("Handler recv'd %b bytes; expected %B\n"),
-                result, ACE_OS::strlen (message)));
+                result, std::strlen (message)));
   buffer[result] = '\0';
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Handler::handle_input: %C\n"), buffer));
@@ -167,16 +168,16 @@ test_reactor_dispatch_order (ACE_Reactor &reactor)
   ssize_t result =
     ACE::send_n (handler.pipe_.write_handle (),
                  message,
-                 ACE_OS::strlen (message));
-  if (result != ssize_t (ACE_OS::strlen (message)))
+                 std::strlen (message));
+  if (result != ssize_t (std::strlen (message)))
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Handler sent %b bytes; should be %B\n"),
-                  result, ACE_OS::strlen (message)));
+                  result, std::strlen (message)));
       ok_to_go = false;
     }
 
   // This should trigger a call to <handle_timeout>.
-  if (-1 == reactor.schedule_timer (&handler,
+  if (-1 == reactor.schedule_timer (std::addressof (handler),
                                     nullptr,
                                     ACE_Time_Value (0)))
     {
@@ -199,7 +200,7 @@ test_reactor_dispatch_order (ACE_Reactor &reactor)
 
   // Reset the dispatch_order_ count and schedule another timer
   handler.dispatch_order_ = 1;
-  if (-1 == reactor.schedule_timer (&handler,
+  if (-1 == reactor.schedule_timer (std::addressof (handler),
                                     nullptr,
                                     ACE_Time_Value (0)))
     {
@@ -239,7 +240,7 @@ run_main (int, ACE_TCHAR *[])
   int result = 0;
 
   ACE_Dev_Poll_Reactor dev_poll_reactor_impl;
-  ACE_Reactor dev_poll_reactor (&dev_poll_reactor_impl);
+  ACE_Reactor dev_poll_reactor (std::addressof (dev_poll_reactor_impl));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing Dev Poll Reactor\n")));
   if (!test_reactor_dispatch_order (dev_poll_reactor))
     ++result;

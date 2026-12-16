@@ -7,6 +7,7 @@
 #include "interop_wchar_i.h"
 #include "ace/Get_Opt.h"
 #include "ace/Argv_Type_Converter.h"
+#include <memory>
 #if defined (TAO_EXPLICIT_NEGOTIATE_CODESETS)
 #include "tao/Codeset/Codeset.h"
 #endif /* TAO_EXPLICIT_NEGOTIATE_CODESETS */
@@ -93,7 +94,7 @@ ACE_TMAIN( int argc, ACE_TCHAR *argv[] )
 
         // Register the servant with the RootPOA, obtain its object
         // reference, stringify it, and write it to a file.
-        obj = poa->servant_to_reference(&servant);
+        obj = poa->servant_to_reference(std::addressof (servant));
 
         CORBA::String_var str =
           orb->object_to_string( obj.in());

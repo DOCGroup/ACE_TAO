@@ -38,7 +38,7 @@ ACE_OS::inet_aton (char const *host_name, struct in_addr *addr)
         return 0;
       dot = ACE_OS::strchr (host_name, '.');
       if (!dot)
-        dot = host_name + ACE_OS::strlen (host_name);
+        dot = host_name + std::strlen (host_name);
       char *last;
       const unsigned long n = std::strtoul (host_name, &last, 0);
       if (last != dot)

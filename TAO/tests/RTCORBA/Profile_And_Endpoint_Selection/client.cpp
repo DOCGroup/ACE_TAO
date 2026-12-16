@@ -12,6 +12,7 @@
 #include "../check_supported_priorities.cpp"
 #include "../common_args.cpp"
 #include "testC.h"
+#include <memory>
 
 static int iterations = 1;
 static int debug = 1;
@@ -136,7 +137,7 @@ Worker_Thread::Worker_Thread (ACE_Thread_Manager &thread_manager,
                               test_ptr test,
                               RTCORBA::Current_ptr current,
                               CORBA::Short priority)
-  : ACE_Task_Base (&thread_manager),
+  : ACE_Task_Base (std::addressof (thread_manager)),
     client_ (client),
     test_ (test::_duplicate (test)),
     current_ (RTCORBA::Current::_duplicate (current)),
@@ -365,7 +366,7 @@ public:
 
 Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb)
-  : ACE_Task_Base (&thread_manager),
+  : ACE_Task_Base (std::addressof (thread_manager)),
     orb_ (CORBA::ORB::_duplicate (orb))
 {
 }

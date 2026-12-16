@@ -1,4 +1,5 @@
 #include "ace/Get_Opt.h"
+#include <memory>
 #include "tao/IORTable/IORTable.h"
 #include "Messenger_i.h"
 
@@ -59,7 +60,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       //activate the object for the given id
       Messenger_i messenger (orb.in ());
-      poa->activate_object_with_id (oid.in (), &messenger);
+      poa->activate_object_with_id (oid.in (), std::addressof (messenger));
       CORBA::Object_var messenger_obj = poa->id_to_reference (oid.in ());
 
       //bind the ior string to the name

@@ -1,6 +1,7 @@
 #define ACE_BUILD_SVC_DLL
 
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Service_Config.h"
@@ -108,7 +109,7 @@ Gateway::init (int argc, ACE_TCHAR *argv[])
     {
       ACE_Time_Value const performance_time (Options::instance ()->performance_window ());
       if (ACE_Reactor::instance ()->schedule_timer
-          (&this->event_channel_, 0,
+          (std::addressof (this->event_channel_), 0,
            performance_time) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%t) %p\n"),
@@ -235,7 +236,7 @@ Gateway::parse_connection_config_file ()
                     pci.local_port_,
                     pci.priority_));
 
-      pci.event_channel_ = &this->event_channel_;
+      pci.event_channel_ = std::addressof (this->event_channel_);
 
       // Create the appropriate type of Proxy.
       Connection_Handler *connection_handler;

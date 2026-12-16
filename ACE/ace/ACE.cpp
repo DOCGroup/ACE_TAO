@@ -9,6 +9,7 @@
 #include "ace/Flag_Manip.h"
 #include "ace/OS_NS_sys_select.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_strings.h"
 #include "ace/OS_NS_signal.h"
 #include "ace/OS_NS_stdio.h"
@@ -368,7 +369,7 @@ ACE::hash_pjw (char const *str, size_t len)
 u_long
 ACE::hash_pjw (char const *str)
 {
-  return ACE::hash_pjw (str, ACE_OS::strlen (str));
+  return ACE::hash_pjw (str, std::strlen (str));
 }
 
 #if defined (ACE_HAS_WCHAR)
@@ -3380,11 +3381,11 @@ ACE::strnew (char const *s)
   char *t = nullptr;
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_ALLOCATOR_RETURN (t,
-                        static_cast<char*> (ACE_Allocator::instance ()->malloc (sizeof (char) * (ACE_OS::strlen (s) + 1))),
+                        static_cast<char*> (ACE_Allocator::instance ()->malloc (sizeof (char) * (std::strlen (s) + 1))),
     0);
 #else
   ACE_NEW_RETURN (t,
-                  char [ACE_OS::strlen (s) + 1],
+                  char [std::strlen (s) + 1],
                   nullptr);
 #endif  /* ACE_HAS_ALLOC_HOOKS */
 

@@ -5,6 +5,7 @@
 #include "tao/RTCORBA/RTCORBA.h"
 #include "tao/RTPortableServer/RTPortableServer.h"
 #include "../check_supported_priorities.cpp"
+#include <memory>
 
 /// Implements the Test interface defined in test.idl.
 class Test_i : public POA_Test
@@ -107,7 +108,7 @@ public:
 
 Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb)
-  : ACE_Task_Base (&thread_manager),
+  : ACE_Task_Base (std::addressof (thread_manager)),
     orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
@@ -155,7 +156,7 @@ Task::svc ()
       Test_i server_impl (this->orb_.in ());
 
       PortableServer::ObjectId_var id =
-        child_poa->activate_object (&server_impl);
+        child_poa->activate_object (std::addressof (server_impl));
 
       CORBA::Object_var server =
         child_poa->id_to_reference (id.in ());
