@@ -12,10 +12,39 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/Vector_T.h"
 
+#include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <memory>
 #include <string>
+
+namespace
+{
+  bool ior_file_matches (ACE_TCHAR const *filename, char const *ior)
+  {
+    std::unique_ptr<FILE, int (*) (FILE *)> file (ACE_OS::fopen (filename, ACE_TEXT ("r")), ACE_OS::fclose);
+    if (file == nullptr)
+      {
+        return false;
+      }
+
+    size_t const length = std::strlen (ior);
+    std::string existing (length, '\0');
+    if (ACE_OS::fread (existing.data (), 1, length, file.get ()) != length
+        || ACE_OS::strcasecmp (existing.c_str (), ior) != 0)
+      {
+        return false;
+      }
+
+    // Accept a single trailing newline, but require the complete file to match.
+    int next = ACE_OS::fgetc (file.get ());
+    if (next == '\n')
+      {
+        next = ACE_OS::fgetc (file.get ());
+      }
+    return next == EOF && std::feof (file.get ()) != 0;
+  }
+}
 
 Locator_Repository::Locator_Repository (const Options& opts,
                                         CORBA::ORB_ptr orb)
@@ -92,43 +121,12 @@ Locator_Repository::report_ior (PortableServer::POA_ptr )
     }
 
   // We write the ior file last so that the tests can know we are ready.
-  if (this->opts_.ior_filename ().length () > 0)
+  ACE_TString const &filename = this->opts_.ior_filename ();
+  if (filename.length () > 0 && !ior_file_matches (filename.c_str (), this->imr_ior_.in ()))
     {
-      std::unique_ptr<FILE, int (*) (FILE *)> orig_fp (
-        ACE_OS::fopen (this->opts_.ior_filename ().c_str (), ACE_TEXT ("r")),
-        ACE_OS::fclose);
-
-      bool write_data = true;
-      if (orig_fp != nullptr)
+      if (ImR_IOR_File::write (filename.c_str (), this->imr_ior_.in ()) != 0)
         {
-          // Reading one byte beyond the expected IOR is enough to detect a
-          // different value without reading an unbounded input stream.
-          size_t const expected_length = std::strlen (this->imr_ior_.in ());
-          std::string existing (expected_length + 1, '\0');
-          size_t const bytes_read = ACE_OS::fread (existing.data (), 1,
-                                                   existing.size (), orig_fp.get ());
-          existing.resize (bytes_read);
-          for (char &ch : existing)
-            {
-              if (ch == '\n')
-                {
-                  ch = '\0';
-                }
-            }
-          if (!existing.empty ())
-            {
-              write_data = ACE_OS::strcasecmp (existing.c_str (), this->imr_ior_.in ()) != 0;
-            }
-        }
-      orig_fp.reset ();
-
-      if (write_data)
-        {
-          if (ImR_IOR_File::write (this->opts_.ior_filename ().c_str (), this->imr_ior_.in ()) != 0)
-            {
-              ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Could not write IOR file: %p\n"),
-                                     this->opts_.ior_filename ().c_str ()), -1);
-            }
+          ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Could not write IOR file: %p\n"), filename.c_str ()), -1);
         }
     }
 
