@@ -31,7 +31,7 @@ class Manager
   PortableServer::POA_var new_poa_var_;
   // The new poa that is created..
 
-  Servant_Locator *servant_locator_;
+  Servant_Locator *servant_locator_ {};
   // Our servant locator
 
   /// The servant locator reference.

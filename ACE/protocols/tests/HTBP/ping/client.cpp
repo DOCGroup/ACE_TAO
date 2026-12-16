@@ -14,8 +14,8 @@
 #include "ace/HTBP/HTBP_ID_Requestor.h"
 #include "ace/HTBP/HTBP_Environment.h"
 
-ACE_TCHAR const * remote_host = 0;
-ACE_TCHAR const * config_file = 0;
+ACE_TCHAR const * remote_host {};
+ACE_TCHAR const * config_file {};
 unsigned int remote_port = 8088;
 
 int
@@ -62,13 +62,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   if (parse_args (argc, argv) != 0)
     return 1;
-  if (remote_host == 0)
+  if (remote_host == nullptr)
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Client: No remote host specified\n")),
                       1);
 
   ACE::HTBP::Environment env;
-  if (config_file != 0)
+  if (config_file != nullptr)
     env.import_config (config_file);
 
   ACE::HTBP::ID_Requestor req (&env);

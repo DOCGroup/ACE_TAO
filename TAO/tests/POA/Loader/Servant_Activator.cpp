@@ -57,7 +57,7 @@ ServantActivator::incarnate (PortableServer::ObjectId const &oid,
     (*servant_supplier_) (oid,
                           poa,
                           this->orb_.in ());
-  if (servant != 0)
+  if (servant != nullptr)
     return servant;
   else
     throw CORBA::OBJECT_NOT_EXIST ();

@@ -51,7 +51,7 @@ public:
 
 protected:
   /// Next command after this one.
-  TAO_Notify_Tests_Command* next_;
+  TAO_Notify_Tests_Command* next_ {};
 
   enum {INVALID = -1};
 

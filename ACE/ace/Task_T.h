@@ -147,16 +147,16 @@ public: // Should be protected:
   void water_marks (ACE_IO_Cntl_Msg::ACE_IO_Cntl_Cmds, size_t);
 
   /// Queue of messages on the ACE_Task..
-  ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY> *msg_queue_;
+  ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY> *msg_queue_ {};
 
   /// true if should delete Message_Queue, false otherwise.
   bool delete_msg_queue_;
 
   /// Back-pointer to the enclosing module.
-  ACE_Module<ACE_SYNCH_USE, TIME_POLICY> *mod_;
+  ACE_Module<ACE_SYNCH_USE, TIME_POLICY> *mod_ {};
 
   /// Pointer to adjacent ACE_Task.
-  ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *next_;
+  ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *next_ {};
 
   /// Dump the state of an object.
   void dump () const;

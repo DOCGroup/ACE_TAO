@@ -33,7 +33,7 @@ ServantLocator_i::preinvoke (PortableServer::ObjectId const &oid,
   PortableServer::Servant servant =
     this->servant_manager_.obtain_servant (ACE_TEXT_CHAR_TO_TCHAR(s.in ()),
                                            poa);
-  if (servant != 0)
+  if (servant != nullptr)
     {
       // Return the servant as the cookie , used as a check when
       // postinvoke is called on this ServantLocator_i.

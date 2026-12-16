@@ -66,7 +66,7 @@ Custom_Handler_Input_Task::add_timer (void *argument)
                   Custom_Handler (expire_at),
                   -1);
 
-  int id = queue_->schedule (h, 0, expire_at);
+  int id = queue_->schedule (h, nullptr, expire_at);
 
   if (id == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -134,7 +134,7 @@ Custom_Handler_Input_Task::dump ()
               "begin dumping timer queue\n"));
 
   for (Timer_Heap_Iterator i (*this->queue_->timer_queue ());
-       i.item () != 0;
+       i.item () != nullptr;
        i.next ())
     i.item ()->dump ();
 

@@ -86,7 +86,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (parse_args (argc, argv) != 0)
         return 1;
 
-      ctest_impl *hello_impl = nullptr;
+      ctest_impl *hello_impl {};
       ACE_NEW_RETURN (hello_impl,
                       ctest_impl (orb.in ()),
                       1);

@@ -92,5 +92,5 @@ protected:
   <Receiver_StreamEndPoint,TAO_VDev,AV_Null_MediaCtrl> reactive_strategy_;
 
   /// Receiver MMDevice.
-  TAO_MMDevice *mmdevice_;
+  TAO_MMDevice *mmdevice_ {};
 };

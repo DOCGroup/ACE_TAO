@@ -95,10 +95,10 @@ public:
 
 private:
   /// Pointer to the current node in the iteration.
-  ACE_Node<T, C> *current_;
+  ACE_Node<T, C> *current_ {};
 
   /// Pointer to the set we're iterating over.
-  ACE_Unbounded_Set_Ex<T, C> *set_;
+  ACE_Unbounded_Set_Ex<T, C> *set_ {};
 };
 
 /**
@@ -168,10 +168,10 @@ public:
 
 private:
   /// Pointer to the current node in the iteration.
-  ACE_Node<T, C> *current_;
+  ACE_Node<T, C> *current_ {};
 
   /// Pointer to the set we're iterating over.
-  ACE_Unbounded_Set_Ex<T, C> const *set_;
+  ACE_Unbounded_Set_Ex<T, C> const *set_ {};
 };
 
 /**
@@ -353,13 +353,13 @@ private:
   void copy_nodes (ACE_Unbounded_Set_Ex<T, C> const &);
 
   /// Head of the linked list of Nodes.
-  NODE *head_;
+  NODE *head_ {};
 
   /// Current size of the set.
   size_t cur_size_;
 
   /// Allocation strategy of the set.
-  ACE_Allocator *allocator_;
+  ACE_Allocator *allocator_ {};
 
   /// Comparator to be used
   COMP comp_;

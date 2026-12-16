@@ -47,7 +47,7 @@ void
 ACE_Arg_Shifter_T<CHAR_TYPE>::init ()
 {
   // If not provided with one, allocate a temporary array.
-  if (this->temp_ == 0)
+  if (this->temp_ == nullptr)
 #if defined (ACE_HAS_ALLOC_HOOKS)
     this->temp_ = reinterpret_cast<CHAR_TYPE **>
       (ACE_Allocator::instance ()->malloc (sizeof (CHAR_TYPE*) * this->total_size_));
@@ -55,14 +55,14 @@ ACE_Arg_Shifter_T<CHAR_TYPE>::init ()
     ACE_NEW (this->temp_,
              CHAR_TYPE *[this->total_size_]);
 #endif /* ACE_HAS_ALLOC_HOOKS */
-  if (this->temp_ != 0)
+  if (this->temp_ != nullptr)
     {
       // Fill the temporary array.
       this->argc_ = 0;
       for (int i = 0; i < this->total_size_; i++)
         {
           this->temp_[i] = this->argv_[i];
-          this->argv_[i] = 0;
+          this->argv_[i] = nullptr;
         }
     }
   else
@@ -89,7 +89,7 @@ template <typename CHAR_TYPE>
 CHAR_TYPE const *
 ACE_Arg_Shifter_T<CHAR_TYPE>::get_current () const
 {
-  CHAR_TYPE const *retval = nullptr;
+  CHAR_TYPE const *retval {};
 
   if (this->is_anything_left ())
     retval = this->temp_[current_index_];
@@ -103,12 +103,12 @@ ACE_Arg_Shifter_T<CHAR_TYPE>::get_the_parameter (CHAR_TYPE const *flag)
 {
   // check to see if any arguments still exist
   if (!this->is_anything_left())
-    return 0;
+    return nullptr;
 
   // check to see if the flag is the argument
   int const offset = this->cur_arg_strncasecmp (flag);
   if (offset == -1)
-    return 0;
+    return nullptr;
 
   if (offset == 0)
     {
@@ -116,7 +116,7 @@ ACE_Arg_Shifter_T<CHAR_TYPE>::get_the_parameter (CHAR_TYPE const *flag)
 
       if (!this->is_parameter_next())
         {
-          return 0;
+          return nullptr;
         }
     }
   // the parameter is in the middle somewhere...

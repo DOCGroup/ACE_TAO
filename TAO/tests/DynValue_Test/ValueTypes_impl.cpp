@@ -10,7 +10,7 @@ BaseValue_impl::~BaseValue_impl ()
 CORBA::ValueBase *
 BaseValue_impl::_copy_value ()
 {
-  CORBA::ValueBase *vb= 0;
+  CORBA::ValueBase *vb {};
   ACE_NEW_THROW_EX (
     vb,
     BaseValue_impl (this->Base_us1 (), this->Base_us2 ()),
@@ -33,7 +33,7 @@ char const * BaseValue_Factory::id () const
 
 CORBA::ValueBase * BaseValue_Factory::create_for_unmarshal ()
 {
-  CORBA::ValueBase *vb= 0;
+  CORBA::ValueBase *vb {};
   ACE_NEW_THROW_EX (vb, BaseValue_impl (), CORBA::NO_MEMORY ());
   return vb;
 }
@@ -46,7 +46,7 @@ NestedValue_impl::~NestedValue_impl ()
 
 CORBA::ValueBase * NestedValue_impl::_copy_value ()
 {
-  CORBA::ValueBase *vb= 0;
+  CORBA::ValueBase *vb {};
   ACE_NEW_THROW_EX (
     vb,
     NestedValue_impl (this->Nested_s1 (), this->Nested_s2 ()),
@@ -61,7 +61,7 @@ char const * NestedValue_Factory::id () const
 
 CORBA::ValueBase * NestedValue_Factory::create_for_unmarshal ()
 {
-  CORBA::ValueBase *vb= 0;
+  CORBA::ValueBase *vb {};
   ACE_NEW_THROW_EX (vb, NestedValue_impl (), CORBA::NO_MEMORY ());
   return vb;
 }
@@ -74,7 +74,7 @@ NullValue_impl::~NullValue_impl ()
 
 CORBA::ValueBase * NullValue_impl::_copy_value ()
 {
-  CORBA::ValueBase *vb= 0;
+  CORBA::ValueBase *vb {};
   ACE_NEW_THROW_EX (vb, NullValue_impl (), CORBA::NO_MEMORY ());
   return vb;
 }
@@ -86,7 +86,7 @@ char const * NullValue_Factory::id () const
 
 CORBA::ValueBase * NullValue_Factory::create_for_unmarshal ()
 {
-  CORBA::ValueBase *vb= 0;
+  CORBA::ValueBase *vb {};
   ACE_NEW_THROW_EX (vb, NullValue_impl (), CORBA::NO_MEMORY ());
   return vb;
 }
@@ -99,7 +99,7 @@ Trunc_impl::~Trunc_impl ()
 
 CORBA::ValueBase * Trunc_impl::_copy_value ()
 {
-  CORBA::ValueBase *vb= 0;
+  CORBA::ValueBase *vb {};
   ACE_NEW_THROW_EX (
     vb,
     Trunc_impl (
@@ -144,7 +144,7 @@ char const * Trunc_Factory::id () const
 
 CORBA::ValueBase * Trunc_Factory::create_for_unmarshal ()
 {
-  CORBA::ValueBase *vb= 0;
+  CORBA::ValueBase *vb {};
   ACE_NEW_THROW_EX (vb, Trunc_impl (), CORBA::NO_MEMORY ());
   return vb;
 }

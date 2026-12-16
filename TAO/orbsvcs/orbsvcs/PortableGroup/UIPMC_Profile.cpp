@@ -243,7 +243,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
   // Look for the group domain delimitor.
   char const *pos = ACE_OS::strchr (string, '-');
 
-  if (pos == 0)
+  if (pos == nullptr)
     {
       // The group_domain_id is mandatory, so throw an
       // exception if it isn't found.
@@ -266,7 +266,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
 
   bool parse_group_ref_version_flag = false;
 
-  if (pos != 0)
+  if (pos != nullptr)
     {
       // String was terminated by a '-', so there's a group
       // reference version to be parsed.
@@ -277,7 +277,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
       // Look for a slash as the separator.
       pos = ACE_OS::strchr (string, '/');
 
-      if (pos == 0)
+      if (pos == nullptr)
         {
           // The Group ID is mandatory, so throw an exception.
           throw CORBA::INV_OBJREF (
@@ -304,7 +304,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
 
   // Convert the group_id into numerical form.
   PortableGroup::ObjectGroupId group_id =
-    ACE_OS::strtoull (str_group_id.c_str (), 0, 10);
+    ACE_OS::strtoull (str_group_id.c_str (), nullptr, 10);
 
   bool has_ref_version = false;
   PortableGroup::ObjectGroupRefVersion ref_version = 0;
@@ -313,7 +313,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
       // Try to find the group version.  It is terminated by a '/'.
       string = pos + 1;
       pos = ACE_OS::strchr (string, '/');
-      if (pos == 0)
+      if (pos == nullptr)
         {
           // The group version was expected but not found,
           // so throw an exception.
@@ -338,7 +338,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
       ACE_CString str_group_ref_ver (string, pos - string);
 
       ref_version =
-        ACE_OS::strtoul (str_group_ref_ver.c_str (), 0, 10);
+        ACE_OS::strtoul (str_group_ref_ver.c_str (), nullptr, 10);
       has_ref_version = true;
     }
 
@@ -347,7 +347,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
   string = pos + 1;
   pos = ACE_OS::strrchr (string, ':');
 
-  if (pos == 0)
+  if (pos == nullptr)
     {
       // The multicast address is mandatory, so throw an exception,
       // since it wasn't found.
@@ -379,7 +379,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
       // In this case we have to find the end of the numeric address and
       // start looking for the port separator from there.
       pos = ACE_OS::strchr (string, ']');
-      if (pos == 0)
+      if (pos == nullptr)
         {
           // No valid IPv6 address specified.
           if (TAO_debug_level)
@@ -487,7 +487,7 @@ TAO_UIPMC_Profile::do_is_equivalent (TAO_Profile const *other_profile)
   TAO_UIPMC_Profile const *op =
     dynamic_cast<TAO_UIPMC_Profile const *> (other_profile);
 
-  if (op == 0)
+  if (op == nullptr)
     return 0;
 
   return this->endpoint_.is_equivalent (std::addressof (op->endpoint_));
@@ -710,7 +710,7 @@ TAO_UIPMC_Profile::update_cached_group_component ()
     tagged_component.component_data.get_buffer ();
 
   for (ACE_Message_Block const *iterator = out_cdr.begin ();
-       iterator != 0;
+       iterator != nullptr;
        iterator = iterator->cont ())
     {
       size_t i_length = iterator->length ();

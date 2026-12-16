@@ -158,14 +158,14 @@ TAO_DIOP_Endpoint::next ()
 TAO_Endpoint *
 TAO_DIOP_Endpoint::duplicate ()
 {
-  TAO_DIOP_Endpoint *endpoint = nullptr;
+  TAO_DIOP_Endpoint *endpoint {};
 
   ACE_NEW_RETURN (endpoint,
                   TAO_DIOP_Endpoint (this->host_.in (),
                                      this->port_,
                                      this->object_addr_,
                                      this->priority ()),
-                  0);
+                  nullptr);
 
   return endpoint;
 }

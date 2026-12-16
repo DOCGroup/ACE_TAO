@@ -20,7 +20,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         break;
 
       case 't':
-        threads = ACE_OS::strtoul (get_opts.opt_arg (), 0, 10);
+        threads = ACE_OS::strtoul (get_opts.opt_arg (), nullptr, 10);
         break;
 
       case '?':

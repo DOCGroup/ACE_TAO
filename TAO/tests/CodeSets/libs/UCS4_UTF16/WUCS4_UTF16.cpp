@@ -337,7 +337,7 @@ WUCS4_UTF16::read_wchar_array_i (ACE_InputCDR & cdr,
 {
   if (length == 0)
     return 1;
-  char* buf;
+  char* buf {};
   size_t align = ACE_CDR::SHORT_ALIGN;
   if (cdr.adjust (ACE_UTF16_CODEPOINT_SIZE * length, align, buf) == 0)
     {
@@ -466,7 +466,7 @@ WUCS4_UTF16::write_wstring (ACE_OutputCDR & cdr,
       ACE_CDR::ULong length = len + count_potential_surrogates (x, len);
       ACE_CDR::ULong l = length * ACE_UTF16_CODEPOINT_SIZE;
 
-      if (this->write_4 (cdr, &l) && x != 0)
+      if (this->write_4 (cdr, &l) && x != nullptr)
         {
           this->write_2 (cdr, &bom);
           return this->write_measured_wchar_array (cdr, x, len, length);
@@ -478,7 +478,7 @@ WUCS4_UTF16::write_wstring (ACE_OutputCDR & cdr,
 
       if (this->write_4 (cdr, &l))
         {
-          if (x != 0)
+          if (x != nullptr)
             {
               return this->write_wchar_array (cdr, x, len + 1);
             }
@@ -531,7 +531,7 @@ WUCS4_UTF16::write_measured_wchar_array (ACE_OutputCDR & cdr,
 {
   if (length == 0)
     return 1;
-  char* buf;
+  char* buf {};
   size_t align = ACE_CDR::SHORT_ALIGN;
   if (cdr.adjust (ACE_UTF16_CODEPOINT_SIZE * transmission_length, align, buf)
       != 0)

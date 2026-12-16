@@ -296,13 +296,13 @@ private:
   int own_factory_;
 
   /// The dispatching "module"
-  TAO_CEC_Dispatching *dispatching_;
+  TAO_CEC_Dispatching *dispatching_ {};
 
   /// The ConsumerAdmin implementation
-  TAO_CEC_TypedConsumerAdmin *typed_consumer_admin_;
+  TAO_CEC_TypedConsumerAdmin *typed_consumer_admin_ {};
 
   /// The SupplierAdmin implementation
-  TAO_CEC_TypedSupplierAdmin *typed_supplier_admin_;
+  TAO_CEC_TypedSupplierAdmin *typed_supplier_admin_ {};
 
   /// Consumer reconnection flags
   int consumer_reconnect_;
@@ -321,10 +321,10 @@ private:
 
   /// Strategies to disconnect misbehaving or destroyed consumers and
   /// suppliers
-  TAO_CEC_ConsumerControl *consumer_control_;
+  TAO_CEC_ConsumerControl *consumer_control_ {};
   ServantRetryMap retry_map_;
 
-  TAO_CEC_SupplierControl *supplier_control_;
+  TAO_CEC_SupplierControl *supplier_control_ {};
 
   /// The uses_interface_ for the TypedConsumerAdmin.
   ACE_CString uses_interface_;

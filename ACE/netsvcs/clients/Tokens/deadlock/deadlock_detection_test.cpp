@@ -20,8 +20,8 @@ struct Two_Tokens
 {
 public:
   Two_Tokens (ACE_Thread_Manager *tm): thr_mgr_ (tm) {}
-  ACE_Token_Proxy *first_;
-  ACE_Token_Proxy *second_;
+  ACE_Token_Proxy *first_ {};
+  ACE_Token_Proxy *second_ {};
   ACE_Thread_Manager *thr_mgr_;
 };
 
@@ -32,7 +32,7 @@ public:
   ACE_Token_Proxy *first1_;
   ACE_Token_Proxy *first2_;
   ACE_Token_Proxy *first3_;
-  ACE_Token_Proxy *second_;
+  ACE_Token_Proxy *second_ {};
   ACE_Thread_Manager *thr_mgr_;
 };
 

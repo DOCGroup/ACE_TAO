@@ -27,7 +27,7 @@ ECM_Federation::supplier_name (CORBA::ULong i) const
 {
   if (i < static_cast<CORBA::ULong> (this->supplier_types_))
     return this->supplier_names_[i];
-  return 0;
+  return nullptr;
 }
 
 ACE_INLINE CORBA::ULong
@@ -49,7 +49,7 @@ ECM_Federation::consumer_name (CORBA::ULong i) const
 {
   if (i < static_cast<CORBA::ULong> (this->consumer_types_))
     return this->consumer_names_[i];
-  return 0;
+  return nullptr;
 }
 
 ACE_INLINE CORBA::ULong

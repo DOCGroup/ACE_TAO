@@ -105,7 +105,7 @@ parse_args (int argc, ACE_TCHAR **argv)
 
       default:
         {
-          ACE_TCHAR const *test = 0;
+          ACE_TCHAR const *test {};
           switch (test_type)
             {
             case PACED:

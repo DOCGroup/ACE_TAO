@@ -52,10 +52,10 @@ HTTP_Request::espouse_line ()
 
   this->mb_->wr_ptr (count);
 
-  if (this->url_.host () != 0)
+  if (this->url_.host () != nullptr)
     {
       JAWS_Header_Data *hd = this->headers ()->find ("Host");
-      if (hd == 0)
+      if (hd == nullptr)
         {
           count = ACE_OS::sprintf (this->mb_->wr_ptr (), "Host: %s\r\n",
                                    this->url_.host ());

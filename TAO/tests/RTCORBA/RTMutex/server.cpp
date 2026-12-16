@@ -216,9 +216,9 @@ const size_t MAX_THREADS=4;
 
 struct Mutex_Test_Data
 {
-  RTCORBA::Mutex_ptr mutex;
-  int *shared_var;
-  int *error_flag;
+  RTCORBA::Mutex_ptr mutex {};
+  int *shared_var {};
+  int *error_flag {};
 };
 
 static void *
@@ -229,7 +229,7 @@ mutex_test_thread (void *args)
   RTCORBA::Mutex_ptr mutex = data->mutex;
   int *shared_var = data->shared_var;
 
-  ACE_OS::srand (static_cast<u_int> (ACE_OS::time (0)));
+  ACE_OS::srand (static_cast<u_int> (ACE_OS::time (nullptr)));
 
   try
     {
@@ -284,7 +284,7 @@ mutex_test_thread (void *args)
       *data->error_flag = 1;
     }
 
-  return 0;
+  return nullptr;
 }
 
 static int
@@ -398,7 +398,7 @@ mutex_test_try_lock_thread (void *args)
       *data->error_flag = 1;
     }
 
-  return 0;
+  return nullptr;
 }
 
 static int

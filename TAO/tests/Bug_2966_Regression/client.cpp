@@ -44,7 +44,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var obj = orb->string_to_object (ior);
 
-      char const *the_string = nullptr;
+      char const *the_string {};
 
       ACE_DEBUG ((LM_INFO, "(%P|%t) - #### Synchronous twoway DII\n"));
 

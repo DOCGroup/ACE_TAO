@@ -75,7 +75,7 @@ namespace ACE
       friend class Notifier;
       // Initialization and termination methods.
       /// Constructor.
-      Channel (Session *s = 0);
+      Channel (Session *s = nullptr);
 
       Channel (ACE_SOCK_Stream &s);
       Channel (ACE_HANDLE h);
@@ -107,22 +107,22 @@ namespace ACE
       ssize_t recv (void *buf,
                     size_t n,
                     int flags,
-                    ACE_Time_Value const *timeout = 0);
+                    ACE_Time_Value const *timeout = nullptr);
 
       /// Recv an @a n byte buffer from the connected socket.
       ssize_t recv (void *buf,
                     size_t n,
-                    ACE_Time_Value const *timeout = 0);
+                    ACE_Time_Value const *timeout = nullptr);
 
       /// Recv an @c iovec of size @a n from the connected socket.
       ssize_t recvv (iovec iov[],
                      int n,
-                     ACE_Time_Value const *timeout = 0);
+                     ACE_Time_Value const *timeout = nullptr);
 
       /// Same as above.  Deprecated.
       ssize_t recv (iovec iov[],
                     size_t n,
-                    ACE_Time_Value const *timeout = 0);
+                    ACE_Time_Value const *timeout = nullptr);
 
       /**
        * Allows a client to read from a socket without having to provide a
@@ -133,23 +133,23 @@ namespace ACE
        * delete [] io_vec->iov_base.
        */
       ssize_t recvv (iovec *io_vec,
-                     ACE_Time_Value const *timeout = 0);
+                     ACE_Time_Value const *timeout = nullptr);
 
       /// Send an @a n byte buffer to the connected socket.
       ssize_t send (const void *buf,
                     size_t n,
                     int flags,
-                    ACE_Time_Value const *timeout = 0);
+                    ACE_Time_Value const *timeout = nullptr);
 
       /// Send an @a n byte buffer to the connected socket.
       ssize_t send (const void *buf,
                     size_t n,
-                    ACE_Time_Value const *timeout = 0);
+                    ACE_Time_Value const *timeout = nullptr);
 
       /// Send an @c iovec of size @a n to the connected socket.
       ssize_t sendv (const iovec iov[],
                      int n,
-                     ACE_Time_Value const *timeout = 0);
+                     ACE_Time_Value const *timeout = nullptr);
 
       /// @}
       /// @name Selectively close endpoints

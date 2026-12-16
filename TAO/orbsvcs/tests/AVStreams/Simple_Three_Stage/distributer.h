@@ -142,10 +142,10 @@ protected:
   RECEIVER_ENDPOINT_STRATEGY receiver_endpoint_strategy_;
 
   /// The distributer receiver multimedia device
-  TAO_MMDevice* distributer_receiver_mmdevice_;
+  TAO_MMDevice* distributer_receiver_mmdevice_ {};
 
   /// The distributer receiver multimedia device
-  TAO_MMDevice* distributer_sender_mmdevice_;
+  TAO_MMDevice* distributer_sender_mmdevice_ {};
 
   /// The receiver MMDevice.
   AVStreams::MMDevice_var receiver_mmdevice_;
@@ -154,10 +154,10 @@ protected:
   AVStreams::MMDevice_var sender_mmdevice_;
 
   /// The sender protocol object
-  TAO_AV_Protocol_Object *sender_protocol_object_;
+  TAO_AV_Protocol_Object *sender_protocol_object_ {};
 
   /// Stream controller for the receivers
-  TAO_StreamCtrl* receiver_streamctrl_;
+  TAO_StreamCtrl* receiver_streamctrl_ {};
 
   /// Selected protocol - default is UDP
   ACE_CString protocol_;

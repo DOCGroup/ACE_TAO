@@ -43,7 +43,7 @@ Test_Bounded_Struct_Sequence::dii_req_invoke (CORBA::Request *req)
 
   req->invoke ();
 
-  Param_Test::Bounded_StructSeq const *tmp = 0;
+  Param_Test::Bounded_StructSeq const *tmp {};
   req->return_value () >>= tmp;
   this->ret_ = new Param_Test::Bounded_StructSeq (*tmp);
 

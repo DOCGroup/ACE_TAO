@@ -177,7 +177,7 @@ Test_DynStruct::run_test ()
       CORBA::Any_var out_any1 =
         ftc1->to_any ();
 
-      DynAnyTests::test_struct const* ts_out = 0;
+      DynAnyTests::test_struct const* ts_out {};
       out_any1.in () >>= ts_out;
 
       if (ts_out->es.s == data.m_short1)
@@ -194,7 +194,7 @@ Test_DynStruct::run_test ()
                   "testing: constructor(TypeCode alias)/from_any/to_any\n"));
 
 
-      DynAnyTests::test_struct const *ts_out2 = 0;
+      DynAnyTests::test_struct const *ts_out2 {};
       CORBA::Any_var out_any2 ;
       DynamicAny::DynStruct_var ftc2;
 
@@ -230,14 +230,14 @@ Test_DynStruct::run_test ()
 
           if (!(out_any2.in () >>= ts_out2)) // problem
             {
-              ts_out2 = 0;
+              ts_out2 = nullptr;
             }
         }
       catch (CORBA::TypeCode::BadKind const& )
         {
         }
 
-      if (ts_out2 != 0 && ts_out2->es.s == data.m_short1)
+      if (ts_out2 != nullptr && ts_out2->es.s == data.m_short1)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "++ OK ++\n"));

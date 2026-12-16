@@ -47,7 +47,7 @@ TAO::FT_PG_Group_Factory::set_object_group_stale (
           this->list_store_->stale(true);
         }
 
-      PG_Object_Group * group = nullptr;
+      PG_Object_Group * group {};
       if (!find_group (group_id, group))
         {
           throw PortableGroup::ObjectNotFound ();
@@ -92,7 +92,7 @@ TAO::FT_PG_Group_Factory::create_persistent_group (
       TAO::PG_Property_Set_var const & type_properties,
       TAO::Storable_Factory & storable_factory)
 {
-  TAO::PG_Object_Group_Storable * objectGroup = nullptr;
+  TAO::PG_Object_Group_Storable * objectGroup {};
   ACE_NEW_THROW_EX (
   objectGroup,
   TAO::FT_PG_Object_Group_Storable (
@@ -119,7 +119,7 @@ TAO::FT_PG_Group_Factory::restore_persistent_group (
       TAO::PG_Object_Group_Manipulator & manipulator,
       TAO::Storable_Factory & storable_factory)
 {
-  TAO::PG_Object_Group_Storable * objectGroup = nullptr;
+  TAO::PG_Object_Group_Storable * objectGroup {};
   ACE_NEW_THROW_EX (
     objectGroup,
     TAO::FT_PG_Object_Group_Storable (

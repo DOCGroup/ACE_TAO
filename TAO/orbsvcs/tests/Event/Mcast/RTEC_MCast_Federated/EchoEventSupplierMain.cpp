@@ -41,45 +41,45 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     ACE_TCHAR const *ecname = ACE_TEXT ("EventService");
     ACE_TCHAR const *address = ACE_TEXT ("localhost");
-    ACE_TCHAR const *iorfile = 0;
+    ACE_TCHAR const *iorfile {};
     u_short port = 12345;
     u_short listenport = 12345;
 
     int mcast = 1;
 
-    for (int i = 0; argv[i] != 0; i++)
+    for (int i = 0; argv[i] != nullptr; i++)
       {
         if (ACE_OS::strcasecmp(argv[i], ACE_TEXT ("-ecname")) == 0)
           {
-            if (argv[i+1] != 0)
+            if (argv[i+1] != nullptr)
                 ecname = argv[++i];
             else
               ACE_ERROR_RETURN ((LM_ERROR,  "Missing Event channel name\n"),0);
           }
         else if (ACE_OS::strcasecmp(argv[i], ACE_TEXT ("-address")) == 0)
           {
-            if (argv[i+1] != 0)
+            if (argv[i+1] != nullptr)
               address = argv[++i];
             else
               ACE_ERROR_RETURN ((LM_ERROR, "Missing address\n"),0);
           }
         else if (ACE_OS::strcasecmp(argv[i], ACE_TEXT ("-port")) == 0)
           {
-            if (argv[i+1] != 0)
+            if (argv[i+1] != nullptr)
               port = ACE_OS::atoi(argv[++i]);
             else
               ACE_ERROR_RETURN ((LM_ERROR, "Missing port\n"),0);
           }
         else if (ACE_OS::strcasecmp(argv[i], ACE_TEXT ("-listenport")) == 0)
           {
-            if (argv[i+1] != 0)
+            if (argv[i+1] != nullptr)
               listenport = ACE_OS::atoi(argv[++i]);
             else
               ACE_ERROR_RETURN ((LM_ERROR, "Missing port\n"), 0);
           }
         else if (ACE_OS::strcasecmp(argv[i], ACE_TEXT ("-iorfile")) == 0)
           {
-            if (argv[i+1] != 0)
+            if (argv[i+1] != nullptr)
               iorfile = argv[++i];
              else
               ACE_ERROR_RETURN ((LM_ERROR, "Missing ior file\n"), 0);
@@ -237,7 +237,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       reinterpret_cast<CORBA::Octet *> (tmpstr));
 #endif  /* !TAO_LACKS_EVENT_CHANNEL_ANY */
 
-    if (iorfile != 0) {
+    if (iorfile != nullptr) {
       CORBA::String_var str = orb->object_to_string( ec.in());
       std::ofstream iorFile( ACE_TEXT_ALWAYS_CHAR(iorfile));
       iorFile << str.in() << std::endl;

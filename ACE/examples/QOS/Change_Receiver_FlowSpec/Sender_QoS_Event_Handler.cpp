@@ -122,8 +122,8 @@ Sender_QoS_Event_Handler::handle_qos (ACE_HANDLE)
                                    bytes_sent,
                                    0,
                                    this->qos_session_->dest_addr (),
-                                   0,
-                                   0) == -1)
+                                   nullptr,
+                                   nullptr) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Error in dgram_mcast.send ()\n"),
                       -1);

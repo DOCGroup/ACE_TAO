@@ -66,7 +66,7 @@ Consumer_Router::close (u_long)
 int
 Consumer_Router::svc ()
 {
-  ACE_Message_Block *mb = nullptr;
+  ACE_Message_Block *mb {};
 
   ACE_ASSERT (this->is_reader ());
 

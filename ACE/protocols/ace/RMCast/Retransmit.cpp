@@ -40,7 +40,7 @@ namespace ACE_RMCast
 
   void Retransmit::send (Message_ptr m)
   {
-    if (m->find (Data::id) != 0)
+    if (m->find (Data::id) != nullptr)
     {
       SN const* sn = static_cast<SN const*> (m->find (SN::id));
 

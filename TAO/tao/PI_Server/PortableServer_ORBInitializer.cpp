@@ -27,7 +27,7 @@ TAO_PortableServer_ORBInitializer::register_policy_factories (
 {
 #if !defined (CORBA_E_MICRO)
   // Register the PortableServer policy factories.
-  PortableInterceptor::PolicyFactory_ptr tmp;
+  PortableInterceptor::PolicyFactory_ptr tmp {};
   ACE_NEW_THROW_EX (tmp,
                     TAO_PortableServer_PolicyFactory,
                     CORBA::NO_MEMORY (

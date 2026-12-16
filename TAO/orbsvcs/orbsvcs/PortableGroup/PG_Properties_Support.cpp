@@ -10,7 +10,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO::PG_Properties_Support::PG_Properties_Support ()
 {
-  TAO::PG_Property_Set *props = nullptr;
+  TAO::PG_Property_Set *props {};
   ACE_NEW_THROW_EX (props,
                     TAO::PG_Property_Set (),
                     CORBA::NO_MEMORY());
@@ -58,7 +58,7 @@ TAO::PG_Properties_Support::set_type_properties (
   TAO::PG_Property_Set_var typeid_properties;
   if ( 0 != this->properties_map_.find (type_id, typeid_properties))
   {
-    TAO::PG_Property_Set *props;
+    TAO::PG_Property_Set *props {};
     ACE_NEW_THROW_EX (props,
                       TAO::PG_Property_Set (overrides,
                                             this->default_properties_),
@@ -77,7 +77,7 @@ TAO::PG_Properties_Support::get_type_properties (
   PortableGroup::Properties_var result;
   ACE_NEW_THROW_EX (result, PortableGroup::Properties(), CORBA::NO_MEMORY ());
 
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, this->internals_, 0);
+  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, this->internals_, nullptr);
 
   TAO::PG_Property_Set_var typeid_properties;
   if ( 0 != this->properties_map_.find (type_id, typeid_properties))
@@ -114,7 +114,7 @@ TAO::PG_Properties_Support::find_typeid_properties (char const *type_id)
 
   if ( 0 != this->properties_map_.find (type_id, result))
   {
-    TAO::PG_Property_Set * props;
+    TAO::PG_Property_Set * props {};
     ACE_NEW_THROW_EX (props,
                       TAO::PG_Property_Set (this->default_properties_),
                       CORBA::NO_MEMORY());

@@ -30,7 +30,7 @@ public:
   JAWS_Concurrency_Base ();
   ~JAWS_Concurrency_Base () override;
 
-  int put (ACE_Message_Block *mb, ACE_Time_Value *tv = 0) override;
+  int put (ACE_Message_Block *mb, ACE_Time_Value *tv = nullptr) override;
   int svc () override;
 
   /// Run the service loop; thread-pool workers loop indefinitely, while
@@ -90,7 +90,7 @@ public:
   /// Start the thread-per-request task.
   virtual int make (long flags, int maxthreads);
 
-  int put (ACE_Message_Block *mb, ACE_Time_Value *tv = 0) override;
+  int put (ACE_Message_Block *mb, ACE_Time_Value *tv = nullptr) override;
 
   int svc_loop (JAWS_Data_Block *db) override;
   // a single iteration

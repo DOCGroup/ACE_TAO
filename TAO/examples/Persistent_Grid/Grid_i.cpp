@@ -24,7 +24,7 @@ Grid_i::Grid_i (CORBA::Short x,
   // it has already been created. In such a case we just get that
   // memory and assign it to array_
 
-  void *tmp_array (0);
+  void *tmp_array {};
 
   if (mem_pool->find ("Array", tmp_array) != -1)
     {

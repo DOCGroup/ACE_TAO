@@ -47,14 +47,14 @@ ACE_OS::opendir_emulation (ACE_TCHAR const *filename)
 #    define INVALID_FILE_ATTRIBUTES 0xFFFFFFFF
 #  endif
 
-  ACE_DIR *dir = nullptr;
+  ACE_DIR *dir {};
   ACE_TCHAR extra[3] = {0,0,0};
 
    // Check if filename is a directory.
    DWORD fileAttribute = ACE_TEXT_GetFileAttributes (filename);
    if (fileAttribute == INVALID_FILE_ATTRIBUTES
        || !(fileAttribute & FILE_ATTRIBUTE_DIRECTORY))
-     return 0;
+     return nullptr;
 
 /*
   Note: the semantics of the win32 function FindFirstFile take the
@@ -86,20 +86,20 @@ ACE_OS::opendir_emulation (ACE_TCHAR const *filename)
         }
     }
 
-  ACE_NEW_RETURN (dir, ACE_DIR, 0);
+  ACE_NEW_RETURN (dir, ACE_DIR, nullptr);
   ACE_NEW_RETURN (dir->directory_name_,
                   ACE_TCHAR[lastchar + ACE_OS::strlen (extra) + 1],
-                  0);
+                  nullptr);
   ACE_OS::strcpy (dir->directory_name_, filename);
   if (extra[0])
     ACE_OS::strcat (dir->directory_name_, extra);
   dir->current_handle_ = INVALID_HANDLE_VALUE;
   dir->started_reading_ = 0;
-  dir->dirent_ = 0;
+  dir->dirent_ = nullptr;
   return dir;
 #else /* WIN32 */
   ACE_UNUSED_ARG (filename);
-  ACE_NOTSUP_RETURN (0);
+  ACE_NOTSUP_RETURN (nullptr);
 #endif /* WIN32 */
 }
 #endif /* ACE_LACKS_CLOSEDIR */
@@ -173,8 +173,8 @@ ACE_OS::scandir_emulation (ACE_TCHAR const *dirname,
   else if (namelist == 0)
     return -1;
 
-  ACE_DIRENT **vector = nullptr;
-  ACE_DIRENT *dp = nullptr;
+  ACE_DIRENT **vector {};
+  ACE_DIRENT *dp {};
   int arena_size = 0;
   int nfiles = 0;
   int fail = 0;
@@ -189,7 +189,7 @@ ACE_OS::scandir_emulation (ACE_TCHAR const *dirname,
       // If we get here, we have a dirent that the user likes.
       if (nfiles == arena_size)
         {
-          ACE_DIRENT **newv = nullptr;
+          ACE_DIRENT **newv {};
           int new_arena_size;
           if (arena_size == 0)
             new_arena_size = 10;

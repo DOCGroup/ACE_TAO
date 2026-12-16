@@ -115,7 +115,7 @@ namespace TAO_PG
   {
     for (CORBA::ULong id = 0; id <= this->last_fragment_id_; ++id)
       {
-        Fragment f = { 0, 0 };
+        Fragment f = { nullptr, 0 };
         this->fragments_.find (id, f);
 
         ACE_OS::memcpy (buf, f.buf, f.len);

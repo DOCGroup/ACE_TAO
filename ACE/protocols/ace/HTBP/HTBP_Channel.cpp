@@ -22,32 +22,32 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // Initialization and termination methods.
 ACE::HTBP::Channel::Channel (ACE::HTBP::Session *s)
-  : filter_ (0),
+  : filter_ (nullptr),
     session_ (s),
     ace_stream_ (),
-    notifier_ (0),
+    notifier_ (nullptr),
     leftovers_ (1001),
     data_len_ (0),
     data_consumed_ (0),
     state_ (Init),
-    error_buffer_ (0)
+    error_buffer_ (nullptr)
 {
   ACE_NEW (this->notifier_,ACE::HTBP::Notifier(this));
-  this->filter_ = ACE::HTBP::Filter_Factory::get_filter (this->session_ != 0);
+  this->filter_ = ACE::HTBP::Filter_Factory::get_filter (this->session_ != nullptr);
   this->request_count_ = static_cast<unsigned long> (ACE_OS::time());
 }
 
 /// Constructor, takes ownership of the supplied stream
 ACE::HTBP::Channel::Channel (ACE_SOCK_Stream &s)
-  : filter_ (0),
-    session_ (0),
+  : filter_ (nullptr),
+    session_ (nullptr),
     ace_stream_ (s.get_handle()),
-    notifier_ (0),
+    notifier_ (nullptr),
     leftovers_ (1001),
     data_len_ (0),
     data_consumed_ (0),
     state_ (Init),
-    error_buffer_ (0)
+    error_buffer_ (nullptr)
 
 {
 #if !defined (ACE_LACKS_TCP_NODELAY)
@@ -60,20 +60,20 @@ ACE::HTBP::Channel::Channel (ACE_SOCK_Stream &s)
     ACE_DEBUG ((LM_DEBUG, "HTBP::Channel ctor(stream), %p\n", "set_option" ));
 #endif /* ! ACE_LACKS_TCP_NODELAY */
 
-  this->filter_ = ACE::HTBP::Filter_Factory::get_filter (this->session_ != 0);
+  this->filter_ = ACE::HTBP::Filter_Factory::get_filter (this->session_ != nullptr);
   this->request_count_ = static_cast<unsigned long> (ACE_OS::time());
 }
 
 ACE::HTBP::Channel::Channel (ACE_HANDLE h)
-  : filter_ (0),
-    session_ (0),
+  : filter_ (nullptr),
+    session_ (nullptr),
     ace_stream_ (h),
-    notifier_ (0),
+    notifier_ (nullptr),
     leftovers_ (1001),
     data_len_ (0),
     data_consumed_ (0),
     state_ (Init),
-    error_buffer_ (0)
+    error_buffer_ (nullptr)
 {
 #if !defined (ACE_LACKS_TCP_NODELAY)
   int no_delay = 1;
@@ -85,7 +85,7 @@ ACE::HTBP::Channel::Channel (ACE_HANDLE h)
     ACE_DEBUG ((LM_DEBUG, "HTBP::Channel(handle) ctor, %p\n", "set_option" ));
 #endif /* ! ACE_LACKS_TCP_NODELAY */
 
-  this->filter_ = ACE::HTBP::Filter_Factory::get_filter (this->session_ != 0);
+  this->filter_ = ACE::HTBP::Filter_Factory::get_filter (this->session_ != nullptr);
   this->request_count_ = static_cast<unsigned long> (ACE_OS::time());
 }
 
@@ -110,9 +110,9 @@ ACE::HTBP::Channel::request_count ()
 void
 ACE::HTBP::Channel::register_notifier (ACE_Reactor *r)
 {
-  if (r == 0)
+  if (r == nullptr)
     return;
-  if (this->notifier_ == 0)
+  if (this->notifier_ == nullptr)
     {
       ACE_NEW (this->notifier_,ACE::HTBP::Notifier(this));
     }
@@ -224,7 +224,7 @@ ACE::HTBP::Channel::state (ACE::HTBP::Channel::State s)
   if (s == Detached)
     {
       this->session_->detach(this);
-      this->session_ = 0;
+      this->session_ = nullptr;
     }
   this->state_ = s;
 }
@@ -232,7 +232,7 @@ ACE::HTBP::Channel::state (ACE::HTBP::Channel::State s)
 int
 ACE::HTBP::Channel::consume_error ()
 {
-  if (error_buffer_ == 0)
+  if (error_buffer_ == nullptr)
     {
       ACE_NEW_RETURN (error_buffer_,
                       ACE_Message_Block (this->data_len_ + 1),
@@ -270,7 +270,7 @@ ACE::HTBP::Channel::consume_error ()
                         ACE_TEXT("Received entire error buffer: \n%s\n"),
                         this->error_buffer_->rd_ptr()));
           delete error_buffer_;
-          error_buffer_ = 0;
+          error_buffer_ = nullptr;
 
           return 1;
         }
@@ -449,7 +449,7 @@ ACE::HTBP::Channel::recvv (iovec *io_vec,
                 this->leftovers_.length()));
   if (this->leftovers_.length())
     {
-      io_vec->iov_base = 0;
+      io_vec->iov_base = nullptr;
       io_vec->iov_len = 0;
       ACE_NEW_RETURN (io_vec->iov_base,
                       char[this->leftovers_.length()],-1);
@@ -491,7 +491,7 @@ ACE::HTBP::Channel::send (const void *buf,
                   ACE_Time_Value const *timeout)
 {
   ssize_t result = 0;
-  if (this->filter_ == 0)
+  if (this->filter_ == nullptr)
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("(%P|%t) ACE::HTBP::Channel::send: filter ")
                        ACE_TEXT ("is null\n")),-1);

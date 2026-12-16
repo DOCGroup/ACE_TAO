@@ -4,8 +4,8 @@ ACEXML_Entity_Manager::add_entity (ACEXML_Char const *ref,
 {
   if (!this->entities_ )
     ACE_NEW_RETURN (this->entities_, ACEXML_ENTITIES_MANAGER, -1);
-  ACEXML_String name (ref, 0, false);
-  ACEXML_String value  (v, 0, false);
+  ACEXML_String name (ref, nullptr, false);
+  ACEXML_String value  (v, nullptr, false);
   return this->entities_->bind (name, value);
 }
 
@@ -15,12 +15,12 @@ ACEXML_Entity_Manager::resolve_entity (ACEXML_Char const *ref)
   if (!this->entities_)
     return 0;
 
-  ACEXML_ENTITY_ENTRY *entry = 0;
+  ACEXML_ENTITY_ENTRY *entry {};
 
-  if (this->entities_->find (ACEXML_String (ref, 0, false),
+  if (this->entities_->find (ACEXML_String (ref, nullptr, false),
                             entry) == 0)
     return entry->int_id_.c_str();
-  return 0;
+  return nullptr;
 }
 
 ACEXML_INLINE int
@@ -31,7 +31,7 @@ ACEXML_Entity_Manager::resolve_entity (ACEXML_Char const* ref,
   if (!this->entities_)
     return 0;
 
-  publicId = systemId = 0;
+  publicId = systemId = nullptr;
   ACEXML_ENTITY_ENTRY_ITERATOR iter (*this->entities_, ref);
   ACEXML_ENTITY_ENTRY_ITERATOR end (*this->entities_, ref, 1);
 

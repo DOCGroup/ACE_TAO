@@ -1,8 +1,8 @@
 #include <memory>
 ACE_INLINE
 ACE_URL_Record::ACE_URL_Record ()
-  : id_ (0),
-    offer_ (0)
+  : id_ (nullptr),
+    offer_ (nullptr)
 {
 }
 

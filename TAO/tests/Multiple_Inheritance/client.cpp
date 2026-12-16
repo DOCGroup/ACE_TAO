@@ -79,7 +79,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                               -1);
           ACE_Read_Buffer ior_buffer (input_file);
           char *data = ior_buffer.read ();
-          if (data == 0)
+          if (data == nullptr)
             ACE_ERROR_RETURN ((LM_ERROR,
                                "Unable to read ior\n"),
                               -1);

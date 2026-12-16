@@ -131,7 +131,7 @@ namespace ACE
             return this->handle_output_i (std::addressof (to));
           }
         else
-          return this->handle_output_i (0);
+          return this->handle_output_i (nullptr);
       }
 
     template <ACE_PEER_STREAM_1, ACE_SYNCH_DECL>
@@ -207,7 +207,7 @@ namespace ACE
                   {
                     // Run the event loop.
                     result = this->reactor ()->handle_events (this->use_timeout () ?
-                                                                  std::addressof (max_wait_time) : 0);
+                                                                  std::addressof (max_wait_time) : nullptr);
                   }
 
                 if (result != -1)
@@ -216,7 +216,7 @@ namespace ACE
                                                   char_length,
                                                   char_size,
                                                   this->use_timeout () ?
-                                                        std::addressof (max_wait_time) : 0);
+                                                        std::addressof (max_wait_time) : nullptr);
                   }
 
                 if (result == -1)
@@ -271,7 +271,7 @@ namespace ACE
                                               char_length,
                                               char_size,
                                               this->use_timeout () ?
-                                                        std::addressof (max_wait_time) : 0);
+                                                        std::addressof (max_wait_time) : nullptr);
 
                 if (result == -1)
                   return result;
@@ -297,7 +297,7 @@ namespace ACE
                     // nothing has been read the first time round
                     // now start blocking read 1 char_size data at a time
                     rdlen = char_size;
-                    to = this->use_timeout () ? std::addressof (max_wait_time) : 0;
+                    to = this->use_timeout () ? std::addressof (max_wait_time) : nullptr;
                   }
               }
           }
@@ -325,7 +325,7 @@ namespace ACE
             wait += *timeout;
             timeout_countdown.start ();
           }
-        ACE_Message_Block *mb_remain = 0;
+        ACE_Message_Block *mb_remain {};
         size_t recv_char_count = 0;
         while (!this->msg_queue ()->is_empty () && char_length > 0)
           {
@@ -377,7 +377,7 @@ namespace ACE
 
                 // cleanup empty block
                 mb_remain->release ();
-                mb_remain = 0;
+                mb_remain = nullptr;
               }
 
             // normalize to total nr of char_size elements available in mb [+ mb_remain]
@@ -481,7 +481,7 @@ namespace ACE
               {
                 // Run the event loop.
                 result = this->reactor ()->handle_events (this->use_timeout () ?
-                                                              std::addressof (max_wait_time) : 0);
+                                                              std::addressof (max_wait_time) : nullptr);
 
                 if (result == -1)
                   {
@@ -524,7 +524,7 @@ namespace ACE
             while (this->connected_)
               {
                 result = this->handle_output_i (this->use_timeout () ?
-                                                    std::addressof (max_wait_time) : 0);
+                                                    std::addressof (max_wait_time) : nullptr);
 
                 // If we got our message out, no need to run the event loop any
                 // further.

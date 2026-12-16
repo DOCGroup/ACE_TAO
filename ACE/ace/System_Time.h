@@ -82,7 +82,7 @@ private:
   ACE_TCHAR poolname_[MAXPATHLEN + 1];
 
   /// Pointer to delta time kept in shared memory.
-  long * delta_time_;
+  long * delta_time_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

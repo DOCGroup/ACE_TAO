@@ -36,7 +36,7 @@ Server_Task::svc ()
      PortableServer::POAManager_var poa_manager =
        root_poa->the_POAManager ();
 
-     HelloAgain *hello_impl;
+     HelloAgain *hello_impl {};
      ACE_NEW_RETURN (hello_impl,
                      HelloAgain (this->sorb_.in (),
                             ACE_Thread::self ()),

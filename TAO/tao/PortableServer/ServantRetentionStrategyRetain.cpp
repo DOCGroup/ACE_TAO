@@ -28,7 +28,7 @@ namespace TAO
       poa_ = poa;
 
       // Create the active object map to be used
-      TAO_Active_Object_Map *active_object_map = nullptr;
+      TAO_Active_Object_Map *active_object_map {};
       ACE_NEW_THROW_EX (active_object_map,
                         TAO_Active_Object_Map (!poa->system_id (),
                                                !poa->allow_multiple_activations (),
@@ -59,7 +59,7 @@ namespace TAO
     ServantRetentionStrategyRetain::deactivate_object (
       PortableServer::ObjectId const &id)
     {
-      TAO_Active_Object_Map_Entry *active_object_map_entry = nullptr;
+      TAO_Active_Object_Map_Entry *active_object_map_entry {};
       int const result = this->active_object_map_->
         find_entry_using_user_id (id, active_object_map_entry);
 
@@ -135,7 +135,7 @@ namespace TAO
       // specified system Object Id value.  If the Object Id value is
       // not active in the POA, an ObjectNotActive exception is
       // raised.
-      TAO_Active_Object_Map_Entry *entry = nullptr;
+      TAO_Active_Object_Map_Entry *entry {};
       PortableServer::Servant servant = nullptr;
 
       int const result =
@@ -237,7 +237,7 @@ namespace TAO
           throw ::CORBA::OBJ_ADAPTER ();
         }
 
-      TAO_Active_Object_Map_Entry *entry = nullptr;
+      TAO_Active_Object_Map_Entry *entry {};
       int const result = this->active_object_map_->
         find_servant_using_system_id_and_user_id (system_id,
                                                   user_id.in(),
@@ -278,7 +278,7 @@ namespace TAO
       // Object Id value from the request. If such a servant exists, the
       // POA invokes the appropriate method on the servant.
       PortableServer::Servant servant = nullptr;
-      TAO_Active_Object_Map_Entry *active_object_map_entry = nullptr;
+      TAO_Active_Object_Map_Entry *active_object_map_entry {};
       int const result = this->active_object_map_->
         find_servant_using_system_id_and_user_id (system_id,
                                                   user_id,
@@ -316,7 +316,7 @@ namespace TAO
       // Object Id value from the request. If such a servant exists, the
       // POA invokes the appropriate method on the servant.
       PortableServer::Servant servant = nullptr;
-      TAO_Active_Object_Map_Entry *active_object_map_entry = nullptr;
+      TAO_Active_Object_Map_Entry *active_object_map_entry {};
       int const result = this->active_object_map_->
         find_servant_using_system_id_and_user_id (system_id,
                                                   user_id,
@@ -854,7 +854,7 @@ namespace TAO
       PortableServer::ObjectId user_id;
 
       if (this->active_object_map_->
-          bind_using_system_id_returning_system_id (0,
+          bind_using_system_id_returning_system_id (nullptr,
                                                     priority,
                                                     system_id.out ()) != 0)
         {
@@ -872,7 +872,7 @@ namespace TAO
       // Remember params for potentially invoking <key_to_object> later.
       this->poa_->key_to_object_params_.set (system_id,
                                        intf,
-                                       0,
+                                       nullptr,
                                        1,
                                        priority,
                                        true);
@@ -932,7 +932,7 @@ namespace TAO
       PortableServer::ObjectId const &system_id,
       TAO::Portable_Server::Servant_Upcall &servant_upcall)
     {
-      TAO_Active_Object_Map_Entry *entry = nullptr;
+      TAO_Active_Object_Map_Entry *entry {};
       int result = this->active_object_map_->
         rebind_using_user_id_and_system_id (servant,
                                             user_id,

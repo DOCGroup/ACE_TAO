@@ -311,8 +311,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
     // one socket.
     int result = ACE_OS::select((int) (acceptor_socket.get_handle()) +1,
                                 (fd_set *) temp,
-                                0,
-                                0,
+                                nullptr,
+                                nullptr,
                                 timeout);
 
     // check that select did not end with an error.

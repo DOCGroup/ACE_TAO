@@ -76,7 +76,7 @@ public:
 
 private:
   /// The timer queue implementation.
-  Thread_Timer_Queue *queue_;
+  Thread_Timer_Queue *queue_ {};
 
   /// How many micro seconds are in a second.
   int const usecs_;

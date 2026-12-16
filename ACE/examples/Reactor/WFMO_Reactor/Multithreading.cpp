@@ -88,11 +88,11 @@ public:
                     ACE_Reactor_Mask close_mask) override;
 
   /// Handle events being signaled by the main thread.
-  int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0) override;
+  int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override;
 
   /// Called when timer expires.
   int handle_timeout (ACE_Time_Value const &tv,
-                      void const *arg = 0) override;
+                      void const *arg = nullptr) override;
 
   /// Task event loop.
   int svc () override;
@@ -138,7 +138,7 @@ Task_Handler::Task_Handler (size_t number_of_handles,
 
 Task_Handler::~Task_Handler ()
 {
-  this->reactor (0);
+  this->reactor (nullptr);
   delete [] this->events_;
 }
 

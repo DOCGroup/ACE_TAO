@@ -89,7 +89,7 @@ int SetExample::runUnboundedSet ()
   ACE_Unbounded_Set<DataElement*> uset;
   for (int m = 0; m < 100; m++)
     {
-      DataElement *elem;
+      DataElement *elem {};
       ACE_NEW_RETURN (elem, DataElement (m), -1);
       uset.insert (elem);
     }

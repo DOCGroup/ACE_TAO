@@ -129,7 +129,7 @@ protected:
   AVStreams::MMDevice_var mmdevice_obj_;
 
   //// Receiver MMDevice.
-  TAO_MMDevice *mmdevice_;
+  TAO_MMDevice *mmdevice_ {};
 
   //// The sender MMDevice
   AVStreams::MMDevice_var sender_mmdevice_;

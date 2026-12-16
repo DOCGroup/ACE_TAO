@@ -78,11 +78,11 @@ private:
   int &saved_argc_;
 
   /// Data member pointer that contains converted argv in ACE_ANTI_TCHAR.
-  char** char_argv_;
+  char** char_argv_ {};
 
 #if defined (ACE_USES_WCHAR)
   /// Data member pointer that contains converted argv in ACE_TCHAR.
-  wchar_t** wchar_argv_;
+  wchar_t** wchar_argv_ {};
 
   /// argc value before any argv has been passed.
   int before_pass_argc_;

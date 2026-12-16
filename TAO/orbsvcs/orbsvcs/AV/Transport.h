@@ -59,7 +59,7 @@ private:
   ACE_CString name_;
 
   /// Pointer to factory object.
-  TAO_AV_Transport_Factory *factory_;
+  TAO_AV_Transport_Factory *factory_ {};
 };
 
 class TAO_AV_Flow_Protocol_Factory;
@@ -94,7 +94,7 @@ private:
   ACE_CString name_;
 
   /// pointer to factory object.
-  TAO_AV_Flow_Protocol_Factory *factory_;
+  TAO_AV_Flow_Protocol_Factory *factory_ {};
 };
 
 /**
@@ -142,11 +142,11 @@ public:
 
 protected:
   TAO_AV_Transport *transport_;
-  TAO_AV_Callback *callback_;
-  TAO_AV_Protocol_Object *protocol_object_;
+  TAO_AV_Callback *callback_ {};
+  TAO_AV_Protocol_Object *protocol_object_ {};
   long timer_id_;
-  ACE_Reactor *reactor_;
-  void *timeout_arg_;
+  ACE_Reactor *reactor_ {};
+  void *timeout_arg_ {};
 };
 
 //  Transports
@@ -238,8 +238,8 @@ public:
   virtual int close () = 0;
 protected:
   ACE_CString flowname_;
-  TAO_AV_Core *av_core_;
-  ACE_Addr *address_;
+  TAO_AV_Core *av_core_ {};
+  ACE_Addr *address_ {};
 };
 
 /**

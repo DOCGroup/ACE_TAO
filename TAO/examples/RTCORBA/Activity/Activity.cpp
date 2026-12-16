@@ -345,7 +345,7 @@ Activity::create_started_flag_file (int argc, ACE_TCHAR *argv[])
 {
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
-  ACE_TCHAR const* current_arg = 0;
+  ACE_TCHAR const* current_arg {};
 
   while (arg_shifter.is_anything_left ())
     {
@@ -353,7 +353,7 @@ Activity::create_started_flag_file (int argc, ACE_TCHAR *argv[])
         {
           FILE *file = ACE_OS::fopen (current_arg, ACE_TEXT("w"));
 
-          if (file == 0)
+          if (file == nullptr)
             ACE_ERROR ((LM_ERROR,
                         "Unable to open %s for writing: %p\n",
                         current_arg));

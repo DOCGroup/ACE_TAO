@@ -82,7 +82,7 @@ namespace TAO_Notify
   private:
     Persistent_File_Allocator allocator_;
     Routing_Slip_Persistence_Manager root_;
-    Persistent_Storage_Block* psb_;
+    Persistent_Storage_Block* psb_ {};
     ACE_UINT64 serial_number_;
     bool is_reloading_;
   };

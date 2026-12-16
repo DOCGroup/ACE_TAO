@@ -172,10 +172,10 @@ ACE_URL_Addr_Visitor::visit (ACE_Mailto_Addr*)
 }
 
 ACE_HTTP_Addr::ACE_HTTP_Addr ()
-  :  hostname_ (0),
+  :  hostname_ (nullptr),
      port_number_ (0),
-     path_ (0),
-     query_ (0)
+     path_ (nullptr),
+     query_ (nullptr)
 {
 }
 
@@ -183,20 +183,20 @@ ACE_HTTP_Addr::ACE_HTTP_Addr (const ACE_TCHAR *host_name,
                               const ACE_TCHAR *path,
                               const ACE_TCHAR *query,
                               u_short port)
-  :  hostname_ (0),
+  :  hostname_ (nullptr),
      port_number_ (0),
-     path_ (0),
-     query_ (0)
+     path_ (nullptr),
+     query_ (nullptr)
 {
   this->set (host_name, path, query, port);
 }
 
 ACE_HTTP_Addr::ACE_HTTP_Addr (const ACE_HTTP_Addr &addr)
   :  ACE_URL_Addr (),
-     hostname_ (0),
+     hostname_ (nullptr),
      port_number_ (0),
-     path_ (0),
-     query_ (0)
+     path_ (nullptr),
+     query_ (nullptr)
 {
   this->set (addr);
 }
@@ -215,14 +215,14 @@ ACE_HTTP_Addr::set (const ACE_TCHAR *host_name,
                     const ACE_TCHAR *query,
                     u_short port)
 {
-  if (host_name == 0 || path == 0)
+  if (host_name == nullptr || path == nullptr)
     return -1;
 
   this->clear ();
   ACE_ALLOCATOR_RETURN (this->hostname_, ACE_OS::strdup (host_name), -1);
   this->port_number_ = port;
   ACE_ALLOCATOR_RETURN (this->path_, ACE_OS::strdup (path), -1);
-  if (query != 0)
+  if (query != nullptr)
     ACE_ALLOCATOR_RETURN (this->query_, ACE_OS::strdup (query), -1);
   else
     this->query_ = 0;
@@ -245,16 +245,16 @@ ACE_HTTP_Addr::set (const ACE_HTTP_Addr &addr)
   if (this->ACE_URL_Addr::set (addr) != 0)
     return -1;
   this->clear ();
-  if (addr.hostname_ != 0)
+  if (addr.hostname_ != nullptr)
     ACE_ALLOCATOR_RETURN (this->hostname_, ACE_OS::strdup (addr.hostname_), -1);
   else
     ACE_ALLOCATOR_RETURN (this->hostname_, ACE_OS::strdup (ACE_TEXT ("")), -1);
-  if (addr.path_ != 0)
+  if (addr.path_ != nullptr)
     ACE_ALLOCATOR_RETURN (this->path_, ACE_OS::strdup (addr.path_), -1);
   else
     ACE_ALLOCATOR_RETURN (this->path_, ACE_OS::strdup (ACE_TEXT ("")), -1);
   this->port_number_ = addr.port_number_;
-  if (addr.query_ != 0)
+  if (addr.query_ != nullptr)
     ACE_ALLOCATOR_RETURN (this->query_, ACE_OS::strdup (addr.query_), -1);
   else
     this->query_ = 0;
@@ -353,14 +353,14 @@ ACE_HTTP_Addr::create_relative_address (const ACE_TCHAR *url) const
   if (ACE_URL_Addr::known_scheme (url))
     return ACE_URL_Addr::create_address (url);
 
-  ACE_HTTP_Addr* addr = 0;
+  ACE_HTTP_Addr* addr {};
   if (url[0] == '/')
     {
       ACE_NEW_RETURN (addr, ACE_HTTP_Addr (this->get_hostname (),
                                            url + 1,
-                                           0,
+                                           nullptr,
                                            this->get_port_number ()),
-                      0);
+                      nullptr);
     }
   else
     {
@@ -371,7 +371,7 @@ ACE_HTTP_Addr::create_relative_address (const ACE_TCHAR *url) const
         + 2;
       ACE_NEW_RETURN (buf,
                       ACE_TCHAR [n],
-                      0);
+                      nullptr);
 
       // We copy the contens of <path> into <buf>; but simplifying the
       // path, to avoid infinite loop like:
@@ -432,9 +432,9 @@ ACE_HTTP_Addr::create_relative_address (const ACE_TCHAR *url) const
       *target = 0;
       ACE_NEW_RETURN (addr, ACE_HTTP_Addr (this->get_hostname (),
                                            buf,
-                                           0,
+                                           nullptr,
                                            this->get_port_number ()),
-                      0);
+                      nullptr);
       delete[] buf;
     }
 
@@ -444,7 +444,7 @@ ACE_HTTP_Addr::create_relative_address (const ACE_TCHAR *url) const
 int
 ACE_HTTP_Addr::string_to_addr (const ACE_TCHAR *address)
 {
-  if (address == 0)
+  if (address == nullptr)
     return -1;
 
   if (ACE_OS::strncasecmp (http, address, http_size) != 0)
@@ -467,13 +467,13 @@ ACE_HTTP_Addr::string_to_addr (const ACE_TCHAR *address)
   ACE_ALLOCATOR_RETURN (this->hostname_, ACE_OS::strdup (string), -1);
 
   ACE_TCHAR *path_start = ACE_OS::strchr (this->hostname_, '/');
-  if (path_start != 0)
+  if (path_start != nullptr)
     {
       // terminate the host:port substring
       path_start[0] = '\0';
       path_start++;
       ACE_TCHAR *query_start = ACE_OS::strchr (path_start, '?');
-      if (query_start != 0)
+      if (query_start != nullptr)
         {
           query_start[0] = '\0';
           query_start++;
@@ -488,7 +488,7 @@ ACE_HTTP_Addr::string_to_addr (const ACE_TCHAR *address)
   // port (if present).
   ACE_TCHAR *port_start = ACE_OS::strchr(this->hostname_, ':');
   this->port_number_ = ACE_DEFAULT_HTTP_PORT;
-  if (port_start != 0)
+  if (port_start != nullptr)
     {
       // terminate the ipaddr.
       port_start[0] = '\0';
@@ -507,7 +507,7 @@ ACE_HTTP_Addr::addr_to_string (ACE_TCHAR *buffer,
   if (size < this->url_size (flags))
     return -1;
 
-  if (this->hostname_ == 0)
+  if (this->hostname_ == nullptr)
     return -1;
 
   size_t n = ACE_OS::sprintf (buffer,
@@ -526,13 +526,13 @@ ACE_HTTP_Addr::addr_to_string (ACE_TCHAR *buffer,
     {
       n += ACE_OS::sprintf (buffer + n, ACE_TEXT (":%d"), this->port_number_);
     }
-  if (this->path_ != 0)
+  if (this->path_ != nullptr)
     {
       n += ACE_OS::sprintf (buffer + n,
                             ACE_TEXT ("/%") ACE_TEXT_PRIs,
                             this->path_);
     }
-  if (this->query_ != 0)
+  if (this->query_ != nullptr)
     {
       n += ACE_OS::sprintf (buffer + n,
                             ACE_TEXT ("?%") ACE_TEXT_PRIs,
@@ -548,10 +548,10 @@ ACE_HTTP_Addr::accept (ACE_URL_Addr_Visitor *visitor)
 }
 
 ACE_FTP_Addr::ACE_FTP_Addr ()
-  :  user_ (0),
-     password_ (0),
-     hostname_ (0),
-     path_ (0)
+  :  user_ (nullptr),
+     password_ (nullptr),
+     hostname_ (nullptr),
+     path_ (nullptr)
 {
 }
 
@@ -559,20 +559,20 @@ ACE_FTP_Addr::ACE_FTP_Addr (const ACE_TCHAR *host_name,
                             const ACE_TCHAR *path,
                             const ACE_TCHAR *user,
                             const ACE_TCHAR *password)
-  :  user_ (0),
-     password_ (0),
-     hostname_ (0),
-     path_ (0)
+  :  user_ (nullptr),
+     password_ (nullptr),
+     hostname_ (nullptr),
+     path_ (nullptr)
 {
   this->set (host_name, path, user, password);
 }
 
 ACE_FTP_Addr::ACE_FTP_Addr (const ACE_FTP_Addr& addr)
   :  ACE_URL_Addr (),
-     user_ (0),
-     password_ (0),
-     hostname_ (0),
-     path_ (0)
+     user_ (nullptr),
+     password_ (nullptr),
+     hostname_ (nullptr),
+     path_ (nullptr)
 {
   this->set (addr);
 }
@@ -588,12 +588,12 @@ ACE_FTP_Addr::set (const ACE_TCHAR *host_name,
                    const ACE_TCHAR *user,
                    const ACE_TCHAR *password)
 {
-  if (host_name == 0 || path == 0)
+  if (host_name == nullptr || path == nullptr)
     return -1;
   this->clear ();
   ACE_ALLOCATOR_RETURN (this->hostname_, ACE_OS::strdup (host_name), -1);
   ACE_ALLOCATOR_RETURN (this->path_, ACE_OS::strdup (path), -1);
-  if (user != 0)
+  if (user != nullptr)
     ACE_ALLOCATOR_RETURN (this->user_, ACE_OS::strdup (user), -1);
   else
     this->user_ = 0;
@@ -622,11 +622,11 @@ ACE_FTP_Addr::set (const ACE_FTP_Addr& addr)
   this->clear ();
   ACE_ALLOCATOR_RETURN (this->hostname_, ACE_OS::strdup (addr.hostname_), -1);
   ACE_ALLOCATOR_RETURN (this->path_, ACE_OS::strdup (addr.path_), -1);
-  if (addr.user_ != 0)
+  if (addr.user_ != nullptr)
     ACE_ALLOCATOR_RETURN (this->user_, ACE_OS::strdup (addr.user_), -1);
   else
     this->user_ = 0;
-  if (addr.password_ != 0)
+  if (addr.password_ != nullptr)
     ACE_ALLOCATOR_RETURN (this->password_, ACE_OS::strdup (addr.password_), -1);
   else
     this->password_ = 0;
@@ -638,7 +638,7 @@ ACE_FTP_Addr::clear ()
 {
   if (this->hostname_ != 0)
     ACE_OS::free (this->hostname_);
-  if (this->path_ != 0)
+  if (this->path_ != nullptr)
     ACE_OS::free (this->path_);
   if (this->user_ != 0)
     ACE_OS::free (this->user_);
@@ -684,18 +684,18 @@ ACE_FTP_Addr::addr_to_string (ACE_TCHAR *buffer,
   size_t n = ACE_OS::sprintf (buffer,
                               ACE_TEXT ("ftp://"));
 
-  if (this->user_ != 0)
+  if (this->user_ != nullptr)
     {
       n += ACE_OS::sprintf (buffer + n, ACE_TEXT ("%") ACE_TEXT_PRIs, this->user_);
     }
-  if (this->password_ != 0)
+  if (this->password_ != nullptr)
     {
       n += ACE_OS::sprintf (buffer + n,
                             ACE_TEXT (":%") ACE_TEXT_PRIs,
                             this->password_);
     }
 
-  if (this->user_ != 0)
+  if (this->user_ != nullptr)
     {
       n += ACE_OS::sprintf (buffer + n, ACE_TEXT ("@"));
     }
@@ -709,7 +709,7 @@ ACE_FTP_Addr::addr_to_string (ACE_TCHAR *buffer,
     {
       n += ACE_OS::sprintf (buffer + n, ACE_TEXT ("%") ACE_TEXT_PRIs, this->hostname_);
     }
-  if (this->path_ != 0)
+  if (this->path_ != nullptr)
     {
       n += ACE_OS::sprintf (buffer + n,
                             ACE_TEXT ("/%") ACE_TEXT_PRIs,
@@ -721,7 +721,7 @@ ACE_FTP_Addr::addr_to_string (ACE_TCHAR *buffer,
 int
 ACE_FTP_Addr::string_to_addr (const ACE_TCHAR *address)
 {
-  if (address == 0)
+  if (address == nullptr)
     return -1;
   if (ACE_OS::strncasecmp (ftp, address, ftp_size) != 0)
     return -1;
@@ -744,7 +744,7 @@ ACE_FTP_Addr::string_to_addr (const ACE_TCHAR *address)
   ACE_ALLOCATOR_RETURN (t, ACE_OS::strdup (string), -1);
 
   ACE_TCHAR *path_start = ACE_OS::strchr (t, '/');
-  if (path_start != 0)
+  if (path_start != nullptr)
     {
       // terminate the host:port substring
       path_start[0] = '\0';
@@ -753,7 +753,7 @@ ACE_FTP_Addr::string_to_addr (const ACE_TCHAR *address)
     }
 
   ACE_TCHAR *host_start = ACE_OS::strchr (t, '@');
-  if (host_start != 0)
+  if (host_start != nullptr)
     {
       host_start[0] = '\0';
       host_start++;
@@ -761,7 +761,7 @@ ACE_FTP_Addr::string_to_addr (const ACE_TCHAR *address)
                             ACE_OS::strdup (host_start),
                             -1);
       ACE_TCHAR *pass_start = ACE_OS::strchr (t, ':');
-      if (pass_start != 0)
+      if (pass_start != nullptr)
         {
           pass_start[0] = '\0';
           pass_start++;
@@ -786,27 +786,27 @@ ACE_FTP_Addr::accept (ACE_URL_Addr_Visitor* visitor)
 }
 
 ACE_Mailto_Addr::ACE_Mailto_Addr ()
-  :  user_ (0),
-     hostname_ (0),
-     headers_ (0)
+  :  user_ (nullptr),
+     hostname_ (nullptr),
+     headers_ (nullptr)
 {
 }
 
 ACE_Mailto_Addr::ACE_Mailto_Addr (const ACE_TCHAR *user,
                                   const ACE_TCHAR *hostname,
                                   const ACE_TCHAR *headers)
-  :  user_ (0),
-     hostname_ (0),
-     headers_ (0)
+  :  user_ (nullptr),
+     hostname_ (nullptr),
+     headers_ (nullptr)
 {
   this->set (user, hostname, headers);
 }
 
 ACE_Mailto_Addr::ACE_Mailto_Addr (const ACE_Mailto_Addr &addr)
   :  ACE_URL_Addr (addr),
-     user_ (0),
-     hostname_ (0),
-     headers_ (0)
+     user_ (nullptr),
+     hostname_ (nullptr),
+     headers_ (nullptr)
 {
   this->set (addr);
 }
@@ -821,12 +821,12 @@ ACE_Mailto_Addr::set (const ACE_TCHAR *user,
                       const ACE_TCHAR *hostname,
                       const ACE_TCHAR *headers)
 {
-  if (user == 0 || hostname == 0)
+  if (user == nullptr || hostname == nullptr)
     return -1;
   this->clear ();
   ACE_ALLOCATOR_RETURN (this->user_, ACE_OS::strdup (user), -1);
   ACE_ALLOCATOR_RETURN (this->hostname_, ACE_OS::strdup (hostname), -1);
-  if (headers != 0)
+  if (headers != nullptr)
     ACE_ALLOCATOR_RETURN (this->headers_, ACE_OS::strdup (headers), -1);
   else
     this->headers_ = 0;
@@ -849,7 +849,7 @@ ACE_Mailto_Addr::set (const ACE_Mailto_Addr &addr)
   this->clear ();
   ACE_ALLOCATOR_RETURN (this->user_, ACE_OS::strdup (addr.user_), -1);
   ACE_ALLOCATOR_RETURN (this->hostname_, ACE_OS::strdup (addr.hostname_), -1);
-  if (addr.headers_ != 0)
+  if (addr.headers_ != nullptr)
     ACE_ALLOCATOR_RETURN (this->headers_, ACE_OS::strdup (addr.headers_), -1);
   else
     this->headers_ = 0;
@@ -863,7 +863,7 @@ ACE_Mailto_Addr::clear ()
     ACE_OS::free (this->user_);
   if (this->hostname_ != 0)
     ACE_OS::free (this->hostname_);
-  if (this->headers_ != 0)
+  if (this->headers_ != nullptr)
     ACE_OS::free (this->headers_);
 }
 
@@ -891,7 +891,7 @@ ACE_Mailto_Addr::addr_to_string (ACE_TCHAR *buffer,
 {
   if (size < this->url_size (flags))
     return -1;
-  if (this->user_ == 0 || this->hostname_ == 0)
+  if (this->user_ == nullptr || this->hostname_ == nullptr)
     return -1;
 
   size_t n = ACE_OS::sprintf (buffer,
@@ -930,13 +930,13 @@ ACE_Mailto_Addr::string_to_addr (const ACE_TCHAR *address)
   ACE_ALLOCATOR_RETURN (t, ACE_OS::strdup (string), -1);
 
   ACE_TCHAR *host_start = ACE_OS::strchr (t, '@');
-  if (host_start != 0)
+  if (host_start != nullptr)
     {
       // terminate the host:port substring
       host_start[0] = '\0';
       host_start++;
       ACE_TCHAR *headers_start = ACE_OS::strchr (host_start, '?');
-      if (headers_start != 0)
+      if (headers_start != nullptr)
         {
           headers_start[0] = '\0';
           headers_start++;

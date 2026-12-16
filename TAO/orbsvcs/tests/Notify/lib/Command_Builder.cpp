@@ -20,7 +20,7 @@ TAO_Notify_Tests_Command_Builder::init (int argc, ACE_TCHAR *argv[])
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
   ACE_CString current_arg;
-  TAO_Notify_Tests_Command_Factory* factory = 0;
+  TAO_Notify_Tests_Command_Factory* factory {};
 
   if (arg_shifter.is_anything_left ())
     {
@@ -37,7 +37,7 @@ TAO_Notify_Tests_Command_Builder::init (int argc, ACE_TCHAR *argv[])
 
           new_command->init (arg_shifter);
 
-          if (this->start_command_ == 0)
+          if (this->start_command_ == nullptr)
             {
               this->start_command_ = new_command;
               this->last_command_ = new_command;

@@ -163,7 +163,7 @@ public:
 
 private:
   /// Implementation class.
-  IMPLEMENTATION *implementation_;
+  IMPLEMENTATION *implementation_ {};
 
   /// Do we need to delete the implementation?
   bool delete_implementation_;

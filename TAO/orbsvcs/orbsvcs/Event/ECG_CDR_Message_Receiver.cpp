@@ -476,12 +476,12 @@ TAO_ECG_CDR_Message_Receiver::Request_Map::ENTRY*
 TAO_ECG_CDR_Message_Receiver::get_source_entry (ACE_INET_Addr const &from)
 {
   // Get the entry for <from> from the <request_map_>.
-  Request_Map::ENTRY * entry = nullptr;
+  Request_Map::ENTRY * entry {};
 
   if (this->request_map_.find (from, entry) == -1)
     {
       // Create an entry if one doesn't exist.
-      Requests *requests = nullptr;
+      Requests *requests {};
       ACE_NEW_RETURN (requests,
                       Requests,
                       nullptr);
@@ -511,7 +511,7 @@ TAO_ECG_CDR_Message_Receiver::shutdown ()
        ++i)
     {
       delete (*i).int_id_;
-      (*i).int_id_ = 0;
+      (*i).int_id_ = nullptr;
     }
 
   this->ignore_from_.reset ();

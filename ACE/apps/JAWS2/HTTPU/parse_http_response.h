@@ -12,7 +12,7 @@
 class HTTPU_Export Parse_HTTP_Response
 {
 public:
-  Parse_HTTP_Response (char const *response = 0);
+  Parse_HTTP_Response (char const *response = nullptr);
   ~Parse_HTTP_Response ();
 
   void init (char const *response);

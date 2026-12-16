@@ -18,7 +18,7 @@ ACE_ID_Generator::get_new_id (char *id)
   size_t sn;
 
   ACE_ID_Generator::get_serial_id (t, sn);
-  ACE_NEW_RETURN (id, char [ACE_OFFER_ID_LENGTH], 0);
+  ACE_NEW_RETURN (id, char [ACE_OFFER_ID_LENGTH], nullptr);
 
   ACE_OS::sprintf (id, "%014d%06d", t, sn);
   return id;

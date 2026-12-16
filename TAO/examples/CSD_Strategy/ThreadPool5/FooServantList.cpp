@@ -140,7 +140,7 @@ FooServantList::client_done()
 
   if (num_left == 0)
     {
-      if (TheOrbShutdownTask::instance()->open(0) != 0)
+      if (TheOrbShutdownTask::instance()->open(nullptr) != 0)
         {
           ACE_ERROR((LM_ERROR, "(%P|%t)FooServantList::client_done: "
             "failed to create orb shutdown thread.\n"));
@@ -187,7 +187,7 @@ FooServantList::deactivate_servant ()
                   // will be cancelled by deactivate servant.
                   ACE_OS::sleep (5);
                   ACE_DEBUG((LM_DEBUG, "(%P|%t)shutdown ORB\n"));
-                  if (TheOrbShutdownTask::instance()->open(0) != 0)
+                  if (TheOrbShutdownTask::instance()->open(nullptr) != 0)
                     {
                       ACE_ERROR((LM_ERROR, "(%P|%t)FooServantList::deactivate_servant: "
                         "failed to create orb shutdown thread.\n"));

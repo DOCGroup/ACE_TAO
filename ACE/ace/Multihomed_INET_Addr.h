@@ -54,7 +54,7 @@ public:
                              char const primary_host_name[],
                              int encode = 1,
                              int address_family = AF_UNSPEC,
-                             char const *(secondary_host_names[]) = 0,
+                             char const *(secondary_host_names[]) = nullptr,
                              size_t size = 0);
 
   /**
@@ -79,14 +79,14 @@ public:
                            wchar_t const primary_host_name[],
                            int encode = 1,
                            int address_family = AF_UNSPEC,
-                           wchar_t const *(secondary_host_names[]) = 0,
+                           wchar_t const *(secondary_host_names[]) = nullptr,
                            size_t size = 0);
 
   int set (u_short port_number,
            wchar_t const primary_host_name[],
            int encode = 1,
            int address_family = AF_UNSPEC,
-           wchar_t const *(secondary_host_names[]) = 0,
+           wchar_t const *(secondary_host_names[]) = nullptr,
            size_t size = 0);
 
 #endif /* ACE_HAS_WCHAR */
@@ -117,7 +117,7 @@ public:
            char const primary_host_name[],
            int encode = 1,
            int address_family = AF_UNSPEC,
-           char const *(secondary_host_names[]) = 0,
+           char const *(secondary_host_names[]) = nullptr,
            size_t size = 0);
 
   /**

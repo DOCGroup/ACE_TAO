@@ -104,10 +104,10 @@ public:
                          void *arg = nullptr,
                          long flags = THR_NEW_LWP | THR_JOINABLE,
                          long priority = ACE_DEFAULT_THREAD_PRIORITY,
-                         void *stack[] = 0,
-                         size_t stack_size[] = 0,
+                         void *stack[] = nullptr,
+                         size_t stack_size[] = nullptr,
                          ACE_Thread_Adapter *thread_adapter = nullptr,
-                         char const *thr_name[] = 0);
+                         char const *thr_name[] = nullptr);
 
   /**
    * Spawn @a n new threads, which execute @a func with argument @a arg
@@ -133,11 +133,11 @@ public:
                          void *arg,
                          long flags,
                          long priority = ACE_DEFAULT_THREAD_PRIORITY,
-                         void *stack[] = 0,
-                         size_t stack_size[] = 0,
-                         ACE_hthread_t thread_handles[] = 0,
+                         void *stack[] = nullptr,
+                         size_t stack_size[] = nullptr,
+                         ACE_hthread_t thread_handles[] = nullptr,
                          ACE_Thread_Adapter *thread_adapter = nullptr,
-                         char const *thr_name[] = 0);
+                         char const *thr_name[] = nullptr);
 
   /**
    * Wait for one or more threads to exit and reap their exit status.
@@ -162,7 +162,7 @@ public:
 
   /// Wait for one thread to exit and reap its exit status.
   static int join (ACE_hthread_t,
-                   ACE_THR_FUNC_RETURN * = 0);
+                   ACE_THR_FUNC_RETURN * = nullptr);
 
   /// Continue the execution of a previously suspended thread.
   static int resume (ACE_hthread_t);

@@ -48,7 +48,7 @@ class Periodic_Task : public ACE_Task <ACE_SYNCH>
 
  protected:
   /// All tasks synch at this barrier.
-  ACE_Barrier* barrier_;
+  ACE_Barrier* barrier_ {};
 
   /// The Job to execute.
   Job_var job_;

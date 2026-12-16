@@ -88,7 +88,7 @@ public:
 
 private:
   // Pointer to the <CLD_Handler> that we're connecting.
-  CLD_Handler *handler_;
+  CLD_Handler *handler_ {};
 
   // Address at which the logging server is listening
   // for connections.
@@ -126,7 +126,7 @@ int CLD_Handler::handle_input (ACE_HANDLE handle)
     {
       if (msg_queue_.enqueue_tail (mblk->cont ()) != -1)
         {
-          mblk->cont (0);
+          mblk->cont (nullptr);
           mblk->release ();
           return 0; // Success return.
         }
@@ -224,7 +224,7 @@ int CLD_Handler::send (ACE_Message_Block *chunk[], size_t &count) {
 }
 
 int CLD_Handler::close () {
-  ACE_Message_Block *shutdown_message = nullptr;
+  ACE_Message_Block *shutdown_message {};
   ACE_NEW_RETURN
     (shutdown_message,
      ACE_Message_Block (0, ACE_Message_Block::MB_STOP), -1);

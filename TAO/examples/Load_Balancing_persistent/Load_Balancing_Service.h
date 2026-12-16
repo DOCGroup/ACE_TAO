@@ -44,7 +44,7 @@ private:
   TAO_ORB_Manager orb_manager_;
 
   /// File to output the <Object_Group_Factory> IOR.
-  FILE *ior_output_file_;
+  FILE *ior_output_file_ {};
 };
 
 #endif /* LOAD_BALANCING_SERVICE_H_ */

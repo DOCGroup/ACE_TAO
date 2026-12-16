@@ -74,8 +74,8 @@ namespace CORBA
   TypeCode_ptr const _tc_wchar      = std::addressof (TAO::TypeCode::tc_wchar);
   TypeCode_ptr const _tc_short      = std::addressof (TAO::TypeCode::tc_short);
   TypeCode_ptr const _tc_ushort     = std::addressof (TAO::TypeCode::tc_ushort);
-  TypeCode_ptr const _tc_int8       = nullptr;
-  TypeCode_ptr const _tc_uint8      = nullptr;
+  TypeCode_ptr const _tc_int8 {};
+  TypeCode_ptr const _tc_uint8 {};
   TypeCode_ptr const _tc_long       = std::addressof (TAO::TypeCode::tc_long);
   TypeCode_ptr const _tc_ulong      = std::addressof (TAO::TypeCode::tc_ulong);
   TypeCode_ptr const _tc_longlong   = std::addressof (TAO::TypeCode::tc_longlong);

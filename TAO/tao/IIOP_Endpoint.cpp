@@ -214,7 +214,7 @@ TAO_IIOP_Endpoint::host (char const *h)
 {
   this->host_ = h;
 #if defined (ACE_HAS_IPV6)
-  if (std::strchr (h, ':') != 0)
+  if (std::strchr (h, ':') != nullptr)
     this->is_ipv6_decimal_ = true;
 #endif /* ACE_HAS_IPV6 */
 
@@ -234,7 +234,7 @@ TAO_IIOP_Endpoint::next_filtered (TAO_ORB_Core * orb_core, TAO_Endpoint *root)
   bool ipv6_only = false;
   bool prefer_ipv6 = false;
 #if defined (ACE_HAS_IPV6)
-  want_ipv6 = root == 0 || this->is_ipv6_decimal();
+  want_ipv6 = root == nullptr || this->is_ipv6_decimal();
   ipv6_only = orb_core->orb_params()->connect_ipv6_only();
   prefer_ipv6 = orb_core->orb_params()->prefer_ipv6_interfaces();
 #else
@@ -263,7 +263,7 @@ TAO_IIOP_Endpoint::next_filtered_i (TAO_IIOP_Endpoint *root,
 #if defined (ACE_HAS_IPV6)
   if (ipv6_only)
     {
-      if (candidate == 0 || candidate->is_ipv6_decimal())
+      if (candidate == nullptr || candidate->is_ipv6_decimal())
         return candidate;
       ACE_INET_Addr const &addr = candidate->object_addr ();
       bool allowed = addr.get_type () == AF_INET6 &&
@@ -274,9 +274,9 @@ TAO_IIOP_Endpoint::next_filtered_i (TAO_IIOP_Endpoint *root,
     }
   if (prefer_ipv6)
     {
-      if (candidate == 0)
+      if (candidate == nullptr)
         return !want_ipv6 ? candidate :
-          root->next_filtered_i(0, ipv6_only, prefer_ipv6, false);
+          root->next_filtered_i(nullptr, ipv6_only, prefer_ipv6, false);
 
       if (want_ipv6 == candidate->is_ipv6_decimal())
         return candidate;
@@ -299,7 +299,7 @@ TAO_IIOP_Endpoint::next_filtered_i (TAO_IIOP_Endpoint *root,
 TAO_Endpoint *
 TAO_IIOP_Endpoint::duplicate ()
 {
-  TAO_IIOP_Endpoint *endpoint = nullptr;
+  TAO_IIOP_Endpoint *endpoint {};
 
   // @@ NOTE: Not exception safe..
   ACE_NEW_RETURN (endpoint, TAO_IIOP_Endpoint (*this), nullptr);
@@ -397,7 +397,7 @@ TAO_IIOP_Endpoint::add_local_endpoint (TAO_IIOP_Endpoint *ep,
 static void
 TAO_IIOP_Endpoint_get_ip_interfaces (ACE_Vector<ACE_CString> &local_ips)
 {
-  ACE_INET_Addr* tmp = nullptr;
+  ACE_INET_Addr* tmp {};
   size_t cnt = 0u;
   int const err = ACE::get_ip_interfaces (cnt, tmp);
   if (err != 0)

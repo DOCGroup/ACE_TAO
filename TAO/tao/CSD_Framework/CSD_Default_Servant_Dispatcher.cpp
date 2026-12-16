@@ -16,13 +16,13 @@ TAO_CSD_Default_Servant_Dispatcher::create_Root_POA (ACE_CString const &name,
                                                  TAO_ORB_Core &orb_core,
                                                  TAO_Object_Adapter *object_adapter)
     {
-  TAO_CSD_POA *poa = nullptr;
+  TAO_CSD_POA *poa {};
 
   ACE_NEW_THROW_EX (poa,
                     TAO_CSD_POA (name,
                                  poa_manager,
                                  policies,
-                                 0,
+                                 nullptr,
                                  lock,
                                  thread_lock,
                                  orb_core,

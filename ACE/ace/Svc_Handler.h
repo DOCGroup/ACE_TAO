@@ -243,11 +243,11 @@ protected:
   bool closing_;
 
   /// Pointer to the connection recycler.
-  ACE_Connection_Recycling_Strategy *recycler_;
+  ACE_Connection_Recycling_Strategy *recycler_ {};
 
   /// Asynchronous Completion Token (ACT) to be used to when talking to
   /// the recycler.
-  void const *recycling_act_;
+  void const *recycling_act_ {};
 };
 
 /**
