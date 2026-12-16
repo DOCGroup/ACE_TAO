@@ -70,13 +70,7 @@ ACE_MEM_Addr::same_host (ACE_INET_Addr const &sap)
 {
   ACE_TRACE ("ACE_MEM_Addr::same_host");
 
-  // ACE_INET_Addr::operator== takes port number into account, so get
-  // the addresses without a port number and compare.
-  ACE_INET_Addr me (this->external_);
-  ACE_INET_Addr you (sap);
-  me.set_port_number (0);
-  you.set_port_number (0);
-  return me == you;
+  return this->external_.is_ip_equal (sap) || this->internal_.is_ip_equal (sap);
 }
 
 int

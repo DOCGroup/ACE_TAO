@@ -436,6 +436,21 @@ test_concurrent (ACE_TCHAR const *prog,
   return status;
 }
 
+static void
+test_same_host ()
+{
+  ACE_MEM_Addr address;
+  ACE_INET_Addr advertised (1234, "192.0.2.1");
+  address.set_addr (advertised.get_addr (), advertised.get_size ());
+
+  ACE_INET_Addr local (address.get_local_addr ());
+  local.set_port_number (5678);
+  advertised.set_port_number (5678);
+  ACE_TEST_ASSERT (address.same_host (local));
+  ACE_TEST_ASSERT (address.same_host (advertised));
+  ACE_TEST_ASSERT (!address.same_host (ACE_INET_Addr (5678, "192.0.2.2")));
+}
+
 int
 run_main (int argc, ACE_TCHAR *argv[])
 {
@@ -447,6 +462,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 
       ACE_START_TEST (ACE_TEXT ("MEM_Stream_Test"));
 #ifndef ACE_LACKS_ACCEPT
+      test_same_host ();
       create_reactor ();
       ACE_MEM_Addr server_addr (port);
 
