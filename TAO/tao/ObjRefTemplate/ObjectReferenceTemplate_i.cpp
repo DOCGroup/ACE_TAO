@@ -4,6 +4,8 @@
 #include "tao/CORBA_String.h"
 #include "tao/ORB_Constants.h"
 
+#include <utility>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO
@@ -11,11 +13,11 @@ namespace TAO
   ObjectReferenceTemplate::ObjectReferenceTemplate (
     std::string const &server_id,
     std::string const &orb_id,
-    PortableInterceptor::AdapterName *adapter_name,
+    PortableInterceptor::AdapterName adapter_name,
     PortableServer::POA_ptr poa)
   : server_id_ (server_id),
     orb_id_ (orb_id),
-    adapter_name_ (adapter_name),
+    adapter_name_ (std::move (adapter_name)),
     poa_ (PortableServer::POA::_duplicate (poa))
   {
   }
@@ -56,7 +58,7 @@ namespace TAO
 
     ACE_NEW_THROW_EX (
       adapter_name,
-      PortableInterceptor::AdapterName (*this->adapter_name_),
+      PortableInterceptor::AdapterName (this->adapter_name_),
       CORBA::NO_MEMORY (
         CORBA::SystemException::_tao_minor_code (TAO::VMCID, ENOMEM),
         CORBA::COMPLETED_NO));

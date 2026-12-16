@@ -52,7 +52,7 @@ namespace TAO
   public:
     ObjectReferenceTemplate (std::string const &server_id,
                              std::string const &orb_id,
-                             PortableInterceptor::AdapterName *adapter_name,
+                             PortableInterceptor::AdapterName adapter_name,
                              PortableServer::POA_ptr poa);
     ::CORBA::ValueBase *_copy_value () override;
 
@@ -98,7 +98,7 @@ namespace TAO
   private:
     std::string server_id_;
     std::string orb_id_;
-    PortableInterceptor::AdapterName_var adapter_name_;
+    PortableInterceptor::AdapterName adapter_name_;
     PortableServer::POA_var poa_;
   };
 }

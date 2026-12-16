@@ -2170,7 +2170,7 @@ TAO_Root_POA::ORT_adapter_i ()
           // Get the full adapter name of this POA, do this before we
           // create the adapter so that in case this fails, we just
           // return 0 and not a not activated adapter
-          PortableInterceptor::AdapterName *adapter_name = this->adapter_name_i ();
+          PortableInterceptor::AdapterName_var adapter_name = this->adapter_name_i ();
 
           this->ort_adapter_ = this->ort_adapter_factory_->create ();
 
@@ -2182,7 +2182,7 @@ TAO_Root_POA::ORT_adapter_i ()
               // activations.
               this->ort_adapter_->activate (this->orb_core_.server_id (),
                                             this->orb_core_.orbid (),
-                                            adapter_name,
+                                            adapter_name._retn (),
                                             this);
             }
         }
