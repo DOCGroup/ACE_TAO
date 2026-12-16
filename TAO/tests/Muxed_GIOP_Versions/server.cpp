@@ -12,7 +12,7 @@ int nclient_threads = nthreads;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("c:l:i:o:n:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("c:l:i:o:n:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -114,7 +114,7 @@ private:
 };
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -187,14 +187,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                            "(%P|%t) Cannot activate abusive threads\n"),
                           1);
 
-      selfabuse.thr_mgr()->wait();
+      selfabuse.thr_mgr ()->wait ();
 
       worker.thr_mgr ()->wait ();
 
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t) event loop finished\n"));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;
@@ -204,7 +204,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 }
 
 Worker::Worker (CORBA::ORB_ptr orb)
-  :  orb_ (CORBA::ORB::_duplicate (orb))
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
@@ -216,7 +216,7 @@ Worker::svc ()
       ACE_Time_Value tv (140, 0);
       this->orb_->run (tv);
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
     }
   return 0;
@@ -224,7 +224,7 @@ Worker::svc ()
 
 SelfClient::SelfClient (CORBA::ORB_ptr orb, Simple_Server_ptr server,
                 int niterations)
-  :  server_ (Simple_Server::_duplicate (server)),
+  : server_ (Simple_Server::_duplicate (server)),
          orb_ (CORBA::ORB::_duplicate (orb)),
      niterations_ (niterations)
 {
@@ -244,7 +244,9 @@ SelfClient::validate_connection ()
         {
           this->server_->test_method (j);
         }
-      catch (CORBA::Exception const&){}
+      catch (CORBA::Exception const &)
+        {
+        }
     }
 }
 
@@ -263,7 +265,7 @@ SelfClient::svc ()
                 orb_->string_to_object (corbaloc_arg);
 
 
-              if (CORBA::is_nil (probably_not_exist.in()))
+              if (CORBA::is_nil (probably_not_exist.in ()))
                 {
                   ACE_DEBUG ((LM_DEBUG, "not found\n", corbaloc_arg));
                 }
@@ -286,7 +288,7 @@ SelfClient::svc ()
                 }
 
             }
-          catch (CORBA::Exception const& ex)
+          catch (CORBA::Exception const &ex)
             {
               ex._tao_print_exception ("MT_SelfClient: exception raised");
             }
@@ -295,7 +297,7 @@ SelfClient::svc ()
           this->server_->test_method (i);
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("MT_SelfClient: exception raised");
     }

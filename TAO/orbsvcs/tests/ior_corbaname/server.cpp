@@ -34,7 +34,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Narrow down the reference
       CosNaming::NamingContext_var naming_context =
-        CosNaming::NamingContext::_narrow (naming_context_object.in());
+        CosNaming::NamingContext::_narrow (naming_context_object.in ());
 
       // Bind Status to the Naming Context
       CosNaming::Name name (1);

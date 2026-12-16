@@ -96,7 +96,7 @@ namespace TAO
     Transport_Cache_Manager_T (
       ACE_Reactor &reactor,
       int percent,
-      purging_strategy* purging_strategy,
+      purging_strategy *purging_strategy,
       size_t cache_maximum,
       bool locked,
       char const *orbid,

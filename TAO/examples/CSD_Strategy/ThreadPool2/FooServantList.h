@@ -10,19 +10,16 @@
 class FooServantList
 {
 public:
-  FooServantList(ACE_TCHAR const* prefix,
-                  unsigned num_servants,
-                  unsigned num_clients,
-                  CORBA::ORB_ptr orb);
+  FooServantList (ACE_TCHAR const *prefix, unsigned num_servants, unsigned num_clients, CORBA::ORB_ptr orb);
   ~FooServantList();
   FooServantList (FooServantList const &) = delete;
   FooServantList (FooServantList &&) = delete;
   FooServantList & operator= (FooServantList const &) = delete;
   FooServantList & operator= (FooServantList &&) = delete;
 
-  void create_and_activate(PortableServer::POA_ptr poa);
+  void create_and_activate (PortableServer::POA_ptr poa);
 
-  void client_done();
+  void client_done ();
 
 private:
   PortableServer::ServantBase_var* servants_;

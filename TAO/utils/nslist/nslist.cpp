@@ -80,12 +80,10 @@ namespace
     }
 
   private:
-    static NestedNamingContexts const
-      *pBottom; // Our current lowest level
+    static NestedNamingContexts const *pBottom; // Our current lowest level
     CosNaming::NamingContext_ptr const
       pnc; // This level's Naming Context
-    NestedNamingContexts const
-      *const pNext; // Next highest level
+    NestedNamingContexts const *const pNext; // Next highest level
 
     NestedNamingContexts (const CosNaming::NamingContext_ptr nc)
       :pnc(nc), pNext(pBottom) // Adds the old list to this!

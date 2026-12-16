@@ -10,7 +10,7 @@
 #include "orbsvcs/AV/Policy.h"
 
 class FTP_Server_StreamEndPoint
-  :public TAO_Server_StreamEndPoint
+  : public TAO_Server_StreamEndPoint
 {
 public:
   FTP_Server_StreamEndPoint ();
@@ -23,7 +23,7 @@ public:
 };
 
 class FTP_Server_Callback
-  :public TAO_AV_Callback
+  : public TAO_AV_Callback
 {
 public:
   int handle_stop () override;

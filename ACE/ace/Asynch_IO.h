@@ -1454,7 +1454,7 @@ public:
   ssize_t send (ACE_Message_Block *message_block,
                 size_t &number_of_bytes_sent,
                 int flags,
-                ACE_Addr const& remote_addr,
+                ACE_Addr const & remote_addr,
                 void const *act = nullptr,
                 int priority = 0,
                 int signal_number = ACE_SIGRTMIN);

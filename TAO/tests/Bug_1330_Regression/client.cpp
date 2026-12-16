@@ -33,7 +33,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int result = 0;
   try
@@ -48,7 +48,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->string_to_object(ior);
 
       Test_var server =
-        Test::_narrow(tmp.in ());
+        Test::_narrow (tmp.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
@@ -58,8 +58,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      server->test_method();
-      result =0;
+      server->test_method ();
+      result = 0;
 
       if (shutdown_server)
         {
@@ -68,7 +68,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       result = 1;
     }

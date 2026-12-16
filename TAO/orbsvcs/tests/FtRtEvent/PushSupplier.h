@@ -24,9 +24,9 @@ public:
   PushSupplier_impl &operator= (PushSupplier_impl const &) = delete;
   PushSupplier_impl &operator= (PushSupplier_impl &&) = delete;
 
-  int init(RtecEventChannelAdmin::EventChannel_ptr);
+  int init (RtecEventChannelAdmin::EventChannel_ptr);
 
-    void  disconnect_push_supplier () override;
+  void disconnect_push_supplier () override;
 private:
   class ReactorTask : public ACE_Task_Base
   {

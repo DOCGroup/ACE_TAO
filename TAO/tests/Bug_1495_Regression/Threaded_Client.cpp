@@ -51,7 +51,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -106,7 +106,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       corb->destroy ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // ignore exceptions
     }

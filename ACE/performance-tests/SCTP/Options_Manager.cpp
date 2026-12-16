@@ -372,7 +372,7 @@ Options_Manager::Options_Manager(int argc, ACE_TCHAR **argv, ACE_TCHAR const * c
             break;
           }
           case 'H':{
-            ACE_TCHAR const * const str=get_opt->opt_arg();
+            ACE_TCHAR const * const str = get_opt->opt_arg ();
             if (ACE_OS::strlen (str) < Options_Manager::string_len)
               ACE_OS::strcpy(server_host, str);
             else{

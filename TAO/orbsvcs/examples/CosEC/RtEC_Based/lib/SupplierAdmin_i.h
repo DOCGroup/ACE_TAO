@@ -38,7 +38,7 @@ public:
   CosEventChannelAdmin::ProxyPushConsumer_ptr obtain_push_consumer () override;
 
   /// Returns a new ProxyPullConsumer_ptr.
-  CosEventChannelAdmin::ProxyPullConsumer_ptr obtain_pull_consumer() override;
+  CosEventChannelAdmin::ProxyPullConsumer_ptr obtain_pull_consumer () override;
 
 private:
   /// The SupplierQOS specified by the user of this class.

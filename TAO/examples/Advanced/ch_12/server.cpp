@@ -33,7 +33,7 @@ operator<< (ostream & os, CORBA::Exception const & e)
   tmp <<= e;
 
   CORBA::TypeCode_var tc = tmp.type ();
-  char const * p = tc->name ();
+  char const *p = tc->name ();
   if  (*p != '\0')
     os << p;
   else
@@ -60,7 +60,7 @@ make_dref (PortableServer::POA_ptr poa, CCS::AssetType anum)
   // the repository ID.
   char buf[32];
   assert (ICP_get (anum, "model", buf, sizeof (buf)) == 0);
-  char const * rep_id = std::strcmp (buf, "Sens-A-Temp") == 0
+  char const *rep_id = std::strcmp (buf, "Sens-A-Temp") == 0
     ? "IDL:acme.com/CCS/Thermometer:1.0"
     : "IDL:acme.com/CCS/Thermostat:1.0";
 
@@ -109,7 +109,7 @@ get_loc ()
 
 void
 Thermometer_impl::
-set_loc (char const * loc)
+set_loc (char const *loc)
 {
   assert (ICP_set (m_anum, "location", loc) == 0);
 }
@@ -277,8 +277,7 @@ exists (CCS::AssetType anum)
 }
 
 Controller_impl::
-Controller_impl (PortableServer::POA_ptr poa,
-                 char const *asset_file)
+Controller_impl (PortableServer::POA_ptr poa, char const *asset_file)
     : m_poa (PortableServer::POA::_duplicate (poa)),
       m_asset_file (asset_file)
 {
@@ -333,7 +332,7 @@ Controller_impl::
 
 CCS::Thermometer_ptr
 Controller_impl::
-create_thermometer (CCS::AssetType anum, char const *loc)
+ create_thermometer (CCS::AssetType anum, char const *loc)
 {
   if  (anum % 2 == 0)
     throw CORBA::BAD_PARAM ();  // Thermometers have odd numbers
@@ -406,8 +405,7 @@ Controller_impl::list ()
 
 void
 Controller_impl::
-change (CCS::Controller::ThermostatSeq const &  tlist,
-        CORBA::Short delta)
+change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta)
 {
   CCS::Controller::EChange ec;    // Just in case we need it
 
@@ -427,7 +425,7 @@ change (CCS::Controller::ThermostatSeq const &  tlist,
         {
           tlist[i]->set_nominal (tnom);
         }
-      catch  (CCS::Thermostat::BadTemp const &bt)
+      catch (CCS::Thermostat::BadTemp const& bt)
         {
           // If the update failed because the temperature
           // is out of range, we add the thermostat's info
@@ -513,17 +511,17 @@ find (CCS::Controller::SearchSeq & slist)
 }
 
 DeviceLocator_impl::
-DeviceLocator_impl (Controller_impl * ctrl) : m_ctrl (ctrl)
+DeviceLocator_impl (Controller_impl *ctrl) : m_ctrl (ctrl)
 {
   // Intentionally empty
 }
 
 PortableServer::Servant
 DeviceLocator_impl::
-preinvoke (PortableServer::ObjectId const & oid,
-           PortableServer::POA_ptr          /*poa*/,
-           char const *                     operation,
-           void * &                         /*cookie*/)
+preinvoke (PortableServer::ObjectId const& oid,
+           PortableServer::POA_ptr /*poa*/,
+           char const *operation,
+           void *& /*cookie*/)
 {
   // Convert object id into asset number.
   CORBA::String_var oid_string;
@@ -531,7 +529,7 @@ preinvoke (PortableServer::ObjectId const & oid,
     {
       oid_string = PortableServer::ObjectId_to_string (oid);
     }
-  catch  (CORBA::BAD_PARAM const &)
+  catch (CORBA::BAD_PARAM const&)
     {
       throw CORBA::OBJECT_NOT_EXIST ();
     }
@@ -575,7 +573,7 @@ preinvoke (PortableServer::ObjectId const & oid,
   else
     {
       // Servant already in memory.
-      servant = * (servant_pos->second);   // Remember servant
+      servant = *(servant_pos->second);   // Remember servant
       m_eq.erase (servant_pos->second);    // Remove from queue
 
       // If operation is "remove", also remove entry from
@@ -658,7 +656,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Accept requests
       orb->run ();
     }
-  catch  (CORBA::Exception const & e)
+  catch (CORBA::Exception const& e)
     {
       std::cerr << "Uncaught CORBA exception: "
                 << e

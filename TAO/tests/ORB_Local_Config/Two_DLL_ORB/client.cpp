@@ -24,7 +24,7 @@ Client_Worker::~Client_Worker ()
 int
 Client_Worker::parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"),0);
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"), 0);
 
   for( int c = 0; ((c = get_opts ()) != -1); )
     switch (c)
@@ -110,7 +110,7 @@ Client_Worker::test_main (int argc, ACE_TCHAR *argv[])
             }
           catch (CORBA::Exception const& ex)
             {
-              ex._tao_print_exception("Unexpected CORBA exception caught");
+              ex._tao_print_exception ("Unexpected CORBA exception caught");
 
               if (!attempts_left)
                 throw;

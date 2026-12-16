@@ -80,7 +80,7 @@ public:
   /// event to be deferred at the Leader_Follower which resumes
   /// the upcall at an opportune moment (when a new leader thread
   /// is activated).
-  virtual int defer_upcall (ACE_Event_Handler*);
+  virtual int defer_upcall (ACE_Event_Handler *);
 
   /// Get method for the flag
   bool is_registered () const;

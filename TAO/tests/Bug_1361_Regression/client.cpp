@@ -32,7 +32,7 @@ public:
   }
 
   /// Thread entry point
-  int handle_timeout (ACE_Time_Value const & , void const *) override
+  int handle_timeout (ACE_Time_Value const &, void const *) override
   {
     this->reactor ()->cancel_timer (this);
     // kill the application
@@ -91,7 +91,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->string_to_object(ior);
 
       Test::Echo_Caller_var server =
-        Test::Echo_Caller::_narrow(tmp.in ());
+        Test::Echo_Caller::_narrow (tmp.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
@@ -103,15 +103,15 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
 
-      ORB_Task worker (orb.in());
+      ORB_Task worker (orb.in ());
       worker.activate (THR_NEW_LWP | THR_JOINABLE,
                        serverthreads);
 
       try
         {
-          for(int i = serverthreads; i; --i)
+          for (int i = serverthreads; i; --i)
             {
-              server->start_task(echo.in());
+              server->start_task (echo.in ());
             }
         }
       catch (...)
@@ -136,7 +136,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

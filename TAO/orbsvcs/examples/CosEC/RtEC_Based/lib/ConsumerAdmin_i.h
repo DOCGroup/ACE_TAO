@@ -33,12 +33,10 @@ public:
             RtecEventChannelAdmin::ConsumerAdmin_ptr rtec_consumeradmin);
 
   /// Returns a new ProxyPushSupplier_ptr.
-  CosEventChannelAdmin::ProxyPushSupplier_ptr
-    obtain_push_supplier() override;
+  CosEventChannelAdmin::ProxyPushSupplier_ptr obtain_push_supplier () override;
 
   /// Returns a new ProxyPullSupplier_ptr.
-  CosEventChannelAdmin::ProxyPullSupplier_ptr
-    obtain_pull_supplier() override;
+  CosEventChannelAdmin::ProxyPullSupplier_ptr obtain_pull_supplier () override;
 
 private:
   /// The ConsumerQOS specified by the user of this class.

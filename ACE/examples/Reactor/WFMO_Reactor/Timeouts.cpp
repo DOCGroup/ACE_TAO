@@ -37,7 +37,7 @@ public:
   int handle_timeout (ACE_Time_Value const &tv,
                               void const *arg) override
     {
-      ACE_UNUSED_ARG(tv);
+      ACE_UNUSED_ARG (tv);
       ACE_DEBUG ((LM_DEBUG,
                   "%d timeout occurred for %s.\n",
                   ++count_,
@@ -69,10 +69,10 @@ ACE_TMAIN (int, ACE_TCHAR *[])
                                             foo_tv);
   // Handle events for 12 seconds.
   ACE_Time_Value run_time (12);
-  if (ACE_Reactor::run_event_loop(run_time) == -1)
+  if (ACE_Reactor::run_event_loop (run_time) == -1)
     ACE_ERROR_RETURN ((LM_ERROR, "%p.\n", "main"), -1);
 
-  ACE_Reactor::instance ()->cancel_timer(std::addressof (handler));
+  ACE_Reactor::instance ()->cancel_timer (std::addressof (handler));
 
   return 0;
 }

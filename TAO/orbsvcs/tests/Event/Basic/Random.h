@@ -111,7 +111,7 @@ private:
 
 inline
 RND_Supplier::RND_Supplier (int verbose)
-  :  verbose_ (verbose)
+  : verbose_ (verbose)
 {
 }
 

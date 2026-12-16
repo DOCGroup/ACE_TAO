@@ -10,9 +10,9 @@ Server_Task::Server_Task (ACE_TCHAR const *output,
                           ACE_Manual_Event &me,
                           ACE_Thread_Manager *thr_mgr)
   : ACE_Task_Base (thr_mgr)
-    , output_ (output)
-    , me_ (me)
-    , sorb_ (CORBA::ORB::_duplicate (sorb))
+  , output_ (output)
+  , me_ (me)
+  , sorb_ (CORBA::ORB::_duplicate (sorb))
 {
 }
 
@@ -22,7 +22,7 @@ Server_Task::svc ()
  try
    {
      CORBA::Object_var poa_object =
-       this->sorb_->resolve_initial_references("RootPOA");
+       this->sorb_->resolve_initial_references ("RootPOA");
 
      PortableServer::POA_var root_poa =
        PortableServer::POA::_narrow (poa_object.in ());
@@ -72,15 +72,15 @@ Server_Task::svc ()
 
      ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - event loop finished\n"));
    }
- catch (CORBA::BAD_INV_ORDER const&)
+ catch (CORBA::BAD_INV_ORDER const &)
    {
       // Periodically we get a bad inv order on fast machines. This false negative is safe to ignore.
-   }
- catch (CORBA::Exception const& ex)
-   {
-     ex._tao_print_exception ("Exception caught:");
-     return 1;
-   }
+    }
+  catch (CORBA::Exception const &ex)
+    {
+      ex._tao_print_exception ("Exception caught:");
+      return 1;
+    }
 
- return 0;
+  return 0;
 }

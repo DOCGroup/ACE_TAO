@@ -176,7 +176,7 @@ Sender_QoS_Event_Handler::handle_qos (ACE_HANDLE)
   //
   ACE_QoS another_qos_sender;
   if (flow_spec_list.fill_simplex_sender_qos (another_qos_sender,
-                                              flow_id) !=0)
+                                              flow_id) != 0)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Unable to fill handler-simplex sender qos\n"),
                       -1);

@@ -20,7 +20,7 @@ preinvoke (ACE_Timer_Queue &,
           void const *,
           int,
           ACE_Time_Value const &,
-          void const * & upcall_act)
+          void const *&upcall_act)
 {
   bool const requires_reference_counting =
     event_handler->reference_counting_policy ().value () ==

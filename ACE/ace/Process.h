@@ -167,7 +167,7 @@ public:
 #endif // ACE_LACKS_VA_FUNCTIONS
 
   /// Same as above in argv format.  @a argv must be null terminated.
-  int command_line (ACE_TCHAR const * const argv[]);
+  int command_line (ACE_TCHAR const *const argv[]);
 
   /**
    * Specify the full path or relative path, or just the executable
@@ -336,7 +336,7 @@ public:
   ACE_HANDLE get_stderr () const;
 
   // = Set/get real & effective user & group id associated with user.
-  int setreugid (ACE_TCHAR const* user);
+  int setreugid (ACE_TCHAR const *user);
   void setruid (uid_t id);
   void seteuid (uid_t id);
   void setrgid (gid_t id);
@@ -652,7 +652,7 @@ protected:
 
 private:
 #if defined (ACE_WIN32) && defined (ACE_HAS_WCHAR) && !defined (ACE_USES_WCHAR)
-  wchar_t* convert_env_buffer (char const* env) const;
+  wchar_t* convert_env_buffer (char const *env) const;
 #endif
 };
 

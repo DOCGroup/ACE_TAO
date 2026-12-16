@@ -203,7 +203,7 @@ public:
    * @param chain For use in determining origin of underlying data.
    * This parameter must not be modified (through const_cast).
    */
-  virtual void copy_if_necessary (ACE_Message_Block const* chain) = 0;
+  virtual void copy_if_necessary (ACE_Message_Block const *chain) = 0;
   /// @}
 
 protected:

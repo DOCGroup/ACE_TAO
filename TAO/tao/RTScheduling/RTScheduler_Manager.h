@@ -49,7 +49,7 @@ public:
       return nullptr;
     }
 
-  char const* _interface_repository_id () const override;
+  char const *_interface_repository_id () const override;
 
 protected:
   /// Protected destructor to enforce proper memory management of this

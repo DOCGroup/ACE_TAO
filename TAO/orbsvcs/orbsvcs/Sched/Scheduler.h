@@ -222,8 +222,7 @@ public:
   /// (debug)
   void output_level (const u_int level) { output_level_ = level; }
 
-  static int add_dependency(RT_Info* rt_info,
-                            Dependency_Info const& d);
+  static int add_dependency (RT_Info *rt_info, Dependency_Info const &d);
 
   static int number_of_dependencies(RT_Info* rt_info);
   static int number_of_dependencies(RT_Info& rt_info);

@@ -93,20 +93,20 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Create a local event channel and register it
     TAO_EC_Event_Channel_Attributes attributes (poa.in (), poa.in ());
     PortableServer::Servant_var<TAO_EC_Event_Channel> ec_impl =
-      new TAO_EC_Event_Channel(attributes);
+      new TAO_EC_Event_Channel (attributes);
     ec_impl->activate ();
-    PortableServer::ObjectId_var oid = poa->activate_object(ec_impl.in());
+    PortableServer::ObjectId_var oid = poa->activate_object (ec_impl.in ());
     CORBA::Object_var ec_obj = poa->id_to_reference(oid.in());
     RtecEventChannelAdmin::EventChannel_var ec =
-      RtecEventChannelAdmin::EventChannel::_narrow(ec_obj.in());
+      RtecEventChannelAdmin::EventChannel::_narrow (ec_obj.in ());
 
     // Find the Naming Service.
-    CORBA::Object_var obj = orb->resolve_initial_references("NameService");
+    CORBA::Object_var obj = orb->resolve_initial_references ("NameService");
     CosNaming::NamingContextExt_var root_context = CosNaming::NamingContextExt::_narrow(obj.in());
 
     // Bind the Event Channel using Naming Services
     CosNaming::Name_var name = root_context->to_name (ACE_TEXT_ALWAYS_CHAR (ecname));
-    root_context->rebind(name.in(), ec.in());
+    root_context->rebind (name.in (), ec.in ());
 
     // Get a proxy push consumer from the EventChannel.
     RtecEventChannelAdmin::SupplierAdmin_var admin = ec->for_suppliers();
@@ -115,13 +115,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Instantiate an EchoEventSupplier_i servant.
     PortableServer::Servant_var<EchoEventSupplier_i> servant =
-      new EchoEventSupplier_i(orb.in());
+      new EchoEventSupplier_i (orb.in ());
 
     // Register it with the RootPOA.
-    oid = poa->activate_object(servant.in());
+    oid = poa->activate_object (servant.in ());
     CORBA::Object_var supplier_obj = poa->id_to_reference(oid.in());
     RtecEventComm::PushSupplier_var supplier =
-      RtecEventComm::PushSupplier::_narrow(supplier_obj.in());
+      RtecEventComm::PushSupplier::_narrow (supplier_obj.in ());
 
     // Connect to the EC.
     ACE_SupplierQOS_Factory qos;
@@ -133,22 +133,23 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // receiver.
     ACE_INET_Addr send_addr (port, address);
     PortableServer::Servant_var<SimpleAddressServer> addr_srv_impl =
-      new SimpleAddressServer(send_addr);
+      new SimpleAddressServer (send_addr);
 
     PortableServer::ObjectId_var addr_srv_oid =
-      poa->activate_object(addr_srv_impl.in());
+      poa->activate_object (addr_srv_impl.in ());
     CORBA::Object_var addr_srv_obj = poa->id_to_reference(addr_srv_oid.in());
     RtecUDPAdmin::AddrServer_var addr_srv =
-      RtecUDPAdmin::AddrServer::_narrow(addr_srv_obj.in());
+      RtecUDPAdmin::AddrServer::_narrow (addr_srv_obj.in ());
 
     // Create and initialize the sender object
     PortableServer::Servant_var<TAO_ECG_UDP_Sender> sender =
-                                TAO_ECG_UDP_Sender::create();
+                                TAO_ECG_UDP_Sender::create ();
     TAO_ECG_UDP_Out_Endpoint endpoint;
-    if (endpoint.dgram ().open (ACE_Addr::sap_any) == -1) {
-      std::cerr << "Cannot open send endpoint" << std::endl;
-      return 1;
-    }
+    if (endpoint.dgram ().open (ACE_Addr::sap_any) == -1)
+      {
+        std::cerr << "Cannot open send endpoint" << std::endl;
+        return 1;
+      }
 
     // TAO_ECG_UDP_Sender::init() takes a TAO_ECG_Refcounted_Endpoint.
     // If we don't clone our endpoint and pass &endpoint, the sender will
@@ -165,7 +166,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Create and initialize the receiver
     PortableServer::Servant_var<TAO_ECG_UDP_Receiver> receiver =
-                                      TAO_ECG_UDP_Receiver::create();
+                                      TAO_ECG_UDP_Receiver::create ();
 
     // TAO_ECG_UDP_Receiver::init() takes a TAO_ECG_Refcounted_Endpoint.
     // If we don't clone our endpoint and pass &endpoint, the receiver will

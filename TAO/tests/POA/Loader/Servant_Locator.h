@@ -36,20 +36,18 @@ public:
    * a symbol in the dll. Invoking the function pointer obtained would
    * get a servant.
    */
-  using SERVANT_FACTORY = PortableServer::Servant
-           (*) (PortableServer::ObjectId const &oid,
-                               PortableServer::POA_ptr poa,
-                               CORBA::ORB_ptr orb);
+  using SERVANT_FACTORY = PortableServer::Servant (*) (PortableServer::ObjectId const &oid,
+                                                       PortableServer::POA_ptr poa,
+                                                       CORBA::ORB_ptr orb);
 
   /**
    * This typedef is used to obtain the garbage_collection_function symbol
    * in the dll. Invoking the function pointer obtained would then destroy
    * the servant.
    */
-  using SERVANT_GARBAGE_COLLECTOR = void
-          (*) (PortableServer::ObjectId const &oid,
-                                        PortableServer::POA_ptr,
-                                        PortableServer::Servant servant);
+  using SERVANT_GARBAGE_COLLECTOR = void (*) (PortableServer::ObjectId const &oid,
+                                              PortableServer::POA_ptr,
+                                              PortableServer::Servant servant);
 
   ServantLocator (CORBA::ORB_ptr orb,
                   ACE_TCHAR const *dllname,

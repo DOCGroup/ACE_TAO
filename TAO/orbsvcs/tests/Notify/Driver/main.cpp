@@ -2,7 +2,7 @@
 #include "ace/OS_main.h"
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   TAO_Notify_Tests_Driver driver;
 
@@ -19,7 +19,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     }
   catch (CORBA::Exception const& ex)
     {
-      ex._tao_print_exception (ACE_TEXT("Error:\n"));
+      ex._tao_print_exception (ACE_TEXT ("Error:\n"));
       return 1;
     }
 

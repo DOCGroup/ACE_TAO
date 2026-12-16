@@ -50,7 +50,7 @@ private:
   struct Strategy_Node {
     Strategy_Node(ACE_CString const &poa_name,
                   CSD_Framework::Strategy_ptr strategy);
-    ~Strategy_Node();
+    ~Strategy_Node ();
     void add_node (Strategy_Node *);
     Strategy_Node *find(ACE_CString const &name);
 

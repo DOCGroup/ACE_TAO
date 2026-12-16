@@ -12,7 +12,7 @@ int number_of_event_loop_threads = 1;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("e:o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("e:o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -45,7 +45,7 @@ class Event_Loop_Task : public ACE_Task_Base
 {
 public:
   Event_Loop_Task (CORBA::ORB_ptr orb)
-    :  orb_ (CORBA::ORB::_duplicate (orb))
+    : orb_ (CORBA::ORB::_duplicate (orb))
     {
     }
   Event_Loop_Task (Event_Loop_Task const &) = delete;
@@ -59,7 +59,7 @@ public:
         {
           this->orb_->run ();
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("Exception caught in thread:");
           return -1;
@@ -74,7 +74,7 @@ private:
 };
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -134,7 +134,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       root_poa->destroy (true, true);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;

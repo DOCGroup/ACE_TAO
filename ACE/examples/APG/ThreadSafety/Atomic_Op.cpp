@@ -61,8 +61,8 @@ public:
 
 private:
   int * buf_ {};
-  SafeUInt& in_;
-  SafeUInt& out_;
+  SafeUInt &in_;
+  SafeUInt &out_;
 };
 
 class Consumer : public ACE_Task_Base
@@ -107,8 +107,8 @@ public:
 
 private:
   int * buf_ {};
-  SafeUInt& in_;
-  SafeUInt& out_;
+  SafeUInt &in_;
+  SafeUInt &out_;
 };
 // Listing 3
 
@@ -122,10 +122,10 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   Producer producer (shared_buf, in, out);
   Consumer consumer (shared_buf, in, out);
 
-  producer.activate();
-  consumer.activate();
-  producer.wait();
-  consumer.wait();
+  producer.activate ();
+  consumer.activate ();
+  producer.wait ();
+  consumer.wait ();
 
   return 0;
 }

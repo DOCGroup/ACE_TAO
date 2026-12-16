@@ -56,8 +56,7 @@ namespace TAO
     CORBA::Any *get_slot (PortableInterceptor::SlotId identifier);
 
     /// Set information in the slot table at the given SlotId.
-    void set_slot (PortableInterceptor::SlotId identifier,
-                   CORBA::Any const & data);
+    void set_slot (PortableInterceptor::SlotId identifier, CORBA::Any const &data);
 
     /// Logically/Lazy (shallow) copy the given object's slot table.
     void take_lazy_copy (PICurrent_Impl *p);
@@ -89,12 +88,12 @@ namespace TAO
      * @return Logically copied slot table if available, otherwise
      *         underlying slot table.
      */
-    Table & current_slot_table ();
+    Table &current_slot_table ();
 
   private:
     /// Allow for stack of PICurrent_Impl as required.
-    TAO_ORB_Core   *orb_core_;
-    size_t         tss_slot_;
+    TAO_ORB_Core *orb_core_;
+    size_t tss_slot_;
     PICurrent_Impl *pop_;
     PICurrent_Impl *push_ {};
 

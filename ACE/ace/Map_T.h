@@ -54,7 +54,7 @@ public:
   int operator () (T &t);
 
   /// Returns the current value.
-  T const& current_value () const;
+  T const & current_value () const;
 
 protected:
   /// Current value.

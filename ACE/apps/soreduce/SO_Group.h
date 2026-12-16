@@ -24,7 +24,7 @@ public:
   // library listed, see if there is a path to .shobj and add to the list of
   // libraries if found. Finally, add the undefined symbols from the executable
   // to the undefs collection.
-  void add_executable(char const * );
+  void add_executable (char const *);
 
   /// Resolves references across the executable's libraries.
   void analize ();

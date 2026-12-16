@@ -55,7 +55,7 @@ void
 Notify_Structured_Push_Consumer::push_structured_event (
   CosNotification::StructuredEvent const& event)
 {
-  ACE_DEBUG((LM_DEBUG, "-"));
+  ACE_DEBUG ((LM_DEBUG, "-"));
 
   this->count_++;
   if (this->count_ > max_events_per_consumer_ + 1)
@@ -66,7 +66,7 @@ Notify_Structured_Push_Consumer::push_structured_event (
       ACE_TEXT ("many events received (%d).\n"), this->count_));
   }
 
-  ACE_ASSERT(std::strcmp(event.header.variable_header[0].name.in(), "Id") == 0);
+  ACE_ASSERT (std::strcmp(event.header.variable_header[0].name.in(), "Id") == 0);
   CORBA::Any v = event.header.variable_header[0].value;
   CORBA::Long id = 0;
   v >>= id;
@@ -74,7 +74,7 @@ Notify_Structured_Push_Consumer::push_structured_event (
   // Force the notify service to queue events
   if (this->count_ == 1)
   {
-    ACE_OS::sleep(2);
+    ACE_OS::sleep (2);
     first_ = id;
   }
 
@@ -106,18 +106,18 @@ Notify_Structured_Push_Consumer::push_structured_event (
     expected = count_;
   }
   else
-  {
-    ACE_ERROR((LM_ERROR, "Error: Unexpected discard policy.\n"));
-    return;
-  }
+    {
+      ACE_ERROR ((LM_ERROR, "Error: Unexpected discard policy.\n"));
+      return;
+    }
 
   if (id != expected && count_ != 1)
   {
-    ACE_DEBUG((LM_DEBUG, "Error: Expected %d, ", expected));
+    ACE_DEBUG ((LM_DEBUG, "Error: Expected %d, ", expected));
     this->client_.consumer_done (this);
   }
 
-  ACE_DEBUG((LM_DEBUG, "received %d\n", id));
+  ACE_DEBUG ((LM_DEBUG, "received %d\n", id));
 
   // We should receive mepc + 1, because the first event will be in-transit
   // before our sleep causes the notify to queue events.

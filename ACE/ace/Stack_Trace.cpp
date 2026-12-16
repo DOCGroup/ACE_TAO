@@ -41,7 +41,7 @@ ACE_Stack_Trace::ACE_Stack_Trace (ssize_t starting_frame_offset, size_t num_fram
   this->generate_trace (starting_frame_offset, num_frames);
 }
 
-char const*
+char const *
 ACE_Stack_Trace::c_str () const
 {
   return &this->buf_[0];

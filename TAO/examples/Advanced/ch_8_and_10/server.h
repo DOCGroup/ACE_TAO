@@ -22,11 +22,11 @@ class Controller_impl;
 class Thermometer_impl : public virtual POA_CCS::Thermometer {
 public:
     // CORBA attributes
-    CCS::ModelType  model() override;
-    CCS::AssetType  asset_num() override;
-    CCS::TempType   temperature() override;
-    CCS::LocType    location() override;
-    void            location(char const * loc) override;
+    CCS::ModelType model () override;
+    CCS::AssetType asset_num () override;
+    CCS::TempType temperature () override;
+    CCS::LocType location () override;
+    void location (char const *loc) override;
 
     Thermometer_impl(CCS::AssetType anum, char const * location);
     ~Thermometer_impl() override;
@@ -44,7 +44,7 @@ private:
     CCS::ModelType  get_model();
     CCS::TempType   get_temp();
     CCS::LocType    get_loc();
-    void            set_loc(char const * new_loc);
+    void set_loc (char const *new_loc);
 
     // Copy and assignment not supported
     Thermometer_impl(const Thermometer_impl &);
@@ -58,8 +58,8 @@ public:
     Thermostat_impl (Thermostat_impl&&) = delete;
     Thermostat_impl& operator= (Thermostat_impl&&) = delete;
     // CORBA operations
-    CCS::TempType get_nominal() override;
-    CCS::TempType set_nominal(CCS::TempType new_temp) override;
+    CCS::TempType get_nominal () override;
+    CCS::TempType set_nominal (CCS::TempType new_temp) override;
 
     Thermostat_impl(
         CCS::AssetType  anum,
@@ -81,10 +81,9 @@ private:
 class Controller_impl : public virtual POA_CCS::Controller {
 public:
     // CORBA operations
-    CCS::Controller::ThermometerSeq* list() override;
-    void find(CCS::Controller::SearchSeq & slist) override;
-    void change(CCS::Controller::ThermostatSeq const & tlist,
-                CORBA::Short                           delta) override;
+    CCS::Controller::ThermometerSeq* list () override;
+    void find (CCS::Controller::SearchSeq& slist) override;
+    void change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta) override;
 
     Controller_impl() {}
     ~Controller_impl() override {}
@@ -94,8 +93,8 @@ public:
     // Helper functions to allow thermometers and
     // thermostats to add themselves to the m_assets map
     // and to remove themselves again.
-    void    add_impl(CCS::AssetType anum, Thermometer_impl * tip);
-    void    remove_impl(CCS::AssetType anum);
+    void add_impl (CCS::AssetType anum, Thermometer_impl *tip);
+    void remove_impl (CCS::AssetType anum);
 
 private:
     // Map of known servants
@@ -111,18 +110,18 @@ private:
     class StrFinder {
     public:
         StrFinder(
-            CCS::Controller::SearchCriterion    sc,
-            char const *                        str
-        ) : m_sc(sc), m_str(str) {}
-        bool operator()(
+            CCS::Controller::SearchCriterion sc,
+            char const *str
+        ) : m_sc (sc), m_str (str) {}
+        bool operator() (
             pair<CCS::AssetType const, Thermometer_impl *> & p) const
         {
             switch (m_sc) {
             case CCS::Controller::LOCATION:
-                return std::strcmp(p.second->location(), m_str) == 0;
+                return std::strcmp (p.second->location (), m_str) == 0;
                 break;
             case CCS::Controller::MODEL:
-                return std::strcmp(p.second->model(), m_str) == 0;
+                return std::strcmp (p.second->model (), m_str) == 0;
                 break;
             default:
               assert(0);  // Precondition violation
@@ -131,7 +130,7 @@ private:
         }
     private:
         CCS::Controller::SearchCriterion    m_sc;
-        char const *                        m_str;
+        char const *m_str;
     };
 };
 

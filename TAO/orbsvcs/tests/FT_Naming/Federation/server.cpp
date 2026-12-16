@@ -88,7 +88,7 @@ int TestTask::svc()
       example_nc =
         CosNaming::NamingContext::_narrow (obj.in ());
     }
-    catch (CosNaming::NamingContext::NotFound const&)
+    catch (CosNaming::NamingContext::NotFound const &)
     {
       example_nc = rootB->bind_new_context (name);
     }
@@ -147,7 +147,7 @@ int TestTask::svc()
 
     return 0;
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
   {
     ex._tao_print_exception (ACE_TEXT ("CORBA exception: "));
   }

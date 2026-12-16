@@ -15,7 +15,7 @@ const unsigned long ITERATIONS = 100;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -49,12 +49,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       {
         PortableInterceptor::ORBInitializer_var initializer (
-            new Client_ORBInitializer);
-        PortableInterceptor::register_orb_initializer (initializer.in());
+          new Client_ORBInitializer);
+        PortableInterceptor::register_orb_initializer (initializer.in ());
       }
 
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
         return 1;
@@ -76,8 +75,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var tmp =
         orb->string_to_object (ior);
 
-      Test::Echo_var echo =
-        Test::Echo::_narrow (tmp.in ());
+      Test::Echo_var echo = Test::Echo::_narrow (tmp.in ());
 
       poa_manager->activate ();
 
@@ -125,7 +123,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       "ERROR: No response handled "));
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;
@@ -153,10 +151,9 @@ test_synchronous (Test::Echo_ptr echo)
   unsigned long total_reply_count =
     Echo_Client_Request_Interceptor::reply_count - initial_reply_count;
 
-  if (total_request_count != ITERATIONS
-      || total_reply_count != ITERATIONS)
+  if (total_request_count != ITERATIONS || total_reply_count != ITERATIONS)
     {
-      ACE_ERROR((LM_ERROR,
+      ACE_ERROR ((LM_ERROR,
                  "ERROR: Invalid or mismatched request/reply "
                  "count (request = %d, reply = %d)\n",
                  total_request_count, total_reply_count));
@@ -210,10 +207,9 @@ test_ami (CORBA::ORB_ptr orb,
   unsigned long total_other_count =
     Echo_Client_Request_Interceptor::other_count - initial_other_count;
 
-  if (total_request_count != ITERATIONS
-      || total_other_count != ITERATIONS)
+  if (total_request_count != ITERATIONS || total_other_count != ITERATIONS)
     {
-      ACE_ERROR((LM_ERROR,
+      ACE_ERROR ((LM_ERROR,
                  "ERROR: In test_ami () unexpected request/other "
                  "count (request = %d, other = %d)\n",
                  total_request_count, total_other_count));
@@ -239,10 +235,9 @@ test_ami (CORBA::ORB_ptr orb,
 
   // total_request_count is 2*ITERATIONS since it's incremented twice for
   // each call. Once for Echo and once for Echo_Handler.
-  if (total_request_count != 2 * ITERATIONS
-      || total_reply_count != ITERATIONS)
+  if (total_request_count != 2 * ITERATIONS || total_reply_count != ITERATIONS)
     {
-      ACE_ERROR((LM_ERROR,
+      ACE_ERROR ((LM_ERROR,
                  "ERROR: In test_ami () unexpected request/reply "
                  "count (request = %d, reply = %d)\n",
                  total_request_count, total_reply_count));

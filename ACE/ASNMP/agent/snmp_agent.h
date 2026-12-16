@@ -27,10 +27,10 @@ public:
   int valid() const;
   // did object construct ok
 
-  int set_args(int argc, char *argv[]);
+  int set_args (int argc, char *argv[]);
   // runtime arguments such as community strings, port to use
 
-  int run();
+  int run ();
   // begin processing requests
 
 private:

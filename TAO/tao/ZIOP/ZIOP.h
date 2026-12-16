@@ -47,7 +47,7 @@ public:
   bool marshal_data (TAO_OutputCDR &cdr, TAO_ORB_Core &orb_core, TAO_ServerRequest *request) override;
 
   /// Initialize the ZIOP ORB initializer hooks.
-  int init (int argc, ACE_TCHAR* []) override;
+  int init (int argc, ACE_TCHAR *[]) override;
 
   void load_policy_validators (TAO_Policy_Validator &validator) override;
 
@@ -55,16 +55,16 @@ public:
   static int Initializer ();
 
   /// Converts compressor ID to a compressor name.
-  static char const * ziop_compressorid_name (::Compression::CompressorId st);
+  static char const *ziop_compressorid_name (::Compression::CompressorId st);
 
 private:
   /// Set to true after init is called.
   bool initialized_ {false};
 
   /// dump a ZIOP datablock after (de)compression
-  void dump_msg (char const *type,  u_char const *ptr,
+  void dump_msg (char const *type, u_char const *ptr,
                 size_t len, size_t original_data_length,
-                ::Compression::CompressorId  compressor_id,
+                ::Compression::CompressorId compressor_id,
                 ::Compression::CompressionLevel compression_level);
 
   /// Get the compression low value; returns 0 when it is not set.
@@ -86,7 +86,7 @@ private:
 
   bool complete_compression (Compression::Compressor_ptr compressor,
                              TAO_OutputCDR &cdr,
-                             ACE_Message_Block& mb,
+                             ACE_Message_Block &mb,
                              char *initial_rd_ptr,
                              CORBA::ULong low_value,
                              Compression::CompressionRatio min_ratio,
@@ -111,7 +111,7 @@ private:
   ::Compression::CompressionRatio get_ratio (CORBA::OctetSeq& uncompressed,
                           CORBA::OctetSeq& compressed);
 
-  bool check_min_ratio (::Compression::CompressionRatio const& this_ratio,
+  bool check_min_ratio (::Compression::CompressionRatio const &this_ratio,
                         ::Compression::CompressionRatio overall_ratio,
                         ::Compression::CompressionRatio  min_ratio) const;
 };

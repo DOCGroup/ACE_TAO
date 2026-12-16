@@ -5,9 +5,8 @@ Client_Task::Client_Task (ACE_TCHAR const *ior,
                           CORBA::ORB_ptr corb,
                           ACE_Thread_Manager *thr_mgr)
   : ACE_Task_Base (thr_mgr)
-    , input_ (ior)
-    , corb_ (CORBA::ORB::_duplicate (corb))
-
+  , input_ (ior)
+  , corb_ (CORBA::ORB::_duplicate (corb))
 {
 }
 
@@ -27,7 +26,7 @@ Client_Task::svc ()
                       1);
 
       this->corb_->register_value_factory (bn_factory->tao_repository_id (),
-                                   bn_factory);
+                                           bn_factory);
       bn_factory->_remove_ref (); // release ownership
 
       // Create and register factory for TreeController.
@@ -37,7 +36,7 @@ Client_Task::svc ()
                       1);
 
       this->corb_->register_value_factory (tc_factory->tao_repository_id (),
-                                   tc_factory);
+                                           tc_factory);
       tc_factory->_remove_ref (); // release ownership
 
       // Create and register factory for StringNode.
@@ -47,14 +46,14 @@ Client_Task::svc ()
                       1);
 
       this->corb_->register_value_factory (sn_factory->tao_repository_id (),
-                                   sn_factory);
+                                           sn_factory);
       sn_factory->_remove_ref (); // release ownership
 
       //Well, done with factories.
 
       // Obtain reference to the object.
       CORBA::Object_var tmp =
-        this->corb_->string_to_object(this->input_);
+        this->corb_->string_to_object (this->input_);
 
       Test_var test = Test::_narrow(tmp.in ());
 
@@ -182,14 +181,14 @@ Client_Task::svc ()
 }
 
 int
-Client_Task::is_equal_tree (TreeController * tree1, TreeController * tree2)
+Client_Task::is_equal_tree (TreeController *tree1, TreeController *tree2)
 {
   return is_equal_node (tree1->root (), tree2->root ());
 }
 
 
 int
-Client_Task::is_equal_node (BaseNode * node1, BaseNode * node2)
+Client_Task::is_equal_node (BaseNode *node1, BaseNode *node2)
 {
   int ret_val = 0;
   if (!(node1 || node2))

@@ -18,7 +18,7 @@ public:
 
   void get_price_and_names_excep (::Messaging::ExceptionHolder *) override;
 
-  void get_symbol(char const *) override;
+  void get_symbol (char const *) override;
   void get_symbol_excep (::Messaging::ExceptionHolder *) override;
 
   void get_full_name (const char *) override;

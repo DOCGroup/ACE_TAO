@@ -49,7 +49,7 @@ public:
 
   /// @@ Helper method for the implementation repository, should go
   ///    away
-  ACE_INET_Addr const& address () const;
+  ACE_INET_Addr const &address () const;
 
   /// Returns the array of endpoints in this acceptor
   ACE_INET_Addr const *endpoints ();

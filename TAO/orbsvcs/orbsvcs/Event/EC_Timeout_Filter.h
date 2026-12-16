@@ -43,20 +43,19 @@ public:
   TAO_EC_Timeout_Filter& operator= (TAO_EC_Timeout_Filter &&) = delete;
   TAO_EC_Timeout_Filter (TAO_EC_Event_Channel_Base *event_channel,
                          TAO_EC_ProxyPushSupplier *supplier,
-                         TAO_EC_QOS_Info const& qos_info,
+                         TAO_EC_QOS_Info const &qos_info,
                          RtecEventComm::EventType type,
                          RtecEventComm::Time period);
   virtual ~TAO_EC_Timeout_Filter () override;
 
   /// Return the QOS_Info for this Timeout filter.
-  TAO_EC_QOS_Info const& qos_info () const;
+  TAO_EC_QOS_Info const &qos_info () const;
 
   /// The type of timeout event that we generate.
   RtecEventComm::EventType type () const;
 
   /// Callback from the Timeout_Generator
-  void push_to_proxy (RtecEventComm::EventSet const& event,
-                      TAO_EC_QOS_Info& qos_info);
+  void push_to_proxy (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info);
 
   // = The TAO_EC_Filter methods, please check the documentation in
   // TAO_EC_Filter.

@@ -21,17 +21,17 @@ public:
   ClientApp &operator= (ClientApp &&) = delete;
 
 protected:
-  int run_i(int argc, ACE_TCHAR* argv[]) override;
+  int run_i (int argc, ACE_TCHAR *argv[]) override;
 
 private:
   // These are all called, in order, by the run_i() method.
-  int init(int argc, ACE_TCHAR* argv[]);
-  void client_setup();
-  int  run_engine();
+  int init (int argc, ACE_TCHAR *argv[]);
+  void client_setup ();
+  int run_engine ();
   void cleanup();
 
   // Helper methods used by the methods above.
-  int parse_args(int argc, ACE_TCHAR* argv[]);
+  int parse_args (int argc, ACE_TCHAR *argv[]);
 
   int set_arg(unsigned&   value,
                 const ACE_TCHAR* arg,
@@ -43,8 +43,8 @@ private:
   int arg_dependency_checks();
 
 
-  CORBA::ORB_var      orb_;
-  ACE_TString         exe_name_;
+  CORBA::ORB_var orb_;
+  ACE_TString exe_name_;
   ACE_TString         ior_;
   ClientEngine_Handle engine_;
   unsigned            client_id_;

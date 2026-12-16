@@ -65,17 +65,13 @@ public:
 
   void destroy () override;
 
-  void send_request (
-      PortableInterceptor::ClientRequestInfo_ptr ri) override;
+  void send_request (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  void send_poll (
-      PortableInterceptor::ClientRequestInfo_ptr ri) override;
+  void send_poll (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  void receive_reply (
-      PortableInterceptor::ClientRequestInfo_ptr ri) override;
+  void receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  void receive_exception (
-      PortableInterceptor::ClientRequestInfo_ptr ri) override;
+  void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
   void receive_other (
       PortableInterceptor::ClientRequestInfo_ptr ri) override;

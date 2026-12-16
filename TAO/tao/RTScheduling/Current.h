@@ -83,16 +83,16 @@ class TAO_RTScheduler_Export TAO_RTScheduler_Current
   void rt_current (RTCORBA::Current_ptr rt_current);
 
   void begin_scheduling_segment
-    (char const * name,
+    (char const *name,
      CORBA::Policy_ptr sched_param,
      CORBA::Policy_ptr implicit_sched_param) override;
 
   void update_scheduling_segment
-    (char const * name,
+    (char const *name,
      CORBA::Policy_ptr sched_param,
      CORBA::Policy_ptr implicit_sched_param) override;
 
-  void end_scheduling_segment (char const * name) override;
+  void end_scheduling_segment (char const *name) override;
 
   RTScheduling::DistributableThread_ptr
     lookup(RTScheduling::Current::IdType const & id) override;
@@ -102,7 +102,7 @@ class TAO_RTScheduler_Export TAO_RTScheduler_Current
   RTScheduling::DistributableThread_ptr
     spawn (RTScheduling::ThreadAction_ptr start,
            CORBA::VoidData data,
-           char const* name,
+           char const *name,
            CORBA::Policy_ptr sched_param,
            CORBA::Policy_ptr implicit_sched_param,
            CORBA::ULong stack_size,
@@ -141,7 +141,7 @@ class TAO_RTScheduler_Export TAO_RTScheduler_Current
       return nullptr;
     }
 
-  char const* _interface_repository_id () const override;
+  char const *_interface_repository_id () const override;
   /// @}
 
 private:
@@ -202,7 +202,7 @@ public:
   TAO_RTScheduler_Current_i (TAO_ORB_Core* orb,
                              DT_Hash_Map* dt_hash,
                              RTScheduling::Current::IdType guid,
-                             char const * name,
+                             char const *name,
                              CORBA::Policy_ptr sched_param,
                              CORBA::Policy_ptr implicit_sched_param,
                              RTScheduling::DistributableThread_ptr dt,
@@ -212,23 +212,23 @@ public:
   virtual RTScheduling::DistributableThread_ptr
     spawn (RTScheduling::ThreadAction_ptr start,
            CORBA::VoidData data,
-           char const* name,
+           char const *name,
            CORBA::Policy_ptr sched_param,
            CORBA::Policy_ptr implicit_sched_param,
            CORBA::ULong stack_size,
            RTCORBA::Priority base_priority);
 
   virtual void begin_scheduling_segment
-    (char const * name,
+    (char const *name,
      CORBA::Policy_ptr sched_param,
      CORBA::Policy_ptr implicit_sched_param);
 
   virtual void update_scheduling_segment
-    (char const * name,
+    (char const *name,
      CORBA::Policy_ptr sched_param,
      CORBA::Policy_ptr implicit_sched_param);
 
-  virtual void end_scheduling_segment (char const * name);
+  virtual void end_scheduling_segment (char const *name);
 
   virtual RTScheduling::Current::IdType *id ();
 
@@ -253,7 +253,7 @@ public:
 
   void delete_all_currents ();
 
-  char const* name ();
+  char const *name ();
   void name (char const *);
 
   TAO_ORB_Core* orb ();
@@ -292,7 +292,7 @@ public:
           TAO_RTScheduler_Current_i*,
           RTScheduling::ThreadAction_ptr start,
           CORBA::VoidData data,
-          char const* name,
+          char const *name,
           CORBA::Policy_ptr sched_param,
           CORBA::Policy_ptr implicit_sched_param);
   ~DTTask () override;

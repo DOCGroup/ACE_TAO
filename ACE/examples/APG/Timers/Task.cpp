@@ -17,13 +17,12 @@ public:
   CB &operator= (CB const &) = delete;
   CB &operator= (CB &&) = delete;
 
-  int handle_timeout (ACE_Time_Value const &,
-                              void const *arg) override
+  int handle_timeout (ACE_Time_Value const &, void const *arg) override
   {
     ACE_TRACE ("CB::handle_timeout");
 
-    int const *val = static_cast<int const*> (arg);
-    ACE_ASSERT((*val) == id_);
+    int const *val = static_cast<int const *> (arg);
+    ACE_ASSERT ((*val) == id_);
 
     ACE_UNUSED_ARG (val);
 

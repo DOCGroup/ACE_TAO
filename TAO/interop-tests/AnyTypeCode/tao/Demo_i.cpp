@@ -41,7 +41,7 @@ ATC_Test_i::~ATC_Test_i ()
 }
 
 char *
-ATC_Test_i::do_union (::CORBA::Any const & a)
+ATC_Test_i::do_union (::CORBA::Any const &a)
 {
   Demo::NestedUnion const *any_union {};
   char const *result = "do_union called";
@@ -101,7 +101,7 @@ ATC_Test_i::do_union (::CORBA::Any const & a)
 }
 
 char *
-ATC_Test_i::do_struct (::CORBA::Any const & a)
+ATC_Test_i::do_struct (::CORBA::Any const &a)
 {
   Demo::NestedStruct const *bar {};
   char const *result = "do_struct called";
@@ -146,7 +146,7 @@ ATC_Test_i::do_struct (::CORBA::Any const & a)
 }
 
 char *
-ATC_Test_i::do_value (::CORBA::Any const & a)
+ATC_Test_i::do_value (::CORBA::Any const &a)
 {
   Demo::NestedValue *bar {};
   char const *result = "do_value called";

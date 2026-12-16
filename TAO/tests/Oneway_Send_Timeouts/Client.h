@@ -10,7 +10,7 @@
 class Client
 {
  public:
-  Client (int argc, ACE_TCHAR* argv[]);
+  Client (int argc, ACE_TCHAR *argv[]);
   ~Client ();
   Client (Client const &) = delete;
   Client &operator= (Client const &) = delete;
@@ -20,8 +20,8 @@ class Client
   bool run ();
 
  private:
-  bool init (int argc, ACE_TCHAR* argv[]);
-  bool parse_args (int argc, ACE_TCHAR* argv[]);
+  bool init (int argc, ACE_TCHAR *argv[]);
+  bool parse_args (int argc, ACE_TCHAR *argv[]);
 
   enum Flushing_Strategy
   {

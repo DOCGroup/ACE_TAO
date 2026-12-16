@@ -160,8 +160,7 @@ public:
 
   struct Header_Compare
   {
-    int operator () (RtecEventComm::EventHeader const& lhs,
-                     RtecEventComm::EventHeader const& rhs) const;
+    int operator () (RtecEventComm::EventHeader const & lhs, RtecEventComm::EventHeader const & rhs) const;
   };
 
   using Observer_Map =

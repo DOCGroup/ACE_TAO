@@ -50,10 +50,10 @@ namespace TAO
       PortableGroup::FactoryRegistry_ptr factory_registry,
       TAO::PG_Object_Group_Manipulator & manipulator,
       CORBA::Object_ptr empty_group,
-      PortableGroup::TagGroupTaggedComponent const & tagged_component,
-      char const * type_id,
-      PortableGroup::Criteria const & the_criteria,
-      TAO::PG_Property_Set_var const & type_properties,
+      PortableGroup::TagGroupTaggedComponent const &tagged_component,
+      char const *type_id,
+      PortableGroup::Criteria const &the_criteria,
+      TAO::PG_Property_Set_var const &type_properties,
       TAO::Storable_Factory & storable_factory);
 
     /**
@@ -118,11 +118,11 @@ namespace TAO
 
     void distribute (int value) override;
 
-    void set_name (char const* group_name) override;
+    void set_name (char const * group_name) override;
 
-    char const* get_name () override;
+    char const * get_name () override;
 
-    PortableGroup::ObjectGroupId  get_object_group_id () const override;
+    PortableGroup::ObjectGroupId get_object_group_id () const override;
 
   private:
     /////////////////////////
@@ -134,7 +134,7 @@ namespace TAO
     bool group_previously_stored_;
     PortableGroup::ObjectGroupId group_id_previously_stored_;
 
-    TAO::Storable_Base * create_stream (char const * mode);
+    TAO::Storable_Base * create_stream (char const *mode);
 
     void read (TAO::Storable_Base & stream);
 

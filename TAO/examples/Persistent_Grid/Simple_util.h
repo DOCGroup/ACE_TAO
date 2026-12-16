@@ -96,7 +96,7 @@ public:
   Client& operator= (Client&&) = delete;
 
   /// Initialize the client communication endpoint with server.
-  int init (char const *name,int argc, ACE_TCHAR *argv[]);
+  int init (char const *name, int argc, ACE_TCHAR *argv[]);
 
   /// Return the interface object pointer.
   InterfaceObj *operator-> () { return server_.in ();};

@@ -24,9 +24,9 @@
      (defined (ACE_HAS_CLOCK_GETTIME) && defined (ACE_HAS_CLOCK_GETTIME_MONOTONIC)))
 
 #if defined(TAO_USE_HR_TIME_POLICY_STRATEGY)
-bool uses_hr_time = true;
+  bool uses_hr_time = true;
 #else
-bool uses_hr_time = false;
+  bool uses_hr_time = false;
 #endif
 
 class TestHandler
@@ -63,7 +63,7 @@ int TestHandler::handle_timeout (ACE_Time_Value const &,
   return 0;
 }
 
-bool TestHandler::trigger_in(ACE_Time_Value const &delay)
+bool TestHandler::trigger_in (ACE_Time_Value const &delay)
 {
   return -1 != this->orb_->orb_core ()->reactor ()->schedule_timer (this, nullptr, delay, ACE_Time_Value (0));
 }

@@ -17,7 +17,7 @@ class TestShutdown : public ACE_Event_Handler
 {
 public:
   TestShutdown (CORBA::ORB_ptr orb)
-    : orb_(CORBA::ORB::_duplicate (orb))
+    : orb_ (CORBA::ORB::_duplicate (orb))
   {
 #if !defined(ACE_LACKS_UNIX_SIGNALS)
     this->shutdown_.register_handler (SIGTERM, this);
@@ -40,7 +40,7 @@ public:
   TestShutdown &operator= (TestShutdown const &) = delete;
   TestShutdown &operator= (TestShutdown &&) = delete;
 
-  int handle_signal (int, siginfo_t*, ucontext_t*) override
+  int handle_signal (int, siginfo_t *, ucontext_t *) override
   {
     this->orb_->shutdown ();
     return 0;
@@ -79,7 +79,7 @@ private:
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -137,7 +137,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->run ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_DEBUG ((LM_ERROR, "Corba Exception: %s\n", ex._info ().c_str ()));
       return 1;

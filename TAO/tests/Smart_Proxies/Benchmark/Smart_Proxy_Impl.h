@@ -21,7 +21,7 @@ public:
   Smart_Test_Proxy &operator= (Smart_Test_Proxy const &) = delete;
   Smart_Test_Proxy &operator= (Smart_Test_Proxy &&) = delete;
 
-  CORBA::Short box_prices() override;
+  CORBA::Short box_prices () override;
   // "Smartify" the method call!
 
  private:

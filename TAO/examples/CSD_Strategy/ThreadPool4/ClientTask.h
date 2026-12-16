@@ -22,8 +22,8 @@ public:
   ClientTask & operator= (ClientTask &&) = delete;
 
   virtual int open(void* x = 0);
-  int svc() override;
-  int close(u_long) override;
+  int svc () override;
+  int close (u_long) override;
 
 private:
   Foo_var foo_;

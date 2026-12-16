@@ -26,8 +26,7 @@ Server_i::~Server_i ()
 }
 
 int
-Server_i::init (int& argc,
-                ACE_TCHAR** argv)
+Server_i::init (int &argc, ACE_TCHAR **argv)
 {
   this->argc_ = argc;
   this->argv_ = argv;
@@ -97,7 +96,7 @@ Server_i::init (int& argc,
       poa->destroy (true, true);
       this->orb_->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("client");
       return 1;
@@ -107,7 +106,7 @@ Server_i::init (int& argc,
 }
 
 int
-Server_i::enable_multicast (char const* ior)
+Server_i::enable_multicast (char const *ior)
 {
   if (this->parse_args (this->argc_, this->argv_) != 0)
     return -1;
@@ -141,7 +140,7 @@ Server_i::enable_multicast (char const* ior)
 }
 
 int
-Server_i::parse_args (int argc, ACE_TCHAR* argv[])
+Server_i::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("a:"));
   int c;

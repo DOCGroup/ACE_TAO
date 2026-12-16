@@ -34,7 +34,7 @@
 #pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-class  ATC_Test_i : public virtual POA_Demo::ATC_Test
+class ATC_Test_i : public virtual POA_Demo::ATC_Test
 {
 public:
   ATC_Test_i ();
@@ -44,9 +44,9 @@ public:
   ATC_Test_i &operator= (ATC_Test_i const &) = delete;
   ATC_Test_i &operator= (ATC_Test_i &&) = delete;
 
-  char * do_union (::CORBA::Any const & a) override;
-  char * do_struct (::CORBA::Any const & a) override;
-  char * do_value (::CORBA::Any const & a) override;
+  char *do_union (::CORBA::Any const &a) override;
+  char *do_struct (::CORBA::Any const &a) override;
+  char *do_value (::CORBA::Any const &a) override;
 
   void shutdown () override;
 };

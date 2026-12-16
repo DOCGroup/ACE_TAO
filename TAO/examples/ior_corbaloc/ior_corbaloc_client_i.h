@@ -26,7 +26,7 @@ class IOR_corbaloc_Client_i
   int run ();
 
   /// Initialize the client communication endpoint with the server.
-  int init (int& argc, ACE_TCHAR *argv[]);
+  int init (int &argc, ACE_TCHAR *argv[]);
 
  private:
   /// corbaloc url to test

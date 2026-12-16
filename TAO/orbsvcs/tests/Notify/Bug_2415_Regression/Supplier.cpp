@@ -27,7 +27,7 @@ class sig_i : public POA_sig
 {
 public:
   sig_i(CORBA::ORB_ptr orb)
-    : orb_(orb)
+    : orb_ (orb)
     , started_(false)
   {
   }
@@ -46,18 +46,18 @@ public:
     started_ = false;
   }
 
-  void wait_for_startup()
+  void wait_for_startup ()
   {
     while (! started_) {
-      ACE_Time_Value tv(0, 100 * 1000); // 100ms
+      ACE_Time_Value tv (0, 100 * 1000); // 100ms
       orb_->run(tv);
     }
   }
 
-  void wait_for_completion()
+  void wait_for_completion ()
   {
     while (started_) {
-      ACE_Time_Value tv(0, 100 * 1000); // 100ms
+      ACE_Time_Value tv (0, 100 * 1000); // 100ms
       orb_->run(tv);
     }
   }
@@ -109,9 +109,7 @@ create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 {
   CosNotifyChannelAdmin::AdminID adminid = 0;
   CosNotifyChannelAdmin::SupplierAdmin_var admin =
-    ec->new_for_suppliers (CosNotifyChannelAdmin::AND_OP,
-    adminid);
-
+    ec->new_for_suppliers (CosNotifyChannelAdmin::AND_OP, adminid);
 
   return CosNotifyChannelAdmin::SupplierAdmin::_duplicate (admin.in ());
 }
@@ -124,7 +122,7 @@ SendEvent ()
   CosNotification::StructuredEvent event;
 
   event.header.fixed_header.event_type.domain_name =
-    CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(domain));
+    CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (domain));
   event.header.fixed_header.event_type.type_name =
     CORBA::string_dup ("Sequence Notification Push Demo Event");
 
@@ -214,21 +212,21 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         create_suppliers (admin.in (), client.root_poa ());
 
-        sig_impl->wait_for_startup();
+          sig_impl->wait_for_startup ();
 
-        ACE_DEBUG((LM_DEBUG, " supplier sending event...\n"));
+        ACE_DEBUG ((LM_DEBUG, " supplier sending event...\n"));
         SendEvent ();
 
-        ACE_DEBUG((LM_DEBUG, "\nSupplier waiting for consumer...\n"));
+          ACE_DEBUG ((LM_DEBUG, "\nSupplier waiting for consumer...\n"));
 
-        sig_impl->wait_for_completion();
+          sig_impl->wait_for_completion ();
 
-        ACE_DEBUG((LM_DEBUG, "\nSupplier done.\n"));
+          ACE_DEBUG ((LM_DEBUG, "\nSupplier done.\n"));
 
         ACE_OS::unlink (ior_output_file);
 
-        ec->destroy();
-      }
+          ec->destroy ();
+        }
     }
   }
   catch (CORBA::Exception const& e)

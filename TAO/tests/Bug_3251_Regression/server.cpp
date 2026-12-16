@@ -43,10 +43,10 @@ ACE_TMAIN (int, ACE_TCHAR **argv)
     ACE_TCHAR signum[64];
     ACE_OS::sprintf (signum, ACE_TEXT ("%d"), SIGUSR1);
 
-    ACE_ARGV args;
-    args.add (argv[0]);
-    args.add (ACE_TEXT ("-s"));
-    args.add (signum);
+      ACE_ARGV args;
+      args.add (argv [0]);
+      args.add (ACE_TEXT ("-s"));
+      args.add (signum);
 
     result = serviceConfig.open (
       args.argc (),
@@ -63,7 +63,7 @@ ACE_TMAIN (int, ACE_TCHAR **argv)
       }
     ACE_DEBUG ((LM_INFO, ACE_TEXT ("(%P|%t) serviceConfig.open done\n")));
 
-    ACE_DEBUG ((LM_INFO, ACE_TEXT ("(%P|%t) serviceConfig.process_file ...\n")));
+      ACE_DEBUG ((LM_INFO, ACE_TEXT ("(%P|%t) serviceConfig.process_file ...\n")));
 #if (ACE_USES_CLASSIC_SVC_CONF == 1)
     result = serviceConfig.process_file (ACE_TEXT ("Bug_3251.conf"));
 #else
@@ -122,8 +122,8 @@ ACE_TMAIN (int, ACE_TCHAR **argv)
     }
   else
     {
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) Error: fork failed\n")));
-    return 1;
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) Error: fork failed\n")));
+      return 1;
     }
 #else
   ACE_UNUSED_ARG (argv);

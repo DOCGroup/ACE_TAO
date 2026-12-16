@@ -14,7 +14,7 @@ namespace Test
   bool
   parse_args (int argc, ACE_TCHAR *argv[])
   {
-    ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("b:k:"));
+    ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("b:k:"));
     int c;
 
     while ((c = get_opts ()) != -1)
@@ -74,7 +74,7 @@ namespace Test
           this->h_->send_stuff ("Testing",
                                 true);
         }
-      catch (CORBA::COMM_FAILURE const& f)
+      catch (CORBA::COMM_FAILURE const &f)
         {
           ACE_UNUSED_ARG (f);
           ACE_DEBUG ((LM_DEBUG,
@@ -85,7 +85,7 @@ namespace Test
 
           return 0;
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("Caught CORBA Exception\n");
 
@@ -218,7 +218,7 @@ namespace Test
 
         orb->destroy ();
       }
-    catch (CORBA::Exception const& ex)
+    catch (CORBA::Exception const &ex)
       {
         ex._tao_print_exception ("CORBA Exception caught\n");
         ACE_ERROR ((LM_ERROR,

@@ -137,7 +137,7 @@ public:
                        int src_offset = 0, int dst_offset = 0);
   ~CDR_Test ();
 
-  static void ttoh (T const& t, char* s);
+  static void ttoh (T const & t, char* s);
   static T checkval(int i);
 };
 
@@ -272,7 +272,7 @@ CDR_Test<T, H>::checkval (int i)
 //       s = "ddccbbaa" for little endian machines.
 //
 template<class T, class H> void
-CDR_Test<T, H>::ttoh (T const& t, char* s)
+CDR_Test<T, H>::ttoh (T const & t, char* s)
 {
   const unsigned char *const p =
     reinterpret_cast<const unsigned char*> (&t);
@@ -319,7 +319,7 @@ check_seal (char* pos)
 // returns the alignment of ptr, wrt ACE_CDR::MAX_ALIGNMENT.
 //
 int
-tellalign (char const* const ptr)
+tellalign (char const * const ptr)
 {
   int align = ACE_CDR::MAX_ALIGNMENT;
   while (ptr != ACE_ptr_align_binary(ptr, align))
@@ -589,7 +589,7 @@ CDR_Test<T, H>::do_test (int total, int niter, int use_array,
       {
         T rv;
 
-        char const* src = reinterpret_cast<char const*> ((idata + i));
+        char const * src = reinterpret_cast<char const *> ((idata + i));
         char* dst = reinterpret_cast<char*> ((&rv));
 
         H::swap(src, dst);
@@ -647,7 +647,7 @@ CDR_Test<T, N>::~CDR_Test () = default;
 
 struct DoubleHelper
 {
-  static ACE_TCHAR const* name ()
+  static ACE_TCHAR const * name ()
     {
       return ACE_TEXT ("CDR::Double");
     }
@@ -679,7 +679,7 @@ struct DoubleHelper
 
 struct FloatHelper
 {
-  static ACE_TCHAR const* name ()
+  static ACE_TCHAR const * name ()
     {
       return ACE_TEXT ("CDR::Float");
     }
@@ -711,7 +711,7 @@ struct FloatHelper
 
 struct ShortHelper
 {
-  static ACE_TCHAR const* name ()
+  static ACE_TCHAR const * name ()
     {
       return ACE_TEXT ("CDR::Short");
     }
@@ -743,7 +743,7 @@ struct ShortHelper
 
 struct LongHelper
 {
-  static ACE_TCHAR const* name ()
+  static ACE_TCHAR const * name ()
     {
       return ACE_TEXT ("CDR::Long");
     }
@@ -775,7 +775,7 @@ struct LongHelper
 
 struct LongLongHelper
 {
-  static ACE_TCHAR const* name ()
+  static ACE_TCHAR const * name ()
     {
       return ACE_TEXT ("CDR::LongLong");
     }
@@ -808,7 +808,7 @@ struct LongLongHelper
 
 struct CharHelper
 {
-  static ACE_TCHAR const* name ()
+  static ACE_TCHAR const * name ()
     {
       return ACE_TEXT ("CDR::Char");
     }
@@ -838,7 +838,7 @@ struct CharHelper
     }
 };
 
-void usage (ACE_TCHAR const* cmd)
+void usage (ACE_TCHAR const * cmd)
 {
   ACE_ERROR((LM_ERROR,
              ACE_TEXT ("Usage: %s ")

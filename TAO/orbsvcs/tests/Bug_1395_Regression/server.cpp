@@ -10,7 +10,7 @@ class Service_Shutdown_Functor : public Shutdown_Functor
 {
 public:
   Service_Shutdown_Functor (CORBA::ORB_ptr orb)
-    : orb_(CORBA::ORB::_duplicate (orb))
+    : orb_ (CORBA::ORB::_duplicate (orb))
   {
   }
   Service_Shutdown_Functor (Service_Shutdown_Functor const &) = delete;
@@ -55,7 +55,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -117,13 +117,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       ior.in ()));
         }
 
-      poa_manager->activate();
+      poa_manager->activate ();
 
       orb->run ();
 
       root_poa->destroy (true, true);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("SERVER (%P): Caught exception:");
       return 1;

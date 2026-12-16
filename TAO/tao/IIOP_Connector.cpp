@@ -464,7 +464,7 @@ TAO_IIOP_Connector::complete_connection (int result,
       // We received a completed connection and 0 or more pending.
       // the winner is the last member of the list, because the
       // iterator stopped on a successful connect.
-      transport = tlist[count-1];
+      transport = tlist[count - 1];
 
       this->cleanup_pending (transport, tlist, count);
 
@@ -588,7 +588,7 @@ TAO_IIOP_Connector::complete_connection (int result,
   if (transport->connection_handler()->error_detected(leader_follower))
     {
       if (TAO_debug_level > 0)
-        TAOLIB_DEBUG((LM_DEBUG,
+        TAOLIB_DEBUG ((LM_DEBUG,
                    ACE_TEXT("TAO (%P|%t) - IIOP_Connector::make_connection, ")
                    ACE_TEXT("transport in error before cache!\n")));
       transport->connection_handler()->cancel_pending_connection();
@@ -649,7 +649,7 @@ TAO_IIOP_Connector::complete_connection (int result,
   if (svc_handler->error_detected(leader_follower))
     {
       if (TAO_debug_level > 0)
-        TAOLIB_DEBUG((LM_DEBUG,
+        TAOLIB_DEBUG ((LM_DEBUG,
                    ACE_TEXT("TAO (%P|%t) - IIOP_Connector::make_connection, ")
                    ACE_TEXT("transport in error after cache!\n")));
       svc_handler->cancel_pending_connection();

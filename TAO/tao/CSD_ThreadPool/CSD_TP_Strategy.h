@@ -101,9 +101,9 @@ namespace TAO
       /// servicing the queue, and performing the actual dispatch logic.
       Strategy_Base::DispatchResult dispatch_remote_request_i
                              (TAO_ServerRequest&              server_request,
-                              PortableServer::ObjectId const& object_id,
+                              PortableServer::ObjectId const &object_id,
                               PortableServer::POA_ptr         poa,
-                              char const*                     operation,
+                              char const *                    operation,
                               PortableServer::Servant         servant) override;
 
       /// Handle the dispatching of a collocated request.
@@ -113,9 +113,9 @@ namespace TAO
       /// servicing the queue, and performing the actual dispatch logic.
       Strategy_Base::DispatchResult dispatch_collocated_request_i
                              (TAO_ServerRequest&              server_request,
-                              PortableServer::ObjectId const& object_id,
+                              PortableServer::ObjectId const &object_id,
                               PortableServer::POA_ptr         poa,
-                              char const*                     operation,
+                              char const *                    operation,
                               PortableServer::Servant         servant) override;
 
       /// Event - The POA has been activated.
@@ -129,14 +129,10 @@ namespace TAO
       void poa_deactivated_event_i() override;
 
       /// Event - A servant has been activated
-      void servant_activated_event_i
-                                     (PortableServer::Servant servant,
-                                      PortableServer::ObjectId const& oid) override;
+      void servant_activated_event_i (PortableServer::Servant servant, PortableServer::ObjectId const &oid) override;
 
       /// Event - A servant has been deactivated
-      void servant_deactivated_event_i
-                                    (PortableServer::Servant servant,
-                                     PortableServer::ObjectId const& oid) override;
+      void servant_deactivated_event_i (PortableServer::Servant servant, PortableServer::ObjectId const &oid) override;
 
     private:
       /**

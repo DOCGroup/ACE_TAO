@@ -32,8 +32,7 @@ class TAO_EndpointPolicy_Export TAO_Endpoint_Acceptor_Filter_Factory
 {
 public:
   TAO_Endpoint_Acceptor_Filter_Factory (TAO_Endpoint_Acceptor_Filter_Factory const &) = delete;
-  TAO_Endpoint_Acceptor_Filter_Factory &operator= (
-    TAO_Endpoint_Acceptor_Filter_Factory const &) = delete;
+  TAO_Endpoint_Acceptor_Filter_Factory &operator= (TAO_Endpoint_Acceptor_Filter_Factory const &) = delete;
   TAO_Endpoint_Acceptor_Filter_Factory (TAO_Endpoint_Acceptor_Filter_Factory &&) = delete;
   TAO_Endpoint_Acceptor_Filter_Factory &operator= (TAO_Endpoint_Acceptor_Filter_Factory &&) = delete;
   TAO_Endpoint_Acceptor_Filter_Factory () = default;

@@ -2,7 +2,7 @@
 #include <orbsvcs/Event_Utilities.h>
 
 ///derive a class from the tie template class to release itself by ref_count
-class MyTieStock:public POA_RtecEventComm::PushSupplier_tie<Quoter_Stock_i>
+class MyTieStock : public POA_RtecEventComm::PushSupplier_tie<Quoter_Stock_i>
 {
   friend class Quoter_Stock_i;
   ACE_Atomic_Op<TAO_SYNCH_MUTEX, long> ref_count_;
@@ -97,8 +97,7 @@ void
 Quoter_Stock_i::disconnect_push_supplier ()
 {
   // Forget about the consumer it is not there anymore
-  this->consumer_proxy_ =
-    RtecEventChannelAdmin::ProxyPushConsumer::_nil ();
+  this->consumer_proxy_ = RtecEventChannelAdmin::ProxyPushConsumer::_nil ();
 }
 
 void

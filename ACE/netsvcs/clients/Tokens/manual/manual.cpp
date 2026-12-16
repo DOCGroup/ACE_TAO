@@ -117,15 +117,15 @@ STDIN_Token::parse_args (int argc, ACE_TCHAR *argv[])
         break;
       case 'u':
           // usage same as unknown
-        ACE_FALLTHROUGH;
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-        "%n:\n"
-        "[-h <remote host>]\n"
-        "[-p <remote port>]\n"
-        "[-i ignore deadlock]\n"
-        "[-d debug]\n", 1), -1);
-      }
+          ACE_FALLTHROUGH;
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%n:\n"
+                             "[-h <remote host>]\n"
+                             "[-p <remote port>]\n"
+                             "[-i ignore deadlock]\n"
+                             "[-d debug]\n", 1), -1);
+        }
     }
 
   if (remote_)
@@ -340,7 +340,7 @@ STDIN_Token::create_proxy (const char *token, char type)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   STDIN_Token st;
   return st.open (argc, argv);
@@ -348,7 +348,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
 #else
 int
-ACE_TMAIN(int, ACE_TCHAR *[])
+ACE_TMAIN (int, ACE_TCHAR *[])
 {
   ACE_ERROR_RETURN ((LM_ERROR,
                      "threads or ACE_HAS_TOKENS_LIBRARY not supported on this platform\n"), -1);

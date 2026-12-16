@@ -180,7 +180,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       root_poa->deactivate_object (id.in ());
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (argv[0]);
     }
@@ -240,7 +240,8 @@ Task::done ()
 int
 Task::svc ()
 {
-  Test::Payload payload(1024); payload.length(1024);
+  Test::Payload payload (1024);
+  payload.length (1024);
   try
     {
       for (;;)
@@ -258,7 +259,7 @@ Task::svc ()
             return 0;
         }
     }
-  catch (CORBA::SystemException const& ex)
+  catch (CORBA::SystemException const &ex)
     {
       ex._tao_print_exception ("Task::svc");
       this->remaining_messages_ = 0;

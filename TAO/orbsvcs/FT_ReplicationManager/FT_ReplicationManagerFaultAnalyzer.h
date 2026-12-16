@@ -85,13 +85,13 @@ namespace TAO
     /// Helper functions for fault analysis.
 
     /// Extract the type id from a CORBA any.
-    int get_type_id (CORBA::Any const& val, PortableGroup::TypeId_out type_id);
+    int get_type_id (CORBA::Any const &val, PortableGroup::TypeId_out type_id);
 
     /// Extract the ObjectGroupId from a CORBA any.
-    int get_object_group_id (CORBA::Any const& val, PortableGroup::ObjectGroupId& id);
+    int get_object_group_id (CORBA::Any const &val, PortableGroup::ObjectGroupId &id);
 
     /// Extract the PortableGroup::Location from a CORBA any.
-    int get_location (CORBA::Any const& val, PortableGroup::Location_out location);
+    int get_location (CORBA::Any const &val, PortableGroup::Location_out location);
 
     /// Get the MembershipStyle property.
     int get_membership_style (

@@ -49,7 +49,7 @@ public:
   };
 
 public:
-using Ptr = TAO_Notify_Refcountable_Guard_T< TAO_Notify_Consumer >;
+using Ptr = TAO_Notify_Refcountable_Guard_T<TAO_Notify_Consumer>;
 
   TAO_Notify_Consumer (TAO_Notify_ProxySupplier* proxy);
   ~TAO_Notify_Consumer () override;
@@ -103,7 +103,7 @@ using Ptr = TAO_Notify_Refcountable_Guard_T< TAO_Notify_Consumer >;
   virtual void reconnect_from_consumer (TAO_Notify_Consumer* old_consumer) = 0;
 
   /// Override, Peer::qos_changed
-  void qos_changed (TAO_Notify_QoSProperties const& qos_properties) override;
+  void qos_changed (TAO_Notify_QoSProperties const &qos_properties) override;
 
   /// Take the pending queue from the rhs, cancel it's timer and
   /// schedule our timer.  The caller should have locked the proxy lock
@@ -160,9 +160,7 @@ protected:
   TAO_SYNCH_MUTEX* proxy_lock ();
 
 protected:
-  int handle_timeout (ACE_Time_Value const& current_time,
-                      void const* act = nullptr) override;
-
+  int handle_timeout (ACE_Time_Value const &current_time, void const *act = nullptr) override;
 
   /// Schedule timer
   void schedule_timer (bool is_error = false);

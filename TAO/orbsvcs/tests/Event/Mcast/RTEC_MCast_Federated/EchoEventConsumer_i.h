@@ -19,7 +19,7 @@ public:
   // Override operations from PushConsumer interface.
   void push(const RtecEventComm::EventSet& events) override;
 
-  void disconnect_push_consumer() override;
+  void disconnect_push_consumer () override;
 
 private:
   CORBA::ORB_var orb_;

@@ -54,7 +54,7 @@ public:
 
   void insert_double (CORBA::Double value) override;
 
-  void insert_string (char const * value) override;
+  void insert_string (char const *value) override;
 
   void insert_reference (CORBA::Object_ptr value) override;
 
@@ -68,9 +68,9 @@ public:
 
   void insert_wchar (CORBA::WChar value) override;
 
-  void insert_wstring (CORBA::WChar const * value) override;
+  void insert_wstring (CORBA::WChar const *value) override;
 
-  void insert_any (CORBA::Any const & value) override;
+  void insert_any (CORBA::Any const &value) override;
 
   void insert_dyn_any (DynamicAny::DynAny_ptr value) override;
 
@@ -130,31 +130,31 @@ public:
 
   CORBA::AbstractBase_ptr get_abstract () override;
 
-  void insert_boolean_seq (CORBA::BooleanSeq const & value) override;
+  void insert_boolean_seq (CORBA::BooleanSeq const &value) override;
 
-  void insert_octet_seq (CORBA::OctetSeq const & value) override;
+  void insert_octet_seq (CORBA::OctetSeq const &value) override;
 
-  void insert_char_seq (CORBA::CharSeq const & value) override;
+  void insert_char_seq (CORBA::CharSeq const &value) override;
 
-  void insert_short_seq (CORBA::ShortSeq const & value) override;
+  void insert_short_seq (CORBA::ShortSeq const &value) override;
 
-  void insert_ushort_seq (CORBA::UShortSeq const & value) override;
+  void insert_ushort_seq (CORBA::UShortSeq const &value) override;
 
-  void insert_long_seq (CORBA::LongSeq const & value) override;
+  void insert_long_seq (CORBA::LongSeq const &value) override;
 
-  void insert_ulong_seq (CORBA::ULongSeq const & value) override;
+  void insert_ulong_seq (CORBA::ULongSeq const &value) override;
 
-  void insert_float_seq (CORBA::FloatSeq const & value) override;
+  void insert_float_seq (CORBA::FloatSeq const &value) override;
 
-  void insert_double_seq (CORBA::DoubleSeq const & value) override;
+  void insert_double_seq (CORBA::DoubleSeq const &value) override;
 
-  void insert_longlong_seq (CORBA::LongLongSeq const & value) override;
+  void insert_longlong_seq (CORBA::LongLongSeq const &value) override;
 
-  void insert_ulonglong_seq (CORBA::ULongLongSeq const & value) override;
+  void insert_ulonglong_seq (CORBA::ULongLongSeq const &value) override;
 
-  void insert_longdouble_seq (CORBA::LongDoubleSeq const & value) override;
+  void insert_longdouble_seq (CORBA::LongDoubleSeq const &value) override;
 
-  void insert_wchar_seq (CORBA::WCharSeq const & value) override;
+  void insert_wchar_seq (CORBA::WCharSeq const &value) override;
 
   CORBA::BooleanSeq * get_boolean_seq () override;
 

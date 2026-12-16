@@ -25,7 +25,7 @@ public:
   void redirectToOStream (ACE_OSTREAM_TYPE *output);
   void redirectToFile (char const *filename);
   void redirectToStderr ();
-  ACE_Log_Msg_Callback * redirectToCallback
+  ACE_Log_Msg_Callback *redirectToCallback
     (ACE_Log_Msg_Callback *callback);
 
   // Exclude 1
@@ -83,7 +83,7 @@ void LogManager::redirectToStderr ()
 }
 
 ACE_Log_Msg_Callback *
-LogManager::redirectToCallback (ACE_Log_Msg_Callback * callback)
+LogManager::redirectToCallback (ACE_Log_Msg_Callback *callback)
 {
   ACE_Log_Msg_Callback *previous =
     ACE_LOG_MSG->msg_callback (callback);

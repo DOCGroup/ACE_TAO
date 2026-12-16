@@ -195,7 +195,7 @@ IPC_Server::svc ()
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) main thread exiting.\n")));
 
           // Reset the Proactor so another accept will work.
-          ACE_Proactor::reset_event_loop();
+          ACE_Proactor::reset_event_loop ();
 
           // Must use some other method now to terminate this thing
           // instead of the ACE_Signal_Adapter just running

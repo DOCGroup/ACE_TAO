@@ -56,7 +56,7 @@ public:
   /// @}
 
 private:
-  Adaptee* adaptee_;
+  Adaptee *adaptee_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

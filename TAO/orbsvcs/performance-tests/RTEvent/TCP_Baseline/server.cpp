@@ -26,7 +26,7 @@ public:
   Task &operator= (Task const &) = delete;
   Task &operator= (Task &&) = delete;
 
-  int svc() override;
+  int svc () override;
 
 private:
   ACE_TCHAR const *endpoint_;
@@ -66,7 +66,7 @@ public:
   Svc_Handler &operator= (Svc_Handler const &) = delete;
   Svc_Handler &operator= (Svc_Handler &&) = delete;
 
-  int handle_input(ACE_HANDLE) override;
+  int handle_input (ACE_HANDLE) override;
   int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
 };
 

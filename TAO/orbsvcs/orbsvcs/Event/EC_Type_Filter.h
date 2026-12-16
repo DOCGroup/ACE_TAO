@@ -56,8 +56,7 @@ public:
 
 private:
   /// Filter an EventSet that contains more than one event.
-  int filter_set (RtecEventComm::EventSet const& event,
-                  TAO_EC_QOS_Info& qos_info);
+  int filter_set (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info);
 
 private:
   /// Encapsulate the type/source that we must match.

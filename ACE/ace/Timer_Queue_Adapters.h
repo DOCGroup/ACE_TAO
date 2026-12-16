@@ -186,7 +186,7 @@ public:
                         void *stack[] = nullptr,
                         size_t stack_size[] = nullptr,
                         ACE_thread_t thread_ids[] = nullptr,
-                        char const* thr_name[] = nullptr) override;
+                        char const *thr_name[] = nullptr) override;
 
 # if defined (ACE_HAS_DEFERRED_TIMER_COMMANDS)
 

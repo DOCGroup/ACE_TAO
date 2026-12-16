@@ -35,7 +35,7 @@ public:
 
 private:
   /// The callback method
-  static void start_callback (Fl_Widget* widget, void *data);
+  static void start_callback (Fl_Widget *widget, void *data);
 
 private:
   /// The total number of peers

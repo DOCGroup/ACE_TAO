@@ -52,7 +52,8 @@ using TAO_Notify_Tests_StructuredPushConsumer_Base =
  *
  * @brief StructuredPushConsumer Implementation.
  */
-class TAO_NOTIFY_TEST_Export TAO_Notify_Tests_StructuredPushConsumer : public TAO_Notify_Tests_StructuredPushConsumer_Base
+class TAO_NOTIFY_TEST_Export TAO_Notify_Tests_StructuredPushConsumer
+  : public TAO_Notify_Tests_StructuredPushConsumer_Base
 {
   using Peer_Traits = TAO_Notify_Tests_StructuredPushConsumer_Traits;
   using Admin_Traits = Peer_Traits::Admin_Traits;
@@ -75,8 +76,7 @@ protected:
   void disconnect_structured_push_consumer () override;
 
  /// Default does nothing.
-  void push_structured_event (
-        CosNotification::StructuredEvent const & notification) override;
+  void push_structured_event (CosNotification::StructuredEvent const &notification) override;
 };
 
 #if defined (__ACE_INLINE__)

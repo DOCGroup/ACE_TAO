@@ -58,7 +58,7 @@ createPersistentPOA (PortableServer::POA_ptr root_poa, char const *poa_name)
 }
 
 void
-writeIORFile (char const* ior)
+writeIORFile (char const *ior)
 {
   FILE *out = ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_output_file), "w");
   if (out)
@@ -86,7 +86,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var mgr = root_poa->the_POAManager ();
 
-      char const* poa_name = "MessengerService";
+      char const *poa_name = "MessengerService";
 
       PortableServer::POA_var poa = createPersistentPOA (root_poa.in (),
                                                          poa_name);

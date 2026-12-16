@@ -20,9 +20,9 @@ class CSD_PT_TestInf_Export ClientEngine : public TAO_Intrusive_Ref_Count_Base<T
 {
 public:
   ClientEngine();
-  virtual ~ClientEngine();
+  virtual ~ClientEngine ();
 
-  virtual bool execute(unsigned num_loops) = 0;
+  virtual bool execute (unsigned num_loops) = 0;
 };
 
 #endif

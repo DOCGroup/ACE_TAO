@@ -33,7 +33,7 @@ namespace Test
 
     void pre_init(PortableInterceptor::ORBInitInfo*) override;
 
-    void post_init(PortableInterceptor::ORBInitInfo*) override;
+    void post_init (PortableInterceptor::ORBInitInfo *) override;
 
   private:
     PortableInterceptor::ServerRequestInterceptor_var interceptor_;

@@ -12,7 +12,7 @@
 #include "orbsvcs/AV/MCast.h"
 
 class FTP_Client_Callback
-  :public TAO_AV_Callback
+  : public TAO_AV_Callback
 {
 public:
   FTP_Client_Callback ();
@@ -21,7 +21,10 @@ public:
   FTP_Client_Callback (FTP_Client_Callback &&) = delete;
   FTP_Client_Callback &operator= (FTP_Client_Callback &&) = delete;
   int handle_end_stream ();
-  void set_protocol_object (TAO_AV_Protocol_Object *protocol_object) {this->protocol_object_ = protocol_object;}
+  void set_protocol_object (TAO_AV_Protocol_Object *protocol_object)
+  {
+    this->protocol_object_ = protocol_object;
+  }
   int handle_timeout (void *arg) override;
   void get_timeout (ACE_Time_Value *&tv,
                     void *&arg) override;
@@ -32,7 +35,7 @@ protected:
 };
 
 class FTP_Client_StreamEndPoint
-  :public TAO_Client_StreamEndPoint
+  : public TAO_Client_StreamEndPoint
 {
 public:
   FTP_Client_StreamEndPoint ();
@@ -62,7 +65,7 @@ public:
                               Client *client_ptr);
   // constructor . The orb manager is needed for the TAO_AV_Endpoint_Reactive_Strategy_A.
 
-  int make_stream_endpoint (FTP_Client_StreamEndPoint *& endpoint) override;
+  int make_stream_endpoint (FTP_Client_StreamEndPoint *&endpoint) override;
   // hook to make our streamendpoint taking a Client pointer
 private:
   Client *client_;

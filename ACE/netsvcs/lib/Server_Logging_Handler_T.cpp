@@ -313,7 +313,7 @@ ACE_Server_Logging_Acceptor_T<SLH, LMR, SST>::init (int argc, ACE_TCHAR *argv[])
   if (this->open (this->service_addr_,
                   ACE_Reactor::instance (),
                   0, 0, 0,
-                  std::addressof (this->scheduling_strategy()),
+                  std::addressof (this->scheduling_strategy ()),
                   ACE_TEXT ("Logging Server"),
                   ACE_TEXT ("ACE logging service")) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,

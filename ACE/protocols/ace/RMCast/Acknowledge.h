@@ -26,21 +26,16 @@ namespace ACE_RMCast
   public:
     Acknowledge (Parameters const& params);
 
-    void
-    in_start (In_Element* in) override;
+    void in_start (In_Element* in) override;
 
-    void
-    out_start (Out_Element* out) override;
+    void out_start (Out_Element* out) override;
 
-    void
-    out_stop () override;
+    void out_stop () override;
 
   public:
-    void
-    recv (Message_ptr m) override;
+    void recv (Message_ptr m) override;
 
-    void
-    send (Message_ptr m) override;
+    void send (Message_ptr m) override;
 
   private:
     struct Descr

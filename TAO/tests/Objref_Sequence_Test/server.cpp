@@ -30,8 +30,8 @@ private:
 
 ServerServant::ServerServant (PortableServer::POA_ptr poa,
                               CORBA::ORB_ptr orb)
-  :root_poa_ (PortableServer::POA::_duplicate (poa)),
-   orb_ (CORBA::ORB::_duplicate (orb))
+  : root_poa_ (PortableServer::POA::_duplicate (poa))
+  , orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
@@ -132,7 +132,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
 {
   try
@@ -199,7 +199,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

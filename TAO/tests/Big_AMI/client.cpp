@@ -85,7 +85,7 @@ public:
         }
     };
 
-  void foo_excep (::Messaging::ExceptionHolder * excep_holder) override
+  void foo_excep (::Messaging::ExceptionHolder *excep_holder) override
     {
       ++reply_count_;
 
@@ -96,7 +96,7 @@ public:
         {
           excep_holder->raise_exception ();
         }
-      catch (CORBA::Exception const&)
+      catch (CORBA::Exception const &)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "... caught the wrong exception -> ERROR\n"));
@@ -212,7 +212,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

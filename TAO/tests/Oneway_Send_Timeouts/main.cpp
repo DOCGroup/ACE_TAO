@@ -11,7 +11,7 @@
 class MyMain
 {
 public:
-  MyMain (int argc, ACE_TCHAR* argv[]);
+  MyMain (int argc, ACE_TCHAR *argv[]);
   ~MyMain ();
   MyMain (MyMain const &) = delete;
   MyMain &operator= (MyMain const &) = delete;
@@ -22,8 +22,8 @@ public:
 
 private:
   void print_usage ();
-  bool init_server (ACE_TCHAR const* args);
-  bool init_client (ACE_TCHAR const* args);
+  bool init_server (ACE_TCHAR const *args);
+  bool init_client (ACE_TCHAR const *args);
 
   std::unique_ptr<Server_Task> server_task_;
   std::unique_ptr<Client_Task> client_task_;
@@ -35,7 +35,7 @@ private:
 void MyMain::print_usage ()
 {}
 
-bool MyMain::init_server (ACE_TCHAR const* args)
+bool MyMain::init_server (ACE_TCHAR const *args)
 {
   std::string my_args (ACE_TEXT_ALWAYS_CHAR (args));
   // main thread and extra thread for backdoor operations
@@ -74,7 +74,7 @@ bool MyMain::init_server (ACE_TCHAR const* args)
   return true;
 }
 
-bool MyMain::init_client (ACE_TCHAR const* args)
+bool MyMain::init_client (ACE_TCHAR const *args)
 {
   std::string my_args (ACE_TEXT_ALWAYS_CHAR (args));
   int thread_pool = 1;
@@ -88,7 +88,7 @@ bool MyMain::init_client (ACE_TCHAR const* args)
   return true;
 }
 
-MyMain::MyMain (int argc, ACE_TCHAR* argv[])
+MyMain::MyMain (int argc, ACE_TCHAR *argv[])
   : s_init_ (false)
   , shutdown_ (false)
 {

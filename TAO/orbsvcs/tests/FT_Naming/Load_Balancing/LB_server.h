@@ -51,7 +51,7 @@ public:
   int register_servant (Basic *servant, char const *loc);
 
   /// obtain the name service facade
-  TAO_Naming_Client& name_svc ();
+  TAO_Naming_Client &name_svc ();
 
   /// Return the ORB used by this server.
   CORBA::ORB_ptr orb ();

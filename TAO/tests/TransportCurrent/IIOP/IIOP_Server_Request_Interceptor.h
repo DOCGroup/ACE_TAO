@@ -79,7 +79,7 @@ namespace Test
     /// clears the outgoing request info
     void pop_request_info (size_t requestID);
 
-    TAO::Transport::IIOP::Current_ptr resolve_iiop_transport_current (char const* orbid);
+    TAO::Transport::IIOP::Current_ptr resolve_iiop_transport_current (char const *orbid);
 
   private:
     /// transport ID dtata structure
@@ -93,7 +93,7 @@ namespace Test
       {};
 
       EP (CORBA::UShort port, char const* host)
-        : port_(port)
+        : port_ (port)
         , host_ (host)
       {};
 

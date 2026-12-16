@@ -31,12 +31,12 @@ class Thermometer_impl : public virtual POA_CCS::Thermometer
 {
 public:
   // CORBA attributes
-  CCS::ModelType  model () override;
-  CCS::AssetType  asset_num () override;
-  CCS::TempType   temperature () override;
-  CCS::LocType    location () override;
-  void            location (char const *loc) override;
-  void            remove () override;
+  CCS::ModelType model () override;
+  CCS::AssetType asset_num () override;
+  CCS::TempType temperature () override;
+  CCS::LocType location () override;
+  void location (char const *loc) override;
+  void remove () override;
 
   Thermometer_impl (CCS::AssetType anum);
   ~Thermometer_impl () override;
@@ -51,7 +51,7 @@ private:
   CCS::ModelType  get_model ();
   CCS::TempType   get_temp ();
   CCS::LocType    get_loc ();
-  void            set_loc (char const * new_loc);
+  void set_loc (char const *new_loc);
 
   // Copy and assignment not supported
   Thermometer_impl (const Thermometer_impl &);
@@ -63,8 +63,8 @@ class Thermostat_impl : public virtual POA_CCS::Thermostat,
 {
 public:
   // CORBA operations
-  CCS::TempType   get_nominal () override;
-  CCS::TempType   set_nominal (CCS::TempType new_temp) override;
+  CCS::TempType get_nominal () override;
+  CCS::TempType set_nominal (CCS::TempType new_temp) override;
 
   Thermostat_impl (CCS::AssetType anum);
   ~Thermostat_impl () override;
@@ -74,7 +74,7 @@ public:
 private:
   // Helper functions
   CCS::TempType   get_nominal_temp ();
-  CCS::TempType   set_nominal_temp (CCS::TempType new_temp);
+  CCS::TempType set_nominal_temp (CCS::TempType new_temp);
 
   // Copy and assignment not supported
   Thermostat_impl (const Thermostat_impl &);
@@ -88,15 +88,11 @@ public:
   CCS::Controller::ThermometerSeq* list () override;
   void
   find (CCS::Controller::SearchSeq & slist) override;
-  void change (CCS::Controller::ThermostatSeq const & tlist,
-               CORBA::Short                           delta) override;
+  void change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta) override;
   CCS::Thermometer_ptr
-  create_thermometer (CCS::AssetType      anum,
-                      char const*     loc) override;
+  create_thermometer (CCS::AssetType      anum, char const *loc) override;
   CCS::Thermostat_ptr
-  create_thermostat (CCS::AssetType      anum,
-                     char const*     loc,
-                     CCS::TempType       temp) override;
+  create_thermostat (CCS::AssetType      anum, char const *loc, CCS::TempType temp) override;
 
   Controller_impl (PortableServer::POA_ptr poa,
                    char const *            asset_file);
@@ -107,7 +103,7 @@ public:
   // Helper functions to allow access to the object map
   void                add_impl (CCS::AssetType      anum,
                                 Thermometer_impl *  tip);
-  void                remove_impl (CCS::AssetType anum);
+  void remove_impl (CCS::AssetType anum);
   bool                exists (CCS::AssetType anum);
 
 private:
@@ -131,8 +127,7 @@ private:
   class StrFinder
   {
   public:
-    StrFinder (CCS::Controller::SearchCriterion    sc,
-               char const *                        str)
+    StrFinder (CCS::Controller::SearchCriterion sc, char const *str)
       : m_sc (sc), m_str (str) {}
     bool operator () (pair<CCS::AssetType const, Thermometer_impl *> & p) const
     {
@@ -152,7 +147,7 @@ private:
     }
   private:
     CCS::Controller::SearchCriterion    m_sc;
-    char const *                        m_str;
+    char const *m_str;
   };
 };
 
@@ -165,18 +160,18 @@ public:
   DeviceLocator_impl& operator= (DeviceLocator_impl&&) = delete;
 
   PortableServer::Servant
-  preinvoke (PortableServer::ObjectId const & oid,
-             PortableServer::POA_ptr          poa,
-             char const *                     operation,
-             void * &                         cookie) override;
+  preinvoke (PortableServer::ObjectId const& oid,
+             PortableServer::POA_ptr poa,
+             char const *operation,
+             void *&cookie) override;
   void
-  postinvoke (PortableServer::ObjectId const & /*oid*/,
-              PortableServer::POA_ptr          /*poa*/,
-              char const *                     /*operation*/,
-              void *                           /*cookie*/,
-              PortableServer::Servant          /*servant*/) override {}
+  postinvoke (PortableServer::ObjectId const& /*oid*/,
+              PortableServer::POA_ptr /*poa*/,
+              char const * /*operation*/,
+              void * /*cookie*/,
+              PortableServer::Servant /*servant*/) override {}
 private:
-  Controller_impl *                   m_ctrl;
+  Controller_impl *m_ctrl;
 
   using EvictorQueue = list<Thermometer_impl *>;
   using ActiveObjectMap = map<CCS::AssetType, EvictorQueue::iterator>;

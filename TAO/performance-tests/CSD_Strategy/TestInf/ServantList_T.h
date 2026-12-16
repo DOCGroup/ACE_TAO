@@ -22,22 +22,19 @@ class ServantList
     ServantList &operator= (ServantList &&) = delete;
 
     /// Activate servant and output ior to a file.
-    void create_and_activate(unsigned                num_servants,
-                             CORBA::ORB_ptr          orb,
-                             PortableServer::POA_ptr poa,
-                             ACE_TCHAR const*        ior_fname_prefix);
+    void create_and_activate (unsigned num_servants,
+                              CORBA::ORB_ptr orb,
+                              PortableServer::POA_ptr poa,
+                              ACE_TCHAR const *ior_fname_prefix);
 
     /// Activate servant and not output ior to a file.
-    void create_and_activate(unsigned                num_servants,
-                             PortableServer::POA_ptr poa);
-
+    void create_and_activate (unsigned num_servants, PortableServer::POA_ptr poa);
 
     /// Get a (copy) of one of the object references (for a specific servant).
-    T_stub_ptr objref(unsigned index);
+    T_stub_ptr objref (unsigned index);
 
     /// This doesn't return a copy.
-    T* servant(unsigned index);
-
+    T *servant (unsigned index);
 
   private:
     struct ServantRecord

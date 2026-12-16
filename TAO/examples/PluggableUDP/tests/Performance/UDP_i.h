@@ -31,7 +31,7 @@ public:
   void invoke (char const *client_name,
                CORBA::Long request_id) override;
 
-  void reset (char const * client_name) override;
+  void reset (char const *client_name) override;
 
   /// Shutdown the server.
   void shutdown () override;
@@ -49,11 +49,11 @@ private:
   /// ORB pointer.
   CORBA::ORB_var orb_;
 
-  ACE_Hash_Map_Manager_Ex < CORBA::String_var,
-                            CORBA::Long,
-                            ACE_Hash < char const * >,
-                            ACE_Equal_To < char const * >,
-                            ACE_Null_Mutex > request_id_table_;
+  ACE_Hash_Map_Manager_Ex<CORBA::String_var,
+                          CORBA::Long,
+                          ACE_Hash<char const *>,
+                          ACE_Equal_To<char const *>,
+                          ACE_Null_Mutex> request_id_table_;
 
   ACE_UINT32 messages_count_;
 

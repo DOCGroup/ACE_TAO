@@ -14,7 +14,7 @@
 Base_Server::Base_Server (int &argc, ACE_TCHAR **argv)
   : argc_ (argc)
   , argv_ (argv)
-  , ior_output_file_ (ACE_TEXT("test.ior"))
+  , ior_output_file_ (ACE_TEXT ("test.ior"))
 {
 }
 
@@ -100,7 +100,7 @@ Base_Server::shutdown_orb_and_poa ()
       this->orb_->destroy ();
       this->orb_ = CORBA::ORB::_nil ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception raised shutting down ORB or POA");
       return -1;
@@ -119,7 +119,7 @@ Base_Server::start_orb_and_poa ()
       this->orb_ = CORBA::ORB_init (this->argc_, this->argv_);
 
       CORBA::Object_var poa_object =
-        this->orb_->resolve_initial_references("RootPOA");
+        this->orb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -133,7 +133,7 @@ Base_Server::start_orb_and_poa ()
 
       poa_manager->activate ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception raised initialising ORB or POA");
       return -1;
@@ -157,7 +157,7 @@ Base_Server::register_servant (AMH_Servant *servant)
 
       (void) this->write_ior_to_file (ior.in ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception raised while registering servant");
     }
@@ -183,7 +183,7 @@ Base_Server::run_event_loop ()
           this->orb_->perform_work (period);
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Caught exceptionin Base_Server::run_event_loop");
@@ -191,7 +191,7 @@ Base_Server::run_event_loop ()
 }
 
 int
-Base_Server::write_ior_to_file (char const * ior)
+Base_Server::write_ior_to_file (char const *ior)
 {
   // If the ior_output_file exists, output the ior to it
   FILE *output_file =

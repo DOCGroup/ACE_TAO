@@ -57,7 +57,7 @@ Client_Task::svc ()
 
       return 0;
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client_Task::svc");
       return -1;
@@ -165,7 +165,7 @@ ACT_TMAIN (int argc, ACE_TCHAR **argv)
 
       root_poa->destroy (true, true);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("client::main");
       return -1;

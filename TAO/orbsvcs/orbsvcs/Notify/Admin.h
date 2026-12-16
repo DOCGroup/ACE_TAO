@@ -75,14 +75,14 @@ public:
 
   void save_persistent (TAO_Notify::Topology_Saver& saver) override;
   TAO_Notify::Topology_Object* load_child (ACE_CString const &type,
-    CORBA::Long id, TAO_Notify::NVPList const& attrs) override;
+    CORBA::Long id, TAO_Notify::NVPList const &attrs) override;
   void reconnect () override;
 
   virtual void validate ();
 
   void set_default (bool is_default);
   bool is_default () const;
-  void load_attrs(TAO_Notify::NVPList const& attrs) override;
+  void load_attrs(TAO_Notify::NVPList const &attrs) override;
 
 protected:
   void save_attrs (TAO_Notify::NVPList& attrs) override;
@@ -110,7 +110,7 @@ private:
   void remove (TAO_Notify_Proxy *proxy);
 
   /// The Proxy Container.
-  std::unique_ptr< TAO_Notify_Proxy_Container > proxy_container_;
+  std::unique_ptr<TAO_Notify_Proxy_Container> proxy_container_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

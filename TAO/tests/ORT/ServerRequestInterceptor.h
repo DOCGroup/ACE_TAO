@@ -59,7 +59,7 @@ public:
    */
   /// @{
   /// Return the name of this ServerRequestinterceptor.
-  char * name () override;
+  char *name () override;
 
   void destroy () override;
 
@@ -69,11 +69,9 @@ public:
   void receive_request (
       PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-  void send_reply (
-      PortableInterceptor::ServerRequestInfo_ptr ri) override;
+  void send_reply (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-  void send_exception (
-      PortableInterceptor::ServerRequestInfo_ptr ri) override;
+  void send_exception (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
   void send_other (
       PortableInterceptor::ServerRequestInfo_ptr ri) override;

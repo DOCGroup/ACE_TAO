@@ -23,14 +23,14 @@ public:
 
   int svc () override
   {
-      try
-        {
-          this->orb_->run ();
-        }
-      catch (CORBA::Exception const&)
-        {
-        }
-      return 0;
+    try
+      {
+        this->orb_->run ();
+      }
+    catch (CORBA::Exception const &)
+      {
+      }
+    return 0;
   }
 
 private:
@@ -69,7 +69,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   ACE_DEBUG ((LM_DEBUG, "Starting server\n"));
 
@@ -129,14 +129,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
 
-      OrbTask task(orb.in());
+      OrbTask task (orb.in ());
 
       if (task.activate (THR_NEW_LWP | THR_JOINABLE,
                            n_threads) != 0)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot activate threads\n"),
                           1);
-      task.wait();
+      task.wait ();
 
       ACE_DEBUG ((LM_DEBUG, "event loop finished\n"));
 

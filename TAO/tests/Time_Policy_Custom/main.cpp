@@ -45,8 +45,7 @@ private:
   bool timeout_triggered_;
 };
 
-int TestHandler::handle_timeout (ACE_Time_Value const &,
-                                 void const *)
+int TestHandler::handle_timeout (ACE_Time_Value const &, void const *)
 {
   ACE_DEBUG ((LM_DEBUG, "TestHandler::handle_timeout - timeout triggered\n"));
   this->timeout_triggered_ = true;
@@ -54,24 +53,24 @@ int TestHandler::handle_timeout (ACE_Time_Value const &,
   return 0;
 }
 
-bool TestHandler::trigger_in(ACE_Time_Value const &delay)
+bool TestHandler::trigger_in (ACE_Time_Value const &delay)
 {
   return -1 != this->orb_->orb_core ()->reactor ()->schedule_timer (this, nullptr, delay, ACE_Time_Value (0));
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
       ACE_ARGV my_argv;
-      if (argc>1 && argv[1][0]=='-' && argv[1][1]=='s')
+      if (argc > 1 && argv[1][0] == '-' && argv[1][1] == 's')
         {
           ACE_DEBUG ((LM_DEBUG, "loading static service\n"));
 
           ACE_Service_Config::process_directive (ace_svc_desc_Custom_Time_Policy_Strategy);
-          my_argv.add(argv[0]);
-          for (int i=2; i<argc ;++i)
+          my_argv.add (argv[0]);
+          for (int i = 2; i < argc; ++i)
             my_argv.add (argv[i]);
 
           my_argv.add (ACE_TEXT ("-ORBSvcConfDirective"));
@@ -79,7 +78,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
       else
         {
-          for (int i=0; i<argc ;++i)
+          for (int i = 0; i < argc; ++i)
             my_argv.add (argv[i]);
         }
 
@@ -100,7 +99,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       }
 
       CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+        orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -140,7 +139,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           return 1;
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;
@@ -151,7 +150,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
 #else
 int
-ACE_TMAIN(int , ACE_TCHAR * [])
+ACE_TMAIN (int , ACE_TCHAR * [])
 {
   ACE_DEBUG ((LM_INFO, "TAO built without Time Policy support\n"));
   return 0;

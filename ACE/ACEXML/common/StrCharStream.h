@@ -32,7 +32,7 @@ public:
   ACEXML_StrCharStream& operator= (ACEXML_StrCharStream&&) = delete;
 
   /// Initializing StrCharStream with @a str and @a name
-  int open (ACEXML_Char const *str, ACEXML_Char const* name);
+  int open (ACEXML_Char const *str, ACEXML_Char const *name);
 
   /**
    * Returns the available ACEXML_Char in the buffer.  -1
@@ -75,7 +75,7 @@ public:
   /*
    * Get the systemId for the underlying CharStream
    */
-  ACEXML_Char const* getSystemId () override;
+  ACEXML_Char const *getSystemId () override;
 
   /**
    *  Resets the pointer to the beginning of the stream.

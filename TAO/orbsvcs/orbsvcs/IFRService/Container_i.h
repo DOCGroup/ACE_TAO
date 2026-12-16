@@ -287,10 +287,7 @@ public:
   static void tmp_name_holder (char const *name);
 
   /// Used with structs, unions and exceptions.
-  void update_refs (
-      char const *path,
-      char const *name = nullptr
-    );
+  void update_refs (char const *path, char const *name = nullptr);
 
 protected:
   /// Store a union member's label value.

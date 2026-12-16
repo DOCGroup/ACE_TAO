@@ -3,8 +3,8 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Notify_PushSupplier::TAO_Notify_PushSupplier (TAO_Notify_ProxyConsumer* proxy)
-  :TAO_Notify_Supplier (proxy)
+TAO_Notify_PushSupplier::TAO_Notify_PushSupplier (TAO_Notify_ProxyConsumer *proxy)
+  : TAO_Notify_Supplier (proxy)
 {
 }
 
@@ -23,7 +23,7 @@ TAO_Notify_PushSupplier::init (CosEventComm::PushSupplier_ptr push_supplier)
     {
       this->subscribe_ = CosNotifyComm::NotifySubscribe::_narrow (push_supplier);
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       // _narrow failed which probably means the interface is CosEventComm type.
     }
@@ -44,9 +44,9 @@ TAO_Notify_PushSupplier::get_ior () const
   try
   {
     CORBA::String_var ior = orb->object_to_string(this->push_supplier_.in());
-    result = static_cast<char const*> (ior.in ());
+    result = static_cast<char const *> (ior.in ());
   }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
   {
     result.fast_clear();
   }

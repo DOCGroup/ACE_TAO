@@ -25,10 +25,9 @@ public:
   StructuredPushConsumer_i& operator= (StructuredPushConsumer_i&&) = delete;
   void offer_change (
       CosNotification::EventTypeSeq const & added,
-      CosNotification::EventTypeSeq const & removed) override;
+      CosNotification::EventTypeSeq const& removed) override;
 
-  void push_structured_event (
-        CosNotification::StructuredEvent const & notification) override;
+  void push_structured_event (CosNotification::StructuredEvent const& notification) override;
 
   void disconnect_structured_push_consumer () override;
 
@@ -100,11 +99,9 @@ public:
   AnyPushConsumer_i& operator= (AnyPushConsumer_i const&) = delete;
   AnyPushConsumer_i& operator= (AnyPushConsumer_i&&) = delete;
 
-  void offer_change (
-      CosNotification::EventTypeSeq const & added,
-      CosNotification::EventTypeSeq const & removed) override;
+  void offer_change (CosNotification::EventTypeSeq const& added, CosNotification::EventTypeSeq const& removed) override;
 
-  void push (CORBA::Any const & data) override;
+  void push (CORBA::Any const& data) override;
 
   void disconnect_push_consumer () override;
 
@@ -152,7 +149,7 @@ public:
   CORBA::Boolean is_alive () override;
 
 private:
-  Consumer_Main & consumer_main_;
+  Consumer_Main& consumer_main_;
   bool id_is_valid_;
   NotifyExt::ReconnectionRegistry::ReconnectionID callback_id_;
   CosNotifyChannelAdmin::EventChannelFactory_var ecf_;

@@ -15,7 +15,7 @@
 
 /// A simple PushSupplier that connects to CosEC and sends events.
 class Supplier : public POA_CosEventComm::PushSupplier,
-                      public Multiple
+                 public Multiple
 {
 public:
   // = Initializatiopn and termination methods.

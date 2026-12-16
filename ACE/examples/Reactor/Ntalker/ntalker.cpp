@@ -34,8 +34,7 @@ public:
 
   // Event demuxer hooks.
   int handle_input (ACE_HANDLE) override;
-  int handle_close (ACE_HANDLE,
-                            ACE_Reactor_Mask) override;
+  int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
   ACE_HANDLE get_handle () const override;
 
 private:
@@ -106,7 +105,7 @@ Handler::handle_input (ACE_HANDLE h)
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
                          "something amiss"),
-                              -1);
+                        -1);
     }
 }
 
@@ -177,7 +176,7 @@ Handler::Handler (u_short udp_port,
 static void
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("i:u"));
+  ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("i:u"));
 
   int c;
 

@@ -24,7 +24,7 @@ public:
                                         char const * subject,
                                         char *& message) override;
 
-  CORBA::Boolean call_message (char const * user_name) override;
+  CORBA::Boolean call_message (char const *user_name) override;
 
   void shutdown () override;
 

@@ -177,7 +177,7 @@ namespace ACE_TMCast
 
                 LinkData* data;
 
-                if (dynamic_cast<LinkFailure*>(m.get()))
+                if (dynamic_cast<LinkFailure *> (m.get ()))
                 {
                   // cerr << "link failure" << endl;
                   throw false;

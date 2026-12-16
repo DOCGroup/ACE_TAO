@@ -34,7 +34,7 @@ public:
 
   void shutdown () override;
 
- private:
+private:
   CORBA::ORB_var orb_;
 };
 

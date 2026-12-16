@@ -79,5 +79,7 @@ Receiver::done ()
         poa->servant_to_id (this);
       poa->deactivate_object (oid.in ());
     }
-  catch (CORBA::Exception const&){}
+  catch (CORBA::Exception const &)
+    {
+    }
 }

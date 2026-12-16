@@ -58,7 +58,7 @@ private:
 
   CORBA::ORB_var orb_;
   int argc_;
-  ACE_TCHAR ** argv_;
+  ACE_TCHAR **argv_;
   PortableServer::POA_var root_poa_;
   int server_id_;
   ACE_TString factory_ior_file_;

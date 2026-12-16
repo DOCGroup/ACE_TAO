@@ -19,7 +19,7 @@ public:
   OrbShutdownTask &operator= (OrbShutdownTask const &) = delete;
   OrbShutdownTask &operator= (OrbShutdownTask &&) = delete;
 
-  void orb(CORBA::ORB_ptr orb);
+  void orb (CORBA::ORB_ptr orb);
 
   int open(void*) override;
   int svc() override;

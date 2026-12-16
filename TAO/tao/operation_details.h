@@ -78,7 +78,7 @@ public:
                          const CORBA::ULong ex_count = 0);
 
   /// Operation name
-  char const* opname () const;
+  char const *opname () const;
 
   /// Length of the operation name
   CORBA::ULong opname_len () const;
@@ -134,7 +134,7 @@ public:
   CORBA::Exception *corba_exception (char const *ex) const;
 
   /// Check whether exception @a ex is in the signature of this operation
-  bool has_exception (::CORBA::Exception& ex) const;
+  bool has_exception (::CORBA::Exception &ex) const;
 
   /**
    * @name Helper methods used by the Invocation classes.

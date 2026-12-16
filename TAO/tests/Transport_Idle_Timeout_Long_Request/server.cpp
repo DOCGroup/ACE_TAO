@@ -36,7 +36,7 @@ public:
   {
     ACE_DEBUG ((LM_DEBUG,
                 "(%P|%t) server: long_request, sleeping 3 seconds\n"));
-    sleep_with_reactor (orb_.in(), 3);
+    sleep_with_reactor (orb_.in (), 3);
     ACE_DEBUG ((LM_DEBUG,
                 "(%P|%t) server: long_request finished\n"));
   }
@@ -113,7 +113,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       root_poa->destroy (true, true);
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

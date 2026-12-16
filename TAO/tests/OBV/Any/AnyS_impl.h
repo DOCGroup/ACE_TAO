@@ -28,7 +28,7 @@ public:
 
   CORBA::Any * get_something (CORBA::Boolean need_vb) override;
 
-  OBV_AnyTest::VB * get_vb () override;
+  OBV_AnyTest::VB *get_vb () override;
 
   void shutdown () override;
 

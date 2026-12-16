@@ -17,11 +17,9 @@ public:
   Client_Peer &operator= (Client_Peer const &) = delete;
   Client_Peer &operator= (Client_Peer &&) = delete;
 
-  void callme(Test::Peer_ptr callback,
-              CORBA::ULong max_depth,
-              Test::Payload const &) override;
-  void crash() override;
-  void noop() override;
+  void callme (Test::Peer_ptr callback, CORBA::ULong max_depth, Test::Payload const &) override;
+  void crash () override;
+  void noop () override;
 
 private:
   CORBA::ORB_var orb_;

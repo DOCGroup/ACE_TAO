@@ -38,9 +38,7 @@ public:
   ~MT_Server ();
 
   /// Initialize the MT_Server state - parsing arguments and ...
-  int init (int argc,
-            ACE_TCHAR **argv,
-            TAO_ORB_Manager* orb_manager_ptr);
+  int init (int argc, ACE_TCHAR **argv, TAO_ORB_Manager *orb_manager_ptr);
 
   /// Run the orb
   int run ();

@@ -67,8 +67,8 @@ public:
   // TAO_Notify::Topology_Object
 
   void save_persistent (TAO_Notify::Topology_Saver& saver) override;
-  TAO_Notify::Topology_Object* load_child (ACE_CString const &type, CORBA::Long id,
-    TAO_Notify::NVPList const& attrs) override;
+  TAO_Notify::Topology_Object* load_child (ACE_CString const & type, CORBA::Long id,
+                                           TAO_Notify::NVPList const & attrs) override;
 
 private:
   void release () override;

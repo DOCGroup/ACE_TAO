@@ -34,8 +34,8 @@ public:
   int write_entry ();
   int fini_output (char const *target);
   int read_line ();
-  void write_dummy_entry();
-  void fail(char const *msg);
+  void write_dummy_entry ();
+  void fail (char const *msg);
 private:
   static const char * tags_[];
   static int max_line_;
@@ -86,7 +86,7 @@ csdb_generator::fail (char const *msg)
 }
 
 int
-csdb_generator::read_line()
+csdb_generator::read_line ()
 {
   inf_->getline (source_line_,max_line_);
   line_data_ = 0;
@@ -104,7 +104,7 @@ csdb_generator::read_line()
         continue;
       if (cpos > source_line_) // make sure it's first token
         {
-          char *tpos = cpos-1;
+          char *tpos = cpos - 1;
           while (tpos > source_line_ && ACE_OS::strchr(" \t",*tpos)) tpos--;
           if (tpos > source_line_)
             continue;
@@ -226,7 +226,7 @@ int
 csdb_generator::init_output (char const *srcfile)
 {
   ACE_stat buf;
-  if (ACE_OS::stat (srcfile,&buf) != 0)
+  if (ACE_OS::stat (srcfile, &buf) != 0)
     ACE_ERROR_RETURN ((LM_ERROR,"Unable to open %s\n",srcfile),-1);
 
   if (ace_src_ == 0)
@@ -279,7 +279,7 @@ csdb_generator::write_entry ()
                    entry_.codeset_id_,
                    entry_.num_sets_);
   for (ACE_CDR::UShort j = 0; j < entry_.num_sets_; j++)
-    if (j+1 < entry_.num_sets_)
+    if (j + 1 < entry_.num_sets_)
       ACE_OS::fprintf (outf_,"0x%04x,",entry_.char_sets_[j]);
     else
       ACE_OS::fprintf (outf_,"0x%04x",entry_.char_sets_[j]);
@@ -288,7 +288,7 @@ csdb_generator::write_entry ()
 }
 
 void
-csdb_generator::write_dummy_entry()
+csdb_generator::write_dummy_entry ()
 {
   entry_.desc_ = "No codesets defined";
   entry_.loc_name_ = "NONE";
@@ -305,7 +305,7 @@ csdb_generator::fini_output (char const *tgt)
   char *target = new char [ACE_OS::strlen(ace_src_) + ACE_OS::strlen(tgt) + 6];
   ACE_OS::sprintf (target,"%s/ace/%s",ace_src_,tgt);
   if (count_ == 0)
-    write_dummy_entry();
+    write_dummy_entry ();
   ACE_OS::fprintf (outf_,"\n};\n\nsize_t const ACE_Codeset_Registry::num_registry_entries_ = %d;\n\nACE_END_VERSIONED_NAMESPACE_DECL\n",count_);
   ACE_OS::fclose (outf_);
   ACE_stat buf;

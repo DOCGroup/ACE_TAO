@@ -3,7 +3,7 @@
 constexpr size_t BIG_LENGTH = 4 * 1024;
 
 Echo_i::Echo_i (CORBA::ORB_ptr o)
-   : orb_(o)
+  : orb_ (o)
 {
 }
 
@@ -30,7 +30,7 @@ Echo_i::return_list ()
      big[i] = 'A';
   big[BIG_LENGTH] = 0;
   list[CORBA::ULong(0)] = CORBA::string_dup(big);
-  list[CORBA::ULong(1)] = CORBA::string_dup("Hello World");
+  list[CORBA::ULong (1)] = CORBA::string_dup ("Hello World");
 
   return list._retn ();
 }

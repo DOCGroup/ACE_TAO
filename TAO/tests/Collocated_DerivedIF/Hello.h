@@ -18,12 +18,11 @@
     HelloAgain &operator= (HelloAgain &&) = delete;
 
     // = The skeleton methods
-    char * get_string_again () override;
-    char * get_string () override;
+    char *get_string_again () override;
+    char *get_string () override;
     void shutdown () override;
 
-
-  private:
+private:
   /// ORB used to shut down the application.
     CORBA::ORB_var orb_;
     ACE_thread_t thr_id_;

@@ -24,7 +24,7 @@ Server_Task::svc ()
         }
 
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       return -1;
     }

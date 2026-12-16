@@ -103,7 +103,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             object->_request ("test_method");
 
           CORBA::ULongLong dummy = 0;
-          request->add_in_arg("send_time") <<= dummy;
+          request->add_in_arg ("send_time") <<= dummy;
 
           request->set_return_type (CORBA::_tc_ulonglong);
           request->invoke ();
@@ -120,7 +120,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             object->_request ("test_method");
 
           CORBA::ULongLong start_time = static_cast <CORBA::ULongLong> (start);
-          request->add_in_arg("send_time") <<= start_time;
+          request->add_in_arg ("send_time") <<= start_time;
 
           request->set_return_type (CORBA::_tc_ulonglong);
           request->invoke ();
@@ -159,7 +159,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           request->invoke ();
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

@@ -30,7 +30,7 @@ public:
   SignalHandler (long timerId, int currentInterval)
     : ACE_Event_Handler(),
       timerId_(timerId),
-      currentInterval_(currentInterval)
+      currentInterval_ (currentInterval)
   {
   }
   SignalHandler (SignalHandler const &) = delete;

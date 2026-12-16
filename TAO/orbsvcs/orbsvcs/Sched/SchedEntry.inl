@@ -371,7 +371,7 @@ TimeLine_Entry::operator < (TimeLine_Entry const &t) const
 }
 
 /// Constructs a link for a time line entry.
-ACE_INLINE TimeLine_Entry_Link::TimeLine_Entry_Link  (TimeLine_Entry &t)
+ACE_INLINE TimeLine_Entry_Link::TimeLine_Entry_Link (TimeLine_Entry &t)
   : entry_ (t)
 {
 }

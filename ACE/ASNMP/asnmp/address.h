@@ -298,7 +298,7 @@ public:
   int how_many_addresses();
 
   /// return next address
-  int next(IpAddress& addr);
+  int next (IpAddress &addr);
 
 private:
   Address_Iter(const Address_Iter&);
@@ -307,7 +307,7 @@ private:
   char **entry_;                // ptr to current address
   struct hostent lookupResult_;
   ACE_HOSTENT_DATA buffer_;
-  int query_dns(char const *hostname);
+  int query_dns (char const *hostname);
 };
 /**
  * @class UdpAddress
@@ -321,7 +321,7 @@ class  ASNMP_Export UdpAddress : public IpAddress
 {
 public:
   /// default constructor with a dotted string in the form of addr:port
-  UdpAddress( char const *inaddr = "");
+  UdpAddress (char const *inaddr = "");
 
   /// construct an Udp address with another Udp address
   UdpAddress( UdpAddress const &udpaddr);
@@ -713,7 +713,7 @@ class ASNMP_Export GenAddress : public Address
 {
 public:
   /// constructor with a string argument
-  GenAddress( char const  *addr = "");
+  GenAddress (char const *addr = "");
 
   /// constructor with an Address
   GenAddress( Address const &addr);
@@ -729,10 +729,10 @@ public:
   SnmpSyntax *clone() const override;
 
   /// assignment of a GenAddress
-  GenAddress& operator=( GenAddress const &addr);
+  GenAddress& operator= (GenAddress const &addr);
 
   /// copy an instance of this Value
-  SnmpSyntax& operator=( SnmpSyntax &val) override;
+  SnmpSyntax& operator= (SnmpSyntax& val) override;
 
   /// string representation of object value
   char const *to_string() override;
@@ -754,7 +754,7 @@ protected:
   char output_buffer[MAX_DISPLAY_SZ];
 
   /// redefined parse address for macs
-  int parse_address( char const *addr) override;
+  int parse_address (char const *addr) override;
 
   /// format output for a generic address
   void format_output() override;

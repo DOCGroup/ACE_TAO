@@ -47,7 +47,7 @@ public:
   /// Returns comments about your collection.
   char *get_praise () override;
 
-  void shutdown() override;
+  void shutdown () override;
 private:
   /// Saves bookshelf data to a file.
   int save_data ();

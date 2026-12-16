@@ -35,7 +35,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       try {
         (lb_server.name_svc ())->rebind (name, lb_server.object_group ());
       }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const & ex)
       {
         ex._tao_print_exception (
           ACE_TEXT ("Unable to bind object group in name service.\n"));
@@ -125,7 +125,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (lb_server.destroy () == -1)
         return 1;
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception (ACE_TEXT ("lb_server exception"));
       return 1;

@@ -1,6 +1,6 @@
 #include "testS.h"
 
-class TestImpl: public POA_SimpleStrings
+class TestImpl : public POA_SimpleStrings
 {
 public:
   TestImpl(CORBA::ORB_ptr orb);

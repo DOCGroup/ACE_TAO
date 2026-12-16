@@ -96,10 +96,8 @@ public:
                                         ACE_CDR::ULong length);
   ACE_CDR::Boolean write_char_array (ACE_CDR::Char const *x,
                                      ACE_CDR::ULong length);
-  ACE_CDR::Boolean write_wchar_array (ACE_CDR::WChar const* x,
-                                      ACE_CDR::ULong length);
-  ACE_CDR::Boolean write_octet_array (ACE_CDR::Octet const* x,
-                                      ACE_CDR::ULong length);
+  ACE_CDR::Boolean write_wchar_array (ACE_CDR::WChar const * x, ACE_CDR::ULong length);
+  ACE_CDR::Boolean write_octet_array (ACE_CDR::Octet const * x, ACE_CDR::ULong length);
   ACE_CDR::Boolean write_short_array (ACE_CDR::Short const *x,
                                       ACE_CDR::ULong length);
   ACE_CDR::Boolean write_ushort_array (ACE_CDR::UShort const *x,
@@ -108,16 +106,14 @@ public:
                                      ACE_CDR::ULong length);
   ACE_CDR::Boolean write_ulong_array (ACE_CDR::ULong const *x,
                                       ACE_CDR::ULong length);
-  ACE_CDR::Boolean write_longlong_array (ACE_CDR::LongLong const* x,
-                                         ACE_CDR::ULong length);
+  ACE_CDR::Boolean write_longlong_array (ACE_CDR::LongLong const * x, ACE_CDR::ULong length);
   ACE_CDR::Boolean write_ulonglong_array (ACE_CDR::ULongLong const *x,
                                           ACE_CDR::ULong length);
   ACE_CDR::Boolean write_float_array (ACE_CDR::Float const *x,
                                       ACE_CDR::ULong length);
   ACE_CDR::Boolean write_double_array (ACE_CDR::Double const *x,
                                        ACE_CDR::ULong length);
-  ACE_CDR::Boolean write_longdouble_array (ACE_CDR::LongDouble const* x,
-                                           ACE_CDR::ULong length);
+  ACE_CDR::Boolean write_longdouble_array (ACE_CDR::LongDouble const * x, ACE_CDR::ULong length);
 
   ///
   /// Adjust to @a size and count @a size octets.
@@ -152,9 +148,7 @@ private:
                                 size_t align,
                                 ACE_CDR::ULong length);
 
-
-  ACE_CDR::Boolean write_wchar_array_i (ACE_CDR::WChar const* x,
-                                        ACE_CDR::ULong length);
+  ACE_CDR::Boolean write_wchar_array_i (ACE_CDR::WChar const * x, ACE_CDR::ULong length);
 
 private:
   /// Set to false when an error occurs.
@@ -224,18 +218,18 @@ extern ACE_Export ACE_CDR::Boolean operator<< (ACE_SizeCDR &ss,
 extern ACE_Export ACE_CDR::Boolean operator<< (ACE_SizeCDR &ss,
                                                ACE_OutputCDR::from_wstring x);
 extern ACE_Export ACE_CDR::Boolean operator<< (ACE_SizeCDR &ss,
-                                               ACE_CDR::Char const* x);
+                                               ACE_CDR::Char const * x);
 extern ACE_Export ACE_CDR::Boolean operator<< (ACE_SizeCDR &ss,
-                                               ACE_CDR::WChar const* x);
+                                               ACE_CDR::WChar const * x);
 extern ACE_Export ACE_CDR::Boolean operator<< (ACE_SizeCDR &ss,
-                                               std::string const& x);
+                                               std::string const & x);
 #if !defined (ACE_LACKS_STD_STRING_VIEW)
 extern ACE_Export ACE_CDR::Boolean operator<< (ACE_SizeCDR &ss,
-                                               std::string_view const& x);
+                                               std::string_view const & x);
 #endif
 #if !defined(ACE_LACKS_STD_WSTRING)
 extern ACE_Export ACE_CDR::Boolean operator<< (ACE_SizeCDR &ss,
-                                               std::wstring const& x);
+                                               std::wstring const & x);
 #endif
 
 ACE_END_VERSIONED_NAMESPACE_DECL

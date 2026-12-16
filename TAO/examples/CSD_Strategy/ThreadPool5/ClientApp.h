@@ -21,7 +21,7 @@ class ClientApp
 
 
   private:
-    int parse_args(int argc, ACE_TCHAR* argv[]);
+    int parse_args (int argc, ACE_TCHAR *argv[]);
     void usage_statement();
 
     ACE_TString ior_;

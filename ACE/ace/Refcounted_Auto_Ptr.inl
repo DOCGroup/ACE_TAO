@@ -53,7 +53,7 @@ ACE_Refcounted_Auto_Ptr_Rep<X, ACE_LOCK>::attach (ACE_Refcounted_Auto_Ptr_Rep<X,
 }
 
 template <class X, class ACE_LOCK> inline void
-ACE_Refcounted_Auto_Ptr_Rep<X, ACE_LOCK>::detach (ACE_Refcounted_Auto_Ptr_Rep<X, ACE_LOCK>*& rep)
+ACE_Refcounted_Auto_Ptr_Rep<X, ACE_LOCK>::detach (ACE_Refcounted_Auto_Ptr_Rep<X, ACE_LOCK> *&rep)
 {
   if (rep == nullptr)
     return;
@@ -128,7 +128,7 @@ ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::operator unspecified_bool_type () const
   return this->rep_->get () != 0 ? unspecified_bool : 0;
 }
 
-template <class X, class ACE_LOCK> inline X*
+template <class X, class ACE_LOCK> inline X *
 ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::get () const
 {
   // We return the ACE_Future_rep.

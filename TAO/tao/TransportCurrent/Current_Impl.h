@@ -63,12 +63,12 @@ namespace TAO
 
       protected:
       /// A (strategy) method used to obtain the transport pointer.
-        TAO_Transport const* transport () const;
+      TAO_Transport const *transport () const;
 
       /// A Stats instance. If protocol is unavailable (0) or the
       /// TAO_HAS_TRANSPORT_CURRENT macro is defined as anything but
       /// 1, a single static instance will be used.
-        TAO::Transport::Stats const* transport_stats () const;
+        TAO::Transport::Stats const *transport_stats () const;
         //@}
 
         /// Destructor is protected to enforce the fact this class is

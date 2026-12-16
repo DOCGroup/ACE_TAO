@@ -25,7 +25,7 @@ public:
   void create_and_activate(unsigned                num_servants,
                            CORBA::ORB_ptr          orb,
                            PortableServer::POA_ptr poa,
-                           ACE_TCHAR const*        ior_fname_prefix);
+                           ACE_TCHAR const *ior_fname_prefix);
 
   /// Activate servant and not output ior to a file.
   void create_and_activate(unsigned                num_servants,

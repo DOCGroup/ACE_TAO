@@ -89,7 +89,7 @@ public:
                                     CosNotification::EventTypeSeq const & removed) = 0;
 
   /// Override, TAO_Notify_Object::qos_changed
-  void qos_changed (TAO_Notify_QoSProperties const& qos_properties) override;
+  void qos_changed (TAO_Notify_QoSProperties const &qos_properties) override;
 
   // TAO_Notify::Topology_Object
 
@@ -98,7 +98,7 @@ public:
   virtual char const * get_proxy_type_name () const = 0;
 
   TAO_Notify::Topology_Object* load_child (ACE_CString const &type, CORBA::Long id,
-    TAO_Notify::NVPList const& attrs) override;
+    TAO_Notify::NVPList const &attrs) override;
 
   virtual void validate () = 0;
 

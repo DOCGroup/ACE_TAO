@@ -71,14 +71,14 @@ private:
   private:
     Internal_DOVE_Supplier (DOVE_Supplier* impl_ptr);
 
-    DOVE_Supplier* impl_ptr_;
+    DOVE_Supplier *impl_ptr_;
   };
 
 private:
   struct Connection_Params
   {
-    char const * es_name_;
-    char const * ss_name_;
+    char const *es_name_;
+    char const *ss_name_;
     RtecEventChannelAdmin::EventChannel_var eventChannel_var_;
     RtecEventChannelAdmin::SupplierAdmin_var supplierAdmin_var_;
     RtecEventChannelAdmin::ProxyPushConsumer_var proxyPushConsumer_var_;

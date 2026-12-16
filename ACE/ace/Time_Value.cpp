@@ -169,7 +169,7 @@ ACE_Time_Value::normalize (bool saturate)
   if (this->tv_.tv_usec >= ACE_ONE_SECOND_IN_USECS ||
       this->tv_.tv_usec <= -ACE_ONE_SECOND_IN_USECS)
     {
-      time_t const sec = std::abs(this->tv_.tv_usec) / ACE_ONE_SECOND_IN_USECS * (this->tv_.tv_usec > 0 ? 1 : -1);
+      time_t const sec = std::abs (this->tv_.tv_usec) / ACE_ONE_SECOND_IN_USECS * (this->tv_.tv_usec > 0 ? 1 : -1);
       suseconds_t const usec = static_cast<suseconds_t> (this->tv_.tv_usec - sec * ACE_ONE_SECOND_IN_USECS);
 
       if (saturate && this->tv_.tv_sec > 0 && sec > 0 &&
@@ -300,7 +300,7 @@ ACE_Time_Value::operator *= (double d)
   return *this;
 }
 
-std::ostream &operator<<(std::ostream &o, ACE_Time_Value const &v)
+std::ostream &operator<< (std::ostream &o, ACE_Time_Value const &v)
 {
   char const oldFiller = o.fill ();
   o.fill ('0');

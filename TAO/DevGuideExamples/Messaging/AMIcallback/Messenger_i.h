@@ -28,9 +28,9 @@ public:
   Messenger_i &operator= (Messenger_i &&) = delete;
 
 CORBA::Boolean send_message (
-    char const * user_name,
-    char const * subject,
-    char *& message,
+    char const *user_name,
+    char const *subject,
+    char *&message,
     CORBA::Long_out time_sent
   ) override;
 

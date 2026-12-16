@@ -18,7 +18,7 @@ public:
   Simple (Simple &&) = delete;
   Simple &operator= (Simple &&) = delete;
 
-  char* get_string () override;
+  char *get_string () override;
 };
 
 #if defined(_MSC_VER)

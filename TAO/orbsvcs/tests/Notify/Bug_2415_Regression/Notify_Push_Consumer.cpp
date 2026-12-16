@@ -7,7 +7,7 @@
 
 Notify_Push_Consumer::Notify_Push_Consumer (
   Notify_Test_Client& client)
-  : client_ ( client )
+  : client_ (client)
   , messages_received_( 0 )
 {
   this->client_.consumer_start (this);

@@ -29,20 +29,20 @@ class BaseValueFactory : public CORBA::ValueFactoryBase
 class TValueFactory : public CORBA::ValueFactoryBase
 {
  public:
-  static void register_new_factory(CORBA::ORB& orb);
-  CORBA::ValueBase* create_for_unmarshal() override;
+  static void register_new_factory (CORBA::ORB& orb);
+  CORBA::ValueBase *create_for_unmarshal () override;
 };
 
 class ConfigValueFactory : public CORBA::ValueFactoryBase
 {
  public:
-  static void register_new_factory(CORBA::ORB& orb);
-  CORBA::ValueBase* create_for_unmarshal() override;
+  static void register_new_factory (CORBA::ORB& orb);
+  CORBA::ValueBase *create_for_unmarshal () override;
 };
 
 class ConfigValueImpl : public ::OBV_demo::value::idl::ConfigValue
 {
 public:
-  ConfigValueImpl (char const* name, char const* value);
+  ConfigValueImpl (char const *name, char const *value);
 };
 

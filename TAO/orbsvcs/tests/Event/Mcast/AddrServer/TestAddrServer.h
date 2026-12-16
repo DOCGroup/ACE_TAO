@@ -18,8 +18,7 @@ public:
   void get_addr (const RtecEventComm::EventHeader& header,
                  RtecUDPAdmin::UDP_Addr& address) override;
 
-  void get_address (RtecEventComm::EventHeader const& header,
-                               RtecUDPAdmin::UDP_Address_out addr6) override;
+  void get_address (RtecEventComm::EventHeader const& header, RtecUDPAdmin::UDP_Address_out addr6) override;
 
 private:
   ACE_INET_Addr addr_;

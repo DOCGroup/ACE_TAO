@@ -5,8 +5,7 @@
 #include "TestC.h"
 
 #include "ace/Get_Opt.h"
-
-ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
+  ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -35,7 +34,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -54,8 +53,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (cobject.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                                "Cannot narrow Baz::C object <%s>\n",
-                                ior),
+                             "Cannot narrow Baz::C object <%s>\n",
+                             ior),
                             1);
         }
 
@@ -65,7 +64,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       cobject->op4 ();
       cobject->shutdown ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("");
       return 1;

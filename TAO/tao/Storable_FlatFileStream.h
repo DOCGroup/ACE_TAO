@@ -71,20 +71,20 @@ namespace TAO
 
     Storable_Base& operator << (const ACE_CString&) override;
     Storable_Base& operator >> (ACE_CString&) override;
-    Storable_Base& operator << (ACE_UINT32 ) override;
+    Storable_Base& operator << (ACE_UINT32) override;
     Storable_Base& operator >> (ACE_UINT32 &) override;
-    Storable_Base& operator << (ACE_UINT64 ) override;
+    Storable_Base& operator << (ACE_UINT64) override;
     Storable_Base& operator >> (ACE_UINT64 &) override;
-    Storable_Base& operator << (ACE_INT32 ) override;
+    Storable_Base& operator << (ACE_INT32) override;
     Storable_Base& operator >> (ACE_INT32 &) override;
-    Storable_Base& operator << (ACE_INT64 ) override;
+    Storable_Base& operator << (ACE_INT64) override;
     Storable_Base& operator >> (ACE_INT64 &) override;
 
-    Storable_Base& operator << (TAO_OutputCDR const & cdr) override;
+    Storable_Base& operator << (TAO_OutputCDR const &cdr) override;
 
-    size_t write (size_t size, char const * bytes) override;
+    size_t write (size_t size, char const *bytes) override;
 
-    size_t read (size_t size, char * bytes) override;
+    size_t read (size_t size, char *bytes) override;
 
     int restore_backup () override;
 
@@ -130,9 +130,7 @@ namespace TAO
   // Factory Methods
 
     /// Create the stream that can operate on a disk file
-    virtual Storable_Base *create_stream (const ACE_CString & file,
-                                          char const * mode,
-                                          bool = false);
+    virtual Storable_Base *create_stream (const ACE_CString & file, char const *mode, bool = false);
   private:
     static bool is_nfs (const ACE_CString &dir);
     ACE_CString directory_;

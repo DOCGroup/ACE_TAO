@@ -18,9 +18,9 @@ public:
   RolyPoly_i &operator= (RolyPoly_i &&) = delete;
 
   // Checkpointable
-  CORBA::Any* get_state () override;
+  CORBA::Any *get_state () override;
 
-  void set_state (CORBA::Any const& state) override;
+  void set_state (CORBA::Any const &state) override;
 
   // RolyPoly
   CORBA::Short number (char *&s) override;

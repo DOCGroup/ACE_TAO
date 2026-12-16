@@ -49,7 +49,7 @@ recursive_union_test ()
       }
     }
 
-    TAO_InputCDR in(out);
+    TAO_InputCDR in (out);
 
     if (TAO_debug_level >= 1)
       ACE_DEBUG ((LM_INFO,
@@ -100,7 +100,7 @@ recursive_union_test ()
         }
       }
 
-      TAO_InputCDR in(out);
+      TAO_InputCDR in (out);
 
       if (TAO_debug_level >= 1)
         ACE_DEBUG ((LM_INFO,
@@ -163,7 +163,7 @@ recursive_union_test ()
       }
     }
 
-    TAO_InputCDR in(out);
+    TAO_InputCDR in (out);
 
     if (TAO_debug_level >= 1)
       ACE_DEBUG ((LM_INFO,
@@ -207,7 +207,7 @@ recursive_union_test ()
 //      rc = false;
 //    }
 
-    TAO_InputCDR in2(out2);
+    TAO_InputCDR in2 (out2);
 
     if (TAO_debug_level >= 1)
       ACE_DEBUG ((LM_INFO,
@@ -235,7 +235,7 @@ recursive_union_test ()
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -246,7 +246,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;
@@ -258,7 +258,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 #else
 
 int
-ACE_TMAIN(int , ACE_TCHAR *[])
+ACE_TMAIN (int , ACE_TCHAR *[])
 {
   return 0;
 }

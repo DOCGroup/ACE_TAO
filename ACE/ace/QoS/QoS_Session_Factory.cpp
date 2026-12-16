@@ -49,8 +49,8 @@ ACE_QoS_Session_Factory::create_session (ACE_QoS_Session_Type qos_session_type)
     {
       delete qos_session;
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Error in adding session\n")),
-                        0);
+                            ACE_TEXT ("Error in adding session\n")),
+                           0);
     }
 
   return qos_session;

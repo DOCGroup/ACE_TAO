@@ -69,7 +69,7 @@ My_Test_Object::id (CORBA::Short id)
 // This function runs the test.
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int c_breath = 4;
   int c_depth = 4;
@@ -136,7 +136,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   CosNaming::NamingContext_var root_context_2;
 
   try
-  {
+    {
     // Initialize orb
     CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
 
@@ -166,17 +166,17 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                ns2ref),
                               -1);
     root_context_2 = CosNaming::NamingContext::_narrow (ns2obj.in ());
-  }
-  catch (CORBA::Exception const& ex)
-  {
-    ex._tao_print_exception (ACE_TEXT ("Unable to resolve name servers"));
-    return -1;
-  }
+    }
+  catch (CORBA::Exception const &ex)
+    {
+      ex._tao_print_exception (ACE_TEXT ("Unable to resolve name servers"));
+      return -1;
+    }
 
   // Create a bunch of objects in one context.
   // Note: strings to the naming service must be char, not wchar
   try
-  {
+    {
     // Bind one context level under root.
     CosNaming::Name level1;
     level1.length (1);
@@ -196,14 +196,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_OS::sprintf(wide_name, "obj_%d", i);
       level1[1].id = CORBA::string_dup (wide_name);
       root_context_1->bind (level1, obj1.in ());
-    }
+      }
 
-  }
-  catch (CORBA::Exception const& ex)
-  {
-    ex._tao_print_exception (ACE_TEXT ("Unable to create a lot of objects"));
-    return -1;
-  }
+    }
+  catch (CORBA::Exception const &ex)
+    {
+      ex._tao_print_exception (ACE_TEXT ("Unable to create a lot of objects"));
+      return -1;
+    }
 
   // Create a deep context tree
   try
@@ -251,7 +251,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   // Delete three selected things, one from each tree
   try
-  {
+    {
     // Remove the second to last object from the Naming Context
     CosNaming::Name wide1;
     wide1.length (2);
@@ -274,7 +274,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                          ACE_TEXT ("Problems with resolving wide context ")
                          ACE_TEXT ("- nil object ref.\n")),
                          -1);
-    result_object->destroy();
+    result_object->destroy ();
     root_context_1->unbind (wide2);
 
     // Remove the last context from the deep Naming Context
@@ -306,7 +306,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   // Now use the other name server to access 3 objects next to the
   // deleted objects and the 3 deleted objects
   try
-  {
+    {
     // Access the last object from the Naming Context
     CosNaming::Name wide;
     wide.length (2);
@@ -322,7 +322,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                          ACE_TEXT ("redundant server - nil object ref.\n")),
                          -1);
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception (
       ACE_TEXT (
@@ -331,7 +331,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   }
 
   try
-  {
+    {
     // Access the deleted second to last object from the Naming Context
     CosNaming::Name wide;
     wide.length (2);
@@ -344,14 +344,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                     ACE_TEXT ("Problems with resolving object from ")
                     ACE_TEXT ("redundant server - deleted object found.\n")),
                     -1);
-  }
-  catch (CORBA::Exception const&)
-  {
+    }
+  catch (CORBA::Exception const &)
+    {
       // Expected because the context was deleted.
-  }
+    }
 
   try
-  {
+    {
     // Access the last context from the wide Naming Context
     CosNaming::Name wide;
     wide.length (1);
@@ -367,7 +367,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       ACE_TEXT ("redundant server - nil object ref.\n")),
                       -1);
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception (
       ACE_TEXT (
@@ -376,7 +376,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   }
 
   try
-  {
+    {
     // Access the deleted second to last object from the Naming Context
     CosNaming::Name wide;
     wide.length (2);
@@ -388,11 +388,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                     ACE_TEXT ("Problems with resolving wide context from ")
                     ACE_TEXT ("redundant server - deleted object found.\n")),
                     -1);
-  }
-  catch (CORBA::Exception const&)
-  {
+    }
+  catch (CORBA::Exception const &)
+    {
       // Expected because the context was deleted.
-  }
+    }
 
   try
   {
@@ -410,11 +410,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                     ACE_TEXT ("Problems with resolving deep context from ")
                     ACE_TEXT ("redundant server - deleted object found.\n")),
                     -1);
-  }
-  catch (CORBA::Exception const&)
-  {
+    }
+  catch (CORBA::Exception const &)
+    {
       // Expected because the context was deleted.
-  }
+    }
 
   try
   {
@@ -436,7 +436,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       ACE_TEXT ("redundant server - nil object ref.\n")),
                       -1);
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception (
       ACE_TEXT (
@@ -448,7 +448,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   // Test performance of binding a bunch of objects in one context
   try
-  {
+    {
     // Bind one context level under root.
     CosNaming::Name level1;
     level1.length (1);
@@ -475,7 +475,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_OS::sprintf(wide_name, "obj_%d", i);
       level1[0].id = CORBA::string_dup (wide_name);
       perf_context->bind (level1, obj1.in ());
-    }
+      }
 
     ACE_hrtime_t elapsed_time = ACE_OS::gethrtime () - start;
     // convert to microseconds
@@ -515,7 +515,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_OS::sprintf(wide_name, "obj_%d", i);
       level1[0].id = CORBA::string_dup (wide_name);
       perf_context->unbind (level1);
-    }
+      }
 
     elapsed_time = ACE_OS::gethrtime () - start;
     // convert to microseconds
@@ -526,7 +526,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                 "Unbound %i objects in %.2f secs\n",
                 test_runs, secs));
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception (ACE_TEXT ("ERROR: Exception during performance test.\n"));
     return -1;

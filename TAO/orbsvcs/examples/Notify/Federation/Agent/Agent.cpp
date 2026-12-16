@@ -135,7 +135,7 @@ private:
       consumer_->push_structured_event (e);
 
       ACE_OS::sleep (ACE_Time_Value (3, 0));
-    }
+  }
   }
 
 private:
@@ -194,7 +194,7 @@ private:
 };
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
   {
@@ -294,20 +294,20 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
     // Start the agent.
     //
-    Agent agent (ACE_TEXT_ALWAYS_CHAR(space_craft_name),
-                 ACE_TEXT_ALWAYS_CHAR(argv[1]),
+    Agent agent (ACE_TEXT_ALWAYS_CHAR (space_craft_name),
+                 ACE_TEXT_ALWAYS_CHAR (argv[1]),
                  channel.in ());
 
     orb->run ();
 
     return 0;
   }
-  catch (CORBA::UserException const& ue)
+  catch (CORBA::UserException const &ue)
   {
     ue._tao_print_exception ("User exception: ");
     return 1;
   }
-  catch (CORBA::SystemException const& se)
+  catch (CORBA::SystemException const &se)
   {
     se._tao_print_exception ("System exception: ");
     return 1;

@@ -45,7 +45,7 @@ protected:
   void destroy_channel (char const *channel_id);
 
   /// Finds a channel by ID.
-  void find_channel (char const* channel_id);
+  void find_channel (char const *channel_id);
 
   /// Finds the ID of a channel.
   void find_channel_id (CosEventChannelAdmin::EventChannel_ptr channel);
@@ -144,12 +144,12 @@ FactoryClient::create_channel (char const *channel_id,
                   "Created Cos Event Channel \"%s \"\n",
                   channel_id));
     }
- catch (CORBA::UserException const& ue)
+ catch (CORBA::UserException const &ue)
    {
      ue._tao_print_exception ("User Exception in createChannel: ");
      return CosEventChannelAdmin::EventChannel::_nil ();
    }
-  catch (CORBA::SystemException const& se)
+  catch (CORBA::SystemException const &se)
     {
       se._tao_print_exception ("System Exception in createChannel: ");
       return CosEventChannelAdmin::EventChannel::_nil ();
@@ -170,7 +170,7 @@ FactoryClient::destroy_channel (char const *channel_id)
 }
 
 void
-FactoryClient::find_channel (char const* channel_id)
+FactoryClient::find_channel (char const *channel_id)
 {
   try
     {
@@ -191,11 +191,11 @@ FactoryClient::find_channel (char const* channel_id)
 
       this->find_channel_id (channel.in ());
     }
-  catch (CORBA::UserException const& ue)
+  catch (CORBA::UserException const &ue)
     {
       ue._tao_print_exception ("User Exception in findchannel: ");
     }
-  catch (CORBA::SystemException const& se)
+  catch (CORBA::SystemException const &se)
     {
       se._tao_print_exception ("System Exception in findchannel: ");
     }
@@ -286,7 +286,7 @@ FactoryClient::run_test ()
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   ACE_DEBUG ((LM_DEBUG,
               "The FactoryClient will test the Cos Event Channel Factory\n"));
@@ -303,7 +303,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
           ft.resolve_factory ();
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("Failed to resolve the naming service");
           ACE_DEBUG ((LM_DEBUG,
@@ -314,13 +314,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ft.run_test ();
     }
-  catch (CORBA::UserException const& ue)
+  catch (CORBA::UserException const &ue)
     {
       ue._tao_print_exception (
         "test failed: User Exception in FactoryClient: ");
       return 1;
     }
-  catch (CORBA::SystemException const& se)
+  catch (CORBA::SystemException const &se)
     {
       se._tao_print_exception (
         "test failed: System Exception in FactoryClient: ");

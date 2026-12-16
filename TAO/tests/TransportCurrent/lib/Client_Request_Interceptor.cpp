@@ -29,7 +29,7 @@ namespace Test
   }
 
   void
-  Client_Request_Interceptor::test_transport_current (ACE_TCHAR const* amethod)
+  Client_Request_Interceptor::test_transport_current (ACE_TCHAR const *amethod)
   {
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("CRI    (%P|%t) Test accessing Transport Current from %s\n"),

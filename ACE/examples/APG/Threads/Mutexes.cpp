@@ -50,7 +50,7 @@ public:
   }
 
 private:
-  HA_Device_Repository & rep_;
+  HA_Device_Repository &rep_;
 };
 
 int ACE_TMAIN (int, ACE_TCHAR *[])

@@ -21,8 +21,8 @@
 *
 */
 class ClientRequest_Interceptor
-: public virtual PortableInterceptor::ClientRequestInterceptor,
-  public virtual ::CORBA::LocalObject
+  : public virtual PortableInterceptor::ClientRequestInterceptor,
+    public virtual ::CORBA::LocalObject
 {
 public:
 ClientRequest_Interceptor ();
@@ -36,19 +36,19 @@ ClientRequest_Interceptor ();
 char * name () override;
 
 
-void destroy () override;
+  void destroy () override;
 
-void send_poll (PortableInterceptor::ClientRequestInfo_ptr) override;
+  void send_poll (PortableInterceptor::ClientRequestInfo_ptr) override;
 
-void send_request (PortableInterceptor::ClientRequestInfo_ptr ri) override;
+  void send_request (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-void receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri) override;
+  void receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-void receive_other (PortableInterceptor::ClientRequestInfo_ptr ri) override;
+  void receive_other (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
+  void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-static CORBA::Boolean success_flag_;
+  static CORBA::Boolean success_flag_;
 
 private:
 /// Name of the interceptor

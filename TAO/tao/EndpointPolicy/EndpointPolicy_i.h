@@ -55,7 +55,7 @@ public:
   /// Returns the cached policy type for this policy.
   TAO_Cached_Policy_Type _tao_cached_type () const override;
 
-  EndpointPolicy::EndpointList * value () override;
+  EndpointPolicy::EndpointList *value () override;
 
 private:
   /// The attribute

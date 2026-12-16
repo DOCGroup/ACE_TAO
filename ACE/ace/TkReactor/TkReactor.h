@@ -115,7 +115,7 @@ private:
 
   // = Integrate with the X callback function mechanism.
   static void TimerCallbackProc (ClientData cd);
-  static void InputCallbackProc (ClientData cd,int mask);
+  static void InputCallbackProc (ClientData cd, int mask);
 
   /// Deny access since member-wise won't work...
   ACE_TkReactor (const ACE_TkReactor &);

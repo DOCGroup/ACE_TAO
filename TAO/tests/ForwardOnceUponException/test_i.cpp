@@ -9,7 +9,7 @@ extern int raise_exception;
 CORBA::Boolean
 Simple_Server_i::test_is_a (char const * /* type */)
 {
-  ++ this->ncalls_;
+  ++this->ncalls_;
 
   if ((raise_exception & TAO::FOE_OBJECT_NOT_EXIST) == TAO::FOE_OBJECT_NOT_EXIST)
   {

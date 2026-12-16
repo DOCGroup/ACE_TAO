@@ -40,7 +40,7 @@ class CC_Command
   /// Function to look up the lock set we are operating on, or if the
   /// name is "" return the global lock set variable
   CosConcurrencyControl::LockSet_var
-    GetLockSet (char const *lock_set_name);
+    GetLockSet (char const* lock_set_name);
 
   /// Default constructor. We do not want instances of this class
   CC_Command();

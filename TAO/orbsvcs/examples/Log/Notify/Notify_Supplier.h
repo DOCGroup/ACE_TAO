@@ -35,7 +35,7 @@ public:
   Supplier &operator= (Supplier &&) = delete;
   // Destructor.
 
-  int run (int argc, ACE_TCHAR* argv[]);
+  int run (int argc, ACE_TCHAR *argv[]);
   // Run the test
 
 private:
@@ -95,8 +95,8 @@ protected:
 
   // = NotifySubscribe
   void subscription_change (
-        CosNotification::EventTypeSeq const & added,
-        CosNotification::EventTypeSeq const & removed) override;
+        CosNotification::EventTypeSeq const &added,
+        CosNotification::EventTypeSeq const &removed) override;
 
   // = StructuredPushSupplier method
   void disconnect_structured_push_supplier () override;

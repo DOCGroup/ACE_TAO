@@ -43,8 +43,8 @@ ACE::HTBP::Outside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
     {
       token = "GET ";
       if (ACE_OS::strncmp (start,
-                           token.c_str(),
-                           token.length()) != 0)
+                           token.c_str (),
+                           token.length ()) != 0)
         {
           ch->leftovers().length(0);
           errno = EINVAL;

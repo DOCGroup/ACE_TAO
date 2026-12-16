@@ -36,7 +36,7 @@ static int shutdown_server = 0;
 static int
 parse_args (int argc, ACE_TCHAR **argv)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:c:e:w:t:x"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:c:e:w:t:x"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -139,7 +139,7 @@ public:
 
           ACE_DEBUG ((LM_DEBUG, "Client: client loop finished for thread %t @ %T\n"));
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("Exception caught in thread:");
           return -1;
@@ -166,7 +166,7 @@ class Event_Loop_Task : public ACE_Task_Base
 {
 public:
   Event_Loop_Task (CORBA::ORB_ptr orb)
-    :  orb_ (CORBA::ORB::_duplicate (orb)),
+    : orb_ (CORBA::ORB::_duplicate (orb)),
        event_loop_timeout_so_far_ (0)
     {
     }
@@ -199,7 +199,7 @@ public:
 
           ACE_DEBUG ((LM_DEBUG, "Client: Event loop finished for thread %t @ %T\n"));
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("Exception caught in thread:");
           return -1;
@@ -271,7 +271,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           server->shutdown ();
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;

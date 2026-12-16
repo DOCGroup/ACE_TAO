@@ -11,12 +11,7 @@ class MessageImpl : public virtual OBV_Message,
 public:
   MessageImpl();
 
-  MessageImpl(
-    char const* address,
-    char const* user,
-    char const* subject,
-    char const* txt
-    );
+  MessageImpl (char const *address, char const *user, char const *subject, char const *txt);
 
   MessageImpl(
     ::Message::AddrList &address,
@@ -31,19 +26,19 @@ public:
 
   ::CORBA::ValueBase *_copy_value () override;
 
-  ::Message::AddrList* getAddresses() override;
+  ::Message::AddrList *getAddresses () override;
   virtual void addAddress(char const*);
 
-  char* user() override;
+  char *user () override;
   virtual void user(char const*);
 
-  char* subject() override;
+  char *subject () override;
   virtual void subject(char const*);
 
-  char* text() override;
+  char *text () override;
   virtual void text(char const*);
 
-  void print() override;
+  void print () override;
 
 protected:
   ~MessageImpl() override;
@@ -53,10 +48,10 @@ class MessageFactory
   : public virtual CORBA::ValueFactoryBase
 {
 public:
-  static void register_new_factory(CORBA::ORB& orb);
+  static void register_new_factory (CORBA::ORB &orb);
 
 private:
-  CORBA::ValueBase* create_for_unmarshal() override;
+  CORBA::ValueBase *create_for_unmarshal () override;
 };
 
 #endif

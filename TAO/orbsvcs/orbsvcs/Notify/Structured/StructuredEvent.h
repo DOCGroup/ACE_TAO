@@ -42,13 +42,13 @@ public:
   CORBA::Boolean do_match (CosNotifyFilter::Filter_ptr filter) const override;
 
   /// Convert to CosNotification::Structured type
-  void convert (CosNotification::StructuredEvent& notification) const override;
+  void convert (CosNotification::StructuredEvent &notification) const override;
 
   /// Get the event type.
-  TAO_Notify_EventType const& type () const override;
+  TAO_Notify_EventType const &type () const override;
 
   /// Push event to consumer
-  void push (TAO_Notify_Consumer* consumer) const override;
+  void push (TAO_Notify_Consumer *consumer) const override;
 
   /// Push event to the Event_Forwarder interface
   void push (Event_Forwarder::StructuredProxyPushSupplier_ptr forwarder) const override;
@@ -71,7 +71,7 @@ protected:
   TAO_Notify_Event * copy () const override;
 
   /// Structured Event
-  CosNotification::StructuredEvent const* notification_;
+  CosNotification::StructuredEvent const *notification_;
 
   /// Our type.
   TAO_Notify_EventType const type_;

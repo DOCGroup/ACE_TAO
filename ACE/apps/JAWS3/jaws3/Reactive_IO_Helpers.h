@@ -93,8 +93,7 @@ public:
   static JAWS_IO_Reactive_Send * make ( ACE_HANDLE handle
                                       , ACE_Message_Block *mb
                                       , JAWS_Event_Completer *completer
-                                      , void *act
-                                      )
+                                      , void *act)
   {
     return new JAWS_IO_Reactive_Send ( handle
                                      , mb
@@ -109,8 +108,7 @@ public:
                                       , ACE_Message_Block *mb
                                       , JAWS_Event_Completer *completer
                                       , ACE_Time_Value const &tv
-                                      , void *act
-                                      )
+                                      , void *act)
   {
     return new JAWS_IO_Reactive_Send ( handle
                                      , mb
@@ -148,8 +146,7 @@ public:
   static JAWS_IO_Reactive_Recv * make ( ACE_HANDLE handle
                                       , ACE_Message_Block *mb
                                       , JAWS_Event_Completer *completer
-                                      , void *act
-                                      )
+                                      , void *act)
   {
     return new JAWS_IO_Reactive_Recv ( handle
                                      , mb
@@ -164,8 +161,7 @@ public:
                                       , ACE_Message_Block *mb
                                       , JAWS_Event_Completer *completer
                                       , ACE_Time_Value const &tv
-                                      , void *act
-                                      )
+                                      , void *act)
   {
     return new JAWS_IO_Reactive_Recv ( handle
                                      , mb
@@ -209,8 +205,7 @@ public:
                                           , JAWS_Event_Completer *completer
                                           , ACE_Message_Block *header
                                           , ACE_Message_Block *trailer
-                                          , void *act
-                                          )
+                                          , void *act)
   {
     return new JAWS_IO_Reactive_Transmit ( handle
                                          , source
@@ -229,8 +224,7 @@ public:
                                           , ACE_Time_Value const &tv
                                           , ACE_Message_Block *header
                                           , ACE_Message_Block *trailer
-                                          , void *act
-                                          )
+                                          , void *act)
   {
     return new JAWS_IO_Reactive_Transmit ( handle
                                          , source

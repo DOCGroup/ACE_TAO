@@ -36,7 +36,7 @@ class TAO_Notify_Serv_Export TAO_Notify_SupplierAdmin
     public virtual TAO_Notify_Admin
 {
 public:
-  using Ptr = TAO_Notify_Refcountable_Guard_T< TAO_Notify_SupplierAdmin >;
+  using Ptr = TAO_Notify_Refcountable_Guard_T<TAO_Notify_SupplierAdmin>;
 
   TAO_Notify_SupplierAdmin ();
   ~TAO_Notify_SupplierAdmin () override;
@@ -57,7 +57,7 @@ public:
   TAO_Notify::Topology_Object* load_child (
     ACE_CString const &type,
     CORBA::Long id,
-    TAO_Notify::NVPList const& attrs) override;
+    TAO_Notify::NVPList const &attrs) override;
 
   TAO_Notify_ProxyConsumer * find_proxy_consumer (
       TAO_Notify::IdVec & id_path,
@@ -77,7 +77,7 @@ protected:
   obtain_notification_push_consumer_with_qos (
       CosNotifyChannelAdmin::ClientType ctype,
       CosNotifyChannelAdmin::ProxyID_out proxy_id,
-      CosNotification::QoSProperties const & initial_qos) override;
+      CosNotification::QoSProperties const &initial_qos) override;
 
   /// = CosNotifyChannelAdmin::SupplierAdmin methods
   CosNotifyChannelAdmin::AdminID MyID () override;
@@ -105,14 +105,13 @@ protected:
 
   ::CosNotification::QoSProperties* get_qos () override;
 
-  void set_qos (CosNotification::QoSProperties const& qos) override;
+  void set_qos (CosNotification::QoSProperties const &qos) override;
 
   void validate_qos (
-      CosNotification::QoSProperties const & required_qos,
+      CosNotification::QoSProperties const &required_qos,
       CosNotification::NamedPropertyRangeSeq_out available_qos) override;
 
-  void offer_change (CosNotification::EventTypeSeq const & added,
-                     CosNotification::EventTypeSeq const & removed) override;
+  void offer_change (CosNotification::EventTypeSeq const &added, CosNotification::EventTypeSeq const &removed) override;
 
   CosNotifyFilter::FilterID add_filter (
       CosNotifyFilter::Filter_ptr new_filter) override;

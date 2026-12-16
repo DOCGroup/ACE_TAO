@@ -159,7 +159,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
                        ACE_TEXT ("Failed to open connection")), -1);
 
-  ACE_Reactor::instance()->run_reactor_event_loop ();
+  ACE_Reactor::instance ()->run_reactor_event_loop ();
   //run the reactive event loop
 
   handler.wait ();

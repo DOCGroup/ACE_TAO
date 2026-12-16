@@ -150,7 +150,7 @@ TAO_MCAST_Parser::multicast_query (char* & buf,
       if (ACE_OS::strcasecmp (service_name,
                               "NameService") == 0
           && mde.length () != 0)
-        if (multicast_addr.set (mde.c_str()) == -1)
+        if (multicast_addr.set (mde.c_str ()) == -1)
           {
             TAOLIB_ERROR ((LM_ERROR,
                         ACE_TEXT("ORB.cpp: Multicast address setting failed\n")));

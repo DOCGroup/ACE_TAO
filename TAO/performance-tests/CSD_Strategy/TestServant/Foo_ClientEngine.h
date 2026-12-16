@@ -22,12 +22,12 @@ public:
   Foo_ClientEngine &operator= (Foo_ClientEngine const &) = delete;
   Foo_ClientEngine &operator= (Foo_ClientEngine &&) = delete;
 
-  bool execute(unsigned num_loops) override;
+  bool execute (unsigned num_loops) override;
 
-  static void expected_results(Foo_Statistics& stats);
+  static void expected_results (Foo_Statistics& stats);
 
 private:
-  Foo_var  obj_;
+  Foo_var obj_;
   unsigned client_id_;
 };
 

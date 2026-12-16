@@ -8,9 +8,9 @@ void Graph::graph (char *filename, Graphable_Element_List &data)
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Save graph to %C\n"), filename));
 
   char h[10][10];
-  for (int n = 0 ; n < 10 ; ++n )
+  for (int n = 0; n < 10; ++n)
     {
-      for (int j = 0; j < 10; ++j )
+      for (int j = 0; j < 10; ++j)
         {
           h[n][j] = ' ';
         }
@@ -32,7 +32,7 @@ void Graph::graph (char *filename, Graphable_Element_List &data)
         }
     }
 
-  for (int m = 0 ; m < 10 ; ++m)
+  for (int m = 0; m < 10; ++m)
     {
       ACE_DEBUG ((LM_INFO, ACE_TEXT ("%d  "), l[m]));
 

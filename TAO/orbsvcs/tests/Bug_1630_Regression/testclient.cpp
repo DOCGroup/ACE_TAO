@@ -67,27 +67,27 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // ... which are: in char p1...
       //
-      parameters[0].name = CORBA::string_dup("p1") ;
+      parameters[0].name = CORBA::string_dup ("p1");
       parameters[0].type_def =
          CORBA::PrimitiveDef::_duplicate( charPrimitive.in() ) ;
       parameters[0].type = charPrimitive->type() ;
-      parameters[0].mode = CORBA::PARAM_IN ;
+      parameters[0].mode = CORBA::PARAM_IN;
 
       // ...out long p2...
       //
-      parameters[1].name = CORBA::string_dup("p2") ;
+      parameters[1].name = CORBA::string_dup ("p2");
       parameters[1].type_def =
          CORBA::PrimitiveDef::_duplicate( longPrimitive.in() ) ;
       parameters[1].type = longPrimitive->type() ;
-      parameters[1].mode = CORBA::PARAM_OUT ;
+      parameters[1].mode = CORBA::PARAM_OUT;
 
       // ...and inout short p3
       //
-      parameters[2].name = CORBA::string_dup("p3") ;
+      parameters[2].name = CORBA::string_dup ("p3");
       parameters[2].type_def =
          CORBA::PrimitiveDef::_duplicate( shortPrimitive.in() ) ;
       parameters[2].type = shortPrimitive->type() ;
-      parameters[2].mode = CORBA::PARAM_INOUT ;
+      parameters[2].mode = CORBA::PARAM_INOUT;
 
       // ...and no exceptions...
       //
@@ -206,7 +206,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (failed)
       {
-         return 1 ;
+        return 1;
       }
       ACE_DEBUG((LM_DEBUG, ". seems OK\n"));
    }
@@ -222,5 +222,5 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
    }
 
 
-   return 0 ;
+  return 0;
 }

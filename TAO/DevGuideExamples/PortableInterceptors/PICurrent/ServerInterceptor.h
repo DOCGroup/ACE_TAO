@@ -7,7 +7,7 @@
 class ServerInterceptor
 : public PortableInterceptor::ServerRequestInterceptor
 {
- public:
+public:
   ServerInterceptor ();
   ~ServerInterceptor () override;
   ServerInterceptor (ServerInterceptor const &) = delete;
@@ -15,7 +15,7 @@ class ServerInterceptor
   ServerInterceptor &operator= (ServerInterceptor const &) = delete;
   ServerInterceptor &operator= (ServerInterceptor &&) = delete;
 
-  char * name () override;
+  char *name () override;
 
   void destroy () override;
 

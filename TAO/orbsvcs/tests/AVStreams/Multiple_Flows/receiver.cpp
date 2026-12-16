@@ -30,8 +30,7 @@ Receiver_StreamEndPoint::get_callback (char const *flow_name,
 }
 
 int
-Receiver_StreamEndPoint::set_protocol_object (char const * flowname,
-                                              TAO_AV_Protocol_Object *object)
+Receiver_StreamEndPoint::set_protocol_object (char const *flowname, TAO_AV_Protocol_Object *object)
 {
   // Set the sender protocol object corresponding to the transport
   // protocol selected.
@@ -143,7 +142,7 @@ Receiver::parse_args (int argc,
   ACE_Get_Opt opts (argc, argv, ACE_TEXT("f:r:d"));
 
   int c;
-  while ((c= opts ()) != -1)
+  while ((c = opts ()) != -1)
     {
       switch (c)
         {
@@ -215,7 +214,7 @@ Receiver::init (int argc,
   return 0;
 }
 
-TAO_AV_Protocol_Object*
+TAO_AV_Protocol_Object *
 Receiver::protocol_object ()
 {
   return this->protocol_object_;
@@ -264,7 +263,7 @@ ACE_TMAIN (int argc,
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("receiver::init");
       return -1;
@@ -276,5 +275,6 @@ ACE_TMAIN (int argc,
 }
 
 #if defined (ACE_HAS_EXPLICIT_STATIC_TEMPLATE_MEMBER_INSTANTIATION)
-template ACE_Unmanaged_Singleton<Receiver, ACE_Null_Mutex> *ACE_Unmanaged_Singleton<Receiver, ACE_Null_Mutex>::singleton_;
+template ACE_Unmanaged_Singleton<Receiver, ACE_Null_Mutex> *
+ACE_Unmanaged_Singleton<Receiver, ACE_Null_Mutex>::singleton_;
 #endif /* ACE_HAS_EXPLICIT_STATIC_TEMPLATE_MEMBER_INSTANTIATION */

@@ -148,7 +148,7 @@ protected:
   CORBA::Any remainder_of_body_;
 
   /// The result of a non_boolean operation.
-  ACE_Unbounded_Queue <TAO_ETCL_Literal_Constraint> queue_;
+  ACE_Unbounded_Queue<TAO_ETCL_Literal_Constraint> queue_;
 
   /// Holder for a value found in the event fields filterable_data,
   /// variable_header or remainder_of_body.

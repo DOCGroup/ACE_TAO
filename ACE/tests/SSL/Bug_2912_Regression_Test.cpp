@@ -241,14 +241,12 @@ public:
   ~Server_Service_Handler () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  void open (ACE_HANDLE h, ACE_Message_Block&) override;
+  void open (ACE_HANDLE h, ACE_Message_Block &) override;
   //FUZZ: enable check_for_lack_ACE_OS
 
-  void handle_read_stream (
-    const ACE_Asynch_Read_Stream::Result &result) override;
+  void handle_read_stream (const ACE_Asynch_Read_Stream::Result &result) override;
 
-  void handle_write_stream (
-    const ACE_Asynch_Write_Stream::Result &result) override;
+  void handle_write_stream (const ACE_Asynch_Write_Stream::Result &result) override;
 
   void handle_wakeup () override;
 
@@ -677,14 +675,12 @@ public:
   ~Client_Service_Handler () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  void open (ACE_HANDLE h, ACE_Message_Block&) override;
+  void open (ACE_HANDLE h, ACE_Message_Block &) override;
   //FUZZ: enable check_for_lack_ACE_OS
 
-  void handle_read_stream (
-    const ACE_Asynch_Read_Stream::Result &result) override;
+  void handle_read_stream (const ACE_Asynch_Read_Stream::Result &result) override;
 
-  void handle_write_stream (
-    const ACE_Asynch_Write_Stream::Result &result) override;
+  void handle_write_stream (const ACE_Asynch_Write_Stream::Result &result) override;
 
   void handle_wakeup () override;
 
@@ -1031,7 +1027,7 @@ public:
   int validate_connection (
     const ACE_Asynch_Connect::Result& result,
     const ACE_INET_Addr &remote,
-    const ACE_INET_Addr& local) override;
+    const ACE_INET_Addr &local) override;
 
   int safe_to_delete () const;
 
@@ -1040,7 +1036,7 @@ public:
 protected:
   void handle_connect (const ACE_Asynch_Connect::Result &result) override;
 
-  Client_Service_Handler* make_handler () override;
+  Client_Service_Handler *make_handler () override;
 
   mutable ACE_SYNCH_RECURSIVE_MUTEX  mtx_;
   Client_Service_Handler *service_handler_;

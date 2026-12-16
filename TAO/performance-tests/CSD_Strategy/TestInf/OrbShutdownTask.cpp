@@ -12,15 +12,15 @@ OrbShutdownTask::OrbShutdownTask()
 }
 
 void
-OrbShutdownTask::orb(CORBA::ORB_ptr orb)
+OrbShutdownTask::orb (CORBA::ORB_ptr orb)
 {
-  this->orb_ = CORBA::ORB::_duplicate(orb);
+  this->orb_ = CORBA::ORB::_duplicate (orb);
 }
 
 int
-OrbShutdownTask::open(void*)
+OrbShutdownTask::open (void *)
 {
-  if (this->activate(THR_NEW_LWP | THR_JOINABLE, 1) != 0)
+  if (this->activate (THR_NEW_LWP | THR_JOINABLE, 1) != 0)
     {
       //FUZZ: disable check_for_lack_ACE_OS
       // Assumes that when activate returns non-zero return code that
@@ -35,7 +35,7 @@ OrbShutdownTask::open(void*)
 }
 
 int
-OrbShutdownTask::svc()
+OrbShutdownTask::svc ()
 {
   try
   {
@@ -52,7 +52,7 @@ OrbShutdownTask::svc()
 }
 
 int
-OrbShutdownTask::close(u_long)
+OrbShutdownTask::close (u_long)
 {
   return 0;
 }

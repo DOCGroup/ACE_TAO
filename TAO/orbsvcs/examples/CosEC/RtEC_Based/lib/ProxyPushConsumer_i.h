@@ -43,7 +43,7 @@ public:
   void disconnect_push_consumer () override;
 
   /// Connects a push supplier.
-  void connect_push_supplier(CosEventComm::PushSupplier_ptr push_supplier) override;
+  void connect_push_supplier (CosEventComm::PushSupplier_ptr push_supplier) override;
 
 private:
   /// Returns 0 if a push_supplier is already connected to this

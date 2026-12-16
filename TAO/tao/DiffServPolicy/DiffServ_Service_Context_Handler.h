@@ -25,9 +25,9 @@ public:
   TAO_DiffServ_Service_Context_Handler &operator= (TAO_DiffServ_Service_Context_Handler &&) = delete;
   TAO_DiffServ_Service_Context_Handler () = default;
 
-  int process_service_context (TAO_Transport& transport,
-                                       IOP::ServiceContext const& context,
-                                       TAO_ServerRequest *request) override;
+  int process_service_context (TAO_Transport &transport,
+                               IOP::ServiceContext const &context,
+                               TAO_ServerRequest *request) override;
   int generate_service_context (
     TAO_Stub *stub,
     TAO_Transport &transport,

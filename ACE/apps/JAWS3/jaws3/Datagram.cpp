@@ -13,8 +13,7 @@ void
 JAWS_Datagram::accept ( ACE_Addr const &local_sap
                       , ACE_SOCK_Dgram &new_dgram
                       , JAWS_Event_Completer *completer
-                      , void *act
-                      )
+                      , void *act)
 {
   this->impl_->accept (local_sap, new_dgram, completer, act);
 }
@@ -23,8 +22,7 @@ void
 JAWS_Datagram::connect ( ACE_Addr const &remote_sap
                        , ACE_SOCK_Dgram &new_dgram
                        , JAWS_Event_Completer *completer
-                       , void *act
-                       )
+                       , void *act)
 {
   this->impl_->connect (remote_sap, new_dgram, completer, act);
 }
@@ -34,8 +32,7 @@ JAWS_Datagram::connect ( ACE_Addr const &remote_sap
                        , ACE_SOCK_Dgram &new_dgram
                        , ACE_Addr const &local_sap
                        , JAWS_Event_Completer *completer
-                       , void *act
-                       )
+                       , void *act)
 {
   this->impl_->connect (remote_sap, new_dgram, local_sap, completer, act);
 }
@@ -45,8 +42,7 @@ JAWS_Datagram::accept ( ACE_Addr const &local_sap
                       , ACE_SOCK_Dgram &new_dgram
                       , JAWS_Event_Completer *completer
                       , ACE_Time_Value const &timeout
-                      , void *act
-                      )
+                      , void *act)
 {
   this->impl_->accept (local_sap, new_dgram, completer, timeout, act);
 }
@@ -56,8 +52,7 @@ JAWS_Datagram::connect ( ACE_Addr const &remote_sap
                        , ACE_SOCK_Dgram &new_dgram
                        , JAWS_Event_Completer *completer
                        , ACE_Time_Value const &timeout
-                       , void *act
-                       )
+                       , void *act)
 {
   this->impl_->connect (remote_sap, new_dgram, completer, timeout, act);
 }
@@ -68,8 +63,7 @@ JAWS_Datagram::connect ( ACE_Addr const &remote_sap
                        , ACE_Addr const &local_sap
                        , JAWS_Event_Completer *completer
                        , ACE_Time_Value const &timeout
-                       , void *act
-                       )
+                       , void *act)
 {
   this->impl_->connect ( remote_sap
                        , new_dgram

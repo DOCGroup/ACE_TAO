@@ -16,7 +16,7 @@ TAO_FT_Naming_Service::TAO_FT_Naming_Service ()
 }
 
 // Constructor taking command-line arguments.
-TAO_FT_Naming_Service::TAO_FT_Naming_Service (int argc, ACE_TCHAR* argv[])
+TAO_FT_Naming_Service::TAO_FT_Naming_Service (int argc, ACE_TCHAR * argv[])
   : time_ (0),
     num_threads_ (1)
 {
@@ -25,7 +25,7 @@ TAO_FT_Naming_Service::TAO_FT_Naming_Service (int argc, ACE_TCHAR* argv[])
 
 // Initialize the state of the TAO_FT_Naming_Service object
 int
-TAO_FT_Naming_Service::init (int argc, ACE_TCHAR* argv[])
+TAO_FT_Naming_Service::init (int argc, ACE_TCHAR * argv[])
 {
   try
     {
@@ -50,7 +50,7 @@ TAO_FT_Naming_Service::init (int argc, ACE_TCHAR* argv[])
       if (result == -1)
         return result;
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("TAO_FT_Naming_Service::init");
       return -1;
@@ -60,7 +60,7 @@ TAO_FT_Naming_Service::init (int argc, ACE_TCHAR* argv[])
 }
 
 int
-TAO_FT_Naming_Service::parse_args (int &argc, ACE_TCHAR* argv[])
+TAO_FT_Naming_Service::parse_args (int & argc, ACE_TCHAR * argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("-t:n:"));
   int c;
@@ -78,7 +78,7 @@ TAO_FT_Naming_Service::parse_args (int &argc, ACE_TCHAR* argv[])
             // Remove the option '-t' from argv []
             // to avoid any confusion that might result.
             for (int i = get_opts.opt_ind (); i != argc; ++i)
-              argv [i-2 ] = argv [i];
+              argv[i - 2] = argv[i];
 
             // Decrement the value of argc to reflect the removal
             // of '-t' option.
@@ -94,7 +94,7 @@ TAO_FT_Naming_Service::parse_args (int &argc, ACE_TCHAR* argv[])
             // Remove the option '-n' from argv []
             // to avoid any confusion that might result.
             for (int i = get_opts.opt_ind (); i != argc; ++i)
-              argv [i-2 ] = argv [i];
+              argv[i - 2] = argv[i];
 
             // Decrement the value of argc to reflect the removal
             // of '-n' option.
@@ -141,7 +141,7 @@ public:
         }
     }
 
-  return 0;
+    return 0;
   }
 
 private:
@@ -154,7 +154,7 @@ TAO_FT_Naming_Service::run ()
 {
   ORB_Runner runner (this->orb_.in(), time_);
   if (this->num_threads_ == 1)
-    return runner.svc();
+    return runner.svc ();
   else
     {
       int grpid = runner.activate ( THR_NEW_LWP | THR_JOINABLE | THR_INHERIT_SCHED,
@@ -166,7 +166,7 @@ TAO_FT_Naming_Service::run ()
                           ACE_TEXT ("thread acitvation")));
           return -1;
         }
-      runner.wait();
+      runner.wait ();
     }
   return 0;
 }
@@ -183,7 +183,7 @@ TAO_FT_Naming_Service::shutdown ()
 int
 TAO_FT_Naming_Service::fini ()
 {
-  this->my_naming_server_.fini();
+  this->my_naming_server_.fini ();
 
   try
   {
@@ -193,7 +193,7 @@ TAO_FT_Naming_Service::fini ()
         this->orb_->destroy ();
       }
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
   {
     ex._tao_print_exception ("TAO_FT_Naming_Service::fini");
     return -1;

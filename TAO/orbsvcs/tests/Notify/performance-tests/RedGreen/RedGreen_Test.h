@@ -182,7 +182,7 @@ public:
   CosNotifyChannelAdmin::StructuredProxyPushSupplier_ptr get_proxy_supplier ();
 
   /// Accumulate the throughput statistics into @a throughput
-  void accumulate_into (ACE_Throughput_Stats &throughput) const;
+  void accumulate_into (ACE_Throughput_Stats& throughput) const;
 
   /// Accumulate the throughput statistics into <throughput>
   void dump_stats (ACE_TCHAR const* msg,
@@ -231,8 +231,7 @@ public:
   SlowConsumer& operator= (SlowConsumer const&) = delete;
   SlowConsumer& operator= (SlowConsumer&&) = delete;
 
-  void push_structured_event (
-      CosNotification::StructuredEvent const & notification) override;
+  void push_structured_event (CosNotification::StructuredEvent const& notification) override;
 };
 
 /// A supplier for the RedGreen_Test example.
@@ -257,7 +256,7 @@ public:
   virtual void send_event (CosNotification::StructuredEvent& event);
 
   /// Accumulate the throughput statistics into <throughput>
-  void accumulate_into (ACE_Throughput_Stats &throughput) const;
+  void accumulate_into (ACE_Throughput_Stats& throughput) const;
 
   /// Accumulate the throughput statistics into <throughput>
   void dump_stats (ACE_TCHAR const* msg,

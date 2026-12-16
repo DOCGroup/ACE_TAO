@@ -40,7 +40,7 @@ public:
   }
 
 private:
-  ExitHandler& eh_;
+  ExitHandler &eh_;
 };
 // Listing 2
 // Listing 3 code/ch13

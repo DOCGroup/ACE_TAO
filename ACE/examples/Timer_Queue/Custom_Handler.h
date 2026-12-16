@@ -35,8 +35,7 @@ class Custom_Handler
         void set_id (int id);
 
         // Call back hook.
-        virtual int on_timeout(ACE_Time_Value const &current_time,
-                             void const *arg);
+        virtual int on_timeout (ACE_Time_Value const &current_time, void const *arg);
 
     private:
         // Store the expected time of expiration, it is used to print a nice
@@ -70,50 +69,46 @@ class ACE_Svc_Export Custom_Handler_Upcall
         Custom_Handler_Upcall &operator= (Custom_Handler_Upcall &&) = delete;
 
         // This method is called when a timer is registered.
-        int registration(TTimerQueue& timer_queue,
-                         Custom_Handler* handler,
-                         void const* arg);
+        int registration (TTimerQueue &timer_queue, Custom_Handler *handler, void const *arg);
 
         /// This method is called before the timer expires.
-        int preinvoke(TTimerQueue& timer_queue,
-                      Custom_Handler* handler,
-                      void const* arg,
+        int preinvoke (TTimerQueue &timer_queue,
+                      Custom_Handler *handler,
+                      void const *arg,
                       int recurring_timer,
-                      ACE_Time_Value const& cur_time,
-                      void const*& upcall_act);
+                      ACE_Time_Value const &cur_time,
+                      void const *&upcall_act);
 
         /// This method is called when the timer expires.
-        int timeout (TTimerQueue& timer_queue,
-                     Custom_Handler* handler,
-                     void const* arg,
+        int timeout (TTimerQueue &timer_queue,
+                     Custom_Handler *handler,
+                     void const *arg,
                      int recurring_timer,
-                     ACE_Time_Value const& cur_time);
+                     ACE_Time_Value const &cur_time);
 
         /// This method is called after the timer expires.
-        int postinvoke(TTimerQueue& timer_queue,
-                       Custom_Handler* handler,
-                       void const* arg,
+        int postinvoke (TTimerQueue &timer_queue,
+                       Custom_Handler *handler,
+                       void const *arg,
                        int recurring_timer,
-                       ACE_Time_Value const& cur_time,
-                       void const* upcall_act);
+                       ACE_Time_Value const &cur_time,
+                       void const *upcall_act);
 
         /// This method is called when a handler is canceled
-        int cancel_type(TTimerQueue& timer_queue,
-                        Custom_Handler* handler,
+        int cancel_type (TTimerQueue &timer_queue,
+                        Custom_Handler *handler,
                         int dont_call,
-                        int& requires_reference_counting);
+                        int &requires_reference_counting);
 
         /// This method is called when a timer is canceled
-        int cancel_timer(TTimerQueue& timer_queue,
-                         Custom_Handler* handler,
+        int cancel_timer (TTimerQueue &timer_queue,
+                         Custom_Handler *handler,
                          int dont_call,
                          int requires_reference_counting);
 
         /// This method is called when the timer queue is destroyed and
         /// the timer is still contained in it
-        int deletion(TTimerQueue& timer_queue,
-                     Custom_Handler* handler,
-                     void const* arg);
+        int deletion (TTimerQueue &timer_queue, Custom_Handler *handler, void const *arg);
 };
 
 #endif

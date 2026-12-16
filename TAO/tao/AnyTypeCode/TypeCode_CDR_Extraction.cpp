@@ -172,7 +172,7 @@ namespace
           }
       }
 
-    return (tcs.size () > 0) ;
+    return (tcs.size () > 0);
   }
 
   // For TC_Info_List whose elements are duplicated prior to addition,
@@ -540,9 +540,10 @@ TAO::TypeCodeFactory::tc_struct_factory (CORBA::TCKind kind,
     }
 
   CORBA::TypeCode_ptr dup_tc = CORBA::TypeCode::_duplicate(tc);
-  if (!add_to_tc_info_list(dup_tc, direct_infos)) {
-    return false;
-  }
+  if (!add_to_tc_info_list(dup_tc, direct_infos))
+    {
+      return false;
+    }
 
   return true;
 }
@@ -821,9 +822,10 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
     }
 
   CORBA::TypeCode_ptr dup_tc = CORBA::TypeCode::_duplicate(tc);
-  if (!add_to_tc_info_list(dup_tc, direct_infos)) {
-    return false;
-  }
+  if (!add_to_tc_info_list(dup_tc, direct_infos))
+    {
+      return false;
+    }
 
   return true;
 }
@@ -1196,9 +1198,10 @@ TAO::TypeCodeFactory::tc_value_factory (CORBA::TCKind kind,
     }
 
   CORBA::TypeCode_ptr dup_tc = CORBA::TypeCode::_duplicate(tc);
-  if (!add_to_tc_info_list(dup_tc, direct_infos)) {
-    return false;
-  }
+  if (!add_to_tc_info_list(dup_tc, direct_infos))
+    {
+      return false;
+    }
   return true;
 }
 
@@ -1395,9 +1398,9 @@ namespace
       // lists, meaning they are encoded as CDR encapsulations.
       TAO_InputCDRByteOrderGuard boguard (indir_stream);
       if (!start_cdr_encap_extraction (indir_stream))
-      {
-        return false;
-      }
+        {
+          return false;
+        }
 
     /**
      * @todo Recursive TypeCode demarshaling is currently suboptimal
@@ -1496,15 +1499,17 @@ operator>> (TAO_InputCDR & cdr, CORBA::TypeCode_ptr & tc)
   TAO::TypeCodeFactory::TC_Info_List indirect_infos;
   TAO::TypeCodeFactory::TC_Info_List direct_infos;
 
-  if (!tc_demarshal (cdr, tc, indirect_infos, direct_infos)) {
-    cleanup_tc_info_list(direct_infos);
-    return false;
-  }
+  if (!tc_demarshal (cdr, tc, indirect_infos, direct_infos))
+    {
+      cleanup_tc_info_list(direct_infos);
+      return false;
+    }
 
-  if (indirect_infos.size() == 0) {
-    cleanup_tc_info_list(direct_infos);
-    return true;
-  }
+  if (indirect_infos.size () == 0)
+    {
+      cleanup_tc_info_list(direct_infos);
+      return true;
+    }
 
   for (size_t i = 0; i < direct_infos.size(); ++i) {
     CORBA::TypeCode_ptr& tc_direct = direct_infos[i].type;

@@ -84,7 +84,7 @@ public:
   /**
    * Accessor for the stored ORB core reference
    */
- TAO_ORB_Core & orb_core() const;
+  TAO_ORB_Core &orb_core () const;
 
 protected:
   virtual void validate_impl (TAO_Policy_Set &policies) = 0;

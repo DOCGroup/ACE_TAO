@@ -57,13 +57,11 @@ public:
   CORBA::Policy_ptr get_effective_policy (CORBA::PolicyType type) override;
 
   /// Add the given tagged component to all profiles.
-  void add_ior_component (IOP::TaggedComponent const& component) override;
+  void add_ior_component (IOP::TaggedComponent const &component) override;
 
   /// Add the given tagged component to all profiles matching the given
   /// ProfileId.
-  void add_ior_component_to_profile (
-      IOP::TaggedComponent const& component,
-      IOP::ProfileId profile_id) override;
+  void add_ior_component_to_profile (IOP::TaggedComponent const &component, IOP::ProfileId profile_id) override;
 
   char * manager_id () override;
 
@@ -73,8 +71,7 @@ public:
 
   PortableInterceptor::ObjectReferenceFactory *current_factory () override;
 
-  void current_factory (
-      PortableInterceptor::ObjectReferenceFactory * current_factory) override;
+  void current_factory (PortableInterceptor::ObjectReferenceFactory *current_factory) override;
 
   //@}
 

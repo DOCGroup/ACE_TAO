@@ -27,7 +27,7 @@ ImR_Activator_Loader::init (int argc, ACE_TCHAR *argv[])
 
       // Create a thread in which to run the service
       ACE_ASSERT (this->runner_.get () == nullptr);
-      this->runner_= std::make_unique<ImR_Activator_ORB_Runner> (*this);
+      this->runner_ = std::make_unique<ImR_Activator_ORB_Runner> (*this);
       this->runner_->activate ();
     }
   catch (CORBA::Exception const&)

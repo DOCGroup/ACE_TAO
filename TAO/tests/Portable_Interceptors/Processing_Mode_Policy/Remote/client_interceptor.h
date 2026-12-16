@@ -41,8 +41,7 @@ public:
 
   void send_request (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  void receive_other (
-        PortableInterceptor::ClientRequestInfo_ptr) override;
+  void receive_other (PortableInterceptor::ClientRequestInfo_ptr) override;
 
   void receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 

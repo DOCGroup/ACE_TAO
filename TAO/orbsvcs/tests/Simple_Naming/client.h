@@ -333,7 +333,7 @@ public:
   int run ();
 
   /// Initialize the client communication endpoint with server.
-  int init (int argc, ACE_TCHAR** argv);
+  int init (int argc, ACE_TCHAR **argv);
 
   /// @name Symbolic ids
   /// @{

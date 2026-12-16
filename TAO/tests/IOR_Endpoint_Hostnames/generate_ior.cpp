@@ -12,7 +12,7 @@ const ACE_TCHAR *ior_output_file = ACE_TEXT ("test.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -36,7 +36,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -46,8 +46,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var rp =
-        PortableServer::POA::_narrow(poa_object.in());
-      if  (CORBA::is_nil (rp.in()))
+        PortableServer::POA::_narrow (poa_object.in ());
+      if (CORBA::is_nil (rp.in ()))
         ACE_ERROR_RETURN ((LM_ERROR, "(%P|%t) panic: nil root poa\n"), 1);
 
       if (parse_args (argc, argv) != 0)
@@ -74,10 +74,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_OS::fprintf (output_file, "%s", ior.in ());
       ACE_OS::fclose (output_file);
 
-      orb->shutdown();
-      orb->destroy();
+      orb->shutdown ();
+      orb->destroy ();
     }
-  catch (CORBA::Exception const& e)
+  catch (CORBA::Exception const &e)
     {
       e._tao_print_exception ("Caught exception:");
     }

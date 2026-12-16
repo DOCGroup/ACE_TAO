@@ -54,7 +54,7 @@ public:
   Measuring_Task &operator= (Measuring_Task const &) = delete;
   Measuring_Task &operator= (Measuring_Task &&) = delete;
 
-  int svc() override;
+  int svc () override;
 
   ACE_Sample_History sample_history;
 

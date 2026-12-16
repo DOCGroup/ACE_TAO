@@ -15,8 +15,8 @@
 
 using namespace ACE_VERSIONED_NAMESPACE_NAME::ACE::Monitor_Control;
 
-ACE_TCHAR const *ior_input_file = ACE_TEXT("file://test.ior");
-ACE_TCHAR const *monitor_output_file = ACE_TEXT("monitor.ior");
+ACE_TCHAR const *ior_input_file = ACE_TEXT ("file://test.ior");
+ACE_TCHAR const *monitor_output_file = ACE_TEXT ("monitor.ior");
 
 /// Runs the ORB in a separate thread so we can listen
 /// for calls on our MC interface without blocking.

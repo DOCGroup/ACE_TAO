@@ -202,7 +202,7 @@ public:
   void disconnect ();
 
   /// Receives callbacks for the PushConsumer role.
-  void push (RtecEventComm::EventSet const &events) override;
+  void push (RtecEventComm::EventSet const& events) override;
   void disconnect_push_consumer () override;
 
 private:
@@ -248,7 +248,7 @@ public:
                       RtecEventComm::EventSet const& event);
 
   /// Returns the federation description.
-  ECM_Federation const *federation () const;
+  ECM_Federation const* federation () const;
 
   /// Connects the UDP receiver to the Event Channel.
   void open_receiver (RtecEventChannelAdmin::EventChannel_ptr ec,
@@ -277,7 +277,7 @@ public:
   CORBA::ULong consumer_ipaddr (CORBA::ULong i) const;
 
 private:
-  ECM_Federation *federation_;
+  ECM_Federation* federation_;
   // The description of the events we send and receive.
 
   ECM_Driver *driver_;
@@ -410,8 +410,7 @@ private:
   int parse_config_file ();
   // parse the command line arguments
 
-  int parse_name_list (FILE* file, int n, char** names,
-                       char const* error_msg);
+  int parse_name_list (FILE* file, int n, char** names, char const *error_msg);
 
   /// Skips blank characters in the file.
   int skip_blanks (FILE* file,

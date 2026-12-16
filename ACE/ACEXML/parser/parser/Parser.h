@@ -185,7 +185,7 @@ protected:
    *  Parse a content declaration.
    *
    */
-  int parse_content (ACEXML_Char const* startname, ACEXML_Char const*& ns_uri,
+  int parse_content (ACEXML_Char const *startname, ACEXML_Char const *&ns_uri,
                      ACEXML_Char const*& ns_lname, int ns_flag);
 
   /**
@@ -563,19 +563,19 @@ private:
    * Dispatch errors to ErrorHandler.
    *
    */
-  void error (ACEXML_Char const* msg);
+  void error (ACEXML_Char const *msg);
 
   /**
    * Dispatch warnings to ErrorHandler.
    *
    */
-  void warning (ACEXML_Char const* msg);
+  void warning (ACEXML_Char const *msg);
 
   /**
    * Dispatch fatal errors to ErrorHandler.
    *
    */
-  void fatal_error (ACEXML_Char const* msg);
+  void fatal_error (ACEXML_Char const *msg);
 
   /**
    * Dispatch prefix mapping calls to the ContentHandler.
@@ -584,13 +584,11 @@ private:
    * @param uri Namespace URI
    * @param start true => startPrefixMapping, false => endPrefixMapping
    */
-  void prefix_mapping (ACEXML_Char const* prefix,
-                       ACEXML_Char const* uri,
-                       int start);
+  void prefix_mapping (ACEXML_Char const *prefix, ACEXML_Char const *uri, int start);
   /**
    *  Parse a keyword.
    */
-  int parse_token (ACEXML_Char const* keyword);
+  int parse_token (ACEXML_Char const *keyword);
 
   /**
    *  Push the current context on to the stack.
@@ -607,15 +605,13 @@ private:
    *  Create a new ACEXML_CharStream from @a systemId and @a publicId and
    *  replace the current input stream with the newly created stream.
    */
-  virtual int switch_input (ACEXML_CharStream* cstream,
-                            ACEXML_Char const* systemId,
+  virtual int switch_input (ACEXML_CharStream* cstream, ACEXML_Char const *systemId,
                             ACEXML_Char const* publicId = nullptr);
   /**
    *  Create a new ACEXML_InputSource from @a systemId and @a publicId and
    *  replace the current input source with the newly created InputSource.
    */
-  virtual int switch_input (ACEXML_InputSource* input,
-                            ACEXML_Char const* systemId,
+  virtual int switch_input (ACEXML_InputSource* input, ACEXML_Char const *systemId,
                             ACEXML_Char const* publicId = nullptr);
 
   /**

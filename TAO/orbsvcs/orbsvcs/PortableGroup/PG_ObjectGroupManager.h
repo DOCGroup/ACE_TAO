@@ -102,9 +102,7 @@ public:
    * TAO-specific extension.
    * Return the ObjectGroup reference for the given ObjectGroupId.
    */
-   PortableGroup::ObjectGroup_ptr get_object_group_ref_from_id (
-        PortableGroup::ObjectGroupId group_id
-      ) override;
+  PortableGroup::ObjectGroup_ptr get_object_group_ref_from_id (PortableGroup::ObjectGroupId group_id) override;
 
   /// @}
 
@@ -130,7 +128,7 @@ public:
    */
   PortableGroup::ObjectGroup_ptr create_object_group (
     CORBA::ULong group_id,
-    PortableServer::ObjectId const &oid,
+    PortableServer::ObjectId const & oid,
     char const * type_id,
     PortableGroup::Criteria const & the_criteria);
 
@@ -187,7 +185,7 @@ public:
   void remove_inactive_members ();
 
   /// Validate all active members.
-  void validate_members (CORBA::ORB_ptr orb, TimeBase::TimeT const& timeout);
+  void validate_members (CORBA::ORB_ptr orb, TimeBase::TimeT const & timeout);
 
 protected:
   /// Underlying and non-locking implementation of the add_member()
@@ -242,9 +240,7 @@ private:
   TAO_PG_MemberInfo_Set get_members (bool is_alive);
 
   /// Ping the remote to verify the connections.
-  bool ping (CORBA::ORB_ptr orb,
-             CORBA::Object_var& obj,
-             TimeBase::TimeT const& tt);
+  bool ping (CORBA::ORB_ptr orb, CORBA::Object_var& obj, TimeBase::TimeT const & tt);
 
   /// Reference to the POA that created the object group references.
   PortableServer::POA_var poa_;

@@ -33,7 +33,8 @@
 //
 // SNMPv1 Trap Application
 //
-class trapapp {
+class trapapp
+{
 public:
   trapapp (trapapp &&) = delete;
   trapapp &operator= (trapapp const &) = delete;
@@ -41,7 +42,7 @@ public:
   trapapp(int argc, char **argv); // process command line args
   int valid() const;             // verify transaction can proceed
   int run();                     //  issue transaction
-  static void usage();           // operator help message
+  static void usage ();           // operator help message
 
 private:
   trapapp(trapapp const&);
@@ -63,7 +64,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (get.valid())
      return get.run();
   else
-    trapapp::usage();
+    trapapp::usage ();
   return 1;
 }
 
@@ -95,7 +96,7 @@ trapapp::trapapp(int argc, char *argv[]): valid_(0)
        {
        case 'c': // community string
          community_ = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg());
-         target_.set_read_community(community_);
+         target_.set_read_community (community_);
          break;
 
        case 'e': // trap oid to send
@@ -110,26 +111,26 @@ trapapp::trapapp(int argc, char *argv[]): valid_(0)
          break;
        }
 
-   if (ent.valid())
-      pdu_.set_notify_enterprise( ent); // set up the enterprise of the trap
+   if (ent.valid ())
+      pdu_.set_notify_enterprise (ent); // set up the enterprise of the trap
    else
-      pdu_.set_notify_enterprise( def_ent_oid);
+      pdu_.set_notify_enterprise (def_ent_oid);
 
-  if (trap.valid())
-     pdu_.set_notify_id( trap);          // set the id of the trap
+  if (trap.valid ())
+     pdu_.set_notify_id (trap); // set the id of the trap
   else
-     pdu_.set_notify_id( coldStart);      // set the id of the trap
+     pdu_.set_notify_id (coldStart); // set the id of the trap
 
   Oid detail_oid("1.3.6.1.4.1.11.2.16.2");
   OctetStr detail_value("SNMP++ Trap Send Test");
-  Vb vb(detail_oid, detail_value);
+  Vb vb (detail_oid, detail_value);
   pdu_ += vb;
 
-  pdu_.get_notify_id(oid_); // store for later use
+  pdu_.get_notify_id (oid_); // store for later use
   valid_ = 1;
 }
 
-void trapapp::usage()
+void trapapp::usage ()
 {
   cout << "Usage:\n";
   cout << "trap [options] dotted-quad | DNSName[:port]\n";
@@ -140,17 +141,17 @@ void trapapp::usage()
   cout << "      -O oid  trap id default is coldStart 1.3.6.1.6.3.1.1.5.1\n";
 }
 
-int trapapp::run()
+int trapapp::run ()
 {
-   if ( snmp_.valid() != SNMP_CLASS_SUCCESS) {
+   if (snmp_.valid () != SNMP_CLASS_SUCCESS) {
       cout << "\nASNMP:ERROR:Create session failed: "<<
           snmp_.error_string()<< "\n";
       return 1;
    }
 
-   if (address_.get_port() == 0)
-     address_.set_port(DEF_TRAP_PORT);
-   target_.set_address( address_);         // make a target using the address
+   if (address_.get_port () == 0)
+     address_.set_port (DEF_TRAP_PORT);
+   target_.set_address (address_); // make a target using the address
 
    //-------[ issue the request, blocked mode ]-----------------------------
    cout << "\nASNMP:INFO:SNMP Version " << (target_.get_version()+ 1) << \
@@ -165,9 +166,9 @@ int trapapp::run()
    cout << (rc ? "<< did not resolve via gethostbyname() >>" : name) << "\n";
    //FUZZ: enable check_for_lack_ACE_OS
 
-   cout << "[ Community=" <<  community_.to_string() << " ]"<< endl;
+   cout << "[ Community=" << community_.to_string () << " ]" << endl;
 
-   if (snmp_.trap( pdu_, target_) == SNMP_CLASS_SUCCESS) {
+   if (snmp_.trap (pdu_, target_) == SNMP_CLASS_SUCCESS) {
      cout << "Trap was written to network...\n";
    }
    else {

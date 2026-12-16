@@ -28,10 +28,9 @@ public:
 
   void send_message (
     DevGuide::AMH_MessengerResponseHandler_ptr _tao_rh,
-    char const * user_name,
-    char const * subject,
-    char const * message
-  ) override;
+    char const *user_name,
+    char const *subject,
+    char const *message) override;
 };
 
 #endif /* AMH_MESSENGERI_H_  */

@@ -39,7 +39,7 @@ public:
   // = The RtecEventComm::PushConsumer methods
 
   /// The skeleton methods.
-  void push (RtecEventComm::EventSet const& events) override;
+  void push (RtecEventComm::EventSet const &events) override;
   void disconnect_push_consumer () override;
 
   CORBA::ULong event_count () const;

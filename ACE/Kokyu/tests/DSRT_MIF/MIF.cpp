@@ -49,11 +49,11 @@ public:
           Kokyu::DSRT_Dispatcher<mif_scheduler_traits>* dispatcher,
           mif_scheduler_traits::QoSDescriptor_t& qos,
           int exec_duration)
-    :barrier_ (bar),
-     dispatcher_ (dispatcher),
-     qos_ (qos),
-     guid_ (++guid),
-     exec_duration_ (exec_duration)
+    : barrier_ (bar),
+      dispatcher_ (dispatcher),
+      qos_ (qos),
+      guid_ (++guid),
+      exec_duration_ (exec_duration)
   {}
   MyTask (MyTask const &) = delete;
   MyTask (MyTask &&) = delete;
@@ -105,7 +105,7 @@ int MyTask::svc ()
       seconds_tracker += elapsed_time;
       if (seconds_tracker >= one_second)
       {
-        seconds_tracker.set (0,0);
+        seconds_tracker.set (0, 0);
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("(%t) Currently running guid=%d")
                     ACE_TEXT (", qos_.importance=%d\n"),
@@ -118,9 +118,6 @@ int MyTask::svc ()
   dispatcher_->cancel_schedule (this->guid_);
   return 0;
 }
-
-
-
 
 int ACE_TMAIN (int,ACE_TCHAR**)
 {

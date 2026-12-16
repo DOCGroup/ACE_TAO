@@ -57,7 +57,7 @@ public:
     ConsoleMonitor &operator= (ConsoleMonitor const &) = delete;
     ConsoleMonitor &operator= (ConsoleMonitor &&) = delete;
 
-    int svc() override
+    int svc () override
       {
         char c;
         std::cin.get (c);

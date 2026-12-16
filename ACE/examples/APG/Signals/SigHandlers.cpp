@@ -20,7 +20,7 @@ public:
     ACE_TRACE ("MySignalHandler::handle_signal");
 
     // Make sure the right handler was called back..
-    ACE_ASSERT(signum == this->signum_);
+    ACE_ASSERT (signum == this->signum_);
 
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d occurred\n"), signum));
 

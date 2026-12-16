@@ -55,7 +55,7 @@ public:
   HA_CommandHandler &operator= (HA_CommandHandler const &) = delete;
   HA_CommandHandler &operator= (HA_CommandHandler &&) = delete;
 
-  int svc() override;
+  int svc () override;
 
 private:
   HA_Device_Repository &rep_;
@@ -81,8 +81,7 @@ public:
 
   int handle_input (ACE_HANDLE fd) override;
 
-  int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
-                            ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK) override
+  int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE, ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK) override
   {
     this->peer ().close ();
     delete this;

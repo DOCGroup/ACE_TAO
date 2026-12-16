@@ -14,7 +14,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace POA_RtecScheduler
 {
-    class Scheduler;
+  class Scheduler;
 }
 TAO_END_VERSIONED_NAMESPACE_DECL
 
@@ -31,7 +31,7 @@ public:
   int run (int argc, ACE_TCHAR *argv[]);
 
 private:
-  int parse_args (int argc, ACE_TCHAR* argv []);
+  int parse_args (int argc, ACE_TCHAR *argv []);
   void setup_scheduler (CosNaming::NamingContext_ptr naming_context);
   int report_factory (CORBA::ORB_ptr orb,
                       FtRtecEventChannelAdmin::EventChannel_ptr ec);

@@ -47,8 +47,8 @@ public:
   int visit_equal (TAO_Binary_Constraint*) override { return 1; }
   int visit_not_equal (TAO_Binary_Constraint*) override { return 1; }
 
-  int visit_literal (TAO_Literal_Constraint*) override;
-  int visit_property (TAO_Property_Constraint*) override { return 1; }
+  int visit_literal (TAO_Literal_Constraint *) override;
+  int visit_property (TAO_Property_Constraint *) override { return 1; }
 
 private:
   Literal_Interpreter<T>* interp_ {};
@@ -66,15 +66,15 @@ Literal_Visitor<T>::~Literal_Visitor ()
 }
 
 template<class T> int
-Literal_Visitor<T>::visit_constraint (TAO_Unary_Constraint* c)
+Literal_Visitor<T>::visit_constraint (TAO_Unary_Constraint *c)
 {
   return c->operand ()->accept (this);
 }
 
 template<class T> int
-Literal_Visitor<T>::visit_literal (TAO_Literal_Constraint* literal)
+Literal_Visitor<T>::visit_literal (TAO_Literal_Constraint *literal)
 {
-  this->interp_->constraint(*literal);
+  this->interp_->constraint (*literal);
   return 1;
 }
 
@@ -89,10 +89,9 @@ public:
   Literal_Interpreter &operator= (Literal_Interpreter const &) = delete;
   Literal_Interpreter &operator= (Literal_Interpreter &&) = delete;
 
-  bool test (char const* str,
-             T expected);
+  bool test (char const *str, T expected);
   void constraint (TAO_Literal_Constraint& constraint);
-  TAO_Literal_Constraint const& constraint () const;
+  TAO_Literal_Constraint const &constraint () const;
 
 private:
   bool compare (T expected) const;
@@ -111,8 +110,7 @@ Literal_Interpreter<T>::~Literal_Interpreter ()
 }
 
 template<class T> bool
-Literal_Interpreter<T>::test (char const* str,
-                              T expected)
+Literal_Interpreter<T>::test (char const *str, T expected)
 {
   this->build_tree (str);
   if (this->root_ == nullptr)
@@ -124,11 +122,11 @@ Literal_Interpreter<T>::test (char const* str,
   Literal_Visitor<T> visitor (this);
   this->root_->accept (std::addressof (visitor));
 
-  return this->compare(expected);
+  return this->compare (expected);
 }
 
 template<> bool
-Literal_Interpreter<char const*>::compare (char const* expected) const
+Literal_Interpreter<char const *>::compare (char const *expected) const
 {
   return (std::strcmp(static_cast<char const*> (this->constraint_), expected) == 0);
 }
@@ -145,7 +143,7 @@ Literal_Interpreter<T>::constraint (TAO_Literal_Constraint& constraint)
   this->constraint_ = constraint;
 }
 
-template<class T> TAO_Literal_Constraint const&
+template<class T> TAO_Literal_Constraint const &
 Literal_Interpreter<T>::constraint () const
 {
   return this->constraint_;
@@ -220,7 +218,7 @@ ACE_TMAIN (int, ACE_TCHAR **)
       }
   }
   {
-    Literal_Interpreter<char const*> interp;
+    Literal_Interpreter<char const *> interp;
     if (!interp.test ("'This is a test'", "This is a test"))
       {
         status++;

@@ -3,7 +3,7 @@
 #include <memory>
 #include "ace/OS_NS_string.h"
 
-class Test_i: public virtual POA_Test
+class Test_i : public virtual POA_Test
 {
 public:
   Test_i (CORBA::ORB_ptr orb);
@@ -15,7 +15,7 @@ public:
   void hello (CORBA::Long howmany) override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  void shutdown  () override;
+  void shutdown () override;
   //FUZZ: enable check_for_lack_ACE_OS
 
 private:
@@ -23,7 +23,7 @@ private:
 };
 
 Test_i::Test_i (CORBA::ORB_ptr orb)
- : orb_ (CORBA::ORB::_duplicate (orb))
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
@@ -124,7 +124,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     orb->destroy ();
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception ("Exception in setting up server");
     return 1;

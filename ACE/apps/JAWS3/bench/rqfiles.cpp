@@ -21,8 +21,7 @@ public:
   int open (void *) override
   {
   //FUZZ: enable check_for_lack_ACE_OS
-    ACE_Reactor::instance ()
-    ->register_handler (this, ACE_Event_Handler::WRITE_MASK);
+    ACE_Reactor::instance ()->register_handler (this, ACE_Event_Handler::WRITE_MASK);
     return 0;
   }
 
@@ -32,8 +31,7 @@ public:
     int result = this->peer ().recv (buf, sizeof (buf));
     if (result <= 0)
       {
-        ACE_Reactor::instance ()
-        ->cancel_wakeup (handle, ACE_Event_Handler::READ_MASK);
+        ACE_Reactor::instance ()->cancel_wakeup (handle, ACE_Event_Handler::READ_MASK);
 
         if (--number_of_outstanding_requests == 0)
           ACE_Reactor::instance ()->end_event_loop ();

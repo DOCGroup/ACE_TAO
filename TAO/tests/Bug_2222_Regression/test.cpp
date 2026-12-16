@@ -4,7 +4,7 @@
  * This test exercises generated slice allocation, duplication, and free APIs.
  */
 int
-ACE_TMAIN(int, ACE_TCHAR *[])
+ACE_TMAIN (int, ACE_TCHAR *[])
 {
   Array_Typedef_slice*  body3 = Array_Typedef_alloc();
   Array_Typedef_slice* body31 = Array_Typedef_dup (body3);

@@ -36,27 +36,24 @@ public:
         ::OBV_TruncatableTest::TValue1 * iv,
         char const * id,
         ::OBV_TruncatableTest::TValue1_out ov,
-        char *& desc) override;
+        char *&desc) override;
 
   void op3 (
-        char const * id,
-        ::OBV_TruncatableTest::TValue4 * iv,
+        char const *id,
+        ::OBV_TruncatableTest::TValue4 *iv,
         ::OBV_TruncatableTest::TValue4_out ov,
-        char *& desc) override;
+        char *&desc) override;
 
-  ::OBV_TruncatableTest::BaseValue * op4 (
-      char const * id,
-      ::OBV_TruncatableTest::TValue1 * iv1,
+  ::OBV_TruncatableTest::BaseValue *op4 (
+      char const *id,
+      ::OBV_TruncatableTest::TValue1 *iv1,
       ::CORBA::Short x,
-      ::OBV_TruncatableTest::TValue4 * iv2,
-      ::OBV_TruncatableTest::TValue4 * iv3,
-      ::OBV_TruncatableTest::TValue1 * iv4,
-      char *& desc) override;
+      ::OBV_TruncatableTest::TValue4 *iv2,
+      ::OBV_TruncatableTest::TValue4 *iv3,
+      ::OBV_TruncatableTest::TValue1 *iv4,
+      char *&desc) override;
 
-  void op5 (CORBA::Any const& val,
-            char const * id,
-            ::OBV_TruncatableTest::TValue1_out ov,
-            char *& desc) override;
+  void op5 (CORBA::Any const &val, char const *id, ::OBV_TruncatableTest::TValue1_out ov, char *&desc) override;
 
   void shutdown () override;
 

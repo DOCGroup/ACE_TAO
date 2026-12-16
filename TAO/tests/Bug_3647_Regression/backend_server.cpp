@@ -51,11 +51,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-      {
-        ACE_ERROR_RETURN ((LM_ERROR,
-                "backend_server(%P|%t) - panic: nil RootPOA\n"),
-            1);
-      }
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "backend_server(%P|%t) - panic: nil RootPOA\n"),
+                            1);
+        }
 
       PortableServer::POAManager_var poa_manager = root_poa->the_POAManager ();
 
@@ -99,7 +99,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_DEBUG ((LM_DEBUG,
               "backend_server"));

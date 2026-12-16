@@ -31,7 +31,8 @@
 //
 // SNMPv1 Set Application
 //
-class set {
+class set
+{
 public:
   set (set &&) = delete;
   set &operator= (set const &) = delete;
@@ -39,7 +40,7 @@ public:
   set(int argc, char **argv); // process command line args
   int valid() const;             // verify transaction can proceed
   int run();                     //  issue transaction
-  static void usage();           // operator help message
+  static void usage ();           // operator help message
 
 private:
   set(set const&);
@@ -61,12 +62,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (get.valid())
      return get.run();
   else
-    set::usage();
+    set::usage ();
   return 1;
 }
 
 int
-set::valid() const
+set::valid () const
 {
  return valid_;
 }
@@ -75,7 +76,7 @@ set::set(int argc, char *argv[]): valid_(0)
 {
    Vb vb;                                  // construct a Vb object
    Oid req;
-   if ( argc < 2)
+   if (argc < 2)
      return;
    target_.get_write_community(community_);
    address_ = argv[argc - 1];
@@ -102,15 +103,15 @@ set::set(int argc, char *argv[]): valid_(0)
 
        case 'c':
          community_ = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg());
-         target_.set_write_community(community_);
+         target_.set_write_community (community_);
          break;
 
        case 'r':
-         target_.set_retry(ACE_OS::atoi (get_opt.opt_arg()));
+         target_.set_retry (ACE_OS::atoi (get_opt.opt_arg ()));
          break;
 
        case 't':
-         target_.set_timeout(ACE_OS::atoi (get_opt.opt_arg()));
+         target_.set_timeout (ACE_OS::atoi (get_opt.opt_arg ()));
          break;
 
        case 'I': // Integer32
@@ -119,7 +120,7 @@ set::set(int argc, char *argv[]): valid_(0)
          vb.set_value(o);
          pdu_ += vb;
          }
-        break;
+         break;
 
        case 'U': // Unsigned32
          {
@@ -127,7 +128,7 @@ set::set(int argc, char *argv[]): valid_(0)
          vb.set_value(o);
          pdu_ += vb;
          }
-        break;
+         break;
 
        case 'C': // Counter32
          {
@@ -143,7 +144,7 @@ set::set(int argc, char *argv[]): valid_(0)
          vb.set_value(o);
          pdu_ += vb;
          }
-        break;
+         break;
 
        case 'T': // TimeTicks
         {
@@ -151,12 +152,12 @@ set::set(int argc, char *argv[]): valid_(0)
          vb.set_value(o);
          pdu_ += vb;
          }
-        break;
+         break;
 
        case 'O': // Oid as a variable identifier
-        {
-         oid_ = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg());
-         vb.set_oid(oid_); // when value is set, pdu updated
+         {
+           oid_ = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg());
+           vb.set_oid (oid_); // when value is set, pdu updated
          }
          break;
 
@@ -194,7 +195,7 @@ set::set(int argc, char *argv[]): valid_(0)
   valid_ = 1;
 }
 
-void set::usage()
+void set::usage ()
 {
   cout << "Usage:\n";
   cout << "next [options] dotted-quad | DNSName[:port]\n";
@@ -206,20 +207,19 @@ void set::usage()
   cout << "      where I=int32, U=uint32, G=gauge32, S=octet, P=oid" << endl;
 }
 
-
-int set::run()
+int set::run ()
 {
    // Create an ASNMP session.
-   if ( snmp_.valid() != SNMP_CLASS_SUCCESS) {
+   if (snmp_.valid () != SNMP_CLASS_SUCCESS) {
       cout << "\nASNMP:ERROR:Create session failed: "<<
           snmp_.error_string()<< "\n";
       return 1;
    }
 
    // Build the required ASNMP objects.
-   if (address_.get_port() == 0)
-     address_.set_port(DEF_AGENT_PORT);
-   target_.set_address( address_);         // make a target using the address
+   if (address_.get_port () == 0)
+     address_.set_port (DEF_AGENT_PORT);
+   target_.set_address (address_); // make a target using the address
 
    //-------[ issue the request, blocked mode ]-----------------------------
    cout << "\nASNMP:INFO:SNMP Version " << (target_.get_version()+ 1) << \
@@ -238,16 +238,16 @@ int set::run()
         Timeout=" << target_.get_timeout() <<" ms " << "Community=" << \
          community_.to_string() << " ]"<< endl;
 
-   if (snmp_.set( pdu_, target_) == SNMP_CLASS_SUCCESS) {
+   if (snmp_.set (pdu_, target_) == SNMP_CLASS_SUCCESS) {
        Vb vb;
       // check to see if there are any errors
-      if (pdu_.get_error_status()) {
+      if (pdu_.get_error_status ()) {
         cout << "ERROR: agent replied as follows\n";
         cout << pdu_.agent_error_reason() << endl;
       }
       else {
-        VbIter iter(pdu_);
-        while (iter.next(vb)) {
+        VbIter iter (pdu_);
+        while (iter.next (vb)) {
           cout << "\tOid = " << vb.to_string_oid() << "\n";
           cout << "\tValue = " << vb.to_string_value() << "\n";
        }

@@ -157,7 +157,7 @@ protected:
   // = NotifyPublish method
     void offer_change (
         CosNotification::EventTypeSeq const & added,
-        CosNotification::EventTypeSeq const & removed) override;
+        CosNotification::EventTypeSeq const &removed) override;
 
   // = StructuredPushSupplier methods
   void push_structured_event (
@@ -205,7 +205,7 @@ protected:
   // = NotifySubscribe
   void subscription_change (
         CosNotification::EventTypeSeq const & added,
-        CosNotification::EventTypeSeq const & removed) override;
+        CosNotification::EventTypeSeq const &removed) override;
 
   // = StructuredPushSupplier method
   void disconnect_structured_push_supplier () override;

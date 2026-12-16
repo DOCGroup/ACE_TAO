@@ -32,14 +32,13 @@ public:
   TAO_MonitorSupplierAdmin& operator= (TAO_MonitorSupplierAdmin&&) = delete;
 
   /// Register our statistic and control objects
-  void register_stats_controls (TAO_MonitorEventChannel* mec,
-                                ACE_CString const& name);
+  void register_stats_controls (TAO_MonitorEventChannel* mec, ACE_CString const &name);
 
   CosNotifyChannelAdmin::ProxyConsumer_ptr
     obtain_named_notification_push_consumer (
         CosNotifyChannelAdmin::ClientType ctype,
         CosNotifyChannelAdmin::ProxyID_out proxy_id,
-        char const * name) override;
+        char const *name) override;
 
   CosNotifyChannelAdmin::ProxyConsumer_ptr
     obtain_notification_push_consumer (

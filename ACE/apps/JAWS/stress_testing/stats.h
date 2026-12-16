@@ -23,7 +23,7 @@ public:
   void i_have_started(int);
   void i_am_done(int);
   void print (char *);
-  void output();
+  void output ();
 private:
   float *throughput_;
   float *latency_;

@@ -42,7 +42,7 @@ public:
     started_ = false;
   }
 
-  void wait_for_startup()
+  void wait_for_startup ()
   {
     while (! started_) {
       ACE_Time_Value tv(0, 100 * 1000); // 100ms
@@ -50,7 +50,7 @@ public:
     }
   }
 
-  void wait_for_completion()
+  void wait_for_completion ()
   {
     while (started_) {
       ACE_Time_Value tv(0, 100 * 1000); // 100ms
@@ -72,7 +72,7 @@ public:
 int
 Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -121,16 +121,16 @@ send_event (int id)
 
   event.filterable_data.length (3);
   event.filterable_data[0].name = CORBA::string_dup ("id");
-  event.filterable_data[0].value <<= static_cast<CORBA::ULong>(id);
+  event.filterable_data[0].value <<= static_cast<CORBA::ULong> (id);
   event.filterable_data[1].name = CORBA::string_dup ("group");
-  event.filterable_data[1].value <<= static_cast<CORBA::ULong>(id % 3);
+  event.filterable_data[1].value <<= static_cast<CORBA::ULong> (id % 3);
   event.filterable_data[2].name = CORBA::string_dup ("type");
   // Divide by 3 first so that the type and group aren't synchronized.
-  event.filterable_data[2].value <<= static_cast<CORBA::ULong>(id / 3 % 3);
+  event.filterable_data[2].value <<= static_cast<CORBA::ULong> (id / 3 % 3);
 
   try
   {
-    ACE_DEBUG((LM_DEBUG, "+"));
+    ACE_DEBUG ((LM_DEBUG, "+"));
 
     supplier->send_event (event);
   }
@@ -146,8 +146,8 @@ static void create_supplier (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
                              PortableServer::POA_ptr poa)
 {
   ACE_NEW_THROW_EX (supplier,
-    TAO_Notify_Tests_StructuredPushSupplier (),
-    CORBA::NO_MEMORY ());
+                    TAO_Notify_Tests_StructuredPushSupplier (),
+                    CORBA::NO_MEMORY ());
 
   supplier->init (poa);
 

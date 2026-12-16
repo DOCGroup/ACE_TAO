@@ -17,18 +17,14 @@ namespace ACE_RMCast
   public:
     Retransmit (Parameters const& params);
 
-    void
-    out_start (Out_Element* out) override;
+    void out_start (Out_Element* out) override;
 
-    void
-    out_stop () override;
+    void out_stop () override;
 
   public:
-    void
-    send (Message_ptr m) override;
+    void send (Message_ptr m) override;
 
-    void
-    recv (Message_ptr m) override;
+    void recv (Message_ptr m) override;
 
   private:
     struct Descr

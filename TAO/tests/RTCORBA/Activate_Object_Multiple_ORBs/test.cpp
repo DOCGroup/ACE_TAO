@@ -10,7 +10,7 @@
 #include "tao/corba.h"
 #include "testS.h"
 
-class TestMonitorable_i: public virtual POA_Arch_Idl::Monitorable
+class TestMonitorable_i : public virtual POA_Arch_Idl::Monitorable
 {
 public:
   TestMonitorable_i () {}
@@ -68,7 +68,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Arch_Idl::Monitorable_var monitorable2 =
                     Arch_Idl::Monitorable::_narrow (obj2.in ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

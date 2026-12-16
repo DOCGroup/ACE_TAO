@@ -5,7 +5,7 @@
 #include "ace/Task.h"
 
 class Manager_Handler
-  :  public virtual POA_Test::AMI_ManagerHandler
+  : public virtual POA_Test::AMI_ManagerHandler
 {
 public:
   Manager_Handler (Test::Manager_ptr manager,

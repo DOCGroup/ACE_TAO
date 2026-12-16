@@ -50,9 +50,9 @@ public:
    */
   ACE_ARGV_Queue_Entry_T (ACE_ARGV_Queue_Entry_T<CHAR_TYPE> const &entry);
 
-  ACE_ARGV_Queue_Entry_T (ACE_ARGV_Queue_Entry_T&&) = default;
-  ACE_ARGV_Queue_Entry_T &operator = (ACE_ARGV_Queue_Entry_T const &) = default;
-  ACE_ARGV_Queue_Entry_T &operator = (ACE_ARGV_Queue_Entry_T &&)  = default;
+  ACE_ARGV_Queue_Entry_T (ACE_ARGV_Queue_Entry_T &&) = default;
+  ACE_ARGV_Queue_Entry_T &operator= (ACE_ARGV_Queue_Entry_T const &) = default;
+  ACE_ARGV_Queue_Entry_T &operator= (ACE_ARGV_Queue_Entry_T &&) = default;
 
   /// We need this destructor to keep some compilers from complaining.
   /// It's just a no-op, however.

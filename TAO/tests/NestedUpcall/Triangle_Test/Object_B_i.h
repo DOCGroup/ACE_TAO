@@ -26,7 +26,7 @@ public:
   Object_B_i &operator= (Object_B_i const &) = delete;
   Object_B_i &operator= (Object_B_i &&) = delete;
 
-  void foo(Object_A_ptr theObject_A_ptr) override;
+  void foo (Object_A_ptr theObject_A_ptr) override;
 
   void shutdown () override;
 };

@@ -62,11 +62,11 @@ public:
     return shmem_allocator->malloc (sizeof (Employee));
   }
 
-  void *operator new (size_t, std::nothrow_t const&)
+  void *operator new (size_t, std::nothrow_t const &)
   {
     return shmem_allocator->malloc (sizeof (Employee));
   }
-  void operator delete (void *p, std::nothrow_t const&) noexcept
+  void operator delete (void *p, std::nothrow_t const &) noexcept
   {
     shmem_allocator->free (p);
   }
@@ -99,7 +99,7 @@ public:
   GUI_Handler &operator= (GUI_Handler const &) = delete;
   GUI_Handler &operator= (GUI_Handler &&) = delete;
 
-  int service()
+  int service ()
   {
     char option[BUFSIZ];
     char buf1[BUFSIZ];
@@ -155,7 +155,7 @@ public:
     return 0;
   }
 
-  void menu()
+  void menu ()
   {
     cout << endl;
     cout << "\t**************************                                  " << endl;

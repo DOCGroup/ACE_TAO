@@ -32,7 +32,7 @@ public:
   Abstract_Worker &operator= (Abstract_Worker &&) = delete;
   virtual int test_main (int argc,
                     ACE_TCHAR *argv[]) = 0;
-  virtual ACE_TCHAR const * kind () const = 0;
+  virtual ACE_TCHAR const *kind () const = 0;
 protected:
   ACE_TString ior_file_;
 };
@@ -44,7 +44,7 @@ public:
   Server_Worker ();
   ~Server_Worker () override;
   int test_main (int argc, ACE_TCHAR *argv[]) override;
-  ACE_TCHAR const * kind () const override;
+  ACE_TCHAR const *kind () const override;
 
 private:
   int parse_args (int argc, ACE_TCHAR *argv[]);
@@ -57,7 +57,7 @@ public:
   Client_Worker ();
   ~Client_Worker () override;
   int test_main (int argc, ACE_TCHAR *argv[]) override;
-  ACE_TCHAR const * kind () const override;
+  ACE_TCHAR const *kind () const override;
 
 private:
   int parse_args (int argc, ACE_TCHAR *argv[]);

@@ -59,11 +59,9 @@ private:
 
   /// AMI callback that is invoked when a response from the
   /// corresponding server method is received.
-  void register_callback
-  (Web_Server::Metadata_Type const &metadata) override;
+  void register_callback (Web_Server::Metadata_Type const& metadata) override;
 
-  void register_callback_excep
-  (::Messaging::ExceptionHolder *) override
+  void register_callback_excep (::Messaging::ExceptionHolder *) override
     {}
 
   /// Deactivate this handler.

@@ -40,7 +40,7 @@ class sig_i : public POA_sig
 {
 public:
   sig_i(CORBA::ORB_ptr orb)
-    : orb_(orb)
+    : orb_ (orb)
     , started_(false)
   {
   }
@@ -59,20 +59,22 @@ public:
     started_ = false;
   }
 
-  void wait_for_startup()
+  void wait_for_startup ()
   {
-    while (! started_) {
-      ACE_Time_Value tv(0, 100 * 1000); // 100ms
-      orb_->run(tv);
-    }
+    while (!started_)
+      {
+        ACE_Time_Value tv (0, 100 * 1000); // 100ms
+        orb_->run (tv);
+      }
   }
 
-  void wait_for_completion()
+  void wait_for_completion ()
   {
-    while (started_) {
-      ACE_Time_Value tv(0, 100 * 1000); // 100ms
-      orb_->run(tv);
-    }
+    while (started_)
+      {
+        ACE_Time_Value tv (0, 100 * 1000); // 100ms
+        orb_->run (tv);
+      }
   }
 
 private:
@@ -90,7 +92,7 @@ public:
 int
 Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:e:d"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:e:d"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -134,8 +136,7 @@ create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
   CosNotifyChannelAdmin::AdminID adminid = 0;
   CosNotifyChannelAdmin::SupplierAdmin_var admin =
     ec->new_for_suppliers (CosNotifyChannelAdmin::AND_OP,
-    adminid);
-
+                           adminid);
 
   return CosNotifyChannelAdmin::SupplierAdmin::_duplicate (admin.in ());
 }
@@ -144,16 +145,16 @@ static void
 SendBatch (int batch_id)
 {
   CosNotification::EventBatch events;
-  events.length(BATCH_SIZE);
+  events.length (BATCH_SIZE);
   for (CORBA::Long i = 0; i < BATCH_SIZE; ++i)
   {
     int id = batch_id * BATCH_SIZE + i + 1;
 
     CosNotification::StructuredEvent event;
 
-    event.header.fixed_header.event_type.domain_name = CORBA::string_dup ("a");
-    event.header.fixed_header.event_type.type_name = CORBA::string_dup ("b");
-    event.header.fixed_header.event_name = CORBA::string_dup ("c");
+      event.header.fixed_header.event_type.domain_name = CORBA::string_dup ("a");
+      event.header.fixed_header.event_type.type_name = CORBA::string_dup ("b");
+      event.header.fixed_header.event_name = CORBA::string_dup ("c");
 
     event.header.variable_header.length (3);
     event.header.variable_header[0].name =
@@ -230,26 +231,26 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CosNotifyChannelAdmin::SupplierAdmin_var admin =
         create_supplieradmin (ec.in ());
-      ACE_ASSERT(!CORBA::is_nil (admin.in ()));
+      ACE_ASSERT (!CORBA::is_nil (admin.in ()));
       create_suppliers (admin.in (), client.root_poa ());
 
-      sig_impl->wait_for_startup();
+      sig_impl->wait_for_startup ();
 
       ACE_DEBUG((LM_DEBUG, "1 supplier sending %d events...\n", num_events));
       for (int i = 0; i < num_events / BATCH_SIZE; ++i)
       {
-        ACE_DEBUG((LM_DEBUG, "+"));
+        ACE_DEBUG ((LM_DEBUG, "+"));
         SendBatch (i);
       }
       ACE_DEBUG((LM_DEBUG, "\nSupplier sent %d events.\n", num_events));
 
-      sig_impl->wait_for_completion();
+      sig_impl->wait_for_completion ();
 
       ACE_OS::unlink (ior_output_file);
 
       supplier_1->disconnect();
 
-      ec->destroy();
+      ec->destroy ();
     }
   }
   catch (const CORBA::Exception& e)

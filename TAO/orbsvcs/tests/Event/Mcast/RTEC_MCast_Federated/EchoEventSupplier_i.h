@@ -16,7 +16,7 @@ public:
   EchoEventSupplier_i &operator= (EchoEventSupplier_i const &) = delete;
   EchoEventSupplier_i &operator= (EchoEventSupplier_i &&) = delete;
 
-  void disconnect_push_supplier() override;
+  void disconnect_push_supplier () override;
 
 private:
   CORBA::ORB_var orb_;

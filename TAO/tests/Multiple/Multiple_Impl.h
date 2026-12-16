@@ -33,14 +33,10 @@ public:
   Bottom_Impl &operator= (Bottom_Impl &&) = delete;
 
   // IDL Interface Methods
-  char * top_quote () override;
-
-  char * left_quote () override;
-
-  char * right_quote () override;
-
-  char * bottom_quote () override;
-
+  char *top_quote () override;
+  char *left_quote () override;
+  char *right_quote () override;
+  char *bottom_quote () override;
   void shutdown () override;
 private:
   CORBA::ORB_var orb_;
@@ -68,11 +64,10 @@ public:
   Delegated_Bottom_Impl &operator= (Delegated_Bottom_Impl &&) = delete;
 
   // IDL Interface Methods.
-  char * top_quote () override;
-  char * left_quote () override;
-  char * right_quote () override;
-  char * bottom_quote () override;
-
+  char *top_quote () override;
+  char *left_quote () override;
+  char *right_quote () override;
+  char *bottom_quote () override;
   void shutdown () override;
 
 private:

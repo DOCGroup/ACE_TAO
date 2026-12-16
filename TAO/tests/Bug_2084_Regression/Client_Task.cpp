@@ -20,7 +20,7 @@ Client_Task::svc ()
   try
     {
       CORBA::Object_var poa_object =
-        this->corb_->resolve_initial_references("RootPOA");
+        this->corb_->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -56,7 +56,7 @@ Client_Task::svc ()
         this->corb_->string_to_object (input_);
 
       Test::EventNode_var evNode=
-        Test::EventNode::_narrow(tmp.in ());
+        Test::EventNode::_narrow (tmp.in ());
 
       if (CORBA::is_nil (evNode.in ()))
         {
@@ -72,7 +72,7 @@ Client_Task::svc ()
 
       evNode->shutdown ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

@@ -42,13 +42,13 @@ public:
   EXT_ID& key ();
 
   /// Read-only key accessor.
-  EXT_ID const& key () const;
+  EXT_ID const & key () const;
 
   /// Item accessor.
   INT_ID& item ();
 
   /// Read-only item accessor.
-  INT_ID const& item () const;
+  INT_ID const & item () const;
 
   /// Key used to look up an entry.
   /// @deprecated Use key()
@@ -711,7 +711,7 @@ public:
 
   /// Returns reference the Hash_Map_Manager_Ex that is being iterated
   /// over.
-  ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> const& map ();
+  ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> const & map ();
 
   /// Check if two iterators point to the same position
   bool operator== (ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> const &) const;

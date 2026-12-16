@@ -50,10 +50,10 @@ public:
   /// Accessor for the block size.
   /// @note Signed size_t is used to be compatible with
   /// ACE_FILE.
-  size_t block_size() const;
+  size_t block_size () const;
 
   /// Return the current file size, in number of blocks.
-  ACE_OFF_T size() const;
+  ACE_OFF_T size () const;
 
   /// Write a block to our file, potentially as an "atomic" write.
   /// If the atomic argument is true, then the operating system's
@@ -71,7 +71,7 @@ public:
 
 private:
   /// Seek to a given block number, used by reads and writes.
-  bool seek(size_t const block_number);
+  bool seek (size_t const block_number);
 
   /// Synchronize the file to disk, used to implement atomic.
   bool sync();

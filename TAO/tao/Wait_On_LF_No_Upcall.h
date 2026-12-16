@@ -49,7 +49,7 @@ namespace TAO
     bool can_process_upcalls () const override;
 
     /// @copydoc TAO_Wait_Strategy::defer_upcall()
-    int defer_upcall (ACE_Event_Handler*) override;
+    int defer_upcall (ACE_Event_Handler *) override;
   };
 }
 

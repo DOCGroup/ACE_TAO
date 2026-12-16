@@ -29,7 +29,7 @@ public:
   Time_Client_i &operator= (Time_Client_i &&) = delete;
 
   /// Execute the methods
-  int run (char const *, int, ACE_TCHAR**);
+  int run (char const *, int, ACE_TCHAR **);
 
 private:
   /// Instantiate the client object.

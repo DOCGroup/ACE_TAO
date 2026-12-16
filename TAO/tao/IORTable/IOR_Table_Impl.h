@@ -98,8 +98,7 @@ namespace TAO
 
     static ::CORBA::Boolean marshal (TAO_IOR_Table_Impl_ptr const p,
                                      TAO_OutputCDR &cdr);
-  }
-  ;
+  };
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -17,7 +17,7 @@ public:
 
   void unsleep () override;
 
-  void dummy_one_way (char const* msg) override;
+  void dummy_one_way (char const *msg) override;
 
   void dummy_two_way () override;
 

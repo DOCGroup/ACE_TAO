@@ -61,8 +61,8 @@ public:
    * method to delete the object.
    */
   CORBA::Object_ptr create_object (
-      char const * type_id,
-      PortableGroup::Criteria const & the_criteria,
+      char const *type_id,
+      PortableGroup::Criteria const &the_criteria,
       PortableGroup::GenericFactory::FactoryCreationId_out
         factory_creation_id) override;
 
@@ -72,9 +72,7 @@ public:
    * then all members within the ObjectGroup will be deleted.
    * Afterward, the ObjectGroup itself will be deleted.
    */
-  void delete_object (
-      PortableGroup::GenericFactory::FactoryCreationId const &
-        factory_creation_id) override;
+  void delete_object (PortableGroup::GenericFactory::FactoryCreationId const &factory_creation_id) override;
 
   /// @}
 
@@ -89,8 +87,7 @@ public:
    * order to allow other objects to be deleted via other registered
    * factories.
    */
-  void delete_object_i (TAO_PG_Factory_Set & factory_set,
-                        CORBA::Boolean ignore_exceptions);
+  void delete_object_i (TAO_PG_Factory_Set &factory_set, CORBA::Boolean ignore_exceptions);
 
   /// If the member corresponding to the given group ID and location
   /// was created by the infrastructure, call delete_object() on the
@@ -99,8 +96,7 @@ public:
    * This method is only used by the TAO_PG_ObjectGroupManager class
    * when ObjectGroupManager::remove_member() is explicitly called.
    */
-  void delete_member (CORBA::ULong group_id,
-                      PortableGroup::Location const & location);
+  void delete_member (CORBA::ULong group_id, PortableGroup::Location const &location);
 
   /// Verify that the MinimumNumberMembers criterion is satisfied.
   /**
@@ -110,10 +106,9 @@ public:
    * members to the group by invoking any unused application-supplied
    * GenericFactorys.
    */
-  void check_minimum_number_members (
-    PortableGroup::ObjectGroup_ptr object_group,
-    CORBA::ULong group_id,
-    char const * type_id);
+  void check_minimum_number_members (PortableGroup::ObjectGroup_ptr object_group,
+                                    CORBA::ULong group_id,
+                                    char const *type_id);
 
   /// Create a new object group member using the supplied FactoryInfo
   /// and RepositoryId and add it to the given object group.
@@ -122,8 +117,8 @@ public:
    */
   PortableGroup::GenericFactory::FactoryCreationId * create_member (
       PortableGroup::ObjectGroup_ptr object_group,
-      PortableGroup::FactoryInfo const & factory_info,
-      char const * type_id,
+      PortableGroup::FactoryInfo const &factory_info,
+      char const *type_id,
       CORBA::Boolean const propagate_member_already_present);
 
 private:
@@ -132,10 +127,10 @@ private:
   /// object group being created.
   void populate_object_group (
          PortableGroup::ObjectGroup_ptr object_group,
-         char const * type_id,
+         char const *type_id,
          PortableGroup::FactoryInfos const &factory_infos,
          PortableGroup::InitialNumberMembersValue initial_number_members,
-         TAO_PG_Factory_Set & factory_set);
+         TAO_PG_Factory_Set &factory_set);
 
   /// Get a new ObjectId to be used when creating a new ObjectGroup.
   /**
@@ -159,8 +154,8 @@ private:
    * they are the object group creation time criteria.
    */
   void process_criteria (
-    char const * type_id,
-    PortableGroup::Criteria const & criteria,
+    char const *type_id,
+    PortableGroup::Criteria const &criteria,
     PortableGroup::MembershipStyleValue & membership_style,
     PortableGroup::FactoriesValue & factory_infos,
     PortableGroup::InitialNumberMembersValue & initial_number_members,

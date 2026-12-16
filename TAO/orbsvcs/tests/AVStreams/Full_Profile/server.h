@@ -11,7 +11,7 @@
 class Server;
 
 class FTP_Server_Callback
-  :public TAO_AV_Callback
+  : public TAO_AV_Callback
 {
 public:
   FTP_Server_Callback ();
@@ -27,7 +27,7 @@ public:
 };
 
 class FTP_Server_FlowEndPoint
-  :public TAO_FlowConsumer
+  : public TAO_FlowConsumer
 {
 public:
   FTP_Server_FlowEndPoint ();
@@ -60,7 +60,7 @@ public:
 protected:
   int parse_args (int argc, ACE_TCHAR *argv[]);
   TAO_Naming_Client my_naming_client_;
-  TAO_AV_Endpoint_Reactive_Strategy_B <TAO_StreamEndPoint_B,TAO_VDev,AV_Null_MediaCtrl> reactive_strategy_;
+  TAO_AV_Endpoint_Reactive_Strategy_B<TAO_StreamEndPoint_B, TAO_VDev, AV_Null_MediaCtrl> reactive_strategy_;
   FILE *fp_;
   char *protocol_;
   CORBA::ORB_var orb_;

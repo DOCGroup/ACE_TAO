@@ -15,14 +15,13 @@ class CSD_PT_TestInf_Export AppShutdown
     AppShutdown &operator= (AppShutdown const &) = delete;
     AppShutdown &operator= (AppShutdown &&) = delete;
 
-    void init(CORBA::ORB_ptr orb,
-              unsigned num_clients);
+    void init (CORBA::ORB_ptr orb, unsigned num_clients);
 
     void wait ();
 
-    void client_done();
+    void client_done ();
 
-    static AppShutdown* instance ();
+    static AppShutdown *instance ();
 
   private:
     TAO_SYNCH_MUTEX lock_;

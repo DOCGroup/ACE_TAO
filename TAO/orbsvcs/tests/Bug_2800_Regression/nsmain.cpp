@@ -64,7 +64,7 @@ TestTask::parse_args (int argc, ACE_TCHAR **argv)
   return 0;
 }
 
-int TestTask::svc()
+int TestTask::svc ()
 {
   try {
     // Start the Naming Service tasks
@@ -143,9 +143,9 @@ int TestTask::svc()
     }
 
     // Create shutdown server
-    NsShutdown shutdown_servant(orb_.in ());
+    NsShutdown shutdown_servant (orb_.in ());
     PortableServer::ObjectId_var shutdown_oid = poa->activate_object(std::addressof (shutdown_servant));
-    obj = poa->id_to_reference(shutdown_oid.in());
+    obj = poa->id_to_reference (shutdown_oid.in ());
     CORBA::String_var ior = orb_->object_to_string (obj.in ());
 
     output_file= ACE_OS::fopen (ior_shutdown_file, "w");
@@ -173,7 +173,7 @@ int TestTask::svc()
 
     return 0;
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception ("CORBA exception: ");
   }

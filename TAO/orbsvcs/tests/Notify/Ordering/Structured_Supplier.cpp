@@ -42,7 +42,7 @@ public:
     started_ = false;
   }
 
-  void wait_for_startup()
+  void wait_for_startup ()
   {
     while (! started_) {
       ACE_Time_Value tv(0, 100 * 1000); // 100ms
@@ -50,7 +50,7 @@ public:
     }
   }
 
-  void wait_for_completion()
+  void wait_for_completion ()
   {
     while (started_) {
       ACE_Time_Value tv(0, 100 * 1000); // 100ms
@@ -66,14 +66,14 @@ private:
 class Supplier_Client : public Notify_Test_Client
 {
 public:
-  int parse_args (int argc, ACE_TCHAR *argv[]) override;
+  int parse_args (int argc, ACE_TCHAR* argv[]) override;
 };
 
 
 int
-Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
+Supplier_Client::parse_args (int argc, ACE_TCHAR* argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:e:d:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:e:d:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -138,10 +138,7 @@ create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 {
   CosNotifyChannelAdmin::AdminID adminid = 0;
   CosNotifyChannelAdmin::SupplierAdmin_var admin =
-    ec->new_for_suppliers (CosNotifyChannelAdmin::AND_OP,
-    adminid);
-
-
+    ec->new_for_suppliers (CosNotifyChannelAdmin::AND_OP, adminid);
   return CosNotifyChannelAdmin::SupplierAdmin::_duplicate (admin.in ());
 }
 

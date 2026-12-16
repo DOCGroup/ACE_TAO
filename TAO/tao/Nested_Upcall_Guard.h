@@ -40,7 +40,7 @@ namespace TAO
     Nested_Upcall_Guard &operator= (Nested_Upcall_Guard&&) = delete;
     // Maybe we should instead just take in a ptr to
     // TAO_ORB_Core_TSS_Resources?  Or at least ORB_Core*?
-    explicit Nested_Upcall_Guard (TAO_Transport *t, bool enable=true)
+    explicit Nested_Upcall_Guard (TAO_Transport *t, bool enable = true)
       : t_ (t),
         enable_ (enable)
     {

@@ -26,10 +26,9 @@ public:
   CORBA::Short ready () override;
 
   /// Passwd sent in the service context list
-  void authenticate (char const * user) override;
+  void authenticate (char const *user) override;
 
-  CORBA::Long update_records (CORBA::Long id,
-                              Test_Interceptors::Secure_Vault::Record const & val) override;
+  CORBA::Long update_records (CORBA::Long id, Test_Interceptors::Secure_Vault::Record const &val) override;
 
   void shutdown () override;
 

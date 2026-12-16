@@ -116,7 +116,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;
@@ -142,7 +142,7 @@ Client::svc ()
       ACE_High_Res_Timer timer;
       ACE_OS::printf("Start sending %d Msgs...\n",this->niterations_);
 
-      charSeq.length(SIZE_BLOCK);
+      charSeq.length (SIZE_BLOCK);
       octetSeq.length(SIZE_BLOCK);
 
       // This sets up the connector, so that we do not incur
@@ -187,7 +187,7 @@ Client::svc ()
       for (int c = 0; c < 10; ++c)
         server_->shutdown ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("MT_Client: exception raised");
     }

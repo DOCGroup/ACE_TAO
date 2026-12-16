@@ -8,7 +8,7 @@ namespace
     const InvokeMe_ptr server_;
   public:
     always(const InvokeMe_ptr x):server_(x) {}
-    ~always()
+    ~always ()
     {
       ACE_DEBUG ((LM_DEBUG, "\n"));
       server_->shutdown ();
@@ -21,7 +21,7 @@ namespace
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {

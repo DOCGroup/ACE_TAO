@@ -101,10 +101,10 @@ protected:
   int resume_i (ACE_HANDLE handle) override;
 
   /// Synchronize XtInputHandler for @a handle
-  virtual void synchronize_XtInput(ACE_HANDLE handle);
+  virtual void synchronize_XtInput (ACE_HANDLE handle);
 
   /// Compute needed Xt condition by looking at base class wait set.
-  virtual int compute_Xt_condition(ACE_HANDLE handle);
+  virtual int compute_Xt_condition (ACE_HANDLE handle);
 
   /// Wait for events to occur.
   int wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &,

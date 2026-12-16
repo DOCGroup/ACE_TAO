@@ -12,7 +12,7 @@ int server_shutdown = 0;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("l:k:n:i:x"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("l:k:n:i:x"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -75,7 +75,7 @@ private:
 };
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -123,7 +123,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                     orb->string_to_object(corbaloc_arg);
 
 
-                  if (CORBA::is_nil(probably_not_exist.in()))
+                  if (CORBA::is_nil (probably_not_exist.in ()))
                     {
                       ACE_DEBUG ((LM_DEBUG, "not found\n", corbaloc_arg));
                     }
@@ -143,7 +143,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                         }
                     }
                 }
-              catch (CORBA::Exception const&)
+              catch (CORBA::Exception const &)
                 {
                   // The test intentionally tries to resolve a nonexistent object.
                 }
@@ -164,7 +164,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;
@@ -175,7 +175,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
 Client::Client (Simple_Server_ptr server,
                 int niterations)
-  :  server_ (Simple_Server::_duplicate (server)),
+  : server_ (Simple_Server::_duplicate (server)),
      niterations_ (niterations)
 {
 }
@@ -192,7 +192,9 @@ Client::validate_connection ()
         {
           this->server_->test_method (j);
         }
-      catch (CORBA::Exception const&){}
+      catch (CORBA::Exception const &)
+        {
+        }
     }
 }
 
@@ -212,7 +214,7 @@ Client::svc ()
                         i));
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("MT_Client: exception raised");
     }

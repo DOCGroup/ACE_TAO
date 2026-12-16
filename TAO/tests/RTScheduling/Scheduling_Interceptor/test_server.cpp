@@ -5,7 +5,7 @@
 #include "ace/OS_NS_stdio.h"
 #include <memory>
 
-ACE_TCHAR const* filename = ACE_TEXT("test.ior");
+ACE_TCHAR const * filename = ACE_TEXT("test.ior");
 
 class test_impl : public POA_test
 {
@@ -63,7 +63,7 @@ parse_args (int argc,
   ACE_Get_Opt opts (argc, argv, ACE_TEXT("f:"));
 
   int c;
-  while ((c= opts ()) != -1)
+  while ((c = opts ()) != -1)
     {
       switch (c)
         {
@@ -158,7 +158,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

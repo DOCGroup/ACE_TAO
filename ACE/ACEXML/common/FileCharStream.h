@@ -87,7 +87,7 @@ public:
   /*
    * Get the systemId for the underlying CharStream
    */
-  ACEXML_Char const* getSystemId () override;
+  ACEXML_Char const *getSystemId () override;
 
 private:
   /** Read the next character as a normal character. Return -1 if EOF is

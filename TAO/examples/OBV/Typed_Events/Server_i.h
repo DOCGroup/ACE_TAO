@@ -23,8 +23,7 @@ public:
         Event * e
   );
 
-  Event_List * get_critical_events (
-  ) override;
+  Event_List *get_critical_events () override;
 
   /// Shutdown the server.
   void shutdown () override;

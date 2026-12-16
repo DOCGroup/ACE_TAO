@@ -24,9 +24,7 @@ public:
 
   void normal (CORBA::Long arg) override;
 
-  CORBA::Long calculate (
-                         CORBA::Long one,
-                         CORBA::Long two) override;
+  CORBA::Long calculate (CORBA::Long one, CORBA::Long two) override;
 
   void user () override;
 

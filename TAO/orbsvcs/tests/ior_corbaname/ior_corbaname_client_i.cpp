@@ -75,16 +75,16 @@ IOR_corbaname_Client_i::run ()
                       0));
         }
     }
-  catch (CosNaming::NamingContext::NotFound const& ex)
+  catch (CosNaming::NamingContext::NotFound const &ex)
     {
       ex._tao_print_exception ("CosNaming::NamingContext::NotFound");
     }
-  catch (CORBA::SystemException const& ex)
+  catch (CORBA::SystemException const &ex)
     {
       ex._tao_print_exception ("A system exception on client side");
       return -1;
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("client");
       return -1;
@@ -112,7 +112,7 @@ IOR_corbaname_Client_i::init (int argc, ACE_TCHAR **argv)
                            this->argv_[0]),
                            -1);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("client");
       return 1;

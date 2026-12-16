@@ -14,7 +14,7 @@ public:
   OrbRunner &operator= (OrbRunner const &) = delete;
   OrbRunner &operator= (OrbRunner &&) = delete;
 
-  void run();
+  void run ();
 
 private:
   CORBA::ORB_var orb_;

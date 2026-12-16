@@ -123,7 +123,7 @@ Server_i::init (int argc, ACE_TCHAR **argv)
       // Get the POAManager of RootPOA
       poa_manager_ = root_poa_->the_POAManager ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Server_i:init_poa ()");
       return 1;
@@ -195,7 +195,7 @@ Server_i::create_poa (char const *name,
           policy->destroy ();
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Server_i:create_poa ()");
       return nullptr;
@@ -242,7 +242,7 @@ Server_i::create_activator (PortableServer::POA_var first_poa)
       first_test_ = first_poa->create_reference_with_id (first_test_oid.in (),
                                                         "IDL:test:1.0");
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Server_i:create_activator ()");
       return 1;
@@ -335,7 +335,7 @@ Server_i::run ()
       // Run the ORB.
       orb_->run ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Server_i:run ()");
       return 1;

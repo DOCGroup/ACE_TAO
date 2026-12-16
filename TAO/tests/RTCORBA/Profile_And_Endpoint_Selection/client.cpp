@@ -168,14 +168,14 @@ Worker_Thread::validate_connection ()
           // If successful, we are done.
           return;
         }
-      catch (CORBA::TRANSIENT const& )
+      catch (CORBA::TRANSIENT const &)
         {
           // If we have reach our maximum number of tries, throw exception.
           if (current_attempt == max_attempts)
             throw;
           // Otherwise, ignore...
         }
-      catch (CORBA::Exception const&)
+      catch (CORBA::Exception const &)
         {
           // Rethrow any other exceptions.
           throw;
@@ -194,7 +194,7 @@ Worker_Thread::svc ()
 
       this->client_.vanilla_invocations ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Worker Thread exception:");
     }
@@ -461,7 +461,7 @@ Task::svc ()
           test->shutdown ();
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Error!");
       return -1;
@@ -525,7 +525,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         thread_manager.wait ();
       ACE_ASSERT (result != -1);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Error!");
       return -1;

@@ -5,9 +5,7 @@
 #include "ace/OS_NS_stdio.h"
 
 LB_server::LB_server (int argc, ACE_TCHAR **argv)
-  : argc_ (argc)
-  , argv_ (argv)
-  , ior_output_file_(ACE_TEXT("obj.ior"))
+  : argc_ (argc), argv_ (argv), ior_output_file_ (ACE_TEXT ("obj.ior"))
 {
 }
 
@@ -22,7 +20,7 @@ LB_server::destroy ()
 
       this->orb_->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Exception caught while destroying LB_server\n");
@@ -100,7 +98,7 @@ LB_server::start_orb_and_poa ()
       this->orb_ = CORBA::ORB_init (this->argc_, this->argv_);
 
       CORBA::Object_var poa_object =
-        this->orb_->resolve_initial_references("RootPOA");
+        this->orb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -116,16 +114,14 @@ LB_server::start_orb_and_poa ()
 
       CORBA::Object_var obj =
         this->orb_->resolve_initial_references ("LoadManager");
-
-      this->lm_ =
-        CosLoadBalancing::LoadManager::_narrow (obj.in ());
+      this->lm_ = CosLoadBalancing::LoadManager::_narrow (obj.in ());
 
       if (CORBA::is_nil (this->lm_.in ()))
         ACE_ERROR_RETURN ((LM_ERROR,
                            " (%P|%t) Unable to get Load Manager Reference\n"),
                           1);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception raised initialising ORB or POA");
       return -1;
@@ -166,7 +162,7 @@ LB_server::create_object_group ()
 
       this->write_ior_to_file (ior.in ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Exception raised while creating object group");
@@ -193,7 +189,7 @@ LB_server::register_servant (Basic *servant, const char *loc)
                              location,
                              basic.in ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception raised while registering servant");
       return -1;

@@ -26,7 +26,7 @@ public:
   Basic (Basic &&) = delete;
   Basic &operator= (Basic &&) = delete;
 
-  char* get_string () override;
+  char *get_string () override;
 
   void shutdown () override;
 

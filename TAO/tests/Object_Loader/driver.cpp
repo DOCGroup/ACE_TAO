@@ -72,7 +72,7 @@ ACE_TMAIN(int, ACE_TCHAR *[])
           orb->destroy ();
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("main()");
       return 1;

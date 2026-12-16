@@ -792,12 +792,12 @@ public:
   /// Register a client request interceptor with policies.
   void add_interceptor (
     PortableInterceptor::ClientRequestInterceptor_ptr interceptor,
-    CORBA::PolicyList const& policies);
+    CORBA::PolicyList const &policies);
 
   /// Register a server request interceptor with policies.
   void add_interceptor (
     PortableInterceptor::ServerRequestInterceptor_ptr interceptor,
-    CORBA::PolicyList const& policies);
+    CORBA::PolicyList const &policies);
 
   /// Get the Client Request Interceptor adapter.
   /// Will not create a new one if not available yet.
@@ -824,7 +824,7 @@ public:
 #endif
 
 #if !defined(CORBA_E_MICRO)
-  void unregister_value_factory (char const * repository_id);
+  void unregister_value_factory (char const *repository_id);
 #endif
 
 #if !defined(CORBA_E_MICRO)
@@ -882,10 +882,10 @@ public:
 
   /// Set the ORB related to the orb_id as the default ORB and not the
   /// ORB that is first binded in the ORB Table
-  void set_default (char const * orb_id);
+  void set_default (char const *orb_id);
 
   /// Choose to be not a default ORB when there is more than one ORB.
-  void not_default (char const * orb_id);
+  void not_default (char const *orb_id);
 
   /// Verify condition for  permanent forward is given,
   /// both parameters must provide group attributes.

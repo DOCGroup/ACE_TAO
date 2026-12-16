@@ -24,7 +24,7 @@ int parameter_corruption = 0;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("dk:n:i:xw"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("dk:n:i:xw"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -131,7 +131,7 @@ public:
         {
           excep_holder->raise_exception ();
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("Caught exception:");
         }
@@ -184,7 +184,7 @@ public:
 Handler handler;
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -288,7 +288,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;
@@ -321,7 +321,7 @@ Client::svc ()
                       niterations));
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("MT_Client: exception raised");
     }

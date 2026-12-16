@@ -47,7 +47,7 @@ PortableInterceptor::SlotId slot_id;
 
 
 //
-class StateTransferImpl: public virtual POA_StateTransfer
+class StateTransferImpl : public virtual POA_StateTransfer
 {
 public:
   StateTransferImpl (ORB_ptr orb)
@@ -59,8 +59,7 @@ public:
   StateTransferImpl & operator = (StateTransferImpl const &) = delete;
   StateTransferImpl & operator = (StateTransferImpl &&) = delete;
 
-  Short
-  number () override
+  Short number () override
   {
     // Prepare state update.
     //
@@ -78,8 +77,7 @@ public:
   }
 
   //FUZZ: disable check_for_lack_ACE_OS
-  void
-  shutdown () override
+  void shutdown () override
   {
     ACE_DEBUG ((LM_DEBUG, "Server is shutting down.\n"));
     this->orb_->shutdown (false);
@@ -91,8 +89,8 @@ private:
 };
 
 //
-class ReplicaController: public virtual ServerRequestInterceptor,
-                         public virtual ::CORBA::LocalObject
+class ReplicaController : public virtual ServerRequestInterceptor,
+                          public virtual ::CORBA::LocalObject
 {
 public:
   char*
@@ -101,30 +99,25 @@ public:
     return string_dup ("ReplicaController");
   }
 
-  void
-  destroy () override
+  void destroy () override
   {
   }
 
 #if TAO_HAS_EXTENDED_FT_INTERCEPTORS == 1
-  void
-  tao_ft_interception_point (ServerRequestInfo_ptr, OctetSeq_out) override
+  void tao_ft_interception_point (ServerRequestInfo_ptr, OctetSeq_out) override
   {
   }
 #endif /*TAO_HAS_EXTENDED_FT_INTERCEPTORS*/
 
-  void
-  receive_request_service_contexts (ServerRequestInfo_ptr) override
+  void receive_request_service_contexts (ServerRequestInfo_ptr) override
   {
   }
 
-  void
-  receive_request (ServerRequestInfo_ptr) override
+  void receive_request (ServerRequestInfo_ptr) override
   {
   }
 
-  void
-  send_reply (ServerRequestInfo_ptr ri) override
+  void send_reply (ServerRequestInfo_ptr ri) override
   {
     Any_var state (ri->get_slot (slot_id));
     CORBA::Long n (0);
@@ -136,13 +129,11 @@ public:
       ACE_ERROR ((LM_ERROR, "ERROR: State value is incorrectly %d.\n", n));
   }
 
-  void
-  send_exception (ServerRequestInfo_ptr) override
+  void send_exception (ServerRequestInfo_ptr) override
   {
   }
 
-  void
-  send_other (ServerRequestInfo_ptr) override
+  void send_other (ServerRequestInfo_ptr) override
   {
   }
 };
@@ -158,8 +149,7 @@ public:
   {
   }
 
-  void
-  post_init (ORBInitInfo_ptr info) override
+  void post_init (ORBInitInfo_ptr info) override
   {
     slot_id = info->allocate_slot_id ();
     ACE_DEBUG ((LM_DEBUG, "Allocated slot with id %d.\n", slot_id));
@@ -170,7 +160,7 @@ public:
 };
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -227,7 +217,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "Event loop finished.\n"));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught unexpected CORBA exception:");
 

@@ -22,8 +22,7 @@ public:
   Timer &operator= (Timer const &) = delete;
   Timer &operator= (Timer &&) = delete;
 
-  int handle_timeout (ACE_Time_Value const & current_time,
-                      void const * arg) override;
+  int handle_timeout (ACE_Time_Value const &current_time, void const *arg) override;
 
 private:
   Test::Peer_var local_peer_;
@@ -31,7 +30,7 @@ private:
 };
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -39,7 +38,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+        orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -65,8 +64,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
       CORBA::Any scope_as_any;
       scope_as_any <<= Messaging::SYNC_WITH_SERVER;
-
-      CORBA::PolicyList policies(1); policies.length (1);
+      CORBA::PolicyList policies (1);
+      policies.length (1);
       policies[0] =
         orb->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE,
                             scope_as_any);
@@ -108,13 +107,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
 
-      Timer timer(local_peer.in (), peer.in ());
+      Timer timer (local_peer.in (), peer.in ());
 
-      ACE_Time_Value interval(0, 50 * Clock_Ticks::get_usecs_per_tick ());
+      ACE_Time_Value interval (0, 50 * Clock_Ticks::get_usecs_per_tick ());
       ACE_Reactor * reactor = orb->orb_core()->reactor();
       reactor->schedule_timer(std::addressof (timer), 0, interval, interval);
 
-      ACE_Time_Value run_time(120, 0);
+      ACE_Time_Value run_time (120, 0);
       orb->run (run_time);
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) client - event loop finished\n"));
@@ -123,7 +122,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;
@@ -158,18 +157,16 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-Timer::Timer(Test::Peer_ptr local_peer,
-             Test::Peer_ptr remote_peer)
+Timer::Timer (Test::Peer_ptr local_peer, Test::Peer_ptr remote_peer)
   : local_peer_ (Test::Peer::_duplicate (local_peer))
   , remote_peer_ (Test::Peer::_duplicate (remote_peer))
 {
 }
 
 int
-Timer::handle_timeout (ACE_Time_Value const & ,
-                       void const *)
+Timer::handle_timeout (ACE_Time_Value const &, void const *)
 {
   Test::Payload data;
-  this->remote_peer_->callme (this->local_peer_.in(), 32, data);
+  this->remote_peer_->callme (this->local_peer_.in (), 32, data);
   return 0;
 }

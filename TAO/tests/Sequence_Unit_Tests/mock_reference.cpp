@@ -53,17 +53,13 @@ void CORBA::release(mock_reference * r)
 }
 
 mock_reference *
-TAO::Objref_Traits<mock_reference>::duplicate (
-    mock_reference_ptr p
-  )
+TAO::Objref_Traits<mock_reference>::duplicate (mock_reference_ptr p)
 {
   return mock_reference::_duplicate (p);
 }
 
 void
-TAO::Objref_Traits<mock_reference>::release (
-    mock_reference_ptr p
-  )
+TAO::Objref_Traits<mock_reference>::release (mock_reference_ptr p)
 {
   CORBA::release (p);
 }
@@ -75,10 +71,7 @@ TAO::Objref_Traits<mock_reference>::nil ()
 }
 
 CORBA::Boolean
-TAO::Objref_Traits<mock_reference>::marshal (
-    const mock_reference_ptr,
-    TAO_OutputCDR &
-  )
+TAO::Objref_Traits<mock_reference>::marshal (const mock_reference_ptr, TAO_OutputCDR &)
 {
   mock_reference::marshal_calls ();
   return true;

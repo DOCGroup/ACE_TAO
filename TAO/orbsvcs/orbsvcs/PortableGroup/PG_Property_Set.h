@@ -130,7 +130,7 @@ namespace TAO
      * them across a CORBA interface, it is much more efficient to use the find interface.
      *
      */
-    void export_properties(PortableGroup::Properties & property_set) const;
+    void export_properties (PortableGroup::Properties & property_set) const;
 
  private:
     /**

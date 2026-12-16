@@ -14,8 +14,7 @@
 using MT_Stream = ACE_Stream<ACE_SYNCH>;
 using MT_Module = ACE_Module<ACE_SYNCH>;
 
-static void
-end_reactor_event_loop (int, siginfo_t *, ucontext_t *)
+static void end_reactor_event_loop (int, siginfo_t *, ucontext_t *)
 {
   ACE_Reactor::end_event_loop ();
 }

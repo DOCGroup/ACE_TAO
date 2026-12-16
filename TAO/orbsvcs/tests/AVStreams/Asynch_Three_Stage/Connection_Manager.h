@@ -71,18 +71,18 @@ public:
 
   /// Map of named receiver devices.
   using Receivers = ACE_Hash_Map_Manager<ACE_CString,
-    AVStreams::MMDevice_var,
-    ACE_Null_Mutex>;
+                                        AVStreams::MMDevice_var,
+                                        ACE_Null_Mutex>;
 
   // Map of protocol objects.
   using Protocol_Objects = ACE_Hash_Map_Manager<ACE_CString,
-                               TAO_AV_Protocol_Object *,
-                               ACE_Null_Mutex>;
+                                                TAO_AV_Protocol_Object *,
+                                                ACE_Null_Mutex>;
 
   /// Map of retained stream controllers.
   using StreamCtrls = ACE_Hash_Map_Manager<ACE_CString,
-                               AVStreams::StreamCtrl_var,
-                               ACE_Null_Mutex>;
+                                           AVStreams::StreamCtrl_var,
+                                           ACE_Null_Mutex>;
 
   /// Map of flow names to transport endpoint addresses.
   using EP_Addr = ACE_Hash_Map_Manager<ACE_CString,
@@ -96,7 +96,7 @@ public:
   StreamCtrls &streamctrls ();
 
   /// Load sender and receiver endpoint addresses from a file.
-  void load_ep_addr (char const* file_name);
+  void load_ep_addr (char const *file_name);
 
 protected:
   void find_receivers ();

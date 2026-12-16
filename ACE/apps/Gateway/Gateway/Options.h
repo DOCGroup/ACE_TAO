@@ -56,7 +56,7 @@ public:
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
   /// Print the gateway's supported parameters.
-  void print_usage();
+  void print_usage ();
 
   /// Determine whether an option is enabled.
   int enabled (int option) const;

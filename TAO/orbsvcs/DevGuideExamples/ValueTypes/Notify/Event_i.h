@@ -42,12 +42,12 @@ public:
   void dump () override
   {
     CORBA::LongSeq& pl = payload();
-    ACE_DEBUG((LM_DEBUG, "\nPayload contents.\n"));
+    ACE_DEBUG ((LM_DEBUG, "\nPayload contents.\n"));
     for (CORBA::ULong i = 0; i < pl.length(); ++i)
     {
-      ACE_DEBUG((LM_DEBUG, "%d = %d\n", i, pl[i]));
+      ACE_DEBUG ((LM_DEBUG, "%d = %d\n", i, pl[i]));
     }
-    ACE_DEBUG((LM_DEBUG, "\n"));
+    ACE_DEBUG ((LM_DEBUG, "\n"));
   }
 
   CORBA::Long size () override
@@ -59,7 +59,7 @@ public:
   {
     CORBA::LongSeq& pl = payload();
     CORBA::ULong idx = pl.length();
-    pl.length(idx + 1);
+    pl.length (idx + 1);
     pl[idx] = n;
   }
 };
@@ -72,7 +72,7 @@ public:
   {
     // It doesn't matter what values we construct it with
     // because they will be overwritten with the demarshaled values.
-    return new MyEvent_i("", -1);
+    return new MyEvent_i ("", -1);
   }
 };
 

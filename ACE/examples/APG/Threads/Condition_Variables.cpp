@@ -40,9 +40,7 @@ class HA_CommandHandler : public ACE_Task_Base
 public:
   enum {NUM_USES = 10};
 
-  HA_CommandHandler (HA_Device_Repository& rep,
-                     ACE_Condition<ACE_Thread_Mutex> &wait,
-                     ACE_Thread_Mutex& mutex)
+  HA_CommandHandler (HA_Device_Repository &rep, ACE_Condition<ACE_Thread_Mutex> &wait, ACE_Thread_Mutex &mutex)
     : rep_(rep), waitCond_(wait), mutex_(mutex)
   { }
   HA_CommandHandler (HA_CommandHandler const &) = delete;

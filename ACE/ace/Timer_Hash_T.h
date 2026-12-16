@@ -36,7 +36,8 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK>
 class ACE_Timer_Hash_Upcall
 {
 public:
-  using TIMER_QUEUE = ACE_Timer_Queue_T<ACE_Event_Handler *, ACE_Timer_Hash_Upcall<TYPE, FUNCTOR, ACE_LOCK>, ACE_Null_Mutex>;
+  using TIMER_QUEUE = ACE_Timer_Queue_T<
+    ACE_Event_Handler *, ACE_Timer_Hash_Upcall<TYPE, FUNCTOR, ACE_LOCK>, ACE_Null_Mutex>;
 
   /// Default constructor (creates an invalid object, but needs to be here
   /// so timer queues using this functor can be constructed)
@@ -132,7 +133,7 @@ public:
 
 protected:
   /// Pointer to the ACE_Timer_Hash that we are iterating over.
-  Hash & timer_hash_;
+  Hash &timer_hash_;
 
   /// Current position in <timer_hash_>'s table
   size_t position_;
@@ -177,7 +178,7 @@ public:
   ACE_Timer_Hash_T (size_t table_size,
                     FUNCTOR *upcall_functor = nullptr,
                     ACE_Free_List<ACE_Timer_Node_T <TYPE> > *freelist = nullptr,
-                    TIME_POLICY const & time_policy = TIME_POLICY());
+                    TIME_POLICY const &time_policy = TIME_POLICY());
 
   /**
    * Default constructor. @a upcall_functor is the instance of the

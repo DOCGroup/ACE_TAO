@@ -29,7 +29,7 @@ private:
 };
 
 Test_i::Test_i (CORBA::ORB_ptr orb)
-  :  orb_ (CORBA::ORB::_duplicate (orb))
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
@@ -126,7 +126,7 @@ Task::svc ()
   try
     {
       CORBA::Object_var object =
-        this->orb_->resolve_initial_references("RootPOA");
+        this->orb_->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (object.in ());
@@ -217,10 +217,9 @@ Task::svc ()
                     "Final priority of the servant thread"
                     " == its initial priority\n"));
     }
-  catch (::CORBA::Exception const & ex)
+  catch (::CORBA::Exception const &ex)
     {
-      ex._tao_print_exception(
-                           "Exception caught:");
+      ex._tao_print_exception ("Exception caught:");
       return -1;
     }
 
@@ -287,10 +286,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       result =
         thread_manager.wait ();
     }
-  catch (::CORBA::Exception const & ex)
+  catch (::CORBA::Exception const &ex)
     {
-      ex._tao_print_exception(
-                           "Exception caught:");
+      ex._tao_print_exception ("Exception caught:");
       return -1;
     }
 

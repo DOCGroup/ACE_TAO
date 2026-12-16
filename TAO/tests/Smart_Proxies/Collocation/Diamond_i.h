@@ -18,7 +18,7 @@ public:
   Top_i &operator= (Top_i &&) = delete;
   // Ctor and dtor.
 
-  char* shape () override;
+  char * shape () override;
   // Return the shape of this object (interface.)
 };
 

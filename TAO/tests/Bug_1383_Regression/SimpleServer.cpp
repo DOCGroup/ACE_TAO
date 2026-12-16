@@ -34,7 +34,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POA_var poa = PortableServer::POA::_narrow(obj.in ());
 
       // activate its managers so it can handle incoming requests
-      poa->the_POAManager()->activate();
+      poa->the_POAManager ()->activate ();
 
       // Create a CORBA object that can be called by a client. Note that
       // this does not create the CORBA object. It creates the object
@@ -68,7 +68,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

@@ -14,7 +14,7 @@ public:
   NamingTask &operator= (NamingTask &&) = delete;
   int svc() override;
   void waitInit ();
-  void end();
+  void end ();
 
 private:
   int argc_;

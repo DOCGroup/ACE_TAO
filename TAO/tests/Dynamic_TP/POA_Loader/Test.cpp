@@ -34,7 +34,7 @@ show_tp_config (const ACE_CString &name, const TAO_DTP_Definition &entry)
 //}
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   TAO_debug_level = 1;
 

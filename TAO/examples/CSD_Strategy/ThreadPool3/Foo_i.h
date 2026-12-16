@@ -14,17 +14,17 @@ class Foo_i : public virtual POA_Foo
     Foo_i & operator= (Foo_i const &) = delete;
     Foo_i & operator= (Foo_i &&) = delete;
 
-    void op1() override;
+    void op1 () override;
 
-    void op2(CORBA::Long value) override;
+    void op2 (CORBA::Long value) override;
 
-    CORBA::Long op3() override;
+    CORBA::Long op3 () override;
 
-    void op4(CORBA::Long value) override;
+    void op4 (CORBA::Long value) override;
 
-    void op5() override;
+    void op5 () override;
 
-    void done() override;
+    void done () override;
 
   private:
     CORBA::Long value_;

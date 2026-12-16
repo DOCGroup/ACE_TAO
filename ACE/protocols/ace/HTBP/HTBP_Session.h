@@ -40,7 +40,7 @@ namespace ACE
       Addr    peer_;
 
       u_long hash () const;
-      bool operator ==(Session_Id_t const &other) const;
+      bool operator == (Session_Id_t const& other) const;
     };
 
     /**
@@ -124,14 +124,14 @@ namespace ACE
       Session_Id_t const& session_id() const;
       void session_id (ACE_UINT32 );
 
-      ACE_INET_Addr const *proxy_addr () const;
+      ACE_INET_Addr const* proxy_addr () const;
       void proxy_addr (ACE_INET_Addr *, int destroy = 0);
 
-      Addr const &peer_addr () const;
-      Addr const &local_addr () const;
+      Addr const& peer_addr () const;
+      Addr const& local_addr () const;
 
-      void peer_addr (Addr const &);
-      void local_addr (Addr const &);
+      void peer_addr (Addr const&);
+      void local_addr (Addr const&);
 
       /// invoke close on both streams, then remove self from session map
       int close ();

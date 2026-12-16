@@ -628,7 +628,7 @@ getpwnam_r_test ()
   struct passwd *pwd_ptr;
   char buf[1024];
 
-  char const* login = getlogin ();
+  char const * login = getlogin ();
   if (login == nullptr)
     login = "root";
 
@@ -1577,7 +1577,7 @@ gai_strerror_test ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Testing gai_strerror method\n")));
 
-  ACE_TCHAR const* error_text = ACE_OS::gai_strerror (EAI_FAMILY);
+  ACE_TCHAR const * error_text = ACE_OS::gai_strerror (EAI_FAMILY);
 
   ACE_UNUSED_ARG (error_text);
 

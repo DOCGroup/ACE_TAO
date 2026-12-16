@@ -66,7 +66,7 @@ namespace CORBA
     CORBA::Boolean _non_existent () override;
 
     /// Get the repository id.
-    char * _repository_id () override;
+    char *_repository_id () override;
 
 #if ! defined (CORBA_E_COMPACT) && ! defined (CORBA_E_MICRO)
     /// Gets info about object from the Interface Repository.
@@ -76,23 +76,23 @@ namespace CORBA
     CORBA::Object_ptr _get_component () override;
 
     void _create_request (CORBA::Context_ptr ctx,
-                          char const * operation,
-                          CORBA::NVList_ptr arg_list,
-                          CORBA::NamedValue_ptr result,
-                          CORBA::Request_ptr & request,
-                          CORBA::Flags req_flags) override;
+                                  char const *operation,
+                                  CORBA::NVList_ptr arg_list,
+                                  CORBA::NamedValue_ptr result,
+                                  CORBA::Request_ptr & request,
+                                  CORBA::Flags req_flags) override;
 
     void _create_request (CORBA::Context_ptr ctx,
-                          char const * operation,
-                          CORBA::NVList_ptr arg_list,
-                          CORBA::NamedValue_ptr result,
-                          CORBA::ExceptionList_ptr exclist,
-                          CORBA::ContextList_ptr ctxtlist,
-                          CORBA::Request_ptr & request,
-                          CORBA::Flags req_flags) override;
+                                  char const *operation,
+                                  CORBA::NVList_ptr arg_list,
+                                  CORBA::NamedValue_ptr result,
+                                  CORBA::ExceptionList_ptr exclist,
+                                  CORBA::ContextList_ptr ctxtlist,
+                                  CORBA::Request_ptr & request,
+                                  CORBA::Flags req_flags) override;
 
     /// Throws NO_IMPLEMENT.
-    CORBA::Request_ptr _request (char const * operation) override;
+    CORBA::Request_ptr _request (char const *operation) override;
 
 #endif
 #endif /* TAO_HAS_MINIMUM_CORBA */
@@ -106,13 +106,10 @@ namespace CORBA
     CORBA::Policy_ptr _get_cached_policy (TAO_Cached_Policy_Type type);
 
     /// Throws CORBA::NO_IMPLEMENT.
-    CORBA::Object_ptr _set_policy_overrides (
-        CORBA::PolicyList const & policies,
-        CORBA::SetOverrideType set_add);
+    CORBA::Object_ptr _set_policy_overrides (CORBA::PolicyList const &policies, CORBA::SetOverrideType set_add);
 
     /// Throws CORBA::NO_IMPLEMENT.
-    CORBA::PolicyList * _get_policy_overrides (
-        CORBA::PolicyTypeSeq const & types);
+    CORBA::PolicyList * _get_policy_overrides (CORBA::PolicyTypeSeq const &types);
 
     /// Throws CORBA::NO_IMPLEMENT.
     CORBA::Boolean _validate_connection (
@@ -141,7 +138,7 @@ namespace CORBA
     // = TAO extensions
 
     /// Throws CORBA::NO_IMPLEMENT.
-    TAO::ObjectKey * _key () override;
+    TAO::ObjectKey *_key () override;
 
     /// Useful for template programming.
     using _ptr_type = LocalObject_ptr;

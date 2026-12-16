@@ -36,15 +36,15 @@ public:
   /// Create a named event channel and associate various statistic
   /// objects with it in the statistic registry
   CosNotifyChannelAdmin::EventChannel_ptr
-    create_named_channel(CosNotification::QoSProperties const& initial_qos,
-                         CosNotification::AdminProperties const& initial_admin,
+    create_named_channel (CosNotification::QoSProperties const &initial_qos,
+                         CosNotification::AdminProperties const &initial_admin,
                          CosNotifyChannelAdmin::ChannelID_out id,
-                         char const* name) override;
+                         char const *name) override;
 
   /// Create an event channel and use the id as the name.
   CosNotifyChannelAdmin::EventChannel_ptr
-    create_channel(CosNotification::QoSProperties const& initial_qos,
-                   CosNotification::AdminProperties const& initial_admin,
+    create_channel (CosNotification::QoSProperties const &initial_qos,
+                   CosNotification::AdminProperties const &initial_admin,
                    CosNotifyChannelAdmin::ChannelID_out id) override;
 
   /// Hook into the remove() call from the base class and remove it from
@@ -67,8 +67,7 @@ private:
   class Unbinder
   {
   public:
-    Unbinder (Map& map,
-              ACE_CString const& name);
+    Unbinder (Map& map, ACE_CString const &name);
     ~Unbinder ();
     Unbinder (Unbinder const&) = delete;
     Unbinder (Unbinder&&) = delete;
@@ -78,7 +77,7 @@ private:
 
   private:
     Map& map_;
-    ACE_CString const& name_;
+    ACE_CString const &name_;
     bool released_;
   };
 

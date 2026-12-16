@@ -84,7 +84,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                ACE_ATM_QoS::OPT_FLAGS_CPID);
 
   if ( num_leaves == 1 )
-  {
+    {
       // Point-to-point connection
       // Not sure why but reuse_addr set to true/1 causes problems for
       // FORE/XTI/ATM - this is now handled in ACE_ATM_Connector::connect()

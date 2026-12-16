@@ -36,7 +36,7 @@ public:
   void disconnect_push_supplier () override;
 
   /// Connects the <push_consumer> to the Event Channel.
-  void connect_push_consumer(CosEventComm::PushConsumer_ptr push_consumer) override;
+  void connect_push_consumer (CosEventComm::PushConsumer_ptr push_consumer) override;
 
 private:
   /// Returns 0 if a push_consumer is already connected to this

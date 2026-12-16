@@ -208,7 +208,7 @@ static int init_compressor(::CORBA::ORB_ptr orb)
     return 0;
 }
 
-static int  test256_compressor(::Compression::Compressor_var const &compressor)
+static int test256_compressor (::Compression::Compressor_var const& compressor)
 {
     ACE_DEBUG((LM_INFO, ACE_TEXT("\n****---> TEST256 (Compress/Expand Data)\n")));
 
@@ -223,7 +223,7 @@ static int  test256_compressor(::Compression::Compressor_var const &compressor)
                     ACE_TEXT("Original (test256) Buffer")
                     ));
 
-    ::CORBA::ULong  in_len = static_cast< CORBA::ULong>(sizeof(test256_array));
+    ::CORBA::ULong  in_len = static_cast<CORBA::ULong>(sizeof(test256_array));
     ::CORBA::Octet const* in_buf = reinterpret_cast<CORBA::Octet const*>(test256_array);
 
     ::Compression::Buffer in_data(in_len, in_len, const_cast<CORBA::Octet*>(in_buf), false);
@@ -260,7 +260,7 @@ static int  test256_compressor(::Compression::Compressor_var const &compressor)
     ACE_ERROR_RETURN((LM_INFO, ACE_TEXT("****---> END TEST256 - OK!\n")), 0);
 }
 
-static int  testArray_compressor(::Compression::Compressor_var const &compressor)
+static int testArray_compressor (::Compression::Compressor_var const& compressor)
 {
     ACE_DEBUG((LM_INFO, ACE_TEXT("\n****---> TESTArray (Compress/Expand on Progressive Boundaries)\n")));
 
@@ -321,7 +321,7 @@ static int  testArray_compressor(::Compression::Compressor_var const &compressor
 
         compressor->compress(in_data, out_data);
 
-        char const *out_ptr = reinterpret_cast<char const*>(out_data.get_buffer());
+        char const *out_ptr = reinterpret_cast<char const *>(out_data.get_buffer());
         int out_len         = int(out_data.length());
 
         if (out_len > 0) { // We expect out_len == 0 when i == 0.
@@ -349,7 +349,7 @@ static int  testArray_compressor(::Compression::Compressor_var const &compressor
     ACE_ERROR_RETURN((LM_INFO, ACE_TEXT("****---> END TESTArray - OK!\n")), 0);
 }
 
-static int  test128_compressor(::Compression::Compressor_var const &compressor)
+static int test128_compressor (::Compression::Compressor_var const& compressor)
 {
     ACE_DEBUG((LM_INFO, ACE_TEXT("\n****---> TEST128 (Compress Boundary)\n")));
 
@@ -412,7 +412,7 @@ static int  test128_compressor(::Compression::Compressor_var const &compressor)
     ACE_ERROR_RETURN((LM_INFO, ACE_TEXT("****---> END TEST128 - OK!\n")), 0);
 }
 
-static int  test129A_compressor(::Compression::Compressor_var const &compressor)
+static int test129A_compressor (::Compression::Compressor_var const& compressor)
 {
     ACE_DEBUG((LM_INFO, ACE_TEXT("\n****---> TEST129A (Compress Boundary Extended)\n")));
 
@@ -475,7 +475,7 @@ static int  test129A_compressor(::Compression::Compressor_var const &compressor)
     ACE_ERROR_RETURN((LM_INFO, ACE_TEXT("****---> END TEST129A - OK!\n")), 0);
 }
 
-static int  test129B_compressor(::Compression::Compressor_var const &compressor)
+static int test129B_compressor (::Compression::Compressor_var const& compressor)
 {
     ACE_DEBUG((LM_INFO, ACE_TEXT("\n****---> TEST129B (Compress Boundary NonExtend)\n")));
 
@@ -568,16 +568,21 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         if (::CORBA::is_nil(rleCompressor.in())) {
             ACE_ERROR_RETURN((LM_ERROR, ACE_TEXT("ERROR: Unable to locate TAO::RLECompressor - exiting.\n")),-1);
-        } else if (test256_compressor(rleCompressor) == -1) {
-            ACE_ERROR_RETURN((LM_ERROR, ACE_TEXT("ERROR: TAO::RLECompressor reported an error (test256) - exiting.\n")),-1);
-        } else if (testArray_compressor(rleCompressor) == -1) {
-            ACE_ERROR_RETURN((LM_ERROR, ACE_TEXT("ERROR: TAO::RLECompressor reported an error (testArray) - exiting.\n")),-1);
-        } else if (test128_compressor(rleCompressor) == -1) {
-            ACE_ERROR_RETURN((LM_ERROR, ACE_TEXT("ERROR: TAO::RLECompressor reported an error (test128) - exiting.\n")),-1);
-        } else if (test129A_compressor(rleCompressor) == -1) {
-            ACE_ERROR_RETURN((LM_ERROR, ACE_TEXT("ERROR: TAO::RLECompressor reported an error (test129A) - exiting.\n")),-1);
-        } else if (test129B_compressor(rleCompressor) == -1) {
-            ACE_ERROR_RETURN((LM_ERROR, ACE_TEXT("ERROR: TAO::RLECompressor reported an error (test129B) - exiting.\n")),-1);
+        } else if (test256_compressor (rleCompressor) == -1) {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               ACE_TEXT("ERROR: TAO::RLECompressor reported an error (test256) - exiting.\n")),-1);
+        } else if (testArray_compressor (rleCompressor) == -1) {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               ACE_TEXT("ERROR: TAO::RLECompressor reported an error (testArray) - exiting.\n")),-1);
+        } else if (test128_compressor (rleCompressor) == -1) {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               ACE_TEXT("ERROR: TAO::RLECompressor reported an error (test128) - exiting.\n")),-1);
+        } else if (test129A_compressor (rleCompressor) == -1) {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               ACE_TEXT("ERROR: TAO::RLECompressor reported an error (test129A) - exiting.\n")),-1);
+        } else if (test129B_compressor (rleCompressor) == -1) {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               ACE_TEXT("ERROR: TAO::RLECompressor reported an error (test129B) - exiting.\n")),-1);
         }
 
         ACE_DEBUG((LM_INFO, ACE_TEXT("\n********* END TEST RLE ************\n")));

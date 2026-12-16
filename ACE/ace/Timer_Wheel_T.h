@@ -49,7 +49,7 @@ public:
   bool isdone () const override;
 
   /// @return The current timer node, or nullptr at the end of the sequence.
-  ACE_Timer_Node_T<TYPE>* item () override;
+  ACE_Timer_Node_T<TYPE> *item () override;
 
 protected:
   /// Pointer to the ACE_Timer_List that we are iterating over.
@@ -92,8 +92,8 @@ public:
   using Base_Timer_Queue = ACE_Timer_Queue_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>;
   using FreeList = ACE_Free_List<Node>;
 
-  ACE_Timer_Wheel_T (FUNCTOR* upcall_functor = nullptr, FreeList* freelist = nullptr,
-                     TIME_POLICY const & time_policy = TIME_POLICY());
+  ACE_Timer_Wheel_T (FUNCTOR *upcall_functor = nullptr, FreeList *freelist = nullptr,
+                              TIME_POLICY const &time_policy = TIME_POLICY());
 
   /// Constructor with opportunities to set the wheelsize and resolution
   ACE_Timer_Wheel_T (u_int spoke_count,
@@ -113,25 +113,21 @@ public:
 
   /// Returns the time of the earlier node in the ACE_Timer_Wheel.
   /// Must be called on a non-empty queue.
-  ACE_Time_Value const& earliest_time () const override;
+  ACE_Time_Value const &earliest_time () const override;
 
   /// Changes the interval of a timer (and can make it periodic or non
   /// periodic by setting it to ACE_Time_Value::zero or not).
-  int reset_interval (long timer_id,
-                      ACE_Time_Value const& interval) override;
+  int reset_interval (long timer_id, ACE_Time_Value const &interval) override;
 
   /// Cancel all timer associated with @a type.  If @a dont_call_handle_close is
   /// 0 then the @c functor will be invoked.  Returns number of timers
   /// cancelled.
-  int cancel (TYPE const& type,
-              int dont_call_handle_close = 1) override;
+  int cancel (TYPE const &type, int dont_call_handle_close = 1) override;
 
   // Cancel a timer, storing the magic cookie in act (if nonzero).
   // Calls the functor if dont_call_handle_close is 0 and returns 1
   // on success
-  int cancel (long timer_id,
-              void const** act = nullptr,
-              int dont_call_handle_close = 1) override;
+  int cancel (long timer_id, void const **act = nullptr, int dont_call_handle_close = 1) override;
 
   /**
    * Destroy timer queue. Cancels all timers.
@@ -146,41 +142,41 @@ public:
   // Run the <functor> for all timers whose values are <= @a current_time.
   // This does not account for <timer_skew>.  Returns the number of
   // timers canceled.
-  int expire (ACE_Time_Value const& current_time) override;
+  int expire (ACE_Time_Value const &current_time) override;
 
   /// Returns a pointer to this <ACE_Timer_Queue_T>'s iterator.
-  ACE_Timer_Queue_Iterator_T<TYPE> & iter () override;
+  ACE_Timer_Queue_Iterator_T<TYPE> &iter () override;
 
   /// Removes the earliest node from the queue and returns it
-  ACE_Timer_Node_T<TYPE>* remove_first () override;
+  ACE_Timer_Node_T<TYPE> *remove_first () override;
 
   /// Dump the state of an object.
   void dump () const override;
 
   /// Reads the earliest node from the queue and returns it.
-  ACE_Timer_Node_T<TYPE>* get_first () override;
+  ACE_Timer_Node_T<TYPE> *get_first () override;
 
 protected:
   /// Schedules a timer.
-  long schedule_i (TYPE const& type,
-                   void const* act,
-                   ACE_Time_Value const& future_time,
-                   ACE_Time_Value const& interval) override;
+  long schedule_i (TYPE const &type,
+                   void const *act,
+                   ACE_Time_Value const &future_time,
+                   ACE_Time_Value const &interval) override;
 
 private:
   // The following are documented in the .cpp file.
-  ACE_Timer_Node_T<TYPE>* get_first_i () const;
-  ACE_Timer_Node_T<TYPE>* remove_first_expired (ACE_Time_Value const& now);
+  ACE_Timer_Node_T<TYPE> *get_first_i () const;
+  ACE_Timer_Node_T<TYPE> *remove_first_expired (ACE_Time_Value const &now);
   void open_i (size_t prealloc, u_int spokes, u_int res);
   void reschedule (ACE_Timer_Node_T<TYPE> *) override;
-  ACE_Timer_Node_T<TYPE>* find_spoke_node(u_int spoke, long timer_id) const;
-  ACE_Timer_Node_T<TYPE>* find_node(long timer_id) const;
-  u_int calculate_spoke(ACE_Time_Value const& expire) const;
-  long generate_timer_id(u_int spoke);
-  void schedule_i (ACE_Timer_Node_T<TYPE>* n, u_int spoke, ACE_Time_Value const& expire);
-  void cancel_i (ACE_Timer_Node_T<TYPE>* n);
-  void unlink (ACE_Timer_Node_T<TYPE>* n);
-  void recalc_earliest(ACE_Time_Value const& last);
+  ACE_Timer_Node_T<TYPE> *find_spoke_node (u_int spoke, long timer_id) const;
+  ACE_Timer_Node_T<TYPE> *find_node (long timer_id) const;
+  u_int calculate_spoke (ACE_Time_Value const &expire) const;
+  long generate_timer_id (u_int spoke);
+  void schedule_i (ACE_Timer_Node_T<TYPE> *n, u_int spoke, ACE_Time_Value const &expire);
+  void cancel_i (ACE_Timer_Node_T<TYPE> *n);
+  void unlink (ACE_Timer_Node_T<TYPE> *n);
+  void recalc_earliest (ACE_Time_Value const &last);
 
 private:
   int power2bits (int n, int min_bits, int max_bits);

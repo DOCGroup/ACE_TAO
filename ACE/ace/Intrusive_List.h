@@ -85,7 +85,7 @@ public:
   void remove (T *node);
 
   /// Swap two lists
-  void swap(ACE_Intrusive_List<T> & rhs);
+  void swap (ACE_Intrusive_List<T> &rhs);
 
   /// Remove a element from the list without checking
   /**

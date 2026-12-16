@@ -23,7 +23,7 @@ public:
 
   void request (CORBA::Long retval) override;
 
-  void request_excep (::Messaging::ExceptionHolder * excep_holder) override;
+  void request_excep (::Messaging::ExceptionHolder *excep_holder) override;
 
   virtual void start ();
 
@@ -44,9 +44,7 @@ public:
   Peer_i (Peer_i &&) = delete;
   Peer_i &operator= (Peer_i &&) = delete;
 
-  void init (CORBA::ORB_ptr orb,
-             Progress_ptr progress,
-             ACE_Time_Value const &delay);
+  void init (CORBA::ORB_ptr orb, Progress_ptr progress, ACE_Time_Value const& delay);
 
   /// Used by the Reply_Handler to indicate that a reply has been
   /// received.

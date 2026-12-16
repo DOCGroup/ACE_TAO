@@ -19,11 +19,9 @@ public:
   Server_Peer &operator= (Server_Peer const &) = delete;
   Server_Peer &operator= (Server_Peer &&) = delete;
 
-  void callme(Test::Peer_ptr callback,
-              CORBA::ULong max_depth,
-              Test::Payload const & extra_data) override;
-  void crash() override;
-  void noop() override;
+  void callme (Test::Peer_ptr callback, CORBA::ULong max_depth, Test::Payload const &extra_data) override;
+  void crash () override;
+  void noop () override;
 
 private:
   unsigned int seed_;

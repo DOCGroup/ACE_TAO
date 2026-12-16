@@ -35,7 +35,7 @@ public:
   Checkpoint_Client_i& operator= (Checkpoint_Client_i&&) = delete;
 
   /// Execute the methods
-  virtual int run (char const *,int, ACE_TCHAR** );
+  virtual int run (char const *, int, ACE_TCHAR **);
 
 private:
   /// Instantiate the checkpoint object.

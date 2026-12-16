@@ -104,7 +104,7 @@ public:
                     bool preallocated = false,
                     FUNCTOR *upcall_functor = nullptr,
                     ACE_Free_List<ACE_Timer_Node_T <TYPE> > *freelist = nullptr,
-                    TIME_POLICY const & time_policy = TIME_POLICY());
+                    TIME_POLICY const &time_policy = TIME_POLICY());
 
   /**
    * Default constructor. @c upcall_functor is the instance of the

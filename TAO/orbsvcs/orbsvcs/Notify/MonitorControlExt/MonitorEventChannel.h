@@ -51,22 +51,19 @@ public:
   TAO_MonitorEventChannel& operator= (TAO_MonitorEventChannel&&) = delete;
 
   /// Return the name of this event channel.
-  ACE_CString const& name () const;
+  ACE_CString const &name () const;
 
   /// Register a single statistic with the EC and statistic registry.
-  bool register_statistic (ACE_CString const& name,
-                           Monitor_Base* stat);
+  bool register_statistic (ACE_CString const &name, Monitor_Base* stat);
 
   /// Unregister a single statistic from the EC and statistic registry.
-  bool unregister_statistic (ACE_CString const& name);
+  bool unregister_statistic (ACE_CString const &name);
 
   /// Keep track of the supplier name associated with the proxy id.
-  void map_supplier_proxy (CosNotifyChannelAdmin::ProxyID id,
-                           ACE_CString const& name);
+  void map_supplier_proxy (CosNotifyChannelAdmin::ProxyID id, ACE_CString const &name);
 
   /// Keep track of the consumer name associated with the proxy id.
-  void map_consumer_proxy (CosNotifyChannelAdmin::ProxyID id,
-                           ACE_CString const& name);
+  void map_consumer_proxy (CosNotifyChannelAdmin::ProxyID id, ACE_CString const &name);
 
   /// Remove the supplier/consumer proxy id/name mapping.
   void cleanup_proxy (CosNotifyChannelAdmin::ProxyID id,
@@ -92,7 +89,7 @@ public:
     named_new_for_consumers (
                        CosNotifyChannelAdmin::InterFilterGroupOperator op,
                        CosNotifyChannelAdmin::AdminID_out id,
-                       char const* name) override;
+                       char const *name) override;
 
   CosNotifyChannelAdmin::SupplierAdmin_ptr
     new_for_suppliers (CosNotifyChannelAdmin::InterFilterGroupOperator op,
@@ -102,7 +99,7 @@ public:
     named_new_for_suppliers (
                        CosNotifyChannelAdmin::InterFilterGroupOperator op,
                        CosNotifyChannelAdmin::AdminID_out id,
-                       char const* name) override;
+                       char const *name) override;
 
 private:
   size_t get_consumers (Monitor_Control_Types::NameList* names);
@@ -131,13 +128,11 @@ private:
                                    ACE_SYNCH_NULL_MUTEX>;
 
   size_t get_admins (Map& map,
-                     CosNotifyChannelAdmin::AdminIDSeq const& ids,
+                     CosNotifyChannelAdmin::AdminIDSeq const &ids,
                      Monitor_Control_Types::NameList* names);
-  bool is_duplicate_name (Map const& map,
-                          ACE_CString const& name) const;
+  bool is_duplicate_name (Map const &map, ACE_CString const &name) const;
 
-  void remove_list_name (Monitor_Control_Types::NameList& list,
-                         ACE_CString const& name);
+  void remove_list_name (Monitor_Control_Types::NameList& list, ACE_CString const &name);
 
   ACE_CString name_;
 

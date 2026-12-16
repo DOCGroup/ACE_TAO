@@ -32,7 +32,7 @@ public:
   /// Thread entry point
   int svc () override;
 
-  bool done() const;
+  bool done () const;
   char const *ID () const;
 
 private:

@@ -67,7 +67,7 @@ Request_Handler::handle_input (ACE_HANDLE fd)
                   fd,
                   buffer));
       if (ACE_OS::strcmp (buffer, ACE_TEXT ("shutdown")) == 0)
-        ACE_Reactor::instance()->end_reactor_event_loop ();
+        ACE_Reactor::instance ()->end_reactor_event_loop ();
       return 0;
     }
   else
@@ -86,7 +86,7 @@ Request_Handler::handle_close (ACE_HANDLE fd, ACE_Reactor_Mask)
               this->nr_msgs_rcvd_));
 
   if (this->nr_msgs_rcvd_ != cli_req_no)
-    ACE_ERROR((LM_ERROR,
+    ACE_ERROR ((LM_ERROR,
                ACE_TEXT ("(%t) Handler %@: Expected %B messages; got %B\n"),
                static_cast<void *> (this),
                cli_req_no,
@@ -132,7 +132,7 @@ public:
 };
 // Listing 2
 
-class Client: public ACE_Task_Base
+class Client : public ACE_Task_Base
   {
   public:
     Client()
@@ -143,7 +143,7 @@ class Client: public ACE_Task_Base
     Client &operator= (Client const &) = delete;
     Client &operator= (Client &&) = delete;
 
-    int svc() override
+    int svc () override
     {
       ACE_OS::sleep (3);
       ACE_TCHAR const *msg =
@@ -159,8 +159,8 @@ class Client: public ACE_Task_Base
 
       shut_down();
 
-      return 0;
-    }
+    return 0;
+  }
 
   private:
     void send_work_to_server(ACE_TCHAR* arg)
@@ -200,10 +200,10 @@ class Client: public ACE_Task_Base
           stream.close ();
         }
 
-    }
+  }
 
-    void shut_down()
-    {
+  void shut_down ()
+  {
       ACE_SOCK_Stream stream;
       ACE_SOCK_Connector connect;
 
@@ -224,10 +224,11 @@ class Client: public ACE_Task_Base
                     ACE_TEXT ("send_n")));
 
       stream.close ();
-    }
-  private:
-    ACE_INET_Addr addr_;
-  };
+  }
+
+private:
+  ACE_INET_Addr addr_;
+};
 // Listing 1 code/ch16
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {

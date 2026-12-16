@@ -14,17 +14,17 @@
 #include "tao/TimeBaseC.h"
 
 class TAO249_ServerRequest_Interceptor2
-: public virtual PortableInterceptor::ServerRequestInterceptor,
+  : public virtual PortableInterceptor::ServerRequestInterceptor,
   public virtual ::CORBA::LocalObject
 {
 public:
 /// Constructor.
 TAO249_ServerRequest_Interceptor2 ();
 
-TAO249_ServerRequest_Interceptor2 (TAO249_ServerRequest_Interceptor2 const &) = delete;
-TAO249_ServerRequest_Interceptor2 (TAO249_ServerRequest_Interceptor2 &&) = delete;
-TAO249_ServerRequest_Interceptor2 &operator= (TAO249_ServerRequest_Interceptor2 const &) = delete;
-TAO249_ServerRequest_Interceptor2 &operator= (TAO249_ServerRequest_Interceptor2 &&) = delete;
+  TAO249_ServerRequest_Interceptor2 (TAO249_ServerRequest_Interceptor2 const &) = delete;
+  TAO249_ServerRequest_Interceptor2 (TAO249_ServerRequest_Interceptor2 &&) = delete;
+  TAO249_ServerRequest_Interceptor2 &operator= (TAO249_ServerRequest_Interceptor2 const &) = delete;
+  TAO249_ServerRequest_Interceptor2 &operator= (TAO249_ServerRequest_Interceptor2 &&) = delete;
 
 /// Destructor.
 ~TAO249_ServerRequest_Interceptor2 () override;
@@ -39,22 +39,17 @@ TAO249_ServerRequest_Interceptor2 &operator= (TAO249_ServerRequest_Interceptor2 
   /// Return the name of this server request interceptor.
 char * name () override;
 
-void destroy () override;
+  void destroy () override;
 
-void receive_request_service_contexts (
-  PortableInterceptor::ServerRequestInfo_ptr ri) override;
+  void receive_request_service_contexts (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-void receive_request (
-  PortableInterceptor::ServerRequestInfo_ptr ri) override;
+  void receive_request (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-void send_reply (
-  PortableInterceptor::ServerRequestInfo_ptr ri) override;
+  void send_reply (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-void send_exception (
-  PortableInterceptor::ServerRequestInfo_ptr ri) override;
+  void send_exception (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-void send_other (
-  PortableInterceptor::ServerRequestInfo_ptr ri) override;
+  void send_other (PortableInterceptor::ServerRequestInfo_ptr ri) override;
   /// @}
 
 protected:

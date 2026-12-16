@@ -23,15 +23,13 @@ namespace Kokyu
 class Dispatch_Queue_Item : public ACE_Message_Block
 {
 public:
-  Dispatch_Queue_Item (
-        Dispatch_Command const* cmd,
-        QoSDescriptor const& qos_info,
-        ACE_Allocator* mb_allocator =nullptr);
+  Dispatch_Queue_Item (Dispatch_Command const *cmd, QoSDescriptor const &qos_info,
+                       ACE_Allocator* mb_allocator = nullptr);
 
   Dispatch_Queue_Item (
-        Dispatch_Command const* cmd,
-        QoSDescriptor const& qos_info,
-        ACE_Data_Block* data_block,
+        Dispatch_Command const *cmd,
+        QoSDescriptor const &qos_info,
+        ACE_Data_Block *data_block,
         int flags,
         ACE_Allocator* mb_allocator =nullptr);
   Dispatch_Queue_Item (Dispatch_Queue_Item const &) = delete;
@@ -39,13 +37,13 @@ public:
   Dispatch_Queue_Item &operator= (Dispatch_Queue_Item const &) = delete;
   Dispatch_Queue_Item &operator= (Dispatch_Queue_Item &&) = delete;
 
-  Dispatch_Command* command ();
+  Dispatch_Command *command ();
 
 private:
-  void init_i(QoSDescriptor const&);
+  void init_i (QoSDescriptor const &);
 
 private:
-  Dispatch_Command const* command_;
+  Dispatch_Command const *command_;
   QoSDescriptor qos_info_;
 };
 
@@ -67,14 +65,13 @@ public:
   Dispatcher_Task &operator= (Dispatcher_Task &&) = delete;
   int initialize();
 
-  int enqueue (Dispatch_Command const* cmd,
-           QoSDescriptor const& qos_info);
+  int enqueue (Dispatch_Command const *cmd, QoSDescriptor const &qos_info);
 
   /// Process the events in the queue.
   int svc () override;
 
-  ConfigInfo const& get_curr_config_info() const;
-  Priority_t preemption_priority() const;
+  ConfigInfo const &get_curr_config_info () const;
+  Priority_t preemption_priority () const;
 
 private:
   static int get_native_prio();

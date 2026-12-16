@@ -15,15 +15,9 @@ public:
   MessengerHandler &operator= (MessengerHandler const &) = delete;
   MessengerHandler &operator= (MessengerHandler &&) = delete;
 
-void send_message (
-    CORBA::Boolean ami_return_val,
-    char const * message,
-    CORBA::Long time
-  ) override;
+  void send_message (CORBA::Boolean ami_return_val, char const *message, CORBA::Long time) override;
 
-void send_message_excep (
-    Messaging::ExceptionHolder * excep_holder
-  ) override;
+  void send_message_excep (Messaging::ExceptionHolder *excep_holder) override;
 
 
   int message_was_sent()

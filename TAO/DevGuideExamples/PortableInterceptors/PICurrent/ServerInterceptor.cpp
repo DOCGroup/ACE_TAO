@@ -36,7 +36,7 @@ void
 ServerInterceptor::receive_request_service_contexts (
                                                      PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  ACE_UNUSED_ARG(ri);
+  ACE_UNUSED_ARG (ri);
   std::cout << "Calling receive_request_service_contexts()." << std::endl;
 }
 
@@ -69,7 +69,8 @@ ServerInterceptor::receive_request (
   if (permission_granted == true) {
     std::cout << "Permission Granted " << std::endl;
   }
-  else {
+  else
+  {
     std::cout << "Permission Denied " << std::endl;
   }
 }
@@ -78,20 +79,20 @@ void
 ServerInterceptor::send_reply (
                                PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  ACE_UNUSED_ARG(ri);
+  ACE_UNUSED_ARG (ri);
   std::cout << "Calling send_reply()." << std::endl;
 }
 
 void
 ServerInterceptor::send_exception (PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  ACE_UNUSED_ARG(ri);
+  ACE_UNUSED_ARG (ri);
   std::cout << "Calling send_exception()." << std::endl;
 }
 
 void
 ServerInterceptor::send_other (PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  ACE_UNUSED_ARG(ri);
+  ACE_UNUSED_ARG (ri);
   std::cout << "Calling send_other()." << std::endl;
 }

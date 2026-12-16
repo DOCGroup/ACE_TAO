@@ -49,7 +49,7 @@ namespace TAO
     protected:
       TP_Corba_Request(PortableServer::ObjectId const& object_id,
                        PortableServer::POA_ptr         poa,
-                       char const*                     operation,
+                       char const *                    operation,
                        PortableServer::Servant         servant,
                        TP_Servant_State*               servant_state,
                        TAO_ServerRequest&              server_request);

@@ -13,7 +13,7 @@ int PCB::handleEvent (void const *arg)
 {
   ACE_TRACE ("PCB::handleEvent");
 
-  int const *val = static_cast<int const*> (arg);
+  int const *val = static_cast<int const *> (arg);
   ACE_ASSERT ((*val) == timerID_);
 
   ACE_UNUSED_ARG (val);

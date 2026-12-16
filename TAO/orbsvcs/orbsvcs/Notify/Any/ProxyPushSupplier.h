@@ -53,13 +53,12 @@ public:
 
   void load_attrs (const TAO_Notify::NVPList& attrs) override;
   void validate () override;
-  virtual void configure(TAO_Notify_ConsumerAdmin & admin, CosNotifyChannelAdmin::ProxyID_out proxy_id);
+  virtual void configure (TAO_Notify_ConsumerAdmin &admin, CosNotifyChannelAdmin::ProxyID_out proxy_id);
 
   // = Interface methods
   CosNotifyChannelAdmin::ProxyType MyType () override;
 
-  void connect_any_push_consumer (
-    CosEventComm::PushConsumer_ptr push_consumer) override;
+  void connect_any_push_consumer (CosEventComm::PushConsumer_ptr push_consumer) override;
 
   void disconnect_push_supplier () override;
 

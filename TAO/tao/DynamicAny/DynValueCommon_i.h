@@ -51,7 +51,7 @@ public:
 
 private:
   /// Check if the typecode is acceptable. Needs to be provided by DynValue or DynValueBox
-  virtual void check_typecode (CORBA::TypeCode_ptr tc)=0;
+  virtual void check_typecode (CORBA::TypeCode_ptr tc) = 0;
 
 protected:
   CORBA::Boolean is_null_ {true};

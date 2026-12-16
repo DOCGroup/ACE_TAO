@@ -48,8 +48,8 @@ public:
 
 protected:
   /// Dispatch updates implementation.
-  void dispatch_updates_i (CosNotification::EventTypeSeq const& added,
-                           CosNotification::EventTypeSeq const& removed) override;
+  void dispatch_updates_i (CosNotification::EventTypeSeq const &added,
+                           CosNotification::EventTypeSeq const &removed) override;
 
   /// The proxy that we associate with.
   TAO_Notify_ProxyConsumer* proxy_;

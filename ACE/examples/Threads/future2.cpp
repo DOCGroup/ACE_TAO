@@ -106,7 +106,7 @@ private:
   ACE_Future<u_long> future_result_;
 };
 
-Method_Request_work::Method_Request_work (Scheduler* new_Scheduler,
+Method_Request_work::Method_Request_work (Scheduler *new_Scheduler,
                                         u_long new_param,
                                         int new_count,
                                         ACE_Future<u_long> &new_result)
