@@ -81,79 +81,31 @@ insert (DSRT_Dispatch_Item<DSRT_Scheduler_Traits>* item)
 
   ACE_GUARD_RETURN (ACE_LOCK, mon, lock_, -1);
 
-  RB_Tree_Dispatch_Item_Node* rb_tree_node;
+  RB_Tree_Dispatch_Item_Node *node {};
   Guid_t const &guid = item->guid ();
 
-#ifdef KOKYU_DSRT_LOGGING
-  ACE_DEBUG ((LM_DEBUG,
-              "(%t|%T) about to insert item in sched queue\n"));
-#endif
-
-  if (this->dispatch_items_hash_map_.find (guid, rb_tree_node) == -1)
+  if (this->dispatch_items_hash_map_.find (guid, node) == 0)
     {
-#ifdef KOKYU_DSRT_LOGGING
-      ACE_DEBUG ((LM_DEBUG,
-                  "(%t|%T) item not found in hashmap\n"));
-#endif
-      if (this->dispatch_items_prio_queue_.bind (item_var,
-                                                 item_var,
-                                                 rb_tree_node) == 0)
-        {
-#ifdef KOKYU_DSRT_LOGGING
-          ACE_DEBUG ((LM_DEBUG, "(%t|%T): item bound in rbtree\n"));
-#endif
-          if (this->dispatch_items_hash_map_.bind (guid, rb_tree_node) == 0)
-            {
-#ifdef KOKYU_DSRT_LOGGING
-              ACE_DEBUG ((LM_DEBUG, "(%t|%T): item bound in hashmap\n"));
-              ACE_DEBUG ((LM_DEBUG,
-                          "<===Hash Table contents Begin===>\n"));
-              this->dispatch_items_hash_map_.dump ();
-              ACE_DEBUG ((LM_DEBUG,
-                          "<===Hash Table contents End=====>\n"));
-#endif
-              return 0;
-            }
-        }
-    }
-  else
-    {
-#ifdef KOKYU_DSRT_LOGGING
-      ACE_DEBUG ((LM_DEBUG,
-                  "(%t|%T) item found in hashmap\n"));
-#endif
       this->dispatch_items_hash_map_.unbind (guid);
-      this->dispatch_items_prio_queue_.unbind (rb_tree_node);
-
-#ifdef KOKYU_DSRT_LOGGING
-      ACE_DEBUG ((LM_DEBUG,
-                  "(%t|%T) item removed from hashmap and rbtree\n"));
-#endif
-      if (this->dispatch_items_prio_queue_.bind (item_var,
-                                                 item_var,
-                                                 rb_tree_node) == 0)
-        {
-#ifdef KOKYU_DSRT_LOGGING
-          ACE_DEBUG ((LM_DEBUG,
-                      "(%t|%T) replacement item bound to rbtree\n"));
-#endif
-          if (this->dispatch_items_hash_map_.bind (guid, rb_tree_node) == 0)
-            {
-#ifdef KOKYU_DSRT_LOGGING
-              ACE_DEBUG ((LM_DEBUG,
-                          "(%t|%T) replacement item bound to hashmap\n"));
-              ACE_DEBUG ((LM_DEBUG,
-                          "<===Hash Table contents Begin===>\n"));
-              this->dispatch_items_hash_map_.dump ();
-              ACE_DEBUG ((LM_DEBUG,
-                          "<===Hash Table contents End===>\n"));
-#endif
-              return 0;
-            }
-        }
+      this->dispatch_items_prio_queue_.unbind (node);
     }
 
-  return -1;
+  if (this->dispatch_items_prio_queue_.bind (item_var, item_var, node) != 0)
+    {
+      return -1;
+    }
+
+  if (this->dispatch_items_hash_map_.bind (guid, node) != 0)
+    {
+      this->dispatch_items_prio_queue_.unbind (node);
+      return -1;
+    }
+
+#ifdef KOKYU_DSRT_LOGGING
+  ACE_DEBUG ((LM_DEBUG, "(%t|%T): item bound in ready queue\n"));
+  this->dispatch_items_hash_map_.dump ();
+#endif
+  return 0;
 }
 
 template <class DSRT_Scheduler_Traits,
