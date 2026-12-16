@@ -1,5 +1,6 @@
 #include "ace/FILE_Addr.h"
 #include <memory>
+#include <string>
 #include "ace/Lib_Find.h"
 #include "ace/Log_Category.h"
 #include "ace/OS_NS_stdlib.h"
@@ -60,18 +61,15 @@ ACE_FILE_Addr::set (ACE_FILE_Addr const &sa)
     }
   else
     {
-      (void) ACE_OS::strsncpy (this->filename_,
-                               sa.filename_,
-                               sizeof this->filename_ / sizeof (ACE_TCHAR));
-
-      this->base_set (sa.get_type (),
-                      static_cast<int> (ACE_OS::strlen (this->filename_) + 1));
+      int const type = sa.get_type ();
+      this->set (sa.filename_);
+      this->set_type (type);
     }
   return 0;
 }
 
 ACE_FILE_Addr::ACE_FILE_Addr (ACE_FILE_Addr const &sa)
-  : ACE_Addr (AF_FILE, sizeof this->filename_)
+  : ACE_FILE_Addr ()
 {
   this->set (sa);
 }
@@ -79,11 +77,13 @@ ACE_FILE_Addr::ACE_FILE_Addr (ACE_FILE_Addr const &sa)
 int
 ACE_FILE_Addr::set (ACE_TCHAR const *filename)
 {
-  (void) ACE_OS::strsncpy (this->filename_,
-                           filename,
-                           sizeof this->filename_ / sizeof (ACE_TCHAR));
-  this->ACE_Addr::base_set (
-    AF_FILE, static_cast<int> (ACE_OS::strlen (this->filename_) + 1));
+  size_t const length = filename == nullptr ? 0 : ACE_OS::strnlen (filename, MAXPATHLEN);
+  if (length != 0)
+    {
+      std::char_traits<ACE_TCHAR>::move (this->filename_, filename, length);
+    }
+  this->filename_[length] = 0;
+  this->base_set (AF_FILE, static_cast<int> (length + 1));
   return 0;
 }
 

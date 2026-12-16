@@ -364,6 +364,14 @@ run_main (int argc, ACE_TCHAR *argv[])
     usage (ACE_TEXT("CDR_File_Test"));
   }
 
+  ACE_FILE_Addr path (ACE_TEXT ("dir/file"));
+  ACE_TEST_ASSERT (path.set (path.get_path_name () + 4) == 0);
+  ACE_TEST_ASSERT (ACE_OS::strcmp (path.get_path_name (), ACE_TEXT ("file")) == 0);
+  ACE_FILE_Addr const copy (path);
+  ACE_TEST_ASSERT (copy == path && copy.get_size () == 5);
+  ACE_TEST_ASSERT (path.set (nullptr) == 0);
+  ACE_TEST_ASSERT (*path.get_path_name () == 0 && path.get_size () == 1);
+
   // Create a temporary filename.
   ACE_FILE_Addr filename (ACE_sap_any_cast (ACE_FILE_Addr &));
   if (fn != nullptr)
