@@ -78,7 +78,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Print them out !
     cout << ior.in () << endl;
 
-    orb-> run ();
+    orb->run ();
 
     // Destroy POA, waiting until the destruction terminates.
     root_poa->destroy (true, true);

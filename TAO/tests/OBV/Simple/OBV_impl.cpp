@@ -16,7 +16,7 @@ Event_impl::~Event_impl ()
 {
 }
 
-CORBA::ValueBase*
+CORBA::ValueBase *
 Event_impl::_copy_value ()
 {
   return new Event_impl (this->value_ ());

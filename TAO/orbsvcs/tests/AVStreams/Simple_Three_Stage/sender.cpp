@@ -31,7 +31,7 @@ Sender_StreamEndPoint::get_callback (char const *,
       // Store reference to the streamctrl
       SENDER::instance ()->streamctrl (streamctrl);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Sender_StreamEndPoint::get_callback failed");
 
@@ -291,7 +291,7 @@ Sender::pace_data ()
           this->streamctrl_->destroy (stop_spec);
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Sender::pace_data Failed\n");
       return -1;
@@ -300,8 +300,7 @@ Sender::pace_data ()
 }
 
 int
-ACE_TMAIN (int argc,
-      ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -341,7 +340,7 @@ ACE_TMAIN (int argc,
       // Hack for now....
       ACE_OS::sleep (1);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Sender Failed\n");
       return -1;

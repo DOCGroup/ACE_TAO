@@ -57,7 +57,8 @@ Async_Timer_Queue::instance ()
 
 // Sets the signal set to mask, for the timer queue.
 
-Async_Timer_Queue::Async_Timer_Queue (ACE_Sig_Set *ss) :
+Async_Timer_Queue::Async_Timer_Queue (ACE_Sig_Set *ss)
+  :
   tq_ (ss)
 {
 }

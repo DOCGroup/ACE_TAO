@@ -81,8 +81,7 @@ TAO_Notify_Tests_Consumer_T<Consumer_Traits>::subscription_change (CosNotificati
 template <class Consumer_Traits> void
 TAO_Notify_Tests_Consumer_T<Consumer_Traits>::offer_change
    (CosNotification::EventTypeSeq const & /*added*/,
-    CosNotification::EventTypeSeq const & /*removed*/
-    )
+    CosNotification::EventTypeSeq const & /*removed*/)
 {
   // No-Op.
 }

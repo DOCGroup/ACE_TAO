@@ -12,14 +12,13 @@ HelloAgain::HelloAgain (CORBA::ORB_ptr orb,
 char *
 HelloAgain::get_string_again ()
 {
-  ACE_DEBUG ((LM_DEBUG,
-              "(%P|%t) Upcall get_string_again in process ..\n"));
+  ACE_DEBUG ((LM_DEBUG, "(%P|%t) Upcall get_string_again in process ..\n"));
 
   /// Use portable thread IDs
   ACE_Thread_ID self_ID;
   // Thread ID from Server
   ACE_Thread_ID this_ID;
-  this_ID.id(this->thr_id_);
+  this_ID.id (this->thr_id_);
 
   // A collocated servant runs in the calling thread.
   if (self_ID == this_ID)
@@ -47,7 +46,7 @@ HelloAgain::get_string ()
     // Use portable thread IDs
     ACE_Thread_ID self_ID;
     ACE_Thread_ID this_ID;
-    this_ID.id(this->thr_id_);
+    this_ID.id (this->thr_id_);
 
   // A collocated servant runs in the calling thread.
     if (self_ID == this_ID)

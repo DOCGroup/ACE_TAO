@@ -27,7 +27,7 @@ JAWS_Cached_Allocator<T, ACE_LOCK>::extend_pool ()
 
   for (size_t c = 0; c < (this->pool_size_ / sizeof (T)); c++)
     {
-      void* placement = new_pool + c * sizeof(T);
+      void *placement = new_pool + c * sizeof (T);
       this->free_list_.add (new (placement) ACE_Cached_Mem_Pool_Node<T>);
       this->set_next_pool (new_pool, nullptr);
     }

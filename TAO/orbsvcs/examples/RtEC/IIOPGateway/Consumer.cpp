@@ -30,9 +30,9 @@ Consumer::run (int argc, ACE_TCHAR* argv[])
   try
     {
       // First parse our command line options
-      if (this->parse_args(argc, argv) != 0)
+      if (this->parse_args (argc, argv) != 0)
       {
-         return -1;
+        return -1;
       }
 
       // ORB initialization boiler plate...
@@ -112,7 +112,7 @@ Consumer::run (int argc, ACE_TCHAR* argv[])
       // work_pending()/perform_work() to do more interesting stuff.
       // Check the supplier for the proper way to do cleanup.
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Consumer::run");
       return 1;
@@ -121,7 +121,7 @@ Consumer::run (int argc, ACE_TCHAR* argv[])
 }
 
 void
-Consumer::push (RtecEventComm::EventSet const& events)
+Consumer::push (RtecEventComm::EventSet const &events)
 {
   if (events.length () == 0)
     {

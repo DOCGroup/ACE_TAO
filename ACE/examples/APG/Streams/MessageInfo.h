@@ -54,8 +54,8 @@ public:
     LAST_CODEC
   };
 
-  MessageType (int codec, ACE_FILE_Addr const& addr)
-    : codec_(codec), addr_(addr)
+  MessageType (int codec, ACE_FILE_Addr const &addr)
+    : codec_ (codec), addr_ (addr)
   { }
 
   int get_codec ()

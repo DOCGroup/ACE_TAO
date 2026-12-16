@@ -12,7 +12,7 @@ OrbShutdownTask::OrbShutdownTask()
 }
 
 void
-OrbShutdownTask::orb(CORBA::ORB_ptr orb)
+OrbShutdownTask::orb (CORBA::ORB_ptr orb)
 {
   this->orb_ = CORBA::ORB::_duplicate (orb);
 }

@@ -40,7 +40,7 @@ public:
   void logCritical (LogMessage *)
   {
     // Acquires the same mutex as log()!
-    ACE_GUARD(MUTEX, mon, mutex_);
+    ACE_GUARD (MUTEX, mon, mutex_);
   }
 
 private:

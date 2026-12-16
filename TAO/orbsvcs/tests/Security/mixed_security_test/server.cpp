@@ -37,39 +37,39 @@
 struct RirFailedException
 {
   RirFailedException (char const* token = nullptr) : token_(token) { }
-  char const* token_;
+  char const *token_;
 };
 
 template <typename REALTYPE>
 typename REALTYPE::_ptr_type
-rir(CORBA::ORB_ptr orb, char const* token)
+rir (CORBA::ORB_ptr orb, char const *token)
 {
   if (CORBA::is_nil (orb) || token == nullptr)
     return REALTYPE::_nil();
 
   CORBA::Object_var o = orb->resolve_initial_references (token);
-  if (CORBA::is_nil (o.in()))
+  if (CORBA::is_nil (o.in ()))
     throw RirFailedException (token);
 
-  typename REALTYPE::_var_type r = REALTYPE::_narrow (o.in());
+  typename REALTYPE::_var_type r = REALTYPE::_narrow (o.in ());
   return r._retn();
 }
 
 void
-init_and_setup (int& argc,
-                ACE_TCHAR* argv[],
-                CORBA::ORB_var& orb,
-                PortableServer::POA_var& rootpoa,
-                PortableServer::POAManager_var& poamgr,
-                SecurityLevel3::SecurityCurrent_var& sl3current,
-                TAO::SL2::AccessDecision_var& sl2ad)
+init_and_setup (int &argc,
+                ACE_TCHAR *argv[],
+                CORBA::ORB_var &orb,
+                PortableServer::POA_var &rootpoa,
+                PortableServer::POAManager_var &poamgr,
+                SecurityLevel3::SecurityCurrent_var &sl3current,
+                TAO::SL2::AccessDecision_var &sl2ad)
 {
   orb = CORBA::ORB_init (argc, argv);
   rootpoa = rir<PortableServer::POA> (orb.in (), "RootPOA");
-  poamgr = rootpoa->the_POAManager();
+  poamgr = rootpoa->the_POAManager ();
 
   sl3current =
-    rir<SecurityLevel3::SecurityCurrent>(orb.in (), "SecurityLevel3:SecurityCurrent");
+    rir<SecurityLevel3::SecurityCurrent> (orb.in (), "SecurityLevel3:SecurityCurrent");
 
   SecurityLevel2::SecurityManager_var sl2sm =
     rir<SecurityLevel2::SecurityManager> (orb.in (),
@@ -88,14 +88,14 @@ struct IORPublicationException
   static const unsigned int IO_FAILURE = 2;
 
   IORPublicationException (unsigned why, int errnoval = 0)
-    : why_(why), errnoval_(errnoval) { }
+    : why_ (why), errnoval_ (errnoval) { }
 
   unsigned int why_; // one of the const values above
   int errnoval_; // if set, the relevant value of errno at failure
 };
 
 void
-publish_ior (CORBA::ORB_ptr orb, CORBA::Object_ptr o, ACE_TCHAR const* filename)
+publish_ior (CORBA::ORB_ptr orb, CORBA::Object_ptr o, ACE_TCHAR const *filename)
 {
   if (filename == nullptr || CORBA::is_nil (orb) || CORBA::is_nil (o))
     throw IORPublicationException (IORPublicationException::BAD_PARAM);
@@ -117,7 +117,7 @@ publish_ior (CORBA::ORB_ptr orb, CORBA::Object_ptr o, ACE_TCHAR const* filename)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   // Necessary nonsense to make up for deficencies doing this
   // in run_test.pl on Windows platforms.
@@ -152,7 +152,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // 3. Create servant #2 of Foo_i, and its associated Object
       ACE_NEW_RETURN (server2, Foo_i (orb.in(), sl3current.in()), 1);
 
-      Foo::Bar_var server2_obj = server2->_this();
+      Foo::Bar_var server2_obj = server2->_this ();
       ACE_DEBUG ((LM_DEBUG, "mixed_security/server: "
                   "created servant/object #2\n"));
 
@@ -181,7 +181,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                   "running the orb\n"));
       orb->run ();
     }
-  catch (RirFailedException const& e)
+  catch (RirFailedException const &e)
     {
       ACE_ERROR ((LM_ERROR,
                   "mixed_security/server: resolve_initial_references"
@@ -189,7 +189,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                   e.token_));
       return 1;
     }
-  catch (IORPublicationException const& e)
+  catch (IORPublicationException const &e)
     {
       ACE_ERROR ((LM_ERROR,
                   "mixed_security/server: failed to publish IOR (%s)\n",
@@ -197,7 +197,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                   (e.why_ == IORPublicationException::IO_FAILURE) ? "IO_FAILURE":
                   "<unknown>"));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception
         ("mized_security/server: caught unexpected exception ");

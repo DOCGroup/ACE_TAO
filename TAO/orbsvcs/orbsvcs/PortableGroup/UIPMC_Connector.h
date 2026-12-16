@@ -39,7 +39,7 @@ public:
   // Transport_Connector.h
   int open (TAO_ORB_Core *orb_core) override;
   int close () override;
-  TAO_Profile *create_profile (TAO_InputCDR& cdr) override;
+  TAO_Profile *create_profile (TAO_InputCDR &cdr) override;
 
   int check_prefix (char const *endpoint) override;
 

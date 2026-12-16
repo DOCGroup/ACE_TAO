@@ -12,6 +12,8 @@ Worker_Thread::svc ()
     {
       this->orb_->run ();
     }
-  catch (CORBA::Exception const&){}
+  catch (CORBA::Exception const &)
+    {
+    }
   return 0;
 }

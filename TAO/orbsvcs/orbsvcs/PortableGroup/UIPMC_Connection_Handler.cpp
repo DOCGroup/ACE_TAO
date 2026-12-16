@@ -101,7 +101,7 @@ TAO_UIPMC_Connection_Handler::open_handler (void *v)
 int
 TAO_UIPMC_Connection_Handler::open (void*)
 {
-  TAO_MIOP_Resource_Factory *const factory =
+  TAO_MIOP_Resource_Factory * const factory =
     ACE_Dynamic_Service<TAO_MIOP_Resource_Factory>::instance (
       this->orb_core ()->configuration(),
       ACE_TEXT ("MIOP_Resource_Factory"));
@@ -129,7 +129,7 @@ TAO_UIPMC_Connection_Handler::open (void*)
         {
           tph->client_protocol_properties_at_orb_level (protocol_properties);
         }
-      catch (::CORBA::Exception const&)
+      catch (::CORBA::Exception const &)
         {
           return -1;
         }

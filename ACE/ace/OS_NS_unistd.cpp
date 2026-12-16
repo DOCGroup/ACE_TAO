@@ -163,9 +163,9 @@ ACE_OS::argv_to_string (int argc,
           *end = ACE_TEXT ('\0');
           if (temp != argv[i])
 #if defined (ACE_HAS_ALLOC_HOOKS)
-            ACE_Allocator::instance()->free (temp);
+              ACE_Allocator::instance()->free (temp);
 #else
-            ACE_OS::free (temp);
+              ACE_OS::free (temp);
 #endif /* ACE_HAS_ALLOC_HOOKS */
         }
       buf_len += ACE_OS::strlen (argv_p[i]);
@@ -196,9 +196,9 @@ ACE_OS::argv_to_string (int argc,
       end = ACE_OS::strecpy (end, argv_p[i]);
       if (argv_p[i] != argv[i])
 #if defined (ACE_HAS_ALLOC_HOOKS)
-        ACE_Allocator::instance()->free (argv_p[i]);
+          ACE_Allocator::instance()->free (argv_p[i]);
 #else
-        ACE_OS::free (argv_p[i]);
+          ACE_OS::free (argv_p[i]);
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
       // Replace the null char that strecpy put there with white
@@ -210,9 +210,9 @@ ACE_OS::argv_to_string (int argc,
 
   if (argv_p != argv)
 #if defined (ACE_HAS_ALLOC_HOOKS)
-    ACE_Allocator::instance()->free (argv_p);
+      ACE_Allocator::instance()->free (argv_p);
 #else
-    ACE_OS::free (argv_p);
+      ACE_OS::free (argv_p);
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
   // The number of arguments.
@@ -810,9 +810,9 @@ ACE_OS::string_to_argv (ACE_TCHAR *buf,
                        static_cast<ACE_TCHAR *>(ACE_Allocator::instance()->malloc(sizeof (ACE_TCHAR) * (cp - buf + 1))),
                        -1);
 #else
-    ACE_NEW_RETURN (argp,
-                    ACE_TCHAR[cp - buf + 1],
-                    -1);
+      ACE_NEW_RETURN (argp,
+                      ACE_TCHAR[cp - buf + 1],
+                      -1);
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
   // Make a new argv vector of argc + 1 elements.
@@ -857,21 +857,22 @@ ACE_OS::string_to_argv (ACE_TCHAR *buf,
       *cp = ACE_TEXT ('\0');
 
       // Check for environment variable substitution here.
-      if (substitute_env_args) {
+      if (substitute_env_args)
+        {
           argv[i] = ACE_OS::strenvdup (argp);
 
           if (argv[i] == nullptr)
             {
               if (argp != arg)
 #if defined (ACE_HAS_ALLOC_HOOKS)
-                ACE_Allocator::instance()->free(argp);
+                  ACE_Allocator::instance()->free(argp);
 #else
-                delete [] argp;
+                  delete [] argp;
 #endif /* ACE_HAS_ALLOC_HOOKS */
               errno = ENOMEM;
               return -1;
             }
-      }
+        }
       else
         {
           argv[i] = ACE_OS::strdup (argp);

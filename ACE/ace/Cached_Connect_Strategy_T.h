@@ -69,12 +69,25 @@ public:
 
   // = Typedefs for managing the map
   using REFCOUNTED_HASH_RECYCLABLE_ADDRESS = ARHR<typename _ACE_PEER_CONNECTOR::PEER_ADDR>;
- using CONNECTION_CACHE = ACE_Hash_Cache_Map_Manager<REFCOUNTED_HASH_RECYCLABLE_ADDRESS, SVC_HANDLER *, ACE_Hash<REFCOUNTED_HASH_RECYCLABLE_ADDRESS>, ACE_Equal_To<REFCOUNTED_HASH_RECYCLABLE_ADDRESS>, CACHING_STRATEGY, ATTRIBUTES>;
+  using CONNECTION_CACHE =
+    ACE_Hash_Cache_Map_Manager<REFCOUNTED_HASH_RECYCLABLE_ADDRESS,
+                               SVC_HANDLER *,
+                               ACE_Hash<REFCOUNTED_HASH_RECYCLABLE_ADDRESS>,
+                               ACE_Equal_To<REFCOUNTED_HASH_RECYCLABLE_ADDRESS>,
+                               CACHING_STRATEGY,
+                               ATTRIBUTES>;
   using CONNECTION_CACHE_ENTRY = typename CONNECTION_CACHE::CACHE_ENTRY;
   using KEY = typename CONNECTION_CACHE::key_type;
   using VALUE = typename CONNECTION_CACHE::mapped_type;
 
-  using CLEANUP_STRATEGY = ARHCLE<REFCOUNTED_HASH_RECYCLABLE_ADDRESS, std::pair<SVC_HANDLER *, ATTRIBUTES>, ACE_Hash_Map_Manager_Ex<REFCOUNTED_HASH_RECYCLABLE_ADDRESS, std::pair<SVC_HANDLER *, ATTRIBUTES>, ACE_Hash<REFCOUNTED_HASH_RECYCLABLE_ADDRESS>, ACE_Equal_To<REFCOUNTED_HASH_RECYCLABLE_ADDRESS>, MUTEX>>;
+  using CLEANUP_STRATEGY =
+    ARHCLE<REFCOUNTED_HASH_RECYCLABLE_ADDRESS,
+           std::pair<SVC_HANDLER *, ATTRIBUTES>,
+           ACE_Hash_Map_Manager_Ex<REFCOUNTED_HASH_RECYCLABLE_ADDRESS,
+                                   std::pair<SVC_HANDLER *, ATTRIBUTES>,
+                                   ACE_Hash<REFCOUNTED_HASH_RECYCLABLE_ADDRESS>,
+                                   ACE_Equal_To<REFCOUNTED_HASH_RECYCLABLE_ADDRESS>,
+                                   MUTEX>>;
 
   using CCSBASE = ACE_Cached_Connect_Strategy<SVC_HANDLER, _ACE_PEER_CONNECTOR, MUTEX>;
 
@@ -221,7 +234,7 @@ protected:
 
 protected:
   /// Max items in the cache, used as a bound for the creation of svc_handlers.
-  size_t  max_size_;
+  size_t max_size_;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

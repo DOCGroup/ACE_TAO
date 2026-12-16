@@ -24,26 +24,26 @@ namespace ACE
         start_ (0UL),
         lookup_str_ (lookup_str)
     {
-      this->init();
+      this->init ();
     }
 
     void
     BSD_Network_Interface_Monitor::update_i ()
     {
-      this->fetch(this->value_);
+      this->fetch (this->value_);
       this->value_ -= this->start_;
     }
 
     void
     BSD_Network_Interface_Monitor::clear_impl ()
     {
-      this->init();
+      this->init ();
     }
 
     void
     BSD_Network_Interface_Monitor::init ()
     {
-      this->fetch(this->start_);
+      this->fetch (this->start_);
       this->value_ = 0UL;
     }
 
@@ -99,9 +99,9 @@ namespace ACE
             }
 
 #if defined (__OpenBSD__)
-          struct if_data * const ifi = &if_data;
+          struct if_data *const ifi = &if_data;
 #else
-          struct if_data * const ifi = &ifdr.ifdr_data;
+          struct if_data *const ifi = &ifdr.ifdr_data;
 #endif
 
           if (this->lookup_str_ == "ibytes")

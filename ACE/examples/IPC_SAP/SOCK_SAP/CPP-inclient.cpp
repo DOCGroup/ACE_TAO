@@ -332,16 +332,16 @@ Options::twoway_client_test (void *)
           // <ACE_High_Res_Timer> so that we don't get "charged" for the
           // <ACE_OS::sleep> used to control the rate at which requests
           // are sent.
-        timer.start_incr ();
+          timer.start_incr ();
 
-        if (cli_stream.send_n (request, r_bytes) == -1)
-          {
-            ACE_ERROR ((LM_ERROR,
-                        "(%P|%t) %p\n",
-                        "send_n"));
-            result = -1;
-            break;
-          }
+          if (cli_stream.send_n (request, r_bytes) == -1)
+            {
+              ACE_ERROR ((LM_ERROR,
+                          "(%P|%t) %p\n",
+                          "send_n"));
+              result = -1;
+              break;
+            }
           // Receive the reply from the server.  Normally, it just sends
           // back 24 bytes, which is typical for an IIOP reply.
         else if (cli_stream.recv (request, r_bytes) <= 0)

@@ -28,8 +28,8 @@ public:
 
 test_i::test_i (CORBA::ORB_ptr orb,
                 PortableServer::POA_ptr poa)
-  : orb_ (CORBA::ORB::_duplicate (orb)),
-    poa_ (PortableServer::POA::_duplicate (poa))
+  : orb_ (CORBA::ORB::_duplicate (orb))
+  , poa_ (PortableServer::POA::_duplicate (poa))
 {
   CORBA::Object_var object;
 
@@ -56,8 +56,7 @@ test_i::method ()
   else
     {
       TAO::Portable_Server::POA_Current &tao_poa_current =
-        dynamic_cast <TAO::Portable_Server::POA_Current &>
-                          (*(this->poa_current_.in ()));
+        dynamic_cast<TAO::Portable_Server::POA_Current &> (*(this->poa_current_.in ()));
 
       TAO::Portable_Server::POA_Current_Impl &tao_poa_current_implementation =
         *tao_poa_current.implementation ();
@@ -117,7 +116,7 @@ Task::svc ()
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -255,7 +254,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_ASSERT (result != -1);
       ACE_UNUSED_ARG (result);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return -1;

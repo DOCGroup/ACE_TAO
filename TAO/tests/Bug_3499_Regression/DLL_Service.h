@@ -10,7 +10,7 @@ public:
 
   virtual ~ACE_DLL_Service ();
 
-  virtual int init (int , ACE_TCHAR * []);
+  virtual int init (int, ACE_TCHAR *[]);
 
   virtual int fini ();
 

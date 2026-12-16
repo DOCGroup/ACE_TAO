@@ -168,7 +168,7 @@ TAO_Tagged_Profile::unmarshall_ref_addr_i (TAO_InputCDR &input)
   // Get the right TaggedProfile from the <ior_profiles>
   if (hdr_status)
     {
-      this->profile_ = ior_profiles [prof_index];
+      this->profile_ = ior_profiles[prof_index];
     }
 
   return hdr_status;

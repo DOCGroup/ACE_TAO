@@ -134,7 +134,7 @@ Manager::make_merged_iors ()
 
   // Create the list
   TAO_IOP::TAO_IOR_Manipulation::IORList iors (2);
-  iors.length(2);
+  iors.length (2);
   iors [0] = CORBA::Object::_duplicate (this->object_primary_.in ());
   iors [1] = CORBA::Object::_duplicate (this->object_secondary_.in ());
 
@@ -157,7 +157,7 @@ Manager::set_properties ()
   ft_tag_component.component_version.minor = static_cast<CORBA::Octet> (0);
 
   // Domain id
-  char const *id = "iogr_testing";
+  char const* id = "iogr_testing";
   ft_tag_component.group_domain_id = id;
 
   // Object group id
@@ -233,7 +233,7 @@ Manager::orb ()
 }
 
 Client_i::Client_i (CORBA::ORB_ptr orb)
-  :orb_ (CORBA::ORB::_duplicate (orb))
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 

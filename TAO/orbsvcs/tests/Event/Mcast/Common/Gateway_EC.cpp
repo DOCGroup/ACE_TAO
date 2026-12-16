@@ -7,12 +7,12 @@
 #include "ace/OS_NS_stdio.h"
 
 Gateway_EC::Gateway_EC ()
-  : ec_ior_file_ (ACE_TEXT("gateway-ec.ior"))
+  : ec_ior_file_ (ACE_TEXT ("gateway-ec.ior"))
 {
 }
 
 int
-Gateway_EC::check_for_nil (CORBA::Object_ptr obj, char const *message)
+Gateway_EC::check_for_nil (CORBA::Object_ptr obj, char const* message)
 {
   if (CORBA::is_nil (obj))
     ACE_ERROR_RETURN ((LM_ERROR,

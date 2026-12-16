@@ -33,7 +33,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -55,7 +55,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                              ACE_TEXT ("naming service.\n")),
                             1);
       }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const &ex)
       {
         ex._tao_print_exception (
           ACE_TEXT ("Exception caught while initializing name ")
@@ -82,7 +82,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           basic =
             Test::Basic::_narrow (tmp.in ());
         }
-        catch (CORBA::Exception const& ex)
+        catch (CORBA::Exception const &ex)
           {
             ex._tao_print_exception (ACE_TEXT ("Error resolving name.\n"));
           }
@@ -100,17 +100,17 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           CORBA::String_var the_string =
             basic->get_string ();
 
-          ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%P|%t) - Client request handled ")
-                      ACE_TEXT ("by object at <%C>\n"),
-                      the_string.in ()));
-        }
-        catch (CORBA::Exception const& ex)
-          {
-            ex._tao_print_exception (
-              ACE_TEXT ("Error invoking get_string on Basic object.\n"));
-            return 1;
-          }
+              ACE_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("(%P|%t) - Client request handled ")
+                          ACE_TEXT ("by object at <%C>\n"),
+                          the_string.in ()));
+            }
+          catch (CORBA::Exception const &ex)
+            {
+              ex._tao_print_exception (
+                ACE_TEXT ("Error invoking get_string on Basic object.\n"));
+              return 1;
+            }
 
         // Remove one member after we wrapped around to make sure naming manager can
         // handle it successufully
@@ -129,26 +129,26 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           }
       }
 
-      try {
-        basic->shutdown ();
+      try
+        {
+          basic->shutdown ();
 
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("(%P|%t) - Shutting down server\n")));
       }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const &ex)
       {
         ex._tao_print_exception (
           ACE_TEXT ("Error invoking get_string on Basic object.\n"));
         return 1;
       }
       orb->destroy ();
-  }
-  catch (CORBA::Exception const& ex)
-  {
-    ex._tao_print_exception (
-      ACE_TEXT ("Exception caught in client.cpp:"));
-    return 1;
-  }
+    }
+  catch (CORBA::Exception const &ex)
+    {
+      ex._tao_print_exception (ACE_TEXT ("Exception caught in client.cpp:"));
+      return 1;
+    }
 
   return 0;
 }

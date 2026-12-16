@@ -233,20 +233,21 @@ ACE_CDR::swap_2_array (char const * orig, char* target, size_t n)
     }
 
   // (n & 3) == (n % 4).
-  switch (n&3) {
-  case 3:
-    ACE_CDR::swap_2 (orig, target);
-    orig += 2;
-    target += 2;
-    ACE_FALLTHROUGH;
-  case 2:
-    ACE_CDR::swap_2 (orig, target);
-    orig += 2;
-    target += 2;
-    ACE_FALLTHROUGH;
-  case 1:
-    ACE_CDR::swap_2 (orig, target);
-  }
+  switch (n & 3)
+    {
+    case 3:
+      ACE_CDR::swap_2 (orig, target);
+      orig += 2;
+      target += 2;
+      ACE_FALLTHROUGH;
+    case 2:
+      ACE_CDR::swap_2 (orig, target);
+      orig += 2;
+      target += 2;
+      ACE_FALLTHROUGH;
+    case 1:
+      ACE_CDR::swap_2 (orig, target);
+    }
 }
 
 void
@@ -288,8 +289,8 @@ ACE_CDR::swap_4_array (char const * orig, char* target, size_t n)
     {
       while (orig < end)
         {
-          unsigned long a = * reinterpret_cast<long const*> (orig);
-          unsigned long b = * reinterpret_cast<long const*> (orig + 8);
+          unsigned long a = * reinterpret_cast<long const *> (orig);
+          unsigned long b = * reinterpret_cast<long const *> (orig + 8);
 
 #if defined(ACE_HAS_INTEL_ASSEMBLY)
           asm ("bswapq %1" : "=r" (a) : "0" (a));
@@ -322,8 +323,8 @@ ACE_CDR::swap_4_array (char const * orig, char* target, size_t n)
       // We are out of luck, we have to write in 4 byte chunks.
       while (orig < end)
         {
-          unsigned long a = * reinterpret_cast<long const*> (orig);
-          unsigned long b = * reinterpret_cast<long const*> (orig + 8);
+          unsigned long a = * reinterpret_cast<long const *> (orig);
+          unsigned long b = * reinterpret_cast<long const *> (orig + 8);
 
 #if defined(ACE_HAS_INTEL_ASSEMBLY)
           asm ("bswapq %1" : "=r" (a) : "0" (a));
@@ -427,20 +428,21 @@ ACE_CDR::swap_4_array (char const * orig, char* target, size_t n)
 #endif /* ACE_SIZEOF_LONG == 8 */
 
   // (n & 3) == (n % 4).
-  switch (n & 3) {
-  case 3:
-    ACE_CDR::swap_4 (orig, target);
-    orig += 4;
-    target += 4;
-    ACE_FALLTHROUGH;
-  case 2:
-    ACE_CDR::swap_4 (orig, target);
-    orig += 4;
-    target += 4;
-    ACE_FALLTHROUGH;
-  case 1:
-    ACE_CDR::swap_4 (orig, target);
-  }
+  switch (n & 3)
+    {
+    case 3:
+      ACE_CDR::swap_4 (orig, target);
+      orig += 4;
+      target += 4;
+      ACE_FALLTHROUGH;
+    case 2:
+      ACE_CDR::swap_4 (orig, target);
+      orig += 4;
+      target += 4;
+      ACE_FALLTHROUGH;
+    case 1:
+      ACE_CDR::swap_4 (orig, target);
+    }
 }
 
 //
@@ -526,8 +528,7 @@ ACE_CDR::grow (ACE_Message_Block *mb, size_t minsize)
 }
 
 size_t
-ACE_CDR::total_length (ACE_Message_Block const* begin,
-                       ACE_Message_Block const* end)
+ACE_CDR::total_length (ACE_Message_Block const * begin, ACE_Message_Block const * end)
 {
   size_t l = 0;
   // Compute the total size.
@@ -566,7 +567,7 @@ ACE_CDR::consolidate (ACE_Message_Block *dst,
   dst->wr_ptr (dst->rd_ptr ());
 #endif /* ACE_CDR_IGNORE_ALIGNMENT */
 
-  for (ACE_Message_Block const* i = src;
+  for (ACE_Message_Block const * i = src;
        i != nullptr;
        i = i->cont ())
     {
@@ -582,7 +583,7 @@ ACE_CDR::consolidate (ACE_Message_Block *dst,
 
 #if defined (NONNATIVE_LONGDOUBLE)
 ACE_CDR::LongDouble&
-ACE_CDR::LongDouble::assign (ACE_CDR::LongDouble::NativeImpl const& rhs)
+ACE_CDR::LongDouble::assign (ACE_CDR::LongDouble::NativeImpl const & rhs)
 {
   ACE_OS::memset (this->ld, 0, sizeof (this->ld));
 
@@ -592,17 +593,17 @@ ACE_CDR::LongDouble::assign (ACE_CDR::LongDouble::NativeImpl const& rhs)
       static constexpr size_t byte_zero = 1;
       static constexpr size_t byte_one = 0;
       char rhs_ptr[16];
-      ACE_CDR::swap_8 (reinterpret_cast<char const*> (std::addressof (rhs)), rhs_ptr);
+      ACE_CDR::swap_8 (reinterpret_cast<char const *> (std::addressof (rhs)), rhs_ptr);
 #else
       static constexpr size_t byte_zero = 0;
       static constexpr size_t byte_one = 1;
-      char const* rhs_ptr = reinterpret_cast<char const*> (std::addressof (rhs));
+      char const *rhs_ptr = reinterpret_cast<char const *> (std::addressof (rhs));
 #endif
       ACE_INT16 sign  = static_cast<ACE_INT16> (
                           static_cast<signed char> (rhs_ptr[0])) & 0x8000;
       ACE_INT16 exponent = ((rhs_ptr[0] & 0x7f) << 4) |
                            ((rhs_ptr[1] >> 4) & 0xf);
-      char const* exp_ptr = reinterpret_cast<char const*> (&exponent);
+      char const *exp_ptr = reinterpret_cast<char const *> (&exponent);
 
       // Infinity and NaN have an exponent of 0x7ff in 64-bit IEEE
       if (exponent == 0x7ff)
@@ -653,7 +654,7 @@ ACE_CDR::LongDouble::assign (ACE_CDR::LongDouble::NativeImpl const& rhs)
 }
 
 ACE_CDR::LongDouble&
-ACE_CDR::LongDouble::assign (ACE_CDR::LongDouble const& rhs)
+ACE_CDR::LongDouble::assign (ACE_CDR::LongDouble const & rhs)
 {
   if (this != std::addressof (rhs))
     *this = rhs;
@@ -687,7 +688,7 @@ ACE_CDR::LongDouble::operator ACE_CDR::LongDouble::NativeImpl () const
 #else
       static constexpr size_t byte_zero = 0;
       static constexpr size_t byte_one = 1;
-      char const* copy = this->ld;
+      char const *copy = this->ld;
 #endif
       ACE_INT16 exponent = 0;
       char* exp_ptr = reinterpret_cast<char*> (&exponent);
@@ -717,20 +718,21 @@ ACE_CDR::LongDouble::operator ACE_CDR::LongDouble::NativeImpl () const
       // we have to shift and or the rhs to get the right bytes.
       size_t li = 1;
       bool direction = true;
-      for (size_t ri = 2; li < sizeof (ret);) {
-        if (direction)
-          {
-            lhs_ptr[li] |= ((copy[ri] >> 4) & 0xf);
-            direction = false;
-            ++li;
-          }
-        else
-          {
-            lhs_ptr[li] |= ((copy[ri] & 0xf) << 4);
-            direction = true;
-            ++ri;
-          }
-      }
+      for (size_t ri = 2; li < sizeof (ret);)
+        {
+          if (direction)
+            {
+              lhs_ptr[li] |= ((copy[ri] >> 4) & 0xf);
+              direction = false;
+              ++li;
+            }
+          else
+            {
+              lhs_ptr[li] |= ((copy[ri] & 0xf) << 4);
+              direction = true;
+              ++ri;
+            }
+        }
 
 #if defined (ACE_LITTLE_ENDIAN)
       ACE_CDR::swap_8 (lhs_ptr, lhs_ptr);
@@ -889,10 +891,11 @@ void ACE_CDR::Fixed::normalize (UShort min_scale)
     ++nibbles;
 
   // Move and clear the nibbles.
-  for (ACE_CDR::Octet idx = nibbles; idx != this->digits_; ++idx) {
-    this->digit (idx - nibbles, this->digit (idx));
-    this->digit (idx, 0);
-  }
+  for (ACE_CDR::Octet idx = nibbles; idx != this->digits_; ++idx)
+    {
+      this->digit (idx - nibbles, this->digit (idx));
+      this->digit (idx, 0);
+    }
 
   this->scale_ -= nibbles;
   this->digits_ -= nibbles;
@@ -1417,11 +1420,12 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator/= (Fixed const &rhs)
   Fixed q = this->div_helper2 (rhs_no_scale, r);
   q.scale_ = this->scale_;
 
-  if (!r) {
-    *this = neg ? -q : q;
-    this->normalize ();
-    return *this;
-  }
+  if (!r)
+    {
+      *this = neg ? -q : q;
+      this->normalize ();
+      return *this;
+    }
 
   int const shift = q.lshift (MAX_DIGITS);
   if (shift)

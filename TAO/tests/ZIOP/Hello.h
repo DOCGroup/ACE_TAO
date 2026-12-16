@@ -13,10 +13,10 @@ public:
   Hello (CORBA::ORB_ptr orb);
 
   Test::Octet_Seq *get_big_reply (CORBA::ULong size) override;
-  void big_request (::Test::Octet_Seq const & octet_in) override;
+  void big_request (::Test::Octet_Seq const &octet_in) override;
 
   // = The skeleton methods
-  char * get_string (char const * mystring) override;
+  char *get_string (char const *mystring) override;
 
   void shutdown () override;
 

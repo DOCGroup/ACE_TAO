@@ -5,7 +5,7 @@
 class KeyType
 {
 public:
-  friend bool operator == (KeyType const&, KeyType const&);
+  friend bool operator== (KeyType const &, KeyType const &);
 
   KeyType () = default;
   KeyType (int i) : val_(i) {}

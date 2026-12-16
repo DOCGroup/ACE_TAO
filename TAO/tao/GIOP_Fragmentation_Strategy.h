@@ -57,14 +57,12 @@ public:
    *
    * @return Zero on success.
    */
-  virtual int fragment (TAO_OutputCDR & cdr,
-                        ACE_CDR::ULong pending_alignment,
-                        ACE_CDR::ULong pending_length) = 0;
+  virtual int fragment (TAO_OutputCDR &cdr, ACE_CDR::ULong pending_alignment, ACE_CDR::ULong pending_length) = 0;
 
 private:
   TAO_GIOP_Fragmentation_Strategy (TAO_GIOP_Fragmentation_Strategy const &) = delete;
   void operator= (TAO_GIOP_Fragmentation_Strategy const &) = delete;
-  TAO_GIOP_Fragmentation_Strategy (TAO_GIOP_Fragmentation_Strategy&&) = delete;
+  TAO_GIOP_Fragmentation_Strategy (TAO_GIOP_Fragmentation_Strategy &&) = delete;
   void operator= (TAO_GIOP_Fragmentation_Strategy &&) = delete;
 };
 

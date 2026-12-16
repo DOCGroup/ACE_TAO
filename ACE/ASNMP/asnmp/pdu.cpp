@@ -45,16 +45,17 @@ output_(0)
    int z = 0;  // looping variable
 
    // zero is ok
-   if ( pvb_count == 0) {
+   if (pvb_count == 0)
+     {
       validity_ = 1;
       return;
-   }
+     }
 
    // check for over then max
    if ( pvb_count > MAX_VBS) {
        validity_ = 0;
        return;
-   }
+     }
 
    // loop through and assign internal vbs_
    for (z = 0;z < pvb_count; z++) {
@@ -87,7 +88,7 @@ Pdu::~Pdu()
 
 
 //=====================[ assignment to another Pdu object overloaded ]===
-Pdu& Pdu::operator=( Pdu const &pdu)
+Pdu &Pdu::operator= (Pdu const &pdu)
 {
    if (this == std::addressof (pdu))
      return *this;
@@ -126,7 +127,7 @@ Pdu& Pdu::operator=( Pdu const &pdu)
 }
 
 // append operator, appends a string
-Pdu& Pdu::operator+=( Vb &vb)
+Pdu &Pdu::operator+= (Vb &vb)
 {
   // do we have room?
   if ( vb_count_ + 1 > MAX_VBS)
@@ -146,7 +147,7 @@ Pdu& Pdu::operator+=( Vb &vb)
 }
 
 // return fomatted version of this object
-char const * Pdu::to_string()
+char const *Pdu::to_string ()
 {
   // determine how big a buffer and allocate it
   const int HEADER_STR = 100;
@@ -270,17 +271,17 @@ int Pdu::set_vb( Vb &vb, const int index)
 }
 
 //=====================[ return number of vbs_ ]==========================
-int Pdu::get_vb_count() const
+int Pdu::get_vb_count () const
 {
    return vb_count_;
 }
 
-int Pdu::get_error_status() const
+int Pdu::get_error_status () const
 {
    return error_status_;
 }
 
-char const *Pdu::agent_error_reason()
+char const *Pdu::agent_error_reason ()
 {
     int pdu_err = get_error_status();
     if (pdu_err == 0) // any real error?
@@ -317,7 +318,7 @@ void set_error_status( Pdu *pdu, const int status)
 }
 
 //=====================[ return the error index ]========================
-int Pdu::get_error_index() const
+int Pdu::get_error_index () const
 {
    return error_index_;
 }
@@ -330,21 +331,21 @@ void set_error_index( Pdu *pdu, const int index)
 }
 
 //=====================[ clear error status ]=============================
-void clear_error_status( Pdu *pdu)
+void clear_error_status (Pdu *pdu)
 {
    if (pdu)
      pdu->error_status_ = 0;
 }
 
 //=====================[ clear error index ]==============================
-void clear_error_index( Pdu *pdu)
+void clear_error_index (Pdu *pdu)
 {
    if (pdu)
      pdu->error_index_ = 0;
 }
 
 //=====================[ return the request id ]==========================
-unsigned long Pdu::get_request_id() const
+unsigned long Pdu::get_request_id () const
 {
    return request_id_;
 }
@@ -357,18 +358,18 @@ void set_request_id( Pdu *pdu, const unsigned long rid)
 }
 
 //=====================[ returns validity_ of Pdu instance ]===============
-int Pdu::valid() const
+int Pdu::valid () const
 {
    return validity_;
 }
 
-unsigned short Pdu::get_type()const
+unsigned short Pdu::get_type () const
 {
    return pdu_type_;
 }
 
 // set the pdu type
-void Pdu::set_type( unsigned short type)
+void Pdu::set_type (unsigned short type)
 {
    pdu_type_ = type;
 }
@@ -410,7 +411,7 @@ int Pdu::delete_vb( const int p)
    return 1;
 }
 
-void Pdu::delete_all_vbs()
+void Pdu::delete_all_vbs ()
 {
   for ( int z = 0; z < vb_count_; z++)
      delete vbs_[z];
@@ -418,13 +419,13 @@ void Pdu::delete_all_vbs()
 }
 
 // set notify timestamp
-void Pdu::set_notify_timestamp( TimeTicks const & timestamp)
+void Pdu::set_notify_timestamp (TimeTicks const &timestamp)
 {
    notify_timestamp_ = timestamp;
 }
 
 // get notify timestamp
-void Pdu::get_notify_timestamp( TimeTicks & timestamp) const
+void Pdu::get_notify_timestamp (TimeTicks &timestamp) const
 {
     timestamp = notify_timestamp_;
 }
@@ -436,19 +437,19 @@ void Pdu::set_notify_id( const Oid id)
 }
 
 // get the notify id
-void Pdu::get_notify_id( Oid &id) const
+void Pdu::get_notify_id (Oid &id) const
 {
    id = notify_id_;
 }
 
 // set the notify enterprise
-void Pdu::set_notify_enterprise( Oid const &enterprise)
+void Pdu::set_notify_enterprise (Oid const &enterprise)
 {
    notify_enterprise_ = enterprise;
 }
 
 // get the notify enterprise
-void Pdu::get_notify_enterprise( Oid & enterprise) const
+void Pdu::get_notify_enterprise (Oid &enterprise) const
 {
     enterprise = notify_enterprise_;
 }
@@ -459,7 +460,7 @@ VbIter::VbIter(Pdu& pdu): idx_(-1), pdu_(&pdu)
 }
 
 // returns 1 if ok, else 0 if none left
-int VbIter::next(Vb& vb)
+int VbIter::next (Vb &vb)
 {
    if (idx_ == -1) {
     idx_ = 0;

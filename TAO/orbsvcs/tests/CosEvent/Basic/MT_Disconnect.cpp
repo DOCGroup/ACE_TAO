@@ -9,7 +9,7 @@ static void run_test (PortableServer::POA_ptr poa,
                       int use_callbacks);
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   TAO_CEC_Default_Factory::init_svcs ();
 
@@ -35,7 +35,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Service");
       return 1;
@@ -83,7 +83,7 @@ run_test (PortableServer::POA_ptr poa,
 
 MTD_Task::MTD_Task (CosEventChannelAdmin::EventChannel_ptr ec,
             int callbacks)
-  :  event_channel (CosEventChannelAdmin::EventChannel::_duplicate (ec)),
+  : event_channel (CosEventChannelAdmin::EventChannel::_duplicate (ec)),
      use_callbacks (callbacks)
 {
 }
@@ -97,7 +97,7 @@ MTD_Task::svc ()
         {
           this->run_iteration ();
         }
-      catch (CORBA::Exception const&)
+      catch (CORBA::Exception const &)
         {
           return -1;
         }

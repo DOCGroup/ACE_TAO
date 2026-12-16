@@ -14,17 +14,15 @@ extern "C" {
     int ICP_online(unsigned long id);   // Add device
     /// Removes a device.
     int ICP_offline(unsigned long id);  // Remove device
-    int ICP_get(                        // Get attribute
+    int ICP_get (                        // Get attribute
             unsigned long   id,
             char const *    attr,
             void *          value,
-            size_t          len
-        );
-    int ICP_set(                        // Set attribute
+            size_t          len);
+    int ICP_set (                        // Set attribute
             unsigned long   id,
             char const *    attr,
-            void const *    value
-        );
+            void const *    value);
 }
 
 #endif /* _ICP_H */

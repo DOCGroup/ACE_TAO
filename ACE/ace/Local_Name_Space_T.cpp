@@ -634,7 +634,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_types_i (
     // Compile the regular expression (the 0's cause ACE_OS::compile
     // to allocate space).
 #if defined (ACE_HAS_REGEX)
-    compiled_regexp = ACE_OS::compile (pattern_rep, 0, 0);
+      compiled_regexp = ACE_OS::compile (pattern_rep, 0, 0);
 #else
       // If we don't have regular expressions just use the pattern
       // directly.
@@ -763,10 +763,10 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_type_entries_i (
     // Compile the regular expression (the 0's cause ACE_OS::compile
     // to allocate space).
 #if defined (ACE_HAS_REGEX)
-    compiled_regexp = ACE_OS::compile (pattern_rep, 0, 0);
+      compiled_regexp = ACE_OS::compile (pattern_rep, 0, 0);
 #else /* If we don't have regular expressions just the pattern
          directly. */
-  compiled_regexp = pattern_rep;
+      compiled_regexp = pattern_rep;
 #endif /* ACE_HAS_REGEX */
 
   for (map_entry = nullptr;

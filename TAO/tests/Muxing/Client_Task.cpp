@@ -28,7 +28,7 @@ Client_Task::svc ()
           this->receiver_->receive_data (payload);
         }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       return -1;
     }

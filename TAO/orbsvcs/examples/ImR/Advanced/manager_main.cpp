@@ -38,25 +38,25 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     PortableServer::POAManager_var mgr = poa->the_POAManager();
 
     Manager_i servant(retryCount);
-    PortableServer::ObjectId_var oid = poa->activate_object(std::addressof (servant));
-    obj = poa->id_to_reference(oid.in());
+    PortableServer::ObjectId_var oid = poa->activate_object (std::addressof (servant));
+    obj = poa->id_to_reference (oid.in ());
     {
-      CORBA::String_var ior = orb->object_to_string(obj.in());
+      CORBA::String_var ior = orb->object_to_string (obj.in ());
       ofstream iorFile(ACE_TEXT_ALWAYS_CHAR(ior_arg));
       iorFile << ior.in() << endl;
     }
 
     cout << "IMR Test Manager activated (servers retry = " << retryCount << ")." << endl;
 
-    mgr->activate();
+      mgr->activate ();
 
-    orb->run();
+      orb->run ();
 
     poa->destroy(1, 1);
-    orb->destroy();
+    orb->destroy ();
     return 0;
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
     cerr << "Manager: " << ex << endl;
   }

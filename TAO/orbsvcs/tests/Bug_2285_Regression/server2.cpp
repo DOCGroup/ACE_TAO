@@ -14,9 +14,9 @@ CORBA::ULong my_id_number = 0;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:n:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:n:"));
   int c;
-  ACE_TString ior_file (ACE_TEXT("n"));
+  ACE_TString ior_file (ACE_TEXT ("n"));
   while ((c = get_opts ()) != -1)
     switch (c)
       {
@@ -26,7 +26,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'n':
         my_id_number = static_cast<CORBA::ULong> (ACE_OS::atoi (get_opts.opt_arg ()));
         ior_file += get_opts.opt_arg ();
-        ior_file += ACE_TEXT(".ior");
+        ior_file += ACE_TEXT (".ior");
         ior_output_file = ACE_OS::strdup (ior_file.c_str ());
         break;
       case '?':
@@ -44,7 +44,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -62,7 +62,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+        orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -137,7 +137,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;

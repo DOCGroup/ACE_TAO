@@ -56,8 +56,7 @@ Notify_Sequence_Push_Consumer::_connect (
 }
 
 void
-Notify_Sequence_Push_Consumer::push_structured_events(
-                          CosNotification::EventBatch const& events)
+Notify_Sequence_Push_Consumer::push_structured_events (CosNotification::EventBatch const& events)
 {
   ACE_DEBUG((LM_DEBUG, "{%u}", events.length()));
 
@@ -65,7 +64,7 @@ Notify_Sequence_Push_Consumer::push_structured_events(
   if (this->count_ > this->high_)
     {
       this->client_.consumer_done (this);
-      ACE_ERROR((LM_ERROR,
+      ACE_ERROR ((LM_ERROR,
                  ACE_TEXT ("Sequence Consumer (%P|%t): ERROR: too ")
                  ACE_TEXT ("many events received.\n")));
     }

@@ -69,7 +69,7 @@ FilterClient::init_ORB (int argc, ACE_TCHAR *argv [])
   this->orb_ = CORBA::ORB_init (argc, argv);
 
   CORBA::Object_ptr poa_object  =
-    this->orb_->resolve_initial_references("RootPOA");
+    this->orb_->resolve_initial_references ("RootPOA");
 
   if (CORBA::is_nil (poa_object))
     {
@@ -159,7 +159,7 @@ FilterClient::create_supplieradmin ()
 }
 
 void
-FilterClient:: create_consumeradmin ()
+FilterClient::create_consumeradmin ()
 {
   CosNotifyChannelAdmin::AdminID adminid = 0;
 
@@ -265,7 +265,7 @@ FilterClient::send_events ()
   event.filterable_data[2].value <<= static_cast<CORBA::Long> (80);
 
   event.filterable_data[3].name = CORBA::string_dup("targetlist");
-  char const* ids[] = { "pc1", "pc2", "pc3" };
+  char const *ids[] = { "pc1", "pc2", "pc3" };
   CORBA::StringSeq idseq(3, 3, const_cast<char**> (ids), 0);
   event.filterable_data[3].value <<= idseq;
 
@@ -285,8 +285,7 @@ FilterClient::send_events ()
     }
 }
 
-
-Filter_StructuredPushConsumer::Filter_StructuredPushConsumer (FilterClient* filter, char const* my_name)
+Filter_StructuredPushConsumer::Filter_StructuredPushConsumer (FilterClient *filter, char const *my_name)
   :filter_ (filter),
    my_name_ (my_name)
 {
@@ -326,16 +325,13 @@ Filter_StructuredPushConsumer::disconnect ()
 }
 
 void
-Filter_StructuredPushConsumer::offer_change
-   (CosNotification::EventTypeSeq const & /*added*/,
-    CosNotification::EventTypeSeq const & /*removed*/
-    )
+Filter_StructuredPushConsumer::offer_change (CosNotification::EventTypeSeq const & /*added*/,
+  CosNotification::EventTypeSeq const & /*removed*/)
 {
 }
 
 void
-Filter_StructuredPushConsumer::push_structured_event
-   (CosNotification::StructuredEvent const & notification)
+Filter_StructuredPushConsumer::push_structured_event (CosNotification::StructuredEvent const &notification)
 {
     CORBA::Long val;
 
@@ -410,7 +406,7 @@ Filter_StructuredPushSupplier::subscription_change
 
 void
 Filter_StructuredPushSupplier::send_event
-   (CosNotification::StructuredEvent const& event)
+  (CosNotification::StructuredEvent const &event)
 {
   ACE_ASSERT (!CORBA::is_nil (this->proxy_consumer_.in ()));
 
@@ -421,8 +417,7 @@ Filter_StructuredPushSupplier::send_event
 }
 
 void
-Filter_StructuredPushSupplier::disconnect_structured_push_supplier
-   ()
+Filter_StructuredPushSupplier::disconnect_structured_push_supplier ()
 {
 }
 

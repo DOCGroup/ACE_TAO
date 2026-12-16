@@ -5,7 +5,7 @@ int Client_Parameters::sockbufsiz;
 Stats *Client_Parameters::stats;
 
 static void *
-client_thread(void *data)
+client_thread (void *data)
 {
   Client_Parameters *cp = static_cast<Client_Parameters *> (data);
   float latency = 0, throughput;
@@ -44,19 +44,19 @@ client_thread(void *data)
       ACE_Profile_Timer::ACE_Elapsed_Time et;
       latency_timer.stop();
       latency_timer.elapsed_time(et);
-      latency =  et.real_time;
+      latency = et.real_time;
       first_time = 0;
     }
     if(num_read <= 0)
       break;
     total_read += num_read;
   }
-  cp->stats->i_am_done(cp->id);
+  cp->stats->i_am_done (cp->id);
   ACE_Profile_Timer::ACE_Elapsed_Time et;
   throughput_timer.stop();
   throughput_timer.elapsed_time(et);
   throughput = (8 * total_read/et.real_time) / (1000 * 1000); //pow(10,6) ;
-  cp->stats->log(cp->id, throughput, latency);
+  cp->stats->log (cp->id, throughput, latency);
   webserver.close();
   return nullptr;
 }
@@ -76,7 +76,7 @@ int driver(char *id, int total_num, float requests_sec, char *url1, float p1, ch
   ACE_OS::srand(ACE_OS::time(nullptr));
   for(int i = 0; i < total_num; i++) { // i is used as a id for threads
     ACE_Profile_Timer timer;
-    if(sleep_time < delta)
+    if (sleep_time < delta)
       {
         // cerr << "Requested rate is too high, sleep_time == " << sleep_time << ", and delta = " << delta << ", after " << i  << " iterations! " << endl;
         missed_deadlines++;
@@ -84,8 +84,8 @@ int driver(char *id, int total_num, float requests_sec, char *url1, float p1, ch
     else
       {
         ACE_Time_Value tv(0, (long int) (sleep_time - delta));
-        ACE_OS::sleep(tv);
-        timer.start();
+        ACE_OS::sleep (tv);
+        timer.start ();
       }
     Client_Parameters *cp = new Client_Parameters(i);
 
@@ -98,9 +98,9 @@ int driver(char *id, int total_num, float requests_sec, char *url1, float p1, ch
 
 
     (ACE_Thread_Manager::instance ())->spawn(client_thread, (void *) cp);
-    timer.stop();
+    timer.stop ();
     ACE_Profile_Timer::ACE_Elapsed_Time et;
-    timer.elapsed_time(et);
+    timer.elapsed_time (et);
     delta = ( (0.4 * fabs(et.real_time * (1000 * 1000))) + (0.6 * delta) ); // pow(10,6)
   }
 
@@ -141,7 +141,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   ACE_OS::close(1);
   int fd = ACE_OS::open(argv[2], O_WRONLY | O_CREAT | O_TRUNC, 0644);
   if(fd == -1) {
-    ACE_OS::perror("open");
+    ACE_OS::perror ("open");
     return 3;
   }
 
@@ -157,7 +157,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   while(!feof(fp)) {
     fscanf(fp,"%s %d %f %s %f %s %f %s %f %d %d\n", id, &total_num, &rate, url1, &p1, url2, &p2, url3, &p3, &tcp, &sock);
     if (id[0] == '#') continue;
-    ACE_OS::fprintf(stderr,"----\n");
+    ACE_OS::fprintf (stderr, "----\n");
     ACE_OS::fprintf(stderr,"\tNow performing experiment:%s\n\tSending %d requests at %f requests/second\n", id, total_num, rate);
     driver(id, total_num, rate, url1, p1, url2, p2, url3, p3, tcp, sock);
   }

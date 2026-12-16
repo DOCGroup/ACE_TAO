@@ -16,8 +16,8 @@ Thread_Pool::Thread_Pool (CORBA::ORB_ptr orb,
                           ACE_Thread_Manager *thr_mgr,
                           int n_threads)
   : ACE_Task<ACE_SYNCH> (thr_mgr),
-  orb_(CORBA::ORB::_duplicate(orb)),
-  nt_(n_threads)
+  orb_ (CORBA::ORB::_duplicate (orb)),
+  nt_ (n_threads)
 {
   if (this->activate (THR_NEW_LWP,
                       n_threads) == -1)
@@ -124,7 +124,7 @@ Thread_Pool::svc ()
 
       mb->release ();
 
-      if (CORBA::is_nil(echo.in()))
+      if (CORBA::is_nil (echo.in ()))
         {
           //FUZZ: disable check_for_NULL
           ACE_DEBUG ((LM_DEBUG,
@@ -135,7 +135,7 @@ Thread_Pool::svc ()
         }
 
       // Keep calling a few times after receiving exceptions
-      for(int exception_count = 50; exception_count; --exception_count)
+      for (int exception_count = 50; exception_count; --exception_count)
         {
           try
             {
@@ -160,7 +160,7 @@ Thread_Pool::svc ()
                     }
               }
             }
-          catch (CORBA::Exception const&)
+          catch (CORBA::Exception const &)
             {
               // Just forget the exception and continue
             }

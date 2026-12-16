@@ -34,7 +34,7 @@ Notifier_Server::close ()
       // Instruct the ORB to shutdown.
       this->orb_manager_.orb ()->shutdown ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       return -1;
     }
@@ -72,7 +72,7 @@ Notifier_Server::init_naming_service ()
       this->naming_server_->bind (notifier_obj_name,
                                   notifier_obj.in ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Notifier_Server::init_naming_service\n");
       return -1;
@@ -103,7 +103,7 @@ Notifier_Server::init (int argc,
  // Activate the servant in the POA.
  CORBA::String_var str =
    this->orb_manager_.activate_under_child_poa (NOTIFIER_BIND_NAME,
-                                                 std::addressof (this->servant_));
+                                                std::addressof (this->servant_));
 
  return this->init_naming_service ();
 }

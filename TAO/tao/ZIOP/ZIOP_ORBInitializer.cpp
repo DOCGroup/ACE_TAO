@@ -11,7 +11,8 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_ZIOP_ORBInitializer::TAO_ZIOP_ORBInitializer (TAO_ZIOP_Loader* loader) : loader_ (loader)
+TAO_ZIOP_ORBInitializer::TAO_ZIOP_ORBInitializer (TAO_ZIOP_Loader *loader)
+  : loader_ (loader)
 {
 }
 
@@ -85,7 +86,7 @@ TAO_ZIOP_ORBInitializer::register_policy_factories (
       info->register_policy_factory (ZIOP::COMPRESSION_MIN_RATIO_POLICY_ID,
                                      policy_factory.in ());
     }
-  catch (CORBA::BAD_INV_ORDER const& ex)
+  catch (CORBA::BAD_INV_ORDER const &ex)
     {
       if (ex.minor () == (CORBA::OMGVMCID | 16))
         {

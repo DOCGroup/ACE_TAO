@@ -691,7 +691,7 @@ Options::service_command() const
   return this->service_command_;
 }
 
-char const*
+char const *
 Options::cmdline() const {
   return this->cmdline_.c_str ();
 }

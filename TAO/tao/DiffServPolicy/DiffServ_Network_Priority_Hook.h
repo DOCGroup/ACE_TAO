@@ -25,7 +25,7 @@ class TAO_DiffServPolicy_Export TAO_DiffServ_Network_Priority_Hook
 public:
   TAO_DiffServ_Network_Priority_Hook () = default;
 
-  ~TAO_DiffServ_Network_Priority_Hook() override = default;
+  ~TAO_DiffServ_Network_Priority_Hook () override = default;
 
   /// This function is a hook, that is called from the Root_POA's
   /// constructor. It allows the POA to cache the server side network

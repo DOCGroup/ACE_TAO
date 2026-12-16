@@ -176,8 +176,7 @@ using Destroy_Guard = TAO_ESF_Proxy_RefCount_Guard<TAO_EC_Event_Channel_Base,
                                                    TAO_EC_ProxyPushSupplier>;
 
 int
-TAO_EC_ProxyPushSupplier::filter (RtecEventComm::EventSet const& event,
-                                  TAO_EC_QOS_Info& qos_info)
+TAO_EC_ProxyPushSupplier::filter (RtecEventComm::EventSet const & event, TAO_EC_QOS_Info& qos_info)
 {
   Destroy_Guard auto_destroy (this->refcount_,
                               this->event_channel_,
@@ -220,8 +219,7 @@ TAO_EC_ProxyPushSupplier::filter_nocopy (RtecEventComm::EventSet& event,
 }
 
 void
-TAO_EC_ProxyPushSupplier::push (RtecEventComm::EventSet const& event,
-                                TAO_EC_QOS_Info& qos_info)
+TAO_EC_ProxyPushSupplier::push (RtecEventComm::EventSet const & event, TAO_EC_QOS_Info& qos_info)
 {
   // The mutex is already held by the caller (usually the filter()
   // method)
@@ -316,7 +314,7 @@ TAO_EC_ProxyPushSupplier::push_nocopy (RtecEventComm::EventSet& event,
 void
 TAO_EC_ProxyPushSupplier::push_to_consumer (
     RtecEventComm::PushConsumer_ptr consumer,
-    RtecEventComm::EventSet const& event)
+    RtecEventComm::EventSet const & event)
 {
   {
     ACE_GUARD_THROW_EX (
@@ -377,7 +375,7 @@ TAO_EC_ProxyPushSupplier::push_to_consumer (
 void
 TAO_EC_ProxyPushSupplier::reactive_push_to_consumer (
     RtecEventComm::PushConsumer_ptr consumer,
-    RtecEventComm::EventSet const& event)
+    RtecEventComm::EventSet const & event)
 {
   try
     {

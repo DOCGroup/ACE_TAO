@@ -21,7 +21,7 @@ constexpr RtecEventComm::EventType MY_EVENT_TYPE = ACE_ES_EVENT_UNDEFINED + 1;
 
 constexpr int EVENT_DELAY_MS = 10;
 
-ACE_THR_FUNC_RETURN orb_thread(void *orb_ptr)
+ACE_THR_FUNC_RETURN orb_thread (void *orb_ptr)
 {
   CORBA::ORB_var orb = CORBA::ORB::_duplicate(static_cast<CORBA::ORB_ptr> (orb_ptr));
   orb->run();
@@ -74,40 +74,40 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Spawn a thread for the orb
     ACE_Thread_Manager *thread_mgr = ACE_Thread_Manager::instance();
-    thread_mgr->spawn(orb_thread, orb.in());
+    thread_mgr->spawn (orb_thread, orb.in ());
 
     // Create a local event channel and register it with the RootPOA.
     TAO_EC_Event_Channel_Attributes attributes (poa.in (), poa.in ());
     PortableServer::Servant_var<TAO_EC_Event_Channel> ec_impl =
-      new TAO_EC_Event_Channel(attributes);
+      new TAO_EC_Event_Channel (attributes);
     ec_impl->activate ();
     PortableServer::ObjectId_var oid = poa->activate_object(ec_impl.in());
     CORBA::Object_var ec_obj = poa->id_to_reference(oid.in());
     RtecEventChannelAdmin::EventChannel_var ec =
-      RtecEventChannelAdmin::EventChannel::_narrow(ec_obj.in());
+      RtecEventChannelAdmin::EventChannel::_narrow (ec_obj.in ());
 
     // Find the Naming Service.
-    object = orb->resolve_initial_references("NameService");
+    object = orb->resolve_initial_references ("NameService");
     CosNaming::NamingContextExt_var root_context = CosNaming::NamingContextExt::_narrow(object.in());
     CosNaming::Name_var name = root_context->to_name (ACE_TEXT_ALWAYS_CHAR (ecname));
-    root_context->rebind(name.in(), ec.in());
+    root_context->rebind (name.in (), ec.in ());
 
     // Get a SupplierAdmin object from the EventChannel.
     RtecEventChannelAdmin::SupplierAdmin_var admin = ec->for_suppliers();
 
     // Get a ProxyPushConsumer from the SupplierAdmin.
     RtecEventChannelAdmin::ProxyPushConsumer_var consumer =
-                                        admin->obtain_push_consumer();
+                                        admin->obtain_push_consumer ();
 
     // Instantiate an EchoEventSupplier_i servant.
     PortableServer::Servant_var<EchoEventSupplier_i> servant =
-      new EchoEventSupplier_i(orb.in());
+      new EchoEventSupplier_i (orb.in ());
 
     // Register it with the RootPOA.
     oid = poa->activate_object(servant.in());
     CORBA::Object_var supplier_obj = poa->id_to_reference(oid.in());
     RtecEventComm::PushSupplier_var supplier =
-      RtecEventComm::PushSupplier::_narrow(supplier_obj.in());
+      RtecEventComm::PushSupplier::_narrow (supplier_obj.in ());
 
     // Publish the events the supplier provides.
     ACE_SupplierQOS_Factory qos;
@@ -141,8 +141,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     while (true) {
       consumer->push (event);
-      ACE_Time_Value tv(0, 1000 * EVENT_DELAY_MS);
-      orb->run(tv);
+      ACE_Time_Value tv (0, 1000 * EVENT_DELAY_MS);
+      orb->run (tv);
 
       if (remote_ecname != nullptr && !gateway_initialized) {
         try {
@@ -156,7 +156,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             // Now check if we can talk to it...
             try {
               RtecEventChannelAdmin::SupplierAdmin_var adm =
-                remote_ec->for_suppliers();
+                remote_ec->for_suppliers ();
               ok = true;
             } catch (CORBA::UserException const &) {
               // What is the correct exception(s) to catch here?

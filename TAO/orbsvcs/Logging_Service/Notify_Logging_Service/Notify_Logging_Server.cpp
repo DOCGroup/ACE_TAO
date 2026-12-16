@@ -13,10 +13,10 @@ public:
   void operator() (int which_signal) override;
 
 private:
-  Notify_Logging_Service&       svc_;
+  Notify_Logging_Service &svc_;
 };
 
-Logging_Svc_Shutdown::Logging_Svc_Shutdown (Notify_Logging_Service& svc)
+Logging_Svc_Shutdown::Logging_Svc_Shutdown (Notify_Logging_Service &svc)
   : svc_ (svc)
 {
 }
@@ -58,7 +58,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                            "Failed to start the Telecom Log Service.\n"),
                           1);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Failed to start the Telecom Log Service.\n");
       return 1;

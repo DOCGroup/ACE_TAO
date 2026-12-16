@@ -177,8 +177,7 @@ int ACE_Scheduler::number_of_dependencies(RT_Info& rt_info)
   return rt_info.dependencies.length();
 }
 
-int ACE_Scheduler::add_dependency(RT_Info* rt_info,
-                              Dependency_Info const& d)
+int ACE_Scheduler::add_dependency (RT_Info *rt_info, Dependency_Info const &d)
 {
   RtecScheduler::Dependency_Set& set = rt_info->dependencies;
   int l = set.length();
@@ -230,7 +229,7 @@ void ACE_Scheduler::export_to_file (RT_Info& info, FILE* file)
 
 /// Provides the thread priority and queue type for the given priority level.
 int
-ACE_Scheduler::dispatch_configuration (Preemption_Priority const & p_priority,
+ACE_Scheduler::dispatch_configuration (Preemption_Priority const &p_priority,
                                        OS_Thread_Priority & priority,
                                        Dispatching_Type & d_type)
 {

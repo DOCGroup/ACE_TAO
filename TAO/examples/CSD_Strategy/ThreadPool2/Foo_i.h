@@ -11,18 +11,18 @@ class FooServantList;
 class Foo_i : public virtual POA_Foo
 {
   public:
-    Foo_i(ACE_TCHAR const* servant_name, FooServantList* mgr);
+    Foo_i (ACE_TCHAR const *servant_name, FooServantList *mgr);
     ~Foo_i() override;
 
-    void op1() override;
+    void op1 () override;
 
-    void op2(CORBA::Long value) override;
+    void op2 (CORBA::Long value) override;
 
-    CORBA::Long op3() override;
+    CORBA::Long op3 () override;
 
-    void op4(CORBA::Long value) override;
+    void op4 (CORBA::Long value) override;
 
-    void op5() override;
+    void op5 () override;
 
     void done() override;
 

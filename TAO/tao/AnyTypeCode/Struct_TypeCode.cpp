@@ -108,7 +108,7 @@ template <typename StringType,
           typename TypeCodeType,
           class FieldArrayType,
           class RefCountPolicy>
-FieldArrayType const&
+FieldArrayType const &
 TAO::TypeCode::Struct<StringType,
                       TypeCodeType,
                       FieldArrayType,

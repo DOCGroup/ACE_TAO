@@ -40,7 +40,7 @@ ECM_Driver::run (int argc, ACE_TCHAR* argv[])
         CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var poa_object =
-        this->orb_->resolve_initial_references("RootPOA");
+        this->orb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -393,7 +393,7 @@ ECM_Driver::parse_config_file ()
     {
       if (this->skip_blanks (cfg, "reading federation name"))
         return -1;
-      ACE_Read_Buffer reader(cfg);
+      ACE_Read_Buffer reader (cfg);
       char* buf = reader.read (' ', ' ', '\0');
       char* name = CORBA::string_dup (buf);
       reader.alloc()->free (buf);
@@ -613,7 +613,7 @@ ECM_Federation::addr_server ()
 }
 
 ECM_Supplier::ECM_Supplier (ECM_Local_Federation* federation)
-  :  federation_ (federation),
+  : federation_ (federation),
      consumer_ (this)
 {
 }
@@ -933,8 +933,7 @@ ECM_Local_Federation::supplier_timeout (RtecEventComm::PushConsumer_ptr consumer
 }
 
 void
-ECM_Local_Federation::consumer_push (ACE_hrtime_t,
-                                     RtecEventComm::EventSet const &event)
+ECM_Local_Federation::consumer_push (ACE_hrtime_t, RtecEventComm::EventSet const& event)
 {
   if (event.length () == 0)
     {

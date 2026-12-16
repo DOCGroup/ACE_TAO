@@ -55,7 +55,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
           hello->shutdown ();
         }
-      catch (CosNaming::NamingContext::CannotProceed const&)
+      catch (CosNaming::NamingContext::CannotProceed const &)
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("Caught correct exception\n")));
@@ -64,7 +64,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       orb->shutdown ();
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Exception caught:"));
       return 1;

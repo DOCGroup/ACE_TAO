@@ -45,7 +45,7 @@ public:
 
   /// Overloaded new operator, nothrow_t variant.
   void *operator new (size_t bytes, std::nothrow_t const &nt);
-  void operator delete (void *p, std::nothrow_t const&) noexcept;
+  void operator delete (void *p, std::nothrow_t const &) noexcept;
 
   void operator delete (void *ptr);
 };

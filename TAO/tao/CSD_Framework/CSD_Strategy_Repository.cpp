@@ -3,13 +3,13 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_CSD_Strategy_Repository::~TAO_CSD_Strategy_Repository()
+TAO_CSD_Strategy_Repository::~TAO_CSD_Strategy_Repository ()
 {
   delete this->strategy_list_head_;
 }
 
 int
-TAO_CSD_Strategy_Repository::init(int, ACE_TCHAR **)
+TAO_CSD_Strategy_Repository::init (int, ACE_TCHAR **)
 {
   static bool initialized {};
 
@@ -57,7 +57,7 @@ TAO_CSD_Strategy_Repository::add_strategy (ACE_CString const &name,
 
 TAO_CSD_Strategy_Repository::Strategy_Node::Strategy_Node (ACE_CString const &name,
                                            CSD_Framework::Strategy_ptr strat)
-  : poa_name_(name),
+  : poa_name_ (name),
     strategy_(CSD_Framework::Strategy::_duplicate(strat))
 {
 }

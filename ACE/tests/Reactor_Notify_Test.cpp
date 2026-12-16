@@ -510,7 +510,7 @@ run_notify_purge_test ()
     // so.
     r->purge_pending_notifications(n2,
                                    ACE_Event_Handler::ALL_EVENTS_MASK);
-    r->purge_pending_notifications(std::addressof (n1),
+    r->purge_pending_notifications (std::addressof (n1),
                                    ACE_Event_Handler::ALL_EVENTS_MASK);
   }
 

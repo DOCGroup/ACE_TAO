@@ -74,8 +74,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+      CORBA::Object_var poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -113,7 +112,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (roundtrip_handler_impl,
                       Roundtrip_Handler (niterations),
                       1);
-      PortableServer::ServantBase_var owner_transfer(roundtrip_handler_impl);
+      PortableServer::ServantBase_var owner_transfer (roundtrip_handler_impl);
 
       Test::AMI_RoundtripHandler_var roundtrip_handler =
         roundtrip_handler_impl->_this ();
@@ -130,12 +129,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
               orb->perform_work ();
          }
 
-       ACE_Time_Value tv (0, 2000);
+      ACE_Time_Value tv (0, 2000);
 
-       while (roundtrip_handler_impl->pending_callbacks ())
-         {
-           orb->perform_work (tv);
-         }
+      while (roundtrip_handler_impl->pending_callbacks ())
+            {
+          orb->perform_work (tv);
+            }
 
       ACE_hrtime_t test_end = ACE_OS::gethrtime ();
 
@@ -156,7 +155,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught: ");
       return 1;

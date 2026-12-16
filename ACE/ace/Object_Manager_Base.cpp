@@ -273,14 +273,16 @@ ACE_OS_Object_Manager::init ()
 #     pragma clang diagnostic ignored "-Wdeprecated-declarations"
 #   endif /* __clang__ */
       ACE_OS::win32_versioninfo_.dwOSVersionInfoSize = sizeof (ACE_TEXT_OSVERSIONINFO);
-      ACE_TEXT_GetVersionEx (std::addressof(ACE_OS::win32_versioninfo_));
+      ACE_TEXT_GetVersionEx (std::addressof (ACE_OS::win32_versioninfo_));
 #   if defined(__clang__)
 #     pragma clang diagnostic pop
 #   endif /* __clang__ */
 #   pragma warning(pop)
 # endif /* ACE_WIN32 */
       return 0;
-    } else {
+    }
+  else
+    {
       // Had already initialized.
       return 1;
     }
@@ -293,10 +295,10 @@ ACE_OS_Object_Manager::init ()
 int
 ACE_OS_Object_Manager::fini ()
 {
-  if (instance_ == nullptr ||  shutting_down_i ())
+  if (instance_ == nullptr || shutting_down_i ())
     // Too late.  Or, maybe too early.  Either fini () has already
     // been called, or init () was never called.
-    return object_manager_state_ == OBJ_MAN_SHUT_DOWN  ?  1  :  -1;
+    return object_manager_state_ == OBJ_MAN_SHUT_DOWN ? 1 : -1;
 
   // No mutex here.  Only the main thread should destroy the singleton
   // ACE_OS_Object_Manager instance.
@@ -408,7 +410,7 @@ ACE_OS_Object_Manager::fini ()
 int ace_exit_hook_marker = 0;
 
 int
-ACE_OS_Object_Manager::at_exit (ACE_EXIT_HOOK func, char const* name)
+ACE_OS_Object_Manager::at_exit (ACE_EXIT_HOOK func, char const * name)
 {
   return exit_info_.at_exit_i (&ace_exit_hook_marker,
                                reinterpret_cast <ACE_CLEANUP_FUNC> (func),

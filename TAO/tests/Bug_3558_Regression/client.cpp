@@ -37,7 +37,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         ior2 = get_opts.opt_arg ();
         break;
       case 'd':
-        debug_level = ACE_OS::atoi( get_opts.opt_arg ());
+        debug_level = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case '?':
       default:
@@ -79,7 +79,7 @@ test_server (void *arg)
 
       CORBA::Object_var server = orb->string_to_object(ior);
 
-      hello = Test::Hello::_narrow(server.in ());
+      hello = Test::Hello::_narrow (server.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {
@@ -138,7 +138,7 @@ test_server (void *arg)
               ACE_TEXT ("%D Shutdown server %d\n"),
               server_nr));
 
-  if (!CORBA::is_nil(hello.in ()))
+  if (!CORBA::is_nil (hello.in ()))
     {
       try
         {

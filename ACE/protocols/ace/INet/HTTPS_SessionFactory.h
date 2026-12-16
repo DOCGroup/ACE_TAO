@@ -45,7 +45,7 @@ namespace ACE
                 {
                   public:
                     SessionHolder_Impl ();
-                    ~SessionHolder_Impl() override;
+                    ~SessionHolder_Impl () override;
 
                   protected:
                     ACE::HTTP::SessionBase& session () override;

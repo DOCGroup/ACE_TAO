@@ -361,7 +361,7 @@ TAO_Property_Evaluator_By_Name(CosTrading::Offer& offer,
 
 int
 TAO_Property_Evaluator_By_Name::
-is_dynamic_property(char const* property_name)
+is_dynamic_property(char const *property_name)
 {
   int predicate = 0;
   int index = 0;
@@ -376,7 +376,7 @@ is_dynamic_property(char const* property_name)
 }
 
 CORBA::Any*
-TAO_Property_Evaluator_By_Name::property_value (char const* property_name)
+TAO_Property_Evaluator_By_Name::property_value (char const *property_name)
 {
   int index = 0;
   CORBA::Any* prop_value {};
@@ -394,7 +394,7 @@ TAO_Property_Evaluator_By_Name::property_value (char const* property_name)
 }
 
 CORBA::TypeCode_ptr
-TAO_Property_Evaluator_By_Name::property_type (char const* property_name)
+TAO_Property_Evaluator_By_Name::property_type (char const *property_name)
 {
   int index = 0;
   CORBA::String_var prop_name (property_name);
@@ -425,9 +425,7 @@ TAO_Dynamic_Property::~TAO_Dynamic_Property () = default;
 
 CosTradingDynamic::DynamicProp*
 TAO_Dynamic_Property::
-construct_dynamic_prop (char const* name,
-                        CORBA::TypeCode_ptr returned_type,
-                        CORBA::Any const& extra_info)
+construct_dynamic_prop (char const *name, CORBA::TypeCode_ptr returned_type, CORBA::Any const& extra_info)
 {
   ACE_UNUSED_ARG (name);
 
@@ -471,7 +469,7 @@ TAO_Dynamic_Property::destroy ()
     }
 }
 
-char const* TAO_Policies::POLICY_NAMES[] =
+char const *TAO_Policies::POLICY_NAMES[] =
 {
   "starting_trader",
   "exact_type_match",
@@ -963,7 +961,7 @@ TAO_Policies::copy_to_forward (CosTrading::PolicySeq& policy_seq,
 }
 
 TAO_Offer_Modifier::
-TAO_Offer_Modifier (char const* type_name,
+TAO_Offer_Modifier (char const *type_name,
                     CosTradingRepos::ServiceTypeRepository::TypeStruct const& type_struct,
                     CosTrading::Offer* offer)
   : type_ (type_name),
@@ -988,7 +986,7 @@ TAO_Offer_Modifier (char const* type_name,
   // Separate the type defined properties into mandatory and readonly
   for (i = 0; i < pstructs_length; i++)
     {
-      char const* pname = pstructs[i].name;
+      char const *pname = pstructs[i].name;
 
       if (pstructs[i].mode ==
           CosTradingRepos::ServiceTypeRepository::PROP_MANDATORY)
@@ -1071,7 +1069,7 @@ merge_properties (CosTrading::PropertySeq const& modifies)
   TAO_Property_Evaluator prop_eval (modifies);
   for (i = 0, length = modifies.length (); i < length; i++)
     {
-      char const* mname = modifies[i].name;
+      char const *mname = modifies[i].name;
       if (TAO_Trader_Base::is_valid_property_name (mname))
         {
           CORBA::String_var prop_name (mname);
@@ -1156,7 +1154,7 @@ TAO_Offer_Modifier::affect_change (CosTrading::PropertySeq const& modifies)
   for (i = 0; i < original_length; i++)
     {
       CosTrading::Property* prop_value {};
-      char const* name = this->offer_->properties[i].name;
+      char const *name = this->offer_->properties[i].name;
       CORBA::String_var prop_name (name);
       if (this->props_.unbind (prop_name, prop_value) == 0)
         prop_seq[num_modified++] = *prop_value;
@@ -1165,7 +1163,7 @@ TAO_Offer_Modifier::affect_change (CosTrading::PropertySeq const& modifies)
   for (i = 0; i < merge_length; i++)
     {
       CosTrading::Property* prop_value {};
-      char const* name = modifies[i].name;
+      char const *name = modifies[i].name;
       CORBA::String_var prop_name (name);
       if (this->props_.unbind (prop_name, prop_value) == 0)
         prop_seq[num_modified++] = *prop_value;
@@ -1356,7 +1354,7 @@ TAO_Property_Filter (SPECIFIED_PROPS const& desired_props)
 
       for (int i = 0; i < length; i++)
         {
-          char const* pname = prop_seq[i];
+          char const *pname = prop_seq[i];
 
           // Check for errors or duplicates
           if (TAO_Trader_Base::is_valid_property_name (pname))
@@ -1390,7 +1388,7 @@ TAO_Property_Filter::filter_offer (CosTrading::Offer* source,
             prop_queue.enqueue_tail (std::addressof (s_props[i]));
           else
             {
-              char const* p_name = s_props[i].name;
+              char const *p_name = s_props[i].name;
               CORBA::String_var prop_name (p_name);
 
               // Save those property that match.

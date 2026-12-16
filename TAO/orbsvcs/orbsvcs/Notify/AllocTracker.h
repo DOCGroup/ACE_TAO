@@ -28,7 +28,7 @@ namespace CRT{
 class CrtHeapDumper
 {
 public:
-  CrtHeapDumper(char const * name, bool verbose = false)
+  CrtHeapDumper(char const *name, bool verbose = false)
     : name_ (name)
     , verbose_ (verbose)
   {

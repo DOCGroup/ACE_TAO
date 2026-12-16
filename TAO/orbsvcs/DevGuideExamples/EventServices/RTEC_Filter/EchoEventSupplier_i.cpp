@@ -5,8 +5,8 @@
 #include "tao/PortableServer/PS_CurrentC.h"
 
 // Constructor duplicates the ORB reference.
-EchoEventSupplier_i::EchoEventSupplier_i(CORBA::ORB_ptr orb)
-  : orb_(CORBA::ORB::_duplicate(orb))
+EchoEventSupplier_i::EchoEventSupplier_i (CORBA::ORB_ptr orb)
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 

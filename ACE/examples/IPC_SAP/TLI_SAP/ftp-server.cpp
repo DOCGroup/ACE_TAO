@@ -22,8 +22,8 @@ read_file (void *fd)
   // as a long on all current ACE platforms.
   stream.set_handle ((int) (long) fd);
 
-  ACE_DEBUG((LM_DEBUG, "start (tid = %t, fd = %H)\n",
-             stream.get_handle ()));
+  ACE_DEBUG ((LM_DEBUG, "start (tid = %t, fd = %H)\n",
+              stream.get_handle ()));
 
   while ((n = stream.recv (buf, sizeof buf, &flags)) > 0)
     continue;

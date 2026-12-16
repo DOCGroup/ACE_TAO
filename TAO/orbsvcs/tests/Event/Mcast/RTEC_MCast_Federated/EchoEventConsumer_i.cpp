@@ -9,14 +9,14 @@
 #include <sstream>
 
 // Constructor duplicates the ORB reference.
-EchoEventConsumer_i::EchoEventConsumer_i(CORBA::ORB_ptr orb, int event_limit)
+EchoEventConsumer_i::EchoEventConsumer_i (CORBA::ORB_ptr orb, int event_limit)
   : orb_(CORBA::ORB::_duplicate(orb))
   , event_limit_(event_limit)
 {
 }
 
 // Implement the push() operation.
-void EchoEventConsumer_i::push(RtecEventComm::EventSet const& events)
+void EchoEventConsumer_i::push (RtecEventComm::EventSet const &events)
 {
   // Loop through the events, looking for shutdown events.
   for (u_int i = 0; i < events.length (); ++i)
@@ -53,12 +53,12 @@ void EchoEventConsumer_i::push(RtecEventComm::EventSet const& events)
 }
 
 // Implement the disconnect_push_consumer() operation.
-void EchoEventConsumer_i::disconnect_push_consumer()
+void EchoEventConsumer_i::disconnect_push_consumer ()
 {
   // Deactivate this object.
   CORBA::Object_var obj = orb_->resolve_initial_references("POACurrent");
-  PortableServer::Current_var current = PortableServer::Current::_narrow(obj.in());
-  PortableServer::POA_var poa = current->get_POA();
+  PortableServer::Current_var current = PortableServer::Current::_narrow (obj.in ());
+  PortableServer::POA_var poa = current->get_POA ();
   PortableServer::ObjectId_var objectId = current->get_object_id();
   poa->deactivate_object(objectId.in());
 }

@@ -111,7 +111,7 @@ alphasort (void const *a, void const *b)
 {
 #if defined (ACE_LACKS_ALPHASORT)
   return ACE_OS::strcmp ((*static_cast<struct ACE_DIRENT const * const *>(a))->d_name,
-                          (*static_cast<struct ACE_DIRENT const * const *>(b))->d_name);
+                      (*static_cast<struct ACE_DIRENT const * const *>(b))->d_name);
 #else
 #  if defined (ACE_SCANDIR_CMP_USES_VOIDPTR)
   return ::alphasort (const_cast<void *>(a),

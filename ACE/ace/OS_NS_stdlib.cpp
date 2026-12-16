@@ -123,7 +123,7 @@ ACE_OS::strenvdup (ACE_TCHAR const *str)
       size_t buf_len = ACE_OS::strlen (str) + 1;
       if (temp != nullptr)
         buf_len += ACE_OS::strlen (temp) - var_len;
-      ACE_TCHAR * buf_p =
+      ACE_TCHAR *buf_p =
 #if defined (ACE_HAS_ALLOC_HOOKS)
         static_cast<ACE_TCHAR *> (ACE_Allocator::instance()->malloc (buf_len * sizeof (ACE_TCHAR)));
 #else
@@ -578,11 +578,12 @@ ACE_OS::strtol_emulation (char const *nptr, char **endptr, int base)
   } else if (c == '+')
     c = *s++;
   if ((base == 0 || base == 16) &&
-    c == '0' && (*s == 'x' || *s == 'X')) {
-    c = s[1];
-    s += 2;
-    base = 16;
-  }
+    c == '0' && (*s == 'x' || *s == 'X'))
+    {
+      c = s[1];
+      s += 2;
+      base = 16;
+    }
   if (base == 0)
     base = c == '0' ? 8 : 10;
 
@@ -660,11 +661,12 @@ ACE_OS::wcstol_emulation (const wchar_t *nptr,
   } else if (c == L'+')
     c = *s++;
   if ((base == 0 || base == 16) &&
-    c == '0' && (*s == L'x' || *s == L'X')) {
-    c = s[1];
-    s += 2;
-    base = 16;
-  }
+    c == '0' && (*s == L'x' || *s == L'X'))
+    {
+      c = s[1];
+      s += 2;
+      base = 16;
+    }
   if (base == 0)
     base = c == L'0' ? 8 : 10;
 
@@ -866,11 +868,12 @@ ACE_OS::strtoll_emulation (char const *nptr,
   } else if (c == '+')
     c = *s++;
   if ((base == 0 || base == 16) &&
-    c == '0' && (*s == 'x' || *s == 'X')) {
-    c = s[1];
-    s += 2;
-    base = 16;
-  }
+    c == '0' && (*s == 'x' || *s == 'X'))
+    {
+      c = s[1];
+      s += 2;
+      base = 16;
+    }
   if (base == 0)
     base = c == '0' ? 8 : 10;
 
@@ -934,11 +937,12 @@ ACE_OS::wcstoll_emulation (const wchar_t *nptr,
   } else if (c == L'+')
     c = *s++;
   if ((base == 0 || base == 16) &&
-    c == L'0' && (*s == L'x' || *s == L'X')) {
-    c = s[1];
-    s += 2;
-    base = 16;
-  }
+    c == L'0' && (*s == L'x' || *s == L'X'))
+    {
+      c = s[1];
+      s += 2;
+      base = 16;
+    }
   if (base == 0)
     base = c == L'0' ? 8 : 10;
 

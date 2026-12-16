@@ -85,14 +85,13 @@ Demux_Test_Client::init (int argc, ACE_TCHAR *argv [])
           }
 
           // Get the IOR and output it to the file
-        try
-          {
-            CORBA::Object_var objref = this->orb_->string_to_object (str);
+          try
+            {
+              CORBA::Object_var objref = this->orb_->string_to_object (str);
 
               // now narrow to Demux_Test object
 
-            this->demux_test_[i * j] = Demux_Test::_narrow (objref.in ());
-
+              this->demux_test_[i * j] = Demux_Test::_narrow (objref.in ());
 
             if (CORBA::is_nil (this->demux_test_[i * j].in ()))
               {

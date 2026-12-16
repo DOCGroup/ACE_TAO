@@ -74,7 +74,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
           iterations = ACE_OS::atoi (get_opt.opt_arg ());
           break;
         case 'u':
-          default:
+        default:
           ACE_ERROR_RETURN ((LM_ERROR,
                              "%n:\n"
                              "[-h <remote host>]\n"

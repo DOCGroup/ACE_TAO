@@ -120,7 +120,7 @@ public:
   void token_acquired (ACE_TPQ_Entry *) override;
 
   /// The client id of the current token holder
-  ACE_TCHAR const* owner_id () override;
+  ACE_TCHAR const *owner_id () override;
 
   /**
    * Sets the server address for all instances of ACE_Remote_Token_Proxy

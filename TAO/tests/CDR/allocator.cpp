@@ -57,7 +57,7 @@ private:
 };
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -74,7 +74,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       int quiet = 0;
       unsigned int seed = static_cast<unsigned int> (ACE_OS::time(0));
 
-      ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("tn:f:m:s:a:b:r:q"));
+      ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("tn:f:m:s:a:b:r:q"));
       int opt;
 
       while ((opt = get_opt ()) != EOF)
@@ -127,9 +127,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "SEED = %d\n", seed));
 
-      ACE_Allocator* buffer_allocator =
+      ACE_Allocator *buffer_allocator =
         ACE_Allocator::instance ();
-      ACE_Allocator* dblock_allocator =
+      ACE_Allocator *dblock_allocator =
         ACE_Allocator::instance ();
       if (tss)
         {
@@ -162,7 +162,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
               cdr_encoding.start_incr ();
 
               char buffer[DEFAULT_BUFFER_SIZE];
-              ACE_OutputCDR cdr (buffer, sizeof(buffer),
+              ACE_OutputCDR cdr (buffer, sizeof (buffer),
                                 TAO_ENCAP_BYTE_ORDER,
                                 buffer_allocator,
                                 dblock_allocator);
@@ -189,7 +189,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             i, average);
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught unexpected CORBA exception:");
 

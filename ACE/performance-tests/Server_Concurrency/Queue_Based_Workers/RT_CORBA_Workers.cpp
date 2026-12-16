@@ -444,7 +444,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // input and output queues.
   size_t i = 0;
 
-  for (i = 0; i < 2*number_of_messages; ++i)
+  for (i = 0; i < 2 * number_of_messages; ++i)
     {
       data_block->duplicate ();
     }

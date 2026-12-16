@@ -27,7 +27,7 @@ Adapter_Activator::unknown_adapter (PortableServer::POA_ptr parent,
     {
       child->the_activator (this);
     }
-  catch (::CORBA::Exception const&)
+  catch (::CORBA::Exception const &)
     {
       (void) child->destroy (1, 1);
 

@@ -7,7 +7,7 @@ const ACE_TCHAR *ior = ACE_TEXT ("file://test.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -31,7 +31,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
     // Initialize orb
@@ -60,10 +60,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Set up a structure that contains information necessary to
       // create a GIOP 1.2 CDR encapsulation Codec.
-    IOP::Encoding encoding;
-    encoding.format = IOP::ENCODING_CDR_ENCAPS;
-    encoding.major_version = 1;
-    encoding.minor_version = 2;
+      IOP::Encoding encoding;
+      encoding.format = IOP::ENCODING_CDR_ENCAPS;
+      encoding.major_version = 1;
+      encoding.minor_version = 2;
 
     // Obtain the CDR encapsulation Codec.
     IOP::Codec_var codec =
@@ -76,19 +76,21 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
     CORBA::OctetSeq_var client_user_name = codec->encode (user_name_as_any);
 
-    messenger->send_message (client_user_name.in ());
+      messenger->send_message (client_user_name.in ());
 
-    messenger->shutdown ();
+      messenger->shutdown ();
 
-    orb->destroy ();
-  }
-  catch( CORBA::SystemException const &ex) {
-    ex._tao_print_exception ("Caught CORBA exception: ");
-    return 1;
-  }
-  catch( ...) {
-    return 1;
-  }
+      orb->destroy ();
+    }
+  catch (CORBA::SystemException const &ex)
+    {
+      ex._tao_print_exception ("Caught CORBA exception: ");
+      return 1;
+    }
+  catch (...)
+    {
+      return 1;
+    }
 
   return 0;
 }

@@ -33,7 +33,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int result = 0;
   try
@@ -48,7 +48,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->string_to_object(ior);
 
       Test_var server =
-        Test::_narrow(tmp.in ());
+        Test::_narrow (tmp.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
@@ -60,19 +60,19 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       if (shutdown_server)
       {
-        server->shutdown();
+        server->shutdown ();
       }
       else
-      {
-        result = server->try_and_create_POA();
-      }
+        {
+          result = server->try_and_create_POA ();
+        }
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
-      result =1;
+      result = 1;
     }
 
   return result;

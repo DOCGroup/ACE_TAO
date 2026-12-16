@@ -47,7 +47,7 @@ server ()
 }
 
 int
-ACE_TMAIN(int, ACE_TCHAR *argv[])
+ACE_TMAIN (int, ACE_TCHAR *argv[])
 {
   switch (ACE_OS::fork ())
     {

@@ -9,7 +9,7 @@ Inner_i::Inner_i (int d)
 }
 
 char *
-Inner_i::answer (char const * question)
+Inner_i::answer (char const *question)
 {
   ACE_UNUSED_ARG (question);
 
@@ -19,5 +19,5 @@ Inner_i::answer (char const * question)
   int delay = 5/this->divisor_; // throw exception if divisor = 0
 
   ACE_OS::sleep(delay); // make the caller wait a bit
-  return answer._retn();
+  return answer._retn ();
 }

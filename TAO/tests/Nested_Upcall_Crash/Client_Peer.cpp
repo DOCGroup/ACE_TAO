@@ -12,19 +12,16 @@ class Crasher : public ACE_Event_Handler
 public:
   Crasher ();
 
-  int handle_timeout (ACE_Time_Value const & current_time,
-                      void const * arg) override;
+  int handle_timeout (ACE_Time_Value const &current_time, void const *arg) override;
 };
 
 Client_Peer::Client_Peer (CORBA::ORB_ptr orb)
-  : orb_(CORBA::ORB::_duplicate(orb))
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
 void
-Client_Peer::callme(Test::Peer_ptr callback,
-                    CORBA::ULong max_depth,
-                    Test::Payload const &)
+Client_Peer::callme (Test::Peer_ptr callback, CORBA::ULong max_depth, Test::Payload const &)
 {
   if (max_depth > 0)
   {
@@ -32,12 +29,12 @@ Client_Peer::callme(Test::Peer_ptr callback,
 
     Test::Payload return_data;
 
-    callback->callme(me.in(), max_depth - 1, return_data);
+    callback->callme (me.in (), max_depth - 1, return_data);
   }
 }
 
 void
-Client_Peer::crash()
+Client_Peer::crash ()
 {
   Crasher * crasher = new Crasher;
 
@@ -47,7 +44,7 @@ Client_Peer::crash()
 }
 
 void
-Client_Peer::noop()
+Client_Peer::noop ()
 {
 }
 
@@ -56,9 +53,8 @@ Crasher::Crasher()
 }
 
 int
-Crasher::handle_timeout (ACE_Time_Value const & ,
-                       void const *)
+Crasher::handle_timeout (ACE_Time_Value const &, void const *)
 {
-  ACE_OS::abort();
+  ACE_OS::abort ();
   return 0;
 }

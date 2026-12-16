@@ -82,8 +82,8 @@ TAO_Portable_Group_Map::add_groupid_objectkey_pair (
 }
 
 void
-TAO_Portable_Group_Map::remove_groupid_objectkey_pair (PortableGroup::TagGroupTaggedComponent const* /*group_id*/,
-                                                       TAO::ObjectKey const &/*key*/)
+TAO_Portable_Group_Map::remove_groupid_objectkey_pair (PortableGroup::TagGroupTaggedComponent const * /*group_id*/,
+  TAO::ObjectKey const & /*key*/)
 {
 }
 

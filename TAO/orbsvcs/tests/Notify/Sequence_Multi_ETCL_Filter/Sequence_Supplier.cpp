@@ -42,7 +42,7 @@ public:
     started_ = false;
   }
 
-  void wait_for_startup()
+  void wait_for_startup ()
   {
     while (! started_) {
       ACE_Time_Value tv(0, 100 * 1000); // 100ms
@@ -50,7 +50,7 @@ public:
     }
   }
 
-  void wait_for_completion()
+  void wait_for_completion ()
   {
     while (started_) {
       ACE_Time_Value tv(0, 100 * 1000); // 100ms
@@ -221,23 +221,23 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         create_suppliers (admin.in (), client.root_poa ());
 
-        sig_impl->wait_for_startup();
+        sig_impl->wait_for_startup ();
 
         ACE_DEBUG((LM_DEBUG, " 1 supplier sending %d batches of %d events...\n", num_batches, PER_BATCH));
         for (int i = 0; i < num_batches; ++i)
         {
-          ACE_DEBUG((LM_DEBUG, "+"));
+          ACE_DEBUG ((LM_DEBUG, "+"));
           SendEvents (i);
         }
-        ACE_DEBUG((LM_DEBUG, "\nSupplier waiting for consumer...\n"));
+        ACE_DEBUG ((LM_DEBUG, "\nSupplier waiting for consumer...\n"));
 
-        sig_impl->wait_for_completion();
+        sig_impl->wait_for_completion ();
 
-        ACE_DEBUG((LM_DEBUG, "\nSupplier done.\n"));
+        ACE_DEBUG ((LM_DEBUG, "\nSupplier done.\n"));
 
         ACE_OS::unlink (ior_output_file);
 
-        ec->destroy();
+        ec->destroy ();
       }
     }
   }

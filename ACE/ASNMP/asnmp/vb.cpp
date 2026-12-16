@@ -80,7 +80,7 @@ Vb::~Vb()
 //--------------[ Vb::valid() ]-----------------------------------------
 // returns validity of a Vb object
 // must have a valid oid and value
-int Vb::valid() const
+int Vb::valid () const
 {
    if ( iv_vb_oid_.valid() && (iv_vb_value_ && iv_vb_value_->valid()) )
      return 1;
@@ -93,7 +93,7 @@ int Vb::valid() const
 // overloaded assignment allows assigning one Vb to another
 // this involves deep memory thus target vb needs to be freed
 // before assigning source
-Vb& Vb::operator=( Vb const &vb)
+Vb &Vb::operator= (Vb const &vb)
 {
    free_vb();    // free up target to begin with
 
@@ -113,19 +113,19 @@ Vb& Vb::operator=( Vb const &vb)
 }
 
 /// Set this variable binding to null if it is not already.
-void Vb::set_null()
+void Vb::set_null ()
 {
    free_vb();
 }
 
 /// Set the OID value.
-void Vb::set_oid( Oid const& oid)
+void Vb::set_oid (Oid const &oid)
 {
   iv_vb_oid_ = oid;
 }
 
 /// Get the OID portion.
-void Vb::get_oid( Oid &oid) const
+void Vb::get_oid (Oid &oid) const
 {
   oid = iv_vb_oid_;
 }
@@ -139,61 +139,61 @@ void Vb::free_vb()
   iv_vb_value_ = 0;
 }
 
-void Vb::set_value( SnmpInt32 const& i)
+void Vb::set_value (SnmpInt32 const &i)
 {
   free_vb();
   iv_vb_value_ = (SnmpSyntax *)new SnmpInt32(i);
 }
 
-void Vb::set_value( SnmpUInt32 const& u)
+void Vb::set_value (SnmpUInt32 const &u)
 {
   free_vb();
   iv_vb_value_ = (SnmpSyntax *)new SnmpUInt32(u);
 }
 
-void Vb::set_value( Gauge32 const& g)
+void Vb::set_value (Gauge32 const &g)
 {
   free_vb();
   iv_vb_value_ = (SnmpSyntax *)new Gauge32(g);
 }
 
-void Vb::set_value( Counter32 const& c)
+void Vb::set_value (Counter32 const &c)
 {
   free_vb();
   iv_vb_value_ = (SnmpSyntax *)new Counter32(c);
 }
 
-void Vb::set_value( Counter64 const& c)
+void Vb::set_value (Counter64 const &c)
 {
   free_vb();
   iv_vb_value_ = (SnmpSyntax *)new Counter64(c);
 }
 
-void Vb::set_value( TimeTicks const& t)
+void Vb::set_value (TimeTicks const &t)
 {
   free_vb();
   iv_vb_value_ = (SnmpSyntax *)new TimeTicks(t);
 }
 
-void Vb::set_value( OctetStr const& s)
+void Vb::set_value (OctetStr const &s)
 {
   free_vb();
   iv_vb_value_ = (SnmpSyntax *)new OctetStr(s);
 }
 
-void Vb::set_value( Oid const& o)
+void Vb::set_value (Oid const &o)
 {
   free_vb();
   iv_vb_value_ = (SnmpSyntax *)new Oid(o);
 }
 
-void Vb::set_value ( SnmpSyntax const &val)
+void Vb::set_value (SnmpSyntax const &val)
 {
   free_vb();
   iv_vb_value_ = val.clone();
 }
 
-int Vb::get_value( SnmpInt32 &i)
+int Vb::get_value (SnmpInt32 &i)
 {
    if (iv_vb_value_ &&
        iv_vb_value_->valid() &&
@@ -205,7 +205,7 @@ int Vb::get_value( SnmpInt32 &i)
      return SNMP_CLASS_INVALID;
 }
 
-int Vb::get_value( SnmpUInt32 &u)
+int Vb::get_value (SnmpUInt32 &u)
 {
    if (iv_vb_value_ && iv_vb_value_->valid())
    {
@@ -225,7 +225,7 @@ int Vb::get_value( SnmpUInt32 &u)
 /* return a uint or a gauge. this is casting, but no semantic difference
  * at this level
  */
-int Vb::get_value( Gauge32 &g)
+int Vb::get_value (Gauge32 &g)
 {
    if (iv_vb_value_ &&
        iv_vb_value_->valid() &&
@@ -238,7 +238,7 @@ int Vb::get_value( Gauge32 &g)
      return SNMP_CLASS_INVALID;
 }
 
-int Vb::get_value( Counter32 &c)
+int Vb::get_value (Counter32 &c)
 {
    if (iv_vb_value_ &&
        iv_vb_value_->valid() &&
@@ -250,7 +250,7 @@ int Vb::get_value( Counter32 &c)
      return SNMP_CLASS_INVALID;
 }
 
-int Vb::get_value( Counter64 &c)
+int Vb::get_value (Counter64 &c)
 {
    if (iv_vb_value_ &&
        iv_vb_value_->valid() &&
@@ -262,7 +262,7 @@ int Vb::get_value( Counter64 &c)
      return SNMP_CLASS_INVALID;
 }
 
-int Vb::get_value( TimeTicks &t)
+int Vb::get_value (TimeTicks &t)
 {
    if (iv_vb_value_ &&
        iv_vb_value_->valid() &&
@@ -274,7 +274,7 @@ int Vb::get_value( TimeTicks &t)
      return SNMP_CLASS_INVALID;
 }
 
-int Vb::get_value( OctetStr &s)
+int Vb::get_value (OctetStr &s)
 {
    if (iv_vb_value_ &&
        iv_vb_value_->valid() &&
@@ -286,7 +286,7 @@ int Vb::get_value( OctetStr &s)
      return SNMP_CLASS_INVALID;
 }
 
-int Vb::get_value( Oid &s)
+int Vb::get_value (Oid &s)
 {
    if (iv_vb_value_ &&
        iv_vb_value_->valid() &&
@@ -300,7 +300,7 @@ int Vb::get_value( Oid &s)
 
 
 //---------------[ Vb::get_value( Value &val) ]--------
-int Vb::get_value( SnmpSyntax &val)
+int Vb::get_value (SnmpSyntax &val)
 {
   if (iv_vb_value_) {
     val = *iv_vb_value_;
@@ -318,7 +318,7 @@ int Vb::get_value( SnmpSyntax &val)
 
 /// Return the syntax, or the exception status if an exception is present.
 /// This can be useful when a caller does not know the value type.
-SmiUINT32 Vb::get_syntax()
+SmiUINT32 Vb::get_syntax ()
 {
   if ( exception_status_ != SNMP_CLASS_SUCCESS)
     return exception_status_;
@@ -327,7 +327,7 @@ SmiUINT32 Vb::get_syntax()
 }
 
 // return the printabel value
-char const  *Vb::to_string_value()
+char const *Vb::to_string_value ()
 {
   if (iv_vb_value_)
     return iv_vb_value_->to_string();
@@ -336,17 +336,17 @@ char const  *Vb::to_string_value()
 }
 
 /// Return the printable OID.
-char const  *Vb::to_string_oid()
+char const *Vb::to_string_oid ()
 {
   return iv_vb_oid_.to_string();
 }
 
 /// Generate a string in name/value format.
-char const  *Vb::to_string()
+char const *Vb::to_string ()
 {
   int len = std::strlen(iv_vb_oid_.to_string());
   char const *ptr = iv_vb_value_ ? iv_vb_value_->to_string() : "";
-  len += std::strlen(ptr) + 3 + 1; // " / " + null
+  len += std::strlen (ptr) + 3 + 1; // " / " + null
   ACE_NEW_RETURN(output_, char[len], "");
   ACE_OS::sprintf(output_, "%s / %s", iv_vb_oid_.to_string(), ptr);
   return output_;
@@ -359,7 +359,7 @@ void set_exception_status( Vb *vb, const SmiUINT32 status)
 }
 
 /// Compare variable bindings for equivalence using their formatted output.
-bool operator==( Vb const &lhs, Vb const &rhs)
+bool operator== (Vb const &lhs, Vb const &rhs)
 {
   if ( lhs.iv_vb_oid_ != rhs.iv_vb_oid_)
        return false;

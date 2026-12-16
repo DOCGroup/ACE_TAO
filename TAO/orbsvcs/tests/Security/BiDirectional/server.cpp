@@ -12,7 +12,7 @@ int no_iterations = 10;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:i:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:i:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -39,7 +39,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -131,9 +131,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             orb->work_pending();
 
           if (pending)
-            {
-              orb->perform_work();
-            }
+          {
+            orb->perform_work ();
+          }
 
           // Now that hopefully we have the clients IOR, just start
           // making remote calls to the client.
@@ -145,7 +145,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Caught exception:"));
       return 1;

@@ -19,7 +19,7 @@ public:
   int handle_input (ACE_HANDLE) override
   {
     char c;
-    if (ACE_OS::read (ACE_STDIN, &c, 1)==1)
+    if (ACE_OS::read (ACE_STDIN, &c, 1) == 1)
       ACE_DEBUG ((LM_DEBUG,
                   "Got input '%d'\n",
                   static_cast<int> (c)));

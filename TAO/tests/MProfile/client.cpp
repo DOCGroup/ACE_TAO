@@ -48,7 +48,7 @@ void
 run_test (Simple_Server_ptr server);
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -75,7 +75,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM);
 
       TAO_IOP::TAO_IOR_Manipulation::IORList iors (2);
-      iors.length(2);
+      iors.length (2);
       iors [0] = object_primary;
       iors [1] = object_secondary;
 
@@ -95,7 +95,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       run_test (server.in ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught an exception\n");
       return -1;
@@ -117,7 +117,7 @@ void run_test (Simple_Server_ptr server)
 
           ACE_OS::sleep (25);
         }
-      catch (CORBA::TRANSIENT const& t)
+      catch (CORBA::TRANSIENT const &t)
         {
           if (t.completed () != CORBA::COMPLETED_NO)
             {
@@ -132,13 +132,13 @@ void run_test (Simple_Server_ptr server)
               ACE_OS::sleep (1);
             }
         }
-      catch (CORBA::COMM_FAILURE const& f)
+      catch (CORBA::COMM_FAILURE const &f)
         {
           f._tao_print_exception ("A (sort of) expected COMM_FAILURE");
           ACE_DEBUG ((LM_DEBUG,
                       "Automagically re-issuing request on COMM_FAILURE\n"));
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("Unexpected exception");
           throw;

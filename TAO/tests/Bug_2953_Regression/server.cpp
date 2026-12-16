@@ -48,7 +48,7 @@ ACE_TCHAR const *ior_b_file = ACE_TEXT ("iorB.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("a:b:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("a:b:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -77,7 +77,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 RTCORBA::ThreadpoolId
-createThreadpool(CORBA::ORB_ptr orb, RTCORBA::RTORB_ptr rtorb, CORBA::ULong nthreads)
+createThreadpool (CORBA::ORB_ptr orb, RTCORBA::RTORB_ptr rtorb, CORBA::ULong nthreads)
 {
   CORBA::Object_var obj = orb->resolve_initial_references("RTCurrent");
   RTCORBA::Current_var rtcurrent = RTCORBA::Current::_narrow(obj.in());
@@ -151,49 +151,49 @@ PortableServer::POA_ptr getRootPoa(CORBA::ORB_ptr orb, char const *id)
 }
 
 char*
-addServant(
+addServant (
   CORBA::ORB_ptr orb,
   RTCORBA::RTORB_ptr rtorb,
   PortableServer::POA_ptr poa,
   PortableServer::ServantBase *servant,
-  RTCORBA::ThreadpoolId& id,
+  RTCORBA::ThreadpoolId &id,
   short nthreads)
 {
-  id = createThreadpool(orb, rtorb, nthreads);
+  id = createThreadpool (orb, rtorb, nthreads);
   ACE_DEBUG ((LM_DEBUG,
               "Created threadpool with id <%d>\n",
               id));
 
   TAO::Utils::PolicyList_Destroyer policies (8);
-  policies.length(8);
+  policies.length (8);
   CORBA::ULong i = 0;
 
-  policies[i++] = poa->create_id_assignment_policy(PortableServer::SYSTEM_ID);
-  policies[i++] = poa->create_id_uniqueness_policy(PortableServer::UNIQUE_ID);
-  policies[i++] = poa->create_implicit_activation_policy(PortableServer::IMPLICIT_ACTIVATION);
-  policies[i++] = poa->create_lifespan_policy(PortableServer::TRANSIENT);
-  policies[i++] = poa->create_request_processing_policy(PortableServer::USE_ACTIVE_OBJECT_MAP_ONLY);
-  policies[i++] = poa->create_servant_retention_policy(PortableServer::RETAIN);
-  policies[i++] = poa->create_thread_policy(PortableServer::ORB_CTRL_MODEL);
-  policies[i++] = rtorb->create_threadpool_policy(id);
+  policies[i++] = poa->create_id_assignment_policy (PortableServer::SYSTEM_ID);
+  policies[i++] = poa->create_id_uniqueness_policy (PortableServer::UNIQUE_ID);
+  policies[i++] = poa->create_implicit_activation_policy (PortableServer::IMPLICIT_ACTIVATION);
+  policies[i++] = poa->create_lifespan_policy (PortableServer::TRANSIENT);
+  policies[i++] = poa->create_request_processing_policy (PortableServer::USE_ACTIVE_OBJECT_MAP_ONLY);
+  policies[i++] = poa->create_servant_retention_policy (PortableServer::RETAIN);
+  policies[i++] = poa->create_thread_policy (PortableServer::ORB_CTRL_MODEL);
+  policies[i++] = rtorb->create_threadpool_policy (id);
 
   PortableServer::ObjectId_var dummy = poa->activate_object(servant);
   CORBA::Object_var ref = poa->servant_to_reference(servant);
-  CORBA::String_var str = orb->object_to_string(ref.in ());
+  CORBA::String_var str = orb->object_to_string (ref.in ());
 
   return str._retn();
 }
 
 void
-removeServant(
+removeServant (
   RTCORBA::RTORB_ptr rtorb,
   PortableServer::POA_ptr poa,
   PortableServer::ServantBase *servant,
   RTCORBA::ThreadpoolId id)
 {
   PortableServer::ObjectId_var oid = poa->servant_to_id(servant);
-  poa->deactivate_object(oid.in());
-  rtorb->destroy_threadpool(id);
+  poa->deactivate_object (oid.in ());
+  rtorb->destroy_threadpool (id);
   ACE_DEBUG ((LM_DEBUG,
               "Destroyed threadpool with id <%d>\n",
               id));
@@ -321,11 +321,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     rootPoaA = PortableServer::POA::_nil ();
   }
   catch (CORBA::Exception const &ex)
-  {
-    ex._tao_print_exception ("Caught unexpected exception:");
-    ACE_ERROR ((LM_ERROR,  "Bug_2953_Regression failed.\n"));
-    return 1;
-  }
+    {
+      ex._tao_print_exception ("Caught unexpected exception:");
+      ACE_ERROR ((LM_ERROR, "Bug_2953_Regression failed.\n"));
+      return 1;
+    }
 
   ACE_DEBUG ((LM_DEBUG, "Bug_2953_Regression server ended successfully.\n"));
 

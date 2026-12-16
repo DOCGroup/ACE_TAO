@@ -225,14 +225,14 @@ public:
   void reply_status (GIOP::ReplyStatusType except_type);
 
   /// Set the requesting principal
-  void requesting_principal (CORBA::OctetSeq const & principal);
+  void requesting_principal (CORBA::OctetSeq const &principal);
 
   /// Return the reference to the tagged profile
   TAO_Tagged_Profile &profile ();
 
   void tao_send_reply ();
 
-  void tao_send_reply_exception (CORBA::Exception const& ex);
+  void tao_send_reply_exception (CORBA::Exception const &ex);
 
   /// Set the boolean member to true.
   void is_dsi ();

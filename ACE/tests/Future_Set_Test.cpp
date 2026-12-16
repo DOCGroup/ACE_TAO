@@ -63,7 +63,7 @@ public:
   /// @name Active Object proxy methods
   /// @{
   ACE_Future<u_long> work (u_long param, int count = 1);
-  ACE_Future<ACE_TCHAR const*> name ();
+  ACE_Future<ACE_TCHAR const *> name ();
   void end ();
   /// @}
 
@@ -155,8 +155,7 @@ Method_Request_work::call ()
 class Method_Request_name : public ACE_Method_Request
 {
 public:
-  Method_Request_name (Prime_Scheduler *,
-                       ACE_Future<ACE_TCHAR const*> &);
+  Method_Request_name (Prime_Scheduler *, ACE_Future<ACE_TCHAR const *> &);
   ~Method_Request_name () override;
 
   /// This is the entry point into the Active Object method.
@@ -164,11 +163,10 @@ public:
 
 private:
   Prime_Scheduler *scheduler_;
-  ACE_Future<ACE_TCHAR const*> future_result_;
+  ACE_Future<ACE_TCHAR const *> future_result_;
 };
 
-Method_Request_name::Method_Request_name (Prime_Scheduler *new_scheduler,
-                                          ACE_Future<ACE_TCHAR const*> &new_result)
+Method_Request_name::Method_Request_name (Prime_Scheduler *new_scheduler, ACE_Future<ACE_TCHAR const *> &new_result)
   : scheduler_ (new_scheduler),
     future_result_ (new_result)
 {
@@ -322,7 +320,7 @@ Prime_Scheduler::name ()
     return this->scheduler_->name ();
   else
     {
-      ACE_Future<ACE_TCHAR const*> new_future;
+      ACE_Future<ACE_TCHAR const *> new_future;
 
       // @@ What happens if new fails here?
       this->activation_queue_.enqueue

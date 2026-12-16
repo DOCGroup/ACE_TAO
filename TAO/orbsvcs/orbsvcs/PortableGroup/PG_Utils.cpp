@@ -106,8 +106,8 @@ namespace TAO
         // Look for the primary
         if (pfile_tagged.get_component (tc) == 1)
           {
-            TAO_InputCDR cdr (reinterpret_cast<char const*> (tc.component_data.get_buffer ()),
-                            tc.component_data.length ());
+            TAO_InputCDR cdr (reinterpret_cast<char const *> (tc.component_data.get_buffer ()),
+              tc.component_data.length ());
 
             CORBA::Boolean byte_order;
 

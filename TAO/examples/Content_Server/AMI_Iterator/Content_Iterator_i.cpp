@@ -7,7 +7,7 @@
 
 Content_Iterator_i::Content_Iterator_i (char const *pathname,
                                         CORBA::ULongLong file_size)
-  : file_ (ACE_TEXT_CHAR_TO_TCHAR(pathname)),
+  : file_ (ACE_TEXT_CHAR_TO_TCHAR (pathname)),
     file_io_ (),
     file_size_ (file_size),
     chunk_index_ (1)
@@ -32,7 +32,7 @@ Content_Iterator_i::next_chunk (CORBA::ULongLong offset,
 
   ACE_OFF_T real_offset =
     ACE_OS::lseek (this->file_io_.get_handle (),
-                   static_cast <ACE_OFF_T> (offset),
+                   static_cast<ACE_OFF_T> (offset),
                    SEEK_SET);
 
   if (real_offset == static_cast<ACE_OFF_T> (-1))

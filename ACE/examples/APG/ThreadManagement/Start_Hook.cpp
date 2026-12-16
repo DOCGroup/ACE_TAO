@@ -8,7 +8,7 @@
 class HA_ThreadHook : public ACE_Thread_Hook
 {
 public:
-  ACE_THR_FUNC_RETURN start (ACE_THR_FUNC func, void* arg) override
+  ACE_THR_FUNC_RETURN start (ACE_THR_FUNC func, void *arg) override
   {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT("(%t) New Thread Spawned\n")));
 
@@ -50,7 +50,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 
   HA_CommandHandler handler;
   handler.activate ();
-  handler.wait();
+  handler.wait ();
   return 0;
 }
 // Listing 2

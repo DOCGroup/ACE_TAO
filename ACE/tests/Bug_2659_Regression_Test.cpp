@@ -30,9 +30,7 @@ EntryExit ee (CNAME,MNAME,LOC)
 class EntryExit
 {
 public:
-  EntryExit (ACE_TCHAR const* class_name,
-             ACE_TCHAR const *method_name,
-             void *location = nullptr)
+  EntryExit (ACE_TCHAR const * class_name, ACE_TCHAR const *method_name, void *location = nullptr)
   {
     class_name_ [20] = method_name_[20] = 0;
 

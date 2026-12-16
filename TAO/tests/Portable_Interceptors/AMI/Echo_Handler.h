@@ -14,10 +14,10 @@ class Echo_Handler
 public:
   Echo_Handler();
 
-  void echo_operation(char const * retval) override;
-  void echo_operation_excep(::Messaging::ExceptionHolder * h) override;
-  void shutdown() override;
-  void shutdown_excep(::Messaging::ExceptionHolder * h) override;
+  void echo_operation (char const *retval) override;
+  void echo_operation_excep (::Messaging::ExceptionHolder *h) override;
+  void shutdown () override;
+  void shutdown_excep (::Messaging::ExceptionHolder *h) override;
 
   CORBA::ULong replies () const;
 

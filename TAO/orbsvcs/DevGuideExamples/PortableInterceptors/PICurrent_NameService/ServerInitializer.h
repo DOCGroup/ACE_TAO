@@ -5,7 +5,7 @@
 #include "tao/PI/PI.h"
 
 class ServerInitializer :
-public virtual PortableInterceptor::ORBInitializer
+  public virtual PortableInterceptor::ORBInitializer
 {
  public:
   ServerInitializer ();

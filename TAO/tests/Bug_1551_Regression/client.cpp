@@ -38,7 +38,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int retval = 0;
 
@@ -82,12 +82,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                           ACE_Thread_Manager::instance ());
 
       if (client.activate (THR_NEW_LWP | THR_JOINABLE, nthreads) != 0)
-      {
-        ACE_ERROR_RETURN ((LM_ERROR,
-                              "ERROR - Cannot activate client threads\n"),
-            1);
-      }
-
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "ERROR - Cannot activate client threads\n"),
+                            1);
+        }
 
       ACE_Time_Value thread_deadline = ACE_OS::gettimeofday ();
       thread_deadline += 30;
@@ -105,7 +104,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

@@ -21,7 +21,7 @@ RTCP_Channel_In::RTCP_Channel_In (ACE_UINT32 ssrc,
    no_data_counter_ (0),
    data_since_last_report_ (0)
 {
-  ACE_INET_Addr const *const_inet_addr = dynamic_cast<ACE_INET_Addr const*> (peer_addr);
+  ACE_INET_Addr const *const_inet_addr = dynamic_cast<ACE_INET_Addr const *> (peer_addr);
 
   ACE_INET_Addr *inet_addr {};
   ACE_NEW (inet_addr,
@@ -226,7 +226,7 @@ RTCP_Channel_In::recv_rtp_packet(ACE_Message_Block *mb,
 
   // make sure the packet is valid
   if (data_packet.is_valid ())
-    this->updateStatistics(std::addressof (data_packet));
+    this->updateStatistics (std::addressof (data_packet));
   else
     ORBSVCS_DEBUG ((LM_DEBUG,
                 "RTCP_Channel_In::recvDataPacket - invalid RTP packet\n"));

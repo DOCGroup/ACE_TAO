@@ -17,7 +17,7 @@ public:
   Hello (CORBA::ORB_ptr orb);
 
   // Return the any provide as an "in" argument.
-  CORBA::Any * get_any (CORBA::Any const & the_any) override;
+  CORBA::Any *get_any (CORBA::Any const &the_any) override;
 
   void shutdown () override;
 

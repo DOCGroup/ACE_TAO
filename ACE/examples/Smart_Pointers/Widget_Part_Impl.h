@@ -18,7 +18,7 @@ class Widget_Part_Impl : public Widget_Part
 {
 public:
   /// Constructor.
-  Widget_Part_Impl (Widget *owner, char const* name, int size);
+  Widget_Part_Impl (Widget *owner, char const *name, int size);
 
   /// Destructor.
   ~Widget_Part_Impl () override;

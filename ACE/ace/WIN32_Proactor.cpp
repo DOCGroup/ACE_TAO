@@ -237,7 +237,7 @@ ACE_WIN32_Proactor::create_asynch_read_stream_result
    ACE_HANDLE handle,
    ACE_Message_Block &message_block,
    size_t bytes_to_read,
-   void const* act,
+   void const * act,
    ACE_HANDLE event,
    int priority,
    int signal_number)
@@ -262,7 +262,7 @@ ACE_WIN32_Proactor::create_asynch_write_stream_result
    ACE_HANDLE handle,
    ACE_Message_Block &message_block,
    size_t bytes_to_write,
-   void const* act,
+   void const * act,
    ACE_HANDLE event,
    int priority,
    int signal_number)
@@ -287,7 +287,7 @@ ACE_WIN32_Proactor::create_asynch_read_file_result
    ACE_HANDLE handle,
    ACE_Message_Block &message_block,
    size_t bytes_to_read,
-   void const* act,
+   void const * act,
    u_long offset,
    u_long offset_high,
    ACE_HANDLE event,
@@ -316,7 +316,7 @@ ACE_WIN32_Proactor::create_asynch_write_file_result
   ACE_HANDLE handle,
   ACE_Message_Block &message_block,
   size_t bytes_to_write,
-  void const* act,
+  void const * act,
   u_long offset,
   u_long offset_high,
   ACE_HANDLE event,
@@ -347,7 +347,7 @@ ACE_WIN32_Proactor::create_asynch_read_dgram_result
    size_t bytes_to_read,
    int flags,
    int protocol_family,
-   void const* act,
+   void const * act,
    ACE_HANDLE event,
    int priority,
    int signal_number)
@@ -375,7 +375,7 @@ ACE_WIN32_Proactor::create_asynch_write_dgram_result
    ACE_Message_Block *message_block,
    size_t bytes_to_read,
    int flags,
-   void const* act,
+   void const * act,
    ACE_HANDLE event,
    int priority,
    int signal_number)
@@ -402,7 +402,7 @@ ACE_WIN32_Proactor::create_asynch_accept_result
    ACE_HANDLE accept_handle,
    ACE_Message_Block &message_block,
    size_t bytes_to_read,
-   void const* act,
+   void const * act,
    ACE_HANDLE event,
    int priority,
    int signal_number)

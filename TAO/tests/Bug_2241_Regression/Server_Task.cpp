@@ -21,7 +21,7 @@ Server_Task::svc ()
  try
    {
      CORBA::Object_var poa_object =
-       this->sorb_->resolve_initial_references("RootPOA");
+       this->sorb_->resolve_initial_references ("RootPOA");
 
      PortableServer::POA_var root_poa =
        PortableServer::POA::_narrow (poa_object.in ());
@@ -39,7 +39,7 @@ Server_Task::svc ()
                      Hello (this->sorb_.in ()),
                      1);
 
-     PortableServer::ServantBase_var owner_transfer(hello_impl);
+     PortableServer::ServantBase_var owner_transfer (hello_impl);
 
      PortableServer::ObjectId_var id =
        root_poa->activate_object (hello_impl);
@@ -73,7 +73,7 @@ Server_Task::svc ()
 
      ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - event loop finished\n"));
    }
- catch (CORBA::Exception const& ex)
+ catch (CORBA::Exception const &ex)
    {
      ex._tao_print_exception ("Exception caught:");
      return 1;

@@ -666,7 +666,7 @@ TAO_AV_UDP_Connector::connect (TAO_FlowSpec_Entry *entry,
                   TAO_AV_Flow_Handler *control_flow_handler {};
 
                   if (entry->is_multicast ())
-                    control_inet_addr =  dynamic_cast<ACE_INET_Addr*> (entry->control_address ()) ;
+                    control_inet_addr = dynamic_cast<ACE_INET_Addr*> (entry->control_address ());
                   else
                     {
                       if (local_addr != nullptr)
@@ -981,8 +981,7 @@ TAO_AV_UDP_Object::send_frame (iovec const *iov,
 }
 
 int
-TAO_AV_UDP_Object::send_frame (char const*buf,
-                               size_t len)
+TAO_AV_UDP_Object::send_frame (char const *buf, size_t len)
 {
   int const result = this->transport_->send (buf, len, nullptr);
   if (result < 0)

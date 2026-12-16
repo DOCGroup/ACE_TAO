@@ -96,10 +96,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       threads.wait ();
 
       Orb->shutdown (0);
-      orb_thread.wait();
+      orb_thread.wait ();
       Orb->destroy ();
     } //destructor of ACE_Thread_Manager = implicit join
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_DEBUG ((LM_ERROR, "Corba Exception: %s\n", ex._info ().c_str ()));
       return 1;
@@ -118,7 +118,7 @@ OrbRunThread (void *arg)
     {
       Orb->run ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_DEBUG ((LM_ERROR,
                   "In OrbRunThread: Corba Exception: %s\n",
@@ -144,7 +144,7 @@ TestThread (void *arg)
             ACE_DEBUG ((LM_INFO, "(%t) collocated call returned\n"));
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_DEBUG ((LM_ERROR,
                   "In TestThread: Corba Exception: %s\n",

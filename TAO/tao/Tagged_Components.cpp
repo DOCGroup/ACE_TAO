@@ -86,7 +86,7 @@ TAO_Tagged_Components::set_component_i (IOP::ComponentId tag,
 }
 
 void
-TAO_Tagged_Components::set_component (IOP::TaggedComponent const& component)
+TAO_Tagged_Components::set_component (IOP::TaggedComponent const & component)
 {
   if (this->known_tag (component.tag))
     {
@@ -122,10 +122,9 @@ TAO_Tagged_Components::set_component (IOP::TaggedComponent& component)
 }
 
 void
-TAO_Tagged_Components::set_known_component_i (
-    IOP::TaggedComponent const& component)
+TAO_Tagged_Components::set_known_component_i (IOP::TaggedComponent const & component)
 {
-  TAO_InputCDR cdr (reinterpret_cast<char const*> (
+  TAO_InputCDR cdr (reinterpret_cast<char const *> (
                       component.component_data.get_buffer ()),
                     component.component_data.length ());
 
@@ -166,7 +165,7 @@ TAO_Tagged_Components::set_known_component_i (
 }
 
 void
-TAO_Tagged_Components::set_component_i (IOP::TaggedComponent const& component)
+TAO_Tagged_Components::set_component_i (IOP::TaggedComponent const & component)
 {
   // @@ TODO Some components can show up multiple times, others
   //    can't find out and take appropriate action.
@@ -215,7 +214,7 @@ TAO_Tagged_Components::add_component_i (IOP::TaggedComponent& component)
 }
 
 void
-TAO_Tagged_Components::add_component_i (IOP::TaggedComponent const& component)
+TAO_Tagged_Components::add_component_i (IOP::TaggedComponent const & component)
 {
   // @@ TODO Some components can show up multiple times, others
   //    can't find out and take appropriate action.

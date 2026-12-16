@@ -556,8 +556,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   ACE_TCHAR buf1[30];
   ACE_TCHAR buf2[30];
-  ACE_OS::strcpy(buf1, ACE_TEXT (" -f hi honey -g \"I\'m home\""));
-  ACE_OS::strcpy(buf2, ACE_TEXT ("\"token 1\"\'token 2\'\"token 3\" "));
+  ACE_OS::strcpy (buf1, ACE_TEXT (" -f hi honey -g \"I\'m home\""));
+  ACE_OS::strcpy (buf2, ACE_TEXT ("\"token 1\"\'token 2\'\"token 3\" "));
 
   if (run_tokenizer)
     {

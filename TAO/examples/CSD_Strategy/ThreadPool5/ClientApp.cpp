@@ -168,7 +168,7 @@ ClientApp::run (int argc, ACE_TCHAR* argv[])
 }
 
 int
-ClientApp::parse_args(int argc, ACE_TCHAR* argv[])
+ClientApp::parse_args (int argc, ACE_TCHAR *argv[])
 {
   this->exe_name_ = argv[0];
 
@@ -181,7 +181,7 @@ ClientApp::parse_args(int argc, ACE_TCHAR* argv[])
       switch (c)
       {
         case 'i':
-          this->ior_ = get_opts.opt_arg();
+          this->ior_ = get_opts.opt_arg ();
           break;
 
         case '?':

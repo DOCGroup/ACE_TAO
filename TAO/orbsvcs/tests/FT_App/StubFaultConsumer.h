@@ -45,7 +45,7 @@ public:
   /**
    * Return a string to identify this object for logging/console message purposes.
    */
-  char const * identity () const;
+  char const *identity () const;
 
   /**
    * idle time activity.
@@ -63,15 +63,12 @@ public:
 
 public:
     ////////////////
-    // CORBA methods
-    void push_structured_event(
-      CosNotification::StructuredEvent const &notification) override;
+  // CORBA methods
+  void push_structured_event (CosNotification::StructuredEvent const &notification) override;
 
-   void offer_change (
-        CosNotification::EventTypeSeq const & added,
-        CosNotification::EventTypeSeq const & removed) override;
+  void offer_change (CosNotification::EventTypeSeq const &added, CosNotification::EventTypeSeq const &removed) override;
 
-   void disconnect_structured_push_consumer() override;
+  void disconnect_structured_push_consumer () override;
 
   /// @name Disabled operations
   /// @{

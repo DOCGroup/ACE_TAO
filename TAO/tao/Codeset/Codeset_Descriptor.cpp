@@ -35,13 +35,13 @@ TAO_Codeset_Descriptor::ncs (ACE_TCHAR const *name)
 {
   ACE_CDR::ULong n = 0;
   if (ACE_Codeset_Registry::locale_to_registry
-      (ACE_TEXT_ALWAYS_CHAR(name), n) == 0)
+      (ACE_TEXT_ALWAYS_CHAR (name), n) == 0)
     {
       char **endPtr = nullptr;
       n = static_cast<ACE_CDR::ULong> (
             ACE_OS::strtoul(ACE_TEXT_ALWAYS_CHAR(name), endPtr, 0));
     }
-  this->ncs(n);
+  this->ncs (n);
 }
 
 void
@@ -49,7 +49,7 @@ TAO_Codeset_Descriptor::ncs (ACE_CDR::ULong n)
 {
   this->ncs_ = n;
   // Validate the CodesetId
-  this->max_bytes_ = ACE_Codeset_Registry::get_max_bytes(n);
+  this->max_bytes_ = ACE_Codeset_Registry::get_max_bytes (n);
   if (this->max_bytes_ == 0)
     {
       if (TAO_debug_level > 0)

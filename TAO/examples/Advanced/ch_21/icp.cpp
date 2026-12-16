@@ -60,12 +60,12 @@ static StateMap dstate;         // Map of known devices
 
 extern "C"
 int
-ICP_online(unsigned long id)
+ICP_online (unsigned long id)
 {
     // Look for id in state map.
-    StateMap::iterator pos = dstate.find(id);
-    if (pos != dstate.end())
-        return -1;                          // Already exists
+    StateMap::iterator pos = dstate.find (id);
+    if (pos != dstate.end ())
+        return -1;                      // Already exists
 
     // Fill in state.
     DeviceState ds;
@@ -86,13 +86,13 @@ ICP_online(unsigned long id)
 
 extern "C"
 int
-ICP_offline(unsigned long id)
+ICP_offline (unsigned long id)
 {
     // Look for id in state map
-    StateMap::iterator pos = dstate.find(id);
-    if (pos == dstate.end())
-        return -1;                              // No such device
-    dstate.erase(id);
+    StateMap::iterator pos = dstate.find (id);
+    if (pos == dstate.end ())
+        return -1;                      // No such device
+    dstate.erase (id);
     return 0;
 }
 
@@ -110,7 +110,7 @@ ICP_offline(unsigned long id)
 
 static
 long
-vary_temp(long temp)
+vary_temp (long temp)
 {
     long r = ACE_OS::rand() % 50;
     long delta;
@@ -204,16 +204,12 @@ actual_temp(const StateMap::iterator & pos)
 
 extern "C"
 int
-ICP_get(
-    unsigned long   id,
-    char const *    attr,
-    void *          value,
-    size_t          len)
+ICP_get (unsigned long   id, char const *attr, void *          value, size_t len)
 {
     // Look for id in state map
     StateMap::iterator pos = dstate.find(id);
-    if (pos == dstate.end())
-        return -1;                              // No such device
+    if (pos == dstate.end ())
+        return -1;                      // No such device
 
     // Depending on the attribute, return the
     // corresponding piece of state.
@@ -223,17 +219,17 @@ ICP_get(
       ACE_OS::strncpy(static_cast<char *> (value), pos->second.location.c_str(), len);
     } else if (std::strcmp(attr, "nominal_temp") == 0) {
         if (pos->second.type != thermostat)
-            return -1;                      // Must be thermostat
+            return -1;                  // Must be thermostat
         ACE_OS::memcpy(
             value, &pos->second.nominal_temp,
             (std::min)(len, sizeof(pos->second.nominal_temp))
         );
-    } else if (std::strcmp(attr, "temperature") == 0) {
+    } else if (std::strcmp (attr, "temperature") == 0) {
         long temp = actual_temp(pos);
         ACE_OS::memcpy(value, &temp, (std::min) (len, sizeof(temp)));
-    } else if (std::strcmp(attr, "MIN_TEMP") == 0) {
+    } else if (std::strcmp (attr, "MIN_TEMP") == 0) {
         ACE_OS::memcpy(value, &MIN_TEMP, (std::min) (len, sizeof(MIN_TEMP)));
-    } else if (std::strcmp(attr, "MAX_TEMP") == 0) {
+    } else if (std::strcmp (attr, "MAX_TEMP") == 0) {
         ACE_OS::memcpy(value, &MAX_TEMP, (std::min) (len, sizeof(MAX_TEMP)));
     } else {
         return -1;                          // No such attribute
@@ -252,21 +248,21 @@ ICP_get(
 
 extern "C"
 int
-ICP_set(unsigned long id, char const * attr, void const * value)
+ICP_set (unsigned long id, char const *attr, void const *value)
 {
     // Look for id in state map
-    StateMap::iterator pos = dstate.find(id);
-    if (pos == dstate.end())
-        return -1;                          // No such device
+    StateMap::iterator pos = dstate.find (id);
+    if (pos == dstate.end ())
+        return -1;                      // No such device
 
     // Change either location or nominal temp, depending on attr.
-    if (std::strcmp(attr, "location") == 0) {
+    if (std::strcmp (attr, "location") == 0) {
         pos->second.location.assign(
             static_cast<char const *> (value), MAXSTR - 1
         );
-    } else if (std::strcmp(attr, "nominal_temp") == 0) {
+    } else if (std::strcmp (attr, "nominal_temp") == 0) {
         if (pos->second.type != thermostat)
-            return -1;                      // Must be thermostat
+            return -1;                  // Must be thermostat
         short temp;
         ACE_OS::memcpy(&temp, value, sizeof(temp));
         if (temp < MIN_TEMP || temp > MAX_TEMP)
@@ -293,10 +289,10 @@ private:
 // Read device state from a file and initialize the dstate map.
 
 ICP_Persist::
-ICP_Persist(char const * file) : m_filename(file)
+ICP_Persist (char const *file) : m_filename (file)
 {
     // Open input file, creating it if necessary.
-    std::ifstream db(m_filename.c_str(), std::ios::in|std::ios::out);//, 0666);
+    std::ifstream db (m_filename.c_str (), std::ios::in|std::ios::out);//, 0666);
     if (!db) {
         std::cerr << "Error opening " << m_filename << std::endl;
         ACE_OS::exit(1);
@@ -314,8 +310,8 @@ ICP_Persist(char const * file) : m_filename(file)
         ds.model = dtype == thermometer
                     ? "Sens-A-Temp" : "Select-A-Temp";
         char loc[MAXSTR];
-        db.get(loc[0]);                 // Skip newline
-        db.getline(loc, sizeof(loc));   // Read location
+        db.get (loc[0]);                 // Skip newline
+        db.getline (loc, sizeof (loc));   // Read location
         ds.location = loc;
         if (ds.type == thermostat)
             db >> ds.nominal_temp;      // Read temperature
@@ -335,7 +331,7 @@ ICP_Persist::
 ~ICP_Persist()
 {
     // Open input file, truncating it.
-    std::ofstream db(m_filename.c_str());
+    std::ofstream db (m_filename.c_str ());
     if (!db) {
         std::cerr << "Error opening " << m_filename << std::endl;
         ACE_OS::exit(1);
@@ -363,12 +359,5 @@ ICP_Persist::
 }
 
 // Instantiate a single global instance of the class.
-static ICP_Persist mydb("/tmp/CCS_DB");
-
-
-
-
-
-
-
+static ICP_Persist mydb ("/tmp/CCS_DB");
 

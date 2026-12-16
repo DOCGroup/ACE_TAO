@@ -18,8 +18,7 @@ void Simple_i::registerCallee (Callee_ptr value)
   m_orb->orb_core ()->reactor ()->schedule_timer (this, nullptr, ACE_Time_Value (5));
 }
 
-int Simple_i::handle_timeout (ACE_Time_Value const &,
-                              void const *)
+int Simple_i::handle_timeout (ACE_Time_Value const &, void const *)
 {
   ACE_DEBUG ((LM_DEBUG, "timer expired\n"));
   m_callee->callback ("got timeout");

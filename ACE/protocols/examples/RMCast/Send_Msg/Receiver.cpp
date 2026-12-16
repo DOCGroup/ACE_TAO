@@ -64,10 +64,10 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       ssize_t s = socket.size ();
 
       if (first)
-      {
-        start_time = ACE_OS::gettimeofday ();
-        first = false;
-      }
+        {
+          start_time = ACE_OS::gettimeofday ();
+          first = false;
+        }
 
       if (s == -1 && errno == ENOENT)
       {
@@ -76,8 +76,8 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
           // Receive it.
         socket.recv (&msg, sizeof (msg));
 
-        continue;
-      }
+          continue;
+        }
 
       if (s != static_cast<ssize_t> (sizeof (msg)))
       {
@@ -94,9 +94,9 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       }
 
       if (received[msg.sn] == 1)
-      {
-        duplicate[msg.sn] = 1;
-      }
+        {
+          duplicate[msg.sn] = 1;
+        }
       else
       {
         received[msg.sn] = 1;

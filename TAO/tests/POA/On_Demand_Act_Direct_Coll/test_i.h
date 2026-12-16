@@ -18,8 +18,7 @@ public:
   void method () override;
 
   /// A twoway operation.
-  char *
-  get_string () override;
+  char *get_string () override;
 
 protected:
   /// Our ORB.

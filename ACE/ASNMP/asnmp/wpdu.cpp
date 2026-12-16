@@ -109,7 +109,7 @@ wpdu::wpdu(Pdu const& pdu, UdpTarget const& target):
    valid_flag_ = SNMP_CLASS_SUCCESS;
 }
 
-int wpdu::set_trap_info(snmp_pdu *raw_pdu, Pdu const& pdu) const
+int wpdu::set_trap_info (snmp_pdu *raw_pdu, Pdu const &pdu) const
 {
   Oid enterprise;
   Oid trapid; // validate caller has set this correctly
@@ -173,7 +173,7 @@ int wpdu::set_trap_info(snmp_pdu *raw_pdu, Pdu const& pdu) const
   // HDN - set agent addr using the local hostname if possible
   char localHostName[MAXHOSTNAMELEN];
   Snmp::get_host_name(localHostName, MAXHOSTNAMELEN);
-  if (std::strlen(localHostName) > 0) {
+  if (std::strlen (localHostName) > 0) {
     GenAddress addr(localHostName);
     OctetStr octet;
     addr.to_octet(octet);
@@ -207,12 +207,12 @@ wpdu::wpdu(): valid_flag_(0), comm_len(MAX_COMM_STR_LEN)
    version_ = version1;         // TODO: figure where this should come from
 }
 
-int wpdu::valid() const
+int wpdu::valid () const
 {
   return (valid_flag_ == SNMP_CLASS_SUCCESS);
 }
 
-int wpdu::load_vbs(snmp_pdu *raw_pdu, Pdu const& pdu)
+int wpdu::load_vbs (snmp_pdu *raw_pdu, Pdu const &pdu)
 {
   int status = 0;
 
@@ -245,7 +245,7 @@ int wpdu::load_vbs(snmp_pdu *raw_pdu, Pdu const& pdu)
 
 // supports overlapped copies
 // static
-void wpdu::copy_iovec(iovec& dest, iovec const& src)
+void wpdu::copy_iovec (iovec &dest, iovec const &src)
 {
   if (std::addressof (dest) == std::addressof (src))
     return;
@@ -254,7 +254,7 @@ void wpdu::copy_iovec(iovec& dest, iovec const& src)
    dest.iov_len = src.iov_len;
 }
 
-int wpdu::convert_vb_to_smival( Vb &tempvb, SmiVALUE *smival )
+int wpdu::convert_vb_to_smival (Vb &tempvb, SmiVALUE *smival)
 {
   smival->syntax = tempvb.get_syntax();
 
@@ -339,7 +339,7 @@ int wpdu::convert_vb_to_smival( Vb &tempvb, SmiVALUE *smival )
 }
 
 // free a SMI value
-void wpdu::free_smival_descriptor( SmiVALUE *smival )
+void wpdu::free_smival_descriptor (SmiVALUE *smival)
 {
   switch ( smival->syntax ) {
   case sNMP_SYNTAX_OCTETS:
@@ -362,13 +362,13 @@ wpdu::~wpdu()
   delete [] (char*) iovec_.iov_base;
 }
 
-iovec const& wpdu::get_buffer() const
+iovec const &wpdu::get_buffer () const
 {
   return iovec_;
 }
 
 // return a pdu from a buffer
-int wpdu::get_pdu(Pdu& pdu, snmp_version& version)
+int wpdu::get_pdu (Pdu &pdu, snmp_version &version)
 {
   if (iovec_.iov_len == 0)
     return -1; // NO DATA
@@ -401,7 +401,7 @@ int wpdu::get_pdu(Pdu& pdu, snmp_version& version)
   return 0;
 }
 
-int wpdu::restore_vbs(Pdu& pdu, snmp_pdu const *raw_pdu) const
+int wpdu::restore_vbs (Pdu &pdu, snmp_pdu const *raw_pdu) const
 {
    Vb tempvb;
    Oid tempoid;
@@ -514,7 +514,7 @@ int wpdu::restore_vbs(Pdu& pdu, snmp_pdu const *raw_pdu) const
   return 0;
 }
 
-unsigned char const *wpdu::get_community() const
+unsigned char const *wpdu::get_community () const
 {
   return community_name;
 }
