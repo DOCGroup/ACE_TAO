@@ -192,7 +192,10 @@ int ACE_TMAIN (int, ACE_TCHAR **)
 
   ACE_DEBUG ((LM_DEBUG, "after create_dispatcher\n" ));
 
-  ACE_ASSERT (disp.get () != nullptr);
+  if (!disp)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot create the MIF dispatcher\n")), 1);
+    }
 
   mif_scheduler_traits::QoSDescriptor_t const qos1 {1};
   mif_scheduler_traits::QoSDescriptor_t const qos2 {2};

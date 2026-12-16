@@ -17,7 +17,13 @@ DSRT_Direct_Dispatcher_Impl (ACE_Sched_Params::Policy sched_policy,
    sched_queue_modified_ (false),
    sched_queue_modified_cond_ (sched_queue_modified_cond_lock_)
 {
-  //Run scheduler thread at highest priority
+}
+
+template <class DSRT_Scheduler_Traits> int
+DSRT_Direct_Dispatcher_Impl<DSRT_Scheduler_Traits>::
+init_i (DSRT_ConfigInfo const &)
+{
+  // Try the highest real-time priority before falling back to normal scheduling.
   if (this->activate (this->rt_thr_flags_, 1, 0, this->executive_prio_) == -1)
     {
       ACE_ERROR ((LM_ERROR,
@@ -25,16 +31,10 @@ DSRT_Direct_Dispatcher_Impl (ACE_Sched_Params::Policy sched_policy,
                   "Trying in non RT mode\n"));
       if (this->activate (this->non_rt_thr_flags_) == -1)
         {
-          ACE_ERROR ((LM_ERROR,
-                      "(%t|%T) cannot activate scheduler thread\n"));
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%t|%T) cannot activate scheduler thread\n"), -1);
         }
     }
-}
-
-template <class DSRT_Scheduler_Traits> int
-DSRT_Direct_Dispatcher_Impl<DSRT_Scheduler_Traits>::
-init_i (DSRT_ConfigInfo const &)
-{
   return 0;
 }
 

@@ -59,7 +59,6 @@ DSRT_Dispatcher_Factory<DSRT_Scheduler_Traits>::
 create_DSRT_dispatcher (DSRT_ConfigInfo const &config_info)
 {
   DSRT_Dispatcher_Impl<DSRT_Scheduler_Traits> *raw_impl {};
-  std::unique_ptr<DSRT_Dispatcher_Impl<DSRT_Scheduler_Traits>> impl;
 
   switch (config_info.impl_type_)
     {
@@ -69,7 +68,6 @@ create_DSRT_dispatcher (DSRT_ConfigInfo const &config_info)
                       config_info.sched_policy_,
                       config_info.sched_scope_),
                       nullptr);
-      impl.reset (raw_impl);
       break;
 
     case DSRT_CV_BASED:
@@ -79,18 +77,20 @@ create_DSRT_dispatcher (DSRT_ConfigInfo const &config_info)
                       config_info.sched_policy_,
                       config_info.sched_scope_),
                       nullptr);
-      impl.reset (raw_impl);
       break;
     }
 
+  std::unique_ptr<DSRT_Dispatcher_Impl<DSRT_Scheduler_Traits>> impl (raw_impl);
   DSRT_Dispatcher<DSRT_Scheduler_Traits> *raw_dispatcher {};
   ACE_NEW_RETURN (raw_dispatcher,
                   DSRT_Dispatcher<DSRT_Scheduler_Traits>,
                   nullptr);
   std::unique_ptr<DSRT_Dispatcher<DSRT_Scheduler_Traits>> dispatcher (raw_dispatcher);
-  DSRT_Dispatcher_Impl<DSRT_Scheduler_Traits> * const impl_ptr = impl.get ();
+  if (impl->init (config_info) == -1)
+    {
+      return nullptr;
+    }
   dispatcher->implementation (impl.release ());
-  impl_ptr->init (config_info);
   return dispatcher.release ();
 }
 
