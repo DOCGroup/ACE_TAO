@@ -96,6 +96,20 @@ static int run_tests (std::array<ACEXML_String, NUM_TEST_STRS> const& test_strin
 
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
+  ACEXML_String const input (ACE_TEXT ("begin<&>middle'\"end"));
+  ACEXML_String const expected (ACE_TEXT ("begin&lt;&amp;&gt;middle&apos;&quot;end"));
+  ACEXML_String in_place (input);
+  ACEXML_escape_string (in_place, in_place);
+  if (in_place != expected || ACEXML_escape_string (input) != expected)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Incorrect XML escape sequence\n")), 1);
+    }
+  ACEXML_escape_string (ACEXML_String (), in_place);
+  if (in_place.length () != 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Empty input should clear the output\n")), 1);
+    }
+
   std::array<ACEXML_String, NUM_TEST_STRS> test_strings {
     ACE_TEXT("\"xxxxx\"xxxxxxxx xx\"xxxxxx xxxxxx\"xxxxxxxxxx xxxxxxxx\"xxxxxx\""),
     ACE_TEXT("'xxxxx\'xxxxxxxx' xxxxxxxx xx'xxxxxxxx'xxxxxx xxxxxxx'xxxxxxx'"),

@@ -1,44 +1,59 @@
 #include "ACEXML/common/XML_Util.h"
 
-constexpr ACEXML_Char ESCAPED_AMP[] = ACE_TEXT("&amp;");
-constexpr ACEXML_Char ESCAPED_LESS[] = ACE_TEXT("&lt;");
-constexpr ACEXML_Char ESCAPED_GREATER[] = ACE_TEXT("&gt;");
-constexpr ACEXML_Char ESCAPED_APOS[] = ACE_TEXT("&apos;");
-constexpr ACEXML_Char ESCAPED_QUOTE[] = ACE_TEXT("&quot;");
+#include <memory>
+#include <string_view>
 
-#define CSTRLEN(x) ((sizeof(x) / sizeof(ACEXML_Char)) - 1)
-
-ACEXML_String ACEXML_escape_string(ACEXML_String const& str)
+namespace
 {
-  ACEXML_String ret(str.length ());
-  ACEXML_escape_string(str, ret);
-  return ret;
+  using XML_String_View = std::basic_string_view<ACEXML_Char>;
+
+  constexpr XML_String_View escaped_entity (ACEXML_Char ch)
+  {
+    switch (ch)
+      {
+      case '&':
+        return ACE_TEXT ("&amp;");
+      case '<':
+        return ACE_TEXT ("&lt;");
+      case '>':
+        return ACE_TEXT ("&gt;");
+      case '\'':
+        return ACE_TEXT ("&apos;");
+      case '"':
+        return ACE_TEXT ("&quot;");
+      default:
+        return {};
+      }
+  }
 }
 
-void ACEXML_escape_string(ACEXML_String const& in, ACEXML_String& out)
+ACEXML_String ACEXML_escape_string (ACEXML_String const &str)
 {
-  size_t const len = in.length ();
-  out.clear();
-  for (size_t stridx = 0; stridx < len; ++stridx)
-  {
-    switch (in[stridx]) {
-    case '&':
-      out.append(ESCAPED_AMP, CSTRLEN(ESCAPED_AMP));
-      break;
-    case '<':
-      out.append(ESCAPED_LESS, CSTRLEN(ESCAPED_LESS));
-      break;
-    case '>':
-      out.append(ESCAPED_GREATER, CSTRLEN(ESCAPED_GREATER));
-      break;
-    case '\'':
-      out.append(ESCAPED_APOS, CSTRLEN(ESCAPED_APOS));
-      break;
-    case '\"':
-      out.append(ESCAPED_QUOTE, CSTRLEN(ESCAPED_QUOTE));
-      break;
-    default:
-      out += in[stridx];
+  ACEXML_String result (str.length ());
+  ACEXML_escape_string (str, result);
+  return result;
+}
+
+void ACEXML_escape_string (ACEXML_String const &in, ACEXML_String &out)
+{
+  if (std::addressof (in) == std::addressof (out))
+    {
+      ACEXML_String const copy (in);
+      ACEXML_escape_string (copy, out);
+      return;
     }
-  }
+
+  out.clear ();
+  size_t start {};
+  for (size_t i {}; i < in.length (); ++i)
+    {
+      XML_String_View const entity = escaped_entity (in[i]);
+      if (!entity.empty ())
+        {
+          out.append (in.c_str () + start, i - start);
+          out.append (entity.data (), entity.size ());
+          start = i + 1;
+        }
+    }
+  out.append (in.c_str () + start, in.length () - start);
 }
