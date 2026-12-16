@@ -36,12 +36,12 @@ Thread_Task::activate_task (int thr_count)
                       "Making an end_scheduling_segment call without first calling begin_scheduling_segment\n"));
           this->current_->end_scheduling_segment (name);
         }
-      catch (CORBA::BAD_INV_ORDER const& )
+      catch (CORBA::BAD_INV_ORDER const &)
         {
           ACE_DEBUG ((LM_DEBUG,
             "End Scheduling Segment is out of context - Expected Exception\n"));
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const & ex)
         {
           ex._tao_print_exception ("\n");
         }
@@ -55,18 +55,18 @@ Thread_Task::activate_task (int thr_count)
                                                      sched_param,
                                                      implicit_sched_param);
         }
-      catch (CORBA::BAD_INV_ORDER const& )
+      catch (CORBA::BAD_INV_ORDER const &)
         {
         ACE_DEBUG ((LM_DEBUG,
               "Update Scheduling Segment is out of context - Expected Exception\n"));
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const & ex)
         {
           ex._tao_print_exception (
             "Update Scheduling Segment is out of context:");
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Exception:");
     }
@@ -158,7 +158,7 @@ Thread_Task::svc ()
           }
       }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return -1;

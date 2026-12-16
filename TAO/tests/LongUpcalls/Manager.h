@@ -5,7 +5,7 @@
 #include "ace/Task.h"
 
 class Manager
-  :  public virtual POA_Test::Manager
+  : public virtual POA_Test::Manager
 {
 public:
   Manager (CORBA::ORB_ptr orb);

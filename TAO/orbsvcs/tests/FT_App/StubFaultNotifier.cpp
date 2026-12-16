@@ -183,7 +183,7 @@ int StubFaultNotifier::init (CORBA::ORB_ptr orb)
     size_t replicaCount = this->iorReplicaFiles_.size();
     for(size_t nRep = 0; result == 0 && nRep < replicaCount; ++nRep)
     {
-      char const * iorName = this->iorReplicaFiles_[nRep];
+      char const *iorName = this->iorReplicaFiles_[nRep];
       CORBA::Object_var obj = this->orb_->string_to_object(iorName);
       FT::PullMonitorable_var replica = FT::PullMonitorable::_narrow(obj.in ());
       if (CORBA::is_nil(replica.in ()))
@@ -308,7 +308,7 @@ int StubFaultNotifier::write_ior_file()
 /**
  * Return a string to identify this object for logging/console message purposes.
  */
-ACE_TCHAR const * StubFaultNotifier::identity () const
+ACE_TCHAR const *StubFaultNotifier::identity () const
 {
   return this->identity_.c_str();
 }
@@ -321,9 +321,7 @@ void StubFaultNotifier::shutdown_i ()
   this->orb_->shutdown (false);
 }
 
-void StubFaultNotifier::push_structured_fault (
-    CosNotification::StructuredEvent const & event
-  )
+void StubFaultNotifier::push_structured_fault (CosNotification::StructuredEvent const & event)
 {
   ACE_ERROR ((LM_ERROR,
     "FaultNotifier: Received Fault notification:\n"
@@ -348,17 +346,13 @@ void StubFaultNotifier::push_structured_fault (
   }
 }
 
-void StubFaultNotifier::push_sequence_fault (
-    CosNotification::EventBatch const & events
-  )
+void StubFaultNotifier::push_sequence_fault (CosNotification::EventBatch const & events)
 {
   ACE_UNUSED_ARG (events);
   throw CORBA::NO_IMPLEMENT();
 }
 
-::CosNotifyFilter::Filter_ptr StubFaultNotifier::create_subscription_filter (
-    char const * constraint_grammar
-  )
+::CosNotifyFilter::Filter_ptr StubFaultNotifier::create_subscription_filter (char const *constraint_grammar)
 {
   ACE_UNUSED_ARG (constraint_grammar);
   throw CORBA::NO_IMPLEMENT();
@@ -367,8 +361,7 @@ void StubFaultNotifier::push_sequence_fault (
 
 FT::FaultNotifier::ConsumerId StubFaultNotifier::connect_structured_fault_consumer (
     CosNotifyComm::StructuredPushConsumer_ptr push_consumer,
-    CosNotifyFilter::Filter_ptr filter
-  )
+    CosNotifyFilter::Filter_ptr filter)
 {
   ACE_UNUSED_ARG(push_consumer);
   ACE_UNUSED_ARG(filter);
@@ -379,8 +372,7 @@ FT::FaultNotifier::ConsumerId StubFaultNotifier::connect_structured_fault_consum
 
 FT::FaultNotifier::ConsumerId StubFaultNotifier::connect_sequence_fault_consumer (
     CosNotifyComm::SequencePushConsumer_ptr push_consumer,
-    CosNotifyFilter::Filter_ptr filter
-  )
+    CosNotifyFilter::Filter_ptr filter)
 {
   ACE_UNUSED_ARG(push_consumer);
   ACE_UNUSED_ARG(filter);
@@ -389,9 +381,7 @@ FT::FaultNotifier::ConsumerId StubFaultNotifier::connect_sequence_fault_consumer
   return 0;
 }
 
-void StubFaultNotifier::disconnect_consumer (
-    FT::FaultNotifier::ConsumerId connection
-  )
+void StubFaultNotifier::disconnect_consumer (FT::FaultNotifier::ConsumerId connection)
 {
   ACE_UNUSED_ARG(connection);
 
@@ -418,7 +408,7 @@ int StubFaultNotifier::idle(int & result)
       }
     }
   }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
   {
     quit = 1;
   }

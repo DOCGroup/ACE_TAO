@@ -42,9 +42,9 @@ ServantActivator::incarnate (PortableServer::ObjectId const &oid,
 
 void
 ServantActivator::etherealize (PortableServer::ObjectId const &,
-                               PortableServer::POA_ptr ,
+                               PortableServer::POA_ptr,
                                PortableServer::Servant servant,
-                               CORBA::Boolean ,
+                               CORBA::Boolean,
                                CORBA::Boolean remaining_activations)
 {
   ACE_DEBUG ((LM_DEBUG,

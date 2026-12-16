@@ -146,7 +146,7 @@ public:
    * TAO_Property_Evaluator, exception property_type first discovers
    * the index through a string matching lookup.
    */
-  CORBA::TypeCode_ptr property_type(char const* property_name);
+  CORBA::TypeCode_ptr property_type(char const *property_name);
 
   CosTrading::Property const* get_property (char const* property_name);
 
@@ -183,9 +183,7 @@ public:
   /// Method to construct a dynamic property structure suitable for
   /// exporting in a CosTrading::PropertyStruct to the Trading Service.
   CosTradingDynamic::DynamicProp*
-  construct_dynamic_prop (char const* name,
-                          CORBA::TypeCode_ptr returned_type,
-                          CORBA::Any const& extra_info);
+  construct_dynamic_prop (char const *name, CORBA::TypeCode_ptr returned_type, CORBA::Any const& extra_info);
 
 private:
   CosTradingDynamic::DynamicPropEval_var prop_;
@@ -230,7 +228,7 @@ public:
     REQUEST_ID
   };
 
-  static char const * POLICY_NAMES[];
+  static char const *POLICY_NAMES[];
 
   TAO_Policies (TAO_Trader_Base& trader,
                 CosTrading::PolicySeq const& policies);
@@ -523,7 +521,7 @@ class TAO_Offer_Modifier
 public:
   /// Modify an @a offer of type @a type, whose properties are described
   /// by @a type_struct
-  TAO_Offer_Modifier (char const* type,
+  TAO_Offer_Modifier (char const *type,
                       CosTradingRepos::ServiceTypeRepository::TypeStruct const& type_struct,
                       CosTrading::Offer* offer);
 

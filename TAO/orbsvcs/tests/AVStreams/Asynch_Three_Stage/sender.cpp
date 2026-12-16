@@ -58,7 +58,7 @@ Sender::parse_args (int argc, ACE_TCHAR *argv[])
   ACE_Get_Opt opts (argc, argv, ACE_TEXT("s:f:r:da:"));
 
   int c;
-  while ((c= opts ()) != -1)
+  while ((c = opts ()) != -1)
     {
       switch (c)
         {
@@ -259,7 +259,7 @@ Sender::pace_data ()
           this->mb_.reset ();
         } // end while
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Sender::pace_data Failed\n");
       return -1;
@@ -306,7 +306,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       SENDER::instance ()->pace_data ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Sender Failed\n");
       return -1;

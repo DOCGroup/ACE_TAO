@@ -67,8 +67,7 @@ TAO_CORBALOC_Parser::make_stub_from_mprofile (CORBA::ORB_ptr orb,
 }
 
 CORBA::Object_ptr
-TAO_CORBALOC_Parser::parse_string_rir_helper (char const * ior,
-                                              CORBA::ORB_ptr orb)
+TAO_CORBALOC_Parser::parse_string_rir_helper (char const *ior, CORBA::ORB_ptr orb)
 {
   // Pass the key string as an argument to resolve_initial_references.
   // NameService is the default if an empty key string is supplied.
@@ -84,7 +83,7 @@ TAO_CORBALOC_Parser::parse_string_rir_helper (char const * ior,
 }
 
 CORBA::Object_ptr
-TAO_CORBALOC_Parser::parse_string (char const * ior, CORBA::ORB_ptr orb)
+TAO_CORBALOC_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
 {
   // The decomposition of a corbaloc string is in Section 13.6.10.
   //
@@ -205,7 +204,7 @@ TAO_CORBALOC_Parser::parse_string (char const * ior, CORBA::ORB_ptr orb)
       ACE_CString full_ep = endpoints[i].prot_addr_ +
         endpoints[i].obj_key_sep_ +
         obj_key;
-      char const * str = full_ep.c_str();
+      char const *str = full_ep.c_str();
       endpoints[i].profile_->parse_string (str);
       int const share = orb->orb_core()->orb_params()->shared_profile();
       if (mprofile.give_profile(endpoints[i].profile_, share) != -1)

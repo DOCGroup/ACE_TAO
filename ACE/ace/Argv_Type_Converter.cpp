@@ -152,7 +152,7 @@ ACE_Argv_Type_Converter::align_wchar_with_char ()
         }
     }
 
-  this->cleanup();
+  this->cleanup ();
 }
 
 void

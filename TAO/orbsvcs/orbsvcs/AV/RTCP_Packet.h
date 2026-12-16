@@ -299,10 +299,7 @@ public:
   /// When the first item for a ssrc is added, a chunk is created.  Subsequent
   /// items for that ssrc are added to the same chunk.  New chunks are created
   /// for each unique ssrc.
-  void add_item(ACE_UINT32 ssrc,
-                unsigned char type,
-                unsigned char length,
-                char const* data);
+  void add_item(ACE_UINT32 ssrc, unsigned char type, unsigned char length, char const *data);
 
   /// This will add a private item using the name and data for the ssrc specified.
   /// When the first item for a ssrc is added, a chunk is created.  Subsequent

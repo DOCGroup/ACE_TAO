@@ -18,7 +18,7 @@ TAO_UIPMC_Endpoint::port (CORBA::UShort p)
   return this->port_ = p;
 }
 
-ACE_INLINE char const*
+ACE_INLINE char const *
 TAO_UIPMC_Endpoint::preferred_if () const
 {
   return this->preferred_if_.in();

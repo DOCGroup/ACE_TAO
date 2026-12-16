@@ -14,9 +14,9 @@
 Client_Task::Client_Task (ACE_TCHAR const *input,
                           CORBA::ORB_ptr corb,
                           ACE_Thread_Manager *thr_mgr)
-  : ACE_Task_Base (thr_mgr),
-    input_ (input),
-    corb_ (CORBA::ORB::_duplicate (corb))
+  : ACE_Task_Base (thr_mgr)
+  , input_ (input)
+  , corb_ (CORBA::ORB::_duplicate (corb))
 {}
 
 int
@@ -100,7 +100,7 @@ Client_Task::svc ()
             }
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception in client task:");
       return 1;

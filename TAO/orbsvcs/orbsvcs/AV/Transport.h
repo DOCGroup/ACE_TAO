@@ -270,7 +270,7 @@ protected:
   ACE_CString flowname_;
 };
 
-using TAO_AV_ConnectorSet = ACE_Unbounded_Set<TAO_AV_Connector*>;
+using TAO_AV_ConnectorSet = ACE_Unbounded_Set<TAO_AV_Connector *>;
 using TAO_AV_ConnectorSetItor = ACE_Unbounded_Set_Iterator<TAO_AV_Connector*>;
 
 /**
@@ -303,7 +303,7 @@ protected:
   TAO_AV_ConnectorSet connectors_;
 };
 
-using TAO_AV_AcceptorSet = ACE_Unbounded_Set<TAO_AV_Acceptor*>;
+using TAO_AV_AcceptorSet = ACE_Unbounded_Set<TAO_AV_Acceptor *>;
 using TAO_AV_AcceptorSetItor = ACE_Unbounded_Set_Iterator<TAO_AV_Acceptor*>;
 
 /**

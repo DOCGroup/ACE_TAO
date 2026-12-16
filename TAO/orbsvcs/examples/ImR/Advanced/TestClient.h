@@ -18,10 +18,10 @@ public:
 private:
   int parseCommands (int argc, ACE_TCHAR *argv[]);
   void buildIORList();
-  void pause(int milliseconds);
-  int svc() override;
+  void pause (int milliseconds);
+  int svc () override;
 
-  CORBA::ORB_var     orb_;
+  CORBA::ORB_var orb_;
   std::vector<ACE_TString> iors_;
 
   ACE_TCHAR          pauseType_;

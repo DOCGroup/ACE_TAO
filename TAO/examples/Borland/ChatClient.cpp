@@ -30,7 +30,7 @@ WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
     {
       Application->ShowException (&exception);
     }
-  catch (CORBA::Exception const &exception)
+  catch (CORBA::Exception const& exception)
     {
       ShowMessage (String ("CORBA exception: ") + exception._rep_id ());
     }

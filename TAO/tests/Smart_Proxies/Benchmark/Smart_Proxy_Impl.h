@@ -13,7 +13,7 @@ class Smart_Test_Proxy : public virtual TAO_Test_Smart_Proxy_Base
 public:
   Smart_Test_Proxy (Test_ptr proxy);
 
-  CORBA::Short box_prices() override;
+  CORBA::Short box_prices () override;
   // "Smartify" the method call!
 
  private:

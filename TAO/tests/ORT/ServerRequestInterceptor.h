@@ -43,8 +43,7 @@ class ServerRequestInterceptor
 {
 public:
   /// Constructor.
-  ServerRequestInterceptor (char const * orb_id,
-                            PortableServer::Current_ptr poa_current);
+  ServerRequestInterceptor (char const *orb_id, PortableServer::Current_ptr poa_current);
 
   /**
    * @name Methods Required by the Server Request Interceptor
@@ -56,7 +55,7 @@ public:
    */
   /// @{
   /// Return the name of this ServerRequestinterceptor.
-  char * name () override;
+  char *name () override;
 
   void destroy () override;
 
@@ -66,11 +65,9 @@ public:
   void receive_request (
       PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-  void send_reply (
-      PortableInterceptor::ServerRequestInfo_ptr ri) override;
+  void send_reply (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-  void send_exception (
-      PortableInterceptor::ServerRequestInfo_ptr ri) override;
+  void send_exception (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
   void send_other (
       PortableInterceptor::ServerRequestInfo_ptr ri) override;

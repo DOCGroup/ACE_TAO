@@ -67,9 +67,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 CORBA::Object_ptr
-join_object_group (CORBA::ORB_ptr orb,
-                   CosLoadBalancing::LoadManager_ptr lm,
-                   PortableGroup::Location const & location)
+join_object_group (CORBA::ORB_ptr orb, CosLoadBalancing::LoadManager_ptr lm, PortableGroup::Location const &location)
 {
   CORBA::Object_var ns_object =
     orb->resolve_initial_references ("NameService");
@@ -89,7 +87,7 @@ join_object_group (CORBA::ORB_ptr orb,
     {
       group = nc->resolve (name);
     }
-  catch (CosNaming::NamingContext::NotFound const& )
+  catch (CosNaming::NamingContext::NotFound const &)
     {
       // Object group not created.  Create one.
       const char repository_id[] = "IDL:Test/Roundtrip:1.0";
@@ -180,7 +178,7 @@ join_object_group (CORBA::ORB_ptr orb,
 
           lm->set_default_properties (props);
         }
-      catch (CosNaming::NamingContext::AlreadyBound const& )
+      catch (CosNaming::NamingContext::AlreadyBound const &)
         {
           // Somebody beat us to creating the object group.  Clean up
           // the one we created.
@@ -208,7 +206,7 @@ join_object_group (CORBA::ORB_ptr orb,
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int priority =
     (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO)
@@ -298,7 +296,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->object_to_string (roundtrip.in ());
 
       // If the ior_output_file exists, output the ior to it
-      FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
+      FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
       if (output_file == nullptr)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot open output file for writing IOR: %s",
@@ -321,7 +319,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

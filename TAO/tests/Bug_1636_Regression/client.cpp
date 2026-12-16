@@ -21,7 +21,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     s_num.nature = 5;
 
     UnionIecs::S_num num1;
-    num1.num(s_num);
+    num1.num (s_num);
     CORBA::Any MyAny1;
     MyAny1 <<= num1;
 
@@ -34,10 +34,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::Any_var arg1 =
       dynany1->to_any ();
 
-    ACE_DEBUG ((LM_DEBUG, "...done\n"));
+      ACE_DEBUG ((LM_DEBUG, "...done\n"));
 
     UnionIecs::S_num num2;
-    num2._default();
+    num2._default ();
     CORBA::Any MyAny2;
     MyAny2 <<= num2;
 
@@ -49,14 +49,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     dynany2->from_any (MyAny2);
 
     CORBA::Any_var arg2 =
-      dynany2->to_any();
+      dynany2->to_any ();
 
-    ACE_DEBUG ((LM_DEBUG,"...done.\nTest passed.\n"));
+      ACE_DEBUG ((LM_DEBUG,"...done.\nTest passed.\n"));
 
       // Finally destroy the ORB
-    orb->destroy ();
-  }
-  catch (CORBA::Exception const& ex)
+      orb->destroy ();
+    }
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Exception - test failed:\n");
       return 1;

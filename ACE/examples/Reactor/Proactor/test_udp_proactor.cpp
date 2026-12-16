@@ -58,8 +58,8 @@ private:
 
   /// rd (read dgram): for reading from a UDP socket.
   ACE_Asynch_Read_Dgram rd_;
-  char const* completion_key_;
-  char const* act_;
+  char const * completion_key_;
+  char const * act_;
 };
 
 Receiver::Receiver ()
@@ -186,7 +186,7 @@ Receiver::handle_read_dgram (ACE_Asynch_Read_Dgram::Result const &result)
   if (result.success () && result.bytes_transferred () != 0)
     {
       // loop through our message block and print out the contents
-      for (ACE_Message_Block const* msg = result.message_block (); msg != nullptr; msg = msg->cont ())
+      for (ACE_Message_Block const *msg = result.message_block (); msg != nullptr; msg = msg->cont ())
         { // use msg->length () to get the number of bytes written to the message
           // block.
           ACE_DEBUG ((LM_DEBUG, "Buf=[size=<%d>", msg->length ()));
@@ -236,8 +236,8 @@ private:
   /// wd (write dgram): for writing to the socket
   ACE_Asynch_Write_Dgram wd_;
 
-  char const* completion_key_;
-  char const* act_;
+  char const * completion_key_;
+  char const * act_;
 };
 
 Sender::Sender ()

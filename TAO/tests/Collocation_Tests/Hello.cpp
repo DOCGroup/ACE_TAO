@@ -19,7 +19,7 @@ Hello::get_string ()
   // Use portable thread IDs
   ACE_Thread_ID self_ID;
   ACE_Thread_ID this_ID;
-  this_ID.id(this->thr_id_);
+  this_ID.id (this->thr_id_);
 
   if (self_ID == this_ID)
     {
@@ -34,8 +34,7 @@ Hello::get_string ()
       else if (this->orb_->orb_core ()->optimize_collocation_objects () &&
                this->orb_->orb_core ()->use_global_collocation () == 0)
         {
-          TAO::ORB_Table * const orb_table =
-            TAO::ORB_Table::instance ();
+          TAO::ORB_Table * const orb_table = TAO::ORB_Table::instance ();
 
           TAO_ORB_Core_Auto_Ptr tmp (orb_table->find ("server_orb"));
           if (tmp.get () == nullptr)

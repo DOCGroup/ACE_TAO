@@ -293,9 +293,7 @@ TAO_ClientRequestInfo::get_request_policy (CORBA::PolicyType type)
 }
 
 void
-TAO_ClientRequestInfo::add_request_service_context (
-    IOP::ServiceContext const & service_context,
-    CORBA::Boolean replace)
+TAO_ClientRequestInfo::add_request_service_context (IOP::ServiceContext const &service_context, CORBA::Boolean replace)
 {
   this->check_validity ();
 

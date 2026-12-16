@@ -9,9 +9,9 @@ Server_Task::Server_Task (ACE_TCHAR const *output,
                           ACE_Manual_Event &me,
                           ACE_Thread_Manager *thr_mgr)
   : ACE_Task_Base (thr_mgr)
-    , output_ (output)
-    , me_ (me)
-    , sorb_ (CORBA::ORB::_duplicate (sorb))
+  , output_ (output)
+  , me_ (me)
+  , sorb_ (CORBA::ORB::_duplicate (sorb))
 {
 }
 
@@ -74,12 +74,12 @@ Server_Task::svc ()
       ACE_DEBUG ((LM_DEBUG, "event loop finished\n"));
 
       root_poa->destroy (true, true);
-   }
- catch (CORBA::Exception const& ex)
-   {
-     ex._tao_print_exception ("Exception caught in server task:");
-     return 1;
-   }
+    }
+  catch (CORBA::Exception const &ex)
+    {
+      ex._tao_print_exception ("Exception caught in server task:");
+      return 1;
+    }
 
- return 0;
+  return 0;
 }

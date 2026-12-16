@@ -113,7 +113,7 @@ ForwardTest_Request_Interceptor::send_other (
 }
 
 bool
-ForwardTest_Request_Interceptor::forward_location_done() const
+ForwardTest_Request_Interceptor::forward_location_done () const
 {
   return forward_location_done_;
 }

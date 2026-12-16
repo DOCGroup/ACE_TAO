@@ -121,7 +121,7 @@ TAO_UIPMC_Mcast_Connection_Handler::open (void *)
         target_multicast_group,
         this->listener_interfaces_,
         preferred);
-      preferred_size= preferred.size ();
+      preferred_size = preferred.size ();
 
 #ifndef TAO_ALLOW_UNICAST_MIOP
       // If we are attempting to join ANY preferred listener interfaces, at least one join must
@@ -130,7 +130,7 @@ TAO_UIPMC_Mcast_Connection_Handler::open (void *)
       // default join to be attempted later.
       bool success= !preferred_size;
 #endif // TAO_ALLOW_UNICAST_MIOP
-      for (size_t i= 0u; i < preferred_size; ++i)
+      for (size_t i = 0u; i < preferred_size; ++i)
         if (0 == this->peer ().join (
                    this->local_addr_,
                    1,
@@ -168,7 +168,7 @@ TAO_UIPMC_Mcast_Connection_Handler::open (void *)
   if (!preferred_size)
     {
       if (this->listen_on_all_)
-        this->peer ().opts(ACE_SOCK_Dgram_Mcast::OPT_NULLIFACE_ALL | this->peer ().opts());
+        this->peer ().opts (ACE_SOCK_Dgram_Mcast::OPT_NULLIFACE_ALL | this->peer ().opts());
 
       if (0 == this->peer ().join (this->local_addr_))
         {
@@ -199,7 +199,7 @@ TAO_UIPMC_Mcast_Connection_Handler::open (void *)
     }
 
   // Attempt to set the socket's receive buffer size.
-  TAO_MIOP_Resource_Factory *const factory =
+  TAO_MIOP_Resource_Factory * const factory =
     ACE_Dynamic_Service<TAO_MIOP_Resource_Factory>::instance (
       this->orb_core ()->configuration (),
       ACE_TEXT ("MIOP_Resource_Factory"));
@@ -343,14 +343,13 @@ TAO_UIPMC_Mcast_Connection_Handler::add_transport_to_cache ()
 }
 
 int
-TAO_UIPMC_Mcast_Connection_Handler::handle_write_ready
-  (ACE_Time_Value const *t)
+TAO_UIPMC_Mcast_Connection_Handler::handle_write_ready (ACE_Time_Value const *t)
 {
   return ACE::handle_write_ready (this->peer ().get_handle (), t);
 }
 
 void
-TAO_UIPMC_Mcast_Connection_Handler::listen_on_all(bool value)
+TAO_UIPMC_Mcast_Connection_Handler::listen_on_all (bool value)
 {
   this->listen_on_all_ = value;
 }

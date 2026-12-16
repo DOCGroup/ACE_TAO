@@ -39,7 +39,7 @@ Ping_Death_Request_Interceptor::receive_request_service_contexts (
 {
   CORBA::String_var operation = ri->operation ();
 
-  if (std::strcmp (operation.in(), "ping") != 0)
+  if (std::strcmp (operation.in (), "ping") != 0)
     {
       return;
     }

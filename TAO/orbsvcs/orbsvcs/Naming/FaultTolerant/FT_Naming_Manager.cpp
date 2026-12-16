@@ -282,7 +282,7 @@ TAO_FT_Naming_Manager::group_name (PortableGroup::ObjectGroup_ptr group,
   TAO::PG_Object_Group* pg_group;
   if (this->group_factory_.find_group (group, pg_group))
   { // Found the object group in the factory
-    char const* grp_name = pg_group->get_name ();
+    char const * grp_name = pg_group->get_name ();
     if (grp_name != nullptr)
     { // Valid group name defined
       name = CORBA::string_dup (grp_name);

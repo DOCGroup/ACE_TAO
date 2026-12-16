@@ -21,7 +21,7 @@ public:
 
 private:
   CORBA::ORB_ptr m_orb;
-  Callee_var     m_callee;
+  Callee_var m_callee;
 };
 
 #endif

@@ -17,11 +17,12 @@ namespace {
 
 int parse_args (int argc, ACE_TCHAR *argv[])
 {
-  try{
+  try
+  {
     ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("i:n:o:"));
     int opt;
-    CosNaming::Name name(1);
-    name.length(1);
+    CosNaming::Name name (1);
+    name.length (1);
     name[0].id = CORBA::string_dup ("FT_EventService");
 
     while ((opt = get_opt ()) != EOF)
@@ -31,7 +32,7 @@ int parse_args (int argc, ACE_TCHAR *argv[])
       case 'i':
         {
           CORBA::Object_var obj = orb->string_to_object (get_opt.opt_arg ());
-          ftec = FtRtecEventChannelAdmin::EventChannel::_narrow (obj.in());
+          ftec = FtRtecEventChannelAdmin::EventChannel::_narrow (obj.in ());
         }
         break;
       case 'n':
@@ -43,16 +44,16 @@ int parse_args (int argc, ACE_TCHAR *argv[])
       }
     }
 
-    if (CORBA::is_nil(ftec.in())) {
+    if (CORBA::is_nil (ftec.in ()))
+    {
       /// we should get the ftec from Naming Service
 
       CosNaming::NamingContext_var naming_context =
         resolve_init<CosNaming::NamingContext>(orb.in(), "NameService");
 
-      ftec = resolve<FtRtecEventChannelAdmin::EventChannel>(naming_context.in(),
-        name);
+      ftec = resolve<FtRtecEventChannelAdmin::EventChannel> (naming_context.in (), name);
 
-      if (CORBA::is_nil(ftec.in()))
+      if (CORBA::is_nil (ftec.in ()))
         ORBSVCS_ERROR_RETURN((LM_ERROR, "Cannot Find FT_EventService\n"), -1);
     }
   }
@@ -72,19 +73,17 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return 1;
 
     PortableServer::POA_var
-      root_poa =  resolve_init<PortableServer::POA>(orb.in(), "RootPOA");
+      root_poa = resolve_init<PortableServer::POA> (orb.in (), "RootPOA");
 
     // create POAManager
     PortableServer::POAManager_var
-      mgr = root_poa->the_POAManager();
-
-
-    mgr->activate();
+      mgr = root_poa->the_POAManager ();
+    mgr->activate ();
 
     TAO_FTRTEC::FTEC_Gateway gateway_servant(orb.in(), ftec.in());
 
     RtecEventChannelAdmin::EventChannel_var gateway =
-      gateway_servant.activate(root_poa.in());
+      gateway_servant.activate (root_poa.in ());
 
     if (ior_file_name.length())
     {
@@ -101,9 +100,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_OS::fclose (output_file);
     }
 
-    orb->run();
+    orb->run ();
   }
-  catch (CORBA::Exception const&){
+  catch (CORBA::Exception const &)
+  {
     return 1;
   }
   return 0;

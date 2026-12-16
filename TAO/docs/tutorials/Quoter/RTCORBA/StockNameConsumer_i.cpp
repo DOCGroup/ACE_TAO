@@ -49,7 +49,7 @@ void Stock_StockNameConsumer_i::push_StockName (::Stock::StockNames *the_stockna
             }
           catch (CORBA::Exception const &ex)
             {
-      ex._tao_print_exception ("Stock_StockNameConsumer_i::push_StockName: ");
+              ex._tao_print_exception ("Stock_StockNameConsumer_i::push_StockName: ");
             }
         }
     }

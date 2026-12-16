@@ -17,7 +17,7 @@ public:
   char const *name() const;
 
 protected:
-  TestAppBase (char const* name);
+  TestAppBase (char const *name);
 
   /// Returns -1 for failure, 0 for success
   virtual int run_i (int argc, ACE_TCHAR *argv[]) = 0;

@@ -32,26 +32,26 @@ ORB_Task::svc ()
       Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE, timeoutAny);
 
     CORBA::Object_var object = ncRef->_set_policy_overrides (
-      policies, CORBA::SET_OVERRIDE );
+      policies, CORBA::SET_OVERRIDE);
 
-    policies[0]->destroy ();
+      policies[0]->destroy ();
 
     CosNaming::NamingContext_var namingContext =
       CosNaming::NamingContext::_narrow (object.in ());
     namingContext->_non_existent ();
   }
   catch (CORBA::TRANSIENT const &)
-  {
-    ACE_DEBUG ((LM_DEBUG, "Caught transient\n"));
-  }
+    {
+      ACE_DEBUG ((LM_DEBUG, "Caught transient\n"));
+    }
   catch (CORBA::TIMEOUT const &)
-  {
-    ACE_DEBUG ((LM_DEBUG, "Caught timeout\n"));
-  }
-  catch (CORBA::Exception const & e)
-  {
+    {
+      ACE_DEBUG ((LM_DEBUG, "Caught timeout\n"));
+    }
+  catch (CORBA::Exception const &e)
+    {
       e._tao_print_exception ("Exception caught");
-  }
+    }
 
   return 0;
 }

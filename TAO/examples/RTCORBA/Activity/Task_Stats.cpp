@@ -129,7 +129,7 @@ Task_Stats::dump_latency_stats (
   ACE_UINT64 tmax_ = this->time_inv_[samples_count_-1] / sf;
   ACE_UINT32 tmax = ACE_CU64_TO_CU32 (tmax_);
 
-  ACE_OS::sprintf(out_msg,
+  ACE_OS::sprintf (out_msg,
                 ACE_TEXT ("#latency   : %u[%d]/%u/%u[%d]/%u (min/avg/max/var^2)\n #first invocation time = %u, last invocation time = %u\n"),
                 l_min, this->exec_time_min_at_,
                 l_avg,

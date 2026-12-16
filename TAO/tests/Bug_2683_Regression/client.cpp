@@ -35,7 +35,7 @@ public:
             CORBA::Object_var tmp = this->orb_->string_to_object (this->ior_);
 
             Test::IORTable_Shutdown_Race_var target =
-              Test::IORTable_Shutdown_Race::_narrow(tmp.in ());
+              Test::IORTable_Shutdown_Race::_narrow (tmp.in ());
             if (CORBA::is_nil (target.in ()))
                 ACE_ERROR_RETURN ((LM_DEBUG,
                                    "(%P|%t) Nil target reference <%s>\n",
@@ -102,7 +102,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {

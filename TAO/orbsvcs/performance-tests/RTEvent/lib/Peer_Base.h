@@ -36,8 +36,7 @@ public:
    */
   void shutdown () override;
 
-  CORBA::Object_ptr
-      channel () override;
+  CORBA::Object_ptr channel () override;
 
   void connect (Federated_Test::Peer_ptr remote_peer) override;
 

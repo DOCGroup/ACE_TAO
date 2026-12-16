@@ -178,7 +178,7 @@ AsyncListManager::final_state ()
   if (!CORBA::is_nil (this->primary_.in ()))
     {
       ImplementationRepository::ServerInformationIterator_var server_iterator;
-      if (sil !=  std::addressof (this->server_list_))
+      if (sil != std::addressof (this->server_list_))
         {
           excepted = !this->make_iterator (server_iterator.out(), this->how_many_);
         }

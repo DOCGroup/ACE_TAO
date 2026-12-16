@@ -19,9 +19,7 @@ Test_i::Test_i (Terminator &terminator)
 Test_i::~Test_i () = default;
 
 CORBA::Boolean
-Test_i::send_message (char const * user_name,
-                      char const * subject,
-                      char *& message)
+Test_i::send_message (char const *user_name, char const *subject, char *& message)
 {
   std::cout << "Message count: " << message_count_++ << std::endl;
   std::cout << "Message from: " << user_name << std::endl

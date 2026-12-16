@@ -23,7 +23,7 @@ public:
   Worker (CORBA::ORB_ptr orb,
           Simple_Server_ptr server_ptr,
           RTScheduling::Current_ptr current,
-          MIF_Scheduler* scheduler,
+          MIF_Scheduler *scheduler,
           CORBA::Short importance,
           CORBA::Long server_load);
     //          int sleep_time);
@@ -38,7 +38,7 @@ private:
 
   Simple_Server_var server_;
   RTScheduling::Current_var scheduler_current_;
-  MIF_Scheduler* scheduler_;
+  MIF_Scheduler *scheduler_;
   CORBA::Short importance_;
   CORBA::Long server_load_;
   int sleep_time_;
@@ -90,7 +90,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   MIF_Scheduler* scheduler {};
   RTScheduling::Current_var current;
@@ -231,10 +231,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                                  implicit_sched_param);
             }
 
-            ACE_DEBUG ((LM_DEBUG, "(%t): about to call server shutdown\n"));
-            server->shutdown ();
-
-            ACE_DEBUG ((LM_DEBUG, "after shutdown call in main thread\n"));
+          ACE_DEBUG ((LM_DEBUG, "(%t): about to call server shutdown\n"));
+          server->shutdown ();
+          ACE_DEBUG ((LM_DEBUG, "after shutdown call in main thread\n"));
 
 
             if (enable_dynamic_scheduling)
@@ -248,7 +247,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;
@@ -260,7 +259,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 Worker::Worker (CORBA::ORB_ptr orb,
                 Simple_Server_ptr server_ptr,
                 RTScheduling::Current_ptr current,
-                MIF_Scheduler* scheduler,
+                MIF_Scheduler *scheduler,
                 CORBA::Short importance,
                 CORBA::Long server_load)
   //                int sleep_time)

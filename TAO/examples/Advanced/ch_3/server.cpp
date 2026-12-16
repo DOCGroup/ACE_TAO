@@ -15,8 +15,7 @@
 //#include <iostream.h>
 
 TimeOfDay
-Time_impl::
-get_gmt ()
+Time_impl::get_gmt ()
 {
   time_t time_now = ACE_OS::time (nullptr);
   struct tm *time_p = ACE_OS::gmtime (&time_now);
@@ -33,7 +32,7 @@ get_gmt ()
 // ______________________________________________________
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -62,7 +61,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Accept requests
       orb->run ();
     }
-  catch (CORBA::Exception const &)
+  catch (CORBA::Exception const&)
     {
       cerr << "Uncaught CORBA exception" << endl;
       return 1;

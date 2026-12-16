@@ -14,7 +14,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
     orb_->resolve_initial_references ("NameService");
 
   CosNaming::NamingContext_var naming_context =
-    CosNaming::NamingContext::_narrow (naming_obj.in());
+    CosNaming::NamingContext::_narrow (naming_obj.in ());
 
   CosNaming::Name name;
   name.length (1);
@@ -48,12 +48,12 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   CosNotifyChannelAdmin::ProxyID supplieradmin_proxy_id;
 
   CosNotifyChannelAdmin::ProxyConsumer_var proxy_consumer =
-    supplier_admin->obtain_notification_push_consumer(
+    supplier_admin->obtain_notification_push_consumer (
          CosNotifyChannelAdmin::STRUCTURED_EVENT,
          supplieradmin_proxy_id);
 
   StructuredEventSupplier_i *servant =
-    new StructuredEventSupplier_i(orb_.in());
+    new StructuredEventSupplier_i (orb_.in ());
 
   CORBA::Object_var poa_obj = orb_->resolve_initial_references ("RootPOA");
   PortableServer::POA_var poa = PortableServer::POA::_narrow (poa_obj.in ());
@@ -66,12 +66,8 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 
   CosNotifyComm::StructuredPushSupplier_var supplier =
     CosNotifyComm::StructuredPushSupplier::_narrow (supplier_obj.in ());
-
-  consumer_proxy_ =
-    CosNotifyChannelAdmin::StructuredProxyPushConsumer::_narrow (proxy_consumer.in());
-
-  consumer_proxy_->
-    connect_structured_push_supplier (supplier.in());
+  consumer_proxy_ = CosNotifyChannelAdmin::StructuredProxyPushConsumer::_narrow (proxy_consumer.in ());
+  consumer_proxy_->connect_structured_push_supplier (supplier.in ());
 }
 
 Messenger_i::~Messenger_i ()
@@ -107,15 +103,15 @@ CORBA::Boolean Messenger_i::send_message (
 
   // sequence<Property>: string name, any value
   event.filterable_data.length (3);
-  event.filterable_data[0].name = CORBA::string_dup("Message from:");
+  event.filterable_data[0].name = CORBA::string_dup ("Message from:");
   event.filterable_data[0].value <<= (const char *)user_name;
-  event.filterable_data[1].name = CORBA::string_dup("Subject:");
+  event.filterable_data[1].name = CORBA::string_dup ("Subject:");
   event.filterable_data[1].value <<= (const char *)subject;
-  event.filterable_data[2].name = CORBA::string_dup("Message:");
+  event.filterable_data[2].name = CORBA::string_dup ("Message:");
   event.filterable_data[2].value <<= (const char *)message;
 
   std::cout << "pushing " << std::endl;
-  consumer_proxy_->push_structured_event(event);
+  consumer_proxy_->push_structured_event (event);
 
   return 1;
 }

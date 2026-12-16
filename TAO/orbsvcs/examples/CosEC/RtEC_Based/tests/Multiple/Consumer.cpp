@@ -10,7 +10,7 @@ Consumer::Consumer ()
 int
 Consumer::parse_args (int argc, ACE_TCHAR *argv [])
 {
- ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("n:c:"));
+ ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("n:c:"));
   int opt;
 
   while ((opt = get_opt ()) != EOF)
@@ -133,7 +133,7 @@ Consumer::init_Consumer ()
 
       this->connect ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception in Consumer::connect ()\n");
       return -1;
@@ -143,7 +143,7 @@ Consumer::init_Consumer ()
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   Consumer cons;
 

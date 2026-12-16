@@ -14,7 +14,7 @@ class Worker : public ACE_Task_Base
 public:
   int svc () override
   {
-    ACE_DEBUG((LM_INFO,"(%P|%t) Running ORB in a separate thread\n"));
+    ACE_DEBUG ((LM_INFO,"(%P|%t) Running ORB in a separate thread\n"));
     try
       {
         orb_->run ();
@@ -33,7 +33,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   try
     {
-      ACE_DEBUG((LM_INFO,"(%P|%t) SERVER START\n"));
+      ACE_DEBUG ((LM_INFO,"(%P|%t) SERVER START\n"));
 
       orb_ = CORBA::ORB_init (argc, argv);
 
@@ -42,13 +42,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var mgr = poa->the_POAManager ();
       mgr->activate ();
 
-      ACE_DEBUG((LM_INFO,"(%P|%t) ORB initialized\n"));
+      ACE_DEBUG ((LM_INFO,"(%P|%t) ORB initialized\n"));
 
       Test_Idl_SharedIntf_i* intf_i = new Test_Idl_SharedIntf_i(orb_.in());
 
       PortableServer::ServantBase_var base_var = intf_i;
       PortableServer::ObjectId_var intfId_var =
-        poa->activate_object(base_var.in());
+        poa->activate_object (base_var.in ());
 
       obj = poa->id_to_reference(intfId_var.in());
       Test_Idl::SharedIntf_var intf_var = Test_Idl::SharedIntf::_narrow(obj.in());
@@ -74,7 +74,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                         -1);
 
       worker.thr_mgr()->wait ();
-      orb_->destroy();
+      orb_->destroy ();
     }
   catch (CORBA::Exception const& ex)
     {

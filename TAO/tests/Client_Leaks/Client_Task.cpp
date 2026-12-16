@@ -40,7 +40,7 @@ Client_Task::svc ()
             }
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;
@@ -62,8 +62,8 @@ Client_Task::validate_connection ()
         {
           (void) this->process_factory_->noop ();
         }
-    }
-  catch (CORBA::TRANSIENT const& )
+  }
+  catch (CORBA::TRANSIENT const &)
     {
       // Ignore transient exceptions
     }
@@ -83,12 +83,12 @@ Client_Task::one_iteration ()
 
       return 1;
     }
-  catch (Test::Spawn_Failed const& )
+  catch (Test::Spawn_Failed const &)
     {
       // Ignore this exception, it is usually caused by a transient
       // condition
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
     }

@@ -4,19 +4,19 @@ TestBroadcaster::TestBroadcaster()
 {
 }
 
-TestBroadcaster::~TestBroadcaster() noexcept
+TestBroadcaster::~TestBroadcaster () noexcept
 {
   try
   {
     disconnect();
   } /* end of try */
   catch (CORBA::Exception const& ex)
-  {
-    ex._tao_print_exception ("TestBroadcaster::~TestBroadcaster: ");
-  }
+    {
+      ex._tao_print_exception ("TestBroadcaster::~TestBroadcaster: ");
+    }
   catch (...)
-  {
-  }
+    {
+    }
 }
 
 bool TestBroadcaster::connect(
@@ -49,22 +49,22 @@ bool TestBroadcaster::connect(
         v_proxyConsumer.in());
 
     mv_sequenceProxyPushConsumer->connect_sequence_push_supplier(
-      CosNotifyComm::SequencePushSupplier::_nil());
+      CosNotifyComm::SequencePushSupplier::_nil ());
   }
   catch (CORBA::Exception const& ex)
-  {
-    ex._tao_print_exception ("TestBroadcaster::connect: ");
-    return false;
-  }
+    {
+      ex._tao_print_exception ("TestBroadcaster::connect: ");
+      return false;
+    }
   catch (...)
-  {
-    return false;
-  }
+    {
+      return false;
+    }
 
   return true;
 }
 
-bool TestBroadcaster::disconnect()
+bool TestBroadcaster::disconnect ()
 {
   try
   {
@@ -80,9 +80,9 @@ bool TestBroadcaster::disconnect()
     return false;
   }
   catch (...)
-  {
-    return false;
-  }
+    {
+      return false;
+    }
 
   return true;
 } /* end of TestBroadcaster::disconnect */
@@ -118,9 +118,9 @@ bool TestBroadcaster::sendData()
     return false;
   }
   catch (...)
-  {
-    return false;
-  }
+    {
+      return false;
+    }
 
   return true;
 }

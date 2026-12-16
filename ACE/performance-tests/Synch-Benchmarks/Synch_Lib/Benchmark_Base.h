@@ -73,7 +73,7 @@ protected:
   // Store the RTTI info of this module.
 
 #   if defined (ACE_HAS_PTHREADS) || defined (VXWORKS)
-  ACE_TSS <Thr_ID> id_;
+  ACE_TSS<Thr_ID> id_;
   // Keeps track of our "virtual" thread id...
 #   endif /* ACE_HAS_PTHREADS || VXWORKS */
 };

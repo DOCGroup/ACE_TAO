@@ -65,7 +65,7 @@ namespace TAO
     ACE_Time_Value tmp_wait_time = ACE_Time_Value::zero;
     if (this->get_timeout (stub, tmp_wait_time))
       {
-        max_wait_time= std::addressof (tmp_wait_time);
+      max_wait_time = std::addressof (tmp_wait_time);
       }
 
     TAO::Invocation_Retry_State retry_state (*stub);

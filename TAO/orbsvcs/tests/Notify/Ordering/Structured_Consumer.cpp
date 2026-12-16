@@ -17,7 +17,7 @@ static bool use_ordering = false;
 class Consumer_Client : public Notify_Test_Client
 {
 public:
-  int parse_args (int argc, ACE_TCHAR *argv[]) override;
+  int parse_args (int argc, ACE_TCHAR* argv[]) override;
 };
 
 int
@@ -91,10 +91,7 @@ create_consumeradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 {
   CosNotifyChannelAdmin::AdminID adminid = 0;
   CosNotifyChannelAdmin::ConsumerAdmin_var admin =
-    ec->new_for_consumers (CosNotifyChannelAdmin::OR_OP,
-    adminid);
-
-
+    ec->new_for_consumers (CosNotifyChannelAdmin::OR_OP, adminid);
   return CosNotifyChannelAdmin::ConsumerAdmin::_duplicate (admin.in ());
 }
 

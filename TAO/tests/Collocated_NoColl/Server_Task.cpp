@@ -9,9 +9,9 @@ Server_Task::Server_Task (ACE_TCHAR const *output,
                           ACE_Manual_Event &me,
                           ACE_Thread_Manager *thr_mgr)
   : ACE_Task_Base (thr_mgr)
-    , output_ (output)
-    , me_ (me)
-    , sorb_ (CORBA::ORB::_duplicate (sorb))
+  , output_ (output)
+  , me_ (me)
+  , sorb_ (CORBA::ORB::_duplicate (sorb))
 {
 }
 
@@ -65,20 +65,20 @@ Server_Task::svc ()
      ACE_OS::fprintf (output_file, "%s", ior.in ());
      ACE_OS::fclose (output_file);
 
-     poa_manager->activate ();
+      poa_manager->activate ();
 
       // Signal the main thread before we call orb->run ();
      this->me_.signal ();
 
-     this->sorb_->run ();
+      this->sorb_->run ();
 
-     ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - event loop finished\n"));
-   }
- catch (CORBA::Exception const& ex)
-   {
-     ex._tao_print_exception ("Exception caught:");
-     return 1;
-   }
+      ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - event loop finished\n"));
+    }
+  catch (CORBA::Exception const &ex)
+    {
+      ex._tao_print_exception ("Exception caught:");
+      return 1;
+    }
 
- return 0;
+  return 0;
 }

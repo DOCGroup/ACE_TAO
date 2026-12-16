@@ -66,7 +66,7 @@ public:
   void shutdown () override;
 
   /// indicate the persistence mode for the repository
-  ACE_TCHAR const* repo_mode() const override;
+  ACE_TCHAR const *repo_mode() const override;
 
   /// enum to indicate whether the repo is in-sync, individual
   /// server and/or activator files need to be sync-ed or if
@@ -94,8 +94,7 @@ public:
                        ACE_CString const& ior,
                        const NameValues& extra_params) override;
 
-  void notify_remote_access (char const * id,
-                             ImplementationRepository::AAM_Status s) override;
+  void notify_remote_access (char const *id, ImplementationRepository::AAM_Status s) override;
 
   /// calls Locator_Repository::report_ior with the Fault Tolerant ImR
   /// Locator's IOR if available, otherwise reporting the ior is delayed
@@ -130,7 +129,7 @@ protected:
 
   /// create the Fault Tolerant ImR Locator IOR, using the peer_ior and
   /// this ImR Locator's IOR
-  char* locator_service_ior(char const* peer_ior) const;
+  char* locator_service_ior(char const *peer_ior) const;
 
   int connect_replicas ();
 
@@ -255,7 +254,7 @@ private:
   /// the ior for just this ImR Locator
   CORBA::String_var non_ft_imr_ior_;
   /// an array associating ImrType with the appropriate name
-  char const* IMR_REPLICA[3];
+  char const *IMR_REPLICA[3];
   /// map  for server unique ids
   UniqueIdMap server_uids_;
   /// map  for activator unique ids

@@ -16,7 +16,7 @@ Event_impl::~Event_impl ()
 {
 }
 
-CORBA::ValueBase*
+CORBA::ValueBase *
 Event_impl::_copy_value ()
 {
   return new Event_impl (this->value_ ());
@@ -25,7 +25,7 @@ Event_impl::_copy_value ()
 void
 Event_impl::do_print ()
 {
-  ACE_DEBUG((LM_DEBUG, "(value %d) \n",
+  ACE_DEBUG ((LM_DEBUG, "(value %d) \n",
              (CORBA::ULong) this->value_()));
 }
 

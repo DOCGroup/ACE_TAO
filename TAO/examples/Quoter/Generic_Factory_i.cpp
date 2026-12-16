@@ -63,7 +63,7 @@ Quoter_Generic_Factory_i::get_naming_context (CosLifeCycle::Key const &factory_k
       quoterNamingContext_var =
         CosNaming::NamingContext::_narrow (quoterNamingObj_var.in ());
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       throw CosLifeCycle::NoFactory (factory_key);
     }
@@ -128,7 +128,7 @@ Quoter_Generic_Factory_i::create_object (CosLifeCycle::Key const &factory_key,
       if (this->debug_level_ > 1)
         ACE_DEBUG ((LM_DEBUG, "Generic_Factory: Return an object reference to a new object.\n"));
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       throw CosLifeCycle::NoFactory (factory_key);
     }

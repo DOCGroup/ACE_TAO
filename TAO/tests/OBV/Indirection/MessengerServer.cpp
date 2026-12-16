@@ -19,11 +19,11 @@ int ACE_TMAIN (int ac, ACE_TCHAR* av[])
     {
       CORBA::ORB_var orb = CORBA::ORB_init(ac, av);
 
-      NodeFactory::register_new_factory(* orb.in());
-      BoxedValueFactory::register_new_factory(* orb.in());
-      BaseValueFactory::register_new_factory(* orb.in());
-      TValueFactory::register_new_factory(* orb.in());
-      ConfigValueFactory::register_new_factory(* orb.in());
+      NodeFactory::register_new_factory (*orb.in ());
+      BoxedValueFactory::register_new_factory (*orb.in ());
+      BaseValueFactory::register_new_factory (*orb.in ());
+      TValueFactory::register_new_factory (*orb.in ());
+      ConfigValueFactory::register_new_factory (*orb.in ());
 
       CORBA::Object_var obj = orb->resolve_initial_references("RootPOA");
       PortableServer::POA_var poa = PortableServer::POA::_narrow(obj.in());
@@ -39,12 +39,12 @@ int ACE_TMAIN (int ac, ACE_TCHAR* av[])
 
       std::cout << "Starting server." << std::endl;
 
-      poaman->activate();
+      poaman->activate ();
 
-      orb->run();
+      orb->run ();
 
-      poa->destroy(true, true);
-      orb->destroy();
+      poa->destroy (true, true);
+      orb->destroy ();
     }
   catch (CORBA::Exception const& ex)
     {

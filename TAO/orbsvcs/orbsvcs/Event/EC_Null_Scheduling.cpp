@@ -21,7 +21,7 @@ TAO_EC_Null_Scheduling::schedule_event (RtecEventComm::EventSet const &event,
 {
   for (CORBA::ULong j = 0; j < event.length (); ++j)
     {
-      RtecEventComm::Event const& e = event[j];
+      RtecEventComm::Event const & e = event[j];
       RtecEventComm::Event* buffer =
         const_cast<RtecEventComm::Event*> (std::addressof (e));
       RtecEventComm::EventSet single_event (1, 1, buffer, false);

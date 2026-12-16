@@ -57,7 +57,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::String_var ior_string = orb->object_to_string (hello.in ());
 
-      iorTable->bind("hello", ior_string.in ());
+      iorTable->bind ("hello", ior_string.in ());
 
       ACE_DEBUG ((LM_DEBUG, "Created binding of name 'hello' in IOR table for IOR:\n%C\n", ior_string.in ()));
 
@@ -117,7 +117,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Error - test failed - exception caught:");
       status = 1;

@@ -270,7 +270,8 @@ ACE_Future<u_long>
 Scheduler::work (u_long newparam,
                  int newcount)
 {
-  if (this->scheduler_) {
+  if (this->scheduler_)
+  {
     return this->scheduler_->work (newparam, newcount);
   }
   else {

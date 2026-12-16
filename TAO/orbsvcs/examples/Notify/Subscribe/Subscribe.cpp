@@ -66,7 +66,7 @@ Subscribe::init_ORB (int argc, ACE_TCHAR *argv [])
   this->orb_ = CORBA::ORB_init (argc, argv);
 
   CORBA::Object_ptr poa_object  =
-    this->orb_->resolve_initial_references("RootPOA");
+    this->orb_->resolve_initial_references ("RootPOA");
 
   if (CORBA::is_nil (poa_object))
     {
@@ -135,7 +135,7 @@ Subscribe::create_supplieradmin ()
 }
 
 void
-Subscribe:: create_consumeradmin ()
+Subscribe::create_consumeradmin ()
 {
   CosNotifyChannelAdmin::AdminID adminid;
 
@@ -217,7 +217,7 @@ Subscribe::send_events ()
     CORBA::string_dup(DOMAIN_A);
   event1.header.fixed_header.event_type.type_name =
     CORBA::string_dup(TYPE_A);
-  event1.header.fixed_header.event_name = CORBA::string_dup("");
+  event1.header.fixed_header.event_name = CORBA::string_dup ("");
   event1.header.variable_header.length (0); // put nothing here
   event1.filterable_data.length (0);
   event1.remainder_of_body <<= (CORBA::Long)10;
@@ -228,7 +228,7 @@ Subscribe::send_events ()
     CORBA::string_dup(DOMAIN_B);
   event2.header.fixed_header.event_type.type_name =
     CORBA::string_dup(TYPE_B);
-  event2.header.fixed_header.event_name = CORBA::string_dup("");
+  event2.header.fixed_header.event_name = CORBA::string_dup ("");
   event2.header.variable_header.length (0); // put nothing here
   event2.filterable_data.length (0);
   event2.remainder_of_body <<= (CORBA::Long)10;
@@ -239,7 +239,7 @@ Subscribe::send_events ()
     CORBA::string_dup(DOMAIN_C);
   event3.header.fixed_header.event_type.type_name =
     CORBA::string_dup(TYPE_C);
-  event3.header.fixed_header.event_name = CORBA::string_dup("");
+  event3.header.fixed_header.event_name = CORBA::string_dup ("");
   event3.header.variable_header.length (0); // put nothing here
   event3.filterable_data.length (0);
   event3.remainder_of_body <<= (CORBA::Long)10;
@@ -264,8 +264,7 @@ Subscribe_StructuredPushConsumer::~Subscribe_StructuredPushConsumer ()
 }
 
 void
-Subscribe_StructuredPushConsumer::connect
-   (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin)
+Subscribe_StructuredPushConsumer::connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin)
 {
   // Activate the consumer with the default_POA_
   CosNotifyComm::StructuredPushConsumer_var objref =
@@ -294,15 +293,13 @@ Subscribe_StructuredPushConsumer::disconnect ()
 }
 
 void
-Subscribe_StructuredPushConsumer::offer_change
-   (CosNotification::EventTypeSeq const & /*added*/,
-    CosNotification::EventTypeSeq const & /*removed*/)
+Subscribe_StructuredPushConsumer::offer_change (CosNotification::EventTypeSeq const & /*added*/,
+  CosNotification::EventTypeSeq const & /*removed*/)
 {
 }
 
 void
-Subscribe_StructuredPushConsumer::push_structured_event
-   (CosNotification::StructuredEvent const & notification)
+Subscribe_StructuredPushConsumer::push_structured_event (CosNotification::StructuredEvent const &notification)
 {
   char const* domain_name =
     notification.header.fixed_header.event_type.domain_name;
@@ -330,8 +327,7 @@ Subscribe_StructuredPushConsumer::push_structured_event
 }
 
 void
-Subscribe_StructuredPushConsumer::disconnect_structured_push_consumer
-   ()
+Subscribe_StructuredPushConsumer::disconnect_structured_push_consumer ()
 {
 }
 
@@ -350,8 +346,7 @@ Subscribe_StructuredPushSupplier::~Subscribe_StructuredPushSupplier ()
 }
 
 void
-Subscribe_StructuredPushSupplier::connect
-   (CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin)
+Subscribe_StructuredPushSupplier::connect (CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin)
 {
   CosNotifyComm::StructuredPushSupplier_var objref =
     this->_this ();
@@ -386,8 +381,7 @@ Subscribe_StructuredPushSupplier::subscription_change
 }
 
 void
-Subscribe_StructuredPushSupplier::send_event
-   (CosNotification::StructuredEvent const& event)
+Subscribe_StructuredPushSupplier::send_event (CosNotification::StructuredEvent const &event)
 {
   ACE_ASSERT (!CORBA::is_nil (this->proxy_consumer_.in ()));
 
@@ -395,8 +389,7 @@ Subscribe_StructuredPushSupplier::send_event
 }
 
 void
-Subscribe_StructuredPushSupplier::disconnect_structured_push_supplier
-   ()
+Subscribe_StructuredPushSupplier::disconnect_structured_push_supplier ()
 {
 }
 

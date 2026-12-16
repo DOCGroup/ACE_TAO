@@ -58,7 +58,7 @@ Test_Unbounded_String::run_sii_test (Alt_Mapping_ptr objref)
 
       return 0;
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Test_Unbounded_String::run_sii_test\n");
     }

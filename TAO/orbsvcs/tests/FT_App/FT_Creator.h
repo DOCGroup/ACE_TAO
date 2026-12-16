@@ -63,7 +63,7 @@ namespace FTAPP
    private:
     TAO::Object_Group_Creator creator_;
     CORBA::ORB_var orb_;
-    ACE_TCHAR const * registry_ior_;
+    ACE_TCHAR const *registry_ior_;
     StringVec create_roles_;
     StringVec unregister_roles_;
 

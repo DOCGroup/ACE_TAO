@@ -57,13 +57,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return -1;
     return 0;
   }
-  catch(CORBA::TRANSIENT const& ex) {
+  catch(CORBA::TRANSIENT const & ex) {
     if (expect_transient)
       return 0;
 
     ex._tao_print_exception ("client:");
   }
-  catch(CORBA::Exception const& ex) {
+  catch(CORBA::Exception const & ex) {
     ex._tao_print_exception ("client:");
   }
   return -1;

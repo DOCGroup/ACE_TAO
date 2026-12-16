@@ -17,8 +17,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 ACE_ALLOC_HOOK_DEFINE_Tcs(ACE_Vector)
 
 template <class T, size_t DEFAULT_SIZE>
-void ACE_Vector<T, DEFAULT_SIZE>::resize (size_t const new_size,
-                                          T const& t)
+void ACE_Vector<T, DEFAULT_SIZE>::resize (size_t const new_size, T const &t)
 {
   ACE_Array<T>::size (new_size);
   if (new_size > length_)
@@ -30,7 +29,7 @@ void ACE_Vector<T, DEFAULT_SIZE>::resize (size_t const new_size,
 }
 
 template <class T, size_t DEFAULT_SIZE>
-void ACE_Vector<T, DEFAULT_SIZE>::push_back (T const& elem)
+void ACE_Vector<T, DEFAULT_SIZE>::push_back (T const &elem)
 {
   if (length_ == curr_max_size_)
     {

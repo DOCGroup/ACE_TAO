@@ -57,7 +57,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
       // Listing 4 code/ch06
       if (acceptor.accept (peer, &peer_addr, std::addressof (timeout), 0) == -1)
         {
-          if (ACE_OS::last_error() == EINTR)
+          if (ACE_OS::last_error () == EINTR)
             ACE_DEBUG ((LM_DEBUG,
                         ACE_TEXT ("(%P|%t) Interrupted while ")
                         ACE_TEXT ("waiting for connection\n")));

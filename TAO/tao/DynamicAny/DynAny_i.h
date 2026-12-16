@@ -34,7 +34,7 @@ class TAO_DynamicAny_Export TAO_DynAny_i
 {
 public:
   /// Constructor.
-  explicit TAO_DynAny_i (CORBA::Boolean allow_truncation=true);
+  explicit TAO_DynAny_i (CORBA::Boolean allow_truncation = true);
 
   /// Destructor.
   ~TAO_DynAny_i () override;

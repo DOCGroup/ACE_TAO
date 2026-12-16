@@ -146,8 +146,7 @@ namespace TAO
      * returns a duplicate
      * caller must release
      */
-    PortableGroup::TypeId get_type_id ()const;
-
+    PortableGroup::TypeId get_type_id () const;
 
     /**
      * @@TODO DOC
@@ -247,9 +246,9 @@ namespace TAO
      */
     virtual void distribute (int value);
 
-    virtual void set_name (char const* group_name);
+    virtual void set_name (char const * group_name);
 
-    virtual char const* get_name ();
+    virtual char const * get_name ();
 
   private:
     int increment_version ();

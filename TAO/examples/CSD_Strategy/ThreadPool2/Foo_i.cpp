@@ -1,7 +1,7 @@
 #include "Foo_i.h"
 #include "FooServantList.h"
 
-Foo_i::Foo_i(ACE_TCHAR const* servant_name,FooServantList* mgr)
+Foo_i::Foo_i (ACE_TCHAR const *servant_name, FooServantList *mgr)
   : value_(0),
     count_op1_(0),
     count_op2_(0),
@@ -9,7 +9,7 @@ Foo_i::Foo_i(ACE_TCHAR const* servant_name,FooServantList* mgr)
     count_op4_(0),
     count_op5_(0),
     servant_name_(servant_name),
-    mgr_(mgr)
+    mgr_ (mgr)
 {
 }
 
@@ -20,7 +20,7 @@ Foo_i::~Foo_i()
 
 
 void
-Foo_i::op1()
+Foo_i::op1 ()
 {
   ++this->count_op1_;
   // Sleep for 10 milliseconds (10,000 microseconds)
@@ -28,28 +28,28 @@ Foo_i::op1()
 }
 
 void
-Foo_i::op2(CORBA::Long value)
+Foo_i::op2 (CORBA::Long value)
 {
   ++this->count_op2_;
   this->value_ = value;
 }
 
 CORBA::Long
-Foo_i::op3()
+Foo_i::op3 ()
 {
   ++this->count_op3_;
   return this->value_;
 }
 
 void
-Foo_i::op4(CORBA::Long value)
+Foo_i::op4 (CORBA::Long value)
 {
   ++this->count_op4_;
   this->value_ = value;
 
   if (this->count_op4_ % 100 == 0)
     {
-      ACE_DEBUG((LM_DEBUG,
+      ACE_DEBUG ((LM_DEBUG,
                  "(%P|%t) op4() has been called %d times now.  value == %d\n",
                  this->count_op4_, this->value_));
     }
@@ -59,13 +59,13 @@ Foo_i::op4(CORBA::Long value)
 }
 
 void
-Foo_i::op5()
+Foo_i::op5 ()
 {
   ++this->count_op5_;
 }
 
 void
-Foo_i::done()
+Foo_i::done ()
 {
-  this->mgr_->client_done();
+  this->mgr_->client_done ();
 }

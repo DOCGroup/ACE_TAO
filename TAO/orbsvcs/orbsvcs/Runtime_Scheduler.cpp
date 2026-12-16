@@ -40,7 +40,7 @@ ACE_Runtime_Scheduler::create (char const *entry_point)
 // value if it's not present.
 
 RtecScheduler::handle_t
-ACE_Runtime_Scheduler::lookup (char const * entry_point)
+ACE_Runtime_Scheduler::lookup (char const *entry_point)
 {
   return create (entry_point);
 }
@@ -202,7 +202,7 @@ ACE_Runtime_Scheduler::priority (RtecScheduler::handle_t handle,
 // based on its entry point name.
 
 void
-ACE_Runtime_Scheduler::entry_point_priority (char const * entry_point,
+ACE_Runtime_Scheduler::entry_point_priority (char const *entry_point,
                                              RtecScheduler::OS_Priority& priority,
                                              RtecScheduler::Preemption_Subpriority_t& subpriority,
                                              RtecScheduler::Preemption_Priority_t& p_priority)

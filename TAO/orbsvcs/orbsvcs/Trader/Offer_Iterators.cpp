@@ -26,7 +26,7 @@ TAO_Offer_Iterator::destroy ()
 }
 
 TAO_Query_Only_Offer_Iterator::
-TAO_Query_Only_Offer_Iterator(TAO_Property_Filter const& pfilter)
+TAO_Query_Only_Offer_Iterator (TAO_Property_Filter const& pfilter)
   : TAO_Offer_Iterator (pfilter)
 {
 }

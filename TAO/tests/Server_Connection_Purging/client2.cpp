@@ -55,13 +55,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Try to narrow the object reference to a <test> reference.
       test_var test_object = test::_narrow (object.in ());
 
-      ACE_DEBUG ((LM_DEBUG,
-                  "(%P|%t) Sending a shutdown call..\n"));
+      ACE_DEBUG ((LM_DEBUG, "(%P|%t) Sending a shutdown call..\n"));
       test_object->shutdown ();
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;

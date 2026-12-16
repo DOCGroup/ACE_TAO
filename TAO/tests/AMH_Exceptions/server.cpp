@@ -237,7 +237,7 @@ ST_AMH_Server::write_ior_to_file (CORBA::String_var ior)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   ST_AMH_Server amh_server (argc, argv);
 

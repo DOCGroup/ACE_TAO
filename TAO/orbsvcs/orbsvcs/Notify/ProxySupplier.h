@@ -62,7 +62,7 @@ public:
   void destroy (bool from_timeout);
 
   /// Override, TAO_Notify_Proxy::qos_changed to apply MaxEventssPerConsumer QoS.
-  void qos_changed (TAO_Notify_QoSProperties const& qos_properties) override;
+  void qos_changed (TAO_Notify_QoSProperties const &qos_properties) override;
 
   /// Returns true if connected
   bool is_connected () const;

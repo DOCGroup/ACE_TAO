@@ -41,10 +41,10 @@
 class ASNMP_Export TimeTicks : public SnmpUInt32
 {
 public:
-  TimeTicks( unsigned long const i = 0);
+  TimeTicks (unsigned long const i = 0);
 
   /// copy constructor
-  TimeTicks( TimeTicks const &t);
+  TimeTicks (TimeTicks const &t);
 
   /// destructor
   ~TimeTicks() override;
@@ -53,7 +53,7 @@ public:
   SmiUINT32 get_syntax() override;
 
   /// get a printable ASCII value
-  char const *to_string() override;
+  char const *to_string () override;
 
   /// create a new instance of this Value
   SnmpSyntax *clone() const override;
@@ -62,7 +62,7 @@ public:
   SnmpSyntax& operator=(SnmpSyntax &val) override;
 
   /// overloaded assignment
-  TimeTicks& operator=( TimeTicks const &uli);
+  TimeTicks &operator= (TimeTicks const &uli);
 
   /// overloaded assignment
   TimeTicks& operator=( const unsigned long int i);

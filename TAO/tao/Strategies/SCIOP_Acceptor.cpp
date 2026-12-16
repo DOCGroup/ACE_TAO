@@ -322,7 +322,7 @@ TAO_SCIOP_Acceptor::open (TAO_ORB_Core *orb_core,
     // Obtain a char* for the primary hostname.
     ACE_CString & primary_hostname_obj = hostnames[0];
     std::unique_ptr<char[]> primary_hostname_auto(primary_hostname_obj.rep());
-    char const* primary_hostname = primary_hostname_auto.get();
+    char const *primary_hostname = primary_hostname_auto.get();
 
     // Convert the primary hostname to ACE_UINT32
     ACE_INET_Addr temp_addr;
@@ -350,7 +350,7 @@ TAO_SCIOP_Acceptor::open (TAO_ORB_Core *orb_core,
     // Obtain a char* for a single secondary hostname.
     ACE_CString & hostname_obj = hostnames[i + 1];
     std::unique_ptr<char[]> hostname_auto(hostname_obj.rep());
-    char const* hostname = hostname_auto.get();
+    char const *hostname = hostname_auto.get();
 
     // Obtain the ip address for this secondary hostname.
     if (temp_addr.set((u_short) 0, hostname) != 0)
@@ -417,7 +417,7 @@ TAO_SCIOP_Acceptor::open (TAO_ORB_Core *orb_core,
       // Obtain a char* for the hostname.
       ACE_CString & hostname_obj = hostnames[i];
       std::unique_ptr<char[]> hostname_auto(hostname_obj.rep());
-      char const* hostname = hostname_auto.get();
+      char const *hostname = hostname_auto.get();
 
       if (this->hostname (orb_core,
                           this->addrs_[i],

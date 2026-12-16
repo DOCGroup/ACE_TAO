@@ -27,7 +27,7 @@ TAO_DS_Network_Priority_Protocols_Hooks::get_dscp_codepoint (
   if (sc.get_context (IOP::REP_NWPRIORITY, std::addressof (context)) == 1)
     {
       TAO_InputCDR cdr (reinterpret_cast
-                        <char const*>
+                        <char const *>
                         (context->context_data.get_buffer ()),
                         context->context_data.length ());
 
@@ -48,8 +48,7 @@ TAO_DS_Network_Priority_Protocols_Hooks::get_dscp_codepoint (
 }
 
 CORBA::Long
-TAO_DS_Network_Priority_Protocols_Hooks::get_dscp_codepoint (
-  TAO_Stub * stub, CORBA::Object * object)
+TAO_DS_Network_Priority_Protocols_Hooks::get_dscp_codepoint (TAO_Stub *stub, CORBA::Object *object)
 {
   CORBA::Long dscp {};
   TAO::DiffservCodepoint diffserv_codepoint;

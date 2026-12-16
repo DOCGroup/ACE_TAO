@@ -23,7 +23,7 @@ public:
 
   void shutdownOrb () override;
 
-  bool acknowledgeHit();
+  bool acknowledgeHit ();
 
 private:
   long            instance_;

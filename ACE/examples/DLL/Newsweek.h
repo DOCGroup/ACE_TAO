@@ -36,8 +36,8 @@ public:
   /// associated with the DLL/SO.
   void *operator new (size_t bytes);
   /// Nothrow variant of the overloaded new operator.
-  void *operator new (size_t bytes, std::nothrow_t const&);
-  void operator delete (void *p, std::nothrow_t const&) noexcept;
+  void *operator new (size_t bytes, std::nothrow_t const &);
+  void operator delete (void *p, std::nothrow_t const &) noexcept;
   void operator delete (void *ptr);
 };
 

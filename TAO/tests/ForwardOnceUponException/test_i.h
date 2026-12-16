@@ -22,7 +22,7 @@ public:
   Simple_Server_i (CORBA::ORB_ptr orb);
 
   // = The Simple_Server methods.
-  CORBA::Boolean test_is_a (char const * type) override;
+  CORBA::Boolean test_is_a (char const *type) override;
 
   void shutdown () override;
 

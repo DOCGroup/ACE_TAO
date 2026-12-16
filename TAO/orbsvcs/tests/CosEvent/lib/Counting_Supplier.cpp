@@ -43,7 +43,7 @@ CEC_Counting_Supplier::disconnect ()
 }
 
 void
-CEC_Counting_Supplier::push (CORBA::Any const&)
+CEC_Counting_Supplier::push (CORBA::Any const &)
 {
   if (CORBA::is_nil (this->consumer_proxy_.in ()))
     return;
@@ -66,7 +66,7 @@ CEC_Counting_Supplier::disconnect_push_supplier ()
 CEC_Counting_Supplier_Task::
     CEC_Counting_Supplier_Task (CEC_Counting_Supplier *s,
                                 int milliseconds)
-  :  supplier_ (s),
+  : supplier_ (s),
      stop_flag_ (0),
      push_count_ (0),
      milliseconds_ (milliseconds)
@@ -80,7 +80,7 @@ CEC_Counting_Supplier_Task::svc ()
     {
       this->run ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       return -1;
     }

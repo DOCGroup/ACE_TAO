@@ -215,7 +215,7 @@ Collocation_Tester::shutdown ()
 void
 Collocation_Tester::run ()
 {
-  int failure_num =   this->test_top ();
+  int failure_num = this->test_top ();
 
   failure_num += this->test_left ();
 

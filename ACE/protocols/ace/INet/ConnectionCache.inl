@@ -6,25 +6,25 @@ namespace ACE
   {
 
     ACE_INLINE
-    bool ConnectionKey::operator ==(ConnectionKey const& key) const
+    bool ConnectionKey::operator == (ConnectionKey const& key) const
       {
         return this->equal (key);
       }
 
     ACE_INLINE
-    bool ConnectionKey::operator !=(ConnectionKey const& key) const
+    bool ConnectionKey::operator != (ConnectionKey const& key) const
       {
         return !this->equal (key);
       }
 
     ACE_INLINE
-    bool ConnectionCacheKey::operator ==(ConnectionCacheKey const& cachekey) const
+    bool ConnectionCacheKey::operator == (ConnectionCacheKey const& cachekey) const
       {
         return this->key_ ? (this->key () == cachekey.key ()) : !cachekey.key_;
       }
 
     ACE_INLINE
-    bool ConnectionCacheKey::operator !=(ConnectionCacheKey const& cachekey) const
+    bool ConnectionCacheKey::operator != (ConnectionCacheKey const& cachekey) const
       {
         return !(*this == cachekey);
       }

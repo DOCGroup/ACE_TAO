@@ -84,15 +84,15 @@ Dump_Restore::handle_input (ACE_HANDLE)
   switch (option[0])
     {
     case 'P' :
-    case 'p' :
+    case 'p':
       set_proc_local ();
       break;
     case 'N' :
-    case 'n' :
+    case 'n':
       set_node_local ();
       break;
     case 'H' :
-    case 'h' :
+    case 'h':
       if (::scanf ("%s %hu", buf1, &port) <= 0)
         break;
       set_host (ACE_TEXT_CHAR_TO_TCHAR (buf1), port);
@@ -106,15 +106,15 @@ Dump_Restore::handle_input (ACE_HANDLE)
       this->infile_ = ACE_OS::fopen(filename_, ACE_TEXT("r"));
       break;
     case 'B' :
-    case 'b' :
+    case 'b':
       populate (Dump_Restore::BIND);
       break;
     case 'U' :
-    case 'u' :
+    case 'u':
       populate (Dump_Restore::UNBIND);
       break;
     case 'R' :
-    case 'r' :
+    case 'r':
       populate (Dump_Restore::REBIND);
       break;
     case 'D':
@@ -124,10 +124,10 @@ Dump_Restore::handle_input (ACE_HANDLE)
       this->dump ();
       break;
     case 'Q' :
-    case 'q' :
+    case 'q':
       quit ();
       break;
-    default :
+    default:
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Unrecognized command.\n")));
     }
 

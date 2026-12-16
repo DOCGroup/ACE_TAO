@@ -50,8 +50,7 @@ protected:
   /// @name CosEC_ServantBase hooks
   /// @{
   /// Create a local rtec.
-  POA_RtecEventChannelAdmin::EventChannel_ptr
-  create_rtec () override;
+  POA_RtecEventChannelAdmin::EventChannel_ptr create_rtec () override;
 
   /// Activates the rtec.
   void activate_rtec () override;

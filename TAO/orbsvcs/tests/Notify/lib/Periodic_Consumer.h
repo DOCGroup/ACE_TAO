@@ -48,8 +48,8 @@ protected:
   void push_structured_event (
         CosNotification::StructuredEvent const & notification) override;
 
-  void handle_start_event (CosNotification::PropertySeq const& prop_seq);
-  void check_priority (CosNotification::PropertySeq const& prop_seq);
+  void handle_start_event (CosNotification::PropertySeq const & prop_seq);
+  void check_priority (CosNotification::PropertySeq const & prop_seq);
 
   /// @name Data members
   /// @{

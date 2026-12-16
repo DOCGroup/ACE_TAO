@@ -64,7 +64,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+        orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -84,7 +84,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (roundtrip_impl,
                       Roundtrip (orb.in ()),
                       1);
-      PortableServer::ServantBase_var owner_transfer(roundtrip_impl);
+      PortableServer::ServantBase_var owner_transfer (roundtrip_impl);
 
       Test::Roundtrip_var roundtrip =
         roundtrip_impl->_this ();

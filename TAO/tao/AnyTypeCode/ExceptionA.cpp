@@ -19,7 +19,7 @@ namespace TAO
 {
   template<>
   void
-  Any_Dual_Impl_T<CORBA::Exception>::value (CORBA::Exception const & val)
+  Any_Dual_Impl_T<CORBA::Exception>::value (CORBA::Exception const &val)
   {
     this->value_ = val._tao_duplicate ();
   }
@@ -34,7 +34,7 @@ namespace TAO
 
         return true;
       }
-    catch (::CORBA::Exception const&)
+    catch (::CORBA::Exception const &)
       {
       }
 
@@ -51,7 +51,7 @@ namespace TAO
 
         return true;
       }
-    catch (::CORBA::Exception const&)
+    catch (::CORBA::Exception const &)
       {
       }
 

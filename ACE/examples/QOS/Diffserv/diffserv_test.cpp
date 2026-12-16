@@ -91,7 +91,7 @@ const char *dscp_char[]=
 int
 ACE_TMAIN (int argc , ACE_TCHAR *argv[])
 {
-  if(argc != 3)
+  if (argc != 3)
     {
       ACE_DEBUG((LM_DEBUG, "Usage:\n  %s [destination host] [destination port]\n\n", argv[0]));
       ACE_OS::exit(1);
@@ -113,17 +113,17 @@ ACE_TMAIN (int argc , ACE_TCHAR *argv[])
       opt = dscp[i] << 2;
       ret = sock.set_option(IPPROTO_IP, IP_TOS, (int *)&opt, (int)sizeof(opt) );
       if(ret == -1){
-        ACE_DEBUG((LM_DEBUG, "setsockopt error: %m\n"));
+        ACE_DEBUG ((LM_DEBUG, "setsockopt error: %m\n"));
       }
 
       for (int j=0; j<3; j++)
         {
           ret2 = sock.send(buf, std::strlen(buf));
           if(ret2 == -1){
-            ACE_DEBUG((LM_DEBUG, "send error: %m\n"));
+            ACE_DEBUG ((LM_DEBUG, "send error: %m\n"));
           }
           ACE_OS::printf("opt: %u dscp: %u, %s,  setsockopt returned: %d, send returned: %d\n", opt, opt >> 2, dscp_char[i], ret, ret2);
-          ACE_OS::sleep(1);
+          ACE_OS::sleep (1);
         }
     }
 
