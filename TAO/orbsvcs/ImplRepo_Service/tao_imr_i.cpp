@@ -1,3 +1,4 @@
+#include "ImR_IOR_File.h"
 #include "orbsvcs/Log_Macros.h"
 #include "tao_imr_i.h"
 
@@ -1048,27 +1049,12 @@ TAO_IMR_Op_IOR::run ()
 
       ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("%C\n"), ior.c_str ()));
 
-      if (this->filename_.length () > 0)
-      {
-        FILE *file = ACE_OS::fopen (this->filename_.c_str (), "w");
-
-        if (file == 0)
+      if (this->filename_.length () > 0
+          && ImR_IOR_File::write (this->filename_.c_str (), ior.c_str ()) != 0)
         {
-          ORBSVCS_ERROR_RETURN ((LM_ERROR,
-            ACE_TEXT ("Error: Unable to open %s for writing: %p\n"),
-            this->filename_.c_str (), ACE_TEXT ("fopen")),
-            -1);
+          ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Could not write IOR file: %p\n"),
+                                 this->filename_.c_str ()), -1);
         }
-
-        int const write_result = ACE_OS::fprintf (file, "%s", ior.c_str ());
-        int const close_result = ACE_OS::fclose (file);
-        if (write_result < 0 || close_result != 0)
-          {
-            ORBSVCS_ERROR_RETURN ((LM_ERROR,
-              ACE_TEXT ("Error: Unable to write %s\n"),
-              this->filename_.c_str ()), -1);
-          }
-      }
     }
   catch (CORBA::Exception const& ex)
     {

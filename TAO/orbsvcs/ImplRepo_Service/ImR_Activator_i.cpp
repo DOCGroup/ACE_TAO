@@ -1,3 +1,4 @@
+#include "ImR_IOR_File.h"
 #include "orbsvcs/Log_Macros.h"
 #include "ImR_Activator_i.h"
 
@@ -262,18 +263,9 @@ ImR_Activator_i::init_with_orb (CORBA::ORB_ptr orb, const Activator_Options& opt
       // that the activator is ready to go as soon as the ior is written.
       if (opts.ior_filename ().length () > 0)
         {
-          FILE* fp = ACE_OS::fopen (opts.ior_filename ().c_str (), "w");
-          if (fp == nullptr)
+          if (ImR_IOR_File::write (opts.ior_filename ().c_str (), ior.in ()) != 0)
             {
-              ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                                     "(%P|%t) ImR Activator: Could not open file <%s>\n", opts.ior_filename ().c_str ()), -1);
-            }
-          int const write_result = ACE_OS::fprintf (fp, "%s", ior.in ());
-          int const close_result = ACE_OS::fclose (fp);
-          if (write_result < 0 || close_result != 0)
-            {
-              ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                                     ACE_TEXT ("(%P|%t) ImR Activator: Could not write file <%s>\n"),
+              ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Could not write IOR file: %p\n"),
                                      opts.ior_filename ().c_str ()), -1);
             }
         }

@@ -1,3 +1,4 @@
+#include "ImR_IOR_File.h"
 #include "orbsvcs/Log_Macros.h"
 #include "Locator_Repository.h"
 #include "ImR_Locator_i.h"
@@ -123,22 +124,10 @@ Locator_Repository::report_ior (PortableServer::POA_ptr )
 
       if (write_data)
         {
-          std::unique_ptr<FILE, int (*) (FILE *)> fp (
-            ACE_OS::fopen (this->opts_.ior_filename ().c_str (), ACE_TEXT ("w")),
-            ACE_OS::fclose);
-          if (fp == nullptr)
+          if (ImR_IOR_File::write (this->opts_.ior_filename ().c_str (), this->imr_ior_.in ()) != 0)
             {
-              ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) ImR: Could not open file: %s\n"),
-                this->opts_.ior_filename ().c_str ()), -1);
-            }
-          int const write_result = ACE_OS::fprintf (fp.get (), "%s", this->imr_ior_.in ());
-          int const close_result = ACE_OS::fclose (fp.release ());
-          if (write_result < 0 || close_result != 0)
-            {
-              ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) ImR: Could not write file: %s\n"),
-                this->opts_.ior_filename ().c_str ()), -1);
+              ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Could not write IOR file: %p\n"),
+                                     this->opts_.ior_filename ().c_str ()), -1);
             }
         }
     }
