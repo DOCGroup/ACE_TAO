@@ -321,7 +321,7 @@ Options::init (int argc, ACE_TCHAR *argv[])
 {
   // Make an initial pass through and grab the arguments that we recognize.
   // This may also run the commands to install or remove the nt service.
-  int result = this->parse_args (argc, argv);
+  int const result = this->parse_args (argc, argv);
   if (result != 0)
     {
       return result;
@@ -329,7 +329,8 @@ Options::init (int argc, ACE_TCHAR *argv[])
 
   for (int i {}; i < argc; ++i)
     {
-      this->cmdline_ += ACE_CString (ACE_TEXT_ALWAYS_CHAR(argv[i])) + ACE_CString (" ");
+      this->cmdline_ += ACE_TEXT_ALWAYS_CHAR (argv[i]);
+      this->cmdline_ += ' ';
     }
   return 0;
 }
