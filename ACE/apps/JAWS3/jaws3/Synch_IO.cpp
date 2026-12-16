@@ -12,7 +12,7 @@
 static JAWS_Event_Result
 JAWS_synch_send ( ACE_HANDLE handle
                 , ACE_Message_Block *mb
-                , ACE_Time_Value const *tv = 0
+                , ACE_Time_Value const *tv = nullptr
                 )
 {
   JAWS_Event_Result io_result;
@@ -72,7 +72,7 @@ JAWS_Synch_IO::send ( ACE_HANDLE handle
                     )
 {
   JAWS_Event_Result io_result;
-  ACE_Time_Value const *tvp = 0;
+  ACE_Time_Value const *tvp {};
 
   if (ACE_Time_Value::zero < tv)
     tvp = std::addressof (tv);
@@ -102,7 +102,7 @@ JAWS_Synch_IO::recv ( ACE_HANDLE handle
                     )
 {
   JAWS_Event_Result io_result;
-  ACE_Time_Value const *tvp = 0;
+  ACE_Time_Value const *tvp {};
 
   if (ACE_Time_Value::zero < tv)
     tvp = std::addressof (tv);
@@ -153,7 +153,7 @@ JAWS_Synch_IO::transmit ( ACE_HANDLE handle
                         )
 {
   JAWS_Event_Result io_result;
-  ACE_Time_Value const *tvp = 0;
+  ACE_Time_Value const *tvp {};
 
   if (ACE_Time_Value::zero < tv)
     tvp = std::addressof (tv);

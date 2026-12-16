@@ -254,7 +254,7 @@ private:
   int clients_;
 
   /// The reactor
-  ACE_Reactor *reactor_;
+  ACE_Reactor *reactor_ {};
 
   /// Flag to indicate that it is preferable to start a new thread, if possible
   /// rather than become a client leader. In particular when using the no-upcall

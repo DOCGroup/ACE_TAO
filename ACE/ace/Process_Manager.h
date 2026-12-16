@@ -370,7 +370,7 @@ protected:
    * On Win32, this routine is called synchronously, and is passed the
    * HANDLE of the Process that exited, so we can do all our work here
    */
-  int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0) override;
+  int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override;
   /// @}
 
 private:
@@ -388,10 +388,10 @@ private:
     ~Process_Descriptor ();
 
     /// Describes the process itself.
-    ACE_Process *process_;
+    ACE_Process *process_ {};
 
     /// Function to call when process exits
-    ACE_Event_Handler *exit_notify_;
+    ACE_Event_Handler *exit_notify_ {};
 
     /// Dump the state of an object.
     void dump () const;
@@ -447,7 +447,7 @@ private:
 
   /// This event handler is used to notify when a process we control
   /// exits.
-  ACE_Event_Handler *default_exit_handler_;
+  ACE_Event_Handler *default_exit_handler_ {};
 
   /// Singleton pointer.
   static ACE_Process_Manager *instance_;

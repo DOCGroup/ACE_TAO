@@ -43,7 +43,7 @@ print (Test_Data *data)
 static void *
 initialize (TEST_MALLOC *allocator)
 {
-  void *ptr;
+  void *ptr {};
   ACE_ALLOCATOR_RETURN (ptr,
                         allocator->malloc (sizeof (Test_Data)),
                         nullptr);
@@ -53,7 +53,7 @@ initialize (TEST_MALLOC *allocator)
   data1->i2_ = 222;
   data1->i3_ = 333;
 
-  void *gap = nullptr;
+  void *gap {};
   ACE_ALLOCATOR_RETURN (gap,
                         allocator->malloc (sizeof (256)),
                         nullptr);
@@ -151,7 +151,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                &options),
                   1);
   std::unique_ptr <TEST_MALLOC> allocator (ptr);
-  void *data = nullptr;
+  void *data {};
 
   // This is the first time in, so we allocate the memory and bind it
   // to the name "foo".

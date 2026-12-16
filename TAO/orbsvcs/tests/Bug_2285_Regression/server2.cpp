@@ -48,7 +48,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      Server_ORBInitializer2 *temp_initializer = 0;
+      Server_ORBInitializer2 *temp_initializer {};
       ACE_NEW_RETURN (temp_initializer,
                       Server_ORBInitializer2,
                       -1);  // No exceptions yet!
@@ -100,7 +100,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (parse_args (argc, argv) != 0)
         return -1;
 
-      Hello *hello_impl = 0;
+      Hello *hello_impl {};
       ACE_NEW_RETURN (hello_impl,
                       Hello (orb.in (), Test::Hello::_nil (), my_id_number),
                       -1);

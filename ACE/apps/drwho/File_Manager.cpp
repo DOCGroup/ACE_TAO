@@ -20,7 +20,7 @@ File_Manager::File_Manager ()
 int
 File_Manager::open_file (char const *filename)
 {
-  return filename == 0
+  return filename == nullptr
     ? this->open_passwd_file ()
     : this->open_friends_file (filename);
 }
@@ -81,12 +81,12 @@ File_Manager::open_passwd_file ()
   passwd *pwent;
 
   for (ACE_OS::setpwent ();
-       (pwent = ACE_OS::getpwent ()) != 0; )
+       (pwent = ACE_OS::getpwent ()) != nullptr; )
     if (*pwent->pw_gecos != '\0')
       {
         char *cp = ACE_OS::strchr (pwent->pw_gecos, ',');
 
-        if (cp != 0)
+        if (cp != nullptr)
           *cp = '\0';
 
         ACE_OS::fprintf (fp,
@@ -129,7 +129,7 @@ File_Manager::open_friends_file (char const *filename)
       directory[0] = '\0';
 
       char const *home = ACE_OS::getenv ("HOME");
-      if (home != 0)
+      if (home != nullptr)
         {
           ACE_OS::strcat (directory, home);
           ACE_OS::strcat (directory, "/");

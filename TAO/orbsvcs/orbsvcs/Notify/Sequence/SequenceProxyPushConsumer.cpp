@@ -34,7 +34,7 @@ void
 TAO_Notify_SequenceProxyPushConsumer::connect_sequence_push_supplier (CosNotifyComm::SequencePushSupplier_ptr push_supplier)
 {
   // Convert Supplier to Base Type
-  TAO_Notify_SequencePushSupplier *supplier;
+  TAO_Notify_SequencePushSupplier *supplier {};
   ACE_NEW_THROW_EX (supplier,
                     TAO_Notify_SequencePushSupplier (this),
                     CORBA::NO_MEMORY ());

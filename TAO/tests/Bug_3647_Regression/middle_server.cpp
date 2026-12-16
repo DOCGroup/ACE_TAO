@@ -36,7 +36,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("vo:k:s:t:"));
   int c;
   ACE_TCHAR const *sname = ACE_TEXT("NONE");
-  ACE_TCHAR const *stimeout = 0;
+  ACE_TCHAR const *stimeout {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -82,11 +82,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
     return -1;
   }
 
-  if (stimeout != 0)
+  if (stimeout != nullptr)
     {
-      ACE_TCHAR *end;
+      ACE_TCHAR *end {};
       long tmp = ACE_OS::strtol(stimeout, &end, 10);
-      if (end == 0 || *end != '\0')
+      if (end == nullptr || *end != '\0')
         {
           usage(argv[0], ACE_TEXT("Invalid timeout value"));
           return -1;

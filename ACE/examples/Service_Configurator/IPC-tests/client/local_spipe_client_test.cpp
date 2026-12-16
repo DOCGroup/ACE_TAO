@@ -9,7 +9,7 @@
 
 #if defined (ACE_HAS_STREAM_PIPES)
 
-static ACE_TCHAR *program_name;
+static ACE_TCHAR *program_name {};
 
 // debug state on or off
 static int debug = 0;
@@ -72,7 +72,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   //FUZZ: disable check_for_lack_ACE_OS
   ACE_Mem_Map mmap (file_name);
-  void *cp;
+  void *cp {};
 
   if (mmap (cp) == -1)
   //FUZZ: enable check_for_lack_ACE_OS

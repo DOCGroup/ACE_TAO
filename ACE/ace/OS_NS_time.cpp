@@ -24,10 +24,10 @@ ACE_OS::localtime_r (const time_t *t, struct tm *res)
   ACE_OS_GUARD
 
   ACE_UNUSED_ARG (res);
-  struct tm * res_ptr = nullptr;
+  struct tm * res_ptr {};
   ACE_OSCALL (::localtime (t), struct tm *, res_ptr);
-  if (res_ptr == 0)
-    return 0;
+  if (res_ptr == nullptr)
+    return nullptr;
   else
     {
       *res = *res_ptr;

@@ -31,8 +31,8 @@ public:
   char const *value () const;
 
 private:
-  char const *header_;
-  char const *value_;
+  char const *header_ {};
+  char const *value_ {};
 };
 
 /**

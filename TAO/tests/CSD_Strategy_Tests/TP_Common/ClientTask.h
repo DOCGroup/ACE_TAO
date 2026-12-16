@@ -20,7 +20,7 @@ public:
 
   void add_engine(ClientEngine* engine);
 
-  int open(void* arg = 0) override;
+  int open(void* arg = nullptr) override;
   int svc() override;
   int close(u_long) override;
 

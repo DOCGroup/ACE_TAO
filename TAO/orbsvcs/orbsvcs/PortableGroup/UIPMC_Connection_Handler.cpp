@@ -20,8 +20,8 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_UIPMC_Connection_Handler::TAO_UIPMC_Connection_Handler (ACE_Thread_Manager *t)
-  : TAO_UIPMC_SVC_HANDLER (t, 0 , 0),
-    TAO_Connection_Handler (0),
+  : TAO_UIPMC_SVC_HANDLER (t, nullptr , nullptr),
+    TAO_Connection_Handler (nullptr),
     dscp_codepoint_ (IPDSFIELD_DSCP_DEFAULT << 2),
     send_hi_water_mark_ (0u)
 {
@@ -34,12 +34,12 @@ TAO_UIPMC_Connection_Handler::TAO_UIPMC_Connection_Handler (ACE_Thread_Manager *
 }
 
 TAO_UIPMC_Connection_Handler::TAO_UIPMC_Connection_Handler (TAO_ORB_Core *orb_core)
-  : TAO_UIPMC_SVC_HANDLER (orb_core->thr_mgr (), 0, 0),
+  : TAO_UIPMC_SVC_HANDLER (orb_core->thr_mgr (), nullptr, nullptr),
     TAO_Connection_Handler (orb_core),
     dscp_codepoint_ (IPDSFIELD_DSCP_DEFAULT << 2),
     send_hi_water_mark_ (0u)
 {
-  TAO_UIPMC_Transport* specific_transport = nullptr;
+  TAO_UIPMC_Transport* specific_transport {};
   ACE_NEW(specific_transport,
           TAO_UIPMC_Transport (this, orb_core));
 

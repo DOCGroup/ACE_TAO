@@ -66,7 +66,7 @@ protected:
   TAO_CEC_EventChannel_Attributes *attributes_;
 
   /// Factory used to configure the Event Service strategies.
-  TAO_CEC_Factory *factory_;
+  TAO_CEC_Factory *factory_ {};
 
   /// The Event Service implementation class.
   TAO_CEC_EventChannel *ec_impl_;

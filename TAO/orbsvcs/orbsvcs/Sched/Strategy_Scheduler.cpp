@@ -78,7 +78,7 @@ ACE_Strategy_Scheduler::assign_priorities (
   dispatches[0]->priority (current_scheduler_priority);
 
   // Store the dispatch configuration for the highest priority level.
-  Config_Info *config_ptr;
+  Config_Info *config_ptr {};
   ACE_NEW_RETURN (config_ptr, Config_Info, ST_VIRTUAL_MEMORY_EXHAUSTED);
   config_ptr->preemption_priority = current_scheduler_priority;
   config_ptr->thread_priority = current_OS_priority;
@@ -419,7 +419,7 @@ ACE_Strategy_Scheduler::schedule_timeline_entry (
   // Initialize last stop time to arrival time of the dispatch.
   Time last_stop = dispatch_entry.arrival ();
 
-  TimeLine_Entry *last_entry = nullptr;
+  TimeLine_Entry *last_entry {};
   TimeLine_Entry *current_entry = nullptr;
   ACE_Ordered_MultiSet_Iterator <TimeLine_Entry_Link> iter (*timeline_);
   for (iter.first (); (remaining_time > 0U) && (iter.done () == 0);
@@ -485,7 +485,7 @@ ACE_Strategy_Scheduler::schedule_timeline_entry (
 
       // Remove entries corresponding to the rescheduled
       // dispatch from the timeline and destroy them.
-      TimeLine_Entry *next_remove_entry = nullptr;
+      TimeLine_Entry *next_remove_entry {};
       while (remove_entry)
       {
         next_remove_entry = remove_entry->next ();
@@ -572,7 +572,7 @@ ACE_Strategy_Scheduler::schedule_timeline_entry (
 template <class STRATEGY> ACE_Strategy_Scheduler *
 ACE_Strategy_Scheduler_Factory<STRATEGY>::create (RtecScheduler::Preemption_Priority_t minimum_critical_priority)
 {
-  ACE_Strategy_Scheduler *the_scheduler = nullptr;
+  ACE_Strategy_Scheduler *the_scheduler {};
   STRATEGY *the_strategy;
 
   ACE_NEW_RETURN(the_strategy, STRATEGY(minimum_critical_priority), nullptr);

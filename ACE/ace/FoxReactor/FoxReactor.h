@@ -36,7 +36,7 @@ public:
   ACE_FoxReactor (FXApp* a=nullptr,
                  size_t size = DEFAULT_SIZE,
                  bool restart = false,
-                 ACE_Sig_Handler * = 0);
+                 ACE_Sig_Handler * = nullptr);
   ~ACE_FoxReactor () override;
 
   void fxapplication(FXApp* a);
@@ -90,7 +90,7 @@ private:
   /// in the Reactor's Timer_Queue.
   void reset_timeout ();
 
-  FXApp *fxapp;
+  FXApp *fxapp {};
 
   /// Deny access since member-wise won't work...
   ACE_FoxReactor (const ACE_FoxReactor &);

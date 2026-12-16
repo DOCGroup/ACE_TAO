@@ -92,13 +92,13 @@ private:
   RB_Tree_Node_Color color_;
 
   /// Pointer to node's parent.
-  ACE_RB_Tree_Node<EXT_ID, INT_ID> *parent_;
+  ACE_RB_Tree_Node<EXT_ID, INT_ID> *parent_ {};
 
   /// Pointer to node's left child.
-  ACE_RB_Tree_Node<EXT_ID, INT_ID> *left_;
+  ACE_RB_Tree_Node<EXT_ID, INT_ID> *left_ {};
 
   /// Pointer to node's right child.
-  ACE_RB_Tree_Node<EXT_ID, INT_ID> *right_;
+  ACE_RB_Tree_Node<EXT_ID, INT_ID> *right_ {};
 };
 
 class ACE_RB_Tree_Base
@@ -566,7 +566,7 @@ private:
   ACE_LOCK lock_;
 
   /// The root of the tree.
-  ACE_RB_Tree_Node<EXT_ID, INT_ID> *root_;
+  ACE_RB_Tree_Node<EXT_ID, INT_ID> *root_ {};
 
   /// Comparison functor for comparing nodes in the tree.
   COMPARE_KEYS compare_keys_;
@@ -663,10 +663,10 @@ protected:
   void dump_i () const;
 
   /// Reference to the ACE_RB_Tree over which we're iterating.
-  ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK> const *tree_;
+  ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK> const *tree_ {};
 
   /// Pointer to the node currently under the iterator.
-  ACE_RB_Tree_Node <EXT_ID, INT_ID> *node_;
+  ACE_RB_Tree_Node <EXT_ID, INT_ID> *node_ {};
 };
 
 /**

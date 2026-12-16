@@ -606,8 +606,8 @@ public:
    */
   static void init_hook (ACE_OS_Log_Msg_Attributes &attributes
 # if defined (ACE_HAS_WIN32_STRUCTURED_EXCEPTIONS)
-                         , ACE_SEH_EXCEPT_HANDLER selector = 0
-                         , ACE_SEH_EXCEPT_HANDLER handler = 0
+                         , ACE_SEH_EXCEPT_HANDLER selector = nullptr
+                         , ACE_SEH_EXCEPT_HANDLER handler = nullptr
 # endif /* ACE_HAS_WIN32_STRUCTURED_EXCEPTIONS */
                          );
 
@@ -643,14 +643,14 @@ private:
   /// The log message, which resides in thread-specific storage.  Note
   /// that only the current log message is stored here -- it will be
   /// overwritten by the subsequent call to log().
-  ACE_TCHAR* msg_; // Add one for NUL-terminator.
+  ACE_TCHAR* msg_ {}; // Add one for NUL-terminator.
 
   /// Indicates whether we should restart system calls that are
   /// interrupted.
   bool restart_;
 
   /// The ostream where logging messages can be written.
-  ACE_OSTREAM_TYPE *ostream_;
+  ACE_OSTREAM_TYPE *ostream_ {};
 
   /// This pointer is 0 if we are not reference counting (the user has not
   /// passed "true" for the delete_ostream argument to msg_ostream).
@@ -662,7 +662,7 @@ private:
   Atomic_ULong *ostream_refcount_;
 
   /// The callback object.
-  ACE_Log_Msg_Callback *msg_callback_;
+  ACE_Log_Msg_Callback *msg_callback_ {};
 
   /// Depth of the nesting for printing traces.
   int trace_depth_;
@@ -679,7 +679,7 @@ private:
    * thread descriptor of the thread.  This can be used to rapidly
    * access all thread data kept in ACE_Thread_Descriptor.
    */
-  ACE_Thread_Descriptor *thr_desc_;
+  ACE_Thread_Descriptor *thr_desc_ {};
 
   /**
    * Keeps track of all the per-thread ACE_Log_Priority values that

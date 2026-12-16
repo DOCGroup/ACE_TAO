@@ -26,7 +26,7 @@ TAO_OC_Endpoint_Selector_Factory::init (int argc, ACE_TCHAR *argv[])
           count < argc-1)
         {
           ++count;
-          long const ms = ACE_OS::strtol(argv[count],0,10);
+          long const ms = ACE_OS::strtol(argv[count],nullptr,10);
           connect_timeout.msec (ms);
         }
     }

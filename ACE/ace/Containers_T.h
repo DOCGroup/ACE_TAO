@@ -486,7 +486,7 @@ private:
   void copy_all_nodes (ACE_Unbounded_Stack<T> const &s);
 
   /// Head of the linked list of Nodes.
-  ACE_Node<T> *head_;
+  ACE_Node<T> *head_ {};
 
   /// Current size of the stack.
   size_t cur_size_;
@@ -630,7 +630,7 @@ protected:
   void dump_i () const;
 
   /// Remember where we are.
-  T *current_;
+  T *current_ {};
 
   ACE_Double_Linked_List<T> const *dllist_;
 };
@@ -1685,7 +1685,7 @@ private:
   };
 
   /// Holds the contents of the set.
-  Search_Structure *search_structure_;
+  Search_Structure *search_structure_ {};
 
   /// Current size of the set.
   size_t cur_size_;
@@ -1910,10 +1910,10 @@ private:
   void copy_nodes (ACE_Ordered_MultiSet<T> const &);
 
   /// Head of the bilinked list of Nodes.
-  ACE_DNode<T> *head_;
+  ACE_DNode<T> *head_ {};
 
   /// Head of the bilinked list of Nodes.
-  ACE_DNode<T> *tail_;
+  ACE_DNode<T> *tail_ {};
 
   /// Current size of the set.
   size_t cur_size_;

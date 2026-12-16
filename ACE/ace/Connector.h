@@ -122,7 +122,7 @@ private:
   SVC_HANDLER *svc_handler_;
 
   /// Same as svc_handler_ if svc_handler_ is reference counted.
-  SVC_HANDLER *cleanup_svc_handler_;
+  SVC_HANDLER *cleanup_svc_handler_ {};
 
   /// Associated timer id.
   long timer_id_;
@@ -540,21 +540,21 @@ protected:
   // = Strategy objects.
 
   /// Creation strategy for an Connector.
-  CREATION_STRATEGY *creation_strategy_;
+  CREATION_STRATEGY *creation_strategy_ {};
 
   /// True if Connector created the creation strategy and thus should
   /// delete it, else false.
   bool delete_creation_strategy_;
 
   /// Connect strategy for a Connector.
-  CONNECT_STRATEGY *connect_strategy_;
+  CONNECT_STRATEGY *connect_strategy_ {};
 
   /// True if Connector created the connect strategy and thus should
   /// delete it, else false.
   bool delete_connect_strategy_;
 
   /// Concurrency strategy for a Connector.
-  CONCURRENCY_STRATEGY *concurrency_strategy_;
+  CONCURRENCY_STRATEGY *concurrency_strategy_ {};
 
   /// True if Connector created the concurrency strategy and thus should
   /// delete it, else false.

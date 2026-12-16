@@ -73,7 +73,7 @@ Async_Timer_Queue::dump ()
   // signals cannot occur while it is running.
 
   for (ACE_Timer_Heap_Iterator iter (this->tq_.timer_queue ());
-       iter.item () != 0;
+       iter.item () != nullptr;
        iter.next ())
     iter.item ()->dump ();
 
@@ -108,7 +108,7 @@ Async_Timer_Queue::cancel (long timer_id)
 {
   ACE_DEBUG ((LM_DEBUG, "canceling %d\n", timer_id));
 
-  void const *act = nullptr;
+  void const *act {};
 
   if (this->tq_.cancel (timer_id, &act) == -1)
     ACE_ERROR ((LM_ERROR, "%p\n", "cancel_timer"));

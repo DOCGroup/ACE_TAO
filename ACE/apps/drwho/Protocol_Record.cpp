@@ -13,7 +13,7 @@ Protocol_Record::~Protocol_Record ()
                 "disposing Protocol_Record\n"));
 
   for (Drwho_Node *np = this->get_drwho_list ();
-       np != 0; )
+       np != nullptr; )
     {
       Drwho_Node *t = np;
       np = np->next_;

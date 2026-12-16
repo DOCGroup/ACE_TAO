@@ -111,7 +111,7 @@ namespace TAO
 
   private:
     /// The transport that needs to be cached.
-    transport_type *transport_;
+    transport_type *transport_ {};
 
     /// The state of the handle
     Cache_Entries_State recycle_state_;
@@ -174,7 +174,7 @@ namespace TAO
 
   private:
     /// A property object that we represent.
-    transport_descriptor_type *transport_property_;
+    transport_descriptor_type *transport_property_ {};
 
     /// Do we need to delete transport_property?
     bool is_delete_;

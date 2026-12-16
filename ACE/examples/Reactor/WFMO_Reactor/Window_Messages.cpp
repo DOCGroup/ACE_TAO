@@ -20,7 +20,7 @@
 class Event_Handler : public ACE_Event_Handler
 {
 public:
-  int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0);
+  int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr);
 
   ACE_Auto_Event handle_;
   int iterations_;
@@ -37,7 +37,7 @@ Event_Handler::handle_signal (int, siginfo_t *, ucontext_t *)
   return 0;
 }
 
-static Event_Handler *global_event_handler;
+static Event_Handler *global_event_handler {};
 
 void WINAPI
 timer_callback (HWND,
@@ -70,7 +70,7 @@ ACE_TMAIN (int, ACE_TCHAR*[])
   ACE_Time_Value timeout (1);
   result =
     ACE_Utils::truncate_cast<int> (
-      ::SetTimer (0,                         // handle of window for timer messages
+      ::SetTimer (nullptr,                         // handle of window for timer messages
                   0,                             // timer identifier
                   timeout.msec (),               // time-out value
                   (TIMERPROC) &timer_callback)); // address of timer procedure

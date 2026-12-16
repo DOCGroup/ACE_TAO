@@ -25,10 +25,10 @@ class Client :
   using super = ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>;
 
 public:
-  Client () : notifier_ (0, this, ACE_Event_Handler::WRITE_MASK)
+  Client () : notifier_ (nullptr, this, ACE_Event_Handler::WRITE_MASK)
       {}
 
-  int open (void * = 0) override;
+  int open (void * = nullptr) override;
 
   // Called when input is available from the client.
   int handle_input (ACE_HANDLE fd = ACE_INVALID_HANDLE) override;
@@ -38,7 +38,7 @@ public:
 
   // Called when a timer expires.
   int handle_timeout (ACE_Time_Value const &current_time,
-                      void const *act = 0) override;
+                      void const *act = nullptr) override;
 
 private:
   enum { ITERATIONS = 5 };

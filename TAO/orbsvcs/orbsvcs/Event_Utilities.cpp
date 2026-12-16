@@ -33,7 +33,7 @@ ACE_ConsumerQOS_Factory::start_conjunction_group (int nchildren)
 {
   int l = qos_.dependencies.length ();
   qos_.dependencies.length (l + 1);
-  if (this->event_initializer_ != 0)
+  if (this->event_initializer_ != nullptr)
     (*this->event_initializer_) (qos_.dependencies[l].event);
   qos_.dependencies[l].event.header.type = ACE_ES_CONJUNCTION_DESIGNATOR;
   qos_.dependencies[l].event.header.source = nchildren;
@@ -47,7 +47,7 @@ ACE_ConsumerQOS_Factory::start_disjunction_group (int nchildren)
 {
   int l = qos_.dependencies.length ();
   qos_.dependencies.length (l + 1);
-  if (this->event_initializer_ != 0)
+  if (this->event_initializer_ != nullptr)
     (*this->event_initializer_) (qos_.dependencies[l].event);
   qos_.dependencies[l].event.header.type = ACE_ES_DISJUNCTION_DESIGNATOR;
   qos_.dependencies[l].event.header.source = nchildren;
@@ -61,7 +61,7 @@ ACE_ConsumerQOS_Factory::start_logical_and_group (int nchildren)
 {
   int l = qos_.dependencies.length ();
   qos_.dependencies.length (l + 1);
-  if (this->event_initializer_ != 0)
+  if (this->event_initializer_ != nullptr)
     (*this->event_initializer_) (qos_.dependencies[l].event);
   qos_.dependencies[l].event.header.type = ACE_ES_LOGICAL_AND_DESIGNATOR;
   qos_.dependencies[l].event.header.source = nchildren;
@@ -75,7 +75,7 @@ ACE_ConsumerQOS_Factory::start_negation ()
 {
   int l = qos_.dependencies.length ();
   qos_.dependencies.length (l + 1);
-  if (this->event_initializer_ != 0)
+  if (this->event_initializer_ != nullptr)
     (*this->event_initializer_) (qos_.dependencies[l].event);
   qos_.dependencies[l].event.header.type = ACE_ES_NEGATION_DESIGNATOR;
   qos_.dependencies[l].rt_info = 0;
@@ -89,7 +89,7 @@ ACE_ConsumerQOS_Factory::start_bitmask (CORBA::ULong source_mask,
 {
   int l = qos_.dependencies.length ();
   qos_.dependencies.length (l + 2);
-  if (this->event_initializer_ != 0)
+  if (this->event_initializer_ != nullptr)
     {
       (*this->event_initializer_) (qos_.dependencies[l].event);
       (*this->event_initializer_) (qos_.dependencies[l + 1].event);
@@ -113,7 +113,7 @@ ACE_ConsumerQOS_Factory::insert (RtecEventChannelAdmin::Dependency const &subscr
     {
       int l = qos_.dependencies.length ();
       qos_.dependencies.length (l + 1);
-      if (this->event_initializer_ != 0)
+      if (this->event_initializer_ != nullptr)
         (*this->event_initializer_) (qos_.dependencies[l].event);
       qos_.dependencies[l].rt_info = 0;
       qos_.dependencies[l].event.header.type = ACE_ES_GLOBAL_DESIGNATOR;
@@ -186,7 +186,7 @@ ACE_SupplierQOS_Factory::insert (RtecEventComm::EventSourceID sid,
   // set
   this->qos_.publications.length (l + 1);
 
-  if (this->event_initializer_ != 0)
+  if (this->event_initializer_ != nullptr)
     (*this->event_initializer_) (qos_.publications[l].event);
   this->qos_.publications[l].event.header.source = sid;
   this->qos_.publications[l].event.header.type = type;

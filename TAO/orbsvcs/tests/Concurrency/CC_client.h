@@ -102,7 +102,7 @@ private:
   int argc_;
 
   /// The arguments from the command line.
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 
   /// Flag to tell the client whether to use the naming service or not
   /// to find the concurrency control factory.
@@ -116,13 +116,13 @@ private:
 
   /// Parameters to the extended tests. The parameters are of the
   /// following format: <test>:<parm1>:<parm2>...
-  ACE_TCHAR *extended_tests_params_;
+  ACE_TCHAR *extended_tests_params_ {};
 
   /// Flag to tell whethter to use a script file to run the tests.
   int use_script_file_;
 
   /// The script file to run
-  ACE_TCHAR *script_file_;
+  ACE_TCHAR *script_file_ {};
 
   /// Prints out the options to the program.
   void print_usage ();

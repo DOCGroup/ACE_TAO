@@ -30,7 +30,7 @@ HTTP_URL::send_request ()
     + 1 // NUL byte
     + 16; // Protocol filler...
 
-  char *command;
+  char *command {};
   ACE_NEW_RETURN (command,
                   char[commandsize],
                   -1);

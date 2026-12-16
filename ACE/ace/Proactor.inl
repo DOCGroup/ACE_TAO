@@ -6,7 +6,7 @@ ACE_Proactor::run_event_loop ()
   ACE_TRACE ("ACE_Proactor::run_event_loop");
   ACE_Proactor * const p = ACE_Proactor::instance ();
 
-  if (p == 0)
+  if (p == nullptr)
     return -1;
 
   return p->proactor_run_event_loop (ACE_Proactor::check_reconfiguration);
@@ -18,7 +18,7 @@ ACE_Proactor::run_event_loop (ACE_Time_Value &tv)
   ACE_TRACE ("ACE_Proactor::run_event_loop (tv)");
   ACE_Proactor * const p = ACE_Proactor::instance ();
 
-  if (p == 0)
+  if (p == nullptr)
     return -1;
 
   return p->proactor_run_event_loop
@@ -31,7 +31,7 @@ ACE_Proactor::reset_event_loop()
   ACE_TRACE ("ACE_Proactor::reset_event_loop");
   ACE_Proactor * const p = ACE_Proactor::instance ();
 
-  if (p == 0)
+  if (p == nullptr)
     return -1;
 
   return p->proactor_reset_event_loop ();
@@ -43,7 +43,7 @@ ACE_Proactor::end_event_loop ()
   ACE_TRACE ("ACE_Proactor::end_event_loop");
   ACE_Proactor * const p = ACE_Proactor::instance ();
 
-  if (p == 0)
+  if (p == nullptr)
     return -1;
 
   return p->proactor_end_event_loop ();
@@ -55,7 +55,7 @@ ACE_Proactor::event_loop_done ()
   ACE_TRACE ("ACE_Proactor::event_loop_done");
   ACE_Proactor * const p = ACE_Proactor::instance ();
 
-  if (p == 0)
+  if (p == nullptr)
     return -1;
 
   return p->proactor_event_loop_done ();
@@ -67,7 +67,7 @@ ACE_Proactor::post_wakeup_completions (int how_many)
   ACE_TRACE ("ACE_Proactor::post_wakeup_completions");
   ACE_Proactor * const p = ACE_Proactor::instance ();
 
-  if (p == 0)
+  if (p == nullptr)
     return -1;
 
   return p->proactor_post_wakeup_completions (how_many);

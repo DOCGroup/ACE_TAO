@@ -39,10 +39,10 @@ namespace ACE
 
         INetConnectionKey const& ikey = dynamic_cast<INetConnectionKey const&> (key);
 
-        SessionHolder* session_holder = 0;
+        SessionHolder* session_holder {};
         ACE_NEW_RETURN (session_holder,
                         SessionHolder (),
-                        0);
+                        nullptr);
         std::unique_ptr<SessionHolder> session_safe_ref (session_holder);
 
         (*session_holder)->set_host (ikey.host (), ikey.port ());
@@ -52,7 +52,7 @@ namespace ACE
             return session_safe_ref.release ();
           }
 
-        return 0;
+        return nullptr;
       }
 
     ClientRequestHandler::Authentication::Authentication (
@@ -102,11 +102,11 @@ namespace ACE
     ACE_CString const ClientRequestHandler::empty_;
 
     ClientRequestHandler::ClientRequestHandler (bool passive_mode)
-      : session_ (0),
+      : session_ (nullptr),
         use_passive_mode_ (passive_mode),
         active_port_ (0),
-        out_data_stream_ (0),
-        in_data_stream_ (0),
+        out_data_stream_ (nullptr),
+        in_data_stream_ (nullptr),
         transfer_active_ (false)
       {
         this->out_data_stream_.set_interceptor (*this);
@@ -200,7 +200,7 @@ namespace ACE
       {
         static const SessionFactory session_factory;
 
-        ACE::INet::ConnectionHolder* pch = 0;
+        ACE::INet::ConnectionHolder* pch {};
         if (this->connection_cache ().claim_connection (INetConnectionKey (host, port),
                                                         pch,
                                                         session_factory))
@@ -238,7 +238,7 @@ namespace ACE
                 INetConnectionKey (this->session ()->get_host (),
                                    this->session ()->get_port ()),
                 this->session_);
-            this->session_ = 0;
+            this->session_ = nullptr;
           }
       }
 
@@ -250,7 +250,7 @@ namespace ACE
                 INetConnectionKey (this->session ()->get_host (),
                                    this->session ()->get_port ()),
                 this->session_);
-            this->session_ = 0;
+            this->session_ = nullptr;
           }
       }
 
@@ -336,7 +336,7 @@ namespace ACE
                 return this->open_data_connection (Request::FTP_RETR, path);
               }
           }
-        return 0;
+        return nullptr;
       }
 
     ClientRequestHandler::stream_type*
@@ -346,14 +346,14 @@ namespace ACE
           {
             return this->open_data_connection (Request::FTP_STOR, path);
           }
-        return 0;
+        return nullptr;
       }
 
     bool ClientRequestHandler::finish_transfer ()
       {
         if (transfer_active_)
           {
-            stream_type* old_stream = dynamic_cast<stream_type*> (this->in_data_stream_.set_stream (0));
+            stream_type* old_stream = dynamic_cast<stream_type*> (this->in_data_stream_.set_stream (nullptr));
             if (old_stream)
               {
                 // decrease ref count to 1
@@ -361,7 +361,7 @@ namespace ACE
                 // also removes last ref count on stream handler
                 delete old_stream;
               }
-            old_stream = dynamic_cast<stream_type*> (this->out_data_stream_.set_stream (0));
+            old_stream = dynamic_cast<stream_type*> (this->out_data_stream_.set_stream (nullptr));
               {
                 // decrease ref count to 1
                 const_cast<connection_type&> (old_stream->stream ()).remove_reference ();
@@ -386,14 +386,14 @@ namespace ACE
             if (this->response_.status () == 426)
               this->session ()->receive_response (this->response_);
 
-            stream_type* old_stream = dynamic_cast<stream_type*> (this->in_data_stream_.set_stream (0));
+            stream_type* old_stream = dynamic_cast<stream_type*> (this->in_data_stream_.set_stream (nullptr));
               {
                 // decrease ref count to 1
                 const_cast<connection_type&> (old_stream->stream ()).remove_reference ();
                 // also removes last ref count on stream handler
                 delete old_stream;
               }
-            old_stream = dynamic_cast<stream_type*> (this->out_data_stream_.set_stream (0));
+            old_stream = dynamic_cast<stream_type*> (this->out_data_stream_.set_stream (nullptr));
               {
                 // decrease ref count to 1
                 const_cast<connection_type&> (old_stream->stream ()).remove_reference ();
@@ -445,12 +445,12 @@ namespace ACE
                 connector_type connector;
 
                 // create connection object (stream handler)
-                SessionHolder::session_type::connection_type* data_connection = 0;
+                SessionHolder::session_type::connection_type* data_connection {};
                 ACE_NEW_NORETURN (data_connection,
                                 SessionHolder::session_type::connection_type(sync_opt));
-                if (data_connection == 0)
+                if (data_connection == nullptr)
                   {
-                    return 0;
+                    return nullptr;
                   }
 
                 // connect to data connection address
@@ -468,7 +468,7 @@ namespace ACE
                     // as the connection was dynamically allocated
                     // the connector causes it to be destroyed after
                     // the connection failure
-                    return 0;
+                    return nullptr;
                   }
 
                 // enable ref counting so we can control when to destroy
@@ -476,7 +476,7 @@ namespace ACE
                     ACE_Event_Handler::Reference_Counting_Policy::ENABLED);
 
                 // create io stream for connection
-                stream_type* data_stream = 0;
+                stream_type* data_stream {};
                 ACE_NEW_NORETURN (data_stream,
                                   stream_type (data_connection));
                 if (data_stream)
@@ -515,17 +515,17 @@ namespace ACE
                     this->process_command (cmd, arg) == Response::PRELIM_OK)
                   {
                     // create connection object (stream handler)
-                    SessionHolder::session_type::connection_type* data_connection = 0;
+                    SessionHolder::session_type::connection_type* data_connection {};
                     ACE_NEW_NORETURN (data_connection,
                                     SessionHolder::session_type::connection_type(sync_opt));
-                    if (data_connection == 0)
+                    if (data_connection == nullptr)
                       {
-                        return 0;
+                        return nullptr;
                       }
 
                     // accept data connection from peer
                     if (acceptor.accept (data_connection,
-                                         0,
+                                         nullptr,
                                          ACE_Synch_Options (ACE_Synch_Options::USE_TIMEOUT,
                                                             this->session ()->timeout ())) == -1)
                       {
@@ -539,7 +539,7 @@ namespace ACE
                         // as the connection was dynamically allocated
                         // the acceptor causes it to be destroyed after
                         // the connection failure
-                        return 0;
+                        return nullptr;
                       }
 
                     // enable ref counting so we can control when to destroy
@@ -547,7 +547,7 @@ namespace ACE
                         ACE_Event_Handler::Reference_Counting_Policy::ENABLED);
 
                     // create io stream for connection
-                    stream_type* data_stream = 0;
+                    stream_type* data_stream {};
                     ACE_NEW_NORETURN (data_stream,
                                       stream_type (data_connection));
                     if (data_stream)
@@ -559,7 +559,7 @@ namespace ACE
                   }
               }
           }
-        return 0;
+        return nullptr;
       }
 
     bool
@@ -657,7 +657,7 @@ namespace ACE
       {
         ACE::IOS::CString_OStream arg;
         char ip_buf[128];
-        if (addr.get_host_addr (ip_buf, sizeof(ip_buf)) == 0)
+        if (addr.get_host_addr (ip_buf, sizeof(ip_buf)) == nullptr)
           {
             return false;
           }

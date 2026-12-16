@@ -47,10 +47,10 @@ int
 TAO::HTIOP::Protocol_Factory::init (int argc,
                                   ACE_TCHAR* argv[])
 {
-  ACE_TCHAR const * config_file = nullptr;
-  ACE_TCHAR const * persist_file = nullptr;
+  ACE_TCHAR const * config_file {};
+  ACE_TCHAR const * persist_file {};
   unsigned proxy_port = 0;
-  ACE_TCHAR const * proxy_host = nullptr;
+  ACE_TCHAR const * proxy_host {};
 
   ACE_stat statbuf;
   int use_registry = 0;
@@ -113,22 +113,22 @@ TAO::HTIOP::Protocol_Factory::init (int argc,
 TAO_Acceptor *
 TAO::HTIOP::Protocol_Factory::make_acceptor ()
 {
-  TAO_Acceptor *acceptor = nullptr;
+  TAO_Acceptor *acceptor {};
 
   ACE_NEW_RETURN (acceptor,
                   TAO::HTIOP::Acceptor (this->ht_env_,
                                         this->inside_),
-                  0);
+                  nullptr);
   return acceptor;
 }
 
 TAO_Connector *
 TAO::HTIOP::Protocol_Factory::make_connector ()
 {
-  TAO_Connector *connector = nullptr;
+  TAO_Connector *connector {};
   ACE_NEW_RETURN (connector,
                   TAO::HTIOP::Connector (this->ht_env_),
-                  0);
+                  nullptr);
   return connector;
 }
 

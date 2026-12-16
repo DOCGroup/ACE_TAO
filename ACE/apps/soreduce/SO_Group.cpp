@@ -94,7 +94,7 @@ SO_Group::add_executable (char const * path)
     line[len] = 0;
     char * dot = ACE_OS::strchr (line,'.');
 
-    if (dot != 0)
+    if (dot != nullptr)
       {
         *dot = 0;
       }

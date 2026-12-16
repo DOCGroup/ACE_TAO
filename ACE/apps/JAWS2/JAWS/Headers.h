@@ -24,8 +24,8 @@
 class JAWS_Export JAWS_Header_Data
 {
 public:
-  JAWS_Header_Data (char const *name, char const *value = 0, int type = 0);
-  JAWS_Header_Data (char const *name, int type, char const *value = 0);
+  JAWS_Header_Data (char const *name, char const *value = nullptr, int type = 0);
+  JAWS_Header_Data (char const *name, int type, char const *value = nullptr);
   ~JAWS_Header_Data ();
 
   char const * header_name () const;

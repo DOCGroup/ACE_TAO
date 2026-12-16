@@ -29,7 +29,7 @@ namespace ACE
 
       PdhGetFormattedCounterValue (this->counter_,
                                    PDH_FMT_DOUBLE,
-                                   0,
+                                   nullptr,
                                    &pdh_value);
 
       this->value_ = pdh_value.doubleValue;
@@ -47,7 +47,7 @@ namespace ACE
       /// Create a query and a counter here so it doesn't have
       /// to be done with each update.
 
-      this->status_ = ACE_TEXT_PdhOpenQuery (0, 0, &this->query_);
+      this->status_ = ACE_TEXT_PdhOpenQuery (nullptr, 0, &this->query_);
 
       if (ERROR_SUCCESS != this->status_)
         {

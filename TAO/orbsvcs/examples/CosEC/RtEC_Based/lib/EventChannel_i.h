@@ -52,10 +52,10 @@ public:
 
 private:
   /// ConsumerAdmin servant object.
-  TAO_CosEC_ConsumerAdmin_i* consumer_admin_;
+  TAO_CosEC_ConsumerAdmin_i* consumer_admin_ {};
 
   /// SupplierAdmin servant object.
-  TAO_CosEC_SupplierAdmin_i* supplier_admin_;
+  TAO_CosEC_SupplierAdmin_i* supplier_admin_ {};
 
   /// The reference to the ConsumerAdmin interface returned after
   /// activating the servant in the ORB.

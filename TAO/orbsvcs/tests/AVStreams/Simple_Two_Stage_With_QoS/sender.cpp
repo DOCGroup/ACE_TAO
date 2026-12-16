@@ -445,7 +445,7 @@ Sender::pace_data ()
                                                 "USER_DEFINED",
                                                 "",
                                                 this->protocol_.c_str (),
-                                                0);
+                                                nullptr);
               AVStreams::flowSpec flow_spec (1);
               flow_spec.length (1);
               flow_spec [0] = CORBA::string_dup (entry.entry_to_string ());

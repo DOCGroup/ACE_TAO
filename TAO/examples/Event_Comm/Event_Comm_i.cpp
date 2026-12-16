@@ -34,7 +34,7 @@ private:
   // Compiled representation of the regular expression (see
   // regexpr(3g)).
 
-  Event_Comm::Consumer_ptr consumer_;
+  Event_Comm::Consumer_ptr consumer_ {};
   // Object reference for the <Event_Comm::Consumer>.
 };
 
@@ -85,7 +85,7 @@ Consumer_Entry::Consumer_Entry (Event_Comm::Consumer *consumer,
     compiled_regexp_ (0),
     consumer_ (consumer)
 {
-  char *compile_buffer = 0;
+  char *compile_buffer {};
 
   this->criteria (filtering_criteria);
   ACE_ASSERT (this->criteria ());
@@ -99,7 +99,7 @@ Consumer_Entry::Consumer_Entry (Event_Comm::Consumer *consumer,
 #if defined (ACE_HAS_REGEX)
     // Compile the regular expression (the 0's cause ACE_OS::compile
     // to allocate space).
-    compile_buffer = ACE_OS::compile (filtering_criteria, 0, 0);
+    compile_buffer = ACE_OS::compile (filtering_criteria, nullptr, nullptr);
 #else
     // Win32 does not support regular expression functions such as compile.
     ACE_ALLOCATOR (compile_buffer,
@@ -108,10 +108,10 @@ Consumer_Entry::Consumer_Entry (Event_Comm::Consumer *consumer,
   }
 
   // Should throw an exception here!
-  ACE_ASSERT (compile_buffer != 0);
+  ACE_ASSERT (compile_buffer != nullptr);
 
   this->regexp (compile_buffer);
-  ACE_ASSERT (this->regexp () != 0);
+  ACE_ASSERT (this->regexp () != nullptr);
 
   // Increment the reference count since we are keeping a copy of
   // this...
@@ -276,7 +276,7 @@ Notifier_i::disconnect (char const *reason)
       Event_Comm::Consumer_ptr consumer_ref =
         me->ext_id_;
 
-      ACE_ASSERT (consumer_ref != 0);
+      ACE_ASSERT (consumer_ref != nullptr);
       ACE_DEBUG ((LM_DEBUG,
                   "disconnecting client %x\n",
                   consumer_ref));
@@ -320,7 +320,7 @@ Notifier_i::push (Event_Comm::Event const &event)
   for (MAP_ENTRY *me = 0; mi.next (me) != 0; mi.advance ())
     {
       Event_Comm::Consumer_ptr consumer_ref = me->int_id_->consumer ();
-      ACE_ASSERT (consumer_ref != 0);
+      ACE_ASSERT (consumer_ref != nullptr);
 
 #if defined (ACE_HAS_REGEX)
       char *regexp = const_cast<char *> (me->int_id_->regexp ());

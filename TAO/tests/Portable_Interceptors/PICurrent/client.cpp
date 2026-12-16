@@ -102,7 +102,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::PolicyTypeSeq types;
       CORBA::PolicyList_var policies = server->_get_policy_overrides(types);
 
-      if (policies.ptr () == 0)
+      if (policies.ptr () == nullptr)
         {
             ACE_ERROR ((LM_ERROR,
                         "(%P|%t) _get_policy_overrides returned nill pointer\n"));
@@ -128,7 +128,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // following extraction from the CORBA::Any fails, then the
       // original data in the TSC was not replaced within the client
       // request interceptor, as this test should do.
-      char const *str = 0;
+      char const *str {};
       if (new_data.in () >>= str)
         {
           ACE_DEBUG ((LM_DEBUG,

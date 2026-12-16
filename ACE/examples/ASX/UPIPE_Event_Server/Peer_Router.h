@@ -33,7 +33,7 @@ public:
   // Initialize the acceptor when it's linked dynamically.
 
 private:
-  Peer_Router<PEER_HANDLER, KEY> *pr_;
+  Peer_Router<PEER_HANDLER, KEY> *pr_ {};
 };
 
 /// Receives input from a peer.
@@ -41,19 +41,19 @@ template <class ROUTER, class KEY>
 class Peer_Handler : public ACE_Svc_Handler<ACE_UPIPE_STREAM, ACE_MT_SYNCH>
 {
 public:
-  Peer_Handler (ACE_Thread_Manager * = 0);
+  Peer_Handler (ACE_Thread_Manager * = nullptr);
 
-  int open (void * = 0) override;
+  int open (void * = nullptr) override;
   // Called by the ACE_Acceptor::handle_input() to activate this object.
 
   int handle_input (ACE_HANDLE) override;
   // Receive input from the peer..
 
-  int put (ACE_Message_Block *, ACE_Time_Value *tv = 0) override;
+  int put (ACE_Message_Block *, ACE_Time_Value *tv = nullptr) override;
   // Send output to a peer.
 
 protected:
-  ROUTER *router_task_;
+  ROUTER *router_task_ {};
   // Pointer to write task..
 
 private:
@@ -73,7 +73,7 @@ template <class PEER_HANDLER, class PEER_KEY>
 class Peer_Router : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
-  Peer_Router (ACE_Thread_Manager * = 0);
+  Peer_Router (ACE_Thread_Manager * = nullptr);
   ~Peer_Router ();
 
   using HANDLER = Peer_Handler<Peer_Router<PEER_HANDLER, PEER_KEY>, PEER_KEY>;

@@ -23,7 +23,7 @@ RTCP_Channel_In::RTCP_Channel_In (ACE_UINT32 ssrc,
 {
   ACE_INET_Addr const *const_inet_addr = dynamic_cast<ACE_INET_Addr const*> (peer_addr);
 
-  ACE_INET_Addr *inet_addr = nullptr;
+  ACE_INET_Addr *inet_addr {};
   ACE_NEW (inet_addr,
            ACE_INET_Addr (*const_inet_addr));
 

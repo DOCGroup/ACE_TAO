@@ -35,7 +35,7 @@ namespace ACE
         if (this->ssl_cert_ != 0)
           ::X509_free (this->ssl_cert_);
 
-        if (ssl_cert != 0)
+        if (ssl_cert != nullptr)
           {
 #if OPENSSL_VERSION_NUMBER >= 0x10100000L
             ::X509_up_ref(ssl_cert);

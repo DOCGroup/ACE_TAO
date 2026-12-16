@@ -105,7 +105,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         {
           ACE_hrtime_t start = ACE_OS::gethrtime ();
 
-          Simple *simple_impl;
+          Simple *simple_impl {};
           ACE_NEW_RETURN (simple_impl,
                           Simple,
                           1);

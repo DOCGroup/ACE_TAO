@@ -313,7 +313,7 @@ private:
   int argc_;
 
   /// arguments from command line.
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 
   /// The specific Naming Service test a client will
   /// execute.

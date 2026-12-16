@@ -9,7 +9,7 @@
 #include "ace/Log_Msg.h"
 
 // Name of the program.
-static ACE_TCHAR const *program_name;
+static ACE_TCHAR const *program_name {};
 
 // Port number to use.
 static u_short port_number = ACE_DEFAULT_SERVER_PORT;
@@ -59,7 +59,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   parse_args (argc, argv);
 
   ACE_SOCK_Dgram sd (ACE_Addr::sap_any);
-  void *cp = nullptr;
+  void *cp {};
   ACE_INET_Addr sa (port_number, host_name);
 
   //FUZZ: disable check_for_lack_ACE_OS

@@ -178,13 +178,13 @@ private:
   ACE_UINT32 pid_;
 
   /// Logging record data
-  ACE_TCHAR *msg_data_;   // Heap-allocated text message area
+  ACE_TCHAR *msg_data_ {};   // Heap-allocated text message area
 
   /// Allocated size of msg_data_ in ACE_TCHARs
   size_t msg_data_size_;
 
   ///
-  ACE_Log_Category_TSS* category_;
+  ACE_Log_Category_TSS* category_ {};
 
   ACE_Log_Record (ACE_Log_Record const&) = delete;
   ACE_Log_Record& operator= (ACE_Log_Record const&) = delete;

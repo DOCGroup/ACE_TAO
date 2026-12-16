@@ -9,7 +9,7 @@ Web_Crawler::~Web_Crawler ()
 }
 
 Web_Crawler::Web_Crawler ()
-  : url_visitor_factory_ (nullptr)
+  : url_visitor_factory_ {}
 {
 }
 
@@ -57,7 +57,7 @@ Web_Crawler::run ()
   OPTIONS::instance ()->visitor (*visitor);
 
   // @@ You fill in here...
-  ACE_URL_Addr *url_addr;
+  ACE_URL_Addr *url_addr {};
   ACE_NEW_RETURN (url_addr,
                   ACE_URL_Addr (OPTIONS::instance()->hostname (),
                                 OPTIONS::instance()->path_name (),
@@ -65,14 +65,14 @@ Web_Crawler::run ()
                   0);
   Auto_Destroyer<ACE_URL_Addr> url_addr_ptr (url_addr);
 
-  HTTP_URL *http_url;
+  HTTP_URL *http_url {};
   ACE_NEW_RETURN (http_url,
                   HTTP_URL (**url_addr_ptr),
                   0);
 
   Auto_Destroyer<HTTP_URL> http_url_ptr (http_url);
 
-  URL_Command *url_command;
+  URL_Command *url_command {};
   ACE_NEW_RETURN (url_command,
                   URL_Command (*http_url_ptr),
                   0);

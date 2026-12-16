@@ -262,7 +262,7 @@ Peer_Handler::handle_input (ACE_HANDLE h)
               ACE_TEXT ("(%t) input arrived on handle %H\n"),
               h));
 
-  ACE_Message_Block *db;
+  ACE_Message_Block *db {};
 
   ACE_NEW_RETURN (db, ACE_Message_Block (BUFSIZ), -1);
 

@@ -304,7 +304,7 @@ TAO_TypeCodeFactory_i::create_union_tc (
         }
 
       elem_type & element = cases[ci];
-      TAO::TypeCode::Case_Dynamic *the_case = nullptr;
+      TAO::TypeCode::Case_Dynamic *the_case {};
 
       if (index == raw_default_index)
         {
@@ -332,7 +332,7 @@ TAO_TypeCodeFactory_i::create_union_tc (
               {
                 TAO::Any_Impl * const impl = member.label.impl ();
                 TAO_InputCDR for_reading (
-                  static_cast<ACE_Message_Block *> (0));
+                  static_cast<ACE_Message_Block *> (nullptr));
 
                 if (impl->encoded ())
                   {
@@ -948,7 +948,7 @@ TAO_TypeCodeFactory_i::compute_default_label (
             case CORBA::tk_enum:
             {
               TAO::Any_Impl *impl = members[i].label.impl ();
-              TAO_InputCDR for_reading (static_cast<ACE_Message_Block *> (0));
+              TAO_InputCDR for_reading (static_cast<ACE_Message_Block *> (nullptr));
 
               if (impl->encoded ())
                 {
@@ -1623,7 +1623,7 @@ TAO_TypeCodeFactory_i::unique_label_values (
             case CORBA::tk_enum:
             {
               TAO::Any_Impl *impl = members[i].label.impl ();
-              TAO_InputCDR for_reading (static_cast<ACE_Message_Block *> (0));
+              TAO_InputCDR for_reading (static_cast<ACE_Message_Block *> (nullptr));
 
               if (impl->encoded ())
                 {
@@ -1816,7 +1816,7 @@ TAO_TypeCodeFactory_i::check_recursion (CORBA::TCKind kind,
         CORBA::TCKind const content_tc_kind =
           content_tc->kind ();
 
-        char const *content_tc_id = nullptr;
+        char const *content_tc_id {};
 
         if (content_tc_kind == CORBA::tk_struct
             || content_tc_kind == CORBA::tk_union

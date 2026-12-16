@@ -58,7 +58,7 @@ client_thread(void *data)
   throughput = (8 * total_read/et.real_time) / (1000 * 1000); //pow(10,6) ;
   cp->stats->log(cp->id, throughput, latency);
   webserver.close();
-  return 0;
+  return nullptr;
 }
 
 int driver(char *id, int total_num, float requests_sec, char *url1, float p1, char *url2, float p2, char *url3, float p3, int tcp_nodelay, int sockbufsiz) {
@@ -73,7 +73,7 @@ int driver(char *id, int total_num, float requests_sec, char *url1, float p1, ch
   // sleep_time is in microseconds, and requests_sec is per second, hence the pow(10,6)
   float sleep_time = (1/requests_sec) * (1000.0 * 1000.0); // pow(10,6);
   float delta = 0;
-  ACE_OS::srand(ACE_OS::time(0));
+  ACE_OS::srand(ACE_OS::time(nullptr));
   for(int i = 0; i < total_num; i++) { // i is used as a id for threads
     ACE_Profile_Timer timer;
     if(sleep_time < delta)

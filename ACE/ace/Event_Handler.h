@@ -129,7 +129,7 @@ public:
 
   /// Called when object is signaled by OS (either via UNIX signals or
   /// when a Win32 object becomes signaled).
-  virtual int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0);
+  virtual int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr);
 
   enum
     {
@@ -347,7 +347,7 @@ public:
 
 private:
   /// Handler.
-  ACE_Event_Handler *ptr_;
+  ACE_Event_Handler *ptr_ {};
 };
 
 /// Define that we can use in user code to check if this
@@ -395,7 +395,7 @@ public:
 
   /// Pointer to the Event_Handler that will be dispatched
   /// by the main event loop.
-  ACE_Event_Handler *eh_;
+  ACE_Event_Handler *eh_ {};
 
   /// Mask that indicates which method to call.
   ACE_Reactor_Mask mask_;

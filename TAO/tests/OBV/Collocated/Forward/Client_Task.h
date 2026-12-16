@@ -32,7 +32,7 @@ public:
   int is_equal_node (BaseNode * node1, BaseNode * node2);
 
 private:
-  ACE_TCHAR const *input_;
+  ACE_TCHAR const *input_ {};
 
   CORBA::ORB_var corb_;
 };

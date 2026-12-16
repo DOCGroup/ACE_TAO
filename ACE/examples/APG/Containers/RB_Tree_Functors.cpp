@@ -38,7 +38,7 @@ int Tree_Example::run ()
 {
   ACE_TRACE ("Tree_Example::run");
 
-  DataElement *d  = nullptr;
+  DataElement *d {};
   for (int i = 0; i < 100; i++)
     {
       ACE_NEW_RETURN (d, DataElement (i), -1);
@@ -52,7 +52,7 @@ int Tree_Example::run ()
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Using find:\n")));
   for (int j = 0; j < 100; j++)
     {
-      DataElement* d = nullptr;
+      DataElement* d {};
       int result = tree_.find (j, d);
       if (result != 0)
         {
@@ -110,7 +110,7 @@ int Tree_Example::remove_all ()
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Removing elements\n")));
   for (int i = 0; i < 100; i++)
     {
-      DataElement * d = nullptr;
+      DataElement * d {};
       int result = tree_.unbind (i, d);
       if (result != 0)
         {

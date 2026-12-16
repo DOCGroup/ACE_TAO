@@ -42,10 +42,10 @@ namespace ACE
 
     ConnectionKey* ClientINetRequestHandler::INetConnectionKey::duplicate () const
       {
-        ConnectionKey* k = 0;
+        ConnectionKey* k {};
         ACE_NEW_RETURN (k,
                         INetConnectionKey (this->host_, this->port_),
-                        0);
+                        nullptr);
         return k;
       }
 

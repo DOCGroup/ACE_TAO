@@ -29,7 +29,7 @@ namespace ACE_RMCast
   void Out_Element::
   out_stop ()
   {
-    out_ = 0;
+    out_ = nullptr;
   }
 
   // In_Element
@@ -58,6 +58,6 @@ namespace ACE_RMCast
   void In_Element::
   in_stop ()
   {
-    in_ = 0;
+    in_ = nullptr;
   }
 }

@@ -40,13 +40,13 @@ public:
 
   /// Accept a connection synchronously.
   virtual int accept (ACE_SOCK_Stream &new_stream,
-                      ACE_Addr *remote_addr = 0,
-                      ACE_Time_Value *timeout = 0,
+                      ACE_Addr *remote_addr = nullptr,
+                      ACE_Time_Value *timeout = nullptr,
                       int restart = 1,
                       int reset_new_handle = 0) const;
 
   /// Initiate an asynchronous accept.
-  virtual int accept (size_t bytes_to_read = 0, void const *act = 0);
+  virtual int accept (size_t bytes_to_read = 0, void const *act = nullptr);
 
   /// Return the listener's handle.
   virtual ACE_HANDLE get_handle ();
@@ -68,8 +68,8 @@ public:
   // Initiate a passive mode socket.
 
   virtual int accept (ACE_SOCK_Stream &new_stream,
-                      ACE_Addr *remote_addr = 0,
-                      ACE_Time_Value *timeout = 0,
+                      ACE_Addr *remote_addr = nullptr,
+                      ACE_Time_Value *timeout = nullptr,
                       int restart = 1,
                       int reset_new_handle = 0) const;
   // Accept the connection
@@ -78,7 +78,7 @@ public:
   // Get the listener's handle
 
 private:
-  virtual int accept (size_t bytes_to_read = 0, void const *act = 0);
+  virtual int accept (size_t bytes_to_read = 0, void const *act = nullptr);
 
 private:
   JAWS_IO_SOCK_Acceptor acceptor_;
@@ -96,7 +96,7 @@ public:
   int open (ACE_HANDLE const &socket) override;
   // Initiate an asynchronous passive connection
 
-  virtual int accept (size_t bytes_to_read = 0, void const *act = 0);
+  virtual int accept (size_t bytes_to_read = 0, void const *act = nullptr);
   // This initiates a new asynchronous accept through the AcceptEx call.
 
   ACE_HANDLE get_handle () override;
@@ -106,8 +106,8 @@ public:
 
 private:
   virtual int accept (ACE_SOCK_Stream &new_stream,
-                      ACE_Addr *remote_addr = 0,
-                      ACE_Time_Value *timeout = 0,
+                      ACE_Addr *remote_addr = nullptr,
+                      ACE_Time_Value *timeout = nullptr,
                       int restart = 1,
                       int reset_new_handle = 0) const;
 

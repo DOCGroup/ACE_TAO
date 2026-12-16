@@ -48,7 +48,7 @@ TAO_IOR_Table_Impl::find (char const *object_key)
     ACE_CString key (object_key);
     ACE_CString ior;
 
-    ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, 0);
+    ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
     if (this->map_.find (key, ior) == 0)
       {
         return CORBA::string_dup (ior.c_str ());

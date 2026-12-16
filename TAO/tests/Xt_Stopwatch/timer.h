@@ -41,7 +41,7 @@ class Timer_imp
   virtual void report_time (CORBA::Float);
 
   /// A copy of the stopwatch object
-  Stopwatch_display *stopwatch_;
+  Stopwatch_display *stopwatch_ {};
 
   /// Current number of ticks
   CORBA::Long counter_;

@@ -50,9 +50,9 @@ Thread_Task::svc ()
 {
   try
     {
-      char const * name = 0;
-      CORBA::Policy_ptr sched_param = 0;
-      CORBA::Policy_ptr implicit_sched_param = 0;
+      char const * name {};
+      CORBA::Policy_ptr sched_param {};
+      CORBA::Policy_ptr implicit_sched_param {};
 
       //Start - Nested Scheduling Segment
       this->current_->begin_scheduling_segment ("Chamber of Secrets",

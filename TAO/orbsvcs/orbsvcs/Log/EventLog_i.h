@@ -92,7 +92,7 @@ private:
 
   /// The PushConsumer that consumes the events and stores them
   /// in the log.
-  TAO_Event_LogConsumer * my_log_consumer_;
+  TAO_Event_LogConsumer * my_log_consumer_ {};
 
   PortableServer::POA_var poa_;
 

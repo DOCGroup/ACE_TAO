@@ -10,7 +10,7 @@ TAO_IORManip_Loader::TAO_IORManip_Loader () = default;
 CORBA::Object_ptr
 TAO_IORManip_Loader::create_object (CORBA::ORB_ptr, int, ACE_TCHAR *[])
 {
-  CORBA::Object_ptr obj;
+  CORBA::Object_ptr obj {};
   ACE_NEW_RETURN (obj,
                   TAO_IOR_Manipulation_impl,
                   CORBA::Object::_nil ());

@@ -18,9 +18,9 @@ DT_Creator::dt_task_init (ACE_Arg_Shifter& arg_shifter)
   int load = 0;
   int iter = 0;
   int importance = 0;
-  char *job_name = 0;
+  char *job_name {};
   int dist = 0;
-  ACE_TCHAR const* current_arg = 0;
+  ACE_TCHAR const* current_arg {};
 
   if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-Importance")) == 0)
     {
@@ -79,7 +79,7 @@ DT_Creator::init (int argc, ACE_TCHAR *argv [])
 
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
-  ACE_TCHAR const* current_arg = 0;
+  ACE_TCHAR const* current_arg {};
 
   dt_count_ = 0;
   poa_count_ = 0;

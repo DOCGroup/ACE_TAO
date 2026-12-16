@@ -61,7 +61,7 @@ TAO_Notify_Tests_RT_Test_Filter::add_constraints (CosNotifyFilter::ConstraintExp
     }
 
   // Create the list that goes out.
-  CosNotifyFilter::ConstraintInfoSeq* infoseq_ptr;
+  CosNotifyFilter::ConstraintInfoSeq* infoseq_ptr {};
   ACE_NEW_THROW_EX (infoseq_ptr,
                     CosNotifyFilter::ConstraintInfoSeq (0),
                     CORBA::NO_MEMORY ());
@@ -78,13 +78,13 @@ TAO_Notify_Tests_RT_Test_Filter::modify_constraints (CosNotifyFilter::Constraint
 CosNotifyFilter::ConstraintInfoSeq*
 TAO_Notify_Tests_RT_Test_Filter::get_constraints (CosNotifyFilter::ConstraintIDSeq const & /*id_list*/)
 {
-  return 0;
+  return nullptr;
 }
 
 CosNotifyFilter::ConstraintInfoSeq *
 TAO_Notify_Tests_RT_Test_Filter::get_all_constraints ()
 {
-  return 0;
+  return nullptr;
 }
 
 void
@@ -123,7 +123,7 @@ TAO_Notify_Tests_RT_Test_Filter::match_structured (CosNotification::StructuredEv
 
   TAO_Root_POA *poa = dynamic_cast<TAO_Root_POA*>(this->_default_POA ());
 
-  ACE_ASSERT (poa != 0);
+  ACE_ASSERT (poa != nullptr);
 
   CORBA::ORB_ptr orb = poa->orb_core ().orb ();
 

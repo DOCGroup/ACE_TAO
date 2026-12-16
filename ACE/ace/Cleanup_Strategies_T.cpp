@@ -32,7 +32,7 @@ ACE_Recyclable_Handler_Cleanup_Strategy<KEY, VALUE, CONTAINER>::cleanup (
   if (container.unbind (*key, value) == -1)
     return -1;
 
-  value.first->recycler (0, 0);
+  value.first->recycler (nullptr, nullptr);
 
   value.first->close ();
 

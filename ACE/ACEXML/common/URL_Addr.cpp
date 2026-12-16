@@ -72,7 +72,7 @@ int
 ACEXML_URL_Addr::string_to_addr (ACEXML_Char const* s,
                                  int /*address_family */)
 {
-  if (s == 0)
+  if (s == nullptr)
     return -1;
 
   ACEXML_Char const* http = ACE_TEXT ("http://");
@@ -82,7 +82,7 @@ ACEXML_URL_Addr::string_to_addr (ACEXML_Char const* s,
   if (ACE_OS::strncmp (http, s, http_len) != 0)
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Invalid URL %s\n"), s), -1);
 
-  ACEXML_Char const* url = 0;
+  ACEXML_Char const* url {};
   // Get the host name
   for (url = s + http_len; *url != '\0' && *url != ':' && *url != '/'; ++url)
     ;
@@ -100,7 +100,7 @@ ACEXML_URL_Addr::string_to_addr (ACEXML_Char const* s,
   unsigned short port = ACE_DEFAULT_HTTP_PORT;
   if (*url == ':')
     {
-      port = (unsigned short) ACE_OS::strtol (++url, 0, 10); // Skip over ':'
+      port = (unsigned short) ACE_OS::strtol (++url, nullptr, 10); // Skip over ':'
       while ( *url != '\0' && *url != '/' )
         ++url;
     }
@@ -112,7 +112,7 @@ ACEXML_URL_Addr::string_to_addr (ACEXML_Char const* s,
     return -1;
 
   // Get the path name
-  ACEXML_Char const* path_name = 0;
+  ACEXML_Char const* path_name {};
   if (*url == '\0')
     path_name = ACE_TEXT ("/");
   else

@@ -39,7 +39,7 @@ private:
   void register_server_request_interceptors (PortableInterceptor::ORBInitInfo_ptr info);
 
   // Private temporary pointer
-  TAO249_ServerRequest_Interceptor2 *sri_;
+  TAO249_ServerRequest_Interceptor2 *sri_ {};
 };
 
 #include /**/ "ace/post.h"

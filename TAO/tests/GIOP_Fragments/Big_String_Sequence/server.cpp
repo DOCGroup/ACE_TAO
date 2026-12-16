@@ -54,7 +54,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (parse_args (argc, argv) != 0)
         return 1;
 
-      Echo_i *echo_impl = 0;
+      Echo_i *echo_impl {};
       ACE_NEW_RETURN (echo_impl,
                       Echo_i (orb.in ()),
                       1);

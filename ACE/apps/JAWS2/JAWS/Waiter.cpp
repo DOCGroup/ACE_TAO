@@ -41,15 +41,15 @@ JAWS_Waiter::wait_for_completion (int i)
 
   iohptr = (i >= 0) ? this->find_by_index (i) : this->find_by_index (this->index ());
 
-  while (*iohptr == 0)
+  while (*iohptr == nullptr)
     if (ACE_Proactor::instance ()->handle_events () == -1)
       {
         ACE_ERROR ((LM_ERROR, "%p\n", "JAWS_Waiter::wait_for_completion"));
-        return 0;
+        return nullptr;
       }
 
   ioh = *iohptr;
-  *iohptr = 0;
+  *iohptr = nullptr;
 
   ioh->lock ();
   ioh->release ();

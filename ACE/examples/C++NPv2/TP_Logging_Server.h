@@ -19,11 +19,11 @@ class TP_Logging_Task : public ACE_Task<ACE_SYNCH> {
 public:
   enum { MAX_THREADS = 4 };
 
-  int open (void * = 0) override
+  int open (void * = nullptr) override
   { return activate (THR_NEW_LWP, MAX_THREADS); }
 
   int put (ACE_Message_Block *mblk,
-           ACE_Time_Value *timeout = 0) override
+           ACE_Time_Value *timeout = nullptr) override
   { return putq (mblk, timeout); }
 
   int svc () override;
@@ -69,7 +69,7 @@ public:
     : Logging_Acceptor (r) {}
 
   int handle_input (ACE_HANDLE) override {
-    TP_Logging_Handler *peer_handler = 0;
+    TP_Logging_Handler *peer_handler {};
     ACE_NEW_RETURN (peer_handler,
                     TP_Logging_Handler (reactor ()), -1);
     if (acceptor_.accept (peer_handler->peer ()) == -1) {

@@ -98,7 +98,7 @@ TAO::HTIOP::Acceptor::create_new_profile (TAO::ObjectKey const &object_key,
   // Create a profile for each acceptor endpoint.
   for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
     {
-      TAO::HTIOP::Profile *pfile = nullptr;
+      TAO::HTIOP::Profile *pfile {};
       ACE_NEW_RETURN (pfile,
                       TAO::HTIOP::Profile (this->hosts_[i],
                                          this->addrs_[i].get_port_number (),
@@ -140,8 +140,8 @@ TAO::HTIOP::Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
                                            CORBA::Short priority)
 {
   CORBA::ULong index = 0;
-  TAO_Profile *pfile = nullptr;
-  TAO::HTIOP::Profile *htiop_profile = nullptr;
+  TAO_Profile *pfile {};
+  TAO::HTIOP::Profile *htiop_profile {};
 
   // First see if <mprofile> already contains a TAO_HTIOP profile.
   for (TAO_PHandle i = 0; i != mprofile.profile_count (); ++i)
@@ -196,7 +196,7 @@ TAO::HTIOP::Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
        index < this->endpoint_count_;
        ++index)
     {
-      TAO::HTIOP::Endpoint *endpoint = nullptr;
+      TAO::HTIOP::Endpoint *endpoint {};
       ACE_NEW_RETURN (endpoint,
                       TAO::HTIOP::Endpoint (this->hosts_[index],
                                           this->addrs_[index].get_port_number (),
@@ -307,7 +307,7 @@ TAO::HTIOP::Acceptor::open (TAO_ORB_Core *orb_core,
   // consideration.
   char const *port_separator_loc = ACE_OS::strchr (address, ':');
 
-  char const *specified_hostname = nullptr;
+  char const *specified_hostname {};
   char tmp_host[MAXHOSTNAMELEN + 1];
 
   if (port_separator_loc == address)
@@ -593,7 +593,7 @@ TAO::HTIOP::Acceptor::dotted_decimal_address (ACE_INET_Addr &addr,
                                             char *&host)
 {
   int result = 0;
-  char const *tmp = nullptr;
+  char const *tmp {};
 
   // If the IP address in the INET_Addr is the INADDR_ANY address,
   // then force the actual IP address to be used by initializing a new
@@ -636,7 +636,7 @@ TAO::HTIOP::Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
   // network interfaces.
   size_t if_cnt = 0;
 
-  ACE_INET_Addr *inet_addrs = nullptr;
+  ACE_INET_Addr *inet_addrs {};
 
   if (ACE::get_ip_interfaces (if_cnt,
                               inet_addrs) != 0

@@ -10,7 +10,7 @@ ACE_Caching_Strategy_Adapter<ATTRIBUTES, CACHING_UTILITY, IMPLEMENTATION>::ACE_C
   : implementation_ (implementation),
     delete_implementation_ (delete_implementation)
 {
-  if (this->implementation_ == 0)
+  if (this->implementation_ == nullptr)
     {
       ACE_NEW (this->implementation_,
                IMPLEMENTATION);

@@ -147,7 +147,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   cb2.setID (2);
   int arg1 = 1, arg2 = 2;
 
-  PTimerQueue *timerQueue;
+  PTimerQueue *timerQueue {};
 
   ACE_NEW_RETURN (timerQueue, PTimerHeap (), -1);
 
