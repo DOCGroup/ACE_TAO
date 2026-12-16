@@ -1416,7 +1416,7 @@ TAO_IMR_Op_Register::run ()
 
       if (this->set_command_line_)
       {
-        options->command_line = CORBA::string_dup (this->command_line_.c_str ());
+        options->command_line = this->command_line_.c_str ();
       }
 
       if (this->set_environment_vars_)
@@ -1426,7 +1426,7 @@ TAO_IMR_Op_Register::run ()
 
       if (this->set_working_dir_)
       {
-        options->working_directory = CORBA::string_dup (this->working_dir_.c_str ());
+        options->working_directory = this->working_dir_.c_str ();
       }
 
       if (this->set_activation_ || is_add_)
@@ -1441,7 +1441,7 @@ TAO_IMR_Op_Register::run ()
 
       if (this->set_activator_)
         {
-          options->activator = CORBA::string_dup(this->activator_.c_str ());
+          options->activator = this->activator_.c_str ();
         }
       // If the command line is set, we must have an activator
       else if (this->set_command_line_ &&
