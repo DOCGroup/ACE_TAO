@@ -16,6 +16,7 @@
 #if defined (ACE_HAS_ATM)
 
 #if defined (ACE_HAS_FORE_ATM_WS2)
+#include "ace/OS_QoS.h"
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 /// In the Winsock 2 build, ATM_QoS aliases ACE_QoS.
 using ATM_QoS = ACE_QoS;
