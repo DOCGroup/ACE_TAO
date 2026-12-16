@@ -63,21 +63,14 @@ XML_Backing_Store::persist ()
   ACE_OS::fprintf (fp.get (), "<?xml version=\"1.0\"?>\n");
   ACE_OS::fprintf (fp.get (), "<%s>\n", ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::ROOT_TAG));
 
-  // Save servers
-  Locator_Repository::SIMap::ENTRY* sientry {};
-  Locator_Repository::SIMap::ITERATOR siit (this->servers ());
-  for (; siit.next (sientry); siit.advance() )
+  for (SIMap::ENTRY const &entry : this->servers ())
     {
-      persist (fp.get (), *sientry->int_id_, "\t");
+      persist (fp.get (), *entry.int_id_, "\t");
     }
 
-  // Save Activators
-  Locator_Repository::AIMap::ENTRY* aientry {};
-  Locator_Repository::AIMap::ITERATOR aiit (this->activators ());
-  for (; aiit.next (aientry); aiit.advance ())
+  for (AIMap::ENTRY const &entry : this->activators ())
     {
-      ACE_CString aname = aientry->ext_id_;
-      persist (fp.get (), *aientry->int_id_, "\t");
+      persist (fp.get (), *entry.int_id_, "\t");
     }
 
   ACE_OS::fprintf (fp.get (), "</%s>\n", ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::ROOT_TAG));
