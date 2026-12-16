@@ -468,8 +468,6 @@ Shared_Backing_Store::persistent_update (const Server_Info_Ptr& info, bool add)
         }
     }
 
-  ACE_TString const name = ACEXML_escape_string (ACE_TEXT_CHAR_TO_TCHAR (info->key_name_.c_str ()));
-
   UniqueId uid;
   this->find_unique_id (info->key_name_, this->server_uids_, uid);
 
@@ -526,7 +524,7 @@ Shared_Backing_Store::persistent_update (const Server_Info_Ptr& info, bool add)
   server_file.release ();
 
   ImplementationRepository::UpdateInfo entity;
-  entity.name = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (name.c_str ()));
+  entity.name = info->key_name_.c_str ();
   ImplementationRepository::RepoInfo rinfo;
   rinfo.kind = ImplementationRepository::repo_server;
   rinfo.repo.repo_id = uid.repo_id;
