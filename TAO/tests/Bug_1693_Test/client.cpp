@@ -3,7 +3,7 @@
 #include "ace/Log_Msg.h"
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -67,7 +67,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t) Test passed\n"));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Bug_1693_Test test:");
       return -1;

@@ -131,7 +131,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE::HTBP::Channel channel1(sock_stream[0]);
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("(%P) Got sock[0], handle = %H\n"),
-                       sock_stream[0].get_handle()));
+              sock_stream[0].get_handle()));
 
   if (peer_acceptor.accept(sock_stream[1],&cli_addr,nullptr) == -1)
     {

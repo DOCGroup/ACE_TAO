@@ -15,13 +15,13 @@ TAO_CEC_ConsumerAdmin::
 }
 
 ACE_INLINE
-TAO_CEC_Propagate_Event_Push::TAO_CEC_Propagate_Event_Push (CORBA::Any const& event)
+TAO_CEC_Propagate_Event_Push::TAO_CEC_Propagate_Event_Push (CORBA::Any const &event)
   :  event_ (event)
 {
 }
 
 ACE_INLINE
-TAO_CEC_Propagate_Event_Pull::TAO_CEC_Propagate_Event_Pull (CORBA::Any const& event)
+TAO_CEC_Propagate_Event_Pull::TAO_CEC_Propagate_Event_Pull (CORBA::Any const &event)
   :  event_ (event)
 {
 }

@@ -31,7 +31,7 @@ Service::run_test (Test::Crashed_Callback_ptr callback)
                   "(%P|%t) - Service, calling crash_now_please\n"));
       callback->crash_now_please ();
     }
-  catch (CORBA::Exception const&){}
+  catch (CORBA::Exception const&) {}
 
   int pos_crash_exceptions =
     this->call_test_oneway (callback);

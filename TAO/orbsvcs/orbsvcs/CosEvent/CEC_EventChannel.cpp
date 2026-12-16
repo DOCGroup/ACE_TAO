@@ -14,9 +14,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_CEC_EventChannel::
-TAO_CEC_EventChannel (TAO_CEC_EventChannel_Attributes const& attr,
-                      TAO_CEC_Factory* factory,
-                      int own_factory)
+TAO_CEC_EventChannel (TAO_CEC_EventChannel_Attributes const &attr, TAO_CEC_Factory* factory, int own_factory)
   : supplier_poa_ (PortableServer::POA::_duplicate (attr.supplier_poa)),
     consumer_poa_ (PortableServer::POA::_duplicate (attr.consumer_poa)),
     factory_ (factory),

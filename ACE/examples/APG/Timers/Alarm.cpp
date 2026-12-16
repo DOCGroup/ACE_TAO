@@ -13,12 +13,11 @@ class CB : public ACE_Event_Handler
 public:
   CB (int id) : id_(id) { }
 
-  int handle_timeout (ACE_Time_Value const &,
-                              void const *arg) override
+  int handle_timeout (ACE_Time_Value const &, void const *arg) override
   {
     ACE_TRACE ("CB::handle_timeout");
 
-    int const *val = static_cast<int const*> (arg);
+    int const *val = static_cast<int const *> (arg);
     ACE_ASSERT ((*val) == id_);
 
     ACE_UNUSED_ARG (val);

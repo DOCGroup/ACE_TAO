@@ -1,6 +1,6 @@
 #include "ace/Log_Msg.h"
 
-class test_impl :public test
+class test_impl : public test
 {
  public:
   void bar (CORBA::VoidData something) override

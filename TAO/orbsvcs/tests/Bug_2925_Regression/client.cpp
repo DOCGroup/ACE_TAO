@@ -73,7 +73,7 @@ test_sleep (int microsec)
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   const unsigned char full_success = 0x01;
   unsigned char success = 0;
 
@@ -141,7 +141,7 @@ public:
             test_sleep (CLIENT_SLEEP_TIME);
           }
       }
-    catch (CORBA::Exception const& ex)
+    catch (CORBA::Exception const &ex)
       {
         ex._tao_print_exception ("Exception caught in ClientThread:");
         return -1;
@@ -222,7 +222,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught in client main ():");
       return 4;

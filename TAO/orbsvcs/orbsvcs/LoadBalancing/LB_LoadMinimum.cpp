@@ -553,7 +553,7 @@ TAO_LB_LoadMinimum::init (PortableGroup::Properties const & props)
         }
 
       else if (std::strcmp (property.nam[0].id.in (),
-                            "org.omg.CosLoadBalancing.Strategy.LoadMinimum.PerBalanceLoad") == 0)
+                               "org.omg.CosLoadBalancing.Strategy.LoadMinimum.PerBalanceLoad") == 0)
         {
           this->extract_float_property (property,
                                         per_balance_load);

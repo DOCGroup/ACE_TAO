@@ -16,8 +16,7 @@ void
 HA_Proactive_Service::open (ACE_HANDLE h, ACE_Message_Block&)
 {
   this->handle (h);
-  if (this->reader_.open (*this) != 0 ||
-      this->writer_.open (*this) != 0   )
+  if (this->reader_.open (*this) != 0 || this->writer_.open (*this) != 0)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"),
                   ACE_TEXT ("HA_Proactive_Service open")));
@@ -89,9 +88,9 @@ HA_Proactive_Service::handle_write_stream
 #if defined (ACE_WIN32)
 int
 HA_Proactive_Acceptor::validate_connection
-(ACE_Asynch_Accept::Result const&,
- ACE_INET_Addr const&,
- ACE_INET_Addr const&)
+(ACE_Asynch_Accept::Result const &,
+ ACE_INET_Addr const &,
+ ACE_INET_Addr const &)
 {
   return 0;
 }
@@ -100,9 +99,9 @@ HA_Proactive_Acceptor::validate_connection
 // Listing 4 code/ch08
 int
 HA_Proactive_Acceptor::validate_connection (
-   ACE_Asynch_Accept::Result const&,
-   ACE_INET_Addr const& remote,
-   ACE_INET_Addr const& local)
+   ACE_Asynch_Accept::Result const &,
+   ACE_INET_Addr const &remote,
+   ACE_INET_Addr const &local)
 {
   struct in_addr *remote_addr =
     reinterpret_cast<struct in_addr*> (remote.get_addr ());
@@ -128,7 +127,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
                               0,     // pass_addresses
                               ACE_DEFAULT_ASYNCH_BACKLOG,
                               1,     // reuse_addr
-                              nullptr,     // proactor
+                              nullptr, // proactor
                               1))    // validate_new_connection
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
                        ACE_TEXT ("acceptor open")), 1);

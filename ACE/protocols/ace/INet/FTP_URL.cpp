@@ -13,7 +13,7 @@ namespace ACE
 {
   namespace FTP
   {
-    char const* URL::PROTOCOL = "ftp";
+    char const * URL::PROTOCOL = "ftp";
 
     ACE_CString const& URL::protocol ()
       {

@@ -43,10 +43,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 */
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY>
 ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Wheel_T
-(FUNCTOR* upcall_functor
- , FreeList* freelist
- , TIME_POLICY const & time_policy
- )
+  (FUNCTOR *upcall_functor, FreeList *freelist, TIME_POLICY const &time_policy)
   : Base_Timer_Queue (upcall_functor, freelist, time_policy)
 , spokes_(0)
 , spoke_count_(0) // calculated in open_i
@@ -78,9 +75,9 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Wheel_T
   (u_int spoke_count,
    u_int resolution,
    size_t prealloc,
-   FUNCTOR* upcall_functor,
-   FreeList* freelist,
-   TIME_POLICY const & time_policy)
+   FUNCTOR *upcall_functor,
+   FreeList *freelist,
+   TIME_POLICY const &time_policy)
 : Base_Timer_Queue (upcall_functor, freelist, time_policy)
 , spokes_ (0)
 , spoke_count_ (0) // calculated in open_i
@@ -156,7 +153,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::open_i
   // Create the root nodes. These will be treated specially
   for (u_int i = 0; i < this->spoke_count_; ++i)
   {
-    ACE_Timer_Node_T<TYPE>* root = this->alloc_node ();
+    ACE_Timer_Node_T<TYPE> *root = this->alloc_node ();
     root->set (0, nullptr, ACE_Time_Value::zero, ACE_Time_Value::zero, root, root, 0);
     this->spokes_[i] = root;
   }
@@ -176,7 +173,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::~ACE_Timer_Wheel_T ()
   for (u_int i = 0; i < this->spoke_count_; ++i)
   {
     // Free all the nodes starting at the root
-    ACE_Timer_Node_T<TYPE>* root = this->spokes_[i];
+    ACE_Timer_Node_T<TYPE> *root = this->spokes_[i];
     this->free_node (root);
   }
 
@@ -210,12 +207,12 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::close ()
 
 /// Searches for a node by timer_id within one spoke.
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY>
-ACE_Timer_Node_T<TYPE>*
+ACE_Timer_Node_T<TYPE> *
 ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::find_spoke_node
   (u_int spoke, long timer_id) const
 {
   ACE_Timer_Node_T<TYPE>* root = this->spokes_[spoke];
-  for (ACE_Timer_Node_T<TYPE>* n = root->get_next ();
+  for (ACE_Timer_Node_T<TYPE> *n = root->get_next ();
        n != root;
        n = n->get_next ())
     {
@@ -228,7 +225,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::find_spoke_node
 /// Searches all spokes for a node matching the specified timer_id
 /// Uses the spoke encoded in the timer_id as a starting place.
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY>
-ACE_Timer_Node_T<TYPE>*
+ACE_Timer_Node_T<TYPE> *
 ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::find_node (long timer_id) const
 {
   if (timer_id == -1)
@@ -237,7 +234,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::find_node (long timer_i
   // Search the spoke where timer_id was originally scheduled
   u_int spoke_mask = this->spoke_count_ - 1;
   u_int start = timer_id & spoke_mask;
-  ACE_Timer_Node_T<TYPE>* n = this->find_spoke_node (start, timer_id);
+  ACE_Timer_Node_T<TYPE> *n = this->find_spoke_node (start, timer_id);
   if (n != nullptr)
     return n;
 
@@ -277,7 +274,7 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY> ACE_T
 ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::earliest_time () const
 {
   ACE_TRACE ("ACE_Timer_Wheel_T::earliest_time");
-  ACE_Timer_Node_T<TYPE>* n = this->get_first_i ();
+  ACE_Timer_Node_T<TYPE> *n = this->get_first_i ();
   if (n != nullptr)
     return n->get_timer_value ();
   return ACE_Time_Value::zero;
@@ -288,7 +285,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::earliest_time () const
 /// any overflow problems.
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY> u_int
 ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::calculate_spoke
-  (ACE_Time_Value const& t) const
+  (ACE_Time_Value const &t) const
 {
   return static_cast<u_int> ((t.msec () >> this->res_bits_) & (this->spoke_count_ - 1));
 }
@@ -306,7 +303,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::generate_timer_id (u_in
   if (spoke == this->spoke_count_)
     --max_cnt; // Because -1 is used as a special invalid timer_id.
 
-  ACE_Timer_Node_T<TYPE>* root = this->spokes_[spoke];
+  ACE_Timer_Node_T<TYPE> *root = this->spokes_[spoke];
 
   if (root == root->get_next ())
     root->set_act(nullptr);
@@ -363,10 +360,10 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::generate_timer_id (u_in
 *          -1 on failure.
 */
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY> long
-ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::schedule_i (TYPE const& type,
-                                                        void const* act,
-                                                        ACE_Time_Value const& future_time,
-                                                        ACE_Time_Value const& interval)
+ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::schedule_i (TYPE const &type,
+                                                        void const *act,
+                                                        ACE_Time_Value const &future_time,
+                                                        ACE_Time_Value const &interval)
 {
   ACE_TRACE ("ACE_Timer_Wheel_T::schedule_i");
 
@@ -403,10 +400,10 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::schedule_i (TYPE const&
 * @param n The timer node to reschedule
 */
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY> void
-ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::reschedule (ACE_Timer_Node_T<TYPE>* n)
+ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::reschedule (ACE_Timer_Node_T<TYPE> *n)
 {
   ACE_TRACE ("ACE_Timer_Wheel_T::reschedule");
-  ACE_Time_Value const& expire = n->get_timer_value ();
+  ACE_Time_Value const &expire = n->get_timer_value ();
   u_int spoke = calculate_spoke (expire);
   this->schedule_i (n, spoke, expire);
 }
@@ -414,9 +411,9 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::reschedule (ACE_Timer_N
 /// The shared scheduling functionality between schedule() and reschedule()
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY> void
 ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::schedule_i
-  (ACE_Timer_Node_T<TYPE>* n,
+  (ACE_Timer_Node_T<TYPE> *n,
    u_int spoke,
-   ACE_Time_Value const& expire)
+   ACE_Time_Value const &expire)
 {
   // See if we need to update the earliest time
   if (this->is_empty() || expire < this->earliest_time ())
@@ -428,18 +425,19 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::schedule_i
   ++timer_count_;
 
   // If the spoke is empty
-  if (last == root) {
-    n->set_prev (root);
-    n->set_next (root);
-    root->set_prev (n);
-    root->set_next (n);
-    return;
-  }
+  if (last == root)
+    {
+      n->set_prev (root);
+      n->set_next (root);
+      root->set_prev (n);
+      root->set_next (n);
+      return;
+    }
 
   // We always want to search backwards from the tail of the list, because
   // this minimizes the search in the extreme case when lots of timers are
   // scheduled for exactly the same time
-  ACE_Timer_Node_T<TYPE>* p = root->get_prev ();
+  ACE_Timer_Node_T<TYPE> *p = root->get_prev ();
   while (p != root && p->get_timer_value () > expire)
     p = p->get_prev ();
 
@@ -460,9 +458,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::schedule_i
 * @return 0 if successful, -1 if no.
 */
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY> int
-ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::reset_interval (long timer_id,
-                                                            ACE_Time_Value const &interval
-                                                            )
+ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::reset_interval (long timer_id, ACE_Time_Value const &interval)
 {
   ACE_TRACE ("ACE_Timer_Wheel_T::reset_interval");
   ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, -1));
@@ -489,7 +485,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::reset_interval (long ti
 * @return Number of timers cancelled
 */
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY> int
-ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (TYPE const& type, int skip_close)
+ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (TYPE const &type, int skip_close)
 {
   ACE_TRACE ("ACE_Timer_Wheel_T::cancel");
 
@@ -627,7 +623,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel_i (ACE_Timer_Nod
 /// it as get_first()->get_timer_value().
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY> void
 ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::recalc_earliest
-  (ACE_Time_Value const& last)
+  (ACE_Time_Value const &last)
 {
   // This is possible because we use a count for is_empty()
   if (this->is_empty ())
@@ -722,7 +718,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::unlink (ACE_Timer_Node_
 }
 
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY> ACE_Timer_Node_T<TYPE> *
-ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::remove_first_expired (ACE_Time_Value const& now)
+ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::remove_first_expired (ACE_Time_Value const &now)
 {
   ACE_Timer_Node_T<TYPE>* n = this->get_first ();
   if (n != nullptr && n->get_timer_value() <= now)
@@ -784,7 +780,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::expire ()
 * @return Number of timers expired
 */
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY> int
-ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::expire (ACE_Time_Value const& cur_time)
+ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::expire (ACE_Time_Value const &cur_time)
 {
   ACE_TRACE ("ACE_Timer_Wheel_T::expire");
 

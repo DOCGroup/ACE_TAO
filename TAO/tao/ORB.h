@@ -216,7 +216,7 @@ namespace CORBA
 #endif
 
 #if !defined(CORBA_E_MICRO)
-    void unregister_value_factory (char const * repository_id);
+    void unregister_value_factory (char const *repository_id);
 #endif
 
 #if !defined(CORBA_E_MICRO)
@@ -452,10 +452,10 @@ namespace CORBA
 
 #if !defined(CORBA_E_MICRO)
     /// Register an object reference with the ORB.
-    void register_initial_reference (char const * id, CORBA::Object_ptr obj);
+    void register_initial_reference (char const *id, CORBA::Object_ptr obj);
 
     /// Unregister an object reference with the ORB.
-    CORBA::Object_ptr unregister_initial_reference (char const * id);
+    CORBA::Object_ptr unregister_initial_reference (char const *id);
 #endif
 
     /// Returns a sequence of ObjectIds that lists which objects have
@@ -463,8 +463,7 @@ namespace CORBA
     CORBA::ORB::ObjectIdList_ptr list_initial_services ();
 
 #if !defined(CORBA_E_MICRO)
-    CORBA::Policy_ptr create_policy (CORBA::PolicyType type,
-                                     CORBA::Any const& val);
+    CORBA::Policy_ptr create_policy (CORBA::PolicyType type, CORBA::Any const &val);
 #endif
 
 #if !defined(CORBA_E_MICRO)
@@ -524,10 +523,10 @@ namespace CORBA
     void resolve_service (TAO::MCAST_SERVICEID service_id);
 
     /// Convert an OMG IOR into an object reference.
-    CORBA::Object_ptr ior_string_to_object (char const* ior);
+    CORBA::Object_ptr ior_string_to_object (char const *ior);
 
     /// Convert an URL style IOR into an object reference.
-    CORBA::Object_ptr url_ior_string_to_object (char const* ior);
+    CORBA::Object_ptr url_ior_string_to_object (char const *ior);
 
     /// Check if ORB has shutdown.  If it has, throw the appropriate
     /// exception.

@@ -38,8 +38,7 @@ TAO_Notify_Tests_StructuredPushConsumer::disconnect_structured_push_consumer ()
 
 void
 TAO_Notify_Tests_StructuredPushConsumer::push_structured_event
-   (CosNotification::StructuredEvent const &/*notification*/
-    )
+   (CosNotification::StructuredEvent const &/*notification*/)
 {
   // NOP
 }

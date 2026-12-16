@@ -19,7 +19,7 @@ class BaseValue_impl : public virtual OBV_DynValue_Test::BaseValue,
 public:
   BaseValue_impl () {}
   BaseValue_impl (CORBA::UShort us1, CORBA::UShort us2)
-  : OBV_DynValue_Test::BaseValue (us1,us2) {}
+  : OBV_DynValue_Test::BaseValue (us1, us2) {}
   ~BaseValue_impl () override;
   CORBA::ValueBase * _copy_value () override;
   void print () override;
@@ -40,7 +40,7 @@ class NestedValue_impl : public virtual OBV_DynValue_Test::NestedValue,
 public:
   NestedValue_impl () {}
   NestedValue_impl (CORBA::Short s1, CORBA::Short s2)
-  : OBV_DynValue_Test::NestedValue (s1,s2) {}
+  : OBV_DynValue_Test::NestedValue (s1, s2) {}
   ~NestedValue_impl () override;
   CORBA::ValueBase * _copy_value () override;
 };

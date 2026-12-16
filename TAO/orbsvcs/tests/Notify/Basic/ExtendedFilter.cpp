@@ -111,7 +111,7 @@ ExtendedFilter::run_filter_test (CosNotifyFilter::FilterAdmin_ptr filter_admin)
   try {
     CosNotifyFilter::FilterID id_ne = extffact2->get_filterid (filter.in());
     ACE_UNUSED_ARG (id_ne);
-  } catch (CORBA::INTERNAL const& ) {
+  } catch (CORBA::INTERNAL const &) {
     id_lookup_failed = true;
     }
   ACE_ASSERT (id_lookup_failed);
@@ -179,7 +179,7 @@ ExtendedFilter::add_filter (CosNotifyFilter::FilterAdmin_ptr filter_admin)
 
   ACE_ASSERT (!CORBA::is_nil (filter.in ()));
 
-  char const* test_filter_string = "A > B";
+  char const *test_filter_string = "A > B";
 
   CosNotifyFilter::ConstraintExpSeq constraint_list (1);
   constraint_list.length (1);
@@ -244,7 +244,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       events.run_test ();
     }
-  catch (CORBA::Exception const& se)
+  catch (CORBA::Exception const &se)
     {
       se._tao_print_exception ("Error: ");
       return 1;

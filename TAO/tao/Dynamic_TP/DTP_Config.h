@@ -43,7 +43,7 @@ struct TAO_Dynamic_TP_Export TAO_DTP_Definition
 
 class TAO_Dynamic_TP_Export TAO_DTP_Config_Registry_Installer
 {
- public:
+public:
   TAO_DTP_Config_Registry_Installer ();
 
  private:
@@ -109,8 +109,7 @@ private:
   int parse_long (int &curarg, int argc, ACE_TCHAR* argv[], ACE_TCHAR const *match, long &value);
   int parse_bool (int &curarg, int argc, ACE_TCHAR* argv[], ACE_TCHAR const *match, bool &value);
   int parse_string (int &curarg, int argc, ACE_TCHAR* argv[], ACE_TCHAR const *match, ACE_TCHAR *&value);
-  void report_option_value_error (ACE_TCHAR const* option_name,
-                                  ACE_TCHAR const* option_value);
+  void report_option_value_error (ACE_TCHAR const *option_name, ACE_TCHAR const *option_value);
 };
 
 static TAO_DTP_Config_Registry_Installer config_installer;

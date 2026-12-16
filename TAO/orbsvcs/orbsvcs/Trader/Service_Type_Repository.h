@@ -233,7 +233,7 @@ private:
   /// Update the type map with the information contained in the
   /// TypeStruct, prop_map, and super_map.
   void update_type_map (char const *name,
-                        char const  *if_name,
+                        char const *if_name,
                         CosTradingRepos::ServiceTypeRepository::PropStructSeq const &props,
                         CosTradingRepos::ServiceTypeRepository::ServiceTypeNameSeq const &super_types,
                         Prop_Map &prop_map,

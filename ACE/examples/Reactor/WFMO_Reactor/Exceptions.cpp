@@ -39,7 +39,7 @@ public:
   {
     ACE_DEBUG ((LM_DEBUG,
                 "Event_Handler::handle_signal called\n"));
-    volatile int* pInt = 0x0000000;
+    volatile int *pInt = 0x0000000;
     *pInt = 20;
     return 0;
   }

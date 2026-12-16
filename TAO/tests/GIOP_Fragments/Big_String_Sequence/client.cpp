@@ -6,7 +6,7 @@ const ACE_TCHAR *ior = ACE_TEXT ("file://test.ior");
 
 int parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("f:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("f:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -30,7 +30,7 @@ int parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
   {
@@ -51,12 +51,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                         -1);
     }
 
-    Echo::List_var list = echo->return_list();
+      Echo::List_var list = echo->return_list ();
 
     ACE_DEBUG ((LM_DEBUG,
                 "Received list of length %u\n",
                 list->length()));
-    if (list->length() != 2)
+    if (list->length () != 2)
     {
        ACE_ERROR_RETURN ((LM_ERROR, "Expected length 2\n"), -1);
     }
@@ -74,30 +74,30 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                              " but is '%c'\n", value[n]), -1);
        }
     }
-    value = (*list)[1].in();
-    length = std::strlen(value);
+    value = (*list)[1].in ();
+    length = std::strlen (value);
     ACE_DEBUG ((LM_DEBUG,
                 "Second element has length %u, value: <%C>\n",
                 length, value));
-    if (std::strcmp(value, "Hello World") != 0)
+    if (std::strcmp (value, "Hello World") != 0)
     {
-       ACE_ERROR_RETURN ((LM_ERROR, "Expected \"Hello World\""), -1);
+      ACE_ERROR_RETURN ((LM_ERROR, "Expected \"Hello World\""), -1);
     }
 
     Echo::WList_var wlist = echo->return_wlist();
 
-    ACE_DEBUG ((LM_DEBUG,
-                "Received wide list of length %u\n",
-                wlist->length()));
-    if (wlist->length() != 2)
+      ACE_DEBUG ((LM_DEBUG,
+                  "Received wide list of length %u\n",
+                  wlist->length()));
+      if (wlist->length () != 2)
     {
-       ACE_ERROR_RETURN ((LM_ERROR, "Expected length 2\n"), -1);
+      ACE_ERROR_RETURN ((LM_ERROR, "Expected length 2\n"), -1);
     }
 
-    echo->shutdown ();
-    orb->destroy ();
-  }
-  catch (CORBA::Exception const& ex)
+      echo->shutdown ();
+      orb->destroy ();
+    }
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

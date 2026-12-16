@@ -20,7 +20,7 @@ ACE_OS::select (int width,
   if (timeout != nullptr)
     {
       copy = *timeout;
-      timep = std::addressof(copy);
+      timep = std::addressof (copy);
     }
 #else
   timeval const *timep = (timeout == 0 ? (timeval const *)0 : *timeout);

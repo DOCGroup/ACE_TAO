@@ -167,7 +167,7 @@ FilterClient::wait_consumer_complete ()
       else
         break;
     }
-    catch (CORBA::OBJECT_NOT_EXIST const&)
+    catch (CORBA::OBJECT_NOT_EXIST const &)
     {
       break;
     }
@@ -442,8 +442,8 @@ FilterClient::get_consumeradmin ()
 
 void
 FilterClient::verify_filter (CosNotifyFilter::FilterAdmin_var& admin,
-                             char const* constraint_expr,
-                             char const* mod_constraint_expr)
+                             char const *constraint_expr,
+                             char const *mod_constraint_expr)
 {
   ACE_UNUSED_ARG (constraint_expr);
   // only used to validate assert, which is
@@ -590,8 +590,7 @@ FilterClient::send_events ()
     }
 }
 
-
-Filter_StructuredPushConsumer::Filter_StructuredPushConsumer (FilterClient* filter, char const* my_name)
+Filter_StructuredPushConsumer::Filter_StructuredPushConsumer (FilterClient* filter, char const *my_name)
   :filter_ (filter),
    my_name_ (my_name)
 {
@@ -710,7 +709,7 @@ Filter_StructuredPushSupplier::subscription_change
 
 void
 Filter_StructuredPushSupplier::send_event
-   (CosNotification::StructuredEvent const& event)
+   (CosNotification::StructuredEvent const & event)
 {
   ACE_ASSERT (!CORBA::is_nil (this->proxy_consumer_.in ()));
 

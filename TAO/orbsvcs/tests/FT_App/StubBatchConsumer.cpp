@@ -83,7 +83,7 @@ int StubBatchConsumer::init (CORBA::ORB_ptr orb, ::FT::FaultNotifier_var & notif
 /**
  * Return a string to identify this object for logging/console message purposes.
  */
-char const * StubBatchConsumer::identity () const
+char const *StubBatchConsumer::identity () const
 {
   return this->identity_.c_str();
 }
@@ -106,9 +106,7 @@ int StubBatchConsumer::idle(int & result)
 // CORBA methods
 
 //virtual
-void StubBatchConsumer::push_structured_events (
-    CosNotification::EventBatch const & notifications
-  )
+void StubBatchConsumer::push_structured_events (CosNotification::EventBatch const & notifications)
 {
   ACE_UNUSED_ARG (notifications);
   //@@ sequence of structured event handling not written yet
@@ -116,8 +114,7 @@ void StubBatchConsumer::push_structured_events (
 
 void StubBatchConsumer::offer_change (
     CosNotification::EventTypeSeq const & added,
-    CosNotification::EventTypeSeq const & removed
-  )
+    CosNotification::EventTypeSeq const & removed)
 {
   ACE_UNUSED_ARG (added);
   ACE_UNUSED_ARG (removed);
@@ -128,8 +125,7 @@ void StubBatchConsumer::offer_change (
 }
 
 //virtual
-void StubBatchConsumer::disconnect_sequence_push_consumer (
-  )
+void StubBatchConsumer::disconnect_sequence_push_consumer ()
 {
   ACE_ERROR ((LM_ERROR,
     "StubBatchConsumer:disconnect_sequence_push_consumer interpreted as quit request.\n"

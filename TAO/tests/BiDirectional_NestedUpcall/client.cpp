@@ -37,7 +37,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -108,7 +108,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                         Callback_i (orb.in ()),
                         CORBA::NO_MEMORY ());
 
-      PortableServer::ServantBase_var owner_transfer(callback_impl);
+      PortableServer::ServantBase_var owner_transfer (callback_impl);
 
       PortableServer::ObjectId_var id =
         root_poa->activate_object (callback_impl);
@@ -138,7 +138,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       root_poa->destroy (true, true);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

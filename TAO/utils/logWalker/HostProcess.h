@@ -94,10 +94,7 @@ public:
   void reconcile_peers (Session *session);
 
 private:
-  void iterate_peers (int group,
-                      int operation,
-                      ostream *strm = nullptr,
-                      Session * session = nullptr);
+  void iterate_peers (int group, int operation, ostream *strm = nullptr, Session *session = nullptr);
 
   long pid_;
   ACE_CString logfile_name_;

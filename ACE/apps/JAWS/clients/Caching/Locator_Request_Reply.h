@@ -169,7 +169,7 @@ public:
   ACE_URL_Offer_Seq const *offers () const;
   const u_int opcode () const;
   const u_int status () const;
-  char const *buffer () const ;
+  char const *buffer () const;
 
   /// Print out this object.
   void dump () const ;

@@ -251,8 +251,7 @@ TAO_TypeCodeFactory_Adapter_Impl::create_union_tc (
   CORBA::ULong /* ncases */,
   CORBA::Long /* default_index */,
   char const * /* default_case_name */,
-  CORBA::TypeCode_ptr /* default_case_type */
-  )
+  CORBA::TypeCode_ptr /* default_case_type */)
 {
   throw ::CORBA::NO_IMPLEMENT ();
 }

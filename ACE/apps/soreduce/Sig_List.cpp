@@ -109,7 +109,7 @@ Sig_List::index_of (Signature const *s)
 {
   for (int i = 0; i < size_; i++)
     if (array_[i] && array_[i]->name() == s->name()) {
-      array_[i]->used();
+      array_[i]->used ();
       return i;
     }
   return -1;
@@ -126,7 +126,7 @@ Sig_List::index_of (ACE_CString const &s)
 }
 
 Signature const *
-Sig_List::first()
+Sig_List::first ()
 {
   for (index_ = 0; index_ < size_; index_++)
     if (array_[index_] != 0)
@@ -135,7 +135,7 @@ Sig_List::first()
 }
 
 Signature const *
-Sig_List::next()
+Sig_List::next ()
 {
   for (++index_; index_ < size_; index_++)
     if (array_[index_] != 0)

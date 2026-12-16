@@ -2329,9 +2329,9 @@ bool ACE_Log_Formatter::process_conversion ()
                       this->logger_->trace_depth_ *
                       (this->last_star_ ? this->last_star_ :
 #ifdef ACE_HAS_TRACE
-                       ACE_Trace::get_nesting_indent ()));
+                         ACE_Trace::get_nesting_indent ()));
 #else
-                       4));
+                         4));
 #endif
       ACE_OS::memset (this->bp_, ' ', len);
       ACE_UPDATE_COUNT (this->bspace_, len);
@@ -2895,9 +2895,9 @@ ACE_Log_Msg::log (ACE_Log_Record &log_record,
         log_record.print (ACE_Log_Msg::local_host_,
                           flags,
 #if defined (ACE_LACKS_IOSTREAM_TOTALLY)
-                          static_cast<FILE *> (this->msg_ostream ())
+                            static_cast<FILE *> (this->msg_ostream ())
 #else  /* ! ACE_LACKS_IOSTREAM_TOTALLY */
-                          *this->msg_ostream ()
+                            *this->msg_ostream ()
 #endif /* ! ACE_LACKS_IOSTREAM_TOTALLY */
                           );
 

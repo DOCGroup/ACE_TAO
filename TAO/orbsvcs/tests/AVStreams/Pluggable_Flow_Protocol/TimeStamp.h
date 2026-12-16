@@ -11,7 +11,7 @@
 
 class TAO_TS_Export TimeStamp_Protocol_Object : public TAO_AV_Protocol_Object
 {
- public:
+public:
   TimeStamp_Protocol_Object (TAO_AV_Callback *callback,
                              TAO_AV_Transport *transport);
 
@@ -38,7 +38,7 @@ class TAO_TS_Export TimeStamp_Protocol_Object : public TAO_AV_Protocol_Object
 
 class TAO_TS_Export TimeStamp_Protocol_Factory : public TAO_AV_Flow_Protocol_Factory
 {
- public:
+public:
   /// Initialization hook.
   TimeStamp_Protocol_Factory ();
   ~TimeStamp_Protocol_Factory () override;

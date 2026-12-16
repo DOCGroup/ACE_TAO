@@ -12,7 +12,7 @@ class Foo_i;
 class FooServantList
 {
   public:
-    FooServantList(ACE_TCHAR const* prefix,
+    FooServantList(ACE_TCHAR const *prefix,
                    unsigned num_servants,
                    unsigned num_clients,
                    int      collocated_test,
@@ -25,7 +25,7 @@ class FooServantList
 
     void client_done();
 
-    ClientTask* collocated_client () const;
+    ClientTask *collocated_client () const;
 
     void deactivate_servant ();
 

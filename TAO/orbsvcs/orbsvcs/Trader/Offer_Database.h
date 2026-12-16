@@ -53,8 +53,7 @@ public:
 
   /// Add an offer of type @ type and generate a CosTrading::OfferId
   /// for it. Returns 0 on failure.
-  CosTrading::OfferId insert_offer (char const* type,
-                                    CosTrading::Offer* offer);
+  CosTrading::OfferId insert_offer (char const *type, CosTrading::Offer* offer);
 
   int remove_offer (const CosTrading::OfferId offer_id);
 
@@ -90,20 +89,18 @@ public:
 private:
   /// Lookup an offer whose type is @a type and ID is @a id. Return 0 on
   /// failure.
-  CosTrading::Offer* lookup_offer (char const* type,
-                                   CORBA::ULong id);
+  CosTrading::Offer* lookup_offer (char const *type, CORBA::ULong id);
 
   /**
    * Remove an offer whose id is @a id. Returns 0 on success, -1
    * on failure, and throws a CosTrading::IllegalOfferId if it can't
    * parse the CosTrading::OfferId.
    */
-  int remove_offer (char const* type, CORBA::ULong id);
+  int remove_offer (char const *type, CORBA::ULong id);
 
   /// Take in a service type name for the offer the current value of
   /// of the counter and generate an offer id.
-  static CosTrading::OfferId generate_offer_id (char const *type_name,
-                                                CORBA::ULong id);
+  static CosTrading::OfferId generate_offer_id (char const* type_name, CORBA::ULong id);
 
   /// Take in a previously generated offer id and return the type
   /// and id that were used to generate the offer id.
@@ -137,7 +134,7 @@ class TAO_Service_Offer_Iterator
 public:
   using Offer_Database = TAO_Offer_Database<LOCK_TYPE>;
 
-  TAO_Service_Offer_Iterator (char const* type,
+  TAO_Service_Offer_Iterator (char const *type,
                               TAO_Offer_Database<LOCK_TYPE>& offer_database);
 
   /// Release all the locks acquired.
@@ -171,7 +168,7 @@ public:
   TAO_Offer_Map::iterator* offer_iter_;
 
   /// The name of the type. Used for constructing offer ids.
-  char const* type_;
+  char const *type_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

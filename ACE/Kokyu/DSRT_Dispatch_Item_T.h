@@ -36,7 +36,7 @@ namespace Kokyu
     ACE_Time_Value insertion_time_;
 
   public:
-    DSRT_Dispatch_Item (Guid_t guid, DSRT_QoSDescriptor const&);
+    DSRT_Dispatch_Item (Guid_t guid, DSRT_QoSDescriptor const &);
 
     DSRT_Dispatch_Item (DSRT_Dispatch_Item const &) = delete;
     DSRT_Dispatch_Item (DSRT_Dispatch_Item &&) = delete;
@@ -59,7 +59,7 @@ namespace Kokyu
     ACE_Time_Value insertion_time ();
 
     /// Set the insertion time.
-    void insertion_time (ACE_Time_Value const&);
+    void insertion_time (ACE_Time_Value const &);
   };
 
   /**

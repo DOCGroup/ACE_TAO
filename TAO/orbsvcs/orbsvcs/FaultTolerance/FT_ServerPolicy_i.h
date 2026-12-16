@@ -33,7 +33,7 @@ public:
   TAO_FT_Heart_Beat_Enabled_Policy (
       TAO_FT_Heart_Beat_Enabled_Policy const &rhs);
 
-  static CORBA::Policy_ptr create (CORBA::Any const& val);
+  static CORBA::Policy_ptr create (CORBA::Any const &val);
 
   /// Returns a copy of @c *this.
   TAO_FT_Heart_Beat_Enabled_Policy *clone () const;

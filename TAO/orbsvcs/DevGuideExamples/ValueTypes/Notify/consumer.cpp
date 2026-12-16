@@ -23,7 +23,7 @@ ACE_TCHAR const * port = ACE_TEXT("8888");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:h:p:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:h:p:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -104,7 +104,7 @@ public:
     obj = poa->id_to_reference(id_.in());
     CosEventComm::PushConsumer_var consumer = CosEventComm::PushConsumer::_narrow(obj.in());
 
-    supplier_->connect_push_consumer(consumer.in());
+    supplier_->connect_push_consumer (consumer.in ());
     connected_ = true;
   }
 
@@ -137,7 +137,7 @@ public:
     if ( ++ event_count_ >= num_events_ && num_events_ > 0) {
       std::cout << "Consumer disconnecting after receiving "
                 << event_count_ << " events." << std::endl;
-      disconnect();
+      disconnect ();
     }
   }
 

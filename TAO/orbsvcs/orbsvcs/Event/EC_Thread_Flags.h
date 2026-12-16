@@ -59,7 +59,7 @@ public:
 
     @note The \a sched value only gets set if the scheduler is specified using symbols.
   */
-  TAO_EC_Thread_Flags const& operator= (char const* symbolic_flags)
+  TAO_EC_Thread_Flags const& operator= (char const *symbolic_flags)
     { this->parse_symbols(symbolic_flags); return *this; }
 
   /*!
@@ -103,7 +103,7 @@ protected:
   long scope_; /// Value of THR_SCOPE_*
   long sched_; /// Value of THR_SCHED_*
 
-  void parse_symbols (char const* syms);
+  void parse_symbols (char const *syms);
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

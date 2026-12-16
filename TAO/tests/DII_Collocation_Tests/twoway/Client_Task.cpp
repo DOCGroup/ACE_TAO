@@ -117,7 +117,7 @@ Client_Task::svc ()
               char const * ystring {};
               if (*(arg->value()) >>= ystring)
                 {
-                  if (std::strcmp(ystring, TEST_STR) != 0)
+                  if (std::strcmp (ystring, TEST_STR) != 0)
                   {
                     ++error_count_;
                     ACE_ERROR_RETURN ((LM_ERROR, "Invalid out value, received %s\n", ystring), 1);
@@ -264,7 +264,7 @@ Client_Task::svc ()
 
       req->send_oneway ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ++error_count_;
       ex._tao_print_exception ("Exception caught:");

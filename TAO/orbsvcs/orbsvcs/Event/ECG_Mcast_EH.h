@@ -114,10 +114,8 @@ private:
 
     /// Event Channel Observer methods
     //@{
-    void update_consumer (
-        RtecEventChannelAdmin::ConsumerQOS const& sub) override;
-    void update_supplier (
-        RtecEventChannelAdmin::SupplierQOS const& pub) override;
+    void update_consumer (RtecEventChannelAdmin::ConsumerQOS const &sub) override;
+    void update_supplier (RtecEventChannelAdmin::SupplierQOS const &pub) override;
     /// @}
 
   private:
@@ -133,8 +131,7 @@ private:
 
   /// The Observer method.  Subscribe/unsubscribe to multicast groups
   /// according to changes in consumer subscriptions.
-  void update_consumer (RtecEventChannelAdmin::ConsumerQOS const& sub);
-
+  void update_consumer (RtecEventChannelAdmin::ConsumerQOS const &sub);
 
   using Address_Set = ACE_Unbounded_Set<ACE_INET_Addr>;
 
@@ -155,9 +152,7 @@ private:
    *        several CORBA invocations, and it propagates any exceptions
    *        back to the caller.
    */
-  void compute_required_subscriptions (
-        RtecEventChannelAdmin::ConsumerQOS const& sub,
-              Address_Set& multicast_addresses);
+  void compute_required_subscriptions (RtecEventChannelAdmin::ConsumerQOS const &sub, Address_Set& multicast_addresses);
 
   /// Unsubscribe from any multicast addresses we are currently
   /// subscribed to that are not in the \a multicast_addresses list.
@@ -200,7 +195,7 @@ private:
                                  RtecEventChannelAdmin::EventChannel_ptr ec);
 
     Observer_Disconnect_Command (Observer_Disconnect_Command const &rhs);
-    Observer_Disconnect_Command & operator= (Observer_Disconnect_Command const & rhs);
+    Observer_Disconnect_Command &operator= (Observer_Disconnect_Command const &rhs);
 
     void execute ();
 

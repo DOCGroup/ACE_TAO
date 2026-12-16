@@ -63,13 +63,13 @@ namespace Kokyu
     Dispatcher &operator= (Dispatcher &&) = delete;
 
     /// Dispatch a command object based on the qos info supplied.
-    int dispatch (Dispatch_Command const*, QoSDescriptor const&);
+    int dispatch (Dispatch_Command const *, QoSDescriptor const &);
 
     /// Shut down the dispatcher. The dispatcher will stop processing requests.
     int shutdown ();
 
     /// Supply this interface with an appripriate implementation.
-    void implementation (Dispatcher_Impl*);
+    void implementation (Dispatcher_Impl *);
 
     int activate ();
 
@@ -110,7 +110,7 @@ namespace Kokyu
       * @return pointer to the dispatcher.
       */
     static Dispatcher*
-    create_dispatcher (Dispatcher_Attributes const& attr);
+    create_dispatcher (Dispatcher_Attributes const &attr);
   };
 } //end of namespace
 

@@ -130,13 +130,13 @@ operator <<= (CORBA::Any_var &lhs, CORBA::Double rhs)
 }
 
 ACE_INLINE void
-operator <<= (CORBA::Any_var &lhs, CORBA::Any const& rhs)
+operator <<= (CORBA::Any_var &lhs, CORBA::Any const &rhs)
 {
   lhs.inout () <<= rhs;
 }
 
 ACE_INLINE void
-operator <<= (CORBA::Any_var &lhs, char const* rhs)
+operator <<= (CORBA::Any_var &lhs, char const *rhs)
 {
   lhs.inout () <<= rhs;
 }

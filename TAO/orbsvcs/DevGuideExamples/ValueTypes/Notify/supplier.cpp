@@ -25,7 +25,7 @@ ACE_TCHAR const * port = ACE_TEXT("8888");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:h:p:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:h:p:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -105,15 +105,14 @@ public:
     CosEventComm::PushSupplier_var supplier =
       CosEventComm::PushSupplier::_unchecked_narrow(obj.in());
 
-    consumer_->connect_push_supplier(supplier.in());
+    consumer_->connect_push_supplier (supplier.in ());
     connected_ = true;
-
-    schedule_next_event(ACE_Time_Value(0, 10 * 1000));
-
+    schedule_next_event (ACE_Time_Value (0, 10 * 1000));
     std::cout << "Supplier initialized." << std::endl;
   }
 
-  ~TestSupplier () override {
+  ~TestSupplier () override
+  {
     std::cout << "~TestSupplier()" << std::endl;
   }
 
@@ -163,8 +162,8 @@ public:
   void disconnect() {
     try {
       std::cout << "Supplier Disconnecting..." << std::endl;
-      consumer_->disconnect_push_consumer();
-      disconnect_self();
+      consumer_->disconnect_push_consumer ();
+      disconnect_self ();
       orb_->shutdown(0);
       std::cout << "Supplier Disconnected." << std::endl;
     } catch (CORBA::Exception const & e) {
@@ -173,11 +172,11 @@ public:
   }
 
   void disconnect_self() {
-    if (! connected_)
+    if (!connected_)
       return;
     connected_ = false;
-    reactor_->cancel_timer(this);
-    poa_->deactivate_object(id_.in());
+    reactor_->cancel_timer (this);
+    poa_->deactivate_object (id_.in ());
   }
 
   int handle_timeout (ACE_Time_Value const &, void const *) override {

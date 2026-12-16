@@ -17,7 +17,7 @@ static const ACE_TCHAR *ior_output_filename = ACE_TEXT("test.ior");
 static int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("do:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("do:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -43,7 +43,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 // Standard command line parsing utilities used.
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   Param_Test_i *param_test = 0;
 
@@ -59,7 +59,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Get the Root POA
       temp = orb_ptr->resolve_initial_references ("RootPOA");
 
-      if (CORBA::is_nil (temp.in()))
+      if (CORBA::is_nil (temp.in ()))
         ACE_ERROR_RETURN ((LM_ERROR,
                            "(%P|%t) Unable to get root poa reference.\n"),
                           1);

@@ -199,7 +199,7 @@ protected:
   virtual void token_acquired (ACE_TPQ_Entry *);
 
   /// Duplication.
-  ACE_TS_RLock (ACE_TS_RLock const&);
+  ACE_TS_RLock (ACE_TS_RLock const &);
 
   /// Return a deep copy.
   virtual ACE_Token_Proxy *clone () const;
@@ -234,7 +234,7 @@ protected:
   virtual void token_acquired (ACE_TPQ_Entry *);
 
   /// Duplication.
-  ACE_TS_WLock (ACE_TS_WLock const&);
+  ACE_TS_WLock (ACE_TS_WLock const &);
 
   /// Return a deep copy.
   virtual ACE_Token_Proxy *clone () const;

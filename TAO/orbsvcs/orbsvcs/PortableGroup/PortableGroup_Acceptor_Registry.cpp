@@ -27,8 +27,7 @@ TAO_PortableGroup_Acceptor_Registry::~TAO_PortableGroup_Acceptor_Registry ()
 }
 
 void
-TAO_PortableGroup_Acceptor_Registry::open (TAO_Profile const* profile,
-                                           TAO_ORB_Core &orb_core)
+TAO_PortableGroup_Acceptor_Registry::open (TAO_Profile const *profile, TAO_ORB_Core &orb_core)
 {
   Entry *entry {};
 
@@ -67,7 +66,7 @@ TAO_PortableGroup_Acceptor_Registry::open (TAO_Profile const* profile,
 #define MAX_ADDR_LENGTH   (32)
 
 void
-TAO_PortableGroup_Acceptor_Registry::open_i (TAO_Profile const* profile,
+TAO_PortableGroup_Acceptor_Registry::open_i (TAO_Profile const *profile,
                                              TAO_ORB_Core &orb_core,
                                              TAO_ProtocolFactorySetItor &factory)
 {
@@ -151,8 +150,7 @@ TAO_PortableGroup_Acceptor_Registry::open_i (TAO_Profile const* profile,
 }
 
 int
-TAO_PortableGroup_Acceptor_Registry::find (TAO_Profile const* profile,
-                                           Entry *&entry)
+TAO_PortableGroup_Acceptor_Registry::find (TAO_Profile const *profile, Entry *&entry)
 {
   Acceptor_Registry_Iterator iter (this->registry_);
 
@@ -166,9 +164,9 @@ TAO_PortableGroup_Acceptor_Registry::find (TAO_Profile const* profile,
         return 1;
 
       iter.advance ();
-   }
+    }
 
-   return 0;
+  return 0;
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

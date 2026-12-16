@@ -32,12 +32,12 @@ class ASNMP_Export transaction : public ACE_Event_Handler
 public:
   /// constructor
   /// destructor
-  transaction(Pdu const& pdu, UdpTarget const& target, ACE_SOCK_Dgram& io);
+  transaction (Pdu const &pdu, UdpTarget const &target, ACE_SOCK_Dgram &io);
   transaction(ACE_SOCK_Dgram& io);
   ~transaction();
 
   /// begin polling for values
-  int run();
+  int run ();
   int run(transaction_result *r); // Async interface, with callback object
 
   /// return pdu with result from agent after run() is completed rc = 0
@@ -54,7 +54,7 @@ public:
 
   /// pre: handle_input called
   /// retrieve the sender's from address from the last pkt
-  ACE_INET_Addr const& get_from_addr() const;
+  ACE_INET_Addr const &get_from_addr () const;
 
   /// Return session_ handle.
   ACE_HANDLE get_handle () const override;

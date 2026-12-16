@@ -62,12 +62,12 @@ ServerInterceptor::receive_request (
     // need to construct an octet seq for decoding
     CORBA::OctetSeq ocSeq = CORBA::OctetSeq(
                                             sc->context_data.length(),
-                                            sc->context_data.length(),
-                                            sc->context_data.get_buffer(),
+                                            sc->context_data.length (),
+                                            sc->context_data.get_buffer (),
                                             false);
 
     CORBA::Any gid_as_any;
-    gid_as_any = *codec->decode(ocSeq);
+    gid_as_any = *codec->decode (ocSeq);
 
     CORBA::Long gid;
     if (gid_as_any >>= gid) {

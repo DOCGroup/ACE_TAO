@@ -7,7 +7,7 @@ ACE_TCHAR const *ior_output_file = ACE_TEXT("test.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -31,7 +31,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -39,7 +39,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+        orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -59,7 +59,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (oneway_receiver_impl,
                       Oneway_Receiver,
                       1);
-      PortableServer::ServantBase_var owner_transfer(oneway_receiver_impl);
+      PortableServer::ServantBase_var owner_transfer (oneway_receiver_impl);
 
       PortableServer::ObjectId_var id =
         root_poa->activate_object (oneway_receiver_impl);
@@ -85,7 +85,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       // Create a separate thread to crash the server.
-      Crash_Task crash_task (ACE_Thread_Manager::instance (), ACE_Time_Value(10));
+      Crash_Task crash_task (ACE_Thread_Manager::instance (), ACE_Time_Value (10));
 
       if (crash_task.activate () == -1)
         {
@@ -102,7 +102,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

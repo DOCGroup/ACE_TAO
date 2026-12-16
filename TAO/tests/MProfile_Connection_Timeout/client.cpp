@@ -51,7 +51,7 @@ CORBA::ULongLong
 run_test (Simple_Server_ptr server);
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -77,7 +77,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in ());
 
       TAO_IOP::TAO_IOR_Manipulation::IORList iors (2);
-      iors.length(2);
+      iors.length (2);
       iors [0] = object_primary;
       iors [1] = object_secondary;
 
@@ -134,7 +134,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       server->shutdown ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught an exception\n");
       return -1;

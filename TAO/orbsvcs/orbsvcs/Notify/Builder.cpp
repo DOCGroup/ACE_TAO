@@ -174,8 +174,7 @@ TAO_Notify_Builder::build_filter_factory (PortableServer::POA_ptr poa, TAO_Notif
 }
 
 CosNotifyChannelAdmin::EventChannelFactory_ptr
-TAO_Notify_Builder::build_event_channel_factory (PortableServer::POA_ptr poa,
-                                                 char const* name)
+TAO_Notify_Builder::build_event_channel_factory (PortableServer::POA_ptr poa, char const *name)
 {
   TAO_Notify_Factory* factory = TAO_Notify_PROPERTIES::instance ()->factory ();
 
@@ -193,7 +192,7 @@ TAO_Notify_Builder::build_event_channel (
   CosNotification::QoSProperties const & initial_qos,
   CosNotification::AdminProperties const & initial_admin,
   CosNotifyChannelAdmin::ChannelID_out id,
-  char const* ec_name)
+  char const *ec_name)
 {
   TAO_Notify_Factory* factory = TAO_Notify_PROPERTIES::instance ()->factory ();
 
@@ -217,7 +216,7 @@ TAO_Notify_EventChannel *
 TAO_Notify_Builder::build_event_channel (
   TAO_Notify_EventChannelFactory* ecf,
   const CosNotifyChannelAdmin::ChannelID id,
-  char const* ec_name)
+  char const *ec_name)
 {
   TAO_Notify_Factory* factory = TAO_Notify_PROPERTIES::instance ()->factory ();
 

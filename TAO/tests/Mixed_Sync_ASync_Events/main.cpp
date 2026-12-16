@@ -20,7 +20,7 @@ CORBA::ULong max_count = 20;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:k:c:dm"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:k:c:dm"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -65,7 +65,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -140,7 +140,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
         // get object reference for opponent
         object = orb->string_to_object (input_ior);
-        opponent =  A::Test::_narrow (object.in ());
+        opponent = A::Test::_narrow (object.in ());
       } while (mode_flag == A::RM_SLAVE && CORBA::is_nil (opponent.in ()));
 
       if (CORBA::is_nil (opponent.in ()))
@@ -168,7 +168,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "event loop finished\n"));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

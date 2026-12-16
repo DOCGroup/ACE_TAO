@@ -17,7 +17,7 @@ class  Messenger_i : public virtual POA_Messenger
   ~Messenger_i () override;
 
 
-  void send_message (CORBA::OctetSeq const & user_name) override;
+  void send_message (CORBA::OctetSeq const& user_name) override;
 };
 
 #endif /* MESSENGERI_H_  */

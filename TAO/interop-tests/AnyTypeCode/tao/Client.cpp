@@ -8,7 +8,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/Get_Opt.h"
 
-void unionWithBar1 (CORBA::Any& any)
+void unionWithBar1 (CORBA::Any &any)
 {
   Demo::BaseUnion bar1;
   bar1.str (CORBA::string_dup ("Bar 1"));
@@ -18,7 +18,7 @@ void unionWithBar1 (CORBA::Any& any)
   any <<= any_union;
 }
 
-void unionWithBar2 (CORBA::Any& any)
+void unionWithBar2 (CORBA::Any &any)
 {
   Demo::BaseUnion bar2;
   bar2.l (9765625);
@@ -28,7 +28,7 @@ void unionWithBar2 (CORBA::Any& any)
   any <<= any_union;
 }
 
-void unionWithDefaultBar (CORBA::Any& any)
+void unionWithDefaultBar (CORBA::Any &any)
 {
   Demo::BaseUnion defaultBar;
   defaultBar.s (1024);
@@ -81,7 +81,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       CORBA::Object_var obj =
         orb->string_to_object (ACE_TEXT_ALWAYS_CHAR (ior_str));
-      if  (CORBA::is_nil (obj.in ()))
+      if (CORBA::is_nil (obj.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("%P could not get ATC_Test IOR.\n")),
@@ -89,7 +89,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       test = Demo::ATC_Test::_narrow (obj.in ());
-      if  (CORBA::is_nil (test.in ()))
+      if (CORBA::is_nil (test.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("%P narrow failed.\n")),
@@ -131,10 +131,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       Demo_BaseValueImpl* foo1 = new Demo_BaseValueImpl();
-      foo1->str(CORBA::string_dup("BaseValue 1"));
+      foo1->str (CORBA::string_dup ("BaseValue 1"));
 
       Demo_BaseValueImpl* foo2 = new Demo_BaseValueImpl();
-      foo2->str(CORBA::string_dup("BaseValue 2"));
+      foo2->str (CORBA::string_dup ("BaseValue 2"));
 
       Demo_NestedValueImpl* bar = new Demo_NestedValueImpl();
       bar->foo1(foo1);
@@ -157,13 +157,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       Demo::BaseStruct foo1;
-      foo1.str = CORBA::string_dup("BaseStruct 1");
+      foo1.str = CORBA::string_dup ("BaseStruct 1");
 
       Demo::BaseStruct foo2;
-      foo2.str = CORBA::string_dup("BaseStruct 2");
+      foo2.str = CORBA::string_dup ("BaseStruct 2");
 
       Demo::BaseStruct foo3;
-      foo3.str = CORBA::string_dup("BaseStruct 3");
+      foo3.str = CORBA::string_dup ("BaseStruct 3");
 
       Demo::NestedStruct bar;
       bar.foo1 = foo1;
@@ -171,13 +171,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       bar.foo3 = foo3;
 
       Demo::BaseStruct innerBaseStruct1;
-      innerBaseStruct1.str = CORBA::string_dup("Inner BaseStruct 1");
+      innerBaseStruct1.str = CORBA::string_dup ("Inner BaseStruct 1");
 
       Demo::BaseStruct innerBaseStruct2;
-      innerBaseStruct2.str = CORBA::string_dup("Inner BaseStruct 2");
+      innerBaseStruct2.str = CORBA::string_dup ("Inner BaseStruct 2");
 
       Demo::BaseStruct innerBaseStruct3;
-      innerBaseStruct3.str = CORBA::string_dup("Inner BaseStruct 3");
+      innerBaseStruct3.str = CORBA::string_dup ("Inner BaseStruct 3");
 
       Demo::NestedStruct innerBar;
       innerBar.foo1 = innerBaseStruct1;
@@ -185,7 +185,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       innerBar.foo3 = innerBaseStruct3;
 
       Demo::NestedSeq bars;
-      bars.length(1);
+      bars.length (1);
       bars[0] = innerBar;
 
       bar.bars = bars;

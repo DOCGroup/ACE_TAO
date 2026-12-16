@@ -17,8 +17,8 @@
 #endif /* _MSC_VER */
 
 class ClientRequest_Interceptor
-: public virtual PortableInterceptor::ClientRequestInterceptor,
-  public virtual ::CORBA::LocalObject
+  : public virtual PortableInterceptor::ClientRequestInterceptor,
+    public virtual ::CORBA::LocalObject
 {
 public:
   ClientRequest_Interceptor ();

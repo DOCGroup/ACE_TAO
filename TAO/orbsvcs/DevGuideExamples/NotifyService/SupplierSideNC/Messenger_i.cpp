@@ -63,8 +63,8 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 
 
     CosNaming::Name name(1);
-    name.length(1);
-    name[0].id = CORBA::string_dup("MyEventChannel");
+    name.length (1);
+    name[0].id = CORBA::string_dup ("MyEventChannel");
 
     naming_context->rebind(name, ec.in());
 
@@ -116,9 +116,7 @@ Messenger_i::~Messenger_i ()
 {
 }
 
-CORBA::Boolean Messenger_i::send_message (char const * user_name,
-                                          char const * subject,
-                                          char *& message)
+CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *subject, char *&message)
 {
   std::cout << "Message from: " << user_name << std::endl;
   std::cout << "Subject:      " << subject << std::endl;

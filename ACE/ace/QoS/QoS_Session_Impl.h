@@ -85,7 +85,7 @@ public:
   ACE_HANDLE rsvp_events_handle () override;
 
   ///Set the RAPI event that last occurred
-  void  rsvp_event_type (RSVP_Event_Type event_type) override;
+  void rsvp_event_type (RSVP_Event_Type event_type) override;
 
   ///Get the RAPI event that last occurred
   RSVP_Event_Type rsvp_event_type () override;
@@ -103,10 +103,10 @@ public:
   void source_port (const u_short &source_port) override;
 
   //Set the source host
-  ACE_INET_Addr* source_addr () const override;
+  ACE_INET_Addr *source_addr () const override;
 
   /// Set the source port for this session.
-  void source_addr (ACE_INET_Addr* source_addr) override;
+  void source_addr (ACE_INET_Addr *source_addr) override;
 
   /// RAPI version. Returned value = 100 * major-version + minor-version.
   int version () override;
@@ -126,7 +126,7 @@ private:
 
   /// Construct a simplified RAPI Receiver FlowSpec object
   /// from an ACE_Flow_Spec object. Used internally by the class.
-  rapi_flowspec_t *init_flowspec_simplified(ACE_Flow_Spec const &flow_spec);
+  rapi_flowspec_t *init_flowspec_simplified (ACE_Flow_Spec const &flow_spec);
 
   /// Set sending QoS for this RAPI session.
   int sending_qos (ACE_QoS const &ace_qos);
@@ -205,10 +205,10 @@ public:
   void source_port (const u_short &source_port) override;
 
   //Set the source host
-  ACE_INET_Addr* source_addr () const override;
+  ACE_INET_Addr *source_addr () const override;
 
   /// Set the source port for this session.
-  void source_addr (ACE_INET_Addr* source_addr) override;
+  void source_addr (ACE_INET_Addr *source_addr) override;
 
   /// Get the GQoS session id.
   int session_id () const override;
@@ -219,7 +219,7 @@ public:
   /// Get the file descriptor of the underlying socket.
   ACE_HANDLE rsvp_events_handle () override;
 
-  void  rsvp_event_type (RSVP_Event_Type event_type) override;
+  void rsvp_event_type (RSVP_Event_Type event_type) override;
   ///Set the RAPI event that last occurred
 
   RSVP_Event_Type rsvp_event_type () override;

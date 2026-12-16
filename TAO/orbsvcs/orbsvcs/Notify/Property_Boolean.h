@@ -29,7 +29,7 @@ class TAO_Notify_Serv_Export TAO_Notify_Property_Boolean
 {
 public:
   /// Constructor
-  TAO_Notify_Property_Boolean (char const* name, CORBA::Boolean initial);
+  TAO_Notify_Property_Boolean (char const *name, CORBA::Boolean initial);
 
   /// Constructor
   TAO_Notify_Property_Boolean (char const* name);
@@ -51,7 +51,7 @@ public:
   void get (CosNotification::PropertySeq& prop_seq);
 
   /// Return the name
-  char const * name () const;
+  char const *name () const;
 
   /// Return the value.
   CORBA::Boolean value () const;
@@ -61,7 +61,7 @@ public:
 
 protected:
   /// The Property name.
-  char const* name_;
+  char const *name_;
 
   /// The value
   CORBA::Boolean value_;

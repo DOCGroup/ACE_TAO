@@ -1,12 +1,12 @@
 #include "Test_impl.h"
 
 Test_impl::Test_impl (CORBA::ORB_ptr orb)
-    : orb_ (CORBA::ORB::_duplicate (orb))
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
 void
-reflect_node (BaseNode* bn)
+reflect_node (BaseNode *bn)
 {
   if(bn == nullptr) return;
 
@@ -24,11 +24,11 @@ reflect_node (BaseNode* bn)
 }
 
 TreeController *
-Test_impl::reflect (TreeController * tc)
+Test_impl::reflect (TreeController *tc)
 {
   if (tc != nullptr)
   {
-    reflect_node (tc-> root());
+    reflect_node (tc->root ());
     tc->_add_ref ();
   }
   return tc;

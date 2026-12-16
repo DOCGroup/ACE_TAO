@@ -156,7 +156,7 @@ public:
    */
   void push_supplier (void* supplier_cookie,
                       RtecEventChannelAdmin::ProxyPushConsumer_ptr consumer,
-                      RtecEventComm::EventSet const &events);
+                      RtecEventComm::EventSet const& events);
 
   /// Collect statistics for events received by a consumer.
   void push_consumer (void* consumer_cookie,

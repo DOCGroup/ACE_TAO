@@ -33,21 +33,20 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
 
 PortableServer::POA_ptr
-createPersistentPOA (PortableServer::POA_ptr root_poa,
-                     char const * poa_name)
+createPersistentPOA (PortableServer::POA_ptr root_poa, char const *poa_name)
 {
   CORBA::PolicyList policies;
-  policies.length(2);
+  policies.length (2);
 
-  policies[0] = root_poa->create_lifespan_policy(PortableServer::PERSISTENT);
-  policies[1] = root_poa->create_id_assignment_policy(PortableServer::USER_ID);
+  policies[0] = root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
+  policies[1] = root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
   PortableServer::POAManager_var mgr = root_poa->the_POAManager();
   PortableServer::POA_var poa =
     root_poa->create_POA(poa_name, mgr.in(), policies);
 
-  policies[0]->destroy();
-  policies[1]->destroy();
+  policies[0]->destroy ();
+  policies[1]->destroy ();
 
   return poa._retn();
 }
@@ -61,7 +60,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     if (parse_args (argc, argv) != 0)
       return 1;
 
-    CORBA::Object_var obj = orb->resolve_initial_references("RootPOA");
+    CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
     PortableServer::POA_var root_poa = PortableServer::POA::_narrow(obj.in());
 
     PortableServer::POAManager_var mgr = root_poa->the_POAManager();
@@ -73,11 +72,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     PortableServer::Servant_var<Messenger_i> servant = new Messenger_i;
 
     PortableServer::ObjectId_var object_id =
-      PortableServer::string_to_ObjectId("object");
+      PortableServer::string_to_ObjectId ("object");
 
-    poa->activate_object_with_id(object_id.in(), servant.in());
+    poa->activate_object_with_id (object_id.in (), servant.in ());
 
-    obj = poa->id_to_reference(object_id.in());
+    obj = poa->id_to_reference (object_id.in ());
     CORBA::String_var ior = orb->object_to_string(obj.in());
 
     // If the ior_output_file exists, output the ior to it
@@ -97,12 +96,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     std::cout << "Messenger server ready." << std::endl;
 
-    orb->run();
+    orb->run ();
 
     std::cout << "Messenger server shutting down." << std::endl;
 
     root_poa->destroy(1,1);
-    orb->destroy();
+    orb->destroy ();
 
     return 0;
   } catch (CORBA::Exception const & ex) {

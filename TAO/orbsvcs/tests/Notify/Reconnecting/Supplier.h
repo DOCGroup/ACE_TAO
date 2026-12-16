@@ -18,8 +18,8 @@ class Supplier_Main;
 class StructuredPushSupplier_i : public virtual POA_CosNotifyComm::StructuredPushSupplier
 {
   void subscription_change (
-      CosNotification::EventTypeSeq const & added,
-      CosNotification::EventTypeSeq const & removed) override;
+      CosNotification::EventTypeSeq const& added,
+      CosNotification::EventTypeSeq const& removed) override;
 
   void disconnect_structured_push_supplier () override;
 };
@@ -27,8 +27,8 @@ class StructuredPushSupplier_i : public virtual POA_CosNotifyComm::StructuredPus
 class SequencePushSupplier_i : public virtual POA_CosNotifyComm::SequencePushSupplier
 {
   void subscription_change (
-      CosNotification::EventTypeSeq const & added,
-      CosNotification::EventTypeSeq const & removed) override;
+      CosNotification::EventTypeSeq const& added,
+      CosNotification::EventTypeSeq const& removed) override;
 
   void disconnect_sequence_push_supplier () override;
 };
@@ -62,7 +62,7 @@ public:
   CORBA::Boolean is_alive () override;
 
 private:
-  Supplier_Main & supplier_main_;
+  Supplier_Main& supplier_main_;
   bool id_is_valid_;
   NotifyExt::ReconnectionRegistry::ReconnectionID callback_id_;
   CosNotifyChannelAdmin::EventChannelFactory_var ecf_;

@@ -385,7 +385,7 @@ int TAO_Acceptor_Registry::open_default (TAO_ORB_Core *orb_core,
                   // Open first acceptor on IPv4 ANY
                   ACE_INET_Addr addr(static_cast<unsigned short> (0));
 
-                  TAO_IIOP_Acceptor* iiop_acceptor =
+                  TAO_IIOP_Acceptor *iiop_acceptor =
                     dynamic_cast<TAO_IIOP_Acceptor*> (acceptor);
 
                   if (!iiop_acceptor)

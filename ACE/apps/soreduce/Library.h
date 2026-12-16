@@ -27,13 +27,13 @@ public:
   MPC_Generator (ACE_CString const& libname);
   virtual ~MPC_Generator();
 
-  void write_prolog (ACE_CString const& );
-  void write_file (ACE_CString const& );
+  void write_prolog (ACE_CString const &);
+  void write_file (ACE_CString const &);
   void write_epilog ();
 
 protected:
-  virtual void write_baseprojects();
-  virtual void write_projectinfo();
+  virtual void write_baseprojects ();
+  virtual void write_projectinfo ();
 
   ofstream mpcfile_;
   ACE_CString libname_;
@@ -47,8 +47,8 @@ public:
   MPC_ACE_Dep_Lib (ACE_CString const& libname);
 
 protected:
-  void write_baseprojects() override;
-  void write_projectinfo() override;
+  void write_baseprojects () override;
+  void write_projectinfo () override;
 };
 
 /// Generates MPC files for libTAO_subset.so.
@@ -58,8 +58,8 @@ public:
   MPC_TAO_Lib (ACE_CString const& libname);
 
 protected:
-  void write_baseprojects() override;
-  void write_projectinfo() override;
+  void write_baseprojects () override;
+  void write_projectinfo () override;
 };
 
 /**
@@ -74,8 +74,8 @@ public:
   MPC_TAO_Dep_Lib (ACE_CString const& );
 
 protected:
-  void write_baseprojects() override;
-  void write_projectinfo() override;
+  void write_baseprojects () override;
+  void write_projectinfo () override;
 };
 
 /**

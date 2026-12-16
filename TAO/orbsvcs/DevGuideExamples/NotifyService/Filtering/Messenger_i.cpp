@@ -8,7 +8,7 @@
 #include <iostream>
 
 Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
- : orb_ (CORBA::ORB::_duplicate(orb))
+ : orb_ (CORBA::ORB::_duplicate (orb))
 
 {
   try
@@ -131,16 +131,16 @@ CORBA::Boolean Messenger_i::send_message (
 
        // sequence<Property>: string name, any value
        event.filterable_data.length (1);
-       event.filterable_data[0].name = CORBA::string_dup("From");
+       event.filterable_data[0].name = CORBA::string_dup ("From");
        event.filterable_data[0].value <<= (const char *)user_name;
        event.filterable_data.length (2);
-       event.filterable_data[1].name = CORBA::string_dup("Subject");
+       event.filterable_data[1].name = CORBA::string_dup ("Subject");
        event.filterable_data[1].value <<= (const char *)subject;
        event.filterable_data.length (3);
-       event.filterable_data[2].name = CORBA::string_dup("Message");
+       event.filterable_data[2].name = CORBA::string_dup ("Message");
        event.filterable_data[2].value <<= (const char *)message;
 
-       consumer_proxy_->push_structured_event(event);
+       consumer_proxy_->push_structured_event (event);
      }
 
    catch(CosNotifyComm::InvalidEventType const&) {

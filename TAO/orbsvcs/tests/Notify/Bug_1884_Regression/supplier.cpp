@@ -1,13 +1,13 @@
 #include "common.h"
 
-namespace CosNotifyCommImpl{
-  class StructuredPushSupplier: public virtual POA_CosNotifyComm:: StructuredPushSupplier
+namespace CosNotifyCommImpl
+{
+  class StructuredPushSupplier : public virtual POA_CosNotifyComm::StructuredPushSupplier
   {
   public:
-    void disconnect_structured_push_supplier() override
+    void disconnect_structured_push_supplier () override
     {};
-    void subscription_change( CosNotification::EventTypeSeq const&,
-      CosNotification::EventTypeSeq const&) override
+    void subscription_change (CosNotification::EventTypeSeq const&, CosNotification::EventTypeSeq const&) override
     {};
   };
 }
@@ -18,18 +18,18 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   {
     PortableServer::POAManager_var poa_manager;
 
-    CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-    CORBA::Object_var poa_obj = orb->resolve_initial_references("RootPOA");
-    PortableServer::POA_var root_poa = PortableServer::POA::_narrow(poa_obj.in());
+    CORBA::Object_var poa_obj = orb->resolve_initial_references ("RootPOA");
+    PortableServer::POA_var root_poa = PortableServer::POA::_narrow (poa_obj.in ());
 
-    poa_manager = root_poa->the_POAManager();
+    poa_manager = root_poa->the_POAManager ();
 
-    poa_manager->activate();
+    poa_manager->activate ();
 
     /*Get event_channel*/
     std::cout << "Create event_channel now"  << std::endl;
-    CosNotifyChannelAdmin::EventChannel_var ec = get_event_channel(orb.in());
+    CosNotifyChannelAdmin::EventChannel_var ec = get_event_channel (orb.in ());
 
     //Instanciating the Supplier
     CosNotifyComm::StructuredPushSupplier_var sps =
@@ -53,21 +53,21 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CosNotifyChannelAdmin::ProxyConsumer_var proxyCon_obj;
     try
     {
-      proxyCon_obj = sa->obtain_notification_push_consumer(ctype, proxy_id);
+      proxyCon_obj = sa->obtain_notification_push_consumer (ctype, proxy_id);
     }
-    catch(CosNotifyChannelAdmin::AdminLimitExceeded const&)
+    catch (CosNotifyChannelAdmin::AdminLimitExceeded const&)
     {
       std::cerr << "CosNotifyChannelAdmin::AdminLimitExceeded Exception!" << std::endl;
       throw;
     }
 
     CosNotifyChannelAdmin::StructuredProxyPushConsumer_var ppc =
-      CosNotifyChannelAdmin::StructuredProxyPushConsumer::_narrow(proxyCon_obj.in());
+      CosNotifyChannelAdmin::StructuredProxyPushConsumer::_narrow (proxyCon_obj.in ());
 
     //Connecting a Supplier to a Proxy Consumer
     try
     {
-      ppc->connect_structured_push_supplier(sps.in());
+      ppc->connect_structured_push_supplier (sps.in ());
     }
     catch (CosEventChannelAdmin::AlreadyConnected const&)
     {
@@ -91,7 +91,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     event.header.fixed_header.event_type.type_name =
       CORBA::string_dup("Test_type_name");
 
-    event.header.variable_header.length(0);
+    event.header.variable_header.length (0);
     event.remainder_of_body <<= "";
 
     std::cout << "Sending a demo event...," << std::endl;
@@ -102,9 +102,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       << event.header.fixed_header.event_type.type_name
       << std::endl;
 
-
-    try{
-      ppc->push_structured_event(event);
+    try
+      {
+      ppc->push_structured_event (event);
     }
     catch (CORBA::SystemException const& se)
     {
@@ -118,15 +118,16 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       throw;
     }
 
-    try{
-      ppc->disconnect_structured_push_consumer();
+    try
+      {
+      ppc->disconnect_structured_push_consumer ();
     }
-    catch(CORBA::Exception&)
+    catch (CORBA::Exception&)
     {
       std::cerr << "Disconnect fail!" << std::endl;
     }
 
-    orb->shutdown();
+    orb->shutdown ();
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Supplier done.\n")));
   }
   catch (CORBA::Exception const& ex)

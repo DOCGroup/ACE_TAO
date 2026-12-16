@@ -286,19 +286,19 @@ ETCL_Preference::subexpr () const
 }
 
 ACE_INLINE bool
-ETCL_Literal_Constraint::operator!= (ETCL_Literal_Constraint const & rhs)
+ETCL_Literal_Constraint::operator!= (ETCL_Literal_Constraint const &rhs)
 {
   return !(*this == rhs);
 }
 
 ACE_INLINE bool
-ETCL_Literal_Constraint::operator<= (ETCL_Literal_Constraint const & rhs)
+ETCL_Literal_Constraint::operator<= (ETCL_Literal_Constraint const &rhs)
 {
   return !(*this > rhs);
 }
 
 ACE_INLINE bool
-ETCL_Literal_Constraint::operator>= (ETCL_Literal_Constraint const & rhs)
+ETCL_Literal_Constraint::operator>= (ETCL_Literal_Constraint const &rhs)
 {
   return !(*this < rhs);
 }

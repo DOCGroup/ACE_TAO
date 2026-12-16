@@ -9,7 +9,7 @@ const ACE_TCHAR *client_done_file = ACE_TEXT("client_done.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:s:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:s:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -37,7 +37,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {

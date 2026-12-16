@@ -77,7 +77,7 @@ class TAO_AV_Export TAO_AV_RTCP_Sdes_Policy : public TAO_AV_Policy
 public:
   TAO_AV_RTCP_Sdes_Policy ();
   TAO_AV_RTCP_Sdes &value ();
-  void value (TAO_AV_RTCP_Sdes const& sdes_val);
+  void value (TAO_AV_RTCP_Sdes const &sdes_val);
 protected:
   TAO_AV_RTCP_Sdes sdes_;
 };

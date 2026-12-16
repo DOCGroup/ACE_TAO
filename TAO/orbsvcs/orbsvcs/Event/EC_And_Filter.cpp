@@ -50,8 +50,7 @@ TAO_EC_And_Filter::size () const
 }
 
 int
-TAO_EC_And_Filter::filter (RtecEventComm::EventSet const& event,
-                           TAO_EC_QOS_Info& qos_info)
+TAO_EC_And_Filter::filter (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info)
 {
   ChildrenIterator end = this->end ();
   for (ChildrenIterator i = this->begin (); i != end; ++i)
@@ -92,8 +91,7 @@ TAO_EC_And_Filter::filter_nocopy (RtecEventComm::EventSet& event,
 }
 
 void
-TAO_EC_And_Filter::push (RtecEventComm::EventSet const&,
-                         TAO_EC_QOS_Info&)
+TAO_EC_And_Filter::push (RtecEventComm::EventSet const &, TAO_EC_QOS_Info&)
 {
 }
 
@@ -132,8 +130,7 @@ TAO_EC_And_Filter::max_event_size () const
 }
 
 int
-TAO_EC_And_Filter::can_match (
-      RtecEventComm::EventHeader const& header) const
+TAO_EC_And_Filter::can_match (RtecEventComm::EventHeader const &header) const
 {
   ChildrenIterator end = this->end ();
   for (ChildrenIterator i = this->begin ();
@@ -147,9 +144,7 @@ TAO_EC_And_Filter::can_match (
 }
 
 int
-TAO_EC_And_Filter::add_dependencies (
-      RtecEventComm::EventHeader const&,
-      TAO_EC_QOS_Info const&)
+TAO_EC_And_Filter::add_dependencies (RtecEventComm::EventHeader const &, TAO_EC_QOS_Info const &)
 {
   return 0;
 }

@@ -93,7 +93,7 @@ TAO_IFR_Client_Adapter_Impl::get_interface_remote (
     {
       _tao_call.invoke (nullptr, 0);
     }
-  catch (::CORBA::OBJECT_NOT_EXIST const&)
+  catch (::CORBA::OBJECT_NOT_EXIST const &)
     {
       return CORBA::InterfaceDef::_nil ();
     }
@@ -127,7 +127,7 @@ TAO_IFR_Client_Adapter_Impl::create_operation_list (
 
       // Convert the parameter mode to an arg mode
       CORBA::Flags flags = 0;
-      switch(params[i].mode)
+      switch (params[i].mode)
         {
         case CORBA::PARAM_IN:
           flags = CORBA::ARG_IN;
@@ -140,12 +140,12 @@ TAO_IFR_Client_Adapter_Impl::create_operation_list (
           break;
         default:
           // Shouldn't happen
-          throw ::CORBA::INTERNAL();
+          throw ::CORBA::INTERNAL ();
         }
 
       // Add an argument to the NVList.
       result->add_value (params[i].name.in (), value, flags);
-   }
+    }
 }
 
 #endif /*TAO_HAS_MINIMUM_CORBA*/

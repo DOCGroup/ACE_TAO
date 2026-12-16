@@ -2,7 +2,7 @@
 #include "tao/ORBInitializer_Registry.h"
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   Client_ORBInitializer* initializer1 {};
   Client_ORBInitializer* initializer2 {};
@@ -31,7 +31,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb2 =
         CORBA::ORB_init (argc, argv, "SecondORB");
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception in client:");
       return 1;

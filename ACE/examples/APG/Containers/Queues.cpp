@@ -54,14 +54,14 @@ int QueueExample::runStackUnboundedQueue ()
   int i;
   for (i = 0; i < 10; i++)
     {
-      elem1[i].setData (9-i);
+      elem1[i].setData (9 - i);
       queue.enqueue_head (elem1[i]);
     }
 
   DataElement elem2[10];
   for (i = 0; i < 10; i++)
     {
-      elem2[i].setData (i+10);
+      elem2[i].setData (i + 10);
       queue.enqueue_tail (elem2[i]);
     }
 

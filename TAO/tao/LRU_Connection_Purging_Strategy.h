@@ -36,7 +36,7 @@ public:
   ~TAO_LRU_Connection_Purging_Strategy () override = default;
 
   /// Called when accessing an item from the cache
-  void update_item (TAO_Transport& transport) override;
+  void update_item (TAO_Transport &transport) override;
 
 private:
   /// The ordering information for each transport in the cache

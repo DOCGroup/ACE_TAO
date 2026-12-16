@@ -27,7 +27,7 @@ private:
 
 Test_i::Test_i (CORBA::ORB_ptr orb,
                 RTCORBA::PriorityBands &bands)
-  :  orb_ (CORBA::ORB::_duplicate (orb)),
+  : orb_ (CORBA::ORB::_duplicate (orb)),
      bands_ (bands),
      rt_current_ ()
 {
@@ -157,7 +157,7 @@ get_priority_bands (RTCORBA::PriorityBands &bands)
   //
   // Read bands from a file.
   //
-  FILE* file =
+  FILE *file =
     ACE_OS::fopen (bands_file, "r");
 
   if (file == nullptr)

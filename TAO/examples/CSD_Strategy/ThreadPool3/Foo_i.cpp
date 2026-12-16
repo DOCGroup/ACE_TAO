@@ -2,7 +2,7 @@
 #include "OrbShutdownTask.h"
 
 
-Foo_i::Foo_i(unsigned num_clients)
+Foo_i::Foo_i (unsigned num_clients)
   : value_(0),
     num_clients_(num_clients)
 {
@@ -14,36 +14,36 @@ Foo_i::~Foo_i()
 }
 
 void
-Foo_i::op1()
+Foo_i::op1 ()
 {
 }
 
 void
-Foo_i::op2(CORBA::Long value)
+Foo_i::op2 (CORBA::Long value)
 {
   this->value_ = value;
 }
 
 CORBA::Long
-Foo_i::op3()
+Foo_i::op3 ()
 {
   return this->value_;
 }
 
 void
-Foo_i::op4(CORBA::Long value)
+Foo_i::op4 (CORBA::Long value)
 {
   this->value_ = value;
 }
 
 void
-Foo_i::op5()
+Foo_i::op5 ()
 {
-  throw FooException();
+  throw FooException ();
 }
 
 void
-Foo_i::done()
+Foo_i::done ()
 {
   unsigned num_left = --this->num_clients_;
 

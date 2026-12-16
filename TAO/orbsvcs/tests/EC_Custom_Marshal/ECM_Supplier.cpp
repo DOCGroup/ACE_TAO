@@ -148,11 +148,11 @@ ECMS_Driver::run (int argc, ACE_TCHAR* argv[])
 
       // @@ Deactivate the suppliers (as CORBA Objects?)
     }
-  catch (CORBA::SystemException const& sys_ex)
+  catch (CORBA::SystemException const & sys_ex)
     {
       sys_ex._tao_print_exception ("SYS_EX in Supplier");
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("NON SYS EX in Supplier");
     }
@@ -254,11 +254,11 @@ ECMS_Driver::supplier_task (Test_Supplier *supplier,
           ACE_OS::sleep (tv);
         }
     }
-  catch (CORBA::SystemException const& sys_ex)
+  catch (CORBA::SystemException const & sys_ex)
     {
       sys_ex._tao_print_exception ("SYS_EX");
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("NON SYS EX");
     }
@@ -390,16 +390,13 @@ ECMS_Driver::parse_args (int argc, ACE_TCHAR *argv [])
 }
 
 Test_Supplier::Test_Supplier (ECMS_Driver *driver)
-  :  driver_ (driver),
+  : driver_ (driver),
      supplier_ (this)
 {
 }
 
 void
-Test_Supplier::connect (char const* name,
-                        int event_a,
-                        int event_b,
-                        RtecEventChannelAdmin::EventChannel_ptr ec)
+Test_Supplier::connect (char const *name, int event_a, int event_b, RtecEventChannelAdmin::EventChannel_ptr ec)
 {
   this->supplier_id_ = ACE::crc32 (name);
   ACE_DEBUG ((LM_DEBUG,
@@ -444,17 +441,17 @@ Test_Supplier::disconnect ()
     {
       proxy->disconnect_push_consumer ();
     }
-  catch (CORBA::OBJECT_NOT_EXIST const&)
+  catch (CORBA::OBJECT_NOT_EXIST const &)
     {
       // Ignore, the EC can shutdown before we get a chance to
       // disconnect
     }
-  catch (CORBA::TRANSIENT const&)
+  catch (CORBA::TRANSIENT const &)
     {
       // Ignore, the EC can shutdown before we get a chance to
       // disconnect
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       throw;
     }

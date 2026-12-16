@@ -54,7 +54,7 @@ Client_Task::svc ()
       else if(syncMode_ == Client_Task::MODE_NONE) {
           selectedScope = Messaging::SYNC_NONE;
           ACE_DEBUG ((LM_DEBUG, "(%P|%t) - SYNC_NONE collocated oneway test\n"));
-      }
+        }
 
       anyPolicy <<= selectedScope;
       CORBA::PolicyList polList;
@@ -82,13 +82,13 @@ Client_Task::svc ()
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) - string returned <%C>\n",
                   the_string.in ()));
 
-      hello->onewayTest();
+      hello->onewayTest ();
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) - returned from onewayTest() call\n"));
 
       hello->shutdown ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

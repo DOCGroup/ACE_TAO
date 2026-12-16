@@ -21,7 +21,7 @@ private:
   /// The time stamp string.
   ACE_TString log_time_string;
 
-CORBA::Boolean log_message (char const * message) override;
+  CORBA::Boolean log_message (char const *message) override;
 };
 #endif /* LOGGERI_H_  */
 

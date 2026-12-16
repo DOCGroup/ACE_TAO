@@ -14,8 +14,8 @@ class DynServer_Export DynServer : public POA_test
 {
 public:
   DynServer () = default;
-  ~DynServer() override = default;
-  CORBA::Long get() override;
+  ~DynServer () override = default;
+  CORBA::Long get () override;
 private:
   int n_ {};
 };
@@ -26,7 +26,7 @@ class DynServer_ORB_Runner;
 class DynServer_Export DynServer_Loader : public TAO_Object_Loader
 {
 public:
-  DynServer_Loader() = default;
+  DynServer_Loader () = default;
   ~DynServer_Loader () override;
 
   // spawns a thread to run an internal orb which has activated

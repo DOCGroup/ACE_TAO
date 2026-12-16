@@ -18,7 +18,7 @@ Server_Task::svc ()
 
       this->orb_->run (tv);
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       return -1;
     }

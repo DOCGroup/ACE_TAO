@@ -49,7 +49,7 @@ Driver::init (int argc, ACE_TCHAR **argv)
   // environment to track exceptions
 
   // retrieve the instance of Options
-  Options *opt = OPTIONS::instance ();
+  Options* opt = OPTIONS::instance ();
 
   char exception_string[256];
 
@@ -85,7 +85,7 @@ Driver::init (int argc, ACE_TCHAR **argv)
 
       this->objref_ = Alt_Mapping::_narrow (temp.in());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (exception_string);
       return -1;
@@ -109,7 +109,7 @@ Driver::run ()
       {
         Alt_Mapping_Client<Test_Unbounded_String> *client = new
           Alt_Mapping_Client<Test_Unbounded_String> (this->orb_.in (),
-                                                    this->objref_.in(),
+                                                    this->objref_.in (),
                                                     new Test_Unbounded_String);
         retstatus = client->run_sii_test ();
 
@@ -121,7 +121,7 @@ Driver::run ()
         Alt_Mapping_Client<Test_Unbounded_Struct_Sequence> *client = new
           Alt_Mapping_Client<Test_Unbounded_Struct_Sequence> (
             this->orb_.in (),
-            this->objref_.in(),
+            this->objref_.in (),
             new Test_Unbounded_Struct_Sequence);
 
         retstatus = client->run_sii_test ();
@@ -131,7 +131,7 @@ Driver::run ()
         Alt_Mapping_Client<Test_Unbounded_Struct_Sequence> *client2 = new
           Alt_Mapping_Client<Test_Unbounded_Struct_Sequence>
           (this->orb_.in (),
-           this->objref_.in(),
+           this->objref_.in (),
            new Test_Unbounded_Struct_Sequence);
 
         retstatus = client2->run_sii_test ();
@@ -151,7 +151,7 @@ Driver::run ()
           this->objref_->shutdown ();
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("during shutdown");
     }

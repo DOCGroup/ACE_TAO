@@ -11,16 +11,16 @@ public:
   /// Constructor
   interface_3_i (CORBA::ORB_ptr orb);
 
-  char * operation_1 () override;
-  char * operation_2 () override;
-  char * operation_3 () override;
+  char *operation_1 () override;
+  char *operation_2 () override;
+  char *operation_3 () override;
 
   void shutdown () override;
 
   ::CORBA::Long attribute_1 () override;
   void attribute_1 (::CORBA::Long attribute_1) override;
 
-  char * attribute_2 () override;
+  char *attribute_2 () override;
 
   ::CORBA::Short attribute_3 () override;
   void attribute_3 (::CORBA::Short attribute_3) override;

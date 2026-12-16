@@ -15,17 +15,17 @@ void NamingTask::waitInit ()
 {
   // Wait for Naming Service initialized.
   while (! initialized_) {
-    ACE_OS::sleep(ACE_Time_Value(0, 100 * 1000));
+    ACE_OS::sleep (ACE_Time_Value (0, 100 * 1000));
   }
 }
 
-void NamingTask::end()
+void NamingTask::end ()
 {
   orb_->shutdown(0);
-  this->wait();
+  this->wait ();
 }
 
-int NamingTask::svc()
+int NamingTask::svc ()
 {
   try {
     // Get reference to Root POA

@@ -92,7 +92,7 @@ public:
                        PortableGroup::ObjectGroupRefVersion ref_version);
 protected:
   /// Template methods, please see documentation in tao/Profile.h
-  int decode_profile (TAO_InputCDR& cdr) override;
+  int decode_profile (TAO_InputCDR &cdr) override;
   int decode_endpoints () override;
   void parse_string_i (char const *) override;
   void create_profile_body (TAO_OutputCDR &cdr) const override;

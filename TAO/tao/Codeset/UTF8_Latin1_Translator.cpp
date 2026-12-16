@@ -119,7 +119,7 @@ TAO_UTF8_Latin1_Translator::read_string (ACE_InputCDR &cdr,
         {
           x.resize (len);
         }
-      catch (std::bad_alloc const&)
+      catch (std::bad_alloc const &)
         {
           return false;
         }

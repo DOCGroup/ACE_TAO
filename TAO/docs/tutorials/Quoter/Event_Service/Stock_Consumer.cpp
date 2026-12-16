@@ -27,7 +27,7 @@ Stock_Consumer::disconnect ()
 }
 
 void
-Stock_Consumer::push (CORBA::Any const& data)
+Stock_Consumer::push (CORBA::Any const &data)
 {
   const Quoter::Event *event {};
   if ((data >>= event) == 0)

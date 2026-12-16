@@ -4,8 +4,7 @@
 #include "tao/PortableInterceptorC.h"
 #include "tao/PI_Server/ServerRequestInterceptorA.h"
 
-class ServerInterceptor
-: public PortableInterceptor::ServerRequestInterceptor
+class ServerInterceptor : public PortableInterceptor::ServerRequestInterceptor
 {
  public:
   ServerInterceptor ();

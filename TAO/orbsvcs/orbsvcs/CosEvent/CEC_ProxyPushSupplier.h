@@ -95,7 +95,7 @@ public:
   virtual void push_nocopy (CORBA::Any &event);
   /// Internal methods to invoke a typed event to each consumer.
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
-  virtual void invoke (TAO_CEC_TypedEvent const& typed_event);
+  virtual void invoke (TAO_CEC_TypedEvent const &typed_event);
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 
   /// Pushes to the consumer, verifies that it is connected.

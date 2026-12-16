@@ -37,13 +37,13 @@ class ASNMP_Export Counter64 : public  SnmpSyntax
 {
 public:
   /// default constructor
-  Counter64( ACE_UINT64 llw = 0);
+  Counter64 (ACE_UINT64 llw = 0);
 
   /// constructor with values
-  Counter64( unsigned long hiparm, unsigned long loparm);
+  Counter64 (unsigned long hiparm, unsigned long loparm);
 
   /// copy constructor
-  Counter64( Counter64 const &ctr64);
+  Counter64 (Counter64 const &ctr64);
 
   /// destructor (ensure that SnmpSyntax::~SnmpSyntax() is overridden)
   ~Counter64() override;
@@ -52,10 +52,10 @@ public:
   SmiUINT32 get_syntax() override;
 
   /// return a long double representation
-  long double to_long_double() const;
+  long double to_long_double () const;
 
   /// assign a long double to a counter64
-  Counter64& assign( long double ld);
+  Counter64 &assign (long double ld);
 
   /// return the high part
   unsigned long high() const;
@@ -73,16 +73,16 @@ public:
   Counter64& operator=( const ACE_UINT64 rhs);
 
   /// overloaded assignment
-  Counter64& operator=( Counter64 const &rhs);
+  Counter64 &operator= (Counter64 const &rhs);
 
   /// get a printable ASCII representation
-  char const *to_string() override;
+  char const *to_string () override;
 
   /// create a new instance of this Value
   SnmpSyntax *clone() const override;
 
   /// copy an instance of this Value
-  SnmpSyntax& operator=( SnmpSyntax &val) override;
+  SnmpSyntax &operator= (SnmpSyntax &val) override;
 
   /// general validity test, always true
   int valid() const override;

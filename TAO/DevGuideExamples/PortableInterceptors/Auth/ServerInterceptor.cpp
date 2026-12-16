@@ -69,7 +69,8 @@ ServerInterceptor::receive_request (
   if (permission_granted == true) {
     std::cout << "Permission Granted " << std::endl;
   }
-  else {
+  else
+  {
     std::cout << "Permission Denied " << std::endl;
     throw CORBA::NO_PERMISSION();
   }

@@ -78,12 +78,12 @@ RT_Properties::priority ()
 }
 
 void
-RT_Properties::priority_bands (RTCORBA::PriorityBands const& priority_bands)
+RT_Properties::priority_bands (RTCORBA::PriorityBands const &priority_bands)
 {
   this->priority_bands_ = priority_bands;
 }
 
-RTCORBA::PriorityBands const&
+RTCORBA::PriorityBands const &
 RT_Properties::priority_bands ()
 {
   return this->priority_bands_;

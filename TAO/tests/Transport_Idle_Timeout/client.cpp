@@ -45,7 +45,7 @@ check (char const *label, size_t got, size_t expected)
 
 /// Retrieve the current size of the cache in the client
 size_t
-cache_size(CORBA::ORB_ptr orb)
+cache_size (CORBA::ORB_ptr orb)
 {
   TAO_ORB_Core *core = orb->orb_core ();
   return core->lane_resources ().transport_cache ().current_size ();
@@ -102,7 +102,7 @@ tc1_basic_idle_close (CORBA::ORB_ptr orb, Test::Echo_ptr echo)
   // --- Step 1: establish a transport ---
   ok &= echo->ping (0, 1, Test::Echo::_nil (), 0, 0, 0);
 
-  ok &= check ("TC-1 after ping (expect 1)", cache_size(orb), 1);
+  ok &= check ("TC-1 after ping (expect 1)", cache_size (orb), 1);
 
   // --- Step 2: idle sleep ---
   int const sleep_sec = timeout_sec + scan_interval_sec + 1;
@@ -112,7 +112,7 @@ tc1_basic_idle_close (CORBA::ORB_ptr orb, Test::Echo_ptr echo)
   sleep_with_reactor (orb, sleep_sec);
 
   // --- Step 3: cache must be empty now ---
-  ok &= check ("TC-1 after idle timeout (expect 0)", cache_size(orb), 0);
+  ok &= check ("TC-1 after idle timeout (expect 0)", cache_size (orb), 0);
 
   return ok;
 }
@@ -131,7 +131,7 @@ tc2_reconnect (CORBA::ORB_ptr orb, Test::Echo_ptr echo)
   // server to close the connection.  TAO's reconnect logic handles this.
   ok &= echo->ping (0, 1, Test::Echo::_nil (), 0, 0, 0);
 
-  ok &= check ("TC-2 after reconnect ping (expect 1)", cache_size(orb), 1);
+  ok &= check ("TC-2 after reconnect ping (expect 1)", cache_size (orb), 1);
 
   return ok;
 }
@@ -159,7 +159,7 @@ tc3_activity_on_reuse (CORBA::ORB_ptr orb, Test::Echo_ptr echo)
     }
 
   // The last ping refreshed activity; the transport must still be cached.
-  ok &= check ("TC-3 immediately after loop (expect 1)", cache_size(orb), 1);
+  ok &= check ("TC-3 immediately after loop (expect 1)", cache_size (orb), 1);
 
   // Sleep to just before the expected timeout
   int const pre_sleep = timeout_sec - 1;
@@ -167,7 +167,7 @@ tc3_activity_on_reuse (CORBA::ORB_ptr orb, Test::Echo_ptr echo)
               ACE_TEXT ("(%P|%t)   sleeping %d s (pre-timeout)...\n"), pre_sleep));
   sleep_with_reactor (orb, pre_sleep);
 
-  ok &= check ("TC-3 before timeout (expect 1)", cache_size(orb), 1);
+  ok &= check ("TC-3 before timeout (expect 1)", cache_size (orb), 1);
 
   // Sleep past the remainder of the timeout
   int const post_sleep = timeout_sec - pre_sleep + scan_interval_sec + 1;
@@ -175,7 +175,7 @@ tc3_activity_on_reuse (CORBA::ORB_ptr orb, Test::Echo_ptr echo)
               ACE_TEXT ("(%P|%t)   sleeping %d s (post-timeout)...\n"), post_sleep));
   sleep_with_reactor (orb, post_sleep);
 
-  ok &= check ("TC-3 after timeout (expect 0)", cache_size(orb), 0);
+  ok &= check ("TC-3 after timeout (expect 0)", cache_size (orb), 0);
 
   return ok;
 }
@@ -191,7 +191,7 @@ tc4_disabled_timeout (CORBA::ORB_ptr orb, Test::Echo_ptr echo)
 
   ok &= echo->ping (0, 1, Test::Echo::_nil (), 0, 0, 0);
 
-  ok &= check ("TC-4 after ping (expect 1)", cache_size(orb), 1);
+  ok &= check ("TC-4 after ping (expect 1)", cache_size (orb), 1);
 
   // Wait longer than the enabled Y + X window; both ORBs disable expiry.
   int const sleep_sec = timeout_sec + scan_interval_sec + 1;
@@ -200,7 +200,7 @@ tc4_disabled_timeout (CORBA::ORB_ptr orb, Test::Echo_ptr echo)
               sleep_sec));
   sleep_with_reactor (orb, sleep_sec);
 
-  ok &= check ("TC-4 after sleep with timeout=0 (expect 1)", cache_size(orb), 1);
+  ok &= check ("TC-4 after sleep with timeout=0 (expect 1)", cache_size (orb), 1);
 
   return ok;
 }
@@ -250,7 +250,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   all_pass ? "PASS" : "FAIL"));
       return all_pass ? 0 : 1;
     }
-  catch (CORBA::Exception const &ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception (ACE_TEXT ("client exception"));
       return 1;

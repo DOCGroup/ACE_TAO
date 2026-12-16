@@ -81,7 +81,7 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
         throw CORBA::INTERNAL ();
     }
 
-  }
+    }
 }
 
 void
@@ -106,8 +106,7 @@ Echo_Server_Request_Interceptor::send_exception (
 }
 
 void
-Echo_Server_Request_Interceptor::send_other (
-             PortableInterceptor::ServerRequestInfo_ptr)
+Echo_Server_Request_Interceptor::send_other (PortableInterceptor::ServerRequestInfo_ptr)
 {
   // Do nothing
 }

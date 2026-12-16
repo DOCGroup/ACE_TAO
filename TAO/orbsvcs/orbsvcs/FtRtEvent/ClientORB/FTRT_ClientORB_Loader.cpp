@@ -37,7 +37,7 @@ namespace TAO_FTRT {
         {
           curarg++;
           if (curarg < argc)
-            transaction_depth = ACE_OS::atoi(argv[curarg]);
+            transaction_depth = ACE_OS::atoi (argv[curarg]);
         }
       }
 
@@ -60,7 +60,7 @@ namespace TAO_FTRT {
 
         PortableInterceptor::register_orb_initializer (orb_initializer.in ());
       }
-    catch (CORBA::Exception const& ex)
+    catch (CORBA::Exception const &ex)
       {
         ex._tao_print_exception (
           "Unexpected exception caught while ""initializing the TransactionDepth");

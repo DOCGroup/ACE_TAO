@@ -19,13 +19,13 @@ static ACE_TCHAR const *ior = ACE_TEXT ("file://test_monitor.ior");
 class Supplier_Client : public Notify_Test_Client
 {
 public:
-  int parse_args (int argc, ACE_TCHAR *argv[]) override;
+  int parse_args (int argc, ACE_TCHAR* argv[]) override;
 };
 
 int
 Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:o:e:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:o:e:"));
   int c;
 
   while ((c = get_opts ()) != -1)

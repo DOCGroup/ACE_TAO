@@ -14,15 +14,13 @@ ACE::HTBP::Addr::Addr (u_short port_number,
 {
 }
 
-ACE::HTBP::Addr::Addr (char const *htid)
+ACE::HTBP::Addr::Addr (char const* htid)
   : htid_(htid)
 {
 }
 
 int
-ACE::HTBP::Addr::set (u_short port,
-                      char const host[],
-                      char const *htid)
+ACE::HTBP::Addr::set (u_short port, char const host[], char const* htid)
 {
   if (htid != nullptr && std::strlen (htid) != 0)
     return this->set_htid (htid);
@@ -30,14 +28,14 @@ ACE::HTBP::Addr::set (u_short port,
 }
 
 int
-ACE::HTBP::Addr::set_htid (char const *htid)
+ACE::HTBP::Addr::set_htid (char const* htid)
 {
   this->htid_ = htid;
   this->set_port_number (0);
   return 0;
 }
 
-char const *
+char const*
 ACE::HTBP::Addr::get_htid () const
 {
   return this->htid_.c_str();
