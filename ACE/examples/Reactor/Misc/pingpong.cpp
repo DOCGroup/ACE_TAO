@@ -187,7 +187,7 @@ Ping_Pong::handle_timeout (ACE_Time_Value const &,
 }
 
 // Contains the string to "pingpong" back and forth...
-static ACE_TCHAR *string_name;
+static ACE_TCHAR *string_name {};
 
 // Wait for 10 seconds and then shut down.
 static ACE_Time_Value const SHUTDOWN_TIME (10);
@@ -195,7 +195,7 @@ static ACE_Time_Value const SHUTDOWN_TIME (10);
 static void
 run_svc (ACE_HANDLE handle)
 {
-  Ping_Pong *callback = nullptr;
+  Ping_Pong *callback {};
   ACE_NEW (callback,
            Ping_Pong (ACE_TEXT_ALWAYS_CHAR (string_name),
                       handle));
@@ -244,7 +244,7 @@ worker (void *arg)
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) %n: shutting down tester\n")));
-  return 0;
+  return nullptr;
 }
 #endif /* ACE_WIN32 */
 

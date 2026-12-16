@@ -66,7 +66,7 @@ ACE_Service_Type_Dynamic_Guard::ACE_Service_Type_Dynamic_Guard
 
 ACE_Service_Type_Dynamic_Guard::~ACE_Service_Type_Dynamic_Guard ()
 {
-  ACE_Service_Type const *tmp = nullptr;
+  ACE_Service_Type const *tmp {};
 
   // Lookup without ignoring suspended services. Making sure
   // not to ignore any inactive services, since those may be forward
@@ -186,7 +186,7 @@ ACE_Service_Gestalt::~ACE_Service_Gestalt ()
   if (this->processed_static_svcs_ &&
       !this->processed_static_svcs_->is_empty())
     {
-      Processed_Static_Svc **pss = nullptr;
+      Processed_Static_Svc **pss {};
       for (ACE_PROCESSED_STATIC_SVCS_ITERATOR iter (*this->processed_static_svcs_);
            iter.next (pss) != 0;
            iter.advance ())
@@ -270,7 +270,7 @@ ACE_Service_Gestalt::load_static_svcs ()
   if (this->static_svcs_ == nullptr)
     return 0; // Nothing to do
 
-  ACE_Static_Svc_Descriptor **ssdp = nullptr;
+  ACE_Static_Svc_Descriptor **ssdp {};
   for (ACE_STATIC_SVCS_ITERATOR iter (*this->static_svcs_);
        iter.next (ssdp) != 0;
        iter.advance ())
@@ -293,7 +293,7 @@ ACE_Service_Gestalt::find_static_svc_descriptor (ACE_TCHAR const* name,
   if (this->static_svcs_ == nullptr)
     return -1;
 
-  ACE_Static_Svc_Descriptor **ssdp = nullptr;
+  ACE_Static_Svc_Descriptor **ssdp {};
   for (ACE_STATIC_SVCS_ITERATOR iter ( *this->static_svcs_);
        iter.next (ssdp) != 0;
        iter.advance ())
@@ -317,7 +317,7 @@ ACE_Service_Gestalt::find_processed_static_svc (ACE_TCHAR const* name)
   if (this->processed_static_svcs_ == nullptr || name == nullptr)
     return nullptr;
 
-  Processed_Static_Svc **pss = nullptr;
+  Processed_Static_Svc **pss {};
   for (ACE_PROCESSED_STATIC_SVCS_ITERATOR iter (*this->processed_static_svcs_);
        iter.next (pss) != 0;
        iter.advance ())
@@ -357,7 +357,7 @@ ACE_Service_Gestalt::add_processed_static_svc
     ACE_NEW (this->processed_static_svcs_,
              ACE_PROCESSED_STATIC_SVCS);
 
-  Processed_Static_Svc **pss = nullptr;
+  Processed_Static_Svc **pss {};
   for (ACE_PROCESSED_STATIC_SVCS_ITERATOR iter (*this->processed_static_svcs_);
        iter.next (pss) != 0;
        iter.advance ())
@@ -368,7 +368,7 @@ ACE_Service_Gestalt::add_processed_static_svc
           return;
         }
     }
-  Processed_Static_Svc *tmp = nullptr;
+  Processed_Static_Svc *tmp {};
   ACE_NEW (tmp,Processed_Static_Svc(assd));
   this->processed_static_svcs_->insert(tmp);
 
@@ -425,7 +425,7 @@ ACE_Service_Gestalt::initialize (ACE_TCHAR const *svc_name,
     }
 #endif
 
-  ACE_Service_Type const *srp = nullptr;
+  ACE_Service_Type const *srp {};
   for (int i = 0; this->find (svc_name, &srp) == -1 && i < 2; i++)
     //  if (this->repo_->find (svc_name, &srp) == -1)
     {
@@ -485,7 +485,7 @@ ACE_Service_Gestalt::initialize (ACE_Service_Type_Factory const *stf,
                 stf->name ()));
 #endif
 
-  ACE_Service_Type *srp = nullptr;
+  ACE_Service_Type *srp {};
   int const retv = this->repo_->find (stf->name (),
                                       (ACE_Service_Type const **) &srp);
 
@@ -576,7 +576,7 @@ ACE_Service_Gestalt::initialize (ACE_Service_Type const *sr,
                 this->repo_,
                 sr->name ()));
 
-  ACE_Service_Type *srp = nullptr;
+  ACE_Service_Type *srp {};
   if (this->repo_->find (sr->name (),
                          (ACE_Service_Type const **) &srp) >= 0)
     {
@@ -605,7 +605,7 @@ ACE_Service_Gestalt::initialize_i (ACE_Service_Type const *sr,
                          args.argv ()) == -1)
     {
       // We just get ps to avoid having remove() delete it.
-      ACE_Service_Type *ps = nullptr;
+      ACE_Service_Type *ps {};
       this->repo_->remove (sr->name (), &ps);
 
 #ifndef ACE_NLOGGING
@@ -720,7 +720,7 @@ ACE_Service_Gestalt::process_directive_i (ACE_Static_Svc_Descriptor const &ssd,
   if (stp == nullptr)
     return 0;
 
-  ACE_Service_Type *service_type = nullptr;
+  ACE_Service_Type *service_type {};
 
   // This is just a temporary to force the compiler to use the right
   // constructor in ACE_Service_Type. Note that, in cases where we are
@@ -808,7 +808,7 @@ ACE_Service_Gestalt::get_xml_svc_conf (ACE_DLL &xmldll)
 
   ACE_XML_Svc_Conf::Factory factory = reinterpret_cast<ACE_XML_Svc_Conf::Factory> (temp_p);
 
-  if (factory == 0)
+  if (factory == nullptr)
     ACELIB_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("ACE (%P|%t) Unable to resolve factory: %p\n"),
                        xmldll.error ()),
@@ -938,7 +938,7 @@ ACE_Service_Gestalt::init_svc_conf_file_queue ()
 {
   if (this->svc_conf_file_queue_ == nullptr)
     {
-      ACE_SVC_QUEUE *tmp = nullptr;
+      ACE_SVC_QUEUE *tmp {};
       ACE_NEW_RETURN (tmp,
           ACE_SVC_QUEUE,
           -1);
@@ -1038,7 +1038,7 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
       if (has_files || has_cmdline)
         {
           // check if default file is already listed
-          ACE_TString *sptr = nullptr;
+          ACE_TString *sptr {};
           ACE_TString default_svc_conf (ACE_DEFAULT_SVC_CONF);
 
           for (ACE_SVC_QUEUE_ITERATOR iter (*this->svc_conf_file_queue_);
@@ -1117,7 +1117,7 @@ ACE_Service_Gestalt::process_commandline_directives ()
   int result = 0;
   if (this->svc_queue_ != nullptr)
     {
-      ACE_TString *sptr = nullptr;
+      ACE_TString *sptr {};
       for (ACE_SVC_QUEUE_ITERATOR iter (*this->svc_queue_);
            iter.next (sptr) != 0;
            iter.advance ())
@@ -1224,7 +1224,7 @@ ACE_Service_Gestalt::process_directives (bool )
       return 0;
     }
 
-  ACE_TString *sptr = nullptr;
+  ACE_TString *sptr {};
   int failed = 0;
 
   // Iterate through all the svc.conf files.
@@ -1257,7 +1257,7 @@ ACE_Service_Gestalt::close ()
   if (this->processed_static_svcs_ &&
       !this->processed_static_svcs_->is_empty())
     {
-      Processed_Static_Svc **pss = nullptr;
+      Processed_Static_Svc **pss {};
       for (ACE_PROCESSED_STATIC_SVCS_ITERATOR iter (*this->processed_static_svcs_);
            iter.next (pss) != 0;
            iter.advance ())

@@ -156,17 +156,17 @@ private:
   int got_request_line_;
   Headers headers_;
 
-  char *method_;
-  char *uri_;
-  char *version_;
-  char *path_;
+  char *method_ {};
+  char *uri_ {};
+  char *version_ {};
+  char *path_ {};
 
   int cgi_;
   char **cgi_env_;
-  char *cgi_args_;
+  char *cgi_args_ {};
 
-  char *query_string_;
-  char *path_info_;
+  char *query_string_ {};
+  char *path_info_ {};
 
   char const * const *const header_strings_;
   static char const *const static_header_strings_[NUM_HEADER_STRINGS];
@@ -174,7 +174,7 @@ private:
   char const * const *const method_strings_;
   static char const *const static_method_strings_[NUM_METHOD_STRINGS];
 
-  char *data_;
+  char *data_ {};
   int datalen_;
   int content_length_;
   char *filename_;

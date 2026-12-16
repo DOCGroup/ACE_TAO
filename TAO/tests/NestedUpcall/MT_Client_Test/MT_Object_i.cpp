@@ -36,7 +36,7 @@ MT_Object_i::yadda (CORBA::Long hop_count,
 
   if (hop_count < MAX_HOP_COUNT)
   {
-    if (partner != 0)
+    if (partner != nullptr)
       return partner->yadda (hop_count + 1,
                              this->_this ()) + 1;
   }

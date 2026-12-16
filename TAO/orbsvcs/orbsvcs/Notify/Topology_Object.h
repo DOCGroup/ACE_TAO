@@ -178,7 +178,7 @@ namespace TAO_Notify
     bool children_changed_;
 
     /// A safely-typed copy of parent_;
-    Topology_Parent * topology_parent_;
+    Topology_Parent * topology_parent_ {};
   };
 
   /// \brief Interface for topology objects that act as parents.

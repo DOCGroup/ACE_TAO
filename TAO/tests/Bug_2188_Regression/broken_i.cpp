@@ -43,7 +43,7 @@ void
 ServerAdmin_i::shutdown ()
 {
   int argc = 0;
-  char ** argv = 0;
+  char ** argv {};
   CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
   orb->shutdown();
 }

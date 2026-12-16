@@ -72,21 +72,21 @@ u_char * asn1::parse_int(u_char *data,
 
   if (intsize != (int) sizeof (long)){
     ASNERROR("not long");
-    return 0;
+    return nullptr;
   }
   *type = *bufp++;
   bufp =asn1::parse_length(bufp, &asn_length);
-  if (bufp == 0){
+  if (bufp == nullptr){
     ASNERROR("bad length");
-    return 0;
+    return nullptr;
   }
   if ((int)(asn_length + (bufp - data)) > *datalength){
     ASNERROR("overflow of message");
-    return 0;
+    return nullptr;
   }
   if ((int)asn_length > intsize){
     ASNERROR("I don't support such large integers");
-    return 0;
+    return nullptr;
   }
   *datalength -= (int)asn_length + (bufp - data);
   if (*bufp & 0x80)
@@ -123,22 +123,22 @@ u_char * asn1::parse_unsigned_int( u_char *data,
 
   if (intsize != (int) sizeof (long)){
     ASNERROR("not long");
-    return 0;
+    return nullptr;
   }
   *type = *bufp++;
   bufp = asn1::parse_length(bufp, &asn_length);
-  if (bufp == 0){
+  if (bufp == nullptr){
     ASNERROR("bad length");
-    return 0;
+    return nullptr;
   }
   if ((int)(asn_length + (bufp - data)) > *datalength){
     ASNERROR("overflow of message");
-    return 0;
+    return nullptr;
   }
   if (((int)asn_length > (intsize + 1)) ||
       (((int)asn_length == intsize + 1) && *bufp != 0x00)){
     ASNERROR("I don't support such large integers");
-    return 0;
+    return nullptr;
   }
   *datalength -= (int)asn_length + (bufp - data);
   if (*bufp & 0x80)
@@ -174,7 +174,7 @@ u_char * asn1::build_int( u_char *data,
   u_long mask;
 
   if (intsize != (int) sizeof (long))
-    return 0;
+    return nullptr;
   integer = *intp;
   /*
    * Truncate "unnecessary" bytes off of the most significant end of this
@@ -190,10 +190,10 @@ u_char * asn1::build_int( u_char *data,
     integer <<= 8;
   }
   data = asn1::build_header(data, datalength, type, intsize);
-  if (data == 0)
-    return 0;
+  if (data == nullptr)
+    return nullptr;
   if (*datalength < intsize)
-    return 0;
+    return nullptr;
   *datalength -= intsize;
   mask = u_long (0xFF) << (8 * (sizeof(u_long) - 1));
   /* mask is 0xFF000000 on a big-endian machine */
@@ -230,7 +230,7 @@ u_char * asn1::build_unsigned_int( u_char *data,
   int add_null_byte = 0;
 
   if (intsize != (int) sizeof (long))
-    return 0;
+    return nullptr;
   integer = *intp;
   mask = u_long (0xFF) << (8 * (sizeof(u_long) - 1));
   /* mask is 0xFF000000 on a big-endian machine */
@@ -251,10 +251,10 @@ u_char * asn1::build_unsigned_int( u_char *data,
     integer <<= 8;
   }
   data = asn1::build_header(data, datalength, type, intsize);
-  if (data == 0)
-    return 0;
+  if (data == nullptr)
+    return nullptr;
   if (*datalength < intsize)
-    return 0;
+    return nullptr;
   *datalength -= intsize;
   if (add_null_byte == 1){
     *data++ = '\0';
@@ -298,15 +298,15 @@ u_char * asn1::parse_string( u_char     *data,
 
   *type = *bufp++;
   bufp = asn1::parse_length(bufp, &asn_length);
-  if (bufp == 0)
-    return 0;
+  if (bufp == nullptr)
+    return nullptr;
   if ((int)(asn_length + (bufp - data)) > *datalength){
     ASNERROR("overflow of message");
-    return 0;
+    return nullptr;
   }
   if ((int)asn_length > *strlength){
     ASNERROR("I don't support such long strings");
-    return 0;
+    return nullptr;
   }
   // fixed
   ACE_OS::memcpy((char *)string, (char *)bufp,  (int)asn_length);
@@ -339,10 +339,10 @@ u_char * asn1::build_string( u_char *data,
    * This code will never send a compound string.
    */
   data = asn1::build_header(data, datalength, type, strlength);
-  if (data == 0)
-    return 0;
+  if (data == nullptr)
+    return nullptr;
   if (*datalength < strlength)
-    return 0;
+    return nullptr;
   // fixed
   ACE_OS::memcpy((u_char *)data,(u_char *)string, strlength);
   *datalength -= strlength;
@@ -370,16 +370,16 @@ u_char *asn1::parse_header( u_char *data,
   /* this only works on data types < 30, i.e. no extension octets */
   if (IS_EXTENSION_ID(*bufp)){
     ASNERROR("can't process ID >= 30");
-    return 0;
+    return nullptr;
   }
   *type = *bufp;
   bufp = asn1::parse_length(bufp + 1, &asn_length);
-  if (bufp == 0)
-    return 0;
+  if (bufp == nullptr)
+    return nullptr;
   header_len = bufp - data;
   if ((int)(header_len + asn_length) > *datalength){
     ASNERROR("asn length too long");
-    return 0;
+    return nullptr;
   }
   *datalength = (int)asn_length;
   return bufp;
@@ -405,7 +405,7 @@ u_char * asn1::build_header( u_char *data,
 {
   ACE_TRACE("asn1::build_header");
   if (*datalength < 1)
-    return 0;
+    return nullptr;
   *data++ = type;
   (*datalength)--;
   return asn1::build_length(data, datalength, length);
@@ -433,7 +433,7 @@ u_char * asn1::build_sequence( u_char *data,
   *datalength -= 4;
   if (*datalength < 0){
     *datalength += 4;   /* fix up before punting */
-    return 0;
+    return nullptr;
   }
   *data++ = type;
   *data++ = (u_char)(0x02 | ASN_LONG_LEN);
@@ -460,11 +460,11 @@ u_char * asn1::parse_length( u_char *data,
     lengthbyte &= ~ASN_LONG_LEN;        /* turn MSb off */
     if (lengthbyte == 0){
       ASNERROR("We don't support indefinite lengths");
-      return 0;
+      return nullptr;
     }
     if (lengthbyte > sizeof(long)){
       ASNERROR("we can't support data lengths that long");
-      return 0;
+      return nullptr;
     }
     // fixed
     ACE_OS::memcpy((char *)length, (char *)data + 1, (int)lengthbyte);
@@ -488,20 +488,20 @@ u_char *asn1::build_length( u_char *data,
   if (length < 0x80){
     if (*datalength < 1){
       ASNERROR("build_length");
-      return 0;
+      return nullptr;
     }
     *data++ = (u_char)length;
   } else if (length <= 0xFF){
     if (*datalength < 2){
       ASNERROR("build_length");
-      return 0;
+      return nullptr;
     }
     *data++ = (u_char)(0x01 | ASN_LONG_LEN);
     *data++ = (u_char)length;
   } else { /* 0xFF < length <= 0xFFFF */
     if (*datalength < 3){
       ASNERROR("build_length");
-      return 0;
+      return nullptr;
     }
     *data++ = (u_char)(0x02 | ASN_LONG_LEN);
     *data++ = (u_char)((length >> 8) & 0xFF);
@@ -544,11 +544,11 @@ u_char *asn1::parse_objid( u_char *data,
 
   *type = *bufp++;
   bufp = asn1::parse_length(bufp, &asn_length);
-  if (bufp == 0)
-    return 0;
+  if (bufp == nullptr)
+    return nullptr;
   if ((int)asn_length + (bufp - data) > *datalength){
     ASNERROR("overflow of message");
-    return 0;
+    return nullptr;
   }
   *datalength -= (int)asn_length + (bufp - data);
 
@@ -566,7 +566,7 @@ u_char *asn1::parse_objid( u_char *data,
     } while (*(u_char *)bufp++ & ASN_BIT8);     /* last byte has high bit clear */
     if (subidentifier > (u_long)MAX_SUBID){
       ASNERROR("subidentifier too long");
-      return 0;
+      return nullptr;
     }
     *oidp++ = (oid)subidentifier;
   }
@@ -657,10 +657,10 @@ u_char *asn1::build_objid( u_char *data,
   }
   asnlength = bp - buf;
   data = asn1::build_header(data, datalength, type, asnlength);
-  if (data == 0)
-    return 0;
+  if (data == nullptr)
+    return nullptr;
   if (*datalength < asnlength)
-    return 0;
+    return nullptr;
   // fixed
   ACE_OS::memcpy((char *)data, (char *)buf,  asnlength);
   *datalength -= asnlength;
@@ -690,11 +690,11 @@ u_char *asn1::parse_null(u_char *data,
 
   *type = *bufp++;
   bufp = asn1::parse_length(bufp, &asn_length);
-  if (bufp == 0)
-    return 0;
+  if (bufp == nullptr)
+    return nullptr;
   if (asn_length != 0){
     ASNERROR("Malformed 0");
-    return 0;
+    return nullptr;
   }
   *datalength -= (bufp - data);
   return bufp + asn_length;
@@ -748,23 +748,23 @@ u_char *asn1::parse_bitstring( u_char *data,
 
   *type = *bufp++;
   bufp = asn1::parse_length(bufp, &asn_length);
-  if (bufp == 0)
-    return 0;
+  if (bufp == nullptr)
+    return nullptr;
   if ((int)(asn_length + (bufp - data)) > *datalength){
     ASNERROR("overflow of message");
-    return 0;
+    return nullptr;
   }
   if ((int) asn_length > *strlength){
     ASNERROR("I don't support such long bitstrings");
-    return 0;
+    return nullptr;
   }
   if (asn_length < 1){
     ASNERROR("Invalid bitstring");
-    return 0;
+    return nullptr;
   }
   if (*bufp > 7){
     ASNERROR("Invalid bitstring");
-    return 0;
+    return nullptr;
   }
   // fixed
   ACE_OS::memcpy((char *)string,(char *)bufp,  (int)asn_length);
@@ -796,13 +796,13 @@ u_char *asn1::build_bitstring( u_char *data,
    */
   if (strlength < 1 || *string || *string > 7){
     ASNERROR("Building invalid bitstring");
-    return 0;
+    return nullptr;
   }
   data = asn1::build_header(data, datalength, type, strlength);
-  if (data == 0)
-    return 0;
+  if (data == nullptr)
+    return nullptr;
   if (*datalength < strlength)
-    return 0;
+    return nullptr;
   // fixed
   ACE_OS::memcpy((char *)data,(char *)string, strlength);
   *datalength -= strlength;
@@ -837,22 +837,22 @@ u_char * asn1::parse_unsigned_int64(u_char *data,
 
   if (countersize != (int) sizeof(struct counter64)){
     ASNERROR("not right size");
-    return 0;
+    return nullptr;
   }
   *type = *bufp++;
   bufp = asn1::parse_length(bufp, &asn_length);
-  if (bufp == 0){
+  if (bufp == nullptr){
     ASNERROR("bad length");
-    return 0;
+    return nullptr;
   }
   if ((int)(asn_length + (bufp - data)) > *datalength){
     ASNERROR("overflow of message");
-    return 0;
+    return nullptr;
   }
   if (((int)asn_length > (intsize * 2 + 1)) ||
       (((int)asn_length == (intsize * 2) + 1) && *bufp != 0x00)){
     ASNERROR("I don't support such large integers");
-    return 0;
+    return nullptr;
   }
   *datalength -= (int)asn_length + (bufp - data);
   if (*bufp & 0x80){
@@ -895,7 +895,7 @@ u_char * asn1::build_unsigned_int64( u_char *data,
   int intsize;
 
   if (countersize != (int) sizeof (struct counter64))
-    return 0;
+    return nullptr;
   intsize = 8;
   low = cp->low;
   high = cp->high;
@@ -922,10 +922,10 @@ u_char * asn1::build_unsigned_int64( u_char *data,
     low <<= 8;
   }
   data = asn1::build_header(data, datalength, type, intsize);
-  if (data == 0)
-    return 0;
+  if (data == nullptr)
+    return nullptr;
   if (*datalength < intsize)
-    return 0;
+    return nullptr;
   *datalength -= intsize;
   if (add_null_byte == 1){
     *data++ = '\0';
@@ -946,14 +946,14 @@ struct snmp_pdu * cmu_snmp::pdu_create( int command)
   ACE_TRACE("cmu_snmp::snmp_pdu_create");
   struct snmp_pdu *pdu;
 
-  ACE_NEW_RETURN(pdu, snmp_pdu, 0);
+  ACE_NEW_RETURN(pdu, snmp_pdu, nullptr);
   ACE_OS::memset((char *)pdu, 0,sizeof(struct snmp_pdu));
   pdu->command = command;
   pdu->errstat = 0;
   pdu->errindex = 0;
-  pdu->enterprise = 0;
+  pdu->enterprise = nullptr;
   pdu->enterprise_length = 0;
-  pdu->variables = 0;
+  pdu->variables = nullptr;
   return pdu;
 }
 
@@ -992,10 +992,10 @@ void cmu_snmp::add_var(struct snmp_pdu *pdu,
 {
   ACE_TRACE("cmu_snmp::add_var");
 
-  struct variable_list *vars = 0;
+  struct variable_list *vars {};
 
   // if we don't have a vb list ,create one
-  if (pdu->variables == 0)
+  if (pdu->variables == nullptr)
     {
       ACE_NEW(pdu->variables, variable_list);
       vars = pdu->variables;
@@ -1014,7 +1014,7 @@ void cmu_snmp::add_var(struct snmp_pdu *pdu,
     }
 
   // add the oid with no data
-  vars->next_variable = 0;
+  vars->next_variable = nullptr;
 
   // hook in the Oid portion
   ACE_NEW(vars->name, oid[(name_length)]);
@@ -1033,7 +1033,7 @@ void cmu_snmp::add_var(struct snmp_pdu *pdu,
     case sNMP_SYNTAX_ENDOFMIBVIEW:
       {
         vars->type = (u_char) smival->syntax;
-        vars->val.string = 0;
+        vars->val.string = nullptr;
         vars->val_len = 0;
       }
       break;
@@ -1129,18 +1129,18 @@ u_char *cmu_snmp::auth_build( u_char *data,
                             length,
                             (u_char)(ASN_SEQUENCE | ASN_CONSTRUCTOR),
                             messagelen + plen + 5);
-  if (data == 0){
+  if (data == nullptr){
     ASNERROR("buildheader");
-    return 0;
+    return nullptr;
   }
   data = asn1::build_int(data,
                        length,
                        (u_char)(ASN_UNIVERSAL | ASN_PRIMITIVE | ASN_INTEGER),
                        (long *)&version,
                        sizeof(version));
-  if (data == 0){
+  if (data == nullptr){
     ASNERROR("buildint");
-    return 0;
+    return nullptr;
   }
 
   data = asn1::build_string(data,
@@ -1148,9 +1148,9 @@ u_char *cmu_snmp::auth_build( u_char *data,
                           (u_char)(ASN_UNIVERSAL | ASN_PRIMITIVE | ASN_OCTET_STR),
                           params,
                           plen );
-  if (data == 0){
+  if (data == nullptr){
     ASNERROR("buildstring");
-    return 0;
+    return nullptr;
   }
 
   return (u_char *)data;
@@ -1174,16 +1174,16 @@ u_char * cmu_snmp::build_var_op(u_char *data, oid * var_name,
   data += 4;
   dummyLen -=4;
   if (dummyLen < 0)
-    return 0;
+    return nullptr;
 
   headerLen = data - dataPtr;
   *listlength -= headerLen;
   data = asn1::build_objid( data, listlength,
                  (u_char)(ASN_UNIVERSAL | ASN_PRIMITIVE | ASN_OBJECT_ID),
                          var_name, *var_name_len);
-  if (data == 0) {
+  if (data == nullptr) {
     ASNERROR("");
-    return 0;
+    return nullptr;
   }
 
   // based on the type...
@@ -1242,11 +1242,11 @@ u_char * cmu_snmp::build_var_op(u_char *data, oid * var_name,
 
   default:
     ASNERROR("wrong type");
-    return 0;
+    return nullptr;
   }
-  if (data == 0) {
+  if (data == nullptr) {
     ASNERROR("");
-    return 0;
+    return nullptr;
   }
   dummyLen = (data - dataPtr) - headerLen;
 
@@ -1275,7 +1275,7 @@ int cmu_snmp::build( struct snmp_pdu *pdu, u_char *packet,
                            &vp->name_length, vp->type,
                            vp->val_len, (u_char *)vp->val.string,
                            &length);
-    if (cp == 0)
+    if (cp == nullptr)
       return -1;
   }
   totallength = cp - packet;
@@ -1286,7 +1286,7 @@ int cmu_snmp::build( struct snmp_pdu *pdu, u_char *packet,
   cp = asn1::build_header( buf, &length,
                         (u_char)(ASN_SEQUENCE | ASN_CONSTRUCTOR),
                         totallength);
-  if (cp == 0)
+  if (cp == nullptr)
     return -1;
   ACE_OS::memcpy( (char *)cp, (char *)packet,totallength);
   totallength += cp - buf;
@@ -1299,7 +1299,7 @@ int cmu_snmp::build( struct snmp_pdu *pdu, u_char *packet,
                (u_char )(ASN_UNIVERSAL | ASN_PRIMITIVE | ASN_INTEGER),
                        (long *)&pdu->reqid,
                        sizeof(pdu->reqid));
-    if (cp == 0)
+    if (cp == nullptr)
       return -1;
 
     // error status
@@ -1307,7 +1307,7 @@ int cmu_snmp::build( struct snmp_pdu *pdu, u_char *packet,
                        &length,
                (u_char)(ASN_UNIVERSAL | ASN_PRIMITIVE | ASN_INTEGER),
                        (long *)&pdu->errstat, sizeof(pdu->errstat));
-    if (cp == 0)
+    if (cp == nullptr)
       return -1;
 
     // error index
@@ -1315,7 +1315,7 @@ int cmu_snmp::build( struct snmp_pdu *pdu, u_char *packet,
                        &length,
                (u_char)(ASN_UNIVERSAL | ASN_PRIMITIVE | ASN_INTEGER),
                        (long *)&pdu->errindex, sizeof(pdu->errindex));
-    if (cp == 0)
+    if (cp == nullptr)
       return -1;
   }
   else {        // this is a trap message
@@ -1326,7 +1326,7 @@ int cmu_snmp::build( struct snmp_pdu *pdu, u_char *packet,
                  (u_char)(ASN_UNIVERSAL | ASN_PRIMITIVE | ASN_OBJECT_ID),
                          (oid *)pdu->enterprise,
                          pdu->enterprise_length);
-    if (cp == 0)
+    if (cp == nullptr)
       return -1;
 
     // agent-addr
@@ -1337,7 +1337,7 @@ int cmu_snmp::build( struct snmp_pdu *pdu, u_char *packet,
                             //(u_char)(ASN_UNIVERSAL | ASN_PRIMITIVE | ASN_OCTET_STR),
                           (u_char *)&pdu->agent_addr.sin_addr.s_addr,
                           sizeof(pdu->agent_addr.sin_addr.s_addr));
-    if (cp == 0)
+    if (cp == nullptr)
       return -1;
 
     long tmp (static_cast <long> (pdu->trap_type));
@@ -1347,7 +1347,7 @@ int cmu_snmp::build( struct snmp_pdu *pdu, u_char *packet,
                          (u_char)(ASN_UNIVERSAL | ASN_PRIMITIVE | ASN_INTEGER),
                          &tmp,
                          sizeof(pdu->trap_type));
-    if (cp == 0)
+    if (cp == nullptr)
       return -1;
 
     tmp = static_cast <long> (pdu->specific_type);
@@ -1357,7 +1357,7 @@ int cmu_snmp::build( struct snmp_pdu *pdu, u_char *packet,
                           (u_char)(ASN_UNIVERSAL | ASN_PRIMITIVE | ASN_INTEGER),
                           &tmp,
                           sizeof(pdu->specific_type));
-    if (cp == 0)
+    if (cp == nullptr)
       return -1;
 
     // timestamp
@@ -1368,7 +1368,7 @@ int cmu_snmp::build( struct snmp_pdu *pdu, u_char *packet,
                          //(u_char )(ASN_UNIVERSAL | ASN_PRIMITIVE | ASN_INTEGER),
                        (long *)&pdu->time,
                        sizeof(pdu->time));
-    if (cp == 0)
+    if (cp == nullptr)
       return -1;
   }
 
@@ -1383,7 +1383,7 @@ int cmu_snmp::build( struct snmp_pdu *pdu, u_char *packet,
                         &length,
                         (u_char)pdu->command,
                         totallength);
-  if (cp == 0)
+  if (cp == nullptr)
     return -1;
   if (length < totallength)
     return -1;
@@ -1399,7 +1399,7 @@ int cmu_snmp::build( struct snmp_pdu *pdu, u_char *packet,
                        community,
                        community_len,
                        totallength );
-  if (cp == 0)
+  if (cp == nullptr)
     return -1;
   if ((*out_length - (cp - packet)) < totallength)
     return -1;
@@ -1421,28 +1421,28 @@ u_char *cmu_snmp::auth_parse(u_char *data,
 
   // get the type
   data = asn1::parse_header( data, length, &type);
-  if (data == 0){
+  if (data == nullptr){
     ASNERROR("bad header");
-    return 0;
+    return nullptr;
   }
 
   if (type != (ASN_SEQUENCE | ASN_CONSTRUCTOR)) {
     ASNERROR("wrong auth header type");
-    return 0;
+    return nullptr;
   }
 
   // get the version
   data = asn1::parse_int(data, length, &type, version, sizeof(*version));
-  if (data == 0) {
+  if (data == nullptr) {
     ASNERROR("bad parse of version");
-    return 0;
+    return nullptr;
   }
 
   // get the community name
   data = asn1::parse_string(data, length, &type, sid, slen);
-  if (data == 0) {
+  if (data == nullptr) {
     ASNERROR("bad parse of community");
-    return 0;
+    return nullptr;
   }
 
   return (u_char *)data;
@@ -1469,26 +1469,26 @@ cmu_snmp::parse_var_op( u_char *data, oid *var_name,
   u_char *var_op_start = data;
 
   data = asn1::parse_header(data, &var_op_len, &var_op_type);
-  if (data == 0){
+  if (data == nullptr){
     ASNERROR("");
-    return 0;
+    return nullptr;
   }
   if (var_op_type != (u_char)(ASN_SEQUENCE | ASN_CONSTRUCTOR))
-    return 0;
+    return nullptr;
   data = asn1::parse_objid(data, &var_op_len, &var_op_type, var_name, var_name_len);
-  if (data == 0) {
+  if (data == nullptr) {
     ASNERROR("");
-    return 0;
+    return nullptr;
   }
   if (var_op_type != (u_char)
                      (ASN_UNIVERSAL | ASN_PRIMITIVE | ASN_OBJECT_ID))
-    return 0;
+    return nullptr;
   *var_val = data;      /* save pointer to this object */
   /* find out what type of object this is */
   data = asn1::parse_header(data, &var_op_len, var_val_type);
-  if (data == 0) {
+  if (data == nullptr) {
     ASNERROR("");
-    return 0;
+    return nullptr;
   }
   *var_val_len = var_op_len;
   data += var_op_len;
@@ -1521,7 +1521,7 @@ int cmu_snmp::parse( struct snmp_pdu *pdu,
                          community,
                          &community_length,
                          &version);
-  if (data == 0)
+  if (data == nullptr)
     return -1;
 
   // copy the returned community name
@@ -1540,7 +1540,7 @@ int cmu_snmp::parse( struct snmp_pdu *pdu,
   data = asn1::parse_header(data,
                           &length,
                           &msg_type);
-  if (data == 0)
+  if (data == nullptr)
     return -1;
   pdu->command = msg_type;
 
@@ -1550,7 +1550,7 @@ int cmu_snmp::parse( struct snmp_pdu *pdu,
                          &length, &type,
                          (long *)&pdu->reqid,
                          sizeof(pdu->reqid));
-    if (data == 0)
+    if (data == nullptr)
       return -1;
     // get the error status
     data = asn1::parse_int(data,
@@ -1558,7 +1558,7 @@ int cmu_snmp::parse( struct snmp_pdu *pdu,
                          &type,
                          (long *)&pdu->errstat,
                          sizeof(pdu->errstat));
-    if (data == 0)
+    if (data == nullptr)
       return -1;
     // get the error index
     data = asn1::parse_int(data,
@@ -1566,7 +1566,7 @@ int cmu_snmp::parse( struct snmp_pdu *pdu,
                          &type,
                          (long *)&pdu->errindex,
                          sizeof(pdu->errindex));
-    if (data == 0)
+    if (data == nullptr)
       return -1;
   }
   else {  // is a trap
@@ -1578,7 +1578,7 @@ int cmu_snmp::parse( struct snmp_pdu *pdu,
                            &type,
                            objid,
                            &pdu->enterprise_length);
-    if (data == 0)
+    if (data == nullptr)
       return -1;
 
     ACE_NEW_RETURN(pdu->enterprise,
@@ -1593,7 +1593,7 @@ int cmu_snmp::parse( struct snmp_pdu *pdu,
     data = asn1::parse_string(data, &length, &type,
                             (u_char *)&pdu->agent_addr.sin_addr.s_addr,
                             &four);
-    if (data == 0)
+    if (data == nullptr)
       return -1;
 
     long tmp (static_cast <long> (pdu->trap_type));
@@ -1601,48 +1601,48 @@ int cmu_snmp::parse( struct snmp_pdu *pdu,
     // get trap type
     data = asn1::parse_int(data, &length, &type, &tmp,
                          sizeof(pdu->trap_type));
-    if (data == 0)
+    if (data == nullptr)
       return -1;
 
     // trap type
     tmp = static_cast <long> (pdu->specific_type);
     data = asn1::parse_int(data, &length, &type, &tmp,
                          sizeof(pdu->specific_type));
-    if (data == 0)
+    if (data == nullptr)
       return -1;
 
     // timestamp
     data = asn1::parse_int(data, &length, &type, (long *)&pdu->time,
                             sizeof(pdu->time));
-    if (data == 0)
+    if (data == nullptr)
       return -1;
   }
 
   // get the vb list
   data = asn1::parse_header(data, &length, &type);
-  if (data == 0)
+  if (data == nullptr)
     return -1;
 
   if (type != (u_char)(ASN_SEQUENCE | ASN_CONSTRUCTOR))
     return -1;
 
   while((int)length > 0) {
-    if (pdu->variables == 0) {
+    if (pdu->variables == nullptr) {
       ACE_NEW_RETURN(pdu->variables, variable_list, -1);
       vp = pdu->variables;
     } else {
       ACE_NEW_RETURN(vp->next_variable, variable_list, -1);
       vp = vp->next_variable;
     }
-    vp->next_variable = 0;
-    vp->val.string = 0;
-    vp->name = 0;
+    vp->next_variable = nullptr;
+    vp->val.string = nullptr;
+    vp->name = nullptr;
     vp->name_length = MAX_NAME_LEN;
     data = cmu_snmp::parse_var_op( data, objid,
                              &vp->name_length, &vp->type,
                              &vp->val_len, &var_val,
                              (int *)&length);
-     if (data == 0)
+     if (data == nullptr)
       return -1;
 
     ACE_NEW_RETURN(op, oid[(unsigned)vp->name_length * sizeof(oid)], -1);

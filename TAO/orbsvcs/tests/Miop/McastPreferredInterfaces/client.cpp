@@ -3,7 +3,7 @@
 #include "TestC.h"
 
 
-ACE_TCHAR const *ior_server = 0;
+ACE_TCHAR const *ior_server {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

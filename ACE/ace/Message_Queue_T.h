@@ -879,22 +879,22 @@ protected:
   virtual int refresh_late_queue (ACE_Time_Value const & current_time);
 
   /// Pointer to head of the pending messages
-  ACE_Message_Block *pending_head_;
+  ACE_Message_Block *pending_head_ {};
 
   /// Pointer to tail of the pending messages
-  ACE_Message_Block *pending_tail_;
+  ACE_Message_Block *pending_tail_ {};
 
   /// Pointer to head of the late messages
-  ACE_Message_Block *late_head_;
+  ACE_Message_Block *late_head_ {};
 
   /// Pointer to tail of the late messages
-  ACE_Message_Block *late_tail_;
+  ACE_Message_Block *late_tail_ {};
 
   /// Pointer to head of the beyond late messages
-  ACE_Message_Block *beyond_late_head_;
+  ACE_Message_Block *beyond_late_head_ {};
 
   /// Pointer to tail of the beyond late messages
-  ACE_Message_Block *beyond_late_tail_;
+  ACE_Message_Block *beyond_late_tail_ {};
 
   /// Pointer to a dynamic priority evaluation function.
   ACE_Dynamic_Message_Strategy &message_strategy_;
@@ -935,7 +935,7 @@ public:
   static ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY> *
     create_static_message_queue (size_t hwm = ACE_Message_Queue_Base::DEFAULT_HWM,
                                  size_t lwm = ACE_Message_Queue_Base::DEFAULT_LWM,
-                                 ACE_Notification_Strategy * = 0);
+                                 ACE_Notification_Strategy * = nullptr);
 
   /// Factory method for a dynamically prioritized (by time to deadline) ACE_Dynamic_Message_Queue
   /// @param hwm The high water mark for queued messages.
@@ -948,7 +948,7 @@ public:
   static ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY> *
     create_deadline_message_queue (size_t hwm = ACE_Message_Queue_Base::DEFAULT_HWM,
                                    size_t lwm = ACE_Message_Queue_Base::DEFAULT_LWM,
-                                   ACE_Notification_Strategy * = 0,
+                                   ACE_Notification_Strategy * = nullptr,
                                    u_long static_bit_field_mask = 0x3FFUL,
                                    u_long static_bit_field_shift = 10,
                                    u_long dynamic_priority_max = 0x3FFFFFUL,
@@ -965,7 +965,7 @@ public:
   static ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY> *
     create_laxity_message_queue (size_t hwm = ACE_Message_Queue_Base::DEFAULT_HWM,
                                  size_t lwm = ACE_Message_Queue_Base::DEFAULT_LWM,
-                                 ACE_Notification_Strategy * = 0,
+                                 ACE_Notification_Strategy * = nullptr,
                                  u_long static_bit_field_mask = 0x3FFUL,
                                  u_long static_bit_field_shift = 10,
                                  u_long dynamic_priority_max = 0x3FFFFFUL,

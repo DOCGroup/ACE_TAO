@@ -77,13 +77,13 @@ private:
   int maximum_priority_;
 
   /// Destination file of Scheduler output from the configuration run.
-  char const *runtime_filename_;
+  char const *runtime_filename_ {};
 
   /// Destination file of all rt_info data from the configuration run.
-  char const *rt_info_filename_;
+  char const *rt_info_filename_ {};
 
   /// The destination of the timeline.
-  char const *timeline_filename_;
+  char const *timeline_filename_ {};
 
   /**
    * Set to 1 if priority values increase with increasing priority,

@@ -17,7 +17,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
 #if !defined(ACE_LACKS_CUSERID)
   Message_Data msg_data (pid,
-                         ACE_OS::cuserid (static_cast<char *> (0)),
+                         ACE_OS::cuserid (static_cast<char *> (nullptr)),
                          "did you get this?");
 #else
   Message_Data msg_data (pid,

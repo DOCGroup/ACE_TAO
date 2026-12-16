@@ -27,7 +27,7 @@ Push_Iterator_Factory_i::register_callback
 
   // Send the file to the client asynchronously.  This allows the
   // server to service multiple file requests from clients.
-  Callback_Handler *handler = 0;
+  Callback_Handler *handler {};
   ACE_NEW_THROW_EX (handler,
                     Callback_Handler (pathname,
                                       client_callback),

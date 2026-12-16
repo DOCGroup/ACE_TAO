@@ -147,7 +147,7 @@ ACE_XtReactor::XtWaitForMultipleEvents (int width,
                                         ACE_Time_Value *)
 {
   // Make sure we have a valid context
-  ACE_ASSERT (this->context_ != 0);
+  ACE_ASSERT (this->context_ != nullptr);
 
   // Check to make sure our handle's are all usable.
   ACE_Select_Reactor_Handle_Set temp_set = wait_set;
@@ -201,7 +201,7 @@ ACE_XtReactor::register_handler_i (ACE_HANDLE handle,
   ACE_TRACE ("ACE_XtReactor::register_handler_i");
 
   // Make sure we have a valid context
-  ACE_ASSERT (this->context_ != 0);
+  ACE_ASSERT (this->context_ != nullptr);
 
 #if defined ACE_WIN32
   // Let's handle this special case before we do any real work.
@@ -374,14 +374,14 @@ void
 ACE_XtReactor::reset_timeout ()
 {
   // Make sure we have a valid context
-  ACE_ASSERT (this->context_ != 0);
+  ACE_ASSERT (this->context_ != nullptr);
 
   if (timeout_)
     ::XtRemoveTimeOut (timeout_);
   timeout_ = 0;
 
   ACE_Time_Value *max_wait_time =
-    this->timer_queue_->calculate_timeout (0);
+    this->timer_queue_->calculate_timeout (nullptr);
 
   if (max_wait_time)
     timeout_ = ::XtAppAddTimeOut (this->context_,

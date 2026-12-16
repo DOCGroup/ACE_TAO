@@ -524,7 +524,7 @@ test_ostream ()
     }
 
   // Allocate the input buffer
-  char *buffer = nullptr;
+  char *buffer {};
   ACE_NEW_RETURN (buffer,
                   char[info.size_ + 1],
                   -1);
@@ -626,7 +626,7 @@ Log_Spec_Verify::log (ACE_Log_Record &log_record)
   else
     {
       ACE_TCHAR const *b = log_record.msg_data ();
-      ACE_TCHAR const *expect = nullptr;
+      ACE_TCHAR const *expect {};
 
       ++this->tests_;
 
@@ -749,8 +749,8 @@ test_format_specs ()
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%}%IONE\n")));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%}%IENDINDENTING\n")));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%W\n"), ACE_TEXT_WIDE ("My string test\n")));
-  ACE_WCHAR_T *nill_string = nullptr;
-  char* char_nill_string = nullptr;
+  ACE_WCHAR_T *nill_string {};
+  char* char_nill_string {};
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%W\n"), nill_string));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%s\n"), nill_string));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%C\n"), char_nill_string));

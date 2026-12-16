@@ -90,7 +90,7 @@ protected:
   u_int id_;
 
   /// Name of the timeprobe.
-  char* name_;
+  char* name_ {};
 
 private:
   // Declare but do not define.
@@ -163,16 +163,16 @@ protected:
   u_long probe_set_size_;
 
   /// Probe data counts for each supplier/consumer set.
-  u_long * enqueue_count_ [2];
-  u_long * dequeue_count_ [2];
+  u_long * enqueue_count_ [2] {};
+  u_long * dequeue_count_ [2] {};
 
   /// Probes for each supplier/consumer set.
-  ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR> ** enqueue_probes_ [2];
-  ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR> ** dequeue_probes_ [2];
+  ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR> ** enqueue_probes_ [2] {};
+  ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR> ** dequeue_probes_ [2] {};
 
   /// Names for the probes.
-  char ** enqueue_names_;
-  char ** dequeue_names_;
+  char ** enqueue_names_ {};
+  char ** dequeue_names_ {};
 
   /// Index from which probe events are being consumed.
   /// for WSOA, it's the data being sent to the logger

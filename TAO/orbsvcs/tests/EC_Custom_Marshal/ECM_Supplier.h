@@ -118,7 +118,7 @@ private:
   int event_b_;
   // We send two types of events, with different contents.
 
-  ACE_TCHAR const* pid_file_name_;
+  ACE_TCHAR const* pid_file_name_ {};
   // The name of a file where the process stores its pid
 };
 

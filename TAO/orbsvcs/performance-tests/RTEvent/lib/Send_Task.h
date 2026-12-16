@@ -62,7 +62,7 @@ private:
 
   PortableServer::Servant_var<Supplier> supplier_;
 
-  ACE_Barrier *barrier_;
+  ACE_Barrier *barrier_ {};
 
   TAO_SYNCH_MUTEX mutex_;
   int stop_;

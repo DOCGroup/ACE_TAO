@@ -6,7 +6,7 @@
 const IOP::ServiceId service_id = 0xdeed;
 const unsigned int num_allowed_users = 4;
 static char const* allowed_users[num_allowed_users+1] =
-  {"Ron Klein", "Scott Case", "Mark Hodge", "Greg Black", 0};
+  {"Ron Klein", "Scott Case", "Mark Hodge", "Greg Black", nullptr};
 char const* restricted_interfaces[1] = {"IDL:Messenger:1.0"};
 
 ServerInterceptor::ServerInterceptor ()

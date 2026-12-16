@@ -132,7 +132,7 @@ public:
 
   /// Initialize.
   int open (ACE_Reactor_Impl *,
-                    ACE_Timer_Queue * = 0,
+                    ACE_Timer_Queue * = nullptr,
                     int disable_notify_pipe = ACE_DISABLE_NOTIFY_PIPE_DEFAULT) override;
 
   /// Destroy.
@@ -149,7 +149,7 @@ public:
    * the caller will block until action is possible, else will wait
    * until the relative time specified in @c *timeout elapses).
    */
-  int notify (ACE_Event_Handler * = 0,
+  int notify (ACE_Event_Handler * = nullptr,
                       ACE_Reactor_Mask = ACE_Event_Handler::EXCEPT_MASK,
                       ACE_Time_Value * timeout = nullptr) override;
 
@@ -228,7 +228,7 @@ protected:
    * if NULL then the ACE_Select_Reactor has been initialized with
    * disable_notify_pipe.
    */
-  ACE_Select_Reactor_Impl *select_reactor_;
+  ACE_Select_Reactor_Impl *select_reactor_ {};
 
   /**
    * Contains the ACE_HANDLE the ACE_Select_Reactor is listening
@@ -467,7 +467,7 @@ public:
    * ACE_Event_Handler object. Returns the number of notifications
    * purged. Returns -1 on error.
    */
-  int purge_pending_notifications (ACE_Event_Handler * = 0,
+  int purge_pending_notifications (ACE_Event_Handler * = nullptr,
                                            ACE_Reactor_Mask    = ACE_Event_Handler::ALL_EVENTS_MASK) override;
 
   /// Does the reactor allow the application to resume the handle on
@@ -513,14 +513,14 @@ protected:
   ACE_Select_Reactor_Handle_Set ready_set_;
 
   /// Defined as a pointer to allow overriding by derived classes...
-  ACE_Timer_Queue *timer_queue_;
+  ACE_Timer_Queue *timer_queue_ {};
 
   /// Handle signals without requiring global/static variables.
-  ACE_Sig_Handler *signal_handler_;
+  ACE_Sig_Handler *signal_handler_ {};
 
   /// Callback object that unblocks the ACE_Select_Reactor if it's
   /// sleeping.
-  ACE_Reactor_Notify *notify_handler_;
+  ACE_Reactor_Notify *notify_handler_ {};
 
   /// Keeps track of whether we should delete the timer queue (if we
   /// didn't create it, then we don't delete it).

@@ -76,6 +76,6 @@ private:
   FILE *infile_;
   // input file
 
-  ACE_Name_Options *name_options_;
+  ACE_Name_Options *name_options_ {};
   // Name Options associated with the Naming Context
 };

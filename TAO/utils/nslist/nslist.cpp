@@ -218,17 +218,17 @@ namespace
               }
             catch (const CORBA::OBJECT_NOT_EXIST&)
               {
-                xc= 0;
+                xc= nullptr;
                 ACE_DEBUG ((LM_DEBUG, " {Destroyed}"));
               }
             catch (const CORBA::TRANSIENT&)
               {
-                 xc= 0;
+                 xc= nullptr;
                  ACE_DEBUG ((LM_DEBUG, " {Transient context IOR}"));
               }
             catch (const CORBA::TIMEOUT&)
               {
-                 xc= 0;
+                 xc= nullptr;
                  ACE_DEBUG ((LM_DEBUG, " {Operation on conext IOR timed out}"));
               }
 
@@ -365,7 +365,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         showNSonly = false;
       ACE_TCHAR kindsep = ACE_TEXT('.');
       ACE_TCHAR ctxsep[] = ACE_TEXT("/");
-      ACE_TCHAR *name = 0;
+      ACE_TCHAR *name {};
       ACE_TCHAR const *const pname = argv[0];
       ACE_TCHAR const *nameService = 0;
 
@@ -629,7 +629,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                     }
                  else
                     {
-                     CORBA::ULong count = ACE_OS::strtoul (ACE_TEXT_ALWAYS_CHAR (*argv), 0, 10);
+                     CORBA::ULong count = ACE_OS::strtoul (ACE_TEXT_ALWAYS_CHAR (*argv), nullptr, 10);
                      if (count > 0)
                        {
                         max_count = count;
@@ -714,7 +714,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   the_name[index].kind= CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(++kind));
                 }
               the_name[index].id = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(cp));
-              name = 0; // way strtok works
+              name = nullptr; // way strtok works
             }
 
           // Now find this sub-context and replace the root with it.

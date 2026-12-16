@@ -11,7 +11,7 @@ namespace ACE
   {
     template <class STREAM_BUFFER>
     StreamPolicyBase<STREAM_BUFFER>::StreamPolicyBase ()
-      : streambuf_ (0)
+      : streambuf_ (nullptr)
       {}
 
     template <class STREAM_BUFFER>

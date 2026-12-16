@@ -91,7 +91,7 @@ public:
 
 private:
   /// The concrete locking mechanism that all the methods delegate to.
-  ACE_LOCKING_MECHANISM *lock_;
+  ACE_LOCKING_MECHANISM *lock_ {};
 
   /// This flag keep track of whether we are responsible for deleting
   /// the lock

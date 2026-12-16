@@ -26,7 +26,7 @@ private:
   int argc_;
   // # of arguments on the command line.
 
-  ACE_TCHAR** argv_;
+  ACE_TCHAR** argv_ {};
   // arguments from command line.
 
   CORBA::ORB_var orb_;

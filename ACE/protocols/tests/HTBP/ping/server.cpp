@@ -16,7 +16,7 @@
 #include "ace/os_include/os_netdb.h"
 
 unsigned port = 8088;
-ACE_TCHAR const *notifier_file = 0;
+ACE_TCHAR const *notifier_file {};
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
@@ -69,7 +69,7 @@ ACE_TMAIN (int argc , ACE_TCHAR *argv[])
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) Server is ready on %s\n"),
               host));
-  if (notifier_file != 0)
+  if (notifier_file != nullptr)
     {
       FILE *f = ACE_OS::fopen (notifier_file,ACE_TEXT("w+"));
       char const *msg = "server ready";
@@ -143,7 +143,7 @@ ACE_TMAIN (int argc , ACE_TCHAR *argv[])
                   ACE_TEXT ("(%P|%t) Server: ")
                   ACE_TEXT ("Got: \"%C\"\n"), buffer));
 
-      if (ACE_OS::strstr (buffer,"goodbye") != 0)
+      if (ACE_OS::strstr (buffer,"goodbye") != nullptr)
         break;
 
       ACE_OS::sprintf (buffer,"I hear you %d",i);

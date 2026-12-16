@@ -60,7 +60,7 @@ struct string_traits_decorator
 
   inline static char_type const * initialize_if_zero(char_type * & element)
   {
-    if (element == 0)
+    if (element == nullptr)
     {
       element = derived::default_initializer();
     }

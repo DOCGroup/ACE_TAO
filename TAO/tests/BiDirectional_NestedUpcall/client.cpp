@@ -103,7 +103,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      Callback_i *callback_impl = 0;
+      Callback_i *callback_impl {};
       ACE_NEW_THROW_EX (callback_impl,
                         Callback_i (orb.in ()),
                         CORBA::NO_MEMORY ());

@@ -47,7 +47,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::Object_var objref =
         orb->string_to_object (ior_input_file);
 
-      if (objref.in () == 0)
+      if (objref.in () == nullptr)
         {
           ACE_ERROR_RETURN  ((LM_ERROR,
                               "The received objref is nullptr\n"),

@@ -18,7 +18,7 @@ class Event_Handler : public ACE_Event_Handler
 {
 public:
   Event_Handler (ACE_Reactor &reactor);
-  int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0) override;
+  int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override;
   int handle_close (ACE_HANDLE handle,
                     ACE_Reactor_Mask close_mask) override;
 };

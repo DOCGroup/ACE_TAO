@@ -82,7 +82,7 @@ void
 ACE_TkReactor::TimerCallbackProc (ClientData cd)
 {
   ACE_TkReactor *self = (ACE_TkReactor *) cd;
-  self->timeout_ = 0;
+  self->timeout_ = nullptr;
 
   // Deal with any timer events
   ACE_Select_Reactor_Handle_Set handle_set;
@@ -231,7 +231,7 @@ ACE_TkReactor::register_handler_i (ACE_HANDLE handle,
             {
               ::Tk_DeleteFileHandler (TkID->handle_);
 
-              ACE_TkReactor_Input_Callback *callback;
+              ACE_TkReactor_Input_Callback *callback {};
               ACE_NEW_RETURN (callback,
                               ACE_TkReactor_Input_Callback,
                               -1);
@@ -252,7 +252,7 @@ ACE_TkReactor::register_handler_i (ACE_HANDLE handle,
                       -1);
       TkID->next_ = this->ids_;
       TkID->handle_ = handle;
-      ACE_TkReactor_Input_Callback *callback;
+      ACE_TkReactor_Input_Callback *callback {};
       ACE_NEW_RETURN (callback,
                       ACE_TkReactor_Input_Callback,
                       -1);

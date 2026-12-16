@@ -84,7 +84,7 @@ ACE_ARGV_T<CHAR_TYPE>::ACE_ARGV_T (CHAR_TYPE const buf[],
 {
   ACE_TRACE ("ACE_ARGV_T::ACE_ARGV_T CHAR_TYPE[] to CHAR_TYPE *[]");
 
-  if (buf == 0 || buf[0] == 0)
+  if (buf == nullptr || buf[0] == 0)
     return;
 
   // Make an internal copy of the string.
@@ -119,7 +119,7 @@ ACE_ARGV_T<CHAR_TYPE>::ACE_ARGV_T (CHAR_TYPE *argv[],
 {
   ACE_TRACE ("ACE_ARGV_T::ACE_ARGV_T CHAR_TYPE*[] to CHAR_TYPE[]");
 
-  if (argv == 0 || argv[0] == 0)
+  if (argv == nullptr || argv[0] == nullptr)
     return;
 
   this->argc_ = ACE_OS::argv_to_string (argv,
@@ -168,12 +168,12 @@ ACE_ARGV_T<CHAR_TYPE>::ACE_ARGV_T (CHAR_TYPE *first_argv[],
   int first_argc = 0;
   int second_argc = 0;
 
-  CHAR_TYPE *first_buf = nullptr;
-  CHAR_TYPE *second_buf = nullptr;
+  CHAR_TYPE *first_buf {};
+  CHAR_TYPE *second_buf {};
   size_t buf_len = 1;
 
   // convert the first argv to a string
-  if (first_argv != 0 && first_argv[0] != 0)
+  if (first_argv != nullptr && first_argv[0] != nullptr)
     {
       first_argc = ACE_OS::argv_to_string (first_argv,
                                            first_buf,
@@ -183,7 +183,7 @@ ACE_ARGV_T<CHAR_TYPE>::ACE_ARGV_T (CHAR_TYPE *first_argv[],
     }
 
   // convert the second argv to a string
-  if (second_argv != 0 && second_argv[0] != 0)
+  if (second_argv != nullptr && second_argv[0] != nullptr)
     {
       second_argc = ACE_OS::argv_to_string (second_argv,
                                             second_buf,
@@ -243,10 +243,10 @@ ACE_ARGV_T<CHAR_TYPE>::add (CHAR_TYPE const *next_arg, bool quote_arg)
     }
 
   this->length_ += ACE_OS::strlen (next_arg);
-  if (quote_arg && ACE_OS::strchr (next_arg, ' ') != 0)
+  if (quote_arg && ACE_OS::strchr (next_arg, ' ') != nullptr)
     {
       this->length_ += 2;
-      if (ACE_OS::strchr (next_arg, '"') != 0)
+      if (ACE_OS::strchr (next_arg, '"') != nullptr)
         for (CHAR_TYPE const * p = next_arg; *p != '\0'; ++p)
           if (*p == '"') ++this->length_;
     }
@@ -265,9 +265,9 @@ ACE_ARGV_T<CHAR_TYPE>::add (CHAR_TYPE const *next_arg, bool quote_arg)
 
   // Wipe argv_ and buf_ away so that they will be recreated if the
   // user calls argv () or buf ().
-  if (this->argv_ != 0)
+  if (this->argv_ != nullptr)
     {
-      for (int i = 0; this->argv_[i] != 0; i++)
+      for (int i = 0; this->argv_[i] != nullptr; i++)
         ACE_OS::free ((void *) this->argv_[i]);
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
@@ -292,7 +292,7 @@ template <typename CHAR_TYPE>
 int
 ACE_ARGV_T<CHAR_TYPE>::add (CHAR_TYPE *argv[], bool quote_args)
 {
-  for (int i = 0; argv[i] != 0; i++)
+  for (int i = 0; argv[i] != nullptr; i++)
     if (this->add (argv[i], quote_args) == -1)
       return -1;
 
@@ -305,8 +305,8 @@ ACE_ARGV_T<CHAR_TYPE>::~ACE_ARGV_T ()
 {
   ACE_TRACE ("ACE_ARGV_T::~ACE_ARGV_T");
 
-  if (this->argv_ != 0)
-    for (int i = 0; this->argv_[i] != 0; i++)
+  if (this->argv_ != nullptr)
+    for (int i = 0; this->argv_[i] != nullptr; i++)
 #if defined (ACE_HAS_ALLOC_HOOKS)
       ACE_Allocator::instance()->free ((void *) this->argv_[i]);
 #else
@@ -355,7 +355,7 @@ ACE_ARGV_T<CHAR_TYPE>::create_buf_from_queue ()
   // Get an iterator over the queue
   ACE_Unbounded_Queue_Iterator<ACE_ARGV_Queue_Entry_T<CHAR_TYPE> > iter (this->queue_);
 
-  ACE_ARGV_Queue_Entry_T<CHAR_TYPE> *arg = nullptr;
+  ACE_ARGV_Queue_Entry_T<CHAR_TYPE> *arg {};
   CHAR_TYPE *ptr = this->buf_;
   size_t len;
 
@@ -368,7 +368,7 @@ ACE_ARGV_T<CHAR_TYPE>::create_buf_from_queue ()
       if (arg->quote_arg_)
         {
           *ptr++ = '"';
-          if (ACE_OS::strchr (arg->arg_, '"') != 0)
+          if (ACE_OS::strchr (arg->arg_, '"') != nullptr)
             {
               CHAR_TYPE prev = 0;
               for (CHAR_TYPE const * p = arg->arg_; *p != '\0'; ++p)

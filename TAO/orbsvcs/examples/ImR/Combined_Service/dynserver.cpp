@@ -110,7 +110,7 @@ DynServer_Loader::init (int argc, ACE_TCHAR* argv[])
 int
 DynServer_Loader::fini ()
 {
-  ACE_ASSERT(runner_.get() != 0);
+  ACE_ASSERT(runner_.get() != nullptr);
   try {
     ACE_DEBUG((LM_DEBUG, "dynserver: shutting down.\n"));
 

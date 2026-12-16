@@ -248,7 +248,7 @@ int AC_Input_Handler::open (void *) {
 }
 
 int AC_Input_Handler::close (u_long) {
-  ACE_Message_Block *shutdown_message = nullptr;
+  ACE_Message_Block *shutdown_message {};
   ACE_NEW_RETURN
     (shutdown_message,
      ACE_Message_Block (0, ACE_Message_Block::MB_STOP), -1);
@@ -267,7 +267,7 @@ int AC_Input_Handler::handle_input (ACE_HANDLE handle) {
     {
       if (output_handler_->put (mblk->cont ()) != -1)
         {
-          mblk->cont (0);
+          mblk->cont (nullptr);
           mblk->release ();
           return 0; // Success return.
         }

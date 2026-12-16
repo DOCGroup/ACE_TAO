@@ -59,7 +59,7 @@ private:
 
   TAO_SYNCH_MUTEX lock_;
 
-  TAO_Time_Policy_Strategy * time_policy_strategy_;
+  TAO_Time_Policy_Strategy * time_policy_strategy_ {};
 
   Time_Policy_Setting time_policy_setting_;
 

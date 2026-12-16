@@ -49,7 +49,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // Here we close down the connection to Logger by redirecting
   // the logging destination back to stderr.
-  ACE_LOG_MSG->open (0, ACE_Log_Msg::STDERR, 0);
+  ACE_LOG_MSG->open (nullptr, ACE_Log_Msg::STDERR, 0);
 #endif /* ACE_WIN32 */
 
   return 0;

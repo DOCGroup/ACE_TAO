@@ -125,7 +125,7 @@ testBug1459 (int, ACE_TCHAR *[])
       // UIOP
       ACE_Service_Object *uiop_so =
         ACE_Dynamic_Service<ACE_Service_Object>::instance ("UIOP_Factory");
-      if (uiop_so != 0)
+      if (uiop_so != nullptr)
         {
           ++error;
           ACE_ERROR ((LM_DEBUG,
@@ -138,7 +138,7 @@ testBug1459 (int, ACE_TCHAR *[])
       // SSLIOP
       ACE_Service_Object *ssliop_so =
         ACE_Dynamic_Service<ACE_Service_Object>::instance ("SSLIOP_Factory");
-      if (ssliop_so != 0)
+      if (ssliop_so != nullptr)
         {
           ++error;
           ACE_ERROR ((LM_DEBUG,
@@ -150,7 +150,7 @@ testBug1459 (int, ACE_TCHAR *[])
       // MIOP
       ACE_Service_Object *uipmc_so =
         ACE_Dynamic_Service<ACE_Service_Object>::instance ("UIPMC_Factory");
-      if (uipmc_so != 0)
+      if (uipmc_so != nullptr)
         {
           ++error;
           ACE_ERROR ((LM_DEBUG,
@@ -161,7 +161,7 @@ testBug1459 (int, ACE_TCHAR *[])
       // DIOP
       ACE_Service_Object *diop_so =
         ACE_Dynamic_Service<ACE_Service_Object>::instance ("DIOP_Factory");
-      if (diop_so != 0)
+      if (diop_so != nullptr)
         {
           ++error;
           ACE_ERROR ((LM_DEBUG,

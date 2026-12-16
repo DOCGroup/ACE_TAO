@@ -50,7 +50,7 @@ get_event_channel(int argc, ACE_TCHAR** argv)
                    ACE_TEXT("-t time  Time interval in seconds between events (default 1.0)\n")
                    ACE_TEXT("\n"),
                       argv[0]));
-        return 0;
+        return nullptr;
       }
     }
 

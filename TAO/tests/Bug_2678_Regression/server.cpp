@@ -36,14 +36,14 @@ Test_impl::RunTest (AnySeq const &params)
   ACE_DEBUG ((LM_DEBUG, "RunTest: params.length == %d\n", params.length ()));
   for (CORBA::ULong count = 0; count < params.length (); ++count)
   {
-    Container const *container = nullptr;
+    Container const *container {};
     if (!(params[count] >>= container))
     {
       ACE_ERROR ((LM_ERROR, "ERROR, failed extract\n"));
     }
     else
     {
-      Inner const *inner = nullptr;
+      Inner const *inner {};
       if (!(container->contents >>= inner))
       {
         ACE_ERROR ((LM_ERROR, "ERROR, failed extract\n"));
@@ -80,7 +80,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                               policy_list);
       lifespan->destroy ();
 
-      Test_impl *test_servant = nullptr;
+      Test_impl *test_servant {};
       ACE_NEW_RETURN (test_servant,
                       Test_impl (orb.in ()),
                       1);

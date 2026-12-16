@@ -54,7 +54,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Create client callback CORBA object
 
-      TestCallback *test_impl = nullptr;
+      TestCallback *test_impl {};
       ACE_NEW_RETURN (test_impl,
                       TestCallback (orb.in ()),
                       1);

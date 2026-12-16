@@ -63,7 +63,7 @@ TAO_RT_Mutex::try_lock (TimeBase::TimeT wait_time)
 char const *
 TAO_RT_Mutex::name () const
 {
-  return 0;
+  return nullptr;
 }
 
 ///////////////////////////////////////////////////////////////////////////////

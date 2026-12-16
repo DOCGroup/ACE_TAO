@@ -168,7 +168,7 @@ private:
   int open_i (ACE_TCHAR const *dll_name,
               int open_mode = ACE_DEFAULT_SHLIB_MODE,
               bool close_handle_on_destruction = true,
-              ACE_SHLIB_HANDLE handle = 0);
+              ACE_SHLIB_HANDLE handle = nullptr);
 
 
 public:
@@ -178,13 +178,13 @@ public:
   /// Keep track of the name of the loaded dll, so it can be used
   /// to remove framework components, singletons that live in the dll,
   /// prior to unloading the dll in the close() method.
-  ACE_TCHAR *dll_name_;
+  ACE_TCHAR *dll_name_ {};
 
   /// This flag keeps track of whether we should close the handle
   /// automatically when the object is destroyed.
   bool close_handle_on_destruction_;
 
-  ACE_DLL_Handle *dll_handle_;
+  ACE_DLL_Handle *dll_handle_ {};
 
   /// Flag to record if the last operation had an error.
   bool error_;

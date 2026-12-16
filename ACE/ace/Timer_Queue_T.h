@@ -212,7 +212,7 @@ protected:
   ACE_LOCK mutex_;
 
   /// Class that implements a free list
-  ACE_Free_List<ACE_Timer_Node_T<TYPE> > *free_list_;
+  ACE_Free_List<ACE_Timer_Node_T<TYPE> > *free_list_ {};
 
   /// The policy to return the current time of day
   TIME_POLICY time_policy_;

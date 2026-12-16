@@ -68,7 +68,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
     }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n*** Checking getPrefix\n")));
-  ACEXML_Char const *prefix = 0;
+  ACEXML_Char const *prefix {};
 
   if ((prefix = xmlns.getPrefix (ACE_TEXT ("http://www.purl.org/dc#"))) == 0)
     ACE_DEBUG ((LM_ERROR,
@@ -123,7 +123,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
     }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n*** Checking getURI\n")));
-  ACEXML_Char const *URI = 0;
+  ACEXML_Char const *URI {};
 
   if ((URI = xmlns.getURI (ACE_TEXT ("dc"))) == 0)
     ACE_DEBUG((LM_ERROR, ACE_TEXT ("Fail to get URI for \"dc\"\n")));

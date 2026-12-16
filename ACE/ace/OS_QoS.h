@@ -285,8 +285,8 @@ public:
 #if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
 #else
 private:
-  ACE_Flow_Spec *sending_flowspec_;
-  ACE_Flow_Spec *receiving_flowspec_;
+  ACE_Flow_Spec *sending_flowspec_ {};
+  ACE_Flow_Spec *receiving_flowspec_ {};
 #endif
 };
 
@@ -390,7 +390,7 @@ public:
    * passed back to the application as a condition function parameter,
    * i.e., it is an Asynchronous Completion Token (ACT).
    */
-  ACE_Accept_QoS_Params (ACE_QOS_CONDITION_FUNC qos_condition_callback = 0,
+  ACE_Accept_QoS_Params (ACE_QOS_CONDITION_FUNC qos_condition_callback = nullptr,
                          unsigned long callback_data = 0);
 
   /// Get QoS condition callback.

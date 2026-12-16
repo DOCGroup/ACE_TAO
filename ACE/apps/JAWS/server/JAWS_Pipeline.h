@@ -23,7 +23,7 @@ public:
   JAWS_Pipeline ();
   // ACE_Task hooks
 
-  int open (void * = 0) override;
+  int open (void * = nullptr) override;
   int close (u_long = 0) override;
 };
 

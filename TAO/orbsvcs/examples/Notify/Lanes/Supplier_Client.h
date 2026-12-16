@@ -51,7 +51,7 @@ protected:
   TAO_Notify_ORB_Objects orb_objects_;
 
   /// Supplier that sends events.
-  TAO_Notify_Lanes_Supplier* supplier_;
+  TAO_Notify_Lanes_Supplier* supplier_ {};
 
   /// The Number of consumers that we expect to send an event to.
   int consumer_count_;

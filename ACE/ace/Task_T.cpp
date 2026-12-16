@@ -54,7 +54,7 @@ ACE_Task<ACE_SYNCH_USE, TIME_POLICY>::ACE_Task (ACE_Thread_Manager *thr_man,
 {
   ACE_TRACE ("ACE_Task<ACE_SYNCH_USE, TIME_POLICY>::ACE_Task");
 
-  if (mq == 0)
+  if (mq == nullptr)
     {
       using QUEUE_TYPE = ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>;
       ACE_NEW (mq,
@@ -81,8 +81,8 @@ template<ACE_SYNCH_DECL, class TIME_POLICY> ACE_Task<ACE_SYNCH_USE, TIME_POLICY>
 ACE_Task<ACE_SYNCH_USE, TIME_POLICY>::sibling ()
 {
   ACE_TRACE ("ACE_Task<ACE_SYNCH_USE, TIME_POLICY>::sibling");
-  if (this->mod_ == 0)
-    return 0;
+  if (this->mod_ == nullptr)
+    return nullptr;
   else
     return this->mod_->sibling (this);
 }
@@ -91,7 +91,7 @@ template<ACE_SYNCH_DECL, class TIME_POLICY> ACE_TCHAR const *
 ACE_Task<ACE_SYNCH_USE, TIME_POLICY>::name () const
 {
   ACE_TRACE ("ACE_Task<ACE_SYNCH_USE, TIME_POLICY>::name");
-  if (this->mod_ == 0)
+  if (this->mod_ == nullptr)
     return nullptr;
   else
     return this->mod_->name ();

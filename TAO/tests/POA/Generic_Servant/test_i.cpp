@@ -75,7 +75,7 @@ create_test_i (CORBA::ORB_ptr orb,
   ACE_NEW_RETURN (servant,
                   test_i (orb,
                           poa),
-                  0);
+                  nullptr);
   return servant;
 }
 
@@ -93,11 +93,11 @@ supply_servant (const PortableServer::ObjectId &oid,
   // Convert ObjectId to string.
   CORBA::String_var s = PortableServer::ObjectId_to_string (oid);
 
-  if (ACE_OS::strstr (s.in (), "test") != 0)
+  if (ACE_OS::strstr (s.in (), "test") != nullptr)
     ACE_NEW_RETURN (servant,
                     test_i (orb,
                             poa),
-                    0);
+                    nullptr);
   return servant;
 }
 

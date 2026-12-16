@@ -41,7 +41,7 @@ Test_Short_Sequence::dii_req_invoke (CORBA::Request *req)
 
   req->invoke ();
 
-  CORBA::ShortSeq const *tmp = 0;
+  CORBA::ShortSeq const *tmp {};
   req->return_value () >>= tmp;
   this->ret_ = new CORBA::ShortSeq (*tmp);
 

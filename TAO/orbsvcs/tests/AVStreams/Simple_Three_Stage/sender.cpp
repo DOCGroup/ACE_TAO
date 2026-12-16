@@ -25,7 +25,7 @@ Sender_StreamEndPoint::get_callback (char const *,
       CORBA::Any_ptr streamctrl_any =
         this->get_property_value ("Related_StreamCtrl");
 
-      AVStreams::StreamCtrl_ptr streamctrl;
+      AVStreams::StreamCtrl_ptr streamctrl {};
       *streamctrl_any >>= streamctrl;
 
       // Store reference to the streamctrl
@@ -193,7 +193,7 @@ Sender::pace_data ()
       ACE_High_Res_Timer elapsed_timer;
 
       // If we have a receiver, send to it.
-      while (this->protocol_object_ == 0)
+      while (this->protocol_object_ == nullptr)
         {
           // Run the orb for the wait time so the sender can
           // continue other orb requests.

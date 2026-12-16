@@ -28,7 +28,7 @@ ACE_TCHAR const* Locator_XMLHandler::ALTKEY_TAG = ACE_TEXT("altkey");
 
 Locator_XMLHandler::Locator_XMLHandler (XML_Backing_Store& repo)
   : repo_(repo),
-    si_ (0),
+    si_ {},
     server_started_ (false),
     extra_params_ (),
     env_vars_ (),
@@ -110,7 +110,7 @@ Locator_XMLHandler::startElement (const ACEXML_Char*,
                   if (value.length() > 0 &&
                       this->repo_.servers ().find (value, this->si_->alt_info_) != 0)
                     {
-                      Server_Info *base_si = nullptr;
+                      Server_Info *base_si {};
                       ACE_NEW (base_si, Server_Info);
                       base_si->key_name_ = value;
                       this->si_->alt_info_.reset (base_si);

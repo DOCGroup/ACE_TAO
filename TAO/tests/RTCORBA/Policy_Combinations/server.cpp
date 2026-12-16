@@ -138,7 +138,7 @@ write_iors_to_file (CORBA::Object_ptr object,
 {
   FILE *file =
     ACE_OS::fopen (filename, "w");
-  ACE_ASSERT (file != 0);
+  ACE_ASSERT (file != nullptr);
 
   CORBA::String_var ior =
     orb->object_to_string (object);
@@ -257,7 +257,7 @@ server::server (CORBA::ORB_ptr orb,
 void
 server::test_root_poa ()
 {
-  test_i *servant = 0;
+  test_i *servant {};
   ACE_NEW_THROW_EX (servant,
                     test_i (this->orb_.in (),
                             this->root_poa_.in (),
@@ -293,7 +293,7 @@ server::test_child_poa ()
                                  this->poa_manager_.in (),
                                  policies);
 
-  test_i *servant = 0;
+  test_i *servant {};
   ACE_NEW_THROW_EX (servant,
                     test_i (this->orb_.in (),
                             poa.in (),
@@ -447,7 +447,7 @@ server::test_no_bands_client_propagated_poa (CORBA::PolicyList &policies,
   RTPortableServer::POA_var rt_poa =
     RTPortableServer::POA::_narrow (poa.in ());
 
-  test_i *servant = 0;
+  test_i *servant {};
   ACE_NEW_THROW_EX (servant,
                     test_i (this->orb_.in (),
                             poa.in (),
@@ -554,7 +554,7 @@ server::test_no_bands_server_declared_poa (CORBA::PolicyList &policies,
   RTPortableServer::POA_var rt_poa =
     RTPortableServer::POA::_narrow (poa.in ());
 
-  test_i *servant = 0;
+  test_i *servant {};
   ACE_NEW_THROW_EX (servant,
                     test_i (this->orb_.in (),
                             poa.in (),

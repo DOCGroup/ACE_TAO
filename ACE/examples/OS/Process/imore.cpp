@@ -34,7 +34,7 @@ static ACE_TCHAR const *rendezvous_dir = ACE_TEXT("/tmp");
 static ACE_TCHAR const *rendezvous_pfx = ACE_TEXT("imore");
 #endif /* ACE_WIN32 */
 
-static ACE_TCHAR *fname = nullptr;   // File you want to view.
+static ACE_TCHAR *fname {};   // File you want to view.
 static int use_named_pipe = 0; // Do we want to use named pipe?
 
 static void

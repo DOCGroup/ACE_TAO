@@ -24,7 +24,7 @@ namespace ACE_RMCast
     send (Message_ptr m);
 
   protected:
-    Out_Element* out_;
+    Out_Element* out_ {};
   };
 
   struct In_Element
@@ -44,7 +44,7 @@ namespace ACE_RMCast
     recv (Message_ptr m);
 
   protected:
-    In_Element* in_;
+    In_Element* in_ {};
   };
 
   struct Element : In_Element, Out_Element

@@ -19,7 +19,7 @@ public:
   Protocol_Record ();
   Protocol_Record (int use_dummy);
   Protocol_Record (char const *key_name1,
-                   Protocol_Record *next = 0);
+                   Protocol_Record *next = nullptr);
   ~Protocol_Record ();
   char const *get_host ();
   char const *set_host (char const *str);
@@ -30,10 +30,10 @@ public:
   Drwho_Node *get_drwho_list ();
 
   static Drwho_Node drwho_node_;
-  char const *key_name1_;
-  char const *key_name2_;
-  Drwho_Node *drwho_list_;
-  Protocol_Record *next_;
+  char const *key_name1_ {};
+  char const *key_name2_ {};
+  Drwho_Node *drwho_list_ {};
+  Protocol_Record *next_ {};
   int is_active_;
 };
 

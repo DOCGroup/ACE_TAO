@@ -80,7 +80,7 @@ static void  TestCounter()
    Counter32 c7(ui);
    ACE_ASSERT(c7 == ui);
    Counter32 *c8 = new Counter32(c5);
-   ACE_ASSERT(c8 != 0);
+   ACE_ASSERT(c8 != nullptr);
    delete c8;
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) c1(\"\") [%u]\n",

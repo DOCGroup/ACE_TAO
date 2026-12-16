@@ -36,7 +36,7 @@ Criteria_Evaluator::getInitialization ()
 char *
 Criteria_Evaluator::getFilter ()
 {
-  char const * string;
+  char const * string {};
   CORBA::Any value;
   CORBA::Any_ptr any_ptr = this->getCriteriaMember ("filter");
 

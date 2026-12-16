@@ -112,7 +112,7 @@ struct Data_Control_Message
 
 int fromlen;
 int domain = PF_INET;           /* Default is to use Internet domain sockets. */
-char *domainname;               /* Rendezvous address for UNIX domain sockets. */
+char *domainname {};               /* Rendezvous address for UNIX domain sockets. */
 int fd;                         /* fd of network socket */
 
 int data_buf_len = 1024 * 1024 * 2;  // length of data portion
@@ -127,7 +127,7 @@ int udp = 0;              /* 0 = tcp, !0 = udp */
 int options = 0;          /* socket options */
 int one = 1;              /* for 4.3 BSD style setsockopt() */
 short port = 5001;        /* TCP port number */
-char *host;               /* ptr to name of host */
+char *host {};               /* ptr to name of host */
 int trans;                /* 0=receive, !0=transmit mode */
 int sinkmode = 0;         /* 0=normal I/O, !0=sink/source mode */
 int verbose = 0;          /* 0=print basic info, 1=print cpu rate, proc
@@ -210,7 +210,7 @@ void sigpipe(int foo)
    printf("Caught signal %d\n", foo);
 }
 
-char *title = 0;
+char *title {};
 int new_line = 0;
 
 int
@@ -347,7 +347,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         fprintf (stdout, ", sockbufsize=%d", sockbufsize);
       fprintf (stdout, "  %s  -> %s\n",
                domain == PF_INET ? (udp ? "udp" : "tcp") : "unix",
-               host == 0 ? domainname : host);
+               host == nullptr ? domainname : host);
     }
   else // receiver
     {

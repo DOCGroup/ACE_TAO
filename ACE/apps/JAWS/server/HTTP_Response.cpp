@@ -109,7 +109,7 @@ HTTP_Response::error_response (int status_code, char const *log_message)
     ;
 
 
-  char *buf = 0;
+  char *buf {};
   char buf1[4 * BUFSIZ];
   char buf2[BUFSIZ];
 
@@ -124,7 +124,7 @@ HTTP_Response::error_response (int status_code, char const *log_message)
                      status_code, HTTP_Status_Code::instance ()[status_code],
                      log_message);
 
-  if (this->request_.version () == 0
+  if (this->request_.version () == nullptr
       || std::strcmp ("HTTP/0.9", this->request_.version ()) == 0)
     buf = buf2;
   else
@@ -144,7 +144,7 @@ HTTP_Response::error_response (int status_code, char const *log_message)
 void
 HTTP_Response::normal_response ()
 {
-  char const *hv = 0;;
+  char const *hv {};;
 
   ACE_DEBUG ((LM_DEBUG, " (%t) %s request for %s [%s], version %s\n",
               request_.method (), request_.uri (), request_.path (),
@@ -184,7 +184,7 @@ HTTP_Response::normal_response ()
       // if there is no Authentication: header on the incoming request,
       // deny it
       hv = this->request_.headers ()["Authorization"].value ();
-      if (hv == 0 || *hv == '\0')
+      if (hv == nullptr || *hv == '\0')
         this->error_response (HTTP_Status_Code::STATUS_UNAUTHORIZED,
                               "Unauthorized to use PUT method");
       else if (ACE_OS::strncmp (hv, "Basic ", 6) != 0)
@@ -201,7 +201,7 @@ HTTP_Response::normal_response ()
             = HTTP_Helper::HTTP_decode_base64 (ACE_OS::strcpy (buf, hvv));
 
           if (mmapfile.map (ACE_TEXT ("jaws.auth")) != -1
-              && auth != 0
+              && auth != nullptr
               && ACE_OS::strstr((char const *) mmapfile.addr (), auth) != 0)
             this->io_.receive_file (this->request_.path (),
                                     this->request_.data (),
@@ -321,7 +321,7 @@ HTTP_Response::build_headers ()
   // Let's assume this is HTML for now.  Unless the request is CGI,
   // then do not include content-* headers.
 
-  if (this->request_.version () == 0
+  if (this->request_.version () == nullptr
       || std::strcmp ("HTTP/0.9", this->request_.version ()) == 0)
     {
       HTTP_HEADER = EMPTY_HEADER;
@@ -339,7 +339,7 @@ HTTP_Response::build_headers ()
       char date_ptr [40];
       // 40 bytes is the maximum length needed to store the date
 
-      if (HTTP_Helper::HTTP_date (date_ptr) != 0)
+      if (HTTP_Helper::HTTP_date (date_ptr) != nullptr)
         HTTP_HEADER_LENGTH +=
           ACE_OS::sprintf (HTTP_HEADER+HTTP_HEADER_LENGTH,
                            "Date: %s\r\n", date_ptr);

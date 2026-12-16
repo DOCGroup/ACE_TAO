@@ -113,7 +113,7 @@ protected:
   int frame_rate_;
 
   /// Protocol object corresponding to the transport protocol selected.
-  TAO_AV_Protocol_Object *protocol_object_;
+  TAO_AV_Protocol_Object *protocol_object_ {};
 
   /// File handle of the file read from.
   FILE *input_file_;

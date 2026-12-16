@@ -100,7 +100,7 @@ create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
                   Notify_Test_Client* client)
 {
   // startup the consumer
-  Notify_Sequence_Push_Consumer* consumer_1;
+  Notify_Sequence_Push_Consumer* consumer_1 {};
   ACE_NEW_THROW_EX (consumer_1,
                     Notify_Sequence_Push_Consumer ("consumer1",
                                                    low,

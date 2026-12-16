@@ -32,12 +32,12 @@ TAO_CEC_TypedEventChannel (TAO_CEC_TypedEventChannel_Attributes const& attr,
     destroy_on_shutdown_ (attr.destroy_on_shutdown),
     destroyed_ (0)
 {
-  if (this->factory_ == 0)
+  if (this->factory_ == nullptr)
     {
       this->factory_ =
         ACE_Dynamic_Service<TAO_CEC_Factory>::instance ("CEC_Factory");
       this->own_factory_ = 0;
-      ACE_ASSERT (this->factory_ != 0);
+      ACE_ASSERT (this->factory_ != nullptr);
     }
 
   this->dispatching_ =
@@ -58,12 +58,12 @@ TAO_CEC_TypedEventChannel::~TAO_CEC_TypedEventChannel ()
   this->interface_description_.close ();
 
   this->factory_->destroy_dispatching (this->dispatching_);
-  this->dispatching_ = 0;
+  this->dispatching_ = nullptr;
 
   this->factory_->destroy_consumer_admin (this->typed_consumer_admin_);
-  this->typed_consumer_admin_ = 0;
+  this->typed_consumer_admin_ = nullptr;
   this->factory_->destroy_supplier_admin (this->typed_supplier_admin_);
-  this->typed_supplier_admin_ = 0;
+  this->typed_supplier_admin_ = nullptr;
 
   if (this->own_factory_)
     delete this->factory_;
@@ -174,7 +174,7 @@ TAO_CEC_TypedEventChannel::disconnected (TAO_CEC_ProxyPushSupplier* supplier)
 TAO_CEC_Operation_Params *
 TAO_CEC_TypedEventChannel::find_from_ifr_cache (char const *operation)
 {
-  TAO_CEC_Operation_Params *found = 0;
+  TAO_CEC_Operation_Params *found {};
 
   this->interface_description_.find (operation, found);
 
@@ -188,7 +188,7 @@ TAO_CEC_TypedEventChannel::insert_into_ifr_cache (char const *operation_,
 {
   // Make sure that the supplied Object reference is valid,
   // i.e. not nil.
-  if (operation_ == 0 || parameters_ == 0)
+  if (operation_ == nullptr || parameters_ == nullptr)
     {
       errno = EINVAL;
       return -1;

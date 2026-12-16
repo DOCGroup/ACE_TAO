@@ -67,7 +67,7 @@ private:
   int argc_;
 
   /// commandline arguments.
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 };
 
 #endif /* _CUBIT_SERVER_H */

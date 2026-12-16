@@ -60,7 +60,7 @@ protected:
   RTCORBA::Priority lane_priority_;
 
   /// The Consumer.
-  TAO_Notify_Lanes_Consumer* consumer_;
+  TAO_Notify_Lanes_Consumer* consumer_ {};
 
   /// The Type the Consumer should subscribe to.
   ACE_CString event_type_;

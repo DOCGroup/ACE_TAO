@@ -74,14 +74,14 @@ public:
 
   /// Initialize the handler when called by
   /// <ACE_Acceptor::handle_input>.
-  int open (void * = 0) override;
+  int open (void * = nullptr) override;
 
   /// Receive and process peer events.
   int handle_input (ACE_HANDLE) override;
 
   /// Send a event to a gateway (may be queued if necessary due to flow
   /// control).
-  int put (ACE_Message_Block *, ACE_Time_Value *tv = 0) override;
+  int put (ACE_Message_Block *, ACE_Time_Value *tv = nullptr) override;
 
   /// Finish sending a event when flow control conditions abate.
   int handle_output (ACE_HANDLE) override;
@@ -175,7 +175,7 @@ private:
   int open_acceptor (u_short port);
 
   /// Pointer to <Peer_Handler> allocated just once.
-  Peer_Handler *peer_handler_;
+  Peer_Handler *peer_handler_ {};
 
   /// Our acceptor addr.
   ACE_INET_Addr addr_;
@@ -204,17 +204,17 @@ public:
    * about hiding the virtual function ACE_Connector<Peer_Handler,
    * ACE_SOCK_CONNECTOR>::open(ACE_Reactor*, int).
    */
-  int open (ACE_Reactor * = 0, int = 0);
+  int open (ACE_Reactor * = nullptr, int = 0);
 
 private:
   /// Factor out common code for initializing the @c Peer_Connector.
   int open_connector (Peer_Handler *&ph, u_short port);
 
   /// Consumer <Peer_Handler> that is connected to a gatewayd.
-  Peer_Handler *consumer_peer_handler_;
+  Peer_Handler *consumer_peer_handler_ {};
 
   /// Supplier <Peer_Handler> that is connected to a gatewayd.
-  Peer_Handler *supplier_peer_handler_;
+  Peer_Handler *supplier_peer_handler_ {};
 };
 
 /**

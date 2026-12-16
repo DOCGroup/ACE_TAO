@@ -27,7 +27,7 @@ public:
   ACE_TCHAR const * duplicate (ACE_TCHAR const *s)
   {
     void **x;
-    ACE_TCHAR const *d = 0;
+    ACE_TCHAR const *d {};
     ACE_Unbounded_Queue_Iterator<void *> iter (this->queue_);
 
     while (iter.next (x))
@@ -35,11 +35,11 @@ public:
         d = (const ACE_TCHAR *) *x;
         if (ACE_OS::strcmp (d, s) == 0)
           break;
-        d = 0;
+        d = nullptr;
         iter.advance ();
       }
 
-    if (d == 0)
+    if (d == nullptr)
       {
         d = ACE_OS::strdup (s);
         this->queue_.enqueue_tail ((void *) d);
@@ -105,7 +105,7 @@ JAWS_Config_File_Impl::parse_file ()
 
   if (fconnector.connect ( fio
                          , this->faddr_
-                         , 0
+                         , nullptr
                          , ACE_Addr::sap_any
                          , 0
                          , O_RDONLY
@@ -118,13 +118,13 @@ JAWS_Config_File_Impl::parse_file ()
   ACE_TCHAR const *sym_name;
   ACE_TCHAR const *sym_value;
   int last_line_was_read = 0;
-  ACE_TCHAR *end_of_current_line = 0;
+  ACE_TCHAR *end_of_current_line {};
   ACE_TCHAR *p = 0;
 
   while (last_line_was_read
          || (count = fio.recv (buffer.wr_ptr (), buffer.space () - 2)) >= 0)
     {
-      end_of_current_line = 0;
+      end_of_current_line = nullptr;
 
       // Make sure input is newline terminated if it is the last line,
       // and always null terminated.
@@ -161,7 +161,7 @@ JAWS_Config_File_Impl::parse_file ()
           buffer.wr_ptr ()[0] = '\0';
         }
 
-      if (end_of_current_line == 0)
+      if (end_of_current_line == nullptr)
         {
           end_of_current_line = buffer.rd_ptr ();
           while (*end_of_current_line != '\n')
@@ -176,8 +176,8 @@ JAWS_Config_File_Impl::parse_file ()
               || (buffer.rd_ptr ()[0] != ' '
                   && buffer.rd_ptr ()[0] != '\t')))
         {
-          ACE_TCHAR *name = 0;
-          ACE_TCHAR *value = 0;
+          ACE_TCHAR *name {};
+          ACE_TCHAR *value {};
 
           name = line.rd_ptr ();
           for (p = name; *p != '\0'; p++)
@@ -253,7 +253,7 @@ void
 JAWS_Config_File_Impl::dump ()
 {
   JAWS_SYMBOL_TABLE_ITERATOR iter (*this->symbols_);
-  JAWS_SYMBOL_TABLE_ENTRY *entry = 0;
+  JAWS_SYMBOL_TABLE_ENTRY *entry {};
 
   while (iter.next (entry))
     {

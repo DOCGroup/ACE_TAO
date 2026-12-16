@@ -92,7 +92,7 @@ BS_Server::insert (char const *key_name, int max_len)
             || ACE_OS::strncmp (key_name, buffer[--mid]->get_login (), max_len) == 0))
         {
           result = 0;
-          return 0;
+          return nullptr;
         }
     }
 
@@ -110,10 +110,10 @@ Protocol_Record *
 BS_Server::get_next_entry ()
 {
   for (Protocol_Record *prp = Binary_Search::get_next_entry ();
-       prp != 0;
+       prp != nullptr;
        prp = Binary_Search::get_next_entry ())
-    if (prp->get_drwho_list () != 0)
+    if (prp->get_drwho_list () != nullptr)
       return prp;
 
-  return 0;
+  return nullptr;
 }

@@ -36,9 +36,9 @@ protected:
     int const width = active_handles_.select_width ();
     if (select (width,
                 active_handles_.fdset (),
-                0,        // no write_fds
-                0,        // no except_fds
-                0) == -1) // no timeout
+                nullptr,        // no write_fds
+                nullptr,        // no except_fds
+                nullptr) == -1) // no timeout
       return -1;
     active_handles_.sync (width);
     return 0;

@@ -119,7 +119,7 @@ TAO_CosEC_ProxyPushSupplier_i::connect_push_consumer (CosEventComm::PushConsumer
   if (push_consumer == CosEventComm::PushConsumer::_nil())
     throw CORBA::BAD_PARAM ();
 
-  TAO_CosEC_PushConsumerWrapper *wrapper;
+  TAO_CosEC_PushConsumerWrapper *wrapper {};
   ACE_NEW_THROW_EX (wrapper,
                     TAO_CosEC_PushConsumerWrapper (push_consumer),
                     CORBA::NO_MEMORY ());

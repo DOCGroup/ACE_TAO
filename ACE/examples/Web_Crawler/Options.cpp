@@ -20,7 +20,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
   this->recurse_ = 0;
   this->debug_ = 0;
   this->timeout_.sec (ACE_DEFAULT_TIMEOUT);
-  this->url_filter_ = 0;
+  this->url_filter_ = nullptr;
   this->verbose_ = 0;
   this->order_ = ACE_TEXT ("FIFO");
   this->port_no_ = ACE_DEFAULT_HTTP_PORT;
@@ -60,7 +60,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
         {
           this->hostname_ = getopt.opt_arg ();
           ACE_TCHAR *s = ACE_OS::strchr (getopt.opt_arg (), ACE_TEXT ('/'));
-          if (s != 0)
+          if (s != nullptr)
             {
               this->uri_ = s + 1;
               *s = ACE_TEXT ('\0');
