@@ -709,13 +709,13 @@ ACE_INET_Addr::set_addr (void const *addr, int /* len */, int map)
 #if defined (ACE_HAS_IPV6)
   else if (getfamily->sin_family == AF_INET6)
     {
-      const struct sockaddr_in6 *in6 =
-        static_cast<const struct sockaddr_in6*> (addr);
+      sockaddr_in6 const *in6 = static_cast<sockaddr_in6 const *> (addr);
+      this->base_set (AF_INET6, sizeof (this->inet_addr_.in6_));
+      this->inet_addr_.in6_ = *in6;
+#ifdef ACE_HAS_SOCKADDR_IN6_SIN6_LEN
+      this->inet_addr_.in6_.sin6_len = sizeof (this->inet_addr_.in6_);
+#endif
       this->set_port_number (in6->sin6_port, 0);
-      this->set_address (reinterpret_cast<char const *> (&in6->sin6_addr),
-                         sizeof (in6->sin6_addr),
-                         0);
-      this->inet_addr_.in6_.sin6_scope_id = in6->sin6_scope_id;
     }
 #endif // ACE_HAS_IPV6
 }

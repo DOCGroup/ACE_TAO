@@ -19,6 +19,7 @@
 
 #include <cstring>
 #include <iterator>
+#include <memory>
 
 // Make sure that ACE_Addr::addr_type_ is the same
 // as the family of the inet_addr_.
@@ -469,6 +470,22 @@ int run_main (int, ACE_TCHAR *[])
 #if defined (ACE_HAS_IPV6)
   if (ACE::ipv6_enabled ())
     {
+      ACE_INET_Addr switched (80, static_cast<ACE_UINT32> (INADDR_LOOPBACK));
+      sockaddr_in6 native {};
+      native.sin6_family = AF_INET6;
+      native.sin6_addr = in6addr_loopback;
+      native.sin6_port = ACE_HTONS (8080);
+      native.sin6_scope_id = 3;
+      native.sin6_flowinfo = ACE_HTONL (1);
+      switched.set_addr (std::addressof (native), sizeof (native));
+      ACE_TEST_ASSERT (switched.get_type () == AF_INET6);
+      ACE_TEST_ASSERT (switched.get_size () == sizeof (native));
+      ACE_TEST_ASSERT (switched.is_loopback ());
+      ACE_TEST_ASSERT (switched.get_port_number () == 8080);
+      sockaddr_in6 const *stored = static_cast<sockaddr_in6 const *> (switched.get_addr ());
+      ACE_TEST_ASSERT (stored->sin6_scope_id == native.sin6_scope_id);
+      ACE_TEST_ASSERT (stored->sin6_flowinfo == native.sin6_flowinfo);
+
       char local_host_name[1024];
       ACE_OS::hostname(local_host_name, 1024);
       char const * local_names[] = {"localhost", local_host_name};
