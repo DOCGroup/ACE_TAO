@@ -21,13 +21,16 @@ public:
   MyCommand &operator= (MyCommand &&) = delete;
 
   int execute () override;
+  int executions () const { return this->executions_; }
 
 private:
   int const id_;
+  int executions_ {};
 };
 
 int MyCommand::execute ()
 {
+  ++this->executions_;
   ACE_hthread_t thr_handle {};
   ACE_Thread::self (thr_handle);
   int prio {};
@@ -37,7 +40,7 @@ int MyCommand::execute ()
       if (errno == ENOTSUP)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("getprior not supported on this platform\n")));
+                      ACE_TEXT ("(%t) | command %d executed (priority unavailable)\n"), id_));
           return 0;
         }
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -131,6 +134,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv)
   if (disp->shutdown () == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "Error shutting down dispatcher\n"), -1);
+    }
+
+  if (cmd1.executions () != 1 || cmd2.executions () != 1 || cmd3.executions () != 1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Expected each queued command to execute once\n")), 1);
     }
 
   ACE_DEBUG ((LM_DEBUG, "after shutdown\n"));
