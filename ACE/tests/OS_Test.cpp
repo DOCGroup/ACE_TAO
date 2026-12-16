@@ -19,6 +19,7 @@
 #include "ace/OS_NS_sys_stat.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_errno.h"
+#include "ace/OS_QoS.h"
 #include "ace/OS_NS_ctype.h"
 #include "ace/OS_NS_netdb.h"
 
@@ -1600,10 +1601,65 @@ gai_strerror_test ()
   return 0;
 }
 
+// Check cleanup after a file-lock handle has been transferred to a stream.
+int
+flock_detached_handle_test ()
+{
+#if !defined (ACE_LACKS_MKSTEMP) && !defined (ACE_LACKS_FILELOCKS)
+  ACE_TCHAR filename[] = ACE_TEXT ("flock_detached_XXXXXX");
+  ACE_HANDLE const initial = ACE_OS::mkstemp (filename);
+  if (initial == ACE_INVALID_HANDLE)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("mkstemp failed\n")), -1);
+    }
+  ACE_OS::close (initial);
+
+  ACE_OS::ace_flock_t lock {};
+  if (ACE_OS::flock_init (&lock, O_RDWR, filename, 0600) != 0)
+    {
+      ACE_OS::unlink (filename);
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("flock_init failed\n")), -1);
+    }
+  ACE_HANDLE const handle = lock.handle_;
+  lock.handle_ = ACE_INVALID_HANDLE;
+  ACE_OS::flock_destroy (&lock, 0);
+  bool const name_released = lock.lockname_ == nullptr;
+  int const close_result = ACE_OS::close (handle);
+  ACE_OS::unlink (filename);
+  if (!name_released || close_result != 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Detached file lock cleanup failed\n")), -1);
+    }
+#endif
+  return 0;
+}
+
+static bool
+qos_defaults_test ()
+{
+  ACE_Flow_Spec const flow;
+  ACE_QoS const qos;
+  if (flow.token_rate () != 0 || flow.token_bucket_size () != 0 ||
+      flow.peak_bandwidth () != 0 || flow.latency () != 0 || flow.delay_variation () != 0 ||
+      flow.service_type () != 0 || flow.max_sdu_size () != 0 || flow.minimum_policed_size () != 0)
+    {
+      return false;
+    }
+
+#if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
+  return qos.ProviderSpecific.buf == nullptr && qos.ProviderSpecific.len == 0 &&
+         qos.SendingFlowspec.TokenRate == 0 && qos.ReceivingFlowspec.TokenRate == 0;
+#else
+  return qos.sending_flowspec () == nullptr && qos.receiving_flowspec () == nullptr &&
+         flow.ttl () == 0 && flow.priority () == 0;
+#endif
+}
+
 int
 run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("OS_Test"));
+  ACE_TEST_ASSERT (qos_defaults_test ());
 
   // Enable a locale that has digit grouping so that snprintf's %'d is
   // different than %d.  If the locale is not available the test won't

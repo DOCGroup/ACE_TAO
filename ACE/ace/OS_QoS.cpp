@@ -19,6 +19,9 @@ ACE_Flow_Spec::ACE_Flow_Spec (unsigned long token_rate,
                               unsigned long minimum_policed_size,
                               int ttl,
                               int priority)
+#if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
+  : FLOWSPEC {}
+#endif
 {
 #if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
   this->TokenRate = token_rate;
@@ -30,13 +33,15 @@ ACE_Flow_Spec::ACE_Flow_Spec (unsigned long token_rate,
   this->ServiceType = service_type;
   this->MaxSduSize = max_sdu_size;
   this->MinimumPolicedSize = minimum_policed_size;
-#else
-  ACE_UNUSED_ARG (service_type);
-  ACE_UNUSED_ARG (max_sdu_size);
-  ACE_UNUSED_ARG (minimum_policed_size);
-#endif /* ACE_HAS_WINSOCK2_GQOS */
   ACE_UNUSED_ARG (ttl);
   ACE_UNUSED_ARG (priority);
+#else
+  this->service_type_ = service_type;
+  this->max_sdu_size_ = max_sdu_size;
+  this->minimum_policed_size_ = minimum_policed_size;
+  this->ttl_ = ttl;
+  this->priority_ = priority;
+#endif /* ACE_HAS_WINSOCK2_GQOS */
 #else
 
   this->token_rate_ = token_rate;
@@ -54,33 +59,8 @@ ACE_Flow_Spec::ACE_Flow_Spec (unsigned long token_rate,
 }
 
 ACE_Flow_Spec::ACE_Flow_Spec ()
+  : ACE_Flow_Spec (0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 {
-#if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0) && \
-    defined (ACE_HAS_WINSOCK2_GQOS)
-  this->TokenRate = 0;
-  this->TokenBucketSize = 0;
-  this->PeakBandwidth = 0;
-  this->Latency = 0;
-  this->DelayVariation = 0;
-#if defined(ACE_HAS_WINSOCK2_GQOS)
-  this->ServiceType = 0;
-  this->MaxSduSize = 0;
-  this->MinimumPolicedSize = 0;
-#endif /* ACE_HAS_WINSOCK2_GQOS */
-#else
-
-  this->token_rate_ = 0;
-  this->token_bucket_size_ = 0;
-  this->peak_bandwidth_ = 0;
-  this->latency_ = 0;
-  this->delay_variation_ = 0;
-  this->service_type_ = 0;
-  this->max_sdu_size_ = 0;
-  this->minimum_policed_size_ = 0;
-  this->ttl_ = 0;
-  this->priority_ = 0;
-
-#endif /* defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0) */
 }
 
 unsigned long
@@ -295,7 +275,13 @@ ACE_Flow_Spec::priority (int p)
 }
 
 ACE_QoS::ACE_QoS ()
+#if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
+  : QOS {}
+{
+}
+#else
 = default;
+#endif
 
 ACE_Flow_Spec*
 ACE_QoS::sending_flowspec () const
