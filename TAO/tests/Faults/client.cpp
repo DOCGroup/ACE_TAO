@@ -2,6 +2,7 @@
 #include "ace/OS_NS_unistd.h"
 
 #include "test_i.h"
+#include <memory>
 
 const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
 int niterations = 10;
@@ -107,7 +108,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       Callback_i callback_impl (orb.in ());
 
       PortableServer::ObjectId_var id =
-        root_poa->activate_object (&callback_impl);
+        root_poa->activate_object (std::addressof (callback_impl));
 
       CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
 

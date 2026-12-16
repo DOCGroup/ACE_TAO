@@ -13,6 +13,7 @@
 #include "ace/Log_Msg.h"
 #include "ace/Log_Msg_Backend.h"
 #include "ace/Log_Record.h"
+#include <memory>
 
 class Backend : public ACE_Log_Msg_Backend
 {
@@ -93,7 +94,7 @@ run_main (int, ACE_TCHAR *[])
   // Set up the backend prior to ACE_START_TEST so the initialization can
   // call the back end's reset().
   Backend b;
-  ACE_Log_Msg_Backend *old_b = ACE_Log_Msg::msg_backend (&b);
+  ACE_Log_Msg_Backend *old_b = ACE_Log_Msg::msg_backend (std::addressof (b));
 
   ACE_START_TEST (ACE_TEXT ("Log_Msg_Backend_Test"));
 

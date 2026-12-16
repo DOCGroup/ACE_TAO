@@ -9,6 +9,7 @@
 #include "ace/Reactor.h"
 #include "ace/os_include/sys/os_socket.h"
 #include "ace/Svc_Handler.h"
+#include <memory>
 
 #if !defined (__ACE_INLINE__)
 #include "tao/Connection_Handler.inl"
@@ -52,7 +53,7 @@ TAO_Connection_Handler::set_socket_option (ACE_SOCK &sock,
   if (snd_size != 0
       && sock.set_option (SOL_SOCKET,
                           SO_SNDBUF,
-                          (void *) &snd_size,
+                          (void *) std::addressof (snd_size),
                           sizeof (snd_size)) == -1)
   {
     if (TAO_debug_level)
@@ -70,7 +71,7 @@ TAO_Connection_Handler::set_socket_option (ACE_SOCK &sock,
   if (rcv_size != 0
       && sock.set_option (SOL_SOCKET,
                           SO_RCVBUF,
-                          (void *) &rcv_size,
+                          (void *) std::addressof (rcv_size),
                           sizeof (int)) == -1)
   {
       if (TAO_debug_level)
@@ -117,7 +118,7 @@ TAO_Connection_Handler::svc_i ()
   if (this->orb_core_->thread_per_connection_timeout (timeout))
     {
       current_timeout = timeout;
-      max_wait_time = &current_timeout;
+      max_wait_time = std::addressof (current_timeout);
     }
 
   TAO_Resume_Handle rh (this->orb_core_, ACE_INVALID_HANDLE);

@@ -1,5 +1,6 @@
 #include "orbsvcs/Log_Macros.h"
 #include <cstring>
+#include <memory>
 #include "EventChannelFactory_i.h"
 #include "ace/Process.h"
 #include "ace/Read_Buffer.h"
@@ -37,7 +38,7 @@ CORBA::Object_ptr EventChannelFactory_i::create_object (
 
     while ((id_str = read_buf.read (' ')) != nullptr &&
       (prog = read_buf.read ('\n')) != nullptr) {
-        id_str[strlen(id_str)-1] = '\0';
+        id_str[std::strlen(id_str)-1] = '\0';
         if (std::strcmp(id_str, type_id) == 0) {
           return create_process(prog, the_criteria, factory_creation_id);
       }
@@ -147,7 +148,7 @@ CORBA::Object_ptr EventChannelFactory_i::create_process (
   ACE_SOCK_Stream stream;
 
   ORBSVCS_DEBUG((LM_DEBUG, "accepting connection from event channel\n"));
-  if (acceptor.accept(stream, &client_addr, &timeout) == -1)
+  if (acceptor.accept(stream, std::addressof (client_addr), std::addressof (timeout)) == -1)
      ORBSVCS_ERROR_RETURN((LM_ERROR, "accept fail\n"), 0);
 
 

@@ -4,6 +4,7 @@
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 
 
 #if defined (ACE_HAS_STREAM_PIPES)
@@ -20,7 +21,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
   while (ACE_OS::fgets (buf, sizeof buf, stdin) != 0)
     {
-      msg.len = ACE_OS::strlen (buf) + 1;
+      msg.len = std::strlen (buf) + 1;
       if (client.send (ACE_OS::rand () % 11, &msg) == -1)
         ACE_OS::perror ("send");
     }

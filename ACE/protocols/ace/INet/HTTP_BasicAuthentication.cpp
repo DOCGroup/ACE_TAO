@@ -34,7 +34,7 @@ namespace ACE
             {
               size_t out_len = 0;
               std::unique_ptr<ACE_Byte[]> safe_buf (ACE_Base64::decode ((ACE_Byte const*)info.c_str (),
-                                                                         &out_len));
+                                                                         std::addressof (out_len)));
               ACE_CString credentials ((char*)safe_buf.get (), out_len);
               ACE_CString::size_type pos = credentials.find (':');
               if (pos != ACE_CString::npos)
@@ -57,7 +57,7 @@ namespace ACE
         std::unique_ptr<ACE_Byte[]> safe_buf (
             ACE_Base64::encode ((ACE_Byte const*)credentials.c_str (),
                                 credentials.length (),
-                                &out_len,
+                                std::addressof (out_len),
                                 false));
         ACE_CString enc_cred ((char*)safe_buf.get (), out_len);
         request.set_credentials (SCHEME, enc_cred);

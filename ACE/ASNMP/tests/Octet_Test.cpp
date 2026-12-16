@@ -31,6 +31,7 @@ DAMAGES.
 
 #include "ace/OS_main.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "asnmp/octet.h"
 #include "test_config.h"
 
@@ -105,7 +106,7 @@ static void TestOctet()
   OctetStr o5;
   o5 = str;
   ACE_ASSERT(o5.valid() == 1);
-  ACE_ASSERT(o5.length() == ACE_OS::strlen(str));
+  ACE_ASSERT(o5.length() == std::strlen(str));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) Octet:o5(\"str\") [%s]\n",
     o5.to_string()));
 

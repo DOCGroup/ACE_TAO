@@ -9,6 +9,7 @@
 #include "tao/Policy_CurrentC.h"
 #include "../check_supported_priorities.cpp"
 #include "tao/Strategies/advanced_resource.h"
+#include <memory>
 
 class Worker_Thread : public ACE_Task_Base
 {
@@ -144,7 +145,7 @@ public:
 
 Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb)
-  : ACE_Task_Base (&thread_manager),
+  : ACE_Task_Base (std::addressof (thread_manager)),
     orb_ (CORBA::ORB::_duplicate (orb))
 {
 }

@@ -12,6 +12,7 @@
 #include "ace/Sched_Params.h"
 #include "ace/Task.h"
 #include "ace/OS_NS_errno.h"
+#include <memory>
 
 int iterations = 1000;
 int do_dump_history = 0;
@@ -171,7 +172,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       server->shutdown ();
 
       PortableServer::ObjectId_var id =
-        root_poa->servant_to_id (&callback_i);
+        root_poa->servant_to_id (std::addressof (callback_i));
       root_poa->deactivate_object (id.in ());
       orb->destroy ();
     }

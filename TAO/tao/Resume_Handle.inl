@@ -1,4 +1,5 @@
 //
+#include <memory>
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
@@ -26,7 +27,7 @@ TAO_Resume_Handle::set_flag (TAO_Handle_Resume_Flag fl)
 ACE_INLINE TAO_Resume_Handle &
 TAO_Resume_Handle::operator= (TAO_Resume_Handle const &rhs)
 {
-  if (this != &rhs)
+  if (this != std::addressof (rhs))
     {
       this->orb_core_ = rhs.orb_core_;
       this->handle_ = rhs.handle_;

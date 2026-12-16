@@ -1,5 +1,6 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 #include "test_i.h"
 #include "tao/ORBInitializer_Registry.h"
 #include "Server_ORBInitializer.h"
@@ -71,7 +72,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       Visual_i server_impl (orb.in ());
 
       PortableServer::ObjectId_var id =
-        root_poa->activate_object (&server_impl);
+        root_poa->activate_object (std::addressof (server_impl));
 
       CORBA::Object_var test_obj =
         root_poa->id_to_reference (id.in ());

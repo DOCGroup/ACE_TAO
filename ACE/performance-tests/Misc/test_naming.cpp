@@ -9,6 +9,7 @@
 
 #include "ace/OS_main.h"
 #include <cstring>
+#include <memory>
 #include "ace/ACE.h"
 #include "ace/SString.h"
 #include "ace/Naming_Context.h"
@@ -158,11 +159,11 @@ void do_testing (int argc, ACE_TCHAR *argv[], int light)
   timer.start ();
 
   //FUZZ: disable check_for_lack_ACE_OS
-  bind (&ns_context, 0);
+  bind (std::addressof (ns_context), 0);
   //FUZZ: enable check_for_lack_ACE_OS
 
   ACE_DEBUG ((LM_DEBUG, "Unbinding\n"));
-  unbind (&ns_context, 0);
+  unbind (std::addressof (ns_context), 0);
   timer.stop ();
 
   ACE_Profile_Timer::ACE_Elapsed_Time et;

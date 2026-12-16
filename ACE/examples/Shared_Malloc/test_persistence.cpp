@@ -4,6 +4,7 @@
 // Read and update employee records stored in an ACE_Malloc persistent pool.
 
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/Malloc_T.h"
 #include "ace/MMAP_Memory_Pool.h"
 #include "ace/Lib_Find.h"
@@ -30,7 +31,7 @@ public:
 
   Employee (char const *name, u_long id) : id_ (id)
   {
-    size_t len = ACE_OS::strlen (name) + 1;
+    size_t len = std::strlen (name) + 1;
     this->name_ = reinterpret_cast<char *> (shmem_allocator->malloc (len));
     ACE_OS::strcpy (this->name_, name);
   }
@@ -44,7 +45,7 @@ public:
     if (this->name_)
       shmem_allocator->free (this->name_);
 
-    size_t len = ACE_OS::strlen (name) + 1;
+    size_t len = std::strlen (name) + 1;
     this->name_ = reinterpret_cast<char *> (shmem_allocator->malloc (len));
     ACE_OS::strcpy (this->name_, name);
   }

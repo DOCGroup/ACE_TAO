@@ -21,6 +21,7 @@
   =====================================================================*/
 
 #include "asnmp/target.h"
+#include <memory>
 #include "ace/OS_NS_stdio.h"
 
 u_long SnmpTarget::default_timeout_ = DEF_TIMEOUT;
@@ -129,7 +130,7 @@ u_long SnmpTarget::get_timeout() const
 
 SnmpTarget& SnmpTarget::operator=(SnmpTarget const& lhs)
 {
-  if (this == &lhs)
+  if (this == std::addressof (lhs))
     return *this;
 
   validity_ = lhs.validity_;
@@ -247,7 +248,7 @@ int UdpTarget::set_address( UdpAddress &udp_address)
 // overloaded assignment
 UdpTarget& UdpTarget::operator=( UdpTarget const& lhs)
 {
-  if (this == &lhs)
+  if (this == std::addressof (lhs))
      return *this;
 
   // assign base part

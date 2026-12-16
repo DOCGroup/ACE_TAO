@@ -4,8 +4,8 @@
 #include "tao/Pluggable_Messaging_Utils.h"
 #include "tao/Reply_Dispatcher.h"
 #include "tao/CDR.h"
-
 #include <memory>
+
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 

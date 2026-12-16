@@ -2,6 +2,7 @@
 #include "ace/OS_Memory.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/Log_Msg.h"
 #include "ace/Message_Block.h"
 
@@ -15,7 +16,7 @@ int ACE_TMAIN (int, ACE_TCHAR **)
   ACE_NEW_RETURN (mb, ACE_Message_Block (128), -1);
 
   char const *deviceAddr= "Dev#12";
-  mb->copy (deviceAddr, ACE_OS::strlen (deviceAddr)+1);
+  mb->copy (deviceAddr, std::strlen (deviceAddr)+1);
 // Listing 1
 #endif /* 0 */
 // Listing 2 code/ch12

@@ -128,7 +128,7 @@ TAO_GroupId_Hash::operator () (PortableGroup::TagGroupTaggedComponent const *id)
 {
   u_long hash =
     ACE::hash_pjw ((char const *) id->group_domain_id,
-                   ACE_OS::strlen ((char const *) id->group_domain_id));
+                   std::strlen ((char const *) id->group_domain_id));
 
   // Truncate the object_group_id in half for the has.
   hash += (u_long) (id->object_group_id / 1);

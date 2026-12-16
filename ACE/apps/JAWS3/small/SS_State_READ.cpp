@@ -1,5 +1,6 @@
 #include "jaws3/IO.h"
 #include "jaws3/Event_Completer.h"
+#include <memory>
 
 #include "SS_State_READ.h"
 #include "SS_State_PARSE.h"
@@ -15,7 +16,7 @@ TeraSS_State_READ::service (JAWS_Event_Completer *ec, void *data)
 
   // Read until we see a newline.
   JAWS_IO::instance ()->recv ( tdata->peer ().get_handle ()
-                             , & tdata->mb ()
+                             , std::addressof (tdata->mb ())
                              , ec
                              );
 

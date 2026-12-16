@@ -2,6 +2,7 @@
 #include "orbsvcs/Log_Macros.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 
 #if !defined (__ACE_INLINE__)
 #include "orbsvcs/Event_Utilities.inl"
@@ -129,7 +130,7 @@ ACE_ConsumerQOS_Factory::insert (RtecEventChannelAdmin::Dependency const &subscr
 void event_debug (char const* p,
                   RtecEventComm::Event const& event)
 {
-  size_t l = ACE_OS::strlen (p);
+  size_t l = std::strlen (p);
   ORBSVCS_DEBUG ((LM_DEBUG,
               "%*.*s - event.source: %d (0x%x)\n"
               "%*.*s   event.type: %d (0x%x)\n",

@@ -34,7 +34,9 @@
 #include "ace/Null_Condition.h"
 #include "ace/Null_Mutex.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 
 static int iterations = 10;
@@ -101,11 +103,11 @@ private:
 
 Message_Handler::Message_Handler (ACE_Reactor &reactor)
   // First time handle_input will be called
-  : notification_strategy_ (&reactor,
+  : notification_strategy_ (std::addressof (reactor),
                             this,
                             ACE_Event_Handler::READ_MASK)
 {
-  this->msg_queue ()->notification_strategy (&this->notification_strategy_);
+  this->msg_queue ()->notification_strategy (std::addressof (this->notification_strategy_));
   this->make_message ();
 }
 
@@ -186,7 +188,7 @@ Message_Handler::make_message ()
 }
 
 Watermark_Test::Watermark_Test ()
-  : len_ (ACE_OS::strlen (default_message) + 1),
+  : len_ (std::strlen (default_message) + 1),
     hwm_ (this->len_ * default_high_water_mark),
     lwm_ (this->len_ * default_low_water_mark),
     role_ (0)

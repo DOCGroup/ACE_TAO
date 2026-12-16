@@ -5,6 +5,7 @@
 #include "tao/debug.h"
 #include "ace/Get_Opt.h"
 #include "ace/INET_Addr.h"
+#include <memory>
 
 ACE_TCHAR const *ping_ior = ACE_TEXT ("file://ping.ior");
 ACE_TCHAR const *pong_ior = ACE_TEXT ("file://pong.ior");
@@ -103,7 +104,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                        "UNS:ping",
                                        "",
                                        ACE_TEXT_ALWAYS_CHAR (protocol),
-                                       &ping_addr);
+                                       std::addressof (ping_addr));
       flow_spec[0] = CORBA::string_dup (ping.entry_to_string ());
 
       ACE_INET_Addr pong_addr;
@@ -113,7 +114,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                        "UNS:pong",
                                        "",
                                        ACE_TEXT_ALWAYS_CHAR (protocol),
-                                       &pong_addr);
+                                       std::addressof (pong_addr));
       flow_spec[1] = CORBA::string_dup (pong.entry_to_string ());
 
       TAO_StreamCtrl stream_control_impl;

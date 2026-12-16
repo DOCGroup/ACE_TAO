@@ -24,6 +24,7 @@
 #include "ace/SOCK_Connector.h"
 #include "ace/Service_Config.h"
 #include "ace/Thread_Manager.h"
+#include <memory>
 
 #include "ace/OS_NS_unistd.h"
 
@@ -273,7 +274,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   // It will perform X Main Loop
   ACE_XtReactor reactor (app_context);
 
-  ACE_Reactor r (&reactor);
+  ACE_Reactor r (std::addressof (reactor));
 
   //Event Handler for ACE Timer.
   EV_handler evh;
@@ -281,13 +282,13 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_Acceptor <Connection_Handler, ACE_SOCK_ACCEPTOR> acceptor;
 
   if (acceptor.open (ACE_INET_Addr ((u_short) SERV_TCP_PORT),
-                     &r) == -1)
+                     std::addressof (r)) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "%p\n",
                        "open"),
                       -1);
 
-  if (reactor.schedule_timer (&evh,
+  if (reactor.schedule_timer (std::addressof (evh),
                               (const void *) lbl,
                               ACE_Time_Value (2),
                               ACE_Time_Value (2))==-1)

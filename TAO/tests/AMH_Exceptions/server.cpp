@@ -3,6 +3,7 @@
 #include "ace/Get_Opt.h"
 #include "TestS.h"
 #include "tao/ORB_Core.h"
+#include <memory>
 
 /*** Servant Declaration ***/
 
@@ -209,7 +210,7 @@ ST_AMH_Server::run_event_loop ()
       ACE_Time_Value period (0, 11000);
       while (!this->orb_->orb_core ()->has_shutdown ())
         {
-          this->orb_->perform_work (&period);
+          this->orb_->perform_work (std::addressof (period));
         }
     }
   catch (CORBA::Exception const &)

@@ -7,6 +7,7 @@
  *  @author  Irfan Pyarali
  */
 #include "testS.h"
+#include <memory>
 
 class test_i : public POA_test
 {
@@ -50,7 +51,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       test_i servant;
 
       PortableServer::ObjectId_var id =
-        root_poa->activate_object (&servant);
+        root_poa->activate_object (std::addressof (servant));
 
       CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
 

@@ -5,6 +5,7 @@
 #include "orbsvcs/FT_NamingManagerC.h"
 #include "orbsvcs/Naming/FaultTolerant/nsgroup_svc.h"
 #include "ace/Task.h"
+#include <memory>
 
 
 ACE_TCHAR const *group_names[] =
@@ -105,7 +106,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       TAO_Naming_Client name_svc;
       try {
         ACE_Time_Value timeout (10); // Wait up to 10 seconds for the naming service
-        if (name_svc.init (orb.in (), &timeout) != 0)
+        if (name_svc.init (orb.in (), std::addressof (timeout)) != 0)
           ACE_ERROR_RETURN ((LM_DEBUG,
                              ACE_TEXT ("client: Could not connect to ")
                              ACE_TEXT ("naming service.\n")),

@@ -13,6 +13,7 @@
 #include "MT_Reactor_Timer_Test.h"
 #include "ace/ACE.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 
 #if defined (ACE_HAS_THREADS)
@@ -285,7 +286,7 @@ run_main (int, ACE_TCHAR *[])
 
   for (int i = ACE_MAX_TIMERS; i > 0; i--)
     // Schedule a timeout to expire immediately.
-    if (r->schedule_timer (&callback,
+    if (r->schedule_timer (std::addressof (callback),
                            reinterpret_cast <void const *> (static_cast <size_t> (i)),
                            ACE_Time_Value (0)) == -1)
       ACE_ERROR_RETURN ((LM_ERROR,

@@ -1,3 +1,4 @@
+#include <memory>
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
@@ -11,7 +12,7 @@ ACE_INLINE
 CORBA::Any_ptr
 CORBA::NamedValue::value () const
 {
-  return const_cast<CORBA::Any_ptr> (&this->any_);
+  return const_cast<CORBA::Any_ptr> (std::addressof (this->any_));
 }
 
 ACE_INLINE
