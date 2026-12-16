@@ -9,6 +9,8 @@
 #include "orbsvcs/Log_Macros.h"
 
 #if defined (ACE_WIN32)
+#include "ImR_Registry_Options.h"
+
 static constexpr ACE_TCHAR max_env_vars_key[] = ACE_TEXT ("MaxEnvVars");
 static const HKEY SERVICE_REG_ROOT = HKEY_LOCAL_MACHINE;
 // This string must agree with the one used in Activator_NT_Service.h
@@ -255,20 +257,20 @@ Activator_Options::save_registry_options()
     {
       return -1;
     }
-  err = ACE_TEXT_RegSetValueEx (key, ACE_TEXT("ORBInitOptions"), 0, REG_SZ,
-    (LPBYTE) this->cmdline_.c_str (), (DWORD) this->cmdline_.length () + 1);
+  err = ImR_Registry_Options::set_string (key, ACE_TEXT ("ORBInitOptions"),
+                                          ACE_TEXT_CHAR_TO_TCHAR (this->cmdline_.c_str ()));
   ACE_ASSERT (err == ERROR_SUCCESS);
 
-  err = ACE_TEXT_RegSetValueEx (key, ACE_TEXT("IORFile"), 0, REG_SZ,
-    (LPBYTE) this->ior_output_file_.c_str (), (DWORD) this->ior_output_file_.length () + 1);
+  err = ImR_Registry_Options::set_string (key, ACE_TEXT ("IORFile"),
+                                          this->ior_output_file_.c_str ());
   ACE_ASSERT (err == ERROR_SUCCESS);
 
   err = ACE_TEXT_RegSetValueEx (key, ACE_TEXT("DebugLevel"), 0, REG_DWORD,
     (LPBYTE) &this->debug_ , sizeof (this->debug_));
   ACE_ASSERT (err == ERROR_SUCCESS);
 
-  err = ACE_TEXT_RegSetValueEx( key, ACE_TEXT("Name"), 0, REG_SZ,
-    (LPBYTE) this->name_.c_str (), (DWORD) this->name_.length () + 1);
+  err = ImR_Registry_Options::set_string (key, ACE_TEXT ("Name"),
+                                          ACE_TEXT_CHAR_TO_TCHAR (this->name_.c_str ()));
   ACE_ASSERT (err == ERROR_SUCCESS);
 
   DWORD tmpint = this->notify_imr_;
@@ -309,29 +311,19 @@ Activator_Options::load_registry_options ()
       // If there aren't any saved parameters, then that's ok.
       return 0;
     }
-  ACE_TCHAR tmpstr[4096];
-  DWORD sz = sizeof (tmpstr);
-  DWORD type = 0;
-  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT("ORBInitOptions"), 0, &type,
-    (LPBYTE) tmpstr, &sz);
-  if (err == ERROR_SUCCESS)
+  std::vector<ACE_TCHAR> buffer;
+  if (ImR_Registry_Options::get_string (key, ACE_TEXT ("ORBInitOptions"), buffer))
     {
-      ACE_ASSERT (type == REG_SZ);
-      tmpstr[sz - 1] = '\0';
-      this->cmdline_ = ACE_TEXT_ALWAYS_CHAR(tmpstr);
+      this->cmdline_ = ACE_TEXT_ALWAYS_CHAR (buffer.data ());
     }
 
-  sz = sizeof(tmpstr);
-  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT("IORFile"), 0, &type,
-    (LPBYTE) tmpstr, &sz);
-  if (err == ERROR_SUCCESS)
+  if (ImR_Registry_Options::get_string (key, ACE_TEXT ("IORFile"), buffer))
     {
-      ACE_ASSERT (type == REG_SZ);
-      tmpstr[sz - 1] = '\0';
-      this->ior_output_file_ = tmpstr;
+      this->ior_output_file_ = buffer.data ();
     }
 
-  sz = sizeof(debug_);
+  DWORD type {};
+  DWORD sz = sizeof (this->debug_);
   err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT("DebugLevel"), 0, &type,
     (LPBYTE) &this->debug_ , &sz);
   if (err == ERROR_SUCCESS)
@@ -339,14 +331,9 @@ Activator_Options::load_registry_options ()
       ACE_ASSERT (type == REG_DWORD);
     }
 
-  sz = sizeof(tmpstr);
-  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT("Name"), 0, &type,
-    (LPBYTE) tmpstr, &sz);
-  if (err == ERROR_SUCCESS)
+  if (ImR_Registry_Options::get_string (key, ACE_TEXT ("Name"), buffer))
     {
-      ACE_ASSERT (type == REG_SZ);
-      tmpstr[sz - 1] = '\0';
-      this->name_ = ACE_TEXT_ALWAYS_CHAR(tmpstr);
+      this->name_ = ACE_TEXT_ALWAYS_CHAR (buffer.data ());
     }
 
   DWORD tmpint {};
