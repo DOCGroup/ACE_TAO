@@ -131,8 +131,12 @@ private:
 
   int load_registry_options();
 
+  static constexpr int DEFAULT_PING_INTERVAL = 10; // seconds
+  static constexpr int DEFAULT_PING_TIMEOUT = 1; // seconds
+  static constexpr int DEFAULT_START_TIMEOUT = 60; // seconds
+
   /// xml, heap, or registry
-  RepoMode repo_mode_;
+  RepoMode repo_mode_ {REPO_NONE};
 
   /// Do we clear out the repository on load
   bool erase_repo_ {};
@@ -153,19 +157,19 @@ private:
   bool ping_external_ {};
 
   /// The amount of time between successive "are you started yet?" pings.
-  ACE_Time_Value ping_interval_;
+  ACE_Time_Value ping_interval_ {DEFAULT_PING_INTERVAL};
 
   /// The amount of time to wait for a "are you started yet?" ping reply.
-  ACE_Time_Value ping_timeout_;
+  ACE_Time_Value ping_timeout_ {DEFAULT_PING_TIMEOUT};
 
   /// The amount of time to wait for a server to response after starting it.
-  ACE_Time_Value startup_timeout_;
+  ACE_Time_Value startup_timeout_ {DEFAULT_START_TIMEOUT};
 
   /// Can the server_repository be modified?
   bool readonly_ {};
 
   /// SC_NONE, SC_INSTALL, SC_REMOVE, ...
-  SERVICE_COMMAND service_command_;
+  SERVICE_COMMAND service_command_ {SC_NONE};
 
   /// Our extra command line arguments
   ACE_CString cmdline_;
@@ -183,7 +187,7 @@ private:
   bool lockout_ {};
 
   /// The type of ImR Locator this is.
-  ImrType imr_type_;
+  ImrType imr_type_ {STANDALONE_IMR};
 
   /// Have the "shutdown_server" command forward any exceptions (such
   /// as transient) back to the caller. Default behavior is to not do
