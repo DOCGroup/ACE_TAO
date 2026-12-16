@@ -89,6 +89,12 @@ ORT_test_IORInterceptor::components_established (
   PortableInterceptor::ObjectReferenceFactory_var orf = tmp;
 
   info->current_factory (orf.in ());
+  CORBA::ULong const refs = orf->_refcount_value ();
+  info->current_factory (orf.in ());
+  ACE_TEST_ASSERT (orf->_refcount_value () == refs);
+
+  PortableInterceptor::ObjectReferenceFactory_var current = info->current_factory ();
+  ACE_TEST_ASSERT (current.in () == orf.in ());
 }
 
 void

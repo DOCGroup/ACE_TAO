@@ -56,9 +56,11 @@ int
 TAO::ORT_Adapter_Impl::set_obj_ref_factory (
   PortableInterceptor::ObjectReferenceFactory *cf)
 {
-  this->ort_factory_ = cf;
-
-  CORBA::add_ref (this->ort_factory_.in ());
+  if (this->ort_factory_.in () != cf)
+    {
+      CORBA::add_ref (cf);
+      this->ort_factory_ = cf;
+    }
 
   return 0;
 }
