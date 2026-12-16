@@ -63,7 +63,8 @@ TAO_Policy_Set::TAO_Policy_Set (TAO_Policy_Set const &rhs)
         ex._tao_print_exception ("TAO_Policy_Set::TAO_Policy_Set");
       }
 
-      // "Try" to make this recoverable as we must have run out of memory.
+      // Recover with an empty set, including the borrowed references in the cache.
+      this->cached_policies_.fill (nullptr);
       this->policy_list_.length (0);
     }
 }
@@ -125,10 +126,7 @@ TAO_Policy_Set::cleanup_i ()
   this->policy_list_.length (0);
 
   // Cleanup the cache.
-  for (CORBA::ULong j {}; j < TAO_CACHED_POLICY_MAX_CACHED; ++j)
-    {
-      this->cached_policies_[j] = nullptr;
-    }
+  this->cached_policies_.fill (nullptr);
 }
 
   // @@ !!! Add comments regarding Policy lifetimes, etc.

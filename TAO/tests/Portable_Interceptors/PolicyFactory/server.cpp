@@ -1,8 +1,45 @@
 #include "Server_ORBInitializer.h"
+#include "Policy.h"
+#include "tao/Policy_Set.h"
 #include "tao/ORBInitializer_Registry.h"
 #include "testC.h"
 #include "tao/PortableServer/PortableServer.h"
 #include "ace/Log_Msg.h"
+
+namespace
+{
+  class Copy_Once_Policy : public Policy
+  {
+  public:
+    explicit Copy_Once_Policy (bool can_copy) : Policy (0), can_copy_ (can_copy) {}
+
+    CORBA::Policy_ptr copy () override
+    {
+      if (!this->can_copy_)
+        {
+          throw CORBA::NO_MEMORY ();
+        }
+      return new Copy_Once_Policy (false);
+    }
+
+  private:
+    bool const can_copy_;
+  };
+
+  void check_failed_policy_set_copy (PortableServer::POA_ptr poa)
+  {
+    TAO_Policy_Set source (TAO_POLICY_POA_SCOPE);
+    CORBA::Policy_var first = poa->create_id_assignment_policy (PortableServer::SYSTEM_ID);
+    CORBA::Policy_var second = new Copy_Once_Policy (true);
+    source.set_policy (first.in ());
+    source.set_policy (second.in ());
+
+    TAO_Policy_Set copy (source);
+    ACE_TEST_ASSERT (source.num_policies () == 2);
+    ACE_TEST_ASSERT (copy.num_policies () == 0);
+    ACE_TEST_ASSERT (copy.get_cached_const_policy (TAO_CACHED_POLICY_ID_ASSIGNMENT) == nullptr);
+  }
+}
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -62,6 +99,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              "Unable to obtain RootPOA reference.\n"),
                             -1);
         }
+
+      check_failed_policy_set_copy (root_poa.in ());
 
       PortableServer::POAManager_var const poa_manager =
         root_poa->the_POAManager ();
