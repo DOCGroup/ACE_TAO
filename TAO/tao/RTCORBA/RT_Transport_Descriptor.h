@@ -34,7 +34,6 @@ class TAO_RTCORBA_Export TAO_RT_Transport_Descriptor
 {
 public:
   TAO_RT_Transport_Descriptor () = delete;
-  /// Constructor
   TAO_RT_Transport_Descriptor (TAO_Endpoint *endpoint,
                                CORBA::Boolean flag = false);
 

@@ -137,7 +137,6 @@ class  StockQuoter_i
   : public virtual POA_Stock::StockQuoter
 {
 public:
-  /// Constructor.
   StockQuoter_i ();
 
   ~StockQuoter_i () override;

@@ -20,7 +20,6 @@
 class Consumer : public EC_Counting_Consumer
 {
 public:
-  /// Constructor
   Consumer (char const* name,
             int event_count);
   Consumer (Consumer const &) = delete;

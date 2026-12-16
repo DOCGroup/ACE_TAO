@@ -21,7 +21,6 @@
 class Time_Client_i
 {
 public:
-  /// Constructor
   Time_Client_i ();
 
   ~Time_Client_i ();

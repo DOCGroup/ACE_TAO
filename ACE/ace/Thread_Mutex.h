@@ -43,7 +43,6 @@ class ACE_Export ACE_Thread_Mutex
 public:
   void operator= (const ACE_Thread_Mutex &) = delete;
   ACE_Thread_Mutex (const ACE_Thread_Mutex &) = delete;
-  /// Constructor.
   ACE_Thread_Mutex (ACE_TCHAR const *name = nullptr,
                     ACE_mutexattr_t *attributes = nullptr);
 

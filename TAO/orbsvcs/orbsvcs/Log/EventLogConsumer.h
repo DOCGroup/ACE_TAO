@@ -52,7 +52,6 @@ public:
   TAO_Event_LogConsumer (TAO_Event_LogConsumer &&) = delete;
   TAO_Event_LogConsumer & operator= (TAO_Event_LogConsumer const &) = delete;
   TAO_Event_LogConsumer & operator= (TAO_Event_LogConsumer &&) = delete;
-  /// Constructor.
   TAO_Event_LogConsumer (TAO_EventLog_i * log);
 
   ~TAO_Event_LogConsumer () override;

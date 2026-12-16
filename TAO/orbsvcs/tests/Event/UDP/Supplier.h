@@ -26,7 +26,6 @@
 class Supplier : public POA_RtecEventComm::PushSupplier
 {
 public:
-  /// Constructor
   Supplier (bool valuetype);
   Supplier (Supplier const &) = delete;
   Supplier (Supplier&&) = delete;

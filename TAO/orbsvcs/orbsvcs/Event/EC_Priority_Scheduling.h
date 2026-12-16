@@ -38,7 +38,6 @@ public:
   TAO_EC_Priority_Scheduling (TAO_EC_Priority_Scheduling &&) = delete;
   TAO_EC_Priority_Scheduling& operator= (TAO_EC_Priority_Scheduling const &) = delete;
   TAO_EC_Priority_Scheduling& operator= (TAO_EC_Priority_Scheduling &&) = delete;
-  /// Constructor.
   TAO_EC_Priority_Scheduling (RtecScheduler::Scheduler_ptr scheduler);
 
   virtual ~TAO_EC_Priority_Scheduling () override;

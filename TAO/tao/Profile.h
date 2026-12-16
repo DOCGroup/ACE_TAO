@@ -52,7 +52,6 @@ public:
   TAO_Profile &operator= (TAO_Profile const &) = delete;
   TAO_Profile (TAO_Profile &&) = delete;
   TAO_Profile &operator= (TAO_Profile &&) = delete;
-  /// Constructor
   TAO_Profile (CORBA::ULong tag,
                TAO_ORB_Core *orb_core,
                TAO_GIOP_Message_Version const &version);

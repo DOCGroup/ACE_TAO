@@ -448,7 +448,6 @@ public:
    /// set name and service type
    NetbiosAddress( char const *inaddr, nb_service svc);
 
-   /// copy constructor
    NetbiosAddress( NetbiosAddress const& nbaddr);
 
    /// construct with a GenAddress
@@ -502,7 +501,6 @@ public:
   /// default constructor with string arg
   DecNetAddress( char const *inaddr = "");
 
-  /// copy constructor
   DecNetAddress( DecNetAddress const& decaddr);
 
   /// construct with a GenAddress
@@ -547,7 +545,6 @@ public:
   /// default constructor with string arg
   AppleTalkAddress( char const *inaddr = "");
 
-  /// copy constructor
   AppleTalkAddress( AppleTalkAddress const& atkaddr);
 
   /// construct with a GenAddress

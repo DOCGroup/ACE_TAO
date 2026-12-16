@@ -115,7 +115,6 @@ public:
                       LOG_MSGS_RCVD = 2,
                       PRINT_MSGS_RCVD = 4};
 
-  /// Default constructor.
   Text_Output_Device_Wrapper (int logging = 0);
   Text_Output_Device_Wrapper (Text_Output_Device_Wrapper const &) = delete;
   Text_Output_Device_Wrapper (Text_Output_Device_Wrapper &&) = delete;
@@ -368,7 +367,6 @@ public:
   // = Trait for commands issued from this driver
   using MYCOMMAND = ACE_Command_Callback<User_Input_Task, User_Input_Task::ACTION>;
 
-  /// Constructor.
   Thread_Bounded_Packet_Relay_Driver (Bounded_Packet_Relay *relay);
 
   ~Thread_Bounded_Packet_Relay_Driver () override;

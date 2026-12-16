@@ -42,7 +42,6 @@ public:
   TAO_NotifyLogNotification (TAO_NotifyLogNotification &&) = delete;
   TAO_NotifyLogNotification & operator= (TAO_NotifyLogNotification const &) = delete;
   TAO_NotifyLogNotification & operator= (TAO_NotifyLogNotification &&) = delete;
-  /// Constructor.
   TAO_NotifyLogNotification (CosNotifyChannelAdmin::EventChannel_ptr event_channel);
 
   ~TAO_NotifyLogNotification () override;

@@ -48,7 +48,6 @@ namespace TAO
       void operator= (IIOP_Current_Impl const &) = delete;
       IIOP_Current_Impl (IIOP_Current_Impl &&) = delete;
       void operator= (IIOP_Current_Impl &&) = delete;
-      /// Constructor.
       IIOP_Current_Impl (TAO_ORB_Core* core, size_t tss_slot_id);
 
       //@{

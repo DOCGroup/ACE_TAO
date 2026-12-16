@@ -23,7 +23,6 @@ class Policy
     public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
   Policy (CORBA::ULong val);
   Policy (Policy const &) = delete;
   Policy (Policy &&) = delete;

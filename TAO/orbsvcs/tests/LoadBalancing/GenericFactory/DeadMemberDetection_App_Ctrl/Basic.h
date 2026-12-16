@@ -18,7 +18,6 @@ class Basic
 {
 public:
   Basic (int server_id);
-  /// Constructor
   Basic (CORBA::Object_ptr object_group,
          CosLoadBalancing::LoadManager_ptr lm,
          CORBA::ORB_ptr orb,

@@ -326,7 +326,6 @@ public:
     /// Dump the state of the object.
     void dump () const;
   private:
-    /// Copy constructor.
     ACE_Name_Node (const ACE_Name_Node &);
   };
 

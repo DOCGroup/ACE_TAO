@@ -25,7 +25,6 @@ class Multiple
   //   Base class for suppliers and consumers to send/receive events
   //   via the Cos Event Service.
  public:
-  /// Constructor.
   Multiple ();
 
   virtual ~Multiple ();

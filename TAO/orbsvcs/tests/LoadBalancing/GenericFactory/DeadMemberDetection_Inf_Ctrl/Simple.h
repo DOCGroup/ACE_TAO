@@ -18,7 +18,6 @@ public:
   Simple &operator= (Simple const &) = delete;
   Simple (Simple &&) = delete;
   Simple &operator= (Simple &&) = delete;
-  /// Constructor
 
   /// Default _non_existent: always returns false.
   CORBA::Boolean _non_existent () override;

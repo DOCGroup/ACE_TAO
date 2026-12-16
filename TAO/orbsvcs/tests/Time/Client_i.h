@@ -22,7 +22,6 @@
 class Client_i
 {
 public:
-  /// Constructor.
   Client_i ();
 
   ~Client_i ();

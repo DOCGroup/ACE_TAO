@@ -25,7 +25,6 @@
 class RtEC_Based_CosEC : public CosEC_ServantBase
 {
  public:
-  /// Constructor.
   RtEC_Based_CosEC ();
 
   ~RtEC_Based_CosEC () override;

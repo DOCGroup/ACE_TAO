@@ -154,7 +154,6 @@ protected:
 class URL_Download_Visitation_Strategy_Factory : public URL_Visitation_Strategy_Factory
 {
 public:
-  /// Constructor.
   URL_Download_Visitation_Strategy_Factory (URL *);
 
   // = Factory Methods.

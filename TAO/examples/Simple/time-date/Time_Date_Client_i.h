@@ -21,7 +21,6 @@
 class Time_Date_Client_i
 {
 public:
-  /// Constructor
   Time_Date_Client_i ();
 
   virtual ~Time_Date_Client_i ();

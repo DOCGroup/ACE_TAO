@@ -58,7 +58,6 @@ public:
   Worker (Worker &&) = delete;
   Worker &operator= (Worker const &) = delete;
   Worker &operator= (Worker &&) = delete;
-  /// Constructor
   Worker (CORBA::ORB_ptr orb);
 
   /// The actual implementation of the test

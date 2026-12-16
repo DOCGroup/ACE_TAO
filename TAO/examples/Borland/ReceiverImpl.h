@@ -4,7 +4,6 @@
 class TReceiverImplementation : public POA_Receiver
 {
 public:
-  /// Constructor.
   TReceiverImplementation (;
 
   ~TReceiverImplementation () override;

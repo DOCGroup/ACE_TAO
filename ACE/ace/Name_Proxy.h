@@ -42,7 +42,6 @@ class ACE_Export ACE_Name_Proxy : public ACE_Event_Handler
 public:
   ACE_Name_Proxy (const ACE_Name_Proxy &) = delete;
   ACE_Name_Proxy &operator= (const ACE_Name_Proxy &) = delete;
-  /// Default constructor.
   ACE_Name_Proxy ();
 
   /// @name Establishing a binding with the ACE_Name Server

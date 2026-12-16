@@ -24,7 +24,6 @@
 class Consumer : public POA_RtecEventComm::PushConsumer
 {
 public:
-  /// Constructor
   Consumer (bool valuetype);
   Consumer (Consumer const &) = delete;
   Consumer (Consumer&&) = delete;

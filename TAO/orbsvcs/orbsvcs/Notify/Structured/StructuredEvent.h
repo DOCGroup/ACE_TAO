@@ -29,7 +29,6 @@ class TAO_Notify_StructuredEvent;
 class TAO_Notify_Serv_Export TAO_Notify_StructuredEvent_No_Copy : public TAO_Notify_Event
 {
 public:
-  /// Constructor
   TAO_Notify_StructuredEvent_No_Copy (CosNotification::StructuredEvent const& notification);
 
   ~TAO_Notify_StructuredEvent_No_Copy () override;
@@ -87,7 +86,6 @@ protected:
 class TAO_Notify_Serv_Export TAO_Notify_StructuredEvent : public TAO_Notify_StructuredEvent_No_Copy
 {
 public:
-  /// Constructor
   TAO_Notify_StructuredEvent (CosNotification::StructuredEvent const& notification);
 
   ~TAO_Notify_StructuredEvent () override;

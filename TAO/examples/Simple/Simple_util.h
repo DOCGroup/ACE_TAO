@@ -97,7 +97,6 @@ template <class ServerInterface>
 class Client
 {
 public:
-  /// Constructor.
   Client ();
 
   ~Client ();

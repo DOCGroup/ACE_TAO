@@ -9,7 +9,6 @@ class Service
   : public virtual POA_Test::Service
 {
 public:
-  /// Constructor
   Service (CORBA::ORB_ptr orb);
   Service (Service const &) = delete;
   Service (Service &&) = delete;

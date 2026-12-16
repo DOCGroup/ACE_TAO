@@ -19,7 +19,6 @@ enum ClientSyncModeEnum {
    MODE_TARGET
 };
 
-  /// Constructor
   Client_Task (ACE_TCHAR const *input,
                CORBA::ORB_ptr corb,
                ClientSyncModeEnum syncMode,

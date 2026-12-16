@@ -30,7 +30,6 @@ public:
   TAO_Trading_Loader& operator= (TAO_Trading_Loader const&) = delete;
   TAO_Trading_Loader (TAO_Trading_Loader&&) = delete;
   TAO_Trading_Loader& operator= (TAO_Trading_Loader&&) = delete;
-  /// Constructor
   TAO_Trading_Loader ();
 
   ~TAO_Trading_Loader () = default;

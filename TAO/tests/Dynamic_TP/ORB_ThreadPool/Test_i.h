@@ -10,7 +10,6 @@
 class Sleeper_i : public virtual POA_Test::Sleeper
 {
 public:
-  /// Constructor
   Sleeper_i (CORBA::ORB_ptr orb);
   Sleeper_i (Sleeper_i const &) = delete;
   Sleeper_i (Sleeper_i &&) = delete;

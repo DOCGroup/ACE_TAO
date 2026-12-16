@@ -30,7 +30,6 @@
 class Client
 {
 public:
-  /// Constructor.
   Client ();
   Client (Client const&) = delete;
   Client& operator= (Client const&) = delete;

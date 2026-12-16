@@ -393,7 +393,6 @@ public:
     ACE_Asynch_Read_Stream_Result_Impl *implementation () const;
 
   protected:
-    /// Constructor.
     Result (ACE_Asynch_Read_Stream_Result_Impl *implementation);
 
     ~Result () override;
@@ -546,7 +545,6 @@ public:
     ACE_Asynch_Write_Stream_Result_Impl *implementation () const;
 
   protected:
-    /// Constructor.
     Result (ACE_Asynch_Write_Stream_Result_Impl *implementation);
 
     ~Result () override;
@@ -1195,7 +1193,6 @@ public:
     ACE_Asynch_Transmit_File_Result_Impl *implementation () const;
 
   protected:
-    /// Constructor.
     Result (ACE_Asynch_Transmit_File_Result_Impl *implementation);
 
     ~Result () override;
@@ -1397,7 +1394,6 @@ public:
     ACE_Asynch_Read_Dgram_Result_Impl *implementation () const;
 
   protected:
-    /// Constructor.
     Result (ACE_Asynch_Read_Dgram_Result_Impl *implementation);
 
     ~Result () override;
@@ -1526,7 +1522,6 @@ public:
     ACE_Asynch_Write_Dgram_Result_Impl *implementation () const;
 
   protected:
-    /// Constructor.
     Result (ACE_Asynch_Write_Dgram_Result_Impl *implementation);
 
     ~Result () override;

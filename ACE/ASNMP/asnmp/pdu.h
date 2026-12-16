@@ -188,7 +188,6 @@ private:
 class ASNMP_Export VbIter
 {
 public:
-  /// default constructor
   VbIter(Pdu& pdu);
   VbIter &operator= (VbIter const &) = delete;
   VbIter (VbIter &&) = delete;

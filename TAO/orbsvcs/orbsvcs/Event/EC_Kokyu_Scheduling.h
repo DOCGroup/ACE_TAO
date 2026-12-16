@@ -39,7 +39,6 @@ public:
   TAO_EC_Kokyu_Scheduling (TAO_EC_Kokyu_Scheduling &&) = delete;
   TAO_EC_Kokyu_Scheduling& operator= (TAO_EC_Kokyu_Scheduling const &) = delete;
   TAO_EC_Kokyu_Scheduling& operator= (TAO_EC_Kokyu_Scheduling &&) = delete;
-  /// Constructor.
   TAO_EC_Kokyu_Scheduling (RtecScheduler::Scheduler_ptr scheduler);
 
   virtual ~TAO_EC_Kokyu_Scheduling () override;

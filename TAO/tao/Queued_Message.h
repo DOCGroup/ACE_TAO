@@ -72,7 +72,6 @@ public:
   TAO_Queued_Message &operator= (TAO_Queued_Message const &) = delete;
   TAO_Queued_Message (TAO_Queued_Message &&) = delete;
   TAO_Queued_Message &operator= (TAO_Queued_Message &&) = delete;
-  /// Constructor
   TAO_Queued_Message (TAO_ORB_Core *oc,
                       ACE_Allocator *alloc = nullptr,
                       bool is_heap_allocated = false);

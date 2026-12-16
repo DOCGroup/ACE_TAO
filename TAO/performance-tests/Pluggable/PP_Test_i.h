@@ -20,7 +20,6 @@
 class PP_Test_i : public POA_Pluggable_Test
 {
 public:
-  /// Constructor
   PP_Test_i (CORBA::ORB_ptr orb);
 
   ~PP_Test_i ();
@@ -53,7 +52,6 @@ protected:
 class Pluggable_Test_Factory_i: public POA_Pluggable_Test_Factory
 {
 public:
-  /// Constructor.
   Pluggable_Test_Factory_i (CORBA::ORB_ptr orb);
 
   ~Pluggable_Test_Factory_i ();

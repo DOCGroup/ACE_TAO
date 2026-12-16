@@ -46,7 +46,6 @@ private:
 class EC_Latency_Supplier : public POA_RtecEventComm::PushSupplier
 {
 public:
-  /// Constructor
   EC_Latency_Supplier ();
   EC_Latency_Supplier (EC_Latency_Supplier const &) = delete;
   EC_Latency_Supplier (EC_Latency_Supplier&&) = delete;

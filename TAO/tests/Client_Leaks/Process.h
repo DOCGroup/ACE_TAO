@@ -9,7 +9,6 @@ class Process
   : public virtual POA_Test::Process
 {
 public:
-  /// Constructor
   Process (CORBA::ORB_ptr orb);
   Process (Process const &) = delete;
   Process (Process &&) = delete;

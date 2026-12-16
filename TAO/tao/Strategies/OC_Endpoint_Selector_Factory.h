@@ -50,7 +50,6 @@ public:
   TAO_OC_Endpoint_Selector_Factory (TAO_OC_Endpoint_Selector_Factory &&) = delete;
   TAO_OC_Endpoint_Selector_Factory &operator= (
     TAO_OC_Endpoint_Selector_Factory &&) = delete;
-  /// Constructor.
   TAO_OC_Endpoint_Selector_Factory () = default;
 
   ~TAO_OC_Endpoint_Selector_Factory () override;

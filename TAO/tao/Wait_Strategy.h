@@ -37,7 +37,6 @@ class TAO_Export TAO_Wait_Strategy
 {
 public:
   TAO_Wait_Strategy () = delete;
-  /// Constructor.
   explicit TAO_Wait_Strategy (TAO_Transport *transport);
 
   virtual ~TAO_Wait_Strategy () = default;

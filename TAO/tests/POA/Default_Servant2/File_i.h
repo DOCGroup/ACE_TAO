@@ -27,7 +27,6 @@ public:
   class Descriptor : public POA_File::Descriptor
   {
   public:
-    /// Constructor
     Descriptor (PortableServer::POA_ptr poa);
 
     ~Descriptor ();

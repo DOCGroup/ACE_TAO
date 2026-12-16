@@ -17,7 +17,6 @@ public:
   Simple &operator= (Simple const &) = delete;
   Simple (Simple &&) = delete;
   Simple &operator= (Simple &&) = delete;
-  /// Constructor
 
   char* get_string () override;
 };

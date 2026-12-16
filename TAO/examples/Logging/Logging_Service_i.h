@@ -37,7 +37,6 @@
 class Logger_Server
 {
 public:
-  /// Constructor.
   Logger_Server ();
 
   ~Logger_Server ();

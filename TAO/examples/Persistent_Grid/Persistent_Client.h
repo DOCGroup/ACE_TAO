@@ -21,7 +21,6 @@
 class Persistent_Client_i
 {
 public:
-  /// Constructor
   Persistent_Client_i ();
 
   virtual ~Persistent_Client_i ();

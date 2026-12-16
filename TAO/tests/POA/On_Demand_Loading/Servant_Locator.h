@@ -28,7 +28,6 @@ class ServantLocator_i :
 
 {
 public:
-  /// Constructor.
   ServantLocator_i (CORBA::ORB_ptr orb);
   ServantLocator_i (ServantLocator_i const &) = delete;
   ServantLocator_i &operator= (ServantLocator_i const &) = delete;

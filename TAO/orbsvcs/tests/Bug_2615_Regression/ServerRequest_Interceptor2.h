@@ -17,7 +17,6 @@ class ServerRequest_Interceptor2
   public virtual ::CORBA::LocalObject
 {
 public:
-/// Constructor.
 ServerRequest_Interceptor2 ();
 
 ~ServerRequest_Interceptor2 () override;

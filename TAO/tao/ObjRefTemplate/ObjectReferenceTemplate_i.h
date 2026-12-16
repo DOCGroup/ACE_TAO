@@ -54,7 +54,6 @@ namespace TAO
     ObjectReferenceTemplate &operator= (ObjectReferenceTemplate const &) = delete;
     ObjectReferenceTemplate (ObjectReferenceTemplate &&) = delete;
     ObjectReferenceTemplate &operator= (ObjectReferenceTemplate &&) = delete;
-    /// Constructor
     ObjectReferenceTemplate (const char *server_id,
                              const char *orb_id,
                              PortableInterceptor::AdapterName *adapter_name,

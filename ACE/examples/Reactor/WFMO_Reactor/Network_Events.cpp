@@ -30,7 +30,6 @@
 class Network_Handler : public ACE_Event_Handler
 {
 public:
-  /// Default constructor
   Network_Handler (ACE_SOCK_Stream &s);
   Network_Handler (Network_Handler const &) = delete;
   Network_Handler (Network_Handler &&) = delete;

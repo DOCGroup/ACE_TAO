@@ -74,7 +74,6 @@ namespace ACE
     public:
       friend class Notifier;
       // Initialization and termination methods.
-      /// Constructor.
       Channel (Session *s = nullptr);
 
       Channel (ACE_SOCK_Stream &s);

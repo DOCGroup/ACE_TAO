@@ -31,7 +31,6 @@ class ACE_Timer_List_Iterator_T
 {
 public:
   using List = ACE_Timer_List_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>;
-  /// Constructor.
   ACE_Timer_List_Iterator_T (List& lst);
 
   ~ACE_Timer_List_Iterator_T () override;

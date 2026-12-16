@@ -23,7 +23,6 @@
 class Nestea_Server_i
 {
 public:
-  /// Default constructor
   Nestea_Server_i (const char *filename = "nestea.dat");
 
   ~Nestea_Server_i ();

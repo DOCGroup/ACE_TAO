@@ -19,7 +19,6 @@
 class Receiver_i : public POA_Receiver
 {
 public:
-  /// Constructor.
   Receiver_i ();
 
   ~Receiver_i () override;

@@ -143,10 +143,8 @@ namespace TAO
   class ORB_Core_Ref_Counter
   {
   public:
-    /// Constructor.
     ORB_Core_Ref_Counter ();
 
-    /// Constructor.
     ORB_Core_Ref_Counter (::TAO_ORB_Core * core);
 
     ~ORB_Core_Ref_Counter ();

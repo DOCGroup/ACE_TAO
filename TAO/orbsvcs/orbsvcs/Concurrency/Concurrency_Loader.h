@@ -28,7 +28,6 @@ public:
   TAO_Concurrency_Loader &operator = (const TAO_Concurrency_Loader &) = delete;
   TAO_Concurrency_Loader (TAO_Concurrency_Loader &&) = delete;
   TAO_Concurrency_Loader &operator = (TAO_Concurrency_Loader &&) = delete;
-  /// Constructor
   TAO_Concurrency_Loader ();
 
   ~TAO_Concurrency_Loader () override;

@@ -9,7 +9,6 @@ class Service
   : public virtual POA_Test::Service
 {
 public:
-  /// Constructor
   Service ();
   Service (Service const&) = delete;
   Service (Service&&) = delete;

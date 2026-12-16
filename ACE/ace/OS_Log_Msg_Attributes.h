@@ -38,7 +38,6 @@ class ACE_Export ACE_OS_Log_Msg_Attributes
 public:
   void operator= (const ACE_OS_Log_Msg_Attributes &) = delete;
   ACE_OS_Log_Msg_Attributes (const ACE_OS_Log_Msg_Attributes &) = delete;
-  /// Constructor
   ACE_OS_Log_Msg_Attributes ();
 
 protected:

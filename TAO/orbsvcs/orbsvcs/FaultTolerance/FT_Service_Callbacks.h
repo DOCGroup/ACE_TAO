@@ -35,7 +35,6 @@ class TAO_ORB_Core;
 class TAO_FT_ClientORB_Export TAO_FT_Service_Callbacks : public TAO_Service_Callbacks
 {
 public:
-  /// Constructor
   TAO_FT_Service_Callbacks (TAO_ORB_Core *);
 
   ~TAO_FT_Service_Callbacks () override;

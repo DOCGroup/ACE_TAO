@@ -34,7 +34,6 @@ typedef ACE_Singleton<Base_Time, TAO_SYNCH_MUTEX> BASE_TIME;
 class Kokyu_DSRT_Schedulers_Export Task_Stats
 {
  public:
-  /// Constructor
   Task_Stats ();
 
   ~Task_Stats ();

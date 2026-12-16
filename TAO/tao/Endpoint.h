@@ -44,7 +44,6 @@ public:
   TAO_Endpoint &operator= (TAO_Endpoint const &) = delete;
   TAO_Endpoint (TAO_Endpoint &&) = delete;
   TAO_Endpoint &operator= (TAO_Endpoint &&) = delete;
-  /// Constructor.
   TAO_Endpoint (CORBA::ULong tag,
                 CORBA::Short priority = TAO_INVALID_PRIORITY);
 

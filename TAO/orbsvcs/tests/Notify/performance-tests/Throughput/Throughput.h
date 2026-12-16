@@ -55,7 +55,6 @@ class Throughput_StructuredPushConsumer
   : public TAO_Notify_Tests_StructuredPushConsumer
 {
 public:
-  /// Constructor.
   Throughput_StructuredPushConsumer (Notify_Throughput *test_client);
   Throughput_StructuredPushConsumer (Throughput_StructuredPushConsumer const&) = delete;
   Throughput_StructuredPushConsumer (Throughput_StructuredPushConsumer&&) = delete;
@@ -94,7 +93,6 @@ class Throughput_StructuredPushSupplier
     public ACE_Task_Base
 {
 public:
-  /// Constructor.
   Throughput_StructuredPushSupplier (Notify_Throughput * test_client);
 
   ~Throughput_StructuredPushSupplier () override;

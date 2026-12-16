@@ -27,7 +27,6 @@ class Notifier_Handler;
 class Supplier_Input_Handler : public ACE_Event_Handler
 {
 public:
-  /// Constructor.
   Supplier_Input_Handler ();
 
   ~Supplier_Input_Handler () override;

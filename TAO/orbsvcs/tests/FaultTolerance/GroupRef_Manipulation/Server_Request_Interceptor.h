@@ -34,7 +34,6 @@ class Server_Request_Interceptor
     public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
   Server_Request_Interceptor ();
 
   ~Server_Request_Interceptor ();

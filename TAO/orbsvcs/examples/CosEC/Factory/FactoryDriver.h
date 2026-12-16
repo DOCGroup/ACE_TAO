@@ -26,7 +26,6 @@
 class FactoryDriver
 {
  public:
-  /// Constructor.
   FactoryDriver (ACE_TCHAR const* factory = ACE_TEXT("CosEC_Factory"));
 
   ~FactoryDriver () = default;

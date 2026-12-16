@@ -9,7 +9,6 @@ class Foo_Bar
   : public virtual POA_Test::Foo
 {
 public:
-  /// Constructor
   Foo_Bar (CORBA::ORB_ptr orb);
 
   /// Dtor

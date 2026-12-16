@@ -58,7 +58,6 @@ namespace TAO
       DetailsType              details_;
     };
 
-    /// Constructor.
     Interceptor_List ();
 
     void add_interceptor (InterceptorType_ptr_type i);

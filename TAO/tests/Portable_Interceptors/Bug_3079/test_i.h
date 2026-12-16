@@ -13,7 +13,6 @@
 class test_i : public virtual POA_RedirectionTest::test
 {
 public:
-  /// Constructor.
   test_i (CORBA::Short num,
           CORBA::ORB_ptr orb);
 

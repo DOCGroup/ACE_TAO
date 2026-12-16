@@ -35,7 +35,6 @@
 class Identity_Client
 {
 public:
-  /// Default constructor.
   Identity_Client ();
 
   ~Identity_Client ();

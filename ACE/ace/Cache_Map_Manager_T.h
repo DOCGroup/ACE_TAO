@@ -253,7 +253,6 @@ public:
   /// @{
   ACE_Cache_Map_Iterator (IMPLEMENTATION const &iterator_impl);
 
-  /// Copy constructor.
   ACE_Cache_Map_Iterator (ACE_Cache_Map_Iterator<KEY, VALUE, IMPLEMENTATION, CACHING_STRATEGY, ATTRIBUTES> const &rhs);
 
   virtual ~ACE_Cache_Map_Iterator () = default;
@@ -333,7 +332,6 @@ public:
   /// @{
   ACE_Cache_Map_Reverse_Iterator (REVERSE_IMPLEMENTATION const &iterator_impl);
 
-  /// Copy constructor.
   ACE_Cache_Map_Reverse_Iterator (ACE_Cache_Map_Reverse_Iterator<KEY, VALUE, REVERSE_IMPLEMENTATION, CACHING_STRATEGY, ATTRIBUTES> const &rhs);
 
   ~ACE_Cache_Map_Reverse_Iterator () = default;

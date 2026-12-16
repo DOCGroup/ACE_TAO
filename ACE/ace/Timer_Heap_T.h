@@ -36,7 +36,6 @@ class ACE_Timer_Heap_Iterator_T : public ACE_Timer_Queue_Iterator_T<TYPE>
 {
 public:
   using Heap = ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>;
-  /// Constructor.
   ACE_Timer_Heap_Iterator_T (Heap &);
 
   ~ACE_Timer_Heap_Iterator_T () override = default;

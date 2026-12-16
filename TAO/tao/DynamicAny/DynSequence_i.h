@@ -39,7 +39,6 @@ public:
   TAO_DynSequence_i &operator= (TAO_DynSequence_i const &src) = delete;
   TAO_DynSequence_i (TAO_DynSequence_i &&) = delete;
   TAO_DynSequence_i &operator= (TAO_DynSequence_i &&) = delete;
-  /// Constructor.
   explicit TAO_DynSequence_i (CORBA::Boolean allow_truncation=true);
 
   ~TAO_DynSequence_i () override = default;

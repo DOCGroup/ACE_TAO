@@ -51,7 +51,6 @@ public:
   TAO_Notify_LogConsumer (TAO_Notify_LogConsumer &&) = delete;
   TAO_Notify_LogConsumer & operator= (TAO_Notify_LogConsumer const &) = delete;
   TAO_Notify_LogConsumer & operator= (TAO_Notify_LogConsumer &&) = delete;
-  /// Constructor.
   TAO_Notify_LogConsumer (TAO_NotifyLog_i * log);
 
   /// Connect to NotifyLog.

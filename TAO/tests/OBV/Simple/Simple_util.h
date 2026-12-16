@@ -27,7 +27,6 @@ template <class Servant>
 class Server
 {
 public:
-  /// Constructor.
   Server ();
 
   ~Server ();
@@ -89,7 +88,6 @@ template <class InterfaceObj, class Var>
 class Client
 {
 public:
-  /// Constructor.
   Client ();
 
   ~Client ();

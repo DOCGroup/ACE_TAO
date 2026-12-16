@@ -45,7 +45,6 @@ class DII_Cubit_Client
 {
 public:
   // = Constructor and destructor.
-  /// Constructor.
   DII_Cubit_Client ();
 
   ~DII_Cubit_Client ();

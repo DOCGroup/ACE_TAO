@@ -36,7 +36,6 @@ class RedGreen_Test_StructuredPushSupplier;
 class Worker : public ACE_Task_Base
 {
 public:
-  /// Constructor.
   Worker ();
   Worker (Worker const&) = delete;
   Worker (Worker&&) = delete;
@@ -166,7 +165,6 @@ class RedGreen_Test_StructuredPushConsumer
   : public POA_CosNotifyComm::StructuredPushConsumer
 {
 public:
-  /// Constructor.
   RedGreen_Test_StructuredPushConsumer (RedGreen_Test* RedGreen_Test);
   RedGreen_Test_StructuredPushConsumer (RedGreen_Test_StructuredPushConsumer const&) = delete;
   RedGreen_Test_StructuredPushConsumer (RedGreen_Test_StructuredPushConsumer&&) = delete;
@@ -242,7 +240,6 @@ class RedGreen_Test_StructuredPushSupplier
   : public POA_CosNotifyComm::StructuredPushSupplier
 {
 public:
-  /// Constructor.
   RedGreen_Test_StructuredPushSupplier ();
   RedGreen_Test_StructuredPushSupplier (RedGreen_Test_StructuredPushSupplier const&) = delete;
   RedGreen_Test_StructuredPushSupplier (RedGreen_Test_StructuredPushSupplier&&) = delete;

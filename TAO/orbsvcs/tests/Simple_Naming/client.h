@@ -325,7 +325,6 @@ private:
 class CosNaming_Client
 {
 public:
-  /// Constructor.
   CosNaming_Client ();
 
   ~CosNaming_Client ();

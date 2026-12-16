@@ -157,7 +157,6 @@ class TAO_Export TAO_ORB_Core
                                          char const *);
 public:
   TAO_ORB_Core () = delete;
-  /// Constructor.
   TAO_ORB_Core (char const* id, ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> g);
   TAO_ORB_Core (TAO_ORB_Core &&) = delete;
   TAO_ORB_Core &operator= (TAO_ORB_Core &&) = delete;

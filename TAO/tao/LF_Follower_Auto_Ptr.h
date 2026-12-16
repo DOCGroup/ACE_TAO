@@ -28,7 +28,6 @@ class TAO_Export TAO_LF_Follower_Auto_Ptr
 {
 public:
   TAO_LF_Follower_Auto_Ptr () = delete;
-  /// Constructor
   TAO_LF_Follower_Auto_Ptr (TAO_Leader_Follower &);
 
   ~TAO_LF_Follower_Auto_Ptr ();

@@ -165,7 +165,6 @@ class Object_Group_i
 
 {
 public:
-  /// Constructor.
   Object_Group_i (char const * id,
                   PortableServer::POA_ptr poa);
 
@@ -264,7 +263,6 @@ protected:
 class Random_Object_Group : public Object_Group_i
 {
 public:
-  /// Constructor.
   Random_Object_Group (char const *id,
                        PortableServer::POA_ptr poa);
   Random_Object_Group (Random_Object_Group const &) = delete;
@@ -286,7 +284,6 @@ public:
 class RR_Object_Group: public Object_Group_i
 {
 public:
-  /// Constructor.
   RR_Object_Group (char const *id,
                    PortableServer::POA_ptr poa);
   RR_Object_Group (RR_Object_Group const &) = delete;

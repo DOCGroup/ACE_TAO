@@ -58,7 +58,6 @@ private:
 class Dispatcher_Task : public ACE_Task<ACE_SYNCH>
 {
 public:
-  /// Constructor
   Dispatcher_Task (ConfigInfo const& config_info,
                    ACE_Thread_Manager* thr_manager = nullptr);
 

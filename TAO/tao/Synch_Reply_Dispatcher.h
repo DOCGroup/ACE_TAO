@@ -42,7 +42,6 @@ public:
   TAO_Synch_Reply_Dispatcher &operator= (TAO_Synch_Reply_Dispatcher const &) = delete;
   TAO_Synch_Reply_Dispatcher (TAO_Synch_Reply_Dispatcher &&) = delete;
   TAO_Synch_Reply_Dispatcher &operator= (TAO_Synch_Reply_Dispatcher &&) = delete;
-  /// Constructor.
   TAO_Synch_Reply_Dispatcher (TAO_ORB_Core *orb_core,
                               IOP::ServiceContextList &sc);
 

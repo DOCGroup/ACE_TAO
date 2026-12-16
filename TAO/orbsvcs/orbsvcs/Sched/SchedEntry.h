@@ -42,10 +42,8 @@ public:
   using Info_Type = RtecScheduler::Info_Type_t;
   using Dependency_Type = RtecScheduler::Dependency_Type_t;
 
-    /// Constructor.
   Dispatch_Entry_Link (Dispatch_Entry &d);
 
-    /// Copy constructor.
   Dispatch_Entry_Link (Dispatch_Entry_Link const &d);
 
   ~Dispatch_Entry_Link ();

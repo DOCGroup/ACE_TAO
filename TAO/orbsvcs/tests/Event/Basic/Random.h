@@ -23,7 +23,6 @@ class RND_Consumer
   : public POA_RtecEventComm::PushConsumer
 {
 public:
-  /// Constructor
   RND_Consumer (RND_Driver *driver);
   RND_Consumer (RND_Consumer const &) = delete;
   RND_Consumer &operator= (RND_Consumer const &) = delete;
@@ -80,7 +79,6 @@ class RND_Supplier
   , public ACE_Task_Base
 {
 public:
-  /// Constructor
   RND_Supplier (int verbose);
   RND_Supplier (RND_Supplier const &) = delete;
   RND_Supplier &operator= (RND_Supplier const &) = delete;

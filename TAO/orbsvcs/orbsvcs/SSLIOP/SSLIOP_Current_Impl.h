@@ -40,7 +40,6 @@ namespace TAO
     public:
       Current_Impl (const Current_Impl &) = delete;
       void operator= (const Current_Impl &) = delete;
-      /// Constructor.
       Current_Impl ();
 
       ~Current_Impl () override;

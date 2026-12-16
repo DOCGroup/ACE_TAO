@@ -12,7 +12,6 @@
 class Timer_imp
 {
  public:
-  /// Constructor
   Timer_imp (XtAppContext &,
              CORBA::Long,
              Stopwatch_display *);

@@ -44,7 +44,6 @@ public:
 class Consumer_i : public POA_Event_Comm::Consumer
 {
 public:
-  /// Constructor.
   Consumer_i ();
 
   ~Consumer_i () override;

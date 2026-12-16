@@ -32,7 +32,6 @@
 class PP_Test_Server
 {
 public:
-  /// Default constructor
   PP_Test_Server ();
 
   ~PP_Test_Server ();

@@ -84,7 +84,6 @@ public:
   TAO_DTP_Config &operator= (TAO_DTP_Config const &) = delete;
   TAO_DTP_Config (TAO_DTP_Config &&) = delete;
   TAO_DTP_Config &operator= (TAO_DTP_Config &&) = delete;
-  /// Constructor.
   TAO_DTP_Config ();
 
   ~TAO_DTP_Config () override;

@@ -26,7 +26,6 @@
 class CEC_Test_Export CEC_Counting_Supplier : public POA_CosEventComm::PushSupplier
 {
 public:
-  /// Constructor
   CEC_Counting_Supplier ();
   CEC_Counting_Supplier (CEC_Counting_Supplier const &) = delete;
   CEC_Counting_Supplier (CEC_Counting_Supplier &&) = delete;
@@ -104,7 +103,6 @@ private:
 class CEC_Test_Export CEC_Pull_Counting_Supplier : public POA_CosEventComm::PullSupplier
 {
 public:
-  /// Constructor
   CEC_Pull_Counting_Supplier ();
   CEC_Pull_Counting_Supplier (CEC_Pull_Counting_Supplier const &) = delete;
   CEC_Pull_Counting_Supplier (CEC_Pull_Counting_Supplier &&) = delete;

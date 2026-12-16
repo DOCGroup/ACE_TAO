@@ -23,7 +23,6 @@
 class Airplane_Server_i
 {
 public:
-  /// Default constructor
   Airplane_Server_i ();
 
   ~Airplane_Server_i ();

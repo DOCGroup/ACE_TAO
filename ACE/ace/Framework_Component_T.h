@@ -32,7 +32,6 @@ class ACE_Framework_Component_T : public ACE_Framework_Component
 {
 public:
   ACE_Framework_Component_T () = delete;
-  /// Constructor.
   ACE_Framework_Component_T (Concrete *concrete);
 
   ~ACE_Framework_Component_T () override;

@@ -38,7 +38,6 @@ class Callback_i :
   friend class Callback_i_Friend;
 
 public:
-  /// Constructor
   Callback_i (int *request_count);
   Callback_i (Callback_i const&) = delete;
   Callback_i (Callback_i&&) = delete;

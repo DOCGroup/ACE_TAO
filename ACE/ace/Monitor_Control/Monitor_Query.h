@@ -34,7 +34,6 @@ namespace ACE
       : public ACE_Event_Handler
     {
     public:
-      /// Default constructor
       Monitor_Point_Auto_Query ();
       Monitor_Point_Auto_Query (Monitor_Point_Auto_Query const &) = delete;
       Monitor_Point_Auto_Query (Monitor_Point_Auto_Query &&) = delete;

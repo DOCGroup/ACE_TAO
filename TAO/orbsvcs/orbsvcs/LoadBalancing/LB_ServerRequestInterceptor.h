@@ -47,7 +47,6 @@ public:
   TAO_LB_ServerRequestInterceptor (TAO_LB_ServerRequestInterceptor &&) = delete;
   TAO_LB_ServerRequestInterceptor & operator= (TAO_LB_ServerRequestInterceptor const &) = delete;
   TAO_LB_ServerRequestInterceptor & operator= (TAO_LB_ServerRequestInterceptor &&) = delete;
-  /// Constructor.
   TAO_LB_ServerRequestInterceptor (TAO_LB_LoadAlert & load_alert);
 
   /**

@@ -20,7 +20,6 @@ class Sender_QoS_Event_Handler : public ACE_Event_Handler
 public:
   Sender_QoS_Event_Handler () = delete;
 
-  /// Constructor.
   Sender_QoS_Event_Handler (const ACE_SOCK_Dgram_Mcast_QoS &dgram_mcast_qos,
                             ACE_QoS_Session *qos_session);
 

@@ -32,7 +32,6 @@ enum
 class CC_Test
 {
 public:
-  /// Default constructor
   CC_Test (CC_naming_service *ns);
 
   virtual ~CC_Test ();

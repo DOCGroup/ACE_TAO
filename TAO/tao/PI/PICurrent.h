@@ -57,7 +57,6 @@ namespace TAO
     void operator= (PICurrent const &) = delete;
     PICurrent (PICurrent &&) = delete;
     void operator= (PICurrent &&) = delete;
-    /// Constructor.
     PICurrent (TAO_ORB_Core &orb_core);
 
     /**

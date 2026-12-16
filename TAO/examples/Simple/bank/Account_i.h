@@ -21,10 +21,8 @@
 class Account_i : public POA_Bank::Account
 {
 public:
-  /// Constructor.
   Account_i ();
 
-  /// Constructor.
   Account_i (const char *, CORBA::Float);
 
   ~Account_i () override;

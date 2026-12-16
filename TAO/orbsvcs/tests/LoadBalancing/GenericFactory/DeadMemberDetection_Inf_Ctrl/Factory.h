@@ -14,7 +14,6 @@ class Factory
   : public virtual POA_PortableGroup::GenericFactory
 {
 public:
-  /// Constructor
   Factory (int id);
   Factory (Factory const &) = delete;
   Factory &operator= (Factory const &) = delete;

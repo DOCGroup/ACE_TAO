@@ -33,7 +33,6 @@ class ObjectReferenceFactory
   , public virtual CORBA::DefaultValueRefCountBase
 {
  public:
-  /// Constructor
   ObjectReferenceFactory (
     PortableInterceptor::ObjectReferenceFactory * old_orf);
   ObjectReferenceFactory (ObjectReferenceFactory const &) = delete;

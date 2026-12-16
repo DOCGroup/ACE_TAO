@@ -286,7 +286,6 @@ private:
 class CosNaming_Client : public ACE_Task_Base
 {
 public:
-  /// Constructor.
   CosNaming_Client ();
 
   ~CosNaming_Client ();

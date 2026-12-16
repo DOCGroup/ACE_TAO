@@ -42,7 +42,6 @@ namespace TAO
     public:
       Connection_Handler (ACE_Thread_Manager* t = nullptr);
 
-      /// Constructor.
       Connection_Handler (TAO_ORB_Core *orb_core);
 
       ~Connection_Handler () override;

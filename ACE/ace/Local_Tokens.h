@@ -483,7 +483,6 @@ class ACE_Local_Mutex;
 class ACE_Export ACE_Mutex_Token : public ACE_Tokens
 {
 public:
-  /// Constructor
   explicit ACE_Mutex_Token (ACE_TCHAR const* name);
 
   virtual ~ACE_Mutex_Token ();
@@ -577,7 +576,6 @@ private:
 class ACE_Export ACE_RW_Token : public ACE_Tokens
 {
 public:
-  /// Constructor.
   explicit ACE_RW_Token (ACE_TCHAR const* name);
 
   virtual ~ACE_RW_Token ();

@@ -21,7 +21,6 @@
 class Time_i: public POA_Time
 {
 public:
-  /// Constructor
   Time_i ();
 
   ~Time_i () override;

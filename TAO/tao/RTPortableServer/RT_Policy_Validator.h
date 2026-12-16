@@ -37,7 +37,6 @@ public:
   TAO_POA_RT_Policy_Validator &operator= (TAO_POA_RT_Policy_Validator const &) = delete;
   TAO_POA_RT_Policy_Validator (TAO_POA_RT_Policy_Validator &&) = delete;
   TAO_POA_RT_Policy_Validator &operator= (TAO_POA_RT_Policy_Validator &&) = delete;
-  /// Constructor.
   TAO_POA_RT_Policy_Validator (TAO_ORB_Core &orb_core);
 
   ~TAO_POA_RT_Policy_Validator () override = default;

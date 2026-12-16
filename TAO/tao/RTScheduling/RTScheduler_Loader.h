@@ -28,7 +28,6 @@ public:
   TAO_RTScheduler_Loader &operator= (TAO_RTScheduler_Loader const &) = delete;
   TAO_RTScheduler_Loader (TAO_RTScheduler_Loader &&) = delete;
   TAO_RTScheduler_Loader &operator= (TAO_RTScheduler_Loader &&) = delete;
-  /// Constructor.
   TAO_RTScheduler_Loader ();
 
   ~TAO_RTScheduler_Loader () override;

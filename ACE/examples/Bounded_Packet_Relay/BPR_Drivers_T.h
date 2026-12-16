@@ -41,7 +41,6 @@ template <class TQ>
 class Bounded_Packet_Relay_Driver
 {
 public:
-  /// Constructor.
   Bounded_Packet_Relay_Driver ();
 
   virtual ~Bounded_Packet_Relay_Driver ();

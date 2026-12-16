@@ -33,7 +33,6 @@ class Supplier_Timer_Handler;
 class Supplier
 {
 public:
-  /// Constructor.
   Supplier ();
 
   ~Supplier ();

@@ -45,7 +45,6 @@ public:
   TAO_Log_Constraint_Visitor (TAO_Log_Constraint_Visitor &&) = delete;
   TAO_Log_Constraint_Visitor &operator= (TAO_Log_Constraint_Visitor const &) = delete;
   TAO_Log_Constraint_Visitor &operator= (TAO_Log_Constraint_Visitor &&) = delete;
-  /// Constructor.
   TAO_Log_Constraint_Visitor (DsLogAdmin::LogRecord const & rec);
 
   /**

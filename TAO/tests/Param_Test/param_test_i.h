@@ -13,7 +13,6 @@ class Coffee_i : public POA_Coffee
 
 {
 public:
-  /// constructor
   Coffee_i (char const *name);
 
   ~Coffee_i () override;
@@ -45,7 +44,6 @@ private:
 class Param_Test_i : public POA_Param_Test
 {
 public:
-  /// Constructor
   Param_Test_i (char const *coffee_name,
                 CORBA::ORB_ptr orb);
 

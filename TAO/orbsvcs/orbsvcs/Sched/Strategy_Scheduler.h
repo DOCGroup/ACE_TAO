@@ -29,7 +29,6 @@ public:
   ACE_Strategy_Scheduler (ACE_Strategy_Scheduler &&) = delete;
   ACE_Strategy_Scheduler &operator= (ACE_Strategy_Scheduler const &) = delete;
   ACE_Strategy_Scheduler &operator= (ACE_Strategy_Scheduler &&) = delete;
-    /// = Constructor.
   ACE_Strategy_Scheduler (ACE_Scheduler_Strategy &strategy);
 
   ~ACE_Strategy_Scheduler () override;
@@ -91,7 +90,6 @@ public:
 class TAO_RTSched_Export ACE_Scheduler_Strategy
 {
 public:
-  /// = Constructor.
   ACE_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
 
   virtual ~ACE_Scheduler_Strategy ();
@@ -173,7 +171,6 @@ public:
   ACE_MUF_Scheduler_Strategy (ACE_MUF_Scheduler_Strategy &&) = delete;
   ACE_MUF_Scheduler_Strategy &operator= (ACE_MUF_Scheduler_Strategy const &) = delete;
   ACE_MUF_Scheduler_Strategy &operator= (ACE_MUF_Scheduler_Strategy &&) = delete;
-    /// = Constructor.
   ACE_MUF_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
 
   ~ACE_MUF_Scheduler_Strategy () override;
@@ -242,7 +239,6 @@ public:
   ACE_RMS_Scheduler_Strategy (ACE_RMS_Scheduler_Strategy &&) = delete;
   ACE_RMS_Scheduler_Strategy &operator= (ACE_RMS_Scheduler_Strategy const &) = delete;
   ACE_RMS_Scheduler_Strategy &operator= (ACE_RMS_Scheduler_Strategy &&) = delete;
-    /// = Constructor.
   ACE_RMS_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
 
   ~ACE_RMS_Scheduler_Strategy () override;
@@ -303,7 +299,6 @@ public:
   ACE_MLF_Scheduler_Strategy (ACE_MLF_Scheduler_Strategy &&) = delete;
   ACE_MLF_Scheduler_Strategy &operator= (ACE_MLF_Scheduler_Strategy const &) = delete;
   ACE_MLF_Scheduler_Strategy &operator= (ACE_MLF_Scheduler_Strategy &&) = delete;
-    /// = Constructor.
   ACE_MLF_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
 
   ~ACE_MLF_Scheduler_Strategy () override;
@@ -361,7 +356,6 @@ private:
 class TAO_RTSched_Export ACE_EDF_Scheduler_Strategy : public ACE_Scheduler_Strategy
 {
 public:
-    /// = Default constructor.
   ACE_EDF_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
 
   ~ACE_EDF_Scheduler_Strategy () override;
@@ -427,7 +421,6 @@ private:
 class TAO_RTSched_Export ACE_Criticality_Scheduler_Strategy : public ACE_Scheduler_Strategy
 {
 public:
-    /// = Constructor.
   ACE_Criticality_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
 
   ~ACE_Criticality_Scheduler_Strategy () override;

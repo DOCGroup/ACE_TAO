@@ -93,7 +93,6 @@ public:
   Client (Client &&) = delete;
   Client &operator= (Client const &) = delete;
   Client &operator= (Client &&) = delete;
-  /// Constructor.
   Client ();
 
   ~Client ();

@@ -43,7 +43,6 @@ extern FILE *ace_cc_yyin;
 class CC_Client
 {
 public:
-  /// Default constructor.
   CC_Client ();
 
   ~CC_Client ();

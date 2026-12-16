@@ -26,7 +26,6 @@ class Filter_StructuredPushSupplier;
 class FilterClient
 {
  public:
-  /// Constructor
   FilterClient ();
 
   ~FilterClient ();
@@ -125,7 +124,6 @@ class Filter_StructuredPushConsumer
   : public POA_CosNotifyComm::StructuredPushConsumer
 {
  public:
-  /// Constructor.
   Filter_StructuredPushConsumer (FilterClient* filter, char const *my_name);
   Filter_StructuredPushConsumer (Filter_StructuredPushConsumer const &) = delete;
   Filter_StructuredPushConsumer &operator= (Filter_StructuredPushConsumer const &) = delete;
@@ -176,7 +174,6 @@ class Filter_StructuredPushSupplier
   : public POA_CosNotifyComm::StructuredPushSupplier
 {
  public:
-  /// Constructor.
   Filter_StructuredPushSupplier (char const* my_name);
   Filter_StructuredPushSupplier (Filter_StructuredPushSupplier const &) = delete;
   Filter_StructuredPushSupplier &operator= (Filter_StructuredPushSupplier const &) = delete;

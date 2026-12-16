@@ -45,7 +45,6 @@ public:
   TAO_Queued_Data &operator= (TAO_Queued_Data &&) = delete;
   TAO_Queued_Data (ACE_Allocator *alloc = nullptr);
 
-  /// Constructor.
   TAO_Queued_Data (ACE_Message_Block *mb, ACE_Allocator *alloc = nullptr);
 
   TAO_Queued_Data (TAO_Queued_Data const &qd);

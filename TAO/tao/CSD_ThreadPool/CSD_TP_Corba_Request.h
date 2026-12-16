@@ -47,7 +47,6 @@ namespace TAO
       TP_Corba_Request &operator= (TP_Corba_Request &&) = delete;
 
     protected:
-      /// Constructor.
       TP_Corba_Request(PortableServer::ObjectId const& object_id,
                        PortableServer::POA_ptr         poa,
                        char const*                     operation,

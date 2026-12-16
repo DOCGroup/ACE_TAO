@@ -17,7 +17,6 @@ class Receiver
   : public POA_Test::Receiver
 {
 public:
-  /// Constructor
   Receiver (CORBA::ORB_ptr orb);
   Receiver (Receiver const &) = delete;
   Receiver (Receiver &&) = delete;

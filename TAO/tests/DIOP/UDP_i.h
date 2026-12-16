@@ -28,7 +28,6 @@
 class UDP_i: public POA_UDP
 {
 public:
-  /// Constructor
   UDP_i (CORBA::ORB_ptr o);
 
   ~UDP_i () override;

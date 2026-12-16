@@ -8,7 +8,6 @@ class interface_3_i
   : public virtual POA_Skeleton_Inheritance::Interface_3
 {
 public:
-  /// Constructor
   interface_3_i (CORBA::ORB_ptr orb);
   interface_3_i (interface_3_i const &) = delete;
   interface_3_i (interface_3_i &&) = delete;

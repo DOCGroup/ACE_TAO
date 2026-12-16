@@ -49,7 +49,6 @@ public:
     TAO_DTP_New_Leader_Generator const &) = delete;
   TAO_DTP_New_Leader_Generator (TAO_DTP_New_Leader_Generator &&) = delete;
   TAO_DTP_New_Leader_Generator &operator= (TAO_DTP_New_Leader_Generator &&) = delete;
-  /// Constructor.
   TAO_DTP_New_Leader_Generator (TAO_DTP_Thread_Pool &lane);
 
   /// Leader/Follower class uses this method to notify the system that
@@ -78,7 +77,6 @@ public:
     TAO_DTP_Thread_Pool_Threads const &) = delete;
   TAO_DTP_Thread_Pool_Threads (TAO_DTP_Thread_Pool_Threads &&) = delete;
   TAO_DTP_Thread_Pool_Threads &operator= (TAO_DTP_Thread_Pool_Threads &&) = delete;
-  /// Constructor.
   TAO_DTP_Thread_Pool_Threads (TAO_DTP_Thread_Pool &pool);
 
   /// Method executed when a thread is spawned.
@@ -111,7 +109,6 @@ public:
     TAO_DTP_Termination_Waiter const &) = delete;
   TAO_DTP_Termination_Waiter (TAO_DTP_Termination_Waiter &&) = delete;
   TAO_DTP_Termination_Waiter &operator= (TAO_DTP_Termination_Waiter &&) = delete;
-  /// Constructor.
   TAO_DTP_Termination_Waiter (TAO_DTP_Thread_Pool &pool);
 
   /// Method executed when a thread is spawned.
@@ -236,7 +233,6 @@ public:
     TAO_DTP_Thread_Pool_Manager const &) = delete;
   TAO_DTP_Thread_Pool_Manager (TAO_DTP_Thread_Pool_Manager &&) = delete;
   TAO_DTP_Thread_Pool_Manager &operator= (TAO_DTP_Thread_Pool_Manager &&) = delete;
-  /// Constructor.
   TAO_DTP_Thread_Pool_Manager (TAO_ORB_Core &orb_core);
 
   ~TAO_DTP_Thread_Pool_Manager ();

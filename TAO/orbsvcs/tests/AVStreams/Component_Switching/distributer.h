@@ -40,7 +40,6 @@ public:
 class Distributer_Receiver_Callback : public TAO_AV_Callback
 {
 public:
-  //// Constructor.
   Distributer_Receiver_Callback ();
   Distributer_Receiver_Callback (Distributer_Receiver_Callback const &) = delete;
   Distributer_Receiver_Callback &operator= (Distributer_Receiver_Callback const &) = delete;
@@ -160,7 +159,6 @@ using RECEIVER_ENDPOINT_STRATEGY = TAO_AV_Endpoint_Reactive_Strategy_B
 class Distributer
 {
 public:
-  //// Constructor
   Distributer ();
 
   ~Distributer ();

@@ -37,7 +37,6 @@ class IORInterceptor
     public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor
   IORInterceptor ();
   IORInterceptor (IORInterceptor const &) = delete;
   IORInterceptor (IORInterceptor &&) = delete;

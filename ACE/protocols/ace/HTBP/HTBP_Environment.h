@@ -29,7 +29,6 @@ namespace ACE
     class HTBP_Export Environment
     {
     public:
-      /// Constructor
       Environment (ACE_Configuration *config = nullptr,
                    int using_registry = 0,
                    ACE_TCHAR const *persistent_file = nullptr);

@@ -12,7 +12,6 @@
 class INS_i : public POA_INS
 {
 public:
-  /// Constructor.
   INS_i ();
 
   ~INS_i () override;

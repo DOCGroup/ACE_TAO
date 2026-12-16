@@ -23,7 +23,6 @@ class Content_Iterator_i :
 {
   friend class Iterator_Factory_i;
 public:
-  /// Constructor
   Content_Iterator_i (char const *filename, CORBA::ULongLong file_size);
 
   ~Content_Iterator_i () override;

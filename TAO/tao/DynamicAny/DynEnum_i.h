@@ -39,7 +39,6 @@ public:
   TAO_DynEnum_i &operator= (TAO_DynEnum_i const &src) = delete;
   TAO_DynEnum_i (TAO_DynEnum_i &&) = delete;
   TAO_DynEnum_i &operator= (TAO_DynEnum_i &&) = delete;
-  /// Constructor.
   explicit TAO_DynEnum_i (CORBA::Boolean allow_truncation=true);
 
   ~TAO_DynEnum_i () override = default;

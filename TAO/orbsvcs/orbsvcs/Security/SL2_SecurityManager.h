@@ -149,7 +149,6 @@ namespace TAO
       SecurityManager (SecurityManager &&) = delete;
       SecurityManager &operator= (SecurityManager const &) = delete;
       SecurityManager &operator= (SecurityManager &&) = delete;
-      /// Constructor
       SecurityManager (/* not sure what's needed yet */);
 
       /**

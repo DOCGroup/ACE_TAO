@@ -36,10 +36,8 @@ class ACE_QoS_Export ACE_QoS_Decorator_Base : public ACE_Event_Handler
 {
 public:
   // Initialization and termination methods.
-  /// Constructor.
   ACE_QoS_Decorator_Base ();
 
-  /// Constructor.
   ACE_QoS_Decorator_Base (ACE_Event_Handler *event_handler);
 
   ~ACE_QoS_Decorator_Base () override;
@@ -111,7 +109,6 @@ class ACE_QoS_Export ACE_QoS_Decorator : public ACE_QoS_Decorator_Base
 {
 public:
   // Initialization and termination methods.
-  /// Constructor.
   ACE_QoS_Decorator ();
 
   ACE_QoS_Decorator (ACE_Event_Handler *event_handler,

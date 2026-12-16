@@ -46,7 +46,6 @@ namespace Test
       public virtual ::CORBA::LocalObject
   {
  public:
-    /// Constructor.
     Client_Request_Interceptor (char const *orb_id,
                                 TEST test);
     Client_Request_Interceptor (Client_Request_Interceptor const &) = delete;

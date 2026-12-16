@@ -28,7 +28,6 @@
 class Connection_Manager
 {
 public:
-  /// Constructor
   Connection_Manager ();
 
   ~Connection_Manager ();

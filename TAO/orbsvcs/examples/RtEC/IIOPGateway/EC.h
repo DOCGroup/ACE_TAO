@@ -21,7 +21,6 @@
 class EC
 {
 public:
-  /// Constructor
   EC ();
   EC (EC const &) = delete;
   EC (EC &&) = delete;

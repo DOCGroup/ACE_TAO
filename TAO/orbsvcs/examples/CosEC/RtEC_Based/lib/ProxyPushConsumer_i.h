@@ -28,7 +28,6 @@ class TAO_RTEC_COSEC_Export TAO_CosEC_ProxyPushConsumer_i :
   public virtual POA_CosEventChannelAdmin::ProxyPushConsumer
 {
 public:
-  /// Constructor.
   TAO_CosEC_ProxyPushConsumer_i (RtecEventChannelAdmin::SupplierQOS const &qos,
                                  RtecEventChannelAdmin::ProxyPushConsumer_ptr proxypushconsumer);
 

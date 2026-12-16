@@ -22,7 +22,6 @@
 class test_i : public virtual POA_test
 {
 public:
-  /// Constructor.
   test_i (CORBA::ORB_ptr orb);
 
   ~test_i () override;

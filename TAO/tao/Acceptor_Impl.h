@@ -57,7 +57,6 @@ class TAO_Concurrency_Strategy : public ACE_Concurrency_Strategy<SVC_HANDLER>
 {
 public:
   TAO_Concurrency_Strategy () = delete;
-  /// Constructor.
   TAO_Concurrency_Strategy (TAO_ORB_Core *orb_core);
 
   /**
@@ -77,7 +76,6 @@ class TAO_Accept_Strategy : public ACE_Accept_Strategy<SVC_HANDLER, ACE_PEER_ACC
 {
 public:
   TAO_Accept_Strategy () = delete;
-  /// Constructor.
   TAO_Accept_Strategy (TAO_ORB_Core *orb_core);
 
   /// Initialize @c peer_acceptor_ with @a local_addr.  If the

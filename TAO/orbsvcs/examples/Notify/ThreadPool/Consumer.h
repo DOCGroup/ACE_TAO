@@ -25,7 +25,6 @@ class TAO_Notify_ThreadPool_Consumer
   : public POA_CosNotifyComm::StructuredPushConsumer
 {
 public:
-  /// Constructor
   TAO_Notify_ThreadPool_Consumer (TAO_Notify_ORB_Objects& orb_objects);
   TAO_Notify_ThreadPool_Consumer (TAO_Notify_ThreadPool_Consumer const&) = delete;
   TAO_Notify_ThreadPool_Consumer (TAO_Notify_ThreadPool_Consumer&&) = delete;

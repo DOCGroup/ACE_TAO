@@ -26,7 +26,6 @@
 class CEC_Test_Export CEC_Counting_Consumer : public POA_CosEventComm::PushConsumer
 {
 public:
-  /// Constructor
   CEC_Counting_Consumer (const char* name);
   CEC_Counting_Consumer (CEC_Counting_Consumer const &) = delete;
   CEC_Counting_Consumer (CEC_Counting_Consumer &&) = delete;
@@ -73,7 +72,6 @@ protected:
 class CEC_Test_Export CEC_Pull_Counting_Consumer : public POA_CosEventComm::PullConsumer
 {
 public:
-  /// Constructor
   CEC_Pull_Counting_Consumer (const char* name);
   CEC_Pull_Counting_Consumer (CEC_Pull_Counting_Consumer const &) = delete;
   CEC_Pull_Counting_Consumer (CEC_Pull_Counting_Consumer &&) = delete;

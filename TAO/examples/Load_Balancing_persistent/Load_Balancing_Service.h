@@ -23,7 +23,6 @@
 class Load_Balancing_Service
 {
 public:
-  /// Default constructor.
   Load_Balancing_Service ();
 
   ~Load_Balancing_Service ();

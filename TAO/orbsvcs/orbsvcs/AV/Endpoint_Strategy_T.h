@@ -21,7 +21,6 @@ class TAO_AV_Endpoint_Reactive_Strategy
 : public TAO_AV_Endpoint_Strategy
 {
 protected:
-  /// Constructor
   TAO_AV_Endpoint_Reactive_Strategy ();
 
   ~TAO_AV_Endpoint_Reactive_Strategy () override;

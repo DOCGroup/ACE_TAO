@@ -34,7 +34,6 @@
 class EC_Schedule : public EC_Driver
 {
 public:
-  /// Constructor
   EC_Schedule ();
   EC_Schedule (EC_Schedule const &) = delete;
   EC_Schedule &operator= (EC_Schedule const &) = delete;

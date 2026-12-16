@@ -21,7 +21,6 @@
 class Bank_Client_i
 {
 public:
-  /// Constructor
   Bank_Client_i ();
 
   ~Bank_Client_i ();

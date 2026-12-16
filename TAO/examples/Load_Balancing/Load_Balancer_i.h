@@ -29,7 +29,6 @@ class  Object_Group_Factory_i :
   public virtual POA_Load_Balancer::Object_Group_Factory
 {
 public:
-  /// Constructor.
   Object_Group_Factory_i ();
 
   ~Object_Group_Factory_i () override;
@@ -136,7 +135,6 @@ class Object_Group_i : public virtual POA_Load_Balancer::Object_Group
 
 {
 public:
-  /// Constructor.
   Object_Group_i (char const * id,
                   Object_Group_Factory_i * my_factory);
 
@@ -233,7 +231,6 @@ protected:
 class Random_Object_Group : public Object_Group_i
 {
 public:
-  /// Constructor.
   Random_Object_Group (char const *id,
                        Object_Group_Factory_i *my_factory);
 
@@ -265,7 +262,6 @@ public:
 class RR_Object_Group: public Object_Group_i
 {
 public:
-  /// Constructor.
   RR_Object_Group (char const *id,
                    Object_Group_Factory_i *my_factory);
 

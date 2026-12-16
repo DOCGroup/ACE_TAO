@@ -23,7 +23,6 @@ using pool_t = ACE_Malloc<ACE_MMAP_MEMORY_POOL, ACE_Null_Mutex>;
 class Grid_Factory_i : public POA_Grid_Factory
 {
 public:
-  /// Constructor.
   Grid_Factory_i ();
 
   ~Grid_Factory_i ();
@@ -71,10 +70,8 @@ private:
 class Grid_i: public POA_Grid
 {
 public:
-  /// Constructor
   Grid_i ();
 
-  /// Constructor.
   Grid_i (CORBA::Short, CORBA::Short, pool_t *);
 
   ~Grid_i () override;

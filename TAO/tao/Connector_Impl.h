@@ -65,7 +65,6 @@ class TAO_Connect_Concurrency_Strategy :
 {
 public:
   TAO_Connect_Concurrency_Strategy () = delete;
-  /// Constructor.
   TAO_Connect_Concurrency_Strategy (TAO_ORB_Core *orb_core);
 
 

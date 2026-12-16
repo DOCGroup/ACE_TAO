@@ -26,10 +26,8 @@
 class CC_naming_service
 {
 public:
-  /// Default constructor
   CC_naming_service ();
 
-  /// Constructor
   CC_naming_service (CORBA::ORB_var orb_);
 
   ~CC_naming_service ();

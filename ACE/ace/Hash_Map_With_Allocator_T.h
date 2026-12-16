@@ -46,7 +46,6 @@ class ACE_Hash_Map_With_Allocator :
 {
 public:
   ACE_Hash_Map_With_Allocator () = delete;
-  /// Constructor.
   ACE_Hash_Map_With_Allocator (ACE_Allocator *alloc);
 
   /// Constructor that specifies hash table size.

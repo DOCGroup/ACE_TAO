@@ -20,7 +20,6 @@
 class Gateway
 {
 public:
-  /// Constructor
   Gateway ();
   Gateway (Gateway const &) = delete;
   Gateway (Gateway &&) = delete;

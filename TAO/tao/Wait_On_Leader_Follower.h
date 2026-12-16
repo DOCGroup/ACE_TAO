@@ -33,7 +33,6 @@ class TAO_Wait_On_Leader_Follower : public TAO_Wait_Strategy
 {
 public:
   TAO_Wait_On_Leader_Follower () = delete;
-  /// Constructor.
   explicit TAO_Wait_On_Leader_Follower (TAO_Transport *transport);
 
   ~TAO_Wait_On_Leader_Follower () override = default;

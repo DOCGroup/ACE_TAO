@@ -38,7 +38,6 @@ class Request_Interceptor
   : public virtual PortableInterceptor::Interceptor
 {
 public:
-  /// Constructor.
   Request_Interceptor (char const *name);
   Request_Interceptor (Request_Interceptor const &) = delete;
   Request_Interceptor (Request_Interceptor &&) = delete;

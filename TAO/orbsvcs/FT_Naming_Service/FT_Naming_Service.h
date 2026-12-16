@@ -26,7 +26,6 @@ public:
   TAO_FT_Naming_Service (TAO_FT_Naming_Service &&) = delete;
   TAO_FT_Naming_Service & operator= (TAO_FT_Naming_Service const &) = delete;
   TAO_FT_Naming_Service & operator= (TAO_FT_Naming_Service &&) = delete;
-  /// Default Constructor.
   TAO_FT_Naming_Service ();
 
   /// Constructor taking the command-line arguments.

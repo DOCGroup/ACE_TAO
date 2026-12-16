@@ -421,7 +421,6 @@ public:
   /// Type aliases.
   using implementation = IMPLEMENTATION;
 
-  /// Constructor.
   ACE_Map_Impl_Iterator_Adapter (IMPLEMENTATION const &impl);
 
   virtual ~ACE_Map_Impl_Iterator_Adapter () = default;
@@ -463,7 +462,6 @@ public:
   /// Type aliases.
   using implementation = IMPLEMENTATION;
 
-  /// Constructor.
   ACE_Map_Impl_Reverse_Iterator_Adapter (IMPLEMENTATION const &impl);
 
   virtual ~ACE_Map_Impl_Reverse_Iterator_Adapter ();
@@ -688,7 +686,6 @@ public:
   /// Type aliases.
   using implementation = typename ACE_Active_Map_Manager<VALUE>::iterator;
 
-  /// Constructor.
   ACE_Active_Map_Manager_Iterator_Adapter (ACE_Map_Iterator<ACE_Active_Map_Manager_Key, VALUE, ACE_Null_Mutex> const &impl);
 
   virtual ~ACE_Active_Map_Manager_Iterator_Adapter () = default;
@@ -730,7 +727,6 @@ public:
   /// Type aliases.
   using implementation = typename ACE_Active_Map_Manager<VALUE>::reverse_iterator;
 
-  /// Constructor.
   ACE_Active_Map_Manager_Reverse_Iterator_Adapter (ACE_Map_Reverse_Iterator<ACE_Active_Map_Manager_Key, VALUE, ACE_Null_Mutex> const &impl);
 
   virtual ~ACE_Active_Map_Manager_Reverse_Iterator_Adapter ();
@@ -968,7 +964,6 @@ public:
   /// Type aliases.
   using implementation = typename ACE_Hash_Map_Manager_Ex<KEY, VALUE, HASH_KEY, COMPARE_KEYS, ACE_Null_Mutex>::iterator;
 
-  /// Constructor.
   ACE_Hash_Map_Manager_Ex_Iterator_Adapter (ACE_Hash_Map_Iterator_Ex<KEY, VALUE, HASH_KEY, COMPARE_KEYS, ACE_Null_Mutex> const &impl);
 
   virtual ~ACE_Hash_Map_Manager_Ex_Iterator_Adapter ();
@@ -1010,7 +1005,6 @@ public:
   /// Type aliases.
   using implementation = typename ACE_Hash_Map_Manager_Ex<KEY, VALUE, HASH_KEY, COMPARE_KEYS, ACE_Null_Mutex>::reverse_iterator;
 
-  /// Constructor.
   ACE_Hash_Map_Manager_Ex_Reverse_Iterator_Adapter (ACE_Hash_Map_Reverse_Iterator_Ex<KEY, VALUE, HASH_KEY, COMPARE_KEYS, ACE_Null_Mutex> const &impl);
 
   virtual ~ACE_Hash_Map_Manager_Ex_Reverse_Iterator_Adapter ();
@@ -1240,7 +1234,6 @@ public:
   /// Type aliases.
   using implementation = typename ACE_Map_Manager<KEY, VALUE, ACE_Null_Mutex>::iterator;
 
-  /// Constructor.
   ACE_Map_Manager_Iterator_Adapter (ACE_Map_Iterator<KEY, VALUE, ACE_Null_Mutex> const &impl);
 
   virtual ~ACE_Map_Manager_Iterator_Adapter ();
@@ -1282,7 +1275,6 @@ public:
   /// Type aliases.
   using implementation = typename ACE_Map_Manager<KEY, VALUE, ACE_Null_Mutex>::reverse_iterator;
 
-  /// Constructor.
   ACE_Map_Manager_Reverse_Iterator_Adapter (ACE_Map_Reverse_Iterator<KEY, VALUE, ACE_Null_Mutex> const &impl);
 
   virtual ~ACE_Map_Manager_Reverse_Iterator_Adapter ();

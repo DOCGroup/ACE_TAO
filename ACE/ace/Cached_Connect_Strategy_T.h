@@ -193,7 +193,6 @@ class ACE_Bounded_Cached_Connect_Strategy
 
 public:
   ACE_Bounded_Cached_Connect_Strategy () = delete;
-  /// Constructor
   ACE_Bounded_Cached_Connect_Strategy (size_t  max_size,
                                        CACHING_STRATEGY &caching_s,
                                        ACE_Creation_Strategy<SVC_HANDLER> *cre_s = nullptr,

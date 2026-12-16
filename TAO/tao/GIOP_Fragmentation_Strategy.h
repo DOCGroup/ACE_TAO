@@ -36,7 +36,6 @@ public:
   void operator= (TAO_GIOP_Fragmentation_Strategy const &) = delete;
   TAO_GIOP_Fragmentation_Strategy (TAO_GIOP_Fragmentation_Strategy&&) = delete;
   void operator= (TAO_GIOP_Fragmentation_Strategy &&) = delete;
-  /// Constructor
   TAO_GIOP_Fragmentation_Strategy () {}
 
   virtual ~TAO_GIOP_Fragmentation_Strategy ();

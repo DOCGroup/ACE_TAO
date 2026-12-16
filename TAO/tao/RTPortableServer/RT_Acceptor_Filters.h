@@ -43,7 +43,6 @@ public:
   TAO_Server_Protocol_Acceptor_Filter &operator= (TAO_Server_Protocol_Acceptor_Filter const &) = delete;
   TAO_Server_Protocol_Acceptor_Filter (TAO_Server_Protocol_Acceptor_Filter &&) = delete;
   TAO_Server_Protocol_Acceptor_Filter &operator= (TAO_Server_Protocol_Acceptor_Filter &&) = delete;
-  /// Constructor
   TAO_Server_Protocol_Acceptor_Filter (RTCORBA::ProtocolList &protocols);
 
   /// Populate @a mprofile based on what's in <protocols_>.

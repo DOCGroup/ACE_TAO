@@ -44,7 +44,6 @@ namespace TAO
         public virtual ::CORBA::LocalObject
     {
     public:
-      /// Constructor
       ObjectCredentialsPolicy (
         SecurityLevel3::OwnCredentialsList const & creds);
       ObjectCredentialsPolicy (ObjectCredentialsPolicy const &) = delete;

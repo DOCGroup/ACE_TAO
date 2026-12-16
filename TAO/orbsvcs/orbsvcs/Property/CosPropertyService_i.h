@@ -176,7 +176,6 @@ public:
   friend class TAO_PropertyNamesIterator;
   friend class TAO_PropertiesIterator;
 
-  /// Default constructor.
   TAO_PropertySet ();
 
   TAO_PropertySet (CosPropertyService::PropertyTypes const allowed_property_types,

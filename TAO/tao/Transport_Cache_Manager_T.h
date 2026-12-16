@@ -93,7 +93,6 @@ namespace TAO
     using CONDITION = TAO_Condition<TAO_SYNCH_MUTEX>;
 
     // == Public methods
-    /// Constructor
     Transport_Cache_Manager_T (
       ACE_Reactor &reactor,
       int percent,

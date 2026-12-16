@@ -39,7 +39,6 @@ namespace TAO
     {
     public:
       Indirected_Type () = delete;
-      /// Constructor.
       Indirected_Type (CORBA::TCKind kind,
                        char const * id);
 

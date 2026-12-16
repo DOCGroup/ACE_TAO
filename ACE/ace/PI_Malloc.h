@@ -102,7 +102,6 @@ public:
                    char *pointer,
                    ACE_Name_Node *head);
 
-    /// Copy constructor.
     ACE_Name_Node (ACE_Name_Node const &);
 
     ACE_Name_Node ();

@@ -19,7 +19,6 @@
 class UDP_i: public POA_UDP
 {
 public:
-  /// Constructor
   UDP_i ();
 
   ~UDP_i () override;

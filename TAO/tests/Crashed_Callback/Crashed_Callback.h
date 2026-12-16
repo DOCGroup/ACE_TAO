@@ -9,7 +9,6 @@ class Crashed_Callback
   : public virtual POA_Test::Crashed_Callback
 {
 public:
-  /// Constructor
   Crashed_Callback ();
   Crashed_Callback (Crashed_Callback const&) = delete;
   Crashed_Callback (Crashed_Callback&&) = delete;

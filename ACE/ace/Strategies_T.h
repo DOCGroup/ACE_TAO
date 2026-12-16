@@ -633,7 +633,6 @@ public:
   /// Useful STL-style traits.
   using base_type = ACE_Scheduling_Strategy<SVC_HANDLER>;
 
-  /// Constructor
   ACE_Schedule_All_Reactive_Strategy (SVC_HANDLER * = nullptr);
 
   // = Scheduling methods
@@ -669,7 +668,6 @@ public:
   /// Useful STL-style traits.
   using base_type = ACE_Scheduling_Strategy<SVC_HANDLER>;
 
-  /// Constructor
   ACE_Schedule_All_Threaded_Strategy (SVC_HANDLER * = nullptr);
 
   // = Scheduling methods

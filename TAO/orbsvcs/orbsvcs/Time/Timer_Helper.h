@@ -46,7 +46,6 @@ public:
   Timer_Helper (Timer_Helper &&) = delete;
   Timer_Helper &operator= (Timer_Helper const &) = delete;
   Timer_Helper &operator= (Timer_Helper &&) = delete;
-  /// Constructor.
   Timer_Helper ();
 
   ~Timer_Helper () override;

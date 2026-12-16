@@ -34,7 +34,6 @@ using BASE_TIME = ACE_Singleton<Base_Time, TAO_SYNCH_MUTEX>;
 class Task_Stats
 {
  public:
-  /// Constructor
   Task_Stats (size_t max_samples);
 
   ~Task_Stats ();

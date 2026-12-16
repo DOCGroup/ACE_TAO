@@ -8,7 +8,6 @@ class One_Impl
   : public virtual POA_Test::One
 {
 public:
-  /// Constructor
   One_Impl (CORBA::ORB_ptr orb);
   One_Impl (One_Impl const &) = delete;
   One_Impl (One_Impl &&) = delete;
@@ -28,7 +27,6 @@ class Two_Impl
   : public virtual POA_Test::Two
 {
 public:
-  /// Constructor
   Two_Impl (CORBA::ORB_ptr orb);
   Two_Impl (Two_Impl const &) = delete;
   Two_Impl (Two_Impl &&) = delete;
@@ -48,7 +46,6 @@ class Three_Impl
   : public virtual POA_Test::Three
 {
 public:
-  /// Constructor
   Three_Impl (CORBA::ORB_ptr orb);
   Three_Impl (Three_Impl const &) = delete;
   Three_Impl (Three_Impl &&) = delete;

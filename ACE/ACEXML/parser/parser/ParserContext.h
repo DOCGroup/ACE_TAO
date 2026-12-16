@@ -23,7 +23,6 @@
 class ACEXML_PARSER_Export ACEXML_Parser_Context
 {
 public:
-  /// Default constructor
   ACEXML_Parser_Context();
 
   /// Constructor which initializes the context
@@ -55,7 +54,6 @@ public:
   virtual void setLocator(ACEXML_LocatorImpl* locator);
 
 private:
-  /// Copy constructor
   ACEXML_Parser_Context (const ACEXML_Parser_Context& src);
 
   /// Assignment operator

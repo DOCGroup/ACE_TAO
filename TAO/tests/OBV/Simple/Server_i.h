@@ -15,7 +15,6 @@
 class Checkpoint_i : public POA_Checkpoint
 {
 public:
-  /// Constructor.
   Checkpoint_i ();
 
   ~Checkpoint_i () override;

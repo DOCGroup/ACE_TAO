@@ -107,7 +107,6 @@ public:
 
   enum Tuple_Type {ORIGINAL = 0x01UL, PROPAGATED = 0x02UL};
 
-  /// Constructor.
   TAO_Reconfig_Scheduler_Entry (TAO_RT_Info_Ex &rt_info);
 
   ~TAO_Reconfig_Scheduler_Entry ();
@@ -410,7 +409,6 @@ class TAO_RTSched_Export TAO_RSE_Reset_Visitor :
   public TAO_Reconfig_Sched_Entry_Visitor
 {
 public:
-  /// Constructor.
   TAO_RSE_Reset_Visitor ();
 
   ~TAO_RSE_Reset_Visitor () override {}

@@ -59,7 +59,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class Handler : public POA_A::AMI_AMI_TestHandler
 {
 public:
-  /// Constructor.
   Handler () : reply_count_ (0) {};
 
   ~Handler () override = default;

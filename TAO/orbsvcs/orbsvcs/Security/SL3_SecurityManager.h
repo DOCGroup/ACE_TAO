@@ -37,7 +37,6 @@ namespace TAO
       SecurityManager (SecurityManager &&) = delete;
       SecurityManager &operator= (SecurityManager const &) = delete;
       SecurityManager &operator= (SecurityManager &&) = delete;
-      /// Constructor
       SecurityManager (SecurityLevel3::CredentialsCurator_ptr cc);
 
       /**

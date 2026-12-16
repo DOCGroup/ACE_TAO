@@ -28,7 +28,6 @@ class TAO_Notify_ProxyConsumer;
 class TAO_Notify_Serv_Export TAO_Notify_SequencePushSupplier : public TAO_Notify_Supplier
 {
 public:
-  /// Constructor
   TAO_Notify_SequencePushSupplier (TAO_Notify_ProxyConsumer* proxy);
 
   ~TAO_Notify_SequencePushSupplier () override;

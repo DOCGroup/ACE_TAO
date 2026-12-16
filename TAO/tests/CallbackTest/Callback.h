@@ -9,7 +9,6 @@ class Callback
   : public virtual POA_Test::Callback
 {
 public:
-  /// Constructor
   Callback (CORBA::ORB_ptr orb);
   Callback (Callback const &) = delete;
   Callback (Callback &&) = delete;

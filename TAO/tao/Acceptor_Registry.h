@@ -56,7 +56,6 @@ public:
   TAO_Acceptor_Registry &operator= (TAO_Acceptor_Registry const &) = delete;
   TAO_Acceptor_Registry (TAO_Acceptor_Registry &&) = delete;
   TAO_Acceptor_Registry &operator= (TAO_Acceptor_Registry &&) = delete;
-  ///  Default constructor.
   TAO_Acceptor_Registry () = default;
 
   ~TAO_Acceptor_Registry ();

@@ -18,7 +18,6 @@ public:
   Receiver_Callback &operator= (Receiver_Callback const &) = delete;
   Receiver_Callback (Receiver_Callback &&) = delete;
   Receiver_Callback &operator= (Receiver_Callback &&) = delete;
-  /// Constructor.
 
   /// Method that is called when there is data to be received from a
   /// sender.
@@ -59,7 +58,6 @@ class Receiver
 {
 public:
   Receiver ();
-  /// Constructor
 
   ~Receiver ();
   Receiver (Receiver const &) = delete;

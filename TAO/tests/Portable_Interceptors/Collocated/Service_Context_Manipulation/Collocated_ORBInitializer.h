@@ -23,7 +23,6 @@ class Collocated_ORBInitializer :
   public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor
   Collocated_ORBInitializer ();
   Collocated_ORBInitializer (Collocated_ORBInitializer const &) = delete;
   Collocated_ORBInitializer (Collocated_ORBInitializer &&) = delete;

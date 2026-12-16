@@ -65,7 +65,6 @@ namespace TAO
     using RegistryType_Iterator = ACE_Hash_Map_Iterator<ACE_CString, RoleInfo *, MapMutex>;
 
   public:
-    /// Constructor
     PG_FactoryRegistry (char const * name = "FactoryRegistry");
 
     ~PG_FactoryRegistry () override;

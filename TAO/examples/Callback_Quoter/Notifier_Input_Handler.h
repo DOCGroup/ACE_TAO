@@ -27,7 +27,6 @@
 class Notifier_Input_Handler : public ACE_Event_Handler
 {
 public:
-  /// Constructor.
   Notifier_Input_Handler ();
 
   ~Notifier_Input_Handler ();

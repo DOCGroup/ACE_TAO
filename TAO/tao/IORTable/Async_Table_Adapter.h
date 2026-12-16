@@ -26,7 +26,6 @@ public:
   TAO_Async_Table_Adapter &operator= (TAO_Async_Table_Adapter const &) = delete;
   TAO_Async_Table_Adapter (TAO_Async_Table_Adapter &&) = delete;
   TAO_Async_Table_Adapter &operator= (TAO_Async_Table_Adapter &&) = delete;
-  /// Constructor
   TAO_Async_Table_Adapter (TAO_ORB_Core &orb_core);
 
   ~TAO_Async_Table_Adapter () override;

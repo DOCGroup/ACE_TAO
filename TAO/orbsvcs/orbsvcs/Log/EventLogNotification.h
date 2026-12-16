@@ -43,7 +43,6 @@ public:
   TAO_EventLogNotification (TAO_EventLogNotification &&) = delete;
   TAO_EventLogNotification & operator= (TAO_EventLogNotification const &) = delete;
   TAO_EventLogNotification & operator= (TAO_EventLogNotification &&) = delete;
-  /// Constructor.
   TAO_EventLogNotification (CosEventChannelAdmin::EventChannel_ptr event_channel);
 
   ~TAO_EventLogNotification () override;

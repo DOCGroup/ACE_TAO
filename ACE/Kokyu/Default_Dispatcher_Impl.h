@@ -59,7 +59,6 @@ namespace Kokyu
   class Shutdown_Task_Command : public Dispatch_Command
   {
   public:
-    /// Constructor
     Shutdown_Task_Command (ACE_Allocator *mb_allocator = nullptr);
 
     /// Command callback

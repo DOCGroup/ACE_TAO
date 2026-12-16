@@ -36,7 +36,6 @@ public:
   TAO_EC_Type_Filter (TAO_EC_Type_Filter &&) = delete;
   TAO_EC_Type_Filter& operator= (TAO_EC_Type_Filter const &) = delete;
   TAO_EC_Type_Filter& operator= (TAO_EC_Type_Filter &&) = delete;
-  /// Constructor.
   TAO_EC_Type_Filter (RtecEventComm::EventHeader const& header);
 
   // = The TAO_EC_Filter methods, please check the documentation in

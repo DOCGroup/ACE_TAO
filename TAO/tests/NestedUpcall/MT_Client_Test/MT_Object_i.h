@@ -21,7 +21,6 @@
 class MT_Object_i : public POA_MT_Object
 {
 public:
-  /// Constructor.
   MT_Object_i ();
 
   ~MT_Object_i () override;

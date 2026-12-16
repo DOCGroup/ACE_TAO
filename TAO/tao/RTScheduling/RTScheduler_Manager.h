@@ -32,7 +32,6 @@ public:
   void operator= (TAO_RTScheduler_Manager &&) = delete;
   TAO_RTScheduler_Manager () = default;
 
-  /// Constructor.
   TAO_RTScheduler_Manager (TAO_ORB_Core* orb);
 
   void rtscheduler (RTScheduling::Scheduler_ptr rtscheduler);

@@ -20,7 +20,6 @@
 class Notifier_Server
 {
 public:
-  /// Constructor.
   Notifier_Server ();
 
   ~Notifier_Server ();

@@ -21,7 +21,6 @@ class TAO_Notify_ThreadPool_Supplier;
 class TAO_Notify_ThreadPool_Supplier_Client : public ACE_Task_Base
 {
 public:
-  /// Constructor
   TAO_Notify_ThreadPool_Supplier_Client (TAO_Notify_ORB_Objects& orb_objects);
 
   ~TAO_Notify_ThreadPool_Supplier_Client () override;

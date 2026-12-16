@@ -156,10 +156,8 @@ class TAO_AV_Export MMDevice_Map_Hash_Key
 public:
   MMDevice_Map_Hash_Key ();
 
-  /// constructor.
   MMDevice_Map_Hash_Key (AVStreams::MMDevice_ptr mmdevice);
 
-  /// copy constructor.
   MMDevice_Map_Hash_Key (MMDevice_Map_Hash_Key const&);
 
   ~MMDevice_Map_Hash_Key ();

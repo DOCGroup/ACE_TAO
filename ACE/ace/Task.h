@@ -61,7 +61,6 @@ class ACE_Export ACE_Task_Base : public ACE_Service_Object
 public:
   ACE_Task_Base &operator= (const ACE_Task_Base &) = delete;
   ACE_Task_Base (const ACE_Task_Base &) = delete;
-  /// Constructor.
   ACE_Task_Base (ACE_Thread_Manager * = nullptr);
 
   ~ACE_Task_Base () override;

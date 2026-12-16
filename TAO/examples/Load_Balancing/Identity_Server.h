@@ -29,7 +29,6 @@
 class Identity_Server
 {
 public:
-  /// Default constructor.
   Identity_Server ();
 
   ~Identity_Server ();

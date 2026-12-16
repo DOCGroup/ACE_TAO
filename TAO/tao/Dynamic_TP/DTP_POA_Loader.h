@@ -29,7 +29,6 @@ public:
   TAO_DTP_POA_Loader &operator= (TAO_DTP_POA_Loader const &) = delete;
   TAO_DTP_POA_Loader (TAO_DTP_POA_Loader &&) = delete;
   TAO_DTP_POA_Loader &operator= (TAO_DTP_POA_Loader &&) = delete;
-  /// Constructor.
   TAO_DTP_POA_Loader ();
 
   ~TAO_DTP_POA_Loader () override;

@@ -219,7 +219,6 @@ public:
   TAO_Literal_Constraint (CORBA::Double doub);
   TAO_Literal_Constraint (char const* str);
 
-  /// Copy constructor
   TAO_Literal_Constraint (TAO_Literal_Constraint const& lit);
 
   ~TAO_Literal_Constraint () override;

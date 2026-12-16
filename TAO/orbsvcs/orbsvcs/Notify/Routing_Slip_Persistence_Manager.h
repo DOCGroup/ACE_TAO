@@ -52,7 +52,6 @@ public:
   /// A code to indicate the type of block in persistent storage.
   using Block_Type = ACE_UINT16;
 
-  /// The constructor.
   Routing_Slip_Persistence_Manager(Standard_Event_Persistence_Factory* factory);
 
   ~Routing_Slip_Persistence_Manager();

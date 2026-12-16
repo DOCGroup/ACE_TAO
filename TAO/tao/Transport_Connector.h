@@ -54,7 +54,6 @@ class TAO_Export TAO_Connector
 {
 public:
   TAO_Connector () = delete;
-  /// Default constructor.
   TAO_Connector (CORBA::ULong tag);
 
   virtual ~TAO_Connector ();

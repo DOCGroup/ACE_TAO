@@ -34,7 +34,6 @@
 class Cubit_Server
 {
 public:
-  /// Default constructor
   Cubit_Server ();
 
   ~Cubit_Server ();

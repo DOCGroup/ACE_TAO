@@ -74,7 +74,6 @@ public:
   using poa_name_var = PortableServer::ObjectId_var;
   using poa_name_out = PortableServer::ObjectId_out;
 
-  /// Constructor.
   TAO_Object_Adapter (TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters const &creation_parameters,
                       TAO_ORB_Core &orb_core);
 

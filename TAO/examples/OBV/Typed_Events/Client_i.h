@@ -27,7 +27,6 @@ CORBA::Float random_number (double min, double max);
 class Checkpoint_Client_i
 {
 public:
-  /// Constructor
   Checkpoint_Client_i ();
 
   virtual  ~Checkpoint_Client_i ();

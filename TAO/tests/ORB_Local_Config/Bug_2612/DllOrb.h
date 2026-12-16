@@ -20,7 +20,6 @@ class DllOrb_Export DllOrb
   public ACE_Task_Base
 {
   public:
-    /// Default constructor.
     DllOrb (int nthreads = 1);
 
     ~DllOrb () noexcept override;

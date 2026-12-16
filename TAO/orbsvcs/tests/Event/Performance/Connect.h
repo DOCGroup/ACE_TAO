@@ -32,7 +32,6 @@
 class EC_Connect : public EC_Driver
 {
 public:
-  /// Constructor
   EC_Connect ();
   EC_Connect (EC_Connect const &) = delete;
   EC_Connect (EC_Connect&&) = delete;

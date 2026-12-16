@@ -33,7 +33,6 @@ namespace TAO
   {
   public:
     Transport_Timer () = delete;
-    /// Constructor
     /**
     * @param transport The adaptee
     */

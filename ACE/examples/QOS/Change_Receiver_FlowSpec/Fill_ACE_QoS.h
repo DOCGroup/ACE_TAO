@@ -25,7 +25,6 @@ public:
   using FLOW_SPEC_HASH_MAP = ACE_Hash_Map_Manager<ACE_CString, ACE_Flow_Spec *, ACE_Null_Mutex>;
 
   //Initialization and termination methods.
-  /// constructor.
   Fill_ACE_QoS ();
 
   ~Fill_ACE_QoS ();

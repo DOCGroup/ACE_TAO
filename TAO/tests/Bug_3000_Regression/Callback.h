@@ -9,7 +9,6 @@ class Callback
   : public virtual POA_Test::Callback
 {
 public:
-  /// Constructor
   Callback ();
   Callback (Callback const &) = delete;
   Callback &operator= (Callback const &) = delete;

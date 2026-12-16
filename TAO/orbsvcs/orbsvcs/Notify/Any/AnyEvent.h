@@ -30,7 +30,6 @@ class TAO_Notify_Serv_Export TAO_Notify_AnyEvent_No_Copy : public TAO_Notify_Eve
 {
   friend class TAO_Notify_Builder;
 public:
-  /// Constructor
   TAO_Notify_AnyEvent_No_Copy (CORBA::Any const &event);
 
   ~TAO_Notify_AnyEvent_No_Copy () override;
@@ -91,7 +90,6 @@ protected:
 class TAO_Notify_Serv_Export TAO_Notify_AnyEvent : public TAO_Notify_AnyEvent_No_Copy
 {
 public:
-  /// Constructor
   TAO_Notify_AnyEvent (CORBA::Any const &event);
 
   ~TAO_Notify_AnyEvent () override;

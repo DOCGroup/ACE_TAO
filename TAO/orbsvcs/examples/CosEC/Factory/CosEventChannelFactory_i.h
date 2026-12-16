@@ -20,7 +20,6 @@ class TAO_CosEventChannelFactory_i :
   public virtual POA_CosEventChannelFactory::ChannelFactory
 {
 public:
-  /// Constructor.
   TAO_CosEventChannelFactory_i ();
 
   ~TAO_CosEventChannelFactory_i () override = default;

@@ -51,7 +51,6 @@ namespace CORBA
   {
   public:
     ServerRequest () = delete;
-    /// Constructor.
     ServerRequest (TAO_ServerRequest &orb_server_request);
 
     ~ServerRequest ();

@@ -35,7 +35,6 @@ extern "C" STATUS vmeDevCreate (char *);
 class Client_i : public virtual MT_Priority
 {
 public:
-  ///constructor.
   Client_i ();
 
   ~Client_i () override;

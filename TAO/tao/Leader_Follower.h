@@ -312,7 +312,6 @@ public:
   TAO_LF_Client_Thread_Helper &operator= (TAO_LF_Client_Thread_Helper const &) = delete;
   TAO_LF_Client_Thread_Helper (TAO_LF_Client_Thread_Helper &&) = delete;
   TAO_LF_Client_Thread_Helper &operator= (TAO_LF_Client_Thread_Helper &&) = delete;
-  /// Constructor
   TAO_LF_Client_Thread_Helper (TAO_Leader_Follower &leader_follower);
 
   ~TAO_LF_Client_Thread_Helper ();
@@ -330,7 +329,6 @@ public:
   TAO_LF_Client_Leader_Thread_Helper &operator= (TAO_LF_Client_Leader_Thread_Helper const &) = delete;
   TAO_LF_Client_Leader_Thread_Helper (TAO_LF_Client_Leader_Thread_Helper &&) = delete;
   TAO_LF_Client_Leader_Thread_Helper &operator= (TAO_LF_Client_Leader_Thread_Helper &&) = delete;
-  /// Constructor
   TAO_LF_Client_Leader_Thread_Helper (TAO_Leader_Follower &leader_follower);
 
   ~TAO_LF_Client_Leader_Thread_Helper ();

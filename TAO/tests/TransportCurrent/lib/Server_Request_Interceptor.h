@@ -42,7 +42,6 @@ namespace Test
       public virtual ::CORBA::LocalObject
   {
   public:
-    /// Constructor.
     Server_Request_Interceptor (char const*orb_id, TEST test);
 
     ~Server_Request_Interceptor () override;

@@ -20,7 +20,6 @@
 class Grid_i: public POA_Grid
 {
 public:
-  /// Constructor
   Grid_i ();
 
   Grid_i (CORBA::Short,
@@ -82,7 +81,6 @@ private:
 class Grid_Factory_i : public POA_Grid_Factory
 {
 public:
-  /// Constructor.
   Grid_Factory_i ();
 
   ~Grid_Factory_i () override;

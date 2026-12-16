@@ -25,7 +25,6 @@
 class Checkpoint_Client_i
 {
 public:
-  /// Constructor
   Checkpoint_Client_i ();
 
   virtual ~Checkpoint_Client_i ();

@@ -22,7 +22,6 @@ class My_Test_Object :
   public virtual POA_Test_Object
 {
 public:
-  /// Constructor.
   My_Test_Object (CORBA::Short id = 0);
 
   ~My_Test_Object ();

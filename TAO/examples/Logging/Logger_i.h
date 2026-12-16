@@ -21,7 +21,6 @@
 class Logger_i : public virtual POA_Logger
 {
 public:
-  /// constructor
   Logger_i (const char* name);
 
   ~Logger_i () override;
@@ -78,7 +77,6 @@ private:
 class Logger_Factory_i : public virtual POA_Logger_Factory
 {
 public:
-  /// Constructor.
   Logger_Factory_i ();
 
   ~Logger_Factory_i () override;

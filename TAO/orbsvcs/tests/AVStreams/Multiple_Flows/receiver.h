@@ -24,7 +24,6 @@
 class Receiver_Callback : public TAO_AV_Callback
 {
 public:
-  /// Constructor.
   Receiver_Callback ();
   Receiver_Callback (Receiver_Callback const &) = delete;
   Receiver_Callback &operator= (Receiver_Callback const &) = delete;
@@ -87,7 +86,6 @@ public:
 class Receiver
 {
 public:
-  /// Constructor
   Receiver ();
 
   ~Receiver ();

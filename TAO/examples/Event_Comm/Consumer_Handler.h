@@ -26,7 +26,6 @@
 class Consumer_Handler
 {
 public:
-  /// Constructor.
   Consumer_Handler ();
 
  virtual ~Consumer_Handler () = default;

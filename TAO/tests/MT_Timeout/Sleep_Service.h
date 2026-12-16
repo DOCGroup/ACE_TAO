@@ -9,7 +9,6 @@ class Sleep_Service
   : public virtual POA_Test::Sleep_Service
 {
 public:
-  /// Constructor
   Sleep_Service (CORBA::ORB_ptr orb);
   Sleep_Service (Sleep_Service const&) = delete;
   Sleep_Service (Sleep_Service&&) = delete;

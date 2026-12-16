@@ -21,7 +21,6 @@
 class Basic
 {
 public:
-  /// Constructor.
   Basic ();
 
   ~Basic ();

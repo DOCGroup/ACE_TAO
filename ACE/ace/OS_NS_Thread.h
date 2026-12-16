@@ -946,7 +946,6 @@ private:
 class ACE_TSS_Ref
 {
 public:
-  /// Constructor
   ACE_TSS_Ref (ACE_thread_t id);
 
   ACE_TSS_Ref ();

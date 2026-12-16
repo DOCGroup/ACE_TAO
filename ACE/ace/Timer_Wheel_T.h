@@ -36,7 +36,6 @@ public:
   using Wheel = ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>;
   using Node = ACE_Timer_Node_T<TYPE>;
 
-  /// Constructor
   ACE_Timer_Wheel_Iterator_T (Wheel &);
 
   ~ACE_Timer_Wheel_Iterator_T () override;
