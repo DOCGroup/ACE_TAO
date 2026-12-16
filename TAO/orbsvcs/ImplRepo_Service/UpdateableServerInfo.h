@@ -34,7 +34,8 @@ public:
                        const Server_Info_Ptr& si,
                        bool reset_start_count = false);
 
-  UpdateableServerInfo(UpdateableServerInfo& other );
+  /// Share the server record and take responsibility for any pending update.
+  UpdateableServerInfo (UpdateableServerInfo &other);
 
   /// Destructor (updates repo if needed)
   ~UpdateableServerInfo();
@@ -62,7 +63,7 @@ public:
   bool null() const;
 
 private:
-  const UpdateableServerInfo& operator=(const UpdateableServerInfo& );
+  UpdateableServerInfo &operator= (UpdateableServerInfo const &) = delete;
 
   /// The repo
   Repository_Ptr repo_;
@@ -71,7 +72,7 @@ private:
   Server_Info_Ptr si_;
 
   /// The server info has changes and needs to be updated to the repo
-  bool needs_update_;
+  bool needs_update_ {};
 };
 
 #endif /* UPDATEABLE_SERVER_INFO_H */

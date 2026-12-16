@@ -2,12 +2,13 @@
 #include "Locator_Repository.h"
 #include "UpdateableServerInfo.h"
 
+#include <utility>
+
 UpdateableServerInfo::UpdateableServerInfo (const Repository_Ptr& repo,
                                             ACE_CString const& name,
                                             int pid)
 : repo_(repo),
-  si_(repo->get_active_server (name,pid)),
-  needs_update_(false)
+  si_(repo->get_active_server (name,pid))
 {
 }
 
@@ -15,8 +16,7 @@ UpdateableServerInfo::UpdateableServerInfo (const Repository_Ptr& repo,
                                             const Server_Info_Ptr& si,
                                             bool reset_start_count)
 : repo_(repo),
-  si_(si),
-  needs_update_(false)
+  si_(si)
 {
   if (reset_start_count)
     {
@@ -25,12 +25,11 @@ UpdateableServerInfo::UpdateableServerInfo (const Repository_Ptr& repo,
     }
 }
 
-UpdateableServerInfo::UpdateableServerInfo (UpdateableServerInfo& other)
-  :repo_ (other.repo_),
-   si_ (other.si_),
-   needs_update_(other.needs_update_)
+UpdateableServerInfo::UpdateableServerInfo (UpdateableServerInfo &other)
+  : repo_ (other.repo_)
+  , si_ (other.si_)
+  , needs_update_ (std::exchange (other.needs_update_, false))
 {
-  other.needs_update_ = false;
 }
 
 UpdateableServerInfo::~UpdateableServerInfo ()
