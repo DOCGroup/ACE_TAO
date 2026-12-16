@@ -9,6 +9,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_stdlib.h"
+#include <memory>
 
 
 Log_Wrapper::Log_Wrapper ()
@@ -33,7 +34,7 @@ Log_Wrapper::open (const int port, char const *mcast_addr)
   if ((host_info = ACE_OS::gethostbyname (host_data.nodename)) == 0)
     return -1;
   else
-    ACE_OS::memcpy ((char *) &this->log_msg_.host,
+    ACE_OS::memcpy ((char *) std::addressof (this->log_msg_.host),
                     (char *) host_info->h_addr,
                     host_info->h_length);
 
@@ -63,7 +64,7 @@ Log_Wrapper::log_message (Log_Priority type, char *message)
   this->log_msg_.sequence_number = ACE_HTONL(sequence_number_);
 
   iovec iovp[2];
-  iovp[0].iov_base = reinterpret_cast<char*> (&log_msg_);
+  iovp[0].iov_base = reinterpret_cast<char*> (std::addressof (log_msg_));
   iovp[0].iov_len  = sizeof (log_msg_);
   iovp[1].iov_base = message;
   iovp[1].iov_len  = log_msg_.msg_length;

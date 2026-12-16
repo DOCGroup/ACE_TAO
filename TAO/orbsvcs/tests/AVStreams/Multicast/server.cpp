@@ -1,4 +1,5 @@
 #include "server.h"
+#include <memory>
 
 int done = 0;
 
@@ -84,7 +85,7 @@ Server::init (int argc,
 
       // Register the video mmdevice object with the ORB
       ACE_NEW_RETURN (this->mmdevice_,
-                      TAO_MMDevice (&this->reactive_strategy_),
+                      TAO_MMDevice (std::addressof (this->reactive_strategy_)),
                       -1);
 
       // Register the mmdevice with the naming service.

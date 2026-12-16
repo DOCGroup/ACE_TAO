@@ -1,5 +1,6 @@
 // Name_Space.cpp
 #include "ace/Name_Space.h"
+#include <memory>
 #include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_stdlib.h"
@@ -48,7 +49,7 @@ ACE_Name_Binding::operator = (ACE_Name_Binding const &s)
 {
   ACE_TRACE ("ACE_Name_Binding::operator =");
 
-  if (this != &s)
+  if (this != std::addressof (s))
     {
 #if defined (ACE_HAS_ALLOC_HOOKS)
       ACE_Allocator::instance()->free ((void *) this->type_);

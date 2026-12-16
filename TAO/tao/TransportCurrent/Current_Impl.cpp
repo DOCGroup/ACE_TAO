@@ -10,6 +10,7 @@
 #include "tao/Transport_Selection_Guard.h"
 #include "tao/TransportCurrent/Current_Loader.h"
 #include "tao/TransportCurrent/Current_Impl.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -50,7 +51,7 @@ namespace TAO
 
       TAO_Transport const* t = this->transport ();
 
-      return (t == nullptr || t->stats () == nullptr) ? &dummy_transport_stats : t->stats ();
+      return (t == nullptr || t->stats () == nullptr) ? std::addressof (dummy_transport_stats) : t->stats ();
     }
 
     CORBA::Long Current_Impl::id ()

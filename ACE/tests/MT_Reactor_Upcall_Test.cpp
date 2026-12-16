@@ -19,6 +19,7 @@
 #include "ace/Task.h"
 #include "ace/Get_Opt.h"
 #include "ace/ACE.h"
+#include <memory>
 
 
 int number_of_event_loop_threads = 3;
@@ -72,7 +73,7 @@ public:
 };
 
 Handler::Handler (ACE_Reactor &reactor)
-  : ACE_Event_Handler (&reactor),
+  : ACE_Event_Handler (std::addressof (reactor)),
     number_of_messages_read_ (0),
     shutdown_ (1)
 {
@@ -332,7 +333,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing TP Reactor\n")));
 
   ACE_TP_Reactor tp_reactor_impl;
-  ACE_Reactor tp_reactor (&tp_reactor_impl);
+  ACE_Reactor tp_reactor (std::addressof (tp_reactor_impl));
 
   test_reactor_upcall (tp_reactor);
 
@@ -342,7 +343,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   ACE_Dev_Poll_Reactor dev_poll_reactor_impl;
   dev_poll_reactor_impl.restart (true);
-  ACE_Reactor dev_poll_reactor (&dev_poll_reactor_impl);
+  ACE_Reactor dev_poll_reactor (std::addressof (dev_poll_reactor_impl));
 
   test_reactor_upcall (dev_poll_reactor);
 
@@ -354,7 +355,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing WFMO Reactor\n")));
 
   ACE_WFMO_Reactor wfmo_reactor_impl;
-  ACE_Reactor wfmo_reactor (&wfmo_reactor_impl);
+  ACE_Reactor wfmo_reactor (std::addressof (wfmo_reactor_impl));
 
   test_reactor_upcall (wfmo_reactor);
 

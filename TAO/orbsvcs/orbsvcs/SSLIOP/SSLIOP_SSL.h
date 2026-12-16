@@ -19,6 +19,7 @@
 
 #include <openssl/ssl.h>
 #include <openssl/crypto.h>
+#include <memory>
 
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -51,7 +52,7 @@ namespace TAO
       /// Perform deep copy of the given OpenSSL structure.
       static ::SSL * copy (::SSL const & st)
       {
-        return ::SSL_dup (const_cast< ::SSL * > (&st));
+        return ::SSL_dup (const_cast< ::SSL * > (std::addressof (st)));
       }
 
       /// Decrease the reference count on the given OpenSSL

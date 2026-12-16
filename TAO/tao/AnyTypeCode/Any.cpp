@@ -14,6 +14,7 @@
 #include "ace/OS_NS_wchar.h"
 #include "ace/OS_Memory.h"
 #include <cstring>
+#include <memory>
 
 #if !defined (__ACE_INLINE__)
 # include "tao/AnyTypeCode/Any.inl"
@@ -289,25 +290,25 @@ operator<< (std::ostream &strm, CORBA::Any const &)
 void
 CORBA::Any::operator<<= (CORBA::Any::from_boolean b)
 {
-  TAO::Any_Basic_Impl::insert (*this, CORBA::_tc_boolean, &b.val_);
+  TAO::Any_Basic_Impl::insert (*this, CORBA::_tc_boolean, std::addressof (b.val_));
 }
 
 void
 CORBA::Any::operator<<= (CORBA::Any::from_octet o)
 {
-  TAO::Any_Basic_Impl::insert (*this, CORBA::_tc_octet, &o.val_);
+  TAO::Any_Basic_Impl::insert (*this, CORBA::_tc_octet, std::addressof (o.val_));
 }
 
 void
 CORBA::Any::operator<<= (CORBA::Any::from_char c)
 {
-  TAO::Any_Basic_Impl::insert (*this, CORBA::_tc_char, &c.val_);
+  TAO::Any_Basic_Impl::insert (*this, CORBA::_tc_char, std::addressof (c.val_));
 }
 
 void
 CORBA::Any::operator<<= (CORBA::Any::from_wchar wc)
 {
-  TAO::Any_Basic_Impl::insert (*this, CORBA::_tc_wchar, &wc.val_);
+  TAO::Any_Basic_Impl::insert (*this, CORBA::_tc_wchar, std::addressof (wc.val_));
 }
 
 void
@@ -355,55 +356,55 @@ namespace CORBA
 void
 operator<<= (CORBA::Any &any, CORBA::Short s)
 {
-  TAO::Any_Basic_Impl::insert (any, CORBA::_tc_short, &s);
+  TAO::Any_Basic_Impl::insert (any, CORBA::_tc_short, std::addressof (s));
 }
 
 void
 operator<<= (CORBA::Any &any, CORBA::UShort us)
 {
-  TAO::Any_Basic_Impl::insert (any, CORBA::_tc_ushort, &us);
+  TAO::Any_Basic_Impl::insert (any, CORBA::_tc_ushort, std::addressof (us));
 }
 
 void
 operator<<= (CORBA::Any &any, CORBA::Long l)
 {
-  TAO::Any_Basic_Impl::insert (any, CORBA::_tc_long, &l);
+  TAO::Any_Basic_Impl::insert (any, CORBA::_tc_long, std::addressof (l));
 }
 
 void
 operator<<= (CORBA::Any &any, CORBA::ULong ul)
 {
-  TAO::Any_Basic_Impl::insert (any, CORBA::_tc_ulong, &ul);
+  TAO::Any_Basic_Impl::insert (any, CORBA::_tc_ulong, std::addressof (ul));
 }
 
 void
 operator<<= (CORBA::Any &any, CORBA::LongLong ll)
 {
-  TAO::Any_Basic_Impl::insert (any, CORBA::_tc_longlong, &ll);
+  TAO::Any_Basic_Impl::insert (any, CORBA::_tc_longlong, std::addressof (ll));
 }
 
 void
 operator<<= (CORBA::Any &any, CORBA::ULongLong ull)
 {
-  TAO::Any_Basic_Impl::insert (any, CORBA::_tc_ulonglong, &ull);
+  TAO::Any_Basic_Impl::insert (any, CORBA::_tc_ulonglong, std::addressof (ull));
 }
 
 void
 operator<<= (CORBA::Any &any, CORBA::Float f)
 {
-  TAO::Any_Basic_Impl::insert (any, CORBA::_tc_float, &f);
+  TAO::Any_Basic_Impl::insert (any, CORBA::_tc_float, std::addressof (f));
 }
 
 void
 operator<<= (CORBA::Any &any, CORBA::Double d)
 {
-  TAO::Any_Basic_Impl::insert (any, CORBA::_tc_double, &d);
+  TAO::Any_Basic_Impl::insert (any, CORBA::_tc_double, std::addressof (d));
 }
 
 void
 operator<<= (CORBA::Any &any, CORBA::LongDouble ld)
 {
-  TAO::Any_Basic_Impl::insert (any, CORBA::_tc_longdouble, &ld);
+  TAO::Any_Basic_Impl::insert (any, CORBA::_tc_longdouble, std::addressof (ld));
 }
 
 /// Insertion of Any - copying.
@@ -432,7 +433,7 @@ void
 operator<<= (CORBA::Any &any, CORBA::TypeCode_ptr tc)
 {
   CORBA::TypeCode_ptr dup = CORBA::TypeCode::_duplicate (tc);
-  any <<= &dup;
+  any <<= std::addressof (dup);
 }
 
 /// Insertion of TypeCode - non-copying.
@@ -451,7 +452,7 @@ void
 operator<<= (CORBA::Any &any, CORBA::Object_ptr const obj)
 {
   CORBA::Object_ptr dup = CORBA::Object::_duplicate (obj);
-  any <<= &dup;
+  any <<= std::addressof (dup);
 }
 
 /// Insertion of CORBA object - non-copying.
@@ -530,25 +531,25 @@ operator <<= (CORBA::Any &, std::wstring *)
 CORBA::Boolean
 CORBA::Any::operator>>= (CORBA::Any::to_boolean b) const
 {
-  return TAO::Any_Basic_Impl::extract (*this, CORBA::_tc_boolean, &b.ref_);
+  return TAO::Any_Basic_Impl::extract (*this, CORBA::_tc_boolean, std::addressof (b.ref_));
 }
 
 CORBA::Boolean
 CORBA::Any::operator>>= (CORBA::Any::to_octet o) const
 {
-  return TAO::Any_Basic_Impl::extract (*this, CORBA::_tc_octet, &o.ref_);
+  return TAO::Any_Basic_Impl::extract (*this, CORBA::_tc_octet, std::addressof (o.ref_));
 }
 
 CORBA::Boolean
 CORBA::Any::operator>>= (CORBA::Any::to_char c) const
 {
-  return TAO::Any_Basic_Impl::extract (*this, CORBA::_tc_char, &c.ref_);
+  return TAO::Any_Basic_Impl::extract (*this, CORBA::_tc_char, std::addressof (c.ref_));
 }
 
 CORBA::Boolean
 CORBA::Any::operator>>= (CORBA::Any::to_wchar wc) const
 {
-  return TAO::Any_Basic_Impl::extract (*this, CORBA::_tc_wchar, &wc.ref_);
+  return TAO::Any_Basic_Impl::extract (*this, CORBA::_tc_wchar, std::addressof (wc.ref_));
 }
 
 CORBA::Boolean

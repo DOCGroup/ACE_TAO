@@ -1,4 +1,5 @@
 #include "ace/Log_Msg.h"
+#include <memory>
 #include "ace/Process_Manager.h"
 #include "ace/Reactor.h"
 
@@ -55,7 +56,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // Register handler to be called when these processes exit.
   for (int i = 0; i < NCHILDREN; i++)
-    pm.register_handler (&handler, pids[i]);
+    pm.register_handler (std::addressof (handler), pids[i]);
 
   // Run the reactor event loop waiting for events to occur.
   ACE_Reactor::instance ()->run_reactor_event_loop ();

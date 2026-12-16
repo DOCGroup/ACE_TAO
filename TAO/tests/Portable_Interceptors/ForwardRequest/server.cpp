@@ -7,6 +7,7 @@
 #include "tao/ORBInitializer_Registry.h"
 #include "tao/AnyTypeCode/AnyTypeCode_Adapter_Impl.h"
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 
 ACE_TCHAR const *ior1_file = 0;
 ACE_TCHAR const *ior2_file = 0;
@@ -99,7 +100,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                               policies);
 
       PortableServer::ObjectId_var oid1 =
-        first_poa->activate_object (&servant1);
+        first_poa->activate_object (std::addressof (servant1));
 
       CORBA::Object_var obj1 =
         first_poa->servant_to_reference (&servant1);
@@ -120,7 +121,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                               policies);
 
       PortableServer::ObjectId_var oid2 =
-        second_poa->activate_object (&servant2);
+        second_poa->activate_object (std::addressof (servant2));
 
       CORBA::Object_var obj2 =
         second_poa->servant_to_reference (&servant2);

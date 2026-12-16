@@ -1,5 +1,6 @@
 #include "Messenger_i.h"
 #include "ace/Get_Opt.h"
+#include <memory>
 
 const ACE_TCHAR *ior_output_file = ACE_TEXT("Messenger.ior");
 
@@ -53,7 +54,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     // Register the servant with the RootPOA, obtain its object
     // reference, stringify it, and write it to a file.
     PortableServer::ObjectId_var oid =
-      poa->activate_object( &messenger_servant);
+      poa->activate_object( std::addressof (messenger_servant));
     CORBA::Object_var messenger_obj = poa->id_to_reference( oid.in());
     CORBA::String_var str = orb->object_to_string( messenger_obj.in());
     FILE *output_file= ACE_OS::fopen (ior_output_file, "w");

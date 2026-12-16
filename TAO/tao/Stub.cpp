@@ -132,7 +132,7 @@ TAO_Stub::add_forward_profiles (TAO_MProfile const &mprofiles,
 
   TAO_MProfile *now_pfiles = this->forward_profiles_;
   if (now_pfiles == nullptr)
-    now_pfiles = &this->base_profiles_;
+    now_pfiles = std::addressof (this->base_profiles_);
 
   ACE_NEW (this->forward_profiles_,
            TAO_MProfile (mprofiles));
@@ -379,7 +379,7 @@ TAO_Stub::forward_back_one ()
 
   // the current profile in this profile list is no
   // longer being forwarded, so set the reference to zero.
-  if (from == &this->base_profiles_)
+  if (from == std::addressof (this->base_profiles_))
     {
       this->base_profiles_.get_current_profile ()->forward_to (nullptr);
       this->forward_profiles_ = nullptr;

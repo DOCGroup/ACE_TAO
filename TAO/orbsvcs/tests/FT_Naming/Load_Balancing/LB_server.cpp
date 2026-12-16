@@ -3,6 +3,7 @@
 
 #include "TestC.h"
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 
 LB_server::LB_server (int argc, ACE_TCHAR **argv)
   : argc_ (argc)
@@ -116,7 +117,7 @@ LB_server::start_orb_and_poa ()
       poa_manager->activate ();
 
       ACE_Time_Value timeout (10);
-      if (name_svc_.init (this->orb_.in (), &timeout) != 0)
+      if (name_svc_.init (this->orb_.in (), std::addressof (timeout)) != 0)
         ACE_ERROR_RETURN ((LM_DEBUG,
                            ACE_TEXT ("LB_server: Could not connect to naming ")
                            ACE_TEXT ("service.\n")),

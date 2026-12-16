@@ -6,6 +6,7 @@
 #endif
 
 #include "ace/Truncate.h"
+#include <memory>
 
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -68,7 +69,7 @@ namespace ACE
     IOS::IOS (std::iostream& stream, StreamBuffer::policy_type* policy)
       : streambuf_ (stream, policy)
       {
-        ace_ios_init (&this->streambuf_);
+        ace_ios_init (std::addressof (this->streambuf_));
       }
 
     IOS::~IOS ()
@@ -83,14 +84,14 @@ namespace ACE
       }
 
     OStream::OStream(std::iostream& stream, StreamBuffer::policy_type* policy)
-      : IOS (stream, policy), std::ostream (&streambuf_)
+      : IOS (stream, policy), std::ostream (std::addressof (streambuf_))
       {
       }
 
     OStream::~OStream() = default;
 
     IStream::IStream(std::iostream& stream, StreamBuffer::policy_type* policy)
-      : IOS (stream, policy), std::istream (&streambuf_)
+      : IOS (stream, policy), std::istream (std::addressof (streambuf_))
       {
       }
 

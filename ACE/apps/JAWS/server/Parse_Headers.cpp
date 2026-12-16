@@ -5,6 +5,7 @@
 #include "ace/OS_NS_strings.h"
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_ctype.h"
+#include <memory>
 
 // Implementation of class Headers
 
@@ -269,7 +270,7 @@ Headers_Map::find (char const * const header) const
   mutable_this->garbage_.header_ = header;
 #if 0
   Headers_Map_Item *mi_ptr = (Headers_Map_Item *)
-    ACE_OS::bsearch (&this->garbage_,
+    ACE_OS::bsearch (std::addressof (this->garbage_),
                      this->map_,
                      this->num_headers_,
                      sizeof (Headers_Map_Item),
@@ -281,14 +282,14 @@ Headers_Map::find (char const * const header) const
   while (i < j-1)
     {
       int k = (i+j)/2;
-      if (Headers_Map::compare (&this->garbage_, this->map_+k) < 0)
+      if (Headers_Map::compare (std::addressof (this->garbage_), this->map_+k) < 0)
         j = k;
       else
         i = k;
     }
 
   Headers_Map_Item *mi_ptr = mutable_this->map_ + i;
-  if (Headers_Map::compare (&this->garbage_, mi_ptr) != 0)
+  if (Headers_Map::compare (std::addressof (this->garbage_), mi_ptr) != 0)
     mi_ptr = 0;
 #endif
 
@@ -311,8 +312,8 @@ Headers_Map::place (char const *const header)
 
   while (i > 0)
     {
-      if (Headers_Map::compare (&this->garbage_,
-                                &this->map_[i - 1]) > 0)
+      if (Headers_Map::compare (std::addressof (this->garbage_),
+                                std::addressof (this->map_[i - 1])) > 0)
         break;
 
       this->map_[i].header_ = this->map_[i - 1].header_;
@@ -328,7 +329,7 @@ Headers_Map::place (char const *const header)
 
   this->garbage_.header_ = 0;
 
-  return &this->map_[i];
+  return std::addressof (this->map_[i]);
 }
 
 int

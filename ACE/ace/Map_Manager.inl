@@ -1,5 +1,6 @@
 #include "ace/Guard_T.h"
 #include "ace/Log_Category.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -260,7 +261,7 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::rend ()
 
 template <class EXT_ID, class INT_ID, class ACE_LOCK> ACE_INLINE
 ACE_Map_Iterator_Base<EXT_ID, INT_ID, ACE_LOCK>::ACE_Map_Iterator_Base (ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK> &mm)
-  : map_man_ (&mm),
+  : map_man_ (std::addressof (mm)),
     next_ (map_man_->occupied_list_id ())
 {
 }
@@ -270,7 +271,7 @@ ACE_Map_Iterator_Base<EXT_ID, INT_ID, ACE_LOCK>::next (ACE_Map_Entry<EXT_ID, INT
 {
   if (this->next_ != this->map_man_->occupied_list_id ())
     {
-      mm = &this->map_man_->search_structure_[this->next_];
+      mm = std::addressof (this->map_man_->search_structure_[this->next_]);
       return 1;
     }
   else
@@ -367,7 +368,7 @@ ACE_Map_Iterator_Base<EXT_ID, INT_ID, ACE_LOCK>::operator!= (ACE_Map_Iterator_Ba
 
 template <class EXT_ID, class INT_ID, class ACE_LOCK> ACE_INLINE
 ACE_Map_Const_Iterator_Base<EXT_ID, INT_ID, ACE_LOCK>::ACE_Map_Const_Iterator_Base (ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK> const &mm)
-  : map_man_ (&mm),
+  : map_man_ (std::addressof (mm)),
     next_ (this->map_man_->occupied_list_id ())
 {
 }
@@ -377,7 +378,7 @@ ACE_Map_Const_Iterator_Base<EXT_ID, INT_ID, ACE_LOCK>::next (ACE_Map_Entry<EXT_I
 {
   if (this->next_ != this->map_man_->occupied_list_id ())
     {
-      mm = &this->map_man_->search_structure_[this->next_];
+      mm = std::addressof (this->map_man_->search_structure_[this->next_]);
       return 1;
     }
   else

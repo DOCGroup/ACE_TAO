@@ -13,6 +13,7 @@
 #include "ace/OS_NS_string.h"
 #include "ace/Truncate.h"
 #include <cstring>
+#include <memory>
 
 #if !defined(__ACE_INLINE__)
 #include "tao/MCAST_Parser.inl"
@@ -181,7 +182,7 @@ TAO_MCAST_Parser::multicast_query (char* & buf,
               if (dgram.set_option (
                     IPPROTO_IPV6,
                     IPV6_MULTICAST_HOPS,
-                    &mcast_ttl_optval,
+                    std::addressof (mcast_ttl_optval),
                     sizeof (mcast_ttl_optval)) != 0)
                 return -1;
             }
@@ -190,7 +191,7 @@ TAO_MCAST_Parser::multicast_query (char* & buf,
           if (dgram.set_option (
                 IPPROTO_IP,
                 IP_MULTICAST_TTL,
-                &mcast_ttl_optval,
+                std::addressof (mcast_ttl_optval),
                 sizeof (mcast_ttl_optval)) != 0)
             result = -1;
 
@@ -211,11 +212,11 @@ TAO_MCAST_Parser::multicast_query (char* & buf,
           iovec iovp[iovcnt];
 
           // The length of service name string.
-          iovp[0].iov_base = (char *) &data_len;
+          iovp[0].iov_base = (char *) std::addressof (data_len);
           iovp[0].iov_len  = sizeof (CORBA::Short);
 
           // The port at which we are listening.
-          iovp[1].iov_base = (char *) &response_port;
+          iovp[1].iov_base = (char *) std::addressof (response_port);
           iovp[1].iov_len  = sizeof (ACE_UINT16);
 
           // The service name string.
@@ -253,7 +254,7 @@ TAO_MCAST_Parser::multicast_query (char* & buf,
               // Accept reply connection from server.
               if (acceptor.accept (stream,
                                    nullptr,
-                                   &tv) == -1)
+                                   std::addressof (tv)) == -1)
                 {
                   if (TAO_debug_level > 0)
                     {
@@ -269,10 +270,10 @@ TAO_MCAST_Parser::multicast_query (char* & buf,
 
                   // IOR length.
                   CORBA::Short ior_len;
-                  result = stream.recv_n (&ior_len,
+                  result = stream.recv_n (std::addressof (ior_len),
                                           sizeof ior_len,
                                           0,
-                                          &tv);
+                                          std::addressof (tv));
                   if (result != (ssize_t)sizeof (ior_len))
                     {
                       if (TAO_debug_level > 0)
@@ -311,7 +312,7 @@ TAO_MCAST_Parser::multicast_query (char* & buf,
                           result = stream.recv_n (buf,
                                                   ior_len,
                                                   0,
-                                                  &tv);
+                                                  std::addressof (tv));
                           if (result == -1)
                             TAOLIB_ERROR ((LM_ERROR,
                                         ACE_TEXT ( "%p\n"),

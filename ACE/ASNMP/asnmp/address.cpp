@@ -32,6 +32,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_ctype.h"
 #include "ace/OS_Memory.h"
+#include <memory>
 
 //======== Abstract Address Class Implementation ==================
 
@@ -332,7 +333,7 @@ int IpAddress::is_broadcast() const
 SnmpSyntax& IpAddress::operator=( SnmpSyntax &val)
 {
   // protect against assignment from itself
-  if ( this == &val )
+  if ( this == std::addressof (val) )
     return *this;
 
   valid_flag = 0;       // will get set 1 if really valid
@@ -361,7 +362,7 @@ SnmpSyntax& IpAddress::operator=( SnmpSyntax &val)
 IpAddress& IpAddress::operator=( IpAddress const &ipaddress)
 {
   // protect against assignment from itself
-  if ( this == &ipaddress )
+  if ( this == std::addressof (ipaddress) )
     return *this;
 
   valid_flag = ipaddress.valid_flag;
@@ -535,7 +536,7 @@ int IpAddress::resolve_to_hostname(in_addr const& quad_addr, char *hostname)
   ACE_OS::memset(&buffer, 0, sizeof(ACE_HOSTENT_DATA));
 
   // reverse lookup (requires in-addr.arpa to be setup in DNS
-  if (ACE_OS::gethostbyaddr_r((char const *)&quad_addr.s_addr, IPV4LEN,
+  if (ACE_OS::gethostbyaddr_r((char const *)std::addressof (quad_addr.s_addr), IPV4LEN,
                           AF_INET, &lookupResult, buffer, &loc_errno)) {
     // verify right type of record
     if (lookupResult.h_addrtype == AF_INET &&
@@ -788,7 +789,7 @@ UdpAddress::~UdpAddress() = default;
 SnmpSyntax& UdpAddress::operator=( SnmpSyntax &val)
 {
   // protect against assignment from itself
-  if ( this == &val )
+  if ( this == std::addressof (val) )
       return *this;
 
   valid_flag=0;         // will get set 1 if really valid
@@ -822,7 +823,7 @@ SnmpSyntax& UdpAddress::operator=( SnmpSyntax &val)
 UdpAddress& UdpAddress::operator=( UdpAddress const &udpaddr)
 {
   // protect against assignment from itself
-  if ( this == &udpaddr )
+  if ( this == std::addressof (udpaddr) )
       return *this;
 
   (IpAddress &)*this = udpaddr; // use ancestor assignment for ipaddr value
@@ -1029,7 +1030,7 @@ void NetbiosAddress::to_octet(OctetStr& octet) const
 NetbiosAddress& NetbiosAddress::operator=( NetbiosAddress const &val)
 {
  // protect against assignment from itself
-  if ( this == &val )
+  if ( this == std::addressof (val) )
       return *this;
 
   valid_flag = 0;         // will set to 1 if really valid
@@ -1065,7 +1066,7 @@ NetbiosAddress::operator char const *() const
 SnmpSyntax& NetbiosAddress::operator=( SnmpSyntax &val)
 {
   // protect against assignment from itself
-  if ( this == &val )
+  if ( this == std::addressof (val) )
       return *this;
 
   valid_flag = 0;         // will set to 1 if really valid
@@ -1184,7 +1185,7 @@ IpxAddress::~IpxAddress() = default;
 SnmpSyntax& IpxAddress::operator=( SnmpSyntax &val)
 {
   // protect against assignment from itself
-  if ( this == &val )
+  if ( this == std::addressof (val) )
       return *this;
 
   valid_flag=0;         // will set to 1 if really valid
@@ -1206,7 +1207,7 @@ SnmpSyntax& IpxAddress::operator=( SnmpSyntax &val)
 IpxAddress& IpxAddress::operator=( IpxAddress const &ipxaddress)
 {
   // protect against assignment from itself
-  if ( this == &ipxaddress )
+  if ( this == std::addressof (ipxaddress) )
       return *this;
 
   valid_flag = ipxaddress.valid_flag;
@@ -1515,7 +1516,7 @@ IpxSockAddress::~IpxSockAddress() = default;
 SnmpSyntax& IpxSockAddress::operator=( SnmpSyntax &val)
 {
   // protect against assignment from itself
-  if ( this == &val )
+  if ( this == std::addressof (val) )
       return *this;
 
   valid_flag=0;         // will set to 1 if really valid
@@ -1548,7 +1549,7 @@ SnmpSyntax& IpxSockAddress::operator=( SnmpSyntax &val)
 IpxSockAddress& IpxSockAddress::operator=( IpxSockAddress const &ipxaddr)
 {
   // protect against assignment from itself
-  if ( this == &ipxaddr )
+  if ( this == std::addressof (ipxaddr) )
       return *this;
 
   (IpxAddress&)*this = ipxaddr;         // use ancestor assignment for ipx addr
@@ -1715,7 +1716,7 @@ SnmpSyntax *MacAddress::clone() const
 MacAddress& MacAddress::operator=( MacAddress const &macaddress)
 {
   // protect against assignment from itself
-  if ( this == &macaddress )
+  if ( this == std::addressof (macaddress) )
       return *this;
 
   valid_flag = macaddress.valid_flag;
@@ -1728,7 +1729,7 @@ MacAddress& MacAddress::operator=( MacAddress const &macaddress)
 SnmpSyntax& MacAddress::operator=( SnmpSyntax &val)
 {
   // protect against assignment from itself
-  if ( this == &val )
+  if ( this == std::addressof (val) )
       return *this;
 
   valid_flag=0;         // will set to 1 if really valid
@@ -2011,7 +2012,7 @@ SnmpSyntax *GenAddress::clone() const
 GenAddress& GenAddress::operator=( GenAddress const &addr)
 {
   // protect against assignment from itself
-  if ( this == &addr )
+  if ( this == std::addressof (addr) )
       return *this;
 
   valid_flag = 0;
@@ -2049,7 +2050,7 @@ GenAddress& GenAddress::operator=( GenAddress const &addr)
 SnmpSyntax& GenAddress::operator=( SnmpSyntax &val)
 {
   // protect against assignment from itself
-  if ( this == &val )
+  if ( this == std::addressof (val) )
       return *this;
 
   valid_flag = 0;               // will get set to 1 if really valid
@@ -2341,7 +2342,7 @@ char const *DecNetAddress::to_string()
 DecNetAddress& DecNetAddress::operator=( DecNetAddress const &decaddr)
 {
   // protect against assignment from itself
-  if ( this == &decaddr )
+  if ( this == std::addressof (decaddr) )
       return *this;
   valid_flag = decaddr.valid_flag;
   if (valid_flag)
@@ -2368,7 +2369,7 @@ SmiUINT32 DecNetAddress::get_syntax()
 SnmpSyntax& DecNetAddress::operator=( SnmpSyntax &val)
 {
   // protect against assignment from itself
-  if ( this == &val )
+  if ( this == std::addressof (val) )
     return *this;
 
   valid_flag = 0;       // will get set 1 if really valid
@@ -2475,7 +2476,7 @@ char const *AppleTalkAddress::to_string()
 AppleTalkAddress& AppleTalkAddress::operator=( AppleTalkAddress const &ataddr)
 {
   // protect against assignment from itself
-  if ( this == &ataddr )
+  if ( this == std::addressof (ataddr) )
       return *this;
   valid_flag = ataddr.valid_flag;
   if (valid_flag)
@@ -2502,7 +2503,7 @@ SmiUINT32 AppleTalkAddress::get_syntax()
 SnmpSyntax& AppleTalkAddress::operator=( SnmpSyntax &val)
 {
   // protect against assignment from itself
-  if ( this == &val )
+  if ( this == std::addressof (val) )
     return *this;
 
   valid_flag = 0;       // will get set 1 if really valid

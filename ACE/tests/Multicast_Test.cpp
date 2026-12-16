@@ -38,6 +38,7 @@
 #include "ace/SString.h"
 #include "ace/Signal.h"
 #include <algorithm>
+#include <memory>
 
 #if defined (ACE_HAS_IP_MULTICAST) && defined (ACE_HAS_THREADS)
 
@@ -491,7 +492,7 @@ MCT_Event_Handler::~MCT_Event_Handler ()
 ACE_SOCK_Dgram_Mcast *
 MCT_Event_Handler::mcast ()
 {
-  return &this->mcast_;
+  return std::addressof (this->mcast_);
 }
 
 int
@@ -923,7 +924,7 @@ run_main (int argc, ACE_TCHAR *argv[])
       ACE_Time_Value max_wait ( config.wait ()/* seconds */);
       ACE_Time_Value wait_time (ACE_OS::gettimeofday () + max_wait);
       ACE_Time_Value *ptime = ACE_BIT_ENABLED (role, MCT_Config::PRODUCER)
-                                ? &wait_time : nullptr;
+                                ? std::addressof (wait_time) : nullptr;
       if (ACE_Thread_Manager::instance ()->wait (ptime) == -1)
         {
           // We will no longer wait for this thread, so we must

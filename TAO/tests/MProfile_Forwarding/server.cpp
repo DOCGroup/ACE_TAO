@@ -2,6 +2,7 @@
 #include "test_i.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 const ACE_TCHAR *ior_output_file = 0;
 
@@ -61,7 +62,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       Simple_Server_i server_impl (orb.in ());
 
       PortableServer::ObjectId_var id =
-        root_poa->activate_object (&server_impl);
+        root_poa->activate_object (std::addressof (server_impl));
 
       CORBA::Object_var object = root_poa->id_to_reference (id.in ());
 

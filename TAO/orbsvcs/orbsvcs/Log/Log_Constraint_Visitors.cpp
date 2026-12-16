@@ -1,5 +1,6 @@
 #include "orbsvcs/Log/Log_Constraint_Visitors.h"
 #include <cstring>
+#include <memory>
 
 #include "ace/ETCL/ETCL_Constraint.h"
 #include "ace/ETCL/ETCL_y.h"
@@ -86,7 +87,7 @@ TAO_Log_Constraint_Visitor::visit_identifier (ETCL_Identifier *ident)
     {
       if (any.impl() != 0)
         {
-          this->queue_.enqueue_head (TAO_ETCL_Literal_Constraint (&any));
+          this->queue_.enqueue_head (TAO_ETCL_Literal_Constraint (std::addressof (any)));
           return_value = 0;
         }
     }
@@ -378,7 +379,7 @@ TAO_Log_Constraint_Visitor::visit_component_assoc (
 
   if (comp == nullptr)
     {
-      TAO_ETCL_Literal_Constraint result (&any);
+      TAO_ETCL_Literal_Constraint result (std::addressof (any));
       this->queue_.enqueue_head (result);
       return 0;
     }
@@ -954,23 +955,23 @@ TAO_Log_Constraint_Visitor::visit_in (
               switch (kind)
               {
                 case CORBA::tk_sequence:
-                  result = this->sequence_does_contain (&component.in (),
+                  result = this->sequence_does_contain (std::addressof (component.in ()),
                                                         left);
                   break;
                 case CORBA::tk_array:
-                  result = this->array_does_contain (&component.in (),
+                  result = this->array_does_contain (std::addressof (component.in ()),
                                                      left);
                   break;
                 case CORBA::tk_struct:
-                  result = this->struct_does_contain (&component.in (),
+                  result = this->struct_does_contain (std::addressof (component.in ()),
                                                       left);
                   break;
                 case CORBA::tk_union:
-                  result = this->union_does_contain (&component.in (),
+                  result = this->union_does_contain (std::addressof (component.in ()),
                                                      left);
                   break;
                 case CORBA::tk_any:
-                  result = this->any_does_contain (&component.in (),
+                  result = this->any_does_contain (std::addressof (component.in ()),
                                                    left);
                   break;
                 default:
@@ -1026,7 +1027,7 @@ TAO_Log_Constraint_Visitor::sequence_does_contain (
 
       for (CORBA::ULong i = 0; i < length; ++i)
         {
-          TAO_ETCL_Literal_Constraint element (&any_seq[i]);
+          TAO_ETCL_Literal_Constraint element (std::addressof (any_seq[i]));
 
           if (item == element)
             {
@@ -1071,7 +1072,7 @@ TAO_Log_Constraint_Visitor::array_does_contain (
 
       for (CORBA::ULong i = 0; i < length; ++i)
         {
-          TAO_ETCL_Literal_Constraint element (&any_seq[i]);
+          TAO_ETCL_Literal_Constraint element (std::addressof (any_seq[i]));
 
           if (item == element)
             {
@@ -1119,7 +1120,7 @@ TAO_Log_Constraint_Visitor::struct_does_contain (
           return false;
         }
 
-          TAO_ETCL_Literal_Constraint element (&members[i].value);
+          TAO_ETCL_Literal_Constraint element (std::addressof (members[i].value));
 
           if (item == element)
             {
@@ -1163,7 +1164,7 @@ TAO_Log_Constraint_Visitor::union_does_contain (
           return false;
         }
 
-      TAO_ETCL_Literal_Constraint element (&member.inout ());
+      TAO_ETCL_Literal_Constraint element (std::addressof (member.inout ()));
 
       return (item == element);
     }

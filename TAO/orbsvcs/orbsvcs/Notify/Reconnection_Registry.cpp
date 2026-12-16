@@ -8,6 +8,7 @@
 #include "tao/debug.h"
 #include "orbsvcs/Notify/Properties.h"
 #include "orbsvcs/Notify/Topology_Saver.h"
+#include <memory>
 #include "ace/Vector_T.h"
 //#define DEBUG_LEVEL 10
 #ifndef DEBUG_LEVEL
@@ -27,7 +28,7 @@ namespace TAO_Notify
     : highest_id_(0)
   {
     // not the best technique, here.  Take advantage of "protected"
-    Topology_Object::topology_parent_ = &parent;
+    Topology_Object::topology_parent_ = std::addressof (parent);
   }
 
   Reconnection_Registry::~Reconnection_Registry () = default;

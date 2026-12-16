@@ -1,3 +1,4 @@
+#include <memory>
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // Inline operations for class TAO_Network_Priority_Mapping_Manager_var
@@ -41,7 +42,7 @@ TAO_Network_Priority_Mapping_Manager_var::operator= (TAO_Network_Priority_Mappin
 ACE_INLINE TAO_Network_Priority_Mapping_Manager_var &
 TAO_Network_Priority_Mapping_Manager_var::operator= (const ::TAO_Network_Priority_Mapping_Manager_var &p)
 {
-  if (this != &p)
+  if (this != std::addressof (p))
   {
     CORBA::release (this->ptr_);
     this->ptr_ = ::TAO_Network_Priority_Mapping_Manager::_duplicate (p.ptr ());

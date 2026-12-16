@@ -3,6 +3,7 @@
 #include "tao/AnyTypeCode/Any.h"
 #include "tao/Utils/PolicyList_Destroyer.h"
 #include "orbsvcs/CosNamingC.h"
+#include <memory>
 #include "tao/AnyTypeCode/Any.h"
 #include "ace/OS_NS_time.h"
 
@@ -127,7 +128,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_Time_Value tv (3, 0);
 
       // Accept requests
-      orb->run (&tv);
+      orb->run (std::addressof (tv));
 
       rootpoa->destroy (false, false);
 

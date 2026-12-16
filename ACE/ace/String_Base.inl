@@ -1,6 +1,7 @@
 #include "ace/Malloc_Base.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_Memory.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -167,7 +168,7 @@ ACE_String_Base<ACE_CHAR_T>::end () const
 template <class ACE_CHAR_T> ACE_INLINE
 ACE_String_Base_Iterator <ACE_CHAR_T>::
 ACE_String_Base_Iterator (ACE_String_Base <ACE_CHAR_T> & str, int end)
-: str_ (&str),
+: str_ (std::addressof (str)),
   index_ (0 == end ? 0 : str.length ())
 {
   ACE_TRACE ("ACE_String_Base_Iterator<ACE_CHAR_T>::ACE_String_Base_Iterator");
@@ -301,7 +302,7 @@ operator <= (const ACE_String_Base_Iterator <ACE_CHAR_T> & rhs) const
 template <class ACE_CHAR_T> ACE_INLINE
 ACE_String_Base_Const_Iterator <ACE_CHAR_T>::
 ACE_String_Base_Const_Iterator (const ACE_String_Base <ACE_CHAR_T> & str, int end)
-: str_ (&str),
+: str_ (std::addressof (str)),
   index_ (0 == end ? 0 : str.length ())
 {
   ACE_TRACE ("ACE_String_Base_Const_Iterator<ACE_CHAR_T>::ACE_String_Base_Const_Iterator");

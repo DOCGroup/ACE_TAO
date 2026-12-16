@@ -1,5 +1,6 @@
 #include "tao/Strategies/SCIOP_Profile.h"
 #include <cstring>
+#include <memory>
 
 #if TAO_HAS_SCIOP == 1
 
@@ -236,8 +237,8 @@ TAO_SCIOP_Profile::do_is_equivalent (TAO_Profile const *other_profile)
     return false;
 
   // Check endpoints equivalence.
-  TAO_SCIOP_Endpoint const *other_endp = &op->endpoint_;
-  for (TAO_SCIOP_Endpoint *endp = &this->endpoint_;
+  TAO_SCIOP_Endpoint const *other_endp = std::addressof (op->endpoint_);
+  for (TAO_SCIOP_Endpoint *endp = std::addressof (this->endpoint_);
        endp != nullptr;
        endp = endp->next_)
     {
@@ -255,7 +256,7 @@ TAO_SCIOP_Profile::hash (CORBA::ULong max)
 {
   // Get the hash value for all endpoints.
   CORBA::ULong hashval = 0;
-  for (TAO_SCIOP_Endpoint *endp = &this->endpoint_;
+  for (TAO_SCIOP_Endpoint *endp = std::addressof (this->endpoint_);
        endp != nullptr;
        endp = endp->next_)
     {
@@ -282,7 +283,7 @@ TAO_SCIOP_Profile::hash (CORBA::ULong max)
 TAO_Endpoint*
 TAO_SCIOP_Profile::endpoint ()
 {
-  return &this->endpoint_;
+  return std::addressof (this->endpoint_);
 }
 
 CORBA::ULong
@@ -359,7 +360,7 @@ TAO_SCIOP_Profile::create_profile_body (TAO_OutputCDR &encap) const
   CORBA::StringSeq strseq;
   strseq.length(this->count_);
 
-  TAO_SCIOP_Endpoint const *endpoint = &this->endpoint_;
+  TAO_SCIOP_Endpoint const *endpoint = std::addressof (this->endpoint_);
   for (CORBA::ULong i = 0;
        i < this->count_;
        ++i)
@@ -396,7 +397,7 @@ TAO_SCIOP_Profile::encode_endpoints ()
 {
   CORBA::ULong actual_count = 0;
 
-  TAO_SCIOP_Endpoint const *endpoint = &this->endpoint_;
+  TAO_SCIOP_Endpoint const *endpoint = std::addressof (this->endpoint_);
 
   // Count the number of endpoints that needs to be encoded
   for (CORBA::ULong c = 0;
@@ -419,7 +420,7 @@ TAO_SCIOP_Profile::encode_endpoints ()
   TAO_SCIOPEndpointSequence endpoints;
   endpoints.length (actual_count);
 
-  endpoint = &this->endpoint_;
+  endpoint = std::addressof (this->endpoint_);
 
   for (CORBA::ULong i = 0;
        i < this->count_;

@@ -6,6 +6,7 @@
 #include "tao/ORB_Core.h"
 #include "tao/debug.h"
 #include "tao/target_specification.h"
+#include <memory>
 #include "ace/OS_NS_ctype.h"
 
 #include "orbsvcs/miopC.h"
@@ -488,7 +489,7 @@ TAO_UIPMC_Profile::do_is_equivalent (TAO_Profile const *other_profile)
   if (op == 0)
     return 0;
 
-  return this->endpoint_.is_equivalent (&op->endpoint_);
+  return this->endpoint_.is_equivalent (std::addressof (op->endpoint_));
 }
 
 CORBA::ULong
@@ -506,7 +507,7 @@ TAO_UIPMC_Profile::hash (CORBA::ULong max)
 TAO_Endpoint*
 TAO_UIPMC_Profile::endpoint ()
 {
-  return &this->endpoint_;
+  return std::addressof (this->endpoint_);
 }
 
 int

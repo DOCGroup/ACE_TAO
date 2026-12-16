@@ -6,6 +6,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/Sched_Params.h"
 #include "ace/OS_NS_errno.h"
+#include <memory>
 
 ACE_TCHAR const *ior_file_name = ACE_TEXT("test.ior");
 
@@ -102,7 +103,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
 
       PortableServer::ObjectId_var id =
-        root_poa->servant_to_id (&server_i);
+        root_poa->servant_to_id (std::addressof (server_i));
       root_poa->deactivate_object (id.in ());
 
       orb->destroy ();

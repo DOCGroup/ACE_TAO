@@ -6,6 +6,7 @@
 #include "ace/Task.h"
 #include "ace/Synch.h"
 #include "ace/SString.h"
+#include <memory>
 
 // Listing 2 code/ch16
 class Workers : public ACE_Task<ACE_MT_SYNCH>
@@ -79,7 +80,7 @@ public:
         tv += ACE_OS::time (nullptr);
 
         // Get a message request.
-        if (this->getq (mb, &tv) < 0)
+        if (this->getq (mb, std::addressof (tv)) < 0)
           {
             pool.msg_queue ()->deactivate ();
             pool.wait ();

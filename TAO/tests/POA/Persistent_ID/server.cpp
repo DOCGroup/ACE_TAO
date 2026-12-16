@@ -9,6 +9,7 @@
 #include "testS.h"
 #include "ace/OS_NS_stdio.h"
 #include "tao/PortableServer/PortableServer.h"
+#include <memory>
 
 class test_i :
   public virtual POA_test
@@ -217,7 +218,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       root_poa.in ());
 
       PortableServer::ObjectId_var id =
-        root_poa->activate_object (&servant);
+        root_poa->activate_object (std::addressof (servant));
 
       CORBA::Object_var object = root_poa->id_to_reference (id.in ());
 

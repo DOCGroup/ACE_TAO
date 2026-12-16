@@ -1,4 +1,5 @@
 #include "receiver.h"
+#include <memory>
 #include "ace/Get_Opt.h"
 #include "tao/debug.h"
 
@@ -38,7 +39,7 @@ Receiver_StreamEndPoint::get_callback (char const *flow_name,
 {
   /// Return the receiver application callback to the AVStreams for
   /// future upcalls.
-  callback = &this->callback_;
+  callback = std::addressof (this->callback_);
 
   ACE_CString fname = flow_name;
   this->callback_.flowname (fname);
@@ -175,13 +176,13 @@ Receiver::init (int,
   if (result != 0)
     return result;
 
-  connection_manager = &this->connection_manager_;
+  connection_manager = std::addressof (this->connection_manager_);
 
   ACE_Reactor *reactor =
     TAO_AV_CORE::instance ()->reactor ();
 
   if (reactor->register_handler (SIGINT,
-                                 &this->signal_handler_) == -1)
+                                 std::addressof (this->signal_handler_)) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Error in handler register\n"),
                       -1);
@@ -189,7 +190,7 @@ Receiver::init (int,
 
   // Register the receiver mmdevice object with the ORB
   ACE_NEW_RETURN (this->mmdevice_,
-                  TAO_MMDevice (&this->reactive_strategy_),
+                  TAO_MMDevice (std::addressof (this->reactive_strategy_)),
                   -1);
 
   // Servant Reference Counting to manage lifetime

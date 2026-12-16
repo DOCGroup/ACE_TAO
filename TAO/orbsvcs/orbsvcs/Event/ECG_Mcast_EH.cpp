@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <memory>
 #include "orbsvcs/Event/ECG_Mcast_EH.h"
 #include "orbsvcs/Event/ECG_UDP_Receiver.h"
 #include "orbsvcs/Event_Service_Constants.h"
@@ -263,7 +264,7 @@ TAO_ECG_Mcast_EH::add_new_subscriptions (Address_Set& multicast_addresses)
       if (this->recvbuf_size_ != 0
           && (((ACE_SOCK_Dgram *)socket)->set_option(SOL_SOCKET,
                                                      SO_RCVBUF,
-                                                     (void *) &this->recvbuf_size_,
+                                                     (void *) std::addressof (this->recvbuf_size_),
                                                      sizeof (this->recvbuf_size_)) == -1)
           && errno != ENOTSUP )
         {

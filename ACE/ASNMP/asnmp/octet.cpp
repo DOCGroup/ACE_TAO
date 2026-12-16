@@ -29,6 +29,7 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_ctype.h"
+#include <memory>
 #include "ace/os_include/os_ctype.h"
 
 SmiUINT32 OctetStr::get_syntax()
@@ -163,7 +164,7 @@ OctetStr& OctetStr::operator=( const char  *string)
 OctetStr& OctetStr::operator=( OctetStr const &octet)
 {
    // protect against assignment from self
-   if ( this == &octet )
+   if ( this == std::addressof (octet) )
        return *this;
 
    // don't assign from invalid objs
@@ -482,7 +483,7 @@ char const  * OctetStr::to_string()
 SnmpSyntax& OctetStr::operator=( SnmpSyntax &val)
 {
    // protect against assignment from self
-   if ( this == &val )
+   if ( this == std::addressof (val) )
        return *this;
 
   // blow away the old value

@@ -99,6 +99,7 @@
 #include "ace/Select_Reactor.h"
 #include "ace/Log_Msg.h"
 #include "ace/Signal.h"
+#include <memory>
 
 
 class Sig_Handler_1 : public ACE_Event_Handler
@@ -236,7 +237,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *[])
                                    ? &multi_handlers
                                    : (ACE_Sig_Handler *) nullptr);
 #endif /* ACE_WIN32 */
-  ACE_Reactor reactor (&reactor_impl);
+  ACE_Reactor reactor (std::addressof (reactor_impl));
 
   if (argc > 1)
     {

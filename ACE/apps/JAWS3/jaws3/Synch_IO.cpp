@@ -7,6 +7,7 @@
 #include "jaws3/Jaws_IO.h"
 #include "jaws3/Synch_IO.h"
 #include "jaws3/Event_Completer.h"
+#include <memory>
 
 static JAWS_Event_Result
 JAWS_synch_send ( ACE_HANDLE handle
@@ -74,7 +75,7 @@ JAWS_Synch_IO::send ( ACE_HANDLE handle
   ACE_Time_Value const *tvp = 0;
 
   if (ACE_Time_Value::zero < tv)
-    tvp = &tv;
+    tvp = std::addressof (tv);
 
   io_result = JAWS_synch_send (handle, mb, tvp);
 
@@ -104,7 +105,7 @@ JAWS_Synch_IO::recv ( ACE_HANDLE handle
   ACE_Time_Value const *tvp = 0;
 
   if (ACE_Time_Value::zero < tv)
-    tvp = &tv;
+    tvp = std::addressof (tv);
 
   ssize_t result = ACE::recv (handle, mb->wr_ptr (), mb->space (), tvp);
   if (result < 0)
@@ -155,7 +156,7 @@ JAWS_Synch_IO::transmit ( ACE_HANDLE handle
   ACE_Time_Value const *tvp = 0;
 
   if (ACE_Time_Value::zero < tv)
-    tvp = &tv;
+    tvp = std::addressof (tv);
 
   size_t bytes = 0;
 

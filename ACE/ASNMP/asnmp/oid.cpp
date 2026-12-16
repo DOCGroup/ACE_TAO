@@ -27,6 +27,7 @@
 //---------[ external C libraries used ]--------------------------------
 
 #include "asnmp/oid.h"                  // include def for oid class
+#include <memory>
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_Memory.h"
@@ -150,7 +151,7 @@ void Oid::set_data( char const *dotted_oid_string)
 Oid& Oid::operator=( Oid const &oid)
 {
   // protect against assignment from self
-  if ( this == &oid)
+  if ( this == std::addressof (oid))
       return *this;
 
   set_invalid();
@@ -170,7 +171,7 @@ void Oid::init_value(const SmiLPOID srcOid, size_t len)
   // allocate some memory for the oid
   ACE_NEW(smival.value.oid.ptr, SmiUINT32[ len]);
   size_t byte_counter;
-  OidCopy( srcOid, (SmiLPOID) &smival.value.oid, byte_counter);
+  OidCopy( srcOid, (SmiLPOID) std::addressof (smival.value.oid), byte_counter);
 }
 
 void Oid::init_value(unsigned long const *raw_oid, size_t oid_len)
@@ -312,7 +313,7 @@ bool operator>=( Oid const &x,Oid const &y)
 /// Return the WinSNMP OID representation.
 SmiLPOID Oid::oidval()
 {
-  return (SmiLPOID) &smival.value.oid;
+  return (SmiLPOID) std::addressof (smival.value.oid);
 }
 
 /// Set this OID from raw integer values.
@@ -714,7 +715,7 @@ int Oid::OidToStr( SmiLPOID srcOid, unsigned long size,
 SnmpSyntax& Oid::operator=( SnmpSyntax &val)
 {
   // protect against assignment from self
-  if ( this == &val )
+  if ( this == std::addressof (val) )
     return *this;
 
   // blow away old value
