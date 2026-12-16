@@ -54,7 +54,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     PortableServer::POA_var poa = root_poa->create_POA ("MyPOA", poa_manager.in(), policies);
 
     // Creation of the new POAs over, so destroy the Policy_ptr's.
-    for (CORBA::ULong i = 0 ; i < policies.length (); ++i) {
+    for (CORBA::ULong i = 0; i < policies.length (); ++i) {
       CORBA::Policy_ptr policy = policies[i];
       policy->destroy ();
     }
@@ -98,7 +98,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     root_poa->destroy (true, true);
     orb->destroy ();
   }
-  catch (CORBA::Exception const & e) {
+  catch (CORBA::Exception const &e) {
     cerr << "CORBA exception raised: " << e << endl;
   }
   return 0;

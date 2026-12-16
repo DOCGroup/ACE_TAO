@@ -23,19 +23,19 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   if (0 > ACE_Service_Config::process_directive (scpc_loadOrb))
     return -1;
 
-  ACE_OS::sleep(2);
+  ACE_OS::sleep (2);
 
   ACE_DEBUG ((LM_DEBUG,"\nbefore first unload process directive\n"));
   if (0 > ACE_Service_Config::process_directive (scpc_unloadOrb))
     return -1;
 
-  ACE_OS::sleep(2);
+  ACE_OS::sleep (2);
   ACE_DEBUG ((LM_DEBUG, "\nMAIN (%P|%t) Lather, Rince, Repeat ...\n"));
 
   if (0 > ACE_Service_Config::process_directive (scpc_loadOrb))
     return -1;
 
-  ACE_OS::sleep(2);
+  ACE_OS::sleep (2);
 
   if (0 > ACE_Service_Config::process_directive (scpc_unloadOrb))
     return -1;

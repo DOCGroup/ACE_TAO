@@ -13,7 +13,7 @@ validate_connection (Test::Controller_ptr controller)
       controller->_is_a ("Not_an_IDL_Type");
 #endif
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
     }
 }
@@ -30,12 +30,10 @@ AMI_Manager::start_workers (CORBA::Short worker_count,
 {
   ACE_Thread_Manager thread_manager;
 
-  validate_connection(controller);
+  validate_connection (controller);
 
   // ACE_DEBUG ((LM_DEBUG, "Starting %d workers\n", worker_count));
-  Worker worker (&thread_manager,
-                 controller, milliseconds,
-                 this->orb_.in ());
+  Worker worker (&thread_manager, controller, milliseconds, this->orb_.in ());
 
   worker.activate (THR_NEW_LWP | THR_JOINABLE, worker_count);
 
@@ -52,10 +50,10 @@ Worker::Worker (ACE_Thread_Manager *thr_mgr,
                 Test::Controller_ptr controller,
                 CORBA::Long milliseconds,
                 CORBA::ORB_ptr orb)
-  :  ACE_Task_Base (thr_mgr)
-  ,  controller_ (Test::Controller::_duplicate (controller))
-  ,  milliseconds_ (milliseconds)
-  ,  orb_ (CORBA::ORB::_duplicate (orb))
+  : ACE_Task_Base (thr_mgr),
+    controller_ (Test::Controller::_duplicate (controller)),
+    milliseconds_ (milliseconds),
+    orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
@@ -77,7 +75,7 @@ Worker::svc ()
                         -1);
 
         CORBA::Object_var poa_object =
-          this->orb_->resolve_initial_references("RootPOA");
+          this->orb_->resolve_initial_references ("RootPOA");
 
         PortableServer::POA_var root_poa =
           PortableServer::POA::_narrow (poa_object.in ());
@@ -92,7 +90,7 @@ Worker::svc ()
         handler = Test::AMI_ControllerHandler::_narrow (object.in ());
       }
 
-      validate_connection(this->controller_.in());
+      validate_connection (this->controller_.in ());
 
       this->controller_->sendc_worker_started (handler.in ());
 
@@ -115,7 +113,7 @@ Worker::svc ()
             break;
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception in svc() method\n");
     }
@@ -124,8 +122,7 @@ Worker::svc ()
 
 Controller_Handler::Controller_Handler (TAO_SYNCH_MUTEX *mutex,
                                         int *pending_replies)
-  :  mutex_ (mutex)
-  ,  pending_replies_ (pending_replies)
+  : mutex_ (mutex), pending_replies_ (pending_replies)
 {
 }
 
@@ -138,13 +135,13 @@ Controller_Handler::worker_started ()
 
 void
 Controller_Handler::worker_started_excep
-    (::Messaging::ExceptionHolder* h)
+    (::Messaging::ExceptionHolder *h)
 {
   try
     {
       h->raise_exception ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Controller_Handler exception raised in"" worker_started");
@@ -166,7 +163,7 @@ Controller_Handler::worker_finished_excep
     {
       h->raise_exception ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Controller_Handler exception raised in"" worker_finished");

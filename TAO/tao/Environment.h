@@ -76,7 +76,7 @@ namespace CORBA
     Environment (Environment const &rhs);
 
     /// Assingment.
-    Environment &operator=(Environment const &rhs);
+    Environment &operator= (Environment const &rhs);
 
     /// Destructor, release the exception.
     ~Environment ();

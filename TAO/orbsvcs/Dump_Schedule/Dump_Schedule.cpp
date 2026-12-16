@@ -14,7 +14,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
   try
     {
       // Copy command line parameter.
-      ACE_Argv_Type_Converter command_line(argc, argv);
+      ACE_Argv_Type_Converter command_line (argc, argv);
 
       // Initialize ORB.
       CORBA::ORB_var orb =
@@ -23,7 +23,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       CORBA::Object_var naming_obj =
         orb->resolve_initial_references ("NameService");
 
-      if (CORBA::is_nil(naming_obj.in ()))
+      if (CORBA::is_nil (naming_obj.in ()))
         ORBSVCS_ERROR_RETURN ((LM_ERROR,
                            " (%P|%t) Unable to find the Naming Service\n"),
                           1);
@@ -54,9 +54,9 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
                                             deps.in (),
                                             configs.in (),
                                             anomalies.in (),
-                                            ACE_TEXT("Scheduler_Runtime.cpp"));
+                                            ACE_TEXT ("Scheduler_Runtime.cpp"));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Dump_Schedule");
     }

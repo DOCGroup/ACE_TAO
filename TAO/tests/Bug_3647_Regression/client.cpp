@@ -83,18 +83,18 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       TimeBase::TimeT const second = 10 * TimeBase::TimeT (1000000);
 
       CORBA::Any timeout_as_any;
-      timeout_as_any <<= TimeBase::TimeT(timeout * second);
+      timeout_as_any <<= TimeBase::TimeT (timeout * second);
 
       TAO::Utils::PolicyList_Destroyer plist (1);
       plist.length (1);
       plist[0] =
-          orb->create_policy (Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE,
-                              timeout_as_any);
+        orb->create_policy (Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE,
+                            timeout_as_any);
 
-      tmp = tmp->_set_policy_overrides(plist, CORBA::SET_OVERRIDE);
+      tmp = tmp->_set_policy_overrides (plist, CORBA::SET_OVERRIDE);
 
       Bug_3647_Regression::Middle_var middle =
-          Bug_3647_Regression::Middle::_narrow(tmp.in ());
+          Bug_3647_Regression::Middle::_narrow (tmp.in ());
 
       if (CORBA::is_nil (middle.in ()))
         {

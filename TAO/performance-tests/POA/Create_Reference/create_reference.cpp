@@ -150,7 +150,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (parse_args (argc, argv) != 0)
         return 1;
 
-      CORBA::PolicyList policies(1); policies.length (1);
+      CORBA::PolicyList policies (1);
+      policies.length (1);
 
       policies[0] =
         root_poa->create_id_assignment_policy (PortableServer::USER_ID);

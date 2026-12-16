@@ -71,7 +71,7 @@ namespace ACE
 
       bool monitor_point (Monitor_Base* monitor_point,
                           ACE_Time_Value const& time);
-      Monitor_Base* monitor_point (char const* name);
+      Monitor_Base* monitor_point (char const * name);
 
       /// Works similarly to monitor_point() above, but registers the
       /// handler arg's handle_timeout() method with the reactor,

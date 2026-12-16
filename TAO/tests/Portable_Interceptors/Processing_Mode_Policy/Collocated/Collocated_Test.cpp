@@ -26,8 +26,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
   client_proc_mode_str.set (ACE_TEXT("LOCAL_AND_REMOTE"));
 
   while ((c = get_opts ()) != -1)
-  {
-    switch (c)
+    {
+      switch (c)
       {
       case 's':
         server_proc_mode_str.set (get_opts.opt_arg ());
@@ -43,14 +43,14 @@ parse_args (int argc, ACE_TCHAR *argv[])
         break;
       case '?':
       default:
-       return 0;
+        return 0;
       }
-  }
+    }
   return 0;
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (parse_args (argc,
                   argv) == -1)
@@ -74,14 +74,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (client_proc_mode_str == ACE_TEXT("LOCAL_ONLY"))
         {
           client_proc_mode = PortableInterceptor::LOCAL_ONLY;
-          ACE_DEBUG((LM_DEBUG,
-                     "Using LOCAL_ONLY for client-side ProcessingMode.\n"));
+          ACE_DEBUG ((LM_DEBUG,
+                      "Using LOCAL_ONLY for client-side ProcessingMode.\n"));
         }
       else if (client_proc_mode_str == ACE_TEXT("REMOTE_ONLY"))
         {
           client_proc_mode = PortableInterceptor::REMOTE_ONLY;
-          ACE_DEBUG((LM_DEBUG,
-                     "Using REMOTE_ONLY for client-side ProcessingMode.\n"));
+          ACE_DEBUG ((LM_DEBUG,
+                      "Using REMOTE_ONLY for client-side ProcessingMode.\n"));
 
           // Since all of the calls are collocated, setting the client-side
           // ProcessingMode to REMOTE_ONLY will cause the client request
@@ -91,7 +91,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
       else
         {
-          ACE_DEBUG((LM_DEBUG,
+          ACE_DEBUG ((LM_DEBUG,
                      "Using LOCAL_AND_REMOTE for client-side ProcessingMode.\n"));
         }
 
@@ -101,13 +101,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (server_proc_mode_str == ACE_TEXT("LOCAL_ONLY"))
         {
           server_proc_mode = PortableInterceptor::LOCAL_ONLY;
-          ACE_DEBUG((LM_DEBUG,
+          ACE_DEBUG ((LM_DEBUG,
                      "Using LOCAL_ONLY for server-side ProcessingMode.\n"));
         }
       else if (server_proc_mode_str == ACE_TEXT("REMOTE_ONLY"))
         {
           server_proc_mode = PortableInterceptor::REMOTE_ONLY;
-          ACE_DEBUG((LM_DEBUG,
+          ACE_DEBUG ((LM_DEBUG,
                      "Using REMOTE_ONLY for server-side ProcessingMode.\n"));
 
           // Since all of the calls are collocated, setting the server-side
@@ -118,7 +118,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
       else
         {
-          ACE_DEBUG((LM_DEBUG,
+          ACE_DEBUG ((LM_DEBUG,
                      "Using LOCAL_AND_REMOTE for server-side ProcessingMode.\n"));
         }
 
@@ -207,7 +207,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       corb->destroy ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       ACE_ERROR ((LM_ERROR,
                   "(%P|%t) ERROR: Some exception was caught in main().\n"));

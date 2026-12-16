@@ -24,10 +24,10 @@ template<class NCS_TO_TCS>
 int
 TAO_Codeset_Translator_Factory_T<NCS_TO_TCS>::init (int argc, ACE_TCHAR* argv[])
 {
-  this->TAO_Codeset_Translator_Factory::init (argc,argv);
+  this->TAO_Codeset_Translator_Factory::init (argc, argv);
   ACE_NEW_RETURN (translator_,NCS_TO_TCS,-1);
-  if( TAO_debug_level > 0 )
-    TAOLIB_DEBUG((LM_DEBUG, "TAO_Codeset_Translator_Factory_T<NCS_TO_TCS>::init() entered\n"));
+  if (TAO_debug_level > 0)
+    TAOLIB_DEBUG ((LM_DEBUG, "TAO_Codeset_Translator_Factory_T<NCS_TO_TCS>::init() entered\n"));
   return 0;
 }
 
@@ -37,14 +37,14 @@ template<class NCS_TO_TCS>
 CONV_FRAME::CodeSetId
 TAO_Codeset_Translator_Factory_T<NCS_TO_TCS>::ncs () const
 {
-  return this->translator_->ncs();
+  return this->translator_->ncs ();
 }
 
 template<class NCS_TO_TCS>
 CONV_FRAME::CodeSetId
 TAO_Codeset_Translator_Factory_T<NCS_TO_TCS>::tcs () const
 {
-  return this->translator_->tcs();
+  return this->translator_->tcs ();
 }
 
 /// Assign either a reference to the existing translator or a new translator

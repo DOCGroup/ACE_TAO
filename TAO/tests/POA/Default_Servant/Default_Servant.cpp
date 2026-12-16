@@ -28,19 +28,19 @@ test_get_servant_manager (PortableServer::POA_ptr poa)
 
       ACE_UNUSED_ARG (servant_manager);
     }
-  catch (PortableServer::POA::WrongPolicy const& )
+  catch (PortableServer::POA::WrongPolicy const &)
     {
       succeed = true;
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
     }
 
   if (!succeed)
-  {
-    ACE_ERROR ((LM_ERROR,
-                "(%t) ERROR, get servant manager failed, should give an exception\n"));
-  }
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "(%t) ERROR, get servant manager failed, should give an exception\n"));
+    }
 }
 
 void
@@ -51,21 +51,21 @@ test_set_servant_manager (PortableServer::POA_ptr poa)
     {
       // Setting the servant manager should give a wrong policy exception
       // exception
-      poa->set_servant_manager (PortableServer::ServantManager::_nil());
+      poa->set_servant_manager (PortableServer::ServantManager::_nil ());
     }
-  catch (PortableServer::POA::WrongPolicy const& )
+  catch (PortableServer::POA::WrongPolicy const &)
     {
       succeed = true;
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
     }
 
   if (!succeed)
-  {
-    ACE_ERROR ((LM_ERROR,
-                "(%t) ERROR, set servant manager failed, should give an exception\n"));
-  }
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "(%t) ERROR, set servant manager failed, should give an exception\n"));
+    }
 }
 
 void
@@ -81,23 +81,23 @@ test_get_servant_with_no_set (PortableServer::POA_ptr poa)
 
       ACE_UNUSED_ARG (servant);
     }
-  catch (PortableServer::POA::NoServant const& )
+  catch (PortableServer::POA::NoServant const &)
     {
       succeed = true;
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
     }
 
   if (!succeed)
-  {
-    ACE_ERROR ((LM_ERROR,
-                "(%t) ERROR, get servant without one set failed\n"));
-  }
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "(%t) ERROR, get servant without one set failed\n"));
+    }
 }
 
 void
-test_reference_to_servant_active_object(PortableServer::POA_ptr root_poa)
+test_reference_to_servant_active_object (PortableServer::POA_ptr root_poa)
 {
   test_i test;
   CORBA::ULong expected_refcount = 1;
@@ -125,7 +125,7 @@ test_reference_to_servant_active_object(PortableServer::POA_ptr root_poa)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -179,7 +179,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Activate POA manager.
       poa_manager->activate ();
 
-      test_reference_to_servant_active_object(root_poa.in ());
+      test_reference_to_servant_active_object (root_poa.in ());
 
       // Test servant.
       test_i test;
@@ -233,7 +233,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Destroy the ORB.
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

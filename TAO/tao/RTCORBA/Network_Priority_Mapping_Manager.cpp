@@ -24,9 +24,7 @@ TAO_Network_Priority_Mapping_Manager::_narrow (CORBA::Object_ptr obj)
 }
 
 TAO_Network_Priority_Mapping_Manager_ptr
-TAO_Network_Priority_Mapping_Manager::_duplicate (
-    TAO_Network_Priority_Mapping_Manager_ptr obj
-  )
+TAO_Network_Priority_Mapping_Manager::_duplicate (TAO_Network_Priority_Mapping_Manager_ptr obj)
 {
   if (!CORBA::is_nil (obj))
     {
@@ -36,7 +34,7 @@ TAO_Network_Priority_Mapping_Manager::_duplicate (
   return obj;
 }
 
-char const*
+char const *
 TAO_Network_Priority_Mapping_Manager::_interface_repository_id () const
 {
   return "IDL:Network_Priority_Mapping_Manager:1.0";

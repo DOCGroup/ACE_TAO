@@ -108,8 +108,7 @@ ACEXML_Print_Handler::startElement (ACEXML_Char const *uri,
 }
 
 void
-ACEXML_Print_Handler::startPrefixMapping (ACEXML_Char const * prefix,
-                                          ACEXML_Char const * uri)
+ACEXML_Print_Handler::startPrefixMapping (ACEXML_Char const *prefix, ACEXML_Char const *uri)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("* Event startPrefixMapping () ***************\n")));
@@ -182,7 +181,7 @@ ACEXML_Print_Handler::resolveEntity (ACEXML_Char const *,
  * Receive notification of a recoverable error.
  */
 void
-ACEXML_Print_Handler::error (ACEXML_SAXParseException & ex)
+ACEXML_Print_Handler::error (ACEXML_SAXParseException &ex)
 {
   ACE_DEBUG ((LM_DEBUG, "%s: line: %d col: %d ",
               (this->locator_->getSystemId() == nullptr ? this->fileName_ : this->locator_->getSystemId()),
@@ -192,7 +191,7 @@ ACEXML_Print_Handler::error (ACEXML_SAXParseException & ex)
 }
 
 void
-ACEXML_Print_Handler::fatalError (ACEXML_SAXParseException& ex)
+ACEXML_Print_Handler::fatalError (ACEXML_SAXParseException &ex)
 {
   ACE_DEBUG ((LM_DEBUG, "%s: line: %d col: %d ",
               (this->locator_->getSystemId() == nullptr ? this->fileName_ : this->locator_->getSystemId()),
@@ -202,7 +201,7 @@ ACEXML_Print_Handler::fatalError (ACEXML_SAXParseException& ex)
 }
 
 void
-ACEXML_Print_Handler::warning (ACEXML_SAXParseException & ex)
+ACEXML_Print_Handler::warning (ACEXML_SAXParseException &ex)
 {
   ACE_DEBUG ((LM_DEBUG, "%s: line: %d col: %d ",
               (this->locator_->getSystemId() == nullptr ? this->fileName_ : this->locator_->getSystemId()),

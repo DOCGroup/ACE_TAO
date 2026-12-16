@@ -1,7 +1,6 @@
 #include "TestC.h"
 #include "ace/Get_Opt.h"
-
-ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
+  ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -29,10 +28,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-void get_stringList2(Test::Hello_var hello);
+void get_stringList2 (Test::Hello_var hello);
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -71,7 +70,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "\n(%P|%t) - get_stringList2 with initialization\n"));
 
       Test::StringList_var seq2;
-      hello->get_stringList2(true, seq2.out());
+      hello->get_stringList2 (true, seq2.out ());
 
       for (CORBA::ULong i = 0; i<seq2->length(); i++)
         {
@@ -86,7 +85,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "\n(%P|%t) - mod_stringList\n"));
 
-      hello->mod_stringList(seq.inout());
+      hello->mod_stringList (seq.inout ());
 
       for (CORBA::ULong i = 0; i<seq->length(); i++)
         {
@@ -99,7 +98,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;
@@ -108,14 +107,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-void get_stringList2(Test::Hello_var hello)
+void get_stringList2 (Test::Hello_var hello)
 {
-    Test::StringList_var seq2;
+  Test::StringList_var seq2;
 
   try
     {
       // Shutdown the ORB and block until the shutdown is complete.
-      hello->get_stringList2(false, seq2.out());
+      hello->get_stringList2 (false, seq2.out ());
 
       for (CORBA::ULong i = 0; i<seq2->length(); i++)
         {
@@ -124,11 +123,11 @@ void get_stringList2(Test::Hello_var hello)
                       the_string.in ()));
         }
     }
-  catch (CORBA::BAD_PARAM const& )
+  catch (CORBA::BAD_PARAM const &)
     {
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) - caught expected exception BAD_PARAM\n"));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("get_stringList2");
     }

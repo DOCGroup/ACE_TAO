@@ -127,12 +127,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       oa_ptr->destroy (true, true);
     }
-  catch (CORBA::SystemException const& sysex)
+  catch (CORBA::SystemException const &sysex)
     {
       sysex._tao_print_exception ("System Exception");
       return -1;
     }
-  catch (CORBA::UserException const& userex)
+  catch (CORBA::UserException const &userex)
     {
       userex._tao_print_exception ("User Exception");
       return -1;

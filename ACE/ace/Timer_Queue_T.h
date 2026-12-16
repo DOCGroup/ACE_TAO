@@ -81,7 +81,7 @@ public:
    */
   ACE_Timer_Queue_T (FUNCTOR *upcall_functor = nullptr,
                     ACE_Free_List<ACE_Timer_Node_T <TYPE> > *freelist = nullptr,
-                    TIME_POLICY const & time_policy = TIME_POLICY());
+                    TIME_POLICY const &time_policy = TIME_POLICY());
 
   /// Destructor - make virtual for proper destruction of inherited
   /// classes.
@@ -138,7 +138,7 @@ public:
 
   /// Allows applications to control how the timer queue gets the time
   /// of day.
-  void set_time_policy(TIME_POLICY const & time_policy);
+  void set_time_policy (TIME_POLICY const &time_policy);
 
   /// Determine the next event to timeout.  Returns @a max if there are
   /// no pending timers or if all pending timers are longer than max.
@@ -204,8 +204,7 @@ protected:
                                ACE_Timer_Node_Dispatch_Info_T<TYPE> &info);
 
   /// Recompute when the next time is that this interval timer should fire.
-  void recompute_next_abs_interval_time (ACE_Timer_Node_T<TYPE>* expired,
-                                         ACE_Time_Value const &cur_time);
+  void recompute_next_abs_interval_time (ACE_Timer_Node_T<TYPE> *expired, ACE_Time_Value const &cur_time);
 
   /// Synchronization variable for ACE_Timer_Queue.
   /// @note The right name would be lock_, but HP/C++ will choke on that!

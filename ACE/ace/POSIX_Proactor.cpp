@@ -125,7 +125,7 @@ ACE_POSIX_Proactor::create_asynch_read_stream_result
    ACE_HANDLE handle,
    ACE_Message_Block &message_block,
    size_t bytes_to_read,
-   void const* act,
+   void const * act,
    ACE_HANDLE event,
    int priority,
    int signal_number)
@@ -160,7 +160,7 @@ ACE_POSIX_Proactor::create_asynch_write_stream_result
    ACE_HANDLE handle,
    ACE_Message_Block &message_block,
    size_t bytes_to_write,
-   void const* act,
+   void const * act,
    ACE_HANDLE event,
    int priority,
    int signal_number)
@@ -195,7 +195,7 @@ ACE_POSIX_Proactor::create_asynch_read_file_result
    ACE_HANDLE handle,
    ACE_Message_Block &message_block,
    size_t bytes_to_read,
-   void const* act,
+   void const * act,
    u_long offset,
    u_long offset_high,
    ACE_HANDLE event,
@@ -234,7 +234,7 @@ ACE_POSIX_Proactor::create_asynch_write_file_result
    ACE_HANDLE handle,
    ACE_Message_Block &message_block,
    size_t bytes_to_write,
-   void const* act,
+   void const * act,
    u_long offset,
    u_long offset_high,
    ACE_HANDLE event,
@@ -275,7 +275,7 @@ ACE_POSIX_Proactor::create_asynch_read_dgram_result
    size_t bytes_to_read,
    int flags,
    int protocol_family,
-   void const* act,
+   void const * act,
    ACE_HANDLE event ,
    int priority ,
    int signal_number)
@@ -315,7 +315,7 @@ ACE_POSIX_Proactor::create_asynch_write_dgram_result
    ACE_Message_Block *message_block,
    size_t bytes_to_write,
    int flags,
-   void const* act,
+   void const * act,
    ACE_HANDLE event,
    int priority ,
    int signal_number)
@@ -354,7 +354,7 @@ ACE_POSIX_Proactor::create_asynch_accept_result
    ACE_HANDLE accept_handle,
    ACE_Message_Block &message_block,
    size_t bytes_to_read,
-   void const* act,
+   void const * act,
    ACE_HANDLE event,
    int priority,
    int signal_number)
@@ -389,7 +389,7 @@ ACE_Asynch_Connect_Result_Impl *
 ACE_POSIX_Proactor::create_asynch_connect_result
   (ACE_Handler::Proxy_Ptr const &handler_proxy,
    ACE_HANDLE connect_handle,
-   void const* act,
+   void const * act,
    ACE_HANDLE event,
    int priority,
    int signal_number)
@@ -702,10 +702,10 @@ ACE_AIOCB_Notify_Pipe_Manager::notify ()
     {
       if (errno != EWOULDBLOCK)
 #if 0
-        ACELIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P %t):%p\n"),
-                    ACE_TEXT ("ACE_AIOCB_Notify_Pipe_Manager::notify")
-                    ACE_TEXT ("Error:Writing on to notify pipe failed")));
+          ACELIB_ERROR ((LM_ERROR,
+                         ACE_TEXT ("(%P %t):%p\n"),
+                         ACE_TEXT ("ACE_AIOCB_Notify_Pipe_Manager::notify")
+                         ACE_TEXT ("Error:Writing on to notify pipe failed")));
 #endif /* 0 */
       return -1;
     }

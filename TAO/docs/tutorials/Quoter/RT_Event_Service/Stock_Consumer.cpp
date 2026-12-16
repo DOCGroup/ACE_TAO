@@ -48,6 +48,5 @@ Stock_Consumer::push (RtecEventComm::EventSet const &data)
 void
 Stock_Consumer::disconnect_push_consumer ()
 {
-  this->supplier_proxy_ =
-    RtecEventChannelAdmin::ProxyPushSupplier::_nil ();
+  this->supplier_proxy_ = RtecEventChannelAdmin::ProxyPushSupplier::_nil ();
 }

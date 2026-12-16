@@ -69,12 +69,12 @@ Current_Test_Impl::invoked_by_client ()
     {
       this->invoked_by_client_i ();
     }
-  catch (TAO::Transport::NoContext const&)
+  catch (TAO::Transport::NoContext const &)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) server - Caught a Transport::NoContext exception\n")));
     }
-  catch (CORBA::SystemException const&)
+  catch (CORBA::SystemException const &)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) server - Caught a CORBA::SystemException exception\n")));

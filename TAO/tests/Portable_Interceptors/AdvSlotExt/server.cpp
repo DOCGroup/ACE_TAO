@@ -55,8 +55,7 @@ public:
   {
   }
 
-  Short
-  number () override
+  Short number () override
   {
     // Prepare state update.
     //
@@ -74,8 +73,7 @@ public:
   }
 
   //FUZZ: disable check_for_lack_ACE_OS
-  void
-  shutdown () override
+  void shutdown () override
   {
     ACE_DEBUG ((LM_DEBUG, "Server is shutting down.\n"));
     this->orb_->shutdown (false);
@@ -96,31 +94,26 @@ public:
   {
   }
 
-  char*
-  name () override
+  char * name () override
   {
     return string_dup ("ReplicaController");
   }
 
-  void
-  destroy () override
+  void destroy () override
   {
   }
 
 #if TAO_HAS_EXTENDED_FT_INTERCEPTORS == 1
-  void
-  tao_ft_interception_point (ServerRequestInfo_ptr, OctetSeq_out) override
+  void tao_ft_interception_point (ServerRequestInfo_ptr, OctetSeq_out) override
   {
   }
 #endif /*TAO_HAS_EXTENDED_FT_INTERCEPTORS*/
 
-  void
-  receive_request_service_contexts (ServerRequestInfo_ptr) override
+  void receive_request_service_contexts (ServerRequestInfo_ptr) override
   {
   }
 
-  void
-  receive_request (ServerRequestInfo_ptr ri) override
+  void receive_request (ServerRequestInfo_ptr ri) override
   {
     Any state;
     CORBA::Long number = 5;
@@ -143,8 +136,7 @@ public:
       ACE_ERROR ((LM_ERROR, "ERROR: State value is incorrectly %d.\n", n));
   }
 
-  void
-  send_reply (ServerRequestInfo_ptr ri) override
+  void send_reply (ServerRequestInfo_ptr ri) override
   {
     CORBA::String_var op = ri->operation ();
 
@@ -161,13 +153,11 @@ public:
       ACE_ERROR ((LM_ERROR, "ERROR: State value is incorrectly %d.\n", n));
   }
 
-  void
-  send_exception (ServerRequestInfo_ptr) override
+  void send_exception (ServerRequestInfo_ptr) override
   {
   }
 
-  void
-  send_other (ServerRequestInfo_ptr) override
+  void send_other (ServerRequestInfo_ptr) override
   {
   }
   PortableInterceptor::Current_var pi_current_;
@@ -178,13 +168,11 @@ class ORB_Initializer : public virtual ORBInitializer,
                         public virtual ::CORBA::LocalObject
 {
 public:
-  void
-  pre_init (ORBInitInfo_ptr) override
+  void pre_init (ORBInitInfo_ptr) override
   {
   }
 
-  void
-  post_init (ORBInitInfo_ptr info) override
+  void post_init (ORBInitInfo_ptr info) override
   {
     slot_id = info->allocate_slot_id ();
     ACE_DEBUG ((LM_DEBUG, "Allocated slot with id %d.\n", slot_id));

@@ -28,8 +28,7 @@ public:
   Updates_StructuredPushConsumer (Updates *test_client);
 
   /// Offer change is conveyed here.
-  void offer_change (CosNotification::EventTypeSeq const & added,
-                     CosNotification::EventTypeSeq const & removed) override;
+  void offer_change (CosNotification::EventTypeSeq const &added, CosNotification::EventTypeSeq const &removed) override;
 
 protected:
   Updates * test_client_;
@@ -46,8 +45,8 @@ public:
 
   /// Subscription change is conveyed here.
   void subscription_change (
-      CosNotification::EventTypeSeq const & added,
-      CosNotification::EventTypeSeq const & removed) override;
+      CosNotification::EventTypeSeq const &added,
+      CosNotification::EventTypeSeq const &removed) override;
 
 protected:
   Updates* test_client_;
@@ -80,7 +79,7 @@ protected:
   void create_EC ();
 
   /// Helper to add types.
-  void add_type (CosNotification::EventTypeSeq& type_seq, char const* type);
+  void add_type (CosNotification::EventTypeSeq& type_seq, char const *type);
 
   // test subscription_change
   void test_subscription_change ();

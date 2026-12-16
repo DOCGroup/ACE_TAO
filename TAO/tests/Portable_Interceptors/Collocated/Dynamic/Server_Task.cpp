@@ -18,7 +18,7 @@ Server_Task::Server_Task (const ACE_TCHAR *output,
 int
 Server_Task::svc ()
 {
- try
+  try
    {
       CORBA::Object_var poa_object =
         sorb_->resolve_initial_references ("RootPOA");
@@ -75,11 +75,11 @@ Server_Task::svc ()
 
       root_poa->destroy (true, true);
    }
- catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
    {
      ex._tao_print_exception ("Exception caught in server task:");
      return 1;
    }
 
- return 0;
+  return 0;
 }

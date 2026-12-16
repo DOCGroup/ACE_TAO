@@ -89,7 +89,7 @@ TAO_EC_Kokyu_Dispatching::setup_lanes ()
   // Create Kokyu::Dispatcher using factory
   Kokyu::Dispatcher_Auto_Ptr
     tmp(Kokyu::Dispatcher_Factory::create_dispatcher(attrs));
-  this->dispatcher_ = std::move(tmp);
+  this->dispatcher_ = std::move (tmp);
   this->lanes_setup_ = 1;
 
   //ORBSVCS_DEBUG ((LM_DEBUG, "Kokyu dispatcher setup\n"));
@@ -104,7 +104,7 @@ TAO_EC_Kokyu_Dispatching::shutdown ()
 void
 TAO_EC_Kokyu_Dispatching::push (TAO_EC_ProxyPushSupplier* proxy,
                                 RtecEventComm::PushConsumer_ptr consumer,
-                                RtecEventComm::EventSet const& event,
+                                RtecEventComm::EventSet const & event,
                                 TAO_EC_QOS_Info&     qos_info)
 {
   RtecEventComm::EventSet event_copy = event;

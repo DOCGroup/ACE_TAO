@@ -15,15 +15,15 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       NotifyExt::EventChannelFactory_var ecf_ext = NotifyExt::EventChannelFactory::_narrow (ecf);
 
-      ACE_DEBUG((LM_DEBUG, "Destroying ECF...\n"));
+      ACE_DEBUG ((LM_DEBUG, "Destroying ECF...\n"));
 
       ecf_ext->destroy ();
 
-      ACE_DEBUG((LM_DEBUG, "ECF destroyed.\n"));
+      ACE_DEBUG ((LM_DEBUG, "ECF destroyed.\n"));
     }
   catch (CORBA::Exception const& ex)
     {
-      ex._tao_print_exception (ACE_TEXT("Error:\n"));
+      ex._tao_print_exception (ACE_TEXT ("Error:\n"));
       return 1;
     }
 

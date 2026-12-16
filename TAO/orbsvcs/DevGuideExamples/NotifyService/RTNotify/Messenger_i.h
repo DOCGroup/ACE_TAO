@@ -5,7 +5,7 @@
 #include "MessengerS.h"
 #include "tao/RTCORBA/RTCORBA.h"
 
-class  Messenger_i : public POA_Messenger
+class Messenger_i : public POA_Messenger
 {
  public:
   Messenger_i (CORBA::ORB_ptr orb);
@@ -21,7 +21,7 @@ class  Messenger_i : public POA_Messenger
                                char const * subject,
                                char *& message) override;
 
- private:
+private:
   CORBA::ORB_var orb_;
   CosNotifyChannelAdmin::StructuredProxyPushConsumer_var consumer_proxy_;
   RTCORBA::Current_var current_;

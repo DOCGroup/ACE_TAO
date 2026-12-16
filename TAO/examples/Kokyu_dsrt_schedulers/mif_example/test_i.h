@@ -33,7 +33,7 @@ private:
   /// The ORB
   CORBA::ORB_var orb_;
   RTScheduling::Current_var current_;
-  Task_Stats& task_stats_;
+  Task_Stats &task_stats_;
   int enable_yield_;
 };
 

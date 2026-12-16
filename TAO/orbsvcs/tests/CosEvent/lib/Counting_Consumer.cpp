@@ -64,7 +64,7 @@ CEC_Counting_Consumer::dump_results (int expected_count, int tolerance)
 }
 
 void
-CEC_Counting_Consumer::push (CORBA::Any const&)
+CEC_Counting_Consumer::push (CORBA::Any const &)
 {
   this->event_count ++;
 #if 0
@@ -188,7 +188,7 @@ CEC_Pull_Counting_Consumer::disconnect_pull_consumer ()
 CEC_Counting_Consumer_Task::
     CEC_Counting_Consumer_Task (CEC_Pull_Counting_Consumer *s,
                                 int milliseconds)
-  :  consumer_ (s),
+  : consumer_ (s),
      stop_flag_ (0),
      pull_count_ (0),
      milliseconds_ (milliseconds)
@@ -202,7 +202,7 @@ CEC_Counting_Consumer_Task::svc ()
     {
       this->run ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       return -1;
     }
@@ -242,8 +242,8 @@ CEC_Counting_Consumer_Task::run ()
     else
       {
           // Sleep briefly to avoid spinning.
-        ACE_OS::sleep (0);
-      }
+          ACE_OS::sleep (0);
+        }
 
     if (has_event)
       {

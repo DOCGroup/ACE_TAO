@@ -23,12 +23,10 @@ Collocation_Test::init (int argc, ACE_TCHAR *argv[])
     return result;
 
   // Get an Object reference to RootPOA.
-  CORBA::Object_var obj =
-    this->orb_->resolve_initial_references ("RootPOA");
+  CORBA::Object_var obj = this->orb_->resolve_initial_references ("RootPOA");
 
   // Narrow the Object reference to a POA reference
-  this->root_poa_ =
-    PortableServer::POA::_narrow (obj.in ());
+  this->root_poa_ = PortableServer::POA::_narrow (obj.in ());
 
   // Get the POAManager of RootPOA
   this->poa_manager_ =
@@ -47,11 +45,8 @@ Collocation_Test::init (int argc, ACE_TCHAR *argv[])
   // We only care about the most derived class here.
   this->diamond_obj_ = this->root_poa_->id_to_reference (id.in ());
 
-  id =
-    this->root_poa_->activate_object (std::addressof (this->left_servant_));
-
-  id =
-    this->root_poa_->activate_object (std::addressof (this->right_servant_));
+  id = this->root_poa_->activate_object (std::addressof (this->left_servant_));
+  id = this->root_poa_->activate_object (std::addressof (this->right_servant_));
 
   CORBA::String_var str =
     this->orb_->object_to_string (this->diamond_obj_.in ());

@@ -34,7 +34,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     if (CORBA::is_nil(ifrRepo.in()))
     {
-      ACE_DEBUG((LM_ERROR,
+      ACE_DEBUG ((LM_ERROR,
         ACE_TEXT("(%N) failed to narrow interface repository referece.\n")
         ));
       return -1;
@@ -51,10 +51,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     return 0;
   }
-  catch (CORBA::Exception const & ex)
-  {
-    std::cerr << "main() Caught CORBA::Exception : " << ex << std::endl;
-  }
+  catch (CORBA::Exception const &ex)
+    {
+      std::cerr << "main() Caught CORBA::Exception : " << ex << std::endl;
+    }
   return 1;
 }
 
@@ -69,21 +69,21 @@ void listContents (CORBA::ContainedSeq const & repoContents)
     switch(desc->kind)
     {
     case CORBA::dk_Constant:
-      ACE_DEBUG((LM_INFO,
+      ACE_DEBUG ((LM_INFO,
         ACE_TEXT("%s: element[%d] is a constant definition.\n"),
         programLabel,
         i + 1
         ));
       break;
     case CORBA::dk_Typedef:
-      ACE_DEBUG((LM_INFO,
+      ACE_DEBUG ((LM_INFO,
         ACE_TEXT("%s: element[%d] is a typedef definition.\n"),
         programLabel,
         i + 1
         ));
       break;
     case CORBA::dk_Exception:
-      ACE_DEBUG((LM_INFO,
+      ACE_DEBUG ((LM_INFO,
         ACE_TEXT("%s: element[%d] is an exception definition.\n"),
         programLabel,
         i + 1
@@ -91,7 +91,7 @@ void listContents (CORBA::ContainedSeq const & repoContents)
       break;
     case CORBA::dk_Interface:
       {
-        ACE_DEBUG((LM_INFO,
+        ACE_DEBUG ((LM_INFO,
           ACE_TEXT("%s: element[%d] is an interface definition.\n")
           ACE_TEXT("%s: listing element[%d]...\n"),
           programLabel,
@@ -105,7 +105,7 @@ void listContents (CORBA::ContainedSeq const & repoContents)
         break;
       }
     case CORBA::dk_Module: {
-      ACE_DEBUG((LM_INFO,
+      ACE_DEBUG ((LM_INFO,
         ACE_TEXT("%s: element[%d] is a module definition.\n"),
         programLabel,
         i + 1
@@ -117,7 +117,7 @@ void listContents (CORBA::ContainedSeq const & repoContents)
       CORBA::String_var moduleId = moduleDef->id();
       CORBA::String_var moduleName = moduleDef->name();
 
-      ACE_DEBUG((LM_INFO,
+      ACE_DEBUG ((LM_INFO,
         ACE_TEXT("%s:\n// %s\nmodule %s\n{\n")
         ACE_TEXT("%s: the module contains %d elements.\n"),
         programLabel,
@@ -127,7 +127,7 @@ void listContents (CORBA::ContainedSeq const & repoContents)
         moduleContents->length()
         ));
       listContents(moduleContents.in());
-      ACE_DEBUG((LM_INFO, ACE_TEXT("}\n")));
+      ACE_DEBUG ((LM_INFO, ACE_TEXT("}\n")));
       break;
                            }
     default:
@@ -166,7 +166,7 @@ void listInterface (CORBA::InterfaceDef_ptr interfaceDef)
   unsigned int attributesCount;
   if ((attributesCount = fullDescr->attributes.length()) > 0)
   {
-    ACE_DEBUG((LM_INFO,
+    ACE_DEBUG ((LM_INFO,
       ACE_TEXT("%s: %s has %d attribute(s).\n"),
       programLabel,
       interfaceName,
@@ -188,7 +188,7 @@ void listOperation (CORBA::OperationDescription const * operationDescr)
   char const * operationMode =
     decodeOperationMode(operationDescr->mode);
 
-  ACE_DEBUG((LM_INFO,
+  ACE_DEBUG ((LM_INFO,
     ACE_TEXT("\n\t\t// %s \n\t\t%s %s %s"),
     operationRepoId,
     operationResult,

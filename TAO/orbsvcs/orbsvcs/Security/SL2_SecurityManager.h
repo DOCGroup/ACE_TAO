@@ -36,7 +36,7 @@ namespace TAO
   {
     class AccessDecision
       : public virtual TAO::SL2::AccessDecision,
-  public virtual ::CORBA::LocalObject
+        public virtual ::CORBA::LocalObject
     {
     public:
       /*! Constructor */
@@ -110,7 +110,7 @@ namespace TAO
         CORBA::String_var orbid_;
 
         bool operator== (ReferenceKeyType const & other) const;
-        CORBA::ULong hash() const;
+        CORBA::ULong hash () const;
 
         operator char const * () const;
       };

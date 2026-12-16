@@ -123,14 +123,14 @@ public:
 
   /// Need to have an assignment operator since the IIOP_Profile class may
   /// have to reorder its list of endpoints based on filtering by the EndpointPolicy.
-  TAO_IIOP_Endpoint & operator= (TAO_IIOP_Endpoint const& other);
+  TAO_IIOP_Endpoint &operator= (TAO_IIOP_Endpoint const &other);
 
   /// Given a comma separated list of preferred interface directives, which
   /// are of the form @c wild_remote = @c wild_local, this function will retrieve
   /// the list of preferred local ip addresses by matching wild_local against
   /// the list of all local ip interfaces, for any directive where wild_remote
   /// matches the host from our endpoint.
-  static void find_preferred_interfaces (ACE_CString const& host,
+  static void find_preferred_interfaces (ACE_CString const &host,
                                          ACE_CString const& csvPreferred,
                                          ACE_Vector<ACE_CString>& preferred);
 

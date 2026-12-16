@@ -27,26 +27,26 @@ public:
   using NameValue = std::pair<ACE_CString, ACE_CString>;
   using NameValues = std::vector<NameValue>;
   // XML ELEMENT names
-  static ACE_TCHAR const* ROOT_TAG;
-  static ACE_TCHAR const* SERVER_INFO_TAG;
-  static ACE_TCHAR const* ENVIRONMENT_TAG;
-  static ACE_TCHAR const* ACTIVATOR_INFO_TAG;
+  static ACE_TCHAR const *ROOT_TAG;
+  static ACE_TCHAR const *SERVER_INFO_TAG;
+  static ACE_TCHAR const *ENVIRONMENT_TAG;
+  static ACE_TCHAR const *ACTIVATOR_INFO_TAG;
 
-  static ACE_TCHAR const* SERVER_TAG;
-  static ACE_TCHAR const* POANAME_TAG;
-  static ACE_TCHAR const* JACORB_TAG;
-  static ACE_TCHAR const* ACTNAME_TAG;
-  static ACE_TCHAR const* CMDLINE_TAG;
-  static ACE_TCHAR const* DIR_TAG;
-  static ACE_TCHAR const* MODE_TAG;
-  static ACE_TCHAR const* LIMIT_TAG;
-  static ACE_TCHAR const* PARTIOR_TAG;
-  static ACE_TCHAR const* IOR_TAG;
-  static ACE_TCHAR const* STARTED_TAG;
-  static ACE_TCHAR const* PEER_TAG;
-  static ACE_TCHAR const* PID_TAG;
-  static ACE_TCHAR const* KEYNAME_TAG;
-  static ACE_TCHAR const* ALTKEY_TAG;
+  static ACE_TCHAR const *SERVER_TAG;
+  static ACE_TCHAR const *POANAME_TAG;
+  static ACE_TCHAR const *JACORB_TAG;
+  static ACE_TCHAR const *ACTNAME_TAG;
+  static ACE_TCHAR const *CMDLINE_TAG;
+  static ACE_TCHAR const *DIR_TAG;
+  static ACE_TCHAR const *MODE_TAG;
+  static ACE_TCHAR const *LIMIT_TAG;
+  static ACE_TCHAR const *PARTIOR_TAG;
+  static ACE_TCHAR const *IOR_TAG;
+  static ACE_TCHAR const *STARTED_TAG;
+  static ACE_TCHAR const *PEER_TAG;
+  static ACE_TCHAR const *PID_TAG;
+  static ACE_TCHAR const *KEYNAME_TAG;
+  static ACE_TCHAR const *ALTKEY_TAG;
 
   struct EnvVar {
     ACE_TString name;

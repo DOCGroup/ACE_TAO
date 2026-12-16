@@ -43,8 +43,7 @@ public:
   CORBA::Object_ptr create_object (CORBA::ORB_ptr orb,
                                    int argc, ACE_TCHAR *argv[]) override;
 
-
- protected:
+protected:
   /// Instance of the TAO_Concurrency_Server
   TAO_Concurrency_Server concurrency_server_;
 

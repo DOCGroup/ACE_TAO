@@ -465,7 +465,7 @@ TAO_OutStream::operator<< (const ACE_CDR::LongLong num)
 }
 
 TAO_OutStream &
-TAO_OutStream::operator<< (TAO_NL const&)
+TAO_OutStream::operator<< (TAO_NL const &)
 {
   this->pending_whitespace_.clear ();
   this->write_newline ();
@@ -475,7 +475,7 @@ TAO_OutStream::operator<< (TAO_NL const&)
 }
 
 TAO_OutStream &
-TAO_OutStream::operator<< (TAO_NL_2 const&)
+TAO_OutStream::operator<< (TAO_NL_2 const &)
 {
   this->pending_whitespace_.clear ();
   this->write_newline ();
@@ -485,7 +485,7 @@ TAO_OutStream::operator<< (TAO_NL_2 const&)
 }
 
 TAO_OutStream &
-TAO_OutStream::operator<< (TAO_INDENT const& i)
+TAO_OutStream::operator<< (TAO_INDENT const & i)
 {
   this->incr_indent (false);
 
@@ -498,7 +498,7 @@ TAO_OutStream::operator<< (TAO_INDENT const& i)
 }
 
 TAO_OutStream &
-TAO_OutStream::operator<< (TAO_UNINDENT const& i)
+TAO_OutStream::operator<< (TAO_UNINDENT const & i)
 {
   this->decr_indent (false);
 

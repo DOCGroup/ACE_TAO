@@ -203,7 +203,7 @@ TAO_NotifyLog_i::get_admin ()
 }
 
 void
-TAO_NotifyLog_i::set_admin (CosNotification::AdminProperties const& admin)
+TAO_NotifyLog_i::set_admin (CosNotification::AdminProperties const &admin)
 {
   this->event_channel_->set_admin (admin);
 }
@@ -216,7 +216,7 @@ TAO_NotifyLog_i::get_qos ()
 }
 
 void
-TAO_NotifyLog_i::set_qos (CosNotification::QoSProperties const& /* qos */)
+TAO_NotifyLog_i::set_qos (CosNotification::QoSProperties const & /* qos */)
 {
   throw CORBA::NO_IMPLEMENT ();
   //TODO: need to add later
@@ -224,7 +224,7 @@ TAO_NotifyLog_i::set_qos (CosNotification::QoSProperties const& /* qos */)
 
 void
 TAO_NotifyLog_i::validate_qos (
-    CosNotification::QoSProperties const& /* required_qos */,
+    CosNotification::QoSProperties const & /* required_qos */,
     CosNotification::NamedPropertyRangeSeq_out /* available_qos */)
 {
   throw CORBA::NO_IMPLEMENT ();
@@ -239,8 +239,7 @@ TAO_NotifyLog_i::for_consumers ()
 }
 
 CosEventChannelAdmin::SupplierAdmin_ptr
-TAO_NotifyLog_i::for_suppliers (
-    )
+TAO_NotifyLog_i::for_suppliers ()
 {
   return this->event_channel_->for_suppliers();
 }

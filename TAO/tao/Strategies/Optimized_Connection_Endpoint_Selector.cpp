@@ -56,16 +56,16 @@ TAO_Optimized_Connection_Endpoint_Selector::check_profile (TAO_Profile *p,
 {
   TAO_Endpoint *effective_endpoint = nullptr;
 
-  r->profile(p);
+  r->profile (p);
   effective_endpoint = p->endpoint ();
   size_t endpoint_count = p->endpoint_count();
   for (size_t i = 0; i < endpoint_count; ++i)
     {
       TAO_Base_Transport_Property desc (effective_endpoint);
-      if (r->find_transport(std::addressof (desc)))
+      if (r->find_transport (std::addressof (desc)))
         return 1;
       // Go to the next endpoint in this profile
-      effective_endpoint = effective_endpoint->next();
+      effective_endpoint = effective_endpoint->next ();
     }
   return 0;
 }
@@ -76,7 +76,7 @@ TAO_Optimized_Connection_Endpoint_Selector::select_endpoint
    ACE_Time_Value *max_wait_time)
 {
   TAO_Stub *stub = r->stub();
-  TAO_Profile *p = stub->profile_in_use();
+  TAO_Profile *p = stub->profile_in_use ();
 
   // first, look for the endpoints for the current profile in use.
   // if that is available then go for it.
@@ -94,15 +94,15 @@ TAO_Optimized_Connection_Endpoint_Selector::select_endpoint
     {
       for (CORBA::ULong count = 0; count <  profiles->profile_count(); count++)
         {
-          p = const_cast<TAO_Profile *>(profiles->get_profile(count));
+          p = const_cast<TAO_Profile *> (profiles->get_profile (count));
           if (this->check_profile (p, r) != 0)
             {
-              if (stub->profile_in_use() != p)
+              if (stub->profile_in_use () != p)
                 {
                   // thread-safe way to coerse stub to this profile.
-                  stub->reset_profiles();
-                  while (stub->profile_in_use() != p)
-                    if (stub->next_profile_retry() == 0)
+                  stub->reset_profiles ();
+                  while (stub->profile_in_use () != p)
+                    if (stub->next_profile_retry () == 0)
                       break;
                 }
               return;
@@ -113,8 +113,8 @@ TAO_Optimized_Connection_Endpoint_Selector::select_endpoint
     {
       do
         {
-          p = stub->profile_in_use();
-          if (this->check_profile(p, r) != 0)
+          p = stub->profile_in_use ();
+          if (this->check_profile (p, r) != 0)
             return;
         }
       while (stub->next_profile_retry () != 0);

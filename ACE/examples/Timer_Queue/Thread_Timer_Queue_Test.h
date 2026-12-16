@@ -95,7 +95,8 @@ private:
  * called from the base class to print a menu specific to the
  * thread implementation of the timer queue.
  */
-class ACE_Svc_Export Thread_Timer_Queue_Test_Driver : public Timer_Queue_Test_Driver <Thread_Timer_Queue, Input_Task, Input_Task::ACTION>
+class ACE_Svc_Export Thread_Timer_Queue_Test_Driver
+  : public Timer_Queue_Test_Driver<Thread_Timer_Queue, Input_Task, Input_Task::ACTION>
 {
 public:
   Thread_Timer_Queue_Test_Driver ();

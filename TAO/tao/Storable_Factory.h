@@ -32,7 +32,7 @@ namespace TAO
     /// @{
 
     virtual Storable_Base *create_stream(const ACE_CString & file,
-                                         char const * mode,
+                                         char const *mode,
                                          bool use_backup =
                                          Storable_Base::use_backup_default) = 0;
     /// @}

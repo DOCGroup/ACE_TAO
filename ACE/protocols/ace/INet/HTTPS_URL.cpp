@@ -13,7 +13,7 @@ namespace ACE
 {
   namespace HTTPS
   {
-    char const* URL::PROTOCOL = "https";
+    char const * URL::PROTOCOL = "https";
 
     ACE_CString const& URL::protocol ()
       {

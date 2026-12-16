@@ -38,7 +38,7 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
   IOP::ServiceContext_var sc =
     ri->get_request_service_context (id);
 
-  if (sc->context_data.length() != magic_cookie_len
+  if (sc->context_data.length () != magic_cookie_len
       || ACE_OS::memcmp(
                 magic_cookie, sc->context_data.get_buffer(),
                 magic_cookie_len) != 0)
@@ -66,7 +66,6 @@ Echo_Server_Request_Interceptor::send_exception (
 }
 
 void
-Echo_Server_Request_Interceptor::send_other (
-             PortableInterceptor::ServerRequestInfo_ptr)
+Echo_Server_Request_Interceptor::send_other (PortableInterceptor::ServerRequestInfo_ptr)
 {
 }

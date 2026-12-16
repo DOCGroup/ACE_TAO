@@ -41,20 +41,22 @@ public:
     started_ = false;
   }
 
-  void wait_for_startup()
+  void wait_for_startup ()
   {
-    while (! started_) {
-      ACE_Time_Value tv(0, 100 * 1000); // 100ms
-      orb_->run(tv);
-    }
+    while (!started_)
+      {
+        ACE_Time_Value tv (0, 100 * 1000); // 100ms
+        orb_->run (tv);
+      }
   }
 
-  void wait_for_completion()
+  void wait_for_completion ()
   {
-    while (started_) {
-      ACE_Time_Value tv(0, 100 * 1000); // 100ms
-      orb_->run(tv);
-    }
+    while (started_)
+      {
+        ACE_Time_Value tv (0, 100 * 1000); // 100ms
+        orb_->run (tv);
+      }
   }
 
 private:
@@ -64,14 +66,14 @@ private:
 class Supplier_Client : public Notify_Test_Client
 {
 public:
-  int parse_args (int argc, ACE_TCHAR *argv[]) override;
+  int parse_args (int argc, ACE_TCHAR* argv[]) override;
 };
 
 
 int
-Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
+Supplier_Client::parse_args (int argc, ACE_TCHAR* argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:e:d:f:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:e:d:f:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -236,7 +238,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_DEBUG((LM_DEBUG, "1 supplier sending %d events...\n", max_events));
         for (int i = 0; i < max_events; ++i)
         {
-          ACE_DEBUG((LM_DEBUG, "+"));
+          ACE_DEBUG ((LM_DEBUG, "+"));
           SendEvent (i);
         }
         ACE_DEBUG((LM_DEBUG, "\nSupplier sent %d events.\n", max_events));
@@ -252,10 +254,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
   }
   catch (CORBA::Exception const& e)
-  {
-    e._tao_print_exception ("Error: ");
-    status = 1;
-  }
+    {
+      e._tao_print_exception ("Error: ");
+      status = 1;
+    }
 
   return status;
 }

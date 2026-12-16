@@ -19,14 +19,14 @@ static Notify_Structured_Push_Consumer* consumer_1 = 0;
 class Consumer_Client : public Notify_Test_Client
 {
 public:
-  int parse_args (int argc, ACE_TCHAR *argv[]) override;
+  int parse_args (int argc, ACE_TCHAR* argv[]) override;
 };
 
 
 int
 Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:e:p:d:o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:e:p:d:o:"));
   int c;
 
   while ((c = get_opts ()) != -1)

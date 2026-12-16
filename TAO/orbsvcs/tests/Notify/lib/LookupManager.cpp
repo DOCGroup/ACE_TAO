@@ -25,7 +25,7 @@ TAO_Notify_Tests_LookupManager::init (CORBA::ORB_ptr orb)
 }
 
 void
-TAO_Notify_Tests_LookupManager::_register (CORBA::Object_ptr obj, char const* obj_name)
+TAO_Notify_Tests_LookupManager::_register (CORBA::Object_ptr obj, char const *obj_name)
 {
   CosNaming::Name_var name =
     this->naming_->to_name (obj_name);
@@ -133,7 +133,7 @@ TAO_Notify_Tests_LookupManager::resolve (CosNaming::NamingContextExt_var& naming
 }
 
 CORBA::Object_ptr
-TAO_Notify_Tests_LookupManager::resolve_object (char const* obj_name)
+TAO_Notify_Tests_LookupManager::resolve_object (char const *obj_name)
 {
   CosNaming::Name name (1);
   name.length (1);
@@ -146,7 +146,7 @@ TAO_Notify_Tests_LookupManager::resolve_object (char const* obj_name)
 }
 
 void
-TAO_Notify_Tests_LookupManager::resolve (CosNotifyChannelAdmin::EventChannelFactory_var& ecf, char const * factory_name)
+TAO_Notify_Tests_LookupManager::resolve (CosNotifyChannelAdmin::EventChannelFactory_var& ecf, char const *factory_name)
 {
   CORBA::Object_var object = this->resolve_object (factory_name);
 
@@ -154,7 +154,7 @@ TAO_Notify_Tests_LookupManager::resolve (CosNotifyChannelAdmin::EventChannelFact
 }
 
 void
-TAO_Notify_Tests_LookupManager::resolve (CosNotifyChannelAdmin::EventChannel_var& ec, char const * channel_name)
+TAO_Notify_Tests_LookupManager::resolve (CosNotifyChannelAdmin::EventChannel_var& ec, char const *channel_name)
 {
   CORBA::Object_var object = this->resolve_object (channel_name);
 
@@ -162,7 +162,7 @@ TAO_Notify_Tests_LookupManager::resolve (CosNotifyChannelAdmin::EventChannel_var
 }
 
 void
-TAO_Notify_Tests_LookupManager::resolve (CosNotifyChannelAdmin::SupplierAdmin_var& sa, char const * admin_name)
+TAO_Notify_Tests_LookupManager::resolve (CosNotifyChannelAdmin::SupplierAdmin_var& sa, char const *admin_name)
 {
   CORBA::Object_var object = this->resolve_object (admin_name);
 
@@ -170,7 +170,7 @@ TAO_Notify_Tests_LookupManager::resolve (CosNotifyChannelAdmin::SupplierAdmin_va
 }
 
 void
-TAO_Notify_Tests_LookupManager::resolve (CosNotifyChannelAdmin::ConsumerAdmin_var& ca , char const * admin_name)
+TAO_Notify_Tests_LookupManager::resolve (CosNotifyChannelAdmin::ConsumerAdmin_var& ca , char const *admin_name)
 {
   CORBA::Object_var object = this->resolve_object (admin_name);
 
@@ -186,7 +186,7 @@ TAO_Notify_Tests_LookupManager::resolve (CosNotifyComm::StructuredPushSupplier_v
 }
 
 void
-TAO_Notify_Tests_LookupManager::resolve (CosNotifyComm::StructuredPushConsumer_var& consumer, char const * consumer_name)
+TAO_Notify_Tests_LookupManager::resolve (CosNotifyComm::StructuredPushConsumer_var& consumer, char const *consumer_name)
 {
   CORBA::Object_var object = this->resolve_object (consumer_name);
 

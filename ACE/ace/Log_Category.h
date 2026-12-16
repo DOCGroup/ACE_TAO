@@ -142,7 +142,7 @@ class ACE_Export ACE_Log_Category_TSS
 public:
   ACE_Log_Category_TSS(ACE_Log_Category* category, ACE_Log_Msg* logger);
 
-  char const* name() const;
+  char const * name() const;
   unsigned int id() const;
 
   ACE_Log_Msg* logger();
@@ -263,7 +263,7 @@ public:
   ~ACE_Log_Category();
 
   unsigned int id() const;
-  char const* name() const;
+  char const * name() const;
 
   ACE_Log_Category_TSS* per_thr_obj();
 
@@ -282,7 +282,7 @@ private:
   ACE_Log_Category(const ACE_Log_Category&);
   ACE_Log_Category& operator = (const ACE_Log_Category&);
 
-  char const* name_;
+  char const * name_;
   unsigned int id_;
   u_long priority_mask_;
 

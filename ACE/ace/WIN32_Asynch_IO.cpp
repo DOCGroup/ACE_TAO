@@ -107,7 +107,7 @@ ACE_WIN32_Asynch_Result::~ACE_WIN32_Asynch_Result () = default;
 
 ACE_WIN32_Asynch_Result::ACE_WIN32_Asynch_Result
    (ACE_Handler::Proxy_Ptr const &handler_proxy,
-    void const* act,
+    void const * act,
     ACE_HANDLE event,
     u_long offset,
     u_long offset_high,
@@ -225,7 +225,7 @@ ACE_WIN32_Asynch_Read_Stream_Result::ACE_WIN32_Asynch_Read_Stream_Result (
   ACE_HANDLE handle,
   ACE_Message_Block &message_block,
   size_t bytes_to_read,
-  void const* act,
+  void const * act,
   ACE_HANDLE event,
   int priority,
   int signal_number,
@@ -425,7 +425,7 @@ ACE_WIN32_Asynch_Read_Stream::readv (ACE_Message_Block &message_block,
   // We should not read more than user requested,
   // but it is allowed to read less
 
-  for (ACE_Message_Block const* msg = &message_block;
+  for (ACE_Message_Block const * msg = &message_block;
        msg != nullptr && bytes_to_read > 0 && iovcnt < ACE_IOV_MAX;
        msg = msg->cont () , ++iovcnt )
   {
@@ -655,7 +655,7 @@ ACE_WIN32_Asynch_Write_Stream_Result::ACE_WIN32_Asynch_Write_Stream_Result (
   ACE_HANDLE handle,
   ACE_Message_Block &message_block,
   size_t bytes_to_write,
-  void const* act,
+  void const * act,
   ACE_HANDLE event,
   int priority,
   int signal_number,
@@ -904,7 +904,7 @@ ACE_WIN32_Asynch_Write_Stream::writev (ACE_Message_Block &message_block,
   // We should not write more than user requested,
   // but it is allowed to write less
 
-  for (ACE_Message_Block const* msg = &message_block;
+  for (ACE_Message_Block const * msg = &message_block;
        msg != nullptr && bytes_to_write > 0 && iovcnt < ACE_IOV_MAX;
        msg = msg->cont ())
   {
@@ -1061,7 +1061,7 @@ ACE_WIN32_Asynch_Read_File_Result::ACE_WIN32_Asynch_Read_File_Result (
   ACE_HANDLE handle,
   ACE_Message_Block &message_block,
   size_t bytes_to_read,
-  void const* act,
+  void const * act,
   u_long offset,
   u_long offset_high,
   ACE_HANDLE event,
@@ -1302,7 +1302,7 @@ ACE_WIN32_Asynch_Read_File::readv (ACE_Message_Block &message_block,
 
   size_t total_space = 0;
 
-  for (ACE_Message_Block const* msg = &message_block;
+  for (ACE_Message_Block const * msg = &message_block;
        msg != nullptr && buffer_pointers_count < ACE_IOV_MAX && total_space < bytes_to_read;
        msg = msg->cont(), ++buffer_pointers_count )
   {
@@ -1456,7 +1456,7 @@ ACE_WIN32_Asynch_Write_File_Result::ACE_WIN32_Asynch_Write_File_Result (
   ACE_HANDLE handle,
   ACE_Message_Block &message_block,
   size_t bytes_to_write,
-  void const* act,
+  void const * act,
   u_long offset,
   u_long offset_high,
   ACE_HANDLE event,
@@ -1528,7 +1528,7 @@ ACE_WIN32_Asynch_Write_File_Result::complete (size_t bytes_transferred,
     handler->handle_write_file (result);
 }
 
-ACE_WIN32_Asynch_Write_File_Result::~ACE_WIN32_Asynch_Write_File_Result  () = default;
+ACE_WIN32_Asynch_Write_File_Result::~ACE_WIN32_Asynch_Write_File_Result () = default;
 
 // Base class operations. These operations are here to kill dominance
 // warnings. These methods call the base class methods.
@@ -1735,7 +1735,7 @@ ACE_WIN32_Asynch_Write_File::writev (ACE_Message_Block &message_block,
 
   size_t total_len = 0;
 
-  for (ACE_Message_Block const* msg = &message_block;
+  for (ACE_Message_Block const * msg = &message_block;
        msg != nullptr && buffer_pointers_count < ACE_IOV_MAX && total_len < bytes_to_write;
        msg = msg->cont (), ++buffer_pointers_count )
   {
@@ -1923,7 +1923,7 @@ ACE_WIN32_Asynch_Accept_Result::ACE_WIN32_Asynch_Accept_Result (
   ACE_HANDLE accept_handle,
   ACE_Message_Block &message_block,
   size_t bytes_to_read,
-  void const* act,
+  void const * act,
   ACE_HANDLE event,
   int priority,
   int signal_number)
@@ -2220,7 +2220,7 @@ void ACE_WIN32_Asynch_Connect_Result::connect_handle ( ACE_HANDLE handle )
 ACE_WIN32_Asynch_Connect_Result::ACE_WIN32_Asynch_Connect_Result
             (ACE_Handler::Proxy_Ptr const &handler_proxy,
              ACE_HANDLE connect_handle,
-             void const* act,
+             void const * act,
              ACE_HANDLE event,
              int priority,
              int signal_number)
@@ -3185,7 +3185,7 @@ ACE_WIN32_Asynch_Read_Dgram_Result::ACE_WIN32_Asynch_Read_Dgram_Result (
   size_t bytes_to_read,
   int flags,
   int protocol_family,
-  void const* act,
+  void const * act,
   ACE_HANDLE event,
   int priority,
   int signal_number)
@@ -3269,7 +3269,7 @@ ACE_WIN32_Asynch_Read_Dgram::recv (ACE_Message_Block *message_block,
   iovec  iov[ACE_IOV_MAX];
   int    iovcnt = 0;
 
-  for (ACE_Message_Block const* msg = message_block;
+  for (ACE_Message_Block const * msg = message_block;
        msg != nullptr && iovcnt < ACE_IOV_MAX;
        msg = msg->cont () , ++iovcnt )
   {
@@ -3516,7 +3516,7 @@ ACE_WIN32_Asynch_Write_Dgram_Result::ACE_WIN32_Asynch_Write_Dgram_Result (
   ACE_Message_Block *message_block,
   size_t bytes_to_write,
   int flags,
-  void const* act,
+  void const * act,
   ACE_HANDLE event,
   int priority,
   int signal_number)
@@ -3592,7 +3592,7 @@ ACE_WIN32_Asynch_Write_Dgram::send (ACE_Message_Block *message_block,
   iovec  iov[ACE_IOV_MAX];
   int    iovcnt = 0;
 
-  for (ACE_Message_Block const* msg = message_block;
+  for (ACE_Message_Block const * msg = message_block;
        msg != nullptr && iovcnt < ACE_IOV_MAX;
        msg = msg->cont () , ++iovcnt )
   {

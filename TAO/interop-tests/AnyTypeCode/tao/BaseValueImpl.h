@@ -9,7 +9,7 @@ class Demo_BaseValueImpl : public virtual OBV_Demo::BaseValue,
 public:
   Demo_BaseValueImpl();
   ~Demo_BaseValueImpl() override;
-  CORBA::ValueBase* _copy_value() override;
+  CORBA::ValueBase *_copy_value () override;
 };
 
 #endif

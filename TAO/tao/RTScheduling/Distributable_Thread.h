@@ -6,9 +6,9 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-class TAO_RTScheduler_Export TAO_DistributableThread:
-  public RTScheduling::DistributableThread,
-  public ::CORBA::LocalObject
+class TAO_RTScheduler_Export TAO_DistributableThread
+  : public RTScheduling::DistributableThread,
+    public ::CORBA::LocalObject
 {
 public:
   TAO_DistributableThread () = default;

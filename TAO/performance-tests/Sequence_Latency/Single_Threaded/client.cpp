@@ -335,7 +335,7 @@ test_double_seq (Test::Roundtrip_ptr roundtrip)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int priority =
     (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO)
@@ -417,7 +417,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           roundtrip->shutdown ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (const CORBA::Exception &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

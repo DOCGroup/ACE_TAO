@@ -37,7 +37,7 @@ namespace ACE
     public:
       Addr () = default;
 
-      Addr (Addr const &) = default;
+      Addr (Addr const&) = default;
       Addr (Addr&&) = default;
       Addr& operator= (Addr const&) = default;
       Addr& operator= (Addr&&) = default;
@@ -56,9 +56,7 @@ namespace ACE
 
       ~Addr () override = default;
 
-      int set (u_short port,
-               char const host [],
-               char const *htid);
+      int set (u_short port, char const host [], char const* htid);
 
       /// Methods to help convert the OutSide_Addr to a String
       /// and vice versa
@@ -68,8 +66,8 @@ namespace ACE
       int string_to_addr (char const address[],
                           int address_family = AF_UNSPEC) override;
 
-      int set_htid(char const *htid);
-      char const *get_htid () const;
+      int set_htid (char const* htid);
+      char const* get_htid () const;
 
     private:
       /// HTID - web-obtained unique-identifier

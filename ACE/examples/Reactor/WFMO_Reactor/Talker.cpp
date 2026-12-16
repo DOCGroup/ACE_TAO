@@ -375,7 +375,7 @@ Peer_Handler::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
       // If a read failed, we will assume it's because the remote peer
       // went away.  We will end the event loop.  Since we're in the
       // main thread, we don't need to do a notify.
-      ACE_Reactor::end_event_loop();
+      ACE_Reactor::end_event_loop ();
       return;
     }
 

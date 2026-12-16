@@ -20,25 +20,25 @@ Random_File::Random_File()
 {
 }
 
-Random_File::~Random_File()
+Random_File::~Random_File ()
 {
-  this->close();
+  this->close ();
 }
 
 size_t
-Random_File::block_size() const
+Random_File::block_size () const
 {
   return this->block_size_;
 }
 
 ACE_OFF_T
-Random_File::size() const
+Random_File::size () const
 {
   Random_File * const mutable_this = const_cast<Random_File *> (this);
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, 0);
   ACE_OFF_T original_pos = mutable_this->tell ();
-  mutable_this->ACE_FILE::seek(0, SEEK_END);
-  ACE_OFF_T cursize = mutable_this->tell();
+  mutable_this->ACE_FILE::seek (0, SEEK_END);
+  ACE_OFF_T cursize = mutable_this->tell ();
   mutable_this->ACE_FILE::seek (original_pos, SEEK_SET);
   if ((cursize % this->block_size_) != 0)
   {
@@ -141,7 +141,7 @@ Random_File::read(size_t const block_number, void* buf)
 }
 
 bool
-Random_File::seek(size_t const block_number)
+Random_File::seek (size_t const block_number)
 {
   ssize_t destloc = block_number * this->block_size_;
   bool result = (destloc == this->ACE_FILE::seek(destloc, SEEK_SET));

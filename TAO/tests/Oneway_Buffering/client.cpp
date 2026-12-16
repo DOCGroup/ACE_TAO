@@ -194,7 +194,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_OS::sleep(1);
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_DEBUG ((LM_DEBUG, "(%P) Client: "));
       ex._tao_print_exception ("CORBA Exception caught:");
@@ -327,7 +327,7 @@ sync_server (Test::Oneway_Buffering_ptr flusher)
 CORBA::ULong
 request_count (
   Test::Oneway_Buffering_Admin_ptr const oneway_buffering_admin,
-  CORBA::ULong const expected_request_count= static_cast<CORBA::ULong>(0))
+  CORBA::ULong const expected_request_count = static_cast<CORBA::ULong> (0))
 {
   CORBA::ULong count;
   int transient_count= 0;
@@ -393,7 +393,7 @@ receive_data (
 CORBA::ULong
 bytes_received_count (
   Test::Oneway_Buffering_Admin_ptr const oneway_buffering_admin,
-  CORBA::ULong const expected_bytes_received_count= static_cast<CORBA::ULong>(0))
+  CORBA::ULong const expected_bytes_received_count = static_cast<CORBA::ULong> (0))
 {
   CORBA::ULong count;
   int transient_count= 0;

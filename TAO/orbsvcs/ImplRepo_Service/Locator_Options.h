@@ -58,7 +58,7 @@ public:
 
   int save_registry_options();
 
-  char const* cmdline() const;
+  char const *cmdline() const;
 
   /// File that contains the activator related information
   /// that the persistent locator has to save.

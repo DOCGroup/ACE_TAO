@@ -233,7 +233,7 @@ run_main (int argc, ACE_TCHAR *argv[])
     }
   else
     {
-      ACE_TCHAR const* pname = ACE::basename (name_options->process_name (),
+      ACE_TCHAR const * pname = ACE::basename (name_options->process_name (),
                                               ACE_DIRECTORY_SEPARATOR_CHAR);
       // Allow the user to determine where the context file will be
       // located just in case the current directory is not suitable for

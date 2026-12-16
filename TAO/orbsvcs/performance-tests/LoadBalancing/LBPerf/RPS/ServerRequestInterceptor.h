@@ -50,7 +50,7 @@ public:
    * ServerRequestInterceptors.
    */
   //@{
-  char * name () override;
+  char *name () override;
 
   void destroy () override;
 

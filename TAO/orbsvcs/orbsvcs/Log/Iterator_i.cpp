@@ -46,7 +46,7 @@ TAO_Iterator_i::handle_timeout (ACE_Time_Value const &, void const *)
     {
       this->destroy ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
     }
 

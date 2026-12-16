@@ -14,7 +14,7 @@ public:
   ~Top_i () override;
   // Ctor and dtor.
 
-  char* shape () override;
+  char * shape () override;
   // Return the shape of this object (interface.)
 };
 

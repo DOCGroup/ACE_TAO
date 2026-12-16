@@ -89,7 +89,7 @@ ID_Check_i::check_servant_id (CORBA::Short index)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -167,7 +167,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           if (i < objcount / 2)
             {
               object = sys_id_poa->create_reference ("IDL:ID_Check:1.0");
-              refs[i] = ID_Check::_narrow (object.in());
+              refs[i] = ID_Check::_narrow (object.in ());
               obj_id = sys_id_poa->reference_to_id (object.in());
               servant->set_id (i, obj_id);
             }
@@ -177,7 +177,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
               obj_id = PortableServer::string_to_ObjectId (user_id_str);
               object = user_id_poa->create_reference_with_id (obj_id.in(),
                                                               "IDL:ID_Check:1.0");
-              refs[i] = ID_Check::_narrow (object.in());
+              refs[i] = ID_Check::_narrow (object.in ());
               servant->set_id (i, obj_id);
             }
         }
@@ -199,7 +199,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Success: All ids match\n")));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

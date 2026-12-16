@@ -199,7 +199,7 @@ public:
                                      size_t bytes_to_read,
                                      int flags,
                                      int protocol_family,
-                                     void const* act,
+                                     void const * act,
                                      ACE_HANDLE event = ACE_INVALID_HANDLE,
                                      int priority = 0,
                                      int signal_number = ACE_SIGRTMIN) override;
@@ -211,7 +211,7 @@ public:
                                       ACE_Message_Block *message_block,
                                       size_t bytes_to_write,
                                       int flags,
-                                      void const* act,
+                                      void const * act,
                                       ACE_HANDLE event = ACE_INVALID_HANDLE,
                                       int priority = 0,
                                       int signal_number = ACE_SIGRTMIN) override;

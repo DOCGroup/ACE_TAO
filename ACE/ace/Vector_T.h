@@ -77,7 +77,7 @@ public:
    *              default ACE allocator is used
    */
   ACE_Vector (size_t const init_size = DEFAULT_SIZE,
-              ACE_Allocator* alloc = nullptr);
+                       ACE_Allocator *alloc = nullptr);
 
   ~ACE_Vector () = default;
 
@@ -121,8 +121,7 @@ public:
    *          class T will be used (for more detail, see the
    *          initialization clause for this parameter).
    */
-  void resize (size_t const new_size,
-               T const& t);
+  void resize (size_t const new_size, T const &t);
 
   /**
    * Appends a new element to the vector ("push back").  If the
@@ -134,7 +133,7 @@ public:
    *             default, this parameters gets initialized with the
    *             default value of the class T.
    */
-  void push_back (T const& elem);
+  void push_back (T const &elem);
 
   /**
    * Deletes the last element from the vector ("pop back").  What this

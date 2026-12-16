@@ -7,7 +7,7 @@ const ACE_TCHAR *ior_output_file = ACE_TEXT ("server.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -31,7 +31,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -41,12 +41,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           return 1;
 
         CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+        orb->resolve_initial_references ("RootPOA");
         PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
         PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
-        poa_manager->activate ();
+      poa_manager->activate ();
 
         Server_impl* server_obj = new Server_impl(orb.in());
         PortableServer::ServantBase_var owner (server_obj);
@@ -57,13 +57,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         ACE_OS::fprintf (output_file, "%s", ior.in ());
         ACE_OS::fclose (output_file);
 
-        orb->run ();
-        orb->destroy ();
+      orb->run ();
+      orb->destroy ();
     }
-  catch(...)
+  catch (...)
     {
-        return 1;
+      return 1;
     }
 
-    return 0;
+  return 0;
 }

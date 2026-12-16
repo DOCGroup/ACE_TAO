@@ -93,7 +93,7 @@ int
 TAO_LB_Component::register_orb_initializer (
   CORBA::StringSeq const & object_groups,
   CORBA::StringSeq const & repository_ids,
-  char const * location)
+  char const *location)
 {
   try
     {

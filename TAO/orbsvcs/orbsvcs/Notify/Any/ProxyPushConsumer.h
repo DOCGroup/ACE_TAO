@@ -46,14 +46,14 @@ public:
   void load_attrs (const TAO_Notify::NVPList& attrs) override;
   void validate () override;
 
-  virtual void configure(TAO_Notify_SupplierAdmin & admin, CosNotifyChannelAdmin::ProxyID_out proxy_id);
+  virtual void configure (TAO_Notify_SupplierAdmin &admin, CosNotifyChannelAdmin::ProxyID_out proxy_id);
 
 protected:
   ///= CosNotifyChannelAdmin::ProxyPushConsumer methods
 
   CosNotifyChannelAdmin::ProxyType MyType () override;
 
-  void push (CORBA::Any const & data) override;
+  void push (CORBA::Any const &data) override;
 
   void connect_any_push_supplier (CosEventComm::PushSupplier_ptr push_supplier) override;
 

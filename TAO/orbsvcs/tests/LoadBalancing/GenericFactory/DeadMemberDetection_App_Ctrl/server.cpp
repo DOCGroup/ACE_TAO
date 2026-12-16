@@ -15,7 +15,7 @@ int pong_delay = 0;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:k:n:j:l:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:k:n:j:l:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -51,7 +51,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -154,7 +154,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (lb_server.destroy () == -1)
         return 1;
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("lb_server exception");
       return 1;

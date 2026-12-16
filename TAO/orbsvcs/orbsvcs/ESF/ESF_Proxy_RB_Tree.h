@@ -24,10 +24,9 @@ template<class PROXY>
 class TAO_ESF_Proxy_RB_Tree_Iterator
 {
 public:
-  using Implementation = ACE_RB_Tree_Iterator<PROXY *,
-                                               int,
-                                               ACE_Less_Than<PROXY *>,
-                                               ACE_Null_Mutex>;
+  using Implementation = ACE_RB_Tree_Iterator<PROXY *, int,
+                                                ACE_Less_Than<PROXY *>,
+                                                ACE_Null_Mutex>;
 
   TAO_ESF_Proxy_RB_Tree_Iterator (Implementation const &i);
 

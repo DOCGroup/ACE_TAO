@@ -9,8 +9,7 @@
 class Echo : public POA_Test::Echo
 {
 public:
-  Echo (CORBA::ORB_ptr orb,
-       int abort_counter);
+  Echo (CORBA::ORB_ptr orb, int abort_counter);
   Echo (Echo const &) = delete;
   Echo &operator= (Echo const &) = delete;
   Echo (Echo &&) = delete;

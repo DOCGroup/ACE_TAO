@@ -7,7 +7,7 @@ Sleeper_i::Sleeper_i (CORBA::ORB_ptr orb)
 }
 
 void
-Sleeper_i::delay(CORBA::Short sec)
+Sleeper_i::delay (CORBA::Short sec)
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Sleeper_i::delay called\n")));
   ACE_OS::sleep (sec);
@@ -28,7 +28,7 @@ Middle_i::Middle_i (CORBA::ORB_ptr orb, Test::Sleeper_ptr s)
 }
 
 void
-Middle_i::call_delay(CORBA::Short sec)
+Middle_i::call_delay (CORBA::Short sec)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) Middle_i::delay called\n")));
@@ -50,7 +50,7 @@ Middle_i::call_delay(CORBA::Short sec)
       }
   }
 
-  this->sleeper_->delay(sec);
+  this->sleeper_->delay (sec);
 
   if (!recursive)
     {

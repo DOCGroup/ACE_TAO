@@ -24,7 +24,7 @@ public:
 int
 Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:e:d:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:e:d:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -36,7 +36,7 @@ Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
 
       case 'd':
       {
-        ACE_TCHAR const *discard = get_opts.optarg;
+        ACE_TCHAR const* discard = get_opts.optarg;
         if (ACE_OS::strcasecmp (discard, ACE_TEXT ("fifo")) == 0)
           {
             discard_policy = CosNotification::FifoOrder;
@@ -152,11 +152,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               // Tell the supplier to go
               sig->go ();
 
-              ACE_DEBUG((LM_DEBUG, "Consumer waiting for events...\n"));
+              ACE_DEBUG ((LM_DEBUG, "Consumer waiting for events...\n"));
 
-              client.ORB_run();
+              client.ORB_run ();
 
-              ACE_DEBUG((LM_DEBUG, "Consumer done.\n"));
+              ACE_DEBUG ((LM_DEBUG, "Consumer done.\n"));
               consumer_1->disconnect();
 
               sig->done ();

@@ -32,7 +32,7 @@ public:
 
   /// We override @c handle_exception() so a 'stop' control code can pop
   /// the reactor off of its wait.
-  int  handle_exception (ACE_HANDLE h) override;
+  int handle_exception (ACE_HANDLE h) override;
 
   /// This is a virtual method inherited from ACE_NT_Service.
   int svc () override;

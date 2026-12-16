@@ -49,7 +49,7 @@ Client_Request_Interceptor::receive_reply (
       IOP::ServiceContext_var sc =
         ri->get_reply_service_context (IOP::RTCorbaPriority);
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
 

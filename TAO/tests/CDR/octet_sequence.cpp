@@ -35,7 +35,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   char buf[1024];
   m1=new ACE_Message_Block(1024);
   ACE_OS::memset(buf,'1',512);
-  m1->copy(buf,512);
+  m1->copy (buf, 512);
   m2=new ACE_Message_Block(1024);
   ACE_OS::memset(buf,'2',512);
   m2->copy(buf,512);

@@ -17,7 +17,7 @@ show_tp_config (const ACE_CString &name, TAO_DTP_Definition const &entry)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   ACE_Service_Config::open (argc, argv);
 

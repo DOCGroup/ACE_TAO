@@ -30,9 +30,9 @@ EC::run (int argc, ACE_TCHAR* argv[])
   try
     {
       // First parse our command line options
-      if (this->parse_args(argc, argv) != 0)
+      if (this->parse_args (argc, argv) != 0)
       {
-         return -1;
+        return -1;
       }
 
       // ORB initialization boiler plate...
@@ -75,18 +75,18 @@ EC::run (int argc, ACE_TCHAR* argv[])
       PortableServer::ObjectId_var ecId =
         PortableServer::string_to_ObjectId(ACE_TEXT_ALWAYS_CHAR(ecname));
 
-      child_poa_->activate_object_with_id(ecId.in(), std::addressof (ec_impl));
+      child_poa_->activate_object_with_id (ecId.in (), std::addressof (ec_impl));
 
-      CORBA::Object_var ec_obj = child_poa_->id_to_reference(ecId.in());
+      CORBA::Object_var ec_obj = child_poa_->id_to_reference (ecId.in ());
 
       RtecEventChannelAdmin::EventChannel_var ec =
-        RtecEventChannelAdmin::EventChannel::_narrow(ec_obj.in());
+        RtecEventChannelAdmin::EventChannel::_narrow (ec_obj.in ());
 
       // Find the Naming Service.
-      object = orb->resolve_initial_references("NameService");
+      object = orb->resolve_initial_references ("NameService");
 
       CosNaming::NamingContextExt_var naming_context =
-        CosNaming::NamingContextExt::_narrow(object.in());
+        CosNaming::NamingContextExt::_narrow (object.in ());
 
       // Create a name.
       CosNaming::Name name;
@@ -103,7 +103,7 @@ EC::run (int argc, ACE_TCHAR* argv[])
       // or using another thread, this example is too simple for that.
       orb->run ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("EC::run");
       return 1;

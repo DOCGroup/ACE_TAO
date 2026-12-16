@@ -6,7 +6,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 ACE_ALLOC_HOOK_DEFINE (ACE_QtReactor)
 
 // Must be called with lock held
-ACE_QtReactor::ACE_QtReactor (QApplication *qapp ,
+ACE_QtReactor::ACE_QtReactor (QApplication *qapp,
     ACE_Sig_Handler *sh,
     ACE_Timer_Queue *tq,
     int disable_notify_pipe,
@@ -33,7 +33,7 @@ ACE_QtReactor::ACE_QtReactor (size_t size,
     int s_queue):
     ACE_Select_Reactor( size, restart, sh, tq,
         disable_notify_pipe, notify, mask_signals,
-        s_queue ),
+        s_queue),
     qapp_(qapp),
     qtime_ (0)
 
@@ -41,7 +41,7 @@ ACE_QtReactor::ACE_QtReactor (size_t size,
     reopen_notification_pipe();
 }
 
-void ACE_QtReactor::reopen_notification_pipe()
+void ACE_QtReactor::reopen_notification_pipe ()
 {
   // When the ACE_Select_Reactor is constructed it creates the notify
   // pipe and registers it with the register_handler_i() method. The
@@ -57,7 +57,7 @@ void ACE_QtReactor::reopen_notification_pipe()
 #if defined (ACE_MT_SAFE) && (ACE_MT_SAFE != 0)
     if ( initialized_ )
     {
-        this->notify_handler_->close ();
+      this->notify_handler_->close ();
 
       // Patch for MS Windows: close and open doesn't clear the read
       // fd_set, so reset it manually
@@ -119,7 +119,7 @@ ACE_QtReactor::timeout_event ()
 {
   // Deal with any timer events
   ACE_Select_Reactor_Handle_Set handle_set;
-  this->dispatch (0, handle_set );
+  this->dispatch (0, handle_set);
 
   // Set next timeout signal
   this->reset_timeout ();
@@ -153,7 +153,7 @@ ACE_QtReactor::read_event (ACE_QT_HANDLE_TYPE p_handle)
   QSocketNotifier *qsock_notifier {};
   if ( ( this->read_notifier_.find( handle,
              qsock_notifier) != -1) )
-    qsock_notifier->setEnabled( false );
+    qsock_notifier->setEnabled (false);
 #endif /* ACE_QTREACTOR_CLEAR_PENDING_EVENTS  */
 
   // The core of read event handling
@@ -186,7 +186,7 @@ ACE_QtReactor::write_event (ACE_QT_HANDLE_TYPE p_handle)
   // disable socket notifier to clear pending events
   QSocketNotifier *qsock_notifier {};
   if ( ( this->write_notifier_.find( handle, qsock_notifier) != -1) )
-    qsock_notifier->setEnabled( false );
+    qsock_notifier->setEnabled (false);
 #endif /* ACE_QTREACTOR_CLEAR_PENDING_EVENTS  */
 
   // The core of write event handling
@@ -219,7 +219,7 @@ ACE_QtReactor::exception_event (ACE_QT_HANDLE_TYPE p_handle)
   // disable socket notifier to clear pending events
   QSocketNotifier *qsock_notifier {};
   if ( ( this->exception_notifier_.find( handle, qsock_notifier) != -1) )
-    qsock_notifier->setEnabled( false );
+    qsock_notifier->setEnabled (false);
 #endif /* ACE_QTREACTOR_CLEAR_PENDING_EVENTS  */
 
   // The core of exception event handling
@@ -339,12 +339,12 @@ ACE_QtReactor::create_notifiers_for_handle (ACE_HANDLE handle)
             qsock_notifier);
 
 #ifdef ACE_HAS_QT5
-        QObject::connect (qsock_notifier, &QSocketNotifier::activated, this, &ACE_QtReactor::read_event);
+      QObject::connect (qsock_notifier, &QSocketNotifier::activated, this, &ACE_QtReactor::read_event);
 #else
-        QObject::connect (qsock_notifier,
-            SIGNAL (activated (ACE_QT_HANDLE_TYPE)),
-            this,
-            SLOT (read_event (ACE_QT_HANDLE_TYPE))) ;
+      QObject::connect (qsock_notifier,
+                        SIGNAL (activated (ACE_QT_HANDLE_TYPE)),
+                        this,
+                        SLOT (read_event (ACE_QT_HANDLE_TYPE)));
 #endif
         // disable; it will be enabled by the regular register_handler_i if
         // necessary
@@ -362,16 +362,15 @@ ACE_QtReactor::create_notifiers_for_handle (ACE_HANDLE handle)
         ACE_NEW (qsock_notifier,
             QSocketNotifier (ACE_QT_HANDLE_TYPE(handle), QSocketNotifier::Write, this));
 
-        this->write_notifier_.bind (handle,
-            qsock_notifier);
+      this->write_notifier_.bind (handle, qsock_notifier);
 
 #ifdef ACE_HAS_QT5
-        QObject::connect (qsock_notifier, &QSocketNotifier::activated, this, &ACE_QtReactor::write_event);
+      QObject::connect (qsock_notifier, &QSocketNotifier::activated, this, &ACE_QtReactor::write_event);
 #else
-        QObject::connect (qsock_notifier,
-            SIGNAL (activated (ACE_QT_HANDLE_TYPE)),
-            this,
-            SLOT (write_event (ACE_QT_HANDLE_TYPE)));
+      QObject::connect (qsock_notifier,
+                        SIGNAL (activated (ACE_QT_HANDLE_TYPE)),
+                        this,
+                        SLOT (write_event (ACE_QT_HANDLE_TYPE)));
 #endif
         // disable; it will be enabled by the regular register_handler_i if
         // necessary
@@ -389,16 +388,15 @@ ACE_QtReactor::create_notifiers_for_handle (ACE_HANDLE handle)
         ACE_NEW (qsock_notifier,
             QSocketNotifier (ACE_QT_HANDLE_TYPE(handle), QSocketNotifier::Exception, this));
 
-        this->exception_notifier_.bind (handle,
-            qsock_notifier);
+      this->exception_notifier_.bind (handle, qsock_notifier);
 
 #ifdef ACE_HAS_QT5
-        QObject::connect (qsock_notifier, &QSocketNotifier::activated, this, &ACE_QtReactor::exception_event);
+      QObject::connect (qsock_notifier, &QSocketNotifier::activated, this, &ACE_QtReactor::exception_event);
 #else
-        QObject::connect (qsock_notifier,
-            SIGNAL (activated (ACE_QT_HANDLE_TYPE)),
-            this,
-            SLOT (exception_event (ACE_QT_HANDLE_TYPE))) ;
+      QObject::connect (qsock_notifier,
+                        SIGNAL (activated (ACE_QT_HANDLE_TYPE)),
+                        this,
+                        SLOT (exception_event (ACE_QT_HANDLE_TYPE)));
 #endif
         // disable; it will be enabled by the regular register_handler_i if
         // necessary
@@ -440,9 +438,7 @@ ACE_QtReactor::destroy_notifiers_for_handle (ACE_HANDLE handle)
 }
 
 int
-ACE_QtReactor::register_handler_i (ACE_HANDLE handle ,
-                                   ACE_Event_Handler *handler,
-                                   ACE_Reactor_Mask mask)
+ACE_QtReactor::register_handler_i (ACE_HANDLE handle, ACE_Event_Handler *handler, ACE_Reactor_Mask mask)
 {
   ACE_TRACE ("ACE_QtReactor::register_handler_i");
 
@@ -455,7 +451,7 @@ ACE_QtReactor::register_handler_i (ACE_HANDLE handle ,
       == -1)
     {
         // destroy notifiers only when there is no handler for handle
-        if ( !ACE_Select_Reactor::find_handler( handle ) )
+        if (!ACE_Select_Reactor::find_handler (handle))
             this->destroy_notifiers_for_handle (handle);
       return -1;
     }
@@ -468,26 +464,24 @@ ACE_QtReactor::register_handler_i (ACE_Handle_Set const &handles,
                                    ACE_Event_Handler *handler,
                                    ACE_Reactor_Mask mask)
 {
-  return ACE_Select_Reactor::register_handler_i(handles,
-                                                handler,
-                                                mask);
+  return ACE_Select_Reactor::register_handler_i (handles,
+                                                 handler,
+                                                 mask);
 }
 
-int ACE_QtReactor::remove_handler_i (ACE_HANDLE handle ,
-                                     ACE_Reactor_Mask mask   )
+int ACE_QtReactor::remove_handler_i (ACE_HANDLE handle, ACE_Reactor_Mask mask)
 {
   ACE_TRACE ("ACE_QtReactor::remove_handler_i");
 
   int result = ACE_Select_Reactor::remove_handler_i (handle, mask);
   // Destroy notifiers only when there is no handler for the handle.
-  if ( !ACE_Select_Reactor::find_handler( handle ) )
+  if (!ACE_Select_Reactor::find_handler (handle))
       this->destroy_notifiers_for_handle (handle);
   return result;
 }
 
 int
-ACE_QtReactor::remove_handler_i (ACE_Handle_Set const &handles,
-                                 ACE_Reactor_Mask  mask)
+ACE_QtReactor::remove_handler_i (ACE_Handle_Set const &handles, ACE_Reactor_Mask mask)
 {
   return ACE_Select_Reactor::remove_handler_i (handles,
                                                mask);
@@ -524,8 +518,7 @@ ACE_QtReactor::reset_timeout ()
 #else
     qtime_->start(max_wait_time->msec(), 1);
 #endif
-  }
-
+    }
 }
 
 long
@@ -560,29 +553,27 @@ ACE_QtReactor::cancel_timer (ACE_Event_Handler *handler,
   ACE_TRACE ("ACE_QtReactor::cancel_timer");
 
   if (ACE_Select_Reactor::cancel_timer (handler,
-                                        dont_call_handle_close ) == -1 )
-    return -1 ;
+                                        dont_call_handle_close) == -1)
+    return -1;
   else
   {
-    this->reset_timeout( ) ;
-    return 0 ;
+    this->reset_timeout ();
+    return 0;
   }
 }
 
-int ACE_QtReactor::cancel_timer (long  timer_id,
-                                 void const **arg,
-                                 int dont_call_handle_close )
+int ACE_QtReactor::cancel_timer (long timer_id, void const **arg, int dont_call_handle_close)
 {
-  ACE_TRACE ("ACE_QtReactor::cancel_timer") ;
+  ACE_TRACE ("ACE_QtReactor::cancel_timer");
 
   if (ACE_Select_Reactor::cancel_timer (timer_id,
                                         arg,
-                                        dont_call_handle_close ) == -1 )
-    return -1 ;
+                                        dont_call_handle_close) == -1)
+    return -1;
   else
   {
-    this->reset_timeout( ) ;
-    return 0 ;
+    this->reset_timeout ();
+    return 0;
   }
 }
 
@@ -641,7 +632,7 @@ ACE_QtReactor::wait_for_multiple_events (
     nfound = QtWaitForMultipleEvents (width,
                                       handle_set,
                                       max_wait_time);
-  } while( nfound == -1 && this->handle_error () > 0 );
+  } while (nfound == -1 && this->handle_error () > 0);
 
   if (nfound > 0)
   {

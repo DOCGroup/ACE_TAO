@@ -54,7 +54,7 @@ Notify_Sequence_Push_Consumer::_connect (
   }
   else
   {
-    properties.length(2);
+    properties.length (2);
   }
 
   this->proxy_->set_qos (properties);
@@ -72,31 +72,31 @@ Notify_Sequence_Push_Consumer::push_structured_events (
   {
     // Sleep long enough to force the channel to back up, otherwise
     // there will be no ordering.
-    ACE_OS::sleep(2);
+    ACE_OS::sleep (2);
   }
 
-  ACE_ASSERT(events.length() == static_cast<CORBA::ULong>(BATCH_SIZE));
+  ACE_ASSERT (events.length() == static_cast<CORBA::ULong>(BATCH_SIZE));
 
   count_ += events.length();
 
   if (this->count_ > this->expected_)
-  {
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("ERROR: too many events received.\n")));
-  }
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("ERROR: too many events received.\n")));
+    }
 
   if (this->count_ >= this->expected_)
-  {
-    this->client_.consumer_done (this);
-  }
+    {
+      this->client_.consumer_done (this);
+    }
 
-  ACE_ASSERT(events[0].header.variable_header.length() == 3);
-  ACE_ASSERT(std::strcmp(events[0].header.variable_header[0].name.in(), "id") == 0);
+  ACE_ASSERT (events[0].header.variable_header.length() == 3);
+  ACE_ASSERT (std::strcmp(events[0].header.variable_header[0].name.in(), "id") == 0);
   CORBA::Long first_id = 0;
   events[0].header.variable_header[0].value >>= first_id;
   CORBA::Long last_id = 0;
-  events[events.length() - 1].header.variable_header[0].value >>= last_id;
+  events[events.length () - 1].header.variable_header[0].value >>= last_id;
 
-  ACE_DEBUG((LM_DEBUG, "\n Received id %d-%d\n", first_id, last_id));
+  ACE_DEBUG ((LM_DEBUG, "\n Received id %d-%d\n", first_id, last_id));
 
   int events_length = static_cast<int>(events.length());
 
@@ -118,7 +118,7 @@ Notify_Sequence_Push_Consumer::push_structured_events (
       }
       if (id != expected_id)
       {
-        ACE_ERROR((LM_ERROR, "Error: Expected:%d Received:%d\n", expected_id, id));
+        ACE_ERROR ((LM_ERROR, "Error: Expected:%d Received:%d\n", expected_id, id));
         return;
       }
       previous_id = id;
@@ -136,7 +136,7 @@ Notify_Sequence_Push_Consumer::push_structured_events (
       }
       if (first_id != expected_id)
       {
-        ACE_ERROR((LM_ERROR, "Error: Expected:%d Received:%d\n", expected_id, first_id));
+        ACE_ERROR ((LM_ERROR, "Error: Expected:%d Received:%d\n", expected_id, first_id));
         return;
       }
     }

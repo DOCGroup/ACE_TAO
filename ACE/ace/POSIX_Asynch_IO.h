@@ -111,7 +111,7 @@ public:
 protected:
   /// Constructor. The @a event argument is not used on POSIX.
   ACE_POSIX_Asynch_Result (ACE_Handler::Proxy_Ptr const &handler_proxy,
-                           void const* act,
+                           void const * act,
                            ACE_HANDLE event,
                            u_long offset,
                            u_long offset_high,
@@ -242,7 +242,7 @@ protected:
                                        ACE_HANDLE handle,
                                        ACE_Message_Block &message_block,
                                        size_t bytes_to_read,
-                                       void const* act,
+                                       void const * act,
                                        ACE_HANDLE event,
                                        int priority,
                                        int signal_number);
@@ -326,7 +326,7 @@ protected:
                                         ACE_HANDLE handle,
                                         ACE_Message_Block &message_block,
                                         size_t bytes_to_write,
-                                        void const* act,
+                                        void const * act,
                                         ACE_HANDLE event,
                                         int priority,
                                         int signal_number);
@@ -396,7 +396,7 @@ protected:
                                      ACE_HANDLE handle,
                                      ACE_Message_Block &message_block,
                                      size_t bytes_to_read,
-                                     void const* act,
+                                     void const * act,
                                      u_long offset,
                                      u_long offset_high,
                                      ACE_HANDLE event,
@@ -495,7 +495,7 @@ protected:
                                       ACE_HANDLE handle,
                                       ACE_Message_Block &message_block,
                                       size_t bytes_to_write,
-                                      void const* act,
+                                      void const * act,
                                       u_long offset,
                                       u_long offset_high,
                                       ACE_HANDLE event,
@@ -595,7 +595,7 @@ protected:
                                   ACE_HANDLE accept_handle,
                                   ACE_Message_Block &message_block,
                                   size_t bytes_to_read,
-                                  void const* act,
+                                  void const * act,
                                   ACE_HANDLE event,
                                   int priority,
                                   int signal_number);
@@ -742,7 +742,7 @@ protected:
   /// ACE_Asynch_Connect factory.
   ACE_POSIX_Asynch_Connect_Result (ACE_Handler::Proxy_Ptr const &handler_proxy,
                                    ACE_HANDLE  connect_handle,
-                                   void const* act,
+                                   void const * act,
                                    ACE_HANDLE  event,
                                    int priority,
                                    int signal_number);
@@ -1073,7 +1073,7 @@ protected:
                                        ACE_Message_Block *message_block,
                                        size_t bytes_to_write,
                                        int flags,
-                                       void const* act,
+                                       void const * act,
                                        ACE_HANDLE event,
                                        int priority,
                                        int signal_number);
@@ -1199,7 +1199,7 @@ protected:
                                       size_t bytes_to_read,
                                       int flags,
                                       int protocol_family,
-                                      void const* act,
+                                      void const * act,
                                       ACE_HANDLE event,
                                       int priority,
                                       int signal_number = 0);

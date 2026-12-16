@@ -65,9 +65,7 @@ ORT_test_IORInterceptor::components_established (
 }
 
 void
-ORT_test_IORInterceptor::adapter_manager_state_changed (
-    char const * id,
-    PortableInterceptor::AdapterState)
+ORT_test_IORInterceptor::adapter_manager_state_changed (char const *id, PortableInterceptor::AdapterState)
 {
   ACE_DEBUG ((LM_DEBUG,
               "The AdapterManager [id=%C] state has changed.\n", id));

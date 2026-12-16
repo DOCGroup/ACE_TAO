@@ -101,7 +101,7 @@ void pop_returns_element_pushed(char const * test_name)
   TEST_ASSERT(result == 0, "push[2] should return 0");
 
   result = queue.push_new_notification(
-      ACE_Notification_Buffer(std::addressof (eh3),
+      ACE_Notification_Buffer (std::addressof (eh3),
                               ACE_Event_Handler::READ_MASK |
                               ACE_Event_Handler::WRITE_MASK));
   TEST_ASSERT(result == 0, "push[3] should return 0");

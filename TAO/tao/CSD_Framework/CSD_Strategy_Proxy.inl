@@ -46,7 +46,7 @@ ACE_INLINE
 void
 TAO::CSD::Strategy_Proxy::servant_activated_event
                                   (PortableServer::Servant servant,
-                                   PortableServer::ObjectId const& oid)
+                                   PortableServer::ObjectId const &oid)
 {
   // We only need to do something if this proxy holds a custom strategy.
   if (this->strategy_impl_)
@@ -60,7 +60,7 @@ ACE_INLINE
 void
 TAO::CSD::Strategy_Proxy::servant_deactivated_event
                                   (PortableServer::Servant servant,
-                                   PortableServer::ObjectId const& oid)
+                                   PortableServer::ObjectId const &oid)
 {
   // We only need to do something if this proxy holds a custom strategy.
   if (this->strategy_impl_)

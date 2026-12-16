@@ -48,14 +48,14 @@ public:
    * Imports the configuration database from @a filename.
    * No existing data is removed.
    */
-  virtual int import_config (ACE_TCHAR const* filename) = 0;
+  virtual int import_config (ACE_TCHAR const * filename) = 0;
 
   /**
    * This method exports the entire configuration database to @a filename.
    * Once the file is opened this method calls 'export_section' passing
    * the root section.
    */
-  virtual int export_config (ACE_TCHAR const* filename) = 0;
+  virtual int export_config (ACE_TCHAR const * filename) = 0;
 
 protected:
   ACE_Configuration &config_;
@@ -91,19 +91,17 @@ public:
    * Imports the configuration database from @a filename.
    * No existing data is removed.
    */
-  int import_config (ACE_TCHAR const* filename) override;
+  int import_config (ACE_TCHAR const * filename) override;
 
   /**
    * This method exports the entire configuration database to @a filename.
    * Once the file is opened this method calls export_section() passing
    * the root section.
    */
-  int export_config (ACE_TCHAR const* filename) override;
+  int export_config (ACE_TCHAR const * filename) override;
 
 private:
-  int export_section (ACE_Configuration_Section_Key const& section,
-                      ACE_TString const& path,
-                      FILE* out);
+  int export_section (ACE_Configuration_Section_Key const & section, ACE_TString const & path, FILE* out);
 
   int process_previous_line_format (ACE_TCHAR* buffer,
                                     ACE_Configuration_Section_Key& section);
@@ -157,14 +155,14 @@ public:
    * Imports the configuration database from @a filename.
    * No existing data is removed.
    */
-  int import_config (ACE_TCHAR const* filename) override;
+  int import_config (ACE_TCHAR const * filename) override;
 
   /**
    * This method exports the entire configuration database to @a filename.
    * Once the file is opened this method calls export_section() passing
    * the root section.
    */
-  int export_config (ACE_TCHAR const* filename) override;
+  int export_config (ACE_TCHAR const * filename) override;
 
 private:
   /**
@@ -172,9 +170,7 @@ private:
    * to the file specified.  Called by export_config() when exporting
    * the entire configuration object.
    */
-  int export_section (ACE_Configuration_Section_Key const& section,
-                      ACE_TString const& path,
-                      FILE* out);
+  int export_section (ACE_Configuration_Section_Key const & section, ACE_TString const & path, FILE* out);
 
   /**
    * Method to squish leading and trailing whitespaces in a string.

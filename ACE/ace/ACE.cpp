@@ -206,10 +206,10 @@ ACE::select (int width,
              ACE_Time_Value const *timeout)
 {
   int const result = ACE_OS::select (width,
-                                     readfds.fdset (),
-                                     nullptr,
-                                     nullptr,
-                                     timeout);
+                               readfds.fdset (),
+                               nullptr,
+                               nullptr,
+                               timeout);
 
 #if !defined (ACE_WIN32)
   if (result >= 0)
@@ -2564,7 +2564,7 @@ ACE::handle_timed_complete (ACE_HANDLE h,
 #else
   if (is_tli)
 # if defined (ACE_HAS_POLL)
-    need_to_check = (fds.revents & POLLIN) && !(fds.revents & POLLOUT);
+      need_to_check = (fds.revents & POLLIN) && !(fds.revents & POLLOUT);
 # else
     need_to_check = rd_handles.is_set_checked (h) == 1
                     && wr_handles.is_set_checked (h) == 0;

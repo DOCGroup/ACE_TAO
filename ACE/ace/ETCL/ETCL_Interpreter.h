@@ -43,7 +43,7 @@ protected:
 
   /// Using the Yacc generated parser, construct an expression tree
   /// representing @a constraints from the tokens returned by it.
-  int build_tree (char const* constraints);
+  int build_tree (char const *constraints);
 
   static int is_empty_string (char const* str);
 
@@ -79,7 +79,7 @@ public:
   static void reset (char* input_string);
 
   /// Method lex will call to read from the input string.
-  static int copy_into (char* buf, int max_size);
+  static int copy_into (char *buf, int max_size);
 
 private:
   /// Pointers to keep track of the input string.
@@ -91,7 +91,7 @@ private:
 /// The union used by lex and bison to build the Abstract Syntax Tree.
 typedef union
 {
-  ACE_VERSIONED_NAMESPACE_NAME::ETCL_Constraint* constraint;
+  ACE_VERSIONED_NAMESPACE_NAME::ETCL_Constraint *constraint;
 } YYSTYPE;
 
 extern YYSTYPE yylval;

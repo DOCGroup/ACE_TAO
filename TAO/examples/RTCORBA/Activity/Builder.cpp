@@ -14,10 +14,10 @@ Builder::Builder()
    job_count_ (0),
    job_list_ (0)
 {
-  ACTIVITY::instance()->builder (this);
+  ACTIVITY::instance ()->builder (this);
 }
 
-Builder::~Builder() = default;
+Builder::~Builder () = default;
 
 int
 Builder::init (int argc, ACE_TCHAR *argv[])

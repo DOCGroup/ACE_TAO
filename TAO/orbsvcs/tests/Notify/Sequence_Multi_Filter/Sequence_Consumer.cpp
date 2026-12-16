@@ -114,7 +114,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     sig_var sig = sig::_narrow (object.in ());
 
-    ACE_ASSERT(! CORBA::is_nil (sig.in ()));
+    ACE_ASSERT (! CORBA::is_nil (sig.in ()));
 
     CosNotifyChannelAdmin::ConsumerAdmin_var admin =
       create_consumeradmin (ec.in ());
@@ -127,17 +127,17 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CosNotifyFilter::Filter_var filter =
         ffact->create_filter ("TCL");
 
-      ACE_ASSERT(! CORBA::is_nil(filter.in()));
+      ACE_ASSERT (! CORBA::is_nil(filter.in()));
 
       CosNotifyFilter::ConstraintExpSeq constraint_list (1);
-      constraint_list.length(1);
+      constraint_list.length (1);
 
       constraint_list[0].event_types.length (0);
       constraint_list[0].constraint_expr = CORBA::string_dup(ACE_TEXT_ALWAYS_CHAR (constraintString));
 
       CosNotifyFilter::ConstraintInfoSeq_var cons_info = filter->add_constraints (constraint_list);
 
-      admin->add_filter(filter.in());
+      admin->add_filter (filter.in ());
     }
 
     ACE_ASSERT (!CORBA::is_nil (admin.in ()));
@@ -146,8 +146,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Tell the supplier to go
     sig->go ();
 
-    client.ORB_run();
-    ACE_DEBUG((LM_DEBUG, "Consumer done.\n"));
+    client.ORB_run ();
+    ACE_DEBUG ((LM_DEBUG, "Consumer done.\n"));
 
     sig->done ();
 

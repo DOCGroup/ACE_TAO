@@ -3,7 +3,7 @@
 
 Client_Worker::Client_Worker (Simple_Server_ptr server,
                               int niterations)
-  : server_ (Simple_Server::_duplicate(server)),
+  : server_ (Simple_Server::_duplicate (server)),
     niterations_ (niterations)
 {
 }
@@ -16,19 +16,19 @@ Client_Worker::validate_connection ()
   // run on minimum CORBA builds too!
 
   for (int j = 0; j != 100; ++j)
-   {
+    {
       try
         {
           this->server_->ping ();
 
-          if(TAO_debug_level > 0)
+          if (TAO_debug_level > 0)
             ACE_DEBUG (( LM_DEBUG,
                          "******** VALIDATED *******\n"));
         }
-      catch (CORBA::Exception const&)
+      catch (CORBA::Exception const &)
         {
         }
-   }
+    }
 }
 
 int
@@ -39,11 +39,11 @@ Client_Worker::svc ()
       // Validate connections before doing any actual work.
       this->validate_connection ();
 
-       this->server_->validate_protocol ();
+      this->server_->validate_protocol ();
 
-       for (int i = 0; i < this->niterations_; ++i)
-         {
-           this->server_->test_method (i);
+      for (int i = 0; i < this->niterations_; ++i)
+        {
+          this->server_->test_method (i);
 
            if (TAO_debug_level > 0)
              ACE_DEBUG ((LM_DEBUG,
@@ -51,7 +51,7 @@ Client_Worker::svc ()
                          i));
          }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_ERROR ((LM_ERROR,
                   "(%P|%t) Got an exception\n"));

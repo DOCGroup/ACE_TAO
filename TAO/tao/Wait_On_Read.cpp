@@ -130,8 +130,8 @@ TAO_Wait_On_Read::wait (ACE_Time_Value * max_wait_time,
           this->is_registered_ = true;
         }
 
-       return 0;
-     }
+      return 0;
+    }
 
   if (rd.error_detected (leader_follower))
     return -1;

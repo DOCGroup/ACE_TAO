@@ -14,7 +14,7 @@
 #pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-class  Messenger_i : public virtual POA_Messenger
+class Messenger_i : public virtual POA_Messenger
 {
 public:
   Messenger_i ();
@@ -27,9 +27,7 @@ public:
   Messenger_i &operator= (Messenger_i const &) = delete;
   Messenger_i &operator= (Messenger_i &&) = delete;
 
-  CORBA::Boolean send_message (char const * user_name,
-                               char const * subject,
-                               char *& message) override;
+  CORBA::Boolean send_message (char const *user_name, char const *subject, char *&message) override;
 };
 
 #endif /* MESSENGERI_H_ */

@@ -17,9 +17,9 @@ class MIF_Task : public Thread_Task
   ~MIF_Task ();
 
   int activate_task (RTScheduling::Current_ptr current,
-                     CORBA::Policy_ptr sched_param,
-                     long flags,
-                     ACE_Time_Value* base_time) override;
+                             CORBA::Policy_ptr sched_param,
+                             long flags,
+                             ACE_Time_Value* base_time) override;
 
   int perform_task () override;
 

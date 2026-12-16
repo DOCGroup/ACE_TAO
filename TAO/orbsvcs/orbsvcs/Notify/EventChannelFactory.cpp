@@ -164,19 +164,18 @@ TAO_Notify_EventChannelFactory::shutdown ()
 
 CosNotifyChannelAdmin::EventChannel_ptr
 TAO_Notify_EventChannelFactory::create_named_channel (
-    CosNotification::QoSProperties const& initial_qos,
-    CosNotification::AdminProperties const& initial_admin,
+    CosNotification::QoSProperties const &initial_qos,
+    CosNotification::AdminProperties const &initial_admin,
     CosNotifyChannelAdmin::ChannelID_out id,
-    char const*)
+    char const *)
 {
   return this->create_channel (initial_qos, initial_admin, id);
 }
 
 ::CosNotifyChannelAdmin::EventChannel_ptr TAO_Notify_EventChannelFactory::create_channel (
-    CosNotification::QoSProperties const & initial_qos,
-    CosNotification::AdminProperties const & initial_admin,
-    CosNotifyChannelAdmin::ChannelID_out id
-  )
+    CosNotification::QoSProperties const &initial_qos,
+    CosNotification::AdminProperties const &initial_admin,
+    CosNotifyChannelAdmin::ChannelID_out id)
 {
   CosNotifyChannelAdmin::EventChannel_var ec =
     TAO_Notify_PROPERTIES::instance()->builder()->build_event_channel (this
@@ -359,10 +358,7 @@ TAO_Notify_EventChannelFactory::change_to_parent ()
 }
 
 TAO_Notify::Topology_Object*
-TAO_Notify_EventChannelFactory::load_child (ACE_CString const& type,
-                                        CORBA::Long id,
-                                        TAO_Notify::
-                                        NVPList const& attrs)
+TAO_Notify_EventChannelFactory::load_child (ACE_CString const &type, CORBA::Long id, TAO_Notify::NVPList const &attrs)
 {
   // ignore anything but our valid children (ie channel)
   TAO_Notify::Topology_Object * result = this;
@@ -404,9 +400,9 @@ TAO_Notify_EventChannelFactory::reconnect ()
   // reactivate events in-progress
   Routing_Slip_Set::CONST_ITERATOR iter (this->routing_slip_restart_set_);
   TAO_Notify::Routing_Slip_Ptr * routing_slip;
-  for (iter.first(); iter.next(routing_slip); iter.advance())
+  for (iter.first (); iter.next (routing_slip); iter.advance ())
   {
-    (*routing_slip)->reconnect();
+    (*routing_slip)->reconnect ();
   }
   this->routing_slip_restart_set_.reset ();
 }

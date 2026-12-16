@@ -490,7 +490,7 @@ TAO_LB_LeastLoaded::init (PortableGroup::Properties const & props)
     {
       PortableGroup::Property const & property = props[i];
       if (std::strcmp (property.nam[0].id.in (),
-                       "org.omg.CosLoadBalancing.Strategy.LeastLoaded.CriticalThreshold") == 0)
+                          "org.omg.CosLoadBalancing.Strategy.LeastLoaded.CriticalThreshold") == 0)
         {
           this->extract_float_property (property,
                                         critical_threshold);
@@ -499,7 +499,7 @@ TAO_LB_LeastLoaded::init (PortableGroup::Properties const & props)
         }
 
       else if (std::strcmp (property.nam[0].id.in (),
-                            "org.omg.CosLoadBalancing.Strategy.LeastLoaded.RejectThreshold") == 0)
+                               "org.omg.CosLoadBalancing.Strategy.LeastLoaded.RejectThreshold") == 0)
         {
           this->extract_float_property (property,
                                         reject_threshold);
@@ -526,7 +526,7 @@ TAO_LB_LeastLoaded::init (PortableGroup::Properties const & props)
         }
 
       else if (std::strcmp (property.nam[0].id.in (),
-                            "org.omg.CosLoadBalancing.Strategy.LeastLoaded.PerBalanceLoad") == 0)
+                               "org.omg.CosLoadBalancing.Strategy.LeastLoaded.PerBalanceLoad") == 0)
         {
           this->extract_float_property (property,
                                         per_balance_load);

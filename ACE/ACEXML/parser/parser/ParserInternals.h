@@ -45,9 +45,9 @@ public:
 
   static ACEXML_Char const base_char_table_[256];
 
-  static ACEXML_Char const* predef_ent_[];
+  static ACEXML_Char const *predef_ent_[];
 
-  static ACEXML_Char const* predef_val_[];
+  static ACEXML_Char const *predef_val_[];
 
   /// Enum describing the position in a document when a reference occurs.
   enum ReferenceState {

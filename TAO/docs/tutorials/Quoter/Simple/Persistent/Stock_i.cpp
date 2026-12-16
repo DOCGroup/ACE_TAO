@@ -3,9 +3,9 @@
 Quoter_Stock_i::Quoter_Stock_i (const char *symbol,
                                 const char *full_name,
                                 CORBA::Double price)
-  :  symbol_ (symbol),
-     full_name_ (full_name),
-     price_ (price)
+  : symbol_ (symbol),
+    full_name_ (full_name),
+    price_ (price)
 {
 }
 

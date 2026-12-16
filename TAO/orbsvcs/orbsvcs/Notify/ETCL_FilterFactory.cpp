@@ -138,7 +138,7 @@ TAO_Notify_ETCL_FilterFactory::create_filter (
 }
 
 CosNotifyFilter::MappingFilter_ptr
-TAO_Notify_ETCL_FilterFactory::create_mapping_filter (char const * /*constraint_grammar*/,
+TAO_Notify_ETCL_FilterFactory::create_mapping_filter (char const */*constraint_grammar*/,
                                                       CORBA::Any const & /*default_value*/)
 {
   throw CORBA::NO_IMPLEMENT ();
@@ -181,7 +181,7 @@ TAO_Notify_ETCL_FilterFactory::remove_filter (
 TAO_END_VERSIONED_NAMESPACE_DECL
 
 void
-TAO_Notify_ETCL_FilterFactory::save_persistent (TAO_Notify::Topology_Saver& saver)
+TAO_Notify_ETCL_FilterFactory::save_persistent (TAO_Notify::Topology_Saver &saver)
 {
   bool changed = true;
   TAO_Notify::NVPList attrs; // ECF has no attributes
@@ -206,8 +206,7 @@ TAO_Notify_ETCL_FilterFactory::save_persistent (TAO_Notify::Topology_Saver& save
 }
 
 TAO_Notify::Topology_Object*
-TAO_Notify_ETCL_FilterFactory::load_child (ACE_CString const &type,
-  CORBA::Long id, TAO_Notify::NVPList const& attrs)
+TAO_Notify_ETCL_FilterFactory::load_child (ACE_CString const &type, CORBA::Long id, TAO_Notify::NVPList const &attrs)
 {
   ACE_UNUSED_ARG (id);
 
@@ -250,7 +249,7 @@ TAO_Notify_ETCL_FilterFactory::get_filter_id (CosNotifyFilter::Filter_ptr filter
 }
 
 CosNotifyFilter::Filter_ptr
-TAO_Notify_ETCL_FilterFactory::get_filter (TAO_Notify_Object::ID const& id)
+TAO_Notify_ETCL_FilterFactory::get_filter (TAO_Notify_Object::ID const &id)
 {
   return this->find_filter(id);
 }

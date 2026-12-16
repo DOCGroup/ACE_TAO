@@ -21,12 +21,12 @@ Event_Logging_Service::Event_Logging_Service ()
 Event_Logging_Service::~Event_Logging_Service () = default;
 
 void
-Event_Logging_Service::init_ORB (int & argc, ACE_TCHAR * argv [])
+Event_Logging_Service::init_ORB (int & argc, ACE_TCHAR * argv[])
 {
   this->orb_ = CORBA::ORB_init (argc, argv);
 
   CORBA::Object_var poa_object =
-    this->orb_->resolve_initial_references("RootPOA");
+    this->orb_->resolve_initial_references ("RootPOA");
 
   this->poa_ =
     PortableServer::POA::_narrow (poa_object.in ());
@@ -40,7 +40,7 @@ Event_Logging_Service::init_ORB (int & argc, ACE_TCHAR * argv [])
 int
 Event_Logging_Service::parse_args (int argc, ACE_TCHAR * argv[])
 {
-  ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("n:o:p:t:x"));
+  ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("n:o:p:t:x"));
   int opt;
 
   while ((opt = get_opt ()) != EOF)
@@ -48,7 +48,7 @@ Event_Logging_Service::parse_args (int argc, ACE_TCHAR * argv[])
       switch (opt)
         {
         case 'n':
-          this->service_name_ = ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ());
+          this->service_name_ = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ());
           break;
 
         case 'o':
@@ -115,7 +115,7 @@ Event_Logging_Service::init (int argc, ACE_TCHAR * argv[])
       IORTable::Table_var adapter =
         IORTable::Table::_narrow (table_object.in ());
 
-      adapter->bind("EventLogService", ior.in ());
+      adapter->bind ("EventLogService", ior.in ());
     }
 
   if (this->ior_file_name_ != nullptr)
@@ -198,7 +198,7 @@ Event_Logging_Service::svc ()
     {
       this->orb_->run ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
       return -1;
     }

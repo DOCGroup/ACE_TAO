@@ -38,7 +38,7 @@ public:
 
   /// Get the command name.
   char const* get_name () override;
-  static char const* name ();
+  static char const *name ();
 
 protected:
   enum COMMAND

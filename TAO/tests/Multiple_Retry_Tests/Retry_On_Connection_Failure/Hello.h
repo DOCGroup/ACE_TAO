@@ -15,7 +15,7 @@ public:
   // = The skeleton methods
   char * get_string () override;
 
-  void set_string (char const * s) override;
+  void set_string (char const *s) override;
 
   void shutdown () override;
 

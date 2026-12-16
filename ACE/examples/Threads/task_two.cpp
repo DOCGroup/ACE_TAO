@@ -124,7 +124,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   i, max_count.value (), wait_count.value ()));
 
       // Wait for all the tasks to exit.
-          ACE_Thread_Manager::instance ()->wait ();
+      ACE_Thread_Manager::instance ()->wait ();
 
       // Delete the existing tasks.
       for (int k = 0; k < n_threads; k++)

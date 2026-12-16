@@ -34,8 +34,8 @@ public:
 
   /// Implement the smart pointer methods
   TAO_LF_Follower *get ();
-  TAO_LF_Follower *operator->();
-  operator TAO_LF_Follower *();
+  TAO_LF_Follower *operator-> ();
+  operator TAO_LF_Follower * ();
 
 private:
   /// Keep a reference to the leader follower
