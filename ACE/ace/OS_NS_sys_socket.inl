@@ -701,13 +701,8 @@ ACE_OS::sendto (ACE_HANDLE handle,
                                  addrlen),
                        ssize_t, -1);
 #elif defined (ACE_WIN32)
-  ACE_SOCKCALL_RETURN (::sendto ((ACE_SOCKET) handle,
-                                 buf,
-                                 static_cast<int> (len),
-                                 flags,
-                                 const_cast<struct sockaddr *> (addr),
-                                 addrlen),
-                       ssize_t, -1);
+  ACE_SOCKCALL_RETURN (::sendto (reinterpret_cast<ACE_SOCKET> (handle), buf, static_cast<int> (len),
+                                 flags, addr, addrlen), ssize_t, -1);
 #elif defined (ACE_MQX)
   ACE_SOCKCALL_RETURN (::sendto ((ACE_SOCKET) handle,
                                  (void*)buf,
@@ -717,13 +712,7 @@ ACE_OS::sendto (ACE_HANDLE handle,
                                  addrlen),
                        ssize_t, -1);
 #else
-  ACE_SOCKCALL_RETURN (::sendto ((ACE_SOCKET) handle,
-                                 buf,
-                                 len,
-                                 flags,
-                                 const_cast<struct sockaddr *> (addr),
-                                 static_cast<socklen_t> (addrlen)),
-                       ssize_t, -1);
+  ACE_SOCKCALL_RETURN (::sendto (handle, buf, len, flags, addr, static_cast<socklen_t> (addrlen)), ssize_t, -1);
 #endif /* ACE_LACKS_SENDTO */
 }
 
