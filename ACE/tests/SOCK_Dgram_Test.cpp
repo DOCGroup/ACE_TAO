@@ -201,8 +201,15 @@ client (void *arg)
                           peer_addr.get_size (),
                           server_addr.get_size ()));
             }
-#if (defined ACE_RECVPKTINFO6 || defined ACE_RECVPKTINFO) && !defined ACE_FACE_SAFETY_EXTENDED
-          if (local_addr != to_addr)
+#if !defined (ACE_LACKS_RECVMSG) && !defined (ACE_FACE_SAFETY_EXTENDED)
+          bool check_destination = false;
+# if defined (ACE_RECVPKTINFO)
+          check_destination = local_addr.get_type () == AF_INET;
+# endif
+# if defined (ACE_HAS_IPV6) && defined (ACE_RECVPKTINFO6)
+          check_destination = check_destination || local_addr.get_type () == AF_INET6;
+# endif
+          if (check_destination && local_addr != to_addr)
             {
               ACE_ERROR ((LM_ERROR,
                           ACE_TEXT ("(%P|%t) local addr is not equal to sent-to addr\n")));

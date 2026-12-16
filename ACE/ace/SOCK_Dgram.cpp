@@ -82,14 +82,14 @@ ACE_SOCK_Dgram::recv (iovec *io_vec,
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
       ssize_t const rcv_len = this->recv (io_vec->iov_base, inlen, addr, flags);
-      if (rcv_len < 0)
+      if (rcv_len <= 0)
         {
 #if defined (ACE_HAS_ALLOC_HOOKS)
           ACE_Allocator::instance()->free(io_vec->iov_base);
 #else
           delete [] static_cast<char *> (io_vec->iov_base);
 #endif /* ACE_HAS_ALLOC_HOOKS */
-          io_vec->iov_base = nullptr;
+          *io_vec = {};
         }
       else
         {
