@@ -23,7 +23,7 @@
 #define SERVER_PORT 20000
 #define TEST_DATA ACE_TEXT ("UDP Open Test")
 
-static void *
+static ACE_THR_FUNC_RETURN
 client (void *arg)
 {
   ACE_INET_Addr *remote_addr = (ACE_INET_Addr *) arg;
@@ -62,7 +62,7 @@ client (void *arg)
                  ACE_TEXT("(%P|%t) protocol %d, %p\n"),
                  server_addr.get_type (),
                  ACE_TEXT ("SOCK_Dgram open")));
-      return nullptr;
+      return ACE_THR_FUNC_RETURN_NULL;
     }
 
   {
@@ -72,7 +72,7 @@ client (void *arg)
       if (cli_dgram.set_option(IPPROTO_IP, ACE_RECVPKTINFO, &sockopt, sizeof sockopt) == -1) {
         ACE_ERROR((LM_ERROR,
                    ACE_TEXT("(%P|%t) setsockopt failed\n")));
-        return nullptr;
+        return ACE_THR_FUNC_RETURN_NULL;
       } else {
         ACE_DEBUG((LM_DEBUG,
                    ACE_TEXT("(%P|%t) setsockopt succeeded\n")));
@@ -86,7 +86,7 @@ client (void *arg)
       if (cli_dgram.set_option(IPPROTO_IPV6, ACE_RECVPKTINFO6, &sockopt, sizeof sockopt) == -1) {
         ACE_ERROR((LM_ERROR,
                    ACE_TEXT("(%P|%t) setsockopt failed\n")));
-        return nullptr;
+        return ACE_THR_FUNC_RETURN_NULL;
       } else {
         ACE_DEBUG((LM_DEBUG,
                    ACE_TEXT("(%P|%t) setsockopt succeeded\n")));
@@ -102,7 +102,7 @@ client (void *arg)
                  ACE_TEXT("(%P|%t) UDP send to %s %p\n"),
                  hostname_string,
                  ACE_TEXT ("failed")));
-      return nullptr;
+      return ACE_THR_FUNC_RETURN_NULL;
     }
 
     {
@@ -203,10 +203,10 @@ client (void *arg)
 
   cli_dgram.close();
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 server (void *arg)
 {
   ACE_SOCK_Dgram *server_dgram = (ACE_SOCK_Dgram *) arg;
@@ -260,7 +260,7 @@ server (void *arg)
     }
   server_dgram->close ();
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 static int

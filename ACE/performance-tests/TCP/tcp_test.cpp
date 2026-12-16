@@ -429,7 +429,7 @@ thread_pool_worker (void *)
                     ACE_TEXT ("Error handling events")));
     }
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int

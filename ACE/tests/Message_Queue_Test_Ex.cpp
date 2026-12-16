@@ -370,7 +370,7 @@ MQ_Ex_N_Tester::test_enqueue_head ()
 
 #if defined (ACE_HAS_THREADS)
 
-static void *
+static ACE_THR_FUNC_RETURN
 receiver (void *arg)
 {
   Queue_Wrapper *queue_wrapper = reinterpret_cast<Queue_Wrapper *> (arg);
@@ -379,7 +379,7 @@ receiver (void *arg)
   User_Class **receive_block_p {};
   ACE_NEW_RETURN (receive_block_p,
                   User_Class *[max_messages],
-                  (void *) -1);
+                  ACE_THR_FUNC_RETURN (-1));
 
   for (i = 0; i < max_messages; ++i)
     if (queue_wrapper->q_->dequeue_head (receive_block_p[i]) == -1)
@@ -391,10 +391,10 @@ receiver (void *arg)
 
   delete [] receive_block_p;
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 sender (void *arg)
 {
   Queue_Wrapper *queue_wrapper = reinterpret_cast<Queue_Wrapper *> (arg);
@@ -410,7 +410,7 @@ sender (void *arg)
                          ACE_TEXT ("%p\n"),
                          ACE_TEXT ("enqueue")),
                         0);
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 static int

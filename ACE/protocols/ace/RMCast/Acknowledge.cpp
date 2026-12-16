@@ -378,6 +378,6 @@ namespace ACE_RMCast
   track_thunk (void* obj)
   {
     reinterpret_cast<Acknowledge*> (obj)->track ();
-    return 0;
+    return ACE_THR_FUNC_RETURN_NULL;
   }
 }
