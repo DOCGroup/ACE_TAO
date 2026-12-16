@@ -2,12 +2,11 @@
 #include "ImR_Locator_i.h"
 #include "Locator_Repository.h"
 #include "UpdateableServerInfo.h"
+#include "utils.h"
 #include "orbsvcs/Log_Macros.h"
 
 #include <cstdlib>
 #include <cstring>
-
-static ACE_CString unique_prefix = "\001\002\003\004";
 
 AsyncAccessManager::AsyncAccessManager (UpdateableServerInfo &info,
                                         ImR_Locator_i &locator)
@@ -789,7 +788,7 @@ AsyncAccessManager::send_start_request ()
       // so that we ignore an asynchronous child death which can happens after
       // we already restarted the server
       this->info_.edit()->pid = 0;
-      servername = unique_prefix + startup->key_name_;
+      servername = ImR_Utils::unique_prefix + startup->key_name_;
     }
 
   ainfo->activator->sendc_start_server (cb.in(),

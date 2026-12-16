@@ -2,6 +2,7 @@
 #include "ImR_Activator_i.h"
 
 #include "Activator_Options.h"
+#include "utils.h"
 
 #include "tao/ORB_Core.h"
 
@@ -14,9 +15,6 @@
 #include "ace/os_include/os_netdb.h"
 
 #include <cstring>
-
-static char const *unique_prefix = "\001\002\003\004";
-static size_t unique_prefix_len = 4;
 
 static ACE_CString getHostName ()
 {
@@ -534,8 +532,9 @@ ImR_Activator_i::start_server(char const *name,
                               const ImplementationRepository::EnvironmentList & env)
 {
   bool unique = false;
-  if (std::strlen (name) > unique_prefix_len &&
-      std::strncmp (name, unique_prefix, unique_prefix_len) == 0)
+  constexpr size_t unique_prefix_len = sizeof (ImR_Utils::unique_prefix) - 1;
+  if (std::strncmp (name, ImR_Utils::unique_prefix, unique_prefix_len) == 0
+      && name[unique_prefix_len] != '\0')
     {
       unique = true;
       name += unique_prefix_len;
