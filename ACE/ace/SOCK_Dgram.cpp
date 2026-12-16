@@ -10,7 +10,9 @@
 #include "ace/os_include/net/os_if.h"
 #include "ace/Truncate.h"
 
+#include <algorithm>
 #include <cstring>
+#include <limits>
 #include <memory>
 #if defined (ACE_HAS_ALLOC_HOOKS)
 # include "ace/Malloc_Base.h"
@@ -393,6 +395,16 @@ ACE_SOCK_Dgram::recv (iovec iov[],
 
 #else /* ACE_HAS_MSG */
 
+#if defined (ACE_HAS_ALLOC_HOOKS)
+namespace
+{
+  void free_receive_buffer (char *buffer)
+  {
+    ACE_Allocator::instance ()->free (buffer);
+  }
+}
+#endif
+
 // Recv an iovec of size N to ADDR as a datagram (connectionless
 // version).
 
@@ -405,64 +417,67 @@ ACE_SOCK_Dgram::recv (iovec iov[],
 {
   ACE_TRACE ("ACE_SOCK_Dgram::recv");
 
-  ssize_t length = 0;
-  int i;
-
   ACE_UNUSED_ARG (to_addr);
 
-  for (i = 0; i < n; ++i)
-#if ! (defined(ACE_LACKS_IOVEC) || defined(ACE_LINUX))
-    // The iov_len is unsigned on Linux and when using the ACE iovec struct. If we go
-    // ahead and try the if, it will emit a warning.
-    if (iov[i].iov_len < 0)
-      {
-        return -1;
-      }
-    else
-#endif
-      {
-        length += iov[i].iov_len;
-      }
-
-  char *buf {};
-
-#if defined (ACE_HAS_ALLOCA)
-  buf = alloca (length);
-#else
-# ifdef ACE_HAS_ALLOC_HOOKS
-  ACE_ALLOCATOR_RETURN (buf, (buf *)
-                        ACE_Allocator::instance ()->malloc (length), -1);
-# else
-  ACE_NEW_RETURN (buf,
-                  char[length],
-                  -1);
-# endif /* ACE_HAS_ALLOC_HOOKS */
-#endif /* !defined (ACE_HAS_ALLOCA) */
-
-  length = ACE_SOCK_Dgram::recv (buf, length, addr, flags);
-
-  if (length != -1)
+  if (n < 0 || (n > 0 && iov == nullptr))
     {
-      char *ptr = buf;
-      int copyn = length;
-
-      for (i = 0; i < n && copyn > 0; ++i)
-        {
-          // iov_len is int on some platforms, size_t on others.
-          std::memcpy (iov[i].iov_base, ptr, copyn > (int) iov[i].iov_len ? (size_t) iov[i].iov_len : (size_t) copyn);
-          ptr += iov[i].iov_len;
-          copyn -= iov[i].iov_len;
-        }
+      errno = EINVAL;
+      return -1;
     }
 
-#if !defined (ACE_HAS_ALLOCA)
-# ifdef ACE_HAS_ALLOC_HOOKS
-  ACE_Allocator::instance ()->free (buf);
-# else
-  delete [] buf;
-# endif /* ACE_HAS_ALLOC_HOOKS */
-#endif /* !defined (ACE_HAS_ALLOCA) */
-  return length;
+  size_t capacity {};
+  for (int i {}; i < n; ++i)
+    {
+      size_t const part = iov[i].iov_len;
+      if (part > static_cast<size_t> ((std::numeric_limits<ssize_t>::max) ()) - capacity)
+        {
+          errno = EMSGSIZE;
+          return -1;
+        }
+      if (part != 0 && iov[i].iov_base == nullptr)
+        {
+          errno = EFAULT;
+          return -1;
+        }
+      capacity += part;
+    }
+
+  if (capacity == 0)
+    {
+      char unused {};
+      return this->recv (&unused, 0, addr, flags);
+    }
+
+#if defined (ACE_HAS_ALLOC_HOOKS)
+  std::unique_ptr<char, decltype (&free_receive_buffer)> const buffer (
+    static_cast<char *> (ACE_Allocator::instance ()->malloc (capacity)), &free_receive_buffer);
+#else
+  std::unique_ptr<char[]> const buffer (new (std::nothrow) char[capacity]);
+#endif
+  if (!buffer)
+    {
+      errno = ENOMEM;
+      return -1;
+    }
+
+  ssize_t const received = this->recv (buffer.get (), capacity, addr, flags);
+  if (received > 0)
+    {
+      // MSG_TRUNC can report more bytes than fit in the receive buffer.
+      size_t remaining = (std::min) (static_cast<size_t> (received), capacity);
+      char const *next = buffer.get ();
+      for (int i {}; i < n && remaining != 0; ++i)
+        {
+          size_t const count = (std::min) (static_cast<size_t> (iov[i].iov_len), remaining);
+          if (count != 0)
+            {
+              std::memcpy (iov[i].iov_base, next, count);
+              next += count;
+              remaining -= count;
+            }
+        }
+    }
+  return received;
 }
 
 #endif /* ACE_HAS_MSG */

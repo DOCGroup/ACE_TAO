@@ -473,10 +473,25 @@ test_vectored_datagram ()
   bool const ok = status == 0 && sent == 5 &&
                   socket.recv (received, sizeof (received), peer, 0, &timeout) == 5 &&
                   ACE_OS::strcmp (received, "abcde") == 0;
+  char head[2] {};
+  char tail[] = "....";
+  parts[0].iov_base = head;
+  parts[1].iov_base = nullptr;
+  parts[2].iov_base = tail;
+  parts[2].iov_len = 4;
+  bool const scattered = socket.send ("abc", 3, address) == 3 &&
+                         socket.recv (parts, 3, peer) == 3 &&
+                         head[0] == 'a' && head[1] == 'b' && ACE_OS::strcmp (tail, "c...") == 0;
+  bool const empty = socket.send ("", 0, address) == 0 && socket.recv (parts, 3, peer) == 0 &&
+                     head[0] == 'a' && head[1] == 'b' && ACE_OS::strcmp (tail, "c...") == 0;
   socket.close ();
   if (!ok)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Expected one five-byte UDP datagram\n")), 1);
+    }
+  if (!scattered || !empty)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Incorrect scatter for a short or empty UDP datagram\n")), 1);
     }
   return 0;
 }
