@@ -58,5 +58,17 @@ ACE_TMAIN (int, ACE_TCHAR *[])
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Profile clone was not destroyed once\n")), 1);
     }
+  {
+    ACE_RMCast::Profile &profile = source;
+    ACE_RMCast::Profile_ptr const copy = profile.clone ();
+    if (clones != 2 || copy.null () || copy->id () != ACE_RMCast::From::id)
+      {
+        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Base profile clone failed\n")), 1);
+      }
+  }
+  if (destructions != 2)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Base profile clone ownership failed\n")), 1);
+    }
   return 0;
 }

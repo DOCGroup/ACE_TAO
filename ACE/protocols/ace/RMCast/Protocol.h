@@ -126,16 +126,12 @@ namespace ACE_RMCast
     };
 
   public:
-    virtual
-    ~Profile ()
-    {
-    }
+    virtual ~Profile () = default;
 
     Profile_ptr
     clone ()
     {
-      Profile_ptr p (clone_ ());
-      return p;
+      return clone_ ();
     }
 
   protected:
@@ -403,8 +399,7 @@ namespace ACE_RMCast
   protected:
     Profile_ptr clone_ () override
     {
-      Profile_ptr p (new From (*this));
-      return p;
+      return Profile_ptr (new From (*this));
     }
 
     From (From const& from)
@@ -475,8 +470,7 @@ namespace ACE_RMCast
   protected:
     Profile_ptr clone_ () override
     {
-      Profile_ptr p (new To (*this));
-      return p;
+      return Profile_ptr (new To (*this));
     }
 
     To (To const& to)
@@ -580,8 +574,7 @@ namespace ACE_RMCast
   protected:
     Profile_ptr clone_ () override
     {
-      Profile_ptr p (new Data (*this));
-      return p;
+      return Profile_ptr (new Data (*this));
     }
 
     Data (Data const& d)
@@ -687,8 +680,7 @@ namespace ACE_RMCast
   protected:
     Profile_ptr clone_ () override
     {
-      Profile_ptr p (new SN (*this));
-      return p;
+      return Profile_ptr (new SN (*this));
     }
 
     SN (SN const& sn)
@@ -782,8 +774,7 @@ namespace ACE_RMCast
   protected:
     Profile_ptr clone_ () override
     {
-      Profile_ptr p (new NAK (*this));
-      return p;
+      return Profile_ptr (new NAK (*this));
     }
 
     NAK (NAK const& nak)
@@ -965,8 +956,7 @@ namespace ACE_RMCast
   protected:
     Profile_ptr clone_ () override
     {
-      Profile_ptr p (new NRTM (*this));
-      return p;
+      return Profile_ptr (new NRTM (*this));
     }
 
     NRTM (NRTM const& nrtm)
@@ -1111,8 +1101,7 @@ namespace ACE_RMCast
   protected:
     Profile_ptr clone_ () override
     {
-      Profile_ptr p (new NoData (*this));
-      return p;
+      return Profile_ptr (new NoData (*this));
     }
 
     NoData (NoData const& no_data)
@@ -1168,8 +1157,7 @@ namespace ACE_RMCast
   protected:
     Profile_ptr clone_ () override
     {
-      Profile_ptr p (new Part (*this));
-      return p;
+      return Profile_ptr (new Part (*this));
     }
 
     Part (Part const& part)
