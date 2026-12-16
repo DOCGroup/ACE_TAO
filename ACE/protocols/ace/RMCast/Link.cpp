@@ -322,7 +322,7 @@ namespace ACE_RMCast
   recv_thunk (void* obj)
   {
     reinterpret_cast<Link*> (obj)->recv ();
-    return 0;
+    return ACE_THR_FUNC_RETURN_NULL;
   }
 
   void Link::recv (Message_ptr)

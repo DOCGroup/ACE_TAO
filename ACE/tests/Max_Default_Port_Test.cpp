@@ -94,7 +94,7 @@ My_Accept_Handler::port ()
 
 long max_connected_port = 0;
 
-void *
+ACE_THR_FUNC_RETURN
 client (void *arg)
 {
   ACE_INET_Addr *remote_addr = reinterpret_cast<ACE_INET_Addr *> (arg);
@@ -137,7 +137,7 @@ client (void *arg)
 #if defined (ACE_VXWORKS)
         }
 #endif
-      return nullptr;
+      return ACE_THR_FUNC_RETURN_NULL;
     }
 
 #if defined (ACE_VXWORKS)
@@ -155,7 +155,7 @@ client (void *arg)
 
   cli_stream.close ();
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int

@@ -134,7 +134,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 // Worker tries to acquire the semaphore, hold it for a while, and
 // then releases it.
 
-static void *
+static ACE_THR_FUNC_RETURN
 worker (void *)
 {
   for (int iterations = 1;
@@ -184,7 +184,7 @@ worker (void *)
       ACE_Thread::yield ();
     }
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 #endif /* ACE_HAS_THREADS */

@@ -150,7 +150,7 @@ operator<< (ostream &stream, qchar *buf)
 // Our client thread will initiate the test by sending some data to
 // the server.
 
-static void *
+static ACE_THR_FUNC_RETURN
 client (void *arg = 0)
 {
   ACE_UNUSED_ARG (arg);
@@ -261,13 +261,13 @@ client (void *arg = 0)
   // Shut down the test.
   server.close ();
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // Test the server's ability to receive data from the client and then
 // begin a two-way conversation.
 
-static void *
+static ACE_THR_FUNC_RETURN
 server (void *arg = 0)
 {
   // We don't _need_ to dynamically allocate the ACE_SOCK_IOStream.
@@ -383,7 +383,7 @@ server (void *arg = 0)
 
   client_handler.close ();
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 static int

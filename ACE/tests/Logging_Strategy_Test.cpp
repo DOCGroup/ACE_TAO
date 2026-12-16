@@ -77,13 +77,13 @@ static bool wipeout_logfile = false;
 // This adapter function runs the Reactor's event loop in a separate
 // thread of control.
 
-static void *
+static ACE_THR_FUNC_RETURN
 run_reactor (void *)
 {
   ACE_Reactor::instance ()->owner
     (ACE_Thread_Manager::instance ()->thr_self ());
   ACE_Reactor::instance ()->run_reactor_event_loop ();
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // Initiate the cycle of messages.

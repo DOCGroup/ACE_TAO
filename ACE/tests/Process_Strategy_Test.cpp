@@ -597,7 +597,7 @@ done ()
   return connections == ACE_MAX_ITERATIONS + 1;
 }
 
-void *
+ACE_THR_FUNC_RETURN
 server (void *)
 {
   int result = 0;
@@ -607,7 +607,7 @@ server (void *)
     // Run the main event loop.
     result = ACE_Reactor::instance ()->handle_events ();
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 #endif /* !ACE_LACKS_FORK || ACE_HAS_THREADS */

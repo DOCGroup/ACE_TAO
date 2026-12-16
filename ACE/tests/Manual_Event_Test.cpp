@@ -65,7 +65,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 // Worker tries to acquire the semaphore, hold it for a while, and
 // then manually releases it.
 
-static void *
+static ACE_THR_FUNC_RETURN
 worker (void *)
 {
   if (evt.wait () == -1)
@@ -136,7 +136,7 @@ worker (void *)
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" (%P|%t) worker finished\n")));
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 #endif /* ACE_HAS_THREADS */

@@ -60,7 +60,7 @@ ACE_THR_FUNC_RETURN Thread_Per_Connection_Logging_Server::run_svc (void *arg)
 
   thread_args->this_->handle_data (std::addressof (thread_args->logging_peer_));
   thread_args->logging_peer_.close ();
-  return 0;    // Return value is ignored
+  return ACE_THR_FUNC_RETURN_NULL;    // Return value is ignored
 }
 
 int

@@ -955,7 +955,7 @@ Svc_Handler::close (u_long side)
 
 #if defined (ACE_HAS_THREADS)
 
-static void *
+static ACE_THR_FUNC_RETURN
 client (void *arg)
 {
   ACE_INET_Addr *remote_addr = reinterpret_cast<ACE_INET_Addr *> (arg);
@@ -967,7 +967,7 @@ client (void *arg)
   // Run the blocking test.
   ACE_NEW_RETURN (svc_handler,
                   Svc_Handler,
-                  nullptr);
+                  ACE_THR_FUNC_RETURN_NULL);
 
   // Perform a blocking connect to the server.
   if (connector.connect (svc_handler,
@@ -980,12 +980,12 @@ client (void *arg)
       // Send the data to the server.
       svc_handler->send_data ();
     }
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // Performs the iterative server activities.
 
-static void *
+static ACE_THR_FUNC_RETURN
 server (void *arg)
 {
   ACCEPTOR *acceptor = (ACCEPTOR *) arg;
@@ -997,7 +997,7 @@ server (void *arg)
   Svc_Handler *svc_handler {};
   ACE_NEW_RETURN (svc_handler,
                   Svc_Handler,
-                  nullptr);
+                  ACE_THR_FUNC_RETURN_NULL);
 
   // Keep looping until we timeout on <accept> or fail.
 
@@ -1020,7 +1020,7 @@ server (void *arg)
             {
               ACE_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("accept timed out\n")));
-              return nullptr;
+              return ACE_THR_FUNC_RETURN_NULL;
             }
           else
             ACE_ERROR_RETURN ((LM_ERROR,
@@ -1040,7 +1040,7 @@ server (void *arg)
       break;
     }
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // Spawn threads and run the client and server.

@@ -201,7 +201,7 @@ listener_thunk (void* p)
 {
   ReplicaController* obj = reinterpret_cast<ReplicaController*> (p);
   obj->listener();
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 namespace

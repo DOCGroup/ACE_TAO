@@ -62,7 +62,7 @@ Quit_Handler::handle_input (ACE_HANDLE)
   return 0;
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 consumer (void *)
 {
   ACE_UPIPE_Stream c_stream;
@@ -135,7 +135,7 @@ consumer (void *)
 
     ACE_OS::sleep (2);
     cout << "consumer terminating " << endl;
-    return nullptr;
+    return ACE_THR_FUNC_RETURN_NULL;
 }
 
 static void *

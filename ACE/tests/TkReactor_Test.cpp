@@ -66,7 +66,7 @@ Quit (ClientData, XEvent *)
   quit = 1;
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 client (void *)
 {
   char buf[100];
@@ -106,7 +106,7 @@ client (void *)
 
   ACE_DEBUG ((LM_DEBUG,
               "(%P) Client: Message has been sent, about to exit...\n"));
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // Callback for "Press Me" button.
