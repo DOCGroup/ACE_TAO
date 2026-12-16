@@ -78,6 +78,21 @@ test_rt_endpoints (TAO_IIOP_Profile &profile)
 
 #if defined (ACE_HAS_IPV6)
 static bool
+test_replaced_host ()
+{
+  TAO_IIOP_Endpoint endpoint ("fe80::1%test", 9241, TAO_INVALID_PRIORITY);
+  char address[64] {};
+  if (endpoint.addr_to_string (address, sizeof (address)) != 0 ||
+      std::strcmp (address, "[fe80::1%test]:9241") != 0)
+    {
+      return false;
+    }
+  endpoint.host ("localhost");
+  return endpoint.addr_to_string (address, sizeof (address)) == 0 &&
+         std::strcmp (address, "localhost:9241") == 0;
+}
+
+static bool
 test_scoped_alternate (TAO_ORB_Core *orb_core)
 {
   std::unique_ptr<TAO_IIOP_Profile, IIOP_Profile_Deleter> const profile {new TAO_IIOP_Profile (orb_core)};
@@ -110,6 +125,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   TAO_ORB_Core *const orb_core = orb->orb_core ();
 
 #if defined (ACE_HAS_IPV6)
+  if (!test_replaced_host ())
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "Incorrect address after replacing an IPv6 endpoint host\n"), 1);
+    }
   if (!test_scoped_alternate (orb_core))
     {
       ACE_ERROR_RETURN ((LM_ERROR, "Incorrect scoped IPv6 alternate endpoint encoding\n"), 1);

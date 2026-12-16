@@ -100,10 +100,6 @@ TAO_IIOP_Endpoint::set (ACE_INET_Addr const &addr,
 {
   char tmp_host[MAXHOSTNAMELEN + 1];
 
-#if defined (ACE_HAS_IPV6)
-  this->is_ipv6_decimal_ = false; // Reset
-#endif /* ACE_HAS_IPV6 */
-
   if (use_dotted_decimal_addresses
       || addr.get_host_name (tmp_host, sizeof (tmp_host)) != 0)
     {
@@ -127,21 +123,12 @@ TAO_IIOP_Endpoint::set (ACE_INET_Addr const &addr,
             }
           return -1;
         }
-      else
-        {
-          this->host_ = tmp;
-#if defined (ACE_HAS_IPV6)
-          if (addr.get_type () == PF_INET6)
-            {
-              this->is_ipv6_decimal_ = true;
-            }
-#endif /* ACE_HAS_IPV6 */
-        }
+      this->host (tmp);
     }
   else
-  {
-    this->host_ = CORBA::string_dup (tmp_host);
-  }
+    {
+      this->host (tmp_host);
+    }
 
   this->port_ = addr.get_port_number ();
 
@@ -190,10 +177,7 @@ TAO_IIOP_Endpoint::host (char const *h)
 {
   this->host_ = h;
 #if defined (ACE_HAS_IPV6)
-  if (std::strchr (h, ':') != nullptr)
-    {
-      this->is_ipv6_decimal_ = true;
-    }
+  this->is_ipv6_decimal_ = this->host_.in () != nullptr && std::strchr (this->host_.in (), ':') != nullptr;
 #endif /* ACE_HAS_IPV6 */
 
   return this->host_.in ();
