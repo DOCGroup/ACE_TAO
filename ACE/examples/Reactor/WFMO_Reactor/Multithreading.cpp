@@ -168,7 +168,7 @@ Task_Handler::handle_signal (int, siginfo_t *siginfo, ucontext_t *)
                                                 ACE_Event_Handler::DONT_CALL) == -1)
     return -1;
   // ACE_ERROR_RETURN ((LM_ERROR,
-  //                   "(%t) %p\tTask cannot be unregistered from Reactor: handle value = %d\n",
+  //                   "(%t) %p\tTask cannot be unregistered from Reactor: handle value = %H\n",
   //                   "Task_Handler::handle_signal",
   //                   siginfo->si_handle_), -1);
 
@@ -176,7 +176,7 @@ Task_Handler::handle_signal (int, siginfo_t *siginfo, ucontext_t *)
                                                   siginfo->si_handle_) == -1)
     return -1;
   // ACE_ERROR_RETURN ((LM_ERROR,
-  //                   "(%t) %p\tTask cannot be registered with Reactor: handle value = %d\n",
+  //                   "(%t) %p\tTask cannot be registered with Reactor: handle value = %H\n",
   //                   "Task_Handler::handle_signal",
   //                   siginfo->si_handle_), -1);
   return 0;

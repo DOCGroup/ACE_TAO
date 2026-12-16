@@ -361,9 +361,9 @@ Peer_Handler::open (void *)
 void
 Peer_Handler::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
 {
-  if (result.bytes_transferred () <= 0)
+  if (result.bytes_transferred () == 0)
     {
-      ACE_DEBUG ((LM_DEBUG, "(%t) %p bytes = %d\n", "Message failed",
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) %p bytes = %B\n"), ACE_TEXT ("Message failed"),
                   result.bytes_transferred ()));
     }
 
@@ -384,7 +384,7 @@ Peer_Handler::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
     {
       this->mb_.rd_ptr ()[result.bytes_transferred ()] = '\0';
       // Print out the message received from the server.
-      ACE_DEBUG ((LM_DEBUG, "%s", this->mb_.rd_ptr ()));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%C"), this->mb_.rd_ptr ()));
     }
   else
     {

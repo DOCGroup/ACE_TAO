@@ -106,7 +106,7 @@ int
 Read_Handler::handle_input (ACE_HANDLE h)
 {
   // ACE_DEBUG((LM_DEBUG,
-  // "(%P|%t) Read_Handler::handle_input (%d)\n", h));
+  // "(%P|%t) Read_Handler::handle_input (%H)\n", h));
   ACE_UNUSED_ARG (h);
 
   char buf[BUFSIZ];
@@ -140,7 +140,7 @@ Read_Handler::handle_input (ACE_HANDLE h)
     }
 
   // ACE_DEBUG((LM_DEBUG,
-  // "(%P|%t) read %d bytes from handle %d, priority %d\n",
+  // "(%P|%t) read %b bytes from handle %H, priority %d\n",
   // result, h, priority ()));
   return 0;
 }
