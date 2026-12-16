@@ -230,16 +230,14 @@ run_main (int argc, ACE_TCHAR *argv[])
 # if defined (ACE_LINUX) && defined (__x86_64__)
   name_options->base_address ((char*)0x3c00000000);
 # endif
-  bool const unicode = false;
-# if (defined (ACE_WIN32) && defined (ACE_USES_WCHAR))
-  unicode = true;
-# endif /* ACE_WIN32 && ACE_USES_WCHAR */
-  if (unicode && name_options->use_registry ())
+# if defined (ACE_WIN32) && defined (ACE_USES_WCHAR)
+  if (name_options->use_registry ())
     {
       name_options->namespace_dir (ACE_TEXT ("Software\\ACE\\Name Service"));
       name_options->database (ACE_TEXT ("Version 1"));
     }
   else
+# endif
     {
       ACE_TCHAR const * pname = ACE::basename (name_options->process_name (),
                                               ACE_DIRECTORY_SEPARATOR_CHAR);
