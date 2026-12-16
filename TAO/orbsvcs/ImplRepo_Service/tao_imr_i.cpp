@@ -14,6 +14,7 @@
 
 #include <algorithm>
 #include <cstring>
+#include <limits>
 #include <memory>
 #include <string>
 #include <string_view>
@@ -532,33 +533,25 @@ TAO_IMR_Op_Link::parse (int argc, ACE_TCHAR **argv)
       case 'p': //list of peers
         {
           std::string peer_list (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()));
-          char *arg = peer_list.data ();
-          CORBA::ULong last = this->peers_.length ();
-          CORBA::ULong num = 0;
-          char *c2 = arg;
-          while (c2 != 0)
+          size_t const count = 1 + static_cast<size_t> (std::count (peer_list.begin (), peer_list.end (), ','));
+          CORBA::ULong index = this->peers_.length ();
+          if (count > (std::numeric_limits<CORBA::ULong>::max) () - index)
             {
-              ++num;
-              c2 = std::strchr (c2, ',');
-              if (c2 != 0)
-              {
-                ++c2;
-              }
+              ORBSVCS_ERROR_RETURN ((LM_ERROR, "Too many peer POAs.\n"), -1);
             }
-          num += last;
-          this->peers_.length (num);
-          while (last < num)
+          this->peers_.length (index + static_cast<CORBA::ULong> (count));
+          char *peer = peer_list.data ();
+          for (;;)
             {
-              c2 = std::strchr (arg, ',');
-              if (c2 != 0)
-              {
-                *c2 = 0;
-              }
-              this->peers_[last++] = CORBA::string_dup (arg);
-              if (c2 != 0)
-              {
-                arg = c2+1;
-              }
+              char *const separator = std::strchr (peer, ',');
+              if (separator == nullptr)
+                {
+                  this->peers_[index] = CORBA::string_dup (peer);
+                  break;
+                }
+              *separator = '\0';
+              this->peers_[index++] = CORBA::string_dup (peer);
+              peer = separator + 1;
             }
           break;
         }
