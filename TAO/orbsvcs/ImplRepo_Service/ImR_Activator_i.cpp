@@ -16,13 +16,6 @@
 
 #include <cstring>
 
-static ACE_CString getHostName ()
-{
-  char host_name[MAXHOSTNAMELEN];
-  ACE_OS::hostname (host_name, MAXHOSTNAMELEN);
-  return ACE_CString (host_name);
-}
-
 #if defined (ACE_WIN32)
 Active_Pid_Setter::Active_Pid_Setter(ImR_Activator_i &owner, pid_t pid)
   :owner_(owner)
@@ -76,7 +69,6 @@ ImR_Activator_i::ImR_Activator_i ()
   , debug_(0)
   , notify_imr_ (false)
   , induce_delay_ (0)
-  , name_ (getHostName ())
   , env_buf_len_ (Activator_Options::ENVIRONMENT_BUFFER)
   , max_env_vars_ (Activator_Options::ENVIRONMENT_MAX_VARS)
   , detach_child_ (false)
@@ -200,7 +192,16 @@ ImR_Activator_i::init_with_orb (CORBA::ORB_ptr orb, const Activator_Options& opt
 
   if (opts.name ().length () > 0)
     {
-      name_ = opts.name();
+      name_ = opts.name ();
+    }
+  else
+    {
+      char host_name[MAXHOSTNAMELEN + 1] {};
+      if (ACE_OS::hostname (host_name, MAXHOSTNAMELEN) == -1)
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("ImR Activator: %p\n"), ACE_TEXT ("hostname")), -1);
+        }
+      name_ = host_name;
     }
 
   try
@@ -315,7 +316,10 @@ ImR_Activator_i::fini ()
 
       this->process_mgr_.close ();
 
-      this->root_poa_->destroy (true, true);
+      if (!CORBA::is_nil (this->root_poa_.in ()))
+        {
+          this->root_poa_->destroy (true, true);
+        }
 
       if (! CORBA::is_nil (this->locator_.in ()) && this->registration_token_ != 0)
         {
