@@ -1713,12 +1713,12 @@ ImR_Locator_i::remove_aam_i (char const *name, bool active)
 {
   AAM_Set &set = active ? this->aam_active_ : this->aam_terminating_;
 
-  for (AAM_Set::ITERATOR i = set.begin(); i != set.end(); ++i)
+  for (AsyncAccessManager_ptr const &aam : set)
     {
-      if ((*i)->has_server (name))
+      if (aam->has_server (name))
         {
           ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
-          set.remove (*i);
+          set.remove (aam);
           return;
         }
     }
@@ -1744,11 +1744,11 @@ AsyncAccessManager *
 ImR_Locator_i::find_aam (char const *name, bool active)
 {
   AAM_Set &set = active ? this->aam_active_ : this->aam_terminating_;
-  for (AAM_Set::ITERATOR i = set.begin(); i != set.end(); ++i)
+  for (AsyncAccessManager_ptr const &aam : set)
     {
-      if ((*i)->has_server (name))
+      if (aam->has_server (name))
         {
-          return (*i)->_add_ref();
+          return aam->_add_ref ();
         }
     }
   return nullptr;
@@ -1758,11 +1758,11 @@ AsyncAccessManager *
 ImR_Locator_i::find_not_running_aam (char const *name, bool active)
 {
   AAM_Set &set = active ? this->aam_active_ : this->aam_terminating_;
-  for (AAM_Set::ITERATOR i = set.begin(); i != set.end(); ++i)
+  for (AsyncAccessManager_ptr const &aam : set)
     {
-      if ((*i)->has_server (name) && (!(*i)->is_running ()))
+      if (aam->has_server (name) && !aam->is_running ())
         {
-          return (*i)->_add_ref();
+          return aam->_add_ref ();
         }
     }
   return nullptr;
