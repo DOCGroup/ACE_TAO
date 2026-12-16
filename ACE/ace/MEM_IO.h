@@ -173,10 +173,6 @@ public:
 
   /// Destructor.
   ~ACE_MEM_IO ();
-  ACE_MEM_IO (ACE_MEM_IO const &) = delete;
-  ACE_MEM_IO (ACE_MEM_IO &&) = delete;
-  ACE_MEM_IO &operator= (ACE_MEM_IO const &) = delete;
-  ACE_MEM_IO &operator= (ACE_MEM_IO &&) = delete;
 
   using Signal_Strategy = enum
   {
