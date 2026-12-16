@@ -9,6 +9,7 @@
  */
 
 #include "ace/Signal.h"
+#include <cstring>
 
 #include "ace/Service_Config.h"
 #include "ace/Proactor.h"
@@ -455,7 +456,7 @@ Sender::Sender ()
   : io_count_ (0)
 {
   // Moment of inspiration... :-)
-  this->welcome_message_.init (data, ACE_OS::strlen (data));
+  this->welcome_message_.init (data, std::strlen (data));
 }
 
 Sender::~Sender ()
@@ -526,7 +527,7 @@ Sender::initiate_write_stream ()
 
   welcome_message_.rd_ptr(welcome_message_.base ());
   welcome_message_.wr_ptr(welcome_message_.base ());
-  welcome_message_.wr_ptr (ACE_OS::strlen (data));
+  welcome_message_.wr_ptr (std::strlen (data));
 
   if (this->ws_.write (welcome_message_,
                        welcome_message_.length ()) == -1)

@@ -4,6 +4,7 @@
  */
 
 #include "Sender_QoS_Event_Handler.h"
+#include <cstring>
 #include "ace/Log_Msg.h"
 
 #include "Fill_ACE_QoS.h"
@@ -110,7 +111,7 @@ Sender_QoS_Event_Handler::handle_qos (ACE_HANDLE)
   const char* msg = "Hello sent on a QoS enabled session !!\n";
   iovec iov[1];
   iov[0].iov_base = const_cast<char *>(msg);
-  iov[0].iov_len = ACE_OS::strlen(msg);
+  iov[0].iov_len = std::strlen(msg);
 
   size_t bytes_sent = 0;
 

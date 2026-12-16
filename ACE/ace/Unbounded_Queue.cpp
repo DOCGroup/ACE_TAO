@@ -2,6 +2,7 @@
 #define ACE_UNBOUNDED_QUEUE_CPP
 
 #include "ace/Unbounded_Queue.h"
+#include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -60,7 +61,7 @@ ACE_Unbounded_Queue<T>::operator= (ACE_Unbounded_Queue<T> const &us)
 {
   //   ACE_TRACE ("ACE_Unbounded_Queue<T>::operator=");
 
-  if (this != &us)
+  if (this != std::addressof (us))
     {
       this->delete_nodes ();
       this->copy_nodes (us);
@@ -250,7 +251,7 @@ ACE_Unbounded_Queue<T>::get (T *&item, size_t slot) const
 
   if (i < this->cur_size_)
     {
-      item = &curr->item_;
+      item = std::addressof (curr->item_);
       return 0;
     }
   else
@@ -364,7 +365,7 @@ ACE_Unbounded_Queue_Const_Iterator<T>::next (T *&item)
     return 0;
   else
     {
-      item = &this->current_->item_;
+      item = std::addressof (this->current_->item_);
       return 1;
     }
 }
@@ -417,7 +418,7 @@ ACE_Unbounded_Queue_Iterator<T>::next (T *&item)
     return 0;
   else
     {
-      item = &this->current_->item_;
+      item = std::addressof (this->current_->item_);
       return 1;
     }
 }

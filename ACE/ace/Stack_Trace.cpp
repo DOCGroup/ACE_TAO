@@ -20,6 +20,7 @@
 
 #include "ace/Stack_Trace.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_stdio.h"
 #include <algorithm>
 
@@ -270,7 +271,7 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
           // VxWorks can return -1 for "numArgs" if there was an error
           if (numArgs == -1) numArgs = 0;
 
-          size_t len = ACE_OS::strlen (this->buf_);
+          size_t len = std::strlen (this->buf_);
           size_t space = SYMBUFSIZ - len - 1;
           char *cursor = this->buf_ + len;
           size_t written = ACE_OS::snprintf (cursor, space, "%p %s",

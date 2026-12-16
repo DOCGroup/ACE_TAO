@@ -3,6 +3,7 @@
 
 #include "orbsvcs/Trader/Trader_Interfaces.h"
 #include <cstring>
+#include <memory>
 #include "orbsvcs/Trader/Trader_T.h"
 #include "ace/INET_Addr.h"
 #include "orbsvcs/Trader/Trader_Constraint_Visitors.h"
@@ -637,7 +638,7 @@ order_merged_sequence (TAO_Preference_Interpreter& pref_inter,
 
   // Order the sequence.
   for (j = 0; j < length; j++)
-    pref_inter.order_offer (&target_buf[j]);
+    pref_inter.order_offer (std::addressof (target_buf[j]));
   //pref_inter.order_offer (&offers[j]);
 
   // Reallocate the sequence.
@@ -1394,9 +1395,9 @@ TAO_Admin<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
 set_request_id_stem (CosTrading::Admin::OctetSeq const& stem)
 {
   ACE_GUARD_RETURN (TRADER_LOCK_TYPE, trader_mon, this->lock_,
-                    &this->stem_id_);
+                    std::addressof (this->stem_id_));
   this->stem_id_ = stem;
-  return &this->stem_id_;
+  return std::addressof (this->stem_id_);
 }
 
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>

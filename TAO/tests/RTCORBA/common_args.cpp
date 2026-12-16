@@ -1,4 +1,5 @@
 #include "ace/Read_Buffer.h"
+#include <cstring>
 #include "ace/Array_Base.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_math.h"
@@ -62,7 +63,7 @@ get_priority_bands (char const *test_type,
       if (result == 0 || result == EOF)
         break;
 
-      working_string += ACE_OS::strlen (working_string);
+      working_string += std::strlen (working_string);
       working_string += 1;
 
       result = ::sscanf (working_string,
@@ -71,7 +72,7 @@ get_priority_bands (char const *test_type,
       if (result == 0 || result == EOF)
         break;
 
-      working_string += ACE_OS::strlen (working_string);
+      working_string += std::strlen (working_string);
       working_string += 1;
 
       if (debug)
@@ -165,7 +166,7 @@ get_values (char const *test_type,
           break;
         }
 
-      working_string += ACE_OS::strlen (working_string);
+      working_string += std::strlen (working_string);
       working_string += 1;
 
       if (debug)

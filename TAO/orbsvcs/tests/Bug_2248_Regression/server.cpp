@@ -5,6 +5,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "orbsvcs/FaultTolerance/FT_Service_Activate.h"
 #include "tao/ORBInitializer_Registry.h"
+#include <memory>
 
 ACE_TCHAR const *ior_output_file {};
 ACE_TCHAR const *merged_iorstr {};
@@ -100,7 +101,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       PortableServer::ObjectId_var id =
         PortableServer::string_to_ObjectId ("IOGR_OID");
 
-      poa->activate_object_with_id (id.in(), &display_impl);
+      poa->activate_object_with_id (id.in(), std::addressof (display_impl));
 
       CORBA::Object_var server =
           poa->id_to_reference (id.in ());

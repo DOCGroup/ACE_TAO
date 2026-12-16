@@ -19,6 +19,7 @@
 #include "ace/os_include/os_netdb.h"
 #include <cstring>
 #include <algorithm>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -524,7 +525,7 @@ TAO_IIOP_Acceptor::open_i (ACE_INET_Addr const& addr,
     int on = 1;
     if (this->base_acceptor_.acceptor ().set_option (IPPROTO_IPV6,
                                                      IPV6_V6ONLY,
-                                                     (void *) &on,
+                                                     (void *) std::addressof (on),
                                                      sizeof (on)) == -1)
       {
         TAOLIB_ERROR ((LM_ERROR,
@@ -1161,7 +1162,7 @@ TAO_IIOP_Acceptor::parse_options (char const *str)
       else if (end != options.npos)
         {
           argv_base[j] = options.substring (begin, end - begin);
-          argv[j] = &argv_base[j];
+          argv[j] = std::addressof (argv_base[j]);
           begin = end + 1;
         }
       else

@@ -1,4 +1,5 @@
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 #include "ace/Monitor_Control/Monitor_Control.h"
 
@@ -55,7 +56,7 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
   ACE_Reactor new_reactor;
   MC_ADMINMANAGER* mgr =
     ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
-  mgr->admin ().reactor (&new_reactor);
+  mgr->admin ().reactor (std::addressof (new_reactor));
 
   /// Set the timer for CPU load check at 2 sec.
   Monitor_Base *cpu_monitor =

@@ -6,6 +6,7 @@
 
 #include "ace/Codeset_Registry.h"
 #include <cstring>
+#include <memory>
 #include "ace/OS_Memory.h"
 #include "ace/OS_NS_string.h"
 
@@ -24,7 +25,7 @@ ACE_Codeset_Registry::locale_to_registry_i (ACE_CString const &locale,
   registry_entry const *element {};
   for (size_t i = 0; element == nullptr && i < num_registry_entries_; i++)
     if (std::strcmp (registry_db_[i].loc_name_, locale.c_str ()) == 0)
-      element = &registry_db_[i];
+      element = std::addressof (registry_db_[i]);
   if (element == nullptr)
     return 0;
   codeset_id = element->codeset_id_;
@@ -52,7 +53,7 @@ ACE_Codeset_Registry::registry_to_locale_i (ACE_CDR::ULong codeset_id,
   registry_entry const *element {};
   for (size_t i = 0; element == nullptr && i < num_registry_entries_; i++)
     if (codeset_id == registry_db_[i].codeset_id_)
-      element = &registry_db_[i];
+      element = std::addressof (registry_db_[i]);
   if (element == nullptr)
     return 0;
   locale.set (element->loc_name_);
@@ -80,9 +81,9 @@ ACE_Codeset_Registry::is_compatible_i (ACE_CDR::ULong codeset_id,
   for (size_t i = 0; (lhs == nullptr || rhs == nullptr) && i < num_registry_entries_; i++)
     {
       if (codeset_id == registry_db_[i].codeset_id_)
-        lhs = &registry_db_[i];
+        lhs = std::addressof (registry_db_[i]);
       if (other == registry_db_[i].codeset_id_)
-        rhs = &registry_db_[i];
+        rhs = std::addressof (registry_db_[i]);
     }
 
   if (lhs == nullptr || rhs == nullptr)

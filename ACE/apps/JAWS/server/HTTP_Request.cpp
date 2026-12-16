@@ -96,7 +96,7 @@ HTTP_Request::parse_request (ACE_Message_Block &mb)
         while (this->headers_.complete_header_line (mb.rd_ptr ()) > 0);
     }
 
-  mb.wr_ptr (ACE_OS::strlen(mb.rd_ptr ()) - mb.length ());
+  mb.wr_ptr (std::strlen(mb.rd_ptr ()) - mb.length ());
 
   if (this->headers_.end_of_headers ()
       || (this->got_request_line () && this->version () == nullptr))
@@ -151,7 +151,7 @@ HTTP_Request::parse_request_line (char *const request_line)
               (this->uri () ? this->uri () : "="),
               (this->version () ? this->version () : "HTTP/0.9")));
 
-  ACE_OS::memmove (buf, ptr, ACE_OS::strlen (ptr)+1);
+  ACE_OS::memmove (buf, ptr, std::strlen (ptr)+1);
 }
 
 int
@@ -413,7 +413,7 @@ HTTP_Request::cgi (char *uri_string)
 
   ACE_DEBUG ((LM_DEBUG, " (%t) HTTP_Request::cgi (%s)\n", uri_string));
 
-  if (uri_string == nullptr || ACE_OS::strlen (uri_string) == 0)
+  if (uri_string == nullptr || std::strlen (uri_string) == 0)
     return 0;
 
   // There are 2 cases where a file could be a CGI script
@@ -461,7 +461,7 @@ HTTP_Request::cgi_in_path (char *uri_string, char *&extra_path_info)
   if (cgi_path_next)
     do
       {
-        int len = ACE_OS::strlen (cgi_path_next);
+        int len = std::strlen (cgi_path_next);
 
         // match path to cgi path
         int in_cgi_path = 0;

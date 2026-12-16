@@ -9,6 +9,7 @@
 // to enable/disable barrier sync on each svc a worker has done.
 
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_main.h"
 #include "ace/Task.h"
@@ -225,7 +226,7 @@ Worker_Task<BARRIER>::input (ACE_Message_Block *mb)
   char str[] = "kalle";
   ACE_OS::strcpy (mb->rd_ptr (), str);
 
-  size_t n = ACE_OS::strlen (str);
+  size_t n = std::strlen (str);
 
   if (l == 1000)
     n = 1;

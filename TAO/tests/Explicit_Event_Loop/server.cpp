@@ -12,6 +12,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_time.h"
+#include <memory>
 
 const ACE_TCHAR *ior_output_file = ACE_TEXT("server.ior");
 int done = 0;
@@ -99,7 +100,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Write its stringified reference to stdout.
       PortableServer::ObjectId_var id =
-        poa->activate_object (&time_servant);
+        poa->activate_object (std::addressof (time_servant));
 
       CORBA::Object_var object = poa->id_to_reference (id.in ());
 

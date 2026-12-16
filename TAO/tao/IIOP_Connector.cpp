@@ -19,6 +19,7 @@
 #include "ace/OS_NS_time.h"
 #include "ace/CORBA_macros.h"
 #include <cstring>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -116,7 +117,7 @@ TAO_IIOP_Connector::open (TAO_ORB_Core *orb_core)
 
   return this->base_connector_.open (this->orb_core ()->reactor (),
                                      connect_creation_strategy,
-                                     &this->connect_strategy_,
+                                     std::addressof (this->connect_strategy_),
                                      concurrency_strategy);
 }
 
@@ -201,8 +202,8 @@ TAO_IIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *r,
       return nullptr;
     }
 
-  TAO_IIOP_Connection_Handler **sh_ptr = &svc_handler;
-  TAO_IIOP_Endpoint **ep_ptr = &iiop_endpoint;
+  TAO_IIOP_Connection_Handler **sh_ptr = std::addressof (svc_handler);
+  TAO_IIOP_Endpoint **ep_ptr = std::addressof (iiop_endpoint);
   TAO_LF_Multi_Event mev;
   mev.add_event (svc_handler);
 
@@ -213,7 +214,7 @@ TAO_IIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *r,
                                ep_ptr,
                                1U,
                                r,
-                               &mev,
+                               std::addressof (mev),
                                timeout);
 
   // If complete_connection was unsuccessful then remove
@@ -289,7 +290,7 @@ TAO_IIOP_Connector::make_parallel_connection (
                 {
                   struct timespec nsleep = {sec_stagger, ns_stagger};
                   ACE_OS::nanosleep (&nsleep);
-                  result = this->active_connect_strategy_->poll (&mev);
+                  result = this->active_connect_strategy_->poll (std::addressof (mev));
                   if (result != -1)
                     break;
                 }
@@ -320,7 +321,7 @@ TAO_IIOP_Connector::make_parallel_connection (
                                           shlist,
                                           eplist,
                                           count,r,
-                                          &mev,
+                                          std::addressof (mev),
                                           timeout);
 
       // We add here an extra reference so that when svc_handler_auto_ptr
@@ -472,7 +473,7 @@ TAO_IIOP_Connector::complete_connection (int result,
       desc.reset_endpoint (ep_list[count-1]);
       TAO::Transport_Cache_Manager &tcm =
         this->orb_core ()->lane_resources ().transport_cache ();
-      if (tcm.cache_transport (&desc, transport) == -1)
+      if (tcm.cache_transport (std::addressof (desc), transport) == -1)
         {
           // Cache is full, so close the connection again
           sh_list[count-1]->close ();
@@ -622,7 +623,7 @@ TAO_IIOP_Connector::complete_connection (int result,
   if (count > 1 && desc.reset_endpoint (iiop_endpoint))
     {
       retval = this->orb_core ()->
-        lane_resources ().transport_cache ().cache_transport (&desc,
+        lane_resources ().transport_cache ().cache_transport (std::addressof (desc),
                                                               transport);
     }
 

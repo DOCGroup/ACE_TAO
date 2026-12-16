@@ -5,6 +5,7 @@
 #include "ace/Thread.h"
 #include "ace/Token_Manager.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/Local_Tokens.inl"
@@ -46,7 +47,7 @@ ACE_Token_Proxy_Queue *
 ACE_Tokens::waiters ()
 {
   ACE_TRACE ("ACE_Tokens::waiters");
-  return &this->waiters_;
+  return std::addressof (this->waiters_);
 }
 
 int
@@ -139,7 +140,7 @@ void
 ACE_TPQ_Entry::operator= (ACE_TPQ_Entry const& rhs)
 {
   ACE_TRACE ("ACE_TPQ_Entry::operator=");
-  if (&rhs == this)
+  if (std::addressof (rhs) == this)
     return;
   this->proxy_ = rhs.proxy ();
   this->nesting_level_ = rhs.nesting_level ();

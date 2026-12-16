@@ -5,6 +5,7 @@
  */
 
 #include "Client_i.h"
+#include <cstring>
 #include "tao/ORB.h"
 #include "tao/ORB_Core.h"
 #include "ace/Read_Buffer.h"
@@ -167,7 +168,7 @@ Client_i::handle_input (ACE_HANDLE)
       // Check if the user wants to quit.
       if (ACE_OS::strncmp (buf,
                            QUIT_STRING,
-                           ACE_OS::strlen (QUIT_STRING)) == 0)
+                           std::strlen (QUIT_STRING)) == 0)
         {
           // Remove ourselves from the server.
           try

@@ -1,5 +1,6 @@
 #include "orbsvcs/Trader/Interpreter.h"
 #include <cstring>
+#include <memory>
 #include "orbsvcs/Trader/Constraint_Visitors.h"
 #include "ace/OS_NS_string.h"
 
@@ -113,7 +114,7 @@ Literal_Interpreter<T>::test (char const* str,
     }
 
   Literal_Visitor<T> visitor (this);
-  this->root_->accept (&visitor);
+  this->root_->accept (std::addressof (visitor));
 
   return this->compare(expected);
 }

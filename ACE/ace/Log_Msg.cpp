@@ -18,6 +18,7 @@
 #include "ace/OS_NS_wchar.h"
 #include "ace/OS_NS_signal.h"
 #include "ace/os_include/os_typeinfo.h"
+#include <memory>
 
 #if !defined (ACE_MT_SAFE) || (ACE_MT_SAFE != 0)
 # include "ace/Object_Manager.h"
@@ -380,7 +381,7 @@ ACE_Log_Msg::instance ()
                                    typeid (*log_msg_cleanup).name ());
     }
 
-  return &log_msg_cleanup->object ();
+  return std::addressof (log_msg_cleanup->object ());
 #endif /* ! ACE_MT_SAFE */
 }
 
@@ -2262,13 +2263,13 @@ void ACE_Log_Formatter::prepare_format ()
         char const *const msg = ACE_OS::strerror (mapped);
 #endif
         this->copy_trunc (": ", 2);
-        this->copy_trunc (msg, ACE_OS::strlen (msg));
+        this->copy_trunc (msg, std::strlen (msg));
         break;
       }
     case 'r':
       if (ACE_BIT_ENABLED (ACE_Log_Msg::flags_, ACE_Log_Msg::SILENT))
         {
-          size_t const len = ACE_OS::strlen (this->bp_);
+          size_t const len = std::strlen (this->bp_);
           this->bspace_ -= len + 1;
           this->bp_ += len;
           this->copy_trunc ("}", 1);
@@ -2295,7 +2296,7 @@ void ACE_Log_Formatter::prepare_format ()
         }
     }
 
-  this->copy_trunc (this->format_, ACE_OS::strlen (this->format_));
+  this->copy_trunc (this->format_, std::strlen (this->format_));
 }
 
 bool ACE_Log_Formatter::process_conversion ()

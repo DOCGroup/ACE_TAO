@@ -1,4 +1,5 @@
 #include "TestEventConsumer_i.h"
+#include <cstring>
 
 #include "ace/Log_Msg.h"
 
@@ -45,7 +46,7 @@ TestEventConsumer_i::push (CORBA::Any const & data)
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("TestEventConsumer_i::push(): Received ")
                             ACE_TEXT ("event containing %d bytes.\n"),
-                                      ACE_OS::strlen (eventData)));
+                                      std::strlen (eventData)));
       if (this->hang_ && ++this->count_ == 10)
         {
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("TestEventConsumer_i::push(): ")

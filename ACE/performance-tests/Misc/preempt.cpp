@@ -30,6 +30,7 @@
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 #if defined (ACE_HAS_THREADS) || ! defined (ACE_LACKS_FORK)
 
@@ -153,7 +154,7 @@ High_Priority_Task::svc ()
     {
       time_ [i] = (u_long) ((ACE_OS::gethrtime () - starttime)/
                             (ACE_UINT32) 1000000u);
-      ACE_OS::select (0, nullptr, nullptr, nullptr, &pause);
+      ACE_OS::select (0, nullptr, nullptr, nullptr, std::addressof (pause));
     }
 
   done_ = 1;

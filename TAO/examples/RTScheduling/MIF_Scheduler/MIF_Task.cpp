@@ -3,6 +3,7 @@
 
 #include "ace/OS_NS_errno.h"
 #include "ace/Countdown_Time.h"
+#include <memory>
 
 MIF_Task::MIF_Task (int importance,
                     time_t start_time,
@@ -102,7 +103,7 @@ MIF_Task::perform_task ()
           TASK_STATS::instance ()->sample (run_time.sec (), count_);
 
           ACE_Time_Value count_down_time (1);
-          ACE_Countdown_Time count_down (&count_down_time);
+          ACE_Countdown_Time count_down (std::addressof (count_down_time));
 
           while (count_down_time > ACE_Time_Value::zero)
             {
@@ -129,7 +130,7 @@ MIF_Task::perform_task ()
               TASK_STATS::instance ()->sample (run_time.sec (), count_);
 
               ACE_Time_Value count_down_time (1);
-              ACE_Countdown_Time count_down (&count_down_time);
+              ACE_Countdown_Time count_down (std::addressof (count_down_time));
 
               while (count_down_time > ACE_Time_Value::zero)
                 {

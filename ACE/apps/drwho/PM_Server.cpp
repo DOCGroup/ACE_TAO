@@ -3,6 +3,7 @@
 #include "PM_Server.h"
 #include "ace/ACE.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_stdio.h"
 
 // This is the main method for the server side of things.  It reads
@@ -66,7 +67,7 @@ PM_Server::handle_protocol_entries (char *buf_ptr,
                        np->get_inactive_count (),
                        np->get_active_count (),
                        np->get_host_name ());
-      buf_ptr += ACE_OS::strlen (buf_ptr) + 1;
+      buf_ptr += std::strlen (buf_ptr) + 1;
     }
 
   return buf_ptr;

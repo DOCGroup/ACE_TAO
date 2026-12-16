@@ -1,6 +1,7 @@
 #include "ace/Lib_Find.h"
 #include "ace/Log_Category.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
@@ -504,7 +505,7 @@ ACE::strsplit_r (char *str,
 
           // Insure it's terminated.
           *tok_loc = '\0';
-          next_start = tok_loc + ACE_OS::strlen (token);
+          next_start = tok_loc + std::strlen (token);
         }
       else
         {

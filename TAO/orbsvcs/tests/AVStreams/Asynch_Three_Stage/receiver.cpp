@@ -1,5 +1,6 @@
 #include "receiver.h"
 #include "ace/Get_Opt.h"
+#include <memory>
 
 // File handle of the file into which received data is written.
 static FILE *output_file {};
@@ -13,7 +14,7 @@ Receiver_StreamEndPoint::get_callback (char const *,
 {
   // Return the receiver application callback to the AVStreams for
   // future upcalls.
-  callback = &this->callback_;
+  callback = std::addressof (this->callback_);
   return 0;
 }
 
@@ -108,7 +109,7 @@ Receiver::init (int, ACE_TCHAR *[])
 
   // Register the receiver mmdevice object with the ORB
   ACE_NEW_RETURN (this->mmdevice_,
-                  TAO_MMDevice (&this->reactive_strategy_),
+                  TAO_MMDevice (std::addressof (this->reactive_strategy_)),
                   -1);
 
   // Servant Reference Counting to manage lifetime

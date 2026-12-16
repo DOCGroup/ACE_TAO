@@ -9,6 +9,7 @@
 
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_ctype.h"
 #include "http_handler.h"
 
@@ -31,7 +32,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
       char *s = buf;
 
       // get rid of trailing '\n'
-      int len = ACE_OS::strlen (s);
+      int len = std::strlen (s);
 
       if (len > 0 && s[len - 1] == '\n')
         s[len - 1] = 0;

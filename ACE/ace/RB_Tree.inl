@@ -1,6 +1,7 @@
 #include "ace/Guard_T.h"
 #include "ace/Malloc_Base.h"
 #include "ace/Log_Category.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -595,7 +596,7 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::find (EXT_ID const &k)
 
   ACE_RB_Tree_Node<EXT_ID, INT_ID> *entry {};
   int result = this->find_i (k, entry);
-  return (result == 0) ? &(entry->item ()) : nullptr;
+  return (result == 0) ? std::addressof (entry->item ()) : nullptr;
 }
 
 /// Inserts a *copy* of the key and the item into the tree:

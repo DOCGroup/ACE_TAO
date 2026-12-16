@@ -49,7 +49,7 @@ HTTP_Parse_URL::init( char const *url )
       return;
    }
 
-  if (ACE_OS::strlen (this->url_) > 3 && ACE_OS::strstr ("://", this->url_))
+  if (std::strlen (this->url_) > 3 && ACE_OS::strstr ("://", this->url_))
     {
       // Parse it out completely.  Figure out what it is later.
       parse_url();
@@ -304,7 +304,7 @@ HTTP_Parse_URL::is_cgi (char const *path)
   int yes;
 
   yes = (ACE_OS::strchr (path, '?') != nullptr);
-  if (!yes && (ACE_OS::strlen (path) >= 3))
+  if (!yes && (std::strlen (path) >= 3))
     yes = (ACE_OS::strstr (path, "cgi") != nullptr);
   if (!yes)
     yes = (ACE_OS::strstr (path, "asp") != nullptr);

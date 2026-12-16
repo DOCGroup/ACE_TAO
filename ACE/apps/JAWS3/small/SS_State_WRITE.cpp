@@ -1,6 +1,7 @@
 #include "ace/FILE_Connector.h"
 #include "ace/FILE_Addr.h"
 #include "ace/FILE_IO.h"
+#include <memory>
 
 #include "jaws3/IO.h"
 
@@ -28,7 +29,7 @@ TeraSS_State_WRITE::service (JAWS_Event_Completer *ec, void *data)
                              , O_RDONLY
                              ) < 0)
     {
-      ec->output_complete (fake_bad_result, & tdata->file_io ());
+      ec->output_complete (fake_bad_result, std::addressof (tdata->file_io ()));
       return 0;
     }
 
@@ -36,7 +37,7 @@ TeraSS_State_WRITE::service (JAWS_Event_Completer *ec, void *data)
   JAWS_IO::instance ()->transmit ( tdata->peer ().get_handle ()
                                  , tdata->file_io ().get_handle ()
                                  , ec
-                                 , & tdata->file_io ()
+                                 , std::addressof (tdata->file_io ())
                                  );
 
   return 0;

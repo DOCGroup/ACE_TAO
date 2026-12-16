@@ -1,4 +1,5 @@
 #include "jaws3/IO.h"
+#include <memory>
 
 #include "SS_State_ERROR.h"
 #include "SS_State_DONE.h"
@@ -14,7 +15,7 @@ TeraSS_State_ERROR::service (JAWS_Event_Completer *ec, void *data)
   tdata->mb ().copy ("FAIL\r\n", 6);
 
   JAWS_IO::instance ()->send ( tdata->peer ().get_handle ()
-                             , & tdata->mb ()
+                             , std::addressof (tdata->mb ())
                              , ec
                              );
 

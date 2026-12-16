@@ -2,6 +2,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 #include "tao/XtResource/XtResource_Loader.h"
+#include <memory>
 #include <Xm/Xm.h>
 #include "Stopwatch_display.h"
 #include "timer.h"
@@ -78,12 +79,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       stopwatch.manage ();
 
       // Make a timer class
-      Timer_imp timer (app, 100, &stopwatch);
+      Timer_imp timer (app, 100, std::addressof (stopwatch));
 
-      Stopwatch_imp server_impl (orb.in (), &timer);
+      Stopwatch_imp server_impl (orb.in (), std::addressof (timer));
 
       PortableServer::ObjectId_var id =
-        root_poa->activate_object (&server_impl);
+        root_poa->activate_object (std::addressof (server_impl));
 
       CORBA::Object_var object = root_poa->id_to_reference (id.in ());
 

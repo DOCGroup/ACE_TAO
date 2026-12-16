@@ -101,7 +101,7 @@ ACE_Singleton<TYPE, ACE_LOCK>::instance ()
         }
     }
 
-  return &singleton->instance_;
+  return std::addressof (singleton->instance_);
 }
 
 template <class TYPE, class ACE_LOCK> void
@@ -192,7 +192,7 @@ ACE_Unmanaged_Singleton<TYPE, ACE_LOCK>::instance ()
           // ACE_Unmanaged_Singleton instantiation.
 #if defined(ACE_FACE_SAFETY_BASE)
           static ACE_LOCK the_lock;
-          static ACE_LOCK *lock = &the_lock;
+          static ACE_LOCK *lock = std::addressof (the_lock);
 #else /* ACE_FACE_SAFETY_BASE */
           static ACE_LOCK *lock {};
 #endif /* ACE_FACE_SAFETY_BASE */
@@ -210,7 +210,7 @@ ACE_Unmanaged_Singleton<TYPE, ACE_LOCK>::instance ()
         }
     }
 
-  return &singleton->instance_;
+  return std::addressof (singleton->instance_);
 }
 
 template <class TYPE, class ACE_LOCK> void
@@ -274,7 +274,7 @@ ACE_TSS_Singleton<TYPE, ACE_LOCK>::instance ()
           // is static, so we only obtain one per ACE_Singleton instantiation.
 #if defined(ACE_FACE_SAFETY_BASE)
           static ACE_LOCK the_lock;
-          static ACE_LOCK *lock = &the_lock;
+          static ACE_LOCK *lock = std::addressof (the_lock);
 #else /* ACE_FACE_SAFETY_BASE */
           static ACE_LOCK *lock {};
 #endif /* ACE_FACE_SAFETY_BASE */
@@ -298,7 +298,7 @@ ACE_TSS_Singleton<TYPE, ACE_LOCK>::instance ()
         }
     }
 
-  return ACE_TSS_GET (&singleton->instance_, TYPE);
+  return ACE_TSS_GET (std::addressof (singleton->instance_), TYPE);
 }
 
 template <class TYPE, class ACE_LOCK> void
@@ -359,7 +359,7 @@ ACE_Unmanaged_TSS_Singleton<TYPE, ACE_LOCK>::instance ()
           // ACE_Unmanaged_Singleton instantiation.
 #if defined(ACE_FACE_SAFETY_BASE)
           static ACE_LOCK the_lock;
-          static ACE_LOCK *lock = &the_lock;
+          static ACE_LOCK *lock = std::addressof (the_lock);
 #else /* ACE_FACE_SAFETY_BASE */
           static ACE_LOCK *lock {};
 #endif /* ACE_FACE_SAFETY_BASE */
@@ -377,7 +377,7 @@ ACE_Unmanaged_TSS_Singleton<TYPE, ACE_LOCK>::instance ()
         }
     }
 
-  return ACE_TSS_GET (&singleton->instance_, TYPE);
+  return ACE_TSS_GET (std::addressof (singleton->instance_), TYPE);
 }
 
 template <class TYPE, class ACE_LOCK> void
@@ -454,7 +454,7 @@ ACE_DLL_Singleton_T<TYPE, ACE_LOCK>::instance ()
           // ACE_Unmanaged_Singleton instantiation.
 #if defined(ACE_FACE_SAFETY_BASE)
           static ACE_LOCK the_lock;
-          static ACE_LOCK *lock = &the_lock;
+          static ACE_LOCK *lock = std::addressof (the_lock);
 #else /* ACE_FACE_SAFETY_BASE */
           static ACE_LOCK *lock {};
 #endif /* ACE_FACE_SAFETY_BASE */
@@ -475,7 +475,7 @@ ACE_DLL_Singleton_T<TYPE, ACE_LOCK>::instance ()
         (new ACE_Framework_Component_T<ACE_DLL_Singleton_T<TYPE, ACE_LOCK> > (singleton));
     }
 
-  return &singleton->instance_;
+  return std::addressof (singleton->instance_);
 }
 
 template <class TYPE, class ACE_LOCK> void

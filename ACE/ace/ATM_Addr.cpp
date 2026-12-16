@@ -4,6 +4,7 @@
 #if defined (ACE_HAS_ATM)
 
 #include "ace/Log_Category.h"
+#include <memory>
 
 #if defined (ACE_HAS_FORE_ATM_WS2)
 #include /**/ "forews2.h"
@@ -112,7 +113,7 @@ void *
 ACE_ATM_Addr::get_addr () const
 {
   ACE_TRACE ("ACE_ATM_Addr::get_addr");
-  return (void *) &this->atm_addr_;
+  return (void *) std::addressof (this->atm_addr_);
 }
 
 void

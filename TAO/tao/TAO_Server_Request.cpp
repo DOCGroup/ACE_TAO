@@ -10,6 +10,7 @@
 #include "tao/CDR.h"
 #include "tao/SystemException.h"
 #include <cstring>
+#include <memory>
 
 #if TAO_HAS_INTERCEPTORS == 1
 #include "tao/PortableInterceptorC.h"
@@ -53,8 +54,8 @@ TAO_ServerRequest::TAO_ServerRequest (TAO_GIOP_Message_Base *mesg_base,
     operation_len_ (0),
     release_operation_ (false),
     is_forwarded_ (false),
-    incoming_ (&input),
-    outgoing_ (&output),
+    incoming_ (std::addressof (input)),
+    outgoing_ (std::addressof (output)),
     response_expected_ (false),
     deferred_reply_ (false),
     sync_with_server_ (false),
@@ -98,7 +99,7 @@ TAO_ServerRequest::TAO_ServerRequest (TAO_GIOP_Message_Base *mesg_base,
     release_operation_ (true),
     is_forwarded_ (false),
     incoming_ (nullptr),
-    outgoing_ (&output),
+    outgoing_ (std::addressof (output)),
     response_expected_ (response_expected),
     deferred_reply_ (deferred_reply),
     sync_with_server_ (false),
@@ -148,7 +149,7 @@ TAO_ServerRequest::TAO_ServerRequest (TAO_ORB_Core * orb_core,
     profile_ (orb_core),
     requesting_principal_ (nullptr),
     dsi_nvlist_align_ (0),
-    operation_details_ (&details),
+    operation_details_ (std::addressof (details)),
     argument_flag_ (false)
 #if TAO_HAS_INTERCEPTORS == 1
   , interceptor_count_ (0)
@@ -241,7 +242,7 @@ TAO_ServerRequest::init_reply ()
   reply_params.dsi_nvlist_align_ = this->dsi_nvlist_align_;
 
   // Send back the reply service context.
-  reply_params.service_context_notowned (&this->reply_service_info ());
+  reply_params.service_context_notowned (std::addressof (this->reply_service_info ()));
 
   // Are we going to marshall any data with the reply?
   reply_params.argument_flag_ = this->argument_flag_;
@@ -304,7 +305,7 @@ TAO_ServerRequest::send_no_exception_reply ()
   reply_params.svc_ctx_.length (0);
 
   // Send back the reply service context.
-  reply_params.service_context_notowned (&this->reply_service_info ());
+  reply_params.service_context_notowned (std::addressof (this->reply_service_info ()));
 
   reply_params.reply_status (GIOP::NO_EXCEPTION);
 
@@ -378,7 +379,7 @@ TAO_ServerRequest::tao_send_reply_exception (CORBA::Exception const &ex)
       reply_params.svc_ctx_.length (0);
 
       // Send back the reply service context.
-      reply_params.service_context_notowned (&this->reply_service_info ());
+      reply_params.service_context_notowned (std::addressof (this->reply_service_info ()));
 
       // We are going to send some data
       reply_params.argument_flag_ = true;
@@ -386,7 +387,7 @@ TAO_ServerRequest::tao_send_reply_exception (CORBA::Exception const &ex)
       // Make a default reply status
 
       // Check whether we are able to downcast the exception
-      if (CORBA::SystemException::_downcast (&ex) != nullptr)
+      if (CORBA::SystemException::_downcast (std::addressof (ex)) != nullptr)
         {
           reply_params.reply_status (GIOP::SYSTEM_EXCEPTION);
         }
@@ -420,7 +421,7 @@ TAO_ServerRequest::tao_send_reply_exception (CORBA::Exception const &ex)
                             gv.major,
                             gv.minor);
 
-      this->transport_->assign_translators (nullptr, &output);
+      this->transport_->assign_translators (nullptr, std::addressof (output));
 
       try
         {
@@ -501,7 +502,7 @@ TAO_ServerRequest::send_cached_reply (CORBA::OctetSeq &s)
                         gv.major,
                         gv.minor);
 
-  this->transport_->assign_translators (nullptr, &output);
+  this->transport_->assign_translators (nullptr, std::addressof (output));
 
   // A copy of the reply parameters
   TAO_Pluggable_Reply_Params_Base reply_params;
@@ -511,7 +512,7 @@ TAO_ServerRequest::send_cached_reply (CORBA::OctetSeq &s)
   reply_params.svc_ctx_.length (0);
 
   // Send back the empty reply service context.
-  reply_params.service_context_notowned (&this->reply_service_info ());
+  reply_params.service_context_notowned (std::addressof (this->reply_service_info ()));
 
   // We are going to send some data
   reply_params.argument_flag_ = true;

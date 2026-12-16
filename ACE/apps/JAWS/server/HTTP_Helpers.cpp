@@ -30,7 +30,7 @@ HTTP_Helper::HTTP_mktime (char const *httpdate)
 {
   char *buf;
 
-  ACE_NEW_RETURN (buf, char[ACE_OS::strlen (httpdate) + 1], (time_t) -1);
+  ACE_NEW_RETURN (buf, char[std::strlen (httpdate) + 1], (time_t) -1);
 
   // Make spaces in the date be semi-colons so we can parse robustly
   // with sscanf.
@@ -211,7 +211,7 @@ HTTP_Helper::HTTP_decode_base64 (char *data)
   ACE_OS::memset (inalphabet, 0, sizeof (inalphabet));
   ACE_OS::memset (decoder, 0, sizeof (decoder));
 
-  for (int i = ACE_OS::strlen (HTTP_Helper::alphabet_) - 1;
+  for (int i = std::strlen (HTTP_Helper::alphabet_) - 1;
        i >= 0;
        i--)
     {

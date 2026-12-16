@@ -882,7 +882,7 @@ TAO_Naming_Server::bundle_at(size_t ndx)
       }
     return nullptr;
     }
-  return &iors_[ndx];
+  return std::addressof (iors_[ndx]);
   }
 
 TAO_Naming_Server::IOR_Bundle const *
@@ -899,7 +899,7 @@ TAO_Naming_Server::bundle_at(size_t ndx) const
       }
     return nullptr;
     }
-  return &iors_[ndx];
+  return std::addressof (iors_[ndx]);
   }
 
 int

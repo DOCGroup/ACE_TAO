@@ -196,7 +196,7 @@ HTTP_Response::normal_response ()
           ACE_Mem_Map mmapfile;
           char const *hvv = hv + 6;
           // Skip past the string "Basic "
-          char *buf = new char [ACE_OS::strlen (hv)];
+          char *buf = new char [std::strlen (hv)];
           char *auth
             = HTTP_Helper::HTTP_decode_base64 (ACE_OS::strcpy (buf, hvv));
 
@@ -374,7 +374,7 @@ HTTP_Response::build_headers ()
       else
         HTTP_HEADER = "HTTP/1.0 200 OK\r\n";
 
-      HTTP_HEADER_LENGTH = ACE_OS::strlen (HTTP_HEADER);
+      HTTP_HEADER_LENGTH = std::strlen (HTTP_HEADER);
 
 #endif /* ACE_JAWS_BASELINE */
     }

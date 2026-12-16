@@ -126,7 +126,7 @@ ACE_Client_Logging_Handler::handle_input (ACE_HANDLE handle)
   int flags = 0;
 
   // We've got a framed IPC mechanism, so we can just to a <recv>.
-  ssize_t result = spipe.recv (&header_msg,
+  ssize_t result = spipe.recv (std::addressof (header_msg),
                                (ACE_Str_Buf *) 0,
                                &flags);
 
@@ -229,7 +229,7 @@ ACE_Client_Logging_Handler::handle_input (ACE_HANDLE handle)
 
   // We've got a framed IPC mechanism, so we can just do a <recv>.
   result = spipe.recv ((ACE_Str_Buf *) 0,
-                       &payload_msg,
+                       std::addressof (payload_msg),
                        &flags);
 
   if (result < 0 || payload_msg.len != (int)length)

@@ -4,6 +4,7 @@
 // ACE_UPIPEs.
 
 #include "ace/Acceptor.h"
+#include <memory>
 #include "ace/UPIPE_Acceptor.h"
 #include "ace/UPIPE_Connector.h"
 #include "ace/Connector.h"
@@ -35,7 +36,7 @@ public:
       if (this->thr_strategy_.open (this->thr_mgr_, THR_DETACHED | THR_NEW_LWP) == -1)
         return -1;
       else if (this->open (local_addr, this->reactor_,
-                           nullptr, nullptr, &this->thr_strategy_) == -1)
+                           nullptr, nullptr, std::addressof (this->thr_strategy_)) == -1)
         return -1;
 
       // Give server a chance to register the STREAM pipe.

@@ -4,6 +4,7 @@
 #include "ace/INet/String_IOStream.h"
 #include "ace/INet/IOS_util.h"
 #include "ace/Truncate.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -14,7 +15,7 @@ namespace ACE
     template <class ACE_CHAR_T, class TR>
     String_StreamBufferBase<ACE_CHAR_T, TR>::String_StreamBufferBase (openmode mode)
       : BasicBufferedStreamBuffer<ACE_CHAR_T, TR> (BUFFER_SIZE, mode),
-        string_ref_ (&string_),
+        string_ref_ (std::addressof (string_)),
         rd_ptr_ (0)
       {
       }
@@ -22,7 +23,7 @@ namespace ACE
     template <class ACE_CHAR_T, class TR>
     String_StreamBufferBase<ACE_CHAR_T, TR>::String_StreamBufferBase (string_type& string, openmode mode)
       : BasicBufferedStreamBuffer<ACE_CHAR_T, TR> (BUFFER_SIZE, mode),
-        string_ref_ (&string),
+        string_ref_ (std::addressof (string)),
         rd_ptr_ (0)
       {
       }
@@ -119,14 +120,14 @@ namespace ACE
     String_IOSBase<ACE_CHAR_T, TR>::String_IOSBase (openmode mode)
       : streambuf_ (mode)
       {
-        ace_ios_init (&this->streambuf_);
+        ace_ios_init (std::addressof (this->streambuf_));
       }
 
     template <class ACE_CHAR_T, class TR>
     String_IOSBase<ACE_CHAR_T, TR>::String_IOSBase (string_type& string, openmode mode)
       : streambuf_ (string, mode)
       {
-        ace_ios_init (&this->streambuf_);
+        ace_ios_init (std::addressof (this->streambuf_));
       }
 
     template <class ACE_CHAR_T, class TR>
@@ -139,7 +140,7 @@ namespace ACE
     typename String_IOSBase<ACE_CHAR_T, TR>::buffer_type*
     String_IOSBase<ACE_CHAR_T, TR>::rdbuf ()
       {
-        return &this->streambuf_;
+        return std::addressof (this->streambuf_);
       }
 
     template <class ACE_CHAR_T, class TR>

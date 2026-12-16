@@ -6,13 +6,14 @@
 #include "tao/MProfile.h"
 #include "tao/Stub.h"
 #include "orbsvcs/FtRtEvent/Utils/resolve_init.h"
+#include <memory>
 
 int
 PushSupplier_impl::ReactorTask::svc ()
 {
   ACE_DEBUG((LM_DEBUG, "Reactor Thread started\n"));
   ACE_Reactor reactor (new ACE_Select_Reactor) ;
-  reactor_ = &reactor;
+  reactor_ = std::addressof (reactor);
 
   extern ACE_Time_Value timer_interval;
 

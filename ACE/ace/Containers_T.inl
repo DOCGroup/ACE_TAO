@@ -1,3 +1,4 @@
+#include <memory>
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template <class T> ACE_INLINE int
@@ -283,7 +284,7 @@ ACE_Array<T>::operator= (ACE_Array<T> const &s)
 {
   // Check for "self-assignment".
 
-  if (this != &s)
+  if (this != std::addressof (s))
     this->ACE_Array_Base<T>::operator= (s);
 }
 
@@ -358,14 +359,14 @@ ACE_DLList_Iterator<T>::remove ()
 template <class T> ACE_INLINE
 ACE_DLList_Iterator<T>::ACE_DLList_Iterator (ACE_DLList<T> &l)
   : ACE_Double_Linked_List_Iterator <ACE_DLList_Node> ((ACE_DLList_Base &)l),
-    list_ (&l)
+    list_ (std::addressof (l))
 {
 }
 
 template <class T> ACE_INLINE void
 ACE_DLList_Iterator<T>::reset (ACE_DLList<T> &l)
 {
-  list_ = &l;
+  list_ = std::addressof (l);
   this->ACE_Double_Linked_List_Iterator <ACE_DLList_Node>::reset ((ACE_DLList_Base &)l);
 }
 
@@ -411,14 +412,14 @@ ACE_DLList_Reverse_Iterator<T>::remove ()
 template <class T> ACE_INLINE
 ACE_DLList_Reverse_Iterator<T>::ACE_DLList_Reverse_Iterator (ACE_DLList<T> &l)
   : ACE_Double_Linked_List_Reverse_Iterator <ACE_DLList_Node> ((ACE_DLList_Base &)l),
-    list_ (&l)
+    list_ (std::addressof (l))
 {
 }
 
 template <class T> ACE_INLINE void
 ACE_DLList_Reverse_Iterator<T>::reset (ACE_DLList<T> &l)
 {
-  list_ = &l;
+  list_ = std::addressof (l);
   this->ACE_Double_Linked_List_Reverse_Iterator <ACE_DLList_Node>::reset ((ACE_DLList_Base &)l);
 }
 

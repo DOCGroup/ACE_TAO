@@ -15,6 +15,7 @@
 #include "ace/Thread_Manager.h"
 #include "ace/Lock_Adapter_T.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_time.h"
 
 template <class TASK>
@@ -318,7 +319,7 @@ public:
       ACE_Message_Block *separator {};
       ACE_NEW_RETURN
         (separator,
-         ACE_Message_Block (ACE_OS::strlen ("|") + 1,
+         ACE_Message_Block (std::strlen ("|") + 1,
                             ACE_Message_Block::MB_DATA,
                             nullptr, nullptr, nullptr, &lock_strategy_),
          -1);

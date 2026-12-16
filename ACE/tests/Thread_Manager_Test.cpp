@@ -15,6 +15,7 @@
 #include "ace/Task.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_sys_time.h"
+#include <memory>
 
 #if defined (ACE_HAS_THREADS)
 #include "ace/Barrier.h"
@@ -214,8 +215,8 @@ test_task_record_keeping (ACE_Thread_Manager *mgr)
   else
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Got %d tasks - correct\n"), num_tasks));
-      if (((task_list[0] == &t1 && task_list[1] == &t2)
-           || (task_list[1] == &t1 && task_list[0] == &t2))
+      if (((task_list[0] == std::addressof (t1) && task_list[1] == std::addressof (t2))
+           || (task_list[1] == std::addressof (t1) && task_list[0] == std::addressof (t2)))
           && task_list[0] != task_list[1])
         ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("The Task IDs are correct\n")));
       else
@@ -406,7 +407,7 @@ run_main (int, ACE_TCHAR *[])
   // But, wait for a limited time, just in case.
   ACE_Time_Value const max_wait (600);
   ACE_Time_Value const wait_time (ACE_OS::gettimeofday () + max_wait);
-  if (thr_mgr->wait (&wait_time) == -1)
+  if (thr_mgr->wait (std::addressof (wait_time)) == -1)
     {
       if (errno == ETIME)
         ACE_ERROR ((LM_ERROR,

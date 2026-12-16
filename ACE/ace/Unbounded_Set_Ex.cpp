@@ -2,6 +2,7 @@
 #define ACE_UNBOUNDED_SET_EX_CPP
 
 #include "ace/Unbounded_Set.h"
+#include <memory>
 #include "ace/Malloc_Base.h"
 #include "ace/Log_Category.h"
 
@@ -190,7 +191,7 @@ ACE_Unbounded_Set_Ex<T, C>::operator= (ACE_Unbounded_Set_Ex<T, C> const &us)
 {
   ACE_TRACE ("ACE_Unbounded_Set_Ex<T, C>::operator=");
 
-  if (this != &us)
+  if (this != std::addressof (us))
     {
       this->delete_nodes ();
       this->copy_nodes (us);
@@ -298,7 +299,7 @@ ACE_Unbounded_Set_Ex_Iterator<T, C>::ACE_Unbounded_Set_Ex_Iterator (
   ACE_Unbounded_Set_Ex<T, C> &s,
   bool end)
   : current_ (!end ? s.head_->next_ : s.head_ ),
-    set_ (&s)
+    set_ (std::addressof (s))
 {
   // ACE_TRACE ("ACE_Unbounded_Set_Ex_Iterator<T, C>::ACE_Unbounded_Set_Ex_Iterator");
 }
@@ -335,7 +336,7 @@ ACE_Unbounded_Set_Ex_Iterator<T, C>::next (T *&item)
     return 0;
   else
     {
-      item = &this->current_->item_;
+      item = std::addressof (this->current_->item_);
       return 1;
     }
 }
@@ -405,7 +406,7 @@ ACE_Unbounded_Set_Ex_Const_Iterator<T, C>::ACE_Unbounded_Set_Ex_Const_Iterator (
   ACE_Unbounded_Set_Ex<T, C> const &s,
   bool end)
   : current_ (!end ? s.head_->next_ : s.head_ ),
-    set_ (&s)
+    set_ (std::addressof (s))
 {
   // ACE_TRACE ("ACE_Unbounded_Set_Ex_Const_Iterator<T, C>::ACE_Unbounded_Set_Ex_Const_Iterator");
 }
@@ -442,7 +443,7 @@ ACE_Unbounded_Set_Ex_Const_Iterator<T, C>::next (T *&item)
     return 0;
   else
     {
-      item = &this->current_->item_;
+      item = std::addressof (this->current_->item_);
       return 1;
     }
 }

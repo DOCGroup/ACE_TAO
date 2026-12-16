@@ -1,6 +1,7 @@
 #include "SOCK_Dgram_Mcast_QoS.h"
 #include "ace/Log_Category.h"
 #include "ace/OS_NS_sys_socket.h"
+#include <memory>
 
 #if defined (ACE_WIN32)
 #include "ace/Sock_Connect.h"  // needed for subscribe_ifs()
@@ -227,11 +228,11 @@ ACE_SOCK_Dgram_Mcast_QoS::subscribe (ACE_INET_Addr const &mcast_addr,
         }
 
       ip_mreq ret_mreq;
-      this->make_multicast_ifaddr (&ret_mreq, mcast_addr, net_if);
+      this->make_multicast_ifaddr (std::addressof (ret_mreq), mcast_addr, net_if);
 
       // XX This is windows stuff only. fredk
       if (ACE_OS::join_leaf (this->get_handle (),
-                             reinterpret_cast<sockaddr const *> (&ret_mreq.IMR_MULTIADDR.s_addr),
+                             reinterpret_cast<sockaddr const *> (std::addressof (ret_mreq.IMR_MULTIADDR.s_addr)),
                              sizeof ret_mreq.IMR_MULTIADDR.s_addr,
                              qos_params) == ACE_INVALID_HANDLE
           && errno != ENOTSUP)

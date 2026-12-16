@@ -1,6 +1,7 @@
 #include "test_i.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 
 namespace Test
 {
@@ -89,7 +90,7 @@ namespace Test
 
         ACE_Time_Value tv (10);
 
-        orb->run (&tv);
+        orb->run (std::addressof (tv));
 
         ACE_DEBUG ((LM_DEBUG,
                     "(%P|%t) server - event loop finished\n"));

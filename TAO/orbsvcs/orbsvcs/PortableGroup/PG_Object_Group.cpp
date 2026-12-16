@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/PortableGroup/PG_Object_Group.h"
 #include "orbsvcs/PortableGroup/PG_conf.h"
 
@@ -127,7 +128,7 @@ dump_ior (char const * base,
   ACE_OS::sprintf(filename, "%s_%lu.%s", base, version, ext );
 
   FILE * iorfile = ACE_OS::fopen(filename, "w");
-  ACE_OS::fwrite (iogr, 1, ACE_OS::strlen(iogr), iorfile);
+  ACE_OS::fwrite (iogr, 1, std::strlen(iogr), iorfile);
   ACE_OS::fclose (iorfile);
 }
 #endif  // may want this again someday

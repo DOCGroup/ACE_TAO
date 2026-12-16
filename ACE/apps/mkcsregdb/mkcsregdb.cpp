@@ -18,6 +18,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_unistd.h"
 
 class csdb_generator : public ACE_Codeset_Registry
@@ -87,7 +88,7 @@ csdb_generator::read_line()
   line_data_ = 0;
   char *cpos = ACE_OS::strchr (source_line_,'#');
   if (cpos == nullptr)
-    cpos = source_line_ + ACE_OS::strlen(source_line_);
+    cpos = source_line_ + std::strlen(source_line_);
   while (cpos > source_line_ && ACE_OS::strchr(" \t",*(cpos - 1))) cpos--;
   *cpos = 0;
   if (cpos == source_line_)
@@ -114,7 +115,7 @@ csdb_generator::read_line()
         }
       if (i > 1)
         {
-          line_data_ = cpos + ACE_OS::strlen(tags_[i]);
+          line_data_ = cpos + std::strlen(tags_[i]);
           while (*line_data_ && ACE_OS::strchr(" \t",(*line_data_)))
             line_data_++;
         }

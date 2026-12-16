@@ -6,6 +6,7 @@
 #include "ace/String_Base.h"
 #include "ace/OS_NS_string.h"
 #include <algorithm>
+#include <memory>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/String_Base.inl"
@@ -321,7 +322,7 @@ ACE_String_Base<ACE_CHAR_T>::operator= (ACE_String_Base<ACE_CHAR_T> const &s)
   ACE_TRACE ("ACE_String_Base<ACE_CHAR_T>::operator=");
 
   // Check for self-assignment.
-  if (this != &s)
+  if (this != std::addressof (s))
     {
       this->set (s.rep_, s.len_, true);
     }
@@ -346,7 +347,7 @@ ACE_String_Base<ACE_CHAR_T>::fast_clear ()
   if (this->release_)
     {
       // String retains the original buffer.
-      if (this->rep_ != &ACE_String_Base<ACE_CHAR_T>::NULL_String_)
+      if (this->rep_ != std::addressof (ACE_String_Base<ACE_CHAR_T>::NULL_String_))
         this->rep_[0] = 0;
     }
   else
@@ -510,7 +511,7 @@ operator = (const ACE_String_Base_Iterator <ACE_CHAR_T> & rhs)
 {
   ACE_TRACE ("ACE_String_Base_Iterator<ACE_CHAR_T>::operator =");
 
-  if (this == &rhs)
+  if (this == std::addressof (rhs))
     return *this;
 
   this->str_ = rhs.str_;
@@ -558,7 +559,7 @@ operator = (const ACE_String_Base_Const_Iterator <ACE_CHAR_T> & rhs)
 {
   ACE_TRACE ("ACE_String_Base_Const_Iterator<ACE_CHAR_T>::operator =");
 
-  if (this == &rhs)
+  if (this == std::addressof (rhs))
     return *this;
 
   this->str_ = rhs.str_;

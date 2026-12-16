@@ -10,6 +10,7 @@
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
 
+#include <memory>
 #ifndef CACHED_CONNECT_TEST
 #define CACHED_CONNECT_TEST
 
@@ -276,7 +277,7 @@ test_connection_management (CACHING_STRATEGY &caching_strategy)
       if (-1 == cached_connect (strategy_connector, server_addr))
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("cached_connect")));
 
-      if (-1 == server (&acceptor))
+      if (-1 == server (std::addressof (acceptor)))
         out_of_sockets_handler ();
     }
 }

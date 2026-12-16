@@ -5,6 +5,7 @@
 #include "ace/Task.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_time.h"
+#include <memory>
 
 const ACE_TCHAR *ior = ACE_TEXT ("file://ior_1");
 int iterations = 1000;
@@ -82,7 +83,7 @@ public:
 
 Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb)
-  : ACE_Task_Base (&thread_manager),
+  : ACE_Task_Base (std::addressof (thread_manager)),
     orb_ (CORBA::ORB::_duplicate (orb))
 {
 }

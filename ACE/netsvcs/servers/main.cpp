@@ -7,6 +7,7 @@
 #include "Name_Handler.h"
 #include "Token_Handler.h"
 #include "Server_Logging_Handler.h"
+#include <memory>
 
 static void
 end_event_loop_handler (int, siginfo_t *, ucontext_t *)
@@ -141,7 +142,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           sig_set.sig_add (SIGINT);
           sig_set.sig_add (SIGQUIT);
           if (ACE_Reactor::instance ()->register_handler (sig_set,
-                                                          &sa) == -1)
+                                                          std::addressof (sa)) == -1)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
                                 ACE_TEXT ("%p\n"),
@@ -172,7 +173,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Register ourselves to receive signals so we can shut down
       // gracefully.
-      if (ACE_Reactor::instance ()->register_handler (sig_set, &sa) == -1)
+      if (ACE_Reactor::instance ()->register_handler (sig_set, std::addressof (sa)) == -1)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                             ACE_TEXT ("%p\n"),

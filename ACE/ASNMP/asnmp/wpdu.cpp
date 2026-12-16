@@ -10,7 +10,9 @@
 #include "asnmp/wpdu.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 
 #define DEFINE_TRAP_CONSTANTS_
 #include "asnmp/enttraps.h"
@@ -171,7 +173,7 @@ int wpdu::set_trap_info(snmp_pdu *raw_pdu, Pdu const& pdu) const
   // HDN - set agent addr using the local hostname if possible
   char localHostName[MAXHOSTNAMELEN];
   Snmp::get_host_name(localHostName, MAXHOSTNAMELEN);
-  if (ACE_OS::strlen(localHostName) > 0) {
+  if (std::strlen(localHostName) > 0) {
     GenAddress addr(localHostName);
     OctetStr octet;
     addr.to_octet(octet);
@@ -245,7 +247,7 @@ int wpdu::load_vbs(snmp_pdu *raw_pdu, Pdu const& pdu)
 // static
 void wpdu::copy_iovec(iovec& dest, iovec const& src)
 {
-  if (&dest == &src)
+  if (std::addressof (dest) == std::addressof (src))
     return;
 
    ACE_OS::memmove( dest.iov_base, src.iov_base, src.iov_len);

@@ -2,6 +2,7 @@
 // rooted at different base addresses.
 
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/Malloc_T.h"
 #include "ace/MMAP_Memory_Pool.h"
 #include "ace/Process_Mutex.h"
@@ -69,7 +70,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   else
     {
       ACE_ALLOCATOR_RETURN (data,
-                            shmem_request->malloc (ACE_OS::strlen (request_string) + 1),
+                            shmem_request->malloc (std::strlen (request_string) + 1),
                             1);
       ACE_OS::strcpy ((char *) data,
                       request_string);
@@ -101,7 +102,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   else
     {
       ACE_ALLOCATOR_RETURN (data,
-                            shmem_response->malloc (ACE_OS::strlen (response_string) + 1),
+                            shmem_response->malloc (std::strlen (response_string) + 1),
                             1);
       ACE_OS::strcpy ((char *) data,
                       response_string);

@@ -3,6 +3,7 @@
 #include "test_i.h"
 #include "tao/BiDir_GIOP/BiDirGIOP.h"
 #include "tao/AnyTypeCode/Any.h"
+#include <memory>
 
 
 ACE_TCHAR const *ior_output_file {};
@@ -97,7 +98,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         PortableServer::string_to_ObjectId ("simple_server");
 
       child_poa->activate_object_with_id (id.in (),
-                                          &server_impl);
+                                          std::addressof (server_impl));
 
       CORBA::Object_var obj =
         child_poa->id_to_reference (id.in ());

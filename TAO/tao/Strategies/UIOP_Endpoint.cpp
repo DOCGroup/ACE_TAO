@@ -28,7 +28,7 @@ TAO_UIOP_Endpoint::TAO_UIOP_Endpoint ()
 int
 TAO_UIOP_Endpoint::addr_to_string (char *buffer, size_t length)
 {
-  if (length < (ACE_OS::strlen (this->rendezvous_point ()) + 1))
+  if (length < (std::strlen (this->rendezvous_point ()) + 1))
     return -1;
 
   ACE_OS::strcpy (buffer, this->rendezvous_point ());

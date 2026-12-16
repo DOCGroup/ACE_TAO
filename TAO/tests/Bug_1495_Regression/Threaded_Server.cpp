@@ -4,6 +4,7 @@
 #include "server_interceptor.h"
 #include "Server_ORBInitializer.h"
 #include "tao/ORBInitializer_Registry.h"
+#include <memory>
 
 ACE_TCHAR const *ior_output_file = ACE_TEXT("test.ior");
 ACE_TCHAR const *ior_input_file = ACE_TEXT("file://thr_server.ior");
@@ -109,7 +110,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       Bug1495_i server_impl (orb.in ());
 
       PortableServer::ObjectId_var id =
-        root_poa->activate_object (&server_impl);
+        root_poa->activate_object (std::addressof (server_impl));
 
       CORBA::Object_var test_obj =
         root_poa->id_to_reference (id.in ());

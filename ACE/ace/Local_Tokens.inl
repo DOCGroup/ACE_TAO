@@ -1,3 +1,4 @@
+#include <memory>
 #if defined (ACE_HAS_TOKENS_LIBRARY)
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -220,7 +221,7 @@ ACE_INLINE void
 ACE_Token_Name::operator= (ACE_Token_Name const &rhs)
 {
   ACE_TRACE ("ACE_Token_Name::operator=");
-  if (&rhs != this)
+  if (std::addressof (rhs) != this)
   {
     this->name (rhs.name ());
   }

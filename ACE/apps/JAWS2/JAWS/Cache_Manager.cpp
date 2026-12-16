@@ -1,5 +1,6 @@
 #include "ace/ACE.h"
 #include <cstring>
+#include <memory>
 #include "ace/OS_NS_string.h"
 
 #include "JAWS/Cache_Manager.h"
@@ -82,7 +83,7 @@ JAWS_Strdup_String::operator = (char const *s)
 void
 JAWS_Strdup_String::operator = (JAWS_Strdup_String const &s)
 {
-  if (this == &s)
+  if (this == std::addressof (s))
     return;
 
   if (this->c_ && --*(this->c_) == 0)

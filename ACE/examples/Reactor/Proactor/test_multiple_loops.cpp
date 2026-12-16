@@ -14,6 +14,7 @@
 #include "ace/WIN32_Proactor.h"
 #include "ace/Atomic_Op.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO)
@@ -88,7 +89,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 {
   Timeout_Handler handler;
   ACE_WIN32_Proactor win32_proactor (0, 1);
-  ACE_Proactor proactor (&win32_proactor, 0, 0);
+  ACE_Proactor proactor (std::addressof (win32_proactor), 0, 0);
 
   ACE_Reactor::instance ()->register_handler (proactor.implementation ());
 
@@ -102,7 +103,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
   // Register a 3 second timer.
   ACE_Time_Value bar_tv (3);
-  if (ACE_Reactor::instance ()->schedule_timer (&handler,
+  if (ACE_Reactor::instance ()->schedule_timer (std::addressof (handler),
                                                 (void *) "Reactor",
                                                 ACE_Time_Value::zero,
                                                 bar_tv) == -1)
@@ -116,7 +117,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_Thread_Manager::instance ()->wait ();
 
   // Remove from reactor
-  ACE_Reactor::instance ()->remove_handler (&proactor,
+  ACE_Reactor::instance ()->remove_handler (std::addressof (proactor),
                                             ACE_Event_Handler::DONT_CALL);
 
   return 0;

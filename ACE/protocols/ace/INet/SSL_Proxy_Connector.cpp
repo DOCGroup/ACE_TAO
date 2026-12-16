@@ -6,6 +6,7 @@
 #include "ace/Log_Msg.h"
 #include "ace/Countdown_Time.h"
 #include "ace/Truncate.h"
+#include <memory>
 
 #include <algorithm>
 
@@ -66,7 +67,7 @@ namespace ACE
           t = *timeout;   // Need a non-const copy.
 
         // Take into account the time between each select() call below.
-        ACE_Countdown_Time countdown ((timeout == nullptr ? nullptr : &t));
+        ACE_Countdown_Time countdown ((timeout == nullptr ? nullptr : std::addressof (t)));
 
         int status;
 
@@ -152,10 +153,10 @@ namespace ACE
                 // Block indefinitely if timeout pointer is zero.
                 status = ACE::select ((std::max) (rd_handle.select_width (),
                                                   wr_handle.select_width ()),
-                                      &rd_handle,
-                                      &wr_handle,
+                                      std::addressof (rd_handle),
+                                      std::addressof (wr_handle),
                                       nullptr,
-                                      (timeout == nullptr ? nullptr : &t));
+                                      (timeout == nullptr ? nullptr : std::addressof (t)));
 
                 (void) countdown.update ();
 

@@ -5,6 +5,7 @@
 #include "orbsvcs/AV/FlowSpec_Entry.h"
 
 #include "tao/Strategies/advanced_resource.h"
+#include <memory>
 
 using DISTRIBUTER = ACE_Unmanaged_Singleton<Distributer, ACE_Null_Mutex>;
 
@@ -33,7 +34,7 @@ Distributer_Sender_StreamEndPoint::get_callback (char const *flow_name,
 {
   /// Create and return the sender application callback to AVStreams
   /// for further upcalls.
-  callback = &this->callback_;
+  callback = std::addressof (this->callback_);
 
   ACE_CString fname = flow_name;
 
@@ -64,7 +65,7 @@ Distributer_Receiver_StreamEndPoint::get_callback (char const *flow_name,
 {
   /// Create and return the receiver application callback to AVStreams
   /// for further upcalls.
-  callback = &this->callback_;
+  callback = std::addressof (this->callback_);
 
   ACE_CString flowname (flow_name);
   this->callback_.flowname (flowname);
@@ -313,14 +314,14 @@ Distributer::init (int argc,
     TAO_AV_CORE::instance ()->reactor ();
 
   if (reactor->register_handler (SIGINT,
-                                 &this->signal_handler_) == -1)
+                                 std::addressof (this->signal_handler_)) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Error in handler register\n"),
                       -1);
   /// Register the signal handler for clean termination of the process.
 
   ACE_NEW_RETURN (this->distributer_sender_mmdevice_,
-                  TAO_MMDevice (&this->sender_endpoint_strategy_),
+                  TAO_MMDevice (std::addressof (this->sender_endpoint_strategy_)),
                   -1);
 
   // Servant Reference Counting to manage lifetime
@@ -331,7 +332,7 @@ Distributer::init (int argc,
     this->distributer_sender_mmdevice_->_this ();
 
   ACE_NEW_RETURN (this->distributer_receiver_mmdevice_,
-                  TAO_MMDevice (&this->receiver_endpoint_strategy_),
+                  TAO_MMDevice (std::addressof (this->receiver_endpoint_strategy_)),
                   -1);
 
   // Servant Reference Counting to manage lifetime

@@ -3,6 +3,7 @@
 
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 
 const IOP::ServiceId service_id = 0xdeadbeef;
 char const *request_msg = "The Echo_Request_Interceptor request message";
@@ -69,7 +70,7 @@ Echo_Client_Request_Interceptor::send_request (
   IOP::ServiceContext sc;
   sc.context_id = ::service_id;
 
-  CORBA::ULong string_len = ACE_OS::strlen (request_msg) + 1;
+  CORBA::ULong string_len = std::strlen (request_msg) + 1;
   CORBA::Octet *buf = CORBA::OctetSeq::allocbuf (string_len);
   ACE_OS::strcpy (reinterpret_cast<char *> (buf), request_msg);
 

@@ -7,6 +7,7 @@
 #include "ace/Containers.h"
 #include "ace/Synch.h"
 #include "ace/Condition_T.h"
+#include <memory>
 
 // Listing 4 code/ch16
 class Follower
@@ -105,7 +106,7 @@ LF_ThreadPool::svc ()
       tv += ACE_OS::gettimeofday ();
 
       // Get a message, elect new leader, then process message.
-      if (this->getq (mb, &tv) < 0)
+      if (this->getq (mb, std::addressof (tv)) < 0)
         {
           if (elect_new_leader () == 0)
             break;

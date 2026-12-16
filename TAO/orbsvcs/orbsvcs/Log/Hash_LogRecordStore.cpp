@@ -1,5 +1,6 @@
 #include "orbsvcs/Log_Macros.h"
 #include <cstring>
+#include <memory>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Log/LogMgr_i.h"
 #include "orbsvcs/Log/Hash_LogRecordStore.h"
@@ -203,7 +204,7 @@ TAO_Hash_LogRecordStore::remove_i (LOG_RECORD_STORE_ITER iter)
 {
   size_t size = log_record_size(iter->item ());
 
-  rec_map_.unbind(&*iter);
+  rec_map_.unbind(std::addressof (*iter));
 
   --this->num_records_;
   this->current_size_ -= size;

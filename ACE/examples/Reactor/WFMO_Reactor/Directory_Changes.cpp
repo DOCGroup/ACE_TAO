@@ -15,6 +15,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_fcntl.h"
 #include "ace/Log_Msg.h"
+#include <memory>
 
 static int stop_test = 0;
 static ACE_TCHAR const *directory = ACE_TEXT (".");
@@ -36,7 +37,7 @@ private:
 Event_Handler::Event_Handler (ACE_Reactor &reactor)
   : handle_ (ACE_INVALID_HANDLE)
 {
-  this->reactor (&reactor);
+  this->reactor (std::addressof (reactor));
 
   int change_notification_flags = FILE_NOTIFY_CHANGE_FILE_NAME;
 

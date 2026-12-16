@@ -1,4 +1,5 @@
 #include "testS.h"
+#include <cstring>
 #include "ace/Get_Opt.h"
 #include "ace/Read_Buffer.h"
 #include "tao/RTCORBA/RTCORBA.h"
@@ -184,7 +185,7 @@ get_priority_bands (RTCORBA::PriorityBands &bands)
       if (result == 0 || result == EOF)
         break;
 
-      working_string += ACE_OS::strlen (working_string);
+      working_string += std::strlen (working_string);
       working_string += 1;
 
       result = ::sscanf (working_string,
@@ -193,7 +194,7 @@ get_priority_bands (RTCORBA::PriorityBands &bands)
       if (result == 0 || result == EOF)
         break;
 
-      working_string += ACE_OS::strlen (working_string);
+      working_string += std::strlen (working_string);
       working_string += 1;
 
       if (bands[i].low > bands[i].high)

@@ -1,4 +1,5 @@
 #include "tao/Dynamic_TP/DTP_Task.h"
+#include <memory>
 
 #if defined (TAO_HAS_CORBA_MESSAGING) && TAO_HAS_CORBA_MESSAGING != 0
 
@@ -344,7 +345,7 @@ TAO_DTP_Task::svc ()
                   {
                     wait_state = this->thread_idle_time_.sec () == 0
                       ? this->work_available_.wait ()
-                      : this->work_available_.wait (&tmp_sec);
+                      : this->work_available_.wait (std::addressof (tmp_sec));
                   }
                 // Check for timeout
                 if (this->shutdown_)
@@ -388,7 +389,7 @@ TAO_DTP_Task::svc ()
                               nullptr,
                               nullptr,
                               this->thread_stack_size_ == 0 ? nullptr :
-                              &this->thread_stack_size_) != 0)
+                              std::addressof (this->thread_stack_size_)) != 0)
             {
               TAOLIB_ERROR ((LM_ERROR,
                              ACE_TEXT ("(%P|%t) DTP_Task::svc() failed to ")

@@ -2,6 +2,7 @@
 #include "ace/OS_Memory.h"
 #include "ace/SString.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/Numeric_Limits.h"
 
 #if !defined (ACE_LACKS_IOSTREAM_TOTALLY)
@@ -116,7 +117,7 @@ ACE_NS_WString::ACE_NS_WString (char const *s,
   if (s == nullptr)
     return;
 
-  this->len_ = this->buf_len_ = ACE_OS::strlen (s);
+  this->len_ = this->buf_len_ = std::strlen (s);
 
   if (this->buf_len_ == 0)
     return;
@@ -210,7 +211,7 @@ ACE_SString::rep (char *s)
   if (s == nullptr)
     this->len_ = 0;
   else
-    this->len_ = ACE_OS::strlen (s);
+    this->len_ = std::strlen (s);
 }
 
 /// Constructor that actually copies memory.
@@ -232,7 +233,7 @@ ACE_SString::ACE_SString (char const *s,
     }
   else
     {
-      this->len_ = ACE_OS::strlen (s);
+      this->len_ = std::strlen (s);
       this->rep_ = (char *) this->allocator_->malloc (this->len_ + 1);
       ACE_OS::strcpy (this->rep_, s);
     }

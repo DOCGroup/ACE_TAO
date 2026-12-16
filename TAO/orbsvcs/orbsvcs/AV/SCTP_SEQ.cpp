@@ -1,5 +1,6 @@
 #include "orbsvcs/AV/SCTP_SEQ.h"
 #include <cstring>
+#include <memory>
 
 #if defined (ACE_HAS_SCTP)
 
@@ -612,7 +613,7 @@ TAO_AV_SCTP_SEQ_Object::handle_input ()
     ORBSVCS_ERROR_RETURN ((LM_ERROR,"TAO_AV_SCTP_SEQ_Flow_Handler::handle_input connection closed\n"),-1);
   this->frame_.wr_ptr (this->frame_.rd_ptr () + n);
 
-  return this->callback_->receive_frame (&this->frame_);
+  return this->callback_->receive_frame (std::addressof (this->frame_));
 }
 
 int
@@ -736,7 +737,7 @@ TAO_AV_SCTP_SEQ_Flow_Handler::change_qos (AVStreams::QoS qos)
         {
           tos |= ecn;
         }
-      ret = this->peer ().set_option(IPPROTO_IP, IP_TOS, (int *)&tos , (int)sizeof(tos));
+      ret = this->peer ().set_option(IPPROTO_IP, IP_TOS, (int *)std::addressof (tos) , (int)sizeof(tos));
 
       if(TAO_debug_level > 0)
         {

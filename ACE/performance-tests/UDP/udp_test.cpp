@@ -17,6 +17,7 @@
 #include "ace/OS_NS_string.h"
 #include "ace/os_include/os_netdb.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 // FUZZ: disable check_for_math_include
 #include <math.h>
@@ -443,7 +444,7 @@ int
 Client::shutdown ()
 {
   char const buf = 'S';
-  int const n = endpoint_.send (&buf, 1u, remote_addr_);
+  int const n = endpoint_.send (std::addressof (buf), 1u, remote_addr_);
 
   if (use_reactor)
     {

@@ -14,6 +14,7 @@
 
 #include "ace/Get_Opt.h"
 #include <cstring>
+#include <memory>
 #include "test_i.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
@@ -313,7 +314,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                               root_poa.in ());
 
       PortableServer::ObjectId_var first_oid =
-        root_poa->activate_object (&first_servant);
+        root_poa->activate_object (std::addressof (first_servant));
 
       // Get Object Reference for the first_servant object.
       test_var first_test = first_servant._this ();

@@ -4,6 +4,7 @@
 #if defined (ACE_HAS_TOKENS_LIBRARY)
 
 #include "ace/Signal.h"
+#include <memory>
 
 int
 ACE_Token_Acceptor::parse_args (int argc, ACE_TCHAR *argv[])
@@ -47,7 +48,7 @@ ACE_Token_Acceptor::init (int argc, ACE_TCHAR *argv[])
   // global Reactor...).
   if (this->open (this->service_addr_, ACE_Reactor::instance (),
                   0, 0, 0,
-                  &this->scheduling_strategy_,
+                  std::addressof (this->scheduling_strategy_),
                   ACE_TEXT ("Token Server"),
                   ACE_TEXT ("ACE token service")) == -1)
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%n: %p on port %d\n"),
@@ -400,7 +401,7 @@ ACE_Token_Handler::recv_request ()
   // Read the first 4 bytes to get the length of the message
   // This implementation assumes that the first 4 bytes are
   // the length of the message.
-  n = this->peer ().recv ((void *) &this->token_request_,
+  n = this->peer ().recv ((void *) std::addressof (this->token_request_),
                           sizeof (ACE_UINT32));
 
   switch (n)
@@ -430,7 +431,7 @@ ACE_Token_Handler::recv_request ()
 
         // Receive the rest of the request message.
         // @@ beware of blocking read!!!.
-        n = this->peer ().recv ((void *) (((char *) &this->token_request_)
+        n = this->peer ().recv ((void *) (((char *) std::addressof (this->token_request_))
                                           + sizeof (ACE_UINT32)),
                                 length - sizeof (ACE_UINT32));
 

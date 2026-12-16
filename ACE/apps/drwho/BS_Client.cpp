@@ -1,5 +1,6 @@
 #include "Options.h"
 #include <cstring>
+#include <memory>
 #include "File_Manager.h"
 #include "BS_Client.h"
 #include "ace/Log_Msg.h"
@@ -23,7 +24,7 @@ BS_Client::BS_Client ()
 
       for (int i = 0; i < this->count_; i++)
         {
-          Protocol_Record *prp = &this->protocol_record_[i];
+          Protocol_Record *prp = std::addressof (this->protocol_record_[i]);
 
           this->sorted_record_[i] = prp;
 

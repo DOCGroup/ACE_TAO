@@ -2,6 +2,7 @@
 #define ACE_ARRAY_BASE_CPP
 
 #include "ace/Array_Base.h"
+#include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -34,7 +35,7 @@ ACE_Array_Base<T>::ACE_Array_Base (typename ACE_Array_Base<T>::size_type size,
       ACE_ALLOCATOR (this->array_,
                      (T *) this->allocator_->malloc (size * sizeof (T)));
       for (size_type i = 0; i < size; ++i)
-        new (&array_[i]) T;
+        new (std::addressof (array_[i])) T;
     }
   else
     this->array_ = nullptr;
@@ -56,7 +57,7 @@ ACE_Array_Base<T>::ACE_Array_Base (typename ACE_Array_Base<T>::size_type size,
       ACE_ALLOCATOR (this->array_,
                      (T *) this->allocator_->malloc (size * sizeof (T)));
       for (size_type i = 0; i < size; ++i)
-        new (&array_[i]) T (default_value);
+        new (std::addressof (array_[i])) T (default_value);
     }
   else
     this->array_ = nullptr;
@@ -76,7 +77,7 @@ ACE_Array_Base<T>::ACE_Array_Base (ACE_Array_Base<T> const &s)
   ACE_ALLOCATOR (this->array_,
                  (T *) this->allocator_->malloc (s.size () * sizeof (T)));
   for (size_type i = 0; i < this->size (); ++i)
-    new (&this->array_[i]) T (s.array_[i]);
+    new (std::addressof (this->array_[i])) T (s.array_[i]);
 }
 
 // Assignment operator (performs assignment).
@@ -86,7 +87,7 @@ ACE_Array_Base<T>::operator= (ACE_Array_Base<T> const &s)
 {
   // Check for "self-assignment".
 
-  if (this != &s)
+  if (this != std::addressof (s))
     {
       if (this->max_size_ < s.size ())
         {
@@ -121,7 +122,7 @@ ACE_Array_Base<T>::operator= (ACE_Array_Base<T> const &s)
           this->cur_size_ = s.size ();
 
           for (size_type i = 0; i < this->size (); ++i)
-            new (&this->array_[i]) T (s.array_[i]);
+            new (std::addressof (this->array_[i])) T (s.array_[i]);
         }
     }
 }
@@ -169,12 +170,12 @@ ACE_Array_Base<T>::max_size (typename ACE_Array_Base<T>::size_type new_size)
                             (T *) this->allocator_->malloc (new_size * sizeof (T)),
                             -1);
       for (size_type i = 0; i < this->cur_size_; ++i)
-        new (&tmp[i]) T (this->array_[i]);
+        new (std::addressof (tmp[i])) T (this->array_[i]);
 
       // Initialize the new portion of the array that exceeds the
       // previously allocated section.
       for (size_type j = this->cur_size_; j < new_size; ++j)
-        new (&tmp[j]) T;
+        new (std::addressof (tmp[j])) T;
 
       ACE_DES_ARRAY_FREE (this->array_,
                           this->max_size_,
@@ -221,7 +222,7 @@ ACE_Array_Iterator<T>::next (T *&item)
     }
   else
     {
-      item = &array_[current_];
+      item = std::addressof (array_[current_]);
       return 1;
     }
 }

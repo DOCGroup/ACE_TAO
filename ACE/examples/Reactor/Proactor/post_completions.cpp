@@ -27,6 +27,7 @@
 #include "ace/Task.h"
 #include "ace/WIN32_Proactor.h"
 #include "ace/POSIX_Proactor.h"
+#include <memory>
 #include "ace/Atomic_Op.h"
 #include "ace/Thread_Mutex.h"
 
@@ -200,7 +201,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Make the POSIX Proactor.
   ACE_POSIX_SIG_Proactor posix_proactor (signal_set);
   // Get the Proactor interface out of it.
-  ACE_Proactor proactor2 (&posix_proactor);
+  ACE_Proactor proactor2 (std::addressof (posix_proactor));
 #else /* ACE_HAS_AIO_CALLS && ACE_HAS_POSIX_REALTIME_SIGNALS */
   ACE_Proactor proactor2;
 #endif /* ACE_HAS_AIO_CALLS && ACE_HAS_POSIX_REALTIME_SIGNALS */

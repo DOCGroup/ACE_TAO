@@ -1,5 +1,7 @@
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_Memory.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -207,9 +209,9 @@ ACE_OutputCDR::~ACE_OutputCDR ()
 ACE_INLINE void
 ACE_OutputCDR::reset ()
 {
-  this->current_ = &this->start_;
+  this->current_ = std::addressof (this->start_);
   this->current_is_writable_ = true;
-  ACE_CDR::mb_align (&this->start_);
+  ACE_CDR::mb_align (std::addressof (this->start_));
 
 #if !defined (ACE_LACKS_CDR_ALIGNMENT)
   this->current_alignment_ = 0;
@@ -334,7 +336,7 @@ ACE_OutputCDR::write_string (ACE_CDR::Char const *x)
   if (x)
     {
       ACE_CDR::ULong const len =
-        static_cast<ACE_CDR::ULong> (ACE_OS::strlen (x));
+        static_cast<ACE_CDR::ULong> (std::strlen (x));
       return this->write_string (len, x);
     }
 
@@ -612,7 +614,7 @@ ACE_OutputCDR::get_version (ACE_CDR::Octet &major, ACE_CDR::Octet &minor)
 ACE_INLINE ACE_Message_Block const*
 ACE_OutputCDR::begin () const
 {
-  return &this->start_;
+  return std::addressof (this->start_);
 }
 
 ACE_INLINE ACE_Message_Block const*
@@ -1261,7 +1263,7 @@ ACE_InputCDR::adjust (size_t size,
 ACE_INLINE ACE_Message_Block const*
 ACE_InputCDR::start () const
 {
-  return &this->start_;
+  return std::addressof (this->start_);
 }
 
 ACE_INLINE bool
@@ -1442,7 +1444,7 @@ operator<< (ACE_OutputCDR &os, ACE_OutputCDR::from_string x)
 
   if (x.val_ != nullptr)
     {
-      len = static_cast<ACE_CDR::ULong> (ACE_OS::strlen (x.val_));
+      len = static_cast<ACE_CDR::ULong> (std::strlen (x.val_));
     }
 
   os.write_string (len, x.val_);
@@ -1602,7 +1604,7 @@ operator>> (ACE_InputCDR &is, ACE_InputCDR::to_string x)
     (is.read_string (const_cast<char *&> (x.val_))
      && is.good_bit ()
      && (!x.bound_
-         || ACE_OS::strlen (x.val_) <= x.bound_));
+         || std::strlen (x.val_) <= x.bound_));
 }
 
 ACE_INLINE ACE_CDR::Boolean

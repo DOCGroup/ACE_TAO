@@ -8,9 +8,11 @@
 #include "tao/ORB_Core.h"
 #include "tao/debug.h"
 #include "tao/Strategies/COIOP_EndpointsC.h"
+#include <memory>
 
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 
 static char const the_prefix[] = "niop";
 
@@ -132,8 +134,8 @@ TAO_COIOP_Profile::do_is_equivalent (TAO_Profile const *other_profile)
     dynamic_cast<TAO_COIOP_Profile const *> (other_profile);
 
   // Check endpoints equivalence.
-  TAO_COIOP_Endpoint const *other_endp = &op->endpoint_;
-  for (TAO_COIOP_Endpoint *endp = &this->endpoint_;
+  TAO_COIOP_Endpoint const *other_endp = std::addressof (op->endpoint_);
+  for (TAO_COIOP_Endpoint *endp = std::addressof (this->endpoint_);
        endp != nullptr;
        endp = endp->next_)
     {
@@ -151,7 +153,7 @@ TAO_COIOP_Profile::hash (CORBA::ULong max)
 {
   // Get the hashvalue for all endpoints.
   CORBA::ULong hashval = 0;
-  for (TAO_COIOP_Endpoint *endp = &this->endpoint_;
+  for (TAO_COIOP_Endpoint *endp = std::addressof (this->endpoint_);
        endp != nullptr;
        endp = endp->next_)
     {
@@ -178,7 +180,7 @@ TAO_COIOP_Profile::hash (CORBA::ULong max)
 TAO_Endpoint*
 TAO_COIOP_Profile::endpoint ()
 {
-  return &this->endpoint_;
+  return std::addressof (this->endpoint_);
 }
 
 CORBA::ULong
@@ -206,7 +208,7 @@ TAO_COIOP_Profile::to_string () const
   ACE_CString const * uuidstr = this->endpoint_.uuid_.to_string ();
   size_t buflen = (8 /* "corbaloc" */ +
                    1 /* colon separator */ +
-                   ACE_OS::strlen (::the_prefix) +
+                   std::strlen (::the_prefix) +
                    1 /* colon separator */ +
                    1 /* major version */ +
                    1 /* decimal point */ +
@@ -216,7 +218,7 @@ TAO_COIOP_Profile::to_string () const
                    1 /* colon separator */ +
                    5 /* port number */ +
                    1 /* object key separator */ +
-                   ACE_OS::strlen (key.in ()));
+                   std::strlen (key.in ()));
 
   char * buf = CORBA::string_alloc (static_cast<CORBA::ULong> (buflen));
 
@@ -281,7 +283,7 @@ TAO_COIOP_Profile::encode_endpoints ()
   TAO::COIOPEndpointSequence endpoints;
   endpoints.length (this->count_);
 
-  TAO_COIOP_Endpoint const *endpoint = &this->endpoint_;
+  TAO_COIOP_Endpoint const *endpoint = std::addressof (this->endpoint_);
   for (CORBA::ULong i = 0;
        i < this->count_;
        ++i)

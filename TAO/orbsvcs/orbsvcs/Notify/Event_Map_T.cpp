@@ -6,6 +6,7 @@
 #include "orbsvcs/Notify/Event_Map_Entry_T.h"
 #include "orbsvcs/Notify/Properties.h"
 #include "orbsvcs/Notify/Factory.h"
+#include <memory>
 
 #if ! defined (__ACE_INLINE__)
 #include "orbsvcs/Notify/Event_Map_T.inl"
@@ -57,7 +58,7 @@ TAO_Notify_Event_Map_T<PROXY, ACE_LOCK>::insert (PROXY* proxy, TAO_Notify_EventT
 
   if (event_type.is_special () == 1)
     {
-      entry = &this->broadcast_entry_;
+      entry = std::addressof (this->broadcast_entry_);
 
       result = 0;
     }
@@ -103,7 +104,7 @@ TAO_Notify_Event_Map_T<PROXY, ACE_LOCK>::remove (PROXY* proxy, TAO_Notify_EventT
 
   if (event_type.is_special () == 1)
     {
-      entry = &this->broadcast_entry_;
+      entry = std::addressof (this->broadcast_entry_);
 
       entry->disconnected (proxy);
     }

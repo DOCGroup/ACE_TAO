@@ -9,6 +9,7 @@
  */
 
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_main.h"
 #include "ace/Proactor.h"
 #include "ace/Asynch_IO.h"
@@ -278,7 +279,7 @@ Sender::open (ACE_TCHAR const *host,
   ACE_NEW_RETURN (msg, ACE_Message_Block (100), -1);
   char const raw_msg [] = "To be or not to be.";
   // Copy buf into the Message_Block and update the wr_ptr ().
-  msg->copy (raw_msg, ACE_OS::strlen (raw_msg) + 1);
+  msg->copy (raw_msg, std::strlen (raw_msg) + 1);
 
   // create a message block for the message body
   ACE_Message_Block* body {};

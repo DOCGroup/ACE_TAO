@@ -24,6 +24,7 @@
 #include "tao/ORB_Core.h"
 
 #include "ace/Reactor.h"
+#include <memory>
 
 #if ! defined (__ACE_INLINE__)
 #include "orbsvcs/CosEvent/CEC_Reactive_SupplierControl.inl"
@@ -261,7 +262,7 @@ TAO_CEC_Reactive_SupplierControl::activate ()
         // Schedule the timer after these policies has been set, because the
         // handle_timeout uses these policies, if done in front, the channel
         // can crash when the timeout expires before initiazation is ready.
-        timer_id_ = this->reactor_->schedule_timer (&this->adapter_,
+        timer_id_ = this->reactor_->schedule_timer (std::addressof (this->adapter_),
                                                     0,
                                                     this->rate_,
                                                     this->rate_);

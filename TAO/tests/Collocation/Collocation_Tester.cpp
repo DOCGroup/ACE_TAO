@@ -5,6 +5,7 @@
  */
 
 #include "Collocation_Tester.h"
+#include <memory>
 
 Collocation_Test::Collocation_Test ()
 {
@@ -41,22 +42,22 @@ Collocation_Test::init (int argc, ACE_TCHAR *argv[])
 
   // Activate the diamond servant and its base classes under RootPOA.
   PortableServer::ObjectId_var id =
-    this->root_poa_->activate_object (&this->top_servant_);
+    this->root_poa_->activate_object (std::addressof (this->top_servant_));
 
 //    // We only care about the most derived class here.
 //    this->diamond_obj_ = this->diamond_servant_._this ();
 
   id =
-    this->root_poa_->activate_object (&this->diamond_servant_);
+    this->root_poa_->activate_object (std::addressof (this->diamond_servant_));
 
   // We only care about the most derived class here.
   this->diamond_obj_ = this->root_poa_->id_to_reference (id.in ());
 
   id =
-    this->root_poa_->activate_object (&this->left_servant_);
+    this->root_poa_->activate_object (std::addressof (this->left_servant_));
 
   id =
-    this->root_poa_->activate_object (&this->right_servant_);
+    this->root_poa_->activate_object (std::addressof (this->right_servant_));
 
   CORBA::String_var str =
     this->orb_->object_to_string (this->diamond_obj_.in ());

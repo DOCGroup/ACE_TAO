@@ -7,6 +7,7 @@
 #include "ace/Log_Msg.h"
 #include "ace/Truncate.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 
 // Constructor.
 Sender_QoS_Event_Handler::Sender_QoS_Event_Handler ()
@@ -111,7 +112,7 @@ Sender_QoS_Event_Handler::handle_qos (ACE_HANDLE)
   iovec iov[1];
   iov[0].iov_base = const_cast<char *>(msg);
   iov[0].iov_len =
-    ACE_Utils::truncate_cast<u_long> (ACE_OS::strlen (msg));
+    ACE_Utils::truncate_cast<u_long> (std::strlen (msg));
 
   size_t bytes_sent = 0;
 

@@ -39,7 +39,7 @@ TAO_ECG_UDP_Request_Entry (CORBA::Boolean byte_order,
   , request_size_ (request_size)
   , fragment_count_ (fragment_count)
 {
-  ACE_CDR::grow (&this->payload_, this->request_size_);
+  ACE_CDR::grow (std::addressof (this->payload_), this->request_size_);
   this->payload_.wr_ptr (request_size_);
 
   this->received_fragments_ = this->default_received_fragments_;
@@ -158,7 +158,7 @@ TAO_ECG_CDR_Message_Receiver::Requests::~Requests ()
       TAO_ECG_UDP_Request_Entry* request =
         this->fragmented_requests_[i];
 
-      if (request != &TAO_ECG_CDR_Message_Receiver::Request_Completed_)
+      if (request != std::addressof (TAO_ECG_CDR_Message_Receiver::Request_Completed_))
         delete request;
     }
 
@@ -218,7 +218,7 @@ TAO_ECG_CDR_Message_Receiver::Requests::purge_requests (
     {
       size_t index = i % this->size_;
       if (this->fragmented_requests_[index]
-          != &TAO_ECG_CDR_Message_Receiver::Request_Completed_)
+          != std::addressof (TAO_ECG_CDR_Message_Receiver::Request_Completed_))
         {
           delete this->fragmented_requests_[index];
         }
@@ -371,7 +371,7 @@ TAO_ECG_CDR_Message_Receiver::mark_received (ACE_INET_Addr const &from,
                               "below currently expected range.\n"));
       return 0;
     }
-  if (*request == &Request_Completed_)
+  if (*request == std::addressof (Request_Completed_))
     {
       ORBSVCS_DEBUG ((LM_INFO, "Received duplicate mcast fragment. "
                            "(Request already complete).\n"));
@@ -410,7 +410,7 @@ TAO_ECG_CDR_Message_Receiver::process_fragment (
                               "below currently expected range.\n"));
       return 0;
     }
-  if (*request == &Request_Completed_)
+  if (*request == std::addressof (Request_Completed_))
     {
       ORBSVCS_DEBUG ((LM_INFO, "Received duplicate mcast fragment. "
                            "(Request already complete).\n"));

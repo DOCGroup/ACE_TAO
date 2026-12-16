@@ -4,6 +4,7 @@
 #include "ace/ACE.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_Memory.h"
@@ -103,7 +104,7 @@ Protocol_Record *
 PMC_Flo::insert_protocol_info (Protocol_Record &protocol_record)
 {
   Protocol_Record *prp = PM_Client::insert_protocol_info (protocol_record);
-  int length = ACE_OS::strlen (prp->get_real ());
+  int length = std::strlen (prp->get_real ());
 
   if (length > this->max_key_length)
     this->max_key_length = length;

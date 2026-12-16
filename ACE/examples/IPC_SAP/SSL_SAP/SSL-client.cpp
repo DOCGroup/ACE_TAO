@@ -5,6 +5,7 @@
 // for the same types of data.
 
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_unistd.h"
 #include "ace/INET_Addr.h"
 #include "ace/Thread_Manager.h"
@@ -48,7 +49,7 @@ Options::init ()
 {
   // Check for default case.
   if (this->message_len_ == 0)
-    this->message_len_ = ACE_OS::strlen ("TAO");
+    this->message_len_ = std::strlen ("TAO");
 
   this->message_len_ += sizeof (ACE_UINT32);
 
@@ -257,7 +258,7 @@ Options::oneway_client_test (void *)
        ACE_OS::sleep (options->sleep_time ()))
     if (ACE_OS::memcmp (request,
                         options->quit_string (),
-                        ACE_OS::strlen (options->quit_string ())) == 0)
+                        std::strlen (options->quit_string ())) == 0)
       break;
     else if (cli_stream.send_n (request, r_bytes) == -1)
       {
@@ -314,7 +315,7 @@ Options::twoway_client_test (void *)
        ACE_OS::sleep (options->sleep_time ()))
     if (ACE_OS::memcmp (request,
                         options->quit_string (),
-                        ACE_OS::strlen (options->quit_string ())) == 0)
+                        std::strlen (options->quit_string ())) == 0)
       break;
 
     // Transmit <request> to the server.

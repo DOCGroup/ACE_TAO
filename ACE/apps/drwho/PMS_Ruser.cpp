@@ -4,6 +4,7 @@
 #include "ace/ACE.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_pwd.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_stdio.h"
@@ -29,7 +30,7 @@ PMS_Ruser::encode (char *packet, int &packet_length)
   ACE_OS::sprintf (buf_ptr,
                    "Users   %d",
                    this->get_total_users ());
-  buf_ptr += ACE_OS::strlen (buf_ptr) + 1;
+  buf_ptr += std::strlen (buf_ptr) + 1;
 
   // We only send back info on hosts that we actually see.
 
@@ -118,7 +119,7 @@ PMS_Ruser::handle_protocol_entries (char *buf_ptr,
                        "%d %d ",
                        np->get_inactive_count (),
                        np->get_active_count ());
-      buf_ptr += ACE_OS::strlen (buf_ptr);
+      buf_ptr += std::strlen (buf_ptr);
 
       buf_ptr = ACE_OS::strecpy (ACE_OS::strecpy (buf_ptr,
                                                   np->get_login_name ()),

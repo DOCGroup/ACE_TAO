@@ -8,6 +8,7 @@
 #include "orbsvcs/RtecSchedulerC.h"
 
 #include "ace/Sched_Params.h"
+#include <memory>
 
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -65,7 +66,7 @@ TAO_EC_Priority_Dispatching::activate ()
         }
 
       ACE_NEW (this->tasks_[i],
-               TAO_EC_Dispatching_Task (&this->thread_manager_));
+               TAO_EC_Dispatching_Task (std::addressof (this->thread_manager_)));
 
       // @@ Query the scheduler to obtain the priority...
       long flags = THR_BOUND | THR_SCHED_FIFO;

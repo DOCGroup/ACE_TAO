@@ -1,5 +1,6 @@
 #include "receiver.h"
 #include <cstring>
+#include <memory>
 #include "ace/Get_Opt.h"
 #include "ace/High_Res_Timer.h"
 
@@ -18,7 +19,7 @@ Receiver_StreamEndPoint::get_callback (char const *,
 {
   // Return the receiver application callback to the AVStreams for
   // future upcalls.
-  callback = &this->callback_;
+  callback = std::addressof (this->callback_);
   return 0;
 }
 
@@ -90,7 +91,7 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
 
       // Send frame.
       int result =
-        RECEIVER::instance ()->protocol_object ()->send_frame (&this->mb_);
+        RECEIVER::instance ()->protocol_object ()->send_frame (std::addressof (this->mb_));
 
       if (result < 0)
         ACE_DEBUG ((LM_DEBUG,
@@ -213,7 +214,7 @@ Receiver::init (int argc,
 
   // Register the receiver mmdevice object with the ORB
   ACE_NEW_RETURN (this->mmdevice_,
-                  TAO_MMDevice (&this->reactive_strategy_),
+                  TAO_MMDevice (std::addressof (this->reactive_strategy_)),
                   -1);
 
   // Servant Reference Counting to manage lifetime

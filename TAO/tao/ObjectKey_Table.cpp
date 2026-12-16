@@ -2,6 +2,7 @@
 #include "tao/ORB_Core.h"
 #include "tao/Refcounted_ObjectKey.h"
 
+#include <memory>
 #if !defined (__ACE_INLINE__)
 # include "tao/ObjectKey_Table.inl"
 #endif /* ! __ACE_INLINE__ */
@@ -55,7 +56,7 @@ TAO::ObjectKey_Table::destroy ()
           TABLE::ENTRY &ent = (*start);
 
           ent.item ()->decr_refcount ();
-          this->table_.unbind (&ent);
+          this->table_.unbind (std::addressof (ent));
         }
     }
 

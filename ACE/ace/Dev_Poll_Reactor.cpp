@@ -36,6 +36,7 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_sys_time.h"
 #include "ace/Functor_T.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -517,7 +518,7 @@ ACE_Dev_Poll_Reactor::Handler_Repository::find (ACE_HANDLE handle)
       return nullptr;
     }
 
-  tuple = &(this->handlers_[handle]);
+  tuple = std::addressof (this->handlers_[handle]);
   if (tuple->event_handler == nullptr)
     {
       errno = ENOENT;
@@ -889,10 +890,10 @@ ACE_Dev_Poll_Reactor::work_pending (ACE_Time_Value const & max_wait_time)
   // The destructor of this object will automatically compute how much
   // time elapsed since this method was called.
   ACE_Time_Value mwt (max_wait_time);
-  ACE_MT (ACE_Countdown_Time countdown (&mwt));
+  ACE_MT (ACE_Countdown_Time countdown (std::addressof (mwt)));
 
   Token_Guard guard (this->token_);
-  int const result = guard.acquire_quietly (&mwt);
+  int const result = guard.acquire_quietly (std::addressof (mwt));
 
   // If the guard is NOT the owner just return the retval
   if (!guard.is_owner ())
@@ -901,7 +902,7 @@ ACE_Dev_Poll_Reactor::work_pending (ACE_Time_Value const & max_wait_time)
   // Update the countdown to reflect time waiting for the mutex.
   ACE_MT (countdown.update ());
 
-  return this->work_pending_i (&mwt);
+  return this->work_pending_i (std::addressof (mwt));
 }
 
 int
@@ -1359,7 +1360,7 @@ ACE_Dev_Poll_Reactor::handle_events (ACE_Time_Value &max_wait_time)
 {
   ACE_TRACE ("ACE_Dev_Poll_Reactor::handle_events");
 
-  return this->handle_events (&max_wait_time);
+  return this->handle_events (std::addressof (max_wait_time));
 }
 
 int
@@ -2495,7 +2496,7 @@ ACE_Dev_Poll_Reactor::Token_Guard::acquire_quietly (ACE_Time_Value *max_wait)
 
       ACE_MT (result = this->token_.acquire_read (&polite_sleep_hook,
                                                   nullptr,
-                                                  &tv));
+                                                  std::addressof (tv)));
     }
   else
     {
@@ -2533,7 +2534,7 @@ ACE_Dev_Poll_Reactor::Token_Guard::acquire (ACE_Time_Value *max_wait)
       ACE_Time_Value tv = ACE_OS::gettimeofday ();
       tv += *max_wait;
 
-      ACE_MT (result = this->token_.acquire (nullptr, nullptr, &tv));
+      ACE_MT (result = this->token_.acquire (nullptr, nullptr, std::addressof (tv)));
     }
   else
     {

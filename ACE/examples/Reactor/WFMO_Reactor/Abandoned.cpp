@@ -12,6 +12,7 @@
 #include "ace/Thread_Manager.h"
 #include "ace/Process_Mutex.h"
 #include "ace/Auto_Event.h"
+#include <memory>
 
 class Event_Handler : public ACE_Event_Handler
 {
@@ -100,12 +101,12 @@ ACE_TMAIN (int , ACE_TCHAR *[])
 
   event_handler.iterations_ = 5;
   int result = ACE_Reactor::instance ()->register_handler
-    (&event_handler,
+    (std::addressof (event_handler),
      event_handler.handle_.handle ());
   ACE_TEST_ASSERT (result == 0);
 
   ACE_Time_Value timeout (2);
-  result = ACE_Reactor::instance ()->schedule_timer (&event_handler,
+  result = ACE_Reactor::instance ()->schedule_timer (std::addressof (event_handler),
                                                      0,
                                                      timeout,
                                                      timeout);

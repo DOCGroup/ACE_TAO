@@ -53,7 +53,7 @@ process_command (CosNotification::NotificationServiceMonitorControl_ptr nsm,
 {
   if (ACE_OS::strstr (buf, command) == buf)
     {
-      const char* name = buf + ACE_OS::strlen (command);
+      const char* name = buf + std::strlen (command);
       bool space = false;
       size_t i = 0;
 

@@ -55,7 +55,7 @@ ACE_Name_Acceptor::init (int argc, ACE_TCHAR *argv[])
   if (this->open (this->service_addr_,
                   ACE_Reactor::instance (),
                   nullptr, nullptr, nullptr,
-                  &this->scheduling_strategy_,
+                  std::addressof (this->scheduling_strategy_),
                   ACE_TEXT ("Name Server"),
                   ACE_TEXT ("ACE naming service")) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -259,7 +259,7 @@ ACE_Name_Handler::recv_request ()
   // Read the first 4 bytes to get the length of the message This
   // implementation assumes that the first 4 bytes are the length of
   // the message.
-  ssize_t n = this->peer ().recv ((void *) &this->name_request_,
+  ssize_t n = this->peer ().recv ((void *) std::addressof (this->name_request_),
                                   sizeof (ACE_UINT32));
   switch (n)
     {
@@ -295,7 +295,7 @@ ACE_Name_Handler::recv_request ()
 
         // Receive the rest of the request message.
         // @@ beware of blocking read!!!.
-        n = this->peer ().recv ((void *) (((char *) &this->name_request_)
+        n = this->peer ().recv ((void *) (((char *) std::addressof (this->name_request_))
                                         + sizeof (ACE_UINT32)),
                                 length - sizeof (ACE_UINT32));
 
@@ -617,7 +617,7 @@ ACE_Name_Handler::naming_context ()
 ACE_Naming_Context *
 ACE_Name_Acceptor::naming_context ()
 {
-  return &naming_context_;
+  return std::addressof (naming_context_);
 }
 
 ACE_Name_Handler::~ACE_Name_Handler ()

@@ -1,5 +1,6 @@
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Event/EC_MT_Dispatching.h"
+#include <memory>
 
 
 
@@ -17,7 +18,7 @@ TAO_EC_MT_Dispatching::TAO_EC_MT_Dispatching (int nthreads,
      task_(nullptr, service_object),
      active_ (0)
 {
-  this->task_.open (&this->thread_manager_);
+  this->task_.open (std::addressof (this->thread_manager_));
 }
 
 void

@@ -6,6 +6,7 @@
 #include "ace/Log_Category.h"
 #include "ace/Object_Manager.h"
 #include "ace/OS_NS_sys_time.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -50,7 +51,7 @@ int
 ACE_POSIX_CB_Proactor::handle_events (ACE_Time_Value &wait_time)
 {
   // Decrement <wait_time> with the amount of time spent in the method
-  ACE_Countdown_Time countdown (&wait_time);
+  ACE_Countdown_Time countdown (std::addressof (wait_time));
   return this->handle_events_i (wait_time.msec ());
 }
 

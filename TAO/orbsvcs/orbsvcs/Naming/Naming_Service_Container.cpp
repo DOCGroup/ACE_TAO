@@ -9,6 +9,7 @@
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Log_Macros.h"
 #include "ace/Malloc_Base.h"
+#include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -196,7 +197,7 @@ ACE_Unbounded_List<T>::operator= (ACE_Unbounded_List<T> const &us)
 {
   ACE_TRACE ("ACE_Unbounded_List<T>::operator=");
 
-  if (this != &us)
+  if (this != std::addressof (us))
     {
       this->delete_nodes ();
       this->copy_nodes (us);
@@ -301,7 +302,7 @@ ACE_Unbounded_List_Iterator<T>::next (T *&item)
     return 0;
   else
     {
-      item = &this->current_->item_;
+      item = std::addressof (this->current_->item_);
       return 1;
     }
 }

@@ -7,6 +7,7 @@
 #include "ace/Task.h"
 #include "ace/OS_NS_unistd.h"
 #include "ami_test_i.h"
+#include <memory>
 
 ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 int nthreads = 5;
@@ -248,7 +249,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Let the client perform the test in a separate thread
       Handler handler;
       PortableServer::ObjectId_var id =
-        root_poa->activate_object (&handler);
+        root_poa->activate_object (std::addressof (handler));
 
       CORBA::Object_var hnd_object = root_poa->id_to_reference (id.in ());
 

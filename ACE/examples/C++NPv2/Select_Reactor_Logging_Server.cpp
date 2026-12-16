@@ -5,6 +5,7 @@
 // FUZZ: disable check_for_streams_include
 #include "ace/streams.h"
 #include <cstring>
+#include <memory>
 
 #include "ace/Reactor.h"
 #include "ace/Select_Reactor.h"
@@ -78,16 +79,16 @@ static ACE_THR_FUNC_RETURN controller (void *arg) {
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   ACE_Select_Reactor select_reactor;
-  ACE_Reactor reactor (&select_reactor);
+  ACE_Reactor reactor (std::addressof (select_reactor));
 
   Server_Logging_Daemon *server;
   // Ignore argv[0]...
   --argc; ++argv;
   ACE_NEW_RETURN (server,
-                  Server_Logging_Daemon (argc, argv, &reactor),
+                  Server_Logging_Daemon (argc, argv, std::addressof (reactor)),
                   1);
-  ACE_Thread_Manager::instance ()->spawn (event_loop, &reactor);
-  ACE_Thread_Manager::instance ()->spawn (controller, &reactor);
+  ACE_Thread_Manager::instance ()->spawn (event_loop, std::addressof (reactor));
+  ACE_Thread_Manager::instance ()->spawn (controller, std::addressof (reactor));
   return ACE_Thread_Manager::instance ()->wait ();
 }
 

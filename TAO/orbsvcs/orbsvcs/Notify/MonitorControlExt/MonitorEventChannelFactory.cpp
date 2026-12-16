@@ -1,4 +1,5 @@
 #include "orbsvcs/Notify/MonitorControlExt/MonitorEventChannelFactory.h"
+#include <cstring>
 #include "orbsvcs/Notify/MonitorControlExt/NotifyMonitoringExtC.h"
 #include "orbsvcs/Notify/MonitorControlExt/MonitorEventChannel.h"
 #include "orbsvcs/Notify/MonitorControl/Dynamic_Statistic.h"
@@ -165,7 +166,7 @@ TAO_MonitorEventChannelFactory::create_named_channel (
    CosNotifyChannelAdmin::ChannelID_out id,
    char const* name)
 {
-  if (ACE_OS::strlen (name) == 0)
+  if (std::strlen (name) == 0)
     {
       throw NotifyMonitoringExt::NameMapError ();
     }

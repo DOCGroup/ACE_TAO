@@ -1,13 +1,14 @@
 #include "ace/OS_NS_string.h"
 #include "ace/Global_Macros.h"
 #include "ace/OS_NS_arpa_inet.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE void
 ACE_INET_Addr::reset_i ()
 {
-  ACE_OS::memset (&this->inet_addr_, 0, sizeof (this->inet_addr_));
+  ACE_OS::memset (std::addressof (this->inet_addr_), 0, sizeof (this->inet_addr_));
   if (this->get_type() == AF_INET)
     {
 #ifdef ACE_HAS_SOCKADDR_IN_SIN_LEN
@@ -48,11 +49,11 @@ ACE_INET_Addr::ip_addr_pointer () const
 {
 #if defined (ACE_HAS_IPV6)
   if (this->get_type () == PF_INET)
-    return const_cast<in_addr *> (&this->inet_addr_.in4_.sin_addr);
+    return const_cast<in_addr *> (std::addressof (this->inet_addr_.in4_.sin_addr));
   else
-    return const_cast<in6_addr *> (&this->inet_addr_.in6_.sin6_addr);
+    return const_cast<in6_addr *> (std::addressof (this->inet_addr_.in6_.sin6_addr));
 #else
-  return const_cast<in_addr *> (&this->inet_addr_.in4_.sin_addr);
+  return const_cast<in_addr *> (std::addressof (this->inet_addr_.in4_.sin_addr));
 #endif
 }
 
@@ -183,7 +184,7 @@ ACE_INET_Addr::is_any () const
 {
 #if defined (ACE_HAS_IPV6)
   if (this->get_type () == AF_INET6)
-      return IN6_IS_ADDR_UNSPECIFIED (&this->inet_addr_.in6_.sin6_addr);
+      return IN6_IS_ADDR_UNSPECIFIED (std::addressof (this->inet_addr_.in6_.sin6_addr));
 #endif /* ACE_HAS_IPV6 */
 
   return (this->inet_addr_.in4_.sin_addr.s_addr == INADDR_ANY);
@@ -195,7 +196,7 @@ ACE_INET_Addr::is_loopback () const
 {
 #if defined (ACE_HAS_IPV6)
   if (this->get_type () == AF_INET6)
-      return IN6_IS_ADDR_LOOPBACK (&this->inet_addr_.in6_.sin6_addr);
+      return IN6_IS_ADDR_LOOPBACK (std::addressof (this->inet_addr_.in6_.sin6_addr));
 #endif /* ACE_HAS_IPV6 */
 
   // RFC 3330 defines loopback as any address with 127.x.x.x
@@ -212,7 +213,7 @@ ACE_INET_Addr::is_multicast () const
 #endif /* ACE_HAS_IPV6 */
   return
     (*static_cast<unsigned char const*> (
-        static_cast<void const*> (&this->inet_addr_.in4_.sin_addr.s_addr)) & 0xf0) == 0xe0;
+        static_cast<void const*> (std::addressof (this->inet_addr_.in4_.sin_addr.s_addr))) & 0xf0) == 0xe0;
 }
 
 #if defined (ACE_HAS_IPV6)
@@ -221,7 +222,7 @@ ACE_INLINE bool
 ACE_INET_Addr::is_linklocal () const
 {
   if (this->get_type () == AF_INET6)
-      return IN6_IS_ADDR_LINKLOCAL (&this->inet_addr_.in6_.sin6_addr);
+      return IN6_IS_ADDR_LINKLOCAL (std::addressof (this->inet_addr_.in6_.sin6_addr));
 
   return false;
 }
@@ -231,7 +232,7 @@ ACE_INLINE bool
 ACE_INET_Addr::is_sitelocal () const
 {
   if (this->get_type () == AF_INET6)
-      return IN6_IS_ADDR_SITELOCAL (&this->inet_addr_.in6_.sin6_addr);
+      return IN6_IS_ADDR_SITELOCAL (std::addressof (this->inet_addr_.in6_.sin6_addr));
 
   return false;
 }
@@ -241,7 +242,7 @@ ACE_INLINE bool
 ACE_INET_Addr::is_ipv4_mapped_ipv6 () const
 {
   if (this->get_type () == AF_INET6)
-      return IN6_IS_ADDR_V4MAPPED (&this->inet_addr_.in6_.sin6_addr);
+      return IN6_IS_ADDR_V4MAPPED (std::addressof (this->inet_addr_.in6_.sin6_addr));
 
   return false;
 }
@@ -251,7 +252,7 @@ ACE_INLINE bool
 ACE_INET_Addr::is_ipv4_compat_ipv6 () const
 {
   if (this->get_type () == AF_INET6)
-      return IN6_IS_ADDR_V4COMPAT (&this->inet_addr_.in6_.sin6_addr);
+      return IN6_IS_ADDR_V4COMPAT (std::addressof (this->inet_addr_.in6_.sin6_addr));
 
   return false;
 }

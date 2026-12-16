@@ -1,4 +1,5 @@
 #include "ace/OS_NS_stdio.h"
+#include <cstring>
 #include "ace/OS_NS_Thread.h"
 #include "ace/ace_wchar.h"
 
@@ -1064,7 +1065,7 @@ namespace { // helpers for vsnprintf_emulation
     void conv_str (char const *str, Snprintf_Flags flags,
                    int width, int precision)
     {
-      size_t const len = ACE_OS::strlen (str),
+      size_t const len = std::strlen (str),
         n = (precision >= 0 && precision < int (len)) ? precision : len;
       this->pad (str, n, flags, width);
     }
@@ -1648,7 +1649,7 @@ ACE_OS::vsnprintf_emulation (char *buf, size_t max, char const *fmt, va_list ap)
     }
 
   // Output remaining part of format string
-  sb.out (fmt, ACE_OS::strlen (fmt));
+  sb.out (fmt, std::strlen (fmt));
   *sb.buf_ = 0;
   return static_cast<int> (sb.written_);
 }

@@ -1,6 +1,7 @@
 #include "ace/Get_Opt.h"
 #include "test_i.h"
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 
 #if TAO_HAS_INTERCEPTORS
 
@@ -182,10 +183,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
 
       PortableServer::ObjectId_var oid1 =
-        first_poa->activate_object (&servant1);
+        first_poa->activate_object (std::addressof (servant1));
 
       PortableServer::ObjectId_var oid2 =
-        first_poa->activate_object (&servant2);
+        first_poa->activate_object (std::addressof (servant2));
 
       CORBA::Object_var obj1 =
         first_poa->servant_to_reference (&servant1);

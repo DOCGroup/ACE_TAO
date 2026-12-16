@@ -12,6 +12,7 @@
 
 #include "Driver.h"
 #include "Reactor_Timer_Queue_Test.h"
+#include <memory>
 
 
 void
@@ -171,7 +172,7 @@ Reactor_Timer_Queue_Test_Driver::init ()
                   CMD (thandler_, &Input_Handler::shutdown_timer),
                   -1);
 
-  ACE_Reactor::instance ()->timer_queue (&timer_queue_);
+  ACE_Reactor::instance ()->timer_queue (std::addressof (timer_queue_));
 
   ACE_Event_Handler::register_stdin_handler (&thandler_,
                                              ACE_Reactor::instance (),

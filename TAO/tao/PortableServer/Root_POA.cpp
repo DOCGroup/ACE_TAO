@@ -209,7 +209,7 @@ TAO_Root_POA::TAO_Root_POA (TAO_Root_POA::String const &name,
   // Since we are keeping a reference to a POAManager, we need to
   // increment the reference count but we do this safely.
   PortableServer::POAManager_var pm_guard (
-    PortableServer::POAManager::_duplicate(&this->poa_manager_));
+    PortableServer::POAManager::_duplicate(std::addressof (this->poa_manager_)));
 
   // Parse the policies that are used in the critical path in
   // a cache.
@@ -878,7 +878,7 @@ TAO_Root_POA::destroy_i (CORBA::Boolean etherealize_objects,
     this->object_adapter ().non_servant_upcall_in_progress ();
   if (this->outstanding_requests_ == 0 &&
       (non_servant_upcall_in_progress == nullptr ||
-       &non_servant_upcall_in_progress->poa () != this))
+       std::addressof (non_servant_upcall_in_progress->poa ()) != this))
     {
       TAO::ORT_Array my_array_obj_ref_template;
 
@@ -1208,7 +1208,7 @@ TAO_Root_POA::check_for_valid_wait_for_completions (TAO_ORB_Core const &orb_core
           // POA destruction does not occur.
           if ((poa_current_impl != nullptr) && (poa_current_impl->poa () != nullptr))
             {
-              if (&orb_core == &poa_current_impl->orb_core ())
+              if (std::addressof (orb_core) == std::addressof (poa_current_impl->orb_core ()))
                 {
                   // CORBA 2.3 specifies which minor code corresponds
                   // to this particular problem.
@@ -1755,7 +1755,7 @@ TAO_Root_POA::set_id (TAO_Root_POA *parent)
 
   // Create the buffer for the POA id.
   this->id_.length (buffer_size);
-  CORBA::Octet *buffer = &this->id_[0];
+  CORBA::Octet *buffer = std::addressof (this->id_[0]);
 
   // Keeps track of where the next infomation goes; start at 0 byte.
   CORBA::ULong starting_at = 0;
@@ -2488,7 +2488,7 @@ TAO_Root_POA::Key_To_Object_Params::set (PortableServer::ObjectId_var &system_id
                                          CORBA::Short priority,
                                          bool indirect)
 {
-  this->system_id_ = &system_id;
+  this->system_id_ = std::addressof (system_id);
   this->type_id_ = type_id;
   this->servant_ = servant;
   this->collocated_ = collocated;
@@ -2543,14 +2543,14 @@ TAO_Root_POA::imr_client_adapter_name ()
 PortableServer::POAManager_ptr
 TAO_Root_POA::the_POAManager ()
 {
-  return PortableServer::POAManager::_duplicate (&this->poa_manager_);
+  return PortableServer::POAManager::_duplicate (std::addressof (this->poa_manager_));
 }
 
 #if (TAO_HAS_MINIMUM_POA == 0) && !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO)
 PortableServer::POAManagerFactory_ptr
 TAO_Root_POA::the_POAManagerFactory ()
 {
-  return PortableServer::POAManagerFactory::_duplicate (&this->poa_manager_factory_);
+  return PortableServer::POAManagerFactory::_duplicate (std::addressof (this->poa_manager_factory_));
 }
 #endif
 

@@ -19,6 +19,7 @@
 #include "ace/OS_NS_sys_time.h"
 #include "ace/os_include/os_typeinfo.h"
 #include "ace/Truncate.h"
+#include <memory>
 
 #if defined (ACE_HAS_SIG_C_FUNC)
 extern "C" void
@@ -864,7 +865,7 @@ ACE_Process_Manager::wait (pid_t pid,
           if (sleeptm > timeout)         // if sleeptime > waittime
             sleeptm = timeout;
           ACE_Time_Value tmo (timeout);  // Need one we can change
-          for (ACE_Countdown_Time time_left (&tmo); tmo > ACE_Time_Value::zero ; time_left.update ())
+          for (ACE_Countdown_Time time_left (std::addressof (tmo)); tmo > ACE_Time_Value::zero ; time_left.update ())
             {
               pid = ACE_OS::waitpid (-1, status, WNOHANG);
               if (pid > 0 || pid == ACE_INVALID_PID)
@@ -889,7 +890,7 @@ ACE_Process_Manager::wait (pid_t pid,
             }
 
           ACE_Time_Value tmo (timeout);  // Need one we can change
-          for (ACE_Countdown_Time time_left (&tmo); ; time_left.update ())
+          for (ACE_Countdown_Time time_left (std::addressof (tmo)); ; time_left.update ())
             {
               pid = ACE_OS::waitpid (-1, status, WNOHANG);
 #   if defined (ACE_VXWORKS)

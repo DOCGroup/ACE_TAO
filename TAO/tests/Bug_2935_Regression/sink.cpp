@@ -1,4 +1,5 @@
 #include "sink_i.h"
+#include <memory>
 #include "ace/OS_NS_unistd.h"
 
 ACE_TCHAR const *ior_output_file {};
@@ -75,7 +76,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (sink.parse_args (argc, argv))
         {
           PortableServer::ObjectId_var id =
-            root_poa->activate_object (&sink);
+            root_poa->activate_object (std::addressof (sink));
 
           CORBA::Object_var object = root_poa->id_to_reference (id.in ());
 

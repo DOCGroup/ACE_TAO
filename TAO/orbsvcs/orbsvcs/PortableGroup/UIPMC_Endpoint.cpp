@@ -68,7 +68,7 @@ TAO_UIPMC_Endpoint::addr_to_string (char *buffer, size_t length)
   this->object_addr_.get_host_addr (tmp, sizeof tmp);
 
   size_t actual_len =
-    ACE_OS::strlen (tmp) // chars in host name
+    std::strlen (tmp) // chars in host name
     + sizeof (':')       // delimiter
     + 5u                 // max port
     + sizeof ('\0');

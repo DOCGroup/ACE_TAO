@@ -27,8 +27,10 @@
 #include "asnmp/octet.h"    // include definition for octet class
 #include "ace/OS_Memory.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_ctype.h"
+#include <memory>
 #include "ace/os_include/os_ctype.h"
 
 SmiUINT32 OctetStr::get_syntax()
@@ -78,7 +80,7 @@ OctetStr::OctetStr( char const  * string, long size):
     return;
 
   if (size == -1) // calc if no length given - assume c style string
-    size = ACE_OS::strlen( string);
+    size = std::strlen( string);
 
   copy_octet_smi(smival, size, string, validity);
 }
@@ -96,7 +98,7 @@ void OctetStr::set_data( SmiBYTE const* string, long size)
 
   // assume non-zero terminated string
   if (size == -1) // calc if no length given - assume c style string
-    size = ACE_OS::strlen( (char *)string);
+    size = std::strlen( (char *)string);
 
   // free up already used space
   if ( smival.value.string.ptr ) {
@@ -149,7 +151,7 @@ OctetStr& OctetStr::operator=( const char  *string)
    }
 
    // if empty then we are done
-   if (!string || !(nz = ACE_OS::strlen( string))) {
+   if (!string || !(nz = std::strlen( string))) {
      validity = 1;
      return *this;
    }
@@ -163,7 +165,7 @@ OctetStr& OctetStr::operator=( const char  *string)
 OctetStr& OctetStr::operator=( OctetStr const &octet)
 {
    // protect against assignment from self
-   if ( this == &octet )
+   if ( this == std::addressof (octet) )
        return *this;
 
    // don't assign from invalid objs
@@ -312,7 +314,7 @@ OctetStr& OctetStr::operator+=( char const  *a)
   size_t slen,nlen;
 
   // get len of string
-  if ( !a || ((slen = ACE_OS::strlen( a)) == 0))
+  if ( !a || ((slen = std::strlen( a)) == 0))
     return *this;
 
   // total len of octet
@@ -482,7 +484,7 @@ char const  * OctetStr::to_string()
 SnmpSyntax& OctetStr::operator=( SnmpSyntax &val)
 {
    // protect against assignment from self
-   if ( this == &val )
+   if ( this == std::addressof (val) )
        return *this;
 
   // blow away the old value
@@ -570,7 +572,7 @@ char const *OctetStr::to_string_hex()
 #endif // ACE_WIN32
 
     ACE_OS::sprintf(line_ptr, fmt, char_buf);
-    line_ptr += 3 + ACE_OS::strlen(char_buf);
+    line_ptr += 3 + std::strlen(char_buf);
   }
 
   return output_buffer;

@@ -31,6 +31,7 @@
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 #if defined (ACE_HAS_THREADS) && !defined ACE_LACKS_ACCEPT
 
@@ -348,7 +349,7 @@ Sender::send_message ()
   return ACE::send_n (this->handle_,
                       message,
                       message_size,
-                      &timeout);
+                      std::addressof (timeout));
 }
 
 class Event_Loop_Thread : public ACE_Task_Base
@@ -393,7 +394,7 @@ public:
 Receiver::Receiver (ACE_Thread_Manager &thread_manager,
                     ACE_HANDLE handle,
                     int nested_upcalls)
-  : ACE_Task_Base (&thread_manager),
+  : ACE_Task_Base (std::addressof (thread_manager)),
     handle_ (handle),
     counter_ (1),
     nested_upcalls_ (nested_upcalls),
@@ -458,7 +459,7 @@ Receiver::handle_input (ACE_HANDLE handle)
     ACE::recv_n (handle,
                  buf,
                  message_size,
-                 &timeout);
+                 std::addressof (timeout));
 
   if (debug && result < 1)
     ACE_DEBUG ((LM_DEBUG,
@@ -781,7 +782,7 @@ Invocation_Thread::Invocation_Thread (ACE_Thread_Manager &thread_manager,
                                       int make_invocations,
                                       int run_receiver_thread,
                                       int nested_upcalls)
-  : ACE_Task_Base (&thread_manager),
+  : ACE_Task_Base (std::addressof (thread_manager)),
     connection_cache_ (connection_cache),
     reactor_ (reactor),
     thread_manager_ (thread_manager),
@@ -977,7 +978,7 @@ Close_Socket_Thread::Close_Socket_Thread (ACE_Thread_Manager &thread_manager,
                                           ACE_Auto_Event &new_connection_event,
                                           int make_invocations,
                                           int run_receiver_thread)
-  : ACE_Task_Base (&thread_manager),
+  : ACE_Task_Base (std::addressof (thread_manager)),
     new_connection_event_ (new_connection_event),
     reactor_ (reactor),
     make_invocations_ (make_invocations),
@@ -999,7 +1000,7 @@ Close_Socket_Thread::svc ()
     {
       // Wait for the new connection to be established.
       int result =
-        this->new_connection_event_.wait (&timeout,
+        this->new_connection_event_.wait (std::addressof (timeout),
                                           0);
       ACE_TEST_ASSERT (result == 0 ||
                   (result == -1 && errno == ETIME));
@@ -1060,7 +1061,7 @@ Close_Socket_Thread::svc ()
 
 Event_Loop_Thread::Event_Loop_Thread (ACE_Thread_Manager &thread_manager,
                                       ACE_Reactor &reactor)
-  : ACE_Task_Base (&thread_manager),
+  : ACE_Task_Base (std::addressof (thread_manager)),
     reactor_ (reactor)
 {
 }
@@ -1102,7 +1103,7 @@ public:
 Purger_Thread::Purger_Thread (ACE_Thread_Manager &thread_manager,
                               ACE_Reactor &reactor,
                               Connection_Cache &connection_cache)
-  : ACE_Task_Base (&thread_manager),
+  : ACE_Task_Base (std::addressof (thread_manager)),
     reactor_ (reactor),
     connection_cache_ (connection_cache)
 {
@@ -1292,7 +1293,7 @@ test<REACTOR_IMPL>::test (int ignore_nested_upcalls,
 
           ACE_Reactor reactor (new REACTOR_IMPL, true);
 
-          testing (&reactor,
+          testing (std::addressof (reactor),
                    test_configs[i][0],
                    test_configs[i][1],
                    test_configs[i][2],

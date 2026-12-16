@@ -10,6 +10,7 @@
 #include "tao/PortableServer/Root_POA.h"
 #include "tao/PortableServer/Active_Object_Map.h"
 #include "tao/PortableServer/Active_Object_Map_Entry.h"
+#include <memory>
 
 #if defined (TAO_HAS_MONITOR_POINTS) && (TAO_HAS_MONITOR_POINTS == 1)
 #include "ace/Monitor_Size.h"
@@ -270,7 +271,7 @@ namespace TAO
         }
 
       poa_current_impl.object_id(user_id);
-      servant_upcall.user_id (&poa_current_impl.object_id());
+      servant_upcall.user_id (std::addressof (poa_current_impl.object_id()));
 
       // If the POA has the RETAIN policy, the POA looks in the Active
       // Object Map to find if there is a servant associated with the

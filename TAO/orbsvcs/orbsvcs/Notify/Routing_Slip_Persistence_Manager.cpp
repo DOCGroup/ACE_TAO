@@ -3,6 +3,7 @@
 #include "orbsvcs/Notify/Standard_Event_Persistence.h"
 #include "orbsvcs/Notify/Persistent_File_Allocator.h"
 #include "ace/Truncate.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -568,7 +569,7 @@ Routing_Slip_Persistence_Manager::build_chain(
   }
   size_t pos = first_header.put_header(
     *first_block);
-  ACE_Message_Block const* mblk = &data;
+  ACE_Message_Block const* mblk = std::addressof (data);
   remainder = this->fill_block(*first_block, pos, mblk, 0);
   while ((remainder == 0) && (mblk->cont() != nullptr))
   {
@@ -580,7 +581,7 @@ Routing_Slip_Persistence_Manager::build_chain(
     static_cast<TAO_Notify::Routing_Slip_Persistence_Manager::Block_Size> (data_size - remainder);
   first_header.next_overflow = 0;
 
-  Block_Header* prevhdr = &first_header;
+  Block_Header* prevhdr = std::addressof (first_header);
   Persistent_Storage_Block* prevblk = first_block;
 
   while (remainder > 0)
@@ -614,7 +615,7 @@ Routing_Slip_Persistence_Manager::build_chain(
       // only.
       result &= this->allocator_->write(prevblk);
 
-      if (prevhdr != &first_header)
+      if (prevhdr != std::addressof (first_header))
         delete prevhdr;
     }
     prevblk = curblk;
@@ -625,7 +626,7 @@ Routing_Slip_Persistence_Manager::build_chain(
     prevhdr->put_header(*prevblk);
     result &= this->allocator_->write(prevblk);
 
-    if (prevhdr != &first_header)
+    if (prevhdr != std::addressof (first_header))
       delete prevhdr;
   }
   pos = first_header.put_header(
@@ -769,7 +770,7 @@ Routing_Slip_Persistence_Manager::write_first_routing_slip_block(
 void
 Routing_Slip_Persistence_Manager::dllist_push_back()
 {
-  insert_before (&this->factory_->root());
+  insert_before (std::addressof (this->factory_->root()));
 }
 
 void

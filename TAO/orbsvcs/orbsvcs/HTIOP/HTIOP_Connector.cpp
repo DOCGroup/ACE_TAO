@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/HTIOP/HTIOP_Connector.h"
 #include "orbsvcs/HTIOP/HTIOP_Profile.h"
@@ -91,7 +92,7 @@ TAO::HTIOP::Connector::set_validate_endpoint (TAO_Endpoint *endpoint)
    // remote ACE::HTBP::Addr.
    if (remote_address.get_type () != AF_INET &&
        (remote_address.get_htid() == 0 ||
-        ACE_OS::strlen(remote_address.get_htid()) == 0))
+        std::strlen(remote_address.get_htid()) == 0))
      {
        if (TAO_debug_level > 0)
          {
@@ -365,7 +366,7 @@ TAO::HTIOP::Connector::check_prefix (char const *endpoint)
 
   size_t slot = ACE_OS::strchr (endpoint, ':') - endpoint;
 
-  size_t len0 = ACE_OS::strlen (protocol[0]);
+  size_t len0 = std::strlen (protocol[0]);
 
   // Check for the proper prefix in the IOR.  If the proper prefix
   // isn't in the IOR then it is not an IOR we can use.

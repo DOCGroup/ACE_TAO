@@ -15,6 +15,7 @@
 #include "ace/Dev_Poll_Reactor.h"
 #include "ace/Get_Opt.h"
 #include "ace/ACE.h"
+#include <memory>
 
 static const char message[] = "abcdefghijklmnopqrstuvwxyz";
 static constexpr int message_size = 26;
@@ -447,7 +448,7 @@ reference_count_1 (ACE_Reactor_Impl *impl)
   ACE_DEBUG ((LM_DEBUG,
               "\nTesting Reference Counted Event Handler Test 1....\n\n"));
 
-  reference_counted_event_handler_test_1 (&reactor);
+  reference_counted_event_handler_test_1 (std::addressof (reactor));
 }
 
 void
@@ -458,7 +459,7 @@ reference_count_2 (ACE_Reactor_Impl *impl)
   ACE_DEBUG ((LM_DEBUG,
               "\nTesting Reference Counted Event Handler Test 2....\n\n"));
 
-  reference_counted_event_handler_test_2 (&reactor);
+  reference_counted_event_handler_test_2 (std::addressof (reactor));
 }
 
 class Simple_Event_Handler : public ACE_Event_Handler
@@ -604,7 +605,7 @@ simple_event_handler (ACE_Reactor *reactor)
 
       result =
         reactor->register_handler (handler.pipe_.read_handle (),
-                                   &handler,
+                                   std::addressof (handler),
                                    ACE_Event_Handler::READ_MASK);
       if (result != 0)
         ACE_ERROR ((LM_ERROR,
@@ -624,10 +625,10 @@ simple_event_handler (ACE_Reactor *reactor)
                       ACE_TEXT ("%p\n"),
                       ACE_TEXT ("Looking up pipe read handler")));
         else
-          if (result_handler != &handler)
+          if (result_handler != std::addressof (handler))
             ACE_ERROR ((LM_ERROR,
                         ACE_TEXT ("Mismatch: result_handler %@ should be %@\n"),
-                        result_handler, &handler));
+                        result_handler, std::addressof (handler)));
       }
 
       {
@@ -646,11 +647,11 @@ simple_event_handler (ACE_Reactor *reactor)
       {
         ACE_Event_Handler_var result_handler =
           reactor->find_handler (handler.pipe_.read_handle ());
-        if (result_handler.handler () != &handler)
+        if (result_handler.handler () != std::addressof (handler))
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("Mismatch: line %l: result_handler.handler %@ ")
                       ACE_TEXT ("should be %@\n"),
-                      result_handler.handler (), &handler));
+                      result_handler.handler (), std::addressof (handler)));
       }
 
       result =
@@ -754,7 +755,7 @@ simple (ACE_Reactor_Impl *impl)
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\nTesting Simple Event Handler....\n\n")));
 
-  simple_event_handler (&reactor);
+  simple_event_handler (std::addressof (reactor));
 }
 
 class Closed_In_Upcall_Event_Handler : public ACE_Event_Handler
@@ -922,7 +923,7 @@ closed_in_upcall (ACE_Reactor_Impl *impl)
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("\nTesting Closed in Upcall Event Handler....\n\n")));
 
-  closed_in_upcall_event_handler (&reactor);
+  closed_in_upcall_event_handler (std::addressof (reactor));
 }
 
 template <class REACTOR_IMPLEMENTATION>

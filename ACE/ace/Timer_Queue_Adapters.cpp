@@ -19,6 +19,7 @@
 #include "ace/Signal.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_sys_time.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -33,7 +34,7 @@ ACE_Async_Timer_Queue_Adapter<TQ, TYPE>::cancel (long timer_id,
                                            void const **act)
 {
   // Block designated signals.
-  ACE_Sig_Guard sg (&this->mask_);
+  ACE_Sig_Guard sg (std::addressof (this->mask_));
   ACE_UNUSED_ARG (sg);
 
   return this->timer_queue_.cancel (timer_id, act);
@@ -43,7 +44,7 @@ template <class TQ, class TYPE> int
 ACE_Async_Timer_Queue_Adapter<TQ, TYPE>::expire ()
 {
   // Block designated signals.
-  ACE_Sig_Guard sg (&this->mask_);
+  ACE_Sig_Guard sg (std::addressof (this->mask_));
   ACE_UNUSED_ARG (sg);
 
   return this->timer_queue_.expire ();
@@ -77,7 +78,7 @@ ACE_Async_Timer_Queue_Adapter<TQ, TYPE>::schedule (TYPE eh,
   ACE_UNUSED_ARG (interval);
 
   // Block designated signals.
-  ACE_Sig_Guard sg (&this->mask_);
+  ACE_Sig_Guard sg (std::addressof (this->mask_));
   ACE_UNUSED_ARG (sg);
 
   // @@ We still need to implement interval timers...
@@ -109,7 +110,7 @@ ACE_Async_Timer_Queue_Adapter<TQ, TYPE>::ACE_Async_Timer_Queue_Adapter (ACE_Sig_
                      this->mask_,
                      SA_RESTART);
 
-  if (this->sig_handler_.register_handler (SIGALRM, this, &sa) == -1)
+  if (this->sig_handler_.register_handler (SIGALRM, this, std::addressof (sa)) == -1)
     ACELIB_ERROR ((LM_ERROR,
                 ACE_TEXT ("%p\n"),
                 ACE_TEXT ("register_handler")));
@@ -234,7 +235,7 @@ ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::svc ()
 
   // Thread cancellation point, if ACE supports it.
 # if !defined (ACE_LACKS_PTHREAD_CANCEL)
-  ACE_PTHREAD_CLEANUP_PUSH (&this->condition_.mutex ().get_nesting_mutex ());
+  ACE_PTHREAD_CLEANUP_PUSH (std::addressof (this->condition_.mutex ().get_nesting_mutex ()));
 # endif /* ACE_LACKS_PTHREAD_CANCEL */
 
   while (this->active_)
@@ -272,7 +273,7 @@ ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::svc ()
               ACE_Time_Value const tv = this->timer_queue_->gettimeofday () + (tv_earl - tv_curr);
               // ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("waiting until %u.%3.3u secs\n"),
               // tv.sec(), tv.msec()));
-              this->condition_.wait (&tv);
+              this->condition_.wait (std::addressof (tv));
             }
         }
 

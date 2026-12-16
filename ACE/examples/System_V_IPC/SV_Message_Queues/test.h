@@ -1,4 +1,5 @@
 #include "ace/OS_NS_string.h"
+#include <cstring>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -27,7 +28,7 @@ public:
   void user (char user[]) { ACE_OS::strncpy (this->username_, user, 9); }
   char *text () { return this->mtext_; }
   void text (char text[]) { ACE_OS::strncpy (this->mtext_, text, MSGSZ); }
-  int length () { return sizeof *this - sizeof this->mtext_ + ACE_OS::strlen (this->mtext_) + 1; }
+  int length () { return sizeof *this - sizeof this->mtext_ + std::strlen (this->mtext_) + 1; }
 
 protected:
   long  pid_;

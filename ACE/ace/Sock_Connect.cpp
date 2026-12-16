@@ -8,6 +8,7 @@
 #include "ace/ACE.h"
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/OS_NS_netdb.h"
 #include "ace/OS_NS_unistd.h"
@@ -390,7 +391,7 @@ ACE::get_fqdn (ACE_INET_Addr const & addr,
                if (ACE_OS::strchr(*q, '.'))
                  {
                    // we got an FQDN from an alias. use this
-                   if (ACE_OS::strlen (*q) >= len)
+                   if (std::strlen (*q) >= len)
                      // the hostname is too huge to fit into a
                      // buffer of size MAXHOSTNAMELEN
                      // should we check other aliases as well
@@ -416,7 +417,7 @@ ACE::get_fqdn (ACE_INET_Addr const & addr,
    // The canonical name may be an FQDN when we reach here.
    // Alternatively, the canonical name (a non FQDN) may be the best
    // we can do.
-   if (ACE_OS::strlen (hp->h_name) >= len)
+   if (std::strlen (hp->h_name) >= len)
      {
        // The hostname is too large to fit into a buffer of size
        // MAXHOSTNAMELEN.

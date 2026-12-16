@@ -1,5 +1,6 @@
 #include "Constants.h"
 #include <cstring>
+#include <memory>
 
 #include "orbsvcs/Event_Utilities.h"
 #include "orbsvcs/Event/EC_Lifetime_Utils_T.h"
@@ -267,7 +268,7 @@ Heartbeat_Application::register_for_timeouts ()
   ACE_Time_Value timeout_interval (0, 500000);
   ACE_Reactor *reactor = this->orb_->orb_core ()->reactor ();
   if (!reactor
-      || reactor->schedule_timer (&this->timeout_handler_, 0,
+      || reactor->schedule_timer (std::addressof (this->timeout_handler_), 0,
                                   timeout_interval,
                                   timeout_interval) == -1)
     {
@@ -285,7 +286,7 @@ Heartbeat_Application::stop_timeouts ()
 {
   ACE_Reactor *reactor = this->orb_->orb_core ()->reactor ();
   if (!reactor
-      || reactor->cancel_timer (&this->timeout_handler_) == -1)
+      || reactor->cancel_timer (std::addressof (this->timeout_handler_)) == -1)
     {
       ACE_ERROR ((LM_ERROR,
                   "Heartbeat_Application::stop_timeouts - "

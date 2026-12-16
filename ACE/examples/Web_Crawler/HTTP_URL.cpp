@@ -1,5 +1,6 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "URL_Visitor.h"
 #include "Options.h"
 #include "HTTP_URL.h"
@@ -43,7 +44,7 @@ HTTP_URL::send_request ()
 
   // Send the GET command to the connected server.
   if (this->stream ().send_n (cmd_ptr.get (),
-                              ACE_OS::strlen (cmd_ptr.get ()),
+                              std::strlen (cmd_ptr.get ()),
                               const_cast<ACE_Time_Value *>
                                 (OPTIONS::instance ()->timeout ()))  > 0)
     {
@@ -54,7 +55,7 @@ HTTP_URL::send_request ()
       // The complete Host header must be sent.
       ssize_t retval =
         this->stream ().send_n (cmd_ptr.get (),
-                                ACE_OS::strlen (cmd_ptr.get ()),
+                                std::strlen (cmd_ptr.get ()),
                                 const_cast<ACE_Time_Value *>
                                   (OPTIONS::instance ()->timeout ()));
       this->stream ().svc_handler ()->idle (0);

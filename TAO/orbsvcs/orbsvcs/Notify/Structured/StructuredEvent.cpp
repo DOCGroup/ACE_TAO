@@ -1,5 +1,6 @@
 #include "orbsvcs/Log_Macros.h"
 #include <cstring>
+#include <memory>
 #include "orbsvcs/Notify/Structured/StructuredEvent.h"
 #include "orbsvcs/Notify/PropertySeq.h"
 #include "orbsvcs/Notify/Consumer.h"
@@ -9,7 +10,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Notify_StructuredEvent_No_Copy::TAO_Notify_StructuredEvent_No_Copy (CosNotification::StructuredEvent const &notification)
-  : notification_ (&notification), type_ (notification.header.fixed_header.event_type)
+  : notification_ (std::addressof (notification)), type_ (notification.header.fixed_header.event_type)
 {
   CosNotification::PropertySeq const& prop_seq = notification.header.variable_header;
 
@@ -126,7 +127,7 @@ TAO_Notify_StructuredEvent::TAO_Notify_StructuredEvent (CosNotification::Structu
   : TAO_Notify_StructuredEvent_No_Copy (notification)
     , notification_copy (notification)
 {
-  this->notification_ = &notification_copy;
+  this->notification_ = std::addressof (notification_copy);
 }
 
 TAO_Notify_StructuredEvent::~TAO_Notify_StructuredEvent ()

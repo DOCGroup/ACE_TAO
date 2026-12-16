@@ -11,6 +11,7 @@
 #include "ace/Future.h"
 #include "ace/Activation_Queue.h"
 #include "ace/Condition_T.h"
+#include <memory>
 
 #define OUTSTANDING_REQUESTS 20
 
@@ -167,7 +168,7 @@ public:
         tv += ACE_OS::time (nullptr);
 
         // Get the next message
-        ACE_Method_Request *request = this->queue_.dequeue (&tv);
+        ACE_Method_Request *request = this->queue_.dequeue (std::addressof (tv));
         if (request == nullptr)
           {
             shut_down ();
@@ -296,7 +297,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   LongWork workArray[OUTSTANDING_REQUESTS];
   for (int i = 0; i < OUTSTANDING_REQUESTS; i++)
     {
-      workArray[i].attach (&cb);
+      workArray[i].attach (std::addressof (cb));
       ACE_OS::sleep (tv);
       tp.perform (&workArray[i]);
     }

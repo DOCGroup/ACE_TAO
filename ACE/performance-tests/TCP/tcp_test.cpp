@@ -25,6 +25,7 @@
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 // FUZZ: disable check_for_math_include
 #include <math.h>
@@ -262,7 +263,7 @@ int
 Client::shutdown ()
 {
   char const buf = 'S';
-  int n = this->endpoint_.send (&buf, 1u);
+  int n = this->endpoint_.send (std::addressof (buf), 1u);
 
   if (use_reactor)
     {
@@ -326,7 +327,7 @@ Server::Server (ACE_INET_Addr const &addr)
     {
       if (this->endpoint_.set_option (SOL_SOCKET,
                                       SO_SNDBUF,
-                                      (void *) &so_bufsz,
+                                      (void *) std::addressof (so_bufsz),
                                       sizeof (so_bufsz)) == -1
           && errno != ENOTSUP)
         {
@@ -340,7 +341,7 @@ Server::Server (ACE_INET_Addr const &addr)
     {
       if (this->endpoint_.set_option (SOL_SOCKET,
                                       SO_RCVBUF,
-                                      (void *) &so_bufsz,
+                                      (void *) std::addressof (so_bufsz),
                                       sizeof (so_bufsz)) == -1
                && errno != ENOTSUP)
         {

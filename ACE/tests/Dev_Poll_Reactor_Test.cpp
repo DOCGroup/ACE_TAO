@@ -32,6 +32,7 @@
 
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_netdb.h"
+#include <memory>
 
 
 using SVC_HANDLER = ACE_Svc_Handler<ACE_SOCK_Stream, ACE_NULL_SYNCH>;
@@ -467,7 +468,7 @@ server_worker (void *p)
 
   ACE_Dev_Poll_Reactor dp_reactor;
   dp_reactor.restart (true);     // Restart on EINTR
-  ACE_Reactor reactor (&dp_reactor);
+  ACE_Reactor reactor (std::addressof (dp_reactor));
 
   TestAcceptor server;
 
@@ -475,7 +476,7 @@ server_worker (void *p)
   ACE_SET_BITS (flags, ACE_NONBLOCK);  // Enable non-blocking in the
                                        // Svc_Handlers.
 
-  if (server.open (addr, &reactor, flags) != 0)
+  if (server.open (addr, std::addressof (reactor), flags) != 0)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%t) %p\n"),
@@ -518,7 +519,7 @@ run_main (int, ACE_TCHAR *[])
 
   ACE_Dev_Poll_Reactor dp_reactor;
   dp_reactor.restart (true);          // Restart on EINTR
-  ACE_Reactor reactor (&dp_reactor);
+  ACE_Reactor reactor (std::addressof (dp_reactor));
 
   TestConnector client;
 
@@ -526,7 +527,7 @@ run_main (int, ACE_TCHAR *[])
   ACE_SET_BITS (flags, ACE_NONBLOCK);  // Enable non-blocking in the
                                        // Svc_Handlers.
 
-  if (client.open (&reactor, flags) != 0)
+  if (client.open (std::addressof (reactor), flags) != 0)
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("(%t) %p\n"),
                        ACE_TEXT ("Unable to open client service handler")),

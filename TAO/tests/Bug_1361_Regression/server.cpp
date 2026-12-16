@@ -3,6 +3,7 @@
 #include "ace/Get_Opt.h"
 #include "Server_Thread_Pool.h"
 #include "ORB_Task.h"
+#include <memory>
 
 const ACE_TCHAR *ior_output_file = ACE_TEXT("test.ior");
 
@@ -45,7 +46,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         // and fails?), but I'm not in the mood to fight for a more
         // reasonable way to handle allocation errors in ACE.
         ACE_NEW_RETURN (tmp,
-                        Echo_Caller(&callback_pool),
+                        Echo_Caller(std::addressof (callback_pool)),
                         1);
         impl = tmp;
       }

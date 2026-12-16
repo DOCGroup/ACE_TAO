@@ -4,6 +4,7 @@
 #include "TS_Server_Handler.h"
 #include "ace/OS_NS_time.h"
 #include "ace/Signal.h"
+#include <memory>
 
 int
 ACE_TS_Server_Acceptor::parse_args (int argc, ACE_TCHAR *argv[])
@@ -46,7 +47,7 @@ ACE_TS_Server_Acceptor::init (int argc, ACE_TCHAR *argv[])
   // global Reactor...).
   if (this->open (this->service_addr_, ACE_Reactor::instance (),
                   nullptr, nullptr, nullptr,
-                  &this->scheduling_strategy_,
+                  std::addressof (this->scheduling_strategy_),
                   ACE_TEXT ("Time Server"),
                   ACE_TEXT ("ACE time service")) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -195,7 +196,7 @@ ACE_TS_Server_Handler::recv_request ()
 
   // Since Time_Request messages are fixed size, read the entire
   // message in one go.
-  ssize_t const n = this->peer ().recv ((void *) &this->time_request_, bytes_expected);
+  ssize_t const n = this->peer ().recv ((void *) std::addressof (this->time_request_), bytes_expected);
   if (n != bytes_expected)
     {
       switch (n)

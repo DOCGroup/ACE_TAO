@@ -5,6 +5,7 @@
 #include "orbsvcs/FtRtEvent/Utils/resolve_init.h"
 #include "orbsvcs/FtRtecEventCommS.h"
 #include "tao/ORB_Core.h"
+#include <memory>
 
 #if !defined(__ACE_INLINE__)
 #include "orbsvcs/FtRtEvent/Utils/FTEC_Gateway.inl"
@@ -228,12 +229,12 @@ FTEC_Gateway::activate(PortableServer::POA_ptr root_poa)
   ++oid[9];
   activate_object_with_id(impl_->consumer_admin.out(),
     impl_->poa.in(),
-    &impl_->consumer_admin_servant,
+    std::addressof (impl_->consumer_admin_servant),
     oid);
   ++oid[9];
   activate_object_with_id(impl_->supplier_admin.out(),
     impl_->poa.in(),
-    &impl_->supplier_admin_servant,
+    std::addressof (impl_->supplier_admin_servant),
     oid);
 
   return gateway._retn();
@@ -274,7 +275,7 @@ void FTEC_Gateway::push(RtecEventChannelAdmin::ProxyPushConsumer_ptr proxy_consu
   PortableServer::ObjectId_var const object_id =
     impl_->poa->reference_to_id(proxy_consumer);
   FtRtecEventComm::ObjectId** result {};
-  ACE_OS::memcpy(&result, &object_id[0], sizeof(FtRtecEventComm::ObjectId**));
+  ACE_OS::memcpy(std::addressof (result), &object_id[0], sizeof(FtRtecEventComm::ObjectId**));
 
   impl_->ftec->push(**result, data);
 }
@@ -299,11 +300,11 @@ FTEC_Gateway_ConsumerAdmin::obtain_push_supplier ()
 
   FtRtecEventComm::ObjectId local_oid;
   local_oid.length(sizeof(remote_proxy_oid_ptr));
-  ACE_OS::memcpy(&local_oid[0], &remote_proxy_oid_ptr, sizeof(remote_proxy_oid_ptr));
+  ACE_OS::memcpy(&local_oid[0], std::addressof (remote_proxy_oid_ptr), sizeof(remote_proxy_oid_ptr));
 
   RtecEventChannelAdmin::ProxyPushSupplier_ptr result;
   activate_object_with_id(result, impl_->poa.in(),
-                         &impl_->proxy_supplier_servant,
+                         std::addressof (impl_->proxy_supplier_servant),
                          local_oid);
   return result;
 }
@@ -328,11 +329,11 @@ FTEC_Gateway_SupplierAdmin::obtain_push_consumer ()
 
   FtRtecEventComm::ObjectId local_oid;
   local_oid.length(sizeof(remote_proxy_oid_ptr));
-  ACE_OS::memcpy(&local_oid[0], &remote_proxy_oid_ptr, sizeof(remote_proxy_oid_ptr));
+  ACE_OS::memcpy(&local_oid[0], std::addressof (remote_proxy_oid_ptr), sizeof(remote_proxy_oid_ptr));
 
   RtecEventChannelAdmin::ProxyPushConsumer_ptr result;
   activate_object_with_id(result, impl_->poa.in(),
-                          &impl_->proxy_consumer_servant,
+                          std::addressof (impl_->proxy_consumer_servant),
                           local_oid);
   return result;
 }
@@ -348,7 +349,7 @@ get_remote_oid_ptr(CORBA::ORB_ptr orb)
     current->get_object_id();
 
   FtRtecEventComm::ObjectId** result {};
-  ACE_OS::memcpy(&result, &object_id[0], sizeof(FtRtecEventComm::ObjectId**));
+  ACE_OS::memcpy(std::addressof (result), &object_id[0], sizeof(FtRtecEventComm::ObjectId**));
   return result;
 }
 

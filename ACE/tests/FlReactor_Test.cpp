@@ -21,6 +21,7 @@
 #include "ace/SOCK_Connector.h"
 #include "ace/Service_Config.h"
 #include "ace/Thread_Manager.h"
+#include <memory>
 
 #include /**/ <FL/Fl.H>
 #include /**/ <FL/Fl_Window.H>
@@ -224,7 +225,7 @@ int run_main (int argc, ACE_TCHAR *argv[])
   slider.bounds (3, 10);
 
   ACE_FlReactor reactor;
-  ACE_Reactor r (&reactor);
+  ACE_Reactor r (std::addressof (reactor));
 
   Fl_Box *box = new Fl_Box (FL_UP_BOX, 10, 40,
                             window.w () - 20, 30,
@@ -235,7 +236,7 @@ int run_main (int argc, ACE_TCHAR *argv[])
 
   ACE_INET_Addr address;
 
-  if (acceptor.open (address, &r) == -1)
+  if (acceptor.open (address, std::addressof (r)) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "%p\n",
                        "open acceptor"),

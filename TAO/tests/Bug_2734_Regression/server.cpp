@@ -1,4 +1,5 @@
 #include "test_i.h"
+#include <memory>
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 
@@ -59,7 +60,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       Simple_Server_i server_impl (orb.in ());
 
       PortableServer::ObjectId_var id =
-        root_poa->activate_object (&server_impl);
+        root_poa->activate_object (std::addressof (server_impl));
 
       CORBA::Object_var object = root_poa->id_to_reference (id.in ());
 

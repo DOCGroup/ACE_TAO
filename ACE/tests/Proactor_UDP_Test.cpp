@@ -8,6 +8,7 @@
  */
 
 #include "test_config.h"
+#include <memory>
 #include <cstring>
 
 #if defined (ACE_HAS_THREADS) && (defined (ACE_HAS_WIN32_OVERLAPPED_IO) || defined (ACE_HAS_AIO_CALLS))
@@ -1500,7 +1501,7 @@ Client::initiate_write ()
                   ACE_TEXT ("(%t) Client %d requesting close\n"),
                   this->id_));
       ACE_Message_Block *mb =
-        new ACE_Message_Block (ACE_OS::strlen (close_req_msg) + 1);
+        new ACE_Message_Block (std::strlen (close_req_msg) + 1);
       mb->copy (close_req_msg);
       size_t unused;   // Number of bytes sent
       if (this->ws_.send (mb, unused, 0, this->server_addr_) == -1)
@@ -1519,7 +1520,7 @@ Client::initiate_write ()
     }
 
   static size_t const complete_message_length =
-    ACE_OS::strlen (complete_message);
+    std::strlen (complete_message);
 
 #if defined (ACE_WIN32)
 
@@ -1595,7 +1596,7 @@ Client::initiate_read ()
     return -1;
 
   static size_t const complete_message_length =
-    ACE_OS::strlen (complete_message);
+    std::strlen (complete_message);
 
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO)
   ACE_Message_Block *mb1 = 0,
@@ -2024,7 +2025,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
   clients = 10;                   // number of clients
   loglevel = 0;                   // log level : only errors and highlights
   // Default transfer limit 50 messages per Sender
-  xfer_limit = 50 * ACE_OS::strlen (complete_message);
+  xfer_limit = 50 * std::strlen (complete_message);
 
   // Linux kernels up to at least 2.6.9 (RHEL 4) can't do full duplex aio.
 # if defined (ACE_LINUX)
@@ -2106,8 +2107,8 @@ run_main (int argc, ACE_TCHAR *argv[])
       // on IPv6 as well as IPv4, you need to do some work on passing the
       // Session_Data address differently.
       ACE_INET_Addr addr (port, ACE_LOCALHOST, AF_INET);
-      Master master (&test, addr, clients);
-      Connector connector (&test);
+      Master master (std::addressof (test), addr, clients);
+      Connector connector (std::addressof (test));
       int rc = 0;
 
       if (both != 0 || host == nullptr) // Acceptor

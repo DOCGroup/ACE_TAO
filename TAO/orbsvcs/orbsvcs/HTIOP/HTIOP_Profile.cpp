@@ -1,5 +1,6 @@
 #include "orbsvcs/Log_Macros.h"
 #include <cstring>
+#include <memory>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/HTIOP/HTIOP_Profile.h"
 #include "orbsvcs/HTIOP/htiop_endpointsC.h"
@@ -215,8 +216,8 @@ TAO::HTIOP::Profile::do_is_equivalent (TAO_Profile const *other_profile)
     return 0;
 
   // Check endpoints equivalence.
-  TAO::HTIOP::Endpoint const *other_endp = &op->endpoint_;
-  for (TAO::HTIOP::Endpoint *endp = &this->endpoint_;
+  TAO::HTIOP::Endpoint const *other_endp = std::addressof (op->endpoint_);
+  for (TAO::HTIOP::Endpoint *endp = std::addressof (this->endpoint_);
        endp != nullptr;
        endp = endp->next_)
     {
@@ -234,7 +235,7 @@ TAO::HTIOP::Profile::hash (CORBA::ULong max)
 {
   // Get the hashvalue for all endpoints.
   CORBA::ULong hashval = 0;
-  for (TAO::HTIOP::Endpoint *endp = &this->endpoint_;
+  for (TAO::HTIOP::Endpoint *endp = std::addressof (this->endpoint_);
        endp != nullptr;
        endp = endp->next_)
     {
@@ -259,7 +260,7 @@ TAO::HTIOP::Profile::hash (CORBA::ULong max)
 TAO_Endpoint*
 TAO::HTIOP::Profile::endpoint ()
 {
-  return &this->endpoint_;
+  return std::addressof (this->endpoint_);
 }
 
 CORBA::ULong
@@ -286,17 +287,17 @@ TAO::HTIOP::Profile::to_string () const
 
   size_t buflen = (8 /* "corbaloc" */ +
                    1 /* colon separator */ +
-                   ACE_OS::strlen (::the_prefix) +
+                   std::strlen (::the_prefix) +
                    1 /* colon separator */ +
                    1 /* major version */ +
                    1 /* decimal point */ +
                    1 /* minor version */ +
                    1 /* `@' character */ +
-                   ACE_OS::strlen (this->endpoint_.host ()) +
+                   std::strlen (this->endpoint_.host ()) +
                    1 /* colon separator */ +
                    5 /* port number */ +
                    1 /* object key separator */ +
-                   ACE_OS::strlen (key.in ()));
+                   std::strlen (key.in ()));
 
   char * buf = CORBA::string_alloc (static_cast<CORBA::ULong> (buflen));
 
@@ -367,7 +368,7 @@ TAO::HTIOP::Profile::encode_endpoints ()
   HTIOPEndpointSequence endpoints;
   endpoints.length (this->count_);
 
-  TAO::HTIOP::Endpoint const *endpoint = &this->endpoint_;
+  TAO::HTIOP::Endpoint const *endpoint = std::addressof (this->endpoint_);
   for (CORBA::ULong i = 0;
        i < this->count_;
        ++i)

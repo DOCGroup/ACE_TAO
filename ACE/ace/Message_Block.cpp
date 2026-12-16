@@ -8,6 +8,7 @@
 #include "ace/Log_Category.h"
 #include "ace/Malloc_Base.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 
 //#define ACE_ENABLE_TIMEPROBES
 #include "ace/Timeprobe.h"
@@ -102,7 +103,7 @@ ACE_Message_Block::copy (char const *buf)
   // Note that for this to work correct, end() *must* be >= wr_ptr().
   size_t len = this->space ();
 
-  size_t buflen = ACE_OS::strlen (buf) + 1;
+  size_t buflen = std::strlen (buf) + 1;
 
   if (len < buflen)
     {

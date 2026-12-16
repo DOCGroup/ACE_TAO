@@ -26,10 +26,10 @@ CosNotifyFilter::ConstraintInfoSeq*
 TAO_Notify_Tests_RT_Test_Filter::add_constraints (CosNotifyFilter::ConstraintExpSeq const& constraint_list)
 {
   char const* PoolId_prefix = "PoolId = ";
-  size_t poolId_index = ACE_OS::strlen (PoolId_prefix);
+  size_t poolId_index = std::strlen (PoolId_prefix);
 
   char const* LaneId_prefix = "LaneId = ";
-  size_t laneId_index = ACE_OS::strlen (LaneId_prefix);
+  size_t laneId_index = std::strlen (LaneId_prefix);
 
   for (CORBA::ULong i = 0; i < constraint_list.length (); ++i)
     {
@@ -39,7 +39,7 @@ TAO_Notify_Tests_RT_Test_Filter::add_constraints (CosNotifyFilter::ConstraintExp
       // Check Poolid
       if (ACE_OS::strncmp (constraint_list[i].constraint_expr.in (), PoolId_prefix, poolId_index) == 0)
         {
-          if (ACE_OS::strlen (constraint_list[i].constraint_expr) > poolId_index)
+          if (std::strlen (constraint_list[i].constraint_expr) > poolId_index)
             {
               this->expected_pool_id_ = ACE_OS::atoi (&constraint_list[i].constraint_expr[poolId_index]);
 
@@ -50,7 +50,7 @@ TAO_Notify_Tests_RT_Test_Filter::add_constraints (CosNotifyFilter::ConstraintExp
       // Check Poolid
       else if (ACE_OS::strncmp (constraint_list[i].constraint_expr.in (), LaneId_prefix, laneId_index) == 0)
         {
-          if (ACE_OS::strlen (constraint_list[i].constraint_expr) > laneId_index)
+          if (std::strlen (constraint_list[i].constraint_expr) > laneId_index)
             {
               this->expected_lane_id_ = ACE_OS::atoi (&constraint_list[i].constraint_expr[laneId_index]);
 

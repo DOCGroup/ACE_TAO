@@ -1,8 +1,10 @@
 #include "ace/OS_NS_unistd.h"
+#include <cstring>
 
 #include "ace/Monitor_Control/Monitor_Control.h"
 
 #include "examples/Monitor/MC_Test_Utilities.h"
+#include <memory>
 
 #if defined (ACE_HAS_MONITOR_FRAMEWORK) && (ACE_HAS_MONITOR_FRAMEWORK == 1)
 
@@ -79,7 +81,7 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
   char const *msg = "Hidely Ho!";
 
   /// Run the monitor checker in a separate thread.
-  Monitor_Checker monitor_checker (&monitored_queue);
+  Monitor_Checker monitor_checker (std::addressof (monitored_queue));
   monitor_checker.activate ();
 
   for (int i = 0; i < 10; ++i)
@@ -90,7 +92,7 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
       /// 4 of them.
       if (i < 6)
         {
-          mb = new ACE_Message_Block (ACE_OS::strlen (msg) + 1);
+          mb = new ACE_Message_Block (std::strlen (msg) + 1);
           mb->copy (msg);
           monitored_queue.enqueue_tail (mb);
         }

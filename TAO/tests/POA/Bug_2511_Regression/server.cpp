@@ -8,6 +8,7 @@
  */
 #include "testS.h"
 #include <cstring>
+#include <memory>
 #include "tao/PortableServer/ServantLocatorC.h"
 #include "tao/CDR.h"
 
@@ -93,7 +94,7 @@ Servant_Locator::preinvoke (PortableServer::ObjectId const &oid,
   if (std::strcmp (op, "normal") == 0)
     {
       ACE_DEBUG ((LM_DEBUG, "returning servant\n"));
-      return &this->servant_;
+      return std::addressof (this->servant_);
     }
   else if (std::strcmp (op, "exceptional") == 0)
     {

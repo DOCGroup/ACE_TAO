@@ -11,6 +11,7 @@
 // It is also manifested by the result() call in the same way.
 
 #include "TestS.h"
+#include <cstring>
 #include "ace/Get_Opt.h"
 #include "ace/IOStream.h"
 #include "tao/PI/PI.h"
@@ -18,6 +19,7 @@
 #include "tao/ORBInitializer_Registry.h"
 #include "tao/PortableServer/Root_POA.h"
 #include "tao/LocalObject.h"
+#include <memory>
 
 const ACE_TCHAR *ior_output_file = ACE_TEXT ("test.ior");
 
@@ -101,7 +103,7 @@ public:
       ACE_DEBUG( (LM_INFO, "* Incorrect nullptr string given for parameter a\n"));
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
     }
-    if (1 != ACE_OS::strlen( a ))
+    if (1 != std::strlen( a ))
     {
       ACE_DEBUG( (LM_INFO, "* Incorrect string length for parameter a\n"));
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
@@ -116,7 +118,7 @@ public:
       ACE_DEBUG( (LM_INFO, "* Incorrect nullptr string given for parameter c\n"));
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
     }
-    if (1 != ACE_OS::strlen( c ))
+    if (1 != std::strlen( c ))
     {
       ACE_DEBUG( (LM_INFO, "* Incorrect string length for parameter c\n"));
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
@@ -180,7 +182,7 @@ public:
       ACE_DEBUG( (LM_INFO, "* Incorrect nullptr string given for parameter a\n"));
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
     }
-    if (1 != ACE_OS::strlen( a.val.in() ))
+    if (1 != std::strlen( a.val.in() ))
     {
       ACE_DEBUG( (LM_INFO, "* Incorrect string length for parameter a\n"));
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
@@ -195,7 +197,7 @@ public:
       ACE_DEBUG( (LM_INFO, "* Incorrect nullptr string given for parameter c\n"));
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
     }
-    if (1 != ACE_OS::strlen( c.val.in() ))
+    if (1 != std::strlen( c.val.in() ))
     {
       ACE_DEBUG( (LM_INFO, "* Incorrect string length for parameter c\n"));
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
@@ -782,7 +784,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     FooImpl
       phooey;
     PortableServer::ObjectId_var
-      phooeyId= rootPOA->activate_object( &phooey );
+      phooeyId= rootPOA->activate_object( std::addressof (phooey) );
     CORBA::Object_var
       phooeyObj= rootPOA->id_to_reference( phooeyId.in() );
     CORBA::String_var

@@ -159,7 +159,7 @@ test_callbacks ()
   logger.verbose (true);
 
   // Set the callback object.
-  ACE_LOG_MSG->msg_callback (&logger);
+  ACE_LOG_MSG->msg_callback (std::addressof (logger));
 
   // This message should show up via the Logger callback.
   ACE_DEBUG ((LM_DEBUG,
@@ -382,7 +382,7 @@ test_acelib_category()
 
   Log_Count  counter;
 
-  ACE_LOG_MSG->msg_callback (&counter);
+  ACE_LOG_MSG->msg_callback (std::addressof (counter));
 
   // Disable the LM_DEBUG and LM_INFO messages.
   u_long priority_mask =
@@ -480,7 +480,7 @@ test_ostream ()
 
   OFSTREAM *old_stream = ace_file_stream::instance ()->output_file ();
   // Set the ostream.
-  ACE_LOG_MSG->msg_ostream (&myostream);
+  ACE_LOG_MSG->msg_ostream (std::addressof (myostream));
 
   // This message should show up in the ostream.
   ACE_DEBUG ((LM_DEBUG,
@@ -763,7 +763,7 @@ test_format_specs ()
 
   Log_Spec_Verify  verifier;
 
-  ACE_LOG_MSG->msg_callback (&verifier);
+  ACE_LOG_MSG->msg_callback (std::addressof (verifier));
   ACE_LOG_MSG->clr_flags (ACE_Log_Msg::VERBOSE_LITE);
   ACE_LOG_MSG->clr_flags (ACE_Log_Msg::VERBOSE);
   ACE_LOG_MSG->linenum (42);
@@ -807,10 +807,10 @@ test_format_specs ()
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("l6:%D\n")));
   ACE_Time_Value tv = ACE_OS::gettimeofday ();
   tv += ACE_Time_Value (25*60*60); // + 25 hours
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("l6:%#D\n"), &tv));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("l6:%#D\n"), std::addressof (tv)));
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("l6:%T\n")));
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("l6:%#T\n"), &tv));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("l6:%#T\n"), std::addressof (tv)));
 
   ACE_TCHAR expected_handle[64];
   ACE_TCHAR expected_invalid_handle[64];

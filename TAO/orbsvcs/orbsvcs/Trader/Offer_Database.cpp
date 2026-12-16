@@ -4,6 +4,7 @@
 #include "orbsvcs/Trader/Offer_Database.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -283,7 +284,7 @@ TAO_Offer_Database<LOCK_TYPE>::
 generate_offer_id (char const *service_type_name, CORBA::ULong id)
 {
   // holds final id string.
-  size_t total_size = 16 + ACE_OS::strlen (service_type_name);
+  size_t total_size = 16 + std::strlen (service_type_name);
 
   // hold portions of id string.
   CosTrading::OfferId offer_id =

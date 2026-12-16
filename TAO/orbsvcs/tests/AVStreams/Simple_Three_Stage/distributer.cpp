@@ -1,6 +1,7 @@
 #include "distributer.h"
 #include "ace/Get_Opt.h"
 #include "orbsvcs/AV/Protocol_Factory.h"
+#include <memory>
 
 // An Unmanaged_Singleton is used to avoid static object destruction
 // order related problems since the underlying singleton object
@@ -14,7 +15,7 @@ Distributer_Sender_StreamEndPoint::get_callback (char const *,
 {
   // Create and return the sender application callback to AVStreams
   // for further upcalls.
-  callback = &this->callback_;
+  callback = std::addressof (this->callback_);
   return 0;
 }
 
@@ -35,7 +36,7 @@ Distributer_Receiver_StreamEndPoint::get_callback (char const *,
 {
   // Create and return the receiver application callback to AVStreams
   // for further upcalls.
-  callback = &this->callback_;
+  callback = std::addressof (this->callback_);
   return 0;
 }
 
@@ -191,7 +192,7 @@ Distributer::init (int /*argc*/,
     CORBA::string_dup (receiver_entry.entry_to_string ());
 
   ACE_NEW_RETURN (this->distributer_sender_mmdevice_,
-                  TAO_MMDevice (&this->sender_endpoint_strategy_),
+                  TAO_MMDevice (std::addressof (this->sender_endpoint_strategy_)),
                   -1);
 
   // Servant Reference Counting to manage lifetime
@@ -202,7 +203,7 @@ Distributer::init (int /*argc*/,
     this->distributer_sender_mmdevice_->_this ();
 
   ACE_NEW_RETURN (this->distributer_receiver_mmdevice_,
-                  TAO_MMDevice (&this->receiver_endpoint_strategy_),
+                  TAO_MMDevice (std::addressof (this->receiver_endpoint_strategy_)),
                   -1);
 
   // Servant Reference Counting to manage lifetime

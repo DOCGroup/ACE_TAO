@@ -11,6 +11,7 @@
 #include "orbsvcs/Sched/Reconfig_Sched_Utils.h"
 
 #include "orbsvcs/Time_Utilities.h"
+#include <memory>
 
 
 
@@ -185,7 +186,7 @@ TAO_RT_Info_Tuple::operator < (TAO_RT_Info_Tuple const &t)
 
 TAO_Reconfig_Scheduler_Entry::
 TAO_Reconfig_Scheduler_Entry (TAO_RT_Info_Ex &rt_info)
-  : actual_rt_info_ (&rt_info),
+  : actual_rt_info_ (std::addressof (rt_info)),
     fwd_dfs_status_ (NOT_VISITED),
     rev_dfs_status_ (NOT_VISITED),
     fwd_discovered_ (-1),
@@ -314,13 +315,13 @@ insert_tuple (TAO_RT_Info_Tuple &tuple,
     {
       this->orig_tuple_period_sum_ += tuple.period;
       ++this->orig_tuple_count_;
-      return (this->orig_tuple_subset_.insert (&tuple) < 0) ? -1 : 0;
+      return (this->orig_tuple_subset_.insert (std::addressof (tuple)) < 0) ? -1 : 0;
     }
   else
     {
       this->prop_tuple_period_sum_ += tuple.period;
       ++this->prop_tuple_count_;
-      return (this->prop_tuple_subset_.insert (&tuple) < 0) ? -1 : 0;
+      return (this->prop_tuple_subset_.insert (std::addressof (tuple)) < 0) ? -1 : 0;
     }
 }
 

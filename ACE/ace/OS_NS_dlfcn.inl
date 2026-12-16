@@ -2,6 +2,7 @@
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_fcntl.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_unistd.h"
 #include "ace/Default_Constants.h"
 #include "ace/os_include/os_fcntl.h"
@@ -167,7 +168,7 @@ ACE_OS::dlsym (ACE_SHLIB_HANDLE handle,
 # if defined (ACE_HAS_SVR4_DYNAMIC_LINKING)
 
 #   if defined (ACE_USES_ASM_SYMBOL_IN_DLSYM)
-  int const l = ACE_OS::strlen (symbolname) + 2;
+  int const l = std::strlen (symbolname) + 2;
   char *asm_symbolname {};
   ACE_NEW_RETURN (asm_symbolname, char[l], nullptr);
   ACE_OS::strcpy (asm_symbolname, "_") ;

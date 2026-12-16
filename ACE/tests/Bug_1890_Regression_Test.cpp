@@ -109,7 +109,7 @@ run_main (int, ACE_TCHAR *[])
   Timer * timer = new Timer;
 
   // Initialize the timer and register with the reactor
-  if (-1 == timer->open (&reactor))
+  if (-1 == timer->open (std::addressof (reactor)))
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),
@@ -227,7 +227,7 @@ Timer::close()
 {
   for (int i = 0; i != nhandlers; ++i)
     {
-      this->reactor ()->remove_handler (&handler_[i],
+      this->reactor ()->remove_handler (std::addressof (handler_[i]),
                                         ACE_Event_Handler::ALL_EVENTS_MASK |
                                         ACE_Event_Handler::DONT_CALL);
     }
@@ -306,7 +306,7 @@ Timer::remove_some_handlers()
         }
     }
 
-  if (-1 == reactor()->register_handler(&special_handler(),
+  if (-1 == reactor()->register_handler(std::addressof (special_handler()),
                                         ACE_Event_Handler::ALL_EVENTS_MASK))
     {
       ACE_ERROR ((LM_ERROR,
