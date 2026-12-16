@@ -437,6 +437,25 @@ test_concurrent (ACE_TCHAR const *prog,
 }
 
 static void
+test_address_constructors ()
+{
+  ACE_MEM_Addr const ephemeral;
+  ACE_TEST_ASSERT (ephemeral.get_local_addr ().get_port_number () == 0);
+  ACE_TEST_ASSERT (ephemeral.get_remote_addr ().get_port_number () == 0);
+
+  ACE_MEM_Addr const numeric (1234);
+  ACE_MEM_Addr const text (ACE_TEXT ("1234"));
+  ACE_TEST_ASSERT (numeric.get_port_number () == 1234);
+  ACE_TEST_ASSERT (text.get_local_addr ().get_port_number () == numeric.get_local_addr ().get_port_number ());
+  ACE_TEST_ASSERT (text.get_remote_addr ().get_port_number () == numeric.get_remote_addr ().get_port_number ());
+
+  ACE_MEM_Addr copy (text);
+  ACE_TEST_ASSERT (copy == text);
+  copy.set_port_number (5678);
+  ACE_TEST_ASSERT (copy != text && text.get_port_number () == 1234);
+}
+
+static void
 test_same_host ()
 {
   ACE_MEM_Addr address;
@@ -461,6 +480,7 @@ run_main (int argc, ACE_TCHAR *argv[])
       // This is the "master" process.
 
       ACE_START_TEST (ACE_TEXT ("MEM_Stream_Test"));
+      test_address_constructors ();
       test_same_host ();
 #ifndef ACE_LACKS_ACCEPT
       create_reactor ();

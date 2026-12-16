@@ -20,28 +20,22 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_ALLOC_HOOK_DEFINE(ACE_MEM_Addr)
 
-/// Transform the current address into string format.
 ACE_MEM_Addr::ACE_MEM_Addr ()
-  : ACE_Addr (AF_INET, sizeof (ACE_MEM_Addr))
+  : ACE_MEM_Addr (u_short {})
 {
-  // ACE_TRACE ("ACE_MEM_Addr::ACE_MEM_Addr");
-  this->initialize_local (0);
 }
 
 ACE_MEM_Addr::ACE_MEM_Addr (ACE_MEM_Addr const &sa)
-  : ACE_Addr (AF_INET, sizeof (ACE_MEM_Addr))
+  : ACE_Addr (AF_INET, sizeof (ACE_MEM_Addr)),
+    external_ (sa.external_),
+    internal_ (sa.internal_)
 {
   ACE_TRACE ("ACE_MEM_Addr::ACE_MEM_Addr");
-  this->external_.set (sa.external_);
-  this->internal_.set (sa.internal_);
 }
 
 ACE_MEM_Addr::ACE_MEM_Addr (ACE_TCHAR const port_number[])
-  : ACE_Addr (AF_INET, sizeof (ACE_MEM_Addr))
+  : ACE_MEM_Addr (static_cast<u_short> (ACE_OS::strtoul (port_number, nullptr, 10)))
 {
-  ACE_TRACE ("ACE_MEM_Addr::ACE_MEM_Addr");
-  u_short const pn = static_cast<u_short> (ACE_OS::strtoul (port_number, nullptr, 10));
-  this->initialize_local (pn);
 }
 
 ACE_MEM_Addr::ACE_MEM_Addr (u_short port_number)
