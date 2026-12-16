@@ -19,6 +19,7 @@
 #include "ace/Truncate.h"
 
 #include <cstring>
+#include <iterator>
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
 # include "ace/Malloc_Base.h"
@@ -55,30 +56,23 @@ ACE_INET_Addr::addr_to_string (ACE_TCHAR s[],
       return -1;
     }
 
-  size_t total_len =
-    std::strlen (hoststr)
-    + 5 // strlen ("65535"), Assuming the max port number.
-    + 1 // sizeof (':'), addr/port sep
-    + 1; // sizeof ('\0'), terminating NUL
-  ACE_TCHAR const *format = ACE_TEXT("%") ACE_TEXT_PRIs ACE_TEXT(":%d");
+  ACE_TCHAR const *format = ACE_TEXT ("%") ACE_TEXT_PRIs ACE_TEXT (":%d");
 #if defined (ACE_HAS_IPV6)
   if (std::strchr (hoststr, ':') != nullptr)
     {
-      total_len += 2; // strlen ("[]") IPv6 addr frames
-      format = ACE_TEXT("[%") ACE_TEXT_PRIs ACE_TEXT("]:%d");
+      format = ACE_TEXT ("[%") ACE_TEXT_PRIs ACE_TEXT ("]:%d");
     }
-#endif // ACE_HAS_IPV6
+#endif
 
-  if (size < total_len)
+  ACE_TCHAR formatted[MAXHOSTNAMELEN + sizeof ("[]:65535")];
+  size_t const capacity = std::size (formatted);
+  int const count = ACE_OS::snprintf (formatted, capacity, format,
+                                      ACE_TEXT_CHAR_TO_TCHAR (hoststr), this->get_port_number ());
+  if (count < 0 || static_cast<size_t> (count) >= capacity || static_cast<size_t> (count) >= size)
     {
       return -1;
     }
-  else
-    {
-      ACE_OS::snprintf (s, size, format,
-                        ACE_TEXT_CHAR_TO_TCHAR (hoststr),
-                        this->get_port_number ());
-    }
+  std::memcpy (s, formatted, (static_cast<size_t> (count) + 1) * sizeof (ACE_TCHAR));
   return 0;
 }
 

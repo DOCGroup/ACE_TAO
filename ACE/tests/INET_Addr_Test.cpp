@@ -17,6 +17,7 @@
 #include "ace/OS_NS_unistd.h"
 
 #include <cstring>
+#include <iterator>
 
 // Make sure that ACE_Addr::addr_type_ is the same
 // as the family of the inet_addr_.
@@ -128,7 +129,7 @@ static bool test_multiple ()
   do
     {
       ++count;      // If lookup succeeded, there's at least one
-      ntp.addr_to_string (addr_string, sizeof (addr_string));
+      ntp.addr_to_string (addr_string, std::size (addr_string));
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("IPv4 %B: %s\n"), count, addr_string));
     }
   while (ntp.next ());
@@ -145,7 +146,7 @@ static bool test_multiple ()
   do
     {
       ++count;      // If lookup succeeded, there's at least one
-      ntp6.addr_to_string (addr_string, sizeof (addr_string));
+      ntp6.addr_to_string (addr_string, std::size (addr_string));
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("IPv6 %B: %s\n"), count, addr_string));
     }
   while (ntp6.next ());
@@ -223,6 +224,13 @@ int run_main (int, ACE_TCHAR *[])
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Mismatch on local IP addr\n")));
       status = 1;
     }
+
+  ACE_TCHAR formatted[sizeof ("0.0.0.0:80")];
+  ACE_TEST_ASSERT (local_addr.addr_to_string (formatted, std::size (formatted)) == 0);
+  ACE_TEST_ASSERT (ACE_OS::strcmp (formatted, ACE_TEXT ("0.0.0.0:80")) == 0);
+  formatted[0] = ACE_TEXT ('!');
+  ACE_TEST_ASSERT (local_addr.addr_to_string (formatted, std::size (formatted) - 1) == -1);
+  ACE_TEST_ASSERT (formatted[0] == ACE_TEXT ('!'));
 
   // Assignment constructor
   ACE_INET_Addr const local_addr2 (local_addr);
