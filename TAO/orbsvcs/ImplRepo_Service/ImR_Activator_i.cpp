@@ -428,23 +428,25 @@ ImR_Activator_i::kill_server (char const *name, CORBA::Long lastpid, CORBA::Shor
                      name, lastpid));
     }
   pid_t const lpid = static_cast<pid_t>(lastpid);
-  pid_t pid = 0;
-  bool found = false;
-  int result = -1;
-  for (ProcessMap::iterator iter = process_map_.begin();
-       !found && iter != process_map_.end (); ++iter)
+  ProcessMap::ENTRY *requested {};
+  bool found = this->process_map_.find (lpid, requested) == 0 && requested->item () == name;
+  pid_t pid = lpid;
+  if (!found)
     {
-      if (iter->item () == name)
+      for (ProcessMap::ENTRY const &entry : this->process_map_)
         {
-          pid = iter->key ();
-          found = pid == lpid;
+          if (entry.item () == name)
+            {
+              pid = entry.key ();
+            }
+        }
+      if (pid == 0)
+        {
+          pid = lpid;
         }
     }
-  if (!found && pid == 0)
-    {
-      pid = lpid;
-    }
 
+  int result = -1;
 #if defined (ACE_WIN32)
   found = false; // sigchild apparently doesn't work on windows
 #endif
