@@ -91,7 +91,7 @@ namespace ACE_TMCast
       LinkListener* obj = reinterpret_cast<LinkListener*> (arg);
 
       obj->execute ();
-      return 0;
+      return ACE_THR_FUNC_RETURN_NULL;
     }
 
     void

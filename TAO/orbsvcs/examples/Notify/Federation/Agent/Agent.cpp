@@ -77,7 +77,7 @@ private:
   {
     Agent* a = reinterpret_cast<Agent*> (arg);
     a->tracker ();
-    return 0;
+    return ACE_THR_FUNC_RETURN_NULL;
   }
 
   void

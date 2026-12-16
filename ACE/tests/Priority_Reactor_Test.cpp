@@ -166,7 +166,7 @@ Write_Handler::svc ()
 #if !defined (ACE_LACKS_FORK) || defined (ACE_HAS_THREADS)
 
 // Execute the client tests.
-void *
+ACE_THR_FUNC_RETURN
 client (void *arg)
 {
   ACE_INET_Addr *connection_addr =
@@ -209,14 +209,14 @@ client (void *arg)
 
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%P|%t) finishing client\n")));
-          return nullptr;
+          return ACE_THR_FUNC_RETURN_NULL;
         }
     }
 
   ACE_ERROR ((LM_ERROR,
               ACE_TEXT ("(%P|%t) failed to connect after %d retries\n"),
               max_retries));
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 #endif

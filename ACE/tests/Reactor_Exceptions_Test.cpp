@@ -100,7 +100,7 @@ public:
 };
 
 #if defined (ACE_HAS_THREADS)
-static void*
+static ACE_THR_FUNC_RETURN
 worker (void*)
 {
   ACE_Reactor::instance ()->owner (ACE_OS::thr_self ());
@@ -112,7 +112,7 @@ worker (void*)
         break;
       }
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 #endif /* ACE_HAS_THREADS */
 

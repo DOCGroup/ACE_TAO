@@ -57,7 +57,7 @@ Pseudo_Barrier::wait ()
     return this->event_.wait ();
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 worker (void *arg)
 {
   Pseudo_Barrier &thread_barrier = *(Pseudo_Barrier *) arg;
@@ -76,7 +76,7 @@ worker (void *arg)
 
   ACE_DEBUG ((LM_DEBUG, "(%t) dying\n"));
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int

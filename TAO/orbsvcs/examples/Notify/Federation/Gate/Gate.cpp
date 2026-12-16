@@ -87,7 +87,7 @@ tracker_thunk (void* arg)
 {
   Gate* a = reinterpret_cast<Gate*> (arg);
   a->tracker ();
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 void Gate::

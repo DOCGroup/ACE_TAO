@@ -19,7 +19,7 @@ static int remote = 0;
 static int reads = 4;
 static int write_sleep = 0;
 
-static void *
+static ACE_THR_FUNC_RETURN
 run_thread (void *vp)
 {
   for (int x = 0; x < iterations; x++)
@@ -35,7 +35,7 @@ run_thread (void *vp)
                 goto READ_DEADLOCK;
               }
             else
-              return 0;
+              return ACE_THR_FUNC_RETURN_NULL;
           }
 
           ACE_DEBUG ((LM_DEBUG, "(%t) rlock acquired.\n"));
@@ -63,7 +63,7 @@ run_thread (void *vp)
     }
 
   ACE_DEBUG ((LM_DEBUG, "(%t) thread exiting.\n"));
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 static int

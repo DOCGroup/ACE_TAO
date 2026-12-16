@@ -91,7 +91,7 @@ validate_connection (CORBA::Object_ptr object)
     }
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 MTTEST (void *args)
 {
   ACE_CString &ior = *(ACE_CString*)args;
@@ -128,10 +128,10 @@ MTTEST (void *args)
   catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught in main");
-      return 0;
+      return ACE_THR_FUNC_RETURN_NULL;
     }
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int

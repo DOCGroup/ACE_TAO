@@ -9,7 +9,7 @@
 
 ACE_Thread_Manager thr_mgr;
 
-void *
+ACE_THR_FUNC_RETURN
 read_file (void *fd)
 {
   ACE_TLI_Stream stream;
@@ -35,7 +35,7 @@ read_file (void *fd)
   if (stream.close () == -1)
     ACE_OS::t_error ("stream.close error");
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int
