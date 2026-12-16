@@ -392,12 +392,10 @@ ACE_OS::cond_timedwait (ACE_cond_t *cv,
 
 #   if defined (ACE_HAS_PTHREADS)
 
-  ACE_OSCALL (ACE_ADAPT_RETVAL (timeout == nullptr
-                                ? pthread_cond_wait (cv, external_mutex)
-                                : pthread_cond_timedwait (cv, external_mutex,
-                                                            (ACE_TIMESPEC_PTR) &ts),
-                                result),
-              int, result);
+  result = ACE_ADAPT_RETVAL (timeout == nullptr
+                             ? pthread_cond_wait (cv, external_mutex)
+                             : pthread_cond_timedwait (cv, external_mutex, (ACE_TIMESPEC_PTR) &ts),
+                             result);
   // We need to adjust this to make the POSIX return
   // values consistent.  EAGAIN is from Pthreads DRAFT4
   if (result == -1 &&
@@ -419,11 +417,7 @@ ACE_OS::cond_timedwait (ACE_cond_t *cv,
         }
     }
 
-  ACE_OSCALL (ACE_ADAPT_RETVAL (::SleepConditionVariableCS (cv, &external_mutex->thr_mutex_, msec_timeout),
-                                result),
-              int, result);
-
-  return result;
+  return ACE_ADAPT_RETVAL (::SleepConditionVariableCS (cv, &external_mutex->thr_mutex_, msec_timeout), result);
 #   endif /* ACE_HAS_PTHREADS */
   if (timeout != nullptr)
     {
@@ -2199,10 +2193,8 @@ ACE_OS::sema_wait (ACE_sema_t *s, ACE_Time_Value &tv)
   ACE_OS_TRACE ("ACE_OS::sema_wait");
 # if defined (ACE_HAS_POSIX_SEM)
 #   if defined (ACE_HAS_POSIX_SEM_TIMEOUT)
-  int rc;
-  timespec_t ts;
-  ts = tv; // Calls ACE_Time_Value::operator timespec_t().
-  ACE_OSCALL (::sem_timedwait (s->sema_, &ts), int, rc);
+  timespec_t ts = tv;
+  int const rc = ::sem_timedwait (s->sema_, &ts);
   if (rc == -1 && errno == ETIMEDOUT)
     {
       errno = ETIME;  /* POSIX returns ETIMEDOUT but we need ETIME */
