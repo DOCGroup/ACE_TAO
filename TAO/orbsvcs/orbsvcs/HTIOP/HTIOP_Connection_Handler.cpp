@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <iterator>
 #include "orbsvcs/HTIOP/HTIOP_Connection_Handler.h"
 
 #include "orbsvcs/HTIOP/HTIOP_Transport.h"
@@ -105,15 +106,11 @@ TAO::HTIOP::Connection_Handler::open (void*)
     {
       if (TAO_debug_level > 0)
         {
-          ACE_TCHAR remote_as_string[MAXHOSTNAMELEN + 16];
-          ACE_TCHAR local_as_string[MAXHOSTNAMELEN + 16];
+          ACE_TCHAR remote_as_string[MAXHOSTNAMELEN + 16] {};
+          ACE_TCHAR local_as_string[MAXHOSTNAMELEN + 16] {};
 
-          (void) remote_addr.addr_to_string (remote_as_string,
-                                             sizeof(remote_as_string),
-                                             0);
-          (void) local_addr.addr_to_string (local_as_string,
-                                            sizeof(local_as_string),
-                                            0);
+          (void) remote_addr.addr_to_string (remote_as_string, std::size (remote_as_string), 0);
+          (void) local_addr.addr_to_string (local_as_string, std::size (local_as_string), 0);
           ORBSVCS_ERROR ((LM_ERROR,
                       ACE_TEXT("TAO(%P|%t) - TAO::HTIOP::Connection_Handler::open, ")
                       ACE_TEXT("Holy Cow! The remote addr and ")
@@ -128,7 +125,7 @@ TAO::HTIOP::Connection_Handler::open (void*)
       ACE_TCHAR client[MAXHOSTNAMELEN + 16];
 
       // Verify that we can resolve the peer hostname.
-      if (remote_addr.addr_to_string (client, sizeof (client), 0) == -1)
+      if (remote_addr.addr_to_string (client, std::size (client), 0) == -1)
       {
         return -1;
       }

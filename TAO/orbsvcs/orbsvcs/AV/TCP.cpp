@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <iterator>
 #include "orbsvcs/AV/TCP.h"
 #include "orbsvcs/AV/AVStreams_i.h"
 
@@ -674,9 +675,9 @@ TAO_AV_TCP_Flow_Handler::open (void * /*arg*/)
     return -1;
   }
 
-  ACE_TCHAR server[MAXHOSTNAMELEN + 16];
+  ACE_TCHAR server[MAXHOSTNAMELEN + 16] {};
 
-  (void) addr.addr_to_string (server, sizeof (server));
+  (void) addr.addr_to_string (server, std::size (server));
 
   if (TAO_debug_level > 0)
   {

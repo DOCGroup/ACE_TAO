@@ -1,4 +1,5 @@
 #include "tao/Strategies/SHMIOP_Connection_Handler.h"
+#include <iterator>
 
 #if defined (TAO_HAS_SHMIOP) && (TAO_HAS_SHMIOP != 0)
 
@@ -146,7 +147,7 @@ TAO_SHMIOP_Connection_Handler::open (void*)
     }
 
   // Verify that we can resolve the peer hostname.
-  else if (addr.addr_to_string (local_as_string, sizeof (local_as_string)) == -1)
+  else if (addr.addr_to_string (local_as_string, std::size (local_as_string)) == -1)
     {
       return -1;
     }

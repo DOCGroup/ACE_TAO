@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <iterator>
 #include "orbsvcs/SSLIOP/SSLIOP_Connection_Handler.h"
 #include "orbsvcs/SSLIOP/SSLIOP_Endpoint.h"
 #include "orbsvcs/SSLIOP/SSLIOP_Util.h"
@@ -197,13 +198,11 @@ TAO::SSLIOP::Connection_Handler::open (void *)
     {
       if (TAO_debug_level > 0)
         {
-          ACE_TCHAR remote_as_string[MAXHOSTNAMELEN + 16];
-          ACE_TCHAR local_as_string[MAXHOSTNAMELEN + 16];
+          ACE_TCHAR remote_as_string[MAXHOSTNAMELEN + 16] {};
+          ACE_TCHAR local_as_string[MAXHOSTNAMELEN + 16] {};
 
-          (void) remote_addr.addr_to_string (remote_as_string,
-                                             sizeof (remote_as_string) / sizeof (ACE_TCHAR));
-          (void) local_addr.addr_to_string (local_as_string,
-                                            sizeof (local_as_string) / sizeof (ACE_TCHAR));
+          (void) remote_addr.addr_to_string (remote_as_string, std::size (remote_as_string));
+          (void) local_addr.addr_to_string (local_as_string, std::size (local_as_string));
           ORBSVCS_ERROR ((LM_ERROR,
                       ACE_TEXT("TAO(%P|%t) - TAO::SSLIOP::Connection_Handler::open, ")
                       ACE_TEXT("Holy Cow! The remote addr and ")
@@ -219,8 +218,7 @@ TAO::SSLIOP::Connection_Handler::open (void *)
       ACE_TCHAR client[MAXHOSTNAMELEN + 16];
 
       // Verify that we can resolve the peer hostname.
-      if (remote_addr.addr_to_string (client,
-                                      sizeof (client) / sizeof (ACE_TCHAR)) == -1)
+      if (remote_addr.addr_to_string (client, std::size (client)) == -1)
       {
         ACE_OS::strcpy (client, ACE_TEXT("*unable to obtain*"));
       }
@@ -232,8 +230,7 @@ TAO::SSLIOP::Connection_Handler::open (void *)
                   this->peer ().get_handle ()));
 
       // Verify that we can resolve our hostname.
-      if (local_addr.addr_to_string (client,
-                                      sizeof (client) / sizeof (ACE_TCHAR)) == -1)
+      if (local_addr.addr_to_string (client, std::size (client)) == -1)
       {
         ACE_OS::strcpy (client, ACE_TEXT("*unable to obtain*"));
       }

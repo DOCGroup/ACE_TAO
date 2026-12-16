@@ -9,6 +9,7 @@
  */
 
 #include "test_config.h"
+#include <iterator>
 
 #include <cstring>
 #include <memory>
@@ -759,7 +760,7 @@ void
 Server::addresses (ACE_INET_Addr const & peer, ACE_INET_Addr const &)
 {
   ACE_TCHAR str[256];
-  if (0 == peer.addr_to_string (str, sizeof (str) / sizeof (ACE_TCHAR)))
+  if (0 == peer.addr_to_string (str, std::size (str)))
   {
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("(%t) Server %d connection from %s\n"),
@@ -1299,7 +1300,7 @@ void
 Client::addresses (ACE_INET_Addr const & /* peer */, ACE_INET_Addr const & local)
 {
   ACE_TCHAR str[256];
-  if (0 == local.addr_to_string (str, sizeof (str) / sizeof (ACE_TCHAR)))
+  if (0 == local.addr_to_string (str, std::size (str)))
   {
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("(%t) Client %d connected on %s\n"),

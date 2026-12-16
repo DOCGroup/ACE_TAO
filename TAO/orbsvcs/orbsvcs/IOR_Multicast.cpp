@@ -1,4 +1,5 @@
 #include "orbsvcs/IOR_Multicast.h"
+#include <iterator>
 
 #include "tao/debug.h"
 
@@ -212,8 +213,8 @@ TAO_IOR_Multicast::handle_input (ACE_HANDLE)
 
   if (TAO_debug_level > 0)
     {
-      ACE_TCHAR addr[64];
-      remote_addr.addr_to_string (addr, sizeof (addr));
+      ACE_TCHAR addr[64] {};
+      remote_addr.addr_to_string (addr, std::size (addr));
       ORBSVCS_DEBUG ((LM_DEBUG,
                   "(%P|%t) Received multicast from %s.\n"
                   "Service Name received : %s\n"
@@ -275,8 +276,8 @@ TAO_IOR_Multicast::handle_input (ACE_HANDLE)
 
   if (TAO_debug_level > 0)
     {
-      ACE_TCHAR addr[64];
-      peer_addr.addr_to_string (addr, sizeof (addr));
+      ACE_TCHAR addr[64] {};
+      peer_addr.addr_to_string (addr, std::size (addr));
       ORBSVCS_DEBUG ((LM_DEBUG,
                   "(%P|%t) Replying to peer %s.\n",
                   addr));

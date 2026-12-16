@@ -1,4 +1,5 @@
 #include "ace/OS_NS_errno.h"
+#include <iterator>
 #include "ace/INET_Addr.h"
 #include "ace/SOCK_Stream.h"
 #include "ace/SOCK_Connector.h"
@@ -31,8 +32,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 
   // Listing 2 code/ch06
   addr.set (ACE_TEXT ("HAStatus"), ACE_LOCALHOST);
-  if (addr.addr_to_string (peer_address,
-                           sizeof (peer_address), 0) == 0)
+  if (addr.addr_to_string (peer_address, std::size (peer_address), 0) == 0)
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) Connecting to %s\n"),
@@ -53,8 +53,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   // Listing 3
 
   addr.set (ACE_TEXT ("HALog"), ACE_LOCALHOST);
-  if (addr.addr_to_string (peer_address,
-                           sizeof (peer_address), 0) == 0)
+  if (addr.addr_to_string (peer_address, std::size (peer_address), 0) == 0)
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) Connecting to %s\n"),

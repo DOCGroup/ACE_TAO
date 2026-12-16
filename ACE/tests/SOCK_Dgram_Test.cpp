@@ -10,6 +10,7 @@
  */
 
 #include "test_config.h"
+#include <iterator>
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_sys_wait.h"
 #include "ace/Thread.h"
@@ -251,8 +252,7 @@ server (void *arg)
             }
         }
 
-      if (0 == peer_addr.addr_to_string (hostname_string,
-          sizeof (hostname_string)))
+      if (0 == peer_addr.addr_to_string (hostname_string, std::size (hostname_string)))
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%P|%t) Echoing data to %s\n"),
