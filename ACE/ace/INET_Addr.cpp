@@ -1,5 +1,6 @@
 // Defines the Internet domain address family address format.
 #include "ace/INET_Addr.h"
+#include "ace/ACE.h"
 #include <memory>
 
 #if !defined (__ACE_INLINE__)
@@ -218,15 +219,14 @@ int
 ACE_INET_Addr::string_to_addr (char const s[], int address_family)
 {
   ACE_TRACE ("ACE_INET_Addr::string_to_addr");
-  int result;
-  char *ip_buf {};
-  char *ip_addr {};
-
-  // Need to make a duplicate since we'll be overwriting the string.
-  ACE_ALLOCATOR_RETURN (ip_buf,
-                        ACE_OS::strdup (s),
-                        -1);
-  ip_addr = ip_buf;
+  // Split the host and port in a writable copy of the input.
+  std::unique_ptr<char, void (*) (char *)> const storage (ACE::strnew (s), ACE::strdelete);
+  if (!storage)
+    {
+      errno = ENOMEM;
+      return -1;
+    }
+  char *ip_addr = storage.get ();
   // We use strrchr because of IPv6 addresses.
   char *port_p = std::strrchr (ip_addr, ':');
 #if defined (ACE_HAS_IPV6)
@@ -253,57 +253,27 @@ ACE_INET_Addr::string_to_addr (char const s[], int address_family)
     }
 #endif /* ACE_HAS_IPV6 */
 
-  if (port_p == nullptr) // Assume it's a port number.
+  char const *port_text = ip_addr;
+  if (port_p != nullptr)
     {
-      char *endp {};
-      long const port = ACE_OS::strtol (ip_addr, &endp, 10);
-
-      if (*endp == '\0')    // strtol scanned the entire string - all digits
-        {
-          if (port < 0 || port > ACE_MAX_DEFAULT_PORT)
-            {
-              result = -1;
-            }
-          else
-            {
-              result = this->set (u_short (port), ACE_UINT32 (INADDR_ANY));
-            }
-        }
-      else // port name
-        {
-          result = this->set (ip_addr, ACE_UINT32 (INADDR_ANY));
-        }
-    }
-  else
-    {
-      *port_p = '\0'; ++port_p; // skip over ':'
-
-      char *endp {};
-      long const port = ACE_OS::strtol (port_p, &endp, 10);
-
-      if (*endp == '\0')    // strtol scanned the entire string - all digits
-        {
-          if (port < 0 || port > ACE_MAX_DEFAULT_PORT)
-            {
-              result = -1;
-            }
-          else
-            {
-              result = this->set (u_short (port), ip_addr, 1, address_family);
-            }
-        }
-      else
-      {
-        result = this->set (port_p, ip_addr);
-      }
+      *port_p = '\0';
+      port_text = port_p + 1;
     }
 
-#if defined (ACE_HAS_ALLOC_HOOKS)
-  ACE_Allocator::instance()->free (ACE_MALLOC_T (ip_buf));
-#else
-  ACE_OS::free (ACE_MALLOC_T (ip_buf));
-#endif /* ACE_HAS_ALLOC_HOOKS */
-  return result;
+  char *end {};
+  long const port = ACE_OS::strtol (port_text, &end, 10);
+  if (*end != '\0')
+    {
+      return port_p == nullptr ? this->set (port_text, ACE_UINT32 (INADDR_ANY)) : this->set (port_text, ip_addr);
+    }
+  if (port < 0 || port > ACE_MAX_DEFAULT_PORT)
+    {
+      return -1;
+    }
+
+  u_short const port_number = static_cast<u_short> (port);
+  return port_p == nullptr ? this->set (port_number, ACE_UINT32 (INADDR_ANY))
+                           : this->set (port_number, ip_addr, 1, address_family);
 }
 
 int

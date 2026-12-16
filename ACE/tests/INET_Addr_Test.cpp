@@ -609,6 +609,16 @@ int run_main (int, ACE_TCHAR *[])
         }
     }
 
+  ACE_TEST_ASSERT (addr.string_to_addr ("65535", AF_INET) == 0);
+  ACE_TEST_ASSERT (addr.is_any () && addr.get_port_number () == 65535);
+  ACE_TEST_ASSERT (addr.string_to_addr ("65536", AF_INET) == -1);
+  ACE_TEST_ASSERT (addr.string_to_addr ("127.0.0.1:0", AF_INET) == 0);
+  ACE_TEST_ASSERT (addr.is_loopback () && addr.get_port_number () == 0);
+#if defined (ACE_HAS_IPV6)
+  ACE_TEST_ASSERT (addr.string_to_addr ("[::1]:8080", AF_INET6) == 0);
+  ACE_TEST_ASSERT (addr.is_loopback () && addr.get_port_number () == 8080);
+#endif
+
   if (addr.string_to_addr ("127.0.0.1:72000", AF_INET) != -1)
     {
       ACE_ERROR ((LM_ERROR,
