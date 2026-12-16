@@ -23,7 +23,6 @@
 class Airplane_Client_i
 {
 public:
-  // = Constructor and destructor.
   Airplane_Client_i ();
   ~Airplane_Client_i ();
   Airplane_Client_i (Airplane_Client_i const &) = delete;

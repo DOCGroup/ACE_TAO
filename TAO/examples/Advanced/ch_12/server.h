@@ -38,7 +38,6 @@ public:
   void            location (char const *loc) override;
   void            remove () override;
 
-  // Constructor & destructor
   Thermometer_impl (CCS::AssetType anum);
   ~Thermometer_impl () override;
   Thermometer_impl (Thermometer_impl&&) = delete;
@@ -67,7 +66,6 @@ public:
   CCS::TempType   get_nominal () override;
   CCS::TempType   set_nominal (CCS::TempType new_temp) override;
 
-  // Constructor and destructor
   Thermostat_impl (CCS::AssetType anum);
   ~Thermostat_impl () override;
   Thermostat_impl (Thermostat_impl&&) = delete;
@@ -100,7 +98,6 @@ public:
                      char const*     loc,
                      CCS::TempType       temp) override;
 
-  // Constructor and destructor
   Controller_impl (PortableServer::POA_ptr poa,
                    char const *            asset_file);
   ~Controller_impl () override;

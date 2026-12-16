@@ -13,7 +13,6 @@ class Test_Wrapper
 public:
   typedef T TEST_OBJECT;
 
-  // constructor and destructor
   Test_Wrapper (T *);
 
   ~Test_Wrapper ();

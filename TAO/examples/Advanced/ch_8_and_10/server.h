@@ -28,7 +28,6 @@ public:
     CCS::LocType    location() override;
     void            location(char const * loc) override;
 
-    // Constructor and destructor
     Thermometer_impl(CCS::AssetType anum, char const * location);
     ~Thermometer_impl() override;
     Thermometer_impl (Thermometer_impl&&) = delete;
@@ -87,7 +86,6 @@ public:
     void change(CCS::Controller::ThermostatSeq const & tlist,
                 CORBA::Short                           delta) override;
 
-    // Constructor and destructor
     Controller_impl() {}
     ~Controller_impl() override {}
     Controller_impl (Controller_impl&&) = delete;

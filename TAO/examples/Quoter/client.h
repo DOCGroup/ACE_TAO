@@ -30,7 +30,6 @@
 class Quoter_Client
 {
 public:
-  // = Constructor and destructor.
   Quoter_Client ();
   ~Quoter_Client ();
   Quoter_Client (Quoter_Client const &) = delete;

@@ -23,7 +23,6 @@
 class Nestea_Client_i
 {
 public:
-  // = Constructor and destructor.
   Nestea_Client_i ();
   ~Nestea_Client_i ();
   Nestea_Client_i (Nestea_Client_i const &) = delete;

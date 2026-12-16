@@ -12,7 +12,6 @@
 class Driver
 {
 public:
-  // = Constructor and destructor.
   Driver ();
   ~Driver ();
   Driver (Driver const&) = delete;

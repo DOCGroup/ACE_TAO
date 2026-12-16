@@ -44,7 +44,6 @@ const int NUMBER_OF_TESTS = 10;
 class DII_Cubit_Client
 {
 public:
-  // = Constructor and destructor.
   DII_Cubit_Client ();
 
   ~DII_Cubit_Client ();
