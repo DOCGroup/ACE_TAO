@@ -726,7 +726,7 @@ Client::svc ()
     }
 
   // To avoid a memPartFree on VxWorks.  It will leak memory, though.
-  ACE_THR_FUNC_RETURN status = 0;
+  ACE_THR_FUNC_RETURN const status {ACE_THR_FUNC_RETURN_NULL};
 
   if (thr_mgr ())
     {

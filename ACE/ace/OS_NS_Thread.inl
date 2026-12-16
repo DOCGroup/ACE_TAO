@@ -2850,10 +2850,10 @@ ACE_OS::thr_join (ACE_hthread_t thr_handle,
     }
 #   endif /* _WIN32_WINNT */
 
-  ACE_THR_FUNC_RETURN local_status = 0;
+  ACE_THR_FUNC_RETURN local_status {ACE_THR_FUNC_RETURN_NULL};
 
-  // Make sure that status is non-NULL.
-  if (status == 0)
+  // Supply storage when the caller ignores the exit status.
+  if (status == nullptr)
     {
       status = &local_status;
     }
