@@ -4,9 +4,9 @@
 #include "ace/Log_Category.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_sys_socket.h"
-#include "ace/OS_Memory.h"
-#include "ace/Truncate.h"
 #include "ace/Malloc_Base.h"
+#include <memory>
+#include <limits>
 
 #if defined (ACE_HAS_STREAM_PIPES) || defined (__QNX__)
 #  include "ace/OS_NS_unistd.h"
@@ -310,116 +310,86 @@ int ACE_Pipe::close_write ()
   return this->close_handle (1);
 }
 
-// Send N char *ptrs and int lengths.  Note that the char *'s precede
-// the ints (basically, an varargs version of writev).  The count N is
-// the *total* number of trailing arguments, *not* a couple of the
-// number of tuple pairs!
 #if !defined (ACE_LACKS_VA_FUNCTIONS)
+namespace
+{
+#if defined (ACE_HAS_ALLOC_HOOKS)
+  struct Buffer_Deleter
+  {
+    ACE_Allocator *allocator {};
+
+    void operator() (iovec *p) const
+    {
+      this->allocator->free (p);
+    }
+  };
+#endif
+
+  ssize_t transfer_buffers (ACE_Pipe const &pipe, size_t n, va_list args, bool send)
+  {
+    size_t const count = n / 2;
+    if (count > static_cast<size_t> ((std::numeric_limits<int>::max) ())
+        || count > (std::numeric_limits<size_t>::max) () / sizeof (iovec))
+      {
+        errno = EINVAL;
+        return -1;
+      }
+
+    // Keep common small transfers on the stack.
+    iovec local[16];
+    iovec *buffers = local;
+#if defined (ACE_HAS_ALLOC_HOOKS)
+    std::unique_ptr<iovec[], Buffer_Deleter> storage;
+#else
+    std::unique_ptr<iovec[]> storage;
+#endif
+    if (count > sizeof local / sizeof local[0])
+      {
+#if defined (ACE_HAS_ALLOC_HOOKS)
+        ACE_Allocator *const allocator = ACE_Allocator::instance ();
+        storage.get_deleter ().allocator = allocator;
+        storage.reset (static_cast<iovec *> (allocator->malloc (count * sizeof (iovec))));
+#else
+        storage.reset (new (std::nothrow) iovec[count]);
+#endif
+        buffers = storage.get ();
+        if (buffers == nullptr)
+          {
+            errno = ENOMEM;
+            return -1;
+          }
+      }
+
+    for (size_t i = 0; i < count; ++i)
+      {
+        buffers[i].iov_base = va_arg (args, char *);
+        buffers[i].iov_len = va_arg (args, int);
+      }
+
+    int const iovcnt = static_cast<int> (count);
+    return send ? pipe.sendv (buffers, iovcnt) : pipe.recv (buffers, iovcnt);
+  }
+}
+
 ssize_t
 ACE_Pipe::send (size_t n, ...) const
 {
   ACE_TRACE ("ACE_Pipe::send");
-  va_list argp;
-  int const total_tuples = ACE_Utils::truncate_cast<int> (n / 2);
-  iovec *iovp;
-#if defined (ACE_HAS_ALLOCA)
-  iovp = (iovec *) alloca (total_tuples * sizeof (iovec));
-#else
-# ifdef ACE_HAS_ALLOC_HOOKS
-  ACE_ALLOCATOR_RETURN (iovp, (iovec *)
-                        ACE_Allocator::instance ()->malloc (total_tuples *
-                                                            sizeof (iovec)),
-                        -1);
-# else
-  ACE_NEW_RETURN (iovp,
-                  iovec[total_tuples],
-                  -1);
-# endif /* ACE_HAS_ALLOC_HOOKS */
-#endif /* !defined (ACE_HAS_ALLOCA) */
-
-  va_start (argp, n);
-
-  for (int i = 0; i < total_tuples; ++i)
-    {
-      iovp[i].iov_base = va_arg (argp, char *);
-      iovp[i].iov_len  = va_arg (argp, int);
-    }
-
-#if defined (ACE_WIN32)
-  ssize_t result = ACE::sendv (this->write_handle (),
-                               iovp,
-                               total_tuples);
-#else
-  ssize_t const result = ACE_OS::writev (this->write_handle (),
-                                   iovp,
-                                   total_tuples);
-#endif /* ACE_WIN32 */
-
-#if !defined (ACE_HAS_ALLOCA)
-# ifdef ACE_HAS_ALLOC_HOOKS
-  ACE_Allocator::instance ()->free (iovp);
-# else
-  delete [] iovp;
-# endif /* ACE_HAS_ALLOC_HOOKS */
-#endif /* !defined (ACE_HAS_ALLOCA) */
-  va_end (argp);
+  va_list args;
+  va_start (args, n);
+  ssize_t const result = transfer_buffers (*this, n, args, true);
+  va_end (args);
   return result;
 }
-
-// This is basically an interface to ACE_OS::readv, that doesn't use
-// the struct iovec explicitly.  The ... can be passed as an arbitrary
-// number of (char *ptr, int len) tuples.  However, the count N is the
-// *total* number of trailing arguments, *not* a couple of the number
-// of tuple pairs!
 
 ssize_t
 ACE_Pipe::recv (size_t n, ...) const
 {
   ACE_TRACE ("ACE_Pipe::recv");
-  va_list argp;
-  int const total_tuples = ACE_Utils::truncate_cast<int> (n / 2);
-  iovec *iovp;
-#if defined (ACE_HAS_ALLOCA)
-  iovp = (iovec *) alloca (total_tuples * sizeof (iovec));
-#else
-# ifdef ACE_HAS_ALLOC_HOOKS
-  ACE_ALLOCATOR_RETURN (iovp, (iovec *)
-                        ACE_Allocator::instance ()->malloc (total_tuples *
-                                                            sizeof (iovec)),
-                        -1);
-# else
-  ACE_NEW_RETURN (iovp,
-                  iovec[total_tuples],
-                  -1);
-# endif /* ACE_HAS_ALLOC_HOOKS */
-#endif /* !defined (ACE_HAS_ALLOCA) */
-
-  va_start (argp, n);
-
-  for (int i = 0; i < total_tuples; ++i)
-    {
-      iovp[i].iov_base = va_arg (argp, char *);
-      iovp[i].iov_len  = va_arg (argp, int);
-    }
-
-#if defined (ACE_WIN32)
-  ssize_t const result = ACE::recvv (this->read_handle (),
-                                     iovp,
-                                     total_tuples);
-#else
-  ssize_t const result = ACE_OS::readv (this->read_handle (),
-                                        iovp,
-                                        total_tuples);
-#endif /* ACE_WIN32 */
-
-#if !defined (ACE_HAS_ALLOCA)
-# ifdef ACE_HAS_ALLOC_HOOKS
-  ACE_Allocator::instance ()->free (iovp);
-# else
-  delete [] iovp;
-# endif /* ACE_HAS_ALLOC_HOOKS */
-#endif /* !defined (ACE_HAS_ALLOCA) */
-  va_end (argp);
+  va_list args;
+  va_start (args, n);
+  ssize_t const result = transfer_buffers (*this, n, args, false);
+  va_end (args);
   return result;
 }
 #endif /* !ACE_LACKS_VA_FUNCTIONS */

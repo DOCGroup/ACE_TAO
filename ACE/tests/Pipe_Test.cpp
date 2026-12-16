@@ -8,6 +8,7 @@
 #include "ace/Pipe.h"
 #include "ace/Process.h"
 #include <cstring>
+#include <limits>
 #include "ace/Get_Opt.h"
 #include "ace/ACE.h"
 #include "ace/OS_NS_stdio.h"
@@ -82,6 +83,15 @@ test_recvv_n ()
 {
   ACE_Pipe pipe;
   ACE_TEST_ASSERT (pipe.open () == 0);
+#if !defined (ACE_LACKS_VA_FUNCTIONS)
+  char left[] = "ab";
+  char right[] = "cde";
+  char word[5] {};
+  ACE_TEST_ASSERT (pipe.send (4, left, 2, right, 3) == 5);
+  ACE_TEST_ASSERT (pipe.recv (4, word, 1, word + 1, 4) == 5);
+  ACE_TEST_ASSERT (std::memcmp (word, "abcde", 5) == 0);
+  ACE_TEST_ASSERT (pipe.send ((std::numeric_limits<size_t>::max) ()) == -1 && errno == EINVAL);
+#endif
   char first[2] {};
   char second[3] {};
   iovec buffers[2] {};
