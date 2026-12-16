@@ -2121,8 +2121,7 @@ TAO_Root_POA::create_stub_object (TAO::ObjectKey const &object_key,
         CORBA::COMPLETED_NO);
     }
 
-  TAO_Stub *stub =
-    this->orb_core_.create_stub_object (mprofile, type_id, policy_list);
+  TAO_Stub_Auto_Ptr stub (this->orb_core_.create_stub_object (mprofile, type_id, policy_list));
 
   // Add the saved tagged components methods to the profiles.
   CORBA::ULong const len = this->tagged_component_.length ();
@@ -2136,7 +2135,7 @@ TAO_Root_POA::create_stub_object (TAO::ObjectKey const &object_key,
       this->add_ior_component_to_profile (mprofile, entry.second, entry.first);
     }
 
-  return stub;
+  return stub.release ();
 }
 
 CORBA::PolicyList *
