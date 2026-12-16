@@ -332,7 +332,7 @@ protected:
   bool is_add_;
 
   /// Sets one environment variable.
-  void addenv (ACE_TCHAR *opt);
+  bool addenv (ACE_TCHAR const *opt);
 
   /// Prints a message about the usage.
   void print_usage ();

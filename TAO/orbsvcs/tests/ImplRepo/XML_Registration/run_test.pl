@@ -51,7 +51,7 @@ $target->DeleteFile ($store);
 $target->DeleteFile ($log);
 start_locator ();
 my $command = "command-" . ("0123456789" x 500);
-admin_command ('add "Research&Test" -a MANUAL -e "A&B=R&D" -c ' . $command);
+admin_command ('add "Research&Test" -a MANUAL -e "A&B=R&D=1" -e "EMPTY=" -c ' . $command);
 stop_locator ();
 
 start_locator ();
@@ -59,10 +59,12 @@ admin_command ('-ORBLogFile "' . $target->LocalFile ($log) . '" list "Research&T
 $target->GetFile ($log) == 0 or die "ERROR: cannot retrieve $log\n";
 open my $fh, '<', $log or die "ERROR: cannot open $log: $!\n";
 my @lines = <$fh>;
-my $found = grep { /Environment Variable: A&B=R&D\s*$/ } @lines;
+my $found = grep { /Environment Variable: A&B=R&D=1\s*$/ } @lines;
+my $found_empty = grep { /Environment Variable: EMPTY=\s*$/ } @lines;
 my $found_command = grep { /Command Line: \Q$command\E\s*$/ } @lines;
 close $fh;
 unlink $log;
 $found_command == 1 or die "ERROR: saved command line was truncated or changed\n";
-$found == 1 or die "ERROR: saved registration did not preserve A&B=R&D\n";
+$found == 1 or die "ERROR: saved registration did not preserve A&B=R&D=1\n";
+$found_empty == 1 or die "ERROR: saved registration did not preserve the empty value\n";
 stop_locator ();

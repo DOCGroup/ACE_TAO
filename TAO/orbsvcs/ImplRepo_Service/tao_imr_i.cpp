@@ -781,19 +781,22 @@ TAO_IMR_Op_ShutdownRepo::parse (int argc, ACE_TCHAR **argv)
   return 0;
 }
 
-void
-TAO_IMR_Op_Register::addenv (ACE_TCHAR *opt)
+bool
+TAO_IMR_Op_Register::addenv (ACE_TCHAR const *opt)
 {
-  CORBA::ULong length = this->environment_vars_.length ();
-  // Increase the length of the sequence
-  this->environment_vars_.length (length + 1);
-  ACE_TString tokens (opt);
-  size_t index = tokens.find (ACE_TEXT("="));
-  // Insert at position length since that is our new element
-  this->environment_vars_ [length].name =
-    CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(tokens.substr (0, index).c_str ()));
-  this->environment_vars_ [length].value =
-    CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(tokens.substr (index + 1).c_str ()));
+  std::basic_string_view<ACE_TCHAR> const assignment (opt);
+  size_t const separator = assignment.find (ACE_TEXT ('='));
+  if (separator == assignment.npos || separator == 0)
+    {
+      return false;
+    }
+
+  std::basic_string<ACE_TCHAR> const name (assignment.substr (0, separator));
+  CORBA::ULong const index = this->environment_vars_.length ();
+  this->environment_vars_.length (index + 1);
+  this->environment_vars_[index].name = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (name.c_str ()));
+  this->environment_vars_[index].value = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (opt + separator + 1));
+  return true;
 }
 
 void
@@ -841,8 +844,11 @@ TAO_IMR_Op_Register::parse (int argc, ACE_TCHAR **argv)
         this->command_line_ = ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg ());
         break;
       case 'e':  // set environment variables
+        if (!this->addenv (get_opts.opt_arg ()))
+          {
+            ORBSVCS_ERROR_RETURN ((LM_ERROR, "Option -e requires name=value.\n"), -1);
+          }
         this->set_environment_vars_ = true;
-        this->addenv( get_opts.opt_arg () );
         break;
       case 'w':  // Working Directory
         this->set_working_dir_ = true;
