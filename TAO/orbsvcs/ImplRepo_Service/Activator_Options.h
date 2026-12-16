@@ -94,35 +94,35 @@ private:
   ACE_CString cmdline_;
 
   /// Debug level.
-  unsigned int debug_;
+  unsigned int debug_ {};
 
   /// File where the IOR of the server object is stored.
   ACE_TString ior_output_file_;
 
   /// Should we run as a service?
-  bool service_;
+  bool service_ {};
 
   /// Notify the ImR when server processes die.
   /// @note Currently this only works on Unix.
-  bool notify_imr_;
+  bool notify_imr_ {};
 
   /// When notifying of child death, pause this number of milliseconds
   /// to simulate a heavily loaded server.
-  unsigned int induce_delay_;
+  unsigned int induce_delay_ {};
 
   /// SC_NONE, SC_INSTALL, SC_REMOVE, ...
-  SERVICE_COMMAND service_command_;
+  SERVICE_COMMAND service_command_ {SC_NONE};
 
   ACE_CString name_;
 
   /// The default environment buffer length
-  int env_buf_len_;
+  int env_buf_len_ {ENVIRONMENT_BUFFER};
 
   /// Maximum number of environment variables
-  int max_env_vars_;
+  int max_env_vars_ {ENVIRONMENT_MAX_VARS};
 
   /// Control signal handling related to child processes
-  bool detach_child_;
+  bool detach_child_ {};
 };
 
 #endif

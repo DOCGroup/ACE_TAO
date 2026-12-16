@@ -16,20 +16,9 @@ static ACE_TCHAR const *SERVICE_REG_PATH =
 #endif /* ACE_WIN32 */
 
 Activator_Options::Activator_Options ()
-: debug_ (0)
-, service_ (false)
-, notify_imr_ (false)
-, induce_delay_ (0)
-, service_command_(SC_NONE)
-, env_buf_len_ (Activator_Options::ENVIRONMENT_BUFFER)
-, max_env_vars_ (Activator_Options::ENVIRONMENT_MAX_VARS)
-, detach_child_ (
-#if defined IMR_DETACH_CHILD_DEF
-                 true
-#else
-                 false
+#if defined (IMR_DETACH_CHILD_DEF)
+  : detach_child_ (true)
 #endif
-                 )
 {
 }
 
