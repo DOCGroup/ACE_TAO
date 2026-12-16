@@ -23,35 +23,16 @@ namespace Kokyu
   /**
    * @class Sched_Ready_Queue
    *
-   * @brief RB_Tree based template class for implementation of
-   * reordering queue.
+   * @brief Orders schedulable items by eligibility and indexes them by GUID.
    *
-   * This queue is used as a priority queue to store schedulable
-   * entities. The item at the top of the RB_Tree is the most eligible
-   * item. The comparator used to determine the most eligible item is
-   * passed as a template parameter <code> More_Eligible_Comparator
-   * </code>. This is expected to be a functor which compares two
-   * schedulable items. The mutex type template parameter for RB_Tree
-   * is chosen to be a null mutex since all the methods in the
-   * enclosing <code> Sched_Ready_Queue </code> class are thread
-   * safe. Since QoS is used for comparison between two schedulable
-   * items, QoSDescriptor is the ideal candidate to be used as the key
-   * or the EXT_ID for RB_Tree instantiation. But two qos descriptors
-   * could be the same. The existing implementation of RB_Tree does
-   * not allow duplicate keys. In order to facilitate insertion of
-   * duplicate qos descriptors, the qos descriptors are contained in a
-   * <code> DSRT_Dispatch_Item </code> and this is used as the basis
-   * of comparison. To resolve tie between equal qos values, an
-   * insertion time stamp is maintained in each item and an item with
-   * an earlier time stamp is more eligible than an item with an
-   * identical qos value. Another requirement is that it should be
-   * possible to remove an item from the RB_Tree based on guid. Since
-   * we have already used up the qos descriptor for the key, we need a
-   * separate index into the list of schedulable items. The second
-   * index should be based on guid. This is achieved by using a hash
-   * map to store <guid, RB_Tree_Node*> pairs. This makes the deletion
-   * of nodes from RB_Tree more efficient.
+   * The red-black tree stores dispatch items as keys so that items with
+   * identical QoS descriptors can be ordered by insertion time.
+   * @c More_Eligible_Comparator determines eligibility. For equal QoS,
+   * the earlier insertion takes precedence. A hash map associates each
+   * GUID with its tree node for lookup and removal.
    *
+   * The tree uses a null mutex. Callers must serialize current_size()
+   * and most_eligible() with modifications to the queue.
    */
   template <class DSRT_Scheduler_Traits,
             class More_Eligible_Comparator,
@@ -73,11 +54,10 @@ namespace Kokyu
     /**
      * Given a guid, find an item in the priority queue.
      *
-     * @param guid Guid of item
-     *
-     * @param found_item Reference to DSRT_Dispatch_Item_var
-     *                   to hold the found item.
-     * @return  -1 if no item found and 0 otherwise.
+     * @param[in] guid Identifier of the item to find.
+     * @param[out] found_item Receives a shared reference on success.
+     * @retval 0 The item was found.
+     * @retval -1 The GUID was absent or the queue lock could not be acquired.
      */
     int find(Guid_t guid,
              DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits>&
@@ -98,9 +78,7 @@ namespace Kokyu
     /**
      * Remove an item from the priority queue.
      *
-     * @param guid Guid of item.
-     *
-     * @param qos QoS associated with item.
+     * @param[in] guid Identifier of the item to remove.
      *
      * @return -1 if removal failed and 0 otherwise.
      */
@@ -114,10 +92,9 @@ namespace Kokyu
     /**
      * Get the most eligible item from the priority queue.
      *
-     * @param item Item which is most eligible, i.e. one at the
-     *             "top" of the priority queue.
-     *
-     * @return -1 if there are no items in the priority queue.
+     * @param[out] item Receives a shared reference to the first item on success.
+     * @retval 0 The queue contains an item.
+     * @retval -1 The queue is empty.
      */
     int most_eligible (DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits>&
                        item);
