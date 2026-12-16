@@ -34,7 +34,7 @@ static constexpr int NUM_CLIENTS = 30;
 
 #if !defined (ACE_LACKS_FORK) || defined (ACE_HAS_THREADS)
 
-void *
+ACE_THR_FUNC_RETURN
 client (void *arg)
 {
   ACE_INET_Addr *remote_addr = (ACE_INET_Addr *) arg;
@@ -57,7 +57,7 @@ client (void *arg)
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) %p\n"),
                   ACE_TEXT ("client: Connection timed out.")));
-      return nullptr;
+      return ACE_THR_FUNC_RETURN_NULL;
     }
 
   if (cli_stream.get_local_addr (client_addr) == -1)
@@ -98,7 +98,7 @@ client (void *arg)
               ((LM_DEBUG,
                 ACE_TEXT ("(%P|%t) client: Connection refused (delayed)\n")));
             cli_stream.close ();
-            return nullptr;
+            return ACE_THR_FUNC_RETURN_NULL;
           }
 
         ACE_ERROR ((LM_ERROR,
@@ -106,7 +106,7 @@ client (void *arg)
                     ACE_TEXT ("client: send_n")));
         ACE_ERROR ((LM_ERROR, "client: Closing stream.\n"));
         cli_stream.close();
-        return nullptr;
+        return ACE_THR_FUNC_RETURN_NULL;
       }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -137,10 +137,10 @@ client (void *arg)
     ACE_ERROR ((LM_ERROR,
                 ACE_TEXT ("(%P|%t) %p\n"),
                 ACE_TEXT ("client: close")));
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
-void *
+ACE_THR_FUNC_RETURN
 server (void *arg)
 {
   ACE_SOCK_Acceptor *peer_acceptor =
@@ -192,7 +192,7 @@ server (void *arg)
                             ACE_TEXT ("(%P|%t) server: Incorrect # client ")
                             ACE_TEXT ("connections. Expected:%d-%d Actual:%d\n"),
                             BACKLOG, BACKLOG * 2, num_clients_connected));
-              return nullptr;
+              return ACE_THR_FUNC_RETURN_NULL;
             }
 
           ACE_ERROR_RETURN ((LM_ERROR,
@@ -293,7 +293,7 @@ server (void *arg)
                         ACE_TEXT ("server: accept")));
         }
     }
-  ACE_NOTREACHED (return nullptr);
+  ACE_NOTREACHED (return ACE_THR_FUNC_RETURN_NULL);
 }
 
 #endif /* !ACE_LACKS_FORK || ACE_HAS_THREADS */
