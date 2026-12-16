@@ -4,7 +4,8 @@
 # include "ace/OS_NS_sys_socket.inl"
 #endif /* ACE_HAS_INLINED_OSCALLS */
 
-#include "ace/Containers_T.h"
+#include <memory>
+#include <new>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -141,62 +142,54 @@ ACE_OS::sendv_partial_i (ACE_HANDLE handle,
   // the divide and conquer logic should remain consistent
   // with send_partial_i
 #if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
-  DWORD bytes_sent = 0;
-  int simulated_n = n;
-  ACE_UINT64 buffer_size = 0;
-  ACE_Array<iovec> iovec_array(simulated_n);
-  int i = 0;
-  for ( ; i < simulated_n; ++i)
+  ACE_UINT64 size {};
+  for (int i {}; i < n; ++i)
     {
-      iovec_array[i].iov_base = buffers[i].iov_base;
-      iovec_array[i].iov_len = buffers[i].iov_len;
-      buffer_size += buffers[i].iov_len;
+      size += buffers[i].iov_len;
     }
-  // keep dividing the current buffer_size in half and then
-  // attempt to send the modified iovec buffer until some
-  // data is sent, or we get an errno that is not ENOBUFS
-  while (true)
+  // The original send failed. Retry only if a smaller nonempty prefix exists.
+  if (size <= 1)
     {
-      ACE_UINT64 remove_size = buffer_size / 2;
-      buffer_size -= remove_size;
-      for (i = simulated_n - 1; (i >= 0) && (remove_size > 0); --i)
+      errno = ENOBUFS;
+      return -1;
+    }
+
+  std::unique_ptr<WSABUF[]> remaining (new (std::nothrow) WSABUF[n]);
+  if (!remaining)
+    {
+      errno = ENOMEM;
+      return -1;
+    }
+  for (int i {}; i < n; ++i)
+    {
+      remaining[i] = {buffers[i].iov_len, buffers[i].iov_base};
+    }
+
+  while (size > 1)
+    {
+      ACE_UINT64 remove = size / 2;
+      size -= remove;
+      while (remove >= remaining[n - 1].len)
         {
-          // if the buffer division splits an iovec, we need
-          // to set its iov_len properly
-          if (iovec_array[i].iov_len > remove_size)
-            {
-              iovec_array[i].iov_len -= static_cast<u_long>(remove_size);
-              break;
-            }
-          remove_size -= iovec_array[i].iov_len;
+          remove -= remaining[--n].len;
         }
+      remaining[n - 1].len -= static_cast<ULONG> (remove);
 
-      simulated_n = i + 1;
-
-      int const result = ::WSASend ((SOCKET) handle,
-                                    (WSABUF *) &(iovec_array[0]),
-                                    simulated_n,
-                                    &bytes_sent,
-                                    0,
-                                    0,
-                                    0);
+      DWORD bytes_sent {};
+      int const result = ::WSASend (reinterpret_cast<SOCKET> (handle), remaining.get (), n,
+                                    &bytes_sent, 0, nullptr, nullptr);
       if (result != SOCKET_ERROR)
         {
-          break;
+          return static_cast<ssize_t> (bytes_sent);
         }
-
       ACE_OS::set_errno_to_wsa_last_error ();
-      // if ENOBUFS is received, we apply a divide and
-      // conquer strategy, but if bytes are sent we
-      // cannot guarantee this is the same behavior
-      if ((errno != ENOBUFS) ||
-          (bytes_sent != 0))
+      if (errno != ENOBUFS || bytes_sent != 0)
         {
           return -1;
         }
     }
 
-  return (ssize_t) bytes_sent;
+  return -1;
 #else
   ACE_UNUSED_ARG (handle);
   ACE_UNUSED_ARG (buffers);
@@ -214,32 +207,23 @@ ACE_OS::send_partial_i (ACE_HANDLE handle,
   // the divide and conquer logic should remain consistent
   // with sendv_partial_i
 #if !defined (ACE_LACKS_SEND) && defined (ACE_WIN32)
-  ssize_t result = 1;
-  // keep dividing the current buffer_size in half and then
-  // attempt to send the modified buffer until some data is
-  // sent, or we get an errno that is not ENOBUFS
-  while (true)
+  while (len > 1)
     {
       len -= len / 2;
-
-      result = (ssize_t) ::send ((SOCKET) handle,
-                                 buf,
-                                 static_cast<int> (len),
-                                 flags);
+      int const result = ::send (reinterpret_cast<SOCKET> (handle), buf, static_cast<int> (len), flags);
       if (result != SOCKET_ERROR)
         {
-          break;
+          return result;
         }
-
       ACE_OS::set_errno_to_wsa_last_error ();
-      // If ENOBUFS is received, retry with a smaller buffer.
       if (errno != ENOBUFS)
         {
           return -1;
         }
     }
 
-  return result;
+  errno = ENOBUFS;
+  return -1;
 #else
   ACE_UNUSED_ARG (handle);
   ACE_UNUSED_ARG (buf);

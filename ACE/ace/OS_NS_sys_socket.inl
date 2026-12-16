@@ -595,7 +595,7 @@ ACE_OS::send (ACE_HANDLE handle, char const *buf, size_t len, int flags)
           return -1;
         }
 
-      ACE_SOCKCALL_RETURN(send_partial_i(handle, buf, len, flags), ssize_t, -1);
+      return send_partial_i (handle, buf, len, flags);
     }
   else
     {
@@ -799,13 +799,7 @@ ACE_OS::sendv (ACE_HANDLE handle,
         {
           return -1;
         }
-      result = sendv_partial_i(handle, buffers, n);
-      if (result == SOCKET_ERROR)
-        {
-          ACE_OS::set_errno_to_wsa_last_error ();
-          return -1;
-        }
-      bytes_sent = static_cast<DWORD>(result);
+      return sendv_partial_i (handle, buffers, n);
     }
 # else
   for (int i = 0; i < n; ++i)

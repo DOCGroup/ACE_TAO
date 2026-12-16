@@ -1204,6 +1204,15 @@ int
 run_main (int , ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Bug_3943_Regression_Test"));
+#if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
+  // After ENOBUFS, a one-byte send has no smaller nonempty prefix to try.
+  char byte {};
+  iovec const buffers[] {{0, &byte}, {1, &byte}, {0, &byte}};
+  ACE_TEST_ASSERT (ACE_OS::sendv_partial_i (ACE_INVALID_HANDLE, buffers, 3) == -1 && errno == ENOBUFS);
+# if !defined (ACE_LACKS_SEND)
+  ACE_TEST_ASSERT (ACE_OS::send_partial_i (ACE_INVALID_HANDLE, &byte, 1, 0) == -1 && errno == ENOBUFS);
+# endif
+#endif
   int status = 0;
 #if defined (ACE_HAS_THREADS)
 # if !defined (ACE_WIN32) || ((defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)) || !defined (ACE_LACKS_SEND))
