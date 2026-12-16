@@ -145,7 +145,7 @@ ACE_Unbounded_Stack<T>::ACE_Unbounded_Stack (ACE_Allocator *alloc)
     allocator_ (alloc)
 {
   //  ACE_TRACE ("ACE_Unbounded_Stack<T>::ACE_Unbounded_Stack");
-  if (this->allocator_ == 0)
+  if (this->allocator_ == nullptr)
     this->allocator_ = ACE_Allocator::instance ();
 
   ACE_NEW_MALLOC (this->head_,
@@ -201,7 +201,7 @@ ACE_Unbounded_Stack<T>::ACE_Unbounded_Stack (ACE_Unbounded_Stack<T> const &s)
     cur_size_ (0),
     allocator_ (s.allocator_)
 {
-  if (this->allocator_ == 0)
+  if (this->allocator_ == nullptr)
     this->allocator_ = ACE_Allocator::instance ();
 
   ACE_NEW_MALLOC (this->head_,
@@ -242,7 +242,7 @@ ACE_Unbounded_Stack<T>::push (T const &new_item)
 {
   //  ACE_TRACE ("ACE_Unbounded_Stack<T>::push");
 
-  ACE_Node<T> *temp = nullptr;
+  ACE_Node<T> *temp {};
 
   ACE_NEW_MALLOC_RETURN (temp,
                          static_cast<ACE_Node<T> *> (this->allocator_->malloc (sizeof (ACE_Node<T>))),
@@ -404,7 +404,7 @@ ACE_Double_Linked_List_Iterator_Base<T>::not_done () const
   if (this->current_ != this->dllist_->head_)
     return this->current_;
   else
-    return 0;
+    return nullptr;
 }
 
 template <class T> T *
@@ -416,7 +416,7 @@ ACE_Double_Linked_List_Iterator_Base<T>::do_advance ()
       return this->not_done ();
     }
   else
-    return 0;
+    return nullptr;
 }
 
 template <class T> T *
@@ -428,7 +428,7 @@ ACE_Double_Linked_List_Iterator_Base<T>::do_retreat ()
       return this->not_done ();
     }
   else
-    return 0;
+    return nullptr;
 }
 
 template <class T> void
@@ -474,7 +474,7 @@ ACE_Double_Linked_List_Iterator<T>::advance ()
 template <class T> T*
 ACE_Double_Linked_List_Iterator<T>::advance_and_remove (bool dont_remove)
 {
-  T* item = nullptr;
+  T* item {};
   if (dont_remove)
     this->do_advance ();
   else
@@ -566,7 +566,7 @@ ACE_Double_Linked_List_Reverse_Iterator<T>::advance ()
 template <class T> T*
 ACE_Double_Linked_List_Reverse_Iterator<T>::advance_and_remove (bool dont_remove)
 {
-  T* item = nullptr;
+  T* item {};
   if (dont_remove)
     {
       this->do_retreat ();
@@ -631,7 +631,7 @@ ACE_ALLOC_HOOK_DEFINE_Tc(ACE_Double_Linked_List)
 ACE_Double_Linked_List<T>:: ACE_Double_Linked_List (ACE_Allocator *alloc)
   : size_ (0), allocator_ (alloc)
 {
-  if (this->allocator_ == 0)
+  if (this->allocator_ == nullptr)
     this->allocator_ = ACE_Allocator::instance ();
 
   ACE_NEW_MALLOC (this->head_,
@@ -674,7 +674,7 @@ ACE_Double_Linked_List<T>::~ACE_Double_Linked_List ()
                 this->allocator_->free,
                 T);
 
-  this->head_ = 0;
+  this->head_ = nullptr;
 }
 
 template <class T> int
@@ -708,7 +708,7 @@ template <class T> T *
 ACE_Double_Linked_List<T>::delete_head ()
 {
   if (this->is_empty ())
-    return 0;
+    return nullptr;
 
   T *temp = static_cast<T *> (this->head_->next_);
   // Detach it from the list.
@@ -720,7 +720,7 @@ template <class T> T *
 ACE_Double_Linked_List<T>::delete_tail ()
 {
   if (this->is_empty ())
-    return 0;
+    return nullptr;
 
   T *temp = static_cast <T *> (this->head_->prev_);
   // Detach it from the list.
@@ -788,7 +788,7 @@ ACE_Double_Linked_List<T>::copy_nodes (ACE_Double_Linked_List<T> const &c)
        !iter.done ();
        iter.advance ())
     {
-      T* temp = nullptr;
+      T* temp {};
       ACE_NEW_MALLOC (temp,
                       (T *)this->allocator_->malloc (sizeof (T)),
                       T (*iter.next ()));
@@ -808,7 +808,7 @@ ACE_Double_Linked_List<T>::insert_element (T *new_item,
                                            int before,
                                            T *old_item)
 {
-  if (old_item == 0)
+  if (old_item == nullptr)
     old_item = this->head_;
 
   if (before)
@@ -828,13 +828,13 @@ ACE_Double_Linked_List<T>::remove_element (T *item)
   // Notice that you have to ensure that item is an element of this
   // list.  We can't do much checking here.
 
-  if (item == this->head_ || item->next_ == 0
-      || item->prev_ == 0 || this->size () == 0)      // Can't remove head
+  if (item == this->head_ || item->next_ == nullptr
+      || item->prev_ == nullptr || this->size () == 0)      // Can't remove head
     return -1;
 
   item->prev_->next_ = item->next_;
   item->next_->prev_ = item->prev_;
-  item->next_ = item->prev_ = 0; // reset pointers to prevent double removal.
+  item->next_ = item->prev_ = nullptr; // reset pointers to prevent double removal.
   --this->size_;
   return 0;
 }
@@ -1100,7 +1100,7 @@ ACE_Fixed_Set_Iterator<T, ACE_SIZE>::remove (T *&item)
 template <class T, size_t ACE_SIZE> T&
 ACE_Fixed_Set_Iterator<T, ACE_SIZE>::operator* ()
 {
-  T *retv = nullptr;
+  T *retv {};
 
   if (this->s_.search_structure_[this->next_].is_free_ == 0)
     retv = std::addressof (this->s_.search_structure_[this->next_].item_);
@@ -1138,7 +1138,7 @@ ACE_Fixed_Set_Const_Iterator<T, ACE_SIZE>::next (T const *&item)
 template <class T, size_t ACE_SIZE> T const &
 ACE_Fixed_Set_Const_Iterator<T, ACE_SIZE>::operator* () const
 {
-  T const *retv = nullptr;
+  T const *retv {};
 
   if (this->s_.search_structure_[this->next_].is_free_ == 0)
     retv = std::addressof (this->s_.search_structure_[this->next_].item_);
@@ -1448,7 +1448,7 @@ ACE_Ordered_MultiSet<T>::ACE_Ordered_MultiSet (ACE_Allocator *alloc)
 {
   // ACE_TRACE ("ACE_Ordered_MultiSet<T>::ACE_Ordered_MultiSet");
 
-  if (this->allocator_ == 0)
+  if (this->allocator_ == nullptr)
     this->allocator_ = ACE_Allocator::instance ();
 }
 
@@ -1492,7 +1492,7 @@ ACE_Ordered_MultiSet<T>::insert (T const &item)
 {
   // ACE_TRACE ("ACE_Ordered_MultiSet<T>::insert");
 
-  return this->insert_from (item, this->head_, 0);
+  return this->insert_from (item, this->head_, nullptr);
 }
 
 template <class T> int
@@ -1509,9 +1509,9 @@ ACE_Ordered_MultiSet<T>::remove (T const &item)
 {
   // ACE_TRACE ("ACE_Ordered_MultiSet<T>::remove");
 
-  ACE_DNode<T> *node = nullptr;
+  ACE_DNode<T> *node {};
 
-  int result = locate (item, 0, node);
+  int result = locate (item, nullptr, node);
 
   // if we found the node, remove from list and free it
   if (node && (result == 0))
@@ -1594,7 +1594,7 @@ ACE_Ordered_MultiSet<T>::insert_from (T const &item, ACE_DNode<T> *position,
   // ACE_TRACE ("ACE_Ordered_MultiSet<T>::insert_from");
 
   // create a new node
-  ACE_DNode<T> *temp = nullptr;
+  ACE_DNode<T> *temp {};
   ACE_NEW_MALLOC_RETURN (temp,
                          static_cast<ACE_DNode<T>*> (this->allocator_->malloc (sizeof (ACE_DNode<T>))),
                          ACE_DNode<T> (item),
@@ -1714,7 +1714,7 @@ ACE_Ordered_MultiSet<T>::delete_nodes ()
 {
   // iterate through list, deleting nodes
   for (ACE_DNode<T> *curr = this->head_;
-       curr != 0;
+       curr != nullptr;
        )
     {
       ACE_DNode<T> *temp = curr;
@@ -1725,8 +1725,8 @@ ACE_Ordered_MultiSet<T>::delete_nodes ()
                              <T>);
     }
 
-  this->head_ = 0;
-  this->tail_ = 0;
+  this->head_ = nullptr;
+  this->tail_ = nullptr;
   this->cur_size_ = 0;
 }
 
@@ -1757,7 +1757,7 @@ template <class T> T&
 ACE_Ordered_MultiSet_Iterator<T>::operator* ()
 {
   //ACE_TRACE ("ACE_Ordered_MultiSet_Iterator<T>::operator*");
-  T *retv = nullptr;
+  T *retv {};
 
   int const result = this->next (retv);
   ACE_ASSERT (result != 0);
@@ -1769,11 +1769,11 @@ ACE_Ordered_MultiSet_Iterator<T>::operator* ()
 template <class T> T *
 ACE_DLList<T>::insert_tail (T *new_item)
 {
-  ACE_DLList_Node *temp1 = nullptr;
+  ACE_DLList_Node *temp1 {};
   ACE_NEW_MALLOC_RETURN (temp1,
                          static_cast<ACE_DLList_Node *> (this->allocator_->malloc (sizeof (ACE_DLList_Node))),
                          ACE_DLList_Node (new_item),
-                         0);
+                         nullptr);
   ACE_DLList_Node *temp2 = ACE_DLList_Base::insert_tail (temp1);
   return (T *) (temp2 ? temp2->item_ : nullptr);
 }
@@ -1781,10 +1781,10 @@ ACE_DLList<T>::insert_tail (T *new_item)
 template <class T> T *
 ACE_DLList<T>::insert_head (T *new_item)
 {
-  ACE_DLList_Node *temp1 = nullptr;
+  ACE_DLList_Node *temp1 {};
   ACE_NEW_MALLOC_RETURN (temp1,
                          (ACE_DLList_Node *) this->allocator_->malloc (sizeof (ACE_DLList_Node)),
-                         ACE_DLList_Node (new_item), 0);
+                         ACE_DLList_Node (new_item), nullptr);
   ACE_DLList_Node *temp2 = ACE_DLList_Base::insert_head (temp1);
   return (T *) (temp2 ? temp2->item_ : nullptr);
 }

@@ -162,7 +162,7 @@ namespace TAO
     ::TAO_ORB_Core * core () const { return this->core_; }
 
   private:
-    ::TAO_ORB_Core * core_;
+    ::TAO_ORB_Core * core_ {};
   };
 }
 

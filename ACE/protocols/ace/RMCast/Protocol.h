@@ -300,9 +300,9 @@ namespace ACE_RMCast
     Profile const*
     find (u16 id) const
     {
-      Profiles::ENTRY* e = 0;
+      Profiles::ENTRY* e {};
 
-      if (profiles_.find (id, e) == -1) return 0;
+      if (profiles_.find (id, e) == -1) return nullptr;
 
       return e->int_id_.get ();
     }
@@ -533,7 +533,7 @@ namespace ACE_RMCast
 
     Data (Header const& h, istream& is)
         : Profile (h),
-          buf_ (0),
+          buf_ {},
           size_ (h.size ()),
           capacity_ (size_)
     {
@@ -546,7 +546,7 @@ namespace ACE_RMCast
 
     Data (void const* buf, size_t s, size_t capacity = 0)
         : Profile (id),
-          buf_ (0),
+          buf_ {},
           size_ (s),
           capacity_ (capacity < size_ ? size_ : capacity)
     {
@@ -574,7 +574,7 @@ namespace ACE_RMCast
 
     Data (Data const& d)
         : Profile (d),
-          buf_ (0),
+          buf_ {},
           size_ (d.size_),
           capacity_ (d.capacity_)
     {
@@ -864,7 +864,7 @@ namespace ACE_RMCast
       //
       for (iterator i (this_.begin ()); !i.done (); i.advance ())
       {
-        u64* psn = 0;
+        u64* psn {};
         i.next (psn);
         os << *psn;
       }

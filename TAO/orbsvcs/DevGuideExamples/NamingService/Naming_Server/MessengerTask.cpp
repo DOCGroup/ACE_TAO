@@ -6,7 +6,7 @@
 MessengerTask::MessengerTask()
 {
   // cast away constness to make Sun CC family of compilers happy.
-  char* argv[] = {const_cast<char *>("Messenger"), 0 };
+  char* argv[] = {const_cast<char *>("Messenger"), nullptr };
   int argc = 1;
   orb_ = CORBA::ORB_init(argc, argv, "ServerORB");
 }

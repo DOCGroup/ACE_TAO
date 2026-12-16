@@ -72,7 +72,7 @@ private:
   TAO_MMDevice *sender_mmdevice_;
 
   /// Stream controller
-  TAO_StreamCtrl *streamctrl_;
+  TAO_StreamCtrl *streamctrl_ {};
 
   /// Number of frames sent.
   int frame_count_;
@@ -96,5 +96,5 @@ private:
   ACE_Message_Block mb_;
 
   /// Protocol object corresponding to the transport protocol selected.
-  TAO_AV_Protocol_Object *protocol_object_;
+  TAO_AV_Protocol_Object *protocol_object_ {};
 };

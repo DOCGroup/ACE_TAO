@@ -21,7 +21,7 @@ TAO_Time_Service_Clerk::TAO_Time_Service_Clerk (int timer_value,
 
   if (TAO_ORB_Core_instance ()->reactor ()->schedule_timer
       (std::addressof (helper_),
-       0,
+       nullptr,
        ACE_Time_Value::zero,
        ACE_Time_Value (timer_value, timer_value_usecs)) == -1)
     ORBSVCS_ERROR ((LM_ERROR,
@@ -40,7 +40,7 @@ TAO_Time_Service_Clerk::~TAO_Time_Service_Clerk ()
 CosTime::UTO_ptr
 TAO_Time_Service_Clerk::universal_time ()
 {
-  TAO_UTO * uto = nullptr;
+  TAO_UTO * uto {};
 
   ACE_NEW_THROW_EX (uto,
                     TAO_UTO (this->get_time (),
@@ -66,7 +66,7 @@ TAO_Time_Service_Clerk::new_universal_time (TimeBase::TimeT time,
                                             TimeBase::InaccuracyT inaccuracy,
                                             TimeBase::TdfT tdf)
 {
-  TAO_UTO * uto = nullptr;
+  TAO_UTO * uto {};
 
   ACE_NEW_THROW_EX (uto,
                     TAO_UTO (time,
@@ -81,7 +81,7 @@ TAO_Time_Service_Clerk::new_universal_time (TimeBase::TimeT time,
 CosTime::UTO_ptr
 TAO_Time_Service_Clerk::uto_from_utc (TimeBase::UtcT const & utc)
 {
-  TAO_UTO * uto = nullptr;
+  TAO_UTO * uto {};
 
   // Use the low and high values of inaccuracy
   // to calculate the total inaccuracy.
@@ -103,7 +103,7 @@ CosTime::TIO_ptr
 TAO_Time_Service_Clerk::new_interval (TimeBase::TimeT lower,
                                       TimeBase::TimeT upper)
 {
-  TAO_TIO * tio = nullptr;
+  TAO_TIO * tio {};
 
   ACE_NEW_THROW_EX (tio,
                     TAO_TIO (lower,

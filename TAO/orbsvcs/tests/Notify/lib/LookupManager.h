@@ -82,10 +82,10 @@ public:
 
 protected:
   /// Application Starter
-  TAO_Notify_Tests_Driver_Base* app_;
+  TAO_Notify_Tests_Driver_Base* app_ {};
 
   /// Activation Manager
-  TAO_Notify_Tests_Activation_Manager* activation_manager_;
+  TAO_Notify_Tests_Activation_Manager* activation_manager_ {};
 
   /// Resolve to CORBA::Object
   CORBA::Object_ptr resolve_object (char const *obj_name);
@@ -100,7 +100,7 @@ protected:
   CosNaming::NamingContextExt_var naming_;
 
   // Priority Mapping.
-  TAO_Notify_Tests_Priority_Mapping *priority_mapping_;
+  TAO_Notify_Tests_Priority_Mapping *priority_mapping_ {};
 };
 
 TAO_NOTIFY_TEST_SINGLETON_DECLARE (ACE_Singleton, TAO_Notify_Tests_LookupManager, TAO_SYNCH_MUTEX)

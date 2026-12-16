@@ -301,7 +301,7 @@ ACE_UTF16_Encoding_Converter::encoded (ACE_Byte const * source, size_t source_si
   ACE_UTF16_Encoding_Converter* converter {};
   ACE_NEW_RETURN (converter,
                   ACE_UTF16_Encoding_Converter (false),
-                  0);
+                  nullptr);
   if (converter->to_utf8 (source,
                           (std::min) (begin, source_size),
                           target,

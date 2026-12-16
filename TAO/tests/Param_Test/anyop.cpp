@@ -86,7 +86,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
             any <<= param_test.in ();
 
-            Param_Test_ptr o;
+            Param_Test_ptr o {};
 
             if (!(any >>= o))
               {
@@ -172,14 +172,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           {
             CORBA::Any any;
-            CORBA::Any *i = 0;
+            CORBA::Any *i {};
             ACE_NEW_RETURN (i,
                             CORBA::Any,
                             -1);
             *i <<= CORBA::Short (123);
             any <<= *i;
 
-            CORBA::Any const *o;
+            CORBA::Any const *o {};
             CORBA::Short oo;
 
             if (!(any >>= o)
@@ -209,7 +209,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             const char i[] = "123";
             any <<= i;
 
-            char const *o;
+            char const *o {};
 
             if (!(any >>= o)
                 || std::strcmp (i, o) != 0)
@@ -223,7 +223,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           {
             CORBA::Any any;
-            Param_Test::Fixed_Struct *i = 0;
+            Param_Test::Fixed_Struct *i {};
             ACE_NEW_RETURN (i,
                             Param_Test::Fixed_Struct,
                             -1);
@@ -236,7 +236,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             i->d = 3.1416;
 
             any <<= *i;
-            Param_Test::Fixed_Struct const *o = 0;
+            Param_Test::Fixed_Struct const *o {};
 
             if (!(any >>= o)
                 || o->l != i->l
@@ -272,7 +272,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           {
             CORBA::ULong len = 3;
             CORBA::Any any;
-            CORBA::LongSeq *i = 0;
+            CORBA::LongSeq *i {};
             ACE_NEW_RETURN (i,
                             CORBA::LongSeq (len),
                             -1);
@@ -284,7 +284,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               }
 
             any <<= *i;
-            CORBA::LongSeq const *o = 0;
+            CORBA::LongSeq const *o {};
 
             if (!(any >>= o)
                 || (*i)[0] != (*o)[0]

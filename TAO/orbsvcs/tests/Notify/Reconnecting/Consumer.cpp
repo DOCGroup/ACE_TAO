@@ -970,7 +970,7 @@ Consumer_Main::save_ids()
   FILE *idf =
     ACE_OS::fopen (this->id_file_.c_str (), "w");
 
-  if (idf != 0)
+  if (idf != nullptr)
   {
     int endflag = 12345;
     int imode = static_cast<int>(this->mode_);
@@ -994,7 +994,7 @@ Consumer_Main::load_ids()
   FILE *idf =
     ACE_OS::fopen (this->id_file_.c_str (), "r");
 
-  if (idf != 0)
+  if (idf != nullptr)
   {
     int field = 0;
 
@@ -1006,7 +1006,7 @@ Consumer_Main::load_ids()
     {
       char * eb = ACE_OS::strchr (pb, ',');
       char * nb = eb + 1;
-      if (eb == 0)
+      if (eb == nullptr)
       {
         eb = pb + std::strlen (pb);
         nb = eb;
@@ -1170,7 +1170,7 @@ Consumer_Main::init_event_channel ()
   if (!ok && this->channel_file_.length () > 0)
   {
     FILE * chf = ACE_OS::fopen (this->channel_file_.c_str (), "r");
-    if (chf != 0)
+    if (chf != nullptr)
     {
       char buffer[100];
       ACE_OS::fgets (buffer, sizeof(buffer), chf);
@@ -1251,7 +1251,7 @@ Consumer_Main::init_event_channel ()
   if (ok && this->channel_file_.length() > 0)
   {
     FILE * chf = ACE_OS::fopen (this->channel_file_.c_str (), "w");
-    if (chf != 0)
+    if (chf != nullptr)
     {
       ACE_OS::fprintf (chf, "%d\n", static_cast<int> (this->ec_id_));
       ACE_OS::fclose (chf);

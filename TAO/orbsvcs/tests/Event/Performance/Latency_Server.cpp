@@ -102,7 +102,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var str =
         orb->object_to_string (ec.in ());
 
-      if (ior_file_name != 0)
+      if (ior_file_name != nullptr)
         {
           FILE *output_file= ACE_OS::fopen (ior_file_name, "w");
           if (output_file == 0)

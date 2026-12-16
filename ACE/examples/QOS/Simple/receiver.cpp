@@ -161,11 +161,11 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       if (dgram_mcast_qos.subscribe (mult_addr,
                                      qos_params,
                                      1,
-                                     0,
+                                     nullptr,
                                      AF_INET,
                                      // ACE_FROM_PROTOCOL_INFO,
                                      0,
-                                     0, // ACE_Protocol_Info,
+                                     nullptr, // ACE_Protocol_Info,
                                      0,
                                      ACE_OVERLAPPED_SOCKET_FLAG
                                      | ACE_FLAG_MULTIPOINT_C_LEAF
@@ -191,8 +191,8 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
                          achInBuf, // Out buffer.
                          BUFSIZ, // Length of Out buffer.
                          &dwBytes, // bytes returned.
-                         0, // Overlapped.
-                         0) == -1) // Func.
+                         nullptr, // Overlapped.
+                         nullptr) == -1) // Func.
         ACE_ERROR ((LM_ERROR,
                     "Error in Multicast scope ACE_OS::ioctl()\n"));
       else
@@ -210,8 +210,8 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
                          achInBuf, // Out buffer.
                          BUFSIZ, // Length of Out buffer.
                          &dwBytes, // bytes returned.
-                         0, // Overlapped.
-                         0) == -1) // Func.
+                         nullptr, // Overlapped.
+                         nullptr) == -1) // Func.
         ACE_ERROR ((LM_ERROR,
                     "Error in Loopback ACE_OS::ioctl()\n"));
       else

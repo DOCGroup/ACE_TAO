@@ -259,7 +259,7 @@ public:
     ACE_Malloc_Header ();
 
     /// Points to next block if on free list.
-    ACE_Malloc_Header *next_block_;
+    ACE_Malloc_Header *next_block_ {};
 
     /// Initialize a malloc header pointer.
     static void init_ptr (ACE_Malloc_Header **ptr,
@@ -309,16 +309,16 @@ public:
     char const *name () const;
 
     /// Name of the Node.
-    char *name_;
+    char *name_ {};
 
     /// Pointer to the contents.
-    char *pointer_;
+    char *pointer_ {};
 
     /// Pointer to the next node in the doubly-linked list.
-    ACE_Name_Node *next_;
+    ACE_Name_Node *next_ {};
 
     /// Pointer to the previous node in the doubly-linked list.
-    ACE_Name_Node *prev_;
+    ACE_Name_Node *prev_ {};
 
     /// Dump the state of the object.
     void dump () const;

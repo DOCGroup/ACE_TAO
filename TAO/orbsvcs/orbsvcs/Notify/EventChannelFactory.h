@@ -159,7 +159,7 @@ private:
 
   /// Change-in-progress detector to avoid duplicates
   short topology_save_seq_;
-  TAO_Notify::Topology_Factory* topology_factory_;
+  TAO_Notify::Topology_Factory* topology_factory_ {};
   TAO_Notify::Reconnection_Registry reconnect_registry_;
   bool loading_topology_;
 

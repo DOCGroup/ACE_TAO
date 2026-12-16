@@ -411,7 +411,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
                             1);
         }
 
-      MonitorTestInterface_i* mti = 0;
+      MonitorTestInterface_i* mti {};
       ACE_NEW_RETURN (mti, MonitorTestInterface_i (nsm.in ()), 1);
       PortableServer::ServantBase_var owner_transfer (mti);
 

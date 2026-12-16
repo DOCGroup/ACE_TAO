@@ -61,7 +61,7 @@ ACEXML_Exception *
 ACEXML_SAXException::duplicate () const
 {
   ACEXML_Exception *tmp;
-  ACE_NEW_RETURN (tmp, ACEXML_SAXException (*this), 0);
+  ACE_NEW_RETURN (tmp, ACEXML_SAXException (*this), nullptr);
   return tmp;
 }
 
@@ -114,7 +114,7 @@ ACEXML_Exception *
 ACEXML_SAXNotSupportedException::duplicate () const
 {
   ACEXML_Exception *tmp;
-  ACE_NEW_RETURN (tmp, ACEXML_SAXNotSupportedException (*this), 0);
+  ACE_NEW_RETURN (tmp, ACEXML_SAXNotSupportedException (*this), nullptr);
   return tmp;
 }
 
@@ -167,7 +167,7 @@ ACEXML_Exception *
 ACEXML_SAXNotRecognizedException::duplicate () const
 {
   ACEXML_Exception *tmp;
-  ACE_NEW_RETURN (tmp, ACEXML_SAXNotRecognizedException (*this), 0);
+  ACE_NEW_RETURN (tmp, ACEXML_SAXNotRecognizedException (*this), nullptr);
   return tmp;
 }
 
@@ -220,7 +220,7 @@ ACEXML_Exception *
 ACEXML_SAXParseException::duplicate () const
 {
   ACEXML_Exception *tmp;
-  ACE_NEW_RETURN (tmp, ACEXML_SAXParseException (*this), 0);
+  ACE_NEW_RETURN (tmp, ACEXML_SAXParseException (*this), nullptr);
   return tmp;
 }
 

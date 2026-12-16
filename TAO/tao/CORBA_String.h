@@ -134,7 +134,7 @@ namespace TAO
     inline character_type *&out ()
     {
       s_traits::release (this->ptr_);
-      this->ptr_ = 0;
+      this->ptr_ = nullptr;
       return this->ptr_;
     }
 
@@ -142,13 +142,13 @@ namespace TAO
     inline character_type *_retn ()
     {
       character_type *temp = this->ptr_;
-      this->ptr_ = 0;
+      this->ptr_ = nullptr;
       return temp;
     }
 
   private:
     /// Instance.
-    character_type *ptr_;
+    character_type *ptr_ {};
   };
 
   /**
@@ -170,7 +170,7 @@ namespace TAO
     /// Construction from a reference to a string.
     inline String_out (character_type *&p) : ptr_ (p)
     {
-      this->ptr_ = 0;
+      this->ptr_ = nullptr;
     }
 
     /// Construction from a var.

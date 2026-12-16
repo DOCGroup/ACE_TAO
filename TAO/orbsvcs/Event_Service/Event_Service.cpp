@@ -150,7 +150,7 @@ Event_Service::run (int argc, ACE_TCHAR *argv[])
           attr.scheduler = scheduler.in ();
         }
 
-      TAO_EC_Event_Channel *ec_impl = nullptr;
+      TAO_EC_Event_Channel *ec_impl {};
       ACE_NEW_RETURN (ec_impl,
                       TAO_EC_Event_Channel (attr),
                       1);

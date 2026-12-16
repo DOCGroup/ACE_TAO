@@ -56,7 +56,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 class Svc_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_SYNCH>
 {
 public:
-  Svc_Handler(ACE_Reactor * reactor = 0);
+  Svc_Handler(ACE_Reactor * reactor = nullptr);
 
   int handle_input (ACE_HANDLE) override;
   int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
@@ -65,7 +65,7 @@ public:
 using Acceptor = ACE_Acceptor<Svc_Handler, ACE_SOCK_ACCEPTOR>;
 
 Svc_Handler::Svc_Handler (ACE_Reactor * reactor)
-  : ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_SYNCH> (0, 0, reactor)
+  : ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_SYNCH> (0, nullptr, reactor)
 {
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) Accepted connection\n"));
 }

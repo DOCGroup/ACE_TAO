@@ -20,7 +20,7 @@
 #include <memory>
 
 unsigned port = 8088;
-ACE_TCHAR const *notifier_file = 0;
+ACE_TCHAR const *notifier_file {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -77,7 +77,7 @@ Accept_Handler::Accept_Handler(ACE_SOCK_Acceptor &a)
    acceptor_(a)
 {
   this->channels_[0] = this->channels_[1] = 0;
-  if (this->reactor() == 0)
+  if (this->reactor() == nullptr)
     this->reactor(ACE_Reactor::instance());
   this->reactor()->register_handler (acceptor_.get_handle(),
                                      this,
@@ -95,12 +95,12 @@ Accept_Handler::~Accept_Handler()
 int
 Accept_Handler::handle_input (ACE_HANDLE h)
 {
-  ACE::HTBP::Channel **ch = 0;
+  ACE::HTBP::Channel **ch {};
   if (h == acceptor_.get_handle())
     {
       ACE_SOCK_Stream *sock = new ACE_SOCK_Stream;
       acceptor_.accept(*sock);
-      ch = channels_[0] == 0 ? std::addressof (channels_[0]) :std::addressof (channels_[1]);
+      ch = channels_[0] == nullptr ? std::addressof (channels_[0]) :std::addressof (channels_[1]);
       *ch = new ACE::HTBP::Channel(*sock);
       this->reactor()->register_handler (sock->get_handle(),
                                          this,
@@ -113,7 +113,7 @@ Accept_Handler::handle_input (ACE_HANDLE h)
         ch = std::addressof (channels_[i]);
         break;
       }
-  if (ch == 0)
+  if (ch == nullptr)
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("(%P|%t) Server Accept_Handler::handle_input, ")
                        ACE_TEXT ("unknown handle %H\n") ,h),
@@ -131,7 +131,7 @@ Accept_Handler::handle_input (ACE_HANDLE h)
       ACE::HTBP::Stream *stream = new ACE::HTBP::Stream(session);
       ACE_Event_Handler *handler = session->handler();
 
-      if (handler == 0)
+      if (handler == nullptr)
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%P|%t) Server Accept_Handler::handle_input ")
@@ -155,7 +155,7 @@ Accept_Handler::handle_input (ACE_HANDLE h)
                                    ACE_Event_Handler::READ_MASK);
         }
 
-      *ch = 0;
+      *ch = nullptr;
     }
   return 0;
 }
@@ -182,12 +182,12 @@ Stream_Handler::handle_input (ACE_HANDLE h)
               h, n, buffer));
 
   char const *tok_loc = ACE_OS::strstr (buffer, "goodbye");
-  if (tok_loc != 0)
+  if (tok_loc != nullptr)
     this->reactor()->end_event_loop();
   else
     {
       ACE::HTBP::Channel *ch = stream_.session()->outbound();
-      if (ch != 0)
+      if (ch != nullptr)
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("(%P|%t) Server Stream_Handler::handle_input ")
                     ACE_TEXT ("Sending reply on %H\n"),
@@ -236,7 +236,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
               ACE_TEXT ("(%P|%t) Server: ")
               ACE_TEXT ("server is ready\n")));
 
-  if (notifier_file != 0)
+  if (notifier_file != nullptr)
     {
       FILE *f = ACE_OS::fopen (notifier_file,ACE_TEXT("w+"));
       char const *msg = "server ready";

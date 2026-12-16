@@ -100,7 +100,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_Manual_Event manual_event;
 
-      Sender_i *sender = 0;
+      Sender_i *sender {};
       ACE_NEW_RETURN (sender,
                       Sender_i (no_clients,
                                 manual_event),

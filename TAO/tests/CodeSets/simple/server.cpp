@@ -56,7 +56,7 @@ public:
   {
     ACE_DEBUG ((LM_DEBUG,
                 "Server: bare string: %C\n", name));
-    char const *any_str;
+    char const *any_str {};
     inany >>= any_str;
     ACE_DEBUG ((LM_DEBUG,
                 "Server: inserted string: %C\n\n", any_str));
@@ -121,7 +121,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
 
       // Create a C++ implementation of CORBA object
-      SimpleImpl* my_impl = 0;
+      SimpleImpl* my_impl {};
       ACE_NEW_RETURN (my_impl,
                       SimpleImpl (orb.in ()),
                       -1);

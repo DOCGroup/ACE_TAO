@@ -28,14 +28,14 @@ Test_impl::basic_op1 (VBlong * p1, VBlong *& p2, VBlong_out p3)
 {
   ACE_NEW_RETURN (p3,
                   VBlong (p2->_value()*5),
-                  0);
+                  nullptr);
 
   p2->_value (p2->_value() * 3);
 
-  VBlong *retval = 0;
+  VBlong *retval {};
   ACE_NEW_RETURN (retval,
                   VBlong (p1->_value()*3),
-                  0);
+                  nullptr);
 
   return retval;
 }
@@ -47,14 +47,14 @@ Test_impl::basic_op2 (vb_basic::M_VBlong * p1,
 {
   ACE_NEW_RETURN (p3,
                   vb_basic::M_VBlong (p2->_value()*5),
-                  0);
+                  nullptr);
 
   p2->_value (p2->_value() * 3);
 
-  vb_basic::M_VBlong *retval = 0;
+  vb_basic::M_VBlong *retval {};
   ACE_NEW_RETURN (retval,
                   vb_basic::M_VBlong (p1->_value()*3),
-                  0);
+                  nullptr);
 
   return retval;
 }
@@ -79,14 +79,14 @@ Test_impl::string_op1 (::VBstring * p1,
 
   ACE_NEW_RETURN (p3,
                   VBstring (p2->_value ()),
-                  0);
+                  nullptr);
 
   rotate_string (p1->_boxed_inout ());
 
-  VBstring *retval = 0;
+  VBstring *retval {};
   ACE_NEW_RETURN (retval,
                   VBstring (p1->_value ()),
-                  0);
+                  nullptr);
 
   return retval;
 }
@@ -115,7 +115,7 @@ Test_impl::seq_op1 (::VBseqlong * p1,
 {
   ACE_NEW_RETURN (p3,
                   VBseqlong(*p2),
-                  0);
+                  nullptr);
   CORBA::ULong i;
   for (i=0; i<p3->_value().length(); i++)
     {
@@ -127,10 +127,10 @@ Test_impl::seq_op1 (::VBseqlong * p1,
       (*p2)[i] *= 3;
     }
 
-  VBseqlong *retval = 0;
+  VBseqlong *retval {};
   ACE_NEW_RETURN (retval,
                   VBseqlong(*p1),
-                  0);
+                  nullptr);
 
   return retval;
 }
@@ -159,7 +159,7 @@ Test_impl::struct_op1 (::VBfixed_struct1 * p1,
 {
   ACE_NEW_RETURN (p3,
                   VBfixed_struct1 (p2->_value()),
-                  0);
+                  nullptr);
   // transform p3 values
   p3->l (p3->l() * 5);
   p3->abstruct().s1 = (p3->abstruct()).s1 * 5;
@@ -170,10 +170,10 @@ Test_impl::struct_op1 (::VBfixed_struct1 * p1,
   p2->abstruct().s1 = (p2->abstruct()).s1 * 3;
   p2->abstruct().s2 = (p2->abstruct()).s2 * 3;
 
-  VBfixed_struct1 *retval = 0;
+  VBfixed_struct1 *retval {};
   ACE_NEW_RETURN (retval,
                   VBfixed_struct1 (p1->_value()),
-                  0);
+                  nullptr);
 
   return retval;
 }
@@ -199,12 +199,12 @@ Test_impl::struct_op3 (::VBvariable_struct1 * p1,
 
   ACE_NEW_RETURN (p3,
                   VBvariable_struct1 (p2->_value()),
-                  0);
+                  nullptr);
 
-  VBvariable_struct1 *retval = 0;
+  VBvariable_struct1 *retval {};
   ACE_NEW_RETURN (retval,
                   VBvariable_struct1 (p1->_value()),
-                  0);
+                  nullptr);
 
   return retval;
 }
@@ -235,12 +235,12 @@ Test_impl::array_op1 (::VBlongarray * p1,
 
   ACE_NEW_RETURN (p3,
                   VBlongarray(*p2),
-                  0);
+                  nullptr);
 
-  VBlongarray *retval = 0;
+  VBlongarray *retval {};
   ACE_NEW_RETURN (retval,
                   VBlongarray(*p1),
-                  0);
+                  nullptr);
 
   return retval;
 }
@@ -280,12 +280,12 @@ Test_impl::array_op3 (::VBstringarray * p1,
 
   ACE_NEW_RETURN (p3,
                   VBstringarray(*p2),
-                  0);
+                  nullptr);
 
-  VBstringarray *retval = 0;
+  VBstringarray *retval {};
   ACE_NEW_RETURN (retval,
                   VBstringarray(*p1),
-                  0);
+                  nullptr);
 
   return retval;
 }
@@ -324,11 +324,11 @@ Test_impl::union_op1 (::VBfixed_union1 * p1,
   CORBA::Short shortValue;
   ACE_NEW_RETURN (p3,
                   VBfixed_union1 (),
-                  0);
-  VBfixed_union1 *rv = 0;
+                  nullptr);
+  VBfixed_union1 *rv {};
   ACE_NEW_RETURN (rv,
                   VBfixed_union1 (),
-                  0);
+                  nullptr);
 
   // Set output and return values
   switch (p1->_d ())
@@ -385,11 +385,11 @@ Test_impl::union_op3 (::VBvariable_union1 * p1,
   CORBA::String_var stringValue;
   ACE_NEW_RETURN (p3,
                   VBvariable_union1 (),
-                  0);
-  VBvariable_union1 *rv = 0;
+                  nullptr);
+  VBvariable_union1 *rv {};
   ACE_NEW_RETURN (rv,
                   VBvariable_union1 (),
-                  0);
+                  nullptr);
 
 
   // Set output and return values

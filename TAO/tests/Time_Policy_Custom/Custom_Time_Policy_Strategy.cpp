@@ -28,13 +28,13 @@ Custom_Time_Policy_Strategy::~Custom_Time_Policy_Strategy ()
 
 ACE_Timer_Queue * Custom_Time_Policy_Strategy::create_timer_queue ()
 {
-  ACE_Timer_Queue * tmq = 0;
+  ACE_Timer_Queue * tmq {};
 
   using timer_queue_type = ACE_Timer_Heap_T<ACE_Event_Handler *,
                                             ACE_Event_Handler_Handle_Timeout_Upcall,
                                             ACE_SYNCH_RECURSIVE_MUTEX,
                                             Custom_Time_Policy>;
-  ACE_NEW_RETURN (tmq, timer_queue_type (), 0);
+  ACE_NEW_RETURN (tmq, timer_queue_type (), nullptr);
 
   return tmq;
 }

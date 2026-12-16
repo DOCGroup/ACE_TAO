@@ -18,7 +18,7 @@ TAO_Scheduler::~TAO_Scheduler ()
 CORBA::PolicyList*
 TAO_Scheduler::scheduling_policies ()
 {
-  return 0;
+  return nullptr;
 }
 
 void
@@ -29,20 +29,20 @@ TAO_Scheduler::scheduling_policies (CORBA::PolicyList const &)
 CORBA::PolicyList*
 TAO_Scheduler::poa_policies ()
 {
-  return 0;
+  return nullptr;
 }
 
 char *
 TAO_Scheduler::scheduling_discipline_name ()
 {
-  return 0;
+  return nullptr;
 }
 
 RTScheduling::ResourceManager_ptr
 TAO_Scheduler::create_resource_manager (char const *,
                                         CORBA::Policy_ptr)
 {
-  return 0;
+  return nullptr;
 }
 
 void

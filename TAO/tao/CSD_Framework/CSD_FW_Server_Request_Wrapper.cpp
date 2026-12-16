@@ -252,7 +252,7 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_ServerRequest*& request)
                        clone_obj->operation_details_,
                        clone_obj->incoming_) == false)
         {
-          return 0;
+          return nullptr;
         }
     }
 
@@ -290,10 +290,10 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_ServerRequest*& request)
 TAO_InputCDR*
 TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_InputCDR*& from)
 {
-  TAO_InputCDR *clone_ptr = nullptr;
+  TAO_InputCDR *clone_ptr {};
   ACE_NEW_RETURN (clone_ptr,
                   TAO_InputCDR(*from),
-                  0);
+                  nullptr);
   return clone_ptr;
 }
 
@@ -378,7 +378,7 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details const *& from,
   // CSD-TBD: Eventually need to use allocators.
 
   // CSD-TBD: Assert that this->ex_data_ and this->ex_count_ are both == 0
-  TAO_Operation_Details *to_non_const = nullptr;
+  TAO_Operation_Details *to_non_const {};
   ACE_NEW_RETURN (to_non_const,
                   TAO_Operation_Details(cloned_op_name,
                                         from_non_const->opname_len_,
@@ -449,10 +449,10 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Service_Context& from,
 TAO_OutputCDR*
 TAO::CSD::FW_Server_Request_Wrapper::create_new_output_cdr ()
 {
-  TAO_OutputCDR *cdr = nullptr;
+  TAO_OutputCDR *cdr {};
 
   // A buffer that we will use to initialise the CDR stream
-  char *repbuf = nullptr;
+  char *repbuf {};
   ACE_NEW_RETURN (repbuf,
                  char[ACE_CDR::DEFAULT_BUFSIZE],
                  nullptr);

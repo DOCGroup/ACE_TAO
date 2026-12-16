@@ -43,11 +43,11 @@ DSI_Simple_Server::_dispatch (TAO_ServerRequest &request, TAO::Portable_Server::
 
   try
     {
-      TAO_AMH_DSI_Response_Handler_ptr rh_ptr;
+      TAO_AMH_DSI_Response_Handler_ptr rh_ptr {};
       ACE_NEW (rh_ptr, TAO_AMH_DSI_Response_Handler(request));
 
       TAO_AMH_DSI_Response_Handler_var rh (rh_ptr);
-      rh->init (request, 0);
+      rh->init (request, nullptr);
       // Delegate to user.
       this->invoke (dsi_request, rh.in());
     }
@@ -79,12 +79,12 @@ DSI_Simple_Server::invoke (CORBA::ServerRequest_ptr request,
 
   CORBA::Request_var target_request;
 
-  this->target_->_create_request (0, // ctx
+  this->target_->_create_request (nullptr, // ctx
                                   request->operation (),
                                   opList,
-                                  0, // result
-                                  0, // exception_list,
-                                  0, // context_list,
+                                  nullptr, // result
+                                  nullptr, // exception_list,
+                                  nullptr, // context_list,
                                   target_request.inout (),
                                   0);
 
@@ -96,7 +96,7 @@ DSI_Simple_Server::invoke (CORBA::ServerRequest_ptr request,
   try
     {
       // Updates the byte order state, if necessary.
-      TAO_DII_Reply_Handler_ptr rh_ptr;
+      TAO_DII_Reply_Handler_ptr rh_ptr {};
       ACE_NEW (rh_ptr, My_DII_Reply_Handler (rph, this->orb_));
       TAO_DII_Reply_Handler_var rh (rh_ptr);
       target_request->sendc (rh.in ());

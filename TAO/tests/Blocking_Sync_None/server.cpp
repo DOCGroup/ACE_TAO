@@ -55,7 +55,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (parse_args (argc, argv) != 0)
         return 1;
 
-      Blocking_Sync_None *blocking_sync_none_impl;
+      Blocking_Sync_None *blocking_sync_none_impl {};
       ACE_NEW_RETURN (blocking_sync_none_impl,
                       Blocking_Sync_None (orb.in ()),
                       1);

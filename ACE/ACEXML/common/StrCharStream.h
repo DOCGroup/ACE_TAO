@@ -82,8 +82,8 @@ public:
 
 private:
   ACEXML_Char *start_;
-  ACEXML_Char *ptr_;
-  ACEXML_Char *end_;
+  ACEXML_Char *ptr_ {};
+  ACEXML_Char *end_ {};
   ACEXML_Char* encoding_;
   ACEXML_Char* name_;
 };

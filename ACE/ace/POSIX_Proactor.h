@@ -436,12 +436,12 @@ protected:
 
   /// This class takes care of doing @c accept when we use
   /// AIO_CONTROL_BLOCKS strategy.
-  ACE_AIOCB_Notify_Pipe_Manager *aiocb_notify_pipe_manager_;
+  ACE_AIOCB_Notify_Pipe_Manager *aiocb_notify_pipe_manager_ {};
 
   /// Use a dynamically allocated array to keep track of all the aio's
   /// issued currently.
-  aiocb **aiocb_list_;
-  ACE_POSIX_Asynch_Result **result_list_;
+  aiocb **aiocb_list_ {};
+  ACE_POSIX_Asynch_Result **result_list_ {};
 
   /// To maintain the maximum size of the array (list).
   size_t aiocb_list_max_size_;

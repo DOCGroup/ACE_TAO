@@ -28,7 +28,7 @@ FOO_IORInterceptor_ORBInitializer::post_init (
   IOP::Codec_var codec =
     codec_factory->create_codec (encoding);
 
-  PortableInterceptor::IORInterceptor_ptr foo;
+  PortableInterceptor::IORInterceptor_ptr foo {};
   ACE_NEW_THROW_EX (foo,
                     FOO_IORInterceptor (codec.in ()),
                     CORBA::NO_MEMORY (

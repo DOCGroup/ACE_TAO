@@ -65,7 +65,7 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
 
       // Wait for something to happen.
       double t = 0;
-      if (max_wait_time != 0)
+      if (max_wait_time != nullptr)
         t = max_wait_time->sec () + max_wait_time->usec () / 1000000.0F;
 
       while (t > 0) {
@@ -225,9 +225,9 @@ void
 ACE_FlReactor::reset_timeout ()
 {
   ACE_Time_Value *max_wait_time =
-    this->timer_queue_->calculate_timeout (0);
+    this->timer_queue_->calculate_timeout (nullptr);
 
-  if (max_wait_time != 0)
+  if (max_wait_time != nullptr)
     {
       float t = max_wait_time->sec ()
         + max_wait_time->usec () / 1000000.0F;

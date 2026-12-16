@@ -218,8 +218,8 @@ Log_Msg_factory::create_for_unmarshal ()
 
 Event_List_Link_impl::Event_List_Link_impl ()
 {
-  this->my_event (0);
-  this->next (0);
+  this->my_event (nullptr);
+  this->next (nullptr);
 }
 
 Event_List_Link_impl::Event_List_Link_impl (Event *e)
@@ -227,7 +227,7 @@ Event_List_Link_impl::Event_List_Link_impl (Event *e)
   this->my_event (e);
   // Note that the modifier increases the reference counter of e.
 
-  this->next (0);
+  this->next (nullptr);
 }
 
 Event_List_Link_impl::~Event_List_Link_impl ()
@@ -277,7 +277,7 @@ Event_List_Link_factory::create_for_unmarshal ()
 
 Event_List_impl::Event_List_impl ()
 {
-  this->first_link (0);
+  this->first_link (nullptr);
   this->last_link_cache_ = 0;
 }
 
@@ -301,7 +301,7 @@ Event_List_impl::store_event (Event *e)
   // guard against the access to the list from another thread.
   // But this is omitted in this example.
 
-  Event_List_Link_impl *new_link_impl = 0;
+  Event_List_Link_impl *new_link_impl {};
   ACE_NEW (new_link_impl,
            Event_List_Link_impl (e));
   Event_List_Link_var new_link = new_link_impl;
@@ -312,11 +312,11 @@ Event_List_impl::store_event (Event *e)
    // From pointer to _var the reference count of the pointed to never
    // increased, but the modifier does.
 
-  if (this->last_link_cache_ == 0)
+  if (this->last_link_cache_ == nullptr)
     {
       // Search the end.
       for (Event_List_Link *i = this->first_link ();
-           i != 0;
+           i != nullptr;
            i = i->get_next_link ())
         {
           this->last_link_cache_ = i;
@@ -324,7 +324,7 @@ Event_List_impl::store_event (Event *e)
     }
 
   // If still null then the list is empty.
-  if (this->last_link_cache_ == 0)
+  if (this->last_link_cache_ == nullptr)
     {
       this->first_link (new_link);
     }
@@ -391,7 +391,7 @@ Event_List_Iterator::next ()
     {
       return current_->get_event ();
     }
-  return 0;
+  return nullptr;
 }
 
 void
@@ -580,7 +580,7 @@ Log_Msg_Criterion_factory::create_for_unmarshal ()
 
 Criterion_List_impl::Criterion_List_impl ()
 {
-  this->my_list (0);
+  this->my_list (nullptr);
   // We don't want create our list member here, because this constructor
   // is called before unmarshalling too. We cant't distinguish that.
   // If we transmit this type eventually. This is not done in this example.

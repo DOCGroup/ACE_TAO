@@ -52,7 +52,7 @@ Dispatcher_Task::initialize ()
       this->msg_queue(this->the_queue_);
     }
 
-  if (this->allocator_ == 0)
+  if (this->allocator_ == nullptr)
     {
       ACE_NEW_RETURN (this->allocator_,
                       Dispatch_Queue_Item_Allocator(ALLOC_POOL_CHUNKS),
@@ -111,7 +111,7 @@ Dispatcher_Task::svc ()
       Dispatch_Queue_Item *qitem =
         dynamic_cast<Dispatch_Queue_Item*> (mb);
 
-      if (qitem == 0)
+      if (qitem == nullptr)
         {
           ACE_Message_Block::release (mb);
           continue;
@@ -138,7 +138,7 @@ Dispatcher_Task::enqueue (Dispatch_Command const *cmd, QoSDescriptor const &qos_
 {
   void* buf = this->allocator_->malloc (sizeof (Dispatch_Queue_Item));
 
-  if (buf == 0)
+  if (buf == nullptr)
     return -1;
 
   ACE_Message_Block *mb =

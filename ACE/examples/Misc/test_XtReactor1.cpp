@@ -116,25 +116,25 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR**argv)
 {
   // The worlds most useless user interface
-  Widget top_level = XtVaAppInitialize (0,
+  Widget top_level = XtVaAppInitialize (nullptr,
                                         "buttontest",
-                                        0,
+                                        nullptr,
                                         0,
                                         &argc,
                                         argv,
-                                        0,
-                                        static_cast<void *>(0));
+                                        nullptr,
+                                        static_cast<void *>(nullptr));
   char change[] = "change"; // XmCreatePushButton() wants a non-const
                             // string.
   Widget button = XmCreatePushButton (top_level,
                                       change,
-                                      0,
+                                      nullptr,
                                       0);
   XtManageChild (button);
   XtAddCallback (button,
                  XmNactivateCallback,
                  ActivateCB,
-                 0);
+                 nullptr);
 
   // A reactor beastie.
   ACE_XtReactor xreactor (XtWidgetToApplicationContext (top_level));
@@ -149,7 +149,7 @@ ACE_TMAIN (int argc, ACE_TCHAR**argv)
                             ACE_Event_Handler::READ_MASK);
 
   // Print a message every 10 seconds.
-  if (reactor.schedule_timer (stdin_, 0,
+  if (reactor.schedule_timer (stdin_, nullptr,
                               ACE_Time_Value (10),
                               ACE_Time_Value (10)) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,

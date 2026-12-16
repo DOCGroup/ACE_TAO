@@ -103,7 +103,7 @@ namespace TAO
     ACE_CString backup_file_name ();
 
     ACE_OS::ace_flock_t filelock_;
-    FILE* fl_;
+    FILE* fl_ {};
     ACE_CString file_;
     ACE_CString mode_;
   };

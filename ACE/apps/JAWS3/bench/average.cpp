@@ -6,7 +6,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   int input;
   char buf[BUFSIZ];
 
-  while (ACE_OS::fgets (buf, sizeof (buf), stdin) != 0)
+  while (ACE_OS::fgets (buf, sizeof (buf), stdin) != nullptr)
     {
       input = ACE_OS::atoi (buf);
       sum += input;

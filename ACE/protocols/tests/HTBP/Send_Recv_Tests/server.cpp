@@ -42,7 +42,7 @@ size_t const Test3_Send_Size = 4*1024;
 size_t const Test3_Loops = 10;
 size_t const Test3_Total_Size = Test3_Send_Size * Test3_Loops;
 unsigned port = 8088;
-ACE_TCHAR const *notifier_file = 0;
+ACE_TCHAR const *notifier_file {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -107,7 +107,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               ACE_TEXT ("(%P|%t) starting server at port %d\n"),
               server_addr.get_port_number ()));
 
-  if (notifier_file != 0)
+  if (notifier_file != nullptr)
     {
       FILE *f = ACE_OS::fopen (notifier_file,ACE_TEXT("w+"));
       char const *msg = "server ready";
@@ -120,7 +120,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_SOCK_Stream sock_stream[2];
   ACE_DEBUG ((LM_DEBUG,"(%P) server is ready\n"));
 
-  if (peer_acceptor.accept(sock_stream[0],&cli_addr,0) == -1)
+  if (peer_acceptor.accept(sock_stream[0],&cli_addr,nullptr) == -1)
     {
         ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) %p\n"),
@@ -133,7 +133,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               ACE_TEXT("(%P) Got sock[0], handle = %H\n"),
               sock_stream[0].get_handle()));
 
-  if (peer_acceptor.accept(sock_stream[1],&cli_addr,0) == -1)
+  if (peer_acceptor.accept(sock_stream[1],&cli_addr,nullptr) == -1)
     {
         ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) %p\n"),

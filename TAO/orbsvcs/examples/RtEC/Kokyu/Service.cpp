@@ -68,7 +68,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       // Create an scheduling service
-      POA_RtecScheduler::Scheduler* sched_impl = 0;
+      POA_RtecScheduler::Scheduler* sched_impl {};
 
       if (ACE_OS::strcasecmp (sched_type.c_str (), "rms") == 0)
         {

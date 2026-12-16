@@ -43,7 +43,7 @@ public:
   {
     Map_ &m = const_cast<Map_ &> (map_);
 
-    typename Map_::ENTRY* entry;
+    typename Map_::ENTRY* entry {};
 
     if (m.find (ri, entry) != 0) throw NotFound ();
 

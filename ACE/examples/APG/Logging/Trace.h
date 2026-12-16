@@ -65,9 +65,9 @@ public:
 private:
   enum { nesting_indent_ = 3 };
 
-  ACE_TCHAR const *prefix_;
-  ACE_TCHAR const *name_;
-  ACE_TCHAR const *file_;
+  ACE_TCHAR const *prefix_ {};
+  ACE_TCHAR const *name_ {};
+  ACE_TCHAR const *file_ {};
   int line_;
 };
 // Listing 1

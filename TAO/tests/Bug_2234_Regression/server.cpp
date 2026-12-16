@@ -149,7 +149,7 @@ public:
 
     newret.val= static_cast<CORBA::Long>( 7);
 
-    Test::MyNonVarStruct *newval_p;
+    Test::MyNonVarStruct *newval_p {};
     ACE_NEW_RETURN( newval_p, Test::MyNonVarStruct, newret);
     Test::MyNonVarStruct_var
       newval= newval_p;
@@ -201,10 +201,10 @@ public:
     Test::MyVarStruct_var
       newval_p,
       newret_p;
-    ACE_NEW_RETURN( newval_p, Test::MyVarStruct(), 0);
+    ACE_NEW_RETURN( newval_p, Test::MyVarStruct(), nullptr);
     Test::MyVarStruct_var
       newval= newval_p;
-    ACE_NEW_RETURN( newret_p, Test::MyVarStruct(), 0);
+    ACE_NEW_RETURN( newret_p, Test::MyVarStruct(), nullptr);
     Test::MyVarStruct_var
       newret= newret_p;
 
@@ -248,7 +248,7 @@ public:
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
     }
 
-    Test::MyNonVarUnion *newval_p;
+    Test::MyNonVarUnion *newval_p {};
     ACE_NEW_RETURN( newval_p, Test::MyNonVarUnion(), newret );
     Test::MyNonVarUnion_var
       newval= newval_p;
@@ -286,8 +286,8 @@ public:
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
     }
 
-    Test::MyVarUnion *newval_p;
-    ACE_NEW_RETURN( newval_p, Test::MyVarUnion(), 0 );
+    Test::MyVarUnion *newval_p {};
+    ACE_NEW_RETURN( newval_p, Test::MyVarUnion(), nullptr );
     Test::MyVarUnion_var
       newval= newval_p;
 
@@ -296,7 +296,7 @@ public:
 
     Test::MyVarUnion_var
       newret_p;
-    ACE_NEW_RETURN( newret_p, Test::MyVarUnion(), 0);
+    ACE_NEW_RETURN( newret_p, Test::MyVarUnion(), nullptr);
     Test::MyVarUnion_var
       newret= newret_p;
     newret->valLong( static_cast<CORBA::Short>(7) );
@@ -332,8 +332,8 @@ public:
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
     }
 
-    Test::MySeqOfLong *newval_p;
-    ACE_NEW_RETURN( newval_p, Test::MySeqOfLong(1), 0 );
+    Test::MySeqOfLong *newval_p {};
+    ACE_NEW_RETURN( newval_p, Test::MySeqOfLong(1), nullptr );
     Test::MySeqOfLong_var
       newval= newval_p;
 
@@ -341,8 +341,8 @@ public:
     newval[0]= a[0] << 1;
     c[0]+= 1;
 
-    Test::MySeqOfLong *newret_p;
-    ACE_NEW_RETURN( newret_p, Test::MySeqOfLong(1), 0 );
+    Test::MySeqOfLong *newret_p {};
+    ACE_NEW_RETURN( newret_p, Test::MySeqOfLong(1), nullptr );
     Test::MySeqOfLong_var
       newret= newret_p;
     newret->length( 1 );
@@ -384,16 +384,16 @@ public:
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
     }
 
-    CORBA::Any *newval_p;
-    ACE_NEW_RETURN( newval_p, CORBA::Any(), 0 );
+    CORBA::Any *newval_p {};
+    ACE_NEW_RETURN( newval_p, CORBA::Any(), nullptr );
     CORBA::Any_var
       newval= newval_p;
 
     newval<<= aL << 1;
     c<<= cL + 1;
 
-    CORBA::Any *newret_p;
-    ACE_NEW_RETURN( newret_p, CORBA::Any(), 0 );
+    CORBA::Any *newret_p {};
+    ACE_NEW_RETURN( newret_p, CORBA::Any(), nullptr );
     CORBA::Any_var
       newret= newret_p;
     newret<<= static_cast<CORBA::Long>( 7 );
@@ -506,14 +506,14 @@ public:
   // the any that we defined for this test.
   static void display_any (CORBA::Any const & arg)
   {
-    CORBA::Any const           *holding;
-    Test::MyVarStruct const    *vS;
-    Test::MyNonVarStruct const *fS;
-    char const                 *pString;
+    CORBA::Any const           *holding {};
+    Test::MyVarStruct const    *vS {};
+    Test::MyNonVarStruct const *fS {};
+    char const                 *pString {};
     CORBA::Long                theLong;
-    Test::MyVarUnion const     *vU;
-    Test::MyNonVarUnion const  *fU;
-    Test::MySeqOfLong const    *sL;
+    Test::MyVarUnion const     *vU {};
+    Test::MyNonVarUnion const  *fU {};
+    Test::MySeqOfLong const    *sL {};
     Test::MyArray_forany       arr;
     CORBA::Object_var          obj;
 
@@ -755,7 +755,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     rootPOAMgr->activate( );
 
-    orb->run( 0 );
+    orb->run( nullptr );
 
     orb->destroy( );
   }

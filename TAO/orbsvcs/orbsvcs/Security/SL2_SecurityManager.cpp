@@ -16,7 +16,7 @@ TAO::Security::SecurityManager::SecurityManager (/* unknown */)
   : principal_authenticator_ (SecurityLevel2::PrincipalAuthenticator::_nil ())
 {
   // this needs to change to access decision
-  SecurityLevel2::AccessDecision_ptr ad;
+  SecurityLevel2::AccessDecision_ptr ad {};
   ACE_NEW_THROW_EX (ad,
                     TAO::Security::AccessDecision,
                     CORBA::NO_MEMORY (

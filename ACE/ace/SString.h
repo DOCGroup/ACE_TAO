@@ -235,7 +235,7 @@ private:
   size_type len_;
 
   /// Pointer to data.
-  char *rep_;
+  char *rep_ {};
 };
 
 #if !defined (ACE_LACKS_IOSTREAM_TOTALLY)

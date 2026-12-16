@@ -178,7 +178,7 @@ Connection_Manager::connect_to_receivers ()
                                                "USER_DEFINED",
                                                "",
                                                "UDP",
-                                               0);
+                                               nullptr);
 
       // Set the flow specification for the stream between receiver
       // and distributer
@@ -227,7 +227,7 @@ Connection_Manager::bind_to_sender (ACE_CString const &sender_name,
   this->receiver_ =
     AVStreams::MMDevice::_duplicate (receiver);
 
-  this->sender_ = 0 ;
+  this->sender_ = nullptr ;
 
   CosNaming::Name name (1);
   name.length (1);
@@ -332,7 +332,7 @@ Connection_Manager::connect_to_sender ()
                                            "USER_DEFINED",
                                            "",
                                            "UDP",
-                                           0);
+                                           nullptr);
 
   // Set the flow specification for the stream between sender and
   // receiver.
@@ -342,7 +342,7 @@ Connection_Manager::connect_to_sender ()
     CORBA::string_dup (sender_entry.entry_to_string ());
 
   // Create the stream control for this stream
-  TAO_StreamCtrl* streamctrl;
+  TAO_StreamCtrl* streamctrl {};
   ACE_NEW (streamctrl,
            TAO_StreamCtrl);
 
@@ -385,7 +385,7 @@ Connection_Manager::add_streamctrl (ACE_CString const &flowname,
   CORBA::Any_var streamctrl_any =
     endpoint->get_property_value ("Related_StreamCtrl");
 
-  AVStreams::StreamCtrl_ptr streamctrl;
+  AVStreams::StreamCtrl_ptr streamctrl {};
 
   if (streamctrl_any.in () >>= streamctrl)
   {

@@ -65,7 +65,7 @@ Simple_Server_i::test_method (CORBA::Boolean do_callback)
                   ACE_TEXT ("Scheduling for callback\n")));
 
       if (this->orb_->orb_core ()->reactor ()->schedule_timer (this,
-                                                               0,
+                                                               nullptr,
                                                                ACE_Time_Value (1)) == -1)
         {
           ACE_ERROR ((LM_ERROR,

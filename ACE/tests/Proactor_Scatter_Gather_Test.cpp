@@ -71,7 +71,7 @@ enum
 static int allocate_chunks_chain (ACE_Message_Block *&head_mb,
                                   size_t number_of_chunks)
 {
-  ACE_Message_Block *pre_mb = 0;
+  ACE_Message_Block *pre_mb {};
 
   for (size_t index = 0; index < number_of_chunks; ++index)
     {
@@ -197,7 +197,7 @@ add_to_chunks_chain (ACE_Message_Block *&chunks_chain,
     chunks_chain = additional_chunks_chain;
   else
     {
-      ACE_Message_Block *last = 0;
+      ACE_Message_Block *last {};
       last_chunk (chunks_chain, last);
       if (last)
         last->cont (additional_chunks_chain);
@@ -211,7 +211,7 @@ remove_empty_chunks (ACE_Message_Block *&chunks_chain)
     return;
 
   ACE_Message_Block *first_empty = chunks_chain;
-  ACE_Message_Block *pre_mb = 0;
+  ACE_Message_Block *pre_mb {};
 
   while (first_empty->length () > 0 &&
          0 != first_empty->cont ())
@@ -268,7 +268,7 @@ class Receiver : public ACE_Service_Handler
   friend class Writer;
 
 public:
-  Receiver  (Acceptor *acceptor = 0, int index = -1);
+  Receiver  (Acceptor *acceptor = nullptr, int index = -1);
   virtual ~Receiver ();
 
   //FUZZ: disable check_for_lack_ACE_OS
@@ -436,7 +436,7 @@ Receiver::initiate_read_stream ()
                                  : ACE_IOV_MAX / RECEIVERS);
 
   // allocate chunks chain
-  ACE_Message_Block *head_mb = 0;
+  ACE_Message_Block *head_mb {};
   if (-1 == allocate_chunks_chain (head_mb, number_of_new_chunks))
     {
       ACE_TEST_ASSERT (0);
@@ -602,7 +602,7 @@ Acceptor::on_delete_receiver (Receiver & rcvr)
   if (rcvr.index_ >= 0
       && rcvr.index_ < RECEIVERS
       && this->list_receivers_[rcvr.index_] == std::addressof (rcvr))
-    this->list_receivers_[rcvr.index_] = 0;
+    this->list_receivers_[rcvr.index_] = nullptr;
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Receiver::~DTOR sessions_ = %d\n"),
@@ -613,20 +613,20 @@ Receiver *
 Acceptor::make_handler ()
 {
   if (this->sessions_ >= RECEIVERS)
-    return 0;
+    return nullptr;
 
   for (int i = 0; i < RECEIVERS; ++i)
     {
-      if (this->list_receivers_[i] == 0)
+      if (this->list_receivers_[i] == nullptr)
         {
           ACE_NEW_RETURN (this->list_receivers_[i],
                           Receiver (this, i),
-                          0);
+                          nullptr);
           return this->list_receivers_[i];
         }
     }
 
-  return 0;
+  return nullptr;
 }
 
 //   Writer Impl
@@ -718,7 +718,7 @@ int
 Writer::initiate_write_file ()
 {
   // find out how much can we merge
-  ACE_Message_Block *dummy_last = 0;
+  ACE_Message_Block *dummy_last {};
   size_t odd_count  = last_chunk (this->odd_chain_, dummy_last);
   size_t even_count = last_chunk (this->even_chain_, dummy_last);
 
@@ -769,8 +769,8 @@ Writer::initiate_write_file ()
   ACE_Message_Block *new_even_chain_head = this->even_chain_;
 
   // locate the place for detachment in the chains
-  ACE_Message_Block *pre_odd  = 0;
-  ACE_Message_Block *pre_even = 0;
+  ACE_Message_Block *pre_odd {};
+  ACE_Message_Block *pre_even {};
   for (size_t index = 0; index < merge_size; ++index)
     {
       pre_odd = new_odd_chain_head;
@@ -900,7 +900,7 @@ class Sender : public ACE_Service_Handler
 {
   friend class Connector;
 public:
-  Sender  (Connector *connector = 0, int index = -1);
+  Sender  (Connector *connector = nullptr, int index = -1);
 
   virtual ~Sender ();
 
@@ -998,7 +998,7 @@ Connector::on_delete_sender (Sender &sndr)
   if (sndr.index_ >= 0
       && sndr.index_ < SENDERS
       && this->list_senders_[sndr.index_] == std::addressof (sndr))
-    this->list_senders_[sndr.index_] = 0;
+    this->list_senders_[sndr.index_] = nullptr;
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Sender::~DTOR sessions_ = %d\n"),
@@ -1009,20 +1009,20 @@ Sender *
 Connector::make_handler ()
 {
   if (this->sessions_ >= SENDERS)
-    return 0;
+    return nullptr;
 
   for (int i = 0; i < SENDERS; ++i)
     {
-      if (this->list_senders_ [i] == 0)
+      if (this->list_senders_ [i] == nullptr)
         {
           ACE_NEW_RETURN (this->list_senders_[i],
                           Sender (this, i),
-                          0);
+                          nullptr);
           return this->list_senders_[i];
         }
     }
 
-  return 0;
+  return nullptr;
 }
 
 //   Sender Impl
@@ -1150,7 +1150,7 @@ Sender::initiate_read_file ()
       return 0;
     }
 
-  ACE_Message_Block *head_mb = 0;
+  ACE_Message_Block *head_mb {};
   if (-1 == allocate_chunks_chain (head_mb, relevant_number_of_chunks))
     {
       ACE_TEST_ASSERT (0);

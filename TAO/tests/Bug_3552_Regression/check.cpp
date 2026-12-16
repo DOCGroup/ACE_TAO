@@ -70,7 +70,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Any_var
         decodedData = codec->decode (oct_seq);
       // And extract the actual struct (still owned by the any)
-      Test::theStruct const *my_struct = nullptr;
+      Test::theStruct const *my_struct {};
       if (decodedData.in () >>= my_struct)
         {
           if (!std::strcmp (my_struct->theString, "Hello"))

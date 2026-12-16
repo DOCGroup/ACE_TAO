@@ -53,7 +53,7 @@ ACE::HTBP::Inside_Squid_Filter::make_request_header (ACE::HTBP::Channel *ch,
   // be carried independent of the address to work with hosts that may
   // have dynamic IP addresses. For now that isn't a problem.
   if (session->peer_addr().get_host_addr(remote_host,
-                                         sizeof remote_host) == 0)
+                                         sizeof remote_host) == nullptr)
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT("HTBP::Inside_Squid_Filter:could not get ")
                        ACE_TEXT("peer_addr hostname\n")),
@@ -124,7 +124,7 @@ ACE::HTBP::Inside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
       return 0;
     }
   char *header_end = this->header_complete(ch);
-  if (header_end == 0)
+  if (header_end == nullptr)
     {
       if (ch->state() != ACE::HTBP::Channel::Closed)
         {
@@ -141,11 +141,11 @@ ACE::HTBP::Inside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
   ACE_CString token = "Content-Length: ";
   char *tpos = ACE_OS::strstr(start,token.c_str());
   char *nl = ACE_OS::strchr (start,'\n');
-  if (tpos != 0)
+  if (tpos != nullptr)
     {
       tpos += token.length();
       *nl = 0;
-      ch->data_len (ACE_OS::strtol(tpos,0,10));
+      ch->data_len (ACE_OS::strtol(tpos,nullptr,10));
       start = nl+1;
     }
 
@@ -201,7 +201,7 @@ int
 ACE::HTBP::Inside_Squid_Filter::recv_ack (ACE::HTBP::Channel *ch)
 {
   char *header_end = this->header_complete(ch);
-  if (header_end == 0)
+  if (header_end == nullptr)
     {
       if (ch->state() != ACE::HTBP::Channel::Closed)
         errno = EWOULDBLOCK;
@@ -221,11 +221,11 @@ ACE::HTBP::Inside_Squid_Filter::recv_ack (ACE::HTBP::Channel *ch)
   ACE_CString token = "Content-Length: ";
   char *tpos = ACE_OS::strstr(start,token.c_str());
   char *nl = ACE_OS::strchr (start,'\n');
-  if (tpos != 0)
+  if (tpos != nullptr)
     {
       tpos += token.length();
       *nl = 0;
-      ch->data_len (ACE_OS::strtol(tpos,0,10));
+      ch->data_len (ACE_OS::strtol(tpos,nullptr,10));
       start = nl+1;
     }
 

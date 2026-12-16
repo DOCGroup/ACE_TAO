@@ -87,7 +87,7 @@ NS_group_svc::set_name_context( CosNaming::NamingContextExt_ptr nc)
 bool
 NS_group_svc::group_exist ( ACE_TCHAR const* group_name )
 {
-  if (group_name == 0 )
+  if (group_name == nullptr )
     {
       if (TAO_debug_level > 2)
         {
@@ -121,7 +121,7 @@ NS_group_svc::group_exist ( ACE_TCHAR const* group_name )
 int
 NS_group_svc::group_create (ACE_TCHAR const *group_name, ACE_TCHAR const *policy)
 {
-  if (group_name == 0 || policy == 0 )
+  if (group_name == nullptr || policy == nullptr )
     {
       if (TAO_debug_level > 2)
         {
@@ -213,7 +213,7 @@ NS_group_svc::group_create (ACE_TCHAR const *group_name, ACE_TCHAR const *policy
 int
 NS_group_svc::group_bind (ACE_TCHAR const *group_name, ACE_TCHAR const *path)
 {
-  if (group_name == 0 || path == 0)
+  if (group_name == nullptr || path == nullptr)
     {
       if (TAO_debug_level > 2)
         {
@@ -300,7 +300,7 @@ NS_group_svc::group_bind (ACE_TCHAR const *group_name, ACE_TCHAR const *path)
 int
 NS_group_svc::group_unbind (ACE_TCHAR const *path)
 {
-  if ( path == 0)
+  if ( path == nullptr)
     {
       if (TAO_debug_level > 2)
         {
@@ -400,7 +400,7 @@ int
 NS_group_svc::display_load_policy_group(FT_Naming::LoadBalancingStrategyValue strategy,
                                         ACE_TCHAR const *display_label)
 {
-  if( display_label == 0 )
+  if( display_label == nullptr )
     {
       if (TAO_debug_level > 2)
         {
@@ -460,7 +460,7 @@ NS_group_svc::display_load_policy_group(FT_Naming::LoadBalancingStrategyValue st
 int
 NS_group_svc::group_modify (ACE_TCHAR const *group_name, ACE_TCHAR const *policy)
 {
-  if (group_name == 0 || policy == 0)
+  if (group_name == nullptr || policy == nullptr)
     {
       if (TAO_debug_level > 2)
         {
@@ -520,7 +520,7 @@ NS_group_svc::group_modify (ACE_TCHAR const *group_name, ACE_TCHAR const *policy
 int
 NS_group_svc::group_remove (ACE_TCHAR const *group_name)
 {
-  if (group_name == 0)
+  if (group_name == nullptr)
     {
       if (TAO_debug_level > 2)
         {
@@ -567,7 +567,7 @@ NS_group_svc::group_remove (ACE_TCHAR const *group_name)
 int
 NS_group_svc::member_add (ACE_TCHAR const *group_name, ACE_TCHAR const *location, ACE_TCHAR const *ior)
 {
-  if (group_name == 0 || location == 0 || ior == 0 )
+  if (group_name == nullptr || location == nullptr || ior == nullptr )
     {
       if (TAO_debug_level > 2)
         {
@@ -645,7 +645,7 @@ NS_group_svc::member_add (ACE_TCHAR const *group_name, ACE_TCHAR const *location
 int
 NS_group_svc::member_list (ACE_TCHAR const *group_name)
 {
-  if (group_name == 0)
+  if (group_name == nullptr)
     {
       if (TAO_debug_level > 2)
         {
@@ -711,7 +711,7 @@ NS_group_svc::member_list (ACE_TCHAR const *group_name)
 int
 NS_group_svc::member_remove (ACE_TCHAR const *group_name, ACE_TCHAR const *location)
 {
-  if (group_name == 0 || location == 0)
+  if (group_name == nullptr || location == nullptr)
     {
       if (TAO_debug_level > 2)
         {
@@ -785,7 +785,7 @@ NS_group_svc::member_remove (ACE_TCHAR const *group_name, ACE_TCHAR const *locat
 int
 NS_group_svc::member_show (ACE_TCHAR const *group_name, ACE_TCHAR const *location)
 {
-  if (group_name == 0 || location == 0)
+  if (group_name == nullptr || location == nullptr)
     {
       if (TAO_debug_level > 2)
         {

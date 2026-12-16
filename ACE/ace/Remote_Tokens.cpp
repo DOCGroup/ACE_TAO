@@ -52,17 +52,17 @@ ACE_TSS_Connection::make_TSS_TYPE () const
   ACE_TRACE ("ACE_TSS_Connection::make_TSS_TYPE");
 
   ACE_SOCK_Connector connector;
-  ACE_SOCK_Stream *stream = nullptr;
+  ACE_SOCK_Stream *stream {};
 
   ACE_NEW_RETURN (stream,
                   ACE_SOCK_Stream,
-                  0);
+                  nullptr);
 
   if (connector.connect (*stream, server_address_) == -1)
     {
       delete stream;
       errno = ECONNREFUSED;
-      return 0;
+      return nullptr;
     }
 
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("ACE_TSS_Connection new connection\n")));
@@ -138,7 +138,7 @@ ACE_Remote_Token_Proxy::request_reply (ACE_Token_Request &request,
                                        ACE_Synch_Options &)
 {
   ACE_TRACE ("ACE_Remote_Token_Proxy::request_reply");
-  void *buffer;
+  void *buffer {};
   ssize_t length;
 
   if ((length = request.encode (buffer)) == -1)
@@ -380,7 +380,7 @@ ACE_Remote_Token_Proxy::owner_id ()
   ACE_TRACE ("ACE_Remote_Token_Proxy::owner_id");
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("owner_id called\n")));
   // @@ special operation
-  return 0;
+  return nullptr;
 }
 
 void
@@ -406,7 +406,7 @@ ACE_Remote_Mutex::clone () const
                   ACE_Remote_Mutex (this->name (),
                                                       ignore_deadlock_,
                                                       debug_),
-                  0);
+                  nullptr);
   return temp;
 }
 
@@ -416,7 +416,7 @@ ACE_Remote_Mutex::create_token (ACE_TCHAR const *name)
   ACE_Tokens *temp;
   ACE_NEW_RETURN (temp,
                   ACE_Mutex_Token (name),
-                  0);
+                  nullptr);
   return temp;
 }
 
@@ -436,10 +436,10 @@ ACE_Remote_Mutex::dump () const
 ACE_Tokens *
 ACE_Remote_RLock::create_token (ACE_TCHAR const *name)
 {
-  ACE_Tokens *temp = nullptr;
+  ACE_Tokens *temp {};
   ACE_NEW_RETURN (temp,
                   ACE_RW_Token (name),
-                  0);
+                  nullptr);
   return temp;
 }
 
@@ -452,12 +452,12 @@ ACE_Remote_RLock::type () const
 ACE_Token_Proxy *
 ACE_Remote_RLock::clone () const
 {
-  ACE_Token_Proxy *temp = nullptr;
+  ACE_Token_Proxy *temp {};
   ACE_NEW_RETURN (temp,
                   ACE_Remote_RLock (this->name (),
                                     ignore_deadlock_,
                                     debug_),
-                  0);
+                  nullptr);
   return temp;
 }
 
@@ -477,10 +477,10 @@ ACE_Remote_RLock::dump () const
 ACE_Tokens *
 ACE_Remote_WLock::create_token (ACE_TCHAR const *name)
 {
-  ACE_Tokens *temp = nullptr;
+  ACE_Tokens *temp {};
   ACE_NEW_RETURN (temp,
                   ACE_RW_Token (name),
-                  0);
+                  nullptr);
   return temp;
 }
 
@@ -493,12 +493,12 @@ ACE_Remote_WLock::type () const
 ACE_Token_Proxy *
 ACE_Remote_WLock::clone () const
 {
-  ACE_Token_Proxy *temp = nullptr;
+  ACE_Token_Proxy *temp {};
   ACE_NEW_RETURN (temp,
                   ACE_Remote_WLock (this->name (),
                                     ignore_deadlock_,
                                     debug_),
-                  0);
+                  nullptr);
   return temp;
 }
 

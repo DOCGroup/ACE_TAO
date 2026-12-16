@@ -44,7 +44,7 @@ Ping_Death_Request_Interceptor::receive_request_service_contexts (
       return;
     }
 
-  if (this->counter_ != 0)
+  if (this->counter_ != nullptr)
     {
       ++(*counter_);
     }

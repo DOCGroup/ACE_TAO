@@ -44,7 +44,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Force a scope to observe destruction of the smart proxy.
     {
-      Test_Smart_Factory *test_factory = 0;
+      Test_Smart_Factory *test_factory {};
       ACE_NEW_RETURN (test_factory,
                       Test_Smart_Factory,
                       -1);

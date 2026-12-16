@@ -4,7 +4,7 @@
 #include "tao/AnyTypeCode/Any.h"
 #include "ace/OS_NS_stdio.h"
 
-ACE_TCHAR const *ior_output_file = 0;
+ACE_TCHAR const *ior_output_file {};
 int no_iterations = 10;
 
 int

@@ -79,7 +79,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (parse_args (argc, argv) != 0)
         return 1;
 
-      Factory *factory_impl;
+      Factory *factory_impl {};
       ACE_NEW_RETURN (factory_impl,
                       Factory (orb.in ()),
                       1);

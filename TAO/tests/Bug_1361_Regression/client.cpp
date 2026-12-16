@@ -25,7 +25,7 @@ public:
   void activate ()
   {
     ACE_Time_Value tv (150, 0);
-    this->reactor()->schedule_timer (this, 0, tv, tv);
+    this->reactor()->schedule_timer (this, nullptr, tv, tv);
   }
 
   /// Thread entry point
@@ -65,7 +65,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       PortableServer::ServantBase_var impl;
       {
-        Echo * tmp = 0;
+        Echo * tmp {};
         // ACE_NEW_RETURN is the worst possible way to handle
         // exceptions (think: what if the constructor allocates memory
         // and fails?), but I'm not in the mood to fight for a more

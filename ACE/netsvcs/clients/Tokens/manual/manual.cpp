@@ -184,7 +184,7 @@ STDIN_Token::handle_input (ACE_HANDLE fd)
   ACE_Token_Proxy *proxy =
     this->get_proxy (tid, token, type[0]);
 
-  if (proxy == 0)
+  if (proxy == nullptr)
     return -1;
 
   switch (operation[0])
@@ -281,7 +281,7 @@ STDIN_Token::get_proxy (const char *_tid, const char *token, char type)
   ACE_Token_Proxy *proxy = proxy_collection->is_member (token);
 
   // If not, create one.
-  if (proxy == 0)
+  if (proxy == nullptr)
     {
       proxy = this->create_proxy (token, type);
 
@@ -293,7 +293,7 @@ STDIN_Token::get_proxy (const char *_tid, const char *token, char type)
       delete proxy;
       proxy = proxy_collection->is_member (token);
 
-      if (proxy == 0)
+      if (proxy == nullptr)
         ACE_ERROR_RETURN ((LM_ERROR, "is_member failed\n"), 0);
 
       // Set the client_id (it was set to 1 since we're
@@ -332,7 +332,7 @@ STDIN_Token::create_proxy (const char *token, char type)
     }
 
   // should never get here, but this avoids a compiler warning . . .
-  return 0;
+  return nullptr;
 }
 
 int

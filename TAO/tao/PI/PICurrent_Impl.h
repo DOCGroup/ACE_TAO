@@ -96,21 +96,21 @@ namespace TAO
     TAO_ORB_Core *orb_core_;
     size_t tss_slot_;
     PICurrent_Impl *pop_;
-    PICurrent_Impl *push_;
+    PICurrent_Impl *push_ {};
 
     /// Array of CORBA::Anys that is the underlying "slot table."
     Table slot_table_;
 
     /// Access to logical copy from a PICurrent_Impl in another
     /// scope, i.e. either the request scope or the thread scope.
-    PICurrent_Impl *lazy_copy_;
+    PICurrent_Impl *lazy_copy_ {};
 
     /// PICurrent_Impl object that will be notified of this object's
     /// impending destruction or change to its slot_table_. This is
     /// the PICurrent_Impl that has access to our slot_table_ via its
     /// lazy_copy_ pointer. As necessary this allows that object's
     /// convert_from_lazy_to_real_copy() to be called.
-    PICurrent_Impl *impending_change_callback_;
+    PICurrent_Impl *impending_change_callback_ {};
   };
 }
 

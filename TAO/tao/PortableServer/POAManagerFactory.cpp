@@ -42,7 +42,7 @@ TAO_POAManager_Factory::create_POAManager (char const *id, const ::CORBA::Policy
 
   PortableServer::POAManager_var poamanager;
 
-  if (id != 0)
+  if (id != nullptr)
   {
     poamanager = this->find (id);
 
@@ -56,7 +56,7 @@ TAO_POAManager_Factory::create_POAManager (char const *id, const ::CORBA::Policy
   // this indirection brought to you by borland's compiler and its refusal
   // to directly assign the newly created TAO_POA_Manager to a POAManager_var.
   {
-    PortableServer::POAManager_ptr pm = nullptr;
+    PortableServer::POAManager_ptr pm {};
     ACE_NEW_THROW_EX (pm,
                       TAO_POA_Manager (object_adapter_, id, policies, this),
                       CORBA::NO_MEMORY

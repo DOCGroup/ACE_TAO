@@ -68,9 +68,9 @@ namespace ACE
           return;
         }
 
-      char *p = nullptr;
+      char *p {};
 
-      for (ifa = ifap; ifa != 0; ifa = ifa->ifa_next)
+      for (ifa = ifap; ifa != nullptr; ifa = ifa->ifa_next)
         {
           if (p && std::strcmp (p, ifa->ifa_name) == 0)
             {

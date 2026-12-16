@@ -147,10 +147,10 @@ class RedGreen_Test
   /// The supplier admin used by suppliers.
   CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin_;
 
-  RedGreen_Test_StructuredPushConsumer* normal_consumer_;
-  RedGreen_Test_StructuredPushConsumer* slow_consumer_;
+  RedGreen_Test_StructuredPushConsumer* normal_consumer_ {};
+  RedGreen_Test_StructuredPushConsumer* slow_consumer_ {};
 
-  RedGreen_Test_StructuredPushSupplier* supplier_;
+  RedGreen_Test_StructuredPushSupplier* supplier_ {};
 };
 
 /// A consumer for the RedGreen_Test example.

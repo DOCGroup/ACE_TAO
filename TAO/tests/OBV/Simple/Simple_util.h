@@ -70,7 +70,7 @@ protected:
   int argc_;
 
   /// The command line arguments.
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 };
 
 /**
@@ -121,7 +121,7 @@ protected:
   int argc_;
 
   /// arguments from command line.
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 
   /// IOR of the obj ref of the server.
   ACE_TCHAR *ior_;

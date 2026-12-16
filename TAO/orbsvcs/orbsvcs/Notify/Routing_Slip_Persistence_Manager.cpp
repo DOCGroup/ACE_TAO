@@ -30,9 +30,9 @@ Routing_Slip_Persistence_Manager::~Routing_Slip_Persistence_Manager()
   ACE_ASSERT(this->prev_manager_ == this);
   ACE_ASSERT(this->next_manager_ == this);
   delete this->first_event_block_;
-  this->first_event_block_ = 0;
+  this->first_event_block_ = nullptr;
   delete this->first_routing_slip_block_;
-  this->first_routing_slip_block_ = 0;
+  this->first_routing_slip_block_ = nullptr;
   delete this->event_mb_;
   this->event_mb_ = 0;
   delete this->routing_slip_mb_;
@@ -100,8 +100,8 @@ Routing_Slip_Persistence_Manager::reload(
   }
   else
   {
-    event = 0;
-    routing_slip = 0;
+    event = nullptr;
+    routing_slip = nullptr;
   }
   return result;
 }
@@ -175,7 +175,7 @@ Routing_Slip_Persistence_Manager *
 Routing_Slip_Persistence_Manager::load_next ()
 {
   Routing_Slip_Persistence_Manager * result;
-  ACE_NEW_RETURN(result, Routing_Slip_Persistence_Manager (this->factory_), 0);
+  ACE_NEW_RETURN(result, Routing_Slip_Persistence_Manager (this->factory_), nullptr);
 
   if (result->load(this->routing_slip_header_.next_routing_slip_block,
     this->routing_slip_header_.next_serial_number))
@@ -187,13 +187,13 @@ Routing_Slip_Persistence_Manager::load_next ()
     // steal the psb for use as the next psb.
     // delete the rspm.  We'll create another one later.
     Persistent_Storage_Block * next_psb = result->first_routing_slip_block_;
-    result->first_routing_slip_block_ = 0;
+    result->first_routing_slip_block_ = nullptr;
 //    next_psb->set_allocator_owns(true);
     this->factory_->done_reloading (
       next_psb,
       result->serial_number_);
     delete result;
-    result = 0;
+    result = nullptr;
   }
   return result;
 }
@@ -246,13 +246,13 @@ Routing_Slip_Persistence_Manager::remove()
   {
     this->allocator_->free(this->first_routing_slip_block_->block_number());
     delete this->first_routing_slip_block_;
-    this->first_routing_slip_block_ = 0;
+    this->first_routing_slip_block_ = nullptr;
   }
   if (this->first_event_block_ != nullptr)
   {
     this->allocator_->free(this->first_event_block_->block_number());
     delete this->first_event_block_;
-    this->first_event_block_ = 0;
+    this->first_event_block_ = nullptr;
   }
   while (this->allocated_routing_slip_blocks_.pop (block_number) == 0)
   {
@@ -586,7 +586,7 @@ Routing_Slip_Persistence_Manager::build_chain(
 
   while (remainder > 0)
   {
-    Overflow_Header* hdr = nullptr;
+    Overflow_Header* hdr {};
     ACE_NEW_RETURN(hdr, Overflow_Header, result);
 
     Persistent_Storage_Block* curblk = this->allocator_->allocate();
@@ -654,7 +654,7 @@ Routing_Slip_Persistence_Manager::reload_chain(
     size_t pos = 0;
     size_t nextptr = 0;
     ACE_Message_Block* mbptr = amb;
-    ACE_Message_Block* mbnew = nullptr;
+    ACE_Message_Block* mbnew {};
 
     pos = first_header.extract_header(*first_block);
     if (first_header.serial_number == expected_serial_number)

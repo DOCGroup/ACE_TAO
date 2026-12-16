@@ -91,7 +91,7 @@ private:
     int handle_timeout (ACE_Time_Value const &tv, void const *act) override;
   private:
     /// We callback to this object when a message arrives.
-    Heartbeat_Application* receiver_;
+    Heartbeat_Application* receiver_ {};
   };
 
   /// Helpers.

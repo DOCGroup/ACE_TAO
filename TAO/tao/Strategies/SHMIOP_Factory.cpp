@@ -47,11 +47,11 @@ TAO_SHMIOP_Protocol_Factory::options_delimiter () const
 TAO_Acceptor *
 TAO_SHMIOP_Protocol_Factory::make_acceptor ()
 {
-  TAO_SHMIOP_Acceptor *acceptor = nullptr;
+  TAO_SHMIOP_Acceptor *acceptor {};
 
   ACE_NEW_RETURN (acceptor,
                   TAO_SHMIOP_Acceptor,
-                  0);
+                  nullptr);
 
   acceptor->set_mmap_options (this->mmap_prefix_,
                               this->min_bytes_);
@@ -70,7 +70,7 @@ TAO_SHMIOP_Protocol_Factory::init (int argc,
 
   while (arg_shifter.is_anything_left ())
     {
-      ACE_TCHAR const *current_arg = nullptr;
+      ACE_TCHAR const *current_arg {};
 
       if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-MMAPFileSize"))))
         {
@@ -94,11 +94,11 @@ TAO_SHMIOP_Protocol_Factory::init (int argc,
 TAO_Connector *
 TAO_SHMIOP_Protocol_Factory::make_connector ()
 {
-  TAO_Connector *connector = nullptr;
+  TAO_Connector *connector {};
 
   ACE_NEW_RETURN (connector,
                   TAO_SHMIOP_Connector,
-                  0);
+                  nullptr);
   return connector;
 }
 

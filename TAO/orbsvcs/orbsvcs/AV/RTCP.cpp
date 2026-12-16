@@ -358,19 +358,19 @@ TAO_AV_RTCP_Flow_Factory::make_protocol_object (TAO_FlowSpec_Entry * /*entry*/,
                                                 TAO_AV_Flow_Handler *handler,
                                                 TAO_AV_Transport *transport)
 {
-  TAO_AV_Callback *client_cb = nullptr;
-  TAO_AV_RTCP_Callback *rtcp_cb = nullptr;
+  TAO_AV_Callback *client_cb {};
+  TAO_AV_RTCP_Callback *rtcp_cb {};
 
   // TODO: need to handle a client callback at some point
 //  endpoint->get_control_callback (entry->flowname (),
 //                                  client_cb);
 
-  TAO_AV_Protocol_Object *object = nullptr;
+  TAO_AV_Protocol_Object *object {};
   ACE_NEW_RETURN (object,
                   TAO_AV_RTCP_Object (client_cb,
                                       rtcp_cb,
                                       transport),
-                  0);
+                  nullptr);
 
   rtcp_cb->open (object, handler);
 
@@ -684,7 +684,7 @@ TAO_AV_RTCP_Callback::send_report (int bye)
   // create the message block
   char *cp_ptr;
   char *sdes_ptr;
-  char *bye_ptr = nullptr;
+  char *bye_ptr {};
   ACE_UINT16 cp_length;
   ACE_UINT16 sdes_length;
   ACE_UINT16 bye_length = 0;

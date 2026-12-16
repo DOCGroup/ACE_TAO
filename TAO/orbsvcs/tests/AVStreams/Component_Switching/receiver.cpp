@@ -5,7 +5,7 @@
 
 #include "tao/Strategies/advanced_resource.h"
 
-static FILE *output_file = 0;
+static FILE *output_file {};
 /// File handle of the file into which received data is written.
 
 static int done = 0;
@@ -31,7 +31,7 @@ Signal_Handler::handle_signal (int signum, siginfo_t *, ucontext_t*)
 }
 
 
-Connection_Manager *connection_manager;
+Connection_Manager *connection_manager {};
 
 int
 Receiver_StreamEndPoint::get_callback (char const *flow_name,
@@ -115,7 +115,7 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
               "Receiver_Callback::receive_frame for frame %d\n",
               this->frame_count_++));
 
-  while (frame != 0)
+  while (frame != nullptr)
     {
       /// Write the received data to the file.
       int result =

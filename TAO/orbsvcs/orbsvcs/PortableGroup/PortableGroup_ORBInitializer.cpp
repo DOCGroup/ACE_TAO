@@ -33,7 +33,7 @@ TAO_PortableGroup_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr
     }
 
   // Set a new request dispatcher in the ORB.
-  PortableGroup_Request_Dispatcher *rd = nullptr;
+  PortableGroup_Request_Dispatcher *rd {};
   ACE_NEW_THROW_EX (rd,
                     PortableGroup_Request_Dispatcher (),
                     CORBA::NO_MEMORY (

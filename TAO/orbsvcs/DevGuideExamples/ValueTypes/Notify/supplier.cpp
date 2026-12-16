@@ -122,7 +122,7 @@ public:
   TestSupplier &operator= (TestSupplier &&) = delete;
 
   void schedule_next_event (ACE_Time_Value const & tv) {
-    reactor_->schedule_timer(this, 0, tv, ACE_Time_Value::zero);
+    reactor_->schedule_timer(this, nullptr, tv, ACE_Time_Value::zero);
   }
 
   void disconnect_push_supplier () override {

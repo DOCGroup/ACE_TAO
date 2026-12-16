@@ -59,7 +59,7 @@ public:
 
   // Constructor.
   TPC_Logging_Acceptor (ACE_Reactor *r)
-    : PARENT (r), ssl_ctx_ (0), ssl_ (0) {}
+    : PARENT (r), ssl_ctx_ (nullptr), ssl_ (nullptr) {}
 
   // Destructor frees the SSL resources.
   ~TPC_Logging_Acceptor () override {

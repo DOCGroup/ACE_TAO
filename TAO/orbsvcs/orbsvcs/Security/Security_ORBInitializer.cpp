@@ -66,7 +66,7 @@ TAO::Security::ORBInitializer::pre_init (
   /*
    * Instantiate and register the SecurityLevel2::SecurityManager
    */
-  SecurityLevel2::SecurityManager_ptr manager2;
+  SecurityLevel2::SecurityManager_ptr manager2 {};
   ACE_NEW_THROW_EX (manager2,
                     TAO::Security::SecurityManager (/*need args*/),
                     CORBA::NO_MEMORY (
@@ -90,7 +90,7 @@ TAO::Security::ORBInitializer::pre_init (
   // allocated earlier.
 
   // Create the SecurityLevel3::Current object.
-  SecurityLevel3::SecurityCurrent_ptr current3;
+  SecurityLevel3::SecurityCurrent_ptr current3 {};
   ACE_NEW_THROW_EX (current3,
                     TAO::SL3::SecurityCurrent (tss_slot,
                                                tao_info->orb_core ()),
@@ -108,7 +108,7 @@ TAO::Security::ORBInitializer::pre_init (
                                     security_current3.in ());
 
   // Create the SecurityLevel3::CredentialsCurator object.
-  SecurityLevel3::CredentialsCurator_ptr curator;
+  SecurityLevel3::CredentialsCurator_ptr curator {};
   ACE_NEW_THROW_EX (curator,
                     TAO::SL3::CredentialsCurator,
                     CORBA::NO_MEMORY (
@@ -125,7 +125,7 @@ TAO::Security::ORBInitializer::pre_init (
                                     credentials_curator.in ());
 
   // Create the SecurityLevel3::SecurityManager object.
-  SecurityLevel3::SecurityManager_ptr manager3;
+  SecurityLevel3::SecurityManager_ptr manager3 {};
   ACE_NEW_THROW_EX (manager3,
                     TAO::SL3::SecurityManager (credentials_curator.in ()),
                     CORBA::NO_MEMORY (
@@ -157,7 +157,7 @@ TAO::Security::ORBInitializer::register_policy_factories (
 
   if (CORBA::is_nil (this->policy_factory_.in ()))
     {
-      PortableInterceptor::PolicyFactory_ptr policy_factory;
+      PortableInterceptor::PolicyFactory_ptr policy_factory {};
       ACE_NEW_THROW_EX (policy_factory,
                         TAO::Security::PolicyFactory,
                           CORBA::NO_MEMORY (

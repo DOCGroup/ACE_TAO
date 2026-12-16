@@ -94,7 +94,7 @@ test_codec (IOP::Codec_ptr codec)
 
   CORBA::OctetSeq_var encoded_data;
   CORBA::Any_var decoded_data;
-  Foo::Bar const *extracted_value = 0;
+  Foo::Bar const *extracted_value {};
 
   // Encode the structure into an octet sequence using the CDR
   // enscapsulation Codec.

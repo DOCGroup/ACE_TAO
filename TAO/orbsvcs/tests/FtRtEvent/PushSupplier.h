@@ -33,12 +33,12 @@ private:
     int svc () override;
     // The thread entry point.
 
-    ACE_Reactor* reactor_;
-    ACE_Event_Handler* handler_;
+    ACE_Reactor* reactor_ {};
+    ACE_Event_Handler* handler_ {};
   };
 
   int handle_timeout (ACE_Time_Value const &current_time,
-                    void const *act = 0) override;
+                    void const *act = nullptr) override;
   CORBA::ORB_var orb_;
   CORBA::ULong seq_no_;
   ReactorTask reactor_task_;

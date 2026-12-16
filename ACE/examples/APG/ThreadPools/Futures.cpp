@@ -21,7 +21,7 @@ class CompletionCallBack : public ACE_Future_Observer<ACE_CString *>
 public:
   void update (ACE_Future<ACE_CString *> const &future) override
   {
-    ACE_CString *result = nullptr;
+    ACE_CString *result {};
 
     // Block for the result.
     future.get (result);
@@ -43,7 +43,7 @@ public:
 
     char buf[1024];
     ACE_OS::strcpy (buf, "Completed assigned task\n");
-    ACE_CString *msg;
+    ACE_CString *msg {};
     ACE_NEW_RETURN
       (msg, ACE_CString (buf, ACE_OS::strlen (buf) + 1), -1);
     result_.set (msg);
@@ -252,7 +252,7 @@ Manager::shut_down ()
 {
   ACE_TRACE ("Manager::shut_down");
   ACE_Unbounded_Queue<Worker *>::ITERATOR iter = this->workers_.begin ();
-  Worker **worker_ptr = nullptr;
+  Worker **worker_ptr {};
   do
     {
       iter.next (worker_ptr);
@@ -260,7 +260,7 @@ Manager::shut_down ()
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Attempting shutdown of %d\n"),
                   thread_id (worker)));
 
-      Exit *req;
+      Exit *req {};
       ACE_NEW_RETURN (req, Exit(), -1);
 
       // Send the hangup message

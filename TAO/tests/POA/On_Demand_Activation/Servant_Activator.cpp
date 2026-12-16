@@ -27,7 +27,7 @@ ServantActivator::incarnate (PortableServer::ObjectId const &oid,
   // If ObjectId string has a test substring, create and return a
   // test_i.
 
-  if (ACE_OS::strstr (s.in (), "test") != 0)
+  if (ACE_OS::strstr (s.in (), "test") != nullptr)
     return new test_i (this->orb_.in (), poa);
   else
     {

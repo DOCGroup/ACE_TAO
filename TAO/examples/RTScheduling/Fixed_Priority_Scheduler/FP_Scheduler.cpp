@@ -20,7 +20,7 @@ Segment_Sched_Param_Policy::value (RTCORBA::Priority value)
 CORBA::Policy_ptr
 Segment_Sched_Param_Policy::copy ()
 {
-  Segment_Sched_Param_Policy *copy = 0;
+  Segment_Sched_Param_Policy *copy {};
   ACE_NEW_THROW_EX (copy,
                     Segment_Sched_Param_Policy,
                     CORBA::NO_MEMORY ());
@@ -236,7 +236,7 @@ Fixed_Priority_Scheduler::cancel (RTScheduling::Current::IdType const &)
 CORBA::PolicyList*
 Fixed_Priority_Scheduler::scheduling_policies ()
 {
-  return 0;
+  return nullptr;
 }
 
 void
@@ -247,20 +247,20 @@ Fixed_Priority_Scheduler::scheduling_policies (CORBA::PolicyList const &)
 CORBA::PolicyList*
 Fixed_Priority_Scheduler::poa_policies ()
 {
-  return 0;
+  return nullptr;
 }
 
 char *
 Fixed_Priority_Scheduler::scheduling_discipline_name ()
 {
-  return 0;
+  return nullptr;
 }
 
 RTScheduling::ResourceManager_ptr
 Fixed_Priority_Scheduler::create_resource_manager (char const *,
                                                    CORBA::Policy_ptr)
 {
-  return 0;
+  return nullptr;
 }
 
 void

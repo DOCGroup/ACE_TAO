@@ -86,7 +86,7 @@ ACE_Argv_Type_Converter::initialize ()
       // than original argc for the NULL.
       ACE_NEW (char_argv_,
                char *[this->saved_argc_ + 1]);
-      this->char_argv_[saved_argc_] = 0;  // last entry of argv is
+      this->char_argv_[saved_argc_] = nullptr;  // last entry of argv is
                                           // always a NULL
     }
   else
@@ -94,7 +94,7 @@ ACE_Argv_Type_Converter::initialize ()
       // make a copy of argv in 'wchar_t' type
       ACE_NEW (this->wchar_argv_,
                wchar_t*[this->saved_argc_ + 1]);
-      this->wchar_argv_[saved_argc_] = 0;
+      this->wchar_argv_[saved_argc_] = nullptr;
     }
 }
 
@@ -164,12 +164,12 @@ ACE_Argv_Type_Converter::cleanup ()
       if (original_type_)
         {
           ACE_OS::free (this->char_argv_[i]);
-          this->char_argv_[i] = 0;
+          this->char_argv_[i] = nullptr;
         }
       else
         {
           ACE_OS::free (this->wchar_argv_[i]);
-          this->wchar_argv_[i] = 0;
+          this->wchar_argv_[i] = nullptr;
         }
     }
 

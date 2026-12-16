@@ -71,7 +71,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       PortableServer::Servant_var<Echo> impl;
       {
-        Echo * tmp = 0;
+        Echo * tmp {};
         // ACE_NEW_RETURN is the worst possible way to handle
         // exceptions (think: what if the constructor allocates memory
         // and fails?), but I'm not in the mood to fight for a more
@@ -111,7 +111,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Crash after 15 seconds
       ACE_Time_Value interval(15, 0);
       ACE_Reactor * reactor = orb->orb_core()->reactor();
-      reactor->schedule_timer(std::addressof (crasher), 0, interval, interval);
+      reactor->schedule_timer(std::addressof (crasher), nullptr, interval, interval);
 
       ORB_Task task (orb.in ());
       task.activate(THR_NEW_LWP | THR_JOINABLE, 4, 1);

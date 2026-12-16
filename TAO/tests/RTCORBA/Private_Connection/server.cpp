@@ -108,10 +108,10 @@ create_object (PortableServer::POA_ptr poa,
   ACE_DEBUG ((LM_DEBUG, "<%C>\n\n", ior.in ()));
 
   // Print ior to the file.
-  if (filename != 0)
+  if (filename != nullptr)
     {
       FILE *output_file= ACE_OS::fopen (filename, "w");
-      if (output_file == 0)
+      if (output_file == nullptr)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot open output file for writing IOR: %s",
                            filename),

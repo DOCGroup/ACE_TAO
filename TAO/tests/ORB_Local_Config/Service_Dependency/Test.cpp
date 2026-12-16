@@ -128,7 +128,7 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
       return -1;
     }
 #else
-  if (oir != 0)
+  if (oir != nullptr)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Not expected to find ORBInitializer_Registry\n")));
       return -1;
@@ -139,7 +139,7 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
       // In case we build shared, try to load the PI Client library, in a
       // static build we just can't do this, so don't try it, lower layers
       // output an error then.
-  if (oir == 0)
+  if (oir == nullptr)
     {
       one->process_directive (
         ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE ("ORBInitializer_Registry",
@@ -151,7 +151,7 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
         ACE_Dynamic_Service<TAO::ORBInitializer_Registry_Adapter>::instance
         (one.get (), "ORBInitializer_Registry");
     }
-  if (oir == 0)
+  if (oir == nullptr)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Expected to find ORBInitializer_Registry\n")));
       return -1;
@@ -191,7 +191,7 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
 
 
 // Right! It should not have been global.
-  if (oir1 != 0)
+  if (oir1 != nullptr)
     ACE_ERROR_RETURN ((LM_ERROR,
                       ACE_TEXT ("Unexpected to find ORBInitializer_Registry\n")),
                      -1);
@@ -206,7 +206,7 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
     (one.get (), "ORBInitializer_Registry");
 
   // Right! That's local.
-  if (oir2 == 0)
+  if (oir2 == nullptr)
     ACE_ERROR_RETURN ((LM_ERROR,
                       ACE_TEXT ("Expected to find ORBInitializer_Registry locally\n")),
                      -1);
@@ -221,7 +221,7 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
   // be in memory, which may not be mapped by finalization time!
   {
     ACE_Service_Config_Guard guard (one.get ());
-    oir2->init (0,0);
+    oir2->init (0,nullptr);
   }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -293,7 +293,7 @@ testServiceDependency (int, ACE_TCHAR *[])
       ACE_Dynamic_Service<TAO_Codeset_Manager_Factory_Base>::instance
       (one.get (), "TAO_Codeset");
 
-    if (factory == 0)
+    if (factory == nullptr)
       ACE_ERROR_RETURN ((LM_ERROR,
                         ACE_TEXT ("Expected to obtain an instance successfuly\n")),
                        -1);

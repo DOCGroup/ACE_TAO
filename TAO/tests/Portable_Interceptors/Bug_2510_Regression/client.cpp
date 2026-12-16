@@ -54,7 +54,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-        PortableInterceptor::ORBInitializer_ptr temp_initializer;
+        PortableInterceptor::ORBInitializer_ptr temp_initializer {};
 
       ACE_NEW_RETURN (temp_initializer,
                       Client_ORBInitializer,
@@ -87,7 +87,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         if (ACE_Thread::spawn (run_test,
                                static_cast<void *> (server.in ()),
                                THR_NEW_LWP | THR_JOINABLE,
-                               0,
+                               nullptr,
                                & threadHandle) == -1 )
         {
            ACE_ERROR_RETURN ((LM_ERROR,"Cannot start thread"), 1);

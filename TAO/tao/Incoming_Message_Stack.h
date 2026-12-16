@@ -55,7 +55,7 @@ public:
 
 private:
   /// Top element of stack
-  TAO_Queued_Data *top_;
+  TAO_Queued_Data *top_ {};
 
 private:
   /// Default Copy-Constructor -  not for public usage.

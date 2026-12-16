@@ -79,7 +79,7 @@ public:
 private:
   /// Keep a pointer to the timer queue we are using so we can traverse
   /// the queue.
-  ACE_Timer_Queue *tq_;
+  ACE_Timer_Queue *tq_ {};
 
   /// Flag used to close down program.
   int done_;

@@ -113,7 +113,7 @@ make_ior (CORBA::ORB_ptr orb,
         orb->object_to_string (o.in ());
 
       FILE *output_file = ACE_OS::fopen (ior_file, "w");
-      if (output_file == 0)
+      if (output_file == nullptr)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot open output file %s for writing IOR: %C",
                            ior_file,

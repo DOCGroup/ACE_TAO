@@ -147,7 +147,7 @@ protected:
   /// Pointer to the list of flow protocol loaded into this AV_Core instance.
   TAO_AV_Flow_ProtocolFactorySet flow_protocol_factories_;
 
-  ACE_Reactor *reactor_;
+  ACE_Reactor *reactor_ {};
   CORBA::ORB_var orb_;
   PortableServer::POA_var poa_;
   CORBA::Boolean stop_run_;

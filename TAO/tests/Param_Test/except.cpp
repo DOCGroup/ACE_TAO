@@ -60,8 +60,8 @@ Test_Exception::dii_req_invoke (CORBA::Request_ptr req)
     }
   catch (CORBA::UnknownUserException& user_ex)
     {
-      Param_Test::Ooops const* oops = 0;
-      Param_Test::BadBoy const* bad_boy = 0;
+      Param_Test::Ooops const* oops {};
+      Param_Test::BadBoy const* bad_boy {};
 
       if (user_ex.exception () >>= oops)
         {
@@ -78,7 +78,7 @@ Test_Exception::dii_req_invoke (CORBA::Request_ptr req)
                           mod_value));
             }
 
-          if (reason != 0 && mod_value == 1)
+          if (reason != nullptr && mod_value == 1)
             {
               this->inout_ = this->in_ * 2;
               this->out_ = this->in_ * 3;
@@ -244,7 +244,7 @@ Test_Exception::run_sii_test (Param_Test_ptr objref)
     {
       char const *reason = ex.reason.in ();
 
-      if (reason == 0)
+      if (reason == nullptr)
         {
           return -1;
         }

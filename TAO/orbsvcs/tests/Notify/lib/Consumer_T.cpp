@@ -70,7 +70,7 @@ TAO_Notify_Tests_Consumer_T<Consumer_Traits>::subscription_change (CosNotificati
   /// subscribe
   typename Proxy_Traits::PTR proxy_supplier = this->get_proxy ();
 
-  if (proxy_supplier != 0)
+  if (proxy_supplier != nullptr)
     {
       proxy_supplier->subscription_change (added, removed);
     }

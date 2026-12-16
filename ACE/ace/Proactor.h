@@ -107,7 +107,7 @@ protected:
 
   /// Handle to the proactor. This is needed for posting a timer result
   /// to the Proactor's completion queue.
-  ACE_Proactor *proactor_;
+  ACE_Proactor *proactor_ {};
 };
 
 /**
@@ -232,7 +232,7 @@ public:
    * @c ACE_Proactor::handle_events
    * method returns -1 or the @c end_proactor_event_loop method is invoked.
    */
-  int proactor_run_event_loop (PROACTOR_EVENT_HOOK = 0);
+  int proactor_run_event_loop (PROACTOR_EVENT_HOOK = nullptr);
 
   /**
    * Run the event loop until the @c ACE_Proactor::handle_events
@@ -242,7 +242,7 @@ public:
    * expires, in which case a 0 is returned.
    */
   int proactor_run_event_loop (ACE_Time_Value &tv,
-                               PROACTOR_EVENT_HOOK = 0);
+                               PROACTOR_EVENT_HOOK = nullptr);
 
   /**
    * Instruct the ACE_Proactor to terminate its event loop
@@ -310,7 +310,7 @@ public:
    * wasn't found.
    */
   int cancel_timer (long timer_id,
-                    void const **act = 0,
+                    void const **act = nullptr,
                     int dont_call_handle_close = 1);
   /// @}
 
@@ -558,7 +558,7 @@ protected:
 
   /// Delegation/implementation class that all methods will be
   /// forwarded to.
-  ACE_Proactor_Impl *implementation_;
+  ACE_Proactor_Impl *implementation_ {};
 
   /// Flag used to indicate whether we are responsible for cleaning up
   /// the implementation instance.
@@ -571,13 +571,13 @@ protected:
   static bool delete_proactor_;
 
   /// Handles timeout events.
-  ACE_Proactor_Timer_Handler *timer_handler_;
+  ACE_Proactor_Timer_Handler *timer_handler_ {};
 
   /// This will manage the thread in the Timer_Handler.
   ACE_Thread_Manager thr_mgr_;
 
   /// Timer Queue.
-  ACE_Proactor_Timer_Queue *timer_queue_;
+  ACE_Proactor_Timer_Queue *timer_queue_ {};
 
   /// Flag on whether to delete the timer queue.
   int delete_timer_queue_;

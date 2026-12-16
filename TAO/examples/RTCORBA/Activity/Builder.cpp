@@ -24,7 +24,7 @@ Builder::init (int argc, ACE_TCHAR *argv[])
 {
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
-  ACE_TCHAR const* current_arg = 0;
+  ACE_TCHAR const* current_arg {};
 
   int task_count = 0;
   int poa_count = 0;

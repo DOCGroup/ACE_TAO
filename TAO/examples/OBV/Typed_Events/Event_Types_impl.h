@@ -258,7 +258,7 @@ class Event_List_impl : public virtual OBV_Event_List,
   // The iterator needs it.
 
  private:
-  Event_List_Link *last_link_cache_;
+  Event_List_Link *last_link_cache_ {};
   // For fast attachment. Need not to be a _var cause we hold at least one
   // reference through my_first_event_list_link which is a state member and
   // is mapped to a _var.

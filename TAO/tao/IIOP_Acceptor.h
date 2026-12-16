@@ -231,7 +231,7 @@ protected:
   TAO_GIOP_Message_Version version_;
 
   /// ORB Core.
-  TAO_ORB_Core *orb_core_;
+  TAO_ORB_Core *orb_core_ {};
 
   /// Enable socket option SO_REUSEADDR to be set
   int reuse_addr_;

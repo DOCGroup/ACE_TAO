@@ -72,7 +72,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           return 1;
         }
 
-      Payload_Receiver *payload_receiver_impl;
+      Payload_Receiver *payload_receiver_impl {};
       ACE_NEW_RETURN (payload_receiver_impl,
                       Payload_Receiver (),
                       1);

@@ -70,7 +70,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      Receiver_i *receiver_impl;
+      Receiver_i *receiver_impl {};
       ACE_NEW_RETURN (receiver_impl,
                       Receiver_i (orb.in (),
                                   sender.in (),

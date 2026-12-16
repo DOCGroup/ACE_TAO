@@ -25,7 +25,7 @@ create_new_message ()
   ACE_Message_Block mb (block_size);
   mb.wr_ptr (block_size);
 
-  return new TAO_Asynch_Queued_Message (&mb, TAO_ORB_Core_instance (), 0, 0, 1);
+  return new TAO_Asynch_Queued_Message (&mb, TAO_ORB_Core_instance (), nullptr, nullptr, 1);
 }
 
 /// Add a new message at the tail of the queue.
@@ -92,8 +92,8 @@ ACE_TMAIN(int, ACE_TCHAR *[])
 
   ACE_DEBUG ((LM_DEBUG, "Running test SEED = %d\n", seed));
 
-  TAO_Queued_Message *head = 0;
-  TAO_Queued_Message *tail = 0;
+  TAO_Queued_Message *head {};
+  TAO_Queued_Message *tail {};
 
   int add_count = 0;
   int del_count = 0;
@@ -109,7 +109,7 @@ ACE_TMAIN(int, ACE_TCHAR *[])
       if (ACE_OS::rand () % 100 > 90)
         {
           // every so often remove a message also.
-          if (head != 0)
+          if (head != nullptr)
             {
               del_message (head, tail);
               del_count++;
@@ -128,7 +128,7 @@ ACE_TMAIN(int, ACE_TCHAR *[])
         {
           push_front_message (head, tail); add_count++;
         }
-      if (head != 0)
+      if (head != nullptr)
         {
           del_message (head, tail);
           del_count++;
@@ -136,13 +136,13 @@ ACE_TMAIN(int, ACE_TCHAR *[])
     }
 
   // Go through a phase where all messages are removed.
-  while (head != 0)
+  while (head != nullptr)
     {
       del_message (head, tail);
       del_count++;
     }
 
-  if (tail != 0)
+  if (tail != nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "ERROR: inconsistent state in message queue\n"),

@@ -35,7 +35,7 @@ namespace ACE
 
               Session_T (ACE_Time_Value const& timeout,
                          bool keep_alive = false,
-                         ACE_Time_Value const* alive_timeout = 0);
+                         ACE_Time_Value const* alive_timeout = nullptr);
 
               ~Session_T () override;
 
@@ -55,7 +55,7 @@ namespace ACE
             private:
               using sock_stream_type = ACE::IOS::Sock_IOStreamBase<ACE_SYNCH_USE>;
 
-              connection_type* connection_;
+              connection_type* connection_ {};
               sock_stream_type* sock_stream_;
           };
 

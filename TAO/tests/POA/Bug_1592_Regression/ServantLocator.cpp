@@ -37,9 +37,9 @@ ServantLocator::preinvoke (
           throw CORBA::INTERNAL ();
         }
 
-      if (this->servant_.in () == 0)
+      if (this->servant_.in () == nullptr)
         {
-          test_i * servant;
+          test_i * servant {};
 
           ACE_NEW_THROW_EX (servant,
                             test_i (this->orb_.in ()),

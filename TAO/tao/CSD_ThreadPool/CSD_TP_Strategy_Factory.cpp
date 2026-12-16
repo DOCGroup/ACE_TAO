@@ -45,7 +45,7 @@ TAO::CSD::TP_Strategy_Factory::init (int argc,
       return -1;
     }
 
-  repo->init(0,0);
+  repo->init(0,nullptr);
 
   // Parse any service configurator parameters.
   for (int curarg = 0; curarg < argc; curarg++)
@@ -89,7 +89,7 @@ TAO::CSD::TP_Strategy_Factory::init (int argc,
             }
 
           // Create the ThreadPool strategy for each named poa.
-          TP_Strategy *strategy = nullptr;
+          TP_Strategy *strategy {};
           ACE_NEW_RETURN (strategy,
                           TP_Strategy (num_threads, serialize_servants),
                           -1);

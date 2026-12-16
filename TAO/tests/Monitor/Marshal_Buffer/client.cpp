@@ -49,13 +49,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       Monitor_Base *bytes_sent_monitor =
-        create_os_monitor<BYTES_SENT_MONITOR> (0, ACE_Time_Value (1));
+        create_os_monitor<BYTES_SENT_MONITOR> (nullptr, ACE_Time_Value (1));
       Monitor_Base *cpu_load_monitor =
-        create_os_monitor<CPU_LOAD_MONITOR> (0, ACE_Time_Value (1));
+        create_os_monitor<CPU_LOAD_MONITOR> (nullptr, ACE_Time_Value (1));
       Monitor_Base *memory_usage_monitor =
-        create_os_monitor<MEMORY_USAGE_MONITOR> (0, ACE_Time_Value (1));
+        create_os_monitor<MEMORY_USAGE_MONITOR> (nullptr, ACE_Time_Value (1));
       Monitor_Base *num_threads_monitor =
-        create_os_monitor<NUM_THREADS_MONITOR> (0, ACE_Time_Value (1));
+        create_os_monitor<NUM_THREADS_MONITOR> (nullptr, ACE_Time_Value (1));
 
       START_PERIODIC_MONITORS;
 

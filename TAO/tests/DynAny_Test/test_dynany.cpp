@@ -352,7 +352,7 @@ Test_DynAny::run_test ()
               malformed_output.write_octet (0x12);
             }
           TAO_InputCDR malformed_input (malformed_output);
-          TAO::Unknown_IDL_Type *malformed_impl = nullptr;
+          TAO::Unknown_IDL_Type *malformed_impl {};
           ACE_NEW_THROW_EX (malformed_impl,
                             TAO::Unknown_IDL_Type (small_fixed_tc.in (),
                                                    malformed_input),
@@ -648,7 +648,7 @@ Test_DynAny::run_test ()
       analyzer.analyze (ftc3.in ());
       CORBA::Any_var out_any3 = ftc3->to_any ();
 
-      CORBA::ShortSeq const *outseq = 0;
+      CORBA::ShortSeq const *outseq {};
       out_any3.in () >>= outseq;
 
       good =

@@ -17,7 +17,7 @@ namespace TAO
       PortableGroup::ObjectGroup *ior,
       PortableGroup::TagGroupTaggedComponent &tg)
   {
-    if (ior->_stubobj () == 0)
+    if (ior->_stubobj () == nullptr)
       return 0;
 
     // We need to apply the property for every profile in the IOR
@@ -49,7 +49,7 @@ namespace TAO
       tagged_components.component_data.get_buffer ();
 
     for (ACE_Message_Block const *i = cdr.begin ();
-         i != 0;
+         i != nullptr;
          i = i->cont ())
       {
         ACE_OS::memcpy (buf, i->rd_ptr (), i->length ());
@@ -82,7 +82,7 @@ namespace TAO
       PortableGroup::ObjectGroup *ior,
       PortableGroup::TagGroupTaggedComponent &tg)
   {
-    if (ior->_stubobj () == 0)
+    if (ior->_stubobj () == nullptr)
       return false;
 
     TAO_MProfile &mprofile =

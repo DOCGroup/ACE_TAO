@@ -76,7 +76,7 @@ namespace Kokyu
 
     //allocator to be used for dynamic memory allocation. If each
     //thread gets its own memory pool, contention will be less
-    ACE_Allocator *allocator_;
+    ACE_Allocator *allocator_ {};
 
     Reordering_Queue_Attributes reordering_flags_;
 
@@ -117,7 +117,7 @@ namespace Kokyu
   {
   public:
     Dispatch_Command(int dont_delete = 0,
-                      ACE_Allocator *allocator = 0);
+                      ACE_Allocator *allocator = nullptr);
     //dont_delete indicates whether this object needs to be deleted once processed.
     //allocator indicates the ACE_Allocator, if any, from which this object was created.
     //This same allocator has to be used for the deletion also

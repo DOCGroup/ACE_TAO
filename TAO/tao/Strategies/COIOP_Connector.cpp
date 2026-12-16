@@ -54,16 +54,16 @@ TAO_COIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *,
                                       ACE_Time_Value * /*max_wait_time*/)
 {
   // No remote connection possible with COIOP
-  return 0;
+  return nullptr;
 }
 
 TAO_Profile *
 TAO_COIOP_Connector::create_profile (TAO_InputCDR& cdr)
 {
-  TAO_Profile *pfile = nullptr;
+  TAO_Profile *pfile {};
   ACE_NEW_RETURN (pfile,
                   TAO_COIOP_Profile (this->orb_core ()),
-                  0);
+                  nullptr);
 
   int const r = pfile->decode (cdr);
   if (r == -1)
@@ -83,7 +83,7 @@ TAO_COIOP_Connector::make_profile ()
   // or:
   //    uuid/object_key
 
-  TAO_Profile *profile = nullptr;
+  TAO_Profile *profile {};
   ACE_NEW_THROW_EX (profile,
                     TAO_COIOP_Profile (this->orb_core ()),
                     CORBA::NO_MEMORY (
@@ -133,7 +133,7 @@ TAO_COIOP_Endpoint *
 TAO_COIOP_Connector::remote_endpoint (TAO_Endpoint *endpoint)
 {
   if (endpoint->tag () != TAO_TAG_COIOP_PROFILE)
-    return 0;
+    return nullptr;
 
   TAO_COIOP_Endpoint *COIOP_endpoint =
     dynamic_cast<TAO_COIOP_Endpoint *> (endpoint );

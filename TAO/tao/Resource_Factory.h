@@ -74,7 +74,7 @@ private:
   ACE_CString name_;
 
   /// Pointer to factory object.
-  TAO_Protocol_Factory *factory_;
+  TAO_Protocol_Factory *factory_ {};
 
   /// Whether we own (and therefore have to delete) the factory object.
   int factory_owner_;

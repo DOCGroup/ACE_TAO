@@ -76,7 +76,7 @@ namespace ACE
       {
         INET_TRACE ("ACE_HTTPS_Session::connect_i");
 
-        connection_type* new_connection = 0;
+        connection_type* new_connection {};
 
         if (this->is_proxy_connection ())
           {
@@ -128,7 +128,7 @@ namespace ACE
                             false);
 #if defined (SSL_HAS_SSL_set_SSL_CTX) && (SSL_HAS_SSL_set_SSL_CTX == 1)
             // set the provided SSL context for the SSL structure of the SSL_SOCK_Stream
-            if (this->context_ != 0)
+            if (this->context_ != nullptr)
               {
                 ::SSL * ssl_ptr = new_connection->peer ().ssl ();
                 ::SSL_set_SSL_CTX (ssl_ptr, this->context_->ssl_context ().context ());
@@ -157,7 +157,7 @@ namespace ACE
                             false);
 #if defined (SSL_HAS_SSL_set_SSL_CTX) && (SSL_HAS_SSL_set_SSL_CTX == 1)
             // set the provided SSL context for the SSL structure of the SSL_SOCK_Stream
-            if (this->context_ != 0)
+            if (this->context_ != nullptr)
               {
                 ::SSL * ssl_ptr = new_connection->peer ().ssl ();
                 ::SSL_set_SSL_CTX (ssl_ptr, this->context_->ssl_context ().context ());
@@ -256,7 +256,7 @@ namespace ACE
             // this should be the last referece and removing it
             // causes the connection to be destroyed
             this->connection_->remove_reference ();
-            this->connection_ = 0;
+            this->connection_ = nullptr;
           }
       }
 

@@ -639,9 +639,9 @@ public:
   void free (ACE_Allocator *alloc);
 
   // = Data Members.
-  VALUE_MAP* value_hash_map_;
+  VALUE_MAP* value_hash_map_ {};
 
-  SUBSECTION_MAP* section_hash_map_;
+  SUBSECTION_MAP* section_hash_map_ {};
 };
 
 using SECTION_MAP = ACE_Hash_Map_With_Allocator<ACE_Configuration_ExtId, ACE_Configuration_Section_IntId>;
@@ -810,7 +810,7 @@ private:
   ACE_Configuration_Heap& operator= (ACE_Configuration_Heap const & rhs);
 
   ACE_Allocator *allocator_;
-  SECTION_MAP *index_;
+  SECTION_MAP *index_ {};
   size_t default_map_size_;
 };
 

@@ -36,7 +36,7 @@
 // Init/setup exception
 struct RirFailedException
 {
-  RirFailedException (char const* token = 0) : token_(token) { }
+  RirFailedException (char const* token = nullptr) : token_(token) { }
   char const *token_;
 };
 
@@ -44,7 +44,7 @@ template <typename REALTYPE>
 typename REALTYPE::_ptr_type
 rir (CORBA::ORB_ptr orb, char const *token)
 {
-  if (CORBA::is_nil (orb) || token == 0)
+  if (CORBA::is_nil (orb) || token == nullptr)
     return REALTYPE::_nil();
 
   CORBA::Object_var o = orb->resolve_initial_references (token);
@@ -97,7 +97,7 @@ struct IORPublicationException
 void
 publish_ior (CORBA::ORB_ptr orb, CORBA::Object_ptr o, ACE_TCHAR const *filename)
 {
-  if (filename == 0 || CORBA::is_nil (orb) || CORBA::is_nil (o))
+  if (filename == nullptr || CORBA::is_nil (orb) || CORBA::is_nil (o))
     throw IORPublicationException (IORPublicationException::BAD_PARAM);
 
   CORBA::String_var ior = orb->object_to_string (o);
@@ -126,8 +126,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_OS::putenv (env.c_str ());
 
   CORBA::ORB_var orb;
-  Foo_i *server1 = 0;
-  Foo_i *server2 = 0;
+  Foo_i *server1 {};
+  Foo_i *server2 {};
 
   try
     {

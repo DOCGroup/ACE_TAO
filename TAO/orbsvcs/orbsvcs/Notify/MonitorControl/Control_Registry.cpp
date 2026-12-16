@@ -13,7 +13,7 @@ TAO_Control_Registry::~TAO_Control_Registry ()
   ACE_WRITE_GUARD (TAO_SYNCH_RW_MUTEX, guard, this->mutex_);
 
   Map::iterator itr (this->map_);
-  Map::value_type* entry = nullptr;
+  Map::value_type* entry {};
 
   while (itr.next (entry))
     {
@@ -27,7 +27,7 @@ TAO_Control_Registry::add (TAO_NS_Control* type)
 {
   ACE_WRITE_GUARD_RETURN (TAO_SYNCH_RW_MUTEX, guard, this->mutex_, false);
 
-  if (type == 0)
+  if (type == nullptr)
     {
       throw Map_Error (Map_Error::MAP_ERROR_INVALID_VALUE);
     }
@@ -80,7 +80,7 @@ TAO_Control_Registry::names ()
         {
           CORBA::ULong length = 0;
           Map::iterator itr (this->map_);
-          Map::value_type* entry = nullptr;
+          Map::value_type* entry {};
 
           while (itr.next (entry))
             {
@@ -98,7 +98,7 @@ TAO_Control_Registry::names ()
 TAO_NS_Control*
 TAO_Control_Registry::get (ACE_CString const& name) const
 {
-  ACE_READ_GUARD_RETURN (TAO_SYNCH_RW_MUTEX, guard, this->mutex_, 0);
+  ACE_READ_GUARD_RETURN (TAO_SYNCH_RW_MUTEX, guard, this->mutex_, nullptr);
 
   Map::data_type type = 0;
   this->map_.find (name, type);

@@ -54,7 +54,7 @@ protected:
   List &list_;
 
   /// Current position in the ACE_Timer_List
-  ACE_Timer_Node_T<TYPE>* current_node_;
+  ACE_Timer_Node_T<TYPE>* current_node_ {};
 };
 
 /**
@@ -192,7 +192,7 @@ private:
   ACE_Timer_Node_T<TYPE> *head_;
 
   /// Iterator used to expire timers.
-  Iterator* iterator_;
+  Iterator* iterator_ {};
 
   /**
    * Keeps track of the timer id that uniquely identifies each timer.

@@ -179,7 +179,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (parse_args (argc, argv) != 0)
         return 1;
 
-      Test_i* test_i;
+      Test_i* test_i {};
       ACE_NEW_RETURN (test_i,
                       Test_i (orb.in ()),
                       1);

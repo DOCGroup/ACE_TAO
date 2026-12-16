@@ -30,9 +30,9 @@ namespace ACE
     {
     public:
       /// Constructor
-      Environment (ACE_Configuration *config = 0,
+      Environment (ACE_Configuration *config = nullptr,
                    int using_registry = 0,
-                   ACE_TCHAR const *persistent_file = 0);
+                   ACE_TCHAR const *persistent_file = nullptr);
 
       ~Environment ();
 

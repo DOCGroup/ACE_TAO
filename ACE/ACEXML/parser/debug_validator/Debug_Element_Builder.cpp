@@ -45,7 +45,7 @@ ACEXML_Debug_Element_Builder::insertMixedElement (ACEXML_Char const *,
                   ACEXML_Element_Tree_Name_Node (qName),
                   -1);
 
-  if (this->root_ == 0)
+  if (this->root_ == nullptr)
     // @@ Memory leak if fail?
     ACE_NEW_RETURN (this->root_,
                     ACEXML_Element_Tree_List_Node (),
@@ -64,7 +64,7 @@ ACEXML_Debug_Element_Builder::startChildGroup ()
                   ACEXML_Element_Tree_List_Node (),
                   -1);
 
-  if (this->root_ == 0)
+  if (this->root_ == nullptr)
     {
       this->root_ = lnode;
     }

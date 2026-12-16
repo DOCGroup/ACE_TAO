@@ -35,14 +35,14 @@ parse_args (int argc, ACE_TCHAR *argv[])
 void
 dump_node (BaseNode *bn, int indent)
 {
-  if (bn == 0) return;
+  if (bn == nullptr) return;
 
   // This is ugly I know
   int i = indent;
   for (; i != 0; i--) ACE_DEBUG ((LM_DEBUG, "  "));
 
   StringNode *sn = StringNode::_downcast (bn);
-  if (sn != 0)
+  if (sn != nullptr)
   {
     ACE_DEBUG ((LM_DEBUG, "%x <StringNode> %C\n",
                bn,
@@ -88,7 +88,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // compiler so we just to put everything in a right order.
 
       // Create and register factory for BaseNode.
-      BaseNode_init *bn_factory = 0;
+      BaseNode_init *bn_factory {};
       ACE_NEW_RETURN (bn_factory,
                       BaseNode_init,
                       1);
@@ -98,7 +98,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       bn_factory->_remove_ref (); // release ownership
 
       // Create and register factory for TreeController.
-      TreeController_init *tc_factory = 0;
+      TreeController_init *tc_factory {};
       ACE_NEW_RETURN (tc_factory,
                       TreeController_init,
                       1);
@@ -108,7 +108,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       tc_factory->_remove_ref (); // release ownership
 
       // Create and register factory for StringNode.
-      StringNode_init *sn_factory = 0;
+      StringNode_init *sn_factory {};
       ACE_NEW_RETURN (sn_factory,
                       StringNode_init,
                       1);

@@ -73,7 +73,7 @@ TAO_Notify_Tests_Periodic_Consumer_Command::init (ACE_Arg_Shifter& arg_shifter)
 
           consumer->set_name (this->name_);
 
-         TAO_Notify_Tests_Activation_Manager* act_mgr = 0;
+         TAO_Notify_Tests_Activation_Manager* act_mgr {};
          LOOKUP_MANAGER->resolve (act_mgr);
 
          {
@@ -140,7 +140,7 @@ TAO_Notify_Tests_Periodic_Consumer_Command::init (ACE_Arg_Shifter& arg_shifter)
 TAO_Notify_Tests_Periodic_Consumer*
 TAO_Notify_Tests_Periodic_Consumer_Command::consumer ()
 {
-  TAO_Notify_Tests_Activation_Manager* act_mgr = 0;
+  TAO_Notify_Tests_Activation_Manager* act_mgr {};
 
   LOOKUP_MANAGER->resolve (act_mgr);
 

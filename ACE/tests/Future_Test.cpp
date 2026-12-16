@@ -462,7 +462,7 @@ run_main (int, ACE_TCHAR *[])
                     (u_int) resultd,
                     (u_int) resulte));
 
-        ACE_TCHAR const *name = nullptr;
+        ACE_TCHAR const *name {};
         fname.get (name);
 
         ACE_DEBUG ((LM_DEBUG,

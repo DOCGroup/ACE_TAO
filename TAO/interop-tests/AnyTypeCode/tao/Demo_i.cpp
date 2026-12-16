@@ -43,7 +43,7 @@ ATC_Test_i::~ATC_Test_i ()
 char *
 ATC_Test_i::do_union (::CORBA::Any const &a)
 {
-  Demo::NestedUnion const *any_union = 0;
+  Demo::NestedUnion const *any_union {};
   char const *result = "do_union called";
   if (a >>= any_union)
     {
@@ -103,7 +103,7 @@ ATC_Test_i::do_union (::CORBA::Any const &a)
 char *
 ATC_Test_i::do_struct (::CORBA::Any const &a)
 {
-  Demo::NestedStruct const *bar = 0;
+  Demo::NestedStruct const *bar {};
   char const *result = "do_struct called";
   if (a >>= bar)
     {
@@ -148,7 +148,7 @@ ATC_Test_i::do_struct (::CORBA::Any const &a)
 char *
 ATC_Test_i::do_value (::CORBA::Any const &a)
 {
-  Demo::NestedValue *bar;
+  Demo::NestedValue *bar {};
   char const *result = "do_value called";
   if (a >>= bar)
     {
@@ -168,7 +168,7 @@ void
 ATC_Test_i::shutdown ()
 {
   int argc = 0;
-  ACE_TCHAR **argv = 0;
+  ACE_TCHAR **argv {};
 
   CORBA::ORB_var def_orb = CORBA::ORB_init (argc, argv);
   def_orb->shutdown (false);

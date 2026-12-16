@@ -49,7 +49,7 @@ TAO_MonitorSupplierAdmin::~TAO_MonitorSupplierAdmin ()
   // First, make sure we can get down to the real ec type
   TAO_MonitorEventChannel* ec =
     dynamic_cast<TAO_MonitorEventChannel*> (this->ec_.get ());
-  if (ec != 0)
+  if (ec != nullptr)
     {
       ec->remove_supplieradmin (this->id ());
       TAO_Control_Registry* cinstance = TAO_Control_Registry::instance ();
@@ -61,7 +61,7 @@ void
 TAO_MonitorSupplierAdmin::register_stats_controls (TAO_MonitorEventChannel* mec, ACE_CString const &base)
 {
   this->control_name_ = base;
-  SupplierAdminControl* control = nullptr;
+  SupplierAdminControl* control {};
   ACE_NEW_THROW_EX (control,
                     SupplierAdminControl (mec,
                                           this->control_name_.c_str (),
@@ -85,7 +85,7 @@ TAO_MonitorSupplierAdmin::obtain_named_notification_push_consumer (
   // First, make sure we can get down to the real ec type
   TAO_MonitorEventChannel* ec =
     dynamic_cast<TAO_MonitorEventChannel*> (this->ec_.get ());
-  if (ec == 0)
+  if (ec == nullptr)
     throw CORBA::INTERNAL ();
 
   // Next, create the push consumer proxy
@@ -107,7 +107,7 @@ TAO_MonitorSupplierAdmin::obtain_notification_push_consumer (
   // First, make sure we can get down to the real ec type
   TAO_MonitorEventChannel* ec =
     dynamic_cast<TAO_MonitorEventChannel*> (this->ec_.get ());
-  if (ec == 0)
+  if (ec == nullptr)
     throw CORBA::INTERNAL ();
 
   // Next, create the push consumer proxy

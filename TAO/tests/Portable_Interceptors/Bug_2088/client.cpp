@@ -5,8 +5,8 @@
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_ORBInitializer* initializer1 = 0;
-  Client_ORBInitializer* initializer2 = 0;
+  Client_ORBInitializer* initializer1 {};
+  Client_ORBInitializer* initializer2 {};
   bool caught_exception = false;
 
   ACE_NEW_RETURN (initializer1,

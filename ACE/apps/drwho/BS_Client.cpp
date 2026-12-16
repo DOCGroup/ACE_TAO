@@ -81,10 +81,10 @@ Protocol_Record *
 BS_Client::get_each_entry ()
 {
   for (Protocol_Record *prp = Binary_Search::get_each_entry ();
-       prp != 0;
+       prp != nullptr;
        prp = Binary_Search::get_each_entry ())
-    if (prp->get_drwho_list () != 0)
+    if (prp->get_drwho_list () != nullptr)
       return prp;
 
-  return 0;
+  return nullptr;
 }

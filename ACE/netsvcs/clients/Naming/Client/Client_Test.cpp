@@ -515,8 +515,8 @@ Client_Test::list_type_entries (const char *pattern)
 int
 Client_Test::find (const char *key)
 {
-  char *value = 0;
-  char *type = 0;
+  char *value {};
+  char *type {};
 
   if (NAMING_CONTEXT ()->resolve (key, value, type) != 0)
     ACE_ERROR_RETURN ((LM_ERROR,

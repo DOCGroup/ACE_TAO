@@ -82,7 +82,7 @@ ACE_WIN32_Asynch_Result::post_completion (ACE_Proactor_Impl *proactor)
   // Get to the platform specific implementation.
   ACE_WIN32_Proactor *win32_proactor = dynamic_cast<ACE_WIN32_Proactor *> (proactor);
 
-  if (win32_proactor == 0)
+  if (win32_proactor == nullptr)
     ACELIB_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Dynamic cast to WIN32 Proactor failed\n")),
                       -1);
@@ -146,13 +146,13 @@ ACE_WIN32_Asynch_Operation::open (ACE_Handler::Proxy_Ptr const &handler_proxy,
   if (this->handle_ == ACE_INVALID_HANDLE)
     {
       ACE_Handler *handler = handler_proxy.get ()->handler ();
-      if (handler != 0)
+      if (handler != nullptr)
         this->handle_ = handler->handle ();
     }
   if (this->handle_ == ACE_INVALID_HANDLE)
     return -1;
 
-  if (this->proactor_!= 0)
+  if (this->proactor_!= nullptr)
     // update implementation.
     this->win32_proactor_ =
       dynamic_cast <ACE_WIN32_Proactor *>(this->proactor_->implementation ());
@@ -173,7 +173,7 @@ ACE_WIN32_Asynch_Operation::cancel ()
 #if (_WIN32_WINNT < 0x0600)
   int const result = (int) ::CancelIo (this->handle_);
 #else
-  int const result = (int) ::CancelIoEx (this->handle_, 0);
+  int const result = (int) ::CancelIoEx (this->handle_, nullptr);
 #endif // < _WIN32_WINNT_VISTA
   if (result == 0)
     // Couldn't cancel the operations.
@@ -264,7 +264,7 @@ ACE_WIN32_Asynch_Read_Stream_Result::complete (size_t bytes_transferred,
   else
   {
     for (ACE_Message_Block* mb = &this->message_block_;
-         (mb != 0) && (bytes_transferred > 0);
+         (mb != nullptr) && (bytes_transferred > 0);
          mb = mb->cont ())
     {
       size_t len_part = mb->space ();
@@ -283,7 +283,7 @@ ACE_WIN32_Asynch_Read_Stream_Result::complete (size_t bytes_transferred,
 
   // Call the application handler.
   ACE_Handler *handler = this->handler_proxy_.get ()->handler ();
-  if (handler != 0)
+  if (handler != nullptr)
     handler->handle_read_stream (result);
 }
 
@@ -389,7 +389,7 @@ ACE_WIN32_Asynch_Read_Stream::read (ACE_Message_Block &message_block,
     }
 
   // Create the Asynch_Result.
-  ACE_WIN32_Asynch_Read_Stream_Result *result = nullptr;
+  ACE_WIN32_Asynch_Read_Stream_Result *result {};
   ACE_NEW_RETURN (result,
                   ACE_WIN32_Asynch_Read_Stream_Result (this->handler_proxy_,
                                                        this->handle_,
@@ -426,7 +426,7 @@ ACE_WIN32_Asynch_Read_Stream::readv (ACE_Message_Block &message_block,
   // but it is allowed to read less
 
   for (ACE_Message_Block const * msg = &message_block;
-       msg != 0 && bytes_to_read > 0 && iovcnt < ACE_IOV_MAX;
+       msg != nullptr && bytes_to_read > 0 && iovcnt < ACE_IOV_MAX;
        msg = msg->cont () , ++iovcnt )
   {
     size_t msg_space = msg->space ();
@@ -482,7 +482,7 @@ ACE_WIN32_Asynch_Read_Stream::readv (ACE_Message_Block &message_block,
                         -1);
 
   // Create the Asynch_Result.
-  ACE_WIN32_Asynch_Read_Stream_Result *result = nullptr;
+  ACE_WIN32_Asynch_Read_Stream_Result *result {};
   ACE_NEW_RETURN (result,
                   ACE_WIN32_Asynch_Read_Stream_Result (this->handler_proxy_,
                                                        this->handle_,
@@ -689,7 +689,7 @@ ACE_WIN32_Asynch_Write_Stream_Result::complete (size_t bytes_transferred,
   else
   {
     for (ACE_Message_Block* mb = &this->message_block_;
-         (mb != 0) && (bytes_transferred > 0);
+         (mb != nullptr) && (bytes_transferred > 0);
          mb = mb->cont ())
     {
       size_t len_part = mb->length ();
@@ -708,7 +708,7 @@ ACE_WIN32_Asynch_Write_Stream_Result::complete (size_t bytes_transferred,
 
   // Call the application handler.
   ACE_Handler *handler = this->handler_proxy_.get ()->handler ();
-  if (handler != 0)
+  if (handler != nullptr)
     handler->handle_write_stream (result);
 }
 
@@ -821,7 +821,7 @@ ACE_WIN32_Asynch_Write_Stream::write (ACE_Message_Block &message_block,
       return -1;
     }
 
-  ACE_WIN32_Asynch_Write_Stream_Result *result = nullptr;
+  ACE_WIN32_Asynch_Write_Stream_Result *result {};
   ACE_NEW_RETURN (result,
                   ACE_WIN32_Asynch_Write_Stream_Result (this->handler_proxy_,
                                                         this->handle_,
@@ -905,7 +905,7 @@ ACE_WIN32_Asynch_Write_Stream::writev (ACE_Message_Block &message_block,
   // but it is allowed to write less
 
   for (ACE_Message_Block const * msg = &message_block;
-       msg != 0 && bytes_to_write > 0 && iovcnt < ACE_IOV_MAX;
+       msg != nullptr && bytes_to_write > 0 && iovcnt < ACE_IOV_MAX;
        msg = msg->cont ())
   {
     size_t msg_len = msg->length ();
@@ -958,7 +958,7 @@ ACE_WIN32_Asynch_Write_Stream::writev (ACE_Message_Block &message_block,
                         -1);
 
 
-  ACE_WIN32_Asynch_Write_Stream_Result *result = nullptr;
+  ACE_WIN32_Asynch_Write_Stream_Result *result {};
   ACE_NEW_RETURN (result,
                   ACE_WIN32_Asynch_Write_Stream_Result (this->handler_proxy_,
                                                         this->handle_,
@@ -1105,7 +1105,7 @@ ACE_WIN32_Asynch_Read_File_Result::complete (size_t bytes_transferred,
     static size_t const page_size = ACE_OS::getpagesize();
 
     for (ACE_Message_Block* mb = &this->message_block_;
-         (mb != 0) && (bytes_transferred > 0);
+         (mb != nullptr) && (bytes_transferred > 0);
          mb = mb->cont ())
     {
       // mb->space () is ought to be >= page_size.
@@ -1128,7 +1128,7 @@ ACE_WIN32_Asynch_Read_File_Result::complete (size_t bytes_transferred,
 
   // Call the application handler.
   ACE_Handler *handler = this->handler_proxy_.get ()->handler ();
-  if (handler != 0)
+  if (handler != nullptr)
     handler->handle_read_file (result);
 }
 
@@ -1255,7 +1255,7 @@ ACE_WIN32_Asynch_Read_File::read (ACE_Message_Block &message_block,
        -1);
 
 
-  ACE_WIN32_Asynch_Read_File_Result *result = nullptr;
+  ACE_WIN32_Asynch_Read_File_Result *result {};
   ACE_NEW_RETURN (result,
                   ACE_WIN32_Asynch_Read_File_Result (this->handler_proxy_,
                                                      this->handle_,
@@ -1303,7 +1303,7 @@ ACE_WIN32_Asynch_Read_File::readv (ACE_Message_Block &message_block,
   size_t total_space = 0;
 
   for (ACE_Message_Block const * msg = &message_block;
-       msg != 0 && buffer_pointers_count < ACE_IOV_MAX && total_space < bytes_to_read;
+       msg != nullptr && buffer_pointers_count < ACE_IOV_MAX && total_space < bytes_to_read;
        msg = msg->cont(), ++buffer_pointers_count )
   {
     size_t msg_space = msg->space ();
@@ -1331,9 +1331,9 @@ ACE_WIN32_Asynch_Read_File::readv (ACE_Message_Block &message_block,
   DWORD dword_bytes_to_read = static_cast<DWORD> (bytes_to_read);
 
   // last one should be completely 0
-  buffer_pointers[buffer_pointers_count].Buffer = 0;
+  buffer_pointers[buffer_pointers_count].Buffer = nullptr;
 
-  ACE_WIN32_Asynch_Read_File_Result *result = nullptr;
+  ACE_WIN32_Asynch_Read_File_Result *result {};
   ACE_NEW_RETURN (result,
                   ACE_WIN32_Asynch_Read_File_Result (this->handler_proxy_,
                                                      this->handle_,
@@ -1354,7 +1354,7 @@ ACE_WIN32_Asynch_Read_File::readv (ACE_Message_Block &message_block,
   int initiate_result = ::ReadFileScatter (result->handle (),
                                            buffer_pointers,
                                            dword_bytes_to_read,
-                                           0, // reserved, must be NULL
+                                           nullptr, // reserved, must be NULL
                                            result);
 
   if (0 != initiate_result)
@@ -1500,7 +1500,7 @@ ACE_WIN32_Asynch_Write_File_Result::complete (size_t bytes_transferred,
     static size_t const page_size = ACE_OS::getpagesize();
 
     for (ACE_Message_Block* mb = &this->message_block_;
-         (mb != 0) && (bytes_transferred > 0);
+         (mb != nullptr) && (bytes_transferred > 0);
          mb = mb->cont ())
     {
       // mb->length () is ought to be >= page_size.
@@ -1524,7 +1524,7 @@ ACE_WIN32_Asynch_Write_File_Result::complete (size_t bytes_transferred,
 
   // Call the application handler.
   ACE_Handler *handler = this->handler_proxy_.get ()->handler ();
-  if (handler != 0)
+  if (handler != nullptr)
     handler->handle_write_file (result);
 }
 
@@ -1656,7 +1656,7 @@ ACE_WIN32_Asynch_Write_File::write (ACE_Message_Block &message_block,
       return -1;
     }
 
-  ACE_WIN32_Asynch_Write_File_Result *result = nullptr;
+  ACE_WIN32_Asynch_Write_File_Result *result {};
   ACE_NEW_RETURN (result,
                   ACE_WIN32_Asynch_Write_File_Result (this->handler_proxy_,
                                                       this->handle_,
@@ -1736,7 +1736,7 @@ ACE_WIN32_Asynch_Write_File::writev (ACE_Message_Block &message_block,
   size_t total_len = 0;
 
   for (ACE_Message_Block const * msg = &message_block;
-       msg != 0 && buffer_pointers_count < ACE_IOV_MAX && total_len < bytes_to_write;
+       msg != nullptr && buffer_pointers_count < ACE_IOV_MAX && total_len < bytes_to_write;
        msg = msg->cont (), ++buffer_pointers_count )
   {
     size_t msg_len = msg->length ();
@@ -1769,9 +1769,9 @@ ACE_WIN32_Asynch_Write_File::writev (ACE_Message_Block &message_block,
   DWORD dword_bytes_to_write = static_cast<DWORD> (bytes_to_write);
 
   // last one should be completely 0
-  buffer_pointers[buffer_pointers_count].Buffer = 0;
+  buffer_pointers[buffer_pointers_count].Buffer = nullptr;
 
-  ACE_WIN32_Asynch_Write_File_Result *result = nullptr;
+  ACE_WIN32_Asynch_Write_File_Result *result {};
   ACE_NEW_RETURN (result,
                   ACE_WIN32_Asynch_Write_File_Result (this->handler_proxy_,
                                                       this->handle_,
@@ -1792,7 +1792,7 @@ ACE_WIN32_Asynch_Write_File::writev (ACE_Message_Block &message_block,
   int initiate_result = ::WriteFileGather (result->handle (),
                                            buffer_pointers,
                                            dword_bytes_to_write,
-                                           0, // reserved, must be NULL
+                                           nullptr, // reserved, must be NULL
                                            result);
 
   if (0 != initiate_result)
@@ -1969,7 +1969,7 @@ ACE_WIN32_Asynch_Accept_Result::complete (size_t bytes_transferred,
 
   // Call the application handler.
   ACE_Handler *handler = this->handler_proxy_.get ()->handler ();
-  if (handler != 0)
+  if (handler != nullptr)
     handler->handle_accept (result);
 }
 
@@ -2108,7 +2108,7 @@ ACE_WIN32_Asynch_Accept::accept (ACE_Message_Block &message_block,
     }
 
   // Common code for both WIN and POSIX.
-  ACE_WIN32_Asynch_Accept_Result *result = nullptr;
+  ACE_WIN32_Asynch_Accept_Result *result {};
   ACE_NEW_RETURN (result,
                   ACE_WIN32_Asynch_Accept_Result (this->handler_proxy_,
                                                   this->handle_,
@@ -2250,7 +2250,7 @@ ACE_WIN32_Asynch_Connect_Result::complete (size_t bytes_transferred,
 
   // Call the application handler.
   ACE_Handler *handler = this->handler_proxy_.get ()->handler ();
-  if (handler != 0)
+  if (handler != nullptr)
     handler->handle_connect (result);
 }
 
@@ -2408,7 +2408,7 @@ ACE_WIN32_Asynch_Connect::connect (ACE_HANDLE connect_handle,
 
   // Common code for both WIN and WIN32.
   // Create future Asynch_Connect_Result
-  ACE_WIN32_Asynch_Connect_Result *result = nullptr;
+  ACE_WIN32_Asynch_Connect_Result *result {};
   ACE_NEW_RETURN (result,
                   ACE_WIN32_Asynch_Connect_Result (this->handler_proxy_,
                                                    connect_handle,
@@ -2451,12 +2451,12 @@ ACE_WIN32_Asynch_Connect::connect (ACE_HANDLE connect_handle,
                                       ACE_Event_Handler::CONNECT_MASK,
                                       0))  // not to suspend after register
     {
-      result = 0;
+      result = nullptr;
       {
         ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
         this->result_map_.unbind (connect_handle, result);
       }
-      if (result != 0)
+      if (result != nullptr)
         {
           result->set_error (EFAULT);
           this->post_result (result, true);
@@ -2616,7 +2616,7 @@ ACE_WIN32_Asynch_Connect::cancel_uncompleted (bool flg_notify,
   int retval = 0;
 
   MAP_MANAGER::ITERATOR iter (result_map_);
-  MAP_MANAGER::ENTRY *   me = nullptr;
+  MAP_MANAGER::ENTRY *   me {};
 
   set.reset ();
 
@@ -2710,7 +2710,7 @@ ACE_WIN32_Asynch_Connect::handle_output (ACE_HANDLE fd)
 {
   ACE_TRACE ("ACE_WIN32_Asynch_Connect::handle_output");
 
-  ACE_WIN32_Asynch_Connect_Result* result = nullptr;
+  ACE_WIN32_Asynch_Connect_Result* result {};
 
   {
     ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
@@ -2749,7 +2749,7 @@ ACE_WIN32_Asynch_Connect::handle_close (ACE_HANDLE fd, ACE_Reactor_Mask)
          this->win32_proactor_->get_asynch_pseudo_task ();
   task.remove_io_handler (fd);
 
-  ACE_WIN32_Asynch_Connect_Result* result = nullptr;
+  ACE_WIN32_Asynch_Connect_Result* result {};
 
   {
     ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
@@ -2865,7 +2865,7 @@ ACE_WIN32_Asynch_Transmit_File_Result::complete (size_t bytes_transferred,
 
   // Call the application handler.
   ACE_Handler *handler = this->handler_proxy_.get ()->handler ();
-  if (handler != 0)
+  if (handler != nullptr)
     handler->handle_transmit_file (result);
 }
 
@@ -2970,7 +2970,7 @@ ACE_WIN32_Asynch_Transmit_File::transmit_file (ACE_HANDLE file,
   DWORD dword_bytes_to_write = static_cast<DWORD> (bytes_to_write);
   DWORD dword_bytes_per_send = static_cast<DWORD> (bytes_per_send);
 
-  ACE_WIN32_Asynch_Transmit_File_Result *result = nullptr;
+  ACE_WIN32_Asynch_Transmit_File_Result *result {};
   ACE_NEW_RETURN (result,
                   ACE_WIN32_Asynch_Transmit_File_Result (this->handler_proxy_,
                                                          this->handle_,
@@ -2987,8 +2987,8 @@ ACE_WIN32_Asynch_Transmit_File::transmit_file (ACE_HANDLE file,
                                                          signal_number),
                   -1);
 
-  ACE_LPTRANSMIT_FILE_BUFFERS transmit_buffers = 0;
-  if (result->header_and_trailer () != 0)
+  ACE_LPTRANSMIT_FILE_BUFFERS transmit_buffers = nullptr;
+  if (result->header_and_trailer () != nullptr)
     transmit_buffers = result->header_and_trailer ()->transmit_buffers ();
 
   // Initiate the transmit file
@@ -3227,7 +3227,7 @@ ACE_WIN32_Asynch_Read_Dgram_Result::complete (size_t bytes_transferred,
 
   // Appropriately move the pointers in the message block.
   for (ACE_Message_Block* mb = this->message_block_;
-       (mb != 0) && (bytes_transferred > 0);
+       (mb != nullptr) && (bytes_transferred > 0);
        mb = mb->cont ())
     {
       size_t len_part = mb->space ();
@@ -3248,7 +3248,7 @@ ACE_WIN32_Asynch_Read_Dgram_Result::complete (size_t bytes_transferred,
 
   // Call the application handler.
   ACE_Handler *handler = this->handler_proxy_.get ()->handler ();
-  if (handler != 0)
+  if (handler != nullptr)
     handler->handle_read_dgram (result);
 }
 
@@ -3276,7 +3276,7 @@ ACE_WIN32_Asynch_Read_Dgram::recv (ACE_Message_Block *message_block,
   int    iovcnt = 0;
 
   for (ACE_Message_Block const * msg = message_block;
-       msg != 0 && iovcnt < ACE_IOV_MAX;
+       msg != nullptr && iovcnt < ACE_IOV_MAX;
        msg = msg->cont () , ++iovcnt )
   {
     size_t msg_space = msg->space ();
@@ -3324,7 +3324,7 @@ ACE_WIN32_Asynch_Read_Dgram::recv (ACE_Message_Block *message_block,
                         -1);
 
   // Create the Asynch_Result.
-  ACE_WIN32_Asynch_Read_Dgram_Result *result = nullptr;
+  ACE_WIN32_Asynch_Read_Dgram_Result *result {};
   ACE_NEW_RETURN (result,
                   ACE_WIN32_Asynch_Read_Dgram_Result (this->handler_proxy_,
                                                       this->handle_,
@@ -3556,7 +3556,7 @@ ACE_WIN32_Asynch_Write_Dgram_Result::complete (size_t bytes_transferred,
 
   // Appropriately move the pointers in the message block.
   for (ACE_Message_Block* mb = this->message_block_;
-       (mb != 0) && (bytes_transferred > 0);
+       (mb != nullptr) && (bytes_transferred > 0);
        mb = mb->cont ())
     {
       size_t len_part = mb->length ();
@@ -3574,7 +3574,7 @@ ACE_WIN32_Asynch_Write_Dgram_Result::complete (size_t bytes_transferred,
 
   // Call the application handler.
   ACE_Handler *handler = this->handler_proxy_.get ()->handler ();
-  if (handler != 0)
+  if (handler != nullptr)
     handler->handle_write_dgram (result);
 }
 
@@ -3599,7 +3599,7 @@ ACE_WIN32_Asynch_Write_Dgram::send (ACE_Message_Block *message_block,
   int    iovcnt = 0;
 
   for (ACE_Message_Block const * msg = message_block;
-       msg != 0 && iovcnt < ACE_IOV_MAX;
+       msg != nullptr && iovcnt < ACE_IOV_MAX;
        msg = msg->cont () , ++iovcnt )
   {
     size_t msg_len = msg->length ();
@@ -3642,7 +3642,7 @@ ACE_WIN32_Asynch_Write_Dgram::send (ACE_Message_Block *message_block,
   }
 
   // Create the Asynch_Result.
-  ACE_WIN32_Asynch_Write_Dgram_Result *result = nullptr;
+  ACE_WIN32_Asynch_Write_Dgram_Result *result {};
   ACE_NEW_RETURN (result,
                   ACE_WIN32_Asynch_Write_Dgram_Result (this->handler_proxy_,
                                                        this->handle_,

@@ -19,13 +19,13 @@ TeraSS_State_PARSE::service (JAWS_Event_Completer *ec, void *data)
   if (p == tdata->mb ().wr_ptr ())
     {
       // Return to the READ state.
-      ec->input_complete (fake_bad_result, 0);
+      ec->input_complete (fake_bad_result, nullptr);
       return 0;
     }
   *p = '\0';
 
   // Make us transition into the WRITE state.
-  ec->input_complete (fake_good_result, 0);
+  ec->input_complete (fake_good_result, nullptr);
   return 0;
 }
 
@@ -35,7 +35,7 @@ TeraSS_State_PARSE::transition (JAWS_Event_Result const &result, void *, void *)
   // In the PARSE state, we transition to WRITE on success,
   // and to READ on failure.
 
-  JAWS_Protocol_State *next_state = 0;
+  JAWS_Protocol_State *next_state {};
 
   switch (result.status ())
     {

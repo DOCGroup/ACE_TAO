@@ -9,13 +9,13 @@ testCurrentORBInitializer (int argc, ACE_TCHAR *argv[])
 {
   CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-  if (orb.in () == 0)
+  if (orb.in () == nullptr)
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Unable to create orb\n")), -1);
 
   CORBA::Object_var obj =
     orb->resolve_initial_references ("TAO::Transport::Current");
 
-  if (obj.in () == 0)
+  if (obj.in () == nullptr)
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Unable to get the Transport Current\n")), -1);
 

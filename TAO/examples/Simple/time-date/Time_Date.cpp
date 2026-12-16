@@ -174,13 +174,13 @@ Time_Date_Servant::init (int argc, ACE_TCHAR *argv[])
       DLL_ORB *orb =
         ACE_Dynamic_Service<DLL_ORB>::instance (this->orb_.c_str ());
 
-      if (orb == 0)
+      if (orb == nullptr)
         ACE_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("can't find %C in the Service Repository\n"),
                            this->orb_.c_str ()),
                           -1);
 
-      Time_Date_i * servant = 0;
+      Time_Date_i * servant {};
       ACE_NEW_THROW_EX (servant,
                         Time_Date_i,
                         CORBA::NO_MEMORY ());
@@ -207,7 +207,7 @@ Time_Date_Servant::init (int argc, ACE_TCHAR *argv[])
       if (this->ior_output_file_)
         {
           FILE *output_file = ACE_OS::fopen (this->ior_output_file_, "w");
-          if (output_file == 0)
+          if (output_file == nullptr)
             ACE_ERROR_RETURN ((LM_ERROR,
                                ACE_TEXT ("Unable to open %s for writing (%p)\n"),
                                this->ior_output_file_,

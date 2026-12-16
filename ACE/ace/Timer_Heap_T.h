@@ -277,7 +277,7 @@ private:
   size_t cur_limbo_;
 
   /// Iterator used to expire timers.
-  HEAP_ITERATOR *iterator_;
+  HEAP_ITERATOR *iterator_ {};
 
   /**
    * Current contents of the Heap, which is organized as a "heap" of
@@ -285,7 +285,7 @@ private:
    * ordered, almost complete" binary tree, which is stored in an
    * array.
    */
-  ACE_Timer_Node_T<TYPE> **heap_;
+  ACE_Timer_Node_T<TYPE> **heap_ {};
 
   /**
    * An array of "pointers" that allows each ACE_Timer_Node in the
@@ -297,7 +297,7 @@ private:
    * indications of free timer IDs, whereas positive values are
    * "pointers" into the @c heap_ array for assigned timer IDs.
    */
-  ssize_t *timer_ids_;
+  ssize_t *timer_ids_ {};
 
   /// "Pointer" to the element in the @c timer_ids_ array that was
   /// last given out as a timer ID.
@@ -314,11 +314,11 @@ private:
    * costs.  In auto-growing implementation, this points to the
    * last array of nodes allocated.
    */
-  ACE_Timer_Node_T<TYPE> *preallocated_nodes_;
+  ACE_Timer_Node_T<TYPE> *preallocated_nodes_ {};
 
   /// This points to the head of the @c preallocated_nodes_ freelist,
   /// which is organized as a stack.
-  ACE_Timer_Node_T<TYPE> *preallocated_nodes_freelist_;
+  ACE_Timer_Node_T<TYPE> *preallocated_nodes_freelist_ {};
 
   /// Set of pointers to the arrays of preallocated timer nodes.
   /// Used to delete the allocated memory when required.

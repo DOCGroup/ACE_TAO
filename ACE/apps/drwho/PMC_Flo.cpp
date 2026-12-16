@@ -41,7 +41,7 @@ PMC_Flo::encode (char *packet, int &packet_length)
   // Iterate through all the friends, copying them into the packet
   // buffer.
 
-  for (Protocol_Record *prp; (prp = this->get_next_friend ()) != 0; )
+  for (Protocol_Record *prp; (prp = this->get_next_friend ()) != nullptr; )
     buf_ptr = ACE_OS::strecpy (buf_ptr,
                                prp->get_login ());
 

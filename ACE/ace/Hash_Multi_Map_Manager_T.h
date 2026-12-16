@@ -569,7 +569,7 @@ private:
    * which points to an @c ACE_Hash_Multi_Map_Entry that serves as the
    * beginning of a linked list of @c EXT_ID that hash to that bucket.
    */
-  ACE_Hash_Multi_Map_Entry<EXT_ID, INT_ID> *table_;
+  ACE_Hash_Multi_Map_Entry<EXT_ID, INT_ID> *table_ {};
 
   /// Total size of the hash table.
   size_t total_size_;

@@ -643,7 +643,7 @@ TAO_GIOP_Message_Base::process_request_message (TAO_Transport *transport,
   // we pass it on to the higher layers of the ORB. So we dont to any
   // copies at all here. The same is also done in the higher layers.
 
-  ACE_Data_Block *db = nullptr;
+  ACE_Data_Block *db {};
 
   // Get the flag in the message block
   ACE_Message_Block::Message_Flags flg = qd->msg_block ()->self_flags ();
@@ -764,7 +764,7 @@ TAO_GIOP_Message_Base::process_reply_message (
   size_t wr_pos = qd->msg_block ()->wr_ptr () - qd->msg_block ()->base ();
   rd_pos += TAO_GIOP_MESSAGE_HEADER_LEN;
 
-  ACE_Data_Block *db = nullptr;
+  ACE_Data_Block *db {};
 
   // Get the flag in the message block
   ACE_Message_Block::Message_Flags flg = qd->msg_block ()->self_flags ();
@@ -1621,7 +1621,7 @@ TAO_GIOP_Message_Base::is_ready_for_bidirectional (TAO_OutputCDR &msg) const
 bool
 TAO_GIOP_Message_Base::has_pending_fragments () const
 {
-  TAO_Queued_Data *qd = nullptr;
+  TAO_Queued_Data *qd {};
   return this->fragment_stack_.top (qd) == 0;
 }
 
@@ -1694,7 +1694,7 @@ TAO_GIOP_Message_Base::parse_request_id (TAO_Queued_Data const *qd,
   // copies at all here. The same is also done in the higher layers.
 
   ACE_Message_Block::Message_Flags flg = 0;
-  ACE_Data_Block *db = nullptr;
+  ACE_Data_Block *db {};
 
   // Get the flag in the message block
   flg = qd->msg_block ()->self_flags ();
@@ -1788,8 +1788,8 @@ TAO_GIOP_Message_Base::consolidate_fragmented_message (
 {
   TAO::Incoming_Message_Stack reverse_stack;
 
-  TAO_Queued_Data *tail = nullptr;
-  TAO_Queued_Data *head = nullptr;
+  TAO_Queued_Data *tail {};
+  TAO_Queued_Data *head {};
 
   //
   // CONSOLIDATE FRAGMENTED MESSAGE
@@ -1942,7 +1942,7 @@ TAO_GIOP_Message_Base::discard_fragmented_message (TAO_Queued_Data const *cancel
       return -1;
     }
 
-  TAO_Queued_Data *head = nullptr;
+  TAO_Queued_Data *head {};
 
   // Revert stack
   while (this->fragment_stack_.pop (head) != -1)

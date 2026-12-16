@@ -42,7 +42,7 @@ inline
 void init_octet_smi(SmiVALUE& smi)
 {
   smi.syntax = sNMP_SYNTAX_OCTETS;
-  smi.value.string.ptr = 0;
+  smi.value.string.ptr = nullptr;
   smi.value.string.len = 0;
 }
 
@@ -50,7 +50,7 @@ inline
 void reset_octet_smi(SmiVALUE& smi)
 {
   delete [] smi.value.string.ptr;
-  smi.value.string.ptr = 0;
+  smi.value.string.ptr = nullptr;
   smi.value.string.len = 0;
 }
 
@@ -515,8 +515,8 @@ char const *OctetStr::to_string_hex ()
 {
   int cnt;
   char char_buf[80];              // holds ASCII representation of data
-  char *buf_ptr;                  // pointer into ASCII listing
-  char *line_ptr;                 // pointer into Hex listing
+  char *buf_ptr {};                  // pointer into ASCII listing
+  char *line_ptr {};                 // pointer into Hex listing
   int  storageNeeded;             // how much space do we need ?
   int  local_len = (int) smival.value.string.len;
   SmiBYTE *bytes = smival.value.string.ptr;

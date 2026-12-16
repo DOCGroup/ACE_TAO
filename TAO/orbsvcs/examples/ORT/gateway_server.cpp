@@ -4,7 +4,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 
-const ACE_TCHAR *ior_output_file = 0;
+const ACE_TCHAR *ior_output_file {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -128,7 +128,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->object_to_string (gateway_object_factory.in ());
 
       /// If the ior_output_file exists, output the IOR to it.
-      if (ior_output_file != 0)
+      if (ior_output_file != nullptr)
         {
           FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
           if (output_file == 0)

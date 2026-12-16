@@ -134,7 +134,7 @@ protected:
   int success_;
 
   /// ACT associated with handle.
-  void const *completion_key_;
+  void const *completion_key_ {};
 
   /// Error if operation failed.
   u_long error_;

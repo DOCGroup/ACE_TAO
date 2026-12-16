@@ -45,7 +45,7 @@ TAO_CEC_Reactive_SupplierControl::
     adapter_ (this),
     event_channel_ (ec),
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
-    typed_event_channel_ (0),
+    typed_event_channel_ (nullptr),
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
     orb_ (CORBA::ORB::_duplicate (orb))
 #if defined (TAO_HAS_CORBA_MESSAGING) && TAO_HAS_CORBA_MESSAGING != 0
@@ -70,7 +70,7 @@ TAO_CEC_Reactive_SupplierControl::
     timeout_ (timeout),
     retries_ (retries),
     adapter_ (this),
-    event_channel_ (0),
+    event_channel_ (nullptr),
     typed_event_channel_ (ec),
     orb_ (CORBA::ORB::_duplicate (orb))
 #if defined (TAO_HAS_CORBA_MESSAGING) && TAO_HAS_CORBA_MESSAGING != 0
@@ -120,7 +120,7 @@ TAO_CEC_Reactive_SupplierControl::need_to_disconnect (PortableServer::ServantBas
   if (this->typed_event_channel_)
     {
       // Typed EC
-      TAO_CEC_TypedEventChannel::ServantRetryMap::ENTRY* entry = 0;
+      TAO_CEC_TypedEventChannel::ServantRetryMap::ENTRY* entry {};
       if (this->typed_event_channel_->
           get_servant_retry_map ().find (proxy, entry) == 0)
         {
@@ -136,7 +136,7 @@ TAO_CEC_Reactive_SupplierControl::need_to_disconnect (PortableServer::ServantBas
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 
   // Un-typed EC
-  TAO_CEC_EventChannel::ServantRetryMap::ENTRY* entry = 0;
+  TAO_CEC_EventChannel::ServantRetryMap::ENTRY* entry {};
   if (this->event_channel_->
       get_servant_retry_map ().find (proxy, entry) == 0)
     {
@@ -161,7 +161,7 @@ TAO_CEC_Reactive_SupplierControl::successful_transmission (PortableServer::Serva
   if (this->typed_event_channel_)
     {
       // Typed EC
-      TAO_CEC_TypedEventChannel::ServantRetryMap::ENTRY* entry = 0;
+      TAO_CEC_TypedEventChannel::ServantRetryMap::ENTRY* entry {};
       if (this->typed_event_channel_->
           get_servant_retry_map ().find (proxy, entry) == 0)
         {
@@ -173,7 +173,7 @@ TAO_CEC_Reactive_SupplierControl::successful_transmission (PortableServer::Serva
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 
   // Un-typed EC
-  TAO_CEC_EventChannel::ServantRetryMap::ENTRY* entry = 0;
+  TAO_CEC_EventChannel::ServantRetryMap::ENTRY* entry {};
   if (this->event_channel_->
       get_servant_retry_map ().find (proxy, entry) == 0)
     {
@@ -285,7 +285,7 @@ TAO_CEC_Reactive_SupplierControl::shutdown ()
 #if defined (TAO_HAS_CORBA_MESSAGING) && TAO_HAS_CORBA_MESSAGING != 0
   r = this->reactor_->cancel_timer (timer_id_);
 #endif /* TAO_HAS_CORBA_MESSAGING */
-  this->adapter_.reactor (0);
+  this->adapter_.reactor (nullptr);
   return r;
 }
 

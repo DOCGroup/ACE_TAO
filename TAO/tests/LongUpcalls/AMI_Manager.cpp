@@ -68,7 +68,7 @@ Worker::svc ()
       Test::AMI_ControllerHandler_var handler;
 
       {
-        Controller_Handler *handler_impl;
+        Controller_Handler *handler_impl {};
         ACE_NEW_RETURN (handler_impl,
                         Controller_Handler (&mutex,
                                             &pending_requests),

@@ -52,7 +52,7 @@ TAO_Tagged_Profile::profile_index () const
 ACE_INLINE char const *
 TAO_Tagged_Profile::type_id () const
 {
-  return this->type_id_ == 0 ? "" : this->type_id_;
+  return this->type_id_ == nullptr ? "" : this->type_id_;
 }
 
 ACE_INLINE CORBA::Short

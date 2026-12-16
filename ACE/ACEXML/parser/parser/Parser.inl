@@ -182,7 +182,7 @@ ACEXML_Parser::skip_whitespace_count (ACEXML_Char *peeky)
 {
   int wscount = 0;
   ACEXML_Char dummy;
-  ACEXML_Char &forward = (peeky == 0 ? dummy : *peeky);
+  ACEXML_Char &forward = (peeky == nullptr ? dummy : *peeky);
 
   for (; this->is_whitespace ((forward = this->peek ())); ++wscount)
     this->get ();
@@ -242,7 +242,7 @@ ACEXML_Parser::peek ()
 ACEXML_INLINE int
 ACEXML_Parser::parse_token (ACEXML_Char const *keyword)
 {
-  if (keyword == 0)
+  if (keyword == nullptr)
     return -1;
   ACEXML_Char const *ptr = keyword;
   for (; *ptr != 0 && (this->get() == *ptr); ++ptr)

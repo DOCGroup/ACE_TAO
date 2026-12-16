@@ -126,10 +126,10 @@ private:
   /// @}
 
   /// Map containing all random <Object_Group>s created by this factory.
-  HASH_MAP *random_groups_;
+  HASH_MAP *random_groups_ {};
 
   /// Map containing all round robin <Object_Group>s created by this factory.
-  HASH_MAP *rr_groups_;
+  HASH_MAP *rr_groups_ {};
 
   /// Memory pool that will have the data
   ALLOCATOR *mem_pool_;
@@ -144,7 +144,7 @@ private:
    * registered with the POA.. The initial value would be 0 when this
    * object initialises and binded as "FLAGS"..
    */
-  CORBA::Short *flags_;
+  CORBA::Short *flags_ {};
 
   ACE_Throughput_Stats throughput_;
 };
@@ -229,10 +229,10 @@ protected:
   using ITERATOR = ACE_DLList_Iterator<char *>;
 
   /// List of ids of all the members of this group.
-  LIST *member_id_list_;
+  LIST *member_id_list_ {};
 
   /// Mapping of member_id to obj for all the members of this group.
-  HASH_MAP *members_;
+  HASH_MAP *members_ {};
 
   // Note, we store information redundantly in this implementation,
   // i.e., both <member_id_list_> and <members_> store member ids.

@@ -39,7 +39,7 @@ public:
   void end ();
 private:
   ACE_Reactor logging_reactor_;
-  TAO_Notify_Service_Driver * ns_;
+  TAO_Notify_Service_Driver * ns_ {};
   bool started_;
   long timer_id_;
 };
@@ -114,7 +114,7 @@ protected:
   /// Apply a relative round-trip timeout to the ORB
   void apply_timeout (CORBA::ORB_ptr orb);
 
-  TAO_Notify_Service * notify_service_;
+  TAO_Notify_Service * notify_service_ {};
 
   /// Resolve the naming service.
   int resolve_naming_service ();
@@ -131,7 +131,7 @@ protected:
   bool use_name_svc_;
 
   /// File name where the IOR of the server object is stored.
-  ACE_TCHAR const * ior_output_file_name_;
+  ACE_TCHAR const * ior_output_file_name_ {};
 
   /// The Factory name.
   ACE_CString notify_factory_name_;

@@ -74,7 +74,7 @@ ACE_PI_Control_Block::dump () const
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("Name Node:\n")));
   for (ACE_Name_Node *nextn = this->name_head_;
-       nextn != 0;
+       nextn != nullptr;
        nextn = nextn->next_)
     nextn->dump ();
 
@@ -83,7 +83,7 @@ ACE_PI_Control_Block::dump () const
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nMalloc Header:\n")));
   for (ACE_Malloc_Header *nexth = ((ACE_Malloc_Header *)this->freep_)->next_block_;
-       nexth != 0 && nexth != std::addressof (this->base_);
+       nexth != nullptr && nexth != std::addressof (this->base_);
        nexth = nexth->next_block_)
     nexth->dump ();
 

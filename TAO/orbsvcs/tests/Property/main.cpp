@@ -196,7 +196,7 @@ TAO_PropertySet_Tester::test_get_property_value ()
   CORBA::Any_ptr anyptr = property_set_.get_property_value ("short_property");
 
   // Get the short value.
-  if (anyptr != 0)
+  if (anyptr != nullptr)
     {
       CORBA::Short s;
       *anyptr >>= s;
@@ -209,7 +209,7 @@ TAO_PropertySet_Tester::test_get_property_value ()
                 "Short property not found\n"));
   // Get the string.
   anyptr = property_set_.get_property_value ("string_property");
-  if (anyptr != 0)
+  if (anyptr != nullptr)
     {
       CORBA::String str;
       *anyptr >>= str;

@@ -133,7 +133,7 @@ CEC_Pull_Counting_Consumer::pull ()
 {
   if (CORBA::is_nil (this->supplier_proxy_.in ()))
     {
-      return 0;
+      return nullptr;
     }
   this->event_count++;
   return this->supplier_proxy_->pull ();
@@ -145,7 +145,7 @@ CEC_Pull_Counting_Consumer::try_pull (CORBA::Boolean_out has_event)
   if (CORBA::is_nil (this->supplier_proxy_.in ()))
     {
       has_event = 0;
-      return 0;
+      return nullptr;
     }
 
   CORBA::Any_var event =

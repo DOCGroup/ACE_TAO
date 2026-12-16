@@ -54,7 +54,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (parse_args (argc, argv) != 0)
         return 1;
 
-      Sleep_Service *sleep_service_impl;
+      Sleep_Service *sleep_service_impl {};
       ACE_NEW_RETURN (sleep_service_impl,
                       Sleep_Service (orb.in ()),
                       1);

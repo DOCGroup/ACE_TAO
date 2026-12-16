@@ -23,14 +23,15 @@ namespace Kokyu
 class Dispatch_Queue_Item : public ACE_Message_Block
 {
 public:
-  Dispatch_Queue_Item (Dispatch_Command const *cmd, QoSDescriptor const &qos_info, ACE_Allocator* mb_allocator =0);
+  Dispatch_Queue_Item (Dispatch_Command const *cmd, QoSDescriptor const &qos_info,
+                       ACE_Allocator* mb_allocator = nullptr);
 
   Dispatch_Queue_Item (
         Dispatch_Command const *cmd,
         QoSDescriptor const &qos_info,
         ACE_Data_Block *data_block,
         int flags,
-        ACE_Allocator* mb_allocator =0);
+        ACE_Allocator* mb_allocator = nullptr);
 
   Dispatch_Command *command ();
 
@@ -53,7 +54,7 @@ class Dispatcher_Task : public ACE_Task<ACE_SYNCH>
 public:
   /// Constructor
   Dispatcher_Task (ConfigInfo const& config_info,
-                   ACE_Thread_Manager* thr_manager = 0);
+                   ACE_Thread_Manager* thr_manager = nullptr);
 
 
   ~Dispatcher_Task () override;

@@ -112,7 +112,7 @@ TAO_IIOP_Acceptor::create_new_profile (TAO::ObjectKey const &object_key,
           && std::strcmp(this->hosts_[i], this->hosts_[0]) == 0)
         continue;
 
-      TAO_IIOP_Profile *pfile = nullptr;
+      TAO_IIOP_Profile *pfile {};
       ACE_NEW_RETURN (pfile,
                       TAO_IIOP_Profile (this->hosts_[i],
                                         this->addrs_[i].get_port_number (),
@@ -153,8 +153,8 @@ TAO_IIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
                                           CORBA::Short priority)
 {
   CORBA::ULong index = 0;
-  TAO_Profile *pfile = nullptr;
-  TAO_IIOP_Profile *iiop_profile = nullptr;
+  TAO_Profile *pfile {};
+  TAO_IIOP_Profile *iiop_profile {};
 
   // First see if @a mprofile already contains a IIOP profile.
   for (TAO_PHandle i = 0; i != mprofile.profile_count (); ++i)
@@ -214,7 +214,7 @@ TAO_IIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
           std::strcmp(this->hosts_[index], this->hosts_[0]) == 0)
         continue;
 
-      TAO_IIOP_Endpoint *endpoint = nullptr;
+      TAO_IIOP_Endpoint *endpoint {};
       ACE_NEW_RETURN (endpoint,
                       TAO_IIOP_Endpoint (this->hosts_[index],
                                          this->addrs_[index].get_port_number (),
@@ -672,7 +672,7 @@ TAO_IIOP_Acceptor::parse_address (char const *address,
       // In this case we have to find the end of the numeric address and
       // start looking for the port separator from there.
       char const * const cp_pos = std::strchr (address, ']');
-      if (cp_pos == 0)
+      if (cp_pos == nullptr)
         {
           // No valid IPv6 address specified.
           TAOLIB_ERROR_RETURN ((LM_ERROR,
@@ -695,7 +695,7 @@ TAO_IIOP_Acceptor::parse_address (char const *address,
           if (cp_pos[1] == ':')    // Look for a port
             port_separator_loc = cp_pos + 1;
           else
-            port_separator_loc = 0;
+            port_separator_loc = nullptr;
           if (def_type)
             *def_type = AF_INET6;
 
@@ -784,7 +784,7 @@ TAO_IIOP_Acceptor::dotted_decimal_address (ACE_INET_Addr const &addr,
                                            char *&host)
 {
   int result = 0;
-  char const *tmp = nullptr;
+  char const *tmp {};
 
   // If the IP address in the INET_Addr is the IN(6)ADDR_ANY address,
   // then force the actual IP address to be used by initializing a new
@@ -830,7 +830,7 @@ TAO_IIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
   // it.  The hostnames will then be used when creating a
   // TAO_IIOP_Profile for each endpoint setup on the probed
   // network interfaces.
-  ACE_INET_Addr *if_addrs = nullptr;
+  ACE_INET_Addr *if_addrs {};
   size_t if_cnt = 0;
 
   if (ACE::get_ip_interfaces (if_cnt, if_addrs) != 0

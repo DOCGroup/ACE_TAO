@@ -170,7 +170,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
-      Hello_Impl* hello_impl;
+      Hello_Impl* hello_impl {};
       ACE_NEW_RETURN (hello_impl,
                       Hello_Impl (orb.in (), &logger),
                       1);

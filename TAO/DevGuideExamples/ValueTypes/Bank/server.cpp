@@ -44,7 +44,7 @@ class Person_i
 public:
   ::CORBA::ValueBase *_copy_value () override
   {
-    ::CORBA::ValueBase *ret_val = 0;
+    ::CORBA::ValueBase *ret_val {};
     ACE_NEW_THROW_EX (
       ret_val,
       Person_i (),

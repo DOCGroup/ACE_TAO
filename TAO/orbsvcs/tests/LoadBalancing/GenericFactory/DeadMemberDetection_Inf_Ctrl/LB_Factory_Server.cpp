@@ -170,7 +170,7 @@ LB_Factory_Server::init ()
 
       if (this->server_id_ == 2)
       {
-        Simple *simple_servant;
+        Simple *simple_servant {};
 
         ACE_NEW_THROW_EX (simple_servant,
           Simple (this->server_id_),

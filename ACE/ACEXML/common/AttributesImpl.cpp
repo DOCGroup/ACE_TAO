@@ -61,10 +61,10 @@ ACEXML_AttributesImpl::isDuplicate (ACEXML_Char const *uri,
     {
       if (ACE_OS::strcmp (this->attrs_[i].localName(), localName) == 0)
         {
-          if (qName != 0 && this->attrs_[i].qName() != 0
+          if (qName != nullptr && this->attrs_[i].qName() != nullptr
               && ACE_OS::strcmp (this->attrs_[i].qName(), qName) == 0)
             {
-              if (uri != 0 && this->attrs_[i].uri() != 0
+              if (uri != nullptr && this->attrs_[i].uri() != nullptr
                   && ACE_OS::strcmp (this->attrs_[i].uri(), uri) == 0)
                 return 1;
             }
@@ -120,7 +120,7 @@ ACEXML_AttributesImpl::getLocalName (size_t index)
 {
   if (index < this->attrs_.size ())
     return this->attrs_[index].localName ();
-  return 0;
+  return nullptr;
 }
 
 ACEXML_Char const *
@@ -128,7 +128,7 @@ ACEXML_AttributesImpl::getQName (size_t index)
 {
   if (index < this->attrs_.size ())
     return this->attrs_[index].qName ();
-  return 0;
+  return nullptr;
 }
 
 ACEXML_Char const *
@@ -136,7 +136,7 @@ ACEXML_AttributesImpl::getType (size_t index)
 {
   if (index < this->attrs_.size ())
     return this->attrs_[index].type ();
-  return 0;
+  return nullptr;
 }
 
 ACEXML_Char const *
@@ -146,7 +146,7 @@ ACEXML_AttributesImpl::getType (ACEXML_Char const *qName)
     if (ACE_OS::strcmp (qName, this->attrs_[i].qName ()) == 0)
       return this->attrs_[i].type ();
 
-  return 0;
+  return nullptr;
 }
 
 ACEXML_Char const *
@@ -158,7 +158,7 @@ ACEXML_AttributesImpl::getType (ACEXML_Char const *uri,
         ACE_OS::strcmp (localPart, this->attrs_[i].localName ()) == 0)
       return this->attrs_[i].type ();
 
-  return 0;
+  return nullptr;
 }
 
 ACEXML_Char const *
@@ -166,7 +166,7 @@ ACEXML_AttributesImpl::getURI (size_t index)
 {
   if (index < this->attrs_.size ())
     return this->attrs_[index].uri ();
-  return 0;
+  return nullptr;
 }
 
 ACEXML_Char const *
@@ -174,7 +174,7 @@ ACEXML_AttributesImpl::getValue (size_t index)
 {
   if (index < this->attrs_.size ())
     return this->attrs_[index].value ();
-  return 0;
+  return nullptr;
 }
 
 ACEXML_Char const *
@@ -184,7 +184,7 @@ ACEXML_AttributesImpl::getValue (ACEXML_Char const *qName)
     if (ACE_OS::strcmp (qName, this->attrs_[i].qName ()) == 0)
       return this->attrs_[i].value ();
 
-  return 0;
+  return nullptr;
 }
 
 ACEXML_Char const *
@@ -196,7 +196,7 @@ ACEXML_AttributesImpl::getValue (ACEXML_Char const *uri,
         ACE_OS::strcmp (localPart, this->attrs_[i].localName ()) == 0)
       return this->attrs_[i].value ();
 
-  return 0;
+  return nullptr;
 }
 
 int

@@ -98,11 +98,11 @@ create_servant_manager (CORBA::ORB_ptr orb,
         orb->string_to_object (forward_to_ior);
     }
 
-  ServantActivator *activator = 0;
+  ServantActivator *activator {};
   ACE_NEW_RETURN (activator,
                   ServantActivator (orb,
                                     forward_to.in ()),
-                  0);
+                  nullptr);
 
   // Set ServantActivator to be the servant activator.
   child_poa->set_servant_manager (activator);
@@ -116,13 +116,13 @@ create_servant_manager (CORBA::ORB_ptr orb,
   // child_poa->set_servant_manager (servant_activator.in (),
   //);
 
-  test_i *servant = 0;
+  test_i *servant {};
   ACE_NEW_RETURN (servant,
                   test_i (orb,
                           child_poa,
                           *activator,
                           127),
-                  0);
+                  nullptr);
 
   PortableServer::ServantBase_var servant_var (servant);
 

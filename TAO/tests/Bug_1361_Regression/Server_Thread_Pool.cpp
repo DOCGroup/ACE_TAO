@@ -41,7 +41,7 @@ Thread_Pool::shutdown ()
       ACE_DEBUG ((LM_DEBUG,
                   "(%t) eof, sending block for thread=%d\n",
                   i + 1));
-      ACE_Message_Block *mb1;
+      ACE_Message_Block *mb1 {};
       ACE_NEW_RETURN (mb1,
                       ACE_Message_Block ((char*) Test::Echo::_nil ()),
                       -1);
@@ -65,7 +65,7 @@ Thread_Pool::put (Test::Echo_ptr echoptr)
 {
   char * charData = (char *) Test::Echo::_duplicate (echoptr);
 
-  ACE_Message_Block *mb = 0;
+  ACE_Message_Block *mb {};
   ACE_NEW_RETURN(mb, ACE_Message_Block(charData), -1);
   return this->put (mb);
 }
@@ -92,7 +92,7 @@ Thread_Pool::svc ()
 
   for (;; count++)
     {
-      ACE_Message_Block *mb = 0;
+      ACE_Message_Block *mb {};
 
 #if 0
       ACE_DEBUG ((LM_DEBUG,

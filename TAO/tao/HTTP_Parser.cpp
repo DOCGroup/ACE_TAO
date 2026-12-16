@@ -39,7 +39,7 @@ TAO_HTTP_Parser::parse_string (char const *nior,
 
   ACE_TCHAR *hostname = nullptr;
   ACE_TCHAR *filename = nullptr;
-  ACE_TCHAR const *ptr = nullptr;
+  ACE_TCHAR const *ptr {};
   u_short port = 80;
 
   if (http_url[0] == '/')
@@ -75,7 +75,7 @@ TAO_HTTP_Parser::parse_string (char const *nior,
     }
   }
 
-  ACE_Message_Block* mb = nullptr;
+  ACE_Message_Block* mb {};
   ACE_NEW_THROW_EX (mb,
                     ACE_Message_Block (),
                     CORBA::INTERNAL ());

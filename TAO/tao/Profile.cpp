@@ -91,7 +91,7 @@ TAO_Profile::base_endpoint ()
 TAO::ObjectKey *
 TAO_Profile::_key () const
 {
-  TAO::ObjectKey *key = nullptr;
+  TAO::ObjectKey *key {};
 
   if (this->ref_object_key_)
     {
@@ -331,7 +331,7 @@ TAO_Profile::policies (CORBA::PolicyList *policy_list)
   Messaging::PolicyValueSeq policy_value_seq;
 
   size_t length = 0;
-  CORBA::Octet *buf = nullptr;
+  CORBA::Octet *buf {};
 
   // This loop iterates through CORBA::PolicyList to convert
   // each CORBA::Policy into a CORBA::PolicyValue

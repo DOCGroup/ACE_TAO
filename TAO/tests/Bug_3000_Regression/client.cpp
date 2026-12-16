@@ -100,7 +100,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      Callback *callback_impl = nullptr;
+      Callback *callback_impl {};
       ACE_NEW_RETURN (callback_impl,
                       Callback (),
                       1);

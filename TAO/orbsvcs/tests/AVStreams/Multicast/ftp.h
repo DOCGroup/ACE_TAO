@@ -27,7 +27,7 @@ public:
 
 protected:
   int count_;
-  TAO_AV_Protocol_Object *protocol_object_;
+  TAO_AV_Protocol_Object *protocol_object_ {};
 };
 
 class FTP_Client_StreamEndPoint

@@ -72,7 +72,7 @@ HTTP_Header_Processing_Strategy::execute ()
           ACE_CString status = line.substring (status_index + 9, //HTTP/1.1 200
                                                3);
 
-           URL_Status *url_status = nullptr;
+           URL_Status *url_status {};
           ACE_NEW_RETURN (url_status,
                           URL_Status,
                           0);
@@ -158,19 +158,19 @@ HTML_Body_Validation_Strategy::execute ()
         url = url + "/";
 
       // Create the new URL address.
-      ACE_URL_Addr *url_addr;
+      ACE_URL_Addr *url_addr {};
       ACE_NEW_RETURN (url_addr,
                       ACE_URL_Addr,
                       0);
       Auto_Destroyer<ACE_URL_Addr> url_addr_ptr (url_addr);
       if (url_addr_ptr->string_to_addr (ACE_TEXT_CHAR_TO_TCHAR (url.c_str ())) == 0)
         {
-          HTTP_URL *http_url;
+          HTTP_URL *http_url {};
           ACE_NEW_RETURN (http_url,
                           HTTP_URL (**url_addr_ptr,
                                     dynamic_cast<HTTP_URL *> (std::addressof (this->url_))),
                           0);
-          URL_Command *url_command;
+          URL_Command *url_command {};
           ACE_NEW_RETURN (url_command,
                           URL_Command (http_url),
                           0);
@@ -184,7 +184,7 @@ HTML_Body_Validation_Strategy::execute ()
 URL_Iterator *
 URL_Validation_Visitation_Strategy_Factory::make_header_iterator ()
 {
-  URL_Iterator *i;
+  URL_Iterator *i {};
   ACE_NEW_RETURN (i,
                   HTTP_Header_Iterator (*this->url_),
                   nullptr);
@@ -194,7 +194,7 @@ URL_Validation_Visitation_Strategy_Factory::make_header_iterator ()
 URL_Iterator *
 URL_Validation_Visitation_Strategy_Factory::make_body_iterator ()
 {
-  URL_Iterator *i;
+  URL_Iterator *i {};
   ACE_NEW_RETURN (i,
                   HTML_Body_Iterator (*this->url_),
                   nullptr);
@@ -204,7 +204,7 @@ URL_Validation_Visitation_Strategy_Factory::make_body_iterator ()
 URL_Processing_Strategy *
 URL_Validation_Visitation_Strategy_Factory::make_header_strategy (URL_Iterator &iterator)
 {
-  URL_Processing_Strategy *ps;
+  URL_Processing_Strategy *ps {};
   ACE_NEW_RETURN (ps,
                   HTTP_Header_Processing_Strategy (*this->url_,
                                                    iterator),
@@ -215,7 +215,7 @@ URL_Validation_Visitation_Strategy_Factory::make_header_strategy (URL_Iterator &
 URL_Processing_Strategy *
 URL_Validation_Visitation_Strategy_Factory::make_body_strategy (URL_Iterator &iterator)
 {
-  URL_Processing_Strategy *ps;
+  URL_Processing_Strategy *ps {};
   ACE_NEW_RETURN (ps,
                   HTML_Body_Validation_Strategy (*this->url_,
                                                  iterator,
@@ -315,7 +315,7 @@ URL_Validation_Visitor::make_visitation_strategy_factory (URL &url)
   // HTTP URL.
   else
     {
-      URL_Visitation_Strategy_Factory *vs;
+      URL_Visitation_Strategy_Factory *vs {};
       ACE_NEW_RETURN (vs,
                       URL_Validation_Visitation_Strategy_Factory (std::addressof (url),
                                                                   *this),
@@ -424,7 +424,7 @@ URL_Download_Visitation_Strategy_Factory::make_header_iterator ()
 URL_Iterator *
 URL_Download_Visitation_Strategy_Factory::make_body_iterator ()
 {
-  URL_Iterator *i;
+  URL_Iterator *i {};
   ACE_NEW_RETURN (i,
                   URL_Download_Iterator (*this->url_),
                   nullptr);
@@ -443,7 +443,7 @@ URL_Download_Visitation_Strategy_Factory::make_header_strategy (URL_Iterator &it
 URL_Processing_Strategy *
 URL_Download_Visitation_Strategy_Factory::make_body_strategy (URL_Iterator &iterator)
 {
-  URL_Processing_Strategy *ps;
+  URL_Processing_Strategy *ps {};
   ACE_NEW_RETURN (ps,
                   URL_Download_Strategy (*this->url_,
                                          iterator),
@@ -484,7 +484,7 @@ URL_Download_Visitor::make_visitation_strategy_factory (URL &url)
   // @@ Here's where we could check to see if the <url> was HTTP or
   // FTP, etc.  But for now we'll just assume that everything is an
   // HTTP URL.
-  URL_Visitation_Strategy_Factory *vs;
+  URL_Visitation_Strategy_Factory *vs {};
   ACE_NEW_RETURN (vs,
                   URL_Download_Visitation_Strategy_Factory (std::addressof (url)),
                   nullptr);

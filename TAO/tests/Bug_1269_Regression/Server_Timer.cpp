@@ -16,7 +16,7 @@ void
 Server_Timer::activate ()
 {
   ACE_Time_Value tv (0, 20000);
-  this->reactor()->schedule_timer (this, 0, tv);
+  this->reactor()->schedule_timer (this, nullptr, tv);
 }
 
 int
@@ -38,7 +38,7 @@ Server_Timer::handle_timeout (ACE_Time_Value const &, void const *)
       echo->echo_payload (pload);
 
     ACE_Time_Value tv (0, 20000);
-    this->reactor()->schedule_timer (this, 0, tv);
+    this->reactor()->schedule_timer (this, nullptr, tv);
   }
   catch (CORBA::Exception const &)
   {

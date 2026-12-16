@@ -106,7 +106,7 @@ public:
 private:
   /// To hold the last ACE_Message_Block read out of the stream. Thus
   /// allowing subsequent reads from one ACE_Message_Block
-  ACE_Message_Block *mb_last_;
+  ACE_Message_Block *mb_last_ {};
 
   /// Address of who we are connected to.
   ACE_UPIPE_Addr remote_addr_;

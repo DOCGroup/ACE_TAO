@@ -26,7 +26,7 @@ namespace TAO
     load_protocol_factory (TAO_ProtocolFactorySet &protocol_set,
                            char const *name)
     {
-      TAO_Protocol_Factory *protocol_factory = nullptr;
+      TAO_Protocol_Factory *protocol_factory {};
       std::unique_ptr<TAO_Protocol_Factory> safe_protocol_factory;
 
       TAO_Protocol_Item *item = nullptr;

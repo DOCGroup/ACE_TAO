@@ -124,7 +124,7 @@ Thermometer_impl::
 ~Thermometer_impl ()
 {
   if  (m_ctrl->exists (m_anum))
-    m_ctrl->add_impl (m_anum, 0);    // Clear servant pointer
+    m_ctrl->add_impl (m_anum, nullptr);    // Clear servant pointer
 }
 
 // IDL model attribute.
@@ -290,7 +290,7 @@ Controller_impl (PortableServer::POA_ptr poa, char const *asset_file)
   CCS::AssetType anum;
 
   while  (afile >> anum)
-    m_assets[anum] = 0;
+    m_assets[anum] = nullptr;
 
   //afile.close ();
   //if  (!afile) {
@@ -341,7 +341,7 @@ Controller_impl::
 
   assert (ICP_online (anum) == 0);
   assert (ICP_set (anum, "location", loc) == 0);
-  add_impl (anum, 0);
+  add_impl (anum, nullptr);
   return make_dref (m_poa.in (), anum);
 }
 
@@ -373,7 +373,7 @@ create_thermostat (CCS::AssetType anum,
       throw CCS::Thermostat::BadTemp (btd);
     }
 
-  add_impl (anum, 0);
+  add_impl (anum, nullptr);
   CORBA::Object_var obj = make_dref (m_poa.in (), anum);
   return CCS::Thermostat::_narrow (obj.in ());
 }
@@ -549,7 +549,7 @@ preinvoke (PortableServer::ObjectId const& oid,
 
   // Look at the object map to find out whether
   // we have a servant in memory.
-  Thermometer_impl * servant;
+  Thermometer_impl * servant {};
   ActiveObjectMap::iterator servant_pos = m_aom.find (anum);
   if  (servant_pos  == m_aom.end ())
     {

@@ -28,7 +28,7 @@ Driver::Driver ()
     event_count_ (100),
     event_a_ (ACE_ES_EVENT_UNDEFINED),
     event_b_ (ACE_ES_EVENT_UNDEFINED + 1),
-    pid_file_name_ (0),
+    pid_file_name_ {},
     recv_count_ (0)
 {
 }
@@ -73,10 +73,10 @@ Driver::run (int argc, ACE_TCHAR* argv[])
 
                   this->pid_file_name_?this->pid_file_name_:ACE_TEXT("nil")));
 
-      if (this->pid_file_name_ != 0)
+      if (this->pid_file_name_ != nullptr)
         {
           FILE* pid = ACE_OS::fopen (this->pid_file_name_, "w");
-          if (pid != 0)
+          if (pid != nullptr)
             {
               ACE_OS::fprintf (pid, "%ld\n",
                                static_cast<long> (ACE_OS::getpid ()));
@@ -198,7 +198,7 @@ Driver::push_consumer (void* /* consumer_cookie */,
     {
       RtecEventComm::Event const & e = events[i];
 
-      if (e.data.payload.mb () == 0)
+      if (e.data.payload.mb () == nullptr)
         {
           ACE_DEBUG ((LM_DEBUG, "No data in event[%d]\n", i));
           continue;

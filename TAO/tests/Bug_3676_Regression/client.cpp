@@ -46,7 +46,7 @@ first_request_flag (CORBA::Object_ptr obj)
 
   TAO::Profile_Transport_Resolver resolver (obj, stub, true);
 
-  resolver.resolve (0);
+  resolver.resolve (nullptr);
 
   TAO_Transport *transport = resolver.transport ();
   if (transport == nullptr)

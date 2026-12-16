@@ -116,7 +116,7 @@ FT_TestReplica_i::FT_TestReplica_i (FT_ReplicaFactory_i * factory, char const *n
   , orb_ (0)
   , poa_ (0)
   , object_id_ (0)
-  , name_persistent_storage (0)
+  , name_persistent_storage (nullptr)
 {
 //  cout << name_.c_str() << '@' << this->factory_->location() << '#' << this->factory_id_ << " Construct" << endl;
 }
@@ -404,7 +404,7 @@ void FT_TestReplica_i::request_quit()
 void FT_TestReplica_i::store(long counter)
 {
   FILE *f = ACE_OS::fopen(this->name_persistent_storage, "w");
-  if(f != 0)
+  if(f != nullptr)
   {
     unsigned char* buffer = 0;
     ACE_NEW (buffer, unsigned char [sizeof(long)]);
@@ -425,7 +425,7 @@ long FT_TestReplica_i::load ()
 {
   long counter = 0;
   FILE *f = ACE_OS::fopen(this->name_persistent_storage, "r");
-  if(f != 0)
+  if(f != nullptr)
   {
     unsigned char buffer[sizeof(long)];
     ACE_OS::fread(buffer, 1, sizeof(long), f);

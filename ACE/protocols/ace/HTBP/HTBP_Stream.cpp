@@ -15,7 +15,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 ACE::HTBP::Stream::Stream (ACE::HTBP::Session *s)
   : session_ (s)
 {
-  if (s == 0)
+  if (s == nullptr)
     // create a temporary session to be replaced on first recv.
     ACE_NEW (session_, ACE::HTBP::Session);
   session_->stream (this);
@@ -33,7 +33,7 @@ ACE::HTBP::Stream::dump () const
 ssize_t
 ACE::HTBP::Stream::recv (void *buf, size_t n, int flags, ACE_Time_Value const* timeout) const
 {
-  if (this->session_->inbound() == 0)
+  if (this->session_->inbound() == nullptr)
     {
       errno = EWOULDBLOCK;
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -49,7 +49,7 @@ ACE::HTBP::Stream::recv (void *buf, size_t n, int flags, ACE_Time_Value const* t
 ssize_t
 ACE::HTBP::Stream::recv (void *buf, size_t n, ACE_Time_Value const* timeout) const
 {
-  if (this->session_->inbound() == 0)
+  if (this->session_->inbound() == nullptr)
     {
       errno = EWOULDBLOCK;
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -65,7 +65,7 @@ ACE::HTBP::Stream::recv (void *buf, size_t n, ACE_Time_Value const* timeout) con
 ssize_t
 ACE::HTBP::Stream::recvv (iovec iov[], int iovcnt, ACE_Time_Value const* timeout) const
 {
-  if (this->session_->inbound() == 0)
+  if (this->session_->inbound() == nullptr)
     {
       errno = EWOULDBLOCK;
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -80,7 +80,7 @@ ACE::HTBP::Stream::recvv (iovec iov[], int iovcnt, ACE_Time_Value const* timeout
 ssize_t
 ACE::HTBP::Stream::recvv (iovec *io_vec, ACE_Time_Value const* timeout) const
 {
-  if (this->session_->inbound() == 0)
+  if (this->session_->inbound() == nullptr)
     {
       errno = EWOULDBLOCK;
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -106,9 +106,9 @@ ACE::HTBP::Stream::recv (void *,
 ssize_t
 ACE::HTBP::Stream::send (const void *buf, size_t n, int flags, ACE_Time_Value const* timeout) const
 {
-  if (this->session_->outbound() == 0)
+  if (this->session_->outbound() == nullptr)
     {
-      ACE_Message_Block *msg = 0;
+      ACE_Message_Block *msg {};
       ACE_NEW_RETURN (msg,ACE_Message_Block(n),-1);
       msg->copy ((char const *)buf,n);
       // probably ought to separately enqueue the flags and put the data buf
@@ -122,9 +122,9 @@ ACE::HTBP::Stream::send (const void *buf, size_t n, int flags, ACE_Time_Value co
 ssize_t
 ACE::HTBP::Stream::send (const void *buf, size_t n, ACE_Time_Value const* timeout) const
 {
-  if (this->session_->outbound() == 0)
+  if (this->session_->outbound() == nullptr)
     {
-      ACE_Message_Block *msg = 0;
+      ACE_Message_Block *msg {};
       ACE_NEW_RETURN (msg,ACE_Message_Block(n),-1);
       msg->copy ((char const *)buf,n);
       return this->session_->enqueue(msg);
@@ -135,9 +135,9 @@ ACE::HTBP::Stream::send (const void *buf, size_t n, ACE_Time_Value const* timeou
 ssize_t
 ACE::HTBP::Stream::sendv (const iovec iov[], int iovcnt, ACE_Time_Value const* timeout) const
 {
-  if (this->session_->outbound() == 0)
+  if (this->session_->outbound() == nullptr)
     {
-      ACE_Message_Block *msg = 0;
+      ACE_Message_Block *msg {};
       size_t total = 0;
       int i = 0;
       for (; i < iovcnt; i++)

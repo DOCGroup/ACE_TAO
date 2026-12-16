@@ -107,7 +107,7 @@ namespace
         }
 
       CORBA::Object_var IORM = orb_core_.orb ()
-        ->resolve_initial_references (TAO_OBJID_IORMANIPULATION, 0);
+        ->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
 
       if (CORBA::is_nil (IORM.in ()))
         {

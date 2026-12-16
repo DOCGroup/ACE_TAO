@@ -68,7 +68,7 @@ CC_Client::read_ior (ACE_TCHAR *filename)
   ACE_Read_Buffer ior_buffer (this->f_handle_);
   this->cc_factory_key_ = ior_buffer.read ();
 
-  if (this->cc_factory_key_ == 0)
+  if (this->cc_factory_key_ == nullptr)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Unable to allocate memory to read ior: %p\n"),
                       -1);
@@ -301,7 +301,7 @@ CC_Client::run_extended_tests (ACE_TCHAR *params)
   ACE_DEBUG((LM_DEBUG, "Number of arguments: %i\n", no_of_args));
 
   char *cmd  = ACE_OS::strtok (ACE_TEXT_ALWAYS_CHAR(params), ";");
-  char *arg1 = ACE_OS::strtok (0, ";");
+  char *arg1 = ACE_OS::strtok (nullptr, ";");
   //  char *arg2 = ACE_OS::strtok (0, ";");
 
   // A possible scenario using test 1,2, and 3 Create and lock the
@@ -393,7 +393,7 @@ CC_Client::init (int argc, ACE_TCHAR **argv)
         }
       else
         {
-          if (this->cc_factory_key_ == 0)
+          if (this->cc_factory_key_ == nullptr)
             ACE_ERROR_RETURN ((LM_ERROR,
                                "%s: no lock set factory key specified\n",
                                this->argv_[0]),

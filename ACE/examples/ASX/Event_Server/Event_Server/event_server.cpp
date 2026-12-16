@@ -105,7 +105,7 @@ Event_Server::handle_input (ACE_HANDLE)
 int
 Event_Server::configure_stream ()
 {
-  Peer_Router_Context *src;
+  Peer_Router_Context *src {};
   // Create the <Supplier_Router>'s routing context.  This contains a
   // context shared by both the write-side and read-side of the
   // <Supplier_Router> Module.
@@ -113,7 +113,7 @@ Event_Server::configure_stream ()
                   Peer_Router_Context (Options::instance ()->supplier_port ()),
                   -1);
 
-  MT_Module *srm = nullptr;
+  MT_Module *srm {};
   // Create the <Supplier_Router> module.
   ACE_NEW_RETURN (srm,
                   MT_Module
@@ -122,7 +122,7 @@ Event_Server::configure_stream ()
                    new Supplier_Router (src)),
                   -1);
 
-  MT_Module *eam = nullptr;
+  MT_Module *eam {};
   // Create the <Event_Analyzer> module.
   ACE_NEW_RETURN (eam,
                   MT_Module
@@ -131,7 +131,7 @@ Event_Server::configure_stream ()
                    new Event_Analyzer),
                   -1);
 
-  Peer_Router_Context *crc;
+  Peer_Router_Context *crc {};
   // Create the <Consumer_Router>'s routing context.  This contains a
   // context shared by both the write-side and read-side of the
   // <Consumer_Router> Module.
@@ -139,7 +139,7 @@ Event_Server::configure_stream ()
                   Peer_Router_Context (Options::instance ()->consumer_port ()),
                   -1);
 
-  MT_Module *crm = nullptr;
+  MT_Module *crm {};
   // Create the <Consumer_Router> module.
   ACE_NEW_RETURN (crm,
                   MT_Module

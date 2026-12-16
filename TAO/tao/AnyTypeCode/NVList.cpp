@@ -73,7 +73,7 @@ CORBA::NVList::~NVList ()
 
   for (iter.first (); !iter.done (); iter.advance ())
     {
-      CORBA::NamedValue_ptr *nv = nullptr;
+      CORBA::NamedValue_ptr *nv {};
       (void) iter.next (nv);
       delete *nv;
     }
@@ -207,7 +207,7 @@ CORBA::NVList::add_element (CORBA::Flags flags)
       throw ::CORBA::BAD_PARAM ();
     }
 
-  CORBA::NamedValue_ptr nv;
+  CORBA::NamedValue_ptr nv {};
 
   // allocate a new NamedValue
   ACE_NEW_THROW_EX (nv,
@@ -238,7 +238,7 @@ CORBA::NVList::item (CORBA::ULong n)
       throw ::CORBA::Bounds ();
     }
 
-  CORBA::NamedValue_ptr *nv = nullptr;
+  CORBA::NamedValue_ptr *nv {};
 
   this->values_.get (nv, n);
   return *nv;
@@ -302,7 +302,7 @@ CORBA::NVList::_tao_encode (TAO_OutputCDR &cdr, int flag)
 
       for (i.first (); !i.done (); i.advance ())
         {
-          CORBA::NamedValue_ptr *item = nullptr;
+          CORBA::NamedValue_ptr *item {};
           (void) i.next (item);
 
           CORBA::NamedValue_ptr nv = *item;
@@ -344,7 +344,7 @@ CORBA::NVList::_tao_encode (TAO_OutputCDR &cdr, int flag)
 
   for (i.first (); !i.done (); i.advance ())
     {
-      CORBA::NamedValue_ptr *item = nullptr;
+      CORBA::NamedValue_ptr *item {};
       (void) i.next (item);
 
       CORBA::NamedValue_ptr nv = *item;
@@ -372,7 +372,7 @@ CORBA::NVList::_tao_decode (TAO_InputCDR &incoming, int flag)
 
   for (i.first (); !i.done (); i.advance ())
     {
-      CORBA::NamedValue_ptr *item = nullptr;
+      CORBA::NamedValue_ptr *item {};
       (void) i.next (item);
 
       CORBA::NamedValue_ptr nv = *item;

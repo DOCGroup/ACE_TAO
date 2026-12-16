@@ -256,10 +256,10 @@ CosEC_ServantBase::init_SupplierQOS (RtecBase::handle_t supp_handle,
   // supplier also an option...
 
   ACE_TCHAR const *c = ACE_TEXT(" "); // space
-  ACE_TCHAR *tok = 0;
+  ACE_TCHAR *tok {};
 
  // if nothing was specified on the command line use defaults..
-  if (source_type_pairs == 0)
+  if (source_type_pairs == nullptr)
     supplier_qos.insert (1,
                          ACE_ES_EVENT_ANY,
                          supp_handle,
@@ -267,7 +267,7 @@ CosEC_ServantBase::init_SupplierQOS (RtecBase::handle_t supp_handle,
   else // parse the event types..
     {
       tok = ACE_OS::strtok (source_type_pairs, c);
-      if (tok == 0) // error
+      if (tok == nullptr) // error
         {
           ACE_DEBUG ((LM_DEBUG, "error parsing source,event pairs for SupplierQOS, defaulting to source id = 1, eventid = ACE_ES_EVENT_ANY"));
 
@@ -283,9 +283,9 @@ CosEC_ServantBase::init_SupplierQOS (RtecBase::handle_t supp_handle,
           int source_val = 0, type_val = 0;
           source_val = ACE_OS::atoi (tok);
 
-          tok = ACE_OS::strtok (0, c);
+          tok = ACE_OS::strtok (nullptr, c);
 
-          if (tok != 0)
+          if (tok != nullptr)
             type_val = ACE_OS::atoi (tok);
 
           ACE_DEBUG ((LM_DEBUG, "supplier_qos::insert (%d, %d)\n",
@@ -312,14 +312,14 @@ CosEC_ServantBase::init_ConsumerQOS (RtecBase::handle_t cons_handle,
   // parse_args routine).
 
   ACE_TCHAR const *c = ACE_TEXT(" "); // space
-  ACE_TCHAR *tok = 0;
+  ACE_TCHAR *tok {};
 
   consumer_qos.start_disjunction_group ();
 
   // insert the event ids first..
 
   // if nothing was specified on the command line use defaults..
-  if (eventTypeIds == 0)
+  if (eventTypeIds == nullptr)
     {
       //consumer_qos.insert_type (ACE_ES_EVENT_ANY, // default
       //                             cons_handle);
@@ -330,7 +330,7 @@ CosEC_ServantBase::init_ConsumerQOS (RtecBase::handle_t cons_handle,
   else // parse the event types..
     {
       tok = ACE_OS::strtok (eventTypeIds, c);
-      if (tok == 0) // error
+      if (tok == nullptr) // error
         {
           ACE_DEBUG ((LM_DEBUG, "error parsing eventIds for ConsumerQOS, defaulting to 1"));
           consumer_qos.insert_type (ACE_ES_EVENT_ANY,
@@ -344,21 +344,21 @@ CosEC_ServantBase::init_ConsumerQOS (RtecBase::handle_t cons_handle,
                         type_val));
             consumer_qos.insert_type (type_val,
                                       cons_handle);
-            tok = ACE_OS::strtok (0, c);
+            tok = ACE_OS::strtok (nullptr, c);
           }
-        while (tok != 0);
+        while (tok != nullptr);
     }
 
   // repeat for source ids..
 
   // if nothing was specified on the command line use defaults..
-  if (eventSourceIds == 0)
+  if (eventSourceIds == nullptr)
     consumer_qos.insert_source (1, // default = 1
                                 cons_handle);
   else // parse the event types..
     {
       tok = ACE_OS::strtok (eventSourceIds, c);
-      if (tok == 0) // error
+      if (tok == nullptr) // error
         {
           ACE_DEBUG ((LM_DEBUG, "error parsing sourceIds for ConsumerQOS, defaulting to 1"));
           consumer_qos.insert_source (1, // default = 1
@@ -372,9 +372,9 @@ CosEC_ServantBase::init_ConsumerQOS (RtecBase::handle_t cons_handle,
                         source_val));
             consumer_qos.insert_type (source_val,
                                       cons_handle);
-            tok = ACE_OS::strtok (0, c);
+            tok = ACE_OS::strtok (nullptr, c);
           }
-        while (tok != 0);
+        while (tok != nullptr);
     }
 }
 

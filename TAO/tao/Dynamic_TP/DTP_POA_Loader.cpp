@@ -58,7 +58,7 @@ TAO_DTP_POA_Loader::init (int argc, ACE_TCHAR* argv[])
       return -1;
     }
 
-  repo->init(0,0);
+  repo->init(0,nullptr);
 
   for (int curarg = 0; curarg < argc; curarg++)
     {
@@ -112,7 +112,7 @@ TAO_DTP_POA_Loader::load_poa_map (ACE_TCHAR *map,
 {
   ACE_CString poa_name;
   ACE_CString config_name;
-  TAO_DTP_POA_Strategy *strategy_container = nullptr;
+  TAO_DTP_POA_Strategy *strategy_container {};
 
   ACE_TCHAR *sep = ACE_OS::strchr (map, ':');
 

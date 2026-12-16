@@ -201,7 +201,7 @@ private:
   size_t complete_requests_;
 
   /// Pointer to a Routing_Slip_Persistence_Manager
-  Routing_Slip_Persistence_Manager * rspm_;
+  Routing_Slip_Persistence_Manager * rspm_ {};
 
   int sequence_;
 

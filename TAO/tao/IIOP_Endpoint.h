@@ -194,7 +194,7 @@ private:
 
   /// IIOP Endpoints can be strung into a list.  Return the next
   /// endpoint in the list, if any.
-  TAO_IIOP_Endpoint *next_;
+  TAO_IIOP_Endpoint *next_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

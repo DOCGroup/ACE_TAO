@@ -82,7 +82,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (parse_args (argc, argv) != 0)
         return 1;
 
-      Service *service_impl;
+      Service *service_impl {};
       ACE_NEW_RETURN (service_impl,
                       Service(orb.in ()),
                       1);

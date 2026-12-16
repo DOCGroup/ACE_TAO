@@ -4,7 +4,7 @@
 #include "orbsvcs/Shutdown_Utilities.h"
 #include <memory>
 
-ACE_TCHAR const * ior_output_file = nullptr;
+ACE_TCHAR const * ior_output_file {};
 
 class Service_Shutdown_Functor : public Shutdown_Functor
 {

@@ -47,7 +47,7 @@ TeraSS_State_WRITE::transition ( JAWS_Event_Result const &result
 
   // In the WRITE state, move to DONE state if success, ERROR if error.
 
-  JAWS_Protocol_State *next_state = 0;
+  JAWS_Protocol_State *next_state {};
 
   switch (result.status ())
     {

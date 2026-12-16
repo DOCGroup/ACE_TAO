@@ -12,7 +12,7 @@ StructuredEventConsumer_i::push_structured_event (CosNotification::StructuredEve
 {
   std::cout << "event received " << std::endl;
 
-  char const *value;
+  char const *value {};
 
   for (unsigned int i=0; i<event.filterable_data.length(); i++) {
     event.filterable_data[i].value >>= value;

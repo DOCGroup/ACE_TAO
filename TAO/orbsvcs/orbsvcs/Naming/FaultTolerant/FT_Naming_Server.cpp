@@ -761,7 +761,7 @@ TAO_FT_Naming_Server::update_naming_context (FT_Naming::NamingContextUpdate cons
   TAO_Naming_Context* changed_context_servant =
     dynamic_cast<TAO_Naming_Context*> (servant.in ());
 
-  if (changed_context_servant == 0)
+  if (changed_context_servant == nullptr)
   { // Another type of class was used as the servant. Should not happen.
     ORBSVCS_ERROR ((LM_ERROR,
                ACE_TEXT ("(%P|%t) ERROR: Invalid servant type registered")
@@ -790,7 +790,7 @@ TAO_FT_Naming_Server::update_naming_context (FT_Naming::NamingContextUpdate cons
 TAO_FT_Naming_Server::~TAO_FT_Naming_Server ()
 {
   // Clear out the static naming manager from the persistent naming context
-  TAO_FT_Persistent_Naming_Context::set_naming_manager_impl (0);
+  TAO_FT_Persistent_Naming_Context::set_naming_manager_impl (nullptr);
 }
 
 CosNaming::NamingContext_ptr
@@ -888,7 +888,7 @@ TAO_FT_Naming_Server::combine_iors (FT_Naming::EntityKind kind, CORBA::Object_pt
     }
 
   CORBA::Object_var IORM =
-    this->orb_->resolve_initial_references (TAO_OBJID_IORMANIPULATION, 0);
+    this->orb_->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
 
   TAO_IOP::TAO_IOR_Manipulation_var iorm =
     TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in ());

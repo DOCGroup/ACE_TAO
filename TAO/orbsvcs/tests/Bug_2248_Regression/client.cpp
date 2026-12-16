@@ -142,7 +142,7 @@ Manager::make_merged_iors ()
 {
   // Get an object reference for the ORBs IORManipultion object!
   CORBA::Object_var IORM =
-    this->orb_->resolve_initial_references (TAO_OBJID_IORMANIPULATION, 0);
+    this->orb_->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
 
   if (CORBA::is_nil (IORM.in()))
     return -1;
@@ -289,7 +289,7 @@ Manager::write_to_file (CORBA::Object_ptr ior, ACE_TCHAR const *ior_output_file)
   CORBA::String_var iorref =
     this->orb_->object_to_string (ior);
 
-  if (ior_output_file != 0)
+  if (ior_output_file != nullptr)
     {
       FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
       if (output_file == 0)
@@ -437,7 +437,7 @@ int run_test (Simple_Server_ptr server)
       return rv;
     }
 
-  rv = run_abort_test (server, second_key, 0);
+  rv = run_abort_test (server, second_key, nullptr);
 
   return rv;
 }

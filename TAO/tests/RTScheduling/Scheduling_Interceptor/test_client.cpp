@@ -80,9 +80,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
           RTScheduling::Current_var current = RTScheduling::Current::_narrow (current_obj.in ());
 
-          char const * name = 0;
-          CORBA::Policy_ptr sched_param = 0;
-          CORBA::Policy_ptr implicit_sched_param = 0;
+          char const * name {};
+          CORBA::Policy_ptr sched_param {};
+          CORBA::Policy_ptr implicit_sched_param {};
 
           current->begin_scheduling_segment (name,
                                             sched_param,

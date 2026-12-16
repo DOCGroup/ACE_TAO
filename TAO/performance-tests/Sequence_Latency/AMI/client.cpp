@@ -403,7 +403,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                                start);
         }
 
-      Roundtrip_Handler *roundtrip_handler_impl;
+      Roundtrip_Handler *roundtrip_handler_impl {};
       ACE_NEW_RETURN (roundtrip_handler_impl,
                       Roundtrip_Handler (niterations),
                       1);

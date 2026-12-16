@@ -32,7 +32,7 @@ public:
   ACE_HANDLE handle_;
 
   /// Pointer to next node in the linked list.
-  ACE_TkReactorID *next_;
+  ACE_TkReactorID *next_ {};
 };
 
 class ACE_TkReactor;
@@ -40,7 +40,7 @@ class ACE_TkReactor;
 class ACE_TkReactor_Export ACE_TkReactor_Input_Callback
 {
 public:
-  ACE_TkReactor *reactor_;
+  ACE_TkReactor *reactor_ {};
   ACE_HANDLE handle_;
 };
 
@@ -55,7 +55,7 @@ class ACE_TkReactor_Export ACE_TkReactor : public ACE_Select_Reactor
 public:
   ACE_TkReactor (size_t size = DEFAULT_SIZE,
                  bool restart = false,
-                 ACE_Sig_Handler * = 0);
+                 ACE_Sig_Handler * = nullptr);
 
   ~ACE_TkReactor () override;
 
@@ -69,7 +69,7 @@ public:
   int cancel_timer (ACE_Event_Handler *handler,
                     int dont_call_handle_close = 1) override;
   int cancel_timer (long timer_id,
-                    void const **arg = 0,
+                    void const **arg = nullptr,
                     int dont_call_handle_close = 1) override;
 
 protected:
@@ -104,7 +104,7 @@ protected:
                                        ACE_Select_Reactor_Handle_Set &,
                                        ACE_Time_Value *);
 
-  ACE_TkReactorID *ids_;
+  ACE_TkReactorID *ids_ {};
   Tk_TimerToken timeout_;
 
 private:

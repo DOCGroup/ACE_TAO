@@ -47,8 +47,8 @@ Test_ECG::Test_ECG ()
     lps_event_b_ (0),
     lpc_event_a_ (0),
     lpc_event_b_ (0),
-    schedule_file_ (nullptr),
-    pid_file_name_ (nullptr),
+    schedule_file_ {},
+    pid_file_name_ {},
     ready_ (0),
     ready_cnd_ (ready_mtx_)
 {
@@ -916,7 +916,7 @@ Test_ECG::shutdown_consumer (int id)
 
   if (this->running_consumers_ == 0)
     {
-      if (TAO_ORB_Core_instance ()->orb () == 0)
+      if (TAO_ORB_Core_instance ()->orb () == nullptr)
         {
           ACE_ERROR ((LM_ERROR,
                       "(%P|%t) Test_ECG::shutdown_consumer, "
@@ -1048,7 +1048,7 @@ Test_ECG::parse_args (int argc, ACE_TCHAR *argv [])
 
         case 'i':
           {
-            char* aux = nullptr;
+            char* aux {};
             char* arg = ACE_OS::strtok_r (ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ()), ",", &aux);
             this->consumer_disconnects_ = ACE_OS::atoi (arg);
             arg = ACE_OS::strtok_r (nullptr, ",", &aux);
@@ -1058,7 +1058,7 @@ Test_ECG::parse_args (int argc, ACE_TCHAR *argv [])
 
         case 'h':
           {
-            char* aux = nullptr;
+            char* aux {};
                 char* arg = ACE_OS::strtok_r (ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ()), ",", &aux);
 
             this->hp_suppliers_ = ACE_OS::atoi (arg);
@@ -1083,7 +1083,7 @@ Test_ECG::parse_args (int argc, ACE_TCHAR *argv [])
 
         case 'w':
           {
-            char* aux = nullptr;
+            char* aux {};
                 char* arg = ACE_OS::strtok_r (ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ()), ",", &aux);
 
             this->lp_suppliers_ = ACE_OS::atoi (arg);

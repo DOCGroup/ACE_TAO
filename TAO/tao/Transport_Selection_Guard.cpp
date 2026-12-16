@@ -25,7 +25,7 @@ namespace TAO
 #if TAO_HAS_TRANSPORT_CURRENT == 1
     return TAO_TSS_Resources::instance ()->tsg_;
 #else  /* TAO_HAS_TRANSPORT_CURRENT != 1 */
-    return 0;
+    return nullptr;
 #endif  /* TAO_HAS_TRANSPORT_CURRENT == 1 */
   }
 

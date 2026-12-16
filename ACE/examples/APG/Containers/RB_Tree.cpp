@@ -35,7 +35,7 @@ int Tree_Example::run ()
 {
   ACE_TRACE ("Tree_Example::run");
 
-  DataElement *d  = nullptr;
+  DataElement *d {};
   for (int i = 0; i < 100; i++)
     {
       ACE_NEW_RETURN (d, DataElement (i), -1);
@@ -109,7 +109,7 @@ int Tree_Example::remove_all ()
   // invalidated after deletions or insertions.
   for (int i = 0; i < 100; i++)
     {
-      DataElement * d = nullptr;
+      DataElement * d {};
       int result = tree_.unbind (i, d);
       if (result != 0)
         {

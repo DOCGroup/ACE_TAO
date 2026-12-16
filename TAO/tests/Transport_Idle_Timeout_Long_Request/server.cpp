@@ -89,7 +89,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
-      Test_i *servant = 0;
+      Test_i *servant {};
       ACE_NEW_RETURN (servant, Test_i (orb.in ()), 1);
       PortableServer::ServantBase_var owner_transfer (servant);
 

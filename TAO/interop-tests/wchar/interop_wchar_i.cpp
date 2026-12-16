@@ -151,7 +151,7 @@ interop_WChar_Passer_i::any_to_server (const CORBA::Any &test,
                                        CORBA::Short key)
 {
   CORBA::WChar wc;
-  CORBA::WChar const *ws;
+  CORBA::WChar const *ws {};
   CORBA::WString_var wstr;
   interop::warray_forany forany;
 

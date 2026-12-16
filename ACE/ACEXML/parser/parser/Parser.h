@@ -533,7 +533,7 @@ private:
    *
    * @sa skip_whitespace
    */
-  int skip_whitespace_count (ACEXML_Char *peek = 0);
+  int skip_whitespace_count (ACEXML_Char *peek = nullptr);
 
   /**
    * Skip an equal sign.
@@ -603,12 +603,14 @@ private:
    *  Create a new ACEXML_CharStream from @a systemId and @a publicId and
    *  replace the current input stream with the newly created stream.
    */
-  virtual int switch_input (ACEXML_CharStream* cstream, ACEXML_Char const *systemId, ACEXML_Char const* publicId = 0);
+  virtual int switch_input (ACEXML_CharStream* cstream, ACEXML_Char const *systemId,
+                            ACEXML_Char const* publicId = nullptr);
   /**
    *  Create a new ACEXML_InputSource from @a systemId and @a publicId and
    *  replace the current input source with the newly created InputSource.
    */
-  virtual int switch_input (ACEXML_InputSource* input, ACEXML_Char const *systemId, ACEXML_Char const* publicId = 0);
+  virtual int switch_input (ACEXML_InputSource* input, ACEXML_Char const *systemId,
+                            ACEXML_Char const* publicId = nullptr);
 
   /**
    * Check for a parameter entity reference. This is used to check for the
@@ -682,16 +684,16 @@ private:
 
   /// Keeping track of the handlers. We do not manage the memory for
   /// handlers.
-  ACEXML_DTDHandler *dtd_handler_;
-  ACEXML_EntityResolver *entity_resolver_;
-  ACEXML_ContentHandler *content_handler_;
-  ACEXML_ErrorHandler *error_handler_;
+  ACEXML_DTDHandler *dtd_handler_ {};
+  ACEXML_EntityResolver *entity_resolver_ {};
+  ACEXML_ContentHandler *content_handler_ {};
+  ACEXML_ErrorHandler *error_handler_ {};
 
   /// Document Type
-  ACEXML_Char *doctype_;
+  ACEXML_Char *doctype_ {};
 
   /// Current parser context
-  ACEXML_Parser_Context* current_;
+  ACEXML_Parser_Context* current_ {};
 
   /// Stack used to hold the Parser_Context
   ACE_Unbounded_Stack<ACEXML_Parser_Context*> ctx_stack_;

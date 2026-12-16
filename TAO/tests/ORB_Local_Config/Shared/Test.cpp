@@ -22,7 +22,7 @@ testReusingGlobals (int, ACE_TCHAR *[])
     ACE_TCHAR const *svcname = ACE_TEXT ("IIOP_Factory");
     TAO_Protocol_Factory* p1 = ACE_Dynamic_Service<TAO_Protocol_Factory>::instance (one.get (), svcname);
 
-    if (p1 != 0)
+    if (p1 != nullptr)
       {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("Not expected to find %s locally\n"), svcname));
         return -1;
@@ -31,7 +31,7 @@ testReusingGlobals (int, ACE_TCHAR *[])
     svcname = ACE_TEXT ("CORBANAME_Parser");
     ACE_Service_Object* p2 = ACE_Dynamic_Service<ACE_Service_Object>::instance (one.get (), svcname);
 
-    if (p2 == 0)
+    if (p2 == nullptr)
       {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("Expected to find %s localy\n"), svcname));
         return -1;
@@ -40,7 +40,7 @@ testReusingGlobals (int, ACE_TCHAR *[])
     svcname = ACE_TEXT ("CORBALOC_Parser");
     ACE_Service_Object* p3 = ACE_Dynamic_Service<ACE_Service_Object>::instance (one.get (), svcname);
 
-    if (p3 == 0)
+    if (p3 == nullptr)
       {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("Expected to find %s locally\n"), svcname));
         return -1;
@@ -54,7 +54,7 @@ testReusingGlobals (int, ACE_TCHAR *[])
   ACE_TCHAR const *svcname = ACE_TEXT ("IIOP_Factory");
   TAO_Protocol_Factory* p1 = ACE_Dynamic_Service<TAO_Protocol_Factory>::instance (two.get (), svcname);
 
-  if (p1 != 0)
+  if (p1 != nullptr)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Not expected to find %s in the global repo\n"), svcname));
       return -1;
@@ -63,7 +63,7 @@ testReusingGlobals (int, ACE_TCHAR *[])
   svcname = ACE_TEXT ("CORBANAME_Parser");
   ACE_Service_Object* p2 = ACE_Dynamic_Service<ACE_Service_Object>::instance (two.get (), svcname);
 
-  if (p2 == 0) // You should be able to find the same stuff here, too
+  if (p2 == nullptr) // You should be able to find the same stuff here, too
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Not expected to find %s in the global repo\n"), svcname));
       return -1;

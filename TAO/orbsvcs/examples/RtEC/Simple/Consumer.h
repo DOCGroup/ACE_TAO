@@ -41,7 +41,7 @@ private:
 
   /// The orb, just a pointer because the ORB does not outlive the
   /// run() method...
-  CORBA::ORB_ptr orb_;
+  CORBA::ORB_ptr orb_ {};
 };
 
 #endif /* CONSUMER_H */

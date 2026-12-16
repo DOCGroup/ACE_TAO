@@ -33,7 +33,7 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
 
   u_int buffer_size = 4096;
   u_int read_pos = 0;
-  ACE_TCHAR *buffer = nullptr;
+  ACE_TCHAR *buffer {};
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_ALLOCATOR_NORETURN (buffer, static_cast<ACE_TCHAR*> (ACE_Allocator::instance()->malloc(sizeof(ACE_TCHAR) * buffer_size)));
 #else
@@ -46,7 +46,7 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
       return -1;
     }
   ACE_Configuration_Section_Key section;
-  ACE_TCHAR *end = nullptr;
+  ACE_TCHAR *end {};
 
   while (ACE_OS::fgets (buffer+read_pos, buffer_size - read_pos, in))
     {
@@ -56,7 +56,7 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
       if (!end) // we havn't reach the end of the line yet
         {
           // allocate a new buffer - double size the previous one
-          ACE_TCHAR *temp_buffer;
+          ACE_TCHAR *temp_buffer {};
 #if defined (ACE_HAS_ALLOC_HOOKS)
           ACE_ALLOCATOR_NORETURN (temp_buffer, static_cast<ACE_TCHAR*> (ACE_Allocator::instance()->malloc(sizeof (ACE_TCHAR) * buffer_size * 2)));
 #else
@@ -155,7 +155,7 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
           else if (ACE_OS::strncmp (end, ACE_TEXT ("dword:"), 6) == 0)
             {
               // number type
-              ACE_TCHAR* endptr = nullptr;
+              ACE_TCHAR* endptr {};
               unsigned long value = ACE_OS::strtoul (end + 6, &endptr, 16);
               if (config_.set_integer_value (section, name,
                                              static_cast<u_int> (value)))
@@ -176,7 +176,7 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
               // divide by 3 to get the actual buffer length
               size_t length = string_length / 3;
               size_t remaining = length;
-              u_char* data = nullptr;
+              u_char* data {};
 #if defined (ACE_HAS_ALLOC_HOOKS)
               ACE_ALLOCATOR_RETURN (data,
                                     static_cast<u_char*> (ACE_Allocator::instance()->malloc(sizeof(u_char) * length)),
@@ -188,7 +188,7 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
 #endif /* ACE_HAS_ALLOC_HOOKS */
               u_char* out = data;
               ACE_TCHAR* inb = end + 4;
-              ACE_TCHAR* endptr = nullptr;
+              ACE_TCHAR* endptr {};
               while (remaining)
                 {
                   u_char charin = (u_char) ACE_OS::strtoul (inb, &endptr, 16);
@@ -327,7 +327,7 @@ ACE_Registry_ImpExp::export_section (ACE_Configuration_Section_Key const & secti
       ACE_TString line;
       ACE_TCHAR int_value[32];
       ACE_TCHAR bin_value[3];
-      void* binary_data;
+      void* binary_data {};
       size_t binary_length;
       ACE_TString string_value;
       while (!config_.enumerate_values (section, index, name, type))

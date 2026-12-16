@@ -74,7 +74,7 @@ ACE_Vector_Iterator<T, DEFAULT_SIZE>::next (T *&item)
 
   if (this->done ())
     {
-      item = 0;
+      item = nullptr;
       return 0;
     }
   else

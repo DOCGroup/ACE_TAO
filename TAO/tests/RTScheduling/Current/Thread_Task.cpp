@@ -26,9 +26,9 @@ Thread_Task::activate_task (int thr_count)
 
       this->current_ = RTScheduling::Current::_narrow (current_obj.in ());
 
-      char const * name = 0;
-      CORBA::Policy_ptr sched_param = 0;
-      CORBA::Policy_ptr implicit_sched_param = 0;
+      char const * name {};
+      CORBA::Policy_ptr sched_param {};
+      CORBA::Policy_ptr implicit_sched_param {};
 
       try
         {
@@ -88,9 +88,9 @@ Thread_Task::svc ()
 {
   try
     {
-      char const * name = 0;
-      CORBA::Policy_ptr sched_param = 0;
-      CORBA::Policy_ptr implicit_sched_param = 0;
+      char const * name {};
+      CORBA::Policy_ptr sched_param {};
+      CORBA::Policy_ptr implicit_sched_param {};
 
       this->current_->begin_scheduling_segment ("Fellowship of the Rings",
                                                 sched_param,

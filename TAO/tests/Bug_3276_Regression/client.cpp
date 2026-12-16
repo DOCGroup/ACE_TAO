@@ -4,8 +4,8 @@
 #include "testC.h"
 #include "tao/ORB_Constants.h"
 
-ACE_TCHAR const *proxy_ior = nullptr;
-ACE_TCHAR const *control_ior = nullptr;
+ACE_TCHAR const *proxy_ior {};
+ACE_TCHAR const *control_ior {};
 
 int
 parse_args (int argc, ACE_TCHAR * argv[])

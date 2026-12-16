@@ -976,7 +976,7 @@ public:
   using Destructor = void (*)(void *);
 
   ACE_TSS_Info (ACE_thread_key_t key,
-                Destructor dest = 0);
+                Destructor dest = nullptr);
 
   ACE_TSS_Info ();
 

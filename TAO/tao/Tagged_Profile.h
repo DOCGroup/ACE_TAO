@@ -90,7 +90,7 @@ private:
 
 private:
   /// Our ORB Core
-  TAO_ORB_Core *orb_core_;
+  TAO_ORB_Core *orb_core_ {};
 
   /// Keep track of which kind of target profile that was extracted.
   CORBA::Short discriminator_;
@@ -132,7 +132,7 @@ private:
 
   /// The type_id in the IOP::IOR in case we receive the
   /// GIOP::IORAddressingInfo information.
-  char const* type_id_;
+  char const* type_id_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -154,7 +154,7 @@ High_Priority_Task::svc ()
     {
       time_ [i] = (u_long) ((ACE_OS::gethrtime () - starttime)/
                             (ACE_UINT32) 1000000u);
-      ACE_OS::select (0, 0, 0, 0, std::addressof (pause));
+      ACE_OS::select (0, nullptr, nullptr, nullptr, std::addressof (pause));
     }
 
   done_ = 1;
@@ -393,13 +393,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           return -1;
         case 0: // In child
           {
-            low_priority_task.open (0);
+            low_priority_task.open (nullptr);
             break;
           }
         default: // In parent
           for (i = 0; i < high_priority_tasks; ++i)
             {
-              high_priority_task[i].open (0);
+              high_priority_task[i].open (nullptr);
             }
           break;
         }
@@ -408,9 +408,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       for (i = 0; i < high_priority_tasks; ++i)
         {
-          high_priority_task[i].open (0);
+          high_priority_task[i].open (nullptr);
         }
-      low_priority_task.open (0);
+      low_priority_task.open (nullptr);
 
 #if defined (ACE_HAS_THREADS)
      // Wait for all threads to exit.

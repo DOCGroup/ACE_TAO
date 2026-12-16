@@ -85,7 +85,7 @@ Events::init (int argc,
   this->consumer_->init (root_poa_.in ());
   this->consumer_->connect (this->consumer_admin_.in ());
 
-  Event_StructuredPushConsumer* consumer2 = 0;
+  Event_StructuredPushConsumer* consumer2 {};
   ACE_NEW_RETURN (consumer2,
                   Event_StructuredPushConsumer (this),
                   -1);
@@ -110,7 +110,7 @@ Events::parse_args (int argc,
 {
     ACE_Arg_Shifter arg_shifter (argc,
                                  argv);
-    ACE_TCHAR const *current_arg = 0;
+    ACE_TCHAR const *current_arg {};
 
     while (arg_shifter.is_anything_left ())
     {

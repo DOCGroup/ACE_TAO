@@ -26,7 +26,7 @@ TAO_Notify_ETCL_FilterFactory::~TAO_Notify_ETCL_FilterFactory ()
     iterator.advance ())
   {
     delete entry->int_id_;
-    entry->int_id_ = 0;
+    entry->int_id_ = nullptr;
   }
 
   this->filters_.unbind_all ();
@@ -97,7 +97,7 @@ TAO_Notify_ETCL_FilterFactory::create_filter (
   TAO_Notify_ETCL_Filter*& filter)
 {
   // Create the RefCounted servant.
-  filter = 0;
+  filter = nullptr;
 
   ACE_NEW_THROW_EX (filter,
                     TAO_Notify_ETCL_Filter (this->filter_poa_.in (),
@@ -157,7 +157,7 @@ TAO_Notify_ETCL_FilterFactory::remove_filter (
 
   bool found = false;
   TAO_Notify_ETCL_Filter* filter_servant = nullptr;
-  FILTERMAP::ENTRY *entry = nullptr;
+  FILTERMAP::ENTRY *entry {};
   while ( !found && iterator.next (entry) != 0 ) {
     if (svt == entry->int_id_) {
       filter_servant = entry->int_id_;
@@ -213,7 +213,7 @@ TAO_Notify_ETCL_FilterFactory::load_child (ACE_CString const &type, CORBA::Long 
   TAO_Notify::Topology_Object* result = this;
   if (type == "filter")
   {
-    char const* value = nullptr;
+    char const* value {};
     if (attrs.find ("FilterId", value))
     {
       TAO_Notify_Object::ID const id = ACE_OS::atoi (value);

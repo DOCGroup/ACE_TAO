@@ -56,7 +56,7 @@ public:
   }
 
 private:
-  int * buf_;
+  int * buf_ {};
   SafeUInt &in_;
   SafeUInt &out_;
 };
@@ -98,7 +98,7 @@ public:
   }
 
 private:
-  int * buf_;
+  int * buf_ {};
   SafeUInt &in_;
   SafeUInt &out_;
 };

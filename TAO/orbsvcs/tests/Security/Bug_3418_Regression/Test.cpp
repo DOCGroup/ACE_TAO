@@ -43,7 +43,7 @@ ACE_TMAIN (int, ACE_TCHAR **)
       // SSLIOP
       ACE_Service_Object *ssliop_so =
         ACE_Dynamic_Service<ACE_Service_Object>::instance ("SSLIOP_Factory");
-      if (ssliop_so != 0)
+      if (ssliop_so != nullptr)
         {
           ++error;
           ACE_ERROR ((LM_DEBUG,

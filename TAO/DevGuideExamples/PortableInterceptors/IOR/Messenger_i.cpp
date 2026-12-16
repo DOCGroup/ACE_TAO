@@ -18,7 +18,7 @@ void Messenger_i::send_message (CORBA::OctetSeq const& user_name)
   try
     {
       int argc = 0;
-      char **argv = 0;
+      char **argv {};
 
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 

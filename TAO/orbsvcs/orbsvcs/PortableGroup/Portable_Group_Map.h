@@ -73,7 +73,7 @@ public:
     TAO::ObjectKey key;
 
     /// next ObjectKey in the group.
-    struct Map_Entry *next;
+    struct Map_Entry *next {};
   };
 
   TAO_Portable_Group_Map () = default;

@@ -154,8 +154,8 @@ public:
   /// get the policies for the protocol object.
   virtual TAO_AV_PolicyList get_policies ();
 protected:
-  TAO_AV_Protocol_Object *protocol_object_;
-  TAO_AV_Flow_Handler *handler_;
+  TAO_AV_Protocol_Object *protocol_object_ {};
+  TAO_AV_Flow_Handler *handler_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

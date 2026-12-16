@@ -61,7 +61,7 @@ int TestHandler::handle_timeout (ACE_Time_Value const &,
 
 bool TestHandler::trigger_in (ACE_Time_Value const &delay)
 {
-  return -1 != this->orb_->orb_core ()->reactor ()->schedule_timer (this, 0, delay, ACE_Time_Value (0));
+  return -1 != this->orb_->orb_core ()->reactor ()->schedule_timer (this, nullptr, delay, ACE_Time_Value (0));
 }
 
 int

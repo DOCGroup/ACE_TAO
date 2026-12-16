@@ -67,9 +67,9 @@ disable_signal (int sigmin, int sigmax)
 # if defined (ACE_LACKS_PTHREAD_THR_SIGSETMASK)
   // In multi-threaded application this is not POSIX compliant
   // but let's leave it just in case.
-  if (ACE_OS::sigprocmask (SIG_BLOCK, &signal_set, 0) != 0)
+  if (ACE_OS::sigprocmask (SIG_BLOCK, &signal_set, nullptr) != 0)
 # else
-  if (ACE_OS::thr_sigsetmask (SIG_BLOCK, &signal_set, 0) != 0)
+  if (ACE_OS::thr_sigsetmask (SIG_BLOCK, &signal_set, nullptr) != 0)
 # endif /* ACE_LACKS_PTHREAD_THR_SIGSETMASK */
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Error: (%P|%t): %p\n"),
@@ -143,7 +143,7 @@ Server_Proactor_Task::svc ()
 /**
  * This test depends on ADH since the error is related to a missing cert.pem
  */
-static DH* dh1024 = 0;
+static DH* dh1024 {};
 
 DH*
 get_dh1024 ()
@@ -171,7 +171,7 @@ get_dh1024 ()
   BIGNUM* p = BN_bin2bn(dh1024_p,sizeof(dh1024_p),0);
   BIGNUM* g = BN_bin2bn(dh1024_g,sizeof(dh1024_g),0);
 
-  if ((p == 0) || (g == 0))
+  if ((p == nullptr) || (g == nullptr))
     {
       DH_free(dh);
       return(0);
@@ -181,7 +181,7 @@ get_dh1024 ()
   dh->p = p;
   dh->g = g;
 #else
-  DH_set0_pqg(dh, p, 0, g);
+  DH_set0_pqg(dh, p, nullptr, g);
 #endif
 
   return(dh);
@@ -195,7 +195,7 @@ tmp_dh_callback (SSL *s, int is_export, int keylength)
 
   switch (keylength) {
   case 1024:
-    if (dh1024 == 0)
+    if (dh1024 == nullptr)
     {
       dh1024 = get_dh1024();
     }
@@ -298,7 +298,7 @@ Server_Service_Handler::open (ACE_HANDLE h, ACE_Message_Block&)
 {
   ACE_GUARD (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_);
 
-  if (this->ssl_stream_.open (*this, h, 0, this->proactor ()) != 0)
+  if (this->ssl_stream_.open (*this, h, nullptr, this->proactor ()) != 0)
   {
     //FUZZ: disable check_for_lack_ACE_OS
     ACE_DEBUG ((LM_DEBUG,
@@ -448,7 +448,7 @@ Server_Service_Handler::read_data ()
 {
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_, -1);
 
-  ACE_Message_Block *mb = 0;
+  ACE_Message_Block *mb {};
   ACE_NEW_NORETURN(mb, ACE_Message_Block (DATA_SIZE));
 
   int ret = this->read (*mb, DATA_SIZE);
@@ -468,7 +468,7 @@ Server_Service_Handler::write_data ()
 {
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_, -1);
 
-  ACE_Message_Block *mb = 0;
+  ACE_Message_Block *mb {};
   ACE_NEW_NORETURN(mb, ACE_Message_Block (DATA_SIZE));
   ACE_OS::memcpy (mb->wr_ptr (), DATA, DATA_SIZE);
   mb->wr_ptr (DATA_SIZE);
@@ -549,7 +549,7 @@ public:
   Server_Service_Handler *make_handler () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  virtual int accept (size_t bytes_to_read = 0, const void *act = 0);
+  virtual int accept (size_t bytes_to_read = 0, const void *act = nullptr);
   //FUZZ: enable check_for_lack_ACE_OS
 
   void handle_accept (const ACE_Asynch_Accept::Result &result) override;
@@ -570,7 +570,7 @@ using Acceptor_Singleton = ACE_Singleton<Acceptor, ACE_SYNCH_RECURSIVE_MUTEX>;
 Acceptor::Acceptor () :
   accept_cnt_ (0),
   cancel_flag_ (0),
-  service_handler_ (0)
+  service_handler_ (nullptr)
 {
 }
 
@@ -629,11 +629,11 @@ Acceptor::validate_connection (const ACE_Asynch_Accept::Result& result,
 Server_Service_Handler*
 Acceptor::make_handler ()
 {
-  ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_, 0);
+  ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_, nullptr);
 
   ACE_ASSERT (0 != this->service_handler_);
   Server_Service_Handler *service_handler = this->service_handler_;
-  this->service_handler_ = 0;
+  this->service_handler_ = nullptr;
   return service_handler;
 }
 
@@ -744,7 +744,7 @@ Client_Service_Handler::open (ACE_HANDLE h, ACE_Message_Block&)
 {
   ACE_GUARD (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_);
 
-  if (this->ssl_stream_.open (*this, h, 0, this->proactor ()) != 0)
+  if (this->ssl_stream_.open (*this, h, nullptr, this->proactor ()) != 0)
   {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT (
       "Client_Service_Handler::open: ACE_SSL_Asynch_Stream::open failed, %d\n"),
@@ -753,7 +753,7 @@ Client_Service_Handler::open (ACE_HANDLE h, ACE_Message_Block&)
   }
   else
   {
-    ACE_Message_Block *mb = 0;
+    ACE_Message_Block *mb {};
     ACE_NEW_NORETURN(mb, ACE_Message_Block (DATA_SIZE));
 
     if (this->read_data () < 0 || this->write_data () < 0)
@@ -904,7 +904,7 @@ Client_Service_Handler::read_data ()
 {
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_, -1);
 
-  ACE_Message_Block *mb = 0;
+  ACE_Message_Block *mb {};
   ACE_NEW_NORETURN(mb, ACE_Message_Block (DATA_SIZE));
 
   int ret = this->read (*mb, DATA_SIZE);
@@ -924,7 +924,7 @@ Client_Service_Handler::write_data ()
 {
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_, -1);
 
-  ACE_Message_Block *mb = 0;
+  ACE_Message_Block *mb {};
   ACE_NEW_NORETURN (mb, ACE_Message_Block (DATA_SIZE));
   ACE_OS::memcpy (mb->wr_ptr (), DATA, DATA_SIZE);
   mb->wr_ptr (DATA_SIZE);
@@ -1021,7 +1021,7 @@ public:
     const ACE_INET_Addr &local_sap =
       (const ACE_INET_Addr &)ACE_Addr::sap_any,
     int reuse_addr = 1,
-    const void *act = 0);
+    const void *act = nullptr);
   //FUZZ: enable check_for_lack_ACE_OS
 
   int validate_connection (
@@ -1047,7 +1047,7 @@ using Connector_Singleton = ACE_Singleton<Connector, ACE_SYNCH_RECURSIVE_MUTEX>;
 #define CONNECTOR Connector_Singleton::instance ()
 
 Connector::Connector () :
-  service_handler_ (0)
+  service_handler_ (nullptr)
 {
 }
 
@@ -1100,11 +1100,11 @@ Connector::handle_connect (const ACE_Asynch_Connect::Result &result)
 Client_Service_Handler*
 Connector::make_handler ()
 {
-  ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_, 0);
+  ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_, nullptr);
 
   ACE_ASSERT(0 != this->service_handler_);
   Client_Service_Handler *service_handler = this->service_handler_;
-  this->service_handler_ = 0;
+  this->service_handler_ = nullptr;
   return service_handler;
 }
 

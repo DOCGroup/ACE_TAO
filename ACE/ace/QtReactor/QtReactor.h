@@ -96,8 +96,8 @@ public:
      * event loop. Other arguments are forwarded to @c ACE_Select_Reactor.
      */
     explicit ACE_QtReactor (QApplication *qapp = nullptr,
-        ACE_Sig_Handler * = 0,
-        ACE_Timer_Queue * = 0,
+        ACE_Sig_Handler * = nullptr,
+        ACE_Timer_Queue * = nullptr,
         int disable_notify_pipe = 0,
         ACE_Reactor_Notify *notify = nullptr,
         bool mask_signals = true,
@@ -110,8 +110,8 @@ public:
     explicit ACE_QtReactor (size_t size,
         QApplication *qapp = nullptr,
         bool restart = false,
-        ACE_Sig_Handler * = 0,
-        ACE_Timer_Queue * = 0,
+        ACE_Sig_Handler * = nullptr,
+        ACE_Timer_Queue * = nullptr,
         int disable_notify_pipe = 0,
         ACE_Reactor_Notify *notify = nullptr,
         bool mask_signals = true,
@@ -171,7 +171,7 @@ protected:
     // Wait for Qt events to occur
 
     /// Some Qt stuff that we need to have
-    QApplication *qapp_ ;
+    QApplication *qapp_ {};
 
     /// Typedef of a map.
     using MAP = ACE_Map_Manager<ACE_HANDLE, QSocketNotifier *, ACE_Null_Mutex>;
@@ -186,7 +186,7 @@ protected:
     MAP exception_notifier_;
 
     /// The timer class that would provide timer-signals & single-shot timers
-    QTimer *qtime_ ;
+    QTimer *qtime_ {};
 
 private:
     /// This method ensures there's an Qt timeout for the first timeout

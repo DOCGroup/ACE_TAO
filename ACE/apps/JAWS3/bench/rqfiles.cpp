@@ -67,7 +67,7 @@ class HTTP_Make_Request_Event_Handler
 public:
   HTTP_Make_Request_Event_Handler (ACE_Time_Value const &request_rate,
                                    int number_of_requests = -1,
-                                   char const *website = 0)
+                                   char const *website = nullptr)
     : number_of_requests_ (number_of_requests)
     , addr_ (website ? website : "localhost:5432")
   {
@@ -86,7 +86,7 @@ public:
 
     do
       {
-        HTTP_Sink_Svc_Handler *handler = 0;
+        HTTP_Sink_Svc_Handler *handler {};
         result = this->connector_.connect (handler, this->addr_,
                                            ACE_Synch_Options::asynch);
         tries++;
@@ -167,9 +167,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // n -- number of requests to generate
   // w -- website in form of hostname:port (e.g., www.yahoo.com:80)
 
-  char *filelist_name = 0;
+  char *filelist_name {};
   double request_rate = 1.0;
-  char *website = 0;
+  char *website {};
   int number_of_requests = 0;
 
   int c;

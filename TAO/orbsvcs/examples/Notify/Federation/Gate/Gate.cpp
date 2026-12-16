@@ -208,7 +208,7 @@ push_structured_event (StructuredEvent const& e)
     char *buf = buffer;
 
     for (ACE_Message_Block const* mb = cdr.begin ();
-         mb != 0;
+         mb != nullptr;
          mb = mb->cont ())
     {
       ACE_OS::memcpy (buf, mb->rd_ptr (), mb->length ());

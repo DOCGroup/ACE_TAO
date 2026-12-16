@@ -78,7 +78,7 @@ ACE_Timer_Heap_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::item ()
 {
   if (this->position_ != this->timer_heap_.cur_size_)
     return this->timer_heap_.heap_[this->position_];
-  return 0;
+  return nullptr;
 }
 
 // Note that timer_ids_curr_ and timer_ids_min_free_ both start at 0.
@@ -146,7 +146,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Heap_T (
         this->preallocated_nodes_[j - 1].set_next (std::addressof (this->preallocated_nodes_[j]));
 
       // NULL-terminate the freelist.
-      this->preallocated_nodes_[size - 1].set_next (0);
+      this->preallocated_nodes_[size - 1].set_next (nullptr);
 
       // Assign the freelist pointer to the front of the list.
       this->preallocated_nodes_freelist_ =
@@ -235,7 +235,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::~ACE_Timer_Heap_T ()
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
   // clean up any preallocated timer nodes
-  if (preallocated_nodes_ != 0)
+  if (preallocated_nodes_ != nullptr)
     {
       ACE_Unbounded_Set_Iterator<ACE_Timer_Node_T<TYPE> *>
         set_iterator (this->preallocated_node_set_);
@@ -558,7 +558,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::grow_heap ()
   size_t new_size = this->max_size_ * 2;
 
   // First grow the heap itself.
-  ACE_Timer_Node_T<TYPE> **new_heap = nullptr;
+  ACE_Timer_Node_T<TYPE> **new_heap {};
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
     new_heap = reinterpret_cast<ACE_Timer_Node_T<TYPE> **>
@@ -582,7 +582,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::grow_heap ()
 
   // Grow the array of timer ids.
 
-  ssize_t *new_timer_ids = nullptr;
+  ssize_t *new_timer_ids {};
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
   new_timer_ids = reinterpret_cast<ssize_t *>
@@ -609,7 +609,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::grow_heap ()
     this->timer_ids_[i] = -(static_cast<ssize_t> (i) + 1);
 
    // Grow the preallocation array (if using preallocation)
-  if (this->preallocated_nodes_ != 0)
+  if (this->preallocated_nodes_ != nullptr)
     {
       // Create a new array with max_size elements to link in to
       // existing list.
@@ -624,10 +624,10 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::grow_heap ()
         this->preallocated_nodes_[k - 1].set_next (std::addressof (this->preallocated_nodes_[k]));
 
       // NULL-terminate the new list.
-      this->preallocated_nodes_[this->max_size_ - 1].set_next (0);
+      this->preallocated_nodes_[this->max_size_ - 1].set_next (nullptr);
 
       // Link new array to the end of the existling list.
-      if (this->preallocated_nodes_freelist_ == 0)
+      if (this->preallocated_nodes_freelist_ == nullptr)
         this->preallocated_nodes_freelist_ =
           &preallocated_nodes_[0];
       else
@@ -636,7 +636,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::grow_heap ()
             this->preallocated_nodes_freelist_;
 
           for (ACE_Timer_Node_T<TYPE> *current = this->preallocated_nodes_freelist_->get_next ();
-               current != 0;
+               current != nullptr;
                current = current->get_next ())
             previous = current;
 
@@ -674,17 +674,17 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY>
 ACE_Timer_Node_T<TYPE> *
 ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::alloc_node ()
 {
-  ACE_Timer_Node_T<TYPE> *temp = nullptr;
+  ACE_Timer_Node_T<TYPE> *temp {};
 
   // Only allocate a node if we are *not* using the preallocated heap.
-  if (this->preallocated_nodes_ == 0)
+  if (this->preallocated_nodes_ == nullptr)
     ACE_NEW_RETURN (temp,
                     ACE_Timer_Node_T<TYPE>,
-                    0);
+                    nullptr);
   else
     {
       // check to see if the heap needs to grow
-      if (this->preallocated_nodes_freelist_ == 0)
+      if (this->preallocated_nodes_freelist_ == nullptr)
         this->grow_heap ();
 
       temp = this->preallocated_nodes_freelist_;
@@ -708,7 +708,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::free_node (
   this->push_freelist (node->get_timer_id ());
 
   // Only free up a node if we are *not* using the preallocated heap.
-  if (this->preallocated_nodes_ == 0)
+  if (this->preallocated_nodes_ == nullptr)
     delete node;
   else
     {
@@ -736,7 +736,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::schedule_i (
       long const timer_id = this->timer_id ();
 
       // Obtain the memory to the new node.
-      ACE_Timer_Node_T<TYPE> *temp = nullptr;
+      ACE_Timer_Node_T<TYPE> *temp {};
 
       ACE_ALLOCATOR_RETURN (temp,
                             this->alloc_node (),
@@ -745,7 +745,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::schedule_i (
                  act,
                  future_time,
                  interval,
-                 0,
+                 nullptr,
                  timer_id);
 
       this->insert (temp);
@@ -915,7 +915,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::remove_first ()
   ACE_TRACE ("ACE_Timer_Heap_T::remove_first");
 
   if (this->cur_size_ == 0)
-    return 0;
+    return nullptr;
 
   return this->remove (0);
 }
@@ -926,7 +926,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::get_first ()
 {
   ACE_TRACE ("ACE_Timer_Heap_T::get_first");
 
-  return this->cur_size_ == 0 ? 0 : this->heap_[0];
+  return this->cur_size_ == 0 ? nullptr : this->heap_[0];
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

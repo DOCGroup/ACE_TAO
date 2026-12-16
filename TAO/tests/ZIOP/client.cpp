@@ -25,7 +25,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         ior = get_opts.opt_arg ();
         break;
       case 's':
-        big_msg_size = ACE_OS::strtoul (get_opts.opt_arg (),0,10);
+        big_msg_size = ACE_OS::strtoul (get_opts.opt_arg (),nullptr,10);
         break;
       case 't':
         test = ACE_OS::atoi (get_opts.opt_arg ());
@@ -313,7 +313,7 @@ run_string_test (Test::Hello_ptr hello)
                                                     "This is a test string");
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) - string returned <%C>\n",
               the_string.in ()));
-  if (ACE_OS::strstr (the_string.in (), "Hello there") == 0)
+  if (ACE_OS::strstr (the_string.in (), "Hello there") == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("ERROR : run_string_test, unexpected string received\n")),

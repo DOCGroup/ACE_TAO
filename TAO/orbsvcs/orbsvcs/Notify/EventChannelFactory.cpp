@@ -65,7 +65,7 @@ TAO_Notify_EventChannelFactory::destroy ()
   properties->orb (CORBA::ORB::_nil ());
   properties->default_poa (PortableServer::POA::_nil ());
 
-  ec_container_.reset( 0 );
+  ec_container_.reset( nullptr );
 }
 
 void
@@ -76,7 +76,7 @@ TAO_Notify_EventChannelFactory::init (PortableServer::POA_ptr poa)
   ACE_ASSERT (this->ec_container_.get() == nullptr);
 
   // Init ec_container_
-  TAO_Notify_EventChannel_Container* ecc = nullptr;
+  TAO_Notify_EventChannel_Container* ecc {};
   ACE_NEW_THROW_EX (ecc,
                     TAO_Notify_EventChannel_Container (),
                     CORBA::INTERNAL ());
@@ -84,7 +84,7 @@ TAO_Notify_EventChannelFactory::init (PortableServer::POA_ptr poa)
 
   this->ec_container().init ();
 
-  TAO_Notify_POA_Helper* object_poa = nullptr;
+  TAO_Notify_POA_Helper* object_poa {};
 
   // Bootstrap initial Object POA
   ACE_NEW_THROW_EX (object_poa,
@@ -113,7 +113,7 @@ TAO_Notify_EventChannelFactory::init (PortableServer::POA_ptr poa)
 
   if (TAO_Notify_PROPERTIES::instance()->validate_client() == true)
   {
-    TAO_Notify_validate_client_Task* validate_client_task = nullptr;
+    TAO_Notify_validate_client_Task* validate_client_task {};
     ACE_NEW_THROW_EX (validate_client_task,
       TAO_Notify_validate_client_Task (TAO_Notify_PROPERTIES::instance()->validate_client_delay (),
                                  TAO_Notify_PROPERTIES::instance()->validate_client_interval (),
@@ -438,7 +438,7 @@ TAO_Notify_EventChannelFactory::save_topology ()
 TAO_Notify_ProxyConsumer *
 TAO_Notify_EventChannelFactory::find_proxy_consumer (TAO_Notify::IdVec & id_path, size_t position)
 {
-  TAO_Notify_ProxyConsumer * result = nullptr;
+  TAO_Notify_ProxyConsumer * result {};
   size_t path_size = id_path.size ();
 
   // EventChannelFactory only:  The first id is proably for the ECF itself
@@ -464,7 +464,7 @@ TAO_Notify_EventChannelFactory::find_proxy_consumer (TAO_Notify::IdVec & id_path
 TAO_Notify_ProxySupplier *
 TAO_Notify_EventChannelFactory::find_proxy_supplier (TAO_Notify::IdVec & id_path, size_t position)
 {
-  TAO_Notify_ProxySupplier * result = nullptr;
+  TAO_Notify_ProxySupplier * result {};
   size_t path_size = id_path.size ();
 
   // EventChannelFactory only:  The first id is proably for the ECF itself

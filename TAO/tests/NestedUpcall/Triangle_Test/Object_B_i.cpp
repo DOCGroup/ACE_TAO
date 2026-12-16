@@ -49,7 +49,7 @@ void
 Object_B_i::shutdown ()
 {
   int argc = 0;
-  ACE_TCHAR **argv = 0;
+  ACE_TCHAR **argv {};
   CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
   orb->shutdown ();

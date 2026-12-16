@@ -110,10 +110,10 @@ private:
   int use_naming_service_;
 
   /// Reference to the input_event_handler.
-  Consumer_Input_Handler *consumer_input_handler_;
+  Consumer_Input_Handler *consumer_input_handler_ {};
 
   /// Reference to the signal_event_handler.
-  Consumer_Signal_Handler *consumer_signal_handler_;
+  Consumer_Signal_Handler *consumer_signal_handler_ {};
 
   /// Is the example interactive?
   int interactive_;

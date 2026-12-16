@@ -61,7 +61,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var poa_manager = root_poa->the_POAManager ();
 
-      Simple_Test_i *test_impl = 0;
+      Simple_Test_i *test_impl {};
       ACE_NEW_RETURN (test_impl,
                       Simple_Test_i (orb.in ()),
                       1);
@@ -80,7 +80,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       // Create task.
-      Task *task = 0;
+      Task *task {};
       ACE_NEW_RETURN (task,
                       Task (orb.in ()),
                       1);

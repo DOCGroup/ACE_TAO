@@ -8,7 +8,7 @@ Test_impl::Test_impl (CORBA::ORB_ptr orb)
 void
 reflect_node (BaseNode *bn)
 {
-  if(bn == 0) return;
+  if(bn == nullptr) return;
 
   reflect_node (bn->left ());
   reflect_node (bn->right ());
@@ -26,7 +26,7 @@ reflect_node (BaseNode *bn)
 TreeController *
 Test_impl::reflect (TreeController *tc)
 {
-  if (tc != 0)
+  if (tc != nullptr)
   {
     reflect_node (tc->root ());
     tc->_add_ref ();

@@ -26,7 +26,7 @@ TeraSS_State_READ::transition (JAWS_Event_Result const &result, void *, void *)
   // In the READ state, move to PARSE if success.
   // Otherwise ERROR.
 
-  JAWS_Protocol_State *next_state = 0;
+  JAWS_Protocol_State *next_state {};
 
   switch (result.status ())
     {

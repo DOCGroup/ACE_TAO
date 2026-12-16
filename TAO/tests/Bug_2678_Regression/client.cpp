@@ -67,14 +67,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       for (CORBA::ULong count = 0; count < params->length (); ++count)
       {
-        Container const *container = nullptr;
+        Container const *container {};
         if (!(params[count] >>= container))
         {
           ACE_ERROR ((LM_ERROR, "ERROR, failed extract\n"));
         }
         else
         {
-          Inner const *inner = nullptr;
+          Inner const *inner {};
           if (!(container->contents >>= inner))
           {
             ACE_ERROR ((LM_ERROR, "ERROR, failed extract\n"));

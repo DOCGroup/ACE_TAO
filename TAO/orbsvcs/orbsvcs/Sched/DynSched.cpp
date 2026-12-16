@@ -173,8 +173,8 @@ ACE_DynScheduler::anomaly_severity (ACE_DynScheduler::status_t status)
 ACE_DynScheduler::Scheduling_Anomaly *
 ACE_DynScheduler::create_anomaly (ACE_DynScheduler::status_t status)
 {
-  ACE_DynScheduler::Scheduling_Anomaly * anomaly;
-  ACE_NEW_RETURN (anomaly, ACE_DynScheduler::Scheduling_Anomaly, 0);
+  ACE_DynScheduler::Scheduling_Anomaly * anomaly {};
+  ACE_NEW_RETURN (anomaly, ACE_DynScheduler::Scheduling_Anomaly, nullptr);
 
   anomaly->severity = anomaly_severity (status);
   anomaly->description = status_message (status);
@@ -318,7 +318,7 @@ ACE_DynScheduler::get_rt_info (Object_Name name,
       if (info_collection_.bind (lookup, rtinfo) != 0)
         {
           delete rtinfo;
-          rtinfo = 0;
+          rtinfo = nullptr;
           return FAILED; // Error!
         }
       else
@@ -352,7 +352,7 @@ int ACE_DynScheduler::priority (
   RtecScheduler::Preemption_Priority_t &preemption_prio)
 {
   // look up the RT_Info that has the given handle
-  RT_Info *rt_info = nullptr;
+  RT_Info *rt_info {};
   if (lookup_rt_info (handle, rt_info) == SUCCEEDED)
   {
     // copy the priority values from the RT_Info
@@ -394,7 +394,7 @@ int ACE_DynScheduler::number_of_dependencies(RT_Info& rt_info)
 int ACE_DynScheduler::add_dependency(RT_Info* rt_info,
                                      Dependency_Info& d)
 {
-  RT_Info *temp_info = nullptr; // temporary pointer to the caller's RT_Info
+  RT_Info *temp_info {}; // temporary pointer to the caller's RT_Info
 
   switch (d.dependency_type)
   {
@@ -480,7 +480,7 @@ ACE_DynScheduler::dispatch_configuration (Preemption_Priority const & p_priority
                                           Dispatching_Type & d_type)
 {
   // look up the stored configuration info for the given priority level
-  Config_Info *config_info;
+  Config_Info *config_info {};
   if (lookup_config_info (p_priority, config_info) != SUCCEEDED)
   {
     ORBSVCS_ERROR_RETURN ((LM_ERROR,
@@ -526,7 +526,7 @@ ACE_DynScheduler::status_t
 ACE_DynScheduler::lookup_config_info (Preemption_Priority priority,
                                       Config_Info* &config_info)
 {
-  if (config_info_entries_ == 0)
+  if (config_info_entries_ == nullptr)
   {
     return NOT_SCHEDULED;
   }
@@ -536,7 +536,7 @@ ACE_DynScheduler::lookup_config_info (Preemption_Priority priority,
     return ST_UNKNOWN_PRIORITY;
   }
 
-  Config_Info** entry;
+  Config_Info** entry {};
   ACE_Unbounded_Set_Iterator <Config_Info *> i (*config_info_entries_);
   while (i.next (entry) != 0)
     {
@@ -562,23 +562,23 @@ ACE_DynScheduler::reset ()
   if (up_to_date_)
   {
     delete [] task_entries_;
-    task_entries_ = 0;
+    task_entries_ = nullptr;
 
     delete [] ordered_task_entries_;
-    ordered_task_entries_ = 0;
+    ordered_task_entries_ = nullptr;
 
     delete thread_delineators_;
-    thread_delineators_ = 0;
+    thread_delineators_ = nullptr;
 
     delete [] ordered_thread_dispatch_entries_;
-    ordered_thread_dispatch_entries_ = 0;
+    ordered_thread_dispatch_entries_ = nullptr;
 
     if (dispatch_entries_)
     {
       // free all the dispatch entries in the list, then the list itself
       ACE_Unbounded_Set_Iterator <Dispatch_Entry *> iter (*dispatch_entries_);
-      Dispatch_Entry **entry = nullptr;
-      for (iter.first (); ! iter.done (); iter.advance (), entry = 0)
+      Dispatch_Entry **entry {};
+      for (iter.first (); ! iter.done (); iter.advance (), entry = nullptr)
       {
         if ((iter.next (entry) != 0) && (entry) && (*entry))
         {
@@ -586,15 +586,15 @@ ACE_DynScheduler::reset ()
         }
       }
       delete dispatch_entries_;
-      dispatch_entries_ = 0;
+      dispatch_entries_ = nullptr;
     }
 
     if (config_info_entries_)
     {
       // free all the config info entries in the list, then the list itself
       ACE_Unbounded_Set_Iterator <Config_Info *> iter (*config_info_entries_);
-      Config_Info **entry = nullptr;
-      for (iter.first (); ! iter.done (); iter.advance (), entry = 0)
+      Config_Info **entry {};
+      for (iter.first (); ! iter.done (); iter.advance (), entry = nullptr)
       {
         if ((iter.next (entry) != 0) && (entry) && (*entry))
         {
@@ -602,7 +602,7 @@ ACE_DynScheduler::reset ()
         }
       }
       delete config_info_entries_;
-      config_info_entries_ = 0;
+      config_info_entries_ = nullptr;
     }
 
 
@@ -610,9 +610,9 @@ ACE_DynScheduler::reset ()
     {
       // free all the dispatch entries in the list, then the list itself
       ACE_Unbounded_Set_Iterator <Dispatch_Entry *> expanded_iter (*expanded_dispatches_);
-      Dispatch_Entry **expanded_entry = nullptr;
+      Dispatch_Entry **expanded_entry {};
       for (expanded_iter.first (); ! expanded_iter.done ();
-           expanded_iter.advance (), expanded_entry = 0)
+           expanded_iter.advance (), expanded_entry = nullptr)
       {
         if ((expanded_iter.next (expanded_entry) != 0) &&
             (expanded_entry) && (*expanded_entry))
@@ -621,11 +621,11 @@ ACE_DynScheduler::reset ()
         }
       }
       delete expanded_dispatches_;
-      expanded_dispatches_ = 0;
+      expanded_dispatches_ = nullptr;
     }
 
     delete [] ordered_dispatch_entries_;
-    ordered_dispatch_entries_ = 0;
+    ordered_dispatch_entries_ = nullptr;
 
     dispatch_entry_count_ = 0;
     threads_ = 0;
@@ -643,8 +643,8 @@ ACE_DynScheduler::reset ()
     {
       // iterate over and delete the set of timeline entries
       ACE_Ordered_MultiSet_Iterator <TimeLine_Entry_Link> t_iter (*timeline_);
-      TimeLine_Entry_Link *t_entry = nullptr;
-      for (t_iter.first (); ! t_iter.done (); t_iter.advance (), t_entry = 0)
+      TimeLine_Entry_Link *t_entry {};
+      for (t_iter.first (); ! t_iter.done (); t_iter.advance (), t_entry = nullptr)
       {
         if ((t_iter.next (t_entry) != 0) && (t_entry))
         {
@@ -652,7 +652,7 @@ ACE_DynScheduler::reset ()
         }
       }
       delete timeline_;
-      timeline_ = 0;
+      timeline_ = nullptr;
          }
 
     up_to_date_ = 0;
@@ -668,7 +668,7 @@ ACE_DynScheduler::schedule (
   RtecScheduler::Anomaly_Severity severity = RtecScheduler::ANOMALY_NONE;
   RtecScheduler::Anomaly_Severity temp_severity = RtecScheduler::ANOMALY_NONE;
   status_t temp_status = SUCCEEDED;
-  Scheduling_Anomaly *anomaly = nullptr;
+  Scheduling_Anomaly *anomaly {};
   ACE_CString unresolved_locals (""), unresolved_remotes ("");
 
   if (up_to_date_)
@@ -1004,7 +1004,7 @@ ACE_DynScheduler::schedule (
     }
 
   // generate, store the timeline to a file if file was given
-  if (timeline_filename_ != 0)
+  if (timeline_filename_ != nullptr)
     {
       // generate the scheduling timeline over the total frame size
       temp_status = create_timeline ();
@@ -1046,7 +1046,7 @@ ACE_DynScheduler::schedule (
         }
 
 
-      temp_status = output_timeline (timeline_filename_, 0);
+      temp_status = output_timeline (timeline_filename_, nullptr);
       if (temp_status != SUCCEEDED)
         {
           // Create an anomaly, add it to anomaly set
@@ -1117,7 +1117,7 @@ ACE_DynScheduler::propagate_dispatches (
   u_long i;
   frame_size_ = 1;
   status_t status = SUCCEEDED;
-  Scheduling_Anomaly * anomaly = nullptr;
+  Scheduling_Anomaly * anomaly {};
 
   // iterate through the ordered_task_entries_ array in order
   // from highest DFS finishing time to lowest, so that every
@@ -1306,7 +1306,7 @@ ACE_DynScheduler::setup_task_entries ()
   // ACE_OS::memset (ordered_task_entries_, 0,
   //                 sizeof (Task_Entry *) * task_count);
   for (size_t j = 0; j != task_count; ++j)
-    ordered_task_entries_[j] = 0;
+    ordered_task_entries_[j] = nullptr;
 
   // allocate new unbounded set for pointers to
   // task entries that delineate threads
@@ -1403,7 +1403,7 @@ ACE_DynScheduler::relate_task_entries_recurse (long &time, Task_Entry &entry)
     {
       // obtain a pointer to the corresponding Task_Entry for each dependency
 
-      RT_Info* dependency_info = nullptr;
+      RT_Info* dependency_info {};
       lookup_rt_info(entry.rt_info ()->dependencies[i].rt_info, dependency_info);
 
       if (! dependency_info)
@@ -1479,7 +1479,7 @@ ACE_DynScheduler::identify_threads (ACE_CString & unresolved_locals,
         const TimeBase::TimeT zero = 0;
         for (j = 0; j < thread_count; j++)
         {
-          Dispatch_Entry *dispatch_ptr;
+          Dispatch_Entry *dispatch_ptr {};
           const TimeBase::TimeT effective_period =
             task_entries_ [i].effective_period ();
           ACE_NEW_RETURN(dispatch_ptr,
@@ -1653,7 +1653,7 @@ ACE_DynScheduler::schedule_threads (ACE_Unbounded_Set<RtecScheduler::Scheduling_
   ACE_Unbounded_Set_Iterator <Dispatch_Entry *> iter (*thread_delineators_);
   for (u_int i = 0; i < threads_; ++i, iter.advance ())
   {
-    Dispatch_Entry** dispatch_entry;
+    Dispatch_Entry** dispatch_entry {};
 
     if (! iter.next (dispatch_entry))
     {
@@ -1692,7 +1692,7 @@ ACE_DynScheduler::schedule_dispatches (ACE_Unbounded_Set<RtecScheduler::Scheduli
   ACE_Unbounded_Set_Iterator <Dispatch_Entry *> iter (*dispatch_entries_);
   for (u_int i = 0; i < dispatch_entry_count_; ++i, iter.advance ())
   {
-    Dispatch_Entry** dispatch_entry;
+    Dispatch_Entry** dispatch_entry {};
 
     if (! iter.next (dispatch_entry))
     {
@@ -1816,7 +1816,7 @@ ACE_DynScheduler::create_timeline ()
          current_frame_offset < frame_size_;
                         current_frame_offset += task_period)
     {
-      Dispatch_Entry *new_dispatch_entry;
+      Dispatch_Entry *new_dispatch_entry {};
 
       // create a new dispatch entry at the current sub-frame offset
       // Just use low 32 bits of arrival and deadline.  This will
@@ -2025,7 +2025,7 @@ ACE_DynScheduler::output_dispatch_timeline (FILE *file)
     }
 
     // for each timeline entry that starts a dispatch
-    if (link->entry ().prev () == 0)
+    if (link->entry ().prev () == nullptr)
     {
       // find the last time slice for the dispatch
       TimeLine_Entry *last_entry = &(link->entry ());
@@ -2221,8 +2221,8 @@ ACE_DynScheduler::output_viewer_timeline (FILE *file)
   Time current_accumulated_execution = 0;
   Time last_completion = 0;
   Time current_completion = 0;
-  TimeLine_Entry *current_entry = nullptr;
-  TimeLine_Entry *current_last_entry = nullptr;
+  TimeLine_Entry *current_entry {};
+  TimeLine_Entry *current_last_entry {};
 
   while (entries_remain)
   {
@@ -2231,8 +2231,8 @@ ACE_DynScheduler::output_viewer_timeline (FILE *file)
     accumulated_execution = 0;
     current_accumulated_execution = 0;
     current_completion = 0;
-    current_entry = 0;
-    current_last_entry = 0;
+    current_entry = nullptr;
+    current_last_entry = nullptr;
 
     ACE_Ordered_MultiSet_Iterator <TimeLine_Entry_Link> iter (*timeline_);
     for (iter.first (); iter.done () == 0; iter.advance ())
@@ -2247,7 +2247,7 @@ ACE_DynScheduler::output_viewer_timeline (FILE *file)
                                link->entry ().start ();
 
       // for each timeline entry that starts a dispatch
-      if (link->entry ().prev () == 0)
+      if (link->entry ().prev () == nullptr)
       {
         // find the last time slice for the dispatch
         TimeLine_Entry *last_entry = &(link->entry ());

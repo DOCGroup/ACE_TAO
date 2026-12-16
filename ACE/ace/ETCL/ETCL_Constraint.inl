@@ -20,7 +20,7 @@ ACE_INLINE
 ETCL_Union_Value::ETCL_Union_Value (int sign,
                                     ETCL_Constraint *integer)
   : sign_ (sign),
-    string_ (0)
+    string_ {}
 {
   this->integer_ =
     dynamic_cast<ETCL_Literal_Constraint*> (integer);
@@ -29,7 +29,7 @@ ETCL_Union_Value::ETCL_Union_Value (int sign,
 ACE_INLINE
 ETCL_Union_Value::ETCL_Union_Value (ETCL_Constraint *string)
   :  sign_ (0),
-     integer_ (0)
+     integer_ {}
 {
   this->string_ =
     dynamic_cast<ETCL_Literal_Constraint*> (string);

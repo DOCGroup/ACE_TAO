@@ -47,7 +47,7 @@ Server_Task::svc ()
 
       poa_manager->activate ();
 
-      Bug1495_i *server_impl = 0;
+      Bug1495_i *server_impl {};
       ACE_NEW_RETURN (server_impl,
                       Bug1495_i (sorb_.in ()),
                       0);
@@ -63,7 +63,7 @@ Server_Task::svc ()
 
       CORBA::String_var ior = sorb_->object_to_string (bug1495.in ());
 
-      if (output_ != 0)
+      if (output_ != nullptr)
         {
           FILE *output_file = ACE_OS::fopen (output_, "w");
 

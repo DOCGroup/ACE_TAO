@@ -151,7 +151,7 @@ Network_Listener::handle_input (ACE_HANDLE handle)
 
   int result = this->acceptor_.accept (stream, // stream
                                        &remote_address, // remote address
-                                       0, // timeout
+                                       nullptr, // timeout
                                        1, // restart
                                        reset_new_handle);  // reset new handler
   ACE_TEST_ASSERT (result == 0);
@@ -159,7 +159,7 @@ Network_Listener::handle_input (ACE_HANDLE handle)
   ACE_DEBUG ((LM_DEBUG, "Remote connection from: "));
   remote_address.dump ();
 
-  Network_Handler *handler = 0;
+  Network_Handler *handler {};
   ACE_NEW_RETURN (handler, Network_Handler (stream), -1);
 
   return 0;
@@ -181,7 +181,7 @@ Network_Listener::handle_close (ACE_HANDLE handle,
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  Network_Listener *listener = 0;
+  Network_Listener *listener {};
   listener = new Network_Listener;
   ACE_UNUSED_ARG (listener);
 

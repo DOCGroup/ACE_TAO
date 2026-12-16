@@ -61,7 +61,7 @@ ACE_Threading_Helper<ACE_Thread_Mutex>::set (void* p)
 void*
 ACE_Threading_Helper<ACE_Thread_Mutex>::get ()
 {
-  void* temp = nullptr;
+  void* temp {};
   if (ACE_Thread::getspecific (key_, &temp) == -1)
     ACELIB_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("(%P|%t) Service Config failed to get thread key value: %p\n"),
@@ -370,7 +370,7 @@ ACE_Service_Config::ACE_Service_Config (bool ignore_static_svcs,
   // TODO: Need to find a more customizable way of instantiating the
   // gestalt but perhaps we should leave this out untill such
   // customizations are identified.
-  ACE_Service_Gestalt* tmp = nullptr;
+  ACE_Service_Gestalt* tmp {};
   ACE_NEW_NORETURN (tmp,
                     ACE_Service_Gestalt (size, false, ignore_static_svcs));
 
@@ -389,7 +389,7 @@ ACE_Service_Config::ACE_Service_Config (ACE_TCHAR const program_name[],
   // TODO: Need to find a more customizable way of instantiating the
   // gestalt but perhaps we should leave this out untill such
   // customizations are identified.
-  ACE_Service_Gestalt* tmp = nullptr;
+  ACE_Service_Gestalt* tmp {};
   ACE_NEW_NORETURN (tmp,
                     ACE_Service_Gestalt (ACE_Service_Repository::DEFAULT_SIZE, false));
 
@@ -448,10 +448,10 @@ ACE_Service_Config::create_service_type  (ACE_TCHAR const *n,
                                           ACE_DLL &dll,
                                           int active)
 {
-  ACE_Service_Type *sp = nullptr;
+  ACE_Service_Type *sp {};
   ACE_NEW_RETURN (sp,
                   ACE_Service_Type (n, o, dll, active),
-                  0);
+                  nullptr);
   return sp;
 }
 #endif /* ACE_USES_CLASSIC_SVC_CONF == 0 */
@@ -463,7 +463,7 @@ ACE_Service_Config::create_service_type_impl (ACE_TCHAR const *name,
                                               u_int flags,
                                               ACE_Service_Object_Exterminator gobbler)
 {
-  ACE_Service_Type_Impl *stp = nullptr;
+  ACE_Service_Type_Impl *stp {};
 
   // Note, the only place we need to put a case statement.  This is
   // also the place where we'd put the RTTI tests, if the compiler

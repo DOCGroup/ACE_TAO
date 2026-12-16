@@ -43,7 +43,7 @@ public:
 
 private:
   /// The command builder
-  TAO_Notify_Tests_Command_Builder* cmd_builder_;
+  TAO_Notify_Tests_Command_Builder* cmd_builder_ {};
 };
 
 /**
@@ -98,7 +98,7 @@ protected:
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
   /// The command builder
-  TAO_Notify_Tests_Command_Builder* cmd_builder_;
+  TAO_Notify_Tests_Command_Builder* cmd_builder_ {};
 
   /// Manage activation of periodic suppliers and consumers.
   TAO_Notify_Tests_Activation_Manager* activation_manager_;

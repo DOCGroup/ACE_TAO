@@ -17,7 +17,7 @@ public:
                    int n_iterations,
                    int x, int y,
                    int w, int h,
-                   char const* l = 0);
+                   char const* l = nullptr);
 
   /// Keep track of the progress on each peer
   void sent_request (CORBA::Long id);
@@ -69,7 +69,7 @@ public:
 
 private:
   /// Display the graphics...
-  Progress_Window* window_;
+  Progress_Window* window_ {};
 };
 
 #endif /* PROGRESS_I_H */

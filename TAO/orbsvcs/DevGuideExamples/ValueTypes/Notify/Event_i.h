@@ -23,7 +23,7 @@ public:
 
   ::CORBA::ValueBase * _copy_value () override
   {
-    ::CORBA::ValueBase * ret_val = nullptr;
+    ::CORBA::ValueBase * ret_val {};
     ACE_NEW_THROW_EX (
       ret_val,
       MyEvent_i (

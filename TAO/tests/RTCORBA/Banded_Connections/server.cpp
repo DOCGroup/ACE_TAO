@@ -160,7 +160,7 @@ get_priority_bands (RTCORBA::PriorityBands &bands)
   FILE *file =
     ACE_OS::fopen (bands_file, "r");
 
-  if (file == 0)
+  if (file == nullptr)
     return -1;
 
   ACE_Read_Buffer reader (file, 1);
@@ -231,7 +231,7 @@ create_object (PortableServer::POA_ptr poa,
     orb->object_to_string (server.in ());
 
   // Print ior to the file.
-  if (filename != 0)
+  if (filename != nullptr)
     {
       FILE *output_file =
         ACE_OS::fopen (filename, "w");
@@ -480,7 +480,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Activation with incorrect priority should fail.
       CORBA::Short wrong_priority = 10000;
       object_activation_exception_test (rt_server_declared_poa.in (),
-                                        0,
+                                        nullptr,
                                         wrong_priority);
 
       // Create first servant and register with <client_propagated_poa>.

@@ -115,7 +115,7 @@ ACE_Blob_Reader::receive_reply ()
 {
   ssize_t len;
   char buf [MAX_HEADER_SIZE + 1];
-  char *buf_ptr;
+  char *buf_ptr {};
   size_t bytes_read = 0;
   size_t bytes_left = this->length_;
   size_t offset_left = this->offset_;
@@ -301,23 +301,23 @@ ACE_Blob_Writer::receive_reply ()
 
   // Receive the reply from the server
   size_t num_recvd = 0;
-  ssize_t len = peer ().recv_n (buf, sizeof buf - 1, 0, std::addressof (num_recvd)); // reserve one byte to store the \0
+  ssize_t len = peer ().recv_n (buf, sizeof buf - 1, nullptr, std::addressof (num_recvd)); // reserve one byte to store the \0
   if (len == -1)
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "Error reading header"), -1);
 
   buf [num_recvd] = 0;
 
   // Parse the header
-  char *lasts = 0;
+  char *lasts {};
 
   // First check if this was a valid header -- HTTP/1.0
   char *token = ACE_OS::strtok_r (buf, " \t", std::addressof (lasts));
 
-  if ( (token == 0) || (ACE_OS::strcasecmp (token, "HTTP/1.0") != 0))
+  if ( (token == nullptr) || (ACE_OS::strcasecmp (token, "HTTP/1.0") != 0))
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "Did not receive a HTTP/1.0 response"), -1);
 
   // Get the return code.
-  int return_code = ACE_OS::atoi (ACE_OS::strtok_r (0, " \t", std::addressof (lasts)));
+  int return_code = ACE_OS::atoi (ACE_OS::strtok_r (nullptr, " \t", std::addressof (lasts)));
 
   // Check if the transaction succeeded. The only success codes are in
   // the range of 200-299 (HTTP specification).
@@ -327,7 +327,7 @@ ACE_Blob_Writer::receive_reply ()
     {
       // Something went wrong!
       // Get the description from the header message of what went wrong.
-      char *description = ACE_OS::strtok_r (0, "\n\r", std::addressof (lasts));
+      char *description = ACE_OS::strtok_r (nullptr, "\n\r", std::addressof (lasts));
       ACE_ERROR_RETURN((LM_ERROR, "%p\n", description), -1);
     }
   ACE_NOTREACHED(return 0);

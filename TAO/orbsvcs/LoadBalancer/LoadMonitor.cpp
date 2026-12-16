@@ -150,7 +150,7 @@ get_load_monitor (CORBA::ORB_ptr orb,
 
       if (ACE_OS::strcasecmp (::mtype, ACE_TEXT("CPU")) == 0)
         {
-          TAO_LB_CPU_Load_Average_Monitor * monitor = nullptr;
+          TAO_LB_CPU_Load_Average_Monitor * monitor {};
           ACE_NEW_THROW_EX (monitor,
                             TAO_LB_CPU_Load_Average_Monitor (::location_id,
                                                              ::location_kind),

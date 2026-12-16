@@ -748,7 +748,7 @@ CORBA::Object::tao_object_initialize (CORBA::Object *obj)
         }
     }
 
-  TAO_Stub *objdata = nullptr;
+  TAO_Stub *objdata {};
 
   try
     {
@@ -887,7 +887,7 @@ operator>> (TAO_InputCDR& cdr, CORBA::Object*& x)
 
       // Ownership of type_hint is given to TAO_Stub
       // TAO_Stub will make a copy of mp!
-      TAO_Stub *objdata = nullptr;
+      TAO_Stub *objdata {};
 
       try
         {

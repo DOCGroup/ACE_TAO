@@ -56,7 +56,7 @@ private:
 
   /// The ior of the <Object_Group_Factory> object we shall use to
   /// to obtain an <Object_Group> object.
-  ACE_TCHAR const *group_factory_ior_;
+  ACE_TCHAR const *group_factory_ior_ {};
 
   /// Number of times to invoke @c get_name method on @c Identity
   /// objects.  The default value is 5.

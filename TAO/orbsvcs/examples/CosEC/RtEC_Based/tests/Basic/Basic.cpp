@@ -70,7 +70,7 @@ Basic::init_ORB (int argc, ACE_TCHAR *argv[])
 void
 Basic::init_CosEC ()
 {
-  CosEC_ServantBase *ec = 0;
+  CosEC_ServantBase *ec {};
 
   ACE_NEW_THROW_EX (ec,
                     CosEC_ServantBase (),
@@ -80,7 +80,7 @@ Basic::init_CosEC ()
 
   ec->init (this->root_poa_.in(),
             this->root_poa_.in(),
-            0,0,0);
+            nullptr,nullptr,nullptr);
 
   int retval = ec->activate ();
 

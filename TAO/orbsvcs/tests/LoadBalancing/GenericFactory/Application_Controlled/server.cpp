@@ -21,12 +21,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (lb_server.create_object_group () == -1)
         return 1;
 
-      Basic *basic_servant1;
-      Basic *basic_servant2;
-      Basic *basic_servant3;
-      Basic *basic_servant4;
-      Basic *basic_servant5;
-      Basic *basic_servant6;
+      Basic *basic_servant1 {};
+      Basic *basic_servant2 {};
+      Basic *basic_servant3 {};
+      Basic *basic_servant4 {};
+      Basic *basic_servant5 {};
+      Basic *basic_servant6 {};
 
       ACE_NEW_RETURN (basic_servant1,
                       Basic (lb_server.object_group (),

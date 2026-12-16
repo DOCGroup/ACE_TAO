@@ -73,7 +73,7 @@ protected:
                                       CORBA::Boolean take_ownership = false);
 
   /// The base property of the connection ie. the peer's endpoint
-  TAO_Endpoint *endpoint_;
+  TAO_Endpoint *endpoint_ {};
 
   /// Should the endpoint be used in either direction?
   CORBA::Boolean bidir_flag_;

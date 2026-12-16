@@ -178,7 +178,7 @@ private:
   TAO_ORB_Core * const orb_core_;
 
   /// Transport object reference
-  TAO_Transport* transport_;
+  TAO_Transport* transport_ {};
 
   /// Stores the connection pending state
   bool connection_pending_;

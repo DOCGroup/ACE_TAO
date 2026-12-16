@@ -96,7 +96,7 @@ TAO_FT_IOGR_Property::get_primary (
   TAO_ORB_Core *orb_core = TAO_ORB_Core_instance ();
 
   // Make a stub Object
-  TAO_Stub *stub = nullptr;
+  TAO_Stub *stub {};
 
   // Make a MProfile object for the primary profile alone. So, the
   // size is 1
@@ -302,7 +302,7 @@ TAO_FT_IOGR_Property::get_primary_profile (
           return mprofile.get_profile (i);
         }
     }
-  return 0;
+  return nullptr;
 }
 
 CORBA::Boolean

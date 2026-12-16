@@ -161,7 +161,7 @@ TAO_Offer_Exporter::withdraw_offers ()
 
       CosTrading::OfferIdSeq_var offer_id_seq = this->grab_offerids ();
 
-      if (offer_id_seq.ptr () != 0)
+      if (offer_id_seq.ptr () != nullptr)
         {
           length = offer_id_seq->length ();
           for (CORBA::ULong i = 0; i < length; i++)
@@ -187,7 +187,7 @@ TAO_Offer_Exporter::describe_offers ()
       CORBA::ULong length;
       CosTrading::OfferIdSeq_var offer_id_seq = this->grab_offerids ();
 
-      if (offer_id_seq.ptr () != 0)
+      if (offer_id_seq.ptr () != nullptr)
         {
           length = offer_id_seq->length ();
 
@@ -225,7 +225,7 @@ TAO_Offer_Exporter::modify_offers ()
     {
       CosTrading::OfferIdSeq_var offer_id_seq = this->grab_offerids ();
 
-      if (offer_id_seq.ptr () != 0)
+      if (offer_id_seq.ptr () != nullptr)
         {
           CORBA::ULong length = offer_id_seq->length ();
           CosTrading::PropertyNameSeq del_list;

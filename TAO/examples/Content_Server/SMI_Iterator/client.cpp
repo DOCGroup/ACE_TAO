@@ -132,7 +132,7 @@ int retrieve_data (char const *content_type,
 
   if (connector.connect (file_io,
                          file_addr,
-                         0,
+                         nullptr,
                          ACE_Addr::sap_any,
                          0,
                          O_CREAT | O_TRUNC | O_WRONLY,
@@ -186,7 +186,7 @@ int external_viewer (char const *content_type,
                      char *viewer,
                      size_t length)
 {
-  if (content_type == 0)
+  if (content_type == nullptr)
     return -1;
 
   if (ACE_OS::strcasecmp (content_type, "text/html") == 0)

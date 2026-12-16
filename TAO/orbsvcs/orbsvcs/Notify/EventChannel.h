@@ -178,7 +178,7 @@ private:
 
   /// The default filter factory.
   CosNotifyFilter::FilterFactory_var default_filter_factory_;
-  TAO_Notify_FilterFactory * default_filter_factory_servant_;
+  TAO_Notify_FilterFactory * default_filter_factory_servant_ {};
 
   void release () override;
 };

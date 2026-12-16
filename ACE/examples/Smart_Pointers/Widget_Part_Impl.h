@@ -31,7 +31,7 @@ public:
 
 private:
   /// The widget that contains this part.
-  Widget *owner_;
+  Widget *owner_ {};
 
   /// The name of this part.
   char *name_;

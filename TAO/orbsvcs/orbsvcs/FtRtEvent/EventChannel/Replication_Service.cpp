@@ -19,7 +19,7 @@ namespace FTRTEC
   namespace {
     std::unique_ptr<Replication_Strategy> replication_strategy;
     int threads = 1;
-    Replication_Service* service;
+    Replication_Service* service {};
   }
 
   Replication_Service* Replication_Service::instance()

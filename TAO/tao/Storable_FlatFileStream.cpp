@@ -170,7 +170,7 @@ TAO::Storable_FlatFileStream::open()
 {
   // For now, three flags exist "r", "w",  and "c"
   int flags = 0;
-  char const *fdmode = nullptr;
+  char const *fdmode {};
   if( ACE_OS::strchr(mode_.c_str(), 'r') )
     if( ACE_OS::strchr(mode_.c_str(), 'w') )
       flags = O_RDWR, fdmode = "w+";
@@ -776,7 +776,7 @@ TAO::Storable_FlatFileFactory::get_directory () const
 TAO::Storable_Base *
 TAO::Storable_FlatFileFactory::create_stream (const ACE_CString & file, char const *mode, bool )
 {
-  TAO::Storable_Base *stream = nullptr;
+  TAO::Storable_Base *stream {};
   ACE_CString path = this->directory_ + "/" + file;
   ACE_NEW_RETURN (stream,
                   TAO::Storable_FlatFileStream(path,

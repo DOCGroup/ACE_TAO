@@ -45,13 +45,13 @@ public:
 
   /// Modify a previously registered offer.
   int modify_offer (ACE_WString const &offer_id,
-                    char const *url = 0,
+                    char const *url = nullptr,
                     ACE_URL_Property_Seq const &del = 0,
                     ACE_URL_Property_Seq const &modify = 0);
 
   /// Modify a previously registered offer.
   int modify_offer (ACE_WString const &offer_id,
-                    ACE_WString const *url = 0,
+                    ACE_WString const *url = nullptr,
                     ACE_URL_Property_Seq const &del = 0,
                     ACE_URL_Property_Seq const &modify = 0);
 

@@ -46,7 +46,7 @@ TAO_Notify_StructuredEvent_No_Copy::marshal (TAO_OutputCDR & cdr) const
 TAO_Notify_StructuredEvent *
 TAO_Notify_StructuredEvent_No_Copy::unmarshal (TAO_InputCDR & cdr)
 {
-  TAO_Notify_StructuredEvent * event = nullptr;
+  TAO_Notify_StructuredEvent * event {};
   CosNotification::StructuredEvent body;
   if (cdr >> body)
   {
@@ -58,7 +58,7 @@ TAO_Notify_StructuredEvent_No_Copy::unmarshal (TAO_InputCDR & cdr)
 TAO_Notify_Event *
 TAO_Notify_StructuredEvent_No_Copy::copy () const
 {
-  TAO_Notify_Event * new_event;
+  TAO_Notify_Event * new_event {};
   ACE_NEW_THROW_EX (new_event,
                     TAO_Notify_StructuredEvent (*this->notification_),
                     CORBA::NO_MEMORY ());

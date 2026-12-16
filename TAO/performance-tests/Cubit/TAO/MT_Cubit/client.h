@@ -100,7 +100,7 @@ private:
   Client *high_priority_client_;
 
   /// Array to hold pointers to the low priority tasks.
-  Client **low_priority_client_;
+  Client **low_priority_client_ {};
 
   /// Timer for timing the tests.
   ACE_High_Res_Timer timer_;
@@ -154,7 +154,7 @@ private:
   int argc_;
 
   /// command line argument array.
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 
   /**
    * Create a separate manager for the client.  This allows the use of

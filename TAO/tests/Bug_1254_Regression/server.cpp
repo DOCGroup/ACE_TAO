@@ -54,7 +54,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (parse_args (argc, argv) != 0)
         return 1;
 
-      BlobServerImpl *blob_impl;
+      BlobServerImpl *blob_impl {};
       ACE_NEW_RETURN (blob_impl,
                       BlobServerImpl (orb.in ()),
                       1);

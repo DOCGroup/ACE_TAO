@@ -5,7 +5,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 ACE::HTBP::Environment::Environment (ACE_Configuration *config, int using_registry, ACE_TCHAR const* persistent_file)
   : config_ (config),
     imp_exp_ (0),
-    own_config_ (config != 0)
+    own_config_ (config != nullptr)
 {
   initialize (using_registry,
               persistent_file);
@@ -33,7 +33,7 @@ ACE::HTBP::Environment::clear ()
 int
 ACE::HTBP::Environment::initialize (int use_registry, ACE_TCHAR const* persistent_file)
 {
-  if (this->config_ == 0)
+  if (this->config_ == nullptr)
     {
       int result = -1;
       if (use_registry)
@@ -94,7 +94,7 @@ ACE::HTBP::Environment::open_persistent_config (ACE_TCHAR const* persistent_file
   // do this before trying to open so it isn't leaked if the open fails.
   this->config_ = heap;
   this->own_config_ = true;
-  if (persistent_file == 0)
+  if (persistent_file == nullptr)
     heap->open();
   else
     if (heap->open (persistent_file) != 0)
@@ -167,7 +167,7 @@ ACE::HTBP::Environment::get_proxy_port (unsigned int &proxy_port) const
                                                 ACE_TEXT("proxy_port"),
                                                 port_str);
       if (result == 0)
-        proxy_port = ACE_OS::strtol(port_str.c_str(),0,10);
+        proxy_port = ACE_OS::strtol(port_str.c_str(),nullptr,10);
     }
   return result;
 }

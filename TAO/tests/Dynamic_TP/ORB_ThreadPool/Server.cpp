@@ -90,7 +90,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TAO_DTP_Thread_Pool *pool =
         static_cast<TAO_DTP_Thread_Pool *> (tss.lane_);
 
-      if (pool == 0)
+      if (pool == nullptr)
         {
           ACE_DEBUG ((LM_DEBUG,"Server calling orb->run()\n"));
           orb->run ();

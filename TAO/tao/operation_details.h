@@ -198,7 +198,7 @@ private:
    * The arguments of this operation. Note that the return value is also
    * an argument
    */
-  TAO::Argument **args_;
+  TAO::Argument **args_ {};
 
   /// Number of arguments including the return value
   CORBA::ULong const num_args_;
@@ -207,7 +207,7 @@ private:
   CORBA::Boolean const has_in_args_;
 
   /// The type of exceptions that the operations can throw.
-  TAO::Exception_Data const *ex_data_;
+  TAO::Exception_Data const *ex_data_ {};
 
   /// Count of the exceptions that operations can throw.
   CORBA::ULong const ex_count_;
@@ -225,10 +225,10 @@ private:
 #endif /*TAO_HAS_INTERCEPTORS == 1*/
 
   /// The optional collocated arguments converter
-  TAO::Collocated_Arguments_Converter *cac_;
+  TAO::Collocated_Arguments_Converter *cac_ {};
 
   /// The optional reply dispatcher
-  TAO_Reply_Dispatcher *reply_dispatcher_;
+  TAO_Reply_Dispatcher *reply_dispatcher_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

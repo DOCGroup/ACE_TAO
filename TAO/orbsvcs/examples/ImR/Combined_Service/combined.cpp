@@ -24,7 +24,7 @@ public:
   }
   CORBA::Long process_directive (char const *s) override
   {
-    ACE_ASSERT(s != 0);
+    ACE_ASSERT(s != nullptr);
     ACE_ASSERT (std::strlen(s) > 0);
     return asc_.process_directive (ACE_TEXT_CHAR_TO_TCHAR (s));
   }

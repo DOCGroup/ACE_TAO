@@ -39,7 +39,7 @@ public:
       }
     else
       {
-        this->receive (this->interf_->get_ecs (0, this->active_));
+        this->receive (this->interf_->get_ecs (nullptr, this->active_));
       }
   }
 
@@ -52,13 +52,13 @@ private:
 TAO_MonitorEventChannelFactory::TAO_MonitorEventChannelFactory (char const *name)
   : name_ (name)
 {
-  if (name != 0)
+  if (name != nullptr)
     {
       ACE_CString dir_name (this->name_ + "/");
       ACE_CString stat_name (dir_name +
                              NotifyMonitoringExt::ActiveEventChannelCount);
 
-      EventChannels* event_channels = nullptr;
+      EventChannels* event_channels {};
       ACE_NEW (event_channels,
                EventChannels (this,
                               stat_name,
@@ -71,7 +71,7 @@ TAO_MonitorEventChannelFactory::TAO_MonitorEventChannelFactory (char const *name
       this->stat_names_.push_back (stat_name);
 
       stat_name = dir_name + NotifyMonitoringExt::InactiveEventChannelCount;
-      event_channels = 0;
+      event_channels = nullptr;
       ACE_NEW (event_channels,
                EventChannels (this,
                               stat_name,
@@ -84,7 +84,7 @@ TAO_MonitorEventChannelFactory::TAO_MonitorEventChannelFactory (char const *name
       this->stat_names_.push_back (stat_name);
 
       stat_name = dir_name + NotifyMonitoringExt::ActiveEventChannelNames;
-      event_channels = 0;
+      event_channels = nullptr;
       ACE_NEW (event_channels,
                EventChannels (this,
                               stat_name,
@@ -97,7 +97,7 @@ TAO_MonitorEventChannelFactory::TAO_MonitorEventChannelFactory (char const *name
       this->stat_names_.push_back (stat_name);
 
       stat_name = dir_name + NotifyMonitoringExt::InactiveEventChannelNames;
-      event_channels = 0;
+      event_channels = nullptr;
       ACE_NEW (event_channels,
                EventChannels (this,
                               stat_name,
@@ -110,7 +110,7 @@ TAO_MonitorEventChannelFactory::TAO_MonitorEventChannelFactory (char const *name
       this->stat_names_.push_back (stat_name);
 
       stat_name = dir_name + NotifyMonitoringExt::EventChannelCreationTime;
-      Monitor_Base* timestamp = nullptr;
+      Monitor_Base* timestamp {};
       ACE_NEW (timestamp,
                Timestamp_Monitor (stat_name.c_str ()));
 
@@ -130,7 +130,7 @@ TAO_MonitorEventChannelFactory::TAO_MonitorEventChannelFactory (char const *name
       Monitor_Base* names =
         instance->get (NotifyMonitoringExt::EventChannelFactoryNames);
 
-      if (names == 0)
+      if (names == nullptr)
         {
           stat_name = NotifyMonitoringExt::EventChannelFactoryNames;
           ACE_NEW_THROW_EX (names,
@@ -173,7 +173,7 @@ TAO_MonitorEventChannelFactory::create_named_channel (
   ACE_CString sname (this->name_ + "/");
   sname += name;
 
-  ACE_WRITE_GUARD_RETURN (TAO_SYNCH_RW_MUTEX, guard, this->mutex_, 0);
+  ACE_WRITE_GUARD_RETURN (TAO_SYNCH_RW_MUTEX, guard, this->mutex_, nullptr);
 
   // Make sure the name isn't already used.
   if (this->map_.find (sname) == 0)
@@ -230,7 +230,7 @@ TAO_MonitorEventChannelFactory::create_channel (
   TAO_MonitorEventChannel* mec =
     dynamic_cast<TAO_MonitorEventChannel*> (ec->_servant ());
 
-  if (mec == 0)
+  if (mec == nullptr)
     {
       throw CORBA::INTERNAL ();
     }
@@ -241,7 +241,7 @@ TAO_MonitorEventChannelFactory::create_channel (
   ACE_OS::sprintf(name, "%d", id);
   sname += name;
 
-  ACE_WRITE_GUARD_RETURN (TAO_SYNCH_RW_MUTEX, guard, this->mutex_, 0);
+  ACE_WRITE_GUARD_RETURN (TAO_SYNCH_RW_MUTEX, guard, this->mutex_, nullptr);
 
   // Make sure the name isn't already used.
   if (this->map_.find (sname) == 0)
@@ -265,7 +265,7 @@ TAO_MonitorEventChannelFactory::remove (TAO_Notify_EventChannel* channel)
   TAO_MonitorEventChannel* mec =
     dynamic_cast<TAO_MonitorEventChannel*> (channel);
 
-  if (mec != 0)
+  if (mec != nullptr)
     {
       ACE_WRITE_GUARD (TAO_SYNCH_RW_MUTEX, guard, this->mutex_);
       this->map_.unbind (mec->name ());
@@ -375,7 +375,7 @@ TAO_MonitorEventChannelFactory::get_ecs (
         {
           count++;
 
-          if (names != 0)
+          if (names != nullptr)
             {
               ACE_READ_GUARD_RETURN (TAO_SYNCH_RW_MUTEX,
                                      guard,
@@ -383,7 +383,7 @@ TAO_MonitorEventChannelFactory::get_ecs (
                                      0);
 
               Map::iterator itr (this->map_);
-              Map::value_type* entry = nullptr;
+              Map::value_type* entry {};
 
               while (itr.next (entry))
                 {

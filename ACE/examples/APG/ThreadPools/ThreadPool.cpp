@@ -107,7 +107,7 @@ public:
       {
         ACE_Message_Block *mb = 0;
         ACE_Time_Value tv ((long)MAX_TIMEOUT);
-        tv += ACE_OS::time (0);
+        tv += ACE_OS::time (nullptr);
 
         // Get a message request.
         if (this->getq (mb, std::addressof (tv)) < 0)
@@ -190,7 +190,7 @@ Manager::shut_down ()
   ACE_TRACE ("Manager::shut_down");
   ACE_Unbounded_Queue<Worker *>::ITERATOR iter =
     this->workers_.begin ();
-  Worker **worker_ptr = 0;
+  Worker **worker_ptr {};
   do
     {
       iter.next (worker_ptr);

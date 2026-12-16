@@ -88,7 +88,7 @@ TAO_UIPMC_Connector::make_connection (TAO::Profile_Transport_Resolver *,
     dynamic_cast<TAO_UIPMC_Endpoint *> (desc.endpoint ());
 
   if (uipmc_endpoint == nullptr)
-    return 0;
+    return nullptr;
 
   ACE_INET_Addr const &remote_address =
     uipmc_endpoint->object_addr ();
@@ -112,15 +112,15 @@ TAO_UIPMC_Connector::make_connection (TAO::Profile_Transport_Resolver *,
                       ACE_TEXT ("interface <%s>!\n"),
                       remote_as_string));
         }
-      return 0;
+      return nullptr;
     }
 #endif /* ACE_HAS_IPV6 && ACE_HAS_IPV6_V6ONLY */
 
-  TAO_UIPMC_Connection_Handler *svc_handler = nullptr;
+  TAO_UIPMC_Connection_Handler *svc_handler {};
 
   ACE_NEW_RETURN (svc_handler,
                   TAO_UIPMC_Connection_Handler (this->orb_core ()),
-                  0);
+                  nullptr);
 
   // Make sure that we always do a remove_reference
   ACE_Event_Handler_var svc_handler_auto_ptr (svc_handler);
@@ -200,7 +200,7 @@ TAO_UIPMC_Connector::make_connection (TAO::Profile_Transport_Resolver *,
                       remote_address.get_port_number ()));
         }
 
-      return 0;
+      return nullptr;
     }
 
   // After the handler is opened we can try to obtain the real local address.
@@ -242,7 +242,7 @@ TAO_UIPMC_Connector::make_connection (TAO::Profile_Transport_Resolver *,
                       uipmc_endpoint->port (),
                       ACE_TEXT ("errno")));
 
-      return 0;
+      return nullptr;
     }
 
   // Add the handler to Cache
@@ -263,7 +263,7 @@ TAO_UIPMC_Connector::make_connection (TAO::Profile_Transport_Resolver *,
                       ACE_TEXT ("new connection to cache\n")));
         }
 
-      return 0;
+      return nullptr;
     }
 
   svc_handler_auto_ptr.release ();
@@ -273,16 +273,16 @@ TAO_UIPMC_Connector::make_connection (TAO::Profile_Transport_Resolver *,
 TAO_Profile *
 TAO_UIPMC_Connector::create_profile (TAO_InputCDR &cdr)
 {
-  TAO_Profile *pfile;
+  TAO_Profile *pfile {};
   ACE_NEW_RETURN (pfile,
                   TAO_UIPMC_Profile (this->orb_core ()),
-                  0);
+                  nullptr);
 
   int r = pfile->decode (cdr);
   if (r == -1)
     {
       pfile->_decr_refcnt ();
-      pfile = 0;
+      pfile = nullptr;
     }
 
   return pfile;
@@ -296,7 +296,7 @@ TAO_UIPMC_Connector::make_profile ()
   // or:
   //    host:port/object_key
 
-  TAO_Profile *profile = nullptr;
+  TAO_Profile *profile {};
   ACE_NEW_THROW_EX (profile,
                     TAO_UIPMC_Profile (this->orb_core ()),
                     CORBA::NO_MEMORY (

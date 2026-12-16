@@ -126,7 +126,7 @@ Manager::make_merged_iors ()
   // Get an object reference for the ORBs IORManipultion object!
   CORBA::Object_var IORM =
     this->orb_->resolve_initial_references (TAO_OBJID_IORMANIPULATION,
-                                            0);
+                                            nullptr);
 
   iorm =
     TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in());

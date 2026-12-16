@@ -54,7 +54,7 @@ TAO_Client_Network_Priority_Policy::policy_type ()
 TAO_Client_Network_Priority_Policy *
 TAO_Client_Network_Priority_Policy::clone () const
 {
-  TAO_Client_Network_Priority_Policy *copy = nullptr;
+  TAO_Client_Network_Priority_Policy *copy {};
   ACE_NEW_RETURN (copy,
                   TAO_Client_Network_Priority_Policy (*this),
                   nullptr);
@@ -101,7 +101,7 @@ TAO_Client_Network_Priority_Policy::network_priority_model (
 CORBA::Policy_ptr
 TAO_Client_Network_Priority_Policy::copy ()
 {
-  TAO_Client_Network_Priority_Policy* servant = nullptr;
+  TAO_Client_Network_Priority_Policy* servant {};
   ACE_NEW_THROW_EX (servant,
                     TAO_Client_Network_Priority_Policy (*this),
                     CORBA::NO_MEMORY ());

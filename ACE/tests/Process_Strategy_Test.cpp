@@ -351,7 +351,7 @@ int
 Counting_Service::handle_input (ACE_HANDLE)
 {
   char buf[BUFSIZ];
-  ACE_Time_Value* timeout = nullptr;
+  ACE_Time_Value* timeout {};
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) reading from peer on %H\n"),
@@ -469,7 +469,7 @@ client (void *arg)
   ACE_SOCK_Connector connector;
 
   char buf[BUFSIZ];
-  char const *command = nullptr;
+  char const *command {};
   size_t command_len;
   size_t i;
 

@@ -189,7 +189,7 @@ TAO_ZIOP_Stub::effective_compression_id_list_policy ()
             ACE_TEXT ("TAO_ZIOP_Stub::effective_compression_id_list_policy, ")
             ACE_TEXT ("no clientCompressorIdLevelListPolicy (did not compress).\n")));
         }
-      return 0;
+      return nullptr;
     }
   ::Compression::CompressorIdLevelList &clientList =
     *clientCompressors->compressor_ids ();
@@ -228,7 +228,7 @@ TAO_ZIOP_Stub::effective_compression_id_list_policy ()
             ACE_TEXT ("TAO_ZIOP_Stub::effective_compression_id_list_policy, ")
             ACE_TEXT ("no serverCompressorIdLevelListPolicy (did not compress).\n")));
         }
-      return 0;
+      return nullptr;
     }
   ::Compression::CompressorIdLevelList &serverList =
     *serverCompressors->compressor_ids ();
@@ -262,7 +262,7 @@ TAO_ZIOP_Stub::effective_compression_id_list_policy ()
                         ACE_TEXT ("TAO_ZIOP_Stub::effective_compression_id_list_policy, ")
                         ACE_TEXT ("could not copy clientCompressorIdLevelListPolicy (did not compress).\n")));
                     }
-                  return 0;
+                  return nullptr;
                 }
               ::Compression::CompressorIdLevelList &returningList =
                 *returningCompressors->compressor_ids ();
@@ -321,7 +321,7 @@ TAO_ZIOP_Stub::effective_compression_id_list_policy ()
                   ACE_TEXT ("TAO_ZIOP_Stub::effective_compression_id_list_policy, ")
                   ACE_TEXT("no matching CompressorIdLevelListPolicy (did not compress).\n")));
     }
-  return 0;
+  return nullptr;
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

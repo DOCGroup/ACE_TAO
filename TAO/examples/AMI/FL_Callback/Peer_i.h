@@ -27,7 +27,7 @@ public:
 
 private:
   /// The real implementation
-  Peer_i *peer_;
+  Peer_i *peer_ {};
 };
 
 class Peer_i : public POA_Peer

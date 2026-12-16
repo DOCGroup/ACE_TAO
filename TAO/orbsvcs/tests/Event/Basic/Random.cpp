@@ -193,7 +193,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
             this->suppliers_[k]->_remove_ref ();
           }
         delete[] this->suppliers_;
-        this->suppliers_ = 0;
+        this->suppliers_ = nullptr;
       }
 
       // We destroy now to verify that the callbacks work and do not
@@ -207,7 +207,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
             this->consumers_[k]->_remove_ref ();
           }
         delete[] this->consumers_;
-        this->consumers_ = 0;
+        this->consumers_ = nullptr;
       }
 
       deactivate_servant (&ec_impl);

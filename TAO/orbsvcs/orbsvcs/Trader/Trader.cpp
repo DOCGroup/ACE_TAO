@@ -656,7 +656,7 @@ TAO_Trader_Factory::manufacture_trader ()
   using MT_TRADER = TAO_Trader<ACE_Null_Mutex, ACE_Null_Mutex>;
 #endif /* ACE_HAS_THREADS */
 
-  TAO_TRADER* return_value = nullptr;
+  TAO_TRADER* return_value {};
   int components = static_cast<int> (TAO_Trader_Base::LOOKUP);
 
   if (this->conformance_ >= TAO_TRADER_SIMPLE)
@@ -671,11 +671,11 @@ TAO_Trader_Factory::manufacture_trader ()
   if (this->threadsafe_)
     ACE_NEW_RETURN (return_value,
                     MT_TRADER (static_cast<TAO_Trader_Base::Trader_Components> (components)),
-                    0);
+                    nullptr);
   else
     ACE_NEW_RETURN (return_value,
                     TRADER (static_cast<TAO_Trader_Base::Trader_Components> (components)),
-                    0);
+                    nullptr);
 
   TAO_Import_Attributes_i &import_attributes =
     return_value->import_attributes ();

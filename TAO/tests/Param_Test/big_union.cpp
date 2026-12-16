@@ -40,7 +40,7 @@ Test_Big_Union::dii_req_invoke (CORBA::Request *req)
 
   req->invoke ();
 
-  Param_Test::Big_Union const *tmp = 0;
+  Param_Test::Big_Union const *tmp {};
   req->return_value () >>= tmp;
   this->ret_ = new Param_Test::Big_Union (*tmp);
 

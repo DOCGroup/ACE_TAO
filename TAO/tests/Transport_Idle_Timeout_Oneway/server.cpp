@@ -54,7 +54,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         PortableServer::POA::_narrow (poa_object.in ());
       PortableServer::POAManager_var manager = root_poa->the_POAManager ();
 
-      OnewayIdle_i *impl = nullptr;
+      OnewayIdle_i *impl {};
       ACE_NEW_RETURN (impl, OnewayIdle_i (orb.in ()), 1);
       PortableServer::ServantBase_var owner (impl);
 

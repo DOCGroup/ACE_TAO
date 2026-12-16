@@ -24,7 +24,7 @@
 
 #if defined (ACE_HAS_THREADS)
 
-static ACE_OSTREAM_TYPE *out_stream = 0;
+static ACE_OSTREAM_TYPE *out_stream {};
 static sig_atomic_t done = 0;
 static constexpr size_t NUM_INVOCATIONS = 100;
 static constexpr size_t TASK_COUNT = 130;
@@ -36,7 +36,7 @@ public:
   ~Test_Task () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  int open (void *args = 0) override;
+  int open (void *args = nullptr) override;
   int close (u_long flags = 0) override;
   //FUZZ: enable check_for_lack_ACE_OS
 
@@ -44,7 +44,7 @@ public:
 
   int handle_input (ACE_HANDLE fd) override;
 
-  ACE_Reactor *r_;
+  ACE_Reactor *r_ {};
   size_t handled_;
   static size_t current_count_;
   static size_t done_cnt_;
@@ -247,7 +247,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *[])
       ACE_OS::fclose(out_stream);
 #endif
       ACE_LOG_MSG->clr_flags (ACE_Log_Msg::OSTREAM);
-      ACE_LOG_MSG->msg_ostream (0);
+      ACE_LOG_MSG->msg_ostream (nullptr);
     }
 
   // Bail out here so that we don't call the destructors for the tasks..

@@ -25,7 +25,7 @@ Database_i::set (Test::Index i,
   CORBA::ULong len = seq.length ();
   // CORBA::ULong max = seq.maximum ();
   ACE_Message_Block *mb = seq.mb ();
-  if (mb == 0)
+  if (mb == nullptr)
     {
       this->elements_[i] = seq;
     }
@@ -44,7 +44,7 @@ Database_i::get (Test::Index i)
   if (i >= this->max_range_)
     throw Test::OutOfRange (0, this->max_range_);
 
-  Test::OctetSeq* copy = 0;
+  Test::OctetSeq* copy {};
   ACE_NEW_THROW_EX (copy,
                     Test::OctetSeq (this->elements_[i]),
                     CORBA::NO_MEMORY ());

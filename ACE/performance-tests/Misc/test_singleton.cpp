@@ -58,7 +58,7 @@ Mutex_Singleton *
 Mutex_Singleton::instance ()
 {
   // Acquire the lock every time in.
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, Mutex_Singleton::lock_, 0);
+  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, Mutex_Singleton::lock_, nullptr);
 
   if (Mutex_Singleton::instance_ == 0)
     ACE_NEW_RETURN (Mutex_Singleton::instance_, Mutex_Singleton, 0);
@@ -76,7 +76,7 @@ DC_Singleton::instance ()
   if (DC_Singleton::instance_ == 0)
     {
       // Only lock if instance_ isn't 0.
-      ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, DC_Singleton::lock_, 0);
+      ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, DC_Singleton::lock_, nullptr);
 
       // Perform the Double-Check.
       if (DC_Singleton::instance_ == 0)

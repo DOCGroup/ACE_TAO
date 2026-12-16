@@ -95,7 +95,7 @@ IBM1047_ISO8859::write_string (ACE_OutputCDR &out, ACE_CDR::ULong len, ACE_CDR::
 ACE_CDR::Boolean
 IBM1047_ISO8859::write_char_array (ACE_OutputCDR &out, ACE_CDR::Char const *x, ACE_CDR::ULong len)
 {
-  char *buf;
+  char *buf {};
 
   if (this->adjust (out, len, 1, buf) == 0)
     {

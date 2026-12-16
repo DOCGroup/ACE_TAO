@@ -54,7 +54,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 void
 dump_node (BaseNode* bn, int indent)
 {
-  if (bn == 0)
+  if (bn == nullptr)
     {
       return;
     }
@@ -67,7 +67,7 @@ dump_node (BaseNode* bn, int indent)
       int i = indent;
       for (; i != 0; --i) ACE_DEBUG ((LM_DEBUG, "  "));
 
-      if (sn != 0)
+      if (sn != nullptr)
         {
           ACE_DEBUG ((LM_DEBUG, "%x <StringNode> %C\n",
                      bn,

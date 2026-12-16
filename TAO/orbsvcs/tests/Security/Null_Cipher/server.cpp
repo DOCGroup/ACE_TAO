@@ -3,7 +3,7 @@
 #include "Foo_i.h"
 #include "ace/SString.h"
 
-ACE_TCHAR const *ior_output_file = 0;
+ACE_TCHAR const *ior_output_file {};
 const char *cert_file = "cacert.pem";
 
 int
@@ -57,7 +57,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (parse_args (argc, argv) != 0)
         return 1;
 
-      Foo_i *server_impl = 0;
+      Foo_i *server_impl {};
 
       ACE_NEW_RETURN (server_impl,
                       Foo_i (orb.in ()),

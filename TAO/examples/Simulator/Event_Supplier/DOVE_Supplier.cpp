@@ -30,7 +30,7 @@ DOVE_Supplier::DOVE_Supplier ()
   ACE_NEW (internal_DOVE_Supplier_ptr_,
            Internal_DOVE_Supplier (this));
 
-  if (internal_DOVE_Supplier_ptr_ == 0)
+  if (internal_DOVE_Supplier_ptr_ == nullptr)
     {
       ACE_ERROR ((LM_ERROR,
                   "DOVE_Supplier::DOVE_Supplier internal "
@@ -112,11 +112,11 @@ DOVE_Supplier::connect (char const *MIB_name,
     }
 
   // Grab the default RT_Info settings if others were not provided.
-  if (pod_rt_info == 0)
+  if (pod_rt_info == nullptr)
     {
       // Get the default singleton if we were not passed the data
       pod_rt_info = DOVE_Supplier::pod_rt_info_instance ();
-      if (pod_rt_info == 0)
+      if (pod_rt_info == nullptr)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              " (%P|%t) Unable to obtain"
@@ -126,7 +126,7 @@ DOVE_Supplier::connect (char const *MIB_name,
     }
 
   // Save the passed MIB name
-  MIB_name_ = (MIB_name == 0) ? "MIB_unknown" : MIB_name;
+  MIB_name_ = (MIB_name == nullptr) ? "MIB_unknown" : MIB_name;
 
   // Create a new connection parameters structure.
   Connection_Params * cp_temp = 0;
@@ -134,8 +134,8 @@ DOVE_Supplier::connect (char const *MIB_name,
 
   // Populate the known fields of the new connection params struct.
   cp_temp->pod_rt_info_ = *pod_rt_info;
-  cp_temp->es_name_ = (es_name == 0) ?  "EventService" : es_name;
-  cp_temp->ss_name_ = (ss_name == 0) ?  "ScheduleService" : ss_name;
+  cp_temp->es_name_ = (es_name == nullptr) ?  "EventService" : es_name;
+  cp_temp->ss_name_ = (ss_name == nullptr) ?  "ScheduleService" : ss_name;
 
   // Allocate a new connection parameters pointer array.
   // Cannot use ACE_NEW_RETURN here, as we need to clean up
@@ -315,7 +315,7 @@ DOVE_Supplier::get_Scheduler ()
     }
   catch (CORBA::Exception const &)
     {
-      current_connection_params_->scheduler_var_ = 0;
+      current_connection_params_->scheduler_var_ = nullptr;
       ACE_ERROR_RETURN ((LM_ERROR,
                          "DOVE_Supplier::get_Scheduler: "
                          "error while resolving scheduler %s\n",
@@ -428,11 +428,11 @@ DOVE_Supplier::connect_Supplier ()
 ACE_Scheduler_Factory::POD_RT_Info *
 DOVE_Supplier::pod_rt_info_instance ()
 {
-  if (DOVE_Supplier::pod_rt_info_instance_ == 0)
+  if (DOVE_Supplier::pod_rt_info_instance_ == nullptr)
     {
       ACE_NEW_RETURN (DOVE_Supplier::pod_rt_info_instance_,
                       ACE_Scheduler_Factory::POD_RT_Info,
-                      0);
+                      nullptr);
 
       // Set up the default data.
       DOVE_Supplier::pod_rt_info_instance_->entry_point = "ABC";

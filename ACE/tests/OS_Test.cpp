@@ -958,7 +958,7 @@ strsignal_test ()
 
   int test_status = 0;
 
-  char const* result = nullptr;
+  char const* result {};
 
   for (int i=-1; i < (ACE_NSIG + 1); ++i)
     {

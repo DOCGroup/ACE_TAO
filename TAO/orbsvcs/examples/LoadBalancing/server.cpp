@@ -192,7 +192,7 @@ join_object_group (CORBA::ORB_ptr orb,
         }
     }
 
-  StockFactory * stockfactory_impl;
+  StockFactory * stockfactory_impl {};
   ACE_NEW_THROW_EX (stockfactory_impl,
                     StockFactory (orb, number),
                     CORBA::NO_MEMORY ());
@@ -214,7 +214,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      ORBInitializer *initializer = 0;
+      ORBInitializer *initializer {};
       ACE_NEW_RETURN (initializer,
                       ORBInitializer,
                       -1);  // No exceptions yet!
@@ -251,7 +251,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CosLoadBalancing::LoadManager_var load_manager =
         CosLoadBalancing::LoadManager::_narrow (lm_object.in ());
 
-      RPS_Monitor * monitor_servant;
+      RPS_Monitor * monitor_servant {};
       ACE_NEW_THROW_EX (monitor_servant,
                         RPS_Monitor (initializer->interceptor ()),
                         CORBA::NO_MEMORY ());

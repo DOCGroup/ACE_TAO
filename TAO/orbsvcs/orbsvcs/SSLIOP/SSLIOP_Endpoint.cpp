@@ -171,14 +171,14 @@ TAO_SSLIOP_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
 TAO_Endpoint *
 TAO_SSLIOP_Endpoint::duplicate ()
 {
-  TAO_SSLIOP_Endpoint *endpoint = nullptr;
+  TAO_SSLIOP_Endpoint *endpoint {};
 
   // @@ We need to set the priority of the newly formed endpoint. It
   // shouldnt be a problem as long as SSL is not used with RTCORBA.
   ACE_NEW_RETURN (endpoint,
                   TAO_SSLIOP_Endpoint (std::addressof (this->ssl_component_),
-                                         0),
-                  0);
+                                         nullptr),
+                  nullptr);
 
   if (this->credentials_set_)
     endpoint->set_sec_attrs (this->qop_,this->trust_, this->credentials_.in());
@@ -341,13 +341,13 @@ TAO_SSLIOP_Synthetic_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint
 TAO_Endpoint *
 TAO_SSLIOP_Synthetic_Endpoint::duplicate ()
 {
-  TAO_SSLIOP_Synthetic_Endpoint *endpoint = nullptr;
+  TAO_SSLIOP_Synthetic_Endpoint *endpoint {};
 
   // @@ We need to set the priority of the newly formed endpoint. It
   // shouldnt be a problem as long as SSL is not used with RTCORBA.
   ACE_NEW_RETURN (endpoint,
                   TAO_SSLIOP_Synthetic_Endpoint (&(this->ssl_component ())),
-                  0);
+                  nullptr);
 
   if (this->credentials_set())
     endpoint->set_sec_attrs (this->qop (),this->trust (), this->credentials ());

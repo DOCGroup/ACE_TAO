@@ -39,7 +39,7 @@ public:
 
   /// Where the real work is done:
   virtual int handle_timeout (ACE_Time_Value const& tv,
-                              void const *arg = 0);
+                              void const *arg = nullptr);
 
 private:
   using inherited = ACE_NT_Service;

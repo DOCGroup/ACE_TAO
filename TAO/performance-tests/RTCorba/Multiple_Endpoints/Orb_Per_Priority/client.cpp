@@ -38,7 +38,7 @@ public:
   int svc () override;
 
 private:
-  CORBA::ORB_ptr orb_;
+  CORBA::ORB_ptr orb_ {};
 
   /// Server reference used for invocations.
   Test_var server_;
@@ -53,8 +53,8 @@ private:
   ACE_Throughput_Stats throughput_;
   // Keep throughput statistics on a per-thread basis
 
-  ACE_Barrier *before_connection_;
-  ACE_Barrier *after_connection_;
+  ACE_Barrier *before_connection_ {};
+  ACE_Barrier *after_connection_ {};
 };
 
 const ACE_TCHAR *ior_base = ACE_TEXT("file://test.ior");

@@ -126,7 +126,7 @@ private:
   ACE_Message_Block mb;
 
   /// Protocol object corresponding to the transport protocol selected.
-  TAO_AV_Protocol_Object *protocol_object_;
+  TAO_AV_Protocol_Object *protocol_object_ {};
 };
 
 using CLIENT = ACE_Unmanaged_Singleton<Client, ACE_Null_Mutex>;

@@ -16,7 +16,7 @@ Server<Servant>::Server ()
   , naming_ (0)
   , ins_ (0)
 {
-  Servant *tmp = 0;
+  Servant *tmp {};
   ACE_NEW_THROW_EX (tmp,
                     Servant (),
                     CORBA::NO_MEMORY ());

@@ -26,7 +26,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         break;
 
       case 't':
-        threads = ACE_OS::strtoul (get_opts.opt_arg (), 0, 10);
+        threads = ACE_OS::strtoul (get_opts.opt_arg (), nullptr, 10);
         break;
 
       case '?':
@@ -104,7 +104,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         root_goa->create_id_for_reference (obj.in ());
 
       // Activate UIPMC Object.
-      UIPMC_Object_Impl* uipmc_impl;
+      UIPMC_Object_Impl* uipmc_impl {};
       ACE_NEW_RETURN (uipmc_impl,
                       UIPMC_Object_Impl (orb.in (), threads),
                       -1);

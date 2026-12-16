@@ -40,12 +40,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO::PG_FactoryRegistry::PG_FactoryRegistry (char const *name)
   : identity_ (name)
-  , orb_ (0)
-  , poa_ (0)
-  , object_id_ (0)
-  , this_obj_ (0)
+  , orb_ (nullptr)
+  , poa_ (nullptr)
+  , object_id_ (nullptr)
+  , this_obj_ (nullptr)
   , ns_name_("")
-  , naming_context_(0)
+  , naming_context_(nullptr)
   , this_name_(1)
   , quit_on_idle_(0)
   , quit_state_(LIVE)
@@ -271,7 +271,7 @@ void TAO::PG_FactoryRegistry::register_factory (
 {
   METHOD_ENTRY(TAO::PG_FactoryRegistry::register_factory);
 
-  RoleInfo * role_info = nullptr;
+  RoleInfo * role_info {};
   std::unique_ptr<RoleInfo> safe_entry;
   if (this->registry_.find(role, role_info) != 0)
     {
@@ -336,7 +336,7 @@ void TAO::PG_FactoryRegistry::unregister_factory (char const *role, PortableGrou
 {
   METHOD_ENTRY(TAO::PG_FactoryRegistry::unregister_factory);
 
-  RoleInfo * role_info = nullptr;
+  RoleInfo * role_info {};
   if (this->registry_.find(role, role_info) == 0)
   {
     PortableGroup::FactoryInfos & infos = role_info->infos_;
@@ -422,7 +422,7 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_role (char const *role)
 {
   METHOD_ENTRY(TAO::PG_FactoryRegistry::unregister_factory_by_role);
 
-  RoleInfo * role_info = nullptr;
+  RoleInfo * role_info {};
   if (this->registry_.unbind(role, role_info) == 0)
   {
     ORBSVCS_DEBUG(( LM_DEBUG,
@@ -539,7 +539,7 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (PortableGroup::Loc
       this->identity_.c_str(),
       emptyRoles[nRole].c_str()
       ));
-    RoleInfo * role_info;
+    RoleInfo * role_info {};
     if (this->registry_.unbind(emptyRoles[nRole], role_info) == 0)
     {
       delete role_info;
@@ -582,7 +582,7 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (PortableGroup::Loc
     CORBA::NO_MEMORY (TAO::VMCID, CORBA::COMPLETED_NO));
 
 
-  RoleInfo * role_info = nullptr;
+  RoleInfo * role_info {};
   if (this->registry_.find(role, role_info) == 0)
   {
     type_id =  CORBA::string_dup(role_info->type_id_.c_str());

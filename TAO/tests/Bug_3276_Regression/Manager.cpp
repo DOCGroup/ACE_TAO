@@ -5,8 +5,8 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 
-ACE_TCHAR const *control_ior = nullptr;
-ACE_TCHAR const *proxy_ior = nullptr;
+ACE_TCHAR const *control_ior {};
+ACE_TCHAR const *proxy_ior {};
 
 int
 parse_args (int argc, ACE_TCHAR * argv[])
@@ -188,7 +188,7 @@ Manager::init (int argc, ACE_TCHAR * argv[])
 int
 Manager::activate_servant ()
 {
-  Servant_Locator *tmp = nullptr;
+  Servant_Locator *tmp {};
 
   ACE_NEW_THROW_EX (tmp,
                     Servant_Locator,

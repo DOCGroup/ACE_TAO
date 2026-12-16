@@ -50,7 +50,7 @@ TAO_Log_Constraint_Visitor::evaluate_constraint (ETCL_Constraint* root)
   this->queue_.reset ();
 
   // Evaluate the constraint in root_;
-  if (root != 0)
+  if (root != nullptr)
     {
       if ((root->accept (this) == 0) &&
           (! this->queue_.is_empty ()))
@@ -85,7 +85,7 @@ TAO_Log_Constraint_Visitor::visit_identifier (ETCL_Identifier *ident)
 
   if (this->property_lookup_.find (key, any) == 0)
     {
-      if (any.impl() != 0)
+      if (any.impl() != nullptr)
         {
           this->queue_.enqueue_head (TAO_ETCL_Literal_Constraint (std::addressof (any)));
           return_value = 0;
@@ -177,7 +177,7 @@ TAO_Log_Constraint_Visitor::visit_union_pos (
                       TAO_OutputCDR cdr;
                       cdr.write_ulong ((CORBA::ULong) disc_val);
                       TAO_InputCDR in_cdr (cdr);
-                      TAO::Unknown_IDL_Type *unk = nullptr;
+                      TAO::Unknown_IDL_Type *unk {};
                       ACE_NEW_RETURN (unk,
                                       TAO::Unknown_IDL_Type (disc_tc.in (),
                                                              in_cdr),
@@ -250,7 +250,7 @@ TAO_Log_Constraint_Visitor::visit_union_pos (
           // union member value on the queue. Otherwise, we want
           // the member value in current_member_ while we visit
           // the nested component.
-          if (nested == 0)
+          if (nested == nullptr)
             {
               TAO_ETCL_Literal_Constraint lit (this->current_member_.ptr ());
               this->queue_.enqueue_head (lit);
@@ -384,7 +384,7 @@ TAO_Log_Constraint_Visitor::visit_component_assoc (
       return 0;
     }
 
-  CORBA::Any *any_ptr = nullptr;
+  CORBA::Any *any_ptr {};
   ACE_NEW_RETURN (any_ptr,
                   CORBA::Any (any),
                   -1);
@@ -556,7 +556,7 @@ TAO_Log_Constraint_Visitor::visit_component (
       TAO_ETCL_Literal_Constraint id;
       this->queue_.dequeue_head (id);
 
-      CORBA::Any *any_ptr = nullptr;
+      CORBA::Any *any_ptr {};
       ACE_NEW_RETURN (any_ptr,
                       CORBA::Any,
                       -1);
@@ -898,7 +898,7 @@ TAO_Log_Constraint_Visitor::visit_twiddle (
           this->queue_.dequeue_head (right);
           CORBA::Boolean result =
             (ACE_OS::strstr ((char const *) left,
-                             (char const *) right) != 0);
+                             (char const *) right) != nullptr);
           this->queue_.enqueue_head (TAO_ETCL_Literal_Constraint (result));
           return_value = 0;
         }
@@ -930,7 +930,7 @@ TAO_Log_Constraint_Visitor::visit_in (
 
           if (bag.expr_type () == ETCL_COMPONENT)
             {
-              CORBA::Any_ptr any_ptr = 0;
+              CORBA::Any_ptr any_ptr = nullptr;
               ACE_NEW_RETURN (any_ptr,
                               CORBA::Any,
                               -1);
@@ -1179,7 +1179,7 @@ TAO_Log_Constraint_Visitor::any_does_contain (
     CORBA::Any const *any,
     TAO_ETCL_Literal_Constraint &item)
 {
-  CORBA::Any const *result = nullptr;
+  CORBA::Any const *result {};
 
   *any >>= result;
 

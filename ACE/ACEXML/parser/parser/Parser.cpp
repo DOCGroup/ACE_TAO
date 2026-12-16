@@ -82,7 +82,7 @@ ACEXML_Parser::initialize(ACEXML_InputSource* input)
 void
 ACEXML_Parser::parse (ACEXML_Char const *systemId)
 {
-  ACEXML_InputSource* input = 0;
+  ACEXML_InputSource* input {};
   ACE_NEW (input, ACEXML_InputSource (systemId));
   this->parse (input);
 }
@@ -90,16 +90,16 @@ ACEXML_Parser::parse (ACEXML_Char const *systemId)
 void
 ACEXML_Parser::parse (ACEXML_InputSource *input)
 {
-  if (input == 0)
+  if (input == nullptr)
     {
       this->fatal_error(ACE_TEXT ("Invalid input source"));
     }
-  if (this->content_handler_ == 0)
+  if (this->content_handler_ == nullptr)
     {
       this->fatal_error (ACE_TEXT ("No content handlers defined. Exiting.."));
     }
 
-  if (this->validate_ && this->dtd_handler_ == 0)
+  if (this->validate_ && this->dtd_handler_ == nullptr)
     {
       this->fatal_error (ACE_TEXT ("No DTD handlers defined. Exiting.."));
     }
@@ -216,7 +216,7 @@ ACEXML_Parser::parse_doctypedecl ()
     }
 
   this->doctype_ = this->parse_name ();
-  if (this->doctype_ == 0)
+  if (this->doctype_ == nullptr)
     {
       this->fatal_error(ACE_TEXT ("Invalid DOCTYPE name"));
     }
@@ -308,8 +308,8 @@ int
 ACEXML_Parser::parse_external_dtd ()
 {
   this->ref_state_ = ACEXML_ParserInt::IN_EXT_DTD;
-  ACEXML_Char* publicId = 0;
-  ACEXML_Char* systemId = 0;
+  ACEXML_Char* publicId {};
+  ACEXML_Char* systemId {};
   if (this->parse_external_id (publicId, systemId) != 0)
     {
       this->fatal_error (ACE_TEXT ("Error in parsing ExternalID"));
@@ -318,7 +318,7 @@ ACEXML_Parser::parse_external_dtd ()
     {
       ACEXML_Char* uri = this->normalize_systemid (systemId);
       std::unique_ptr<ACEXML_Char[]> cleanup_uri (uri);
-      ACEXML_InputSource* ip = 0;
+      ACEXML_InputSource* ip {};
       if (this->entity_resolver_)
         {
           ip = this->entity_resolver_->resolveEntity (publicId,
@@ -607,7 +607,7 @@ int
 ACEXML_Parser::parse_external_id (ACEXML_Char *&publicId,
                                   ACEXML_Char *&systemId)
 {
-  publicId = systemId = 0;
+  publicId = systemId = nullptr;
   ACEXML_Char nextch = this->get ();
   ACEXML_Char fwd = 0;
   switch (nextch)
@@ -656,17 +656,17 @@ ACEXML_Parser::parse_external_id (ACEXML_Char *&publicId,
 ACEXML_Char*
 ACEXML_Parser::normalize_systemid (ACEXML_Char const *systemId)
 {
-  if (ACE_OS::strstr (systemId, ACE_TEXT("ftp://")) != 0 ||
-      ACE_OS::strstr (systemId, ACE_TEXT ("http://")) != 0 ||
-      ACE_OS::strstr (systemId, ACE_TEXT ("file://")) != 0)
+  if (ACE_OS::strstr (systemId, ACE_TEXT("ftp://")) != nullptr ||
+      ACE_OS::strstr (systemId, ACE_TEXT ("http://")) != nullptr ||
+      ACE_OS::strstr (systemId, ACE_TEXT ("file://")) != nullptr)
     return 0;
   else
     {
-      ACEXML_Char* normalized_uri = 0;
+      ACEXML_Char* normalized_uri {};
       ACEXML_Char const* baseURI = this->current_->getLocator()->getSystemId();
       ACE_ASSERT (baseURI);
-      ACEXML_Char const* temp = 0;
-      if (ACE_OS::strstr (baseURI, ACE_TEXT ("http://")) != 0)
+      ACEXML_Char const* temp {};
+      if (ACE_OS::strstr (baseURI, ACE_TEXT ("http://")) != nullptr)
         {
           // baseURI is a HTTP URL and systemId is relative. Note that this
           // is not compliant with RFC2396. Caveat Emptor !
@@ -701,12 +701,12 @@ ACEXML_Parser::parse_element (int is_root)
 {
   // Parse STag.
   ACEXML_Char const *startname = this->parse_name ();
-  if (startname == 0)
+  if (startname == nullptr)
     {
       this->fatal_error (ACE_TEXT ("Unexpected end-of-file"));
       return;
     }
-  if (is_root && this->doctype_ != 0
+  if (is_root && this->doctype_ != nullptr
       && ACE_OS::strcmp (startname, this->doctype_) != 0)
     {
       this->fatal_error (ACE_TEXT ("Root element different from DOCTYPE"));
@@ -717,8 +717,8 @@ ACEXML_Parser::parse_element (int is_root)
   int ns_flag = 0;   // Push only one namespace context onto the stack
                      // if there are multiple namespaces declared.
 
-  ACEXML_Char const* ns_uri = 0;
-  ACEXML_Char const* ns_lname = 0; // namespace URI and localName
+  ACEXML_Char const* ns_uri {};
+  ACEXML_Char const* ns_lname {}; // namespace URI and localName
   for (int start_element_done = 0; start_element_done == 0;)
     {
       ch = this->skip_whitespace ();
@@ -760,10 +760,10 @@ ACEXML_Parser::parse_element (int is_root)
             start_element_done = 1;
             break;
           default:
-            ACEXML_Char *attvalue = 0;
+            ACEXML_Char *attvalue {};
             ACEXML_Char *attname = this->parse_name (ch);
 
-            if (attname == 0 ||
+            if (attname == nullptr ||
                 this->skip_equal () != 0 ||
                 this->parse_attvalue (attvalue) != 0)
               {
@@ -785,7 +785,7 @@ ACEXML_Parser::parse_element (int is_root)
                       }
 
                     ACEXML_Char* name = ACE_OS::strchr (attname, ':');
-                    ACEXML_Char const* ns_name = (name == 0)?
+                    ACEXML_Char const* ns_name = (name == nullptr)?
                                                  empty_string:name+1;
                     if (this->xml_namespace_.declarePrefix (ns_name,
                                                             attvalue) == -1)
@@ -844,7 +844,7 @@ ACEXML_Parser::parse_content (ACEXML_Char const *startname,
                               ACEXML_Char const *&ns_uri,
                               ACEXML_Char const*& ns_lname, int ns_flag)
 {
-  ACEXML_Char *cdata;
+  ACEXML_Char *cdata {};
   size_t cdata_length = 0;
 
   // Parse element contents.
@@ -897,7 +897,7 @@ ACEXML_Parser::parse_content (ACEXML_Char const *startname,
                   {
                     this->get ();       // consume '/'
                     ACEXML_Char* endname = this->parse_name ();
-                    if (endname == 0 ||
+                    if (endname == nullptr ||
                         ACE_OS::strcmp (startname, endname) != 0)
                       {
                         this->fatal_error(ACE_TEXT ("Name in ETag doesn't ")
@@ -1010,7 +1010,7 @@ ACEXML_Parser::parse_cdata ()
 
   ACEXML_Char ch;
   int datalen = 0;
-  ACEXML_Char *cdata = 0;
+  ACEXML_Char *cdata {};
   while (1)
     {
       ch = this->get ();
@@ -1061,7 +1061,7 @@ ACEXML_Parser::parse_entity_decl ()
     }
 
   ACEXML_Char *entity_name = this->parse_name ();
-  if (entity_name == 0)
+  if (entity_name == nullptr)
     {
       this->fatal_error (ACE_TEXT ("Invalid entity name"));
     }
@@ -1074,7 +1074,7 @@ ACEXML_Parser::parse_entity_decl ()
   int retval = 0;
   if (nextch == '\'' || nextch == '"')
     {
-      ACEXML_Char *entity_value = 0;
+      ACEXML_Char *entity_value {};
       if (this->parse_entity_value (entity_value) != 0)
         {
           this->fatal_error(ACE_TEXT ("Invalid EntityValue"));
@@ -1100,7 +1100,7 @@ ACEXML_Parser::parse_entity_decl ()
       ACEXML_Char *systemid = 0, *publicid = 0;
 
       this->parse_external_id (publicid, systemid);
-      if (systemid == 0)
+      if (systemid == nullptr)
         {
           this->fatal_error(ACE_TEXT ("Invalid SystemLiteral"));
         }
@@ -1178,7 +1178,7 @@ ACEXML_Parser::parse_attlist_decl ()
     }
 
   ACEXML_Char *element_name = this->parse_name ();
-  if (element_name == 0)
+  if (element_name == nullptr)
     {
       this->fatal_error(ACE_TEXT ("Invalid element Name in attlistDecl"));
     }
@@ -1261,7 +1261,7 @@ ACEXML_Parser::parse_attname ()
 {
   // Parse attribute name
   ACEXML_Char *att_name = this->parse_name ();
-  if (att_name == 0)
+  if (att_name == nullptr)
     {
       this->fatal_error(ACE_TEXT ("Invalid AttName"));
     }
@@ -1273,7 +1273,7 @@ ACEXML_Parser::parse_defaultdecl ()
 {
   // DefaultDecl ::=  '#REQUIRED' | '#IMPLIED' | (('#FIXED' S)? AttValue)
   ACEXML_Char nextch = this->peek ();
-  ACEXML_Char *fixed_attr = 0;
+  ACEXML_Char *fixed_attr {};
   switch (nextch)
     {
       case '#':
@@ -1496,7 +1496,7 @@ ACEXML_Parser::parse_atttype ()
             do {
               this->skip_whitespace_count();
               ACEXML_Char *notation_name = this->parse_name ();
-              if (notation_name == 0)
+              if (notation_name == nullptr)
                 {
                   this->fatal_error(ACE_TEXT ("Invalid notation name"));
                 }
@@ -1517,7 +1517,7 @@ ACEXML_Parser::parse_atttype ()
         do {
           this->skip_whitespace_count();
           ACEXML_Char *token_name = this->parse_nmtoken ();
-          if (token_name == 0)
+          if (token_name == nullptr)
             {
               this->fatal_error(ACE_TEXT ("Invalid enumeration name"));
             }
@@ -1554,7 +1554,7 @@ ACEXML_Parser::parse_notation_decl ()
                          ACE_TEXT (" and notation name"));
     }
   ACEXML_Char *notation = this->parse_name ();
-  if (notation == 0)
+  if (notation == nullptr)
     {
       this->fatal_error(ACE_TEXT ("Invalid Notation name"));
     }
@@ -1618,7 +1618,7 @@ ACEXML_Parser::parse_element_decl ()
                          ACE_TEXT (" and element name"));
     }
   ACEXML_Char *element_name = this->parse_name ();
-  if (element_name == 0)
+  if (element_name == nullptr)
     {
       this->fatal_error (ACE_TEXT ("Invalid element name"));
     }
@@ -1746,7 +1746,7 @@ ACEXML_Parser::parse_child (int skip_open_paren)
           this->check_for_PE_reference ();
           // must be an element name here.
           ACEXML_Char *subelement = this->parse_name ();
-          if (subelement == 0)
+          if (subelement == nullptr)
             {
               this->fatal_error(ACE_TEXT ("Invalid subelement name"));
             }
@@ -1869,7 +1869,7 @@ ACEXML_Parser::parse_char_reference (ACEXML_Char *buf, size_t& len)
   if (ch != ';' || !more_digit)
     return -1;
   buf[i] = 0;
-  ACEXML_UCS4 sum = (ACEXML_UCS4) ACE_OS::strtol (buf, 0, (hex ? 16 : 10));
+  ACEXML_UCS4 sum = (ACEXML_UCS4) ACE_OS::strtol (buf, nullptr, (hex ? 16 : 10));
   // [WFC: Legal Character]
   if (!this->isChar (sum))
     return -1;
@@ -1898,7 +1898,7 @@ ACEXML_Parser::parse_reference_name ()
 {
   ACEXML_Char ch = this->get ();
   if (!this->isLetter (ch) && (ch != '_' && ch != ':'))
-    return 0;
+    return nullptr;
   while (ch) {
     this->alt_stack_.grow (ch);
     ch = this->peek ();
@@ -1907,7 +1907,7 @@ ACEXML_Parser::parse_reference_name ()
     ch = this->get ();
   };
   if (ch != ';')
-    return 0;
+    return nullptr;
   ch = this->get();
   return this->alt_stack_.freeze ();
 }
@@ -1991,7 +1991,7 @@ int
 ACEXML_Parser::parse_entity_reference ()
 {
   ACEXML_Char* replace = this->parse_reference_name ();
-  if (replace == 0)
+  if (replace == nullptr)
     {
       this->fatal_error (ACE_TEXT ("Invalid Reference name"));
     }
@@ -2044,8 +2044,8 @@ ACEXML_Parser::parse_entity_reference ()
       this->fatal_error (ACE_TEXT ("Undeclared Entity reference"));
     }
 
-  ACEXML_Char* systemId = 0;
-  ACEXML_Char* publicId = 0;
+  ACEXML_Char* systemId {};
+  ACEXML_Char* publicId {};
   if (!entity)
     {
       if (this->external_GE_.resolve_entity (replace, systemId, publicId) < 0)
@@ -2085,7 +2085,7 @@ ACEXML_Parser::parse_entity_reference ()
     {
       ACEXML_Char* uri = this->normalize_systemid (systemId);
       std::unique_ptr<ACEXML_Char[]> cleanup_uri (uri);
-      ACEXML_InputSource* ip = 0;
+      ACEXML_InputSource* ip {};
       if (this->entity_resolver_)
         {
           ip = this->entity_resolver_->resolveEntity (publicId,
@@ -2117,7 +2117,7 @@ int
 ACEXML_Parser::parse_PE_reference ()
 {
   ACEXML_Char* replace = this->parse_reference_name ();
-  if (replace == 0)
+  if (replace == nullptr)
     {
       this->fatal_error (ACE_TEXT ("Invalid PEReference name"));
     }
@@ -2133,8 +2133,8 @@ ACEXML_Parser::parse_PE_reference ()
       this->fatal_error (ACE_TEXT ("Undefined Internal PEReference"));
     }
 
-  ACEXML_Char* systemId = 0;
-  ACEXML_Char* publicId = 0;
+  ACEXML_Char* systemId {};
+  ACEXML_Char* publicId {};
   if (!entity && this->validate_)
     {
       if (this->external_PE_.resolve_entity (replace, systemId, publicId) < 0)
@@ -2178,7 +2178,7 @@ ACEXML_Parser::parse_PE_reference ()
     {
       ACEXML_Char* uri = this->normalize_systemid (systemId);
       std::unique_ptr<ACEXML_Char[]> cleanup_uri (uri);
-      ACEXML_InputSource* ip = 0;
+      ACEXML_InputSource* ip {};
       if (this->entity_resolver_)
         {
           ip = this->entity_resolver_->resolveEntity (publicId,
@@ -2297,7 +2297,7 @@ ACEXML_Parser::parse_name (ACEXML_Char ch)
   if (ch == 0)
     ch = this->get ();
   if (!this->isLetter (ch) && ch != '_' && ch != ':')
-    return 0;
+    return nullptr;
   while (ch) {
     this->obstack_.grow (ch);
     ch = this->peek ();
@@ -2314,7 +2314,7 @@ ACEXML_Parser::parse_nmtoken (ACEXML_Char ch)
   if (ch == 0)
     ch = this->get ();
   if (!this->isNameChar (ch))
-    return 0;
+    return nullptr;
   while (ch) {
     this->obstack_.grow (ch);
     ch = this->peek ();
@@ -2480,7 +2480,7 @@ ACEXML_Parser::prefix_mapping (ACEXML_Char const *prefix, ACEXML_Char const *uri
 {
   if (this->namespaces_)
     {
-      ACEXML_Char const* temp = (prefix == 0) ? empty_string : prefix;
+      ACEXML_Char const* temp = (prefix == nullptr) ? empty_string : prefix;
       if (start) {
         this->content_handler_->startPrefixMapping (temp, uri);
       }
@@ -2494,7 +2494,7 @@ ACEXML_Parser::prefix_mapping (ACEXML_Char const *prefix, ACEXML_Char const *uri
 int
 ACEXML_Parser::switch_input (ACEXML_CharStream* cstream, ACEXML_Char const *systemId, ACEXML_Char const *publicId)
 {
-  ACEXML_InputSource* input = 0;
+  ACEXML_InputSource* input {};
   ACE_NEW_RETURN (input, ACEXML_InputSource (cstream), -1);
   return this->switch_input (input, systemId, publicId);
 }
@@ -2502,11 +2502,11 @@ ACEXML_Parser::switch_input (ACEXML_CharStream* cstream, ACEXML_Char const *syst
 int
 ACEXML_Parser::switch_input (ACEXML_InputSource* input, ACEXML_Char const *systemId, ACEXML_Char const *publicId)
 {
-  ACEXML_LocatorImpl* locator = 0;
+  ACEXML_LocatorImpl* locator {};
   if (!systemId)
     systemId = input->getSystemId();
   ACE_NEW_RETURN (locator, ACEXML_LocatorImpl (systemId, publicId), -1);
-  ACEXML_Parser_Context* new_context = 0;
+  ACEXML_Parser_Context* new_context {};
   ACE_NEW_RETURN (new_context, ACEXML_Parser_Context(input, locator), -1);
   if (this->push_context (new_context) != 0)
     {
@@ -2550,7 +2550,7 @@ ACEXML_Parser::pop_context (int GE_ref)
     {
       this->fatal_error (ACE_TEXT ("Unable to read top element of input stack"));
     }
-  ACEXML_Char* reference = 0;
+  ACEXML_Char* reference {};
   if (GE_ref == 1 && this->GE_reference_.size() > 0)
     {
       if (this->GE_reference_.pop (reference) < 0)
@@ -2669,7 +2669,7 @@ ACEXML_Parser::fatal_error (ACEXML_Char const *msg)
 void
 ACEXML_Parser::parse_version_info ()
 {
-  ACEXML_Char* astring;
+  ACEXML_Char* astring {};
   if (this->parse_token (ACE_TEXT("ersion")) < 0
       || this->skip_equal () != 0
       || this->parse_version_num (astring) != 0)
@@ -2687,7 +2687,7 @@ ACEXML_Parser::parse_version_info ()
 void
 ACEXML_Parser::parse_encoding_decl ()
 {
-  ACEXML_Char* astring = 0;
+  ACEXML_Char* astring {};
   if ((this->parse_token (ACE_TEXT("ncoding")) < 0)
       || this->skip_equal () != 0
       || this->parse_encname (astring) != 0)
@@ -2695,7 +2695,7 @@ ACEXML_Parser::parse_encoding_decl ()
       this->fatal_error (ACE_TEXT ("Invalid EncodingDecl specification"));
     }
   ACEXML_Char const* encoding = this->current_->getInputSource()->getEncoding();
-  if (encoding != 0 && ACE_OS::strcasecmp (astring, encoding) != 0)
+  if (encoding != nullptr && ACE_OS::strcasecmp (astring, encoding) != 0)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Detected Encoding is %s ")
                   ACE_TEXT (": Declared Encoding is %s\n"),
@@ -2768,7 +2768,7 @@ ACEXML_Parser::parse_xml_decl ()
         }
       if (fwd == 's')
         {
-          ACEXML_Char* astring;
+          ACEXML_Char* astring {};
           if ((this->parse_token (ACE_TEXT("tandalone")) == 0) &&
               this->skip_equal () == 0 &&
               this->parse_sddecl (astring) == 0)
@@ -2814,7 +2814,7 @@ int
 ACEXML_Parser::parse_processing_instruction ()
 {
   ACEXML_Char const *pitarget = this->parse_name ();
-  ACEXML_Char *instruction = 0;
+  ACEXML_Char *instruction {};
 
   if (!ACE_OS::strcasecmp (ACE_TEXT ("xml"), pitarget))
     {
@@ -2859,7 +2859,7 @@ ACEXML_Parser::parse_processing_instruction ()
 void
 ACEXML_Parser::reset ()
 {
-  this->doctype_ = 0;
+  this->doctype_ = nullptr;
   if (this->ctx_stack_.pop (this->current_) == -1)
     ACE_ERROR ((LM_ERROR,
                 ACE_TEXT ("Mismatched push/pop of Context stack")));
@@ -2867,12 +2867,12 @@ ACEXML_Parser::reset ()
     {
       this->current_->getInputSource()->getCharStream()->rewind();
 
-      this->current_->setInputSource (0);
+      this->current_->setInputSource (nullptr);
       delete this->current_;
-      this->current_ = 0;
+      this->current_ = nullptr;
     }
 
-  ACEXML_Char* temp = 0;
+  ACEXML_Char* temp {};
   while (this->GE_reference_.pop (temp) != -1)
     ;
   while (this->PE_reference_.pop (temp) != -1)

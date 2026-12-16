@@ -51,7 +51,7 @@ int
 Server_i::write_iors_to_file (char const *first_ior,
                               char const *second_ior)
 {
-  if (ior_output_file_ == 0)
+  if (ior_output_file_ == nullptr)
     // No filename was specified; simply return
     return 0;
 
@@ -140,7 +140,7 @@ PortableServer::POA_ptr
 Server_i::create_poa (char const *name,
                       int servant_retention_policy)
 {
-  PortableServer::POA_ptr my_poa = 0;
+  PortableServer::POA_ptr my_poa {};
 
 
   try
@@ -198,7 +198,7 @@ Server_i::create_poa (char const *name,
   catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Server_i:create_poa ()");
-      return 0;
+      return nullptr;
     }
 
   return my_poa;
@@ -213,7 +213,7 @@ Server_i::create_activator (PortableServer::POA_var first_poa)
     {
       // An Servant Activator object is created which will activate
       // the servant on demand.
-      ServantActivator *temp_servant_activator;
+      ServantActivator *temp_servant_activator {};
       ACE_NEW_RETURN (temp_servant_activator,
                       ServantActivator (orb_.in (),
                                         ACE_TEXT("Generic_Servant"),
@@ -260,7 +260,7 @@ Server_i::create_locator (PortableServer::POA_var second_poa)
     {
       // An Servant Locator object is created which will activate
       // the servant on demand.
-      ServantLocator *temp_servant_locator = 0;
+      ServantLocator *temp_servant_locator {};
       ACE_NEW_RETURN (temp_servant_locator,
                       ServantLocator (orb_.in (),
                                       ACE_TEXT ("Generic_Servant"),

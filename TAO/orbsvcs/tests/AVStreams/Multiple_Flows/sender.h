@@ -88,10 +88,10 @@ private:
   AVStreams::MMDevice_var receiver_mmdevice_;
 
   /// The sender MMDevice.
-  TAO_MMDevice *sender_mmdevice_;
+  TAO_MMDevice *sender_mmdevice_ {};
 
   /// Stream controller
-  TAO_StreamCtrl *streamctrl_;
+  TAO_StreamCtrl *streamctrl_ {};
 
   /// Number of frames sent.
   int frame_count_;

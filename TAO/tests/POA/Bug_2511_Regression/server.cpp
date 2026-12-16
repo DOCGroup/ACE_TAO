@@ -104,7 +104,7 @@ Servant_Locator::preinvoke (PortableServer::ObjectId const &oid,
   else
     {
       ACE_DEBUG ((LM_DEBUG, "returning NULL\n"));
-      return 0;
+      return nullptr;
     }
 }
 

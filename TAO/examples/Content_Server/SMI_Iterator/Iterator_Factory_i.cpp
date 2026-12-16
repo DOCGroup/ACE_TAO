@@ -22,7 +22,7 @@ Iterator_Factory_i::get_iterator (char const *pathname,
       // HTTP 1.1 "Internal Server Error"
     }
 
-  Content_Iterator_i *iterator_servant = 0;
+  Content_Iterator_i *iterator_servant {};
   ACE_NEW_THROW_EX (iterator_servant,
                     Content_Iterator_i (pathname,
                                         file_status.st_size),

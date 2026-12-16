@@ -3,7 +3,7 @@
 #include "ace/OS_NS_stdio.h"
 #include <memory>
 
-ACE_TCHAR const *ior_output_file = nullptr;
+ACE_TCHAR const *ior_output_file {};
 bool remove_object = false;
 
 int

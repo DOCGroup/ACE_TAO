@@ -65,7 +65,7 @@ public:
   }
 
 private:
-  CORBA::ORB_ptr orb_;
+  CORBA::ORB_ptr orb_ {};
   bool started_;
 };
 
@@ -202,7 +202,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           client.orb ()->object_to_string (sig.in ());
 
         FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-        ACE_ASSERT (output_file != 0);
+        ACE_ASSERT (output_file != nullptr);
         ACE_OS::fprintf (output_file, "%s", ior.in ());
         ACE_OS::fclose (output_file);
       }

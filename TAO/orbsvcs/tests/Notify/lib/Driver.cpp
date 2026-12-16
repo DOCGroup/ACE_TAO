@@ -15,7 +15,7 @@
 char const *
 sched_policy_name (int sched_policy)
 {
-  char const *name = 0;
+  char const *name {};
 
   switch (sched_policy)
     {
@@ -176,13 +176,13 @@ TAO_Notify_Tests_Driver::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
-  ACE_TCHAR const *current_arg = 0;
+  ACE_TCHAR const *current_arg {};
 
   while (arg_shifter.is_anything_left ())
     {
       if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Timeout")))) // -Timeout timeout_period_S
         {
-          if (current_arg != 0)
+          if (current_arg != nullptr)
             {
               this->run_period_ = ACE_Time_Value (ACE_OS::atoi (current_arg), 0);
             }

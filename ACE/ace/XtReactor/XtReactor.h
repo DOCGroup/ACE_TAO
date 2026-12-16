@@ -37,7 +37,7 @@ public:
   ACE_HANDLE handle_;
 
   /// Pointer to next node in the linked list.
-  ACE_XtReactorID *next_;
+  ACE_XtReactorID *next_ {};
 };
 
 /**
@@ -49,10 +49,10 @@ public:
 class ACE_XtReactor_Export ACE_XtReactor : public ACE_Select_Reactor
 {
 public:
-  ACE_XtReactor (XtAppContext context = 0,
+  ACE_XtReactor (XtAppContext context = nullptr,
                  size_t size = DEFAULT_SIZE,
                  bool restart = false,
-                 ACE_Sig_Handler * = 0);
+                 ACE_Sig_Handler * = nullptr);
   ~ACE_XtReactor () override;
 
   XtAppContext context () const;
@@ -69,7 +69,7 @@ public:
                     int dont_call_handle_close = 1) override;
 
   int cancel_timer (long timer_id,
-                    void const **arg = 0,
+                    void const **arg = nullptr,
                     int dont_call_handle_close = 1) override;
 
 protected:
@@ -114,7 +114,7 @@ protected:
                                        ACE_Time_Value *);
 
   XtAppContext context_;
-  ACE_XtReactorID *ids_;
+  ACE_XtReactorID *ids_ {};
   XtIntervalId timeout_;
 
 private:

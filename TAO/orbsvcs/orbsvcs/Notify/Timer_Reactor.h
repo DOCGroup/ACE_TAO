@@ -46,7 +46,7 @@ public:
 
 protected:
   /// The instance reactor that we use.
-  ACE_Reactor* reactor_;
+  ACE_Reactor* reactor_ {};
 
 private:
   /// Release

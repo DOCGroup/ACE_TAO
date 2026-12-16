@@ -129,7 +129,7 @@ ServerRequestInterceptor::send_reply (
       // following extraction from the CORBA::Any fails, then the
       // original data in the RSC was not replaced with the data in
       // the TSC after the test method completed.
-      char const *str = 0;
+      char const *str {};
       if (data.in () >>= str)
         {
           ACE_DEBUG ((LM_DEBUG,
@@ -163,7 +163,7 @@ ServerRequestInterceptor::send_reply (
       CORBA::Any_var data2 =
         ri->get_slot (this->slot_id_);
 
-      char const *str2 = 0;
+      char const *str2 {};
       if (!(data2.in () >>= str2)
           || std::strcmp (str, str2) != 0)
         {

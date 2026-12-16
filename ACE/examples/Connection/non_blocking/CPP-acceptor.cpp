@@ -16,7 +16,7 @@ end_server_reactor_event_loop (int, siginfo_t *, ucontext_t *)
 
 template <typename PEER_STREAM>
 Svc_Handler<PEER_STREAM>::Svc_Handler (ACE_Reactor *r)
-  : SVC_HANDLER (0, 0, r)
+  : SVC_HANDLER (nullptr, nullptr, r)
 {
 }
 
@@ -123,7 +123,7 @@ IPC_Server<SVC_HANDLER, PEER_ACCEPTOR>::init (int argc, ACE_TCHAR *argv[])
   if (this->inherited::open (this->server_addr_,
                              use_reactor
                              ? ACE_Reactor::instance ()
-                             : 0) == -1)
+                             : nullptr) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("%p\n"),
                        ACE_TEXT ("open")),
@@ -206,7 +206,7 @@ IPC_Server<SVC_HANDLER, PEER_ACCEPTOR>::svc ()
       // EINTR).
 
       if (this->accept (&sh,
-                        0,
+                        nullptr,
                         this->options_,
                         0) == -1)
         {

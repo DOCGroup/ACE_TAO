@@ -330,7 +330,7 @@ Peer_Handler::send (ACE_Message_Block *mb)
 int
 Peer_Handler::recv (ACE_Message_Block *&mb)
 {
-  if (this->msg_frag_ == 0)
+  if (this->msg_frag_ == nullptr)
     // No existing fragment...
     ACE_NEW_RETURN (this->msg_frag_,
                     ACE_Message_Block (sizeof (Event)),
@@ -699,7 +699,7 @@ int
 Peer_Acceptor::close ()
 {
   // Will trigger a delete.
-  if (this->peer_handler_ != 0)
+  if (this->peer_handler_ != nullptr)
     this->peer_handler_->destroy ();
 
   // Close down the base class.

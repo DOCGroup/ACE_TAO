@@ -100,7 +100,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
 
-      Receiver_i *receiver;
+      Receiver_i *receiver {};
       ACE_NEW_RETURN (receiver,
                       Receiver_i (),
                       -1);

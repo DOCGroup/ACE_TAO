@@ -351,7 +351,7 @@ private:
   int argc_;
 
   /// arguments from command line.
-  ACE_TCHAR** argv_;
+  ACE_TCHAR** argv_ {};
 
   /// A pointer to the specific Naming Service test a client will
   /// execute.

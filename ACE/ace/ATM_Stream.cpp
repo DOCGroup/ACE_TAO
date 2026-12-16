@@ -61,7 +61,7 @@ ACE_ATM_Stream::get_peer_name () const
   if (ACE_OS::getpeername (this->get_handle (),
                            (struct sockaddr *) &name,
                            &nameSize) != 0) {
-    return 0;
+    return nullptr;
   }
 
   char buffer[256];
@@ -82,13 +82,13 @@ ACE_ATM_Stream::get_peer_name () const
   //  host name
   char line[256];
   char *host_ptr, *host_name = 0;
-  ACE_NEW_RETURN (host_name, char[256], 0);
+  ACE_NEW_RETURN (host_name, char[256], nullptr);
   while (!atm_hosts.eof ()) {
     atm_hosts.getline (line, 256);
     // Convert the line to lower case to ease comparison
     for (index = 0; index < ACE_OS::strlen (line); ++index)
       line[index] = ACE_OS::ace_tolower (line[index]);
-    if (ACE_OS::strstr (line, buffer) != 0)
+    if (ACE_OS::strstr (line, buffer) != nullptr)
       {
         char *strtok_p;
         // Grab the second token which is the host name
@@ -108,7 +108,7 @@ ACE_ATM_Stream::get_peer_name () const
  (struct sockaddr *) & (name.sockaddratmsvc),
                           &nameSize) < 0) {
     ACE_OS::perror ("ACE_ATM_Stream (get_peer_name) : ");
-    return 0;
+    return nullptr;
   }
 
   static ACE_TCHAR buffer[MAX_ATM_ADDR_LEN + 1];
@@ -117,12 +117,12 @@ ACE_ATM_Stream::get_peer_name () const
  (struct sockaddr *) & (name.sockaddratmsvc),
                             A2T_PRETTY|A2T_NAME)) < 0) {
     ACELIB_DEBUG ((LM_DEBUG,ACE_TEXT ("ACE_ATM_Stream (get_peer_name) :%d"),errno));
-    return 0;
+    return nullptr;
   }
 
   return (char*) buffer;
 #else
-  return 0;
+  return nullptr;
 #endif /* ACE_HAS_FORE_ATM_XTI || ACE_HAS_FORE_ATM_WS2 || ACE_HAS_LINUX_ATM */
 }
 
@@ -157,7 +157,7 @@ ACE_ATM_Stream::get_vpi_vci (ACE_UINT16 &vpi,
     }
 
   char *buf_req = (char *) ACE_OS::malloc (info.options);
-  if (buf_req == 0)
+  if (buf_req == nullptr)
     {
       ACE_OS::fprintf (stderr,
                       "Unable to allocate %ld bytes for options\n",
@@ -166,7 +166,7 @@ ACE_ATM_Stream::get_vpi_vci (ACE_UINT16 &vpi,
     }
 
   char *buf_ret = (char *) ACE_OS::malloc (info.options);
-  if (buf_ret == 0)
+  if (buf_ret == nullptr)
     {
       ACE_OS::fprintf (stderr,
                       "Unable to allocate %ld bytes for options\n",

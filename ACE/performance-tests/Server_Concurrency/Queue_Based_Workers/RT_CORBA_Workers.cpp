@@ -31,7 +31,7 @@ static ACE_High_Res_Timer test_timer;
 static DEBUGGING_RANGE debug = DEBUG_NONE;
 
 // Data block used by the message blocks
-ACE_Data_Block *data_block = 0;
+ACE_Data_Block *data_block {};
 
 Synchronisers::Synchronisers ()
   : mutex_ (),
@@ -136,7 +136,7 @@ Synchronisers::end_synchronization ()
 
 Worker_Task::Worker_Task (Message_Queue *mq,
                           Synchronisers &synch)
-  : ACE_Task<ACE_MT_SYNCH> (0, mq),
+  : ACE_Task<ACE_MT_SYNCH> (nullptr, mq),
   synch_ (synch),
   messages_processed_ (0)
 {
@@ -150,7 +150,7 @@ Worker_Task::svc ()
 
   for (;;)
     {
-      ACE_Message_Block *mb = 0;
+      ACE_Message_Block *mb {};
       int result = this->getq (mb);
       if (result == -1)
         {
@@ -206,7 +206,7 @@ Worker_Task::svc ()
         }
 
       // Make a message block for writing onto output queue
-      ACE_Message_Block *message_block = 0;
+      ACE_Message_Block *message_block {};
       ACE_NEW_RETURN (message_block,
                       ACE_Message_Block (data_block),
                       -1);
@@ -247,7 +247,7 @@ Worker_Task::processed ()
 
 Input_Task::Input_Task (Message_Queue *mq,
                         Synchronisers &synch)
-  : ACE_Task<ACE_MT_SYNCH> (0, mq),
+  : ACE_Task<ACE_MT_SYNCH> (nullptr, mq),
     synch_ (synch)
 {
 }
@@ -265,7 +265,7 @@ Input_Task::svc ()
        ++i)
     {
       // Make a message block
-      ACE_Message_Block *message_block = 0;
+      ACE_Message_Block *message_block {};
       ACE_NEW_RETURN (message_block,
                       ACE_Message_Block (data_block),
                       -1);
@@ -300,7 +300,7 @@ Input_Task::svc ()
        ++i)
     {
       // Make a message block
-      ACE_Message_Block *message_block = 0;
+      ACE_Message_Block *message_block {};
       ACE_NEW_RETURN (message_block,
                       ACE_Message_Block (data_block),
                       -1);
@@ -325,7 +325,7 @@ Input_Task::svc ()
 
 Output_Task::Output_Task (Message_Queue *mq,
                           Synchronisers &synch)
-  : ACE_Task<ACE_MT_SYNCH> (0, mq),
+  : ACE_Task<ACE_MT_SYNCH> (nullptr, mq),
     synch_ (synch)
 {
 }
@@ -341,7 +341,7 @@ Output_Task::svc ()
        ++i)
     {
       // Get the message block from queue
-      ACE_Message_Block *mb = 0;
+      ACE_Message_Block *mb {};
       int result = this->getq (mb);
 
       // delete the message block
@@ -453,7 +453,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Synchronisers synch;
 
   // Workers.
-  Worker_Task **workers = 0;
+  Worker_Task **workers {};
   ACE_NEW_RETURN (workers,
                   Worker_Task *[number_of_workers],
                   -1);

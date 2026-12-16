@@ -46,9 +46,9 @@ parse_args (int argc, ACE_TCHAR* argv[])
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("h:p:o:"));
   int c;
 
-  ACE_TCHAR *hostname = 0;
-  ACE_TCHAR *port = 0;
-  ACE_TCHAR *ior_file = 0;
+  ACE_TCHAR *hostname {};
+  ACE_TCHAR *port {};
+  ACE_TCHAR *ior_file {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -74,7 +74,7 @@ parse_args (int argc, ACE_TCHAR* argv[])
            argv [0]),-1);
       }
 // Indicates successful parsing of the command line
-if ( hostname == 0 || port == 0 || ior_file == 0){
+if ( hostname == nullptr || port == nullptr || ior_file == nullptr){
     ACE_ERROR_RETURN ((LM_ERROR,
            "usage:  %s "
            "-h <hostname> "

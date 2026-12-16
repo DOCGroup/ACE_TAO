@@ -35,7 +35,7 @@ void
 Throughput_StructuredPushConsumer::push_structured_event (CosNotification::StructuredEvent const& notification)
 {
   // Extract payload.
-  char const* msg;
+  char const* msg {};
   CORBA::Boolean ok = (notification.remainder_of_body >>= msg);
 
   if (!ok)
@@ -288,7 +288,7 @@ Notify_Throughput::parse_args (int argc, ACE_TCHAR *argv [])
 {
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
-    ACE_TCHAR const* current_arg = 0;
+    ACE_TCHAR const* current_arg {};
     while (arg_shifter.is_anything_left ())
     {
       if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-collocated_ec")) == 0)
@@ -384,7 +384,7 @@ Notify_Throughput::create_EC ()
     {
       TAO_Notify_Service* notify_service = ACE_Dynamic_Service<TAO_Notify_Service>::instance (TAO_NOTIFICATION_SERVICE_NAME);
 
-      if (notify_service == 0)
+      if (notify_service == nullptr)
         {
           ACE_DEBUG ((LM_DEBUG, "Service not found! check conf. file\n"));
           return;

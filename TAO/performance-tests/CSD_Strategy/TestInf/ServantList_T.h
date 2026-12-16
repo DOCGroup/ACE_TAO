@@ -35,7 +35,7 @@ class ServantList
   private:
     struct ServantRecord
     {
-      T*                              servant_;
+      T*                              servant_ {};
       PortableServer::ServantBase_var safe_servant_;
       T_stub_var                      obj_;
     };

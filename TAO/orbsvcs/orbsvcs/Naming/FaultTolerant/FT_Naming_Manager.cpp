@@ -283,7 +283,7 @@ TAO_FT_Naming_Manager::group_name (PortableGroup::ObjectGroup_ptr group,
   if (this->group_factory_.find_group (group, pg_group))
   { // Found the object group in the factory
     char const * grp_name = pg_group->get_name ();
-    if (grp_name != 0)
+    if (grp_name != nullptr)
     { // Valid group name defined
       name = CORBA::string_dup (grp_name);
       return true;
@@ -355,7 +355,7 @@ TAO_FT_Naming_Manager::set_properties_dynamically (
     PortableGroup::ObjectGroup_ptr object_group,
     PortableGroup::Properties const & overrides)
 {
-  TAO::PG_Object_Group * group = nullptr;
+  TAO::PG_Object_Group * group {};
   if (this->group_factory_.find_group (object_group, group))
   {
     group->set_properties_dynamically (overrides);
@@ -373,7 +373,7 @@ TAO_FT_Naming_Manager::get_properties (
   PortableGroup::Properties_var result;
   ACE_NEW_THROW_EX (result, PortableGroup::Properties(), CORBA::NO_MEMORY ());
 
-  TAO::PG_Object_Group * group = nullptr;
+  TAO::PG_Object_Group * group {};
   if (this->group_factory_.find_group (object_group, group))
   {
     group->get_properties (result);
@@ -393,7 +393,7 @@ TAO_FT_Naming_Manager::create_member (
     PortableGroup::Criteria const & the_criteria)
 {
   PortableGroup::ObjectGroup_var result = PortableGroup::ObjectGroup::_nil();
-  TAO::PG_Object_Group * group = nullptr;
+  TAO::PG_Object_Group * group {};
   if (this->group_factory_.find_group (object_group, group))
   {
     group->create_member (the_location, type_id, the_criteria);
@@ -437,7 +437,7 @@ TAO_FT_Naming_Manager::add_member (
   PortableGroup::ObjectGroup_var result = PortableGroup::ObjectGroup::_nil ();
 
   // Find the object group corresponding to this IOGR
-  TAO::PG_Object_Group * group = nullptr;
+  TAO::PG_Object_Group * group {};
   if (this->group_factory_.find_group (object_group, group))
   {
     try {
@@ -489,7 +489,7 @@ TAO_FT_Naming_Manager::remove_member (
   PortableGroup::ObjectGroup_var result = PortableGroup::ObjectGroup::_nil ();
 
   // Find the object group corresponding to this IOGR
-  TAO::PG_Object_Group * group = nullptr;
+  TAO::PG_Object_Group * group {};
   if (this->group_factory_.find_group (object_group, group))
   {
     group->remove_member (the_location);
@@ -520,10 +520,10 @@ TAO_FT_Naming_Manager::locations_of_members (
       throw PortableGroup::ObjectGroupNotFound ();
     }
 
-  PortableGroup::Locations_var result = 0;
+  PortableGroup::Locations_var result = nullptr;
 
   // Find the object group corresponding to this IOGR
-  TAO::PG_Object_Group * group = nullptr;
+  TAO::PG_Object_Group * group {};
   if (this->group_factory_.find_group (object_group, group))
   {
     result = group->locations_of_members ();
@@ -562,7 +562,7 @@ TAO_FT_Naming_Manager::get_object_group_id (
     }
 
   PortableGroup::ObjectGroupId result = 0;
-  TAO::PG_Object_Group * group = nullptr;
+  TAO::PG_Object_Group * group {};
   if (this->group_factory_.find_group (object_group, group))
   {
     group->get_object_group_id ();
@@ -597,7 +597,7 @@ TAO_FT_Naming_Manager::get_object_group_ref (
   PortableGroup::ObjectGroup_var result = PortableGroup::ObjectGroup::_nil ();
 
   // Find the object group corresponding to this IOGR
-  TAO::PG_Object_Group * group = nullptr;
+  TAO::PG_Object_Group * group {};
   if (this->group_factory_.find_group (object_group, group))
   {
     result = group->reference ();
@@ -622,7 +622,7 @@ PortableGroup::ObjectGroup_ptr TAO_FT_Naming_Manager::get_object_group_ref_from_
   PortableGroup::ObjectGroup_var result = PortableGroup::ObjectGroup::_nil ();
 
   // Find the object group corresponding to this IOGR
-  TAO::PG_Object_Group * group = nullptr;
+  TAO::PG_Object_Group * group {};
   if (this->group_factory_.find_group (group_id, group))
   {
     result = group->reference ();
@@ -657,7 +657,7 @@ TAO_FT_Naming_Manager::get_member_ref (
   CORBA::Object_var result = CORBA::Object::_nil();
 
   // Find the object group corresponding to this IOGR
-  TAO::PG_Object_Group * group = nullptr;
+  TAO::PG_Object_Group * group {};
   if (this->group_factory_.find_group (object_group, group))
   {
     result = group->get_member_reference (the_location);
@@ -706,7 +706,7 @@ TAO_FT_Naming_Manager::create_object (
     // that knows about the factory, too.
 
  // Allocate a new FactoryCreationId for use as an "out" parameter.
-  PortableGroup::GenericFactory::FactoryCreationId_ptr factory_id_ptr = 0;
+  PortableGroup::GenericFactory::FactoryCreationId_ptr factory_id_ptr {};
   ACE_NEW_THROW_EX (factory_id_ptr,
                     PortableGroup::GenericFactory::FactoryCreationId,
                     CORBA::NO_MEMORY (

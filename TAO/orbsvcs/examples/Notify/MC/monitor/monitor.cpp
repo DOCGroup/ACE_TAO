@@ -4,7 +4,7 @@
 
 #include "orbsvcs/Notify/MonitorControl/NotificationServiceMCC.h"
 
-static ACE_TCHAR const* monitor_ior = 0;
+static ACE_TCHAR const* monitor_ior {};
 static const char* shutdown_cmd = "shutdown";
 static const char* rm_consumer = "remove_consumer";
 static const char* rm_supplier = "remove_supplier";

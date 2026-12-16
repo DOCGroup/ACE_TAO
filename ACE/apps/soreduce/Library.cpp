@@ -225,7 +225,7 @@ extern "C" {
 static int
 selector (dirent const *d)
 {
-  return ACE_OS::strstr (d->d_name, ACE_TEXT (".o")) != 0;
+  return ACE_OS::strstr (d->d_name, ACE_TEXT (".o")) != nullptr;
 }
 
 static int
@@ -241,7 +241,7 @@ Library::load_modules ()
 {
   ACE_CString subdir = path_ + "/.shobj";
 
-  struct dirent **dent;
+  struct dirent **dent {};
   num_modules_ = ACE_OS::scandir(ACE_TEXT_CHAR_TO_TCHAR (subdir.c_str()),
                                  &dent, selector, comparator);
 

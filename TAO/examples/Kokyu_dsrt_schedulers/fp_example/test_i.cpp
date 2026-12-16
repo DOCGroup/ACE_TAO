@@ -94,7 +94,7 @@ Simple_Server_i::test_method (CORBA::Long exec_duration)
 
               const char * name = 0;
 
-              CORBA::Policy_ptr implicit_sched_param = 0;
+              CORBA::Policy_ptr implicit_sched_param {};
               current_->update_scheduling_segment (name,
                                                    sched_param_policy.in (),
                                                    implicit_sched_param);

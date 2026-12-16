@@ -17,7 +17,7 @@ PushSupplier_impl::ReactorTask::svc ()
 
   extern ACE_Time_Value timer_interval;
 
-  if (reactor_->schedule_timer(handler_, 0, ACE_Time_Value::zero, timer_interval)== -1)
+  if (reactor_->schedule_timer(handler_, nullptr, ACE_Time_Value::zero, timer_interval)== -1)
     ACE_ERROR_RETURN ((LM_ERROR,"Cannot schedule timer\n"),-1);
 
   reactor_->run_reactor_event_loop();

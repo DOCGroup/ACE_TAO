@@ -53,7 +53,7 @@ ACE_UTF8_Encoding_Converter::from_utf8 (ACE_Byte const *source,
                                         size_t target_size,
                                         bool strict)
 {
-  if (this->native_ != 0)
+  if (this->native_ != nullptr)
     {
       return this->native_->from_utf8(source, source_size,
                                       target, target_size, strict);
@@ -74,14 +74,14 @@ ACE_UTF8_Encoding_Converter::encoded (ACE_Byte const *source, size_t source_size
   for(size_t i = 0; i < source_size; i++)
     {
       if (source[i] < 0x01 || source[i] > 0x7f)
-        return 0;
+        return nullptr;
     }
 
   // All characters are "valid" ASCII
-  ACE_UTF8_Encoding_Converter* converter = nullptr;
+  ACE_UTF8_Encoding_Converter* converter {};
   ACE_NEW_RETURN (converter,
                   ACE_UTF8_Encoding_Converter,
-                  0);
+                  nullptr);
   return converter;
 }
 

@@ -57,7 +57,7 @@ private:
   ACE_TCHAR progname[128];
 
   int opt_setargs;
-  ACE_TCHAR const *opt_args;
+  ACE_TCHAR const *opt_args {};
   int opt_install;
   int opt_remove;
   int opt_start;
@@ -158,7 +158,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
         else if (ACE_OS::strcmp (lastarg, ACE_TEXT ("-c")) == 0)
           {
             opt_setargs = 1;
-            opt_args = 0;
+            opt_args = nullptr;
           }
         else
           this->print_usage_and_die ();

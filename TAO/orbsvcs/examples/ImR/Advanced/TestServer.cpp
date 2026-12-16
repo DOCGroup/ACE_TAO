@@ -329,7 +329,7 @@ bool TestServer::verifyEnvironment () const
   for (string::size_type i = 0; i < expectedEnv_.size(); i++)
   {
     char const* realValue = ACE_OS::getenv(expectedEnv_[i].first.c_str()) ;
-    if (realValue == 0)
+    if (realValue == nullptr)
     {
       ACE_DEBUG((LM_DEBUG, "Error, env variable '%C' not found\n",
                  expectedEnv_[i].first.c_str()));

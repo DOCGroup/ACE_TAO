@@ -97,7 +97,7 @@ namespace ACE
               using sock_stream_type = ACE::IOS::Sock_IOStreamBase<ACE_SYNCH_USE>;
 
               bool reactive_;
-              connection_type* connection_;
+              connection_type* connection_ {};
               sock_stream_type* sock_stream_;
               ACE_Time_Value ftp_timeout_;
               bool cannot_reconnect_;

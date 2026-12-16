@@ -365,7 +365,7 @@ int TAO_Acceptor_Registry::open_default (TAO_ORB_Core *orb_core,
               TAO_Acceptor *acceptor =
                 (*i)->factory ()->make_acceptor ();
 
-              if (acceptor == 0)
+              if (acceptor == nullptr)
                 {
                   if (TAO_debug_level > 0)
                     {
@@ -412,7 +412,7 @@ int TAO_Acceptor_Registry::open_default (TAO_ORB_Core *orb_core,
                   acceptor =
                     (*i)->factory ()->make_acceptor ();
 
-                  if (acceptor == 0)
+                  if (acceptor == nullptr)
                     {
                       if (TAO_debug_level > 0)
                         {
@@ -674,14 +674,14 @@ TAO_Acceptor_Registry::open_i (TAO_ORB_Core *orb_core,
   ACE_CString options_tmp;
   this->extract_endpoint_options (addrs, options_tmp, (*factory)->factory ());
 
-  char const *options = nullptr;
+  char const *options {};
 
   if (options_tmp.length () > 0)
     {
       options = options_tmp.c_str ();
     }
 
-  char *last_addr = nullptr;
+  char *last_addr {};
   std::unique_ptr<char[]> addr_str (addrs.rep ());
 
   char const *astr = ACE_OS::strtok_r (addr_str.get (), ",", std::addressof (last_addr));
@@ -740,7 +740,7 @@ TAO_Acceptor_Registry::open_i (TAO_ORB_Core *orb_core,
                       acceptor =
                         (*factory)->factory ()->make_acceptor ();
 
-                      if (acceptor == 0)
+                      if (acceptor == nullptr)
                         {
                           if (TAO_debug_level > 0)
                             {

@@ -65,19 +65,19 @@ private:
   TAO_Naming_Client naming_client_;
 
   /// File where the IOR of the server object is stored.
-  ACE_TCHAR *ior_output_file_;
+  ACE_TCHAR *ior_output_file_ {};
 
   /// Flag to indicate whether naming service could be used
   int naming_;
 
   /// Used test the INS.
-  ACE_TCHAR *ins_;
+  ACE_TCHAR *ins_ {};
 
   /// Number of command line arguments.
   int argc_;
 
   /// The command line arguments.
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 };
 
 /**

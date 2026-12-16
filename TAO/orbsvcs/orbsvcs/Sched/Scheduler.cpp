@@ -126,7 +126,7 @@ ACE_Scheduler::get_rt_info (Object_Name name,
   // class.
   ACE_CString lookup (name);
   // Search the map for the <name>.  If found, return the RT_Info.
-  RT_Info **info_array = nullptr;
+  RT_Info **info_array {};
   if (info_collection_.find (lookup, info_array) >= 0)
     {
       rtinfo = info_array[0];
@@ -234,7 +234,7 @@ ACE_Scheduler::dispatch_configuration (Preemption_Priority const &p_priority,
                                        Dispatching_Type & d_type)
 {
   // look up the stored configuration info for the given priority level
-  Config_Info *config_info;
+  Config_Info *config_info {};
   if (lookup_config_info (p_priority, config_info) != SUCCEEDED)
   {
     ORBSVCS_ERROR_RETURN ((LM_ERROR,

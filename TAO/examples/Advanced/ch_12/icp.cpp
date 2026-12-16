@@ -24,7 +24,7 @@ enum DeviceType { thermometer, thermostat };
 struct DeviceState
 {                // State for a device
   DeviceType type;
-  char const *model;
+  char const *model {};
   string location;
   short nominal_temp;   // For thermostats only
 };

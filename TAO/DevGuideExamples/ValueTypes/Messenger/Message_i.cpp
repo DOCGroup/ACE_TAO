@@ -36,7 +36,7 @@ MessageImpl::MessageImpl
 ::CORBA::ValueBase *
 MessageImpl::_copy_value ()
 {
-  ::CORBA::ValueBase *ret_val= 0;
+  ::CORBA::ValueBase *ret_val {};
   ACE_NEW_THROW_EX (
     ret_val,
     MessageImpl (

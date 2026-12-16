@@ -25,7 +25,7 @@ ACEXML_ZipCharStream::open (ACEXML_Char const *name)
   this->encoding_ = 0;
 
   this->infile_ = zzip_fopen (name, ACE_TEXT ("r"));
-  if (this->infile_ == 0)
+  if (this->infile_ == nullptr)
     return -1;
 
   this->filename_ = ACE::strnew (ACE::basename (name));
@@ -35,7 +35,7 @@ ACEXML_ZipCharStream::open (ACEXML_Char const *name)
 int
 ACEXML_ZipCharStream::determine_encoding ()
 {
-  if (this->infile_ == 0)
+  if (this->infile_ == nullptr)
     return -1;
   char input[4];
   int i = 0;
@@ -75,7 +75,7 @@ ACEXML_ZipCharStream::determine_encoding ()
 void
 ACEXML_ZipCharStream::rewind()
 {
-  if (this->infile_ == 0)
+  if (this->infile_ == nullptr)
     return;
   zzip_rewind (this->infile_);
   this->determine_encoding();
@@ -84,7 +84,7 @@ ACEXML_ZipCharStream::rewind()
 int
 ACEXML_ZipCharStream::available ()
 {
-  if (this->infile_ == 0)
+  if (this->infile_ == nullptr)
     return -1;
   long curr;
   if ((curr = zzip_tell (this->infile_)) < 0)
@@ -95,10 +95,10 @@ ACEXML_ZipCharStream::available ()
 int
 ACEXML_ZipCharStream::close ()
 {
-  if (this->infile_ != 0)
+  if (this->infile_ != nullptr)
     {
       zzip_close (this->infile_);
-      this->infile_ = 0;
+      this->infile_ = nullptr;
     }
   delete[] this->filename_;
   this->filename_ = 0;
@@ -113,7 +113,7 @@ ACEXML_ZipCharStream::close ()
 int
 ACEXML_ZipCharStream::getchar_i (char& ch)
 {
-  if (this->infile_ == 0)
+  if (this->infile_ == nullptr)
     return -1;
 
   if (this->pos_ < this->limit_)
@@ -132,7 +132,7 @@ ACEXML_ZipCharStream::getchar_i (char& ch)
 int
 ACEXML_ZipCharStream::peekchar_i (ACE_OFF_T offset)
 {
-  if (this->infile_ == 0)
+  if (this->infile_ == nullptr)
     return -1;
 
   if (offset > (ACE_OFF_T) sizeof (this->buf_))
@@ -154,7 +154,7 @@ ACEXML_ZipCharStream::peekchar_i (ACE_OFF_T offset)
 int
 ACEXML_ZipCharStream::read (ACEXML_Char *str, size_t len)
 {
-  if (this->infile_ == 0)
+  if (this->infile_ == nullptr)
     return -1;
 
   size_t i = 0;

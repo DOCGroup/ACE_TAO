@@ -120,7 +120,7 @@ namespace ACE
                                     this->ftp_timeout_);
         connector_type connector;
 
-        connection_type* new_connection = 0;
+        connection_type* new_connection {};
         ACE_NEW_RETURN (new_connection,
                         connection_type(sync_opt),
                         false);
@@ -276,7 +276,7 @@ namespace ACE
             // this should be the last referece and removing it
             // causes the connection to be destroyed
             this->connection_->remove_reference ();
-            this->connection_ = 0;
+            this->connection_ = nullptr;
           }
       }
 

@@ -41,7 +41,7 @@ Test_Long_Sequence::dii_req_invoke (CORBA::Request *req)
 
   req->invoke ();
 
-  CORBA::LongSeq const *tmp = 0;
+  CORBA::LongSeq const *tmp {};
   req->return_value () >>= tmp;
   this->ret_ = CORBA::LongSeq (*tmp);
 

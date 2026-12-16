@@ -93,7 +93,7 @@ Object_Activator::svc ()
   return 0;
 }
 
-Object_Activator *global_object_activator = 0;
+Object_Activator *global_object_activator {};
 
 class Servant_Activator :
   public PortableServer::ServantActivator

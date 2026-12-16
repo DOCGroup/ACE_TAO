@@ -164,17 +164,17 @@ protected:
 
 private:
   /// The Event Channel that owns this object.
-  TAO_CEC_EventChannel* event_channel_;
+  TAO_CEC_EventChannel* event_channel_ {};
 
   ACE_Time_Value timeout_;
 
   /// The Typed Event Channel that owns this object.
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
-  TAO_CEC_TypedEventChannel *typed_event_channel_;
+  TAO_CEC_TypedEventChannel *typed_event_channel_ {};
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 
   /// The locking strategy.
-  ACE_Lock* lock_;
+  ACE_Lock* lock_ {};
 
   /// The reference count.
   CORBA::ULong refcount_;

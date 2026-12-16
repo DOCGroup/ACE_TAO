@@ -47,10 +47,10 @@ public:
   struct Entry
   {
     /// Pointer to the acceptor for this GroupId.
-    TAO_Acceptor *acceptor;
+    TAO_Acceptor *acceptor {};
 
     /// Cached endpoint that the acceptor is listening on.
-    TAO_Endpoint *endpoint;
+    TAO_Endpoint *endpoint {};
 
     /// Count of times that this GroupId has been opened.
     int cnt;
