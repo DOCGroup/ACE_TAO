@@ -7,6 +7,7 @@
 #include "test_config.h"
 #include "ace/Pipe.h"
 #include "ace/Process.h"
+#include <cstring>
 #include "ace/Get_Opt.h"
 #include "ace/ACE.h"
 #include "ace/OS_NS_stdio.h"
@@ -76,6 +77,36 @@ test_constructors ()
   ACE_TEST_ASSERT (pipe.close () == 0);
 }
 
+static void
+test_recvv_n ()
+{
+  ACE_Pipe pipe;
+  ACE_TEST_ASSERT (pipe.open () == 0);
+  char first[2] {};
+  char second[3] {};
+  iovec buffers[2] {};
+  buffers[0].iov_base = first;
+  buffers[0].iov_len = sizeof first;
+  buffers[1].iov_base = second;
+  buffers[1].iov_len = sizeof second;
+  ACE_TEST_ASSERT (pipe.send_n ("abcde", 5) == 5);
+  ACE_TEST_ASSERT (pipe.recvv_n (buffers, 2) == 5);
+  ACE_TEST_ASSERT (std::memcmp (first, "ab", 2) == 0);
+  ACE_TEST_ASSERT (std::memcmp (second, "cde", 3) == 0);
+
+#if !defined (ACE_LACKS_LISTEN) || !defined (ACE_LACKS_SOCKETPAIR) || defined (ACE_HAS_STREAM_PIPES)
+  // Stream pipes report EOF when the writer closes partway through a read.
+  iovec partial {};
+  partial.iov_base = first;
+  partial.iov_len = sizeof first;
+  ACE_TEST_ASSERT (pipe.send_n ("x", 1) == 1);
+  ACE_TEST_ASSERT (pipe.close_write () == 0);
+  ACE_TEST_ASSERT (pipe.recvv_n (&partial, 1) == 0);
+  ACE_TEST_ASSERT (first[0] == 'x');
+#endif
+  ACE_TEST_ASSERT (pipe.close () == 0);
+}
+
 #ifdef ACE_HAS_PROCESS_SPAWN
 static void
 open_pipe (ACE_Pipe &pipe,
@@ -104,6 +135,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 #ifndef ACE_HAS_PROCESS_SPAWN
   ACE_START_TEST (ACE_TEXT ("Pipe_Test"));
   test_constructors ();
+  test_recvv_n ();
   ACE_END_TEST;
 #else
 
@@ -124,6 +156,7 @@ run_main (int argc, ACE_TCHAR *argv[])
     {
       ACE_START_TEST (ACE_TEXT("Pipe_Test"));
       test_constructors ();
+      test_recvv_n ();
       ACE_INIT_LOG (ACE_TEXT("Pipe_Test-children"));
 
       ACE_Process_Options options;
