@@ -93,6 +93,8 @@ public:
   bool operator!= (ACEXML_Attribute const&rhs) const;
 
 private:
+  static bool equal_field (ACEXML_Char const *lhs, ACEXML_Char const *rhs);
+
   /// Namespace URI of an attribute
   std::unique_ptr<ACEXML_Char[]> uri_ {};
 

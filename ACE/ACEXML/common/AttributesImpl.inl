@@ -116,11 +116,17 @@ ACEXML_Attribute::operator= (ACEXML_Attribute const &rhs)
 }
 
 ACEXML_INLINE bool
+ACEXML_Attribute::equal_field (ACEXML_Char const *lhs, ACEXML_Char const *rhs)
+{
+  return lhs == rhs || (lhs != nullptr && rhs != nullptr && ACE_OS::strcmp (lhs, rhs) == 0);
+}
+
+ACEXML_INLINE bool
 ACEXML_Attribute::operator!= (ACEXML_Attribute const &rhs) const
 {
-  return (ACE_OS::strcmp (this->uri_.get (), rhs.uri ()) == 0 &&
-          ACE_OS::strcmp (this->localName_.get (), rhs.localName ()) == 0 &&
-          ACE_OS::strcmp (this->qName_.get (), rhs.qName ()) == 0 &&
-          ACE_OS::strcmp (this->type_.get (), rhs.type ()) == 0 &&
-          ACE_OS::strcmp (this->value_.get (), rhs.value ()) == 0 ? false : true);
+  return !equal_field (this->uri (), rhs.uri ()) ||
+         !equal_field (this->localName (), rhs.localName ()) ||
+         !equal_field (this->qName (), rhs.qName ()) ||
+         !equal_field (this->type (), rhs.type ()) ||
+         !equal_field (this->value (), rhs.value ());
 }

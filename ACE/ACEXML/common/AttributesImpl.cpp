@@ -1,5 +1,6 @@
 #include "ACEXML/common/AttributesImpl.h"
 #include <limits>
+#include <utility>
 
 #if !defined (__ACEXML_INLINE__)
 # include "ACEXML/common/AttributesImpl.inl"
@@ -95,7 +96,15 @@ ACEXML_AttributesImpl::removeAttribute (size_t index)
     return -1;
   }
 
-  this->attrs_[index] = this->attrs_[length - 1];
+  if (index != length - 1)
+    {
+      this->attrs_[index] = std::move (this->attrs_[length - 1]);
+    }
+  else
+    {
+      // Shrinking ACE_Array retains the storage for this slot.
+      this->attrs_[index] = ACEXML_Attribute {};
+    }
   this->attrs_.size (length - 1);
 
   return 0;

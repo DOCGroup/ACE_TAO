@@ -20,6 +20,14 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
       return 1;
     }
 
+  ACEXML_Attribute partial;
+  partial.value (ACE_TEXT (""));
+  ACEXML_Attribute const identical (assigned);
+  if (original != moved || assigned != identical || !(original != partial) || !(partial != original))
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Attribute field comparison failed\n")), 1);
+    }
+
   ACEXML_AttributesImpl attributes (1);
   if (attributes.addAttribute (ACE_TEXT ("urn:one"), ACE_TEXT ("one"),
                                ACE_TEXT ("p:one"), ACE_TEXT ("CDATA"),
@@ -58,11 +66,12 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
       return 1;
     }
 
+  ACEXML_Char const * const retained_value = attributes.getValue (1);
   if (attributes.removeAttribute (0) != 0 ||
-      attributes.getLength () != 1 ||
+      attributes.getLength () != 1 || attributes.getValue (size_t {}) != retained_value ||
       ACE_OS::strcmp (attributes.getValue (size_t {}),
                       ACE_TEXT ("second")) != 0 ||
-      attributes.removeAttribute (1) != -1)
+      attributes.removeAttribute (1) != -1 || attributes.removeAttribute (0) != 0 || attributes.getLength () != 0)
     {
       return 1;
     }
