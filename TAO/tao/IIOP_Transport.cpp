@@ -416,14 +416,14 @@ TAO_IIOP_Transport::get_listen_point (
         }
 
 #if defined (ACE_HAS_IPV6)
-      // If this is an IPv6 decimal linklocal address containing a scopeid than
-      // remove the scopeid from the information being sent.
-      char const *cp_scope {};
-      if (endpoint_addr[index].get_type () == PF_INET6 &&
-          (cp_scope = std::strchr (interface_name.in (), '%')) != nullptr)
+      // IPv6 scope identifiers are local to the host.
+      if (endpoint_addr[index].get_type () == PF_INET6)
         {
-          CORBA::ULong const len = cp_scope - interface_name.in ();
-          interface_name[len] = '\0';
+          char *const scope = std::strchr (interface_name.inout (), '%');
+          if (scope != nullptr)
+            {
+              *scope = '\0';
+            }
         }
 #endif /* ACE_HAS_IPV6 */
 

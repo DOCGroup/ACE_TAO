@@ -302,14 +302,14 @@ TAO::SSLIOP::Transport::get_listen_point (
     }
 
 #if defined (ACE_HAS_IPV6)
-  // If this is an IPv6 decimal linklocal address containing a scopeid than
-  // remove the scopeid from the information being sent.
-  char const *cp_scope {};
-  if (local_addr.get_type () == PF_INET6 &&
-        (cp_scope = std::strchr (local_interface.in (), '%')) != nullptr)
+  // IPv6 scope identifiers are local to the host.
+  if (local_addr.get_type () == PF_INET6)
     {
-      CORBA::ULong len = cp_scope - local_interface.in ();
-      local_interface[len] = '\0';
+      char *const scope = std::strchr (local_interface.inout (), '%');
+      if (scope != nullptr)
+        {
+          *scope = '\0';
+        }
     }
 #endif /* ACE_HAS_IPV6 */
 
