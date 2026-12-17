@@ -74,8 +74,7 @@ public:
                         ACE_Allocator *db_alloc = nullptr);
   virtual ~ACE_Activation_Queue ();
 
-  /// @name Queue operations
-  /// @{
+  // = Activate Queue operations.
 
   /// Dequeue the next available ACE_Method_Request.
   /**

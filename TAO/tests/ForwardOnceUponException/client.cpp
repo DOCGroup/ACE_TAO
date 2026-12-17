@@ -72,8 +72,7 @@ public:
   Worker (CORBA::ORB_ptr orb);
   // Constructor
 
-  /// @name ACE task methods
-  /// @{
+  // = The Task_Base methods
   int svc () override;
 
   /// Return the kind of exception caught by the worker.
@@ -84,7 +83,6 @@ public:
 
   /// Mark the test as done.
   void done ();
-  /// @}
 
 private:
   /// The ORB reference.

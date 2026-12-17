@@ -35,7 +35,6 @@ public:
   void disconnected (PROXY *proxy) override;
   void shutdown () override;
 
-  /// @}
 private:
   COLLECTION collection_;
 

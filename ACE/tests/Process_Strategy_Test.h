@@ -63,7 +63,6 @@ protected:
   /// Closing down
   int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
                     ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK) override;
-  /// @}
 };
 
 class Process_Strategy : public ACE_Process_Strategy<Counting_Service>

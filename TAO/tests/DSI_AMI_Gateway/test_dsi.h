@@ -33,8 +33,6 @@ public:
   /**
    * Turns around and calls invoke, but using AMH style handler
    */
-  /// @name DynamicImplementation methods
-  /// @{
   void _dispatch (TAO_ServerRequest &request,
                   TAO::Portable_Server::Servant_Upcall *context) override;
 
@@ -49,7 +47,6 @@ public:
       PortableServer::POA_ptr poa) override;
 
   PortableServer::POA_ptr _default_POA () override;
-  /// @}
 
 private:
   /// The ORB.

@@ -45,7 +45,6 @@ public:
   virtual int init (int argc, ACE_TCHAR *argv[]) const = 0;
   virtual int fini () const;
   virtual int info (ACE_TCHAR **str, size_t len) const = 0;
-  /// @}
 
   /// The pointer to the service.
   void *object () const;
@@ -105,14 +104,12 @@ public:
 
   ~ACE_Service_Object_Type () override;
 
-  /// @name Service object hooks
-  /// @{
+  // = Implement the hooks for <ACE_Service_Objects>.
   int suspend () const override;
   int resume () const override;
   int init (int argc, ACE_TCHAR *argv[]) const override;
   int fini () const override;
   int info (ACE_TCHAR **str, size_t len) const override;
-  /// @}
 
 private:
   /// Holds the initialization status (result of object->init())
@@ -135,14 +132,12 @@ public:
 
   ~ACE_Module_Type () override;
 
-  /// @name Module hooks
-  /// @{
+  // = Implement the hooks for <ACE_Modules>.
   int suspend () const override;
   int resume () const override;
   int init (int argc, ACE_TCHAR *argv[]) const override;
   int fini () const override;
   int info (ACE_TCHAR **str, size_t len) const override;
-  /// @}
 
   /// Get the link pointer.
   ACE_Module_Type *link () const;
@@ -177,14 +172,12 @@ public:
 
   ~ACE_Stream_Type () override;
 
-  /// @name Stream hooks
-  /// @{
+  // = Implement the hooks for <ACE_Streams>.
   int suspend () const override;
   int resume () const override;
   int init (int argc, ACE_TCHAR *argv[]) const override;
   int fini () const override;
   int info (ACE_TCHAR **str, size_t len) const override;
-  /// @}
 
   /// Add a new  ACE_Module to the top of the ACE_Stream.
   int push (ACE_Module_Type *new_module);

@@ -137,7 +137,6 @@ public:
   /// Accessor to ORBid
   ACE_CString const &orb_id () const;
 
-  /// @}
 protected:
   /// Helper for agrument parsing.  Prints out an error message about
   /// unsupported option value.

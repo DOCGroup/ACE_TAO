@@ -332,8 +332,6 @@ namespace TAO
     /// @}
 
   private:
-    /// @name Implementation methods
-    /// @{
     /**
      * Write this factory's IOR to a file
      */
@@ -345,8 +343,6 @@ namespace TAO
       );
 
   private:
-    /// @name Data members
-    /// @{
     /// The orb
     CORBA::ORB_var orb_;
 

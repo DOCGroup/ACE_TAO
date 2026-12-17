@@ -68,10 +68,8 @@ public:
   /// Deactivate the object.
   void deactivate ();
 
-  /// @name ServantBase operations
-  /// @{
+  // = ServantBase operations
   PortableServer::POA_ptr _default_POA () override;
-  /// @}
 
 protected:
   /// Activate this object in the default POA.

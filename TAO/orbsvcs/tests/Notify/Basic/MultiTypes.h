@@ -38,10 +38,8 @@ class MultiTypes_StructuredPushConsumer : public TAO_Notify_Tests_StructuredPush
 public:
   MultiTypes_StructuredPushConsumer (MultiTypes* client);
 
-  /// @name StructuredPushConsumer operations
-  /// @{
+  // = StructuredPushSupplier methods
   void push_structured_event (CosNotification::StructuredEvent const &notification) override;
-  /// @}
 
 protected:
   MultiTypes* client_;
@@ -52,10 +50,8 @@ class MultiTypes_SequencePushConsumer : public TAO_Notify_Tests_SequencePushCons
 public:
   MultiTypes_SequencePushConsumer (MultiTypes* client);
 
-  /// @name SequencePushConsumer operations
-  /// @{
+  // = SequencePushConsumer methods
   void push_structured_events (CosNotification::EventBatch const &notifications) override;
-  /// @}
 
 protected:
   MultiTypes* client_;
@@ -64,11 +60,9 @@ protected:
 class MultiTypes : public Notify_Test_Client
 {
 public:
-  /// @name Initialization and termination
-  /// @{
+  // Initialization and termination code.
   MultiTypes ();
   ~MultiTypes () override;
-  /// @}
 
   void on_received_event (MultiTypes_PushConsumer* consumer);
   void on_received_event (MultiTypes_StructuredPushConsumer* consumer);

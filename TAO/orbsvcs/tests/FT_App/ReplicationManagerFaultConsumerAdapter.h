@@ -65,7 +65,6 @@ private:
     ReplicationManagerFaultConsumerAdapter const & rhs);
   ReplicationManagerFaultConsumerAdapter & operator =
     (ReplicationManagerFaultConsumerAdapter const & rhs);
-  /// @}
 
   /////////////////////////
   // Implementation methods

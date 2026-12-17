@@ -111,8 +111,7 @@ protected:
   /// timer queue
   TQ timer_queue_ {};
 
-  /// @name Commands to be executed
-  /// @{
+  // = Set of <Command>s to be executed.
 
   /// schedule timer command
   Command<RECEIVER, ACTION> *schedule_cmd_;

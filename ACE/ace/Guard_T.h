@@ -76,8 +76,7 @@ public:
   /// Implicitly release the lock.
   ~ACE_Guard ();
 
-  /// @name Lock operations
-  /// @{
+  // = Lock accessors.
 
   /// Explicitly acquire the lock.
   int acquire ();
@@ -104,7 +103,6 @@ public:
   void dump () const;
 
   // ACE_ALLOC_HOOK_DECLARE;
-  /// @}
   // Declare the dynamic allocation hooks.
 
 protected:
@@ -140,8 +138,7 @@ public:
   /// lock.
   ACE_Write_Guard (ACE_LOCK &m, bool block);
 
-  /// @name Lock operations
-  /// @{
+  // = Lock accessors.
 
   /// Explicitly acquire the write lock.
   int acquire_write ();
@@ -161,7 +158,6 @@ public:
   void dump () const;
 
   // ACE_ALLOC_HOOK_DECLARE;
-  /// @}
   // Declare the dynamic allocation hooks.
 };
 
@@ -187,8 +183,7 @@ public:
   /// lock.
   ACE_Read_Guard (ACE_LOCK &m, bool block);
 
-  /// @name Lock operations
-  /// @{
+  // = Lock accessors.
 
   /// Explicitly acquire the read lock.
   int acquire_read ();
@@ -208,7 +203,6 @@ public:
   void dump () const;
 
   // ACE_ALLOC_HOOK_DECLARE;
-  /// @}
   // Declare the dynamic allocation hooks.
 };
 
@@ -243,8 +237,7 @@ public:
   /// Implicitly release the thread-specific lock.
   ~ACE_TSS_Guard ();
 
-  /// @name Lock operations
-  /// @{
+  // = Lock accessors.
 
   /// Explicitly acquire the thread-specific lock.
   int acquire ();
@@ -265,7 +258,6 @@ public:
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
-  /// @}
 
 protected:
   /// Helper, meant for subclass only.
@@ -302,8 +294,7 @@ public:
   /// Implicitly and automatically acquire the thread-specific write lock.
   ACE_TSS_Write_Guard (ACE_LOCK &lock, bool block = true);
 
-  /// @name Lock operations
-  /// @{
+  // = Lock accessors.
 
   /// Explicitly acquire the thread-specific write lock.
   int acquire_write ();
@@ -323,7 +314,6 @@ public:
   void dump () const;
 
   // ACE_ALLOC_HOOK_DECLARE;
-  /// @}
   // Declare the dynamic allocation hooks.
 private:
   // FUZZ: disable check_for_ACE_Guard
@@ -370,7 +360,6 @@ public:
   void dump () const;
 
   // ACE_ALLOC_HOOK_DECLARE;
-  /// @}
   // Declare the dynamic allocation hooks.
 private:
   // FUZZ: disable check_for_ACE_Guard

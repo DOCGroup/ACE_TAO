@@ -60,7 +60,7 @@ public:
   /// Add the tagged components to the IOR.
   void establish_components (
       PortableInterceptor::IORInfo_ptr info) override;
-  /// @}
+  //@}
 
 protected:
   /**

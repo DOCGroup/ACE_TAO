@@ -71,13 +71,11 @@ protected:
   /// Disconnect from proxy.
   void disconnect_from_proxy () override;
 
-  /// @name SequencePushConsumer operations
-  /// @{
+  // = SequencePushConsumer methods
   void disconnect_sequence_push_consumer () override;
 
  /// Default does nothing.
   void push_structured_events (CosNotification::EventBatch const &notifications) override;
-  /// @}
 };
 
 #if defined (__ACE_INLINE__)

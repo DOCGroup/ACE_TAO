@@ -40,7 +40,6 @@ public:
 
   /// The skeleton methods.
   void disconnect_push_supplier () override;
-  /// @}
 
   void timeout_occurred ();
 
@@ -73,7 +72,6 @@ public:
   /// The skeleton methods.
   void push (RtecEventComm::EventSet const &events) override;
   void disconnect_push_consumer () override;
-  /// @}
 
 private:
   // Borrowed from the Supplier objects in Service::ACE_TMAIN.

@@ -633,8 +633,7 @@ public:
 
   ACE_Schedule_All_Reactive_Strategy (SVC_HANDLER * = nullptr);
 
-  /// @name Scheduling methods
-  /// @{
+  // = Scheduling methods
 
   /// Suspend hook.
   int suspend () override;
@@ -669,8 +668,7 @@ public:
 
   ACE_Schedule_All_Threaded_Strategy (SVC_HANDLER * = nullptr);
 
-  /// @name Scheduling methods
-  /// @{
+  // = Scheduling methods
 
   /// Suspend hook.
   int suspend () override;

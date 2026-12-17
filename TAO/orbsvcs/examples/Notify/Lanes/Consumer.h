@@ -60,10 +60,8 @@ protected:
   // = Methods
   ~TAO_Notify_Lanes_Consumer () override;
 
-  /// @name ServantBase operations
-  /// @{
+  // = ServantBase operations
   PortableServer::POA_ptr _default_POA () override;
-  /// @}
 
   /// Connect the Consumer to the EventChannel.
   /// Creates a new proxy supplier and connects to it.
@@ -85,7 +83,6 @@ protected:
         CosNotification::StructuredEvent const & notification) override;
 
   void disconnect_structured_push_consumer () override;
-  /// @}
 };
 
 #include /**/ "ace/post.h"

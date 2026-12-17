@@ -43,7 +43,6 @@ public:
   int open (void * = nullptr) override;
   int close (u_long = 0) override;
   //FUZZ: enable check_for_lack_ACE_OS
-  /// @}
 };
 
 /// Reads standard input and passes messages to the consumer.

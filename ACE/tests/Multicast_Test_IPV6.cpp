@@ -707,8 +707,7 @@ public:
   ~MCT_Task () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  /// @name Task hooks
-  /// @{
+  // = Task hooks.
   int open (void *args = nullptr) override;
   int svc () override;
   //FUZZ: enable check_for_lack_ACE_OS

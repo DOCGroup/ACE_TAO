@@ -280,7 +280,7 @@ private:
 
   /// Request/reply send timeout.
   ACE_Time_Value * timeout_ {};
-  /// @}
+  //@}
 
   /// These maps are used by valuetype indirection support.
   Repo_Id_Map_Handle repo_id_map_;
@@ -418,8 +418,7 @@ public:
 
   virtual ~TAO_InputCDR ();
 
-  /// @name TAO-specific methods
-  /// @{
+  // = TAO specific methods.
 
   /// Accessor
   TAO_ORB_Core *orb_core () const;

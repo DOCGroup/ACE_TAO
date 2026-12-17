@@ -17,8 +17,7 @@ class JAWS_Export JAWS_IO_Impl
 public:
   virtual ~JAWS_IO_Impl () {}
 
-  /// @name Regular I/O methods
-  /// @{
+  // = Regular IO methods.
 
   virtual void send ( ACE_HANDLE handle
                     , ACE_Message_Block *mb
@@ -40,9 +39,7 @@ public:
                         , ACE_Message_Block *trailer = nullptr
                         ) = 0;
 
-  /// @}
-  /// @name Timed I/O methods
-  /// @{
+  // = Timed IO methods.
 
   virtual void send ( ACE_HANDLE handle
                     , ACE_Message_Block *mb

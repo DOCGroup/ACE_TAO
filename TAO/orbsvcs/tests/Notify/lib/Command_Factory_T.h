@@ -31,11 +31,9 @@ public:
 
   ~TAO_Notify_Tests_Command_Factory_T ();
 
-  /// @name Service_Object virtual method overloads
-  /// @{
+  /// = Service_Object virtual method overloads.
   int init (int argc, ACE_TCHAR *argv[]) override;
   int fini () override;
-  /// @}
 
   /// Create the @c COMMAND command.
   TAO_Notify_Tests_Command* create () override;

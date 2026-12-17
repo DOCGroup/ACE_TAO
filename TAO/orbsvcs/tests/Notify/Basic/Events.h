@@ -27,10 +27,8 @@ public:
   /// Constructor.
   Event_StructuredPushConsumer (Events *test_client);
 
-  /// @name StructuredPushConsumer operations
-  /// @{
+  // = StructuredPushSupplier methods.
   void push_structured_event (CosNotification::StructuredEvent const &notification) override;
-  /// @}
 
 protected:
   Events * test_client_;
@@ -52,11 +50,9 @@ protected:
 class Events : public Notify_Test_Client
 {
 public:
-  /// @name Initialization and termination
-  /// @{
+  // Initialization and termination code.
   Events ();
   ~Events () override;
-  /// @}
 
   int parse_args (int argc,
                   ACE_TCHAR *argv[]) override;

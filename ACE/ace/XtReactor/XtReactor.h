@@ -60,8 +60,7 @@ public:
   XtAppContext context () const;
   void context (XtAppContext);
 
-  /// @name Timer operations
-  /// @{
+  // = Timer operations.
   long schedule_timer (ACE_Event_Handler *event_handler,
                        void const *arg,
                        ACE_Time_Value const &delay,
@@ -74,7 +73,6 @@ public:
   int cancel_timer (long timer_id,
                     void const **arg = nullptr,
                     int dont_call_handle_close = 1) override;
-  /// @}
 
 protected:
   // = Register timers/handles with Xt.
@@ -128,8 +126,7 @@ private:
   /// in the Reactor's Timer_Queue.
   void reset_timeout ();
 
-  /// @name Xt callbacks
-  /// @{
+  // = Integrate with the X callback function mechanism.
   static void TimerCallbackProc (XtPointer closure, XtIntervalId *id);
   static void InputCallbackProc (XtPointer closure, int* source, XtInputId *id);
 

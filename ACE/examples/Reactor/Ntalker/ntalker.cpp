@@ -32,12 +32,10 @@ public:
   Handler &operator= (Handler const &) = delete;
   Handler &operator= (Handler &&) = delete;
 
-  /// @name Event demultiplexer hooks
-  /// @{
+  // Event demuxer hooks.
   int handle_input (ACE_HANDLE) override;
   int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
   ACE_HANDLE get_handle () const override;
-  /// @}
 
 private:
   /// Multicast wrapper.

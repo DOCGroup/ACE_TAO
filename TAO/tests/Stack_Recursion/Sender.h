@@ -24,8 +24,7 @@ public:
   /// Get the status of the flag..
   bool is_done () const;
 
-  /// @name Skeleton methods
-  /// @{
+  // = The skeleton methods
   CORBA::Boolean get_data (CORBA::ULong size,
                            Test::Payload_out payload) override;
 
@@ -34,7 +33,6 @@ public:
   void ping () override;
 
   void shutdown () override;
-  /// @}
 
 private:
   TAO_SYNCH_MUTEX mutex_;

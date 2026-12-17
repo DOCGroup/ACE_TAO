@@ -23,13 +23,11 @@ public:
   test_i& operator= (test_i const&) = delete;
   test_i& operator= (test_i&&) = delete;
 
-  /// @name Test interface methods
-  /// @{
+  // = The test interface methods.
   void method (CORBA::ULong request_number,
                CORBA::ULong_out reply_number) override;
 
   void shutdown () override;
-  /// @}
 
 private:
   /// The ORB.

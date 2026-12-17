@@ -72,7 +72,6 @@ public:
   /// @{
 private:
   int readIORFile(ACE_TCHAR const *fileName, CORBA::String_var & ior);
-  /// @}
 
   ///////////////
   // Data Members

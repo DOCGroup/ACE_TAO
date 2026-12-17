@@ -49,8 +49,7 @@ public:
    */
   ~ACEXML_DefaultHandler () override;
 
-  /// @name Methods inherited from ACEXML_ContentHandler.
-  /// @{
+  // Methods inherit from ACEXML_ContentHandler.
 
   /*
    * Receive notification of character data.
@@ -118,9 +117,7 @@ public:
   void startPrefixMapping (ACEXML_Char const *prefix,
                            ACEXML_Char const *uri) override;
 
-  /// @}
-  /// @name Methods inherited from ACEXML_DTDHandler.
-  /// @{
+  // *** Methods inherit from ACEXML_DTDHandler.
 
   /*
    * Receive notification of a notation declaration event.
@@ -137,9 +134,7 @@ public:
                            ACEXML_Char const *systemId,
                            ACEXML_Char const *notationName) override;
 
-  /// @}
-  /// @name Methods inherited from ACEXML_EntityResolver.
-  /// @{
+  // Methods inherit from ACEXML_EnitityResolver.
 
   /*
    * Allow the application to resolve external entities.
@@ -147,9 +142,7 @@ public:
   ACEXML_InputSource *resolveEntity (ACEXML_Char const *publicId,
                                      ACEXML_Char const *systemId) override;
 
-  /// @}
-  /// @name Methods inherited from ACEXML_ErrorHandler.
-  /// @{
+  // Methods inherit from ACEXML_ErrorHandler.
 
   /*
    * Receive notification of a recoverable error.
@@ -165,7 +158,6 @@ public:
    * Receive notification of a warning.
    */
   void warning (ACEXML_SAXParseException &exception) override;
-  /// @}
 };
 
 #include /**/ "ace/post.h"

@@ -139,7 +139,8 @@ namespace TAO
      */
     void merge_properties (ValueMap & merged_values) const;
 
-    /// @}
+    ////////////////////
+    // Forbidden methods
 
     ///////////////
     // Data Members
@@ -155,7 +156,6 @@ namespace TAO
      * these can be chained indefinitely.
      */
     PG_Property_Set_var defaults_ {};
-    /// @}
   };
 
 #ifdef PG_PS_UNIT_TEST

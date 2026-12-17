@@ -44,8 +44,7 @@ public:
   WIBM1047_ISO8859 &operator= (WIBM1047_ISO8859 const &) = delete;
   WIBM1047_ISO8859 &operator= (WIBM1047_ISO8859 &&) = delete;
 
-  /// @name Methods documented in $ACE_ROOT/ace/CDR_Stream.h
-  /// @{
+  // = Documented in $ACE_ROOT/ace/CDR_Stream.h
   ACE_CDR::Boolean read_wchar (ACE_InputCDR &, ACE_CDR::WChar &) override;
   ACE_CDR::Boolean read_wstring (ACE_InputCDR &, ACE_CDR::WChar *&) override;
   ACE_CDR::Boolean read_wchar_array (ACE_InputCDR &, ACE_CDR::WChar *, ACE_CDR::ULong) override;
@@ -54,7 +53,6 @@ public:
   ACE_CDR::Boolean write_wchar_array (ACE_OutputCDR &, ACE_CDR::WChar const *, ACE_CDR::ULong) override;
   ACE_CDR::ULong ncs () override {return 0x10020417;}
   ACE_CDR::ULong tcs () override {return 0x00010001;}
-  /// @}
 };
 
 #include /**/ "ace/post.h"

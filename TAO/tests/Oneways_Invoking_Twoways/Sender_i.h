@@ -27,8 +27,7 @@ public:
   Sender_i &operator= (Sender_i const &) = delete;
   Sender_i &operator= (Sender_i &&) = delete;
 
-  /// @name Skeleton methods
-  /// @{
+  // = The skeleton methods
   void active_objects (CORBA::Short ao) override;
 
   void send_ready_message (Test::Receiver_ptr receiver) override;
@@ -36,7 +35,6 @@ public:
   void ping () override;
 
   void shutdown () override;
-  /// @}
 
 private:
   /// Our local ORB ptr

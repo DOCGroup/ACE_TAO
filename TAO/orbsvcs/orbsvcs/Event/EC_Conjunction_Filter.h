@@ -67,7 +67,6 @@ public:
 
   using Word = unsigned int;
 
-  /// @}
 private:
   /// Determine if all the children have received their events.
   int all_received () const;

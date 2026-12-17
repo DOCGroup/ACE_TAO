@@ -56,8 +56,7 @@ public:
 
   virtual void configure(TAO_Notify_ConsumerAdmin & admin, CosNotifyChannelAdmin::ProxyID_out proxy_id);
 
-  /// @name Servant methods
-  /// @{
+  /// = Servant methods
   CosNotifyChannelAdmin::ProxyType MyType () override;
 
   void connect_sequence_push_consumer (CosNotifyComm::SequencePushConsumer_ptr push_consumer) override;

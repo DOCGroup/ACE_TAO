@@ -196,8 +196,8 @@ class Consumer_Main
   void save_ids();
   bool load_ids();
 
-  /// @name Data members
-  /// @{
+  ////////////////////
+  // forbidden methods
  private:
     Consumer_Main (const Consumer_Main & rhs);
     Consumer_Main & operator = (const Consumer_Main & rhs);
@@ -251,7 +251,6 @@ class Consumer_Main
   ReconnectionCallback_i reconnection_callback_;
 
   bool reconnecting_ {};
-  /// @}
 };
 
 #endif /* RECONNECTNG_CONSUMER_H */

@@ -43,14 +43,12 @@ public:
   ACE_SOCK_Stream &peer ();
 
 protected:
-  /// @name Demultiplexing hooks
-  /// @{
+  // = Demultiplexing hooks.
   ACE_HANDLE get_handle () const override;
   int handle_input (ACE_HANDLE) override;
   int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
                     ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK) override;
   int handle_timeout (ACE_Time_Value const &tv, void const *arg) override;
-  /// @}
 
   /// Really should be private...
   /// Ensure dynamic allocation.

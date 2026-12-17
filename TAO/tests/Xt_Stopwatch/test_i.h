@@ -25,14 +25,12 @@ public:
   Stopwatch_imp (Stopwatch_imp &&) = delete;
   Stopwatch_imp &operator= (Stopwatch_imp &&) = delete;
 
-  /// @name Stopwatch methods
-  /// @{
+  // = The Simple_Server methods.
   void start () override;
 
   void stop () override;
 
   void shutdown () override;
-  /// @}
 
 private:
   /// The ORB

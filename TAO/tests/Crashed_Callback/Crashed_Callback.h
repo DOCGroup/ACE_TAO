@@ -15,8 +15,7 @@ public:
   Crashed_Callback& operator= (Crashed_Callback const&) = delete;
   Crashed_Callback& operator= (Crashed_Callback&&) = delete;
 
-  /// @name Skeleton methods
-  /// @{
+  // = The skeleton methods
   CORBA::Boolean are_you_there () override;
 
   void crash_now_please () override;

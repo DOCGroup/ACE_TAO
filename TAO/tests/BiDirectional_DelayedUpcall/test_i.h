@@ -55,14 +55,12 @@ public:
   Simple_Server_i &operator= (Simple_Server_i const &) = delete;
   Simple_Server_i &operator= (Simple_Server_i &&) = delete;
 
-  /// @name Simple_Server methods
-  /// @{
+  // = The Simple_Server methods.
   CORBA::Long test_method (CORBA::Boolean do_callback) override;
 
   void callback_object (Callback_ptr callback) override;
 
   void shutdown () override;
-  /// @}
 
   int handle_timeout (ACE_Time_Value const &current_time,
                       void const *act = nullptr) override;

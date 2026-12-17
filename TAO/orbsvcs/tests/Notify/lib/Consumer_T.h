@@ -65,10 +65,8 @@ protected:
   Proxy_Traits_PTR obtain_proxy (Admin_Ext_Traits_PTR admin_ptr
                                  , CosNotification::QoSProperties& qos) override;
 
-  /// @name NotifyPublish operations
-  /// @{
+  // = NotifyPublish method
   void offer_change (CosNotification::EventTypeSeq const &added, CosNotification::EventTypeSeq const &removed) override;
-  /// @}
 };
 
 #include "Consumer_T.cpp"

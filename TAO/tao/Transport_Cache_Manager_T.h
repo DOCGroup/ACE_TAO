@@ -172,7 +172,6 @@ namespace TAO
 
     /// Return the underlying cache map
     HASH_MAP &map ();
-    /// @}
 
   private:
     friend transport_type;

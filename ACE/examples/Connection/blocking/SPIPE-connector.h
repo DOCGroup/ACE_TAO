@@ -16,8 +16,7 @@
 class Peer_Handler : public ACE_Svc_Handler<ACE_SPIPE_STREAM, ACE_NULL_SYNCH>
 {
 public:
-  /// @name Initialization
-  /// @{
+  // = Initialization
 
   Peer_Handler (int iterations = 0);
   // <iterations> is the number of buffers to send.  If <iterations>
@@ -30,14 +29,12 @@ public:
 
   /// Activate the handler when connection is established.
   int open (void * = nullptr) override;
-  /// @}
+  // Activate the handler when connection is established.
 
-  /// @name Demultiplexing hooks
-  /// @{
+  // = Demultiplexing hooks.
   int handle_input (ACE_HANDLE) override;
   int handle_close (ACE_HANDLE handle = ACE_INVALID_HANDLE,
                     ACE_Reactor_Mask mask = ACE_Event_Handler::ALL_EVENTS_MASK) override;
-  /// @}
 
   ACE_HANDLE get_handle () const override;
 
@@ -52,8 +49,7 @@ private:
 class IPC_Client : public ACE_Connector<Peer_Handler, ACE_SPIPE_CONNECTOR>
 {
 public:
-  /// @name Initialization
-  /// @{
+  // Initialization
   IPC_Client ();
   ~IPC_Client () override;
   IPC_Client (IPC_Client const &) = delete;
@@ -61,16 +57,13 @@ public:
   IPC_Client &operator= (IPC_Client const &) = delete;
   IPC_Client &operator= (IPC_Client &&) = delete;
 
-  /// @}
-  /// @name Dynamic linking hooks
-  /// @{
-  /// Initialize the IPC client.
+  // = Dynamic linking hooks.
   int init (int argc, ACE_TCHAR *argv[]) override;
   // Initialize the IPC client.
 
   /// Destroy the IPC client.
   int fini () override;
-  /// @}
+  // Destroy the IPC client.
 
   /// Run the svc.
   virtual int svc ();

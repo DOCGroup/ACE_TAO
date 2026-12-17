@@ -68,7 +68,6 @@ public:
   /// debugging.
   void dump_content ();
 
-  /// @}
 protected:
   /// Constructor (protected).  Clients can create new
   /// TAO_ECG_Complex_Address_Server objects using the static create()

@@ -19,11 +19,9 @@
 class ExtendedFilter : public Notify_Test_Client
 {
 public:
-  /// @name Initialization and termination
-  /// @{
+  // Initialization and termination code
   ExtendedFilter ();
   ~ExtendedFilter () override;
-  /// @}
 
   /// initialization.
   int init (int argc,

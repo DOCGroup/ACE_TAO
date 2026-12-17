@@ -40,8 +40,7 @@ public:
 
   void fxapplication(FXApp* a);
 
-  /// @name Timer operations
-  /// @{
+  // = Timer operations.
   long schedule_timer (ACE_Event_Handler *event_handler,
                        void const *arg,
                        ACE_Time_Value const &delay,
@@ -53,10 +52,8 @@ public:
   int cancel_timer (long timer_id,
                     void const **arg = nullptr,
                     int dont_call_handle_close = 1) override;
-  /// @}
 
-  /// @name FOX callback functions
-  /// @{
+  // = Integrate with the Fox callback function mechanism.
   long onFileEvents (FXObject *, FXSelector, void *);
   long onTimerEvents (FXObject *, FXSelector, void *);
 
@@ -84,7 +81,6 @@ protected:
   /// Wait for events to occur.
   int wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &,
                                 ACE_Time_Value *) override;
-  /// @}
 
   int FoxWaitForMultipleEvents (int,ACE_Select_Reactor_Handle_Set &,ACE_Time_Value *);
 

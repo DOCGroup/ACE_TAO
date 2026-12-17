@@ -55,7 +55,6 @@ public:
   int cancel_timer (long timer_id,
                     void const **arg = nullptr,
                     int dont_call_handle_close = 1) override;
-  /// @}
 
 protected:
   // = Register timers/handles with Fl.
@@ -80,15 +79,13 @@ protected:
   /// Wait for events to occur.
   int wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &,
                                 ACE_Time_Value *) override;
-  /// @}
 
 private:
   /// This method ensures there's an Fl timeout for the first timeout
   /// in the Reactor's Timer_Queue.
   void reset_timeout ();
 
-  /// @name FL callbacks
-  /// @{
+  // = Integrate with the FL callback function mechanism.
   static void fl_io_proc (int fd, void*);
   static void fl_timeout_proc (void*);
 

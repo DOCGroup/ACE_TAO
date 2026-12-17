@@ -37,11 +37,9 @@ class Builder : public ACE_Service_Object
   Builder &operator= (Builder const &) = delete;
   Builder &operator= (Builder &&) = delete;
 
-  /// @name Service_Object virtual method overloads
-  /// @{
+  /// = Service_Object virtual method overloads.
   int init (int argc, ACE_TCHAR *argv[]) override;
   int fini () override;
-  /// @}
 
   /// = List access
   int poa_list (POA_LIST& poa_list);

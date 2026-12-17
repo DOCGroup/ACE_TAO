@@ -41,7 +41,6 @@ public:
   virtual void get_address (RtecEventComm::EventHeader const& header,
                             RtecUDPAdmin::UDP_Address_out addr6) override;
 
-  /// @}
 protected:
   /// Constructor (protected).  Clients can create new
   /// TAO_ECG_Simple_Address_Server objects using the static create()

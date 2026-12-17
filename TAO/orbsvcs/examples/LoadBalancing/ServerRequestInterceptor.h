@@ -51,7 +51,7 @@ public:
    * These are the canonical methods required for all
    * ServerRequestInterceptors.
    */
-  /// @{
+  //@{
   char * name () override;
 
   void destroy () override;
@@ -70,7 +70,7 @@ public:
 
   void send_other (
       PortableInterceptor::ServerRequestInfo_ptr ri) override;
-  /// @}
+  //@}
 
   CORBA::Long request_count ();
 

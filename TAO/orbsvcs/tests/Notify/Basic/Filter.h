@@ -21,11 +21,9 @@ class Filter;
 class Filter : public Notify_Test_Client
 {
 public:
-  /// @name Initialization and termination
-  /// @{
+  // Initialization and termination code
   Filter ();
   ~Filter () override;
-  /// @}
 
   /// initialization.
   int init (int argc,

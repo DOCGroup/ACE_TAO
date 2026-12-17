@@ -21,12 +21,10 @@ public:
   test_i &operator= (test_i const &) = delete;
   test_i &operator= (test_i &&) = delete;
 
-  /// @name Test interface methods
-  /// @{
+  // = The test interface methods.
   CORBA::ULong method (CORBA::ULong work) override;
 
   void shutdown () override;
-  /// @}
 
 private:
   /// The ORB.

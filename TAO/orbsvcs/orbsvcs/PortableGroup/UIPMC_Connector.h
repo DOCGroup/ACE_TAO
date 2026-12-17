@@ -35,8 +35,8 @@ public:
 
   ~TAO_UIPMC_Connector () override = default;
 
-  /// @name TAO_Connector methods
-  /// @{
+  // = The TAO_Connector methods, please check the documentation on
+  // Transport_Connector.h
   int open (TAO_ORB_Core *orb_core) override;
   int close () override;
   TAO_Profile *create_profile (TAO_InputCDR &cdr) override;

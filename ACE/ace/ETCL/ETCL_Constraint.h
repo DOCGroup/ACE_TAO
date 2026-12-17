@@ -76,7 +76,6 @@ public:
   operator ACE_CDR::Long () const;
   operator ACE_CDR::Double () const;
   operator char const * () const;
-  /// @}
 
   // Return the type represented by this MysteryOperand.
 
@@ -99,10 +98,8 @@ public:
 
   bool
   operator!= (ETCL_Literal_Constraint const &rhs);
-  /// @}
 
-  /// @name Arithmetic operators
-  /// @{
+  // = Arithmetic operators.
 
   ETCL_Literal_Constraint
   operator+ (ETCL_Literal_Constraint const &rhs);
@@ -119,7 +116,6 @@ public:
   /// Unary minus.
   ETCL_Literal_Constraint
   operator- ();
-  /// @}
 
   /// Ensure both operands are of the same simple numeric type.
   virtual Literal_Type
@@ -151,10 +147,8 @@ public:
   /// Get the value
   char const *value () const;
 
-  /// @name Constraint visitor method
-  /// @{
+  // = The Constraint methods.
   int accept (ETCL_Constraint_Visitor *visitor) override;
-  /// @}
 
 private:
   /// The value

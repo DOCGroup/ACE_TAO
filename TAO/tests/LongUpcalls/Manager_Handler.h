@@ -15,11 +15,9 @@ public:
   Manager_Handler &operator= (Manager_Handler const &) = delete;
   Manager_Handler &operator= (Manager_Handler &&) = delete;
 
-  /// @name Skeleton methods
-  /// @{
+  // = The skeleton methods
   void start_workers () override;
   void start_workers_excep (::Messaging::ExceptionHolder *holder) override;
-  /// @}
 
 private:
   /// Manager used to reissue the request from the upcall context.

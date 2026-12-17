@@ -30,8 +30,7 @@ public:
   EC_Shutdown (EC_Shutdown &&) = delete;
   EC_Shutdown &operator= (EC_Shutdown &&) = delete;
 
-  /// @name EC_Driver operations
-  /// @{
+  // = The EC_Driver methods
   /// Don't run the suppliers just create the EC and then destroy it.
   void execute_test () override;
 

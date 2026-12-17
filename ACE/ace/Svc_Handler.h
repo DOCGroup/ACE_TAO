@@ -120,8 +120,7 @@ public:
    */
   virtual void cleanup_hint (void **act_holder = nullptr);
 
-  /// @name Dynamic linking hooks
-  /// @{
+  // = Dynamic linking hooks.
   /// Default version does no work and returns -1.  Must be overloaded
   /// by application developer to do anything meaningful.
   int init (int argc, ACE_TCHAR *argv[]) override;
@@ -133,10 +132,8 @@ public:
   /// Default version does no work and returns -1.  Must be overloaded
   /// by application developer to do anything meaningful.
   int info (ACE_TCHAR **info_string, size_t length) const override;
-  /// @}
 
-  /// @name Demultiplexing hooks
-  /// @{
+  // = Demultiplexing hooks.
 
   /**
    * Perform termination activities on the SVC_HANDLER.  The default
@@ -157,7 +154,6 @@ public:
 
   /// Set the underlying handle associated with the @c peer_.
   void set_handle (ACE_HANDLE) override;
-  /// @}
 
   /// Returns the underlying PEER_STREAM.  Used by
   /// @c ACE_Acceptor::accept and @c ACE_Connector::connect factories.

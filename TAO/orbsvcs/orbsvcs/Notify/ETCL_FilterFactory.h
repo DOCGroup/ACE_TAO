@@ -45,13 +45,10 @@ public:
 
   ///= TAO_Notify_FilterFactory methods.
 
-  /// @name TAO_Notify_FilterFactory methods
-  /// @{
   CosNotifyFilter::FilterFactory_ptr create (
       PortableServer::POA_ptr filter_poa) override;
 
   void destroy () override;
-  /// @}
 
   ///= CosNotifyFilter::FilterFactory methods
 

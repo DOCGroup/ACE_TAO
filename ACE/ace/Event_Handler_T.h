@@ -170,7 +170,6 @@ protected:
   // = Get/set underlying handle.
   SET_HANDLE set_handle_;
   GET_HANDLE get_handle_;
-  /// @}
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

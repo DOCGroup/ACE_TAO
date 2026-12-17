@@ -24,8 +24,7 @@ public:
   Simple_Server_i &operator= (Simple_Server_i &&) = delete;
   // ctor
 
-  /// @name Simple_Server methods
-  /// @{
+  // = The Simple_Server methods.
   char *test_method (Simple_Server_ptr objref) override
   {
     ACE_DEBUG ((LM_DEBUG, "Client test_method() - sleeping\n"));
@@ -47,7 +46,6 @@ public:
   void shutdown () override
   {
   }
-  /// @}
 
 private:
   /// The ORB used by this servant.

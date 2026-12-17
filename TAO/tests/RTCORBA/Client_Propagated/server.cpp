@@ -24,7 +24,6 @@ public:
   //FUZZ: disable check_for_lack_ACE_OS
   void shutdown () override;
   //FUZZ: enable check_for_lack_ACE_OS
-  /// @}
 
 private:
   /// ORB used to inspect RTCurrent and shut down the server.

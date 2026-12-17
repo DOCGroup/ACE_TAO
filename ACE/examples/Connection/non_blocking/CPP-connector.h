@@ -33,8 +33,7 @@ public:
   int close (u_long flags = 0) override;
   // Called on failed connection attempt.
 
-  /// @name Demultiplexing hooks
-  /// @{
+  // = Demultiplexing hooks.
   int handle_output (ACE_HANDLE) override;
   int handle_input (ACE_HANDLE) override;
   int handle_close (ACE_HANDLE,
@@ -79,7 +78,7 @@ public:
 
   /// Destroys the IPC client.
   int fini () override;
-  /// @}
+  // Destroy the IPC client.
 
   /// Runs the client service.
   virtual int svc ();

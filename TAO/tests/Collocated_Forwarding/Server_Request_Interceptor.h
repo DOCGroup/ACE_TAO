@@ -62,7 +62,7 @@ public:
 
   void send_other (
       PortableInterceptor::ServerRequestInfo_ptr ri) override;
-  /// @}
+  //@}
 
 private:
   /// How much requests to pass thru before forwarding.

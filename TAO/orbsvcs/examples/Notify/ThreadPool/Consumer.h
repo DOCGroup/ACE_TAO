@@ -54,10 +54,8 @@ protected:
   /// Deactivate.
   void deactivate ();
 
-  /// @name ServantBase operations
-  /// @{
+  // = ServantBase operations
   PortableServer::POA_ptr _default_POA () override;
-  /// @}
 
   // = NotifyPublish method
   void offer_change (
@@ -69,7 +67,6 @@ protected:
         CosNotification::StructuredEvent const & notification) override;
 
   void disconnect_structured_push_consumer () override;
-  /// @}
 
   // = Data members
 
@@ -113,7 +110,6 @@ protected:
 
   /// Delay: Sec of wait in each push.
   ACE_Time_Value delay_ {};
-  /// @}
 };
 
 #include /**/ "ace/post.h"

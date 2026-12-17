@@ -35,7 +35,6 @@ public:
 
   /// The skeleton methods.
   void disconnect_push_supplier () override;
-  /// @}
 
 private:
   int parse_args (int argc, ACE_TCHAR *argv[]);

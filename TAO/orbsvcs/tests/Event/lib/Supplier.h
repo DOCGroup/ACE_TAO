@@ -83,10 +83,8 @@ public:
   void event_type (int event_number,
                    RtecEventComm::Event& event);
 
-  /// @name PushSupplier operations
-  /// @{
+  // = The PushSupplier methods
   void disconnect_push_supplier () override;
-  /// @}
 
 private:
   /// Class we forward to.

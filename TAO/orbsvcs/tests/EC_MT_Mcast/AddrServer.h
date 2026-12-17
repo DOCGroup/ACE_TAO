@@ -27,7 +27,6 @@ public:
   void get_addr (RtecEventComm::EventHeader const& header, RtecUDPAdmin::UDP_Addr_out addr) override;
 
   void get_address (RtecEventComm::EventHeader const& header, RtecUDPAdmin::UDP_Address_out addr) override;
-  /// @}
 
 private:
   /// Address returned for event types.

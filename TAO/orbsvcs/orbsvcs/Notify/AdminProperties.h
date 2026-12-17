@@ -47,13 +47,11 @@ public:
   /// finish initialization after values are set by topology load
   void init ();
 
-  /// @name Const property accessors
-  /// @{
+  // = Const Accessors
   TAO_Notify_Property_Long const& max_global_queue_length () const;
   TAO_Notify_Property_Long const& max_consumers () const;
   TAO_Notify_Property_Long const& max_suppliers () const;
   TAO_Notify_Property_Boolean const& reject_new_events () const;
-  /// @}
 
   /// @name Mutable property and queue accessors
   /// @{

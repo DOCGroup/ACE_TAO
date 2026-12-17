@@ -25,12 +25,10 @@ public:
   Simple_Server_i &operator= (Simple_Server_i const &) = delete;
   Simple_Server_i &operator= (Simple_Server_i &&) = delete;
 
-  /// @name Simple_Server operations
-  /// @{
+  // = The Simple_Server methods.
   void send_line (char const *line) override;
 
   void shutdown () override;
-  /// @}
 
 private:
   CORBA::ORB_var orb_;

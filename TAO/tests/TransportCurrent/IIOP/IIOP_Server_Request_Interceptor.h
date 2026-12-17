@@ -62,7 +62,7 @@ namespace Test
 
     /// outgoing interception point
     void send_other (PortableInterceptor::ServerRequestInfo_ptr ri) override;
-    /// @}
+    //@}
 
   protected:
     /// process incoming requests context

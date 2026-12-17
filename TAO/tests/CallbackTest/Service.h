@@ -21,10 +21,8 @@ public:
    */
   void dump_results ();
 
-  /// @name Skeleton methods
-  /// @{
+  // = The skeleton methods
   void run_test (Test::Callback_ptr callback) override;
-  /// @}
 
 private:
   /// Call the are_you_there callback multiple times.

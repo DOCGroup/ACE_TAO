@@ -65,10 +65,9 @@ namespace TAO_Notify
     CORBA::Boolean is_alive ();
     /// @}
 
-    /// @name Topology save
-    /// @{
+    //////////////////////
+    // During topology save
     void save_persistent (Topology_Saver& saver) override;
-    /// @}
 
     /// @name Persistent topology reload
     /// @{

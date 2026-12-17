@@ -15,8 +15,7 @@ public:
   Callback &operator= (Callback const &) = delete;
   Callback &operator= (Callback &&) = delete;
 
-  /// @name Skeleton methods
-  /// @{
+  // = The skeleton methods
   CORBA::Boolean are_you_there (CORBA::String_out answer) override;
 
   void test_oneway () override;

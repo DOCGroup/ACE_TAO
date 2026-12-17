@@ -53,7 +53,6 @@ public:
     ACEXML_Attributes *atts) override;
 
   void endElement (ACEXML_Char const *, ACEXML_Char const *, ACEXML_Char const *name) override;
-  /// @}
 
 private:
   /// The name of the file from which data is read.

@@ -203,14 +203,12 @@ public:
    */
   ACE_URL_Addr* create_relative_address (const ACE_TCHAR *url) const;
 
-  /// @name Address conversion and visitor methods
-  /// @{
+  // = The ACE_URL methods, see the documentation above.
   int string_to_addr (const ACE_TCHAR *address) override;
   int addr_to_string (ACE_TCHAR *s,
                       size_t size,
                       int flags = 0) const override;
   int accept (ACE_URL_Addr_Visitor* visitor) override;
-  /// @}
 
 private:
   /// Compute the size required to store the URL in a string
@@ -287,14 +285,12 @@ public:
   /// obtain the host and the port.
   ACE_INET_Addr get_inet_address () const;
 
-  /// @name Address conversion and visitor methods
-  /// @{
+  // = The ACE_Addr methods, see the documentation above.
   int string_to_addr (const ACE_TCHAR *address) override;
   int addr_to_string (ACE_TCHAR *s,
                       size_t size,
                       int flags = 0) const override;
   int accept (ACE_URL_Addr_Visitor* visitor) override;
-  /// @}
 
 private:
   /// Compute the size required to store the URL in a string
@@ -361,14 +357,12 @@ public:
   // over them would be a good idea. Similarly a method to *add*
   // headers would be nice also.
 
-  /// @name Address conversion and visitor methods
-  /// @{
+  // = The ACE_URL methods, see the documentation above.
   int string_to_addr (const ACE_TCHAR *address) override;
   int addr_to_string (ACE_TCHAR *s,
                       size_t size,
                       int flags = 0) const override;
   int accept (ACE_URL_Addr_Visitor* visitor) override;
-  /// @}
 
 private:
   /// Compute the size required to store the URL in a string

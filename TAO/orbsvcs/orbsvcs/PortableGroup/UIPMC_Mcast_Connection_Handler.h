@@ -77,8 +77,7 @@ public:
   /// Add ourselves to Cache.
   int add_transport_to_cache ();
 
-  /// @name UIPMC additions
-  /// @{
+  // UIPMC Additions - Begin
   ACE_INET_Addr const &addr () const;
 
   void addr (ACE_INET_Addr const &addr);
@@ -113,7 +112,7 @@ protected:
    */
   int release_os_resources () override;
   int handle_write_ready (ACE_Time_Value const *timeout) override;
-  /// @}
+  //@}
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

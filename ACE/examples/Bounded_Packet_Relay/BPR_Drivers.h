@@ -44,8 +44,7 @@ class Output_Device_Wrapper_Base;
 class Bounded_Packet_Relay
 {
 public:
-  /// @name Transmission status
-  /// @{
+  // = Enumerates possible status values for a transmission.
   enum Transmission_Status
   {
     UN_INITIALIZED,
@@ -55,7 +54,6 @@ public:
     CANCELLED,
     ERROR_DETECTED
   };
-  /// @}
 
   enum Queue_Defaults
   {
@@ -92,8 +90,7 @@ public:
   /// Public entry point to which to push input.
   int receive_input (void *);
 
-  /// @name Accessors and mutators for relay settings
-  /// @{
+  // = Accessors and mutators for relay settings
 
   /// Get high water mark for relay queue.
   ACE_UINT32 queue_hwm ();
@@ -106,11 +103,9 @@ public:
 
   /// Set low water mark for relay queue.
   void queue_lwm (ACE_UINT32 lwm);
-  /// @}
 
 private:
-  /// @name Concurrency state
-  /// @{
+  // = Concurrency Management.
 
   /// flag for whether or not a transmission is active
   int is_active_;
@@ -136,7 +131,6 @@ private:
   /// Lock for thread-safe synchronization of transmission startup and
   /// termination.
   ACE_SYNCH_MUTEX transmission_lock_;
-  /// @}
 
   // = Transmission Statistics
 
@@ -157,7 +151,6 @@ private:
 
   /// Ending time of the most recent transmission.
   ACE_Time_Value transmission_end_ {};
-  /// @}
 };
 
 /**

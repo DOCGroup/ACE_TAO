@@ -108,8 +108,7 @@ public:
   TAO_Hash_Naming_Context &operator= (TAO_Hash_Naming_Context const &) = delete;
   TAO_Hash_Naming_Context &operator= (TAO_Hash_Naming_Context &&) = delete;
 
-  /// @name Accessors
-  /// @{
+  // = Accessors.
 
   /// Get the pointer to our interface.
   TAO_Naming_Context *interface ();
@@ -122,9 +121,7 @@ public:
   /// it, and false otherwise.
   int destroyed ();
 
-  /// @}
-  /// @name CosNaming::NamingContext idl interface methods
-  /// @{
+  // = CosNaming::NamingContext idl interface methods.
 
   /**
    * Create a binding for name @a n and object @a obj in the naming
@@ -202,10 +199,8 @@ public:
 
   TAO_SYNCH_RW_MUTEX &lock ();
 
-  /// @}
 protected:
-  /// @name Helper method used by other methods
-  /// @{
+  // = Helper method used by other methods.
 
   /**
    * @c get_context is used by methods that need to resolve a compound
@@ -215,7 +210,6 @@ protected:
    * pointer to the target context.
    */
   CosNaming::NamingContext_ptr get_context (CosNaming::Name const &name);
-  /// @}
 
   /**
    * Pointer to the data structure used to store this Naming Context's

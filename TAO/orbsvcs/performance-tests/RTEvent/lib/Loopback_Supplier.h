@@ -44,7 +44,7 @@ public:
    */
   void disconnect_push_supplier () override;
   PortableServer::POA_ptr _default_POA () override;
-  /// @}
+  //@}
 
 private:
   /// The experiment id

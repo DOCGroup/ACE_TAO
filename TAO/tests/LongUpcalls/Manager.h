@@ -15,13 +15,11 @@ public:
   Manager &operator= (Manager &&) = delete;
   // Constructor
 
-  /// @name Skeleton methods
-  /// @{
+  // = The skeleton methods
   void start_workers (CORBA::Short worker_count,
                       CORBA::Long milliseconds,
                       Test::Controller_ptr controller) override;
   void shutdown () override;
-  /// @}
 
 private:
   /// The ORB used to shut down the application.

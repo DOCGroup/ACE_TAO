@@ -95,7 +95,6 @@ public:
   virtual void
       destroy (TAO_EC_Supplier_Filter *filter) override;
 
-  /// @}
 private:
   /// The event channel
   TAO_EC_Event_Channel_Base* event_channel_;

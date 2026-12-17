@@ -22,7 +22,6 @@ public:
   void test_method (CORBA::Short priority) override;
 
   void shutdown () override;
-  /// @}
 
 private:
   CORBA::ORB_var orb_;

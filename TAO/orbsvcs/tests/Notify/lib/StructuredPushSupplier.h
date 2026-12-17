@@ -75,10 +75,8 @@ protected:
   /// Disconnect from proxy.
   void disconnect_from_proxy () override;
 
-  /// @name StructuredPushSupplier operations
-  /// @{
+  // = StructuredPushSupplier method
   void disconnect_structured_push_supplier () override;
-  /// @}
 };
 
 #if defined (__ACE_INLINE__)

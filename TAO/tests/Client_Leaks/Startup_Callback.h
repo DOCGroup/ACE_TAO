@@ -22,10 +22,8 @@ public:
    */
   int process_has_started (Test::Process_out the_process);
 
-  /// @name Skeleton methods
-  /// @{
+  // = The skeleton methods
   void started (Test::Process_ptr the_process) override;
-  /// @}
 
 private:
   /// Synchronize changes to the internal data

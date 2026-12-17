@@ -15,14 +15,12 @@ public:
   Hello &operator= (Hello const &) = delete;
   Hello &operator= (Hello &&) = delete;
 
-  /// @name Skeleton methods
-  /// @{
+  // = The skeleton methods
   CORBA::Short sleep_sec () override;
   void sleep_sec (CORBA::Short sleep_sec) override;
   char * get_string (CORBA::Long) override;
 
   void shutdown () override;
-  /// @}
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

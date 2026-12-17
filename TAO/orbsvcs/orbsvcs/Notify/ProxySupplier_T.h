@@ -53,10 +53,8 @@ public:
   /// @}
 
 protected:
-  /// @name Data members
-  /// @{
+  //= Data Members
   CORBA::Boolean is_suspended_ {};
-  /// @}
 
   // = Interface methods
   virtual CosNotifyChannelAdmin::ConsumerAdmin_ptr MyAdmin (

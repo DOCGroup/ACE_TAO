@@ -549,15 +549,11 @@ public:
   /// ACE_Hash_Map_Manager.
   u_long hash  () const;
 
-  /// @name Stored name
-  /// @{
+  // = Data members.
   ACE_TCHAR const * name_ {};
-  /// @}
 
-  /// @name Accessors
-  /// @{
+  // Accessors
   ACE_TCHAR const *name ();
-  /// @}
 };
 
 using SUBSECTION_MAP = ACE_Hash_Map_With_Allocator<ACE_Configuration_ExtId, int>;
@@ -595,8 +591,7 @@ public:
 
   void free (ACE_Allocator *alloc);
 
-  /// @name Stored value
-  /// @{
+  // = Data members.
 
   /**
    * Points to the string value or binary data or IS the integer
@@ -643,12 +638,10 @@ public:
   /// Frees the hash table and all its values
   void free (ACE_Allocator *alloc);
 
-  /// @name Section maps
-  /// @{
+  // = Data Members.
   VALUE_MAP* value_hash_map_ {};
 
   SUBSECTION_MAP* section_hash_map_ {};
-  /// @}
 };
 
 using SECTION_MAP = ACE_Hash_Map_With_Allocator<ACE_Configuration_ExtId, ACE_Configuration_Section_IntId>;

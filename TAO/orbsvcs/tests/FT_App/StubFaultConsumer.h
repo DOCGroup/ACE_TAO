@@ -75,7 +75,6 @@ public:
 private:
   StubFaultConsumer (StubFaultConsumer const & rhs);
   StubFaultConsumer & operator = (StubFaultConsumer const & rhs);
-  /// @}
 
   /////////////////////////
   // Implementation methods

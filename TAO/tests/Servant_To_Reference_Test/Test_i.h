@@ -14,8 +14,7 @@ public:
   One_Impl & operator= (One_Impl const &) = delete;
   One_Impl & operator= (One_Impl &&) = delete;
 
-  /// @name Skeleton methods
-  /// @{
+  // = The skeleton methods
   char * get_string () override;
 
 private:
@@ -34,8 +33,7 @@ public:
   Two_Impl & operator= (Two_Impl const &) = delete;
   Two_Impl & operator= (Two_Impl &&) = delete;
 
-  /// @name Skeleton methods
-  /// @{
+  // = The skeleton methods
   char * get_string () override;
 
 private:
@@ -54,8 +52,7 @@ public:
   Three_Impl & operator= (Three_Impl const &) = delete;
   Three_Impl & operator= (Three_Impl &&) = delete;
 
-  /// @name Skeleton methods
-  /// @{
+  // = The skeleton methods
   char * get_string () override;
 
 private:

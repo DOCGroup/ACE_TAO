@@ -100,10 +100,8 @@ public:
   Throughput_StructuredPushSupplier& operator= (Throughput_StructuredPushSupplier const&) = delete;
   Throughput_StructuredPushSupplier& operator= (Throughput_StructuredPushSupplier&&) = delete;
 
-  /// @name ACE_Task_Base operations
-  /// @{
+  // = The ACE_Task_Base methods....
   int svc () override;
-  /// @}
 
   /// Accumulate the throughput statistics into @a throughput
   void accumulate_into (ACE_Throughput_Stats& throughput) const;
@@ -136,7 +134,6 @@ public:
   Notify_Throughput (Notify_Throughput&&) = delete;
   Notify_Throughput& operator= (Notify_Throughput const&) = delete;
   Notify_Throughput& operator= (Notify_Throughput&&) = delete;
-  /// @}
 
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
 
@@ -204,8 +201,7 @@ protected:
 
   int nthreads_;
 
-  /// @name Completion state
-  /// @{
+  // = Helpers to signal done.
   /// how many peers are done.
   int peer_done_count_ {};
 

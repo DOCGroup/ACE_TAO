@@ -30,15 +30,13 @@ public:
   /*! These are overridden from the base class in order to maintain the
        map in the dispatcher class. */
 
-  /// @name The RtecEventChannelAdmin::ProxyPushSupplier methods
-  /// @{
+  // = The RtecEventChannelAdmin::ProxyPushSupplier methods...
   void connect_push_consumer (
     RtecEventComm::PushConsumer_ptr push_consumer,
     RtecEventChannelAdmin::ConsumerQOS const &qos) override;
 
   virtual void disconnect_push_supplier () override;
 
-  /// @}
 private:
   using BASECLASS = TAO_EC_Default_ProxyPushSupplier;
   TAO_EC_TPC_Dispatching* tpc_dispatching ();

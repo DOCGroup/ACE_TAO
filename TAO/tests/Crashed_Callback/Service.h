@@ -21,10 +21,8 @@ public:
    */
   void dump_results ();
 
-  /// @name Skeleton methods
-  /// @{
+  // = The skeleton methods
   void run_test (Test::Crashed_Callback_ptr callback) override;
-  /// @}
 
   CORBA::ORB_var orb_ {};
 

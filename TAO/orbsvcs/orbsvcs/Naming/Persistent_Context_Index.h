@@ -99,9 +99,7 @@ public:
   TAO_Persistent_Context_Index &operator= (TAO_Persistent_Context_Index const &) = delete;
   TAO_Persistent_Context_Index &operator= (TAO_Persistent_Context_Index &&) = delete;
 
-  /// @}
-  /// @name Methods for adding/removing entries
-  /// @{
+  // = Methods for adding/removing entries.
 
   /**
    * Create an entry for a Persistent Naming Context in @c index_,

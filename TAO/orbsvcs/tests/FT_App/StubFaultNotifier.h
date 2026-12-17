@@ -93,11 +93,10 @@ public:
   // CORBA interface PullMonitorable methods
   CORBA::Boolean is_alive () override;
 
-  /// @name Implementation methods
-  /// @{
+  /////////////////
+  // Implementation
 private:
   int write_ior_file();
-  /// @}
 
   ///////////////
   // Data Members
@@ -150,7 +149,6 @@ private:
    * A human-readable string to distinguish this from other Notifiers.
    */
   ACE_TString identity_;
-  /// @}
 };
 
 #include /**/ <ace/post.h>

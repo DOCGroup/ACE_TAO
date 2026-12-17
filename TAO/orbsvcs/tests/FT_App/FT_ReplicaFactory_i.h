@@ -132,7 +132,6 @@ private:
    * Clean house for factory shut down.
    */
   void shutdown_i ();
-  /// @}
 
   ///////////////
   // Data Members

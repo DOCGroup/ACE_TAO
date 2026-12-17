@@ -61,8 +61,7 @@ public:
   ACE_Token_Collection (bool debug = false,
                         ACE_TCHAR const *name = nullptr);
 
-  /// @name Collection management
-  /// @{
+// Collection Management operations
 
   /**
    * Insert a Token into the collection.  All ACE_Token type
@@ -178,7 +177,6 @@ public:
   virtual int release (ACE_TCHAR const *token_name,
                        ACE_Synch_Options &options =
                        ACE_Synch_Options::defaults);
-  /// @}
 
   ~ACE_Token_Collection ();
 

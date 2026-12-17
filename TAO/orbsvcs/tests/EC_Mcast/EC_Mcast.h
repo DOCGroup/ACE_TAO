@@ -271,8 +271,7 @@ public:
   // Set&Get the subscribed bit; this defines the subset of events
   // that we actually publish.
 
-  /// @name Accessors delegated to the federation description
-  /// @{
+  // = Delegate on the federation description
   char const* name () const;
   CORBA::UShort mcast_port () const;
   int supplier_types () const;

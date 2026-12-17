@@ -33,15 +33,11 @@ public:
   Handler &operator= (Handler const &) = delete;
   Handler &operator= (Handler &&) = delete;
 
-  /// @name Svc_Handler hooks
-  /// @{
+  // = <Svc_Handler> hooks.
   int open (void *) override;
-  /// @}
 
-  /// @name Event_Handler hooks
-  /// @{
+  // = <Event_Handler> hooks.
   int handle_input (ACE_HANDLE) override;
-  /// @}
 };
 
 #endif /* ACE_LACKS_ACE_IOSTREAM */

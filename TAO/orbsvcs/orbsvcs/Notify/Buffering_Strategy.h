@@ -126,7 +126,6 @@ private:
 
   /// Optional queue tracker
   Tracker* tracker_ {};
-  /// @}
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

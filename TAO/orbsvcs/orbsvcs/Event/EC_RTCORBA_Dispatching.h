@@ -52,7 +52,6 @@ public:
                             RtecEventComm::EventSet& event,
                             TAO_EC_QOS_Info& qos_info) override;
 
-  /// @}
 private:
   /// The thread pools...
   RTCORBA::ThreadpoolLanes lanes_;

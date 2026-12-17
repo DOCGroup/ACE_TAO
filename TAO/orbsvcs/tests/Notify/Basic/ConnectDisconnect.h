@@ -58,7 +58,6 @@ public:
   /// @{
   ConnectDisconnect ();
   ~ConnectDisconnect () override;
-  /// @}
 
   /// Keeps track of how many objects were destroyed.
   void on_entity_destroyed ();
@@ -110,8 +109,6 @@ protected:
 
   // = command line params
 
-  /// @name Command-line parameters
-  /// @{
   /// The number of iterations to connect disconnect.
   int count_;
 

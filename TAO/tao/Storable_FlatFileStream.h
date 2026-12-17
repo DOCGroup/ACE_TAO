@@ -127,8 +127,7 @@ namespace TAO
 
     ~Storable_FlatFileFactory ();
 
-    /// @name Factory methods
-    /// @{
+  // Factory Methods
 
     /// Create the stream that can operate on a disk file
     virtual Storable_Base *create_stream (const ACE_CString & file, char const *mode, bool = false);

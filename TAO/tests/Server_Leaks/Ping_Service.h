@@ -15,12 +15,10 @@ public:
   Ping_Service &operator= (Ping_Service const &) = delete;
   Ping_Service &operator= (Ping_Service &&) = delete;
 
-  /// @name Skeleton methods
-  /// @{
+  // = The skeleton methods
   void ping () override;
 
   void shutdown () override;
-  /// @}
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

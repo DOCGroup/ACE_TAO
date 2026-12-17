@@ -54,7 +54,6 @@ public:
 
   virtual TAO_EC_ProxyPushConsumer*
       create_proxy_push_consumer (TAO_EC_Event_Channel_Base*) override;
-  /// @}
 };
 
 extern unsigned long TAO_EC_TPC_debug_level;

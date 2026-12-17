@@ -509,8 +509,7 @@ protected:
   virtual ACEXML_Char peek ();
 
 private:
-  /// @name XML parsing helpers
-  /// @{
+  // *** Helper functions for parsing XML
 
   /**
    * Skip any whitespaces encountered until the first non-whitespace

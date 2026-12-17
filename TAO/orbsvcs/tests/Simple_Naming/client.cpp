@@ -37,7 +37,6 @@ public:
 
   /// Gets id.
   CORBA::Short id () override;
-  /// @}
 
 private:
   short id_;

@@ -58,7 +58,6 @@ protected:
   void connect_any_push_supplier (CosEventComm::PushSupplier_ptr push_supplier) override;
 
   void disconnect_push_consumer () override;
-  /// @}
 
 private:
   /// Release

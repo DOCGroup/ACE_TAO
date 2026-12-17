@@ -51,15 +51,13 @@ public:
   IPC_Server &operator= (IPC_Server const &) = delete;
   IPC_Server &operator= (IPC_Server &&) = delete;
 
-  /// @name Dynamic linking hooks
-  /// @{
-  /// Initialize the network server.
+  // = Dynamic linking hooks.
   int init (int argc, ACE_TCHAR *argv[]) override;
   // Initialize the network server.
 
   /// Close down the server.
   int fini () override;
-  /// @}
+  // Close down the server.
 
   /// Run the interative service.
   virtual int svc ();

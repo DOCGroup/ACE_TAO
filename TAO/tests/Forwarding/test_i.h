@@ -29,7 +29,6 @@ public:
   CORBA::Boolean test_is_a (const char * type) override;
 
   void shutdown () override;
-  /// @}
 
 private:
   /// The ORB

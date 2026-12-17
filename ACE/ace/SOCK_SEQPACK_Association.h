@@ -147,8 +147,7 @@ public:
                    size_t *bytes_transferred = nullptr) const;
   /// @}
 
-  /// @name Urgent data transfer
-  /// @{
+  // = Send/receive ``urgent'' data (see TCP specs...).
   ssize_t send_urg (void const *ptr,
                     size_t len = sizeof (char),
                     ACE_Time_Value const *timeout = nullptr) const;
@@ -156,7 +155,6 @@ public:
   ssize_t recv_urg (void *ptr,
                     size_t len = sizeof (char),
                     ACE_Time_Value const *timeout = nullptr) const;
-  /// @}
 
   /// @name Endpoint shutdown
   /// @{

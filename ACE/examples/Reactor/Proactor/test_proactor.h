@@ -31,7 +31,8 @@ protected:
   // complete.
 
   void handle_write_file (ACE_Asynch_Write_File::Result const &result) override;
-  /// @}
+  // This is called when an asynchronous <write> to the file
+  // completes.
 
 private:
   /// Initiates an asynchronous read operation on the socket.

@@ -64,7 +64,6 @@ public:
   virtual int add_dependencies (RtecEventComm::EventHeader const& header,
                                 TAO_EC_QOS_Info const &qos_info) override;
 
-  /// @}
 private:
   /// The bitmasks
   CORBA::ULong source_mask_;

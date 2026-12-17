@@ -103,8 +103,6 @@ namespace TAO
     ///////////////
     // Data Members
   private:
-    /// @name Data members
-    /// @{
     /// The POA with which we are activated.
     PortableServer::POA_var poa_;
 
@@ -126,7 +124,6 @@ namespace TAO
     ///TODO: Remove this later, it is just for testing.
     /// Keep track of how many notifications we have received.
     size_t notifications_ {};
-    /// @}
   };
 } // namespace TAO
 

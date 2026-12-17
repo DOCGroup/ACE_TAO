@@ -119,11 +119,8 @@ namespace TAO
      * Write this notifier's IOR to a file
      */
     int write_ior ();
-    /// @}
 
   private:
-    /// @name Data members
-    /// @{
     /**
      * The orb
      */

@@ -59,8 +59,7 @@ public:
   int open (void * = nullptr) override;
 
 protected:
-  /// @name Helper routines for the operations exported to clients.
-  /// @{
+  // = Helper routines for the operations exported to clients.
 
   /// Give up waiting (e.g., when a timeout occurs or a client shuts
   /// down unexpectedly).
@@ -92,7 +91,6 @@ protected:
 
   /// Enable clients to limit the amount of time they wait for a name.
   int handle_timeout (ACE_Time_Value const &tv, void const *arg) override;
-  /// @}
 
   /// Ensure dynamic allocation...
   ~ACE_Name_Handler ();

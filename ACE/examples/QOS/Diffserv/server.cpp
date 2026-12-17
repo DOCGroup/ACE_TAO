@@ -23,8 +23,7 @@ public:
   Dgram_Endpoint &operator= (Dgram_Endpoint const &) = delete;
   Dgram_Endpoint &operator= (Dgram_Endpoint &&) = delete;
 
-  /// @name ACE_Event_Handler hook methods
-  /// @{
+  // = Hook methods inherited from the <ACE_Event_Handler>.
   ACE_HANDLE get_handle () const override;
   int handle_input (ACE_HANDLE handle) override;
   int handle_timeout (const ACE_Time_Value & tv,

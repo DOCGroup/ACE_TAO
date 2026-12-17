@@ -25,12 +25,10 @@ public:
   Simple_Server_i &operator= (Simple_Server_i const &) = delete;
   Simple_Server_i &operator= (Simple_Server_i &&) = delete;
 
-  /// @name Simple_Server operations
-  /// @{
+  // = The Simple_Server methods.
   CORBA::Long test_method (CORBA::Long x) override;
 
   void shutdown () override;
-  /// @}
 
 private:
   /// The ORB
@@ -54,10 +52,8 @@ public:
   Another_One_i &operator= (Another_One_i const &) = delete;
   Another_One_i &operator= (Another_One_i &&) = delete;
 
-  /// @name Simple_Server operations
-  /// @{
+  // = The Simple_Server methods.
   CORBA::Long test_method (CORBA::Long x) override;
-  /// @}
 
 private:
   /// The ORB

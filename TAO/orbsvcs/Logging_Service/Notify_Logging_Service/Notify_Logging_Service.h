@@ -61,8 +61,7 @@ protected:
   /// Runs worker threads.
   int svc () override;
 
-  /// @name Data members
-  /// @{
+  // = Data members
 
   TAO_Notify_Service * notify_service_ {};
 

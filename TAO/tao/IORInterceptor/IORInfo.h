@@ -62,7 +62,6 @@ public:
   /// Add the given tagged component to all profiles matching the given
   /// ProfileId.
   void add_ior_component_to_profile (IOP::TaggedComponent const &component, IOP::ProfileId profile_id) override;
-  /// @}
 
   char * manager_id () override;
 

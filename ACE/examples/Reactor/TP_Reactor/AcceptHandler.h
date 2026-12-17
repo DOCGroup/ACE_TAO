@@ -66,7 +66,7 @@ class AcceptHandler : public ACE_Event_Handler {
          * Close the listening socket.
          */
         int handle_close(ACE_HANDLE, ACE_Reactor_Mask) override;
-        /// @}
+        // @}
 };
 
 #endif /* __ACCEPTHANDLER_H__ */

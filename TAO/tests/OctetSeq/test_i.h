@@ -25,8 +25,7 @@ public:
   Database_i (Database_i &&) = delete;
   Database_i &operator= (Database_i &&) = delete;
 
-  /// @name Database methods
-  /// @{
+  // = The Simple_Server methods.
   void set (Test::Index i,
             Test::OctetSeq const &seq,
             CORBA::Double verification_token,
@@ -37,7 +36,6 @@ public:
   CORBA::ULong get_crc (Test::Index i) override;
 
   void shutdown () override;
-  /// @}
 
 private:
   /// The ORB pointer

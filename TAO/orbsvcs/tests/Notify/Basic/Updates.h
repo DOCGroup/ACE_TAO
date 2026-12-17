@@ -55,11 +55,9 @@ protected:
 class Updates : public Notify_Test_Client
 {
 public:
-  /// @name Initialization and termination
-  /// @{
+  // Initialization and termination code
   Updates ();
   ~Updates () override;
-  /// @}
 
   /// initialization.
   int init (int argc, ACE_TCHAR *argv []) override;

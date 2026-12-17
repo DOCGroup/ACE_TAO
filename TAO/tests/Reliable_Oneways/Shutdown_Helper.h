@@ -15,10 +15,8 @@ public:
   Shutdown_Helper &operator= (Shutdown_Helper const &) = delete;
   Shutdown_Helper &operator= (Shutdown_Helper &&) = delete;
 
-  /// @name Skeleton methods
-  /// @{
+  // = The skeleton methods
   void shutdown () override;
-  /// @}
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

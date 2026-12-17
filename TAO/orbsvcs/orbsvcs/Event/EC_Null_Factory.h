@@ -107,7 +107,6 @@ public:
       create_supplier_control (TAO_EC_Event_Channel_Base*) override;
   virtual void
       destroy_supplier_control (TAO_EC_SupplierControl*) override;
-  /// @}
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

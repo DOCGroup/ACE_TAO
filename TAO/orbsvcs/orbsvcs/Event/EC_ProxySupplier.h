@@ -123,8 +123,7 @@ public:
   CORBA::ULong _incr_refcnt ();
   CORBA::ULong _decr_refcnt ();
 
-  /// @name The TAO_EC_Filter methods, only push() is implemented
-  /// @{
+  // = The TAO_EC_Filter methods, only push() is implemented...
   int filter (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info) override;
   int filter_nocopy (RtecEventComm::EventSet &event, TAO_EC_QOS_Info &qos_info) override;
   void push (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info) override;
@@ -135,7 +134,6 @@ public:
   int add_dependencies (RtecEventComm::EventHeader const &header,
                         TAO_EC_QOS_Info const &qos_info) override;
 
-  /// @}
 protected:
   /// Set the consumer, used by some implementations to change the
   /// policies used when invoking operations on the consumer.

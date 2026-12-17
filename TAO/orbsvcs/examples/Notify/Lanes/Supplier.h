@@ -58,13 +58,10 @@ protected:
         CosNotification::EventTypeSeq const & added,
         CosNotification::EventTypeSeq const& removed) override;
 
-  /// @name StructuredPushSupplier method
-  /// @{
+  // = StructuredPushSupplier method
   void disconnect_structured_push_supplier () override;
-  /// @}
+  /// = Data members
 
-  /// @name Data members
-  /// @{
   /// ORB Objects.
   TAO_Notify_ORB_Objects orb_objects_;
 
@@ -91,7 +88,6 @@ protected:
 
   /// Number of consumers connected.
   int consumer_count_ {};
-  /// @}
 };
 
 #include /**/ "ace/post.h"

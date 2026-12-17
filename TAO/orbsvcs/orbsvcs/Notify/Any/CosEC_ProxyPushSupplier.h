@@ -54,7 +54,6 @@ public:
     CosEventComm::PushConsumer_ptr push_consumer) override;
 
   void disconnect_push_supplier () override;
-  /// @}
 
   void validate () override;
   virtual void configure (TAO_Notify_ConsumerAdmin &admin, CosNotifyChannelAdmin::ProxyID_out proxy_id);

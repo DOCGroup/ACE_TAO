@@ -18,11 +18,9 @@ public:
   void dump_results ();
   // Print out the results and any errors
 
-  /// @name Skeleton methods
-  /// @{
+  // = The skeleton methods
   void worker_started () override;
   void worker_finished () override;
-  /// @}
 
 private:
   TAO_SYNCH_MUTEX mutex_;

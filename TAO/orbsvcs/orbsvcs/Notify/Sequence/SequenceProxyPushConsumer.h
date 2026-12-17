@@ -63,7 +63,6 @@ protected:
   void push_structured_events (CosNotification::EventBatch const &notifications) override;
 
   void disconnect_sequence_push_consumer () override;
-  /// @}
 
 private:
   /// TAO_Notify_Destroy_Callback methods

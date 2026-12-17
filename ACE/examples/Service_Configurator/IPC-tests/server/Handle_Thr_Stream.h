@@ -29,12 +29,10 @@ public:
   Handle_Thr_Acceptor &operator= (Handle_Thr_Acceptor const &) = delete;
   Handle_Thr_Acceptor &operator= (Handle_Thr_Acceptor &&) = delete;
 
-  /// @name Dynamic linking hooks
-  /// @{
+  // = Dynamic linking hooks.
   int init (int argc, ACE_TCHAR *argv[]) override;
   int info (ACE_TCHAR **, size_t) const override;
   int fini () override;
-  /// @}
 
 private:
   /// Thread manager.

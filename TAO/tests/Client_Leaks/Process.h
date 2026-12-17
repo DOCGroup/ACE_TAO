@@ -15,12 +15,10 @@ public:
   Process &operator= (Process const &) = delete;
   Process &operator= (Process &&) = delete;
 
-  /// @name Skeleton methods
-  /// @{
+  // = The skeleton methods
   CORBA::Long get_process_id () override;
 
   void shutdown () override;
-  /// @}
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

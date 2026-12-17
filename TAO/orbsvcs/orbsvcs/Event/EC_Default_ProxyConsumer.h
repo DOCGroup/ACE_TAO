@@ -41,22 +41,18 @@ public:
 
   void activate (RtecEventChannelAdmin::ProxyPushConsumer_ptr &proxy) override;
 
-  /// @name The RtecEventChannelAdmin::ProxyPushConsumer methods
-  /// @{
+  // = The RtecEventChannelAdmin::ProxyPushConsumer methods...
   void connect_push_supplier (
     RtecEventComm::PushSupplier_ptr push_supplier,
     RtecEventChannelAdmin::SupplierQOS const& qos) override;
   void push (RtecEventComm::EventSet const & event) override;
   void disconnect_push_consumer () override;
 
-  /// @}
-  /// @name The Servant methods
-  /// @{
+  // = The Servant methods
   PortableServer::POA_ptr _default_POA () override;
   void _add_ref () override;
   void _remove_ref () override;
 
-  /// @}
 private:
   PortableServer::ObjectId object_id () override;
 };

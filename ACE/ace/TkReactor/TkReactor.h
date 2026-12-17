@@ -60,8 +60,7 @@ public:
   ACE_TkReactor (ACE_TkReactor &&) = delete;
   ACE_TkReactor &operator = (ACE_TkReactor &&) = delete;
 
-  /// @name Timer operations
-  /// @{
+  // = Timer operations.
   long schedule_timer (ACE_Event_Handler *event_handler,
                        void const *arg,
                        ACE_Time_Value const &delay,
@@ -73,7 +72,6 @@ public:
   int cancel_timer (long timer_id,
                     void const **arg = nullptr,
                     int dont_call_handle_close = 1) override;
-  /// @}
 
 protected:
   // = Register timers/handles with Tk.
@@ -116,8 +114,7 @@ private:
   /// the Reactor's Timer_Queue.
   void reset_timeout ();
 
-  /// @name Tk callbacks
-  /// @{
+  // = Integrate with the X callback function mechanism.
   static void TimerCallbackProc (ClientData cd);
   static void InputCallbackProc (ClientData cd, int mask);
 

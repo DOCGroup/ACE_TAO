@@ -756,11 +756,9 @@ private:
 
   //friend void ACE_OS::cleanup_tss (const u_int);
 
-  /// @name Disabled copy operations
-  /// @{
+  // = Disallow these operations.
   ACE_Log_Msg &operator= (ACE_Log_Msg const &);
   ACE_Log_Msg (ACE_Log_Msg const &);
-  /// @}
 };
 
 #ifdef ACE_LACKS_VA_FUNCTIONS

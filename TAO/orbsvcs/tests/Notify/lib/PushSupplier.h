@@ -73,10 +73,8 @@ protected:
   /// Disconnect from proxy.
   void disconnect_from_proxy () override;
 
-  /// @name PushSupplier operations
-  /// @{
+  // = PushSupplier method
   void disconnect_push_supplier () override;
-  /// @}
 };
 
 #if defined (__ACE_INLINE__)

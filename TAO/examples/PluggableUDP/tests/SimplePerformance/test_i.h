@@ -33,7 +33,6 @@ public:
   CORBA::Long get_number (CORBA::Long num) override;
 
   void shutdown () override;
-  /// @}
 
 private:
   CORBA::ORB_var orb_ {};

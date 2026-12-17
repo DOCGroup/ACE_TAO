@@ -53,7 +53,6 @@ public:
       for_suppliers () override;
 
   void get_state (FtRtecEventChannelAdmin::EventChannelState &s) override;
-  /// @}
 
   void set_state (FTRT::State const & stat);
 

@@ -35,8 +35,7 @@ public:
   // Initialization method.
 
 protected:
-  /// @name ACE_Task hooks
-  /// @{
+  // = ACE_Task hooks.
 
   /// Initialize the router when it is added to the stream.
   int open (void *a = nullptr) override;

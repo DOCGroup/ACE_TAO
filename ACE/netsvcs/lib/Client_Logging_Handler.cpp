@@ -474,7 +474,6 @@ protected:
   // = Scheduling hooks.
   int suspend () override;
   int resume () override;
-  /// @}
 
 private:
   /// Parse svc.conf arguments.

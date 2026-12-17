@@ -26,8 +26,7 @@ public:
   EC_BCast (EC_BCast &&) = delete;
   EC_BCast &operator= (EC_BCast &&) = delete;
 
-  /// @name EC_Driver operations
-  /// @{
+  // = The EC_Driver methods
   /// add some command line args to enable/disable bcastions
   int parse_args (int& argc, ACE_TCHAR* argv[]) override;
   void print_args () const override;
@@ -41,7 +40,6 @@ public:
 
   /// Don't dump the EC_Driver results, they are meaningless.
   void dump_results () override;
-  /// @}
 
 private:
   /// The IP address used to broadcast
