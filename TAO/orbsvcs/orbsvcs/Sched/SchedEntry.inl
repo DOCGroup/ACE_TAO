@@ -357,7 +357,7 @@ TimeLine_Entry::prev (TimeLine_Entry *t)
 ACE_INLINE bool
 TimeLine_Entry::operator < (TimeLine_Entry const &t) const
 {
-  return (start_ < t.start_) ? true : false;
+  return start_ < t.start_;
 }
 
 /// Constructs a link for a time line entry.

@@ -154,7 +154,7 @@ TAO_RT_Info_Tuple::operator = (RtecScheduler::RT_Info const &info)
 bool
 TAO_RT_Info_Tuple::operator < (TAO_RT_Info_Tuple const &t) const
 {
-  return (this->period > t.period) ? true : false;
+  return this->period > t.period;
 }
 
 TAO_Reconfig_Scheduler_Entry::

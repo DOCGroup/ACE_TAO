@@ -726,13 +726,13 @@ Dispatch_Entry::operator < (Dispatch_Entry const &d) const
   // lowest arrival time first
   if (this->arrival_ != d.arrival_)
   {
-    return this->arrival_ < d.arrival_ ? true : false;
+    return this->arrival_ < d.arrival_;
   }
 
   // highest priority second
   if (this->priority_ != d.priority_)
   {
-    return this->priority_ > d.priority_ ? true : false;
+    return this->priority_ > d.priority_;
   }
 
   // lowest laxity (highest dynamic sub-priority) third Just use low
@@ -749,12 +749,11 @@ Dispatch_Entry::operator < (Dispatch_Entry const &d) const
 
   if (this_laxity != that_laxity)
   {
-    return (this_laxity < that_laxity) ? true : false;
+    return this_laxity < that_laxity;
   }
 
   // finally, by higher importance
-  return (task_entry ().rt_info ()->importance >
-          d.task_entry ().rt_info ()->importance) ? true : false;
+  return task_entry ().rt_info ()->importance > d.task_entry ().rt_info ()->importance;
 }
 
 Dispatch_Entry_Link::Dispatch_Entry_Link (Dispatch_Entry &d)
