@@ -43,9 +43,7 @@ Client_Interceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
           guid.length (sizeof(size_t));
 
           size_t temp = ++TAO_RTScheduler_Current::guid_counter;
-          std::memcpy (guid.get_buffer (),
-                          &temp,
-                          sizeof(size_t));
+          std::memcpy (guid.get_buffer (), &temp, sizeof(size_t));
 
           size_t id;
           ACE_OS::memcpy (&id,
@@ -332,14 +330,10 @@ Server_Interceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr 
     }
   RTScheduling::Current::IdType guid;
   guid.length (sizeof (size_t));
-  std::memcpy (guid.get_buffer (),
-                  guid_var->get_buffer (),
-                  sizeof (size_t));
+  std::memcpy (guid.get_buffer (), guid_var->get_buffer (), sizeof (size_t));
 
   size_t id;
-  std::memcpy (&id,
-                  guid.get_buffer (),
-                  guid.length ());
+  std::memcpy (&id, guid.get_buffer (), guid.length ());
 
   if (TAO_debug_level > 0)
     {

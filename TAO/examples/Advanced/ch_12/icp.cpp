@@ -226,8 +226,7 @@ ICP_get (unsigned long id, char const *attr, void *value, size_t len)
     {
       if (pos->second.type != thermostat)
         return -1;                    // Must be thermostat
-      std::memcpy (value, &pos->second.nominal_temp,
-                      (std::min) (len, sizeof (pos->second.nominal_temp)));
+      std::memcpy (value, &pos->second.nominal_temp, (std::min) (len, sizeof (pos->second.nominal_temp)));
     }
   else if (std::strcmp (attr, "temperature") == 0)
     {

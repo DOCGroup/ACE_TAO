@@ -212,9 +212,7 @@ MIF_Scheduler::update_scheduling_segment (RTScheduling::Current::IdType const &/
   size_t count = 0;
   RTScheduling::Current::IdType_var guid = this->current_->id ();
 
-  std::memcpy (&count,
-                  guid->get_buffer (),
-                  guid->length ());
+  std::memcpy (&count, guid->get_buffer (), guid->length ());
 
   MIF_Scheduling::SegmentSchedulingParameterPolicy_var sched_param =
     MIF_Scheduling::SegmentSchedulingParameterPolicy::_narrow (sched_policy);
@@ -328,9 +326,7 @@ MIF_Scheduler::send_request (PortableInterceptor::ClientRequestInfo_ptr request_
   int importance = sched_param_var->importance ();
   CORBA::OctetSeq int_buf (sizeof (importance));
   int_buf.length (int_buf.maximum ());
-  std::memcpy (int_buf.get_buffer (),
-                  &importance,
-                  sizeof (importance));
+  std::memcpy (int_buf.get_buffer (), &importance, sizeof (importance));
 
   int j = 0;
   for (;i < cxt_data_length;i++)
@@ -410,9 +406,7 @@ MIF_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr reque
                RTScheduling::Current::IdType);
 
       guid->length (sizeof(size_t));
-      std::memcpy (guid->get_buffer (),
-                      serv_cxt->context_data.get_buffer (),
-                      sizeof (size_t));
+      std::memcpy (guid->get_buffer (), serv_cxt->context_data.get_buffer (), sizeof (size_t));
 
       size_t gu_id;
       ACE_OS::memcpy (&gu_id,
@@ -433,9 +427,7 @@ MIF_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr reque
         }
 
       int importance = 0;
-      std::memcpy (&importance,
-                      int_buf.get_buffer (),
-                      sizeof (importance));
+      std::memcpy (&importance, int_buf.get_buffer (), sizeof (importance));
 
       guid_out = guid;
       sched_param_out = DT_TEST::instance ()->scheduler ()->create_segment_scheduling_parameter (importance);

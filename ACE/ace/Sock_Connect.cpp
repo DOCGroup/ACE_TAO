@@ -189,20 +189,18 @@ ACE::get_bcast_addr (ACE_UINT32 &bcast_addr,
           return -1;
         }
       else
-        std::memcpy ((char *) &ip_addr.sin_addr.s_addr,
+        std::memcpy (&ip_addr.sin_addr.s_addr,
 # ifdef ACE_HOSTENT_H_ADDR
-                        (char *) hp->ACE_HOSTENT_H_ADDR,
+                    (char *) hp->ACE_HOSTENT_H_ADDR,
 # else
-                        (char *) hp->h_addr,
+                    (char *) hp->h_addr,
 # endif
-                        hp->h_length);
+                    hp->h_length);
     }
   else
     {
       ACE_OS::memset ((void *) &ip_addr, 0, sizeof ip_addr);
-      std::memcpy ((void *) &ip_addr.sin_addr,
-                      (void*) &host_addr,
-                      sizeof ip_addr.sin_addr);
+      std::memcpy (&ip_addr.sin_addr, &host_addr, sizeof ip_addr.sin_addr);
     }
 
 #if !defined (__QNX__) && !defined (__FreeBSD__) && !defined(__NetBSD__) && !defined (__Lynx__)
@@ -223,9 +221,7 @@ ACE::get_bcast_addr (ACE_UINT32 &bcast_addr,
       struct sockaddr_in if_addr;
 
       // Compare host ip address with interface ip address.
-      std::memcpy (&if_addr,
-                      &ifr->ifr_addr,
-                      sizeof if_addr);
+      std::memcpy (&if_addr, &ifr->ifr_addr, sizeof if_addr);
 
       if (ip_addr.sin_addr.s_addr != if_addr.sin_addr.s_addr)
       {
@@ -280,13 +276,9 @@ ACE::get_bcast_addr (ACE_UINT32 &bcast_addr,
             }
           else
             {
-              std::memcpy (&ip_addr,
-                              &if_req.ifr_broadaddr,
-                              sizeof if_req.ifr_broadaddr);
+              std::memcpy (&ip_addr, &if_req.ifr_broadaddr, sizeof if_req.ifr_broadaddr);
 
-              std::memcpy ((void *) &host_addr,
-                              (void *) &ip_addr.sin_addr,
-                              sizeof host_addr);
+              std::memcpy (&host_addr, &ip_addr.sin_addr, sizeof host_addr);
 
               if (handle == ACE_INVALID_HANDLE)
                 {

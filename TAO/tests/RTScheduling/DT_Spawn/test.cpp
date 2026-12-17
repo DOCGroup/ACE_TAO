@@ -73,9 +73,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       size_t count = 0;
       RTScheduling::Current::IdType_var id = current->id ();
-      std::memcpy (&count,
-                      id->get_buffer (),
-                      id->length ());
+      std::memcpy (&count, id->get_buffer (), id->length ());
 
       ACE_DEBUG ((LM_DEBUG,
                   "The Current DT Guid is %d\n",

@@ -64,10 +64,7 @@ void
 wchar_reference::assign_warray (short key,
                                 ACE_OS::WChar *warray)
 {
-  std::memcpy(warray,
-                 wchar_reference::ref_warray[key],
-                 10*(sizeof(ACE_OS::WChar))
-                 );
+  std::memcpy(warray, wchar_reference::ref_warray[key], 10*(sizeof(ACE_OS::WChar)) );
 }
 
 ACE_OS::WChar const *

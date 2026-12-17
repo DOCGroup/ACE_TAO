@@ -513,9 +513,7 @@ RTCP_SDES_Packet::RTCP_SDES_Packet(char* buffer, int *len):
               i++;
               ACE_NEW (ip->info_.standard_.data_,
                        char[ip->info_.standard_.length_+1]);
-              std::memcpy(ip->info_.standard_.data_,
-                             &buffer[i],
-                             ip->info_.standard_.length_);
+              std::memcpy(ip->info_.standard_.data_, &buffer[i], ip->info_.standard_.length_);
               ip->info_.standard_.data_[ip->info_.standard_.length_] = 0;
               i+=ip->info_.standard_.length_;
             }
@@ -527,16 +525,12 @@ RTCP_SDES_Packet::RTCP_SDES_Packet(char* buffer, int *len):
               i++;
               ACE_NEW (ip->info_.priv_.name_,
                        char[ip->info_.priv_.name_length_+1]);
-              std::memcpy(ip->info_.priv_.name_,
-                             &buffer[i],
-                             ip->info_.priv_.name_length_);
+              std::memcpy(ip->info_.priv_.name_, &buffer[i], ip->info_.priv_.name_length_);
               ip->info_.priv_.name_[ip->info_.priv_.name_length_] = 0;
               i+=ip->info_.priv_.name_length_;
               ACE_NEW (ip->info_.priv_.data_,
                        char[ip->info_.priv_.data_length_+1]);
-              std::memcpy(ip->info_.priv_.data_,
-                             &buffer[i],
-                             ip->info_.priv_.data_length_);
+              std::memcpy(ip->info_.priv_.data_, &buffer[i], ip->info_.priv_.data_length_);
               ip->info_.priv_.data_[ip->info_.priv_.data_length_] = 0;
               i+=ip->info_.priv_.data_length_;
             }

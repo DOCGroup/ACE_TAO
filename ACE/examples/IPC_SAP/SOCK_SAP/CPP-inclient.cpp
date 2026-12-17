@@ -69,9 +69,7 @@ Options::init ()
   ACE_UINT32 length =
     ACE_NTOHL (ACE_Utils::truncate_cast<ACE_UINT32> (this->message_len_));
 
-  std::memcpy ((void *) this->message_buf_,
-                  (void *) &length,
-                  sizeof length);
+  std::memcpy (this->message_buf_, &length, sizeof length);
 
   ACE_OS::memset ((void *) (this->message_buf_ + sizeof (ACE_UINT32)),
                   'a',
@@ -113,9 +111,7 @@ Options::read (void *buf, size_t len, size_t &iteration)
     }
   else
     {
-      std::memcpy (buf,
-                      this->message_buf (),
-                      len);
+      std::memcpy (buf, this->message_buf (), len);
       iteration++;
       return ACE_Utils::truncate_cast<ssize_t> (len);
     }

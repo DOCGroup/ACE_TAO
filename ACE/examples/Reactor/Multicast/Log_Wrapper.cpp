@@ -39,9 +39,7 @@ Log_Wrapper::open (const int port, char const *mcast_addr)
     return -1;
   }
   else
-    std::memcpy ((char *) std::addressof (this->log_msg_.host),
-                    (char *) host_info->h_addr,
-                    host_info->h_length);
+    std::memcpy (std::addressof (this->log_msg_.host), host_info->h_addr, host_info->h_length);
 
   // This starts out initialized to all zeros!
   server_ = ACE_INET_Addr (port, mcast_addr);

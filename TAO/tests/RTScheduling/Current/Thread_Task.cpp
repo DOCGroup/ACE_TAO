@@ -101,9 +101,7 @@ Thread_Task::svc ()
 
       size_t count = 0;
       RTScheduling::Current::IdType_var id = this->current_->id ();
-      std::memcpy (&count,
-                      id->get_buffer (),
-                      id->length ());
+      std::memcpy (&count, id->get_buffer (), id->length ());
 
       ACE_DEBUG ((LM_DEBUG,
                   "Starting Distributable Thread %d with 3 nested scheduling segments....\n",

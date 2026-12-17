@@ -667,8 +667,7 @@ ACE_CDR::LongDouble::assign (ACE_CDR::LongDouble::NativeImpl const & rhs)
     }
   else
     {
-      std::memcpy(this->ld,
-                     reinterpret_cast<char const*> (std::addressof (rhs)), sizeof (rhs));
+      std::memcpy(this->ld, reinterpret_cast<char const*> (std::addressof (rhs)), sizeof (rhs));
     }
   return *this;
 }

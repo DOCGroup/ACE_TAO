@@ -329,8 +329,7 @@ OctetStr &OctetStr::operator+= (char const *a)
   // total len of octet
   nlen =  slen + (size_t) smival.value.string.len;
   ACE_NEW_RETURN(tmp, SmiBYTE [ nlen], *this);
-  std::memcpy ( tmp, smival.value.string.ptr,
-                   (size_t) smival.value.string.len);
+  std::memcpy ( tmp, smival.value.string.ptr, (size_t) smival.value.string.len);
   std::memcpy( tmp + smival.value.string.len, a, (size_t) slen);
   // delete the original
   if ( smival.value.string.ptr )
@@ -354,10 +353,8 @@ OctetStr &OctetStr::operator+= (OctetStr const &octetstr)
   nlen =  slen + (size_t) smival.value.string.len;
   // get mem needed
   ACE_NEW_RETURN(tmp, SmiBYTE[ nlen], *this);
-  std::memcpy ( tmp, smival.value.string.ptr,
-                   (size_t) smival.value.string.len);
-  std::memcpy( tmp + smival.value.string.len, octetstr.data(),
-                  (size_t) slen);
+  std::memcpy ( tmp, smival.value.string.ptr, (size_t) smival.value.string.len);
+  std::memcpy( tmp + smival.value.string.len, octetstr.data(), (size_t) slen);
   if ( smival.value.string.ptr )
       reset_octet_smi(smival);
   smival.value.string.ptr = tmp;
@@ -372,7 +369,7 @@ OctetStr& OctetStr::operator+=( const char c)
     // get the memory needed plus one extra byte
     ACE_NEW_RETURN(tmp, SmiBYTE[ smival.value.string.len + 1], *this);
     std::memcpy ( tmp, smival.value.string.ptr,
-                (size_t) smival.value.string.len); // len of original
+            (size_t) smival.value.string.len); // len of original
     tmp[ smival.value.string.len ] = c;         // assign in byte
     if ( smival.value.string.ptr )      // delete the original
       reset_octet_smi(smival);
@@ -498,8 +495,7 @@ char const *OctetStr::to_string ()
   ACE_NEW_RETURN(output_buffer, char[smival.value.string.len + 1], "");
   if (smival.value.string.len)
   {
-    std::memcpy(output_buffer, smival.value.string.ptr,
-                   (int) smival.value.string.len);
+    std::memcpy(output_buffer, smival.value.string.ptr, (int) smival.value.string.len);
   }
   output_buffer[smival.value.string.len] = '\0';
   return output_buffer;
