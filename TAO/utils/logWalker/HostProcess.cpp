@@ -131,7 +131,7 @@ HostProcess::find_peer (const ACE_CString &addr)
 PeerProcess *
 HostProcess::find_peer (long h)
 {
-  if (this->by_handle_.size() == 0)
+  if (this->by_handle_.is_empty ())
   {
     return nullptr;
   }
@@ -223,7 +223,7 @@ HostProcess::add_peer(long handle, PeerProcess *peer)
 void
 HostProcess::remove_peer(long h)
 {
-  if (this->by_handle_.size() == 0)
+  if (this->by_handle_.is_empty ())
   {
     return;
   }

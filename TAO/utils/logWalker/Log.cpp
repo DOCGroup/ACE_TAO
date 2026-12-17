@@ -326,7 +326,7 @@ Log::parse_dump_giop_msg_i ()
     }
 
   this->thr_->set_giop_target (target);
-  if (this->giop_waiters_.size() > 0)
+  if (!this->giop_waiters_.is_empty ())
     {
       Thread *other_thr {};
       for (ACE_DLList_Iterator<Thread> t_iter(this->giop_waiters_);
@@ -584,7 +584,7 @@ Log::parse_complete_connection_i ()
   Endpoint const endpoint (addr);
   //  ACE_DEBUG ((LM_DEBUG, "%d, complete_connection, failed for addr %s\n", this->offset_, addr));
 
-  if (this->conn_waiters_.size() > 0)
+  if (!this->conn_waiters_.is_empty ())
     {
       // ACE_DEBUG ((LM_DEBUG,"%d: complete_connection: conn_waiters_.size() = %d, addr = %s\n",
       //             this->offset_, this->conn_waiters_.size(), addr));
@@ -638,7 +638,7 @@ Log::parse_handler_open_i (bool is_ssl)
   Endpoint const endpoint (addr);
   long handle = std::strtol (c, nullptr, 10);
   PeerProcess *pp = this->thr_->peek_new_connection();
-  if (this->conn_waiters_.size() > 0)
+  if (!this->conn_waiters_.is_empty ())
     {
       // ACE_DEBUG ((LM_DEBUG,"%d: handler_open: conn_waiters_.size() = %d, addr = %s\n",
       //             this->offset_, this->conn_waiters_.size(), addr));
@@ -854,7 +854,7 @@ Log::parse_wait_for_connection_i ()
       //             "purging handle = %d\n",
       //             this->offset_, result, handle));
 
-      if (this->conn_waiters_.size() > 0)
+      if (!this->conn_waiters_.is_empty ())
         {
           for (ACE_DLList_Iterator<PeerProcess> c_iter (this->conn_waiters_);
                !c_iter.done();
