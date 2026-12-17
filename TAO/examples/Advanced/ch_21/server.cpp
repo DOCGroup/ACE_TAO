@@ -466,7 +466,7 @@ change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta)
             // If the update failed because the temperature
             // is out of range, we add the thermostat's info
             // to the errors sequence.
-            CORBA::ULong len = ec.errors.length ();
+            CORBA::ULong const len = ec.errors.length ();
             ec.errors.length (len + 1);
             ec.errors[len].tmstat_ref = tlist[i].in ();
             ec.errors[len].info = bt.details;
@@ -534,7 +534,7 @@ find (CCS::Controller::SearchSeq& slist)
                 } else {
                     // Further matches each append a new
                     // element to the search sequence.
-                    CORBA::ULong len = slist.length ();
+                    CORBA::ULong const len = slist.length ();
                     slist.length (len + 1);
                     slist[len].key = slist[i].key;
                     slist[len].device = make_dref (m_poa.in (), *where);

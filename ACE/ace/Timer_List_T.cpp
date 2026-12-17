@@ -208,7 +208,7 @@ ACE_Timer_List_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::schedule_i (TYPE const &
 
   if (n != nullptr)
   {
-    long id = this->id_counter_++;
+    long const id = this->id_counter_++;
 
     if (id != -1) {
       n->set (type, act, future_time, interval, nullptr, nullptr, id);

@@ -58,7 +58,7 @@ EC::run (int argc, ACE_TCHAR* argv[])
       policies[1] =
         rootpoa->create_lifespan_policy (PortableServer::PERSISTENT);
 
-      ACE_CString poaname = "POA";
+      ACE_CString const poaname = "POA";
       PortableServer::POA_var child_poa_ =
          rootpoa->create_POA (poaname.c_str (),
                           root_poa_manager.in (),

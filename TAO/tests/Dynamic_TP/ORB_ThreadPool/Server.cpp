@@ -64,8 +64,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (test_impl, Sleeper_i (orb.in ()), 1);
       PortableServer::ServantBase_var owner_transfer(test_impl);
       PortableServer::ObjectId_var id = root_poa->activate_object (test_impl);
-      CORBA::Object_var object = root_poa->id_to_reference (id.in ());
-      Test::Sleeper_var sleeper = Test::Sleeper::_narrow (object.in ());
+      CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
+      Test::Sleeper_var const sleeper = Test::Sleeper::_narrow (object.in ());
       CORBA::String_var ior = orb->object_to_string (sleeper.in ());
 
       ACE_DEBUG ((LM_DEBUG,"Server calling poa_manager::activate()\n"));

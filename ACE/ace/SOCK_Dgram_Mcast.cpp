@@ -267,7 +267,7 @@ ACE_SOCK_Dgram_Mcast::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
   if (ACE_BIT_ENABLED (this->opts_, OPT_NULLIFACE_ALL)
       && net_if == nullptr)
     {
-      int family = mcast_addr.get_type ();
+      int const family = mcast_addr.get_type ();
       size_t nr_subscribed = 0;
 
 #if defined (ACE_HAS_GETIFADDRS)
@@ -292,7 +292,7 @@ ACE_SOCK_Dgram_Mcast::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
             continue;
 
           // Check to see if it's up and supports multicast.
-          unsigned int wanted = IFF_UP | IFF_MULTICAST;
+          unsigned int const wanted = IFF_UP | IFF_MULTICAST;
           if ((p_if->ifa_flags & wanted) != wanted)
             continue;
 
@@ -338,7 +338,7 @@ ACE_SOCK_Dgram_Mcast::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
       // specify that we don't want to know about multicast addresses. This
       // does not avoid multicastable interfaces and makes the size-check
       // more reliable across varying conditions.
-      DWORD flags = GAA_FLAG_SKIP_MULTICAST;
+      DWORD const flags = GAA_FLAG_SKIP_MULTICAST;
       if ((dwRetVal = ::GetAdaptersAddresses (family,
                                               flags,
                                               0,
@@ -476,7 +476,7 @@ ACE_SOCK_Dgram_Mcast::join (ACE_INET_Addr const &mcast_addr,
 
   // If port# is 0, insert bound port# if it is set. (To satisfy lower-level
   // port# validation.)
-  u_short def_port_number = this->send_addr_.get_port_number ();
+  u_short const def_port_number = this->send_addr_.get_port_number ();
   if (subscribe_addr.get_port_number () == 0
       && def_port_number != 0)
     {
@@ -484,7 +484,7 @@ ACE_SOCK_Dgram_Mcast::join (ACE_INET_Addr const &mcast_addr,
     }
 
   // Check for port# different than bound port#.
-  u_short sub_port_number = mcast_addr.get_port_number ();
+  u_short const sub_port_number = mcast_addr.get_port_number ();
   if (sub_port_number != 0
       && def_port_number != 0
       && sub_port_number != def_port_number)
@@ -522,7 +522,7 @@ ACE_SOCK_Dgram_Mcast::join (ACE_INET_Addr const &mcast_addr,
     }
 
   // Attempt subscription.
-  int result = this->subscribe_i (subscribe_addr, reuse_addr, net_if);
+  int const result = this->subscribe_i (subscribe_addr, reuse_addr, net_if);
 
 #if defined (ACE_SOCK_DGRAM_MCAST_DUMPABLE)
   if (result == 0)
@@ -903,7 +903,7 @@ int
 ACE_SOCK_Dgram_Mcast::clear_subs_list ()
 {
   ACE_TRACE ("ACE_SOCK_Dgram_Mcast::clear_subs_list");
-  int result = 0;
+  int const result = 0;
 
 #if defined (ACE_SOCK_DGRAM_MCAST_DUMPABLE)
   ACE_MT (ACE_GUARD_RETURN (ACE_SDM_LOCK, guard,

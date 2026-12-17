@@ -124,7 +124,7 @@ High_Priority_Task::open (void *)
     }
   else
     {
-      long flags = THR_BOUND | THR_NEW_LWP | THR_SCHED_FIFO;
+      long const flags = THR_BOUND | THR_NEW_LWP | THR_SCHED_FIFO;
 
       // Become an active object.
       if (this->activate (flags, 1, 0, this->priority_) == -1)
@@ -226,7 +226,7 @@ Low_Priority_Task::open (void *)
     }
   else
     {
-  long flags = THR_BOUND | THR_NEW_LWP | THR_SCHED_FIFO;
+  long const flags = THR_BOUND | THR_NEW_LWP | THR_SCHED_FIFO;
 
       // Become an active object.
   if (this->activate (flags, 1, 0, this->priority_) == -1)

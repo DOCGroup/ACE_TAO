@@ -67,7 +67,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Get reference to Root POA.
       CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var root_poa = PortableServer::POA::_narrow (obj.in ());
-      PortableServer::POAManager_var mgr = root_poa->the_POAManager ();
+      PortableServer::POAManager_var const mgr = root_poa->the_POAManager ();
 
       PortableServer::LifespanPolicy_var lifespan =
         root_poa->create_lifespan_policy (PortableServer::PERSISTENT);

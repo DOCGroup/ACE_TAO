@@ -238,7 +238,7 @@ test_log_msg_features (ACE_TCHAR const *program)
   ACE_TCHAR big[ACE_Log_Record::MAXLOGMSGLEN + 1];
   size_t i = 0;
   static ACE_TCHAR const alphabet[] = ACE_TEXT ("abcdefghijklmnopqrstuvwxyz");
-  size_t j = ACE_OS::strlen (alphabet);
+  size_t const j = ACE_OS::strlen (alphabet);
   while (i < ACE_Log_Record::MAXLOGMSGLEN)
     {
       size_t const index = i++;
@@ -496,7 +496,7 @@ test_ostream ()
 
   ACE_FILE_Connector connector;
   ACE_FILE_IO file;
-  ACE_FILE_Addr file_addr (filename);
+  ACE_FILE_Addr const file_addr (filename);
 
   // Open up the file.
   if (connector.connect (file, file_addr) == -1)

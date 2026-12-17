@@ -8,7 +8,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 ACE_INLINE void
 ACE_Date_Time::update (ACE_Time_Value const &timevalue)
 {
-  time_t time = timevalue.sec ();
+  time_t const time = timevalue.sec ();
   struct tm tm_time;
   ACE_OS::localtime_r (&time, &tm_time);
   this->day_ = tm_time.tm_mday;

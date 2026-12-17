@@ -32,7 +32,7 @@ StructuredEventConsumer_i::push_structured_event (
 void
 StructuredEventConsumer_i::disconnect_structured_push_consumer ()
 {
-  CORBA::Object_var obj = orb_->resolve_initial_references ("POACurrent");
+  CORBA::Object_var const obj = orb_->resolve_initial_references ("POACurrent");
   PortableServer::Current_var current =
     PortableServer::Current::_narrow (obj.in ());
   PortableServer::POA_var poa = current->get_POA ();

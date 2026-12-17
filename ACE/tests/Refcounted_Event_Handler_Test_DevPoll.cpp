@@ -95,7 +95,7 @@ int
 Handler::handle_timeout (ACE_Time_Value const &,
                          void const *)
 {
-  int me = this->dispatch_order_++;
+  int const me = this->dispatch_order_++;
   if (me != 1)
     ACE_ERROR ((LM_ERROR,
                 ACE_TEXT ("handle_timeout should be #1; it's %d\n"),
@@ -109,7 +109,7 @@ Handler::handle_timeout (ACE_Time_Value const &,
 int
 Handler::handle_output (ACE_HANDLE)
 {
-  int me = this->dispatch_order_++;
+  int const me = this->dispatch_order_++;
   if (me != 2)
     ACE_ERROR ((LM_ERROR,
                 ACE_TEXT ("handle_output should be #2; it's %d\n"),
@@ -128,14 +128,14 @@ Handler::handle_output (ACE_HANDLE)
 int
 Handler::handle_input (ACE_HANDLE fd)
 {
-  int me = this->dispatch_order_++;
+  int const me = this->dispatch_order_++;
   if (me != 3)
     ACE_ERROR ((LM_ERROR,
                 ACE_TEXT ("handle_input should be #3; it's %d\n"),
                 me));
 
   char buffer[BUFSIZ];
-  ssize_t result = ACE::recv (fd, buffer, sizeof buffer);
+  ssize_t const result = ACE::recv (fd, buffer, sizeof buffer);
   if (result != ssize_t (std::strlen (message)))
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("Handler recv'd %b bytes; expected %B\n"),
                 result, std::strlen (message)));

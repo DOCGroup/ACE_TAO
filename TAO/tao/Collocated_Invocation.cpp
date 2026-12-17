@@ -67,7 +67,7 @@ namespace TAO
             // CORBA::ORB::destroy()) before this thread complete the
             // invocation.
             orb_core->_incr_refcnt ();
-            TAO_ORB_Core_Auto_Ptr my_orb_core (orb_core);
+            TAO_ORB_Core_Auto_Ptr const my_orb_core (orb_core);
 
             dispatcher->dispatch (orb_core, request, this->forwarded_to_.out ());
 

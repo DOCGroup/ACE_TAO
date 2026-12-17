@@ -4,7 +4,7 @@
 namespace
 {
   ACE_Time_Value const TRANSIENT_HOLDOFF (0, 2000); // 2ms delay
-  const int TRANSIENT_LIMIT = 100;
+  int constexpr TRANSIENT_LIMIT = 100;
 }
 
 Client_Task::Client_Task (ACE_Thread_Manager *thr_mgr,

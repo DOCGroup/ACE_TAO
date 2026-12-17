@@ -93,7 +93,7 @@ TAO_Notify_Tests_Activation_Manager::_register (TAO_Notify_Tests_Periodic_Suppli
   ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
 
   // Register in supplier map.
-  ACE_CString name (obj_name);
+  ACE_CString const name (obj_name);
 
   if (this->supplier_map_.bind (name, supplier) == -1)
     ACE_ERROR ((LM_ERROR, "Failed to bind supplier %s in LookupMap\n", obj_name));
@@ -110,7 +110,7 @@ TAO_Notify_Tests_Activation_Manager::_register (TAO_Notify_Tests_Periodic_Consum
   ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
 
   // Register in consumer map.
-  ACE_CString name (obj_name);
+  ACE_CString const name (obj_name);
 
   if (this->consumer_map_.bind (name, consumer) == -1)
     ACE_ERROR ((LM_ERROR, "Failed to bind consumer %s in LookupMap\n", obj_name));
@@ -126,7 +126,7 @@ TAO_Notify_Tests_Activation_Manager::resolve (TAO_Notify_Tests_Periodic_Supplier
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
 
-  ACE_CString name (obj_name);
+  ACE_CString const name (obj_name);
 
   if (this->supplier_map_.find (name, supplier) == -1)
     ACE_ERROR ((LM_ERROR, "Failed to find supplier %s in LookupMap\n", obj_name));
@@ -137,7 +137,7 @@ TAO_Notify_Tests_Activation_Manager::resolve (TAO_Notify_Tests_Periodic_Consumer
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
 
-  ACE_CString name (obj_name);
+  ACE_CString const name (obj_name);
 
   if (this->consumer_map_.find (name, consumer) == -1)
     ACE_ERROR ((LM_ERROR, "Failed to find consumer %s in LookupMap\n", obj_name));
@@ -219,9 +219,9 @@ TAO_Notify_Tests_Activation_Manager::dump_stats (int dump_samples)
 void
 TAO_Notify_Tests_Activation_Manager::write_ior ()
 {
-  PortableServer::ServantBase_var servant_var (this);
+  PortableServer::ServantBase_var const servant_var (this);
 
-  Notify_Test::Activation_Manager_var am_object = _this ();
+  Notify_Test::Activation_Manager_var const am_object = _this ();
 
   CORBA::ORB_var orb;
   LOOKUP_MANAGER->resolve (orb);
@@ -268,7 +268,7 @@ TAO_Notify_Tests_Activation_Manager::signal_peer ()
   CORBA::Object_var object =
     orb->string_to_object (this->ior_input_file_.c_str ());
 
-  Notify_Test::Activation_Manager_var peer = Notify_Test::Activation_Manager::_narrow (object.in ());
+  Notify_Test::Activation_Manager_var const peer = Notify_Test::Activation_Manager::_narrow (object.in ());
 
   if (CORBA::is_nil (peer.in ()))
     {

@@ -95,7 +95,7 @@ Main_C::Create (int argc, ACE_TCHAR * argv[])
 
       PortableServer::POA_var poa = PortableServer::POA::_narrow (obj.in ());
 
-      PortableServer::POAManager_var mgr = poa->the_POAManager ();
+      PortableServer::POAManager_var const mgr = poa->the_POAManager ();
       mgr->activate ();
 
       IF_Test_impl *servant = new IF_Test_impl;
@@ -105,7 +105,7 @@ Main_C::Create (int argc, ACE_TCHAR * argv[])
       PortableServer::ObjectId_var id =
         poa->activate_object (servant);
 
-      CORBA::Object_var object = poa->id_to_reference (id.in ());
+      CORBA::Object_var const object = poa->id_to_reference (id.in ());
 
       IF_EXE_M_R::IF_ExeCtrlData_var hello = IF_EXE_M_R::IF_ExeCtrlData::_narrow (object.in ());
 

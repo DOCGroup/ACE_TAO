@@ -20,9 +20,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
        IOP::CodecFactory_var codec_factory =
         IOP::CodecFactory::_narrow (object.in ());
-      IOP::Encoding encoding {IOP::ENCODING_CDR_ENCAPS, 1, 2};
+      IOP::Encoding const encoding {IOP::ENCODING_CDR_ENCAPS, 1, 2};
 
-      IOP::Codec_var codec = codec_factory->create_codec (encoding);
+      IOP::Codec_var const codec = codec_factory->create_codec (encoding);
 
       CORBA::Any any_o;
       BaseSeq values;
@@ -31,8 +31,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       any_o <<= values;
       any_o.type (_tc_BaseSeq);
 
-      CORBA::OctetSeq_var bin = codec->encode (any_o);
-      CORBA::Any_var any_n = codec->decode (bin.in ());
+      CORBA::OctetSeq_var const bin = codec->encode (any_o);
+      CORBA::Any_var const any_n = codec->decode (bin.in ());
 
       BaseSeq const *out {};
        if (!(any_n.in () >>= out))

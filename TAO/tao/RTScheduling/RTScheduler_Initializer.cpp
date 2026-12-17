@@ -34,7 +34,7 @@ TAO_RTScheduler_ORB_Initializer::pre_init (
     TAOLIB_DEBUG ((LM_DEBUG,
                 "In pre_init\n"));
 
-  TAO_ORBInitInfo_var tao_info = TAO_ORBInitInfo::_narrow (info);
+  TAO_ORBInitInfo_var const tao_info = TAO_ORBInitInfo::_narrow (info);
 
   if (CORBA::is_nil (tao_info.in ()))
     {
@@ -105,7 +105,7 @@ TAO_RTScheduler_ORB_Initializer::pre_init (
                       CORBA::COMPLETED_NO));
 
 
-  TAO_RTScheduler_Manager_var safe_manager = manager;
+  TAO_RTScheduler_Manager_var const safe_manager = manager;
 
   info->register_initial_reference ("RTSchedulerManager", manager);
 }

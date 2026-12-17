@@ -109,7 +109,7 @@ Server_i::init (int argc, ACE_TCHAR **argv)
       // Initialize the ORB.
       orb_ = CORBA::ORB_init (argc, argv);
 
-      int result = parse_args (argc, argv);
+      int const result = parse_args (argc, argv);
       if (result != 0)
       {
         return result;

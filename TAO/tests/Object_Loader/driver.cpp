@@ -7,7 +7,7 @@
 int
 ACE_TMAIN(int, ACE_TCHAR *[])
 {
-  int niterations = 10;
+  int const niterations = 10;
   int norbs = 10;
 
   try

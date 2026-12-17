@@ -246,7 +246,7 @@ TAO_IIOP_Connector::make_parallel_connection (
   unsigned max_count = 1;
   long ns_stagger =
     this->orb_core ()->orb_params ()->parallel_connect_delay ();
-  time_t sec_stagger = ns_stagger/1000;
+  time_t const sec_stagger = ns_stagger/1000;
   ns_stagger = (ns_stagger % 1000) * 1000000;
   for (TAO_Endpoint *ep = root_ep->next_filtered (this->orb_core(), nullptr);
        ep != nullptr;
@@ -288,7 +288,7 @@ TAO_IIOP_Connector::make_parallel_connection (
               mev.add_event(shlist[count++]);
               if (ep->next() != nullptr)
                 {
-                  struct timespec nsleep = {sec_stagger, ns_stagger};
+                  struct timespec const nsleep = {sec_stagger, ns_stagger};
                   ACE_OS::nanosleep (&nsleep);
                   result = this->active_connect_strategy_->poll (std::addressof (mev));
                   if (result != -1)
@@ -343,7 +343,7 @@ TAO_IIOP_Connector::begin_connection (TAO_IIOP_Connection_Handler *&svc_handler,
 {
   ACE_INET_Addr const &remote_address = iiop_endpoint->object_addr ();
 
-  u_short port = this->orb_core ()->orb_params ()->iiop_client_port_base ();
+  u_short const port = this->orb_core ()->orb_params ()->iiop_client_port_base ();
   ACE_UINT32 const ia_any = INADDR_ANY;
   ACE_INET_Addr local_addr(port, ia_any);
 

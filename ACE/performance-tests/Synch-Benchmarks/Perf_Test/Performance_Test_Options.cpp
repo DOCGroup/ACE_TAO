@@ -293,8 +293,8 @@ Performance_Test_Options::print_results ()
   this->_itimer.elapsed_rusage (rusage);
 
   size_t total    = this->count ();
-  double nbytes   = total * this->msg_size ();
-  double cpu_time = et.user_time + et.system_time;
+  double const nbytes = total * this->msg_size ();
+  double const cpu_time = et.user_time + et.system_time;
 
 #if 0
   mutex_timer.print_total ("ACE_Thread_Mutex overhead:", mutex_counter, 2);

@@ -128,8 +128,8 @@ run_test (u_short localport,
           u_short remoteport,
           ACE_TCHAR const *peer)
 {
-  ACE_INET_Addr remote_addr (remoteport, remotehost);
-  ACE_INET_Addr local_addr (localport);
+  ACE_INET_Addr const remote_addr (remoteport, remotehost);
+  ACE_INET_Addr const local_addr (localport);
 
   Dgram_Endpoint *endpoint = nullptr;
 

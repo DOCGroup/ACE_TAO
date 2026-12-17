@@ -8,8 +8,8 @@
 #include "tao/AnyTypeCode/Any.h"
 
 
-static const char NOTIFY_FACTORY_NAME[] = "NotifyEventChannelFactory";
-static const char NAMING_SERVICE_NAME[] = "NameService";
+static constexpr char NOTIFY_FACTORY_NAME[] = "NotifyEventChannelFactory";
+static constexpr char NAMING_SERVICE_NAME[] = "NameService";
 
 static const size_t minus_one = static_cast<size_t>(-1);
 

@@ -110,7 +110,7 @@ Test_Server_Module::init (int argc, ACE_TCHAR *argv[])
       PortableServer::ObjectId_var id =
         this->poa_->activate_object (std::addressof (servant_));
 
-      CORBA::Object_var obj = this->poa_->id_to_reference (id.in ());
+      CORBA::Object_var const obj = this->poa_->id_to_reference (id.in ());
 
       CORBA::String_var ior =
         this->orb_->object_to_string (obj.in ());

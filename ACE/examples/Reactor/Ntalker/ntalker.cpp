@@ -16,7 +16,7 @@
 
 static ACE_TCHAR const *INTERFACE {};
 static const char *MCAST_ADDR = ACE_DEFAULT_MULTICAST_ADDR;
-static const u_short UDP_PORT = ACE_DEFAULT_MULTICAST_PORT;
+static constexpr u_short UDP_PORT = ACE_DEFAULT_MULTICAST_PORT;
 
 /// Handles both multicast and stdin events.
 class Handler : public ACE_Event_Handler
