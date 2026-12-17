@@ -271,7 +271,9 @@ ACE_OS::strnlen (char const *s, size_t maxlen)
   size_t i;
   for (i = 0; i < maxlen; ++i)
     if (s[i] == '\0')
-      break;
+      {
+        break;
+      }
   return i;
 #endif /* ACE_HAS_STRNLEN */
 }
@@ -285,7 +287,9 @@ ACE_OS::strnlen (ACE_WCHAR_T const *s, size_t maxlen)
   size_t i;
   for (i = 0; i < maxlen; ++i)
     if (s[i] == '\0')
-      break;
+      {
+        break;
+      }
   return i;
 #endif /* ACE_HAS_WCSNLEN */
 }

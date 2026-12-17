@@ -12,11 +12,17 @@ ACE_INLINE int
 Handle_L_Dgram::open (ACE_UNIX_Addr const &suad, int async)
 {
   if (this->ACE_LSOCK_Dgram::open (suad) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else if (async && this->ACE_LSOCK_Dgram::enable (ACE_SIGIO) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 ACE_INLINE int
@@ -26,7 +32,9 @@ Handle_L_Dgram::info (ACE_TCHAR **strp, size_t length) const
   ACE_UNIX_Addr sa;
 
   if (this->ACE_LSOCK_Dgram::get_local_addr (sa) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   ACE_OS::strcpy (buf, ACE_TEXT_CHAR_TO_TCHAR (sa.get_path_name ()));
   ACE_OS::strcat (buf, ACE_TEXT (" # tests local datagram\n"));
@@ -89,7 +97,9 @@ Handle_L_Dgram::handle_input (int)
   int n;
 
   if ((n = this->recv (buf, sizeof buf, sa)) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     ACE_DEBUG ((LM_INFO, ACE_TEXT ("received datagram from %s\n"),
                 sa.get_path_name ()));

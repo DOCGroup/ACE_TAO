@@ -135,7 +135,9 @@ ACE_OS_Thread_Adapter::invoke ()
       if (!pThread || pThread->m_nThreadID != ACE_OS::thr_self ())
         ACE_ENDTHREADEX (status);
       else
-        ::AfxEndThread (status);
+        {
+          ::AfxEndThread (status);
+        }
 #   else
       ACE_ENDTHREADEX (status);
 #   endif /* ACE_HAS_MFC && ACE_HAS_MFS != 0*/

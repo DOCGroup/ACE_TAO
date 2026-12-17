@@ -94,7 +94,9 @@ check_temp_file (ACE_TString const &tmpfilename)
                               -1);
           filename[size] = '\0';
           if (tmpfilename == ACE_TString (ACE_TEXT_CHAR_TO_TCHAR (filename)))
+          {
             return 1;
+          }
         }
     }
 
@@ -226,7 +228,9 @@ run_main (int argc, ACE_TCHAR *argv[])
                            ACE_TEXT ("Could not retrieve open files\n")),
                           -1);
       else if (result == handle_inherit)
-        result = 0;
+        {
+          result = 0;
+        }
       else
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("Handle inheritance test failed with ")
@@ -253,11 +257,15 @@ run_main (int argc, ACE_TCHAR *argv[])
 #else
       // Test handle inheritance set to true
       if (!status)
+      {
         status = run_parent (true);
+      }
 
       // ... and set to false
       if (!status)
+      {
         run_parent (false);
+      }
 #endif /* ! ACE_LACKS_FORK */
 
       ACE_END_TEST;

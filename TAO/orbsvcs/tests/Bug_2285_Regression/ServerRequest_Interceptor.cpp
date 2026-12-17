@@ -60,7 +60,9 @@ TAO249_ServerRequest_Interceptor::receive_request (
       FT::FTRequestServiceContext ftrsc;
 
     if ((cdr >> ftrsc) == 0)
+    {
       throw CORBA::BAD_PARAM (CORBA::OMGVMCID | 28, CORBA::COMPLETED_NO);
+    }
 
     ACE_DEBUG ((LM_DEBUG, "TAO249_ServerRequest_Interceptor::receive_request (%P|%t) called for method: %s ... client retention id is: %d\n", op.in (), ftrsc.retention_id ));
 

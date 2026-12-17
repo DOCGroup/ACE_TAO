@@ -37,7 +37,9 @@ Client_Request_Interceptor::send_request (
     ri->response_expected ();
 
   if (!response_expected)
-    return;
+    {
+      return;
+    }
 
   // Request 1 -- non-forwarded
   // Request 2 -- forwarded by this interception point.
@@ -105,7 +107,9 @@ Client_Request_Interceptor::receive_other (
 
   // Oneway
   if (!response_expected)
+  {
     return;
+  }
 
   PortableInterceptor::ReplyStatus reply_status;
 

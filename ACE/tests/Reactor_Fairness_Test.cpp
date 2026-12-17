@@ -117,7 +117,9 @@ Read_Handler::handle_input (ACE_HANDLE h)
   else if (result < 0)
     {
       if (errno == EWOULDBLOCK)
-        return 0;
+        {
+          return 0;
+        }
       else
         {
           ACE_ERROR ((LM_ERROR,
@@ -191,14 +193,18 @@ sender (void *arg)
                           ACE_TEXT ("(%t) conn %d %p\n"),
                           ACE_TEXT ("connect")));
               while (--i >= 0)
-                socks[i].close ();
+                {
+                  socks[i].close ();
+                }
               break;
             }
         }
       socks[i].enable (ACE_NONBLOCK);
     }
   if (i < opt_nconnections)
+  {
     return ACE_THR_FUNC_RETURN_NULL;
+  }
 
   // Keep blasting data on all possible connections until this thread
   // is canceled. If we manage to overrun the receiver on all sockets,
@@ -224,7 +230,9 @@ sender (void *arg)
               continue;
             }
           if (errno == EWOULDBLOCK)
+          {
             continue;
+          }
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("(%t) %p; giving up\n"),
                       ACE_TEXT ("sender")));
@@ -253,7 +261,9 @@ reactor_loop (void *p)
   int me = reactor_thread_nr++;
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Reactor loop %d starting...\n"), me));
   if (me == 0)
+  {
     r->owner (ACE_Thread::self ());
+  }
   if (r->run_reactor_event_loop () == -1)
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t) %p\n"), ACE_TEXT ("reactor")));
   else

@@ -9,8 +9,10 @@ NamingTask::NamingTask (char const *orbname, int argc, ACE_TCHAR **argv, unsigne
   ACE_TCHAR **my_argv = new ACE_TCHAR *[argc + 2];
   ACE_TCHAR buf[128];
   int my_argc = 0;
-  for (; my_argc < argc; ++my_argc)
-    my_argv[my_argc] = argv[my_argc];
+  for(; my_argc<argc ;++my_argc)
+    {
+      my_argv[my_argc] = argv[my_argc];
+    }
   ACE_OS::sprintf (buf, ACE_TEXT ("iiop://localhost:%d"), port);
   ACE_TCHAR const *epopt = ACE_TEXT ("-ORBEndpoint");
   my_argv[my_argc++] = const_cast<ACE_TCHAR *> (epopt);

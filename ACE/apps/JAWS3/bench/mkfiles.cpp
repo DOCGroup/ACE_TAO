@@ -48,14 +48,20 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       long size = 0;
       float p = ACE_OS::floor (::pow (2, poidev (::log (2 * median)/::log (2)) - 1));
       if (p > maximum)
-        p = maximum;
+        {
+          p = maximum;
+        }
       p *= 1024;
       if (p < 1.0)
-        p = 1.0;
+        {
+          p = 1.0;
+        }
       size = (long) p;
       if (i == (number - 1))
-        if (!seen_max)
-          size = maximum * 1024;
+        if (! seen_max)
+          {
+            size = maximum * 1024;
+          }
       else
         seen_max = (size == (maximum * 1024));
 

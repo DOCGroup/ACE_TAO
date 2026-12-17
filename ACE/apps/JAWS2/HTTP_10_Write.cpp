@@ -46,10 +46,14 @@ JAWS_HTTP_10_Write_Task::handle_put (JAWS_Data_Block *data, ACE_Time_Value *)
 #endif
 
   if (info->type () != (int) JAWS_HTTP_10_Request::GET)
-    info->set_status (JAWS_HTTP_10_Request::STATUS_NOT_IMPLEMENTED);
+    {
+      info->set_status (JAWS_HTTP_10_Request::STATUS_NOT_IMPLEMENTED);
+    }
 
   if (info->type () == (int) JAWS_HTTP_10_Request::QUIT)
-    info->set_status (JAWS_HTTP_10_Request::STATUS_QUIT);
+    {
+      info->set_status (JAWS_HTTP_10_Request::STATUS_QUIT);
+    }
 
   if (info->status () != (int) JAWS_HTTP_10_Request::STATUS_OK)
     {

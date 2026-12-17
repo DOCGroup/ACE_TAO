@@ -17,10 +17,14 @@ Messenger_i::~Messenger_i ()
 
 CORBA::Boolean Messenger_i::send_message (char const * user_name, char const *subject, char *& message)
   {
-    if (ssliop_current_->no_context ())
-      std::cout << "Message from:        " << user_name << std::endl;
+    if (ssliop_current_->no_context())
+      {
+        std::cout << "Message from:        " << user_name << std::endl;
+      }
     else
-      std::cout << "SECURE message from: " << user_name << std::endl;
+      {
+        std::cout << "SECURE message from: " << user_name << std::endl;
+      }
 
     std::cout << "Subject:             " << subject << std::endl;
     std::cout << "Message:             " << message << std::endl;

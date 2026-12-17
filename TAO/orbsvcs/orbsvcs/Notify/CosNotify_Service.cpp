@@ -127,7 +127,9 @@ TAO_CosNotify_Service::init (int argc, ACE_TCHAR *argv[])
                           (current_arg == nullptr ? ACE_TEXT ("''") : current_arg)));
             }
           if (current_arg != nullptr)
+          {
             arg_shifter.consume_arg ();
+          }
         }
       else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-AllowReconnect")) == 0)
       {
@@ -197,7 +199,9 @@ TAO_CosNotify_Service::init (int argc, ACE_TCHAR *argv[])
             (current_arg == nullptr ? ACE_TEXT ("''") : current_arg)));
         }
         if (current_arg != nullptr)
+        {
           arg_shifter.consume_arg ();
+        }
       }
       else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-ValidateClientInterval")) == 0)
       {
@@ -216,7 +220,9 @@ TAO_CosNotify_Service::init (int argc, ACE_TCHAR *argv[])
             (current_arg == nullptr ? ACE_TEXT ("''") : current_arg)));
         }
         if (current_arg != nullptr)
+        {
           arg_shifter.consume_arg ();
+        }
       }
       else
       {
@@ -349,7 +355,9 @@ TAO_CosNotify_Service::finalize_service (
 {
   // Get out early if we can
   if (CORBA::is_nil (factory))
+  {
     return;
+  }
 
   // Make sure the factory doesn't go away while we're in here
   CosNotifyChannelAdmin::EventChannelFactory_var ecf =
@@ -370,7 +378,9 @@ TAO_CosNotify_Service::finalize_service (
               TAO_Notify_EventChannel* nec =
                 dynamic_cast<TAO_Notify_EventChannel*> (ec->_servant ());
               if (nec != 0)
+              {
                 nec->destroy ();
+              }
             }
         }
       catch (CORBA::Exception const&)
@@ -383,7 +393,9 @@ TAO_CosNotify_Service::finalize_service (
     dynamic_cast<TAO_Notify_EventChannelFactory*> (ecf->_servant ());
 
   if (necf != 0)
+  {
     necf->stop_validator();
+  }
 }
 
 void

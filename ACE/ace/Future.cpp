@@ -65,7 +65,9 @@ ACE_Future_Rep<T>::create ()
   // Yes set ref count to zero.
   ACE_Future_Rep<T> *temp = internal_create ();
   if (!temp)
-    throw std::bad_alloc ();
+    {
+      throw std::bad_alloc ();
+    }
    return temp;
  }
 
@@ -193,7 +195,9 @@ ACE_Future_Rep<T>::get (T &value,
       while (this->value_ == nullptr)
         // Perform a timed wait.
         if (this->value_ready_.wait (tv) == -1)
-          return -1;
+          {
+            return -1;
+          }
 
       // Destructor releases the lock.
     }
@@ -215,9 +219,13 @@ ACE_Future_Rep<T>::attach (ACE_Future_Observer<T> *observer,
 
   // If the value is already produced, then notify observer
   if (this->value_ == nullptr)
-    result = this->observer_collection_.insert (observer);
+    {
+      result = this->observer_collection_.insert (observer);
+    }
   else
-    observer->update (caller);
+    {
+      observer->update (caller);
+    }
 
   return result;
 }
@@ -385,7 +393,9 @@ ACE_Future<T>::dump () const
               ACE_BEGIN_DUMP, this));
 
   if (this->future_rep_)
-    this->future_rep_->dump ();
+    {
+      this->future_rep_->dump ();
+    }
 
   ACELIB_DEBUG ((LM_DEBUG,
               ACE_END_DUMP));

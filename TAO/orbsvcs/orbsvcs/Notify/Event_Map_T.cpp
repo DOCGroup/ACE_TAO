@@ -82,7 +82,9 @@ TAO_Notify_Event_Map_T<PROXY, ACE_LOCK>::insert (PROXY* proxy, TAO_Notify_EventT
     ACE_WRITE_GUARD_RETURN (ACE_LOCK, ace_mon, this->lock_, -1);
 
     if (map_.bind (event_type, entry) == -1)
-      throw CORBA::NO_MEMORY ();
+      {
+        throw CORBA::NO_MEMORY ();
+      }
 
     if (this->event_types_.insert (event_type) == -1)
       return -1;
@@ -135,7 +137,9 @@ TAO_Notify_Event_Map_T<PROXY, ACE_LOCK>::remove (PROXY* proxy, TAO_Notify_EventT
               this->map_.unbind (event_type);
 
               if (entry->_decr_refcnt () == 0)
-                delete entry;
+                {
+                  delete entry;
+                }
 
               if (this->event_types_.remove (event_type) == -1)
                 return -1;

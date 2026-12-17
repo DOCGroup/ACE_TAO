@@ -759,7 +759,9 @@ yy_match:
         {
         yy_current_state = (int) yy_def[yy_current_state];
         if ( yy_current_state >= 81 )
+        {
           yy_c = yy_meta[yy_c];
+        }
         }
       yy_current_state = yy_nxt[yy_base[yy_current_state] + yy_c];
       ++yy_cp;
@@ -1158,7 +1160,9 @@ static int yy_get_next_buffer ()
         if ( new_size <= 0 )
           b->yy_buf_size += b->yy_buf_size / 8;
         else
+        {
           b->yy_buf_size *= 2;
+        }
 
         b->yy_ch_buf = (char *)
           /* Include room in for 2 EOB chars. */
@@ -1180,7 +1184,9 @@ static int yy_get_next_buffer ()
       }
 
     if ( num_to_read > YY_READ_BUF_SIZE )
+    {
       num_to_read = YY_READ_BUF_SIZE;
+    }
 
     /* Read in more data. */
     YY_INPUT( (&YY_CURRENT_BUFFER_LVALUE->yy_ch_buf[number_to_move]),
@@ -1206,7 +1212,9 @@ static int yy_get_next_buffer ()
     }
 
   else
+  {
     ret_val = EOB_ACT_CONTINUE_SCAN;
+  }
 
   if (((yy_n_chars) + number_to_move) > YY_CURRENT_BUFFER_LVALUE->yy_buf_size) {
     /* Extend the array by 50%, plus the number we really need. */
@@ -1249,7 +1257,9 @@ static int yy_get_next_buffer ()
       {
       yy_current_state = (int) yy_def[yy_current_state];
       if ( yy_current_state >= 81 )
+      {
         yy_c = yy_meta[yy_c];
+      }
       }
     yy_current_state = yy_nxt[yy_base[yy_current_state] + yy_c];
     }
@@ -1277,7 +1287,9 @@ static int yy_get_next_buffer ()
     {
     yy_current_state = (int) yy_def[yy_current_state];
     if ( yy_current_state >= 81 )
+    {
       yy_c = yy_meta[yy_c];
+    }
     }
   yy_current_state = yy_nxt[yy_base[yy_current_state] + yy_c];
   yy_is_jam = (yy_current_state == 80);

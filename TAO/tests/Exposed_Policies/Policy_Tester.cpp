@@ -83,7 +83,9 @@ Policy_Tester::init (int argc,
           this->rt_object_properties_->ior_source (arg);
         }
       else
+      {
         arg_shifter.consume_arg ();
+      }
     }
 
   if ((this->rt_poa_properties_ == 0) || (this->rt_object_properties_ == 0))
@@ -97,7 +99,9 @@ Policy_Tester::init (int argc,
     this->create_objects ();
 
   if (result != 0)
+  {
     return result;
+  }
 
   return 0;
 }

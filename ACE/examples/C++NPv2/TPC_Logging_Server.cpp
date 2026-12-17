@@ -48,7 +48,9 @@ int TPC_Logging_Acceptor::open
            int flags, int use_select, int reuse_addr) {
   if (PARENT::open (local_addr, reactor, flags,
                     use_select, reuse_addr) != 0)
+  {
     return -1;
+  }
   OpenSSL_add_ssl_algorithms ();
   ssl_ctx_ = SSL_CTX_new (SSLv23_server_method ());
   if (ssl_ctx_ == nullptr) return -1;
@@ -60,7 +62,9 @@ int TPC_Logging_Acceptor::open
                                       TPC_KEY_FILENAME,
                                       SSL_FILETYPE_PEM) <= 0
       || !SSL_CTX_check_private_key (ssl_ctx_))
+  {
     return -1;
+  }
   ssl_ = SSL_new (ssl_ctx_);
   return ssl_ == nullptr ? -1 : 0;
 }

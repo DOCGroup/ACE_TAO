@@ -86,7 +86,9 @@ public:
                     item));
 
         if (check_termination (item))
+        {
           break;
+        }
       }
 
     return 0;

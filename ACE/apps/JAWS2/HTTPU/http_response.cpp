@@ -5,7 +5,9 @@ HTTP_Response::parse_line ()
 {
   this->response_.init (this->line ());
   if (this->response_.error () != Parse_HTTP_Response::HTTPU_OK)
+  {
     this->status_ = STATUS_INTERNAL_SERVER_ERROR;
+  }
 }
 
 int

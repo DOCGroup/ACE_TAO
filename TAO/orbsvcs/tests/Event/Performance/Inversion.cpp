@@ -66,7 +66,9 @@ EC_Inversion::connect_consumers ()
     {
       int base_event = ACE_ES_EVENT_UNDEFINED + 2;
       if (this->same_events_)
+      {
         base_event = ACE_ES_EVENT_UNDEFINED;
+      }
 
       ACE_ConsumerQOS_Factory qos1;
       qos1.start_disjunction_group (2);
@@ -99,7 +101,9 @@ EC_Inversion::connect_suppliers ()
     {
       int base_event = ACE_ES_EVENT_UNDEFINED + 2;
       if (this->same_events_)
+      {
         base_event = ACE_ES_EVENT_UNDEFINED;
+      }
 
       ACE_SupplierQOS_Factory qos1;
       qos1.insert (1, base_event    , 0, 1);

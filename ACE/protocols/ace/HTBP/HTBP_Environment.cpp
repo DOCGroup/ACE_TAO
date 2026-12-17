@@ -14,9 +14,13 @@ ACE::HTBP::Environment::Environment (ACE_Configuration *config, int using_regist
 ACE::HTBP::Environment::~Environment ()
 {
   if (!own_config_)
-    this->clear();
+    {
+      this->clear();
+    }
   else
-    delete this->config_;
+    {
+      delete this->config_;
+    }
 
   delete this->imp_exp_;
 }
@@ -37,9 +41,13 @@ ACE::HTBP::Environment::initialize (int use_registry, ACE_TCHAR const* persisten
     {
       int result = -1;
       if (use_registry)
+      {
         result = this->open_registry_config();
+      }
       if (result == -1)
+      {
         result = this->open_persistent_config (persistent_file);
+      }
       if (result != 0)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
@@ -95,7 +103,9 @@ ACE::HTBP::Environment::open_persistent_config (ACE_TCHAR const* persistent_file
   this->config_ = heap;
   this->own_config_ = true;
   if (persistent_file == nullptr)
-    heap->open();
+    {
+      heap->open();
+    }
   else
     if (heap->open (persistent_file) != 0)
       ACE_ERROR_RETURN (( LM_ERROR,
@@ -167,7 +177,9 @@ ACE::HTBP::Environment::get_proxy_port (unsigned int &proxy_port) const
                                                 ACE_TEXT("proxy_port"),
                                                 port_str);
       if (result == 0)
+      {
         proxy_port = ACE_OS::strtol(port_str.c_str(),nullptr,10);
+      }
     }
   return result;
 }

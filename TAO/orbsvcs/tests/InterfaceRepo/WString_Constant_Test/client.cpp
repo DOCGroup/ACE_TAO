@@ -71,7 +71,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             "IDL:WString_Constant_Test/concatenated_value:1.0",
             concatenated_value,
             2))
-        return 1;
+        {
+          return 1;
+        }
 
       orb->destroy ();
     }

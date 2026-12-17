@@ -74,7 +74,9 @@ ACE_UPIPE_Acceptor::accept (ACE_UPIPE_Stream &new_stream,
 
   if (this->ACE_SPIPE_Acceptor::accept (new_io, remote_addr,
                                         timeout, restart) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       ACE_UPIPE_Stream *remote_stream {};

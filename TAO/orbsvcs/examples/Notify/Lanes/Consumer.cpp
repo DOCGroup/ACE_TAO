@@ -93,7 +93,9 @@ TAO_Notify_Lanes_Consumer::push_structured_event (CosNotification::StructuredEve
       for (CORBA::ULong i = 0; i < prop_seq.length (); ++i)
         {
           if (std::strcmp (prop_seq[i].name.in (), CosNotification::Priority) == 0)
+          {
             prop_seq[i].value >>= event_priority;
+          }
         }
 
       ACE_DEBUG ((LM_DEBUG, "(%P, %t) Consumer received event with priority = %d and thread priority = %d\n",

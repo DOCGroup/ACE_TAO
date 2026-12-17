@@ -153,28 +153,46 @@ TAO_FlowSpec_Entry::set_protocol ()
 {
   if (!this->use_flow_protocol_)
     {
-      if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str (), "TCP") == 0)
-        this->protocol_ = TAO_AV_Core::TAO_AV_TCP;
-      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str (), "SCTP_SEQ") == 0)
+      if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str(),"TCP") == 0)
+        {
+          this->protocol_ = TAO_AV_Core::TAO_AV_TCP;
+        }
+      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str(),"SCTP_SEQ") == 0)
+        {
           this->protocol_ = TAO_AV_Core::TAO_AV_SCTP_SEQ;
-      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str (), "UDP") == 0)
+        }
+      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str(),"UDP") == 0)
+        {
           this->protocol_ = TAO_AV_Core::TAO_AV_UDP;
-      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str (), "QoS_UDP") == 0)
-        this->protocol_ = TAO_AV_Core::TAO_AV_QOS_UDP;
-      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str (), "AAL5") == 0)
-        this->protocol_ = TAO_AV_Core::TAO_AV_AAL5;
-      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str (), "AAL3_4") == 0)
-        this->protocol_ = TAO_AV_Core::TAO_AV_AAL3_4;
-      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str (), "AAL1") == 0)
-        this->protocol_ = TAO_AV_Core::TAO_AV_AAL1;
+        }
+      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str(),"QoS_UDP") == 0)
+        {
+          this->protocol_ = TAO_AV_Core::TAO_AV_QOS_UDP;
+        }
+      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str(),"AAL5") == 0)
+        {
+          this->protocol_ = TAO_AV_Core::TAO_AV_AAL5;
+        }
+      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str(),"AAL3_4") == 0)
+        {
+          this->protocol_ = TAO_AV_Core::TAO_AV_AAL3_4;
+        }
+      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str(),"AAL1") == 0)
+        {
+          this->protocol_ = TAO_AV_Core::TAO_AV_AAL1;
+        }
       else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str(),"RTP/UDP") == 0){
         this->protocol_ = TAO_AV_Core::TAO_AV_UDP;
         flow_protocol_ = "RTP";
       }
-      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str (), "RTP/AAL5") == 0)
-        this->protocol_ = TAO_AV_Core::TAO_AV_RTP_AAL5;
-      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str (), "IPX") == 0)
-        this->protocol_ = TAO_AV_Core::TAO_AV_IPX;
+      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str(),"RTP/AAL5") == 0)
+        {
+          this->protocol_ = TAO_AV_Core::TAO_AV_RTP_AAL5;
+        }
+      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str(),"IPX") == 0)
+        {
+          this->protocol_ = TAO_AV_Core::TAO_AV_IPX;
+        }
       else
         {
           this->protocol_ = TAO_AV_Core::TAO_AV_NOPROTOCOL;
@@ -240,7 +258,9 @@ TAO_FlowSpec_Entry::parse_address (char const *address,
     ORBSVCS_DEBUG ((LM_DEBUG, "TAO_FlowSpec_Entry::parse_address [%C]\n", address));
 
   if (address == nullptr)
+  {
     return 0;
+  }
   if (ACE_OS::strcmp (address,"") == 0)
     return 0;
   TAO_Tokenizer protocol_tokenizer (address,'=');
@@ -249,7 +269,9 @@ TAO_FlowSpec_Entry::parse_address (char const *address,
 
   int result = this->set_protocol ();
   if (result < 0)
+  {
     return result;
+  }
 
   if (protocol_tokenizer [1] != nullptr)
     {
@@ -297,7 +319,9 @@ TAO_FlowSpec_Entry::parse_address (char const *address,
             case TAO_AV_Core::TAO_AV_QOS_UDP:
               {
                 if (flow_comp == TAO_AV_Core::TAO_AV_DATA)
+                {
                   this->address_str_ = addr;
+                }
                 ACE_INET_Addr *inet_addr;
                 ACE_NEW_RETURN (inet_addr,
                                 ACE_INET_Addr (addr.c_str() ),
@@ -449,7 +473,9 @@ char *
 TAO_FlowSpec_Entry::get_local_addr_str ()
 {
   if (this->local_addr_ == nullptr)
+  {
     return nullptr;
+  }
 
   switch (this->local_addr_->get_type ())
     {
@@ -524,14 +550,20 @@ TAO_Forward_FlowSpec_Entry::parse (char const *flowSpec_entry)
                   flowSpec_entry));
 
   if (tokenizer [TAO_AV_DIRECTION] != nullptr)
+  {
     this->set_direction (tokenizer [TAO_AV_DIRECTION]);
+  }
 
   if (tokenizer [TAO_AV_FORMAT] != nullptr)
+  {
     this->format_ = tokenizer [TAO_AV_FORMAT];
+  }
 
   if (tokenizer[TAO_AV_ADDRESS] != nullptr)
     if (this->parse_address (tokenizer [TAO_AV_ADDRESS], TAO_AV_Core::TAO_AV_BOTH) < 0)
+    {
       return -1;
+    }
 
   if (tokenizer [TAO_AV_PEER_ADDR] != nullptr)
     {
@@ -580,9 +612,11 @@ TAO_Forward_FlowSpec_Entry::parse (char const *flowSpec_entry)
                   buf));
     }
 
-  if (tokenizer[TAO_AV_FLOW_PROTOCOL] != nullptr)
-    if (this->parse_flow_protocol_string (tokenizer[TAO_AV_FLOW_PROTOCOL]) < 0)
-      return -1;
+  if (tokenizer [TAO_AV_FLOW_PROTOCOL] != nullptr)
+    if (this->parse_flow_protocol_string (tokenizer [TAO_AV_FLOW_PROTOCOL]) < 0)
+      {
+        return -1;
+      }
 
   return 0;
 }
@@ -591,7 +625,9 @@ TAO_FlowSpec_Entry::Role
 TAO_Forward_FlowSpec_Entry::role ()
 {
   if (this->role_ != TAO_AV_INVALID_ROLE)
+  {
     return this->role_;
+  }
 
   switch (this->direction_)
     {
@@ -610,7 +646,9 @@ char const *
 TAO_Forward_FlowSpec_Entry::entry_to_string ()
 {
   if (this->flowname_.length() == 0)
+  {
     return "";
+  }
 
   ACE_TCHAR address [BUFSIZ];
   ACE_CString address_str;
@@ -838,7 +876,9 @@ TAO_FlowSpec_Entry::Role
 TAO_Reverse_FlowSpec_Entry::role ()
 {
   if (this->role_ != TAO_AV_INVALID_ROLE)
+  {
     return this->role_;
+  }
   switch (this->direction_)
     {
     case TAO_AV_DIR_IN:
@@ -865,11 +905,15 @@ TAO_Reverse_FlowSpec_Entry::parse (char const *flowSpec_entry)
 
   if (tokenizer[TAO_AV_ADDRESS] != nullptr)
     if (this->parse_address (tokenizer [TAO_AV_ADDRESS], TAO_AV_Core::TAO_AV_BOTH) < 0)
+    {
       return -1;
+    }
 
   if (tokenizer[TAO_AV_FLOW_PROTOCOL] != nullptr)
     if (this->parse_flow_protocol_string (tokenizer [TAO_AV_FLOW_PROTOCOL]) < 0)
+    {
       return -1;
+    }
 
   return 0;
 }
@@ -878,7 +922,9 @@ char const *
 TAO_Reverse_FlowSpec_Entry::entry_to_string ()
 {
   if (this->flowname_.length() == 0)
+  {
     return "";
+  }
 
   ACE_TCHAR address [BUFSIZ];
   ACE_CString address_str;

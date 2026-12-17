@@ -36,7 +36,9 @@ void ACE_POSIX_CB_Proactor::aio_completion_func (sigval cb_data)
 {
   ACE_POSIX_CB_Proactor * impl = static_cast<ACE_POSIX_CB_Proactor *> (cb_data.sival_ptr);
   if ( impl != nullptr )
+  {
     impl->notify_completion (0);
+  }
 }
 
 #if defined (ACE_HAS_SIG_C_FUNC)
@@ -74,7 +76,9 @@ ACE_POSIX_CB_Proactor::allocate_aio_slot (ACE_POSIX_Asynch_Result *result)
 {
   ssize_t const slot = ACE_POSIX_AIOCB_Proactor::allocate_aio_slot (result);
   if (slot == -1)
+  {
     return -1;
+  }
 
   // setup OS notification methods for this aio
   // @@ TODO: This gets the completion method back to this proactor to

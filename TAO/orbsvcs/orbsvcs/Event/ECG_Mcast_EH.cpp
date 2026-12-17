@@ -81,7 +81,9 @@ TAO_ECG_Mcast_EH::shutdown ()
 {
   // Already shut down.
   if (!this->receiver_)
+  {
     return -1;
+  }
 
   // Disconnect Observer from EC.
   this->auto_observer_disconnect_.execute ();
@@ -289,7 +291,9 @@ void
 TAO_ECG_Mcast_EH::Observer::update_consumer (RtecEventChannelAdmin::ConsumerQOS const &sub)
 {
   if (this->eh_)
+  {
     this->eh_->update_consumer (sub);
+  }
 }
 
 void

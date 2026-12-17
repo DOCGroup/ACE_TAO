@@ -223,9 +223,13 @@ CC_Client::run_basic_tests ()
       t4.run () == CC_SUCCESS &&
       t5.run () == CC_SUCCESS &&
       t6.run () == CC_SUCCESS )
-    return CC_SUCCESS;
+    {
+      return CC_SUCCESS;
+    }
   else
+  {
     return CC_FAIL;
+  }
 }
 
 int
@@ -241,10 +245,14 @@ CC_Client::check_extended_test_params(ACE_TCHAR *params)
       switch(state)
         {
         case TAO_START:
-          if (ACE_OS::ace_isdigit (*cp))
-            state = TAO_NUMBER;
+          if(ACE_OS::ace_isdigit(*cp))
+            {
+              state = TAO_NUMBER;
+            }
           else
-            state = TAO_ERROR;
+            {
+              state = TAO_ERROR;
+            }
           break;
 
         case TAO_NUMBER:
@@ -254,8 +262,10 @@ CC_Client::check_extended_test_params(ACE_TCHAR *params)
               no_of_params++;
             }
           else
-            if (!ACE_OS::ace_isdigit (*cp))
-              state = TAO_ERROR;
+            if(!ACE_OS::ace_isdigit(*cp))
+              {
+                state = TAO_ERROR;
+              }
           break;
 
         case TAO_ARG:
@@ -276,9 +286,13 @@ CC_Client::check_extended_test_params(ACE_TCHAR *params)
       cp++;
     }
   if (state==TAO_ERROR) // there was only one character given and it was wrong
-    return -1;
+    {
+      return -1;
+    }
   else
+  {
     return no_of_params;
+  }
 }
 
 int
@@ -383,13 +397,17 @@ CC_Client::init (int argc, ACE_TCHAR **argv)
 
       // Parse command line and verify parameters.
       if (this->parse_args () == -1)
+      {
         return -1;
+      }
 
       if (this->use_naming_service_)
         {
           naming_result = this->init_naming_service ();
           if (naming_result < 0)
+          {
             return naming_result;
+          }
         }
       else
         {

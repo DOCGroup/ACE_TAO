@@ -202,7 +202,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // to spawn a new process.  On Win32, we use this to exec the new
   // program.
   if (argc > 4)
-    run_test (port1, remotehost, port2, argv[4]);
+    {
+      run_test (port1, remotehost, port2, argv[4]);
+    }
   else
     {
       ACE_DEBUG ((LM_DEBUG,

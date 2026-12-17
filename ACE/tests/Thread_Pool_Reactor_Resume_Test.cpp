@@ -134,7 +134,9 @@ Request_Handler::open (void *arg)
 
   // Return on error.
   if (result == -1)
+  {
     return -1;
+  }
 
   // Else we have successfully registered with the Reactor.  Give our
   // ownership to the Reactor.

@@ -49,7 +49,9 @@ ACE_ARGV_T<CHAR_TYPE>::buf ()
   ACE_TRACE ("ACE_ARGV_T::buf");
 
   if (this->buf_ == nullptr && this->iterative_)
-    this->create_buf_from_queue ();
+    {
+      this->create_buf_from_queue ();
+    }
 
   return (const CHAR_TYPE *) this->buf_;
 }
@@ -66,7 +68,9 @@ ACE_ARGV_T<CHAR_TYPE>::argv ()
   if (this->argv_ == nullptr)
     {
       if (this->iterative_ && this->buf_ == nullptr)
-        this->create_buf_from_queue ();
+        {
+          this->create_buf_from_queue ();
+        }
 
       // Convert buf_ to argv_
       if (this->string_to_argv () == -1)
@@ -86,7 +90,9 @@ ACE_ARGV_T<CHAR_TYPE>::operator[] (size_t i)
 
   // Don't go out of bounds.
   if (i >= static_cast<size_t> (this->argc_))
-    return nullptr;
+    {
+      return nullptr;
+    }
 
   return (const CHAR_TYPE *) this->argv ()[i];
 }

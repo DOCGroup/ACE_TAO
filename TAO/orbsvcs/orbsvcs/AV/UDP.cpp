@@ -231,7 +231,9 @@ TAO_AV_UDP_Transport::send (ACE_Message_Block const *mblk, ACE_Time_Value *)
                                                         this->peer_addr_);
 
               if (n < 1)
+              {
                 return n;
+              }
 
               nbytes += n;
               iovcnt = 0;
@@ -247,7 +249,9 @@ TAO_AV_UDP_Transport::send (ACE_Message_Block const *mblk, ACE_Time_Value *)
                                                this->peer_addr_);
 
       if (n < 1)
+      {
         return n;
+      }
 
       nbytes += n;
     }
@@ -332,7 +336,9 @@ TAO_AV_UDP_Acceptor::activate_svc_handler (TAO_AV_Flow_Handler *handler)
                                                              ACE_Event_Handler::READ_MASK);
 
   if (this->flow_component_ == TAO_AV_Core::TAO_AV_CONTROL)
+  {
     handler->schedule_timer ();
+  }
 
  return result;
 }
@@ -376,7 +382,9 @@ TAO_AV_UDP_Acceptor::open (TAO_Base_StreamEndPoint *endpoint,
   int result = this->open_i (inet_addr, 0);
 
   if (result < 0)
+  {
     return result;
+  }
   return 0;
 }
 
@@ -406,7 +414,9 @@ TAO_AV_UDP_Acceptor::open_default (TAO_Base_StreamEndPoint *endpoint,
 
   int result = this->open_i (this->address_, 1);
   if (result < 0)
+  {
     return result;
+  }
 
   return 0;
 }
@@ -672,7 +682,9 @@ TAO_AV_UDP_Connector::connect (TAO_FlowSpec_Entry *entry,
                   TAO_AV_Flow_Handler *control_flow_handler {};
 
                   if (entry->is_multicast ())
-                    control_inet_addr = dynamic_cast<ACE_INET_Addr*> (entry->control_address ());
+                    {
+                      control_inet_addr =  dynamic_cast<ACE_INET_Addr*> (entry->control_address ()) ;
+                    }
                   else
                     {
                       if (local_addr != nullptr)
@@ -772,7 +784,9 @@ TAO_AV_UDP_Connector::activate_svc_handler (TAO_AV_Flow_Handler *handler)
                                                              ACE_Event_Handler::READ_MASK);
 
   if (this->flow_component_ == TAO_AV_Core::TAO_AV_CONTROL)
+  {
     handler->schedule_timer ();
+  }
 
   return result;
 }
@@ -879,9 +893,13 @@ TAO_AV_UDP_Connection_Setup::setup (TAO_AV_Flow_Handler *&flow_handler,
       flow_handler = handler;
 
       if (ct == ACCEPTOR)
-        result = handler->open (*inet_addr);
+        {
+          result = handler->open (*inet_addr);
+        }
       else
-        result = handler->open (*local_addr);
+        {
+          result = handler->open (*local_addr);
+        }
       if (result < 0)
         ORBSVCS_ERROR_RETURN ((LM_ERROR,"handler::open failed\n"),-1);
 
@@ -894,16 +912,22 @@ TAO_AV_UDP_Connection_Setup::setup (TAO_AV_Flow_Handler *&flow_handler,
                                               (void *) &sndbufsize,
                                               sizeof (sndbufsize)) == -1
           && errno != ENOTSUP)
+      {
         return 0;
+      }
       else if (handler->get_socket ()->set_option (SOL_SOCKET,
                                                    SO_RCVBUF,
                                                    (void *) &rcvbufsize,
                                                    sizeof (rcvbufsize)) == -1
                && errno != ENOTSUP)
+      {
         return 0;
+      }
 
       if (ct == CONNECTOR)
+      {
         handler->set_remote_address  (inet_addr);
+      }
 
       result = handler->get_socket ()->get_local_addr (*local_addr);
 
@@ -938,9 +962,13 @@ int
 TAO_AV_UDP_Factory::match_protocol (char const *protocol_string)
 {
   if (ACE_OS::strcasecmp (protocol_string,"UDP") == 0)
+  {
     return 1;
+  }
   if (ACE_OS::strcasecmp (protocol_string,"RTP/UDP") == 0)
+  {
     return 1;
+  }
   return 0;
 }
 
@@ -996,7 +1024,9 @@ TAO_AV_UDP_Object::send_frame (ACE_Message_Block *frame,
     ORBSVCS_DEBUG ((LM_DEBUG,"TAO_AV_UDP_Object::send_frame\n"));
   int const result = this->transport_->send (frame);
   if (result < 0)
+  {
     return result;
+  }
   return 0;
 }
 
@@ -1007,7 +1037,9 @@ TAO_AV_UDP_Object::send_frame (iovec const *iov,
 {
   int const result = this->transport_->send (iov,iovcnt);
   if (result < 0)
+  {
     return result;
+  }
   return 0;
 }
 
@@ -1016,7 +1048,9 @@ TAO_AV_UDP_Object::send_frame (char const *buf, size_t len)
 {
   int const result = this->transport_->send (buf, len, nullptr);
   if (result < 0)
+  {
     return result;
+  }
   return 0;
 }
 
@@ -1057,7 +1091,9 @@ int
 TAO_AV_UDP_Flow_Factory::match_protocol (char const *flow_string)
 {
   if (ACE_OS::strcasecmp (flow_string,"UDP") == 0)
+  {
     return 1;
+  }
   return 0;
 }
 
