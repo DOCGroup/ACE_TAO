@@ -506,6 +506,13 @@ string_emulation_test ()
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL
       (ACE_OS::strncasecmp (strncasecmp1, strncasecmp5, 7) > 0);
 
+    wchar_t const *left = L"a\u2013";
+    wchar_t const *right = L"A\u2014";
+    ACE_TEST_ASSERT (ACE_OS::strcasecmp (left, right) < 0);
+    ACE_TEST_ASSERT (ACE_OS::strcasecmp (right, left) > 0);
+    ACE_TEST_ASSERT (ACE_OS::strncasecmp (left, right, 1) == 0);
+    ACE_TEST_ASSERT (ACE_OS::strncasecmp (left, right, 2) < 0);
+
     //FUZZ: disable check_for_lack_ACE_OS
     // Test strncmp (wchar_t version)
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing strncmp (wchar_t version)\n")));

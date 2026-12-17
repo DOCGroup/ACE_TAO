@@ -1,4 +1,5 @@
 #include "ace/OS_NS_wchar.h"
+#include <limits>
 
 #if !defined (ACE_HAS_INLINED_OSCALLS)
 # include "ace/OS_NS_wchar.inl"
@@ -131,41 +132,39 @@ ACE_OS::wcscspn_emulation (const wchar_t *s, const wchar_t *reject)
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSCSPN */
 
+#if defined (ACE_HAS_WCHAR) && (defined (ACE_LACKS_WCSICMP) || defined (ACE_LACKS_WCSNICMP))
+namespace
+{
+  int compare_case_insensitive (wchar_t const *s, wchar_t const *t, size_t len)
+  {
+    while (len != 0)
+      {
+        if (*s == 0 || *t == 0)
+          {
+            return (*s != 0) - (*t != 0);
+          }
+
+        wint_t const left = ACE_OS::ace_towlower (*s);
+        wint_t const right = ACE_OS::ace_towlower (*t);
+        if (left != right)
+          {
+            return left < right ? -1 : 1;
+          }
+        ++s;
+        ++t;
+        --len;
+      }
+
+    return 0;
+  }
+}
+#endif
+
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSICMP)
 int
-ACE_OS::wcsicmp_emulation (const wchar_t *s, const wchar_t *t)
+ACE_OS::wcsicmp_emulation (wchar_t const *s, wchar_t const *t)
 {
-  const wchar_t *scan1 = s;
-  const wchar_t *scan2 = t;
-
-  while (*scan1 != 0
-         && ACE_OS::ace_towlower (*scan1)
-            == ACE_OS::ace_towlower (*scan2))
-    {
-      ++scan1;
-      ++scan2;
-    }
-
-  // The following case analysis is necessary so that characters which
-  // look negative collate low against normal characters but high
-  // against the end-of-string NUL.
-
-  if (*scan1 == '\0' && *scan2 == '\0')
-    {
-      return 0;
-    }
-  else if (*scan1 == '\0')
-    {
-      return -1;
-    }
-  else if (*scan2 == '\0')
-    {
-      return 1;
-    }
-  else
-    {
-      return ACE_OS::ace_tolower (*scan1) - ACE_OS::ace_towlower (*scan2);
-    }
+  return compare_case_insensitive (s, t, (std::numeric_limits<size_t>::max) ());
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSICMP */
 
@@ -271,48 +270,9 @@ ACE_OS::wcsncpy_emulation (ACE_WCHAR_T *destination,
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSNICMP)
 int
-ACE_OS::wcsnicmp_emulation (const wchar_t *s,
-                            const wchar_t *t,
-                            size_t len)
+ACE_OS::wcsnicmp_emulation (wchar_t const *s, wchar_t const *t, size_t len)
 {
-  const wchar_t *scan1 = s;
-  const wchar_t *scan2 = t;
-  size_t count = 0;
-
-  while (count++ < len
-         && *scan1 != 0
-         && ACE_OS::ace_towlower (*scan1)
-            == ACE_OS::ace_towlower (*scan2))
-    {
-      ++scan1;
-      ++scan2;
-    }
-
-  if (count > len)
-  {
-    return 0;
-  }
-
-  // The following case analysis is necessary so that characters which
-  // look negative collate low against normal characters but high
-  // against the end-of-string NUL.
-
-  if (*scan1 == '\0' && *scan2 == '\0')
-    {
-      return 0;
-    }
-  else if (*scan1 == '\0')
-    {
-      return -1;
-    }
-  else if (*scan2 == '\0')
-    {
-      return 1;
-    }
-  else
-    {
-      return ACE_OS::ace_towlower (*scan1) - ACE_OS::ace_towlower (*scan2);
-    }
+  return compare_case_insensitive (s, t, len);
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSNICMP */
 
