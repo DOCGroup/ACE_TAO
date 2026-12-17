@@ -222,10 +222,10 @@ run_main (int, ACE_TCHAR *[])
   ACE_TEST_ASSERT (d3 + d1 == ACE_Time_Value::zero);
   ACE_TEST_ASSERT (d2 + d4 == ACE_Time_Value::zero);
   ACE_TEST_ASSERT (d4 + d2 == ACE_Time_Value::zero);
-  ACE_TEST_ASSERT (ACE_Time_Value::zero - d1 = d3);
-  ACE_TEST_ASSERT (ACE_Time_Value::zero - d3 = d1);
-  ACE_TEST_ASSERT (ACE_Time_Value::zero - d2 = d4);
-  ACE_TEST_ASSERT (ACE_Time_Value::zero - d4 = d2);
+  ACE_TEST_ASSERT (ACE_Time_Value::zero - d1 == d3);
+  ACE_TEST_ASSERT (ACE_Time_Value::zero - d3 == d1);
+  ACE_TEST_ASSERT (ACE_Time_Value::zero - d2 == d4);
+  ACE_TEST_ASSERT (ACE_Time_Value::zero - d4 == d2);
 
   ACE_Time_Value d5;
   d5.set(DBL_MAX);
