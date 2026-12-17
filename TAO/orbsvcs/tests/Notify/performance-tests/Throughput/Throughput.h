@@ -68,7 +68,7 @@ public:
   /// Accumulate the throughput statistics into <throughput>
   void accumulate_into (ACE_Throughput_Stats &throughput) const;
 
-  /// Accumulate the throughput statistics into <throughput>
+  /// Report the collected throughput statistics using @a msg and @a gsf.
   void dump_stats (ACE_TCHAR const* msg,
                    ACE_High_Res_Timer::global_scale_factor_type gsf);
 
@@ -103,10 +103,10 @@ public:
   // = The ACE_Task_Base methods....
   int svc () override;
 
-  /// Accumulate the throughput statistics into <throughput>
+  /// Accumulate the throughput statistics into @a throughput
   void accumulate_into (ACE_Throughput_Stats& throughput) const;
 
-  /// Accumulate the throughput statistics into <throughput>
+  /// Report the collected throughput statistics using @a msg and @a gsf.
   void dump_stats (ACE_TCHAR const* msg,
                    ACE_High_Res_Timer::global_scale_factor_type gsf);
 

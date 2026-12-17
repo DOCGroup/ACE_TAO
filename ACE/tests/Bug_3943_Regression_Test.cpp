@@ -579,8 +579,8 @@ Svc_Handler::send_data ()
 #endif /* !ACE_LACKS_SEND */
     }
   else // testType < 0
-    // the determination of testType failed, ERROR is already reported
     {
+      // the determination of testType failed, ERROR is already reported
       successful = false;
     }
 

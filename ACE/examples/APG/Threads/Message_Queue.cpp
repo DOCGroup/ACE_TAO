@@ -145,6 +145,7 @@ protected:
   }
 
 private:
+  // The command handler outlives the acceptor and its service handlers.
   HA_CommandHandler *handler_ {};
 };
 

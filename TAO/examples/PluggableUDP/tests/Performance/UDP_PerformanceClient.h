@@ -29,7 +29,7 @@ public:
   UDP_PerformanceClient &operator= (UDP_PerformanceClient &&) = delete;
 
 private:
-  // Runs in a separate thread.
+  /// Runs the client in a separate thread.
   int svc () override;
 
 private:

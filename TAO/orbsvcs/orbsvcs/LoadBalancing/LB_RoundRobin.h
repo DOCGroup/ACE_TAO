@@ -34,7 +34,6 @@ class TAO_LB_RoundRobin
   : public virtual POA_CosLoadBalancing::Strategy
 {
 public:
-  /// Constructor.
   TAO_LB_RoundRobin (PortableServer::POA_ptr poa);
 
   /**

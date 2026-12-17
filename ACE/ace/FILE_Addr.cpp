@@ -67,8 +67,6 @@ ACE_FILE_Addr::set (ACE_FILE_Addr const &sa)
   return 0;
 }
 
-// Copy constructor.
-
 ACE_FILE_Addr::ACE_FILE_Addr (ACE_FILE_Addr const &sa)
   : ACE_Addr (AF_FILE, sizeof this->filename_)
 {

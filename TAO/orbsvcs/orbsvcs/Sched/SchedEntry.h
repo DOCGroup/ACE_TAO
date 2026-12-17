@@ -89,7 +89,6 @@ public:
                            INTERNAL_ERROR,
                            UNRECOGNIZED_INFO_TYPE};
 
-  // Constructor.
   Task_Entry ();
   ~Task_Entry ();
   Task_Entry (Task_Entry const &) = delete;
@@ -97,9 +96,9 @@ public:
   Task_Entry &operator= (Task_Entry const &) = delete;
   Task_Entry &operator= (Task_Entry &&) = delete;
 
-  // Merges dispatches according to info type, update
-  // relevant scheduling characteristics for this entry.
-  // Returns 0 if all is well, or -1 if an error occurred.
+  /// Merges dispatches according to info type, update
+  /// relevant scheduling characteristics for this entry.
+  /// Returns the resulting @c Propagation_Status.
   Propagation_Status merge_dispatches (
     ACE_Unbounded_Set <Dispatch_Entry *> &dispatch_entries,
     ACE_CString & unresolved_locals,
@@ -229,7 +228,7 @@ private:
   // A pointer to the underlying RT_Info.
   RT_Info *rt_info_ {};
 
-  // The effective period for the task entry.
+  /// The effective period for the task entry.
   u_long effective_period_ {};
 
   /// The set of arrivals in the entry's effective period.

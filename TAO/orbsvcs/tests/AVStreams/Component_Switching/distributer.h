@@ -213,11 +213,10 @@ protected:
   //// Our name.
   ACE_CString distributer_name_;
 
-  //// Flag to know when we are done.
+  /// Whether to stop after all streams have been destroyed or SIGINT was received.
   bool done_ {};
 
-  //// Number of active streams. When a stream is disconnected this
-  //// count is decremented.
+  /// Number of active streams, decremented when a stream is destroyed.
   int stream_count_ {};
 
   /// Signal handler registered with the reactor.

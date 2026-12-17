@@ -67,10 +67,8 @@ CosProperty_Hash_Value::CosProperty_Hash_Value (CosProperty_Hash_Value const & s
 CosProperty_Hash_Value::~CosProperty_Hash_Value ()
 = default;
 
-// Constructor.
 TAO_PropertySetFactory::TAO_PropertySetFactory () = default;
 
-// Destructor.
 TAO_PropertySetFactory::~TAO_PropertySetFactory ()
 {
 }
@@ -1085,8 +1083,6 @@ TAO_PropertySetDef::TAO_PropertySetDef (CosPropertyService::PropertyDefs const i
   this->define_properties_with_modes (initial_property_defs);
 }
 
-// Destructor.
-
 TAO_PropertySetDef::~TAO_PropertySetDef () = default;
 
 // Return the sequence that is there in side.
@@ -1555,8 +1551,6 @@ TAO_PropertyNamesIterator::TAO_PropertyNamesIterator (TAO_PropertySet &property_
   : iterator_ (property_set.hash_table_)
 {
 }
-
-// Destructor.
 
 TAO_PropertyNamesIterator::~TAO_PropertyNamesIterator () = default;
 

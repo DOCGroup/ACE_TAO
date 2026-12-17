@@ -135,10 +135,10 @@ protected:
   /// Pointer to the ACE_Timer_Hash that we are iterating over.
   Hash &timer_hash_;
 
-  /// Current position in <timer_hash_>'s table
+  /// Current position in @c timer_hash_'s table
   size_t position_ {};
 
-  /// Current iterator used on <position>'s bucket
+  /// Current iterator used on @c position's bucket
   ACE_Timer_Queue_Iterator_T<TYPE> *iter_ {};
 };
 

@@ -12,7 +12,6 @@
 #include "ace/OS_NS_ctype.h"
 #include <memory>
 
-// Constructor.
 Notifier_Input_Handler::Notifier_Input_Handler ()
   : ior_output_file_ (0),
     argc_ (0),

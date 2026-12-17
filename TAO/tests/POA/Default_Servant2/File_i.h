@@ -74,7 +74,7 @@ public:
     System (System &&) = delete;
     System &operator= (System &&) = delete;
 
-    ///Returns the default POA of this object
+    /// Returns the default POA of this object
     PortableServer::POA_ptr _default_POA () override;
 
     /// Opens a file ,creates a Descriptor reference with the

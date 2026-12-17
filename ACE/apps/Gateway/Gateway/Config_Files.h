@@ -55,7 +55,7 @@ public:
 class Connection_Config_File_Parser : public File_Parser<Connection_Config_Info>
 {
 public:
-  /// Read in a <Connection_Config_Info> entry.
+  /// Read in a @c Connection_Config_Info entry.
   FPRT::Return_Type read_entry (Connection_Config_Info &entry,
                                 int &line_number) override;
 };
@@ -75,7 +75,7 @@ public:
   ACE_INT32 type_ {};
 
   /// Connection ids for consumers that will be routed information
-  /// containing this <connection_id_>
+  /// containing this @c connection_id_
   ACE_INT32 consumers_[MAX_CONSUMERS] {};
 
   /// Total number of these consumers.
@@ -90,7 +90,7 @@ public:
 class Consumer_Config_File_Parser : public File_Parser<Consumer_Config_Info>
 {
 public:
-  /// Read in a <Consumer_Config_Info> entry.
+  /// Read in a @c Consumer_Config_Info entry.
   FPRT::Return_Type read_entry (Consumer_Config_Info &entry,
                                 int &line_number) override;
 };

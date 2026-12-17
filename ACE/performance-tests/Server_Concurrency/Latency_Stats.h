@@ -7,6 +7,7 @@ public:
 
   void sample (ACE_hrtime_t sample);
 
+  /// Merge another latency sample set into this one.
   void accumulate (Latency_Stats const &stats);
   // Useful to merge several Latency_Stats.
 
@@ -117,6 +118,7 @@ public:
   void sample ();
   // An event has been received
 
+  /// Merge another event count and its time range into this one.
   void accumulate (Throughput_Stats const &stats);
   // Useful to merge several Throughput_Stats.
 

@@ -17,15 +17,12 @@ class TAO249_ServerRequest_Interceptor
   public virtual ::CORBA::LocalObject
 {
 public:
-/// Constructor.
 TAO249_ServerRequest_Interceptor ();
 
   TAO249_ServerRequest_Interceptor (TAO249_ServerRequest_Interceptor const &) = delete;
   TAO249_ServerRequest_Interceptor (TAO249_ServerRequest_Interceptor &&) = delete;
   TAO249_ServerRequest_Interceptor &operator= (TAO249_ServerRequest_Interceptor const &) = delete;
   TAO249_ServerRequest_Interceptor &operator= (TAO249_ServerRequest_Interceptor &&) = delete;
-
-/// Destructor.
 ~TAO249_ServerRequest_Interceptor () override;
 
   /**

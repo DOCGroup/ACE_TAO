@@ -546,8 +546,8 @@ protected:
   /// True if we've been initialized yet...
   bool initialized_ {};
 
-  /// Restart the <handle_events> event-loop method automatically when
-  /// <select> is interrupted via <EINTR>.
+  /// Restart the @c handle_events event-loop method automatically when
+  /// @c select() is interrupted via @c EINTR.
   bool restart_ {};
 
   /**

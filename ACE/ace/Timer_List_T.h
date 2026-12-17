@@ -149,7 +149,7 @@ public:
   void dump () const override;
 
   /// Reschedule an "interval" ACE_Timer_Node_T.  This should be private
-  /// but for now it needs to be public for <ACE_Timer_Hash_T>
+  /// but for now it needs to be public for @c ACE_Timer_Hash_T
   void reschedule (ACE_Timer_Node_T<TYPE> *) override;
 
   /// Reads the earliest node from the queue and returns it.

@@ -26,6 +26,7 @@ public:
   Test_Supplier& operator= (Test_Supplier const&) = delete;
   Test_Supplier& operator= (Test_Supplier&&) = delete;
 
+  /// Run the supplier task in its worker thread.
   int svc () override;
 
   /// Connect the supplier servant to the event channel.

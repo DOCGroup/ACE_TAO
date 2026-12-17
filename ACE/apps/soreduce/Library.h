@@ -130,7 +130,7 @@ public:
   /// Loads the object modules from the library path.
   void load_modules();
 
-  // returns the library name
+  /// Returns the library name.
   ACE_CString const &name () const;
 
   // returns non-zero if the module count is > 0.

@@ -8,7 +8,6 @@ class BlobServerImpl
   : public virtual POA_BlobServer
 {
 public:
-  /// Constructor
   BlobServerImpl (CORBA::ORB_ptr orb);
   BlobServerImpl (BlobServerImpl const &) = delete;
   BlobServerImpl &operator= (BlobServerImpl const &) = delete;

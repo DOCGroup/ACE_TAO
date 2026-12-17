@@ -35,7 +35,6 @@ class TAO_LB_MemberLocator
     public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor
   TAO_LB_MemberLocator (TAO_LB_LoadManager * load_balancer);
 
   /**

@@ -1,12 +1,10 @@
 #include "Time_i.h"
 #include "ace/OS_NS_time.h"
 
-// Constructor
 Time_i::Time_i ()
 {
 }
 
-// Destructor
 Time_i::~Time_i ()
 {
 }

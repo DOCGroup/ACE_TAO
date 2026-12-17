@@ -22,6 +22,7 @@ public:
   Collocation_Test &operator= (Collocation_Test const &) = delete;
   Collocation_Test &operator= (Collocation_Test &&) = delete;
 
+  /// Initialize the ORB and activate the servants.
   int init (int argc, ACE_TCHAR *argv[]);
   // Initializing the Collocation_Test object.
 

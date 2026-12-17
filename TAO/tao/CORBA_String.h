@@ -46,7 +46,6 @@ namespace TAO
     using character_type = charT;
     using s_traits = TAO::details::string_traits_base<character_type>;
 
-    /// Default constructor.
     inline String_var () : ptr_ (0)
     {
     }
@@ -183,7 +182,6 @@ namespace TAO
     {
     }
 
-    /// Copy constructor.
     inline String_out (String_out<charT> const &s) : ptr_ (s.ptr_)
     {
     }

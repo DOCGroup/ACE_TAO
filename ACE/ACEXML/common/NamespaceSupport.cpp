@@ -65,7 +65,7 @@ ACEXML_NamespaceSupport::pushContext ()
                   ACEXML_NS_CONTEXT (),
                   -1);
 
-  // @@ Copy everything from the old context to the new one.
+  // Copy the current namespace bindings into the new context.
   ACEXML_NS_CONTEXT_ENTRY *entry {};
 
   for (ACEXML_NS_CONTEXT_ITER iter (*temp);

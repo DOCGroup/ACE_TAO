@@ -288,7 +288,7 @@ public:
 
 private:
   /// Index into the Object_Group_i::member_id_list_: keeps track of
-  /// the member_id to return on the next invocation of <resolve>.
+  /// the member_id to return on the next invocation of @c resolve.
   size_t next_ {};
 };
 

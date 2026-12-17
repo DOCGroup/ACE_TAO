@@ -60,7 +60,8 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::any_ready_i
     + this->ready_set_.ex_mask_.num_set ();
 
   // number_ready > 0 meaning there are handles in the ready_set
-  // &wait_set != &(this->ready_set_) means that we need to copy
+  // std::addressof (wait_set) != std::addressof (this->ready_set_)
+  // means that we need to copy
   // the handles from the ready_set to the wait set because the
   // wait_set_ doesn't contain all the handles in the ready_set_
   if (number_ready > 0 && std::addressof (wait_set) != std::addressof (this->ready_set_))

@@ -39,7 +39,7 @@ namespace TAO
         ::Compression::CompressionLevel compression_level) override;
 
   private:
-    // Ensure we can lock with imutability (i.e. const)
+    /// Allows const methods to lock the mutex.
     mutable TAO_SYNCH_MUTEX mutex_;
     ZlibCompressorMap       compressors_;
   };
