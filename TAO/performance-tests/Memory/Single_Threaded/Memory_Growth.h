@@ -17,7 +17,6 @@ public:
   /// Constructor
   Memory_Growth (CORBA::ORB_ptr orb);
 
-  /// The skeleton methods
   virtual void ping ();
 
   virtual void shutdown ();

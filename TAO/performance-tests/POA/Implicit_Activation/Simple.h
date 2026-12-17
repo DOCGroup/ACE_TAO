@@ -17,7 +17,6 @@ public:
   /// Constructor
   Simple ();
 
-  /// The skeleton methods
 
   void destroy () override;
 };
