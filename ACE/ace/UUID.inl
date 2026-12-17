@@ -154,19 +154,13 @@ namespace ACE_Utils
   ACE_INLINE bool
   UUID::operator != (UUID const &right) const
   {
-    return 0 != std::memcmp (std::addressof (this->uuid_), std::addressof (right.uuid_), BINARY_SIZE);
+    return !(*this == right);
   }
 
   ACE_INLINE bool
   UUID_Node::operator == (UUID_Node const& rt) const
   {
-    for (size_t i = 0; i < NODE_ID_SIZE; ++i)
-      if (node_ID_ [i] != rt.node_ID_ [i])
-        {
-          return false;
-        }
-
-    return true;
+    return std::memcmp (this->node_ID_, rt.node_ID_, sizeof this->node_ID_) == 0;
   }
 
   ACE_INLINE bool
@@ -175,16 +169,6 @@ namespace ACE_Utils
     return !(*this == right);
   }
 
-//  ACE_INLINE bool
-//  UUID_node::operator < (const UUID_node& rt) const
-//  {
-//    UUID_node right = rt;
-//    for (size_t i = 0; i < NODE_ID_SIZE; ++i)
-//      if (nodeID_ [i] < right.nodeID ()[i])
-//      return true;
-//
-//    return false;
-//  }
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

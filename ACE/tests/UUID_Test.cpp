@@ -19,6 +19,15 @@ Tester::test ()
 {
   int const retval = 0;
 
+  ACE_Utils::UUID_Node const original_node {};
+  for (size_t i {}; i < ACE_Utils::UUID_Node::NODE_ID_SIZE; ++i)
+    {
+      ACE_Utils::UUID_Node node (original_node);
+      ACE_TEST_ASSERT (node == original_node);
+      node.node_ID ()[i] = 1;
+      ACE_TEST_ASSERT (node != original_node);
+    }
+
   // Generate UUID
   std::unique_ptr <ACE_Utils::UUID> uuid (ACE_Utils::UUID_GENERATOR::instance ()->generate_UUID ());
   ACE_CString const uuid_str (uuid->to_string ()->c_str ());
