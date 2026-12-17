@@ -307,34 +307,27 @@ ACE_OS::wcsspn_emulation (wchar_t const *string, wchar_t const *accept)
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSSTR)
 wchar_t *
-ACE_OS::wcsstr_emulation (const wchar_t *string,
-                          const wchar_t *charset)
+ACE_OS::wcsstr_emulation (wchar_t const *string, wchar_t const *substring)
 {
-  wchar_t c;
-
-  c = *charset++;
-  if (c != 0)
+  wchar_t const first = *substring;
+  if (first == L'\0')
     {
-      size_t const len = ACE_OS::strlen (charset);
-      do
-        {
-          for (;;)
-            {
-              wchar_t const sc = *string++;
-              if (sc == 0)
-                {
-                  return nullptr;
-                }
-              if (sc == c)
-                {
-                  break;
-                }
-            }
-        } while (ACE_OS::strncmp (string, charset, len) != 0);
-      --string;
+      return const_cast<wchar_t *> (string);
     }
 
-  return const_cast<wchar_t *> (string);
+  ++substring;
+  size_t const remaining = ACE_OS::strlen (substring);
+  for (wchar_t const *match = ACE_OS::strchr (string, first);
+       match != nullptr;
+       match = ACE_OS::strchr (match + 1, first))
+    {
+      if (ACE_OS::strncmp (match + 1, substring, remaining) == 0)
+        {
+          return const_cast<wchar_t *> (match);
+        }
+    }
+
+  return nullptr;
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSSTR */
 

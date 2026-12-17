@@ -434,6 +434,10 @@ string_emulation_test ()
                   == 0);
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strstr (strstr1,
                                 ACE_TEXT_WIDE ("mno")) == nullptr);
+    wchar_t const repeated[] = L"aaab";
+    ACE_TEST_ASSERT (ACE_OS::strstr (repeated, L"") == repeated);
+    ACE_TEST_ASSERT (ACE_OS::strstr (repeated, L"aab") == repeated + 1);
+    ACE_TEST_ASSERT (ACE_OS::strstr (repeated, L"Aab") == nullptr);
 
     //FUZZ: disable check_for_lack_ACE_OS
     // Test strlen (wchar_t version)
