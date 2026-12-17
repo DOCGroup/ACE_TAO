@@ -22,13 +22,11 @@ class Consumer_i : public POA_Callback_Quoter::Consumer
 {
 public:
   Consumer_i () = default;
-
+  ~Consumer_i () = default;
   Consumer_i (Consumer_i const &) = delete;
   Consumer_i &operator= (Consumer_i const &) = delete;
   Consumer_i (Consumer_i &&) = delete;
   Consumer_i &operator= (Consumer_i &&) = delete;
-
-  ~Consumer_i () = default;
 
   /// Gets the stock information from the Notifier.
   void push (Callback_Quoter::Info const &data) override;

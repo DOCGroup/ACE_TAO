@@ -29,12 +29,12 @@ class  StubFaultAnalyzer
 {
 public:
   StubFaultAnalyzer () = default;
+
+  ~StubFaultAnalyzer () = default;
   StubFaultAnalyzer (StubFaultAnalyzer const &) = delete;
   StubFaultAnalyzer &operator= (StubFaultAnalyzer const &) = delete;
   StubFaultAnalyzer (StubFaultAnalyzer &&) = delete;
   StubFaultAnalyzer &operator= (StubFaultAnalyzer &&) = delete;
-
-  ~StubFaultAnalyzer () = default;
 
   /**
    * Parse command line arguments.

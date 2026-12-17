@@ -13,13 +13,13 @@ class Foo_i : public virtual POA_Foo
 {
 public:
   explicit Foo_i (CORBA::ORB_ptr);
-
-  void shutdown () override;
-
   Foo_i (Foo_i const &) = delete;
   Foo_i &operator= (Foo_i const &) = delete;
   Foo_i (Foo_i &&) = delete;
   Foo_i &operator= (Foo_i &&) = delete;
+
+  void shutdown () override;
+
 
 private:
   /// Reference to the ORB.

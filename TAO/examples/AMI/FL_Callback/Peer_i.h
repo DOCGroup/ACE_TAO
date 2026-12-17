@@ -98,14 +98,14 @@ public:
              Progress_ptr progress,
              AMI_PeerHandler_ptr handler,
              CORBA::Long id);
-
-  /// The thread entry point
-  int svc () override;
-
   Peer_Task (Peer_Task const &) = delete;
   Peer_Task &operator= (Peer_Task const &) = delete;
   Peer_Task (Peer_Task &&) = delete;
   Peer_Task &operator= (Peer_Task &&) = delete;
+
+  /// The thread entry point
+  int svc () override;
+
 
 private:
   /// The peers

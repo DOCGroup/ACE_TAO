@@ -19,13 +19,13 @@
 class Options
 {
 public:
-  /// Returns the singleton instance
-  static Options *instance ();
-
   Options (Options const &) = delete;
   Options (Options &&) = delete;
   Options &operator= (Options const &) = delete;
   Options &operator= (Options &&) = delete;
+  /// Returns the singleton instance
+  static Options *instance ();
+
 
   /// parses commandline arguments
   void parse_args (int argc, ACE_TCHAR *argv[]);

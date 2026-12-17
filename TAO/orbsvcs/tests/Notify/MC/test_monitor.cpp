@@ -24,11 +24,11 @@ public:
     : nsm_ (CosNotification::NotificationServiceMonitorControl::_duplicate (nsm))
   {
   }
-
   MonitorTestInterface_i (MonitorTestInterface_i const&) = delete;
   MonitorTestInterface_i (MonitorTestInterface_i&&) = delete;
   MonitorTestInterface_i& operator= (MonitorTestInterface_i const&) = delete;
   MonitorTestInterface_i& operator= (MonitorTestInterface_i&&) = delete;
+
   ~MonitorTestInterface_i () override = default;
 
   void running (MonitorTestInterface::Which proc) override;

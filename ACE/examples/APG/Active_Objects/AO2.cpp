@@ -45,10 +45,6 @@ private:
 class StatusUpdate : public ACE_Method_Request
 {
 public:
-  StatusUpdate (StatusUpdate const &) = delete;
-  StatusUpdate (StatusUpdate &&) = delete;
-  StatusUpdate &operator= (StatusUpdate const &) = delete;
-  StatusUpdate &operator= (StatusUpdate &&) = delete;
 
   StatusUpdate (HA_ControllerAgent &controller,
                 ACE_Future<int> &return_val)
@@ -56,6 +52,10 @@ public:
   {
     ACE_TRACE ("StatusUpdate::StatusUpdate");
   }
+  StatusUpdate (StatusUpdate const &) = delete;
+  StatusUpdate (StatusUpdate &&) = delete;
+  StatusUpdate &operator= (StatusUpdate const &) = delete;
+  StatusUpdate &operator= (StatusUpdate &&) = delete;
 
   int call () override
   {
@@ -90,16 +90,16 @@ public:
 class Scheduler : public ACE_Task_Base
 {
 public:
-  Scheduler (Scheduler const &) = delete;
-  Scheduler &operator= (Scheduler const &) = delete;
-  Scheduler (Scheduler &&) = delete;
-  Scheduler &operator= (Scheduler &&) = delete;
 
   Scheduler ()
   {
     ACE_TRACE ("Scheduler::Scheduler");
     this->activate ();
   }
+  Scheduler (Scheduler const &) = delete;
+  Scheduler &operator= (Scheduler const &) = delete;
+  Scheduler (Scheduler &&) = delete;
+  Scheduler &operator= (Scheduler &&) = delete;
 
   int svc () override
   {
@@ -178,9 +178,7 @@ class CompletionCallBack : public ACE_Future_Observer<int>
 public:
   explicit CompletionCallBack (HA_ControllerAgentProxy &proxy)
     : proxy_ (proxy)
-  {
-  }
-
+  { }
   CompletionCallBack (CompletionCallBack const &) = delete;
   CompletionCallBack &operator = (CompletionCallBack const &) = delete;
   CompletionCallBack (CompletionCallBack &&) = delete;

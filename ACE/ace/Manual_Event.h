@@ -62,10 +62,6 @@ public:
 class ACE_Manual_Event : public ACE_Manual_Event_T<ACE_System_Time_Policy>
 {
 public:
-  ACE_Manual_Event (ACE_Manual_Event const &) = delete;
-  ACE_Manual_Event (ACE_Manual_Event &&) = delete;
-  ACE_Manual_Event &operator= (ACE_Manual_Event const &) = delete;
-  ACE_Manual_Event &operator= (ACE_Manual_Event &&) = delete;
 
   /// Constructor which will create auto event
   ACE_Manual_Event (int initial_state = 0,
@@ -86,6 +82,10 @@ public:
 #endif /* ACE_HAS_WCHAR */
 
   ~ACE_Manual_Event () override = default;
+  ACE_Manual_Event (ACE_Manual_Event const &) = delete;
+  ACE_Manual_Event (ACE_Manual_Event &&) = delete;
+  ACE_Manual_Event &operator= (ACE_Manual_Event const &) = delete;
+  ACE_Manual_Event &operator= (ACE_Manual_Event &&) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

@@ -26,7 +26,6 @@ class reference_counted_test_i :
 public:
   reference_counted_test_i (CORBA::ORB_ptr orb,
                             PortableServer::POA_ptr poa);
-
   reference_counted_test_i (reference_counted_test_i const &) = delete;
   reference_counted_test_i (reference_counted_test_i &&) = delete;
   reference_counted_test_i &operator= (reference_counted_test_i const &) = delete;

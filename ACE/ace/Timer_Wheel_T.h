@@ -106,16 +106,14 @@ public:
   ACE_Timer_Wheel_T (u_int spoke_count,
                      u_int resolution,
                      size_t prealloc = 0,
-                     FUNCTOR *upcall_functor = nullptr,
-                     FreeList *freelist = nullptr,
-                     TIME_POLICY const &time_policy = TIME_POLICY());
-
+                     FUNCTOR* upcall_functor = nullptr,
+                     FreeList* freelist = nullptr,
+                     TIME_POLICY const & time_policy = TIME_POLICY());
+  ~ACE_Timer_Wheel_T () override;
   ACE_Timer_Wheel_T (ACE_Timer_Wheel_T const &) = delete;
   ACE_Timer_Wheel_T (ACE_Timer_Wheel_T &&) = delete;
   ACE_Timer_Wheel_T &operator= (ACE_Timer_Wheel_T const &) = delete;
   ACE_Timer_Wheel_T &operator= (ACE_Timer_Wheel_T &&) = delete;
-
-  ~ACE_Timer_Wheel_T () override;
 
   /// True if queue is empty, else false.
   bool is_empty () const override;

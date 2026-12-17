@@ -36,16 +36,16 @@ class TAO_DTP_ORBInitializer
   , public virtual ::CORBA::LocalObject
 {
 public:
+  TAO_DTP_ORBInitializer (TAO_DTP_ORBInitializer const &) = delete;
+  TAO_DTP_ORBInitializer &operator= (TAO_DTP_ORBInitializer const &) = delete;
+  TAO_DTP_ORBInitializer (TAO_DTP_ORBInitializer &&) = delete;
+  TAO_DTP_ORBInitializer &operator= (TAO_DTP_ORBInitializer &&) = delete;
   TAO_DTP_ORBInitializer () = default;
 
   void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
   void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
-  TAO_DTP_ORBInitializer (TAO_DTP_ORBInitializer const &) = delete;
-  TAO_DTP_ORBInitializer &operator= (TAO_DTP_ORBInitializer const &) = delete;
-  TAO_DTP_ORBInitializer (TAO_DTP_ORBInitializer &&) = delete;
-  TAO_DTP_ORBInitializer &operator= (TAO_DTP_ORBInitializer &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

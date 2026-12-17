@@ -30,14 +30,13 @@ namespace TAO
   {
   public:
     Any_Basic_Impl_T () = delete;
+    Any_Basic_Impl_T (CORBA::TypeCode_ptr,
+                      T const & val);
+    ~Any_Basic_Impl_T () override = default;
     Any_Basic_Impl_T (Any_Basic_Impl_T const &) = delete;
     Any_Basic_Impl_T (Any_Basic_Impl_T &&) = delete;
     Any_Basic_Impl_T &operator= (Any_Basic_Impl_T const &) = delete;
     Any_Basic_Impl_T &operator= (Any_Basic_Impl_T &&) = delete;
-
-    Any_Basic_Impl_T (CORBA::TypeCode_ptr,
-                      T const & val);
-    ~Any_Basic_Impl_T () override = default;
 
     static void insert (CORBA::Any &,
                         CORBA::TypeCode_ptr,

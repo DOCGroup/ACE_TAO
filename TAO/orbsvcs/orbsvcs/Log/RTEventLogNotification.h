@@ -41,6 +41,10 @@ class TAO_RTEventLog_Serv_Export TAO_RTEventLogNotification :
   public POA_RtecEventComm::PushSupplier
 {
 public:
+  TAO_RTEventLogNotification (TAO_RTEventLogNotification const &) = delete;
+  TAO_RTEventLogNotification (TAO_RTEventLogNotification &&) = delete;
+  TAO_RTEventLogNotification & operator= (TAO_RTEventLogNotification const &) = delete;
+  TAO_RTEventLogNotification & operator= (TAO_RTEventLogNotification &&) = delete;
   explicit TAO_RTEventLogNotification (RtecEventChannelAdmin::EventChannel_ptr event_channel);
 
   ~TAO_RTEventLogNotification () override;
@@ -60,11 +64,6 @@ protected:
   /// @}
 
 private:
-  TAO_RTEventLogNotification (TAO_RTEventLogNotification const &) = delete;
-  TAO_RTEventLogNotification (TAO_RTEventLogNotification &&) = delete;
-  TAO_RTEventLogNotification & operator= (TAO_RTEventLogNotification const &) = delete;
-  TAO_RTEventLogNotification & operator= (TAO_RTEventLogNotification &&) = delete;
-
   /// The ORB reference.
   CORBA::ORB_var orb_;
 

@@ -43,6 +43,11 @@ namespace TAO
   class PICurrent_Guard
   {
   public:
+    PICurrent_Guard () = delete;
+    PICurrent_Guard (PICurrent_Guard const &) = delete;
+    PICurrent_Guard &operator= (PICurrent_Guard const &) = delete;
+    PICurrent_Guard (PICurrent_Guard &&) = delete;
+    PICurrent_Guard &operator= (PICurrent_Guard &&) = delete;
     /**
      * This constructor sets up this guard to copy the data held in a
      * given PICurrent when transitioning from that PICurrent's scope
@@ -58,7 +63,6 @@ namespace TAO
      */
     PICurrent_Guard (TAO_ServerRequest &server_request,
                      bool tsc_to_rsc);
-
     /**
      * The destructor copies (a logical copy whenever possible) data
      * held in a given PICurrent when transitioning from one PICurrent
@@ -69,12 +73,6 @@ namespace TAO
     ~PICurrent_Guard ();
 
   private:
-    PICurrent_Guard () = delete;
-    PICurrent_Guard (PICurrent_Guard const &) = delete;
-    PICurrent_Guard &operator= (PICurrent_Guard const &) = delete;
-    PICurrent_Guard (PICurrent_Guard &&) = delete;
-    PICurrent_Guard &operator= (PICurrent_Guard &&) = delete;
-
     /// Non-owning source PICurrent implementation whose slot table is copied.
     PICurrent_Impl *src_ {};
 

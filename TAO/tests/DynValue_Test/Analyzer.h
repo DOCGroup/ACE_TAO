@@ -19,11 +19,11 @@ private:
 
 public:
   DynAnyAnalyzer (int argc, ACE_TCHAR *argv[]);
+  ~DynAnyAnalyzer () {orb_->destroy ();}
   DynAnyAnalyzer (DynAnyAnalyzer const &) = delete;
   DynAnyAnalyzer (DynAnyAnalyzer &&) = delete;
   DynAnyAnalyzer &operator= (DynAnyAnalyzer const &) = delete;
   DynAnyAnalyzer &operator= (DynAnyAnalyzer &&) = delete;
-  ~DynAnyAnalyzer () { orb_->destroy (); }
 
   DynamicAny::DynAny_ptr DynAny_NoTrunc (CORBA::Any const &);
   DynamicAny::DynAny_ptr DynAny (CORBA::Any const &);

@@ -60,12 +60,12 @@ namespace TAO
       /// @name Initialization and termination
       /// @{
       explicit Connector (ACE::HTBP::Environment *ht_env);
+
+      ~Connector () override;
       Connector (Connector const&) = delete;
       Connector (Connector&&) = delete;
       Connector& operator= (Connector const&) = delete;
       Connector& operator= (Connector&&) = delete;
-
-      ~Connector () override;
 
       /// @}
 

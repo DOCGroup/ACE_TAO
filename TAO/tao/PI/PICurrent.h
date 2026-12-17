@@ -52,6 +52,11 @@ namespace TAO
       public virtual ::CORBA::LocalObject
   {
   public:
+    PICurrent () = delete;
+    PICurrent (PICurrent const &) = delete;
+    PICurrent &operator= (PICurrent const &) = delete;
+    PICurrent (PICurrent &&) = delete;
+    PICurrent &operator= (PICurrent &&) = delete;
     explicit PICurrent (TAO_ORB_Core &orb_core);
 
     /**
@@ -93,13 +98,6 @@ namespace TAO
      * other than the reference counting mechanism.
      */
     ~PICurrent () override = default;
-
-  private:
-    PICurrent () = delete;
-    PICurrent (PICurrent const &) = delete;
-    PICurrent &operator= (PICurrent const &) = delete;
-    PICurrent (PICurrent &&) = delete;
-    PICurrent &operator= (PICurrent &&) = delete;
 
   private:
     /// Reference to the orb core.

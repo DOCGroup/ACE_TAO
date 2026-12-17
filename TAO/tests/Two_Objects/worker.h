@@ -9,14 +9,14 @@ class Worker : public ACE_Task_Base
 {
 public:
   explicit Worker (CORBA::ORB_ptr const orb);
-
-  /// The thread entry point.
-  int svc () override;
-
   Worker (Worker const &) = delete;
   Worker (Worker &&) = delete;
   Worker & operator= (Worker const &) = delete;
   Worker & operator= (Worker &&) = delete;
+
+  /// The thread entry point.
+  int svc () override;
+
 
 private:
   /// The orb

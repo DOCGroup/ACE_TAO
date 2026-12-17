@@ -42,12 +42,12 @@ public:
    */
   explicit StockDistributor_i (RTPortableServer::POA_ptr poa);
 
+
+  ~StockDistributor_i () override;
   StockDistributor_i (StockDistributor_i const &) = delete;
   StockDistributor_i (StockDistributor_i &&) = delete;
   StockDistributor_i &operator= (StockDistributor_i const &) = delete;
   StockDistributor_i &operator= (StockDistributor_i &&) = delete;
-
-  ~StockDistributor_i () override;
 
   /**
    * Insert StockNameConsumer object and its priority into the StockDistributor
@@ -174,12 +174,12 @@ public:
    */
   explicit StockDistributorHome_i (CORBA::ORB_ptr orb);
 
+
+  ~StockDistributorHome_i () override;
   StockDistributorHome_i (StockDistributorHome_i const &) = delete;
   StockDistributorHome_i (StockDistributorHome_i &&) = delete;
   StockDistributorHome_i &operator= (StockDistributorHome_i const &) = delete;
   StockDistributorHome_i &operator= (StockDistributorHome_i &&) = delete;
-
-  ~StockDistributorHome_i () override;
 
   /**
    * Return the StockDistributor object created by the Constructor.

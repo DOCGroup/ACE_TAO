@@ -63,11 +63,11 @@ public:
     {
       ACE_TRACE ("Client_Service::Client_Service");
     }
-  ~Client_Service () override = default;
   Client_Service (Client_Service const &) = delete;
   Client_Service (Client_Service &&) = delete;
   Client_Service &operator= (Client_Service const &) = delete;
   Client_Service &operator= (Client_Service &&) = delete;
+  ~Client_Service () override = default;
 
   int open (void *) override
     {

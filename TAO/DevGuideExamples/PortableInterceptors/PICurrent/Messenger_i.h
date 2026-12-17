@@ -20,6 +20,10 @@ public:
   Messenger_i () = default;
 
   ~Messenger_i () override = default;
+  Messenger_i (Messenger_i const &) = delete;
+  Messenger_i (Messenger_i &&) = delete;
+  Messenger_i &operator= (Messenger_i const &) = delete;
+  Messenger_i &operator= (Messenger_i &&) = delete;
 
   CORBA::Boolean send_message (
     char const *user_name,
@@ -28,10 +32,6 @@ public:
 
   char *get_time () override;
 
-  Messenger_i (Messenger_i const &) = delete;
-  Messenger_i (Messenger_i &&) = delete;
-  Messenger_i &operator= (Messenger_i const &) = delete;
-  Messenger_i &operator= (Messenger_i &&) = delete;
 };
 
 #endif /* MESSENGERI_H_  */

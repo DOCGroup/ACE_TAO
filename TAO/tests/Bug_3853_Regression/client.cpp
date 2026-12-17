@@ -26,15 +26,15 @@ std::atomic_bool caught_exception {};
 class ClientTask : public ACE_Task_Base
 {
 public:
+  ClientTask (ClientTask const &) = delete;
+  ClientTask (ClientTask &&) = delete;
+  ClientTask &operator= (ClientTask const &) = delete;
+  ClientTask &operator= (ClientTask &&) = delete;
   explicit ClientTask (int test_duration)
     : test_duration_ (test_duration)
   {
   }
 
-  ClientTask (ClientTask const &) = delete;
-  ClientTask (ClientTask &&) = delete;
-  ClientTask &operator= (ClientTask const &) = delete;
-  ClientTask &operator= (ClientTask &&) = delete;
 
   int svc () override
   {

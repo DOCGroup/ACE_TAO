@@ -26,15 +26,15 @@ namespace TAO
         : public TAO::Transport::Current_Loader
       {
       public:
-        Current_Loader (Current_Loader const &) = delete;
-        Current_Loader &operator= (Current_Loader const &) = delete;
-        Current_Loader (Current_Loader &&) = delete;
-        Current_Loader &operator= (Current_Loader &&) = delete;
 
         /// Initializes object when dynamic linking occurs.
         int init (int argc, ACE_TCHAR *argv[]) override;
         ~Current_Loader () override = default;
         Current_Loader () = default;
+        Current_Loader (Current_Loader const &) = delete;
+        Current_Loader &operator= (Current_Loader const &) = delete;
+        Current_Loader (Current_Loader &&) = delete;
+        Current_Loader &operator= (Current_Loader &&) = delete;
       };
     }
   }

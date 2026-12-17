@@ -40,15 +40,15 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Export TAO_Queued_Data
 {
 public:
+  TAO_Queued_Data &operator= (TAO_Queued_Data const &) = delete;
+  TAO_Queued_Data (TAO_Queued_Data &&) = delete;
+  TAO_Queued_Data &operator= (TAO_Queued_Data &&) = delete;
   TAO_Queued_Data (ACE_Allocator *alloc = nullptr);
 
   /// Borrow the message block \a mb; the caller retains ownership and controls its lifetime.
   explicit TAO_Queued_Data (ACE_Message_Block *mb, ACE_Allocator *alloc = nullptr);
 
   TAO_Queued_Data (TAO_Queued_Data const &qd);
-  TAO_Queued_Data (TAO_Queued_Data &&) = delete;
-  TAO_Queued_Data &operator= (TAO_Queued_Data const &) = delete;
-  TAO_Queued_Data &operator= (TAO_Queued_Data &&) = delete;
 
   /// Creation of a node in the queue.
   static TAO_Queued_Data *make_queued_data (

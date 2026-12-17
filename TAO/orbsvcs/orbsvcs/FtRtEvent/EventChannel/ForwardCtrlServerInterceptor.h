@@ -18,6 +18,10 @@ class ForwardCtrlServerInterceptor
   : public PortableInterceptor::ServerRequestInterceptor
 {
 public:
+  ForwardCtrlServerInterceptor (ForwardCtrlServerInterceptor const &) = delete;
+  ForwardCtrlServerInterceptor &operator= (ForwardCtrlServerInterceptor const &) = delete;
+  ForwardCtrlServerInterceptor (ForwardCtrlServerInterceptor &&) = delete;
+  ForwardCtrlServerInterceptor &operator= (ForwardCtrlServerInterceptor &&) = delete;
   ForwardCtrlServerInterceptor ();
   ~ForwardCtrlServerInterceptor () override = default;
 
@@ -35,11 +39,6 @@ public:
   void send_exception (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
   void send_other (PortableInterceptor::ServerRequestInfo_ptr) override;
-
-  ForwardCtrlServerInterceptor (ForwardCtrlServerInterceptor const &) = delete;
-  ForwardCtrlServerInterceptor &operator= (ForwardCtrlServerInterceptor const &) = delete;
-  ForwardCtrlServerInterceptor (ForwardCtrlServerInterceptor &&) = delete;
-  ForwardCtrlServerInterceptor &operator= (ForwardCtrlServerInterceptor &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

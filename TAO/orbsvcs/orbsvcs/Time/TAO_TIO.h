@@ -27,15 +27,15 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Time_Serv_Export TAO_TIO : public POA_CosTime::TIO
 {
 public:
+  TAO_TIO (TAO_TIO const &) = delete;
+  TAO_TIO (TAO_TIO &&) = delete;
+  TAO_TIO &operator= (TAO_TIO const &) = delete;
+  TAO_TIO &operator= (TAO_TIO &&) = delete;
   TAO_TIO (TimeBase::TimeT lower,
            TimeBase::TimeT upper);
 
   ~TAO_TIO () override = default;
 
-  TAO_TIO (TAO_TIO const &) = delete;
-  TAO_TIO (TAO_TIO &&) = delete;
-  TAO_TIO &operator= (TAO_TIO const &) = delete;
-  TAO_TIO &operator= (TAO_TIO &&) = delete;
 
   /// This is the get method for the attribute time interval.
   TimeBase::IntervalT time_interval () override;

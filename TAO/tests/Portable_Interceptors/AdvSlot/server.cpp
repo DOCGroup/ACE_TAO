@@ -54,6 +54,10 @@ public:
       : orb_ (ORB::_duplicate (orb))
   {
   }
+  StateTransferImpl (StateTransferImpl const &) = delete;
+  StateTransferImpl (StateTransferImpl &&) = delete;
+  StateTransferImpl & operator = (StateTransferImpl const &) = delete;
+  StateTransferImpl & operator = (StateTransferImpl &&) = delete;
 
   Short number () override
   {
@@ -80,10 +84,6 @@ public:
   }
   //FUZZ: enable check_for_lack_ACE_OS
 
-  StateTransferImpl (StateTransferImpl const &) = delete;
-  StateTransferImpl (StateTransferImpl &&) = delete;
-  StateTransferImpl & operator = (StateTransferImpl const &) = delete;
-  StateTransferImpl & operator = (StateTransferImpl &&) = delete;
 
 private:
   ORB_var orb_;

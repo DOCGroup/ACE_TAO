@@ -30,7 +30,10 @@ namespace TAO
   {
   public:
     BaseCompressor () = delete;
-
+    BaseCompressor (BaseCompressor const &) = delete;
+    BaseCompressor &operator= (BaseCompressor const &) = delete;
+    BaseCompressor (BaseCompressor &&) = delete;
+    BaseCompressor &operator= (BaseCompressor &&) = delete;
     BaseCompressor (::Compression::CompressorFactory_ptr compressor_factory,
                     ::Compression::CompressionLevel compression_level);
 
@@ -50,10 +53,6 @@ namespace TAO
 
     ::Compression::CompressionRatio compression_ratio () override;
 
-    BaseCompressor (BaseCompressor const &) = delete;
-    BaseCompressor &operator= (BaseCompressor const &) = delete;
-    BaseCompressor (BaseCompressor &&) = delete;
-    BaseCompressor &operator= (BaseCompressor &&) = delete;
 
   protected:
     void update_stats (::CORBA::ULongLong uncompressed_bytes,

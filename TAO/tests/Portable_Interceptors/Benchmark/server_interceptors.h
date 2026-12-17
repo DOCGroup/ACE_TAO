@@ -22,12 +22,12 @@ class Vault_Server_Request_Interceptor
     public virtual ::CORBA::LocalObject
 {
 public:
-  Vault_Server_Request_Interceptor () = default;
-  ~Vault_Server_Request_Interceptor () override = default;
   Vault_Server_Request_Interceptor (Vault_Server_Request_Interceptor const &) = delete;
   Vault_Server_Request_Interceptor (Vault_Server_Request_Interceptor &&) = delete;
   Vault_Server_Request_Interceptor &operator= (Vault_Server_Request_Interceptor const &) = delete;
   Vault_Server_Request_Interceptor &operator= (Vault_Server_Request_Interceptor &&) = delete;
+  Vault_Server_Request_Interceptor () = default;
+  ~Vault_Server_Request_Interceptor () override = default;
 
   /// Canonical name of the interceptor.
   char * name () override;
@@ -54,12 +54,12 @@ class Vault_Server_Request_Context_Interceptor
     public virtual ::CORBA::LocalObject
 {
 public:
-  Vault_Server_Request_Context_Interceptor () = default;
-  ~Vault_Server_Request_Context_Interceptor () override = default;
   Vault_Server_Request_Context_Interceptor (Vault_Server_Request_Context_Interceptor const &) = delete;
   Vault_Server_Request_Context_Interceptor (Vault_Server_Request_Context_Interceptor &&) = delete;
   Vault_Server_Request_Context_Interceptor &operator= (Vault_Server_Request_Context_Interceptor const &) = delete;
   Vault_Server_Request_Context_Interceptor &operator= (Vault_Server_Request_Context_Interceptor &&) = delete;
+  Vault_Server_Request_Context_Interceptor () = default;
+  ~Vault_Server_Request_Context_Interceptor () override = default;
 
   /// Canonical name of the interceptor.
   char * name () override;
@@ -86,12 +86,12 @@ class Vault_Server_Request_Dynamic_Interceptor
     public virtual ::CORBA::LocalObject
 {
 public:
-  Vault_Server_Request_Dynamic_Interceptor () = default;
-  ~Vault_Server_Request_Dynamic_Interceptor () override = default;
   Vault_Server_Request_Dynamic_Interceptor (Vault_Server_Request_Dynamic_Interceptor const &) = delete;
   Vault_Server_Request_Dynamic_Interceptor (Vault_Server_Request_Dynamic_Interceptor &&) = delete;
   Vault_Server_Request_Dynamic_Interceptor &operator= (Vault_Server_Request_Dynamic_Interceptor const &) = delete;
   Vault_Server_Request_Dynamic_Interceptor &operator= (Vault_Server_Request_Dynamic_Interceptor &&) = delete;
+  Vault_Server_Request_Dynamic_Interceptor () = default;
+  ~Vault_Server_Request_Dynamic_Interceptor () override = default;
 
   /// Canonical name of the interceptor.
   char * name () override;
@@ -118,12 +118,12 @@ class Vault_Server_Request_NOOP_Interceptor
     public virtual ::CORBA::LocalObject
 {
 public:
-  Vault_Server_Request_NOOP_Interceptor () = default;
-  ~Vault_Server_Request_NOOP_Interceptor () override = default;
   Vault_Server_Request_NOOP_Interceptor (Vault_Server_Request_NOOP_Interceptor const &) = delete;
   Vault_Server_Request_NOOP_Interceptor (Vault_Server_Request_NOOP_Interceptor &&) = delete;
   Vault_Server_Request_NOOP_Interceptor &operator= (Vault_Server_Request_NOOP_Interceptor const &) = delete;
   Vault_Server_Request_NOOP_Interceptor &operator= (Vault_Server_Request_NOOP_Interceptor &&) = delete;
+  Vault_Server_Request_NOOP_Interceptor () = default;
+  ~Vault_Server_Request_NOOP_Interceptor () override = default;
 
   /// Canonical name of the interceptor.
   char * name () override;

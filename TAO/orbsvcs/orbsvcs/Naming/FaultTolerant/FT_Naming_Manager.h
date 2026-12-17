@@ -51,12 +51,12 @@ class TAO_FtNaming_Export TAO_FT_Naming_Manager
     public ACE_Task_Base
 {
 public:
-  TAO_FT_Naming_Manager ();
-
   TAO_FT_Naming_Manager (TAO_FT_Naming_Manager const &) = delete;
   TAO_FT_Naming_Manager (TAO_FT_Naming_Manager &&) = delete;
   TAO_FT_Naming_Manager &operator= (TAO_FT_Naming_Manager const &) = delete;
   TAO_FT_Naming_Manager &operator= (TAO_FT_Naming_Manager &&) = delete;
+  TAO_FT_Naming_Manager ();
+
 
   void set_replicator (TAO_FT_Naming_Replication_Manager *repl);
 

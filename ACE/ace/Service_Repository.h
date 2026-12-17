@@ -51,10 +51,6 @@ public:
   /// Initialize the repository.
   ACE_Service_Repository (size_t size = DEFAULT_SIZE);
 
-  ACE_Service_Repository (ACE_Service_Repository const &) = delete;
-  ACE_Service_Repository &operator= (ACE_Service_Repository const &) = delete;
-  ACE_Service_Repository (ACE_Service_Repository &&) = delete;
-  ACE_Service_Repository &operator= (ACE_Service_Repository &&) = delete;
 
   /// Initialize the repository.
   int open (size_t size = DEFAULT_SIZE);
@@ -62,6 +58,10 @@ public:
   /// Close down the repository and free up dynamically allocated
   /// resources.
   ~ACE_Service_Repository ();
+  ACE_Service_Repository (ACE_Service_Repository const &) = delete;
+  ACE_Service_Repository &operator= (ACE_Service_Repository const &) = delete;
+  ACE_Service_Repository (ACE_Service_Repository &&) = delete;
+  ACE_Service_Repository &operator= (ACE_Service_Repository &&) = delete;
 
   /// Close down the repository and free up dynamically allocated
   /// resources.
@@ -228,11 +228,11 @@ public:
                                            bool ignored_suspended = true);
 
   ACE_Service_Repository_Iterator (ACE_Service_Repository_Iterator const &) = delete;
+
+  ~ACE_Service_Repository_Iterator ();
   ACE_Service_Repository_Iterator &operator= (ACE_Service_Repository_Iterator const &) = delete;
   ACE_Service_Repository_Iterator (ACE_Service_Repository_Iterator &&) = delete;
   ACE_Service_Repository_Iterator &operator= (ACE_Service_Repository_Iterator &&) = delete;
-
-  ~ACE_Service_Repository_Iterator ();
 
   /// @name Iteration methods
   /// @{

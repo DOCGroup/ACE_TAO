@@ -37,6 +37,11 @@ class TAO_EndpointPolicy_Export TAO_Endpoint_Acceptor_Filter
   : public TAO_Default_Acceptor_Filter
 {
 public:
+  TAO_Endpoint_Acceptor_Filter () = delete;
+  TAO_Endpoint_Acceptor_Filter (TAO_Endpoint_Acceptor_Filter const &) = delete;
+  TAO_Endpoint_Acceptor_Filter &operator= (TAO_Endpoint_Acceptor_Filter const &) = delete;
+  TAO_Endpoint_Acceptor_Filter (TAO_Endpoint_Acceptor_Filter &&) = delete;
+  TAO_Endpoint_Acceptor_Filter &operator= (TAO_Endpoint_Acceptor_Filter &&) = delete;
   explicit TAO_Endpoint_Acceptor_Filter (EndpointPolicy::EndpointList const &eps);
 
   /// Populate @a mprofile with endpoints match the POAManager endpoint
@@ -46,11 +51,6 @@ public:
                     TAO_AcceptorSet const &acceptors,
                     CORBA::Short priority = TAO_INVALID_PRIORITY) override;
 
-  TAO_Endpoint_Acceptor_Filter () = delete;
-  TAO_Endpoint_Acceptor_Filter (TAO_Endpoint_Acceptor_Filter const &) = delete;
-  TAO_Endpoint_Acceptor_Filter &operator= (TAO_Endpoint_Acceptor_Filter const &) = delete;
-  TAO_Endpoint_Acceptor_Filter (TAO_Endpoint_Acceptor_Filter &&) = delete;
-  TAO_Endpoint_Acceptor_Filter &operator= (TAO_Endpoint_Acceptor_Filter &&) = delete;
 
 private:
   /// Endpoint filter list supplied through the policy.

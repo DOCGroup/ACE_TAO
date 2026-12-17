@@ -34,6 +34,10 @@ class TAO_Codeset_Translator_Factory_T
 : public TAO_Codeset_Translator_Factory
 {
 public:
+  TAO_Codeset_Translator_Factory_T (TAO_Codeset_Translator_Factory_T const &) = delete;
+  TAO_Codeset_Translator_Factory_T &operator= (TAO_Codeset_Translator_Factory_T const &) = delete;
+  TAO_Codeset_Translator_Factory_T (TAO_Codeset_Translator_Factory_T &&) = delete;
+  TAO_Codeset_Translator_Factory_T &operator= (TAO_Codeset_Translator_Factory_T &&) = delete;
   TAO_Codeset_Translator_Factory_T () = default;
   ~TAO_Codeset_Translator_Factory_T () override = default;
 
@@ -56,11 +60,6 @@ public:
   /// no-op.
   void assign (TAO_OutputCDR *) const override;
 
-  TAO_Codeset_Translator_Factory_T (TAO_Codeset_Translator_Factory_T const &) = delete;
-  TAO_Codeset_Translator_Factory_T &operator= (
-    TAO_Codeset_Translator_Factory_T const &) = delete;
-  TAO_Codeset_Translator_Factory_T (TAO_Codeset_Translator_Factory_T &&) = delete;
-  TAO_Codeset_Translator_Factory_T &operator= (TAO_Codeset_Translator_Factory_T &&) = delete;
 
 private:
   std::unique_ptr<NCS_TO_TCS> translator_ {};

@@ -80,8 +80,8 @@ namespace ACE_RMCast
   struct Profile
   {
   public:
-    Profile (Profile const&) = default;
     Profile& operator= (Profile const&) = delete;
+    Profile (Profile const&) = default;
     Profile (Profile&&) = delete;
     Profile& operator= (Profile&&) = delete;
 
@@ -249,14 +249,14 @@ namespace ACE_RMCast
     using Profiles = ACE_Hash_Map_Manager<u16, Profile_ptr, ACE_Null_Mutex>;
 
   public:
-    Message (Message&&) = delete;
     Message& operator= (Message const&) = delete;
-    Message& operator= (Message&&) = delete;
 
     Message ()
         : profiles_ (4)
     {
     }
+    Message (Message&&) = delete;
+    Message& operator= (Message&&) = delete;
 
     Message_ptr
     clone ()
@@ -525,9 +525,6 @@ namespace ACE_RMCast
   public:
     ~Data () override = default;
 
-    Data& operator= (Data const&) = delete;
-    Data (Data&&) = delete;
-    Data& operator= (Data&&) = delete;
 
     Data (Header const& h, istream& is)
         : Profile (h),
@@ -554,6 +551,9 @@ namespace ACE_RMCast
 
       Profile::size (calculate_size ());
     }
+    Data& operator= (Data const&) = delete;
+    Data (Data&&) = delete;
+    Data& operator= (Data&&) = delete;
 
     Data_ptr
     clone ()

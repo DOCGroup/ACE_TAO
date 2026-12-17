@@ -39,6 +39,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Base64
 {
 public:
+  ACE_Base64 (ACE_Base64 const &) = delete;
+  ACE_Base64 & operator= (ACE_Base64 const &) = delete;
   /// @{
   /**
    * Encodes a stream of bytes to Base64 data
@@ -94,8 +96,6 @@ protected:
   ACE_Base64 () = default;
 
 private:
-  ACE_Base64 (ACE_Base64 const &) = delete;
-  ACE_Base64 & operator= (ACE_Base64 const &) = delete;
 
   /// Alphabet used for decoding i.e decoder_[alphabet_[i = 0..63]] = i
   static std::array<ACE_Byte, 256> const decoder_;

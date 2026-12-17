@@ -53,11 +53,11 @@ namespace Test
     explicit Client_Task (Hang_ptr h)
       : h_ (Hang::_duplicate (h))
     {}
-
     Client_Task (Client_Task const &) = delete;
     Client_Task (Client_Task &&) = delete;
     Client_Task &operator= (Client_Task const &) = delete;
     Client_Task &operator= (Client_Task &&) = delete;
+
 
     int svc () override
     {
@@ -116,11 +116,11 @@ namespace Test
       : o_ (CORBA::ORB::_duplicate (o)),
         blocked_ (blocked)
     {}
-
     Shutdown_Task (Shutdown_Task const &) = delete;
     Shutdown_Task (Shutdown_Task &&) = delete;
     Shutdown_Task &operator= (Shutdown_Task const &) = delete;
     Shutdown_Task &operator= (Shutdown_Task &&) = delete;
+
 
     int svc () override
     {

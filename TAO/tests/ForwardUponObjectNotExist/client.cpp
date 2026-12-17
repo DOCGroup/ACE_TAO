@@ -61,6 +61,10 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 class Worker : public ACE_Task_Base
 {
 public:
+  Worker (Worker const &) = delete;
+  Worker (Worker &&) = delete;
+  Worker &operator= (Worker const &) = delete;
+  Worker &operator= (Worker &&) = delete;
   Worker (CORBA::ORB_ptr orb, Client_Options const &options);
 
   /// The actual implementation of the test
@@ -73,10 +77,6 @@ public:
   bool finished () const;
 
 private:
-  Worker (Worker const &) = delete;
-  Worker (Worker &&) = delete;
-  Worker &operator= (Worker const &) = delete;
-  Worker &operator= (Worker &&) = delete;
 
   CORBA::ORB_var orb_ {};
   // The ORB reference

@@ -45,6 +45,11 @@ namespace TAO
     ///////////////////
     // Public interface
   public:
+    Fault_Detector_i () = delete;
+    Fault_Detector_i (Fault_Detector_i const &) = delete;
+    Fault_Detector_i (Fault_Detector_i &&) = delete;
+    Fault_Detector_i & operator= (Fault_Detector_i const &) = delete;
+    Fault_Detector_i & operator= (Fault_Detector_i &&) = delete;
     /**
      * Construct FaultDetector.
      * @param factory to be notified when this detector goes away.
@@ -113,11 +118,6 @@ namespace TAO
   private:
     /// @name Disabled operations
     /// @{
-    Fault_Detector_i () = delete;
-    Fault_Detector_i (Fault_Detector_i const &) = delete;
-    Fault_Detector_i (Fault_Detector_i &&) = delete;
-    Fault_Detector_i & operator= (Fault_Detector_i const &) = delete;
-    Fault_Detector_i & operator= (Fault_Detector_i &&) = delete;
     /// @}
 
     /// @name Static data

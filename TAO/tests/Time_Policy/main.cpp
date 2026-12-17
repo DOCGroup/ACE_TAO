@@ -35,6 +35,10 @@ public:
   explicit TestHandler (CORBA::ORB_ptr orb)
     : orb_ (CORBA::ORB::_duplicate (orb))
   {}
+  TestHandler (TestHandler const &) = delete;
+  TestHandler &operator= (TestHandler const &) = delete;
+  TestHandler (TestHandler &&) = delete;
+  TestHandler &operator= (TestHandler &&) = delete;
 
   int handle_timeout (ACE_Time_Value const &tv,
                       void const *arg) override;
@@ -43,10 +47,6 @@ public:
 
   bool timeout_triggered () const { return this->timeout_triggered_; }
 
-  TestHandler (TestHandler const &) = delete;
-  TestHandler &operator= (TestHandler const &) = delete;
-  TestHandler (TestHandler &&) = delete;
-  TestHandler &operator= (TestHandler &&) = delete;
 
 private:
   CORBA::ORB_var orb_;

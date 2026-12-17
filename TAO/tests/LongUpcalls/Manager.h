@@ -8,6 +8,10 @@ class Manager
   : public virtual POA_Test::Manager
 {
 public:
+  Manager (Manager const &) = delete;
+  Manager (Manager &&) = delete;
+  Manager &operator= (Manager const &) = delete;
+  Manager &operator= (Manager &&) = delete;
   explicit Manager (CORBA::ORB_ptr orb);
 
   /// @name Skeleton methods
@@ -18,10 +22,6 @@ public:
   void shutdown () override;
   /// @}
 
-  Manager (Manager const &) = delete;
-  Manager (Manager &&) = delete;
-  Manager &operator= (Manager const &) = delete;
-  Manager &operator= (Manager &&) = delete;
 
 private:
   /// The ORB used to shut down the application.
@@ -34,14 +34,14 @@ public:
   Worker (ACE_Thread_Manager *thr_mgr,
           Test::Controller_ptr controller,
           CORBA::Long milliseconds);
-
-  /// Run the worker thread.
-  int svc () override;
-
   Worker (Worker const &) = delete;
   Worker (Worker &&) = delete;
   Worker &operator= (Worker const &) = delete;
   Worker &operator= (Worker &&) = delete;
+
+  /// Run the worker thread.
+  int svc () override;
+
 
 private:
   /// Controller to report worker progress.

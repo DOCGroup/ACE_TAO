@@ -30,15 +30,13 @@ class TAO_Asynch_Reply_Dispatcher
   : public TAO_Asynch_Reply_Dispatcher_Base
 {
 public:
+  TAO_Asynch_Reply_Dispatcher () = delete;
   TAO_Asynch_Reply_Dispatcher (
       TAO_Reply_Handler_Stub const &reply_handler_stub,
       Messaging::ReplyHandler_ptr reply_handler_ptr,
       TAO_ORB_Core *orb_core,
       ACE_Allocator *allocator);
-
   ~TAO_Asynch_Reply_Dispatcher () override = default;
-
-  TAO_Asynch_Reply_Dispatcher () = delete;
   TAO_Asynch_Reply_Dispatcher (TAO_Asynch_Reply_Dispatcher const &) = delete;
   TAO_Asynch_Reply_Dispatcher &operator= (TAO_Asynch_Reply_Dispatcher const &) = delete;
   TAO_Asynch_Reply_Dispatcher (TAO_Asynch_Reply_Dispatcher &&) = delete;

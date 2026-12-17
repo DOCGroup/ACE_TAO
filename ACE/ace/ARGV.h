@@ -90,6 +90,10 @@ template <typename CHAR_TYPE>
 class ACE_ARGV_T
 {
 public:
+  ACE_ARGV_T (ACE_ARGV_T const &) = delete;
+  ACE_ARGV_T &operator= (ACE_ARGV_T const &) = delete;
+  ACE_ARGV_T (ACE_ARGV_T &&) = delete;
+  ACE_ARGV_T &operator= (ACE_ARGV_T &&) = delete;
   /**
    * Splits the specified string into an argument vector. Arguments in the
    * string are delimited by whitespace. Whitespace-containing arguments
@@ -188,10 +192,6 @@ public:
 
   ~ACE_ARGV_T ();
 
-  ACE_ARGV_T (ACE_ARGV_T const &) = delete;
-  ACE_ARGV_T &operator= (ACE_ARGV_T const &) = delete;
-  ACE_ARGV_T (ACE_ARGV_T &&) = delete;
-  ACE_ARGV_T &operator= (ACE_ARGV_T &&) = delete;
 
   /** @name Accessor methods
    *

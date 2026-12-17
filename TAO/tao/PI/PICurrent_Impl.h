@@ -42,6 +42,10 @@ namespace TAO
   class TAO_PI_Export PICurrent_Impl
   {
   public:
+    PICurrent_Impl (PICurrent_Impl const &) = delete;
+    PICurrent_Impl &operator= (PICurrent_Impl const &) = delete;
+    PICurrent_Impl (PICurrent_Impl &&) = delete;
+    PICurrent_Impl &operator= (PICurrent_Impl &&) = delete;
     explicit PICurrent_Impl (TAO_ORB_Core *orb_core = nullptr,
                              size_t tss_slot = 0,
                              PICurrent_Impl *pop = nullptr);
@@ -86,11 +90,6 @@ namespace TAO
      *         underlying slot table.
      */
     Table &current_slot_table ();
-
-    PICurrent_Impl (PICurrent_Impl const &) = delete;
-    PICurrent_Impl &operator= (PICurrent_Impl const &) = delete;
-    PICurrent_Impl (PICurrent_Impl &&) = delete;
-    PICurrent_Impl &operator= (PICurrent_Impl &&) = delete;
 
   private:
     /// Borrowed ORB core used to integrate this entry with the TSS stack.

@@ -75,10 +75,8 @@ class ACE_Module : public ACE_Module_Base
 public:
   /// Create an empty Module.
   ACE_Module ();
-
   /// Shutdown the Module.
   ~ACE_Module () override;
-
   /// Create an initialized module with @a module_name as its identity
   /// and @a reader and @a writer as its tasks.
   explicit ACE_Module (ACE_TCHAR const *module_name,
@@ -86,11 +84,11 @@ public:
               ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *reader = nullptr,
               void *args = nullptr,
               int flags = M_DELETE);
-
   ACE_Module (ACE_Module const &) = delete;
   ACE_Module (ACE_Module &&) = delete;
   ACE_Module &operator= (ACE_Module const &) = delete;
   ACE_Module &operator= (ACE_Module &&) = delete;
+
 
   /**
    * Initialize the module with @a module_name as its identity

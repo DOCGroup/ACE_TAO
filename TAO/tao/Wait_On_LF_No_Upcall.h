@@ -34,9 +34,13 @@ namespace TAO
   class Wait_On_LF_No_Upcall : public TAO_Wait_On_Leader_Follower
   {
   public:
+    Wait_On_LF_No_Upcall () = delete;
     explicit Wait_On_LF_No_Upcall (TAO_Transport *t);
-
     ~Wait_On_LF_No_Upcall () override = default;
+    Wait_On_LF_No_Upcall (Wait_On_LF_No_Upcall const &) = delete;
+    Wait_On_LF_No_Upcall &operator= (Wait_On_LF_No_Upcall const &) = delete;
+    Wait_On_LF_No_Upcall (Wait_On_LF_No_Upcall &&) = delete;
+    Wait_On_LF_No_Upcall &operator= (Wait_On_LF_No_Upcall &&) = delete;
 
     /// @copydoc TAO_Wait_Strategy::wait()
     int wait (ACE_Time_Value *max_wait_time, TAO_Synch_Reply_Dispatcher &rd) override;
@@ -47,11 +51,6 @@ namespace TAO
     /// @copydoc TAO_Wait_Strategy::defer_upcall()
     int defer_upcall (ACE_Event_Handler *) override;
 
-    Wait_On_LF_No_Upcall () = delete;
-    Wait_On_LF_No_Upcall (Wait_On_LF_No_Upcall const &) = delete;
-    Wait_On_LF_No_Upcall &operator= (Wait_On_LF_No_Upcall const &) = delete;
-    Wait_On_LF_No_Upcall (Wait_On_LF_No_Upcall &&) = delete;
-    Wait_On_LF_No_Upcall &operator= (Wait_On_LF_No_Upcall &&) = delete;
   };
 }
 

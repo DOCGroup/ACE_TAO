@@ -35,8 +35,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_CSD_FW_Export TAO_CSD_Strategy_Repository : public ACE_Service_Object
 {
 public:
+  TAO_CSD_Strategy_Repository (TAO_CSD_Strategy_Repository const &) = delete;
+  TAO_CSD_Strategy_Repository &operator= (TAO_CSD_Strategy_Repository const &) = delete;
+  TAO_CSD_Strategy_Repository (TAO_CSD_Strategy_Repository &&) = delete;
+  TAO_CSD_Strategy_Repository &operator= (TAO_CSD_Strategy_Repository &&) = delete;
   TAO_CSD_Strategy_Repository() = default;
-
   ~TAO_CSD_Strategy_Repository() override;
 
   int init (int argc, ACE_TCHAR ** argv) override;
@@ -47,10 +50,6 @@ public:
   int add_strategy (std::string const &poa_name,
                     CSD_Framework::Strategy_ptr strategy);
 
-  TAO_CSD_Strategy_Repository (TAO_CSD_Strategy_Repository const &) = delete;
-  TAO_CSD_Strategy_Repository &operator= (TAO_CSD_Strategy_Repository const &) = delete;
-  TAO_CSD_Strategy_Repository (TAO_CSD_Strategy_Repository &&) = delete;
-  TAO_CSD_Strategy_Repository &operator= (TAO_CSD_Strategy_Repository &&) = delete;
 
 private:
   struct Strategy_Node

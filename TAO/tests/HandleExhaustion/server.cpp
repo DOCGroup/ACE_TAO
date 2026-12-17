@@ -44,11 +44,11 @@ public:
     : orb_ (CORBA::ORB::_duplicate (orb))
   {
   }
-
   Test_i (Test_i const &) = delete;
   Test_i (Test_i &&) = delete;
   Test_i &operator= (Test_i const &) = delete;
   Test_i &operator= (Test_i &&) = delete;
+
 
   void simple () override
   {
@@ -73,11 +73,11 @@ public:
         this->openfds_[i] = ACE_INVALID_HANDLE;
       }
   }
-
   Descriptors (Descriptors const &) = delete;
   Descriptors (Descriptors &&) = delete;
   Descriptors &operator= (Descriptors const &) = delete;
   Descriptors &operator= (Descriptors &&) = delete;
+
 
   void allow_accepts ()
   {

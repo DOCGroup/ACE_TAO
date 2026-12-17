@@ -38,6 +38,10 @@ template<>
 class ACE_Export ACE_Guard<ACE_Reactor_Token_T<ACE_Noop_Token>>
 {
 public:
+  ACE_Guard (ACE_Guard<ACE_Reactor_Token_T<ACE_Noop_Token>> const &) = delete;
+  void operator= (ACE_Guard<ACE_Reactor_Token_T<ACE_Noop_Token>> const &) = delete;
+  ACE_Guard (ACE_Guard<ACE_Reactor_Token_T<ACE_Noop_Token>> &&) = delete;
+  void operator= (ACE_Guard<ACE_Reactor_Token_T<ACE_Noop_Token>> &&) = delete;
   ACE_Guard (ACE_Reactor_Token_T<ACE_Noop_Token> &) {}
   ACE_Guard (ACE_Reactor_Token_T<ACE_Noop_Token> &, int) {}
   ~ACE_Guard () = default;
@@ -48,12 +52,6 @@ public:
   int locked () const { return 1; }
   int remove () { return 0; }
   void dump () const {}
-
-private:
-  ACE_Guard (ACE_Guard<ACE_Reactor_Token_T<ACE_Noop_Token>> const &) = delete;
-  void operator= (ACE_Guard<ACE_Reactor_Token_T<ACE_Noop_Token>> const &) = delete;
-  ACE_Guard (ACE_Guard<ACE_Reactor_Token_T<ACE_Noop_Token>> &&) = delete;
-  void operator= (ACE_Guard<ACE_Reactor_Token_T<ACE_Noop_Token>> &&) = delete;
 };
 // FUZZ: enable check_for_ACE_Guard
 #endif /* ACE_MT_SAFE && ACE_MT_SAFE == 0 */

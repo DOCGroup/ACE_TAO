@@ -155,12 +155,12 @@ public:
   explicit TAO_EC_Dispatch_Command (ACE_Data_Block*,
                                     ACE_Allocator *mb_allocator = nullptr);
 
+
+  ~TAO_EC_Dispatch_Command () override = default;
   TAO_EC_Dispatch_Command (TAO_EC_Dispatch_Command const&) = delete;
   TAO_EC_Dispatch_Command (TAO_EC_Dispatch_Command&&) = delete;
   TAO_EC_Dispatch_Command& operator= (TAO_EC_Dispatch_Command const&) = delete;
   TAO_EC_Dispatch_Command& operator= (TAO_EC_Dispatch_Command&&) = delete;
-
-  ~TAO_EC_Dispatch_Command () override = default;
 
   /// Command callback
   virtual int execute () = 0;
@@ -187,12 +187,12 @@ public:
                        RtecEventComm::EventSet& event,
                        ACE_Data_Block* data_block,
                        ACE_Allocator *mb_allocator);
+
+  ~TAO_EC_Push_Command () override;
   TAO_EC_Push_Command (TAO_EC_Push_Command const&) = delete;
   TAO_EC_Push_Command (TAO_EC_Push_Command&&) = delete;
   TAO_EC_Push_Command& operator= (TAO_EC_Push_Command const&) = delete;
   TAO_EC_Push_Command& operator= (TAO_EC_Push_Command&&) = delete;
-
-  ~TAO_EC_Push_Command () override;
 
   /// Command callback
   int execute () override;

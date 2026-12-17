@@ -57,6 +57,8 @@ namespace TAO
       ACE_SYNCH_NULL_MUTEX>;
 
   public:
+    PG_Property_Set (PG_Property_Set const &) = delete;
+    PG_Property_Set &operator= (PG_Property_Set const &) = delete;
     /**
      * constructor: empty set with no defaults.
      */
@@ -84,11 +86,9 @@ namespace TAO
     explicit PG_Property_Set (PG_Property_Set_var const & defaults);
 
     ~PG_Property_Set ();
-
-    PG_Property_Set (PG_Property_Set const &) = delete;
-    PG_Property_Set &operator= (PG_Property_Set const &) = delete;
     PG_Property_Set (PG_Property_Set &&) = delete;
     PG_Property_Set &operator= (PG_Property_Set &&) = delete;
+
 
     /**
      * Find a property and return a pointer to its Any value.

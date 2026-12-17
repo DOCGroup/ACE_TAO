@@ -12,6 +12,10 @@
 class Test_i : public POA_Test
 {
 public:
+  Test_i (Test_i const &) = delete;
+  Test_i &operator= (Test_i const &) = delete;
+  Test_i (Test_i &&) = delete;
+  Test_i &operator= (Test_i &&) = delete;
   Test_i (CORBA::ORB_ptr orb,
           RTCORBA::PriorityBands const &bands);
 
@@ -23,10 +27,6 @@ public:
   //FUZZ: enable check_for_lack_ACE_OS
 
 private:
-  Test_i (Test_i const &) = delete;
-  Test_i &operator= (Test_i const &) = delete;
-  Test_i (Test_i &&) = delete;
-  Test_i &operator= (Test_i &&) = delete;
 
   CORBA::ORB_var orb_;
   RTCORBA::PriorityBands const &bands_;

@@ -41,8 +41,8 @@ class ACE_Export ACE_Config_ImpExp_Base
 public:
   ACE_Config_ImpExp_Base () = delete;
   ACE_Config_ImpExp_Base (ACE_Config_ImpExp_Base const &) = delete;
-  ACE_Config_ImpExp_Base (ACE_Config_ImpExp_Base &&) = delete;
   ACE_Config_ImpExp_Base &operator= (ACE_Config_ImpExp_Base const &) = delete;
+  ACE_Config_ImpExp_Base (ACE_Config_ImpExp_Base &&) = delete;
   ACE_Config_ImpExp_Base &operator= (ACE_Config_ImpExp_Base &&) = delete;
 
   /// Constructor taking the ACE_Configuration to import/export to
@@ -86,13 +86,13 @@ class ACE_Export ACE_Registry_ImpExp : public ACE_Config_ImpExp_Base
 public:
   ACE_Registry_ImpExp () = delete;
   ACE_Registry_ImpExp (ACE_Registry_ImpExp const &) = delete;
-  ACE_Registry_ImpExp (ACE_Registry_ImpExp &&) = delete;
   ACE_Registry_ImpExp &operator= (ACE_Registry_ImpExp const &) = delete;
-  ACE_Registry_ImpExp &operator= (ACE_Registry_ImpExp &&) = delete;
 
   explicit ACE_Registry_ImpExp (ACE_Configuration&);
 
   ~ACE_Registry_ImpExp () override = default;
+  ACE_Registry_ImpExp (ACE_Registry_ImpExp &&) = delete;
+  ACE_Registry_ImpExp &operator= (ACE_Registry_ImpExp &&) = delete;
 
   /**
    * Imports the configuration database from @a filename.
@@ -152,13 +152,13 @@ class ACE_Export ACE_Ini_ImpExp  : public ACE_Config_ImpExp_Base
 public:
   ACE_Ini_ImpExp () = delete;
   ACE_Ini_ImpExp (ACE_Ini_ImpExp const &) = delete;
-  ACE_Ini_ImpExp (ACE_Ini_ImpExp &&) = delete;
   ACE_Ini_ImpExp &operator= (ACE_Ini_ImpExp const &) = delete;
-  ACE_Ini_ImpExp &operator= (ACE_Ini_ImpExp &&) = delete;
 
   explicit ACE_Ini_ImpExp (ACE_Configuration&);
 
   ~ACE_Ini_ImpExp () override = default;
+  ACE_Ini_ImpExp (ACE_Ini_ImpExp &&) = delete;
+  ACE_Ini_ImpExp &operator= (ACE_Ini_ImpExp &&) = delete;
 
   /**
    * Imports the configuration database from @a filename.

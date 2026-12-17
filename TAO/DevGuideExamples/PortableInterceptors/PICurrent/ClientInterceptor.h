@@ -17,6 +17,10 @@ public:
                      PortableInterceptor::SlotId theSlot);
 
   ~ClientInterceptor () override = default;
+  ClientInterceptor (ClientInterceptor const &) = delete;
+  ClientInterceptor (ClientInterceptor &&) = delete;
+  ClientInterceptor &operator= (ClientInterceptor const &) = delete;
+  ClientInterceptor &operator= (ClientInterceptor &&) = delete;
 
   char *name () override;
 
@@ -32,10 +36,6 @@ public:
 
   void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  ClientInterceptor (ClientInterceptor const &) = delete;
-  ClientInterceptor (ClientInterceptor &&) = delete;
-  ClientInterceptor &operator= (ClientInterceptor const &) = delete;
-  ClientInterceptor &operator= (ClientInterceptor &&) = delete;
 
 private:
   char const *myname_;

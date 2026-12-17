@@ -17,11 +17,11 @@ class Consumer_Main;
 class StructuredPushConsumer_i : public virtual POA_CosNotifyComm::StructuredPushConsumer
 {
 public:
-  StructuredPushConsumer_i () = default;
   StructuredPushConsumer_i (StructuredPushConsumer_i const&) = delete;
   StructuredPushConsumer_i (StructuredPushConsumer_i&&) = delete;
   StructuredPushConsumer_i& operator= (StructuredPushConsumer_i const&) = delete;
   StructuredPushConsumer_i& operator= (StructuredPushConsumer_i&&) = delete;
+  StructuredPushConsumer_i () = default;
 
   void offer_change (CosNotification::EventTypeSeq const& added,
                      CosNotification::EventTypeSeq const& removed) override;
@@ -54,11 +54,11 @@ private:
 class SequencePushConsumer_i : public virtual POA_CosNotifyComm::SequencePushConsumer
 {
 public:
-  SequencePushConsumer_i () = default;
   SequencePushConsumer_i (SequencePushConsumer_i const&) = delete;
   SequencePushConsumer_i (SequencePushConsumer_i&&) = delete;
   SequencePushConsumer_i& operator= (SequencePushConsumer_i const&) = delete;
   SequencePushConsumer_i& operator= (SequencePushConsumer_i&&) = delete;
+  SequencePushConsumer_i () = default;
 
   void offer_change (CosNotification::EventTypeSeq const& added,
                      CosNotification::EventTypeSeq const& removed) override;
@@ -132,11 +132,11 @@ public:
   explicit ReconnectionCallback_i (Consumer_Main& consumer_main);
 
   ~ReconnectionCallback_i () override;
-
   ReconnectionCallback_i (ReconnectionCallback_i const&) = delete;
   ReconnectionCallback_i (ReconnectionCallback_i&&) = delete;
   ReconnectionCallback_i& operator= (ReconnectionCallback_i const&) = delete;
   ReconnectionCallback_i& operator= (ReconnectionCallback_i&&) = delete;
+
 
   void init (
     PortableServer::POA_ptr poa,
@@ -165,8 +165,8 @@ class Consumer_Main
   ~Consumer_Main () = default;
 
   Consumer_Main (Consumer_Main const&) = delete;
-  Consumer_Main (Consumer_Main&&) = delete;
   Consumer_Main& operator= (Consumer_Main const&) = delete;
+  Consumer_Main (Consumer_Main&&) = delete;
   Consumer_Main& operator= (Consumer_Main&&) = delete;
 
   int parse_args (int argc, ACE_TCHAR *argv[]);

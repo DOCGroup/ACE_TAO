@@ -11,6 +11,10 @@ class Service
 {
 public:
   Service () = default;
+  Service (Service const&) = delete;
+  Service (Service&&) = delete;
+  Service& operator= (Service const&) = delete;
+  Service& operator= (Service&&) = delete;
 
   /// Dump the results.
   /**
@@ -23,10 +27,6 @@ public:
   void run_test (Test::Crashed_Callback_ptr callback) override;
   /// @}
 
-  Service (Service const&) = delete;
-  Service (Service&&) = delete;
-  Service& operator= (Service const&) = delete;
-  Service& operator= (Service&&) = delete;
 
   CORBA::ORB_var orb_ {};
 

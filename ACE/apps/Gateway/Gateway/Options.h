@@ -26,10 +26,6 @@
 class ACE_Svc_Export Options
 {
 public:
-  Options (Options const &) = delete;
-  Options (Options &&) = delete;
-  Options &operator= (Options const &) = delete;
-  Options &operator= (Options &&) = delete;
 
   /// Options that can be enabled or disabled.
   enum
@@ -53,6 +49,10 @@ public:
 
   /// Termination.
   ~Options ();
+  Options (Options const &) = delete;
+  Options (Options &&) = delete;
+  Options &operator= (Options const &) = delete;
+  Options &operator= (Options &&) = delete;
 
   /// Parse the arguments and set the options.
   int parse_args (int argc, ACE_TCHAR *argv[]);

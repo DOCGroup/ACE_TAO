@@ -35,6 +35,9 @@
 class walkapp
 {
 public:
+  walkapp (walkapp &&) = delete;
+  walkapp &operator= (walkapp const &) = delete;
+  walkapp &operator= (walkapp &&) = delete;
   walkapp (int argc, char **argv); // process command line args
   bool valid () const;            // verify transaction can proceed
   int run ();                     // issue transaction
@@ -42,9 +45,6 @@ public:
 
 private:
   walkapp (walkapp const &) = delete;
-  walkapp (walkapp &&) = delete;
-  walkapp &operator= (walkapp const &) = delete;
-  walkapp &operator= (walkapp &&) = delete;
 
   UdpAddress address_;
   Pdu pdu_;                                // construct a request Pdu
@@ -158,15 +158,15 @@ void walkapp::usage ()
 class MibIter
 {
 public:
+   MibIter (MibIter const &) = delete;
+   MibIter (MibIter &&) = delete;
+   MibIter &operator= (MibIter const &) = delete;
+   MibIter &operator= (MibIter &&) = delete;
   // Pdu must contain initial oid to begin with
   MibIter (Snmp &snmp, Pdu &pdu, UdpTarget &target);
   int next (Vb &vb, char const *&err_reason); // 1: next OID, 0: error, -1: invalid iterator
 
 private:
-  MibIter (MibIter const &) = delete;
-  MibIter (MibIter &&) = delete;
-  MibIter &operator= (MibIter const &) = delete;
-  MibIter &operator= (MibIter &&) = delete;
 
   // These references refer to the session and target owned by walkapp.
   Snmp &snmp_;

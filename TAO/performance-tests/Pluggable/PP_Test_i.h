@@ -21,12 +21,12 @@ class PP_Test_i : public POA_Pluggable_Test
 {
 public:
   explicit PP_Test_i (CORBA::ORB_ptr orb);
+
+  ~PP_Test_i () = default;
   PP_Test_i (PP_Test_i const &) = delete;
   PP_Test_i (PP_Test_i &&) = delete;
   PP_Test_i &operator= (PP_Test_i const &) = delete;
   PP_Test_i &operator= (PP_Test_i &&) = delete;
-
-  ~PP_Test_i () = default;
 
   /// Test a oneway call.
   void send_oneway () override;
@@ -53,12 +53,12 @@ class Pluggable_Test_Factory_i: public POA_Pluggable_Test_Factory
 {
 public:
   explicit Pluggable_Test_Factory_i (CORBA::ORB_ptr orb);
+
+  ~Pluggable_Test_Factory_i () = default;
   Pluggable_Test_Factory_i (Pluggable_Test_Factory_i const &) = delete;
   Pluggable_Test_Factory_i (Pluggable_Test_Factory_i &&) = delete;
   Pluggable_Test_Factory_i &operator= (Pluggable_Test_Factory_i const &) = delete;
   Pluggable_Test_Factory_i &operator= (Pluggable_Test_Factory_i &&) = delete;
-
-  ~Pluggable_Test_Factory_i () = default;
 
   /// Make a Pluggable Test object.
   Pluggable_Test_ptr make_pluggable_test () override;

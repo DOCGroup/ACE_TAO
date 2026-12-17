@@ -42,11 +42,11 @@ parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior)
 class Worker : public ACE_Task_Base
 {
 public:
-  explicit Worker (CORBA::ORB_ptr orb);
   Worker (Worker const &) = delete;
   Worker &operator= (Worker const &) = delete;
   Worker (Worker &&) = delete;
   Worker &operator= (Worker &&) = delete;
+  explicit Worker (CORBA::ORB_ptr orb);
   int svc () override;
   // The thread entry point.
 

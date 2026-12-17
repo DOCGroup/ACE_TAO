@@ -52,19 +52,17 @@ class TAO_EndpointPolicy_Export  IIOPEndpointValue_i :
   public virtual ::CORBA::LocalObject
 {
 public:
+  IIOPEndpointValue_i (IIOPEndpointValue_i const &) = delete;
+  IIOPEndpointValue_i &operator= (IIOPEndpointValue_i const &) = delete;
+  IIOPEndpointValue_i (IIOPEndpointValue_i &&) = delete;
+  IIOPEndpointValue_i &operator= (IIOPEndpointValue_i &&) = delete;
   /// Default Constructor. It is acceptable to create an empty value
   /// and modify the state via the attributes.
   IIOPEndpointValue_i ();
 
   /// Value initializing constructor, this is typically for creation
   /// of one-off values.
-  IIOPEndpointValue_i (char const *host, CORBA::UShort port);
-
-  IIOPEndpointValue_i (IIOPEndpointValue_i const &) = delete;
-  IIOPEndpointValue_i &operator= (IIOPEndpointValue_i const &) = delete;
-  IIOPEndpointValue_i (IIOPEndpointValue_i &&) = delete;
-  IIOPEndpointValue_i &operator= (IIOPEndpointValue_i &&) = delete;
-
+  IIOPEndpointValue_i (char const* host, CORBA::UShort port);
   ~IIOPEndpointValue_i () override = default;
 
   /// The is_equivalent test is used by the endpoint policy framework

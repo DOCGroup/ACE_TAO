@@ -166,15 +166,14 @@ class Object_Group_i
   : public virtual POA_Load_Balancer::Object_Group
 {
 public:
-  Object_Group_i (char const *id,
+  Object_Group_i (char const * id,
                   PortableServer::POA_ptr poa);
-
   ~Object_Group_i () override;
-
   Object_Group_i (Object_Group_i const &) = delete;
   Object_Group_i (Object_Group_i &&) = delete;
   Object_Group_i &operator= (Object_Group_i const &) = delete;
   Object_Group_i &operator= (Object_Group_i &&) = delete;
+
 
   /// Returns the persistent POA used by this servant.
   PortableServer::POA_ptr _default_POA () override;
@@ -265,11 +264,11 @@ class Random_Object_Group : public Object_Group_i
 public:
   Random_Object_Group (char const *id,
                        PortableServer::POA_ptr poa);
-
   Random_Object_Group (Random_Object_Group const &) = delete;
   Random_Object_Group (Random_Object_Group &&) = delete;
   Random_Object_Group &operator= (Random_Object_Group const &) = delete;
   Random_Object_Group &operator= (Random_Object_Group &&) = delete;
+
 
   /// Returns a member object from this @c Object_Group in accordance with
   /// the "random" load balancing policy.
@@ -287,11 +286,11 @@ class RR_Object_Group: public Object_Group_i
 public:
   RR_Object_Group (char const *id,
                    PortableServer::POA_ptr poa);
-
   RR_Object_Group (RR_Object_Group const &) = delete;
   RR_Object_Group (RR_Object_Group &&) = delete;
   RR_Object_Group &operator= (RR_Object_Group const &) = delete;
   RR_Object_Group &operator= (RR_Object_Group &&) = delete;
+
 
   /**
    * We need to override the implementation of @c unbind from

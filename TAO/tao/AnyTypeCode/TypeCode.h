@@ -51,6 +51,11 @@ namespace CORBA
   class TAO_AnyTypeCode_Export TypeCode
   {
   public:
+    TypeCode () = delete;
+    TypeCode (TypeCode const &) = delete;
+    TypeCode &operator= (TypeCode const &) = delete;
+    TypeCode (TypeCode &&) = delete;
+    TypeCode &operator= (TypeCode &&) = delete;
     /**
      * @class Bounds
      *
@@ -418,7 +423,6 @@ namespace CORBA
 
   protected:
     explicit TypeCode (CORBA::TCKind kind);
-
     /**
      * Protected destructor to enforce proper memory management
      * through the reference counting mechanism.
@@ -465,11 +469,6 @@ namespace CORBA
 
   private:
     /// Copying and assignment are disabled.
-    TypeCode () = delete;
-    TypeCode (TypeCode const &) = delete;
-    TypeCode &operator= (TypeCode const &) = delete;
-    TypeCode (TypeCode &&) = delete;
-    TypeCode &operator= (TypeCode &&) = delete;
 
   protected:
     /// The kind of TypeCode, resolved after construction for recursive types.

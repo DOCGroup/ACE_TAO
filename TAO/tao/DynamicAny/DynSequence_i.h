@@ -35,15 +35,15 @@ class TAO_DynamicAny_Export TAO_DynSequence_i
     public virtual ::CORBA::LocalObject
 {
 public:
+  TAO_DynSequence_i (TAO_DynSequence_i const &src) = delete;
+  TAO_DynSequence_i &operator= (TAO_DynSequence_i const &src) = delete;
+  TAO_DynSequence_i (TAO_DynSequence_i &&) = delete;
+  TAO_DynSequence_i &operator= (TAO_DynSequence_i &&) = delete;
   explicit TAO_DynSequence_i (CORBA::Boolean allow_truncation = true);
 
   ~TAO_DynSequence_i () override = default;
 
   /// Use copy() or assign() instead of these.
-  TAO_DynSequence_i (TAO_DynSequence_i const &src) = delete;
-  TAO_DynSequence_i &operator= (TAO_DynSequence_i const &src) = delete;
-  TAO_DynSequence_i (TAO_DynSequence_i &&) = delete;
-  TAO_DynSequence_i &operator= (TAO_DynSequence_i &&) = delete;
 
   /// Initialize using just a TypeCode.
   void init (CORBA::TypeCode_ptr tc);

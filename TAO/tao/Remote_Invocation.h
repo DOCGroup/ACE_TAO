@@ -41,6 +41,10 @@ namespace TAO
   {
   public:
     Remote_Invocation () = delete;
+    Remote_Invocation (Remote_Invocation const &) = delete;
+    Remote_Invocation &operator= (Remote_Invocation const &) = delete;
+    Remote_Invocation (Remote_Invocation &&) = delete;
+    Remote_Invocation &operator= (Remote_Invocation &&) = delete;
     /**
      * @param otarget The original target on which this invocation
      * was started. This is there to be passed up to its parent
@@ -93,12 +97,6 @@ namespace TAO
 
     /// Intended byte order for message output stream
     int byte_order_;
-
-  private:
-    Remote_Invocation (Remote_Invocation const &) = delete;
-    Remote_Invocation &operator= (Remote_Invocation const &) = delete;
-    Remote_Invocation (Remote_Invocation &&) = delete;
-    Remote_Invocation &operator= (Remote_Invocation &&) = delete;
   };
 
   struct TAO_Export CDR_Byte_Order_Guard
@@ -109,7 +107,6 @@ namespace TAO
     void reset ();
     CDR_Byte_Order_Guard (TAO_OutputCDR&, int);
     ~CDR_Byte_Order_Guard ();
-
     CDR_Byte_Order_Guard (CDR_Byte_Order_Guard const &) = delete;
     CDR_Byte_Order_Guard &operator= (CDR_Byte_Order_Guard const &) = delete;
     CDR_Byte_Order_Guard (CDR_Byte_Order_Guard &&) = delete;

@@ -37,12 +37,16 @@ namespace TAO
 class TAO_Export TAO_Tagged_Profile
 {
 public:
+  TAO_Tagged_Profile (TAO_Tagged_Profile const &) = delete;
+  TAO_Tagged_Profile &operator= (TAO_Tagged_Profile const &) = delete;
+  TAO_Tagged_Profile (TAO_Tagged_Profile &&) = delete;
+  TAO_Tagged_Profile &operator= (TAO_Tagged_Profile &&) = delete;
+  TAO_Tagged_Profile () = delete;
   /// Declare FW_Server_Request_Wrapper a friend
   /// This friendship makes the FW_Server_Request_Wrapper be able to
   /// clone the TAO_Tagged_Profile data member in TAO_ServerRequest.
   friend class TAO::CSD::FW_Server_Request_Wrapper;
 
-  TAO_Tagged_Profile () = delete;
   explicit TAO_Tagged_Profile (TAO_ORB_Core *orb_core);
 
   /// Unmarshal the GIOP 1.2 target address field.
@@ -136,10 +140,6 @@ private:
   char const *type_id_ {};
 
 private:
-  TAO_Tagged_Profile (TAO_Tagged_Profile const &) = delete;
-  TAO_Tagged_Profile &operator= (TAO_Tagged_Profile const &) = delete;
-  TAO_Tagged_Profile (TAO_Tagged_Profile &&) = delete;
-  TAO_Tagged_Profile &operator= (TAO_Tagged_Profile &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

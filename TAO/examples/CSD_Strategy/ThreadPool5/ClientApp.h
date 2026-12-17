@@ -12,11 +12,11 @@ class ClientApp
   public:
     ClientApp () = default;
     ~ClientApp () = default;
-
     ClientApp (ClientApp const &) = delete;
     ClientApp (ClientApp &&) = delete;
     ClientApp &operator= (ClientApp const &) = delete;
     ClientApp &operator= (ClientApp &&) = delete;
+
 
     int run(int argc, ACE_TCHAR* argv[]);
 

@@ -31,6 +31,10 @@ class TAO_Strategies_Export TAO_SHMIOP_Protocol_Factory
   : public TAO_Protocol_Factory
 {
 public:
+  TAO_SHMIOP_Protocol_Factory (TAO_SHMIOP_Protocol_Factory const &) = delete;
+  TAO_SHMIOP_Protocol_Factory &operator= (TAO_SHMIOP_Protocol_Factory const &) = delete;
+  TAO_SHMIOP_Protocol_Factory (TAO_SHMIOP_Protocol_Factory &&) = delete;
+  TAO_SHMIOP_Protocol_Factory &operator= (TAO_SHMIOP_Protocol_Factory &&) = delete;
   TAO_SHMIOP_Protocol_Factory ();
 
   ~TAO_SHMIOP_Protocol_Factory () override = default;
@@ -71,10 +75,6 @@ private:
     void operator() (ACE_TCHAR *value) const;
   };
 
-  TAO_SHMIOP_Protocol_Factory (TAO_SHMIOP_Protocol_Factory const &) = delete;
-  TAO_SHMIOP_Protocol_Factory &operator= (TAO_SHMIOP_Protocol_Factory const &) = delete;
-  TAO_SHMIOP_Protocol_Factory (TAO_SHMIOP_Protocol_Factory &&) = delete;
-  TAO_SHMIOP_Protocol_Factory &operator= (TAO_SHMIOP_Protocol_Factory &&) = delete;
 
   /// Specify the prefix (full path) for mmap files
   std::unique_ptr<ACE_TCHAR, ACE_TCHAR_String_Deleter> mmap_prefix_;

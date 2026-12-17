@@ -44,6 +44,11 @@ namespace TAO
                       : public TAO_Intrusive_Ref_Count_Base<TAO_SYNCH_MUTEX>
     {
     public:
+      TP_Custom_Request_Operation () = delete;
+      TP_Custom_Request_Operation (TP_Custom_Request_Operation const &) = delete;
+      TP_Custom_Request_Operation &operator= (TP_Custom_Request_Operation const &) = delete;
+      TP_Custom_Request_Operation (TP_Custom_Request_Operation &&) = delete;
+      TP_Custom_Request_Operation &operator= (TP_Custom_Request_Operation &&) = delete;
       ~TP_Custom_Request_Operation() override = default;
       /// Invoked by a worker thread to perform the operation.
       void execute();
@@ -57,11 +62,6 @@ namespace TAO
       /// is useful for chaining.
       PortableServer::Servant servant();
 
-      TP_Custom_Request_Operation () = delete;
-      TP_Custom_Request_Operation (TP_Custom_Request_Operation const &) = delete;
-      TP_Custom_Request_Operation &operator= (TP_Custom_Request_Operation const &) = delete;
-      TP_Custom_Request_Operation (TP_Custom_Request_Operation &&) = delete;
-      TP_Custom_Request_Operation &operator= (TP_Custom_Request_Operation &&) = delete;
 
     protected:
       explicit TP_Custom_Request_Operation(PortableServer::Servant servant);

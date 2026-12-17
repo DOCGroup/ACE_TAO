@@ -34,11 +34,11 @@ class LB_Factory_Server
 {
 public:
   LB_Factory_Server (int argc, ACE_TCHAR ** argv);
-
   LB_Factory_Server (LB_Factory_Server const &) = delete;
   LB_Factory_Server &operator= (LB_Factory_Server const &) = delete;
   LB_Factory_Server (LB_Factory_Server &&) = delete;
   LB_Factory_Server &operator= (LB_Factory_Server &&) = delete;
+
 
   /// destroys LoadManager, ORB and POA.
   int destroy ();

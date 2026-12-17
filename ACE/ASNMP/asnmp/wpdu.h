@@ -39,12 +39,12 @@ public:
   wpdu (Pdu const &pdu, UdpTarget const &target);
   wpdu (iovec const &buffer);
   wpdu ();
+
+  ~wpdu();
   wpdu (wpdu const &) = delete;
   wpdu &operator= (wpdu const &) = delete;
   wpdu (wpdu &&) = delete;
   wpdu &operator= (wpdu &&) = delete;
-
-  ~wpdu();
 
   /// constructor completed ok? rc = 1 else 0
   int valid () const;

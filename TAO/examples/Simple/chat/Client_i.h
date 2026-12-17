@@ -33,6 +33,10 @@ class Client_i : public ACE_Event_Handler
 {
 public:
   Client_i ();
+  Client_i (Client_i const &) = delete;
+  Client_i &operator= (Client_i const &) = delete;
+  Client_i (Client_i &&) = delete;
+  Client_i &operator= (Client_i &&) = delete;
 
   /// Initialize the client communication with the server.
   int init (int argc, ACE_TCHAR *argv[]);
@@ -43,10 +47,6 @@ public:
   /// Handle the user input.
   int handle_input (ACE_HANDLE) override;
 
-  Client_i (Client_i const &) = delete;
-  Client_i &operator= (Client_i const &) = delete;
-  Client_i (Client_i &&) = delete;
-  Client_i &operator= (Client_i &&) = delete;
 
 private:
   /// Parse the command line arguments.

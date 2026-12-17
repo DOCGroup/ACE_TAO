@@ -43,15 +43,15 @@ class Bool_Array
 {
 public:
   Bool_Array () = default;
-  Bool_Array (Bool_Array const &) = delete;
-  Bool_Array &operator= (Bool_Array const &) = delete;
-  Bool_Array (Bool_Array &&) = delete;
-  Bool_Array &operator= (Bool_Array &&) = delete;
 
   /// Initialize the array (requires O(n) time).
   int open (size_t);
 
   ~Bool_Array ();
+  Bool_Array (Bool_Array const &) = delete;
+  Bool_Array &operator= (Bool_Array const &) = delete;
+  Bool_Array (Bool_Array &&) = delete;
+  Bool_Array &operator= (Bool_Array &&) = delete;
 
   /// Locate the @a value in the array (requires O(1) time).
   int find (size_t value);

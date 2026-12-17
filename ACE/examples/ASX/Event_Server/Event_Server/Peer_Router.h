@@ -26,12 +26,12 @@ class Peer_Router_Context;
 class Peer_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_SYNCH>
 {
 public:
-  /// Initialization method.
-  explicit Peer_Handler (Peer_Router_Context * = nullptr);
   Peer_Handler (Peer_Handler const &) = delete;
   Peer_Handler (Peer_Handler &&) = delete;
   Peer_Handler &operator= (Peer_Handler const &) = delete;
   Peer_Handler &operator= (Peer_Handler &&) = delete;
+  /// Initialization method.
+  explicit Peer_Handler (Peer_Router_Context * = nullptr);
   /// Open the handler when the acceptor activates it.
   int open (void * = nullptr) override;
 
@@ -60,6 +60,10 @@ protected:
 class Peer_Router_Context : public ACE_Acceptor<Peer_Handler, ACE_SOCK_ACCEPTOR>
 {
 public:
+  Peer_Router_Context (Peer_Router_Context const &) = delete;
+  Peer_Router_Context (Peer_Router_Context &&) = delete;
+  Peer_Router_Context &operator= (Peer_Router_Context const &) = delete;
+  Peer_Router_Context &operator= (Peer_Router_Context &&) = delete;
   explicit Peer_Router_Context (u_short port);
 
   /// Remove the peer handler associated with the routing key.
@@ -119,10 +123,6 @@ private:
   /// Friend used to avoid compiler warnings for the private destructor.
   friend class Friend_Of_Peer_Router_Context;
 
-  Peer_Router_Context (Peer_Router_Context const &) = delete;
-  Peer_Router_Context (Peer_Router_Context &&) = delete;
-  Peer_Router_Context &operator= (Peer_Router_Context const &) = delete;
-  Peer_Router_Context &operator= (Peer_Router_Context &&) = delete;
 };
 
 /**
@@ -134,6 +134,10 @@ private:
  */
 class Peer_Router : public ACE_Task<ACE_SYNCH>
 {
+public:
+  Peer_Router (Peer_Router &&) = delete;
+  Peer_Router &operator= (Peer_Router &&) = delete;
+
 protected:
   /// Initialization method.
   explicit Peer_Router (Peer_Router_Context *prc);
@@ -152,9 +156,7 @@ private:
   Peer_Router_Context *peer_router_context_ {};
 
   Peer_Router (Peer_Router const &) = delete;
-  Peer_Router (Peer_Router &&) = delete;
   Peer_Router &operator= (Peer_Router const &) = delete;
-  Peer_Router &operator= (Peer_Router &&) = delete;
 };
 
 #endif /* _PEER_ROUTER_H */

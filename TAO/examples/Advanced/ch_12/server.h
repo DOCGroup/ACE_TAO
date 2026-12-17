@@ -29,9 +29,7 @@ class Thermometer_impl : public virtual POA_CCS::Thermometer
 {
 public:
   Thermometer_impl (Thermometer_impl const&) = delete;
-  Thermometer_impl (Thermometer_impl&&) = delete;
   Thermometer_impl& operator= (Thermometer_impl const&) = delete;
-  Thermometer_impl& operator= (Thermometer_impl&&) = delete;
 
   // CORBA attributes
   CCS::ModelType model () override;
@@ -43,6 +41,8 @@ public:
 
   explicit Thermometer_impl (CCS::AssetType anum);
   ~Thermometer_impl () override;
+  Thermometer_impl (Thermometer_impl&&) = delete;
+  Thermometer_impl& operator= (Thermometer_impl&&) = delete;
 
   /// Controller for this example.
   static Controller_impl *m_ctrl;
@@ -62,9 +62,7 @@ class Thermostat_impl : public virtual POA_CCS::Thermostat,
 {
 public:
   Thermostat_impl (Thermostat_impl const&) = delete;
-  Thermostat_impl (Thermostat_impl&&) = delete;
   Thermostat_impl& operator= (Thermostat_impl const&) = delete;
-  Thermostat_impl& operator= (Thermostat_impl&&) = delete;
 
   // CORBA operations
   CCS::TempType get_nominal () override;
@@ -72,6 +70,8 @@ public:
 
   explicit Thermostat_impl (CCS::AssetType anum);
   ~Thermostat_impl () override = default;
+  Thermostat_impl (Thermostat_impl&&) = delete;
+  Thermostat_impl& operator= (Thermostat_impl&&) = delete;
 
 private:
   // Helper functions
@@ -83,24 +83,23 @@ class Controller_impl : public virtual POA_CCS::Controller
 {
 public:
   Controller_impl (Controller_impl const&) = delete;
-  Controller_impl (Controller_impl&&) = delete;
   Controller_impl& operator= (Controller_impl const&) = delete;
-  Controller_impl& operator= (Controller_impl&&) = delete;
 
   // CORBA operations
   CCS::Controller::ThermometerSeq* list () override;
-  void find (CCS::Controller::SearchSeq& slist) override;
-  void change (CCS::Controller::ThermostatSeq const& tlist,
-               CORBA::Short delta) override;
-  CCS::Thermometer_ptr create_thermometer (CCS::AssetType anum,
-                                           char const *loc) override;
-  CCS::Thermostat_ptr create_thermostat (CCS::AssetType anum,
-                                         char const *loc,
-                                         CCS::TempType temp) override;
+  void
+  find (CCS::Controller::SearchSeq & slist) override;
+  void change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta) override;
+  CCS::Thermometer_ptr
+  create_thermometer (CCS::AssetType      anum, char const *loc) override;
+  CCS::Thermostat_ptr
+  create_thermostat (CCS::AssetType      anum, char const *loc, CCS::TempType temp) override;
 
   Controller_impl (PortableServer::POA_ptr poa,
-                   char const *asset_file);
+                   char const *            asset_file);
   ~Controller_impl () override;
+  Controller_impl (Controller_impl&&) = delete;
+  Controller_impl& operator= (Controller_impl&&) = delete;
 
   // Helper functions to allow access to the object map
   void add_impl (CCS::AssetType anum, Thermometer_impl *tip);
@@ -155,11 +154,11 @@ class DeviceLocator_impl :
 {
 public:
   DeviceLocator_impl (DeviceLocator_impl const&) = delete;
-  DeviceLocator_impl (DeviceLocator_impl&&) = delete;
   DeviceLocator_impl& operator= (DeviceLocator_impl const&) = delete;
-  DeviceLocator_impl& operator= (DeviceLocator_impl&&) = delete;
 
   explicit DeviceLocator_impl (Controller_impl *ctrl);
+  DeviceLocator_impl (DeviceLocator_impl&&) = delete;
+  DeviceLocator_impl& operator= (DeviceLocator_impl&&) = delete;
 
   PortableServer::Servant
   preinvoke (PortableServer::ObjectId const& oid,

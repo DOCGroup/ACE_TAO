@@ -12,14 +12,14 @@ class ClientInitializer :
 {
 public:
   ClientInitializer () = default;
-  void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
-  void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
-  void set_slot_data ();
-
   ClientInitializer (ClientInitializer const &) = delete;
   ClientInitializer (ClientInitializer &&) = delete;
   ClientInitializer &operator= (ClientInitializer const &) = delete;
   ClientInitializer &operator= (ClientInitializer &&) = delete;
+  void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
+  void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
+  void set_slot_data ();
+
 
 private:
   PortableInterceptor::SlotId slot_ {};

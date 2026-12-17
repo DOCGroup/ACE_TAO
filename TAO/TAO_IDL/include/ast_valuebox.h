@@ -13,7 +13,6 @@ public:
   AST_ValueBox &operator= (AST_ValueBox &&) = delete;
   AST_ValueBox (UTL_ScopedName *n,
                 AST_Type       *boxed_type);
-
   ~AST_ValueBox () override;
 
   // Data Accessors.

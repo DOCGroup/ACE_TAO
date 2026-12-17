@@ -14,13 +14,13 @@ public:
   simple_i () = default;
 
   ~simple_i () override = default;
-
-  void test () override;
-
   simple_i (simple_i const&) = delete;
   simple_i (simple_i&&) = delete;
   simple_i& operator= (simple_i const&) = delete;
   simple_i& operator= (simple_i&&) = delete;
+
+  void test () override;
+
 };
 
 #endif /* SIMPLEI_H_  */

@@ -65,11 +65,11 @@ namespace CORBA
   public:
     Context () = default;
     ~Context () = default;
-
     Context (Context const &) = delete;
     Context &operator= (Context const &) = delete;
     Context (Context &&) = delete;
     Context &operator= (Context &&) = delete;
+
 
     static Context *_duplicate (Context*);
     static Context *_nil ();
@@ -120,16 +120,15 @@ namespace CORBA
   class TAO_DynamicInterface_Export ContextList
   {
   public:
-    ContextList () = default;
-
     ContextList (ContextList const &) = delete;
     ContextList &operator= (ContextList const &) = delete;
     ContextList (ContextList &&) = delete;
     ContextList &operator= (ContextList &&) = delete;
+    ContextList () = default;
+
 
     /// Initialize from an array of strings.
     ContextList (CORBA::ULong len, char **ctx_list);
-
     ~ContextList ();
 
     /// Return the number of elements.

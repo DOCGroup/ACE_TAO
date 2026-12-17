@@ -9,6 +9,10 @@ public:
   explicit MessengerHandler (CORBA::ORB_ptr orb);
 
   ~MessengerHandler () override = default;
+  MessengerHandler (MessengerHandler const &) = delete;
+  MessengerHandler (MessengerHandler &&) = delete;
+  MessengerHandler &operator= (MessengerHandler const &) = delete;
+  MessengerHandler &operator= (MessengerHandler &&) = delete;
 
   void send_message (
     CORBA::Boolean ami_return_val,
@@ -23,10 +27,6 @@ public:
     return time_ > 0;
   }
 
-  MessengerHandler (MessengerHandler const &) = delete;
-  MessengerHandler (MessengerHandler &&) = delete;
-  MessengerHandler &operator= (MessengerHandler const &) = delete;
-  MessengerHandler &operator= (MessengerHandler &&) = delete;
 
 private:
   CORBA::Long time_ {};

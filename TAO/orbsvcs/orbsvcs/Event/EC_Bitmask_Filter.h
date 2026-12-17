@@ -41,6 +41,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTEvent_Serv_Export TAO_EC_Bitmask_Filter : public TAO_EC_Filter
 {
 public:
+  TAO_EC_Bitmask_Filter (TAO_EC_Bitmask_Filter const &) = delete;
+  TAO_EC_Bitmask_Filter (TAO_EC_Bitmask_Filter &&) = delete;
+  TAO_EC_Bitmask_Filter& operator= (TAO_EC_Bitmask_Filter const &) = delete;
+  TAO_EC_Bitmask_Filter& operator= (TAO_EC_Bitmask_Filter &&) = delete;
   /**
    * Constructor.
    * Events that do not satisfy:
@@ -78,12 +82,6 @@ public:
                         TAO_EC_QOS_Info const &qos_info) override;
 
   /// @}
-private:
-  TAO_EC_Bitmask_Filter (TAO_EC_Bitmask_Filter const &) = delete;
-  TAO_EC_Bitmask_Filter (TAO_EC_Bitmask_Filter &&) = delete;
-  TAO_EC_Bitmask_Filter& operator= (TAO_EC_Bitmask_Filter const &) = delete;
-  TAO_EC_Bitmask_Filter& operator= (TAO_EC_Bitmask_Filter &&) = delete;
-
 private:
   /// The bitmasks
   CORBA::ULong source_mask_;

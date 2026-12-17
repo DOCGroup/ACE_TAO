@@ -33,6 +33,10 @@ template <class ACE_LOCK>
 class TAO_Intrusive_Ref_Count_Base
 {
 public:
+  TAO_Intrusive_Ref_Count_Base (TAO_Intrusive_Ref_Count_Base const &) = delete;
+  TAO_Intrusive_Ref_Count_Base &operator= (TAO_Intrusive_Ref_Count_Base const &) = delete;
+  TAO_Intrusive_Ref_Count_Base (TAO_Intrusive_Ref_Count_Base &&) = delete;
+  TAO_Intrusive_Ref_Count_Base &operator= (TAO_Intrusive_Ref_Count_Base &&) = delete;
   virtual ~TAO_Intrusive_Ref_Count_Base ();
 
   void _add_ref ();
@@ -45,10 +49,6 @@ private:
   std::atomic<uint32_t> refcount_ {1};
 
   /// Prevent copying/assignment.
-  TAO_Intrusive_Ref_Count_Base (TAO_Intrusive_Ref_Count_Base const &) = delete;
-  TAO_Intrusive_Ref_Count_Base &operator= (TAO_Intrusive_Ref_Count_Base const &) = delete;
-  TAO_Intrusive_Ref_Count_Base (TAO_Intrusive_Ref_Count_Base &&) = delete;
-  TAO_Intrusive_Ref_Count_Base &operator= (TAO_Intrusive_Ref_Count_Base &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

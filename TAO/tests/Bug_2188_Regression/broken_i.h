@@ -37,12 +37,12 @@ class ServerAdmin_i : public virtual POA_ServerAdmin
 {
 public:
   explicit ServerAdmin_i (ArrayTest_ptr target);
+  ~ServerAdmin_i () override;
   ServerAdmin_i (ServerAdmin_i const &) = delete;
   ServerAdmin_i &operator= (ServerAdmin_i const &) = delete;
   ServerAdmin_i (ServerAdmin_i &&) = delete;
   ServerAdmin_i &operator= (ServerAdmin_i &&) = delete;
-  ~ServerAdmin_i () override;
-  ArrayTest_ptr target () override;
+  ArrayTest_ptr target() override;
 
   void shutdown () override;
 private:
@@ -71,12 +71,12 @@ private:
   CORBA::Char char_ {};
 public:
   ArrayTest_i ();
+
+  ~ArrayTest_i () override;
   ArrayTest_i (ArrayTest_i const &) = delete;
   ArrayTest_i &operator= (ArrayTest_i const &) = delete;
   ArrayTest_i (ArrayTest_i &&) = delete;
   ArrayTest_i &operator= (ArrayTest_i &&) = delete;
-
-  ~ArrayTest_i () override;
 
   ::LongArray_slice * longArrayOp (
       const ::LongArray p1,

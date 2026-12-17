@@ -10,11 +10,11 @@ class HelloWorld
   : public virtual POA_Test::HelloWorld
 {
 public:
-  HelloWorld () = default;
   HelloWorld (HelloWorld const &) = delete;
   HelloWorld (HelloWorld &&) = delete;
   HelloWorld &operator= (HelloWorld const &) = delete;
   HelloWorld &operator= (HelloWorld &&) = delete;
+  HelloWorld () = default;
   char * get_string () override;
 };
 

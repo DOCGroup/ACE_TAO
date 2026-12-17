@@ -26,8 +26,11 @@ namespace TAO
     public virtual ::CORBA::LocalObject
   {
   public:
+    CompressionManager (CompressionManager const &) = delete;
+    CompressionManager &operator= (CompressionManager const &) = delete;
+    CompressionManager (CompressionManager &&) = delete;
+    CompressionManager &operator= (CompressionManager &&) = delete;
     CompressionManager () = default;
-
     ~CompressionManager () override;
 
     void register_factory (::Compression::CompressorFactory_ptr
@@ -44,11 +47,6 @@ namespace TAO
        ::Compression::CompressionLevel compression_level) override;
 
     ::Compression::CompressorFactorySeq *get_factories () override;
-
-    CompressionManager (CompressionManager const &) = delete;
-    CompressionManager &operator= (CompressionManager const &) = delete;
-    CompressionManager (CompressionManager &&) = delete;
-    CompressionManager &operator= (CompressionManager &&) = delete;
 
   private:
     TAO_SYNCH_MUTEX mutex_;

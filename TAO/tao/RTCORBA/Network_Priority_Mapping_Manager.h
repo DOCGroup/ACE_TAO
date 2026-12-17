@@ -40,6 +40,11 @@ class TAO_RTCORBA_Export TAO_Network_Priority_Mapping_Manager :
   public virtual ::CORBA::LocalObject
 {
 public:
+  TAO_Network_Priority_Mapping_Manager () = delete;
+  TAO_Network_Priority_Mapping_Manager (TAO_Network_Priority_Mapping_Manager const &) = delete;
+  TAO_Network_Priority_Mapping_Manager &operator= (TAO_Network_Priority_Mapping_Manager const &) = delete;
+  TAO_Network_Priority_Mapping_Manager (TAO_Network_Priority_Mapping_Manager &&) = delete;
+  TAO_Network_Priority_Mapping_Manager &operator= (TAO_Network_Priority_Mapping_Manager &&) = delete;
   explicit TAO_Network_Priority_Mapping_Manager (RTCORBA::NetworkPriorityMapping * mapping);
 
   ///
@@ -73,13 +78,6 @@ protected:
   ~TAO_Network_Priority_Mapping_Manager () override;
 
 private:
-  TAO_Network_Priority_Mapping_Manager () = delete;
-  TAO_Network_Priority_Mapping_Manager (TAO_Network_Priority_Mapping_Manager const &) = delete;
-  TAO_Network_Priority_Mapping_Manager &operator= (
-    TAO_Network_Priority_Mapping_Manager const &) = delete;
-  TAO_Network_Priority_Mapping_Manager (TAO_Network_Priority_Mapping_Manager &&) = delete;
-  TAO_Network_Priority_Mapping_Manager &operator= (
-    TAO_Network_Priority_Mapping_Manager &&) = delete;
 
 private:
   std::unique_ptr<TAO_Network_Priority_Mapping> mapping_;
@@ -89,6 +87,8 @@ class TAO_RTCORBA_Export TAO_Network_Priority_Mapping_Manager_var
   : private TAO_Base_var
 {
 public:
+  TAO_Network_Priority_Mapping_Manager_var (TAO_Base_var const &rhs) = delete;
+  TAO_Network_Priority_Mapping_Manager_var &operator= (TAO_Base_var const &rhs) = delete;
   TAO_Network_Priority_Mapping_Manager_var ();
   TAO_Network_Priority_Mapping_Manager_var (TAO_Network_Priority_Mapping_Manager_ptr);
   TAO_Network_Priority_Mapping_Manager_var (TAO_Network_Priority_Mapping_Manager_var const &);
@@ -117,8 +117,6 @@ public:
 
 private:
   TAO_Network_Priority_Mapping_Manager_ptr ptr_;
-  TAO_Network_Priority_Mapping_Manager_var (TAO_Base_var const &rhs) = delete;
-  TAO_Network_Priority_Mapping_Manager_var &operator= (TAO_Base_var const &rhs) = delete;
 };
 
 class TAO_RTCORBA_Export TAO_Network_Priority_Mapping_Manager_out

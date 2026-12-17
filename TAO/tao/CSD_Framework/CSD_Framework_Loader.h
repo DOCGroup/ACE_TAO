@@ -31,8 +31,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_CSD_FW_Export TAO_CSD_Framework_Loader : public ACE_Service_Object
 {
  public:
+  TAO_CSD_Framework_Loader (TAO_CSD_Framework_Loader const &) = delete;
+  TAO_CSD_Framework_Loader &operator= (TAO_CSD_Framework_Loader const &) = delete;
+  TAO_CSD_Framework_Loader (TAO_CSD_Framework_Loader &&) = delete;
+  TAO_CSD_Framework_Loader &operator= (TAO_CSD_Framework_Loader &&) = delete;
   TAO_CSD_Framework_Loader () = default;
-
   ~TAO_CSD_Framework_Loader () override;
 
   /// Used to force the initialization of the ORB code.
@@ -41,10 +44,6 @@ class TAO_CSD_FW_Export TAO_CSD_Framework_Loader : public ACE_Service_Object
   /// Initialize the PI_Server loader hooks.
   int init (int argc, ACE_TCHAR* []) override;
 
-  TAO_CSD_Framework_Loader (TAO_CSD_Framework_Loader const &) = delete;
-  TAO_CSD_Framework_Loader &operator= (TAO_CSD_Framework_Loader const &) = delete;
-  TAO_CSD_Framework_Loader (TAO_CSD_Framework_Loader &&) = delete;
-  TAO_CSD_Framework_Loader &operator= (TAO_CSD_Framework_Loader &&) = delete;
 };
 
 ACE_STATIC_SVC_DECLARE_EXPORT (TAO_CSD_FW, TAO_CSD_Framework_Loader)

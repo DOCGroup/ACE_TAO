@@ -82,6 +82,10 @@ class ACE_InputCDR;
 class ACE_Export ACE_OutputCDR
 {
 public:
+  ACE_OutputCDR (ACE_OutputCDR const &) = delete;
+  ACE_OutputCDR &operator= (ACE_OutputCDR const &) = delete;
+  ACE_OutputCDR (ACE_OutputCDR &&) = delete;
+  ACE_OutputCDR &operator= (ACE_OutputCDR &&) = delete;
   /**
    * The Codeset translators need access to some private members to
    * efficiently marshal arrays
@@ -170,7 +174,6 @@ public:
                  size_t memcpy_tradeoff = ACE_DEFAULT_CDR_MEMCPY_TRADEOFF,
                  ACE_CDR::Octet giop_major_version = ACE_CDR_GIOP_MAJOR_VERSION,
                  ACE_CDR::Octet giop_minor_version = ACE_CDR_GIOP_MINOR_VERSION);
-
   ~ACE_OutputCDR ();
 
   /**
@@ -555,11 +558,6 @@ private:
   /// Find the message block in the chain of message blocks
   /// that the provide location locates.
   ACE_Message_Block* find (char* loc);
-
-  ACE_OutputCDR (ACE_OutputCDR const &) = delete;
-  ACE_OutputCDR &operator= (ACE_OutputCDR const &) = delete;
-  ACE_OutputCDR (ACE_OutputCDR &&) = delete;
-  ACE_OutputCDR &operator= (ACE_OutputCDR &&) = delete;
 
   ACE_CDR::Boolean write_1 (ACE_CDR::Octet const *x);
   ACE_CDR::Boolean write_2 (ACE_CDR::UShort const *x);

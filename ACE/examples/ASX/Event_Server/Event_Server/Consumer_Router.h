@@ -26,12 +26,12 @@
 class Consumer_Router : public Peer_Router
 {
 public:
-  /// Construct a router using the shared peer-router context.
-  explicit Consumer_Router (Peer_Router_Context *prc);
   Consumer_Router (Consumer_Router const &) = delete;
   Consumer_Router (Consumer_Router &&) = delete;
   Consumer_Router &operator= (Consumer_Router const &) = delete;
   Consumer_Router &operator= (Consumer_Router &&) = delete;
+  /// Construct a router using the shared peer-router context.
+  explicit Consumer_Router (Peer_Router_Context *prc);
 
 protected:
   /// @name ACE_Task hooks

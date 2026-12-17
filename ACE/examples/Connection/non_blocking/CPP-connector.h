@@ -63,12 +63,12 @@ class IPC_Client : public ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>
 {
 public:
   IPC_Client ();
-
-  ~IPC_Client () override = default;
   IPC_Client (IPC_Client const &) = delete;
   IPC_Client (IPC_Client &&) = delete;
   IPC_Client &operator= (IPC_Client const &) = delete;
   IPC_Client &operator= (IPC_Client &&) = delete;
+
+  ~IPC_Client () override = default;
   /// @name Dynamic linking hooks
   /// @{
   /// Initializes the IPC client.

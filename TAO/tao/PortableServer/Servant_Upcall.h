@@ -52,6 +52,7 @@ namespace TAO
     class TAO_PortableServer_Export Servant_Upcall
     {
     public:
+      Servant_Upcall (Servant_Upcall &&) = delete;
       friend class ::TAO_RT_Collocation_Resolver;
 
       /**
@@ -83,7 +84,6 @@ namespace TAO
       };
 
       explicit Servant_Upcall (TAO_ORB_Core *orb_core);
-
       ~Servant_Upcall ();
 
       /// Locate POA and servant.
@@ -219,7 +219,6 @@ namespace TAO
 
     private:
       Servant_Upcall (Servant_Upcall const &) = delete;
-      Servant_Upcall (Servant_Upcall &&) = delete;
       void operator= (Servant_Upcall const &) = delete;
       void operator= (Servant_Upcall &&) = delete;
     };

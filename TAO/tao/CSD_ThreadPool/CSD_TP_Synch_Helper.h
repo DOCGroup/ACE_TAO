@@ -34,6 +34,10 @@ namespace TAO
     class TAO_CSD_TP_Export TP_Synch_Helper
     {
     public:
+      TP_Synch_Helper (TP_Synch_Helper const &) = delete;
+      TP_Synch_Helper &operator= (TP_Synch_Helper const &) = delete;
+      TP_Synch_Helper (TP_Synch_Helper &&) = delete;
+      TP_Synch_Helper &operator= (TP_Synch_Helper &&) = delete;
       /// Starts in the PENDING state.
       TP_Synch_Helper();
 
@@ -52,11 +56,6 @@ namespace TAO
       /// Change the state of this helper to CANCELLED, which will cause
       /// wait_while_pending() to unblock.
       void cancelled();
-
-      TP_Synch_Helper (TP_Synch_Helper const &) = delete;
-      TP_Synch_Helper &operator= (TP_Synch_Helper const &) = delete;
-      TP_Synch_Helper (TP_Synch_Helper &&) = delete;
-      TP_Synch_Helper &operator= (TP_Synch_Helper &&) = delete;
 
     private:
       /// Enumeration Type for all possible states of this helper object.

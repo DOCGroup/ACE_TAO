@@ -40,7 +40,6 @@ class ETCL_Parser_Export ETCL_Interpreter
 {
 protected:
   ETCL_Interpreter ();
-
   virtual ~ETCL_Interpreter ();
 
   ETCL_Interpreter (ETCL_Interpreter const &) = delete;
@@ -83,7 +82,6 @@ class Lex_String_Input
 {
 public:
   Lex_String_Input () = delete;
-
   /// Reset the lex input.
   static void reset (char const *input_string);
 

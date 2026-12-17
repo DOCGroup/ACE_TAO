@@ -19,12 +19,12 @@ class TX_Object_i : public virtual POA_TX_Object
 public:
   explicit TX_Object_i (CORBA::ORB_ptr orb);
 
+
+  ~TX_Object_i () override = default;
   TX_Object_i (TX_Object_i const &) = delete;
   TX_Object_i (TX_Object_i &&) = delete;
   TX_Object_i &operator= (TX_Object_i const &) = delete;
   TX_Object_i &operator= (TX_Object_i &&) = delete;
-
-  ~TX_Object_i () override = default;
 
   void send (DataSeq const & data) override;
 

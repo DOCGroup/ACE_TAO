@@ -41,6 +41,10 @@
 class TAO_RTKokyuEvent_Export TAO_EC_Kokyu_Filter : public TAO_EC_Filter
 {
 public:
+  TAO_EC_Kokyu_Filter (TAO_EC_Kokyu_Filter const &) = delete;
+  TAO_EC_Kokyu_Filter (TAO_EC_Kokyu_Filter &&) = delete;
+  TAO_EC_Kokyu_Filter& operator= (TAO_EC_Kokyu_Filter const &) = delete;
+  TAO_EC_Kokyu_Filter& operator= (TAO_EC_Kokyu_Filter &&) = delete;
   /**
    * Constructor.
    * It assumes ownership of the @a body, makes a copy of the other
@@ -78,11 +82,6 @@ public:
 
   /// @}
 private:
-  TAO_EC_Kokyu_Filter (TAO_EC_Kokyu_Filter const &) = delete;
-  TAO_EC_Kokyu_Filter (TAO_EC_Kokyu_Filter &&) = delete;
-  TAO_EC_Kokyu_Filter& operator= (TAO_EC_Kokyu_Filter const &) = delete;
-  TAO_EC_Kokyu_Filter& operator= (TAO_EC_Kokyu_Filter &&) = delete;
-
   /// Initialize our RT_Info handle and dependencies
   void init_rt_info ();
 

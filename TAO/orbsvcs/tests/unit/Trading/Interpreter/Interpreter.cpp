@@ -12,11 +12,11 @@ class Literal_Visitor: public TAO_Constraint_Visitor
 public:
   explicit Literal_Visitor (Literal_Interpreter<T> * const interp);
   ~Literal_Visitor () override = default;
-
   Literal_Visitor (Literal_Visitor const &) = delete;
   Literal_Visitor (Literal_Visitor &&) = delete;
   Literal_Visitor &operator= (Literal_Visitor const &) = delete;
   Literal_Visitor &operator= (Literal_Visitor &&) = delete;
+
 
   int visit_constraint (TAO_Unary_Constraint *) override;
 

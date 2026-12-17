@@ -59,7 +59,6 @@ public:
   using Collection = TAO_ESF_Copy_On_Write_Collection<COLLECTION, ITERATOR>;
   TAO_ESF_Copy_On_Write_Read_Guard (ACE_LOCK &mutex,
                                     Collection *&collection);
-
   ~TAO_ESF_Copy_On_Write_Read_Guard ();
 
   TAO_ESF_Copy_On_Write_Read_Guard (TAO_ESF_Copy_On_Write_Read_Guard const &) = delete;
@@ -92,13 +91,12 @@ public:
                                      int &pending_writes,
                                      bool &writing_flag,
                                      Collection*& collection);
-
   ~TAO_ESF_Copy_On_Write_Write_Guard ();
-
   TAO_ESF_Copy_On_Write_Write_Guard (TAO_ESF_Copy_On_Write_Write_Guard const &) = delete;
   TAO_ESF_Copy_On_Write_Write_Guard (TAO_ESF_Copy_On_Write_Write_Guard &&) = delete;
   TAO_ESF_Copy_On_Write_Write_Guard &operator= (TAO_ESF_Copy_On_Write_Write_Guard const &) = delete;
   TAO_ESF_Copy_On_Write_Write_Guard &operator= (TAO_ESF_Copy_On_Write_Write_Guard &&) = delete;
+
 
   Collection *copy;
 
@@ -126,13 +124,12 @@ public:
   using Read_Guard = TAO_ESF_Copy_On_Write_Read_Guard<COLLECTION, ITERATOR, ACE_SYNCH_MUTEX_T>;
   using Write_Guard = TAO_ESF_Copy_On_Write_Write_Guard<COLLECTION, ITERATOR, ACE_SYNCH_USE>;
   TAO_ESF_Copy_On_Write ();
-
   ~TAO_ESF_Copy_On_Write () override;
-
   TAO_ESF_Copy_On_Write (TAO_ESF_Copy_On_Write const &) = delete;
   TAO_ESF_Copy_On_Write (TAO_ESF_Copy_On_Write &&) = delete;
   TAO_ESF_Copy_On_Write &operator= (TAO_ESF_Copy_On_Write const &) = delete;
   TAO_ESF_Copy_On_Write &operator= (TAO_ESF_Copy_On_Write &&) = delete;
+
 
   /// @name The TAO_ESF_Proxy methods
   /// @{

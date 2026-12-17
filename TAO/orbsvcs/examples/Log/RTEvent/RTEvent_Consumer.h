@@ -26,12 +26,12 @@
 class Consumer : public POA_RtecEventComm::PushConsumer
 {
 public:
-  Consumer () = default;
-
   Consumer (Consumer const &) = delete;
   Consumer (Consumer &&) = delete;
   Consumer &operator= (Consumer const &) = delete;
   Consumer &operator= (Consumer &&) = delete;
+  Consumer () = default;
+
 
   /// Run the test.
   int run (int argc, ACE_TCHAR *argv[]);

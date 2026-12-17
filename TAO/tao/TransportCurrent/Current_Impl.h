@@ -35,15 +35,15 @@ namespace TAO
     class TAO_Transport_Current_Export Current_Impl
       : public virtual Current
       , public virtual ::CORBA::LocalObject
-    {
-    public:
-      Current_Impl (TAO_ORB_Core *core, size_t tss_slot_id);
+      {
+      public:
+        Current_Impl () = delete;
+        Current_Impl (Current_Impl const &) = delete;
+        Current_Impl &operator= (Current_Impl const &) = delete;
+        Current_Impl (Current_Impl &&) = delete;
+        Current_Impl &operator= (Current_Impl &&) = delete;
+        Current_Impl (TAO_ORB_Core* core, size_t tss_slot_id);
 
-      Current_Impl () = delete;
-      Current_Impl (Current_Impl const &) = delete;
-      Current_Impl (Current_Impl &&) = delete;
-      Current_Impl &operator= (Current_Impl const &) = delete;
-      Current_Impl &operator= (Current_Impl &&) = delete;
 
       /// Methods exposed by the PortableInterceptor::Current interface.
       CORBA::Long id () override;

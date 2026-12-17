@@ -28,11 +28,11 @@ class Subscribe
 {
 public:
   Subscribe () = default;
+  ~Subscribe ();
   Subscribe (Subscribe const &) = delete;
   Subscribe &operator= (Subscribe const &) = delete;
   Subscribe (Subscribe &&) = delete;
   Subscribe &operator= (Subscribe &&) = delete;
-  ~Subscribe ();
 
   /// Init the Client.
   void init (int argc, ACE_TCHAR *argv []);

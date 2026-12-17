@@ -23,6 +23,10 @@ enum class Baseline_Yield_Method
 class ACE_Svc_Export Baseline_Test_Base : public Benchmark_Base
 {
 public:
+  Baseline_Test_Base (Baseline_Test_Base const &) = delete;
+  Baseline_Test_Base (Baseline_Test_Base &&) = delete;
+  Baseline_Test_Base &operator= (Baseline_Test_Base const &) = delete;
+  Baseline_Test_Base &operator= (Baseline_Test_Base &&) = delete;
   enum class Lock_Type
   {
     lock,
@@ -30,10 +34,6 @@ public:
     write_lock
   };
 
-  Baseline_Test_Base (Baseline_Test_Base const &) = delete;
-  Baseline_Test_Base (Baseline_Test_Base &&) = delete;
-  Baseline_Test_Base &operator= (Baseline_Test_Base const &) = delete;
-  Baseline_Test_Base &operator= (Baseline_Test_Base &&) = delete;
 
   /// Initializes the baseline test.
   int init (int argc, ACE_TCHAR *argv[]) override;
@@ -79,11 +79,11 @@ class ACE_Svc_Export Baseline_Test_Options
 public:
   friend class Baseline_Test;
 
+
   Baseline_Test_Options (Baseline_Test_Options const &) = delete;
   Baseline_Test_Options (Baseline_Test_Options &&) = delete;
   Baseline_Test_Options &operator= (Baseline_Test_Options const &) = delete;
   Baseline_Test_Options &operator= (Baseline_Test_Options &&) = delete;
-
   Baseline_Test_Options () = default;
 
   int parse_args (int argc, ACE_TCHAR *argv[]);
@@ -128,12 +128,12 @@ extern Baseline_Test_Options baseline_options;
 class ACE_Svc_Export Baseline_Test : public Benchmark_Method_Base
 {
 public:
+
+  Baseline_Test ();
   Baseline_Test (Baseline_Test const &) = delete;
   Baseline_Test (Baseline_Test &&) = delete;
   Baseline_Test &operator= (Baseline_Test const &) = delete;
   Baseline_Test &operator= (Baseline_Test &&) = delete;
-
-  Baseline_Test ();
   int init (int argc, ACE_TCHAR *argv[]) override;
   int pre_run_test (Benchmark_Base *bp) override;
   int run_test () override;

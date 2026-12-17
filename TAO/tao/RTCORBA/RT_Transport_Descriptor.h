@@ -33,6 +33,7 @@ class TAO_RTCORBA_Export TAO_RT_Transport_Descriptor
   : public TAO_Transport_Descriptor_Interface
 {
 public:
+  TAO_RT_Transport_Descriptor () = delete;
   explicit TAO_RT_Transport_Descriptor (TAO_Endpoint *endpoint,
                                         CORBA::Boolean flag = false);
 
@@ -57,7 +58,6 @@ public:
   /// @}
 
 private:
-  TAO_RT_Transport_Descriptor () = delete;
   TAO_RT_Transport_Descriptor (TAO_RT_Transport_Descriptor const &) = delete;
   TAO_RT_Transport_Descriptor &operator= (TAO_RT_Transport_Descriptor const &) = delete;
   TAO_RT_Transport_Descriptor (TAO_RT_Transport_Descriptor &&) = delete;

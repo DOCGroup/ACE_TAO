@@ -10,10 +10,10 @@ class HelloAgain : public virtual POA_Test::HelloAgain
 public:
   HelloAgain (CORBA::ORB_ptr orb,
               ACE_thread_t thr_id);
-  HelloAgain (HelloAgain const &) = delete;
-  HelloAgain (HelloAgain &&) = delete;
-  HelloAgain &operator= (HelloAgain const &) = delete;
-  HelloAgain &operator= (HelloAgain &&) = delete;
+    HelloAgain (HelloAgain const &) = delete;
+    HelloAgain (HelloAgain &&) = delete;
+    HelloAgain &operator= (HelloAgain const &) = delete;
+    HelloAgain &operator= (HelloAgain &&) = delete;
 
   /// @name Skeleton methods
   /// @{

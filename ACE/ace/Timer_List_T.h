@@ -80,6 +80,8 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY = ACE_
 class ACE_Timer_List_T : public ACE_Timer_Queue_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>
 {
 public:
+  ACE_Timer_List_T (ACE_Timer_List_T const &) = delete;
+  ACE_Timer_List_T &operator= (ACE_Timer_List_T const &) = delete;
   /// Type of iterator
   using Iterator = ACE_Timer_List_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>;
 
@@ -97,15 +99,11 @@ public:
    * default FUNCTOR will be created.  @a freelist is the freelist of
    * timer nodes.  If nullptr, then a default freelist will be created.
    */
-  ACE_Timer_List_T (FUNCTOR *upcall_functor = nullptr, FreeList *freelist = nullptr,
-                             TIME_POLICY const &time_policy = TIME_POLICY());
-
-  ACE_Timer_List_T (ACE_Timer_List_T const &) = delete;
-  ACE_Timer_List_T (ACE_Timer_List_T &&) = delete;
-  ACE_Timer_List_T &operator= (ACE_Timer_List_T const &) = delete;
-  ACE_Timer_List_T &operator= (ACE_Timer_List_T &&) = delete;
-
+  ACE_Timer_List_T (FUNCTOR* upcall_functor = nullptr, FreeList* freelist = nullptr,
+                    TIME_POLICY const & time_policy = TIME_POLICY());
   ~ACE_Timer_List_T () override;
+  ACE_Timer_List_T (ACE_Timer_List_T &&) = delete;
+  ACE_Timer_List_T &operator= (ACE_Timer_List_T &&) = delete;
 
   /// True if queue is empty, else false.
   bool is_empty () const override;

@@ -44,13 +44,12 @@ namespace ACE
               Context (ACE_SSL_Context* ssl_ctx,
                        bool release = false,
                        ACE::INet::SSL_CallbackManager* ssl_cbmngr = nullptr);
-
               ~Context ();
-
-              Context (Context const &) = delete;
               Context (Context &&) = delete;
               Context &operator= (Context const &) = delete;
               Context &operator= (Context &&) = delete;
+
+              Context (Context const &) = delete;
 
               explicit operator bool () const;
 

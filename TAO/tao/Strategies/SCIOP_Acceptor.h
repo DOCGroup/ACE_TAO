@@ -42,8 +42,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Strategies_Export TAO_SCIOP_Acceptor : public TAO_Acceptor
 {
 public:
+  TAO_SCIOP_Acceptor (TAO_SCIOP_Acceptor const &) = delete;
+  TAO_SCIOP_Acceptor &operator= (TAO_SCIOP_Acceptor const &) = delete;
+  TAO_SCIOP_Acceptor (TAO_SCIOP_Acceptor &&) = delete;
+  TAO_SCIOP_Acceptor &operator= (TAO_SCIOP_Acceptor &&) = delete;
   TAO_SCIOP_Acceptor ();
-
   ~TAO_SCIOP_Acceptor ();
 
   /// @@ Helper method for the implementation repository, should go
@@ -196,11 +199,6 @@ protected:
   TAO_ORB_Core *orb_core_ {};
 
 private:
-  TAO_SCIOP_Acceptor (TAO_SCIOP_Acceptor const &) = delete;
-  TAO_SCIOP_Acceptor &operator= (TAO_SCIOP_Acceptor const &) = delete;
-  TAO_SCIOP_Acceptor (TAO_SCIOP_Acceptor &&) = delete;
-  TAO_SCIOP_Acceptor &operator= (TAO_SCIOP_Acceptor &&) = delete;
-
   /// the concrete acceptor, as a pointer to it's base class.
   TAO_SCIOP_BASE_ACCEPTOR base_acceptor_;
 

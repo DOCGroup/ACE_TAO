@@ -34,6 +34,7 @@ template<class T, class C = void>
 class ACE_Node
 {
 public:
+  ACE_Node &operator= (ACE_Node const &) = delete;
   friend class ACE_Unbounded_Queue<T>;
   friend class ACE_Unbounded_Queue_Iterator<T>;
   friend class ACE_Unbounded_Queue_Const_Iterator<T>;
@@ -44,11 +45,10 @@ public:
   friend class ACE_Unbounded_Stack_Iterator<T>;
 
   ~ACE_Node () = default;
+  ACE_Node (ACE_Node &&) = delete;
+  ACE_Node &operator= (ACE_Node &&) = delete;
 
   ACE_Node (ACE_Node const &) = delete;
-  ACE_Node (ACE_Node &&) = delete;
-  ACE_Node &operator= (ACE_Node const &) = delete;
-  ACE_Node &operator= (ACE_Node &&) = delete;
 
   ACE_ALLOC_HOOK_DECLARE;
 

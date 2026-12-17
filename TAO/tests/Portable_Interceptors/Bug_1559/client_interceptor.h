@@ -21,6 +21,10 @@ class Echo_Client_Request_Interceptor
     public virtual ::CORBA::LocalObject
 {
 public:
+  Echo_Client_Request_Interceptor (Echo_Client_Request_Interceptor const &) = delete;
+  Echo_Client_Request_Interceptor (Echo_Client_Request_Interceptor &&) = delete;
+  Echo_Client_Request_Interceptor &operator= (Echo_Client_Request_Interceptor const &) = delete;
+  Echo_Client_Request_Interceptor &operator= (Echo_Client_Request_Interceptor &&) = delete;
   explicit Echo_Client_Request_Interceptor (char const *orb_id);
 
   ~Echo_Client_Request_Interceptor () override = default;
@@ -40,10 +44,6 @@ public:
 
   void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  Echo_Client_Request_Interceptor (Echo_Client_Request_Interceptor const &) = delete;
-  Echo_Client_Request_Interceptor (Echo_Client_Request_Interceptor &&) = delete;
-  Echo_Client_Request_Interceptor &operator= (Echo_Client_Request_Interceptor const &) = delete;
-  Echo_Client_Request_Interceptor &operator= (Echo_Client_Request_Interceptor &&) = delete;
 
 private:
   char const *const myname_ { "Echo_Client_Interceptor" };

@@ -20,6 +20,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_IORManip_Export TAO_IORManip_Loader : public TAO_Object_Loader
 {
 public:
+  TAO_IORManip_Loader (TAO_IORManip_Loader const &) = delete;
+  TAO_IORManip_Loader &operator= (TAO_IORManip_Loader const &) = delete;
+  TAO_IORManip_Loader (TAO_IORManip_Loader &&) = delete;
+  TAO_IORManip_Loader &operator= (TAO_IORManip_Loader &&) = delete;
   TAO_IORManip_Loader ();
 
   /// Creates a IORManip factory and returns it.
@@ -29,11 +33,6 @@ public:
 
   /// Used to force the initialization of the ORB code.
   static int Initializer ();
-
-  TAO_IORManip_Loader (TAO_IORManip_Loader const &) = delete;
-  TAO_IORManip_Loader &operator= (TAO_IORManip_Loader const &) = delete;
-  TAO_IORManip_Loader (TAO_IORManip_Loader &&) = delete;
-  TAO_IORManip_Loader &operator= (TAO_IORManip_Loader &&) = delete;
 };
 
 static int

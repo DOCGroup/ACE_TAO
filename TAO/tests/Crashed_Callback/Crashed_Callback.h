@@ -10,6 +10,10 @@ class Crashed_Callback
 {
 public:
   Crashed_Callback () = default;
+  Crashed_Callback (Crashed_Callback const&) = delete;
+  Crashed_Callback (Crashed_Callback&&) = delete;
+  Crashed_Callback& operator= (Crashed_Callback const&) = delete;
+  Crashed_Callback& operator= (Crashed_Callback&&) = delete;
 
   /// @name Skeleton methods
   /// @{
@@ -20,10 +24,6 @@ public:
   void test_oneway () override;
   /// @}
 
-  Crashed_Callback (Crashed_Callback const&) = delete;
-  Crashed_Callback (Crashed_Callback&&) = delete;
-  Crashed_Callback& operator= (Crashed_Callback const&) = delete;
-  Crashed_Callback& operator= (Crashed_Callback&&) = delete;
 };
 
 #include /**/ "ace/post.h"

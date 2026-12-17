@@ -48,6 +48,10 @@ namespace TAO
       : public Strategy_Base
     {
     public:
+      TP_Strategy (TP_Strategy const &) = delete;
+      TP_Strategy &operator= (TP_Strategy const &) = delete;
+      TP_Strategy (TP_Strategy &&) = delete;
+      TP_Strategy &operator= (TP_Strategy &&) = delete;
       explicit TP_Strategy(Thread_Counter num_threads = 1,
                            bool serialize_servants = true);
 
@@ -89,10 +93,6 @@ namespace TAO
       /// This is requested on the user application level.
       void cancel_requests(PortableServer::Servant servant);
 
-      TP_Strategy (TP_Strategy const &) = delete;
-      TP_Strategy &operator= (TP_Strategy const &) = delete;
-      TP_Strategy (TP_Strategy &&) = delete;
-      TP_Strategy &operator= (TP_Strategy &&) = delete;
 
     protected:
       /// Handle the dispatching of a remote request.

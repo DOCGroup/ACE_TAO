@@ -19,12 +19,12 @@ class Server_Task : public ACE_Task_Base
 {
 public:
   explicit Server_Task (CORBA::ORB_ptr orb);
-  int svc () override;
-
   Server_Task (Server_Task const &) = delete;
   Server_Task (Server_Task &&) = delete;
   Server_Task &operator= (Server_Task const &) = delete;
   Server_Task &operator= (Server_Task &&) = delete;
+  int svc () override;
+
 
 private:
   CORBA::ORB_var orb_;

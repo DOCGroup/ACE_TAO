@@ -71,6 +71,10 @@ static ACE_hrtime_t starttime {};
 class High_Priority_Task : public ACE_Task<ACE_SYNCH>
 {
 public:
+  High_Priority_Task (High_Priority_Task const &) = delete;
+  High_Priority_Task &operator= (High_Priority_Task const &) = delete;
+  High_Priority_Task (High_Priority_Task &&) = delete;
+  High_Priority_Task &operator= (High_Priority_Task &&) = delete;
   High_Priority_Task ();
   ~High_Priority_Task () override = default;
 
@@ -87,10 +91,6 @@ private:
   int priority_;
   std::atomic<bool> done_ {};
   std::unique_ptr<u_long[]> time_;
-  High_Priority_Task (High_Priority_Task const &) = delete;
-  High_Priority_Task &operator= (High_Priority_Task const &) = delete;
-  High_Priority_Task (High_Priority_Task &&) = delete;
-  High_Priority_Task &operator= (High_Priority_Task &&) = delete;
 };
 
 High_Priority_Task::High_Priority_Task ()
@@ -189,6 +189,10 @@ High_Priority_Task::print_times () const
 class Low_Priority_Task : public ACE_Task<ACE_SYNCH>
 {
 public:
+  Low_Priority_Task (Low_Priority_Task const &) = delete;
+  Low_Priority_Task &operator= (Low_Priority_Task const &) = delete;
+  Low_Priority_Task (Low_Priority_Task &&) = delete;
+  Low_Priority_Task &operator= (Low_Priority_Task &&) = delete;
   Low_Priority_Task () = delete;
   explicit Low_Priority_Task (High_Priority_Task const&);
 
@@ -201,10 +205,6 @@ public:
 private:
   int priority_;
   High_Priority_Task const& high_priority_task_;
-  Low_Priority_Task (Low_Priority_Task const &) = delete;
-  Low_Priority_Task &operator= (Low_Priority_Task const &) = delete;
-  Low_Priority_Task (Low_Priority_Task &&) = delete;
-  Low_Priority_Task &operator= (Low_Priority_Task &&) = delete;
 };
 
 Low_Priority_Task::Low_Priority_Task (

@@ -52,6 +52,10 @@ namespace TAO
         public virtual ::CORBA::LocalObject
     {
     public:
+      CredentialsCurator (CredentialsCurator const &) = delete;
+      CredentialsCurator (CredentialsCurator &&) = delete;
+      CredentialsCurator &operator= (CredentialsCurator const &) = delete;
+      CredentialsCurator &operator= (CredentialsCurator &&) = delete;
       using _ptr_type = CredentialsCurator_ptr;
       using _var_type = CredentialsCurator_var;
       using _out_type = CredentialsCurator_out;
@@ -74,10 +78,6 @@ namespace TAO
 
       CredentialsCurator ();
 
-      CredentialsCurator (CredentialsCurator const &) = delete;
-      CredentialsCurator (CredentialsCurator &&) = delete;
-      CredentialsCurator &operator= (CredentialsCurator const &) = delete;
-      CredentialsCurator &operator= (CredentialsCurator &&) = delete;
 
       static CredentialsCurator_ptr _duplicate (CredentialsCurator_ptr obj);
       static CredentialsCurator_ptr _nil ();

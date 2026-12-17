@@ -30,11 +30,11 @@ public:
   Supplier_Input_Handler () = default;
 
   ~Supplier_Input_Handler () override;
-
   Supplier_Input_Handler (Supplier_Input_Handler const &) = delete;
   Supplier_Input_Handler &operator= (Supplier_Input_Handler const &) = delete;
   Supplier_Input_Handler (Supplier_Input_Handler &&) = delete;
   Supplier_Input_Handler &operator= (Supplier_Input_Handler &&) = delete;
+
 
   /// Initialization.
   int initialize (Notifier_Handler *);

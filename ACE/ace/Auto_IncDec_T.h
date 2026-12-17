@@ -34,9 +34,9 @@ class ACE_Auto_IncDec
 {
 public:
   ACE_Auto_IncDec () = delete;
+  ACE_Auto_IncDec &operator= (ACE_Auto_IncDec const &) = delete;
   ACE_Auto_IncDec (ACE_Auto_IncDec const &) = delete;
   ACE_Auto_IncDec (ACE_Auto_IncDec &&) = delete;
-  ACE_Auto_IncDec &operator= (ACE_Auto_IncDec const &) = delete;
   ACE_Auto_IncDec &operator= (ACE_Auto_IncDec &&) = delete;
 
   /// Implicitly increment the counter.

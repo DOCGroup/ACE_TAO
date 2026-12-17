@@ -17,7 +17,6 @@ public:
   MyCommand (MyCommand &&) = delete;
   MyCommand &operator= (MyCommand const &) = delete;
   MyCommand &operator= (MyCommand &&) = delete;
-
   int execute () override;
   int executions () const { return this->executions_; }
 

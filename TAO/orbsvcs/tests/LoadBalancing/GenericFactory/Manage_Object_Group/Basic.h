@@ -22,6 +22,10 @@ public:
          CORBA::ORB_ptr orb,
          CORBA::Short num,
          std::string const &loc);
+  Basic (Basic const &) = delete;
+  Basic (Basic &&) = delete;
+  Basic &operator= (Basic const &) = delete;
+  Basic &operator= (Basic &&) = delete;
 
   char* get_string () override;
 
@@ -31,10 +35,6 @@ public:
 
   CORBA::Short number () const;
 
-  Basic (Basic const &) = delete;
-  Basic (Basic &&) = delete;
-  Basic &operator= (Basic const &) = delete;
-  Basic &operator= (Basic &&) = delete;
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

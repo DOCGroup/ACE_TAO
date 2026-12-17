@@ -22,6 +22,10 @@
 class TAO_FT_Naming_Service
 {
 public:
+  TAO_FT_Naming_Service (TAO_FT_Naming_Service const &) = delete;
+  TAO_FT_Naming_Service (TAO_FT_Naming_Service &&) = delete;
+  TAO_FT_Naming_Service & operator= (TAO_FT_Naming_Service const &) = delete;
+  TAO_FT_Naming_Service & operator= (TAO_FT_Naming_Service &&) = delete;
   TAO_FT_Naming_Service () = default;
 
   TAO_FT_Naming_Service (int argc, ACE_TCHAR * argv[]);
@@ -39,12 +43,6 @@ public:
   virtual void shutdown ();
 
   virtual ~TAO_FT_Naming_Service () = default;
-
-private:
-  TAO_FT_Naming_Service (TAO_FT_Naming_Service const &) = delete;
-  TAO_FT_Naming_Service (TAO_FT_Naming_Service &&) = delete;
-  TAO_FT_Naming_Service & operator= (TAO_FT_Naming_Service const &) = delete;
-  TAO_FT_Naming_Service & operator= (TAO_FT_Naming_Service &&) = delete;
 
 protected:
   /// Parse the command line arguments to find

@@ -45,8 +45,12 @@ class TAO_Adapter;
 class TAO_Export TAO_Adapter_Registry
 {
 public:
+  TAO_Adapter_Registry () = delete;
+  TAO_Adapter_Registry (TAO_Adapter_Registry const &) = delete;
+  TAO_Adapter_Registry &operator= (TAO_Adapter_Registry const &) = delete;
+  TAO_Adapter_Registry (TAO_Adapter_Registry &&) = delete;
+  TAO_Adapter_Registry &operator= (TAO_Adapter_Registry &&) = delete;
   explicit TAO_Adapter_Registry (TAO_ORB_Core *);
-
   ~TAO_Adapter_Registry ();
 
   /**
@@ -87,11 +91,6 @@ public:
   TAO_Adapter *find_adapter (char const *name) const;
 
 private:
-  TAO_Adapter_Registry () = delete;
-  TAO_Adapter_Registry (TAO_Adapter_Registry const &) = delete;
-  TAO_Adapter_Registry &operator= (TAO_Adapter_Registry const &) = delete;
-  TAO_Adapter_Registry (TAO_Adapter_Registry &&) = delete;
-  TAO_Adapter_Registry &operator= (TAO_Adapter_Registry &&) = delete;
 
   using adapter_type = std::unique_ptr<TAO_Adapter>;
   using adapter_container_type = std::vector<adapter_type>;

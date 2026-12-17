@@ -75,7 +75,6 @@ public:
                        size_t env_buf_len = ENVIRONMENT_BUFFER,
                        size_t max_env_args = MAX_ENVIRONMENT_ARGS,
                        size_t max_cmdline_args = MAX_COMMAND_LINE_OPTIONS);
-
   ~ACE_Process_Options ();
   ACE_Process_Options (ACE_Process_Options const &) = delete;
   ACE_Process_Options (ACE_Process_Options &&) = delete;
@@ -513,16 +512,15 @@ protected:
 class ACE_Export ACE_Process
 {
 public:
+  ACE_Process (ACE_Process const &) = delete;
+  ACE_Process &operator= (ACE_Process const &) = delete;
+  ACE_Process (ACE_Process &&) = delete;
+  ACE_Process &operator= (ACE_Process &&) = delete;
   friend class ACE_Process_Manager;
 
   /// Default construction.  Use ACE_Process::spawn() to start a process.
   ACE_Process ();
-
   virtual ~ACE_Process ();
-  ACE_Process (ACE_Process const &) = delete;
-  ACE_Process (ACE_Process &&) = delete;
-  ACE_Process &operator= (ACE_Process const &) = delete;
-  ACE_Process &operator= (ACE_Process &&) = delete;
 
   /**
    * Called back from spawn() just before spawning the child.  If this

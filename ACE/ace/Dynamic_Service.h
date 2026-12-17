@@ -35,6 +35,11 @@ template <class TYPE>
 class ACE_Dynamic_Service : public ACE_Dynamic_Service_Base
 {
 public:
+  ACE_Dynamic_Service (ACE_Dynamic_Service &&) = delete;
+  ACE_Dynamic_Service &operator= (ACE_Dynamic_Service &&) = delete;
+  ACE_Dynamic_Service () = delete;
+  ACE_Dynamic_Service (ACE_Dynamic_Service const &) = delete;
+  ACE_Dynamic_Service &operator= (ACE_Dynamic_Service const &) = delete;
   /// Return instance using @a name to search the Service_Repository.
   static TYPE *instance (ACE_TCHAR const *name);
   static TYPE *instance (ACE_TCHAR const *name, bool no_global);
@@ -56,13 +61,6 @@ public:
   static TYPE *instance (ACE_Service_Gestalt const *repo,
                          ACE_ANTI_TCHAR const *name, bool no_global);
 #endif  // ACE_USES_WCHAR
-
-private:
-  ACE_Dynamic_Service () = delete;
-  ACE_Dynamic_Service (ACE_Dynamic_Service const &) = delete;
-  ACE_Dynamic_Service (ACE_Dynamic_Service &&) = delete;
-  ACE_Dynamic_Service &operator= (ACE_Dynamic_Service const &) = delete;
-  ACE_Dynamic_Service &operator= (ACE_Dynamic_Service &&) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

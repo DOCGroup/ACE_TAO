@@ -138,13 +138,12 @@ public:
   ACE_QoS_Decorator (ACE_Event_Handler *event_handler,
                      ACE_QoS_Session *qos_session,
                      ACE_Reactor *reactor = ACE_Reactor::instance ());
-
   ~ACE_QoS_Decorator () override;
-
   ACE_QoS_Decorator (ACE_QoS_Decorator const &) = delete;
   ACE_QoS_Decorator &operator= (ACE_QoS_Decorator const &) = delete;
   ACE_QoS_Decorator (ACE_QoS_Decorator &&) = delete;
   ACE_QoS_Decorator &operator= (ACE_QoS_Decorator &&) = delete;
+
 
   /// Calls the base class get_handle ().
   ACE_HANDLE get_handle () const override;

@@ -34,12 +34,12 @@ public:
   /// Execute the test code. @c root_context is the context to assume
   /// as the root for all tests operations.
   virtual ~Naming_Test () = default;
-  virtual int execute (TAO_Naming_Client &root_context) = 0;
-
   Naming_Test (Naming_Test const &) = delete;
   Naming_Test &operator= (Naming_Test const &) = delete;
   Naming_Test (Naming_Test &&) = delete;
   Naming_Test &operator= (Naming_Test &&) = delete;
+  virtual int execute (TAO_Naming_Client &root_context) = 0;
+
 
 protected:
   explicit Naming_Test (PortableServer::POA_ptr poa);
@@ -327,6 +327,10 @@ class CosNaming_Client
 {
 public:
   CosNaming_Client () = default;
+  CosNaming_Client (CosNaming_Client const &) = delete;
+  CosNaming_Client &operator= (CosNaming_Client const &) = delete;
+  CosNaming_Client (CosNaming_Client &&) = delete;
+  CosNaming_Client &operator= (CosNaming_Client &&) = delete;
 
   /// Execute client example code.
   int run ();
@@ -334,10 +338,6 @@ public:
   /// Initialize the client communication endpoint with server.
   int init (int argc, ACE_TCHAR **argv);
 
-  CosNaming_Client (CosNaming_Client const &) = delete;
-  CosNaming_Client &operator= (CosNaming_Client const &) = delete;
-  CosNaming_Client (CosNaming_Client &&) = delete;
-  CosNaming_Client &operator= (CosNaming_Client &&) = delete;
 
   /// @name Symbolic ids
   /// @{

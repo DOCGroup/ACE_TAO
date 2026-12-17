@@ -10,6 +10,10 @@ class CSD_TP_Foo_B_Export Foo_B_i : public virtual POA_Foo_B
   public:
     Foo_B_i();
     ~Foo_B_i() override = default;
+    Foo_B_i (Foo_B_i const &) = delete;
+    Foo_B_i (Foo_B_i &&) = delete;
+    Foo_B_i & operator= (Foo_B_i const &) = delete;
+    Foo_B_i & operator= (Foo_B_i &&) = delete;
 
     void op1() override;
 
@@ -49,10 +53,6 @@ class CSD_TP_Foo_B_Export Foo_B_i : public virtual POA_Foo_B
 
     void gather_stats (Foo_B_Statistics& stats);
 
-    Foo_B_i (Foo_B_i const &) = delete;
-    Foo_B_i (Foo_B_i &&) = delete;
-    Foo_B_i & operator= (Foo_B_i const &) = delete;
-    Foo_B_i & operator= (Foo_B_i &&) = delete;
 
   private:
     LongVector in_long_ [16];

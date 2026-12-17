@@ -56,6 +56,11 @@ namespace IOP
 class TAO_Export TAO_Stub
 {
 public:
+  TAO_Stub () = delete;
+  TAO_Stub (TAO_Stub const &) = delete;
+  TAO_Stub (TAO_Stub &&) = delete;
+  TAO_Stub &operator= (TAO_Stub const &) = delete;
+  TAO_Stub &operator= (TAO_Stub &&) = delete;
 #if (TAO_HAS_CORBA_MESSAGING == 1)
   /**
    * Returns the effective policy if @a type is a known client-exposed
@@ -95,7 +100,6 @@ public:
   // Our Constructors ...
 
   /// Construct from a repository ID and a list of profiles.
-  TAO_Stub () = delete;
   TAO_Stub (char const *repository_id,
             TAO_MProfile const &profiles,
             TAO_ORB_Core *orb_core);
@@ -300,12 +304,6 @@ private:
   /// THREAD-SAFE Create the IOR info
   void get_profile_ior_info (TAO_MProfile &profile,
                              std::unique_ptr<IOP::IOR> &ior_info);
-
-private:
-  TAO_Stub (TAO_Stub const &) = delete;
-  TAO_Stub (TAO_Stub &&) = delete;
-  TAO_Stub &operator= (TAO_Stub const &) = delete;
-  TAO_Stub &operator= (TAO_Stub &&) = delete;
 
 protected:
   /// Automatically manage the ORB_Core reference count

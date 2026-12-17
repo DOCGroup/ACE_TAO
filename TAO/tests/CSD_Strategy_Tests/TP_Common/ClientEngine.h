@@ -21,13 +21,13 @@ class CSD_TP_Test_Export ClientEngine : public TAO_Intrusive_Ref_Count_Base<TAO_
 public:
   ClientEngine () = default;
   ~ClientEngine () override;
-
-  virtual bool execute() = 0;
-
   ClientEngine (ClientEngine const &) = delete;
   ClientEngine (ClientEngine &&) = delete;
   ClientEngine & operator= (ClientEngine const &) = delete;
   ClientEngine & operator= (ClientEngine &&) = delete;
+
+  virtual bool execute() = 0;
+
 };
 
 #endif

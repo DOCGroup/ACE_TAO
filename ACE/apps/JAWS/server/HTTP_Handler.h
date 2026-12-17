@@ -42,10 +42,6 @@ class HTTP_Handler : protected JAWS_IO_Handler
   friend class No_Cache_Synch_HTTP_Handler_Factory;
 
 public:
-  HTTP_Handler (HTTP_Handler const &) = delete;
-  HTTP_Handler (HTTP_Handler &&) = delete;
-  HTTP_Handler &operator= (HTTP_Handler const &) = delete;
-  HTTP_Handler &operator= (HTTP_Handler &&) = delete;
 
   /**
    * The handler is initialized with a connection @c handle of a new
@@ -62,7 +58,6 @@ protected:
   /// IO mechanism that the handler should use.
   HTTP_Handler (JAWS_IO &io,
                 HTTP_Handler_Factory &factory);
-
   ~HTTP_Handler () override;
 
   /// This method is called by the framework when there is a timeout.
@@ -93,6 +88,10 @@ protected:
   void error_message_complete () override;
 
 public:
+  HTTP_Handler (HTTP_Handler const &) = delete;
+  HTTP_Handler (HTTP_Handler &&) = delete;
+  HTTP_Handler &operator= (HTTP_Handler const &) = delete;
+  HTTP_Handler &operator= (HTTP_Handler &&) = delete;
   enum
   {
     MAX_SOCKBUFSIZE = 64 * 1024,

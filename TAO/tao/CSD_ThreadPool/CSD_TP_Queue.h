@@ -51,6 +51,10 @@ namespace TAO
     class TAO_CSD_TP_Export TP_Queue
     {
     public:
+      TP_Queue (TP_Queue const &) = delete;
+      TP_Queue &operator= (TP_Queue const &) = delete;
+      TP_Queue (TP_Queue &&) = delete;
+      TP_Queue &operator= (TP_Queue &&) = delete;
       TP_Queue() = default;
 
       ~TP_Queue() = default;
@@ -65,10 +69,6 @@ namespace TAO
       /// visiting every request).
       void accept_visitor(TP_Queue_Visitor& visitor);
 
-      TP_Queue (TP_Queue const &) = delete;
-      TP_Queue &operator= (TP_Queue const &) = delete;
-      TP_Queue (TP_Queue &&) = delete;
-      TP_Queue &operator= (TP_Queue &&) = delete;
 
     private:
       /// Non-owning front link; put() adds a reference for each queued request.

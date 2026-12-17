@@ -10,11 +10,11 @@ class Process
 {
 public:
   explicit Process (CORBA::ORB_ptr orb);
-
   Process (Process const &) = delete;
   Process (Process &&) = delete;
   Process &operator= (Process const &) = delete;
   Process &operator= (Process &&) = delete;
+
 
   /// @name Skeleton methods
   /// @{

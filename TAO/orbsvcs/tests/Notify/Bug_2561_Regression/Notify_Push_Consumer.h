@@ -14,13 +14,13 @@ class Notify_Test_Client;
 class Notify_Sequence_Push_Consumer: public TAO_Notify_Tests_SequencePushConsumer
 {
 public:
+
+  explicit Notify_Sequence_Push_Consumer (
+                        Notify_Test_Client& client);
   Notify_Sequence_Push_Consumer (Notify_Sequence_Push_Consumer const&) = delete;
   Notify_Sequence_Push_Consumer (Notify_Sequence_Push_Consumer&&) = delete;
   Notify_Sequence_Push_Consumer& operator= (Notify_Sequence_Push_Consumer const&) = delete;
   Notify_Sequence_Push_Consumer& operator= (Notify_Sequence_Push_Consumer&&) = delete;
-
-  explicit Notify_Sequence_Push_Consumer (
-                        Notify_Test_Client& client);
 
   void _connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin);
 

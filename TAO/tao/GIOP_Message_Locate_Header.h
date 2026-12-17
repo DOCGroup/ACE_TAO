@@ -26,7 +26,6 @@ class TAO_GIOP_Locate_Request_Header
 {
 public:
   TAO_GIOP_Locate_Request_Header () = delete;
-
   TAO_GIOP_Locate_Request_Header (TAO_InputCDR &msg,
                                   TAO_ORB_Core *core);
 

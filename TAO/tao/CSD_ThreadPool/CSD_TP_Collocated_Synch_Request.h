@@ -43,6 +43,7 @@ namespace TAO
                                                   : public TP_Corba_Request
     {
     public:
+      TP_Collocated_Synch_Request () = delete;
       TP_Collocated_Synch_Request
                            (TAO_ServerRequest&              server_request,
                             PortableServer::ObjectId const &object_id,
@@ -52,7 +53,6 @@ namespace TAO
                             TP_Servant_State*               servant_state);
 
       ~TP_Collocated_Synch_Request() override = default;
-      TP_Collocated_Synch_Request () = delete;
       TP_Collocated_Synch_Request (TP_Collocated_Synch_Request const &) = delete;
       TP_Collocated_Synch_Request &operator= (TP_Collocated_Synch_Request const &) = delete;
       TP_Collocated_Synch_Request (TP_Collocated_Synch_Request &&) = delete;

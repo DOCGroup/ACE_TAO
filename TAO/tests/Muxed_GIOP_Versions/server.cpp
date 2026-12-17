@@ -89,14 +89,14 @@ private:
 class SelfClient : public ACE_Task_Base
 {
 public:
-  SelfClient (CORBA::ORB_ptr orb,
-              Simple_Server_ptr server,
-              Server_Options const &options);
-
   SelfClient (SelfClient const &) = delete;
   SelfClient (SelfClient &&) = delete;
   SelfClient &operator= (SelfClient const &) = delete;
   SelfClient &operator= (SelfClient &&) = delete;
+  SelfClient (CORBA::ORB_ptr orb,
+              Simple_Server_ptr server,
+              Server_Options const &options);
+
 
   int svc () override;
 

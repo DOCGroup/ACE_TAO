@@ -53,15 +53,15 @@ namespace TAO
         public ::CORBA::LocalObject
     {
     public:
+      Current (Current const &) = delete;
+      Current &operator= (Current const &) = delete;
       using _ptr_type = Current_ptr;
       using _var_type = Current_var;
       using _out_type = Current_out;
 
       explicit Current (TAO_ORB_Core *orb_core);
 
-      Current (Current const &) = delete;
       Current (Current &&) = delete;
-      Current &operator= (Current const &) = delete;
       Current &operator= (Current &&) = delete;
 
       /// Return the peer certificate associated with the current

@@ -41,9 +41,12 @@ static constexpr char CopyPreferredInterfaceToken[] = "$$$$";
 class TAO_PortableGroup_Export TAO_UIPMC_Acceptor : public TAO_Acceptor
 {
 public:
+  TAO_UIPMC_Acceptor (TAO_UIPMC_Acceptor const &) = delete;
+  TAO_UIPMC_Acceptor (TAO_UIPMC_Acceptor &&) = delete;
+  TAO_UIPMC_Acceptor & operator= (TAO_UIPMC_Acceptor const &) = delete;
+  TAO_UIPMC_Acceptor & operator= (TAO_UIPMC_Acceptor &&) = delete;
   TAO_UIPMC_Acceptor (bool listen_on_all_ifs,
                       char const *listener_interfaces);
-
   ~TAO_UIPMC_Acceptor () override;
 
   /// @@ Helper method for the implementation repository, should go
@@ -109,10 +112,6 @@ protected:
   /// Parse protocol specific options.
   virtual int parse_options (char const *options);
 
-  TAO_UIPMC_Acceptor (TAO_UIPMC_Acceptor const &) = delete;
-  TAO_UIPMC_Acceptor (TAO_UIPMC_Acceptor &&) = delete;
-  TAO_UIPMC_Acceptor & operator= (TAO_UIPMC_Acceptor const &) = delete;
-  TAO_UIPMC_Acceptor & operator= (TAO_UIPMC_Acceptor &&) = delete;
 
 protected:
   /// Array of ACE_INET_Addr instances, each one corresponding to a

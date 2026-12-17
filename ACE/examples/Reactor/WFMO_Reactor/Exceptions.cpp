@@ -29,17 +29,15 @@ public:
     ACE_DEBUG ((LM_DEBUG,
                 "Event_Handler created\n"));
   }
-
-  Event_Handler (Event_Handler const &) = delete;
-  Event_Handler (Event_Handler &&) = delete;
-  Event_Handler &operator= (Event_Handler const &) = delete;
-  Event_Handler &operator= (Event_Handler &&) = delete;
-
   ~Event_Handler () override
   {
     ACE_DEBUG ((LM_DEBUG,
                 "Event_Handler destroyed\n"));
   }
+  Event_Handler (Event_Handler const &) = delete;
+  Event_Handler (Event_Handler &&) = delete;
+  Event_Handler &operator= (Event_Handler const &) = delete;
+  Event_Handler &operator= (Event_Handler &&) = delete;
 
   int handle_signal (int, siginfo_t * = nullptr, ucontext_t * = nullptr) override
   {

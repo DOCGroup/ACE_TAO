@@ -29,6 +29,10 @@
 class TAO_LB_Push_Handler : public ACE_Event_Handler
 {
 public:
+  TAO_LB_Push_Handler (TAO_LB_Push_Handler const &) = delete;
+  TAO_LB_Push_Handler (TAO_LB_Push_Handler &&) = delete;
+  TAO_LB_Push_Handler &operator= (TAO_LB_Push_Handler const &) = delete;
+  TAO_LB_Push_Handler &operator= (TAO_LB_Push_Handler &&) = delete;
   TAO_LB_Push_Handler (CosLoadBalancing::LoadMonitor_ptr monitor,
                        PortableGroup::Location const & location,
                        CosLoadBalancing::LoadManager_ptr manager);
@@ -36,11 +40,6 @@ public:
   /// Receive the timeout event.
   int handle_timeout (ACE_Time_Value const & current_time,
                       void const * arg) override;
-
-  TAO_LB_Push_Handler (TAO_LB_Push_Handler const &) = delete;
-  TAO_LB_Push_Handler (TAO_LB_Push_Handler &&) = delete;
-  TAO_LB_Push_Handler &operator= (TAO_LB_Push_Handler const &) = delete;
-  TAO_LB_Push_Handler &operator= (TAO_LB_Push_Handler &&) = delete;
 
 private:
   /// Reference to the LoadMonitor.

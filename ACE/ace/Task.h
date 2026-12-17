@@ -59,14 +59,12 @@ namespace ACE_Task_Flags
 class ACE_Export ACE_Task_Base : public ACE_Service_Object
 {
 public:
-  ACE_Task_Base (ACE_Task_Base const &) = delete;
-  ACE_Task_Base (ACE_Task_Base &&) = delete;
   ACE_Task_Base &operator= (ACE_Task_Base const &) = delete;
-  ACE_Task_Base &operator= (ACE_Task_Base &&) = delete;
-
+  ACE_Task_Base (ACE_Task_Base const &) = delete;
   ACE_Task_Base (ACE_Thread_Manager * = nullptr);
-
   ~ACE_Task_Base () override;
+  ACE_Task_Base (ACE_Task_Base &&) = delete;
+  ACE_Task_Base &operator= (ACE_Task_Base &&) = delete;
 
   // These methods should be overridden by subclasses if you'd like to
   // provide <Task>-specific initialization and termination behavior.

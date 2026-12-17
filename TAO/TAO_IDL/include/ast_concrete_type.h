@@ -79,7 +79,6 @@ public:
   AST_ConcreteType &operator= (AST_ConcreteType &&) = delete;
   AST_ConcreteType (AST_Decl::NodeType nt,
                     UTL_ScopedName *n);
-
   ~AST_ConcreteType () override;
 
   void destroy () override;

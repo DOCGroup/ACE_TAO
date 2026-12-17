@@ -10,11 +10,11 @@ class Client_Test : public ACE_Event_Handler
 {
 public:
   Client_Test ();
-
   Client_Test (Client_Test const &) = delete;
   Client_Test (Client_Test &&) = delete;
   Client_Test &operator= (Client_Test const &) = delete;
   Client_Test &operator= (Client_Test &&) = delete;
+
 
   /// Caches the reactor and registers this object with it.
   int open ();

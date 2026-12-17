@@ -104,13 +104,11 @@ namespace TAO_Notify
   {
   public:
     Topology_Object ();
-
+    ~Topology_Object () override;
     Topology_Object (Topology_Object const &) = delete;
     Topology_Object (Topology_Object &&) = delete;
     Topology_Object &operator= (Topology_Object const &) = delete;
     Topology_Object &operator= (Topology_Object &&) = delete;
-
-    ~Topology_Object () override;
 
     /// Init this object with data from @a topology_parent.
     virtual void initialize (Topology_Parent* topology_parent);

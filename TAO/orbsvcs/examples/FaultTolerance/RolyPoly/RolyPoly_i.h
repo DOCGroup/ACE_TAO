@@ -12,6 +12,10 @@ class RolyPoly_i : public virtual POA_RolyPoly,
 public:
   explicit RolyPoly_i (CORBA::ORB_ptr orb);
   ~RolyPoly_i () override = default;
+  RolyPoly_i (RolyPoly_i const &) = delete;
+  RolyPoly_i (RolyPoly_i &&) = delete;
+  RolyPoly_i &operator= (RolyPoly_i const &) = delete;
+  RolyPoly_i &operator= (RolyPoly_i &&) = delete;
 
   // Checkpointable
   CORBA::Any *get_state () override;
@@ -23,10 +27,6 @@ public:
 
   void shutdown () override;
 
-  RolyPoly_i (RolyPoly_i const &) = delete;
-  RolyPoly_i (RolyPoly_i &&) = delete;
-  RolyPoly_i &operator= (RolyPoly_i const &) = delete;
-  RolyPoly_i &operator= (RolyPoly_i &&) = delete;
 
 private:
   CORBA::Short number_ {};

@@ -13,7 +13,6 @@ public:
   AST_Provides &operator= (AST_Provides &&) = delete;
   AST_Provides (UTL_ScopedName *n,
                 AST_Type *provides_type);
-
   ~AST_Provides () override;
 
   // Data Accessor.

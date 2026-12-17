@@ -69,12 +69,12 @@ class Worker : public ACE_Task_Base
 {
 public:
   Worker (Test::Transport::CurrentTest_ptr server, int niterations, bool use_dii_too);
-  int svc () override;
-
   Worker (Worker const &) = delete;
   Worker (Worker &&) = delete;
   Worker &operator= (Worker const &) = delete;
   Worker &operator= (Worker &&) = delete;
+  int svc () override;
+
 
 private:
   // The server.

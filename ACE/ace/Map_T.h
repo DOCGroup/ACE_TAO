@@ -137,7 +137,6 @@ public:
   ACE_Iterator (ACE_Iterator_Impl<T> *impl);
 
   ACE_Iterator (ACE_Iterator<T> const &rhs);
-
   ~ACE_Iterator ();
 
   ACE_Iterator<T> &operator= (ACE_Iterator<T> const &rhs);
@@ -187,7 +186,6 @@ public:
   ACE_Reverse_Iterator (ACE_Reverse_Iterator_Impl<T> *impl);
 
   ACE_Reverse_Iterator (ACE_Reverse_Iterator<T> const &rhs);
-
   ~ACE_Reverse_Iterator ();
 
   ACE_Reverse_Iterator<T> &operator= (ACE_Reverse_Iterator<T> const &rhs);
@@ -236,10 +234,8 @@ template <class KEY, class VALUE>
 class ACE_Map
 {
 public:
-  ACE_Map (ACE_Map const &) = delete;
-  ACE_Map (ACE_Map &&) = delete;
   ACE_Map &operator= (ACE_Map const &) = delete;
-  ACE_Map &operator= (ACE_Map &&) = delete;
+  ACE_Map (ACE_Map const &) = delete;
 
   /// Type aliases.
   using key_type = KEY;
@@ -252,6 +248,8 @@ public:
 
   /// Close down and release dynamically allocated resources.
   virtual ~ACE_Map () = default;
+  ACE_Map (ACE_Map &&) = delete;
+  ACE_Map &operator= (ACE_Map &&) = delete;
 
   /// Initialize a map with size @a length.
   virtual int open (size_t length = ACE_DEFAULT_MAP_SIZE,
@@ -404,8 +402,8 @@ protected:
   virtual ACE_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE>> *end_impl () = 0;
 
   /// Return reverse iterator.
-  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE>> *rbegin_impl () = 0;
-  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE>> *rend_impl () = 0;
+  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rbegin_impl () = 0;
+  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rend_impl () = 0;
 };
 
 /**
@@ -423,7 +421,6 @@ public:
   using implementation = IMPLEMENTATION;
 
   ACE_Map_Impl_Iterator_Adapter (IMPLEMENTATION const &impl);
-
   virtual ~ACE_Map_Impl_Iterator_Adapter () = default;
 
   /// Clone.
@@ -464,7 +461,6 @@ public:
   using implementation = IMPLEMENTATION;
 
   ACE_Map_Impl_Reverse_Iterator_Adapter (IMPLEMENTATION const &impl);
-
   virtual ~ACE_Map_Impl_Reverse_Iterator_Adapter ();
 
   /// Clone.
@@ -501,10 +497,8 @@ template <class KEY, class VALUE, class IMPLEMENTATION, class ITERATOR, class RE
 class ACE_Map_Impl : public ACE_Map<KEY, VALUE>
 {
 public:
-  ACE_Map_Impl (ACE_Map_Impl const &) = delete;
-  ACE_Map_Impl (ACE_Map_Impl &&) = delete;
   ACE_Map_Impl &operator= (ACE_Map_Impl const &) = delete;
-  ACE_Map_Impl &operator= (ACE_Map_Impl &&) = delete;
+  ACE_Map_Impl (ACE_Map_Impl const &) = delete;
 
   /// Type aliases.
   using iterator_impl = ACE_Map_Impl_Iterator_Adapter<typename ACE_Map<KEY, VALUE>::value_type, ITERATOR, ENTRY>;
@@ -519,9 +513,10 @@ public:
   /// by maps for which an initialize size does not make sense.
   ACE_Map_Impl (size_t size,
                 ACE_Allocator *alloc = nullptr);
-
   /// Close down and release dynamically allocated resources.
   virtual ~ACE_Map_Impl ();
+  ACE_Map_Impl (ACE_Map_Impl &&) = delete;
+  ACE_Map_Impl &operator= (ACE_Map_Impl &&) = delete;
 
   /// Initialize a @c Map with size @a length.
   int open (size_t length = ACE_DEFAULT_MAP_SIZE,
@@ -689,7 +684,6 @@ public:
   using implementation = typename ACE_Active_Map_Manager<VALUE>::iterator;
 
   ACE_Active_Map_Manager_Iterator_Adapter (ACE_Map_Iterator<ACE_Active_Map_Manager_Key, VALUE, ACE_Null_Mutex> const &impl);
-
   virtual ~ACE_Active_Map_Manager_Iterator_Adapter () = default;
 
   /// Clone.
@@ -730,7 +724,6 @@ public:
   using implementation = typename ACE_Active_Map_Manager<VALUE>::reverse_iterator;
 
   ACE_Active_Map_Manager_Reverse_Iterator_Adapter (ACE_Map_Reverse_Iterator<ACE_Active_Map_Manager_Key, VALUE, ACE_Null_Mutex> const &impl);
-
   virtual ~ACE_Active_Map_Manager_Reverse_Iterator_Adapter ();
 
   /// Clone.
@@ -767,10 +760,8 @@ template <class KEY, class VALUE, class KEY_ADAPTER>
 class ACE_Active_Map_Manager_Adapter : public ACE_Map<KEY, VALUE>
 {
 public:
-  ACE_Active_Map_Manager_Adapter (ACE_Active_Map_Manager_Adapter const &) = delete;
-  ACE_Active_Map_Manager_Adapter (ACE_Active_Map_Manager_Adapter &&) = delete;
   ACE_Active_Map_Manager_Adapter &operator= (ACE_Active_Map_Manager_Adapter const &) = delete;
-  ACE_Active_Map_Manager_Adapter &operator= (ACE_Active_Map_Manager_Adapter &&) = delete;
+  ACE_Active_Map_Manager_Adapter (ACE_Active_Map_Manager_Adapter const &) = delete;
 
   /// Type aliases.
   using expanded_value = std::pair<KEY, VALUE>;
@@ -785,9 +776,10 @@ public:
   /// by maps for which an initialize size does not make sense.
   ACE_Active_Map_Manager_Adapter (size_t size,
                                   ACE_Allocator *alloc = nullptr);
-
   /// Close down and release dynamically allocated resources.
   ~ACE_Active_Map_Manager_Adapter () override;
+  ACE_Active_Map_Manager_Adapter (ACE_Active_Map_Manager_Adapter &&) = delete;
+  ACE_Active_Map_Manager_Adapter &operator= (ACE_Active_Map_Manager_Adapter &&) = delete;
 
   /// Initialize a Map with size @a length.
   int open (size_t length = ACE_DEFAULT_MAP_SIZE,
@@ -968,7 +960,6 @@ public:
   using implementation = typename ACE_Hash_Map_Manager_Ex<KEY, VALUE, HASH_KEY, COMPARE_KEYS, ACE_Null_Mutex>::iterator;
 
   ACE_Hash_Map_Manager_Ex_Iterator_Adapter (ACE_Hash_Map_Iterator_Ex<KEY, VALUE, HASH_KEY, COMPARE_KEYS, ACE_Null_Mutex> const &impl);
-
   virtual ~ACE_Hash_Map_Manager_Ex_Iterator_Adapter ();
 
   /// Clone.
@@ -1009,7 +1000,6 @@ public:
   using implementation = typename ACE_Hash_Map_Manager_Ex<KEY, VALUE, HASH_KEY, COMPARE_KEYS, ACE_Null_Mutex>::reverse_iterator;
 
   ACE_Hash_Map_Manager_Ex_Reverse_Iterator_Adapter (ACE_Hash_Map_Reverse_Iterator_Ex<KEY, VALUE, HASH_KEY, COMPARE_KEYS, ACE_Null_Mutex> const &impl);
-
   virtual ~ACE_Hash_Map_Manager_Ex_Reverse_Iterator_Adapter ();
 
   /// Clone.
@@ -1046,10 +1036,8 @@ template <class KEY, class VALUE, class HASH_KEY, class COMPARE_KEYS, class KEY_
 class ACE_Hash_Map_Manager_Ex_Adapter : public ACE_Map<KEY, VALUE>
 {
 public:
-  ACE_Hash_Map_Manager_Ex_Adapter (ACE_Hash_Map_Manager_Ex_Adapter const &) = delete;
-  ACE_Hash_Map_Manager_Ex_Adapter (ACE_Hash_Map_Manager_Ex_Adapter &&) = delete;
   ACE_Hash_Map_Manager_Ex_Adapter &operator= (ACE_Hash_Map_Manager_Ex_Adapter const &) = delete;
-  ACE_Hash_Map_Manager_Ex_Adapter &operator= (ACE_Hash_Map_Manager_Ex_Adapter &&) = delete;
+  ACE_Hash_Map_Manager_Ex_Adapter (ACE_Hash_Map_Manager_Ex_Adapter const &) = delete;
 
   /// Type aliases.
   using iterator_impl = ACE_Hash_Map_Manager_Ex_Iterator_Adapter<ACE_Reference_Pair<KEY const, VALUE>, KEY, VALUE, HASH_KEY, COMPARE_KEYS>;
@@ -1063,9 +1051,10 @@ public:
   /// by maps for which an initialize size does not make sense.
   ACE_Hash_Map_Manager_Ex_Adapter (size_t size,
                                    ACE_Allocator *alloc = nullptr);
-
   /// Close down and release dynamically allocated resources.
   virtual ~ACE_Hash_Map_Manager_Ex_Adapter ();
+  ACE_Hash_Map_Manager_Ex_Adapter (ACE_Hash_Map_Manager_Ex_Adapter &&) = delete;
+  ACE_Hash_Map_Manager_Ex_Adapter &operator= (ACE_Hash_Map_Manager_Ex_Adapter &&) = delete;
 
   /// Initialize a Map with size @a length.
   int open (size_t length = ACE_DEFAULT_MAP_SIZE,
@@ -1239,7 +1228,6 @@ public:
   using implementation = typename ACE_Map_Manager<KEY, VALUE, ACE_Null_Mutex>::iterator;
 
   ACE_Map_Manager_Iterator_Adapter (ACE_Map_Iterator<KEY, VALUE, ACE_Null_Mutex> const &impl);
-
   virtual ~ACE_Map_Manager_Iterator_Adapter ();
 
   /// Clone.
@@ -1280,7 +1268,6 @@ public:
   using implementation = typename ACE_Map_Manager<KEY, VALUE, ACE_Null_Mutex>::reverse_iterator;
 
   ACE_Map_Manager_Reverse_Iterator_Adapter (ACE_Map_Reverse_Iterator<KEY, VALUE, ACE_Null_Mutex> const &impl);
-
   virtual ~ACE_Map_Manager_Reverse_Iterator_Adapter ();
 
   /// Clone.
@@ -1317,10 +1304,8 @@ template <class KEY, class VALUE, class KEY_GENERATOR>
 class ACE_Map_Manager_Adapter : public ACE_Map<KEY, VALUE>
 {
 public:
-  ACE_Map_Manager_Adapter (ACE_Map_Manager_Adapter const &) = delete;
-  ACE_Map_Manager_Adapter (ACE_Map_Manager_Adapter &&) = delete;
   ACE_Map_Manager_Adapter &operator= (ACE_Map_Manager_Adapter const &) = delete;
-  ACE_Map_Manager_Adapter &operator= (ACE_Map_Manager_Adapter &&) = delete;
+  ACE_Map_Manager_Adapter (ACE_Map_Manager_Adapter const &) = delete;
 
   /// Type aliases.
   using iterator_impl = ACE_Map_Manager_Iterator_Adapter<ACE_Reference_Pair<KEY const, VALUE>, KEY, VALUE>;
@@ -1334,9 +1319,10 @@ public:
   /// by maps for which an initialize size does not make sense.
   ACE_Map_Manager_Adapter (size_t size,
                            ACE_Allocator *alloc = nullptr);
-
   /// Close down and release dynamically allocated resources.
   virtual ~ACE_Map_Manager_Adapter ();
+  ACE_Map_Manager_Adapter (ACE_Map_Manager_Adapter &&) = delete;
+  ACE_Map_Manager_Adapter &operator= (ACE_Map_Manager_Adapter &&) = delete;
 
   /// Initialize a @c Map with size @a length.
   int open (size_t length = ACE_DEFAULT_MAP_SIZE,

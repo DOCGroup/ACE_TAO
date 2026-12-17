@@ -43,6 +43,10 @@ class TAO_LoadBalancing_Export TAO_LB_ServerRequestInterceptor
     public virtual ::CORBA::LocalObject
 {
 public:
+  TAO_LB_ServerRequestInterceptor (TAO_LB_ServerRequestInterceptor const &) = delete;
+  TAO_LB_ServerRequestInterceptor (TAO_LB_ServerRequestInterceptor &&) = delete;
+  TAO_LB_ServerRequestInterceptor & operator= (TAO_LB_ServerRequestInterceptor const &) = delete;
+  TAO_LB_ServerRequestInterceptor & operator= (TAO_LB_ServerRequestInterceptor &&) = delete;
   explicit TAO_LB_ServerRequestInterceptor (TAO_LB_LoadAlert & load_alert);
 
   /**
@@ -75,11 +79,6 @@ protected:
    * reference counting.
    */
   ~TAO_LB_ServerRequestInterceptor () override;
-
-  TAO_LB_ServerRequestInterceptor (TAO_LB_ServerRequestInterceptor const &) = delete;
-  TAO_LB_ServerRequestInterceptor (TAO_LB_ServerRequestInterceptor &&) = delete;
-  TAO_LB_ServerRequestInterceptor & operator= (TAO_LB_ServerRequestInterceptor const &) = delete;
-  TAO_LB_ServerRequestInterceptor & operator= (TAO_LB_ServerRequestInterceptor &&) = delete;
 
 private:
   TAO_LB_LoadAlert & load_alert_;

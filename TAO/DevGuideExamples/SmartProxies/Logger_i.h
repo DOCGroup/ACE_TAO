@@ -15,11 +15,11 @@ public:
   Logger_i ();
   ~Logger_i () override = default;
 
+
   Logger_i (Logger_i const &) = delete;
   Logger_i (Logger_i &&) = delete;
   Logger_i &operator= (Logger_i const &) = delete;
   Logger_i &operator= (Logger_i &&) = delete;
-
 private:
   /// Output file stream to which messages are logged.
   std::ofstream log_file_;

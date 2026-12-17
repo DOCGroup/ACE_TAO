@@ -89,10 +89,6 @@ namespace ACE_TMCast
       }
     }
 
-    Scheduler (Scheduler const&) = delete;
-    Scheduler (Scheduler&&) = delete;
-    Scheduler& operator= (Scheduler const&) = delete;
-    Scheduler& operator= (Scheduler&&) = delete;
 
     ~Scheduler ()
     {
@@ -109,6 +105,10 @@ namespace ACE_TMCast
 
       // cerr << "Scheduler is down." << endl;
     }
+    Scheduler (Scheduler const&) = delete;
+    Scheduler (Scheduler&&) = delete;
+    Scheduler& operator= (Scheduler const&) = delete;
+    Scheduler& operator= (Scheduler&&) = delete;
 
   public:
     MessageQueue&

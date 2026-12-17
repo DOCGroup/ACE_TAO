@@ -239,12 +239,12 @@ class SlowConsumer : public RedGreen_Test_StructuredPushConsumer
 {
 public:
   explicit SlowConsumer (RedGreen_Test& test_client);
-
-  ~SlowConsumer () override = default;
   SlowConsumer (SlowConsumer const&) = delete;
   SlowConsumer (SlowConsumer&&) = delete;
   SlowConsumer& operator= (SlowConsumer const&) = delete;
   SlowConsumer& operator= (SlowConsumer&&) = delete;
+
+  ~SlowConsumer () override = default;
 
   void push_structured_event (
       CosNotification::StructuredEvent const& notification) override;

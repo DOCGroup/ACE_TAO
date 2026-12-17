@@ -17,16 +17,15 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Null_Barrier
 {
 public:
+  ACE_Null_Barrier &operator= (ACE_Null_Barrier const &) = delete;
   ACE_Null_Barrier (ACE_Null_Barrier const &) = delete;
   ACE_Null_Barrier (ACE_Null_Barrier &&) = delete;
-  ACE_Null_Barrier &operator= (ACE_Null_Barrier const &) = delete;
   ACE_Null_Barrier &operator= (ACE_Null_Barrier &&) = delete;
 
   /// Initialize the barrier to synchronize @c count threads.
   ACE_Null_Barrier (unsigned int,
                     char const * = nullptr,
                     void * = nullptr) {}
-
   ~ACE_Null_Barrier () = default;
 
   /// Block the caller until all @c count threads have called @c wait and

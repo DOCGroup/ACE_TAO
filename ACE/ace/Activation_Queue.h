@@ -45,6 +45,10 @@ class ACE_Method_Request;
 class ACE_Export ACE_Activation_Queue
 {
 public:
+  ACE_Activation_Queue &operator= (ACE_Activation_Queue const &) = delete;
+  ACE_Activation_Queue (ACE_Activation_Queue const &) = delete;
+  ACE_Activation_Queue &operator= (ACE_Activation_Queue &&) = delete;
+  ACE_Activation_Queue (ACE_Activation_Queue &&) = delete;
   /**
    * Initializes a new activation queue.
    *
@@ -67,15 +71,10 @@ public:
    *                  Defaults to ACE_Allocator::instance().
    */
   ACE_Activation_Queue (ACE_Message_Queue<ACE_SYNCH> *new_queue = nullptr,
-                                 ACE_Allocator *alloc = nullptr,
-                                 ACE_Allocator *db_alloc = nullptr);
-
+                        ACE_Allocator *alloc = nullptr,
+                        ACE_Allocator *db_alloc = nullptr);
   virtual ~ACE_Activation_Queue ();
 
-  ACE_Activation_Queue (ACE_Activation_Queue const &) = delete;
-  ACE_Activation_Queue &operator= (ACE_Activation_Queue const &) = delete;
-  ACE_Activation_Queue (ACE_Activation_Queue &&) = delete;
-  ACE_Activation_Queue &operator= (ACE_Activation_Queue &&) = delete;
 
   /// @name Queue operations
   /// @{

@@ -26,15 +26,15 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class AMI_Replication_Strategy : public Replication_Strategy
 {
 public:
+  AMI_Replication_Strategy(AMI_Replication_Strategy const&) = delete;
+  AMI_Replication_Strategy(AMI_Replication_Strategy&&) = delete;
+  AMI_Replication_Strategy& operator=(AMI_Replication_Strategy const&) = delete;
+  AMI_Replication_Strategy& operator=(AMI_Replication_Strategy&&) = delete;
   /**
    * @param mt Specifies whether multithreaded ORB is used.
    */
   explicit AMI_Replication_Strategy(bool mt);
   ~AMI_Replication_Strategy() override = default;
-  AMI_Replication_Strategy(AMI_Replication_Strategy const&) = delete;
-  AMI_Replication_Strategy(AMI_Replication_Strategy&&) = delete;
-  AMI_Replication_Strategy& operator=(AMI_Replication_Strategy const&) = delete;
-  AMI_Replication_Strategy& operator=(AMI_Replication_Strategy&&) = delete;
 
   void replicate_request(FTRT::State const& state,
     RollbackOperation rollback,
@@ -46,6 +46,7 @@ public:
   int acquire_read () override;
   int acquire_write () override;
   int release () override;
+
 private:
   bool mt_;
 };

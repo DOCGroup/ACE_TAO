@@ -54,7 +54,6 @@ namespace TAO
     Any_Impl (Any_Impl &&) = delete;
     Any_Impl &operator= (Any_Impl const &) = delete;
     Any_Impl &operator= (Any_Impl &&) = delete;
-
     /// Generated data types define a 'destructor' function that
     /// correctly destroys an object stored in an Any.
     using _tao_destructor = void (*) (void *);

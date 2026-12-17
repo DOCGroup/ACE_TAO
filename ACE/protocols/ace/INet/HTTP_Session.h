@@ -37,13 +37,11 @@ namespace ACE
               explicit Session_T (ACE_Time_Value const& timeout,
                          bool keep_alive = false,
                          ACE_Time_Value const* alive_timeout = nullptr);
-
+              ~Session_T () override;
               Session_T (Session_T const&) = delete;
               Session_T& operator= (Session_T const&) = delete;
               Session_T (Session_T&&) = delete;
               Session_T& operator= (Session_T&&) = delete;
-
-              ~Session_T () override;
 
               bool is_connected () const override;
 

@@ -9,15 +9,14 @@ namespace ACE_RMCast
 {
   struct Out_Element
   {
+
+    virtual
+    ~Out_Element ();
+    Out_Element ();
     Out_Element (Out_Element const&) = delete;
     Out_Element& operator= (Out_Element const&) = delete;
     Out_Element (Out_Element&&) = delete;
     Out_Element& operator= (Out_Element&&) = delete;
-
-    virtual
-    ~Out_Element ();
-
-    Out_Element ();
 
     virtual void
     out_stop ();
@@ -34,15 +33,14 @@ namespace ACE_RMCast
 
   struct In_Element
   {
+
+    virtual
+    ~In_Element ();
+    In_Element ();
     In_Element (In_Element const&) = delete;
     In_Element& operator= (In_Element const&) = delete;
     In_Element (In_Element&&) = delete;
     In_Element& operator= (In_Element&&) = delete;
-
-    virtual
-    ~In_Element ();
-
-    In_Element ();
 
     virtual void
     in_stop ();

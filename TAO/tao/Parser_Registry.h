@@ -39,8 +39,11 @@ class TAO_IOR_Parser;
 class TAO_Export TAO_Parser_Registry
 {
 public:
+  TAO_Parser_Registry (TAO_Parser_Registry const &) = delete;
+  TAO_Parser_Registry &operator= (TAO_Parser_Registry const &) = delete;
+  TAO_Parser_Registry (TAO_Parser_Registry &&) = delete;
+  TAO_Parser_Registry &operator= (TAO_Parser_Registry &&) = delete;
   TAO_Parser_Registry ();
-
   ~TAO_Parser_Registry ();
 
   /// Initialize the parser registry with the list of known protocols.
@@ -57,10 +60,6 @@ public:
 
 private:
   /// The parser registry should not be copied.
-  TAO_Parser_Registry (TAO_Parser_Registry const &) = delete;
-  TAO_Parser_Registry &operator= (TAO_Parser_Registry const &) = delete;
-  TAO_Parser_Registry (TAO_Parser_Registry &&) = delete;
-  TAO_Parser_Registry &operator= (TAO_Parser_Registry &&) = delete;
 
 private:
   /// Non-owning pointers to the registered parser services.

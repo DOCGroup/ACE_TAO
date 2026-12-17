@@ -45,6 +45,11 @@ class TAO_Adapter;
 class TAO_Export TAO_IIOP_Transport : public TAO_Transport
 {
 public:
+  TAO_IIOP_Transport () = delete;
+  TAO_IIOP_Transport (TAO_IIOP_Transport const &) = delete;
+  TAO_IIOP_Transport &operator= (TAO_IIOP_Transport const &) = delete;
+  TAO_IIOP_Transport (TAO_IIOP_Transport &&) = delete;
+  TAO_IIOP_Transport &operator= (TAO_IIOP_Transport &&) = delete;
   TAO_IIOP_Transport (TAO_IIOP_Connection_Handler *handler,
                       TAO_ORB_Core *orb_core);
 
@@ -112,11 +117,6 @@ private:
   /// endpoints in the @a acceptor
   int get_listen_point (IIOP::ListenPointList &listen_point_list,
                         TAO_Acceptor *acceptor);
-  TAO_IIOP_Transport () = delete;
-  TAO_IIOP_Transport (TAO_IIOP_Transport const &) = delete;
-  TAO_IIOP_Transport &operator= (TAO_IIOP_Transport const &) = delete;
-  TAO_IIOP_Transport (TAO_IIOP_Transport &&) = delete;
-  TAO_IIOP_Transport &operator= (TAO_IIOP_Transport &&) = delete;
 
   /// The connection service handler used for accessing lower layer
   /// communication protocols. This transport does not own the handler.

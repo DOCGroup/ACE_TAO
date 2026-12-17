@@ -46,11 +46,11 @@ public:
   explicit TAO_Naming_Context (TAO_Naming_Context_Impl *impl);
 
   ~TAO_Naming_Context () override;
-
   TAO_Naming_Context (TAO_Naming_Context const &) = delete;
   TAO_Naming_Context &operator= (TAO_Naming_Context const &) = delete;
   TAO_Naming_Context (TAO_Naming_Context &&) = delete;
   TAO_Naming_Context &operator= (TAO_Naming_Context &&) = delete;
+
 
   /// @name CosNaming::NamingContext idl interface methods
   /// @{

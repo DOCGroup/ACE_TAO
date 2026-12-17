@@ -18,11 +18,11 @@ class Roundtrip
   : public virtual PortableServer::DynamicImplementation
 {
 public:
-  explicit Roundtrip (CORBA::ORB_ptr orb);
   Roundtrip (Roundtrip const &) = delete;
   Roundtrip (Roundtrip &&) = delete;
   Roundtrip &operator= (Roundtrip const &) = delete;
   Roundtrip &operator= (Roundtrip &&) = delete;
+  explicit Roundtrip (CORBA::ORB_ptr orb);
 
   /// @name DSI methods
   /// @{

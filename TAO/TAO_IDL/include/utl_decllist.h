@@ -104,9 +104,9 @@ class TAO_IDL_FE_Export UTL_DecllistActiveIterator
   : public UTL_ListActiveIterator
 {
 public:
+  UTL_DecllistActiveIterator () = delete;
   // Operations
 
-  UTL_DecllistActiveIterator () = delete;
   explicit UTL_DecllistActiveIterator (UTL_DeclList *s);
 
   /// Get the current item.

@@ -28,10 +28,6 @@ public:
       }
   }
 
-  Callback (Callback const &) = delete;
-  Callback (Callback &&) = delete;
-  Callback &operator= (Callback const &) = delete;
-  Callback &operator= (Callback &&) = delete;
 
   ~Callback () override
   {
@@ -40,6 +36,10 @@ public:
         this->logger_->close ();
       }
   }
+  Callback (Callback const &) = delete;
+  Callback (Callback &&) = delete;
+  Callback &operator= (Callback const &) = delete;
+  Callback &operator= (Callback &&) = delete;
 
   void log (ACE_Log_Record &log_record) override
   {

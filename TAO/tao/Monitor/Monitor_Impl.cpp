@@ -11,15 +11,15 @@
 class TAO_Control_Action : public Control_Action
 {
 public:
+  TAO_Control_Action (TAO_Control_Action const &) = delete;
+  TAO_Control_Action &operator= (TAO_Control_Action const &) = delete;
+  TAO_Control_Action (TAO_Control_Action &&) = delete;
+  TAO_Control_Action &operator= (TAO_Control_Action &&) = delete;
   explicit TAO_Control_Action (::Monitor::Subscriber_ptr sub)
     : sub_ (::Monitor::Subscriber::_duplicate (sub))
   {
   }
 
-  TAO_Control_Action (TAO_Control_Action const &) = delete;
-  TAO_Control_Action &operator= (TAO_Control_Action const &) = delete;
-  TAO_Control_Action (TAO_Control_Action &&) = delete;
-  TAO_Control_Action &operator= (TAO_Control_Action &&) = delete;
 
   void execute (char const * /* command */) override
   {

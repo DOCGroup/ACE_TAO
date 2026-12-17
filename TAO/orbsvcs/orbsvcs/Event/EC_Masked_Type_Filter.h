@@ -35,6 +35,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTEvent_Serv_Export TAO_EC_Masked_Type_Filter : public TAO_EC_Filter
 {
 public:
+  TAO_EC_Masked_Type_Filter (TAO_EC_Masked_Type_Filter const &) = delete;
+  TAO_EC_Masked_Type_Filter (TAO_EC_Masked_Type_Filter &&) = delete;
+  TAO_EC_Masked_Type_Filter& operator= (TAO_EC_Masked_Type_Filter const &) = delete;
+  TAO_EC_Masked_Type_Filter& operator= (TAO_EC_Masked_Type_Filter &&) = delete;
   TAO_EC_Masked_Type_Filter (CORBA::ULong source_mask,
                              CORBA::ULong type_mask,
                              CORBA::ULong source_value,
@@ -62,12 +66,6 @@ public:
                         TAO_EC_QOS_Info const &qos_info) override;
 
   /// @}
-private:
-  TAO_EC_Masked_Type_Filter (TAO_EC_Masked_Type_Filter const &) = delete;
-  TAO_EC_Masked_Type_Filter (TAO_EC_Masked_Type_Filter &&) = delete;
-  TAO_EC_Masked_Type_Filter& operator= (TAO_EC_Masked_Type_Filter const &) = delete;
-  TAO_EC_Masked_Type_Filter& operator= (TAO_EC_Masked_Type_Filter &&) = delete;
-
 private:
   /// The bitmasks
   CORBA::ULong source_mask_;

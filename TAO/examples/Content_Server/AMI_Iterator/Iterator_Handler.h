@@ -32,14 +32,14 @@ class Iterator_Handler
   friend class Iterator_Handler_Friend;
 
 public:
-  Iterator_Handler (Iterator_Handler const&) = delete;
-  Iterator_Handler (Iterator_Handler&&) = delete;
-  Iterator_Handler& operator= (Iterator_Handler const&) = delete;
-  Iterator_Handler& operator= (Iterator_Handler&&) = delete;
 
   /// Constructor that creates a content iterator corresponding to the
   /// name of the file being retrieved from the web server.
   explicit Iterator_Handler (int& request_count);
+  Iterator_Handler (Iterator_Handler const&) = delete;
+  Iterator_Handler (Iterator_Handler&&) = delete;
+  Iterator_Handler& operator= (Iterator_Handler const&) = delete;
+  Iterator_Handler& operator= (Iterator_Handler&&) = delete;
 
   void next_chunk (CORBA::Boolean pending_data,
                    Web_Server::Chunk_Type const& chunk) override;

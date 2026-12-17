@@ -94,8 +94,8 @@ class Test_Reply_i : public POA_A::AMI_TestHandler
 {
 public:
   Test_Reply_i (CORBA::ORB_ptr orb,
-                CORBA::ULong max_count,
-                A::RunMode mode);
+      CORBA::ULong max_count,
+      A::RunMode mode);
   Test_Reply_i (Test_Reply_i const &) = delete;
   Test_Reply_i (Test_Reply_i &&) = delete;
   Test_Reply_i &operator= (Test_Reply_i const &) = delete;

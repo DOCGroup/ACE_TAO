@@ -22,11 +22,11 @@ public:
 
   /// will either return a string after a brief delay, or crash
   char *answer (char const *question) override;
-
   Inner_i (Inner_i const &) = delete;
   Inner_i (Inner_i &&) = delete;
   Inner_i &operator= (Inner_i const &) = delete;
   Inner_i &operator= (Inner_i &&) = delete;
+
 
 private:
   int const divisor_;

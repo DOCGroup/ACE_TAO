@@ -268,7 +268,6 @@ struct LockGuard
   {
     ACE_OS::thread_mutex_lock (&lock_);
   }
-
   ~LockGuard ()
   {
     ACE_OS::thread_mutex_unlock (&lock_);
@@ -2023,9 +2022,9 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_OS_Thread_Mutex_Guard
 {
 public:
+  ACE_OS_Thread_Mutex_Guard &operator= (ACE_OS_Thread_Mutex_Guard const &) = delete;
   ACE_OS_Thread_Mutex_Guard (ACE_OS_Thread_Mutex_Guard const &) = delete;
   ACE_OS_Thread_Mutex_Guard (ACE_OS_Thread_Mutex_Guard &&) = delete;
-  ACE_OS_Thread_Mutex_Guard &operator= (ACE_OS_Thread_Mutex_Guard const &) = delete;
   ACE_OS_Thread_Mutex_Guard &operator= (ACE_OS_Thread_Mutex_Guard &&) = delete;
 
   /// Implicitly and automatically acquire the lock.
@@ -2069,16 +2068,16 @@ protected:
 class ACE_OS_Recursive_Thread_Mutex_Guard
 {
 public:
-  ACE_OS_Recursive_Thread_Mutex_Guard (ACE_OS_Recursive_Thread_Mutex_Guard const &) = delete;
-  ACE_OS_Recursive_Thread_Mutex_Guard (ACE_OS_Recursive_Thread_Mutex_Guard &&) = delete;
   ACE_OS_Recursive_Thread_Mutex_Guard &operator= (ACE_OS_Recursive_Thread_Mutex_Guard const &) = delete;
-  ACE_OS_Recursive_Thread_Mutex_Guard &operator= (ACE_OS_Recursive_Thread_Mutex_Guard &&) = delete;
+  ACE_OS_Recursive_Thread_Mutex_Guard (ACE_OS_Recursive_Thread_Mutex_Guard const &) = delete;
 
   /// Implicitly and automatically acquire the lock.
   explicit ACE_OS_Recursive_Thread_Mutex_Guard (ACE_recursive_thread_mutex_t &m);
 
   /// Implicitly release the lock.
   ~ACE_OS_Recursive_Thread_Mutex_Guard ();
+  ACE_OS_Recursive_Thread_Mutex_Guard (ACE_OS_Recursive_Thread_Mutex_Guard &&) = delete;
+  ACE_OS_Recursive_Thread_Mutex_Guard &operator= (ACE_OS_Recursive_Thread_Mutex_Guard &&) = delete;
 
   /// Explicitly acquire the lock.
   int acquire ();

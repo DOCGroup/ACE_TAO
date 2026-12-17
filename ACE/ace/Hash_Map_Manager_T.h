@@ -37,7 +37,6 @@ public:
 
   ACE_Hash_Map_Entry (ACE_Hash_Map_Entry<EXT_ID, INT_ID> *next,
                       ACE_Hash_Map_Entry<EXT_ID, INT_ID> *prev);
-
   ~ACE_Hash_Map_Entry ();
 
   /// Key accessor.
@@ -119,11 +118,8 @@ template <class EXT_ID, class INT_ID, class HASH_KEY, class COMPARE_KEYS, class 
 class ACE_Hash_Map_Manager_Ex
 {
 public:
-  ACE_Hash_Map_Manager_Ex (ACE_Hash_Map_Manager_Ex const &) = delete;
-  ACE_Hash_Map_Manager_Ex (ACE_Hash_Map_Manager_Ex &&) = delete;
   ACE_Hash_Map_Manager_Ex &operator= (ACE_Hash_Map_Manager_Ex const &) = delete;
-  ACE_Hash_Map_Manager_Ex &operator= (ACE_Hash_Map_Manager_Ex &&) = delete;
-
+  ACE_Hash_Map_Manager_Ex (ACE_Hash_Map_Manager_Ex const &) = delete;
   friend class ACE_Hash_Map_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>;
   friend class ACE_Hash_Map_Iterator_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>;
   friend class ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>;
@@ -225,6 +221,8 @@ public:
 
   /// Cleanup the ACE_Hash_Map_Manager_Ex.
   ~ACE_Hash_Map_Manager_Ex ();
+  ACE_Hash_Map_Manager_Ex (ACE_Hash_Map_Manager_Ex &&) = delete;
+  ACE_Hash_Map_Manager_Ex &operator= (ACE_Hash_Map_Manager_Ex &&) = delete;
 
   /**
    * Associate @a item with @a int_id.  If @a item is already in the

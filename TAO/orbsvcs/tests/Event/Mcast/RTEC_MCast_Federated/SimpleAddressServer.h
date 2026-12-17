@@ -8,11 +8,11 @@
 
 class SimpleAddressServer : public POA_RtecUDPAdmin::AddrServer {
 public:
-  explicit SimpleAddressServer (ACE_INET_Addr const &address);
   SimpleAddressServer (SimpleAddressServer const &) = delete;
   SimpleAddressServer (SimpleAddressServer &&) = delete;
   SimpleAddressServer &operator= (SimpleAddressServer const &) = delete;
   SimpleAddressServer &operator= (SimpleAddressServer &&) = delete;
+  explicit SimpleAddressServer (ACE_INET_Addr const &address);
 
   void get_addr (RtecEventComm::EventHeader const &header,
                  RtecUDPAdmin::UDP_Addr &address) override;

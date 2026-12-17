@@ -47,11 +47,14 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_DLL_Handle
 {
 public:
+  ACE_DLL_Handle (ACE_DLL_Handle const &) = delete;
+  ACE_DLL_Handle &operator= (ACE_DLL_Handle const &) = delete;
+  ACE_DLL_Handle (ACE_DLL_Handle &&) = delete;
+  ACE_DLL_Handle &operator= (ACE_DLL_Handle &&) = delete;
   /// Error stack. Fixed size should suffice. Ignores any errors exceeding the size.
   using ERROR_STACK = ACE_Fixed_Stack<ACE_TString, 10>;
 
   ACE_DLL_Handle ();
-
   ~ACE_DLL_Handle ();
 
   /// Returns the name of the shared library (without prefixes or suffixes).
@@ -163,11 +166,6 @@ private:
    */
   bool open_i (ACE_TCHAR const *dll_name, int open_mode, ERROR_STACK* errors);
 
-  ACE_DLL_Handle (ACE_DLL_Handle const &) = delete;
-  ACE_DLL_Handle &operator= (ACE_DLL_Handle const &) = delete;
-  ACE_DLL_Handle (ACE_DLL_Handle &&) = delete;
-  ACE_DLL_Handle &operator= (ACE_DLL_Handle &&) = delete;
-
 private:
   /// Keep track of how many ACE_DLL objects have a reference to this
   /// dll.
@@ -228,6 +226,10 @@ class ACE_Framework_Repository;
 class ACE_Export ACE_DLL_Manager
 {
 public:
+  ACE_DLL_Manager (ACE_DLL_Manager const &) = delete;
+  ACE_DLL_Manager &operator= (ACE_DLL_Manager const &) = delete;
+  ACE_DLL_Manager (ACE_DLL_Manager &&) = delete;
+  ACE_DLL_Manager &operator= (ACE_DLL_Manager &&) = delete;
   friend class ACE_Framework_Repository;
   friend class ACE_Object_Manager;
 
@@ -258,7 +260,6 @@ public:
 
 protected:
   ACE_DLL_Manager (int size = ACE_DLL_Manager::DEFAULT_SIZE);
-
   ~ACE_DLL_Manager ();
 
   /// Allocate handle_vector_.
@@ -276,11 +277,6 @@ protected:
 private:
   /// Close the singleton instance.
   static void close_singleton ();
-
-  ACE_DLL_Manager (ACE_DLL_Manager const &) = delete;
-  ACE_DLL_Manager &operator= (ACE_DLL_Manager const &) = delete;
-  ACE_DLL_Manager (ACE_DLL_Manager &&) = delete;
-  ACE_DLL_Manager &operator= (ACE_DLL_Manager &&) = delete;
 
 private:
   /// Vector containing all loaded handle objects.

@@ -42,7 +42,12 @@ class TAO_RTPortableServer_Export TAO_RT_POA
   , public virtual TAO_Regular_POA
 {
 public:
-  CORBA::Object_ptr create_reference_with_priority (char const *intf,
+  TAO_RT_POA () = delete;
+  TAO_RT_POA (TAO_RT_POA const &) = delete;
+  TAO_RT_POA &operator= (TAO_RT_POA const &) = delete;
+  TAO_RT_POA (TAO_RT_POA &&) = delete;
+  TAO_RT_POA &operator= (TAO_RT_POA &&) = delete;
+  CORBA::Object_ptr create_reference_with_priority (char const * intf,
                                                     RTCORBA::Priority priority) override;
 
 #if !defined (CORBA_E_MICRO)
@@ -171,14 +176,8 @@ public:
               TAO_SYNCH_MUTEX &thread_lock,
               TAO_ORB_Core &orb_core,
               TAO_Object_Adapter *object_adapter);
-
   ~TAO_RT_POA () override = default;
 
-  TAO_RT_POA () = delete;
-  TAO_RT_POA (TAO_RT_POA const &) = delete;
-  TAO_RT_POA &operator= (TAO_RT_POA const &) = delete;
-  TAO_RT_POA (TAO_RT_POA &&) = delete;
-  TAO_RT_POA &operator= (TAO_RT_POA &&) = delete;
 
   void *thread_pool () const override;
 

@@ -4,14 +4,14 @@
 class TReceiverImplementation : public POA_Receiver
 {
 public:
-  TReceiverImplementation (TReceiverImplementation const&) = delete;
-  TReceiverImplementation (TReceiverImplementation&&) = delete;
-  TReceiverImplementation& operator= (TReceiverImplementation const&) = delete;
-  TReceiverImplementation& operator= (TReceiverImplementation&&) = delete;
 
   TReceiverImplementation () = default;
 
   ~TReceiverImplementation () override = default;
+  TReceiverImplementation (TReceiverImplementation const&) = delete;
+  TReceiverImplementation (TReceiverImplementation&&) = delete;
+  TReceiverImplementation& operator= (TReceiverImplementation const&) = delete;
+  TReceiverImplementation& operator= (TReceiverImplementation&&) = delete;
 
   void message (char const *msg) override;
 

@@ -17,6 +17,10 @@
 class Options
 {
 public:
+  Options (Options const &) = delete;
+  Options (Options &&) = delete;
+  Options &operator= (Options const &) = delete;
+  Options &operator= (Options &&) = delete;
   /// Return the singleton instance.
   static Options &instance ();
 
@@ -105,10 +109,6 @@ public:
 private:
   Options () = default;
   ~Options () = default;
-  Options (Options const &) = delete;
-  Options (Options &&) = delete;
-  Options &operator= (Options const &) = delete;
-  Options &operator= (Options &&) = delete;
 
   /// Time the process.
   ACE_Profile_Timer itimer_;

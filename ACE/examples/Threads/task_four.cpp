@@ -47,13 +47,13 @@ public:
                 size_t n_tasks,
                 size_t n_threads,
                 size_t n_iterations);
-  /// Creates n_tasks and waits for them to finish.
-  int svc () override;
-
   Invoker_Task (Invoker_Task const &) = delete;
   Invoker_Task (Invoker_Task &&) = delete;
   Invoker_Task &operator= (Invoker_Task const &) = delete;
   Invoker_Task &operator= (Invoker_Task &&) = delete;
+  /// Creates n_tasks and waits for them to finish.
+  int svc () override;
+
 
 private:
   /// Number of tasks to start.
@@ -70,12 +70,12 @@ public:
   Worker_Task (ACE_Thread_Manager *thr_mgr,
                size_t n_threads,
                size_t n_iterations);
-  int svc () override;
-
   Worker_Task (Worker_Task const &) = delete;
   Worker_Task (Worker_Task &&) = delete;
   Worker_Task &operator= (Worker_Task const &) = delete;
   Worker_Task &operator= (Worker_Task &&) = delete;
+  int svc () override;
+
 
   //FUZZ: disable check_for_lack_ACE_OS
   /// Performs a small amount of work when activated.

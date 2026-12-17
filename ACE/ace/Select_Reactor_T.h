@@ -43,10 +43,7 @@ class ACE_Select_Reactor_T : public ACE_Select_Reactor_Impl
 {
 public:
   ACE_Select_Reactor_T (ACE_Select_Reactor_T const &) = delete;
-  ACE_Select_Reactor_T (ACE_Select_Reactor_T &&) = delete;
   ACE_Select_Reactor_T &operator= (ACE_Select_Reactor_T const &) = delete;
-  ACE_Select_Reactor_T &operator= (ACE_Select_Reactor_T &&) = delete;
-
   /// If @a disable_notify_pipe is non-0 then the reactor will
   /// not create a notification pipe, which will save two I/O handles
   /// but will elide the notify() feature.  If @a mask_signals is
@@ -127,6 +124,8 @@ public:
 
   /// Close down the select_reactor and release all of its resources.
   ~ACE_Select_Reactor_T () override;
+  ACE_Select_Reactor_T (ACE_Select_Reactor_T &&) = delete;
+  ACE_Select_Reactor_T &operator= (ACE_Select_Reactor_T &&) = delete;
 
   /// @name Event loop drivers
   /// @{

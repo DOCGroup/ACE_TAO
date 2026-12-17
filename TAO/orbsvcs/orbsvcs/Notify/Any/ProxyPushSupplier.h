@@ -45,11 +45,11 @@ public:
   TAO_Notify_ProxyPushSupplier ();
 
   ~TAO_Notify_ProxyPushSupplier () override = default;
-
   TAO_Notify_ProxyPushSupplier (TAO_Notify_ProxyPushSupplier const &) = delete;
   TAO_Notify_ProxyPushSupplier (TAO_Notify_ProxyPushSupplier &&) = delete;
   TAO_Notify_ProxyPushSupplier &operator= (TAO_Notify_ProxyPushSupplier const &) = delete;
   TAO_Notify_ProxyPushSupplier &operator= (TAO_Notify_ProxyPushSupplier &&) = delete;
+
 
   char const * get_proxy_type_name () const override;
 

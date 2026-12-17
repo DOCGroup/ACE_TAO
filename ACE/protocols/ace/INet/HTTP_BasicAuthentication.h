@@ -41,6 +41,8 @@ namespace ACE
               explicit BasicAuthentication(Request const& request);
 
               virtual ~BasicAuthentication();
+              BasicAuthentication (BasicAuthentication &&) = delete;
+              BasicAuthentication &operator= (BasicAuthentication &&) = delete;
 
               /// Set user id.
               void user (ACE_CString const& user);
@@ -60,9 +62,7 @@ namespace ACE
               static char const * SCHEME;
 
               BasicAuthentication (BasicAuthentication const &) = delete;
-              BasicAuthentication (BasicAuthentication &&) = delete;
               BasicAuthentication &operator= (BasicAuthentication const &) = delete;
-              BasicAuthentication &operator= (BasicAuthentication &&) = delete;
 
             private:
               ACE_CString user_;

@@ -34,6 +34,8 @@ class TAO_Export TAO_Cleanup_Func_Registry
   friend class TAO_ORB_Core;
 
 public:
+  TAO_Cleanup_Func_Registry (TAO_Cleanup_Func_Registry const &) = delete;
+  TAO_Cleanup_Func_Registry &operator= (TAO_Cleanup_Func_Registry const &) = delete;
   TAO_Cleanup_Func_Registry () = default;
 
   /// Return the number of registered cleanup functions.
@@ -52,8 +54,6 @@ protected:
   void cleanup (ACE_Array_Base<void *> &ts_objects);
 
 private:
-  TAO_Cleanup_Func_Registry (TAO_Cleanup_Func_Registry const &) = delete;
-  TAO_Cleanup_Func_Registry &operator= (TAO_Cleanup_Func_Registry const &) = delete;
   TAO_Cleanup_Func_Registry (TAO_Cleanup_Func_Registry &&) = delete;
   TAO_Cleanup_Func_Registry &operator= (TAO_Cleanup_Func_Registry &&) = delete;
 

@@ -11,12 +11,12 @@ class Client
 {
 public:
   Client (CORBA::ORB_ptr orb, Fl_Window *parent);
+
+  ~Client () = default;
   Client (Client const &) = delete;
   Client (Client &&) = delete;
   Client &operator= (Client const &) = delete;
   Client &operator= (Client &&) = delete;
-
-  ~Client () = default;
 
   void show ();
   // Call show on all the window objects

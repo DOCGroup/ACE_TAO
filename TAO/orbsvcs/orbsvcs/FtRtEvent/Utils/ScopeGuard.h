@@ -17,10 +17,10 @@ class RefHolder
 {
   T &ref_;
 public:
-  explicit RefHolder (T &ref) : ref_ (ref) {}
-  RefHolder (RefHolder const &) = default;
   RefHolder &operator= (RefHolder const &) = delete;
   RefHolder &operator= (RefHolder &&) = delete;
+  explicit RefHolder (T &ref) : ref_ (ref) {}
+  RefHolder (RefHolder const &) = default;
 
   operator T &() const
   {
@@ -36,6 +36,9 @@ inline RefHolder<T> ByRef (T &t)
 
 class ScopeGuardImplBase
 {
+public:
+  ScopeGuardImplBase &operator= (ScopeGuardImplBase const &) = delete;
+  ScopeGuardImplBase &operator= (ScopeGuardImplBase &&) = delete;
 protected:
   ~ScopeGuardImplBase () = default;
   ScopeGuardImplBase (ScopeGuardImplBase const &other) noexcept
@@ -59,8 +62,6 @@ protected:
   mutable bool dismissed_ {};
 public:
   ScopeGuardImplBase () noexcept = default;
-  ScopeGuardImplBase &operator= (ScopeGuardImplBase const &) = delete;
-  ScopeGuardImplBase &operator= (ScopeGuardImplBase &&) = delete;
 
   void Dismiss () const noexcept
   {

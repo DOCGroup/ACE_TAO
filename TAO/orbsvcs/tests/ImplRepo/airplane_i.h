@@ -28,12 +28,12 @@ class Airplane_i: public POA_Paper_Airplane_Server
 public:
   Airplane_i ();
 
+
+  ~Airplane_i () override = default;
   Airplane_i (Airplane_i const &) = delete;
   Airplane_i &operator= (Airplane_i const &) = delete;
   Airplane_i (Airplane_i &&) = delete;
   Airplane_i &operator= (Airplane_i &&) = delete;
-
-  ~Airplane_i () override = default;
 
   /// Returns a random plane.
   char *get_plane () override;

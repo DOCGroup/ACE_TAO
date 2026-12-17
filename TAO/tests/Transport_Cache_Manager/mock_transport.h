@@ -20,6 +20,10 @@ class mock_transport
 {
 public:
   mock_transport () = default;
+  mock_transport (mock_transport const &) = delete;
+  mock_transport (mock_transport &&) = delete;
+  mock_transport &operator= (mock_transport const &) = delete;
+  mock_transport &operator= (mock_transport &&) = delete;
   size_t id () const {return id_;}
   void id (size_t id) { this->id_ = id;}
   unsigned long purging_order () const {return purging_order_;}
@@ -43,10 +47,6 @@ public:
   int purged_count () const { return this->purged_count_;}
   bool can_be_purged () const { return true;}
 
-  mock_transport (mock_transport const &) = delete;
-  mock_transport (mock_transport &&) = delete;
-  mock_transport &operator= (mock_transport const &) = delete;
-  mock_transport &operator= (mock_transport &&) = delete;
 private:
   friend TCM;
   size_t id_ {};

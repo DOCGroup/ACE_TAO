@@ -27,6 +27,10 @@ namespace TAO
   {
   public:
     CompressorFactory () = delete;
+    CompressorFactory (CompressorFactory const &) = delete;
+    CompressorFactory &operator= (CompressorFactory const &) = delete;
+    CompressorFactory (CompressorFactory &&) = delete;
+    CompressorFactory &operator= (CompressorFactory &&) = delete;
 
     explicit CompressorFactory (::Compression::CompressorId compressor_id);
 
@@ -35,10 +39,6 @@ namespace TAO
     ::Compression::Compressor_ptr get_compressor
       (::Compression::CompressionLevel compression_level) override = 0;
 
-    CompressorFactory (CompressorFactory const &) = delete;
-    CompressorFactory &operator= (CompressorFactory const &) = delete;
-    CompressorFactory (CompressorFactory &&) = delete;
-    CompressorFactory &operator= (CompressorFactory &&) = delete;
 
   private:
     ::Compression::CompressorId const compressor_id_;

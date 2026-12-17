@@ -234,11 +234,8 @@ protected:
   /// the interface to the underlying STREAM.
   std::unique_ptr<ACE_Streambuf_T<STREAM>> streambuf_;
 
-private:
-  /// These functions are private so that they cannot be used by the
-  /// application programmer. This is necessary because streambuf_ will
-  /// be buffering IO on the STREAM object. If used, these functions can
-  /// get the data stream out of sync.
+public:
+  /// Direct I/O bypasses streambuf_ and can put the buffered stream out of sync.
   ssize_t send (...) = delete;
   ssize_t recv (...) = delete;
   ssize_t send_n (...) = delete;

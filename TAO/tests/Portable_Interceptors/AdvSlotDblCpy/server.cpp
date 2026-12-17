@@ -173,6 +173,10 @@ namespace
 class InvokeMeImpl : public virtual POA_InvokeMe
 {
 public:
+  InvokeMeImpl (InvokeMeImpl const &) = delete;
+  InvokeMeImpl (InvokeMeImpl &&) = delete;
+  InvokeMeImpl & operator = (InvokeMeImpl const &) = delete;
+  InvokeMeImpl & operator = (InvokeMeImpl &&) = delete;
   explicit InvokeMeImpl (ORB_ptr orb)
       : orb_ (ORB::_duplicate (orb))
   {
@@ -192,10 +196,6 @@ public:
   //FUZZ: enable check_for_lack_ACE_OS
 
 private:
-  InvokeMeImpl (InvokeMeImpl const &) = delete;
-  InvokeMeImpl (InvokeMeImpl &&) = delete;
-  InvokeMeImpl & operator = (InvokeMeImpl const &) = delete;
-  InvokeMeImpl & operator = (InvokeMeImpl &&) = delete;
 
   ORB_var orb_;
 };
@@ -209,6 +209,10 @@ public:
     : pi_current_ (PortableInterceptor::Current::_duplicate (pi_current))
   {
   }
+  ReplicaController (ReplicaController const &) = delete;
+  ReplicaController (ReplicaController &&) = delete;
+  ReplicaController & operator = (ReplicaController const &) = delete;
+  ReplicaController & operator = (ReplicaController &&) = delete;
 
   char * name () override
   {
@@ -255,10 +259,6 @@ public:
     getAndSetMySlot (ri, this->pi_current_.in (), "send_other", 62, 62);
   }
 
-  ReplicaController (ReplicaController const &) = delete;
-  ReplicaController (ReplicaController &&) = delete;
-  ReplicaController & operator = (ReplicaController const &) = delete;
-  ReplicaController & operator = (ReplicaController &&) = delete;
 
 private:
   PortableInterceptor::Current_var pi_current_;

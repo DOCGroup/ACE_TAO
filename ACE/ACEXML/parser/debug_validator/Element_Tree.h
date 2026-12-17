@@ -99,7 +99,6 @@ public:
   };
 
   ACEXML_Element_Tree_List_Node ();
-
   ~ACEXML_Element_Tree_List_Node () override;
   ACEXML_Element_Tree_List_Node (ACEXML_Element_Tree_List_Node const &) = delete;
   ACEXML_Element_Tree_List_Node (ACEXML_Element_Tree_List_Node &&) = delete;

@@ -76,11 +76,11 @@ private:
   public:
     Unbinder (Map& map,
               ACE_CString const &name);
+    ~Unbinder ();
     Unbinder (Unbinder const&) = delete;
     Unbinder (Unbinder&&) = delete;
     Unbinder& operator= (Unbinder const&) = delete;
     Unbinder& operator= (Unbinder&&) = delete;
-    ~Unbinder ();
     void release ();
 
   private:

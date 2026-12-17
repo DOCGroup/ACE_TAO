@@ -36,6 +36,10 @@
 class TAO_LB_Signal_Handler : public ACE_Task_Base
 {
 public:
+  TAO_LB_Signal_Handler (TAO_LB_Signal_Handler const &) = delete;
+  TAO_LB_Signal_Handler (TAO_LB_Signal_Handler &&) = delete;
+  TAO_LB_Signal_Handler &operator= (TAO_LB_Signal_Handler const &) = delete;
+  TAO_LB_Signal_Handler &operator= (TAO_LB_Signal_Handler &&) = delete;
   TAO_LB_Signal_Handler (CORBA::ORB_ptr orb,
                          PortableServer::POA_ptr poa);
 
@@ -63,10 +67,6 @@ public:
   /// when a Win32 object becomes signaled).
   int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override;
 
-  TAO_LB_Signal_Handler (TAO_LB_Signal_Handler const &) = delete;
-  TAO_LB_Signal_Handler (TAO_LB_Signal_Handler &&) = delete;
-  TAO_LB_Signal_Handler &operator= (TAO_LB_Signal_Handler const &) = delete;
-  TAO_LB_Signal_Handler &operator= (TAO_LB_Signal_Handler &&) = delete;
 
 protected:
   /// Template method that initiates the cleanup process.

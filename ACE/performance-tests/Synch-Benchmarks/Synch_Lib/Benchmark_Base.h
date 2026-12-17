@@ -25,12 +25,12 @@ using MT_INT = ACE_Atomic_Op<ACE_Thread_Mutex, int>;
 class Thr_ID
 {
 public:
+
+  Thr_ID ();
   Thr_ID (Thr_ID const &) = delete;
   Thr_ID (Thr_ID &&) = delete;
   Thr_ID &operator= (Thr_ID const &) = delete;
   Thr_ID &operator= (Thr_ID &&) = delete;
-
-  Thr_ID ();
   int thr_id () const;
   void thr_id (int const);
 
@@ -49,6 +49,10 @@ private:
 class SYNCHLIB_Export Benchmark_Base : public ACE_Service_Object
 {
 public:
+  Benchmark_Base (Benchmark_Base const &) = delete;
+  Benchmark_Base (Benchmark_Base &&) = delete;
+  Benchmark_Base &operator= (Benchmark_Base const &) = delete;
+  Benchmark_Base &operator= (Benchmark_Base &&) = delete;
   enum {
     BENCHMARK_BASE,
     METHOD,
@@ -56,10 +60,6 @@ public:
     PERFORMANCE
   };
 
-  Benchmark_Base (Benchmark_Base const &) = delete;
-  Benchmark_Base (Benchmark_Base &&) = delete;
-  Benchmark_Base &operator= (Benchmark_Base const &) = delete;
-  Benchmark_Base &operator= (Benchmark_Base &&) = delete;
 
   /// Returns the benchmark type.
   int benchmark_type () const;
@@ -87,7 +87,6 @@ public:
   Benchmark_Method_Base (Benchmark_Method_Base &&) = delete;
   Benchmark_Method_Base &operator= (Benchmark_Method_Base const &) = delete;
   Benchmark_Method_Base &operator= (Benchmark_Method_Base &&) = delete;
-
   int exec (ACE_Service_Repository_Iterator *sri);
 
   /// Prepares a test before it runs.

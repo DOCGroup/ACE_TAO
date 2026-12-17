@@ -16,11 +16,11 @@ public:
     : args_ (args)
   {}
   ~Server_Task () override { this->force_shutdown (); }
-
   Server_Task (Server_Task const &) = delete;
   Server_Task &operator= (Server_Task const &) = delete;
   Server_Task (Server_Task &&) = delete;
   Server_Task &operator= (Server_Task &&) = delete;
+
 
   int svc () override
   {

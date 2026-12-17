@@ -35,7 +35,6 @@ class URL_Processing_Strategy
 public:
   URL_Processing_Strategy (URL &,
                            URL_Iterator &);
-
   virtual ~URL_Processing_Strategy ();
 
   /// Perform the strategy.
@@ -299,11 +298,11 @@ public:
 
   /// Cleanup the resources.
   URL_Validation_Visitor ();
-  int destroy () override;
   URL_Validation_Visitor (URL_Validation_Visitor const &) = delete;
   URL_Validation_Visitor &operator= (URL_Validation_Visitor const &) = delete;
   URL_Validation_Visitor (URL_Validation_Visitor &&) = delete;
   URL_Validation_Visitor &operator= (URL_Validation_Visitor &&) = delete;
+  int destroy () override;
 
   /// Returns a reference to the URL cache.
   URL_CACHE &url_cache ();

@@ -24,8 +24,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Wait_On_Reactor : public TAO_Wait_Strategy
 {
 public:
+  TAO_Wait_On_Reactor () = delete;
   explicit TAO_Wait_On_Reactor (TAO_Transport *transport);
-
   ~TAO_Wait_On_Reactor () override = default;
 
   /// @copydoc TAO_Wait_Strategy::wait()
@@ -41,7 +41,6 @@ public:
   bool can_process_upcalls () const override;
 
 private:
-  TAO_Wait_On_Reactor () = delete;
   TAO_Wait_On_Reactor (TAO_Wait_On_Reactor const &) = delete;
   TAO_Wait_On_Reactor &operator= (TAO_Wait_On_Reactor const &) = delete;
   TAO_Wait_On_Reactor (TAO_Wait_On_Reactor &&) = delete;

@@ -22,11 +22,11 @@ class ECMcastTests_Export Gateway_EC
 {
 public:
   Gateway_EC ();
-
   Gateway_EC (Gateway_EC const&) = delete;
   Gateway_EC (Gateway_EC&&) = delete;
   Gateway_EC& operator= (Gateway_EC const&) = delete;
   Gateway_EC& operator= (Gateway_EC&&) = delete;
+
 
   /// Run the server.
   /// Valid arguments: [-i ior_filename].

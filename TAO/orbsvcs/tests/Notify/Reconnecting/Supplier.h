@@ -71,11 +71,11 @@ public:
   explicit ReconnectionCallback_i (Supplier_Main& supplier_main);
 
   ~ReconnectionCallback_i () override;
-
   ReconnectionCallback_i (ReconnectionCallback_i const&) = delete;
   ReconnectionCallback_i (ReconnectionCallback_i&&) = delete;
   ReconnectionCallback_i& operator= (ReconnectionCallback_i const&) = delete;
   ReconnectionCallback_i& operator= (ReconnectionCallback_i&&) = delete;
+
 
   void init (
     PortableServer::POA_ptr poa,
@@ -104,8 +104,8 @@ class Supplier_Main
   ~Supplier_Main () = default;
 
   Supplier_Main (Supplier_Main const&) = delete;
-  Supplier_Main (Supplier_Main&&) = delete;
   Supplier_Main& operator= (Supplier_Main const&) = delete;
+  Supplier_Main (Supplier_Main&&) = delete;
   Supplier_Main& operator= (Supplier_Main&&) = delete;
 
   int parse_args (int argc, ACE_TCHAR *argv[]);

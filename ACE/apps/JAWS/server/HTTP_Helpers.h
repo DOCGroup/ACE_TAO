@@ -64,7 +64,6 @@ class HTTP_Status_Code
 {
 public:
   HTTP_Status_Code () = delete;
-
   /// Singleton access point.
   static char const **instance ();
 

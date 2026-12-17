@@ -38,6 +38,10 @@ namespace TAO
     class TAO_CSD_TP_Export TP_Servant_State_Map
     {
     public:
+      TP_Servant_State_Map (TP_Servant_State_Map const &) = delete;
+      TP_Servant_State_Map &operator= (TP_Servant_State_Map const &) = delete;
+      TP_Servant_State_Map (TP_Servant_State_Map &&) = delete;
+      TP_Servant_State_Map &operator= (TP_Servant_State_Map &&) = delete;
       TP_Servant_State_Map() = default;
 
       ~TP_Servant_State_Map() = default;
@@ -49,11 +53,6 @@ namespace TAO
 
       /// Remove the servant from map.
       void remove(PortableServer::Servant servant);
-
-      TP_Servant_State_Map (TP_Servant_State_Map const &) = delete;
-      TP_Servant_State_Map &operator= (TP_Servant_State_Map const &) = delete;
-      TP_Servant_State_Map (TP_Servant_State_Map &&) = delete;
-      TP_Servant_State_Map &operator= (TP_Servant_State_Map &&) = delete;
 
     private:
       /// Underlying Map Type - Hash-Based -

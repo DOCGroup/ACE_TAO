@@ -126,6 +126,10 @@ template <class TYPE, class ACE_LOCK>
 class ACE_Unmanaged_Singleton : public ACE_Singleton <TYPE, ACE_LOCK>
 {
 public:
+  ACE_Unmanaged_Singleton (ACE_Unmanaged_Singleton const &) = delete;
+  ACE_Unmanaged_Singleton (ACE_Unmanaged_Singleton &&) = delete;
+  ACE_Unmanaged_Singleton &operator= (ACE_Unmanaged_Singleton const &) = delete;
+  ACE_Unmanaged_Singleton &operator= (ACE_Unmanaged_Singleton &&) = delete;
   /// Global access point to the Singleton.
   static TYPE *instance ();
 
@@ -141,10 +145,6 @@ public:
 protected:
   ACE_Unmanaged_Singleton ();
 
-  ACE_Unmanaged_Singleton (ACE_Unmanaged_Singleton const &) = delete;
-  ACE_Unmanaged_Singleton (ACE_Unmanaged_Singleton &&) = delete;
-  ACE_Unmanaged_Singleton &operator= (ACE_Unmanaged_Singleton const &) = delete;
-  ACE_Unmanaged_Singleton &operator= (ACE_Unmanaged_Singleton &&) = delete;
 
   /// Pointer to the Singleton (ACE_Cleanup) instance.
   static ACE_Unmanaged_Singleton<TYPE, ACE_LOCK> *singleton_;
@@ -175,6 +175,10 @@ template <class TYPE, class ACE_LOCK>
 class ACE_TSS_Singleton : public ACE_Cleanup
 {
 public:
+  ACE_TSS_Singleton (ACE_TSS_Singleton &&) = delete;
+  ACE_TSS_Singleton &operator= (ACE_TSS_Singleton &&) = delete;
+  ACE_TSS_Singleton &operator= (ACE_TSS_Singleton const &) = delete;
+  ACE_TSS_Singleton (ACE_TSS_Singleton const &) = delete;
   /// Global access point to the singleton.
   static TYPE *instance ();
 
@@ -193,11 +197,6 @@ protected:
 
   /// Contained instance.
   ACE_TSS_TYPE (TYPE) instance_;
-
-  ACE_TSS_Singleton (ACE_TSS_Singleton const &) = delete;
-  ACE_TSS_Singleton (ACE_TSS_Singleton &&) = delete;
-  ACE_TSS_Singleton &operator= (ACE_TSS_Singleton const &) = delete;
-  ACE_TSS_Singleton &operator= (ACE_TSS_Singleton &&) = delete;
 
   /// Pointer to the Singleton (ACE_Cleanup) instance.
   static ACE_TSS_Singleton<TYPE, ACE_LOCK> *singleton_;
@@ -223,6 +222,10 @@ template <class TYPE, class ACE_LOCK>
 class ACE_Unmanaged_TSS_Singleton : public ACE_TSS_Singleton <TYPE, ACE_LOCK>
 {
 public:
+  ACE_Unmanaged_TSS_Singleton (ACE_Unmanaged_TSS_Singleton const &) = delete;
+  ACE_Unmanaged_TSS_Singleton (ACE_Unmanaged_TSS_Singleton &&) = delete;
+  ACE_Unmanaged_TSS_Singleton &operator= (ACE_Unmanaged_TSS_Singleton const &) = delete;
+  ACE_Unmanaged_TSS_Singleton &operator= (ACE_Unmanaged_TSS_Singleton &&) = delete;
   /// Global access point to the singleton.
   static TYPE *instance ();
 
@@ -238,10 +241,6 @@ public:
 protected:
   ACE_Unmanaged_TSS_Singleton ();
 
-  ACE_Unmanaged_TSS_Singleton (ACE_Unmanaged_TSS_Singleton const &) = delete;
-  ACE_Unmanaged_TSS_Singleton (ACE_Unmanaged_TSS_Singleton &&) = delete;
-  ACE_Unmanaged_TSS_Singleton &operator= (ACE_Unmanaged_TSS_Singleton const &) = delete;
-  ACE_Unmanaged_TSS_Singleton &operator= (ACE_Unmanaged_TSS_Singleton &&) = delete;
 
   /// Pointer to the Singleton (ACE_Cleanup) instance.
   static ACE_Unmanaged_TSS_Singleton<TYPE, ACE_LOCK> *singleton_;
@@ -278,6 +277,10 @@ template <class TYPE, class ACE_LOCK>
 class ACE_DLL_Singleton_T
 {
 public:
+  ACE_DLL_Singleton_T (ACE_DLL_Singleton_T const &) = delete;
+  ACE_DLL_Singleton_T (ACE_DLL_Singleton_T &&) = delete;
+  ACE_DLL_Singleton_T &operator= (ACE_DLL_Singleton_T const &) = delete;
+  ACE_DLL_Singleton_T &operator= (ACE_DLL_Singleton_T &&) = delete;
   //void cleanup (void *param = nullptr);
 
   /// Global access point to the Singleton.
@@ -300,12 +303,6 @@ public:
 
 protected:
   ACE_DLL_Singleton_T ();
-
-  ACE_DLL_Singleton_T (ACE_DLL_Singleton_T const &) = delete;
-  ACE_DLL_Singleton_T (ACE_DLL_Singleton_T &&) = delete;
-  ACE_DLL_Singleton_T &operator= (ACE_DLL_Singleton_T const &) = delete;
-  ACE_DLL_Singleton_T &operator= (ACE_DLL_Singleton_T &&) = delete;
-
   ~ACE_DLL_Singleton_T ();
 
   /// Contained instance.

@@ -26,11 +26,11 @@ class Process
 {
 public:
   Process ();
+  ~Process ();
   Process (Process const &) = delete;
   Process (Process &&) = delete;
   Process &operator= (Process const &) = delete;
   Process &operator= (Process &&) = delete;
-  ~Process ();
 
   int run(int argc, ACE_TCHAR* argv[]);
 

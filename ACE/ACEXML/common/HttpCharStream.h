@@ -27,13 +27,11 @@ class ACEXML_Export ACEXML_HttpCharStream : public ACEXML_CharStream
 {
 public:
   ACEXML_HttpCharStream ();
-
+  ~ACEXML_HttpCharStream () override;
   ACEXML_HttpCharStream (ACEXML_HttpCharStream const&) = delete;
   ACEXML_HttpCharStream (ACEXML_HttpCharStream&&) = delete;
   ACEXML_HttpCharStream& operator= (ACEXML_HttpCharStream const&) = delete;
   ACEXML_HttpCharStream& operator= (ACEXML_HttpCharStream&&) = delete;
-
-  ~ACEXML_HttpCharStream () override;
 
   /// Open an URL.
   int open (ACEXML_Char const *url);

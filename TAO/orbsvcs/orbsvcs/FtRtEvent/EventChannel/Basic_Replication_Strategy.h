@@ -23,6 +23,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class Basic_Replication_Strategy : public Replication_Strategy
 {
 public:
+  Basic_Replication_Strategy (Basic_Replication_Strategy const &) = delete;
+  Basic_Replication_Strategy (Basic_Replication_Strategy &&) = delete;
+  Basic_Replication_Strategy & operator= (Basic_Replication_Strategy const &) = delete;
+  Basic_Replication_Strategy & operator= (Basic_Replication_Strategy &&) = delete;
   /**
    * @param mt Specifies whether multithreaded ORB is used.
    */
@@ -41,10 +45,6 @@ public:
   int acquire_write () override;
   int release () override;
 
-  Basic_Replication_Strategy (Basic_Replication_Strategy const &) = delete;
-  Basic_Replication_Strategy (Basic_Replication_Strategy &&) = delete;
-  Basic_Replication_Strategy & operator= (Basic_Replication_Strategy const &) = delete;
-  Basic_Replication_Strategy & operator= (Basic_Replication_Strategy &&) = delete;
 
 private:
   FTRT::SequenceNumber sequence_num_ {};

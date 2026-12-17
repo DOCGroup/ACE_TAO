@@ -23,11 +23,11 @@ class Servant_Locator : public PortableServer::ServantLocator
 {
 public:
   Servant_Locator () = default;
+  ~Servant_Locator () override = default;
   Servant_Locator (Servant_Locator const &) = delete;
   Servant_Locator (Servant_Locator &&) = delete;
   Servant_Locator &operator= (Servant_Locator const &) = delete;
   Servant_Locator &operator= (Servant_Locator &&) = delete;
-  ~Servant_Locator () override = default;
 
   /// This method is invoked by a POA whenever it receives a request
   /// for MyFoo object that is not currently active.

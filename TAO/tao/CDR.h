@@ -96,6 +96,10 @@ inline bool tao_valid_std_string_length (size_t length, ACE_CDR::ULong bound)
 class TAO_Export TAO_OutputCDR : public ACE_OutputCDR
 {
 public:
+  TAO_OutputCDR (TAO_OutputCDR const &) = delete;
+  TAO_OutputCDR &operator= (TAO_OutputCDR const &) = delete;
+  TAO_OutputCDR (TAO_OutputCDR &&) = delete;
+  TAO_OutputCDR &operator= (TAO_OutputCDR &&) = delete;
   /// For reading from a output CDR stream.
   friend class TAO_InputCDR;
   using VALUEBASE_HASH = ACE_Pointer_Hash<CORBA::ValueBase *>;
@@ -172,12 +176,7 @@ public:
                  TAO_GIOP_Fragmentation_Strategy * fs = nullptr,
                  ACE_CDR::Octet major_version = TAO_DEF_GIOP_MAJOR,
                  ACE_CDR::Octet minor_version = TAO_DEF_GIOP_MINOR);
-
   ~TAO_OutputCDR ();
-  TAO_OutputCDR (TAO_OutputCDR const &) = delete;
-  TAO_OutputCDR &operator= (TAO_OutputCDR const &) = delete;
-  TAO_OutputCDR (TAO_OutputCDR &&) = delete;
-  TAO_OutputCDR &operator= (TAO_OutputCDR &&) = delete;
 
   // @todo do we want a special method to write an array of
   // strings and wstrings?

@@ -110,10 +110,6 @@ public:
    */
   ACE_Process_Manager (size_t size = ACE_Process_Manager::DEFAULT_SIZE,
                        ACE_Reactor *reactor = nullptr);
-  ACE_Process_Manager (ACE_Process_Manager const &) = delete;
-  ACE_Process_Manager (ACE_Process_Manager &&) = delete;
-  ACE_Process_Manager &operator= (ACE_Process_Manager const &) = delete;
-  ACE_Process_Manager &operator= (ACE_Process_Manager &&) = delete;
 
   /**
    * Initialize an ACE_Process_Manager with a table containing up to
@@ -132,6 +128,10 @@ public:
   /// Destructor releases all resources and does not wait for processes
   /// to exit.
   ~ACE_Process_Manager () override;
+  ACE_Process_Manager (ACE_Process_Manager const &) = delete;
+  ACE_Process_Manager (ACE_Process_Manager &&) = delete;
+  ACE_Process_Manager &operator= (ACE_Process_Manager const &) = delete;
+  ACE_Process_Manager &operator= (ACE_Process_Manager &&) = delete;
 
   /// @}
 

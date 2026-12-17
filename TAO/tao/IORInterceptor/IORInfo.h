@@ -39,6 +39,11 @@ class TAO_IORInfo
     public virtual ::CORBA::LocalObject
 {
 public:
+  TAO_IORInfo () = delete;
+  TAO_IORInfo (TAO_IORInfo const &) = delete;
+  TAO_IORInfo &operator= (TAO_IORInfo const &) = delete;
+  TAO_IORInfo (TAO_IORInfo &&) = delete;
+  TAO_IORInfo &operator= (TAO_IORInfo &&) = delete;
   explicit TAO_IORInfo (TAO_Root_POA *poa);
 
   /**
@@ -73,11 +78,6 @@ public:
   void current_factory (
       PortableInterceptor::ObjectReferenceFactory *current_factory) override;
 
-  TAO_IORInfo () = delete;
-  TAO_IORInfo (TAO_IORInfo const &) = delete;
-  TAO_IORInfo &operator= (TAO_IORInfo const &) = delete;
-  TAO_IORInfo (TAO_IORInfo &&) = delete;
-  TAO_IORInfo &operator= (TAO_IORInfo &&) = delete;
 
   /// Invalidate this IORInfo instance.
   /**

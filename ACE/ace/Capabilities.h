@@ -137,12 +137,11 @@ public:
   using CAPABILITIES_MAP = ACE_Hash_Map_Manager_Ex<ACE_TString, ACE_CapEntry *, ACE_Hash<ACE_TString>, ACE_Equal_To<ACE_TString>, ACE_Null_Mutex>;
 
   ACE_Capabilities ();
-
+  ~ACE_Capabilities();
   ACE_Capabilities (ACE_Capabilities const &) = delete;
   ACE_Capabilities (ACE_Capabilities &&) = delete;
   ACE_Capabilities &operator= (ACE_Capabilities const &) = delete;
   ACE_Capabilities &operator= (ACE_Capabilities &&) = delete;
-  ~ACE_Capabilities ();
 
 public:
   /// Get a string entry.

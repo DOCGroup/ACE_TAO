@@ -25,10 +25,6 @@ class ACE_Service_Gestalt_Test : public ACE_Service_Gestalt
     {
     }
 
-  ACE_Service_Gestalt_Test (ACE_Service_Gestalt_Test const &) = delete;
-  ACE_Service_Gestalt_Test (ACE_Service_Gestalt_Test &&) = delete;
-  ACE_Service_Gestalt_Test &operator= (ACE_Service_Gestalt_Test const &) = delete;
-  ACE_Service_Gestalt_Test &operator= (ACE_Service_Gestalt_Test &&) = delete;
 
   ~ACE_Service_Gestalt_Test ()
     {
@@ -43,6 +39,10 @@ class ACE_Service_Gestalt_Test : public ACE_Service_Gestalt
           ACE_Service_Config::close ();
         }
     }
+  ACE_Service_Gestalt_Test (ACE_Service_Gestalt_Test const &) = delete;
+  ACE_Service_Gestalt_Test (ACE_Service_Gestalt_Test &&) = delete;
+  ACE_Service_Gestalt_Test &operator= (ACE_Service_Gestalt_Test const &) = delete;
+  ACE_Service_Gestalt_Test &operator= (ACE_Service_Gestalt_Test &&) = delete;
 
   size_t command_line_directives_count () const
     {

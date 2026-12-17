@@ -26,11 +26,11 @@ class ECT_Consumer_Driver : public ECT_Driver
 {
 public:
   ECT_Consumer_Driver () = default;
-
   ECT_Consumer_Driver (ECT_Consumer_Driver const&) = delete;
   ECT_Consumer_Driver (ECT_Consumer_Driver&&) = delete;
   ECT_Consumer_Driver& operator= (ECT_Consumer_Driver const&) = delete;
   ECT_Consumer_Driver& operator= (ECT_Consumer_Driver&&) = delete;
+
 
   static constexpr int MAX_CONSUMERS {16};
 

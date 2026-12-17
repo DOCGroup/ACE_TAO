@@ -11,11 +11,11 @@ class Messenger_Locator_i : public PortableServer::ServantLocator,
  public:
   Messenger_Locator_i () = default;
   ~Messenger_Locator_i () override = default;
-
   Messenger_Locator_i (Messenger_Locator_i const &) = delete;
   Messenger_Locator_i (Messenger_Locator_i &&) = delete;
   Messenger_Locator_i &operator= (Messenger_Locator_i const &) = delete;
   Messenger_Locator_i &operator= (Messenger_Locator_i &&) = delete;
+
 
   PortableServer::Servant preinvoke (PortableServer::ObjectId const &oid,
                                      PortableServer::POA_ptr poa,

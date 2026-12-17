@@ -9,11 +9,11 @@ class HA_Device_Repository
 {
 public:
   HA_Device_Repository () = default;
-
   HA_Device_Repository (HA_Device_Repository const &) = delete;
   HA_Device_Repository (HA_Device_Repository &&) = delete;
   HA_Device_Repository &operator= (HA_Device_Repository const &) = delete;
   HA_Device_Repository &operator= (HA_Device_Repository &&) = delete;
+
 
   void update_device (int const device_id)
   {

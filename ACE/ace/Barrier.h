@@ -52,7 +52,6 @@ struct ACE_Export ACE_Sub_Barrier
                    ACE_Thread_Mutex &lock,
                    ACE_TCHAR const *name = nullptr,
                    void *arg = nullptr);
-
   ~ACE_Sub_Barrier () = default;
 
   /// True if this generation of the barrier is done.
@@ -88,17 +87,15 @@ struct ACE_Export ACE_Sub_Barrier
 class ACE_Export ACE_Barrier
 {
 public:
-  ACE_Barrier (ACE_Barrier const &) = delete;
-  ACE_Barrier (ACE_Barrier &&) = delete;
   ACE_Barrier &operator= (ACE_Barrier const &) = delete;
-  ACE_Barrier &operator= (ACE_Barrier &&) = delete;
-
+  ACE_Barrier (ACE_Barrier const &) = delete;
   /// Initialize the barrier to synchronize @a count threads.
   ACE_Barrier (unsigned int count,
                ACE_TCHAR const *name = nullptr,
                void *arg = nullptr);
-
   ~ACE_Barrier () = default;
+  ACE_Barrier (ACE_Barrier &&) = delete;
+  ACE_Barrier &operator= (ACE_Barrier &&) = delete;
 
   /// Block the caller until all @c count threads have called @c wait and
   /// then allow all the caller threads to continue in parallel.

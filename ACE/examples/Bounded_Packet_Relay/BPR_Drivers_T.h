@@ -44,12 +44,12 @@ class Bounded_Packet_Relay_Driver
 public:
   Bounded_Packet_Relay_Driver () = default;
 
+
+  virtual ~Bounded_Packet_Relay_Driver () = default;
   Bounded_Packet_Relay_Driver (Bounded_Packet_Relay_Driver const &) = delete;
   Bounded_Packet_Relay_Driver (Bounded_Packet_Relay_Driver &&) = delete;
   Bounded_Packet_Relay_Driver &operator= (Bounded_Packet_Relay_Driver const &) = delete;
   Bounded_Packet_Relay_Driver &operator= (Bounded_Packet_Relay_Driver &&) = delete;
-
-  virtual ~Bounded_Packet_Relay_Driver () = default;
 
   /// Breaks up the input string buffer into pieces and executes the
   /// appropriate method to handle that operation.

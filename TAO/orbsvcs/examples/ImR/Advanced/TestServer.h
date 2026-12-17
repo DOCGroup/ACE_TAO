@@ -17,11 +17,11 @@ public:
   ~TestServer () = default;
 
   void run ();
-
   TestServer (TestServer const &) = delete;
   TestServer (TestServer &&) = delete;
   TestServer &operator= (TestServer const &) = delete;
   TestServer &operator= (TestServer &&) = delete;
+
 
 private:
   struct Options

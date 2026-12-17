@@ -24,12 +24,12 @@ struct Client_Options
 class Manager
 {
 public:
-  Manager () = default;
-
   Manager (Manager const &) = delete;
   Manager (Manager &&) = delete;
   Manager &operator= (Manager const &) = delete;
   Manager &operator= (Manager &&) = delete;
+  Manager () = default;
+
 
   void init (int& argc,
              ACE_TCHAR *argv[]);

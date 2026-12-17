@@ -63,11 +63,8 @@ template <ACE_SYNCH_DECL, class TIME_POLICY = ACE_System_Time_Policy>
 class ACE_Message_Queue : public ACE_Message_Queue_Base
 {
 public:
-  ACE_Message_Queue (ACE_Message_Queue const &) = delete;
-  ACE_Message_Queue (ACE_Message_Queue &&) = delete;
   ACE_Message_Queue &operator= (ACE_Message_Queue const &) = delete;
-  ACE_Message_Queue &operator= (ACE_Message_Queue &&) = delete;
-
+  ACE_Message_Queue (ACE_Message_Queue const &) = delete;
   friend class ACE_Message_Queue_Iterator<ACE_SYNCH_USE, TIME_POLICY>;
   friend class ACE_Message_Queue_Reverse_Iterator<ACE_SYNCH_USE, TIME_POLICY>;
 
@@ -116,6 +113,8 @@ public:
 
   /// Releases all resources from the message queue and marks it deactivated.
   ~ACE_Message_Queue () override;
+  ACE_Message_Queue (ACE_Message_Queue &&) = delete;
+  ACE_Message_Queue &operator= (ACE_Message_Queue &&) = delete;
 
   /**
    * Releases all resources from the message queue but does not mark it
@@ -787,19 +786,18 @@ template <ACE_SYNCH_DECL, class TIME_POLICY = ACE_System_Time_Policy>
 class ACE_Dynamic_Message_Queue : public ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>
 {
 public:
-  ACE_Dynamic_Message_Queue (ACE_Dynamic_Message_Queue const &) = delete;
-  ACE_Dynamic_Message_Queue (ACE_Dynamic_Message_Queue &&) = delete;
-  ACE_Dynamic_Message_Queue &operator= (ACE_Dynamic_Message_Queue const &) = delete;
-  ACE_Dynamic_Message_Queue &operator= (ACE_Dynamic_Message_Queue &&) = delete;
 
+  ACE_Dynamic_Message_Queue &operator= (ACE_Dynamic_Message_Queue const &) = delete;
+  ACE_Dynamic_Message_Queue (ACE_Dynamic_Message_Queue const &) = delete;
   /// Takes ownership of the dynamically allocated message_strategy.
   ACE_Dynamic_Message_Queue (ACE_Dynamic_Message_Strategy & message_strategy,
                              size_t hwm = ACE_Message_Queue_Base::DEFAULT_HWM,
                              size_t lwm = ACE_Message_Queue_Base::DEFAULT_LWM,
                              ACE_Notification_Strategy * = nullptr);
-
   /// Close down the message queue and release all resources.
   ~ACE_Dynamic_Message_Queue () override;
+  ACE_Dynamic_Message_Queue (ACE_Dynamic_Message_Queue &&) = delete;
+  ACE_Dynamic_Message_Queue &operator= (ACE_Dynamic_Message_Queue &&) = delete;
 
   /**
    * Detach all messages with status given in the passed flags from
@@ -1525,7 +1523,6 @@ public:
   ACE_Message_Queue_Ex_N (size_t high_water_mark = ACE_Message_Queue_Base::DEFAULT_HWM,
                           size_t low_water_mark = ACE_Message_Queue_Base::DEFAULT_LWM,
                           ACE_Notification_Strategy * ns = nullptr);
-
   /// Close down the message queue and release all resources.
   virtual ~ACE_Message_Queue_Ex_N ();
 

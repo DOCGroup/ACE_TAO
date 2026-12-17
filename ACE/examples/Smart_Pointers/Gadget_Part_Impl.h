@@ -18,14 +18,13 @@
 class Gadget_Part_Impl : public Gadget_Part
 {
 public:
-  Gadget_Part_Impl (Gadget_ptr owner, char const *name, int size);
-
+  Gadget_Part_Impl (Gadget_ptr owner, char const* name, int size);
   ~Gadget_Part_Impl () override;
-
   Gadget_Part_Impl (Gadget_Part_Impl const &) = delete;
   Gadget_Part_Impl (Gadget_Part_Impl &&) = delete;
   Gadget_Part_Impl &operator= (Gadget_Part_Impl const &) = delete;
   Gadget_Part_Impl &operator= (Gadget_Part_Impl &&) = delete;
+
 
   /// Ask the part to print information about itself.
   void print_info () override;

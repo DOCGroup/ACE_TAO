@@ -10,6 +10,10 @@ class CSD_TP_Foo_A_Export Foo_A_Statistics
     explicit Foo_A_Statistics(unsigned num_clients);
 
     virtual ~Foo_A_Statistics() = default;
+    Foo_A_Statistics (Foo_A_Statistics const &) = delete;
+    Foo_A_Statistics (Foo_A_Statistics &&) = delete;
+    Foo_A_Statistics & operator= (Foo_A_Statistics const &) = delete;
+    Foo_A_Statistics & operator= (Foo_A_Statistics &&) = delete;
 
     void expected(unsigned op_num, unsigned count);
     void actual(unsigned op_num, unsigned count);
@@ -17,10 +21,6 @@ class CSD_TP_Foo_A_Export Foo_A_Statistics
 
     bool actual_vs_expected();
 
-    Foo_A_Statistics (Foo_A_Statistics const &) = delete;
-    Foo_A_Statistics (Foo_A_Statistics &&) = delete;
-    Foo_A_Statistics & operator= (Foo_A_Statistics const &) = delete;
-    Foo_A_Statistics & operator= (Foo_A_Statistics &&) = delete;
 
   private:
     unsigned num_clients_;

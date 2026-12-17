@@ -29,6 +29,10 @@ class TAO_FtNaming_Export TAO_FT_Storable_Naming_Context :
       public TAO_Storable_Naming_Context
 {
 public:
+  TAO_FT_Storable_Naming_Context (TAO_FT_Storable_Naming_Context const &) = delete;
+  TAO_FT_Storable_Naming_Context (TAO_FT_Storable_Naming_Context &&) = delete;
+  TAO_FT_Storable_Naming_Context &operator= (TAO_FT_Storable_Naming_Context const &) = delete;
+  TAO_FT_Storable_Naming_Context &operator= (TAO_FT_Storable_Naming_Context &&) = delete;
   /**
    * Constructor that takes in preallocated data structure and takes
    * ownership of it.  Derived class from TAO_Persistent_Naming_Context
@@ -40,15 +44,8 @@ public:
                                   char const *poa_id,
                                   TAO_Storable_Naming_Context_Factory *cxt_factory,
                                   TAO::Storable_Factory *factory);
-
   ~TAO_FT_Storable_Naming_Context () override = default;
 
-  TAO_FT_Storable_Naming_Context (TAO_FT_Storable_Naming_Context const &) = delete;
-  TAO_FT_Storable_Naming_Context (TAO_FT_Storable_Naming_Context &&) = delete;
-  TAO_FT_Storable_Naming_Context &operator= (
-    TAO_FT_Storable_Naming_Context const &) = delete;
-  TAO_FT_Storable_Naming_Context &operator= (
-    TAO_FT_Storable_Naming_Context &&) = delete;
 
   /**
    * Override the resolve operation to support load balancing using

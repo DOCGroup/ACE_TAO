@@ -8,6 +8,10 @@ class AMI_Manager
   : public virtual POA_Test::Manager
 {
 public:
+  AMI_Manager (AMI_Manager const &) = delete;
+  AMI_Manager (AMI_Manager &&) = delete;
+  AMI_Manager &operator= (AMI_Manager const &) = delete;
+  AMI_Manager &operator= (AMI_Manager &&) = delete;
   explicit AMI_Manager (CORBA::ORB_ptr orb);
 
   /// @name Skeleton methods
@@ -18,10 +22,6 @@ public:
   void shutdown () override;
   /// @}
 
-  AMI_Manager (AMI_Manager const &) = delete;
-  AMI_Manager (AMI_Manager &&) = delete;
-  AMI_Manager &operator= (AMI_Manager const &) = delete;
-  AMI_Manager &operator= (AMI_Manager &&) = delete;
 
 private:
   /// The ORB used to shut down the application.
@@ -35,14 +35,14 @@ public:
           Test::Controller_ptr controller,
           CORBA::Long milliseconds,
           CORBA::ORB_ptr orb);
-
-  /// Run the worker thread.
-  int svc () override;
-
   Worker (Worker const &) = delete;
   Worker (Worker &&) = delete;
   Worker &operator= (Worker const &) = delete;
   Worker &operator= (Worker &&) = delete;
+
+  /// Run the worker thread.
+  int svc () override;
+
 
 private:
   /// Controller to report worker progress.
@@ -61,16 +61,16 @@ class Controller_Handler
 public:
   Controller_Handler (TAO_SYNCH_MUTEX *mutex,
                       int *pending_replies);
+  Controller_Handler (Controller_Handler const &) = delete;
+  Controller_Handler (Controller_Handler &&) = delete;
+  Controller_Handler &operator= (Controller_Handler const &) = delete;
+  Controller_Handler &operator= (Controller_Handler &&) = delete;
 
   void worker_started () override;
   void worker_started_excep (::Messaging::ExceptionHolder *holder) override;
   void worker_finished () override;
   void worker_finished_excep (::Messaging::ExceptionHolder *holder) override;
 
-  Controller_Handler (Controller_Handler const &) = delete;
-  Controller_Handler (Controller_Handler &&) = delete;
-  Controller_Handler &operator= (Controller_Handler const &) = delete;
-  Controller_Handler &operator= (Controller_Handler &&) = delete;
 
 private:
   /// Non-owning pointer to the mutex owned by the worker.

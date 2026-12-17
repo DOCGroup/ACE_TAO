@@ -44,6 +44,10 @@ template <class ITERATOR, class TABLE_ENTRY>
 class TAO_Bindings_Iterator : public virtual POA_CosNaming::BindingIterator
 {
 public:
+  TAO_Bindings_Iterator (TAO_Bindings_Iterator const &) = delete;
+  TAO_Bindings_Iterator (TAO_Bindings_Iterator &&) = delete;
+  TAO_Bindings_Iterator &operator= (TAO_Bindings_Iterator const &) = delete;
+  TAO_Bindings_Iterator &operator= (TAO_Bindings_Iterator &&) = delete;
   /// @name Initialization and termination methods
   /// @{
   /**
@@ -52,13 +56,8 @@ public:
   TAO_Bindings_Iterator (TAO_Hash_Naming_Context *context,
                          std::unique_ptr<ITERATOR> hash_iter,
                          PortableServer::POA_ptr poa);
-
   ~TAO_Bindings_Iterator () override;
 
-  TAO_Bindings_Iterator (TAO_Bindings_Iterator const &) = delete;
-  TAO_Bindings_Iterator (TAO_Bindings_Iterator &&) = delete;
-  TAO_Bindings_Iterator &operator= (TAO_Bindings_Iterator const &) = delete;
-  TAO_Bindings_Iterator &operator= (TAO_Bindings_Iterator &&) = delete;
 
   /// Returns the Default POA of this Servant object
   PortableServer::POA_ptr _default_POA () override;
@@ -95,6 +94,7 @@ public:
   static int populate_binding (TABLE_ENTRY *hash_entry, CosNaming::Binding &b);
 
   /// @}
+
 private:
   /**
    * Flag indicating whether this iterator is still valid.  (The

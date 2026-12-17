@@ -26,13 +26,13 @@ class Filter_StructuredPushSupplier;
 class Supplier
 {
 public:
-  Supplier () = default;
-  ~Supplier () = default;
-
   Supplier (Supplier const &) = delete;
   Supplier (Supplier &&) = delete;
   Supplier &operator= (Supplier const &) = delete;
   Supplier &operator= (Supplier &&) = delete;
+  Supplier () = default;
+  ~Supplier () = default;
+
 
   /// Run the test.
   int run (int argc, ACE_TCHAR *argv[]);
@@ -59,12 +59,12 @@ class Filter_StructuredPushSupplier
   : public POA_CosNotifyComm::StructuredPushSupplier
 {
  public:
-  Filter_StructuredPushSupplier () = default;
-
   Filter_StructuredPushSupplier (Filter_StructuredPushSupplier const &) = delete;
   Filter_StructuredPushSupplier (Filter_StructuredPushSupplier &&) = delete;
   Filter_StructuredPushSupplier &operator= (Filter_StructuredPushSupplier const &) = delete;
   Filter_StructuredPushSupplier &operator= (Filter_StructuredPushSupplier &&) = delete;
+  Filter_StructuredPushSupplier () = default;
+
 
   /// Connects the supplier to the EventChannel and creates a proxy.
   void connect (CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin);

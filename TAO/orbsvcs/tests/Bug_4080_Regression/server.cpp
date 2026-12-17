@@ -56,11 +56,11 @@ public:
     : orb_ (CORBA::ORB::_duplicate (orb))
   {
   }
-
   OrbThread (OrbThread const &) = delete;
   OrbThread (OrbThread &&) = delete;
   OrbThread &operator= (OrbThread const &) = delete;
   OrbThread &operator= (OrbThread &&) = delete;
+
 
   int svc () override
   {

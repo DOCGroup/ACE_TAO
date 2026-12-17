@@ -88,7 +88,6 @@ namespace ACE_Utils
 #endif
 
     UUID (UUID const &right);
-
     ~UUID () = default;
 
     ACE_UINT32 time_low () const;
@@ -195,13 +194,12 @@ namespace ACE_Utils
     static constexpr int ACE_UUID_CLOCK_SEQ_MASK = 0x3FFF;
 
     UUID_Generator();
-
     ~UUID_Generator();
-
     UUID_Generator (UUID_Generator const&) = delete;
     UUID_Generator& operator = (UUID_Generator const&) = delete;
     UUID_Generator (UUID_Generator&&) = delete;
     UUID_Generator& operator = (UUID_Generator&&) = delete;
+
 
     /// Initialize the UUID generator
     /// @deprecated This method may go away in some future release.

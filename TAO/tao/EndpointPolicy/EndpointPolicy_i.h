@@ -37,11 +37,11 @@ class TAO_EndpointPolicy_Export TAO_EndpointPolicy_i
     public virtual ::CORBA::LocalObject
 {
 public:
+  TAO_EndpointPolicy_i () = delete;
   explicit TAO_EndpointPolicy_i (EndpointPolicy::EndpointList const &value);
 
   TAO_EndpointPolicy_i (TAO_EndpointPolicy_i const &rhs);
 
-  TAO_EndpointPolicy_i () = delete;
 
   ~TAO_EndpointPolicy_i () override = default;
 

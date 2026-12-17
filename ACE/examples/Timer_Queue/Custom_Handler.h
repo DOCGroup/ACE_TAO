@@ -31,11 +31,11 @@ class Custom_Handler
           std::shared_ptr<std::atomic<long>> const &id);
 
         virtual ~Custom_Handler ();
-
         Custom_Handler (Custom_Handler const &) = delete;
         Custom_Handler (Custom_Handler &&) = delete;
         Custom_Handler &operator= (Custom_Handler const &) = delete;
         Custom_Handler &operator= (Custom_Handler &&) = delete;
+
 
         /// Call back hook.
         virtual int on_timeout (ACE_Time_Value const &current_time,
@@ -63,11 +63,11 @@ class ACE_Svc_Export Custom_Handler_Upcall
         Custom_Handler_Upcall () = default;
 
         ~Custom_Handler_Upcall () = default;
-
         Custom_Handler_Upcall (Custom_Handler_Upcall const &) = delete;
         Custom_Handler_Upcall (Custom_Handler_Upcall &&) = delete;
         Custom_Handler_Upcall &operator= (Custom_Handler_Upcall const &) = delete;
         Custom_Handler_Upcall &operator= (Custom_Handler_Upcall &&) = delete;
+
 
         /// This method is called when a timer is registered.
         int registration (TTimerQueue &timer_queue,

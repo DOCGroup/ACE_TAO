@@ -111,6 +111,10 @@ TAO_FT_Naming_Service::parse_args (int & argc, ACE_TCHAR * argv[])
 class ORB_Runner : public ACE_Task_Base
 {
 public:
+  ORB_Runner (ORB_Runner const &) = delete;
+  ORB_Runner (ORB_Runner &&) = delete;
+  ORB_Runner & operator= (ORB_Runner const &) = delete;
+  ORB_Runner & operator= (ORB_Runner &&) = delete;
   ORB_Runner (CORBA::ORB_ptr orb, long timeout)
     : orb_ (CORBA::ORB::_duplicate (orb))
     , time_ (timeout)
@@ -135,11 +139,6 @@ public:
   }
 
 private:
-  ORB_Runner (ORB_Runner const &) = delete;
-  ORB_Runner (ORB_Runner &&) = delete;
-  ORB_Runner & operator= (ORB_Runner const &) = delete;
-  ORB_Runner & operator= (ORB_Runner &&) = delete;
-
   CORBA::ORB_var orb_;
   long time_;
 };

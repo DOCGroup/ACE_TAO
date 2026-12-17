@@ -23,6 +23,7 @@ template<typename traits>
 class string_const_sequence_element
 {
 public:
+  string_const_sequence_element() = delete;
   using character_type = typename traits::char_type;
   using value_type = character_type *;
   using const_value_type = character_type const *;
@@ -42,7 +43,6 @@ public:
     , release_(rhs.release_)
   {
   }
-
   ~string_const_sequence_element() = default;
 
   inline operator const_value_type() const
@@ -61,8 +61,6 @@ public:
   }
 
 private:
-  // This function is not implemented
-  string_const_sequence_element() = delete;
   string_const_sequence_element & operator=(string_const_sequence_element const & rhs);
 
 private:

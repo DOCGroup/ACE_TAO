@@ -40,10 +40,13 @@ class ACE_Export ACE_Object_Manager_Base
 {
 protected:
   ACE_Object_Manager_Base ();
-
   virtual ~ACE_Object_Manager_Base ();
 
 public:
+  ACE_Object_Manager_Base (ACE_Object_Manager_Base const &) = delete;
+  ACE_Object_Manager_Base &operator= (ACE_Object_Manager_Base const &) = delete;
+  ACE_Object_Manager_Base (ACE_Object_Manager_Base &&) = delete;
+  ACE_Object_Manager_Base &operator= (ACE_Object_Manager_Base &&) = delete;
   /**
    * Explicitly initialize.  Returns 0 on success, -1 on failure due
    * to dynamic allocation failure (in which case errno is set to
@@ -101,11 +104,6 @@ protected:
 
   /// Link to next Object_Manager, for chaining.
   ACE_Object_Manager_Base *next_ {};
-private:
-  ACE_Object_Manager_Base (ACE_Object_Manager_Base const &) = delete;
-  ACE_Object_Manager_Base &operator= (ACE_Object_Manager_Base const &) = delete;
-  ACE_Object_Manager_Base (ACE_Object_Manager_Base &&) = delete;
-  ACE_Object_Manager_Base &operator= (ACE_Object_Manager_Base &&) = delete;
 };
 
 extern "C"
@@ -183,7 +181,6 @@ public:
   /// These remain public so ACE_Object_Manager can be constructed and
   /// destroyed in @c main when @c ACE_HAS_NONSTATIC_OBJECT_MANAGER is enabled.
   ACE_OS_Object_Manager ();
-
   ~ACE_OS_Object_Manager () override;
 
   /// Accessor to singleton instance.

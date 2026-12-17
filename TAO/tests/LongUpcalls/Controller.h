@@ -7,6 +7,10 @@ class Controller
   : public virtual POA_Test::Controller
 {
 public:
+  Controller (Controller const &) = delete;
+  Controller (Controller &&) = delete;
+  Controller & operator= (Controller const &) = delete;
+  Controller & operator= (Controller &&) = delete;
   Controller () = default;
 
   /// Print the results and any errors.
@@ -18,10 +22,6 @@ public:
   void worker_finished () override;
   /// @}
 
-  Controller (Controller const &) = delete;
-  Controller (Controller &&) = delete;
-  Controller & operator= (Controller const &) = delete;
-  Controller & operator= (Controller &&) = delete;
 
 private:
   TAO_SYNCH_MUTEX mutex_;

@@ -55,9 +55,9 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Framework_Component
 {
 public:
+  ACE_Framework_Component () = delete;
   friend class ACE_Framework_Repository;
 
-  ACE_Framework_Component () = delete;
   ACE_Framework_Component (void *_this,
                            ACE_TCHAR const *dll_name = nullptr,
                            ACE_TCHAR const *name = nullptr);

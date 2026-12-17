@@ -17,6 +17,10 @@
 class TestShutdown : public ACE_Event_Handler
 {
 public:
+  TestShutdown (TestShutdown const &) = delete;
+  TestShutdown (TestShutdown &&) = delete;
+  TestShutdown &operator= (TestShutdown const &) = delete;
+  TestShutdown &operator= (TestShutdown &&) = delete;
   explicit TestShutdown (CORBA::ORB_ptr orb)
     : orb_(CORBA::ORB::_duplicate (orb))
   {
@@ -27,7 +31,6 @@ public:
     this->shutdown_.register_handler (SIGINT, this);
 #endif
   }
-
   ~TestShutdown () override
   {
 #if !defined(ACE_LACKS_UNIX_SIGNALS)
@@ -49,10 +52,6 @@ private:
 
   ACE_Sig_Handler shutdown_;
 
-  TestShutdown (TestShutdown const &) = delete;
-  TestShutdown (TestShutdown &&) = delete;
-  TestShutdown &operator= (TestShutdown const &) = delete;
-  TestShutdown &operator= (TestShutdown &&) = delete;
 };
 
 int

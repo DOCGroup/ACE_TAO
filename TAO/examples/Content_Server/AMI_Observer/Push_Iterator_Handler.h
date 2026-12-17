@@ -36,14 +36,14 @@ class Push_Iterator_Handler
   friend class Push_Iterator_Handler_Friend;
 
 public:
-  Push_Iterator_Handler (Push_Iterator_Handler const&) = delete;
-  Push_Iterator_Handler (Push_Iterator_Handler&&) = delete;
-  Push_Iterator_Handler& operator= (Push_Iterator_Handler const&) = delete;
-  Push_Iterator_Handler& operator= (Push_Iterator_Handler&&) = delete;
 
   /// Constructor that creates a content iterator corresponding to the
   /// name of the file being retrieved from the web server.
   Push_Iterator_Handler () = default;
+  Push_Iterator_Handler (Push_Iterator_Handler const&) = delete;
+  Push_Iterator_Handler (Push_Iterator_Handler&&) = delete;
+  Push_Iterator_Handler& operator= (Push_Iterator_Handler const&) = delete;
+  Push_Iterator_Handler& operator= (Push_Iterator_Handler&&) = delete;
 
   /**
    * Activate and run this Reply Handler.  The contents (not the

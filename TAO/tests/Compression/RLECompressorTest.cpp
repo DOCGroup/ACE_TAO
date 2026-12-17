@@ -177,16 +177,16 @@ struct HRTimer : ACE_High_Res_Timer
       this->start ();
     }
 
-    HRTimer (HRTimer const &) = delete;
-    HRTimer (HRTimer &&) = delete;
-    HRTimer &operator= (HRTimer const &) = delete;
-    HRTimer &operator= (HRTimer &&) = delete;
 
     ~HRTimer ()
     {
       this->stop ();
       this->print_ave (this->msg_, 1);
     }
+    HRTimer (HRTimer const &) = delete;
+    HRTimer (HRTimer &&) = delete;
+    HRTimer &operator= (HRTimer const &) = delete;
+    HRTimer &operator= (HRTimer &&) = delete;
 
   private:
     // The caller passes static ACE_TEXT messages; this pointer is non-owning.

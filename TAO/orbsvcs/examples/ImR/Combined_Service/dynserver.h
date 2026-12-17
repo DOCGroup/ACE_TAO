@@ -15,14 +15,12 @@ class DynServer_Export DynServer : public POA_test
 {
 public:
   DynServer () = default;
-  ~DynServer () override = default;
-
+  ~DynServer() override = default;
   DynServer (DynServer const &) = delete;
   DynServer &operator= (DynServer const &) = delete;
   DynServer (DynServer &&) = delete;
   DynServer &operator= (DynServer &&) = delete;
-
-  CORBA::Long get () override;
+  CORBA::Long get() override;
 private:
   std::atomic<CORBA::Long> n_ {CORBA::Long {}};
 };
@@ -33,11 +31,11 @@ class DynServer_ORB_Runner;
 class DynServer_Export DynServer_Loader : public TAO_Object_Loader
 {
 public:
+  DynServer_Loader (DynServer_Loader const &) = delete;
+  DynServer_Loader &operator= (DynServer_Loader const &) = delete;
   DynServer_Loader () = default;
   ~DynServer_Loader () override = default;
 
-  DynServer_Loader (DynServer_Loader const &) = delete;
-  DynServer_Loader &operator= (DynServer_Loader const &) = delete;
   DynServer_Loader (DynServer_Loader &&) = delete;
   DynServer_Loader &operator= (DynServer_Loader &&) = delete;
 

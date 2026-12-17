@@ -25,23 +25,20 @@ class TAO_FtNaming_Export TAO_FT_Storable_Naming_Context_Factory :
   public TAO_Storable_Naming_Context_Factory
 {
 public:
+  TAO_FT_Storable_Naming_Context_Factory (TAO_FT_Storable_Naming_Context_Factory const &) = delete;
+  TAO_FT_Storable_Naming_Context_Factory (TAO_FT_Storable_Naming_Context_Factory &&) = delete;
+  TAO_FT_Storable_Naming_Context_Factory &operator= (TAO_FT_Storable_Naming_Context_Factory const &) = delete;
+  TAO_FT_Storable_Naming_Context_Factory &operator= (TAO_FT_Storable_Naming_Context_Factory &&) = delete;
   /// Data structure used by TAO_Persistent_Context_Index.
   using HASH_MAP = TAO_Storable_Naming_Context_Factory::HASH_MAP;
 
   explicit TAO_FT_Storable_Naming_Context_Factory (
     size_t hash_table_size = ACE_DEFAULT_MAP_SIZE,
     TAO_FT_Naming_Replication_Manager *rep = nullptr);
-
   /// Destructor.  Does not deallocate the hash map: if an instance of
   /// this class goes out of scope, its hash_map remains in persistent storage.
   ~TAO_FT_Storable_Naming_Context_Factory () override = default;
 
-  TAO_FT_Storable_Naming_Context_Factory (TAO_FT_Storable_Naming_Context_Factory const &) = delete;
-  TAO_FT_Storable_Naming_Context_Factory (TAO_FT_Storable_Naming_Context_Factory &&) = delete;
-  TAO_FT_Storable_Naming_Context_Factory &operator= (
-    TAO_FT_Storable_Naming_Context_Factory const &) = delete;
-  TAO_FT_Storable_Naming_Context_Factory &operator= (
-    TAO_FT_Storable_Naming_Context_Factory &&) = delete;
 
   TAO_FT_Naming_Replication_Manager * replicator () const;
 

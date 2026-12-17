@@ -67,6 +67,11 @@ class TAO_PI_Export TAO_ClientRequestInfo
     public virtual ::CORBA::LocalObject
 {
 public:
+  TAO_ClientRequestInfo () = delete;
+  TAO_ClientRequestInfo (TAO_ClientRequestInfo const &) = delete;
+  TAO_ClientRequestInfo &operator= (TAO_ClientRequestInfo const &) = delete;
+  TAO_ClientRequestInfo (TAO_ClientRequestInfo &&) = delete;
+  TAO_ClientRequestInfo &operator= (TAO_ClientRequestInfo &&) = delete;
   explicit TAO_ClientRequestInfo (TAO::Invocation_Base *invocation);
 
   /// Return an ID unique to the current request.  This request ID may
@@ -185,11 +190,6 @@ public:
   */
 
 private:
-  TAO_ClientRequestInfo () = delete;
-  TAO_ClientRequestInfo (TAO_ClientRequestInfo const &) = delete;
-  TAO_ClientRequestInfo &operator= (TAO_ClientRequestInfo const &) = delete;
-  TAO_ClientRequestInfo (TAO_ClientRequestInfo &&) = delete;
-  TAO_ClientRequestInfo &operator= (TAO_ClientRequestInfo &&) = delete;
 
 private:
   bool parameter_list (Dynamic::ParameterList &param_list);

@@ -34,7 +34,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTSched_Export ACE_DynScheduler
 {
 public:
-
+  ACE_DynScheduler (ACE_DynScheduler const &) = delete;
+  ACE_DynScheduler (ACE_DynScheduler &&) = delete;
+  ACE_DynScheduler &operator= (ACE_DynScheduler const &) = delete;
+  ACE_DynScheduler &operator= (ACE_DynScheduler &&) = delete;
   using handle_t = RtecScheduler::handle_t;
   using Dependency_Info = RtecScheduler::Dependency_Info;
   using Preemption_Priority = RtecScheduler::Preemption_Priority_t;
@@ -95,10 +98,6 @@ public:
 
   virtual ~ACE_DynScheduler ();
 
-  ACE_DynScheduler (ACE_DynScheduler const &) = delete;
-  ACE_DynScheduler (ACE_DynScheduler &&) = delete;
-  ACE_DynScheduler &operator= (ACE_DynScheduler const &) = delete;
-  ACE_DynScheduler &operator= (ACE_DynScheduler &&) = delete;
 
   /// Utility function for outputting the textual
   /// representation of a status_t value.
@@ -249,7 +248,6 @@ public:
                                       Dispatching_Type & d_type);
 
 protected:
-
   ACE_DynScheduler ();
 
   /// thread scheduling method: sets up array of pointers to task
@@ -349,7 +347,6 @@ protected:
   ACE_Ordered_MultiSet <TimeLine_Entry_Link> *timeline_ {};
 
 private:
-
   using EXT = ACE_CString;
   using INT = RT_Info *;
 

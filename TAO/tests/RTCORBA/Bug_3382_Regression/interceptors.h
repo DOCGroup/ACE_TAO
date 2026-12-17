@@ -21,11 +21,11 @@ class Client_Request_Interceptor
     public virtual ::CORBA::LocalObject
 {
 public:
-  explicit Client_Request_Interceptor (char const *orb_id);
   Client_Request_Interceptor (Client_Request_Interceptor const &) = delete;
   Client_Request_Interceptor (Client_Request_Interceptor &&) = delete;
   Client_Request_Interceptor &operator= (Client_Request_Interceptor const &) = delete;
   Client_Request_Interceptor &operator= (Client_Request_Interceptor &&) = delete;
+  explicit Client_Request_Interceptor (char const *orb_id);
 
   ~Client_Request_Interceptor () override = default;
 

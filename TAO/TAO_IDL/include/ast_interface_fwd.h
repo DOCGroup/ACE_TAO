@@ -81,7 +81,6 @@ public:
   AST_InterfaceFwd &operator= (AST_InterfaceFwd &&) = delete;
   AST_InterfaceFwd (AST_Interface *dummy,
                     UTL_ScopedName *n);
-
   ~AST_InterfaceFwd () override;
 
   AST_Interface *full_definition ();

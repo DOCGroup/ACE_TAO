@@ -112,14 +112,14 @@ namespace
     explicit TAO_InputCDRByteOrderGuard (TAO_InputCDR & cdr):
       cdr_ (cdr),
       byte_order_ (cdr.byte_order ()) {}
-    TAO_InputCDRByteOrderGuard (TAO_InputCDRByteOrderGuard const &) = delete;
-    TAO_InputCDRByteOrderGuard & operator= (TAO_InputCDRByteOrderGuard const &) = delete;
-    TAO_InputCDRByteOrderGuard (TAO_InputCDRByteOrderGuard &&) = delete;
-    TAO_InputCDRByteOrderGuard & operator= (TAO_InputCDRByteOrderGuard &&) = delete;
     ~TAO_InputCDRByteOrderGuard ()
     {
       cdr_.reset_byte_order (byte_order_);
     }
+    TAO_InputCDRByteOrderGuard (TAO_InputCDRByteOrderGuard const &) = delete;
+    TAO_InputCDRByteOrderGuard & operator= (TAO_InputCDRByteOrderGuard const &) = delete;
+    TAO_InputCDRByteOrderGuard (TAO_InputCDRByteOrderGuard &&) = delete;
+    TAO_InputCDRByteOrderGuard & operator= (TAO_InputCDRByteOrderGuard &&) = delete;
   };
 
   CORBA::ULong const TYPECODE_INDIRECTION = 0xffffffffU;

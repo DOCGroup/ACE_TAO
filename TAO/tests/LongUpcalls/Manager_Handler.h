@@ -10,6 +10,10 @@ class Manager_Handler
 public:
   Manager_Handler (Test::Manager_ptr manager,
                    Test::Controller_ptr controller);
+  Manager_Handler (Manager_Handler const &) = delete;
+  Manager_Handler (Manager_Handler &&) = delete;
+  Manager_Handler &operator= (Manager_Handler const &) = delete;
+  Manager_Handler &operator= (Manager_Handler &&) = delete;
 
   /// @name Skeleton methods
   /// @{
@@ -17,10 +21,6 @@ public:
   void start_workers_excep (::Messaging::ExceptionHolder *holder) override;
   /// @}
 
-  Manager_Handler (Manager_Handler const &) = delete;
-  Manager_Handler (Manager_Handler &&) = delete;
-  Manager_Handler &operator= (Manager_Handler const &) = delete;
-  Manager_Handler &operator= (Manager_Handler &&) = delete;
 
 private:
   /// Manager used to reissue the request from the upcall context.

@@ -33,9 +33,9 @@ class TAO_RelativeRoundtripTimeoutPolicy
     public ::CORBA::LocalObject
 {
 public:
+  TAO_RelativeRoundtripTimeoutPolicy () = delete;
   explicit TAO_RelativeRoundtripTimeoutPolicy (TimeBase::TimeT const &relative_expiry);
 
-  TAO_RelativeRoundtripTimeoutPolicy () = delete;
 
   TAO_RelativeRoundtripTimeoutPolicy (TAO_RelativeRoundtripTimeoutPolicy const &rhs);
   TAO_RelativeRoundtripTimeoutPolicy &operator= (TAO_RelativeRoundtripTimeoutPolicy const &) = delete;
@@ -94,9 +94,9 @@ class TAO_Messaging_Export TAO_Sync_Scope_Policy
     public ::CORBA::LocalObject
 {
 public:
+  TAO_Sync_Scope_Policy () = delete;
   explicit TAO_Sync_Scope_Policy (Messaging::SyncScope synchronization);
 
-  TAO_Sync_Scope_Policy () = delete;
 
   TAO_Sync_Scope_Policy (TAO_Sync_Scope_Policy const &rhs);
   TAO_Sync_Scope_Policy &operator= (TAO_Sync_Scope_Policy const &) = delete;

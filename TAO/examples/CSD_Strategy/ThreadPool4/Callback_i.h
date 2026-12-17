@@ -9,11 +9,11 @@ public:
   Callback_i () = default;
 
   ~Callback_i () override = default;
+    Callback_i (Callback_i const &) = delete;
+    Callback_i (Callback_i &&) = delete;
+    Callback_i & operator= (Callback_i const &) = delete;
+    Callback_i & operator= (Callback_i &&) = delete;
 
-  Callback_i (Callback_i const &) = delete;
-  Callback_i (Callback_i &&) = delete;
-  Callback_i & operator= (Callback_i const &) = delete;
-  Callback_i & operator= (Callback_i &&) = delete;
 
   void test_method () override;
 };

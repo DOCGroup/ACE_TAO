@@ -25,7 +25,6 @@ class TAO_PI_Server_Export TAO_PI_Server_Init
 {
 public:
   TAO_PI_Server_Init () = delete;
-
   /// Used to force the initialization of the ORB code.
   static int Initializer ();
 };

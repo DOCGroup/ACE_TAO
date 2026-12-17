@@ -44,10 +44,6 @@ class Output_Device_Wrapper_Base;
 class Bounded_Packet_Relay
 {
 public:
-  Bounded_Packet_Relay (Bounded_Packet_Relay const &) = delete;
-  Bounded_Packet_Relay (Bounded_Packet_Relay &&) = delete;
-  Bounded_Packet_Relay &operator= (Bounded_Packet_Relay const &) = delete;
-  Bounded_Packet_Relay &operator= (Bounded_Packet_Relay &&) = delete;
 
   /// @name Transmission status
   /// @{
@@ -76,6 +72,10 @@ public:
                         Output_Device_Wrapper_Base *output_wrapper);
 
   ~Bounded_Packet_Relay ();
+  Bounded_Packet_Relay (Bounded_Packet_Relay const &) = delete;
+  Bounded_Packet_Relay (Bounded_Packet_Relay &&) = delete;
+  Bounded_Packet_Relay &operator= (Bounded_Packet_Relay const &) = delete;
+  Bounded_Packet_Relay &operator= (Bounded_Packet_Relay &&) = delete;
 
   /// Requests output be sent to output device.
   int send_input ();
@@ -190,12 +190,12 @@ class Input_Device_Wrapper_Base : public ACE_Task_Base
 public:
   explicit Input_Device_Wrapper_Base (ACE_Thread_Manager *input_task_mgr);
 
+
+  ~Input_Device_Wrapper_Base () override;
   Input_Device_Wrapper_Base (Input_Device_Wrapper_Base const &) = delete;
   Input_Device_Wrapper_Base (Input_Device_Wrapper_Base &&) = delete;
   Input_Device_Wrapper_Base &operator= (Input_Device_Wrapper_Base const &) = delete;
   Input_Device_Wrapper_Base &operator= (Input_Device_Wrapper_Base &&) = delete;
-
-  ~Input_Device_Wrapper_Base () override;
 
   /// Sets a borrowed command in the input device driver object.
   int set_send_input_msg_cmd (ACE_Command_Base *send_input_msg_cmd);

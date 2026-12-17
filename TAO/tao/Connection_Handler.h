@@ -41,8 +41,9 @@ class TAO_Transport;
 class TAO_Export TAO_Connection_Handler : public TAO_LF_CH_Event
 {
 public:
+  TAO_Connection_Handler (TAO_Connection_Handler const &) = delete;
+  TAO_Connection_Handler &operator= (TAO_Connection_Handler const &) = delete;
   explicit TAO_Connection_Handler (TAO_ORB_Core *orb_core);
-
   virtual ~TAO_Connection_Handler ();
 
   /// Return the underlying transport object
@@ -171,9 +172,6 @@ protected:
   /// @}
 
 private:
-  TAO_Connection_Handler (TAO_Connection_Handler const &) = delete;
-  TAO_Connection_Handler &operator= (TAO_Connection_Handler const &) = delete;
-
   /// Pointer to the TAO_ORB_Core
   TAO_ORB_Core * const orb_core_;
 

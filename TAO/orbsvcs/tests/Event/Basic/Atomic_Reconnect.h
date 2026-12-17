@@ -20,7 +20,7 @@
 class Consumer : public EC_Counting_Consumer
 {
 public:
-  Consumer (char const *name,
+  Consumer (char const* name,
             int event_base_type);
   Consumer (Consumer const &) = delete;
   Consumer &operator= (Consumer const &) = delete;

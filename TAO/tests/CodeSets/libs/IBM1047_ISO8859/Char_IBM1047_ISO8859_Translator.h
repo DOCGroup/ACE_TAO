@@ -36,12 +36,12 @@ class IBM1047_ISO8859_Export IBM1047_ISO8859 : public ACE_Char_Codeset_Translato
 {
 public:
   IBM1047_ISO8859 () = default;
+
+  ~IBM1047_ISO8859 () override;
   IBM1047_ISO8859 (IBM1047_ISO8859 const &) = delete;
   IBM1047_ISO8859 (IBM1047_ISO8859 &&) = delete;
   IBM1047_ISO8859 &operator= (IBM1047_ISO8859 const &) = delete;
   IBM1047_ISO8859 &operator= (IBM1047_ISO8859 &&) = delete;
-
-  ~IBM1047_ISO8859 () override;
 
   /// @name Methods documented in $ACE_ROOT/ace/CDR_Stream.h
   /// @{

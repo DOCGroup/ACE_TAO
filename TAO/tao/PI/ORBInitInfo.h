@@ -48,6 +48,11 @@ class TAO_PI_Export TAO_ORBInitInfo
     public virtual ::CORBA::LocalObject
 {
 public:
+  TAO_ORBInitInfo () = delete;
+  TAO_ORBInitInfo (TAO_ORBInitInfo const &) = delete;
+  TAO_ORBInitInfo &operator= (TAO_ORBInitInfo const &) = delete;
+  TAO_ORBInitInfo (TAO_ORBInitInfo &&) = delete;
+  TAO_ORBInitInfo &operator= (TAO_ORBInitInfo &&) = delete;
   TAO_ORBInitInfo (TAO_ORB_Core *orb_core,
                    int argc,
                    char *argv[],
@@ -214,11 +219,6 @@ protected:
   void check_validity ();
 
 private:
-  TAO_ORBInitInfo () = delete;
-  TAO_ORBInitInfo (TAO_ORBInitInfo const &) = delete;
-  TAO_ORBInitInfo &operator= (TAO_ORBInitInfo const &) = delete;
-  TAO_ORBInitInfo (TAO_ORBInitInfo &&) = delete;
-  TAO_ORBInitInfo &operator= (TAO_ORBInitInfo &&) = delete;
 
 private:
   /// Borrowed ORB Core; this object is valid only during ORB initialization.

@@ -66,11 +66,11 @@ public:
   test_i (CORBA::ORB_ptr orb,
           PortableServer::POA_ptr poa);
 
+  ~test_i () override = default;
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;
   test_i &operator= (test_i const &) = delete;
   test_i &operator= (test_i &&) = delete;
-  ~test_i () override = default;
 
   void start_test (CORBA::Long session_id,
                    char const *protocol,

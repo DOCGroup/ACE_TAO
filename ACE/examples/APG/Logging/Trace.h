@@ -32,10 +32,6 @@ public:
       }
   }
 
-  Trace (Trace const &) = delete;
-  Trace (Trace &&) = delete;
-  Trace &operator= (Trace const &) = delete;
-  Trace &operator= (Trace &&) = delete;
 
   void setLine (int line)
   {
@@ -62,6 +58,10 @@ public:
         lm->trace_active (false);
       }
   }
+  Trace (Trace const &) = delete;
+  Trace (Trace &&) = delete;
+  Trace &operator= (Trace const &) = delete;
+  Trace &operator= (Trace &&) = delete;
 
 private:
   static constexpr int nesting_indent_ {3};

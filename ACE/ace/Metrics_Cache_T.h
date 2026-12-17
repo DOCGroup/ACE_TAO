@@ -116,13 +116,12 @@ public:
                      u_long number_of_probes
                        = METRICS_DEFAULT_TIMEPROBE_COUNT,
                      ALLOCATOR * allocatorPtr = (ALLOCATOR*)ALLOCATOR::instance());
-
   ~ACE_Metrics_Cache () = default;
+  ACE_Metrics_Cache (ACE_Metrics_Cache &&) = delete;
+  ACE_Metrics_Cache &operator= (ACE_Metrics_Cache &&) = delete;
 
   ACE_Metrics_Cache (ACE_Metrics_Cache const &) = delete;
   ACE_Metrics_Cache &operator= (ACE_Metrics_Cache const &) = delete;
-  ACE_Metrics_Cache (ACE_Metrics_Cache &&) = delete;
-  ACE_Metrics_Cache &operator= (ACE_Metrics_Cache &&) = delete;
 
   /// @name Dispatch metrics
   /// @{

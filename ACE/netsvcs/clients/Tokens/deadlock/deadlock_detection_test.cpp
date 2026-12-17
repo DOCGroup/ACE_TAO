@@ -20,11 +20,11 @@ using ACE_TOKEN_INVARIANTS = ACE_Token_Invariant_Manager;
 
 struct Two_Tokens
 {
-  Two_Tokens () = default;
   Two_Tokens (Two_Tokens const &) = delete;
   Two_Tokens (Two_Tokens &&) = delete;
   Two_Tokens &operator= (Two_Tokens const &) = delete;
   Two_Tokens &operator= (Two_Tokens &&) = delete;
+  Two_Tokens () = default;
 
   std::unique_ptr<ACE_Token_Proxy> first_owner_;
   std::unique_ptr<ACE_Token_Proxy> second_owner_;
@@ -35,11 +35,11 @@ struct Two_Tokens
 
 struct Four_Tokens
 {
-  Four_Tokens () = default;
   Four_Tokens (Four_Tokens const &) = delete;
   Four_Tokens (Four_Tokens &&) = delete;
   Four_Tokens &operator= (Four_Tokens const &) = delete;
   Four_Tokens &operator= (Four_Tokens &&) = delete;
+  Four_Tokens () = default;
 
   std::array<std::unique_ptr<ACE_Token_Proxy>, 3> first_owners_ {};
   std::unique_ptr<ACE_Token_Proxy> second_owner_;

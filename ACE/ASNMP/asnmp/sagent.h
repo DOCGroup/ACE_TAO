@@ -39,6 +39,9 @@
 class ASNMP_Export sagent : public ACE_Event_Handler, private Snmp
 {
 public:
+  sagent (sagent &&) = delete;
+  sagent &operator= (sagent const &) = delete;
+  sagent &operator= (sagent &&) = delete;
     // override the next three methods (callbacks) to implement your agent
     //
 
@@ -62,9 +65,6 @@ public:
   int respond(Pdu& pdu, UdpTarget& tgt);
 
   sagent (sagent const &) = delete;
-  sagent (sagent &&) = delete;
-  sagent &operator= (sagent const &) = delete;
-  sagent &operator= (sagent &&) = delete;
 
 protected:
   explicit sagent (unsigned short port = DEF_AGENT_PORT);

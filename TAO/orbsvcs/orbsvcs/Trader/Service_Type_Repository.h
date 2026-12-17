@@ -30,7 +30,6 @@ public:
   TAO_Service_Type_Repository& operator= (TAO_Service_Type_Repository const&) = delete;
   TAO_Service_Type_Repository (TAO_Service_Type_Repository&&) = delete;
   TAO_Service_Type_Repository& operator= (TAO_Service_Type_Repository&&) = delete;
-
   /**
    * Parameterize the Service_Type_Repository with a lock to serialize
    * access to the type repository map. A reader/writer lock is

@@ -41,6 +41,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTSchedEvent_Export TAO_EC_Sched_Filter : public TAO_EC_Filter
 {
 public:
+  TAO_EC_Sched_Filter (TAO_EC_Sched_Filter const &) = delete;
+  TAO_EC_Sched_Filter (TAO_EC_Sched_Filter &&) = delete;
+  TAO_EC_Sched_Filter& operator= (TAO_EC_Sched_Filter const &) = delete;
+  TAO_EC_Sched_Filter& operator= (TAO_EC_Sched_Filter &&) = delete;
   /**
    * Constructor.
    * It assumes ownership of the @c body, makes a copy of the other
@@ -78,11 +82,6 @@ public:
 
   /// @}
 private:
-  TAO_EC_Sched_Filter (TAO_EC_Sched_Filter const &) = delete;
-  TAO_EC_Sched_Filter (TAO_EC_Sched_Filter &&) = delete;
-  TAO_EC_Sched_Filter& operator= (TAO_EC_Sched_Filter const &) = delete;
-  TAO_EC_Sched_Filter& operator= (TAO_EC_Sched_Filter &&) = delete;
-
   /// Initialize our RT_Info handle and dependencies
   void init_rt_info ();
 

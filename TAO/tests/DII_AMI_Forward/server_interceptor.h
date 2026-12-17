@@ -20,11 +20,11 @@ class ForwardTest_Request_Interceptor
 {
 public:
   ForwardTest_Request_Interceptor ();
-  explicit ForwardTest_Request_Interceptor (CORBA::Object_ptr forward_location);
   ForwardTest_Request_Interceptor (ForwardTest_Request_Interceptor const &) = delete;
   ForwardTest_Request_Interceptor (ForwardTest_Request_Interceptor &&) = delete;
   ForwardTest_Request_Interceptor &operator= (ForwardTest_Request_Interceptor const &) = delete;
   ForwardTest_Request_Interceptor &operator= (ForwardTest_Request_Interceptor &&) = delete;
+  explicit ForwardTest_Request_Interceptor (CORBA::Object_ptr forward_location);
   ~ForwardTest_Request_Interceptor () override = default;
 
   void forward_reference (CORBA::Object_ptr forward_location);

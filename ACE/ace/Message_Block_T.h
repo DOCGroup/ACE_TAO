@@ -32,9 +32,9 @@ template <class ACE_LOCK>
 class ACE_Locked_Data_Block : public ACE_Data_Block
 {
 public:
+  ACE_Locked_Data_Block &operator= (ACE_Locked_Data_Block const &) = delete;
   ACE_Locked_Data_Block (ACE_Locked_Data_Block const &) = delete;
   ACE_Locked_Data_Block (ACE_Locked_Data_Block &&) = delete;
-  ACE_Locked_Data_Block &operator= (ACE_Locked_Data_Block const &) = delete;
   ACE_Locked_Data_Block &operator= (ACE_Locked_Data_Block &&) = delete;
 
   /// Default "do-nothing" constructor.
@@ -47,7 +47,6 @@ public:
                          ACE_Allocator *allocator_strategy,
                          ACE_Message_Block::Message_Flags flags,
                          ACE_Allocator *data_block_allocator);
-
   /// Delete all the resources held in the message.
   ~ACE_Locked_Data_Block () override;
 

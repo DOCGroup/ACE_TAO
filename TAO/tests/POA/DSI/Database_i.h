@@ -73,6 +73,10 @@ public:
     Agent (CORBA::ORB_ptr orb,
            PortableServer::POA_ptr poa);
     ~Agent () override = default;
+    Agent (Agent const &) = delete;
+    Agent &operator= (Agent const &) = delete;
+    Agent (Agent &&) = delete;
+    Agent &operator= (Agent &&) = delete;
 
     Database::Entry_ptr create_entry (char const *key,
                                       char const *entry_type,
@@ -89,10 +93,6 @@ public:
     /// Returns the default POA for this servant.
     PortableServer::POA_ptr _default_POA () override;
 
-    Agent (Agent const &) = delete;
-    Agent &operator= (Agent const &) = delete;
-    Agent (Agent &&) = delete;
-    Agent &operator= (Agent &&) = delete;
 
   protected:
     /// ORB (auto) pointer
@@ -109,14 +109,13 @@ public:
   class Employee
   {
   public:
-    Employee (char const *name, CORBA::Long id);
-
+    Employee (char const* name, CORBA::Long id);
     ~Employee ();
-
     Employee (Employee const &) = delete;
     Employee &operator= (Employee const &) = delete;
     Employee (Employee &&) = delete;
     Employee &operator= (Employee &&) = delete;
+
 
     char const *name () const;
     void name (char const *name);

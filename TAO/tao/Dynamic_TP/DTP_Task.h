@@ -57,6 +57,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Dynamic_TP_Export TAO_DTP_Task : public ACE_Task_Base
 {
 public:
+  TAO_DTP_Task (TAO_DTP_Task const &) = delete;
+  TAO_DTP_Task &operator= (TAO_DTP_Task const &) = delete;
+  TAO_DTP_Task (TAO_DTP_Task &&) = delete;
+  TAO_DTP_Task &operator= (TAO_DTP_Task &&) = delete;
   TAO_DTP_Task();
 
   ~TAO_DTP_Task () override = default;
@@ -107,11 +111,6 @@ public:
 
   /// Cancel all requests that are targeted for the provided servant.
   void cancel_servant (PortableServer::Servant servant);
-
-  TAO_DTP_Task (TAO_DTP_Task const &) = delete;
-  TAO_DTP_Task &operator= (TAO_DTP_Task const &) = delete;
-  TAO_DTP_Task (TAO_DTP_Task &&) = delete;
-  TAO_DTP_Task &operator= (TAO_DTP_Task &&) = delete;
 
 private:
   /// get the next available request. Return true if one available, nonblocking

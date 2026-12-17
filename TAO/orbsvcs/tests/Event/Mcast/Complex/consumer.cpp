@@ -11,11 +11,11 @@ class EC_Consumer:
 public:
   EC_Consumer (CORBA::ORB_var orb,
                RtecEventChannelAdmin::EventChannel_var ec);
-
   EC_Consumer (EC_Consumer const &) = delete;
   EC_Consumer (EC_Consumer &&) = delete;
   EC_Consumer &operator= (EC_Consumer const &) = delete;
   EC_Consumer &operator= (EC_Consumer &&) = delete;
+
 
   /// PushConsumer methods.
   /// @{

@@ -23,6 +23,10 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 class FT_EventService : private TAO_FTEC_Become_Primary_Listener
 {
 public:
+  FT_EventService (FT_EventService const &) = delete;
+  FT_EventService &operator= (FT_EventService const &) = delete;
+  FT_EventService (FT_EventService &&) = delete;
+  FT_EventService &operator= (FT_EventService &&) = delete;
   FT_EventService ();
   ~FT_EventService () override;
 
@@ -35,10 +39,6 @@ private:
                       FtRtecEventChannelAdmin::EventChannel_ptr ec);
   void become_primary () override;
 
-  FT_EventService (FT_EventService const &) = delete;
-  FT_EventService &operator= (FT_EventService const &) = delete;
-  FT_EventService (FT_EventService &&) = delete;
-  FT_EventService &operator= (FT_EventService &&) = delete;
 
   /// Should we use a global scheduler or a local one?
   bool global_scheduler_ {};

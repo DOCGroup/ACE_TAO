@@ -12,6 +12,10 @@ class Country_i : public virtual POA_Country
 {
 public:
   explicit Country_i (CORBA::ORB_ptr orb);
+  Country_i (Country_i const &) = delete;
+  Country_i (Country_i &&) = delete;
+  Country_i &operator= (Country_i const &) = delete;
+  Country_i &operator= (Country_i &&) = delete;
 
   void update_population (char const *country,
                           CORBA::Long population) override;
@@ -22,10 +26,6 @@ public:
 
   void disconnect_push_consumer () override;
 
-  Country_i (Country_i const &) = delete;
-  Country_i (Country_i &&) = delete;
-  Country_i &operator= (Country_i const &) = delete;
-  Country_i &operator= (Country_i &&) = delete;
 
 private:
   /// The ORB reference used to shut down the application.

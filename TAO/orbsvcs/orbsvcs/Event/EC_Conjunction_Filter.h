@@ -38,6 +38,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTEvent_Serv_Export TAO_EC_Conjunction_Filter : public TAO_EC_Filter
 {
 public:
+  TAO_EC_Conjunction_Filter (TAO_EC_Conjunction_Filter const &) = delete;
+  TAO_EC_Conjunction_Filter (TAO_EC_Conjunction_Filter &&) = delete;
+  TAO_EC_Conjunction_Filter& operator= (TAO_EC_Conjunction_Filter const &) = delete;
+  TAO_EC_Conjunction_Filter& operator= (TAO_EC_Conjunction_Filter &&) = delete;
   /// Constructor. It assumes ownership of both the array and the
   /// children.
   TAO_EC_Conjunction_Filter (TAO_EC_Filter* children[],
@@ -68,11 +72,6 @@ public:
 
   /// @}
 private:
-  TAO_EC_Conjunction_Filter (TAO_EC_Conjunction_Filter const &) = delete;
-  TAO_EC_Conjunction_Filter (TAO_EC_Conjunction_Filter &&) = delete;
-  TAO_EC_Conjunction_Filter& operator= (TAO_EC_Conjunction_Filter const &) = delete;
-  TAO_EC_Conjunction_Filter& operator= (TAO_EC_Conjunction_Filter &&) = delete;
-
   /// Determine if all the children have received their events.
   int all_received () const;
 

@@ -35,6 +35,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Strategies_Export TAO_SHMIOP_Endpoint : public TAO_Endpoint
 {
 public:
+  TAO_SHMIOP_Endpoint (TAO_SHMIOP_Endpoint const &) = delete;
+  TAO_SHMIOP_Endpoint &operator= (TAO_SHMIOP_Endpoint const &) = delete;
+  TAO_SHMIOP_Endpoint (TAO_SHMIOP_Endpoint &&) = delete;
+  TAO_SHMIOP_Endpoint &operator= (TAO_SHMIOP_Endpoint &&) = delete;
   friend class TAO_SHMIOP_Profile;
 
   TAO_SHMIOP_Endpoint ();
@@ -101,11 +105,6 @@ public:
   /// @}
 
 private:
-  TAO_SHMIOP_Endpoint (TAO_SHMIOP_Endpoint const &) = delete;
-  TAO_SHMIOP_Endpoint &operator= (TAO_SHMIOP_Endpoint const &) = delete;
-  TAO_SHMIOP_Endpoint (TAO_SHMIOP_Endpoint &&) = delete;
-  TAO_SHMIOP_Endpoint &operator= (TAO_SHMIOP_Endpoint &&) = delete;
-
   /// Helper method for setting INET_Addr.
   int set (ACE_INET_Addr const &addr,
            int use_dotted_decimal_addresses);

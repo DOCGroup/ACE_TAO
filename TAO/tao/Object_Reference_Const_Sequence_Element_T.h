@@ -22,6 +22,7 @@ template<typename obj_ref_traits>
 class object_reference_const_sequence_element
 {
 public:
+  object_reference_const_sequence_element() = delete;
   using object_reference_type = typename obj_ref_traits::object_type;
   using value_type = object_reference_type *;
   using const_value_type = object_reference_type const *;
@@ -65,8 +66,6 @@ public:
   }
 
 private:
-  // This function is not implemented
-  object_reference_const_sequence_element() = delete;
   object_reference_const_sequence_element & operator=(
       object_reference_const_sequence_element const & rhs);
 

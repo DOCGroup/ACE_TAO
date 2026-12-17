@@ -56,11 +56,8 @@ template <class KEY, class VALUE, class CMAP_TYPE, class ITERATOR_IMPL, class RE
 class ACE_Cache_Map_Manager
 {
 public:
-  ACE_Cache_Map_Manager (ACE_Cache_Map_Manager const &) = delete;
-  ACE_Cache_Map_Manager (ACE_Cache_Map_Manager &&) = delete;
   ACE_Cache_Map_Manager &operator= (ACE_Cache_Map_Manager const &) = delete;
-  ACE_Cache_Map_Manager &operator= (ACE_Cache_Map_Manager &&) = delete;
-
+  ACE_Cache_Map_Manager (ACE_Cache_Map_Manager const &) = delete;
   /// @name Traits
   /// @{
   using key_type = KEY;
@@ -99,10 +96,11 @@ public:
   ACE_Cache_Map_Manager (CACHING_STRATEGY &caching_strategy,
                          size_t size = ACE_DEFAULT_MAP_SIZE,
                          ACE_Allocator *alloc = nullptr);
-
   /// Close down a @c Cache_Map_Manager and release dynamically allocated
   /// resources.
   virtual ~ACE_Cache_Map_Manager ();
+  ACE_Cache_Map_Manager (ACE_Cache_Map_Manager &&) = delete;
+  ACE_Cache_Map_Manager &operator= (ACE_Cache_Map_Manager &&) = delete;
 
   /// Initialize a cache with size @a length.
   int open (size_t length = ACE_DEFAULT_MAP_SIZE,
@@ -259,7 +257,6 @@ public:
   ACE_Cache_Map_Iterator (IMPLEMENTATION const &iterator_impl);
 
   ACE_Cache_Map_Iterator (ACE_Cache_Map_Iterator<KEY, VALUE, IMPLEMENTATION, CACHING_STRATEGY, ATTRIBUTES> const &rhs);
-
   virtual ~ACE_Cache_Map_Iterator () = default;
   /// @}
 
@@ -343,7 +340,6 @@ public:
   ACE_Cache_Map_Reverse_Iterator (REVERSE_IMPLEMENTATION const &iterator_impl);
 
   ACE_Cache_Map_Reverse_Iterator (ACE_Cache_Map_Reverse_Iterator<KEY, VALUE, REVERSE_IMPLEMENTATION, CACHING_STRATEGY, ATTRIBUTES> const &rhs);
-
   ~ACE_Cache_Map_Reverse_Iterator () = default;
   /// @}
 

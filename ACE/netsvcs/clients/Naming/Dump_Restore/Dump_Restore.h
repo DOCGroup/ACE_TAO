@@ -23,14 +23,14 @@ public:
   Dump_Restore (int argc, ACE_TCHAR *argv[]);
 
   ~Dump_Restore ();
-
-  /// Handles user-entered commands.
-  int handle_input (ACE_HANDLE handle) override;
-
   Dump_Restore (Dump_Restore const &) = delete;
   Dump_Restore (Dump_Restore &&) = delete;
   Dump_Restore &operator= (Dump_Restore const &) = delete;
   Dump_Restore &operator= (Dump_Restore &&) = delete;
+
+  /// Handles user-entered commands.
+  int handle_input (ACE_HANDLE handle) override;
+
 
   void dump ();
 

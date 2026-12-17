@@ -47,6 +47,8 @@ template <class T>
 class TAO_EC_Auto_Command
 {
 public:
+  TAO_EC_Auto_Command (TAO_EC_Auto_Command&&) = delete;
+  TAO_EC_Auto_Command& operator= (TAO_EC_Auto_Command&&) = delete;
   TAO_EC_Auto_Command ();
   explicit TAO_EC_Auto_Command (T const & command);
   ~TAO_EC_Auto_Command ();
@@ -58,9 +60,7 @@ public:
 
 private:
   TAO_EC_Auto_Command (TAO_EC_Auto_Command const&) = delete;
-  TAO_EC_Auto_Command (TAO_EC_Auto_Command&&) = delete;
   TAO_EC_Auto_Command& operator= (TAO_EC_Auto_Command const&) = delete;
-  TAO_EC_Auto_Command& operator= (TAO_EC_Auto_Command&&) = delete;
 
   T command_;
   bool allow_command_;

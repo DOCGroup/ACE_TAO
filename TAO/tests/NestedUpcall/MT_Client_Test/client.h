@@ -88,13 +88,13 @@ class MT_Client_Task : public ACE_Task<ACE_SYNCH>
 {
 public:
   MT_Client_Task (int argc, ACE_TCHAR **argv, int client_number);
-
-  int svc () override;
-
   MT_Client_Task (MT_Client_Task const &) = delete;
   MT_Client_Task (MT_Client_Task &&) = delete;
   MT_Client_Task &operator= (MT_Client_Task const &) = delete;
   MT_Client_Task &operator= (MT_Client_Task &&) = delete;
+
+  int svc () override;
+
 
 private:
   MT_Client mT_Client_;

@@ -14,11 +14,11 @@ class Ping_Recv_Callback : public TAO_AV_Callback
 {
 public:
   Ping_Recv_Callback () = default;
+
   Ping_Recv_Callback (Ping_Recv_Callback const &) = delete;
   Ping_Recv_Callback &operator= (Ping_Recv_Callback const &) = delete;
   Ping_Recv_Callback (Ping_Recv_Callback &&) = delete;
   Ping_Recv_Callback &operator= (Ping_Recv_Callback &&) = delete;
-
   int handle_stop () override;
   int receive_frame (ACE_Message_Block *frame,
                      TAO_AV_frame_info *frame_info = nullptr,
@@ -72,7 +72,6 @@ public:
   Pong_Send &operator= (Pong_Send const &) = delete;
   Pong_Send (Pong_Send &&) = delete;
   Pong_Send &operator= (Pong_Send &&) = delete;
-
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 };

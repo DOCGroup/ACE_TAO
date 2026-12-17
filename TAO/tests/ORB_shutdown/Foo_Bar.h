@@ -12,7 +12,6 @@ public:
   explicit Foo_Bar (CORBA::ORB_ptr orb);
 
   ~Foo_Bar () override;
-
   Foo_Bar (Foo_Bar const &) = delete;
   Foo_Bar (Foo_Bar &&) = delete;
   Foo_Bar &operator= (Foo_Bar const &) = delete;

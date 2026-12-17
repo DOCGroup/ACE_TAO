@@ -23,11 +23,11 @@ class FTP_Client_Producer
 {
 public:
   FTP_Client_Producer ();
-  ~FTP_Client_Producer () override;
   FTP_Client_Producer (FTP_Client_Producer const &) = delete;
   FTP_Client_Producer &operator= (FTP_Client_Producer const &) = delete;
   FTP_Client_Producer (FTP_Client_Producer &&) = delete;
   FTP_Client_Producer &operator= (FTP_Client_Producer &&) = delete;
+  ~FTP_Client_Producer () override;
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
   int set_protocol_object (char const *flowname,

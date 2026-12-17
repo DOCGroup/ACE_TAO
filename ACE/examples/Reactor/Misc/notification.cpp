@@ -28,13 +28,12 @@ public:
 
   Thread_Handler (size_t id,
                   size_t max_iterations);
-
   ~Thread_Handler () override;
-
   Thread_Handler (Thread_Handler const &) = delete;
   Thread_Handler (Thread_Handler &&) = delete;
   Thread_Handler &operator= (Thread_Handler const &) = delete;
   Thread_Handler &operator= (Thread_Handler &&) = delete;
+
 
   /// Handles signals.
   int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override;

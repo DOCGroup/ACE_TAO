@@ -27,7 +27,6 @@ public:
                  long n_supports,
                  AST_Interface_List const& supports_flat,
                  size_t n_supports_flat);
-
   ~AST_Component () override;
 
   /// This also calls the base class version.

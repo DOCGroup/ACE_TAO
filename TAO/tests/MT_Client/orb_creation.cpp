@@ -47,11 +47,11 @@ class Client : public ACE_Task_Base
 {
   /// Runs the client work on a separate thread using `ACE_Task_Base`.
 public:
-  Client (int niterations, ACE_TString const &ior);
   Client (Client const &) = delete;
   Client (Client &&) = delete;
   Client &operator= (Client const &) = delete;
   Client &operator= (Client &&) = delete;
+  Client (int niterations, ACE_TString const &ior);
 
   /// Entry point for the client thread.
   int svc () override;

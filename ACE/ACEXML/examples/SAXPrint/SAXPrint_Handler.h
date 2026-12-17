@@ -23,11 +23,11 @@ public:
   explicit ACEXML_SAXPrint_Handler (ACEXML_Char const *name);
 
   ~ACEXML_SAXPrint_Handler () override = default;
-
   ACEXML_SAXPrint_Handler (ACEXML_SAXPrint_Handler const &) = delete;
   ACEXML_SAXPrint_Handler (ACEXML_SAXPrint_Handler &&) = delete;
   ACEXML_SAXPrint_Handler &operator= (ACEXML_SAXPrint_Handler const &) = delete;
   ACEXML_SAXPrint_Handler &operator= (ACEXML_SAXPrint_Handler &&) = delete;
+
 
   /// @name ACEXML_ContentHandler operations
   /// @{

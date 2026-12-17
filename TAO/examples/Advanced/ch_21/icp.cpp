@@ -305,13 +305,13 @@ ICP_set (unsigned long id, char const *attr, void const *value)
 
 class ICP_Persist {
 public:
+
+    explicit ICP_Persist (char const *file);
+    ~ICP_Persist();
     ICP_Persist (ICP_Persist const&) = delete;
     ICP_Persist (ICP_Persist&&) = delete;
     ICP_Persist& operator= (ICP_Persist const&) = delete;
     ICP_Persist& operator= (ICP_Persist&&) = delete;
-
-    explicit ICP_Persist (char const *file);
-    ~ICP_Persist();
 private:
     std::string m_filename;
 };

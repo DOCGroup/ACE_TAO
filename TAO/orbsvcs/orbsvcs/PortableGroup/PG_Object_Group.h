@@ -83,7 +83,6 @@ namespace TAO
         PortableGroup::Location const & location,
         PortableGroup::GenericFactory_ptr factory,
         PortableGroup::GenericFactory::FactoryCreationId factory_id);
-
       ~MemberInfo();
       /// @}
     };
@@ -126,13 +125,12 @@ namespace TAO
       CORBA::ORB_ptr orb,
       PortableGroup::FactoryRegistry_ptr factory_registry,
       TAO::PG_Object_Group_Manipulator & manipulator);
-
     virtual ~PG_Object_Group ();
+    PG_Object_Group (PG_Object_Group &&) = delete;
+    PG_Object_Group &operator= (PG_Object_Group &&) = delete;
 
     PG_Object_Group (PG_Object_Group const &) = delete;
-    PG_Object_Group (PG_Object_Group &&) = delete;
     PG_Object_Group &operator= (PG_Object_Group const &) = delete;
-    PG_Object_Group &operator= (PG_Object_Group &&) = delete;
     /// @}
 
     /// return a duplicated reference to this group (IOGR)

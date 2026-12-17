@@ -50,8 +50,7 @@ public:
    * semantic errors, such as mismatched types.
    */
   TAO_Constraint_Interpreter (TAO_Constraint_Validator& validator,
-                              char const *constraints);
-
+                              char const* constraints);
   ~TAO_Constraint_Interpreter ();
 
   /// @name Constraint evaluation
@@ -84,9 +83,8 @@ public:
   TAO_Preference_Interpreter& operator= (TAO_Preference_Interpreter const&) = delete;
   TAO_Preference_Interpreter (TAO_Preference_Interpreter&&) = delete;
   TAO_Preference_Interpreter& operator= (TAO_Preference_Interpreter&&) = delete;
-
   TAO_Preference_Interpreter (CosTradingRepos::ServiceTypeRepository::TypeStruct const& ts,
-                              char const *preference);
+                              char const* preference);
 
   /**
     * Parse the preference string, determining first if it's
@@ -94,8 +92,7 @@ public:
     * doesn't conform to the BNF grammar for preferences.
     */
   TAO_Preference_Interpreter (TAO_Constraint_Validator& validator,
-                              char const *preference);
-
+                              char const* preference);
   ~TAO_Preference_Interpreter ();
 
   void order_offer (CosTrading::Offer* offer,

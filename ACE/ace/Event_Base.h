@@ -33,8 +33,8 @@ class ACE_Export ACE_Event_Base
 {
 public:
   ACE_Event_Base (ACE_Event_Base const &) = delete;
-  ACE_Event_Base (ACE_Event_Base &&) = delete;
   ACE_Event_Base &operator= (ACE_Event_Base const &) = delete;
+  ACE_Event_Base (ACE_Event_Base &&) = delete;
   ACE_Event_Base &operator= (ACE_Event_Base &&) = delete;
 
   /// Implicitly destroy the event variable.

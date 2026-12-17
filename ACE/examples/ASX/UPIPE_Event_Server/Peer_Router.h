@@ -24,11 +24,11 @@ template <class PEER_HANDLER, class KEY>
 class Acceptor_Factory : public ACE_Acceptor<PEER_HANDLER, ACE_UPIPE_ACCEPTOR>
 {
 public:
-  explicit Acceptor_Factory (Peer_Router<PEER_HANDLER, KEY> *pr);
   Acceptor_Factory (Acceptor_Factory const &) = delete;
   Acceptor_Factory (Acceptor_Factory &&) = delete;
   Acceptor_Factory &operator= (Acceptor_Factory const &) = delete;
   Acceptor_Factory &operator= (Acceptor_Factory &&) = delete;
+  explicit Acceptor_Factory (Peer_Router<PEER_HANDLER, KEY> *pr);
 
   Peer_Router<PEER_HANDLER, KEY> *router () const;
 
@@ -81,11 +81,11 @@ template <class PEER_HANDLER, class PEER_KEY>
 class Peer_Router : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  Peer_Router (Peer_Router const &) = delete;
+  Peer_Router &operator= (Peer_Router const &) = delete;
   explicit Peer_Router (ACE_Thread_Manager * = nullptr);
   ~Peer_Router () = default;
-  Peer_Router (Peer_Router const &) = delete;
   Peer_Router (Peer_Router &&) = delete;
-  Peer_Router &operator= (Peer_Router const &) = delete;
   Peer_Router &operator= (Peer_Router &&) = delete;
 
   using HANDLER = Peer_Handler<Peer_Router<PEER_HANDLER, PEER_KEY>, PEER_KEY>;

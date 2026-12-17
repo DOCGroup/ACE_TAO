@@ -22,6 +22,10 @@ class TAO_Codeset_Export TAO_UTF16_BOM_Factory
   : public TAO_Codeset_Translator_Factory
 {
 public:
+  TAO_UTF16_BOM_Factory (TAO_UTF16_BOM_Factory const &) = delete;
+  TAO_UTF16_BOM_Factory &operator= (TAO_UTF16_BOM_Factory const &) = delete;
+  TAO_UTF16_BOM_Factory (TAO_UTF16_BOM_Factory &&) = delete;
+  TAO_UTF16_BOM_Factory &operator= (TAO_UTF16_BOM_Factory &&) = delete;
   TAO_UTF16_BOM_Factory () = default;
   ~TAO_UTF16_BOM_Factory () override = default;
   int init (int argc, ACE_TCHAR *argv[]) override;
@@ -42,10 +46,6 @@ public:
   /// no-op.
   void assign (TAO_OutputCDR *) const override;
 
-  TAO_UTF16_BOM_Factory (TAO_UTF16_BOM_Factory const &) = delete;
-  TAO_UTF16_BOM_Factory &operator= (TAO_UTF16_BOM_Factory const &) = delete;
-  TAO_UTF16_BOM_Factory (TAO_UTF16_BOM_Factory &&) = delete;
-  TAO_UTF16_BOM_Factory &operator= (TAO_UTF16_BOM_Factory &&) = delete;
 
 private:
   bool create_translator () const;

@@ -26,7 +26,6 @@ namespace TAO
   {
   public:
     Storable_Base (bool use_backup, bool retry_ebadf);
-
     virtual ~Storable_Base ();
 
     /// The process-wide default policy for doing a backup when close ()

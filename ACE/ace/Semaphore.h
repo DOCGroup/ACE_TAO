@@ -27,20 +27,18 @@ class ACE_Time_Value;
 class ACE_Export ACE_Semaphore
 {
 public:
-  ACE_Semaphore (ACE_Semaphore const &) = delete;
-  ACE_Semaphore (ACE_Semaphore &&) = delete;
   ACE_Semaphore &operator= (ACE_Semaphore const &) = delete;
-  ACE_Semaphore &operator= (ACE_Semaphore &&) = delete;
-
+  ACE_Semaphore (ACE_Semaphore const &) = delete;
   /// Initialize the semaphore, with initial value of "count".
   ACE_Semaphore (unsigned int count = 1, // By default make this unlocked.
                  int type = USYNC_THREAD,
                  ACE_TCHAR const *name = nullptr,
                  void * = nullptr,
                  int max = 0x7fffffff);
-
   /// Implicitly destroy the semaphore.
   ~ACE_Semaphore ();
+  ACE_Semaphore (ACE_Semaphore &&) = delete;
+  ACE_Semaphore &operator= (ACE_Semaphore &&) = delete;
 
   /**
    * Explicitly destroy the semaphore.  Note that only one thread

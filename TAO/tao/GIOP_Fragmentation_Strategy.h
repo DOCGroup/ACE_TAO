@@ -32,6 +32,10 @@ class TAO_OutputCDR;
 class TAO_Export TAO_GIOP_Fragmentation_Strategy
 {
 public:
+  TAO_GIOP_Fragmentation_Strategy (TAO_GIOP_Fragmentation_Strategy const &) = delete;
+  void operator= (TAO_GIOP_Fragmentation_Strategy const &) = delete;
+  TAO_GIOP_Fragmentation_Strategy (TAO_GIOP_Fragmentation_Strategy &&) = delete;
+  void operator= (TAO_GIOP_Fragmentation_Strategy &&) = delete;
   TAO_GIOP_Fragmentation_Strategy () = default;
 
   virtual ~TAO_GIOP_Fragmentation_Strategy ();
@@ -61,12 +65,6 @@ public:
                         ACE_CDR::ULong pending_length) = 0;
 
 private:
-  TAO_GIOP_Fragmentation_Strategy (TAO_GIOP_Fragmentation_Strategy const &) = delete;
-  TAO_GIOP_Fragmentation_Strategy &operator= (
-    TAO_GIOP_Fragmentation_Strategy const &) = delete;
-  TAO_GIOP_Fragmentation_Strategy (TAO_GIOP_Fragmentation_Strategy &&) = delete;
-  TAO_GIOP_Fragmentation_Strategy &operator= (
-    TAO_GIOP_Fragmentation_Strategy &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

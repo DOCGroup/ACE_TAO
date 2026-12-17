@@ -43,12 +43,12 @@ class IPC_Server : public ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>
 {
 public:
   IPC_Server ();
-
-  ~IPC_Server () override = default;
   IPC_Server (IPC_Server const &) = delete;
   IPC_Server (IPC_Server &&) = delete;
   IPC_Server &operator= (IPC_Server const &) = delete;
   IPC_Server &operator= (IPC_Server &&) = delete;
+
+  ~IPC_Server () override = default;
   /// @name Demultiplexing hooks
   /// @{
   /// Keeps the handle open when it is removed from the reactor.

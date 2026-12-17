@@ -10,12 +10,12 @@ public RTScheduling::Scheduler,
 {
  public:
   explicit TAO_Scheduler (CORBA::ORB_ptr orb);
+
+  ~TAO_Scheduler () override = default;
   TAO_Scheduler (TAO_Scheduler const &) = delete;
   TAO_Scheduler (TAO_Scheduler &&) = delete;
   TAO_Scheduler & operator= (TAO_Scheduler const &) = delete;
   TAO_Scheduler & operator= (TAO_Scheduler &&) = delete;
-
-  ~TAO_Scheduler () override = default;
 
   CORBA::PolicyList * scheduling_policies () override;
 

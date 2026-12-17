@@ -7,6 +7,10 @@
 class Stock_Consumer : public POA_CosEventComm::PushConsumer {
 public:
   Stock_Consumer () = default;
+  Stock_Consumer (Stock_Consumer const &) = delete;
+  Stock_Consumer (Stock_Consumer &&) = delete;
+  Stock_Consumer &operator= (Stock_Consumer const &) = delete;
+  Stock_Consumer &operator= (Stock_Consumer &&) = delete;
 
   /// Connects to the event channel using consumer_admin.
   void connect (CosEventChannelAdmin::EventChannel_ptr event_channel);
@@ -17,10 +21,6 @@ public:
   void push (CORBA::Any const &data) override;
   void disconnect_push_consumer () override;
 
-  Stock_Consumer (Stock_Consumer const &) = delete;
-  Stock_Consumer (Stock_Consumer &&) = delete;
-  Stock_Consumer &operator= (Stock_Consumer const &) = delete;
-  Stock_Consumer &operator= (Stock_Consumer &&) = delete;
 
 private:
   /// Proxy supplier used to receive events.

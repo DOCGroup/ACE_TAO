@@ -26,6 +26,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_IORTable_Export TAO_Table_Adapter : public TAO_Adapter
 {
 public:
+  TAO_Table_Adapter () = delete;
+  TAO_Table_Adapter (TAO_Table_Adapter const &) = delete;
+  TAO_Table_Adapter &operator= (TAO_Table_Adapter const &) = delete;
+  TAO_Table_Adapter (TAO_Table_Adapter &&) = delete;
+  TAO_Table_Adapter &operator= (TAO_Table_Adapter &&) = delete;
   explicit TAO_Table_Adapter (TAO_ORB_Core &orb_core);
 
   ~TAO_Table_Adapter () override = default;
@@ -50,11 +55,6 @@ public:
 
   /// @}
 
-  TAO_Table_Adapter () = delete;
-  TAO_Table_Adapter (TAO_Table_Adapter const &) = delete;
-  TAO_Table_Adapter &operator= (TAO_Table_Adapter const &) = delete;
-  TAO_Table_Adapter (TAO_Table_Adapter &&) = delete;
-  TAO_Table_Adapter &operator= (TAO_Table_Adapter &&) = delete;
 
 protected:
   static std::unique_ptr<ACE_Lock> create_lock (TAO_SYNCH_MUTEX &l);
@@ -77,16 +77,15 @@ protected:
 class TAO_IORTable_Export TAO_Table_Adapter_Factory : public TAO_Adapter_Factory
 {
 public:
+  TAO_Table_Adapter_Factory (TAO_Table_Adapter_Factory const &) = delete;
+  TAO_Table_Adapter_Factory &operator= (TAO_Table_Adapter_Factory const &) = delete;
+  TAO_Table_Adapter_Factory (TAO_Table_Adapter_Factory &&) = delete;
+  TAO_Table_Adapter_Factory &operator= (TAO_Table_Adapter_Factory &&) = delete;
   TAO_Table_Adapter_Factory () = default;
 
   /// The TAO_Adapter_Factory methods, please read tao/Adapter.h for
   /// details.
   TAO_Adapter *create (TAO_ORB_Core *orb_core) override;
-
-  TAO_Table_Adapter_Factory (TAO_Table_Adapter_Factory const &) = delete;
-  TAO_Table_Adapter_Factory &operator= (TAO_Table_Adapter_Factory const &) = delete;
-  TAO_Table_Adapter_Factory (TAO_Table_Adapter_Factory &&) = delete;
-  TAO_Table_Adapter_Factory &operator= (TAO_Table_Adapter_Factory &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

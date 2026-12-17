@@ -18,6 +18,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class IOGR_Maker
 {
 public:
+  IOGR_Maker(IOGR_Maker const&) = delete;
+  IOGR_Maker(IOGR_Maker&&) = delete;
+  IOGR_Maker& operator=(IOGR_Maker const&) = delete;
+  IOGR_Maker& operator=(IOGR_Maker&&) = delete;
   IOGR_Maker();
 
   void init(CORBA::ORB_ptr orb);
@@ -48,11 +52,6 @@ public:
   void set_ref_version(CORBA::ULong);
   CORBA::ULong increment_ref_version();
   CORBA::ULong get_ref_version() const;
-
-  IOGR_Maker(IOGR_Maker const&) = delete;
-  IOGR_Maker(IOGR_Maker&&) = delete;
-  IOGR_Maker& operator=(IOGR_Maker const&) = delete;
-  IOGR_Maker& operator=(IOGR_Maker&&) = delete;
 
 private:
   void set_tag_components(CORBA::Object_ptr merged,

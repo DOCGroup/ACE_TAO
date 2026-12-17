@@ -48,6 +48,8 @@ namespace TAO_PG
     using NamedValueVec = std::vector<NamedValue>;
 
   public:
+    Properties_Encoder (Properties_Encoder const &) = delete;
+    Properties_Encoder &operator= (Properties_Encoder const &) = delete;
     /**
      * Construct an empty set of properties.
      */
@@ -57,11 +59,9 @@ namespace TAO_PG
     }
 
     ~Properties_Encoder () = default;
-
-    Properties_Encoder (Properties_Encoder const &) = delete;
-    Properties_Encoder &operator= (Properties_Encoder const &) = delete;
     Properties_Encoder (Properties_Encoder &&) = delete;
     Properties_Encoder &operator= (Properties_Encoder &&) = delete;
+
 
     /**
      * add a name/value property to the Properties_Encoder.

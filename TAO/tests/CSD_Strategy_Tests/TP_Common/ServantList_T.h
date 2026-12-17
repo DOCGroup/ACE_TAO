@@ -16,6 +16,10 @@ public:
 
   ServantList () = default;
   ~ServantList () = default;
+  ServantList (ServantList const &) = delete;
+  ServantList (ServantList &&) = delete;
+  ServantList & operator= (ServantList const &) = delete;
+  ServantList & operator= (ServantList &&) = delete;
 
   /// Activate servant and output ior to a file.
   void create_and_activate(unsigned                num_servants,
@@ -35,10 +39,6 @@ public:
   /// This doesn't return a copy.
   T* servant(unsigned index);
 
-  ServantList (ServantList const &) = delete;
-  ServantList (ServantList &&) = delete;
-  ServantList & operator= (ServantList const &) = delete;
-  ServantList & operator= (ServantList &&) = delete;
 
 private:
   struct ServantRecord

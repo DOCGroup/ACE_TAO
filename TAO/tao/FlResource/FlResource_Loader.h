@@ -37,14 +37,12 @@ namespace TAO
   class TAO_FlResource_Export FlResource_Loader
   {
   public:
-    FlResource_Loader ();
-
-    virtual ~FlResource_Loader ();
-
     FlResource_Loader (FlResource_Loader const &) = delete;
     FlResource_Loader &operator= (FlResource_Loader const &) = delete;
     FlResource_Loader (FlResource_Loader &&) = delete;
     FlResource_Loader &operator= (FlResource_Loader &&) = delete;
+    FlResource_Loader ();
+    virtual ~FlResource_Loader ();
   };
 }
 

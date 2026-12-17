@@ -28,14 +28,14 @@ class CC_naming_service
 {
 public:
   CC_naming_service () = default;
-  CC_naming_service (CC_naming_service const &) = delete;
-  CC_naming_service (CC_naming_service &&) = delete;
-  CC_naming_service &operator= (CC_naming_service const &) = delete;
-  CC_naming_service &operator= (CC_naming_service &&) = delete;
 
   explicit CC_naming_service (CORBA::ORB_ptr orb);
 
   ~CC_naming_service ();
+  CC_naming_service (CC_naming_service const &) = delete;
+  CC_naming_service (CC_naming_service &&) = delete;
+  CC_naming_service &operator= (CC_naming_service const &) = delete;
+  CC_naming_service &operator= (CC_naming_service &&) = delete;
 
   /// Initialize this object before using the singleton accessor.
   void Init (CORBA::ORB_ptr orb);

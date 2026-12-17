@@ -9,11 +9,11 @@ class Foo_i
   public:
     explicit Foo_i (unsigned num_clients);
     virtual ~Foo_i () = default;
-
     Foo_i (Foo_i const &) = delete;
     Foo_i (Foo_i &&) = delete;
     Foo_i &operator= (Foo_i const &) = delete;
     Foo_i &operator= (Foo_i &&) = delete;
+
 
     virtual void op1 ();
 

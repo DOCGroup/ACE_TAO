@@ -46,6 +46,10 @@ class TAO_Strategies_Export TAO_OC_Endpoint_Selector_Factory
   : public TAO_Endpoint_Selector_Factory
 {
 public:
+  TAO_OC_Endpoint_Selector_Factory (TAO_OC_Endpoint_Selector_Factory const &) = delete;
+  TAO_OC_Endpoint_Selector_Factory &operator= (TAO_OC_Endpoint_Selector_Factory const &) = delete;
+  TAO_OC_Endpoint_Selector_Factory (TAO_OC_Endpoint_Selector_Factory &&) = delete;
+  TAO_OC_Endpoint_Selector_Factory &operator= (TAO_OC_Endpoint_Selector_Factory &&) = delete;
   TAO_OC_Endpoint_Selector_Factory ();
 
   ~TAO_OC_Endpoint_Selector_Factory () override;
@@ -63,14 +67,6 @@ protected:
   std::unique_ptr<TAO_Optimized_Connection_Endpoint_Selector> oc_endpoint_selector_;
 
   int register_orb_initializer ();
-
-private:
-  TAO_OC_Endpoint_Selector_Factory (TAO_OC_Endpoint_Selector_Factory const &) = delete;
-  TAO_OC_Endpoint_Selector_Factory &operator= (
-    TAO_OC_Endpoint_Selector_Factory const &) = delete;
-  TAO_OC_Endpoint_Selector_Factory (TAO_OC_Endpoint_Selector_Factory &&) = delete;
-  TAO_OC_Endpoint_Selector_Factory &operator= (
-    TAO_OC_Endpoint_Selector_Factory &&) = delete;
 };
 
 ACE_STATIC_SVC_DECLARE_EXPORT (TAO_Strategies, TAO_OC_Endpoint_Selector_Factory)

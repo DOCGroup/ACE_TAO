@@ -24,7 +24,6 @@ public:
   TestTask (TestTask &&) = delete;
   TestTask &operator= (TestTask const &) = delete;
   TestTask &operator= (TestTask &&) = delete;
-
   int svc () override;
 
   int parse_args (int argc, ACE_TCHAR **argv);

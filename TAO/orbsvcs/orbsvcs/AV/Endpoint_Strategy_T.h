@@ -25,11 +25,13 @@ protected:
   TAO_AV_Endpoint_Reactive_Strategy () = default;
 
   ~TAO_AV_Endpoint_Reactive_Strategy () override;
+public:
   TAO_AV_Endpoint_Reactive_Strategy (TAO_AV_Endpoint_Reactive_Strategy const &) = delete;
   TAO_AV_Endpoint_Reactive_Strategy &operator= (TAO_AV_Endpoint_Reactive_Strategy const &) = delete;
   TAO_AV_Endpoint_Reactive_Strategy (TAO_AV_Endpoint_Reactive_Strategy &&) = delete;
   TAO_AV_Endpoint_Reactive_Strategy &operator= (TAO_AV_Endpoint_Reactive_Strategy &&) = delete;
 
+protected:
   /// creates and activates the streamendpoint, vdev, and mediacontrol
   virtual int activate ();
 
@@ -109,7 +111,6 @@ class TAO_AV_Endpoint_Reactive_Strategy_B
 {
 public:
   TAO_AV_Endpoint_Reactive_Strategy_B ();
-
   ~TAO_AV_Endpoint_Reactive_Strategy_B () override;
   TAO_AV_Endpoint_Reactive_Strategy_B (TAO_AV_Endpoint_Reactive_Strategy_B const &) = delete;
   TAO_AV_Endpoint_Reactive_Strategy_B &operator= (TAO_AV_Endpoint_Reactive_Strategy_B const &) = delete;
@@ -138,7 +139,6 @@ class TAO_AV_Child_Process
 {
 public:
   TAO_AV_Child_Process ();
-
   virtual ~TAO_AV_Child_Process ();
   TAO_AV_Child_Process (TAO_AV_Child_Process const &) = delete;
   TAO_AV_Child_Process &operator= (TAO_AV_Child_Process const &) = delete;
@@ -236,7 +236,6 @@ class TAO_AV_Child_Process_A
 {
 public:
   TAO_AV_Child_Process_A ();
-
   ~TAO_AV_Child_Process_A () override;
   TAO_AV_Child_Process_A (TAO_AV_Child_Process_A const &) = delete;
   TAO_AV_Child_Process_A &operator= (TAO_AV_Child_Process_A const &) = delete;
@@ -254,7 +253,6 @@ class TAO_AV_Child_Process_B
 {
 public:
   TAO_AV_Child_Process_B ();
-
   ~TAO_AV_Child_Process_B () override;
   TAO_AV_Child_Process_B (TAO_AV_Child_Process_B const &) = delete;
   TAO_AV_Child_Process_B &operator= (TAO_AV_Child_Process_B const &) = delete;

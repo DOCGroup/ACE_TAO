@@ -119,10 +119,10 @@ class RND_Driver
 {
 public:
   RND_Driver ();
-  RND_Driver (RND_Driver const &) = delete;
-  RND_Driver &operator= (RND_Driver const &) = delete;
   RND_Driver (RND_Driver &&) = delete;
   RND_Driver &operator= (RND_Driver &&) = delete;
+  RND_Driver (RND_Driver const &) = delete;
+  RND_Driver &operator= (RND_Driver const &) = delete;
 
   /// Run the test
   int run (int argc, ACE_TCHAR *argv[]);

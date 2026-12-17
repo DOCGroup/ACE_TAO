@@ -9,11 +9,11 @@ class  Test_Simple_Test_i
 {
 public:
   Test_Simple_Test_i () = default;
+  ~Test_Simple_Test_i () override = default;
   Test_Simple_Test_i (Test_Simple_Test_i const &) = delete;
   Test_Simple_Test_i (Test_Simple_Test_i &&) = delete;
   Test_Simple_Test_i &operator= (Test_Simple_Test_i const &) = delete;
   Test_Simple_Test_i &operator= (Test_Simple_Test_i &&) = delete;
-  ~Test_Simple_Test_i () override = default;
 
   void test_method (::CORBA::ULong &error_count) override;
 };

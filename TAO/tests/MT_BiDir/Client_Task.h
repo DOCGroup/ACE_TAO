@@ -16,14 +16,14 @@ class Client_Task : public ACE_Task_Base
 public:
   Client_Task (CORBA::ORB_ptr orb,
                ACE_Thread_Manager *thr_mgr);
-
-  /// Thread entry point
-  int svc () override;
-
   Client_Task (Client_Task const &) = delete;
   Client_Task (Client_Task &&) = delete;
   Client_Task & operator= (Client_Task const &) = delete;
   Client_Task & operator= (Client_Task &&) = delete;
+
+  /// Thread entry point
+  int svc () override;
+
 
 private:
   /// Reference to the ORB

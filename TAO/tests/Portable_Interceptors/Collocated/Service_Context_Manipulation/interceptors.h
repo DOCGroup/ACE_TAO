@@ -22,13 +22,13 @@ class Echo_Client_Request_Interceptor
     public virtual ::CORBA::LocalObject
 {
 public:
-  explicit Echo_Client_Request_Interceptor (char const *orb_id);
-
-  ~Echo_Client_Request_Interceptor () override = default;
   Echo_Client_Request_Interceptor (Echo_Client_Request_Interceptor const &) = delete;
   Echo_Client_Request_Interceptor (Echo_Client_Request_Interceptor &&) = delete;
   Echo_Client_Request_Interceptor &operator= (Echo_Client_Request_Interceptor const &) = delete;
   Echo_Client_Request_Interceptor &operator= (Echo_Client_Request_Interceptor &&) = delete;
+  explicit Echo_Client_Request_Interceptor (char const *orb_id);
+
+  ~Echo_Client_Request_Interceptor () override = default;
 
   /// Canonical name of the interceptor.
   char * name () override;

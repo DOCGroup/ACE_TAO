@@ -23,14 +23,14 @@
 class Logger_i : public virtual POA_Logger
 {
 public:
-  Logger_i (Logger_i const&) = delete;
-  Logger_i (Logger_i&&) = delete;
-  Logger_i& operator= (Logger_i const&) = delete;
-  Logger_i& operator= (Logger_i&&) = delete;
 
   explicit Logger_i (char const *name);
 
   ~Logger_i () override = default;
+  Logger_i (Logger_i const&) = delete;
+  Logger_i (Logger_i&&) = delete;
+  Logger_i& operator= (Logger_i const&) = delete;
+  Logger_i& operator= (Logger_i&&) = delete;
 
   /// Writes the @a log_rec to the standard output.
   void log (Logger::Log_Record const &log_rec) override;
@@ -80,14 +80,14 @@ private:
 class Logger_Factory_i : public virtual POA_Logger_Factory
 {
 public:
-  Logger_Factory_i (Logger_Factory_i const&) = delete;
-  Logger_Factory_i (Logger_Factory_i&&) = delete;
-  Logger_Factory_i& operator= (Logger_Factory_i const&) = delete;
-  Logger_Factory_i& operator= (Logger_Factory_i&&) = delete;
 
   Logger_Factory_i () = default;
 
   ~Logger_Factory_i () override = default;
+  Logger_Factory_i (Logger_Factory_i const&) = delete;
+  Logger_Factory_i (Logger_Factory_i&&) = delete;
+  Logger_Factory_i& operator= (Logger_Factory_i const&) = delete;
+  Logger_Factory_i& operator= (Logger_Factory_i&&) = delete;
 
   /**
    * This function returns a logger with name @a name. If @a name is

@@ -7,13 +7,12 @@ class ACE_DLL_SERVICE_Export ACE_DLL_Service
 {
 public:
   ACE_DLL_Service ();
-
   virtual ~ACE_DLL_Service ();
-
   ACE_DLL_Service (ACE_DLL_Service const &) = delete;
   ACE_DLL_Service (ACE_DLL_Service &&) = delete;
   ACE_DLL_Service &operator= (ACE_DLL_Service const &) = delete;
   ACE_DLL_Service &operator= (ACE_DLL_Service &&) = delete;
+
 
   virtual int init (int, ACE_TCHAR *[]);
 

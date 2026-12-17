@@ -32,6 +32,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Export TAO_Asynch_Queued_Message : public TAO_Queued_Message
 {
 public:
+  TAO_Asynch_Queued_Message () = delete;
+  TAO_Asynch_Queued_Message (TAO_Asynch_Queued_Message const &) = delete;
+  TAO_Asynch_Queued_Message &operator= (TAO_Asynch_Queued_Message const &) = delete;
+  TAO_Asynch_Queued_Message (TAO_Asynch_Queued_Message &&) = delete;
+  TAO_Asynch_Queued_Message &operator= (TAO_Asynch_Queued_Message &&) = delete;
   /**
    * @param contents The message block chain that must be sent.
    *
@@ -54,13 +59,7 @@ public:
                              ACE_Time_Value const *timeout,
                              ACE_Allocator *alloc,
                              bool is_heap_allocated);
-
   ~TAO_Asynch_Queued_Message () override;
-  TAO_Asynch_Queued_Message () = delete;
-  TAO_Asynch_Queued_Message (TAO_Asynch_Queued_Message const &) = delete;
-  TAO_Asynch_Queued_Message &operator= (TAO_Asynch_Queued_Message const &) = delete;
-  TAO_Asynch_Queued_Message (TAO_Asynch_Queued_Message &&) = delete;
-  TAO_Asynch_Queued_Message &operator= (TAO_Asynch_Queued_Message &&) = delete;
 
   /**
    * @name Implement the Template Methods from TAO_Queued_Message

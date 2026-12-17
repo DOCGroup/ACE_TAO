@@ -77,6 +77,7 @@ public:
    */
   CORBA::Boolean next_n (CORBA::ULong n,
                          CosTrading::OfferSeq_out offers) override = 0;
+
  protected:
   /// The filter through which each returned offer must pass. Used to
   /// strip offers of undesirable properties.

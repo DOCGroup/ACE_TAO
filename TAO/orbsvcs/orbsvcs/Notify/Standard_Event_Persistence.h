@@ -35,11 +35,11 @@ namespace TAO_Notify
   public:
     Standard_Event_Persistence_Factory ();
     ~Standard_Event_Persistence_Factory() override;
-
     Standard_Event_Persistence_Factory (Standard_Event_Persistence_Factory const &) = delete;
     Standard_Event_Persistence_Factory (Standard_Event_Persistence_Factory &&) = delete;
     Standard_Event_Persistence_Factory &operator= (Standard_Event_Persistence_Factory const &) = delete;
     Standard_Event_Persistence_Factory &operator= (Standard_Event_Persistence_Factory &&) = delete;
+
 
     /// Open persistence file and initialize.
     /// /param filename the fully qualified path/name of the file to contain
@@ -100,7 +100,6 @@ namespace TAO_Notify
   public :
     Standard_Event_Persistence ();
     ~Standard_Event_Persistence () override;
-
     Standard_Event_Persistence (Standard_Event_Persistence const &) = delete;
     Standard_Event_Persistence (Standard_Event_Persistence &&) = delete;
     Standard_Event_Persistence &operator= (Standard_Event_Persistence const &) = delete;

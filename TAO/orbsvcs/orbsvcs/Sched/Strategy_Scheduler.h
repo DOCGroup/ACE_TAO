@@ -25,14 +25,14 @@ class ACE_Scheduler_Strategy;
 class TAO_RTSched_Export ACE_Strategy_Scheduler : public ACE_DynScheduler
 {
 public:
-  explicit ACE_Strategy_Scheduler (ACE_Scheduler_Strategy &strategy);
-
-  ~ACE_Strategy_Scheduler () override = default;
-
   ACE_Strategy_Scheduler (ACE_Strategy_Scheduler const &) = delete;
   ACE_Strategy_Scheduler (ACE_Strategy_Scheduler &&) = delete;
   ACE_Strategy_Scheduler &operator= (ACE_Strategy_Scheduler const &) = delete;
   ACE_Strategy_Scheduler &operator= (ACE_Strategy_Scheduler &&) = delete;
+  explicit ACE_Strategy_Scheduler (ACE_Scheduler_Strategy &strategy);
+
+  ~ACE_Strategy_Scheduler () override = default;
+
 
   /// Assigns priorities to the sorted dispatch schedule,
   ///   according to the strategy's priority comparison operator.
@@ -59,7 +59,6 @@ private:
 
   /// Strategy for comparing and sorting dispatch entries.
   ACE_Scheduler_Strategy &strategy_;
-
 };
 
 /**
@@ -169,15 +168,15 @@ protected:
 class TAO_RTSched_Export ACE_MUF_Scheduler_Strategy : public ACE_Scheduler_Strategy
 {
 public:
+  ACE_MUF_Scheduler_Strategy (ACE_MUF_Scheduler_Strategy const &) = delete;
+  ACE_MUF_Scheduler_Strategy (ACE_MUF_Scheduler_Strategy &&) = delete;
+  ACE_MUF_Scheduler_Strategy &operator= (ACE_MUF_Scheduler_Strategy const &) = delete;
+  ACE_MUF_Scheduler_Strategy &operator= (ACE_MUF_Scheduler_Strategy &&) = delete;
   explicit ACE_MUF_Scheduler_Strategy (
     ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
 
   ~ACE_MUF_Scheduler_Strategy () override = default;
 
-  ACE_MUF_Scheduler_Strategy (ACE_MUF_Scheduler_Strategy const &) = delete;
-  ACE_MUF_Scheduler_Strategy (ACE_MUF_Scheduler_Strategy &&) = delete;
-  ACE_MUF_Scheduler_Strategy &operator= (ACE_MUF_Scheduler_Strategy const &) = delete;
-  ACE_MUF_Scheduler_Strategy &operator= (ACE_MUF_Scheduler_Strategy &&) = delete;
 
   /// Returns an instance of the strategy.
   static ACE_MUF_Scheduler_Strategy *instance ();
@@ -236,15 +235,15 @@ private:
 class TAO_RTSched_Export ACE_RMS_Scheduler_Strategy : public ACE_Scheduler_Strategy
 {
 public:
+  ACE_RMS_Scheduler_Strategy (ACE_RMS_Scheduler_Strategy const &) = delete;
+  ACE_RMS_Scheduler_Strategy (ACE_RMS_Scheduler_Strategy &&) = delete;
+  ACE_RMS_Scheduler_Strategy &operator= (ACE_RMS_Scheduler_Strategy const &) = delete;
+  ACE_RMS_Scheduler_Strategy &operator= (ACE_RMS_Scheduler_Strategy &&) = delete;
   explicit ACE_RMS_Scheduler_Strategy (
     ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
 
   ~ACE_RMS_Scheduler_Strategy () override = default;
 
-  ACE_RMS_Scheduler_Strategy (ACE_RMS_Scheduler_Strategy const &) = delete;
-  ACE_RMS_Scheduler_Strategy (ACE_RMS_Scheduler_Strategy &&) = delete;
-  ACE_RMS_Scheduler_Strategy &operator= (ACE_RMS_Scheduler_Strategy const &) = delete;
-  ACE_RMS_Scheduler_Strategy &operator= (ACE_RMS_Scheduler_Strategy &&) = delete;
 
   /// Returns an instance of the strategy.
   static ACE_RMS_Scheduler_Strategy *instance ();
@@ -295,15 +294,15 @@ private:
 class TAO_RTSched_Export ACE_MLF_Scheduler_Strategy : public ACE_Scheduler_Strategy
 {
 public:
+  ACE_MLF_Scheduler_Strategy (ACE_MLF_Scheduler_Strategy const &) = delete;
+  ACE_MLF_Scheduler_Strategy (ACE_MLF_Scheduler_Strategy &&) = delete;
+  ACE_MLF_Scheduler_Strategy &operator= (ACE_MLF_Scheduler_Strategy const &) = delete;
+  ACE_MLF_Scheduler_Strategy &operator= (ACE_MLF_Scheduler_Strategy &&) = delete;
   explicit ACE_MLF_Scheduler_Strategy (
     ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
 
   ~ACE_MLF_Scheduler_Strategy () override = default;
 
-  ACE_MLF_Scheduler_Strategy (ACE_MLF_Scheduler_Strategy const &) = delete;
-  ACE_MLF_Scheduler_Strategy (ACE_MLF_Scheduler_Strategy &&) = delete;
-  ACE_MLF_Scheduler_Strategy &operator= (ACE_MLF_Scheduler_Strategy const &) = delete;
-  ACE_MLF_Scheduler_Strategy &operator= (ACE_MLF_Scheduler_Strategy &&) = delete;
 
   /// Returns an instance of the strategy.
   static ACE_MLF_Scheduler_Strategy *instance ();

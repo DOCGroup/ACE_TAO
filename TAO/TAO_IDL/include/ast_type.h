@@ -93,7 +93,6 @@ public:
 
   AST_Type (AST_Decl::NodeType nt,
             UTL_ScopedName *n);
-
   ~AST_Type () override;
 
   /// Determine if we are involved in some kind of limited recursion.

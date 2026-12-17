@@ -34,16 +34,16 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Time_Serv_Export TAO_UTO : public POA_CosTime::UTO
 {
 public:
+  TAO_UTO (TAO_UTO const &) = delete;
+  TAO_UTO (TAO_UTO &&) = delete;
+  TAO_UTO &operator= (TAO_UTO const &) = delete;
+  TAO_UTO &operator= (TAO_UTO &&) = delete;
   TAO_UTO (TimeBase::TimeT time,
            TimeBase::InaccuracyT inaccuracy,
            TimeBase::TdfT tdf);
 
   ~TAO_UTO () override = default;
 
-  TAO_UTO (TAO_UTO const &) = delete;
-  TAO_UTO (TAO_UTO &&) = delete;
-  TAO_UTO &operator= (TAO_UTO const &) = delete;
-  TAO_UTO &operator= (TAO_UTO &&) = delete;
 
   /// For the readonly attribute @c time.
   TimeBase::TimeT time () override;

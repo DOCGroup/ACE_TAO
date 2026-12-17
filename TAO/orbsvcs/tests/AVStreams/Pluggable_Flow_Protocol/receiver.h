@@ -69,15 +69,15 @@ class Receiver
 public:
   Receiver () = default;
   ~Receiver () = default;
-  Receiver (Receiver const &) = delete;
-  Receiver &operator= (Receiver const &) = delete;
-  Receiver (Receiver &&) = delete;
-  Receiver &operator= (Receiver &&) = delete;
 
   int init (int argc, ACE_TCHAR *argv[]);
   int run ();
   int receive_frame (ACE_Message_Block *frame);
   void stop ();
+  Receiver (Receiver const &) = delete;
+  Receiver &operator= (Receiver const &) = delete;
+  Receiver (Receiver &&) = delete;
+  Receiver &operator= (Receiver &&) = delete;
 
 private:
   struct Options

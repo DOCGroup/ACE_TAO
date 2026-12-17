@@ -20,11 +20,11 @@ class Test_impl : public POA_Test
 {
 public:
   explicit Test_impl (CORBA::ORB_ptr orb);
-
   Test_impl (Test_impl const&) = delete;
   Test_impl (Test_impl&&) = delete;
   Test_impl& operator= (Test_impl const&) = delete;
   Test_impl& operator= (Test_impl&&) = delete;
+
 
   TreeController *reflect (TreeController *tc) override;
 

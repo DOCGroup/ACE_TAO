@@ -203,7 +203,6 @@ public:
   AST_Decl (
     UTL_ScopedName *name,
     AST_Decl *other);
-
   ~AST_Decl () override;
 
   void destroy () override;

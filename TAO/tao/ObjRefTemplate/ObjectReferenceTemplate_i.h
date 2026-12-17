@@ -50,6 +50,11 @@ namespace TAO
       public virtual CORBA::DefaultValueRefCountBase
   {
   public:
+    ObjectReferenceTemplate () = delete;
+    ObjectReferenceTemplate (ObjectReferenceTemplate const &) = delete;
+    ObjectReferenceTemplate &operator= (ObjectReferenceTemplate const &) = delete;
+    ObjectReferenceTemplate (ObjectReferenceTemplate &&) = delete;
+    ObjectReferenceTemplate &operator= (ObjectReferenceTemplate &&) = delete;
     ObjectReferenceTemplate (std::string const &server_id,
                              std::string const &orb_id,
                              PortableInterceptor::AdapterName adapter_name,
@@ -82,11 +87,6 @@ namespace TAO
       PortableInterceptor::ObjectId const &id) override;
     /// @}
 
-    ObjectReferenceTemplate () = delete;
-    ObjectReferenceTemplate (ObjectReferenceTemplate const &) = delete;
-    ObjectReferenceTemplate &operator= (ObjectReferenceTemplate const &) = delete;
-    ObjectReferenceTemplate (ObjectReferenceTemplate &&) = delete;
-    ObjectReferenceTemplate &operator= (ObjectReferenceTemplate &&) = delete;
 
   protected:
     /**

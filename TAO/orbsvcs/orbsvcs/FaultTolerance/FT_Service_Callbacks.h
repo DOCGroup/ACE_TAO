@@ -38,6 +38,10 @@ public:
   explicit TAO_FT_Service_Callbacks (TAO_ORB_Core *);
 
   ~TAO_FT_Service_Callbacks () override;
+  TAO_FT_Service_Callbacks (TAO_FT_Service_Callbacks const&) = delete;
+  TAO_FT_Service_Callbacks& operator= (TAO_FT_Service_Callbacks const&) = delete;
+  TAO_FT_Service_Callbacks (TAO_FT_Service_Callbacks&&) = delete;
+  TAO_FT_Service_Callbacks& operator= (TAO_FT_Service_Callbacks&&) = delete;
 
   /// Select the profile from MProfile as the needs of the services
   /// may be. Return the profile in @a pfile
@@ -76,10 +80,6 @@ public:
 
   static TimeBase::TimeT now ();
 
-  TAO_FT_Service_Callbacks (TAO_FT_Service_Callbacks const&) = delete;
-  TAO_FT_Service_Callbacks& operator= (TAO_FT_Service_Callbacks const&) = delete;
-  TAO_FT_Service_Callbacks (TAO_FT_Service_Callbacks&&) = delete;
-  TAO_FT_Service_Callbacks& operator= (TAO_FT_Service_Callbacks&&) = delete;
 
 private:
   /// Check whether the right flags are available so that we can issue a

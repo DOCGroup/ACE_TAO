@@ -33,9 +33,9 @@ template <class T>
 class ACE_Active_Map_Manager : public ACE_Map_Manager<ACE_Active_Map_Manager_Key, T, ACE_Null_Mutex>
 {
 public:
+  ACE_Active_Map_Manager &operator= (ACE_Active_Map_Manager const &) = delete;
   ACE_Active_Map_Manager (ACE_Active_Map_Manager const &) = delete;
   ACE_Active_Map_Manager (ACE_Active_Map_Manager &&) = delete;
-  ACE_Active_Map_Manager &operator= (ACE_Active_Map_Manager const &) = delete;
   ACE_Active_Map_Manager &operator= (ACE_Active_Map_Manager &&) = delete;
 
   /// @name Traits
@@ -58,7 +58,6 @@ public:
   /// Initialize a Active_Map_Manager with @a size entries.
   ACE_Active_Map_Manager (size_t size,
                           ACE_Allocator *alloc = nullptr);
-
   /// Close down a Active_Map_Manager and release dynamically
   /// allocated resources.
   ~ACE_Active_Map_Manager () = default;

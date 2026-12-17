@@ -9,11 +9,11 @@ class bogus
 {
 public:
   bogus () = default;
+  ~bogus () override = default;
   bogus (bogus const &) = delete;
   bogus (bogus &&) = delete;
   bogus &operator= (bogus const &) = delete;
   bogus &operator= (bogus &&) = delete;
-  ~bogus () override = default;
 
   void noop () override;
 };

@@ -43,13 +43,12 @@ class Logging_Supplier
 {
 public:
   Logging_Supplier (int argc, ACE_TCHAR** argv);
-
   ~Logging_Supplier ();
-
   Logging_Supplier (Logging_Supplier const &) = delete;
   Logging_Supplier (Logging_Supplier &&) = delete;
   Logging_Supplier &operator= (Logging_Supplier const &) = delete;
   Logging_Supplier &operator= (Logging_Supplier &&) = delete;
+
 
   /// connect the DOVE_Supplier
   int init ();

@@ -24,12 +24,12 @@ public:
   Sender_QoS_Event_Handler (ACE_SOCK_Dgram_Mcast_QoS &dgram_mcast_qos,
                             ACE_QoS_Session *qos_session,
                             Fill_ACE_QoS &flow_spec_list);
+
+  ~Sender_QoS_Event_Handler () override = default;
   Sender_QoS_Event_Handler (Sender_QoS_Event_Handler const &) = delete;
   Sender_QoS_Event_Handler (Sender_QoS_Event_Handler &&) = delete;
   Sender_QoS_Event_Handler &operator= (Sender_QoS_Event_Handler const &) = delete;
   Sender_QoS_Event_Handler &operator= (Sender_QoS_Event_Handler &&) = delete;
-
-  ~Sender_QoS_Event_Handler () override = default;
 
   /// Override this to return the handle of the Dgram_Mcast
   /// that we are using.

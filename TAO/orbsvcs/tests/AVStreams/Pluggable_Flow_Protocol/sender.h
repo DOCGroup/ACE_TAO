@@ -55,11 +55,11 @@ using SENDER_ENDPOINT_STRATEGY = TAO_AV_Endpoint_Reactive_Strategy_A<
 class Sender
 {
 public:
-  Sender () = default;
   Sender (Sender const &) = delete;
   Sender &operator= (Sender const &) = delete;
   Sender (Sender &&) = delete;
   Sender &operator= (Sender &&) = delete;
+  Sender () = default;
 
   int init (int argc, ACE_TCHAR *argv[]);
   int pace_data ();

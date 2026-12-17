@@ -30,16 +30,17 @@ class TAO_DynamicAny_Export TAO_DynValue_i
     public virtual TAO_DynValueCommon_i
 {
 public:
-  explicit TAO_DynValue_i (CORBA::Boolean allow_truncation = true);
-
-  ~TAO_DynValue_i () override = default;
-
   /// These are not implemented!
   /// Use copy() or assign() instead of these.
   TAO_DynValue_i (TAO_DynValue_i const &src) = delete;
   TAO_DynValue_i &operator= (TAO_DynValue_i const &src) = delete;
   TAO_DynValue_i (TAO_DynValue_i &&) = delete;
   TAO_DynValue_i &operator= (TAO_DynValue_i &&) = delete;
+  explicit TAO_DynValue_i (CORBA::Boolean allow_truncation = true);
+  ~TAO_DynValue_i () override = default;
+
+  /// These are not implemented!
+  /// Use copy() or assign() instead of these.
 
   /// Initialize using an Any.
   void init (CORBA::Any const& any);

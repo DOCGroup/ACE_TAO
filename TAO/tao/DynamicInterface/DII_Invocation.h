@@ -36,6 +36,11 @@ namespace TAO
     public Synch_Twoway_Invocation
   {
   public:
+    DII_Invocation () = delete;
+    DII_Invocation (DII_Invocation const &) = delete;
+    DII_Invocation &operator= (DII_Invocation const &) = delete;
+    DII_Invocation (DII_Invocation &&) = delete;
+    DII_Invocation &operator= (DII_Invocation &&) = delete;
     friend class DII_Invocation_Adapter;
 
     DII_Invocation (CORBA::Object_ptr otarget,
@@ -45,11 +50,6 @@ namespace TAO
                     CORBA::Request_ptr req,
                     bool response_expected = true);
 
-    DII_Invocation () = delete;
-    DII_Invocation (DII_Invocation const &) = delete;
-    DII_Invocation &operator= (DII_Invocation const &) = delete;
-    DII_Invocation (DII_Invocation &&) = delete;
-    DII_Invocation &operator= (DII_Invocation &&) = delete;
 
 #if TAO_HAS_INTERCEPTORS ==1
     virtual Dynamic::ParameterList *arguments ();
@@ -69,6 +69,11 @@ namespace TAO
     : public Asynch_Remote_Invocation
   {
   public:
+    DII_Deferred_Invocation () = delete;
+    DII_Deferred_Invocation (DII_Deferred_Invocation const &) = delete;
+    DII_Deferred_Invocation &operator= (DII_Deferred_Invocation const &) = delete;
+    DII_Deferred_Invocation (DII_Deferred_Invocation &&) = delete;
+    DII_Deferred_Invocation &operator= (DII_Deferred_Invocation &&) = delete;
     friend class DII_Deferred_Invocation_Adapter;
 
     DII_Deferred_Invocation (CORBA::Object_ptr otarget,
@@ -77,16 +82,10 @@ namespace TAO
                              TAO_DII_Deferred_Reply_Dispatcher *rd,
                              bool response_expected = true);
 
-    DII_Deferred_Invocation () = delete;
-    DII_Deferred_Invocation (DII_Deferred_Invocation const &) = delete;
-    DII_Deferred_Invocation &operator= (DII_Deferred_Invocation const &) = delete;
-    DII_Deferred_Invocation (DII_Deferred_Invocation &&) = delete;
-    DII_Deferred_Invocation &operator= (DII_Deferred_Invocation &&) = delete;
 
 #if TAO_HAS_INTERCEPTORS ==1
     virtual Dynamic::ParameterList *arguments ();
 #endif /*TAO_HAS_INTERCEPTORS == 1*/
-
   };
 }
 

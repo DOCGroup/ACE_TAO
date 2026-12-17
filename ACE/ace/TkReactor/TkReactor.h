@@ -69,13 +69,12 @@ public:
   ACE_TkReactor (size_t size = DEFAULT_SIZE,
                  bool restart = false,
                  ACE_Sig_Handler * = nullptr);
-
   ~ACE_TkReactor () override;
+  ACE_TkReactor (ACE_TkReactor &&) = delete;
+  ACE_TkReactor &operator = (ACE_TkReactor &&) = delete;
 
   ACE_TkReactor (ACE_TkReactor const &) = delete;
-  ACE_TkReactor (ACE_TkReactor &&) = delete;
   ACE_TkReactor &operator = (ACE_TkReactor const &) = delete;
-  ACE_TkReactor &operator = (ACE_TkReactor &&) = delete;
 
   /// @name Timer operations
   /// @{

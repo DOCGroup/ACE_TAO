@@ -8,16 +8,16 @@ namespace
   public:
     explicit always (InvokeMe_ptr server) : server_ (server) {}
 
-    always (always const &) = delete;
-    always (always &&) = delete;
-    always & operator = (always const &) = delete;
-    always & operator = (always &&) = delete;
 
     ~always ()
     {
       ACE_DEBUG ((LM_DEBUG, "\n"));
       server_->shutdown ();
     }
+    always (always const &) = delete;
+    always (always &&) = delete;
+    always & operator = (always const &) = delete;
+    always & operator = (always &&) = delete;
 
   private:
     // Borrowed from the client-side var; Shutdown is destroyed before it.

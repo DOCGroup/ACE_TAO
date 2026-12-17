@@ -25,6 +25,10 @@ using namespace CosNotifyChannelAdmin;
 class Agent : public POA_CosNotifyComm::StructuredPushConsumer
 {
 public:
+  Agent (Agent const &) = delete;
+  Agent (Agent &&) = delete;
+  Agent &operator= (Agent const &) = delete;
+  Agent &operator= (Agent &&) = delete;
   Agent (char const *space_craft_name,
          char const *agent_name,
          EventChannel_ptr ch)
@@ -66,10 +70,6 @@ public:
   }
 
 private:
-  Agent (Agent const &) = delete;
-  Agent (Agent &&) = delete;
-  Agent &operator= (Agent const &) = delete;
-  Agent &operator= (Agent &&) = delete;
 
   static ACE_THR_FUNC_RETURN
   tracker_thunk (void* arg)

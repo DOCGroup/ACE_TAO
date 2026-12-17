@@ -13,12 +13,12 @@ protected:
               CORBA::Boolean release)
     : POA_RtecEventComm::PushSupplier_tie<Quoter_Stock_i> (tp, release) {}
 
+
+public:
   MyTieStock (MyTieStock const &) = delete;
   MyTieStock (MyTieStock &&) = delete;
   MyTieStock &operator= (MyTieStock const &) = delete;
   MyTieStock &operator= (MyTieStock &&) = delete;
-
-public:
   void _add_ref () override
   {
     this->ref_count_.fetch_add (1, std::memory_order_relaxed);

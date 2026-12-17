@@ -21,6 +21,10 @@ using bit_vector = Dynamic_Bitset;
 class Update_Manager
 {
 public:
+  Update_Manager(Update_Manager const&) = delete;
+  Update_Manager(Update_Manager&&) = delete;
+  Update_Manager& operator=(Update_Manager const&) = delete;
+  Update_Manager& operator=(Update_Manager&&) = delete;
   Update_Manager(ACE_Auto_Event& evt,
     int num_backups,
     int transaction_depth,
@@ -29,11 +33,6 @@ public:
 
   void handle_reply(int id);
   void handle_exception(int id);
-
-  Update_Manager(Update_Manager const&) = delete;
-  Update_Manager(Update_Manager&&) = delete;
-  Update_Manager& operator=(Update_Manager const&) = delete;
-  Update_Manager& operator=(Update_Manager&&) = delete;
 
 private:
   ACE_Auto_Event& evt_;

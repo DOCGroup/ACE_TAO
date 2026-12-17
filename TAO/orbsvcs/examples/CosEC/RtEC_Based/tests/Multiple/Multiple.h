@@ -20,11 +20,11 @@ class Multiple
 {
 public:
   Multiple () = default;
+  virtual ~Multiple () = default;
   Multiple (Multiple const &) = delete;
   Multiple (Multiple &&) = delete;
   Multiple &operator= (Multiple const &) = delete;
   Multiple &operator= (Multiple &&) = delete;
-  virtual ~Multiple () = default;
 
   /// Calls parse_args, Starts up an ORB, gets hold of the Event Service.
   /// Returns 0 on success, -1 on error.

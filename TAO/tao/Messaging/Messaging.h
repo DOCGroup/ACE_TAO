@@ -27,7 +27,6 @@ class TAO_Messaging_Export TAO_Messaging_Initializer
 {
 public:
   TAO_Messaging_Initializer () = delete;
-
   /// Used to force the initialisation of the ORB code.
   static int init ();
 };

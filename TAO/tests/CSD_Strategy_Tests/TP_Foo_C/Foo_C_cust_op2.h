@@ -18,6 +18,10 @@ using Foo_C_cust_op2_Handle = TAO_Intrusive_Ref_Count_Handle<Foo_C_cust_op2>;
 class CSD_TP_Foo_C_Export Foo_C_cust_op2 : public TAO::CSD::TP_Custom_Request_Operation
 {
 public:
+  Foo_C_cust_op2 (Foo_C_cust_op2 const &) = delete;
+  Foo_C_cust_op2 (Foo_C_cust_op2 &&) = delete;
+  Foo_C_cust_op2 & operator= (Foo_C_cust_op2 const &) = delete;
+  Foo_C_cust_op2 & operator= (Foo_C_cust_op2 &&) = delete;
   Foo_C_cust_op2(Foo_C_i* servant, long arg);
   ~Foo_C_cust_op2() override;
 
@@ -27,10 +31,6 @@ protected:
   void execute_i() override;
   void cancel_i() override;
 
-  Foo_C_cust_op2 (Foo_C_cust_op2 const &) = delete;
-  Foo_C_cust_op2 (Foo_C_cust_op2 &&) = delete;
-  Foo_C_cust_op2 & operator= (Foo_C_cust_op2 const &) = delete;
-  Foo_C_cust_op2 & operator= (Foo_C_cust_op2 &&) = delete;
 
 private:
   long arg_;

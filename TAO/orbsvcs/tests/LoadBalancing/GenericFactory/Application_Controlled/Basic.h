@@ -21,6 +21,10 @@ public:
          CosLoadBalancing::LoadManager_ptr lm,
          CORBA::ORB_ptr orb,
          std::string const &loc);
+  Basic (Basic const &) = delete;
+  Basic (Basic &&) = delete;
+  Basic &operator= (Basic const &) = delete;
+  Basic &operator= (Basic &&) = delete;
 
   char* get_string () override;
 
@@ -28,10 +32,6 @@ public:
 
   void remove_member () override;
 
-  Basic (Basic const &) = delete;
-  Basic (Basic &&) = delete;
-  Basic &operator= (Basic const &) = delete;
-  Basic &operator= (Basic &&) = delete;
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

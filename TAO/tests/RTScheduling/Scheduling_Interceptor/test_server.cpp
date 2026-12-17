@@ -17,11 +17,11 @@ public:
     current_ (RTScheduling::Current::_duplicate (current))
   {
   }
-
   test_impl (test_impl const &) = delete;
   test_impl (test_impl &&) = delete;
   test_impl & operator= (test_impl const &) = delete;
   test_impl & operator= (test_impl &&) = delete;
+
 
   void one_way (char const * message) override
   {

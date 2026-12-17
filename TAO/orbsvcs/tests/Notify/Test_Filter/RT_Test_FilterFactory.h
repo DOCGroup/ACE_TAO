@@ -31,11 +31,11 @@ class TAO_RT_Test_Filter_Export TAO_Notify_Tests_RT_Test_FilterFactory
   , public virtual TAO_Notify_FilterFactory
 {
 public:
-  TAO_Notify_Tests_RT_Test_FilterFactory () = default;
   TAO_Notify_Tests_RT_Test_FilterFactory (TAO_Notify_Tests_RT_Test_FilterFactory const&) = delete;
   TAO_Notify_Tests_RT_Test_FilterFactory (TAO_Notify_Tests_RT_Test_FilterFactory&&) = delete;
   TAO_Notify_Tests_RT_Test_FilterFactory& operator= (TAO_Notify_Tests_RT_Test_FilterFactory const&) = delete;
   TAO_Notify_Tests_RT_Test_FilterFactory& operator= (TAO_Notify_Tests_RT_Test_FilterFactory&&) = delete;
+  TAO_Notify_Tests_RT_Test_FilterFactory () = default;
   ~TAO_Notify_Tests_RT_Test_FilterFactory () override = default;
 
   /// @name TAO_Notify_Tests_FilterFactory methods

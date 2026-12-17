@@ -102,11 +102,11 @@ namespace TAO
        * assignment operator.
        */
       /// @{
+      /// @}
       SecurityCurrent (SecurityCurrent const &) = delete;
       SecurityCurrent (SecurityCurrent &&) = delete;
       SecurityCurrent &operator= (SecurityCurrent const &) = delete;
       SecurityCurrent &operator= (SecurityCurrent &&) = delete;
-      /// @}
 
     private:
       /// Thread-specific storage slot assigned to this object.

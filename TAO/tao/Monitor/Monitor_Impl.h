@@ -24,6 +24,10 @@ class Monitor_Impl
   : public virtual POA_Monitor::MC
 {
 public:
+  Monitor_Impl (Monitor_Impl const &) = delete;
+  Monitor_Impl &operator= (Monitor_Impl const &) = delete;
+  Monitor_Impl (Monitor_Impl &&) = delete;
+  Monitor_Impl &operator= (Monitor_Impl &&) = delete;
   Monitor_Impl () = default;
 
   ::Monitor::NameList * get_statistic_names (char const *filter) override;
@@ -45,10 +49,6 @@ public:
   void unregister_constraints (
       ::Monitor::ConstraintStructList const &constraint) override;
 
-  Monitor_Impl (Monitor_Impl const &) = delete;
-  Monitor_Impl &operator= (Monitor_Impl const &) = delete;
-  Monitor_Impl (Monitor_Impl &&) = delete;
-  Monitor_Impl &operator= (Monitor_Impl &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -14,7 +14,6 @@ class JAWS_Export JAWS_FILE : public ACE_FILE_IO
 {
 public:
   JAWS_FILE ();
-
   ~JAWS_FILE ();
   JAWS_FILE (JAWS_FILE const &) = delete;
   JAWS_FILE (JAWS_FILE &&) = delete;

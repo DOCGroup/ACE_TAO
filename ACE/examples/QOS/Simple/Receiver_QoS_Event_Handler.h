@@ -19,12 +19,12 @@ public:
 
   Receiver_QoS_Event_Handler (ACE_SOCK_Dgram_Mcast_QoS &dgram_mcast_qos,
                               ACE_QoS_Session *qos_session);
+
+  ~Receiver_QoS_Event_Handler () override = default;
   Receiver_QoS_Event_Handler (Receiver_QoS_Event_Handler const &) = delete;
   Receiver_QoS_Event_Handler (Receiver_QoS_Event_Handler &&) = delete;
   Receiver_QoS_Event_Handler &operator= (Receiver_QoS_Event_Handler const &) = delete;
   Receiver_QoS_Event_Handler &operator= (Receiver_QoS_Event_Handler &&) = delete;
-
-  ~Receiver_QoS_Event_Handler () override = default;
 
   /// Override this to return the handle of the Dgram_Mcast
   /// that we are using.

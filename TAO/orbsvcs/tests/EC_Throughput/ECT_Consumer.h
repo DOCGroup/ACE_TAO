@@ -27,11 +27,11 @@ public:
   explicit Test_Consumer (ECT_Driver& driver,
                           int n_suppliers,
                           int stall_length = 0);
-
   Test_Consumer (Test_Consumer const&) = delete;
   Test_Consumer (Test_Consumer&&) = delete;
   Test_Consumer& operator= (Test_Consumer const&) = delete;
   Test_Consumer& operator= (Test_Consumer&&) = delete;
+
 
   /// Connect this consumer to the event channel.
   void connect (RtecScheduler::Scheduler_ptr scheduler,

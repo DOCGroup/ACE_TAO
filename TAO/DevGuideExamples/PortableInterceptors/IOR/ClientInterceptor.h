@@ -11,14 +11,14 @@ class ClientInterceptor:
   public virtual ::CORBA::LocalObject
 {
  public:
-  ClientInterceptor (ClientInterceptor const &) = delete;
-  ClientInterceptor (ClientInterceptor &&) = delete;
-  ClientInterceptor &operator= (ClientInterceptor const &) = delete;
-  ClientInterceptor &operator= (ClientInterceptor &&) = delete;
 
   explicit ClientInterceptor (IOP::CodecFactory_var);
 
   ~ClientInterceptor () override = default;
+  ClientInterceptor (ClientInterceptor const &) = delete;
+  ClientInterceptor (ClientInterceptor &&) = delete;
+  ClientInterceptor &operator= (ClientInterceptor const &) = delete;
+  ClientInterceptor &operator= (ClientInterceptor &&) = delete;
 
   char * name () override;
 

@@ -16,11 +16,11 @@ class TAO_TS_Export TimeStamp_Protocol_Object : public TAO_AV_Protocol_Object
 public:
   TimeStamp_Protocol_Object (TAO_AV_Callback *callback,
                              TAO_AV_Transport *transport);
-  ~TimeStamp_Protocol_Object () override;
   TimeStamp_Protocol_Object (TimeStamp_Protocol_Object const &) = delete;
   TimeStamp_Protocol_Object &operator= (TimeStamp_Protocol_Object const &) = delete;
   TimeStamp_Protocol_Object (TimeStamp_Protocol_Object &&) = delete;
   TimeStamp_Protocol_Object &operator= (TimeStamp_Protocol_Object &&) = delete;
+  ~TimeStamp_Protocol_Object () override;
 
   int handle_input () override;
 

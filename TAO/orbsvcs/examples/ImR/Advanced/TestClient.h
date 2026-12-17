@@ -17,11 +17,11 @@ public:
   ~TestClient () override = default;
 
   bool run ();
-
   TestClient (TestClient const &) = delete;
   TestClient (TestClient &&) = delete;
   TestClient &operator= (TestClient const &) = delete;
   TestClient &operator= (TestClient &&) = delete;
+
 
 private:
   struct Options

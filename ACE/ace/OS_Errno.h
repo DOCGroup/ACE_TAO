@@ -40,8 +40,8 @@ class ACE_Export ACE_Errno_Guard
 {
 public:
   ACE_Errno_Guard (ACE_Errno_Guard const &) = delete;
-  ACE_Errno_Guard (ACE_Errno_Guard &&) = delete;
   ACE_Errno_Guard &operator= (ACE_Errno_Guard const &) = delete;
+  ACE_Errno_Guard (ACE_Errno_Guard &&) = delete;
   ACE_Errno_Guard &operator= (ACE_Errno_Guard &&) = delete;
 
   ///  Stash the value of @a error into @c error_ and initialize the

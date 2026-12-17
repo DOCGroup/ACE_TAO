@@ -21,12 +21,12 @@ public:
                          JAWS_Hash_Bucket_Item<EXT_ID, INT_ID> *prev = nullptr);
   explicit JAWS_Hash_Bucket_Item (JAWS_Hash_Bucket_Item<EXT_ID, INT_ID> *next = nullptr,
                          JAWS_Hash_Bucket_Item<EXT_ID, INT_ID> *prev = nullptr);
-
-  ~JAWS_Hash_Bucket_Item () = default;
   JAWS_Hash_Bucket_Item (JAWS_Hash_Bucket_Item const &) = delete;
   JAWS_Hash_Bucket_Item (JAWS_Hash_Bucket_Item &&) = delete;
   JAWS_Hash_Bucket_Item &operator= (JAWS_Hash_Bucket_Item const &) = delete;
   JAWS_Hash_Bucket_Item &operator= (JAWS_Hash_Bucket_Item &&) = delete;
+
+  ~JAWS_Hash_Bucket_Item () = default;
 
   /// Key used to look up an entry.
   EXT_ID ext_id_;

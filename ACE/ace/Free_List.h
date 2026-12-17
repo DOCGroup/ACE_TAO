@@ -62,6 +62,10 @@ template <class T, class ACE_LOCK>
 class ACE_Locked_Free_List : public ACE_Free_List<T>
 {
 public:
+  ACE_Locked_Free_List (ACE_Locked_Free_List &&) = delete;
+  ACE_Locked_Free_List &operator= (ACE_Locked_Free_List &&) = delete;
+  ACE_Locked_Free_List (ACE_Locked_Free_List const &) = delete;
+  ACE_Locked_Free_List &operator= (ACE_Locked_Free_List const &) = delete;
   /**
    * Constructor takes a @a mode (i.e., ACE_FREE_LIST_WITH_POOL or
    * ACE_PURE_FREE_LIST), a count of the number of nodes to
@@ -75,7 +79,6 @@ public:
                         size_t lwm = ACE_DEFAULT_FREE_LIST_LWM,
                         size_t hwm = ACE_DEFAULT_FREE_LIST_HWM,
                         size_t inc = ACE_DEFAULT_FREE_LIST_INC);
-
   /// Destructor - removes all the elements from the free_list.
   ~ACE_Locked_Free_List () override;
 
@@ -130,10 +133,6 @@ private:
 #endif
   static void delete_element (T *element);
 
-  ACE_Locked_Free_List (ACE_Locked_Free_List const &) = delete;
-  ACE_Locked_Free_List (ACE_Locked_Free_List &&) = delete;
-  ACE_Locked_Free_List &operator= (ACE_Locked_Free_List const &) = delete;
-  ACE_Locked_Free_List &operator= (ACE_Locked_Free_List &&) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

@@ -56,12 +56,12 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 class Client : public ACE_Task_Base
 {
 public:
-  Client (Simple_Server_ptr server, Client_Options const &options);
-
   Client (Client const &) = delete;
   Client (Client &&) = delete;
   Client &operator= (Client const &) = delete;
   Client &operator= (Client &&) = delete;
+  Client (Simple_Server_ptr server, Client_Options const &options);
+
 
   int svc () override;
 

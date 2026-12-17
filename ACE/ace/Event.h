@@ -34,8 +34,8 @@ class ACE_Event_T : public ACE_Event_Base
 {
 public:
   ACE_Event_T (ACE_Event_T const &) = delete;
-  ACE_Event_T (ACE_Event_T &&) = delete;
   ACE_Event_T &operator= (ACE_Event_T const &) = delete;
+  ACE_Event_T (ACE_Event_T &&) = delete;
   ACE_Event_T &operator= (ACE_Event_T &&) = delete;
 
   /// Constructor that creates event.

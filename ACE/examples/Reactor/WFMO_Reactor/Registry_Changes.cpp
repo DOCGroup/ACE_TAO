@@ -25,12 +25,12 @@ static ACE_TCHAR const temp_context_name[] = ACE_TEXT ("ACE temporary context");
 class Event_Handler : public ACE_Event_Handler
 {
 public:
-  explicit Event_Handler (ACE_Reactor &reactor);
-  ~Event_Handler () override = default;
   Event_Handler (Event_Handler const &) = delete;
   Event_Handler (Event_Handler &&) = delete;
   Event_Handler &operator= (Event_Handler const &) = delete;
   Event_Handler &operator= (Event_Handler &&) = delete;
+  explicit Event_Handler (ACE_Reactor &reactor);
+  ~Event_Handler () override = default;
   int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override;
   int handle_close (ACE_HANDLE handle,
                     ACE_Reactor_Mask close_mask) override;

@@ -9,11 +9,11 @@ class DII_ReplyHandler :
 {
 public:
   explicit DII_ReplyHandler (bool &reply_notifier);
+  ~DII_ReplyHandler () override = default;
   DII_ReplyHandler (DII_ReplyHandler const &) = delete;
   DII_ReplyHandler (DII_ReplyHandler &&) = delete;
   DII_ReplyHandler &operator= (DII_ReplyHandler const &) = delete;
   DII_ReplyHandler &operator= (DII_ReplyHandler &&) = delete;
-  ~DII_ReplyHandler () override = default;
 
   void handle_response (TAO_InputCDR &incoming) override;
   void handle_excep (TAO_InputCDR &incoming,

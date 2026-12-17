@@ -77,13 +77,12 @@ public:
   };
 
   TAO_Portable_Group_Map () = default;
-
   ~TAO_Portable_Group_Map ();
-
   TAO_Portable_Group_Map (TAO_Portable_Group_Map const &) = delete;
   TAO_Portable_Group_Map (TAO_Portable_Group_Map &&) = delete;
   TAO_Portable_Group_Map & operator= (TAO_Portable_Group_Map const &) = delete;
   TAO_Portable_Group_Map & operator= (TAO_Portable_Group_Map &&) = delete;
+
 
   /// Add a GroupId->ObjectKey mapping to the map.
   /// This function takes ownership of the memory pointed to be group_id

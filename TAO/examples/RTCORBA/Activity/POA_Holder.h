@@ -20,11 +20,11 @@ class POA_Holder
 {
  public:
   POA_Holder () = default;
-
   POA_Holder (POA_Holder const &) = delete;
   POA_Holder (POA_Holder &&) = delete;
   POA_Holder &operator= (POA_Holder const &) = delete;
   POA_Holder &operator= (POA_Holder &&) = delete;
+
 
   /// Options are read in this order: -POA name, -PriorityModel CLIENT or SERVER priority, -Lanes count with repeated -Lane priority static_threads dynamic_threads values, and -Bands count with repeated -Band low high values.
   int init (ACE_Arg_Shifter& arg_shifter);

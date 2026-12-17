@@ -41,12 +41,12 @@ public:
   /// Initialization.
   explicit ServantManager_i (CORBA::ORB_ptr orb);
 
-  ServantManager_i (ServantManager_i const &) = delete;
-  ServantManager_i &operator= (ServantManager_i const &) = delete;
-  ServantManager_i (ServantManager_i &&) = delete;
-  ServantManager_i &operator= (ServantManager_i &&) = delete;
 
   ~ServantManager_i ();
+   ServantManager_i (ServantManager_i const &) = delete;
+   ServantManager_i &operator= (ServantManager_i const &) = delete;
+   ServantManager_i (ServantManager_i &&) = delete;
+   ServantManager_i &operator= (ServantManager_i &&) = delete;
 
   /**
    * Returns an ObjectId when given an DLL name and the factory method

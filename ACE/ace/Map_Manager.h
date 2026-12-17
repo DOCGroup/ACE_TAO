@@ -35,7 +35,6 @@ class ACE_Map_Entry
 public:
   /// Initialize member variables.
   ACE_Map_Entry () = default;
-
   /// We need this destructor to keep some compilers from complaining.
   /// It's just a no-op, however.
   ~ACE_Map_Entry () = default;
@@ -121,11 +120,8 @@ template <class EXT_ID, class INT_ID, class ACE_LOCK>
 class ACE_Map_Manager
 {
 public:
-  ACE_Map_Manager (ACE_Map_Manager const &) = delete;
-  ACE_Map_Manager (ACE_Map_Manager &&) = delete;
   ACE_Map_Manager &operator= (ACE_Map_Manager const &) = delete;
-  ACE_Map_Manager &operator= (ACE_Map_Manager &&) = delete;
-
+  ACE_Map_Manager (ACE_Map_Manager const &) = delete;
   friend class ACE_Map_Iterator_Base<EXT_ID, INT_ID, ACE_LOCK>;
   friend class ACE_Map_Const_Iterator_Base<EXT_ID, INT_ID, ACE_LOCK>;
   friend class ACE_Map_Iterator<EXT_ID, INT_ID, ACE_LOCK>;
@@ -165,6 +161,8 @@ public:
   /// Close down a ACE_Map_Manager and release dynamically allocated
   /// resources.
   ~ACE_Map_Manager ();
+  ACE_Map_Manager (ACE_Map_Manager &&) = delete;
+  ACE_Map_Manager &operator= (ACE_Map_Manager &&) = delete;
 
   /**
    * Associate @a ext_id with @a int_id.  If @a ext_id is already in the

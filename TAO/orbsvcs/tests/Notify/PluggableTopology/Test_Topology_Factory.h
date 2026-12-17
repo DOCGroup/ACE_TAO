@@ -15,11 +15,11 @@
 class PLUGTOP_Export Test_Topology_Factory : public TAO_Notify::Topology_Factory
 {
 public:
-  Test_Topology_Factory () = default;
   Test_Topology_Factory (Test_Topology_Factory const&) = delete;
   Test_Topology_Factory (Test_Topology_Factory&&) = delete;
   Test_Topology_Factory& operator= (Test_Topology_Factory const&) = delete;
   Test_Topology_Factory& operator= (Test_Topology_Factory&&) = delete;
+  Test_Topology_Factory () = default;
 
   TAO_Notify::Topology_Saver* create_saver () override;
   TAO_Notify::Topology_Loader* create_loader () override;

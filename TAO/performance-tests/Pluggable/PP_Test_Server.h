@@ -35,12 +35,12 @@ class PP_Test_Server
 {
 public:
   PP_Test_Server () = default;
+
+  ~PP_Test_Server ();
   PP_Test_Server (PP_Test_Server const &) = delete;
   PP_Test_Server (PP_Test_Server &&) = delete;
   PP_Test_Server &operator= (PP_Test_Server const &) = delete;
   PP_Test_Server &operator= (PP_Test_Server &&) = delete;
-
-  ~PP_Test_Server ();
 
   /// Initialize the server state - parsing arguments, etc.
   int init (int argc,

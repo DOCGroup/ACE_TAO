@@ -35,12 +35,12 @@ class PP_Test_Client
 public:
   /// Use @c testing_collocation to control some client's behaviors.
   explicit PP_Test_Client (bool shutdown = false);
+
+  ~PP_Test_Client ();
   PP_Test_Client (PP_Test_Client const &) = delete;
   PP_Test_Client (PP_Test_Client &&) = delete;
   PP_Test_Client &operator= (PP_Test_Client const &) = delete;
   PP_Test_Client &operator= (PP_Test_Client &&) = delete;
-
-  ~PP_Test_Client ();
 
   /// Execute client example code.
   int run ();

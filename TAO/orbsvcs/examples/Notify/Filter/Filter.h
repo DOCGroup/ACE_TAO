@@ -29,12 +29,12 @@ class FilterClient
 {
  public:
   FilterClient () = default;
+
+  ~FilterClient ();
   FilterClient (FilterClient const &) = delete;
   FilterClient &operator= (FilterClient const &) = delete;
   FilterClient (FilterClient &&) = delete;
   FilterClient &operator= (FilterClient &&) = delete;
-
-  ~FilterClient ();
 
   /// Init the Client.
   void init (int argc, ACE_TCHAR *argv []);
@@ -126,7 +126,7 @@ class Filter_StructuredPushConsumer
   : public POA_CosNotifyComm::StructuredPushConsumer
 {
  public:
-  Filter_StructuredPushConsumer (FilterClient *filter, char const *my_name);
+  Filter_StructuredPushConsumer (FilterClient* filter, char const *my_name);
   Filter_StructuredPushConsumer (Filter_StructuredPushConsumer const &) = delete;
   Filter_StructuredPushConsumer &operator= (Filter_StructuredPushConsumer const &) = delete;
   Filter_StructuredPushConsumer (Filter_StructuredPushConsumer &&) = delete;

@@ -17,6 +17,10 @@ class CSD_TP_Test_Export ClientTask : public ACE_Task_Base
 public:
   explicit ClientTask (bool shutdown_after_done = false);
   ~ClientTask () override;
+  ClientTask (ClientTask const &) = delete;
+  ClientTask (ClientTask &&) = delete;
+  ClientTask & operator= (ClientTask const &) = delete;
+  ClientTask & operator= (ClientTask &&) = delete;
 
   void add_engine(ClientEngine* engine);
 
@@ -26,10 +30,6 @@ public:
 
   unsigned failure_count () const;
 
-  ClientTask (ClientTask const &) = delete;
-  ClientTask (ClientTask &&) = delete;
-  ClientTask & operator= (ClientTask const &) = delete;
-  ClientTask & operator= (ClientTask &&) = delete;
 
 private:
   using EngineVector = ACE_Vector<ClientEngine_Handle>;

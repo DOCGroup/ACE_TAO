@@ -32,8 +32,11 @@ namespace CORBA
 class TAO_IORManip_Export TAO_IORManip_Filter
 {
 public:
+  TAO_IORManip_Filter (TAO_IORManip_Filter const &) = delete;
+  TAO_IORManip_Filter &operator= (TAO_IORManip_Filter const &) = delete;
+  TAO_IORManip_Filter (TAO_IORManip_Filter &&) = delete;
+  TAO_IORManip_Filter &operator= (TAO_IORManip_Filter &&) = delete;
   TAO_IORManip_Filter ();
-
   virtual ~TAO_IORManip_Filter ();
 
   /// Perform filtering using the profile passed in as a guide.
@@ -41,10 +44,6 @@ public:
   CORBA::Object_ptr sanitize_profiles (CORBA::Object_ptr object,
                                        TAO_Profile *profile = nullptr);
 
-  TAO_IORManip_Filter (TAO_IORManip_Filter const &) = delete;
-  TAO_IORManip_Filter &operator= (TAO_IORManip_Filter const &) = delete;
-  TAO_IORManip_Filter (TAO_IORManip_Filter &&) = delete;
-  TAO_IORManip_Filter &operator= (TAO_IORManip_Filter &&) = delete;
 
 protected:
   /// This will be the bulk of the filtering code.

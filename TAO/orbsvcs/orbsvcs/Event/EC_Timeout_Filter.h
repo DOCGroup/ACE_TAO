@@ -37,6 +37,10 @@ class TAO_EC_ProxyPushSupplier;
 class TAO_RTEvent_Serv_Export TAO_EC_Timeout_Filter : public TAO_EC_Filter
 {
 public:
+  TAO_EC_Timeout_Filter (TAO_EC_Timeout_Filter const &) = delete;
+  TAO_EC_Timeout_Filter (TAO_EC_Timeout_Filter &&) = delete;
+  TAO_EC_Timeout_Filter& operator= (TAO_EC_Timeout_Filter const &) = delete;
+  TAO_EC_Timeout_Filter& operator= (TAO_EC_Timeout_Filter &&) = delete;
   TAO_EC_Timeout_Filter (TAO_EC_Event_Channel_Base *event_channel,
                          TAO_EC_ProxyPushSupplier *supplier,
                          TAO_EC_QOS_Info const &qos_info,
@@ -72,12 +76,6 @@ public:
                         TAO_EC_QOS_Info const &qos_info) override;
 
   /// @}
-private:
-  TAO_EC_Timeout_Filter (TAO_EC_Timeout_Filter const &) = delete;
-  TAO_EC_Timeout_Filter (TAO_EC_Timeout_Filter &&) = delete;
-  TAO_EC_Timeout_Filter& operator= (TAO_EC_Timeout_Filter const &) = delete;
-  TAO_EC_Timeout_Filter& operator= (TAO_EC_Timeout_Filter &&) = delete;
-
 private:
   /// The event channel.
   TAO_EC_Event_Channel_Base* event_channel_;

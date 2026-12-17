@@ -16,6 +16,10 @@ class TAO_Codeset_Export TAO_UTF8_Latin1_Factory
   : public TAO_Codeset_Translator_Factory
 {
 public:
+  TAO_UTF8_Latin1_Factory (TAO_UTF8_Latin1_Factory const &) = delete;
+  TAO_UTF8_Latin1_Factory &operator= (TAO_UTF8_Latin1_Factory const &) = delete;
+  TAO_UTF8_Latin1_Factory (TAO_UTF8_Latin1_Factory &&) = delete;
+  TAO_UTF8_Latin1_Factory &operator= (TAO_UTF8_Latin1_Factory &&) = delete;
   TAO_UTF8_Latin1_Factory () = default;
   ~TAO_UTF8_Latin1_Factory () override = default;
   int init (int argc, ACE_TCHAR *argv[]) override;
@@ -36,10 +40,6 @@ public:
   /// no-op.
   void assign (TAO_OutputCDR *) const override;
 
-  TAO_UTF8_Latin1_Factory (TAO_UTF8_Latin1_Factory const &) = delete;
-  TAO_UTF8_Latin1_Factory &operator= (TAO_UTF8_Latin1_Factory const &) = delete;
-  TAO_UTF8_Latin1_Factory (TAO_UTF8_Latin1_Factory &&) = delete;
-  TAO_UTF8_Latin1_Factory &operator= (TAO_UTF8_Latin1_Factory &&) = delete;
 
 private:
   bool create_translator () const;

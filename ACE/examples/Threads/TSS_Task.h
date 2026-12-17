@@ -16,11 +16,11 @@ class Test_Task
 public:
   Test_Task ();
   ~Test_Task ();
-
   Test_Task (Test_Task const &) = delete;
   Test_Task (Test_Task &&) = delete;
   Test_Task &operator= (Test_Task const &) = delete;
   Test_Task &operator= (Test_Task &&) = delete;
+
 
   int open (void *arg);
 

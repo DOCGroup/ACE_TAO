@@ -52,8 +52,12 @@ namespace TAO
     class TAO_CSD_FW_Export FW_Server_Request_Wrapper
     {
     public:
+      FW_Server_Request_Wrapper () = delete;
+      FW_Server_Request_Wrapper (FW_Server_Request_Wrapper const &) = delete;
+      FW_Server_Request_Wrapper &operator= (FW_Server_Request_Wrapper const &) = delete;
+      FW_Server_Request_Wrapper (FW_Server_Request_Wrapper &&) = delete;
+      FW_Server_Request_Wrapper &operator= (FW_Server_Request_Wrapper &&) = delete;
       explicit FW_Server_Request_Wrapper(TAO_ServerRequest& server_request);
-
       ~FW_Server_Request_Wrapper();
 
       /// Perform the clone operation.
@@ -66,12 +70,6 @@ namespace TAO
 
       /// Cancel the request.
       void cancel();
-
-      FW_Server_Request_Wrapper () = delete;
-      FW_Server_Request_Wrapper (FW_Server_Request_Wrapper const &) = delete;
-      FW_Server_Request_Wrapper &operator= (FW_Server_Request_Wrapper const &) = delete;
-      FW_Server_Request_Wrapper (FW_Server_Request_Wrapper &&) = delete;
-      FW_Server_Request_Wrapper &operator= (FW_Server_Request_Wrapper &&) = delete;
 
     private:
       /// Create a deep copy of the request_ object.

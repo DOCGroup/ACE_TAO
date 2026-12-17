@@ -25,8 +25,8 @@ public:
 
   ~Time_i () override = default;
 
-  Time_i (Time_i const &) = delete;
   Time_i &operator= (Time_i const &) = delete;
+  Time_i (Time_i const &) = delete;
   Time_i (Time_i &&) = delete;
   Time_i &operator= (Time_i &&) = delete;
 

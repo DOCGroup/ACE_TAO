@@ -32,10 +32,6 @@ class Test_Aio
 {
 public:
   Test_Aio () = default;
-  Test_Aio (Test_Aio const &) = delete;
-  Test_Aio (Test_Aio &&) = delete;
-  Test_Aio &operator= (Test_Aio const &) = delete;
-  Test_Aio &operator= (Test_Aio &&) = delete;
 
   /// Initting the output file and the buffer.
   int init ();
@@ -44,6 +40,10 @@ public:
   int do_aio ();
 
   ~Test_Aio ();
+  Test_Aio (Test_Aio const &) = delete;
+  Test_Aio (Test_Aio &&) = delete;
+  Test_Aio &operator= (Test_Aio const &) = delete;
+  Test_Aio &operator= (Test_Aio &&) = delete;
 private:
   /// Output file descriptor.
   int out_fd_ {-1};

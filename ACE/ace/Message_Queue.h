@@ -41,6 +41,8 @@ template <ACE_SYNCH_DECL, class TIME_POLICY> class ACE_Message_Queue_Reverse_Ite
 class ACE_Export ACE_Message_Queue_Base
 {
 public:
+  ACE_Message_Queue_Base (ACE_Message_Queue_Base const &) = delete;
+  ACE_Message_Queue_Base &operator= (ACE_Message_Queue_Base const &) = delete;
   // Default high and low watermarks.
   /// Default high watermark (16 K).
   static constexpr int DEFAULT_HWM = 16 * 1024;
@@ -69,16 +71,14 @@ public:
 
   ACE_Message_Queue_Base ();
 
-  ACE_Message_Queue_Base (ACE_Message_Queue_Base const &) = delete;
-  ACE_Message_Queue_Base (ACE_Message_Queue_Base &&) = delete;
-  ACE_Message_Queue_Base &operator= (ACE_Message_Queue_Base const &) = delete;
-  ACE_Message_Queue_Base &operator= (ACE_Message_Queue_Base &&) = delete;
 
   /// Close down the message queue and release all resources.
   virtual int close () = 0;
 
   /// Close down the message queue and release all resources.
   virtual ~ACE_Message_Queue_Base () = default;
+  ACE_Message_Queue_Base (ACE_Message_Queue_Base &&) = delete;
+  ACE_Message_Queue_Base &operator= (ACE_Message_Queue_Base &&) = delete;
 
   /// @name Enqueue and dequeue methods
   /// @{

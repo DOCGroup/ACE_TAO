@@ -95,10 +95,6 @@ class Handler : public POA_A::AMI_AMI_TestHandler
 {
 public:
   Handler () = default;
-  Handler (Handler const &) = delete;
-  Handler &operator= (Handler const &) = delete;
-  Handler (Handler &&) = delete;
-  Handler &operator= (Handler &&) = delete;
 
   void foo (CORBA::Long result,
             CORBA::Long out_l) override
@@ -161,6 +157,10 @@ public:
                   "Callback method <set_yadda_excep> called:\n"));
     };
   ~Handler () override = default;
+  Handler (Handler const &) = delete;
+  Handler &operator= (Handler const &) = delete;
+  Handler (Handler &&) = delete;
+  Handler &operator= (Handler &&) = delete;
 
   void inout_arg_test (char const *) override
   {

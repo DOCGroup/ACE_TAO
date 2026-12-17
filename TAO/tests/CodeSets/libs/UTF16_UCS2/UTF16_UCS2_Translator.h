@@ -34,12 +34,12 @@ public:
   /// @param tcs: the target codeset id to use (and report)
   explicit UTF16_UCS2_Translator (
       CONV_FRAME::CodeSetId tcs = ACE_CODESET_ID_ISO_UCS_2_LEVEL_1);
+
+  ~UTF16_UCS2_Translator () override;
   UTF16_UCS2_Translator (UTF16_UCS2_Translator const &) = delete;
   UTF16_UCS2_Translator (UTF16_UCS2_Translator &&) = delete;
   UTF16_UCS2_Translator &operator= (UTF16_UCS2_Translator const &) = delete;
   UTF16_UCS2_Translator &operator= (UTF16_UCS2_Translator &&) = delete;
-
-  ~UTF16_UCS2_Translator () override;
 
   /// @name Methods documented in $ACE_ROOT/ace/CDR_Stream.h
   /// @{

@@ -33,6 +33,11 @@ namespace TAO
   class TAO_Export Refcounted_ObjectKey
   {
   public:
+    Refcounted_ObjectKey () = delete;
+    Refcounted_ObjectKey (Refcounted_ObjectKey const &) = delete;
+    Refcounted_ObjectKey &operator= (Refcounted_ObjectKey const &) = delete;
+    Refcounted_ObjectKey (Refcounted_ObjectKey &&) = delete;
+    Refcounted_ObjectKey &operator= (Refcounted_ObjectKey &&) = delete;
     Refcounted_ObjectKey (ObjectKey const &ref);
 
     /// Accessor for the underlying ObjectKey.
@@ -41,7 +46,6 @@ namespace TAO
   protected:
     friend class ObjectKey_Table;
 
-    /// Protected destructor
     ~Refcounted_ObjectKey ();
 
     /// Methods for incrementing refcount.
@@ -52,12 +56,6 @@ namespace TAO
     CORBA::ULong decr_refcount ();
 
   private:
-    Refcounted_ObjectKey () = delete;
-    Refcounted_ObjectKey (Refcounted_ObjectKey const &) = delete;
-    Refcounted_ObjectKey &operator= (Refcounted_ObjectKey const &) = delete;
-    Refcounted_ObjectKey (Refcounted_ObjectKey &&) = delete;
-    Refcounted_ObjectKey &operator= (Refcounted_ObjectKey &&) = delete;
-
     /// The object key
     ObjectKey object_key_;
 

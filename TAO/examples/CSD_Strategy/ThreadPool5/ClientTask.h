@@ -19,11 +19,11 @@ public:
               bool         collocated = false);
 
   ~ClientTask () override = default;
-
   ClientTask (ClientTask const &) = delete;
   ClientTask (ClientTask &&) = delete;
   ClientTask &operator= (ClientTask const &) = delete;
   ClientTask &operator= (ClientTask &&) = delete;
+
 
   int open (void * = nullptr) override;
   int svc() override;

@@ -58,8 +58,8 @@ public:
   explicit JAWS_Assoc_Array_Iterator (const JAWS_Assoc_Array<KEY, DATA> &aa);
   ~JAWS_Assoc_Array_Iterator () = default;
   JAWS_Assoc_Array_Iterator (JAWS_Assoc_Array_Iterator const &) = delete;
-  JAWS_Assoc_Array_Iterator (JAWS_Assoc_Array_Iterator &&) = delete;
   JAWS_Assoc_Array_Iterator &operator= (JAWS_Assoc_Array_Iterator const &) = delete;
+  JAWS_Assoc_Array_Iterator (JAWS_Assoc_Array_Iterator &&) = delete;
   JAWS_Assoc_Array_Iterator &operator= (JAWS_Assoc_Array_Iterator &&) = delete;
 
   KEY * key () const;

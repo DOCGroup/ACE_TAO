@@ -36,10 +36,10 @@ public:
   transaction (Pdu const &pdu, UdpTarget const &target, ACE_SOCK_Dgram &io);
   explicit transaction (ACE_SOCK_Dgram &io);
   transaction (transaction const &) = delete;
+  ~transaction();
   transaction &operator= (transaction const &) = delete;
   transaction (transaction &&) = delete;
   transaction &operator= (transaction &&) = delete;
-  ~transaction();
 
   /// begin polling for values
   int run ();

@@ -24,6 +24,10 @@ class TAO_FTEC_Become_Primary_Listener;
 class GroupInfoPublisherBase
 {
 public:
+  GroupInfoPublisherBase(GroupInfoPublisherBase const&) = delete;
+  GroupInfoPublisherBase(GroupInfoPublisherBase&&) = delete;
+  GroupInfoPublisherBase& operator=(GroupInfoPublisherBase const&) = delete;
+  GroupInfoPublisherBase& operator=(GroupInfoPublisherBase&&) = delete;
   using BackupList = FtRtecEventChannelAdmin::EventChannelList;
 
   struct Info {
@@ -56,11 +60,6 @@ public:
   void object_id(char const *oid);
   void name(char const *nam);
   GroupInfoPublisherBase();
-
-  GroupInfoPublisherBase(GroupInfoPublisherBase const&) = delete;
-  GroupInfoPublisherBase(GroupInfoPublisherBase&&) = delete;
-  GroupInfoPublisherBase& operator=(GroupInfoPublisherBase const&) = delete;
-  GroupInfoPublisherBase& operator=(GroupInfoPublisherBase&&) = delete;
 
 private:
   CosNaming::NamingContext_var naming_context_;

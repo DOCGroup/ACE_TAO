@@ -14,16 +14,16 @@ class Notify_Test_Client;
 class Notify_Structured_Push_Consumer: public TAO_Notify_Tests_StructuredPushConsumer
 {
 public:
-  Notify_Structured_Push_Consumer (Notify_Structured_Push_Consumer const&) = delete;
-  Notify_Structured_Push_Consumer (Notify_Structured_Push_Consumer&&) = delete;
-  Notify_Structured_Push_Consumer& operator= (Notify_Structured_Push_Consumer const&) = delete;
-  Notify_Structured_Push_Consumer& operator= (Notify_Structured_Push_Consumer&&) = delete;
 
   Notify_Structured_Push_Consumer (
                         char const* name,
                         CORBA::Short policy,
                         CORBA::Long max_events_per_consumer,
                         Notify_Test_Client& client);
+  Notify_Structured_Push_Consumer (Notify_Structured_Push_Consumer const&) = delete;
+  Notify_Structured_Push_Consumer (Notify_Structured_Push_Consumer&&) = delete;
+  Notify_Structured_Push_Consumer& operator= (Notify_Structured_Push_Consumer const&) = delete;
+  Notify_Structured_Push_Consumer& operator= (Notify_Structured_Push_Consumer&&) = delete;
 
   void _connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin);
 

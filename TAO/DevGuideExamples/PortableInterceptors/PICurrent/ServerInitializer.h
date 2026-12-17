@@ -9,15 +9,15 @@ public virtual PortableInterceptor::ORBInitializer
 {
 public:
   ServerInitializer () = default;
+  ServerInitializer (ServerInitializer const &) = delete;
+  ServerInitializer (ServerInitializer &&) = delete;
+  ServerInitializer &operator= (ServerInitializer const &) = delete;
+  ServerInitializer &operator= (ServerInitializer &&) = delete;
 
   void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
   void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
-  ServerInitializer (ServerInitializer const &) = delete;
-  ServerInitializer (ServerInitializer &&) = delete;
-  ServerInitializer &operator= (ServerInitializer const &) = delete;
-  ServerInitializer &operator= (ServerInitializer &&) = delete;
 
 };
 

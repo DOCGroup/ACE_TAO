@@ -23,14 +23,12 @@ class Content_Iterator_i :
 {
   friend class Iterator_Factory_i;
 public:
+  Content_Iterator_i (char const *filename, CORBA::ULongLong file_size);
+  ~Content_Iterator_i () override;
   Content_Iterator_i (Content_Iterator_i const&) = delete;
   Content_Iterator_i (Content_Iterator_i&&) = delete;
   Content_Iterator_i& operator= (Content_Iterator_i const&) = delete;
   Content_Iterator_i& operator= (Content_Iterator_i&&) = delete;
-
-  Content_Iterator_i (char const *filename, CORBA::ULongLong file_size);
-
-  ~Content_Iterator_i () override;
 
   /// This operation returns the next @a chunk of the file starting at
   /// @a offset.  If there are no more bindings, false is returned.

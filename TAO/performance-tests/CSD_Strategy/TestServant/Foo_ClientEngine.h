@@ -17,15 +17,15 @@ class CSD_PT_TestServant_Export Foo_ClientEngine : public ClientEngine
 public:
   explicit Foo_ClientEngine (Foo_ptr obj, unsigned client_id = 0);
   ~Foo_ClientEngine () override;
+  Foo_ClientEngine (Foo_ClientEngine const &) = delete;
+  Foo_ClientEngine (Foo_ClientEngine &&) = delete;
+  Foo_ClientEngine &operator= (Foo_ClientEngine const &) = delete;
+  Foo_ClientEngine &operator= (Foo_ClientEngine &&) = delete;
 
   bool execute (unsigned num_loops) override;
 
   static void expected_results (Foo_Statistics& stats);
 
-  Foo_ClientEngine (Foo_ClientEngine const &) = delete;
-  Foo_ClientEngine (Foo_ClientEngine &&) = delete;
-  Foo_ClientEngine &operator= (Foo_ClientEngine const &) = delete;
-  Foo_ClientEngine &operator= (Foo_ClientEngine &&) = delete;
 
 private:
   Foo_var obj_;

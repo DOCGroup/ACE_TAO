@@ -36,13 +36,11 @@ public:
     this->name_ = static_cast<char *> (shmem_allocator->malloc (len));
     std::memcpy (this->name_, name, len);
   }
-
+  ~Employee () { shmem_allocator->free (this->name_); }
   Employee (Employee const &) = delete;
   Employee (Employee &&) = delete;
   Employee &operator= (Employee const &) = delete;
   Employee &operator= (Employee &&) = delete;
-
-  ~Employee () { shmem_allocator->free (this->name_); }
 
   char const *name () const { return this->name_; }
 
@@ -94,17 +92,16 @@ class GUI_Handler
 {
 public:
   GUI_Handler () { menu (); }
-  GUI_Handler (GUI_Handler const &) = delete;
-  GUI_Handler (GUI_Handler &&) = delete;
-  GUI_Handler &operator= (GUI_Handler const &) = delete;
-  GUI_Handler &operator= (GUI_Handler &&) = delete;
-
   ~GUI_Handler ()
   {
     TEST_MALLOC::MEMORY_POOL &pool =
       shmem_allocator->memory_pool ();
     pool.sync ();
   }
+  GUI_Handler (GUI_Handler const &) = delete;
+  GUI_Handler (GUI_Handler &&) = delete;
+  GUI_Handler &operator= (GUI_Handler const &) = delete;
+  GUI_Handler &operator= (GUI_Handler &&) = delete;
 
   int service ()
   {

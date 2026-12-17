@@ -28,11 +28,11 @@ public:
   using MUTEX = TAO_SYNCH_RECURSIVE_MUTEX;
 
   TAO_NT_Notify_Service ();
+  ~TAO_NT_Notify_Service () override;
   TAO_NT_Notify_Service (TAO_NT_Notify_Service const &) = delete;
   TAO_NT_Notify_Service (TAO_NT_Notify_Service &&) = delete;
   TAO_NT_Notify_Service &operator= (TAO_NT_Notify_Service const &) = delete;
   TAO_NT_Notify_Service &operator= (TAO_NT_Notify_Service &&) = delete;
-  ~TAO_NT_Notify_Service () override;
 
   /// We override @c handle_control() because it handles stop requests
   /// privately.

@@ -70,6 +70,8 @@ static ACE_UINT32 new_lwp {};
 class Low_Priority_Null_Task : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  Low_Priority_Null_Task (Low_Priority_Null_Task&&) = delete;
+  Low_Priority_Null_Task& operator= (Low_Priority_Null_Task&&) = delete;
   Low_Priority_Null_Task ();
   ~Low_Priority_Null_Task () override = default;
 
@@ -89,8 +91,6 @@ private:
 
   Low_Priority_Null_Task (Low_Priority_Null_Task const&) = delete;
   Low_Priority_Null_Task& operator= (Low_Priority_Null_Task const&) = delete;
-  Low_Priority_Null_Task (Low_Priority_Null_Task&&) = delete;
-  Low_Priority_Null_Task& operator= (Low_Priority_Null_Task&&) = delete;
 };
 
 inline
@@ -154,6 +154,9 @@ Low_Priority_Null_Task::done ()
 class Suspend_Resume_Test : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  Suspend_Resume_Test () = delete;
+  Suspend_Resume_Test (Suspend_Resume_Test&&) = delete;
+  Suspend_Resume_Test& operator= (Suspend_Resume_Test&&) = delete;
   explicit Suspend_Resume_Test (ACE_UINT32 const iterations);
   ~Suspend_Resume_Test () override = default;
 
@@ -169,11 +172,8 @@ private:
 
   ACE_hrtime_t elapsed_time_ {};
 
-  Suspend_Resume_Test () = delete;
   Suspend_Resume_Test (Suspend_Resume_Test const&) = delete;
   Suspend_Resume_Test& operator= (Suspend_Resume_Test const&) = delete;
-  Suspend_Resume_Test (Suspend_Resume_Test&&) = delete;
-  Suspend_Resume_Test& operator= (Suspend_Resume_Test&&) = delete;
 };
 
 Suspend_Resume_Test::Suspend_Resume_Test (ACE_UINT32 const iterations) :
@@ -254,6 +254,8 @@ Suspend_Resume_Test::svc ()
 class High_Priority_Simple_Task : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  High_Priority_Simple_Task (High_Priority_Simple_Task&&) = delete;
+  High_Priority_Simple_Task& operator= (High_Priority_Simple_Task&&) = delete;
   High_Priority_Simple_Task ();
   ~High_Priority_Simple_Task () override = default;
 
@@ -275,8 +277,6 @@ private:
 
   High_Priority_Simple_Task (High_Priority_Simple_Task const&) = delete;
   High_Priority_Simple_Task& operator= (High_Priority_Simple_Task const&) = delete;
-  High_Priority_Simple_Task (High_Priority_Simple_Task&&) = delete;
-  High_Priority_Simple_Task& operator= (High_Priority_Simple_Task&&) = delete;
 };
 
 inline
@@ -357,6 +357,9 @@ High_Priority_Simple_Task::done ()
 class Ping_Suspend_Resume_Test : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  Ping_Suspend_Resume_Test () = delete;
+  Ping_Suspend_Resume_Test (Ping_Suspend_Resume_Test&&) = delete;
+  Ping_Suspend_Resume_Test& operator= (Ping_Suspend_Resume_Test&&) = delete;
   explicit Ping_Suspend_Resume_Test (ACE_UINT32 const iterations);
   ~Ping_Suspend_Resume_Test () override = default;
 
@@ -372,11 +375,8 @@ private:
 
   ACE_hrtime_t elapsed_time_ {};
 
-  Ping_Suspend_Resume_Test () = delete;
   Ping_Suspend_Resume_Test (Ping_Suspend_Resume_Test const&) = delete;
   Ping_Suspend_Resume_Test& operator= (Ping_Suspend_Resume_Test const&) = delete;
-  Ping_Suspend_Resume_Test (Ping_Suspend_Resume_Test&&) = delete;
-  Ping_Suspend_Resume_Test& operator= (Ping_Suspend_Resume_Test&&) = delete;
 };
 
 Ping_Suspend_Resume_Test::Ping_Suspend_Resume_Test (
@@ -484,6 +484,9 @@ Ping_Suspend_Resume_Test::svc ()
 class Yield_Test : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  Yield_Test () = delete;
+  Yield_Test (Yield_Test&&) = delete;
+  Yield_Test& operator= (Yield_Test&&) = delete;
   explicit Yield_Test (ACE_UINT32 const iterations);
   ~Yield_Test () override = default;
 
@@ -502,11 +505,8 @@ private:
   ACE_High_Res_Timer timer_;
   ACE_hrtime_t elapsed_time_ {};
 
-  Yield_Test () = delete;
   Yield_Test (Yield_Test const&) = delete;
   Yield_Test& operator= (Yield_Test const&) = delete;
-  Yield_Test (Yield_Test&&) = delete;
-  Yield_Test& operator= (Yield_Test&&) = delete;
 };
 
 Yield_Test::Yield_Test (ACE_UINT32 const iterations) :
@@ -623,6 +623,9 @@ Yield_Test::svc ()
 class Mutex_Acquire_Release_Test
 {
 public:
+  Mutex_Acquire_Release_Test () = delete;
+  Mutex_Acquire_Release_Test (Mutex_Acquire_Release_Test&&) = delete;
+  Mutex_Acquire_Release_Test& operator= (Mutex_Acquire_Release_Test&&) = delete;
   explicit Mutex_Acquire_Release_Test (ACE_UINT32 const iterations);
   ~Mutex_Acquire_Release_Test () = default;
 
@@ -642,11 +645,8 @@ private:
 
   ACE_hrtime_t elapsed_time_ {};
 
-  Mutex_Acquire_Release_Test () = delete;
   Mutex_Acquire_Release_Test (Mutex_Acquire_Release_Test const&) = delete;
   Mutex_Acquire_Release_Test& operator= (Mutex_Acquire_Release_Test const&) = delete;
-  Mutex_Acquire_Release_Test (Mutex_Acquire_Release_Test&&) = delete;
-  Mutex_Acquire_Release_Test& operator= (Mutex_Acquire_Release_Test&&) = delete;
 };
 
 Mutex_Acquire_Release_Test::Mutex_Acquire_Release_Test (
@@ -701,6 +701,9 @@ Mutex_Acquire_Release_Test::svc ()
 class High_Priority_Synchronized_Task : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  High_Priority_Synchronized_Task () = delete;
+  High_Priority_Synchronized_Task (High_Priority_Synchronized_Task&&) = delete;
+  High_Priority_Synchronized_Task& operator= (High_Priority_Synchronized_Task&&) = delete;
   High_Priority_Synchronized_Task (ACE_Thread_Semaphore &sem,
                                    ACE_Thread_Mutex &mutex,
                                    ACE_High_Res_Timer &timer);
@@ -736,11 +739,8 @@ private:
   /// Running total context switch time, nsec.
   ACE_hrtime_t total_time_ {};
 
-  High_Priority_Synchronized_Task () = delete;
   High_Priority_Synchronized_Task (High_Priority_Synchronized_Task const&) = delete;
   High_Priority_Synchronized_Task& operator= (High_Priority_Synchronized_Task const&) = delete;
-  High_Priority_Synchronized_Task (High_Priority_Synchronized_Task&&) = delete;
-  High_Priority_Synchronized_Task& operator= (High_Priority_Synchronized_Task&&) = delete;
 };
 
 High_Priority_Synchronized_Task::High_Priority_Synchronized_Task (
@@ -867,6 +867,9 @@ High_Priority_Synchronized_Task:: average_context_switch_time () const
 class Synchronized_Suspend_Resume_Test : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  Synchronized_Suspend_Resume_Test () = delete;
+  Synchronized_Suspend_Resume_Test (Synchronized_Suspend_Resume_Test&&) = delete;
+  Synchronized_Suspend_Resume_Test& operator= (Synchronized_Suspend_Resume_Test&&) = delete;
   explicit Synchronized_Suspend_Resume_Test (ACE_UINT32 const iterations);
   ~Synchronized_Suspend_Resume_Test () override = default;
 
@@ -894,11 +897,8 @@ private:
 
   ACE_UINT32 mutex_acquire_release_time_ {};
 
-  Synchronized_Suspend_Resume_Test () = delete;
   Synchronized_Suspend_Resume_Test (Synchronized_Suspend_Resume_Test const&) = delete;
   Synchronized_Suspend_Resume_Test& operator= (Synchronized_Suspend_Resume_Test const&) = delete;
-  Synchronized_Suspend_Resume_Test (Synchronized_Suspend_Resume_Test&&) = delete;
-  Synchronized_Suspend_Resume_Test& operator= (Synchronized_Suspend_Resume_Test&&) = delete;
 };
 
 Synchronized_Suspend_Resume_Test::Synchronized_Suspend_Resume_Test (

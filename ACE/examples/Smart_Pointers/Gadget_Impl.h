@@ -19,13 +19,12 @@ class Gadget_Impl : public Gadget
 {
 public:
   Gadget_Impl ();
-
   ~Gadget_Impl () override;
-
   Gadget_Impl (Gadget_Impl const &) = delete;
   Gadget_Impl (Gadget_Impl &&) = delete;
   Gadget_Impl &operator= (Gadget_Impl const &) = delete;
   Gadget_Impl &operator= (Gadget_Impl &&) = delete;
+
 
   /// Add a new part to the gadget. The gadget takes ownership of the part
   /// object.

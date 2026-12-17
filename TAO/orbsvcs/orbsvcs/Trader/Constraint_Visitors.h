@@ -112,9 +112,7 @@ public:
   TAO_Constraint_Validator& operator= (TAO_Constraint_Validator const&) = delete;
   TAO_Constraint_Validator (TAO_Constraint_Validator&&) = delete;
   TAO_Constraint_Validator& operator= (TAO_Constraint_Validator&&) = delete;
-
   TAO_Constraint_Validator ();
-
   ~TAO_Constraint_Validator () override;
 
   /**
@@ -221,7 +219,6 @@ public:
   TAO_Constraint_Evaluator& operator= (TAO_Constraint_Evaluator const&) = delete;
   TAO_Constraint_Evaluator (TAO_Constraint_Evaluator&&) = delete;
   TAO_Constraint_Evaluator& operator= (TAO_Constraint_Evaluator&&) = delete;
-
   TAO_Constraint_Evaluator ();
 
   /**

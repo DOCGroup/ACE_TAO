@@ -47,9 +47,9 @@ class ACE_Export ACE_Condition<ACE_Thread_Mutex>
 {
 public:
   ACE_Condition () = delete;
+  ACE_Condition &operator= (ACE_Condition const &) = delete;
   ACE_Condition (ACE_Condition const &) = delete;
   ACE_Condition (ACE_Condition &&) = delete;
-  ACE_Condition &operator= (ACE_Condition const &) = delete;
   ACE_Condition &operator= (ACE_Condition &&) = delete;
 
   /// Initialize the condition variable.
@@ -62,7 +62,6 @@ public:
                  ACE_Condition_Attributes const &attributes,
                  ACE_TCHAR const *name = nullptr,
                  void *arg = nullptr);
-
   /// Implicitly destroy the condition variable.
   ~ACE_Condition ();
 

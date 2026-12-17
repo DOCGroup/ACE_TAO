@@ -32,14 +32,14 @@ public:
               u_int num_of_objs,
               ACE_Thread_Manager *thr_mgr,
               u_int task_id);
-
-  /// Active Object entry point.
-  int svc () override;
-
   Cubit_Task (Cubit_Task const &) = delete;
   Cubit_Task (Cubit_Task &&) = delete;
   Cubit_Task &operator= (Cubit_Task const &) = delete;
   Cubit_Task &operator= (Cubit_Task &&) = delete;
+
+  /// Active Object entry point.
+  int svc () override;
+
 
   /// Gets the ior of the cubit servant in this task.
   char* get_servant_ior (u_int index);

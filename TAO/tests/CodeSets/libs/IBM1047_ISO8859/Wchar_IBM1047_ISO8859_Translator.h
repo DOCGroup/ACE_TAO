@@ -36,12 +36,12 @@ class IBM1047_ISO8859_Export WIBM1047_ISO8859 : public ACE_WChar_Codeset_Transla
 {
 public:
   WIBM1047_ISO8859 () = default;
+
+  ~WIBM1047_ISO8859 () override;
   WIBM1047_ISO8859 (WIBM1047_ISO8859 const &) = delete;
   WIBM1047_ISO8859 (WIBM1047_ISO8859 &&) = delete;
   WIBM1047_ISO8859 &operator= (WIBM1047_ISO8859 const &) = delete;
   WIBM1047_ISO8859 &operator= (WIBM1047_ISO8859 &&) = delete;
-
-  ~WIBM1047_ISO8859 () override;
 
   /// @name Methods documented in $ACE_ROOT/ace/CDR_Stream.h
   /// @{

@@ -23,12 +23,12 @@ public:
   explicit AIO_Input_Handler (AIO_CLD_Acceptor *acc = nullptr)
     : acceptor_ (acc) {}
 
+
+  ~AIO_Input_Handler () override;
   AIO_Input_Handler (AIO_Input_Handler const &) = delete;
   AIO_Input_Handler (AIO_Input_Handler &&) = delete;
   AIO_Input_Handler &operator= (AIO_Input_Handler const &) = delete;
   AIO_Input_Handler &operator= (AIO_Input_Handler &&) = delete;
-
-  ~AIO_Input_Handler () override;
 
   /// Called by ACE_Asynch_Acceptor when a client connects.
   void open (ACE_HANDLE new_handle,
@@ -54,12 +54,12 @@ class AIO_Output_Handler
 public:
   AIO_Output_Handler () : can_write_ (false) {}
 
+
+  ~AIO_Output_Handler () override;
   AIO_Output_Handler (AIO_Output_Handler const &) = delete;
   AIO_Output_Handler (AIO_Output_Handler &&) = delete;
   AIO_Output_Handler &operator= (AIO_Output_Handler const &) = delete;
   AIO_Output_Handler &operator= (AIO_Output_Handler &&) = delete;
-
-  ~AIO_Output_Handler () override;
 
   /// Entry point into the @c AIO_Output_Handler.
   int put (ACE_Message_Block *, ACE_Time_Value * = nullptr) override;
@@ -104,10 +104,6 @@ public:
     : retry_delay_ (INITIAL_RETRY_DELAY), ssl_ctx_ (nullptr), ssl_ (nullptr)
   { open (); }
 
-  AIO_CLD_Connector (AIO_CLD_Connector const &) = delete;
-  AIO_CLD_Connector (AIO_CLD_Connector &&) = delete;
-  AIO_CLD_Connector &operator= (AIO_CLD_Connector const &) = delete;
-  AIO_CLD_Connector &operator= (AIO_CLD_Connector &&) = delete;
 
   /// Destructor frees the SSL resources.
   ~AIO_CLD_Connector () override {
@@ -115,6 +111,10 @@ public:
     SSL_CTX_free (ssl_ctx_);
     proactor ()->cancel_timer (*this);
   }
+  AIO_CLD_Connector (AIO_CLD_Connector const &) = delete;
+  AIO_CLD_Connector (AIO_CLD_Connector &&) = delete;
+  AIO_CLD_Connector &operator= (AIO_CLD_Connector const &) = delete;
+  AIO_CLD_Connector &operator= (AIO_CLD_Connector &&) = delete;
 
   /// Hook method to detect failure and validate peer before
   /// opening handler.

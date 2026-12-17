@@ -21,6 +21,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Async_IORTable_Export TAO_Async_Table_Adapter : public TAO_Table_Adapter
 {
 public:
+  TAO_Async_Table_Adapter () = delete;
+  TAO_Async_Table_Adapter (TAO_Async_Table_Adapter const &) = delete;
+  TAO_Async_Table_Adapter &operator= (TAO_Async_Table_Adapter const &) = delete;
+  TAO_Async_Table_Adapter (TAO_Async_Table_Adapter &&) = delete;
+  TAO_Async_Table_Adapter &operator= (TAO_Async_Table_Adapter &&) = delete;
   explicit TAO_Async_Table_Adapter (TAO_ORB_Core &orb_core);
 
   ~TAO_Async_Table_Adapter () override = default;
@@ -36,11 +41,6 @@ public:
 
   /// @}
 
-  TAO_Async_Table_Adapter () = delete;
-  TAO_Async_Table_Adapter (TAO_Async_Table_Adapter const &) = delete;
-  TAO_Async_Table_Adapter &operator= (TAO_Async_Table_Adapter const &) = delete;
-  TAO_Async_Table_Adapter (TAO_Async_Table_Adapter &&) = delete;
-  TAO_Async_Table_Adapter &operator= (TAO_Async_Table_Adapter &&) = delete;
 
 protected:
   /// Helper method to find an object bound in the table.
@@ -52,16 +52,15 @@ class TAO_Async_IORTable_Export TAO_Async_Table_Adapter_Factory :
   public TAO_Table_Adapter_Factory
 {
 public:
+  TAO_Async_Table_Adapter_Factory (TAO_Async_Table_Adapter_Factory const &) = delete;
+  TAO_Async_Table_Adapter_Factory &operator= (TAO_Async_Table_Adapter_Factory const &) = delete;
+  TAO_Async_Table_Adapter_Factory (TAO_Async_Table_Adapter_Factory &&) = delete;
+  TAO_Async_Table_Adapter_Factory &operator= (TAO_Async_Table_Adapter_Factory &&) = delete;
   TAO_Async_Table_Adapter_Factory () = default;
 
   /// The TAO_Adapter_Factory methods, please read tao/Adapter.h for
   /// details.
   TAO_Adapter *create (TAO_ORB_Core *orb_core) override;
-
-  TAO_Async_Table_Adapter_Factory (TAO_Async_Table_Adapter_Factory const &) = delete;
-  TAO_Async_Table_Adapter_Factory &operator= (TAO_Async_Table_Adapter_Factory const &) = delete;
-  TAO_Async_Table_Adapter_Factory (TAO_Async_Table_Adapter_Factory &&) = delete;
-  TAO_Async_Table_Adapter_Factory &operator= (TAO_Async_Table_Adapter_Factory &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

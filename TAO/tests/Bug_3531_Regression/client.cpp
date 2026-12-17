@@ -14,13 +14,13 @@
 class Simple_Server_i : public POA_Simple_Server
 {
 public:
-  explicit Simple_Server_i (CORBA::ORB_ptr orb)
-    : orb_ (CORBA::ORB::_duplicate (orb)) {}
-
   Simple_Server_i (Simple_Server_i const &) = delete;
   Simple_Server_i (Simple_Server_i &&) = delete;
   Simple_Server_i &operator= (Simple_Server_i const &) = delete;
   Simple_Server_i &operator= (Simple_Server_i &&) = delete;
+  explicit Simple_Server_i (CORBA::ORB_ptr orb)
+    : orb_ (CORBA::ORB::_duplicate (orb)) {}
+
 
   /// @name Simple_Server methods
   /// @{
@@ -94,11 +94,11 @@ parse_args (int argc,
 class Worker : public ACE_Task_Base
 {
 public:
-  explicit Worker (CORBA::ORB_ptr orb);
   Worker (Worker const &) = delete;
   Worker (Worker &&) = delete;
   Worker &operator= (Worker const &) = delete;
   Worker &operator= (Worker &&) = delete;
+  explicit Worker (CORBA::ORB_ptr orb);
 
   int svc () override;
   // The thread entry point.

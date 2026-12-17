@@ -13,11 +13,11 @@ class MyMain
 public:
   MyMain (int argc, ACE_TCHAR *argv[]);
   ~MyMain ();
-
   MyMain (MyMain const &) = delete;
   MyMain &operator= (MyMain const &) = delete;
   MyMain (MyMain &&) = delete;
   MyMain &operator= (MyMain &&) = delete;
+
 
   void run ();
 

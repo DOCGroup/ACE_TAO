@@ -24,12 +24,12 @@ class Ping_Death_Request_Interceptor
 public:
   explicit Ping_Death_Request_Interceptor (int *counter);
 
+
+  ~Ping_Death_Request_Interceptor () override = default;
   Ping_Death_Request_Interceptor (Ping_Death_Request_Interceptor const &) = delete;
   Ping_Death_Request_Interceptor (Ping_Death_Request_Interceptor &&) = delete;
   Ping_Death_Request_Interceptor &operator= (Ping_Death_Request_Interceptor const &) = delete;
   Ping_Death_Request_Interceptor &operator= (Ping_Death_Request_Interceptor &&) = delete;
-
-  ~Ping_Death_Request_Interceptor () override = default;
   void set_poa (PortableServer::POA_ptr poa);
 
   /// Canonical name of the interceptor.

@@ -66,6 +66,10 @@ namespace TAO
       public virtual ::CORBA::LocalObject
   {
   public:
+    FT_ClientRequest_Interceptor (FT_ClientRequest_Interceptor const&) = delete;
+    FT_ClientRequest_Interceptor& operator= (FT_ClientRequest_Interceptor const&) = delete;
+    FT_ClientRequest_Interceptor (FT_ClientRequest_Interceptor&&) = delete;
+    FT_ClientRequest_Interceptor& operator= (FT_ClientRequest_Interceptor&&) = delete;
     FT_ClientRequest_Interceptor ();
 
     /// Canonical name of the interceptor.
@@ -85,10 +89,6 @@ namespace TAO
 
     void ft_send_extended_sc (CORBA::Boolean send);
 
-    FT_ClientRequest_Interceptor (FT_ClientRequest_Interceptor const&) = delete;
-    FT_ClientRequest_Interceptor& operator= (FT_ClientRequest_Interceptor const&) = delete;
-    FT_ClientRequest_Interceptor (FT_ClientRequest_Interceptor&&) = delete;
-    FT_ClientRequest_Interceptor& operator= (FT_ClientRequest_Interceptor&&) = delete;
 
   protected:
     ~FT_ClientRequest_Interceptor () override;

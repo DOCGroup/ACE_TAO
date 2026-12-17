@@ -52,6 +52,10 @@ public:
     this->name (name);
     this->balance (balance);
   }
+  Person_i (Person_i const &) = delete;
+  Person_i (Person_i &&) = delete;
+  Person_i &operator= (Person_i const &) = delete;
+  Person_i &operator= (Person_i &&) = delete;
 
   ::CORBA::ValueBase *_copy_value () override
   {
@@ -74,10 +78,6 @@ private:
   }
 
 public:
-  Person_i (Person_i const &) = delete;
-  Person_i (Person_i &&) = delete;
-  Person_i &operator= (Person_i const &) = delete;
-  Person_i &operator= (Person_i &&) = delete;
 };
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv [])

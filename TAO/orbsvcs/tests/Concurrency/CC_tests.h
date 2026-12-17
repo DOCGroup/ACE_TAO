@@ -34,12 +34,12 @@ class CC_Test
 {
 public:
   explicit CC_Test (CC_naming_service *ns);
+
+  virtual ~CC_Test () = default;
   CC_Test (CC_Test const &) = delete;
   CC_Test (CC_Test &&) = delete;
   CC_Test &operator= (CC_Test const &) = delete;
   CC_Test &operator= (CC_Test &&) = delete;
-
-  virtual ~CC_Test () = default;
 
   /// Run the test times_to_run number of times. Returns CC_SUCCESS on
   /// success CC_FAIL otherwise.

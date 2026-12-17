@@ -42,13 +42,12 @@ class ACE_Export ACE_Service_Object
 {
 public:
   ACE_Service_Object (ACE_Reactor * = nullptr);
-
   ~ACE_Service_Object () override;
-
   ACE_Service_Object (ACE_Service_Object const &) = delete;
   ACE_Service_Object (ACE_Service_Object &&) = delete;
   ACE_Service_Object &operator= (ACE_Service_Object const &) = delete;
   ACE_Service_Object &operator= (ACE_Service_Object &&) = delete;
+
 
   /// Temporarily disable a service without removing it completely.
   virtual int suspend ();
@@ -100,11 +99,11 @@ public:
                     ACE_SHLIB_HANDLE handle,
                     bool active);
   ~ACE_Service_Type ();
-
   ACE_Service_Type (ACE_Service_Type const &) = delete;
   ACE_Service_Type (ACE_Service_Type &&) = delete;
   ACE_Service_Type &operator= (ACE_Service_Type const &) = delete;
   ACE_Service_Type &operator= (ACE_Service_Type &&) = delete;
+
 
   ACE_TCHAR const *name () const;
   void name (ACE_TCHAR const *);

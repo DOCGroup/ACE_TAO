@@ -12,10 +12,10 @@ public:
     : opt_ (opt), naming_context_ (naming_context)
   { }
 
-  Temperature_Grapher (Temperature_Grapher const &) = delete;
-  Temperature_Grapher &operator= (Temperature_Grapher const &) = delete;
-  Temperature_Grapher (Temperature_Grapher &&) = delete;
-  Temperature_Grapher &operator= (Temperature_Grapher &&) = delete;
+    Temperature_Grapher (Temperature_Grapher const &) = delete;
+    Temperature_Grapher &operator= (Temperature_Grapher const &) = delete;
+    Temperature_Grapher (Temperature_Grapher &&) = delete;
+    Temperature_Grapher &operator= (Temperature_Grapher &&) = delete;
 
   void monitor ();
 

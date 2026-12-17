@@ -14,6 +14,10 @@ public:
   explicit Manager_i (long retry_count);
 
   ~Manager_i () override = default;
+  Manager_i (Manager_i const &) = delete;
+  Manager_i (Manager_i &&) = delete;
+  Manager_i &operator= (Manager_i const &) = delete;
+  Manager_i &operator= (Manager_i &&) = delete;
 
   CORBA::Long registerServer () override;
 
@@ -21,10 +25,6 @@ public:
 
   CORBA::Long endRetry () override;
 
-  Manager_i (Manager_i const &) = delete;
-  Manager_i (Manager_i &&) = delete;
-  Manager_i &operator= (Manager_i const &) = delete;
-  Manager_i &operator= (Manager_i &&) = delete;
 
 private:
   long server_instance_ {};

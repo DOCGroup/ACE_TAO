@@ -44,13 +44,13 @@ class TAO_TypeCodeFactory_Export TAO_TypeCodeFactory_i
       public virtual ::CORBA::LocalObject
 {
 public:
-  TAO_TypeCodeFactory_i () = default;
-  ~TAO_TypeCodeFactory_i () override = default;
-
   TAO_TypeCodeFactory_i (TAO_TypeCodeFactory_i const &) = delete;
   TAO_TypeCodeFactory_i &operator= (TAO_TypeCodeFactory_i const &) = delete;
   TAO_TypeCodeFactory_i (TAO_TypeCodeFactory_i &&) = delete;
   TAO_TypeCodeFactory_i &operator= (TAO_TypeCodeFactory_i &&) = delete;
+  TAO_TypeCodeFactory_i () = default;
+  ~TAO_TypeCodeFactory_i () override = default;
+
 
   /// LocalObject methods
   static TAO_TypeCodeFactory_i *_narrow (CORBA::Object_ptr obj);
@@ -217,7 +217,6 @@ private:
   /// Make a recursive TypeCode with the given kind and repository ID.
   CORBA::TypeCode_ptr make_recursive_tc (CORBA::TCKind kind,
                                          char const * id);
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -23,11 +23,11 @@ class Test_Supplier : public ACE_Task<ACE_SYNCH>
 public:
   /// Create a supplier task with default event types.
   Test_Supplier ();
-
   Test_Supplier (Test_Supplier const&) = delete;
   Test_Supplier (Test_Supplier&&) = delete;
   Test_Supplier& operator= (Test_Supplier const&) = delete;
   Test_Supplier& operator= (Test_Supplier&&) = delete;
+
 
   /// Run the supplier task and send configured event bursts.
   int svc () override;

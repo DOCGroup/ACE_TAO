@@ -43,6 +43,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Export TAO_Object_Ref_Table
 {
 public:
+  TAO_Object_Ref_Table (TAO_Object_Ref_Table const &) = delete;
+  TAO_Object_Ref_Table &operator= (TAO_Object_Ref_Table const &) = delete;
+  TAO_Object_Ref_Table (TAO_Object_Ref_Table &&) = delete;
+  TAO_Object_Ref_Table &operator= (TAO_Object_Ref_Table &&) = delete;
   using Table = ACE_Array_Map<CORBA::String_var,
                               CORBA::Object_var,
                               TAO::String_Var_Equal_To>;
@@ -94,12 +98,6 @@ private:
   CORBA::Object_ptr find_i (char const *orb_id);
   int unbind_i (char const *orb_id);
   /// @}
-
-private:
-  TAO_Object_Ref_Table (TAO_Object_Ref_Table const &) = delete;
-  TAO_Object_Ref_Table &operator= (TAO_Object_Ref_Table const &) = delete;
-  TAO_Object_Ref_Table (TAO_Object_Ref_Table &&) = delete;
-  TAO_Object_Ref_Table &operator= (TAO_Object_Ref_Table &&) = delete;
 
 private:
   /// The implementation.

@@ -31,9 +31,13 @@ class TAO_Codeset_Export TAO_UTF16_BOM_Translator
   : public ACE_WChar_Codeset_Translator
 {
 public:
+  TAO_UTF16_BOM_Translator () = delete;
+  TAO_UTF16_BOM_Translator (TAO_UTF16_BOM_Translator const &) = delete;
+  TAO_UTF16_BOM_Translator &operator= (TAO_UTF16_BOM_Translator const &) = delete;
+  TAO_UTF16_BOM_Translator (TAO_UTF16_BOM_Translator &&) = delete;
+  TAO_UTF16_BOM_Translator &operator= (TAO_UTF16_BOM_Translator &&) = delete;
   /// @param forceBE: true forces all wchar, warray, and wstrings to big-endian byte order
   explicit TAO_UTF16_BOM_Translator (bool forceBE);
-
   ~TAO_UTF16_BOM_Translator () override = default;
 
   /// @see ACE_WChar_Codeset_Translator
@@ -59,11 +63,6 @@ public:
   ACE_CDR::ULong ncs () override { return 0x00010109; }
   ACE_CDR::ULong tcs () override { return 0x00010109; }
 
-  TAO_UTF16_BOM_Translator () = delete;
-  TAO_UTF16_BOM_Translator (TAO_UTF16_BOM_Translator const &) = delete;
-  TAO_UTF16_BOM_Translator &operator= (TAO_UTF16_BOM_Translator const &) = delete;
-  TAO_UTF16_BOM_Translator (TAO_UTF16_BOM_Translator &&) = delete;
-  TAO_UTF16_BOM_Translator &operator= (TAO_UTF16_BOM_Translator &&) = delete;
 
 private:
   ACE_CDR::Boolean read_wchar_array_i (ACE_InputCDR &,

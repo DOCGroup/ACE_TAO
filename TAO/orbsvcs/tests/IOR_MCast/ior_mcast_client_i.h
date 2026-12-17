@@ -8,11 +8,11 @@ class ior_mcast_Client_i
 public:
   ior_mcast_Client_i () = default;
   ~ior_mcast_Client_i () = default;
-
   ior_mcast_Client_i (ior_mcast_Client_i const&) = delete;
   ior_mcast_Client_i (ior_mcast_Client_i&&) = delete;
   ior_mcast_Client_i& operator= (ior_mcast_Client_i const&) = delete;
   ior_mcast_Client_i& operator= (ior_mcast_Client_i&&) = delete;
+
 
   /// Initializes the client communication endpoint with the server.
   int init (int &argc, ACE_TCHAR *argv[]);

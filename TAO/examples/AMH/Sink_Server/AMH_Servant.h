@@ -16,14 +16,14 @@ class AMH_Servant
   : public virtual POA_Test::AMH_Roundtrip
 {
 public:
-  AMH_Servant (AMH_Servant const &) = delete;
-  AMH_Servant (AMH_Servant &&) = delete;
-  AMH_Servant &operator= (AMH_Servant const &) = delete;
-  AMH_Servant &operator= (AMH_Servant &&) = delete;
 
   explicit AMH_Servant (CORBA::ORB_ptr orb);
 
   ~AMH_Servant () override = default;
+  AMH_Servant (AMH_Servant const &) = delete;
+  AMH_Servant (AMH_Servant &&) = delete;
+  AMH_Servant &operator= (AMH_Servant const &) = delete;
+  AMH_Servant &operator= (AMH_Servant &&) = delete;
 
   /// parse arguments from command line for sleep time
   int parse_args (int &argc, ACE_TCHAR **argv);

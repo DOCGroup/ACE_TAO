@@ -17,13 +17,13 @@ public:
           PortableServer::POA_ptr poa,
           CORBA::Short server_priority,
           CORBA::Short client_priority);
-
-  ~test_i () override = default;
-
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;
   test_i &operator= (test_i const &) = delete;
   test_i &operator= (test_i &&) = delete;
+
+  ~test_i () override = default;
+
 
   CORBA::Short method () override;
 

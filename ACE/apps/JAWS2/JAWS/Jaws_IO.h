@@ -106,7 +106,6 @@ class JAWS_Export JAWS_Synch_IO : public JAWS_IO
 {
 public:
   JAWS_Synch_IO ();
-
   ~JAWS_Synch_IO () override;
   JAWS_Synch_IO (JAWS_Synch_IO const &) = delete;
   JAWS_Synch_IO (JAWS_Synch_IO &&) = delete;
@@ -169,7 +168,6 @@ class JAWS_Export JAWS_Asynch_IO : public JAWS_IO
 {
 public:
   JAWS_Asynch_IO ();
-
   ~JAWS_Asynch_IO () override;
   JAWS_Asynch_IO (JAWS_Asynch_IO const &) = delete;
   JAWS_Asynch_IO (JAWS_Asynch_IO &&) = delete;

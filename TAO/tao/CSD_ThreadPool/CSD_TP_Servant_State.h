@@ -48,6 +48,10 @@ namespace TAO
                       : public TAO_Intrusive_Ref_Count_Base<TAO_SYNCH_MUTEX>
     {
     public:
+      TP_Servant_State (TP_Servant_State const &) = delete;
+      TP_Servant_State &operator= (TP_Servant_State const &) = delete;
+      TP_Servant_State (TP_Servant_State &&) = delete;
+      TP_Servant_State &operator= (TP_Servant_State &&) = delete;
       /// Handle Type (aka, Smart Pointer Type).
       using HandleType = TAO_Intrusive_Ref_Count_Handle<TP_Servant_State>;
 
@@ -59,11 +63,6 @@ namespace TAO
 
       /// Mutator for the servant busy flag.
       void busy_flag(bool new_value);
-
-      TP_Servant_State (TP_Servant_State const &) = delete;
-      TP_Servant_State &operator= (TP_Servant_State const &) = delete;
-      TP_Servant_State (TP_Servant_State &&) = delete;
-      TP_Servant_State &operator= (TP_Servant_State &&) = delete;
 
     private:
       /// The servant's current "busy" state (true == busy, false == not busy)

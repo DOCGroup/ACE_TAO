@@ -47,6 +47,10 @@ class TAO_Notify_LogConsumer :
   public virtual POA_CosNotifyComm::PushConsumer
 {
 public:
+  TAO_Notify_LogConsumer (TAO_Notify_LogConsumer const &) = delete;
+  TAO_Notify_LogConsumer (TAO_Notify_LogConsumer &&) = delete;
+  TAO_Notify_LogConsumer & operator= (TAO_Notify_LogConsumer const &) = delete;
+  TAO_Notify_LogConsumer & operator= (TAO_Notify_LogConsumer &&) = delete;
   explicit TAO_Notify_LogConsumer (TAO_NotifyLog_i * log);
 
   /// Connect to NotifyLog.
@@ -71,11 +75,6 @@ protected:
 
   void disconnect_push_consumer () override;
   /// @}
-
-  TAO_Notify_LogConsumer (TAO_Notify_LogConsumer const &) = delete;
-  TAO_Notify_LogConsumer (TAO_Notify_LogConsumer &&) = delete;
-  TAO_Notify_LogConsumer & operator= (TAO_Notify_LogConsumer const &) = delete;
-  TAO_Notify_LogConsumer & operator= (TAO_Notify_LogConsumer &&) = delete;
 
   /// ProxyPushSupplier used to connect to NotifyLog.
   CosNotifyChannelAdmin::ProxyPushSupplier_var proxy_supplier_;

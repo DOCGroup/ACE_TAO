@@ -40,6 +40,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Export TAO_Synch_Queued_Message : public TAO_Queued_Message
 {
 public:
+  TAO_Synch_Queued_Message () = delete;
+  TAO_Synch_Queued_Message (TAO_Synch_Queued_Message const &) = delete;
+  TAO_Synch_Queued_Message &operator= (TAO_Synch_Queued_Message const &) = delete;
+  TAO_Synch_Queued_Message (TAO_Synch_Queued_Message &&) = delete;
+  TAO_Synch_Queued_Message &operator= (TAO_Synch_Queued_Message &&) = delete;
   /**
    * @param contents The message block chain that must be sent.
    *
@@ -54,13 +59,7 @@ public:
                             TAO_ORB_Core *oc,
                             ACE_Allocator *alloc = nullptr,
                             bool is_heap_allocated = false);
-
   ~TAO_Synch_Queued_Message () override;
-  TAO_Synch_Queued_Message () = delete;
-  TAO_Synch_Queued_Message (TAO_Synch_Queued_Message const &) = delete;
-  TAO_Synch_Queued_Message &operator= (TAO_Synch_Queued_Message const &) = delete;
-  TAO_Synch_Queued_Message (TAO_Synch_Queued_Message &&) = delete;
-  TAO_Synch_Queued_Message &operator= (TAO_Synch_Queued_Message &&) = delete;
 
   ACE_Message_Block const *current_block () const;
 

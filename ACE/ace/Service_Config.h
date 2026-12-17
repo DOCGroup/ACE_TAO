@@ -283,10 +283,6 @@ class ACE_Export ACE_Service_Config
   ACE_Threading_Helper<ACE_SYNCH_MUTEX> threadkey_;
 
 public:
-  ACE_Service_Config (ACE_Service_Config const &) = delete;
-  ACE_Service_Config &operator= (ACE_Service_Config const &) = delete;
-  ACE_Service_Config (ACE_Service_Config &&) = delete;
-  ACE_Service_Config &operator= (ACE_Service_Config &&) = delete;
 
   /**
    * Initialize the Service Repository. Note that initialising @a
@@ -308,6 +304,10 @@ public:
   /// Perform user-specified close activities and remove dynamic
   /// memory.
   virtual ~ACE_Service_Config ();
+  ACE_Service_Config (ACE_Service_Config const &) = delete;
+  ACE_Service_Config &operator= (ACE_Service_Config const &) = delete;
+  ACE_Service_Config (ACE_Service_Config &&) = delete;
+  ACE_Service_Config &operator= (ACE_Service_Config &&) = delete;
 
 private:
   /**
@@ -704,12 +704,12 @@ class ACE_Export ACE_Service_Config_Guard
 {
 public:
   ACE_Service_Config_Guard (ACE_Service_Config_Guard const &) = delete;
-  ACE_Service_Config_Guard (ACE_Service_Config_Guard &&) = delete;
   ACE_Service_Config_Guard &operator= (ACE_Service_Config_Guard const &) = delete;
-  ACE_Service_Config_Guard &operator= (ACE_Service_Config_Guard &&) = delete;
 
   explicit ACE_Service_Config_Guard (ACE_Service_Gestalt *psg);
   ~ACE_Service_Config_Guard ();
+  ACE_Service_Config_Guard (ACE_Service_Config_Guard &&) = delete;
+  ACE_Service_Config_Guard &operator= (ACE_Service_Config_Guard &&) = delete;
 
 private:
   ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> saved_;

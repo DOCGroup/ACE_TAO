@@ -23,11 +23,11 @@ public:
                  char const *filtering_criteria);
 
   ~Consumer_Entry ();
-
   Consumer_Entry (Consumer_Entry const &) = delete;
   Consumer_Entry &operator= (Consumer_Entry const &) = delete;
   Consumer_Entry (Consumer_Entry &&) = delete;
   Consumer_Entry &operator= (Consumer_Entry &&) = delete;
+
 
   std::string const &criteria () const;
 

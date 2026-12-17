@@ -28,6 +28,10 @@
 class Event_Service : public POA_RtecEventChannelAdmin::EventChannel
 {
 public:
+  Event_Service (Event_Service const &) = delete;
+  Event_Service (Event_Service &&) = delete;
+  Event_Service & operator= (Event_Service const &) = delete;
+  Event_Service & operator= (Event_Service &&) = delete;
   Event_Service () = default;
   ~Event_Service () override;
 
@@ -45,11 +49,6 @@ public:
   /// @}
 
 private:
-  Event_Service (Event_Service const &) = delete;
-  Event_Service (Event_Service &&) = delete;
-  Event_Service & operator= (Event_Service const &) = delete;
-  Event_Service & operator= (Event_Service &&) = delete;
-
   /// Parse the command line args
   int parse_args (int argc, ACE_TCHAR *argv[]);
 

@@ -39,6 +39,10 @@ namespace CORBA
   class TAO_Export LocalObject : public virtual CORBA::Object
   {
   public:
+    LocalObject (LocalObject &&) = delete;
+    LocalObject &operator= (LocalObject &&) = delete;
+    LocalObject (LocalObject const &) = delete;
+    LocalObject &operator= (LocalObject const &) = delete;
     ~LocalObject () override;
 
     /// Increment the ref count
@@ -147,12 +151,6 @@ namespace CORBA
      * Make it protected to prevent instantiation of this class.
      */
     LocalObject ();
-
-  private:
-    LocalObject (LocalObject const &) = delete;
-    LocalObject &operator= (LocalObject const &) = delete;
-    LocalObject (LocalObject &&) = delete;
-    LocalObject &operator= (LocalObject &&) = delete;
   };
 }   // End CORBA namespace
 

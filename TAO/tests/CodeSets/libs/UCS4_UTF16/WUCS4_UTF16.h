@@ -29,12 +29,12 @@ class UCS4_UTF16_Export WUCS4_UTF16 : public ACE_WChar_Codeset_Translator
 {
 public:
   WUCS4_UTF16 ();
+
+  ~WUCS4_UTF16 () override;
   WUCS4_UTF16 (WUCS4_UTF16 const &) = delete;
   WUCS4_UTF16 (WUCS4_UTF16 &&) = delete;
   WUCS4_UTF16 &operator= (WUCS4_UTF16 const &) = delete;
   WUCS4_UTF16 &operator= (WUCS4_UTF16 &&) = delete;
-
-  ~WUCS4_UTF16 () override;
 
   /// @name Methods documented in $ACE_ROOT/ace/CDR_Stream.h
   /// @{

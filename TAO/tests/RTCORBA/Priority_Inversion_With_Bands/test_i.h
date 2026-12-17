@@ -14,13 +14,13 @@ public:
           PortableServer::POA_ptr poa,
           RTCORBA::Priority low_priority,
           RTCORBA::Priority high_priority);
-
-  ~test_i () override = default;
-
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;
   test_i &operator= (test_i const &) = delete;
   test_i &operator= (test_i &&) = delete;
+
+  ~test_i () override = default;
+
 
   /// Initialize the server.
   void initialize (CORBA::ULong total_iterations) override;

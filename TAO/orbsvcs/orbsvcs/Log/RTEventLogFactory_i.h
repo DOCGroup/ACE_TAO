@@ -44,10 +44,13 @@ class TAO_RTEventLog_Serv_Export TAO_RTEventLogFactory_i :
   public TAO_LogMgr_i
 {
 public:
+  TAO_RTEventLogFactory_i (TAO_RTEventLogFactory_i const &) = delete;
+  TAO_RTEventLogFactory_i (TAO_RTEventLogFactory_i &&) = delete;
+  TAO_RTEventLogFactory_i & operator= (TAO_RTEventLogFactory_i const &) = delete;
+  TAO_RTEventLogFactory_i & operator= (TAO_RTEventLogFactory_i &&) = delete;
   /// @name Initialization and termination
   /// @{
   TAO_RTEventLogFactory_i ();
-
   ~TAO_RTEventLogFactory_i () override;
   /// @}
 
@@ -99,12 +102,6 @@ protected:
 
   /// The ConsumerAdmin that the EventLogFactory supports.
   RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin_;
-
-private:
-  TAO_RTEventLogFactory_i (TAO_RTEventLogFactory_i const &) = delete;
-  TAO_RTEventLogFactory_i (TAO_RTEventLogFactory_i &&) = delete;
-  TAO_RTEventLogFactory_i & operator= (TAO_RTEventLogFactory_i const &) = delete;
-  TAO_RTEventLogFactory_i & operator= (TAO_RTEventLogFactory_i &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

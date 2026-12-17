@@ -35,11 +35,11 @@ class Builder : public ACE_Service_Object
  public:
   Builder ();
   ~Builder () override;
-
   Builder (Builder const &) = delete;
   Builder (Builder &&) = delete;
   Builder &operator= (Builder const &) = delete;
   Builder &operator= (Builder &&) = delete;
+
 
   /// @name Service_Object virtual method overloads
   /// @{

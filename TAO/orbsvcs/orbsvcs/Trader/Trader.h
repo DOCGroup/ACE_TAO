@@ -51,7 +51,6 @@ public:
   TAO_Trader_Factory& operator= (TAO_Trader_Factory const&) = delete;
   TAO_Trader_Factory (TAO_Trader_Factory&&) = delete;
   TAO_Trader_Factory& operator= (TAO_Trader_Factory&&) = delete;
-
   using TAO_TRADER = TAO_Trader_Base;
 
   /**
@@ -402,7 +401,6 @@ public:
   TAO_Trader_Base& operator= (TAO_Trader_Base const&) = delete;
   TAO_Trader_Base (TAO_Trader_Base&&) = delete;
   TAO_Trader_Base& operator= (TAO_Trader_Base&&) = delete;
-
   enum Trader_Components
   {
     LOOKUP = 0x001,
@@ -471,8 +469,6 @@ protected:
  protected:
   /// Implemented.
   TAO_Trader_Base ();
-
- private:
 };
 
 // Helpful typedefs

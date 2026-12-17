@@ -11,15 +11,15 @@ struct Manager_Options
   ACE_TString third_ior;
   ACE_TString ior_output_file;
 };
+    Manager (Manager const &) = delete;
+    Manager (Manager &&) = delete;
+    Manager &operator= (Manager const &) = delete;
+    Manager &operator= (Manager &&) = delete;
 
 class Manager
 {
 public:
   Manager () = default;
-  Manager (Manager const &) = delete;
-  Manager (Manager &&) = delete;
-  Manager &operator= (Manager const &) = delete;
-  Manager &operator= (Manager &&) = delete;
 
   /// Initializes the ORB and POA.
   int init (int argc, ACE_TCHAR *argv[]);

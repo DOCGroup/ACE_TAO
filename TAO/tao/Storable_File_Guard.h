@@ -28,16 +28,16 @@ namespace TAO
   class TAO_Export Storable_File_Guard
   {
   public:
+    Storable_File_Guard () = delete;
     explicit Storable_File_Guard (bool redundant,
                                   bool use_backup = Storable_Base::use_backup_default);
 
-    Storable_File_Guard () = delete;
+
+    virtual ~Storable_File_Guard () noexcept(false);
     Storable_File_Guard (Storable_File_Guard const &) = delete;
     Storable_File_Guard (Storable_File_Guard &&) = delete;
     Storable_File_Guard & operator= (Storable_File_Guard const &) = delete;
     Storable_File_Guard & operator= (Storable_File_Guard &&) = delete;
-
-    virtual ~Storable_File_Guard () noexcept(false);
 
     /// Releases the lock, closes the file, and deletes the I/O stream.
     /// Derived class destructors should call this while virtual functions

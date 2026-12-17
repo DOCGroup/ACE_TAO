@@ -25,6 +25,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTSched_Export Scheduler_Generic : public ACE_Scheduler
 {
 public:
+  Scheduler_Generic (Scheduler_Generic const &) = delete;
+  Scheduler_Generic (Scheduler_Generic &&) = delete;
+  Scheduler_Generic &operator= (Scheduler_Generic const &) = delete;
+  Scheduler_Generic &operator= (Scheduler_Generic &&) = delete;
   Scheduler_Generic ();
   ~Scheduler_Generic () override = default;
 
@@ -65,10 +69,6 @@ public:
                 Preemption_Priority &preemption_prio,
                 mode_t = CURRENT_MODE) const override;
 
-  Scheduler_Generic (Scheduler_Generic const &) = delete;
-  Scheduler_Generic (Scheduler_Generic &&) = delete;
-  Scheduler_Generic &operator= (Scheduler_Generic const &) = delete;
-  Scheduler_Generic &operator= (Scheduler_Generic &&) = delete;
 
 private:
   /// The number of task handles dispensed so far.
@@ -123,7 +123,6 @@ private:
   /// Display the schedule, task-by-task.
   void print_schedule ();
   /// @}
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

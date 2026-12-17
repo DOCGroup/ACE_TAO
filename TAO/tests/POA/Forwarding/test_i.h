@@ -13,10 +13,9 @@ class test_i :
 {
 public:
   test_i (CORBA::ORB_ptr orb_ptr,
-          PortableServer::POA_ptr poa,
-          ServantActivator &activator,
-          CORBA::Long value);
-
+                PortableServer::POA_ptr poa,
+                ServantActivator &activator,
+                CORBA::Long value);
   test_i (test_i const &) = delete;
   test_i &operator= (test_i const &) = delete;
   test_i (test_i &&) = delete;

@@ -59,11 +59,11 @@ public:
 
   Input_Task (Thread_Timer_Queue *queue,
               Thread_Timer_Queue_Test_Driver &timer_queue_driver);
-
   Input_Task (Input_Task const &) = delete;
   Input_Task (Input_Task &&) = delete;
   Input_Task &operator= (Input_Task const &) = delete;
   Input_Task &operator= (Input_Task &&) = delete;
+
 
   /// This method runs the event loop in the new thread.
   int svc () override;
@@ -141,11 +141,11 @@ public:
   Handler (ACE_Time_Value const &expiration_time,
            std::shared_ptr<std::atomic<long>> const &id);
   ~Handler () override = default;
-
   Handler (Handler const &) = delete;
   Handler (Handler &&) = delete;
   Handler &operator= (Handler const &) = delete;
   Handler &operator= (Handler &&) = delete;
+
 
   /// Call back hook.
   int handle_timeout (ACE_Time_Value const &current_time,

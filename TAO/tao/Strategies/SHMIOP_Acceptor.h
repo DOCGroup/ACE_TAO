@@ -37,8 +37,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Strategies_Export TAO_SHMIOP_Acceptor : public TAO_Acceptor
 {
 public:
+  TAO_SHMIOP_Acceptor (TAO_SHMIOP_Acceptor const &) = delete;
+  TAO_SHMIOP_Acceptor &operator= (TAO_SHMIOP_Acceptor const &) = delete;
+  TAO_SHMIOP_Acceptor (TAO_SHMIOP_Acceptor &&) = delete;
+  TAO_SHMIOP_Acceptor &operator= (TAO_SHMIOP_Acceptor &&) = delete;
   TAO_SHMIOP_Acceptor ();
-
   ~TAO_SHMIOP_Acceptor ();
 
   using TAO_SHMIOP_BASE_ACCEPTOR = TAO_Strategy_Acceptor<TAO_SHMIOP_Connection_Handler, ACE_MEM_ACCEPTOR>;
@@ -117,11 +120,6 @@ protected:
   TAO_ORB_Core *orb_core_ {};
 
 private:
-  TAO_SHMIOP_Acceptor (TAO_SHMIOP_Acceptor const &) = delete;
-  TAO_SHMIOP_Acceptor &operator= (TAO_SHMIOP_Acceptor const &) = delete;
-  TAO_SHMIOP_Acceptor (TAO_SHMIOP_Acceptor &&) = delete;
-  TAO_SHMIOP_Acceptor &operator= (TAO_SHMIOP_Acceptor &&) = delete;
-
   /// The concrete acceptor, as a pointer to it's base class.
   TAO_SHMIOP_BASE_ACCEPTOR base_acceptor_;
 

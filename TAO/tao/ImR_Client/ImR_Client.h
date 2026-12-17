@@ -39,12 +39,12 @@ namespace TAO
       : public ::TAO::Portable_Server::ImR_Client_Adapter
     {
     public:
-      ImR_Client_Adapter_Impl ();
-
       ImR_Client_Adapter_Impl (ImR_Client_Adapter_Impl const &) = delete;
       ImR_Client_Adapter_Impl &operator= (ImR_Client_Adapter_Impl const &) = delete;
       ImR_Client_Adapter_Impl (ImR_Client_Adapter_Impl &&) = delete;
       ImR_Client_Adapter_Impl &operator= (ImR_Client_Adapter_Impl &&) = delete;
+      ImR_Client_Adapter_Impl ();
+
 
       /// Used to force the initialization of the PortableServer code.
       static int Initializer ();

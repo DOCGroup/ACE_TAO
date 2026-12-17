@@ -119,15 +119,13 @@ public:
    * size will be ACE_DEFAULT_TIMERS and there will be no preallocation.
    */
   ACE_Timer_Heap_T (FUNCTOR *upcall_functor = nullptr,
-                             ACE_Free_List<ACE_Timer_Node_T <TYPE>> *freelist = nullptr,
-                             TIME_POLICY const &time_policy = TIME_POLICY());
-
+                    ACE_Free_List<ACE_Timer_Node_T <TYPE> > *freelist = nullptr,
+                    TIME_POLICY const & time_policy = TIME_POLICY());
+  ~ACE_Timer_Heap_T () override;
   ACE_Timer_Heap_T (ACE_Timer_Heap_T const &) = delete;
   ACE_Timer_Heap_T (ACE_Timer_Heap_T &&) = delete;
   ACE_Timer_Heap_T &operator= (ACE_Timer_Heap_T const &) = delete;
   ACE_Timer_Heap_T &operator= (ACE_Timer_Heap_T &&) = delete;
-
-  ~ACE_Timer_Heap_T () override;
 
   /// True if heap is empty, else false.
   bool is_empty () const override;

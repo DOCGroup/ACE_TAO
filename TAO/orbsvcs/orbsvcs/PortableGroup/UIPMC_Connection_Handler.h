@@ -43,6 +43,10 @@ class TAO_PortableGroup_Export TAO_UIPMC_Connection_Handler :
   public TAO_Connection_Handler
 {
 public:
+  TAO_UIPMC_Connection_Handler (TAO_UIPMC_Connection_Handler const &) = delete;
+  TAO_UIPMC_Connection_Handler (TAO_UIPMC_Connection_Handler &&) = delete;
+  TAO_UIPMC_Connection_Handler & operator= (TAO_UIPMC_Connection_Handler const &) = delete;
+  TAO_UIPMC_Connection_Handler & operator= (TAO_UIPMC_Connection_Handler &&) = delete;
   explicit TAO_UIPMC_Connection_Handler (ACE_Thread_Manager *t = nullptr);
 
   /// Constructor. arg parameter is used by the Acceptor to pass the
@@ -118,10 +122,6 @@ protected:
   /// set the TOS field in the IP packets.
   int set_tos (int tos);
 
-  TAO_UIPMC_Connection_Handler (TAO_UIPMC_Connection_Handler const &) = delete;
-  TAO_UIPMC_Connection_Handler (TAO_UIPMC_Connection_Handler &&) = delete;
-  TAO_UIPMC_Connection_Handler & operator= (TAO_UIPMC_Connection_Handler const &) = delete;
-  TAO_UIPMC_Connection_Handler & operator= (TAO_UIPMC_Connection_Handler &&) = delete;
 
 private:
   /// Stores the type of service value.

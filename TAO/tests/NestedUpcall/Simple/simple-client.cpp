@@ -21,12 +21,12 @@ class Client_Task
 public:
   Client_Task (client_ptr c,
                server_ptr s);
-  int svc ();
-
   Client_Task (Client_Task const &) = delete;
   Client_Task (Client_Task &&) = delete;
   Client_Task &operator= (Client_Task const &) = delete;
   Client_Task &operator= (Client_Task &&) = delete;
+  int svc ();
+
 
 private:
   client_var client_;

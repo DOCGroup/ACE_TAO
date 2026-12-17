@@ -15,11 +15,11 @@ class ServantList
     using T_stub_var = typename T::_stub_var_type;
 
     ServantList () = default;
+    ~ServantList () = default;
     ServantList (ServantList const &) = delete;
     ServantList (ServantList &&) = delete;
     ServantList &operator= (ServantList const &) = delete;
     ServantList &operator= (ServantList &&) = delete;
-    ~ServantList () = default;
 
     /// Activate servant and output ior to a file.
     void create_and_activate (unsigned num_servants,

@@ -189,11 +189,11 @@ namespace ACE
               explicit ConnectionCache (size_t size = ACE_DEFAULT_MAP_SIZE);
 
               ~ConnectionCache ();
-
               ConnectionCache (ConnectionCache const&) = delete;
               ConnectionCache& operator = (ConnectionCache const&) = delete;
               ConnectionCache (ConnectionCache&&) = delete;
               ConnectionCache& operator = (ConnectionCache&&) = delete;
+
 
               /// Claim a connection from the cache.
               /// Creates a new connection using @a connection_factory

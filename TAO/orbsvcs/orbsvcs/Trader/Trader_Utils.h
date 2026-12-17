@@ -41,7 +41,6 @@ public:
   TAO_Property_Evaluator& operator= (TAO_Property_Evaluator const&) = delete;
   TAO_Property_Evaluator (TAO_Property_Evaluator&&) = delete;
   TAO_Property_Evaluator& operator= (TAO_Property_Evaluator&&) = delete;
-
   TAO_Property_Evaluator (CosTrading::PropertySeq const& properties,
                           CORBA::Boolean supports_dp = true);
 
@@ -52,7 +51,6 @@ public:
    */
   TAO_Property_Evaluator (CosTrading::Offer& offer,
                           CORBA::Boolean supports_dp = true);
-
   /// Clean up dynamic properties.
   virtual ~TAO_Property_Evaluator ();
 
@@ -120,7 +118,6 @@ public:
   TAO_Property_Evaluator_By_Name& operator= (TAO_Property_Evaluator_By_Name const&) = delete;
   TAO_Property_Evaluator_By_Name (TAO_Property_Evaluator_By_Name&&) = delete;
   TAO_Property_Evaluator_By_Name& operator= (TAO_Property_Evaluator_By_Name&&) = delete;
-
   TAO_Property_Evaluator_By_Name (CosTrading::PropertySeq const& properties,
                                   CORBA::Boolean supports_dp = true);
 
@@ -506,13 +503,11 @@ public:
   TAO_Offer_Modifier& operator= (TAO_Offer_Modifier const&) = delete;
   TAO_Offer_Modifier (TAO_Offer_Modifier&&) = delete;
   TAO_Offer_Modifier& operator= (TAO_Offer_Modifier&&) = delete;
-
   /// Modify an @a offer of type @a type, whose properties are described
   /// by @a type_struct
   TAO_Offer_Modifier (char const *type,
                       CosTradingRepos::ServiceTypeRepository::TypeStruct const& type_struct,
                       CosTrading::Offer* offer);
-
   ~TAO_Offer_Modifier ();
 
   /// Delete the properties whose names were given to the
@@ -578,7 +573,6 @@ public:
   TAO_Offer_Filter& operator= (TAO_Offer_Filter const&) = delete;
   TAO_Offer_Filter (TAO_Offer_Filter&&) = delete;
   TAO_Offer_Filter& operator= (TAO_Offer_Filter&&) = delete;
-
   /// Glean from the TypeStruct and Policy setting the appropriate way
   /// to screen unsuitable offers from consideration.
   explicit TAO_Offer_Filter (TAO_Policies& policies);

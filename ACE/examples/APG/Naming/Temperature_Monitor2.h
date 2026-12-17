@@ -10,18 +10,18 @@
 class Temperature_Monitor2
 {
 public:
-  Temperature_Monitor2 (Temperature_Monitor2 const &) = delete;
-  Temperature_Monitor2 &operator = (Temperature_Monitor2 const &) = delete;
-  Temperature_Monitor2 (Temperature_Monitor2 &&) = delete;
-  Temperature_Monitor2 &operator = (Temperature_Monitor2 &&) = delete;
 
   Temperature_Monitor2 (Temperature_Monitor_Options const &opt,
                         Naming_Context &naming_context,
                         Naming_Context &shared_context)
-    : opt_ (opt),
-      naming_context_ (naming_context),
-      shared_context_ (shared_context)
-  { }
+        : opt_ (opt),
+          naming_context_ (naming_context),
+          shared_context_ (shared_context)
+    { }
+  Temperature_Monitor2 (Temperature_Monitor2 const &) = delete;
+  Temperature_Monitor2 &operator = (Temperature_Monitor2 const &) = delete;
+  Temperature_Monitor2 (Temperature_Monitor2 &&) = delete;
+  Temperature_Monitor2 &operator = (Temperature_Monitor2 &&) = delete;
 
   void monitor ();
 

@@ -28,15 +28,15 @@ class AMI_Primary_Replication_Strategy : public Replication_Strategy
                                , public ACE_Task_Base
 {
 public:
+  AMI_Primary_Replication_Strategy (AMI_Primary_Replication_Strategy const &) = delete;
+  AMI_Primary_Replication_Strategy (AMI_Primary_Replication_Strategy &&) = delete;
+  AMI_Primary_Replication_Strategy & operator= (AMI_Primary_Replication_Strategy const &) = delete;
+  AMI_Primary_Replication_Strategy & operator= (AMI_Primary_Replication_Strategy &&) = delete;
   /**
    * @param mt Specifies whether multithreaded ORB is used.
    */
   explicit AMI_Primary_Replication_Strategy (bool mt);
   ~AMI_Primary_Replication_Strategy() override;
-  AMI_Primary_Replication_Strategy (AMI_Primary_Replication_Strategy const &) = delete;
-  AMI_Primary_Replication_Strategy (AMI_Primary_Replication_Strategy &&) = delete;
-  AMI_Primary_Replication_Strategy & operator= (AMI_Primary_Replication_Strategy const &) = delete;
-  AMI_Primary_Replication_Strategy & operator= (AMI_Primary_Replication_Strategy &&) = delete;
 
   void replicate_request(FTRT::State const& state,
                                    RollbackOperation rollback,
@@ -48,6 +48,7 @@ public:
   int release () override;
   PortableServer::POA_ptr poa() { return poa_.in(); }
   CORBA::ORB_ptr orb() { return orb_.in();}
+
 private:
   int svc () override;
   CORBA::ORB_var orb_;

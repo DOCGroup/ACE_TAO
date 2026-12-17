@@ -93,7 +93,6 @@ public:
                  size_t nih_flat,
                  bool local,
                  bool abstract);
-
   ~AST_Interface () override;
 
   /// Handle forward redefinition for interfaces, valuetypes, components

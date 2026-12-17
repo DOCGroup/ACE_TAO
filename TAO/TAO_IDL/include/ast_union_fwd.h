@@ -16,7 +16,6 @@ public:
   AST_UnionFwd &operator= (AST_UnionFwd &&) = delete;
   AST_UnionFwd (AST_Union *dummy,
                 UTL_ScopedName *n);
-
   ~AST_UnionFwd () override;
 
   void destroy () override;

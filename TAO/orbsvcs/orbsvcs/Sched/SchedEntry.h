@@ -93,11 +93,11 @@ public:
   Task_Entry () = default;
 
   ~Task_Entry ();
-
   Task_Entry (Task_Entry const &) = delete;
   Task_Entry (Task_Entry &&) = delete;
   Task_Entry &operator= (Task_Entry const &) = delete;
   Task_Entry &operator= (Task_Entry &&) = delete;
+
 
   /// Merges dispatches according to info type, update
   /// relevant scheduling characteristics for this entry.

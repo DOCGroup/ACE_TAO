@@ -24,7 +24,6 @@ namespace ACE_TMCast
     using QueueType = Q;
 
   public:
-
     MTQueue ()
         : mutexp_ (std::make_unique<MutexType> ()),
           mutex_ (*mutexp_)
@@ -35,11 +34,11 @@ namespace ACE_TMCast
         : mutex_ (mutex)
     {
     }
-
     MTQueue (MTQueue const&) = delete;
     MTQueue (MTQueue&&) = delete;
     MTQueue& operator= (MTQueue const&) = delete;
     MTQueue& operator= (MTQueue&&) = delete;
+
 
   public:
     bool

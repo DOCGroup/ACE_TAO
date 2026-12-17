@@ -44,8 +44,11 @@ class TAO_InputCDR;
 class TAO_Export TAO_Connector_Registry
 {
 public:
+  TAO_Connector_Registry (TAO_Connector_Registry const &) = delete;
+  TAO_Connector_Registry &operator= (TAO_Connector_Registry const &) = delete;
+  TAO_Connector_Registry (TAO_Connector_Registry &&) = delete;
+  TAO_Connector_Registry &operator= (TAO_Connector_Registry &&) = delete;
   TAO_Connector_Registry ();
-
   ~TAO_Connector_Registry ();
 
   /// Return the connector bridges
@@ -77,12 +80,6 @@ public:
   const_iterator end () const;
 
   /// @}
-
-private:
-  TAO_Connector_Registry (TAO_Connector_Registry const &) = delete;
-  TAO_Connector_Registry &operator= (TAO_Connector_Registry const &) = delete;
-  TAO_Connector_Registry (TAO_Connector_Registry &&) = delete;
-  TAO_Connector_Registry &operator= (TAO_Connector_Registry &&) = delete;
 
 private:
   /// List of connectors that are currently open.

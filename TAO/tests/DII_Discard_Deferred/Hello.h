@@ -10,11 +10,11 @@ class Hello
 {
 public:
   explicit Hello (CORBA::ORB_ptr orb);
+  ~Hello () override = default;
   Hello (Hello const &) = delete;
   Hello (Hello &&) = delete;
   Hello &operator= (Hello const &) = delete;
   Hello &operator= (Hello &&) = delete;
-  ~Hello () override = default;
 
   /// @name Skeleton methods
   /// @{

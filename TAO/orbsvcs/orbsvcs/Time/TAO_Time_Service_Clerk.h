@@ -32,6 +32,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Time_Serv_Export TAO_Time_Service_Clerk : public POA_CosTime::TimeService
 {
 public:
+  TAO_Time_Service_Clerk (TAO_Time_Service_Clerk const &) = delete;
+  TAO_Time_Service_Clerk (TAO_Time_Service_Clerk &&) = delete;
+  TAO_Time_Service_Clerk &operator= (TAO_Time_Service_Clerk const &) = delete;
+  TAO_Time_Service_Clerk &operator= (TAO_Time_Service_Clerk &&) = delete;
   /// Helper class to help in the updation of time.
   friend class Timer_Helper;
 
@@ -44,10 +48,6 @@ public:
 
   ~TAO_Time_Service_Clerk () override = default;
 
-  TAO_Time_Service_Clerk (TAO_Time_Service_Clerk const &) = delete;
-  TAO_Time_Service_Clerk (TAO_Time_Service_Clerk &&) = delete;
-  TAO_Time_Service_Clerk &operator= (TAO_Time_Service_Clerk const &) = delete;
-  TAO_Time_Service_Clerk &operator= (TAO_Time_Service_Clerk &&) = delete;
 
   /// This operation returns the global time and an estimate of
   /// inaccuracy in a UTO.

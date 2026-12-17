@@ -46,6 +46,7 @@ using mock_reference_out = TAO_Objref_Out_T<mock_reference>;
 class mock_reference
 {
 public:
+  mock_reference () = delete;
   virtual ~mock_reference() = default;
 
   mock_reference (mock_reference const &) = default;
@@ -83,7 +84,6 @@ public:
   }
 
 private:
-  mock_reference () = delete;
 
   explicit inline mock_reference(int id)
     : id_(id)

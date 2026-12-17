@@ -20,14 +20,14 @@ class Util_Thread : public ACE_Task<ACE_NULL_SYNCH>
 public:
   Util_Thread (Task_State *,
                ACE_Thread_Manager *thr_mgr);
-
-  /// The thread entry point function.
-  int svc () override;
-
   Util_Thread (Util_Thread const &) = delete;
   Util_Thread (Util_Thread &&) = delete;
   Util_Thread &operator= (Util_Thread const &) = delete;
   Util_Thread &operator= (Util_Thread &&) = delete;
+
+  /// The thread entry point function.
+  int svc () override;
+
 
   /// Gets the number of computations the thread was able to perform.
   u_long get_number_of_computations ();

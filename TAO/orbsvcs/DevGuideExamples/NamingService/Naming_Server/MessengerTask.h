@@ -7,13 +7,13 @@
 class MessengerTask : public ACE_Task_Base
 {
 public:
-  MessengerTask ();
-  int svc () override;
-
+  MessengerTask();
   MessengerTask (MessengerTask const &) = delete;
   MessengerTask (MessengerTask &&) = delete;
   MessengerTask &operator= (MessengerTask const &) = delete;
   MessengerTask &operator= (MessengerTask &&) = delete;
+  int svc() override;
+
 
 private:
   CORBA::ORB_var const orb_;

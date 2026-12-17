@@ -18,11 +18,11 @@ public:
     : orb_ (CORBA::ORB::_duplicate (orb))
   {
   }
-
   Service_Shutdown_Functor (Service_Shutdown_Functor const &) = delete;
   Service_Shutdown_Functor (Service_Shutdown_Functor &&) = delete;
   Service_Shutdown_Functor &operator= (Service_Shutdown_Functor const &) = delete;
   Service_Shutdown_Functor &operator= (Service_Shutdown_Functor &&) = delete;
+
 
   void operator() (int which_signal) override
   {

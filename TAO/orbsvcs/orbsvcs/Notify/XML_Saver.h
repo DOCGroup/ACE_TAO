@@ -30,11 +30,11 @@ public:
   explicit XML_Saver (bool timestamp = true);
 
   ~XML_Saver () override;
-
   XML_Saver (XML_Saver const &) = delete;
   XML_Saver (XML_Saver &&) = delete;
   XML_Saver &operator= (XML_Saver const &) = delete;
   XML_Saver &operator= (XML_Saver &&) = delete;
+
 
   /// Open the output file.
   /// \param file_name the fully qualified file name

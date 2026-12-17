@@ -33,6 +33,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_MMAP_Memory_Pool_Options
 {
 public:
+  ACE_MMAP_Memory_Pool_Options (ACE_MMAP_Memory_Pool_Options const &) = delete;
+  ACE_MMAP_Memory_Pool_Options &operator= (ACE_MMAP_Memory_Pool_Options const &) = delete;
   enum
   {
     /**
@@ -114,9 +116,7 @@ public:
   bool install_signal_handler_;
 
 private:
-  ACE_MMAP_Memory_Pool_Options (ACE_MMAP_Memory_Pool_Options const &) = delete;
   ACE_MMAP_Memory_Pool_Options (ACE_MMAP_Memory_Pool_Options &&) = delete;
-  ACE_MMAP_Memory_Pool_Options &operator= (ACE_MMAP_Memory_Pool_Options const &) = delete;
   ACE_MMAP_Memory_Pool_Options &operator= (ACE_MMAP_Memory_Pool_Options &&) = delete;
 };
 
@@ -134,7 +134,6 @@ public:
   /// Initialize the pool.
   ACE_MMAP_Memory_Pool (ACE_TCHAR const *backing_store_name = nullptr,
                         OPTIONS const *options = nullptr);
-
   ~ACE_MMAP_Memory_Pool () override;
 
   /// Ask system for initial chunk of shared memory.
@@ -313,7 +312,6 @@ public:
   /// Initialize the pool.
   ACE_Lite_MMAP_Memory_Pool (ACE_TCHAR const *backing_store_name = nullptr,
                              OPTIONS const *options = nullptr);
-
   ~ACE_Lite_MMAP_Memory_Pool () override;
 
   /// Overwrite the default sync behavior with no-op

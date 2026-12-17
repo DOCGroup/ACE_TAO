@@ -83,12 +83,12 @@ private:
 class ACE_Export ACE_Notification_Queue
 {
 public:
-  ACE_Notification_Queue();
-  ~ACE_Notification_Queue();
   ACE_Notification_Queue (ACE_Notification_Queue const &) = delete;
   ACE_Notification_Queue (ACE_Notification_Queue &&) = delete;
   ACE_Notification_Queue &operator= (ACE_Notification_Queue const &) = delete;
   ACE_Notification_Queue &operator= (ACE_Notification_Queue &&) = delete;
+  ACE_Notification_Queue();
+  ~ACE_Notification_Queue();
 
   /**
    * @brief Pre-allocate resources in the queue

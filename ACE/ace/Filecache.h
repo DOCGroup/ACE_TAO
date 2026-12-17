@@ -83,14 +83,12 @@ public:
   ACE_Filecache_Handle (ACE_TCHAR const *filename,
                         int size,
                         ACE_Filecache_Flag mapit = ACE_MAPIT);
-
+  /// Closes any open handles, release acquired file.
+  ~ACE_Filecache_Handle ();
   ACE_Filecache_Handle (ACE_Filecache_Handle const &) = delete;
   ACE_Filecache_Handle (ACE_Filecache_Handle &&) = delete;
   ACE_Filecache_Handle &operator= (ACE_Filecache_Handle const &) = delete;
   ACE_Filecache_Handle &operator= (ACE_Filecache_Handle &&) = delete;
-
-  /// Closes any open handles, release acquired file.
-  ~ACE_Filecache_Handle ();
 
   /// Base address of memory mapped file.
   void *address () const;

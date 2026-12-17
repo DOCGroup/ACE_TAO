@@ -23,6 +23,10 @@
 class Logger : public ACE_Log_Msg_Callback
 {
 public:
+  Logger (Logger const &) = delete;
+  Logger (Logger &&) = delete;
+  Logger &operator= (Logger const &) = delete;
+  Logger &operator= (Logger &&) = delete;
   // Constructor sets whether we're testing "recursive" callback
   // logging!
   explicit Logger (bool be_recursive = true);
@@ -39,10 +43,6 @@ private:
   /// Flag for testing recursive callback logging.
   bool recursive_;
 
-  Logger (Logger const &) = delete;
-  Logger (Logger &&) = delete;
-  Logger &operator= (Logger const &) = delete;
-  Logger &operator= (Logger &&) = delete;
 };
 
 void

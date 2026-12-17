@@ -23,11 +23,11 @@ public:
   explicit ACEXML_Print_Handler (ACEXML_Char const *fileName);
 
   ~ACEXML_Print_Handler () override = default;
-
   ACEXML_Print_Handler (ACEXML_Print_Handler const &) = delete;
   ACEXML_Print_Handler (ACEXML_Print_Handler &&) = delete;
   ACEXML_Print_Handler &operator= (ACEXML_Print_Handler const &) = delete;
   ACEXML_Print_Handler &operator= (ACEXML_Print_Handler &&) = delete;
+
 
   /// @name Methods inherited from ACEXML_ContentHandler.
   /// @{

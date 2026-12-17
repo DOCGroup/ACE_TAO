@@ -25,9 +25,9 @@ namespace TAO
       : public Current_ORBInitializer_Base
     {
     public:
+      Current_ORBInitializer () = delete;
       explicit Current_ORBInitializer (ACE_TCHAR const *id);
 
-      Current_ORBInitializer () = delete;
       Current_ORBInitializer (Current_ORBInitializer const &) = delete;
       Current_ORBInitializer &operator= (Current_ORBInitializer const &) = delete;
       Current_ORBInitializer (Current_ORBInitializer &&) = delete;

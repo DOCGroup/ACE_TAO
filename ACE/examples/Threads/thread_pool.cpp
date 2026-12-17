@@ -35,11 +35,11 @@ public:
                int n_threads);
 
   ~Thread_Pool () override;
-
   Thread_Pool (Thread_Pool const &) = delete;
   Thread_Pool (Thread_Pool &&) = delete;
   Thread_Pool &operator= (Thread_Pool const &) = delete;
   Thread_Pool &operator= (Thread_Pool &&) = delete;
+
 
   /// Processes messages until a zero-length shutdown message is received.
   int svc () override;

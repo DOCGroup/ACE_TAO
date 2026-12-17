@@ -512,9 +512,9 @@ private:
 class TAO_IDL_FE_Export UTL_ScopeActiveIterator
 {
 public:
+  UTL_ScopeActiveIterator () = delete;
   // Operations.
 
-  UTL_ScopeActiveIterator () = delete;
   UTL_ScopeActiveIterator (UTL_Scope *s,
                            UTL_Scope::ScopeIterationKind ik);
 

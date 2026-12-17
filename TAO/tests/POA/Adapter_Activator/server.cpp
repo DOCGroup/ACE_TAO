@@ -33,7 +33,6 @@ class reference_counted_test_i :
 public:
   reference_counted_test_i (CORBA::ORB_ptr orb,
                             PortableServer::POA_ptr poa);
-
   reference_counted_test_i (reference_counted_test_i const &) = delete;
   reference_counted_test_i &operator= (reference_counted_test_i const &) = delete;
   reference_counted_test_i (reference_counted_test_i &&) = delete;
@@ -52,11 +51,11 @@ class Adapter_Activator : public PortableServer::AdapterActivator
 public:
   Adapter_Activator (PortableServer::POAManager_ptr poa_manager,
                      CORBA::ORB_ptr orb);
-
   Adapter_Activator (Adapter_Activator const &) = delete;
   Adapter_Activator &operator= (Adapter_Activator const &) = delete;
   Adapter_Activator (Adapter_Activator &&) = delete;
   Adapter_Activator &operator= (Adapter_Activator &&) = delete;
+
 
   CORBA::Boolean unknown_adapter (PortableServer::POA_ptr parent,
                                  char const *name) override;

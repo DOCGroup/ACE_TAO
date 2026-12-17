@@ -27,17 +27,16 @@ namespace TAO_FTRT {
   class TAO_FTRT_Export FTRT_ClientORB_Loader : public ACE_Service_Object
   {
   public:
-    FTRT_ClientORB_Loader ();
-
-    ~FTRT_ClientORB_Loader () override;
-
-    /// Initialize the TransactionDepth loader hooks.
-    int init (int argc, ACE_TCHAR *[]) override;
-
     FTRT_ClientORB_Loader (FTRT_ClientORB_Loader const &) = delete;
     FTRT_ClientORB_Loader &operator= (FTRT_ClientORB_Loader const &) = delete;
     FTRT_ClientORB_Loader (FTRT_ClientORB_Loader &&) = delete;
     FTRT_ClientORB_Loader &operator= (FTRT_ClientORB_Loader &&) = delete;
+    FTRT_ClientORB_Loader ();
+    ~FTRT_ClientORB_Loader () override;
+
+    /// Initialize the TransactionDepth loader hooks.
+    int init (int argc,
+      ACE_TCHAR *[]) override;
   };
 }
 

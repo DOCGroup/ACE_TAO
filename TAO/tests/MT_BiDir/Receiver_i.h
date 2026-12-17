@@ -12,6 +12,10 @@ class Receiver_i
 {
 public:
   Receiver_i () = default;
+  Receiver_i (Receiver_i const &) = delete;
+  Receiver_i (Receiver_i &&) = delete;
+  Receiver_i & operator= (Receiver_i const &) = delete;
+  Receiver_i & operator= (Receiver_i &&) = delete;
 
   /// Get the number of events that have been received, local method
   CORBA::Long get_event_count ();
@@ -19,10 +23,6 @@ public:
   /// The skeleton methods
   void receive_payload (Receiver::Payload const &payload) override;
 
-  Receiver_i (Receiver_i const &) = delete;
-  Receiver_i (Receiver_i &&) = delete;
-  Receiver_i & operator= (Receiver_i const &) = delete;
-  Receiver_i & operator= (Receiver_i &&) = delete;
 
 private:
   TAO_SYNCH_MUTEX mutex_;

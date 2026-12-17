@@ -22,7 +22,6 @@ namespace TAO
   {
   public:
     MIOP_Loader () = delete;
-
     /// Used to force the insertion of UIPMC_Factory in the service
     /// configurator.
     static int Initializer ();

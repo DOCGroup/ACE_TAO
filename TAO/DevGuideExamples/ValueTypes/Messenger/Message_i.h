@@ -17,11 +17,16 @@ public:
     char const *subject,
     char const *txt);
 
-  MessageImpl (
+  MessageImpl(
     ::Message::AddrList &address,
-    char const *user,
-    char const *subject,
-    char const *txt);
+    char const* user,
+    char const* subject,
+    char const* txt
+    );
+  MessageImpl (MessageImpl const &) = delete;
+  MessageImpl (MessageImpl &&) = delete;
+  MessageImpl &operator= (MessageImpl const &) = delete;
+  MessageImpl &operator= (MessageImpl &&) = delete;
 
   ::CORBA::ValueBase *_copy_value () override;
 
@@ -39,10 +44,6 @@ public:
 
   void print () override;
 
-  MessageImpl (MessageImpl const &) = delete;
-  MessageImpl (MessageImpl &&) = delete;
-  MessageImpl &operator= (MessageImpl const &) = delete;
-  MessageImpl &operator= (MessageImpl &&) = delete;
 
 protected:
   ~MessageImpl () override = default;

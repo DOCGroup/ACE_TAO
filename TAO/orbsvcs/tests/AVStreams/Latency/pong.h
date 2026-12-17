@@ -72,7 +72,6 @@ public:
   Ping_Send &operator= (Ping_Send const &) = delete;
   Ping_Send (Ping_Send &&) = delete;
   Ping_Send &operator= (Ping_Send &&) = delete;
-
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 

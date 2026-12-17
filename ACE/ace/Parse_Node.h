@@ -40,6 +40,10 @@ class ACE_Service_Type;
 class ACE_Parse_Node
 {
 public:
+  ACE_Parse_Node (ACE_Parse_Node &&) = delete;
+  ACE_Parse_Node &operator= (ACE_Parse_Node &&) = delete;
+  ACE_Parse_Node (ACE_Parse_Node const &) = delete;
+  ACE_Parse_Node &operator= (ACE_Parse_Node const &) = delete;
   ACE_Parse_Node ();
   explicit ACE_Parse_Node (ACE_TCHAR const *name);
   virtual ~ACE_Parse_Node ();
@@ -62,12 +66,6 @@ public:
 private:
   ACE_TCHAR const *name_ {};
   ACE_Parse_Node *next_ {};
-
-private:
-  ACE_Parse_Node (ACE_Parse_Node const &) = delete;
-  ACE_Parse_Node (ACE_Parse_Node &&) = delete;
-  ACE_Parse_Node &operator= (ACE_Parse_Node const &) = delete;
-  ACE_Parse_Node &operator= (ACE_Parse_Node &&) = delete;
 };
 
 /**
@@ -82,6 +80,10 @@ private:
 class ACE_Suspend_Node : public ACE_Parse_Node
 {
 public:
+  ACE_Suspend_Node (ACE_Suspend_Node &&) = delete;
+  ACE_Suspend_Node &operator= (ACE_Suspend_Node &&) = delete;
+  ACE_Suspend_Node (ACE_Suspend_Node const &) = delete;
+  ACE_Suspend_Node &operator= (ACE_Suspend_Node const &) = delete;
   explicit ACE_Suspend_Node (ACE_TCHAR const *name);
   ~ACE_Suspend_Node () override;
 
@@ -92,12 +94,6 @@ public:
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
-
-private:
-  ACE_Suspend_Node (ACE_Suspend_Node const &) = delete;
-  ACE_Suspend_Node (ACE_Suspend_Node &&) = delete;
-  ACE_Suspend_Node &operator= (ACE_Suspend_Node const &) = delete;
-  ACE_Suspend_Node &operator= (ACE_Suspend_Node &&) = delete;
 };
 
 /**
@@ -112,6 +108,10 @@ private:
 class ACE_Resume_Node : public ACE_Parse_Node
 {
 public:
+  ACE_Resume_Node (ACE_Resume_Node &&) = delete;
+  ACE_Resume_Node &operator= (ACE_Resume_Node &&) = delete;
+  ACE_Resume_Node (ACE_Resume_Node const &) = delete;
+  ACE_Resume_Node &operator= (ACE_Resume_Node const &) = delete;
   explicit ACE_Resume_Node (ACE_TCHAR const *name);
   ~ACE_Resume_Node () override;
 
@@ -122,12 +122,6 @@ public:
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
-
-private:
-  ACE_Resume_Node (ACE_Resume_Node const &) = delete;
-  ACE_Resume_Node (ACE_Resume_Node &&) = delete;
-  ACE_Resume_Node &operator= (ACE_Resume_Node const &) = delete;
-  ACE_Resume_Node &operator= (ACE_Resume_Node &&) = delete;
 };
 
 /**
@@ -142,6 +136,10 @@ private:
 class ACE_Remove_Node : public ACE_Parse_Node
 {
 public:
+  ACE_Remove_Node (ACE_Remove_Node &&) = delete;
+  ACE_Remove_Node &operator= (ACE_Remove_Node &&) = delete;
+  ACE_Remove_Node (ACE_Remove_Node const &) = delete;
+  ACE_Remove_Node &operator= (ACE_Remove_Node const &) = delete;
   explicit ACE_Remove_Node (ACE_TCHAR const *name);
   ~ACE_Remove_Node () override;
 
@@ -152,12 +150,6 @@ public:
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
-
-private:
-  ACE_Remove_Node (ACE_Remove_Node const &) = delete;
-  ACE_Remove_Node (ACE_Remove_Node &&) = delete;
-  ACE_Remove_Node &operator= (ACE_Remove_Node const &) = delete;
-  ACE_Remove_Node &operator= (ACE_Remove_Node &&) = delete;
 };
 
 /**
@@ -172,6 +164,10 @@ private:
 class ACE_Static_Node : public ACE_Parse_Node
 {
 public:
+  ACE_Static_Node (ACE_Static_Node &&) = delete;
+  ACE_Static_Node &operator= (ACE_Static_Node &&) = delete;
+  ACE_Static_Node (ACE_Static_Node const &) = delete;
+  ACE_Static_Node &operator= (ACE_Static_Node const &) = delete;
   explicit ACE_Static_Node (ACE_TCHAR const *name, ACE_TCHAR *params = nullptr);
   ~ACE_Static_Node () override;
 
@@ -189,12 +185,6 @@ public:
 private:
   /// "Command-line" parameters.
   ACE_TCHAR *parameters_;
-
-private:
-  ACE_Static_Node (ACE_Static_Node const &) = delete;
-  ACE_Static_Node (ACE_Static_Node &&) = delete;
-  ACE_Static_Node &operator= (ACE_Static_Node const &) = delete;
-  ACE_Static_Node &operator= (ACE_Static_Node &&) = delete;
 };
 
 class ACE_Service_Type_Factory;
@@ -211,8 +201,11 @@ class ACE_Service_Type_Factory;
 class ACE_Dynamic_Node : public ACE_Static_Node
 {
 public:
+  ACE_Dynamic_Node (ACE_Dynamic_Node &&) = delete;
+  ACE_Dynamic_Node &operator= (ACE_Dynamic_Node &&) = delete;
+  ACE_Dynamic_Node (ACE_Dynamic_Node const &) = delete;
+  ACE_Dynamic_Node &operator= (ACE_Dynamic_Node const &) = delete;
   ACE_Dynamic_Node (ACE_Service_Type_Factory const *, ACE_TCHAR *params);
-
   ~ACE_Dynamic_Node () override;
 
   //  virtual const ACE_Service_Type *record () const;
@@ -227,12 +220,6 @@ public:
 private:
   /// Pointer to a descriptor that describes this node.
   std::unique_ptr<ACE_Service_Type_Factory const> factory_;
-
-private:
-  ACE_Dynamic_Node (ACE_Dynamic_Node const &) = delete;
-  ACE_Dynamic_Node (ACE_Dynamic_Node &&) = delete;
-  ACE_Dynamic_Node &operator= (ACE_Dynamic_Node const &) = delete;
-  ACE_Dynamic_Node &operator= (ACE_Dynamic_Node &&) = delete;
 };
 
 /**
@@ -247,6 +234,10 @@ private:
 class ACE_Stream_Node : public ACE_Parse_Node
 {
 public:
+  ACE_Stream_Node (ACE_Stream_Node &&) = delete;
+  ACE_Stream_Node &operator= (ACE_Stream_Node &&) = delete;
+  ACE_Stream_Node (ACE_Stream_Node const &) = delete;
+  ACE_Stream_Node &operator= (ACE_Stream_Node const &) = delete;
   ACE_Stream_Node (ACE_Static_Node const *, ACE_Parse_Node const *);
   ~ACE_Stream_Node () override;
 
@@ -262,12 +253,6 @@ private:
   /// Linked list of modules that are part of the stream.
   ACE_Static_Node const *node_;
   ACE_Parse_Node const *mods_;
-
-private:
-  ACE_Stream_Node (ACE_Stream_Node const &) = delete;
-  ACE_Stream_Node (ACE_Stream_Node &&) = delete;
-  ACE_Stream_Node &operator= (ACE_Stream_Node const &) = delete;
-  ACE_Stream_Node &operator= (ACE_Stream_Node &&) = delete;
 };
 
 /**
@@ -281,6 +266,10 @@ private:
 class ACE_Dummy_Node : public ACE_Parse_Node
 {
 public:
+  ACE_Dummy_Node (ACE_Dummy_Node &&) = delete;
+  ACE_Dummy_Node &operator= (ACE_Dummy_Node &&) = delete;
+  ACE_Dummy_Node (ACE_Dummy_Node const &) = delete;
+  ACE_Dummy_Node &operator= (ACE_Dummy_Node const &) = delete;
   ACE_Dummy_Node (ACE_Static_Node const *, ACE_Parse_Node const *);
   ~ACE_Dummy_Node () override;
 
@@ -296,12 +285,6 @@ private:
   /// Linked list of modules that we're dealing with.
   ACE_Static_Node const *node_;
   ACE_Parse_Node const *mods_;
-
-private:
-  ACE_Dummy_Node (ACE_Dummy_Node const &) = delete;
-  ACE_Dummy_Node (ACE_Dummy_Node &&) = delete;
-  ACE_Dummy_Node &operator= (ACE_Dummy_Node const &) = delete;
-  ACE_Dummy_Node &operator= (ACE_Dummy_Node &&) = delete;
 };
 
 /**
@@ -316,6 +299,10 @@ private:
 class ACE_Location_Node
 {
 public:
+  ACE_Location_Node (ACE_Location_Node &&) = delete;
+  ACE_Location_Node &operator= (ACE_Location_Node &&) = delete;
+  ACE_Location_Node (ACE_Location_Node const &) = delete;
+  ACE_Location_Node &operator= (ACE_Location_Node const &) = delete;
   ACE_Location_Node ();
   ACE_DLL const &dll ();
   ACE_TCHAR const *pathname () const;
@@ -355,12 +342,6 @@ protected:
 
   /// Symbol that we've obtained from the shared library.
   void *symbol_ {};
-
-private:
-  ACE_Location_Node (ACE_Location_Node const &) = delete;
-  ACE_Location_Node (ACE_Location_Node &&) = delete;
-  ACE_Location_Node &operator= (ACE_Location_Node const &) = delete;
-  ACE_Location_Node &operator= (ACE_Location_Node &&) = delete;
 };
 
 /**
@@ -375,6 +356,10 @@ private:
 class ACE_Object_Node : public ACE_Location_Node
 {
 public:
+  ACE_Object_Node (ACE_Object_Node &&) = delete;
+  ACE_Object_Node &operator= (ACE_Object_Node &&) = delete;
+  ACE_Object_Node (ACE_Object_Node const &) = delete;
+  ACE_Object_Node &operator= (ACE_Object_Node const &) = delete;
   ACE_Object_Node (ACE_TCHAR const *pathname, ACE_TCHAR const *obj_name);
   void *symbol (ACE_Service_Gestalt *config,
                         int &yyerrno,
@@ -390,12 +375,6 @@ public:
 private:
   /// Name of the object that we're parsing.
   ACE_TCHAR const *object_name_;
-
-private:
-  ACE_Object_Node (ACE_Object_Node const &) = delete;
-  ACE_Object_Node (ACE_Object_Node &&) = delete;
-  ACE_Object_Node &operator= (ACE_Object_Node const &) = delete;
-  ACE_Object_Node &operator= (ACE_Object_Node &&) = delete;
 };
 
 /**
@@ -410,6 +389,10 @@ private:
 class ACE_Function_Node : public ACE_Location_Node
 {
 public:
+  ACE_Function_Node (ACE_Function_Node &&) = delete;
+  ACE_Function_Node &operator= (ACE_Function_Node &&) = delete;
+  ACE_Function_Node (ACE_Function_Node const &) = delete;
+  ACE_Function_Node &operator= (ACE_Function_Node const &) = delete;
   ACE_Function_Node (ACE_TCHAR const *pathname, ACE_TCHAR const *func_name);
   void *symbol (ACE_Service_Gestalt *config,
                         int &yyerrno,
@@ -445,12 +428,6 @@ private:
 private:
   /// Name of the function that we're parsing.
   ACE_TCHAR const *function_name_;
-
-private:
-  ACE_Function_Node (ACE_Function_Node const &) = delete;
-  ACE_Function_Node (ACE_Function_Node &&) = delete;
-  ACE_Function_Node &operator= (ACE_Function_Node const &) = delete;
-  ACE_Function_Node &operator= (ACE_Function_Node &&) = delete;
 };
 
 /**
@@ -467,6 +444,10 @@ private:
 class ACE_Static_Function_Node : public ACE_Location_Node
 {
 public:
+  ACE_Static_Function_Node (ACE_Static_Function_Node &&) = delete;
+  ACE_Static_Function_Node &operator= (ACE_Static_Function_Node &&) = delete;
+  ACE_Static_Function_Node (ACE_Static_Function_Node const &) = delete;
+  ACE_Static_Function_Node &operator= (ACE_Static_Function_Node const &) = delete;
   explicit ACE_Static_Function_Node (ACE_TCHAR const *func_name);
   void *symbol (ACE_Service_Gestalt *config,
                         int &yyerrno,
@@ -482,12 +463,6 @@ public:
 private:
   /// Name of the function that we're parsing.
   ACE_TCHAR const *function_name_;
-
-private:
-  ACE_Static_Function_Node (ACE_Static_Function_Node const &) = delete;
-  ACE_Static_Function_Node (ACE_Static_Function_Node &&) = delete;
-  ACE_Static_Function_Node &operator= (ACE_Static_Function_Node const &) = delete;
-  ACE_Static_Function_Node &operator= (ACE_Static_Function_Node &&) = delete;
 };
 
 /// A helper class used to safely register dynamic services, which may contains
@@ -496,11 +471,14 @@ private:
 class ACE_Service_Type_Factory
 {
 public:
+  ACE_Service_Type_Factory (ACE_Service_Type_Factory &&) = delete;
+  ACE_Service_Type_Factory &operator= (ACE_Service_Type_Factory &&) = delete;
+  ACE_Service_Type_Factory (ACE_Service_Type_Factory const &) = delete;
+  ACE_Service_Type_Factory &operator= (ACE_Service_Type_Factory const &) = delete;
   ACE_Service_Type_Factory (ACE_TCHAR const *name,
                             int type,
                             ACE_Location_Node *location,
                             bool active);
-
   ~ACE_Service_Type_Factory ();
 
   ACE_Service_Type *make_service_type (ACE_Service_Gestalt *pcfg) const;
@@ -509,13 +487,6 @@ public:
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
-
-private:
-  /// Prevent copying and moving.
-  ACE_Service_Type_Factory (ACE_Service_Type_Factory const &) = delete;
-  ACE_Service_Type_Factory (ACE_Service_Type_Factory &&) = delete;
-  ACE_Service_Type_Factory &operator= (ACE_Service_Type_Factory const &) = delete;
-  ACE_Service_Type_Factory &operator= (ACE_Service_Type_Factory &&) = delete;
 
 private:
   ACE_TString name_;

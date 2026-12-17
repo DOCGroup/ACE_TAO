@@ -32,13 +32,12 @@ class TAO_Notify_Serv_Export TAO_CosNotify_Service : public TAO_Notify_Service
 {
 public:
   TAO_CosNotify_Service ();
-
   ~TAO_CosNotify_Service () override;
-
   TAO_CosNotify_Service (TAO_CosNotify_Service const &) = delete;
   TAO_CosNotify_Service (TAO_CosNotify_Service &&) = delete;
   TAO_CosNotify_Service &operator= (TAO_CosNotify_Service const &) = delete;
   TAO_CosNotify_Service &operator= (TAO_CosNotify_Service &&) = delete;
+
 
   /// Init the service from configurator
   int init (int argc, ACE_TCHAR *argv[]) override;

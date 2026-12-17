@@ -25,11 +25,11 @@ class TAO_Notify_ThreadPool_Consumer
 {
 public:
   explicit TAO_Notify_ThreadPool_Consumer (TAO_Notify_ORB_Objects& orb_objects);
-
   TAO_Notify_ThreadPool_Consumer (TAO_Notify_ThreadPool_Consumer const&) = delete;
   TAO_Notify_ThreadPool_Consumer (TAO_Notify_ThreadPool_Consumer&&) = delete;
   TAO_Notify_ThreadPool_Consumer& operator= (TAO_Notify_ThreadPool_Consumer const&) = delete;
   TAO_Notify_ThreadPool_Consumer& operator= (TAO_Notify_ThreadPool_Consumer&&) = delete;
+
 
   /// Init
   void init (PortableServer::POA_ptr poa,

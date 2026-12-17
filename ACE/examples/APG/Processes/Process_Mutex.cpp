@@ -12,11 +12,11 @@ public:
   {
     ACE_TRACE ("GResourceUser::GResourceUser");
   }
-
   GResourceUser (GResourceUser const &) = delete;
   GResourceUser (GResourceUser &&) = delete;
   GResourceUser &operator= (GResourceUser const &) = delete;
   GResourceUser &operator= (GResourceUser &&) = delete;
+
 
   void run ()
   {

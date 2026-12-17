@@ -19,11 +19,11 @@ public:
     : orb_ (CORBA::ORB::_duplicate (orb))
   {
   }
-  ~OrbTask () override = default;
   OrbTask (OrbTask const &) = delete;
   OrbTask &operator= (OrbTask const &) = delete;
   OrbTask (OrbTask &&) = delete;
   OrbTask &operator= (OrbTask &&) = delete;
+  ~OrbTask () override = default;
 
   int svc () override
   {

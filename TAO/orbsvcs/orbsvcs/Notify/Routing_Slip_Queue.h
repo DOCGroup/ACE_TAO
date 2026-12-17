@@ -55,8 +55,8 @@ namespace TAO_Notify
     ~Routing_Slip_Queue () = default;
 
     Routing_Slip_Queue (Routing_Slip_Queue const &) = delete;
-    Routing_Slip_Queue (Routing_Slip_Queue &&) = delete;
     Routing_Slip_Queue &operator= (Routing_Slip_Queue const &) = delete;
+    Routing_Slip_Queue (Routing_Slip_Queue &&) = delete;
     Routing_Slip_Queue &operator= (Routing_Slip_Queue &&) = delete;
 
     /**

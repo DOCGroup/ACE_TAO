@@ -42,8 +42,11 @@ class TAO_IORInterceptor_Adapter_Impl
   : public TAO_IORInterceptor_Adapter
 {
 public:
+  TAO_IORInterceptor_Adapter_Impl (TAO_IORInterceptor_Adapter_Impl const &) = delete;
+  TAO_IORInterceptor_Adapter_Impl &operator= (TAO_IORInterceptor_Adapter_Impl const &) = delete;
+  TAO_IORInterceptor_Adapter_Impl (TAO_IORInterceptor_Adapter_Impl &&) = delete;
+  TAO_IORInterceptor_Adapter_Impl &operator= (TAO_IORInterceptor_Adapter_Impl &&) = delete;
   TAO_IORInterceptor_Adapter_Impl () = default;
-
   ~TAO_IORInterceptor_Adapter_Impl () override = default;
 
   void add_interceptor (
@@ -68,11 +71,6 @@ public:
   void adapter_manager_state_changed (
       char const *id,
       PortableInterceptor::AdapterState state) override;
-
-  TAO_IORInterceptor_Adapter_Impl (TAO_IORInterceptor_Adapter_Impl const &) = delete;
-  TAO_IORInterceptor_Adapter_Impl &operator= (TAO_IORInterceptor_Adapter_Impl const &) = delete;
-  TAO_IORInterceptor_Adapter_Impl (TAO_IORInterceptor_Adapter_Impl &&) = delete;
-  TAO_IORInterceptor_Adapter_Impl &operator= (TAO_IORInterceptor_Adapter_Impl &&) = delete;
 
 private:
   /// List of IOR interceptors maintained

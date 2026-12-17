@@ -34,10 +34,6 @@ namespace ACE_TMCast
       q_.lock ();
     }
 
-    MessageQueueAutoLock (MessageQueueAutoLock const&) = delete;
-    MessageQueueAutoLock (MessageQueueAutoLock&&) = delete;
-    MessageQueueAutoLock& operator= (MessageQueueAutoLock const&) = delete;
-    MessageQueueAutoLock& operator= (MessageQueueAutoLock&&) = delete;
 
     void
     unlock ()
@@ -53,6 +49,10 @@ namespace ACE_TMCast
     {
       this->unlock ();
     }
+    MessageQueueAutoLock (MessageQueueAutoLock const&) = delete;
+    MessageQueueAutoLock (MessageQueueAutoLock&&) = delete;
+    MessageQueueAutoLock& operator= (MessageQueueAutoLock const&) = delete;
+    MessageQueueAutoLock& operator= (MessageQueueAutoLock&&) = delete;
 
   private:
     MessageQueue& q_;

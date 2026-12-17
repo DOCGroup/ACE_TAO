@@ -69,12 +69,12 @@ do {\
 class ACE_Test_Output
 {
 public:
-  ACE_Test_Output () = default;
-  ~ACE_Test_Output () = default;
   ACE_Test_Output (ACE_Test_Output const &) = delete;
   ACE_Test_Output (ACE_Test_Output &&) = delete;
   ACE_Test_Output &operator= (ACE_Test_Output const &) = delete;
   ACE_Test_Output &operator= (ACE_Test_Output &&) = delete;
+  ACE_Test_Output () = default;
+  ~ACE_Test_Output () = default;
   int set_output (ACE_TCHAR const *filename, bool append = false);
   std::ofstream *output_file ();
   void close ();

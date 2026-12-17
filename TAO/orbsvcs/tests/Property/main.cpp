@@ -19,13 +19,13 @@ public:
   /// Allows the iterator tester to access this tester's PropertySet.
   friend class TAO_PropertyNamesIterator_Tester;
 
-  TAO_PropertySet_Tester () = default;
-
-  ~TAO_PropertySet_Tester () = default;
   TAO_PropertySet_Tester (TAO_PropertySet_Tester const&) = delete;
   TAO_PropertySet_Tester& operator= (TAO_PropertySet_Tester const&) = delete;
   TAO_PropertySet_Tester (TAO_PropertySet_Tester&&) = delete;
   TAO_PropertySet_Tester& operator= (TAO_PropertySet_Tester&&) = delete;
+  TAO_PropertySet_Tester () = default;
+
+  ~TAO_PropertySet_Tester () = default;
 
   /// Defines a char, short, long, float, and string property.
   int test_define_property ();
@@ -60,15 +60,15 @@ private:
 class TAO_PropertyNamesIterator_Tester
 {
 public:
+  TAO_PropertyNamesIterator_Tester (TAO_PropertyNamesIterator_Tester const&) = delete;
+  TAO_PropertyNamesIterator_Tester& operator= (TAO_PropertyNamesIterator_Tester const&) = delete;
+  TAO_PropertyNamesIterator_Tester (TAO_PropertyNamesIterator_Tester&&) = delete;
+  TAO_PropertyNamesIterator_Tester& operator= (TAO_PropertyNamesIterator_Tester&&) = delete;
   /// Creates a names iterator from the PropertySet tester.
   explicit TAO_PropertyNamesIterator_Tester (
     TAO_PropertySet_Tester &propertyset_tester);
 
   ~TAO_PropertyNamesIterator_Tester () = default;
-  TAO_PropertyNamesIterator_Tester (TAO_PropertyNamesIterator_Tester const&) = delete;
-  TAO_PropertyNamesIterator_Tester& operator= (TAO_PropertyNamesIterator_Tester const&) = delete;
-  TAO_PropertyNamesIterator_Tester (TAO_PropertyNamesIterator_Tester&&) = delete;
-  TAO_PropertyNamesIterator_Tester& operator= (TAO_PropertyNamesIterator_Tester&&) = delete;
 
   /// Advances through all names in the PropertySet and prints them.
   int test_next_one ();

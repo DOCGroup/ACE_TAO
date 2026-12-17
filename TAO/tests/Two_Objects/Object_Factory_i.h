@@ -14,15 +14,15 @@ class Object_Factory_i
 public:
   Object_Factory_i (CORBA::ORB_ptr const orb,
                     CORBA::ULong const len);
+  Object_Factory_i (Object_Factory_i const &) = delete;
+  Object_Factory_i (Object_Factory_i &&) = delete;
+  Object_Factory_i & operator= (Object_Factory_i const &) = delete;
+  Object_Factory_i & operator= (Object_Factory_i &&) = delete;
 
   Two_Objects_Test::First_ptr create_first () override;
 
   Two_Objects_Test::Second_ptr create_second () override;
 
-  Object_Factory_i (Object_Factory_i const &) = delete;
-  Object_Factory_i (Object_Factory_i &&) = delete;
-  Object_Factory_i & operator= (Object_Factory_i const &) = delete;
-  Object_Factory_i & operator= (Object_Factory_i &&) = delete;
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

@@ -12,16 +12,16 @@
 class ServerApp : public TestAppBase
 {
   public:
+    ServerApp (ServerApp const &) = delete;
+    ServerApp (ServerApp &&) = delete;
+    ServerApp & operator= (ServerApp const &) = delete;
+    ServerApp & operator= (ServerApp &&) = delete;
     ServerApp();
     ~ServerApp() override = default;
 
   protected:
     int run_i(int argc, ACE_TCHAR* argv[]) override;
 
-    ServerApp (ServerApp const &) = delete;
-    ServerApp (ServerApp &&) = delete;
-    ServerApp & operator= (ServerApp const &) = delete;
-    ServerApp & operator= (ServerApp &&) = delete;
 
   private:
     /// These are all called, in order, by the run_i() method.

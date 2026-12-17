@@ -27,13 +27,8 @@ class AMH_Servant;
 class Base_Server
 {
 public:
-  Base_Server (Base_Server const &) = delete;
-  Base_Server (Base_Server &&) = delete;
-  Base_Server &operator= (Base_Server const &) = delete;
-  Base_Server &operator= (Base_Server &&) = delete;
 
   Base_Server (int &argc, ACE_TCHAR **argv);
-
   //    Is there any reason to make the destructor virtual?  Will you
   //    ever be destroying a derived class through a pointer to
   //    Base_Server?
@@ -45,6 +40,10 @@ public:
   // derived-class though this classes ptr, we are still safe.  The
   // short answer to your question is : I don't know. :)
   virtual ~Base_Server () = default;
+  Base_Server (Base_Server const &) = delete;
+  Base_Server (Base_Server &&) = delete;
+  Base_Server &operator= (Base_Server const &) = delete;
+  Base_Server &operator= (Base_Server &&) = delete;
 
   // Just parse the command line for the output-file (-o) option.
   // return -1 if -o option is not present

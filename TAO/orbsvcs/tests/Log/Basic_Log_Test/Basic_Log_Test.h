@@ -20,11 +20,11 @@ class BasicLog_Test
   BasicLog_Test () = default;
 
   ~BasicLog_Test();
+  BasicLog_Test (BasicLog_Test &&) = delete;
+  BasicLog_Test &operator= (BasicLog_Test &&) = delete;
 
   BasicLog_Test (BasicLog_Test const &) = delete;
-  BasicLog_Test (BasicLog_Test &&) = delete;
   BasicLog_Test &operator= (BasicLog_Test const &) = delete;
-  BasicLog_Test &operator= (BasicLog_Test &&) = delete;
 
   int init (int argc, ACE_TCHAR *argv[]);
 

@@ -10,11 +10,11 @@ namespace CosNotifyCommImpl
   class StructuredPushConsumer : public virtual POA_CosNotifyComm::StructuredPushConsumer
   {
   public:
-    StructuredPushConsumer () = default;
     StructuredPushConsumer (StructuredPushConsumer const&) = delete;
     StructuredPushConsumer (StructuredPushConsumer&&) = delete;
     StructuredPushConsumer& operator= (StructuredPushConsumer const&) = delete;
     StructuredPushConsumer& operator= (StructuredPushConsumer&&) = delete;
+    StructuredPushConsumer () = default;
     ~StructuredPushConsumer () override = default;
 
     void push_structured_event (CosNotification::StructuredEvent const& event) override

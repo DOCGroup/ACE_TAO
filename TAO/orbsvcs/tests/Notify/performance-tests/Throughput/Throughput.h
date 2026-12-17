@@ -59,11 +59,11 @@ class Throughput_StructuredPushConsumer
 {
 public:
   explicit Throughput_StructuredPushConsumer (Notify_Throughput& test_client);
-
   Throughput_StructuredPushConsumer (Throughput_StructuredPushConsumer const&) = delete;
   Throughput_StructuredPushConsumer (Throughput_StructuredPushConsumer&&) = delete;
   Throughput_StructuredPushConsumer& operator= (Throughput_StructuredPushConsumer const&) = delete;
   Throughput_StructuredPushConsumer& operator= (Throughput_StructuredPushConsumer&&) = delete;
+
 
   /// @name StructuredPushConsumer operations
   /// @{
@@ -102,11 +102,11 @@ public:
   explicit Throughput_StructuredPushSupplier (Notify_Throughput& test_client);
 
   ~Throughput_StructuredPushSupplier () override = default;
-
   Throughput_StructuredPushSupplier (Throughput_StructuredPushSupplier const&) = delete;
   Throughput_StructuredPushSupplier (Throughput_StructuredPushSupplier&&) = delete;
   Throughput_StructuredPushSupplier& operator= (Throughput_StructuredPushSupplier const&) = delete;
   Throughput_StructuredPushSupplier& operator= (Throughput_StructuredPushSupplier&&) = delete;
+
 
   /// @name ACE_Task_Base operations
   /// @{
@@ -141,12 +141,12 @@ public:
   /// @{
   Notify_Throughput ();
   ~Notify_Throughput () override;
-  /// @}
-
   Notify_Throughput (Notify_Throughput const&) = delete;
   Notify_Throughput (Notify_Throughput&&) = delete;
   Notify_Throughput& operator= (Notify_Throughput const&) = delete;
   Notify_Throughput& operator= (Notify_Throughput&&) = delete;
+  /// @}
+
 
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
 

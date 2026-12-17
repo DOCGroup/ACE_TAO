@@ -39,6 +39,7 @@ class TAO_CodecFactory
     public virtual ::CORBA::LocalObject
 {
 public:
+  TAO_CodecFactory () = delete;
   explicit TAO_CodecFactory (TAO_ORB_Core * orb_core);
 
   /// Create a Coder/Decoder for the given type of encoding.
@@ -47,7 +48,6 @@ public:
   /// Create a Coder/Decoder for the given type of encoding and codesets.
   IOP::Codec_ptr create_codec_with_codesets (IOP::Encoding_1_2 const& enc) override;
 
-  TAO_CodecFactory () = delete;
   TAO_CodecFactory (TAO_CodecFactory const &) = delete;
   TAO_CodecFactory &operator= (TAO_CodecFactory const &) = delete;
   TAO_CodecFactory (TAO_CodecFactory &&) = delete;

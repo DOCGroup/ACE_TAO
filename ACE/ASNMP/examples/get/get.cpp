@@ -36,6 +36,9 @@
 class getapp
 {
 public:
+  getapp (getapp &&) = delete;
+  getapp &operator= (getapp const &) = delete;
+  getapp &operator= (getapp &&) = delete;
   getapp (int argc, char **argv); // process command line args
   bool valid () const;            // verify transaction can proceed
   int run ();                     // issue transaction
@@ -43,9 +46,6 @@ public:
 
 private:
   getapp (getapp const &) = delete;
-  getapp (getapp &&) = delete;
-  getapp &operator= (getapp const &) = delete;
-  getapp &operator= (getapp &&) = delete;
 
   UdpAddress address_;
   Pdu pdu_;                                // construct a request Pdu

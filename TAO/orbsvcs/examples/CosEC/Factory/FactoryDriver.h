@@ -29,12 +29,12 @@ class FactoryDriver
 {
  public:
   explicit FactoryDriver (ACE_TCHAR const *factory = ACE_TEXT ("CosEC_Factory"));
+
+  ~FactoryDriver () = default;
   FactoryDriver (FactoryDriver const &) = delete;
   FactoryDriver (FactoryDriver &&) = delete;
   FactoryDriver &operator= (FactoryDriver const &) = delete;
   FactoryDriver &operator= (FactoryDriver &&) = delete;
-
-  ~FactoryDriver () = default;
 
   /// Start the driver.
   int start (int argc, ACE_TCHAR *argv []);

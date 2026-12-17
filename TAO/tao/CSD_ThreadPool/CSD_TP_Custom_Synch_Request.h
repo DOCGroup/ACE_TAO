@@ -38,11 +38,11 @@ namespace TAO
     class TAO_CSD_TP_Export TP_Custom_Synch_Request : public TP_Custom_Request
     {
     public:
+      TP_Custom_Synch_Request () = delete;
       TP_Custom_Synch_Request(TP_Custom_Request_Operation* op,
                               TP_Servant_State*            servant_state);
 
       ~TP_Custom_Synch_Request() override = default;
-      TP_Custom_Synch_Request () = delete;
       TP_Custom_Synch_Request (TP_Custom_Synch_Request const &) = delete;
       TP_Custom_Synch_Request &operator= (TP_Custom_Synch_Request const &) = delete;
       TP_Custom_Synch_Request (TP_Custom_Synch_Request &&) = delete;

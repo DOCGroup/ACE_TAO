@@ -17,7 +17,6 @@ public:
   AST_StructureFwd &operator= (AST_StructureFwd &&) = delete;
   AST_StructureFwd (AST_Structure *full_defn,
                     UTL_ScopedName *n);
-
   ~AST_StructureFwd () override;
 
   AST_Structure *full_definition ();

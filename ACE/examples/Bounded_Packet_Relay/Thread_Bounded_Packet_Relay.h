@@ -64,12 +64,12 @@ public:
                              std::string const &text,
                              int logging = 0);
 
+
+  ~Text_Input_Device_Wrapper () override = default;
   Text_Input_Device_Wrapper (Text_Input_Device_Wrapper const &) = delete;
   Text_Input_Device_Wrapper (Text_Input_Device_Wrapper &&) = delete;
   Text_Input_Device_Wrapper &operator= (Text_Input_Device_Wrapper const &) = delete;
   Text_Input_Device_Wrapper &operator= (Text_Input_Device_Wrapper &&) = delete;
-
-  ~Text_Input_Device_Wrapper () override = default;
 
   /**
    * Modifies device settings based on passed pointer to a u_long.
@@ -114,11 +114,11 @@ public:
                       PRINT_MSGS_RCVD = 4};
 
   explicit Text_Output_Device_Wrapper (int logging = 0);
-
   Text_Output_Device_Wrapper (Text_Output_Device_Wrapper const &) = delete;
   Text_Output_Device_Wrapper (Text_Output_Device_Wrapper &&) = delete;
   Text_Output_Device_Wrapper &operator= (Text_Output_Device_Wrapper const &) = delete;
   Text_Output_Device_Wrapper &operator= (Text_Output_Device_Wrapper &&) = delete;
+
 
   /// @name Command-accessible entry points
   /// @{
@@ -158,13 +158,11 @@ public:
   User_Input_Task (Bounded_Packet_Relay *relay,
                    Thread_Timer_Queue *queue,
                    Thread_Bounded_Packet_Relay_Driver &timer_queue_driver);
-
+  ~User_Input_Task () override;
   User_Input_Task (User_Input_Task const &) = delete;
   User_Input_Task (User_Input_Task &&) = delete;
   User_Input_Task &operator= (User_Input_Task const &) = delete;
   User_Input_Task &operator= (User_Input_Task &&) = delete;
-
-  ~User_Input_Task () override;
 
   /// This method runs the event loop in the new thread.
   int svc () override;
@@ -284,12 +282,12 @@ public:
                 Thread_Timer_Queue &queue,
                 Thread_Bounded_Packet_Relay_Driver &driver);
 
+
+  ~Send_Handler () override = default;
   Send_Handler (Send_Handler const &) = delete;
   Send_Handler (Send_Handler &&) = delete;
   Send_Handler &operator= (Send_Handler const &) = delete;
   Send_Handler &operator= (Send_Handler &&) = delete;
-
-  ~Send_Handler () override = default;
 
   /// Call back hook.
   int handle_timeout (ACE_Time_Value const &current_time,
@@ -330,12 +328,12 @@ public:
                        Thread_Timer_Queue &queue,
                        Thread_Bounded_Packet_Relay_Driver &driver);
 
+
+  ~Termination_Handler () override = default;
   Termination_Handler (Termination_Handler const &) = delete;
   Termination_Handler (Termination_Handler &&) = delete;
   Termination_Handler &operator= (Termination_Handler const &) = delete;
   Termination_Handler &operator= (Termination_Handler &&) = delete;
-
-  ~Termination_Handler () override = default;
 
   /// Call back hook.
   int handle_timeout (ACE_Time_Value const &current_time,
@@ -367,12 +365,12 @@ public:
 
   explicit Thread_Bounded_Packet_Relay_Driver (Bounded_Packet_Relay *relay);
 
+
+  ~Thread_Bounded_Packet_Relay_Driver () override = default;
   Thread_Bounded_Packet_Relay_Driver (Thread_Bounded_Packet_Relay_Driver const &) = delete;
   Thread_Bounded_Packet_Relay_Driver (Thread_Bounded_Packet_Relay_Driver &&) = delete;
   Thread_Bounded_Packet_Relay_Driver &operator= (Thread_Bounded_Packet_Relay_Driver const &) = delete;
   Thread_Bounded_Packet_Relay_Driver &operator= (Thread_Bounded_Packet_Relay_Driver &&) = delete;
-
-  ~Thread_Bounded_Packet_Relay_Driver () override = default;
 
   /// Displays the user menu.
   int display_menu () override;

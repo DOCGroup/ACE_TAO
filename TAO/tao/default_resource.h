@@ -52,6 +52,10 @@ class TAO_RSF_Timer_Queue_Ptr;
 class TAO_Export TAO_Codeset_Parameters
 {
 public:
+  TAO_Codeset_Parameters (TAO_Codeset_Parameters &&) = delete;
+  TAO_Codeset_Parameters &operator= (TAO_Codeset_Parameters &&) = delete;
+  TAO_Codeset_Parameters (TAO_Codeset_Parameters const &) = delete;
+  TAO_Codeset_Parameters &operator= (TAO_Codeset_Parameters const &) = delete;
   TAO_Codeset_Parameters ();
   ~TAO_Codeset_Parameters ();
 
@@ -73,10 +77,6 @@ public:
   void apply_to (TAO_Codeset_Descriptor_Base *csd);
 
 private:
-  TAO_Codeset_Parameters (TAO_Codeset_Parameters const &) = delete;
-  TAO_Codeset_Parameters &operator= (TAO_Codeset_Parameters const &) = delete;
-  TAO_Codeset_Parameters (TAO_Codeset_Parameters &&) = delete;
-  TAO_Codeset_Parameters &operator= (TAO_Codeset_Parameters &&) = delete;
 
   std::vector<std::basic_string<ACE_TCHAR>> translators_;
   std::basic_string<ACE_TCHAR> native_;
@@ -118,7 +118,6 @@ class TAO_Export TAO_Default_Resource_Factory
 {
 public:
   TAO_Default_Resource_Factory ();
-
   virtual ~TAO_Default_Resource_Factory ();
 
   /**

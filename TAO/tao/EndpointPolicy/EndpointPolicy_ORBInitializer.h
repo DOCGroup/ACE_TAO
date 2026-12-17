@@ -32,12 +32,12 @@ class TAO_EndpointPolicy_ORBInitializer
     public virtual ::CORBA::LocalObject
 {
 public:
-  TAO_EndpointPolicy_ORBInitializer () = default;
-
   TAO_EndpointPolicy_ORBInitializer (TAO_EndpointPolicy_ORBInitializer const &) = delete;
   TAO_EndpointPolicy_ORBInitializer &operator= (TAO_EndpointPolicy_ORBInitializer const &) = delete;
   TAO_EndpointPolicy_ORBInitializer (TAO_EndpointPolicy_ORBInitializer &&) = delete;
   TAO_EndpointPolicy_ORBInitializer &operator= (TAO_EndpointPolicy_ORBInitializer &&) = delete;
+  TAO_EndpointPolicy_ORBInitializer () = default;
+
 
   /**
    * @name PortableInterceptor::ORBInitializer Methods

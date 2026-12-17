@@ -34,11 +34,11 @@ public:
   Object_Group_Factory_i () = default;
 
   ~Object_Group_Factory_i () override = default;
-
   Object_Group_Factory_i (Object_Group_Factory_i const &) = delete;
   Object_Group_Factory_i (Object_Group_Factory_i &&) = delete;
   Object_Group_Factory_i &operator= (Object_Group_Factory_i const &) = delete;
   Object_Group_Factory_i &operator= (Object_Group_Factory_i &&) = delete;
+
 
   /**
    * Creates an @c Object_Group that resolves requests for arbitrary
@@ -141,13 +141,12 @@ class Object_Group_i : public virtual POA_Load_Balancer::Object_Group
 public:
   Object_Group_i (char const * id,
                   Object_Group_Factory_i * my_factory);
-
   ~Object_Group_i () override;
-
   Object_Group_i (Object_Group_i const &) = delete;
   Object_Group_i (Object_Group_i &&) = delete;
   Object_Group_i &operator= (Object_Group_i const &) = delete;
   Object_Group_i &operator= (Object_Group_i &&) = delete;
+
 
   /// Get group's id.
   char * id () override;

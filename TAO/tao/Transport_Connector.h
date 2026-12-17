@@ -58,11 +58,11 @@ public:
   explicit TAO_Connector (CORBA::ULong tag);
 
   virtual ~TAO_Connector ();
-
   TAO_Connector (TAO_Connector const &) = delete;
   TAO_Connector (TAO_Connector &&) = delete;
   TAO_Connector &operator= (TAO_Connector const &) = delete;
   TAO_Connector &operator= (TAO_Connector &&) = delete;
+
 
   /**
    * The tag identifying the specific ORB transport layer protocol.

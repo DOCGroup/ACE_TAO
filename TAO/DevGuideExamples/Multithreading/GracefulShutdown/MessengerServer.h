@@ -31,11 +31,11 @@ public:
   explicit MessengerServer (CORBA::ORB_ptr orb);
 
   ~MessengerServer ();
-
   MessengerServer (MessengerServer const &) = delete;
   MessengerServer (MessengerServer &&) = delete;
   MessengerServer &operator= (MessengerServer const &) = delete;
   MessengerServer &operator= (MessengerServer &&) = delete;
+
 
   static int parse_args (int argc, ACE_TCHAR *argv[], Options &options);
 
@@ -63,13 +63,13 @@ public:
       : orb_(CORBA::ORB::_duplicate(orb))
       {
       }
-
-    ~ConsoleMonitor () override = default;
-
     ConsoleMonitor (ConsoleMonitor const &) = delete;
     ConsoleMonitor (ConsoleMonitor &&) = delete;
     ConsoleMonitor &operator= (ConsoleMonitor const &) = delete;
     ConsoleMonitor &operator= (ConsoleMonitor &&) = delete;
+
+    ~ConsoleMonitor () override = default;
+
 
     int svc () override
       {

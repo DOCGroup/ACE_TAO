@@ -42,9 +42,8 @@ class ServerRequestInterceptor
     public virtual ::CORBA::LocalObject
 {
 public:
-  ServerRequestInterceptor (char const *orb_id,
+  ServerRequestInterceptor (char const * orb_id,
                             PortableServer::Current_ptr poa_current);
-
   ServerRequestInterceptor (ServerRequestInterceptor const &) = delete;
   ServerRequestInterceptor &operator= (ServerRequestInterceptor const &) = delete;
   ServerRequestInterceptor (ServerRequestInterceptor &&) = delete;

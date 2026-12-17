@@ -35,13 +35,11 @@ public:
   Stock_StockBroker_i (CORBA::ORB_ptr orb,
                        Stock::StockDistributor_ptr dist,
                        char const *stock_name);
-
+  ~Stock_StockBroker_i () override;
   Stock_StockBroker_i (Stock_StockBroker_i const &) = delete;
   Stock_StockBroker_i (Stock_StockBroker_i &&) = delete;
   Stock_StockBroker_i &operator= (Stock_StockBroker_i const &) = delete;
   Stock_StockBroker_i &operator= (Stock_StockBroker_i &&) = delete;
-
-  ~Stock_StockBroker_i () override;
 
   /**
    * Return the StockNameConsumer object created by the Constructor.
@@ -112,12 +110,12 @@ public:
    */
   explicit Stock_StockBrokerHome_i (CORBA::ORB_ptr orb);
 
+
+  ~Stock_StockBrokerHome_i () override;
   Stock_StockBrokerHome_i (Stock_StockBrokerHome_i const &) = delete;
   Stock_StockBrokerHome_i (Stock_StockBrokerHome_i &&) = delete;
   Stock_StockBrokerHome_i &operator= (Stock_StockBrokerHome_i const &) = delete;
   Stock_StockBrokerHome_i &operator= (Stock_StockBrokerHome_i &&) = delete;
-
-  ~Stock_StockBrokerHome_i () override;
 
   /**
    * Return the StockBroker object created by the Constructor.

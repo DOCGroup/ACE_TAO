@@ -56,6 +56,10 @@ public:
     : depth_ (depth)
   {
   }
+  My_Task (My_Task const &) = delete;
+  My_Task (My_Task &&) = delete;
+  My_Task &operator= (My_Task const &) = delete;
+  My_Task &operator= (My_Task &&) = delete;
 
   int recursive (size_t depth);
 
@@ -64,10 +68,6 @@ public:
     return this->recursive (this->depth_);
   }
 
-  My_Task (My_Task const &) = delete;
-  My_Task (My_Task &&) = delete;
-  My_Task &operator= (My_Task const &) = delete;
-  My_Task &operator= (My_Task &&) = delete;
 
 private:
   /// Depth of the recursion.

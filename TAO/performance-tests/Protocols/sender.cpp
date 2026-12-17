@@ -187,14 +187,14 @@ to_hrtime (double seconds,
 class Worker
 {
 public:
-  Worker (Worker const &) = delete;
-  Worker (Worker &&) = delete;
-  Worker &operator= (Worker const &) = delete;
-  Worker &operator= (Worker &&) = delete;
   Worker (CORBA::ORB_ptr orb,
           RTCORBA::RTORB_ptr rtorb,
           CORBA::PolicyManager_ptr policy_manager,
           test_ptr test);
+  Worker (Worker const &) = delete;
+  Worker (Worker &&) = delete;
+  Worker &operator= (Worker const &) = delete;
+  Worker &operator= (Worker &&) = delete;
 
   void run ();
 

@@ -39,11 +39,11 @@ public:
       currentInterval_ (currentInterval)
   {
   }
-
   SigintHandler (SigintHandler const &) = delete;
   SigintHandler (SigintHandler &&) = delete;
   SigintHandler &operator= (SigintHandler const &) = delete;
   SigintHandler &operator= (SigintHandler &&) = delete;
+
 
   int handle_signal (int, siginfo_t * = nullptr, ucontext_t * = nullptr) override
   {

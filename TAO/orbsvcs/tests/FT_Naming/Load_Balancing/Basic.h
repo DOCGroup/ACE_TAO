@@ -20,8 +20,7 @@ public:
   Basic (CORBA::Object_ptr object_group,
          FT_Naming::NamingManager_ptr lm,
          CORBA::ORB_ptr orb,
-         char const *loc);
-
+         char const* loc);
   Basic (Basic const &) = delete;
   Basic &operator= (Basic const &) = delete;
   Basic (Basic &&) = delete;

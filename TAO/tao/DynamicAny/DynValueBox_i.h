@@ -29,15 +29,15 @@ class TAO_DynamicAny_Export TAO_DynValueBox_i
     public virtual TAO_DynValueCommon_i
 {
 public:
+  TAO_DynValueBox_i (TAO_DynValueBox_i const &src) = delete;
+  TAO_DynValueBox_i &operator= (TAO_DynValueBox_i const &src) = delete;
+  TAO_DynValueBox_i (TAO_DynValueBox_i &&) = delete;
+  TAO_DynValueBox_i &operator= (TAO_DynValueBox_i &&) = delete;
   explicit TAO_DynValueBox_i (CORBA::Boolean allow_truncation = true);
 
   ~TAO_DynValueBox_i () override = default;
 
   /// Use copy() or assign() instead of these.
-  TAO_DynValueBox_i (TAO_DynValueBox_i const &src) = delete;
-  TAO_DynValueBox_i &operator= (TAO_DynValueBox_i const &src) = delete;
-  TAO_DynValueBox_i (TAO_DynValueBox_i &&) = delete;
-  TAO_DynValueBox_i &operator= (TAO_DynValueBox_i &&) = delete;
 
   /// Initialize using just a TypeCode.
   void init (CORBA::TypeCode_ptr tc);

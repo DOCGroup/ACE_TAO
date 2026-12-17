@@ -96,17 +96,17 @@ private:
 class MT_Server_Task : public ACE_Task<ACE_SYNCH>
 {
 public:
-  MT_Server_Task (ACE_Thread_Manager *thr_mgr_ptr,
+  MT_Server_Task (ACE_Thread_Manager* thr_mgr_ptr,
                   int argc,
                   ACE_TCHAR **argv,
-                  TAO_ORB_Manager *orb_manager_ptr);
-
-  int svc () override;
-
+                  TAO_ORB_Manager* orb_manager_ptr);
   MT_Server_Task (MT_Server_Task const &) = delete;
   MT_Server_Task (MT_Server_Task &&) = delete;
   MT_Server_Task &operator= (MT_Server_Task const &) = delete;
   MT_Server_Task &operator= (MT_Server_Task &&) = delete;
+
+  int svc () override;
+
 
 private:
   MT_Server mT_Server_;

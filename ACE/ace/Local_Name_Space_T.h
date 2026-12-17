@@ -118,10 +118,6 @@ public:
   ACE_Local_Name_Space (ACE_Naming_Context::Context_Scope_Type scope_in,
                         ACE_Name_Options *name_options);
 
-  ACE_Local_Name_Space (ACE_Local_Name_Space const &) = delete;
-  ACE_Local_Name_Space &operator= (ACE_Local_Name_Space const &) = delete;
-  ACE_Local_Name_Space (ACE_Local_Name_Space &&) = delete;
-  ACE_Local_Name_Space &operator= (ACE_Local_Name_Space &&) = delete;
 
   /**
    * Specifies the scope of this namespace, opens and memory-maps the
@@ -132,6 +128,10 @@ public:
 
   /// Release the owned allocator and lock.
   ~ACE_Local_Name_Space () override = default;
+  ACE_Local_Name_Space (ACE_Local_Name_Space const &) = delete;
+  ACE_Local_Name_Space &operator= (ACE_Local_Name_Space const &) = delete;
+  ACE_Local_Name_Space (ACE_Local_Name_Space &&) = delete;
+  ACE_Local_Name_Space &operator= (ACE_Local_Name_Space &&) = delete;
 
   /// Bind a new name to a naming context (Wide character strings).
   int bind (ACE_NS_WString const &name,

@@ -16,6 +16,10 @@
 class Stdout : public ACE_Event_Handler
 {
 public:
+  Stdout (Stdout const &) = delete;
+  Stdout (Stdout &&) = delete;
+  Stdout &operator= (Stdout const &) = delete;
+  Stdout &operator= (Stdout &&) = delete;
   explicit Stdout (ACE_Reactor &reactor)
     : reactor_ (reactor),
       msg_ (1000000) // Make a very big message block.
@@ -81,15 +85,15 @@ private:
   ACE_Reactor &reactor_;
   ACE_Message_Block msg_;
 
-  Stdout (Stdout const &) = delete;
-  Stdout (Stdout &&) = delete;
-  Stdout &operator= (Stdout const &) = delete;
-  Stdout &operator= (Stdout &&) = delete;
 };
 
 class Stdin : public ACE_Event_Handler
 {
 public:
+  Stdin (Stdin const &) = delete;
+  Stdin (Stdin &&) = delete;
+  Stdin &operator= (Stdin const &) = delete;
+  Stdin &operator= (Stdin &&) = delete;
   explicit Stdin (Stdout &out)
     : out_ (out) {}
 
@@ -118,10 +122,6 @@ public:
 private:
   Stdout &out_;
 
-  Stdin (Stdin const &) = delete;
-  Stdin (Stdin &&) = delete;
-  Stdin &operator= (Stdin const &) = delete;
-  Stdin &operator= (Stdin &&) = delete;
 };
 
 static void

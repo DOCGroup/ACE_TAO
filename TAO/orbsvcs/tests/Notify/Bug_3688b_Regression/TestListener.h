@@ -18,11 +18,11 @@ struct bug3688_Export TestListener
     std::string const& channel_ior,
     std::string const& filter_expression = "");
 
+  ~TestListener () override;
   TestListener (TestListener const&) = delete;
   TestListener (TestListener&&) = delete;
   TestListener& operator= (TestListener const&) = delete;
   TestListener& operator= (TestListener&&) = delete;
-  ~TestListener () override;
 
   void push_structured_event (
     CosNotification::StructuredEvent const& notification) override;

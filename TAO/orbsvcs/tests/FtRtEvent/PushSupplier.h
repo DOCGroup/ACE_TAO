@@ -20,10 +20,10 @@ class PushSupplier_impl :
 public:
   explicit PushSupplier_impl (CORBA::ORB_ptr orb);
   PushSupplier_impl (PushSupplier_impl const &) = delete;
+  ~PushSupplier_impl () override;
   PushSupplier_impl (PushSupplier_impl &&) = delete;
   PushSupplier_impl &operator= (PushSupplier_impl const &) = delete;
   PushSupplier_impl &operator= (PushSupplier_impl &&) = delete;
-  ~PushSupplier_impl () override;
 
   int init (RtecEventChannelAdmin::EventChannel_ptr);
 
@@ -33,11 +33,11 @@ private:
   {
   public:
     explicit ReactorTask (ACE_Event_Handler *handler);
+
     ReactorTask (ReactorTask const &) = delete;
     ReactorTask (ReactorTask &&) = delete;
     ReactorTask &operator= (ReactorTask const &) = delete;
     ReactorTask &operator= (ReactorTask &&) = delete;
-
     int svc () override;
 
     /// Borrowed from svc() while its event loop runs.

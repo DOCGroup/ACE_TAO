@@ -84,12 +84,12 @@ class ACEXML_Svcconf_Handler : public ACEXML_DefaultHandler
 {
 public:
   ACEXML_Svcconf_Handler () = default;
-
-  ~ACEXML_Svcconf_Handler () override = default;
   ACEXML_Svcconf_Handler (ACEXML_Svcconf_Handler const &) = delete;
   ACEXML_Svcconf_Handler (ACEXML_Svcconf_Handler &&) = delete;
   ACEXML_Svcconf_Handler &operator= (ACEXML_Svcconf_Handler const &) = delete;
   ACEXML_Svcconf_Handler &operator= (ACEXML_Svcconf_Handler &&) = delete;
+
+  ~ACEXML_Svcconf_Handler () override = default;
 
   /// Receive notification of character data.
   void characters (ACEXML_Char const *ch,

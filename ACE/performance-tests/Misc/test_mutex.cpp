@@ -61,6 +61,10 @@ static constexpr int DEFAULT_ITERATIONS = 100000000;
 class Thread_Mutex
 {
 public:
+  Thread_Mutex (Thread_Mutex const &) = delete;
+  Thread_Mutex &operator= (Thread_Mutex const &) = delete;
+  Thread_Mutex (Thread_Mutex &&) = delete;
+  Thread_Mutex &operator= (Thread_Mutex &&) = delete;
   Thread_Mutex ();
   ~Thread_Mutex ();
   int acquire ();
@@ -68,10 +72,6 @@ public:
 
 private:
   ACE_mutex_t mutex_;
-  Thread_Mutex (Thread_Mutex const &) = delete;
-  Thread_Mutex &operator= (Thread_Mutex const &) = delete;
-  Thread_Mutex (Thread_Mutex &&) = delete;
-  Thread_Mutex &operator= (Thread_Mutex &&) = delete;
 };
 
 Thread_Mutex::Thread_Mutex ()
@@ -117,6 +117,10 @@ protected:
 class Thread_Mutex_Derived : public Mutex_Base
 {
 public:
+  Thread_Mutex_Derived (Thread_Mutex_Derived const &) = delete;
+  Thread_Mutex_Derived &operator= (Thread_Mutex_Derived const &) = delete;
+  Thread_Mutex_Derived (Thread_Mutex_Derived &&) = delete;
+  Thread_Mutex_Derived &operator= (Thread_Mutex_Derived &&) = delete;
   Thread_Mutex_Derived ();
   ~Thread_Mutex_Derived () override;
   int acquire () override;
@@ -124,10 +128,6 @@ public:
 
 private:
   ACE_mutex_t mutex_;
-  Thread_Mutex_Derived (Thread_Mutex_Derived const &) = delete;
-  Thread_Mutex_Derived &operator= (Thread_Mutex_Derived const &) = delete;
-  Thread_Mutex_Derived (Thread_Mutex_Derived &&) = delete;
-  Thread_Mutex_Derived &operator= (Thread_Mutex_Derived &&) = delete;
 };
 
 Thread_Mutex_Derived::Thread_Mutex_Derived ()

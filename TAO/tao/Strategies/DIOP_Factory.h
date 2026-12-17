@@ -29,8 +29,11 @@ class TAO_Strategies_Export TAO_DIOP_Protocol_Factory
   : public TAO_Protocol_Factory
 {
 public:
+  TAO_DIOP_Protocol_Factory (TAO_DIOP_Protocol_Factory const &) = delete;
+  TAO_DIOP_Protocol_Factory &operator= (TAO_DIOP_Protocol_Factory const &) = delete;
+  TAO_DIOP_Protocol_Factory (TAO_DIOP_Protocol_Factory &&) = delete;
+  TAO_DIOP_Protocol_Factory &operator= (TAO_DIOP_Protocol_Factory &&) = delete;
   TAO_DIOP_Protocol_Factory ();
-
   ~TAO_DIOP_Protocol_Factory () override = default;
 
   /// Dynamic linking hook
@@ -56,12 +59,6 @@ public:
   TAO_Connector *make_connector () override;
   int requires_explicit_endpoint () const override;
   /// @}
-
-private:
-  TAO_DIOP_Protocol_Factory (TAO_DIOP_Protocol_Factory const &) = delete;
-  TAO_DIOP_Protocol_Factory &operator= (TAO_DIOP_Protocol_Factory const &) = delete;
-  TAO_DIOP_Protocol_Factory (TAO_DIOP_Protocol_Factory &&) = delete;
-  TAO_DIOP_Protocol_Factory &operator= (TAO_DIOP_Protocol_Factory &&) = delete;
 };
 
 ACE_STATIC_SVC_DECLARE (TAO_DIOP_Protocol_Factory)

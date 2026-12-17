@@ -16,6 +16,10 @@ public:
   test_i (CORBA::Short num, CORBA::ORB_ptr orb);
 
   ~test_i () override = default;
+  test_i (test_i const &) = delete;
+  test_i (test_i &&) = delete;
+  test_i &operator= (test_i const &) = delete;
+  test_i &operator= (test_i &&) = delete;
 
   /// Return the number assigned to this object.
   CORBA::Short number () override;
@@ -23,10 +27,6 @@ public:
   /// Shutdown the ORB.
   void shutdown () override;
 
-  test_i (test_i const &) = delete;
-  test_i (test_i &&) = delete;
-  test_i &operator= (test_i const &) = delete;
-  test_i &operator= (test_i &&) = delete;
 
 private:
   /// The number assigned to this object.

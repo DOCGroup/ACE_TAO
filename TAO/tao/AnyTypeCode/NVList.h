@@ -74,6 +74,10 @@ namespace CORBA
     friend class Request;
 
   public:
+    NamedValue (NamedValue const &) = delete;
+    NamedValue (NamedValue &&) = delete;
+    NamedValue &operator= (NamedValue const &) = delete;
+    NamedValue &operator= (NamedValue &&) = delete;
     /// optional name
     char const * name () const;
 
@@ -89,10 +93,6 @@ namespace CORBA
     static NamedValue * _nil ();
     /// @}
 
-    NamedValue (NamedValue const &) = delete;
-    NamedValue (NamedValue &&) = delete;
-    NamedValue &operator= (NamedValue const &) = delete;
-    NamedValue &operator= (NamedValue &&) = delete;
 
     /// @name Reference counting
     /// @{
@@ -158,6 +158,10 @@ namespace CORBA
     friend class Request;
 
   public:
+    NVList (NVList const &) = delete;
+    NVList (NVList &&) = delete;
+    NVList &operator= (NVList const &) = delete;
+    NVList &operator= (NVList &&) = delete;
     /// return the current number of elements in the list
     ULong count () const;
 
@@ -199,10 +203,6 @@ namespace CORBA
 
     /// @}
 
-    NVList (NVList const &) = delete;
-    NVList (NVList &&) = delete;
-    NVList &operator= (NVList const &) = delete;
-    NVList &operator= (NVList &&) = delete;
 
     /// @name TAO extensions
     /// @{

@@ -36,6 +36,9 @@
 class nextapp
 {
 public:
+  nextapp (nextapp &&) = delete;
+  nextapp &operator= (nextapp const &) = delete;
+  nextapp &operator= (nextapp &&) = delete;
   nextapp (int argc, char **argv); // process command line args
   bool valid () const;            // verify transaction can proceed
   int run ();                     // issue transaction
@@ -43,9 +46,6 @@ public:
 
 private:
   nextapp (nextapp const &) = delete;
-  nextapp (nextapp &&) = delete;
-  nextapp &operator= (nextapp const &) = delete;
-  nextapp &operator= (nextapp &&) = delete;
 
   UdpAddress address_;
   Pdu pdu_;                                // construct a request Pdu

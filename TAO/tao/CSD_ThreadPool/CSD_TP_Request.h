@@ -42,6 +42,11 @@ namespace TAO
       : public TAO_Intrusive_Ref_Count_Base<TAO_SYNCH_MUTEX>
     {
     public:
+      TP_Request () = delete;
+      TP_Request (TP_Request const &) = delete;
+      TP_Request &operator= (TP_Request const &) = delete;
+      TP_Request (TP_Request &&) = delete;
+      TP_Request &operator= (TP_Request &&) = delete;
       ~TP_Request() override = default;
       /// Prepare the request to be placed into the request queue.
       void prepare_for_queue();
@@ -64,12 +69,6 @@ namespace TAO
       /// This method returns true if this request targets the supplied
       /// servant object.
       bool is_target(PortableServer::Servant servant);
-
-      TP_Request () = delete;
-      TP_Request (TP_Request const &) = delete;
-      TP_Request &operator= (TP_Request const &) = delete;
-      TP_Request (TP_Request &&) = delete;
-      TP_Request &operator= (TP_Request &&) = delete;
 
     protected:
       TP_Request(PortableServer::Servant servant,

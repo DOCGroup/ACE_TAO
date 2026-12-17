@@ -18,14 +18,14 @@ public:
                Test::Receiver_ptr us,
                ACE_Thread_Manager *thr_mgr,
                Receiver_i * receiver_impl);
-
-  /// Thread entry point
-  int svc () override;
-
   Client_Task (Client_Task const &) = delete;
   Client_Task (Client_Task &&) = delete;
   Client_Task &operator= (Client_Task const &) = delete;
   Client_Task &operator= (Client_Task &&) = delete;
+
+  /// Thread entry point
+  int svc () override;
+
 
 private:
   /// Reference to the test interface

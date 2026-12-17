@@ -22,18 +22,18 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace TAO
 {
     class TAO_RLECOMPRESSOR_Export RLE_CompressorFactory :
-    public ::TAO::CompressorFactory
-  {
-  public:
-    RLE_CompressorFactory ();
+        public ::TAO::CompressorFactory
+    {
+    public:
+        RLE_CompressorFactory (RLE_CompressorFactory const &) = delete;
+        RLE_CompressorFactory &operator= (RLE_CompressorFactory const &) = delete;
+        RLE_CompressorFactory (RLE_CompressorFactory &&) = delete;
+        RLE_CompressorFactory &operator= (RLE_CompressorFactory &&) = delete;
+        RLE_CompressorFactory();
 
     ::Compression::Compressor_ptr get_compressor (
       ::Compression::CompressionLevel = 0) override;
 
-    RLE_CompressorFactory (RLE_CompressorFactory const &) = delete;
-    RLE_CompressorFactory &operator= (RLE_CompressorFactory const &) = delete;
-    RLE_CompressorFactory (RLE_CompressorFactory &&) = delete;
-    RLE_CompressorFactory &operator= (RLE_CompressorFactory &&) = delete;
 
   private:
     TAO_SYNCH_MUTEX mutex_;

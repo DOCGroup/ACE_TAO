@@ -10,11 +10,11 @@ class TestAddrServer_i : public POA_RtecUDPAdmin::AddrServer {
 public:
   TestAddrServer_i (ACE_INET_Addr const& addr,
                     ACE_INET_Addr const& addr6);
-
   TestAddrServer_i (TestAddrServer_i const&) = delete;
   TestAddrServer_i (TestAddrServer_i&&) = delete;
   TestAddrServer_i& operator= (TestAddrServer_i const&) = delete;
   TestAddrServer_i& operator= (TestAddrServer_i&&) = delete;
+
 
   void get_addr (RtecEventComm::EventHeader const& header,
                  RtecUDPAdmin::UDP_Addr& address) override;

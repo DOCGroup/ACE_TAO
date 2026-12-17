@@ -54,16 +54,16 @@ public:
   Manipulation (CORBA::ORB_ptr orb,
                 Test_ptr test,
                 int niterations);
+  Manipulation (Manipulation const&) = delete;
+  Manipulation (Manipulation&&) = delete;
+  Manipulation& operator= (Manipulation const&) = delete;
+  Manipulation& operator= (Manipulation&&) = delete;
 
   /// The thread entry point.
   int svc () override;
 
   bool failed () const { return this->failed_.load (); }
 
-  Manipulation (Manipulation const&) = delete;
-  Manipulation (Manipulation&&) = delete;
-  Manipulation& operator= (Manipulation const&) = delete;
-  Manipulation& operator= (Manipulation&&) = delete;
 
 private:
   void perform_iteration (unsigned int *seed,

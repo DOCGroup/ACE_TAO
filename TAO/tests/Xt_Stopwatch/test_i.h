@@ -19,11 +19,11 @@ class Stopwatch_imp : public POA_Stopwatch
 {
 public:
   Stopwatch_imp (CORBA::ORB_ptr orb, Timer_imp *timer);
-
   Stopwatch_imp (Stopwatch_imp const &) = delete;
   Stopwatch_imp &operator= (Stopwatch_imp const &) = delete;
   Stopwatch_imp (Stopwatch_imp &&) = delete;
   Stopwatch_imp &operator= (Stopwatch_imp &&) = delete;
+
 
   /// @name Stopwatch methods
   /// @{

@@ -60,6 +60,8 @@ class ACE_Guard
 {
 public:
   ACE_Guard () = delete;
+  ACE_Guard &operator= (ACE_Guard const &) = delete;
+  ACE_Guard (ACE_Guard const &) = delete;
   explicit ACE_Guard (ACE_LOCK &l);
 
   /// Implicitly and automatically acquire (or try to acquire) the
@@ -72,7 +74,6 @@ public:
   /// the lock implicitly on destruction. The @a block parameter is
   /// ignored and is used here to disambiguate with the preceding
   ACE_Guard (ACE_LOCK &l, bool block, int become_owner);
-
   /// Implicitly release the lock.
   ~ACE_Guard ();
 
@@ -122,9 +123,7 @@ protected:
   int owner_;
 
 private:
-  ACE_Guard (ACE_Guard const &) = delete;
   ACE_Guard (ACE_Guard &&) = delete;
-  ACE_Guard &operator= (ACE_Guard const &) = delete;
   ACE_Guard &operator= (ACE_Guard &&) = delete;
 };
 
@@ -250,6 +249,10 @@ template <class ACE_LOCK>
 class ACE_TSS_Guard
 {
 public:
+  ACE_TSS_Guard (ACE_TSS_Guard &&) = delete;
+  ACE_TSS_Guard &operator= (ACE_TSS_Guard &&) = delete;
+  ACE_TSS_Guard &operator= (ACE_TSS_Guard const &) = delete;
+  ACE_TSS_Guard (ACE_TSS_Guard const &) = delete;
   /// Implicitly and automatically acquire the thread-specific lock.
   explicit ACE_TSS_Guard (ACE_LOCK &lock, bool block = true);
 
@@ -301,11 +304,6 @@ private:
   // FUZZ: disable check_for_ACE_Guard
   using Guard_Type = ACE_Guard<ACE_LOCK>;
   // FUZZ: enable check_for_ACE_Guard
-
-  ACE_TSS_Guard (ACE_TSS_Guard const &) = delete;
-  ACE_TSS_Guard (ACE_TSS_Guard &&) = delete;
-  ACE_TSS_Guard &operator= (ACE_TSS_Guard const &) = delete;
-  ACE_TSS_Guard &operator= (ACE_TSS_Guard &&) = delete;
 };
 
 /**

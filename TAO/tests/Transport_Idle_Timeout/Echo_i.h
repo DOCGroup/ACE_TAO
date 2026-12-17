@@ -17,11 +17,11 @@ class Echo_i : public virtual POA_Test::Echo
 {
 public:
   explicit Echo_i (CORBA::ORB_ptr orb);
-
   Echo_i (Echo_i const &) = delete;
   Echo_i (Echo_i &&) = delete;
   Echo_i & operator= (Echo_i const &) = delete;
   Echo_i & operator= (Echo_i &&) = delete;
+
 
   /// @name Test::Echo operations
   /// @{

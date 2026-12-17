@@ -36,6 +36,9 @@
 class trapapp
 {
 public:
+  trapapp (trapapp &&) = delete;
+  trapapp &operator= (trapapp const &) = delete;
+  trapapp &operator= (trapapp &&) = delete;
   trapapp (int argc, char **argv); // process command line args
   bool valid () const;            // verify transaction can proceed
   int run ();                     // issue transaction
@@ -43,9 +46,6 @@ public:
 
 private:
   trapapp (trapapp const &) = delete;
-  trapapp (trapapp &&) = delete;
-  trapapp &operator= (trapapp const &) = delete;
-  trapapp &operator= (trapapp &&) = delete;
 
   UdpAddress address_;
   Pdu pdu_;                                // construct a request Pdu

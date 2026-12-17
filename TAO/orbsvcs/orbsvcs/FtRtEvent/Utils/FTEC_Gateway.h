@@ -21,6 +21,10 @@ namespace TAO_FTRTEC
     public POA_RtecEventChannelAdmin::EventChannel
   {
   public:
+      FTEC_Gateway (FTEC_Gateway const &) = delete;
+      FTEC_Gateway &operator= (FTEC_Gateway const &) = delete;
+      FTEC_Gateway (FTEC_Gateway &&) = delete;
+      FTEC_Gateway &operator= (FTEC_Gateway &&) = delete;
       FTEC_Gateway (CORBA::ORB_ptr orb,
                     FtRtecEventChannelAdmin::EventChannel_ptr ftec);
       ~FTEC_Gateway () override;
@@ -48,10 +52,6 @@ namespace TAO_FTRTEC
       void push(RtecEventChannelAdmin::ProxyPushConsumer_ptr proxy_consumer,
                 RtecEventComm::EventSet const &data);
 
-      FTEC_Gateway (FTEC_Gateway const &) = delete;
-      FTEC_Gateway &operator= (FTEC_Gateway const &) = delete;
-      FTEC_Gateway (FTEC_Gateway &&) = delete;
-      FTEC_Gateway &operator= (FTEC_Gateway &&) = delete;
 
   private:
       std::unique_ptr<FTEC_Gateway_Impl> impl_;

@@ -23,18 +23,17 @@ class Gate_Export Gate : public POA_CosNotifyComm::StructuredPushConsumer
 {
 public:
   ~Gate () override;
-
   Gate (ACE_INET_Addr const& group,
         CosNotifyChannelAdmin::EventChannel_ptr ch);
 
   Gate (ACE_INET_Addr const& group,
         CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin,
         CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin);
-
   Gate (Gate const&) = delete;
   Gate& operator= (Gate const&) = delete;
   Gate (Gate&&) = delete;
   Gate& operator= (Gate&&) = delete;
+
 
 private:
   void

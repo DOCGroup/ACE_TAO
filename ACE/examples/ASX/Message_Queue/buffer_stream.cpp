@@ -34,13 +34,13 @@ class Common_Task : public MT_Task
 {
 public:
   Common_Task () = default;
+
+  /// @name ACE_Task hooks
+  /// @{
   Common_Task (Common_Task const &) = delete;
   Common_Task (Common_Task &&) = delete;
   Common_Task &operator= (Common_Task const &) = delete;
   Common_Task &operator= (Common_Task &&) = delete;
-
-  /// @name ACE_Task hooks
-  /// @{
 
   //FUZZ: disable check_for_lack_ACE_OS
   int open (void * = nullptr) override;

@@ -13,6 +13,10 @@
 class Options
 {
 public:
+  Options (Options const &) = delete;
+  Options (Options &&) = delete;
+  Options &operator= (Options const &) = delete;
+  Options &operator= (Options &&) = delete;
   /// Returns the singleton.
   static Options *instance ();
 
@@ -36,10 +40,6 @@ private:
   /// Singleton-only constructor.
   Options () = default;
 
-  Options (Options const &) = delete;
-  Options (Options &&) = delete;
-  Options &operator= (Options const &) = delete;
-  Options &operator= (Options &&) = delete;
 
   /// Prints usage information and exits.
   void print_usage_and_die ();

@@ -35,6 +35,10 @@ class STDIN_Token : public ACE_Event_Handler
 {
 public:
   STDIN_Token () = default;
+  STDIN_Token (STDIN_Token const &) = delete;
+  STDIN_Token (STDIN_Token &&) = delete;
+  STDIN_Token &operator= (STDIN_Token const &) = delete;
+  STDIN_Token &operator= (STDIN_Token &&) = delete;
 
   /// Parse command-line arguments.
   int parse_args (int argc, ACE_TCHAR *argv[]);
@@ -51,10 +55,6 @@ public:
   int handle_exception (ACE_HANDLE) override;
   /// @}
 
-  STDIN_Token (STDIN_Token const &) = delete;
-  STDIN_Token (STDIN_Token &&) = delete;
-  STDIN_Token &operator= (STDIN_Token const &) = delete;
-  STDIN_Token &operator= (STDIN_Token &&) = delete;
 
   using TID = ACE_CString;
 

@@ -25,6 +25,10 @@ class Server_ORBInitializer :
 {
 public:
   Server_ORBInitializer () = default;
+  Server_ORBInitializer (Server_ORBInitializer const &) = delete;
+  Server_ORBInitializer (Server_ORBInitializer &&) = delete;
+  Server_ORBInitializer & operator = (Server_ORBInitializer const &) = delete;
+  Server_ORBInitializer & operator = (Server_ORBInitializer &&) = delete;
 
   void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
@@ -34,10 +38,6 @@ public:
   /// post_init(), i.e. ORB_init(), has been called.
   Echo_Server_Request_Interceptor * server_interceptor ();
 
-  Server_ORBInitializer (Server_ORBInitializer const &) = delete;
-  Server_ORBInitializer (Server_ORBInitializer &&) = delete;
-  Server_ORBInitializer & operator = (Server_ORBInitializer const &) = delete;
-  Server_ORBInitializer & operator = (Server_ORBInitializer &&) = delete;
 
 private:
   /// Pointer to the server request interceptor.  ORB is responsible

@@ -54,6 +54,10 @@ public:
 class Async_Timer_Queue
 {
 public:
+  Async_Timer_Queue (Async_Timer_Queue const &) = delete;
+  Async_Timer_Queue (Async_Timer_Queue &&) = delete;
+  Async_Timer_Queue &operator= (Async_Timer_Queue const &) = delete;
+  Async_Timer_Queue &operator= (Async_Timer_Queue &&) = delete;
   using ACTION = int (Async_Timer_Queue::*) (void *);
 
    /// Singleton access point.
@@ -91,10 +95,6 @@ private:
   /// The adapter is instantiated by an @c ACE_Timer_Heap.
   ACE_Async_Timer_Queue_Adapter<ACE_Timer_Heap> tq_;
 
-  Async_Timer_Queue (Async_Timer_Queue const &) = delete;
-  Async_Timer_Queue (Async_Timer_Queue &&) = delete;
-  Async_Timer_Queue &operator= (Async_Timer_Queue const &) = delete;
-  Async_Timer_Queue &operator= (Async_Timer_Queue &&) = delete;
 };
 
 /**

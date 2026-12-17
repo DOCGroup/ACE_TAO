@@ -42,14 +42,14 @@ class TAO_Time_Service_Clerk;
 class TAO_Time_Serv_Export Timer_Helper : public ACE_Event_Handler
 {
 public:
-  Timer_Helper () = default;
-
-  ~Timer_Helper () override = default;
-
   Timer_Helper (Timer_Helper const &) = delete;
   Timer_Helper (Timer_Helper &&) = delete;
   Timer_Helper &operator= (Timer_Helper const &) = delete;
   Timer_Helper &operator= (Timer_Helper &&) = delete;
+  Timer_Helper () = default;
+
+  ~Timer_Helper () override = default;
+
 
   /// Constructor that sets the clerk.
   explicit Timer_Helper (TAO_Time_Service_Clerk * clerk);

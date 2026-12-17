@@ -6,11 +6,11 @@ class PCB
 {
 public:
   PCB () = default;
+  virtual ~PCB () = default;
   PCB (PCB const &) = delete;
   PCB (PCB &&) = delete;
   PCB &operator= (PCB const &) = delete;
   PCB &operator= (PCB &&) = delete;
-  virtual ~PCB () = default;
 
   /// Set/get the timer id that is being handled by this instance.
   void setID (long timerID);

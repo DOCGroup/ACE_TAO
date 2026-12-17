@@ -20,22 +20,23 @@ template <ACE_PEER_STREAM_1>
 class ConnectionAcceptHandler : public ACE_Svc_Handler <ACE_PEER_STREAM_2, ACE_NULL_SYNCH>
 {
 public:
+  ConnectionAcceptHandler(ConnectionAcceptHandler const&) = delete;
+  ConnectionAcceptHandler(ConnectionAcceptHandler&&) = delete;
+  ConnectionAcceptHandler& operator=(ConnectionAcceptHandler const&) = delete;
+  ConnectionAcceptHandler& operator=(ConnectionAcceptHandler&&) = delete;
   ConnectionAcceptHandler() = default;
 
   int open (void *) override;
   void destroy () override;
   int close (u_long flags = 0) override;
 
-  ConnectionAcceptHandler(ConnectionAcceptHandler const&) = delete;
-  ConnectionAcceptHandler(ConnectionAcceptHandler&&) = delete;
-  ConnectionAcceptHandler& operator=(ConnectionAcceptHandler const&) = delete;
-  ConnectionAcceptHandler& operator=(ConnectionAcceptHandler&&) = delete;
 
 protected:
   int handle_input (ACE_HANDLE) override;
   int handle_close (ACE_HANDLE,
                     ACE_Reactor_Mask) override;
   ~ConnectionAcceptHandler() override = default;
+
 private:
   ACE_Reactor* reactor_ {};
 };
@@ -50,6 +51,10 @@ template <ACE_PEER_STREAM_1>
 class ConnectionDetectHandler : public ACE_Svc_Handler <ACE_PEER_STREAM_2, ACE_NULL_SYNCH>
 {
 public:
+  ConnectionDetectHandler(ConnectionDetectHandler const&) = delete;
+  ConnectionDetectHandler(ConnectionDetectHandler&&) = delete;
+  ConnectionDetectHandler& operator=(ConnectionDetectHandler const&) = delete;
+  ConnectionDetectHandler& operator=(ConnectionDetectHandler&&) = delete;
   ConnectionDetectHandler(TAO_FTEC_Fault_Listener* listener = nullptr)
     : listener_(listener) {}
   ~ConnectionDetectHandler() override = default;
@@ -58,11 +63,6 @@ public:
 
   int handle_close (ACE_HANDLE,
                     ACE_Reactor_Mask) override;
-
-  ConnectionDetectHandler(ConnectionDetectHandler const&) = delete;
-  ConnectionDetectHandler(ConnectionDetectHandler&&) = delete;
-  ConnectionDetectHandler& operator=(ConnectionDetectHandler const&) = delete;
-  ConnectionDetectHandler& operator=(ConnectionDetectHandler&&) = delete;
 
 private:
   TAO_FTEC_Fault_Listener* listener_;

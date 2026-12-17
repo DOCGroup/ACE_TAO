@@ -19,11 +19,11 @@ public:
 
   /// No-op constructor required by ACE_Connector.
   Event_Transceiver () = default;
-
   Event_Transceiver (Event_Transceiver const &) = delete;
   Event_Transceiver (Event_Transceiver &&) = delete;
   Event_Transceiver &operator= (Event_Transceiver const &) = delete;
   Event_Transceiver &operator= (Event_Transceiver &&) = delete;
+
 
   /// @name Service handler hooks
   /// @{

@@ -28,6 +28,10 @@ class TAO_PortableGroup_Export TAO_UIPMC_Protocol_Factory : public TAO_Protocol_
 public:
   TAO_UIPMC_Protocol_Factory ();
   ~TAO_UIPMC_Protocol_Factory () override = default;
+  TAO_UIPMC_Protocol_Factory (TAO_UIPMC_Protocol_Factory const &) = delete;
+  TAO_UIPMC_Protocol_Factory (TAO_UIPMC_Protocol_Factory &&) = delete;
+  TAO_UIPMC_Protocol_Factory & operator= (TAO_UIPMC_Protocol_Factory const &) = delete;
+  TAO_UIPMC_Protocol_Factory & operator= (TAO_UIPMC_Protocol_Factory &&) = delete;
 
   /// @name Service Configurator hooks
   /// @{
@@ -52,10 +56,6 @@ public:
   int requires_explicit_endpoint () const override;
   /// @}
 
-  TAO_UIPMC_Protocol_Factory (TAO_UIPMC_Protocol_Factory const &) = delete;
-  TAO_UIPMC_Protocol_Factory (TAO_UIPMC_Protocol_Factory &&) = delete;
-  TAO_UIPMC_Protocol_Factory & operator= (TAO_UIPMC_Protocol_Factory const &) = delete;
-  TAO_UIPMC_Protocol_Factory & operator= (TAO_UIPMC_Protocol_Factory &&) = delete;
 
 private:
   /// Changing the version number can be used to provide backwards

@@ -52,16 +52,14 @@ public:
     : pipe_ (pipe)
   {
   }
-
-  Handler (Handler const &) = delete;
-  Handler (Handler &&) = delete;
-  Handler &operator= (Handler const &) = delete;
-  Handler &operator= (Handler &&) = delete;
-
   ~Handler () override
   {
     this->reactor (nullptr);
   }
+  Handler (Handler const &) = delete;
+  Handler (Handler &&) = delete;
+  Handler &operator= (Handler const &) = delete;
+  Handler &operator= (Handler &&) = delete;
 
   ACE_HANDLE get_handle () const override
   {
@@ -119,16 +117,14 @@ public:
     : pipe_ (pipe)
   {
   }
-
-  Different_Handler (Different_Handler const &) = delete;
-  Different_Handler (Different_Handler &&) = delete;
-  Different_Handler &operator= (Different_Handler const &) = delete;
-  Different_Handler &operator= (Different_Handler &&) = delete;
-
   ~Different_Handler () override
   {
     this->reactor (nullptr);
   }
+  Different_Handler (Different_Handler const &) = delete;
+  Different_Handler (Different_Handler &&) = delete;
+  Different_Handler &operator= (Different_Handler const &) = delete;
+  Different_Handler &operator= (Different_Handler &&) = delete;
 
   ACE_HANDLE get_handle () const override
   {

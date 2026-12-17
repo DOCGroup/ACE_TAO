@@ -35,6 +35,8 @@ template <ACE_SYNCH_DECL, class TIME_POLICY = ACE_System_Time_Policy>
 class ACE_Task : public ACE_Task_Base
 {
 public:
+  ACE_Task &operator= (ACE_Task const &) = delete;
+  ACE_Task (ACE_Task const &) = delete;
   friend class ACE_Module<ACE_SYNCH_USE, TIME_POLICY>;
   friend class ACE_Module_Type;
 
@@ -48,13 +50,9 @@ public:
    */
   ACE_Task (ACE_Thread_Manager *thr_mgr = nullptr,
             ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY> *mq = nullptr);
-
-  ACE_Task (ACE_Task const &) = delete;
-  ACE_Task (ACE_Task &&) = delete;
-  ACE_Task &operator= (ACE_Task const &) = delete;
-  ACE_Task &operator= (ACE_Task &&) = delete;
-
   ~ACE_Task () override;
+  ACE_Task (ACE_Task &&) = delete;
+  ACE_Task &operator= (ACE_Task &&) = delete;
   /// @}
 
   /// Gets the message queue associated with this task.

@@ -34,11 +34,11 @@ public:
   void init (CosNotifyComm::StructuredPushConsumer_ptr push_consumer);
 
   ~TAO_Notify_StructuredPushConsumer () override = default;
-
   TAO_Notify_StructuredPushConsumer (TAO_Notify_StructuredPushConsumer const &) = delete;
   TAO_Notify_StructuredPushConsumer (TAO_Notify_StructuredPushConsumer &&) = delete;
   TAO_Notify_StructuredPushConsumer &operator= (TAO_Notify_StructuredPushConsumer const &) = delete;
   TAO_Notify_StructuredPushConsumer &operator= (TAO_Notify_StructuredPushConsumer &&) = delete;
+
 
   /// Push @a event to this consumer.
   void push (CORBA::Any const &event) override;

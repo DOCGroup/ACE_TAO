@@ -48,6 +48,9 @@ namespace CORBA
 class TAO_Export TAO_Policy_Validator
 {
 public:
+  TAO_Policy_Validator () = delete;
+  TAO_Policy_Validator (TAO_Policy_Validator &&) = delete;
+  TAO_Policy_Validator &operator= (TAO_Policy_Validator &&) = delete;
   explicit TAO_Policy_Validator (TAO_ORB_Core &orb_core);
 
   virtual ~TAO_Policy_Validator ();
@@ -97,11 +100,8 @@ protected:
   TAO_ORB_Core &orb_core_;
 
 private:
-  TAO_Policy_Validator () = delete;
   TAO_Policy_Validator (TAO_Policy_Validator const &) = delete;
   TAO_Policy_Validator &operator= (TAO_Policy_Validator const &) = delete;
-  TAO_Policy_Validator (TAO_Policy_Validator &&) = delete;
-  TAO_Policy_Validator &operator= (TAO_Policy_Validator &&) = delete;
 
 private:
   std::unique_ptr<TAO_Policy_Validator> next_ {};

@@ -42,8 +42,11 @@ class TAO_SHMIOP_Endpoint;
 class TAO_Strategies_Export TAO_SHMIOP_Connector : public TAO_Connector
 {
 public:
+  TAO_SHMIOP_Connector (TAO_SHMIOP_Connector const &) = delete;
+  TAO_SHMIOP_Connector &operator= (TAO_SHMIOP_Connector const &) = delete;
+  TAO_SHMIOP_Connector (TAO_SHMIOP_Connector &&) = delete;
+  TAO_SHMIOP_Connector &operator= (TAO_SHMIOP_Connector &&) = delete;
   TAO_SHMIOP_Connector ();
-
   ~TAO_SHMIOP_Connector () override = default;
 
   /**
@@ -95,11 +98,6 @@ protected:
   /// @}
 
 private:
-  TAO_SHMIOP_Connector (TAO_SHMIOP_Connector const &) = delete;
-  TAO_SHMIOP_Connector &operator= (TAO_SHMIOP_Connector const &) = delete;
-  TAO_SHMIOP_Connector (TAO_SHMIOP_Connector &&) = delete;
-  TAO_SHMIOP_Connector &operator= (TAO_SHMIOP_Connector &&) = delete;
-
   /// Return the remote endpoint, a helper function
   TAO_SHMIOP_Endpoint *remote_endpoint (TAO_Endpoint *ep);
 

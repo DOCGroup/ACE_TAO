@@ -39,13 +39,13 @@ namespace TAO
         public virtual ::CORBA::LocalObject
     {
     public:
-      AccessDecision () = default;
-      ~AccessDecision () override = default;
-
       AccessDecision (AccessDecision const &) = delete;
       AccessDecision (AccessDecision &&) = delete;
       AccessDecision &operator= (AccessDecision const &) = delete;
       AccessDecision &operator= (AccessDecision &&) = delete;
+      AccessDecision () = default;
+      ~AccessDecision () override = default;
+
 
       ::CORBA::Boolean access_allowed (
         ::SecurityLevel2::CredentialsList const & cred_list,
@@ -135,12 +135,12 @@ namespace TAO
         public virtual ::CORBA::LocalObject
     {
     public:
-      SecurityManager ();
-
       SecurityManager (SecurityManager const &) = delete;
       SecurityManager (SecurityManager &&) = delete;
       SecurityManager &operator= (SecurityManager const &) = delete;
       SecurityManager &operator= (SecurityManager &&) = delete;
+      SecurityManager ();
+
 
       /**
        * @name SecurityLevel2::SecurityManager Methods

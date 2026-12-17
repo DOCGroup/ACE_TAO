@@ -30,20 +30,18 @@ class TAO_Event_Serv_Export TAO_CEC_TypedProxyPushConsumer
   : public virtual POA_CosTypedEventChannelAdmin::TypedProxyPushConsumer
 {
 public:
+  TAO_CEC_TypedProxyPushConsumer (TAO_CEC_TypedProxyPushConsumer const &) = delete;
+  TAO_CEC_TypedProxyPushConsumer (TAO_CEC_TypedProxyPushConsumer &&) = delete;
+  TAO_CEC_TypedProxyPushConsumer &operator= (TAO_CEC_TypedProxyPushConsumer const &) = delete;
+  TAO_CEC_TypedProxyPushConsumer &operator= (TAO_CEC_TypedProxyPushConsumer &&) = delete;
   using _ptr_type = CosTypedEventChannelAdmin::TypedProxyPushConsumer_ptr;
   using _var_type = CosTypedEventChannelAdmin::TypedProxyPushConsumer_var;
 
   TAO_CEC_TypedProxyPushConsumer (
       TAO_CEC_TypedEventChannel* typed_event_channel,
       ACE_Time_Value const &timeout);
-
   ~TAO_CEC_TypedProxyPushConsumer () override;
 
-  TAO_CEC_TypedProxyPushConsumer (TAO_CEC_TypedProxyPushConsumer const &) = delete;
-  TAO_CEC_TypedProxyPushConsumer (TAO_CEC_TypedProxyPushConsumer &&) = delete;
-  TAO_CEC_TypedProxyPushConsumer &operator= (
-      TAO_CEC_TypedProxyPushConsumer const &) = delete;
-  TAO_CEC_TypedProxyPushConsumer &operator= (TAO_CEC_TypedProxyPushConsumer &&) = delete;
 
   /// Activate in the POA
   virtual void activate (
@@ -155,9 +153,7 @@ public:
       CORBA::ULong &refcount,
       TAO_CEC_TypedEventChannel *ec,
       TAO_CEC_TypedProxyPushConsumer *proxy);
-
   ~TAO_CEC_TypedProxyPushConsumer_Guard ();
-
   TAO_CEC_TypedProxyPushConsumer_Guard (TAO_CEC_TypedProxyPushConsumer_Guard const &) = delete;
   TAO_CEC_TypedProxyPushConsumer_Guard (TAO_CEC_TypedProxyPushConsumer_Guard &&) = delete;
   TAO_CEC_TypedProxyPushConsumer_Guard &operator= (

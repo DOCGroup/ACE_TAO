@@ -12,13 +12,13 @@
 class FactoryClient
 {
 public:
-  FactoryClient () = default;
-
-  ~FactoryClient () = default;
   FactoryClient (FactoryClient const &) = delete;
   FactoryClient (FactoryClient &&) = delete;
   FactoryClient &operator= (FactoryClient const &) = delete;
   FactoryClient &operator= (FactoryClient &&) = delete;
+  FactoryClient () = default;
+
+  ~FactoryClient () = default;
 
   /// Initializes the ORB.
   void init_ORB (int argc, ACE_TCHAR *argv []);

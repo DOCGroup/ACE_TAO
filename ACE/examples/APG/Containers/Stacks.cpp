@@ -7,7 +7,7 @@
 class StackExample
 {
 public:
-  StackExample () : privateStack_ (100) {}
+  StackExample (): privateStack_(100) {}
   StackExample (StackExample const &) = delete;
   StackExample (StackExample &&) = delete;
   StackExample &operator= (StackExample const &) = delete;

@@ -22,11 +22,11 @@ public:
   explicit DllOrb (int nthreads = 1);
 
   ~DllOrb () noexcept override;
+    DllOrb (DllOrb const &) = delete;
+    DllOrb (DllOrb &&) = delete;
+    DllOrb &operator= (DllOrb const &) = delete;
+    DllOrb &operator= (DllOrb &&) = delete;
 
-  DllOrb (DllOrb const &) = delete;
-  DllOrb (DllOrb &&) = delete;
-  DllOrb &operator= (DllOrb const &) = delete;
-  DllOrb &operator= (DllOrb &&) = delete;
 
   CORBA::ORB_ptr orb () const;
 

@@ -21,6 +21,10 @@ public:
                         CORBA::Boolean throw_exception = false);
 
   ~Messenger_i () override = default;
+  Messenger_i (Messenger_i const &) = delete;
+  Messenger_i (Messenger_i &&) = delete;
+  Messenger_i &operator= (Messenger_i const &) = delete;
+  Messenger_i &operator= (Messenger_i &&) = delete;
 
   CORBA::Boolean send_message (
     char const *user_name,
@@ -28,10 +32,6 @@ public:
     char *&message,
     CORBA::Long_out time_sent) override;
 
-  Messenger_i (Messenger_i const &) = delete;
-  Messenger_i (Messenger_i &&) = delete;
-  Messenger_i &operator= (Messenger_i const &) = delete;
-  Messenger_i &operator= (Messenger_i &&) = delete;
 
 private:
   // Specify an amount of time to wait inside

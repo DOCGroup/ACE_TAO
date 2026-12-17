@@ -30,12 +30,12 @@ class Server
 public:
   Server () = default;
 
+
+  ~Server () = default;
   Server (Server const &) = delete;
   Server &operator= (Server const &) = delete;
   Server (Server &&) = delete;
   Server &operator= (Server &&) = delete;
-
-  ~Server () = default;
 
   /// Initialize the Server state - parsing arguments and waiting.
   /// interface_name is the name used to register the Servant.
@@ -89,12 +89,12 @@ class Client
 public:
   Client () = default;
 
+
+  ~Client () = default;
   Client (Client const &) = delete;
   Client &operator= (Client const &) = delete;
   Client (Client &&) = delete;
   Client &operator= (Client &&) = delete;
-
-  ~Client () = default;
 
   /// Initialize the client communication endpoint with server.
   int init (char const *name, int argc, ACE_TCHAR *argv[]);

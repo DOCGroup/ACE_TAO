@@ -16,8 +16,11 @@ class CSD_TP_Foo_B_Export Foo_B_Statistics
 
     Foo_B_Statistics(unsigned num_remote_clients,
                      unsigned num_collcated_clients);
-
     virtual ~Foo_B_Statistics() = default;
+    Foo_B_Statistics (Foo_B_Statistics const &) = delete;
+    Foo_B_Statistics (Foo_B_Statistics &&) = delete;
+    Foo_B_Statistics & operator= (Foo_B_Statistics const &) = delete;
+    Foo_B_Statistics & operator= (Foo_B_Statistics &&) = delete;
 
     void expected(unsigned op_num, unsigned count, In_Value_Type type);
     void actual(unsigned op_num, unsigned count);
@@ -30,10 +33,6 @@ class CSD_TP_Foo_B_Export Foo_B_Statistics
 
     bool actual_vs_expected();
 
-    Foo_B_Statistics (Foo_B_Statistics const &) = delete;
-    Foo_B_Statistics (Foo_B_Statistics &&) = delete;
-    Foo_B_Statistics & operator= (Foo_B_Statistics const &) = delete;
-    Foo_B_Statistics & operator= (Foo_B_Statistics &&) = delete;
 
 private:
     unsigned num_clients_;

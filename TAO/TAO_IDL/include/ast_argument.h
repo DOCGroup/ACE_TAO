@@ -87,7 +87,6 @@ public:
   AST_Argument (Direction direction,
                 AST_Type *ft,
                 UTL_ScopedName *n);
-
   ~AST_Argument () override;
 
   // Data Accessors.

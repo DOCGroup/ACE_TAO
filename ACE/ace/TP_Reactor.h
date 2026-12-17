@@ -42,6 +42,10 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_EH_Dispatch_Info
 {
 public:
+  ACE_EH_Dispatch_Info (ACE_EH_Dispatch_Info const &) = delete;
+  ACE_EH_Dispatch_Info &operator= (ACE_EH_Dispatch_Info const &) = delete;
+  ACE_EH_Dispatch_Info (ACE_EH_Dispatch_Info &&) = delete;
+  ACE_EH_Dispatch_Info &operator= (ACE_EH_Dispatch_Info &&) = delete;
   ACE_EH_Dispatch_Info ();
 
   void set (ACE_HANDLE handle,
@@ -60,11 +64,6 @@ public:
 
 private:
   bool dispatch_;
-
-  ACE_EH_Dispatch_Info (ACE_EH_Dispatch_Info const &) = delete;
-  ACE_EH_Dispatch_Info &operator= (ACE_EH_Dispatch_Info const &) = delete;
-  ACE_EH_Dispatch_Info (ACE_EH_Dispatch_Info &&) = delete;
-  ACE_EH_Dispatch_Info &operator= (ACE_EH_Dispatch_Info &&) = delete;
 };
 
 /**
@@ -81,6 +80,11 @@ private:
 class ACE_TP_Token_Guard
 {
 public:
+  ACE_TP_Token_Guard () = delete;
+  ACE_TP_Token_Guard (ACE_TP_Token_Guard const &) = delete;
+  ACE_TP_Token_Guard &operator= (ACE_TP_Token_Guard const &) = delete;
+  ACE_TP_Token_Guard (ACE_TP_Token_Guard &&) = delete;
+  ACE_TP_Token_Guard &operator= (ACE_TP_Token_Guard &&) = delete;
   /// Constructor that will grab the token for us
   explicit ACE_TP_Token_Guard (ACE_Select_Reactor_Token &token);
 
@@ -106,13 +110,6 @@ public:
    * acquire_read ()
    */
   int acquire_token (ACE_Time_Value *max_wait_time = nullptr);
-
-private:
-  ACE_TP_Token_Guard () = delete;
-  ACE_TP_Token_Guard (ACE_TP_Token_Guard const &) = delete;
-  ACE_TP_Token_Guard &operator= (ACE_TP_Token_Guard const &) = delete;
-  ACE_TP_Token_Guard (ACE_TP_Token_Guard &&) = delete;
-  ACE_TP_Token_Guard &operator= (ACE_TP_Token_Guard &&) = delete;
 
 private:
   /// The Select Reactor token.
@@ -165,10 +162,7 @@ class ACE_Export ACE_TP_Reactor : public ACE_Select_Reactor
 {
 public:
   ACE_TP_Reactor (ACE_TP_Reactor const &) = delete;
-  ACE_TP_Reactor (ACE_TP_Reactor &&) = delete;
   ACE_TP_Reactor &operator= (ACE_TP_Reactor const &) = delete;
-  ACE_TP_Reactor &operator= (ACE_TP_Reactor &&) = delete;
-
   /// Initialize ACE_TP_Reactor with the default size.
   ACE_TP_Reactor (ACE_Sig_Handler * = nullptr,
                   ACE_Timer_Queue * = nullptr,
@@ -189,6 +183,8 @@ public:
                   ACE_Timer_Queue *tq = nullptr,
                   bool mask_signals = true,
                   int s_queue = ACE_Select_Reactor_Token::FIFO);
+  ACE_TP_Reactor (ACE_TP_Reactor &&) = delete;
+  ACE_TP_Reactor &operator= (ACE_TP_Reactor &&) = delete;
 
   /**
    * This event loop driver that blocks for @a max_wait_time before
@@ -232,7 +228,6 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 protected:
-
   /// @name Internal methods
   /// @{
 

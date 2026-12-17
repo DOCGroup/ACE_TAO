@@ -32,11 +32,11 @@ class TAO_ESF_Copy_On_Read : public TAO_ESF_Proxy_Collection<PROXY>
 public:
   TAO_ESF_Copy_On_Read ();
   explicit TAO_ESF_Copy_On_Read (COLLECTION const &collection);
-
   TAO_ESF_Copy_On_Read (TAO_ESF_Copy_On_Read const &) = delete;
   TAO_ESF_Copy_On_Read (TAO_ESF_Copy_On_Read &&) = delete;
   TAO_ESF_Copy_On_Read &operator= (TAO_ESF_Copy_On_Read const &) = delete;
   TAO_ESF_Copy_On_Read &operator= (TAO_ESF_Copy_On_Read &&) = delete;
+
 
   /// @name The TAO_ESF_Proxy_Collection methods
   /// @{

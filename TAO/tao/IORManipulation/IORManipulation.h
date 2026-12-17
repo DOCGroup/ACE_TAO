@@ -30,6 +30,10 @@ class TAO_IOR_Manipulation_impl
     public ::CORBA::LocalObject
 {
 public:
+  TAO_IOR_Manipulation_impl (TAO_IOR_Manipulation_impl const &) = delete;
+  TAO_IOR_Manipulation_impl &operator= (TAO_IOR_Manipulation_impl const &) = delete;
+  TAO_IOR_Manipulation_impl (TAO_IOR_Manipulation_impl &&) = delete;
+  TAO_IOR_Manipulation_impl &operator= (TAO_IOR_Manipulation_impl &&) = delete;
   TAO_IOR_Manipulation_impl ();
 
   CORBA::Object_ptr merge_iors (
@@ -67,10 +71,6 @@ public:
 
   CORBA::ULong get_profile_count (CORBA::Object_ptr group) override;
 
-  TAO_IOR_Manipulation_impl (TAO_IOR_Manipulation_impl const &) = delete;
-  TAO_IOR_Manipulation_impl &operator= (TAO_IOR_Manipulation_impl const &) = delete;
-  TAO_IOR_Manipulation_impl (TAO_IOR_Manipulation_impl &&) = delete;
-  TAO_IOR_Manipulation_impl &operator= (TAO_IOR_Manipulation_impl &&) = delete;
 
 protected:
   ~TAO_IOR_Manipulation_impl () override = default;

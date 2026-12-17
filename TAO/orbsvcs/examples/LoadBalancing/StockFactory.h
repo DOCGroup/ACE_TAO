@@ -9,11 +9,11 @@ class StockFactory
 {
 public:
   StockFactory (CORBA::ORB_ptr orb, int number);
-
   StockFactory (StockFactory const &) = delete;
   StockFactory (StockFactory &&) = delete;
   StockFactory &operator= (StockFactory const &) = delete;
   StockFactory &operator= (StockFactory &&) = delete;
+
 
   Test::Stock_ptr get_stock (char const *symbol) override;
 

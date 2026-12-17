@@ -151,13 +151,15 @@ public:
 // Listing 2
 
 class Client : public ACE_Task_Base
-{
-public:
-  Client () : addr_ (rendezvous) {}
-  Client (Client const &) = delete;
-  Client (Client &&) = delete;
-  Client &operator= (Client const &) = delete;
-  Client &operator= (Client &&) = delete;
+  {
+  public:
+    Client()
+        :addr_(rendezvous)
+    {}
+    Client (Client const &) = delete;
+    Client (Client &&) = delete;
+    Client &operator= (Client const &) = delete;
+    Client &operator= (Client &&) = delete;
 
   int svc () override
   {
