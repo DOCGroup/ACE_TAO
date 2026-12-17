@@ -58,7 +58,7 @@ private:
   MT_Object_i mT_Object_i_;
 
   /// Number of commandline arguments.
-  int argc_;
+  int argc_ {};
 
   /// commandline arguments.
   ACE_TCHAR **argv_ {};

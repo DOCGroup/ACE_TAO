@@ -36,9 +36,11 @@ ECMS_Driver::run (int argc, ACE_TCHAR* argv[])
       CORBA::Object_var poa_object =
         orb->resolve_initial_references("RootPOA");
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -90,12 +92,16 @@ ECMS_Driver::run (int argc, ACE_TCHAR* argv[])
                                                   ACE_SCOPE_PROCESS)) != 0)
         {
           if (ACE_OS::last_error () == EPERM)
-            ACE_DEBUG ((LM_DEBUG,
-                        "%s: user is not superuser, "
-                        "so remain in time-sharing class\n", argv[0]));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "%s: user is not superuser, "
+                          "so remain in time-sharing class\n", argv[0]));
+            }
           else
-            ACE_ERROR ((LM_ERROR,
-                        "%s: ACE_OS::sched_params failed\n", argv[0]));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          "%s: ACE_OS::sched_params failed\n", argv[0]));
+            }
         }
 
       if (ACE_OS::thr_setprio (min_priority) == -1)
@@ -107,9 +113,11 @@ ECMS_Driver::run (int argc, ACE_TCHAR* argv[])
       CORBA::Object_var naming_obj =
         orb->resolve_initial_references ("NameService");
       if (CORBA::is_nil (naming_obj.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to get the Naming Service.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to get the Naming Service.\n"),
+                            1);
+        }
 
       CosNaming::NamingContext_var naming_context =
         CosNaming::NamingContext::_narrow (naming_obj.in ());
@@ -175,7 +183,7 @@ ECMS_Driver::supplier_task (Test_Supplier *supplier,
 
       CORBA::ULong n = this->event_size_;
 
-      ECM_IDLData::Info info;
+      ECM_IDLData::Info info {};
       info.mobile_name = CORBA::string_dup ("test");
       info.mobile_speed = 1;
       info.trajectory.length (n);
@@ -214,7 +222,9 @@ ECMS_Driver::supplier_task (Test_Supplier *supplier,
       cdr << other;
 
       if (!cdr.good_bit ())
+      {
         ACE_ERROR ((LM_ERROR, "Problem marshalling C++ data\n"));
+      }
 
       ACE_Message_Block const* mb = cdr.begin ();
       // NOTE: total_length () return the length of the complete

@@ -46,7 +46,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("l:k:t:s:i:m:h"));
 
-  int c = 0;
+  int c {};
   ACE_TCHAR const * s = nullptr;
 
   while ((c = get_opts ()) != -1)
@@ -329,7 +329,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
          location.in ());
 
       if (signal_handler.activate () != 0)
-        return -1;
+        {
+          return -1;
+        }
 
       // @@ There is a subtle race condition here.  If the signal
       //    handler thread shuts down the ORB before it is run, the

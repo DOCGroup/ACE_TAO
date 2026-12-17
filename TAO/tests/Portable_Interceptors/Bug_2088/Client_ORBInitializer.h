@@ -33,8 +33,8 @@ public:
 
   void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
-  bool pre_init_called;
-  bool post_init_called;
+  bool pre_init_called {};
+  bool post_init_called {};
 };
 
 #if defined(_MSC_VER)

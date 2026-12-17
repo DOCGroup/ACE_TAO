@@ -25,7 +25,7 @@ class Thread_Task : public ACE_Task <ACE_SYNCH>
  private:
   CORBA::ORB_var orb_;
  RTScheduling::Current_var current_;
- int active_thread_count_;
+ int active_thread_count_ {};
  TAO_SYNCH_MUTEX* shutdown_lock_;
  TAO_SYNCH_MUTEX* lock_;
 };

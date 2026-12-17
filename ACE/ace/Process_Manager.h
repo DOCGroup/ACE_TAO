@@ -442,10 +442,10 @@ private:
 
   /// Maximum number of processes we can manage (should be dynamically
   /// allocated).
-  size_t max_process_table_size_;
+  size_t max_process_table_size_ {};
 
   /// Current number of processes we are managing.
-  size_t current_count_;
+  size_t current_count_ {};
 
   /// This event handler is used to notify when a process we control
   /// exits.

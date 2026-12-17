@@ -315,7 +315,7 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details *& from,
   // idl with the clonable arguments option, great.  If not, then
   // use the marshaling technique to copy the arguments
   TAO::Argument **cloned_args = nullptr;
-  CORBA::ULong num_cloned_args = 0;
+  CORBA::ULong num_cloned_args {};
   if (from->num_args_ > 0)
     {
       TAO::Argument* retval = from->args_[0]->clone();

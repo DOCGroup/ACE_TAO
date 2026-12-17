@@ -64,7 +64,7 @@ int
 Identity_Client::init (int argc,
                        ACE_TCHAR* argv[])
 {
-  int result;
+  int result {};
 
   try
     {
@@ -103,9 +103,11 @@ Identity_Client::run ()
     Load_Balancer::Object_Group_Factory::_narrow (obj.in ());
 
   if (CORBA::is_nil (factory.in ()))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Identity_Client: problems using the factory ior\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Identity_Client: problems using the factory ior\n"),
+                        -1);
+    }
 
   char const *group_name = 0;
   if (this->use_random_)
@@ -123,10 +125,12 @@ Identity_Client::run ()
   CORBA::String_var id = object_group->id ();
 
   if (std::strcmp (id.in (), group_name) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Identity_Client: incorrect object group"
-                       "returned from factory->resolve\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Identity_Client: incorrect object group"
+                         "returned from factory->resolve\n"),
+                        -1);
+    }
 
   // List all <Object_Group>s members.
   ACE_DEBUG ((LM_DEBUG,
@@ -164,10 +168,12 @@ Identity_Client::run ()
 
       identity_object = Identity::_narrow (obj.in ());
       if (CORBA::is_nil (identity_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Identity_Client: cannot narrow an object received from"
-                           "<Object_Group::resolve> to <Identity>\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Identity_Client: cannot narrow an object received from"
+                             "<Object_Group::resolve> to <Identity>\n"),
+                            -1);
+        }
       identity_object->get_name (identity.out ());
     }
 
@@ -184,7 +190,7 @@ Identity_Client::~Identity_Client ()
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
   Identity_Client client;
 
   if (client.init (argc, argv) == -1)

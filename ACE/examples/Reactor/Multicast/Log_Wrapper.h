@@ -60,10 +60,10 @@ private:
   ACE_INET_Addr server_;
   // Server address where records are logged.
 
-  u_long sequence_number_;
+  u_long sequence_number_ {};
   // Keep track of the sequence.
 
-  Log_Record log_msg_;
+  Log_Record log_msg_ {};
   // One record used for many log messages.
 
   /// Multicast logger socket.

@@ -558,16 +558,20 @@ test_unique_timer_heap_ids ()
                       timer_id));
           timer_heap.cancel (timer_id);
           if (timer_id == -1)
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("%p\n"),
-                        ACE_TEXT ("Failed to cancel timer")));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("%p\n"),
+                          ACE_TEXT ("Failed to cancel timer")));
+            }
 
           timer_ids.remove (timer_id);
         }
     }
 
   if (all_unique)
+  {
     ACE_DEBUG ((LM_INFO, ACE_TEXT ("All timer ids were unique.\n")));
+  }
 
   return;
 }
@@ -607,7 +611,9 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_START_TEST (ACE_TEXT ("Timer_Queue_Test"));
 
   if (argc > 1)
+  {
     max_iterations = ACE_OS::atoi (argv[1]);
+  }
 
   // Perform initializations.
 

@@ -117,10 +117,14 @@ ACE_OS::gethostbyaddr_r (char const *addr,
                          sizeof (ACE_HOSTENT_DATA),
                          &result,
                          h_errnop) == 0)
-    return result;
+    {
+      return result;
+    }
   //FUZZ: enable check_for_lack_ACE_OS
   else
-    return (struct hostent *) nullptr;
+    {
+      return (struct hostent *) nullptr;
+    }
 #   elif defined (ACE_VXWORKS_HAS_GETHOSTBYADDR_REENTRANT)
   ACE_UNUSED_ARG (h_errnop);
   // VxWorks 6.x has a threadsafe gethostbyaddr() which returns a heap-allocated
@@ -268,7 +272,9 @@ ACE_OS::gethostbyname_r (char const *name,
 # elif defined (ACE_HAS_REENTRANT_FUNCTIONS)
 
   if (nullptr == name || '\0' == name[0])
+    {
       return (struct hostent *)nullptr;
+    }
 
 #   if defined (__GLIBC__)
   // GNU C library has a different signature
@@ -281,10 +287,14 @@ ACE_OS::gethostbyname_r (char const *name,
                          sizeof (ACE_HOSTENT_DATA),
                          &result,
                          h_errnop) == 0)
-    return result;
+    {
+      return result;
+    }
   //FUZZ: enable check_for_lack_ACE_OS
   else
-    return (struct hostent *) nullptr;
+    {
+      return (struct hostent *) nullptr;
+    }
 #   elif defined (ACE_VXWORKS_HAS_GETHOSTBYNAME_REENTRANT)
   ACE_UNUSED_ARG (h_errnop);
   // VxWorks 6.x has a threadsafe gethostbyname() which returns a heap-allocated
@@ -401,9 +411,11 @@ ACE_OS::getipnodebyaddr (void const *src, size_t len, int family)
 #else
   // IPv4-only implementation
   if (family == AF_INET)
-    return ACE_OS::gethostbyaddr (static_cast<char const *> (src),
-                                  static_cast<int> (len),
-                                  family);
+    {
+      return ACE_OS::gethostbyaddr (static_cast<char const *> (src),
+                                    static_cast<int> (len),
+                                    family);
+    }
 
   ACE_NOTSUP_RETURN (0);
 # endif /* defined (ACE_HAS_IPV6) && !defined (ACE_WIN32) */
@@ -439,7 +451,9 @@ ACE_OS::getipnodebyname (char const *name, int family, int flags)
   // IPv4-only implementation
   ACE_UNUSED_ARG (flags);
   if (family == AF_INET)
-    return ACE_OS::gethostbyname (name);
+    {
+      return ACE_OS::gethostbyname (name);
+    }
 
   ACE_NOTSUP_RETURN (0);
 # endif /* defined (ACE_HAS_IPV6) && !ACE_LACKS_GETIPNODEBYNAME_IPV6 */
@@ -488,7 +502,9 @@ ACE_OS::getprotobyname_r (char const *name,
   //FUZZ: enable check_for_lack_ACE_OS
     return result;
   else
-    return nullptr;
+    {
+      return nullptr;
+    }
 # else
 #   if defined(ACE_LACKS_NETDB_REENTRANT_FUNCTIONS)
   ACE_UNUSED_ARG (result);
@@ -562,7 +578,9 @@ ACE_OS::getprotobynumber_r (int proto,
   //FUZZ: enable check_for_lack_ACE_OS
     return result;
   else
-    return nullptr;
+    {
+      return nullptr;
+    }
 # else
 #   if defined(ACE_LACKS_NETDB_REENTRANT_FUNCTIONS)
   ACE_UNUSED_ARG (result);
@@ -639,10 +657,14 @@ ACE_OS::getservbyname_r (char const *svc,
                          buf,
                          sizeof (ACE_SERVENT_DATA),
                          &result) == 0)
-    return result;
+    {
+      return result;
+    }
   //FUZZ: enable check_for_lack_ACE_OS
   else
-    return (struct servent *) nullptr;
+    {
+      return (struct servent *) nullptr;
+    }
 # else
 #   if defined(ACE_LACKS_NETDB_REENTRANT_FUNCTIONS)
   ACE_UNUSED_ARG (result);

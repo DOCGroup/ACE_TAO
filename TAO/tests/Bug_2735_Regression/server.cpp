@@ -47,7 +47,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       if (parse_args (argc, argv) == -1)
+      {
         return -1;
+      }
 
       int targc = 3;
       ACE_TCHAR const *targv[] =

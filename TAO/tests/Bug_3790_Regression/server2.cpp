@@ -54,7 +54,7 @@ public:
   char *locate (char const *) override;
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 char *
@@ -84,7 +84,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv, "MY_TEST_ORB");
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
         orb->resolve_initial_references ("RootPOA");

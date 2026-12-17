@@ -176,7 +176,9 @@ FT_EventService::parse_args (int argc, ACE_TCHAR *argv [])
   }
 
   if (this->num_threads_ < 1)
+  {
     ORBSVCS_ERROR_RETURN ((LM_ERROR, "Invalid number of threads specified\n"), -1);
+  }
 
   return 0;
 }
@@ -193,7 +195,9 @@ FT_EventService::setup_scheduler (CosNaming::NamingContext_ptr naming_context)
         scheduler = this->sched_impl_->_this ();
 
         if (ACE_Scheduler_Factory::server (scheduler.in ()) == -1)
+        {
             ORBSVCS_ERROR ((LM_ERROR,"Unable to install scheduler\n"));
+        }
     }
     else {
         // This is the name we (potentially) register the Scheduling
@@ -243,7 +247,9 @@ FT_EventService::report_factory (CORBA::ORB_ptr orb, FtRtecEventChannelAdmin::Ev
 
       ORBSVCS_DEBUG((LM_DEBUG,"connecting to %s\n",addr));
       if (connector.connect (stream, factory_addr) == -1)
+      {
         ORBSVCS_ERROR_RETURN ((LM_ERROR, "(%P|%t) Invalid Factory Address\n"), -1);
+      }
 
       ORBSVCS_DEBUG ((LM_DEBUG,"Factory connected\n"));
       CORBA::String_var my_ior_string = orb->object_to_string(ec);

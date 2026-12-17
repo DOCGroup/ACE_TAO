@@ -44,16 +44,20 @@ Airplane_Server_i::parse_args ()
       case 'o':  // output the IOR to a file.
         this->ior_output_file_ = ACE_OS::fopen (get_opts.opt_arg (), "w");
         if (this->ior_output_file_ == 0)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to open %s for writing: %p\n",
-                             get_opts.opt_arg ()), -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Unable to open %s for writing: %p\n",
+                               get_opts.opt_arg ()), -1);
+          }
         break;
       case 'p':  // output the pid to a file.
         this->pid_output_file_ = ACE_OS::fopen (get_opts.opt_arg (), "w");
         if (this->pid_output_file_ == 0)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to open %s for writing: %p\n",
-                             get_opts.opt_arg ()), -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Unable to open %s for writing: %p\n",
+                               get_opts.opt_arg ()), -1);
+          }
         break;
       case 's':  // extension to the server name.
         this->server_name_ = ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ());
@@ -144,14 +148,18 @@ Airplane_Server_i::init (int argc, ACE_TCHAR** argv)
       CORBA::String_var ior =
         this->orb_->object_to_string (obj.in ());
       if (TAO_debug_level > 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "The ImRified IOR is: <%C>\n", ior.in ()));
+      }
 
       TAO_Root_POA* tmp_poa = dynamic_cast<TAO_Root_POA*>(airplane_poa_.in());
       obj = tmp_poa->id_to_reference_i (server_id.in (), false);
       CORBA::String_var plain_ior =
         this->orb_->object_to_string (obj.in ());
       if (TAO_debug_level > 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "The plain IOR is: <%C>\n", plain_ior.in ()));
+      }
 
       // Note : The IORTable will only be used for those clients who try to
       // invoke indirectly using a simple object_key reference
@@ -203,7 +211,9 @@ Airplane_Server_i::run ()
       this->orb_->destroy ();
 
       if (tvEnd - tvStart > tv - ACE_Time_Value(5))
+      {
         return 1;
+      }
     }
   catch (CORBA::Exception const &ex)
     {

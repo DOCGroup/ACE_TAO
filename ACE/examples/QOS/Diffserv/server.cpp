@@ -78,9 +78,11 @@ Dgram_Endpoint::handle_input (ACE_HANDLE)
   ssize_t n = this->endpoint_.recv (buf, sizeof buf, from_addr);
 
   if (n == -1)
-    ACE_ERROR ((LM_ERROR,
-                "%p\n",
-                "handle_input"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "%p\n",
+                  "handle_input"));
+    }
   else
     {
       buf[n] = 0;
@@ -118,9 +120,11 @@ run_test (u_short localport)
   if (ACE_Reactor::instance ()->register_handler
       (endpoint,
        ACE_Event_Handler::READ_MASK) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "ACE_Reactor::register_handler"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "ACE_Reactor::register_handler"),
+                        -1);
+    }
 
   int ret;
   while(1){
@@ -135,7 +139,10 @@ run_test (u_short localport)
                           -1);
       }
     /* We have timed out without handling an event, break out of loop */
-    if(ret == 0) break;
+    if(ret == 0)
+      {
+        break;
+      }
   }
 
   return 0;

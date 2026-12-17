@@ -53,14 +53,14 @@ TAO_Notify_Lanes_Supplier::run ()
         this->orb_objects_.current_->the_priority ();
 
       // We will send this event.
-      CosNotification::StructuredEvent event;
+      CosNotification::StructuredEvent event {};
 
       // Populate the Priority field so that the consumer can deduce the suppliers priority
       // to do a sanity check when it receives the event.
       CosNotification::PropertySeq& opt = event.header.variable_header;
       opt.length (1);
 
-      CORBA::Any buffer;
+      CORBA::Any buffer {};
       buffer <<= static_cast<CORBA::Short> (thread_priority);
 
       opt[0].name = CORBA::string_dup (CosNotification::Priority);

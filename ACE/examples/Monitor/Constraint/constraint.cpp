@@ -102,7 +102,7 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
   /// Run the monitor checker in a separate thread. This class will
   /// fetch the monitor's value directly, and its output will be
   /// separate from the output from triggered actions.
-  Monitor_Checker monitor_checker;
+  Monitor_Checker monitor_checker {};
   monitor_checker.activate ();
 
   ACE_OS::sleep (20);

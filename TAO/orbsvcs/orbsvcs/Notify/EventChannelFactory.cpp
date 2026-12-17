@@ -234,7 +234,9 @@ TAO_Notify_EventChannelFactory::load_topology ()
   else
   {
     if (TAO_debug_level > 0)
+    {
       ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Topology persistence disabled.\n")));
+    }
   }
   this->loading_topology_ = false;
 }
@@ -333,7 +335,7 @@ TAO_Notify_EventChannelFactory::load_event_persistence ()
 bool
 TAO_Notify_EventChannelFactory::change_to_parent ()
 {
-  bool saving = false;
+  bool saving {};
   if (! this->loading_topology_)
   {
     // A null pointer means that saving of topology is disabled.

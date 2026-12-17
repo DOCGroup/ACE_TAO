@@ -159,11 +159,15 @@ worker (void *)
         {
           // verify that we have ETIME
           if (ACE_OS::last_error () == ETIME)
-            ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" (%P|%t) timeout\n")));
+            {
+              ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" (%P|%t) timeout\n")));
+            }
           else
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT (" (%P|%t) wait failed %p\n"),
-                        ACE_TEXT ("but not with ETIME")));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT (" (%P|%t) wait failed %p\n"),
+                          ACE_TEXT ("but not with ETIME")));
+            }
         }
       else
         {
@@ -190,7 +194,9 @@ worker (void *)
                   ACE_TEXT (" (%P|%t) last awake; send signal\n")));
       // last one wakes others
       if (evt->signal () == -1)
+      {
         ACE_ERROR ((LM_ERROR, ACE_TEXT (" (%P|%t) %p\n"), ACE_TEXT ("signal")));
+      }
 
       ACE_OS::sleep (ACE_Time_Value (0, 200 * 1000 * 100));  // 200 msec
     }
@@ -255,10 +261,12 @@ int run_main (int argc, ACE_TCHAR *argv[])
        ACE_THR_FUNC (worker),
        nullptr,
        THR_NEW_LWP) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("spawn_n")),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("spawn_n")),
+                        1);
+    }
 
   // gives all workers chance to start
   ACE_OS::sleep (5);
@@ -274,10 +282,12 @@ int run_main (int argc, ACE_TCHAR *argv[])
 
   // Release the all workers.
   if (evt->pulse () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("pulse")),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("pulse")),
+                        1);
+    }
 
   // Wait 2 sec
   ACE_OS::sleep (2);
@@ -289,10 +299,12 @@ int run_main (int argc, ACE_TCHAR *argv[])
 
   // Signal
   if (evt->signal () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("signal")),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("signal")),
+                        1);
+    }
 
   ACE_Thread_Manager::instance ()->wait ();
 #  else

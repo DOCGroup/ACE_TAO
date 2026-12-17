@@ -49,7 +49,7 @@ public:
   int handle_input (ACE_HANDLE fd) override;
 
   ACE_Reactor *r_ {};
-  size_t handled_;
+  size_t handled_ {};
   static size_t current_count_;
   static size_t done_cnt_;
 };
@@ -166,9 +166,11 @@ dispatch (void *arg)
       result = r->handle_events ();
 
       if (result <= 0)
+      {
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("Dispatch: handle_events (): %d"),
                     result));
+      }
     }
 
   ACE_NOTREACHED (return ACE_THR_FUNC_RETURN_NULL);
@@ -193,7 +195,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *[])
                       -1);
 #else
       if ((out_stream = ACE_OS::fopen ("test_task_three.out", "w")) == 0)
-        return -1;
+        {
+          return -1;
+        }
 #endif
       ACE_LOG_MSG->set_flags (ACE_Log_Msg::OSTREAM);
       ACE_LOG_MSG->msg_ostream (out_stream);
@@ -235,9 +239,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *[])
               break;
             }
           else
+          {
             ACE_ERROR ((LM_ERROR,
                         ACE_TEXT ("%p error handling events\n"),
                         ACE_TEXT ("main")));
+          }
         }
     }
 

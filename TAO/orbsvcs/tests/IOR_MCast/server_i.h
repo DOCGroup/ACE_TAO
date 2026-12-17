@@ -26,7 +26,7 @@ private:
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
 private:
-  int argc_;
+  int argc_ {};
   // # of arguments on the command line.
 
   ACE_TCHAR** argv_ {};

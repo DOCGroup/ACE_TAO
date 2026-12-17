@@ -137,9 +137,11 @@ ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::ACE_Acceptor
                   flags,
                   use_select,
                   reuse_addr) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("ACE_Acceptor::ACE_Acceptor")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("ACE_Acceptor::ACE_Acceptor")));
+    }
 }
 
 template <typename SVC_HANDLER, typename PEER_ACCEPTOR>
@@ -199,7 +201,9 @@ ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::info (ACE_TCHAR **strp,
                     ACE_TEXT ("# acceptor factory\n"));
 
   if (*strp == nullptr && (*strp = ACE_OS::strdup (buf)) == nullptr)
-    return -1;
+    {
+      return -1;
+    }
   else
     ACE_OS::strsncpy (*strp, buf, length);
   return static_cast<int> (ACE_OS::strlen (buf));
@@ -254,8 +258,10 @@ ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::handle_close (ACE_HANDLE,
 
       // Shut down the listen socket to recycle the handles.
       if (this->peer_acceptor_.close () == -1)
-        ACELIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("close\n")));
+        {
+          ACELIB_ERROR ((LM_ERROR,
+                      ACE_TEXT ("close\n")));
+        }
       // Set the Reactor to 0 so that we don't try to close down
       // again.
       this->reactor (nullptr);
@@ -277,9 +283,11 @@ ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::make_svc_handler (SVC_HANDLER *&sh)
   ACE_TRACE ("ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::make_svc_handler");
 
   if (sh == nullptr)
-    ACE_NEW_RETURN (sh,
-                    SVC_HANDLER,
-                    -1);
+    {
+      ACE_NEW_RETURN (sh,
+                      SVC_HANDLER,
+                      -1);
+    }
 
   // Set the reactor of the newly created <SVC_HANDLER> to the same
   // reactor that this <ACE_Acceptor> is using.
@@ -372,7 +380,9 @@ ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::activate_svc_handler
     }
 
   if (result == 0 && svc_handler->open ((void *) this) == -1)
-    result = -1;
+    {
+      result = -1;
+    }
 
   if (result == -1)
     // The connection was already made; so this close is a "normal" close
@@ -588,13 +598,17 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::open
   ACE_TRACE ("ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::open");
 
   if (this->service_name_ == nullptr && service_name != nullptr)
-    ACE_ALLOCATOR_RETURN (this->service_name_,
-                          ACE_OS::strdup (service_name),
-                          -1);
+    {
+      ACE_ALLOCATOR_RETURN (this->service_name_,
+                            ACE_OS::strdup (service_name),
+                            -1);
+    }
   if (this->service_description_ == nullptr && service_description != nullptr)
-    ACE_ALLOCATOR_RETURN (this->service_description_,
-                          ACE_OS::strdup (service_description),
-                          -1);
+    {
+      ACE_ALLOCATOR_RETURN (this->service_description_,
+                            ACE_OS::strdup (service_description),
+                            -1);
+    }
   this->reactor (reactor);
 
   // Must supply a valid Reactor to Acceptor::open()...
@@ -693,11 +707,15 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::ACE_Strategy_Acceptor
   ACE_TRACE ("ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::ACE_Strategy_Acceptor");
 
   if (service_name != nullptr)
-    ACE_ALLOCATOR (this->service_name_,
-                   ACE_OS::strdup (service_name));
+    {
+      ACE_ALLOCATOR (this->service_name_,
+                     ACE_OS::strdup (service_name));
+    }
   if (service_description != nullptr)
-    ACE_ALLOCATOR (this->service_description_,
-                   ACE_OS::strdup (service_description));
+    {
+      ACE_ALLOCATOR (this->service_description_,
+                     ACE_OS::strdup (service_description));
+    }
   this->use_select_ = use_select;
   this->reuse_addr_ = reuse_addr;
 }
@@ -737,9 +755,11 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::ACE_Strategy_Acceptor
                   service_description,
                   use_select,
                   reuse_addr) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("ACE_Strategy_Acceptor::ACE_Strategy_Acceptor")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("ACE_Strategy_Acceptor::ACE_Strategy_Acceptor")));
+    }
 }
 
 // Perform termination activities when <this> is removed from the
@@ -875,7 +895,9 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::info (ACE_TCHAR **strp,
     }
   else if (addr.addr_to_string (service_addr_str,
                                 sizeof service_addr_str) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   //
   // gcc10 complains that it is possible that buf could be truncated by up to
@@ -898,7 +920,9 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::info (ACE_TCHAR **strp,
                     : this->service_description_);
 
   if (*strp == nullptr && (*strp = ACE_OS::strdup (buf)) == nullptr)
-    return -1;
+    {
+      return -1;
+    }
   else
     ACE_OS::strsncpy (*strp, buf, length);
   return static_cast<int> (ACE_OS::strlen (buf));
@@ -977,9 +1001,11 @@ ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::ACE_Oneshot_Acceptor
 {
   ACE_TRACE ("ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::ACE_Oneshot_Acceptor");
   if (this->open (local_addr, reactor, cs) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("ACE_Oneshot_Acceptor::ACE_Oneshot_Acceptor")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("ACE_Oneshot_Acceptor::ACE_Oneshot_Acceptor")));
+    }
 }
 
 template <typename SVC_HANDLER, typename PEER_ACCEPTOR>
@@ -1020,8 +1046,10 @@ ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::handle_close (ACE_HANDLE,
     }
 
   if (this->peer_acceptor_.close () == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("close\n")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("close\n")));
+    }
   return 0;
 }
 
@@ -1173,9 +1201,13 @@ ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::accept
   int const use_reactor = synch_options[ACE_Synch_Options::USE_REACTOR];
 
   if (use_reactor)
-    timeout = const_cast<ACE_Time_Value *> (&ACE_Time_Value::zero);
+    {
+      timeout = const_cast<ACE_Time_Value *> (&ACE_Time_Value::zero);
+    }
   else
-    timeout = const_cast<ACE_Time_Value *> (synch_options.time_value ());
+    {
+      timeout = const_cast<ACE_Time_Value *> (synch_options.time_value ());
+    }
 
   if (this->shared_accept (svc_handler, // stream
                            remote_addr, // remote address
@@ -1281,7 +1313,9 @@ ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::info (ACE_TCHAR **strp,
                     ACE_TEXT ("#oneshot acceptor factory\n"));
 
   if (*strp == nullptr && (*strp = ACE_OS::strdup (buf)) == nullptr)
-    return -1;
+    {
+      return -1;
+    }
   else
     ACE_OS::strsncpy (*strp, buf, length);
   return static_cast<int> (ACE_OS::strlen (buf));

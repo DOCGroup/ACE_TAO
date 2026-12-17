@@ -66,7 +66,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // the command line arguments
       if (parse_args (argc, argv) == -1)
+      {
         return -1;
+      }
 
       // Merge the different IORS
       manager.make_merged_iors ();
@@ -148,7 +150,7 @@ Manager::make_merged_iors ()
 int
 Manager::set_properties ()
 {
-  FT::TagFTGroupTaggedComponent ft_tag_component;
+  FT::TagFTGroupTaggedComponent ft_tag_component {};
 
   // Property values
 

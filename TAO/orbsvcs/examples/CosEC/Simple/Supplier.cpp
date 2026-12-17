@@ -53,7 +53,9 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
         orb->resolve_initial_references ("RootPOA");
@@ -87,7 +89,7 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
       // Push the events...
       ACE_Time_Value sleep_time (0, 10000); // 10 milliseconds
 
-      CORBA::Any event;
+      CORBA::Any event {};
       event <<= CORBA::ULong (10);
 
       for (int i = 0; i != 2000; ++i)

@@ -222,9 +222,11 @@ ACE_Filecache::instance ()
       // @@ James, please check each of the ACE_NEW_RETURN calls to
       // make sure that it is safe to return if allocation fails.
       if (ACE_Filecache::cvf_ == nullptr)
-        ACE_NEW_RETURN (ACE_Filecache::cvf_,
-                        ACE_Filecache,
-                        nullptr);
+        {
+          ACE_NEW_RETURN (ACE_Filecache::cvf_,
+                          ACE_Filecache,
+                          nullptr);
+        }
     }
 
   return ACE_Filecache::cvf_;

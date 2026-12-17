@@ -56,15 +56,15 @@ protected:
     DUMP_STATE
   };
 
-  ACE_CString POA_name_;
+  ACE_CString POA_name_ {};
 
   RTCORBA::PriorityModel priority_model_;
-  RTCORBA::Priority server_priority_;
+  RTCORBA::Priority server_priority_ {};
   RTCORBA::ThreadpoolLanes lanes_;
   RTCORBA::PriorityBands bands_;
 
-  CORBA::ULong thread_pool_static_threads_;
-  RTCORBA::Priority thread_pool_default_priority_;
+  CORBA::ULong thread_pool_static_threads_ {};
+  RTCORBA::Priority thread_pool_default_priority_ {};
 };
 
 #include /**/ "ace/post.h"

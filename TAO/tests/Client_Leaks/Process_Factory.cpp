@@ -66,7 +66,7 @@ Process_Factory::create_new_process ()
     }
 
   int process_has_started = 0;
-  Test::Process_var the_process;
+  Test::Process_var the_process {};
   for (int i = 0; i != 500 && !process_has_started; ++i)
     {
       ACE_Time_Value interval (0, 10000);

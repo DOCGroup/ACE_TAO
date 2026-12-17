@@ -44,10 +44,10 @@ public:
   }
 
 private:
-  MUTEX mutex_;
+  MUTEX mutex_ {};
 };
 
-static Logger logger;
+static Logger logger {};
 
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {

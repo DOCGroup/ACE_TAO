@@ -61,7 +61,7 @@ schedule_i (Guid_t id, DSRT_QoSDescriptor const &qos)
 #endif
 
   DSRT_Dispatch_Item<DSRT_Scheduler_Traits>* item {};
-  ACE_hthread_t thr_handle;
+  ACE_hthread_t thr_handle {};
   ACE_Thread::self (thr_handle);
 
   if (ACE_OS::thr_setprio (thr_handle,
@@ -193,17 +193,21 @@ update_schedule_i (Guid_t guid, Block_Flag_t flag)
 #endif
 
   DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits> dispatch_item;
-  ACE_hthread_t thr_handle;
+  ACE_hthread_t thr_handle {};
   ACE_Thread::self (thr_handle);
 
   int found = this->ready_queue_.find (guid, dispatch_item);
 
 #ifdef KOKYU_DSRT_LOGGING
   if (found == 0)
+    {
       ACE_DEBUG ((LM_DEBUG, "(%t|%T): %d found in ready queue\n", thr_handle));
+    }
   else
+    {
       ACE_DEBUG ((LM_DEBUG, "(%t|%T): %d not found in ready queue\n",
                   thr_handle));
+    }
 #endif
 
   if (found == 0 && flag == BLOCK)
@@ -245,7 +249,7 @@ cancel_schedule_i (Guid_t guid)
 {
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->synch_lock_, -1);
 
-  ACE_hthread_t thr_handle;
+  ACE_hthread_t thr_handle {};
   ACE_Thread::self (thr_handle);
 
 #ifdef KOKYU_DSRT_LOGGING

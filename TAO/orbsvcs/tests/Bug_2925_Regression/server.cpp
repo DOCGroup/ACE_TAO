@@ -65,9 +65,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         PortableGroup::GOA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Panic: nil RootPOA\n"),
-                           1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Panic: nil RootPOA\n"),
+                             1);
+        }
 
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
@@ -80,7 +82,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ServantBase_var owner_transfer (hello_impl);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 2;
+      }
 
       // create UIPMC reference
       CORBA::String_var multicast_url =

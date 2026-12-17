@@ -84,10 +84,12 @@ TAO_EC_Gateway_IIOP::init_i (RtecEventChannelAdmin::EventChannel_ptr supplier_ec
       return 0;
     }
   else
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                       "TAO_EC_Gateway_IIOP - init_i "
-                       "Supplier and consumer event channel reference "
-                       "should be nil.\n"), -1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                         "TAO_EC_Gateway_IIOP - init_i "
+                         "Supplier and consumer event channel reference "
+                         "should be nil.\n"), -1);
+    }
 }
 
 void
@@ -323,7 +325,7 @@ TAO_EC_Gateway_IIOP::open_i (RtecEventChannelAdmin::ConsumerQOS const &c_qos)
           pub.publications.length (sub.dependencies.length () + 1);
           pub.is_gateway = true;
 
-          int c = 0;
+          int c {};
 
           RtecEventComm::EventSourceID const sid = (*j).ext_id_;
           for (CORBA::ULong k = 0; k < sub.dependencies.length (); ++k)
@@ -366,7 +368,7 @@ TAO_EC_Gateway_IIOP::open_i (RtecEventChannelAdmin::ConsumerQOS const &c_qos)
   RtecEventChannelAdmin::SupplierQOS pub;
   pub.publications.length (sub.dependencies.length () + 1);
   pub.is_gateway = true;
-  int c = 0;
+  int c {};
   for (CORBA::ULong k = 0; k < sub.dependencies.length (); ++k)
     {
       RtecEventComm::EventHeader const &h =
@@ -503,7 +505,9 @@ TAO_EC_Gateway_IIOP::push (RtecEventComm::EventSet const &events)
       out[0] = events[i];
 
       if (this->use_ttl_ == 1)
+      {
         out[0].header.ttl--;
+      }
 
       // ORBSVCS_DEBUG ((LM_DEBUG, "ECG: event sent to proxy\n"));
       this->push_to_consumer(proxy, out);

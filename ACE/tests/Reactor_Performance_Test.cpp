@@ -53,14 +53,18 @@ int
 Read_Handler::open (void *)
 {
   if (this->peer ().enable (ACE_NONBLOCK) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%t) Read_Handler::open, cannot set non blocking mode\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%t) Read_Handler::open, cannot set non blocking mode\n")),
+                        -1);
+    }
 
   if (reactor ()->register_handler (this, READ_MASK) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%t) Read_Handler::open, cannot register handler\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%t) Read_Handler::open, cannot register handler\n")),
+                        -1);
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) created svc_handler for handle %H\n"),
@@ -153,10 +157,12 @@ Write_Handler::send_data ()
 
   if (this->peer ().send_n (ACE_ALPHABET,
                             send_size) != send_size)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%t) %p\n"),
-                       ACE_TEXT ("send_n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%t) %p\n"),
+                         ACE_TEXT ("send_n")),
+                        -1);
+    }
   return 0;
 }
 
@@ -236,7 +242,9 @@ client (void *arg)
                           0);
   // Cleanup
   for (i = 0; i < opt_nconnections; i++)
-    writers[i]->destroy ();
+    {
+      writers[i]->destroy ();
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) finishing client\n")));
@@ -258,8 +266,10 @@ create_reactor ()
 #endif /* ACE_HAS_WINSOCK2 == 1 */
     }
   else if (opt_select_reactor)
-    ACE_NEW (impl,
-             ACE_Select_Reactor);
+    {
+      ACE_NEW (impl,
+               ACE_Select_Reactor);
+    }
 
   ACE_Reactor *reactor {};
   ACE_NEW (reactor,
@@ -361,10 +371,12 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_INET_Addr local_addr (ACE_sap_any_cast (ACE_INET_Addr const &));
   if (acceptor.open (local_addr) == -1
       || acceptor.acceptor ().get_local_addr (server_addr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%t) %p\n"),
-                       ACE_TEXT ("open")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%t) %p\n"),
+                         ACE_TEXT ("open")),
+                        -1);
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) starting server at port %d\n"),
@@ -377,9 +389,11 @@ run_main (int argc, ACE_TCHAR *argv[])
       (ACE_THR_FUNC (client),
        (void *) &connection_addr,
        THR_NEW_LWP | THR_DETACHED) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%t) %p\n"),
-                ACE_TEXT ("thread create failed")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%t) %p\n"),
+                  ACE_TEXT ("thread create failed")));
+    }
 
   ACE_Time_Value run_limit (opt_nloops / 10);
 

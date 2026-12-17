@@ -220,10 +220,12 @@ ACE_Proactor_Handle_Timeout_Upcall::timeout (ACE_Proactor_Timer_Queue &,
                                              ACE_Time_Value const &time)
 {
   if (this->proactor_ == nullptr)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%t) No Proactor set in ACE_Proactor_Handle_Timeout_Upcall,")
-                       ACE_TEXT (" no completion port to post timeout to?!@\n")),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%t) No Proactor set in ACE_Proactor_Handle_Timeout_Upcall,")
+                         ACE_TEXT (" no completion port to post timeout to?!@\n")),
+                        -1);
+    }
 
   // Create the Asynch_Timer.
   ACE_Asynch_Result_Impl *asynch_timer =
@@ -235,21 +237,25 @@ ACE_Proactor_Handle_Timeout_Upcall::timeout (ACE_Proactor_Timer_Queue &,
                                           -1);
 
   if (asynch_timer == nullptr)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%N:%l:(%P | %t):%p\n"),
-                       ACE_TEXT ("ACE_Proactor_Handle_Timeout_Upcall::timeout:")
-                       ACE_TEXT ("create_asynch_timer failed")),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%N:%l:(%P | %t):%p\n"),
+                         ACE_TEXT ("ACE_Proactor_Handle_Timeout_Upcall::timeout:")
+                         ACE_TEXT ("create_asynch_timer failed")),
+                        -1);
+    }
 
   std::unique_ptr<ACE_Asynch_Result_Impl> safe_asynch_timer (asynch_timer);
 
   // Post a completion.
   if (-1 == safe_asynch_timer->post_completion
       (this->proactor_->implementation ()))
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Failure in dealing with timers: ")
-                       ACE_TEXT ("PostQueuedCompletionStatus failed\n")),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Failure in dealing with timers: ")
+                         ACE_TEXT ("PostQueuedCompletionStatus failed\n")),
+                        -1);
+    }
 
   // The completion has been posted.  The proactor is now responsible
   // for managing the asynch_timer memory.
@@ -296,10 +302,12 @@ ACE_Proactor_Handle_Timeout_Upcall::proactor (ACE_Proactor &proactor)
       return 0;
     }
   else
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("ACE_Proactor_Handle_Timeout_Upcall is only suppose")
-                       ACE_TEXT (" to be used with ONE (and only one) Proactor\n")),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("ACE_Proactor_Handle_Timeout_Upcall is only suppose")
+                         ACE_TEXT (" to be used with ONE (and only one) Proactor\n")),
+                        -1);
+    }
 }
 
 ACE_Proactor::ACE_Proactor (ACE_Proactor_Impl *implementation,
@@ -352,9 +360,11 @@ ACE_Proactor::ACE_Proactor (ACE_Proactor_Impl *implementation,
 
   // Activate <timer_handler>.
   if (this->timer_handler_->activate () == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%N:%l:(%P | %t):%p\n"),
-                ACE_TEXT ("Task::activate:could not create thread\n")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%N:%l:(%P | %t):%p\n"),
+                  ACE_TEXT ("Task::activate:could not create thread\n")));
+    }
 }
 
 ACE_Proactor::~ACE_Proactor ()
@@ -500,7 +510,9 @@ ACE_Proactor::proactor_run_event_loop (PROACTOR_EVENT_HOOK eh)
 
     if (this->event_loop_thread_count_ > 0
        && this->end_event_loop_ != 0)
+    {
        this->proactor_post_wakeup_completions (1);
+    }
   }
 
   return result;
@@ -564,7 +576,9 @@ ACE_Proactor::proactor_run_event_loop (ACE_Time_Value &tv,
 
     if (this->event_loop_thread_count_ > 0
        && this->end_event_loop_ != 0)
+    {
        this->proactor_post_wakeup_completions (1);
+    }
   }
 
   return result;
@@ -625,9 +639,11 @@ ACE_Proactor::close ()
 {
   // Close the implementation.
   if (this->implementation ()->close () == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%N:%l:(%P | %t):%p\n"),
-                ACE_TEXT ("ACE_Proactor::close: implementation close")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%N:%l:(%P | %t):%p\n"),
+                  ACE_TEXT ("ACE_Proactor::close: implementation close")));
+    }
 
   // Delete the implementation.
   if (this->delete_implementation_)

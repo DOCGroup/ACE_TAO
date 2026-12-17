@@ -72,7 +72,9 @@ TAO_LB_LoadAverage::push_loads (
 {
   // Only the first load is used by this load balancing strategy.
   if (loads.length () == 0)
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   CosLoadBalancing::Load load;  // Unused
 
@@ -88,7 +90,9 @@ TAO_LB_LoadAverage::push_loads (
     CosLoadBalancing::Load & load)
 {
   if (loads.length () == 0)
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   // Only the first load is used by this load balancing strategy.
   CosLoadBalancing::Load const & new_load = loads[0];
@@ -122,9 +126,11 @@ TAO_LB_LoadAverage::push_loads (
           if (this->load_map_->bind (the_location, eff_load) != 0)
             {
               if (TAO_debug_level > 0)
-                ORBSVCS_ERROR ((LM_ERROR,
-                            "ERROR: TAO_LB_LoadAverage - "
-                            "Unable to push loads\n"));
+                {
+                  ORBSVCS_ERROR ((LM_ERROR,
+                              "ERROR: TAO_LB_LoadAverage - "
+                              "Unable to push loads\n"));
+                }
 
               throw CORBA::INTERNAL ();
             }
@@ -144,7 +150,9 @@ TAO_LB_LoadAverage::get_loads (CosLoadBalancing::LoadManager_ptr load_manager,
                                PortableGroup::Location const & the_location)
 {
   if (CORBA::is_nil (load_manager))
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   CosLoadBalancing::LoadList_var loads =
     load_manager->get_loads (the_location);
@@ -162,13 +170,17 @@ TAO_LB_LoadAverage::next_member (
     CosLoadBalancing::LoadManager_ptr load_manager)
 {
   if (CORBA::is_nil (load_manager))
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   PortableGroup::Locations_var locations =
     load_manager->locations_of_members (object_group);
 
   if (locations->length () == 0)
+  {
     throw CORBA::TRANSIENT ();
+  }
 
   // @note The Random load balancing strategy is used since it is
   //       very lightweight and stateless.
@@ -184,13 +196,17 @@ TAO_LB_LoadAverage::analyze_loads (
     CosLoadBalancing::LoadManager_ptr load_manager)
 {
   if (CORBA::is_nil (load_manager))
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   PortableGroup::Locations_var locations =
     load_manager->locations_of_members (object_group);
 
   if (locations->length () == 0)
+  {
     throw CORBA::TRANSIENT ();
+  }
 
   CORBA::ULong const len = locations->length ();
 
@@ -340,7 +356,9 @@ TAO_LB_LoadAverage::init (PortableGroup::Properties const & props)
 
           // Valid tolerance values are greater than or equal to one.
           if (tolerance < 1)
+          {
             throw PortableGroup::InvalidProperty (property.nam, property.val);
+          }
         }
 
       else if (std::strcmp (property.nam[0].id.in (), "org.omg.CosLoadBalancing.Strategy.LoadAverage.Dampening") == 0)
@@ -350,7 +368,9 @@ TAO_LB_LoadAverage::init (PortableGroup::Properties const & props)
 
           // Dampening range is [0,1).
           if (dampening < 0 || dampening >= 1)
+          {
             throw PortableGroup::InvalidProperty (property.nam, property.val);
+          }
         }
 
       else if (std::strcmp (property.nam[0].id.in (),
@@ -386,7 +406,9 @@ TAO_LB_LoadAverage::extract_float_property (
   CORBA::Float & value)
 {
   if (!(property.val >>= value))
+  {
     throw PortableGroup::InvalidProperty (property.nam, property.val);
+  }
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

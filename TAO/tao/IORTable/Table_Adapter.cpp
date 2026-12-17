@@ -132,7 +132,7 @@ TAO_Table_Adapter::initialize_collocated_object (TAO_Stub *stub)
   TAO::ObjectKey_var key = mp.get_profile (j)->_key ();
 
   CORBA::Object_var forward_to = CORBA::Object::_nil ();
-  CORBA::Boolean found = false;
+  CORBA::Boolean found {};
 
   try
     {

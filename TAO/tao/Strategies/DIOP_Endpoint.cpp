@@ -84,11 +84,13 @@ TAO_DIOP_Endpoint::set (ACE_INET_Addr const &addr,
       if (tmp == nullptr)
         {
           if (TAO_debug_level > 0)
-            TAOLIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("TAO (%P|%t) - ")
-                        ACE_TEXT ("DIOP_Endpoint::set, ")
-                        ACE_TEXT ("%p\n"),
-                        ACE_TEXT ("cannot determine hostname\n")));
+            {
+              TAOLIB_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("TAO (%P|%t) - ")
+                          ACE_TEXT ("DIOP_Endpoint::set, ")
+                          ACE_TEXT ("%p\n"),
+                          ACE_TEXT ("cannot determine hostname\n")));
+            }
           return -1;
         }
       else
@@ -101,7 +103,9 @@ TAO_DIOP_Endpoint::set (ACE_INET_Addr const &addr,
         }
     }
   else
-    this->host_ = CORBA::string_dup (tmp_host);
+    {
+      this->host_ = CORBA::string_dup (tmp_host);
+    }
 
   this->port_ = addr.get_port_number ();
 
@@ -177,7 +181,9 @@ TAO_DIOP_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
 
   TAO_DIOP_Endpoint *endpoint = dynamic_cast<TAO_DIOP_Endpoint *> (endpt);
   if (endpoint == nullptr)
+  {
     return 0;
+  }
 
   return (this->port () == endpoint->port ()
           && std::strcmp (this->host (), endpoint->host ()) == 0);
@@ -187,7 +193,9 @@ CORBA::ULong
 TAO_DIOP_Endpoint::hash ()
 {
   if (this->hash_val_ != 0)
+  {
     return this->hash_val_;
+  }
 
   {
     ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
@@ -196,7 +204,9 @@ TAO_DIOP_Endpoint::hash ()
                       this->hash_val_);
     // .. DCL
     if (this->hash_val_ != 0)
+    {
       return this->hash_val_;
+    }
 
     this->hash_val_ =
       ACE::hash_pjw (this->host ()) + this->port ();
@@ -236,11 +246,13 @@ TAO_DIOP_Endpoint::object_addr_i () const
   // We should have already held the lock
 
 #if defined (ACE_HAS_IPV6)
-  bool is_ipv4_decimal_ = false;
+  bool is_ipv4_decimal_ {};
   if (!this->is_ipv6_decimal_)
-    is_ipv4_decimal_ =
-      ACE_OS::strspn (this->host_.in (), ".0123456789") ==
-      std::strlen (this->host_.in ());
+    {
+      is_ipv4_decimal_ =
+        ACE_OS::strspn (this->host_.in (), ".0123456789") ==
+        std::strlen (this->host_.in ());
+    }
 
   // If this is *not* an IPv4 decimal address at first try to
   // resolve the address as an IPv6 address; if that fails

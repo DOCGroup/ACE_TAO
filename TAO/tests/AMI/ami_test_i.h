@@ -46,13 +46,13 @@ public:
 private:
   CORBA::ORB_var orb_;
 
-  CORBA::Long yadda_;
+  CORBA::Long yadda_ {};
 
-  CORBA::Long in_l_;
+  CORBA::Long in_l_ {};
 
   CORBA::String_var in_str_;
 
-  bool check_params_;
+  bool check_params_ {};
 };
 
 #endif /* TAO_AMI_TEST_I_H */

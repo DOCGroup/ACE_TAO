@@ -366,10 +366,10 @@ protected:
   bool inherit_environment_;
 
   /// Default 0.
-  u_long creation_flags_;
+  u_long creation_flags_ {};
 
   /// Avoid zombies for spawned processes.
-  int avoid_zombies_;
+  int avoid_zombies_ {};
 
 #if defined (ACE_WIN32)
   /// Helper function to grab win32 environment and stick it in
@@ -382,10 +382,10 @@ protected:
   ACE_TEXT_STARTUPINFO startup_info_;
 
   /// Pointer to security_buf1_.
-  LPSECURITY_ATTRIBUTES process_attributes_;
+  LPSECURITY_ATTRIBUTES process_attributes_ {};
 
   /// Pointer to security_buf2_.
-  LPSECURITY_ATTRIBUTES thread_attributes_;
+  LPSECURITY_ATTRIBUTES thread_attributes_ {};
 
   /// Data for process_attributes_.
   SECURITY_ATTRIBUTES security_buf1_;
@@ -397,7 +397,7 @@ protected:
   HANDLE user_token_;
 
   /// Keeps track of whether we need to close user token.
-  bool close_user_token_;
+  bool close_user_token_ {};
 #else /* !ACE_WIN32 */
   ACE_HANDLE stdin_;
   ACE_HANDLE stdout_;
@@ -419,10 +419,10 @@ protected:
 
   /// Pointer into environment_buf_.  This should point to the next
   /// free spot.
-  size_t environment_buf_index_;
+  size_t environment_buf_index_ {};
 
   /// Pointer to environment_argv_.
-  size_t environment_argv_index_;
+  size_t environment_argv_index_ {};
 
   /// Pointer to buffer of the environment settings.
   ACE_TCHAR *environment_buf_ {};
@@ -443,7 +443,7 @@ protected:
   ACE_TCHAR working_directory_[MAXPATHLEN + 1];
 
   /// Ensures command_line_argv is only calculated once.
-  bool command_line_argv_calculated_;
+  bool command_line_argv_calculated_ {};
 
   /// Pointer to buffer of command-line arguments.  E.g., "-f foo -b bar".
   ACE_TCHAR *command_line_buf_ {};
@@ -475,7 +475,7 @@ protected:
   ACE_TCHAR process_name_[MAXPATHLEN + 1];
 
   /// Indicate if a Unicode environment should be used
-  bool use_unicode_environment_;
+  bool use_unicode_environment_ {};
 };
 
 //class ACE_Process_Manager;
@@ -642,7 +642,7 @@ protected:
   /// Process id of the child.
   pid_t child_id_;
 #endif /* ACE_WIN32 */
-  ACE_exitcode exit_code_;
+  ACE_exitcode exit_code_ {};
 
   /// Set of handles that were passed to the child process.
   ACE_Handle_Set handles_passed_;

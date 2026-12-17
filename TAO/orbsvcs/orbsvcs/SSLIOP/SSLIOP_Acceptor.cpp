@@ -51,8 +51,10 @@ TAO::SSLIOP::Acceptor::Acceptor (::Security::QOP qop,
   // @@ This should go away once we support setting security
   //    association options through policies.
   if (qop == ::Security::SecQOPNoProtection)
-    ACE_SET_BITS (this->ssl_component_.target_supports,
-                  ::Security::NoProtection);
+    {
+      ACE_SET_BITS (this->ssl_component_.target_supports,
+                    ::Security::NoProtection);
+    }
 
 
   // --- CSIv2 ---
@@ -78,8 +80,10 @@ TAO::SSLIOP::Acceptor::Acceptor (::Security::QOP qop,
   // @@ This should go away once we support setting security
   //    association options through policies.
   if (qop == CSIIOP::NoProtection)
-    ACE_SET_BITS (this->csiv2_component_.target_supports,
-                  CSIIOP::NoProtection);
+    {
+      ACE_SET_BITS (this->csiv2_component_.target_supports,
+                    CSIIOP::NoProtection);
+    }
 }
 
 TAO::SSLIOP::Acceptor::~Acceptor ()
@@ -216,7 +220,7 @@ TAO::SSLIOP::Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
                                               TAO_MProfile &mprofile,
                                               CORBA::Short priority)
 {
-  size_t index = 0;
+  size_t index {};
   TAO_Profile *pfile {};
   TAO_SSLIOP_Profile *ssliop_profile {};
 
@@ -353,7 +357,9 @@ TAO::SSLIOP::Acceptor::is_collocated (TAO_Endpoint const *endpoint)
 
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
+  {
     return 0;
+  }
 
   TAO_IIOP_Endpoint const *iiop = endp->iiop_endpoint ();
 
@@ -361,7 +367,9 @@ TAO::SSLIOP::Acceptor::is_collocated (TAO_Endpoint const *endpoint)
     {
       if (iiop->port () == this->addrs_[i].get_port_number ()
           && std::strcmp (iiop->host (), this->hosts_[i]) == 0)
+      {
         return 1;
+      }
     }
 
   return 0;
@@ -504,10 +512,12 @@ TAO::SSLIOP::Acceptor::ssliop_open_i (TAO_ORB_Core *orb_core,
                                     this->reuse_addr_) == -1)
         {
           if (TAO_debug_level > 0)
-            ORBSVCS_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("\n\nTAO (%P|%t) ")
-                        ACE_TEXT ("SSLIOP_Acceptor::open_i - %p\n\n"),
-                        ACE_TEXT ("cannot open acceptor")));
+            {
+              ORBSVCS_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("\n\nTAO (%P|%t) ")
+                          ACE_TEXT ("SSLIOP_Acceptor::open_i - %p\n\n"),
+                          ACE_TEXT ("cannot open acceptor")));
+            }
           return -1;
         }
     }
@@ -521,9 +531,11 @@ TAO::SSLIOP::Acceptor::ssliop_open_i (TAO_ORB_Core *orb_core,
       for (ACE_UINT32 p = requested_port; p <= last_port; p++)
         {
           if (TAO_debug_level > 5)
-            ORBSVCS_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("TAO (%P|%t) IIOP_Acceptor::open_i() ")
-                        ACE_TEXT ("trying to listen on port %d\n"), p));
+            {
+              ORBSVCS_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("TAO (%P|%t) IIOP_Acceptor::open_i() ")
+                          ACE_TEXT ("trying to listen on port %d\n"), p));
+            }
 
           // Now try to actually open on that port
           a.set_port_number ((u_short)p);
@@ -544,10 +556,12 @@ TAO::SSLIOP::Acceptor::ssliop_open_i (TAO_ORB_Core *orb_core,
       if (! found_a_port)
         {
           if (TAO_debug_level > 0)
-            ORBSVCS_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("\n\nTAO (%P|%t) ")
-                        ACE_TEXT ("SSLIOP_Acceptor::open_i - %p\n\n"),
-                        ACE_TEXT ("cannot open acceptor")));
+            {
+              ORBSVCS_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("\n\nTAO (%P|%t) ")
+                          ACE_TEXT ("SSLIOP_Acceptor::open_i - %p\n\n"),
+                          ACE_TEXT ("cannot open acceptor")));
+            }
           return -1;
         }
     }
@@ -560,10 +574,12 @@ TAO::SSLIOP::Acceptor::ssliop_open_i (TAO_ORB_Core *orb_core,
     {
       // @@ Should this be a catastrophic error???
       if (TAO_debug_level > 0)
-        ORBSVCS_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("\n\nTAO (%P|%t) ")
-                    ACE_TEXT ("SSLIOP_Acceptor::open_i - %p\n\n"),
-                    ACE_TEXT ("cannot get local addr")));
+        {
+          ORBSVCS_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("\n\nTAO (%P|%t) ")
+                      ACE_TEXT ("SSLIOP_Acceptor::open_i - %p\n\n"),
+                      ACE_TEXT ("cannot get local addr")));
+        }
       return -1;
     }
 
@@ -611,7 +627,7 @@ TAO::SSLIOP::Acceptor::parse_options_i (int &argc, ACE_CString ** argv)
   }
 
   // then parse out our own options.
-  int i = 0;
+  int i {};
   while (i < argc)
     {
       // since the base class has already iterated over the list once,
@@ -638,12 +654,14 @@ TAO::SSLIOP::Acceptor::parse_options_i (int &argc, ACE_CString ** argv)
               this->ssl_component_.port = static_cast<CORBA::UShort> (ssl_port);
             }
           else
-            ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("TAO (%P|%t) Invalid ")
-                               ACE_TEXT ("IIOP/SSL endpoint ")
-                               ACE_TEXT ("port: <%s>\n"),
-                               value.c_str ()),
-                              -1);
+            {
+              ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("TAO (%P|%t) Invalid ")
+                                 ACE_TEXT ("IIOP/SSL endpoint ")
+                                 ACE_TEXT ("port: <%s>\n"),
+                                 value.c_str ()),
+                                -1);
+            }
         }
       else
         {
@@ -697,13 +715,15 @@ TAO::SSLIOP::Acceptor::verify_secure_configuration (TAO_ORB_Core *orb_core,
                            ::Security::NoProtection))
     {
       if (TAO_debug_level > 0)
-        ORBSVCS_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) Cannot support secure ")
-                    ACE_TEXT ("IIOP over SSL connection if\n")
-                    ACE_TEXT ("(%P|%t) standard profile ")
-                    ACE_TEXT ("components are disabled\n")
-                    ACE_TEXT ("(%P|%t) or IIOP 1.0 endpoint is ")
-                    ACE_TEXT ("used.\n")));
+        {
+          ORBSVCS_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) Cannot support secure ")
+                      ACE_TEXT ("IIOP over SSL connection if\n")
+                      ACE_TEXT ("(%P|%t) standard profile ")
+                      ACE_TEXT ("components are disabled\n")
+                      ACE_TEXT ("(%P|%t) or IIOP 1.0 endpoint is ")
+                      ACE_TEXT ("used.\n")));
+        }
 
       errno = EINVAL;
       return -1;

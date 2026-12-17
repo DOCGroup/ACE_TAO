@@ -19,8 +19,8 @@ class Incident
 {
 public:
   ACE_CString timestamp_;
-  size_t offset_;
-  int thread_;
+  size_t offset_ {};
+  int thread_ {};
   ACE_CString annotation_;
   Invocation *invocation_ {};
 };
@@ -85,7 +85,7 @@ protected:
   ACE_Time_Value time_;
   char *line_ {};
   char *info_ {};
-  size_t offset_;
+  size_t offset_ {};
   HostProcess *hostproc_ {};
   Thread *thr_ {};
 };

@@ -32,7 +32,9 @@ Bank_Client_i::run (char const *name,
     {
       this->check_accounts ();
       if (client_.do_shutdown () == 1)
+      {
         client_->shutdown ();
+      }
     }
   catch (CORBA::Exception const &)
     {

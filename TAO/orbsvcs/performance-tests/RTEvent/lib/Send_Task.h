@@ -50,15 +50,15 @@ public:
   void stop ();
 
 private:
-  int iterations_;
+  int iterations_ {};
 
-  int period_in_usecs_;
+  int period_in_usecs_ {};
 
-  int startup_sleep_;
+  int startup_sleep_ {};
 
-  int event_type_;
+  int event_type_ {};
 
-  int event_source_;
+  int event_source_ {};
 
   PortableServer::Servant_var<Supplier> supplier_;
 

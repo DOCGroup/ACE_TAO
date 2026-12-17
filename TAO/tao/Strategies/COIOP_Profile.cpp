@@ -74,9 +74,11 @@ TAO_COIOP_Profile::decode_profile (TAO_InputCDR& cdr)
   if (cdr.read_string (uuid.out ()) == 0)
     {
       if (TAO_debug_level > 0)
-        TAOLIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("TAO (%P|%t) COIOP_Profile::decode - ")
-                    ACE_TEXT ("error while uuid")));
+        {
+          TAOLIB_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("TAO (%P|%t) COIOP_Profile::decode - ")
+                      ACE_TEXT ("error while uuid")));
+        }
       return -1;
     }
 
@@ -156,7 +158,7 @@ CORBA::ULong
 TAO_COIOP_Profile::hash (CORBA::ULong max)
 {
   // Get the hashvalue for all endpoints.
-  CORBA::ULong hashval = 0;
+  CORBA::ULong hashval {};
   for (TAO_COIOP_Endpoint *endp = std::addressof (this->endpoint_);
        endp != nullptr;
        endp = endp->next_)
@@ -309,7 +311,9 @@ TAO_COIOP_Profile::encode_endpoints ()
   if ((out_cdr << ACE_OutputCDR::from_boolean (TAO_ENCAP_BYTE_ORDER)
        == 0)
       || (out_cdr << endpoints) == 0)
-    return -1;
+    {
+      return -1;
+    }
   size_t const length = out_cdr.total_length ();
 
   IOP::TaggedComponent tagged_component;

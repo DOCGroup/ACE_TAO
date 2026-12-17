@@ -45,14 +45,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // We do the command line parsing first
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
       CORBA::Object_var poa_object =
         orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -60,7 +64,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
-      CORBA::PolicyList policies;
+      CORBA::PolicyList policies {};
       policies.length (3);
       policies[0] = root_poa->create_id_assignment_policy (
           PortableServer::USER_ID);

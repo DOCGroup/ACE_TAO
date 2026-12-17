@@ -74,7 +74,7 @@ test_with_bidir_poa (int argc,
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
 
   for (int i=0; i<10; i++)
   {

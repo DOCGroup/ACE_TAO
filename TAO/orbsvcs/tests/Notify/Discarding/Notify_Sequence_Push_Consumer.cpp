@@ -55,7 +55,7 @@ Notify_Sequence_Push_Consumer::_connect (
 
   CosNotification::QoSProperties properties (4);
   properties.length (4);
-  CORBA::ULong idx = 0;
+  CORBA::ULong idx {};
   properties[idx].name = CORBA::string_dup (CosNotification::MaximumBatchSize);
   properties[idx].value <<= BATCH_SIZE;
   properties[++idx].name = CORBA::string_dup (CosNotification::PacingInterval);
@@ -91,8 +91,8 @@ Notify_Sequence_Push_Consumer::push_structured_events (
     }
   ACE_ASSERT (std::strcmp(events[0].header.variable_header[0].name.in(), "Id") == 0);
 
-  CORBA::Long id1 = 0;
-  CORBA::Long id2 = 0;
+  CORBA::Long id1 {};
+  CORBA::Long id2 {};
   events[0].header.variable_header[0].value >>= id1;
   events[events.length() - 1].header.variable_header[0].value >>= id2;
 
@@ -121,7 +121,7 @@ Notify_Sequence_Push_Consumer::push_structured_events (
     }
   }
 
-  CORBA::Long expected = 0;
+  CORBA::Long expected {};
 
   if (discard_policy_ == CosNotification::PriorityOrder)
   {

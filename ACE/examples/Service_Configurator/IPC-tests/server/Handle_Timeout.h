@@ -30,7 +30,7 @@ private:
   ACE_HANDLE get_handle () const override;
   int handle_timeout (ACE_Time_Value const &tv, void const *arg) override;
 
-  int count;
+  int count {};
 };
 
 extern ACE_Service_Object_Type t1;

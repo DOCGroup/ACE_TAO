@@ -218,10 +218,12 @@ int run_main (int argc, ACE_TCHAR *argv[])
        ACE_THR_FUNC (worker),
        nullptr,
        THR_NEW_LWP) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("spawn_n")),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("spawn_n")),
+                        1);
+    }
 
   ACE_Thread_Manager::instance ()->wait ();
 
@@ -232,7 +234,9 @@ int run_main (int argc, ACE_TCHAR *argv[])
               (int)percent));
 
   if (test_result == 0)
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Semaphore Test successful\n")));
+  }
 #else
   ACE_UNUSED_ARG (argc);
   ACE_UNUSED_ARG (argv);

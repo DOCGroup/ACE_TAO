@@ -153,7 +153,9 @@ ACE_QtReactor::read_event (ACE_QT_HANDLE_TYPE p_handle)
   QSocketNotifier *qsock_notifier {};
   if ( ( this->read_notifier_.find( handle,
              qsock_notifier) != -1) )
-    qsock_notifier->setEnabled (false);
+    {
+      qsock_notifier->setEnabled (false);
+    }
 #endif /* ACE_QTREACTOR_CLEAR_PENDING_EVENTS  */
 
   // The core of read event handling
@@ -187,7 +189,9 @@ ACE_QtReactor::write_event (ACE_QT_HANDLE_TYPE p_handle)
   // disable socket notifier to clear pending events
   QSocketNotifier *qsock_notifier {};
   if ( ( this->write_notifier_.find( handle, qsock_notifier) != -1) )
-    qsock_notifier->setEnabled (false);
+    {
+      qsock_notifier->setEnabled (false);
+    }
 #endif /* ACE_QTREACTOR_CLEAR_PENDING_EVENTS  */
 
   // The core of write event handling
@@ -221,7 +225,9 @@ ACE_QtReactor::exception_event (ACE_QT_HANDLE_TYPE p_handle)
   // disable socket notifier to clear pending events
   QSocketNotifier *qsock_notifier {};
   if ( ( this->exception_notifier_.find( handle, qsock_notifier) != -1) )
-    qsock_notifier->setEnabled (false);
+    {
+      qsock_notifier->setEnabled (false);
+    }
 #endif /* ACE_QTREACTOR_CLEAR_PENDING_EVENTS  */
 
   // The core of exception event handling
@@ -298,7 +304,9 @@ ACE_QtReactor::bit_ops (ACE_HANDLE handle,
 
   // Call regular bit_ops
   if ((result = ACE_Select_Reactor::bit_ops (handle, mask, handle_set, ops)) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   // disable or enable the notifiers based on handle_set and mask
   int enableFlag = -1;
@@ -559,7 +567,9 @@ ACE_QtReactor::schedule_timer (ACE_Event_Handler *handler,
                                                    arg,
                                                    delay_time,
                                                    interval)) == -1 )
-    return -1;
+    {
+      return -1;
+    }
   else
   {
     this->reset_timeout ();
@@ -651,7 +661,7 @@ ACE_QtReactor::wait_for_multiple_events (
 {
   ACE_TRACE ("ACE_QtReactor::wait_for_multiple_events");
 
-  int nfound = 0;
+  int nfound {};
   do
   {
     max_wait_time = this->timer_queue_->calculate_timeout (max_wait_time);

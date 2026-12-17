@@ -136,7 +136,7 @@ struct FTEC_Gateway_Impl
   FTEC_Gateway_ProxyPushConsumer proxy_consumer_servant;
   PushConsumerHandler push_handler_servant;
   FtRtecEventComm::AMI_PushConsumerHandler_var push_handler;
-  bool local_orb;
+  bool local_orb {};
   FTEC_Gateway_Impl();
 
   FTEC_Gateway_Impl (FTEC_Gateway_Impl const &) = delete;
@@ -180,7 +180,7 @@ FTEC_Gateway::activate(PortableServer::POA_ptr root_poa)
   PortableServer::POAManager_var mgr;
 
   if (impl_->local_orb) {
-    int argc = 0;
+    int argc {};
     char** argv {};
     impl_->orb = CORBA::ORB_init(argc, argv, "FTEC_GatewayORB");
 

@@ -41,8 +41,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       "test runs in time-shared class\n"));
         }
       else
-        ACE_ERROR ((LM_ERROR,
-                    "server (%P|%t): sched_params failed\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "server (%P|%t): sched_params failed\n"));
+        }
     }
 
   try
@@ -77,9 +79,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->resolve_initial_references("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -288,7 +292,7 @@ EC_Latency_Consumer::done ()
 void
 EC_Latency_Consumer::push (RtecEventComm::EventSet const & events)
 {
-  ACE_hrtime_t creation;
+  ACE_hrtime_t creation {};
   ORBSVCS_Time::TimeT_to_hrtime (creation,
                                  events[0].header.creation_time);
   ACE_hrtime_t const now = ACE_OS::gethrtime ();

@@ -40,9 +40,13 @@ Handle_L_Dgram::info (ACE_TCHAR **strp, size_t length) const
   ACE_OS::strcat (buf, ACE_TEXT (" # tests local datagram\n"));
 
   if (*strp == 0 && (*strp = ACE_OS::strdup (buf)) == 0)
-    return -1;
+    {
+      return -1;
+    }
   else
-    ACE_OS::strncpy (*strp, buf, length);
+    {
+      ACE_OS::strncpy (*strp, buf, length);
+    }
   return ACE_OS::strlen (buf);
 }
 
@@ -67,13 +71,17 @@ Handle_L_Dgram::init (int argc, ACE_TCHAR *argv[])
   ACE_OS::unlink (this->rendezvous);
   sudg.set (this->rendezvous);
   if (this->open (sudg) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("open")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("open")), -1);
+    }
   else if (ACE_Reactor::instance ()->register_handler (this,
                                                        ACE_Event_Handler::ACCEPT_MASK) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("registering service with ACE_Reactor")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("registering service with ACE_Reactor")),
+                        -1);
+    }
   return 0;
 }
 
@@ -94,21 +102,25 @@ Handle_L_Dgram::handle_input (int)
 {
   ACE_UNIX_Addr sa;
   char buf[8 * 1024]; /* 8 k buffer */
-  int n;
+  int n {};
 
   if ((n = this->recv (buf, sizeof buf, sa)) == -1)
     {
       return -1;
     }
   else
-    ACE_DEBUG ((LM_INFO, ACE_TEXT ("received datagram from %s\n"),
-                sa.get_path_name ()));
+    {
+      ACE_DEBUG ((LM_INFO, ACE_TEXT ("received datagram from %s\n"),
+                  sa.get_path_name ()));
+    }
 
   ACE_OS::puts ("----------------------------------------");
   ACE_OS::write (ACE_STDOUT, buf, n);
 
   if (buf[n - 1] != '\n')
-    putchar ('\n');
+    {
+      putchar ('\n');
+    }
 
   ACE_OS::puts ("----------------------------------------");
 

@@ -91,7 +91,7 @@ Dispatcher_Task::svc ()
 
   while (!done)
     {
-      ACE_Message_Block *mb = 0;
+      ACE_Message_Block *mb {};
 
       if (this->getq (mb) == -1)
         {
@@ -130,7 +130,9 @@ Dispatcher_Task::svc ()
       ACE_Message_Block::release (mb);
 
       if (result == -1)
+      {
         done = 1;
+      }
     }
   return 0;
 }

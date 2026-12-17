@@ -55,7 +55,9 @@ ACE_LSOCK_CODgram::ACE_LSOCK_CODgram (ACE_Addr const &remote,
   ACE_TRACE ("ACE_LSOCK_CODgram::ACE_LSOCK_CODgram");
   if (this->open (remote, local, protocol_family,
                   protocol) == -1)
+  {
     ACELIB_ERROR ((LM_ERROR,  ACE_TEXT ("%p\n"),  ACE_TEXT ("ACE_LSOCK_CODgram")));
+  }
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

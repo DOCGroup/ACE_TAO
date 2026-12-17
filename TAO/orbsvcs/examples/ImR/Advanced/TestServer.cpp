@@ -34,7 +34,7 @@ string deleteLeaf(const string& dir)
 
 string getWorkingPath(char delim, bool toLower)
 {
-  char buffer[PATH_MAX + 2];
+  char buffer[PATH_MAX + 2] {};
   ACE_OS::getcwd(buffer, PATH_MAX);
   return normalizePath(buffer, delim, toLower);
 }
@@ -46,7 +46,7 @@ string normalizePath (string const &dir, char delim, bool toLower)
       return string ();
     }
 
-  char buffer[PATH_MAX + 2];
+  char buffer[PATH_MAX + 2] {};
 
   string::size_type i = 0;
 
@@ -57,7 +57,7 @@ string normalizePath (string const &dir, char delim, bool toLower)
 
   string::size_type const begin = i;
 
-  int j = 0;
+  int j {};
 
   for (; i < dir.size (); i++)
     {
@@ -314,7 +314,7 @@ int TestServer::parseCommands (int argc, ACE_TCHAR *argv[])
 //
 bool TestServer::verifyEnvironment () const
 {
-  bool err = false;
+  bool err {};
 
   // Check paths
   string currentDir = getWorkingPath();
@@ -379,7 +379,9 @@ void TestServer::run ()
   mgr_ = root_->the_POAManager ();
 
   if (registerWithManager() == false)
+  {
     return;
+  }
 
   ACE_DEBUG((LM_DEBUG, "* Server (%d.%d) started.\n",
              serverID_, serverInstanceID_));

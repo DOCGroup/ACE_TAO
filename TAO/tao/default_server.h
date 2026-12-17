@@ -52,7 +52,7 @@ protected:
 
 protected:
   /// Should the server connection handlers run in their own thread?
-  int activate_server_connections_;
+  int activate_server_connections_ {};
 
   /// Default thread flags passed to thr_create().
   int thread_flags_;

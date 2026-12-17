@@ -51,9 +51,13 @@ int
 ACE_Thread_Manager::set_thr_exit (ACE_TSS_TYPE (ACE_Thread_Exit) *ptr)
 {
   if (ACE_Thread_Manager::thr_exit_ == nullptr)
-    ACE_Thread_Manager::thr_exit_ = ptr;
+    {
+      ACE_Thread_Manager::thr_exit_ = ptr;
+    }
   else
+  {
     return -1;
+  }
   return 0;
 }
 
@@ -106,7 +110,9 @@ ACE_Thread_Descriptor::at_pop (int apply)
    }
   // If at is not owner delete at.
   if (!at->is_owner ())
-   delete at;
+    {
+      delete at;
+    }
 }
 
 void
@@ -132,7 +138,9 @@ ACE_Thread_Descriptor::at_exit (ACE_At_Thread_Exit* cleanup)
 {
   ACE_TRACE ("ACE_Thread_Descriptor::at_exit");
   if (cleanup==nullptr)
-   return -1;
+    {
+      return -1;
+    }
   else
    {
      this->at_push (cleanup);
@@ -145,7 +153,9 @@ ACE_Thread_Descriptor::do_at_exit ()
 {
   ACE_TRACE ("ACE_Thread_Descriptor::do_at_exit");
   while (at_exit_list_!=nullptr)
-    this->at_pop ();
+    {
+      this->at_pop ();
+    }
 }
 
 void
@@ -226,7 +236,9 @@ ACE_Thread_Descriptor::at_exit (void *object,
   if (cleanup_hook == nullptr)
    {
      if (this->at_exit_list_!= nullptr)
-      this->at_pop(0);
+       {
+         this->at_pop(0);
+       }
    }
   else
    {
@@ -350,9 +362,13 @@ ACE_Thread_Manager::thr_self (ACE_hthread_t &self)
     this->thread_desc_self ();
 
   if (desc == nullptr)
-    return -1;
+    {
+      return -1;
+    }
   else
+  {
     desc->self (self);
+  }
 
   return 0;
 }
@@ -468,7 +484,9 @@ ACE_Thread_Manager::close ()
 
   // Clean up the thread descriptor list.
   if (this->automatic_wait_)
-    this->wait (nullptr, 1);
+    {
+      this->wait (nullptr, 1);
+    }
   else
     {
       ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
@@ -621,7 +639,9 @@ ACE_Thread_Manager::spawn_i (ACE_THR_FUNC func,
 
   ACE_thread_t thr_id;
   if (t_id == nullptr)
-    t_id = &thr_id;
+    {
+      t_id = &thr_id;
+    }
 
   // Acquire the <sync_> lock to block the spawned thread from
   // removing this Thread Descriptor before it gets put into our
@@ -701,7 +721,9 @@ ACE_Thread_Manager::spawn (ACE_THR_FUNC func,
     grp_id = this->grp_id_++; // Increment the group id.
 
   if (priority != ACE_DEFAULT_THREAD_PRIORITY)
-    ACE_CLR_BITS (flags, THR_INHERIT_SCHED);
+    {
+      ACE_CLR_BITS (flags, THR_INHERIT_SCHED);
+    }
 
   if (this->spawn_i (func,
                      args,
@@ -714,7 +736,9 @@ ACE_Thread_Manager::spawn (ACE_THR_FUNC func,
                      stack_size,
                      nullptr,
                      thr_name) == -1)
+  {
     return -1;
+  }
 
   return grp_id;
 }
@@ -755,7 +779,9 @@ ACE_Thread_Manager::spawn_n (size_t n,
                          stack_size == nullptr ? ACE_DEFAULT_THREAD_STACKSIZE : stack_size[i],
                          task,
                          thr_name == nullptr ? nullptr : &thr_name [i]) == -1)
+      {
         return -1;
+      }
     }
 
   return grp_id;
@@ -798,7 +824,9 @@ ACE_Thread_Manager::spawn_n (ACE_thread_t thread_ids[],
                          stack_size == nullptr ? ACE_DEFAULT_THREAD_STACKSIZE : stack_size[i],
                          task,
                          thr_name == nullptr ? nullptr : &thr_name [i]) == -1)
+      {
         return -1;
+      }
     }
 
   return grp_id;
@@ -828,7 +856,9 @@ ACE_Thread_Manager::append_thr (ACE_thread_t t_id,
       // Setup the Thread_Manager.
     }
   else
+  {
     thr_desc = td;
+  }
 
   thr_desc->thr_id_ = t_id;
   thr_desc->thr_handle_ = t_handle;
@@ -895,10 +925,14 @@ ACE_Thread_Manager::insert_thr (ACE_thread_t t_id,
 
   // Check for duplicates and bail out if we're already registered...
   if (this->find_thread (t_id) != nullptr )
-    return -1;
+    {
+      return -1;
+    }
 
   if (grp_id == -1)
-    grp_id = this->grp_id_++;
+    {
+      grp_id = this->grp_id_++;
+    }
 
   if (this->append_thr (t_id,
                         t_handle,
@@ -906,7 +940,9 @@ ACE_Thread_Manager::insert_thr (ACE_thread_t t_id,
                         grp_id,
                         nullptr,
                         flags) == -1)
+  {
     return -1;
+  }
 
   return grp_id;
 }
@@ -953,7 +989,9 @@ ACE_Thread_Manager::remove_thr (ACE_Thread_Descriptor *td,
 
 #if defined (ACE_WIN32)
   if (close_handler != 0)
-    ::CloseHandle (td->thr_handle_);
+    {
+      ::CloseHandle (td->thr_handle_);
+    }
 #else
   ACE_UNUSED_ARG (close_handler);
 #endif /* ACE_WIN32 */
@@ -963,7 +1001,9 @@ ACE_Thread_Manager::remove_thr (ACE_Thread_Descriptor *td,
 #if defined (ACE_HAS_THREADS)
   // Tell all waiters when there are no more threads left in the pool.
   if (this->thr_list_.size () == 0)
-    this->zero_cond_.broadcast ();
+    {
+      this->zero_cond_.broadcast ();
+    }
 #endif /* ACE_HAS_THREADS */
 }
 
@@ -1005,7 +1045,9 @@ ACE_Thread_Manager::join_thr (ACE_Thread_Descriptor *td, int)
       || ACE_BIT_ENABLED (td->flags_, THR_JOINABLE))
     {
       if (td->terminated_)
-        return 0;
+        {
+          return 0;
+        }
       ACE_SET_BITS (td->thr_state_, ACE_THR_JOINING);
     }
   else
@@ -1019,15 +1061,21 @@ ACE_Thread_Manager::join_thr (ACE_Thread_Descriptor *td, int)
   while (true)
     {
       if (this->join_cond_.wait () == -1)
-        return -1;
+        {
+          return -1;
+        }
 
       bool found = false;
       for (ACE_Double_Linked_List_Iterator<ACE_Thread_Descriptor> iter (this->thr_list_);
            !iter.done () && !found; iter.advance ())
         if (ACE_OS::thr_equal (iter.next ()->thr_id_, waiting_id))
-          found = true;
+          {
+            found = true;
+          }
       if (!found)
-        break;
+        {
+          break;
+        }
     }
 
 #else
@@ -1054,7 +1102,9 @@ ACE_Thread_Manager::suspend_thr (ACE_Thread_Descriptor *td, int)
   int const result = ACE_Thread::suspend (td->thr_handle_);
   if (result == -1) {
     if (errno != ENOTSUP)
-      this->thr_to_be_removed_.enqueue_tail (td);
+      {
+        this->thr_to_be_removed_.enqueue_tail (td);
+      }
     return -1;
   }
   else {
@@ -1071,7 +1121,9 @@ ACE_Thread_Manager::resume_thr (ACE_Thread_Descriptor *td, int)
   int const result = ACE_Thread::resume (td->thr_handle_);
   if (result == -1) {
     if (errno != ENOTSUP)
-      this->thr_to_be_removed_.enqueue_tail (td);
+      {
+        this->thr_to_be_removed_.enqueue_tail (td);
+      }
     return -1;
   }
   else {
@@ -1109,7 +1161,9 @@ ACE_Thread_Manager::kill_thr (ACE_Thread_Descriptor *td, int signum)
     {
       // Only remove a thread from us when there is a "real" error.
       if (errno != ENOTSUP)
-        this->thr_to_be_removed_.enqueue_tail (td);
+        {
+          this->thr_to_be_removed_.enqueue_tail (td);
+        }
 
       return -1;
     }
@@ -1198,11 +1252,15 @@ ACE_Thread_Manager::check_state (ACE_UINT32 state,
       // Not calling from self, have to look it up from the list.
       ACE_FIND (this->find_thread (id), ptr);
       if (ptr == nullptr)
-        return 0;
+        {
+          return 0;
+        }
       thr_state = ptr->thr_state_;
     }
   if (enable)
-    return ACE_BIT_ENABLED (thr_state, state);
+    {
+      return ACE_BIT_ENABLED (thr_state, state);
+    }
 
   return ACE_BIT_DISABLED (thr_state, state);
 }
@@ -1294,9 +1352,13 @@ ACE_Thread_Manager::get_grp (ACE_thread_t t_id, int &grp_id)
   ACE_FIND (this->find_thread (t_id), ptr);
 
   if (ptr)
-    grp_id = ptr->grp_id_;
+    {
+      grp_id = ptr->grp_id_;
+    }
   else
+  {
     return -1;
+  }
   return 0;
 }
 
@@ -1310,9 +1372,13 @@ ACE_Thread_Manager::set_grp (ACE_thread_t t_id, int grp_id)
 
   ACE_FIND (this->find_thread (t_id), ptr);
   if (ptr)
-    ptr->grp_id_ = grp_id;
+    {
+      ptr->grp_id_ = grp_id;
+    }
   else
+  {
     return -1;
+  }
   return 0;
 }
 
@@ -1353,7 +1419,9 @@ ACE_Thread_Manager::apply_grp (int grp_id,
       for (ACE_Thread_Descriptor *td;
            this->thr_to_be_removed_.dequeue_head (td) != -1;
            )
-        this->remove_thr (td, 1);
+        {
+          this->remove_thr (td, 1);
+        }
     }
 
   return result;
@@ -1428,7 +1496,9 @@ ACE_Thread_Manager::apply_all (ACE_THR_MEMBER_FUNC func, int arg)
       for (ACE_Thread_Descriptor *td;
            this->thr_to_be_removed_.dequeue_head (td) != -1;
            )
-        this->remove_thr (td, 1);
+        {
+          this->remove_thr (td, 1);
+        }
     }
 
   return result;
@@ -1515,7 +1585,9 @@ ACE_Thread_Manager::join (ACE_thread_t tid, ACE_THR_FUNC_RETURN *status)
       }
 
     if (!found)
-      return -1;
+      {
+        return -1;
+      }
     // Didn't find the thread we want or the thread is not joinable.
 
 #if defined (ACE_HAS_THREADS) && defined (ACE_LACKS_PTHREAD_JOIN)
@@ -1524,14 +1596,18 @@ ACE_Thread_Manager::join (ACE_thread_t tid, ACE_THR_FUNC_RETURN *status)
     while (found)
       {
         if (this->join_cond_.wait () == -1)
-          return -1;
+          {
+            return -1;
+          }
 
         found = false;
         for (iter_t iter (this->thr_list_); !iter.done () && !found; iter.advance ())
           if (ACE_OS::thr_equal (iter.next ()->thr_id_, tid) &&
               (ACE_BIT_DISABLED (iter.next ()->flags_, THR_DETACHED | THR_DAEMON)
                || ACE_BIT_ENABLED (iter.next ()->flags_, THR_JOINABLE)))
-            found = true;
+            {
+              found = true;
+            }
       }
 
 #endif // ACE_HAS_THREADS && ACE_LACKS_PTHREAD_JOIN
@@ -1540,7 +1616,9 @@ ACE_Thread_Manager::join (ACE_thread_t tid, ACE_THR_FUNC_RETURN *status)
 
 #ifndef ACE_LACKS_PTHREAD_JOIN
   if (ACE_Thread::join (tdb.thr_handle_, status) == -1)
-    return -1;
+    {
+      return -1;
+    }
 #endif
 
   return 0;
@@ -1553,7 +1631,7 @@ ACE_Thread_Manager::wait_grp (int grp_id)
 {
   ACE_TRACE ("ACE_Thread_Manager::wait_grp");
 
-  int copy_count = 0;
+  int copy_count {};
   ACE_Thread_Descriptor_Base *copy_table = nullptr;
 
   // We have to make sure that while we wait for these threads to
@@ -1627,14 +1705,16 @@ ACE_Thread_Manager::wait_grp (int grp_id)
   }
 
   // Now actually join() with all the threads in this group.
-  int result = 0;
+  int result {};
 
   for (int i = 0;
        i < copy_count && result != -1;
        i++)
     {
       if (ACE_Thread::join (copy_table[i].thr_handle_) == -1)
-        result = -1;
+        {
+          result = -1;
+        }
     }
 
   delete [] copy_table;
@@ -1754,13 +1834,17 @@ ACE_Thread_Manager::wait (ACE_Time_Value const *timeout,
               {
                 ACE_Thread_Descriptor *td {};
                 while (this->thr_to_be_removed_.dequeue_head (td) != -1)
-                  this->remove_thr (td, 1);
+                  {
+                    this->remove_thr (td, 1);
+                  }
               }
           }
 
         while (this->thr_list_.size () > 0)
           if (this->zero_cond_.wait (timeout) == -1)
-            return -1;
+            {
+              return -1;
+            }
       }
     else
         // Program is shutting down, no chance to wait on threads.
@@ -1818,7 +1902,9 @@ ACE_Thread_Manager::apply_task (ACE_Task_Base *task,
        iter.advance ())
     if (iter.next ()->task_ == task
         && (this->*func) (iter.next (), arg) == -1)
-      result = -1;
+      {
+        result = -1;
+      }
 
   // Must remove threads after we have traversed the thr_list_ to
   // prevent clobber thr_list_'s integrity.
@@ -1831,7 +1917,9 @@ ACE_Thread_Manager::apply_task (ACE_Task_Base *task,
       for (ACE_Thread_Descriptor *td = nullptr;
            this->thr_to_be_removed_.dequeue_head (td) != -1;
            )
-        this->remove_thr (td, 1);
+        {
+          this->remove_thr (td, 1);
+        }
     }
 
   return result;
@@ -1842,7 +1930,7 @@ ACE_Thread_Manager::apply_task (ACE_Task_Base *task,
 int
 ACE_Thread_Manager::wait_task (ACE_Task_Base *task)
 {
-  int copy_count = 0;
+  int copy_count {};
   ACE_Thread_Descriptor_Base *copy_table = nullptr;
 
   // We have to make sure that while we wait for these threads to
@@ -1928,14 +2016,16 @@ ACE_Thread_Manager::wait_task (ACE_Task_Base *task)
   }
 
   // Now to do the actual work
-  int result = 0;
+  int result {};
 
   for (int i = 0;
        i < copy_count && result != -1;
        i++)
     {
       if (ACE_Thread::join (copy_table[i].thr_handle_) == -1)
-        result = -1;
+        {
+          result = -1;
+        }
     }
 
   delete [] copy_table;
@@ -1999,10 +2089,14 @@ ACE_Thread_Manager::find_task (ACE_Task_Base *task, size_t slot)
        iter.advance ())
     {
       if (i >= slot)
-        break;
+        {
+          break;
+        }
 
       if (task == iter.next ()->task_)
-        return iter.next ();
+        {
+          return iter.next ();
+        }
 
       ++i;
     }

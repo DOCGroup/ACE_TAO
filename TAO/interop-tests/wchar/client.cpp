@@ -67,10 +67,10 @@ char const * test_name[] =
 
 constexpr int LAST_TEST = sizeof (test_name) / sizeof (test_name[0]);
 ACE_TCHAR const *ior = ACE_TEXT("file://IOR");
-int tests_to_run = 0;
+int tests_to_run {};
 int verbose = 0;
 int kill_server = 0;
-int data_set = 0;
+int data_set {};
 
 #if defined (ACE_HAS_WCHAR) || defined (ACE_HAS_XPG4_MULTIBYTE_CHAR)
 
@@ -215,15 +215,22 @@ run_tests (interop::WChar_Passer_ptr server)
       {
         CORBA::Boolean result = run_one_test (server,t);
         ++numtests;
-        if (result) ++successes;
+        if (result)
+        {
+          ++successes;
+        }
         if (verbose)
-          ACE_DEBUG ((LM_DEBUG, "%s[%d] %s\n",
-                      test_name[i],data_set,
-                      (result ? "passed" : "failed")));
+          {
+            ACE_DEBUG ((LM_DEBUG, "%s[%d] %s\n",
+                        test_name[i],data_set,
+                        (result ? "passed" : "failed")));
+          }
       }
   if (verbose)
-    ACE_DEBUG ((LM_DEBUG, "Total of %d successes out of %d tests\n",
-                successes, numtests));
+    {
+      ACE_DEBUG ((LM_DEBUG, "Total of %d successes out of %d tests\n",
+                  successes, numtests));
+    }
   return successes == numtests;
 }
 #endif // ACE_HAS_WCHAR || ACE_HAS_XPG4_MULTIBYTE_CHAR
@@ -247,7 +254,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
               tests_to_run |= (1 << tnum);
             }
           else
-            ACE_ERROR_RETURN ((LM_ERROR,"test %d is out of range\n",tnum),-1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,"test %d is out of range\n",tnum),-1);
+            }
           break;
         }
       case 'v':
@@ -311,9 +320,11 @@ ACE_TMAIN( int argc, ACE_TCHAR *argv[] )
       interop::WChar_Passer::_narrow( obj.in());
 
     if( CORBA::is_nil( server.in() ))
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "arg is not a interop::WChar_Passer reference\n"),
-                        -1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           "arg is not a interop::WChar_Passer reference\n"),
+                          -1);
+      }
 
     short result = run_tests (server.in());
     CORBA::String_var server_orb =

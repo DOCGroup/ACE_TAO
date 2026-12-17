@@ -47,8 +47,8 @@ run_test (Test_Interceptors::Secure_Vault_ptr server)
 {
   int i = 0;
   char const user[] = "root";
-  Marker marker;
-  ACE_Throughput_Stats throughput;
+  Marker marker {};
+  ACE_Throughput_Stats throughput {};
 
   ACE_DEBUG ((LM_DEBUG, "High res. timer calibration...."));
   ACE_High_Res_Timer::global_scale_factor_type gsf =
@@ -73,7 +73,9 @@ run_test (Test_Interceptors::Secure_Vault_ptr server)
                      1);
 
       if (TAO_debug_level > 0 && i % 100 == 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "(%P|%t) iteration = %d\n", i));
+      }
     }
 
   marker.dump_stats (ACE_TEXT ("Ready method  "), gsf, 1);
@@ -99,7 +101,9 @@ run_test (Test_Interceptors::Secure_Vault_ptr server)
                          2);
 
           if (TAO_debug_level > 0 && i % 100 == 0)
+          {
             ACE_DEBUG ((LM_DEBUG, "(%P|%t) iteration = %d\n", i));
+          }
         }
       marker.dump_stats (ACE_TEXT ("Authenticate method  "), gsf, 2);
     }
@@ -108,7 +112,7 @@ run_test (Test_Interceptors::Secure_Vault_ptr server)
       ACE_DEBUG ((LM_DEBUG, "Invalid user\n"));
     }
 
-  Test_Interceptors::Secure_Vault::Record record;
+  Test_Interceptors::Secure_Vault::Record record {};
   record.check_num = 1;
   record.amount = 1000;
   CORBA::Long const id = 1;
@@ -133,7 +137,9 @@ run_test (Test_Interceptors::Secure_Vault_ptr server)
                      3);
 
       if (TAO_debug_level > 0 && i % 100 == 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "(%P|%t) iteration = %d\n", i));
+      }
     }
 
   marker.dump_stats (ACE_TEXT ("update records  method  "), gsf, 3);
@@ -158,8 +164,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       "test runs in time-shared class\n"));
         }
       else
-        ACE_ERROR ((LM_ERROR,
-                    "client (%P|%t): sched_params failed\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "client (%P|%t): sched_params failed\n"));
+        }
     }
 
   int interceptor_type;
@@ -181,7 +189,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior);

@@ -29,7 +29,7 @@
 #include "ace/os_include/os_netdb.h"
 
 // Change to non-zero if test fails
-static int Test_Result = 0;
+static int Test_Result {};
 
 // In test 3, a large amount of data is sent. The purpose is to overflow the
 // TCP send window, causing the sender to block (it's a send_n). This value
@@ -101,9 +101,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Bind listener to any port and then find out what the port was.
   if (peer_acceptor.open (addr) == -1
       || peer_acceptor.get_local_addr (server_addr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) %p\n"),
-                ACE_TEXT ("open")), 1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) %p\n"),
+                  ACE_TEXT ("open")), 1);
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) starting server at port %d\n"),
@@ -147,7 +149,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("(%P) Got sock_stream[1], handle = %H\n"),
               sock_stream[1].get_handle()));
-  int res = 0;
+  int res {};
   while ((res = channel1.pre_recv()) != 0)
     {
       ACE_DEBUG ((LM_DEBUG,

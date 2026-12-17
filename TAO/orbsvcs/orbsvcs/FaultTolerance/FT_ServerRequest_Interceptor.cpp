@@ -99,17 +99,21 @@ namespace TAO
     TAO_InputCDR cdr (reinterpret_cast<char const *> (svc.context_data.get_buffer ()),
                       svc.context_data.length ());
 
-    CORBA::Boolean byte_order;
+    CORBA::Boolean byte_order {};
 
     if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
+    {
       return;
+    }
 
     cdr.reset_byte_order (static_cast<int> (byte_order));
 
     FT::FTGroupVersionServiceContext fgvsc;
 
     if ((cdr >> fgvsc) == 0)
+    {
       throw CORBA::BAD_PARAM (CORBA::OMGVMCID | 28, CORBA::COMPLETED_NO);
+    }
 
 
     if (fgvsc.object_group_ref_version >
@@ -152,7 +156,7 @@ namespace TAO
         CORBA::String_var orb_id =
           ri->orb_id ();
 
-        int argc = 0;
+        int argc {};
         ACE_TCHAR **argv {};
 
         this->orb_ =

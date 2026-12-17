@@ -44,7 +44,7 @@ public:
   // Listing 2 code/ch21
   Name_Binding *fetch (char const *name)
   {
-    ACE_NS_WString value;
+    ACE_NS_WString value {};
     char *type {};
 
     if (this->resolve (name, value, type) != 0 ||

@@ -33,7 +33,9 @@ TAO_RT_ORB::TAO_RT_ORB (TAO_ORB_Core *orb_core,
     dynamic_cast <TAO_RT_Thread_Lane_Resources_Manager *> (thread_lane_resources_manager);
 
   if (!rt_thread_lane_resources_manager)
+  {
     throw CORBA::INTERNAL ();
+  }
 
   this->tp_manager_ =
     std::addressof (rt_thread_lane_resources_manager->tp_manager ());
@@ -457,7 +459,7 @@ TAO_RT_ORB::modify_thread_scheduling_policy (CORBA::ORB_ptr orb)
 
   int const minimum_priority = ACE_Sched_Params::priority_min (sched_policy);
 
-  ACE_hthread_t thread_id;
+  ACE_hthread_t thread_id {};
   ACE_Thread::self (thread_id);
 
   return ACE_Thread::setprio (thread_id, minimum_priority, sched_policy);

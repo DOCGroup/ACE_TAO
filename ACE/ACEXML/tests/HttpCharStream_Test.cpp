@@ -10,12 +10,14 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 
   ACEXML_HttpCharStream first;
   ACEXML_HttpCharStream second;
-  ACEXML_Char ch;
+  ACEXML_Char ch {};
 
   if (first.open (test) != -1)
     {
       while (first.get (ch) != -1)
-        ACE_OS::printf ("%c", ch);
+        {
+          ACE_OS::printf ("%c", ch);
+        }
     }
   else
     {
@@ -25,7 +27,9 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   if (second.open (simple) != -1)
     {
       while (second.get (ch) != -1)
-        ACE_OS::printf ("%c", ch);
+        {
+          ACE_OS::printf ("%c", ch);
+        }
     }
   else
     {

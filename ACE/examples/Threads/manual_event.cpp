@@ -52,9 +52,13 @@ int
 Pseudo_Barrier::wait ()
 {
   if (--this->counter_ == 0)
-    return this->event_.signal ();
+    {
+      return this->event_.signal ();
+    }
   else
-    return this->event_.wait ();
+    {
+      return this->event_.wait ();
+    }
 }
 
 static ACE_THR_FUNC_RETURN
@@ -91,13 +95,19 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
 
   // create workers
   if (tm.spawn_n (n_threads, (ACE_THR_FUNC) worker, std::addressof (thread_barrier)) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, "thread creates for worker failed"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "thread creates for worker failed"), -1);
+    }
 
   // wait for all workers to exit
   if (tm.wait () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, "thread wait failed"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "thread wait failed"), -1);
+    }
   else
-    ACE_DEBUG ((LM_ERROR, "graceful exit\n"));
+    {
+      ACE_DEBUG ((LM_ERROR, "graceful exit\n"));
+    }
 
   return 0;
 }

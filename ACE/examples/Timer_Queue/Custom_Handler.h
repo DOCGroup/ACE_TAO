@@ -40,7 +40,7 @@ class Custom_Handler
     private:
         // Store the expected time of expiration, it is used to print a nice
         // message saying how much delay was at the actual expiration time.
-        ACE_Time_Value expires_;
+        ACE_Time_Value expires_ {};
 
         // Store an "id" for the Handler, which is only use to print better
         // messages.

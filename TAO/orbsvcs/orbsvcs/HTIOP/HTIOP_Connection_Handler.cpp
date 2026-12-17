@@ -105,8 +105,8 @@ TAO::HTIOP::Connection_Handler::open (void*)
     {
       if (TAO_debug_level > 0)
         {
-          ACE_TCHAR remote_as_string[MAXHOSTNAMELEN + 16];
-          ACE_TCHAR local_as_string[MAXHOSTNAMELEN + 16];
+          ACE_TCHAR remote_as_string[MAXHOSTNAMELEN + 16] {};
+          ACE_TCHAR local_as_string[MAXHOSTNAMELEN + 16] {};
 
           (void) remote_addr.addr_to_string (remote_as_string,
                                              sizeof(remote_as_string),
@@ -177,10 +177,12 @@ TAO::HTIOP::Connection_Handler::handle_input (ACE_HANDLE h)
       if (result != -1 && peer().session())
         {
           if (TAO_debug_level > 2)
-            ORBSVCS_DEBUG ((LM_DEBUG,
-                        ACE_TEXT("TAO::HTIOP::Connection_Handler::handle_input: ")
-                        ACE_TEXT("now binding to %H\n"),
-                        peer().get_handle()));
+            {
+              ORBSVCS_DEBUG ((LM_DEBUG,
+                          ACE_TEXT("TAO::HTIOP::Connection_Handler::handle_input: ")
+                          ACE_TEXT("now binding to %H\n"),
+                          peer().get_handle()));
+            }
         }
       return result;
     }

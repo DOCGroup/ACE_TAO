@@ -59,10 +59,10 @@ private:
   static CORBA::Long *allocate_array (CORBA::Short x, CORBA::Short y);
 
   /// Width of the grid.
-  CORBA::Short width_;
+  CORBA::Short width_ {};
 
   /// Height of the grid.
-  CORBA::Short height_;
+  CORBA::Short height_ {};
 
   /// Pointer to the matrix.  This is organized as an "array of arrays."
   using GridArray = std::unique_ptr<CORBA::Long[]>;
@@ -102,7 +102,7 @@ private:
   GridsHolder grids_holder_;
 
   /// ORB pointer.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   void operator= (const Grid_Factory_i &);
 };

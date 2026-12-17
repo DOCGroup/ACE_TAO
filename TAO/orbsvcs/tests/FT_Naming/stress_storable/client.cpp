@@ -111,10 +111,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       try {
         ACE_Time_Value timeout (10); // Wait up to 10 seconds for the naming service
         if (name_svc.init (orb.in (), std::addressof (timeout)) != 0)
-          ACE_ERROR_RETURN ((LM_DEBUG,
-                             ACE_TEXT ("client: Could not connect to ")
-                             ACE_TEXT ("naming service.\n")),
-                            1);
+          {
+            ACE_ERROR_RETURN ((LM_DEBUG,
+                               ACE_TEXT ("client: Could not connect to ")
+                               ACE_TEXT ("naming service.\n")),
+                              1);
+          }
       }
       catch (CORBA::Exception const & ex)
       {

@@ -13,7 +13,7 @@ constexpr int WAIT_FOR_REGISTRATION_TIME = 10; //sec
 
 EventChannelFactory_i::EventChannelFactory_i (char const *conf_filename, CORBA::ORB_ptr orb_ptr)
   : conf_file (conf_filename)
-  , id (0)
+  , id {}
   , orb (orb_ptr)
 {
 }
@@ -31,7 +31,9 @@ CORBA::Object_ptr EventChannelFactory_i::create_object (
   try{
     file = ACE_OS::fopen(conf_file, "r");
     if (file == nullptr)
+    {
       throw PortableGroup::NoFactory();
+    }
 
     ACE_Read_Buffer read_buf(file);
 
@@ -56,9 +58,9 @@ CORBA::Object_ptr EventChannelFactory_i::create_object (
 void EventChannelFactory_i::delete_object (PortableGroup::GenericFactory::FactoryCreationId const &factory_creation_id)
 {
   ACE_TRACE("EventChannelFactory_i::delete_object");
-  CORBA::ULong object_id;
+  CORBA::ULong object_id {};
   factory_creation_id >>= object_id;
-  CORBA::Object_var obj;
+  CORBA::Object_var obj {};
   if (objects.find(object_id, obj) == 0) {
     objects.unbind (object_id);
     //obj->shutdown();
@@ -83,8 +85,8 @@ CORBA::Object_ptr EventChannelFactory_i::create_process (
 
   // create an acceptor and get the listen address
 
-  ACE_SOCK_Acceptor acceptor;
-  ACE_INET_Addr server_addr;
+  ACE_SOCK_Acceptor acceptor {};
+  ACE_INET_Addr server_addr {};
   acceptor.open(server_addr);
   acceptor.get_local_addr(server_addr);
 
@@ -128,7 +130,7 @@ CORBA::Object_ptr EventChannelFactory_i::create_process (
   options.command_line(ACE_TEXT("%") ACE_TEXT_PRIs, str.c_str());
 
   // Try to create a new process running date.
-  ACE_Process new_process;
+  ACE_Process new_process {};
 
   ACE_Time_Value timeout(WAIT_FOR_REGISTRATION_TIME);
   timeout += ACE_OS::gettimeofday();
@@ -141,12 +143,14 @@ CORBA::Object_ptr EventChannelFactory_i::create_process (
     return result;
   }
 
-  ACE_INET_Addr client_addr;
-  ACE_SOCK_Stream stream;
+  ACE_INET_Addr client_addr {};
+  ACE_SOCK_Stream stream {};
 
   ORBSVCS_DEBUG((LM_DEBUG, "accepting connection from event channel\n"));
   if (acceptor.accept(stream, std::addressof (client_addr), std::addressof (timeout)) == -1)
+  {
      ORBSVCS_ERROR_RETURN ((LM_ERROR, "accept fail\n"), 0);
+  }
 
 
   ORBSVCS_DEBUG((LM_DEBUG, "Factory Connect established with %s:%d\n",
@@ -162,7 +166,9 @@ CORBA::Object_ptr EventChannelFactory_i::create_process (
   }
 
   if (ACE_OS::strlen(ior) == 0)
+  {
     return result;
+  }
 
   try{
     CORBA::Object_var result  = orb->string_to_object(ior);

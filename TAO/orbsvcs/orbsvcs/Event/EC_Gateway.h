@@ -54,7 +54,7 @@ public:
   RtecEventChannelAdmin::Observer_Handle observer_handle () const;
 
 private:
-  RtecEventChannelAdmin::Observer_Handle handle_;
+  RtecEventChannelAdmin::Observer_Handle handle_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

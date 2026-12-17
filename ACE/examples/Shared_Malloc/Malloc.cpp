@@ -53,7 +53,9 @@ Malloc::instance ()
           else if (Options::instance ()->use_shmem ())
             Malloc::instance_ = new ACE_Allocator_Adapter<ST_ALLOCATOR>;
           else
+          {
             Malloc::instance_ = new ACE_Allocator_Adapter<L_ALLOCATOR>;
+          }
         }
       else if (Options::instance ()->use_mmap ())
         Malloc::instance_ = new ACE_Allocator_Adapter<M_ALLOCATOR>;

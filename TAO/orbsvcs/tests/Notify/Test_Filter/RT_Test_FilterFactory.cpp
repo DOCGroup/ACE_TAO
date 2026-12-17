@@ -51,7 +51,9 @@ CosNotifyFilter::Filter_ptr
 TAO_Notify_Tests_RT_Test_FilterFactory::create_filter (char const* constraint_grammar)
 {
   if (TAO_debug_level)
+  {
     ACE_DEBUG ((LM_DEBUG, "(%P, %t)In TAO_Notify_Tests_RT_Test_FilterFactory::create_filter\n"));
+  }
 
   // @@: change to "ExTCL" later.
   if (std::strcmp (constraint_grammar, "TCL") != 0 &&

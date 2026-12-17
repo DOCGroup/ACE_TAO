@@ -77,7 +77,9 @@ TAO_FT_Service_Callbacks::object_is_nil (CORBA::Object_ptr obj)
             obj->_stubobj ()->base_profiles ().get_profile (cnt);
 
           if (pfile != nullptr)
+          {
             return false;
+          }
         }
     }
 
@@ -108,8 +110,8 @@ TAO_FT_Service_Callbacks::is_profile_equivalent (TAO_Profile const* this_p,
           TAO_InputCDR that_cdr (reinterpret_cast<char const *> (that_tc.component_data.get_buffer ()),
                              that_tc.component_data.length ());
 
-          CORBA::Boolean this_byte_order;
-          CORBA::Boolean that_byte_order;
+          CORBA::Boolean this_byte_order {};
+          CORBA::Boolean that_byte_order {};
 
           if ((this_cdr >> ACE_InputCDR::to_boolean (this_byte_order)) == 0 ||
               (that_cdr >> ACE_InputCDR::to_boolean (that_byte_order)) == 0)
@@ -170,7 +172,7 @@ TAO_FT_Service_Callbacks::hash_ft (TAO_Profile *p, CORBA::ULong max)
   TAO_InputCDR cdr (reinterpret_cast<char const *> (tc.component_data.get_buffer ()),
                     tc.component_data.length ());
 
-  CORBA::Boolean byte_order;
+  CORBA::Boolean byte_order {};
   if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
   {
     return 0;
@@ -236,7 +238,9 @@ TAO_FT_Service_Callbacks::is_permanent_forward_condition (CORBA::Object_ptr cons
       TAO_MProfile const& mprofile = stub->base_profiles ();
 
       if (mprofile.profile_count () == 0)
+      {
         return false;
+      }
 
       // assuming group-attributes are set for all profiles, check only the first profile
       TAO_Tagged_Components const& tagged_components =
@@ -310,7 +314,7 @@ TAO_FT_Service_Callbacks::restart_policy_check (
               // here rather than just the contexts, but lemons -> lemonade I guess.
               TAO_InputCDR cdr (reinterpret_cast <char const *> (service_list[i].context_data.get_buffer ()),
                                 service_list[i].context_data.length ());
-              CORBA::Boolean byte_order;
+              CORBA::Boolean byte_order {};
               if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
                 return 0;
               cdr.reset_byte_order (static_cast <int> (byte_order));

@@ -138,7 +138,7 @@ TAO_DynUnion_i::set_from_any (CORBA::Any const& any)
     tc->discriminator_type ();
 
   CORBA::Any disc_any;
-  TAO::Unknown_IDL_Type *unk = nullptr;
+  TAO::Unknown_IDL_Type *unk {};
 
   // Get a CDR stream - if the Any doesn't have one, make one.
   TAO::Any_Impl *impl = any.impl ();
@@ -192,8 +192,8 @@ TAO_DynUnion_i::set_from_any (CORBA::Any const& any)
 
   CORBA::ULong const count = unaliased->member_count ();
 
-  CORBA::Boolean match = false;
-  CORBA::ULong i;
+  CORBA::Boolean match {};
+  CORBA::ULong i {};
 
   // Get the index.
   for (i = 0; i < count; ++i)
@@ -320,7 +320,7 @@ TAO_DynUnion_i::set_discriminator (DynamicAny::DynAny_ptr value)
   CORBA::TypeCode_var unaliased_tc =
     TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
-  CORBA::Boolean match = false;
+  CORBA::Boolean match {};
 
   for (i = 0; i < length; ++i)
     {
@@ -717,7 +717,7 @@ TAO_DynUnion_i::to_any ()
                     CORBA::Any,
                     CORBA::NO_MEMORY ());
 
-  TAO::Unknown_IDL_Type *unk = nullptr;
+  TAO::Unknown_IDL_Type *unk {};
   ACE_NEW_THROW_EX (unk,
                     TAO::Unknown_IDL_Type (this->type_.in (),
                                            in_cdr),
@@ -885,7 +885,9 @@ TAO_DynUnion_i::label_match (CORBA::Any const& my_any,
               }
           }
         else
+        {
           other_any >>= other_val;
+        }
 
         return my_val == other_val;
       }

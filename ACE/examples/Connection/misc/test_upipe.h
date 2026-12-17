@@ -31,7 +31,7 @@ public:
     {
       ACE_TRACE ("Server_Service::svc");
 
-      char buf[BUFSIZ];
+      char buf[BUFSIZ] {};
       ssize_t n;
 
       while ((n = this->peer ().recv (buf, sizeof buf)) > 0)
@@ -67,7 +67,7 @@ public:
   int svc () override
     {
       ACE_TRACE ("Client_Service::svc");
-      char buf[BUFSIZ];
+      char buf[BUFSIZ] {};
       ssize_t n;
 
       while ((n = ACE_OS::read (ACE_STDIN, buf, sizeof buf)) > 0)

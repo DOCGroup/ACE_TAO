@@ -44,7 +44,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                          satc.get_TCHAR_argv ());
 
       if (parse_args (argc, argv) != 0)
+      {
             return 1;
+      }
       {
         ACE_Manual_Event me;
 

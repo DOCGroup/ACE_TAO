@@ -38,7 +38,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp =
         orb->string_to_object (ior);
@@ -54,8 +56,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      Test::Fls_var fstruct;
-      Test::Vls_var vstruct;
+      Test::Fls_var fstruct {};
+      Test::Vls_var vstruct {};
 
       ACE_DEBUG ((LM_DEBUG, "\n(%P|%t) - op test 1\n"));
       hello->op (fstruct.out (), vstruct.out ());

@@ -38,7 +38,7 @@ parse_args (int argc, ACE_TCHAR * argv[], int & default_strategy)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:s:i:t:h"));
 
-  int c = 0;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     {
@@ -51,16 +51,24 @@ parse_args (int argc, ACE_TCHAR * argv[], int & default_strategy)
         case 's':
           if (ACE_OS::strcasecmp (get_opts.opt_arg (),
                                   ACE_TEXT("RoundRobin")) == 0)
-            default_strategy = 0;
+            {
+              default_strategy = 0;
+            }
           else if (ACE_OS::strcasecmp (get_opts.opt_arg (),
                                        ACE_TEXT("Random")) == 0)
-            default_strategy = 1;
+            {
+              default_strategy = 1;
+            }
           else if (ACE_OS::strcasecmp (get_opts.opt_arg (),
                                        ACE_TEXT("LeastLoaded")) == 0)
-            default_strategy = 2;
+            {
+              default_strategy = 2;
+            }
           else
-            ORBSVCS_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("Unknown strategy, using RoundRobin\n")));
+            {
+              ORBSVCS_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("Unknown strategy, using RoundRobin\n")));
+            }
           break;
         case 'i':
           ::ping_interval_seconds = ACE_OS::atoi (get_opts.opt_arg ());

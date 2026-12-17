@@ -124,11 +124,11 @@ private:
   Timeout_Handler timeout_handler_;
 
   /// Number of heartbeats we sent so far.
-  size_t n_timeouts_;
+  size_t n_timeouts_ {};
 
   /// Info we keep on each HEARTBEAT source.
   typedef struct {
-    pid_t pid;
+    pid_t pid {};
     char hostname [MAXHOSTNAMELEN];
     int total;
   } HEARTBEAT_SOURCE_ENTRY;
@@ -526,10 +526,12 @@ int
 check_for_nil (CORBA::Object_ptr obj, char const *message)
 {
   if (CORBA::is_nil (obj))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "ERROR: Object reference <%s> is nil\n",
-                       message),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "ERROR: Object reference <%s> is nil\n",
+                         message),
+                        -1);
+    }
   else
   {
     return 0;

@@ -8,7 +8,7 @@ TAO_PG_Location_Hash::operator() (
   //       location has multiple components.
 
   CORBA::ULong len = location.length ();
-  CORBA::ULong hash = 0;
+  CORBA::ULong hash {};
 
   for (CORBA::ULong i = 0; i < len; ++i)
     hash +=

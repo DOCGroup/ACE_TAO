@@ -47,7 +47,7 @@ ClientInterceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
 {
   std::cout << "Calling send_request()." << std::endl;
 
-  IOP::ServiceContext sc;
+  IOP::ServiceContext sc {};
   sc.context_id = service_ctx_id;
 
   char const user_name[] = "Ron Klein";
@@ -62,10 +62,10 @@ ClientInterceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
 
   // recursive call setup
   CORBA::Any *recurse = ri->get_slot(slot);
-  CORBA::Long x;
+  CORBA::Long x {};
   *recurse >>= x;
 
-  CORBA::Any flag;
+  CORBA::Any flag {};
   if (x == 0)
     {
       flag <<= 1;

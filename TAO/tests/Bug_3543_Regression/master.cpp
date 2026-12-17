@@ -108,11 +108,11 @@ void Dispatcher_step (int id, int i)
   }
 
   ACE_DEBUG ((LM_DEBUG, "Id %d Sending %B pings in iteration %d\n", id, copiedlist.size (), i));
-  int ok = 0;
-  int timeout = 0;
-  int transient = 0;
-  int corba = 0;
-  int unknown = 0;
+  int ok {};
+  int timeout {};
+  int transient {};
+  int corba {};
+  int unknown {};
 
   for (std::list<MasterClient::Server_var>::iterator it = copiedlist.begin ();
        it != copiedlist.end ();
@@ -142,21 +142,31 @@ void Dispatcher_step (int id, int i)
     }
   }
   if (ok)
+  {
     ACE_ERROR ((LM_ERROR, "Ok: %d\n", ok));
+  }
   if (timeout)
+  {
     ACE_ERROR ((LM_ERROR, "TIMEOUT: %d\n", timeout));
+  }
   if (transient)
+  {
     ACE_ERROR ((LM_ERROR, "TRANSIENT: %d\n", transient));
+  }
   if (corba)
+  {
     ACE_ERROR ((LM_ERROR, "CORBA: %d\n", corba));
+  }
   if (unknown)
+  {
     ACE_ERROR ((LM_ERROR, "UNKNOWN: %d\n", unknown));
+  }
 }
 
 ACE_THR_FUNC_RETURN Dispatcher_run (void *arg)
 {
   int const id = static_cast<int> (reinterpret_cast<std::intptr_t> (arg));
-  size_t i = 0;
+  size_t i {};
   while (true)
     {
       if (started)
@@ -189,7 +199,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var poa_object =
         orb->resolve_initial_references ("RootPOA");
@@ -198,9 +210,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Panic: nil RootPOA\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Panic: nil RootPOA\n"),
+                            1);
+        }
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
@@ -224,10 +238,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Output the IOR to the <ior_output_file>
       FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
       if (output_file == nullptr)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file for writing IOR: %s\n",
-                           ior_output_file),
-                           1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Cannot open output file for writing IOR: %s\n",
+                             ior_output_file),
+                             1);
+        }
       ACE_OS::fprintf (output_file, "%s", ior.in ());
       ACE_OS::fclose (output_file);
 

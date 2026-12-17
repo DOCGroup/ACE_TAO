@@ -126,8 +126,8 @@ public:
                     ACE_Time_Value const *timeout) override;
 
 private:
-  Channel recv_channel_;
-  Channel send_channel_;
+  Channel recv_channel_ {};
+  Channel send_channel_ {};
 };
 #endif /* ACE_WIN32 || !_ACE_USE_SV_SEM */
 
@@ -277,10 +277,10 @@ private:
   ACE_MEM_SAP_Node *recv_buffer_ {};
 
   /// Record the current total buffer size of <recv_buffer_>.
-  ssize_t buf_size_;
+  ssize_t buf_size_ {};
 
   /// Record the current read pointer location in <recv_buffer_>.
-  ssize_t cur_offset_;
+  ssize_t cur_offset_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

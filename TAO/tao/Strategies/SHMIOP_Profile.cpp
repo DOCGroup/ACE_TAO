@@ -207,11 +207,13 @@ TAO_SHMIOP_Profile::parse_string_i (char const *string)
         if (host_addr_str == nullptr)
           {
             if (TAO_debug_level > 0)
-              TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("\n\nTAO (%P|%t) ")
-                          ACE_TEXT ("SHMIOP_Profile::parse_string ")
-                          ACE_TEXT ("- %p\n\n"),
-                          ACE_TEXT ("cannot determine hostname")));
+              {
+                TAOLIB_DEBUG ((LM_DEBUG,
+                            ACE_TEXT ("\n\nTAO (%P|%t) ")
+                            ACE_TEXT ("SHMIOP_Profile::parse_string ")
+                            ACE_TEXT ("- %p\n\n"),
+                            ACE_TEXT ("cannot determine hostname")));
+              }
 
             // @@ What's the right exception to throw here?
             throw ::CORBA::INV_OBJREF (
@@ -264,7 +266,9 @@ TAO_SHMIOP_Profile::do_is_equivalent (TAO_Profile const *other_profile)
     dynamic_cast <TAO_SHMIOP_Profile const *> (other_profile);
 
   if (op == nullptr)
+  {
     return 0;
+  }
 
   // Check endpoints equivalence.
   TAO_SHMIOP_Endpoint const *other_endp = std::addressof (op->endpoint_);
@@ -277,7 +281,9 @@ TAO_SHMIOP_Profile::do_is_equivalent (TAO_Profile const *other_profile)
           other_endp = other_endp->next_;
         }
       else
+      {
         return 0;
+      }
     }
 
   return 1;
@@ -287,7 +293,7 @@ CORBA::ULong
 TAO_SHMIOP_Profile::hash (CORBA::ULong max)
 {
   // Get the hashvalue for all endpoints.
-  CORBA::ULong hashval = 0;
+  CORBA::ULong hashval {};
   for (TAO_SHMIOP_Endpoint *endp = std::addressof (this->endpoint_);
        endp != nullptr;
        endp = endp->next_)

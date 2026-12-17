@@ -62,7 +62,7 @@ Middle_i::test_method (CORBA::Boolean do_callback,
                        CORBA::Boolean is_clean,
                        Callback_ptr callback)
 {
-  int i = 0;
+  int i {};
   for (; i != 10; ++i)
     {
       this->server_->test_method (0,

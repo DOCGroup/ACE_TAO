@@ -460,10 +460,12 @@ ACE_ATM_QoS::construct_options (ACE_HANDLE fd,
   buf = static_cast<char *> (ACE_OS::malloc (info.options));
 
   if (buf == nullptr)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Unable to allocate %d bytes for options\n"),
-                       info.options),
-                      0);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Unable to allocate %d bytes for options\n"),
+                         info.options),
+                        0);
+    }
 
   popt = (struct t_opthdr *) buf;
 

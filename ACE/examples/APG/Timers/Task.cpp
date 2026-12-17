@@ -32,7 +32,7 @@ public:
   }
 
 private:
-  int id_;
+  int id_ {};
 };
 // Listing 2
 

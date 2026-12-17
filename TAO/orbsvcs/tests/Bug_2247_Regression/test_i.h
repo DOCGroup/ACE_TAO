@@ -25,8 +25,8 @@ public:
   char * abort (char const * key) override;
 
 private:
-  CORBA::ORB_var orb_;
-  CORBA::String_var _key;
+  CORBA::ORB_var orb_ {};
+  CORBA::String_var _key {};
 };
 
 #endif /* BUG_2247_REGRESSION_TEST_I_H */

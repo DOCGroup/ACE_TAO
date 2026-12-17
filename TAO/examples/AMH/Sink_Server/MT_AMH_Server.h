@@ -35,7 +35,7 @@ public:
   int svc () override;
 
 private:
-  int nthreads_;
+  int nthreads_ {};
 };
 
 #endif // MT_AMH_Server_H

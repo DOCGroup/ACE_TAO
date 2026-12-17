@@ -100,7 +100,7 @@ private:
   static Options *instance_;
 
   /// Flag to indicate if we want verbose diagnostics.
-  u_long options_;
+  u_long options_ {};
 
   /**
    * The acceptor port number, i.e., the one that we passively listen
@@ -134,7 +134,7 @@ private:
   long max_queue_size_;
 
   /// The connection id.
-  CONNECTION_ID connection_id_;
+  CONNECTION_ID connection_id_ {};
 };
 
 #endif /* OPTIONS_H */

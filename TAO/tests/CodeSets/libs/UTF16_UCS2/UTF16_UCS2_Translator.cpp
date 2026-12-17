@@ -33,8 +33,10 @@ UTF16_UCS2_Translator::UTF16_UCS2_Translator (CONV_FRAME::CodeSetId tcs)
   : tcs_ (tcs)
 {
   if (TAO_debug_level > 1)
-    ACE_DEBUG((LM_DEBUG, ACE_TEXT ("TAO (%P|%t) - UTF16_UCS2_Translator: tcs=0x%x\n"),
-         this->tcs_));
+    {
+      ACE_DEBUG((LM_DEBUG, ACE_TEXT ("TAO (%P|%t) - UTF16_UCS2_Translator: tcs=0x%x\n"),
+           this->tcs_));
+    }
 }
 
 UTF16_UCS2_Translator::~UTF16_UCS2_Translator () = default;
@@ -46,19 +48,23 @@ UTF16_UCS2_Translator::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
   if (static_cast<ACE_CDR::Short> (this->major_version(cdr)) == 1 &&
       static_cast<ACE_CDR::Short> (this->minor_version(cdr)) == 2)
     {
-      ACE_CDR::Octet len;
+      ACE_CDR::Octet len {};
       if (! this->read_1 (cdr, &len))
+      {
         return 0;
+      }
 
       ACE_ASSERT (len == 2); // no BOM present
-          ACE_CDR::Short sx;
+          ACE_CDR::Short sx {};
 
           if (!this->read_array (cdr,
                                  reinterpret_cast<char *> (&sx),1,1,2))
+          {
             return 0;
+          }
 
 #if defined (ACE_LITTLE_ENDIAN)
-          ACE_CDR::Short ux;
+          ACE_CDR::Short ux {};
           ACE_CDR::swap_2 (reinterpret_cast<char const *> (&sx),
                            reinterpret_cast<char *> (&ux));
           x = static_cast<ACE_CDR::WChar> (ux);
@@ -69,7 +75,7 @@ UTF16_UCS2_Translator::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
     }
   else
     {
-      ACE_UTF16_T sx;
+      ACE_UTF16_T sx {};
       if (this->read_2 (cdr, &sx))
         {
           x = static_cast<ACE_CDR::WChar> (sx);
@@ -83,9 +89,11 @@ ACE_CDR::Boolean
 UTF16_UCS2_Translator::read_wstring (ACE_InputCDR &cdr,
                                     ACE_CDR::WChar *&x)
 {
-  ACE_CDR::ULong len;
+  ACE_CDR::ULong len {};
   if (!this->read_4 (cdr, &len))
+  {
     return 0;
+  }
 
   // A check for the length being too great is done later in the
   // call to read_char_array but we want to have it done before
@@ -161,7 +169,7 @@ UTF16_UCS2_Translator::read_wchar_array_i (ACE_InputCDR & cdr,
         }
       else
         {
-          ACE_CDR::UShort sx;
+          ACE_CDR::UShort sx {};
           ACE_CDR::swap_2 (&buf[i*2], reinterpret_cast<char *> (&sx));
           x[i] = static_cast<ACE_CDR::WChar> (sx);
         }
@@ -178,14 +186,18 @@ UTF16_UCS2_Translator::read_wchar_array (ACE_InputCDR & cdr,
                                         ACE_CDR::ULong length)
 {
   if (length == 0)
+  {
     return 1;
+  }
 
   if (static_cast<ACE_CDR::Short> (this->major_version(cdr)) == 1
       && static_cast<ACE_CDR::Short> (this->minor_version(cdr)) == 2)
     {
       for (size_t i = 0; i < length; ++i)
         if (!this->read_wchar (cdr, x[i]))
+        {
           return 0;
+        }
 
       return 1;
     }
@@ -209,7 +221,7 @@ UTF16_UCS2_Translator::write_wchar_i (ACE_OutputCDR &cdr, ACE_CDR::WChar x)
       && static_cast<ACE_CDR::Short> (this->minor_version(cdr)) == 2)
     {
       int len = 1;
-      ACE_CDR::UShort buffer[2];
+      ACE_CDR::UShort buffer[2] {};
 
       buffer[0] = static_cast<ACE_CDR::Short> (x);
 
@@ -220,7 +232,9 @@ UTF16_UCS2_Translator::write_wchar_i (ACE_OutputCDR &cdr, ACE_CDR::WChar x)
           return this->write_array(cdr, &buffer, tcsize, 1, 1);
         }
       else
+      {
         return 0;
+      }
     }
   else if (static_cast<ACE_CDR::Short> (this->minor_version(cdr)) != 0)
     {
@@ -308,7 +322,9 @@ UTF16_UCS2_Translator::write_wchar_array_i (ACE_OutputCDR & cdr,
                                            ACE_CDR::ULong length)
 {
   if (length == 0)
+  {
     return 1;
+  }
   char* buf {};
   static const size_t align = ACE_CDR::SHORT_ALIGN;
   if (cdr.adjust (ACE_UTF16_CODEPOINT_SIZE * length, align, buf)
@@ -332,7 +348,9 @@ UTF16_UCS2_Translator::write_swapped_wchar_array_i (ACE_OutputCDR & cdr,
                                            ACE_CDR::ULong length)
 {
   if (length == 0)
+  {
     return 1;
+  }
   char* buf {};
   static const size_t align = ACE_CDR::SHORT_ALIGN;
   if (cdr.adjust (ACE_UTF16_CODEPOINT_SIZE * length, align, buf)

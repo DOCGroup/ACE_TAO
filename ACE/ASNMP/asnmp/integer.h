@@ -74,7 +74,7 @@ public:
 protected:
   /// contain string representation of object
   int valid_flag;
-  char output_buffer[INTOUTBUF];
+  char output_buffer[INTOUTBUF] {};
 };
 
 
@@ -123,7 +123,7 @@ public:
 protected:
   /// contain string representation of object
   int valid_flag;
-  char output_buffer[INTOUTBUF];
+  char output_buffer[INTOUTBUF] {};
 };
 
 /// @}

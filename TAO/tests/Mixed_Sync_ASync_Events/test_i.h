@@ -86,7 +86,7 @@ private:
   A::AMI_TestHandler_var rh_;
   CORBA::ULong max_count_;
   A::RunMode mode_;
-  CORBA::ULong counter_;
+  CORBA::ULong counter_ {};
   unsigned int seed_;
 };
 
@@ -107,8 +107,7 @@ public:
 
   void request_excep (::Messaging::ExceptionHolder *excep_holder) override;
 
-  virtual void report (
-    void);
+  void report (void) override;
 
   void report_excep (::Messaging::ExceptionHolder *excep_holder) override;
 

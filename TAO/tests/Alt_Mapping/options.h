@@ -74,7 +74,7 @@ private:
   INVOKE_TYPE invoke_type_;
 
   /// Number of times to do the "test_*" operations.
-  CORBA::ULong loop_count_;
+  CORBA::ULong loop_count_ {};
 
   /// debugging output values
   CORBA::Boolean debug_;

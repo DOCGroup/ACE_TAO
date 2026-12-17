@@ -65,9 +65,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     return 1;
   }
   if (remote_host == nullptr)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Client: No remote host specified\n")),
                       1);
+  }
 
   ACE::HTBP::Environment env;
   if (config_file != nullptr)
@@ -78,7 +80,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE::HTBP::ID_Requestor req (&env);
   ACE::HTBP::Addr local (ACE_TEXT_ALWAYS_CHAR (req.get_HTID ()));
 
-  unsigned int proxy_port = 0;
+  unsigned int proxy_port {};
   ACE_TString proxy_host;
 
   if (env.get_proxy_port (proxy_port) != 0 ||
@@ -106,7 +108,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE::HTBP::Stream stream (&session);
 
   char buffer[1000];
-  ssize_t n = 0;
+  ssize_t n {};
   int retrycount = 10;
   for (int i = 0; i < 3; i++)
     {
@@ -114,11 +116,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE::HTBP::Channel *ob = session.outbound ();
       n = stream.send (buffer, ACE_OS::strlen (buffer)+1);
       if (n == -1)
+      {
         ACE_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("(%P|%t) Client: ")
                            ACE_TEXT ("%p\n"),
                            ACE_TEXT("stream send")),
                           -1);
+      }
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) Client: ")
@@ -176,10 +180,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE::HTBP::Channel *ob = session.outbound ();
   n = stream.send ("goodbye", 7);
   if (n == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("(%P|%t) Client: %p\n"),
                        ACE_TEXT ("stream send")),
                       -1);
+  }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) Client: ")

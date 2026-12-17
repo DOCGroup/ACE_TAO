@@ -139,14 +139,16 @@ Thread_Pool::svc ()
       size_t length = mb->length ();
 
       if (length > 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%t) in iteration %d, queue len = %d, ")
-                    ACE_TEXT ("length = %d, text = \"%*s\"\n"),
-                    count,
-                    this->msg_queue ()->message_count (),
-                    length,
-                    length - 1,
-                    mb->rd_ptr ()));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("(%t) in iteration %d, queue len = %d, ")
+                      ACE_TEXT ("length = %d, text = \"%*s\"\n"),
+                      count,
+                      this->msg_queue ()->message_count (),
+                      length,
+                      length - 1,
+                      mb->rd_ptr ()));
+        }
 
       // We're responsible for deallocating this.
       mb->release ();
@@ -177,10 +179,12 @@ Thread_Pool::open (void *)
   // Create a pool of worker threads.
   if (this->activate (THR_NEW_LWP,
                       this->n_threads_) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("activate failed")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("activate failed")),
+                        -1);
+    }
   return 0;
 }
 
@@ -238,10 +242,14 @@ Thread_Pool::test_queue_deactivation_shutdown ()
               n = 1; // Indicate that we need to shut down.
             }
           else
+          {
             count++;
+          }
 
           if (count == 0 || (count % 20 == 0))
+          {
             ACE_OS::sleep (1);
+          }
         }
 
       if (n > 1)
@@ -252,9 +260,11 @@ Thread_Pool::test_queue_deactivation_shutdown ()
 
           // Pass the message to the Thread_Pool.
           if (this->put (mb) == -1)
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT (" (%t) %p\n"),
-                        ACE_TEXT ("put")));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT (" (%t) %p\n"),
+                          ACE_TEXT ("put")));
+            }
         }
       else
         {
@@ -329,10 +339,14 @@ Thread_Pool::test_empty_message_shutdown ()
               n = 1; // Indicate that we need to shut down.
             }
           else
+          {
             count++;
+          }
 
           if (count == 0 || (count % 20 == 0))
+          {
             ACE_OS::sleep (1);
+          }
         }
 
       if (n > 1)
@@ -343,9 +357,11 @@ Thread_Pool::test_empty_message_shutdown ()
 
           // Pass the message to the Thread_Pool.
           if (this->put (mb) == -1)
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT (" (%t) %p\n"),
-                        ACE_TEXT ("put")));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT (" (%t) %p\n"),
+                          ACE_TEXT ("put")));
+            }
         }
       else
         {
@@ -374,9 +390,11 @@ Thread_Pool::test_empty_message_shutdown ()
               ACE_Message_Block *dup = mb->duplicate ();
 
               if (this->put (dup) == -1)
-                ACE_ERROR ((LM_ERROR,
-                            ACE_TEXT (" (%t) %p\n"),
-                            ACE_TEXT ("put")));
+                {
+                  ACE_ERROR ((LM_ERROR,
+                              ACE_TEXT (" (%t) %p\n"),
+                              ACE_TEXT ("put")));
+                }
             }
 
           mb->release ();

@@ -175,7 +175,7 @@ protected:
   friend class TAO_Profile;
   CORBA::PolicyList *policy_list_;
 
-  CORBA::Boolean is_policy_list_initialized_;
+  CORBA::Boolean is_policy_list_initialized_ {};
 
   /// Mutex used to make sure that only one policy list
   /// is created.
@@ -219,7 +219,7 @@ private:
   TAO_PHandle size_;
 
   /// Index plus 1 of last valid entry!  May be < size_.
-  TAO_PHandle last_;
+  TAO_PHandle last_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -58,7 +58,7 @@ public:
     PortableServer::ServantLocator::Cookie the_cookie,
     PortableServer::Servant the_servant) override;
 
-  bool error_status_;
+  bool error_status_ {};
 protected:
   ~ServantLocator () override;
 

@@ -69,15 +69,19 @@ Event_Server::Event_Server ()
   if (ACE_Event_Handler::register_stdin_handler (this,
                                                  ACE_Reactor::instance (),
                                                  ACE_Thread_Manager::instance ()) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("register_stdin_handler")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("register_stdin_handler")));
+    }
   // Register to trap the SIGINT signal.
   else if (ACE_Reactor::instance ()->register_handler
            (SIGINT, this) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("register_handler")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("register_handler")));
+    }
 }
 
 int
@@ -155,20 +159,26 @@ Event_Server::configure_stream ()
   // Push the Modules onto the event_server stream.
 
   if (this->event_server_.push (srm) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("push (Supplier_Router)")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("push (Supplier_Router)")),
+                        -1);
+    }
   else if (this->event_server_.push (eam) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("push (Event_Analyzer)")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("push (Event_Analyzer)")),
+                        -1);
+    }
   else if (this->event_server_.push (crm) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("push (Consumer_Router)")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("push (Consumer_Router)")),
+                        -1);
+    }
   return 0;
 }
 
@@ -182,16 +192,20 @@ Event_Server::set_watermarks ()
 
   if (this->event_server_.control (ACE_IO_Cntl_Msg::SET_LWM,
                                    &wm) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("push (setting low watermark)")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("push (setting low watermark)")),
+                        -1);
+    }
 
   wm = Options::instance ()->high_water_mark ();
   if (this->event_server_.control (ACE_IO_Cntl_Msg::SET_HWM,
                                    &wm) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("push (setting high watermark)")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("push (setting high watermark)")),
+                        -1);
+    }
   return 0;
 }
 

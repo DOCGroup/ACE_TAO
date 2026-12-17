@@ -21,6 +21,6 @@ public:
 
 private:
   CORBA::ORB_var orb_;
-  ::Test::Client_var cli_;
+  ::Test::Client_var cli_ {};
 };
 

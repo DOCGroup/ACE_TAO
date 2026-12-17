@@ -112,7 +112,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TestShutdown killer (orb.in ());
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var pPoaObj =
         orb->resolve_initial_references ("RootPOA");

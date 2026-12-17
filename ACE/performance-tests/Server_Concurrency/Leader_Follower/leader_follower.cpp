@@ -15,11 +15,11 @@ static size_t burst_size = 10;
 static size_t timeout_between_bursts = 1;
 
 static size_t leader_available = 0;
-static size_t messages_in_this_burst = 0;
-static size_t total_messages_consumed = 0;
+static size_t messages_in_this_burst {};
+static size_t total_messages_consumed {};
 static size_t burst = 1;
 
-static ACE_hrtime_t start_of_burst;
+static ACE_hrtime_t start_of_burst {};
 
 enum DEBUGGING_RANGE
 {
@@ -257,7 +257,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   long flags = THR_BOUND | THR_SCHED_FIFO;
 
   // Create and activate them.
-  size_t i = 0;
+  size_t i {};
   for (i = 0; i < number_of_threads; ++i)
     {
       ACE_NEW_RETURN (leader_followers[i],

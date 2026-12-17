@@ -134,9 +134,11 @@ LB_server::init ()
         this->orb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       this->root_poa_ = PortableServer::POA::_narrow (poa_object.in ());
 
@@ -152,9 +154,11 @@ LB_server::init ()
         CosLoadBalancing::LoadManager::_narrow (obj.in ());
 
       if (CORBA::is_nil (this->lm_.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to get Load Manager Reference\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to get Load Manager Reference\n"),
+                            1);
+        }
 
       this->create_object_group (location1, location2, location3);
     }
@@ -186,13 +190,13 @@ LB_server::create_object_group (const char *loc_1, const char *loc_2, const char
       PortableGroup::GenericFactory_var factory3_obj =
         PortableGroup::GenericFactory::_narrow (obj.in ());
 
-      PortableGroup::FactoriesValue  factory_infos;
+      PortableGroup::FactoriesValue  factory_infos {};
       factory_infos.length (3);
 
-      PortableGroup::Criteria criteria ;
+      PortableGroup::Criteria criteria {};
       criteria.length (4);
 
-      PortableGroup::Criteria factory_criteria ;
+      PortableGroup::Criteria factory_criteria {};
       factory_criteria.length (1);
 
       PortableGroup::Property &property_one = criteria[0];

@@ -71,7 +71,7 @@ private:
   TAO_EC_Event_Channel *ec_impl_;
 
   /// A reference to the ORB, so we can shut it down.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 #endif /* EC_WRAPPER_H */

@@ -43,7 +43,7 @@ TAO_RT_Thread_Lane_Resources_Manager::open_default_resources ()
 
   params->get_endpoint_set (TAO_DEFAULT_LANE, endpoint_set);
 
-  bool ignore_address = false;
+  bool ignore_address {};
 
   int const result =
     this->default_lane_resources_->open_acceptor_registry (endpoint_set,
@@ -104,7 +104,9 @@ TAO_RT_Thread_Lane_Resources_Manager::lane_resources ()
 
   // If we have a valid lane, use that lane's resources.
   if (lane)
-    return lane->resources ();
+    {
+      return lane->resources ();
+    }
   else
     // Otherwise, return the default resources.
     return *this->default_lane_resources_;

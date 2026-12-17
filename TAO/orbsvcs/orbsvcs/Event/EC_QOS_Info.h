@@ -43,7 +43,7 @@ public:
   TAO_EC_QOS_Info (TAO_EC_QOS_Info const &rhs);
 
   RtecBase::handle_t rt_info;
-  RtecBase::Preemption_Priority_t preemption_priority;
+  RtecBase::Preemption_Priority_t preemption_priority {};
 
   /**
    * Timer ids propagate their identity using this field, notice that

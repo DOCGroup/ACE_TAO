@@ -52,7 +52,7 @@ public:
 
 private:
   /// The orb
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 /**
@@ -125,34 +125,34 @@ class RedGreen_Test
 
   // = Data Members.
   /// Reference to the root poa.
-  PortableServer::POA_var root_poa_;
+  PortableServer::POA_var root_poa_ {};
 
   /// The ORB that we use.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// Handle to the name service.
-  CosNaming::NamingContext_var naming_context_;
+  CosNaming::NamingContext_var naming_context_ {};
 
   /// Channel factory.
-  CosNotifyChannelAdmin::EventChannelFactory_var notify_factory_;
+  CosNotifyChannelAdmin::EventChannelFactory_var notify_factory_ {};
 
   /// The one channel that we create using the factory.
-  CosNotifyChannelAdmin::EventChannel_var ec_;
+  CosNotifyChannelAdmin::EventChannel_var ec_ {};
 
   /// The group operator between admin-proxy's.
   CosNotifyChannelAdmin::InterFilterGroupOperator ifgop_;
 
   /// Initial qos specified to the factory when creating the EC.
-  CosNotification::QoSProperties initial_qos_;
+  CosNotification::QoSProperties initial_qos_ {};
 
   /// Initial admin props specified to the factory when creating the EC.
-  CosNotification::AdminProperties initial_admin_;
+  CosNotification::AdminProperties initial_admin_ {};
 
   /// The consumer admin used by consumers.
-  CosNotifyChannelAdmin::ConsumerAdmin_var consumer_admin_;
+  CosNotifyChannelAdmin::ConsumerAdmin_var consumer_admin_ {};
 
   /// The supplier admin used by suppliers.
-  CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin_;
+  CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin_ {};
 
   RedGreen_Test_StructuredPushConsumer* normal_consumer_ {};
   RedGreen_Test_StructuredPushConsumer* slow_consumer_ {};
@@ -191,10 +191,10 @@ public:
 protected:
   // = Data members
   /// The proxy that we are connected to.
-  CosNotifyChannelAdmin::StructuredProxyPushSupplier_var proxy_supplier_;
+  CosNotifyChannelAdmin::StructuredProxyPushSupplier_var proxy_supplier_ {};
 
   /// The proxy_supplier id.
-  CosNotifyChannelAdmin::ProxyID proxy_supplier_id_;
+  CosNotifyChannelAdmin::ProxyID proxy_supplier_id_ {};
 
   /// callback <done>
   RedGreen_Test* RedGreen_Test_;
@@ -202,7 +202,7 @@ protected:
   /// Protect internal state
   TAO_SYNCH_MUTEX lock_;
 
-  int push_count_;
+  int push_count_ {};
 
   /// Used for reporting stats
   ACE_Throughput_Stats throughput_;
@@ -265,10 +265,10 @@ public:
 protected:
   // = Data members
   /// The proxy that we are connected to.
-  CosNotifyChannelAdmin::StructuredProxyPushConsumer_var proxy_consumer_;
+  CosNotifyChannelAdmin::StructuredProxyPushConsumer_var proxy_consumer_ {};
 
   /// This supplier's id.
-  CosNotifyChannelAdmin::ProxyID proxy_consumer_id_;
+  CosNotifyChannelAdmin::ProxyID proxy_consumer_id_ {};
 
   /// Measure the elapsed time spent while sending the events.
   ACE_Throughput_Stats throughput_;

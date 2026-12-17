@@ -30,9 +30,11 @@ void
 Logging_Svc_Shutdown::operator() (int which_signal)
 {
   if (TAO_debug_level > 0)
+  {
     ORBSVCS_DEBUG ((LM_DEBUG,
                 "Event_Logging_Service: shutting down on signal %d\n",
                 which_signal));
+  }
 
   (void) this->svc_.shutdown ();
 }
@@ -44,7 +46,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   TAO_CEC_Default_Factory::init_svcs ();
 
-  Event_Logging_Service service;
+  Event_Logging_Service service {};
 
   Logging_Svc_Shutdown killer (service);
   Service_Shutdown kill_contractor (killer);

@@ -403,7 +403,9 @@ TAO_PropertySet::define_property (char const *property_name,
 
   // Is this property allowed?
   if (is_property_allowed (property_name) != 1)
+  {
     throw CosPropertyService::UnsupportedProperty();
+  }
 
   // Try to bind the property. Use normal mode.
   CosProperty_Hash_Key hash_key (property_name);
@@ -477,10 +479,12 @@ TAO_PropertySet::is_type_allowed (CORBA::TypeCode_ptr type)
 {
   // If the sequence is empty, no constraints.
   if (this->allowed_property_types_.length () == 0)
+  {
     return 1;
+  }
 
   // Check in the allowed_property_types sequence.
-  CORBA::Boolean ret_val = 0;
+  CORBA::Boolean ret_val {};
   for (CORBA::ULong ti = 0;
        ti < this->allowed_property_types_.length ();
        ti++)
@@ -510,7 +514,9 @@ TAO_PropertySet::is_property_allowed (char const *property_name)
 {
   // If  the sequence is empty, no constraints.
   if (this->allowed_property_names_.length() == 0)
+  {
     return 1;
+  }
 
   // Check in the allowed_property_names.
   for (CORBA::ULong ni = 0;
@@ -634,7 +640,7 @@ TAO_PropertySet::get_all_property_names (CORBA::ULong how_many,
     return;
 
   // Set the length of the property_names appropriately.
-  CORBA::ULong sequence_length = 0;
+  CORBA::ULong sequence_length {};
 
   if (how_many > 0)
     {
@@ -679,8 +685,10 @@ TAO_PropertySet::get_all_property_names (CORBA::ULong how_many,
         if (iterator.next (entry_ptr) != 0)
           if (property_set->hash_table_.bind (entry_ptr->ext_id_,
                                               entry_ptr->int_id_) < 0)
-            ORBSVCS_DEBUG ((LM_DEBUG,
-                        "Error:TAO_PropertySet::get_all_property_names\n"));
+            {
+              ORBSVCS_DEBUG ((LM_DEBUG,
+                          "Error:TAO_PropertySet::get_all_property_names\n"));
+            }
 
       // Make the NamesIterator out of this TAO_PropertySet.
       TAO_PropertyNamesIterator *names_iterator {};
@@ -749,7 +757,9 @@ TAO_PropertySet::get_properties (CosPropertyService::PropertyNames const &proper
   // Validate the length.
   CORBA::ULong n = property_names.length ();
   if (n == 0)
+  {
     return 0;
+  }
 
   // Set the length for the out parameter.
   nproperties->length (n);
@@ -802,10 +812,12 @@ TAO_PropertySet::get_all_properties (CORBA::ULong how_many,
           this->get_number_of_properties ();
 
   if (num_of_properties == 0)
+  {
     return;
+  }
 
   // Set the length for the nproperties if how_many > 0.
-  CORBA::ULong sequence_length = 0;
+  CORBA::ULong sequence_length {};
 
   if (how_many > 0)
     {
@@ -856,8 +868,10 @@ TAO_PropertySet::get_all_properties (CORBA::ULong how_many,
           if (iterator.next (entry_ptr) != 0
               && prop_set->hash_table_.bind (entry_ptr->ext_id_,
                                              entry_ptr->int_id_) < 0)
-            ORBSVCS_DEBUG ((LM_DEBUG,
-                        "Error:TAO_PropertySet::get_all_properties\n"));
+            {
+              ORBSVCS_DEBUG ((LM_DEBUG,
+                          "Error:TAO_PropertySet::get_all_properties\n"));
+            }
         }
 
       // Make the iterator out of the new TAO_Propset.
@@ -1023,9 +1037,13 @@ TAO_PropertySet::is_property_defined (char const *property_name)
   CosProperty_Hash_Key hash_key (property_name);
 
   if (this->hash_table_.find (hash_key) == 0)
-    return 1;
+    {
+      return 1;
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 // Makes default sized hash_table_.
@@ -1044,8 +1062,10 @@ TAO_PropertySetDef::TAO_PropertySetDef (CosPropertyService::PropertyTypes const 
 
   // Copy the allowed properties' names to the sequence.
   for (CORBA::ULong ni = 0; ni < allowed_property_defs.length (); ni++)
-    this->allowed_property_names_[ni] =
-      allowed_property_defs[ni].property_name;
+    {
+      this->allowed_property_names_[ni] =
+        allowed_property_defs[ni].property_name;
+    }
 
   // Define the allowed properties in the hash table.
   try
@@ -1117,7 +1137,9 @@ TAO_PropertySetDef::define_property_with_mode (char const *property_name,
 
   // Is this property allowed?
   if (is_property_allowed (property_name) != 1)
+  {
     throw CosPropertyService::UnsupportedProperty();
+  }
 
   // Is this a valid mode.
   if (property_mode == CosPropertyService::undefined)
@@ -1323,7 +1345,9 @@ TAO_PropertySetDef::get_property_modes (CosPropertyService::PropertyNames const 
   CORBA::ULong sequence_length = property_names.length ();
 
   if (sequence_length == 0)
+  {
     return 1;
+  }
 
   // Set the length of the sequence.
   property_modes->length (sequence_length);
@@ -1563,7 +1587,9 @@ TAO_PropertyNamesIterator::next_one (CORBA::String_out property_name)
       return 1;
     }
   else
+  {
     return 0;
+  }
 }
 
 CORBA::Boolean
@@ -1578,7 +1604,9 @@ TAO_PropertyNamesIterator::next_n (CORBA::ULong how_many,
   COSPROPERTY_HASH_ENTRY *entry_ptr {};
 
   if (this->iterator_.next (entry_ptr) == 0 || how_many == 0)
+  {
     return 0;
+  }
 
   CORBA::ULong size = static_cast<CORBA::ULong> (this->iterator_.map ().current_size ());
 
@@ -1660,7 +1688,9 @@ TAO_PropertiesIterator::next_n (CORBA::ULong how_many,
   COSPROPERTY_HASH_ENTRY *entry_ptr {};
 
   if (this->iterator_.next (entry_ptr) == 0 || how_many == 0)
+  {
     return 0;
+  }
 
   CORBA::ULong size = static_cast<CORBA::ULong> (this->iterator_.map ().current_size ());
 

@@ -51,7 +51,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   ACE_INET_Addr addr (9238, "localhost"), addr2 (9239, "localhost"),
     addr3 (9240, "localhost");
-  TAO::ObjectKey okey;
+  TAO::ObjectKey okey {};
   TAO_GIOP_Message_Version version {};
   IIOP_Profile_var test_profile (
     new TAO_IIOP_Profile ("localhost", 9238, okey,

@@ -41,7 +41,7 @@ namespace CosNotifyCommImpl{
     };
 
   private:
-    bool received_;
+    bool received_ {};
   };
 }
 

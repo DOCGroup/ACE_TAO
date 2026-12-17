@@ -74,7 +74,9 @@ public:
                             this,
                             THR_JOINABLE,
                             &thread_) != 0)
+    {
       ACE_OS::abort ();
+    }
   }
 
 private:
@@ -91,7 +93,7 @@ private:
   {
     while (true)
     {
-      StructuredEvent e;
+      StructuredEvent e {};
 
       // Header.
       //
@@ -163,7 +165,7 @@ private:
 
     // Extract the counter value.
     //
-    CORBA::ULong counter;
+    CORBA::ULong counter {};
     e.filterable_data[0].value >>= counter;
 
     cerr << e.header.fixed_header.event_type.domain_name << "::"
@@ -180,17 +182,17 @@ private:
   }
 
 private:
-  String_var space_craft_name_;
-  String_var agent_name_;
-  ULong counter_;
+  String_var space_craft_name_ {};
+  String_var agent_name_ {};
+  ULong counter_ {};
 
-  ACE_thread_t thread_;
+  ACE_thread_t thread_ {};
 
-  ProxyID consumer_id_;
-  StructuredProxyPushConsumer_var consumer_;
+  ProxyID consumer_id_ {};
+  StructuredProxyPushConsumer_var consumer_ {};
 
-  ProxyID supplier_id_;
-  StructuredProxyPushSupplier_var supplier_;
+  ProxyID supplier_id_ {};
+  StructuredProxyPushSupplier_var supplier_ {};
 };
 
 int

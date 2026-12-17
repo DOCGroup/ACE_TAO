@@ -93,14 +93,16 @@ int do_shutdown_test (CORBA::Object_var &server)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
 
   try
     {
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       ACE_DEBUG ((LM_DEBUG,"Client using ior source %s\n", ior));
       CORBA::Object_var server = orb->string_to_object (ior);
@@ -111,7 +113,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var pm = root->the_POAManager();
       pm->activate();
-      bool got_reply = false;
+      bool got_reply {};
       Messaging::ReplyHandler_var callback = new DII_ReplyHandler(got_reply);
 
       do_primary_test (server,callback);
@@ -123,7 +125,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       if (do_shutdown)
+      {
         result = do_shutdown_test (server);
+      }
 
       ACE_DEBUG ((LM_DEBUG,"Shutting down and destrying ORB.\n"));
       orb->destroy ();

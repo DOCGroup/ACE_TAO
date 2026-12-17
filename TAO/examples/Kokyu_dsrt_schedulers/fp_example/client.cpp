@@ -98,11 +98,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   Fixed_Priority_Scheduler* scheduler {};
   RTScheduling::Current_var current;
-  int prio;
-  int max_prio;
+  int prio {};
+  int max_prio {};
   ACE_Sched_Params::Policy  sched_policy = ACE_SCHED_RR;
   int sched_scope = ACE_SCOPE_THREAD;
-  long flags;
+  long flags {};
 
   if (sched_policy == ACE_SCHED_RR)
     {
@@ -150,7 +150,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior);
@@ -296,7 +298,7 @@ Worker::svc ()
   */
   ACE_hthread_t thr_handle;
   ACE_Thread::self (thr_handle);
-  int prio;
+  int prio {};
 
   if (ACE_Thread::getprio (thr_handle, prio) == -1)
     {

@@ -131,7 +131,7 @@ TAO_EC_Type_Filter::filter_set (RtecEventComm::EventSet const &event, TAO_EC_QOS
   }
 
   RtecEventComm::EventSet matched (maximum);
-  CORBA::ULong next_slot = 0;
+  CORBA::ULong next_slot {};
   for (CORBA::ULong i = 0; i != maximum; ++i)
     {
       if (!this->can_match (event[i].header))

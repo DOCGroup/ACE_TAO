@@ -49,10 +49,10 @@ public:
   /// @}
 
   /// Keep track of the number of events received.
-  CORBA::ULong event_count;
+  CORBA::ULong event_count {};
 
   /// Keep track of the number of disconnect calls received.
-  CORBA::ULong disconnect_count;
+  CORBA::ULong disconnect_count {};
 
 protected:
   /// The proxy
@@ -96,10 +96,10 @@ public:
   /// @}
 
   /// Keep track of the number of events received.
-  CORBA::ULong event_count;
+  CORBA::ULong event_count {};
 
   /// Keep track of the number of disconnect calls received.
-  CORBA::ULong disconnect_count;
+  CORBA::ULong disconnect_count {};
 
 protected:
   /// The proxy
@@ -136,7 +136,7 @@ private:
   int stop_flag_;
 
   /// Count the number of pull() calls
-  CORBA::ULong pull_count_;
+  CORBA::ULong pull_count_ {};
 
   /// If nonzero, pause for @c milliseconds_ before each
   /// event.

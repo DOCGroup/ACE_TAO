@@ -70,10 +70,10 @@ private:
   int flag_;
 
   /// Callback Object
-  Callback_var callback_;
+  Callback_var callback_ {};
 
   /// Number of times the callback needs to be called
-  int no_iterations_;
+  int no_iterations_ {};
 };
 
 #if defined(__ACE_INLINE__)

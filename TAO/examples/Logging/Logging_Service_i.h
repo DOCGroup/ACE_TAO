@@ -76,7 +76,7 @@ private:
   Logger_Factory_var factory_;
 
   /// Number of commandline arguments.
-  int argc_;
+  int argc_ {};
 
   /// commandline arguments.
   ACE_TCHAR **argv_ {};

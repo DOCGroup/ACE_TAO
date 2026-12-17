@@ -24,7 +24,7 @@ class ClientApp
 
     ACE_TString ior_;
 
-    ACE_TString exe_name_;
+    ACE_TString exe_name_ {};
 };
 
 #endif

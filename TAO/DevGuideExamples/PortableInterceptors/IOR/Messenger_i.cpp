@@ -17,7 +17,7 @@ void Messenger_i::send_message (CORBA::OctetSeq const& user_name)
 {
   try
     {
-      int argc = 0;
+      int argc {};
       char **argv {};
 
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -41,7 +41,7 @@ void Messenger_i::send_message (CORBA::OctetSeq const& user_name)
 
       // Set up a structure that contains information necessary to
       // create a GIOP 1.2 CDR encapsulation Codec.
-      IOP::Encoding encoding;
+      IOP::Encoding encoding {};
       encoding.format = IOP::ENCODING_CDR_ENCAPS;
       encoding.major_version = 1;
       encoding.minor_version = 2;
@@ -53,7 +53,7 @@ void Messenger_i::send_message (CORBA::OctetSeq const& user_name)
       CORBA::Any uid_as_any;
       uid_as_any = *(codec->decode(user_name));
 
-      CORBA::Long uid;
+      CORBA::Long uid {};
       if (uid_as_any >>= uid)
         {
           std::cout << "UID: " << uid << std::endl;

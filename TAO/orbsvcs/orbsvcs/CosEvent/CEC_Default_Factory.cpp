@@ -60,9 +60,9 @@ TAO_CEC_Default_Factory::init_svcs ()
 int
 TAO_CEC_Default_Factory::parse_collection_arg (ACE_TCHAR* opt)
 {
-  int collection_type = 0;
-  int synch_type = 0;
-  int iteration_type = 0;
+  int collection_type {};
+  int synch_type {};
+  int iteration_type {};
 
   ACE_TCHAR* aux {};
   for (ACE_TCHAR* arg = ACE_OS::strtok_r (opt, ACE_TEXT(":"), &aux);
@@ -102,10 +102,12 @@ TAO_CEC_Default_Factory::parse_collection_arg (ACE_TCHAR* opt)
           iteration_type = 3;
         }
       else
-        ORBSVCS_ERROR ((LM_ERROR,
-                    "CEC_Default_Factory - "
-                    "unknown collection modifier <%s>\n",
-                    arg));
+        {
+          ORBSVCS_ERROR ((LM_ERROR,
+                      "CEC_Default_Factory - "
+                      "unknown collection modifier <%s>\n",
+                      arg));
+        }
     }
   return (synch_type << 8) |(collection_type << 4) | iteration_type;
 }
@@ -474,7 +476,9 @@ TAO_CEC_Dispatching*
 TAO_CEC_Default_Factory::create_dispatching (TAO_CEC_EventChannel *)
 {
   if (this->dispatching_ == 0)
-    return new TAO_CEC_Reactive_Dispatching ();
+    {
+      return new TAO_CEC_Reactive_Dispatching ();
+    }
   else if (this->dispatching_ == 1)
     return new TAO_CEC_MT_Dispatching (this->dispatching_threads_,
                                       this->dispatching_threads_flags_,
@@ -489,7 +493,9 @@ TAO_CEC_Dispatching*
 TAO_CEC_Default_Factory::create_dispatching (TAO_CEC_TypedEventChannel *)
 {
   if (this->dispatching_ == 0)
-    return new TAO_CEC_Reactive_Dispatching ();
+    {
+      return new TAO_CEC_Reactive_Dispatching ();
+    }
   else if (this->dispatching_ == 1)
     return new TAO_CEC_MT_Dispatching (this->dispatching_threads_,
                                       this->dispatching_threads_flags_,
@@ -511,7 +517,7 @@ TAO_CEC_Default_Factory::create_pulling_strategy (TAO_CEC_EventChannel *ec)
 {
   if (this->pulling_strategy_ == 0)
     {
-      int argc = 0;
+      int argc {};
       ACE_TCHAR **argv {};
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv, this->orbid_);
@@ -1508,10 +1514,12 @@ TAO_CEC_ConsumerControl*
 TAO_CEC_Default_Factory::create_consumer_control (TAO_CEC_EventChannel* ec)
 {
   if (this->consumer_control_ == 0)
-    return new TAO_CEC_ConsumerControl ();
+    {
+      return new TAO_CEC_ConsumerControl ();
+    }
   else if (this->consumer_control_ == 1)
     {
-      int argc = 0;
+      int argc {};
       ACE_TCHAR **argv {};
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv, this->orbid_);
@@ -1533,7 +1541,7 @@ TAO_CEC_Default_Factory::create_consumer_control (TAO_CEC_TypedEventChannel* ec)
     return new TAO_CEC_ConsumerControl ();
   else if (this->consumer_control_ == 1)
     {
-      int argc = 0;
+      int argc {};
       ACE_TCHAR **argv {};
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv, this->orbid_);
@@ -1558,10 +1566,12 @@ TAO_CEC_SupplierControl*
 TAO_CEC_Default_Factory::create_supplier_control (TAO_CEC_EventChannel* ec)
 {
   if (this->supplier_control_ == 0)
-    return new TAO_CEC_SupplierControl ();
+    {
+      return new TAO_CEC_SupplierControl ();
+    }
   else if (this->supplier_control_ == 1)
     {
-      int argc = 0;
+      int argc {};
       ACE_TCHAR **argv {};
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv, this->orbid_);
@@ -1580,10 +1590,12 @@ TAO_CEC_SupplierControl*
 TAO_CEC_Default_Factory::create_supplier_control (TAO_CEC_TypedEventChannel* ec)
 {
   if (this->supplier_control_ == 0)
-    return new TAO_CEC_SupplierControl ();
+    {
+      return new TAO_CEC_SupplierControl ();
+    }
   else if (this->supplier_control_ == 1)
     {
-      int argc = 0;
+      int argc {};
       ACE_TCHAR **argv {};
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv, this->orbid_);
@@ -1608,7 +1620,7 @@ CORBA::Policy_ptr TAO_CEC_Default_Factory::create_roundtrip_timeout_policy
 (ACE_Time_Value const &timeout)
 {
   //get the existing orb
-  int fake_argc = 0;
+  int fake_argc {};
   ACE_TCHAR **fake_argv {};
   CORBA::ORB_var orb = CORBA::ORB_init (fake_argc, fake_argv, this->orbid_);
 

@@ -127,13 +127,17 @@ public:
     ri->set_slot (slot_id, state);
 
     Any_var const state_get (pi_current_->get_slot (slot_id));
-    CORBA::Long n (0);
+    CORBA::Long n {};
     state_get >>= n;
 
     if (n == 5)
-      ACE_DEBUG ((LM_DEBUG, "State value is correctly %d.\n", n));
+      {
+        ACE_DEBUG ((LM_DEBUG, "State value is correctly %d.\n", n));
+      }
     else
+    {
       ACE_ERROR ((LM_ERROR, "ERROR: State value is incorrectly %d.\n", n));
+    }
   }
 
   void send_reply (ServerRequestInfo_ptr ri) override
@@ -144,13 +148,17 @@ public:
       return; // Don't mess with PICurrent if not invoking test method.
 
     Any_var const state (ri->get_slot (slot_id));
-    CORBA::Long n (0);
+    CORBA::Long n {};
     state >>= n;
 
     if (n == 5)
-      ACE_DEBUG ((LM_DEBUG, "State value is correctly %d.\n", n));
+      {
+        ACE_DEBUG ((LM_DEBUG, "State value is correctly %d.\n", n));
+      }
     else
+    {
       ACE_ERROR ((LM_ERROR, "ERROR: State value is incorrectly %d.\n", n));
+    }
   }
 
   void send_exception (ServerRequestInfo_ptr) override
@@ -207,7 +215,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ORB_var const orb (ORB_init (argc, argv));
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       Object_var const obj (orb->resolve_initial_references ("RootPOA"));
 

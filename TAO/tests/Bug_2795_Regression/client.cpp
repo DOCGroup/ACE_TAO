@@ -5,7 +5,7 @@
 void
 StringOutTest (CORBA::String_out so)
 {
-  CORBA::String_var sv;
+  CORBA::String_var sv {};
   sv = "StringOutTest";
   so = sv._retn ();
 }

@@ -33,7 +33,9 @@ pid_t timerTask (int initialDelay,
   }
 
   if (initialDelay > 0)
+  {
     ACE_OS::sleep (initialDelay);
+  }
 
   if (interval < 1)
   {

@@ -88,8 +88,10 @@ print_stats (ACE_Profile_Timer::ACE_Elapsed_Time &elapsed_time,
                   tmp < 0.0 ? 0.0 : tmp));
     }
   else
-    ACE_ERROR ((LM_ERROR,
-                "\tNo time stats printed.  Zero iterations or error occurred.\n"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "\tNo time stats printed.  Zero iterations or error occurred.\n"));
+    }
 }
 
 template <class T, class T_var>
@@ -108,13 +110,13 @@ public:
         T_var const test = T::_narrow (object.in ());
 
         ACE_Profile_Timer timer;
-        ACE_Profile_Timer::ACE_Elapsed_Time elapsed_time;
+        ACE_Profile_Timer::ACE_Elapsed_Time elapsed_time {};
 
         // We start an ACE_Profile_Timer here...
         timer.start ();
 
-        CORBA::Long result = 0;
-        int i = 0;
+        CORBA::Long result {};
+        int i {};
         for (i = 0; i < iterations ; i++)
           {
             // Invoke the doit() method on the reference.

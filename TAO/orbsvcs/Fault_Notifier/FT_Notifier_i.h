@@ -180,7 +180,7 @@ namespace TAO
     //
     struct ProxyInfo
     {
-      ::CosNotifyChannelAdmin::ProxyID proxyId_;
+      ::CosNotifyChannelAdmin::ProxyID proxyId_ {};
       ::CosNotifyChannelAdmin::ProxySupplier_var proxyVar_;
 
       ProxyInfo ();
@@ -192,10 +192,10 @@ namespace TAO
 
     ProxyInfoVec proxy_infos_;
 
-    size_t consumer_connects_;
-    size_t consumer_disconnects_;
+    size_t consumer_connects_ {};
+    size_t consumer_disconnects_ {};
 
-    ::CosNotifyChannelAdmin::ChannelID channel_id_;
+    ::CosNotifyChannelAdmin::ChannelID channel_id_ {};
     ::CosNotifyChannelAdmin::EventChannel_var notify_channel_;
     ::CosNotifyFilter::FilterFactory_var filter_factory_;
     ::CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin_;

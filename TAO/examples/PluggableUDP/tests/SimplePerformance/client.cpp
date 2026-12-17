@@ -69,10 +69,10 @@ public:
 
 private:
   /// The server.
-  Simple_Server_var server_;
+  Simple_Server_var server_ {};
 
   /// The number of iterations on each client thread.
-  ACE_UINT32 niterations_;
+  ACE_UINT32 niterations_ {};
 };
 
 
@@ -87,7 +87,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                            "ORB_Test_Client");
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior);
@@ -164,14 +166,16 @@ Client::svc ()
         }
       timer.stop ();
 
-      ACE_Time_Value measured;
+      ACE_Time_Value measured {};
       timer.elapsed_time (measured);
 
       //ACE_DEBUG ((LM_DEBUG, "...finished\n"));
 
       time_t dur = measured.sec () * 1000000 + measured.usec ();
       if (dur == 0 || this->niterations_ == 0)
-        ACE_DEBUG ((LM_DEBUG, "Time not measurable, calculation skipped\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG, "Time not measurable, calculation skipped\n"));
+        }
       else
       {
         ACE_DEBUG ((LM_DEBUG,

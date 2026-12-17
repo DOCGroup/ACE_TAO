@@ -41,7 +41,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var naming_obj = orb->resolve_initial_references ("NameService");
       CosNaming::NamingContext_var naming_context =
@@ -87,11 +89,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
 
       // Create a thread-pool.
-      CORBA::ULong stacksize = 0;
-      CORBA::Boolean allow_request_buffering = 0;
-      CORBA::ULong max_buffered_requests = 0;
-      CORBA::ULong max_request_buffer_size = 0;
-      CORBA::Boolean allow_borrowing = 0;
+      CORBA::ULong stacksize {};
+      CORBA::Boolean allow_request_buffering {};
+      CORBA::ULong max_buffered_requests {};
+      CORBA::ULong max_request_buffer_size {};
+      CORBA::Boolean allow_borrowing {};
 
       // Create the thread-pool.
       RTCORBA::ThreadpoolId threadpool_id =

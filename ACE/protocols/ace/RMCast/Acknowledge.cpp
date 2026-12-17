@@ -60,7 +60,10 @@ namespace ACE_RMCast
     {
       Queue::ENTRY* e {};
 
-      if (q.find (sn, e) == -1 || e->int_id_.lost ()) break;
+      if (q.find (sn, e) == -1 || e->int_id_.lost ())
+      {
+        break;
+      }
 
       Message_ptr m (e->int_id_.msg ());
       q.unbind (sn);
@@ -94,7 +97,10 @@ namespace ACE_RMCast
           {
             Queue& q = (*i).int_id_;
 
-            if (q.current_size () == 0) continue;
+            if (q.current_size () == 0)
+            {
+              continue;
+            }
 
             track_queue ((*i).ext_id_, q, msgs);
           }

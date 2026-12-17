@@ -46,7 +46,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior);
@@ -65,9 +67,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Boolean non_existent = server->_non_existent ();
 
       if (non_existent)
+      {
           result = 3;
+      }
       else
+      {
           result = 2;
+      }
 
       ACE_DEBUG ((LM_DEBUG,
                   "client (%P) _non_existent() returned %d\n",

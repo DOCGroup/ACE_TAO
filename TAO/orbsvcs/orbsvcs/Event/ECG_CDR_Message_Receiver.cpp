@@ -55,7 +55,9 @@ TAO_ECG_UDP_Request_Entry (CORBA::Boolean byte_order,
     }
 
   for (CORBA::ULong i = 0; i < this->received_fragments_size_; ++i)
-    this->received_fragments_[i] = 0;
+    {
+      this->received_fragments_[i] = 0;
+    }
   CORBA::ULong const idx = this->fragment_count_ / bits_per_ulong;
   CORBA::ULong const bit = this->fragment_count_ % bits_per_ulong;
   this->received_fragments_[idx] = (0xFFFFFFFF << bit);
@@ -320,7 +322,7 @@ TAO_ECG_CDR_Message_Receiver::handle_input (
 
   if ( this->check_crc_ && header.crc != crc)
     {
-      static unsigned int err_count = 0;
+      static unsigned int err_count {};
       ORBSVCS_ERROR ((LM_ERROR,
                   "******************************\n"));
 

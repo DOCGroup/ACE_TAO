@@ -32,21 +32,27 @@ BasicLog_Test::init (int argc, ACE_TCHAR *argv[])
                               "internet");
 
       if (TAO_debug_level > 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    "\nOrb initialized successfully\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "\nOrb initialized successfully\n"));
+        }
 
       // Parse command line and verify parameters.
       if (this->parse_args (argc, argv) == -1)
+      {
         return -1;
+      }
 
       // Initialize the factory
       int const init_result = this->init_factory ();
 
       if (init_result != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize naming"
-                           "services.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize naming"
+                             "services.\n"),
+                            -1);
+        }
     }
   catch (CORBA::Exception const &ex)
     {
@@ -102,9 +108,11 @@ BasicLog_Test::init_factory ()
     orb_->object_to_string (basicLog_.in()); //Init the Client
 
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "The logger IOR is <%s>\n",
-                str.in ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "The logger IOR is <%s>\n",
+                  str.in ()));
+    }
 
   return 0;
 }
@@ -197,9 +205,11 @@ BasicLog_Test::test_LogAction ()
         basicLog_->get_availability_status ();
 
       if (!logStatus.log_full)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Failed the log's get_availability_status.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Failed the log's get_availability_status.\n"),
+                            -1);
+        }
 
       ACE_DEBUG ((LM_DEBUG,
                  "Log's availability status correctly set to log_full\n"));
@@ -209,8 +219,10 @@ BasicLog_Test::test_LogAction ()
         basicLog_->get_log_full_action();
 
       if (logFullAction != DsLogAdmin::wrap)
-        ACE_ERROR_RETURN((LM_ERROR,
-                          "Setting log full action to wrap failed\n"),-1);
+        {
+          ACE_ERROR_RETURN((LM_ERROR,
+                            "Setting log full action to wrap failed\n"),-1);
+        }
 
       try
         {
@@ -258,7 +270,7 @@ int BasicLog_Test::write_records (CORBA::ULongLong numberOfRecords)
 
   ACE_DEBUG ((LM_INFO,"B_test: Write_records: Max size in bytes %Q.\n", numOfRecs));
 
-  int i = 0;
+  int i {};
   CORBA::ULongLong l = 0;
 
   if (numOfRecs == 0)
@@ -503,7 +515,9 @@ BasicLog_Test::resolve_naming_service ()
 
   // Need to check return value for errors.
   if (CORBA::is_nil (naming_obj.in ()))
+  {
     throw CORBA::UNKNOWN ();
+  }
 
   this->naming_context_ =
     CosNaming::NamingContext::_narrow (naming_obj.in ());

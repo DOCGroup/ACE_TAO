@@ -63,10 +63,12 @@ check_policy (Test_ptr server)
   RTCORBA::PriorityModel priority_model =
     priority_policy->priority_model ();
   if (priority_model != RTCORBA::SERVER_DECLARED)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "ERROR: priority_model != "
-                       "RTCORBA::SERVER_DECLARED!\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "ERROR: priority_model != "
+                         "RTCORBA::SERVER_DECLARED!\n"),
+                        -1);
+    }
 
   return priority_policy->server_priority ();
 }
@@ -84,7 +86,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Parse arguments.
       if (parse_args (argc, argv) != 0)
+      {
         return -1;
+      }
 
       // Test object 1.
       CORBA::Object_var object =

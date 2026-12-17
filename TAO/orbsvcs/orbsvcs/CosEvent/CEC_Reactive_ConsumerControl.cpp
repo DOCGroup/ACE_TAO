@@ -264,7 +264,9 @@ TAO_CEC_Reactive_ConsumerControl::activate ()
                                                     this->rate_,
                                                     this->rate_);
         if (timer_id_ == -1)
-         return -1;
+        {
+          return -1;
+        }
       }
     }
   catch (CORBA::Exception const &)
@@ -279,7 +281,7 @@ TAO_CEC_Reactive_ConsumerControl::activate ()
 int
 TAO_CEC_Reactive_ConsumerControl::shutdown ()
 {
-  int r = 0;
+  int r {};
 
 #if defined (TAO_HAS_CORBA_MESSAGING) && TAO_HAS_CORBA_MESSAGING != 0
   r = this->reactor_->cancel_timer (timer_id_);

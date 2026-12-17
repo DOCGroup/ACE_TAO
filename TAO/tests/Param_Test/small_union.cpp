@@ -144,7 +144,9 @@ Test_Small_Union::check_validity ()
         CORBA::Long const out   = this->out_->the_long ();
         CORBA::Long const ret   = this->ret_->the_long ();
         if (in != out || in != inout || in != ret)
+        {
           return 0;
+        }
       }
       break;
 
@@ -155,7 +157,9 @@ Test_Small_Union::check_validity ()
         CORBA::Short const out   = this->out_->the_short ();
         CORBA::Short const ret   = this->ret_->the_short ();
         if (in != out || in != inout || in != ret)
+        {
           return 0;
+        }
       }
       break;
 

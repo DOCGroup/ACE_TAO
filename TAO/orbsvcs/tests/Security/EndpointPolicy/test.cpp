@@ -52,7 +52,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   PortableServer::POAManagerFactory_var poa_manager_factory;
 
   if (parse_args (argc, argv) != 0)
+  {
     return 1;
+  }
   ACE_TCHAR *extra[4];
 #ifdef ACE_USES_WCHAR
   extra[0] = CORBA::wstring_dup (ACE_TEXT ("-ORBEndpoint"));
@@ -96,9 +98,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         PortableServer::POA::_narrow (obj.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Panic: nil RootPOA\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Panic: nil RootPOA\n"),
+                            1);
+        }
 
       poa_manager_factory
         = root_poa->the_POAManagerFactory ();

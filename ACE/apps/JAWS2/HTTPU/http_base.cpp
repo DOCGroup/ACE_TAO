@@ -46,7 +46,7 @@ HTTP_Base::receive (ACE_Message_Block &mb)
 int
 HTTP_Base::deliver (ACE_Message_Block &mb)
 {
-  JAWS_Header_Data *data = 0;
+  JAWS_Header_Data *data {};
 
   // Deliver this outgoing request.
   // We do this by building the request up and writing it into the
@@ -326,7 +326,9 @@ HTTP_Base::extract_line (ACE_Message_Block &mb)
 
   this->line_ = ACE_OS::strdup (mb.rd_ptr ());
   if (this->line_ == 0)
-    this->status_ = STATUS_INTERNAL_SERVER_ERROR;
+    {
+      this->status_ = STATUS_INTERNAL_SERVER_ERROR;
+    }
 
   mb.rd_ptr (p+1);
   this->info_.end_of_line (1);

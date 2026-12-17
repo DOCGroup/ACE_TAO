@@ -46,16 +46,24 @@ EC_Connect::parse_args (int& argc, ACE_TCHAR* argv[])
             {
               ACE_TCHAR const* opt = arg_shifter.get_current ();
               if (ACE_OS::strcasecmp (opt, ACE_TEXT("consumers")) == 0)
-                this->order_ = 0;
+                {
+                  this->order_ = 0;
+                }
               else if (ACE_OS::strcasecmp (opt, ACE_TEXT("suppliers")) == 0)
-                this->order_ = 1;
+                {
+                  this->order_ = 1;
+                }
               else if (ACE_OS::strcasecmp (opt, ACE_TEXT("interleaved")) == 0)
-                this->order_ = 2;
+                {
+                  this->order_ = 2;
+                }
               else
-                ACE_ERROR ((LM_ERROR,
-                            "EC_Connect - invalid choice <%s> for"
-                            " connection order\n",
-                            opt));
+                {
+                  ACE_ERROR ((LM_ERROR,
+                              "EC_Connect - invalid choice <%s> for"
+                              " connection order\n",
+                              opt));
+                }
 
               arg_shifter.consume_arg ();
             }
@@ -265,7 +273,9 @@ EC_Connect::disconnect_consumers ()
   this->consumer_disconnect_.dump_results (ACE_TEXT("Consumer/disconnect"),
                                            gsf);
   if (this->verbose ())
+  {
     ACE_DEBUG ((LM_DEBUG, "EC_Connect (%P|%t) consumers disconnected\n"));
+  }
 }
 
 void
@@ -287,7 +297,9 @@ EC_Connect::disconnect_suppliers ()
   this->supplier_disconnect_.dump_results (ACE_TEXT("Supplier/disconnect"),
                                            gsf);
   if (this->verbose ())
+  {
     ACE_DEBUG ((LM_DEBUG, "EC_Connect (%P|%t) suppliers disconnected\n"));
+  }
 }
 
 

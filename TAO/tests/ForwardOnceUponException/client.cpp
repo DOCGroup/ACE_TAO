@@ -58,7 +58,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
   if (ACE_OS::strncmp (ior,
                        corbaloc_prefix,
                        ACE_OS::strlen (corbaloc_prefix)) != 0)
+  {
     return 1;
+  }
 
   // Indicates successful parsing of the command line
   return 0;
@@ -84,7 +86,7 @@ public:
 
 private:
   // The ORB reference
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
   // The exceptions caught.
   int received_ex_kind_;
   // The number of received exceptions.
@@ -103,7 +105,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       Worker worker (orb.in ());
 
@@ -114,7 +118,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                           1);
 
       constexpr int timeout = 30;
-      int now = 0;
+      int now {};
       while (now < timeout
         && ((expect_ex_kind != TAO::FOE_NON
              && worker.received_ex_kind () != expect_ex_kind

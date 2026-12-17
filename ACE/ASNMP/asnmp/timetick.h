@@ -72,6 +72,6 @@ public:
 
 protected:
   /// for storing printed form
-  char output_buffer[TICKOUTBUF];
+  char output_buffer[TICKOUTBUF] {};
 };
 #endif // TIMETICKS_

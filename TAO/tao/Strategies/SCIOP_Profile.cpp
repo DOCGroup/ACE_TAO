@@ -85,9 +85,11 @@ TAO_SCIOP_Profile::decode_profile (TAO_InputCDR& cdr)
   if (cdr.read_ushort (this->endpoint_.port_) == 0)
     {
       if (TAO_debug_level > 0)
-        TAOLIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("TAO (%P|%t) SCIOP_Profile::decode - ")
-                    ACE_TEXT ("error while decoding host/port")));
+        {
+          TAOLIB_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("TAO (%P|%t) SCIOP_Profile::decode - ")
+                      ACE_TEXT ("error while decoding host/port")));
+        }
       return -1;
     }
 
@@ -147,7 +149,7 @@ TAO_SCIOP_Profile::parse_string_i (char const *ior)
     }
 
   // Length of host string.
-  CORBA::ULong length_host = 0;
+  CORBA::ULong length_host {};
 
   char const *cp_pos = std::strchr (ior, ':');  // Look for a port
 
@@ -203,11 +205,13 @@ TAO_SCIOP_Profile::parse_string_i (char const *ior)
           // initialized.  Just throw an exception.
 
           if (TAO_debug_level > 0)
-            TAOLIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("\n\nTAO (%P|%t) ")
-                        ACE_TEXT ("SCIOP_Profile::parse_string ")
-                        ACE_TEXT ("- %p\n\n"),
-                        ACE_TEXT ("cannot determine hostname")));
+            {
+              TAOLIB_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("\n\nTAO (%P|%t) ")
+                          ACE_TEXT ("SCIOP_Profile::parse_string ")
+                          ACE_TEXT ("- %p\n\n"),
+                          ACE_TEXT ("cannot determine hostname")));
+            }
 
           // @@ What's the right exception to throw here?
           throw ::CORBA::INV_OBJREF (
@@ -264,7 +268,7 @@ CORBA::ULong
 TAO_SCIOP_Profile::hash (CORBA::ULong max)
 {
   // Get the hash value for all endpoints.
-  CORBA::ULong hashval = 0;
+  CORBA::ULong hashval {};
   for (TAO_SCIOP_Endpoint *endp = std::addressof (this->endpoint_);
        endp != nullptr;
        endp = endp->next_)
@@ -406,7 +410,7 @@ TAO_SCIOP_Profile::create_profile_body (TAO_OutputCDR &encap) const
 int
 TAO_SCIOP_Profile::encode_endpoints ()
 {
-  CORBA::ULong actual_count = 0;
+  CORBA::ULong actual_count {};
 
   TAO_SCIOP_Endpoint const *endpoint = std::addressof (this->endpoint_);
 
@@ -454,7 +458,9 @@ TAO_SCIOP_Profile::encode_endpoints ()
   if ((out_cdr << ACE_OutputCDR::from_boolean (TAO_ENCAP_BYTE_ORDER)
        == 0)
       || (out_cdr << endpoints) == 0)
-    return -1;
+    {
+      return -1;
+    }
 
   this->set_tagged_components (out_cdr);
 

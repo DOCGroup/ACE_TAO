@@ -34,24 +34,30 @@ template <typename PEER_STREAM> int
 Svc_Handler<PEER_STREAM>::open (void *)
 {
   typename PEER_STREAM::PEER_ADDR client_addr;
-  ACE_TCHAR buf[BUFSIZ];
+  ACE_TCHAR buf[BUFSIZ] {};
 
   if (this->peer ().get_remote_addr (client_addr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("get_remote_addr")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("get_remote_addr")),
+                        -1);
+    }
   else if (client_addr.addr_to_string (buf,
                                        sizeof buf) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("addr_to_string")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("addr_to_string")),
+                        -1);
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("client addr %s on handle %H\n"),
-                buf,
-                this->peer ().get_handle ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("client addr %s on handle %H\n"),
+                  buf,
+                  this->peer ().get_handle ()));
+    }
 
   // Process the connection immediately since we are an interative
   // server.
@@ -76,17 +82,21 @@ Svc_Handler<PEER_STREAM>::handle_input (ACE_HANDLE)
     if (ACE_OS::write (ACE_STDOUT,
                        buf,
                        r_bytes) != r_bytes)
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("ACE::send_n")),
-                        -1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("%p\n"),
+                           ACE_TEXT ("ACE::send_n")),
+                          -1);
+      }
   // Send back ack.
   if (this->peer ().send_n ("",
                             1) != 1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("send_n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("send_n")),
+                        -1);
+    }
   return 0;
 }
 
@@ -114,40 +124,50 @@ IPC_Server<SVC_HANDLER, PEER_ACCEPTOR>::init (int argc, ACE_TCHAR *argv[])
                       timeout);
 
   if (this->server_addr_.set (local_addr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("set")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("set")),
+                        -1);
+    }
   // Call down to the ACCEPTOR's <open> method to do the
   // initialization.
   if (this->inherited::open (this->server_addr_,
                              use_reactor
                              ? ACE_Reactor::instance ()
                              : nullptr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("open")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("open")),
+                        -1);
+    }
   // Handle the SIGINT signal through the <ACE_Reactor>.
   else if (ACE_Reactor::instance ()->register_handler
            (SIGINT,
             std::addressof (this->done_handler_)) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("register_handler")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("register_handler")),
+                        -1);
+    }
 #if !defined (ACE_WIN32)
   // Handle the SIGPIPE signal through the <ACE_Reactor>.
   else if (ACE_Reactor::instance ()->register_handler
            (SIGPIPE,
             std::addressof (this->done_handler_)) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("register_handler")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("register_handler")),
+                        -1);
+    }
 #endif /* ACE_WIN32 */
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 template <typename SVC_HANDLER, typename PEER_ACCEPTOR>
@@ -181,19 +201,23 @@ IPC_Server<SVC_HANDLER, PEER_ACCEPTOR>::handle_close (ACE_HANDLE handle, ACE_Rea
 template <typename SVC_HANDLER, typename PEER_ACCEPTOR> int
 IPC_Server<SVC_HANDLER, PEER_ACCEPTOR>::svc ()
 {
-  ACE_TCHAR buf[BUFSIZ];
+  ACE_TCHAR buf[BUFSIZ] {};
 
   if (this->server_addr_.addr_to_string (buf,
                                          sizeof buf) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("addr_to_string")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("addr_to_string")),
+                        -1);
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("starting server addr %s on handle %H\n"),
-                buf,
-                this->get_handle ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("starting server addr %s on handle %H\n"),
+                  buf,
+                  this->get_handle ()));
+    }
 
   // Performs the iterative server activities.
 

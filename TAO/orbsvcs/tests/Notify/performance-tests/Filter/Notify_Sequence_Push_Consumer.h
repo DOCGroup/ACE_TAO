@@ -29,10 +29,10 @@ private:
   void push_structured_events(CosNotification::EventBatch const&) override;
 
   ACE_CString name_;
-  unsigned int expected_;
-  unsigned int count_;
+  unsigned int expected_ {};
+  unsigned int count_ {};
   Notify_Test_Client& client_;
-  ACE_Time_Value first_;
+  ACE_Time_Value first_ {};
 };
 
 #endif /* TAO_NOTIFY_SEQUENCE_PUSH_CONSUMER_H */

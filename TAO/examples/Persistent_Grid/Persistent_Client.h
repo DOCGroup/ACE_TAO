@@ -39,10 +39,10 @@ private:
   Client<Grid_Factory, Grid_Factory_var> client;
 
   /// Height of the grid
-  CORBA::Short height_;
+  CORBA::Short height_ {};
 
   /// Width of the grid.
-  CORBA::Short width_;
+  CORBA::Short width_ {};
 
   /// Flag for the deletion of memory
   CORBA::Short remove_;

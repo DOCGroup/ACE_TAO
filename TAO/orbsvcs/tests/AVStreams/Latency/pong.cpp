@@ -311,10 +311,12 @@ Ping_Send_Callback::handle_timeout (void *)
 
   int const result = this->protocol_object_->send_frame (std::addressof (this->frame_));
   if (result < 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Ping_Send_Callback::handle_timeout - send_frame - %p\n",
-                       ""),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Ping_Send_Callback::handle_timeout - send_frame - %p\n",
+                         ""),
+                        -1);
+    }
 
   if (send_throughput_base == 0)
     {

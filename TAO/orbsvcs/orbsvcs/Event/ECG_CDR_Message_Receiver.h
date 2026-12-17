@@ -100,7 +100,7 @@ private:
   /// This is a bit vector, used to keep track of the received buffers.
   CORBA::ULong* received_fragments_ {};
   int own_received_fragments_;
-  CORBA::ULong received_fragments_size_;
+  CORBA::ULong received_fragments_size_ {};
   CORBA::ULong default_received_fragments_[ECG_DEFAULT_FRAGMENT_BUFSIZ];
 };
 
@@ -276,17 +276,17 @@ private:
   TAO_ECG_UDP_Request_Entry** fragmented_requests_;
 
   /// Size of <fragmented_requests_> array.
-  size_t size_;
+  size_t size_ {};
 
   /// The range of request ids, currently represented in
   /// @c fragmented_requests.
   /// @{
-  CORBA::ULong id_range_low_;
-  CORBA::ULong id_range_high_;
+  CORBA::ULong id_range_low_ {};
+  CORBA::ULong id_range_high_ {};
   /// @}
 
   /// Minimum range shifting amount.
-  size_t min_purge_count_;
+  size_t min_purge_count_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

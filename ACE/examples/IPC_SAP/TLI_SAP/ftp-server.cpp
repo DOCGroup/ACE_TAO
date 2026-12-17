@@ -34,7 +34,9 @@ read_file (void *fd)
               stream.get_handle ()));
 
   if (stream.close () == -1)
-    ACE_OS::t_error ("stream.close error");
+    {
+      ACE_OS::t_error ("stream.close error");
+    }
 
   return ACE_THR_FUNC_RETURN_NULL;
 }
@@ -60,12 +62,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   count));
 
       if (server.accept (new_stream) == -1)
-        ACE_OS::t_error ("server.accept error");
+        {
+          ACE_OS::t_error ("server.accept error");
+        }
 
       else if (thr_mgr.spawn (ACE_THR_FUNC (read_file),
                               reinterpret_cast<void *> (static_cast<std::intptr_t> (new_stream.get_handle ())),
                               THR_DETACHED | THR_BOUND) == -1)
-        ACE_OS::perror ("can't create worker thread\n");
+        {
+          ACE_OS::perror ("can't create worker thread\n");
+        }
     }
 
   ACE_NOTREACHED (return 0);

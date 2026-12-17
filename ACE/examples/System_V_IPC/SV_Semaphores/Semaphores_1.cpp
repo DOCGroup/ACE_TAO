@@ -26,14 +26,22 @@ parent (char *shm)
   *s = '\0';
 
   if (sem.release (0) == -1)
+  {
     ACE_ERROR ((LM_ERROR, "%p", "parent sem.release(0)"));
+  }
   else if (sem.acquire (1) == -1)
+  {
     ACE_ERROR ((LM_ERROR, "%p", "parent sem.acquire(1)"));
+  }
 
   if (alloc.remove () == -1)
+  {
     ACE_ERROR ((LM_ERROR, "%p\n", "alloc.remove"));
+  }
   if (sem.remove () == -1)
+  {
     ACE_ERROR ((LM_ERROR, "%p\n", "sem.remove"));
+  }
   return 0;
 }
 
@@ -44,17 +52,25 @@ child (char *shm)
 
   while (sem.tryacquire (0) == -1)
     if (errno == EAGAIN)
+    {
       ACE_DEBUG ((LM_DEBUG, "spinning in client!\n"));
+    }
     else
+    {
       ACE_ERROR_RETURN ((LM_ERROR, "client mutex.tryacquire(0)"), 1);
+    }
 
   for (char *s = (char *) shm; *s != '\0'; s++)
+  {
     ACE_DEBUG ((LM_DEBUG, "%c", *s));
+  }
 
   ACE_DEBUG ((LM_DEBUG, "\n"));
 
   if (sem.release (1) < 0)
+  {
     ACE_ERROR ((LM_ERROR, "client sem.release(1)"));
+  }
   return 0;
 }
 

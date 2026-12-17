@@ -24,7 +24,7 @@ public:
   int handle_timeout (ACE_Time_Value const &tv, void const *arg = nullptr);
 
   ACE_Auto_Event handle_;
-  int iterations_;
+  int iterations_ {};
 };
 
 static Event_Handler *global_event_handler {};
@@ -46,7 +46,9 @@ queue_apc ()
                                  ::GetCurrentThread (),  // handle to the thread
                                  0);                     // argument for the APC function
   if (result == FALSE)
-    ACE_OS::exit (-1);
+    {
+      ACE_OS::exit (-1);
+    }
 }
 
 int

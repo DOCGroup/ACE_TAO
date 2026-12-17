@@ -35,11 +35,17 @@ bool
 Session::set_tao_version (ACE_TCHAR *str)
 {
   if (ACE_OS::strncmp(str, ACE_TEXT("1.5"), 3)== 0)
-    tao_version_ = 150;
+    {
+      tao_version_ = 150;
+    }
   else if (ACE_OS::strncmp (str, ACE_TEXT("1.6"), 3) == 0)
-    tao_version_ = 160;
+    {
+      tao_version_ = 160;
+    }
   else if (ACE_OS::strncmp (str, ACE_TEXT("1.7"), 3) == 0)
-    tao_version_ = 170;
+    {
+      tao_version_ = 170;
+    }
   else if (ACE_OS::strncmp (str, ACE_TEXT("1.8"), 3) == 0)
     tao_version_ = 180;
   else if (ACE_OS::strncmp (str, ACE_TEXT("2.0"), 3) == 0)
@@ -47,7 +53,9 @@ Session::set_tao_version (ACE_TCHAR *str)
   else if (ACE_OS::strncmp (str, ACE_TEXT("2.2"), 3) == 0)
     tao_version_ = 220;
   else
+  {
     return false;
+  }
   return true;
 }
 
@@ -61,13 +69,17 @@ void
 Session::add_process (HostProcess *proc)
 {
   if (processes_.bind(proc->pid(),proc) != 0)
-    ACE_ERROR ((LM_ERROR,
-                "Session::add_process could not bind pid %d\n",
-                proc->pid()));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "Session::add_process could not bind pid %d\n",
+                  proc->pid()));
+    }
   if (procs_by_name_.bind(proc->proc_name(), proc) != 0)
-    ACE_ERROR ((LM_ERROR,
-                "Session::add_process could not bind procname %s\n",
-                proc->proc_name().c_str()));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "Session::add_process could not bind procname %s\n",
+                  proc->proc_name().c_str()));
+    }
 }
 
 void
@@ -107,7 +119,7 @@ Session::default_service (const char *addrspec)
   ACE_CString const name (addrspec,(equal - addrspec));
   Endpoint const ep (equal+1);
 
-  static long next_def_pid = 0;
+  static long next_def_pid {};
   --next_def_pid;
   HostProcess *hp = new HostProcess ("defaulted",next_def_pid);
   hp->proc_name(name);
@@ -202,9 +214,11 @@ Session::stream_for ( ostream *oldstream, HostProcess *hp, const char *sub, cons
       if (oldstream == 0 && hp == nullptr)
         {
           if (ACE_OS::mkdir(outname.c_str()) != 0 && errno != EEXIST)
-            ACE_ERROR ((LM_ERROR,
-                        "Session::stream_for unable to make dir %C, %p\n",
-                        outname.c_str(), "mkdir"));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          "Session::stream_for unable to make dir %C, %p\n",
+                          outname.c_str(), "mkdir"));
+            }
         }
       delete oldstream;
       outname += ACE_DIRECTORY_SEPARATOR_CHAR;
@@ -212,9 +226,11 @@ Session::stream_for ( ostream *oldstream, HostProcess *hp, const char *sub, cons
         {
           outname += hp->proc_name();
           if (ACE_OS::mkdir(outname.c_str()) != 0 && errno != EEXIST)
-            ACE_ERROR ((LM_ERROR,
-                        "Session::stream_for unable to make dir %C, %p\n",
-                        outname.c_str(), "mkdir"));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          "Session::stream_for unable to make dir %C, %p\n",
+                          outname.c_str(), "mkdir"));
+            }
 
           outname += ACE_DIRECTORY_SEPARATOR_CHAR;
         }
@@ -222,9 +238,11 @@ Session::stream_for ( ostream *oldstream, HostProcess *hp, const char *sub, cons
       if (detail != nullptr)
         {
           if (ACE_OS::mkdir(outname.c_str()) != 0 && errno != EEXIST)
-            ACE_ERROR ((LM_ERROR,
-                        "Session::stream_for unable to make dir %C, %p\n",
-                        outname.c_str(), "mkdir"));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          "Session::stream_for unable to make dir %C, %p\n",
+                          outname.c_str(), "mkdir"));
+            }
 
           outname += ACE_DIRECTORY_SEPARATOR_CHAR;
           outname += detail;
@@ -233,11 +251,17 @@ Session::stream_for ( ostream *oldstream, HostProcess *hp, const char *sub, cons
     }
 
   if (oldstream != 0)
+  {
     return oldstream;
+  }
   if (this->has_outfile())
-    return new ofstream(this->outfile_.c_str());
+    {
+      return new ofstream(this->outfile_.c_str());
+    }
   else
+  {
     return &cout;
+  }
 }
 
 void

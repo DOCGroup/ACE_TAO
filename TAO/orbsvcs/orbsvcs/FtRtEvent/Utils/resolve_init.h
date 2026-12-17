@@ -22,8 +22,8 @@ typename T::_ptr_type
 resolve_init (CORBA::ORB_ptr orb,
               char const *id)
 {
-    typename T::_var_type ref;
-    CORBA::Object_var     obj;
+    typename T::_var_type ref {};
+    CORBA::Object_var     obj {};
     try
     {
       CORBA::Object_var obj;
@@ -39,10 +39,12 @@ resolve_init (CORBA::ORB_ptr orb,
               id
             ));
       if (!CORBA::is_nil (obj.in ()))
-        ORBSVCS_ERROR((
-                    LM_ERROR,
-                    "    due to narrowing problem\n"
-              ));
+        {
+          ORBSVCS_ERROR((
+                      LM_ERROR,
+                      "    due to narrowing problem\n"
+                ));
+        }
       throw;
     }
 

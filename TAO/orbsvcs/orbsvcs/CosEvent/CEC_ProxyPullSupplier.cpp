@@ -138,7 +138,9 @@ void
 TAO_CEC_ProxyPullSupplier::push (CORBA::Any const &event)
 {
   if (this->is_connected () == 0)
+  {
     return;
+  }
 
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->queue_lock_);
 
@@ -152,7 +154,9 @@ CORBA::Any *
 TAO_CEC_ProxyPullSupplier::pull ()
 {
   if (this->is_connected () == 0)
+  {
     throw CosEventComm::Disconnected ();
+  }
 
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, queue_lock_, nullptr);
   while (this->queue_.is_empty ())
@@ -172,7 +176,9 @@ TAO_CEC_ProxyPullSupplier::try_pull (CORBA::Boolean_out has_event)
 {
   has_event = 0;
   if (this->is_connected () == 0)
+  {
     throw CosEventComm::Disconnected ();
+  }
 
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, queue_lock_, nullptr);
   CORBA::Any any;
@@ -235,7 +241,9 @@ TAO_CEC_ProxyPullSupplier::connect_pull_consumer (
     if (this->is_connected_i ())
       {
         if (this->event_channel_->consumer_reconnect () == 0)
+        {
           throw CosEventChannelAdmin::AlreadyConnected ();
+        }
 
         // Re-connections are allowed....
         this->cleanup_i ();
@@ -267,7 +275,10 @@ TAO_CEC_ProxyPullSupplier::connect_pull_consumer (
 CosEventComm::PullConsumer_ptr
 TAO_CEC_ProxyPullSupplier::apply_policy (CosEventComm::PullConsumer_ptr pre)
 {
-  if (CORBA::is_nil (pre)) return pre;
+  if (CORBA::is_nil (pre))
+  {
+    return pre;
+  }
   this->nopolicy_consumer_ = CosEventComm::PullConsumer::_duplicate (pre);
 #if defined (TAO_HAS_CORBA_MESSAGING) && TAO_HAS_CORBA_MESSAGING != 0
   CosEventComm::PullConsumer_var post =

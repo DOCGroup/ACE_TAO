@@ -88,7 +88,7 @@ private:
   TAO_StreamCtrl *streamctrl_ {};
 
   /// Number of frames sent.
-  int frame_count_;
+  int frame_count_ {};
 
   /// File from which data is read.
   ACE_TString filename_;

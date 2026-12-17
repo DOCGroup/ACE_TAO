@@ -98,7 +98,9 @@ namespace TAO
         TAO_Codeset_Manager * const tcm =
           this->stub_->orb_core ()->codeset_manager ();
         if (tcm)
+        {
           tcm->set_tcs (*this->profile_, *this->transport_);
+        }
       }
   }
 
@@ -146,9 +148,13 @@ namespace TAO
     else if (has_con_timeout)
       {
         if (timeout == nullptr || connection_timeout < *timeout)
-          timeout = std::addressof (connection_timeout);
+          {
+            timeout = std::addressof (connection_timeout);
+          }
         else
-          has_con_timeout = false;
+          {
+            has_con_timeout = false;
+          }
       }
     else if (!this->blocked_)
       {
@@ -187,7 +193,7 @@ namespace TAO
       {
         // Determine the sync scope (if any)
         Messaging::SyncScope sync_scope;
-        bool has_synchronization = false;
+        bool has_synchronization {};
         this->stub_->orb_core ()->call_sync_scope_hook (this->stub_,
                                                         has_synchronization,
                                                         sync_scope);
@@ -214,7 +220,7 @@ namespace TAO
   Profile_Transport_Resolver::get_connection_timeout (
     ACE_Time_Value &max_wait_time)
   {
-    bool is_conn_timeout = false;
+    bool is_conn_timeout {};
 
     // Check for the connection timout policy in the ORB
     this->stub_->orb_core ()->connection_timeout (this->stub_,
@@ -249,7 +255,9 @@ namespace TAO
     TAO_Transport* tmp = this->transport_.get ();
     if (cache.find_transport(desc, tmp, busy_count) !=
         Transport_Cache_Manager::CACHE_FOUND_AVAILABLE)
+    {
       return 0;
+    }
 
     this->transport_.set (tmp);
     return 1;

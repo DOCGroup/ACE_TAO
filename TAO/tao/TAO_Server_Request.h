@@ -299,14 +299,14 @@ private:
   char const* operation_ {};
 
   /// Operation length.
-  size_t operation_len_;
+  size_t operation_len_ {};
 
   /// Do we own the memory associated with operation_?
-  bool release_operation_;
+  bool release_operation_ {};
 
   CORBA::Object_var forward_location_;
 
-  bool is_forwarded_;
+  bool is_forwarded_ {};
 
   /// Incoming stream.
   TAO_InputCDR *incoming_ {};
@@ -316,7 +316,7 @@ private:
 
   /// false: oneway (SYNC_NONE or SYNC_WITH_TRANSPORT)
   /// true: twoway, or oneway (SYNC_WITH_SERVER or SYNC_WITH_TARGET)
-  CORBA::Boolean response_expected_;
+  CORBA::Boolean response_expected_ {};
 
   /**
    * false: Reply would be sent by the object of this class which is the
@@ -324,18 +324,18 @@ private:
    * true: Reply would not be prepared by this class and it would be
    *    deferred for somebody.
    */
-  CORBA::Boolean deferred_reply_;
+  CORBA::Boolean deferred_reply_ {};
 
   /// true: oneway (SYNC_WITH_SERVER)
   /// false: anything else
-  CORBA::Boolean sync_with_server_;
+  CORBA::Boolean sync_with_server_ {};
 
   /// true: this request is (or may be) queued by the POA
   /// false: no POA queuing involved
-  CORBA::Boolean is_queued_;
+  CORBA::Boolean is_queued_ {};
 
   /// Did we get passed to a CORBA::ServerRequest?
-  CORBA::Boolean is_dsi_;
+  CORBA::Boolean is_dsi_ {};
 
   /// Reply status (will be NO_EXCEPTION in the majority of the cases).
   GIOP::ReplyStatusType reply_status_;
@@ -349,7 +349,7 @@ private:
   TAO_Service_Context reply_service_context_;
 
   /// Unique identifier for a request.
-  CORBA::ULong request_id_;
+  CORBA::ULong request_id_ {};
 
   /// The tagged profile that has the addressing information.
   TAO_Tagged_Profile profile_;
@@ -358,7 +358,7 @@ private:
   CORBA::OctetSeq_var requesting_principal_;
 
   /// Used to pad CDR stream if we have used DSI.
-  ptrdiff_t dsi_nvlist_align_;
+  ptrdiff_t dsi_nvlist_align_ {};
 
   TAO_Operation_Details * operation_details_ {};
 
@@ -373,7 +373,7 @@ private:
 #if TAO_HAS_INTERCEPTORS == 1
   /// The number of interceptors pushed on to the current interceptor
   /// flow stack.
-  size_t interceptor_count_;
+  size_t interceptor_count_ {};
 
   /// The "Request Scope Current" (RSC) object, as required by
   /// Portable Interceptors.

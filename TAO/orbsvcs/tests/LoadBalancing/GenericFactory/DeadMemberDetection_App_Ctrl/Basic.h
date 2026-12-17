@@ -54,7 +54,7 @@ private:
   /// Object Group reference.
   CORBA::Object_var object_group_;
 
-  int server_id_;
+  int server_id_ {};
 };
 
 #if defined(_MSC_VER)

@@ -190,7 +190,9 @@ namespace ACE_RMCast
       Message_ptr m;
 
       if (queue_.dequeue_head (m) == -1)
+      {
         ACE_OS::abort ();
+      }
 
 
       if (queue_.is_empty ())
@@ -263,10 +265,14 @@ namespace ACE_RMCast
       Message_ptr m;
 
       if (queue_.dequeue_head (m) == -1)
+      {
         ACE_OS::abort ();
+      }
 
       if (queue_.enqueue_head (m) == -1)
+      {
         ACE_OS::abort ();
+      }
 
       if (m->find (NoData::id) != nullptr)
         {
@@ -323,7 +329,7 @@ namespace ACE_RMCast
               // Also write to the pipe.
               if (signal_pipe_.write_handle () != ACE_INVALID_HANDLE)
                 {
-                  char c;
+                  char c {};
 
                   if (signal_pipe_.send (std::addressof (c), 1) != 1)
                     {

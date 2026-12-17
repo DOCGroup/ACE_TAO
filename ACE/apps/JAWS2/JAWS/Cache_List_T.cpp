@@ -68,7 +68,9 @@ JAWS_Cache_List<EXT_ID,FACT,H_FN,E_FN>::insert_i (Cache_List_Item *item)
   item->prev_ = nullptr;
 
   if (this->size_++ == 0)
-    this->head_ = this->tail_ = item;
+    {
+      this->head_ = this->tail_ = item;
+    }
   else
     {
       this->tail_->next_ = item;

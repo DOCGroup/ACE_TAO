@@ -109,7 +109,7 @@ remove_offer (char const *type, CORBA::ULong id)
 
   if (this->offer_db_.find (service_type, db_entry) == 0)
     {
-      CosTrading::Offer* offer = nullptr;
+      CosTrading::Offer* offer {};
       Offer_Map_Entry* offer_map_entry = db_entry->int_id_;
 
       if (offer_map_entry->lock_.acquire_write () == -1)
@@ -151,7 +151,9 @@ remove_offer (char const *type, CORBA::ULong id)
             }
         }
       else if (offer_map_entry->lock_.release () == -1)
-        return -1;
+        {
+          return -1;
+        }
     }
 
   return return_value;
@@ -185,7 +187,9 @@ lookup_offer (const CosTrading::OfferId offer_id,
   this->parse_offer_id (offer_id, type_name, index);
 
   if ((offer = this->lookup_offer (type_name, index)) == nullptr)
-    throw CosTrading::UnknownOfferId (offer_id);
+    {
+      throw CosTrading::UnknownOfferId (offer_id);
+    }
 
   return offer;
 }
@@ -201,7 +205,9 @@ lookup_offer (const CosTrading::OfferId offer_id)
   this->parse_offer_id (offer_id, type_name, index);
 
   if ((offer = this->lookup_offer (type_name, index)) == nullptr)
-    throw CosTrading::UnknownOfferId (offer_id);
+    {
+      throw CosTrading::UnknownOfferId (offer_id);
+    }
 
   return offer;
 }

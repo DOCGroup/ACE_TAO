@@ -83,7 +83,9 @@ TAO_ORBInitInfo::arguments ()
 
   args->length (this->argc_);   // Not a problem if argc is zero.
   for (int i = 0; i < this->argc_; ++i)
-    (*args)[i] = CORBA::string_dup (this->argv_[i]);
+    {
+      (*args)[i] = CORBA::string_dup (this->argv_[i]);
+    }
 
   return safe_args._retn ();
 }
@@ -317,7 +319,7 @@ TAO_ORBInitInfo::allocate_tss_slot_id (ACE_CLEANUP_FUNC cleanup)
 {
   this->check_validity ();
 
-  size_t slot_id = 0;
+  size_t slot_id {};
 
   int const result = this->orb_core_->add_tss_cleanup_func (cleanup, slot_id);
 

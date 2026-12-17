@@ -115,7 +115,7 @@ ClientTask::svc()
       CORBA::String_var bd_string = CORBA::string_dup( "BOUNDED STRING" );
       this->foo_->test_bounded_string_arg (bd_string.in ());
 
-      Fixed_Array fixed_array;
+      Fixed_Array fixed_array {};
 
       for (CORBA::ULong m = 0; m < 20; m ++)
         {
@@ -124,7 +124,7 @@ ClientTask::svc()
 
       this->foo_->test_fixed_array_arg (fixed_array);
 
-      Var_Array var_array;
+      Var_Array var_array {};
       var_array[0] = CORBA::string_dup( "STRING 1" );
       var_array[1] = CORBA::string_dup( "STRING 2" );
       var_array[2] = CORBA::string_dup( "STRING 3" );
@@ -145,7 +145,7 @@ ClientTask::svc()
                                    true);
       this->foo_->test_unbounded_var_size_arg (ub_var_size_string.in ());
 
-      TimeOfDay t;
+      TimeOfDay t {};
       t.hour = 12;
       t.minute = 30;
       t.second = 10;

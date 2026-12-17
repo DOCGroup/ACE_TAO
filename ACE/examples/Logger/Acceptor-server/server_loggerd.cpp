@@ -233,9 +233,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // exit.
   else if (REACTOR::instance ()->register_handler
            (SIGINT, QUIT_HANDLER::instance ()) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("registering service with ACE_Reactor\n")),
                       -1);
+  }
 
   // Run forever, performing logging service.
 
@@ -244,7 +246,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // Perform logging service until QUIT_HANDLER receives SIGINT.
   while (QUIT_HANDLER::instance ()->is_set () == 0)
+  {
     REACTOR::instance ()->handle_events ();
+  }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) shutting down server logging daemon\n")));

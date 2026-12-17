@@ -66,7 +66,7 @@ private:
   void fetch_value ();
 
   ACE_TCHAR const *varname_ {};
-  T value_;
+  T value_ {};
 };
 
 /// Function to convert a string @a s into type @c T.

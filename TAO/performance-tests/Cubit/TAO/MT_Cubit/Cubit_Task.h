@@ -64,7 +64,7 @@ private:
   ACE_TCHAR const *orbargs_ {};
 
   /// Number of objects we're managing.
-  u_int num_of_objs_;
+  u_int num_of_objs_ {};
 
   /// Pointer to the ORB
   CORBA::ORB_var orb_;
@@ -76,7 +76,7 @@ private:
   char **servants_iors_ {};
 
   /// ID used for naming service object name.
-  u_int task_id_;
+  u_int task_id_ {};
 
   /// The TAO ORB Manager.
   TAO_ORB_Manager orb_manager_;

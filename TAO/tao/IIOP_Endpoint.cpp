@@ -173,7 +173,9 @@ TAO_IIOP_Endpoint::set (ACE_INET_Addr const &addr,
         }
     }
   else
-    this->host_ = CORBA::string_dup (tmp_host);
+    {
+      this->host_ = CORBA::string_dup (tmp_host);
+    }
 
   this->port_ = addr.get_port_number ();
 
@@ -230,9 +232,9 @@ TAO_IIOP_Endpoint::next ()
 TAO_Endpoint *
 TAO_IIOP_Endpoint::next_filtered (TAO_ORB_Core *orb_core, TAO_Endpoint *root)
 {
-  bool want_ipv6 = false;
-  bool ipv6_only = false;
-  bool prefer_ipv6 = false;
+  bool want_ipv6 {};
+  bool ipv6_only {};
+  bool prefer_ipv6 {};
 #if defined (ACE_HAS_IPV6)
   want_ipv6 = root == nullptr || this->is_ipv6_decimal();
   ipv6_only = orb_core->orb_params()->connect_ipv6_only();
@@ -258,13 +260,17 @@ TAO_IIOP_Endpoint::next_filtered_i (TAO_IIOP_Endpoint *root,
   // initialized.
   TAO_IIOP_Endpoint *candidate = (root == nullptr) ? this : next_;
   if (root == nullptr)
-    root = this;
+    {
+      root = this;
+    }
 
 #if defined (ACE_HAS_IPV6)
   if (ipv6_only)
     {
       if (candidate == nullptr || candidate->is_ipv6_decimal())
-        return candidate;
+        {
+          return candidate;
+        }
       ACE_INET_Addr const &addr = candidate->object_addr ();
       bool allowed = addr.get_type () == AF_INET6 &&
         !addr.is_ipv4_mapped_ipv6 ();
@@ -275,11 +281,15 @@ TAO_IIOP_Endpoint::next_filtered_i (TAO_IIOP_Endpoint *root,
   if (prefer_ipv6)
     {
       if (candidate == nullptr)
-        return !want_ipv6 ? candidate :
-          root->next_filtered_i(nullptr, ipv6_only, prefer_ipv6, false);
+        {
+          return !want_ipv6 ? candidate :
+            root->next_filtered_i(nullptr, ipv6_only, prefer_ipv6, false);
+        }
 
       if (want_ipv6 == candidate->is_ipv6_decimal())
-        return candidate;
+        {
+          return candidate;
+        }
 
       ACE_INET_Addr const &addr = candidate->object_addr ();
       bool really_ipv6 = addr.get_type () == AF_INET6 &&
@@ -339,11 +349,13 @@ TAO_IIOP_Endpoint::object_addr_i () const
   // We should have already held the lock
 
 #if defined (ACE_HAS_IPV6)
-  bool is_ipv4_decimal_ = false;
+  bool is_ipv4_decimal_ {};
   if (!this->is_ipv6_decimal_)
-    is_ipv4_decimal_ =
-      ACE_OS::strspn (this->host_.in (), ".0123456789") ==
-                              std::strlen (this->host_.in ());
+    {
+      is_ipv4_decimal_ =
+        ACE_OS::strspn (this->host_.in (), ".0123456789") ==
+                                std::strlen (this->host_.in ());
+    }
 
   // If this is *not* an IPv4 decimal address at first try to
   // resolve the address as an IPv6 address; if that fails
@@ -398,10 +410,12 @@ static void
 TAO_IIOP_Endpoint_get_ip_interfaces (ACE_Vector<ACE_CString> &local_ips)
 {
   ACE_INET_Addr* tmp {};
-  size_t cnt = 0u;
+  size_t cnt {};
   int const err = ACE::get_ip_interfaces (cnt, tmp);
   if (err != 0)
+  {
     return;
+  }
 #if defined (ACE_HAS_IPV6)
   char buf[64];
 #else /* ACE_HAS_IPV6 */
@@ -431,7 +445,9 @@ TAO_IIOP_Endpoint_none_duplicate_insert (
         break;
       }
   if (!found)
+  {
     vector.push_back (value);
+  }
 }
 
 // Given a comma separated list of preferred interface directives, which
@@ -479,9 +495,13 @@ TAO_IIOP_Endpoint::find_preferred_interfaces (
 
       ACE_CString wild_local;
       if (comma == ACE_CString::npos)
-        wild_local = csvPreferred.substr (assign + 1);
+        {
+          wild_local = csvPreferred.substr (assign + 1);
+        }
       else
-        wild_local = csvPreferred.substr (assign + 1, comma - assign - 1);
+        {
+          wild_local = csvPreferred.substr (assign + 1, comma - assign - 1);
+        }
       ACE_CString wild_remote = csvPreferred.substr (index, assign - index);
       index = comma + 1;
 
@@ -494,7 +514,7 @@ TAO_IIOP_Endpoint::find_preferred_interfaces (
           // If it's a match, then it means we need to use any/all
           // local interface(s) that matches wild_local.
           char const *const wild_local_cstr = wild_local.c_str ();
-          bool found = false;
+          bool found {};
           for (size_t i = 0u; i < local_ips.size (); ++i)
             {
               ACE_CString &ret = local_ips[i];
@@ -526,7 +546,9 @@ TAO_IIOP_Endpoint::find_preferred_interfaces (
           // remote endpoint.
         }
       if (comma == ACE_CString::npos)
+      {
         break;
+      }
     }
 }
 
@@ -538,7 +560,7 @@ TAO_IIOP_Endpoint::preferred_interfaces (char const *csv,
   ACE_Vector<ACE_CString> preferred;
   find_preferred_interfaces (this->host_.in (), csv, preferred);
   CORBA::ULong count = static_cast<CORBA::ULong> (preferred.size());
-  size_t i = 0;
+  size_t i {};
   while (i < count && ACE_OS::strstr (preferred[i].c_str(), "if=") != nullptr)
     {
       // For now we disregard these with IIOP
@@ -576,7 +598,9 @@ TAO_IIOP_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
     dynamic_cast<TAO_IIOP_Endpoint const *> (other_endpoint);
 
   if (endpoint == nullptr)
+  {
     return false;
+  }
 
   return (this->port_ == endpoint->port_
           && (std::strcmp (this->host (), endpoint->host ()) == 0));
@@ -586,7 +610,9 @@ CORBA::ULong
 TAO_IIOP_Endpoint::hash ()
 {
   if (this->hash_val_ != 0)
+  {
     return this->hash_val_;
+  }
 
   {
     ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
@@ -595,7 +621,9 @@ TAO_IIOP_Endpoint::hash ()
                       this->hash_val_);
     // .. DCL
     if (this->hash_val_ != 0)
+    {
       return this->hash_val_;
+    }
 
     // A few comments about this optimization. The call below will
     // deadlock if the object_addr_set is false. If you don't belive

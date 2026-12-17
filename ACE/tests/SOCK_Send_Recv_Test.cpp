@@ -86,16 +86,20 @@ client (void *arg)
   ssize_t len;
 
   if (-1 == cli_stream.enable (ACE_NONBLOCK))
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) %p\n"),
-                ACE_TEXT ("Can't enable test 0 nonblocking")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) %p\n"),
+                  ACE_TEXT ("Can't enable test 0 nonblocking")));
+    }
 
   len = cli_stream.recv (buffer, sizeof (buffer));
   cli_stream.disable (ACE_NONBLOCK);
   if (len == -1)
     {
       if (errno == EWOULDBLOCK)
-        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Nonblocking recv ok!\n")));
+        {
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Nonblocking recv ok!\n")));
+        }
       else
         {
           ACE_ERROR ((LM_ERROR,
@@ -150,9 +154,11 @@ client (void *arg)
       Test_Result = 1;
     }
   else if (len != 255)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) test 1 recvd %d; should be 255\n"),
-                static_cast<int> (len)));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) test 1 recvd %d; should be 255\n"),
+                  static_cast<int> (len)));
+    }
 
   //*******************   TEST 2   ******************************
   //
@@ -195,9 +201,11 @@ client (void *arg)
 
   char buff[Test3_Send_Size];
   if (-1 == cli_stream.enable (ACE_NONBLOCK))
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) %p\n"),
-                ACE_TEXT ("Can't enable test 3 nonblocking")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) %p\n"),
+                  ACE_TEXT ("Can't enable test 3 nonblocking")));
+    }
   for (i = 0; i < Test3_Loops; ++i)
     {
       errno = 0;
@@ -336,7 +344,9 @@ server (void *arg)
       errno = 0;
       got = sock_str.recv (buffer, sizeof (buffer));
       if (got < 0)
+      {
           break;
+      }
       total_recv += got;
     }
 
@@ -381,9 +391,11 @@ spawn ()
   // Bind listener to any port and then find out what the port was.
   if (peer_acceptor.open (ACE_Addr::sap_any) == -1
       || peer_acceptor.get_local_addr (server_addr) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) %p\n"),
-                ACE_TEXT ("open")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) %p\n"),
+                  ACE_TEXT ("open")));
+    }
   else
     {
       ACE_DEBUG ((LM_DEBUG,

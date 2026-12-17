@@ -80,7 +80,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
 
     if (CORBA::is_nil (channel.in ()))
+    {
       ACE_ERROR_RETURN ((LM_ERROR, "Cannot Find FT_EventService\n"), -1);
+    }
 
     PortableServer::POA_var poa =
       resolve_init<PortableServer::POA> (orb.in (), "RootPOA");

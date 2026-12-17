@@ -41,9 +41,11 @@ EC_Inversion::parse_args (int &argc, ACE_TCHAR *argv [])
 
   int r = this->EC_Driver::parse_args (argc, argv);
   if (this->verbose ())
-    ACE_DEBUG ((LM_DEBUG,
-                "EC_Inversion (%P|%t) "
-                "adjusting number of consumers (2)\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "EC_Inversion (%P|%t) "
+                  "adjusting number of consumers (2)\n"));
+    }
   return r;
 }
 
@@ -80,7 +82,9 @@ EC_Inversion::connect_consumers ()
                                     base_event + 1);
     }
   if (this->verbose ())
+  {
     ACE_DEBUG ((LM_DEBUG, "EC_Inversion (%P|%t) connected consumer(s)\n"));
+  }
 }
 
 void
@@ -115,7 +119,9 @@ EC_Inversion::connect_suppliers ()
     }
 
   if (this->verbose ())
+  {
     ACE_DEBUG ((LM_DEBUG, "EC_Inversion (%P|%t) connected supplier(s)\n"));
+  }
 }
 
 void

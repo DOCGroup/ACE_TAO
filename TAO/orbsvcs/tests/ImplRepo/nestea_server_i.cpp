@@ -50,9 +50,11 @@ Nestea_Server_i::parse_args ()
       case 'o':  // output the IOR to a file.
         this->ior_output_file_ = ACE_OS::fopen (get_opts.opt_arg (), "w");
         if (this->ior_output_file_ == 0)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to open %s for writing: %p\n",
-                             get_opts.opt_arg ()), -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Unable to open %s for writing: %p\n",
+                               get_opts.opt_arg ()), -1);
+          }
         break;
       case '?':  // display help for use of the server.
       default:
@@ -158,7 +160,9 @@ Nestea_Server_i::init (int argc, ACE_TCHAR** argv)
       CORBA::String_var ior =
         this->orb_->object_to_string (obj.in ());
       if (TAO_debug_level > 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "The IOR is: <%s>\n", ior.in ()));
+      }
 
       TAO_Root_POA* tmp_poa = dynamic_cast<TAO_Root_POA*>(nestea_poa_.in());
       obj = tmp_poa->id_to_reference_i (server_id.in (), false);
@@ -193,7 +197,7 @@ Nestea_Server_i::init (int argc, ACE_TCHAR** argv)
 int
 Nestea_Server_i::run ()
 {
-  int status = 0;
+  int status {};
 
   try
     {

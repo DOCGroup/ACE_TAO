@@ -152,7 +152,9 @@ CEC_Pull_Counting_Consumer::try_pull (CORBA::Boolean_out has_event)
     this->supplier_proxy_->try_pull (has_event);
 
   if (has_event)
+  {
     this->event_count++;
+  }
 
   return event._retn ();
 }
@@ -230,7 +232,7 @@ CEC_Counting_Consumer_Task::run ()
 
   int stop = 0;
   do {
-    CORBA::Boolean has_event;
+    CORBA::Boolean has_event {};
     CORBA::Any_var event =
       this->consumer_->try_pull (has_event);
 
