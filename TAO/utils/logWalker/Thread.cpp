@@ -288,7 +288,7 @@ Thread::get_summary (long &sent_reqs,
        !i.done();
        i.advance())
     {
-      Invocation *inv = 0;
+      Invocation *inv {};
       i.next(inv);
       if (inv->sent_request())
         {
@@ -306,7 +306,7 @@ Thread::get_summary (long &sent_reqs,
 void
 Thread::dump_invocations (ostream &strm)
 {
-  size_t total_request_bytes = 0;
+  size_t total_request_bytes {};
   strm << this->alias_ << " handled " << this->invocations_.size()
        << " invocations" << endl;
 
@@ -315,9 +315,9 @@ Thread::dump_invocations (ostream &strm)
        !i.done();
        i.advance())
     {
-      Invocation *inv = 0;
+      Invocation *inv {};
       i.next(inv);
-      size_t level = 0;
+      size_t level {};
 
       while (!nested.empty ())
         {
@@ -355,7 +355,7 @@ Thread::dump_incidents (ostream &strm, const ACE_Time_Value& relstart)
        !i.done();
        i.advance())
     {
-      Invocation *inv = 0;
+      Invocation *inv {};
       i.next(inv);
       size_t level = nested_queue.size();
 
@@ -396,7 +396,7 @@ Thread::count_nesting ()
        !i.done();
        i.advance())
     {
-      Invocation *inv = 0;
+      Invocation *inv {};
       i.next(inv);
       size_t level = 0;
       while (!nested.empty ())

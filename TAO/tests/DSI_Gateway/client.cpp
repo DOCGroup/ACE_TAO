@@ -83,7 +83,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      Structure the_in_structure;
+      Structure the_in_structure {};
       the_in_structure.seq.length (10);
 
       if (test_user_exception == 1)
@@ -119,7 +119,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               the_in_structure.i = i;
               CORBA::String_var name = CORBA::string_dup ("the name");
 
-             Structure_var the_out_structure;
+             Structure_var the_out_structure {};
 
               CORBA::Long const r =
                 server->test_method (i,

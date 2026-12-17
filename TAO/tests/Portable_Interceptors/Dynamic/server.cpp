@@ -35,7 +35,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
   try
     {
 #if TAO_HAS_INTERCEPTORS == 1

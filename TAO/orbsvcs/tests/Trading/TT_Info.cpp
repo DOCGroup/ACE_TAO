@@ -203,15 +203,15 @@ TT_Info::dump_properties (CosTrading::PropertySeq const & prop_seq, CORBA::Boole
           else
             {
               // @@ Print the any value...
-              CORBA::Char       char_val;
-              CORBA::Octet     octet_val;
-              CORBA::Boolean boolean_val;
-              CORBA::Short     short_val;
-              CORBA::UShort   ushort_val;
-              CORBA::Long       long_val;
-              CORBA::ULong     ulong_val;
-              CORBA::Float     float_val;
-              CORBA::Double   double_val;
+              CORBA::Char       char_val {};
+              CORBA::Octet     octet_val {};
+              CORBA::Boolean boolean_val {};
+              CORBA::Short     short_val {};
+              CORBA::UShort   ushort_val {};
+              CORBA::Long       long_val {};
+              CORBA::ULong     ulong_val {};
+              CORBA::Float     float_val {};
+              CORBA::Double   double_val {};
               char const *    string_val {};
 
               if ((*value) >>= CORBA::Any::to_char (char_val))

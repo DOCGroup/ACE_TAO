@@ -65,8 +65,8 @@ HTTP_Helper::HTTP_mktime (char const *httpdate)
   // for robustness, but it should be clear how to extend this.
 
   struct tm tms;
-  char month[4];
-  char weekday[10];
+  char month[4] {};
+  char weekday[10] {};
 
   if (::sscanf(buf, "%3s,;%2d;%3s;%4d;%2d:%2d:%2d;GMT", // RFC-1123 date format
                weekday,

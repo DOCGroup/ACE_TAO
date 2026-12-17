@@ -15,8 +15,8 @@ int
 Peer_Router_Context::send_peers (ACE_Message_Block *mb)
 {
   PEER_ITERATOR map_iter = this->peer_map_;
-  int bytes = 0;
-  int iterations = 0;
+  int bytes {};
+  int iterations {};
 
   // Skip past the header and get the message to send.
   ACE_Message_Block *data_block = mb->cont ();

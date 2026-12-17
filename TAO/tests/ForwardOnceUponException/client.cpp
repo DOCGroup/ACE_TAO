@@ -84,7 +84,7 @@ public:
 
 private:
   // The ORB reference
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
   // The exceptions caught.
   int received_ex_kind_;
   // The number of received exceptions.
@@ -114,7 +114,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                           1);
 
       int timeout = 30;
-      int now = 0;
+      int now {};
       while (now < timeout
         && ((expect_ex_kind != TAO::FOE_NON
              && worker.received_ex_kind () != expect_ex_kind

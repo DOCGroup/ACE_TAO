@@ -19,7 +19,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                        argv[1]),
                       1);
 
-  ACE_TTY_IO::Serial_Params myparams;
+  ACE_TTY_IO::Serial_Params myparams {};
   // Try to read default parameters
   if (write_dev.control (ACE_TTY_IO::GETPARAMS, &myparams) == -1)
     {

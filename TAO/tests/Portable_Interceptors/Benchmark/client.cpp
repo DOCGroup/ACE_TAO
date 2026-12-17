@@ -47,8 +47,8 @@ run_test (Test_Interceptors::Secure_Vault_ptr server)
 {
   int i = 0;
   char const user[] = "root";
-  Marker marker;
-  ACE_Throughput_Stats throughput;
+  Marker marker {};
+  ACE_Throughput_Stats throughput {};
 
   ACE_DEBUG ((LM_DEBUG, "High res. timer calibration...."));
   ACE_High_Res_Timer::global_scale_factor_type gsf =
@@ -108,7 +108,7 @@ run_test (Test_Interceptors::Secure_Vault_ptr server)
       ACE_DEBUG ((LM_DEBUG, "Invalid user\n"));
     }
 
-  Test_Interceptors::Secure_Vault::Record record;
+  Test_Interceptors::Secure_Vault::Record record {};
   record.check_num = 1;
   record.amount = 1000;
   CORBA::Long id = 1;

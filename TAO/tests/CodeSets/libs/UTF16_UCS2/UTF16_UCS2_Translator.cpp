@@ -46,19 +46,19 @@ UTF16_UCS2_Translator::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
   if (static_cast<ACE_CDR::Short> (this->major_version(cdr)) == 1 &&
       static_cast<ACE_CDR::Short> (this->minor_version(cdr)) == 2)
     {
-      ACE_CDR::Octet len;
+      ACE_CDR::Octet len {};
       if (! this->read_1 (cdr, &len))
         return 0;
 
       ACE_ASSERT (len == 2); // no BOM present
-          ACE_CDR::Short sx;
+          ACE_CDR::Short sx {};
 
           if (!this->read_array (cdr,
                                  reinterpret_cast<char *> (&sx),1,1,2))
             return 0;
 
 #if defined (ACE_LITTLE_ENDIAN)
-          ACE_CDR::Short ux;
+          ACE_CDR::Short ux {};
           ACE_CDR::swap_2 (reinterpret_cast<char const *> (&sx),
                            reinterpret_cast<char *> (&ux));
           x = static_cast<ACE_CDR::WChar> (ux);
@@ -69,7 +69,7 @@ UTF16_UCS2_Translator::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
     }
   else
     {
-      ACE_UTF16_T sx;
+      ACE_UTF16_T sx {};
       if (this->read_2 (cdr, &sx))
         {
           x = static_cast<ACE_CDR::WChar> (sx);
@@ -83,7 +83,7 @@ ACE_CDR::Boolean
 UTF16_UCS2_Translator::read_wstring (ACE_InputCDR &cdr,
                                     ACE_CDR::WChar *&x)
 {
-  ACE_CDR::ULong len;
+  ACE_CDR::ULong len {};
   if (!this->read_4 (cdr, &len))
     return 0;
 
@@ -161,7 +161,7 @@ UTF16_UCS2_Translator::read_wchar_array_i (ACE_InputCDR & cdr,
         }
       else
         {
-          ACE_CDR::UShort sx;
+          ACE_CDR::UShort sx {};
           ACE_CDR::swap_2 (&buf[i*2], reinterpret_cast<char *> (&sx));
           x[i] = static_cast<ACE_CDR::WChar> (sx);
         }
@@ -209,7 +209,7 @@ UTF16_UCS2_Translator::write_wchar_i (ACE_OutputCDR &cdr, ACE_CDR::WChar x)
       && static_cast<ACE_CDR::Short> (this->minor_version(cdr)) == 2)
     {
       int len = 1;
-      ACE_CDR::UShort buffer[2];
+      ACE_CDR::UShort buffer[2] {};
 
       buffer[0] = static_cast<ACE_CDR::Short> (x);
 

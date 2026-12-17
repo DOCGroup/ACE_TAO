@@ -46,11 +46,11 @@ private:
                       CORBA::Object_ptr primary, CORBA::ULong version);
 
   /// Our ORB
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// The merged IOR set
-  CORBA::Object_var merged_set_10_;
-  CORBA::Object_var merged_set_11_;
+  CORBA::Object_var merged_set_10_ {};
+  CORBA::Object_var merged_set_11_ {};
 };
 
 #endif /* BUG_2248_REGRESSION_CLIENT_H */

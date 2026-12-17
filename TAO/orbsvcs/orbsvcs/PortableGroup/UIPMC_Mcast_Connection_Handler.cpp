@@ -106,11 +106,11 @@ int
 TAO_UIPMC_Mcast_Connection_Handler::open (void *)
 {
   // Stingify the target multicast group IP address
-  char target_multicast_group[INET6_ADDRSTRLEN];
+  char target_multicast_group[INET6_ADDRSTRLEN] {};
   this->local_addr_.get_host_addr (target_multicast_group, sizeof target_multicast_group);
 
   // Check if we are supposed to be listening on specified interface(s)
-  size_t preferred_size= 0u;
+  size_t preferred_size {};
   if (this->listener_interfaces_[0])
     {
       // Since we have been told to match some targetNetwork=localNetwork listener interface

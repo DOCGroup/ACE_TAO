@@ -11,9 +11,9 @@ class ClientTest
 public:
   struct Results
   {
-    bool secure;
-    bool non_secure;
-    bool successful; // set by "run" if actual meets expected
+    bool secure {};
+    bool non_secure {};
+    bool successful {}; // set by "run" if actual meets expected
 
     Results(bool sec = false, bool nsec = false)
       : secure(sec), non_secure(nsec), successful(false) { }

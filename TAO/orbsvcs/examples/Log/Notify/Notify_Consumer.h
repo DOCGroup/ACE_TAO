@@ -38,7 +38,7 @@ public:
   // Run the test
 
 protected:
-  CosNotifyChannelAdmin::ProxyID proxy_supplier_id_;
+  CosNotifyChannelAdmin::ProxyID proxy_supplier_id_ {};
   // The proxy_supplier id.
 
   // = Methods
@@ -55,7 +55,7 @@ protected:
   void disconnect_push_consumer () override;
 
 private:
-  CORBA::ULong event_count_;
+  CORBA::ULong event_count_ {};
   // Keep track of the number of events received.
 
   /// The ORB used by this consumer.

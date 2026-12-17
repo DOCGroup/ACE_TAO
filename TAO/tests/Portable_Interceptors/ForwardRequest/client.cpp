@@ -48,7 +48,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  int status = 0;
+  int status {};
 
   try
     {
@@ -96,8 +96,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // PortableInterceptor::ForwardRequest exceptions to be thrown,
       // thus causing the request to be forwarded to another object.
 
-      CORBA::Short old_number = 0;  // Previous invocation result.
-      CORBA::Short number = 0;      // New invocation result.
+      CORBA::Short old_number {};  // Previous invocation result.
+      CORBA::Short number {};      // New invocation result.
       for (int i = 1; i <= 5; ++i)
         {
           ACE_DEBUG ((LM_INFO,

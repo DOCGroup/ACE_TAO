@@ -71,7 +71,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     CORBA::String_var user_name = CORBA::string_dup ("Ru");
 
-    CORBA::Any user_name_as_any;
+    CORBA::Any user_name_as_any {};
     user_name_as_any <<= user_name.in ();
 
     CORBA::OctetSeq_var client_user_name = codec->encode (user_name_as_any);

@@ -45,7 +45,7 @@ public:
 
 private:
   /// Remember our orb.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// Function to initialize the naming service.
   int init_naming_service ();
@@ -54,7 +54,7 @@ private:
   int parse_args ();
 
   /// # of arguments on the command line.
-  int argc_;
+  int argc_ {};
 
   /// arguments from command line.
   ACE_TCHAR **argv_;
@@ -69,16 +69,16 @@ private:
   int shutdown_;
 
   /// Pointer to a factory finder
-  Stock::Quoter_Factory_Finder_var factory_Finder_var_;
+  Stock::Quoter_Factory_Finder_var factory_Finder_var_ {};
 
   /// Pointer to a factory
-  Stock::Quoter_Factory_var factory_var_;
+  Stock::Quoter_Factory_var factory_var_ {};
 
   /// Pointer to a generic factory
-  CosLifeCycle::GenericFactory_var generic_Factory_var_;
+  CosLifeCycle::GenericFactory_var generic_Factory_var_ {};
 
   /// Quoter obj ref.
-  Stock::Quoter_var quoter_var_;
+  Stock::Quoter_var quoter_var_ {};
 
   /// Flag to tell if the a Generic Factory is going to be used
   /// or the LifeCycle Service (0 means Generic Factory, 1 means LCS)
@@ -108,8 +108,8 @@ public:
 
 private:
   Quoter_Client quoter_client;
-  int argc_;
-  ACE_TCHAR **argv_;
+  int argc_ {};
+  ACE_TCHAR **argv_ {};
 };
 
 #endif /* QUOTER_CLIENT_H */

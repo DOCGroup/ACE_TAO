@@ -40,7 +40,7 @@ private:
   TAO_SYNCH_MUTEX *mutex_;
 
   /// Number of messages yet to be received
-  int remaining_messages_;
+  int remaining_messages_ {};
 };
 
 class EC_Latency_Supplier : public POA_RtecEventComm::PushSupplier
@@ -77,7 +77,7 @@ private:
   RtecEventChannelAdmin::ProxyPushConsumer_var consumer_;
 
   /// Number of messages that have to be sent
-  int remaining_messages_;
+  int remaining_messages_ {};
 
   /// Synchronize access to remaining_messages_
   TAO_SYNCH_MUTEX mutex_;

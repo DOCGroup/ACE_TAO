@@ -57,7 +57,7 @@ static u_int HIGH_PRIORITY;
 // Global test configuration parameters.
 static ACE_UINT32 counter = 1;
 static ACE_UINT32 num_iterations = 1000;
-static ACE_UINT32 new_lwp = 0;
+static ACE_UINT32 new_lwp {};
 
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -172,7 +172,7 @@ private:
 
   ACE_High_Res_Timer timer_;
 
-  ACE_hrtime_t elapsed_time_;
+  ACE_hrtime_t elapsed_time_ {};
 
   // Force proper construction of independent instances.
   Suspend_Resume_Test (Suspend_Resume_Test const &);
@@ -202,7 +202,7 @@ int
 Suspend_Resume_Test::svc ()
 {
 #if ACE_DEBUG_CST > 0
-  ACE_hthread_t thread_id;
+  ACE_hthread_t thread_id {};
   ACE_Thread_Manager::instance ()->thr_self (thread_id);
 
   ACE_DEBUG ((LM_DEBUG, "Suspend_Resume_Test::svc (), thread ID is %d\n",
@@ -275,10 +275,10 @@ public:
   ACE_hthread_t thread_id () const { return thread_id_; }
   ACE_UINT32 iterations () const { return iterations_; }
 private:
-  ACE_hthread_t thread_id_;
+  ACE_hthread_t thread_id_ {};
   ACE_Semaphore initialized_;  // Block until thread_id_ is assigned.
   int terminate_;
-  ACE_UINT32 iterations_;
+  ACE_UINT32 iterations_ {};
 
   // Force proper construction of independent instances.
   High_Priority_Simple_Task (High_Priority_Simple_Task const &);
@@ -383,7 +383,7 @@ private:
 
   ACE_High_Res_Timer timer_;
 
-  ACE_hrtime_t elapsed_time_;
+  ACE_hrtime_t elapsed_time_ {};
 
   // Force proper construction of independent instances.
   Ping_Suspend_Resume_Test (Ping_Suspend_Resume_Test const &);
@@ -417,7 +417,7 @@ Ping_Suspend_Resume_Test::svc ()
 #if ACE_DEBUG_CST > 0
   ACE_DEBUG ((LM_DEBUG, "Ping_Suspend_Resume_Test::svc (), entering"));
 
-  ACE_hthread_t thread_id;
+  ACE_hthread_t thread_id {};
   ACE_Thread_Manager::instance ()->thr_self (thread_id);
 
   ACE_DEBUG ((LM_DEBUG, "; thread ID is %u\n", thread_id));
@@ -508,13 +508,13 @@ private:
   ACE_UINT32 const iterations_;
 #if defined (VXWORKS)
   ACE_Thread_Mutex mutex_;
-  u_int started_;
-  u_int stopped_;
+  u_int started_ {};
+  u_int stopped_ {};
 #else  /* ! VXWORKS */
   ACE_Barrier timer_barrier_;
 #endif /* ! VXWORKS */
   ACE_High_Res_Timer timer_;
-  ACE_hrtime_t elapsed_time_;
+  ACE_hrtime_t elapsed_time_ {};
 
   // Force proper construction of independent instances.
   Yield_Test (Yield_Test const &);
@@ -563,10 +563,10 @@ Yield_Test::svc ()
 #if ACE_DEBUG_CST > 0
   ACE_DEBUG ((LM_DEBUG, "Yield_Test::svc (), entering"));
 
-  ACE_hthread_t thread_id;
+  ACE_hthread_t thread_id {};
   ACE_Thread_Manager::instance ()->thr_self (thread_id);
 
-  int priority;
+  int priority {};
   ACE_OS::thr_getprio (thread_id, priority);
 
   ACE_DEBUG ((LM_DEBUG, "; thread ID is %u, priority is %u\n", thread_id,
@@ -659,7 +659,7 @@ private:
 
   ACE_High_Res_Timer timer_;
 
-  ACE_hrtime_t elapsed_time_;
+  ACE_hrtime_t elapsed_time_ {};
 
   // Force proper construction of independent instances.
   Mutex_Acquire_Release_Test (Mutex_Acquire_Release_Test const &);
@@ -683,7 +683,7 @@ int
 Mutex_Acquire_Release_Test::svc ()
 {
 #if ACE_DEBUG_CST > 0
-  ACE_hthread_t thread_id;
+  ACE_hthread_t thread_id {};
   ACE_Thread_Manager::instance ()->thr_self (thread_id);
 
   ACE_DEBUG ((LM_DEBUG,
@@ -805,7 +805,7 @@ High_Priority_Synchronized_Task::svc ()
 
   ACE_Thread_Manager::instance ()->thr_self (thread_id_);
 
-  ACE_UINT32 mutex_acquire_release_time = 0;
+  ACE_UINT32 mutex_acquire_release_time {};
   {
     Mutex_Acquire_Release_Test mutex_acquire_release_test (num_iterations);
     mutex_acquire_release_test.svc ();
@@ -845,7 +845,7 @@ High_Priority_Synchronized_Task::svc ()
 
         ++iterations_;
 
-        ACE_hrtime_t nsec;
+        ACE_hrtime_t nsec {};
         timer_.elapsed_time (nsec);
         ACE_UINT32 const context_switch_time =
           ACE_U64_TO_U32 (nsec) >= mutex_acquire_release_time  ?
@@ -921,9 +921,9 @@ private:
   /// The high priority task.
   High_Priority_Synchronized_Task high_;
 
-  ACE_hrtime_t elapsed_time_;
+  ACE_hrtime_t elapsed_time_ {};
 
-  ACE_UINT32 mutex_acquire_release_time_;
+  ACE_UINT32 mutex_acquire_release_time_ {};
 
   // Force proper construction of independent instances.
   Synchronized_Suspend_Resume_Test (Synchronized_Suspend_Resume_Test const &);
@@ -961,7 +961,7 @@ Synchronized_Suspend_Resume_Test::svc ()
 #if ACE_DEBUG_CST > 0
   ACE_DEBUG ((LM_DEBUG, "Synchronized_Suspend_Resume_Test::svc (), entering"));
 
-  ACE_hthread_t thread_id;
+  ACE_hthread_t thread_id {};
   ACE_Thread_Manager::instance ()->thr_self (thread_id);
 
   ACE_DEBUG ((LM_DEBUG, "; thread ID is %u\n", thread_id));

@@ -137,7 +137,7 @@ TAO_SCIOP_Connection_Handler::open (void*)
 
   if (protocol_properties.hop_limit_ >= 0)
     {
-      int result = 0;
+      int result {};
 #if defined (ACE_HAS_IPV6)
       ACE_INET_Addr local_addr;
       if (this->peer ().get_local_addr (local_addr) == -1)
@@ -222,8 +222,8 @@ TAO_SCIOP_Connection_Handler::open (void*)
     {
       if (TAO_debug_level > 0)
         {
-          ACE_TCHAR remote_as_string[MAXHOSTNAMELEN + 16];
-          ACE_TCHAR local_as_string[MAXHOSTNAMELEN + 16];
+          ACE_TCHAR remote_as_string[MAXHOSTNAMELEN + 16] {};
+          ACE_TCHAR local_as_string[MAXHOSTNAMELEN + 16] {};
 
           (void) remote_addr.addr_to_string (remote_as_string,
                                              sizeof(remote_as_string));

@@ -19,7 +19,7 @@ vc_check (foo_ptr ff, bool active = true)
 {
   try
     {
-      CORBA::PolicyList_var policies;
+      CORBA::PolicyList_var policies {};
       CORBA::Boolean const rv = ff->_validate_connection (policies.out ());
       if (!rv)
         {

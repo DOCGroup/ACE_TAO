@@ -38,7 +38,7 @@ public:
   CORBA::Short id () override;
 
 private:
-  short id_;
+  short id_ {};
 };
 
 My_Test_Object::My_Test_Object (CORBA::Short id)

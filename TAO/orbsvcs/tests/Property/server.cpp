@@ -45,7 +45,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       propsetdef_name[0].id = CORBA::string_dup ("PropertySetDef");
       my_name_client->bind (propsetdef_name,
                             propsetdef.in ());
-      CORBA::Any any_val;
+      CORBA::Any any_val {};
 
       // Make this IOR as one of the properties in there.
       any_val <<= propsetdef.in ();

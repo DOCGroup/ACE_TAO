@@ -226,7 +226,7 @@ Ping_Recv_Callback::receive_frame (ACE_Message_Block *frame,
            i != nullptr;
            i = i->cont ())
         {
-          ACE_hrtime_t stamp;
+          ACE_hrtime_t stamp {};
 
           if (i->length () < sizeof(stamp))
             {

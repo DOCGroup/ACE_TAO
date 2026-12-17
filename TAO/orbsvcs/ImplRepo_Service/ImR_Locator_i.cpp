@@ -302,7 +302,7 @@ ImR_Locator_i::shutdown
           }
         }
 
-      int shutdown_errs = 0;
+      int shutdown_errs {};
 
       for (size_t i = 0; i < acts.size (); ++i)
         {

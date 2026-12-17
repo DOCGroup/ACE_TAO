@@ -69,7 +69,7 @@ public:
 private:
   char *name_;
   ACE_Activation_Queue activation_queue_;
-  Scheduler *scheduler_;
+  Scheduler *scheduler_ {};
 };
 
 /**
@@ -89,9 +89,9 @@ public:
   int call () override;
 
 private:
-  Scheduler *scheduler_;
-  u_long param_;
-  int count_;
+  Scheduler *scheduler_ {};
+  u_long param_ {};
+  int count_ {};
   ACE_Future<u_long> future_result_;
 };
 
@@ -136,7 +136,7 @@ public:
   int call () override;
 
 private:
-  Scheduler *scheduler_;
+  Scheduler *scheduler_ {};
   ACE_Future<const char *> future_result_;
 };
 

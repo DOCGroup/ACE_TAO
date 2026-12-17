@@ -158,7 +158,7 @@ TAO_ETCL_Literal_Constraint::operator CORBA::ULong () const
   {
     case ACE_ETCL_COMPONENT:
       {
-        CORBA::ULong retval = 0;
+        CORBA::ULong retval {};
         CORBA::Any tmp;
         tmp.replace (this->any_);
         this->any_->_add_ref ();
@@ -176,7 +176,7 @@ TAO_ETCL_Literal_Constraint::operator CORBA::Long () const
   {
     case ACE_ETCL_COMPONENT:
       {
-        CORBA::Long retval = 0;
+        CORBA::Long retval {};
         CORBA::Any tmp;
         tmp.replace (this->any_);
         this->any_->_add_ref ();
@@ -194,7 +194,7 @@ TAO_ETCL_Literal_Constraint::operator CORBA::Double () const
   {
     case ACE_ETCL_COMPONENT:
       {
-        CORBA::Double retval = 0.0;
+        CORBA::Double retval {};
         CORBA::Any tmp;
         tmp.replace (this->any_);
         this->any_->_add_ref ();

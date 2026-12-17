@@ -62,7 +62,7 @@ int
 HTTP_Handler::svc ()
 {
   static char buf[BUFSIZ];
-  int count = 0;
+  int count {};
 
   ACE_DEBUG ((LM_DEBUG, "[%t] sending request --\n%s", this->request_));
 
@@ -172,7 +172,7 @@ int
 HTTP_Connector::connect (const char * url)
 {
   char host[BUFSIZ];
-  u_short port;
+  u_short port {};
   char path[BUFSIZ];
 
   if (this->parseurl (url, host, &port, path) == -1)

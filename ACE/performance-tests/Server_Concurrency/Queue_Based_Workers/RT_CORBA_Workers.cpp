@@ -19,7 +19,7 @@ static size_t number_of_workers = 2;
 static size_t message_size = 100;
 
 // Number of threads that are ready to go
-static size_t ready_threads = 0;
+static size_t ready_threads {};
 
 // Number of input and output threads
 static size_t io_threads = 2; // 1 for output and 1 for input
@@ -259,7 +259,7 @@ Input_Task::svc ()
   (void) this->synch_.start_synchronization ();
 
 
-  size_t i = 0;
+  size_t i {};
   for (i = 0;
        i < (number_of_messages - number_of_workers);
        ++i)
@@ -442,7 +442,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Increment the reference count so that we can share the
   // datablock. This is donw twice the number of messages for the
   // input and output queues.
-  size_t i = 0;
+  size_t i {};
 
   for (i = 0; i < 2 * number_of_messages; ++i)
     {

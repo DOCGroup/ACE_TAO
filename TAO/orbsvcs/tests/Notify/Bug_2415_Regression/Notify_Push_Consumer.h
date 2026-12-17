@@ -27,7 +27,7 @@ protected:
   void push_structured_event (CosNotification::StructuredEvent const&) override;
 
   Notify_Test_Client& client_;
-  int messages_received_;
+  int messages_received_ {};
 };
 
 #endif /* TAO_NOTIFY_PUSH_CONSUMER_H */

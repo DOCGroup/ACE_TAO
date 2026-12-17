@@ -49,7 +49,7 @@ public:
   int svc () override;
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 int
@@ -108,7 +108,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                               "Cannot activate client threads\n"),
                               1);
 
-          CORBA::String_var the_string;
+          CORBA::String_var the_string {};
           try
             {
               the_string = hello->get_string ();

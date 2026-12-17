@@ -34,7 +34,7 @@ public:
 
 private:
   /// The ORB
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// Hold the timer object...
   Timer_imp *timer_ {};

@@ -146,14 +146,14 @@ recursive_struct_test (CORBA::ORB_ptr /* orb */,
   ACE_DEBUG ((LM_INFO,
               "Executing recursive struct test\n"));
 
-  Test::RecursiveStruct foo;
+  Test::RecursiveStruct foo {};
 
   foo.recursive_structs.length (2);
   foo.recursive_structs[0].i = 37;
   foo.recursive_structs[1].i = 11034;
   foo.i = 12;
 
-  CORBA::Any the_any;
+  CORBA::Any the_any {};
   the_any <<= foo;
 
   ::perform_invocation<Test::RecursiveStruct> (hello, the_any);
@@ -166,14 +166,14 @@ nested_recursive_struct_test (CORBA::ORB_ptr /* orb */,
   ACE_DEBUG ((LM_INFO,
               "Executing nested recursive struct test\n"));
 
-  Test::NestedRecursiveStruct foo;
+  Test::NestedRecursiveStruct foo {};
 
   foo.ins.recursive_structs.length (2);
   foo.ins.recursive_structs[0].i = 37;
   foo.ins.recursive_structs[1].i = 11034;
   foo.i = 12;
 
-  CORBA::Any the_any;
+  CORBA::Any the_any {};
   the_any <<= foo;
 
   ::perform_invocation<Test::NestedRecursiveStruct> (hello, the_any);
@@ -311,14 +311,14 @@ recursive_struct_typecodefactory_test (CORBA::ORB_ptr orb,
   ACE_DEBUG ((LM_INFO,
               "Executing recursive struct via TypeCodeFactory test\n"));
 
-  Test::RecursiveStruct foo;
+  Test::RecursiveStruct foo {};
 
   foo.recursive_structs.length (2);
   foo.recursive_structs[0].i = 37;
   foo.recursive_structs[1].i = 11034;
   foo.i = 12;
 
-  CORBA::Any the_any;
+  CORBA::Any the_any {};
   the_any <<= foo;
 
   CORBA::TypeCode_var recursive_tc =

@@ -15,7 +15,7 @@ Iterator_Factory_i::get_iterator (char const *pathname,
               ACE_TEXT ("Received request for file: <%s>\n"),
               pathname));
 
-  ACE_stat file_status;
+  ACE_stat file_status {};
   if (ACE_OS::stat (pathname, &file_status) == -1)
     {
       throw Web_Server::Error_Result (500);

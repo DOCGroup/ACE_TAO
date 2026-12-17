@@ -11,7 +11,7 @@ Event_StructuredPushConsumer::Event_StructuredPushConsumer (Events *test_client)
 void
 Event_StructuredPushConsumer::push_structured_event (CosNotification::StructuredEvent const & notification)
 {
-  int event_num;
+  int event_num {};
   notification.filterable_data[0].value >>= event_num;
 
   if (TAO_debug_level)
@@ -293,7 +293,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-  int status = 0;
+  int status {};
 
   try
     {

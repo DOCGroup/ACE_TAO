@@ -59,7 +59,7 @@ public:
 
 private:
   /// Set to true after init is called.
-  bool initialized_ {false};
+  bool initialized_ {};
 
   /// dump a ZIOP datablock after (de)compression
   void dump_msg (char const *type, u_char const *ptr,

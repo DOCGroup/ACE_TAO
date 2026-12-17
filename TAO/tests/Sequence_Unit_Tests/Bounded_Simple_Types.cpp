@@ -11,7 +11,7 @@
 
 struct Foo
 {
-  int x;
+  int x {};
 };
 
 CORBA::ULong const TEST_INT_MAX = 32;

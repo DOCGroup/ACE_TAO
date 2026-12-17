@@ -36,7 +36,7 @@ public:
                             ACE_Reactor_Mask close_mask) override;
 
 private:
-  int handled_;
+  int handled_ {};
 
   static int task_count_;
 };
@@ -165,8 +165,8 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 {
   ACE_Reactor *react1 = ACE_Reactor::instance ();
   ACE_Reactor *react2 = new ACE_Reactor ();
-  Test_Task tt1[MAX_TASKS];
-  Test_Task tt2[MAX_TASKS];
+  Test_Task tt1[MAX_TASKS] {};
+  Test_Task tt2[MAX_TASKS] {};
 
   for (int i = 0; i < MAX_TASKS; i++)
     {

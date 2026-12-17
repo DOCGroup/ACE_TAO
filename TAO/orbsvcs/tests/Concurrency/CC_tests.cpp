@@ -82,7 +82,7 @@ Test_Single_Lock_With_Mode::~Test_Single_Lock_With_Mode ()
 int
 Test_Single_Lock_With_Mode::run (int /* times_to_run */)
 {
-  CORBA::Boolean lock_not_held;
+  CORBA::Boolean lock_not_held {};
 
   CosConcurrencyControl::LockSet_ptr cc_lock_set_ = create_lock_set ();
 
@@ -259,7 +259,7 @@ Test_Release_Not_Held_Lock::~Test_Release_Not_Held_Lock ()
 int
 Test_Release_Not_Held_Lock::run (int /* times_to_run */)
 {
-  CORBA::Boolean lock_not_held;
+  CORBA::Boolean lock_not_held {};
 
   // Create the lock set
   CosConcurrencyControl::LockSet_ptr cc_lock_set_ = create_lock_set ();

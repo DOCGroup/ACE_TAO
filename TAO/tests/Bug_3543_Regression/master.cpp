@@ -108,11 +108,11 @@ void Dispatcher_step (int id, int i)
   }
 
   ACE_DEBUG ((LM_DEBUG, "Id %d Sending %B pings in iteration %d\n", id, copiedlist.size (), i));
-  int ok = 0;
-  int timeout = 0;
-  int transient = 0;
-  int corba = 0;
-  int unknown = 0;
+  int ok {};
+  int timeout {};
+  int transient {};
+  int corba {};
+  int unknown {};
 
   for (std::list<MasterClient::Server_var>::iterator it = copiedlist.begin ();
        it != copiedlist.end ();
@@ -156,7 +156,7 @@ void Dispatcher_step (int id, int i)
 ACE_THR_FUNC_RETURN Dispatcher_run (void *arg)
 {
   int const id = static_cast<int> (reinterpret_cast<std::intptr_t> (arg));
-  size_t i = 0;
+  size_t i {};
   while (true)
     {
       if (started)

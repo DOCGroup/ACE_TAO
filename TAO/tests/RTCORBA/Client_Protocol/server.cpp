@@ -48,7 +48,7 @@ Test_i::shutdown ()
 
 ACE_TCHAR const *ior_output_file1 = ACE_TEXT("test1.ior");
 ACE_TCHAR const *ior_output_file2 = ACE_TEXT("test2.ior");
-CORBA::ULong protocol_type = 0;
+CORBA::ULong protocol_type {};
 
 /// Parses command-line arguments.
 int
@@ -203,7 +203,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       Test_i server_impl (orb.in ());
 
       // Create object 1.
-      int result;
+      int result {};
       ACE_DEBUG ((LM_DEBUG, "\nActivated object one as "));
       result = create_object (poa.in (), orb.in (), &server_impl,
                               ior_output_file1);

@@ -170,7 +170,7 @@ TAO_Codeset_Manager_i::process_service_context (TAO_ServerRequest &request)
         reinterpret_cast<char const *> (context.context_data.get_buffer ());
 
       TAO_InputCDR cdr (buffer,context.context_data.length ());
-      CORBA::Boolean byte_order;
+      CORBA::Boolean byte_order {};
 
       if (cdr >> TAO_InputCDR::to_boolean (byte_order))
         {
@@ -421,7 +421,7 @@ TAO_Codeset_Manager_i::init_ccs (TAO_Codeset_Descriptor& cd,
 {
   cs_comp.conversion_code_sets.length (static_cast<CORBA::ULong> (cd.num_translators ()));
 
-  CORBA::ULong index;
+  CORBA::ULong index {};
   TAO_Codeset_Descriptor::Translator_Node *tlist = cd.translators();
 
   for (index = 0; tlist; tlist = tlist->next_)

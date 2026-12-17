@@ -103,11 +103,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   MUF_Scheduler* scheduler {};
   RTScheduling::Current_var current;
-  int prio;
+  int prio {};
   int max_prio;
   ACE_Sched_Params::Policy  sched_policy = ACE_SCHED_RR;
   int sched_scope = ACE_SCOPE_THREAD;
-  long flags;
+  long flags {};
 
   if (sched_policy == ACE_SCHED_RR)
     {
@@ -118,7 +118,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       flags = THR_NEW_LWP | THR_BOUND | THR_JOINABLE | THR_SCHED_FIFO;
     }
 
-  ACE_hthread_t main_thr_handle;
+  ACE_hthread_t main_thr_handle {};
   ACE_Thread::self (main_thr_handle);
 
   max_prio = ACE_Sched_Params::priority_max (sched_policy,
@@ -206,8 +206,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             RTScheduling::Current::_narrow (object.in ());
         }
 
-      TimeBase::TimeT deadline;
-      TimeBase::TimeT exec_time;
+      TimeBase::TimeT deadline {};
+      TimeBase::TimeT exec_time {};
       int criticality=0;
 
       ORBSVCS_Time::Time_Value_to_TimeT (deadline,
@@ -293,7 +293,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           if (enable_dynamic_scheduling)
             {
-              MUF_Scheduling::SchedulingParameter sched_param;
+              MUF_Scheduling::SchedulingParameter sched_param {};
               sched_param.criticality = 0;
               sched_param.deadline = 0;
               sched_param.estimated_initial_execution_time = 0;
@@ -358,9 +358,9 @@ Worker::svc ()
   ACE_OS::sleep (sleep_time_);
   ACE_DEBUG ((LM_DEBUG, "(%t|%T):woke up from sleep for %d sec\n", sleep_time_));
   */
-  ACE_hthread_t thr_handle;
+  ACE_hthread_t thr_handle {};
   ACE_Thread::self (thr_handle);
-  int prio;
+  int prio {};
 
   if (ACE_Thread::getprio (thr_handle, prio) == -1)
     {
@@ -381,7 +381,7 @@ Worker::svc ()
 
   if (enable_dynamic_scheduling)
     {
-      MUF_Scheduling::SchedulingParameter sched_param;
+      MUF_Scheduling::SchedulingParameter sched_param {};
       CORBA::Policy_var sched_param_policy;
       sched_param.criticality = criticality_;
       sched_param.deadline = deadline_;

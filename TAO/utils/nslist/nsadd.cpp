@@ -19,7 +19,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   CORBA::ORB_var orb;
   const ACE_TCHAR *ior {};
 
-  int err = 0;
+  int err {};
 
   try
     {

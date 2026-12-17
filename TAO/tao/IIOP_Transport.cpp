@@ -120,7 +120,7 @@ TAO_IIOP_Transport::sendfile (TAO_MMAP_Allocator *allocator,
 
       if (this->io_timeout(dc))
         {
-          int val = 0;
+          int val {};
           if (ACE::enter_send_timedwait (out_fd,
                                          this->io_timeout(dc), val) == -1)
             {

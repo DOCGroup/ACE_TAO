@@ -86,7 +86,7 @@ private:
   A::AMI_TestHandler_var rh_;
   CORBA::ULong max_count_;
   A::RunMode mode_;
-  CORBA::ULong counter_;
+  CORBA::ULong counter_ {};
   unsigned int seed_;
 };
 

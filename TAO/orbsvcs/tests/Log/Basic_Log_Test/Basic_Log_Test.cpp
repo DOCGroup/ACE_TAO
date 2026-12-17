@@ -258,7 +258,7 @@ int BasicLog_Test::write_records (CORBA::ULongLong numberOfRecords)
 
   ACE_DEBUG ((LM_INFO,"B_test: Write_records: Max size in bytes %Q.\n", numOfRecs));
 
-  int i = 0;
+  int i {};
   CORBA::ULongLong l = 0;
 
   if (numOfRecs == 0)

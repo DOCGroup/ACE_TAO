@@ -43,8 +43,8 @@ public:
 
 private:
   // The ORB
-  CORBA::ORB_var orb_;
-  CORBA::Long  vlong_;
+  CORBA::ORB_var orb_ {};
+  CORBA::Long  vlong_ {};
 };
 
 #if defined(__ACE_INLINE__)

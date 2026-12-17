@@ -37,7 +37,7 @@ ACE_TMAIN (int, ACE_TCHAR*[])
   ACEXML_UCS4 temp = 1;
 
   ACE_OS::memset (org, 0, sizeof org);
-  size_t x;
+  size_t x {};
 
   for (x = 0; temp < 0x10000; x++, temp <<= 1)
     {

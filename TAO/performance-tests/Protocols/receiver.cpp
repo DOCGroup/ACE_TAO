@@ -96,13 +96,13 @@ private:
   PortableServer::POA_var poa_;
   using Invocations = ACE_Array_Base<CORBA::Boolean>;
   Invocations invocations_received_;
-  ACE_hrtime_t time_of_last_call_;
-  ACE_hrtime_t test_start_;
-  ACE_hrtime_t test_end_;
-  CORBA::Boolean first_invocation_;
+  ACE_hrtime_t time_of_last_call_ {};
+  ACE_hrtime_t test_start_ {};
+  ACE_hrtime_t test_end_ {};
+  CORBA::Boolean first_invocation_ {};
   ACE_Sample_History *inter_arrival_times_;
-  CORBA::ULong iterations_;
-  CORBA::ULong number_of_invocations_received_;
+  CORBA::ULong iterations_ {};
+  CORBA::ULong number_of_invocations_received_ {};
   CORBA::Long session_id_;
 };
 

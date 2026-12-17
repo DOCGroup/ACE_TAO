@@ -46,7 +46,7 @@ public:
     }
 
 private:
-  int count_;
+  int count_ {};
 };
 
 int

@@ -27,7 +27,7 @@ TAO_ESF_Copy_On_Read<PROXY,COLLECTION,ITERATOR,ACE_LOCK>::
 {
   // @@ Use an allocator for this memory...
   PROXY **proxies {};
-  size_t size = 0;
+  size_t size {};
   try
     {
       {

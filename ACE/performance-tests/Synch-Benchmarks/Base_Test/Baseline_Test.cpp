@@ -136,8 +136,8 @@ Baseline_Test_Options::reset_params (size_t iteration,
 void
 Baseline_Test_Options::print_result ()
 {
-  ACE_Time_Value tv;
-  ACE_hrtime_t nsec;
+  ACE_Time_Value tv {};
+  ACE_hrtime_t nsec {};
 
   this->timer.elapsed_time_incr (tv);
   this->timer.elapsed_time_incr (nsec);

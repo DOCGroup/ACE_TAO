@@ -46,7 +46,7 @@ Quoter_Generic_Factory_Server::init (int argc,
 
   try
     {
-      int result = 0;
+      int result {};
       // Initialize the ORB Manager
       exception_message = "While initing the orb_manager";
       result = this->orb_manager_.init (argc, argv);
@@ -208,7 +208,7 @@ Quoter_Generic_Factory_Server::parse_args ()
 {
   ACE_Get_Opt get_opt (this->argc_, this->argv_, ACE_TEXT("l?d:"));
   int opt;
-  int exit_code = 0;
+  int exit_code {};
 
   while ((opt = get_opt ()) != EOF)
     switch (opt)

@@ -41,8 +41,8 @@ Throughput_StructuredPushConsumer::push_structured_event (CosNotification::Struc
   if (!ok)
     ACE_DEBUG ((LM_DEBUG, "(%t) Error extracting message body\n"));
 
-  TimeBase::TimeT Throughput_base_recorded;
-  ACE_hrtime_t Throughput_base;
+  TimeBase::TimeT Throughput_base_recorded {};
+  ACE_hrtime_t Throughput_base {};
 
   notification.filterable_data[0].value >>= Throughput_base_recorded;
 
@@ -149,7 +149,7 @@ Throughput_StructuredPushSupplier::svc ()
         {
           // Record current time.
           ACE_hrtime_t start = ACE_OS::gethrtime ();
-          TimeBase::TimeT Throughput_base;
+          TimeBase::TimeT Throughput_base {};
           ORBSVCS_Time::hrtime_to_TimeT (Throughput_base,
                                          start);
           // Any.
@@ -237,7 +237,7 @@ Notify_Throughput::init (int argc, ACE_TCHAR* argv [])
   // Create all participents ...
   this->create_EC ();
 
-  CosNotifyChannelAdmin::AdminID adminid;
+  CosNotifyChannelAdmin::AdminID adminid {};
 
   supplier_admin_ =
     ec_->new_for_suppliers (this->ifgop_, adminid);
@@ -417,7 +417,7 @@ Notify_Throughput::create_EC ()
     }
 else
   {
-    CosNotifyChannelAdmin::ChannelID id;
+    CosNotifyChannelAdmin::ChannelID id {};
 
       ec_ = notify_factory_->create_channel (initial_qos_,
                                              initial_admin_,

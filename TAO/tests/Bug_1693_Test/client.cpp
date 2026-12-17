@@ -23,7 +23,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Set up a structure that contains information necessary to
       // create a GIOP 1.1 CDR encapsulation Codec.
-      IOP::Encoding encoding;
+      IOP::Encoding encoding {};
       encoding.format = IOP::ENCODING_CDR_ENCAPS;
       encoding.major_version = 1;
       encoding.minor_version = 1;
@@ -38,7 +38,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         Foo::type_ulong l = 9192631;
 
-        CORBA::Any tmp;
+        CORBA::Any tmp {};
 
         tmp <<= l;
 

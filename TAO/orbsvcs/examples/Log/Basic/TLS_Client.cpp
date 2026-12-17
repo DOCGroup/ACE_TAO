@@ -75,7 +75,7 @@ TLS_Client::run_tests ()
               "\nCalling BasicLogFactory::create...\n"));
 
   DsLogAdmin::LogFullActionType logfullaction = DsLogAdmin::halt;
-  CORBA::ULongLong max_size = 0; // 0 means "infinite"
+  CORBA::ULongLong max_size {}; // 0 means "infinite"
 
   DsLogAdmin::LogId logid = 0;
 

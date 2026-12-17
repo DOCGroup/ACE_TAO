@@ -29,12 +29,12 @@ public:
 protected:
   void push_structured_events (CosNotification::EventBatch const&) override;
 
-  ACE_CString name_;
-  CORBA::Short order_policy_;
-  bool use_ordering_;
-  int expected_;
-  int count_;
-  int previous_first_;
+  ACE_CString name_ {};
+  CORBA::Short order_policy_ {};
+  bool use_ordering_ {};
+  int expected_ {};
+  int count_ {};
+  int previous_first_ {};
   Notify_Test_Client& client_;
 };
 

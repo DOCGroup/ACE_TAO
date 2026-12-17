@@ -54,8 +54,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
 static int
 do_client_processing (ACE_LSOCK_Stream &sc)
 {
-  ACE_HANDLE fd_read[2];
-  ACE_HANDLE fd_write[2];
+  ACE_HANDLE fd_read[2] {};
+  ACE_HANDLE fd_write[2] {};
   char buf[BUFSIZ];
   int n;
 

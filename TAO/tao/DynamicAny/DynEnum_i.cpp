@@ -110,7 +110,7 @@ TAO_DynEnum_i::set_as_string (char const* value_as_string)
 
   CORBA::ULong count = ct.in ()->member_count ();
 
-  CORBA::ULong i;
+  CORBA::ULong i {};
   char const* temp = nullptr;
 
   for (i = 0; i < count; ++i)

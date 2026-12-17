@@ -382,13 +382,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                           result);
 
       // Create a thread-pool.
-      CORBA::ULong stacksize = 0;
-      CORBA::Boolean allow_request_buffering = 0;
-      CORBA::ULong max_buffered_requests = 0;
-      CORBA::ULong max_request_buffer_size = 0;
-      CORBA::Boolean allow_borrowing = 0;
+      CORBA::ULong stacksize {};
+      CORBA::Boolean allow_request_buffering {};
+      CORBA::ULong max_buffered_requests {};
+      CORBA::ULong max_request_buffer_size {};
+      CORBA::Boolean allow_borrowing {};
       CORBA::ULong static_threads = 1;
-      CORBA::ULong dynamic_threads = 0;
+      CORBA::ULong dynamic_threads {};
 
       // The lanes in the pool should match the bands.
       RTCORBA::ThreadpoolLanes lanes;

@@ -90,7 +90,7 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
   else if (ACE_OS::strcmp (buf, forward_msg) == 0)
     {
       // Make the context to send the context to the client
-      IOP::ServiceContext scc;
+      IOP::ServiceContext scc {};
 
       scc.context_id = ::service_id;
 

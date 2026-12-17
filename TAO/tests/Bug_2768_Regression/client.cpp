@@ -46,7 +46,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     SimpleMessenger::Messenger_var messenger =
       SimpleMessenger::Messenger::_unchecked_narrow (object_temp.in ());
 
-    CORBA::PolicyList_var unused;
+    CORBA::PolicyList_var unused {};
     messenger->_validate_connection (unused);
 
       messenger->send ();

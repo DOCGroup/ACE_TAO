@@ -63,11 +63,11 @@ init_i (DSRT_ConfigInfo const &)
 template <class DSRT_Scheduler_Traits> int
 DSRT_Direct_Dispatcher_Impl<DSRT_Scheduler_Traits>::svc ()
 {
-  ACE_hthread_t scheduler_thr_handle;
+  ACE_hthread_t scheduler_thr_handle {};
   ACE_Thread::self (scheduler_thr_handle);
 
 #ifdef KOKYU_DSRT_LOGGING
-  int prio;
+  int prio {};
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("max prio=%d\n")
               ACE_TEXT ("min prio=%d\n")
@@ -203,7 +203,7 @@ schedule_i (Guid_t id, DSRT_QoSDescriptor const &qos)
 #endif
 
   DSRT_Dispatch_Item<DSRT_Scheduler_Traits>* item {};
-  ACE_hthread_t thr_handle;
+  ACE_hthread_t thr_handle {};
   ACE_Thread::self (thr_handle);
 
   ACE_NEW_RETURN (item,
@@ -283,7 +283,7 @@ update_schedule_i (Guid_t guid, Block_Flag_t flag)
 #endif
 
   DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits> dispatch_item;
-  ACE_hthread_t thr_handle;
+  ACE_hthread_t thr_handle {};
 
   int found = this->ready_queue_.find (guid, dispatch_item);
   if (found == 0 && flag == BLOCK)

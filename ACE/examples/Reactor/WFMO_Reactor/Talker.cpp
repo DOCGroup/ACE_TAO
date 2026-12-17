@@ -211,7 +211,7 @@ private:
   ACE_TCHAR *host_ {};
 
   /// Port number for remote host.
-  u_short port_;
+  u_short port_ {};
 
   /// Read stream
   ACE_Asynch_Read_Stream rd_stream_;
@@ -269,7 +269,7 @@ private:
   MT_TASK &ph_;
 
   /// Handle of our thread.
-  ACE_HANDLE thr_handle_;
+  ACE_HANDLE thr_handle_ {};
 };
 
 Peer_Handler::Peer_Handler (int argc, ACE_TCHAR *argv[])

@@ -65,15 +65,15 @@ private:
   int set_trap_info (snmp_pdu *raw_pdu, Pdu const &pdu) const;
 
   /// raw format
-  iovec iovec_;
+  iovec iovec_ {};
 
   /// object construction state
-  int valid_flag_;
+  int valid_flag_ {};
 
   /// snmp version
   snmp_version version_;
 
-  unsigned char community_name[MAX_COMM_STR_LEN];
+  unsigned char community_name[MAX_COMM_STR_LEN] {};
   unsigned long comm_len; // = MAX_COMM_STR_LEN;
 };
 

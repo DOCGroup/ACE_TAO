@@ -58,7 +58,7 @@ UUID::UUID (ACE_TCHAR const *string_rep)
 bool
 UUID::from_string (char const *string_rep)
 {
-  int offset = 0;
+  int offset {};
 
   for (int i = 0; i < 5; ++i)
   {

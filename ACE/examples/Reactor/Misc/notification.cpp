@@ -63,10 +63,10 @@ private:
   static void *svc_run (void *);
   // Glues C++ to C thread library functions.
 
-  size_t id_;
+  size_t id_ {};
   // ID passed in by Thread_Handler constructor.
 
-  size_t iterations_;
+  size_t iterations_ {};
 
   /// Shutdown flag.
   static sig_atomic_t shutdown_;

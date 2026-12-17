@@ -230,9 +230,9 @@ TAO_IIOP_Endpoint::next ()
 TAO_Endpoint *
 TAO_IIOP_Endpoint::next_filtered (TAO_ORB_Core *orb_core, TAO_Endpoint *root)
 {
-  bool want_ipv6 = false;
-  bool ipv6_only = false;
-  bool prefer_ipv6 = false;
+  bool want_ipv6 {};
+  bool ipv6_only {};
+  bool prefer_ipv6 {};
 #if defined (ACE_HAS_IPV6)
   want_ipv6 = root == nullptr || this->is_ipv6_decimal();
   ipv6_only = orb_core->orb_params()->connect_ipv6_only();
@@ -339,7 +339,7 @@ TAO_IIOP_Endpoint::object_addr_i () const
   // We should have already held the lock
 
 #if defined (ACE_HAS_IPV6)
-  bool is_ipv4_decimal_ = false;
+  bool is_ipv4_decimal_ {};
   if (!this->is_ipv6_decimal_)
     is_ipv4_decimal_ =
       ACE_OS::strspn (this->host_.in (), ".0123456789") ==
@@ -398,7 +398,7 @@ static void
 TAO_IIOP_Endpoint_get_ip_interfaces (ACE_Vector<ACE_CString> &local_ips)
 {
   ACE_INET_Addr* tmp {};
-  size_t cnt = 0u;
+  size_t cnt {};
   int const err = ACE::get_ip_interfaces (cnt, tmp);
   if (err != 0)
     return;
@@ -494,7 +494,7 @@ TAO_IIOP_Endpoint::find_preferred_interfaces (
           // If it's a match, then it means we need to use any/all
           // local interface(s) that matches wild_local.
           char const *const wild_local_cstr = wild_local.c_str ();
-          bool found = false;
+          bool found {};
           for (size_t i = 0u; i < local_ips.size (); ++i)
             {
               ACE_CString &ret = local_ips[i];
@@ -538,7 +538,7 @@ TAO_IIOP_Endpoint::preferred_interfaces (char const *csv,
   ACE_Vector<ACE_CString> preferred;
   find_preferred_interfaces (this->host_.in (), csv, preferred);
   CORBA::ULong count = static_cast<CORBA::ULong> (preferred.size());
-  size_t i = 0;
+  size_t i {};
   while (i < count && ACE_OS::strstr (preferred[i].c_str(), "if=") != nullptr)
     {
       // For now we disregard these with IIOP

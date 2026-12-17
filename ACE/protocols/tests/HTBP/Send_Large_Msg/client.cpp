@@ -70,7 +70,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE::HTBP::ID_Requestor req (&env);
   ACE::HTBP::Addr local(ACE_TEXT_ALWAYS_CHAR(req.get_HTID()));
 
-  unsigned proxy_port = 0;
+  unsigned proxy_port {};
   ACE_TString proxy_host;
 
   if (env.get_proxy_port(proxy_port) != 0 ||
@@ -98,7 +98,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               ACE_TEXT("Sending message\n")));
   char buffer[Send_Size];
   ACE_OS::memset (buffer,'a',Send_Size);
-  ssize_t n = 0;
+  ssize_t n {};
   for (size_t i = 0; i < Loops ; ++i)
   {
     errno = 0;

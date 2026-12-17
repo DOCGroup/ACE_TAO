@@ -196,9 +196,9 @@ struct Caller : public std::function<void(T)>
       }
   }
 
-  CORBA::ORB_var orb;
-  Test::Hello_var hello;
-  bool success;
+  CORBA::ORB_var orb {};
+  Test::Hello_var hello {};
+  bool success {};
 };
 
 int

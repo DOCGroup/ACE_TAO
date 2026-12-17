@@ -202,11 +202,11 @@ private:
   CORBA::PolicyManager_var policy_manager_;
   test_var test_;
   ACE_Sample_History history_;
-  ACE_hrtime_t interval_between_calls_;
-  ACE_hrtime_t test_start_;
-  ACE_hrtime_t test_end_;
-  CORBA::ULong missed_start_deadlines_;
-  CORBA::ULong missed_end_deadlines_;
+  ACE_hrtime_t interval_between_calls_ {};
+  ACE_hrtime_t test_start_ {};
+  ACE_hrtime_t test_end_ {};
+  CORBA::ULong missed_start_deadlines_ {};
+  CORBA::ULong missed_end_deadlines_ {};
 
   using Missed_Invocations = ACE_Array_Base<CORBA::ULong>;
   Missed_Invocations missed_start_invocations_;
@@ -215,7 +215,7 @@ private:
   CORBA::PolicyList base_protocol_policy_;
   CORBA::PolicyList test_protocol_policy_;
 
-  CORBA::Long session_id_;
+  CORBA::Long session_id_ {};
 };
 
 Worker::Worker (CORBA::ORB_ptr orb,

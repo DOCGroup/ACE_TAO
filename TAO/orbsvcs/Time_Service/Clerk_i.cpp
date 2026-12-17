@@ -161,8 +161,8 @@ Clerk_i::get_first_IOR ()
 
       ACE_OS::hostname (host_name,
                         MAXHOSTNAMELEN);
-      CosNaming::BindingList_var bindings_list;
-      CosNaming::BindingIterator_var iter;
+      CosNaming::BindingList_var bindings_list {};
+      CosNaming::BindingIterator_var iter {};
 
       // Construct the server context name.
       CosNaming::Name server_context_name;
@@ -234,7 +234,7 @@ Clerk_i::next_n_IORs (CosNaming::BindingIterator_var iter,
 {
   try
     {
-      CosNaming::Binding_var binding;
+      CosNaming::Binding_var binding {};
 
       if (!CORBA::is_nil (iter.in ()))
         {
@@ -352,7 +352,7 @@ Clerk_i::register_clerk ()
           // OK, naming context already exists.
         }
 
-      char host_name[MAXHOSTNAMELEN];
+      char host_name[MAXHOSTNAMELEN] {};
       char clerk_mc_name[MAXHOSTNAMELEN];
       ACE_OS::hostname (host_name, MAXHOSTNAMELEN);
 

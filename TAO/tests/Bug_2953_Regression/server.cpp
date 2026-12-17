@@ -169,7 +169,7 @@ addServant (
 
   TAO::Utils::PolicyList_Destroyer policies (8);
   policies.length (8);
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
 
   policies[i++] = poa->create_id_assignment_policy (PortableServer::SYSTEM_ID);
   policies[i++] = poa->create_id_uniqueness_policy (PortableServer::UNIQUE_ID);

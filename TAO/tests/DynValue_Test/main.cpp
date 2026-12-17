@@ -32,7 +32,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Inserting into an any\n"));
-      CORBA::Any myAny;
+      CORBA::Any myAny {};
       myAny <<= myBoxedLong.in ();
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Extracting from an any\n"));

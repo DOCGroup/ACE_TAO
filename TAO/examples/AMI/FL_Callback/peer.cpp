@@ -6,7 +6,7 @@
 
 ACE_TCHAR const *ior = ACE_TEXT("file://progress.ior");
 int nthreads = 4;
-int interval = 0; // microseconds
+int interval {}; // microseconds
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -64,7 +64,7 @@ public:
 
 private:
   /// The orb
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 int

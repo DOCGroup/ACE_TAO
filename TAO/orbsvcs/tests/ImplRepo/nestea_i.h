@@ -59,9 +59,9 @@ private:
   ACE_TCHAR *data_filename_;
 
   /// Number of cans in the bookshelf.
-  ACE_UINT32 cans_;
+  ACE_UINT32 cans_ {};
 
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 #endif /* NESTEA_I_H */

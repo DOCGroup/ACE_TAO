@@ -226,7 +226,7 @@ Driver::push_consumer (void* /* consumer_cookie */,
 
       TAO_InputCDR cdr (mb, byte_order);
 
-      ECM_IDLData::Info info;
+      ECM_IDLData::Info info {};
       cdr >> info;
 
       ECM_Data other;

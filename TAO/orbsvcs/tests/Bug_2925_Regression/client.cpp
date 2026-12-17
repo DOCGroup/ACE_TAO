@@ -127,7 +127,7 @@ public:
       {
         while (true)
           {
-            CORBA::Short c = 0;
+            CORBA::Short c {};
             {
               ACE_GUARD_RETURN (ACE_Mutex, ace_mon, this->mutex_, 0);
               c = this->count_++;

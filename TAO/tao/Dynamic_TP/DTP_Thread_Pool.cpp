@@ -322,8 +322,8 @@ TAO_DTP_Thread_Pool::create_threads_i (size_t count)
     thread_flags |
     orb_core.orb_params ()->thread_creation_flags ();
 
-  int default_priority = 0;
-  int result = 0;
+  int default_priority {};
+  int result {};
   // Activate the threads.
   if (TAO_debug_level > 7)
     {

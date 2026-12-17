@@ -23,7 +23,7 @@ public:
   int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr);
 
   ACE_Auto_Event handle_;
-  int iterations_;
+  int iterations_ {};
 };
 
 int

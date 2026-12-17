@@ -405,7 +405,7 @@ ECM_Driver::parse_config_file ()
       reader.alloc()->free (buf);
 
 
-      int port;
+      int port {};
       if (this->skip_blanks (cfg, "reading federation port number"))
       {
         return -1;
@@ -1030,12 +1030,12 @@ ECM_Local_Federation::close_receiver ()
 void
 ECM_Local_Federation::dump_results () const
 {
-  double unfiltered_ratio = 0;
+  double unfiltered_ratio {};
   if (this->recv_count_ != 0)
   {
     unfiltered_ratio = double(this->unfiltered_count_)/this->recv_count_;
   }
-  double invalid_ratio = 0;
+  double invalid_ratio {};
   if (this->recv_count_ != 0)
   {
     invalid_ratio = double(this->invalid_count_)/this->recv_count_;

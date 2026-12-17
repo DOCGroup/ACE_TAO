@@ -52,7 +52,7 @@ Server_i::init (int &argc, ACE_TCHAR **argv)
       // Activate the POA Manager.
       poa_manager->activate ();
 
-      CORBA::String_var ior;
+      CORBA::String_var ior {};
 
       // Create the servant
       MCast_Server_i server_i;

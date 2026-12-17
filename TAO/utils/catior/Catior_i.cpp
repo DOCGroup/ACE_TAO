@@ -43,7 +43,7 @@ Catior_i::decode (const ACE_CString& aString, ACE_CString& output)
   const ACE_CString poopPrefix = ":IR:";
 
   char * str = 0;
-  CORBA::Boolean b = false;
+  CORBA::Boolean b {};
   if (aString.find (iorPrefix) == 0)
     {
       buffer_ += "Decoding an IOR:\n";
@@ -105,7 +105,7 @@ Catior_i::catiiop (char* string)
   // accept
 
   CORBA::Short iiop_version_major = 1;
-  CORBA::Short iiop_version_minor = 0;
+  CORBA::Short iiop_version_minor {};
 
   if (ACE_OS::ace_isdigit (string [0])
       && ACE_OS::ace_isdigit (string [2])
@@ -187,7 +187,7 @@ Catior_i::catior (char const * str)
 
   char * const buffer = mb.rd_ptr ();
   char const * tmp = (char *) str;
-  size_t len = 0;
+  size_t len {};
 
   CORBA::Boolean continue_decoding;
 
@@ -253,7 +253,7 @@ Catior_i::catior (char const * str)
   // just need to be able to access such preloaded libraries here as
   // we unmarshal objrefs.
 
-  CORBA::ULong profiles = 0;
+  CORBA::ULong profiles {};
 
   continue_decoding = stream.read_ulong (profiles);
 
@@ -265,7 +265,7 @@ Catior_i::catior (char const * str)
                          TAO::TRAVERSE_STOP);
     }
 
-  CORBA::ULong profile_counter = 0;
+  CORBA::ULong profile_counter {};
 
   static const size_t bufsize = 512;
   char buf[bufsize];
@@ -480,7 +480,7 @@ Catior_i::catpoop (char* string)
 
 CORBA::Boolean
 Catior_i::cat_tag_orb_type (TAO_InputCDR& stream) {
-  CORBA::ULong length = 0;
+  CORBA::ULong length {};
   if (!stream.read_ulong (length))
   {
     return true;
@@ -580,7 +580,7 @@ Catior_i::cat_ibm_partner_version (TAO_InputCDR& stream)
    * refreshes that contain changes that have affected the backward
    * compatibility
    */
-  CORBA::ULong length = 0;
+  CORBA::ULong length {};
   if (!(stream.read_ulong (length)))
   {
     return true;
@@ -606,7 +606,7 @@ Catior_i::cat_ibm_partner_version (TAO_InputCDR& stream)
 CORBA::Boolean
 Catior_i::cat_tao_tag_endpoints (TAO_InputCDR& stream)
 {
-  CORBA::ULong length = 0;
+  CORBA::ULong length {};
   if (!stream.read_ulong (length))
   {
     return true;
@@ -649,7 +649,7 @@ Catior_i::cat_tao_tag_endpoints (TAO_InputCDR& stream)
 
 CORBA::Boolean
 Catior_i::cat_tag_alternate_endpoints (TAO_InputCDR& stream) {
-  CORBA::ULong length = 0;
+  CORBA::ULong length {};
   if (!stream.read_ulong (length))
   {
     return true;
@@ -680,7 +680,7 @@ Catior_i::cat_tag_alternate_endpoints (TAO_InputCDR& stream) {
 
 CORBA::Boolean
 Catior_i::cat_tag_policies (TAO_InputCDR& stream) {
-  CORBA::ULong length = 0;
+  CORBA::ULong length {};
   if (!stream.read_ulong (length))
   {
     return true;
@@ -983,7 +983,7 @@ Catior_i::cat_tag_ssl_sec_trans (TAO_InputCDR& cdr)
     utility to be dependent upon SSLIOP.
    */
 
-  CORBA::ULong length = 0;
+  CORBA::ULong length {};
   if (!cdr.read_ulong (length))
   {
     return false;
@@ -1037,7 +1037,7 @@ CORBA::Boolean
 Catior_i::cat_octet_seq (char const *object_name,
                          TAO_InputCDR& stream)
 {
-  CORBA::ULong length = 0;
+  CORBA::ULong length {};
   if (!stream.read_ulong (length))
   {
     return true;
@@ -1060,7 +1060,7 @@ Catior_i::cat_octet_seq (char const *object_name,
   short counter = -1;
 
   indent ();
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
 
   for (; i < length; ++i)
     {
@@ -1163,7 +1163,7 @@ Catior_i::displayHex (TAO_InputCDR &str)
 CORBA::Boolean
 Catior_i::cat_codeset_info (TAO_InputCDR& cdr)
 {
-  CORBA::ULong length = 0;
+  CORBA::ULong length {};
   if (cdr.read_ulong (length) == 0)
   {
     return false;
@@ -1188,7 +1188,7 @@ Catior_i::cat_codeset_info (TAO_InputCDR& cdr)
   displayHex (stream);
 
   // number of Conversion Codesets for char
-  CORBA::ULong c_ccslen = 0;
+  CORBA::ULong c_ccslen {};
 
   if (!(stream >> c_ccslen))
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -1221,7 +1221,7 @@ Catior_i::cat_codeset_info (TAO_InputCDR& cdr)
   displayHex (stream);
 
   // number of Conversion Codesets for wchar
-  CORBA::ULong w_ccslen=0;
+  CORBA::ULong w_ccslen {};
 
   if (!(stream >> w_ccslen))
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -1393,7 +1393,7 @@ Catior_i::cat_profile_helper (TAO_InputCDR& stream,
   // XXX this doesn't actually go back and skip the whole
   // encapsulation...
   CORBA::Octet iiop_version_major = 1;
-  CORBA::Octet iiop_version_minor = 0;
+  CORBA::Octet iiop_version_minor {};
   if (! (str.read_octet (iiop_version_major)
          && iiop_version_major == 1
          && str.read_octet (iiop_version_minor)
@@ -1491,7 +1491,7 @@ Catior_i::cat_coiop_profile (TAO_InputCDR& stream)
   // XXX this doesn't actually go back and skip the whole
   // encapsulation...
   CORBA::Octet iiop_version_major = 1;
-  CORBA::Octet iiop_version_minor = 0;
+  CORBA::Octet iiop_version_minor {};
   if (! (str.read_octet (iiop_version_major)
          && iiop_version_major == 1
          && str.read_octet (iiop_version_minor)
@@ -1591,7 +1591,7 @@ Catior_i::cat_uiop_profile (TAO_InputCDR& stream)
   // XXX this doesn't actually go back and skip the whole
   // encapsulation...
   CORBA::Octet uiop_version_major = 1;
-  CORBA::Octet uiop_version_minor = 0;
+  CORBA::Octet uiop_version_minor {};
   // It appears that as of April 2002 UIOP version is 1.2
   if (! (str.read_octet (uiop_version_major)
          && uiop_version_major == 1
@@ -1680,7 +1680,7 @@ Catior_i::cat_sciop_profile (TAO_InputCDR& stream)
   // XXX this doesn't actually go back and skip the whole
   // encapsulation...
   CORBA::Octet iiop_version_major = 1;
-  CORBA::Octet iiop_version_minor = 0;
+  CORBA::Octet iiop_version_minor {};
   if (! (str.read_octet (iiop_version_major)
          && iiop_version_major == 1
          && str.read_octet (iiop_version_minor)
@@ -1705,7 +1705,7 @@ Catior_i::cat_sciop_profile (TAO_InputCDR& stream)
   // Get host and port.
   CORBA::UShort port_number;
   CORBA::UShort max_streams;
-  CORBA::ULong addresses;
+  CORBA::ULong addresses {};
 
   if (!(str >> addresses))
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -1792,7 +1792,7 @@ Catior_i::cat_nsk_profile_helper (TAO_InputCDR& stream,
   // XXX this doesn't actually go back and skip the whole
   // encapsulation...
   CORBA::Octet iiop_version_major = 1;
-  CORBA::Octet iiop_version_minor = 0;
+  CORBA::Octet iiop_version_minor {};
   if (! (str.read_octet (iiop_version_major)
          && iiop_version_major == 1
          && str.read_octet (iiop_version_minor)

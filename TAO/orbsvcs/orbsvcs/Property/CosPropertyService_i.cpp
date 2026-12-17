@@ -480,7 +480,7 @@ TAO_PropertySet::is_type_allowed (CORBA::TypeCode_ptr type)
     return 1;
 
   // Check in the allowed_property_types sequence.
-  CORBA::Boolean ret_val = 0;
+  CORBA::Boolean ret_val {};
   for (CORBA::ULong ti = 0;
        ti < this->allowed_property_types_.length ();
        ti++)
@@ -634,7 +634,7 @@ TAO_PropertySet::get_all_property_names (CORBA::ULong how_many,
     return;
 
   // Set the length of the property_names appropriately.
-  CORBA::ULong sequence_length = 0;
+  CORBA::ULong sequence_length {};
 
   if (how_many > 0)
     {
@@ -805,7 +805,7 @@ TAO_PropertySet::get_all_properties (CORBA::ULong how_many,
     return;
 
   // Set the length for the nproperties if how_many > 0.
-  CORBA::ULong sequence_length = 0;
+  CORBA::ULong sequence_length {};
 
   if (how_many > 0)
     {

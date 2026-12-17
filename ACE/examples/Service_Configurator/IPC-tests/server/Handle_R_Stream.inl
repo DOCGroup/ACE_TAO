@@ -111,7 +111,7 @@ ACE_INLINE int
 Handle_R_Stream::handle_input (ACE_HANDLE)
 {
   char buf[BUFSIZ];
-  int  bytes;
+  int  bytes {};
 
   // Try to find out if the implementation of the reactor that we are
   // using requires us to reset the event association for the newly

@@ -9,7 +9,7 @@ Performance_Test_Options performance_test_options;
 size_t
 Performance_Test_Options::count ()
 {
-  size_t total = 0;
+  size_t total {};
 
   if (performance_test_options.verbose ())
     ACE_DEBUG ((LM_DEBUG, "Thread work count size = %d\n", performance_test_options.thr_wc_size));

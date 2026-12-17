@@ -27,7 +27,7 @@ TAO_Endpoint_Acceptor_Filter::fill_profile (TAO::ObjectKey const& object_key,
        acceptor != acceptors_end;
        ++acceptor)
     {
-      bool tagfound = false;
+      bool tagfound {};
       for (CORBA::ULong epx = 0; !tagfound && epx < num_endpoints; epx++)
         {
           tagfound = (*acceptor)->tag () == endpoints_[epx]->protocol_tag();
@@ -70,7 +70,7 @@ TAO_Endpoint_Acceptor_Filter::fill_profile (TAO::ObjectKey const& object_key,
           // Iterate the endpoints in the endpoint policy to see if the endpoint
           // in the profile matches.
           CORBA::ULong ep_ndx = 0;
-          bool epmatch = false;
+          bool epmatch {};
           for (ep_ndx = 0; !epmatch && ep_ndx < num_endpoints; ++ep_ndx)
             {
               if (endpoints_[ep_ndx]->protocol_tag() != pfile->tag())

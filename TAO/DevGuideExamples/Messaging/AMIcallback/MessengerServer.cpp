@@ -5,8 +5,8 @@
 #include "ace/Get_Opt.h"
 
 ACE_TCHAR const *ior_output_file = ACE_TEXT ("MessengerServer.ior");
-unsigned int seconds_to_wait = 0;
-CORBA::Boolean servant_throws_exception = false;
+unsigned int seconds_to_wait {};
+CORBA::Boolean servant_throws_exception {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

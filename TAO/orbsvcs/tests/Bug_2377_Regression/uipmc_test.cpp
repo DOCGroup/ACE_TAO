@@ -106,7 +106,7 @@ public:
     : hello_ (Test::Hello::_duplicate (hello))
     , logger_ (log)
     , call_count_ (calls)
-    , count_ (0)
+    , count_ {}
   {
   }
   ClientThread (ClientThread const &) = delete;
@@ -121,7 +121,7 @@ public:
       {
         while (true)
           {
-            int c = 0;
+            int c {};
             {
               ACE_GUARD_RETURN (ACE_Mutex, ace_mon, this->mutex_, 0);
               c = this->count_++;

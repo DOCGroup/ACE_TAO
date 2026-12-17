@@ -211,7 +211,7 @@ TAO_Marshal_Principal::skip (CORBA::TypeCode_ptr, TAO_InputCDR *stream)
   CORBA::Boolean continue_skipping = true;
 
   // specifies the number of bytes in the Principal
-  CORBA::ULong len;
+  CORBA::ULong len {};
 
   continue_skipping = stream->read_ulong (len);
   if (len > 0 && continue_skipping)
@@ -254,20 +254,20 @@ TAO_Marshal_ObjRef::skip (CORBA::TypeCode_ptr, TAO_InputCDR *stream)
   // dynamically loaded from shared libraries via ORB_init (), and we
   // just need to be able to access such preloaded libraries here as
   // we unmarshal objrefs.
-  CORBA::ULong profiles = 0;
+  CORBA::ULong profiles {};
 
   // get the count of profiles that follow
   continue_skipping = stream->read_ulong (profiles);
 
   while (profiles-- != 0 && continue_skipping)
       {
-        CORBA::ULong tag;
+        CORBA::ULong tag {};
 
         // get the profile ID tag
         if ( (continue_skipping = stream->read_ulong (tag)) == 0)
           continue;
 
-        CORBA::ULong encap_len;
+        CORBA::ULong encap_len {};
         // ProfileData is encoded as a sequence of octet. So first get
         // the length of the sequence.
         // Create the decoding stream from the encapsulation in the
@@ -916,7 +916,7 @@ TAO_Marshal_Value::skip (CORBA::TypeCode_ptr tc, TAO_InputCDR *stream)
     {
       this->nested_processing_ = true;
 
-      CORBA::Long value_tag;
+      CORBA::Long value_tag {};
 
       if (!stream->read_long (value_tag))
         {
@@ -950,7 +950,7 @@ TAO_Marshal_Value::skip (CORBA::TypeCode_ptr tc, TAO_InputCDR *stream)
         }
       else if (adapter->is_type_info_list(value_tag))
         {
-          CORBA::Long num_types;
+          CORBA::Long num_types {};
           if (!stream->read_long (num_types))
             {
               return TAO::TRAVERSE_STOP;
@@ -969,7 +969,7 @@ TAO_Marshal_Value::skip (CORBA::TypeCode_ptr tc, TAO_InputCDR *stream)
 
       if (adapter->is_value_chunked (value_tag))
         {
-          CORBA::Long chunk_tag = 0;
+          CORBA::Long chunk_tag {};
           while (chunk_tag != -1)
             {
               if (!stream->read_long (chunk_tag))

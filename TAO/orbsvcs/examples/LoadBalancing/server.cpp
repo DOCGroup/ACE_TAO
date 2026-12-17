@@ -9,9 +9,9 @@
 
 const ACE_TCHAR *ior_output_file = ACE_TEXT("obj.ior");
 
-CORBA::Float reject_threshold = 0;
-CORBA::Float critical_threshold = 0;
-CORBA::Float dampening = 0;
+CORBA::Float reject_threshold {};
+CORBA::Float critical_threshold {};
+CORBA::Float dampening {};
 ACE_TCHAR const *strategy = ACE_TEXT("LeastLoaded");
 int number;
 

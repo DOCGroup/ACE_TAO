@@ -25,7 +25,7 @@ class Foo_Impl : public virtual POA_foo
 public:
   CORBA::Boolean match_references () override;
 
-  CORBA::String_var ior_from_main_;
+  CORBA::String_var ior_from_main_ {};
   ACE_Equal_To<const char*> equal_func;
   ACE_Hash<const char*> hash_func;
 };
@@ -72,7 +72,7 @@ Server_Task::svc ()
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  CORBA::ORB_var s_orb;
+  CORBA::ORB_var s_orb {};
   try
     {
       s_orb = CORBA::ORB_init (argc, argv);

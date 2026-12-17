@@ -52,7 +52,7 @@ int dead_member_rr_test (CORBA::ORB_ptr orb,
                          const ACE_TCHAR *group_ior,
                          Test::Basic_ptr direct_basic)
 {
-  int status = 0;
+  int status {};
 
   for (int iter = 0; iter < 4; iter++)
   {
@@ -127,7 +127,7 @@ int hang_member_rr_test (CORBA::ORB_ptr orb,
                          const ACE_TCHAR *group_ior,
                          Test::Basic_ptr /*direct_basic*/)
 {
-  int status = 0;
+  int status {};
 
   for (int iter = 0; iter < 4; iter++)
   {
@@ -216,7 +216,7 @@ int dead_member_rand_test (CORBA::ORB_ptr orb,
                            const ACE_TCHAR *group_ior,
                            Test::Basic_ptr /*direct_basic*/)
 {
-  int status = 0;
+  int status {};
 
   ACE_Vector <ACE_CString> locations;
 
@@ -293,7 +293,7 @@ int hang_member_rand_test (CORBA::ORB_ptr orb,
                            const ACE_TCHAR *group_ior,
                            Test::Basic_ptr /*direct_basic*/)
 {
-  int status = 0;
+  int status {};
 
   ACE_Vector <ACE_CString> locations;
 
@@ -387,7 +387,7 @@ int hang_member_rand_test (CORBA::ORB_ptr orb,
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int status = 0;
+  int status {};
   try
     {
       CORBA::ORB_var orb =

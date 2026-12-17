@@ -58,7 +58,7 @@ TAO_IOR_Multicast::init (char const *ior,
   char const *tmpnic = ACE_OS::strchr (mcast_addr, '@');
 
   CORBA::String_var actual_mcast_addr;
-  CORBA::ULong length_addr;
+  CORBA::ULong length_addr {};
 
   if (tmpnic != nullptr)
     {
@@ -145,11 +145,11 @@ TAO_IOR_Multicast::handle_input (ACE_HANDLE)
     ORBSVCS_DEBUG ((LM_DEBUG, "Entered TAO_IOR_Multicast::handle_input\n"));
 
   // The length of the service name string that follows.
-  CORBA::Short header;
+  CORBA::Short header {};
   // Port to which to reply.
-  ACE_UINT16 remote_port;
+  ACE_UINT16 remote_port {};
   // Name of the service for which the client is looking.
-  char service_name[BUFSIZ];
+  char service_name[BUFSIZ] {};
 
   ACE_INET_Addr remote_addr;
 
@@ -192,7 +192,7 @@ TAO_IOR_Multicast::handle_input (ACE_HANDLE)
 
   if (TAO_debug_level > 0)
     {
-      ACE_TCHAR addr[64];
+      ACE_TCHAR addr[64] {};
       remote_addr.addr_to_string (addr, sizeof (addr));
       ORBSVCS_DEBUG ((LM_DEBUG,
                   "(%P|%t) Received multicast from %s.\n"
@@ -235,7 +235,7 @@ TAO_IOR_Multicast::handle_input (ACE_HANDLE)
       ACE_INET_Addr peer_tmp (peer_addr);
       peer_tmp.set_port_number (static_cast<u_short> (0));
       ACE_INET_Addr *tmp {};
-      size_t cnt = 0;
+      size_t cnt {};
       int const err = ACE::get_ip_interfaces (cnt, tmp);
       if (err == 0)
         {
@@ -256,7 +256,7 @@ TAO_IOR_Multicast::handle_input (ACE_HANDLE)
 
   if (TAO_debug_level > 0)
     {
-      ACE_TCHAR addr[64];
+      ACE_TCHAR addr[64] {};
       peer_addr.addr_to_string (addr, sizeof (addr));
       ORBSVCS_DEBUG ((LM_DEBUG,
                   "(%P|%t) Replying to peer %s.\n",

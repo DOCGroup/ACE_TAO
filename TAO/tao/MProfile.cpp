@@ -288,7 +288,7 @@ TAO_MProfile::is_equivalent (TAO_MProfile const *rhs)
 CORBA::ULong
 TAO_MProfile::hash (CORBA::ULong max)
 {
-  CORBA::ULong hashval = 0;
+  CORBA::ULong hashval {};
 
   if (this->last_ == 0)
     {

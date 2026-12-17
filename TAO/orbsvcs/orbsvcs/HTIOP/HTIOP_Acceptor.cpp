@@ -139,7 +139,7 @@ TAO::HTIOP::Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
                                            TAO_MProfile &mprofile,
                                            CORBA::Short priority)
 {
-  CORBA::ULong index = 0;
+  CORBA::ULong index {};
   TAO_Profile *pfile {};
   TAO::HTIOP::Profile *htiop_profile {};
 
@@ -272,7 +272,7 @@ TAO::HTIOP::Acceptor::open (TAO_ORB_Core *orb_core,
     }
 
   ACE_CString proxy_host;
-  unsigned proxy_port = 0;
+  unsigned proxy_port {};
 
   int rp = this->ht_env_->get_proxy_port(proxy_port);
   if (rp == 0 && proxy_port != 0)
@@ -433,7 +433,7 @@ TAO::HTIOP::Acceptor::open_default (TAO_ORB_Core *orb_core,
     return -1;
 
 
-  unsigned proxy_port = 0;
+  unsigned proxy_port {};
   if (this->inside_ == 1 ||
       (this->inside_ == -1 &&
        this->ht_env_->get_proxy_port(proxy_port) == 0 &&
@@ -592,7 +592,7 @@ int
 TAO::HTIOP::Acceptor::dotted_decimal_address (ACE_INET_Addr &addr,
                                             char *&host)
 {
-  int result = 0;
+  int result {};
   char const *tmp {};
 
   // If the IP address in the INET_Addr is the INADDR_ANY address,
@@ -634,7 +634,7 @@ TAO::HTIOP::Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
   // it.  The hostnames will then be used when creating a
   // TAO::HTIOP::Profile for each endpoint setup on the probed
   // network interfaces.
-  size_t if_cnt = 0;
+  size_t if_cnt {};
 
   ACE_INET_Addr *inet_addrs {};
 
@@ -666,7 +666,7 @@ TAO::HTIOP::Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
 
   // Scan for the loopback interface since it shouldn't be included in
   // the list of cached hostnames unless it is the only interface.
-  size_t lo_cnt = 0;  // Loopback interface count
+  size_t lo_cnt {};  // Loopback interface count
   for (size_t j = 0; j < if_cnt; ++j)
     if (inet_addrs[j].is_loopback ())
       lo_cnt++;
@@ -696,7 +696,7 @@ TAO::HTIOP::Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
   // The number of hosts/interfaces we want to cache may not be the
   // same as the number of detected interfaces so keep a separate
   // count.
-  size_t host_cnt = 0;
+  size_t host_cnt {};
 
   for (size_t i = 0; i < if_cnt; ++i)
     {
@@ -777,7 +777,7 @@ TAO::HTIOP::Acceptor::object_key (IOP::TaggedProfile &profile,
     }
 
   CORBA::String_var host;
-  CORBA::UShort port = 0;
+  CORBA::UShort port {};
 
   // Get host and port. No processing here too..
   if (cdr.read_string (host.out ()) == 0

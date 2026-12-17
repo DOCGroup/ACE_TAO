@@ -87,7 +87,7 @@ nested_recursive_struct_test (CORBA::ORB_ptr /* orb */,
 
   CORBA::Any the_any;
 
-  Test::NestedRecursiveStruct5 foo5;
+  Test::NestedRecursiveStruct5 foo5 {};
 
   the_any <<= foo5;
 

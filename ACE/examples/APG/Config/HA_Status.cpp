@@ -17,7 +17,7 @@ public:
   int init (int argc, ACE_TCHAR *argv[]) override;
 
 private:
-  ACE_INET_Addr listen_addr_;
+  ACE_INET_Addr listen_addr_ {};
 };
 
 int
@@ -90,7 +90,7 @@ HA_Status::init (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  HA_Status status;
+  HA_Status status {};
   status.init (argc, argv);
   return 0;
 }

@@ -25,7 +25,7 @@ TAO_FT_Random::next_location (
     return false;
   }
 
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
   if (len > 1)
     {
       // Prevent integer arithmetic overflow.

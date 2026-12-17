@@ -98,12 +98,12 @@ ACE_SOCK_Dgram_Mcast_QoS::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
   if (net_if == nullptr)
     {
       ACE_INET_Addr *if_addrs = nullptr;
-      size_t if_cnt;
+      size_t if_cnt {};
 
       if (ACE::get_ip_interfaces (if_cnt, if_addrs) != 0)
         return -1;
 
-      size_t nr_subscribed = 0;
+      size_t nr_subscribed {};
 
       if (if_cnt < 2)
         {
@@ -245,7 +245,7 @@ ACE_SOCK_Dgram_Mcast_QoS::subscribe (ACE_INET_Addr const &mcast_addr,
                               -1);
         }
 
-      ip_mreq ret_mreq;
+      ip_mreq ret_mreq {};
       this->make_multicast_ifaddr (std::addressof (ret_mreq), mcast_addr, net_if);
 
       // XX This is windows stuff only. fredk

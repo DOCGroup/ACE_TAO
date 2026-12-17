@@ -16,7 +16,7 @@ class Args {};
 int
 ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {
-  int status = 0;
+  int status {};
   try
   {
     if (argc < 4) throw Args ();
@@ -44,7 +44,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     }
     else
     {
-      char buffer[256];
+      char buffer[256] {};
 
       for (unsigned long i = 0; i < 1000; i++)
       {

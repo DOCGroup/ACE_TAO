@@ -21,7 +21,7 @@ static const int UDP_PORT = ACE_DEFAULT_MULTICAST_PORT;
 static int max_message_size = BUFSIZ;
 
 // Number of times to send message of max_message_size.
-static int iterations = 0;
+static int iterations {};
 
 static void
 parse_args (int argc, ACE_TCHAR *argv[])

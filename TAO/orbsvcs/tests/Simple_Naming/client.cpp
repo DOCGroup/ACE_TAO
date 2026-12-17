@@ -1197,8 +1197,8 @@ Persistent_List_Test::execute (TAO_Naming_Client &root_context)
       CosNaming::BindingIterator_var iter;
       CosNaming::BindingList_var bindings_list;
       CosNaming::Binding_var binding;
-      unsigned int objects_found = 0;
-      unsigned int contexts_found = 0;
+      unsigned int objects_found {};
+      unsigned int contexts_found {};
 
       root_context->list (0,
                           bindings_list.out (),

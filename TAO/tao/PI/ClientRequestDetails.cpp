@@ -15,7 +15,7 @@ namespace TAO
   ClientRequestDetails::apply_policies (CORBA::PolicyList const &policies)
   {
     // Flag to check for duplicate ProcessingModePolicy objects in the list.
-    bool processing_mode_applied = false;
+    bool processing_mode_applied {};
 
     CORBA::ULong const plen = policies.length ();
 

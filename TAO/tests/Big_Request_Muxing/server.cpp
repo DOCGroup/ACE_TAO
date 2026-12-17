@@ -110,10 +110,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_Time_Value const start_time = ACE_OS::gettimeofday ();
       ACE_Time_Value end_time = start_time + ACE_Time_Value (27);
-      ACE_Time_Value runtime;
-      int count = 0;
-      int maybe_lost_count = 0;
-      bool stalled = false;
+      ACE_Time_Value runtime {};
+      int count {};
+      int maybe_lost_count {};
+      bool stalled {};
       while (payload_receiver_impl->count () < expected ||
              payload_receiver_impl->count (true) < maybe_lost)
       {
@@ -154,7 +154,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           runtime = ACE_OS::gettimeofday () - start_time;
         }
 
-      int result = 0;
+      int result {};
 
       if (count != expected)
       {

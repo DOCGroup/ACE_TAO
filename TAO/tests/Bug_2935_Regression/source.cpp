@@ -53,7 +53,7 @@ bool parse_args (int &argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
   ACE_DEBUG ((LM_DEBUG,
               "Source (%P|%t) started\n"));
   try

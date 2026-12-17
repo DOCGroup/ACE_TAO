@@ -192,7 +192,7 @@ TAO_GIOP_Message_State::get_payload_size (char *rd_ptr)
 CORBA::ULong
 TAO_GIOP_Message_State::read_ulong (char const *rd_ptr) const
 {
-  CORBA::ULong x = 0;
+  CORBA::ULong x {};
 
   // We don't need to do this sort of copy. But some compilers (read it
   // as SunCC) have a problem in deferencing from the

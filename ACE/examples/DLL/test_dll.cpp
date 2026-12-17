@@ -23,7 +23,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                        "%p",
                        "dll.open"),
                       -1);
-  Magazine_Creator mc;
+  Magazine_Creator mc {};
 
   // Cast the void* to non-pointer type first - it's not legal to
   // cast a pointer-to-object directly to a pointer-to-function.

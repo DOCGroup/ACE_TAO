@@ -59,7 +59,7 @@ private:
   CORBA::PolicyManager_var policy_manager_;
 
   // Count test local exceptions
-  unsigned short local_reply_excep_counter_;
+  unsigned short local_reply_excep_counter_ {};
 
   CORBA::Boolean const INVOKE_SYNCH;
 

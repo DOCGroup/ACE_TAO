@@ -99,7 +99,7 @@ test_named_mutex_simple (RTCORBA::RTORB_ptr rt_orb)
     {
       RTCORBA::Mutex_var larry_mutex1;
       RTCORBA::Mutex_var moe_mutex1;
-      CORBA::Boolean created_flag;
+      CORBA::Boolean created_flag {};
 
       larry_mutex1 = rt_orb->create_named_mutex ("larry",
                                                  created_flag);
@@ -296,11 +296,11 @@ test_mutex_threads (RTCORBA::RTORB_ptr rt_orb)
   // that repeatedly content for a lock.  This code is based on the
   // tests/Thread_Mutex_Test code.
 
-  Mutex_Test_Data test_data;
+  Mutex_Test_Data test_data {};
 
   const u_int n_threads = MAX_THREADS;
-  int shared_var = 0;
-  int error_flag = 0;
+  int shared_var {};
+  int error_flag {};
 
   try
     {
@@ -340,7 +340,7 @@ mutex_test_try_lock_thread (void *args)
   Mutex_Test_Data *data = reinterpret_cast<Mutex_Test_Data *> (args);
 
   RTCORBA::Mutex_ptr mutex = data->mutex;
-  CORBA::Boolean result;
+  CORBA::Boolean result {};
 
   try
     {
@@ -375,7 +375,7 @@ mutex_test_try_lock_thread (void *args)
               *data->error_flag = 1;
             }
 
-          ACE_Time_Value measured;
+          ACE_Time_Value measured {};
           timer.elapsed_time (measured);
           ACE_DEBUG ((LM_DEBUG,
                       "try_lock returned after %u secs, %u usecs\n",
@@ -406,11 +406,11 @@ mutex_test_try_lock_thread (void *args)
 static int
 test_mutex_try_lock (RTCORBA::RTORB_ptr rt_orb)
 {
-  Mutex_Test_Data test_data;
-  CORBA::Boolean result;
+  Mutex_Test_Data test_data {};
+  CORBA::Boolean result {};
 
-  int shared_var = 0;
-  int error_flag = 0;
+  int shared_var {};
+  int error_flag {};
 
   try
     {

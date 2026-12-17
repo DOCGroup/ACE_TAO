@@ -980,7 +980,7 @@ size_t
 TAO_MonitorEventChannel::get_consumers (
   Monitor_Control_Types::NameList* names)
 {
-  size_t count = 0;
+  size_t count {};
   CosNotifyChannelAdmin::AdminIDSeq_var conadmin_ids =
     this->get_all_consumeradmins ();
   CORBA::ULong length = conadmin_ids->length ();
@@ -1049,7 +1049,7 @@ size_t
 TAO_MonitorEventChannel::get_suppliers (
   Monitor_Control_Types::NameList* names)
 {
-  size_t count = 0;
+  size_t count {};
   CosNotifyChannelAdmin::AdminIDSeq_var supadmin_ids =
     this->get_all_supplieradmins ();
   CORBA::ULong length = supadmin_ids->length ();
@@ -1139,7 +1139,7 @@ TAO_MonitorEventChannel::get_admins (
   CosNotifyChannelAdmin::AdminIDSeq const &admin_ids,
   Monitor_Control_Types::NameList* names)
 {
-  size_t count = 0;
+  size_t count {};
   CORBA::ULong length = admin_ids.length ();
 
   for (CORBA::ULong j = 0; j < length; ++j)
@@ -1194,7 +1194,7 @@ TAO_MonitorEventChannel::get_threadpool_task (
 size_t
 TAO_MonitorEventChannel::calculate_queue_size (bool count)
 {
-  size_t size = 0;
+  size_t size {};
   CosNotifyChannelAdmin::AdminIDSeq_var conadmin_ids =
     this->get_all_consumeradmins ();
   CORBA::ULong length = conadmin_ids->length ();
@@ -1231,7 +1231,7 @@ void
 TAO_MonitorEventChannel::determine_slowest_consumer (
   Monitor_Control_Types::NameList* names)
 {
-  size_t largest = 0;
+  size_t largest {};
   CosNotifyChannelAdmin::AdminID id = 0;
 
   CosNotifyChannelAdmin::AdminIDSeq_var conadmin_ids =

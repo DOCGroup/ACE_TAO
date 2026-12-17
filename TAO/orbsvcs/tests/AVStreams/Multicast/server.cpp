@@ -177,7 +177,7 @@ Server::file ()
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
   CORBA::ORB_var orb = CORBA::ORB_init (argc,
                                         argv);
 

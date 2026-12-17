@@ -100,7 +100,7 @@ protected:
 
   /// This is used to count the queue length across all buffers in the Notify Service
   /// to enforce the "MaxQueueLength" property.
-  CORBA::Long global_queue_length_;
+  CORBA::Long global_queue_length_ {};
 
   /// Global queue lock used to serialize access to all queues.
   TAO_SYNCH_MUTEX global_queue_lock_;

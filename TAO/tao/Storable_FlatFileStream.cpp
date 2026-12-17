@@ -171,7 +171,7 @@ int
 TAO::Storable_FlatFileStream::open()
 {
   // For now, three flags exist "r", "w",  and "c"
-  int flags = 0;
+  int flags {};
   char const *fdmode {};
   if( ACE_OS::strchr(mode_.c_str(), 'r') )
     if( ACE_OS::strchr(mode_.c_str(), 'w') )
@@ -242,7 +242,7 @@ TAO::Storable_FlatFileStream::close()
 int
 TAO::Storable_FlatFileStream::flock (int whence, int start, int len)
 {
-  int result = 0;
+  int result {};
 #if defined (ACE_WIN32)
   ACE_UNUSED_ARG (whence);
   ACE_UNUSED_ARG (start);
@@ -250,7 +250,7 @@ TAO::Storable_FlatFileStream::flock (int whence, int start, int len)
 #else
   bool shared = std::strcmp(mode_.c_str(), "r") == 0;
   result = -1;
-  bool retry = false;
+  bool retry {};
   for (int attempts = this->retry_on_ebadf_ ? 2 : 1;
        attempts > 0 && result != 0;
        attempts--)
@@ -288,14 +288,14 @@ TAO::Storable_FlatFileStream::flock (int whence, int start, int len)
 int
 TAO::Storable_FlatFileStream::funlock (int whence, int start, int len)
 {
-  int result = 0;
+  int result {};
 #if defined (ACE_WIN32)
   ACE_UNUSED_ARG (whence);
   ACE_UNUSED_ARG (start);
   ACE_UNUSED_ARG (len);
 #else
   result = -1;
-  bool retry = false;
+  bool retry {};
   for (int attempts = this->retry_on_ebadf_ ? 2 : 1;
        attempts > 0 && result != 0;
        attempts--)
@@ -335,7 +335,7 @@ TAO::Storable_FlatFileStream::last_changed ()
   int result = -1;
   if (filelock_.handle_ != ACE_INVALID_HANDLE)
     {
-      bool retry = false;
+      bool retry {};
       result = -1;
       for (int attempts = this->retry_on_ebadf_ ? 2 : 1;
            attempts > 0 && result != 0;
@@ -425,7 +425,7 @@ TAO::Storable_FlatFileStream::operator << (const ACE_CString& str)
 TAO::Storable_Base &
 TAO::Storable_FlatFileStream::operator >> (ACE_CString& str)
 {
-  int bufSize = 0;
+  int bufSize {};
   ACE_CString::size_type const max_buf_len =
     ACE_Numeric_Limits<ACE_CString::size_type>::max ();
   int const max_int = ACE_Numeric_Limits<int>::max ();
@@ -590,7 +590,7 @@ TAO::Storable_FlatFileStream::create_backup ()
       return 0;
     }
 
-  bool retry = false;
+  bool retry {};
   int result = -1;
   for (int attempts = this->retry_on_ebadf_ ? 2 : 1;
        attempts > 0 && result < 0;
@@ -715,7 +715,7 @@ TAO::Storable_FlatFileFactory::Storable_FlatFileFactory(const ACE_CString & dire
 bool
 TAO::Storable_FlatFileFactory::is_nfs (const ACE_CString& directory)
 {
-  bool ret = false;
+  bool ret {};
 #if defined (ACE_HAS_MNTENT)
   char const *dir = directory.c_str();
   char rpath [PATH_MAX];
@@ -750,7 +750,7 @@ TAO::Storable_FlatFileFactory::is_nfs (const ACE_CString& directory)
       ACE_OS::strcpy (pos,directory.c_str());
       dir = rpath;
     }
-  size_t match = 0;
+  size_t match {};
   size_t dirlen = std::strlen(dir);
   struct mntent *ent = nullptr;
   char const *fname = "/etc/mtab";

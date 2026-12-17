@@ -35,7 +35,7 @@
 
 
 // Port used to receive for dgrams.
-static u_short port1;
+static u_short port1 {};
 
 class Dgram_Endpoint : public ACE_Event_Handler
 {

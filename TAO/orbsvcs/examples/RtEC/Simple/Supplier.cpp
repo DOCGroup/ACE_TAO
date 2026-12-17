@@ -67,7 +67,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
 
       // Simple publication, but usually the helper classes in
       // $TAO_ROOT/orbsvcs/Event_Utils.h are a better way to do this.
-      RtecEventChannelAdmin::SupplierQOS qos;
+      RtecEventChannelAdmin::SupplierQOS qos {};
       qos.publications.length (1);
       RtecEventComm::EventHeader &h0 =
         qos.publications[0].event.header;

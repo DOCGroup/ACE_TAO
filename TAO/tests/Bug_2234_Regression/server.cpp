@@ -199,7 +199,7 @@ public:
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
     }
 
-    char ca[2]= {0};
+    char ca[2] {};
     ca[0]= ('0' + ((*a.val.in() -'0') << 1));
 
     Test::MyVarStruct_var
@@ -359,8 +359,8 @@ public:
   CORBA::Any *TestAny(CORBA::Any const & a, CORBA::Any_out b, CORBA::Any & c) override
   {
     ACE_DEBUG( (LM_INFO, ". in TestAny\n") );
-    CORBA::Long aL;
-    CORBA::Long cL;
+    CORBA::Long aL {};
+    CORBA::Long cL {};
     if (a >>= aL)
     {
       if (static_cast<CORBA::Long>(1) != aL)
@@ -455,7 +455,7 @@ public:
       }
 
     b = Test::MyArray_alloc ();
-    CORBA::ULong idx (0);
+    CORBA::ULong idx {};
     b[idx].length (1);
     b[idx][0] = 8;
     ++idx;

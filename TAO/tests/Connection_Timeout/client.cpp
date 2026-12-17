@@ -70,7 +70,7 @@ test_timeout (CORBA::Object_ptr object)
       profile_timer.stop ();
 
       // Get the elampsed time
-      ACE_Profile_Timer::ACE_Elapsed_Time el;
+      ACE_Profile_Timer::ACE_Elapsed_Time el {};
       profile_timer.elapsed_time (el);
 
       // Give a 30% error margin for handling exceptions etc. It is a

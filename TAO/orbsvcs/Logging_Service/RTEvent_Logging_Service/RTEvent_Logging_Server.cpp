@@ -45,7 +45,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   TAO_EC_Default_Factory::init_svcs ();
 
-  RTEvent_Logging_Service service;
+  RTEvent_Logging_Service service {};
 
   Logging_Svc_Shutdown killer (service);
   Service_Shutdown kill_contractor (killer);

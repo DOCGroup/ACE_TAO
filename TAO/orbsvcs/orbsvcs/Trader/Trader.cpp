@@ -73,7 +73,7 @@ TAO_Trader_Base::trading_components () const
 CORBA::Boolean
 TAO_Trader_Base::is_valid_property_name (char const *ident)
 {
-  bool return_value = false;
+  bool return_value {};
 
   if (ident == nullptr)
   {
@@ -632,7 +632,7 @@ bool
 operator== (CosTrading::Admin::OctetSeq const& left,
             CosTrading::Admin::OctetSeq const& right)
 {
-  bool return_value = false;
+  bool return_value {};
 
   CORBA::ULong const left_length = left.length ();
   CORBA::ULong const right_length = right.length ();

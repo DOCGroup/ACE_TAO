@@ -883,7 +883,7 @@ TAO_Log_i::write_recordlist (DsLogAdmin::RecordList const &reclist)
       throw DsLogAdmin::LogOffDuty ();
     }
 
-  CORBA::Short num_written (0);
+  CORBA::Short num_written {};
 
   for (CORBA::ULong i = 0; i < reclist.length (); i++)
     {
@@ -1274,7 +1274,7 @@ TAO_Log_i::validate_log_qos (DsLogAdmin::QoSList const & qos)
 void
 TAO_Log_i::reset_week_mask (DsLogAdmin::WeekMask const & masks)
 {
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   weekly_intervals_.length (100);
 
   // convert the weekmask into a sequence of time intervals.

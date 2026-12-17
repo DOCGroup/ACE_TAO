@@ -367,8 +367,8 @@ RND_Supplier::disconnect ()
 void
 RND_Supplier::push_new_event ()
 {
-  CORBA::Any event;
-  CORBA::Long recursion = 0;
+  CORBA::Any event {};
+  CORBA::Long recursion {};
   event <<= recursion;
 
   this->push (event);

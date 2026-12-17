@@ -14,7 +14,7 @@ int parse_args(int argc, ACE_TCHAR* argv[])
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("i:k:o:"));
   int opt;
 
-  int result = 0;
+  int result {};
   while ((opt = get_opt ()) != EOF)
   {
     switch (opt)

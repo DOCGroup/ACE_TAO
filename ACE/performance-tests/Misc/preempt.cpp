@@ -114,7 +114,7 @@ High_Priority_Task::open (void *)
 {
   if (use_fork == 1)
     {
-      ACE_hthread_t thr_handle;
+      ACE_hthread_t thr_handle {};
       ACE_Thread::self (thr_handle);
 
       if (ACE_Thread::setprio (thr_handle, priority_) == -1)
@@ -140,9 +140,9 @@ High_Priority_Task::open (void *)
 int
 High_Priority_Task::svc ()
 {
-  ACE_hthread_t thr_handle;
+  ACE_hthread_t thr_handle {};
   ACE_Thread::self (thr_handle);
-  int prio;
+  int prio {};
 
   if (ACE_Thread::getprio (thr_handle, prio) == -1)
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "getprio failed"), -1);
@@ -216,7 +216,7 @@ Low_Priority_Task::open (void *)
 {
   if (use_fork == 1)
     {
-      ACE_hthread_t thr_handle;
+      ACE_hthread_t thr_handle {};
       ACE_Thread::self (thr_handle);
 
       if (ACE_Thread::setprio (thr_handle, priority_) == -1)
@@ -240,9 +240,9 @@ Low_Priority_Task::open (void *)
 int
 Low_Priority_Task::svc ()
 {
-  ACE_hthread_t thr_handle;
+  ACE_hthread_t thr_handle {};
   ACE_Thread::self (thr_handle);
-  int prio;
+  int prio {};
 
   if (ACE_Thread::getprio (thr_handle, prio) == -1)
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "getprio failed"), -1);
@@ -252,7 +252,7 @@ Low_Priority_Task::svc ()
 
   ACE_ASSERT (this->priority_ == prio);
 
-  u_long iterations = 0;
+  u_long iterations {};
 
   // Chew up CPU for the entire interval.
   for (;

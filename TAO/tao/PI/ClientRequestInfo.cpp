@@ -336,7 +336,7 @@ TAO_ClientRequestInfo::request_id ()
   // dropping the lower 8 bits of the this Invocation object's 64 bit
   // address (i.e. 256 bytes) is not a problem.
 
-  CORBA::ULong id = 0;
+  CORBA::ULong id {};
 
   // Note that we reinterpret_cast to an "unsigned long" instead of
   // CORBA::ULong since we need to first cast to an integer large
@@ -507,7 +507,7 @@ TAO_ClientRequestInfo::result ()
   this->check_validity ();
 
   // Generate the result on demand.
-  static constexpr CORBA::Boolean tk_void_any = false;
+  static constexpr CORBA::Boolean tk_void_any {};
   CORBA::Any *result_any =
     TAO_RequestInfo_Util::make_any (tk_void_any);
 

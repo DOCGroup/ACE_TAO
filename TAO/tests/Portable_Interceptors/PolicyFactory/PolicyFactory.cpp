@@ -9,7 +9,7 @@ PolicyFactory::create_policy (CORBA::PolicyType type, CORBA::Any const &value)
   if (type != Test::POLICY_TYPE)
       throw CORBA::PolicyError (CORBA::BAD_POLICY_TYPE);
 
-  CORBA::ULong val;
+  CORBA::ULong val {};
   if (!(value >>= val))
   {
     throw CORBA::INTERNAL ();

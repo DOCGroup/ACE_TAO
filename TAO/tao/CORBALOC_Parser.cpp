@@ -131,10 +131,10 @@ TAO_CORBALOC_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
     orb->orb_core ()->connector_registry();
 
   while (1) { // will loop on comma only.
-    size_t len = 0;
+    size_t len {};
     size_t ndx = endpoints.size();
     endpoints.size(ndx+1);
-    bool uiop_compatible = false;
+    bool uiop_compatible {};
     TAO_ConnectorSetIterator conn_iter = nullptr;
     for (conn_iter = conn_reg->begin();
          conn_iter != conn_reg->end() &&

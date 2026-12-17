@@ -29,7 +29,7 @@
 #include "ace/os_include/os_netdb.h"
 
 // Change to non-zero if test fails
-static int Test_Result = 0;
+static int Test_Result {};
 
 // In test 3, a large amount of data is sent. The purpose is to overflow the
 // TCP send window, causing the sender to block (it's a send_n). This value
@@ -147,7 +147,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("(%P) Got sock_stream[1], handle = %H\n"),
               sock_stream[1].get_handle()));
-  int res = 0;
+  int res {};
   while ((res = channel1.pre_recv()) != 0)
     {
       ACE_DEBUG ((LM_DEBUG,

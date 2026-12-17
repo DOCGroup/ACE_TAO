@@ -92,7 +92,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               ACE_TEXT("(%P|%t) Server: ")
               ACE_TEXT("Got sock[1], handle = %H\n"),
               sock[1].get_handle()));
-  int res = 0;
+  int res {};
   while ((res = channels[0]->pre_recv()) != 0)
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -125,7 +125,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               sock[0].get_handle(), sock[1].get_handle(), static_cast<void *> (session)));
 
   ssize_t got = 1;
-  ssize_t total_recv = 0;
+  ssize_t total_recv {};
 
   while (got != 0)
     {

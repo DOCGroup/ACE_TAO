@@ -2,7 +2,7 @@
 
 ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 int num_trials = 1;
-int id = 0;
+int id {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

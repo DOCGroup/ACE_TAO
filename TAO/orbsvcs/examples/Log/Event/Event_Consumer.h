@@ -45,7 +45,7 @@ public:
 
 private:
   // = Data Members
-  CORBA::ULong event_count_;
+  CORBA::ULong event_count_ {};
   // Keep track of the number of events received.
 
   /// The ORB reference used by the disconnect callback.

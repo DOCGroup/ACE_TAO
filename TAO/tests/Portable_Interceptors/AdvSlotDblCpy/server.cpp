@@ -56,7 +56,7 @@ namespace
     CORBA::Long const correctTSCvalue,
     CORBA::Long const correctRSCvalue)
   {
-    CORBA::Long number= 0;
+    CORBA::Long number {};
     CORBA::String_var
       op= ri->operation ();
 

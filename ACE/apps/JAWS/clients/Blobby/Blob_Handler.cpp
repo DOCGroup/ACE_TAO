@@ -300,7 +300,7 @@ ACE_Blob_Writer::receive_reply ()
   char buf[MAX_HEADER_SIZE];
 
   // Receive the reply from the server
-  size_t num_recvd = 0;
+  size_t num_recvd {};
   ssize_t len = peer ().recv_n (buf, sizeof buf - 1, nullptr, std::addressof (num_recvd)); // reserve one byte to store the \0
   if (len == -1)
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "Error reading header"), -1);

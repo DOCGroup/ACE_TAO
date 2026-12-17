@@ -4,7 +4,7 @@
 
 const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
 
-bool expect_error = false;
+bool expect_error {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

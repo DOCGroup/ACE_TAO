@@ -82,9 +82,9 @@ run (char* buf, size_t bufsize,
      ACE_TCHAR const* name,
      Writer writer, Reader reader)
 {
-  size_t count = 0;
-  double sum_read = 0;
-  double sum_write = 0;
+  size_t count {};
+  double sum_read {};
+  double sum_write {};
 
   for (size_t x = lo; x <= bufsize; x += s)
     {

@@ -42,7 +42,7 @@ public:
   int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override;
 
 private:
-  ACE_HANDLE handle_;
+  ACE_HANDLE handle_ {};
 };
 
 // A dummy_handle is required to reserve a slot in the ACE_Reactor's
@@ -341,7 +341,7 @@ Message_Handler::handle_input (ACE_HANDLE)
   ACE_DEBUG ((LM_DEBUG,
               "(%t) Message_Handler::handle_input\n"));
 
-  ACE_Message_Block *mb = nullptr;
+  ACE_Message_Block *mb {};
 
   if (this->getq (mb, (ACE_Time_Value *) &ACE_Time_Value::zero) == -1)
     ACE_ERROR ((LM_ERROR,

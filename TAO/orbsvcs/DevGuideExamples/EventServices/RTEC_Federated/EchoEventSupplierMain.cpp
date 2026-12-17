@@ -135,7 +135,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     PortableServer::Servant_var<TAO_EC_Gateway_IIOP> gateway =
       new TAO_EC_Gateway_IIOP;
-    bool gateway_initialized = false;
+    bool gateway_initialized {};
 
     std::cout << "Supplier starting sending of events.\n";
 

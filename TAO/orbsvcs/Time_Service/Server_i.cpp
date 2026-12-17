@@ -145,7 +145,7 @@ Server_i::register_server ()
           // OK, naming context already exists.
         }
 
-      char host_name[MAXHOSTNAMELEN];
+      char host_name[MAXHOSTNAMELEN] {};
       char server_mc_name[MAXHOSTNAMELEN];
       ACE_OS::hostname (host_name, MAXHOSTNAMELEN);
 

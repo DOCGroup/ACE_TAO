@@ -85,7 +85,7 @@ private:
   int activate_low_servants ();
 
   /// Number of arguments for the servant.
-  int argc_;
+  int argc_ {};
 
   /// Arguments for the ORB.
   ACE_TCHAR **argv_ {};
@@ -100,16 +100,16 @@ private:
   Cubit_Task **low_priority_tasks_ {};
 
   /// Priority used for the high priority servant.
-  ACE_Sched_Priority high_priority_;
+  ACE_Sched_Priority high_priority_ {};
 
   /// Priority used by the low priority servants.
-  ACE_Sched_Priority low_priority_;
+  ACE_Sched_Priority low_priority_ {};
 
   /// Number of low priority servants
-  u_int num_low_priority_;
+  u_int num_low_priority_ {};
 
   /// Number of priorities used.
-  u_int num_priorities_;
+  u_int num_priorities_ {};
 
   /**
    * Granularity of the assignment of the priorities.  Some OSs have
@@ -117,10 +117,10 @@ private:
    * with this mechanism we assign priorities to groups of threads
    * when there are more threads than priorities.
    */
-  u_int grain_;
+  u_int grain_ {};
 
   /// count of the number of priorities used within a grain.
-  u_int counter_;
+  u_int counter_ {};
 
   /// argv passed to the high priority servant.
   ACE_ARGV *high_argv_ {};

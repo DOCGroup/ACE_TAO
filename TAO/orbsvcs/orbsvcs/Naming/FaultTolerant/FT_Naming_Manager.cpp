@@ -192,7 +192,7 @@ TAO_FT_Naming_Manager::groups (::FT_Naming::LoadBalancingStrategyValue target_st
     ::FT_Naming::GroupNames (num_groups),
     CORBA::NO_MEMORY());
 
-  int matching_groups = 0;
+  int matching_groups {};
   for (int i = 0; i < num_groups; ++i)
   {
     PortableGroup::ObjectGroup_var obj_group = (all_groups.in ())[i].in ();

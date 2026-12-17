@@ -54,7 +54,7 @@ TAO_Active_Object_Map::set_system_id_size (
               break;
             }
 
-          size_t hint_size = 0;
+          size_t hint_size {};
 
           if (creation_parameters.use_active_hint_in_ids_)
           {
@@ -350,7 +350,7 @@ TAO_Active_Object_Map::is_user_id_in_map (
   bool &deactivated)
 {
   TAO_Active_Object_Map_Entry *entry {};
-  bool result = false;
+  bool result {};
   int const find_result = this->user_id_map_->find (user_id, entry);
 
   if (find_result == 0)

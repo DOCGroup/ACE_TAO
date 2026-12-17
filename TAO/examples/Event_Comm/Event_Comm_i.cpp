@@ -269,7 +269,7 @@ Notifier_i::disconnect (char const *reason)
               reason));
 
   MAP_ITERATOR mi (this->map_);
-  int count = 0;
+  int count {};
 
   // Notify all the consumers, taking into account the filtering
   // criteria.
@@ -318,7 +318,7 @@ Notifier_i::push (Event_Comm::Event const &event)
               "in Notifier_i::send_notification = %s\n",
               static_cast<char const *> (event.tag_)));
   MAP_ITERATOR mi (this->map_);
-  int count = 0;
+  int count {};
 
   // Notify all the consumers.
 

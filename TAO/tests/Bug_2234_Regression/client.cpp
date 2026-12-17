@@ -38,7 +38,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  CORBA::Boolean testFailed= 0;
+  CORBA::Boolean testFailed {};
   ACE_DEBUG( (LM_INFO, "Regression test for Bug 2234 (Interceptor arg list with var len out params)\n"));
   try
   {
@@ -307,7 +307,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
        ACE_DEBUG( (LM_INFO, "OK\n"));
 
     {
-      Test::MyArray arr_a;
+      Test::MyArray arr_a {};
       arr_a[0].length (1);
       arr_a[0][0] = 9;
       arr_a[1].length (1);
@@ -315,7 +315,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Test::MyArray_var arr_b;
 
-      Test::MyArray arr_c;
+      Test::MyArray arr_c {};
       arr_c[0].length (1);
       arr_c[0][0] = 23;
       arr_c[1].length (1);

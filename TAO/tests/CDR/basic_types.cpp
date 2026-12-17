@@ -193,10 +193,10 @@ test_put (TAO_OutputCDR &cdr, CDR_Test_Types &test_types)
 static int
 test_get (TAO_InputCDR &cdr, CDR_Test_Types const &test_types)
 {
-  CORBA::Octet xo;
-  CORBA::Short xs;
-  CORBA::Long xl;
-  CORBA::Any any;
+  CORBA::Octet xo {};
+  CORBA::Short xs {};
+  CORBA::Long xl {};
+  CORBA::Any any {};
 
   for (int i = 0; i < n; ++i)
     {
@@ -265,7 +265,7 @@ test_get (TAO_InputCDR &cdr, CDR_Test_Types const &test_types)
 #endif
       if (cdr >> any)
         {
-          CORBA::Short s;
+          CORBA::Short s {};
           if (any >>= s)
             {
               if (test_types.s != s)

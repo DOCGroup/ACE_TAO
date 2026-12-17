@@ -241,7 +241,7 @@ Sequence::run_test ()
 
   CosNotification::EventBatch batch;
   batch.length (this->supplier_batch_size_);
-  CORBA::ULong batch_index = 0;
+  CORBA::ULong batch_index {};
 
   for (int i = 0; i < this->event_count_; ++i)
     {
@@ -331,7 +331,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-  int status = 0;
+  int status {};
 
   try
     {

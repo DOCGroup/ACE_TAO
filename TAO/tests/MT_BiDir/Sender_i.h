@@ -40,7 +40,7 @@ private:
   CORBA::ULong no_clients_;
 
   /// Receiver index
-  CORBA::ULong last_index_;
+  CORBA::ULong last_index_ {};
 
   /// Payload that is being sent
   Receiver::Payload payload_;

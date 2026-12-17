@@ -288,7 +288,7 @@ EC_Latency_Consumer::done ()
 void
 EC_Latency_Consumer::push (RtecEventComm::EventSet const & events)
 {
-  ACE_hrtime_t creation;
+  ACE_hrtime_t creation {};
   ORBSVCS_Time::TimeT_to_hrtime (creation,
                                  events[0].header.creation_time);
   ACE_hrtime_t now = ACE_OS::gethrtime ();

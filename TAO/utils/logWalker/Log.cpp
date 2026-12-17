@@ -109,7 +109,7 @@ Log::get_preamble ()
   if (pid == 0)
     return;
 
-  long tid = 0;
+  long tid {};
   if ( *t == '|' )
     tid = ACE_OS::strtol(t + 1, nullptr, 10);
   else if ( *t != ')')
@@ -198,7 +198,7 @@ Log::handle_msg_octets ()
       Invocation *inv = this->dump_target_->owner();
       if (inv != nullptr)
         {
-          size_t len = 0;
+          size_t len {};
           const char *oid = this->dump_target_->target_oid(len);
           if (oid != nullptr)
             inv->set_target (oid, len);
@@ -547,7 +547,7 @@ Log::parse_cleanup_queue_i ()
           mtype = target->expected_type();
         }
       inv->set_octets (mtype == 0, target);
-      size_t len = 0;
+      size_t len {};
       const char *oid = target->target_oid(len);
       if (mtype == 0 && len > 0)
         inv->set_target (oid, len);

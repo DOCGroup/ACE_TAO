@@ -32,7 +32,7 @@ protected:
   int handle_signal (int signum, siginfo_t *, ucontext_t *) override;
 
   // Keeps track of whether we're done.
-  sig_atomic_t finished_;
+  sig_atomic_t finished_ {};
 };
 
 #endif /* ACE_CONNECTION_HANDLER_H */

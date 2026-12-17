@@ -138,19 +138,19 @@ private:
   char const *status_msg ();
 
   /// Number of transmissions sent.
-  u_long transmission_number_;
+  u_long transmission_number_ {};
 
   /// Count of packets sent in the most recent transmission.
-  u_long packets_sent_;
+  u_long packets_sent_ {};
 
   /// Status of the current or most recent transmission.
   Transmission_Status status_;
 
   /// Start time of the most recent transmission.
-  ACE_Time_Value transmission_start_;
+  ACE_Time_Value transmission_start_ {};
 
   /// Ending time of the most recent transmission.
-  ACE_Time_Value transmission_end_;
+  ACE_Time_Value transmission_end_ {};
 };
 
 /**
@@ -237,11 +237,11 @@ protected:
 
   /// Count of messages to send before stopping (-1 indicates the
   /// device should not stop).
-  long send_count_;
+  long send_count_ {};
 
   /// Currently remaining count of messages to send before stopping
   /// (-1 indicates the device should not stop).
-  long current_count_;
+  long current_count_ {};
 };
 
 /**

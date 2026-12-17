@@ -148,7 +148,7 @@ TAO_Notify_Tests_RT_Test_Filter::match_structured (CosNotification::StructuredEv
     {
       if (std::strcmp (prop_seq[i].name.in (), CosNotification::Priority) == 0)
         {
-          CORBA::Short event_priority = 0;
+          CORBA::Short event_priority {};
           prop_seq[i].value >>= event_priority;
 
           if (TAO_debug_level > 0)

@@ -54,7 +54,7 @@ private:
   void *cookie_;
   // The test provide us a cookie so we can give back our identity.
 
-  RtecEventComm::EventSourceID supplier_id_;
+  RtecEventComm::EventSourceID supplier_id_ {};
   // We generate an id based on the name....
 
   RtecEventChannelAdmin::ProxyPushConsumer_var consumer_proxy_;

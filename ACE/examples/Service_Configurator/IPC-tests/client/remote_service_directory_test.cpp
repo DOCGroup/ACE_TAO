@@ -57,7 +57,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   parse_args (argc, argv);
   // Default is to ask the server for ``help.''
   static char buf[BUFSIZ] = "help\n";
-  int n;
+  int n {};
   ACE_SOCK_Stream   sc;
   ACE_SOCK_Connector con;
 

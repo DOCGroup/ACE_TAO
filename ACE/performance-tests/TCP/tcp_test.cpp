@@ -49,7 +49,7 @@ static int svr_thrno = DEFAULT_THRNO;
 static int server = 0;
 static int client = 0;
 static int nsamples = DEFITERATIONS;
-static int so_bufsz = 0;
+static int so_bufsz {};
 static u_int use_reactor = 0;
 static int usecs = 0;
 

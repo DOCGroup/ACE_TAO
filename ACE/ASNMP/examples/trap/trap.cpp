@@ -157,7 +157,7 @@ int trapapp::run ()
    cout << "\nASNMP:INFO:SNMP Version " << (target_.get_version()+ 1) << \
        " TRAP GENERATOR SAMPLE PROGRAM \nOID: " << oid_.to_string() << "\n";
    target_.get_address(address_); // target updates port used
-   int rc;
+   int rc {};
    char const *name = address_.resolve_hostname(rc);
 
    cout << "Device: " << address_ << " ";

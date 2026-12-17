@@ -41,7 +41,7 @@ TAO_EC_Kokyu_Filter_Builder::build (
     RtecEventChannelAdmin::ConsumerQOS& qos) const
 {
   CORBA::ULong i=0,found=0;
-  CORBA::ULong pos = 0;
+  CORBA::ULong pos {};
   CORBA::Long npos = -1;
   int establish_final_consumer_dependency=0;
 

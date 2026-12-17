@@ -110,7 +110,7 @@ namespace TAO
     int closed_;
 
     /// The flags that we were opened with
-    int rwflags_;
+    int rwflags_ {};
 
     /// A flag indicating if backup/restore should be performed
     bool use_backup_;

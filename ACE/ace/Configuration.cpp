@@ -259,8 +259,8 @@ ACE_Configuration::operator== (ACE_Configuration const & rhs) const
                     }
                   else if (valueType == INTEGER)
                     {
-                      u_int thisInt = 0;
-                      u_int rhsInt = 0;
+                      u_int thisInt {};
+                      u_int rhsInt {};
                       if (nonconst_this->get_integer_value (
                             thisSection,
                             valueName.c_str (),
@@ -283,7 +283,7 @@ ACE_Configuration::operator== (ACE_Configuration const & rhs) const
                     {
                       void* thisData {};
                       void* rhsData {};
-                      size_t thisLength = 0;
+                      size_t thisLength {};
                       size_t rhsLength = 0;
                       if (nonconst_this->get_binary_value (thisSection,
                                                            valueName.c_str (),

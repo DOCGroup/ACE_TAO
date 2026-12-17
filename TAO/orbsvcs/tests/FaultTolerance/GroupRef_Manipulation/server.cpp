@@ -103,7 +103,7 @@ add_ft_prop (CORBA::ORB_ptr o,
 
 void test_colocal (ForwardRequestTest::test_ptr server)
 {
-  CORBA::ULong number = 0;
+  CORBA::ULong number {};
   for (int i = 1; i <= 25; ++i)
     {
       ACE_DEBUG ((LM_INFO,

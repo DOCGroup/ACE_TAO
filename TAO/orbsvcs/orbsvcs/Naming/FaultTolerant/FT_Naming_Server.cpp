@@ -254,7 +254,7 @@ TAO_FT_Naming_Server::init_with_orb (int argc,
 int
 TAO_FT_Naming_Server::init_naming_manager_with_orb (int, ACE_TCHAR *[], CORBA::ORB_ptr orb)
 {
-  int result = 0;
+  int result {};
 
   // Need to lock during startup to prevent access of partially
   // initialized variables

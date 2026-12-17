@@ -281,7 +281,7 @@ TAO_IOR_Manipulation_impl::is_in_ior (
     CORBA::Object_ptr ior1,
     CORBA::Object_ptr ior2)
 {
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   TAO_Profile *pfile1 = nullptr;
   TAO_Profile *pfile2 = nullptr;
   std::unique_ptr<TAO_MProfile> tmp_pfiles1 (ior1->_stubobj ()->make_profiles ());

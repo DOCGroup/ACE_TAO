@@ -157,7 +157,7 @@ TAO_Policy_Set::set_policy_overrides (CORBA::PolicyList const &policies,
 
   // Flag, indicating whether we have already overridden
   // RTCORBA::ServerProtocolPolicy during this call.
-  bool server_protocol_set = false;
+  bool server_protocol_set {};
 
   CORBA::ULong const plen = policies.length ();
 

@@ -114,7 +114,7 @@ ACE_Service_Repository::fini ()
   ACE_TRACE ("ACE_Service_Repository::fini");
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
 
-  int retval = 0;
+  int retval {};
   // Do not be tempted to use the prefix decrement operator.  Use
   // postfix decrement operator since the index is unsigned and may
   // wrap around the 0
@@ -376,7 +376,7 @@ ACE_Service_Repository::find (ACE_TCHAR const name[],
 {
   ACE_TRACE ("ACE_Service_Repository::find");
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
-  size_t ignore_location = 0;
+  size_t ignore_location {};
   return this->find_i (name, ignore_location, srp, ignore_suspended);
 }
 
@@ -389,9 +389,9 @@ ACE_Service_Repository::insert (ACE_Service_Type const *sr)
 {
   ACE_TRACE ("ACE_Service_Repository::insert");
 
-  size_t i = 0;
+  size_t i {};
   int return_value = -1;
-  ACE_Service_Type const *s = nullptr;
+  ACE_Service_Type const *s {};
 
   // Establish scope for locking while manipulating the service
   // storage
@@ -454,7 +454,7 @@ ACE_Service_Repository::resume (ACE_TCHAR const name[],
   ACE_TRACE ("ACE_Service_Repository::resume");
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
 
-  size_t i = 0;
+  size_t i {};
   if (-1 == this->find_i (name, i, srp, 0))
     return -1;
 
@@ -469,7 +469,7 @@ ACE_Service_Repository::suspend (ACE_TCHAR const name[],
 {
   ACE_TRACE ("ACE_Service_Repository::suspend");
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
-  size_t i = 0;
+  size_t i {};
   if (-1 == this->find_i (name, i, srp, 0))
     return -1;
 
@@ -523,7 +523,7 @@ ACE_Service_Repository::remove (ACE_TCHAR const name[], ACE_Service_Type **ps)
 int
 ACE_Service_Repository::remove_i (ACE_TCHAR const name[], ACE_Service_Type **ps)
 {
-  size_t i = 0;
+  size_t i {};
   if (-1 == this->find_i (name, i, nullptr, false))
     return -1;    // Not found
 

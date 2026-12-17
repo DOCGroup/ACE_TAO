@@ -186,13 +186,13 @@ LB_server::create_object_group (const char *loc_1, const char *loc_2, const char
       PortableGroup::GenericFactory_var factory3_obj =
         PortableGroup::GenericFactory::_narrow (obj.in ());
 
-      PortableGroup::FactoriesValue  factory_infos;
+      PortableGroup::FactoriesValue  factory_infos {};
       factory_infos.length (3);
 
-      PortableGroup::Criteria criteria ;
+      PortableGroup::Criteria criteria {};
       criteria.length (4);
 
-      PortableGroup::Criteria factory_criteria ;
+      PortableGroup::Criteria factory_criteria {};
       factory_criteria.length (1);
 
       PortableGroup::Property &property_one = criteria[0];

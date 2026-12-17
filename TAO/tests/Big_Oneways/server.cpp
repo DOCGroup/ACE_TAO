@@ -155,13 +155,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "done.\n"));
       ACE_DEBUG ((LM_DEBUG, "Giving start signal . . . "));
 
-      CORBA::ULong j;
+      CORBA::ULong j {};
       for (j = 0; j != peer_count; ++j)
         {
           // Make a copy of the sessions, excluding the j-th element
           Test::Session_List other_sessions (peer_count - 1);
           other_sessions.length (peer_count - 1);
-          CORBA::ULong count = 0;
+          CORBA::ULong count {};
           for (CORBA::ULong k = 0; k != peer_count; ++k)
             {
               if (k == j)

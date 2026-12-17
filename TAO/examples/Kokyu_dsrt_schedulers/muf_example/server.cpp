@@ -83,7 +83,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   MUF_Scheduler* scheduler {};
   RTScheduling::Current_var current;
-  long flags;
+  long flags {};
   int sched_policy = ACE_SCHED_RR;
   int sched_scope = ACE_SCOPE_THREAD;
 

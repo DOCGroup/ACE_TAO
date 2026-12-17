@@ -6,7 +6,7 @@ const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
 int nthreads = 1;
 bool do_shutdown = 0;
 static const ACE_TCHAR corbaloc_prefix[] = ACE_TEXT("corbaloc:");
-bool expected_object_not_exist = false;
+bool expected_object_not_exist {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -69,7 +69,7 @@ public:
   bool got_object_not_exist () const;
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
   // The ORB reference
   bool got_object_not_exist_;
 };
@@ -94,7 +94,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                           1);
 
       int timeout = 30;
-      int now = 0;
+      int now {};
       while (now < timeout && worker.got_object_not_exist () != expected_object_not_exist)
       {
         now += 5;

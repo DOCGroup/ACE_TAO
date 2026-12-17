@@ -32,8 +32,8 @@ protected:
   ACE_CString name_;
   CORBA::Short discard_policy_;
   CORBA::Long max_events_per_consumer_;
-  CORBA::Long count_;
-  CORBA::Long first_;
+  CORBA::Long count_ {};
+  CORBA::Long first_ {};
   Notify_Test_Client& client_;
   CORBA::Long sent_;
 };

@@ -57,7 +57,7 @@ private:
   Object_A_i object_A_i_;
 
   /// Number of commandline arguments.
-  int argc_;
+  int argc_ {};
 
   /// commandline arguments.
   ACE_TCHAR **argv_ {};

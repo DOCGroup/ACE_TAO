@@ -63,7 +63,7 @@ ACE_Capabilities::parse (ACE_TCHAR const *buf, ACE_TString &cap)
           if (ACE_OS::ace_isdigit(*buf))
             {
               // @@ UNICODE Does this work with unicode?
-              int oc = 0;
+              int oc {};
               for (int i = 0;
                    i < 3 && *buf && ACE_OS::ace_isdigit (*buf);
                    i++)
@@ -81,7 +81,7 @@ ACE_Capabilities::parse (ACE_TCHAR const *buf, ACE_TString &cap)
 ACE_TCHAR const *
 ACE_Capabilities::parse (ACE_TCHAR const *buf, int &cap)
 {
-  int n = 0;
+  int n {};
 
   while (*buf && ACE_OS::ace_isdigit (*buf))
     {

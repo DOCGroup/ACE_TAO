@@ -80,7 +80,7 @@ public:
   {
     while (1)
       {
-        int item;
+        int item {};
 
         // Busy wait.
         do
@@ -117,7 +117,7 @@ private:
 // Listing 4 code/ch14
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  int shared_buf[Q_SIZE];
+  int shared_buf[Q_SIZE] {};
   SafeUInt in = 0;
   SafeUInt out = 0;
 

@@ -159,7 +159,7 @@ template <typename CHAR_TYPE>
 int
 ACE_Arg_Shifter_T<CHAR_TYPE>::consume_arg (int number)
 {
-  int retval = 0;
+  int retval {};
 
   // Stick knowns at the end of the vector (consumed).
   if (this->is_anything_left() >= number)
@@ -180,7 +180,7 @@ template <typename CHAR_TYPE>
 int
 ACE_Arg_Shifter_T<CHAR_TYPE>::ignore_arg (int number)
 {
-  int retval = 0;
+  int retval {};
 
   // Keep unknowns at the head of the vector.
   if (this->is_anything_left () >= number)

@@ -263,7 +263,7 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::activate_svc_handler (SVC_HANDLER *s
 {
   ACE_TRACE ("ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::activate_svc_handler");
   // No errors initially
-  bool error = false;
+  bool error {};
 
   // See if we should enable non-blocking I/O on the <svc_handler>'s
   // peer.
@@ -517,7 +517,7 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::connect_n
  ACE_TCHAR *failed_svc_handlers,
  ACE_Synch_Options const &synch_options)
 {
-  int result = 0;
+  int result {};
 
   for (size_t i = 0; i < n; i++)
     {

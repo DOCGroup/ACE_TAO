@@ -27,7 +27,7 @@
 #include "ace/OS_NS_sys_socket.h"
 
 // Change to non-zero if test fails
-static int Test_Result = 0;
+static int Test_Result {};
 
 size_t const Test3_Send_Size = 4*1024;
 size_t const Test3_Loops = 10;
@@ -92,7 +92,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE::HTBP::ID_Requestor req (&env);
   ACE::HTBP::Addr local(ACE_TEXT_ALWAYS_CHAR(req.get_HTID()));
 
-  unsigned proxy_port = 0;
+  unsigned proxy_port {};
   ACE_TString proxy_host;
 
   if (env.get_proxy_port(proxy_port) != 0 ||
@@ -189,7 +189,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   u_char buffer2[255];
 
-  ssize_t total = 0;
+  ssize_t total {};
   do {
     len = stream.recv (buffer2+total, 145 - total);
     ACE_DEBUG ((LM_DEBUG,

@@ -44,8 +44,8 @@ do_parent (ACE_TCHAR const fifo_name[],
            ACE_TCHAR input_filename[])
 {
   ACE_FIFO_Send fifo_sender (fifo_name, O_WRONLY | O_CREAT);
-  ssize_t len;
-  char buf[BUFSIZ];
+  ssize_t len {};
+  char buf[BUFSIZ] {};
 
   if (fifo_sender.get_handle () == ACE_INVALID_HANDLE)
   {

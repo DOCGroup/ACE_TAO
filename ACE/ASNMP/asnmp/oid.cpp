@@ -70,7 +70,7 @@ Oid::Oid( char const * dotted_oid_string, size_t size)
     ACE_OS::memcpy( (void *)ptr, dotted_oid_string, size);
   }
 
-  size_t byte_counter;
+  size_t byte_counter {};
   if (StrToOid( (char *) ptr, &smival.value.oid, byte_counter) < 0)
     set_invalid();
   if (ptr != dotted_oid_string)
@@ -471,7 +471,7 @@ char const * Oid::to_string()
   ACE_NEW_RETURN(iv_str, char[ n], "");
 
   // convert to an output string
-  size_t how_many;
+  size_t how_many {};
   if ( valid() && iv_str != 0)
     if (OidToStr(&smival.value.oid,n,iv_str, how_many) < 0)
       return "ERROR: Oid::OidToStr failed";

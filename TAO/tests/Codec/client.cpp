@@ -11,7 +11,7 @@ gen_wstring (CORBA::ULong max_length)
 {
   CORBA::ULong len = max_length;
   CORBA::WChar *buf = CORBA::wstring_alloc (len);
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
   CORBA::WChar limit =
     ACE_OutputCDR::wchar_maxbytes() == 1 ? ACE_OCTET_MAX : ACE_WCHAR_MAX;
   while (i < len)
@@ -80,7 +80,7 @@ test_codec (IOP::Codec_ptr codec)
   CORBA::WChar* E = gen_wstring (25);
 
   // Create the structure to be encoded.
-  Foo::Bar value;
+  Foo::Bar value {};
   value.A = A;
   value.B = B;
   value.C = C;
@@ -89,13 +89,13 @@ test_codec (IOP::Codec_ptr codec)
 
   CORBA::wstring_free (E);
 
-  CORBA::Any data;
+  CORBA::Any data {};
   data <<= value;
 
   // ----------------------------------------------------------
 
-  CORBA::OctetSeq_var encoded_data;
-  CORBA::Any_var decoded_data;
+  CORBA::OctetSeq_var encoded_data {};
+  CORBA::Any_var decoded_data {};
   Foo::Bar const *extracted_value {};
 
   // Encode the structure into an octet sequence using the CDR
@@ -174,7 +174,7 @@ test_codec (IOP::Codec_ptr codec)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int retval = 0;
+  int retval {};
   try
     {
       CORBA::ORB_var orb =
@@ -191,7 +191,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Set up a structure that contains information necessary to
       // create a GIOP 1.1 CDR encapsulation Codec.
-      IOP::Encoding_1_2 encoding_1_2;
+      IOP::Encoding_1_2 encoding_1_2 {};
       encoding_1_2.format = IOP::ENCODING_CDR_ENCAPS;
       encoding_1_2.major_version = 1;
       encoding_1_2.minor_version = 2;
@@ -206,7 +206,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Set up a structure that contains information necessary to
       // create a GIOP 1.1 CDR encapsulation Codec.
-      IOP::Encoding encoding;
+      IOP::Encoding encoding {};
       encoding.format = IOP::ENCODING_CDR_ENCAPS;
       encoding.major_version = 1;
       encoding.minor_version = 1;

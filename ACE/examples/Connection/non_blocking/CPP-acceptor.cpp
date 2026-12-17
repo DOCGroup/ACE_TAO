@@ -34,7 +34,7 @@ template <typename PEER_STREAM> int
 Svc_Handler<PEER_STREAM>::open (void *)
 {
   typename PEER_STREAM::PEER_ADDR client_addr;
-  ACE_TCHAR buf[BUFSIZ];
+  ACE_TCHAR buf[BUFSIZ] {};
 
   if (this->peer ().get_remote_addr (client_addr) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -181,7 +181,7 @@ IPC_Server<SVC_HANDLER, PEER_ACCEPTOR>::handle_close (ACE_HANDLE handle, ACE_Rea
 template <typename SVC_HANDLER, typename PEER_ACCEPTOR> int
 IPC_Server<SVC_HANDLER, PEER_ACCEPTOR>::svc ()
 {
-  ACE_TCHAR buf[BUFSIZ];
+  ACE_TCHAR buf[BUFSIZ] {};
 
   if (this->server_addr_.addr_to_string (buf,
                                          sizeof buf) == -1)

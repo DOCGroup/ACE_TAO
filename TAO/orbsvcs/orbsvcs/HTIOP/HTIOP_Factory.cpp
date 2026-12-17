@@ -49,7 +49,7 @@ TAO::HTIOP::Protocol_Factory::init (int argc,
 {
   ACE_TCHAR const * config_file {};
   ACE_TCHAR const * persist_file {};
-  unsigned proxy_port = 0;
+  unsigned proxy_port {};
   ACE_TCHAR const * proxy_host {};
 
   ACE_stat statbuf;

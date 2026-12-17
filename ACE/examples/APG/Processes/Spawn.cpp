@@ -28,7 +28,7 @@ public:
     ACE_TRACE ("Manager::doWork");
 
     // Spawn the new process; prepare() hook is called first.
-    ACE_Process_Options options;
+    ACE_Process_Options options {};
     pid_t pid = this->spawn (options);
     if (pid == ACE_INVALID_PID)
       ACE_ERROR_RETURN((LM_ERROR, ACE_TEXT ("%p\n"),
@@ -178,7 +178,7 @@ public:
   {
     ACE_TRACE ("Slave::readLine");
 
-    int i = 0;
+    int i {};
     while (true)
       {
         ssize_t retval = ACE_OS::read (ACE_STDIN, &str[i], 1);

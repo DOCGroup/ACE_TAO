@@ -163,7 +163,7 @@ Logger_i::logv (Logger::Log_Record const &log_rec,
                       static_cast<ACE_UINT32> (addr));
 
   // Create a buffer and fill it with the host name of the logger
-  ACE_TCHAR namebuf[MAXHOSTNAMELEN + 1];
+  ACE_TCHAR namebuf[MAXHOSTNAMELEN + 1] {};
 
   ACE_OS::strncpy (namebuf, ACE_TEXT_CHAR_TO_TCHAR(addy.get_host_addr ()), MAXHOSTNAMELEN);
 

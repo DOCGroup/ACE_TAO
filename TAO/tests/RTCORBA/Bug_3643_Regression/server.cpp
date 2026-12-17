@@ -221,10 +221,10 @@ Task::svc ()
 
       poa_manager->activate ();
 
-      CORBA::ULong stacksize = 0;
+      CORBA::ULong stacksize {};
       CORBA::Boolean allow_request_buffering = 0;
-      CORBA::ULong max_buffered_requests = 0;
-      CORBA::ULong max_request_buffer_size = 0;
+      CORBA::ULong max_buffered_requests {};
+      CORBA::ULong max_request_buffer_size {};
 
       RTCORBA::ThreadpoolId threadpool_id_1 =
         rt_orb->create_threadpool (stacksize,

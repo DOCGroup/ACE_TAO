@@ -109,7 +109,7 @@ Sender_QoS_Event_Handler::handle_qos (ACE_HANDLE)
   iov[0].iov_base = const_cast<char *>(msg);
   iov[0].iov_len = std::strlen(msg);
 
-  size_t bytes_sent = 0;
+  size_t bytes_sent {};
 
   // Send "Hello" to the QoS session address to which the receiver has
   // subscribed.

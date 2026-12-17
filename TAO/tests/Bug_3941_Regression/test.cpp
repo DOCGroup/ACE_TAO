@@ -23,7 +23,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       orb->register_value_factory (ev0_fac->tao_repository_id (), ev0_fac);
       orb->register_value_factory (ev1_fac->tao_repository_id (), ev1_fac);
 
-      test::event0_var ev0;
+      test::event0_var ev0 {};
       ACE_NEW_RETURN (ev0,
                       OBV_test::event0,
                       -1);
@@ -73,7 +73,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Read ev1 from CDR, this should fail (we actually encoded a ev0),
       // but *NOT* leak memory.
-      test::event1_var ev1;
+      test::event1_var ev1 {};
       if (input >> ev1.out ())
         {
           ACE_ERROR_RETURN ((LM_DEBUG,

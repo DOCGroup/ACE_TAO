@@ -89,13 +89,13 @@ private:
   const char *text_;
 
   /// Index into the string.
-  size_t index_;
+  size_t index_ {};
 
   /// This value is 0 if logging is turned off, non-zero otherwise
-  int logging_;
+  int logging_ {};
 
   /// This value holds a count of packets created.
-  u_long packet_count_;
+  u_long packet_count_ {};
 };
 
 /**
@@ -134,10 +134,10 @@ public:
 
 private:
   /// This value holds the logging level.
-  int logging_;
+  int logging_ {};
 
   /// This value holds a count of packets received.
-  u_long packet_count_;
+  u_long packet_count_ {};
 };
 
 /**
@@ -302,7 +302,7 @@ public:
 private:
   /// Count of the number of messages to send from the
   /// relay object to the output device object.
-  u_long send_count_;
+  u_long send_count_ {};
 
   /// Stores the expected duration until expiration, and is used to
   /// re-register the handler if there are still sends to perform.

@@ -75,7 +75,7 @@ public:
 
 private:
   /// The orb
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 /**
@@ -110,7 +110,7 @@ private:
   int niterations_;
 
 
-  TAO_SYNCH_MUTEX mutex_;
+  TAO_SYNCH_MUTEX mutex_ {};
 };
 
 int

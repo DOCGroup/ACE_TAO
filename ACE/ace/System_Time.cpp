@@ -97,7 +97,7 @@ ACE_System_Time::get_master_system_time (time_t &time_out)
         }
     }
 
-  time_t local_time;
+  time_t local_time {};
 
   // If delta_time is positive, it means that the system clock is
   // ahead of our local clock so add delta to the local time to get an
@@ -122,7 +122,7 @@ int
 ACE_System_Time::get_master_system_time (ACE_Time_Value &time_out)
 {
   ACE_TRACE ("ACE_System_Time::get_master_system_time");
-  time_t to;
+  time_t to {};
   if (this->get_master_system_time (to) == -1)
   {
     return -1;

@@ -42,7 +42,7 @@ Logging_Svc_Shutdown::operator() (int which_signal)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Basic_Logging_Service service;
+  Basic_Logging_Service service {};
 
   Logging_Svc_Shutdown killer (service);
   Service_Shutdown kill_contractor (killer);

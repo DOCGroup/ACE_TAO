@@ -53,7 +53,7 @@ private:
   char *name_;
 
   /// The size of this part.
-  int size_;
+  int size_ {};
 };
 
 #endif /* GADGET_PART_IMPL_H */

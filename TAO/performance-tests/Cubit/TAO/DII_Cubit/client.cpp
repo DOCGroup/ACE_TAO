@@ -102,7 +102,7 @@ private:
   static char const *stats_messages_[];
 
   /// # of arguments on the command line.
-  int argc_;
+  int argc_ {};
 
   /// arguments from command line.
   ACE_TCHAR **argv_ {};
@@ -114,7 +114,7 @@ private:
   int shutdown_;
 
   /// Storage of the ORB reference.
-  CORBA::ORB_var orb_var_;
+  CORBA::ORB_var orb_var_ {};
 
   /// Storage of the Cubit_factory objref
   CORBA::Object_var factory_var_;
@@ -123,10 +123,10 @@ private:
   CORBA::Object_var obj_var_;
 
   /// # of calls made to functions.
-  CORBA::ULong call_count_;
+  CORBA::ULong call_count_ {};
 
   /// # of errors incurred in the lifetime of the application.
-  CORBA::ULong error_count_;
+  CORBA::ULong error_count_ {};
 
   /// IOR of the factory used to make a Cubit object.
   ACE_CString factory_IOR_;
@@ -364,7 +364,7 @@ DII_Cubit_Client::cube_short_dii ()
       CORBA::Request_var req (this->obj_var_->_request ("cube_short"));
 
 
-      CORBA::Short ret_short = 0;
+      CORBA::Short ret_short {};
       CORBA::Short arg_short = -3;
 
       // Add the short to the request arg list.
@@ -403,7 +403,7 @@ DII_Cubit_Client::cube_long_dii ()
       CORBA::Request_var req (this->obj_var_->_request ("cube_long"));
 
 
-      CORBA::Long ret_long = 0;
+      CORBA::Long ret_long {};
       CORBA::Long arg_long = -7;
 
       // Add the long to the request arg list.
@@ -442,7 +442,7 @@ DII_Cubit_Client::cube_octet_dii ()
       CORBA::Request_var req (this->obj_var_->_request ("cube_octet"));
 
 
-      CORBA::Octet ret_octet = 0;
+      CORBA::Octet ret_octet {};
       CORBA::Octet arg_octet = 5;
 
       // Add the octet to the request arg list.

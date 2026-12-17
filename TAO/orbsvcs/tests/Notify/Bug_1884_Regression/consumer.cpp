@@ -42,7 +42,7 @@ namespace CosNotifyCommImpl
     };
 
   private:
-    bool received_;
+    bool received_ {};
   };
 }
 
@@ -108,7 +108,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
     //Obtain a Proxy Consumer
-    CosNotifyChannelAdmin::ProxyID proxy_id;
+    CosNotifyChannelAdmin::ProxyID proxy_id {};
     CosNotifyChannelAdmin::ClientType ctype = CosNotifyChannelAdmin::STRUCTURED_EVENT;
 
     CosNotifyChannelAdmin::ProxySupplier_var proxySupplier_obj;

@@ -30,7 +30,7 @@ Session::svc ()
   /// Automatically decrease the reference count at the end of the
   /// thread
   PortableServer::ServantBase_var auto_decrement (this);
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
 
   try
     {

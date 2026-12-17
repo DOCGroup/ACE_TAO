@@ -716,7 +716,7 @@ TAO_DynValue_i::to_outputCDR (TAO_OutputCDR &out_cdr)
 
       CORBA::ULong const num_ids =
           ACE_Utils::truncate_cast<CORBA::ULong> (this->da_base_types_.size ());
-      CORBA::ULong trunc_ids;
+      CORBA::ULong trunc_ids {};
       for (trunc_ids= 0u; trunc_ids < num_ids - 1u; ++trunc_ids)
         {
           if (CORBA::VM_TRUNCATABLE !=
@@ -1008,7 +1008,7 @@ TAO_DynValue_i::from_inputCDR (TAO_InputCDR &strm)
 
       // Read the offset from the stream (should be negative to point
       // back to original)
-      CORBA::Long offset = 0;
+      CORBA::Long offset {};
       if (!strm.read_long (offset) ||  0 <= offset)
         {
           if (TAO_debug_level)
@@ -1075,9 +1075,9 @@ TAO_DynValue_i::from_inputCDR (TAO_InputCDR &strm)
 
   // Work out if the encoded valuetype inside the any is
   // required to be truncated into our DynValue.
-  CORBA::Boolean requires_truncation = false;
+  CORBA::Boolean requires_truncation {};
   char const* const our_id = this->da_base_types_[0]->id ();
-  CORBA::ULong i;
+  CORBA::ULong i {};
   for (i= 0u; i < num_ids; ++i)
     {
       // Does the current id match our DynValue id?

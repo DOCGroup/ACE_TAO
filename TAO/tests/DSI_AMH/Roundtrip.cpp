@@ -42,13 +42,13 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request,
       const char *arg {};
       *(nv->value ()) >>= arg;
 
-      CORBA::Boolean type_matches = false;
+      CORBA::Boolean type_matches {};
       if (std::strcmp (arg, "IDL:Test/Roundtrip:1.0") == 0
           || std::strcmp (arg, "IDL:omg.org/CORBA/Object:1.0") == 0
           || std::strcmp (arg, "") == 0)
         type_matches = true;
 
-      CORBA::Any result_any;
+      CORBA::Any result_any {};
       result_any <<= CORBA::Any::from_boolean (type_matches);
 
       // AMH way of replying
@@ -79,7 +79,7 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request,
       return;
     }
 
-  CORBA::Any bad_operation;
+  CORBA::Any bad_operation {};
   CORBA::BAD_OPERATION exception;
   bad_operation <<= exception;
   request->set_exception (bad_operation);

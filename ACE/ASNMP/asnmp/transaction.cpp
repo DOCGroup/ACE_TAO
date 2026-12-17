@@ -47,7 +47,7 @@ transaction::~transaction ()
 int transaction::run ()
 {
   int rc, done = 0;
-  int retry_counter = 0;
+  int retry_counter {};
   ACE_Time_Value to (params_.get_timeout (), 0); // seconds
   ACE_Reactor *reactor = ACE_Reactor::instance ();
 

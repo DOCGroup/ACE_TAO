@@ -61,7 +61,7 @@ foo_i::shutdown ()
 void
 foo_i::destroy ()
 {
-  bool expected_exception_raised = false;
+  bool expected_exception_raised {};
 
   try
     {

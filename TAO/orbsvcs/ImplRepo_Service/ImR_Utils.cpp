@@ -72,7 +72,7 @@ ImR_Utils::stringToEnvList(ACE_CString const& s,
   size_t pos = 0;
   size_t start = 0;
 
-  CORBA::ULong idx =  0;
+  CORBA::ULong idx {};
   for (pos = s.find ('\n'); pos != ACE_CString::npos; pos = s.find ('\n',pos + 1))
     {
       idx++;
@@ -136,7 +136,7 @@ ImR_Utils::stringToPeerList (ACE_CString const& s, CORBA::StringSeq& ret)
   size_t pos = 0;
   size_t start = 0;
 
-  CORBA::ULong idx =  0;
+  CORBA::ULong idx {};
   for (pos = s.find ('\n'); pos != ACE_CString::npos; pos = s.find ('\n',pos + 1))
     {
       idx++;

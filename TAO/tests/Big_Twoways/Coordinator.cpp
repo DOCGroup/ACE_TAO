@@ -27,7 +27,7 @@ Coordinator::create_session_list (Test::Session_Control_ptr session_control,
                                   Test::Session_List &session_list)
 {
   session_list.length (this->peer_count_);
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   for (Test::Peer_var *i = this->peers_;
        i != this->peers_ + this->peer_count_;
        ++i)

@@ -69,7 +69,7 @@ make_wstring (const char *str)
 // Client
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int error_count = 0;
+  int error_count {};
 
   try
     {

@@ -28,7 +28,7 @@ int Client::open (void *p)
 // Listing 3 code/ch07
 int Client::handle_input (ACE_HANDLE)
 {
-  char buf[64];
+  char buf[64] {};
   ssize_t recv_cnt = this->peer ().recv (buf, sizeof (buf) - 1);
   if (recv_cnt > 0)
     {

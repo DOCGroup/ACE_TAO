@@ -89,8 +89,8 @@ public:
     if (this->number_of_requests_ > 0)
       this->number_of_requests_--;
 
-    int tries = 0;
-    int result = 0;
+    int tries {};
+    int result {};
 
     do
       {

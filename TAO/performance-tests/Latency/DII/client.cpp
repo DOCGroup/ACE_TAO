@@ -102,7 +102,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           CORBA::Request_var request =
             object->_request ("test_method");
 
-          CORBA::ULongLong dummy = 0;
+          CORBA::ULongLong dummy {};
           request->add_in_arg ("send_time") <<= dummy;
 
           request->set_return_type (CORBA::_tc_ulonglong);

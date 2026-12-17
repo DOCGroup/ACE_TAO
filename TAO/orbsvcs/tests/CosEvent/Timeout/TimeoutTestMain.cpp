@@ -44,7 +44,7 @@ struct SupplierTask : ACE_Task_Base
     for (int i = 0; i < N_ITERATIONS; ++i)
       {
         // Insert the event data into an any.
-        CORBA::Any any;
+        CORBA::Any any {};
         any <<= eventData.in ();
 
         // Now push the event to the consumer
@@ -64,7 +64,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       // Initialize the ORB.
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
-      CORBA::ORB_var s_orb;
+      CORBA::ORB_var s_orb {};
 
       // Find the Naming Service.
       CORBA::Object_var obj = orb->resolve_initial_references ("NameService");
@@ -135,7 +135,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           // The supplier will use its own ORB.
           CORBA::String_var ec_str = orb->object_to_string (ec.in ());
 
-          int no_args = 0;
+          int no_args {};
           ACE_TCHAR **no_argv {};
           s_orb = CORBA::ORB_init (no_args, no_argv,
                                    "Supplier_pure_client_ORB");

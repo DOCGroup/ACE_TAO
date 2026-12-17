@@ -68,11 +68,11 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
   START_PERIODIC_MONITORS;
 
   /// Run the monitor checker in a separate thread.
-  Monitor_Checker monitor_checker;
+  Monitor_Checker monitor_checker {};
   monitor_checker.activate ();
 
   /// Spawn 100 threads, sleep until they finish.
-  Worker worker;
+  Worker worker {};
   worker.activate (THR_NEW_LWP | THR_JOINABLE | THR_INHERIT_SCHED, 100);
 
   ACE_OS::sleep (6);

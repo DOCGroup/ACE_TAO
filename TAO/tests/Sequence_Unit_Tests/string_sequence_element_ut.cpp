@@ -383,7 +383,7 @@ struct Tester
   int
   test_all ()
   {
-    int status = 0;
+    int status {};
     status += this->test_assignment_from_const_string ();
     status += this->test_assignment_from_element ();
     status += this->test_self_assignment ();
@@ -398,7 +398,7 @@ struct Tester
 
 int ACE_TMAIN (int, ACE_TCHAR*[])
 {
-  int status = 0;
+  int status {};
 
   try
     {

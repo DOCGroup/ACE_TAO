@@ -42,7 +42,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (parse_args (argc, argv) != 0)
     return 1;
 
-  XtAppContext app;
+  XtAppContext app {};
   Widget toplevel = XtAppInitialize (&app,
                                      "Stopwatch",
                                      0,

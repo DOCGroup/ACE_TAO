@@ -45,9 +45,9 @@ public:
 
 private:
   ACE_Mutex lock_;
-  int orb_threads_;
-  int busy_threads_;
-  CORBA::Short message_counter_;
+  int orb_threads_ {};
+  int busy_threads_ {};
+  CORBA::Short message_counter_ {};
 
   int run_test ();
 public:
@@ -91,13 +91,13 @@ Worker::svc ()
       ++this->busy_threads_;
     }
   }
-  bool excep = false;
+  bool excep {};
   ACE_DEBUG ((LM_DEBUG, "(%t) starting loop\n"));
   for (int i = 0; i < 40; i++)
     {
       try
         {
-          CORBA::Short n = 0;
+          CORBA::Short n {};
           {
             ACE_GUARD_RETURN (ACE_Mutex, ace_mon, this->lock_, 0);
             n = ++this->message_counter_;

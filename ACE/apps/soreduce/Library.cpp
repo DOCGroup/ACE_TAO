@@ -191,7 +191,7 @@ Library::~Library ()
 void
 Library::set_path (char const *p)
 {
-  char abspath[1000];
+  char abspath[1000] {};
   ACE_OS::memset (abspath,0,1000);
   ssize_t abspathlen = ACE_OS::readlink(p,abspath,999);
   ACE_CString path (p);

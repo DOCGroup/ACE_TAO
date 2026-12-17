@@ -260,7 +260,7 @@ private:
   ACE_Service_Repository &svc_rep_;
 
   /// Next index location that we haven't yet seen.
-  size_t next_;
+  size_t next_ {};
 
   /// Are we ignoring suspended services?
   bool const ignore_suspended_;

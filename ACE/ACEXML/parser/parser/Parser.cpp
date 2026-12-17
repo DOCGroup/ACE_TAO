@@ -350,7 +350,7 @@ ACEXML_Parser::parse_external_subset ()
 {
   this->ref_state_ = ACEXML_ParserInt::IN_EXT_DTD;
   this->external_subset_ = 1;
-  size_t nrelems = 0;
+  size_t nrelems {};
   ACEXML_Char nextch = this->skip_whitespace();
   do {
     switch (nextch)
@@ -845,7 +845,7 @@ ACEXML_Parser::parse_content (ACEXML_Char const *startname,
                               ACEXML_Char const*& ns_lname, int ns_flag)
 {
   ACEXML_Char *cdata {};
-  size_t cdata_length = 0;
+  size_t cdata_length {};
 
   // Parse element contents.
   while (1)
@@ -932,7 +932,7 @@ ACEXML_Parser::parse_content (ACEXML_Char const *startname,
             if (this->peek () == '#')
               {
                 ACEXML_Char buf[7];
-                size_t len = 0;
+                size_t len {};
                 do
                   {
                     len = sizeof (buf);
@@ -1008,8 +1008,8 @@ ACEXML_Parser::parse_cdata ()
                         ACE_TEXT ("section"));
     }
 
-  ACEXML_Char ch;
-  int datalen = 0;
+  ACEXML_Char ch {};
+  int datalen {};
   ACEXML_Char *cdata {};
   while (1)
     {
@@ -1071,7 +1071,7 @@ ACEXML_Parser::parse_entity_decl ()
       this->fatal_error (ACE_TEXT ("Expecting space between entity name and ")
                          ACE_TEXT ("entityDef"));
     }
-  int retval = 0;
+  int retval {};
   if (nextch == '\'' || nextch == '"')
     {
       ACEXML_Char *entity_value {};
@@ -1662,7 +1662,7 @@ ACEXML_Parser::parse_children_definition ()
 {
   this->get ();                 // consume the '('
   this->check_for_PE_reference ();
-  int subelement_number = 0;
+  int subelement_number {};
   ACEXML_Char nextch = this->peek();
   switch (nextch)
     {
@@ -1856,7 +1856,7 @@ ACEXML_Parser::parse_char_reference (ACEXML_Char *buf, size_t& len)
       hex = 1;
       this->get ();
     }
-  size_t i = 0;
+  size_t i {};
   int more_digit = 0;
   ch = this->get ();
   for ( ; i < len &&
@@ -2788,7 +2788,7 @@ ACEXML_Parser::parse_xml_decl ()
 int
 ACEXML_Parser::parse_comment ()
 {
-  int state = 0;
+  int state {};
 
   if (this->get () != '-' ||    // Skip the opening "<!--"
       this->get () != '-' ||    // completely.
@@ -2822,7 +2822,7 @@ ACEXML_Parser::parse_processing_instruction ()
       this->fatal_error(ACE_TEXT ("PI can't have 'xml' in PITarget"));
     }
 
-  int state = 0;
+  int state {};
 
   ACEXML_Char ch = this->skip_whitespace();
   while (state < 2)

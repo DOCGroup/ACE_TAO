@@ -54,7 +54,7 @@ public:
   char *locate (char const *) override;
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 char *

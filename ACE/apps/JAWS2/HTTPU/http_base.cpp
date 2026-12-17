@@ -46,7 +46,7 @@ HTTP_Base::receive (ACE_Message_Block &mb)
 int
 HTTP_Base::deliver (ACE_Message_Block &mb)
 {
-  JAWS_Header_Data *data = 0;
+  JAWS_Header_Data *data {};
 
   // Deliver this outgoing request.
   // We do this by building the request up and writing it into the

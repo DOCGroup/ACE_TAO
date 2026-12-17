@@ -66,11 +66,11 @@ class TestSupplier
 {
   int num_events_;
 
-  CosEventChannelAdmin::SupplierAdmin_var admin_;
-  CosEventChannelAdmin::ProxyPushConsumer_var consumer_;
-  PortableServer::ObjectId_var id_;
-  int event_count_;
-  bool connected_;
+  CosEventChannelAdmin::SupplierAdmin_var admin_ {};
+  CosEventChannelAdmin::ProxyPushConsumer_var consumer_ {};
+  PortableServer::ObjectId_var id_ {};
+  int event_count_ {};
+  bool connected_ {};
   ACE_Reactor* reactor_;
   PortableServer::POA_ptr poa_;
   CORBA::ORB_ptr orb_;

@@ -85,23 +85,23 @@ TAO_Notify_Lanes_Supplier_Client::initialize ()
 CosNotifyChannelAdmin::EventChannel_ptr
 TAO_Notify_Lanes_Supplier_Client::create_ec ()
 {
-  CosNotifyChannelAdmin::EventChannel_var ec;
+  CosNotifyChannelAdmin::EventChannel_var ec {};
 
   CosNotifyChannelAdmin::EventChannelFactory_var ecf = this->orb_objects_.notify_factory ();
 
   // Create an EventChannel
-  CosNotification::QoSProperties qos;
-  CosNotification::AdminProperties admin;
+  CosNotification::QoSProperties qos {};
+  CosNotification::AdminProperties admin {};
 
   // Create an event channel
-  CosNotifyChannelAdmin::ChannelID id;
+  CosNotifyChannelAdmin::ChannelID id {};
 
   ec = ecf->create_channel (qos,
                             admin,
                             id);
 
   // Set the Qos : 2 Lanes
-  NotifyExt::ThreadPoolLanesParams tpl_params;
+  NotifyExt::ThreadPoolLanesParams tpl_params {};
 
   tpl_params.priority_model = NotifyExt::CLIENT_PROPAGATED;
   tpl_params.server_priority = 0;

@@ -97,7 +97,7 @@ private:
 
   /// The offset from the beginning of the file, the next chunk of data
   /// should be read from.
-  CORBA::ULong offset_;
+  CORBA::ULong offset_ {};
 
   /// Reference to this Reply Handler's self.
   Web_Server::AMI_Content_IteratorHandler_var ami_handler_;

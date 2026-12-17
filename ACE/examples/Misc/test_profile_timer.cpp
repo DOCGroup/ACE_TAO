@@ -19,7 +19,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   timer.stop ();
 
-  ACE_Profile_Timer::ACE_Elapsed_Time et;
+  ACE_Profile_Timer::ACE_Elapsed_Time et {};
 
   timer.elapsed_time (et);
 

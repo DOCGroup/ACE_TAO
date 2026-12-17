@@ -323,7 +323,7 @@ namespace ACE_RMCast
               // Also write to the pipe.
               if (signal_pipe_.write_handle () != ACE_INVALID_HANDLE)
                 {
-                  char c;
+                  char c {};
 
                   if (signal_pipe_.send (std::addressof (c), 1) != 1)
                     {

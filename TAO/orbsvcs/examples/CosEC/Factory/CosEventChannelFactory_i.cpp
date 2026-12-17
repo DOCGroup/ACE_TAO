@@ -32,7 +32,7 @@ TAO_CosEventChannelFactory_i::init (PortableServer::POA_ptr poa,
     poa->create_id_assignment_policy (PortableServer::USER_ID);
 
   // Create a PolicyList
-  CORBA::PolicyList policy_list;
+  CORBA::PolicyList policy_list {};
   policy_list.length (2);
   policy_list [0] =
     PortableServer::IdUniquenessPolicy::_duplicate (idpolicy.in ());
@@ -58,7 +58,7 @@ TAO_CosEventChannelFactory_i::create (char const *channel_id, CORBA::Boolean sto
 {
   ACE_ASSERT (!CORBA::is_nil (this->poa_.in ()));
 
-  CosEventChannelAdmin::EventChannel_var ec_return;
+  CosEventChannelAdmin::EventChannel_var ec_return {};
 
   try
     {
@@ -192,7 +192,7 @@ TAO_CosEventChannelFactory_i::find (char const *channel_id)
 {
   ACE_ASSERT (!CORBA::is_nil (this->poa_.in ()));
 
-  CosEventChannelAdmin::EventChannel_var ec_return;
+  CosEventChannelAdmin::EventChannel_var ec_return {};
 
   try
     {
@@ -217,7 +217,7 @@ TAO_CosEventChannelFactory_i::find_channel_id (CosEventChannelAdmin::EventChanne
 {
   ACE_ASSERT (!CORBA::is_nil (this->poa_.in ()));
 
-  CORBA::String_var str_return;
+  CORBA::String_var str_return {};
   try
     {
       PortableServer::ObjectId_var oid =

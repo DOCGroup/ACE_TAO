@@ -421,7 +421,7 @@ ACE_MEM_IO::send (ACE_Message_Block const *message_block,
           this->deliver_strategy_->acquire_buffer (
             ACE_Utils::truncate_cast<ssize_t> (len)));
 
-      size_t n = 0;
+      size_t n {};
 
       while (message_block != nullptr)
         {

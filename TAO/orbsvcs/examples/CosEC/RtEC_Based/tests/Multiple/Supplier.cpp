@@ -112,7 +112,7 @@ Supplier::run ()
   try
     {
       // Create an Any type to pass to the Cos EC.
-      CORBA::Any any;
+      CORBA::Any any {};
       any <<= CORBA::Long (50);
 
       this->open (this->cos_ec_);

@@ -22,7 +22,7 @@
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  bool use_thread_per_consumer = false;
+  bool use_thread_per_consumer {};
   for (int i = 0; i < argc; ++i)
     {
       if (ACE_OS::strcmp (argv[i], ACE_TEXT ("-a")) == 0)
@@ -93,9 +93,9 @@ Event_Service::run (int argc, ACE_TCHAR *argv[])
       bool const use_name_service = this->bind_to_naming_service_ ||
                                     this->scheduler_type_ != ES_SCHED_NONE;
 
-      CORBA::Object_var naming_obj;
-      RtecScheduler::Scheduler_var scheduler;
-      CosNaming::NamingContext_var naming_context;
+      CORBA::Object_var naming_obj {};
+      RtecScheduler::Scheduler_var scheduler {};
+      CosNaming::NamingContext_var naming_context {};
 
       if (use_name_service)
         {
@@ -164,7 +164,7 @@ Event_Service::run (int argc, ACE_TCHAR *argv[])
 
       ec_impl->activate ();
 
-      RtecEventChannelAdmin::EventChannel_var ec;
+      RtecEventChannelAdmin::EventChannel_var ec {};
 
       // If the object_id_ is empty and we don't use BiDIR GIOP, activate the
       // servant under the default POA, else create a new child POA with
@@ -197,7 +197,7 @@ Event_Service::run (int argc, ACE_TCHAR *argv[])
 
           if (this->use_bidir_giop_)
             {
-              CORBA::Any pol;
+              CORBA::Any pol {};
               pol <<= BiDirPolicy::BOTH;
               policies.length (index++);
               policies[index] =

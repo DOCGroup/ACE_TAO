@@ -49,7 +49,7 @@ int
 ACE_TMAIN (int argc , ACE_TCHAR *argv[])
 {
   char buffer[1000];
-  ssize_t n = 0;
+  ssize_t n {};
   ACE_OS::socket_init (ACE_WSOCK_VERSION);
 
   if (parse_args(argc, argv) != 0)
@@ -90,7 +90,7 @@ ACE_TMAIN (int argc , ACE_TCHAR *argv[])
               ACE_TEXT ("(%P|%t) Server: ")
               ACE_TEXT ("Got sock[1], handle = %H\n"),
               sock[1].get_handle()));
-  int res = 0;
+  int res {};
   while ((res = channel1.pre_recv ()) != 0)
     {
       ACE_DEBUG ((LM_DEBUG,

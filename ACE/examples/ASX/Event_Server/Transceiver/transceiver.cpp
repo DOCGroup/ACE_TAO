@@ -169,7 +169,7 @@ Event_Transceiver::transmitter ()
 
   char buf[BUFSIZ];
   ssize_t n = ACE_OS::read (ACE_STDIN, buf, sizeof buf);
-  int result = 0;
+  int result {};
 
   if (n <= 0 || this->peer ().send_n (buf, n) != n)
     result = -1;
@@ -190,7 +190,7 @@ Event_Transceiver::receiver ()
   char buf[BUFSIZ];
 
   ssize_t n = this->peer ().recv (buf, sizeof buf);
-  int result = 0;
+  int result {};
 
   if (n <= 0
       || ACE_OS::write (ACE_STDOUT, buf, n) != n)

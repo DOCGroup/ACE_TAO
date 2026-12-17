@@ -121,7 +121,7 @@ TAO_Muxed_TMS::has_request ()
 int
 TAO_Muxed_TMS::dispatch_reply (TAO_Pluggable_Reply_Params &params)
 {
-  int result = 0;
+  int result {};
   ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> rd(nullptr);
 
   // Grab the reply dispatcher for this id.
@@ -167,7 +167,7 @@ TAO_Muxed_TMS::dispatch_reply (TAO_Pluggable_Reply_Params &params)
 int
 TAO_Muxed_TMS::reply_timed_out (CORBA::ULong request_id)
 {
-  int result = 0;
+  int result {};
   ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> rd(nullptr);
 
   // Grab the reply dispatcher for this id.
@@ -245,7 +245,7 @@ TAO_Muxed_TMS::connection_closed ()
              ace_mon,
              *this->lock_);
 
-  int retval = 0;
+  int retval {};
   do
     {
       retval = this->clear_cache_i ();

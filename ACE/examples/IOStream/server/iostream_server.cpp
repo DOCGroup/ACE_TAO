@@ -39,8 +39,8 @@ Handler::~Handler ()
 int
 Handler::handle_input (ACE_HANDLE)
 {
-  int i;
-  float f;
+  int i {};
+  float f {};
 
   // Check to see if the socket is closed down.
   if (this->peer ().eof ())

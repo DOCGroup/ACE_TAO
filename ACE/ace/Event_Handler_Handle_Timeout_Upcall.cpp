@@ -18,7 +18,7 @@ timeout (ACE_Timer_Queue &timer_queue,
         int recurring_timer,
         ACE_Time_Value const &cur_time)
 {
-  bool requires_reference_counting = false;
+  bool requires_reference_counting {};
 
   if (!recurring_timer)
     {
@@ -69,7 +69,7 @@ deletion (ACE_Timer_Queue &timer_queue,
           ACE_Event_Handler *event_handler,
           void const *)
 {
-  int requires_reference_counting = 0;
+  int requires_reference_counting {};
 
   this->cancel_type (timer_queue,
                      event_handler,

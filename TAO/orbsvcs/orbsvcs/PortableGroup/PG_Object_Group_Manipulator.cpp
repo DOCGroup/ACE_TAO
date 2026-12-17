@@ -67,7 +67,7 @@ TAO::PG_Object_Group_Manipulator::create_object_group_using_id(
     this->poa_->create_reference_with_id (oid.in(),
                                           type_id);
 
-  PortableGroup::TagGroupTaggedComponent tag_component;
+  PortableGroup::TagGroupTaggedComponent tag_component {};
 
   tag_component.component_version.major = static_cast<CORBA::Octet> (1);
   tag_component.component_version.minor = static_cast<CORBA::Octet> (0);

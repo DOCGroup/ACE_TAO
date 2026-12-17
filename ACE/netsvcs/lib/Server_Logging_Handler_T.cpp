@@ -456,7 +456,7 @@ ACE_Thr_Server_Logging_Handler<LOG_MESSAGE_RECEIVER>::open (void *)
 template<class LOG_MESSAGE_RECEIVER> int
 ACE_Thr_Server_Logging_Handler<LOG_MESSAGE_RECEIVER>::svc ()
 {
-  int result = 0;
+  int result {};
 
   // Loop until the client terminates the connection or an error occurs.
 

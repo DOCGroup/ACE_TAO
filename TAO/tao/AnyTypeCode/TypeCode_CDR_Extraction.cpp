@@ -87,7 +87,7 @@ namespace
 
   bool start_cdr_encap_extraction (TAO_InputCDR & cdr)
   {
-    CORBA::Boolean byte_order;
+    CORBA::Boolean byte_order {};
 
     // Don't bother demarshaling the encapsulation length.  Prefer
     // speed over early error checking.  Any CDR length related
@@ -459,7 +459,7 @@ TAO::TypeCodeFactory::tc_struct_factory (CORBA::TCKind kind,
 
   // Extract the repository ID, name and number of fields.
   CORBA::String_var id, name;
-  CORBA::ULong nfields;
+  CORBA::ULong nfields {};
 
   if (!(cdr >> TAO_InputCDR::to_string (id.out (), 0)
         && cdr >> TAO_InputCDR::to_string (name.out (), 0)
@@ -567,7 +567,7 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
   CORBA::String_var id, name;
   CORBA::TypeCode_var discriminant_type;
   CORBA::Long default_index = -1;
-  CORBA::ULong ncases = 0;  // Just 'n case :-)
+  CORBA::ULong ncases {};  // Just 'n case :-)
 
   if (!(cdr >> TAO_InputCDR::to_string (id.out (), 0)
         && cdr >> TAO_InputCDR::to_string (name.out (), 0)
@@ -845,7 +845,7 @@ TAO::TypeCodeFactory::tc_enum_factory (CORBA::TCKind /* kind */,
 
   // Extract the repository ID, name and number of fields.
   CORBA::String_var id, name;
-  CORBA::ULong nenumerators;
+  CORBA::ULong nenumerators {};
 
   if (!(cdr >> TAO_InputCDR::to_string (id.out (), 0)
         && cdr >> TAO_InputCDR::to_string (name.out (), 0)
@@ -885,7 +885,7 @@ TAO::TypeCodeFactory::tc_string_factory (CORBA::TCKind kind,
   // A tk_string/tk_wstring TypeCode has a simple parameter list,
   // i.e. it is not encoded in a CDR encapsulation.
 
-  CORBA::ULong bound;
+  CORBA::ULong bound {};
   if (!(cdr >> bound))
     return false;
 
@@ -928,7 +928,7 @@ TAO::TypeCodeFactory::tc_sequence_factory (CORBA::TCKind kind,
 
   // Extract the repository ID, name and content type.
   CORBA::TypeCode_var content_type;
-  CORBA::ULong length;
+  CORBA::ULong length {};
 
   if (!(tc_demarshal (cdr, content_type.out (), indirect_infos, direct_infos)
         && cdr >> length))
@@ -1110,9 +1110,9 @@ TAO::TypeCodeFactory::tc_value_factory (CORBA::TCKind kind,
     return false;
 
   CORBA::String_var name;
-  CORBA::ValueModifier type_modifier;
+  CORBA::ValueModifier type_modifier {};
   CORBA::TypeCode_var concrete_base;
-  CORBA::ULong nfields;
+  CORBA::ULong nfields {};
 
   if (!(cdr >> TAO_InputCDR::to_string (name.out (), 0)
         && cdr >> type_modifier

@@ -91,7 +91,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("send")),
                       -1);
 
-  char name[ACE_MAX_USERID];
+  char name[ACE_MAX_USERID] {};
 #if !defined (ACE_LACKS_CUSERID)
   ACE_OS::cuserid (name);
 #else

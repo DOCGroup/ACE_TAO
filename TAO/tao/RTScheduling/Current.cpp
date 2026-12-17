@@ -528,7 +528,7 @@ DTTask::activate_task (RTCORBA::Priority base_priority,
   RTCORBA::PriorityMapping *pm =
     mapping_manager->mapping ();
 
-  RTCORBA::NativePriority native_priority;
+  RTCORBA::NativePriority native_priority {};
   pm->to_native (base_priority,
                  native_priority);
 
@@ -657,7 +657,7 @@ TAO_RTScheduler_Current_i::name ()
 void
 TAO_RTScheduler_Current_i::cancel_thread ()
 {
-  size_t guid;
+  size_t guid {};
   ACE_OS::memcpy (&guid,
                   this->guid_.get_buffer (),
                   this->guid_.length ());

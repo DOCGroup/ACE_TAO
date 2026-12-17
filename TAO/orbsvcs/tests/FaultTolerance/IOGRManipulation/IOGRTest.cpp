@@ -42,7 +42,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Check for set and get primaries
       // Make a dummy property set
-      FT::TagFTGroupTaggedComponent ft_tag_component;
+      FT::TagFTGroupTaggedComponent ft_tag_component {};
       TAO_FT_IOGR_Property prop (ft_tag_component);
 
       CORBA::Boolean retval =
@@ -116,7 +116,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       retval = iorm->set_property (&prop, merged.in ());
 
       /// Extract the property
-      FT::TagFTGroupTaggedComponent ftc;
+      FT::TagFTGroupTaggedComponent ftc {};
       TAO_FT_IOGR_Property tmp_prop;
 
       retval = tmp_prop.get_tagged_component (merged.in (), ftc);

@@ -63,7 +63,7 @@ TAO_Offer_Importer::perform_directed_queries ()
 
       if (link_name_seq2->length () > 0)
         {
-          CORBA::ULong i = 0;
+          CORBA::ULong i {};
           CORBA::ULong length = link_name_seq2->length ();
           for (i = 0; i < length; i++)
             {
@@ -232,7 +232,7 @@ TAO_Offer_Importer::display_results (CosTrading::OfferSeq const & offer_seq,
       ACE_DEBUG ((LM_DEBUG, "------------------------------\n"));
       if (! CORBA::is_nil (offer_iterator))
         {
-          CORBA::Boolean any_left = 0;
+          CORBA::Boolean any_left {};
           do
             {
               CosTrading::OfferSeq_var offers;

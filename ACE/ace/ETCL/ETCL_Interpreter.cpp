@@ -52,7 +52,7 @@ ETCL_Interpreter::is_empty_string (char const *str)
 
   if (str != nullptr)
     {
-      int i = 0;
+      int i {};
 
       while (str[i] != '\0')
         {

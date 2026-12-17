@@ -38,7 +38,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   try
     {
 #if TAO_HAS_INTERCEPTORS == 1
-      bool destroy_called = false;
+      bool destroy_called {};
 
       Server_ORBInitializer *temp_initializer {};
       ACE_NEW_RETURN (temp_initializer,

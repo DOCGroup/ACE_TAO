@@ -329,7 +329,7 @@ namespace ACE
         size_t recv_char_count = 0;
         while (!this->msg_queue ()->is_empty () && char_length > 0)
           {
-            ACE_Message_Block *mb = 0;
+            ACE_Message_Block *mb {};
             if (this->getq (mb, std::addressof (wait)) == -1)
               {
                 if (ACE_OS::last_error () == EWOULDBLOCK)

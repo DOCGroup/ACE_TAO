@@ -26,8 +26,8 @@ class CSD_PT_TestInf_Export AppShutdown
   private:
     TAO_SYNCH_MUTEX lock_;
     CORBA::ORB_var orb_;
-    unsigned num_clients_;
-    unsigned num_clients_shutdown_;
+    unsigned num_clients_ {};
+    unsigned num_clients_shutdown_ {};
 
     OrbShutdownTask orb_shutdown_task_;
 };

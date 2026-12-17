@@ -93,7 +93,7 @@ Monitor_Impl::get_statistics (::Monitor::NameList const & names)
           Monitor_Control_Types::Data d (monitor->type ());
           CORBA::ULong const length = datalist->length();
           datalist->length (length + 1);
-          ::Monitor::Data data;
+          ::Monitor::Data data {};
           TAO_Monitor::get_monitor_data (monitor, data, false);
           (*datalist)[length] = data;
 
@@ -126,7 +126,7 @@ Monitor_Impl::get_and_clear_statistics (::Monitor::NameList const & names)
         {
           CORBA::ULong const length = datalist->length();
           datalist->length (length + 1);
-          ::Monitor::Data data;
+          ::Monitor::Data data {};
           TAO_Monitor::get_monitor_data (monitor, data, true);
           (*datalist)[length] = data;
 
@@ -168,7 +168,7 @@ TAO_Monitor::get_monitor_data (
     }
   else
     {
-      Monitor::Numeric num;
+      Monitor::Numeric num {};
       num.count = static_cast<CORBA::ULong> (monitor->count ());
       num.minimum = monitor->minimum_sample ();
       num.maximum = monitor->maximum_sample ();
@@ -184,7 +184,7 @@ TAO_Monitor::get_monitor_data (
         {
           monitor->retrieve (d);
         }
-      ACE_UINT64 usecs;
+      ACE_UINT64 usecs {};
       d.timestamp_.to_usec (usecs);
 
       if (monitor->type() == Monitor_Control_Types::MC_COUNTER)

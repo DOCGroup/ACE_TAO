@@ -141,7 +141,7 @@ DatabaseImpl::Agent::create_entry (char const *key,
   }
 
   char const *name {};
-  CORBA::Long id = 0;
+  CORBA::Long id {};
 
   Database::NamedValue const &first =
     initial_attributes[0];

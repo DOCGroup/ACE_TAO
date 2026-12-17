@@ -37,7 +37,7 @@ Test_Thread_Action::_cxx_do (CORBA::VoidData data)
               "Test_Thread_Action::do %C\n",
               tmp->data.c_str ()));
 
-  size_t count = 0;
+  size_t count {};
   RTScheduling::Current::IdType_var id = tmp->current->id ();
   ACE_OS::memcpy (&count,
                   id->get_buffer (),

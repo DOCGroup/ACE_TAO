@@ -76,7 +76,7 @@ Peer_Handler::open (void *)
 int
 Peer_Handler::handle_input (ACE_HANDLE)
 {
-  char buf[BUFSIZ];
+  char buf[BUFSIZ] {};
 
   ssize_t n = ACE_OS::read (ACE_STDIN,
                             buf,

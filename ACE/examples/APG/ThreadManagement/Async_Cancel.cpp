@@ -28,7 +28,7 @@ public:
 
   int set_cancel_mode ()
   {
-    cancel_state new_state;
+    cancel_state new_state {};
 
     // Set the cancel state to asynchronous and enabled.
     new_state.cancelstate = PTHREAD_CANCEL_ENABLE;

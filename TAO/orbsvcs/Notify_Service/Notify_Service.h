@@ -40,7 +40,7 @@ public:
 private:
   ACE_Reactor logging_reactor_;
   TAO_Notify_Service_Driver * ns_ {};
-  bool started_;
+  bool started_ {};
   long timer_id_;
 };
 
@@ -125,7 +125,7 @@ protected:
   // = Data members
 
   /// true: this service is bootstrappable
-  bool bootstrap_;
+  bool bootstrap_ {};
 
   /// true: register itself with the name service
   bool use_name_svc_;
@@ -141,7 +141,7 @@ protected:
 
   /// true: create an event channel and registers it with the Naming Service
   /// with the name <notify_channel_name_>
-  bool register_event_channel_;
+  bool register_event_channel_ {};
 
   /// The Factory.
   CosNotifyChannelAdmin::EventChannelFactory_var notify_factory_;
@@ -165,10 +165,10 @@ protected:
   int nthreads_;
 
   /// indicate that a separate ORB is used for dispatching events.
-  bool separate_dispatching_orb_;
+  bool separate_dispatching_orb_ {};
 
   /// The relative round-trip timeout
-  suseconds_t timeout_;
+  suseconds_t timeout_ {};
 
   /// Logging interval
   ACE_Time_Value logging_interval_;

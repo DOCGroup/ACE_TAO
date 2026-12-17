@@ -29,7 +29,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 check_logging ()
 {
-  ACE_TCHAR buf[1024];
+  ACE_TCHAR buf[1024] {};
   FILE *fp = ACE_OS::fopen (log_file_,
                             ACE_TEXT ("r"));
 

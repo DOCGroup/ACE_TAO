@@ -347,7 +347,7 @@ TAO_FT_IOGR_Property::get_tagged_component (CORBA::Object_ptr const iogr, FT::Ta
         {
           TAO_InputCDR cdr (reinterpret_cast<char const *> (tc.component_data.get_buffer ()),
                             tc.component_data.length ());
-          CORBA::Boolean byte_order;
+          CORBA::Boolean byte_order {};
 
           if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
             throw CORBA::MARSHAL ();

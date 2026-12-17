@@ -43,7 +43,7 @@ Test_i::shutdown ()
 
 ACE_TCHAR const *ior_output_file = ACE_TEXT("test.ior");
 int protocol_chosen = 0;
-CORBA::ULong protocol_type = 0;
+CORBA::ULong protocol_type {};
 
 /// Parses command-line arguments.
 int

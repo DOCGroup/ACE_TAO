@@ -46,7 +46,7 @@ public:
 
 private:
   enum { ITERATIONS = 5 };
-  int iterations_;
+  int iterations_ {};
   ACE_Reactor_Notification_Strategy notifier_;
 };
 // Listing 1

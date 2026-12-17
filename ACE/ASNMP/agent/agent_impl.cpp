@@ -40,7 +40,7 @@ int agent_impl::handle_get (Pdu &pdu, UdpTarget &target)
   // 2. iterate over each varbind in the pdu, filling providing responses
   int fdone = 0;
   for (int i = 0; (i < pdu.get_vb_count()) && !fdone; i++) {
-    Vb vb;
+    Vb vb {};
     pdu.get_vb (vb, i);
     if (get_response(vb)) { // set a value for the oid if we can else
       set_error_status(&pdu, SNMP_ERROR_NO_SUCH_NAME); // these ought to be member
@@ -65,7 +65,7 @@ int agent_impl::get_response (Vb &vb)
    sysContact ("1.3.6.1.2.1.1.4.0"), sysName ("1.3.6.1.2.1.1.5.0"),
    sysLocation ("1.3.6.1.2.1.1.6.0"), sysServices ("1.3.6.1.2.1.1.7.0");
 
-  Oid oid;
+  Oid oid {};
   vb.get_oid (oid);
   if (oid == sysDescr) {
     OctetStr desc("ASNMP Prototype Agent 1.0");
@@ -79,7 +79,7 @@ int agent_impl::get_response (Vb &vb)
     vb.set_value (id);
   }
   else if (oid == sysUpTime) {
-    ACE_Time_Value tv;
+    ACE_Time_Value tv {};
     agent_clock_.elapsed_time (tv);
     TimeTicks tt(tv.msec());
     vb.set_value (tt);

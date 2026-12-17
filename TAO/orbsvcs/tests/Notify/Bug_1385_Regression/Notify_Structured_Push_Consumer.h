@@ -31,7 +31,7 @@ protected:
 
   ACE_CString name_;
   unsigned int expected_;
-  unsigned int count_;
+  unsigned int count_ {};
   Notify_Test_Client& client_;
 };
 

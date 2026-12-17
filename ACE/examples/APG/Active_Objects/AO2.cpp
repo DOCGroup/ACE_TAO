@@ -166,7 +166,7 @@ public:
 
   void update (const ACE_Future<int> &future) override
   {
-    int result = 0;
+    int result {};
     ((ACE_Future<int>)future).get (result);
     ACE_DEBUG ((LM_INFO,
                 ACE_TEXT ("(%t) New Status %d\n"), result));

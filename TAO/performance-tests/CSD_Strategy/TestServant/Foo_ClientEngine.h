@@ -28,7 +28,7 @@ public:
 
 private:
   Foo_var obj_;
-  unsigned client_id_;
+  unsigned client_id_ {};
 };
 
 #endif

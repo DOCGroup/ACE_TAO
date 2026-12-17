@@ -400,7 +400,7 @@ ACE_SOCK_Dgram_Mcast::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
       // doing recursive calls with specific interfaces.
 
       ACE_INET_Addr *if_addrs {};
-      size_t if_cnt;
+      size_t if_cnt {};
 
       if (ACE::get_ip_interfaces (if_cnt, if_addrs) != 0)
         return -1;
@@ -616,7 +616,7 @@ ACE_SOCK_Dgram_Mcast::unsubscribe_ifs (ACE_INET_Addr const &mcast_addr,
 #if defined (ACE_HAS_IPV6)
       if (mcast_addr.get_type () == AF_INET6)
         {
-          size_t nr_unsubscribed = 0;
+          size_t nr_unsubscribed {};
 # if defined(ACE_LINUX)
           struct if_nameindex *intf = ACE_OS::if_nameindex ();
 
@@ -690,7 +690,7 @@ ACE_SOCK_Dgram_Mcast::unsubscribe_ifs (ACE_INET_Addr const &mcast_addr,
           // doing recursive calls with specific interfaces.
 
           ACE_INET_Addr *if_addrs {};
-          size_t if_cnt;
+          size_t if_cnt {};
 
           // NOTE - <get_ip_interfaces> doesn't always get all of the
           // interfaces.  In particular, it may not get a PPP interface.  This
@@ -700,7 +700,7 @@ ACE_SOCK_Dgram_Mcast::unsubscribe_ifs (ACE_INET_Addr const &mcast_addr,
           if (ACE::get_ip_interfaces (if_cnt, if_addrs) != 0)
             return -1;
 
-          size_t nr_unsubscribed = 0;
+          size_t nr_unsubscribed {};
 
           if (if_cnt < 2)
             {
@@ -739,7 +739,7 @@ ACE_SOCK_Dgram_Mcast::unsubscribe_ifs (ACE_INET_Addr const &mcast_addr,
       // doing recursive calls with specific interfaces.
 
       ACE_INET_Addr *if_addrs {};
-      size_t if_cnt;
+      size_t if_cnt {};
 
       // NOTE - <get_ip_interfaces> doesn't always get all of the
       // interfaces.  In particular, it may not get a PPP interface.  This
@@ -749,7 +749,7 @@ ACE_SOCK_Dgram_Mcast::unsubscribe_ifs (ACE_INET_Addr const &mcast_addr,
       if (ACE::get_ip_interfaces (if_cnt, if_addrs) != 0)
         return -1;
 
-      size_t nr_unsubscribed = 0;
+      size_t nr_unsubscribed {};
 
       if (if_cnt < 2)
         {

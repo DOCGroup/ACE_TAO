@@ -59,7 +59,7 @@ Thread_Task::svc ()
                                                 sched_param,
                                                 implicit_sched_param);
 
-      size_t count = 0;
+      size_t count {};
       RTScheduling::Current::IdType_var id = this->current_->id ();
       ACE_OS::memcpy (&count,
                       id->get_buffer (),

@@ -68,7 +68,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Install a persistent POA in order to achieve a persistent IOR
       // for our object.
-      CORBA::PolicyList policies;
+      CORBA::PolicyList policies {};
       policies.length (2);
       policies[0] =
         root_poa->create_lifespan_policy (PortableServer::PERSISTENT);

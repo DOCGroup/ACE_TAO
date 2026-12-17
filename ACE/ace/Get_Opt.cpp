@@ -134,7 +134,7 @@ ACE_Get_Opt::ACE_Get_Opt (int argc,
   // We use a loop here, since a combination of "{+|-}:" in any
   // order should be legal.
   int done  = 0;
-  int offset = 0;
+  int offset {};
   while (!done)
     {
       switch (optstring[offset++])
@@ -160,7 +160,7 @@ ACE_Get_Opt::~ACE_Get_Opt ()
 {
   ACE_TRACE ("ACE_Get_Opt::~ACE_Get_Opt");
 
-  size_t i = 0;
+  size_t i {};
   size_t size = this->long_opts_.size ();
   ACE_Get_Opt_Long_Option *option {};
   for (i = 0; i < size; ++i)
@@ -237,10 +237,10 @@ ACE_Get_Opt::long_option_i ()
 
   ACE_Get_Opt_Long_Option *p;
   ACE_TCHAR *s = this->nextchar_;
-  int hits = 0;
-  int exact = 0;
+  int hits {};
+  int exact {};
   ACE_Get_Opt_Long_Option *pfound {};
-  int indfound = 0;
+  int indfound {};
 
   // Advance to the end of the long option name so we can use
   // it to get the length for a string compare.
@@ -252,7 +252,7 @@ ACE_Get_Opt::long_option_i ()
   this->last_option (ACE_TString (this->nextchar_, len));
 
   size_t size = this->long_opts_.size ();
-  u_int option_index = 0;
+  u_int option_index {};
   for (option_index = 0; option_index < size ; option_index++)
     {
       p = this->long_opts_[option_index];

@@ -132,7 +132,7 @@ TAO::PG_Group_List_Store::PG_Group_List_Store (
 {
   // Create a temporary stream simply to check if a readable
   // version already exists.
-  bool stream_exists = false;
+  bool stream_exists {};
   {
     std::unique_ptr<TAO::Storable_Base> stream (this->create_stream ("r"));
 
@@ -213,10 +213,10 @@ TAO::PG_Group_List_Store::read (TAO::Storable_Base & stream)
 
   stream >> this->next_group_id_;
 
-  ACE_UINT64 size;
+  ACE_UINT64 size {};
   stream >> size;
 
-  PortableGroup::ObjectGroupId group_id;
+  PortableGroup::ObjectGroupId group_id {};
   for (ACE_UINT64 i = 0; i < size; ++i)
     {
       stream >> group_id;

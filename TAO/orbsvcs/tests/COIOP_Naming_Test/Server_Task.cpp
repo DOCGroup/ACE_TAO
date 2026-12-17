@@ -46,7 +46,7 @@ Server_Task::svc ()
        hello_impl->_this ();
 
      CosNaming::NamingContext_var example_nc;
-     CosNaming::Name name;
+     CosNaming::Name name {};
      name.length (1);
      name[0].id = CORBA::string_dup ("Hello");
      root_context_->rebind (name, hello.in ());

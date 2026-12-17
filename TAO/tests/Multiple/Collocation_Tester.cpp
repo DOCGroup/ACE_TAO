@@ -40,7 +40,7 @@ Collocation_Tester::test_top ()
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n------------------------<TOP>-------------------------------\n")));
-  int failure = 0;
+  int failure {};
   int call_num = 1;
   Multiple::Top_var top =
     Multiple::Top::_narrow (this->object_.in ());
@@ -74,7 +74,7 @@ Collocation_Tester::test_right ()
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n------------------------<RIGHT>-------------------------------\n")));
-  int failure = 0;
+  int failure {};
   int call_num = 2;
   Multiple::Right_var right =
     Multiple::Right::_narrow (this->object_.in ());
@@ -112,7 +112,7 @@ Collocation_Tester::test_left ()
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n------------------------<LEFT>-------------------------------\n")));
-  int failure = 0;
+  int failure {};
   int call_num = 2;
 
   Multiple::Left_var left =
@@ -151,7 +151,7 @@ Collocation_Tester::test_bottom ()
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n-----------------------<BOTTOM>-------------------------------\n")));
-  int failure = 0;
+  int failure {};
   int call_num = 4;
 
   Multiple::Bottom_var bottom =

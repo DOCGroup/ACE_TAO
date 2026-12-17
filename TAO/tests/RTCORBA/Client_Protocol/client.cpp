@@ -9,7 +9,7 @@
 
 ACE_TCHAR const *ior1 = ACE_TEXT("file://test1.ior");
 ACE_TCHAR const *ior2 = ACE_TEXT("file://test2.ior");
-CORBA::ULong protocol_type = 0;
+CORBA::ULong protocol_type {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

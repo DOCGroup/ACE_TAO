@@ -269,7 +269,7 @@ TAO_SCIOP_Endpoint::preferred_interfaces (TAO_ORB_Core *oc)
 
   TAO_SCIOP_Endpoint *latest = this;
 
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
 
   while (pos != ACE_CString::npos)
     {

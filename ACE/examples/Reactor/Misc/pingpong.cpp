@@ -62,16 +62,16 @@ public:
   int handle_close (ACE_HANDLE handle,
                             ACE_Reactor_Mask close_mask) override;
 private:
-  char buf_[BUFSIZ];
+  char buf_[BUFSIZ] {};
   // Buffer to send.
 
-  size_t buflen_;
+  size_t buflen_ {};
   // Length of the buffer to send.
 
-  int pid_;
+  int pid_ {};
   // Process ID.
 
-  ACE_HANDLE handle_;
+  ACE_HANDLE handle_ {};
   // Open handle.
 };
 
@@ -265,7 +265,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   string_name = argv[1];
 
-  ACE_HANDLE handles[2];
+  ACE_HANDLE handles[2] {};
 
   //FUZZ: disable check_for_lack_ACE_OS
   // Create a pipe and initialize the handles.

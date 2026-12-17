@@ -67,8 +67,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       name.length (1);
       name[0].id = CORBA::string_dup ("basic_name");
 
-      CORBA::Object_var tmp;
-      Test::Basic_var basic;
+      CORBA::Object_var tmp {};
+      Test::Basic_var basic {};
 
       // Iterate enough so we get a few wraparrounds
       for (int i = 0; i < 15; i++)

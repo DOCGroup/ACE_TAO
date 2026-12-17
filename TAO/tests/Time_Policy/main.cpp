@@ -51,7 +51,7 @@ public:
 
 private:
   CORBA::ORB_var orb_;
-  bool timeout_triggered_;
+  bool timeout_triggered_ {};
 };
 
 int TestHandler::handle_timeout (ACE_Time_Value const &,
@@ -134,7 +134,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                           1);
 
       // reset system clock 4 seconds backwards
-      timespec_t curts;
+      timespec_t curts {};
       ACE_Time_Value curtime = ACE_OS::gettimeofday ();
       curtime -= ACE_Time_Value (4, 0);
       curts = curtime;

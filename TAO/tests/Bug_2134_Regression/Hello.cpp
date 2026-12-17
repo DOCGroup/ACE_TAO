@@ -25,7 +25,7 @@ public:
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int status = 0;
+  int status {};
   CORBA::ORB_var orb = CORBA::ORB::_nil ();
 
   try

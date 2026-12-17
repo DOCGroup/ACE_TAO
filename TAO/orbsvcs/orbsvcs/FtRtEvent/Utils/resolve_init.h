@@ -22,8 +22,8 @@ typename T::_ptr_type
 resolve_init (CORBA::ORB_ptr orb,
               char const *id)
 {
-    typename T::_var_type ref;
-    CORBA::Object_var     obj;
+    typename T::_var_type ref {};
+    CORBA::Object_var     obj {};
     try
     {
       CORBA::Object_var obj;

@@ -288,7 +288,7 @@ Client::run ()
       flow_spec [0] = CORBA::string_dup (entry.entry_to_string ());
 
       ACE_High_Res_Timer timer;
-      ACE_Time_Value elapsed;
+      ACE_Time_Value elapsed {};
       timer.start ();
 
 

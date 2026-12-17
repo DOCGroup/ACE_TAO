@@ -93,7 +93,7 @@ int do_shutdown_test (CORBA::Object_var &server)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
 
   try
     {
@@ -111,7 +111,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var pm = root->the_POAManager();
       pm->activate();
-      bool got_reply = false;
+      bool got_reply {};
       Messaging::ReplyHandler_var callback = new DII_ReplyHandler(got_reply);
 
       do_primary_test (server,callback);

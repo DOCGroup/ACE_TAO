@@ -175,7 +175,7 @@ ECMS_Driver::supplier_task (Test_Supplier *supplier,
 
       CORBA::ULong n = this->event_size_;
 
-      ECM_IDLData::Info info;
+      ECM_IDLData::Info info {};
       info.mobile_name = CORBA::string_dup ("test");
       info.mobile_speed = 1;
       info.trajectory.length (n);

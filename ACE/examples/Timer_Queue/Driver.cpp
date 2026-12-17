@@ -44,7 +44,7 @@ Timer_Queue_Test_Driver<TQ, RECEIVER, ACTION>::~Timer_Queue_Test_Driver () = def
 template <class TQ, class RECEIVER, class ACTION> int
 Timer_Queue_Test_Driver<TQ, RECEIVER, ACTION>::get_next_request ()
 {
-  char buf[BUFSIZ];
+  char buf[BUFSIZ] {};
 
   this->display_menu ();
 

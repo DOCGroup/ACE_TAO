@@ -296,7 +296,7 @@ namespace TAO
     // Update the purging strategy information while we
     // are holding our lock
     this->purging_strategy_->update_item (*(int_id.transport ()));
-    int retval = 0;
+    int retval {};
     bool more_to_do = true;
     while (more_to_do)
       {
@@ -451,7 +451,7 @@ namespace TAO
     Cache_ExtId key (prop);
     HASH_MAP_ENTRY *entry {};
     busy_count = 0;
-    int cache_status = 0;
+    int cache_status {};
     HASH_MAP_ENTRY *found_entry {};
 
     // loop until we find a usable transport, or until we've checked

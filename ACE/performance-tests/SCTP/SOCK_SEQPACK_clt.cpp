@@ -159,7 +159,7 @@ ACE_SCTP::HIST runUnmarshalledOctetTest(ACE_CDR::Octet *buf, size_t seqLen, ACE_
   ACE_CDR::ULong const testIterations = Options_Manager::test_iterations;
 
   size_t bt;
-  ACE_CDR::ULong cnt = 0;
+  ACE_CDR::ULong cnt {};
   // variables for the timing measurements
   ACE_hrtime_t startTime, endTime;
   ACE_CDR::Double messageLatency_usec = 0.0;

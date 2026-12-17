@@ -87,7 +87,7 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
       // Push the events...
       ACE_Time_Value sleep_time (0, 10000); // 10 milliseconds
 
-      CORBA::Any event;
+      CORBA::Any event {};
       event <<= CORBA::ULong (10);
 
       for (int i = 0; i != 2000; ++i)

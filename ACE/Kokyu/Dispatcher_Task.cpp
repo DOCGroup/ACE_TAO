@@ -91,7 +91,7 @@ Dispatcher_Task::svc ()
 
   while (!done)
     {
-      ACE_Message_Block *mb = 0;
+      ACE_Message_Block *mb {};
 
       if (this->getq (mb) == -1)
         {

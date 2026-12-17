@@ -105,7 +105,7 @@ namespace ACE_RMCast
     private:
       Message_ptr m_;
 
-      unsigned long nak_count_;
+      unsigned long nak_count_ {};
       unsigned long timer_;
     };
 

@@ -91,9 +91,9 @@ Notify_Sequence_Push_Consumer::push_structured_events (
 
   ACE_ASSERT (events[0].header.variable_header.length() == 3);
   ACE_ASSERT (std::strcmp(events[0].header.variable_header[0].name.in(), "id") == 0);
-  CORBA::Long first_id = 0;
+  CORBA::Long first_id {};
   events[0].header.variable_header[0].value >>= first_id;
-  CORBA::Long last_id = 0;
+  CORBA::Long last_id {};
   events[events.length () - 1].header.variable_header[0].value >>= last_id;
 
   ACE_DEBUG ((LM_DEBUG, "\n Received id %d-%d\n", first_id, last_id));

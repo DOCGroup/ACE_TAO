@@ -286,7 +286,7 @@ using namespace TAO_VERSIONED_NAMESPACE_NAME::TAO::details;
 
 int ACE_TMAIN(int,ACE_TCHAR*[])
 {
-  int status = 0;
+  int status {};
   try
     {
       status += test_assignment_from_var_release_true ();

@@ -6,7 +6,7 @@
 const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
 int nthreads = 5;
 int niterations = 5;
-bool server_shutdown = false;
+bool server_shutdown {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

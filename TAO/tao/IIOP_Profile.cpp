@@ -90,7 +90,7 @@ TAO_IIOP_Profile::decode_profile (TAO_InputCDR &cdr)
   // it is necessary to do it indirectly so that IPv6 host addresses
   // can be evaluated correctly.
   CORBA::String_var host;
-  CORBA::UShort port;
+  CORBA::UShort port {};
 
   if (cdr.read_string (host.out ()) == 0 ||
       cdr.read_ushort (port) == 0)
@@ -142,13 +142,13 @@ TAO_IIOP_Profile::parse_string_i (char const *ior)
     }
 
   // Length of host string.
-  CORBA::ULong length_host = 0;
+  CORBA::ULong length_host {};
 
   char const *cp_pos_overrun = std::strchr (ior, ':');  // Look for a port
   char const *cp_pos = (cp_pos_overrun < okd) ? cp_pos_overrun : nullptr; // but before object key
 #if defined (ACE_HAS_IPV6)
   // IPv6 numeric address in host string?
-  bool ipv6_in_host = false;
+  bool ipv6_in_host {};
 
   // Check if this is a (possibly) IPv6 supporting profile containing a
   // decimal IPv6 address representation.
@@ -349,7 +349,7 @@ CORBA::ULong
 TAO_IIOP_Profile::hash (CORBA::ULong max)
 {
   // Get the hash value for all endpoints.
-  CORBA::ULong hashval = 0;
+  CORBA::ULong hashval {};
   for (TAO_IIOP_Endpoint *endp = std::addressof (this->endpoint_);
        endp != nullptr;
        endp = endp->next_)
@@ -764,7 +764,7 @@ TAO_IIOP_Profile::decode_endpoints ()
                            tagged_component.component_data.length ());
 
       // Extract the Byte Order.
-      CORBA::Boolean byte_order;
+      CORBA::Boolean byte_order {};
       if (!(in_cdr >> ACE_InputCDR::to_boolean (byte_order)))
         return -1;
       in_cdr.reset_byte_order (static_cast<int> (byte_order));
@@ -816,14 +816,14 @@ TAO_IIOP_Profile::decode_endpoints ()
                            tc[index].component_data.length ());
 
       // Extract the Byte Order.
-      CORBA::Boolean byte_order;
+      CORBA::Boolean byte_order {};
       if (!(in_cdr >> ACE_InputCDR::to_boolean (byte_order)))
         return -1;
 
       in_cdr.reset_byte_order (static_cast<int> (byte_order));
 
       CORBA::String_var host;
-      CORBA::Short port;
+      CORBA::Short port {};
 
       if (!(in_cdr >> host.out ()) || !(in_cdr >> port))
         return -1;

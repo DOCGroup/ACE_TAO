@@ -29,8 +29,8 @@ public:
   bool exception () const;
 
 private:
-  client_var client_;
-  server_var server_;
+  client_var client_ {};
+  server_var server_ {};
 };
 
 Client_Task::Client_Task (client_ptr c,

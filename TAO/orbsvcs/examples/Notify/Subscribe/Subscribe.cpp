@@ -118,7 +118,7 @@ Subscribe::resolve_Notify_factory ()
 void
 Subscribe::create_EC ()
 {
-  CosNotifyChannelAdmin::ChannelID id;
+  CosNotifyChannelAdmin::ChannelID id {};
 
   ec_ = notify_factory_->create_channel (initial_qos_,
                                          initial_admin_,
@@ -130,7 +130,7 @@ Subscribe::create_EC ()
 void
 Subscribe::create_supplieradmin ()
 {
-  CosNotifyChannelAdmin::AdminID adminid;
+  CosNotifyChannelAdmin::AdminID adminid {};
 
   supplier_admin_ =
     ec_->new_for_suppliers (this->ifgop_, adminid);
@@ -141,7 +141,7 @@ Subscribe::create_supplieradmin ()
 void
 Subscribe::create_consumeradmin ()
 {
-  CosNotifyChannelAdmin::AdminID adminid;
+  CosNotifyChannelAdmin::AdminID adminid {};
 
   consumer_admin_ =
     ec_->new_for_consumers (this->ifgop_, adminid);
@@ -216,7 +216,7 @@ Subscribe::send_events ()
 
   // Create the events - one of each type
   // Event 1
-  CosNotification::StructuredEvent event1;
+  CosNotification::StructuredEvent event1 {};
   event1.header.fixed_header.event_type.domain_name =
     CORBA::string_dup(DOMAIN_A);
   event1.header.fixed_header.event_type.type_name =
@@ -227,7 +227,7 @@ Subscribe::send_events ()
   event1.remainder_of_body <<= static_cast<CORBA::Long> (10);
 
   // Event 2
-  CosNotification::StructuredEvent event2;
+  CosNotification::StructuredEvent event2 {};
   event2.header.fixed_header.event_type.domain_name =
     CORBA::string_dup(DOMAIN_B);
   event2.header.fixed_header.event_type.type_name =
@@ -238,7 +238,7 @@ Subscribe::send_events ()
   event2.remainder_of_body <<= static_cast<CORBA::Long> (10);
 
   // event 3
-  CosNotification::StructuredEvent event3;
+  CosNotification::StructuredEvent event3 {};
   event3.header.fixed_header.event_type.domain_name =
     CORBA::string_dup(DOMAIN_C);
   event3.header.fixed_header.event_type.type_name =
@@ -311,7 +311,7 @@ Subscribe_StructuredPushConsumer::push_structured_event (CosNotification::Struct
   char const* type_name =
     notification.header.fixed_header.event_type.type_name;
 
-  bool found = false;
+  bool found {};
 
   for (CORBA::ULong i = 0; i < expected_subscription_.length (); i++)
   {

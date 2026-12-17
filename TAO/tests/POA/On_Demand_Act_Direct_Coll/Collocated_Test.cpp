@@ -7,7 +7,7 @@
 
 ACE_TCHAR const *output = ACE_TEXT("test.ior");
 ACE_TCHAR const *input = ACE_TEXT("file://test.ior");
-CORBA::Boolean exception_occurred = false;
+CORBA::Boolean exception_occurred {};
 ACE_CString server_orb;
 ACE_CString client_orb;
 

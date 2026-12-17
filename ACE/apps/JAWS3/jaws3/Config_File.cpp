@@ -123,7 +123,7 @@ JAWS_Config_File_Impl::parse_file ()
   ACE_TCHAR const *sym_value;
   int last_line_was_read = 0;
   ACE_TCHAR *end_of_current_line {};
-  ACE_TCHAR *p = 0;
+  ACE_TCHAR *p {};
 
   while (last_line_was_read
          || (count = fio.recv (buffer.wr_ptr (), buffer.space () - 2)) >= 0)

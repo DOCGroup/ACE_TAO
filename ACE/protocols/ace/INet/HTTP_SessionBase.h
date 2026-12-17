@@ -104,11 +104,11 @@ namespace ACE
 
               ACE_CString host_;
               u_short port_;
-              bool proxy_connection_;
+              bool proxy_connection_ {};
               ACE_CString proxy_target_host_;
-              u_short proxy_target_port_;
+              u_short proxy_target_port_ {};
 
-              bool reactive_;
+              bool reactive_ {};
               IStream* in_stream_;
               OStream* out_stream_;
               ACE_Time_Value http_timeout_;
@@ -116,9 +116,9 @@ namespace ACE
               ACE_Time_Value reconnect_timer_;
               ACE_Countdown_Time reconnect_countdown_;
               bool keep_alive_;
-              bool needs_reconnect_;
-              bool cannot_reconnect_;
-              bool expects_response_body_;
+              bool needs_reconnect_ {};
+              bool cannot_reconnect_ {};
+              bool expects_response_body_ {};
           };
       }
   }

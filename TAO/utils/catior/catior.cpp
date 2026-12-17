@@ -21,7 +21,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
     {
       Catior_i catior_impl;
       orb_var =  CORBA::ORB_init (argcw, argvw);
-      CORBA::Boolean b = false;
+      CORBA::Boolean b {};
       CORBA::Boolean have_argument = false;
       int opt;
 
@@ -159,7 +159,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
             case 'f':
               {
                 int have_some_input = 0;
-                int decode_pass_count = 0;
+                int decode_pass_count {};
 
                 //  Read the file into a CORBA::String_var.
                 ACE_DEBUG ((LM_DEBUG,
@@ -191,7 +191,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
 
                     while (!ifstr.eof ())
                       {
-                        char ch = 0;
+                        char ch {};
                         ifstr.get (ch);
                         if (ifstr.eof () || ch == '\n' || ch == '\r')
                           break;
@@ -284,7 +284,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
             case 'x':
               {
                 int have_some_input = 0;
-                int decode_pass_count = 0;
+                int decode_pass_count {};
 
                 //  Read the input into a CORBA::String_var.
                 ACE_DEBUG ((LM_DEBUG,
@@ -311,7 +311,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
 
                     while (!cin.eof ())
                       {
-                        char ch = 0;
+                        char ch {};
                         cin.get (ch);
                         if (cin.eof () || ch == '\n' || ch == '\r')
                           break;

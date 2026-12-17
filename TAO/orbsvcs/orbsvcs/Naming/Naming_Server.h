@@ -217,7 +217,7 @@ protected:
   size_t context_size_;
 
   /// If not zero multicast is enabled.
-  int multicast_;
+  int multicast_ {};
 
 #if !defined (CORBA_E_MICRO)
   /**
@@ -256,7 +256,7 @@ protected:
   int use_redundancy_;
 
   /// If not zero use round trip timeout policy set to value specified
-  int round_trip_timeout_;
+  int round_trip_timeout_ {};
   int use_round_trip_timeout_;
 };
 

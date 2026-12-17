@@ -8,7 +8,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   mls.length (2);
   mls[0] = 0;
   mls[1] = 1;
-  CORBA::Any a;
+  CORBA::Any a {};
   a <<= mls;
 
   CORBA::TypeCode_var tc = a.type ();

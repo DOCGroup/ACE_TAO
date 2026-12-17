@@ -15,7 +15,7 @@ FP_RETURN_TYPE
 Consumer_Config_File_Parser::read_entry (Consumer_Config_Info &entry,
                                          int &line_number)
 {
-  FP_RETURN_TYPE result;
+  FP_RETURN_TYPE result {};
 
   // Increment the line count.
   line_number++;
@@ -52,8 +52,8 @@ FP_RETURN_TYPE
 Connection_Config_File_Parser::read_entry (Connection_Config_Info &entry,
                                            int &line_number)
 {
-  char buf[BUFSIZ];
-  FP_RETURN_TYPE result;
+  char buf[BUFSIZ] {};
+  FP_RETURN_TYPE result {};
 
   // Increment the line count.
   ++line_number;
@@ -73,7 +73,7 @@ Connection_Config_File_Parser::read_entry (Connection_Config_Info &entry,
   if (result != FPRT::RT_SUCCESS)
     return result;
 
-  ACE_INT32 port;
+  ACE_INT32 port {};
 
   // Get the port number.
   result = this->getint (port);
@@ -124,7 +124,7 @@ Connection_Config_File_Parser::read_entry (Connection_Config_Info &entry,
   else
     entry.local_port_ = (unsigned short) port;
 
-  ACE_INT32 priority;
+  ACE_INT32 priority {};
 
   // Get the priority.
   result = this->getint (priority);
@@ -140,8 +140,8 @@ Connection_Config_File_Parser::read_entry (Connection_Config_Info &entry,
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  FP_RETURN_TYPE result;
-  int line_number = 0;
+  FP_RETURN_TYPE result {};
+  int line_number {};
 
   {
     Connection_Config_Info entry;

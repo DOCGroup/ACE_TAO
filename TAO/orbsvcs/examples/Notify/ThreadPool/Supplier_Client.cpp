@@ -112,7 +112,7 @@ TAO_Notify_ThreadPool_Supplier_Client::create_ec ()
   CosNotification::AdminProperties admin;
 
   // Create an event channel
-  CosNotifyChannelAdmin::ChannelID id;
+  CosNotifyChannelAdmin::ChannelID id {};
 
   ec = ecf->create_channel (qos,
                             admin,

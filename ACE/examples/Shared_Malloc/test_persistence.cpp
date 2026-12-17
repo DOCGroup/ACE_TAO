@@ -80,7 +80,7 @@ private:
   char *name_ {};
   // Employee name.
 
-  u_long id_;
+  u_long id_ {};
   // Employee ID.
 };
 
@@ -112,7 +112,7 @@ public:
         return 0;
       }
 
-    int result = 0;
+    int result {};
     switch (option[0])
       {
       case 'I' :
@@ -332,7 +332,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   TEST_MALLOC (backing_store),
                   -1);
 
-  GUI_Handler handler;
+  GUI_Handler handler {};
 
   for (;;)
     if (handler.service () == -1)

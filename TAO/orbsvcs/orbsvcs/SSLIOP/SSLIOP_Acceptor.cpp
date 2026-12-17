@@ -216,7 +216,7 @@ TAO::SSLIOP::Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
                                               TAO_MProfile &mprofile,
                                               CORBA::Short priority)
 {
-  size_t index = 0;
+  size_t index {};
   TAO_Profile *pfile {};
   TAO_SSLIOP_Profile *ssliop_profile {};
 
@@ -611,7 +611,7 @@ TAO::SSLIOP::Acceptor::parse_options_i (int &argc, ACE_CString ** argv)
   }
 
   // then parse out our own options.
-  int i = 0;
+  int i {};
   while (i < argc)
     {
       // since the base class has already iterated over the list once,

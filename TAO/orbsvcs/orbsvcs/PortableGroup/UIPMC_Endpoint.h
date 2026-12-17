@@ -99,7 +99,7 @@ private:
   CORBA::String_var host_;
 
   /// UDP port number.
-  CORBA::UShort port_;
+  CORBA::UShort port_ {};
 
   /// Cached instance of ACE_INET_Addr for use in making
   /// invocations, etc.

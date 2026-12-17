@@ -148,7 +148,7 @@ Manager::make_merged_iors ()
 int
 Manager::set_properties ()
 {
-  FT::TagFTGroupTaggedComponent ft_tag_component;
+  FT::TagFTGroupTaggedComponent ft_tag_component {};
 
   // Property values
 

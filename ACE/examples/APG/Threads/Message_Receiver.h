@@ -16,8 +16,8 @@
 // Listing 1 code/ch12
 struct DeviceCommandHeader
 {
-  int length_;
-  int deviceId_;
+  int length_ {};
+  int deviceId_ {};
 };
 // Listing 1
 

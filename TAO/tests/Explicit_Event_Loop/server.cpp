@@ -52,7 +52,7 @@ get_gmt ()
   time_t time_now = ACE_OS::time (nullptr);
   struct tm *time_p = ACE_OS::gmtime (&time_now);
 
-  TimeOfDay tod;
+  TimeOfDay tod {};
   tod.hour = time_p->tm_hour;
   tod.minute = time_p->tm_min;
   tod.second = time_p->tm_sec;

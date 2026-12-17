@@ -61,7 +61,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   else
     {
       ACEXML_STR_LIST::ITERATOR iter = prefixes.begin ();
-      ACEXML_Char const **prefix = 0;
+      ACEXML_Char const **prefix {};
 
       for (; iter.next (prefix); iter.advance ())
         ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("prefix: \"%s\"\n"), *prefix));

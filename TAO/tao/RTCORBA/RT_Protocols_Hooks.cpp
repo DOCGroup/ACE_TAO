@@ -444,7 +444,7 @@ TAO_RT_Protocols_Hooks::get_dscp_codepoint ()
     TAOLIB_DEBUG ((LM_DEBUG,
                 "TAO_RT_Protocols_Hooks::get_dscp_codepoint\n"));
 
-  CORBA::Long codepoint = 0;
+  CORBA::Long codepoint {};
 
   try
     {
@@ -597,7 +597,7 @@ TAO_RT_Protocols_Hooks::get_thread_implicit_CORBA_priority (CORBA::Short &priori
   TAO_Priority_Mapping *pm =
     this->mapping_manager_.in ()->mapping ();
 
-  CORBA::Short native_priority = 0;
+  CORBA::Short native_priority {};
   if (this->get_thread_native_priority (native_priority) == 0 &&
       pm->to_CORBA (native_priority, priority))
     {

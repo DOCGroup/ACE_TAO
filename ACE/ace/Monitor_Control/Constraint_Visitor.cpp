@@ -22,7 +22,7 @@ namespace ACE
     ACE_CDR::Boolean
     Constraint_Visitor::evaluate_constraint (ETCL_Constraint *root)
     {
-      ACE_CDR::Boolean result = false;
+      ACE_CDR::Boolean result {};
       this->queue_.reset ();
 
       // Evaluate the constraint in root_;
@@ -72,7 +72,7 @@ namespace ACE
       if (subexpression->accept (this) == 0)
         {
           ETCL_Literal_Constraint subexpr_result;
-          ACE_CDR::Boolean result = 0;
+          ACE_CDR::Boolean result {};
           int op_type = unary_expr->type ();
 
           switch (op_type)
@@ -137,7 +137,7 @@ namespace ACE
     Constraint_Visitor::visit_or (ETCL_Binary_Expr *binary)
     {
       int return_value = -1;
-      ACE_CDR::Boolean result = false;
+      ACE_CDR::Boolean result {};
       ETCL_Constraint *lhs = binary->lhs ();
 
       /// Call to accept() puts the lhs (or its evaluation) on our queue.
@@ -178,7 +178,7 @@ namespace ACE
     Constraint_Visitor::visit_and (ETCL_Binary_Expr *binary)
     {
       int return_value = -1;
-      ACE_CDR::Boolean result = false;
+      ACE_CDR::Boolean result {};
       ETCL_Constraint *lhs = binary->lhs ();
 
       /// Call to accept() puts the lhs (or its evaluation) on our queue.
@@ -221,7 +221,7 @@ namespace ACE
     {
       int return_value = -1;
       ETCL_Constraint *lhs = binary->lhs ();
-      ACE_CDR::Boolean result = false;
+      ACE_CDR::Boolean result {};
 
       /// Perform an operation on the results of evaluating the left and
       /// right branches of this subtree. The evaluations go on our queue.

@@ -311,7 +311,7 @@ TAO_PG_ObjectGroupManager::locations_of_members (
 
   TAO_PG_MemberInfo_Set & member_infos = group_entry->member_infos;
 
-  CORBA::ULong loc = 0;
+  CORBA::ULong loc {};
   TAO_PG_MemberInfo_Set::iterator end = member_infos.end ();
 
   for (TAO_PG_MemberInfo_Set::iterator i = member_infos.begin ();
@@ -775,7 +775,7 @@ TAO_PG_ObjectGroupManager::valid_type_id (
   CORBA::String_var type_id =
     CORBA::string_dup (group_entry->type_id.in ());
 
-  CORBA::Boolean right_type_id = 0;
+  CORBA::Boolean right_type_id {};
   {
     // Release the lock during the type_id check.  No need to block
     // other threads during the invocation.
@@ -890,7 +890,7 @@ TAO_PG_ObjectGroupManager::member_count (
     throw PortableGroup::ObjectGroupNotFound ();
   }
 
-  int count = 0;
+  int count {};
   TAO_PG_MemberInfo_Set & member_infos = group_entry->member_infos;
 
   TAO_PG_MemberInfo_Set::iterator end = member_infos.end ();

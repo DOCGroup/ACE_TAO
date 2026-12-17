@@ -158,7 +158,7 @@ TAO_UIPMC_Endpoint::preferred_interfaces (TAO_ORB_Core *oc)
 
   TAO_UIPMC_Endpoint *latest = this;
   CORBA::ULong count = static_cast<CORBA::ULong> (preferred.size());
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
 
   while (i < count)
     {

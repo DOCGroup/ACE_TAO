@@ -29,7 +29,7 @@ public:
                             ACE_Reactor_Mask close_mask) override;
 
 protected:
-  ACE_SOCK_Acceptor acceptor_;
+  ACE_SOCK_Acceptor acceptor_ {};
 };
 // Listing 1
 
@@ -63,8 +63,8 @@ public:
                             ACE_Reactor_Mask close_mask) override;
 
 protected:
-  ACE_SOCK_Stream sock_;
-  ACE_Message_Queue<ACE_NULL_SYNCH> output_queue_;
+  ACE_SOCK_Stream sock_ {};
+  ACE_Message_Queue<ACE_NULL_SYNCH> output_queue_ {};
 };
 // Listing 6
 
@@ -130,8 +130,8 @@ ClientAcceptor::handle_close (ACE_HANDLE, ACE_Reactor_Mask)
 int
 ClientService::open ()
 {
-  ACE_TCHAR peer_name[MAXHOSTNAMELEN];
-  ACE_INET_Addr peer_addr;
+  ACE_TCHAR peer_name[MAXHOSTNAMELEN] {};
+  ACE_INET_Addr peer_addr {};
   if (this->sock_.get_remote_addr (peer_addr) == 0 &&
       peer_addr.addr_to_string (peer_name, MAXHOSTNAMELEN) == 0)
     ACE_DEBUG ((LM_DEBUG,
@@ -147,7 +147,7 @@ int
 ClientService::handle_input (ACE_HANDLE)
 {
   const size_t INPUT_SIZE = 4096;
-  char buffer[INPUT_SIZE];
+  char buffer[INPUT_SIZE] {};
   ssize_t recv_cnt, send_cnt;
 
   if ((recv_cnt = this->sock_.recv (buffer, sizeof(buffer))) <= 0)
@@ -293,7 +293,7 @@ private:
 
   int on_sig_;       // Signal to turn logging on
   int off_sig_;      // Signal to turn logging off
-  int on_off_;       // 1 == turn on, 0 == turn off
+  int on_off_ {};       // 1 == turn on, 0 == turn off
 };
 
 LogSwitcher::LogSwitcher (int on_sig, int off_sig)

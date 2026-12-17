@@ -48,7 +48,7 @@ protected:
   void *ostream_refcount_ {};
 
   /// Priority_mask to be used in new TSS Log_Msg.
-  unsigned long priority_mask_;
+  unsigned long priority_mask_ {};
 
   /// Are we allowing tracing in this thread?
   int tracing_enabled_;
@@ -58,12 +58,12 @@ protected:
   bool restart_;
 
   /// Depth of the nesting for printing traces.
-  int trace_depth_;
+  int trace_depth_ {};
 
 #if defined (ACE_HAS_WIN32_STRUCTURED_EXCEPTIONS)
   /// Structured exception handling Callbacks, only used under Win32
-  ACE_SEH_EXCEPT_HANDLER seh_except_selector_;
-  ACE_SEH_EXCEPT_HANDLER seh_except_handler_;
+  ACE_SEH_EXCEPT_HANDLER seh_except_selector_ {};
+  ACE_SEH_EXCEPT_HANDLER seh_except_handler_ {};
 #endif /* ACE_HAS_WIN32_STRUCTURED_EXCEPTIONS */
 };
 

@@ -34,10 +34,10 @@ public:
 
 private:
   /// The ORB
-  CORBA::ORB_var orb_;
-  int ncalls_;
+  CORBA::ORB_var orb_ {};
+  int ncalls_ {};
 
-  int raise_exception_;
+  int raise_exception_ {};
 };
 
 #if defined(__ACE_INLINE__)

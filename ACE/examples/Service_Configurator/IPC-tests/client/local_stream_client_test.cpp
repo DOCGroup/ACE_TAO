@@ -55,7 +55,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   int fd;
   char buf[BUFSIZ];
-  int n;
+  int n {};
 
   ACE_LSOCK_Stream sc;
   ACE_LSOCK_Connector con;

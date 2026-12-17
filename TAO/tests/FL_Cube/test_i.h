@@ -31,8 +31,8 @@ private:
   virtual void draw_cube ();
 
   /// The angles...
-  CORBA::Long x_angle_;
-  CORBA::Long y_angle_;
+  CORBA::Long x_angle_ {};
+  CORBA::Long y_angle_ {};
 
   /// The vertices of the cube
   float boxv0[3]; float boxv1[3];

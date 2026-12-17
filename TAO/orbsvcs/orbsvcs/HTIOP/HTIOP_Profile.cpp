@@ -128,7 +128,7 @@ TAO::HTIOP::Profile::parse_string_i (char const *ior)
     }
 
   // Length of host string.
-  CORBA::ULong length_host = 0;
+  CORBA::ULong length_host {};
 
   char const *cp_pos = ACE_OS::strchr (ior, ':');  // Look for a port
 
@@ -240,7 +240,7 @@ CORBA::ULong
 TAO::HTIOP::Profile::hash (CORBA::ULong max)
 {
   // Get the hashvalue for all endpoints.
-  CORBA::ULong hashval = 0;
+  CORBA::ULong hashval {};
   for (TAO::HTIOP::Endpoint *endp = std::addressof (this->endpoint_);
        endp != nullptr;
        endp = endp->next_)
