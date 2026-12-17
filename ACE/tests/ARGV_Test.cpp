@@ -13,6 +13,10 @@
 
 #include <array>
 
+#if defined (ACE_HAS_ALLOC_HOOKS)
+# include "ace/Malloc_Allocator.h"
+#endif
+
 static void
 consume_arg (int argc, ACE_TCHAR *argv[])
 {
@@ -281,6 +285,79 @@ test_argv_quotes ()
   return 0;
 }
 
+#if defined (ACE_HAS_ALLOC_HOOKS)
+class Argv_Test_Allocator : public ACE_New_Allocator
+{
+public:
+  explicit Argv_Test_Allocator (size_t fail_at) : fail_at_ (fail_at) {}
+
+  void *malloc (size_t size) override
+  {
+    if (++attempt_ == fail_at_)
+      {
+        return nullptr;
+      }
+    void *const ptr = ACE_New_Allocator::malloc (size);
+    if (ptr != nullptr)
+      {
+        ++outstanding_;
+      }
+    return ptr;
+  }
+
+  void free (void *ptr) override
+  {
+    if (ptr != nullptr)
+      {
+        --outstanding_;
+      }
+    ACE_New_Allocator::free (ptr);
+    errno = EIO;
+  }
+
+  bool failed () const { return attempt_ >= fail_at_; }
+  size_t outstanding () const { return outstanding_; }
+
+private:
+  size_t const fail_at_;
+  size_t attempt_ {};
+  size_t outstanding_ {};
+};
+
+static void
+test_argv_allocation_failures ()
+{
+  ACE_TCHAR first[] = ACE_TEXT ("one word");
+  ACE_TCHAR second[] = ACE_TEXT ("two words");
+  ACE_TCHAR *argv[] {first, second, nullptr};
+  for (size_t fail_at = 1; ; ++fail_at)
+    {
+      Argv_Test_Allocator allocator (fail_at);
+      ACE_Allocator *const previous = ACE_Allocator::instance (&allocator);
+      ACE_TCHAR *result {};
+      int const count = ACE_OS::argv_to_string (argv, result, false, true);
+      int const error = errno;
+      ACE_Allocator::instance (previous);
+      ACE_TEST_ASSERT ((count == 0) == allocator.failed ());
+      if (count != 0)
+        {
+          ACE_TEST_ASSERT (count == 2);
+          ACE_TEST_ASSERT (ACE_OS::strcmp (result, ACE_TEXT ("\"one word\" \"two words\" ")) == 0);
+          allocator.free (result);
+        }
+      else
+        {
+          ACE_TEST_ASSERT (result == nullptr && error == ENOMEM);
+        }
+      ACE_TEST_ASSERT (allocator.outstanding () == 0);
+      if (count != 0)
+        {
+          break;
+        }
+    }
+}
+#endif
+
 int
 run_main (int, ACE_TCHAR *argv[])
 {
@@ -291,6 +368,9 @@ run_main (int, ACE_TCHAR *argv[])
   test_argv_type_converter ();
   test_argv_quotes ();
   test_argv_buf ();
+#if defined (ACE_HAS_ALLOC_HOOKS)
+  test_argv_allocation_failures ();
+#endif
 
   ACE_END_TEST;
   return 0;
