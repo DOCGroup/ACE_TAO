@@ -12,13 +12,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (ev0_fac,
                       test::event0_init,
                       -1);
-      CORBA::ValueFactoryBase_var ev0_fac_owner (ev0_fac);
+      CORBA::ValueFactoryBase_var const ev0_fac_owner (ev0_fac);
 
       test::event1_init *ev1_fac {};
       ACE_NEW_RETURN (ev1_fac,
                       test::event1_init,
                       -1);
-      CORBA::ValueFactoryBase_var ev1_fac_owner (ev1_fac);
+      CORBA::ValueFactoryBase_var const ev1_fac_owner (ev1_fac);
 
       orb->register_value_factory (ev0_fac->tao_repository_id (), ev0_fac);
       orb->register_value_factory (ev1_fac->tao_repository_id (), ev1_fac);
@@ -63,7 +63,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Use TAO_InputCDR for unmarshalling
       buffer = safe_octet_seq.get_buffer ();
-      size_t char_len = safe_octet_seq.length () * sizeof (CORBA::Octet);
+      size_t const char_len = safe_octet_seq.length () * sizeof (CORBA::Octet);
       TAO_InputCDR input (reinterpret_cast<char const *> (buffer),
                           char_len,
                           ACE_CDR_BYTE_ORDER,

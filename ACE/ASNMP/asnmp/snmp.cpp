@@ -113,7 +113,7 @@ int Snmp::run_transaction (Pdu &pdu, UdpTarget &target)
   int rc, done = 0;
 
   // 1. set unique id to match this packet on return
-  size_t hold_req_id = req_id_++;
+  size_t const hold_req_id = req_id_++;
   set_request_id (&pdu, hold_req_id);
 
   // 2. write request to agent

@@ -42,7 +42,7 @@ TAO_ESF_Copy_On_Read<PROXY,COLLECTION,ITERATOR,ACE_LOCK>::
 
         j = proxies;
 
-        ITERATOR end = this->collection_.end ();
+        ITERATOR const end = this->collection_.end ();
         for (ITERATOR i = this->collection_.begin (); i != end; ++i)
           {
             *j = *i;

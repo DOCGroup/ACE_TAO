@@ -55,7 +55,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // 1 millisecond delay to reduce "busy waiting" in ORB event
       // loop.  (simulating "work")
-      ACE_Time_Value tv (0, 1000);
+      ACE_Time_Value const tv (0, 1000);
 
       // Variable used to keep track of when file retrieval has
       // completed.

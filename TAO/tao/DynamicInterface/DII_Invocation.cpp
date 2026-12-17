@@ -103,7 +103,7 @@ namespace TAO
          this->excp_list_ != nullptr && i < this->excp_list_->count ();
          i++)
       {
-          CORBA::TypeCode_var tc = this->excp_list_->item (i);
+          CORBA::TypeCode_var const tc = this->excp_list_->item (i);
 
           char const* xid = tc->id ();
 

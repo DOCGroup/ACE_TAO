@@ -262,7 +262,7 @@ TAO_SHMIOP_Connector::create_profile (TAO_InputCDR& cdr)
                   TAO_SHMIOP_Profile (this->orb_core ()),
                   nullptr);
 
-  int r = pfile->decode (cdr);
+  int const r = pfile->decode (cdr);
   if (r == -1)
     {
       pfile->_decr_refcnt ();

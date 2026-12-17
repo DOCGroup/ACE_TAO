@@ -129,7 +129,7 @@ get_if_index (char const *const interface, int &if_index)
                    static_cast<char const *> (interface),
                    sizeof (if_req.ifr_name));
 
-  ACE_HANDLE s = ACE_OS::socket (AF_INET,SOCK_DGRAM,0);
+  ACE_HANDLE const s = ACE_OS::socket (AF_INET,SOCK_DGRAM,0);
 
   if (s == ACE_INVALID_HANDLE)
     ACE_ERROR_RETURN ((LM_ERROR,

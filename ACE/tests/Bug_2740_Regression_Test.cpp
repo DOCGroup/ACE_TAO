@@ -105,7 +105,7 @@ ClientSvcHandler::open (void* factory)
                                                        nullptr,
                                                        MAX_CLIENT_TIMEOUT);
 
-      size_t send_len = ACE_OS::strlen (ClientSvcHandler::send_str);
+      size_t const send_len = ACE_OS::strlen (ClientSvcHandler::send_str);
       if (-1 == this->peer().send_n (ClientSvcHandler::send_str, send_len))
         ACE_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("%t: client h %H, %p\n"),
@@ -153,7 +153,7 @@ ClientSvcHandler::handle_input (ACE_HANDLE handle)
           }
 
         // Not done yet; send more data and resched timer.
-        size_t send_len = ACE_OS::strlen (ClientSvcHandler::send_str);
+        size_t const send_len = ACE_OS::strlen (ClientSvcHandler::send_str);
         if (-1 == this->peer().send_n (ClientSvcHandler::send_str, send_len))
           ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%t: client h %H: %p\n"),
                              handle, ACE_TEXT ("resending")),
@@ -320,7 +320,7 @@ event_loop(void *arg)
   disable_signal (SIGPIPE, SIGPIPE);
 
   ACE_Reactor *reactor = static_cast<ACE_Reactor*>(arg);
-  int s = reactor->run_reactor_event_loop();
+  int const s = reactor->run_reactor_event_loop();
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%t: reactor loop done; status %d\n"), s));
   return ACE_THR_FUNC_RETURN_NULL;

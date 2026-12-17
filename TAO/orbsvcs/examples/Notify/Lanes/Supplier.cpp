@@ -94,7 +94,7 @@ void
 TAO_Notify_Lanes_Supplier::connect ()
 {
   // Activate the supplier object.
-  CosNotifyComm::StructuredPushSupplier_var objref = this->_this ();
+  CosNotifyComm::StructuredPushSupplier_var const objref = this->_this ();
 
   // Obtain the proxy.
   CosNotifyChannelAdmin::ProxyConsumer_var proxyconsumer =
@@ -124,9 +124,9 @@ TAO_Notify_Lanes_Supplier::disconnect ()
 void
 TAO_Notify_Lanes_Supplier::deactivate ()
 {
-  PortableServer::POA_var poa (this->_default_POA ());
+  PortableServer::POA_var const poa (this->_default_POA ());
 
-  PortableServer::ObjectId_var id (poa->servant_to_id (this));
+  PortableServer::ObjectId_var const id (poa->servant_to_id (this));
 
   poa->deactivate_object (id.in ());
 }

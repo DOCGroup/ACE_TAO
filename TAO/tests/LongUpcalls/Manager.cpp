@@ -65,7 +65,7 @@ Worker::svc ()
 
       // ACE_DEBUG ((LM_DEBUG, "Worker start reported\n"));
 
-      ACE_Time_Value tv (0, 1000 * this->milliseconds_);
+      ACE_Time_Value const tv (0, 1000 * this->milliseconds_);
       ACE_OS::sleep (tv);
 
       this->controller_->worker_finished ();

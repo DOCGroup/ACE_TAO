@@ -84,7 +84,7 @@ TAO_CosEC_EventChannel_i::destroy ()
   PortableServer::POA_var poa =
     this->_default_POA ();
 
-  PortableServer::ObjectId_var id = poa->servant_to_id (this);
+  PortableServer::ObjectId_var const id = poa->servant_to_id (this);
 
   poa->deactivate_object (id.in ());
 

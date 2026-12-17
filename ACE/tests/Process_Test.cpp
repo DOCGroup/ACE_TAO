@@ -36,7 +36,7 @@ test_setenv ()
     }
   else
     {
-      size_t env_len = ACE_OS::strlen (opts.env_buf ());
+      size_t const env_len = ACE_OS::strlen (opts.env_buf ());
       if (env_len != 5002)
         {
           status = 1;
@@ -118,7 +118,7 @@ run_parent (bool inherit_files)
 
   ACE_OS::strcat (tempfile, t);
 
-  ACE_HANDLE file_handle = ACE_OS::mkstemp (tempfile);
+  ACE_HANDLE const file_handle = ACE_OS::mkstemp (tempfile);
   if (file_handle == ACE_INVALID_HANDLE)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Could not get temp filename\n")));

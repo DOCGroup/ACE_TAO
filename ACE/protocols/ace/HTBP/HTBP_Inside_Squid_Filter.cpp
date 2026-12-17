@@ -37,7 +37,7 @@ ACE::HTBP::Inside_Squid_Filter::make_request_header (ACE::HTBP::Channel *ch,
 
   char const* format = "%shttp://%s:%d/%s/%d/request%d.html HTTP/1.1\n";
   char remote_host[ACE_MAX_FULLY_QUALIFIED_NAME_LEN + 1];
-  unsigned remote_port = session->peer_addr().get_port_number();
+  unsigned const remote_port = session->peer_addr().get_port_number();
   char const* local_htid = session->local_addr().get_htid();
 
   ACE_UINT32 tempId = session->session_id().id_;

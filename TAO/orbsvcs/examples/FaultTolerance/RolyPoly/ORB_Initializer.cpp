@@ -24,7 +24,7 @@ ORB_Initializer::post_init (PortableInterceptor::ORBInitInfo_ptr info)
   //
   TAO_ORBInitInfo* tao_info = dynamic_cast<TAO_ORBInitInfo*> (info);
 
-  CORBA::ORB_var orb (tao_info->orb_core ()->orb ());
+  CORBA::ORB_var const orb (tao_info->orb_core ()->orb ());
 
   PortableInterceptor::ServerRequestInterceptor_var interceptor;
 

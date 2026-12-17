@@ -244,7 +244,7 @@ int run_main (int argc, ACE_TCHAR *argv[])
 
   // shift forward in time 3 sec; this will mess up timeouts if
   // monotonic timer is not used
-  ACE_Time_Value tv_shift (3, 0);
+  ACE_Time_Value const tv_shift (3, 0);
   set_system_time (ACE_OS::gettimeofday () + tv_shift);
 
   ACE_DEBUG ((LM_DEBUG,

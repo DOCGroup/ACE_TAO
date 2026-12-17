@@ -67,7 +67,7 @@ static bool test_tao_use ()
 
   addr.set (full.c_str ());
 
-  u_short p = addr.get_port_number ();
+  u_short const p = addr.get_port_number ();
 
   if (p != 12345)
     {
@@ -224,7 +224,7 @@ int run_main (int, ACE_TCHAR *[])
     }
 
   // Assignment constructor
-  ACE_INET_Addr local_addr2 (local_addr);
+  ACE_INET_Addr const local_addr2 (local_addr);
   status |= check_type_consistency (local_addr2);
   if (local_addr2.get_port_number () != 80)
     {
@@ -264,7 +264,7 @@ int run_main (int, ACE_TCHAR *[])
                           addr_ports[i]));
               status = 1;
             }
-          ACE_INET_Addr check (addr_ports[i]);
+          ACE_INET_Addr const check (addr_ports[i]);
           if (addr_port != check)
             {
               ACE_ERROR ((LM_ERROR, ACE_TEXT ("Reset on iter %d failed\n"), i));
@@ -466,7 +466,7 @@ int run_main (int, ACE_TCHAR *[])
       for (int i = 0; i < 2; ++i)
       {
          ACE_INET_Addr addr;
-         int old_type = addr.get_type();
+         int const old_type = addr.get_type();
          if (addr.set(12345, local_names[i]) == 0) {
            if (addr.get_type() != old_type) {
              ACE_ERROR ((LM_ERROR,
@@ -594,8 +594,8 @@ int run_main (int, ACE_TCHAR *[])
     status = 1;
   }
 
-  ACE_INET_Addr a1 (80, "127.0.0.1");
-  ACE_INET_Addr a2 = a1;
+  ACE_INET_Addr const a1 (80, "127.0.0.1");
+  ACE_INET_Addr const a2 = a1;
   if (a1 != a2)
     {
       ACE_ERROR ((LM_ERROR,

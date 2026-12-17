@@ -25,7 +25,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   ACE_UNUSED_ARG (argv);
 
 #if defined (ACE_HAS_IPV6)
-  int def_type = AF_UNSPEC;
+  int const def_type = AF_UNSPEC;
 #endif /* ACE_HAS_IPV6 */
 
   // network interfaces.

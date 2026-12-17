@@ -6,7 +6,7 @@ operator<< (TAO_OutputCDR& cdr, ECM_Data& x)
 {
   // We are a little careless about error checking in this routine,
   // because one the CDR gets the error bit on it is never disabled.
-  CORBA::ULong count = x.inventory.current_size ();
+  CORBA::ULong const count = x.inventory.current_size ();
   if (cdr << x.description.in ()
       && cdr << count )
     {

@@ -41,7 +41,7 @@ namespace
   ACE_Time_Value
     rtt = ACE_Time_Value::zero; // relative roundtrip timeout for ctx
 
-  const CORBA::ULong MAX_COUNT_DEFAULT = 100;
+  constexpr CORBA::ULong MAX_COUNT_DEFAULT = 100;
   CORBA::ULong max_count = MAX_COUNT_DEFAULT;
 
   void list_context (const CosNaming::NamingContext_ptr,

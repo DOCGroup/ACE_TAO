@@ -20,7 +20,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
     ((LM_DEBUG, ACE_TEXT ("(%t) Main Thread running\n")));
 
   HA_CommandHandler handler;
-  int result = handler.activate ();
+  int const result = handler.activate ();
   ACE_ASSERT (result == 0);
 
   ACE_UNUSED_ARG (result);

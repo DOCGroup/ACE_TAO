@@ -29,7 +29,7 @@ TAO_EndpointPolicy_ORBInitializer::register_policy_factories (
   if (!local_info)
     throw CORBA::INTERNAL ();
 
-  TAO_ORB_Core * the_orb_core = local_info->orb_core ();
+  TAO_ORB_Core * const the_orb_core = local_info->orb_core ();
 
   // Register the EndpointPolicy policy factories.
   PortableInterceptor::PolicyFactory_ptr policy_factory_ptr;

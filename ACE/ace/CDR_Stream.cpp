@@ -1362,8 +1362,8 @@ ACE_InputCDR::ACE_InputCDR (ACE_InputCDR const & rhs)
   char *buf = rhs.start_.base ();
 #endif /* ACE_LACKS_CDR_ALIGNMENT */
 
-  size_t rd_offset = rhs.start_.rd_ptr () - buf;
-  size_t wr_offset = rhs.start_.wr_ptr () - buf;
+  size_t const rd_offset = rhs.start_.rd_ptr () - buf;
+  size_t const wr_offset = rhs.start_.wr_ptr () - buf;
   this->start_.rd_ptr (rd_offset);
   this->start_.wr_ptr (wr_offset);
 
@@ -2283,8 +2283,8 @@ ACE_InputCDR::exchange_data_blocks (ACE_InputCDR &cdr)
   cdr.start_.replace_data_block (dnb);
 
   // Exchange the flags information..
-  ACE_Message_Block::Message_Flags df = cdr.start_.self_flags ();
-  ACE_Message_Block::Message_Flags sf = this->start_.self_flags ();
+  ACE_Message_Block::Message_Flags const df = cdr.start_.self_flags ();
+  ACE_Message_Block::Message_Flags const sf = this->start_.self_flags ();
 
   cdr.start_.clr_self_flags (df);
   this->start_.clr_self_flags (sf);
@@ -2371,7 +2371,7 @@ ACE_InputCDR::clone_from (ACE_InputCDR &cdr)
   // the stream.
 
   // Actual bytes traversed
-  size_t rd_bytes = rd_ptr - nrd_ptr;
+  size_t const rd_bytes = rd_ptr - nrd_ptr;
   size_t wr_bytes = wr_ptr - nwr_ptr;
 
   ACE_CDR::mb_align (std::addressof (this->start_));

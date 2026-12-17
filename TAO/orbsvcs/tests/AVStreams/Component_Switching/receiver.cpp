@@ -41,7 +41,7 @@ Receiver_StreamEndPoint::get_callback (char const *flow_name,
   /// future upcalls.
   callback = std::addressof (this->callback_);
 
-  ACE_CString fname = flow_name;
+  ACE_CString const fname = flow_name;
   this->callback_.flowname (fname);
   return 0;
 }
@@ -64,7 +64,7 @@ Receiver_StreamEndPoint::handle_connection_requested (AVStreams::flowSpec &flows
                   "Handle Connection Requested flowname %C\n",
                   entry.flowname ()));
 
-      ACE_CString flowname (entry.flowname ());
+      ACE_CString const flowname (entry.flowname ());
 
       // Store the related streamctrl.
       connection_manager->add_streamctrl (flowname.c_str (),

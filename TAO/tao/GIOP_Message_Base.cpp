@@ -1163,7 +1163,7 @@ TAO_GIOP_Message_Base::process_locate_request (TAO_Transport *transport,
   // Defaulting.
   status_info.status = GIOP::UNKNOWN_OBJECT;
 
-  CORBA::Boolean response_required = true;
+  CORBA::Boolean const response_required = true;
 
   try
     {
@@ -1181,11 +1181,11 @@ TAO_GIOP_Message_Base::process_locate_request (TAO_Transport *transport,
 
       // Set it to an error state
       parse_error = 1;
-      CORBA::ULong req_id = locate_request.request_id ();
+      CORBA::ULong const req_id = locate_request.request_id ();
 
       // We will send the reply. The ServerRequest class need not send
       // the reply
-      CORBA::Boolean deferred_reply = true;
+      CORBA::Boolean const deferred_reply = true;
       TAO_ServerRequest server_request (this,
                                         req_id,
                                         response_required,
@@ -1531,7 +1531,7 @@ TAO_GIOP_Message_Base::dump_msg (char const *label,
 
     // Message name.
     char const *message_name = "UNKNOWN MESSAGE";
-    u_long slot = ptr[TAO_GIOP_MESSAGE_TYPE_OFFSET];
+    u_long const slot = ptr[TAO_GIOP_MESSAGE_TYPE_OFFSET];
     if (slot < sizeof (names) / sizeof (names[0]))
     {
       message_name = names[slot];
@@ -1700,7 +1700,7 @@ TAO_GIOP_Message_Base::parse_request_id (TAO_Queued_Data const *qd,
 {
   // Get the read and write positions before we steal data.
   size_t rd_pos = qd->msg_block ()->rd_ptr () - qd->msg_block ()->base ();
-  size_t wr_pos = qd->msg_block ()->wr_ptr () - qd->msg_block ()->base ();
+  size_t const wr_pos = qd->msg_block ()->wr_ptr () - qd->msg_block ()->base ();
   rd_pos += TAO_GIOP_MESSAGE_HEADER_LEN;
 
   // Create a input CDR stream. We do the following

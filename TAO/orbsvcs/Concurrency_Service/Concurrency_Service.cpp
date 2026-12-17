@@ -146,7 +146,7 @@ Concurrency_Service::init_naming_service ()
 
   orb = this->orb_manager_.orb ();
 
-  int result = this->naming_client_.init (orb.in ());
+  int const result = this->naming_client_.init (orb.in ());
 
   if (result == -1)
   {

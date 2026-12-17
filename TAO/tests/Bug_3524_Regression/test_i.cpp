@@ -311,7 +311,7 @@ A_i::vbx_method (::Test::A::FailOn where,
       break;
     case ::Test::A::ARG3:
       {
-        ::Test::val_bd_str_var arg3_cleaner = arg3;
+        ::Test::val_bd_str_var const arg3_cleaner = arg3;
         ::Test::val_bd_str *arg3_val {};
         ACE_NEW_THROW_EX (arg3_val,
                           ::Test::val_bd_str,
@@ -360,7 +360,7 @@ A_i::vbx_method_s (::Test::A::FailOn where,
       break;
     case ::Test::A::ARG3:
       {
-        ::Test::val_bds_str_var arg3_cleaner = arg3;
+        ::Test::val_bds_str_var const arg3_cleaner = arg3;
         ::Test::val_bds_str *arg3_val {};
         ACE_NEW_THROW_EX (arg3_val,
                           ::Test::val_bds_str,
@@ -409,7 +409,7 @@ A_i::vtp_method (::Test::A::FailOn where,
       break;
     case ::Test::A::ARG3:
       {
-        ::Test::vtp_var arg3_cleaner = arg3;
+        ::Test::vtp_var const arg3_cleaner = arg3;
         CORBA::ValueBase_var arg3_base =
           this->vtp_factory_->create_for_unmarshal ();
         // Preserve the old value above while transferring the new one to arg3.

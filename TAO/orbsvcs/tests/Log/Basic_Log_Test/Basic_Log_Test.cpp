@@ -40,7 +40,7 @@ BasicLog_Test::init (int argc, ACE_TCHAR *argv[])
         return -1;
 
       // Initialize the factory
-      int init_result = this->init_factory ();
+      int const init_result = this->init_factory ();
 
       if (init_result != 0)
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -151,7 +151,7 @@ BasicLog_Test::test_LogAction ()
 {
   try
     {
-      DsLogAdmin::LogId id = basicLog_->id ();
+      DsLogAdmin::LogId const id = basicLog_->id ();
 
       ACE_DEBUG ((LM_DEBUG, "The log's id is %d\n", id));
 
@@ -187,7 +187,7 @@ BasicLog_Test::test_LogAction ()
     {
       ACE_DEBUG ((LM_DEBUG,"Correctly caught exception LogFull\n"));
 
-      CORBA::ULongLong nrecords = basicLog_->get_n_records ();
+      CORBA::ULongLong const nrecords = basicLog_->get_n_records ();
 
       ACE_DEBUG ((LM_ERROR,
                   "The number of records written was %d\n",
@@ -214,7 +214,7 @@ BasicLog_Test::test_LogAction ()
 
       try
         {
-          int i = this->write_records (0);
+          int const i = this->write_records (0);
 
           ACE_DEBUG ((LM_DEBUG,"Test to wrap worked. %d written.\n",i));
         }
@@ -371,8 +371,8 @@ BasicLog_Test::test_logSize ()
     {
       basicLog_->set_max_size (10000);
 
-      CORBA::ULongLong nrecords = basicLog_->get_n_records ();
-      int i = this->write_records (0);
+      CORBA::ULongLong const nrecords = basicLog_->get_n_records ();
+      int const i = this->write_records (0);
 
       ACE_DEBUG ((LM_DEBUG,
                   "Increasing max size succeeded. Old record count, %d."
@@ -410,7 +410,7 @@ BasicLog_Test::test_logCompaction(CORBA::ULong lifeExpectancy)
         }
     }
 
-  CORBA::ULong old_max_life = basicLog_->get_max_record_life ();
+  CORBA::ULong const old_max_life = basicLog_->get_max_record_life ();
 
   try
     {
@@ -427,7 +427,7 @@ BasicLog_Test::test_logCompaction(CORBA::ULong lifeExpectancy)
     }
 
   ACE_OS::sleep (lifeExpectancy + 1); // make sure the records have aged.
-  CORBA::ULongLong new_n_records = basicLog_->get_n_records ();
+  CORBA::ULongLong const new_n_records = basicLog_->get_n_records ();
   basicLog_->set_max_record_life (old_max_life);
 
   ACE_DEBUG ((LM_ERROR,

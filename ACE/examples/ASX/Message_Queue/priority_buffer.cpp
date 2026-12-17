@@ -16,7 +16,7 @@
 static ACE_Thread_Manager thr_mgr;
 
 // Make the queue be capable of being *very* large.
-static const long max_queue = LONG_MAX;
+static constexpr long max_queue = LONG_MAX;
 
 // The consumer dequeues a message from the ACE_Message_Queue, writes
 // the message to the stderr stream, and deletes the message.  The
@@ -39,7 +39,7 @@ consumer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
         break;
       }
 
-      int length = ACE_Utils::truncate_cast<int> (mb->length ());
+      int const length = ACE_Utils::truncate_cast<int> (mb->length ());
 
       if (length > 0)
         ACE_OS::puts (mb->rd_ptr ());

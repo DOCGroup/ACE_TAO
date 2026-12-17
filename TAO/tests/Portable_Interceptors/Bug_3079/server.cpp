@@ -82,12 +82,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       test_i *test_impl {};
       ACE_NEW_RETURN (test_impl, test_i (number, orb.in ()), 1);
-      PortableServer::ServantBase_var owner_transfer (test_impl);
+      PortableServer::ServantBase_var const owner_transfer (test_impl);
 
       PortableServer::ObjectId_var id =
         root_poa->activate_object (test_impl);
 
-      CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
       RedirectionTest::test_var test =
         RedirectionTest::test::_narrow (object.in ());

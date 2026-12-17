@@ -84,7 +84,7 @@ Object_B_Server::init (int argc,
 int
 Object_B_Server::run ()
 {
-  int result = this->orb_manager_.run ();
+  int const result = this->orb_manager_.run ();
 
   if (result == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -108,7 +108,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      int retval = object_B_Server.init (argc, argv);
+      int const retval = object_B_Server.init (argc, argv);
 
       if (retval == -1)
       {

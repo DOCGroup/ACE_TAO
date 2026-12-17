@@ -130,7 +130,7 @@ static void TestIpAddress()
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) IpAddress: Tests\n"));
 
   // constructors
-  GenAddress ga("255.255.255.255");
+  GenAddress const ga("255.255.255.255");
   IpAddress ia1;
   IpAddress ia2("224.2.3.4");
   ACE_ASSERT(ia2.is_multicast());
@@ -417,7 +417,7 @@ static void TestMacAddress()
     ptr));
 
   // hashFunction crashes if not usedwith valid fn
-  int x = ma2.hashFunction();
+  int const x = ma2.hashFunction();
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) MacAddress:ma2.hashFunction(\"483201\") [%d]\n",
     x));
@@ -464,12 +464,12 @@ static void TestUdpAddress()
   ACE_ASSERT(ua3.valid() == 1);
   ACE_ASSERT(ua3.get_type() == type_udp);
 
-  GenAddress ga("localhost");
+  GenAddress const ga("localhost");
   UdpAddress ua4(ga);
   ACE_ASSERT(ua4.valid() == 1);
   ACE_ASSERT(ua4.get_type() == type_udp);
 
-  IpAddress ia("localhost");
+  IpAddress const ia("localhost");
   UdpAddress ua5(ga);
   ACE_ASSERT(ua5.valid() == 1);
   ACE_ASSERT(ua5.get_type() == type_udp);

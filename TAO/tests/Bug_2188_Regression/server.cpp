@@ -76,7 +76,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       id = root_poa->activate_object (servant);
       object = root_poa->id_to_reference (id.in ());
-      ServerAdmin_var saobj = ServerAdmin::_narrow (object.in ());
+      ServerAdmin_var const saobj = ServerAdmin::_narrow (object.in ());
 
       CORBA::String_var ior =
         orb->object_to_string (saobj.in ());

@@ -200,7 +200,7 @@ Method_Request_print::call ()
 {
   // Dispatch the Servant's operation and store the result into the
   // Future.
-  Printer_var temp = printer_;
+  Printer_var const temp = printer_;
 
   temp->print ();
 
@@ -264,7 +264,7 @@ Scheduler::open (void *)
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Scheduler open\n")));
   // Become an Active Object.
-  int num_threads = 3;
+  int const num_threads = 3;
   return this->activate (THR_BOUND | THR_JOINABLE, num_threads);
 }
 

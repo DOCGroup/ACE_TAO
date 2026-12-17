@@ -344,7 +344,7 @@ TAO_PropertySet_Tester::test_delete_all_properties ()
   // Deleting all the properties
   ACE_DEBUG ((LM_DEBUG,
               "\nChecking delete_all_properties\n"));
-  int ret = property_set_.delete_all_properties ();
+  int const ret = property_set_.delete_all_properties ();
   if (ret == 1)
     ACE_DEBUG ((LM_DEBUG,
                 "All properties deleted, I guess\n"));

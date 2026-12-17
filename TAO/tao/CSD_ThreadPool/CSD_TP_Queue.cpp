@@ -57,7 +57,7 @@ TAO::CSD::TP_Queue::accept_visitor(TP_Queue_Visitor& visitor)
       // should continue (or cease to continue).
       bool remove_from_queue = false;
 
-      bool continue_visitation = visitor.visit_request(cur,remove_from_queue);
+      bool const continue_visitation = visitor.visit_request(cur,remove_from_queue);
 
       if (remove_from_queue)
         {

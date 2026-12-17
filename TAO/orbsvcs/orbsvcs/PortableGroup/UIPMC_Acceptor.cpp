@@ -387,7 +387,7 @@ TAO_UIPMC_Acceptor::parse_options (char const *str)
   // HTTP URLs.
   // e.g.:  option1=foo&option2=bar
 
-  ACE_CString options (str);
+  ACE_CString const options (str);
 
   size_t len = options.length ();
 
@@ -440,7 +440,7 @@ TAO_UIPMC_Acceptor::parse_options (char const *str)
                                opt.c_str ()),
                               -1);
 
-          ACE_CString name = opt.substring (0, slot);
+          ACE_CString const name = opt.substring (0, slot);
           ACE_CString value = opt.substring (slot + 1);
 
           begin = end + 1;
