@@ -34,7 +34,6 @@ namespace FTRTEC
     Replication_Service& operator=(Replication_Service const&) = delete;
     Replication_Service& operator=(Replication_Service&&) = delete;
 
-
     int init (int argc,
       ACE_TCHAR* []) override;
 

@@ -31,7 +31,6 @@ public:
 
   void send_other (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-
 private:
   char const *myname_;
 };

@@ -246,7 +246,6 @@ private:
   void set_giop_flags (TAO_OutputCDR & msg) const;
 
 private:
-
   /// Borrowed ORB core pointer.
   TAO_ORB_Core * const orb_core_;
 

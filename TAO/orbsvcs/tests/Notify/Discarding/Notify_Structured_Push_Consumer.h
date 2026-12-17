@@ -14,7 +14,6 @@ class Notify_Test_Client;
 class Notify_Structured_Push_Consumer: public TAO_Notify_Tests_StructuredPushConsumer
 {
 public:
-
   Notify_Structured_Push_Consumer (
                         char const* name,
                         CORBA::Short policy,

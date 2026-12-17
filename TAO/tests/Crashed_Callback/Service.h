@@ -27,7 +27,6 @@ public:
   void run_test (Test::Crashed_Callback_ptr callback) override;
   /// @}
 
-
   CORBA::ORB_var orb_ {};
 
 private:

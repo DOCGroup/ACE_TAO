@@ -43,8 +43,6 @@ class Bounded_Packet_Relay_Driver
 {
 public:
   Bounded_Packet_Relay_Driver () = default;
-
-
   virtual ~Bounded_Packet_Relay_Driver () = default;
   Bounded_Packet_Relay_Driver (Bounded_Packet_Relay_Driver const &) = delete;
   Bounded_Packet_Relay_Driver (Bounded_Packet_Relay_Driver &&) = delete;

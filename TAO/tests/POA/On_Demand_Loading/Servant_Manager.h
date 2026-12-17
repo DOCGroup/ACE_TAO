@@ -40,8 +40,6 @@ public:
 
   /// Initialization.
   explicit ServantManager_i (CORBA::ORB_ptr orb);
-
-
   ~ServantManager_i ();
    ServantManager_i (ServantManager_i const &) = delete;
    ServantManager_i &operator= (ServantManager_i const &) = delete;

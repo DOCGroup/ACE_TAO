@@ -34,7 +34,6 @@ public:
   Thread_Handler &operator= (Thread_Handler const &) = delete;
   Thread_Handler &operator= (Thread_Handler &&) = delete;
 
-
   /// Handles signals.
   int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override;
 

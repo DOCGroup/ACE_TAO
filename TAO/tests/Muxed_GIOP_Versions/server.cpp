@@ -97,7 +97,6 @@ public:
               Simple_Server_ptr server,
               Server_Options const &options);
 
-
   int svc () override;
 
 private:

@@ -22,7 +22,6 @@ public:
   test_impl & operator= (test_impl const &) = delete;
   test_impl & operator= (test_impl &&) = delete;
 
-
   void one_way (char const * message) override
   {
     ACE_DEBUG ((LM_DEBUG,

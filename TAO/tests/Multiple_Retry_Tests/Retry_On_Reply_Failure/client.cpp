@@ -62,7 +62,6 @@ public:
   Worker &operator= (Worker &&) = delete;
   Worker (CORBA::ORB_ptr orb, ACE_TString const &ior);
 
-
   /// Task_Base methods.
   int svc () override;
 

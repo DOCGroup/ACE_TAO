@@ -84,7 +84,6 @@ public:
   }
   //FUZZ: enable check_for_lack_ACE_OS
 
-
 private:
   ORB_var orb_;
 };

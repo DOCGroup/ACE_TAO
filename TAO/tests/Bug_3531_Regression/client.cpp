@@ -21,7 +21,6 @@ public:
   explicit Simple_Server_i (CORBA::ORB_ptr orb)
     : orb_ (CORBA::ORB::_duplicate (orb)) {}
 
-
   /// @name Simple_Server methods
   /// @{
   char *test_method (Simple_Server_ptr objref) override

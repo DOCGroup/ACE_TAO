@@ -36,7 +36,6 @@ public:
 
   ~TAO_Time_Service_Server () override = default;
 
-
   /// This operation returns the current system time and an estimate of
   /// inaccuracy in a UTO.
   CosTime::UTO_ptr universal_time () override;

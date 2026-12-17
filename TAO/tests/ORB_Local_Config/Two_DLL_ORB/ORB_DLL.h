@@ -34,7 +34,6 @@ public:
                          ACE_TCHAR *argv[]) = 0;
   virtual ACE_TCHAR const *kind () const = 0;
 
-
 protected:
   ACE_TString ior_file_;
 };
@@ -81,7 +80,6 @@ public:
   Service_Config_ORB_DLL &operator= (Service_Config_ORB_DLL const &) = delete;
   Service_Config_ORB_DLL (Service_Config_ORB_DLL &&) = delete;
   Service_Config_ORB_DLL &operator= (Service_Config_ORB_DLL &&) = delete;
-
 
   /// Initializes object when dynamic linking occurs.
   int init (int argc, ACE_TCHAR *argv[]) override;

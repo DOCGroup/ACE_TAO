@@ -27,7 +27,6 @@ public:
   //FUZZ: enable check_for_lack_ACE_OS
 
 private:
-
   CORBA::ORB_var orb_;
   RTCORBA::PriorityBands const &bands_;
   RTCORBA::Current_var rt_current_;

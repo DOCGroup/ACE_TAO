@@ -86,7 +86,6 @@ public:
   Grid_Factory_i () = default;
 
   ~Grid_Factory_i () override = default;
-
   Grid_Factory_i &operator= (Grid_Factory_i const &) = delete;
   Grid_Factory_i (Grid_Factory_i const &) = delete;
   Grid_Factory_i (Grid_Factory_i &&) = delete;

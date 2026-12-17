@@ -40,7 +40,6 @@ public:
   ACE_MEM_SAP_Node () = delete;
   using ACE_MEM_SAP_NODE_PTR = ACE_Based_Pointer<ACE_MEM_SAP_Node>;
 
-
   /// Initialize the node with its capacity.
   explicit ACE_MEM_SAP_Node (size_t cap);
 
@@ -79,7 +78,6 @@ public:
   ACE_MEM_SAP (ACE_MEM_SAP &&) = delete;
   ACE_MEM_SAP &operator= (ACE_MEM_SAP const &) = delete;
   ACE_MEM_SAP &operator= (ACE_MEM_SAP &&) = delete;
-
 
   /**
    * Initialize the MEM_SAP object.

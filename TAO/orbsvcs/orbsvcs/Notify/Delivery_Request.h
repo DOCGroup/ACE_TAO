@@ -62,7 +62,6 @@ public:
   ~Delivery_Request ();
   Delivery_Request (Delivery_Request&&) = delete;
   Delivery_Request& operator= (Delivery_Request&&) = delete;
-
   Delivery_Request (Delivery_Request const&) = delete;
   Delivery_Request& operator= (Delivery_Request const&) = delete;
 

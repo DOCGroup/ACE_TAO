@@ -72,7 +72,6 @@ public:
   Worker &operator= (Worker &&) = delete;
   int svc () override;
 
-
 private:
   // The server.
    Test::Transport::CurrentTest_var server_;

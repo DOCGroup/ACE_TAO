@@ -38,7 +38,6 @@ public:
   TAO_DynAnyFactory &operator= (TAO_DynAnyFactory &&) = delete;
   TAO_DynAnyFactory () = default;
 
-
   /// @name DynamicAnyFactory methods
   /// @{
 

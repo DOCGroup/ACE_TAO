@@ -32,7 +32,6 @@ public:
 
   void remove_member () override;
 
-
 private:
   /// Use an ORB reference to convert strings to objects and shutdown
   /// the application.

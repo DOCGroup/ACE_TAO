@@ -36,7 +36,6 @@ class CC_Command
   CC_Command& operator= (CC_Command const&) = delete;
   CC_Command& operator= (CC_Command&&) = delete;
 
-
   /// Abstract execute method
   virtual int execute() = 0;
 

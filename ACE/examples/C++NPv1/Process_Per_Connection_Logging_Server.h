@@ -30,7 +30,6 @@ public:
   void unmanage () override;
 
 private:
-
   std::string prog_name_;
   ACE_SOCK_Stream logging_peer_;
 };

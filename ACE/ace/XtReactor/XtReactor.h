@@ -56,7 +56,6 @@ public:
   ~ACE_XtReactor () override;
   ACE_XtReactor (ACE_XtReactor &&) = delete;
   ACE_XtReactor &operator = (ACE_XtReactor &&) = delete;
-
   ACE_XtReactor (ACE_XtReactor const &) = delete;
   ACE_XtReactor &operator = (ACE_XtReactor const &) = delete;
 

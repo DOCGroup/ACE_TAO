@@ -19,7 +19,6 @@ public:
   Crash_Task & operator= (Crash_Task const &) = delete;
   Crash_Task & operator= (Crash_Task &&) = delete;
 
-
   /// Thread entry point
   int svc () override;
 

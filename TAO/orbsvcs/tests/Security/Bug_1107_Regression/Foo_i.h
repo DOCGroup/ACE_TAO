@@ -20,7 +20,6 @@ public:
   Foo_i &operator= (Foo_i const &) = delete;
   Foo_i &operator= (Foo_i &&) = delete;
 
-
   /// Test method.
   void baz () override;
 

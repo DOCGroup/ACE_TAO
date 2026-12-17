@@ -43,7 +43,6 @@ public:
 
   ~TAO_CEC_Event_Loader () override = default;
 
-
   /// @{
   /**
    * @name Derived from ACE_Service_Object

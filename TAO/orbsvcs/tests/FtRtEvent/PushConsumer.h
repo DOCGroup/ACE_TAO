@@ -16,7 +16,6 @@ public:
   PushConsumer_impl (PushConsumer_impl &&) = delete;
   PushConsumer_impl &operator= (PushConsumer_impl const &) = delete;
   PushConsumer_impl &operator= (PushConsumer_impl &&) = delete;
-
   PushConsumer_impl (PushConsumer_impl const &) = delete;
 
   void push (RtecEventComm::EventSet const &data) override;

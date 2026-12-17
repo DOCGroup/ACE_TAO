@@ -33,7 +33,6 @@ public:
   Logging_Acceptor &operator= (Logging_Acceptor const &) = delete;
   Logging_Acceptor &operator= (Logging_Acceptor &&) = delete;
 
-
   /// Initialization method.
   virtual int open (ACE_INET_Addr const &local_addr);
 

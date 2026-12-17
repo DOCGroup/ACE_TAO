@@ -786,7 +786,6 @@ template <ACE_SYNCH_DECL, class TIME_POLICY = ACE_System_Time_Policy>
 class ACE_Dynamic_Message_Queue : public ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>
 {
 public:
-
   ACE_Dynamic_Message_Queue &operator= (ACE_Dynamic_Message_Queue const &) = delete;
   ACE_Dynamic_Message_Queue (ACE_Dynamic_Message_Queue const &) = delete;
   /// Takes ownership of the dynamically allocated message_strategy.

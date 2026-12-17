@@ -37,7 +37,6 @@ public:
 
   ~TAO_CEC_TypedSupplierAdmin () override = default;
 
-
   /// For each elements call <worker->work()>.
   void for_each (TAO_ESF_Worker<TAO_CEC_TypedProxyPushConsumer> *worker);
 

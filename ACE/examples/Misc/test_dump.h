@@ -17,7 +17,6 @@ public:
   SOCK &operator= (SOCK const &) = delete;
   SOCK &operator= (SOCK &&) = delete;
 
-
   void dump () const {
     ACE_DEBUG ((LM_DEBUG, "hello from SOCK = %@\n", this));
   }
@@ -35,7 +34,6 @@ public:
   SOCK_Acceptor &operator= (SOCK_Acceptor const &) = delete;
   SOCK_Acceptor &operator= (SOCK_Acceptor &&) = delete;
 
-
   void dump () const {
     ACE_DEBUG ((LM_DEBUG, "hello from SOCK_Acceptor = %@\n", this));
   }
@@ -52,7 +50,6 @@ public:
   SOCK_Stream (SOCK_Stream &&) = delete;
   SOCK_Stream &operator= (SOCK_Stream const &) = delete;
   SOCK_Stream &operator= (SOCK_Stream &&) = delete;
-
 
   void dump () const {
     ACE_DEBUG ((LM_DEBUG, "hello from SOCK_Stream = %@\n", this));

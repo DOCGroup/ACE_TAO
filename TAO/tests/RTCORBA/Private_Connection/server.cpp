@@ -17,7 +17,6 @@ public:
   explicit Test_i (CORBA::ORB_ptr orb);
   ~Test_i () override = default;
 
-
   /// @name Test operations
   /// @{
   void test_method () override;

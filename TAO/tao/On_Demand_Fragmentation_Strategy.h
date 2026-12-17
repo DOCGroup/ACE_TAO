@@ -48,7 +48,6 @@ public:
                 ACE_CDR::ULong pending_length) override;
 
 private:
-
 private:
   /// Borrowed pointer to the underlying transport, which must outlive this strategy.
   TAO_Transport * const transport_;

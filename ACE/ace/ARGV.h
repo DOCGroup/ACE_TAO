@@ -192,7 +192,6 @@ public:
 
   ~ACE_ARGV_T ();
 
-
   /** @name Accessor methods
    *
    * These methods access the argument vector contained in this object.

@@ -32,7 +32,6 @@ public:
 
   void shutdown () override;
 
-
 private:
   /// The ORB pseudo-reference (for shutdown).
   CORBA::ORB_var orb_;

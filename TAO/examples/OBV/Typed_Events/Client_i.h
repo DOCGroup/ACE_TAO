@@ -28,7 +28,6 @@ class Checkpoint_Client_i
 {
 public:
   Checkpoint_Client_i () = default;
-
   virtual ~Checkpoint_Client_i () = default;
   Checkpoint_Client_i (Checkpoint_Client_i const&) = delete;
   Checkpoint_Client_i (Checkpoint_Client_i&&) = delete;

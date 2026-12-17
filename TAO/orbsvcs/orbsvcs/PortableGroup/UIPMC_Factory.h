@@ -56,7 +56,6 @@ public:
   int requires_explicit_endpoint () const override;
   /// @}
 
-
 private:
   /// Changing the version number can be used to provide backwards
   /// compatibility with old clients.

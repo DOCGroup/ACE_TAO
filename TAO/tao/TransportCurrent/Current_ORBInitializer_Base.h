@@ -37,8 +37,6 @@ namespace TAO
       Current_ORBInitializer_Base (Current_ORBInitializer_Base &&) = delete;
       Current_ORBInitializer_Base &operator= (Current_ORBInitializer_Base &&) = delete;
       explicit Current_ORBInitializer_Base (ACE_TCHAR const *id);
-
-
       ~Current_ORBInitializer_Base () override = default;
 
       void pre_init (PortableInterceptor::ORBInitInfo_ptr) override;

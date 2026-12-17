@@ -20,7 +20,6 @@ public:
 
   void answer_excep (Messaging::ExceptionHolder *excep_holder) override;
 
-
 private:
   PortableServer::POA_var poa_;
   AMH_MiddleResponseHandler_var response_handler_;

@@ -18,7 +18,6 @@ public:
 
   void callback_method () override;
 
-
 private:
   CORBA::ORB_var orb_;
 };

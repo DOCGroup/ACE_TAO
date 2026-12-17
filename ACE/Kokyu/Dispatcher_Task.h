@@ -24,7 +24,6 @@ namespace Kokyu
 class Dispatch_Queue_Item : public ACE_Message_Block
 {
 public:
-
   Dispatch_Queue_Item (
         Dispatch_Command const *cmd,
         QoSDescriptor const &qos_info,
@@ -65,7 +64,6 @@ public:
                             ACE_Thread_Manager *thr_manager = nullptr);
 
   ~Dispatcher_Task () override = default;
-
   Dispatcher_Task (Dispatcher_Task const &) = delete;
   Dispatcher_Task (Dispatcher_Task &&) = delete;
   Dispatcher_Task &operator= (Dispatcher_Task const &) = delete;

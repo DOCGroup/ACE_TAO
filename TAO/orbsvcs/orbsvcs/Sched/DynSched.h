@@ -98,7 +98,6 @@ public:
 
   virtual ~ACE_DynScheduler ();
 
-
   /// Utility function for outputting the textual
   /// representation of a status_t value.
   static char const * status_message (status_t status);

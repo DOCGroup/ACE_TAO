@@ -21,7 +21,6 @@ public:
   Hello &operator= (Hello const &) = delete;
   Hello &operator= (Hello &&) = delete;
 
-
   /// @name Skeleton methods
   /// @{
   char * get_string () override;

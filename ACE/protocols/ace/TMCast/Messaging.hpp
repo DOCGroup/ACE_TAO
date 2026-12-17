@@ -34,7 +34,6 @@ namespace ACE_TMCast
       q_.lock ();
     }
 
-
     void
     unlock ()
     {

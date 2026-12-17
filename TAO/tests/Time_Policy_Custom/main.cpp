@@ -33,7 +33,6 @@ public:
   TestHandler & operator= (TestHandler const &) = delete;
   TestHandler & operator= (TestHandler &&) = delete;
 
-
   int handle_timeout (ACE_Time_Value const &tv, void const *arg) override;
 
   bool trigger_in (ACE_Time_Value const &delay);

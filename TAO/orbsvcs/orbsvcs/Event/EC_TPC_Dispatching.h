@@ -44,7 +44,6 @@ public:
   TAO_EC_TPC_Dispatching &operator= (TAO_EC_TPC_Dispatching const &) = delete;
   TAO_EC_TPC_Dispatching &operator= (TAO_EC_TPC_Dispatching &&) = delete;
 
-
   /// @name The EC_Dispatching methods
   /// @{
   void activate () override;

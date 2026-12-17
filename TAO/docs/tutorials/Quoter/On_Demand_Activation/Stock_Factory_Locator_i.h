@@ -27,7 +27,6 @@ class Quoter_Stock_Factory_Locator_i : public PortableServer::ServantLocator
                    void *cookie,
                    PortableServer::Servant servant) override;
 
-
  private:
   CORBA::ORB_var orb_;
 };

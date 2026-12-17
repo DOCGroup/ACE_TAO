@@ -97,7 +97,6 @@ public:
   TAO_ESF_Copy_On_Write_Write_Guard &operator= (TAO_ESF_Copy_On_Write_Write_Guard const &) = delete;
   TAO_ESF_Copy_On_Write_Write_Guard &operator= (TAO_ESF_Copy_On_Write_Write_Guard &&) = delete;
 
-
   Collection *copy;
 
 private:
@@ -129,7 +128,6 @@ public:
   TAO_ESF_Copy_On_Write (TAO_ESF_Copy_On_Write &&) = delete;
   TAO_ESF_Copy_On_Write &operator= (TAO_ESF_Copy_On_Write const &) = delete;
   TAO_ESF_Copy_On_Write &operator= (TAO_ESF_Copy_On_Write &&) = delete;
-
 
   /// @name The TAO_ESF_Proxy methods
   /// @{

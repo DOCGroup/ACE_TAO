@@ -44,7 +44,6 @@ public:
   /// statistic objects with it in the statistic registry.
   explicit TAO_MonitorEventChannel (char const *name);
 
-
   /// Remove the statistics for this event channel.
   ~TAO_MonitorEventChannel () override;
   TAO_MonitorEventChannel (TAO_MonitorEventChannel const&) = delete;

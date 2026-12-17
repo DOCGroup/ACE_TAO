@@ -44,7 +44,6 @@ public:
   TAO_IORManip_IIOP_Filter (TAO_IORManip_IIOP_Filter &&) = delete;
   TAO_IORManip_IIOP_Filter &operator= (TAO_IORManip_IIOP_Filter &&) = delete;
 
-
   /// Compares the profile to the profile info.
   virtual CORBA::Boolean compare_profile_info (
       TAO_IORManip_IIOP_Filter::Profile_Info const &left,

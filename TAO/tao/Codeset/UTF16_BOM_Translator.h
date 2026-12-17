@@ -63,7 +63,6 @@ public:
   ACE_CDR::ULong ncs () override { return 0x00010109; }
   ACE_CDR::ULong tcs () override { return 0x00010109; }
 
-
 private:
   ACE_CDR::Boolean read_wchar_array_i (ACE_InputCDR &,
                                        ACE_CDR::WChar *,

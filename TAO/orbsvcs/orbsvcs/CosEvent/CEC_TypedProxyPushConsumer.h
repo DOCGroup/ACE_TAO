@@ -42,7 +42,6 @@ public:
       ACE_Time_Value const &timeout);
   ~TAO_CEC_TypedProxyPushConsumer () override;
 
-
   /// Activate in the POA
   virtual void activate (
       CosTypedEventChannelAdmin::TypedProxyPushConsumer_ptr &activated_proxy);

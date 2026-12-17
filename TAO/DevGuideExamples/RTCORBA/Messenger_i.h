@@ -31,7 +31,6 @@ public:
   Messenger_i &operator= (Messenger_i const &) = delete;
   Messenger_i &operator= (Messenger_i &&) = delete;
 
-
 private:
   RTCORBA::Current_var rt_current_;
 };

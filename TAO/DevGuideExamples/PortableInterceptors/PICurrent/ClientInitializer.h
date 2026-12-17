@@ -20,7 +20,6 @@ public:
   void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
   void set_slot_data ();
 
-
 private:
   PortableInterceptor::SlotId slot_ {};
   PortableInterceptor::Current_var current_;

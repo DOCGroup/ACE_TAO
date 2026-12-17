@@ -62,7 +62,6 @@ public:
   int  end_synchronization ();
 
 private:
-
   /// The mutex that is used for synchronisation.
   ACE_SYNCH_MUTEX mutex_;
 
@@ -91,7 +90,6 @@ public:
   int svc () override;
 
 private:
-
   /// Our referance to Synchronisers
   Synchronisers &synch_;
 };
@@ -120,7 +118,6 @@ public:
   int put (ACE_Message_Block *, ACE_Time_Value * = nullptr) override;
 
 private:
-
   /// Our referance to Synchronisers
   Synchronisers &synch_;
 };
@@ -149,7 +146,6 @@ public:
   size_t processed () const;
 
 private:
-
   /// Our referance to Synchronisers
   Synchronisers &synch_;
 

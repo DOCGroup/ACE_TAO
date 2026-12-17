@@ -48,7 +48,6 @@ public:
   ACE_Service_Object &operator= (ACE_Service_Object const &) = delete;
   ACE_Service_Object &operator= (ACE_Service_Object &&) = delete;
 
-
   /// Temporarily disable a service without removing it completely.
   virtual int suspend ();
 
@@ -103,7 +102,6 @@ public:
   ACE_Service_Type (ACE_Service_Type &&) = delete;
   ACE_Service_Type &operator= (ACE_Service_Type const &) = delete;
   ACE_Service_Type &operator= (ACE_Service_Type &&) = delete;
-
 
   ACE_TCHAR const *name () const;
   void name (ACE_TCHAR const *);

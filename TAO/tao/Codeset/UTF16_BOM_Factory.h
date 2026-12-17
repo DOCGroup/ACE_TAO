@@ -46,7 +46,6 @@ public:
   /// no-op.
   void assign (TAO_OutputCDR *) const override;
 
-
 private:
   bool create_translator () const;
   int parse_one_arg (int argc, ACE_TCHAR *argv[]);

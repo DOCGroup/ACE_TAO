@@ -162,7 +162,6 @@ protected:
   PortableServer::POA_var log_poa_;
 
 private:
-
   std::unique_ptr<TAO_LogStore> logstore_;
 };
 

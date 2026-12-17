@@ -20,7 +20,6 @@ public:
   Quoter_Stock_i &operator= (Quoter_Stock_i const &) = delete;
   Quoter_Stock_i &operator= (Quoter_Stock_i &&) = delete;
 
-
   char *symbol () override;
   char *full_name () override;
   CORBA::Double price () override;

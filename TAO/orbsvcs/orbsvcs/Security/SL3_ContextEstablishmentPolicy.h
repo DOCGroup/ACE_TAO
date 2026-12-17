@@ -45,7 +45,6 @@ namespace TAO
       ContextEstablishmentPolicy &operator= (ContextEstablishmentPolicy const &) = delete;
       ContextEstablishmentPolicy &operator= (ContextEstablishmentPolicy &&) = delete;
 
-
       /**
        * @name SecurityLevel3::ContextEstablishmentPolicy Methods
        *

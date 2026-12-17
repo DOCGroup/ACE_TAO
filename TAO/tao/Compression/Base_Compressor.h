@@ -53,7 +53,6 @@ namespace TAO
 
     ::Compression::CompressionRatio compression_ratio () override;
 
-
   protected:
     void update_stats (::CORBA::ULongLong uncompressed_bytes,
                        ::CORBA::ULongLong compressed_bytes);

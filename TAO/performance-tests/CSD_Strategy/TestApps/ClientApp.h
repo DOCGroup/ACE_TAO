@@ -20,7 +20,6 @@ public:
   ClientApp &operator= (ClientApp const &) = delete;
   ClientApp &operator= (ClientApp &&) = delete;
 
-
 protected:
   int run_i (int argc, ACE_TCHAR *argv[]) override;
 

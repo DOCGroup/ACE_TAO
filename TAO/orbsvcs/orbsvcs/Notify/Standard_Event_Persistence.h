@@ -40,7 +40,6 @@ namespace TAO_Notify
     Standard_Event_Persistence_Factory &operator= (Standard_Event_Persistence_Factory const &) = delete;
     Standard_Event_Persistence_Factory &operator= (Standard_Event_Persistence_Factory &&) = delete;
 
-
     /// Open persistence file and initialize.
     /// /param filename the fully qualified path/name of the file to contain
     ///        persistent information.

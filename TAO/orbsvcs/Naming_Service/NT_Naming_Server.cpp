@@ -46,7 +46,6 @@ public:
   Options &operator= (Options const &) = delete;
   Options &operator= (Options &&) = delete;
 
-
   int run (int argc, ACE_TCHAR *argv[]);
 
 private:

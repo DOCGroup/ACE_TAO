@@ -49,7 +49,6 @@ public:
   Logging_Supplier &operator= (Logging_Supplier const &) = delete;
   Logging_Supplier &operator= (Logging_Supplier &&) = delete;
 
-
   /// connect the DOVE_Supplier
   int init ();
 

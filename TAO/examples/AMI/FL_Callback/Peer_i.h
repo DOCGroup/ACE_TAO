@@ -106,7 +106,6 @@ public:
   /// The thread entry point
   int svc () override;
 
-
 private:
   /// The peers
   PeerSet the_peers_;

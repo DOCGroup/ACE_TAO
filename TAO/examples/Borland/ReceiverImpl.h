@@ -4,9 +4,7 @@
 class TReceiverImplementation : public POA_Receiver
 {
 public:
-
   TReceiverImplementation () = default;
-
   ~TReceiverImplementation () override = default;
   TReceiverImplementation (TReceiverImplementation const&) = delete;
   TReceiverImplementation (TReceiverImplementation&&) = delete;

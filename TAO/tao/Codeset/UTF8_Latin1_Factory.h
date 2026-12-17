@@ -40,7 +40,6 @@ public:
   /// no-op.
   void assign (TAO_OutputCDR *) const override;
 
-
 private:
   bool create_translator () const;
 

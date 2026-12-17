@@ -24,7 +24,6 @@ public:
   MyEvent_i &operator= (MyEvent_i const &) = delete;
   MyEvent_i &operator= (MyEvent_i &&) = delete;
 
-
   ::CORBA::ValueBase * _copy_value () override
   {
     ::CORBA::ValueBase *ret_val {};

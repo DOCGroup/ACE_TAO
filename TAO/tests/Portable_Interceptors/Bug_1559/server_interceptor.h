@@ -22,7 +22,6 @@ class Echo_Server_Request_Interceptor
 {
 public:
   Echo_Server_Request_Interceptor () = default;
-
   Echo_Server_Request_Interceptor (Echo_Server_Request_Interceptor const &) = delete;
   Echo_Server_Request_Interceptor (Echo_Server_Request_Interceptor &&) = delete;
   Echo_Server_Request_Interceptor &operator= (Echo_Server_Request_Interceptor const &) = delete;
@@ -48,7 +47,6 @@ public:
   void send_exception (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
   void send_other (PortableInterceptor::ServerRequestInfo_ptr ri) override;
-
 
 private:
   char const *const myname_ { "Echo_Server_Interceptor" };

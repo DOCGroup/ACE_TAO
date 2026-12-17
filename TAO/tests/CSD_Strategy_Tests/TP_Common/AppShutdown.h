@@ -25,7 +25,6 @@ public:
 
   static AppShutdown* instance ();
 
-
 private:
   CORBA::ORB_var orb_;
   unsigned num_clients_;

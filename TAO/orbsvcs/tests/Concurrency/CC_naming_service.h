@@ -28,9 +28,7 @@ class CC_naming_service
 {
 public:
   CC_naming_service () = default;
-
   explicit CC_naming_service (CORBA::ORB_ptr orb);
-
   ~CC_naming_service ();
   CC_naming_service (CC_naming_service const &) = delete;
   CC_naming_service (CC_naming_service &&) = delete;

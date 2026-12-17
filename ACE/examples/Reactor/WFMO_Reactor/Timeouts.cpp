@@ -32,7 +32,6 @@ public:
   Timeout_Handler &operator= (Timeout_Handler const &) = delete;
   Timeout_Handler &operator= (Timeout_Handler &&) = delete;
 
-
   /// Print out when timeouts occur.
   int handle_timeout (ACE_Time_Value const &tv,
                       void const *arg) override

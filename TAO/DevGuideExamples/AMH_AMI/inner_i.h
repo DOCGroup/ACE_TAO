@@ -27,7 +27,6 @@ public:
   Inner_i &operator= (Inner_i const &) = delete;
   Inner_i &operator= (Inner_i &&) = delete;
 
-
 private:
   int const divisor_;
 };

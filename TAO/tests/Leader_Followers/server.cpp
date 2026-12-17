@@ -60,7 +60,6 @@ public:
   Event_Loop_Task &operator= (Event_Loop_Task const &) = delete;
   Event_Loop_Task &operator= (Event_Loop_Task &&) = delete;
 
-
   int svc () override
     {
       try

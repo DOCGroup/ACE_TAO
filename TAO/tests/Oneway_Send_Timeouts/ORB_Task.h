@@ -24,7 +24,6 @@ public:
   ORB_Task (ORB_Task &&) = delete;
   ORB_Task &operator= (ORB_Task &&) = delete;
 
-
   int svc () override
   {
     if (!CORBA::is_nil (orb_.in ()))

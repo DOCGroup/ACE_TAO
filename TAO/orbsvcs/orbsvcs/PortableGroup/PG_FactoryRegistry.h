@@ -74,7 +74,6 @@ namespace TAO
     PG_FactoryRegistry & operator= (PG_FactoryRegistry const &) = delete;
     PG_FactoryRegistry & operator= (PG_FactoryRegistry &&) = delete;
 
-
     /// @name Non-CORBA interface
     /// @{
     /**

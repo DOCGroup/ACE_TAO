@@ -40,7 +40,6 @@ namespace TAO
     FT_PG_Group_Factory () = default;
     ~FT_PG_Group_Factory () override = default;
 
-
     /**
      * indicate the object group state is stale.
      * only valid when object group persistence is enabled.

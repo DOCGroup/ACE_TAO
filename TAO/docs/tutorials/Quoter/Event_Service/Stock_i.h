@@ -26,7 +26,6 @@ public:
 
   void connect (CosEventChannelAdmin::SupplierAdmin_ptr supplier_admin);
 
-
 private:
   Quoter::Event data_;
 

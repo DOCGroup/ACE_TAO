@@ -15,7 +15,6 @@ public:
   Worker& operator= (Worker&&) = delete;
   explicit Worker (CORBA::ORB_ptr orb);
 
-
   /// Entry point for the server thread.
   int svc () override;
 

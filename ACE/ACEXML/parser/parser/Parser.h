@@ -45,7 +45,6 @@ public:
   ACEXML_Parser &operator= (ACEXML_Parser const &) = delete;
   ACEXML_Parser &operator= (ACEXML_Parser &&) = delete;
 
-
   /**
    *  Initialize the parser state.
    *

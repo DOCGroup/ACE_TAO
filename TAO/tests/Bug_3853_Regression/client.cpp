@@ -35,7 +35,6 @@ public:
   {
   }
 
-
   int svc () override
   {
     CORBA::Object_var const hello_obj =

@@ -14,7 +14,6 @@ public:
   Messenger_i& operator= (Messenger_i const&) = delete;
   Messenger_i& operator= (Messenger_i&&) = delete;
 
-
   char *receive_boxedvalue (::demo::value::idl::boxedValue *b) override;
 
   char *receive_long (::demo::value::idl::boxedLong *p1,

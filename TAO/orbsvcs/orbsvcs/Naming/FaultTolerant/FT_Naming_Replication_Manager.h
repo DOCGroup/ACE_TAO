@@ -77,7 +77,6 @@ public:
 
   ~TAO_FT_Naming_Replication_Manager () override = default;
 
-
   int svc () override;
   int handle_exception (ACE_HANDLE) override;
 

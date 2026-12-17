@@ -29,7 +29,6 @@ class FactoryDriver
 {
  public:
   explicit FactoryDriver (ACE_TCHAR const *factory = ACE_TEXT ("CosEC_Factory"));
-
   ~FactoryDriver () = default;
   FactoryDriver (FactoryDriver const &) = delete;
   FactoryDriver (FactoryDriver &&) = delete;

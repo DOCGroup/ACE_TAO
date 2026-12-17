@@ -38,7 +38,6 @@ public:
                   ACE_Addr const *addr);
   ~RTCP_Channel_In();
 
-
   /// This operation takes the incoming ACE_Message_Block, converts it to an
   /// RTP_Packet and calls updateStatistics.  It also uses compares the peer_addr
   /// to the stored peer_address_ to check for loops.

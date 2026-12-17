@@ -42,7 +42,6 @@ private:
   Activity ();
   ~Activity ();
 
-
 public:
   Activity (Activity const &) = delete;
   Activity (Activity &&) = delete;

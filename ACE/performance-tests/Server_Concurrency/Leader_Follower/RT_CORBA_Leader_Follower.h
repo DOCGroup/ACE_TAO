@@ -52,7 +52,6 @@ public:
   int  end_synchronization ();
 
 private:
-
   /// The mutex and condition variable that is used for
   /// synchronisation.
   ACE_SYNCH_MUTEX mutex_;

@@ -19,7 +19,6 @@ public:
   OrbTask &operator= (OrbTask const &) = delete;
   OrbTask &operator= (OrbTask &&) = delete;
 
-
   int open (void * = nullptr) override;
   int svc() override;
   int close(u_long) override;

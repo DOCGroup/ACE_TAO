@@ -25,7 +25,6 @@ class FooServantList
     FooServantList &operator= (FooServantList const &) = delete;
     FooServantList &operator= (FooServantList &&) = delete;
 
-
     void create_and_activate (PortableServer::POA_ptr poa);
 
     void client_done();

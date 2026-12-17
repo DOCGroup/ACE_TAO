@@ -58,7 +58,6 @@ public:
     ACE_Malloc_Header ();
     ACE_Malloc_Header (ACE_Malloc_Header &&) = delete;
     ACE_Malloc_Header &operator= (ACE_Malloc_Header &&) = delete;
-
     ACE_Malloc_Header (ACE_Malloc_Header const &) = delete;
     ACE_Malloc_Header &operator= (ACE_Malloc_Header const &) = delete;
 

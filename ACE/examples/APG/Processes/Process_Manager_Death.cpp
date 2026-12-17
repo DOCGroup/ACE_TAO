@@ -11,7 +11,6 @@ static constexpr int NCHILDREN = 2;
 class DeathHandler: public ACE_Event_Handler
 {
 public:
-
   DeathHandler ()
   {
     ACE_TRACE ("DeathHandler::DeathHandler");

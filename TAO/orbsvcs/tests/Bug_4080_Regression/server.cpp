@@ -61,7 +61,6 @@ public:
   OrbThread &operator= (OrbThread const &) = delete;
   OrbThread &operator= (OrbThread &&) = delete;
 
-
   int svc () override
   {
     try

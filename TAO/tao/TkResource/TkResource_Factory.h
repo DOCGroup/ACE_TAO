@@ -38,7 +38,6 @@ namespace TAO
     TkResource_Factory &operator= (TkResource_Factory &&) = delete;
     TkResource_Factory () = default;
 
-
   protected:
     /// Create or obtain current reactor implementation
     ACE_Reactor_Impl *reactor_impl () override;

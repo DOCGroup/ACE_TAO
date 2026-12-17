@@ -43,7 +43,6 @@ namespace TAO
       explicit Connection_Handler (ACE_Thread_Manager* t = nullptr);
 
       explicit Connection_Handler (TAO_ORB_Core *orb_core);
-
       ~Connection_Handler () override;
       Connection_Handler (Connection_Handler const&) = delete;
       Connection_Handler (Connection_Handler&&) = delete;

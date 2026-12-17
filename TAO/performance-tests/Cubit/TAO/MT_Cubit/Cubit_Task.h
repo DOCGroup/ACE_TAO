@@ -40,7 +40,6 @@ public:
   /// Active Object entry point.
   int svc () override;
 
-
   /// Gets the ior of the cubit servant in this task.
   char* get_servant_ior (u_int index);
 

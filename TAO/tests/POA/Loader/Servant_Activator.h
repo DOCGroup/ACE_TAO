@@ -58,7 +58,6 @@ public:
   ServantActivator (ServantActivator &&) = delete;
   ServantActivator &operator= (ServantActivator &&) = delete;
 
-
   /**
    * This method is invoked by a POA with USE_SERVANT_MANAGER and
    * RETAIN policies, whenever it receives a request for a

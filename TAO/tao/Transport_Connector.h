@@ -63,7 +63,6 @@ public:
   TAO_Connector &operator= (TAO_Connector const &) = delete;
   TAO_Connector &operator= (TAO_Connector &&) = delete;
 
-
   /**
    * The tag identifying the specific ORB transport layer protocol.
    * For example IOP::TAG_INTERNET_IOP == 0.  The tag is used in the

@@ -17,7 +17,6 @@ public:
   Hello_impl &operator= (Hello_impl const &) = delete;
   Hello_impl &operator= (Hello_impl &&) = delete;
 
-
   void moo () override
   {
   }

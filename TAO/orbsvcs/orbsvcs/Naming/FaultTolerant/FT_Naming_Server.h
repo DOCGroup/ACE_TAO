@@ -38,7 +38,6 @@ public:
 
   int handle_exception (ACE_HANDLE) override;
 
-
   TAO_FT_Naming_Server &owner_;
   bool iors_;
 };
@@ -64,7 +63,6 @@ public:
   friend class TAO_FTNS_Notifier;
 
   TAO_FT_Naming_Server ();
-
 
   /// Initialize the Naming Service and Object Group Manager with the command line
   /// arguments and the ORB. Overrridden from TAO_Naming_Server

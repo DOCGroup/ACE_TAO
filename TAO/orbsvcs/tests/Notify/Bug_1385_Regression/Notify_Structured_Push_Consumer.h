@@ -16,7 +16,6 @@ class Notify_Structured_Push_Consumer:
       public TAO_Notify_Tests_StructuredPushConsumer
 {
 public:
-
   Notify_Structured_Push_Consumer (char const* name,
                                    unsigned int expected,
                                    Notify_Test_Client& client);

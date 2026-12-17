@@ -167,7 +167,6 @@ public:
   int next (Vb &vb, char const *&err_reason); // 1: next OID, 0: error, -1: invalid iterator
 
 private:
-
   // These references refer to the session and target owned by walkapp.
   Snmp &snmp_;
   UdpTarget &target_;

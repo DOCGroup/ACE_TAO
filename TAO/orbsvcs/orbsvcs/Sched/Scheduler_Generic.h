@@ -69,7 +69,6 @@ public:
                 Preemption_Priority &preemption_prio,
                 mode_t = CURRENT_MODE) const override;
 
-
 private:
   /// The number of task handles dispensed so far.
   u_int handles_ {};

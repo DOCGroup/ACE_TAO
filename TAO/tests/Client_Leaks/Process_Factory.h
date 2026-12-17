@@ -15,7 +15,6 @@ public:
   Process_Factory &operator= (Process_Factory const &) = delete;
   Process_Factory &operator= (Process_Factory &&) = delete;
 
-
   /// Return true if the shutdown message has been received already
   bool shutdown_received () const;
 

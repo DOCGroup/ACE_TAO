@@ -41,7 +41,6 @@ public:
 
   /// @}
 
-
 protected:
   /// Helper method to find an object bound in the table.
   void find_object (::IORTable::Locate_ResponseHandler rh,

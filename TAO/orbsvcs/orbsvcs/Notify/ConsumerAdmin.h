@@ -45,7 +45,6 @@ public:
   TAO_Notify_ConsumerAdmin &operator= (TAO_Notify_ConsumerAdmin const &) = delete;
   TAO_Notify_ConsumerAdmin &operator= (TAO_Notify_ConsumerAdmin &&) = delete;
 
-
   /// Init
   void init (TAO_Notify_EventChannel *ec);
 

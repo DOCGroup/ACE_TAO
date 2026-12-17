@@ -109,8 +109,6 @@ public:
    * @param orb
    */
   explicit Stock_StockBrokerHome_i (CORBA::ORB_ptr orb);
-
-
   ~Stock_StockBrokerHome_i () override;
   Stock_StockBrokerHome_i (Stock_StockBrokerHome_i const &) = delete;
   Stock_StockBrokerHome_i (Stock_StockBrokerHome_i &&) = delete;

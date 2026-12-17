@@ -27,7 +27,6 @@ public:
   void price (double) override;
   void price_excep (::Messaging::ExceptionHolder *) override;
 
-
 private:
   int *response_count_;
 };

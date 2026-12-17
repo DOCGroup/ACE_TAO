@@ -26,7 +26,6 @@ public:
   /// Returns the singleton instance
   static Options *instance ();
 
-
   /// parses commandline arguments
   void parse_args (int argc, ACE_TCHAR *argv[]);
 

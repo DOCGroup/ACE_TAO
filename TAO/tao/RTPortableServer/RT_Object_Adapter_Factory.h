@@ -32,7 +32,6 @@ public:
   TAO_RT_Object_Adapter_Factory &operator= (TAO_RT_Object_Adapter_Factory &&) = delete;
   TAO_RT_Object_Adapter_Factory () = default;
 
-
   /// Create adapter.
   TAO_Adapter *create (TAO_ORB_Core *orb_core) override;
 };

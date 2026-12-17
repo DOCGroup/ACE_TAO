@@ -34,7 +34,6 @@ public:
   Quoter_Generic_Factory_Server (Quoter_Generic_Factory_Server &&) = delete;
   Quoter_Generic_Factory_Server &operator= (Quoter_Generic_Factory_Server &&) = delete;
 
-
   /// Initialize the Quoter_Server state - parsing arguments and ...
   int init (int argc,
             ACE_TCHAR *argv[]);

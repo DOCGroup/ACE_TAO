@@ -89,7 +89,6 @@ public:
   ACE_Module &operator= (ACE_Module const &) = delete;
   ACE_Module &operator= (ACE_Module &&) = delete;
 
-
   /**
    * Initialize the module with @a module_name as its identity
    * and @a reader> and @a writer as its tasks.  Previously register

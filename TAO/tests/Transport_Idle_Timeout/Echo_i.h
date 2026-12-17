@@ -22,7 +22,6 @@ public:
   Echo_i & operator= (Echo_i const &) = delete;
   Echo_i & operator= (Echo_i &&) = delete;
 
-
   /// @name Test::Echo operations
   /// @{
   bool ping (::CORBA::Long sleep_time,

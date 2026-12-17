@@ -35,7 +35,6 @@ public:
   XML_Saver &operator= (XML_Saver const &) = delete;
   XML_Saver &operator= (XML_Saver &&) = delete;
 
-
   /// Open the output file.
   /// \param file_name the fully qualified file name
   /// \param backup_count number of previous topology files to retain

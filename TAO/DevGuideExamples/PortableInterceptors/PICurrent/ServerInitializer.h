@@ -18,7 +18,6 @@ public:
 
   void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
-
 };
 
 #endif

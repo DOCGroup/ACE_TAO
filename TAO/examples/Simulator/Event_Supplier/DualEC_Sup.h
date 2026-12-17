@@ -54,7 +54,6 @@ public:
   DualEC_Supplier &operator= (DualEC_Supplier const &) = delete;
   DualEC_Supplier &operator= (DualEC_Supplier &&) = delete;
 
-
   /// Initialize: set up, resolve ORB services,
   /// connect the DOVE_Suppliers.
   int init ();

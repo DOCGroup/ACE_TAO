@@ -21,7 +21,6 @@ public:
 
   ~test_i () override = default;
 
-
   /// Initialize the server.
   void initialize (CORBA::ULong total_iterations) override;
 

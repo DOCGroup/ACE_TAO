@@ -68,7 +68,6 @@ namespace TAO
       TAO_FT_Naming_Replication_Manager *replicator);
     ~FT_PG_Object_Group_Storable () override = default;
 
-
     void stale (bool is_stale) override;
     bool stale () override;
 

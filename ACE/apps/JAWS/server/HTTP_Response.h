@@ -22,7 +22,6 @@ class HTTP_Request;
 class HTTP_Response
 {
 public:
-
   HTTP_Response (JAWS_IO &io,
                  HTTP_Request &request);
   HTTP_Response (HTTP_Request &request, JAWS_IO &io);

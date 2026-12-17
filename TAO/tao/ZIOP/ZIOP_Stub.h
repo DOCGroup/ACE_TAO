@@ -49,7 +49,6 @@ public:
                  TAO_ORB_Core *orb_core);
   ~TAO_ZIOP_Stub () override;
 
-
   /**
    * Returns the effective policy if @a type is a known client-exposed
    * policy type.  Returns the effective override for all other policy

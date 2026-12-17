@@ -23,7 +23,6 @@ public:
   /// The skeleton methods
   void receive_payload (Receiver::Payload const &payload) override;
 
-
 private:
   TAO_SYNCH_MUTEX mutex_;
   CORBA::ULong message_count_ {};

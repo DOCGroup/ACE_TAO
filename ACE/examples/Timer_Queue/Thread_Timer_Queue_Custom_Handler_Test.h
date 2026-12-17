@@ -56,7 +56,6 @@ public:
   Custom_Handler_Input_Task &operator= (Custom_Handler_Input_Task const &) = delete;
   Custom_Handler_Input_Task &operator= (Custom_Handler_Input_Task &&) = delete;
 
-
   /// This method runs the event loop in the new thread.
   int svc () override;
 

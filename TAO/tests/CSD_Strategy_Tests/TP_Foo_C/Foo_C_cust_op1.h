@@ -31,7 +31,6 @@ protected:
   void execute_i() override;
   void cancel_i() override;
 
-
 private:
   bool cancelled_;
   Foo_C_i* servant_;

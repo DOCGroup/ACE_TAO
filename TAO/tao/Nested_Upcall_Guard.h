@@ -82,7 +82,6 @@ namespace TAO
     }
 
   private:
-
     /// Non-owning pointer to the transport.
     TAO_Transport *t_;
 

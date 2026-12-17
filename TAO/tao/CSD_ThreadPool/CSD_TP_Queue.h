@@ -69,7 +69,6 @@ namespace TAO
       /// visiting every request).
       void accept_visitor(TP_Queue_Visitor& visitor);
 
-
     private:
       /// Non-owning front link; put() adds a reference for each queued request.
       TP_Request* head_ {};

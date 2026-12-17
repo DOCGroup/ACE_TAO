@@ -59,7 +59,6 @@ namespace ACE
               ~BasicBidirStreamBuffer () override;
               BasicBidirStreamBuffer (BasicBidirStreamBuffer &&) = delete;
               BasicBidirStreamBuffer &operator= (BasicBidirStreamBuffer &&) = delete;
-
               BasicBidirStreamBuffer (BasicBidirStreamBuffer const &) = delete;
               BasicBidirStreamBuffer &operator= (BasicBidirStreamBuffer const &) = delete;
 
@@ -117,7 +116,6 @@ namespace ACE
               virtual ~BidirStreamBuffer ();
               BidirStreamBuffer (BidirStreamBuffer &&) = delete;
               BidirStreamBuffer &operator= (BidirStreamBuffer &&) = delete;
-
               BidirStreamBuffer (BidirStreamBuffer const &) = delete;
               BidirStreamBuffer &operator= (BidirStreamBuffer const &) = delete;
           };

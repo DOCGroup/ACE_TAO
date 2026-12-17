@@ -75,7 +75,6 @@ class TAO_RTScheduler_Export TAO_RTScheduler_Current
   TAO_RTScheduler_Current () = default;
   ~TAO_RTScheduler_Current () override;
 
-
   void init (TAO_ORB_Core* orb);
 
   RTCORBA::Priority the_priority () override;
@@ -301,7 +300,6 @@ public:
           CORBA::Policy_ptr sched_param,
           CORBA::Policy_ptr implicit_sched_param);
   ~DTTask () override;
-
 
   int activate_task (RTCORBA::Priority base_priority,
                      CORBA::ULong stack_size);

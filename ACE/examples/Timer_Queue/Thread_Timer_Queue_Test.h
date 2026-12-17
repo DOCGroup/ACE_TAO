@@ -64,7 +64,6 @@ public:
   Input_Task &operator= (Input_Task const &) = delete;
   Input_Task &operator= (Input_Task &&) = delete;
 
-
   /// This method runs the event loop in the new thread.
   int svc () override;
 
@@ -145,7 +144,6 @@ public:
   Handler (Handler &&) = delete;
   Handler &operator= (Handler const &) = delete;
   Handler &operator= (Handler &&) = delete;
-
 
   /// Call back hook.
   int handle_timeout (ACE_Time_Value const &current_time,

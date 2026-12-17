@@ -96,7 +96,6 @@ protected:
   ACE_Base64 () = default;
 
 private:
-
   /// Alphabet used for decoding i.e decoder_[alphabet_[i = 0..63]] = i
   static std::array<ACE_Byte, 256> const decoder_;
 

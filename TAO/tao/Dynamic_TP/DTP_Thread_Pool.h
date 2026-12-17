@@ -77,7 +77,6 @@ public:
   TAO_DTP_Thread_Pool_Threads &operator= (TAO_DTP_Thread_Pool_Threads &&) = delete;
   explicit TAO_DTP_Thread_Pool_Threads (TAO_DTP_Thread_Pool &pool);
 
-
   /// Method executed when a thread is spawned.
   int svc () override;
 
@@ -108,7 +107,6 @@ public:
   TAO_DTP_Termination_Waiter (TAO_DTP_Termination_Waiter &&) = delete;
   TAO_DTP_Termination_Waiter &operator= (TAO_DTP_Termination_Waiter &&) = delete;
   explicit TAO_DTP_Termination_Waiter (TAO_DTP_Thread_Pool &pool);
-
 
   /// Method executed when a thread is spawned.
   int svc () override;

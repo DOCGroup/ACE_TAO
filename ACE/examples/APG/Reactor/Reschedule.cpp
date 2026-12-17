@@ -44,7 +44,6 @@ public:
   SigintHandler &operator= (SigintHandler const &) = delete;
   SigintHandler &operator= (SigintHandler &&) = delete;
 
-
   int handle_signal (int, siginfo_t * = nullptr, ucontext_t * = nullptr) override
   {
     ACE_DEBUG ((LM_INFO,

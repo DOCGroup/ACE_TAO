@@ -28,7 +28,6 @@ public:
   /// The thread entry point function.
   int svc () override;
 
-
   /// Gets the number of computations the thread was able to perform.
   u_long get_number_of_computations ();
 

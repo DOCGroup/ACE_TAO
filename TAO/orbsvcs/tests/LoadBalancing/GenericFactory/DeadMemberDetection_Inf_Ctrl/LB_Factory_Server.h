@@ -39,7 +39,6 @@ public:
   LB_Factory_Server (LB_Factory_Server &&) = delete;
   LB_Factory_Server &operator= (LB_Factory_Server &&) = delete;
 
-
   /// destroys LoadManager, ORB and POA.
   int destroy ();
 

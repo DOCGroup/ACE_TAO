@@ -75,7 +75,6 @@ private:
     void operator() (ACE_TCHAR *value) const;
   };
 
-
   /// Specify the prefix (full path) for mmap files
   std::unique_ptr<ACE_TCHAR, ACE_TCHAR_String_Deleter> mmap_prefix_;
 

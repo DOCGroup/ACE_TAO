@@ -144,7 +144,6 @@ public:
   ACE_QoS_Decorator (ACE_QoS_Decorator &&) = delete;
   ACE_QoS_Decorator &operator= (ACE_QoS_Decorator &&) = delete;
 
-
   /// Calls the base class get_handle ().
   ACE_HANDLE get_handle () const override;
 

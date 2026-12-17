@@ -27,7 +27,6 @@ public:
   /// Shutdown the ORB.
   void shutdown () override;
 
-
 private:
   /// The number assigned to this object.
   CORBA::Short number_;

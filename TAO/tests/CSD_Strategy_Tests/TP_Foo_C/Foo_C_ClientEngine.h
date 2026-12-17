@@ -26,7 +26,6 @@ public:
 
   static void expected_results(Foo_C_Statistics& stats);
 
-
 private:
   Foo_C_var obj_;
   unsigned  client_id_;

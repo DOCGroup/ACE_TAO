@@ -42,7 +42,6 @@ public:
   TAO_Notify_ProxySupplier &operator= (TAO_Notify_ProxySupplier const &) = delete;
   TAO_Notify_ProxySupplier &operator= (TAO_Notify_ProxySupplier &&) = delete;
 
-
   /// Init
   virtual void init (TAO_Notify_ConsumerAdmin* consumer_admin);
 

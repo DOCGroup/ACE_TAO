@@ -35,7 +35,6 @@ public:
 
   CORBA::Short number () const;
 
-
 private:
   /// Use an ORB reference to convert strings to objects and shutdown
   /// the application.

@@ -34,7 +34,6 @@ namespace TAO
         ::Compression::Compressor_ptr get_compressor (
             ::Compression::CompressionLevel compression_level) override;
 
-
       private:
          TAO_SYNCH_MUTEX mutex_;
          ::Compression::Compressor_var compressor_;

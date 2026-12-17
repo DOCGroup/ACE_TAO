@@ -21,7 +21,6 @@ public:
   void start_workers_excep (::Messaging::ExceptionHolder *holder) override;
   /// @}
 
-
 private:
   /// Manager used to reissue the request from the upcall context.
   Test::Manager_var manager_;

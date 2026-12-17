@@ -174,7 +174,6 @@ public:
   Object_Group_i &operator= (Object_Group_i const &) = delete;
   Object_Group_i &operator= (Object_Group_i &&) = delete;
 
-
   /// Returns the persistent POA used by this servant.
   PortableServer::POA_ptr _default_POA () override;
 
@@ -269,7 +268,6 @@ public:
   Random_Object_Group &operator= (Random_Object_Group const &) = delete;
   Random_Object_Group &operator= (Random_Object_Group &&) = delete;
 
-
   /// Returns a member object from this @c Object_Group in accordance with
   /// the "random" load balancing policy.
   char * resolve () override;
@@ -290,7 +288,6 @@ public:
   RR_Object_Group (RR_Object_Group &&) = delete;
   RR_Object_Group &operator= (RR_Object_Group const &) = delete;
   RR_Object_Group &operator= (RR_Object_Group &&) = delete;
-
 
   /**
    * We need to override the implementation of @c unbind from

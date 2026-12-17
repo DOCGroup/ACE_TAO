@@ -14,7 +14,6 @@ public:
   HA_Device_Repository &operator= (HA_Device_Repository const &) = delete;
   HA_Device_Repository &operator= (HA_Device_Repository &&) = delete;
 
-
   void update_device (int const device_id)
   {
     mutex_.acquire ();

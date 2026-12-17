@@ -11,7 +11,6 @@ class Client
 {
 public:
   Client (CORBA::ORB_ptr orb, Fl_Window *parent);
-
   ~Client () = default;
   Client (Client const &) = delete;
   Client (Client &&) = delete;

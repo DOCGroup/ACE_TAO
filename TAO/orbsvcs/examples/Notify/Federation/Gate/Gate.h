@@ -34,7 +34,6 @@ public:
   Gate (Gate&&) = delete;
   Gate& operator= (Gate&&) = delete;
 
-
 private:
   void
   init (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin,

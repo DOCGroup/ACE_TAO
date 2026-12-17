@@ -25,7 +25,6 @@ public:
   MT_Task & operator= (MT_Task const &) = delete;
   MT_Task & operator= (MT_Task &&) = delete;
 
-
   int svc () override;
 
 private:

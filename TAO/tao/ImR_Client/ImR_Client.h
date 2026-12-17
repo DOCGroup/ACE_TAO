@@ -45,7 +45,6 @@ namespace TAO
       ImR_Client_Adapter_Impl &operator= (ImR_Client_Adapter_Impl &&) = delete;
       ImR_Client_Adapter_Impl ();
 
-
       /// Used to force the initialization of the PortableServer code.
       static int Initializer ();
 

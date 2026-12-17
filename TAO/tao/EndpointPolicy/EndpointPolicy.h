@@ -29,7 +29,6 @@ public:
   TAO_EndpointPolicy_Initializer &operator= (TAO_EndpointPolicy_Initializer &&) = delete;
   TAO_EndpointPolicy_Initializer () = default;
 
-
   /// Used to force the initialization of the ORB code.
   static int static_init ();
 

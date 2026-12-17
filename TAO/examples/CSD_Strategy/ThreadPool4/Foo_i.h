@@ -16,7 +16,6 @@ public:
   Foo_i () = default;
   ~Foo_i () override = default;
 
-
   void op1 () override;
 
   void op2 (CORBA::Long value) override;

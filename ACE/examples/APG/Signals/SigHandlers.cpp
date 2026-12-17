@@ -16,7 +16,6 @@ public:
   MySignalHandler &operator= (MySignalHandler const &) = delete;
   MySignalHandler &operator= (MySignalHandler &&) = delete;
 
-
   int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override
   {
     ACE_TRACE ("MySignalHandler::handle_signal");

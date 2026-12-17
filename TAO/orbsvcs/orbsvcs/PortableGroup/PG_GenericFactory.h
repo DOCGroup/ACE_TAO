@@ -50,7 +50,6 @@ public:
   TAO_PG_GenericFactory & operator= (TAO_PG_GenericFactory const &) = delete;
   TAO_PG_GenericFactory & operator= (TAO_PG_GenericFactory &&) = delete;
 
-
   /**
    * @name TAO_LoadBalancer::GenericFactory methods
    */

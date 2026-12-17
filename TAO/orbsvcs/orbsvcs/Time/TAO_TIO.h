@@ -36,7 +36,6 @@ public:
 
   ~TAO_TIO () override = default;
 
-
   /// This is the get method for the attribute time interval.
   TimeBase::IntervalT time_interval () override;
 

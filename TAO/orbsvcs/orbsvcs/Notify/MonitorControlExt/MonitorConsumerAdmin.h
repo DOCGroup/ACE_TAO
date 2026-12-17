@@ -49,7 +49,6 @@ public:
   TAO_MonitorConsumerAdmin& operator= (TAO_MonitorConsumerAdmin const&) = delete;
   TAO_MonitorConsumerAdmin& operator= (TAO_MonitorConsumerAdmin&&) = delete;
 
-
   /// Register our statistic and control objects.
   void register_stats_controls (TAO_MonitorEventChannel* mec,
                                 ACE_CString const &name);

@@ -40,7 +40,6 @@ public:
   TAO_DynFixed_i &operator= (TAO_DynFixed_i &&) = delete;
   explicit TAO_DynFixed_i (CORBA::Boolean allow_truncation = true);
 
-
   /// Initialize from an Any or a TypeCode.
   void init (CORBA::Any const& any);
   void init (CORBA::TypeCode_ptr tc);

@@ -20,7 +20,6 @@ class Notifier : public ACE_Event_Handler
   Notifier (Notifier &&) = delete;
   Notifier &operator= (Notifier &&) = delete;
 
-
   /// Execute the notifier.
   void run ();
 

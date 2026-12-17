@@ -77,7 +77,6 @@ namespace TAO
     size_t size () const;
 
   private:
-
     using RegisteredArray = ACE_Array_Base<RegisteredInterceptor>;
 
     /// Dynamic array of registered interceptors.

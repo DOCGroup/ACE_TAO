@@ -37,7 +37,6 @@ public:
   TAO_Notify_Supplier &operator= (TAO_Notify_Supplier const &) = delete;
   TAO_Notify_Supplier &operator= (TAO_Notify_Supplier &&) = delete;
 
-
   /// Access Specific Proxy.
   TAO_Notify_ProxyConsumer* proxy_consumer ();
 

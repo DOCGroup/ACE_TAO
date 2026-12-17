@@ -45,7 +45,6 @@ public:
   int acquire_write () override;
   int release () override;
 
-
 private:
   FTRT::SequenceNumber sequence_num_ {};
   std::unique_ptr<ACE_SYNCH_RECURSIVE_MUTEX> mutex_;

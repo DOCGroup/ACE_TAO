@@ -13,7 +13,6 @@ public:
 
   Quoter::Stock_ptr get_stock (char const *symbol) override;
 
-
 private:
   Quoter_Stock_i rhat_;
   Quoter_Stock_i msft_;

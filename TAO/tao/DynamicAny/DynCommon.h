@@ -32,7 +32,6 @@ public:
   explicit TAO_DynCommon (CORBA::Boolean allow_truncation);
   ~TAO_DynCommon () override = default;
 
-
   /// @name Functions common to all Dynamic Any types
   /// @{
 

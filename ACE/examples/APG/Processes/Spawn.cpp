@@ -25,7 +25,6 @@ public:
   Manager &operator= (Manager const &) = delete;
   Manager &operator= (Manager &&) = delete;
 
-
   int doWork ()
   {
     ACE_TRACE ("Manager::doWork");

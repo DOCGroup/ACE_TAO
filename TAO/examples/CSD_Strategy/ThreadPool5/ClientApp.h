@@ -17,7 +17,6 @@ class ClientApp
     ClientApp &operator= (ClientApp const &) = delete;
     ClientApp &operator= (ClientApp &&) = delete;
 
-
     int run(int argc, ACE_TCHAR* argv[]);
 
   private:

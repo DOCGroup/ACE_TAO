@@ -42,7 +42,6 @@ public:
                TAO_ORB_Core &orb_core,
                TAO_Object_Adapter *object_adapter);
   ~TAO_CSD_POA () override;
-
   TAO_CSD_POA (TAO_CSD_POA const &) = delete;
   TAO_CSD_POA &operator= (TAO_CSD_POA const &) = delete;
   TAO_CSD_POA (TAO_CSD_POA &&) = delete;

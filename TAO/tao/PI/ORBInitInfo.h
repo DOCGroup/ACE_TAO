@@ -219,7 +219,6 @@ protected:
   void check_validity ();
 
 private:
-
 private:
   /// Borrowed ORB Core; this object is valid only during ORB initialization.
   TAO_ORB_Core *orb_core_;

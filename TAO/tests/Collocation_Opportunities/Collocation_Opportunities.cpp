@@ -15,7 +15,6 @@ public:
   test_i &operator= (test_i const &) = delete;
   test_i &operator= (test_i &&) = delete;
 
-
   void set_other (test_ptr test);
 
   void method () override;

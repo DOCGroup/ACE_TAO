@@ -15,9 +15,7 @@ class MT_AMH_Server
   , public ACE_Task_Base
 {
 public:
-
   MT_AMH_Server (int &argc, ACE_TCHAR **argv);
-
   ~MT_AMH_Server () override = default;
   MT_AMH_Server (MT_AMH_Server const &) = delete;
   MT_AMH_Server (MT_AMH_Server &&) = delete;

@@ -49,7 +49,6 @@ public:
   Test_i &operator= (Test_i const &) = delete;
   Test_i &operator= (Test_i &&) = delete;
 
-
   void simple () override
   {
   }
@@ -77,7 +76,6 @@ public:
   Descriptors (Descriptors &&) = delete;
   Descriptors &operator= (Descriptors const &) = delete;
   Descriptors &operator= (Descriptors &&) = delete;
-
 
   void allow_accepts ()
   {

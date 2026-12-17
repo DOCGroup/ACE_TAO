@@ -58,8 +58,6 @@ class Client
 {
 public:
   Client (Simple_Server_ptr server, ACE_UINT32 niterations);
-
-
   ~Client () = default;
   Client (Client const &) = delete;
   Client &operator= (Client const &) = delete;

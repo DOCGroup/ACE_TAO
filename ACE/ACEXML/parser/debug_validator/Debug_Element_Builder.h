@@ -28,8 +28,6 @@ class ACEXML_DEBUG_DTD_MANAGER_Export ACEXML_Debug_Element_Builder
 {
 public:
   ACEXML_Debug_Element_Builder () = default;
-
-
   ~ACEXML_Debug_Element_Builder () override;
   ACEXML_Debug_Element_Builder (ACEXML_Debug_Element_Builder const &) = delete;
   ACEXML_Debug_Element_Builder (ACEXML_Debug_Element_Builder &&) = delete;

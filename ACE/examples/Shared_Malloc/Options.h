@@ -40,7 +40,6 @@ private:
   /// Singleton-only constructor.
   Options () = default;
 
-
   /// Prints usage information and exits.
   void print_usage_and_die ();
 

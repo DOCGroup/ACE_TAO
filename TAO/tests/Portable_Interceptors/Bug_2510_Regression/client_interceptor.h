@@ -26,8 +26,6 @@ public:
   Echo_Client_Request_Interceptor &operator= (Echo_Client_Request_Interceptor const &) = delete;
   Echo_Client_Request_Interceptor &operator= (Echo_Client_Request_Interceptor &&) = delete;
   Echo_Client_Request_Interceptor () = default;
-
-
   ~Echo_Client_Request_Interceptor () override = default;
 
   /// Canonical name of the interceptor.

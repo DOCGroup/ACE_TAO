@@ -39,7 +39,6 @@ public:
   LB_server (LB_server &&) = delete;
   LB_server &operator= (LB_server &&) = delete;
 
-
   /// Destroy the Naming Manager, ORB, and POA.
   int destroy ();
 

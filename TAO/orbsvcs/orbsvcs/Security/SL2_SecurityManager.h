@@ -46,7 +46,6 @@ namespace TAO
       AccessDecision () = default;
       ~AccessDecision () override = default;
 
-
       ::CORBA::Boolean access_allowed (
         ::SecurityLevel2::CredentialsList const & cred_list,
         ::CORBA::Object_ptr target,
@@ -140,7 +139,6 @@ namespace TAO
       SecurityManager &operator= (SecurityManager const &) = delete;
       SecurityManager &operator= (SecurityManager &&) = delete;
       SecurityManager ();
-
 
       /**
        * @name SecurityLevel2::SecurityManager Methods

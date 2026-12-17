@@ -39,7 +39,6 @@ private:
                       FtRtecEventChannelAdmin::EventChannel_ptr ec);
   void become_primary () override;
 
-
   /// Should we use a global scheduler or a local one?
   bool global_scheduler_ {};
   std::unique_ptr<POA_RtecScheduler::Scheduler> sched_impl_ {};

@@ -178,7 +178,6 @@ public:
               TAO_Object_Adapter *object_adapter);
   ~TAO_RT_POA () override = default;
 
-
   void *thread_pool () const override;
 
 protected:

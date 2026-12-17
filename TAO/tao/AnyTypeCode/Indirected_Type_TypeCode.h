@@ -67,7 +67,6 @@ namespace TAO
       /// Setter for recursive reference.
       void set_recursive_tc (CORBA::TypeCode_ptr);
 
-
     protected:
       /**
        * @name @c TAO CORBA::TypeCode Template Methods

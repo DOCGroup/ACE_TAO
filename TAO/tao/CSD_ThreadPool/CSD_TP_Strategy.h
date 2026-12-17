@@ -93,7 +93,6 @@ namespace TAO
       /// This is requested on the user application level.
       void cancel_requests(PortableServer::Servant servant);
 
-
     protected:
       /// Handle the dispatching of a remote request.
       ///

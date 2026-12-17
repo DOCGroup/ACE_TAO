@@ -22,7 +22,6 @@ public:
   void shutdown () override;
   /// @}
 
-
 private:
   /// The ORB used to shut down the application.
   CORBA::ORB_var orb_;
@@ -41,7 +40,6 @@ public:
 
   /// Run the worker thread.
   int svc () override;
-
 
 private:
   /// Controller to report worker progress.

@@ -33,7 +33,6 @@ public:
   A_i &operator= (A_i const &) = delete;
   A_i &operator= (A_i &&) = delete;
 
-
   CORBA::Long doit () override;
 
   PortableServer::POA_ptr _default_POA () override;
@@ -58,7 +57,6 @@ public:
     B_i &operator= (B_i const &) = delete;
     B_i &operator= (B_i &&) = delete;
 
-
     CORBA::Long doit () override;
 
     PortableServer::POA_ptr _default_POA () override;
@@ -82,7 +80,6 @@ public:
       C_i (C_i &&) = delete;
       C_i &operator= (C_i const &) = delete;
       C_i &operator= (C_i &&) = delete;
-
 
       CORBA::Long doit () override;
 

@@ -38,7 +38,6 @@ public:
   void cust_op4(long x);
   void cust_op5();
 
-
 private:
   Foo_C_i*                        servant_;
   Foo_C_var                       objref_;

@@ -36,7 +36,6 @@ public:
   MessengerServer &operator= (MessengerServer const &) = delete;
   MessengerServer &operator= (MessengerServer &&) = delete;
 
-
   static int parse_args (int argc, ACE_TCHAR *argv[], Options &options);
 
   /// run the ORB's event loop continuously
@@ -69,7 +68,6 @@ public:
     ConsoleMonitor &operator= (ConsoleMonitor &&) = delete;
 
     ~ConsoleMonitor () override = default;
-
 
     int svc () override
       {

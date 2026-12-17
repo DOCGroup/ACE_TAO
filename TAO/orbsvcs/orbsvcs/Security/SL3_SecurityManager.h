@@ -39,7 +39,6 @@ namespace TAO
       SecurityManager &operator= (SecurityManager &&) = delete;
       explicit SecurityManager (SecurityLevel3::CredentialsCurator_ptr cc);
 
-
       /**
        * @name SecurityLevel3::SecurityManager Methods
        *

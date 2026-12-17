@@ -53,8 +53,6 @@ public:
   using Block_Type = ACE_UINT16;
 
   explicit Routing_Slip_Persistence_Manager(Standard_Event_Persistence_Factory* factory);
-
-
   ~Routing_Slip_Persistence_Manager();
   Routing_Slip_Persistence_Manager (Routing_Slip_Persistence_Manager const &) = delete;
   Routing_Slip_Persistence_Manager (Routing_Slip_Persistence_Manager &&) = delete;

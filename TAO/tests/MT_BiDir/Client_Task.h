@@ -24,7 +24,6 @@ public:
   /// Thread entry point
   int svc () override;
 
-
 private:
   /// Reference to the ORB
   CORBA::ORB_var const orb_;

@@ -48,7 +48,6 @@ public:
 
   ACE_UINT32 get_compression_level () const;
 
-
   /**
     * Compress the @a in_ptr buffer for @a in_len into the
     * @a dest_ptr buffer with a maximum @a max_out_len. If the

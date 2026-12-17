@@ -284,7 +284,6 @@ public:
   ~ACE_Log_Category();
   ACE_Log_Category (ACE_Log_Category &&) = delete;
   ACE_Log_Category &operator= (ACE_Log_Category &&) = delete;
-
   ACE_Log_Category (ACE_Log_Category const &) = delete;
   ACE_Log_Category &operator= (ACE_Log_Category const &) = delete;
 

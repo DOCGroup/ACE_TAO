@@ -137,7 +137,6 @@ public:
   ReconnectionCallback_i& operator= (ReconnectionCallback_i const&) = delete;
   ReconnectionCallback_i& operator= (ReconnectionCallback_i&&) = delete;
 
-
   void init (
     PortableServer::POA_ptr poa,
     CosNotifyChannelAdmin::EventChannelFactory_ptr ecf_);

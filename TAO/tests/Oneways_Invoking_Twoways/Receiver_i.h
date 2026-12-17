@@ -27,7 +27,6 @@ public:
   Receiver_i &operator= (Receiver_i const &) = delete;
   Receiver_i &operator= (Receiver_i &&) = delete;
 
-
   /// @name Skeleton methods
   /// @{
   CORBA::Long receive_call () override;

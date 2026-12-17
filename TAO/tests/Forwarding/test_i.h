@@ -31,7 +31,6 @@ public:
   void shutdown () override;
   /// @}
 
-
 private:
   /// The ORB
   CORBA::ORB_var const orb_ {};

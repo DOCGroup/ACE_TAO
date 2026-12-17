@@ -51,7 +51,6 @@ namespace TAO
       ObjectCredentialsPolicy &operator= (ObjectCredentialsPolicy const &) = delete;
       ObjectCredentialsPolicy &operator= (ObjectCredentialsPolicy &&) = delete;
 
-
       /**
        * @name SecurityLevel3::ObjectCredentialsPolicy Methods
        *

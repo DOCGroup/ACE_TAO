@@ -30,7 +30,6 @@ public:
   void destroy () override;
   int close (u_long flags = 0) override;
 
-
 protected:
   int handle_input (ACE_HANDLE) override;
   int handle_close (ACE_HANDLE,

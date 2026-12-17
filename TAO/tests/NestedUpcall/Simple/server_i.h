@@ -17,7 +17,6 @@ public:
 
   void shutdown () override;
 
-
 private:
   /// Be quiet.
   bool quiet_ {};

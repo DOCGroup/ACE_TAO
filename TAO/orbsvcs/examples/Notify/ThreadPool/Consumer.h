@@ -30,7 +30,6 @@ public:
   TAO_Notify_ThreadPool_Consumer& operator= (TAO_Notify_ThreadPool_Consumer const&) = delete;
   TAO_Notify_ThreadPool_Consumer& operator= (TAO_Notify_ThreadPool_Consumer&&) = delete;
 
-
   /// Init
   void init (PortableServer::POA_ptr poa,
              CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,

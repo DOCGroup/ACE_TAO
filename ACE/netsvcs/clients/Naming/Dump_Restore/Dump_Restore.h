@@ -31,7 +31,6 @@ public:
   /// Handles user-entered commands.
   int handle_input (ACE_HANDLE handle) override;
 
-
   void dump ();
 
 private:

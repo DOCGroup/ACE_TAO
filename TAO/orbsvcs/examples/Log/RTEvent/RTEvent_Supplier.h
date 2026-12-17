@@ -29,7 +29,6 @@ public:
   Supplier &operator= (Supplier &&) = delete;
   Supplier () = default;
 
-
   /// Run the test.
   int run (int argc, ACE_TCHAR *argv[]);
 

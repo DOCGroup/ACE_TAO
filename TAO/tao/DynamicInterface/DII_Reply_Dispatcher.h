@@ -44,7 +44,6 @@ public:
   TAO_DII_Deferred_Reply_Dispatcher (CORBA::Request_ptr req,
                                      TAO_ORB_Core *orb_core);
 
-
   /// The Reply_Dispatcher methods
   int dispatch_reply (TAO_Pluggable_Reply_Params &param) override;
 
@@ -83,7 +82,6 @@ public:
   TAO_DII_Asynch_Reply_Dispatcher (Messaging::ReplyHandler_ptr const callback,
                                      TAO_ORB_Core *orb_core);
   ~TAO_DII_Asynch_Reply_Dispatcher () override;
-
 
   /// The Reply_Dispatcher methods
   int dispatch_reply (TAO_Pluggable_Reply_Params &param) override;

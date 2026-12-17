@@ -25,7 +25,6 @@ public:
   Gadget_Part_Impl &operator= (Gadget_Part_Impl const &) = delete;
   Gadget_Part_Impl &operator= (Gadget_Part_Impl &&) = delete;
 
-
   /// Ask the part to print information about itself.
   void print_info () override;
 

@@ -63,7 +63,6 @@ public:
   TAO_Notify_EventChannelFactory &operator= (TAO_Notify_EventChannelFactory const &) = delete;
   TAO_Notify_EventChannelFactory &operator= (TAO_Notify_EventChannelFactory &&) = delete;
 
-
   /// @name Servant reference-count methods
   /// @{
   void _add_ref () override;

@@ -54,7 +54,6 @@ public:
 
   void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-
 private:
   CORBA::Long const transaction_depth_;
 };

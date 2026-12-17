@@ -40,7 +40,6 @@ public:
   ~ACE_FoxReactor () override;
   ACE_FoxReactor (ACE_FoxReactor &&) = delete;
   ACE_FoxReactor &operator = (ACE_FoxReactor &&) = delete;
-
   ACE_FoxReactor (ACE_FoxReactor const &) = delete;
   ACE_FoxReactor &operator = (ACE_FoxReactor const &) = delete;
 

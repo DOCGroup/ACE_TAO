@@ -332,7 +332,6 @@ ICP_set (unsigned long id, char const *attr, void const *value)
 class ICP_Persist
 {
 public:
-
   explicit ICP_Persist (std::string const& file);
   ~ICP_Persist ();
   ICP_Persist (ICP_Persist const&) = delete;

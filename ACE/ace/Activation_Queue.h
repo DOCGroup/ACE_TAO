@@ -75,7 +75,6 @@ public:
                         ACE_Allocator *db_alloc = nullptr);
   virtual ~ACE_Activation_Queue ();
 
-
   /// @name Queue operations
   /// @{
 

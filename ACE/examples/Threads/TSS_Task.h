@@ -21,7 +21,6 @@ public:
   Test_Task &operator= (Test_Task const &) = delete;
   Test_Task &operator= (Test_Task &&) = delete;
 
-
   int open (void *arg);
 
   static ACE_THR_FUNC_RETURN svc (void *arg);

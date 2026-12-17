@@ -18,7 +18,6 @@ public:
   Quoter_Stock_Factory_i &operator= (Quoter_Stock_Factory_i const &) = delete;
   Quoter_Stock_Factory_i &operator= (Quoter_Stock_Factory_i &&) = delete;
 
-
 private:
   PortableServer::POA_var stock_factory_poa_;
 };

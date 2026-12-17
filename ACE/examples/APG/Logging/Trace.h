@@ -32,7 +32,6 @@ public:
       }
   }
 
-
   void setLine (int line)
   {
     this->line_ = line;

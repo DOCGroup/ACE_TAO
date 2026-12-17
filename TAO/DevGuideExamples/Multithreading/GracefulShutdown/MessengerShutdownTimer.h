@@ -17,7 +17,6 @@ public:
     ACE_Time_Value const &current_time,
     void const *act) override;
 
-
 private:
   CORBA::ORB_var orb_;
 };

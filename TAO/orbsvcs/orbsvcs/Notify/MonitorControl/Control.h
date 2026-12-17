@@ -27,7 +27,6 @@ public:
   TAO_NS_Control& operator= (TAO_NS_Control const&) = delete;
   TAO_NS_Control& operator= (TAO_NS_Control&&) = delete;
 
-
   /// Return the name of this control object.
   ACE_CString const& name () const;
 

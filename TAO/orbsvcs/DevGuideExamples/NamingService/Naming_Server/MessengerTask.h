@@ -14,7 +14,6 @@ public:
   MessengerTask &operator= (MessengerTask &&) = delete;
   int svc() override;
 
-
 private:
   CORBA::ORB_var const orb_;
 };

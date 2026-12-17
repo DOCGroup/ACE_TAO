@@ -12,7 +12,6 @@ public:
   OnewayIdle_i & operator= (OnewayIdle_i const &) = delete;
   OnewayIdle_i & operator= (OnewayIdle_i &&) = delete;
 
-
   void ping () override;
 
   bool test_failed () const;

@@ -33,7 +33,6 @@ public:
   Supplier () = default;
   ~Supplier () = default;
 
-
   /// Run the test.
   int run (int argc, ACE_TCHAR *argv[]);
 
@@ -64,7 +63,6 @@ class Filter_StructuredPushSupplier
   Filter_StructuredPushSupplier &operator= (Filter_StructuredPushSupplier const &) = delete;
   Filter_StructuredPushSupplier &operator= (Filter_StructuredPushSupplier &&) = delete;
   Filter_StructuredPushSupplier () = default;
-
 
   /// Connects the supplier to the EventChannel and creates a proxy.
   void connect (CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin);

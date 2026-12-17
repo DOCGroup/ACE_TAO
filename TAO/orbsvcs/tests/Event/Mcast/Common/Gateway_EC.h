@@ -27,7 +27,6 @@ public:
   Gateway_EC& operator= (Gateway_EC const&) = delete;
   Gateway_EC& operator= (Gateway_EC&&) = delete;
 
-
   /// Run the server.
   /// Valid arguments: [-i ior_filename].
   int run (int argc, ACE_TCHAR ** argv);

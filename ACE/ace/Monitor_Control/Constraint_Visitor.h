@@ -46,7 +46,6 @@ namespace ACE
       : public ETCL_Constraint_Visitor
     {
     public:
-
       explicit Constraint_Visitor (Monitor_Control_Types::Data const& data);
       ~Constraint_Visitor () override = default;
       Constraint_Visitor (Constraint_Visitor const &) = delete;

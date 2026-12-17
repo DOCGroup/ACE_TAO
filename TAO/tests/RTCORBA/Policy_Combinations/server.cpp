@@ -24,7 +24,6 @@ public:
 
   ~test_i () override = default;
 
-
   CORBA::Short method () override;
 
   void prioritized_method () override;

@@ -78,7 +78,6 @@ public:
   void current_factory (
       PortableInterceptor::ObjectReferenceFactory *current_factory) override;
 
-
   /// Invalidate this IORInfo instance.
   /**
    * Once the IOR interception points have been invoked, this IORInfo

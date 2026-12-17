@@ -28,7 +28,6 @@ public:
   Consumer_Entry (Consumer_Entry &&) = delete;
   Consumer_Entry &operator= (Consumer_Entry &&) = delete;
 
-
   std::string const &criteria () const;
 
   Event_Comm::Consumer *consumer () const;

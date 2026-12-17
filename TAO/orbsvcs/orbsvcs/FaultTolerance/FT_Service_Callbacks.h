@@ -80,7 +80,6 @@ public:
 
   static TimeBase::TimeT now ();
 
-
 private:
   /// Check whether the right flags are available so that we can issue a
   /// restart.

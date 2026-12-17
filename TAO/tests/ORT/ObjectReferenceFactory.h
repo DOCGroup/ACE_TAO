@@ -40,7 +40,6 @@ class ObjectReferenceFactory
   ObjectReferenceFactory (ObjectReferenceFactory &&) = delete;
   ObjectReferenceFactory &operator= (ObjectReferenceFactory &&) = delete;
 
-
   ::CORBA::ValueBase *_copy_value () override;
 
   /**

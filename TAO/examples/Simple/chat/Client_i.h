@@ -47,7 +47,6 @@ public:
   /// Handle the user input.
   int handle_input (ACE_HANDLE) override;
 
-
 private:
   /// Parse the command line arguments.
   /// Returns 0 on success, -1 on error.

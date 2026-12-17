@@ -51,7 +51,6 @@ public:
                     TAO_AcceptorSet const &acceptors,
                     CORBA::Short priority = TAO_INVALID_PRIORITY) override;
 
-
 private:
   /// Endpoint filter list supplied through the policy.
   EndpointPolicy::EndpointList endpoints_;

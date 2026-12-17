@@ -25,7 +25,6 @@ using MT_INT = ACE_Atomic_Op<ACE_Thread_Mutex, int>;
 class Thr_ID
 {
 public:
-
   Thr_ID ();
   Thr_ID (Thr_ID const &) = delete;
   Thr_ID (Thr_ID &&) = delete;
@@ -59,7 +58,6 @@ public:
     BASELINE,
     PERFORMANCE
   };
-
 
   /// Returns the benchmark type.
   int benchmark_type () const;

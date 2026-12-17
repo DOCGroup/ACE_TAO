@@ -30,7 +30,6 @@ public:
   Manager &operator= (Manager &&) = delete;
   Manager () = default;
 
-
   void init (int& argc,
              ACE_TCHAR *argv[]);
 

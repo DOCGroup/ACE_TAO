@@ -40,7 +40,6 @@ public:
   Naming_Test &operator= (Naming_Test &&) = delete;
   virtual int execute (TAO_Naming_Client &root_context) = 0;
 
-
 protected:
   explicit Naming_Test (PortableServer::POA_ptr poa);
 
@@ -337,7 +336,6 @@ public:
 
   /// Initialize the client communication endpoint with server.
   int init (int argc, ACE_TCHAR **argv);
-
 
   /// @name Symbolic ids
   /// @{

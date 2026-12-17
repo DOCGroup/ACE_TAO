@@ -56,7 +56,6 @@ public:
   Adapter_Activator (Adapter_Activator &&) = delete;
   Adapter_Activator &operator= (Adapter_Activator &&) = delete;
 
-
   CORBA::Boolean unknown_adapter (PortableServer::POA_ptr parent,
                                  char const *name) override;
 

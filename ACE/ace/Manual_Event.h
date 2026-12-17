@@ -62,7 +62,6 @@ public:
 class ACE_Manual_Event : public ACE_Manual_Event_T<ACE_System_Time_Policy>
 {
 public:
-
   /// Constructor which will create auto event
   ACE_Manual_Event (int initial_state = 0,
                     int type = USYNC_THREAD,

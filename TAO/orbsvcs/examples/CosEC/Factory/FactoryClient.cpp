@@ -17,7 +17,6 @@ public:
   FactoryClient &operator= (FactoryClient const &) = delete;
   FactoryClient &operator= (FactoryClient &&) = delete;
   FactoryClient () = default;
-
   ~FactoryClient () = default;
 
   /// Initializes the ORB.

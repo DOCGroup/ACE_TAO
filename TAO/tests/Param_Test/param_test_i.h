@@ -13,7 +13,6 @@ class Coffee_i : public POA_Coffee
 {
 public:
   explicit Coffee_i (char const *name);
-
   ~Coffee_i () override;
   Coffee_i (Coffee_i const &) = delete;
   Coffee_i (Coffee_i &&) = delete;

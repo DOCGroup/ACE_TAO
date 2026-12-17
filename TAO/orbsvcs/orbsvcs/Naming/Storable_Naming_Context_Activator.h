@@ -51,7 +51,6 @@ public:
     ACE_TCHAR const *);
   ~TAO_Storable_Naming_Context_Activator () override;
 
-
   /**
    * Create a TAO_Storable_Naming_Context and TAO_Naming_Context on
    * demand if a request to a naming context CORBA reference is made

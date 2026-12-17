@@ -40,7 +40,6 @@ public:
   TAO_RT_Servant_Dispatcher () = default;
   ~TAO_RT_Servant_Dispatcher () override = default;
 
-
   /// Pre_invoke remote request.
   void pre_invoke_remote_request (TAO_Root_POA &poa,
                                   CORBA::Short servant_priority,

@@ -84,7 +84,6 @@ public:
   }
 
 private:
-
   explicit inline mock_reference(int id)
     : id_(id)
   {}

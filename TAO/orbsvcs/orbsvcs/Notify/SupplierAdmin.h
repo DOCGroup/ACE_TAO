@@ -45,7 +45,6 @@ public:
   TAO_Notify_SupplierAdmin &operator= (TAO_Notify_SupplierAdmin const &) = delete;
   TAO_Notify_SupplierAdmin &operator= (TAO_Notify_SupplierAdmin &&) = delete;
 
-
   /// Init
   void init (TAO_Notify_EventChannel *ec);
 

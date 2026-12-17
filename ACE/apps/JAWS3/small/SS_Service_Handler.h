@@ -28,7 +28,6 @@ public:
   TeraSS_Service_Handler &operator= (TeraSS_Service_Handler const &) = delete;
   TeraSS_Service_Handler &operator= (TeraSS_Service_Handler &&) = delete;
 
-
   int open (void *) override;
 
   int close (unsigned long) override;

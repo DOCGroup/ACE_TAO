@@ -93,7 +93,6 @@ public:
     /// Returns the default POA for this servant.
     PortableServer::POA_ptr _default_POA () override;
 
-
   protected:
     /// ORB (auto) pointer
     CORBA::ORB_var orb_;
@@ -115,7 +114,6 @@ public:
     Employee &operator= (Employee const &) = delete;
     Employee (Employee &&) = delete;
     Employee &operator= (Employee &&) = delete;
-
 
     char const *name () const;
     void name (char const *name);

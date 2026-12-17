@@ -27,7 +27,6 @@ public:
 
   void shutdown () override;
 
-
 private:
   CORBA::Short number_ {};
 

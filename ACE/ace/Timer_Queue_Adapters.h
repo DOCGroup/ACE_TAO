@@ -61,7 +61,6 @@ public:
   ACE_Async_Timer_Queue_Adapter &operator= (ACE_Async_Timer_Queue_Adapter const &) = delete;
   ACE_Async_Timer_Queue_Adapter &operator= (ACE_Async_Timer_Queue_Adapter &&) = delete;
 
-
   /// Schedule the timer according to the semantics of the
   /// ACE_Timer_List.
   /**

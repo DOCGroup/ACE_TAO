@@ -112,7 +112,6 @@ protected:
   /// Parse protocol specific options.
   virtual int parse_options (char const *options);
 
-
 protected:
   /// Array of ACE_INET_Addr instances, each one corresponding to a
   /// given network interface.

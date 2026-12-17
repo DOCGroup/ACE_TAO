@@ -111,7 +111,6 @@ public:
   TAO_Reconfig_Scheduler_Entry &operator= (TAO_Reconfig_Scheduler_Entry const &) = delete;
   TAO_Reconfig_Scheduler_Entry &operator= (TAO_Reconfig_Scheduler_Entry &&) = delete;
 
-
   /// Removes all tuples from the entry.
   void remove_tuples (u_long tuple_flags = ORIGINAL | PROPAGATED);
 

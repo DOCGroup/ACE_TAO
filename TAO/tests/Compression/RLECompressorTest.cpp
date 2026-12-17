@@ -177,7 +177,6 @@ struct HRTimer : ACE_High_Res_Timer
       this->start ();
     }
 
-
     ~HRTimer ()
     {
       this->stop ();

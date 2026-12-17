@@ -68,7 +68,6 @@ public:
   }
 
 private:
-
   CORBA::ORB_ptr orb_;
   bool started_ {};
 };

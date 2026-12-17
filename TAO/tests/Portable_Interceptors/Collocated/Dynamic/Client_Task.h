@@ -23,7 +23,6 @@ public:
   Client_Task &operator= (Client_Task const &) = delete;
   Client_Task &operator= (Client_Task &&) = delete;
 
-
   /// Thread entry point
   int svc () override;
 

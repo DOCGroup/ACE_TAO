@@ -64,7 +64,6 @@ public:
   Worker &operator= (Worker &&) = delete;
   int svc () override;
 
-
 private:
   // The ORB
   CORBA::ORB_var const orb_;

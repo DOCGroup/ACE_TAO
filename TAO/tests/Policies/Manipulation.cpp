@@ -64,7 +64,6 @@ public:
 
   bool failed () const { return this->failed_.load (); }
 
-
 private:
   void perform_iteration (unsigned int *seed,
                           CORBA::PolicyList_var &policies,

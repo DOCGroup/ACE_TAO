@@ -39,7 +39,6 @@ public:
   TAO_Notify_Constraint_Visitor& operator= (TAO_Notify_Constraint_Visitor const&) = delete;
   TAO_Notify_Constraint_Visitor& operator= (TAO_Notify_Constraint_Visitor&&) = delete;
 
-
   /// Put the event data into our hash map.
   int bind_structured_event (CosNotification::StructuredEvent const &s_event);
 

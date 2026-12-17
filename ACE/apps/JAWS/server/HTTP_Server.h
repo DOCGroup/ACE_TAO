@@ -91,7 +91,6 @@ private:
 class Synch_Thread_Pool_Task : public ACE_Task<ACE_NULL_SYNCH>
 {
 public:
-
   Synch_Thread_Pool_Task (HTTP_Acceptor &acceptor,
                           ACE_Thread_Manager &tm,
                           int threads,
@@ -119,7 +118,6 @@ private:
 class Thread_Per_Request_Task : public ACE_Task<ACE_NULL_SYNCH>
 {
 public:
-
   Thread_Per_Request_Task (ACE_HANDLE handle,
                            ACE_Thread_Manager &tm,
                            int &grp_id,
@@ -150,7 +148,6 @@ private:
 class Asynch_Thread_Pool_Task : public ACE_Task<ACE_NULL_SYNCH>
 {
 public:
-
   Asynch_Thread_Pool_Task (ACE_Proactor &proactor,
                            ACE_Thread_Manager &tm);
   Asynch_Thread_Pool_Task (Asynch_Thread_Pool_Task const &) = delete;

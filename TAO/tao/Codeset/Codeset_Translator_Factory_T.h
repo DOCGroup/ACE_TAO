@@ -60,7 +60,6 @@ public:
   /// no-op.
   void assign (TAO_OutputCDR *) const override;
 
-
 private:
   std::unique_ptr<NCS_TO_TCS> translator_ {};
 };

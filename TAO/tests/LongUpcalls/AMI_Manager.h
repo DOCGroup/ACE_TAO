@@ -22,7 +22,6 @@ public:
   void shutdown () override;
   /// @}
 
-
 private:
   /// The ORB used to shut down the application.
   CORBA::ORB_var orb_;
@@ -42,7 +41,6 @@ public:
 
   /// Run the worker thread.
   int svc () override;
-
 
 private:
   /// Controller to report worker progress.
@@ -70,7 +68,6 @@ public:
   void worker_started_excep (::Messaging::ExceptionHolder *holder) override;
   void worker_finished () override;
   void worker_finished_excep (::Messaging::ExceptionHolder *holder) override;
-
 
 private:
   /// Non-owning pointer to the mutex owned by the worker.

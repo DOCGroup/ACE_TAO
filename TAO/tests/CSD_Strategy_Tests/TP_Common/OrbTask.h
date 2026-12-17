@@ -24,7 +24,6 @@ public:
   int svc() override;
   int close(u_long) override;
 
-
 private:
   CORBA::ORB_var orb_;
   unsigned       num_threads_;

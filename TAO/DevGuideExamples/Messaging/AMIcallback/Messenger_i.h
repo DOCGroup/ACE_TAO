@@ -32,7 +32,6 @@ public:
     char *&message,
     CORBA::Long_out time_sent) override;
 
-
 private:
   // Specify an amount of time to wait inside
   // send_message in order illustrate AMI callback usage

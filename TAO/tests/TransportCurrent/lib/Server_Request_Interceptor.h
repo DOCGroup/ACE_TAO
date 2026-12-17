@@ -49,7 +49,6 @@ namespace Test
     Server_Request_Interceptor &operator= (Server_Request_Interceptor const &) = delete;
     Server_Request_Interceptor &operator= (Server_Request_Interceptor &&) = delete;
 
-
     virtual void test_transport_current (ACE_TCHAR const *amethod);
 
     /// Coherency test

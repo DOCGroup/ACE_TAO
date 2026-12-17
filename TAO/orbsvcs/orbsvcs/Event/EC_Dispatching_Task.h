@@ -155,7 +155,6 @@ public:
   explicit TAO_EC_Dispatch_Command (ACE_Data_Block*,
                                     ACE_Allocator *mb_allocator = nullptr);
 
-
   ~TAO_EC_Dispatch_Command () override = default;
   TAO_EC_Dispatch_Command (TAO_EC_Dispatch_Command const&) = delete;
   TAO_EC_Dispatch_Command (TAO_EC_Dispatch_Command&&) = delete;

@@ -62,7 +62,6 @@ namespace TAO
       /// is useful for chaining.
       PortableServer::Servant servant();
 
-
     protected:
       explicit TP_Custom_Request_Operation(PortableServer::Servant servant);
 

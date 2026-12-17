@@ -39,7 +39,6 @@ namespace TAO
     FoxResource_Factory &operator= (FoxResource_Factory &&) = delete;
     explicit FoxResource_Factory (FXApp *app);
 
-
   protected:
     /// Create or obtain current reactor implementation
     ACE_Reactor_Impl *reactor_impl () override;

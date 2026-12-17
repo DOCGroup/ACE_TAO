@@ -17,7 +17,6 @@ public:
   Top_i () = default;
   ~Top_i () override = default;
 
-
   /// Returns the shape of this object.
   char * shape () override;
 };
@@ -31,7 +30,6 @@ public:
   Left_i &operator= (Left_i &&) = delete;
   Left_i () = default;
   ~Left_i () override = default;
-
 
   /// Returns the shape of this object.
   char * shape () override;
@@ -50,7 +48,6 @@ public:
   Right_i () = default;
   ~Right_i () override = default;
 
-
   /// Returns the shape of this object.
   char * shape () override;
 
@@ -67,7 +64,6 @@ public:
   Buttom_i &operator= (Buttom_i &&) = delete;
   Buttom_i () = default;
   ~Buttom_i () override = default;
-
 
   /// Returns the shape of this object.
   char * shape () override;

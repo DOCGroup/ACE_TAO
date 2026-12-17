@@ -55,7 +55,6 @@ public:
 
   /// @}
 
-
 protected:
   static std::unique_ptr<ACE_Lock> create_lock (TAO_SYNCH_MUTEX &l);
 

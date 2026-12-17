@@ -24,7 +24,6 @@ public:
   Stopwatch_imp (Stopwatch_imp &&) = delete;
   Stopwatch_imp &operator= (Stopwatch_imp &&) = delete;
 
-
   /// @name Stopwatch methods
   /// @{
   void start () override;

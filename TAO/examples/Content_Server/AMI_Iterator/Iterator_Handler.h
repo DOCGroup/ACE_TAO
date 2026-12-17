@@ -32,7 +32,6 @@ class Iterator_Handler
   friend class Iterator_Handler_Friend;
 
 public:
-
   /// Constructor that creates a content iterator corresponding to the
   /// name of the file being retrieved from the web server.
   explicit Iterator_Handler (int& request_count);

@@ -47,7 +47,6 @@ public:
   ~ACE_Node () = default;
   ACE_Node (ACE_Node &&) = delete;
   ACE_Node &operator= (ACE_Node &&) = delete;
-
   ACE_Node (ACE_Node const &) = delete;
 
   ACE_ALLOC_HOOK_DECLARE;

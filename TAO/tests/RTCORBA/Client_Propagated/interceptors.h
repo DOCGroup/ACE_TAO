@@ -46,7 +46,6 @@ public:
   void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
 private:
-
   char const * const myname_;
 
   /// ID of the ORB where this interceptor was created, usually from ORBInitInfo.

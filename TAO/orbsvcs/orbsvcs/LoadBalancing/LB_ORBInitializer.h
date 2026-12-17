@@ -55,7 +55,6 @@ public:
                          CORBA::StringSeq const & repository_ids,
                          char const * location);
 
-
   /**
    * @name PortableInterceptor::ORBInitializer Methods
    *

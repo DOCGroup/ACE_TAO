@@ -14,7 +14,6 @@ public:
   StockFactory &operator= (StockFactory const &) = delete;
   StockFactory &operator= (StockFactory &&) = delete;
 
-
   Test::Stock_ptr get_stock (char const *symbol) override;
 
   void shutdown () override;

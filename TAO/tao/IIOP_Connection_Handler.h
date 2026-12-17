@@ -119,7 +119,6 @@ protected:
   int set_tos (int tos);
 
 private:
-
   /// Stores the type of service value.
   int dscp_codepoint_;
 };

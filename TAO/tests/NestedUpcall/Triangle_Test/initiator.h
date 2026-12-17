@@ -40,7 +40,6 @@ public:
   Initiator_Server &operator= (Initiator_Server const &) = delete;
   Initiator_Server &operator= (Initiator_Server &&) = delete;
 
-
   /// read in the IOR's for the two objects A and B
   int read_ior (ACE_TCHAR const *filename, std::string &ior_key);
 

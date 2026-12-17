@@ -39,7 +39,6 @@ public:
   Object_Group_Factory_i &operator= (Object_Group_Factory_i const &) = delete;
   Object_Group_Factory_i &operator= (Object_Group_Factory_i &&) = delete;
 
-
   /**
    * Creates an @c Object_Group that resolves requests for arbitrary
    * members in round robin order.  If an @c Object_Group, of any
@@ -146,7 +145,6 @@ public:
   Object_Group_i (Object_Group_i &&) = delete;
   Object_Group_i &operator= (Object_Group_i const &) = delete;
   Object_Group_i &operator= (Object_Group_i &&) = delete;
-
 
   /// Get group's id.
   char * id () override;

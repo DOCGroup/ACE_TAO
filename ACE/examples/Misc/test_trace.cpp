@@ -68,7 +68,6 @@ public:
     return this->recursive (this->depth_);
   }
 
-
 private:
   /// Depth of the recursion.
   size_t depth_;

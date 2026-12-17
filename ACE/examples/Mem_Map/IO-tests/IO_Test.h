@@ -22,7 +22,6 @@ public:
   IO_Test &operator= (IO_Test const &) = delete;
   IO_Test &operator= (IO_Test &&) = delete;
 
-
   /// Returns the name of the test.
   char const *name () const;
 

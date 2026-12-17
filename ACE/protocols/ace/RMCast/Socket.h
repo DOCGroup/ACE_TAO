@@ -19,7 +19,6 @@ namespace ACE_RMCast
   class ACE_RMCast_Export Socket
   {
   public:
-
     virtual
     ~Socket ();
     // If 'simulator' is 'true' then internal message loss and

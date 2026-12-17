@@ -37,9 +37,7 @@
 class Logger_Server
 {
 public:
-
   Logger_Server () = default;
-
   ~Logger_Server () = default;
   Logger_Server (Logger_Server const&) = delete;
   Logger_Server (Logger_Server&&) = delete;

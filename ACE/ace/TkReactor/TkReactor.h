@@ -72,7 +72,6 @@ public:
   ~ACE_TkReactor () override;
   ACE_TkReactor (ACE_TkReactor &&) = delete;
   ACE_TkReactor &operator = (ACE_TkReactor &&) = delete;
-
   ACE_TkReactor (ACE_TkReactor const &) = delete;
   ACE_TkReactor &operator = (ACE_TkReactor const &) = delete;
 

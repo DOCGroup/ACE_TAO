@@ -67,7 +67,6 @@ public:
   /// when a Win32 object becomes signaled).
   int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override;
 
-
 protected:
   /// Template method that initiates the cleanup process.
   virtual int perform_cleanup (int signum);

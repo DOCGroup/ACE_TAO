@@ -95,8 +95,6 @@ private:
   {
   public:
     explicit Timeout_Handler (Heartbeat_Application *recv);
-
-
     Timeout_Handler (Timeout_Handler const &) = delete;
     Timeout_Handler (Timeout_Handler &&) = delete;
     Timeout_Handler &operator= (Timeout_Handler const &) = delete;

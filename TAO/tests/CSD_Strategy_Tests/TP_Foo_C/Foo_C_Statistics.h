@@ -21,7 +21,6 @@ class CSD_TP_Foo_C_Export Foo_C_Statistics
 
     bool actual_vs_expected();
 
-
   private:
     unsigned num_remote_clients_;
     unsigned num_collocated_clients_;

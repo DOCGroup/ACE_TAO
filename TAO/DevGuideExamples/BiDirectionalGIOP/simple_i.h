@@ -20,7 +20,6 @@ public:
 
   void shutdown () override;
 
-
   /// Not part of the CORBA interface. This method is called
   /// by our special orb event loop in server main().
   bool call_client ();

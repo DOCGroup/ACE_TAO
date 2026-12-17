@@ -77,7 +77,6 @@ public:
   bool finished () const;
 
 private:
-
   CORBA::ORB_var orb_ {};
   // The ORB reference
   std::atomic_bool got_object_not_exist_ {};

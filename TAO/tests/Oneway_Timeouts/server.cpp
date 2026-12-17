@@ -40,7 +40,6 @@ public:
   Tester_i (Tester_i &&) = delete;
   Tester_i &operator= (Tester_i &&) = delete;
 
-
   void test (CORBA::Long id) override
   {
     // Ignore the extra message that were used for making messages

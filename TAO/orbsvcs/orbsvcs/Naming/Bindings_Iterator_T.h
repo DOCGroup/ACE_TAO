@@ -58,7 +58,6 @@ public:
                          PortableServer::POA_ptr poa);
   ~TAO_Bindings_Iterator () override;
 
-
   /// Returns the Default POA of this Servant object
   PortableServer::POA_ptr _default_POA () override;
 

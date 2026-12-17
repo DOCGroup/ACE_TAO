@@ -51,7 +51,6 @@ public:
   /// Initialize the repository.
   ACE_Service_Repository (size_t size = DEFAULT_SIZE);
 
-
   /// Initialize the repository.
   int open (size_t size = DEFAULT_SIZE);
 
@@ -228,7 +227,6 @@ public:
                                            bool ignored_suspended = true);
 
   ACE_Service_Repository_Iterator (ACE_Service_Repository_Iterator const &) = delete;
-
   ~ACE_Service_Repository_Iterator ();
   ACE_Service_Repository_Iterator &operator= (ACE_Service_Repository_Iterator const &) = delete;
   ACE_Service_Repository_Iterator (ACE_Service_Repository_Iterator &&) = delete;

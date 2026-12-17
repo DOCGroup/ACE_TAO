@@ -32,7 +32,6 @@ namespace ACE
     class MONITOR_CONTROL_Export Monitor_Group : public Monitor_Base
     {
     public:
-
       explicit Monitor_Group (char const* name);
       Monitor_Group (Monitor_Group const &) = delete;
       Monitor_Group (Monitor_Group &&) = delete;

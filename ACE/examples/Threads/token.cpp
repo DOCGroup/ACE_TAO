@@ -19,7 +19,6 @@ public:
   My_Task &operator= (My_Task &&) = delete;
   int svc () override;
 
-
   static void sleep_hook (void *);
 
 private:

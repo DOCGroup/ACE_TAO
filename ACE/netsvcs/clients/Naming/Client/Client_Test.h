@@ -15,7 +15,6 @@ public:
   Client_Test &operator= (Client_Test const &) = delete;
   Client_Test &operator= (Client_Test &&) = delete;
 
-
   /// Caches the reactor and registers this object with it.
   int open ();
 

@@ -34,7 +34,6 @@ public:
     write_lock
   };
 
-
   /// Initializes the baseline test.
   int init (int argc, ACE_TCHAR *argv[]) override;
 
@@ -78,7 +77,6 @@ class ACE_Svc_Export Baseline_Test_Options
 {
 public:
   friend class Baseline_Test;
-
 
   Baseline_Test_Options (Baseline_Test_Options const &) = delete;
   Baseline_Test_Options (Baseline_Test_Options &&) = delete;
@@ -128,7 +126,6 @@ extern Baseline_Test_Options baseline_options;
 class ACE_Svc_Export Baseline_Test : public Benchmark_Method_Base
 {
 public:
-
   Baseline_Test ();
   Baseline_Test (Baseline_Test const &) = delete;
   Baseline_Test (Baseline_Test &&) = delete;

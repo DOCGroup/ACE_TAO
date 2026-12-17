@@ -22,7 +22,6 @@ public:
   BS_Client (BS_Client &&) = delete;
   BS_Client &operator= (BS_Client &&) = delete;
 
-
   /**
    * This function is used to merge the @c key_name from server
    * @c host_name into the sorted list of userids kept on the client's

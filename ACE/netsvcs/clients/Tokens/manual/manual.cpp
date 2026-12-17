@@ -55,7 +55,6 @@ public:
   int handle_exception (ACE_HANDLE) override;
   /// @}
 
-
   using TID = ACE_CString;
 
 private:

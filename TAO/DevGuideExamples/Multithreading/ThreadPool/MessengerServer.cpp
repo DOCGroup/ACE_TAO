@@ -43,8 +43,6 @@ public:
   explicit ORB_Task (CORBA::ORB_ptr orb)
   : orb_(CORBA::ORB::_duplicate(orb)) { }
   ~ORB_Task () override = default;
-
-
   ORB_Task (ORB_Task const &) = delete;
   ORB_Task (ORB_Task &&) = delete;
   ORB_Task &operator= (ORB_Task const &) = delete;

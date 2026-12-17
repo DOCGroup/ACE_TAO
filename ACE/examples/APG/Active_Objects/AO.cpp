@@ -46,7 +46,6 @@ private:
 class StatusUpdate : public ACE_Method_Request
 {
 public:
-
   StatusUpdate (HA_ControllerAgent &controller,
                 ACE_Future<int> &return_val)
     : controller_ (controller), return_val_ (return_val)
@@ -93,7 +92,6 @@ public:
 class Scheduler : public ACE_Task_Base
 {
 public:
-
   Scheduler ()
   {
     ACE_TRACE ("Scheduler::Scheduler");

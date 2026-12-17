@@ -47,7 +47,6 @@ public:
   TAO_ZIOP_Stub_Factory () = default;
   ~TAO_ZIOP_Stub_Factory () override;
 
-
   /// Creates a Stub Object.
   TAO_Stub *create_stub (char const *repository_id,
                          TAO_MProfile const &profiles,

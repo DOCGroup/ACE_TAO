@@ -31,7 +31,6 @@ protected:
   void execute_i() override;
   void cancel_i() override;
 
-
 private:
   long arg_;
   long result_;

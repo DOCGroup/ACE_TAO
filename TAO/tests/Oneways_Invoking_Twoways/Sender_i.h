@@ -27,7 +27,6 @@ public:
   Sender_i &operator= (Sender_i const &) = delete;
   Sender_i &operator= (Sender_i &&) = delete;
 
-
   /// @name Skeleton methods
   /// @{
   void active_objects (CORBA::Short ao) override;

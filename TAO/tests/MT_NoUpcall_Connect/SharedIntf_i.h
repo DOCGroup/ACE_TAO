@@ -23,7 +23,6 @@ public:
   void ping () override;
   void farewell () override;
 
-
 private:
   std::string upper_ior_;
   /// Borrowed; the ORB outlives its servant.

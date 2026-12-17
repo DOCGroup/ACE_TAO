@@ -18,7 +18,6 @@ public:
   MyMain (MyMain &&) = delete;
   MyMain &operator= (MyMain &&) = delete;
 
-
   void run ();
 
 private:

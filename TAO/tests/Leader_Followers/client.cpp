@@ -91,7 +91,6 @@ public:
   Client_Task &operator= (Client_Task const &) = delete;
   Client_Task &operator= (Client_Task &&) = delete;
 
-
   int svc () override
     {
       try
@@ -163,7 +162,6 @@ public:
   Event_Loop_Task (Event_Loop_Task &&) = delete;
   Event_Loop_Task &operator= (Event_Loop_Task const &) = delete;
   Event_Loop_Task &operator= (Event_Loop_Task &&) = delete;
-
 
   int svc () override
     {

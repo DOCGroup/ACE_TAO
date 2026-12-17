@@ -46,7 +46,6 @@ public:
   SignalHandler &operator= (SignalHandler const &) = delete;
   SignalHandler &operator= (SignalHandler &&) = delete;
 
-
   int handle_signal (int sig,
                      siginfo_t * = nullptr,
                      ucontext_t * = nullptr) override

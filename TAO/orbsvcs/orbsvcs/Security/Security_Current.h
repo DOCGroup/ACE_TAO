@@ -48,7 +48,6 @@ public:
   TAO_Security_Current &operator= (TAO_Security_Current &&) = delete;
   TAO_Security_Current (size_t tss_slot, char const *orb_id);
 
-
   /**
    * @name SecurityLevel1::Current Methods
    *

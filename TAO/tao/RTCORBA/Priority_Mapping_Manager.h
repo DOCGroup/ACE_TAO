@@ -73,7 +73,6 @@ protected:
   ~TAO_Priority_Mapping_Manager () override;
 
 private:
-
 private:
   std::unique_ptr<TAO_Priority_Mapping> mapping_;
 };

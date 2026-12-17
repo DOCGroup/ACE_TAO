@@ -33,7 +33,6 @@ class CSD_TP_Foo_B_Export Foo_B_Statistics
 
     bool actual_vs_expected();
 
-
 private:
     unsigned num_clients_;
     unsigned num_collcated_clients_;

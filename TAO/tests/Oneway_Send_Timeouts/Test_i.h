@@ -15,7 +15,6 @@ public:
   Test_i (Test_i &&) = delete;
   Test_i &operator= (Test_i &&) = delete;
 
-
   void sleep (CORBA::Long sec, CORBA::Long msec) override;
 
   void unsleep () override;

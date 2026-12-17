@@ -28,7 +28,6 @@ public:
   TSS_Obj &operator= (TSS_Obj const &) = delete;
   TSS_Obj &operator= (TSS_Obj &&) = delete;
 
-
 private:
   static std::atomic<int> count_;
 };

@@ -141,7 +141,6 @@ class ACE_Thread_Condition : public ACE_Condition<MUTEX>
 public:
   ACE_Thread_Condition () = delete;
   ~ACE_Thread_Condition () = default;
-
   explicit ACE_Thread_Condition (MUTEX &m, ACE_TCHAR const *name = nullptr, void *arg = nullptr);
   ACE_Thread_Condition (ACE_Thread_Condition const &) = delete;
   ACE_Thread_Condition (ACE_Thread_Condition &&) = delete;

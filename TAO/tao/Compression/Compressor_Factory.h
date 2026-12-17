@@ -39,7 +39,6 @@ namespace TAO
     ::Compression::Compressor_ptr get_compressor
       (::Compression::CompressionLevel compression_level) override = 0;
 
-
   private:
     ::Compression::CompressorId const compressor_id_;
   };

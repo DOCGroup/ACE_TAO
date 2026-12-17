@@ -44,7 +44,6 @@ public:
   ACE_Based_Pointer_Repository (ACE_Based_Pointer_Repository &&) = delete;
   ACE_Based_Pointer_Repository &operator= (ACE_Based_Pointer_Repository &&) = delete;
 
-
   /// @name Search structure operations
   /// @{
   /**

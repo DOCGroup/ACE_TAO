@@ -81,7 +81,6 @@ namespace TAO
         PortableInterceptor::ServerRequestInfo_ptr ri) override;
     /// @}
 
-
   private:
     void check_iogr_version (IOP::ServiceContext const &svc);
 

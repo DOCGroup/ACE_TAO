@@ -16,7 +16,6 @@ public:
   EC_Consumer &operator= (EC_Consumer const &) = delete;
   EC_Consumer &operator= (EC_Consumer &&) = delete;
 
-
   /// PushConsumer methods.
   /// @{
   /// Logs each event.  Initiates shutdown after receiving 100 events

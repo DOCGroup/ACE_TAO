@@ -64,7 +64,6 @@ public:
   int svc () override;
   /// @}
 
-
 private:
   /// The ORB reference.
   CORBA::ORB_var const orb_;

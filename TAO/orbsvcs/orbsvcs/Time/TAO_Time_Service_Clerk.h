@@ -48,7 +48,6 @@ public:
 
   ~TAO_Time_Service_Clerk () override = default;
 
-
   /// This operation returns the global time and an estimate of
   /// inaccuracy in a UTO.
   CosTime::UTO_ptr universal_time () override;

@@ -44,7 +44,6 @@ public:
 
   void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-
 private:
   char const *const myname_ { "Echo_Client_Interceptor" };
 

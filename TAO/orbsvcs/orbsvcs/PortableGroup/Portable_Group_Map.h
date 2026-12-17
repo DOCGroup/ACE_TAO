@@ -83,7 +83,6 @@ public:
   TAO_Portable_Group_Map & operator= (TAO_Portable_Group_Map const &) = delete;
   TAO_Portable_Group_Map & operator= (TAO_Portable_Group_Map &&) = delete;
 
-
   /// Add a GroupId->ObjectKey mapping to the map.
   /// This function takes ownership of the memory pointed to be group_id
   void add_groupid_objectkey_pair (PortableGroup::TagGroupTaggedComponent *group_id,

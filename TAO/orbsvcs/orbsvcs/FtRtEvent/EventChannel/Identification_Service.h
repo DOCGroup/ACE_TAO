@@ -30,7 +30,6 @@ namespace FTRTEC
     Identification_Service& operator=(Identification_Service const&) = delete;
     Identification_Service& operator=(Identification_Service&&) = delete;
 
-
     /**
     * This function returns 0 when init is not called yet.
     */

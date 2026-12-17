@@ -30,7 +30,6 @@ public:
   Test_i (Test_i &&) = delete;
   Test_i &operator= (Test_i &&) = delete;
 
-
   char *get_string () override
   {
     return CORBA::string_dup ("hello");

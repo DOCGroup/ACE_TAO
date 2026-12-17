@@ -95,7 +95,6 @@ namespace TAO
 
     ~DII_Invocation_Adapter () override = default;
 
-
     /// Invoke the target
     void invoke (TAO::Exception_Data const* ex, unsigned long ex_count) override;
 
@@ -143,7 +142,6 @@ namespace TAO
         TAO_ORB_Core *oc,
         CORBA::Request *req,
         TAO::Invocation_Mode mode = TAO_DII_DEFERRED_INVOCATION);
-
 
     /// Invoke the target
     void invoke (TAO::Exception_Data const* ex, unsigned long ex_count) override;
@@ -196,7 +194,6 @@ namespace TAO
        char const* operation,
        int op_len,
        TAO::Invocation_Mode mode = TAO_SYNCHRONOUS_INVOCATION);
-
 
   protected:
     Invocation_Status invoke_collocated_i (

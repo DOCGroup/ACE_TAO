@@ -28,7 +28,6 @@ public:
   /// @}
 
 private:
-
   /// ORB used to inspect RTCurrent and shut down the server.
   CORBA::ORB_var orb_;
 };

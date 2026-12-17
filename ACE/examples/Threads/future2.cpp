@@ -55,7 +55,6 @@ public:
   Scheduler &operator= (Scheduler const &) = delete;
   Scheduler &operator= (Scheduler &&) = delete;
 
-
   //FUZZ: disable check_for_lack_ACE_OS
   /// The method that is used to start the active object.
   ///FUZZ: enable check_for_lack_ACE_OS
@@ -105,7 +104,6 @@ public:
   Method_Request_work &operator= (Method_Request_work &&) = delete;
   int call () override;
 
-
 private:
   Scheduler * const scheduler_ {}; // Non-owning; its owner outlives the queued request.
   u_long const param_ {};
@@ -147,7 +145,6 @@ public:
   Method_Request_name &operator= (Method_Request_name const &) = delete;
   Method_Request_name &operator= (Method_Request_name &&) = delete;
   int call () override;
-
 
 private:
   Scheduler * const scheduler_ {}; // Non-owning; its owner outlives the queued request.

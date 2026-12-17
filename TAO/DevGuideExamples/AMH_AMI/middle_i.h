@@ -20,7 +20,6 @@ public:
   void get_the_answer (AMH_MiddleResponseHandler_ptr _tao_rh,
                        char const *question) override;
 
-
 private:
   PortableServer::POA_var poa_;
   Inner_var inner_;
@@ -39,7 +38,6 @@ public:
   Middle_i (Middle_i &&) = delete;
   Middle_i &operator= (Middle_i const &) = delete;
   Middle_i &operator= (Middle_i &&) = delete;
-
 
 private:
   /// The synchronous servant does not create or activate callback servants.

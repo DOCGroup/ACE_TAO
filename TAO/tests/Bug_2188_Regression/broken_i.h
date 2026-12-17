@@ -71,7 +71,6 @@ private:
   CORBA::Char char_ {};
 public:
   ArrayTest_i ();
-
   ~ArrayTest_i () override;
   ArrayTest_i (ArrayTest_i const &) = delete;
   ArrayTest_i &operator= (ArrayTest_i const &) = delete;

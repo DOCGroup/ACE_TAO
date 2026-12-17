@@ -16,7 +16,6 @@ public:
 
   void run();
 
-
 private:
   CORBA::ORB_var orb_;
   unsigned       num_orb_threads_;

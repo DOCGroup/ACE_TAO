@@ -51,7 +51,6 @@ public:
   TAO_MonitorProxySupplier_T& operator= (TAO_MonitorProxySupplier_T const&) = delete;
   TAO_MonitorProxySupplier_T& operator= (TAO_MonitorProxySupplier_T&&) = delete;
 
-
   /// Configure the statistics after construction
   /// @param admin the parent admin for this proxy
   /// @proxy_id the ID assigned to this proxy

@@ -58,7 +58,6 @@ namespace ACE
               ~BasicBufferedStreamBuffer () override;
               BasicBufferedStreamBuffer (BasicBufferedStreamBuffer&&) = delete;
               BasicBufferedStreamBuffer& operator= (BasicBufferedStreamBuffer&&) = delete;
-
               BasicBufferedStreamBuffer (BasicBufferedStreamBuffer const&) = delete;
               BasicBufferedStreamBuffer& operator= (BasicBufferedStreamBuffer const&) = delete;
 

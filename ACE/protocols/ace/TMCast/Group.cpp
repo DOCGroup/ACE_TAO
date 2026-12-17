@@ -89,7 +89,6 @@ namespace ACE_TMCast
       }
     }
 
-
     ~Scheduler ()
     {
       {

@@ -100,7 +100,6 @@ public:
   /// Task event loop.
   int svc () override;
 
-
   //FUZZ: disable check_for_lack_ACE_OS
   /// Signal an event.
   ///FUZZ: enable check_for_lack_ACE_OS

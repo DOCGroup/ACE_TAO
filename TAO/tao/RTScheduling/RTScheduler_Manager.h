@@ -34,7 +34,6 @@ public:
 
   explicit TAO_RTScheduler_Manager (TAO_ORB_Core *orb);
 
-
   void rtscheduler (RTScheduling::Scheduler_ptr rtscheduler);
 
   RTScheduling::Scheduler_ptr rtscheduler ();

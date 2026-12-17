@@ -70,7 +70,6 @@ public:
   }
 
 private:
-
   static ACE_THR_FUNC_RETURN
   tracker_thunk (void* arg)
   {

@@ -24,7 +24,6 @@ public:
   Event_Transceiver &operator= (Event_Transceiver const &) = delete;
   Event_Transceiver &operator= (Event_Transceiver &&) = delete;
 
-
   /// @name Service handler hooks
   /// @{
 

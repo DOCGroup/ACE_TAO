@@ -136,7 +136,6 @@ public:
 
   ~TAO_CEC_TypedEventChannel () override;
 
-
   /// Start the internal threads (if any), etc.
   /// After this call the EC can be used.
   virtual void activate ();

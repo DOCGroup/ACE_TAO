@@ -525,7 +525,6 @@ namespace ACE_RMCast
   public:
     ~Data () override = default;
 
-
     Data (Header const& h, istream& is)
         : Profile (h),
           size_ (h.size ()),

@@ -32,7 +32,6 @@ public:
   Worker_Task &operator= (Worker_Task const &) = delete;
   Worker_Task &operator= (Worker_Task &&) = delete;
 
-
   /// Produces input for workers.
   virtual int producer ();
 

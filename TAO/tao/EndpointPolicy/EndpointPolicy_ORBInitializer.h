@@ -38,7 +38,6 @@ public:
   TAO_EndpointPolicy_ORBInitializer &operator= (TAO_EndpointPolicy_ORBInitializer &&) = delete;
   TAO_EndpointPolicy_ORBInitializer () = default;
 
-
   /**
    * @name PortableInterceptor::ORBInitializer Methods
    *

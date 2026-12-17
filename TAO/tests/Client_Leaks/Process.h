@@ -15,7 +15,6 @@ public:
   Process &operator= (Process const &) = delete;
   Process &operator= (Process &&) = delete;
 
-
   /// @name Skeleton methods
   /// @{
   CORBA::Long get_process_id () override;

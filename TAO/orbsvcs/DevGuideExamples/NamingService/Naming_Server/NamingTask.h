@@ -18,7 +18,6 @@ public:
   void waitInit ();
   void end ();
 
-
 private:
   CORBA::ORB_var const orb_;
   std::atomic<bool> initialized_ {};

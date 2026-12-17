@@ -51,7 +51,6 @@ namespace TAO_Notify
     XML_Topology_Factory &operator= (XML_Topology_Factory const &) = delete;
     XML_Topology_Factory &operator= (XML_Topology_Factory &&) = delete;
 
-
     /// @name Topology_Factory operations
     /// @{
     Topology_Saver* create_saver () override;

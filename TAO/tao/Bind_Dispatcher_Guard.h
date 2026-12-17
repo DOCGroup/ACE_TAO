@@ -49,7 +49,6 @@ public:
   void status (TAO_Bind_Dispatcher_Status status);
 
 private:
-
   TAO_Bind_Dispatcher_Status status_;
   CORBA::ULong request_id_;
   /// Non-owning mux strategy that owns the bound dispatcher entry.

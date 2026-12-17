@@ -29,7 +29,6 @@ class  StubFaultAnalyzer
 {
 public:
   StubFaultAnalyzer () = default;
-
   ~StubFaultAnalyzer () = default;
   StubFaultAnalyzer (StubFaultAnalyzer const &) = delete;
   StubFaultAnalyzer &operator= (StubFaultAnalyzer const &) = delete;

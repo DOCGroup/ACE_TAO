@@ -52,7 +52,6 @@ namespace TAO_FTRTEC
       void push(RtecEventChannelAdmin::ProxyPushConsumer_ptr proxy_consumer,
                 RtecEventComm::EventSet const &data);
 
-
   private:
       std::unique_ptr<FTEC_Gateway_Impl> impl_;
   };

@@ -97,7 +97,6 @@ public:
   /// Init can be called multiple times,
   int init (int argc, ACE_TCHAR* []) override;
 
-
 private:
   int parse_long (int &curarg, int argc, ACE_TCHAR* argv[],
                   ACE_TCHAR const *match, long &value);

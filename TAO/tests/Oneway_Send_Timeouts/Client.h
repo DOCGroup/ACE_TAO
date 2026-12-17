@@ -17,7 +17,6 @@ class Client
   Client (Client &&) = delete;
   Client &operator= (Client &&) = delete;
 
-
   bool run ();
 
  private:

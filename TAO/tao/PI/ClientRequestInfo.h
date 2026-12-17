@@ -190,7 +190,6 @@ public:
   */
 
 private:
-
 private:
   bool parameter_list (Dynamic::ParameterList &param_list);
 

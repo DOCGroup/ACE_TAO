@@ -27,7 +27,6 @@ public:
   Widget_Impl &operator= (Widget_Impl const &) = delete;
   Widget_Impl &operator= (Widget_Impl &&) = delete;
 
-
   /// Add a new part to the widget. The widget takes ownership of the part
   /// object.
   void add_part (std::unique_ptr<Widget_Part> part) override;

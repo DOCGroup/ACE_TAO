@@ -35,7 +35,6 @@ public:
   Supplier_Input_Handler (Supplier_Input_Handler &&) = delete;
   Supplier_Input_Handler &operator= (Supplier_Input_Handler &&) = delete;
 
-
   /// Initialization.
   int initialize (Notifier_Handler *);
 

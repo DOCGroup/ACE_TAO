@@ -52,7 +52,6 @@ class ACE_Intrusive_List
 public:
   ACE_Intrusive_List () = default;
   ~ACE_Intrusive_List () = default;
-
   ACE_Intrusive_List (ACE_Intrusive_List &&) = delete;
   ACE_Intrusive_List<T> &operator= (ACE_Intrusive_List &&) = delete;
 

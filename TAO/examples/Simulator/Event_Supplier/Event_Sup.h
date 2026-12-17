@@ -46,7 +46,6 @@ public:
   Event_Supplier &operator= (Event_Supplier const &) = delete;
   Event_Supplier &operator= (Event_Supplier &&) = delete;
 
-
   /// connect the DOVE_Supplier
   int init ();
 

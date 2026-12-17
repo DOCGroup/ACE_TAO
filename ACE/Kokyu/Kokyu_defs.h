@@ -116,7 +116,6 @@ namespace Kokyu
   class Kokyu_Export Dispatch_Command
   {
   public:
-
     /// @param dont_delete Keeps this object from being deleted after processing.
     /// @param allocator Allocator used to create and delete this object.
     explicit Dispatch_Command (bool dont_delete = false,

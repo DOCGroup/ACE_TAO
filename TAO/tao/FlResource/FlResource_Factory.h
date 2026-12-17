@@ -40,7 +40,6 @@ namespace TAO
     FlResource_Factory &operator= (FlResource_Factory &&) = delete;
     FlResource_Factory () = default;
 
-
   protected:
     /// Create or obtain current reactor implementation
     ACE_Reactor_Impl *reactor_impl () override;

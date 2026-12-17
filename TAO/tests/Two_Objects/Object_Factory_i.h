@@ -23,7 +23,6 @@ public:
 
   Two_Objects_Test::Second_ptr create_second () override;
 
-
 private:
   /// Use an ORB reference to convert strings to objects and shutdown
   /// the application.

@@ -39,7 +39,6 @@ public:
    * the class is initialized.
    */
   explicit ACE_Sample_History (size_t max_samples);
-
   ~ACE_Sample_History ();
    ACE_Sample_History (ACE_Sample_History const &) = delete;
    ACE_Sample_History (ACE_Sample_History &&) = delete;

@@ -38,7 +38,6 @@ public:
   LB_server &operator= (LB_server const &) = delete;
   LB_server &operator= (LB_server &&) = delete;
 
-
   /// destroys LoadManager, ORB and POA.
   int destroy ();
 

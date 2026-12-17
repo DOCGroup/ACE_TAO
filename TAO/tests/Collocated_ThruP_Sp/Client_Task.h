@@ -24,7 +24,6 @@ public:
   /// Thread entry point
   int svc () override;
 
-
 private:
   std::basic_string<ACE_TCHAR> input_;
 

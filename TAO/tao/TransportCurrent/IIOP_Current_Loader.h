@@ -26,7 +26,6 @@ namespace TAO
         : public TAO::Transport::Current_Loader
       {
       public:
-
         /// Initializes object when dynamic linking occurs.
         int init (int argc, ACE_TCHAR *argv[]) override;
         ~Current_Loader () override = default;

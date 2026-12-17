@@ -61,7 +61,6 @@ public:
       PortableInterceptor::ServerRequestInfo_ptr ri) override;
   /// @}
 
-
 protected:
   ~Server_Request_Interceptor () override = default;
 

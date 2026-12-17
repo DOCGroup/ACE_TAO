@@ -25,7 +25,6 @@ public:
   Server_Task &operator= (Server_Task &&) = delete;
   int svc () override;
 
-
 private:
   CORBA::ORB_var orb_;
 };

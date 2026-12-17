@@ -100,7 +100,6 @@ public:
 
   ~TAO_PropertySetFactory () override;
 
-
   /// Creates a property set without initial properties.
   CosPropertyService::PropertySet_ptr create_propertyset () override;
 
@@ -133,7 +132,6 @@ public:
   TAO_PropertySetDefFactory () = default;
 
   ~TAO_PropertySetDefFactory () override;
-
 
   /// Creates a property-set definition without initial properties.
   CosPropertyService::PropertySetDef_ptr create_propertysetdef () override;
@@ -178,7 +176,6 @@ public:
                    CORBA::ULong number_of_allowed_propertydefs);
 
   ~TAO_PropertySet () override = default;
-
 
   /// Stores a property after validating its name, uniqueness, and value type.
   void define_property (char const *property_name,
@@ -268,7 +265,6 @@ public:
 
   ~TAO_PropertySetDef () override = default;
 
-
   /// Returns the property types supported by this set. An empty sequence
   /// means unrestricted types unless allowed properties are specified.
   void get_allowed_property_types (CosPropertyService::PropertyTypes_out property_types) override;
@@ -321,7 +317,6 @@ public:
 
   ~TAO_PropertyNamesIterator () override = default;
 
-
   /// Resets the iterator to the first property name, if one exists.
   void reset () override;
 
@@ -360,7 +355,6 @@ public:
   explicit TAO_PropertiesIterator (TAO_PropertySet &property_set);
 
   ~TAO_PropertiesIterator () override = default;
-
 
   /// Resets the iterator to the first property, if one exists.
   void reset () override;

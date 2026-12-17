@@ -27,7 +27,6 @@ class AMH_Servant;
 class Base_Server
 {
 public:
-
   Base_Server (int &argc, ACE_TCHAR **argv);
   //    Is there any reason to make the destructor virtual?  Will you
   //    ever be destroying a derived class through a pointer to

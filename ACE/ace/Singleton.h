@@ -145,7 +145,6 @@ public:
 protected:
   ACE_Unmanaged_Singleton ();
 
-
   /// Pointer to the Singleton (ACE_Cleanup) instance.
   static ACE_Unmanaged_Singleton<TYPE, ACE_LOCK> *singleton_;
 
@@ -240,7 +239,6 @@ public:
 
 protected:
   ACE_Unmanaged_TSS_Singleton ();
-
 
   /// Pointer to the Singleton (ACE_Cleanup) instance.
   static ACE_Unmanaged_TSS_Singleton<TYPE, ACE_LOCK> *singleton_;

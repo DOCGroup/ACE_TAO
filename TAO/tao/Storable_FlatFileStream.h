@@ -97,7 +97,6 @@ namespace TAO
     int create_backup () override;
 
   private:
-
     /// Throw a Storable_Read_Exception if the state
     /// is not good due to a read error.
     void throw_on_read_error (Storable_State state);

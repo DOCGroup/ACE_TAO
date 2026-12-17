@@ -22,7 +22,6 @@ public:
   TestServer &operator= (TestServer const &) = delete;
   TestServer &operator= (TestServer &&) = delete;
 
-
 private:
   struct Options
   {

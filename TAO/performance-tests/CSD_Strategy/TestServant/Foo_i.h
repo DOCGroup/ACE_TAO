@@ -16,7 +16,6 @@ class CSD_PT_TestServant_Export Foo_i : public virtual POA_Foo
     Foo_i &operator= (Foo_i const &) = delete;
     Foo_i &operator= (Foo_i &&) = delete;
 
-
   void op1 () override;
 
   void op2 (CORBA::Long value) override;

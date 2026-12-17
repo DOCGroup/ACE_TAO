@@ -72,7 +72,6 @@ public:
   virtual int requires_explicit_endpoint () const = 0;
 
 private:
-
   /// IOP protocol tag.
   CORBA::ULong const tag_;
 };

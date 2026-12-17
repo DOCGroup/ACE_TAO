@@ -63,7 +63,6 @@ protected:
   };
 
 public:
-
   ~ShmemMan()
   {
     c_memory_pool->release();

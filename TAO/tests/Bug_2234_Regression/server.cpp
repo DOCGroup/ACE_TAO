@@ -70,7 +70,6 @@ public:
   FooImpl & operator= (FooImpl const &) = delete;
   FooImpl & operator= (FooImpl &&) = delete;
 
-
   CORBA::Long TestLong(
     CORBA::Long a,
     CORBA::Long_out b,
@@ -776,7 +775,6 @@ public:
   Initialiser (Initialiser &&) = delete;
   Initialiser & operator= (Initialiser const &) = delete;
   Initialiser & operator= (Initialiser &&) = delete;
-
 
   void pre_init (
     PortableInterceptor::ORBInitInfo_ptr) override

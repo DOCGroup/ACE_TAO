@@ -47,7 +47,6 @@ public:
   sig_i& operator= (sig_i const&) = delete;
   sig_i& operator= (sig_i&&) = delete;
 
-
   void go () override
   {
     started_ = true;

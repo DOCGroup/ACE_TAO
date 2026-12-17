@@ -89,7 +89,6 @@ namespace TAO
     PG_Property_Set (PG_Property_Set &&) = delete;
     PG_Property_Set &operator= (PG_Property_Set &&) = delete;
 
-
     /**
      * Find a property and return a pointer to its Any value.
      * Use TAO::find to extract a value of a specific type.

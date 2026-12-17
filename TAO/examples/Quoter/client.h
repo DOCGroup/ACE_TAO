@@ -99,7 +99,6 @@ public:
   Quoter_Task (Quoter_Task &&) = delete;
   Quoter_Task &operator= (Quoter_Task &&) = delete;
 
-
   int svc () override;
 
 private:

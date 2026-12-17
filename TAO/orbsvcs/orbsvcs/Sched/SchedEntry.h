@@ -98,7 +98,6 @@ public:
   Task_Entry &operator= (Task_Entry const &) = delete;
   Task_Entry &operator= (Task_Entry &&) = delete;
 
-
   /// Merges dispatches according to info type, update
   /// relevant scheduling characteristics for this entry.
   /// Returns 0 if all is well, or -1 if an error occurred.

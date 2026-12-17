@@ -33,7 +33,6 @@ private:
   {
   public:
     explicit ReactorTask (ACE_Event_Handler *handler);
-
     ReactorTask (ReactorTask const &) = delete;
     ReactorTask (ReactorTask &&) = delete;
     ReactorTask &operator= (ReactorTask const &) = delete;

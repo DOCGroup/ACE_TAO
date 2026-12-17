@@ -44,7 +44,6 @@ public:
   CORBA::Object_ptr sanitize_profiles (CORBA::Object_ptr object,
                                        TAO_Profile *profile = nullptr);
 
-
 protected:
   /// This will be the bulk of the filtering code.
   virtual void filter_and_add (TAO_Profile *profile,

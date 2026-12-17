@@ -58,7 +58,6 @@ namespace Test
     Client_Task &operator= (Client_Task const &) = delete;
     Client_Task &operator= (Client_Task &&) = delete;
 
-
     int svc () override
     {
       try
@@ -120,7 +119,6 @@ namespace Test
     Shutdown_Task (Shutdown_Task &&) = delete;
     Shutdown_Task &operator= (Shutdown_Task const &) = delete;
     Shutdown_Task &operator= (Shutdown_Task &&) = delete;
-
 
     int svc () override
     {

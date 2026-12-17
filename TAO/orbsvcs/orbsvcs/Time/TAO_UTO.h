@@ -44,7 +44,6 @@ public:
 
   ~TAO_UTO () override = default;
 
-
   /// For the readonly attribute @c time.
   TimeBase::TimeT time () override;
 

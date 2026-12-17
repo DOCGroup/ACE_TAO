@@ -33,7 +33,6 @@ public:
 
   ~ACE_Strategy_Scheduler () override = default;
 
-
   /// Assigns priorities to the sorted dispatch schedule,
   ///   according to the strategy's priority comparison operator.
   status_t assign_priorities (
@@ -177,7 +176,6 @@ public:
 
   ~ACE_MUF_Scheduler_Strategy () override = default;
 
-
   /// Returns an instance of the strategy.
   static ACE_MUF_Scheduler_Strategy *instance ();
 
@@ -244,7 +242,6 @@ public:
 
   ~ACE_RMS_Scheduler_Strategy () override = default;
 
-
   /// Returns an instance of the strategy.
   static ACE_RMS_Scheduler_Strategy *instance ();
 
@@ -302,7 +299,6 @@ public:
     ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
 
   ~ACE_MLF_Scheduler_Strategy () override = default;
-
 
   /// Returns an instance of the strategy.
   static ACE_MLF_Scheduler_Strategy *instance ();

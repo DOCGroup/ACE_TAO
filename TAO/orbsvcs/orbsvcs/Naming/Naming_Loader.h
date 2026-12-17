@@ -33,7 +33,6 @@ public:
   TAO_Naming_Loader (TAO_Naming_Server *server = nullptr);
   ~TAO_Naming_Loader () override;
 
-
   /// Called by the Service Configurator framework to initialize the
   /// Event Service. Defined in <ace/Service_Config.h>
   int init (int argc, ACE_TCHAR *argv[]) override;

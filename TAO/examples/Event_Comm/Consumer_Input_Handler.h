@@ -35,7 +35,6 @@ public:
   Consumer_Input_Handler (Consumer_Input_Handler &&) = delete;
   Consumer_Input_Handler &operator= (Consumer_Input_Handler &&) = delete;
 
-
   /// registers the input event handler.
   /// returns 0 on success, -1 on error.
   int initialize (Consumer_Handler *);

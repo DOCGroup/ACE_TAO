@@ -53,7 +53,6 @@ class CSD_TP_Foo_B_Export Foo_B_i : public virtual POA_Foo_B
 
     void gather_stats (Foo_B_Statistics& stats);
 
-
   private:
     LongVector in_long_ [16];
     StringVector in_string_ [16];

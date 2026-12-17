@@ -21,7 +21,6 @@ public:
 
   ~test_i () override = default;
 
-
   void method () override;
 
   //FUZZ: disable check_for_lack_ACE_OS

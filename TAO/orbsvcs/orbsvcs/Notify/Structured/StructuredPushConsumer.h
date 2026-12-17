@@ -39,7 +39,6 @@ public:
   TAO_Notify_StructuredPushConsumer &operator= (TAO_Notify_StructuredPushConsumer const &) = delete;
   TAO_Notify_StructuredPushConsumer &operator= (TAO_Notify_StructuredPushConsumer &&) = delete;
 
-
   /// Push @a event to this consumer.
   void push (CORBA::Any const &event) override;
 

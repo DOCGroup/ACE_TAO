@@ -43,7 +43,6 @@ class Callback_Handler
   friend class Callback_Handler_Friend;
 
 public:
-
   /// Constructor that creates a content iterator corresponding to the
   /// name of the file being retrieved from the web server.
   Callback_Handler (char const *pathname,

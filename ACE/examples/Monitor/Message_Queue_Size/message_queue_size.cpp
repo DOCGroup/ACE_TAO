@@ -31,7 +31,6 @@ public:
   Monitor_Checker &operator= (Monitor_Checker const &) = delete;
   Monitor_Checker &operator= (Monitor_Checker &&) = delete;
 
-
   int svc () override
   {
     constexpr size_t monitor_samples = 10;

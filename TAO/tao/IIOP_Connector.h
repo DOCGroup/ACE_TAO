@@ -99,7 +99,6 @@ protected:
   int cancel_svc_handler (TAO_Connection_Handler * svc_handler) override;
 
 private:
-
   /// This is the first half of making a connection. Both make_connection
   /// and make_parallel_connection will start out using begin_connection.
   int begin_connection (TAO_IIOP_Connection_Handler *&svc_handler,

@@ -60,7 +60,6 @@ namespace TAO
       using _out_type = Current_out;
 
       explicit Current (TAO_ORB_Core *orb_core);
-
       Current (Current &&) = delete;
       Current &operator= (Current &&) = delete;
 

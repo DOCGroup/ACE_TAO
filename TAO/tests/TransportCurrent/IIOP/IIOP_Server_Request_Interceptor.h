@@ -38,7 +38,6 @@ namespace Test
     IIOP_Server_Request_Interceptor &operator= (IIOP_Server_Request_Interceptor const &) = delete;
     IIOP_Server_Request_Interceptor &operator= (IIOP_Server_Request_Interceptor &&) = delete;
 
-
     /// queries the status of the test
     bool self_test () override;
 

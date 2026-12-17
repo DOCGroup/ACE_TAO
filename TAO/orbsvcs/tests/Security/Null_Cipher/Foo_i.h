@@ -20,7 +20,6 @@ public:
 
   void shutdown () override;
 
-
 private:
   /// Reference to the ORB.
   CORBA::ORB_var orb_;

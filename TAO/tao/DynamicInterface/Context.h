@@ -70,7 +70,6 @@ namespace CORBA
     Context (Context &&) = delete;
     Context &operator= (Context &&) = delete;
 
-
     static Context *_duplicate (Context*);
     static Context *_nil ();
 
@@ -125,7 +124,6 @@ namespace CORBA
     ContextList (ContextList &&) = delete;
     ContextList &operator= (ContextList &&) = delete;
     ContextList () = default;
-
 
     /// Initialize from an array of strings.
     ContextList (CORBA::ULong len, char **ctx_list);

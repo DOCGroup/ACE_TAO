@@ -25,7 +25,6 @@ public:
   Test_Task &operator= (Test_Task const &) = delete;
   Test_Task &operator= (Test_Task &&) = delete;
 
-
   //FUZZ: disable check_for_lack_ACE_OS
   int open (void *args = nullptr) override;
   int close (u_long flags = 0) override;

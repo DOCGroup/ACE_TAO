@@ -37,7 +37,6 @@ public:
   B_i &operator= (B_i const &) = delete;
   B_i &operator= (B_i &&) = delete;
 
-
   A_ptr makeA () override
   {
     PortableServer::ServantBase_var servant = new A_i;

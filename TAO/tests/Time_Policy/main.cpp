@@ -47,7 +47,6 @@ public:
 
   bool timeout_triggered () const { return this->timeout_triggered_; }
 
-
 private:
   CORBA::ORB_var orb_;
   bool timeout_triggered_ {};

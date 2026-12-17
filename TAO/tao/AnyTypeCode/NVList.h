@@ -93,7 +93,6 @@ namespace CORBA
     static NamedValue * _nil ();
     /// @}
 
-
     /// @name Reference counting
     /// @{
 
@@ -202,7 +201,6 @@ namespace CORBA
     /// @}
 
     /// @}
-
 
     /// @name TAO extensions
     /// @{

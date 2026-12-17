@@ -19,7 +19,6 @@ class ClientApp : public TestAppBase
   protected:
     int run_i(int argc, ACE_TCHAR* argv[]) override;
 
-
   private:
     /// These are all called, in order, by the run_i() method.
     int init(int argc, ACE_TCHAR* argv[]);

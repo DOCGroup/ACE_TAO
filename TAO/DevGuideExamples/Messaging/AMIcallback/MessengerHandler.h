@@ -27,7 +27,6 @@ public:
     return time_ > 0;
   }
 
-
 private:
   CORBA::Long time_ {};
   CORBA::ORB_var orb_;

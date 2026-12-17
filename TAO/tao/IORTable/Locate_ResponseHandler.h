@@ -114,7 +114,6 @@ public:
   static TAO_AMH_Locate_ResponseHandler* _narrow (CORBA::Object_ptr);
   static TAO_AMH_Locate_ResponseHandler* _unchecked_narrow (CORBA::Object_ptr);
 
-
 protected:
   /// Return 0.  Should never be used.
   char const *_interface_repository_id () const override;

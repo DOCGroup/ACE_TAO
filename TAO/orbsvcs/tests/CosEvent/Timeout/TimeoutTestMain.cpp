@@ -58,7 +58,6 @@ struct SupplierTask : ACE_Task_Base
   SupplierTask &operator= (SupplierTask const &) = delete;
   SupplierTask &operator= (SupplierTask &&) = delete;
 
-
 private:
   CosEventChannelAdmin::ProxyPushConsumer_var const consumer_;
   CORBA::ORB_var const orb_;

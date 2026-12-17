@@ -47,7 +47,6 @@ namespace ACE
 #endif
                          );
 
-
               Session_T (ACE_Time_Value const& timeout,
                          bool keep_alive = true,
                          ACE_Time_Value const* alive_timeout = nullptr

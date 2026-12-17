@@ -19,7 +19,6 @@ class QoS_Util
 {
 public:
   QoS_Util (int argc, ACE_TCHAR *argv[]);
-
   ~QoS_Util () = default;
   QoS_Util (QoS_Util const &) = delete;
   QoS_Util (QoS_Util &&) = delete;

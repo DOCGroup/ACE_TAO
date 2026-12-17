@@ -27,7 +27,6 @@ public:
   OrbTask &operator= (OrbTask const &) = delete;
   OrbTask &operator= (OrbTask &&) = delete;
 
-
   int svc () override
   {
     try

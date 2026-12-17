@@ -26,7 +26,6 @@ public:
   Echo_Client_Request_Interceptor &operator= (Echo_Client_Request_Interceptor const &) = delete;
   Echo_Client_Request_Interceptor &operator= (Echo_Client_Request_Interceptor &&) = delete;
   explicit Echo_Client_Request_Interceptor (char const *orb_id);
-
   ~Echo_Client_Request_Interceptor () override = default;
 
   /// Returns the canonical name of the interceptor.

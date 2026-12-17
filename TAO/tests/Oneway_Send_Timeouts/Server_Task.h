@@ -21,7 +21,6 @@ public:
   Server_Task (Server_Task &&) = delete;
   Server_Task &operator= (Server_Task &&) = delete;
 
-
   int svc () override
   {
     bool initializer = false;

@@ -39,7 +39,6 @@ public:
   /// This doesn't return a copy.
   T* servant(unsigned index);
 
-
 private:
   struct ServantRecord
   {

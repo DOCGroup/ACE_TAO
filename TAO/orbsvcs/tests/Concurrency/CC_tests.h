@@ -34,7 +34,6 @@ class CC_Test
 {
 public:
   explicit CC_Test (CC_naming_service *ns);
-
   virtual ~CC_Test () = default;
   CC_Test (CC_Test const &) = delete;
   CC_Test (CC_Test &&) = delete;

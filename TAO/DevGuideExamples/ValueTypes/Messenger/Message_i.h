@@ -44,7 +44,6 @@ public:
 
   void print () override;
 
-
 protected:
   ~MessageImpl () override = default;
 };

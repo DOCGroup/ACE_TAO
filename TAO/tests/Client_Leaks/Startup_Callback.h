@@ -15,7 +15,6 @@ public:
   Startup_Callback &operator= (Startup_Callback const &) = delete;
   Startup_Callback &operator= (Startup_Callback &&) = delete;
 
-
   /// Return true if the process has started already
   /**
    * If the process has started then @c the_process returns the object

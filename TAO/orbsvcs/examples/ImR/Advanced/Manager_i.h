@@ -25,7 +25,6 @@ public:
 
   CORBA::Long endRetry () override;
 
-
 private:
   long server_instance_ {};
   long retry_count_;

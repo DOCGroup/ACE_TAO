@@ -32,7 +32,6 @@ public:
   TAO_NT_Naming_Service &operator= (TAO_NT_Naming_Service const &) = delete;
   TAO_NT_Naming_Service &operator= (TAO_NT_Naming_Service &&) = delete;
 
-
   /// We override @c handle_control() because it handles stop requests
   /// privately.
   void handle_control (DWORD control_code) override;

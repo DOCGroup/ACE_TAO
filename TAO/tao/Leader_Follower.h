@@ -195,7 +195,6 @@ public:
   int defer_event (ACE_Event_Handler *);
 
 private:
-
   /// Shortcut to obtain the TSS resources of the orb core.
   TAO_ORB_Core_TSS_Resources *get_tss_resources () const;
 
@@ -296,7 +295,6 @@ private:
     ACE_Event_Handler *handler () const;
 
   private:
-
     ACE_Event_Handler_var eh_;
   };
 
@@ -318,7 +316,6 @@ public:
   ~TAO_LF_Client_Thread_Helper ();
 
 private:
-
   /// Reference to leader/followers object.
   TAO_Leader_Follower &leader_follower_;
 };
@@ -336,7 +333,6 @@ public:
   ~TAO_LF_Client_Leader_Thread_Helper ();
 
 private:
-
   /// Reference to leader/followers object.
   TAO_Leader_Follower &leader_follower_;
 };

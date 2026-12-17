@@ -53,7 +53,6 @@ public:
   RT_Endpoint_Selector_Factory ();
   ~RT_Endpoint_Selector_Factory () override;
 
-
   TAO_Invocation_Endpoint_Selector *get_selector () override;
 
 private:

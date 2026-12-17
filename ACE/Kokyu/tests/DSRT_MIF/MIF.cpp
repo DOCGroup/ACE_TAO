@@ -111,7 +111,6 @@ public:
   MyTask &operator= (MyTask const &) = delete;
   MyTask &operator= (MyTask &&) = delete;
 
-
   int svc () override;
 
  private:

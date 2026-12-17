@@ -17,7 +17,6 @@ public:
   Literal_Visitor &operator= (Literal_Visitor const &) = delete;
   Literal_Visitor &operator= (Literal_Visitor &&) = delete;
 
-
   int visit_constraint (TAO_Unary_Constraint *) override;
 
   int visit_with (TAO_Unary_Constraint *) override { return 1; }

@@ -32,7 +32,6 @@ public:
   }
 
 private:
-
   CORBA::ORB_var const &orb_;
 };
 

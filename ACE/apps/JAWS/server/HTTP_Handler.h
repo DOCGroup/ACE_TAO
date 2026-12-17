@@ -42,7 +42,6 @@ class HTTP_Handler : protected JAWS_IO_Handler
   friend class No_Cache_Synch_HTTP_Handler_Factory;
 
 public:
-
   /**
    * The handler is initialized with a connection @c handle of a new
    * client and any @c initial_data that came across. The

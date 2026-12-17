@@ -26,7 +26,6 @@ public:
 
   void disconnect_push_consumer () override;
 
-
 private:
   /// The ORB reference used to shut down the application.
   CORBA::ORB_var orb_;

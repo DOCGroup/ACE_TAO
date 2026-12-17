@@ -22,7 +22,6 @@ public:
   test_i& operator= (test_i const&) = delete;
   test_i& operator= (test_i&&) = delete;
 
-
   /// @name Test interface methods
   /// @{
   void method (CORBA::ULong request_number,

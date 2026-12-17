@@ -54,7 +54,6 @@ public:
   /// Creates n_tasks and waits for them to finish.
   int svc () override;
 
-
 private:
   /// Number of tasks to start.
   size_t n_tasks_;
@@ -75,7 +74,6 @@ public:
   Worker_Task &operator= (Worker_Task const &) = delete;
   Worker_Task &operator= (Worker_Task &&) = delete;
   int svc () override;
-
 
   //FUZZ: disable check_for_lack_ACE_OS
   /// Performs a small amount of work when activated.

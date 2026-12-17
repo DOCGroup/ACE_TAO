@@ -28,7 +28,6 @@ public:
   ACEXML_SAXPrint_Handler &operator= (ACEXML_SAXPrint_Handler const &) = delete;
   ACEXML_SAXPrint_Handler &operator= (ACEXML_SAXPrint_Handler &&) = delete;
 
-
   /// @name ACEXML_ContentHandler operations
   /// @{
 

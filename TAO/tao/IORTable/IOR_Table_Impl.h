@@ -68,7 +68,6 @@ public:
   void set_locator (IORTable::Locator_ptr the_locator) override;
   /// @}
 
-
 protected:
   using Map = std::unordered_map<std::string, std::string>;
 

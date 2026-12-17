@@ -40,7 +40,6 @@ public:
   TAO_RTScheduler_ORB_Initializer &operator= (TAO_RTScheduler_ORB_Initializer &&) = delete;
   TAO_RTScheduler_ORB_Initializer () = default;
 
-
   void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
   void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;

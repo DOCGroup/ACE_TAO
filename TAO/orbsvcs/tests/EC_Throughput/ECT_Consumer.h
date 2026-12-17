@@ -32,7 +32,6 @@ public:
   Test_Consumer& operator= (Test_Consumer const&) = delete;
   Test_Consumer& operator= (Test_Consumer&&) = delete;
 
-
   /// Connect this consumer to the event channel.
   void connect (RtecScheduler::Scheduler_ptr scheduler,
                 char const* name,

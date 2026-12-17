@@ -32,7 +32,6 @@ public:
 
   void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-
 private:
   char const *myname_;
 };

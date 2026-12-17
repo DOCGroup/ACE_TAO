@@ -91,7 +91,6 @@ public:
   TAO_Adapter *find_adapter (char const *name) const;
 
 private:
-
   using adapter_type = std::unique_ptr<TAO_Adapter>;
   using adapter_container_type = std::vector<adapter_type>;
 

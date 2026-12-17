@@ -50,7 +50,6 @@ namespace TAO
                     CORBA::Request_ptr req,
                     bool response_expected = true);
 
-
 #if TAO_HAS_INTERCEPTORS ==1
     virtual Dynamic::ParameterList *arguments ();
 #endif /*TAO_HAS_INTERCEPTORS == 1*/
@@ -81,7 +80,6 @@ namespace TAO
                              TAO_Operation_Details &detail,
                              TAO_DII_Deferred_Reply_Dispatcher *rd,
                              bool response_expected = true);
-
 
 #if TAO_HAS_INTERCEPTORS ==1
     virtual Dynamic::ParameterList *arguments ();

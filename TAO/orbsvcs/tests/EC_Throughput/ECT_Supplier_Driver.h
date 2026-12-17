@@ -30,7 +30,6 @@ public:
   ECT_Supplier_Driver& operator= (ECT_Supplier_Driver const&) = delete;
   ECT_Supplier_Driver& operator= (ECT_Supplier_Driver&&) = delete;
 
-
   /// Required base callback; a supplier-only driver has no consumers.
   void shutdown_consumer () override;
 

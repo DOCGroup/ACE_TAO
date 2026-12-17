@@ -18,7 +18,6 @@ public:
   char *full_name () override;
   CORBA::Double price () override;
 
-
 private:
   std::string symbol_;
   std::string full_name_;

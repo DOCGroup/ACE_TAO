@@ -21,7 +21,6 @@ public:
   Server (Server &&) = delete;
   Server &operator= (Server &&) = delete;
 
-
   bool run (bool management);
   void shutdown ();
 

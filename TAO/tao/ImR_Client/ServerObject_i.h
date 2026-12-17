@@ -40,7 +40,6 @@ public:
   ServerObject_i &operator= (ServerObject_i &&) = delete;
   ServerObject_i (CORBA::ORB_ptr orb, PortableServer::POA_ptr poa);
 
-
   /// Ping method.
   void ping () override;
 

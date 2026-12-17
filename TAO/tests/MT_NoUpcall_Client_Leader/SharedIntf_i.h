@@ -17,7 +17,6 @@ public:
       Test_Idl_SharedIntf_i& operator= (Test_Idl_SharedIntf_i const&) = delete;
       Test_Idl_SharedIntf_i& operator= (Test_Idl_SharedIntf_i&&) = delete;
 
-
   void ping () override;
   void farewell () override;
 private:

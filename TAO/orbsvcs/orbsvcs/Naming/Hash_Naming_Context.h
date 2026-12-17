@@ -112,7 +112,6 @@ public:
   TAO_Hash_Naming_Context &operator= (TAO_Hash_Naming_Context const &) = delete;
   TAO_Hash_Naming_Context &operator= (TAO_Hash_Naming_Context &&) = delete;
 
-
   /// @name Accessors
   /// @{
 

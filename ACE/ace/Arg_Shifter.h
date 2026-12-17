@@ -82,7 +82,6 @@ public:
                      CHAR_TYPE **argv,
                      CHAR_TYPE **temp = nullptr);
   ~ACE_Arg_Shifter_T ();
-
   ACE_Arg_Shifter_T (ACE_Arg_Shifter_T &&) = delete;
   ACE_Arg_Shifter_T &operator= (ACE_Arg_Shifter_T &&) = delete;
 

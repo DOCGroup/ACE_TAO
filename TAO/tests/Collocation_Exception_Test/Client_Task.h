@@ -26,7 +26,6 @@ public:
   /// Thread entry point
   int svc () override;
 
-
 private:
   void test_system_exception (Test::Hello_ptr hello_ptr);
   void test_user_exception_expected (Test::Hello_ptr hello_ptr);

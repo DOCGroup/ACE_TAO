@@ -64,7 +64,6 @@ public:
                              std::string const &text,
                              int logging = 0);
 
-
   ~Text_Input_Device_Wrapper () override = default;
   Text_Input_Device_Wrapper (Text_Input_Device_Wrapper const &) = delete;
   Text_Input_Device_Wrapper (Text_Input_Device_Wrapper &&) = delete;
@@ -118,7 +117,6 @@ public:
   Text_Output_Device_Wrapper (Text_Output_Device_Wrapper &&) = delete;
   Text_Output_Device_Wrapper &operator= (Text_Output_Device_Wrapper const &) = delete;
   Text_Output_Device_Wrapper &operator= (Text_Output_Device_Wrapper &&) = delete;
-
 
   /// @name Command-accessible entry points
   /// @{
@@ -282,7 +280,6 @@ public:
                 Thread_Timer_Queue &queue,
                 Thread_Bounded_Packet_Relay_Driver &driver);
 
-
   ~Send_Handler () override = default;
   Send_Handler (Send_Handler const &) = delete;
   Send_Handler (Send_Handler &&) = delete;
@@ -328,7 +325,6 @@ public:
                        Thread_Timer_Queue &queue,
                        Thread_Bounded_Packet_Relay_Driver &driver);
 
-
   ~Termination_Handler () override = default;
   Termination_Handler (Termination_Handler const &) = delete;
   Termination_Handler (Termination_Handler &&) = delete;
@@ -364,8 +360,6 @@ public:
   using MYCOMMAND = ACE_Command_Callback<User_Input_Task, User_Input_Task::ACTION>;
 
   explicit Thread_Bounded_Packet_Relay_Driver (Bounded_Packet_Relay *relay);
-
-
   ~Thread_Bounded_Packet_Relay_Driver () override = default;
   Thread_Bounded_Packet_Relay_Driver (Thread_Bounded_Packet_Relay_Driver const &) = delete;
   Thread_Bounded_Packet_Relay_Driver (Thread_Bounded_Packet_Relay_Driver &&) = delete;

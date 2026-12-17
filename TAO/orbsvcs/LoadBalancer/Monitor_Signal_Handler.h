@@ -35,7 +35,6 @@ public:
     CosLoadBalancing::LoadManager_ptr load_manager,
     PortableGroup::Location const &location);
 
-
 protected:
   /// Template method that initiates the cleanup process.
   int perform_cleanup (int signum) override;

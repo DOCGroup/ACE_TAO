@@ -83,7 +83,6 @@ public:
   Routing_Slip &operator= (Routing_Slip const &) = delete;
   Routing_Slip &operator= (Routing_Slip &&) = delete;
 
-
   /// @name Action requests
   /// @{
 

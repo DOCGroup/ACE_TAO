@@ -50,7 +50,6 @@ public:
 
   ~Timer_Helper () override = default;
 
-
   /// Constructor that sets the clerk.
   explicit Timer_Helper (TAO_Time_Service_Clerk * clerk);
 

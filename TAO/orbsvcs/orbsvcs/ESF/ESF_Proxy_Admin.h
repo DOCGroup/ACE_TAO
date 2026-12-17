@@ -129,7 +129,6 @@ public:
   explicit TAO_ESF_RefCountedRef (COUNTED *counted);
   ~TAO_ESF_RefCountedRef ();
 
-
 private:
   COUNTED *counted_;
 };

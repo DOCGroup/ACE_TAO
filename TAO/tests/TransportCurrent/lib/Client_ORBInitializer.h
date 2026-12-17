@@ -32,7 +32,6 @@ namespace Test
     Client_ORBInitializer &operator= (Client_ORBInitializer const &) = delete;
     Client_ORBInitializer &operator= (Client_ORBInitializer &&) = delete;
 
-
     void pre_init (PortableInterceptor::ORBInitInfo *) override;
 
     void post_init (PortableInterceptor::ORBInitInfo *) override;

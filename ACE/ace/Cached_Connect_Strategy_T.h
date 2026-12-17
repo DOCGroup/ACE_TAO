@@ -51,7 +51,6 @@ public:
     MUTEX *lock = nullptr,
     int delete_lock = 0);
   ~ACE_Cached_Connect_Strategy_Ex () override;
-
   ACE_Cached_Connect_Strategy_Ex (ACE_Cached_Connect_Strategy_Ex const &) = delete;
   ACE_Cached_Connect_Strategy_Ex &operator= (ACE_Cached_Connect_Strategy_Ex const &) = delete;
   ACE_Cached_Connect_Strategy_Ex (ACE_Cached_Connect_Strategy_Ex &&) = delete;

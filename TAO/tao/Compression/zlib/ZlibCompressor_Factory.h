@@ -38,7 +38,6 @@ namespace TAO
     ::Compression::Compressor_ptr get_compressor (
         ::Compression::CompressionLevel compression_level) override;
 
-
   private:
     /// Allows const methods to lock the mutex.
     mutable TAO_SYNCH_MUTEX mutex_;

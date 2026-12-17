@@ -35,7 +35,6 @@ public:
   DynServer_Loader &operator= (DynServer_Loader const &) = delete;
   DynServer_Loader () = default;
   ~DynServer_Loader () override = default;
-
   DynServer_Loader (DynServer_Loader &&) = delete;
   DynServer_Loader &operator= (DynServer_Loader &&) = delete;
 

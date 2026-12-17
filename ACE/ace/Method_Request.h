@@ -44,7 +44,6 @@ public:
   ACE_Method_Request (unsigned long priority = 0);
   virtual ~ACE_Method_Request () = default;
 
-
   /// @name Accessors
   /// @{
   /// Get priority.

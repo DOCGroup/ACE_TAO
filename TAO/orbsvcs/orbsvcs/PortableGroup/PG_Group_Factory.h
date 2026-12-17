@@ -76,7 +76,6 @@ namespace TAO
     PG_Group_Factory & operator= (PG_Group_Factory const &) = delete;
     PG_Group_Factory & operator= (PG_Group_Factory &&) = delete;
 
-
     void init (
       CORBA::ORB_ptr orb,
       PortableServer::POA_ptr poa,

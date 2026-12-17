@@ -24,7 +24,6 @@ public:
   Simple_Server_i (Simple_Server_i &&) = delete;
   Simple_Server_i &operator= (Simple_Server_i &&) = delete;
 
-
   /// @name Simple_Server methods
   /// @{
   void sendCharSeq (Char_Seq const &charSeq) override;

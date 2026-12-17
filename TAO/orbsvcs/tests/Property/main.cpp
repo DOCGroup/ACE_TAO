@@ -24,7 +24,6 @@ public:
   TAO_PropertySet_Tester (TAO_PropertySet_Tester&&) = delete;
   TAO_PropertySet_Tester& operator= (TAO_PropertySet_Tester&&) = delete;
   TAO_PropertySet_Tester () = default;
-
   ~TAO_PropertySet_Tester () = default;
 
   /// Defines a char, short, long, float, and string property.

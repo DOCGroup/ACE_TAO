@@ -10,7 +10,6 @@
 class Temperature_Monitor2
 {
 public:
-
   Temperature_Monitor2 (Temperature_Monitor_Options const &opt,
                         Naming_Context &naming_context,
                         Naming_Context &shared_context)

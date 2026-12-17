@@ -71,7 +71,6 @@ public:
 
   ACE_Message_Queue_Base ();
 
-
   /// Close down the message queue and release all resources.
   virtual int close () = 0;
 

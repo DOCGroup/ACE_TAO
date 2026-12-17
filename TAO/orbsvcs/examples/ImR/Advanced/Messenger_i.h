@@ -29,7 +29,6 @@ public:
 
   bool acknowledgeHit ();
 
-
 private:
   long            instance_ {};
   CORBA::ORB_var  orb_;

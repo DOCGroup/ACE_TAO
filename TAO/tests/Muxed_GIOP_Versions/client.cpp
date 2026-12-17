@@ -62,7 +62,6 @@ public:
   Client &operator= (Client &&) = delete;
   Client (Simple_Server_ptr server, Client_Options const &options);
 
-
   int svc () override;
 
 private:

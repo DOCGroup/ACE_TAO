@@ -19,7 +19,6 @@ public:
 
   Quoter::Stock_ptr get_stock (char const *symbol) override;
 
-
 private:
   PortableServer::POA_var stock_factory_poa_;
 };

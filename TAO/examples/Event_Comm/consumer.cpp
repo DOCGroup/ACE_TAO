@@ -19,7 +19,6 @@ public:
   Consumer (Consumer &&) = delete;
   Consumer &operator= (Consumer &&) = delete;
 
-
   int initialize (int argc, ACE_TCHAR *argv[]);
   // Initialization method.
 

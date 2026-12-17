@@ -42,7 +42,6 @@ namespace TAO
     QtResource_Factory &operator= (QtResource_Factory &&) = delete;
     explicit QtResource_Factory (QApplication *qapp);
 
-
   protected:
     /// Create or obtain current reactor implementation
     ACE_Reactor_Impl *reactor_impl () override;

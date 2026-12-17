@@ -32,7 +32,6 @@ public:
   Consumer &operator= (Consumer &&) = delete;
   Consumer () = default;
 
-
   /// Run the test.
   int run (int argc, ACE_TCHAR *argv[]);
 

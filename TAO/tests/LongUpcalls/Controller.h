@@ -22,7 +22,6 @@ public:
   void worker_finished () override;
   /// @}
 
-
 private:
   TAO_SYNCH_MUTEX mutex_;
   CORBA::ULong start_count_ {};

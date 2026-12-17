@@ -34,7 +34,6 @@ public:
   Broadcaster_i (Broadcaster_i &&) = delete;
   Broadcaster_i &operator= (Broadcaster_i &&) = delete;
 
-
   /// Saves receiver references in a list.
   void add (Receiver_ptr receiver,
             char const *nickname) override;

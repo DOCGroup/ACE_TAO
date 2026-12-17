@@ -44,7 +44,6 @@ class Output_Device_Wrapper_Base;
 class Bounded_Packet_Relay
 {
 public:
-
   /// @name Transmission status
   /// @{
   enum Transmission_Status
@@ -189,8 +188,6 @@ class Input_Device_Wrapper_Base : public ACE_Task_Base
 {
 public:
   explicit Input_Device_Wrapper_Base (ACE_Thread_Manager *input_task_mgr);
-
-
   ~Input_Device_Wrapper_Base () override;
   Input_Device_Wrapper_Base (Input_Device_Wrapper_Base const &) = delete;
   Input_Device_Wrapper_Base (Input_Device_Wrapper_Base &&) = delete;

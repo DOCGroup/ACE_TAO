@@ -44,7 +44,6 @@ namespace TAO
         Current_Impl &operator= (Current_Impl &&) = delete;
         Current_Impl (TAO_ORB_Core* core, size_t tss_slot_id);
 
-
       /// Methods exposed by the PortableInterceptor::Current interface.
       CORBA::Long id () override;
 

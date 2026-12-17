@@ -57,7 +57,6 @@ public:
   TAO_FT_Naming_Manager &operator= (TAO_FT_Naming_Manager &&) = delete;
   TAO_FT_Naming_Manager ();
 
-
   void set_replicator (TAO_FT_Naming_Replication_Manager *repl);
 
   /**

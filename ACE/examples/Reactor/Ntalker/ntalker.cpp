@@ -32,7 +32,6 @@ public:
   Handler &operator= (Handler const &) = delete;
   Handler &operator= (Handler &&) = delete;
 
-
   /// @name Event demultiplexer hooks
   /// @{
   int handle_input (ACE_HANDLE) override;

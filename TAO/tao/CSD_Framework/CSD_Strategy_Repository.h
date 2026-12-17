@@ -50,7 +50,6 @@ public:
   int add_strategy (std::string const &poa_name,
                     CSD_Framework::Strategy_ptr strategy);
 
-
 private:
   struct Strategy_Node
   {

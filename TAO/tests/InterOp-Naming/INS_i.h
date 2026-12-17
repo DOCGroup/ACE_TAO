@@ -20,7 +20,6 @@ public:
   INS_i (INS_i &&) = delete;
   INS_i &operator= (INS_i &&) = delete;
 
-
   /// test the INS.
   char *test_ins () override;
 };

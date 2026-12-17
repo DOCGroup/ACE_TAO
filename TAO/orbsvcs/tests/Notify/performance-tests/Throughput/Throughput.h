@@ -64,7 +64,6 @@ public:
   Throughput_StructuredPushConsumer& operator= (Throughput_StructuredPushConsumer const&) = delete;
   Throughput_StructuredPushConsumer& operator= (Throughput_StructuredPushConsumer&&) = delete;
 
-
   /// @name StructuredPushConsumer operations
   /// @{
   void push_structured_event (CosNotification::StructuredEvent const& notification) override;
@@ -107,7 +106,6 @@ public:
   Throughput_StructuredPushSupplier& operator= (Throughput_StructuredPushSupplier const&) = delete;
   Throughput_StructuredPushSupplier& operator= (Throughput_StructuredPushSupplier&&) = delete;
 
-
   /// @name ACE_Task_Base operations
   /// @{
   int svc () override;
@@ -146,7 +144,6 @@ public:
   Notify_Throughput& operator= (Notify_Throughput const&) = delete;
   Notify_Throughput& operator= (Notify_Throughput&&) = delete;
   /// @}
-
 
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
 

@@ -196,7 +196,6 @@ public:
   //FUZZ: enable check_for_lack_ACE_OS
 
 private:
-
   ORB_var orb_;
 };
 
@@ -258,7 +257,6 @@ public:
   {
     getAndSetMySlot (ri, this->pi_current_.in (), "send_other", 62, 62);
   }
-
 
 private:
   PortableInterceptor::Current_var pi_current_;

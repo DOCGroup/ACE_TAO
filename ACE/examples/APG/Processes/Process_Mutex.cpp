@@ -17,7 +17,6 @@ public:
   GResourceUser &operator= (GResourceUser const &) = delete;
   GResourceUser &operator= (GResourceUser &&) = delete;
 
-
   void run ()
   {
     ACE_TRACE ("GResourceUser::run");

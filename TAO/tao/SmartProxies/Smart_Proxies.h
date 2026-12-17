@@ -38,7 +38,6 @@ public:
   TAO_Smart_Proxy_Base &operator= (TAO_Smart_Proxy_Base &&) = delete;
   ~TAO_Smart_Proxy_Base () override;
 
-
 protected:
   TAO_Smart_Proxy_Base () = default;
 

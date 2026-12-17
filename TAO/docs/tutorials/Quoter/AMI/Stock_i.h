@@ -20,7 +20,6 @@ public:
   CORBA::Double get_price_and_names (CORBA::String_out symbol,
                                      CORBA::String_out full_name) override;
 
-
 private:
   std::string symbol_;
   std::string full_name_;

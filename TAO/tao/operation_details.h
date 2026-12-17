@@ -175,7 +175,6 @@ public:
   void reply_dispatcher (TAO_Reply_Dispatcher *rd);
 
 private:
-
   /// Name of the operation being invoked.
   char const *opname_;
 

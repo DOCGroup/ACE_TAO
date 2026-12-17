@@ -39,7 +39,6 @@ public:
   wpdu (Pdu const &pdu, UdpTarget const &target);
   wpdu (iovec const &buffer);
   wpdu ();
-
   ~wpdu();
   wpdu (wpdu const &) = delete;
   wpdu &operator= (wpdu const &) = delete;

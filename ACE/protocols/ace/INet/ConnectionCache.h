@@ -194,7 +194,6 @@ namespace ACE
               ConnectionCache (ConnectionCache&&) = delete;
               ConnectionCache& operator = (ConnectionCache&&) = delete;
 
-
               /// Claim a connection from the cache.
               /// Creates a new connection using @a connection_factory
               /// if the cache does not contain a matching entry for

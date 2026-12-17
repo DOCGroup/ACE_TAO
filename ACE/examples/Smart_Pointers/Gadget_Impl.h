@@ -25,7 +25,6 @@ public:
   Gadget_Impl &operator= (Gadget_Impl const &) = delete;
   Gadget_Impl &operator= (Gadget_Impl &&) = delete;
 
-
   /// Add a new part to the gadget. The gadget takes ownership of the part
   /// object.
   void add_part (Gadget_Part_var part) override;

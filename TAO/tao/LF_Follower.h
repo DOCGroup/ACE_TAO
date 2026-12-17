@@ -56,7 +56,6 @@ public:
   int signal ();
 
 private:
-
   /// The Leader/Follower set this Follower belongs to
   TAO_Leader_Follower &leader_follower_;
 

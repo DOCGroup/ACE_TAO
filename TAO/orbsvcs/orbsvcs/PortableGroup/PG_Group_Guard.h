@@ -50,7 +50,6 @@ public:
   TAO_PG_Group_Guard &operator= (TAO_PG_Group_Guard const &) = delete;
   TAO_PG_Group_Guard &operator= (TAO_PG_Group_Guard &&) = delete;
 
-
   /// Relinquish cleanup responsibility.
   void release ();
 

@@ -37,7 +37,6 @@ public:
   ORB_Runner &operator= (ORB_Runner const &) = delete;
   ORB_Runner &operator= (ORB_Runner &&) = delete;
 
-
   int svc () override
   {
     this->orb_->run ();

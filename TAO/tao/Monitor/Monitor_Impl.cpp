@@ -20,7 +20,6 @@ public:
   {
   }
 
-
   void execute (char const * /* command */) override
   {
     try

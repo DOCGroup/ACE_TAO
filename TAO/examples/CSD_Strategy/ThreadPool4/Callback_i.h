@@ -14,7 +14,6 @@ public:
     Callback_i & operator= (Callback_i const &) = delete;
     Callback_i & operator= (Callback_i &&) = delete;
 
-
   void test_method () override;
 };
 

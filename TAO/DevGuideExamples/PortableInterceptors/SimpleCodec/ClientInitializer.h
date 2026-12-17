@@ -10,7 +10,6 @@ class ClientInitializer :
   public virtual ::CORBA::LocalObject
 {
  public:
-
   ClientInitializer () = default;
   ClientInitializer (ClientInitializer const &) = delete;
   ClientInitializer (ClientInitializer &&) = delete;

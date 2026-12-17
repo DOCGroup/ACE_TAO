@@ -24,7 +24,6 @@ public:
   Test_i &operator= (Test_i const &) = delete;
   Test_i &operator= (Test_i &&) = delete;
 
-
   CORBA::Short box_prices () override;
 
   CORBA::Long tickets (CORBA::Short number) override;

@@ -78,7 +78,6 @@ namespace TAO
 
       CredentialsCurator ();
 
-
       static CredentialsCurator_ptr _duplicate (CredentialsCurator_ptr obj);
       static CredentialsCurator_ptr _nil ();
       static CredentialsCurator_ptr _narrow (CORBA::Object_ptr obj);

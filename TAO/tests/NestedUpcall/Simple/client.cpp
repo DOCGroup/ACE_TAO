@@ -27,7 +27,6 @@ public:
   Client_Task &operator= (Client_Task &&) = delete;
   int svc ();
 
-
 private:
   client_var client_;
   server_var server_;

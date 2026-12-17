@@ -30,7 +30,6 @@ public:
 
   unsigned failure_count () const;
 
-
 private:
   using EngineVector = ACE_Vector<ClientEngine_Handle>;
 

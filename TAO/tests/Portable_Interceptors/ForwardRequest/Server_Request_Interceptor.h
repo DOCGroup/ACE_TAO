@@ -63,7 +63,6 @@ public:
   void forward_references (CORBA::Object_ptr obj1,
                            CORBA::Object_ptr obj2) override;
 
-
   /**
    * @name Methods Required by the Server Request Interceptor
    * Interface

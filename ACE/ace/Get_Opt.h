@@ -204,7 +204,6 @@ public:
 #endif
   ~ACE_Get_Opt ();
 
-
   /**
    * Scan elements of @a argv (whose length is @a argc) for short option
    * characters given in @a optstring or long options (with no short

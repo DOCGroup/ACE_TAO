@@ -142,7 +142,6 @@ public:
   ACE_Singleton_Strategy (ACE_Singleton_Strategy &&) = delete;
   ACE_Singleton_Strategy &operator= (ACE_Singleton_Strategy &&) = delete;
 
-
   /// Create a Singleton SVC_HANDLER by always returning the same
   /// SVC_HANDLER.  Returns -1 on failure, else 0.
   int make_svc_handler (SVC_HANDLER *&) override;
@@ -806,7 +805,6 @@ public:
   ACE_Cached_Connect_Strategy &operator= (ACE_Cached_Connect_Strategy const &) = delete;
   ACE_Cached_Connect_Strategy (ACE_Cached_Connect_Strategy &&) = delete;
   ACE_Cached_Connect_Strategy &operator= (ACE_Cached_Connect_Strategy &&) = delete;
-
 
   /// This methods allow you to change the strategies used by the
   /// cached connector.

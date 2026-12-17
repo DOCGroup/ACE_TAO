@@ -87,7 +87,6 @@ namespace TAO
       PortableInterceptor::ObjectId const &id) override;
     /// @}
 
-
   protected:
     /**
      * Protected destructor to enforce proper memory management via

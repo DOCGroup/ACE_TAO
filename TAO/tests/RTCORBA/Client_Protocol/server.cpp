@@ -24,7 +24,6 @@ public:
   //FUZZ: enable check_for_lack_ACE_OS
 
 private:
-
   /// ORB used to shut down the server.
   CORBA::ORB_var orb_;
 };

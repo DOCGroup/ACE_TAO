@@ -26,7 +26,6 @@ public:
   Binary_Search (Binary_Search &&) = delete;
   Binary_Search &operator= (Binary_Search &&) = delete;
 
-
   /**
    * Returns the next friend in the sequence of sorted friends.  Note
    * that this function would be simplified if we expanded the

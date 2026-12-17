@@ -93,7 +93,6 @@ public:
   ACE_Blob_Reader &operator= (ACE_Blob_Reader const &) = delete;
   ACE_Blob_Reader &operator= (ACE_Blob_Reader &&) = delete;
 
-
 private:
   int send_request () override;
   int receive_reply () override;
@@ -114,7 +113,6 @@ public:
   ACE_Blob_Writer (ACE_Blob_Writer &&) = delete;
   ACE_Blob_Writer &operator= (ACE_Blob_Writer const &) = delete;
   ACE_Blob_Writer &operator= (ACE_Blob_Writer &&) = delete;
-
 
 private:
   int send_request () override;

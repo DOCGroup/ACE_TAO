@@ -32,7 +32,6 @@ public:
   explicit TAO_Notify_StructuredEvent_No_Copy (
     CosNotification::StructuredEvent const &notification);
 
-
   ~TAO_Notify_StructuredEvent_No_Copy () override = default;
   TAO_Notify_StructuredEvent_No_Copy (TAO_Notify_StructuredEvent_No_Copy const &) = delete;
   TAO_Notify_StructuredEvent_No_Copy (TAO_Notify_StructuredEvent_No_Copy &&) = delete;

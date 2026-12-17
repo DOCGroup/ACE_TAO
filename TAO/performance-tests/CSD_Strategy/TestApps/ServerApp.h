@@ -23,7 +23,6 @@ public:
   ServerApp &operator= (ServerApp const &) = delete;
   ServerApp &operator= (ServerApp &&) = delete;
 
-
 protected:
   int run_i (int argc, ACE_TCHAR *argv[]) override;
 

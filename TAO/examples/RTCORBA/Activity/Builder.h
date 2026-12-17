@@ -40,7 +40,6 @@ class Builder : public ACE_Service_Object
   Builder &operator= (Builder const &) = delete;
   Builder &operator= (Builder &&) = delete;
 
-
   /// @name Service_Object virtual method overloads
   /// @{
   int init (int argc, ACE_TCHAR *argv[]) override;

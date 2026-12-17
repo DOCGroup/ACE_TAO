@@ -45,7 +45,6 @@ class Event_impl : public virtual OBV_Event,
                    public virtual CORBA::DefaultValueRefCountBase
 {
  public:
-
   Event_impl ();
   ~Event_impl () override = default;
   Event_impl (Event_impl const&) = delete;
@@ -294,7 +293,6 @@ class Event_List_impl : public virtual OBV_Event_List,
   friend class Event_List_Iterator;
 
  public:
-
   Event_List_impl ();
   ~Event_List_impl () override = default;
   Event_List_impl (Event_List_impl const&) = delete;
@@ -345,7 +343,6 @@ class Event_List_Iterator
   Event_List_Iterator () = default;
   /// Construct it to point to the first list link.
   explicit Event_List_Iterator (Event_List *list);
-
   virtual ~Event_List_Iterator () = default;
   Event_List_Iterator (Event_List_Iterator const&) = delete;
   Event_List_Iterator (Event_List_Iterator&&) = delete;
@@ -386,7 +383,6 @@ class Temperature_Criterion_impl :
 public:
   Temperature_Criterion_impl () = default;
   Temperature_Criterion_impl (CORBA::ULong origin_id, CORBA::Float temp);
-
   ~Temperature_Criterion_impl () override = default;
   Temperature_Criterion_impl (Temperature_Criterion_impl const&) = delete;
   Temperature_Criterion_impl (Temperature_Criterion_impl&&) = delete;
@@ -495,7 +491,6 @@ class Criterion_List_impl : public virtual OBV_Criterion_List,
                         public virtual CORBA::DefaultValueRefCountBase
 {
  public:
-
   Criterion_List_impl ();
   ~Criterion_List_impl () override = default;
   Criterion_List_impl (Criterion_List_impl const&) = delete;
@@ -517,7 +512,6 @@ class Criterion_List_Iterator
  public:
   /// Construct it to point to the first list link.
   explicit Criterion_List_Iterator (Criterion_List *list);
-
   virtual ~Criterion_List_Iterator () = default;
   Criterion_List_Iterator (Criterion_List_Iterator const&) = delete;
   Criterion_List_Iterator (Criterion_List_Iterator&&) = delete;

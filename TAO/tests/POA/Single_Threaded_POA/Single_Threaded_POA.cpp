@@ -78,8 +78,6 @@ class Worker : public ACE_Task_Base
 {
 public:
   explicit Worker (test_ptr t);
-
-
   Worker (Worker const &) = delete;
   Worker (Worker &&) = delete;
   Worker &operator= (Worker const &) = delete;

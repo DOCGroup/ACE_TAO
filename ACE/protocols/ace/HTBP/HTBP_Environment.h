@@ -40,7 +40,6 @@ namespace ACE
       Environment (Environment&&) = delete;
       Environment& operator= (Environment&&) = delete;
 
-
       /// removes all htbp related values from the configuration
       void clear ();
 

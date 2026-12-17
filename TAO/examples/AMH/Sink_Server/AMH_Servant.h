@@ -16,9 +16,7 @@ class AMH_Servant
   : public virtual POA_Test::AMH_Roundtrip
 {
 public:
-
   explicit AMH_Servant (CORBA::ORB_ptr orb);
-
   ~AMH_Servant () override = default;
   AMH_Servant (AMH_Servant const &) = delete;
   AMH_Servant (AMH_Servant &&) = delete;

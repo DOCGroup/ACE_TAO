@@ -77,7 +77,6 @@ public:
   void apply_to (TAO_Codeset_Descriptor_Base *csd);
 
 private:
-
   std::vector<std::basic_string<ACE_TCHAR>> translators_;
   std::basic_string<ACE_TCHAR> native_;
   bool native_set_;

@@ -31,7 +31,6 @@ public:
   static void expected_results(Foo_B_Statistics& stats);
   static unsigned expected_callbacks ();
 
-
 private:
   Foo_B_var obj_;
   Callback_var callback_;

@@ -23,7 +23,6 @@ public:
   Service_Shutdown_Functor &operator= (Service_Shutdown_Functor const &) = delete;
   Service_Shutdown_Functor &operator= (Service_Shutdown_Functor &&) = delete;
 
-
   void operator() (int which_signal) override
   {
     ACE_DEBUG ((LM_DEBUG,

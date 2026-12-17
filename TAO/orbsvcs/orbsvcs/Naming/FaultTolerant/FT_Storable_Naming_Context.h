@@ -46,7 +46,6 @@ public:
                                   TAO::Storable_Factory *factory);
   ~TAO_FT_Storable_Naming_Context () override = default;
 
-
   /**
    * Override the resolve operation to support load balancing using
    * the object group manager and associated strategy.

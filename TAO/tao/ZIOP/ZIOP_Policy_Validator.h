@@ -40,7 +40,6 @@ public:
   TAO_ZIOPPolicy_Validator (TAO_ZIOPPolicy_Validator &&) = delete;
   TAO_ZIOPPolicy_Validator &operator= (TAO_ZIOPPolicy_Validator &&) = delete;
 
-
   void validate_impl (TAO_Policy_Set &policies) override;
 
   void merge_policies_impl (TAO_Policy_Set &policies) override;

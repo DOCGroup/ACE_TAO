@@ -28,7 +28,6 @@ public:
       }
   }
 
-
   ~Callback () override
   {
     if (this->logger_)
