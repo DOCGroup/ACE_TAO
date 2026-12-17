@@ -53,7 +53,9 @@ Timer_Queue_Test_Driver<TQ, RECEIVER, ACTION>::get_next_request ()
 
   // reads input from the user
   if (this->read_input (buf, sizeof buf) <= 0)
-    return -1;
+    {
+      return -1;
+    }
 
   // Parse and run the command.
   return this->parse_commands (buf);
@@ -68,7 +70,9 @@ Timer_Queue_Test_Driver<TQ, RECEIVER, ACTION>::run_test ()
 
   for (;;)
     if (this->get_next_request () == -1)
-      return -1;
+      {
+        return -1;
+      }
 
   ACE_NOTREACHED (return 0);
 }

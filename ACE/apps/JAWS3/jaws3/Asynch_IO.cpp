@@ -32,7 +32,9 @@ JAWS_Asynch_IO::send ( ACE_HANDLE handle , ACE_Message_Block *mb , JAWS_Event_Co
                                   );
 
       if (completer)
+      {
         completer->output_complete (io_result, act);
+      }
     }
 }
 
@@ -55,7 +57,9 @@ JAWS_Asynch_IO::recv ( ACE_HANDLE handle , ACE_Message_Block *mb , JAWS_Event_Co
                                   );
 
       if (completer)
+      {
         completer->output_complete (io_result, act);
+      }
     }
 }
 
@@ -102,7 +106,9 @@ JAWS_Asynch_IO::transmit ( ACE_HANDLE handle
                                   );
 
       if (completer)
+      {
         completer->output_complete (io_result, act);
+      }
     }
 }
 

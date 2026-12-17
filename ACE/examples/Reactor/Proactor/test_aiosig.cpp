@@ -230,13 +230,19 @@ test_aio_calls ()
     }
 
   if (setup_signal_delivery () < 0)
-    return -1;
+    {
+      return -1;
+    }
 
   if (issue_aio_calls () < 0)
-    return -1;
+    {
+      return -1;
+    }
 
   if (query_aio_completions () < 0)
-    return -1;
+    {
+      return -1;
+    }
 
   return 0;
 }
@@ -276,10 +282,14 @@ int
 main (int, char *[])
 {
   if (test_aio_calls () == 0)
-    printf ("RT SIG test successful:\n"
-            "ACE_POSIX_SIG_PROACTOR should work in this platform\n");
+    {
+      printf ("RT SIG test successful:\n"
+              "ACE_POSIX_SIG_PROACTOR should work in this platform\n");
+    }
   else
-    printf ("RT SIG test failed:\n"
-            "ACE_POSIX_SIG_PROACTOR may not work in this platform\n");
+    {
+      printf ("RT SIG test failed:\n"
+              "ACE_POSIX_SIG_PROACTOR may not work in this platform\n");
+    }
   return 0;
 }

@@ -38,7 +38,9 @@ ACE_LSOCK_CODgram::open (ACE_Addr const &remote,
   ACE_TRACE ("ACE_LSOCK_CODgram::open");
   if (ACE_SOCK_CODgram::open (remote, local, protocol_family,
                               protocol) == -1)
+  {
     return -1;
+  }
   ACE_LSOCK::set_handle (this->get_handle ());
   return 0;
 }

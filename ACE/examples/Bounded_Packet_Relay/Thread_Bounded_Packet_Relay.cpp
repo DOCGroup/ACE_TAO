@@ -46,7 +46,9 @@ Text_Input_Device_Wrapper::modify_device_settings (void *logging)
   packet_count_ = 0;
 
   if (logging)
-    logging_ = *static_cast<int *> (logging);
+    {
+      logging_ = *static_cast<int *> (logging);
+    }
   else
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Text_Input_Device_Wrapper::modify_device_settings: "
@@ -138,7 +140,9 @@ Text_Output_Device_Wrapper::modify_device_settings (void *logging)
   packet_count_ = 0;
 
   if (logging)
-    logging_ = *static_cast<int *> (logging);
+    {
+      logging_ = *static_cast<int *> (logging);
+    }
   else
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Text_Output_Device_Wrapper::modify_device_settings: "
@@ -172,7 +176,9 @@ User_Input_Task::svc ()
     // Call back to the driver's implementation of how to read and
     // parse input.
     if (this->driver_.get_next_request () == -1)
-      break;
+      {
+        break;
+      }
 
   // We are done.
   this->relay_->end_transmission (Bounded_Packet_Relay::CANCELLED);

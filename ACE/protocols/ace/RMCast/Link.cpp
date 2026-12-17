@@ -136,7 +136,9 @@ namespace ACE_RMCast
       }
     }
     else
+    {
       send_ (m);
+    }
 
     // Reliable loop.
     //
@@ -210,7 +212,9 @@ namespace ACE_RMCast
         {
           Lock l (mutex_);
           if (stop_)
+          {
             return;
+          }
         }
 
         if (r == -1)

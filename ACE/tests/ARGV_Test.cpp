@@ -17,10 +17,14 @@ consume_arg (int argc, ACE_TCHAR *argv[])
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
   if (arg_shifter.is_anything_left ())
+  {
     arg_shifter.consume_arg (1);
+  }
   // Once we initialize an arg_shifter, we must iterate through it all!
   while ((arg_shifter.is_anything_left ()))
-    arg_shifter.ignore_arg (1);
+    {
+      arg_shifter.ignore_arg (1);
+    }
 }
 
 static int
@@ -193,7 +197,9 @@ test_argv_quotes ()
   // args
   ACE_ARGV args;
   for (int i = 0; i < argc; ++i)
-    args.add (argv[i]);
+    {
+      args.add (argv[i]);
+    }
   args.add (ACE_TEXT ("'fourth in single quotes'"));
   args.add (ACE_TEXT ("\"fifth in double quotes\""));
   args.add (ACE_TEXT ("sixth without any quotes"));
@@ -218,7 +224,9 @@ test_argv_quotes ()
   // args2
   ACE_ARGV args2;
   for (int i = 0; i < argc; ++i)
-    args2.add (argv[i], true);
+    {
+      args2.add (argv[i], true);
+    }
   args2.add (ACE_TEXT ("'fourth in single quotes'"), true);
   args2.add (ACE_TEXT ("\"fifth in double quotes\""), true);
   args2.add (ACE_TEXT ("sixth without any quotes"), true);

@@ -211,7 +211,9 @@ ACE_TLI_Request_Queue::open (ACE_HANDLE f, int sz)
                                                  T_CALL,
                                                  T_ALL);
       if (item->callp_ == 0)
-        return ACE_INVALID_HANDLE;
+        {
+          return ACE_INVALID_HANDLE;
+        }
     }
 
   this->tail_ = this->alloc ();
@@ -378,7 +380,9 @@ ACE_TLI_Acceptor::open (ACE_Addr const &remote_sap,
         }
     }
   if (res == ACE_INVALID_HANDLE)
-    this->close ();
+    {
+      this->close ();
+    }
   return this->get_handle ();
 }
 
@@ -490,13 +494,19 @@ ACE_TLI_Acceptor::accept (ACE_TLI_Stream &new_tli_sap,
 #endif /* ACE_WIN32 */
                                           );
         if (req->handle_ == ACE_INVALID_HANDLE)
-          res = -1;
+          {
+            res = -1;
+          }
         else
-          res = 0;
+          {
+            res = 0;
+          }
       }
     }
   else
-    res = this->queue_->dequeue (req);
+    {
+      res = this->queue_->dequeue (req);
+    }
 
   if (udata != 0)
     ACE_OS::memcpy ((void *) &req->callp_->udata,
@@ -513,11 +523,17 @@ ACE_TLI_Acceptor::accept (ACE_TLI_Stream &new_tli_sap,
                               req->handle_,
                               req->callp_);
       if (res != -1)
-        break; // Got one!
+        {
+          break; // Got one!
+        }
       else if (t_errno == TLOOK)
-        res = this->handle_async_event (restart, rwf);
+        {
+          res = this->handle_async_event (restart, rwf);
+        }
       else if (restart && t_errno == TSYSERR && errno == EINTR)
-        res = 0;
+        {
+          res = 0;
+        }
     }
 
   if (res == -1)

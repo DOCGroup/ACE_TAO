@@ -155,10 +155,14 @@ create_object (RTPortableServer::POA_ptr poa,
   PortableServer::ObjectId_var id;
 
   if (priority > -1)
-    id = poa->activate_object_with_priority (server_impl,
-                                             priority);
+    {
+      id = poa->activate_object_with_priority (server_impl,
+                                               priority);
+    }
   else
+  {
     id = poa->activate_object (server_impl);
+  }
 
 
   CORBA::Object_var server =
@@ -214,7 +218,9 @@ Task::svc ()
         this->orb_->resolve_initial_references ("RTORB");
       RTCORBA::RTORB_var rt_orb = RTCORBA::RTORB::_narrow (object.in ());
       if (check_for_nil (rt_orb.in (), "RTORB") == -1)
+      {
         return -1;
+      }
 
       // RootPOA.
       object =
@@ -222,7 +228,9 @@ Task::svc ()
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (object.in ());
       if (check_for_nil (root_poa.in (), "RootPOA") == -1)
+      {
         return -1;
+      }
 
       // POAManager.
       PortableServer::POAManager_var poa_manager =
@@ -248,7 +256,9 @@ Task::svc ()
       RTPortableServer::POA_var rt_poa =
         RTPortableServer::POA::_narrow (child_poa.in ());
       if (check_for_nil (rt_poa.in (), "RTPOA") == -1)
+      {
         return -1;
+      }
 
       Test_i server_impl (this->orb_.in ());
 
@@ -258,14 +268,18 @@ Task::svc ()
       result = create_object (rt_poa.in (), this->orb_.in (), &server_impl,
                               -1, ior_output_file1);
       if (result == -1)
+      {
         return -1;
+      }
 
       // Create object 2 (override POA's priority).
       ACE_DEBUG ((LM_DEBUG, "\nActivated object two as "));
       result = create_object (rt_poa.in (), this->orb_.in (), &server_impl,
                               object_priority, ior_output_file2);
       if (result == -1)
+      {
         return -1;
+      }
 
       poa_manager->activate ();
       this->orb_->run ();
@@ -297,7 +311,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Make sure we can support multiple priorities that are required
       // for this test.
       if (!check_supported_priorities (orb.in ()))
+      {
         return 2;
+      }
 
       // Thread Manager for managing task.
       ACE_Thread_Manager thread_manager;

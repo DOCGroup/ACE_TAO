@@ -33,20 +33,28 @@ namespace
   // Retry delay
   if (command_line_params.init_retry_delay_ !=
       result.init_retry_delay_)
-    result.init_retry_delay_ = command_line_params.init_retry_delay_;
+    {
+      result.init_retry_delay_ = command_line_params.init_retry_delay_;
+    }
   else if (client_factory_params.init_retry_delay_ !=
       result.init_retry_delay_)
-    result.init_retry_delay_ = client_factory_params.init_retry_delay_;
+    {
+      result.init_retry_delay_ = client_factory_params.init_retry_delay_;
+    }
 
   // Retry on reply closed limit
   if (command_line_params.forward_on_reply_closed_limit_ !=
       result.forward_on_reply_closed_limit_)
-    result.forward_on_reply_closed_limit_ =
-      command_line_params.forward_on_reply_closed_limit_;
+    {
+      result.forward_on_reply_closed_limit_ =
+        command_line_params.forward_on_reply_closed_limit_;
+    }
   else if (client_factory_params.forward_on_reply_closed_limit_ !=
            result.forward_on_reply_closed_limit_)
-    result.forward_on_reply_closed_limit_ =
-      client_factory_params.forward_on_reply_closed_limit_;
+    {
+      result.forward_on_reply_closed_limit_ =
+        client_factory_params.forward_on_reply_closed_limit_;
+    }
 
   // Forward on exception limits
   retry_limit_calc (TAO::FOE_OBJECT_NOT_EXIST,
@@ -116,7 +124,9 @@ bool
 TAO::Invocation_Retry_State::forward_on_exception_increment (int const ef)
 {
   if (!this->forward_on_exception_limit_used_)
+  {
     return false;
+  }
 
   int count = this->ex_count_map_[ef];
   Invocation_Retry_Params::exception_limit_map_type::const_iterator i =
@@ -159,7 +169,9 @@ void
 TAO::Invocation_Retry_State::sleep_at_starting_profile (TAO_Stub &stub) const
 {
   if (stub.at_starting_profile ())
+  {
     this->sleep ();
+  }
 }
 
 void

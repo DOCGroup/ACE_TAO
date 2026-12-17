@@ -92,7 +92,9 @@ HTTP_Parse_URL::parse_url ()
     p++;
 
   if (*p == '\0')
-    return;
+    {
+      return;
+    }
 
   this->url_path_ = p;
   this->is_cgi (this->url_path_);
@@ -150,20 +152,28 @@ HTTP_Parse_URL::parse_host (char *&p)
           if (colon1 == nullptr)
             {
               if (at != nullptr && colon2 == nullptr)
-                colon2 = q;
+                {
+                  colon2 = q;
+                }
               else
+              {
                 colon1 = q;
+              }
             }
           else
             {
               if (at != nullptr && colon2 == nullptr)
+              {
                 colon2 = q;
+              }
             }
         }
       if (*q == '@')
         {
           if (at == nullptr)
+          {
             at = q;
+          }
         }
       q++;
     }
@@ -172,14 +182,18 @@ HTTP_Parse_URL::parse_host (char *&p)
   if (at == nullptr && colon1 == nullptr)
     {
       if (*p != '\0' && *p != '/')
-        this->host_ = p;
+        {
+          this->host_ = p;
+        }
     }
 
   // no user, port
   else if (at == nullptr && colon1 != nullptr)
     {
       if (p != colon1)
+      {
         this->host_ = p;
+      }
       *colon1++ = '\0';
       this->port_ = ACE_OS::atoi (colon1);
     }
@@ -190,7 +204,9 @@ HTTP_Parse_URL::parse_host (char *&p)
       this->user_ = p;
       *at++ = '\0';
       if (*at != '\0' && *at != '/')
-        this->host_ = at;
+        {
+          this->host_ = at;
+        }
     }
 
   // user, no passwd, port
@@ -199,7 +215,9 @@ HTTP_Parse_URL::parse_host (char *&p)
       this->user_ = p;
       *at++ = '\0';
       if (at != colon2)
+      {
         this->host_ = at;
+      }
       *colon2++ = '\0';
       this->port_ = ACE_OS::atoi (colon2);
     }
@@ -212,7 +230,9 @@ HTTP_Parse_URL::parse_host (char *&p)
       this->passwd_ = colon1;
       *at++ = '\0';
       if (*at != '\0')
-        this->host_ = at;
+        {
+          this->host_ = at;
+        }
     }
 
   // user, passwd, and port
@@ -223,7 +243,9 @@ HTTP_Parse_URL::parse_host (char *&p)
       this->passwd_ = colon1;
       *at++ = '\0';
       if (at != colon2)
+      {
         this->host_ = at;
+      }
       *colon2++ = '\0';
       this->port_ = ACE_OS::atoi (colon2);
     }
@@ -246,7 +268,9 @@ HTTP_Parse_URL::set_port_from_scheme ()
   if (std::strcmp (this->scheme_, "ftp") == 0)
     {
       if (this->port_ == -1)
+      {
         this->port_ = 21;
+      }
       if (this->user_ == nullptr)
         {
           this->user_ = "anonymous";
@@ -258,7 +282,9 @@ HTTP_Parse_URL::set_port_from_scheme ()
   else if (std::strcmp (this->scheme_, "http") == 0)
     {
       if (this->port_ == -1)
+      {
         this->port_ = 80;
+      }
     }
 }
 

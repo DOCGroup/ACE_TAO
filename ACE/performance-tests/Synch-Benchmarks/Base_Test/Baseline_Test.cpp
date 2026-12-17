@@ -48,7 +48,9 @@ Baseline_Test_Base::parse_args (int argc, ACE_TCHAR *argv[])
                                "%d is not a valid value for iteration\n",
                                tmp), -1);
           else
-            this->iteration_ = static_cast<size_t> (tmp);
+            {
+              this->iteration_ = static_cast<size_t> (tmp);
+            }
         }
         break;
 
@@ -186,9 +188,13 @@ int
 Baseline_Test::run_test ()
 {
   if (baseline_options.test_try_lock ())
-    return this->current_test_->test_try_lock ();
+    {
+      return this->current_test_->test_try_lock ();
+    }
   else
-    return this->current_test_->test_acquire_release ();
+    {
+      return this->current_test_->test_acquire_release ();
+    }
 }
 
 int

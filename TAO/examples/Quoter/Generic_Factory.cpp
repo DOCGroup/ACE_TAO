@@ -24,7 +24,9 @@ Quoter_Generic_Factory_Server::~Quoter_Generic_Factory_Server ()
       generic_Factory_Name[0].id = CORBA::string_dup ("IDL_Quoter");
       generic_Factory_Name[1].id = CORBA::string_dup ("Quoter_Generic_Factory");
       if (!CORBA::is_nil (this->quoterNamingContext_var_.in ()))
+      {
         this->quoterNamingContext_var_->unbind (generic_Factory_Name);
+      }
     }
   catch (CORBA::SystemException const &sysex)
     {

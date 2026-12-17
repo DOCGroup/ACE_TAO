@@ -34,7 +34,9 @@ TAO_Exclusive_TMS::request_id ()
 
   if ((bidir_flag == 1 && ACE_ODD (this->request_id_generator_))
        || (bidir_flag == 0 && ACE_EVEN (this->request_id_generator_)))
-    ++this->request_id_generator_;
+    {
+      ++this->request_id_generator_;
+    }
 
   if (TAO_debug_level > 4)
     TAOLIB_DEBUG ((LM_DEBUG,
@@ -112,7 +114,9 @@ TAO_Exclusive_TMS::unbind_dispatcher (CORBA::ULong request_id)
     this->claim_dispatcher (request_id, "unbind_dispatcher");
 
   if (!rd)
-    return -1;
+    {
+      return -1;
+    }
 
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, -1);
   this->idle_state_.unbind ();

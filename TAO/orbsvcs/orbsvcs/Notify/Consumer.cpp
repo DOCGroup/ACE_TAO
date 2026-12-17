@@ -694,10 +694,14 @@ TAO_Notify_Consumer::dispatch_updates_i (CosNotification::EventTypeSeq const& ad
     {
       this->have_not_yet_verified_publish_ = false; // no need to check again
       if (! this->publish_->_is_a ("IDL:omg.org/CosNotifyComm/NotifyPublish:1.0"))
+      {
         this->publish_ = CosNotifyComm::NotifyPublish::_nil();
+      }
     }
   if (! CORBA::is_nil (this->publish_.in ()))
+  {
     this->publish_->offer_change (added, removed);
+  }
 }
 
 TAO_SYNCH_MUTEX*
@@ -750,9 +754,13 @@ TAO_Notify_Consumer::is_alive (bool allow_nil_consumer)
     // check should return true so it will be validated in
     // next period.
     if (allow_nil_consumer)
-      return true;
+      {
+        return true;
+      }
     else
-      return status;
+      {
+        return status;
+      }
   }
 
   CORBA::PolicyList policy_list;
@@ -793,18 +801,24 @@ TAO_Notify_Consumer::is_alive (bool allow_nil_consumer)
           : now - last_ping_.value () >= TAO_Notify_PROPERTIES::instance()->validate_client_delay ());
       }
       else
-        do_liveliness_check =
-          now - last_ping_.value () >= TAO_Notify_PROPERTIES::instance()->validate_client_interval ();
+        {
+          do_liveliness_check =
+            now - last_ping_.value () >= TAO_Notify_PROPERTIES::instance()->validate_client_interval ();
+        }
 
       if (CORBA::is_nil (rtt_obj_.in ()))
-        status = false;
+        {
+          status = false;
+        }
       else if (do_liveliness_check || allow_nil_consumer)
         {
           last_ping_ = now;
           status = !rtt_obj_->_non_existent ();
         }
       else
-        status = true;
+        {
+          status = true;
+        }
     }
   catch (CORBA::TIMEOUT const&)
     {

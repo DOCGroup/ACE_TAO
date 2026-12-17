@@ -182,7 +182,9 @@ JAWS_Pipeline_Done_Task::put (ACE_Message_Block *mb, ACE_Time_Value *)
   data->io_handler (nullptr);
 
   if (handler)
+  {
     handler->done ();
+  }
 
   // hack, let Concurrency know we are done.
   return -2;

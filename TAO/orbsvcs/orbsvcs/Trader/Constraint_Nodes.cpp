@@ -76,7 +76,9 @@ TAO_Binary_Constraint::accept (TAO_Constraint_Visitor* visitor)
     return_value = -1;
 
   if (dispatch_table[offset] != nullptr)
+  {
     return_value = dispatch_table[offset] (visitor, this);
+  }
 
   return return_value;
 }
@@ -337,7 +339,9 @@ TAO_Literal_Constraint (CORBA::Any* any)
           this->op_.integer_ = static_cast<CORBA::LongLong> (sh);
         }
       else
+      {
         any_ref >>= this->op_.integer_;
+      }
       break;
     case TAO_UNSIGNED:
       this->op_.uinteger_ = 0;
@@ -354,7 +358,9 @@ TAO_Literal_Constraint (CORBA::Any* any)
           this->op_.uinteger_ = static_cast<CORBA::ULongLong> (sh);
         }
       else
+      {
         any_ref >>= this->op_.uinteger_;
+      }
       break;
     case TAO_DOUBLE:
       if (corba_type == CORBA::tk_float)
@@ -364,7 +370,9 @@ TAO_Literal_Constraint (CORBA::Any* any)
           this->op_.double_ = (CORBA::Double) fl;
         }
       else
+      {
         (*any) >>= this->op_.double_;
+      }
       break;
     case TAO_BOOLEAN:
       {
@@ -442,17 +450,23 @@ TAO_Literal_Constraint::operator CORBA::ULongLong () const
   CORBA::ULongLong return_value = 0;
 
   if (this->type_ == TAO_UNSIGNED)
-    return_value = this->op_.uinteger_;
+    {
+      return_value = this->op_.uinteger_;
+    }
   else if (this->type_ == TAO_SIGNED)
-    return_value =
-      (this->op_.integer_ > 0) ?
-        static_cast<CORBA::ULongLong> (this->op_.integer_) : 0;
+    {
+      return_value =
+        (this->op_.integer_ > 0) ?
+          static_cast<CORBA::ULongLong> (this->op_.integer_) : 0;
+    }
   else if (this->type_ == TAO_DOUBLE)
-    return_value =
-      (this->op_.double_ > 0) ?
-      ((this->op_.double_ > static_cast<CORBA::Double>(ACE_UINT64_MAX)) ?
-       ACE_UINT64_MAX :
-       static_cast<CORBA::ULongLong> (this->op_.double_)) : 0;
+    {
+      return_value =
+        (this->op_.double_ > 0) ?
+        ((this->op_.double_ > static_cast<CORBA::Double>(ACE_UINT64_MAX)) ?
+         ACE_UINT64_MAX :
+         static_cast<CORBA::ULongLong> (this->op_.double_)) : 0;
+    }
 
   return return_value;
 }
@@ -462,20 +476,26 @@ TAO_Literal_Constraint::operator CORBA::LongLong () const
   CORBA::LongLong return_value = 0;
 
   if (this->type_ == TAO_SIGNED)
-    return_value = this->op_.integer_;
+    {
+      return_value = this->op_.integer_;
+    }
   else if (this->type_ == TAO_UNSIGNED)
-    return_value =
-      (this->op_.uinteger_ > static_cast<CORBA::ULongLong> (ACE_INT64_MAX)) ?
-      ACE_INT64_MAX : static_cast<CORBA::LongLong> (this->op_.uinteger_);
+    {
+      return_value =
+        (this->op_.uinteger_ > static_cast<CORBA::ULongLong> (ACE_INT64_MAX)) ?
+        ACE_INT64_MAX : static_cast<CORBA::LongLong> (this->op_.uinteger_);
+    }
   else if (this->type_ == TAO_DOUBLE)
-    return_value  =
-      (this->op_.double_ > 0) ?
-      ((this->op_.double_ > static_cast<CORBA::Double>(ACE_INT64_MAX)) ?
-       ACE_INT64_MAX :
-       static_cast<CORBA::LongLong> (this->op_.double_)) :
-    ((this->op_.double_ < ACE_INT64_MIN) ?
-     ACE_INT64_MIN :
-     static_cast<CORBA::LongLong> (this->op_.double_));
+    {
+      return_value  =
+        (this->op_.double_ > 0) ?
+        ((this->op_.double_ > static_cast<CORBA::Double>(ACE_INT64_MAX)) ?
+         ACE_INT64_MAX :
+         static_cast<CORBA::LongLong> (this->op_.double_)) :
+      ((this->op_.double_ < ACE_INT64_MIN) ?
+       ACE_INT64_MIN :
+       static_cast<CORBA::LongLong> (this->op_.double_));
+    }
 
   return return_value;
 }
@@ -485,7 +505,9 @@ TAO_Literal_Constraint::operator CORBA::Double () const
   CORBA::Double return_value = 0.0;
 
   if (this->type_ == TAO_DOUBLE)
-    return_value = this->op_.double_;
+    {
+      return_value = this->op_.double_;
+    }
   else if (this->type_ == TAO_SIGNED)
     return_value = (CORBA::Double) this->op_.integer_;
   else if (this->type_ == TAO_UNSIGNED)
@@ -561,7 +583,9 @@ TAO_Literal_Constraint::comparable_type (CORBA::TypeCode_ptr type)
         // Since this is a "top level try block, no need to check again.
 
         if (kind == CORBA::tk_sequence)
+        {
           return_value = TAO_SEQUENCE;
+        }
       }
     break;
     default:
@@ -794,7 +818,9 @@ operator/ (TAO_Literal_Constraint const& left,
     case TAO_SIGNED:
       {
         if (static_cast<CORBA::LongLong> (right) == 0)
+        {
           return TAO_Literal_Constraint (static_cast<CORBA::LongLong> (0));
+        }
 
         CORBA::LongLong result = static_cast<CORBA::LongLong> (left) /
                                  static_cast<CORBA::LongLong> (right);
@@ -803,7 +829,9 @@ operator/ (TAO_Literal_Constraint const& left,
     case TAO_UNSIGNED:
       {
         if (static_cast<CORBA::ULongLong> (right) == 0)
+        {
           return TAO_Literal_Constraint (static_cast<CORBA::ULongLong> (0));
+        }
 
         CORBA::ULongLong result = static_cast<CORBA::ULongLong> (left) /
                                   static_cast<CORBA::ULongLong> (right);
@@ -851,9 +879,13 @@ TAO_Literal_Constraint::widest_type (TAO_Literal_Constraint const& left,
   if (right_type != left_type)
     {
       if (right_type > left_type)
-        return_value = right_type;
+        {
+          return_value = right_type;
+        }
       else
+      {
         return_value = left_type;
+      }
     }
 
   return return_value;
@@ -867,19 +899,33 @@ TAO_Literal_Constraint::copy (TAO_Literal_Constraint const& lit)
 
   this->type_ = lit.type_;
   if (this->type_ == TAO_STRING)
-    this->op_.str_ = CORBA::string_dup (lit.op_.str_);
+    {
+      this->op_.str_ = CORBA::string_dup (lit.op_.str_);
+    }
   else if (this->type_ == TAO_DOUBLE)
-    this->op_.double_ = lit.op_.double_;
+    {
+      this->op_.double_ = lit.op_.double_;
+    }
   else if (this->type_ == TAO_UNSIGNED)
-    this->op_.uinteger_ = lit.op_.uinteger_;
+    {
+      this->op_.uinteger_ = lit.op_.uinteger_;
+    }
   else if (this->type_ == TAO_SIGNED)
-    this->op_.integer_ = lit.op_.integer_;
+    {
+      this->op_.integer_ = lit.op_.integer_;
+    }
   else if (this->type_ == TAO_BOOLEAN)
-    this->op_.bool_ = lit.op_.bool_;
+    {
+      this->op_.bool_ = lit.op_.bool_;
+    }
   else if (this->type_ == TAO_SEQUENCE)
-    this->op_.any_ = lit.op_.any_;
+    {
+      this->op_.any_ = lit.op_.any_;
+    }
   else
+  {
     type_ = TAO_UNKNOWN;
+  }
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

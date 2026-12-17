@@ -45,7 +45,9 @@ ACE_UPIPE_Connector::connect (ACE_UPIPE_Stream &new_stream,
                                               flags, perms);
 
   if (handle == ACE_INVALID_HANDLE)
-    return -1;
+    {
+      return -1;
+    }
 #if !defined (ACE_WIN32)
   else if (ACE_OS::isastream (handle) != 1)
     return -1;
@@ -88,7 +90,9 @@ ACE_UPIPE_Connector::connect (ACE_UPIPE_Stream &new_stream,
         // conserve handles.  Note that we don't need the SPIPE
         // connection anymore since we're linked via the Message_Queue
         // now.
-        new_stream.ACE_SPIPE::close ();
+        {
+          new_stream.ACE_SPIPE::close ();
+        }
       return static_cast<int> (result);
     }
 }

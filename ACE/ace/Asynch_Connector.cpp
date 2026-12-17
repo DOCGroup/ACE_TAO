@@ -100,9 +100,11 @@ ACE_Asynch_Connector<HANDLER>::handle_connect (ACE_Asynch_Connect::Result const 
   ACE_INET_Addr remote_address;
   if (!error &&
       (this->validate_new_connection_ || this->pass_addresses_))
-    this->parse_address (result,
-                         remote_address,
-                         local_address);
+    {
+      this->parse_address (result,
+                           remote_address,
+                           local_address);
+    }
 
   // Call validate_connection even if there was an error - it's the only
   // way the application can learn the connect disposition.
@@ -134,12 +136,16 @@ ACE_Asynch_Connector<HANDLER>::handle_connect (ACE_Asynch_Connect::Result const 
 
       // Pass the addresses
       if (this->pass_addresses_)
-        new_handler->addresses (remote_address,
-                                local_address);
+        {
+          new_handler->addresses (remote_address,
+                                  local_address);
+        }
 
       // Pass the ACT
       if (result.act () != nullptr)
-        new_handler->act (result.act ());
+        {
+          new_handler->act (result.act ());
+        }
 
       // Set up the handler's new handle value
       new_handler->handle (result.connect_handle ());

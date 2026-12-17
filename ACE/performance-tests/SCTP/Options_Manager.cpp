@@ -125,11 +125,17 @@ Options_Manager::Options_Manager(int argc, ACE_TCHAR **argv, ACE_TCHAR const * c
           case 't':{
             ACE_TCHAR const * const str = get_opt->opt_arg ();
             if (!ACE_OS::strcmp (str, ACE_TEXT ("tcp")))
-              test_transport_protocol = IPPROTO_TCP;
+              {
+                test_transport_protocol = IPPROTO_TCP;
+              }
             else if (!ACE_OS::strcmp (str, ACE_TEXT ("sctp")))
-              test_transport_protocol = IPPROTO_SCTP;
+              {
+                test_transport_protocol = IPPROTO_SCTP;
+              }
             else
-              test_transport_protocol = -1;
+              {
+                test_transport_protocol = -1;
+              }
             break;
           }
           case 'm':

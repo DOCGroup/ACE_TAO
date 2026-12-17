@@ -87,7 +87,9 @@ File_Manager::open_passwd_file ()
         char *cp = ACE_OS::strchr (pwent->pw_gecos, ',');
 
         if (cp != nullptr)
+        {
           *cp = '\0';
+        }
 
         ACE_OS::fprintf (fp,
                          "%-8.8s %s\n",
@@ -140,7 +142,9 @@ File_Manager::open_friends_file (char const *filename)
   // Do the mmap'ing.
 
   if (this->mmap_.map (pathname) == -1)
+  {
     return -1;
+  }
 
   this->buffer_ptr = (char *) this->mmap_.addr ();
 
@@ -158,7 +162,9 @@ File_Manager::open_friends_file (char const *filename)
 
           // Skip consecutive newlines.
         while (cp[-1] == '\n')
-          --cp;
+          {
+            --cp;
+          }
       }
 
   return this->number_of_friends;

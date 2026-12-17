@@ -192,7 +192,9 @@ ACE_THR_FUNC_RETURN CLD_Handler::forward () {
   }
 
   if (message_index > 0)
+  {
     this->send (chunk, message_index);
+  }
 
   msg_queue_.close ();
   no_sigpipe.restore_action (SIGPIPE, original_action);
@@ -240,7 +242,9 @@ int CLD_Acceptor::open (CLD_Handler *handler,
   if (acceptor_.open (local_addr) == -1
       || reactor ()->register_handler
            (this, ACE_Event_Handler::ACCEPT_MASK) == -1)
+  {
     return -1;
+  }
   return 0;
 }
 
@@ -254,7 +258,9 @@ int CLD_Acceptor::handle_input (ACE_HANDLE) {
              (peer_stream.get_handle (),
               handler_,
               ACE_Event_Handler::READ_MASK) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else return 0;
 }
 
@@ -270,7 +276,9 @@ int CLD_Connector::connect
   ACE_SOCK_Connector connector;
 
   if (connector.connect (handler->peer (), remote_addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else if (handler->open (this) == -1)
   { handler->handle_close (); return -1; }
   handler_ = handler;
@@ -289,7 +297,9 @@ int CLD_Connector::reconnect () {
     if (i > 0) ACE_OS::sleep (timeout);
     if (connector.connect (handler_->peer (), remote_addr_,
                            std::addressof (timeout)) == -1)
+    {
       timeout *= 2; // Exponential backoff.
+    }
     else {
       int bufsiz = ACE_DEFAULT_MAX_SOCKET_BUFSIZ;
       handler_->peer ().set_option (SOL_SOCKET, SO_SNDBUF,
@@ -357,7 +367,9 @@ int Client_Logging_Daemon::init (int argc, ACE_TCHAR *argv[]) {
   ACE_INET_Addr sld_addr (sld_port, sld_host);
 
   if (acceptor_.open (&handler_, cld_addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else if (connector_.connect (&handler_, sld_addr) == -1)
     {
       acceptor_.handle_close ();

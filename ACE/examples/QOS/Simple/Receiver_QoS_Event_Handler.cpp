@@ -64,7 +64,9 @@ Receiver_QoS_Event_Handler::handle_input (ACE_HANDLE)
       return 0;
     }
   else
-    return -1;
+    {
+      return -1;
+    }
 }
 
 // Called when there is a QoS Event.

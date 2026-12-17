@@ -215,7 +215,9 @@ Scheduler::svc ()
       ACE_DEBUG ((LM_DEBUG, " (%t) calling method object\n"));
       // Call it.
       if (mo->call () == -1)
+      {
         break;
+      }
       // Smart pointer destructor automatically deletes mo.
     }
 
@@ -282,7 +284,9 @@ ACE_Future<u_long>
 Scheduler::work (u_long newparam, int newcount)
 {
   if (this->scheduler_)
-    return this->scheduler_->work (newparam, newcount);
+    {
+      return this->scheduler_->work (newparam, newcount);
+    }
   else
     {
       ACE_Future<u_long> new_future;

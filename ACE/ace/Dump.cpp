@@ -102,7 +102,9 @@ ACE_ODB::register_object (ACE_Dumpable const *dumper)
   for (i = 0; i < this->current_size_; i++)
     {
       if (this->object_table_[i].this_ == nullptr)
-        slot = i;
+        {
+          slot = i;
+        }
       else if (this->object_table_[i].this_ == dumper->this_)
         {
           slot = i;
@@ -128,7 +130,9 @@ ACE_ODB::remove_object (void const *this_ptr)
   for (i = 0; i < this->current_size_; i++)
     {
       if (this->object_table_[i].this_ == this_ptr)
+      {
         break;
+      }
     }
 
   if (i < this->current_size_)

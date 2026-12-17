@@ -26,7 +26,9 @@ int
 Mem_Map_Stream::get_char ()
 {
   if (this->eof () && this->grow_file_and_remap () == -1)
-    return EOF;
+    {
+      return EOF;
+    }
 
   return *this->get_pos_++;
 }
@@ -48,7 +50,9 @@ Mem_Map_Stream::peek_char (size_t offset)
   // We may need to iterate if the size of <n> is large.
   while (this->get_pos_ + offset >= this->end_of_mapping_plus1_)
     if (this->grow_file_and_remap () == -1)
-      return EOF;
+      {
+        return EOF;
+      }
 
   return this->get_pos_[offset];
 }
@@ -63,7 +67,9 @@ char const *
 Mem_Map_Stream::recv (size_t &len)
 {
   if (this->eof () && this->grow_file_and_remap () == -1)
+  {
     return nullptr;
+  }
 
 
   char const *s = this->recv_pos_;
@@ -86,7 +92,9 @@ Mem_Map_Stream::peek_str (size_t offset,
   // We will iterate if the size of <offset> is large.
   while (this->get_pos_ + (offset + size) > this->end_of_mapping_plus1_)
     if (this->grow_file_and_remap () == -1)
-      return nullptr;
+      {
+        return nullptr;
+      }
 
   return &this->get_pos_[offset];
 }
@@ -116,7 +124,9 @@ Mem_Map_Stream::seek (ACE_OFF_T offset, int whence)
   // Make sure that the backing store will cover this.
   while (this->get_pos_ > this->end_of_mapping_plus1_)
     if (this->grow_file_and_remap () == -1)
-      return (ACE_OFF_T) -1;
+      {
+        return (ACE_OFF_T) -1;
+      }
 
   this->recv_pos_ = this->get_pos_;
   return
@@ -198,7 +208,9 @@ Mem_Map_Stream::grow_file_and_remap ()
       return -1;
     }
   else if (n == 0)
-    return -1;
+    {
+      return -1;
+    }
   else if (ACE::write_n (this->mem_map_.handle (), buf, n) != n)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "%p\n",

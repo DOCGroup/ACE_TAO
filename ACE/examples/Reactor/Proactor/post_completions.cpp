@@ -248,9 +248,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Use RTMIN and RTMAX Proactor alternatively, to post
       // completions.
       if (ri % 2)
-        proactor = &proactor1;
+        {
+          proactor = &proactor1;
+        }
       else
+      {
         proactor = &proactor2;
+      }
       if (result_objects [ri]->post_completion (proactor->implementation ())
           == -1)
         ACE_ERROR_RETURN ((LM_ERROR,
