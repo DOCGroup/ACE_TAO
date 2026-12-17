@@ -18,7 +18,7 @@ TAO_RTScheduler_Current::~TAO_RTScheduler_Current () = default;
 u_long
 TAO_DTId_Hash::operator () (IdType const &id) const
 {
-  return ACE::hash_pjw ((char const *) id.get_buffer (),
+  return ACE::hash_pjw (reinterpret_cast<char const *> (id.get_buffer ()),
                         id.length ());
 }
 

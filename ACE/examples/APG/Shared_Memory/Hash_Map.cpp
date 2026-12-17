@@ -27,7 +27,7 @@ HASH_MAP* smap (ALLOCATOR *shmem_allocator)
 {
   void *db {};
   if (shmem_allocator->find (MAP_NAME, db) == 0)
-    return (HASH_MAP *) db;
+    return static_cast<HASH_MAP *> (db);
   size_t hash_table_size = sizeof (HASH_MAP);
   void *hash_map = shmem_allocator->malloc (hash_table_size);
   if (hash_map == nullptr)
@@ -42,7 +42,7 @@ HASH_MAP* smap (ALLOCATOR *shmem_allocator)
       shmem_allocator->remove ();
       return nullptr;
     }
-  return (HASH_MAP*)hash_map;
+  return static_cast<HASH_MAP *> (hash_map);
 }
 // Listing 2
 // Listing 6 code/ch17

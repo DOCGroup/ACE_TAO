@@ -61,7 +61,7 @@ TAO_Notify_Lanes_Supplier::run ()
       opt.length (1);
 
       CORBA::Any buffer;
-      buffer <<= (CORBA::Short) thread_priority;
+      buffer <<= static_cast<CORBA::Short> (thread_priority);
 
       opt[0].name = CORBA::string_dup (CosNotification::Priority);
       opt[0].value = buffer;

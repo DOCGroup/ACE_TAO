@@ -143,19 +143,19 @@ static void TestUnsignedInteger32()
    delete u8;
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) u1(\"\") [%u]\n",
-    (unsigned long)u1));
+    static_cast<unsigned long> (u1)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) u2(\"%u\") [%u]\n",
-    l, (unsigned long)u2));
+    l, static_cast<unsigned long> (u2)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) u3(\"%u\") [%u]\n",
-    nl, (unsigned long)u3));
+    nl, static_cast<unsigned long> (u3)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) u4(\"%u\") [%u]\n",
-    ul, (unsigned long)u4));
+    ul, static_cast<unsigned long> (u4)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) u5(\"%u\") [%u]\n",
-    i, (unsigned long)u5));
+    i, static_cast<unsigned long> (u5)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) u6(\"%u\") [%u]\n",
-    ni, (unsigned long)u6));
+    ni, static_cast<unsigned long> (u6)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) u7(\"%u\") [%u]\n",
-    ui, (unsigned long)u7));
+    ui, static_cast<unsigned long> (u7)));
 
  // assignent
   u1 = u2;  // obj

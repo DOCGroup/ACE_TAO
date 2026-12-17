@@ -285,7 +285,7 @@ TAO_Notify_Constraint_Visitor::visit_union_pos (ETCL_Union_Pos *union_pos)
           }
         case ETCL_STRING:
           {
-            char const *name = (char const *) disc_val;
+            char const *name = static_cast<char const *> (disc_val);
             CORBA::ULong count = tc->member_count ();
 
             const char *member_name = nullptr;
@@ -1087,8 +1087,8 @@ TAO_Notify_Constraint_Visitor::visit_twiddle (ETCL_Binary_Expr *binary)
           TAO_ETCL_Literal_Constraint right;
           this->queue_.dequeue_head (right);
           CORBA::Boolean result =
-            (ACE_OS::strstr ((char const *) right,
-                             (char const *) left) != nullptr);
+            (ACE_OS::strstr (static_cast<char const *> (right),
+                             static_cast<char const *> (left)) != nullptr);
           this->queue_.enqueue_head (TAO_ETCL_Literal_Constraint (result));
           return_value = 0;
         }

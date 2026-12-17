@@ -43,7 +43,7 @@ Thread_Pool::shutdown ()
                   i + 1));
       ACE_Message_Block *mb1 {};
       ACE_NEW_RETURN (mb1,
-                      ACE_Message_Block ((char*) Test::Echo::_nil ()),
+                      ACE_Message_Block (reinterpret_cast<char *> (Test::Echo::_nil ())),
                       -1);
       mb1->length (0);
 
@@ -63,7 +63,7 @@ Thread_Pool::shutdown ()
 int
 Thread_Pool::put (Test::Echo_ptr echoptr)
 {
-  char * charData = (char *) Test::Echo::_duplicate (echoptr);
+  char * charData = reinterpret_cast<char *> (Test::Echo::_duplicate (echoptr));
 
   ACE_Message_Block *mb {};
   ACE_NEW_RETURN(mb, ACE_Message_Block(charData), -1);
@@ -120,7 +120,7 @@ Thread_Pool::svc ()
         }
 #endif
 
-      Test::Echo_var echo = (Test::Echo_ptr)mb->base();
+      Test::Echo_var echo = reinterpret_cast<Test::Echo_ptr> (mb->base());
 
       mb->release ();
 

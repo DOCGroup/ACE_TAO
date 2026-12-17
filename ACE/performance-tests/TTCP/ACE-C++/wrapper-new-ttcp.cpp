@@ -381,7 +381,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
               if (p && connection_stream.set_option (p->p_proto,
                                                     TCP_NODELAY,
-                                                    (char *)& one,
+                                                    reinterpret_cast<char *> (& one),
                                                     sizeof (one)))
                 err ("setsockopt: nodelay");
               mes ("nodelay");
@@ -396,7 +396,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             {
               if (connection_stream.set_option (SOL_SOCKET,
                                                 SO_SNDBUF,
-                                                (char *) &sockbufsize,
+                                                reinterpret_cast<char *> (&sockbufsize),
                                                 sizeof sockbufsize) == -1)
                 err ("acceptor_factory.set_option");
               mes ("sndbuf");
@@ -413,7 +413,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             {
               if (connection_stream.set_option (SOL_SOCKET,
                                                 SO_RCVBUF,
-                                                (char *) &sockbufsize,
+                                                reinterpret_cast<char *> (&sockbufsize),
                                                 sizeof sockbufsize) == -1)
                 err ("acceptor_factory.set_option");
               mes ("rcvbuf");

@@ -81,7 +81,7 @@ ACE_TkReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
 void
 ACE_TkReactor::TimerCallbackProc (ClientData cd)
 {
-  ACE_TkReactor *self = (ACE_TkReactor *) cd;
+  ACE_TkReactor *self = static_cast<ACE_TkReactor *> (cd);
   self->timeout_ = nullptr;
 
   // Deal with any timer events
@@ -237,7 +237,7 @@ ACE_TkReactor::register_handler_i (ACE_HANDLE handle,
                               -1);
               callback->reactor_ = this;
               callback->handle_ = handle;
-              ::Tk_CreateFileHandler ((int) handle,
+              ::Tk_CreateFileHandler (static_cast<int> (handle),
                                       condition,
                                       InputCallbackProc,
                                       (ClientData) callback);
@@ -259,7 +259,7 @@ ACE_TkReactor::register_handler_i (ACE_HANDLE handle,
       callback->reactor_ = this;
       callback->handle_ = handle;
 
-      ::Tk_CreateFileHandler ((int) handle,
+      ::Tk_CreateFileHandler (static_cast<int> (handle),
                               condition,
                               InputCallbackProc,
                               (ClientData) callback);

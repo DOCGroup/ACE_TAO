@@ -988,7 +988,7 @@ client (void *arg)
 static ACE_THR_FUNC_RETURN
 server (void *arg)
 {
-  ACCEPTOR *acceptor = (ACCEPTOR *) arg;
+  ACCEPTOR *acceptor = static_cast<ACCEPTOR *> (arg);
   ACE_INET_Addr cli_addr;
   ACE_TCHAR peer_host[MAXHOSTNAMELEN];
   ACE_Time_Value const tv (ACE_DEFAULT_TIMEOUT);

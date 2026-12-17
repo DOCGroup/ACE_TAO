@@ -61,7 +61,7 @@ static void TestGenAddr()
   GenAddress ga8(ip); // Address conversion
   ACE_ASSERT(ga8.valid() == 1);
 
-  char const *ptr = (char const *)ga8;
+  char const *ptr = static_cast<char const *> (ga8);
 
   ACE_ASSERT(ga1 != 0);
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) GenAddress:ga1(\"1.2.3.4\") [%s]\n",
@@ -180,7 +180,7 @@ static void TestIpAddress()
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) IpAddress:ia3.resolve_hostname()(\"localhost\") [%s]\n",
     ptr));
 
-   ptr = (char const *)ia5;
+   ptr = static_cast<char const *> (ia5);
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) IpAddress:(const char *)(\"255.255.255.255\") [%s]\n",
     ptr));
 
@@ -248,7 +248,7 @@ static void TestNetbiosAddress()
 
   n1 = n4;
   ACE_ASSERT(n1 == n4);
-  ACE_ASSERT(std::strcmp((char const *)n1, (char const *)n4) == 0);
+  ACE_ASSERT(std::strcmp(static_cast<char const *> (n1), static_cast<char const *> (n4)) == 0);
 
   n1.set_service_type(nb_server);
   ACE_ASSERT(nb_server == n1.get_service_type());
@@ -345,7 +345,7 @@ static void TestIpxAddress()
   ACE_ASSERT(mac.valid() == 1);
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) IpxAddress:xa4:get_hostid(\"01:23:45:67:89:ab\") [%s]\n", mac.to_string()));
 
-  char const *ptr = (char const *)xa7;
+  char const *ptr = static_cast<char const *> (xa7);
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) IpxAddress:xa7-ptr(\"01234567-012345-6789AB\") [%s]\n", ptr));
 }
 
@@ -412,7 +412,7 @@ static void TestMacAddress()
     ma4.to_string()));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) MacAddress:ma5(\"\") [%s]\n",
     ma5.to_string()));
-  char const * ptr = (char const *)ma5;
+  char const * ptr = static_cast<char const *> (ma5);
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) MacAddress:ma5(\"\") [%s]\n",
     ptr));
 
@@ -512,7 +512,7 @@ static void TestUdpAddress()
   ua1.set_port(333);
   ACE_ASSERT(ua1.get_port() == 333);
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) UdpAddress:ua1.set_port()(\"333\") [%s]\n",
-    (char const *)ua1));
+    static_cast<char const *> (ua1)));
 }
 
 int

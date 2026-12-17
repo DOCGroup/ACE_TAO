@@ -316,7 +316,7 @@ Notifier_i::push (Event_Comm::Event const &event)
 {
   ACE_DEBUG ((LM_DEBUG,
               "in Notifier_i::send_notification = %s\n",
-              (char const *) event.tag_));
+              static_cast<char const *> (event.tag_)));
   MAP_ITERATOR mi (this->map_);
   int count = 0;
 
@@ -343,7 +343,7 @@ Notifier_i::push (Event_Comm::Event const &event)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "string %s matched regexp \"%s\" for client %x\n",
-                      (char const *) event.tag_,
+                      static_cast<char const *> (event.tag_),
                       me->int_id_->criteria (),
                       consumer_ref));
           try

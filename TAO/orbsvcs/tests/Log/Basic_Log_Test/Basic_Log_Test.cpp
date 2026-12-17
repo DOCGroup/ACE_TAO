@@ -587,11 +587,11 @@ BasicLog_Test::test_week_mask ()
 
   masks[0].intervals.length(1);
 
-  masks[0].intervals[0].start.hour = (CORBA::Short) 13;
+  masks[0].intervals[0].start.hour = static_cast<CORBA::Short> (13);
 
-  masks[0].intervals[0].start.minute = (CORBA::Short) 30;
-  masks[0].intervals[0].stop.hour = (CORBA::Short) 14;
-  masks[0].intervals[0].stop.minute = (CORBA::Short) 30;
+  masks[0].intervals[0].start.minute = static_cast<CORBA::Short> (30);
+  masks[0].intervals[0].stop.hour = static_cast<CORBA::Short> (14);
+  masks[0].intervals[0].stop.minute = static_cast<CORBA::Short> (30);
 
   this->basicLog_->set_week_mask (masks);
 

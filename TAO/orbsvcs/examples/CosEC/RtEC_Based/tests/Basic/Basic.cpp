@@ -102,7 +102,7 @@ Basic::run ()
 {
   // Create an Any type to pass to the Cos EC.
   CORBA::Any any;
-  any <<= (CORBA::Long)50;
+  any <<= static_cast<CORBA::Long> (50);
 
   this->consumer_.open (this->cos_ec_.in (),
                         this->orb_.in ());

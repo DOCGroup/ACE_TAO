@@ -173,7 +173,7 @@ query_aio_completions ()
         }
 
       // Retrive the aiocb.
-      aiocb* aiocb_ptr = (aiocb *) sig_info.si_value.sival_ptr;
+      aiocb* aiocb_ptr = static_cast<aiocb *> (sig_info.si_value.sival_ptr);
 
       // Analyze error and return values. Return values are
       // actually <errno>'s associated with the <aio_> call
