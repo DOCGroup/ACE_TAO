@@ -102,14 +102,14 @@ class TAO_AV_Export TAO_SFP_Base
 {
 public:
   /// Default arguments passed to the ORB.
-  static const char TAO_SFP_ORB_ARGUMENTS[];
+  static constexpr char TAO_SFP_ORB_ARGUMENTS[] = "-ORBObjRefStyle URL";
 
   /// SFP magic numbers.
-  static const char TAO_SFP_MAGIC_NUMBER[];
-  static const char TAO_SFP_FRAGMENT_MAGIC_NUMBER[];
-  static const char TAO_SFP_START_MAGIC_NUMBER[];
-  static const char TAO_SFP_CREDIT_MAGIC_NUMBER[];
-  static const char TAO_SFP_STARTREPLY_MAGIC_NUMBER[];
+  static constexpr char TAO_SFP_MAGIC_NUMBER[] = "=SFP";
+  static constexpr char TAO_SFP_FRAGMENT_MAGIC_NUMBER[] = "FRAG";
+  static constexpr char TAO_SFP_START_MAGIC_NUMBER[] = "=STA";
+  static constexpr char TAO_SFP_CREDIT_MAGIC_NUMBER[] = "=CRE";
+  static constexpr char TAO_SFP_STARTREPLY_MAGIC_NUMBER[] = "=STR";
 
   /// SFP version 1.0.
   static constexpr unsigned char TAO_SFP_MAJOR_VERSION = 1;

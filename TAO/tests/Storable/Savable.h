@@ -52,7 +52,7 @@ class Savable
   int i_[2];
   unsigned int ui_[2];
 
-  static const int bytes_size_max;
+  static constexpr int bytes_size_max = 128;
   int bytes_size_[2];
   std::array<std::unique_ptr<char[]>, 2> bytes_;
 

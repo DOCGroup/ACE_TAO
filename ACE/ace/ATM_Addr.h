@@ -53,10 +53,23 @@ class ACE_Export ACE_ATM_Addr : public ACE_Addr
 {
 public:
   /// Constants used for ATM options.
-  static const long LINE_RATE;
-  static const int OPT_FLAGS_CPID;
-  static const int OPT_FLAGS_PMP;
-  static const int DEFAULT_SELECTOR;
+#if defined (ACE_HAS_FORE_ATM_XTI) || defined (ACE_HAS_FORE_ATM_WS2)
+  /// Line rate in cells/s for an OC-3 MM interface.
+  static constexpr long LINE_RATE = 353207;
+  static constexpr int OPT_FLAGS_CPID = 0x1;
+  static constexpr int OPT_FLAGS_PMP = 0x2;
+  static constexpr int DEFAULT_SELECTOR = 0x99;
+#elif defined (ACE_HAS_LINUX_ATM)
+  static constexpr long LINE_RATE = 353207;
+  static constexpr int OPT_FLAGS_CPID = 0;
+  static constexpr int OPT_FLAGS_PMP = 0;
+  static constexpr int DEFAULT_SELECTOR = 0x99;
+#else
+  static constexpr long LINE_RATE = 0L;
+  static constexpr int OPT_FLAGS_CPID = 0;
+  static constexpr int OPT_FLAGS_PMP = 0;
+  static constexpr int DEFAULT_SELECTOR = 0x0;
+#endif /* ACE_HAS_FORE_ATM_XTI || ACE_HAS_FORE_ATM_WS2 */
 
   ACE_ATM_Addr (u_char selector = DEFAULT_SELECTOR);
 

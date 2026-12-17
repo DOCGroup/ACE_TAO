@@ -125,7 +125,6 @@ char const *TT_Info::MODEL_NUMBERS[] =
   "9q834jidlj234ujof"
 };
 
-const int TT_Info::NUM_QUERIES = 9;
 char const *TT_Info::QUERIES[][4] =
 {
   {INTERFACE_NAMES[REMOTE_IO], "", "", "45"},

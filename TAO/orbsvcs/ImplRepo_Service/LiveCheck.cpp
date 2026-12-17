@@ -52,7 +52,6 @@ LiveListener::_remove_ref ()
     }
 }
 
-const int LiveEntry::reping_msec_[] = {10, 100, 500, 1000, 1000, 2000, 2000, 5000, 5000};
 int LiveEntry::reping_limit_ = sizeof (LiveEntry::reping_msec_) / sizeof (int);
 
 char const *

@@ -18,8 +18,6 @@ static constexpr char the_prefix[] = "htiop";
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-char const TAO::HTIOP::Profile::object_key_delimiter_ = '/';
-
 char
 TAO::HTIOP::Profile::object_key_delimiter () const
 {

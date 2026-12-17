@@ -24,8 +24,6 @@ static constexpr CORBA::Short default_addressing_mode_ =
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-const char TAO_UIPMC_Profile::object_key_delimiter_ = '/';
-
 char
 TAO_UIPMC_Profile::object_key_delimiter () const
 {

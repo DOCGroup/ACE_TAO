@@ -31,8 +31,6 @@ TAO_IIOP_Profile::~TAO_IIOP_Profile ()
     }
 }
 
-const char TAO_IIOP_Profile::object_key_delimiter_ = '/';
-
 char
 TAO_IIOP_Profile::object_key_delimiter () const
 {

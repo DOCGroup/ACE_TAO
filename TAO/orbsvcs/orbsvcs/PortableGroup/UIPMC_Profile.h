@@ -44,7 +44,7 @@ class TAO_PortableGroup_Export TAO_UIPMC_Profile : public TAO_Profile
 {
 public:
   /// The object key delimiter that UIPMC uses or expects.
-  static const char object_key_delimiter_;
+  static constexpr char object_key_delimiter_ = '/';
   char object_key_delimiter () const override;
 
   /// Return the char string prefix.

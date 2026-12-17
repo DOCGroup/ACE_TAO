@@ -12,8 +12,6 @@ AST_Annotation_Appl::Param::~Param ()
     }
 }
 
-AST_Decl::NodeType const AST_Annotation_Appl::NT = AST_Decl::NT_annotation_appl;
-
 AST_Annotation_Appl::AST_Annotation_Appl (
   UTL_ScopedName *name, AST_Annotation_Appl::Params *params)
   : AST_Decl (NT, name),

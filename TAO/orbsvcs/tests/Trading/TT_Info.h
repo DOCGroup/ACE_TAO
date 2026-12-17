@@ -176,7 +176,7 @@ public:
   ///@name Query information
   ///@{
 
-  static const int NUM_QUERIES;
+  static constexpr int NUM_QUERIES = 9;
   static char const *QUERIES[][4];
   ///@}
 };
